@@ -2,6 +2,18 @@
 
 ## Current status (2026-12-12)
 
+### Current k=7 structural reduction
+
+For (k=7), the inclusion–exclusion support (sum_{r=1}^6 r m_r\leq6) gives (m_3\leq2), (m_4+m_5+m_6\leq1), and forbids any simultaneous selection from (m_3) and the high-capacity block. Consequently
+\[
+H_{7,c}=F_0(A,B)+C_3F_1(A,B)+\binom{C_3}{2}t^2+
+\sum_{r=4}^6 C_rF_r(A,B),
+\]
+with (A=C_1,B=C_2). The high-capacity block is an exact convex combination of four vertex profiles (capacities (4,5,6,geq7)); each vertex is a quadratic in (C_3) with leading coefficient (t^2/2). The same support argument gives a general reduction for every odd (k=2q+1): (q+1) high-capacity vertices and one decoupled quadratic parameter.
+
+This is an established structural reduction, **not** a proof of real-rootedness. The remaining obligation is compatibility of the four vertex polynomials; individual real-rootedness of the vertices is insufficient. The explicit formulas, discrete-convexity reduction, and Lean support formalization are in [the k=7 research note](im-results/k7-capacity-support-reduction-agent71.md) and [Lean file](sims/PrismK7Support.lean).
+
+
 **Candidate solution for the fixed case (k=5); independent verification pending.** A self-contained proof for every positive integral capacity vector is at `im-results/k5-candidate-proof.md`. It covers all dimensions: exact exhaustive Sturm checks for (2\leq n\leq9), an exact Bernstein certificate for (10\leq n\leq255) (25,928 samples and 1,166,760 positive integer inequalities), and explicit root-of-unity estimates for (n\geq256).
 
 The section formula, proof, and reproduction scripts are:
