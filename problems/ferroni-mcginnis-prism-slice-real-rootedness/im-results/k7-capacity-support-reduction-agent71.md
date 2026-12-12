@@ -120,3 +120,14 @@ m_q\leq2,\qquad
 m_q>0\Longrightarrow\sum_{r=q+1}^{2q}m_r=0.
 \]
 Thus, for odd (k), the numerator is affine in the counts of capacities (q+1,ldots,2q), at most quadratic in the count of capacity (q), and has no mixed monomial between these two blocks. Fixing the lower-capacity counts gives a convex-combination reduction to (q+1) high-capacity vertex profiles, followed by one quadratic count parameter. The (k=7) result above is the case (q=3). This is a support/decomposition theorem only; it does not assert that the vertex polynomials are compatible or that their convex combinations are real-rooted.
+
+
+## General capacity-degree filtration
+
+More generally, for any fixed (k), every supported vector satisfies
+\[
+q\sum_{r\geq q}m_r\leq k-1,
+\qquad
+\sum_{r\geq q}m_r\leq\left\lfloor\frac{k-1}{q}\right\rfloor.
+\]
+Thus the numerator has total degree at most (lfloor(k-1)/q\rfloor) in the capacity-count variables (C_r) with (r\geq q). Taking (q=\lceil k/2\rceil) recovers the general affine high-capacity block and its vertex reduction. The odd-(k) refinement above isolates the next lower block as a decoupled quadratic. This filtration gives a systematic way to choose the next parameter block for a fixed-(k) attack.
