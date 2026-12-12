@@ -8,12 +8,20 @@ Pauwels and Gisin, *Tunable Families of Multiqubit Elegant Joint Measurements*, 
 
 ## Strongest result
 
-Agent25 gives an explicit binary-valued phase perturbation for **all odd n>=5**, proving every local Bloch component equals its original EJM value times cos(pi*tau/2), for all 0<=tau<=1. For n>=7 the support is a binary subspace with two alternating parity constraints, minus its zero vector. For n=5 the eleven-point support is explicit. The proof uses an exact paired-character criterion for conjugated Pauli operators, orthogonality of the flat-phase group orbit, and character cancellation for the unbounded family. It reproduces the desired universal radius sqrt(3)*2^(1-n)*cos(pi*tau/2) and the 1-uniform endpoint without a numerical rank or an extrapolation.
+Agent25 gives an explicit binary-valued phase perturbation for **all odd n>=5**, proving every local Bloch component equals its original EJM value times cos(pi*tau/2), for all 0<=tau<=1. The proof uses an exact paired-character criterion for conjugated Pauli operators, orthogonality of the flat-phase group orbit, and character cancellation for the unbounded family. It reproduces the desired universal radius sqrt(3)*2^(1-n)*cos(pi*tau/2) and the 1-uniform endpoint without a numerical rank or an extrapolation.
 
-- [Complete manuscript](results/odd-cosine-agent25.md), exact blob `1aef86f19b290b7e29872ba754e0dabea17df4ed`.
+- [Complete original-question manuscript](results/odd-cosine-agent25.md), exact blob `1aef86f19b290b7e29872ba754e0dabea17df4ed`. It uses a two-parity subspace for odd n>=7 and eleven points for n=5.
 - [Exact integer circuit and pair-certificate checker](sims/verify_odd_cosine.py), blob `e78087db732e8969178b6ef958d14845b49ff136`; local PASS at n=5,7,9,11,13, including full Laurent coefficient comparison; only the 15 five-qubit finite sums are needed for the unbounded proof.
 - [Candidate record](../../results/records/pauwels-gisin-odd-ejm-cosine.md).
 
+## New companion theorems (author-level)
+
+The [constant-support and exact-rank manuscript](im-results/constant-support-rank-agent25.md), blob `e644f8ec0c5c9e18ca88e05e022b28e1f51cbfa1`, strengthens the construction: every n>=6 admits the cosine deformation with exactly 15 changed strings from a four-dimensional binary subspace. For all n>=5 the minimum binary orientation-preserving support is 11 or 15, with exact minimum 11 at n=5,6,7,8. The 11-versus-15 choice for n>=9 is still open; this is a companion question, not an obstruction to the full original odd-family theorem.
+
+The same manuscript proves full rank 3n of the signed phase-to-Bloch Jacobian for **every n>=4**, extending the source's numerical rank table. Thus the local regularity manifold at the selected EJM has exact dimension 2^n-3n and its common radius is a submersion; n=3 is exactly isolated within the fixed phase ansatz. No additional original-question count is claimed.
+
+[Lean 4.36.0-rc2 finite and arithmetic certificate](sims/OddCosine25.lean), exact blob `fe1eebfba0013fb2a9f16966838483ea2376af43`: 16 named declarations passed ordinary kernel checking with only standard axioms, including the original n=5 support, all four short supports, parity/cardinality arithmetic, and all six finite modular rank identities. The analytic and Hilbert-space proof remains in prose; no end-to-end Lean claim.
+
 ## Remaining checks
 
-Two independent nonauthor mathematical reviews, exact latest source-fidelity review, and broader literature priority clearance. The v1 full text and current abstracts were read; exact v2 PDF and screenshot access failed. Scoped search found no earlier odd-size solution. No claim of external publication or internally verified count. No need to search for another odd-size construction unless it is mathematically useful; prioritize independent reconstruction of the paired-character signs and all-size argument.
+Two independent nonauthor mathematical reviews, exact latest source-fidelity review, and broader literature priority clearance. The v1 full text and current abstracts were read; exact v2 PDF and screenshot access failed. Scoped search found no earlier odd-size solution. No claim of external publication or internally verified count. Independent reconstruction of the paired-character signs and all-size argument remains the priority. For companions, review the cardinality argument and exact Jacobian rank; the 11-versus-15 minimum for n>=9 is the remaining support question.
