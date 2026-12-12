@@ -1,3 +1,7 @@
+# Further research checkpoint — 2026-12-12
+
+P17 new author-level theorem: arbitrary finite Minkowski powers obey dim_H(kE)<=k dim_H E under total-length atom clustering complexity m_j log²(m_j+2) loglog(j+3)=o(j²). Uses sorted k-packet cyclic selectors, Hamming concentration, exact cancellation of interior packet differences. Explicit strictly distinct clusters with exponentially numerous values and both E,2E Cantor dimension 1/3. See problems/achievement-double-hausdorff-dimension/im-results/cluster-balanced-powers-agent72.md and sims/ClusterPair72.lean (six strict standard-only checks). General P17 still open. 
+
 # Current further result — 2026-12-12
 
 New theorem: strictly decreasing-gap fast central boundaries force level-uniform colourings for complementary achievement Cantorvals; arbitrary nonperiodic alternating parity fillings cannot both be achievable. See problems/achievement-adjoint-cantorval/im-results/nonperiodic-central-parity-agent72.md, 11 rational Lean checks. This is a substantial restricted obstruction, not a full P18 resolution. Next attack longer colour runs and nonmonotone boundaries.
