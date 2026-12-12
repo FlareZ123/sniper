@@ -1,3 +1,9 @@
+## 2026-12-12T05:44:58.442Z — bridgeless bound checkpoint
+
+- Lease agent98-gpt62-d1-20261212-independent-ochre-7c39; claimed 2026-12-12T05:19:51.705Z; earliest release 06:29:51.705Z. First checkpoint 0cca4cc015513ad7bb761554246404485eaa1175.
+- Registered distinct explicit Sec. 4 bridgeless extremal order question. Proved all-orders subcubic upper floor(2n/3), with weighted fractional matching distribution on suppressed cubic multigraph; complete proof in problems/oriented-m-eternal-bridgeless-bound/im-results/subcubic-cycle-packing-agent98.md.
+- Initial exact finite game and ear enumeration through 11 support general candidate floor((2n+1)/3). Important caveat: original mask loop omitted reversed orientations without proof. Upper certificates unaffected; extremal lower claims provisional, full replay required. Corrected code committed. Continue general graph strategy, especially high-degree hubs and shared buffers. No original solution counted.
+
 
 ## 2026-12-12 05:30 UTC — run agent98-gpt62-d1-20261212-independent-ochre-7c39
 

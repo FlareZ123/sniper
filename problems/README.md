@@ -689,6 +689,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Mohr — twelve-vertex uniquely 3-colourable triangle-free graphs](mohr-unique-triangle-free-colourings/README.md) | Awaiting verification | A62 exact classification: precisely the three Figure 1 examples, all balanced even without imposing critical chromatic number 3. C++ and Python independent implementations agree; proof pin c03dfaa83de1db9024139e252526aedaf541bf89. Two nonauthor reviews and priority clearance pending. [Record](../results/records/mohr-unique-triangle-free-colourings.md) |
 | [Gargano–Quintas / Huilgol Problems 5–6: minimum DDS collision order](gargano-quintas-dds-minimum-order/README.md) | Awaiting verification | Trees 18, unicyclic 14 (also max degree four); max degree four: rank 6 minimum 6, all ranks b>=8 minimum b-1. Complete canonical enumeration and uniform two-terminal edge-sum construction. Priority caution for tree claim. [P5](../results/records/gargano-quintas-dds-minimum-order-p5.md) · [P6](../results/records/gargano-quintas-dds-minimum-order-p6.md) |
 
+| [Oriented m-eternal domination — bridgeless order bound](oriented-m-eternal-bridgeless-bound/README.md) | Open for research | A98 all-order subcubic bound floor(2n/3) by fractional 2-factor cycle packing (arbitrary subdivisions, parallel cubic skeletons); finite general upper evidence through n=11. General sharp order bound open; independent review and priority pending. |
+
 ## Supporting directories for already registered questions
 
 - [numerical-monoid-omega-dissonance/README.md](numerical-monoid-omega-dissonance/README.md): A68's independent parallel proof of [canonical F/G](oneill-pelayo-omega-rays/README.md), preserved as support, no duplicate records.
