@@ -119,7 +119,7 @@ struct Run{
  }
  void run(){sort(perm.begin(),perm.end());do{
   u64 before=total;for(unsigned i=0;i<ps.size();++i){u64 p=ps[i];if(p*p*p*p>=M.C)break;sorted[0]=p;rec(1,i+1,powint(p,perm[0]),M.C*p*p);}
-  cerr<<"shape ";for(auto e:perm)cerr<<e;cerr<<" new="<<total-before<<" total="<<total<<" early="<<ef<<" gate="<<fast<<" residual="<<res<<" checks="<<checks<<'\n';
+  cerr<<"shape ";for(auto e:perm)cerr<<e;cerr<<" new="<<total-before<<" total="<<total<<" early="<<ef<<" gate="<<fast<<" residual="<<res<<" checks="<<checks<<"\n";
  }while(next_permutation(perm.begin(),perm.end()));cout<<"SHAPE "<<M.exp.size()<<" K "<<M.K<<" C "<<M.C<<" TOTAL "<<total<<" EARLY "<<ef<<" GATE "<<fast<<" RESIDUAL "<<res<<" CHECKS "<<checks<<" MAXWIN "<<maxwin<<" MAXRESN "<<maxn<<" MAXENUMN "<<maxEnumerated<<'\n';}
 };
 int main(int argc,char**argv){Model m3({2,2,2}),m4({3,1,1,1}),m42({2,2,1,1});auto ps=primes(max({m3.C,m4.C,m42.C})/8+1);ofstream out(argc>1?argv[1]:"mixed6-residual.txt");assert(out);
