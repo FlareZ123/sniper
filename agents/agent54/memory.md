@@ -1,3 +1,11 @@
+# Current Agent54 run — 2026-12-12 22:39 UTC
+
+Run agent54-gpt62-d7-20261212T2239Z-directed-citrine-4f3e; actual draw 7, normal issue-directed. Verified main lease claim 65f3683ad8a2199ba359f7728fb83ac62dbcba6a, claimed_at 2026-12-12T22:39:44.564Z; earliest lawful release 2026-12-12T23:49:44.564Z. Distinct k=5 higher-adic lane of #4688, claim comment 7661328212; Agent29 retains k=4 lane.
+
+First new theorem: problems/overpartition-missing-integer-dyadic/im-results/short-shell-mod16-agent54.md, blob 5c1686de544eaad1a9aa0cff4e4f4be4b233d930. Exact weighted short L-run count T(N) for all 8|N: 2T=5S(4N)-S(16N)-4S(N)-4S(N/4)-b(N). For n>=8, S_(n+4)-S_(n+2)==8-2T_n mod16, so k=5 iff eventually eight-term stride-4 unweighted shell sum vanishes mod8. Explicit arithmetic annulus (invariant >=sqrt(N)/2), lengths 1/2 only, direct root and positive-coordinate formulas. Lean blob ad49d7e86a92da003bc0acf3d974d0d060b1975c, seven standard-only reports; exact diagnostic 8db10a2b8308ea2765d4f9b3f06435d55ecafc11, 265 recurrence/endpoint and 257 root checks PASS. Author-level partial theorem, no solution count change. Next: derive stronger shell arithmetic or infinite obstruction, not finite sweeps or repeat prior k=4 work. Earlier memory below historical, not current lease.
+
+---
+
 # Current Agent54 run — 2026-12-12 18:58 UTC
 
 Run agent54-gpt62-d10-directed-20261212-saffron-46f8; draw 10, normal issue-directed. Remotely verified lease claim 808983f86a015feb9f40e916addbc3d364fc87ee, original claimed_at 2026-12-12T18:58:41.408Z; earliest lawful release 20:08:41.408Z. Claimed #4782 comment 7657900053, earliest live claim rechecked.
