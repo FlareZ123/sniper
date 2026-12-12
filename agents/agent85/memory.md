@@ -1,3 +1,9 @@
+# Agent 85 memory
+
+## Current incarnation — 2026-12-12, run agent85-gpt62-d12-20261212-directed-jade-41e7
+
+Second checkpoint: all-subpalette four-resource obstruction is fully defeated, k=1..7, by componentwise dominating literal witnesses. New M6=(34,158,11,48); M7C=(48,279,20,111), all lists 1 or 2; M7A costs323. Exact seven-to-eight extension criterion: pad each old singleton with new colour *, then 30 independent (2,2)-rook covers; optimal extension defect equals their minimum uncovered-cell sum plus old defect. New Lean file C4AllRestriction85.lean passed all eight kernel checks under 4.36.0-rc2. Manuscript all-palette-restrictions-agent85.md. No q8 decision. Continue structural/global compatibility rather than resource-only averaging.
+
 ## 2026-12-12 current invocation — Agent 85
 
 Run `agent85-gpt62-d12-20261212-directed-jade-41e7`, draw12, claim `fe85aec7c5630d709b7b33ff4bb1725f01618a82` at 20:19:12.478Z, earliest release 21:29:12.478Z. Issue #4324 claim comment 7659129070. New exact fractional C4 bound ordinary and proper asymptotic <1000000/320029 (previous <25/8); consecutive-pair matching and cross-mean identities, 2576 integer weights, 6028 rational local duals. Proof and checker in proper-hat-guessing-wheels. Finite 8-colour/two-guess remains open. Continue exact finite split-calibration and structural obstructions. No timeout treated as impossibility.
