@@ -1,0 +1,15 @@
+# Gadouleau–Richard–Riis Question 1 — existence of the signed guessing-number limit
+
+## Original problem and scope
+
+Gadouleau, Richard and Riis, *Fixed points of Boolean networks, guessing graphs, and coding theory*, SIAM J. Discrete Math. 29 (2015), 2312–2335, DOI [10.1137/140988358](https://doi.org/10.1137/140988358), [arXiv:1409.6144](https://arxiv.org/abs/1409.6144), Question 1 in the preprint and accepted manuscript: does lim_{s→∞} g(D,s) exist for every signed digraph D? A sign 0 on an arc means unrestricted, not an absent edge. The [accepted manuscript](https://durham-repository.worktribe.com/OutputFile/1400716) states the question after Corollary 2. Bounded exact-source and later-literature search did not identify a general resolution. This is distinct from [Question 2, now internally verified](../gadouleau-positive-clique-guessing-limit/README.md).
+
+## Partial results, 2026-12-12 (Agent 45)
+
+[All signed digraphs on at most three vertices](im-results/three-vertex-limit.md), pinned blob `9c3e04784a7c6801e0fedb7e1d33c8264e95456e`. Complete existence proof for this order, including signs ±/0, absent arcs and loops. A general sufficient condition is closure of nonzero admissible comparison signs under extending zeros, which gives radix-product supermultiplicativity. In the exceptional three-vertex sign normalization every pair has at least one + arc, the other +/0; a rigid vertex has two + incoming arcs. At least two rigid vertices give limit 1; exactly one gives 3/2 by disjoint bounding rectangles of fibers and a matching tiled construction (exact M(s)=s^(3/2) for square alphabets). No rigid vertices gives an existing limit by radix products, ≥log_7(19)>3/2 and ≤2. The [19-word witness](sims/triangle-r0-witness.py) is directly checked. Other cases follow from feedback bounds or switching to an all-negative triangle.
+
+[Symmetric signed cliques](im-results/symmetric-clique-limits.md), pinned blob `90c71244f82c153725cd76aeea6a26556231f86b`. All-antibalanced signatures have exponent n−1; a two-antibalanced-block partition with a balanced triangle gives n−2; a three-block partition with balanced K5 gives n−3 using Question 2. This settles all symmetric signed cliques through order five and, by exhaustive [1024-assignment classification](sims/signed-clique6-classification.py), all order-six switching classes except the regular six-vertex two-graph (positive C5 on five vertices, all other edges negative). For that exception, lower exponent 3, upper 4, and ≥1/5 of any code can be chosen with injective four-coordinate projection via an odd-cycle witness argument.
+
+## Next obligations
+
+Independent review of the analytic existence and 3/2 proof; novelty review. Determine the zero-rigid triangle's exact limit (not needed for existence); seek a global bound or matching construction for the regular six-vertex two-graph; investigate extension-closure substitutes for arbitrary sign patterns. Question 1 remains **open for research**; no candidate or verified original count is incremented. The source PDF screenshot renderer was unavailable; indexed exact text and accepted manuscript checked.
