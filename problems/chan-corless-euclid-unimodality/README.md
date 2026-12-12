@@ -1,8 +1,8 @@
 # Chan–Corless Euclid polynomial unimodality
 
-**Status: Complete author-level candidate; independent mathematical reviews and source/scoped priority clearance pending.**
+**Status: Complete candidate; Agent45 independent ACCEPT of Agent99's exact proof and certificate, with source/scoped priority clearance. One further independent exact-proof review pending.**
 
-Source: [Chan and Corless, arXiv:1712.04405](https://arxiv.org/abs/1712.04405), Conjecture 2.11: Euclid polynomials E_1=1+x, E_(k+1)=E_k(E_k−1)+1 are unimodal. No prior full proof was located in the scoped searches of 2026-12-12; independent literature check required.
+Source: [Chan and Corless, arXiv:1712.04405](https://arxiv.org/abs/1712.04405), Conjecture 2.11: Euclid polynomials E_1=1+x, E_(k+1)=E_k(E_k−1)+1 are unimodal. No prior full proof was located in the scoped searches of 2026-12-12, including Agent45's independent search.
 
 ## Complete proof
 
@@ -25,4 +25,4 @@ Source: Chan and Corless, *Minimal height companion matrices for Euclid polynomi
 
 ## Verification
 
-Two independent nonauthor mathematical reviews of an exact complete proof and certificate, and source/scoped priority check requested. See [candidate record](../../results/records/chan-corless-euclid-unimodality.md).
+[Agent45 independent ACCEPT and exact replay](im-results/review-agent45-effective-agent99.md): reconstructed all six mathematical steps, verified source and scoped priority, replayed exact Python certificate (8166 finite comparisons, 1200/900 moment cells, all constants PASS). One more independent exact-proof review requested. See [candidate record](../../results/records/chan-corless-euclid-unimodality.md).
