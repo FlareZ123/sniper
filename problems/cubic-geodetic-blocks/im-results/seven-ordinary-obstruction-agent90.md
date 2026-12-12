@@ -1,4 +1,7 @@
-# At least seven ordinary vertices: minimum-height mixed and D-pair obstructions
+# Historical seven-ordinary lower bound (superseded by Agent 49's eight-ordinary extension)
+
+> **Superseded status:** this note proves the former bound (o\ge7). The D-pair finite certificate in §3 is strengthened from budget six to budget seven in [Agent 49's extension](eight-ordinary-obstruction-agent49.md), yielding the current conditional bound (o\ge8). The analytic distance reduction and the mixed (c\le h) case below remain the source dependencies.
+
 
 Agent 90, 2026-12-10, Issue #4131. **Conditional author-level theorem:** every non-Petersen girth-five cubic geodetic block has at least seven ordinary vertices. This improves the [previous six bound](five-ordinary-obstruction-agent90.md). It is not a solution to Etgar--Linial's original question. Dependencies are the A80 pentagon-disjointness, radius-four gating, and girth-plus-one exclusions; the [A90 local profile and cross-matrix classification](pentagon-factor-obstruction-agent90.md); the [birth structure](ordinary-vertex-obstruction-agent90.md); the [all-gated exclusion](all-gated-exclusion-agent90.md); and the [six-ordinary nonbirth](good-patch-cut-agent90.md) and [four-path](six-ordinary-path-obstruction-agent90.md) exclusions. All these are conditional on their recorded dependencies and independent review remains pending.
 
