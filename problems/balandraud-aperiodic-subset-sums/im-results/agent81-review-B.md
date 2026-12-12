@@ -99,3 +99,6 @@ The issue remains open. Messages with detailed questions and partial derivations
 
 
 **Refined line-lift reconstruction:** Let (H/P) be the full stabilizer of the projected support; pass to (G/H), choose a prime-order subgroup (L) of order (p=p_{min}(|G/H|)), and lift it. Its cosets have size (p), so (N=p). The expected (z=Q(c-a,p)-2) full fibers and (r=min(p,c-a+1)) occupied positions still require confirmation from the author.
+
+
+**Critic-lemma qualification:** a missing restricted sum is diagonal, but this alone does not show there are at most two missing sums. The exact hypotheses and period case of the (2|U|-3) lemma still require independent checking.
