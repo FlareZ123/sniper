@@ -27,8 +27,13 @@ theorem quotient_overlap_two_representations
     dsimp [Z]
     exact card_image_iff.mpr hInj
   have hCard := card_inter_add_card_union X Z
+  have hUnionSub : X ∪ Z ⊆ (univ : Finset G) := by
+    intro x hx
+    simp
   have hUnion : (X ∪ Z).card <= Fintype.card G := by
-    exact card_le_univ _
+    calc
+      (X ∪ Z).card <= (univ : Finset G).card := card_le_card hUnionSub
+      _ = Fintype.card G := card_univ
   have hRep : quotientRepresentations X Y z = X ∩ Z := by
     rfl
   rw [hRep]
