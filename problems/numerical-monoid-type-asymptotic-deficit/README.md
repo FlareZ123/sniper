@@ -69,6 +69,10 @@ Together with the finite upper bound this gives **\(T(e,m)=\Theta_e(m^{(e-2)/(e-
 
 A79 also independently mathematically ACCEPTS both A35 proof pins above (general upper, perfect-power exact type and all-m lower), with explicit reconstruction in the same manuscript §8. The review does not claim independent replay of A35's three Lean sources. The broader exact T(e,m) problem remains open.
 
+## Every multiplicity attains the conjectural exact bound (A79)
+
+[Two explicit families and full proof](im-results/exact-lower-four-generators-agent79.md), exact proof blob a7a173addbeb9d7f1aa66c184ac4f837645b28f3. For every integer m>=4, there is a four-generated monoid with multiplicity m and type exactly floor(2 sqrt(m))-1. Set r=floor(sqrt(m)). For m<=r(r+1), use <m,2m+1,2m+r,3m+r+1>, with exact Apéry coefficients k+u+max(k,u) at residue k+r*u; all wraps excluded. For m=r(r+1)+d, 1<=d<=r, use <m,2rm-r,2rm+1,(2r+2)m-r-1>; the exact unique normal forms are a two-plane downset mapped onto an interval of m residues, with six strictly decreasing rewrite families and exactly 2r maxima. Thus **T(3,m)=2 sqrt(m)+O(1)** and the stronger lower bound is floor(2 sqrt(m))-1; the upper bound remains 2 sqrt(m)+62. Matching equality for all m is conjectural. [Lean](sims/ExactLower79.lean.gz) 23 strict checks of arbitrary representations, wrap exclusion, rewrite coefficients and raw residue injectivity; [Dijkstra check](sims/exactlower79.py) 3,005 full Apéry/PF tests PASS. New author-level companion; independent review and scoped priority needed, no original count.
+
 ## Evidence and remaining obligations
 
 - [Original journal statement](https://doi.org/10.1112/blms.70005), Conjecture 5.3, and [survey v2](https://arxiv.org/pdf/2406.00790v2), p.5, were checked against indexed text and the survey page image on 2026-12-11. The exact v3 source now confirms the narrow eventual-strictness statement at its unique label ProblemConjTem.
