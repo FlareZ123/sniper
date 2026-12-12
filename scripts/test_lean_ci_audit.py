@@ -66,11 +66,26 @@ class PinTests(unittest.TestCase):
                                               expected_blob=self.blob, revision=self.rev,
                                               source_label=self.source, offset=4, limit=2)
 
+    def test_noninternal_inventory_preserves_pin_and_scope(self):
+        request = self.invoke(declarations="@inventory-noninternal:32:16", allowed="")
+        self.assertEqual(request["inventory"], {"offset": 32, "limit": 16, "scope": "noninternal"})
+        target = self.root / "audit"
+        with patch("lean_ci_audit.inventory", return_value=0) as inventory:
+            self.assertEqual(run(self.out, target), 0)
+            inventory.assert_called_once_with(self.out / "source.lean", target, lean="lean",
+                                              expected_blob=self.blob, revision=self.rev,
+                                              source_label=self.source, offset=32, limit=16, scope="noninternal")
+        request["inventory"]["scope"] = "unknown"
+        (self.out / "request.json").write_text(json.dumps(request), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            run(self.out, target)
+
     def test_inventory_rejects_mixed_requests_before_output(self):
         for overrides in (dict(declarations="@inventory", allowed="propext"),
                           dict(declarations="@inventory", allowed="", statements_json='{"a":"True"}'),
                           dict(declarations="@inventory", allowed="", statement_subset=True),
-                          dict(declarations="@inventory:1:33", allowed="")):
+                          dict(declarations="@inventory:1:33", allowed=""),
+                          dict(declarations="@inventory-noninternal", allowed="propext")):
             with self.subTest(overrides=overrides), self.assertRaises(ValueError):
                 self.invoke(**overrides)
             self.assertFalse(self.out.exists())

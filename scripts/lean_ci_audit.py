@@ -94,7 +94,7 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     raw = statements_json.encode("utf-8")
     if selection is not None:
         if allowed or raw or statement_subset:
-            raise ValueError("inventory cannot be combined with allowlist or expected statements")
+            raise ValueError("inventory cannot be combined with allowlist or expected statements; leave audit_allow_axioms and audit_expected_statements empty and audit_statement_subset false")
     else:
         declarations, allowed = names(declarations, required=True), names(allowed)
         validate_statement_scope(raw, declarations, statement_subset)
@@ -183,7 +183,10 @@ def run_prepared(prepared, out, request, expected_blob, *, lean, kernel_replay):
         if "source_transport" in request:
             keys.add("source_transport")
         if (set(request) != keys
-                or not isinstance(selection, dict) or set(selection) != {"offset", "limit"}):
+                or not isinstance(selection, dict)
+                or not (set(selection) == {"offset", "limit"}
+                        or (set(selection) == {"offset", "limit", "scope"}
+                            and selection["scope"] == "noninternal"))):
             raise ValueError("invalid prepared inventory request")
         return inventory(prepared / "source.lean", out, lean=lean,
                          expected_blob=expected_blob, revision=request["revision"],

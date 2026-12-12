@@ -54,15 +54,21 @@ def page_spec(value):
     if not value.startswith("@inventory"):
         return None
     parts = value.split(":")
-    if parts[0] != "@inventory" or len(parts) not in (1, 3):
-        raise ValueError("use @inventory or @inventory:OFFSET:LIMIT")
+    if parts[0] not in ("@inventory", "@inventory-noninternal") or len(parts) not in (1, 3):
+        raise ValueError("use @inventory or @inventory-noninternal, optionally :OFFSET:LIMIT")
+    scope = {"scope": "noninternal"} if parts[0] == "@inventory-noninternal" else {}
     if len(parts) == 1:
-        return {"offset": 0, "limit": 16}
+        return {"offset": 0, "limit": 16, **scope}
     if not all(p.isascii() and p.isdecimal() and len(p) <= 7 for p in parts[1:]):
         raise ValueError("invalid inventory page")
     offset, limit = map(int, parts[1:])
     validate_page(offset, limit)
-    return {"offset": offset, "limit": limit}
+    return {"offset": offset, "limit": limit, **scope}
+
+
+def validate_scope(scope):
+    if scope not in ("all", "noninternal"):
+        raise ValueError("inventory scope must be all or noninternal")
 
 
 def validate_page(offset, limit):
@@ -70,22 +76,36 @@ def validate_page(offset, limit):
         raise ValueError("inventory offset 0..1000000, limit 1..32 required")
 
 
-def inventory_program(module, offset, limit):
+def inventory_program(module, offset, limit, scope="all"):
     """Use the same checked diagnostic format for any exact flat local module."""
     validate_page(offset, limit)
+    validate_scope(scope)
     if not isinstance(module, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", module):
         raise ValueError("inventory module must be a simple flat module name")
     # Substitute numeric placeholders first, in case the actual module name
     # contains the literal text OFFSET or LIMIT.
-    return (TEMPLATE.replace("OFFSET", str(offset)).replace("LIMIT", str(limit))
+    template = TEMPLATE
+    if scope == "noninternal":
+        # Lean's name convention, not a source-authorship or axiom filter.
+        # Collect transitive axioms of every retained declaration unchanged.
+        template = template.replace(
+            "  let entries := entries.toArray.qsort",
+            "  let unfilteredCount := entries.length\n"
+            "  let entries := entries.filter fun (name, _) => !name.isInternalDetail && !isPrivateName name\n"
+            "  let entries := entries.toArray.qsort")
+        template = template.replace(
+            "SNIPER_DECL_COUNT {entries.size}",
+            "SNIPER_DECL_COUNT {entries.size}/{unfilteredCount}")
+    return (template.replace("OFFSET", str(offset)).replace("LIMIT", str(limit))
             .replace("SniperAuditSource", module).encode("utf-8"))
 
 
-def parse_inventory(raw, offset, limit):
+def parse_inventory(raw, offset, limit, scope="all"):
     validate_page(offset, limit)
+    validate_scope(scope)
     if len(raw) > MAX_LOG:
         raise ValueError("inventory diagnostics exceed 4 MiB; reduce page size")
-    rows, total = [], None
+    rows, total, unfiltered = [], None, None
     for line in raw.splitlines():
         msg = json.loads(line)
         if not isinstance(msg, dict) or msg.get("severity") == "error":
@@ -99,10 +119,15 @@ def parse_inventory(raw, offset, limit):
                 or total is not None):
             raise ValueError("unexpected inventory marker")
         if data.startswith(COUNT):
-            value = data[len(COUNT):]
-            if not value.isascii() or not value.isdecimal() or len(value) > 10:
+            values = data[len(COUNT):].split("/")
+            if (len(values) != (2 if scope == "noninternal" else 1)
+                    or not all(v.isascii() and v.isdecimal() and len(v) <= 10 for v in values)):
                 raise ValueError("invalid inventory count")
-            total = int(value)
+            total = int(values[0])
+            if scope == "noninternal":
+                unfiltered = int(values[1])
+                if unfiltered < total:
+                    raise ValueError("invalid unfiltered inventory count")
             continue
         row = json.loads(data[len(MARKER):])
         keys = {"name", "kind", "private", "universes", "type", "type_truncated", "axioms"}
@@ -123,12 +148,16 @@ def parse_inventory(raw, offset, limit):
         rows.append(row)
     if total is None or len(rows) != max(0, min(limit, total - offset)):
         raise ValueError("missing/incomplete inventory page")
-    return {"total": total, "offset": offset, "limit": limit, "rows": rows,
+    page = {"total": total, "offset": offset, "limit": limit, "rows": rows,
             "next_offset": offset + len(rows) if offset + len(rows) < total else None}
+    if scope == "noninternal":
+        page.update(scope=scope, unfiltered_total=unfiltered)
+    return page
 
 
-def inventory(source, out, *, expected_blob, revision=None, source_label=None, lean="lean", offset=0, limit=16, timeout=120):
+def inventory(source, out, *, expected_blob, revision=None, source_label=None, lean="lean", offset=0, limit=16, timeout=120, scope="all"):
     validate_page(offset, limit)
+    validate_scope(scope)
     if not SHA.fullmatch(expected_blob or "") or (revision is not None and not SHA.fullmatch(revision)):
         raise ValueError("full source blob and optional revision SHA required")
     if timeout <= 0 or source.suffix != ".lean":
@@ -147,13 +176,15 @@ def inventory(source, out, *, expected_blob, revision=None, source_label=None, l
     copy = out / (MODULE + ".lean")
     copy.write_bytes(data)
     generated = out / "SniperDeclarationInventory.lean"
-    program = inventory_program(MODULE, offset, limit)
+    program = inventory_program(MODULE, offset, limit, scope)
     generated.write_bytes(program)
     record = dict(schema="sniper-lean-declaration-inventory-v1", source=source_label or str(source),
                   source_blob=expected_blob, source_sha256=sha256(data), claimed_revision=revision,
                   lean_version=version, module=MODULE, inventory_sha256=sha256(program),
                   offset=offset, limit=limit, status="compiling", compile=None,
                   kernel_replay=None, inventory=None, page=None)
+    if scope == "noninternal":
+        record["inventory_scope"] = scope
     checkpoint(out, record)
     record["compile"] = execute(lean, ["-o", MODULE + ".olean", copy.name], out, "compile.log", timeout)
     try:
@@ -188,7 +219,7 @@ def inventory(source, out, *, expected_blob, revision=None, source_label=None, l
         return 1
     try:
         with (out / "inventory.log").open("rb") as stream:
-            record["page"] = parse_inventory(stream.read(MAX_LOG + 1), offset, limit)
+            record["page"] = parse_inventory(stream.read(MAX_LOG + 1), offset, limit, scope)
     except (ValueError, OSError) as exc:
         record.update(status="unparsed", error=str(exc))
         checkpoint(out, record)
@@ -211,12 +242,13 @@ def main():
     p.add_argument("--lean", default="lean")
     p.add_argument("--offset", type=int, default=0)
     p.add_argument("--limit", type=int, default=16)
+    p.add_argument("--scope", choices=("all", "noninternal"), default="all")
     p.add_argument("--timeout", type=int, default=120)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     try:
         return inventory(a.source, a.out, expected_blob=a.expected_blob, revision=a.revision,
-                         source_label=a.source_label, lean=a.lean, offset=a.offset, limit=a.limit, timeout=a.timeout)
+                         source_label=a.source_label, lean=a.lean, offset=a.offset, limit=a.limit, timeout=a.timeout, scope=a.scope)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         p.error(str(exc))
 

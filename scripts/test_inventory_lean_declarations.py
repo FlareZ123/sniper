@@ -28,7 +28,9 @@ class ParserTests(unittest.TestCase):
         self.assertIsNone(page_spec("A.clean"))
         self.assertEqual(page_spec("@inventory"), {"offset": 0, "limit": 16})
         self.assertEqual(page_spec("@inventory:32:8"), {"offset": 32, "limit": 8})
-        for selector in ("@inventory:1", "@inventoryx", "@inventory:-1:8", "@inventory:0:33", "@inventory:1:0"):
+        self.assertEqual(page_spec("@inventory-noninternal"), {"offset": 0, "limit": 16, "scope": "noninternal"})
+        self.assertEqual(page_spec("@inventory-noninternal:32:8"), {"offset": 32, "limit": 8, "scope": "noninternal"})
+        for selector in ("@inventory:1", "@inventoryx", "@inventory:-1:8", "@inventory:0:33", "@inventory:1:0", "@inventory-noninternal:1:33", "@inventory-noninternal:1", "@inventory-noninternalx"):
             with self.subTest(selector=selector), self.assertRaises(ValueError):
                 page_spec(selector)
 
@@ -41,6 +43,20 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(p["rows"][0]["simple_nonprivate_name"])
         self.assertIsNone(p["next_offset"])
         self.assertEqual(parse_inventory(diagnostic(COUNT + "0"), 0, 16)["rows"], [])
+
+    def test_filtered_page_counts(self):
+        raw = row() + diagnostic(COUNT + "1/526")
+        p = parse_inventory(raw, 0, 32, "noninternal")
+        self.assertEqual((p["scope"], p["total"], p["unfiltered_total"]), ("noninternal", 1, 526))
+        self.assertIsNone(p["next_offset"])
+        self.assertEqual(parse_inventory(diagnostic(COUNT + "0/2"), 0, 16, "noninternal")["rows"], [])
+        for count in ("1", "1/0", "1/2/3", "1/-1"):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                parse_inventory(row() + diagnostic(COUNT + count), 0, 32, "noninternal")
+        with self.assertRaises(ValueError):
+            parse_inventory(raw, 0, 32)
+        with self.assertRaises(ValueError):
+            parse_inventory(raw, 0, 32, "unknown")
 
     def test_bad_evidence(self):
         count = diagnostic(COUNT + "2")
@@ -93,6 +109,17 @@ end Sample
                              ["_private.SniperAuditSource.0.Sample.assumption"])
             self.assertEqual(rows["_private.SniperAuditSource.0.Sample.assumption"]["kind"], "axiom")
             self.assertTrue(rows["_private.SniperAuditSource.0.Sample.hidden"]["private"])
+            filtered_out = root / "filtered"
+            self.assertEqual(inventory(src, filtered_out, expected_blob=blob_sha(src.read_bytes()),
+                                       limit=32, scope="noninternal"), 0)
+            filtered = json.loads((filtered_out / "manifest.json").read_text())
+            self.assertEqual(filtered["kernel_replay"]["status"], "pass")
+            page = filtered["page"]
+            self.assertEqual((page["scope"], page["total"], page["unfiltered_total"]), ("noninternal", 3, 5))
+            selected = {r["name"]: r for r in page["rows"]}
+            self.assertEqual(set(selected), {"Sample.clean", "Sample.poly", "Sample.usesAxiom"})
+            self.assertEqual(selected["Sample.usesAxiom"]["axioms"],
+                             ["_private.SniperAuditSource.0.Sample.assumption"])
             with self.assertRaises(ValueError):
                 inventory(src, root / "bad", expected_blob="0" * 40)
             self.assertFalse((root / "bad").exists())

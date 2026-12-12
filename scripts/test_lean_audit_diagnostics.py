@@ -87,7 +87,7 @@ class DiagnosticsTests(unittest.TestCase):
         names = ["Multiplier50.quadratic_conjugate", "Multiplier50.shift3_correct",
                  "Z" * (MAX_NAME + 1)]
         rows = [dict(name=name, kind="theorem", private=False,
-                     simple_nonprivate_name=True, axioms=["propext", "Quot.sound"],
+                     simple_nonprivate_name=True, axioms=["propext", "Quot.sound"], universes=["u"],
                      type="::error::" + "x" * 300, type_truncated=False)
                 for name in names]
         write_manifest(self.root, {"schema": INVENTORY_SCHEMA,
@@ -101,11 +101,38 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(second["name"], names[1])
         self.assertEqual(first["inventory_row"], 2)
         self.assertEqual(first["axiom_count"], 2)
+        self.assertEqual(first["axioms"], ["propext", "Quot.sound"])
+        self.assertFalse(first["axioms_omitted"])
+        self.assertEqual(first["universes"], ["u"])
+        self.assertEqual(page["next_inventory_selector"], "@inventory:5:3")
         self.assertEqual(len(first["type_preview"]), 240)
         self.assertTrue(first["type_preview_truncated"])
         self.assertTrue(third["name_omitted"])
         self.assertIsNone(third["name"])
         self.assertEqual(manifest["status"], "inventoried-not-statement-checked")
+
+    def test_filtered_inventory_reports_scope_and_complete_or_omitted_names(self):
+        row = dict(name="A.clean", kind="theorem", private=False, simple_nonprivate_name=True,
+                   type="True", type_truncated=False, axioms=["x" * 1025], universes=[])
+        record = {"schema": INVENTORY_SCHEMA, "status": "inventoried-not-statement-checked",
+                  "inventory_scope": "noninternal",
+                  "page": dict(total=2, offset=0, limit=1, next_offset=1, rows=[row],
+                               scope="noninternal", unfiltered_total=526)}
+        write_manifest(self.root, record)
+        _, page, result = capture(self.root)
+        self.assertEqual(page["inventory_page"]["unfiltered_total"], 526)
+        self.assertEqual(page["next_inventory_selector"], "@inventory-noninternal:1:1")
+        self.assertEqual(result["axiom_count"], 1)
+        self.assertIsNone(result["axioms"])
+        self.assertTrue(result["axioms_omitted"])
+        self.assertEqual(result["universes"], [])
+        record["page"]["unfiltered_total"] = 1
+        write_manifest(self.root, record)
+        self.assertEqual(capture(self.root)[1]["inventory_preview"], "invalid-page")
+        record["page"]["unfiltered_total"] = 526
+        del record["inventory_scope"]
+        write_manifest(self.root, record)
+        self.assertEqual(capture(self.root)[1]["inventory_preview"], "invalid-page")
 
     def test_inventory_empty_page_invalid_page_and_failed_status(self):
         record = {"schema": INVENTORY_SCHEMA, "status": "inventoried-not-statement-checked",

@@ -10,6 +10,8 @@ from lean_missing_name_hints import validate_rows
 MAX_MANIFEST = 2 * 1024 * 1024
 LOG_BYTES = 1024
 MAX_NAME = 1024
+MAX_DEPENDENCY_NAMES = 16
+MAX_DEPENDENCY_JSON = 1024
 MAX_AUDIT_LOG = 256 * 1024
 INVENTORY_SCHEMA = "sniper-lean-declaration-inventory-v1"
 PHASES = {"compile": "compile.log", "kernel_replay": "kernel.log",
@@ -62,6 +64,13 @@ def preview_log(path, root, phase):
               head=head.decode("utf-8", "replace"), tail=tail.decode("utf-8", "replace")))
 
 
+def bounded_exact_names(names):
+    """Return all names or None; never disguise a partial list as exact."""
+    if len(names) <= MAX_DEPENDENCY_NAMES and len(json.dumps(names, ensure_ascii=True)) <= MAX_DEPENDENCY_JSON:
+        return names
+    return None
+
+
 def preview_inventory(record, label):
     """Expose the successful, already parsed page without artifact transport."""
     if (record.get("schema") != INVENTORY_SCHEMA or
@@ -76,6 +85,12 @@ def preview_inventory(record, label):
     valid = (all(type(v) is int for v in (total, offset, limit)) and
              total >= 0 and 0 <= offset <= 1000000 and 1 <= limit <= 32 and
              isinstance(rows, list) and len(rows) == max(0, min(limit, total - offset)))
+    scope = page.get("scope", "all")
+    if scope == "noninternal":
+        unfiltered = page.get("unfiltered_total")
+        valid = valid and type(unfiltered) is int and unfiltered >= total and record.get("inventory_scope") == scope
+    else:
+        valid = valid and scope == "all" and "unfiltered_total" not in page and record.get("inventory_scope", "all") == "all"
     if valid:
         end = offset + len(rows)
         expected_next = end if end < total else None
@@ -98,17 +113,26 @@ def preview_inventory(record, label):
     if any(rows[i-1]["name"] >= rows[i]["name"] for i in range(1, len(rows))):
         emit(dict(manifest=label, inventory_preview="invalid-page"))
         return
-    emit(dict(manifest=label, inventory_page=dict(total=total, offset=offset,
-              limit=limit, next_offset=expected_next, rows=len(rows)),
+    summary = dict(total=total, offset=offset, limit=limit, next_offset=expected_next, rows=len(rows))
+    selector = "@inventory"
+    if scope == "noninternal":
+        summary.update(scope=scope, unfiltered_total=unfiltered)
+        selector = "@inventory-noninternal"
+    next_selector = f"{selector}:{expected_next}:{limit}" if expected_next is not None and expected_next <= 1000000 else None
+    emit(dict(manifest=label, inventory_page=summary, next_inventory_selector=next_selector,
               scope="navigation-only; complete types and axioms in manifest"))
     for index, row in enumerate(rows, offset):
         name = row["name"]
         ty = row["type"]
+        axioms = bounded_exact_names(row["axioms"])
+        universes = row.get("universes")
+        universes = bounded_exact_names(universes) if isinstance(universes, list) and all(isinstance(n, str) for n in universes) else None
         emit(dict(manifest=label, inventory_row=index,
                   name=name if len(name) <= MAX_NAME else None,
                   name_omitted=len(name) > MAX_NAME, kind=row["kind"],
                   private=row["private"], simple_nonprivate_name=row["simple_nonprivate_name"],
-                  axiom_count=len(row["axioms"]), type_preview=ty[:240],
+                  axiom_count=len(row["axioms"]), axioms=axioms, axioms_omitted=axioms is None,
+                  universes=universes, universes_omitted=universes is None, type_preview=ty[:240],
                   type_preview_truncated=row["type_truncated"] or len(ty) > 240))
 
 

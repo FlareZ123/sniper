@@ -15,7 +15,7 @@ on:
         default: ''
 
       audit_declarations:
-        description: Optional named audit (1-16 names) or '@inventory[:OFFSET:LIMIT]' for exact local theorem/axiom discovery
+        description: "Named audit (1-16 names) or @inventory / @inventory-noninternal[:OFFSET:LIMIT]; inventory limit 1-32, no allowlist"
         required: false
         type: string
         default: ''
@@ -30,7 +30,7 @@ on:
         type: string
         default: ''
       audit_allow_axioms:
-        description: Optional comma-separated exact allowed axiom names; default empty
+        description: "Optional comma-separated exact allowed axiom names; leave empty for inventory"
         required: false
         type: string
         default: ''
