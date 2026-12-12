@@ -1,0 +1,7 @@
+# Steinerberger TR1520 §5 — maximal unrestricted-switch escape length
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/steinerberger-switching-escape/README.md)
+**Result:** The supremum over smooth nonvanishing fields of the minimum escape length is √2, already for globally smooth unit fields; no individual smooth field attains it.
+**Proof:** [Complete A72 manuscript](../../problems/steinerberger-switching-escape/im-results/sharp-smooth-escape-agent72.md) (exact blob fd0748b3f33bb2cdcade393b2b466a7dfd40ce99).
+**Checks:** Two nonauthor mathematical reviews pending. March 2016 TR1520 §5 indexed primary text and mirror inspected; direct PDF/screenshot unavailable. Later arXiv version omits the toy section. Independent source-version/open-status and external priority decision pending; no verified-count credit.
