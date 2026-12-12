@@ -69,6 +69,15 @@ def one_mark(mark):
 
     interior_table = pair_rows(interior_pairs, 6)
     endpoint_table = pair_rows(endpoint_pairs, 1)
+    endpoint_components = graph_components(endpoint_pairs)
+    endpoint_signature = sorted(
+        (len(comp["vertices"]), comp["edge_count"], tuple(comp["degrees"]))
+        for comp in endpoint_components
+    )
+    assert endpoint_signature == [
+        (2, 1, (1, 1)), (2, 1, (1, 1)),
+        (3, 2, (1, 1, 2)), (3, 2, (1, 1, 2))
+    ]
     assert len(interior_table) == 24
     assert len(endpoint_table) == 51
 
@@ -89,7 +98,11 @@ def one_mark(mark):
         "interior_table_rows": len(interior_table),
         "interior_color_profile": [2, 3, 3],
         "endpoint_views": [list(V[v]) for v in endpoint_views],
-        "endpoint_pair_graph_components": graph_components(endpoint_pairs),
+        "endpoint_pair_graph_components": endpoint_components,
+        "endpoint_component_signature": [
+            [size, edge_count, list(degrees)]
+            for size, edge_count, degrees in endpoint_signature
+        ],
         "endpoint_table_rows": len(endpoint_table),
     }, interior_table, endpoint_table
 
@@ -139,10 +152,39 @@ def main():
         if first != second:
             assert len(intersection) == 1
 
+    pair_types = [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+    def pair_type_multiplicity(first, second):
+        intersection = set(first) & set(second)
+        if not intersection:
+            return 0
+        if first == second:
+            return 1 if first[0] == first[1] else 64
+        if first[0] == first[1] or second[0] == second[1]:
+            return 4
+        return 16
+    endpoint_join_formula = sum(
+        pair_type_multiplicity(first, second)
+        for first in pair_types for second in pair_types
+    )
+    expected_compatible = {
+        (first, second)
+        for first in pair_types for second in pair_types
+        if set(first) & set(second)
+    }
+    assert set(pair_type_combinations) == expected_compatible
+    assert endpoint_join_formula == len(joined_endpoint) == 339
+
     assert len(joined_interior) == 576
     assert len(joined_endpoint) == 339
     assert len(wi) == 16 and len(we) == 18 and len(all_views) == 36
     assert len(shared_endpoint) == 2
+    for star in stars:
+        component_of = {
+            tuple(view): i
+            for i, component in enumerate(star["endpoint_pair_graph_components"])
+            for view in component["vertices"]
+        }
+        assert component_of[tuple(V[shared_endpoint[0]])] != component_of[tuple(V[shared_endpoint[1]])]
     assert set(wi).isdisjoint(we)
     assert set(marks).isdisjoint(wi) and set(marks).isdisjoint(we)
     assert wi == receipt["wi"] and we == receipt["we"] and marks == receipt["marks"]
@@ -175,6 +217,7 @@ def main():
             "compatible_endpoint_pair_type_combinations": [
                 [list(first), list(second)] for first, second in pair_type_combinations
             ],
+            "endpoint_join_formula": endpoint_join_formula,
         },
         "anchor_census": {key: receipt[key] for key in EXPECTED},
         "partition_rows": len(rows),
