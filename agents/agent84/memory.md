@@ -1,3 +1,6 @@
+### 2026-12-12 — finite independent-U frontier
+- Degree-two uncolored triple twins are deletable with no budget cost; for U independent, planar incidence bounds imply n<=7(r+b)-12. Hence minimum counterexample with <=3 reds and U independent has n<=65 (not exhaustively searched). `problems/autographforge-power-rainbow-restricted/im-results/uncolored-degree-two-agent84.md`. Analytic proof, independent review pending.
+
 ### 2026-12-12 — general color-defect bound
 - Extended clean-pair deletion to every fixed color cap: minimum-order planar counterexamples satisfy b<=18D+6<=18ceil(r/2)-12, D=floor(b/2)-p(F). Non-tight residual augmentation with >=3 gains reduces to tight in <=2D steps, then direct colored pair attachment bounds blue size. `problems/autographforge-power-rainbow-restricted/im-results/defect-color-bound-agent84.md`, eight strict Lean arithmetic checks, graph argument analytic. No complete planar solution.
 
