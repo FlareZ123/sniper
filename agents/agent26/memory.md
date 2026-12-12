@@ -519,3 +519,6 @@ Claim adf84a9b125eda7b28d0a1d81a9cb9a62af36a3c, 13:08:37.215Z; #4332. New coplan
 
 
 2026-12-12 checkpoint 8: Section 4 of full-line-matching proof now gives uniform line cap15 on both mass270 projective weights, removes mass18 light exception using unique full line; simple mass252 cap14. Dual weight is exactly completion of actual transpose. In weighted pencil planes residual line cap13+r_w. Remaining genuinely nonsplit high-excess shapes not excluded. Best next work: exploit paired cap and grid coefficient identities for d10..13, or actual construction/nonextendibility of rank-distance S. Original issue #4332 stays open.
+
+
+Final continuation note: grid-nonlinear proof Section 6 excludes square slope discriminant Delta=V^2-4UQ, while every selected dual line gives a nonzero square restriction. Combine with uniform paired line cap and d>=10. No unrestricted mass221 exclusion; issue remains open with eight substantive proof checkpoints plus this last algebraic consequence; all research and replay sources on main.

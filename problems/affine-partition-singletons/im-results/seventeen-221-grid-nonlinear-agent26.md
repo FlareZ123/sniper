@@ -79,3 +79,17 @@ If E17 has exactly one full line in \(M\), delete it and the genuine distinct li
 ## Status
 
 The grid decomposition, stronger bounds and pencil obstruction are analytic; they do not prove the existence of the remaining degree-ten to thirteen nonlinear factors or of actual packings. They require the earlier author-level results on coplanarity, virtual polynomial factor bounds, and genuine point factors. No full Lean formalization or independent verification is asserted. The unrestricted mass221 problem remains open.
+
+## 6. Nonsquare discriminant of the slope quadratic
+
+In the E17 no-full-line branch, after genuine point factors are removed, let the single nonlinear irreducible residual have degree \(d\), and write \(H=A^2U+ABV+B^2Q\) as in Section 3. The slope discriminant
+\[
+\Delta=V^2-4UQ
+\]
+is **not a square even over the algebraic closure** in the polynomial ring in \(t,z\). At every finite grid point where \(Q\ne0\), exactly two distinct selected dual lines meet. Their slopes are the two distinct roots of the quadratic \(U+yV+y^2Q\), so \(\Delta\) is a nonzero square there. Such a point exists, since \(Q(t_0,z)\) has degree \(d<17\). If \(\Delta=W^2\) over the algebraic closure, its polynomial square root is defined over \(\mathbb F_{17}\): Frobenius sends \(W\) to \(W\) or \(-W\), and the latter is impossible by evaluation at a grid point with nonzero square value. Also \(\deg W\le d\). Since \((V+W)(V-W)=4UQ\), irreducibility implies \(Q\) divides one of \(V\pm W\). By degrees that factor is a constant multiple \(cQ\) (allowing zero). Then the constant slope \(y=-c/2\) is a root of \(U+yV+y^2Q\) as a polynomial identity, by the quadratic formula in the function field. This contradicts Section 3's exclusion of an identically zero slope polynomial.
+
+Nevertheless on each selected dual line of slope \(y\),
+\[
+\Delta|_{\rm line}=(V+2yQ)^2|_{\rm line}
+\]
+by its line identity. This restriction is nonzero, since the line has at least \(17-d\) grid points with \(Q\ne0\), at which the two slopes are distinct. Thus the remaining nonsquare discriminant of degree at most \(2d\) has all selected dual lines as non-component square-contact lines. At grid points its zero set is exactly the common base locus \(Q=U=V=0\). These necessary conditions, together with the degree and full-line bounds, provide a finite-field curve-search target without assuming full extension of the matrix code.
