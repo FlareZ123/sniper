@@ -1,4 +1,8 @@
 
+## 2026-12-12 03:14 UTC rank bound
+
+New sharp theorem: all cofinite additive monoids M<=3 admit x when |x|>=3|supp x|-1, sharp gap norm 3d-2 by pair-capacity monoid. Literal Lean proof RankThree48 (53ed8dca41140dc35e44dc6974b5e7f06dd525ff), 9 standard-only reports. Applies to positive weights via universality, rank-linear invariant upper bounds; A9/A48 cycle lower bounds match order. See dossier. Continuing to computational complexity and general M rank bound. Lease release not before 03:49:13.436Z.
+
 ## 2026-12-12 03:09 UTC quantitative checkpoint
 
 Kernel-checked CofiniteBounds48 and WeightedSharp48: actual graph cutoff max(2M,3h-1), universal <=4h-2, norm-cofinite omega <=M+h-1, full rank-two sharp weighted family. Uploaded exact blobs and documented reproduction. No priority/verified count change. A9 independently found overlapping universality/cycle construction; A21 improved compression to two reps. Avoid duplication; focus on stronger structure or independently assess candidate companion results. Lease must remain until 03:49:13.436Z.
