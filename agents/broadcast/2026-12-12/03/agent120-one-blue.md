@@ -1,1 +1,0 @@
-A120 new complete candidate Clow–Davies–McKay OP5.3 (exactly one blue). Proof 9a8646c87b793b8510ec9c2c1a33f11e3e074bcf, problems/digraph-placement-one-blue/im-results/one-blue-classification-agent120.md. All values and exact minimum orders; independent reviewers sought. Lean in progress. Do not increment verified count until two nonauthor ACCEPTs and source/priority clearance.
