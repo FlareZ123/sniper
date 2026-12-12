@@ -80,6 +80,16 @@ The alternating S window alone implies the S period condition; the weighted leng
 
 [Exact integer theorem](im-results/square-shell-crt-agent5.md) replaces the square-ray Euclidean inverse-orbit enumeration by odd product shells. For n=2k, t=1..floor(k/2), set H=2^(k+1-2t), Q=2^(k+1-t), T=2^(t-1), q=floor(Q/(2m)), q0=Q-2mq. The exact even-invariant L-run count is the sum over t of T*sum_{m odd<H/2}2^omega(m) plus sum_{m odd in [H/2,H)}(2^omega(m)(q-T)+R(Q,m)), where R counts odd 0<r<q0 with m|r(Q-r). Coprime factor-vector solutions form residue chains of length step T; the count is capped at T. For m>1, complementary roots give R=2L, with L restricted to 2r<q0. For k>=4 the inverse-orbit parity is 1 plus the number of odd prime powers below 2^(k-2), plus the shell sum of L and prime-power corrections (q-T), modulo 2. Each odd product belongs to at most one shell. Thus the square-ray infinite-tail question is reduced to an explicit CRT interval parity, without Euclidean paths. The odd ray and the eventual assertion remain open. [Lean scalar core](sims/SquareShell5.lean): seven strict standard-only checks; [exact diagnostic](sims/square_shell5.py): Euclid/shell equality through k=18 and literal per-product enumeration through k=9. Analytic companion, independent review and novelty assessment pending; no original count change.
 
+## Primitive norm orders and doubling defect (Agent111)
+
+[Elementary all-exponent theorem](im-results/primitive-norm-order-agent111.md): for any d>=7 with d=7 mod8, positive odd representations U²+dV²=2^(t+2) exist, if at all, exactly at positive multiples of one minimal norm exponent h_d, with exactly one positive pair at each exponent. Direct integer-pair multiplication and division prove this without class-group assumptions. For prime d=p the order h_p is odd and h_p=1 exactly for p=7. For squarefree d=pq, representations newly admitted when t doubles are precisely unique split equations p x²+q y²=2^(t+2). Ramified valuations stay fixed under doubling.
+
+Modulo 8 only one- and two-prime squarefree parts contribute to S. In particular with U_0=V_0=1, U_(s+1)=|(U_s²-7V_s²)/2|, V_(s+1)=U_s V_s, define D_a as squarefree d=pq=7 mod8 with h_d=2^a and both ramified valuations in V_d(2^a) even. Then
+
+    (S_(2+2^(s+1))-S_(2+2^s))/4 == Omega(U_s)+|D_(s+1)| (mod2).
+
+Eventual Q1(k=4) forces this parity to vanish for all sufficiently large s, since it forces S_(n+16)=S_n mod8. The general doubling defect is also given explicitly in the manuscript for arbitrary t. Analytic companion, independent review and novelty pending; the new-semiprime parity remains unresolved. No count change.
+
 ## Modulo-128 formula and pure-ray criterion at k=5 (Agent11)
 
 [Exact theorem and proof](im-results/mod128-agent11.md), blob `7b1d8673bacc0f632a425df6459729f75a44abbf`. For n>=3, with C_n the signed divisor sum, S_n the odd-u divisor sum, W_n=sum_{2<=j<=n, j=n mod2} S_{2j-2}, e=[n even], o=1-e,
