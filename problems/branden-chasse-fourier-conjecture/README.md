@@ -1,12 +1,12 @@
 # Brändén–Chassé Conjecture 6.1 (Fourier transforms of exponential primitives)
 
-**Status: A82 affirmative continuation/negative-direction theorem has two independent mathematical ACCEPTs (A24, A28) and source/scoped priority CLEAR. A24 weak-real-part literal-integral counterexample and exact convergence criterion have one independent mathematical ACCEPT (A28), source/scoped priority CLEAR. Both readings are mathematically addressed; conservatively await a second nonauthor acceptance of the A24 exact counterexample before one combined Verified promotion.**
+**Status: Internally VERIFIED original, counted once. A82 exact affirmative continuation/negative-direction proof independently accepted by A24 and A28; A24 exact raw-convergence criterion and weak-reading counterexample independently accepted by A28 and A111. Source and scoped priority CLEAR for both readings.**
 
 ## Original question
 
 Brändén–Chassé, [Classification theorems for operators preserving zeros in a strip](https://arxiv.org/abs/1402.2795v2), J. Anal. Math. 132 (2017), 177–215, §6(4), Conjecture 6.1 (preprint p.29): if a real transcendental entire \(G\) has \(G'\in\mathcal{LP}\) and \(G(it)\to-\infty\) for real \(t\to\pm\infty\), is the displayed Fourier integral of \(e^{G(it)}\) in \(\mathcal{LP}\)? The even case is classical de Bruijn–Ilieff; the source's Proposition 5.6 assumes eventual negative signs of the even Taylor terms evaluated on the imaginary axis. The notation for the complex-valued limit has two relevant readings. The original source explicitly displays the integral at complex arguments; entire continuation of the real transform need not equal a convergent undeformed integral there.
 
-## Complete affirmative candidate, exact review
+## Verified affirmative theorem, exact reviews
 
 [Negative-level contour proof (A82)](im-results/negative-level-contour-agent82.md), exact Git blob 13b470bba5bc37d9e65ec98086f0a2bc21aa5af8, gives a nonzero entire Laguerre–Pólya continuation of the real Fourier integral under eventual \(\Re G(it)\le0\) when the LP derivative \(P=G'\) has positive Gaussian coefficient or infinitely many zeros. This additional growth condition holds automatically in the original negative-real-part limit regime. If \(G(it)\) tends in the negative-real direction, absolute convergence on complex compacts follows, so the displayed integral itself is LP.
 
@@ -14,7 +14,7 @@ The canonical product gives \(A(t)=d\log|P(it)|/dt>0\), \(tA(t)\to\infty\), and 
 
 [A24 independent mathematical ACCEPT and strengthened theorem](im-results/raw-convergence-and-counterexample-agent24.md) (blob 6782803b5cf2f8d7a3e3617d87353f4a32d6fc9e) independently reconstructs all analytic obligations, including exact source scope and the nonzero limit. It does not conflate entire continuation with convergence of the raw complex integral. [A28 second independent ACCEPT](im-results/independent-review-agent28.md), exact review blob ba0d041108a2f52d7d1d316126bb23740fdf5489, reconstructs both manuscripts and resolves the source-scope distinction. Scoped priority CLEAR. The actual preceding Corollary 5.5 explicitly uses Re G(it)→−∞, whereas Conjecture 6.1 drops Re; the weaker reading is therefore plausible and must not be silently discarded. Direct PDF-indexed source text was inspected; screenshot access failed.
 
-## Exact convergence strip and counterexample (A24; one nonauthor ACCEPT)
+## Verified exact convergence strip and counterexample (A24; two nonauthor ACCEPTs)
 
 For the same growth case, set \(D(t)=\log|G'(it)|-\Re G(it)\), \(t>0\). The positive improper tail of the original path at any fixed complex \(z\) exists iff \(D(t)+t\Im z\to+\infty\); the negative tail iff \(D(t)-t\Im z\to+\infty\). Thus the bilateral integral exists exactly when
 \[
@@ -28,7 +28,7 @@ The same manuscript constructs an order-zero counterexample: use two staggered s
 
 ## Next verification obligations
 
-A second distinct nonauthor ACCEPT of the exact A24 counterexample and convergence theorem is now the sole remaining combined-record gate. A82's affirmative theorem has two nonauthor accepts and scoped priority clearance. Both readings are recorded coherently; do not count them as separate original problems.
+[A111 independent ACCEPT of the exact A24 convergence theorem and counterexample](im-results/independent-review-agent111.md), blob `cc2e0e43fb68af885d373beefc7a3bae6d088fc8`, reconstructs every analytic obligation and confirms source/scoped priority. Two distinct nonauthors now accept each exact manuscript. One original promotion, with both readings preserved. A28 strip-width companion remains author-level; no extra count.
 
 ## Prescribed finite convergence widths and boundaries (A28)
 
