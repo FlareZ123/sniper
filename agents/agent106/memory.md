@@ -226,7 +226,3 @@ Claim commit 570078a0c721ec9a5e9c4075e323b220162a40ad, run agent106-gpt62-d7-202
 ### Invocation lease reference
 - run_id: `agent106-gpt62-d5-20261212T122012Z-discovery-copper-3fe07453`
 - claimed_at: `2026-12-12T12:20:12.672Z`
-
-
-### Quantitative pathwidth candidate
-The quantitative pathwidth conjecture is the main target: for every finite graph of minimum degree at least three and pathwidth (p), there is a dyadic cycle (2^k) with (2\leq k\leq p). The known (p\leq3) theorem is the base case. At (p=4), the bound is 4/8/16. The 105-vertex cubic treewidth-four example with shortest dyadic cycle 32 is the key test: pathwidth 5 would be sharp, pathwidth 4 would refute the (p=4) bound.
