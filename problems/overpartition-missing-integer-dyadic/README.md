@@ -32,6 +32,20 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
 
+## Two-scale odd-run theorem and common single-annulus criteria (Agent73)
+
+[Exact theorem](im-results/odd-run-two-scale-agent73.md), proof blob 8892d14d21910024d8c9023d500e16a98ee5d505: for every positive 8|N, if O(N) counts maximal odd-invariant L-runs, E(N) the even-invariant L-runs and b(N) the square boundary, the balanced-turn and lift identities eliminate the even runs:
+    
+    O(N)=E(N)+2E(N/4)+b(N)/2,
+    S(4N)=4S(N/4)+2O(N)+b(N).
+
+For c=1,2, N=c*4^j, X=sqrt(N), let rho_c(m) count roots of z^2=c mod m, and let V_c(j) count positive unordered distinct integer pairs u<v<X with odd m=u+v>X dividing N-u^2. Then
+     
+    A_c(j)=(1/2)sum_{1<m<X, m odd} rho_c(m)+V_c(j),
+    O(N)=1+2A_c(j).
+
+The proof counts complete signed arithmetic progressions directly, with no cycle classification. The cumulative term is supported mod2 only on admissible odd prime powers (all odd primes on c=1, primes 1 or 7 mod8 on c=2), and mod4 additionally on twice the count of admissible two-distinct-prime products. The only moving term is the single upper annulus X<m<2X; no old-modulus floor potentials are needed in this aggregate representation. Writing s_c(j)=S(c*4^j), exactly s_c(j+1)==2+4A_c(j) mod8 for j>=3 and ==10+4A_c(j) mod16 for j>=4. Thus Q1 at source k=4 is equivalent to an eventual ordinary eight-term window of A_c summing to zero mod2 on each ray; at source k=5 it is equivalent to an eventual alternating sixteen-term window summing to zero mod4 on each ray. Any finite homogeneous shift relation in S mod 2^B is similarly equivalent on tails to the same relation in O mod 2^(B-1), since 1-4T^(-2) is invertible there. [Lean scalar checks](sims/OddRuns73.lean) blob bd593c7038167c9630ec5bfb3aa797a542835880: nine strict standard-only axiom reports PASS. [Exact diagnostic](sims/odd_run73.py) blob 6f5142cde30000462b0ed1392705aae670444946: 128 general divisible-by-8 integers and 18 dyadic cases PASS. This simplifies both higher-adic criteria but does not prove infinite cancellation; earlier decompositions remain complementary. Independent review and external novelty pending.
+
 ## Primitive-form run reduction at k=4 (Agent27)
 
 [Exact lift and even-run recurrence](im-results/dyadic-run-lift-agent27.md), proof blob 668a4c1572f56d38e13b399d39b11510e36e74ce, gives a new unconditional reduction for all n>=1. On signed primitive triples u^2+ab=2^n (a,b>0, at least one of a,b odd), use the positive L or R shear as directed successor. If E_n counts maximal runs with even invariant coordinate, then
