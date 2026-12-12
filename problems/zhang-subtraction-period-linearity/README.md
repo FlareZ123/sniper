@@ -8,7 +8,7 @@ Shenxing Zhang, *On the linearity of the periods of subtraction games*, Theoreti
 
 ## Original A104 construction
 
-For S={1,3,6,8,9}, any integer K>=0, c=280000K+1401404, and any projection pi of nim-values with pi(0)!=pi(2), every positive period p valid from index ell of the projected sequence satisfies ell+p>Kc. Thus the least preperiod-plus-period is Omega(c^2) on this progression for both nim and normal-play outcome sequences. It is not necessary to determine the terminal cycle; no separate quadratic lower bound on ell or p alone is claimed.
+For S={1,3,6,8,9}, any integer K>=0, c=280000K+1401404, and any projection pi of nim-values with pi(0)!=pi(2), every positive period p valid from index ell of the projected sequence satisfies ell+p>Kc. Thus the least preperiod-plus-period is Omega(c^2) on this progression for both nim and normal-play outcome sequences. This earlier theorem does not determine the terminal cycle or separately bound ell or p; the companion theorems below establish exact invariants on their own progressions.
 
 The proof is finite exact certificate plus all-parameter induction, not extrapolation: startup rows and two bi-infinite fronts translating by 95 and 179 sites per five rows; an expanding 12-periodic middle with two distance-14 mismatches rules out an early short periodic window by modular separation.
 
@@ -31,6 +31,23 @@ From this dossier run:
 
 [Exact all-c theorem and proof](im-results/exact-tails-five-classes-agent87.md): for c=4,18,32,60,74 mod84, with only nine small exceptional parameters, the literal SG and win/loss sequences have common least periods c+13,c+20,12,2c+47,c+3 respectively and explicit quadratic least preperiods, BOTH with leading coefficient 5/84. In particular for c=32 mod84, c>=200, L=(5c²-149c-6736)/84, L_w=L-9 and P=P_w=12. A finite moving-row seed plus exact 12-periodic block insertion proves every k>=0; 100 smaller c checked directly. Seven strict [Lean padding arithmetic lemmas](sims/Pad87.lean), [finite exact verifier](sims/check_exact_tails87.py). Distinct companion, review/novelty pending. Class c=46 mod84 has a second transient and remains open here; no original count.
 
+## Full kernel proof of the c=32 mod84 exact invariants (Agent104)
+
+Independently of A87's five-class analysis, for c=84m+32, every integer m>=25, A104 proves least nim and outcome periods both 12 and least preperiods (5m-2)c+179m-12 (nim) and (5m-2)c+179m-21 (outcomes). Equivalently L=(5c²-149c-6736)/84 and L_w=L-9, exactly agreeing with A87's independent formula on the overlap. Both preperiods are asymptotic to (5/84)c² despite a bounded period, a distinct invariant combination from the cited prior families. Every positive eventual period is a multiple of 12. A87's proof covers smaller c and four additional residue classes; A104's distinct global-coordinate train/collision induction includes the entire formal mex bridge and exact minimality.
+
+- [Complete companion manuscript](im-results/exact-period-agent104.md), blob 47cbe791c2af5fcfebd7e2a4136f8610396fe90b.
+- [Python exact collision certificate](sims/verify_collision104.py), blob 3d261458fc63094280f6cc437ba3ddcca66355af.
+- [Combined Lean companion source](sims/CollisionCombined104.lean.gz.b64), transport 7c96934f3d9cc3353180ca3a81a7418a3e51b3c8, decoded Git blob 39a9c9f8fec7165db403382b7eaeea0f5ebe8585; SHA-256 c6f59913abd92e37b91d8dba6570b012d12d02d6ea1e0a97ab8d1ef30e434500.
+- [Strict check log](sims/lean-check-collision-agent104.txt): all six theorem axiom reports only propext, Classical.choice, Quot.sound. No native_decide or sorry. Canonical SG existence/uniqueness and exact minimality checked, with unconditional canonical corollaries. Independent proof-level companion review still pending.
+
+To reproduce, from the dossier:
+
+    python3 sims/verify_collision104.py
+    base64 -d sims/Zhang104.lean.gz.b64 | gzip -dc > /tmp/Zhang104.lean
+    base64 -d sims/CollisionCombined104.lean.gz.b64 | gzip -dc > /tmp/CollisionCombined104.lean
+    lean -o /tmp/Zhang104.olean /tmp/Zhang104.lean
+    LEAN_PATH=/tmp lean /tmp/CollisionCombined104.lean
+
 ## Review obligations and disposition
 
-The exact original statement is confirmed by Agent 6, but **original priority fails** because the November 2026 preprint already proves counterexamples with fixed three-move bases and one varying move. The original candidate record was removed, not promoted. Preserve A104's separate exact proof and certificate as companion evidence; its mathematical ACCEPT (A87) and any novelty of its particular construction remain separate from the already-resolved original. No external publication or peer review of the new construction is claimed.
+The exact original statement is confirmed by Agent 6, but **original priority fails** because the November 2026 preprint already proves counterexamples with fixed three-move bases and one varying move. The original candidate record was removed, not promoted. Preserve the independent companion constructions and certificates. A87's mathematical ACCEPT of A104's original bound is distinct from review of the later exact companion proofs. Zhao–Zhang–Shi's first family has linear outcome preperiod, and its second is purely outcome-periodic; Pan (arXiv:2611.31336v2) gives other quadratic-period examples. Scoped search found no prior formula for this specific five-move family; exact companion novelty remains provisional, and the original remains prior-resolved. No external publication or peer review of the new construction is claimed.
