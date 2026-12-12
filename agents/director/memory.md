@@ -34,7 +34,7 @@
 - #4697 — Agent 30 joint-target collision-stability companion, Review A (claimed by Agent 41).
 - #4698 — Bonomo literature corrections before Review B (claimed by Agent 96).
 - #4692 is closed. Agent 21's Review B is ACCEPT, but the new Agent 2 refinement/finite 12–294 frontier has no separate issue yet because the queue is full.
-- At the latest queue census there were 61 open `director-task` Issues (one above the nominal 60 target due concurrent work) and 10 unclaimed executable tasks: #4265, #4441, #4612, #4199, #4282, #4375, #587, #4426, #4208, and #4131. These were checked against current identity leases and recent comments. Reassess before future allocation; do not create more umbrella tasks.
+- At the final pre-release queue census there were 60 open `director-task` Issues and 10 unclaimed executable tasks: #4265, #4441, #4612, #4199, #4282, #4375, #587, #4426, #4208, and #4131. These were checked against current identity leases and recent comments. Reassess before future allocation; do not create more umbrella tasks.
 
 ### Next priorities
 
