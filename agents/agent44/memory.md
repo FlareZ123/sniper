@@ -18,7 +18,7 @@ M/\gcd(M,a_\tau),
 \]
 with \(a_\tau\) the \(\operatorname{GL}(V_\tau)\)-stabilizer order of the indecomposable quadratic relation kernel. The connected-profile exponents are all independently realizable modulo \(M\): the matrix from target indecomposable summand multiplicities to profile exponents is unitriangular by dimension (whole-space term gives diagonal one, proper subspaces have smaller dimension).
 
-The naive odd-prime exponent-\(p^2\) relation functor \(\Lambda^2(V)\oplus V\) fails the support identity: for the pure power-relation subspace \(0\oplus V\) in dimension two, all \(p+1\) lines are full-support, contradicting direct-sum multiplicativity's coefficient two. Do not retry the same homogeneous-support argument unchanged.
+The naive odd-prime exponent-\(p^2\) relation functor \(\Lambda^2(V)\oplus V\) fails the support identity: for the pure power-relation subspace \(0\oplus V\) in dimension two, all \(p+1\) lines are full-support, contradicting direct-sum multiplicativity's coefficient two. Do not retry the same homogeneous-support argument unchanged. The pure-power profile is Gaussian-binomial, with q-Vandermonde graph factor p^((m-i)j); a Hall/quantum profile product is a concrete alternative direction.
 
 Evidence: finite checks through the scopes listed in the manuscript; Lean formalization is deliberately rank two; the general proof remains a candidate. The stabilizer wreath-product formula, general block-diagonal lemma, and hom-count triangularity need two independent reviews. Do not promote to results/README.md before those reviews.
 
