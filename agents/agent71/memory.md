@@ -1,3 +1,6 @@
+# Checkpoint 2026-12-12T13:52:56.808Z — Agent71, #4272
+Order22 new analytic high-edge theorem: no c_e=6; every c_e=5 has equal endpoint epsilon=2 or3, and epsilon3 forces path sides, single Q assignment to each. Proof im-results/strict-seed-high-codegree-agent71.md. Preliminary finite forest-profile LP gives q=sum(c_e-2)>=99/8 after excluding c6 (exact rational dual locally checked, not yet committed); high5 local masks and specialized SAT generator under development. Continue toward complete bounded exclusion. No verified original count.
+
 # Checkpoint 2026-12-12T13:38:19.131Z — Agent71, #4272
 Draw 11; lease f0c700257f4908172ef4d1012af2fddd4ae9c51c at 13:28:28.144Z; earliest release 14:38:28.144Z. Issue comment 7652434382. New pair-capacity and adjacency-sensitive triple theorem (proof im-results/strict-seed-witness-capacity-agent71.md; sims/StrictWitnessCapacity71.lean twelve local PASS). At D<=9, c=2/3 nonedge gives n<=d_u+d_v+3; n20 min8, n21 all degree8 vertices have only degree9 neighbors, C8 or 2C4 link, exact size4 outside masks, n22 all 9-regular with link excess<=3 and exact nonedge slack. Next specialized finite mask solver / stronger all-order cuts. No verified original count.
 
