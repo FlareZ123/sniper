@@ -198,7 +198,7 @@ The quotient-tree cases have the following explicit reductions:
   \[
   a_K-\frac{d_K}{2}\max(0,22-j_X)\le\frac{a_Kj_X}{22}=\chi_K(j_X).
   \]
-  These are the per-node bounds behind (QT_K).
+  These are the per-node bounds behind (QT_K); the exact difference factorizations for both (j_X\le22) and (j_X\ge22) are kernel-checked by small_node_charge_factor and large_deficit_charge_factor.
 - **Middle threshold \(K=24=d-2\).** The exceptional small nodes require the leaf / degree-two / branch-node count. With \(a=a_{24}\), \(b=11d_{24}\), \(v=a-b\), and \(\rho=(a+3v)/30\), the same count \(U\le L-2\) and chain-deficit argument as in the d=18 proof applies. The exact hypotheses \(v\ge\rho\), \(b\le26\rho\), the nonpositive degree-two coefficient, and \(v-\rho\le12\rho\) are all checked by middle_charges.
 - **Large thresholds \(K\ge26\).** Split node sizes at \(S_K,P_K\). The three ratios \(\alpha_K,\beta_K,\gamma_K\) bound the leaf, degree-two, and branch-node deficits, respectively. Their denominator positivity and the resulting truncated charge maxima are checked by high_profiles.
 
