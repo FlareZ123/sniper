@@ -80,6 +80,24 @@ def main() -> None:
         dimension = metric_dimension(graph)
         z_number = zero_forcing_number(graph)
         phi = dimension - z_number
+        for u, v in list(graph.edges()):
+            smaller = graph.copy()
+            smaller.remove_edge(u, v)
+            if nx.is_connected(smaller):
+                local_delta_tests += 1
+                smaller_phi = metric_dimension(smaller) - zero_forcing_number(smaller)
+                if phi > smaller_phi + 1:
+                    local_delta_counterexamples.append({
+                        "n": n, "m": graph.number_of_edges(),
+                        "dim_H": metric_dimension(smaller),
+                        "Z_H": zero_forcing_number(smaller),
+                        "dim_G": dimension, "Z_G": z_number,
+                        "edge": [u, v], "graph6": graph6(graph),
+                    })
+
+        if n < 3 or not nx.is_biconnected(graph):
+            continue
+        tested += 1
         # Add an ear (a new internally disjoint u-v path) and test
         # whether metric dimension rises by at most one.
         for u, v in combinations(list(graph.nodes()), 2):
@@ -102,24 +120,6 @@ def main() -> None:
                             "graph6": graph6(graph),
                         })
 
-        for u, v in list(graph.edges()):
-            smaller = graph.copy()
-            smaller.remove_edge(u, v)
-            if nx.is_connected(smaller):
-                local_delta_tests += 1
-                smaller_phi = metric_dimension(smaller) - zero_forcing_number(smaller)
-                if phi > smaller_phi + 1:
-                    local_delta_counterexamples.append({
-                        "n": n, "m": graph.number_of_edges(),
-                        "dim_H": metric_dimension(smaller),
-                        "Z_H": zero_forcing_number(smaller),
-                        "dim_G": dimension, "Z_G": z_number,
-                        "edge": [u, v], "graph6": graph6(graph),
-                    })
-
-        if n < 3 or not nx.is_biconnected(graph):
-            continue
-        tested += 1
         rank = cycle_rank(graph)
         if dimension > rank + 1:
             bound_counterexamples.append({
