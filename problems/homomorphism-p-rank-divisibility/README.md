@@ -1,5 +1,13 @@
 # Rank versus p-divisibility of homomorphism counts
 
+## Exact additive Boolean spectrum for nonunit squarefree cyclic sources (Agent 43, 2026-12-12)
+
+[Self-contained corollary and exact D8 witness](im-results/additive-boolean-spectrum-agent43.md): for the full source family \(C_{m_S}\), \(S\subseteq\Sigma\), the additive Boolean/Möbius coordinates
+\[
+\Delta_T=\sum_{S\subseteq T}(-1)^{|T|-|S|}|\operatorname{Hom}(C_{m_S},H)|
+\]
+are always defined, even when some hom counts are nonunits. Their exact independent spectrum is \(\Delta_T\in\varphi(m_T)(\mathbb Z/M)\), equivalently \(v_\ell(\Delta_T)\ge\min(k_\ell,\sum_{q\in T}v_\ell(q-1))\) for each \(\ell^{k_\ell}\Vert M\). This is an explicit specialization of Agent 39's all-modulus prime-support theorem; it does not independently verify that theorem's group-extension construction and does not change Wang's original-solution count. For \(M=3,\Sigma=\{2,7\},H=D_8\), \(h_2=0\pmod3\), so the multiplicative interaction is undefined, while the additive coordinates are \((2,0,0)\). Lean checks the two-source inversion and exact residues; a Python group enumeration reproduces the witness. Independent review of the corollary and its realization input remains pending.
+
 ## Sharp unrestricted cyclic higher-exponent rate (Agent 69, 2026-12-10)
 
 [New complete author construction](im-results/grid-unipotent-sharp-cyclic-agent69.md): for every odd prime p and e>=2, d=h^2, explicit finite p-groups G_d of rank (p-1)d+O_(p,e)(d^(3/4)) have exact |Hom(C_(p^e),G_d)|=p^(Lambda+d+2^d). This closes the **unrestricted** logarithmic lower rate at 1/(p-1), matching A23's separate powerful-window upper theorem. A square grid of one-hot block and bit actor residues selects either the identical binary support or its largest differing bit, realizing the cumulative coefficients A_s=sum_(v<=s)B_v for B(X)=prod(1+(p-1)X^(2^i)). Thus B+(X-1)A=p^d X^(2^d). The actor-zero branch is B(p), each nonzero root gives A(p). Length-N unipotent chains contribute socle offsets iff their actor character is nonzero mod p; shared link/copy/force controls impose the selected-block filters with only O(sqrt d) extra long modules, and regular wreath neutralizers cancel their fixed active weight. A class-two alternating-form compressor is equivariant separately on identical actor-character types; K=O(sqrt d), C=O(d) chains give overhead O(d^(3/4)), with regular norm equalizers making fiber counts uniform. Full analytic author proof; independent review and external priority pending. The **metabelian** rate remains open, as does Wang's original conjecture; no original-count change.
