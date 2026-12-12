@@ -26,7 +26,7 @@ def inputs():
     for test in data["tests"]:
         row, _ = check_test(test)
         rows.append(row)
-    assert len(rows) == 31
+    assert len(rows) == 29 + len(data["tests"])
     assert all(x[0] == "unified" for x in data["boxes"])
     return old, olddata, rows, data
 
@@ -83,16 +83,21 @@ def evaluate(d, old, olddata, rows, data, lam=F(0), q56=F(1,2), q80=F(1,2)):
             best,worst=gap,(a,b,y,src,low,gap)
         end=b
     assert end==YMAX
-    return best,worst
+    return best,worst,min(x[5] for x in olda.values()),min(x[5] for x in newa.values())
 
 
 def main():
     finite_ac_check()
     old,olddata,rows,data=inputs()
-    print("base D",F(*data["target"]),"boxes",len(data["boxes"]),flush=True)
+    print("base D",F(*data["target"]),"boxes",len(data["boxes"]),
+          "new tests",len(data["tests"]),flush=True)
     for d in (F(1413,200),F(707,100)):
-        gap,worst=evaluate(d,old,olddata,rows,data)
-        print("BASE",d,"min-gap",gap,"worst",worst,flush=True)
+        try:
+            gap,worst,od,nd=evaluate(d,old,olddata,rows,data)
+            print("BASE",d,"min-gap",gap,"worst",worst,
+                  "old/new dcap",od,nd,flush=True)
+        except AssertionError as e:
+            print("BASE ASSERT",d,repr(e),flush=True)
     target=F(707,100)
     qgrid=(F(1,4),F(1,2),F(3,4))
     lambdas=(F(1,20),F(1,10),F(1,5),F(1,2))
@@ -100,14 +105,19 @@ def main():
     for q56 in qgrid:
         for q80 in qgrid:
             for lam in lambdas:
-                gap,worst=evaluate(target,old,olddata,rows,data,lam,q56,q80)
-                rec=(gap,lam,q56,q80,worst)
+                try:
+                    gap,worst,od,nd=evaluate(target,old,olddata,rows,data,lam,q56,q80)
+                except AssertionError as e:
+                    print("SKIP",lam,q56,q80,repr(e),flush=True)
+                    continue
+                rec=(gap,lam,q56,q80,worst,od,nd)
                 if best is None or gap>best[0]: best=rec
                 if gap>0:
                     cert={"target":str(target),"lambda":str(lam),
                           "q0_56":str(q56),"q0_80":str(q80),
                           "minimum_gap":str(gap),
                           "worst_box":[str(x) for x in worst],
+                          "old_dcap":str(od),"new_dcap":str(nd),
                           "boxes":len(data["boxes"])}
                     (HERE/"joint50_a70_ac_augmentation.json").write_text(
                         json.dumps(cert,indent=2)+"\n")
