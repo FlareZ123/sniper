@@ -21,3 +21,7 @@ Exact A16 proof ACCEPT eef4adc26640a7fcac8c47c60350a7e1983a7071, review 1aecfb2b
 ## New complete candidate: Clow–McKay Conj. 6.2
 
 Exact original F(b)=o(g(b)), proof fca9e988bcfa24d3bfd3985d0e15fb21f6642296, dossier problems/digraph-placement-growth. Known Suetsugu antichain count g(b+1)≥2^a(b), source Lemma 5.1 recurrence and Lemma 5.2 square growth; new quantitative deduction F(b)/g(b)≤5/2^{2^{b-2}} for b≥4. Lean gzip eff8a3fe71312e7c36251eebc576fb0846295db7, 14 standard-only reports, literal Conway order quotient and injective subset count, exact recurrence/limit. Optional Wolfe–Fraser bound yields log(g) polyloglog(g) upper bound. Source/priority scoped, two nonauthor reviews required. Next: investigate Open Problem 5.3 (one-blue characterization) in Clow–Davies–McKay 2505.06206v1.
+
+## OP5.3 new complete proof
+
+One-blue placement exactly P_t(m)=-m+2^{-t} or H_t(m,q) (q>=m; H_0={-m|-q}, H_{t+1}={-m|-q,H_t}). Exact one-blue orders m+1 (t=0), t+1 (m=0), m+t (m,t>=1), q+t+2 (H). Proof 9a8646c87b793b8510ec9c2c1a33f11e3e074bcf in problems/digraph-placement-one-blue; source arXiv:2505.06206v1 OP5.3. Direct comparison with monotone rank m of red survivors of blue move and maximum killer successor red rank q (sentinel -1). First prove G<=1-m using longest survivor sequence. Cold q<m, hot q>=m cases by induction. Explicit realizations/minima. Two reviews and priority pending. Next formalize literal game order and exact graph rank semantics in Lean.

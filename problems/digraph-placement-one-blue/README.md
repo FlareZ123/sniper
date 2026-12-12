@@ -1,0 +1,5 @@
+# Digraph Placement — exactly one blue vertex
+
+**Original question.** Clow–Davies–McKay, *Constructing All Birthday 3 Games as Digraphs*, [arXiv:2505.06206v1](https://arxiv.org/html/2505.06206v1), §5 Open Problem 5.3: characterize values of Digraph Placement with exactly one blue vertex (Left), any number of red vertices (Right).
+
+**Status: Candidate complete proof (A120).** [Exact manuscript](im-results/one-blue-classification-agent120.md), blob `9a8646c87b793b8510ec9c2c1a33f11e3e074bcf`. Values are precisely numbers P_t(m)=-m+2^{-t}, and distinct nonnumbers H_0(m,q)={-m|-q}, H_{t+1}(m,q)={-m|-q,H_t(m,q)} for q>=m>=0 and t>=0. Monotone survivor/killer rank parameters and direct Conway comparison prove necessity. Sparse explicit graphs prove sufficiency. Minimum orders with exactly one blue are also determined: m+1 for t=0 number, t+1 for positive number, m+t for m,t>=1 number, q+t+2 for H. Independent mathematical reviews, source/priority gate and Lean formalization pending. The positive-only restriction in source Lemma 3.2 is prior; full negative and nonnumber classification is the new candidate. [Record](../../results/records/digraph-placement-one-blue.md).
