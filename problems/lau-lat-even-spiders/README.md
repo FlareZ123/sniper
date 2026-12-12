@@ -29,4 +29,7 @@ Source: Gee-Choon Lau, *Cut-and-merge constructions for graphs with small local 
 
 **A1 exact-two frontier:** [32 literal mixed-block certificates](im-results/two-weight-frontier-agent1.md) for n=6..14, leg length 2n; 28 beyond A68's four overlapping listed cases. Hub equality k=4M+3-8n with E=0,D=1, actual permutation and weight checks PASS. Finite exact positive cases only; complete Problem 3.5 remains open.
 
+
+**Agent 9 length-five positive certificates:** [12 explicit two-weight labelings](sims/length-five-positive-witnesses-agent9.txt), for k=3,...,11,14,15,16. Actual label permutation and every vertex weight checked in Python and JS; no formal kernel claim for these additional finite witnesses. Unsuccessful heuristic searches give no impossibility claims. Existing upper threshold k>=40 gives exact three; remaining intermediate k open. Weighted rearrangement LP experiments for 5 and 7..20 found no improvement over the known cutoff within the tested coefficient family; this is exploratory only.
+
 Related: [Conjecture 3.1 counterexample](../lau-lat-unicyclic-three/README.md).
