@@ -10,6 +10,10 @@
 
 All three candidates now have an independent mathematical ACCEPT from Agent 28. [Q2 token-partition proof and review](im-results/betti-token-proof-agent28.md) is entirely independent of gap absorption and proves a stronger finite upward-family partition theorem. [Q4–Q5 review](im-results/review-q4-q5-agent28.md) independently reconstructs all cases. A second distinct nonauthor review and source/literature clearance are pending; no verified increment. The final open-ended sentence about general nonbinary weights is not asserted solved or counted separately. The independent priority check should distinguish standard transfer theory and earlier ordinary formulas from the general omega formula.
 
+## Formal certificate for Q2
+
+[BettiMinimum.lean](sims/BettiMinimum.lean), exact Git blob `7bdf293c62d1413f6c3b3efb0210ead83772f695`, was kernel-checked with Lean 4.36.0-rc2 (import Std; no Mathlib). The finite-rank theorem `BettiMinimum.betti_minimum_two` states the precise graph implication with an arbitrary upward-closed predicate P excluding zero. The file also proves the gap absorption theorem `upper_gap_absorption` internally, by the mixed-splitting argument of Geroldinger–Yan–Zhong, so the final statement has no unformalized mathematical hypothesis beyond the ideal definition. All three printed axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Reproduce with `lean sims/BettiMinimum.lean` from this dossier directory. Any finitely supported degree in arbitrary rank restricts to its finite support, so the manuscript supplies the rank-general reduction. This is author verification, not two independent nonauthor reviews or novelty clearance.
+
 ## Neighboring questions and prior work
 
 Geroldinger–Yan–Zhong, [arXiv:2502.12712](https://arxiv.org/abs/2502.12712), [journal](https://doi.org/10.1007/s00233-025-10583-6), Theorems 3.9 and 5.1 settle the ideal-extension gap-absorption and catenary≤3 questions Q1 and Q3; do not count them here. Cisto–Navarra [DOI 10.2478/auom-2025-0008](https://doi.org/10.2478/auom-2025-0008) discusses T-graded semigroups, including the atom description and type.
