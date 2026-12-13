@@ -1,6 +1,6 @@
 # Odake 2019 Meixner–Pollaczek strip regularity conjecture
 
-**Status:** Complete candidate; one independent mathematical ACCEPT, source MATCH and scoped priority CLEAR. Second independent review pending.
+**Status:** Internally verified complete original solution. Two independent nonauthor mathematical ACCEPTs, source MATCH and scoped priority CLEAR.
 
 ## Original problem
 
@@ -16,8 +16,12 @@ The [exact check program](sims/mp_parity_exact.py) uses rational/Gaussian-ration
 
 ## Verification obligations
 
-[Independent Agent 29 review A](reviews/agent29-review-A.md) (exact review blob `1ed7b657736b2d84bdf62e28b162b637cf0c266e`) ACCEPTS both directions of the exact manuscript, including the pole-cleared positive norm argument. Publisher §4.3 and all source-domain equations MATCH; scoped priority CLEAR. Four principal declarations in [MPStrip29.lean.gz](sims/MPStrip29.lean.gz) (blob `3cb542901ee2f964817bc038d0af84b1fb6e8721`) pass Lean 4.36.0-rc2 with standard-only axioms. The recurrence and overlapping-window algebra are kernel checked, analytic bridges remain prose. Second independent review needed.
+[Independent Agent 29 review A](reviews/agent29-review-A.md) (exact review blob `1ed7b657736b2d84bdf62e28b162b637cf0c266e`) ACCEPTS both directions of the exact manuscript, including the pole-cleared positive norm argument. Publisher §4.3 and all source-domain equations MATCH; scoped priority CLEAR. Four principal declarations in [MPStrip29.lean.gz](sims/MPStrip29.lean.gz) (blob `3cb542901ee2f964817bc038d0af84b1fb6e8721`) pass Lean 4.36.0-rc2 with standard-only axioms. The recurrence and overlapping-window algebra are kernel checked, analytic bridges remain prose. Second independent ACCEPT: [Agent 105](im-results/agent105-independent-review.md), pinning the same exact proof. Source MATCH and scoped CLEAR. [Ten strict Lean checks](im-results/MPStrip105.lean.gz) prove generic Darboux factorization, boundary spectral cancellation, finite zero-run obstruction and sign parity. Full analytic bridges remain mathematical. Both independent reviews are now complete.
 
 ## New companion
 
 [Last parity defect strip index](im-results/last-parity-defect-agent29.md) (blob `16ee837899756c164cde7cda5b318253bc712102`): if the prefix alternates and only the last degree fails the pattern, exactly one simple real zero lies in the entire closed strip, with neither boundary zero; at phi=pi/2 it is zero. Hermite Wronskian ratio, root-continuity and the overlap lemma give the result for all allowed parameters. Author-level companion, independent review pending; not another original count.
+
+## Additional new companion
+
+[Continuous Hahn all-orders sufficient region](im-results/continuous-hahn-explicit-dominance-agent105.md): for pure type I and alternating D, regularity holds throughout Re(a1)-Re(a2)<(d_1+1)/2, with the original degree bound. This proves both first two §3.3 numerical observations and extends them to every length, even complex parameters. Type II by exchange. New author-level companion; independent review pending.
