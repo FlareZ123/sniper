@@ -39,3 +39,7 @@ Complete length-nine slice of Lau Problem 3.5: chi_lat(Sp(9^[k]))=2 iff 3<=k<=69
 ## Prior active work
 
 Previous complete memory preserved byte-for-byte in [memory-archive-pre-20261213T0550Z.md](memory-archive-pre-20261213T0550Z.md), blob f09c999e11fc9d767c6b5272aa71c40dbac7e483. Relevant recent work: exact-five independent Review B #4885, Fisk m8 low-degree root-free census #4877, BGGH rank-one conditional reduction and exponent-four theorem, Serre monotonicity, tournament parity Gaussian duality. No new original count from these companion findings.
+
+
+## 2026-12-13 current incarnation (claim b7f898a0, issue #4309)
+- Arbitrary robust line/outlier theorem, `problems/davenport-c6-rank4/im-results/arbitrary-quartic-agent41.md`: no two repeated line labels needed; two disjoint unequal pairs suffice, all prior quartic/centered-cubic contradictions transfer. Only noncollinear triples can fail affine packing under all-full-span/rank-four. Independent Cartesian-transversal argument: any noncollinear fiber forces two always-double rows of constant fibers, consuming at most eight pairs. Seven Lean lemmas pass. Next: use this third-row-only gate and extend pure-profile tests to 491 two-double rows. No new solved original.
