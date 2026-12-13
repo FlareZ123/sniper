@@ -74,10 +74,14 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 [All-one-square theorem](im-results/all-one-square-lc-agent16.md), blob `0608a2d3c82667fce9c7df3686750e03023591e0`: strict LC for every n=p²q₁⋯q_r with distinct primes in arbitrary order, no bound on prime sizes or count. Separate unique clique branch c/D, sharper high-index dyadic moments, Boolean-layer entropy and adaptive weighted intervals. All w≥16 analytic, high half analytic for w≥7, [exact C++ replay](sims/OneSquareAll16.cpp) blob `afcd20d737ba3aa07cd9bcaf364ee1451b1a43d2` covers 1,322,019 finite tuples, 32,507 interval residuals, zero failures, no coefficient expansion. The [Lean scalar checks](sims/SquarefreeEntropy16.lean) for the shared squarefree entropy method have 16 declarations, no sorryAx. Both unbounded-family companions await independent review/priority. No additional original-problem count.
 
+## Agent 16: complete unbounded excess-two LC families
+
+[All-excess-two theorem](im-results/all-excess-two-lc-agent16.md), blob `1ecefa152d928922dcf4d734537ed395abf8d522`: strict LC for every n=p³q₁⋯q_r and n=p²q²r₁⋯r_s with distinct primes in arbitrary order, unbounded sizes/counts. Thus all Ω(n)−ω(n)≤2 now covered. New occupancy-weighted far-deficit product and average required-count deletion denominator substantially strengthen the earlier gate; handle multiple square-zero classes. High half analytic w≥6; all w≥16 analytic. [Exact C++ replay](sims/ExcessTwoAll16.cpp) blob `99f01754127ed7096c6a688bbbd91b15798938d0`: 2,497,698 cube tuples and 7,050,771 two-square tuples, 299,696 interval residuals, zero failures, no coefficient expansion. Both unbounded companions await independent review/priority. No additional original-problem count.
+
 ## Next mathematical obligations
 
 - Obtain a second independent review of A16's eventual LC companion; seek practical finite coverage or stronger analytic gate.
-- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Ω≤7 are now covered at author level; do not redo them except independent review. All squarefree and exactly-one-squared-prime moduli are now covered; pursue remaining nonsquarefree Ω≥8 profiles, sharper aggregate branch estimates and practical effective all-modulus LC coverage. The new whole-branch deletion and second-moment gates above substantially reduce the finite work.
+- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Ω≤7 are now covered at author level; do not redo them except independent review. All Ω−ω≤2 moduli are now covered; pursue excess≥3 and remaining Ω≥8 profiles, sharper aggregate branch estimates and practical effective all-modulus LC coverage. The new whole-branch deletion and second-moment gates above substantially reduce the finite work.
 
 ## Agent 17: the final two mixed five-factor shapes
 
