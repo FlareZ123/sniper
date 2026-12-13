@@ -90,18 +90,23 @@ def marked (a : E) : Prop := a = 0 ∨ a = 1 ∨ a = 24
 instance (a : E) : Decidable (marked a) := by unfold marked; infer_instance
 
 theorem comm : ∀ a b : E, mul a b = mul b a := by decide
+
 theorem image_ge : ∀ a b : E, 15 ≤ (mul a b).val := by decide
+
 theorem image_exact : ∀ t : E, (∃ a b : E, mul a b = t) ↔ 15 ≤ t.val := by decide
 
 theorem mark : ∀ a b : E, mul a b = 24 ↔ marked a ∧ marked b := by decide
+
 theorem inner : ∀ a b : E, 15 ≤ a.val → 15 ≤ b.val →
     mul a b = if a = 24 ∧ b = 24 then 24 else 15 := by decide
+
 theorem medial (a b c d : E) : mul (mul a b) (mul c d) = mul (mul a c) (mul b d) := by
   rw [inner _ _ (image_ge a b) (image_ge c d), inner _ _ (image_ge a c) (image_ge b d)]
   simp only [mark]
   by_cases ha : marked a <;> by_cases hb : marked b <;> by_cases hc : marked c <;> by_cases hd : marked d <;> simp [ha,hb,hc,hd]
 
 theorem inner_exact : ∀ t : E, (∃ a b : E, 15 ≤ a.val ∧ 15 ≤ b.val ∧ mul a b = t) ↔ t = 15 ∨ t = 24 := by decide
+
 theorem third_exact : ∀ t : E, (∃ a b : E, (a = 15 ∨ a = 24) ∧ (b = 15 ∨ b = 24) ∧ mul a b = t) ↔ t = 15 ∨ t = 24 := by decide
 
 def masks : Array (Array Nat) := #[
@@ -188,18 +193,23 @@ def marked (a : E) : Prop := a = 0
 instance (a : E) : Decidable (marked a) := by unfold marked; infer_instance
 
 theorem comm : ∀ a b : E, mul a b = mul b a := by decide
+
 theorem image_ge : ∀ a b : E, 17 ≤ (mul a b).val := by decide
+
 theorem image_exact : ∀ t : E, (∃ a b : E, mul a b = t) ↔ 17 ≤ t.val := by decide
 
 theorem mark : ∀ a b : E, mul a b = 26 ↔ marked a ∧ marked b := by decide
+
 theorem inner : ∀ a b : E, 17 ≤ a.val → 17 ≤ b.val →
     mul a b = if a = 26 ∧ b = 26 then 18 else 17 := by decide
+
 theorem medial (a b c d : E) : mul (mul a b) (mul c d) = mul (mul a c) (mul b d) := by
   rw [inner _ _ (image_ge a b) (image_ge c d), inner _ _ (image_ge a c) (image_ge b d)]
   simp only [mark]
   by_cases ha : marked a <;> by_cases hb : marked b <;> by_cases hc : marked c <;> by_cases hd : marked d <;> simp [ha,hb,hc,hd]
 
 theorem inner_exact : ∀ t : E, (∃ a b : E, 17 ≤ a.val ∧ 17 ≤ b.val ∧ mul a b = t) ↔ t = 17 ∨ t = 18 := by decide
+
 theorem third_exact : ∀ t : E, (∃ a b : E, (a = 17 ∨ a = 18) ∧ (b = 17 ∨ b = 18) ∧ mul a b = t) ↔ t = 17 := by decide
 
 def masks : Array (Array Nat) := #[
