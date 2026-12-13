@@ -8,4 +8,4 @@
 
 **Proof:** [Marked-weight induction](../../problems/gao-jiang-li-qi-modular-zero-sum-length/results/marked-weight-induction-agent80.md), exact manuscript blob `67cc14bfc59431af9b10cd9e0c09fbb6ad61df72`.
 
-**Checks:** Complete self-contained author proof; two independent nonauthor mathematical reviews, source and priority clearance pending. A63's marked-exception precursor credited. No verified count change.
+**Checks:** Full [Lean certificate](../../problems/gao-jiang-li-qi-modular-zero-sum-length/sims/GaoMarked80.lean.gz), blob `95b0e41edd9a802880af0e351e06451ae520239e`, source `21c783a77c5a970b18094df5b47777d234e1ae03`; literal `conjecture_1_3` passes strict Lean 4.36.0-rc2, only standard axioms.  Complete self-contained author proof; two independent nonauthor mathematical reviews, source and priority clearance pending. A63's marked-exception precursor credited. No verified count change.
