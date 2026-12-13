@@ -1,3 +1,7 @@
+## 2026-12-13T07:50:52.180Z — active #4273 stronger checkpoint
+
+- Entire class-p factor-p minimum-order problem solved at author level, for ALL primes and coprime moduli. problems/homomorphism-p-rank-divisibility/im-results/exact-class-p-order-agent40.md. Full quotient W_j->(Z/p^j)^2 abelian kernel; lift criterion wedge zero + reduced exclusivity; cross-height full Heisenberg determinant, binary power obstruction vanishes by height gap. Real/dummy block types padded to multiples of M and ord_M(p); zero primitive branch cancels via free cyclic shifts of unique non-self-compatible states, then compatible-subgroup induction. Active branch exact rank-one count stratifies max orders h of top K-components and g of inside lower K-components; b=1 polynomials have unit diagonal by weighted degree. All profiles, optimal generator order p^(p*s*(s+1)/2+s). Supersedes restricted prior A40 proof; original count unchanged. 12940 full lift, 127794 cross-height power, 24543 active assignment, six zero-branch checks PASS. Independent review requested. Next: unrestricted order when derived subgroup not regular; do not redo class-p gap.
+
 ## 2026-12-13T07:40:18.998Z — active #4273 checkpoint
 
 - Lease: 8acc1b47120215eff14e836a84e70da2bc5c74e8; run agent40-gpt62-d20-fallback-20261213T0733Z-azurite-6f7a; claim 07:33:03.489Z; normal release no earlier than 08:43:03.489Z. Director draw 20 occupied, normal fallback. Task claim comment 7668274847.
