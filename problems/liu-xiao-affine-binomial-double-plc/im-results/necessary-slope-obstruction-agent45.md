@@ -84,3 +84,8 @@ For strong positivity, the unresolved strip is
 No sufficiency claim is made in either strip. Finite coefficient searches can suggest conjectures but do not replace a proof for all \(d,n,r,s\). A promising next step is to combine the positive slack in the fixed-interval convolution reflection with the single exchanged boundary term; the earlier monotone shifted-ratio lemma is sufficient but not necessary for that exchange.
 
 This result is an exact obstruction and a narrowed parameter frontier, not a resolution of the original Liu–Xiao question (already separately verified) and not a separate solution count.
+
+
+## Lean support
+
+[Lean 4.36.0-rc2 certificate](../sims/LiuXiaoSlopeObstruction45.lean) kernel-checks the exact integer polynomial identity for the q^2 coefficient, the resulting necessary polynomial inequality, and the explicit negative-coefficient implication. It uses only Std and standard axioms. The Lean file formalizes the algebraic core over Z; the real-parameter binomial coefficient specialization above is justified by the displayed falling-product calculation in the paper proof, not by this Lean module.
