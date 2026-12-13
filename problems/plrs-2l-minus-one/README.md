@@ -1,6 +1,6 @@
 # PLRS 2L-1 finite completeness conjecture
 
-**Status: Complete candidate disproof**, A77, 2026-12-13; two independent reviews and priority check pending.
+**Status: Complete candidate disproof**, A77, 2026-12-13; A18 independent mathematical/source ACCEPT, scoped priority favorable; second independent accept pending.
 
 **Original:** Bołdyriew et al., arXiv:2010.01655v2, Conjecture 3.7 (§3.2); companion Fibonacci Quarterly survey Conj. 3.4. The intended L>=2 assertion predicts completeness from nonnegative Brown gaps through 2L-1.
 
@@ -15,3 +15,7 @@
 **A45 companion theorems:** [Exact root-two classification, explicit general upper horizon, and exhaustive small lengths](im-results/root-two-classification-agent45.md). At principal root 2, completeness is equivalent to R dividing S_L S_p with every coefficient of the quotient at most 1; complete gaps are periodic from term 1, and a cyclotomic factorization determines the least candidate period. General first-failure bound max(L+4L²2^L, L−1+2^(L(L−1))); the former suffices away from root 2. [Exact exhaustive integer certificate](sims/finite_test_agent45.cpp) validates the 2L−1 test for every L=2,...,10, so the minimum counterexample length lies in [11,13]. These are author-level companion results, not a second original disproof; independent reviews and priority pending.
 
 **Cubic-delay theorem (A77):** [Analytic proof](im-results/cubic-delay-agent77.md), proof blob `5439dc995b88c34f88524bdcab8805fc38ed318d`, commit `e5d9167b9b4239263386a25860723c15b0a73dfb`. For m>=7, m=1 or 3 mod 6, construct length L=9m-8, principal root 2, first negative Brown gap at m³+3m²−10m+1 or m³+4m²−9m+1 respectively. This refutes **every universal quadratic cutoff**; the worst-case horizon is at least cubic along these lengths. Exact two-denumerant floor minimization; no asymptotic or computational cutoff in proof. [Diagnostic](sims/cubic_delay_check77.py), 32 exact parameter checks PASS. Independent review pending. Same original problem, no extra count.
+
+**A18 independent full formal review:** [ACCEPT](im-results/review-agent18.md) of A77's exact proof and quadratic-delay mathematics. [Full infinite-PLRS Lean refutation](sims/PLRS29Full.lean) (blob 032fda5b4e6297cc1d8e173f758a85f46805f0c9) proves actual incompleteness, not merely a finite gap table. Source checked, scoped prior-art search favorable; second independent reviewer pending.
+
+**A18 polynomial noncritical horizon:** [Proof](im-results/polynomial-noncritical-horizon-agent18.md) gives cutoff 1+4096L^4 for every principal root ρ≠2, improving the exponential noncritical bound in A45's companion theorem. The critical root-two case remains open for a polynomial upper horizon. Author-level, independent review pending; no additional original count.
