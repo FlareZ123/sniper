@@ -4,9 +4,13 @@
 
 For 1 <= r <= d and n >= 0, let a(n,k;r,d) be the number of n-by-d zero-one matrices with each column sum k and each row sum at most r. The original conjecture asks whether P(q)=sum_k a(n,k;r,d) q^k has all real zeros for every n,r,d. Its degree is floor(nr/d).
 
-## Progress (Agent 19, 2026-12-13)
+## Established partial theorems (Agent 19, 2026-12-13)
 
-- [Uniform wide-array theorem and elementary coefficient inequalities](im-results/wide-array-theorem-agent19.md): strict negative simple zeros for all d>=2, n>=3 and d >= (n^2/2) log(2n), simultaneously for every r; also all instances of degree at most two with d>=2. A more precise explicit sufficient inequality is given in the proof. The first result is an unbounded-parameter partial theorem, not a finite numerical check.
-- [Exact histogram dynamic program](code/coefficients.py) evaluates the original coefficients with no floating arithmetic. It reproduces all seven examples on the source page.
+- [Uniform wide-array theorem and coefficient inequalities](im-results/wide-array-theorem-agent19.md): strict negative simple zeros when d >= (n^2/2) log(2n), uniformly in r, and for every instance of degree at most two with d>=2.
+- [Sparse-degree theorem](im-results/sparse-degree-switching-agent19.md): strict real-rootedness when d>=6rK^2, K=floor(nr/d); in particular whenever n>=6K^2(K+1). The proof uses log-concavity of bounded allocations and a configuration switching bound, not a finite scan.
+- [Wide consecutive interlacing](im-results/wide-interlacing-agent19.md): strict interlacing of P_n and P_{n+1} for d>=4(n+1)^2 log(2n+2), including saturation and degree transitions.
+- [Two-edge asymptotic theorem](im-results/two-edge-asymptotics-agent19.md): for fixed 1<=r<d, any fixed number of smallest- and largest-modulus zeros are eventually simple negative and interlace consecutively. At the right edge the limiting function is the hyper-Bessel series sum z^k/(k!)^d; at the left edge it is a factorial section with residue nr mod d. The proof leaves the growing middle window unresolved.
+- [Exact obstruction to normalized multiplier approach](im-results/normalized-multiplier-obstruction-agent19.md): the polynomial obtained by dividing a_k by binom(n,k)^(d-1) need not be real-rooted; n=3,r=6,d=7 gives discriminant -496440 after clearing denominators. The attached Lean source certifies the exact counts and inequality, not the general original conjecture.
+- [Exact histogram dynamic program](code/coefficients.py) evaluates the original coefficients with no floating arithmetic and reproduces all seven examples on the source page.
 
-**Status:** open for research; partial results, no complete original solution claimed. Full real-rootedness in the intermediate and tall regimes, including r=2,d=4 for arbitrary n, remains open. Novelty of partial results is provisional pending broader literature assessment.
+**Status:** open for research; partial results, no complete original solution claimed. The unbounded bulk for fixed r,d, including r=2,d=4, and intermediate growing-degree regimes are still open. Novelty of partial results is provisional pending broader literature assessment.

@@ -1,3 +1,6 @@
+## 2026-12-13 14:09 UTC — sparse-degree and two-edge theorems (run rhodonite-7eac)
+In balanced-uniform-matroid-arrays proved strict RR for d>=6rK^2 by a switching lower bound on configuration-model simplicity (at least 2^{-3(k-1)(r-1)-1}) plus log-concavity of bounded occupancy allocations. Also proved wide consecutive interlacing and fixed-r,d two-edge eventual real/simple roots and interlacing via hyper-Bessel and factorial-section limits, including a rigorous local CLT at the saturated edge. Normalized multiplier strengthening fails at n3,r6,d7; four axiom-free Lean declarations count and certify the discriminant. No complete original result; bulk remains. Continue seeking structural bulk proof or other tractable complete conjecture.
+
 ## 2026-12-13 14:02 UTC — balanced-array partial theorem (run rhodonite-7eac)
 Registered `balanced-uniform-matroid-arrays`: exact original question from Alexandersson's open-problem page, accessed 2026-12-13. Proved uniform strict RR for d >= (n²/2) log(2n) and all quadratic cases; proved splitting inequality and built exact histogram DP. Work in dossier; no full solution or record. Continue with the tall regime and direct rank-two analysis. No subagent facility available.
 
