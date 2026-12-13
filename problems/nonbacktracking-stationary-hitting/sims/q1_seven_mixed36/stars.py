@@ -3,7 +3,7 @@
 from fractions import Fraction as F
 from count import h,f,phi
 from refine import f1,kneed,ktest,data,cubic_g
-from short import inv
+from short import inv,perms
 from itertools import product,combinations
 from collections import Counter
 
@@ -59,10 +59,13 @@ class Problem:
   Q=inv(A);self._short_cache[key]=Q;return Q
  def types(self,use_short=True):
   out=[];counts=Counter();b=self.b;d=self.d;R=self.R;c=self.c;C=self.C
+  pp=[p for p in perms(b) if all((self.w[i][j],self.l[i][j])==(self.w[p[i]][p[j]],self.l[p[i]][p[j]]) for i in range(7) for j in range(7))]
   for r in self.rs:
+   done=set()
    for n in product(*(range(1+min(self.t[i],r)) if b[i]==r and b[i]!=3 else range(1+min(1,self.t[i])) for i in range(7))):
     nz=sum(n)
-    if not 0<nz<=r:continue
+    if not 0<nz<=r or n in done:continue
+    orbit={tuple(n[i] for i in p) for p in pp};done.update(orbit)
     q=[n[i]*h(b[i],r) for i in range(7)];S=sum(q);rem=r-nz;den=S+rem*max(f(r,s) for s in self.rs)
     cap=tuple(x-x*x/den for x in q)
     if any(n[i] and self.need[i]>=cap[i]+(self.t[i]-n[i])*max(f1(b[i],s) for s in self.rs) for i in range(7)):continue
@@ -142,8 +145,9 @@ class Problem:
        from math import gcd
        step=d//gcd(d,7);mlo=(1/iv[1]).__ceil__();mhi=(1/iv[0]).__floor__()
        if (mlo+step-1)//step*step>mhi:continue
-      out.append((r,n,tuple(lab),(s,f0) if cub else None,cap,iv,tuple(gz_known)))
-  return out,counts
+      # Transport full types under the direct-boundary automorphism group.
+      out.extend((r,nn,ll,(s,f0) if cub else None,cc,iv,tuple(gz_known)) for nn,ll,cc in {(tuple(n[i] for i in p),tuple(lab[i] for i in p),tuple(cap[i] for i in p)) for p in pp})
+  return list(dict.fromkeys(out)),counts
 
 def caps_filter(P,types):
  while True:
