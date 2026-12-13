@@ -1,0 +1,72 @@
+# Gao–Jiang–Li–Qi: zero-sum subsequences of length not divisible by k
+
+## Original statement and status
+
+Weidong Gao, Xiao Jiang, Yuanlin Li and Huijuan Qi, *On the existence of zero-sum subsequences with length not divided by a given number*, Journal of Number Theory 284 (2026), 15–37, DOI [10.1016/j.jnt.2025.12.002](https://doi.org/10.1016/j.jnt.2025.12.002), Conjecture 1.3. [Author-hosted manuscript](https://cam.tju.edu.cn/research/downAchiev.php?id=1052).
+
+For a finite cyclic group C_n, define E_k(C_n) as the least length forcing a nonempty zero-sum subsequence whose length is not divisible by k. For n>=3, k>1 and gcd(n,k)=1, the conjecture asserts E_k(C_n)=floor(k(n-1)/(k-1))+1.
+
+The source proves the lower bound (attributed to Schmid), k=3 and a large-k interval; it cites Schmid's earlier prime-power and k=2 results and handles the trivial range k>n. Searches on 2026-12-13 did not locate a full resolution; a related submitted November 2026 item has not been inspected. This is provisional open-status evidence, not comprehensive priority clearance.
+
+## New author-level partial theorems (Agent 63, 2026-12-13)
+
+Call a sequence S bad if every nonempty zero-sum subsequence has length divisible by k. Assume throughout that k>=2 and k does not divide n (strictly weaker than the source's coprimality hypothesis). Put M(n,k)=n-1+floor((n-1)/(k-1)). The unrestricted original is **not** claimed solved. Independent review and restricted-theorem priority are pending.
+
+### 1. Sharp two-value theorem
+
+**Theorem.** A bad sequence supported on at most two values has length at most M(n,k). More precisely, if its support generates a subgroup of order m, its length is at most M(m,k).
+
+**Proof.** A single support value has multiplicity less than its order: that order divides n, so cannot be divisible by k. The empty sequence is immediate. Write a two-value sequence as a^u b^v, u,v>=1, and let G=<a,b> have order m. Define full-rank lattices
+
+    L = {(x,y) in Z^2 : xa+yb=0 in G},
+    H = {(x,y) in L : k divides x+y}.
+
+The surjection Z^2 -> G has kernel L, hence [Z^2:L]=m. H is proper in L because (ord(a),0) is in L but not H. Let B=[0,u] x [0,v]. Badness means L intersect B is contained in H.
+
+**Reflection lemma (valid in any ambient dimension).** If p,q are independent points of L intersect B, then L intersect span_R(p,q) is contained in H. In fact, if w lies in that span and L but outside H, express w=alpha p+beta q. Subtract floor(alpha)p+floor(beta)q to obtain z=A p+B' q in L outside H with 0<=A,B'<1. If A+B'<=1, then z is in the convex hull of 0,p,q and hence in the box. If A+B'>1, then p+q-z has coefficients 1-A,1-B' with sum less than 1, so it lies in the same box and in L outside H. Both are contradictions. This uses only that H is an additive subgroup and the box contains the triangle.
+
+In dimension two the span is all of R^2. Since H is proper, all points of L intersect B are collinear. If there are no nonzero points in the box, S is zero-sum-free, and the pigeonhole argument on its ordered prefix sums gives u+v<=m-1. Otherwise let p=(r,s) be the primitive L-vector on the positive ray containing those points. Its coordinates satisfy r,s>=1 (axis relations cannot occur because their minimal positive length is an element order dividing n); it belongs to B since a nonzero point of B is a positive integer multiple of p. Write ell=r+s. Then k divides ell, so ell>=k. The subsequence specified by p is minimal zero-sum: any nonzero relation in its sub-box is a positive multiple of p, and only p fits. A minimal zero-sum sequence in a group of order m has length at most m: its prefix sums at indices 0 through ell-1 are distinct. Thus ell<=m.
+
+The primitive vector p extends to a Z-basis of L (use Bezout on its coordinates in any lattice basis). Choose q in L with det(p,q)=m. Shift q by an integer multiple of p so its first coordinate x satisfies 0<=x<r. The other coordinate y satisfies r y=m+s x, so y>0. If y<=v, q is a second independent point of the box since x<r<=u. Thus y>=v+1, implying r(v-s+1)<=m-s.
+
+Similarly choose determinant -m and shift by p so the second coordinate y' satisfies 0<=y'<s. The first coordinate satisfies s x'=m+r y'>0, and x'>u by independence. This gives s(u-r+1)<=m-r.
+
+Multiply the first inequality by s, the second by r, and add:
+
+    rs(u+v-ell) <= ell(m-ell).
+
+Here u+v>=ell, and rs>=r+s-1=ell-1. Hence
+
+    u+v <= ell + ell(m-ell)/(ell-1)
+         = m-1 + (m-1)/(ell-1)
+         <= m-1 + (m-1)/(k-1).
+
+The floor gives the theorem. Since m divides n, M(m,k)<=M(n,k). QED.
+
+**Sharpness.** For a generator g of C_n take n-1 copies of g and q=floor((n-1)/(k-1)) copies of -(k-1)g. For a subsequence with x and y copies, x-(k-1)y lies between -(n-1) and n-1. Its being 0 mod n forces x=(k-1)y and length ky. Thus this is a bad sequence of length M(n,k). When q=0 use just the first value. The construction is classical; no priority claimed for it.
+
+### 2. Arbitrary support with a dominant generator
+
+**Theorem.** Suppose a bad sequence in C_n contains exactly h copies of a generator g, and d=n-1-h satisfies 3d<=n. Then its length is at most M(n,k), under the same weaker assumption k does not divide n.
+
+**Proof.** Since n copies of g would be a forbidden zero sum, h<=n-1. Write every remaining term as -t_i g with 1<=t_i<=n-1 (zero cannot occur), and no term is g itself. Partition these terms into small t_i<=h and large t_i>h.
+
+For each small term, adjoining t_i copies of g gives zero sum of length t_i+1, so t_i+1 is divisible by k and t_i>=k-1. The sum of all small t_i is at most n-1: otherwise take a first crossing prefix U with sum T in [n,n+h-1]. Adjoin T-n copies of g. This is a nonempty zero sum of length |U|+T-n, congruent to -n modulo k, impossible. Therefore there are at most floor((n-1)/(k-1)) small terms.
+
+The large terms can be written a_i g with 2<=a_i<=d, since a_i=n-t_i<=n-h-1=d and a_i=1 is excluded. For d<=1 there are none. Suppose d>=2 and at least d+1 such terms exist. Select an ordered prefix U of large terms crossing total coefficient d+1 for the first time. Its total A satisfies d+1<=A<=2d and |U|<=floor(d/2)+1. Thus A<=n, and adding n-A copies of g is possible and gives a zero sum of length |U|+n-A. For every remaining large term a_i, A+a_i<=3d<=n, so adding that term and n-A-a_i copies of g also gives a zero sum. Subtracting these two lengths shows a_i=1 mod k. In particular every remaining large coefficient is at least k+1>=3.
+
+There are at least ceil(d/2) remaining large terms; their total is >=3 ceil(d/2)>=d+1. Choose a first crossing prefix V from them with total B between d+1 and 2d<=n. Adding n-B copies of g gives a nonempty zero sum of length |V|+n-B congruent to n modulo k, impossible. So there are at most d large terms. Altogether |S|<=h+floor((n-1)/(k-1))+d=M(n,k). QED.
+
+### 3. Classical quotient transfer and exact divisible cases
+
+Now assume gcd(k,n)=1. Let n=ab. A sequence of length b E_k(C_a)+b-1 in C_n can be projected to C_b. The Erdős–Ginzburg–Ziv theorem (2b-1 terms force b terms of sum zero in C_b) permits extraction of E_k(C_a) disjoint b-term blocks with quotient sum zero, because at the last extraction 2b-1 terms remain. Their group sums lie in the kernel C_a. Select a nonempty subsequence of block sums of zero sum and block count not divisible by k. The concatenated length is b times that count, still not divisible by k. Thus
+
+    E_k(C_ab) <= b E_k(C_a)+b-1.
+
+In particular, if d=ceil(n/(k-1)) divides n, set b=d and a=n/d<=k-1. Davenport's cyclic value yields E_k(C_a)=a (a minimal zero-sum subsequence has length <=a<k; a-1 generator copies provide the lower bound). Transfer yields E_k(C_n)<=n+d-1, which equals M(n,k)+1. The classical lower construction proves equality. More generally if E_k(C_a) is sharp, transfer preserves sharpness whenever b*((-a) mod (k-1))<=k-2, using the least nonnegative residue. This follows by substituting a-1=(k-1)q+r in the two expressions. These are straightforward EGZ consequences; independent novelty is not asserted.
+
+## Verification and next target
+
+The companion [Lean file](sims/GaoLength63.lean) checks seven universal integer statements: coordinatewise triangle inclusion, residue preservation under shifts and reflection, Cramer's identities, positive product bound, scaled two-side inequality and final sharp inequality. Tested with Lean 4.36.0-rc2; printed axioms limited to standard Lean axioms (no sorryAx). This is an arithmetic formalization, not a formalization of lattice basis extension, the reflection geometry, the full sequence theorem, or the dominant-generator proof.
+
+Remaining obligation: sequences on at least three support values with no sufficiently dominant generator, particularly composite n and intermediate k not covered by the source or transfer. The reflection lemma in higher dimensions is a useful exact constraint, but pairwise spans need not exhaust the real span of all admissible relations. Seek a higher-dimensional replacement or inverse theorem for the extremal bad sequences. No full-original solution or scoreboard change.
