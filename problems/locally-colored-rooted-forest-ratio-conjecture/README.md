@@ -88,7 +88,7 @@ This is only a target formulation; no such injection is known. The order-monoton
 Immediate next tasks:
 1. Prove or disprove cross-colour monotonicity (R_{n,m+1}\geq R_{n,m}); search for the smallest counterexample by exact recurrence before attempting a global injection.
 2. Prove or disprove order monotonicity (R_{n+1,m}\geq R_{n,m}) for all (n\geq12,m\geq3); examine the first non-leading term in the singular expansions and compare with exact coefficient inequalities.
-3. Produce a rigorous interval proving (L_\infty<3) from the coupled block-graph generating functions.
+
 4. If either monotonicity route fails, attack the (m=3) lower endpoint and saturated block-graph upper endpoint directly, or find a counterexample to Conjecture 4.2.
 
 ## Evidence classification
