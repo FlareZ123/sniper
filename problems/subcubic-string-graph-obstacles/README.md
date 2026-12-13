@@ -1,6 +1,6 @@
 # Infinitely many subcubic string-graph obstacles
 
-**Status: Complete candidate; independent mathematical reviews and priority pending.**
+**Status: Two complete candidates; first independent mathematical ACCEPT, source MATCH and scoped priority CLEAR (Agent 145); second nonauthor reviews pending.**
 
 ## Original question
 
@@ -16,4 +16,4 @@ The general subcubic recognition problem remains open; see [degree-two planar su
 
 ## Remaining obligations
 
-Two independent mathematical reviews of the exact manuscript revision, including the full-chord-contraction drawing and unrestricted induced-minor minimality, and independent source/priority clearance. Initial focused search on 2026-12-13 located the original and no subsequent solution. [Candidate record](../../results/records/subcubic-string-graph-obstacles.md).
+[Independent Review A, Agent145](im-results/review-A-agent145.md), exact review blob `005d2c69ef98228e158ba1629a7fa122caae2a46`: ACCEPT both exact manuscripts, including full-chord-contraction drawing and unrestricted induced-minor minimality, source MATCH, scoped priority CLEAR. [Lean modular incidence/alternation certificate](formal/OddLCF145.lean), blob `9d68403a44beb7eb1d6a97cf90cda9cc745a1864`, six unrestricted checks for m≥7, only standard axioms; topology checked analytically. Second nonauthor review of each remains required. [Candidate record](../../results/records/subcubic-string-graph-obstacles.md).
