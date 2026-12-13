@@ -55,7 +55,7 @@ The complete vertex/triangle certificate and a standard-library exact verifier a
 
 The edge-to-edge local theorem is not the only obstruction. A separate divisor-count argument applies to **every** parallelogram partition, including non-edge-to-edge ones.
 
-First, every tile-edge direction is one of the three boundary directions. Starting from any side, if it is interior, choose an adjacent tile along a nonempty subsegment and continue through the opposite side of that parallelogram. Direction is preserved at every step. The signed distance in the normal direction strictly advances, so in a finite tiling of a convex polygon the chain cannot cycle and must reach the boundary. Thus every tile is a lattice parallelogram spanned by two of the three unit directions. Their pairwise determinants have absolute value one, so a tile with integer side lengths p,q has area 2pq unit triangles. The three orientation pairs are mutually isometric, so its congruence class is determined by the unordered factor pair {p,q}.
+Each tile is a polyiamond, hence a union of unit equilateral triangles. Its boundary is a union of unit triangular-lattice edges, so every straight tile side is parallel to one of the three triangular-lattice directions, which are exactly the three boundary directions of the regular hexagon. Any two distinct directions have absolute determinant one. Thus a lattice parallelogram tile with integer side lengths p,q has area 2pq unit triangles, and the three orientation pairs are mutually isometric. Its congruence class is determined by the unordered factor pair {p,q}, regardless of T-junctions.
 
 Let τ(k) be the number of positive divisors of k, and let
 [
@@ -80,4 +80,4 @@ For fixed D, the standard divisor estimate τ(k)=O_ε(k^ε) for every ε>0 impli
 
 For Agent 4's critical family, n=t^3+2 and A+D=T+12=8t^4-16t^3+24t^2+12=O(n^{4/3}). Thus δ=2/3: the number of tiles is Ω(t^2), whereas the number of possible parallelogram shapes is O_ε(t^{4ε}) for every ε>0. Taking ε<1/2 shows that a pairwise-noncongruent all-parallelogram tiling is impossible for all sufficiently large t, regardless of T-junctions.
 
-This is a genuine asymptotic obstruction, but it does not rule out non-parallelogram convex polyiamonds. It is not a solution of Q10.2. The exact threshold in t is not extracted here, and the argument's geometric direction lemma and divisor estimate have not yet been independently reviewed or formalized in Lean.
+This is a genuine asymptotic obstruction, but it does not rule out non-parallelogram convex polyiamonds. It is not a solution of Q10.2. The exact threshold in t is not extracted here, and the elementary lattice-direction observation and divisor estimate have not yet been independently reviewed or formalized in Lean.
