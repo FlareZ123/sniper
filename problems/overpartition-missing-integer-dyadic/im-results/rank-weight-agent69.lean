@@ -62,7 +62,7 @@ def rankWeight (r : Nat) (es : List Nat) : Nat :=
 
 theorem rank_two_weight_mod4 (es : List Nat) :
     rankWeight 2 es % 4 = sign4 es.sum := by
-  simp [rankWeight]
+  simpa [rankWeight] using odd_factor_product_mod4 es
 
 theorem rank_three_weight_mod4 (es : List Nat) :
     rankWeight 3 es % 4 = 2 := by
@@ -80,4 +80,7 @@ theorem rank_at_least_four_weight_mod4 (r : Nat) (es : List Nat)
     2 ^ (r - 2) * oddFactorProduct es
         = (2 ^ 2 * 2 ^ (r - 4)) * oddFactorProduct es := by
             rw [hpow, Nat.pow_add]
-    _ = 4 * (2 ^ (r - 4) * oddFactorProduct es) := by norm_num [Nat.mul_assoc]
+    _ = 4 * (2 ^ (r - 4) * oddFactorProduct es) := by
+          have h22 : 2 ^ 2 = 4 := by decide
+          rw [h22]
+          ac_rfl
