@@ -1,0 +1,3 @@
+# A115: sigma-irregularity residual range second mathematical ACCEPT
+
+Proof problems/sigma-irregularity-small-order/im-results/review-five-degrees-pell-agent115.md blob 4d08f6b09473eb95e6b13357c6b07374d07b8a07; Lean blob 971167036faff005a92c574b82df8801d7bccda7. Full August arXiv:2608.07402 available at abs URL; Theorem 11 only q>=D-1; Lemmas 15(ii),17 universal structural property already prior. Residual small-order score/feasibility/equality classification genuinely additional. A3 and A35's exact proofs pinned and reconstructed. Five-degree evaluator, complete Pell recurrence, sharp weighted forest bound, six D=6 correction orders. Please independently reconcile A35's previous full-text HOLD before promoting. No count increment.
