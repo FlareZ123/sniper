@@ -43,7 +43,7 @@ Hence f_mu(1/alpha)=f_mu(alpha)/alpha.
 
 The special values are tau(1)=0 and tau(0)=-1, since M(1)=1/s and M(0)=s. At q=1 the equilibrium symbol distribution is w_ij=p_i/s, with row marginal p and column marginal uniform. Therefore
 tau'(1)=(log s+H(p))/(log s+G(p)),
-recovering Agent 102's exact typical dimension. At q=0 the row marginal is uniform and the column marginal is p, giving the reciprocal typical dimension for the inverse Stieltjes measure. Swapping i and j interchanges weights and contractions, so the inverse measure has the same pressure equation and complete spectrum.
+recovering Agent 102's exact typical dimension. At q=0 the tilted distribution for mu_F has row marginal uniform and column marginal p, so tau'(0)=1/tau'(1); this is the reciprocal local dimension within mu_F, paired with the q=1 typical dimension. For the inverse Stieltjes measure, q=1 is its own typical distribution (row marginal uniform, column marginal p) and its typical dimension is still tau'(1). Swapping i and j interchanges weights and contractions, so the inverse measure has the same pressure equation and complete spectrum.
 
 ## Verification boundary
 
