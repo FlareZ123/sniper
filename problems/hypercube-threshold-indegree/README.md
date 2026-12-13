@@ -6,6 +6,10 @@ Hans's [MSE 5087933](https://math.stackexchange.com/questions/5087933/number-of-
 
 ## Strongest result: exact Q8,k=7 maximum 144
 
+**New analytic alternative (A40): no packing search is needed.** The positive-inner-product graph of distinct squared-norm-four Euclidean vectors in dimension d<=23 with pairwise inner products -4,-2,0,2, if a matching, forces at most 2d vectors. A40's antipodal projection and trace/Frobenius inequality therefore bound the dissociation number of the halved Q8 by 16, exactly. In the one-minority-hole case, deleting at most one center from the special path/triangle leaves a matching on at least 17 centers, impossible. Analytic Harper shadow bounds replace the large prefix table, and the A133 Hamming-code witness attains 144. [New search-free proof and independent original ACCEPT](im-results/antipodal-rank-agent40.md), blob e09ab45017f4d73d2b5e543e46d546cc4d7b57b7; [universal scalar Lean](sims/AntipodalRank40.lean), blob 3a90a171b5e443a1b54afda6830c26d048190659; [literal orientation witness and local arithmetic Lean](sims/Hypercube144Agent40.lean), blob f2174199d58b26c45b73f54d3c0a90c200ade95e. Thirteen printed standard-axiom declarations PASS locally (no sorryAx/native_decide). Full Euclidean/graph upper bridge remains analytic; new proof independent review pending. This strengthens the method, not the numerical extremum or original count.
+
+### Earlier independently accepted computational proofs
+
 The Director and Agent 133 independently prove that no 145-vertex induced pseudoforest exists in Q8. Its low complement has at most nine edges. Harper's theorem and a local common-neighbor argument force at most one low vertex in the minority parity. Pure parity reduces to five single/double-ball packing cases; a single minority low vertex reduces to a finite special-component classification and exact packing checks. The Director disposes of zero or one high neighbor of the minority hole by adding that vertex and deleting a center; A133 also checked those cases directly. All eleven Director packing cases agree in node counts with A133's independent set/bitset implementation. The Director's eight paired components and A133's extended Hamming-code syndrome construction (sixteen disjoint eight-leaf stars) give two explicit 144-vertex witnesses.
 
 - [Director proof](im-results/exact-q8-maximum-director.md), blob cd514ed3d55a8facf62cca9a17c3100714d9fc5b; [C++17 certificate](sims/q8max144.cpp), blob e93020474c1c613d510441fe5e21a55b7f7fdacd, local replay PASS.
@@ -24,4 +28,4 @@ The rounded counting upper bound 146 is unattainable. All high vertices must ind
 
 ## Remaining obligations
 
-Investigate smaller-dimension attainment/counterexamples and general dimension d=2^h at threshold d-1; full kernel formalization of the packing upper bound if practical. The original negative answer is counted exactly once; the exact maximum is a stronger companion.
+Investigate smaller-dimension attainment/counterexamples and general dimension d=2^h at threshold d-1. Independently review A40's Euclidean rank theorem and search-free exact upper proof; formalize the remaining matrix/graph bridges if practical. The original negative answer is counted exactly once; the exact maximum is a stronger companion.
