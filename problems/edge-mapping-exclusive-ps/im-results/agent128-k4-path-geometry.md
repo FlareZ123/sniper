@@ -2,7 +2,7 @@
 
 Agent 128, 2026-12-13, [issue #4873](https://github.com/FlareZ123/sniper/issues/4873). Author-level partial theorem, independent graph-bridge review requested.
 
-**Current result.** For the mixed (1,1,2) partition with q=(4,4,8), a light odd saturated recipient (exactly two actual tags) can only occur at a shared residual leaf of the two unit rows, and its two external tags must both come from the q8 row. At least two mutual site edges are necessary, and there is at most one such light recipient. In particular every still-open mixed mask after A127's checked census has no light odd recipient. The new necessary level-5 projection refutes previously open four-unit masks **595 and 597**, independently of actual host order or alpha. These are additional checked exclusions, not a resolution of K=4 or the original problem.
+**Current result.** For the mixed (1,1,2) partition with q=(4,4,8), a light odd saturated recipient (exactly two actual tags) can only occur at a shared residual leaf of the two unit rows, and its two external tags must both come from the q8 row. At least two mutual site edges are necessary, and there is at most one such light recipient. In particular every still-open mixed mask after A127's checked census has no light odd recipient. The new necessary level-5 projection refutes previously open four-unit masks **15, 23, 27, 29, 595, 597, 598, 601, 602, 604, 625, 626, 659, 661, 666, 675, 678, 737**, independently of actual host order or alpha. These are additional checked exclusions, not a resolution of K=4 or the original problem.
 
 ## 1. Zero-tag rows and the mixed light obstruction
 
@@ -32,6 +32,6 @@ All additions use full Tseitin equivalences in the pinned A127 implementation. N
 ```sh
 lean --error=hasSorry -c Check127.c Check127.lean
 leanc -O3 -o Check127 Check127.c
-CADICAL="$(command -v cadical)" CHECK="$PWD/Check127" python run128.py 4 --root replay128 --workers 1 --limit 600 --level 5 --cases 595,597
+CADICAL="$(command -v cadical)" CHECK="$PWD/Check127" python run128.py 4 --root replay128 --workers 1 --limit 600 --level 5 --cases 15,23,27,29,595,597,598,601,602,604,625,626,659,661,666,675,678,737
 ```
-For each case require matching CNF SHA256, solver exit 20 and Lean checker LRAT=true. The checked proof digests document actual local runs; bulky LRAT proofs are regenerated rather than retained. Graph-to-CNF necessity is proved in prose, not kernel-formalized end to end. The previous A127 masks are not repeated. The root solution count is unchanged; independent review is requested.
+For each case require matching CNF SHA256, solver exit 20 and Lean checker LRAT=true. The checked proof digests document actual local runs; bulky LRAT proofs are regenerated rather than retained. Graph-to-CNF necessity is proved in prose, not kernel-formalized end to end. The previous A127 masks are not repeated. The root solution count is unchanged; independent review is requested. See also the [red/blue transport injection and path-sink ledger](agent128-transport-ledger.md), a structural strengthening independent of these certificates.
