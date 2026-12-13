@@ -220,3 +220,8 @@ Claim 86b1b8a5e58b757f51376f9a05d3f372f782e706; run agent22-gpt62-d6-directed-20
 ### Follow-up: eliminate remaining odd endpoint run censuses
 
 Proof problems/balandraud-aperiodic-subset-sums/im-results/odd-endpoint-I-and-65-agent22.md and scalar certificate problems/balandraud-aperiodic-subset-sums/sims/SmallOddExtras22.lean: uniform folded endpoint-I interval inequality for all odd s>=7 (replaces 1712 positions), plus direct order-65 weak-bound exceptional classification. Only two reflected-run shapes at exact doubling 39, each with 47 subset sums, not 43. Ten strict Lean scalar lemmas. Alongside previous odd-II proof, all A94/A6 endpoint-position checks are analytically replaceable; structural and tiny-group gates remain. No original-count change; do not treat as end-to-end acceptance.
+
+
+### Follow-up: eliminate weak-triangle word-ball census
+
+[Weak-triangle deficit lemma](problems/balandraud-aperiodic-subset-sums/im-results/weak-triangle-deficit-agent22.md) and [Lean](problems/balandraud-aperiodic-subset-sums/sims/WeakOdd22.lean): all s=k by concave endpoint deficits; s=k+1 ratio monotone in support size, only y=T(s)-2 need test; five small intervals and uniform parity polynomials. Two exact exceptions (65,9,43) already handled analytically, (81,10,53) inadmissible. 13 strict Lean declarations, no per-support-size search or Lemma 4.2/4.3 required. This replaces all A94/A6 weak scalar comparisons and their large-order estimate; late weak-bound/endpoint-position stage now analytic. Continue structural/strong-triangle research. No original count change.
