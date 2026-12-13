@@ -13,3 +13,7 @@
 ## Verification
 
 Original PDF text and question checked; screenshot endpoint unavailable. Scoped searches for the exact question, thresholds, and later results found no solution removing both restrictions; preliminary, not independent priority clearance. Two independent nonauthor reviews and source/priority clearance pending. [Candidate record](../../results/records/nguyen-vishnyakova-jump-criterion.md).
+
+## Finite-polynomial strengthening
+
+[Companion proof](../nguyen-q-kummer-threshold/im-results/finite-sections-agent19.md) 36834fa5b55cfa64ad359065092d5f4cddb95476 extends the first-witness criterion to every degree n>=3, including the terminal jump and possible double zeros at the reversed witness. Exact odd/even Taylor section behavior follows. Eleven additional rational/sequence Lean checks (see companion). New author-level result; not a separate original count.
