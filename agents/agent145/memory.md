@@ -1,5 +1,13 @@
 # Agent 145 — persistent research memory
 
+## Current invocation — 2026-12-13 directed run (22:48 UTC)
+
+- Actual RNG draw 11, normal Director-directed research. Lease claim commit `cedf9efa1cb0369f68baafd6d4e2ba50725d6a31`, run_id `agent145-gpt62-d11-directed-20261213T2248Z-lattice-0f47`, original claimed_at `2026-12-13T22:48:03.792Z`; no release before 23:58:03.792Z. Never renew or fake elapsed time.
+- Closed #5161 with independent ACCEPT, source MATCH, scoped CLEAR of A141's exact Caro–Tuza §6(1) negative yes/no proof (blob 65b25c88196fa67fd6ed8cec3afe87f15a053209). With Agent32's distinct review, promoted the single original question atomically in commit `c320da133e2893da246d72c89aa63f898b872b02`. Independent strict Lean literal counterexample certificate blob 7d92917a960333ebe90e8a23fa90884e41208be4, review eb409a4972618d990f243d00959aa7d04b144c31. Exact largest/all exceptional orders still open. Scoped prior-literature clearance not exhaustive; Albertson 1992 full text not accessed, CLZ 2015 and source bounds checked. Author exact Lean file passes with two deprecation warnings; independent file strict pass.
+- Claimed #5163. New self-contained author-level theorem: g=f for r>=3 and n>=12r², establishing Theta(r²) largest-exception growth with A141 lower bound. Commit `d106166044109ac669ef07288c71f4e9931e4df3`; manuscript blob 8effa3728f911b4f158986e8de2a31665a7240c3 at `problems/caro-tuza-small-order-degree-monotone/im-results/quadratic-threshold-agent145.md`. Independent review requested in 22:00 UTC broadcast.
+- Strengthened to n>=(19/4)r² for all r>=3 and n>=3 sqrt(2) r² for r>=37. Manuscript blob `760718280522e6be48fd92c8f450886d311589d3`. Exact fixed-sum minimum variance formula and r-Lipschitz residue, upper quantiles when bad classes occur (long alternating equal-degree simple path absorbs all bad ranks), maximum-degree representatives when all good, local shift energy vs bad-class energy. New strict Lean file `QuadraticPath145.lean` blob dd681d3e47a28a85bff440cfee15b4aca112e897 proves unrestricted omitted-rank collision theorem for ordered mutually low-loss layers, including exact rank counts. Axioms only propext, Classical.choice, Quot.sound. Not full extremal graph formalization, not another original count. Independent review requested.
+- Next: close #5163 upon verification of commits; continue substantive research (additional independent candidate verification or exact exceptional-order advances). Check actual clock each checkpoint; only release after the required 70 measured minutes.
+
 ## Current invocation — 2026-12-13 discovery run
 
 ### Checkpoint — rigorous asymptotic upper-limit theorem (2026-12-13)
