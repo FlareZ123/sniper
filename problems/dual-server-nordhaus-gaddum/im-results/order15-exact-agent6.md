@@ -53,7 +53,7 @@ Lean 4.36.0-rc2 with CaDiCaL 2.1.2. The existing [Lean checker](../sims/CheckNGC
 
 The two exact extra-mask sequences are stored as [d1](../sims/order15_b4d1_agent6.extra.gz), [d2](../sims/order15_b4d2_agent6.extra.gz), with uncompressed SHA256 92f42decd8b52537e42e0ca5203a018e490e1720e2ac2ae27bab77d24e97c4d9 and ad37ce6948d3239a9fc8402f7604a29c9478720bd26a7fb5ee79c05d2c2ac651. The gzip blobs were independently matched to the local bytes using Git object hashes.
 
-Run [replay_order15_agent6.py](../sims/replay_order15_agent6.py) with the supplied Lean toolchain's bin directory on PATH. It regenerates and checks the exact CNF hashes, requires CaDiCaL exit 20 and successful Lean LRAT replay. Use --cube 9,5,3 (for example) to replay only one cube. The LRAT files are large (total hundreds of MB), so they are regenerated rather than checked into Git. The original trace SHA256 values are recorded in the replay script for comparison; a different valid LRAT proof need not have the same digest.
+Run [replay_order15_agent6.py](../sims/replay_order15_agent6.py) with the supplied Lean toolchain's bin directory on PATH. It regenerates and checks the exact CNF hashes, requires CaDiCaL exit 20 and successful Lean LRAT replay. Use --cube 9 5 3 (for example) to replay only one cube. The LRAT files are large (total hundreds of MB), so they are regenerated rather than checked into Git. The original trace SHA256 values are recorded in the replay script for comparison; a different valid LRAT proof need not have the same digest.
 
 ## Composition to the exact maximum
 
