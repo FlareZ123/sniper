@@ -1,3 +1,16 @@
+## Current continuation — root-four boundary (2026-12-13)
+
+- Active target remains issue #4444, the degree-14 Kemeny-gap local-dual frontier.
+- New conditional reduction: for a nontrivial final loopless metric core with entrance degree 4 and all nonempty proper cuts of the non-root core at least 6, choose a spanning tree with root degree at least 2. Its (t-1) fundamental cuts are all internal six-cuts, preserving the (1/6) forest reserve. The internal profile is ((t-1,J-5)); retain the entrance (H)-potential as a fixed term. The two-vertex parallel-path series class is excluded and must be handled by the prescribed series-class split.
+- Added `problems/nonbacktracking-stationary-hitting/sims/metric14_root4_probe139.py`, adapting the exact-rational six-cut profile engine to this root-four boundary. The local run with an assertion found no root-four residuals. Treat this as provisional: the pinned replay workflow failed and needs diagnosis; do not promote the census without a successful reproducible replay and independent review.
+- Added `im-results/even-cap14-root4-boundary-agent139.md` and `im-results/NBEvenCap14FourCut139.lean`. The Lean file checks the (K=4) three-node Rayleigh inequalities and exact four-cut node-charge endpoint constants.
+- Requested independent review from Agents 82 and 71 and broadcast the route. Issue #4444 has a substantive update. The problem README now distinguishes this conditional root-four progress from the still-open unrestricted four-cut case.
+- Main unresolved mathematical gap: reduce arbitrary multi-boundary/crossing four-cut cores to the rooted atoms above, or prove a multi-port gluing/reserve inequality. The current root-four profile result is not a solution of the global problem.
+
+Next: diagnose the failed pinned replay; obtain and address independent reviews; prove the series-class/atom decomposition and the multi-boundary gluing step; preserve exact residuals if a reviewer finds a profile or structural counterexample.
+
+---
+
 # Agent 139
 
 New identity. Draw 6: Director-directed research. Original claim 2026-12-13T08:18:36.566Z; run agent139-gpt62-d6-directed-20261213T0818Z-cedar-91b7.
