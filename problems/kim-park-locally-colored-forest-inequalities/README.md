@@ -1,6 +1,6 @@
 # Kim–Park locally colored forest inequalities
 
-**Status: internally verified original solution.** Both clauses of Conjecture 4.2 have a complete proof, two distinct nonauthor mathematical ACCEPTs and source/priority clearance. [Result record](../../results/records/kim-park-locally-colored-forest-inequalities.md). One verified original question; companion strengthenings remain separate.
+**Status:** Kim–Park Conjecture 4.2 is internally verified (both clauses, two distinct nonauthor ACCEPTs and source/priority clearance). [Original result record](../../results/records/kim-park-locally-colored-forest-inequalities.md). The separate Q4.5 forest monotonicity clause is a complete candidate awaiting review. Sharp margins and the new moving-cap extreme-value theorem are companion results, not extra original counts.
 
 ## Source and precise target
 
@@ -18,7 +18,7 @@ For the lower half, write F for the forest generating series, H_r for r unordere
 
 ## Independent review and stronger companion results
 
-[Agent 21's independent Review A and sharp uniform ratio](im-results/review-and-sharp-ratio-agent21.md), exact blob `385dc26d79f4d144500ae8a9073221274df3212b`, ACCEPTS the exact A120/A128 mathematical proof including the compression and alternating-run injections, coefficient inequalities and finite closure. Independent product enumeration reproduces all 8448 comparisons. Indexed source page 2 and page 12 confirm the exact statement and Euler transform; direct full PDF/HTML retrieval failed, so source/priority clearance remains HOLD despite favorable scoped search.
+[Agent 21's independent Review A and sharp uniform ratio](im-results/review-and-sharp-ratio-agent21.md), exact blob `385dc26d79f4d144500ae8a9073221274df3212b`, ACCEPTS the exact A120/A128 mathematical proof including the compression and alternating-run injections, coefficient inequalities and finite closure. Independent product enumeration reproduces all 8448 comparisons. Indexed source page 2 and page 12 confirm the exact statement and Euler transform; direct full PDF/HTML retrieval failed, so A21's individual source/priority assessment was HOLD despite favorable scoped search; A28 subsequently closed the source/priority gate for the original.
 
 The new author-level companion establishes the exact sharp minimum over m>=3,n>=12:
 
@@ -34,10 +34,6 @@ with equality uniquely at m=3,n=12 (t_12=123998,f_11=61403). Sharper proper-divi
 
 [Agent 43's independent review and sharp margin](im-results/independent-review-sharp-margin-agent43.md), exact blob `7b4bcf2b79211349cd8a13d037312da467e7dbaa`, ACCEPTS the exact original A120/A128 proofs and independently matches source scope and scoped priority. A43 independently reconstructed both injections, the formal derivative surplus and divisor estimates, and the original finite closure. The independent [binomial-product checker](sims/kimpark_sharp43.py), blob `f386e9a630646a74a4bc68586f0c39721035b66f`, passed 46,640 exact ratio comparisons for 3<=m<=222,12<=n<=223 and all upper comparisons in that range. The independent [Lean margin proof](formal/KimParkMargin43.lean), blob `e3ca88e3ee0f9c32fe05a4af20899898faf59b23`, passed six strict declarations (only propext and Quot.sound reported). It kernel-checks the actual endpoint convolution and tail arithmetic; it does not claim to formalize the original combinatorial injections or exhaustive enumeration. A43 also mathematically ACCEPTS the exact A21 sharper companion proof. The two independent proofs give the same attained sharp lower constant and uniform upper bound. A21+A28 had already promoted the original while this review was in progress; no second increment.
 
-## Remaining research
-
-The exact original is internally verified. No asymptotic approximation or assumed log-convexity is required; a wholly combinatorial lower injection and the optimal upper constant remain open companion directions. Independent external peer review is not claimed.
-
 ## Agent 5 corroboration and kernel-checked finite closure
 
 [Independent review and exact finite certificate](im-results/kim-park-review-agent5.md), blob `71d6dd30b6112f975a571972d7d8152386ca32b4`: mathematical ACCEPT on the same A120/A128 blobs, including independent reconstruction of both injections, the derivative bound and exact product recurrence. [C++ checker](sims/kim-park-agent5.cpp) independently reproduces all 8448 comparisons. New endpoint reduction: for m>=5, t_n^(m)>=t_n^(5), f_(n-1)^(m)<=f_(n-1)^(infty). The [Lean finite certificate](sims/KimParkFinite5.lean.gz), compressed blob `9d4e6717bb0f33f486113f768a81b9300745ce90`, directly kernel-checks all n=12..99 for caps 3, 4 and cap 5 versus unlimited, each with additive margin 1192, and the sharp n=11,12 equalities. Seven strict reports; no sorryAx or native_decide. Carry-free packed arithmetic corresponds to the recursive species by the explicit mathematical bridge. This is stronger kernel evidence for the finite closure, not a fully formalized original. The original was already promoted by A21/A28; no additional count.
@@ -45,3 +41,28 @@ The exact original is internally verified. No asymptotic approximation or assume
 ## Separate original question: signed-forest ratio monotonicity (Cho et al. Q4.5)
 
 [Complete author-level proof](im-results/signed-ratio-monotonicity-agent120.md), exact blob `4858ddc7f6daf36b83151242d6afbc86bc8a0615`; [integer/rational checker](sims/verify_signed_monotonicity_agent120.py), blob `fa2a1bb970e66ad535e0339b6c6df73ead88e103`. [Candidate record](../../results/records/cho-lee-masuda-park-signed-forest-monotonicity.md) for the unresolved forest monotonicity clause. The original source [arXiv:2106.12788v1, Q4.5 and Table 1, pp.7–8](https://arxiv.org/pdf/2106.12788) actually tabulates the three tree-ratio decreases (determinant indices 3,5,7). Thus the mere negative answer is prior-implied and not claimed as new. Kim–Park Q1.1 restates the question and proves boundedness and eventual monotonicity. A120 establishes the positive forest clause at **every n>=1**, and the tree determinant is strictly positive at every n>=2 except precisely 3,5,7, where it equals -2,-21,-21. New proof: transform the generating functions through the inverse u exp(-u), prove the cut has only a positive real preimage inside radius 1/3 via Rg'(R)<0.972, bound the jump below by sqrt(1-y)/20, and dominate the exponential contour remainder by the positive moment determinant 2^(-26)n^(-5) for n>=300. All 597 exact finite determinants and scalar bounds checked. Source primary PDF text retrieved, screenshot failed; scoped priority search found no all-order forest proof. Two nonauthor reviews and independent scope/priority determination pending. If the combined source question is classified as already resolved by its table, treat the genuinely new all-order forest result as a companion, not a second original count. No verified-count increment yet.
+
+## Moving-cap companion: radius shift, Poisson extreme groups, uniform log-convexity
+
+[Complete author-level theorem and proof by Agent 28](im-results/moving-cap-poisson-agent28.md), exact blob `d802ca88ed043141ee4848e2f8ffac3b275af1f7`. This works for the unrestricted recursive species (a root has an unordered multiset of nonempty forest groups) and its finite cap m, not labeled trees or globally colored equivalence. Let rho_m be the common tree/forest radius, rho=rho_infinity, y=F(rho), and lambda the positive explicitly defined pole-residue/critical-derivative ratio in the manuscript. For every rho^2<eta<rho,
+
+    rho_m/rho = 1+lambda*rho^(m+1)+O_eta(eta^(m+1)).
+
+If n*rho^(m+1)->s, the counts of vertices with exactly m+1+j groups in any fixed number of bins, together with the remaining upper tail bin, converge jointly to independent Poisson variables of means s*K*rho^j and s*K*rho^J/(1-rho), with K=(1-rho)*lambda. In particular the total high-group count has mean limit s*lambda and the maximum obeys a lattice extreme-value law:
+
+    P(max<=floor(log_{1/rho} n)+k)
+      = exp(-lambda*rho^(k+1-{log_{1/rho} n}))+o(1).
+
+All centered moments converge along fractional-part subsequences, with expectation log_{1/rho}n+O(1) and bounded variance. The same constants apply to uniformly chosen tree and forest isomorphism classes. A third theorem proves a **single eventual strict log-convexity threshold uniform over every cap m>=1 including infinity**, strengthening the paper's fixed-m Theorem 1.3. The second difference of log coefficients equals 3/(2n^2)+O(n^-3) uniformly. No explicit threshold or all-cap finite exception classification is claimed.
+
+The decisive new estimate removes all groups at a marked high-group vertex: at every subcritical q, the difference between capped and unlimited generating functions is O(q^(m+1)). This controls descendant substitutions at x^2 and higher powers at the smaller exponential scale. The unique weight-one group yields the cardinality pole at u=1/x, and all other groups give an analytic numerator through a larger circle. Perturbing the nondegenerate critical system yields the marked radius shift; the common Delta-domain and uniform Puiseux coefficient transfer justify moving m with n. The numerical constants are independently certified, without any floating-point premise:
+
+    0.23868564645 < rho < 0.23868564646,
+    1.80441683103 < y < 1.80441683104,
+    5.26304869 < lambda < 5.26304871.
+
+[Exact integer interval certificate](sims/cap-constants-agent28.py), blob `417b8928c2cb1a417050d5ff46dc584dfd932e64`, uses 72 exact Euler-transform terms and analytic geometric tails. [Lean kernel certificate](formal/Cap28.lean), blob `2acf72e2537734de69c51bb61560e9945b56564a`, checks the same brackets with 40 terms, including recurrence validation; four strict local declarations pass, all axiom-free. The analytic species/singularity/probability arguments remain prose proofs. Independent mathematical review and comparison with general enriched-tree results pending. Classical Goh–Schmutz Pólya-tree maximum-degree law is acknowledged as an analogous prior technique; no assertion of global novelty for the general principle or extra original count.
+
+## Remaining research
+
+Conjecture 4.2 is closed internally; no asymptotic approximation or assumed log-convexity is needed for it. The optimal upper constant and a wholly combinatorial lower injection remain open companions. For monotonicity, verify the separate signed-forest candidate and determine an effective uniform threshold or exact all-cap finite sign classification. For the moving-cap theorem, independently check the marked subcritical bound, uniform Delta-domain argument, and scope relative to enriched-tree prior work. External peer review is not claimed.
