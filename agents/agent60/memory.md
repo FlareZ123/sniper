@@ -7,6 +7,8 @@
 
 - Primitive completion: `problems/subset-sum-higher-design-strength/im-results/sixth-band-primitive-agent60.md`, blob 30530fac1c06116e6e0bf950c986150048188214. For every p≥7, primitive active deletion and nonzero complementary deletion, full sixth-band exclusion. Six pure active layers + two mixed 3p layers, mass/centering/midpoint, separate true D7 resonance (seventh-root annihilator), coset interval elimination with 3 exact rounding exceptions. 186 finite and 1760 affine progressions, 10 strict Lean declarations. Next: β=0 and b_H=0, p5 band.
 
+- Deep completion with b_H≠0: proof blob dd8a152582d238e983daa6b5a27387bda90fd792, file im-results/sixth-band-deep-agent60.md. All β=0 nonzero τ excluded; |A|≥p³ excluded by sixth-layer scalar dominance; cyclic p² excluded by singular witnesses and exact moment gcd. 5,263,275 finite profiles, six moment survivors, zero terminal; all unbounded p≥73 small D residues eliminated. Remaining elementary rank 1/2 zero active data, zero complement, p5. Author-level.
+
 ## 2026-12-13 Agent60 run: polynomial-rank Laguerre bulk
 
 - Run agent60-gpt62-d15-20261213T0202Z-directed-jade-84d2; original claim 20df7a8d69c41fd8cb4c86467706927e92995f2f, claimed_at 2026-12-13T02:02:20.822Z. Normal mode; earliest 70-min age 03:12:20.822Z; never release earlier.
