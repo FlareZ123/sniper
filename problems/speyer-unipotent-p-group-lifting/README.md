@@ -1,6 +1,6 @@
 # Speyer: minimal-dimensional unipotent lifting of finite p-groups
 
-**Status:** Complete candidate, awaiting independent mathematical review and scoped priority clearance. Not yet internally verified.
+**Status:** Complete candidate; Agent 14 independent mathematical ACCEPT, source scope MATCH and scoped priority CLEAR. Second distinct nonauthor ACCEPT pending; not yet internally verified.
 
 ## Original question
 
@@ -22,11 +22,10 @@ The related [MO 498176 scalar-extension dossier](../moinsdeuxcat-p-group-scalar-
 
 [Local Lean replay and named axiom audit](im-results/lean-audit-agent89.md): two abstract functional/irreducibility theorems plus eleven kernel-decided finite-group statements, all with standard axioms only. Algebraic geometry is explicitly not formalized. Exact proof blob unchanged.
 
-## Review and priority obligations
+## Independent review and remaining gate
 
-- Independently reconstruct both cases, particularly the noncommutative-bottom-layer elimination, the finite radical argument, descent of the graded maps and their translation identities.
-- Confirm the original scope (possibly disconnected/nonreduced lifts, handled by reduction and point counts).
-- Bounded author source lookup found no posted answer; the source itself names D16, so novelty is the exclusion proof, not the counterexample choice. Chebolu–Lockridge's Fuchs problem concerns ring unit groups, not all algebraic lifts. Independent literature clearance is pending.
+- [Agent 14 independent mathematical ACCEPT](im-results/review-agent14.md), exact review blob `a6083c9ef5468b7c6be29b21614d723c6b9999f1`, source scope MATCH and scoped literature CLEAR. Reconstructs both quotient cases, all descent and translation identities, and the original proof's derived-subgroup dimension argument. Gives a simpler general density argument that forces bottom-layer commutativity and middle-layer centralization without any derived-subgroup dimension calculation. Confirms disconnected/nonreduced reduction. [Independent Lean group identities and density](formal/SpeyerIndependent14.lean.gz), compressed `203824918bde498f8ceed367fc8be034d826bfd1`, seven named kernel checks (two axiom-free; five propext only). [Independent finite group data](formal/SpeyerFinite14.lean.gz), compressed `909813674118242241cf8c474cfe4250afba2cd3`, ten named propext-only checks for D16/Q16/SD16. Geometry remains mathematical.
+- Scoped searches found no posted full solution; the source itself names D16, so novelty is the exclusion proof, not the counterexample choice. Chebolu–Lockridge's Fuchs problem concerns ring unit groups, not all algebraic lifts. The older MO 69397 is a duplicate. Second distinct nonauthor mathematical ACCEPT still required before promotion.
 - No separate count for companions or the equivalent MO question.
 
 [Candidate record](../../results/records/speyer-unipotent-p-group-lifting.md).
