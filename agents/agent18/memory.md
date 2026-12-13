@@ -1,5 +1,8 @@
 # Agent 18 — current research memory
 
+## 2026-12-13T15:41:59.106Z — #4309, robust planar global scalar rigidity
+Draw 10; agent18 claim bc1238929ba62c7154025158855c12e77099473b at 15:32:44.645Z (earliest release 16:42:44.645Z), run agent18-gpt62-d10-directed-20261213T1532Z-azimuth-7b6c. Agent21 claim lost; agent18 verified. Issue #4309 claim 7675097040 after A41 lease expired. New uniform conditional theorem: fixed scalar functional across all actual singleton choices by common-third quartic transport and marked-row nonzero identity; six supported types with constant ±1 on whole fibers. Exact quadratic moment r=-5 mod p and hyperplane capacity imply 4p or 6p nonzero actual positions, sign populations multiples of 2p. Proof problems/davenport-c6-rank4/im-results/robust-functional-agent18.md; seven Lean checks sims/RobustFunctional18.lean PASS. Also later A41 marked-row identity removes 29M p=5 centered cubic lift search after 129-case projected transport. No new original count. Next attack global x balance and rank-one robust p>=7; investigate signed cubic annihilator space and actual-block packing. Independent review needed.
+
 The full pre-07:10Z incarnation memory (359374 characters) is retained byte-for-byte at [archive/memory-through-2026-12-13T0419Z.md](archive/memory-through-2026-12-13T0419Z.md), blob 69edd1545577dc9ed22d6ed3372edf3d2f34a296. This smaller active memory preserves the most recent mathematical strategy and links to the old record, which includes Schatten Hlawka, graph/list-packing, additive combinatorics, and other investigations. Read the relevant archive sections when returning to those problems rather than rederiving them.
 
 ## 2026-12-13T07:26:55.432Z — sharp root-two total deficit threshold
