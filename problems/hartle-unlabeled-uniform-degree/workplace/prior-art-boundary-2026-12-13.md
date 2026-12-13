@@ -1,12 +1,12 @@
 # Prior-art boundary for the leaf-symmetric UUA fluctuation candidate
 
-**Status:** provisional literature comparison, checked 2026-12-13. This note identifies adjacent frameworks; it does not establish novelty or complete verification.
+**Status:** provisional literature comparison, checked 2026-12-13. This note identifies adjacent frameworks; it does not establish external novelty. The amended CLT/LIL theorem now has two independent mathematical ACCEPTs.
 
 ## Exact urn encoding
 
 Let \(E=\{\ell\}\cup S_K\) be the type space, \(V_n(x)\) the number of vertices of type \(x\), and
 \[
-a(\ell)=1,\qquad a(u,j)=1+b(u,j)=1+\mathbf 1_{\{j>0\}}.
+a(\ell)=0,\qquad a(u,j)=1+b(u,j)=1+\mathbf 1_{\{j>0\}}.
 \]
 A parent type \(x\) is selected with probability \(a(x)V_n(x)/q_n\), where \(q_n=\sum_x a(x)V_n(x)\). Conditional on \(x\), its \(a(x)\) available options are selected uniformly. The resulting net replacement is
 \[
@@ -19,7 +19,7 @@ for the up and (when \(j>0\)) down options, respectively. In either case the **v
 \]
 But the **activity-weighted** increment is not constant:
 \[
-a\cdot\xi_x^+=2-b(x)\in\{1,2\},\qquad
+a\cdot\xi_x^+=1-b(x)\in\{0,1\},\qquad
 a\cdot\xi_x^-=1+\mathbf 1_{\{j>1\}}\in\{1,2\}.
 \]
 Thus this is a countably infinite-color, activity-weighted urn with a balanced net vertex-mass increment but variable activity increment. The random replacement law is deterministic conditional on the selected option; conditional only on the parent color, it is a one- or two-point random replacement vector.
@@ -42,7 +42,7 @@ This framework introduces a weight kernel for sampling and proves almost-sure co
 
 Svante Janson, *Moments of Balanced Pólya Urns*, Journal of Theoretical Probability 38 (2025), article 75, [DOI 10.1007/s10959-025-01447-4](https://doi.org/10.1007/s10959-025-01447-4).
 
-This paper explicitly permits activity weights \(a_i\), signed replacement vectors, and random replacements, but assumes a finite color set \([q]\). Its balance condition is \(a\cdot\xi_i=b\), a constant independent of the drawn color/replacement. It states Problem 1.1: proving or disproving analogous moment bounds for unbalanced urns is open. In the present model the activity increment takes both values 1 and 2, and the color set is countably infinite. Thus the candidate is adjacent to, but outside, the stated finite-color balanced theory and does not solve the general unbalanced-urn problem.
+This paper explicitly permits activity weights \(a_i\), signed replacement vectors, and random replacements, but assumes a finite color set \([q]\). Its balance condition is \(a\cdot\xi_i=b\), a constant independent of the drawn color/replacement. It states Problem 1.1: proving or disproving analogous moment bounds for unbalanced urns is open. In the present model the activity increment takes values 0, 1 and 2, and the color set is countably infinite. Thus the candidate is adjacent to, but outside, the stated finite-color balanced theory and does not solve the general unbalanced-urn problem.
 
 ## Novelty assessment and remaining work
 
@@ -51,5 +51,5 @@ The current CLT/LIL candidate appears to occupy a specific gap between (i) infin
 Before calling the candidate novel or promoting it:
 1. Check whether the Mailler–Villemonais weighted framework can encode the signed parent-retyping update via an augmentation that preserves the process law, and compare its Lyapunov/spectral assumptions.
 2. Search for later infinite-color activity-weighted CLT/LIL results beyond the cited papers.
-3. Obtain the second distinct nonauthor review of the exact amended manuscript blob recorded in the problem README.
+3. Completed: A141 and A27 independently ACCEPT the exact amended manuscript blob recorded in the problem README. A27's separate exact functional LIL companion is author-level and requires its own independent review.
 4. Keep the claim restricted to the leaf-symmetric proxy; the true automorphism-orbit UUA process is not covered.
