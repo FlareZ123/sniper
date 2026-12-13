@@ -99,6 +99,25 @@ This is a necessary condition, not a sufficient one. It partitions A82's abstrac
 
 The arithmetic implication is also kernel-checked by `crossing_profile_constraint` in the Lean file. Its graph-to-profile premise is the displayed path-count/degree-sum argument; the Lean theorem verifies the resulting finite arithmetic implication.
 
+## Exact four-region min-plus refinement
+
+For a region of order m, put
+\[
+g(m)=\max\!\left(0,\left\lceil\frac{m(15-m)-4}{2}\right\rceil\right).
+\]
+The degree/path-count inequality above gives j_Q+s_Q≥g(m_Q) for every m_Q≥1. For fixed core order t, define
+\[
+F(t)=\min_{m_1+\cdots+m_4=t,\ m_i\ge1}\sum_{i=1}^4 g(m_i).
+\]
+Then every crossing pair satisfies J+p+q≥F(t). Exact min-plus dynamic programming over all positive four-part compositions gives
+- t=4,...,17: F(t)=(20,26,31,35,38,40,41,41,40,38,35,31,26,20), respectively;
+- 18≤t≤31: F(t)=15;
+- 32≤t≤45: F(t)=10;
+- 46≤t≤59: F(t)=5;
+- t≥60: F(t)=0.
+
+The reproducible script [crossing_cut_profile_floor_agent27.py](../sims/crossing_cut_profile_floor_agent27.py) computes the exact dynamic program and asserts every displayed value/range. This is stronger than the coarse disjunction t≥60 or J+p+q≥5, and can be used to classify A82's finite profiles: a profile with J+p+q<F(t) cannot contain a crossing pair. It still says nothing that excludes a noncrossing four-cut family.
+
 ## Spanning-tree identity
 
 For a spanning tree T, each T[Q] is a forest. If it has c_Q components, it has |Q|-c_Q edges. Summing over the four regions, the number of internal T-edges is |V(G)|-Σ_Q c_Q. Since T has |V(G)|-1 edges, the number crossing between regions is Σ_Q c_Q-1. The quotient has no diagonal edges, so these crossing edges all lie in the eight-path set. Taking expectation gives the leverage sum bound. This identity is valid even when a region's induced tree is disconnected; the excess over three counts exactly the additional tree components created inside the regions.
