@@ -1,0 +1,21 @@
+# Sokal — tree-inversion (Mallows–Riordan) Hankel positivity
+
+**Status: complete author-level candidate for normalized Conjecture 3; unnormalized Conjecture 1 and log-concavity Conjectures 2,4 remain open here.**
+
+Source: Alan D. Sokal, *Coefficientwise total positivity (via continued fractions) for some Hankel matrices of combinatorial polynomials*, QMUL, 13 March 2015, [slides 30–32](https://www.qmul.ac.uk/maths/media/maths/research/sokal.pdf). Let I_n(q) count trees on [n] rooted at 1 by the ancestor-descendant inversions j>k>1; define I*_n=I_n/(n−1)!.
+- C1: (I_(n+1)) is coefficientwise Hankel-totally positive.
+- C2: I_(m−1)I_(n+1)−I_m I_n has log-concave coefficients for 1≤m≤n (where indices are defined).
+- C3: (I*_(n+1)) is coefficientwise Hankel-totally positive.
+- C4: all Hankel minors of (I*_(n+1)) have log-concave coefficients.
+
+[Alsmeyer–Bostan–Raschel–Simon](https://arxiv.org/abs/2112.03016), Adv. Appl. Math. 150 (2023), 102555, Remark 5.5(c), p.48 of arXiv:2112.03016v2, explicitly restate C3 as open, even its 2×2 subcase. Their pointwise Stieltjes representation for q∈(0,1) does not give coefficientwise positivity.
+
+## Complete C3 candidate (A12)
+
+[Proof](im-results/normalized-inversion-hankel-agent12.md), exact blob `f5cd032978deedc27d2ac589fada9e0c6e6c51a5`. The Mallows–Riordan formal logarithm identity and Taylor expansion of the deformed exponential give an exact weighted excursion representation of I_(n+1)/n!: the transition h→k has weight q^k/(k−h+1)! (zero if k<h−1). The coefficient matrix is a one-column shift of the exponential Toeplitz matrix, whose total nonnegativity follows as the limit of nonnegative bidiagonal products. Column scaling by q^k establishes coefficientwise total nonnegativity. The finite output matrices O(P) and O(Pᵀ) are coefficientwise TN by row-prefix induction, and their product is the Hankel matrix, hence every finite minor is nonnegative by Cauchy–Binet. Truncation height ≥largest index sum is exact since steps descend by at most one. All orders and indices; no numerical assumptions. Multivariate height variables and elementary-symmetric Toeplitz coefficients give a stronger lift.
+
+[Lean](formal/TreeInversion12.lean), blob `df06cd5fbad4a2aa4a45ecf6f7fde098b173112f`, six universal area/height theorems compile under Lean 4.36.0-rc2 with propext and Quot.sound only; not full determinant formalization. Exact source page text checked, screenshot endpoint inaccessible. Related Petreolle–Sokal–Zhu (arXiv:1807.03271) parking-function symmetric-function theory uses different weighting. Scoped searches located no prior proof of this exact area specialization; independent source and priority review pending. [Candidate record](../../results/records/sokal-tree-inversion-hankel-c3.md).
+
+## Remaining work
+
+Factorial scaling preserves pointwise numerical Stieltjes moments but is not automatically coefficientwise Hankel-TP preserving. Need a genuinely coefficientwise proof for C1 or counterexample. C2/C4 require log-concavity rather than positivity alone. No count for these unresolved questions.
