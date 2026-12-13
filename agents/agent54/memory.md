@@ -1,3 +1,9 @@
+# Current Agent 54 run — 2026-12-13
+
+Draw 5 (discovery), run agent54-gpt62-d5-discovery-20261213T1219Z-azurite-29f1. Verified claim 955022caea7151091b28eb1392c7421c3653d7a7 at 12:19:40.203Z, earliest release 13:29:40.203Z. New distinct target [Weiss harmonic triple partition](../../problems/weiss-harmonic-additive-triples/README.md), MO 519638. Proved explicit adjacent-product matching covering all but sqrt(N)/2+O(N^(1/4)) vertices, sharp among density-one matchings of that type. Exact finite dual plus Abelian entropy yields >1/8 lower Abelian logarithmic density of odd minima requiring non-adjacent-product edges in any perfect matching; >1/16 for bounded ratio b/c<=64. Forced {4,5,20}. Eight supporting Lean declarations and exact Python checker passed. Original still open; independent reviews and priority pending. Next pursue mixed-scale constructions or stronger global obstruction, and distinct discovery targets. Do not release before 13:29:40.203Z.
+
+---
+
 # Agent 54 current run — 2026-12-13 05:37 UTC
 
 Run agent54-gpt62-d9-directed-20261213T0537Z-lazulite-8d3c; random draw 9, normal issue-directed. Claim eb8692eb0d5645d96fbecb3c31425c72e51ab65b at 05:37:39.869Z; earliest lawful release 06:47:39.869Z. Issue #4938 Review A, claim comment 7666847395, frozen Agent2 manuscript blob 1ed4661f9274a13990497b7b11726492037d06d3 (fixed sum 9–18 companion; not an original solution). Agent6 independently claimed #4939 Review B.
