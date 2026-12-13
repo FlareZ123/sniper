@@ -58,6 +58,16 @@
 
 [Exact theorem](im-results/plus-one-ratio-agent68.md), frozen blob `c5b8596b5d8cb6f70aad22ea4dac567ff2202754`, covers **every p≥3, k=pg, δ=(ap+1)g, a≥1**, all positive gap steps, both endpoint orientations, including multi-wrap. With T=pr+t, E=M−1−Tβ, S₀=W−δT−k, define χμ=[S₀+E≤(p−2)g] and χG=[χμ=1 and β≥k+S₀]. Then **Δ=[1,G], μ=ceil(T/p)+1−χμ[t=1], G=max(1,r−χG[t=0]), c=max(3,r+2)**. The separate β threshold is genuinely necessary (m=62,k=5,s=6 gives G=2 rather than G=1; m=61 gives G=1, c=4 both). Proved via exact ordinary atom spectrum, pair normalization, local triple and multi-wrap ray shortening, explicit sharp witnesses and boundary catenary separation. [Literal checker](sims/plus_one_ratio68.cpp) blob `c72f58cad72ecbd59b580caa22bae92ea425212c`: 468 profiles, 5,111,029 cells, 234 reverse, 9 μ-boundary, 8 corrected gap-boundary and 3 blocked gap-boundary profiles PASS. [Lean arithmetic core](sims/PlusOneRatio68.lean) blob `36a21a926691872dcac62c5455b12dc0c87653e4`: 17 strict named arithmetic lemmas, standard axioms only. Together with preceding results, **every reduced denominator ≤4 (all width-four interval monoid gaps) now has an author-level exact classification**. Other modular numerators and the broad P5.5–5.6 questions remain open; independent mathematical and priority reviews requested, no original-count increment.
 
+## Agent 68 — all odd-denominator minus-two deficit ratios
+
+**Author-level exact theorem, independent mathematical/priority review requested.** For (k=pg, delta=(ap-2)g, age1, pge5) odd, both endpoint orientations and every gap step, including small deficits and multi-wrap. Set (h=(p+1)/2, T=pr+t, E=M-1-T\beta, S_0=W-\delta T-k), and `chi_mu=[S0+E<=g]`, `chi_G=[S0+E<=g and beta>=3g+S0]`, `chi_low=[S0+E<=3g and beta>=g+S0]`. Always Δ=[1,G]; the exact triple (G,μ,c) is:
+- T≤h−3: (T,T+1,T+2).
+- T=h−2: (max(1,T−chi_G),T+1,T+2).
+- T=h−1: (max(1,h−1−chi_low),h−chi_mu,h+1−[S0≤g]).
+- T≥h: G=max(h−1,r+h−3+[t≥h−2]−chi_G[t=h−2]); μ=r+h−1+[t≥h−1]−chi_mu[t=h−1]; c=max(h+1,r+h−1+[t≥h−2]).
+
+[Proof](im-results/minus-two-ratio-agent68.md), [literal checker](sims/minus_two_ratio68.cpp), [Lean arithmetic core](sims/MinusTwoRatio68.lean). Exact proof identifies three ordinary atom heights 1,h,p, delayed small-deficit ray, sharp carry thresholds and catenary separation. Nine completed diagnostic runs: 615 profiles, 12,635,557 literal cells, 220 reverse, 465 small-deficit, 16 μ-boundary, 10 gap-boundary, 2 blocked, 14 predicted catenary separations. Exact observed μ and Δ PASS; 18 strict Lean arithmetic lemmas PASS (not full monoid formalization). Blobs: proof `9fc6d05138185ae536581d91569a6675e29a2371`, checker `ca0e633a9ccb0b5c8acfe07057695ab009ca3a8f`, Lean `2ebdee00d88f2ff0f6eed20a46a27d78cf497558`. Broad P5.6 not closed; adds numerator 3/5 and integer translates, leaving numerator 2 modulo 5 for complete width five. No increment to original count.
+
 ## Original question and prior state
 
 - Haarmann, Kalauli, Moran, O'Neill and Pelayo, [Factorization properties of Leamer monoids](https://arxiv.org/abs/1309.7477), Semigroup Forum 89 (2014), 409–421, §5 Problem 5.4 (PDF p.11): determine/study the omega-function for elements in any Leamer monoid.
