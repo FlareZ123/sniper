@@ -1,6 +1,9 @@
 # Leake–Mohammadi Yekta: TU capacity lower bound convergence/positivity (v1 remark)
 
-**Status:** Candidate (one independent mathematical ACCEPT; v1/v2 source-version/priority HOLD)
+**Status:** Candidate
+
+One independent mathematical ACCEPT; v1/v2 source-version/priority HOLD.
+
 **Dossier:** [TU capacity limit](../../problems/tu-capacity-limit/README.md)
 **Source:** arXiv:2609.39917v1 §4.2 after Corollary 4.12, explicit convergence/nonzero-limit question for Theorem 4.2. Cached v1 formula and w=0 LP discussion available; v2 full text not retrieved.
 **Result:** Always converges; positive iff all rows sign-uniform for coarse expression. Exact directional variant positive iff last-nonzero-positive after row sign flips. 3x3 TU counterexample has one solution, capacity 64, zero limit under every row order. Adapted column basis restores positive exact limit and sharp universal bound N>=cap*F(||b||_1)^rank. Exact chain example attains equality. No claim about global Jensen.
