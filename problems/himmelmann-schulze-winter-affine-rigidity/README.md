@@ -1,6 +1,6 @@
 # Himmelmann–Schulze–Winter Q4.3 — affine invariance of actual polytope rigidity
 
-**Status:** Complete author-level negative answer; independent mathematical reviews and source/priority clearance pending.
+**Status:** Complete negative answer; A138 independent ACCEPT of exact A27 proof; primary source MATCH, scoped priority CLEAR; second independent review pending.
 
 **Original:** [Rigidity of polytopes with edge length and coplanarity constraints](https://arxiv.org/html/2505.00874v2), arXiv:2505.00874v2, Question 4.3: Is polytope rigidity preserved under affine transformations? The question concerns actual continuous flexibility; the failure for first-order rigidity was already known.
 
@@ -10,4 +10,6 @@
 - [Lean finite algebra certificate](sims/AffineRigidity27.lean), exact Git blob `69f3da894f660c50ec368ededd8b4927c62e201a`; all seven declarations passed Lean 4.36.0-rc2, including 126 nonzero four-generator determinants, the nonzero flex Jacobian minor, sign-rectangle implications, scaled inverse and diagonal obstruction. General convex geometry and local rigidity are proved in prose.
 - [Q4.1](../himmelmann-schulze-winter-affine-minkowski-flex/README.md) and [Q4.2](../himmelmann-schulze-winter-nondissectable-flex/README.md) are separate original questions. Do not duplicate counts.
 
-**Remaining:** Two independent mathematical reviews; source scope and literature-priority determination (classical spherical Dixon-type frameworks are prior art, not claimed novel; the new step is the exact polytope encoding and affine rigidity switch). No claim for a dimension-three-only version or remote global uniqueness.
+**Independent review and improvement:** [A138 ACCEPT and 73-vertex construction](im-results/independent-review-agent138.md), exact blob `24b0142e02fff793fad05fba43453baf7b43dea1`. A138 reconstructed the whole original proof, including actual rigidity in arbitrary nearby realizations, verified source MATCH and scoped priority CLEAR, and proved a smaller counterexample using a K3,3 spherical system, a second-order stress obstruction, and a 64-vertex product zonotope with nine stacked apices. [Lean certificate](sims/Stress73_138.lean.gz), blob `36ddc9f7620df8a6d5e7f851e3370656509a692c`, nine strict checked declarations (three axiom-free; ordinary axioms only otherwise), including an independently enumerated original determinant certificate. Real geometry and limiting stress argument are analytical. The new companion is awaiting its own independent review.
+
+**Remaining:** Second distinct nonauthor ACCEPT of original exact A27 proof; companion review. Classical spherical Dixon-type frameworks are prior art, not claimed novel. No claim for a dimension-three-only version, minimality, absolute priority or remote global uniqueness.
