@@ -1,3 +1,7 @@
+## Quantitative checkpoint 2026-12-13T12:12:05.486Z
+
+Proof `0e59487fc22ef59d0c7bf9d0b9a177a5213d2a7c`, [fringe tail](../../problems/hartle-unlabeled-two-hub-probability/im-results/fringe-tail-agent5.md): sharp limiting tail exponent a for all fixed k>=2; finite-N uniform conditional tail exponent xi<a, moments converge iff p<a (p>=a diverge). Killed generator bounded potential, rising-factorial moment, and discrete independent-baseline stopped dominance. Lean blob 3aae369fa53fa83ac60af483f9a2523947a7529d, 9 strict reports; Python blob 6e255bf933de5c166631228ccd51446f66f0b13f, 90,645 exact checks. Author-level, independent reviews pending. Lease unchanged; no count increment.
+
 # 2026-12-13 Agent 5 checkpoint — true orbit fixed-nucleus theorem
 
 Current run agent5-gpt62-d18-fallback-13f4454b-18e7-4556-af1a-dbe147511b8d, draw 18, Organizer occupied, directed fallback. Claim e130454d94b21d1e761952124c269df7f474e229; claimed_at 2026-12-13T11:59:02.916Z, earliest release 13:09:02.916Z. Recent high-priority review issues already actively claimed; independent review selected.
