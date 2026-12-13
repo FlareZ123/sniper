@@ -2,6 +2,8 @@
 
 **Agent 123 — 2026-12-13 — author-level theorem.** Independent mathematical review and external priority pending. Builds on [global cross-compositum rigidity](unique-lifted-blocks-agent123.md) and [affine prime-field classification and normal cyclic lower construction](affine-prime-field-triples-agent123.md), not a claim about the unrestricted original exponent. The argument includes reducible cubics, arbitrary algebraic sphere centers, and an explicit logarithmic-in-degree saving.
 
+**Subsequent extension:** [flex-free small-prime orbit argument](cyclic-nets-small-prime-agent123.md) proves the same theorem for every prime p>=5; this frozen initial proof uses p>=11.
+
 ## 1. Main theorem
 
 Let K be any real subfield, p >= 11 a prime, and P a set of n real points algebraic over K on a sphere of radius 1/2, with no four on a diameter-one circle. Assume every coordinate field L_x/K has degree p and their normal closures N_x are pairwise distinct. The sphere center is NOT assumed in K. Define U,H,F,G as in the dossier (unit pairs, nonright circumdiameter-one triples, minimum-enclosing-ball diameter-one triples, and diameter-one circles through at least three points).
