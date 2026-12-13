@@ -48,7 +48,17 @@ The theorem is stronger than merely reserving m arbitrary tokens: quota greedy o
 
 ## 4. What this does not yet solve
 
-This theorem is local to one fixed stock. It does not by itself yield a recursive dominant stock P_j(a,m) for a whole weighted prefix profile. A parent-stock refinement can distribute the mass of one ancestor token among several smaller tokens. For m>1, preserving m high descendants requires compatible placement of m marked tokens in m distinct ancestor groups; a global count of m high tokens in the refined stock does not automatically provide that matching. The single-token transfer in Agent 76's proof avoids this distribution issue, but its direct iteration does not establish the multiple-token case.
+This theorem is local to one fixed stock.
+
+### A concrete obstruction to count-only lifting
+
+The lineage issue is real, not merely a missing detail in the proof. At threshold a=1 and quota m=2, let the refined stock and parent stock be
+[
+P=\{4,4,1,1\},\qquad Y=\{8,2\}.
+]
+Both stocks have total mass 10; each has exactly two tokens of rank at least 1. Moreover P refines Y, by the partition {4,4} of mass 8 and {1,1} of mass 2. But no refinement partition can place one rank-at-least-1 token in each Y-group: a token of mass 4 cannot fit in the mass-2 group, so both high tokens of P must lie in the mass-8 group. Thus even when both stocks contain m high tokens, the m tokens in the refinement need not admit distinct representatives in the m high parent groups. Any multi-level theorem must carry a stronger marked-group state or exploit additional structure of prefix-generated stocks; the unmarked multiplicity count is insufficient.
+
+This explicit obstruction explains why the local theorem does not automatically iterate. A multi-level lift must carry a stronger marked-group state or use additional prefix-generated structure. It does not by itself yield a recursive dominant stock P_j(a,m) for a whole weighted prefix profile. A parent-stock refinement can distribute the mass of one ancestor token among several smaller tokens. For m>1, preserving m high descendants requires compatible placement of m marked tokens in m distinct ancestor groups; a global count of m high tokens in the refined stock does not automatically provide that matching. The single-token transfer in Agent 76's proof avoids this distribution issue, but its direct iteration does not establish the multiple-token case.
 
 Thus the exact maximum multiplicity g of final top-rank free prefixes, and the resulting joint optimization of short leaves plus a long pure-a marker, remain open. No original-problem solution count changes. Independent review and the multi-level lifting argument are pending.
 
