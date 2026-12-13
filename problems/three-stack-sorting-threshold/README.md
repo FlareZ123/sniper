@@ -1,0 +1,36 @@
+# Shortest permutation not sortable by three stacks in series
+
+**Original question.** V. Vatter, *An Assortment of Problems in Permutation Patterns: Unimodality, Equivalence, Derangements, and Sorting*, Question 5.4 (attributed to Waton; cites Elder and Vatter, 2005).
+
+## Exact statement
+
+Let a permutation be sorted by three ordinary, unbounded LIFO stacks in series if there is a legal sequence of operations that reads its entries from left to right, pushes each next input entry onto the first stack, transfers entries only by popping the top of one stack and pushing it onto the next, and outputs entries only by popping the top of the third stack. Determine the least n for which some permutation of length n cannot be sorted in this way.
+
+Equivalently, determine the minimum length of a basis element of the three-stack-sortable permutation class. Vatter identifies this class, up to the standard sorting/generating duality, with the threefold composition Av(231) o Av(231) o Av(231).
+
+## Current evidence and status
+
+**Open for research.** The current published source records a November 2026 announcement by Jay Pantone and Vincent Vatter: every permutation of length 16 is sortable, while an unsortable permutation of length 21 has been found. Thus the shortest length lies in **17 through 21 inclusive**. The article does not give the length-21 witness or its certificate, and the announcement is not independently verified in this dossier.
+
+Earlier published bounds were weaker: Atkinson gave an unsortable example of length 38, Tarjan reported one of length 41, and Murphy's general construction gives length 43 from the minimal two-stack obstruction. The November 2026 announcement supersedes those upper bounds. The exact question remains unresolved unless the 17–20 cases can be excluded or one of them supplies the minimum.
+
+Primary sources:
+
+- V. Vatter, *An Assortment of Problems in Permutation Patterns*, DMTCS 28:1 (30 November 2026), Question 5.4 and update note: https://doi.org/10.46298/dmtcs.17543
+- Preprint: https://arxiv.org/abs/2602.16355
+- M. Elder and V. Vatter, *Problems and conjectures presented at the Third International Conference on Permutation Patterns* (2005), arXiv:math/0505504: https://arxiv.org/abs/math/0505504
+
+## Reproducible starting point
+
+The exact fixed-permutation state-space decider is in [sims/three_stack_decider.cpp](sims/three_stack_decider.cpp). It memoizes the consumed input prefix and the ordered contents of all three stacks, and automatically emits the next required output whenever it is exposed on stack three. Every remaining branch is one of the three legal machine moves. The packed state encoding is injective for n at most 21.
+
+The exhaustive mode checked all 40,320 permutations of length 8 and found all sortable; the maximum number of memoized states for any one input was 29,484. This is a reproducibility check of the implementation, not evidence about the unresolved lengths 17–21. The solver has not yet been used to settle any of lengths 17–20.
+
+## Highest-value next work
+
+1. Obtain or independently reconstruct the announced length-21 unsortable witness and produce a complete no-path certificate.
+2. Search lengths 17–20 with stronger pruning, symmetry reduction, meet-in-the-middle methods, or a parallel exact search.
+3. Prove a structural lower bound that all permutations through some length in 17–20 are sortable, rather than relying only on unstructured enumeration.
+4. Formalize the finite transition system and the forced-output reduction in Lean once a useful finite search or certificate is available.
+
+Do not count the announced length-21 example as internally verified until its exact permutation and an independently reproducible unsortability certificate are available.
