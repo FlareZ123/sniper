@@ -1,12 +1,18 @@
 // Read-only bounded discovery of recoverable evidence after rejected checkpoints.
 // Paste the first function into Code Mode. Use preparedRecoveryPlan separately
 // for selected exact pins. Offline: node scripts/connector_rejected_checkpoint_evidence.js.
-async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,maxCalls=18,maxPins=12}={},client=tools){
+async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,maxCalls=18,maxPins=12,runIds=null,inspectPackets=false,includePrefixMismatch=false}={},client=tools){
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   const integer=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
   if(revision!==null&&!sha(revision)||!integer(limit,1,8)||!integer(page,1,100)||!integer(maxCalls,8,20)||!integer(maxPins,1,12))
     throw Error("Use optional exact revision, 1..8 runs, page 1..100, 8..20 calls, 1..12 pins per run");
+  if(runIds!==null&&(!Array.isArray(runIds)||runIds.length<1||runIds.length>8||
+      runIds.some(id=>!integer(id,1,Number.MAX_SAFE_INTEGER))||new Set(runIds).size!==runIds.length))
+    throw Error("runIds must contain 1..8 distinct exact positive workflow run IDs");
+  if(typeof inspectPackets!=="boolean"||typeof includePrefixMismatch!=="boolean"||
+      includePrefixMismatch&&runIds===null||runIds!==null&&page!==1)
+    throw Error("Use boolean inspection options; prefix-mismatch inspection requires exact runIds; page applies only to listing");
   let calls=0;
   async function counted(f){
     if(calls>=maxCalls)throw Error("API call budget exhausted; no complete report for this run");
@@ -45,11 +51,26 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
   const archives=archiveEntry?await treeBySha(archiveEntry.sha,false):new Map();
   // The repository-wide runs endpoint is supported by the connector. The
   // workflow-specific runs endpoint is not. Non-checkpoint failures are skipped.
-  const data=await get("/actions/runs?status=failure&per_page="+limit+"&page="+page);
-  if(!Array.isArray(data.workflow_runs)||data.workflow_runs.length>limit)throw Error("Unexpected bounded workflow-run page");
+  let selection;
+  if(runIds===null){
+    const data=await get("/actions/runs?status=failure&per_page="+limit+"&page="+page);
+    if(!Array.isArray(data.workflow_runs)||data.workflow_runs.length>limit)throw Error("Unexpected bounded workflow-run page");
+    selection=data.workflow_runs;
+  }else selection=runIds.map(requestedId=>({requestedId}));
   let liveProblems=null;
   const seen=new Set(), reports=[];
-  for(const run of data.workflow_runs){
+  for(const item of selection){
+    let run=item;
+    if(runIds!==null){
+      try{
+        run=await get("/actions/runs/"+item.requestedId);
+        if(!run||run.id!==item.requestedId)throw Error("Requested run ID does not match response");
+      }catch(error){
+        reports.push({runId:item.requestedId,status:"incomplete",error:String(error)});
+        if(calls>=maxCalls)break;
+        continue;
+      }
+    }
     const info={runId:run.id,createdAt:run.created_at};
     if(run.path!==".github/workflows/publish-research-checkpoint.yml"){
       reports.push({...info,status:"other-workflow"});continue;
@@ -63,22 +84,34 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
     Object.assign(info,{agent,prepared});
     if(seen.has(prepared)){reports.push({...info,status:"duplicate-prepared-in-page"});continue;}
     seen.add(prepared);
-    if(archives.has(prepared)){
-      reports.push({...info,status:"packet-exists",manifest:"recovery/prepared-checkpoints/"+prepared+"/MANIFEST.json",
-        note:"An existing packet may contain only selected objects; no completeness conclusion."});continue;
+    const packet=archives.get(prepared), manifest="recovery/prepared-checkpoints/"+prepared+"/MANIFEST.json";
+    if(packet&&!inspectPackets){
+      reports.push({...info,status:"packet-exists",manifest,
+        note:"An existing packet may contain only selected objects; no completeness conclusion. Use inspectPackets:true with exact runIds."});continue;
     }
     try{
       const pc=await get("/git/commits/"+prepared), n=agent.slice(5);
       if(pc.sha!==prepared||!sha(pc.tree?.sha)||!Array.isArray(pc.parents)||pc.parents.length!==1||
-         !sha(pc.parents[0]?.sha)||typeof pc.message!=="string"||!new RegExp("^Agent ?"+n+":").test(pc.message))
-        throw Error("Unrecognized prepared commit identity or parent");
+         !sha(pc.parents[0]?.sha)||typeof pc.message!=="string")
+        throw Error("Unrecognized prepared commit or parent");
+      const prefixMatches=new RegExp("^Agent ?"+n+":").test(pc.message);
+      if(!prefixMatches&&!includePrefixMismatch)throw Error("Unrecognized prepared title prefix; exact runIds with includePrefixMismatch:true permits evidence inspection only");
+      info.titlePrefixMatches=prefixMatches;
+      if(!prefixMatches)info.identityWarning="Run title and prepared commit prefix disagree; exact object leads only, no agent attribution or automatic planner arguments.";
       const parent=pc.parents[0].sha, d=await compare(parent,prepared);
       if(d.status!=="ahead"||d.ahead_by!==1||d.behind_by!==0||d.too_large||
         !Array.isArray(d.files)||d.files.length>=300||new Set(d.files.map(x=>x.filename)).size!==d.files.length)
         throw Error("Prepared comparison incomplete or inconsistent");
       const eligible=d.files.filter(x=>["added","modified"].includes(x.status)&&!x.previous_filename&&safeParts(x.filename)&&
         /^problems\/[^/]+\/(?:im-results|results|sims|workplace)\/.+/.test(x.filename));
-      if(!eligible.length){reports.push({...info,parent,status:"no-eligible-changed-paths",comparisonFiles:d.files.length});continue;}
+      if(!eligible.length){reports.push({...info,parent,status:"no-eligible-changed-paths",comparisonFiles:d.files.length,...(packet?{manifest}:{})});continue;}
+      let packetTree=null;
+      if(packet){
+        if(packet.type!=="tree")throw Error("Existing archive path is not a directory");
+        packetTree=await treeBySha(packet.sha,true);
+        const m=packetTree.get("MANIFEST.json");
+        if(!ordinary(m)||m.mode!=="100644")throw Error("Existing packet has no ordinary inert manifest");
+      }
       if(liveProblems===null)liveProblems=parseTree(await get("/git/trees/"+live+":problems"),false);
       const groups=new Map();
       for(const f of eligible){
@@ -86,7 +119,7 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
         if(!groups.has(slug))groups.set(slug,[]);
         groups.get(slug).push(f);
       }
-      const candidates=[],skip={identicalAtPath:0,identicalElsewhereInDossier:0,nonordinary:0};
+      const candidates=[],skip={identicalAtPath:0,identicalElsewhereInDossier:0,identicalInPacket:0,nonordinary:0};
       for(const [slug,files] of groups){
         const pTree=parseTree(await get("/git/trees/"+prepared+":problems/"+slug+"?recursive=1"),true);
         const liveDir=liveProblems.get(slug);
@@ -99,19 +132,26 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
           if(!ordinary(p)){skip.nonordinary++;continue;}
           if(ordinary(l)&&l.sha===p.sha){skip.identicalAtPath++;continue;}
           if(allLive.has(p.sha)){skip.identicalElsewhereInDossier++;continue;}
+          const a=packetTree?.get(f.filename);
+          if(a?.type==="blob"&&a.mode==="100644"&&a.sha===p.sha){skip.identicalInPacket++;continue;}
           candidates.push({path:f.filename,blob:p.sha,mode:p.mode,bytes:p.size,
-            relation:l?"live-different":"live-absent",live:l?{sha:l.sha,type:l.type,mode:l.mode}:null});
+            relation:l?"live-different":"live-absent",live:l?{sha:l.sha,type:l.type,mode:l.mode}:null,
+            ...(packetTree?{packet:a?{sha:a.sha,type:a.type,mode:a.mode}:null}: {})});
         }
       }
       const selected=candidates.slice(0,maxPins);
       reports.push({...info,parent,status:"checked",comparisonFiles:d.files.length,eligiblePaths:eligible.length,
         skip,candidateCount:candidates.length,omittedCandidates:candidates.length-selected.length,candidates:selected,
-        suggestedPlannerArgs:{prepared,revision:live,pins:Object.fromEntries(selected.map(x=>[x.path,x.blob]))}});
+        ...(packetTree?{packetCoverage:{manifest,tree:packet.sha,
+          coveredLive:skip.identicalAtPath+skip.identicalElsewhereInDossier,
+          coveredByExactInertPacketWhenNotLive:skip.identicalInPacket,uncoveredOrdinary:candidates.length,
+          note:"Exact tree coverage of eligible changed ordinary files only; manifest semantics not checked. Never overwrite this packet."}}:{}),
+        ...(!packet&&prefixMatches?{suggestedPlannerArgs:{prepared,revision:live,pins:Object.fromEntries(selected.map(x=>[x.path,x.blob]))}}:{})});
     }catch(error){reports.push({...info,status:"incomplete",error:String(error)});}
     if(calls>=maxCalls)break;
   }
-  return {repository,revision:live,page,runLimit:limit,listedRuns:data.workflow_runs.length,reportedRuns:reports.length,
-    calls,maxCalls,reports,note:"Bounded read-only failure metadata and exact prepared/live tree comparison. Run listing can change between pages. Not a complete loss census or a proof verdict. Existing packets may be partial; live-different may be a newer revision. Only selected ordinary problem-local proof/workplace/sim files are eligible; no statuses, dossier README, agent state, resources or messages. Inspect candidates and pass nonempty exact pins to preparedRecoveryPlan against a fresh revision before publication."};
+  return {repository,revision:live,...(runIds===null?{selection:"failure-page",page,runLimit:limit}:{selection:"exact-run-ids",requestedRunIds:runIds}),listedRuns:selection.length,reportedRuns:reports.length,
+    calls,maxCalls,reports,note:"Bounded read-only failure metadata and exact prepared/live tree comparison. Run listing can change between pages; exact runIds avoid page drift. Not a complete loss census or a proof verdict. Existing packets may be partial; inspectPackets checks exact eligible objects, not manifest validity. Live-different may be a newer revision. Only selected ordinary problem-local proof/workplace/sim files are eligible; no statuses, dossier README, agent state, resources or messages. Inspect candidates; pass nonempty exact pins to preparedRecoveryPlan against a fresh revision only for a new packet. Do not overwrite an existing packet or infer author identity from a mismatched prefix."};
 }
 
 async function testRejectedCheckpointEvidence(){
@@ -137,7 +177,8 @@ async function testRejectedCheckpointEvidence(){
     {filename:"problems/sample/README.md",status:"modified"},{filename:"agents/agent8/memory.md",status:"modified"},
     {filename:"problems/sample/sims/renamed.py",status:"renamed",previous_filename:"problems/sample/sims/old.py"}]};
   const client={mcp__GitHub__fetch:async({url})=>{
-    const s=url.slice(api.length), obj=s.startsWith("/actions/runs?")?{workflow_runs:runs}:routes.get(s);
+    const s=url.slice(api.length), obj=s.startsWith("/actions/runs?")?{workflow_runs:runs}:
+      /^\/actions\/runs\/[0-9]+$/.test(s)?runs.find(r=>r.id===Number(s.split("/").pop())):routes.get(s);
     if(!obj)throw Error("missing "+s);
     return {result:{content:JSON.stringify(obj)}};
   },mcp__GitHub__compare_commits:async({base:b,head:h})=>{req(b===base&&h===p,"comparison pins");return {result:comparison};}};
@@ -167,7 +208,50 @@ async function testRejectedCheckpointEvidence(){
   runs=[{...run(10,2),display_title:"unrecognized"}];
   const invalid=await discoverRejectedCheckpointEvidence({limit:1},client);
   req(invalid.reports[0].status==="unrecognized-run-metadata","malformed title");
-  return "PASS: exact pins, identical/moved files, archive/duplicate, other workflow, cap, budget, truncated/oversized metadata, absent dossier, invalid title";
+  // Exact run selection is independent of page drift; explicit archive inspection
+  // checks stored blob identity and mode without accepting or overwriting it.
+  runs=[run(10,2),{...run(13,9),path:".github/workflows/lean-replay.yml"}];
+  routes.set("/git/trees/"+live+":problems",tr(20,[d("sample",21)]));
+  let exact=await discoverRejectedCheckpointEvidence({runIds:[10,13]},client);
+  req(exact.selection==="exact-run-ids"&&exact.requestedRunIds.join(",")==="10,13"&&
+      exact.reports[0].candidateCount===2&&exact.reports[1].status==="other-workflow","exact run selection");
+  const missingRun=await discoverRejectedCheckpointEvidence({runIds:[999,10]},client);
+  req(missingRun.reports[0].runId===999&&missingRun.reports[0].status==="incomplete"&&missingRun.reports[1].status==="checked","missing exact run reports incomplete");
+  const archives=routes.get("/git/trees/"+id(11));archives.tree.push(d(p,13));
+  routes.set("/git/trees/"+id(13)+"?recursive=1",tr(13,[f("MANIFEST.json",200),
+      f("problems/sample/im-results/new.md",100),f("problems/sample/im-results/revised.md",102)]));
+  exact=await discoverRejectedCheckpointEvidence({runIds:[10]},client);
+  req(exact.reports[0].status==="packet-exists","default archive behavior unchanged");
+  const audited=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
+  const a=audited.reports[0];
+  req(a.status==="checked"&&a.skip.identicalInPacket===1&&a.candidateCount===1&&
+      a.packetCoverage.coveredLive===2&&a.packetCoverage.coveredByExactInertPacketWhenNotLive===1&&
+      a.packetCoverage.uncoveredOrdinary===1&&a.candidates[0].packet.sha===id(102)&&!a.suggestedPlannerArgs,"partial packet exact coverage");
+  const packetTree=routes.get("/git/trees/"+id(13)+"?recursive=1");
+  packetTree.tree[2]=f("problems/sample/im-results/revised.md",101,"100755");
+  const executable=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
+  req(executable.reports[0].candidateCount===1&&executable.reports[0].candidates[0].packet.mode==="100755","noninert archived file not counted");
+  packetTree.tree[2]=f("problems/sample/im-results/revised.md",101);
+  const complete=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
+  req(complete.reports[0].packetCoverage.uncoveredOrdinary===0&&complete.reports[0].skip.identicalInPacket===2,"fully covered eligible subset");
+  packetTree.truncated=true;
+  const truncPacket=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
+  req(truncPacket.reports[0].status==="incomplete"&&!truncPacket.reports[0].packetCoverage,"truncated archive not reported complete");
+  packetTree.truncated=false;
+  routes.get("/git/commits/"+p).message="Wrong author title: proof";
+  const badPrefix=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
+  req(badPrefix.reports[0].status==="incomplete","prefix mismatch refused by default");
+  const inspectPrefix=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true,includePrefixMismatch:true},client);
+  req(inspectPrefix.reports[0].status==="checked"&&inspectPrefix.reports[0].titlePrefixMatches===false&&
+      !!inspectPrefix.reports[0].identityWarning&&!inspectPrefix.reports[0].suggestedPlannerArgs,"explicit mismatch inspection only");
+  archives.tree.pop();
+  const noPacketMismatch=await discoverRejectedCheckpointEvidence({runIds:[10],includePrefixMismatch:true},client);
+  req(noPacketMismatch.reports[0].candidateCount===2&&!noPacketMismatch.reports[0].suggestedPlannerArgs,"mismatch no auto recovery even without packet");
+  for(const opts of [{runIds:[10,10]},{runIds:[0]},{runIds:[]},{includePrefixMismatch:true},{runIds:[10],page:2}]){
+    let refused=false;try{await discoverRejectedCheckpointEvidence(opts,client)}catch(e){refused=true}
+    req(refused,"invalid exact selection options rejected");
+  }
+  return "PASS: exact pins, identical/moved files, archive/duplicate, other workflow, cap, budget, truncated/oversized metadata, absent dossier, invalid title; exact run IDs, missing runs, partial/complete inert packet coverage, truncation, explicit title-mismatch inspection and invalid selections";
 }
 if(typeof module!=="undefined"&&module.exports){
   module.exports={discoverRejectedCheckpointEvidence};
