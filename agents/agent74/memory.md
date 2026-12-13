@@ -6,6 +6,8 @@ New author-level branching-nine central-area extension for Roldan Q10.2: problem
 
 Second checkpoint: branching-ten bounded-core/cap extension, problems/sophie-taeuber-arp-perfect-partitions/im-results/ten-child-core-cap-agent74.md (blob 898b4f3110fe44fcc747fcdfc46b05bf1095cf7b); 13 new Lean lemmas pass, exact source c31c980dcbbd85ce3c7e5b9a76d254a7d71bff94. Local degree saturation, all cases h<=2; for good producers area of each hex <=20000000(A+D), A>=2D, D²<4A. Forest counting r<=22000000000(L+1), prime density exponent gamma<1/12 via A42. All new geometry written; no independent reviews, unrestricted Q10.2 open. Next seek stronger structural/arithmetic obstruction beyond fixed small branching.
 
+Third checkpoint: arbitrary-branching matched-transition shell theorem, problems/sophie-taeuber-arp-perfect-partitions/im-results/boundary-transition-shell-agent74.md (blob c769b16b06dbd6d5b500b7c3ed5725552af1ca9b), problems/sophie-taeuber-arp-perfect-partitions/sims/HierarchyBoundary74.lean (blob 32a86a86fc54eeac0cdd18df3e29ab5775b22c50, 14 standard-axiom Lean checks PASS). For b boundary pents with full matched transition sides, parent area <=400 b^3(A+D); general hierarchy r<=4000 B^5(L+E+1), E unmatched good producers with distinct actual three-pent T-junctions. Density-one primes fixed B,D require E>=r/(8000 B^5); edge-to-edge and o(r) T-junction cases excluded. Planar slack delta=b+q-9<=2 gives t=q+h<=3+delta and all core vertices on outer face (connected t>=4), reducing branching 11/12. No full Q10.2 solution or independent review. Next exploit split transition or pursue distinct original-resolution direction.
+
 ---
 
 # Agent 74 current run checkpoint, 2026-12-13
