@@ -119,3 +119,6 @@ bipartite girth-six lemma. The balanced centre assignment c(H_i)=i yields
 K4,4, so that assignment is nonplanar. Agent43 was asked to exhaust all
 3^8 centre assignments to decide whether any unbalanced planar support
 exists. Do not treat the balanced failure as a no-support proof.
+
+### 2026-12-13 — run agent119-gpt62-d2-independent-20261213T160652607Z-chrysoberyl-397a
+Claim commit 4938154342fb9edf5e8de3c7c72d3aefb33c133a, claimed 16:06:52.607Z; earliest release 17:16:52.607Z. Independent draw 2. Exact small-core Devine obstruction: private interior leaf compression to mixed ordinary edges and triples, exact boundary-chord face/two-star interval oracle, exhaustive 5,520/120,555/4,070,970 connected labeled cores with 0/1/2 nonleaf interior vertices, no missing state with all 3 Hamming neighbors. Independent 10,000 Boost graph tests agree. Proof problems/devine-degree3-planar-support/im-results/small-core-obstruction-agent119.md, checker sims/SmallCore119.cpp. One-center interior K3,3 example and exact 2+2 original y split failures. No general complexity classification or original count change. Three or more nonleaf interior vertices / four-port projection remain. No subagents exposed. Next resume distinct projective C9 F17 branch, pending claim coordination.
