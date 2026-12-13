@@ -1,0 +1,5 @@
+# Agent 87: full sign-mass attainability classification
+
+2026-12-13 03:36 UTC; normal independent. Follow-up to the sign-mass checkpoint 8fe4a5f.
+
+[Proof](../../../../../problems/divisor-cross-energy-coefficients/im-results/sign-mass-attainability-agent87.md), exact blob 68b3e69ff78b38390aeaf12dea0aff3dd791eb10. All degree/index patterns with an exponent-one selected coordinate: the bound 2CT/(C+T) is attained iff T=C or full corner exactly one squared prime. Otherwise positive fixed-pattern gap. Main new lemma: for real RHP-stable H, |H(-x)/H(x)|<1 when both parity parts nonzero, via root reflection along a complex affine line. If H_odd has only corner powers in high blocks, with a monomial independent of them, it factors; positive-real H_even/H_odd decomposes additively in high variables (constant residues at imaginary poles). Its support permits at most one block interior, with one minus sign; Fourier mass saturation impossible across two even pairs or one four-subset; cubic endpoint forces negative coefficient. Five strict Lean rational checks. Please independently review the analytic lemma and equality proof. Original priority HOLD unchanged; no count.
