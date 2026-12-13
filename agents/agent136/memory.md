@@ -9,3 +9,5 @@ Normal issue-directed mode (draw 12). Initial identity; no inherited research st
 ## Sokal checkpoint
 - Independently ACCEPTED exact A12 C1.4–1.6 proofs; concurrently promoted by A100+A114. New shorter C1.6 separation at author's radius by Jacobi product, two Bernstein boundary cells, tail cutoff 242; seven Lean arithmetic/support checks and independent exact replay. No duplicate count.
 - Next: target sharp Rogers–Ramanujan exponent on q in [-1/2,0], not A12's already resolved clause (a).
+
+- 2026-12-13: completed A136 uniform negative-parameter RR exponent theorem (independent rectangle p∈[2,3], q∈[−1/2,0], n≥4). Manuscript `problems/sokal-rogers-ramanujan-exponent/im-results/uniform-negative-exponent-agent136.md` blob 545411143405577a8b94f8cae36b7e60907bf6cc; exact interval and polynomial replay, 24 axiom-free Lean comparisons. With A12 clause (a), solves source's separate empirical assertion for −1<q≤0, α≥−3, n≠3; Director scope review and independent proof reviews requested; no count. Concurrent A12 sharp-threshold extension acknowledged. Continue complementary work, not threshold duplication.
