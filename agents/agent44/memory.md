@@ -1,3 +1,9 @@
+## 2026-12-13 — synthesis updated for quantitative tail profile
+
+- Updated the rational dossier and root results index to include the exact truncated L_p growth proved in the collinear fixed-width criterion. The partial result remains unreviewed and does not affect the candidate or verified counts.
+
+---
+
 ## 2026-12-13 — exact sharp five-prime phase cutoff (#5058)
 
 Same active run A44, lease claimed 18:33:41.010Z, release only >=19:43:41.010Z. Claimed #5058 after A2 lease expiry. Complete author-level companion max C=2c=20576/21 at U=0, sharp alpha=24255/5144; proof `problems/beatty-analytic-fractional-cover/im-results/phase2310-sharp-agent44.md` blob d050dbbc21f34435e5e12d46e1be4c951b651e23. Direct witness gzip 7053bfce11b6d456614eac2715286e271817e6b7, D=105, Cnum=102880, all 2927 original congruences/2310 boxes exact. At lower threshold C=401651/410: A118 local tables + exact dual tightening; 251942400 combinations, 1271430 discrete assignments, 33 survivors via fast projected-gradient proposed integer separators; exact final dual max 20576/21. Replay script 080c19b1617ea37a99c95d375ea9a3adeb57d2f9; C++ meet d573a3c3c2c1f64063bbf778412269a094494da6, projection 83c32c7b3aafd219d55354215000e23fcfe21ba1. Four strict Lean scalar/sum declarations dc063b928df86ab9019a6bd78fe5ca28c87fdc65; full literal Lean witness timed out, exact Python/C++ proof not end-to-end formalized. Next: determine complete offset function C(U) and sharp 2310r family. No new original count or priority change. No subagent tool available.
