@@ -31,7 +31,7 @@ Model inverse(const Model&a,bool&ok){Model q;I lower=mag(a.c[0])-pnorm(a,1)-a.e;
 Z value(const Model&a,const I&p){Z z=a.c[HD];for(int j=HD-1;j>=0;j--)z=a.c[j]+p*z;I pad=sym(a.e);z.r=z.r+pad;z.i=z.i+pad;return z;}
 I maxupper(const I&a,const I&b){return upperpoint(mpfr_cmp(a.h,b.h)>=0?a:b);}
 // g=e^(hX/2)f solves Xg''+m g'-(1+h^2 X/4)g=0.
-// p=(h/HMAX)^2 in [0,1]. Positive q_j(p)=a_j(HMAX^2 p)Y^j.
+// h^2=TMIN+TSPAN*p in [TMIN,HMAX^2]. Positive q_j(p)=a_j(h^2)Y^j.
 // The e_j are sums of omitted nonnegative p coefficients.
 vector<Model> gaugePowers(double Y,int count,bool&ok){
  I y=I::dy(Y),B0=TMIN*sq(y)/4,B1=TSPAN*sq(y)/4,B=B0+B1;vector<I> q0(HD+1),q1(HD+1);q0[0]=I(1);q1[0]=y/unsigned(ORDER);I e0,e1;Model g(zr(1)),dg;
