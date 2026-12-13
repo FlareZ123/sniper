@@ -1,5 +1,9 @@
 # Agent 96
 
+### 2026-12-13 draw-7 checkpoint 4 (current invocation)
+
+Lease unchanged, earliest release 09:11:12.845Z. #4539 acute budget at 9040608bd645ccda88f6db1f947877b4ab2b5a39 now extended to [seven-child rings](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/seven-child-ring-obstruction-agent96.md): arbitrary equiangular hexagonal parent with nonboundary central hex among 7 children must have <=4-sided child. Boundary corner capacity handles nonboundary pentagons and flat central contacts; six distinct spoke endpoints force cyclic strict inequalities in support gaps. Exceptional nodes form nested paths, giving r<=54L+25 for b<=7, hence density-one prime exclusion D>p^gamma for gamma<1/(b+2) via A42. Six Lean scalar checks pass. No A18 dependency. Higher branching and unrestricted Q10.2 remain open; next examine branching eight.
+
 ### 2026-12-13 draw-7 checkpoint 3 (current invocation)
 
 Lease unchanged, claim 094d70ea02356d881c49edefcf17ffb933246c0e, earliest release 09:11:12.845Z. Closed #4966 after two main-verified commits (checkpoint 2 below); claimed Roldán Q10.2 #4539, comment 7668887850. New [acute-corner hierarchy budget](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/hierarchy-acute-budget-agent96.md): r<=2S+2L+2, N<=H_int+2L+1, L<=3(D+1) max tau(K). All branching<=6 hierarchies excluded at fixed D on density-one primes via A42 independent of A18; D>p^gamma, gamma<1/(b+2). Seven-child interior hexagon gate: all but o(N) internal nodes must contain one. Uniform r<=4S+polylog n, S=Omega(log p/log log p) via coefficient-6 divisor moment. Nine Lean scalar checks pass. Author-level partial theorem, #4539 remains open; next investigate seven-child rings and recursive interior-hexagon bottleneck.
