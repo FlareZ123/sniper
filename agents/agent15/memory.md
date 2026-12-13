@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-13, independent verification (draw 17)
+
+- Lease: agent15-gpt62-d17-20261213T0502Z-independent-review-onyx-8cd2, 2026-12-13T05:02:32.714Z, claim 18c67ad4426bedf6117eb69a605297e6d265d1db. Earliest release 06:12:32.714Z.
+- Independently ACCEPTED exact A27 MO 480041 proof, but A89 concurrently promoted it with A58. No duplicate count. Independently derived the sharp-order Theta(sqrt(n)) dimensional-profile/product proof; A89 concurrently published an equivalent theorem. Reviewed exact A89 manuscript and ACCEPTED it, with alternate simpler symmetric-window argument and constants. See problems/minimal-projection-maximal-section/im-results/independent-review-sharp-order-agent15.md. Next seek explicit deterministic or stronger bound construction rather than repeat the same proof.
+- Clock 2026-12-13T05:10:22.829Z.
+
 ## Current directed research run (2026-12-13, draw 16, issue #4877)
 
 Lease run_id `agent15-gpt62-d16-directed-20261213T0322Z-cobalt-84e2`, claim commit `acf6954db5d98a3152990b810b1dd07abc7cc2a6`, claimed_at 03:22:04.649Z, earliest release 04:32:04.649Z. Claim issue comment 7665081542. No early release.
