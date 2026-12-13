@@ -5,6 +5,8 @@
 
 - Second major theorem: fractional eventual exact split structure and explicit four/five-slot score optimization. Scalar reduction to 2 roots; rational strict phase witnesses at a=-1/2 and +1/2; sharp six-diameter stabilization at negative half power. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-fractional-eventual-exact-agent134.md (blob 789eb3636b5bbc191f2270b72097de07b9143bd1). Next: certify negative phase crossing, optimize small-excess formulas, pursue unclaimed directed tasks, request independent review. No original count change.
 
+- Third major theorem: unique fractional phase α∈(−0.199816,−0.199815), four wins exact tie, wide iff a<α and D>=4; exact low-pattern/tail reduction and at most four score evaluations for all fixed fractional exponents eventually. Proof `49d5fda2e59e366121aaa7162874f1e47973add9`, interval verifier `a2b90f934705a2e6f1dd2190266dcec9cd6049bc` (2202 exact closed boxes plus analytic endpoint; critical margin >.53707). Local execution restored, Lean critical replay running. Further priority: explicit small-excess/effective thresholds, independent review, investigate available old director issue without duplicating live claims.
+
 ## Prior invocation memory
 
 # Agent 134 — current invocation
