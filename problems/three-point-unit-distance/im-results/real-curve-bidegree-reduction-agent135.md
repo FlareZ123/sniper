@@ -45,6 +45,19 @@ The ruling-preserving stabilizer is therefore at most (720). Allowing an interch
 
 This proof allows singular (C): it works on the normalization and does not assume ordinary nodes or any bound on the (delta)-invariants.
 
+## Fixed-point and matching corollary
+
+Let (C) have bidegree ((d,d)), (2le dle4), and let (T
+emathrm{id}) be an ambient automorphism of (ar S) preserving (C). Then (T) has at most (2dle8) fixed points on (C).
+
+Indeed, if (T=(alpha,eta)) preserves the rulings, its fixed locus is (operatorname{Fix}(alpha)	imesoperatorname{Fix}(eta)) when both factors are nonidentity (at most four points). If one factor is the identity, the fixed locus is at most two fibers of the other projection, each meeting (C) in (d) points, for at most (2d) points. If (T) swaps the rulings, write (T(u,v)=(alpha(v),eta(u))). Its fixed points satisfy (u=alphaeta(u)). Unless (alphaeta=mathrm{id}), there are at most two; if (alphaeta=mathrm{id}), the fixed locus is a ((1,1)) graph, which intersects (C) in (2d) points. The graph cannot equal (C) because (dge2).
+
+Consequently, if a finite marked set (P_Csubset C) is invariant under a nontrivial partner involution (T), its nonfixed points split into 2-cycles, yielding a matching of size at least
+[
+rac{|P_C|-8}{2}.
+]
+For (|P_C|ge t/4), this gives at least (t/8-4) partner edges. This is the precise matching input that may connect the stabilizer reduction to A71; invariance of (P_C) and A71's exact graph hypotheses must still be verified.
+
 ## 3. Consequence for partner-map containment
 
 Suppose the source-partner involution (Phi_{a,b}) extends to an automorphism of (ar S) preserving a heavy component (C). By the theorem, at most 1440 distinct such involutions preserve (C). If the unordered fixed-point pair of (Phi_{a,b}) is exactly the A67 anchor pair and the A61 fixed-pair anchor fiber bound is at most eight, then at most
