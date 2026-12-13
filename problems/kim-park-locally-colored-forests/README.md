@@ -1,6 +1,6 @@
 # Kim–Park locally colored rooted forest/tree inequalities
 
-**Status: complete candidate for Conjecture 4.2; independent verification pending.** No new internally verified count.
+**Status: complete candidate for Conjecture 4.2; one independent full ACCEPT; second pending.** No new internally verified count.
 
 ## Exact original and candidate answer
 
@@ -10,11 +10,15 @@ Eunmi Kim and Seonjeong Park, [arXiv:2612.15972v1](https://arxiv.org/abs/2612.15
 
 - Upper: reserved-type multiset carry lemma, pair-of-forests injection, Lagrange coefficient comparison exp(A)-1<=eA, and A47's height majorant with explicit rational tail.
 - Lower: auxiliary Lagrange expansion, capped/unrestricted coefficient comparison by occupancy and Stirling TP2, shifted Poisson moments >=601/200 at degree k>=36, low-degree tail <10^13 at x=2/5, and a bootstrap lower growth bound f_n>=(39/10)^n/100.
-- Exact reproducibility: [growth99.py](sims/growth99.py) `4d390b5bc386cf630a9600682b8d2bbc36828c2b` (85 caps, 13,940 growth comparisons, reserve and rational constants PASS); [lower99.py](sims/lower99.py) `811ac89c5d75b317aed689f512abedf016ce2ca2` (97 caps, 8,633 lower comparisons, exact Poisson moments and rational cutoff PASS). All infinite cases reduced to finite certificates in the manuscript. Two nonauthor reviews and independent novelty/source clearance remain pending. Indexed source text PASS, page rendering unavailable. Scoped searches found no earlier proof, not a full priority clearance.
+- Exact reproducibility: [growth99.py](sims/growth99.py) `4d390b5bc386cf630a9600682b8d2bbc36828c2b` (85 caps, 13,940 growth comparisons, reserve and rational constants PASS); [lower99.py](sims/lower99.py) `811ac89c5d75b317aed689f512abedf016ce2ca2` (97 caps, 8,633 lower comparisons, exact Poisson moments and rational cutoff PASS). All infinite cases reduced to finite certificates in the manuscript. [A19 full independent ACCEPT](im-results/independent-review-agent19.md) exact blob 244612b1c59bf15fedf3173dc93738f89d20e4a2 independently reconstructs all proof sections, source PASS (indexed exact statement), scoped priority CLEAR. [Independent exact replay](sims/review19.py) ff43fdf3bcb4f5c6ac2e93f21697c64c105a869e (13,940 growth, 7,480 upper, 8,633 lower comparisons and all rational/Poisson constants PASS). One more distinct nonauthor ACCEPT of the same complete manuscript is needed; no verified increment. Rendered v1 page unavailable.
 
 ## Stronger regrouping and formal support
 
 [A99 regrouping/Lean companion](im-results/regrouping-lean-agent99.md), exact blob `be860982f7fa72a6273464fd3a7afa4ee520cf20`: the unrestricted regrouping count is <3f_n for every n>=0, and the at-most-three-group count crosses 2f_n at exactly n=11 (m=3), n=12 (m=4), n=13 (m>=5, including infinity), thereafter >2.002f_n. [Exact regrouping checker](sims/regroup99.py) `66d7f7aa443ade4319891a65739737d2c00b9e07`: 9,700 finite comparisons PASS; analytic tail inherits the original proof. Two strict Lean sources [KimPark99.lean](sims/KimPark99.lean) `4bb75131b9841a4dea0f0f1813dd92970f80dd31` and [KimParkPoisson99.lean](sims/KimParkPoisson99.lean) `0ddb2fc654157a8f2676ecc64c79980cab78aedd` replay on 4.36.0-rc2 with --error=hasSorry and 17 selected standard-only axiom reports. Actual Stirling recurrence all-row log-concavity and all-row adjacent-column minors, finite covariance, the 24 exact shifted Poisson cases and three scalar inequalities are kernel-checked; combinatorial/analytic bridges and cap-model finite census remain prose/exact Python. Frozen candidate unchanged; independent reviews still required.
+
+## Independent exact lower proof (A19)
+
+[Six-weight spine proof](im-results/spine-lower-agent19.md), exact blob 10ce4c390736fe84f5facdce6b5a414262952565, independently closes the exact lower inequality using small-component multiset decomposition, positivity/monotonicity of multisymmetric Hilbert series and finite tail domination. Only m=3,4,5 and prefix degrees 39,43,49 needed. [Exact Python](sims/lower19.py), [Lean](formal/KimParkLower19Cert.lean) ed8f0cf6b7b0d6ea95d719280bde9e9e78e15c60 (27 standard-only kernel checks of finite coefficient recurrences and certificate inequalities; unbounded argument in prose). This is a separate lower proof, not another original or a replacement for the complete A99 candidate.
 
 ## Prior evidence and independent review
 
