@@ -30,4 +30,4 @@ A factored arc SAT model uses one variable for each possible actual left/right e
 
 ## Remaining scope
 
-Independent reviews and scoped priority are pending. The 25+7 explicit finite witnesses and sufficient condition are author-level partial evidence; Problem 3.5 remains open. In particular a=7, k=26,27,29,30,31,32,34..54 remain outside this certificate (the subsequent k=30 witness is being checked separately). The one-block insertion extension did not succeed and is not asserted. Source: arXiv:2612.16288v1, Problem 3.5, same source and scope as the dossier.
+Independent reviews and scoped priority are pending. The 25+7 explicit finite witnesses and sufficient condition are author-level partial evidence; Problem 3.5 remains open. In particular a=7, k=26,27,29,30,31,32,34..54 remain outside this certificate (the subsequent k=30 witness is being checked separately). These missing values are now all covered by the [complete length-seven theorem](exact-seven-agent2.md) together with the generalized block certificate. The one-block insertion extension did not succeed and is not asserted. Source: arXiv:2612.16288v1, Problem 3.5, same source and scope as the dossier.

@@ -62,7 +62,7 @@ The 138 distinct pairs below contain 1,981 literal leg rows. For a=7, four addit
 | 29 | 40 |
 | 31 | 43 |
 
-Combined with [earlier cases](odd-seven-and-block-agent2.md), length seven now has exact 2 at k=3..25,27..30,33,38 (29 distinct positive values) and exact 3 at k>=55 by the known odd-length lower bound and all-k upper theorem. Still open at k=26,31,32,34..37,39..54. All finite cases are additional to the two earlier A2 artifacts, not a claim of global novelty or of solving the entire original question.
+Combined with [earlier cases](odd-seven-and-block-agent2.md), length seven now has exact 2 at k=3..25,27..30,33,38 (29 distinct positive values) and exact 3 at k>=55 by the known odd-length lower bound and all-k upper theorem. Those were the 23 open values at this checkpoint; [the subsequent length-seven theorem](exact-seven-agent2.md) closes all of them. All finite cases are additional to the two earlier A2 artifacts, not a claim of global novelty or of solving the entire original question.
 
 ## Exact certificate and reproducible search
 
