@@ -1,0 +1,49 @@
+name: BGGH exponent-64 residual signed-support census (Agent 125)
+
+on:
+  workflow_dispatch:
+    inputs:
+      all_profiles:
+        description: Run all 48 residual profiles (otherwise run one selected profile)
+        type: boolean
+        required: true
+        default: false
+      profile_index:
+        description: Zero-based residual profile index for a single-profile test
+        type: string
+        required: false
+        default: "0"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.make.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derive the exact residual matrix
+        id: make
+        run: |
+          python3 problems/balandraud-aperiodic-subset-sums/sims/Exponent64Sym53.py check
+          echo "matrix=$(python3 problems/balandraud-aperiodic-subset-sums/sims/Exponent64Sym53.py matrix '${{ inputs.all_profiles }}' '${{ inputs.profile_index }}')" >> "$GITHUB_OUTPUT"
+
+  replay:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the 2048-element exact signed-support verifier
+        run: |
+          python3 problems/balandraud-aperiodic-subset-sums/sims/Exponent64Sym53.py source > /tmp/Exponent64Sym53.cpp
+          g++ -std=c++17 -O3 -pipe /tmp/Exponent64Sym53.cpp -o /tmp/exp64-census
+      - name: Search this exact residual profile
+        env:
+          PROFILE: ${{ matrix.profile }}
+          ARGS_JSON: ${{ toJSON(matrix.args) }}
+        run: |
+          python3 problems/balandraud-aperiodic-subset-sums/sims/Exponent64Sym53.py run /tmp/exp64-census "$PROFILE" "$ARGS_JSON"
