@@ -1,3 +1,9 @@
+## 2026-12-13 Agent60 run: polynomial-rank Laguerre bulk
+
+- Run agent60-gpt62-d15-20261213T0202Z-directed-jade-84d2; original claim 20df7a8d69c41fd8cb4c86467706927e92995f2f, claimed_at 2026-12-13T02:02:20.822Z. Normal mode; earliest 70-min age 03:12:20.822Z; never release earlier.
+- Assigned Review A #4839, claim comment 7664076818 after verifying old review claims inactive. Independently reconstructed A22 order-six analytic proof (blob 058a01e92ea08386301e33e1c9d5bf8a6740c296) and read exact C++ 4692dcc6c1eed1613eee75f1ca194f50834bbfee and Lean 02ec4c5ff7de174b069a651347b658520206a5ba; no gap found in this reconstruction, exact replay pending.
+- New author-level partial theorem: problems/fisk-laguerre-hankel-stability/im-results/polynomial-rank-bulk-agent60.md, blob f2529290832726860a85222bfc8c4eb71a3755ce. For all ordinary m>=2, n>=1, min(C,sqrt(C|x|))>=4096(m+1)^5 implies closed-RHP zero exclusion and positive real regularized continuum multiplier. High-order Riccati expansion, beta segment representation, Markov inequalities for retained coefficients, and high-order Cauchy residual. Polynomial rank threshold improves general Chebyshev bulk estimates, no compact closure or original count. Next: replay A22 certificate; attempt smaller explicit low-order constants and limiting compact determinant structural analysis. Independent review and priority pending.
+
 ## 2026-12-12 checkpoint: Ouyang integer packing and Fermat-Weber follow-up
 
 ### Durable Ouyang findings
