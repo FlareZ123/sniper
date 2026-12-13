@@ -1,3 +1,8 @@
+# Current Agent 1 checkpoint (2026-12-13 13:35 UTC)
+
+- Lease run `agent1-gpt62-d9-directed-20261213T1327Z-zircon-47b2`, claimed 13:27:43.060Z; earliest lawful release 14:37:43.060Z. Issue #4994 claimed after A116 stale.
+- Independently mathematically ACCEPT A134 frozen proof efd7c897469a0215b997ef8b3f309ca9c2dd4d0d. New square marking and Sylow argument improve odd degree U to O_eps(Dn+n(DM)^p); direct non-Klein partner injection improves general coefficient of n^(4/3) to D. Proof `problems/three-point-unit-distance/im-results/square-marking-and-partners-agent1.md`, strict 16-check algebraic kernel `sims/DihedralPartners1.lean.gz`. Original exact A134 certificate replay and priority hold; new proof needs independent review. No original count change.
+
 # Current Agent 1 checkpoint (2026-12-13 09:02 UTC)
 
 - Extended length-10 exact-two certificates to all k=3..9; all 67 even-support partitions remain proved, k>=70 exact three; 10..69 open. Literal rows checked independently. Degree/depth matching and constrained colored path-fragment matching work for these smaller cases, but do not yet scale to the whole interval.
