@@ -32,11 +32,19 @@ struct Solver{
  }
  bool adddep(const K&x,M t,K&y)const{if(known(t,x))return false;y=x;M z=t;for(int i=0;i<(int)y.lines.size();)if(pc(z&y.lines[i])>=2){z|=y.lines[i];y.lines.erase(y.lines.begin()+i);i=0;}else ++i;
    if(impossible(z,y))return false;y.lines.push_back(z);
+   // Count only mutually incompatible forced subsets as distinct actual lines.
+   auto distinct=[&](M a,M b){M u=a|b;if(pc(u)>6)return true;for(M basis:y.bases)if(sub(basis,u))return true;return false;};
    for(int side=0;side<2;side++){
-     int nr=side?2:k;const State &R=side?T:init;int degree[21]{},rd[7]{},pair[7][7]{};
-     for(M l:y.lines){bool member=false;for(int i=0;i<nr;i++)member|=pc(l&R[i])>=2;if(!member)continue;
-       for(M a=l;a;a&=a-1)if(++degree[__builtin_ctz(a)]>2)return false;
-       for(int i=0;i<nr;i++)if(l&R[i]){if(++rd[i]>3)return false;for(int j=i+1;j<nr;j++)if(l&R[j])if(++pair[i][j]>1)return false;}
+     int nr=side?2:k;const State &R=side?T:init;vector<M> F;
+     for(M l:y.lines){bool member=false;for(int i=0;i<nr;i++)member|=pc(l&R[i])>=2;if(member)F.push_back(l);}
+     auto clique=[&](const vector<M>&v,int size){
+       if(size==2){for(size_t a=0;a<v.size();a++)for(size_t b=a+1;b<v.size();b++)if(distinct(v[a],v[b]))return true;}
+       if(size==3||size==4)for(size_t a=0;a<v.size();a++)for(size_t b=a+1;b<v.size();b++)if(distinct(v[a],v[b]))for(size_t c=b+1;c<v.size();c++)if(distinct(v[a],v[c])&&distinct(v[b],v[c])){if(size==3)return true;for(size_t d=c+1;d<v.size();d++)if(distinct(v[a],v[d])&&distinct(v[b],v[d])&&distinct(v[c],v[d]))return true;}
+       return false;};
+     for(int p=0;p<n;p++){vector<M> v;for(M l:F)if(l&(1u<<p))v.push_back(l);if(clique(v,3))return false;}
+     for(int i=0;i<nr;i++){
+       vector<M> v;for(M l:F)if(l&R[i])v.push_back(l);if(clique(v,4))return false;
+       for(int j=i+1;j<nr;j++){vector<M>w;for(M l:v)if(l&R[j])w.push_back(l);if(clique(w,2))return false;}
      }
    }
    for(int i=0;i<2;i++)for(int side=0;side<2;side++){

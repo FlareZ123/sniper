@@ -32,13 +32,20 @@ def close(t,lines,bases,X,Y):
         if len(l)==6 and len(hit)!=3:return None
     for l in yf:
         if len(l)==6 and any(len(l&r)==1 for r in Y):return None
+    # Partial forced subsets need not be distinct actual lines. Count a
+    # clique only when every pair is provably distinct by cap or basis.
+    def distinct(a,b):
+        u=a|b
+        return len(u)>6 or any(q<=u for q in bases)
+    def clique(F,k):
+        return any(all(distinct(a,b) for a,b in combinations(group,2)) for group in combinations(F,k))
     for family,R in ((xf,X),(yf,Y)):
         for p in set().union(*X):
-            if sum(p in l for l in family)>2:return None
+            if clique([l for l in family if p in l],3):return None
         for r in R:
-            if sum(bool(r&l) for l in family)>3:return None
+            if clique([l for l in family if l&r],4):return None
         for r,s in combinations(R,2):
-            if sum(bool(r&l) and bool(s&l) for l in family)>1:return None
+            if clique([l for l in family if l&r and l&s],2):return None
     # Every assigned line misses the whole opposite row, so at least one
     # pair of each chosen row has no known line touching the opposite row.
     for i in range(2):

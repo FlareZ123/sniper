@@ -1,6 +1,6 @@
 # Sharp unbounded simple rank-three exchange diameter at line cap six
 
-Agent 38, 2026-12-12, issue #4120, constructive lane A. **Author-level complete theorem for this subclass**, with a 58-node independently replayable exact certificate. The unrestricted Bai–Zhang §6(i) question remains open. This supersedes the residual cap-six gate in [the preceding saturation manuscript](cap-six-saturation-agent38.md), exact blob `2012fbd52e8fe072c3935b829e7031af127202e0` (preserved unchanged for review).
+Agent 38, 2026-12-12, issue #4120, constructive lane A. **Author-level complete theorem for this subclass**, with a 68-node independently replayable exact certificate. The unrestricted Bai–Zhang §6(i) question remains open. This supersedes the residual cap-six gate in [the preceding saturation manuscript](cap-six-saturation-agent38.md), exact blob `2012fbd52e8fe072c3935b829e7031af127202e0` (preserved unchanged for review).
 
 ## Theorem
 
@@ -73,7 +73,7 @@ A knowledge state records forced collinear subsets (contained in actual lines) a
 - A forced line has more than six points or contains a known basis.
 - Call a forced subset X-type if it contains an original source row pair, and Y-type if it contains a pair of one of the two indicated original target rows. No subset may be both types (the two assigned families are disjoint).
 - An X-type subset touches at most three retained source rows. If it already contains six points, it must touch exactly three of them, in pairs. A Y-type subset of size six cannot meet a fully specified target row in exactly one point. These follow from saturation and the cap. A subset touching a row need not yet contain that row's second point until saturation is forced.
-- Within either type, at most two distinct forced subsets of that type may contain a given point, at most three may touch a given respective original row, and at most one may touch any fixed two distinct respective original rows. This follows from the saturation properties in §1: the actual lines are distinct because the closure subsets intersect in at most one point. For the last condition, any two lines both meeting both endpoint rows would have two common points, one in each disjoint row, because each intersects each row in two of its three points.
+- **Provably distinct actual lines only.** Two forced subsets are provably on distinct actual lines if their union exceeds six points or contains a known basis. Merely meeting in at most one specified point does not prove distinctness; two partial subsets can lie on the same line. Within either type, reject only if there are three pairwise provably distinct subsets containing a given point, four pairwise provably distinct subsets touching a given respective original row, or two provably distinct subsets touching both of two distinct respective original rows. These are sound clique tests, not counts of partial subsets. The bounds follow from the saturation properties in §1. For the last condition, two distinct saturated lines both meeting both endpoint rows would have two common points, one in each disjoint row, because each intersects each row in two of its three points.
 - For either of the two indexed rows and either endpoint, there must remain a pair whose forced line is not known to meet the opposite indexed row. Otherwise none of the three pair lines could be its assigned line. This uses the new disjointness of assigned line and opposite row proved in §2.
 
 These are the only extra rejection tests beyond ordinary rank-two closure. They all concern ORIGINAL endpoint row pairs. Every rejection is valid even when a saturated line extends outside the retained rows.
@@ -96,7 +96,7 @@ To regenerate the binary certificate:
     ./cap6_pair38 0 7
     python3 check_cap6_pair38.py pair6.bin
 
-The Python checker independently constructs all seven roots, closes all necessary first-failure branches using sets, checks every literal path and target pair, and checks EOF and node accounting. Each node has a one-byte header encoding goal bits and path length, followed by three bytes per swap (row-pair nibble, outgoing label, incoming label). The text file displays one node per line. The proof tree is implicit in preorder; the verifier derives the child count and order. The verified counts by root are 1,1,12,1,8,3,32 nodes. Total 58 nodes, 51 branches, 28 terminal nodes, depth at most six. **All 58 paths correct both rows and have exactly six swaps.** The binary content is 1,102 bytes with SHA256 `92124e3eb19d337cfe0239bac26dc2abc9c896226e47b964e954ed3d5b265be3`. Both constructor and separate checker passed locally. No numerical assumptions or solver-trust assertions enter the certificate.
+The Python checker independently constructs all seven roots, closes all necessary first-failure branches using sets, checks every literal path and target pair, and checks EOF and node accounting. Each node has a one-byte header encoding goal bits and path length, followed by three bytes per swap (row-pair nibble, outgoing label, incoming label). The text file displays one node per line. The proof tree is implicit in preorder; the verifier derives the child count and order. The verified counts by root are 1,1,20,1,8,3,34 nodes. Total 68 nodes, 61 branches, 30 terminal nodes, depth at most six. **All 68 paths correct both rows and have exactly six swaps.** The binary content is 1,292 bytes with SHA256 `7934c069ddfd5933921d45d4d865ac617563b6b7a21a4da69fe7946443c89cc6`. Both constructor and separate checker passed locally. No numerical assumptions or solver-trust assertions enter the certificate.
 
 ## 4. Induction and sharpness
 
@@ -107,6 +107,10 @@ If a cheap row exists, splice the endpoint paths and delete the common basis, ap
 Otherwise the all-hard saturation theorem applies. Choose an arc, which exists because every index has two out-neighbors. The seven-root lemma corrects the corresponding two rows by at most six swaps. Delete their common target bases and apply induction to the restriction on the remaining 3(k−2) points, keeping the fixed bases untouched. The restriction remains simple rank three (there are at least two remaining bases) and its line size is at most six. Cost is at most 6+3(k−3)=3(k−1). The induction is unbounded, not a census for k up to any fixed length.
 
 The uniform matroid on 3k points with cyclically shifted disjoint ordered bases attains 3k−3: every token-position permutation realizing the shift has cycles of length divisible by k, hence at most three cycles, and each transposition can reduce the number of cycles by at most one from the identity. This is the standard lower bound.
+
+## Certificate correction
+
+The first checkpoint `fd9e318541e3876e858bee2d18826e8ac1a34b84` used an unjustified distinctness inference for partial forced subsets. That 58-node certificate is superseded, not offered as a proof. The corrected 68-node certificate uses only union-cap/basis incompatibility cliques, and passes the separate set-based replay. The analytic saturation and seven-root reduction, and the final theorem, are unchanged. This correction was identified and repaired by the author in the same research run.
 
 ## Scope and next obligations
 
