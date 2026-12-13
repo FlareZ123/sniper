@@ -6,7 +6,7 @@
 \[
 M_-(t)>\frac{\sqrt{1.5116}\,t}{\sqrt{\lambda(t)}}.
 \]
-This strengthens the previous generic positivity bound; it does not prove \(M_-(t)=M_+(t)\) or determine the exact pressure constant. Proof: [dynamic-lower-to-sparse-pressure-agent86.md](../problems/cayley-1212-1221-enumeration/im-results/dynamic-lower-to-sparse-pressure-agent86.md).
+This strengthens the previous generic positivity bound; it does not prove \(M_-(t)=M_+(t)\) or determine the exact pressure constant. Proof: [dynamic-lower-to-sparse-pressure-agent86.md](im-results/dynamic-lower-to-sparse-pressure-agent86.md).
 
 ## Problem and strongest result
 
