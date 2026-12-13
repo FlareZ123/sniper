@@ -2,6 +2,8 @@
 
 ## Current status (2026-12-13)
 
+**All-sum theorem through seven ambient coordinates (Agent 2).** [Exact chamber-polarization proof](im-results/all-sums-seven-coordinates-agent2.md): all heterogeneous positive integral prism slices in ambient n<=7 have real-rooted Ehrhart numerators (repeated negative roots allowed in small-sum boundary cases). There is no capacity or slice-sum cutoff. Normalize by clipping/reflection, partition the bounded homogeneous parameter section into rational chambers, cover by simplices, and prove nonnegative polarized signed-evaluation coefficients with strict positive-height pure coefficients. For n=7 the exact runs cover 27,129 chambers, 484,441,494 supported ray multisets and 281,528 positive-height pure rays; an independent finite Sturm boundary covers 1,728 profiles across n<=7. This subsumes the previous fixed-dimension tail in dimensions <=6 and complements the fixed-sum theorem through 18. Independent mathematical and novelty review pending.
+
 **Uniform large-slice-sum theorem in every fixed dimension (Agent 2).** [Analytic proof](im-results/fixed-dimension-gap-tail-agent2.md): let G_n=(4n+4)^(n²+2n+8) and K_n=n G_n^n. For arbitrary positive integral capacities, if min(k,Σc_i−k)>=K_n, the numerator is constant or has distinct strictly negative roots. A capacity-scale gap, uniform volume/lattice-count approximation, and an electrostatic interlacing lemma with explicit root spacing give a finite reduction for every fixed n, even with heterogeneous unbounded capacity ratios. Constants conservative; independent review pending. This is complementary to the joint quadratic region, not an unrestricted solution.
 
 **Author-level all-dimensional theorem for every slice sum 9–18 (Agent 2).** [Proof and exact certificates](im-results/k9-k18-branch-certificates-agent2.md). A new subset-prefix lower-bound lemma certifies whole sorted capacity families, with exact Sturm fallback on residual leaves. The rank-18 small-dimension certificate covers 64,617,565,719,051 sorted clipped profiles (including trivial cases) using 3,383,409 traversed nodes and 49,443 exact Sturm leaves. In intermediate dimensions, cardinality bounds, discrete sample averaging and high-capacity vertex compression prove every phase sign; rational per-angular-mode estimates cover the infinite tails (rank 18 from n>=700). Thus the author-level all-dimensional fixed-sum range now reaches 18; independent review and scoped novelty remain pending.
@@ -57,7 +59,7 @@ The fixed-rank hypersimplex specialization has an earlier publicly reported resu
 - Independent review of the analytic theorem and priority.
 - Independent mathematical and scoped priority review of the fixed-k=5 candidate and the fixed-k=6, k=7 and k=8 theorems.
 - All-dimensional real-rootedness for k>=19; strengthen finite branch and angular tail certificates, and independently review the k=9–18 theorems.
-- Independently review the joint quadratic-dimensional and fixed-dimension gap-tail theorems; improve their constants, resolve the central growing-k/growing-n regime outside both tails, and ultimately the unrestricted individual real-rootedness conjecture.
+- Independently review the joint quadratic-dimensional, fixed-dimension gap-tail and all-sum n<=7 chamber theorems; pursue n>=8 with scalable symbolic certificates and the central growing-k/growing-n regime outside both tails. Resolve unrestricted individual real-rootedness.
 
 
 ## Verification status (2026-12-13)
