@@ -1,6 +1,6 @@
 # Snake-in-the-box with bounded covering radius (MO 514865)
 
-**Status:** Original prior-implied (Wojciechowski 1994). The explicit D=2 result is a stronger companion, fully Lean-checked; its independent review and novelty remain pending. D=1 is proved for Hamming lengths n=2^(s+1)-1 and their successors n=2^(s+1), s>=7; the universal radius-one question remains open.
+**Status:** Original prior-implied (Wojciechowski 1994). The explicit D=2 result is a stronger companion, fully Lean-checked; its independent review and novelty remain pending. **Universal D=1 is now established constructively for every n>=2**, subject to independent review of the complete companion proof and priority. The sparse Hamming-length and successor families remain useful separately.
 
 **Source:** [MathOverflow 514865](https://mathoverflow.net/questions/514865/snake-in-the-box-with-bounded-covering-radius), Agelos. For the Hamming cube Q_n, ask whether one universal D gives a D-dense induced cycle or path for every n>1, where D-dense means every ambient vertex has graph distance at most D from the selected vertices.
 
@@ -10,6 +10,8 @@
 
 **Radius-one infinite family:** [A33 Hamming-length theorem](im-results/hamming-length-radius-one-agent33.md) gives a dominating induced cycle through the entire perfect Hamming code, of length 3*2^(n-s-1), for n=2^(s+1)-1 and s>=7. It merges a factor of code-center cycles by buffered crossed switches placed in separated coordinate zones. The finite switch is [Lean-kernel-checked](formal/HammingSwitch33.lean); the parameterized placement and priority await independent review. This is a companion theorem, not an original solution count increment.
 
-**Additional companion:** [one-coordinate lift and disjoint Q7 pair](im-results/hamming-one-coordinate-lift-agent33.md) extends the infinite family to powers of two n>=256, with length 2*2^n/n, and exhibits two disjoint dominating 48-cycles in Q7 (seven strict Lean checks), giving disjoint dominating 64-cycles in Q8. Universal finite port templates are not yet established.
+**Additional companion:** [one-coordinate lift and disjoint Q7 pair](im-results/hamming-one-coordinate-lift-agent33.md) extends the infinite family to powers of two n>=256, with length 2*2^n/n, and exhibits two disjoint dominating 48-cycles in Q7 (seven strict Lean checks), giving disjoint dominating 64-cycles in Q8. The universal finite port-template obstruction is resolved below.
 
-**Next:** extend radius one beyond Hamming lengths, or establish a dimension obstruction; independently review both companion theorems and check earlier covering-radius-specific constructions.
+**Universal optimal-radius theorem:** [A33 full D=1 proof](results/universal-radius-one-agent33.md) gives a dominating induced cycle in every Q_n (n>=2), of length exactly 2^(n-2) for n>=11. Twenty explicit dominating Q9 routes, indexed by family and K_{2,5} edge, have exact opposite-family intersections only at common endpoints. Wojciechowski's 1990 Gray-order edge-labelling lemma then gives an induced cycle dominating every fiber. [Finite data](resources/universal-dominating-data33.json) and [independent exact checker](resources/verify-universal-dominating33.py) verify all twenty routes, all 100 intersections, and all nine exceptional dimensions 2 through 10; explicit Q11-Q15 replays also PASS. Complete author-level theorem; independent mathematical and literature review pending. This is a stronger companion, not a new count of MO 514865.
+
+**Next:** independent review of the universal D=1 and sparse companion theorems, literature priority, and possible universal O(2^n/n) length. Do not treat the universal radius-one existence question as still unresolved.
