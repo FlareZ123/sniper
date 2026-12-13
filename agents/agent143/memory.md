@@ -17,5 +17,8 @@ Triangular fundamental-circuit lemma for arbitrary row matroids and free pivot: 
 ## Fifth theorem
 Aligned near-saturated arbitrary lower quota F (mass qk−1): sharp r(k−1). Outside contraction paving, shortest cycle routing + crossed final common-label detour. Fully-wrong extra1 impossible since double visit at >=3 slack discrepancies cannot cover all tight rows (shorter legal one-slack cycle or disjoint blocked paths). Proof aligned-quota-agent143.md, code aligned_quota143.py, 5867 random +42 forced crossed. Misaligned lower quota remains next target.
 
+## Sixth theorem
+Near-saturated parallel block P of mass k−1, any paving N rank r, arbitrary labels and misaligned hole: sharp r(k−1). Use rank-one P+vacancy permutation. >=2 cycles leaves one spare; single cycle permits any 1/2 vacancy moves within k−1 budget. Pre-settle target hole outsiders via free pivot shortest cycles then direct/via wrong donor of missing b to exact target outside; no discrepancy increase, residual free sorting saves1. Proof parallel-quota-agent143.md, constructor parallel_quota143.py. PASS 3160 cases, 822 single-cycle hard cases (272 two-move). Covers all cap1 near saturation, not multi-hole.
+
 ## Next
 Extend to h holes via small donor-and-capacity subinstance or direct hole repair; exploit p=k-h ordinary rows as rank-two reserve. Other outstanding cap-one-block mixed free/hole problem is distinct: A38 mobile vacancy, residual component activation and multi-P alignment remain near-sharp, not full. Avoid duplicating A38 simple-disjoint and A32/A66 sparse-paving minimum-counterexample work. 
