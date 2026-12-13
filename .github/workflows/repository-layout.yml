@@ -65,6 +65,11 @@ jobs:
           node scripts/test_connector_directory_page.js
           node scripts/connector_capacity_snapshot.js
           node scripts/connector_problem_directory_coverage.js
+      - name: Test exact prepared-evidence recovery navigation
+        if: ${{ always() && !cancelled() }}
+        run: |
+          node scripts/connector_rejected_checkpoint_evidence.js
+          node scripts/connector_prepared_recovery_plan.js
       - name: Test targeted research lookup
         if: ${{ always() && !cancelled() }}
         run: |

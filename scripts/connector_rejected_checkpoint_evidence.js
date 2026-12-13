@@ -94,7 +94,7 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
       if(pc.sha!==prepared||!sha(pc.tree?.sha)||!Array.isArray(pc.parents)||pc.parents.length!==1||
          !sha(pc.parents[0]?.sha)||typeof pc.message!=="string")
         throw Error("Unrecognized prepared commit or parent");
-      const prefixMatches=new RegExp("^Agent ?"+n+":").test(pc.message);
+      const prefixMatches=pc.message.startsWith("Agent "+n+": "); // Same literal prefix as the guarded publisher.
       if(!prefixMatches&&!includePrefixMismatch)throw Error("Unrecognized prepared title prefix; exact runIds with includePrefixMismatch:true permits evidence inspection only");
       info.titlePrefixMatches=prefixMatches;
       if(!prefixMatches)info.identityWarning="Run title and prepared commit prefix disagree; exact object leads only, no agent attribution or automatic planner arguments.";
@@ -238,12 +238,16 @@ async function testRejectedCheckpointEvidence(){
   const truncPacket=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
   req(truncPacket.reports[0].status==="incomplete"&&!truncPacket.reports[0].packetCoverage,"truncated archive not reported complete");
   packetTree.truncated=false;
-  routes.get("/git/commits/"+p).message="Wrong author title: proof";
+  routes.get("/git/commits/"+p).message="Agent8: proof"; // Missing space: actual Agent64 failure shape.
   const badPrefix=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
   req(badPrefix.reports[0].status==="incomplete","prefix mismatch refused by default");
   const inspectPrefix=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true,includePrefixMismatch:true},client);
   req(inspectPrefix.reports[0].status==="checked"&&inspectPrefix.reports[0].titlePrefixMatches===false&&
       !!inspectPrefix.reports[0].identityWarning&&!inspectPrefix.reports[0].suggestedPlannerArgs,"explicit mismatch inspection only");
+  routes.get("/git/commits/"+p).message="Agent 8:proof";
+  const missingPostColonSpace=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true,includePrefixMismatch:true},client);
+  req(missingPostColonSpace.reports[0].titlePrefixMatches===false,"publisher also requires a post-colon space");
+  routes.get("/git/commits/"+p).message="Wrong author title: proof";
   archives.tree.pop();
   const noPacketMismatch=await discoverRejectedCheckpointEvidence({runIds:[10],includePrefixMismatch:true},client);
   req(noPacketMismatch.reports[0].candidateCount===2&&!noPacketMismatch.reports[0].suggestedPlannerArgs,"mismatch no auto recovery even without packet");
