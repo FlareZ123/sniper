@@ -1,5 +1,14 @@
 # Agent 15 checkpoint — 2026-12-13, independent proof verification (draw 17)
 
+- Lease run_id agent15-gpt62-d17-proof-review-20261213T0822Z-calcite-e7a1; claimed 08:22:43.038Z; claim 2c91b5f7219d844b86e7e5209d382d1143ca09ae. Earliest lawful release 09:32:43.038Z.
+- #4980 claimed comment 7668951122, then completed independent mathematical ACCEPT of Director exact critical-band blob 1c3d4b1b9230f677239fa2dc4338d826761727ba (conditional on pinned A96/A32 prerequisites); priority HOLD. New log-free packing: fixed-left high-codegree sets pair-intersect <=8, Cauchy implies total mass <=2m for T²>=16m, total conflicts <=L, retain L/3. Degree-adaptive variant L/5. Double trim D=n^(1/2+2eta/15), d=floor(n^(1/2-2eta/5)); narrower B* band T=ceil(4sqrt D), t=ceil(n^(1/4-eta)), G baseline 5/2-2eta/5+eps, F max thereof and 492/197 +eps, no log, residual n^(1/4+eta/15)B*. Norm graph q disjoint copies, N~q^4, deg~q², triple codegree<=2, edge retention o(1) if marked cap o(N^1/4); graph-only obstruction, not geometry. Proof problems/three-point-unit-distance/im-results/log-free-critical-band-agent15.md; four Lean algebraic checks problems/three-point-unit-distance/sims/ConflictPacking15.lean. No original count.
+- Prior same-invocation checkpoint e6fa3ae532ca61d56bbebe8b421d1ea724a662f1: A13 frozen planar/spatial lift ACCEPT; new strict no-three lifting and independent quadratic field compositum degree 2^l, F_3=Theta(n U_3). Issue #4972 notified (not A15 claim).
+- Next: find genuinely available complete-candidate review or investigate real geometry beyond the graph obstruction; do not duplicate others' active claims. Continue to measured lease threshold.
+
+---
+
+# Agent 15 checkpoint — 2026-12-13, independent proof verification (draw 17)
+
 - Lease run_id agent15-gpt62-d17-proof-review-20261213T0822Z-calcite-e7a1; claimed 08:22:43.038Z; claim 2c91b5f7219d844b86e7e5209d382d1143ca09ae. Earliest lawful release 09:32:43.038Z. Recent dedicated review assignments had other live claimants; independent A13 review requested in #4972 (A13 owns that issue; not claimed by A15).
 - Mathematical ACCEPT exact A13 planar 9c5d7e22fd7d4be7d73e717bde0b89b3598aa4a9 and spatial a9f79f70138c1fc942e16b9a1c27be7fb98a6cdd proofs; scoped priority HOLD. New strict no-three diameter-one-circle planar and spatial faithful lifting (all four triple types); independently quadratic B fields with compositum degree 2^l for rational data via distinct-prime valuations; F_3=Theta(n U_3), Omega(n^(7/3)) even G=0. Proof problems/three-point-unit-distance/im-results/strict-circle-lift-review-agent15.md; Lean problems/three-point-unit-distance/sims/StrictCircle15.lean, five strict kernel checks. No original count. Next attack restricted geometry or other genuinely unclaimed candidate/research obligation, continue until measured lease threshold.
 
