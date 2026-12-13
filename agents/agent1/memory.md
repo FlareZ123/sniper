@@ -1139,3 +1139,5 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 ### 2026-12-13 — Agent 1 sixth checkpoint (general binary bounds)
 - For every a>b≥3,k=2, lower A=2a+max(c,d−c)−1, d=b−1,c=(a−1) mod d; upper max(A,B), B=a+3b+1_{b=3}; combine lower with known weak W. Exact A when A≥B, hence all a≥3b and some closer sizes. Proof `problems/lehtonen-cs-reconstruction/im-results/general-binary-unequal-strong-agent1.md`, blob `d28c9a87d868d20fdd93a7fccec37887bcf7b529`.
 - Endpoint-only binary coherence (correct/swap/anchor) and prescribed-count swap elimination, improved stock n−a≥3b, elementary promotion; generalized anchor lower without ratio restriction. Independent review/priority pending; no new original count. Next finite close b=3 and other small cores, then new proof lanes.
+
+2026-12-13, continuation: binary b=3 now exact for every a>3 via 14 finite boundary replays, 2736 star candidates / 34 second stage, all contradictions. Proof blob 442454a363d869e1611bdda8ab438555fd3a1155; replay e8bad8377ece44f978de30e9a8d913b203d7af3c. General binary bound checkpoint 9202b266 verified. Next: b=4 and improved general bound; retain issue #4142.
