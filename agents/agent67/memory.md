@@ -603,3 +603,7 @@ Checkpoint 2026-12-13T13:11:02.099Z: exact uniform liminf q0(h,4)/h^2>=12/5 (for
 
 ### 2026-12-13 22h UTC: sharper entropy clock and stability
 Published exact Gamma identity previously at 2fbd7715 (proof bd7c1c9e). This checkpoint revises its Section 5: depth-compensated full-path exponential induction gives L_clock <= (K+eps)H(pi)+Ceps without rare-leaf truncation, and Section 3 specifies grouping zero-actual/positive-terminal exits in pending identity queues. New gamma-entropy-stability-agent67.md proves dimension-free C(P)<=(27K²+eps)(H(pi)+D_eps)^2 and necessary asymptotic optimizer conditions from exact KL gaps. All author-level; review request in canonical broadcast. No original count change.
+
+
+### 2026-12-13 22h UTC: improved pure lower
+Exact BigInt checker on 128-root integer profile D=10^7, 127 bins certifies Gamma>1.81; heuristic reverse-mode optimizer source included, profile independently checked for stock feasibility and directed logarithm/rational comparisons. Current enclosure 1.81<Gamma<=19737/3200 (author-level, separate input review gates). Stability proof previously published 86d79778 (exact proof revision 144f247c, stability d5f363b4).
