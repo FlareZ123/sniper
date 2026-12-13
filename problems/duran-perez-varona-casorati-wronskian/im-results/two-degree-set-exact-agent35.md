@@ -128,3 +128,9 @@ Z_{\{1,n\}}=\{n-2,n-1,n\}.
 ## Relation to the 2015 conjectures
 
 For F={1,n}, the segment decomposition has two singleton noninitial F-blocks and complementary gaps of lengths 1 and n-2. Hence d(F,A)=2, ξ1=1, ξ2=n-2. The exact classification proves min Z=ξ2 and max Z=2ξ1+ξ2, as predicted by Conjecture 2.15, while the middle value n-1 violates the parity restriction of Conjecture 2.14(1). The result is a family-level extension of the explicit n=3 counterexample, not a resolution of Conjecture 2.15 for arbitrary distance-two sets.
+
+## Source and novelty notes
+
+The literal statements are DPV (2015), Definitions 2.3, 2.6, 2.9, 2.11 and Conjectures 2.14–2.15. In the source, ξ_j sums the complementary gap lengths from the preceding odd F-block through the current odd F-block; for F={1,n}, this gives ξ_1=|Y_1|=1 and ξ_2=|Y_2|=n-2. The source measure class requires at least 2n support points; the half-line Jacobi extension in each construction gives infinite support and therefore meets that requirement.
+
+A related 2014 García-Ferrero–Gómez-Ullate alternating-sum conjecture counts *simple* real zeros of partition-indexed Wronskians. It is not the same statistic as the DPV geometric-multiplicity zero-counting set Z_F: in the n-1 construction above, W has a double zero at zero which contributes one geometric zero. The related conjecture therefore should not be treated as implying or contradicting this exact classification. A scoped search found no earlier exact classification for F={1,n}; this is not an exhaustive priority proof.
