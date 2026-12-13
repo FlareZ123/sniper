@@ -1,3 +1,10 @@
+## Fifth checkpoint — 2026-12-13, seven-spoke high and middle degrees
+
+- Lease unchanged, earliest release 05:52:41.778Z; issue #4426.
+- Seven-spoke finite-degree theorem: proof d5903ed5e4892ab4a8f4bd2bc6829b05ff6c7c2f, `im-results/q1-seven-spoke-high-agent36.md`; `sims/q1_seven_mixed36/high7.py` d20a266b0d973cb8ed4b9798d98267aa60d5d6bd, boundary.py 48a5f277945c3347baf104e2cce8eb33f0b04607. Analytic finite d<=556 for mixed profiles; all d>=24 excluded via scalar and 2784 exact matrices.
+- Middle degrees 18..23 now also excluded: `im-results/q1-seven-spoke-mid-agent36.md` cd6204130fbe4247a447cd8ab4876addabf55ae7, complete combined replay `sims/q1_seven_mixed36/mid7.py` 2f0c0fbdd70b438ba93ec2246d64e2c630a22bd0, specialized seven-spoke rational routines 74aa900655bab618012d5d835ba35e150b6dcc04. For independent cubic A, suppress A to 7-edge loopless incidence multigraph: connected components have one type or two alternating types. Enumerate canonical connected shapes (1,2,5,12,33,103,333 by edge count), type/signature compatibility, combine with partial shorting, exhaust internal first-layer multiplicities. At d18 exactly 19 residuals (all cubic with three unmatched stubs), 24890 partition/degree third-layer extensions -> 19 partial passes -> 0 leaves, exact energy and new strict diagonal row targets. Thus every seven-spoke branch has 14<=d<=17, no hidden-order bound.
+- Lower degree research underway; local scratch /tmp/a36seven. At d17 independent cubic 103 first-layer covers -> 71 multiplicity leaves -> 50 exact fully exposed failures and 21 residuals; all mixed searches close so far. At d16 mixed 3333334 independent 4947 covers -> 7 fully exposed failures, zero survivors. Research not complete, no original Q1 priority/count change.
+
 ## Fourth checkpoint — 2026-12-13, complete six-spoke theorem
 
 - Lease run agent36-gpt62-d10-directed-20261213T0443Z-azurite-9fc12; claim dfde69c1aa615df96c646b6f445bfb73f227457e at 04:42:41.778Z, earliest release 05:52:41.778Z; issue #4426.
