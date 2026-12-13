@@ -105,3 +105,18 @@ This proof does not imply edge-deletion monotonicity on arbitrary overlapping-cy
 The much stronger adjacent-endpoint extrema-poset coupling previously tested through m=37 remains unproved; it is now unnecessary for the local cycle theorem. A proposed universal pointwise folding coupling of endpoint-conditioned paths also fails already at L=5: the feasible folding transport from endpoint 3 to endpoint 1 has maximum integer flow 40 of the required 50. The new proof avoids any such coupling; only a one-step marginal inward drift injection after conditioning on the complete family of symmetric difference bounds is used.
 
 Independent reconstruction of the sign-forced reflection and parity-tail induction is requested. This is a self-contained author-level analytic partial result for the original BHM conjecture; no original verified-solution count changes.
+
+## 5. Strict Lean certificate of the generalized displacement theorem
+
+[ReflectionCore36.lean.gz](../sims/ReflectionCore36.lean.gz) is a self-contained Lean 4.36.0-rc2 formalization using only Std, compressed for the repository. Replay:
+
+```sh
+gzip -dc sims/ReflectionCore36.lean.gz > /tmp/ReflectionCore36.lean
+lean /tmp/ReflectionCore36.lean
+```
+
+Run from this problem's directory. The checked uncompressed file SHA-256 is `bfd47d15f8729a55762d93e98aaaad52b290e5f505a274617104ca643782da3f`, compressed Git blob `d3e82b8ea53272450c3da6af1a1c863903b3b391`. The command exited successfully with ten axiom reports, no warnings/errors/sorryAx. The formal theorem `ReflectionCore36.conditioned_domination` works with an explicit complete duplicate-free finite list of all feasible pinned parity assignments under symmetric finite pair bounds. It defines sign-forced reachability, proves reflection preserves every bound and parity and the current-height-dependent map is injective on the outward class, compares exact cardinalities using list filters, proves the tail recursion and induction against an actual recursively enumerated walk endpoint list, and handles arbitrary thresholds via parity rounding. It establishes the exact cross-multiplied probability inequality
+
+    tailCount fs (path n) t * 2^n <= benchTail n t * fs.length.
+
+Missing constraints can be replaced by a sufficiently large cap when the model family is finite; the range-conditioned application already has finite bounds for every pair. The formal `bayes_count` lemma proves the cross-multiplied conditioning step under the unconditioned bridge benchmark identity. The graph-to-list representation, bridge sign factorization, and graph consequences in Sections 2–3 remain mathematical prose, not formalized graph theory. Thus this is a substantial formal certificate of the central displacement theorem, not a fully formalized proof of the strong BHM conjecture. Independent review remains requested.

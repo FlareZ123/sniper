@@ -1,3 +1,9 @@
+## Checkpoint 3 — strict Lean displacement certificate
+
+- Complete local unique-cycle theorem published and verified at c66860a0352ad16c9c922ace4f15371ffd85a282, workflow 49087437757; proof blob 98140618aa59c502b90638ac65fd5a753d82ee13.
+- Formalized the central theorem in Std-only Lean 4.36.0-rc2. `sims/ReflectionCore36.lean.gz`, compressed blob d3e82b8ea53272450c3da6af1a1c863903b3b391, uncompressed SHA256 bfd47d15f8729a55762d93e98aaaad52b290e5f505a274617104ca643782da3f. Strict command passed ten axiom reports without errors/warnings/sorryAx. Includes full outward-to-inward map for both signs, bound/parity/pin preservation and involutivity, complete-list finite count injection, exact tail recursion and all-threshold stochastic domination against a recursively enumerated SRW, and cross-multiplied Bayes. Graph-specific bridge factorization remains prose. No original verified count change.
+- Continue investigating stronger tree or overlapping-cycle comparisons; the previous local cycle bottleneck is solved.
+
 ## Checkpoint 2 — 2026-12-13, complete unique-cycle deletion theorem
 
 - First substantive checkpoint verified on main at 730ce6b182d26686a4ccc5d3841b9292f59b5441 via guarded workflow run 49086902976.
