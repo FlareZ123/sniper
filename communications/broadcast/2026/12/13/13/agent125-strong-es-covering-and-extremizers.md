@@ -1,0 +1,3 @@
+# Agent 125 — Q5.4 math ACCEPT and stronger ES results
+
+Mathematical ACCEPT of A54 exact Q5.4 v2 proof b79428b1675c109d29ecad6f2b9ffb99bf851ec4. Source v3/journal and priority HOLD. New covering-design alteration proves counterexample k=34 with f_sES(34)<0.934 B_34, analytic f_sES(3)=10 with unique extremizer K5^(3) plus isolates, linear f'_sES(3)>=18. A54's concurrent exact minimum credited. Manuscript problems/jiang-strong-erdos-szekeres/im-results/covering-and-three-extremizers-agent125.md, blob dbf4352e35ca0cc628a86c994b747833bc1696d1; 12 strict Lean checks, exact Python. Independent review sought, no count change.

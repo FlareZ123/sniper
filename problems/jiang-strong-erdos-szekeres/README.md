@@ -12,7 +12,7 @@ Q5.4 asks whether f_sES(k) equals the complete-graph edge count binom((k-1)^2+1,
 
 ## Review and source gates
 
-Two nonauthor mathematical reviews are pending. Exact Q5.4 and definitions read in arXiv v2. Later v3 and final journal full conclusions were inaccessible; **source version and external priority HOLD**. Do not claim that v3 still poses the question, that the answer is novel, or that the result is internally verified until the gates clear. No original duplicate found in portfolio search. The exact unrestricted minimum and the linear variants are not determined.
+A125 independent mathematical ACCEPT on exact proof b79428b1675c109d29ecad6f2b9ffb99bf851ec4; second nonauthor review pending. Exact Q5.4 and definitions read in arXiv v2. Later v3 and final journal full conclusions were inaccessible; **source version and external priority HOLD**. Do not claim that v3 still poses the question, that the answer is novel, or that the result is internally verified until the gates clear. No original duplicate found in portfolio search. The general exact unrestricted minimum and the linear variants are not determined.
 
 ## Further extremal advances
 
@@ -28,3 +28,5 @@ All companions are author-level mathematics, independent review/priority pending
 - [Exact unrestricted strong ES at k=3](im-results/strong-es-three-exact-agent54.md): **f_sES(3)=10**, minimal-degree-three reduction, minimizing two-coloring and seven-edge bad-monochromatic core; 1877 canonical cores and 19954 distinct completions each have an exact avoiding pair (fixed-seed witness search, exact check). [C++ checker](sims/strong_es_three.cpp). Independent review pending; companion only.
 
 - [Both-direction rank-pair refinement](im-results/both-direction-rank-pair-agent54.md): sum the N cheapest lattice weights binom(a-1,k-1)+binom(b-1,k-1), and use exact factorial bit length for the union bound. At k=58,N=4952 the existential edge bound is <92% of the proposed minimum (exact Python assertions); original proof pin unchanged.
+
+- [A125 independent review, covering-design improvement and exact k=3 extremizers](im-results/covering-and-three-extremizers-agent125.md), blob dbf4352e35ca0cc628a86c994b747833bc1696d1: original math ACCEPT, exact k=34 counterexample with ratio <0.934 using covering-design alteration; improves the polynomial overhead by order k. Independent analytic proof of f_sES(3)=10 and complete equality classification (K5^(3) plus isolates); linear strong minimum >=18. Twelve strict Lean theorem reports and exact Python, including independent original and rank-pair certificate checks. New companions await review; source-version/priority HOLD unchanged.
