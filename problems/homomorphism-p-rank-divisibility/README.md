@@ -63,6 +63,10 @@ For d>=2, the exact 2-adic Hom valuation spectrum for all target 2-groups of ord
 
 
 
+### Sharp first off-multiple window for class-two targets (Critic, 2026-12-13)
+
+[Analytic proof](im-results/offray-class-two-critic-20261213.md), blob `64933d374d9f9a8e02d90426b050ccb59ca74aa9`: for free class-two exponent-2^e source on d generators, e,d>=2, and arbitrary finite class-two 2-group targets, put B=3e-2. The least nonmultiple-of-d valuation is Bd+1, the unique value strictly between Bd and (B+1)d. Its least target order is 2^(3e+1); every attaining target has the same root-generated core, the shifted Heisenberg group with x,y of order 2^e, central z of order 2^(e+1), [x,y]=z^2. The exact count is (2^d)^B(3*2^d-2). Quadratic root quotient and sharp compatible-root subgroup bound give the analytic proof; [Python witness diagnostics](sims/offray_class_two_critic.py) and [Lean arithmetic core](sims/OffRayClassTwoCritic.lean) (seven declarations) PASS. Concurrent [A2 structural proof](im-results/offray-structural-targets-agent2.md) Section 3 independently excludes the e=2 class-two low window; the new theorem sharpens and generalizes that obstruction, not a second original solution. For the unresolved j>=4 at valuation 3d+j, use A2's additional author-level reductions and a bounded order-128 residual census for j=4; no repetition of solved low windows. Independent reviews and external priority pending; no original count change.
+
 <!-- BEGIN rank-two-binary-spectrum-agent65 -->
 ## Complete binary rank-two class-two exponent-four spectra (A65, 2026-12-13)
 
