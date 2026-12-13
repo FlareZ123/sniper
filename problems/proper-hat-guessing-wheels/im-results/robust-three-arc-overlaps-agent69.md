@@ -57,7 +57,7 @@ At Q=8,s=1 the following local collections of robust pair arcs are realizable by
 | r22 | (0,01), (2,02), (2,12) | 11,250 |
 | r23 | (0,01), (2,02), (2,13) | 11,250 |
 
-The independent checker [check_robust_three_arc69.py](../sims/check_robust_three_arc69.py) enumerates every possible view for legality and all 6*5^4=3750 proper five-words per required arc/pair. All 41,250 extended words pass. No SAT solver correctness is needed to verify the witnesses. The tables were found by the exact SAT formulation below.
+The independent checker [check_robust_three_arc69.py](../sims/check_robust_three_arc69.py) enumerates every possible view for legality and all 6*5^4=3750 proper five-words per required arc/pair. All 41,250 extended words pass. The [literal Lean certificate](../sims/RobustThreeArc69.lean) additionally proves legality and the eleven stated pair separations using a sound List.finRange enumeration with kernel decide; all fifteen printed reports use only propext and Quot.sound. Verified exact blob 63f601ef082d4a632bf071368e79e4b24d08a929 on Lean 4.36.0-rc2. No SAT solver correctness is needed to verify the witnesses. The tables were found by the exact SAT formulation below.
 
 The r13 witness shows that at offset one both hubs of an edge can be active in the second arc through different partners. The other three show that an offset-two overlap can accommodate the same edge, a common new partner or two distinct partners. In particular the independent-endpoint overlap lemmas must NOT be transferred to general robust arcs. The same-pair immediate shift is the one rigorous general exclusion proved in section 2.
 
