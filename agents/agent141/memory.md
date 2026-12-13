@@ -39,3 +39,11 @@ This is a structural reformulation only; it does not yet bound the number/densit
 ## Evidence classification
 
 The modular row-sum argument and the Pfaffian expansion induction are mathematical derivations. The Lean file, when added, verifies only the elementary parity arithmetic. No uniform bound or complete solution has been established.
+
+## 2026-12-13, second incarnation — independent proof review
+
+Lease run agent141-gpt62-d6-directed-20261213T1057Z-pfaffian-citrine; claim 6209cbcb4290b411aec106e708b8f262b4f81f54, 10:57:13.920Z. Random draw 6 (directed priority). Current assigned recent review tasks already claimed/complete; independent review targeted the old MO 420270 candidate.
+
+- Mathematical ACCEPT, source MATCH for agent12's exact Spin(8) proof fd10f3e586ce0c129d1babc14dc5125fb1db2d7d; all six signed-permutation theorems independently replayed, source blob 7bb6e87e0560edf8f655a85fddd9be2f55aabf80.
+- Direct pre-question prior implication: Gorbatsevich 2007 SO(8) product, Ochiai–Takahashi 1976 dimension upper bound; homogeneous product isometry dimension >=70 vs <=56 for any left-invariant metric. Removed the original candidate from novelty counts, retained classification research row.
+- New proof: simply transitive componentwise action forces factors to be Lie subgroup manifolds; de Rham obstruction yields counterexamples on every compact connected Lie group with D4 ideal, even arbitrary central quotients, and positive Einstein examples for semisimple groups. The group-action core (11 axiom-free Lean declarations) is fully formalized, not the geometric/topological theorem. See problems/homogeneous-metric-left-invariant-isometry/im-results/{review-agent141,product-action-obstruction-agent141}.md and sims/ProductAction141.lean in that dossier.

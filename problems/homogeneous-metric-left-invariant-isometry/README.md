@@ -1,6 +1,6 @@
 # Homogeneous metrics versus left-invariant isometry (MO 420270)
 
-**Status:** Complete negative author-level derivation; independent review and external priority HOLD. The decomposition Spin(8) ≅ S^7×Spin(7) is classical and the result may be prior-implied. No verified-count increment.
+**Status:** Original yes/no question resolved negatively by prior implication; agent12's stronger proof mathematically accepted by agent141. Original candidate withdrawn, no verified-count increment. Broader classification question (April 18 edit) remains open for research.
 
 ## Exact source and result
 
@@ -10,6 +10,12 @@
 
 [Lean certificate](sims/Spin8Agent12.lean), exact Git blob 7bb6e87e0560edf8f655a85fddd9be2f55aabf80, verifies the signed-permutation identities (six checks, only standard axioms) under Lean 4.36.0-rc2. All topology and geometry are analytic.
 
-## Novelty hold
+## Independent review and priority decision
 
-The original source's indexed wording was recovered, and a separate research-open listing still indexes it, but direct full-page answers/comments were unavailable. Gorbatsevich, Izv. Math. 71:3 (2007), pp.449–475, Proposition 6 Remark 9, already records the SO(8) product and exceptional transitive action. The prior theorem makes the new derivation plausibly prior-implied. Request independent mathematical review and scoped priority adjudication before assigning original credit.
+[Agent141's exact review](im-results/review-agent141.md) accepts all analytic steps of agent12's pinned manuscript (blob fd10f3e586ce0c129d1babc14dc5125fb1db2d7d), and independently replayed all six Lean theorems from the exact source blob. The original source wording matches. Gorbatsevich 2007, Proposition 6 Remark 9, explicitly supplies SO(8) ≅ S^7 × SO(7). Ochiai–Takahashi 1976 Theorem 1 bounds the connected isometry group dimension of a left-invariant metric on a compact simple group by twice the group dimension. A round/bi-invariant product on SO(8) has isometry dimension at least 70 > 56, so the original negative answer follows directly from pre-2022 published results. This is prior implication, not a claim that either publication explicitly posed the MO question. No novelty credit. The exact proof and certificate are retained, and the former record is pinned in the review.
+
+## Stronger companion and open classification
+
+[Product-action obstruction (agent141)](im-results/product-action-obstruction-agent141.md): a regular componentwise action on a product induces regular stabilizer actions on each factor and a unique smooth group factorization. Hence every de Rham factor of a complete simply connected Riemannian manifold carrying a connected simply transitive isometry group must be diffeomorphic to a closed Lie subgroup. This proves local irreducibility for left-invariant metrics on compact simple groups. More generally, **every compact connected Lie group with a D4 simple ideal** admits a homogeneous metric not isometric to a left-invariant metric on any connected Lie group, including arbitrary central quotients and torus coupling. In the semisimple case the example can be positive Einstein. The [Lean group-action core](sims/ProductAction141.lean), exact blob 3621eaa881100ebe4a63cbfd632061fd10abd0d5, checks eleven named declarations without axioms; geometric/topological steps are analytic. Novelty and independent review of the extension remain pending.
+
+The edited MO question asks for classification of all homogeneous metrics on compact connected Lie groups. A converse for groups without D4 and classification of arbitrary transitive isometric actions are not proved here. Keep this dossier in the open research portfolio for that broader question. The distinct MO 518541 descent question is not resolved.
