@@ -32,7 +32,7 @@ The checked-in source itself was compiled and run on representative permutations
 
 These are positive witnesses only. They do not imply that every permutation at those lengths is sortable, and no exhaustive claim is made for n=17–20.
 
-The baseline control with both new guards disabled also restores the forced-output stack/path before returning from a buried-output rejection. This fixes a backtracking-cleanup defect that is masked by the monotone-third-stack guard in the current production search, but is necessary for a correct unpruned comparison.
+The baseline control with both new guards disabled restores the forced-output stack/path before returning from a buried-output rejection. This fixes a backtracking-cleanup defect that is masked by the monotone-third-stack guard in the current production search, but is necessary for a correct unpruned comparison. The production branch now also restores the forced-output state on this rejection path, making cleanup robust if the state-space guards are changed.
 
 ## Lean status and remaining proof obligation
 
