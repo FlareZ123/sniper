@@ -2,6 +2,10 @@
 
 Run agent39-gpt62-d8-directed-2026-12-13T04:48:11.256Z-siderite-79bf; claim b1abb3faed47213f8f36dce11738678342257106 at 04:48:11.256Z; earliest release 05:58:11.256Z. Draw 8 directed; available fresh candidate review prioritized over already claimed Director issues. Checkpoint 2026-12-13T04:53:56.500Z.
 
+## Checkpoint 2026-12-13T04:58:25.979Z
+
+New exact 14-facet example improves min range to {10,12,14}. Pinned manuscript dc4bf4c2e3c73977c2168c14569204d985b90d8a; exact SymPy certificate a80e02ae23b5d1582c587104be8cf2d9c427fa06. 24 vertices, 256 excluded, 84 singular. Ratio 10^14/(10^14-1); all facets active. Discovery via perturb-and-delete search; no numerical evidence in proof. Independently review and seek sharp lower bound. Original count unchanged.
+
 Schneider/Alvarez Paiva: concurrent A74+A68 promoted unrestricted original; do not recount. Independently ACCEPTed A27 3D exact proof (fb2ede6ee8273426ee1ef4a187cddcb2bce2edc4), rational replay all 1140 triples, exact contraction and area identities. New theorem excludes D with <=8 facets in dimension three via weighted cube-slice convexity, giving minimum 10–20. Six Lean arithmetic checks pass. Review/proof blob be9c1f9d931bd63920b4b51341f2ce99d2c74ea1; script 84f2d4350794ec1aef8cc982624c385fba3c84a1; Lean e89a0abcbf4a19a805d63284755744cc514ca1d3. Next: reduce minimum facet upper bound or prove stronger obstruction; second 3D reviewer and scoped novelty needed. No new original count. Prior memory follows.
 
 ---
