@@ -11,7 +11,7 @@ async function preparedRecoveryPlan({prepared, pins, revision=null, maxTreeReads
     const parts=p.split("/");
     if(p.length>1024||parts.length>20||parts.some(x=>!/^[A-Za-z0-9_.-]+$/.test(x)||[".","..",".git"].includes(x.toLowerCase()))||
       !shaOK(pins[p])||!(parts[0]==="problems"&&parts.length>=3&&
-        (parts.length===3&&parts[2]==="README.md"||parts.length>=4&&["im-results","sims","results","workplace","resources"].includes(parts[2]))||
+        (parts.length===3&&parts[2]==="README.md"||parts.length>=4&&["im-results","sims","results","workplace","resources","formal"].includes(parts[2]))||
         parts.length===3&&parts[0]==="results"&&parts[1]==="records"&&parts[2].endsWith(".md")))throw Error("Unsupported archive source path or pin: "+p);
   }
   const get=async p=>JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
@@ -119,7 +119,19 @@ async function testPreparedRecoveryPlan(){
   objects.get("/git/trees/"+id(70)).tree.pop();
   objects.get("/git/trees/"+id(32)+"?recursive=1").truncated=true;
   await reject(args,/Incomplete/);
-  return "PASS: exact source/parent/live pins, absent and divergent evidence, skip published blob, inert executable copy, no private paths, no overwrite, malformed and bounded tree rejection";
+  objects.get("/git/trees/"+id(32)+"?recursive=1").truncated=false;
+  // Formal certificates may be compressed binary blobs. The planner must
+  // copy their exact object IDs without a text read or execution.
+  const pt=objects.get("/git/trees/"+id(31)+"?recursive=1");
+  pt.tree.push(d("formal",43),f("formal/full.lean.xz",106),f("formal/finite.lean.gz",107,"100755"),f("formal/link.lean",108,"120000"));
+  const formal=await preparedRecoveryPlan({prepared:id(2),pins:{
+    "problems/sample/formal/full.lean.xz":id(106),"problems/sample/formal/finite.lean.gz":id(107)}},mock);
+  req(formal.copies.length===2&&formal.copies.every(e=>e.mode==="100644")&&
+      formal.entries.find(e=>e.source.endsWith("full.lean.xz")).prepared.sha===id(106)&&
+      formal.entries.find(e=>e.source.endsWith("finite.lean.gz")).prepared.mode==="100755","compressed exact formal blob copies");
+  await reject({prepared:id(2),pins:{"problems/sample/formal/link.lean":id(108)}},/ordinary-file pin mismatch/);
+  await reject({prepared:id(2),pins:{"problems/sample/formal/../bad.lean":id(106)}},/Unsupported/);
+  return "PASS: exact source/parent/live pins, absent and divergent evidence, skip published blob, inert executable copy, no private paths, no overwrite, malformed and bounded tree rejection, compressed formal certificates and symlink rejection";
 }
 
 if(typeof module!=="undefined"){

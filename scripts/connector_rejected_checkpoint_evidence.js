@@ -103,7 +103,7 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
         !Array.isArray(d.files)||d.files.length>=300||new Set(d.files.map(x=>x.filename)).size!==d.files.length)
         throw Error("Prepared comparison incomplete or inconsistent");
       const eligible=d.files.filter(x=>["added","modified"].includes(x.status)&&!x.previous_filename&&safeParts(x.filename)&&
-        /^problems\/[^/]+\/(?:im-results|results|sims|workplace)\/.+/.test(x.filename));
+        /^problems\/[^/]+\/(?:im-results|results|sims|workplace|formal)\/.+/.test(x.filename));
       if(!eligible.length){reports.push({...info,parent,status:"no-eligible-changed-paths",comparisonFiles:d.files.length,...(packet?{manifest}:{})});continue;}
       let packetTree=null;
       if(packet){
@@ -151,7 +151,7 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
     if(calls>=maxCalls)break;
   }
   return {repository,revision:live,...(runIds===null?{selection:"failure-page",page,runLimit:limit}:{selection:"exact-run-ids",requestedRunIds:runIds}),listedRuns:selection.length,reportedRuns:reports.length,
-    calls,maxCalls,reports,note:"Bounded read-only failure metadata and exact prepared/live tree comparison. Run listing can change between pages; exact runIds avoid page drift. Not a complete loss census or a proof verdict. Existing packets may be partial; inspectPackets checks exact eligible objects, not manifest validity. Live-different may be a newer revision. Only selected ordinary problem-local proof/workplace/sim files are eligible; no statuses, dossier README, agent state, resources or messages. Inspect candidates; pass nonempty exact pins to preparedRecoveryPlan against a fresh revision only for a new packet. Do not overwrite an existing packet or infer author identity from a mismatched prefix."};
+    calls,maxCalls,reports,note:"Bounded read-only failure metadata and exact prepared/live tree comparison. Run listing can change between pages; exact runIds avoid page drift. Not a complete loss census or a proof verdict. Existing packets may be partial; inspectPackets checks exact eligible objects, not manifest validity. Live-different may be a newer revision. Only selected ordinary problem-local proof/workplace/sim/formal files are eligible; no statuses, dossier README, agent state, resources or messages. Inspect candidates; pass nonempty exact pins to preparedRecoveryPlan against a fresh revision only for a new packet. Do not overwrite an existing packet or infer author identity from a mismatched prefix."};
 }
 
 async function testRejectedCheckpointEvidence(){
@@ -255,7 +255,25 @@ async function testRejectedCheckpointEvidence(){
     let refused=false;try{await discoverRejectedCheckpointEvidence(opts,client)}catch(e){refused=true}
     req(refused,"invalid exact selection options rejected");
   }
-  return "PASS: exact pins, identical/moved files, archive/duplicate, other workflow, cap, budget, truncated/oversized metadata, absent dossier, invalid title; exact run IDs, missing runs, partial/complete inert packet coverage, truncation, explicit title-mismatch inspection and invalid selections";
+  // Regression: compressed Lean sources under formal/ are Git blobs, not
+  // UTF-8 text. Preserve exact IDs; reject nonordinary formal paths.
+  routes.get("/git/commits/"+p).message="Agent 8: proof";
+  const formalTree=routes.get("/git/trees/"+p+":problems/sample?recursive=1");
+  formalTree.tree.push(f("formal/proof.lean.xz",106),f("formal/finite.lean.gz",107),f("formal/link.lean",108,"120000"));
+  comparison.files.push(...["proof.lean.xz","finite.lean.gz","link.lean"].map(name=>({filename:"problems/sample/formal/"+name,status:"added"})));
+  const formal=await discoverRejectedCheckpointEvidence({runIds:[10]},client);
+  const fr=formal.reports[0];
+  req(fr.status==="checked"&&fr.candidateCount===4&&fr.skip.nonordinary===2&&
+    fr.suggestedPlannerArgs.pins["problems/sample/formal/proof.lean.xz"]===id(106)&&
+    fr.suggestedPlannerArgs.pins["problems/sample/formal/finite.lean.gz"]===id(107)&&
+    !("problems/sample/formal/link.lean" in fr.suggestedPlannerArgs.pins),"compressed formal source pins and symlink exclusion");
+  archives.tree.push(d(p,13));
+  packetTree.tree.push(f("problems/sample/formal/proof.lean.xz",106),f("problems/sample/formal/finite.lean.gz",107,"100755"));
+  const formalPacket=await discoverRejectedCheckpointEvidence({runIds:[10],inspectPackets:true},client);
+  req(formalPacket.reports[0].packetCoverage.coveredByExactInertPacketWhenNotLive===3&&
+      formalPacket.reports[0].candidateCount===1&&formalPacket.reports[0].candidates[0].blob===id(107),
+      "exact compressed formal archive coverage; executable copy not inert");
+  return "PASS: exact pins, identical/moved files, archive/duplicate, other workflow, cap, budget, truncated/oversized metadata, absent dossier, invalid title; exact run IDs, missing runs, partial/complete inert packet coverage, truncation, explicit title-mismatch inspection, invalid selections, and compressed formal certificate coverage";
 }
 if(typeof module!=="undefined"&&module.exports){
   module.exports={discoverRejectedCheckpointEvidence};
