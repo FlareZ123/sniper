@@ -101,11 +101,18 @@ theorem compress_sum (p : Nat) (f : Nat → Int) (hp : 0 < p)
       congr 1
       exact (Nat.succ_div_of_not_dvd h).symm
 
+theorem psum_congr_pos (f g : Nat → Int) (h : ∀ i, 0 < i → f i = g i) :
+    ∀ n, psum f n = psum g n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [psum, ih, h (n+1) (Nat.succ_pos n)]
+
 /-- General binomial valuation identity under abstract prime-valuation laws.
     The arithmetic bridge is unconditional for the usual p-adic valuation. -/
 theorem scaled_binomial_valuation (p D A j : Nat) (v : Nat → Int)
-    (hp : 0 < p) (hA : 0 < A) (hj : 0 < j)
-    (hval : ∀ n, v (p*n) = v n + 1)
+    (hp : 0 < p) (hD : 0 < D) (hA : 0 < A) (hj : 0 < j)
+    (hval : ∀ n, 0 < n → v (p*n) = v n + 1)
     (hzero : ∀ r, ¬ p ∣ r → v (D*r+p*j) = v (D*r)) :
     psum (fun r => v (D*r+p*j)-v (D*r)) (A*(p*j)-1) =
     psum (fun r => v (D*r+j)-v (D*r)) (A*j-1) := by
@@ -115,13 +122,13 @@ theorem scaled_binomial_valuation (p D A j : Nat) (v : Nat → Int)
   change psum f (A*(p*j)-1) = _
   rw [compress_sum p f hp hf]
   rw [show A*(p*j)=p*(A*j) by ac_rfl, div_scaled_pred p (A*j) hp (Nat.mul_pos hA hj)]
-  have heq : (fun r => f (p*r)) = (fun r => v (D*r+j)-v (D*r)) := by
-    funext r
-    simp only [f]
-    rw [show D*(p*r)+p*j=p*(D*r+j) by rw [Nat.mul_add]; ac_rfl,
-        show D*(p*r)=p*(D*r) by ac_rfl, hval, hval]
-    omega
-  rw [heq]
+  apply psum_congr_pos
+  intro r hr
+  simp only [f]
+  rw [show D*(p*r)+p*j=p*(D*r+j) by rw [Nat.mul_add]; ac_rfl,
+      show D*(p*r)=p*(D*r) by ac_rfl,
+      hval _ (Nat.add_pos_right _ hj), hval _ (Nat.mul_pos hD hr)]
+  omega
 
 #print axioms pow_ge_two_t_add_one
 #print axioms frobenius_tower_strict
@@ -129,5 +136,6 @@ theorem scaled_binomial_valuation (p D A j : Nat) (v : Nat → Int)
 #print axioms full_residue
 #print axioms div_scaled_pred
 #print axioms compress_sum
+#print axioms psum_congr_pos
 #print axioms scaled_binomial_valuation
 end ClusterLog114
