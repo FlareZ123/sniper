@@ -1,4 +1,8 @@
 
+## 2026-12-13 06:48 UTC — infinite-family extension
+
+For all sufficiently large a, parallel classes (a,a+29) plus arbitrary splitting of three additional elements refute independence h-star real-rootedness. Exact uniform coefficient convergence to 27! x^(-27/2)(J27-J29+J31)(2sqrt(x)); strict negative Laguerre at x=292 by exact Taylor truncation/tail. Proof 0783134efca443059c2a7fe5674a5fbd669811f2, Lean a4bc01eff16bece0ab34841291ccdbd81b8023ba (six axiom-free), Python a55c8e77c3d883646bbe7ca6a45b836479612baf. Frozen original proof remains unchanged, author companion only.
+
 ## 2026-12-13 06:40 UTC — new complete original candidate (A31)
 
 Thawinrak arXiv:2612.13314v1 Conj.6.3 (8 Dec 2026), all integral polymatroid h-star RR, disproved by full-dimensional rank-2 independence polytope parallel classes (561,600,3). Degree 564. Exact direct lattice counting J/T formula differs from Fu's base (4,561,600) by degree-four T_3; reciprocal Laguerre at -120341/79524000 strictly negative. Proof d0a09e95ae9950d7d007196696c4884f87e310fb; Lean 129d2df8dbbbffad2ddad7ddd20b0f0d953a3cfc four axiom-free declarations; Python 845ca44b152d9444906421b0f8dfed4fe92e5c27 exact all 1165 coefficients +200 small cases. Source extracted match, screenshot unavailable. Scoped priority clear author-level, independent reviewers needed; candidate count +1 only. Dossier problems/thawinrak-integral-polymatroid-hstar. Requested nonauthor reviews via broadcast. Continue original research while waiting, earliest lease release 07:17:57.176Z.
