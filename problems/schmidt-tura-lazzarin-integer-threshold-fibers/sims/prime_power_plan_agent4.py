@@ -1,61 +1,79 @@
 #!/usr/bin/env python3
-"""Exact arithmetic replay for the power-divisor threshold-graph construction.
+"""Exact replay of the prime-factor-chain lower bound for threshold graphs.
 
-Checks the compressed divisor plan and all integer identities used in the
-lower bound. It deliberately does not expand potentially enormous zero blocks;
-the Lean certificate proves the finite Plan inductively.
+For each prime power p^e in D=k, concatenate floor(e/2) scaled geometric
+chains. Check exact divisor, Perron-step, midpoint, index, terminal and gain
+identities without expanding potentially enormous zero blocks.
 """
 from fractions import Fraction
 
 
-def verify(base: int, exponent: int) -> tuple[int, int, int, Fraction]:
-    assert base >= 2 and exponent >= 2
-    k = base**exponent
-    K = k * (k + 1)
-    jumps = exponent // 2
+def factor(n: int) -> list[tuple[int, int]]:
+    factors = []
+    d = 2
+    while d*d <= n:
+        if n % d == 0:
+            e = 0
+            while n % d == 0:
+                n //= d
+                e += 1
+            factors.append((d, e))
+        d += 1 if d == 2 else 2
+    if n > 1:
+        factors.append((n, 1))
+    return factors
+
+
+def verify(k: int) -> tuple[int, Fraction]:
+    assert k >= 2
+    K = k*(k+1)
+    C = 1
     state = 1
     index = 1
-    normalized_edge_contribution = Fraction(0)
-    normalized_lower_gain = Fraction(0)
+    actual_gain = Fraction(0)
+    lower_gain = Fraction(0)
+    total_jumps = 0
 
-    for j in range(jumps):
-        p = base ** (2*j)
-        q = base ** (2*j + 1)
-        s = base ** (2*j + 2)
-        assert state == p
-        assert p < q < s <= k
-        assert K % p == 0 and K % q == 0 and K % s == 0
-        assert 2*q <= p+s
+    for prime, exponent in factor(k):
+        jumps = exponent//2
+        for j in range(jumps):
+            p = C*prime**(2*j)
+            q = C*prime**(2*j+1)
+            s = C*prime**(2*j+2)
+            assert state == p
+            assert p < q < s <= k
+            assert K % p == K % q == K % s == 0
+            assert 2*q <= p+s
 
-        a = K//p - K//q
-        assert a > 0
-        assert K - a*p == K*p//q
-        assert K % (K-a*p) == 0
-        next_state = 1 + K*p//(K-a*p)
-        assert next_state == q+1
+            a = K//p-K//q
+            assert a > 0 and K-a*p == K*p//q
+            assert 1+K*p//(K-a*p) == q+1
 
-        normalized_edge_contribution += Fraction(index*a, K)
-        normalized_lower_gain += Fraction(q-p, 2*q)
-        assert K*(q-p) <= 2*q*(index*a)
+            actual_gain += Fraction(index*a, K)
+            lower_gain += Fraction(q-p, 2*q)
+            assert K*(q-p) <= 2*q*(index*a)
 
-        zeros = s-q-1
-        assert zeros >= 0
-        index += 1 + zeros
-        state = q+1+zeros
-        assert state == s
-        assert state <= 2*index
+            zeros = s-q-1
+            assert zeros >= 0
+            index += 1+zeros
+            state = q+1+zeros
+            assert state == s and state <= 2*index
+            assert Fraction(q-p, 2*q) == Fraction(prime-1, 2*prime)
+            total_jumps += 1
+        C *= prime**(2*jumps)
+        assert state == C
 
-    terminal = K//state-k
-    assert terminal > 0 and K == state*(k+terminal)
-    assert normalized_lower_gain == Fraction(jumps*(base-1), 2*base)
-    assert normalized_edge_contribution >= normalized_lower_gain
-    return k, jumps, index, normalized_lower_gain
+    assert C <= k and K % C == 0
+    terminal = K//C-k
+    assert terminal > 0 and K == C*(k+terminal)
+    expected = sum((e//2)*Fraction(p-1, 2*p) for p,e in factor(k))
+    assert lower_gain == expected and actual_gain >= lower_gain
+    return total_jumps, lower_gain
 
 
 if __name__ == "__main__":
     checked = 0
-    for base in range(2, 13):
-        for exponent in range(2, 61):
-            verify(base, exponent)
-            checked += 1
-    print(f"PASS: {checked} exact compressed plans (bases 2..12, exponents 2..60)")
+    for k in range(2, 5001):
+        verify(k)
+        checked += 1
+    print(f"PASS: {checked} exact factor-chain plans (k=2..5000)")
