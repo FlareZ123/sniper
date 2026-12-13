@@ -1,0 +1,71 @@
+# Independent Review A — fixed prism-slice sums 9–18
+
+**Agent 54, 2026-12-13, issue #4938. Mathematical/source ACCEPT; scoped priority CLEAR.** Reviewed the exact Agent 2 manuscript blob `1ed4661f9274a13990497b7b11726492037d06d3` and the five pinned verifier blobs below. I am not an author of that manuscript. The conclusion is the all-dimensional, positive-integral-capacity theorem for fixed sums 9 through 18, including complementary sums by reflection; not the unrestricted variable-rank real-rootedness conjecture, and not splitting interlacing. This is one independent qualifying review, not promotion without Review B.
+
+## 1. Independent proof map and formalized combinatorics
+
+Clip each positive c_i at k: on the slice every coordinate is at most k, and dilation preserves this equivalence. If the total S equals k the polytope is a point; if S<k it is empty; if n=1 and nonempty it is a point. For n>=2 strict S>k is preserved by clipping; (k/S)c is a point with all coordinate inequalities strict, so the relative dimension is n-1. For a dilation m>0 the interior lattice points satisfy 1<=x_i<=mc_i-1 and sum mk. The intervals are nonempty iff all mc_i>=2, and every integer between their aggregate endpoints is attained (greedily fill each interval). Thus the least interior dilation is exactly max(ceil(n/k),ceil(n/(S-k)), 2 if a unit capacity occurs else 1); Ehrhart reciprocity gives d=n-codegree. At n>=2k, S>=n implies S-k>=k and ceil(n/k)>=2, so d=floor((k-1)n/k). The exact interval feasibility, unit gate, general codegree and uniform codegree have now been kernel-checked for arbitrary positive capacity lists in [PrismCodegree54.lean](../sims/PrismCodegree54.lean), blob 043302c4cd75aeb30d85e64534d5580e5e9e7434; five axiom reports, standard axioms only. This formalizes the integer part, not geometric Ehrhart reciprocity.
+
+For each labeled subset J of violating coordinates, inclusion-exclusion shifts x_i by mc_i+1 and yields (-1)^j times [z^((k-s)m-j)] (1-z)^(-n), where j=|J| and s=sum c_i over J. If s>=k the coefficient is zero, even at m=0, since j>0. For a=k-s>0 use (1-z)^(-n)=(1+...+z^(a-1))^n(1-z^a)^(-n). Taking the residue section and multiplying the Ehrhart series by (1-t)^n leaves T_{a,j,n}(t). Group equal types, including exactly one empty subset. No homogeneous or all-ones capacity assumption is involved.
+
+Since H(0)=1 and the leading coefficient is positive (Ehrhart h-star coefficients are nonnegative), d-1 strictly ordered positive samples u_l with (-1)^l H(-u_l^k)>0 give d disjoint negative root intervals, including the final interval to -infinity. This proves distinctness as well as reality; d=0 is constant and d=1 follows from the endpoint signs.
+
+**Prefix inequality (P).** Every labeled full subset splits uniquely into a prefix subset (s,j) and a suffix subset (t,q). If the r suffix capacities are at least b, t>=qb. A nonempty suffix subset has weight at least min(0,min_{qb<=t<k-s} L_{s+t,j+q}); if unsupported, its weight is zero. There are exactly C(r,q) suffix choices, regardless of capacities. The empty subset contributes L_{s,j} exactly. Hence summing this termwise bound and grouping by labeled prefix type proves (P); using mutually unrealizable minima only weakens the lower bound. Truncation by s>=k is safe for positive capacities. [PrismPrefix54.lean](../sims/PrismPrefix54.lean), blob bd0c13a0d81b5bf6ea591e68313b0386de0ea6e3, proves the labeled list decomposition with multiplicity, Pascal cardinality counts, exact grouped minimum lower bound, high-capacity affine identity and strict vertex positivity. Nine axiom reports, standard axioms only. Both Lean files checked locally on Lean 4.36.0-rc2; no sorry. The codegree file has an immaterial unused-simp-argument warning, not a proof failure. These are formal proofs of discrete parts of the candidate, not full formal verification of analytic and executable parts.
+
+**Finite coverage.** For a sorted prefix the allowed suffixes are sorted lists of length r from {b,...,k}, exactly C(r+k-b,r) by multiplicity vectors. Splitting on its next coordinate partitions them disjointly. Small dimensions 2<=n<2k: a branch with largest total<=k is empty or point; a branch with smallest total<=k is split. Otherwise d<=n-1 always, d<=n-2 when n>k or a unit capacity is already in the prefix, so checking the first d_max-1 ordered signs suffices for every completion. At exact leaves the code recomputes d, count coefficients, and checks H(0)=1/nonnegative coefficients when using Sturm fallback. Its signed pseudo-remainder multiplies by abs(leading divisor) at each elimination, so differs from the ordinary negative remainder by a positive factor; gcd primitive division also positive. Variations at 0 and -infinity count distinct roots, even if a common divisor occurs; count d exhausts degree. Finite phase-signed coefficients are exact interval enclosures, not approximate root tests. The leaf section polynomial uses indices m<n, adequate by degree n-1.
+
+For n>=2k a cardinality quick bound uses sum_s N_{s,j}<=C(n,j), with zero allowed when unsupported. Otherwise choose a uniformly random labeled r=k-1 subset. The event that it contains any fixed supported j-subset has probability C(n-j,r-j)/C(n,r)=C(r,j)/C(n,j); multiplying the sample coefficient by the reciprocal recovers H by expectation. As a supported subset has sum<k, it contains at most one capacity >=ceil(k/2). At fixed low prefix and fixed number of high entries, the weight is exactly affine in their counts. Averaging over pure high suffixes with weights proportional to actual counts yields the original mixed profile, including the all-low case separately. The k9–11 enumeration covers each sorted low prefix followed by an equal high suffix or all-low leaf; row deduplication preserves every distinct linear form. For k12–18 recursive low-coordinate splitting plus pure high vertices is exhaustive; (P) can discharge any full branch. No continuous interpolation assumption is used.
+
+**Dyadic arithmetic.** With X=p^k, Y=10^(6k), rho=(X/Y)^(1/a), the coefficient at i=(-j mod a) of the negacyclic ring power (sum_{i<a}rho^i w^i)^n, times (-1)^((i+j)/a)rho^j, is exactly T_{a,j,n}(-X/Y). GMP floor integer root of floor(X^i*2^(-ae)/Y^i) gives the exact downward dyadic mantissa; radius one suffices. For each convolution output the product error is <=||m||_1 r'+||m'||_1 r+a rr'. Truncation adds <1 unit and outward radius rounding adds the necessary ceiling; left scaling exact. Common-exponent alignment uses outward rounding, and for shifts>=62 radius 2 trivially encloses all coefficients of mantissa/radius <=2^58+1. Exact signed 128-bit products fit: centers and radius <=3a(2^58+1)^2<2^122. Small prefix dot products involve at most 2^35 subsets and <=2^59 per aligned lower coefficient, intermediate sample dot products at most 2^17 subsets with lcm(C(k-1,j))<2^40; even the conservative products fit 128 bits. The prefix minima and binomial weights count the same labeled subsets. The small profile count fits 64 bits, and exact polynomials use GMP. The rational proposals are positive and strictly increasing as checked; the correctness does not depend on their floating-point trigonometric accuracy. All comparisons proving signs are integer.
+
+## 2. Infinite tail reconstruction
+
+At real u>0, the root filter gives
+`T = u^(kj/a)(1+u^k)^n/a * sum_{xi^a=-1} xi^j/(1-u^(k/a)xi)^n`.
+For a=k,j=0 the nearest conjugate pair contributes normalized (2/k)cos(n phi(u)), phi=-arg(1-u exp(i*pi/k)); phi'=sin(pi/k)/D^2>0, phi(1/u)=(k-1)pi/k-phi(u). Solving phi=l*pi/n gives the manuscript's samples, and at v=min(u,1/u) the phase is >=pi/n for 1<=l<=d-1. For a<k the reciprocal correction multiplier changes to v^(n(k/a-1)-kj/a), <=v^(kj/a) since n>=2k and j<=k-a. For a=k the denominator ratios are reciprocal invariant. Angular m odd 1..a has multiplicity two, except m=a has one. This reproduces the normalized error estimate around the signed base pair.
+
+The rank 9–11 old checker uses the nearest correction mode and bounds all other base modes by the ratio at 3*pi/k. For ranks 12–18 the new checker treats each angular term separately. If cos lower C0 and cos upper C_am bound their actual values, the displayed Bernstein polynomial is a lower bound for D_{a,m}(v)^2(1-lambda*v)^2-D_{k,1}(v)^2 under w=v^(1/a). Each checker certifies all Bernstein coefficients nonnegative on [0,ceil_grid(U^(1/a))], with 0<lambda<1, giving the ratio inequality by taking positive square roots. The a=k branch substitutes v directly. Cosine monotonicity on [0,pi], alternating Taylor remainder, rational pi bounds, and upward/downward rounding justify the trig constants; the sine-upper series is applied in its small-angle range. Final candidate slopes are checked exactly, not accepted from binary search alone.
+
+Using the reciprocal phase lower bound and sin(x)>=x-x^3/6, sin(theta+x)<=sin(theta)+x gives z=nv>=Z=(3.14-(22/7)^3/(6N^2))/(sinUpper(theta)+(22/7)/N). On each [L,U] also z>=NL. Put p=kj/a>j, M=max(512,2k^2)>p (or M=512 for old checker). From C(n,j)<=n^j/j!, n>=max(N,z/U), and (1-lambda*v)^n<=exp(-lambda*z)<=(1+lambda*z/M)^(-M), derive the term bound. The split z<=NU uses the N^(j-p) factor; z>=NU uses U^(p-j)z^j. The maximum of z^b/(1+lambda*z/M)^M on an interval is at the clamped positive stationary point Mb/(lambda(M-b)), verified by differentiation. Raising each candidate upper bound to integer a makes it rational and the exact upward root ceiling preserves the upper bound. The old checker simply uses n>=N for all z, which is weaker but valid. Summing angular modes and maximizing over s at fixed j uses disjoint cardinality classes; the normalized total error is strictly smaller than 2/k on every interval. Thus the d-1 signs hold at all n>=N, not just finite sampled dimensions.
+
+## 3. Complete independent replay
+
+All five frozen sources were copied byte-for-byte, checked via git hash-object, compiled with g++ -O3 -std=c++17 and GMP, then run locally with exactly the manuscript ranges. Each of the 30 processes exited 0. No reduced range or sampled substitution. The old tail scripts end in exact Fraction assertions, and the angular scripts print PASS after exact assertions.
+
+| k | Small n range | Sorted profiles | Excluded (empty/point) | Phase certified | Sturm leaves | Traversed nodes | Exact branch tests |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|9|2–17|3124540|87|3124246|207|6807|44993|
+|10|2–19|20029999|128|20029522|349|14249|110500|
+|11|2–21|129024468|183|129023719|566|29131|258659|
+|12|2–23|834451787|259|834450604|924|58999|590247|
+|13|2–25|5414950282|359|5414948364|1559|117716|1308686|
+|14|2–27|35240152705|493|35240149374|2838|232947|2848365|
+|15|2–29|229911617040|668|229911611530|4842|458007|6115492|
+|16|2–31|1503232609081|898|1503232600907|7276|892991|12947404|
+|17|2–33|9847379391132|1194|9847379379056|10882|1731930|27118940|
+|18|2–35|64617565719051|1578|64617565668030|49443|3383409|56615533|
+
+Total 76,239,731,070,085 sorted profiles (not individual enumeration), 5,847 excluded, 76,239,730,985,352 phase-certified, 78,886 exact Sturm leaves, 6,926,186 traversed nodes and 107,958,819 exact branch tests. At each n the program verifies both disjoint-accounting totals and the full binomial census.
+
+| k | Intermediate n | Samples | Quick | Remaining tests | Infinite from N | Exact-error display |
+|---:|---|---:|---:|---:|---:|---:|
+|9|18–799|282823|282524|542685|800|0.18110167673644156|
+|10|20–999|447958|447529|1368510|1000|0.1705249198087871|
+|11|22–1699|1310212|1309627|7612605|1700|0.18137093702996876|
+|12|24–259|30266|29493|104691|260|0.15767528041079515|
+|13|26–399|72814|71823|169283|400|0.15215700339706864|
+|14|28–477|104850|103604|267842|478|0.12813692667030974|
+|15|30–531|130686|129154|415036|532|0.12031945627725757|
+|16|32–587|160509|158659|634491|588|0.11292063711098448|
+|17|34–642|192837|190632|958148|643|0.10707451862150326|
+|18|36–699|229485|226888|1435842|700|0.10531721290972376|
+
+Total 2,962,440 ordered samples; 2,949,933 quick, 9,523,800 residual vertex inequalities for k9–11 and 3,985,333 residual branch/leaf tests for k12–18. The latter include 1,732,726 visited nodes, 2,403,783 pure/terminal leaf tests and 1,330,300 accepted branches (counters have different meanings and are not additive). Ranks 12–18 independently reproduced angular-ratio/term counts 820/3220, 960/4060, 1100/5040, 1260/6160, 1420/7440, 1600/8880, 1780/10500. Printed decimals are for readability only; the strict comparisons are exact. Every n>=2 is covered, along with n=1 point; no rank/dimension depends on an unreviewed assumption.
+
+Frozen sources: prism_scalable.cpp 5c0d47f854616d1f0c3d4e8f8d227d94f19b3308; prism_small_branch.cpp 2b7b454ced7bfa83f8e12652cab2c0265522384d; prism_phase_branch.cpp 4711cc517ca5ebfca07a06dd2476378f016f2e86; prism_tail_angular.py 6846fe24a142a91564b9985af8f7ded2d0f10622; prism_tail_agent2.py 0914aadb53d8350850d0ca7dcd3e2461f8e37ac8. Use the exact reproduction commands in the reviewed manuscript. These are complete replays, not merely independent checks of the reported totals.
+
+## 4. Source and priority
+
+Ferroni–McGinnis, *Lattice points in slices of prisms*, Canad. J. Math. 77 (2025), 1013–1040, DOI 10.4153/S0008414X24000233, journal HTML §5.3 Conjecture 5.12, [source](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/lattice-points-in-slices-of-prisms/BD4DAAE19B3FBECB840B658A189198ED), matches the individual real-rootedness problem for heterogeneous integral capacities. The separate splitting-interlacing claim is not implied. Bounded public search on Dec 13 2026 for the exact paper title, heterogeneous capacity, real-rootedness, fixed ranks 9–18 and hypersimplices found the original, known hypersimplex material and the SymCat real-rooted open problems list, but no prior all-dimensional heterogeneous fixed-sum theorem across these ranks. Novelty clearance is scoped, not an exhaustive literature guarantee.
+
+**Verdict:** accept all ranks 9–18 at the frozen revision. Earliest remaining gate is the second distinct nonauthor review, not a specific mathematical defect. No change to the original-problem count. The unrestricted variable-k problem remains open.
