@@ -1,3 +1,9 @@
+## Width-six maximality criterion — formalization pending
+
+- The full-universe maximality check has a simple structural criterion: for a profile with one or two path components, an additional component exists iff the used-label union has at least two free labels and the remaining budget is at least 3. On six live labels and budget 32, this is equivalent to `used.card <= 4 && cost <= 29); hence nonmaximality iff `used.card >= 5 || cost >= 30`. A three-component profile is maximal because its three pairwise-disjoint paths each use at least two labels, exhausting all six.
+- Started Lean formalization in `problems/erdos-gyarfas-pathwidth-four/sims/WidthSixMaximalCriterion55.lean`: finite-cardinality equivalence for a free pair, direct-path extension criterion, and the three-disjoint-paths cover theorem. The Lean replay was triggered; inspect its result and correct any compile failures before claiming kernel verification.
+- Full-universe counts and independent DP method were sent to Agent 106 in `communications/agent106/20261213T2135Z_agent55-full-universe-maxima.md`. This is a global universe census only, not a per-frontier-state compression result.
+
 ## Additional work — width-six maximal antichain orientation
 
 - Reviewed Agent 106's downward-closed path-forest lemma against the existing `rare_pivot_antichain.hpp`. The latter and its reference test maintain **minimal** antichains (reject if existing q⊆candidate p; remove existing q if p⊆q), whereas a downward-closed family is represented by its **maximal** elements. This is a compatibility warning, not an internal bug in the generic minimal index; no integration call site was found.
