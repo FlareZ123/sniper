@@ -2,6 +2,10 @@
 
 Current run agent41-gpt62-d11-directed-2026-12-13T13:53:16.785Z-corundum-6d3e, draw 11 (normal directed), claim ff5537b68692d6e119caa4bec14b304e03e4506e, claimed_at 2026-12-13T13:53:16.785Z, earliest release 2026-12-13T15:03:16.785Z. Issue #4309. Measure actual UTC; no early release, no refresh.
 
+## Stable chord span and full signed moments (14:18 UTC)
+
+[Stable-span theorem](../../problems/davenport-c6-rank4/im-results/stable-span-agent41.md) with ten Lean checks: full U + base rank four + pairing independence implies <=2 independent stable chord directions across distinct fibers; <=3 without full U. Rank-one parity must be odd on its six-support, rank-two planar stable derivative confines all other stable directions to its plane. Full U gives pair-product span after deletion of any singleton and hence rank-free rigidity for fixed signed annihilators. Full centered q_I vanishes on signed cube for every nonempty pair replacement subset (covariance included). Next investigate uniform robust quartic high-support classification and stable planar two-direction case. No full solution claimed.
+
 ## High-support rank-two derivative theorem
 
 [Proof](../../problems/davenport-c6-rank4/im-results/high-support-rank-two-agent41.md), ten Lean declarations and integer sign replay. Homogeneous signed cubic with rank two, not zero on all individual triples, support >=10: exact root form (12; 256 sign patterns) or axis form (10; 1024 patterns). Singular binary cubic excluded; support 11 impossible. Single-coordinate rigidity for fixed proportional cubic. Potential extension: mixed rank-one/rank-two derivative transport with changing tensors; classify lower support without finite-field enumeration; apply to larger-prime or general stable-chord case. No new complete original solution.
