@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression checks for exact-pinned flat module bundles."""
 import base64
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -9,7 +10,7 @@ import tempfile
 import unittest
 
 from audit_lean_axioms import blob_sha
-from audit_lean_module_bundle import MAX_MODULES, parse_request, prepare, prepare_chunks, run
+from audit_lean_module_bundle import MAX_MODULES, MAX_SOURCE, parse_request, prepare, prepare_chunks, run
 from materialize_source_chunks import CHUNK, SCHEMA, REPO, assemble
 
 
@@ -218,6 +219,86 @@ class BundleTest(unittest.TestCase):
         self.assertEqual(run(self.prepared("missing-interior"), rejected), 1)
         self.assertEqual(json.loads((rejected / "manifest.json").read_text())["status"],
                          "compile-failed")
+
+    def compress_fixture(self, indices=(0, 1)):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.repo), *args]).decode().strip()
+        for i in indices:
+            spec = self.request["modules"][i]
+            path = self.repo / spec["source"]
+            archive = gzip.compress(path.read_bytes(), mtime=0)
+            path.unlink()
+            spec["source"] += ".gz"
+            spec["blob"] = blob_sha(archive)
+            (self.repo / spec["source"]).write_bytes(archive)
+        git("add", "-A")
+        git("commit", "-qm", "compressed fixture")
+        self.request["revision"] = git("rev-parse", "HEAD")
+
+    def test_gzip_preparation_and_pin_guards(self):
+        self.compress_fixture()
+        good = self.prepared("gzip")
+        for spec in self.request["modules"]:
+            name = Path(spec["source"][:-3]).name
+            archive = (self.repo / spec["source"]).read_bytes()
+            self.assertEqual((good / (name + ".gz")).read_bytes(), archive)
+            self.assertEqual((good / name).read_bytes(), gzip.decompress(archive))
+        request = self.root / "gzip.json"
+        with self.assertRaisesRegex(ValueError, "UTF-8 only"):
+            prepare_chunks(request, [], self.root / "gzip-chunks")
+        self.request["modules"][0]["blob"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "pin mismatch"):
+            self.prepared("gzip-wrong-pin")
+        self.request["modules"][1]["source"] = "problems/fixture/BundleBase.lean"
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            parse_request(json.dumps(self.request).encode())
+
+    def test_gzip_corrupt_and_expanded_aggregate(self):
+        self.compress_fixture((1,))
+        spec = self.request["modules"][1]
+        path = self.repo / spec["source"]
+        def replace(data, label):
+            path.write_bytes(data)
+            subprocess.check_call(["git", "-C", str(self.repo), "add", "-A"])
+            subprocess.check_call(["git", "-C", str(self.repo), "commit", "-qm", label])
+            spec["blob"] = blob_sha(data)
+            self.request["revision"] = subprocess.check_output(
+                ["git", "-C", str(self.repo), "rev-parse", "HEAD"]).decode().strip()
+        replace(b"not gzip", "bad archive")
+        with self.assertRaisesRegex(ValueError, "gzip source archive"):
+            self.prepared("corrupt")
+        replace(gzip.compress(b"x" * (MAX_SOURCE + 1), mtime=0), "expanded oversized")
+        with self.assertRaisesRegex(ValueError, "expanded gzip"):
+            self.prepared("expanded")
+        replace(gzip.compress(b"x" * MAX_SOURCE, mtime=0), "aggregate oversized")
+        with self.assertRaisesRegex(ValueError, "aggregate 2 MiB decoded"):
+            self.prepared("aggregate")
+        self.assertFalse((self.root / "aggregate-prepared").exists())
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_mixed_gzip_bundle_and_tamper(self):
+        self.compress_fixture((1,))
+        prepared = self.prepared("mixed-gzip")
+        out = self.root / "mixed-gzip-audit"
+        self.assertEqual(run(prepared, out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "statements-match-within-allowlist")
+        self.assertTrue(all(x["compile"]["status"] == x["kernel_replay"]["status"] == "pass"
+                            for x in record["modules"]))
+        self.assertNotIn("source_transport", record["modules"][0])
+        spec = self.request["modules"][1]
+        transport = record["modules"][1]["source_transport"]
+        archive = (self.repo / spec["source"]).read_bytes()
+        self.assertEqual(transport["archive_blob"], spec["blob"])
+        self.assertEqual(transport["decoded_blob"], blob_sha(gzip.decompress(archive)))
+        self.assertEqual((out / "BundleFinal.lean.gz").read_bytes(), archive)
+        (prepared / "BundleFinal.lean").write_bytes(b"import Lean")
+        with self.assertRaisesRegex(ValueError, "decoded Lean module changed"):
+            run(prepared, self.root / "tampered-decoded")
+        (prepared / "BundleFinal.lean").write_bytes(gzip.decompress(archive))
+        (prepared / "BundleFinal.lean.gz").write_bytes(gzip.compress(b"import Lean", mtime=0))
+        with self.assertRaisesRegex(ValueError, "mismatched gzip"):
+            run(prepared, self.root / "tampered-archive")
 
     def test_exact_pins(self):
         self.prepared("good")
