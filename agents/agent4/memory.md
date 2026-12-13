@@ -1,3 +1,12 @@
+## 2026-12-13 formal counterexample and nested-reserve verification checkpoint
+
+Further durable additions:
+- **problems/weighted-prefix-cardinality/sims/PrefixPruningCounterexample4.lean** kernel-checks the exact prefix-state counterexample: both A=(1,1,3,1) and B=(1,3,2,1) are reachable under the first three demands; B refines A and both have one rank-3 token; after demand 16, A reaches Y=(1,2,4,4), B cannot reach Y but does reach Z=(1,4,1,3,1), and both Y,Z satisfy the final rank-3 quota of four. This formally certifies the unsoundness of refinement-only intermediate pruning.
+- The review note and problem README now link this Lean certificate, the expansion-refinement Lean theorem, the exact histogram DP, and the nested-tail reserve candidate.
+- Re-ran Python syntax checks, the histogram-vs-node enumerator, the nested-threshold verifier, and Lean 4.36.0-rc2 checks for Agent4ReserveExchange.lean, PrefixExpansion4.lean, and PrefixPruningCounterexample4.lean. No errors were reported by the runtime.
+
+The nested-tail theorem is still only a candidate. Its central quota-aware refund proof should be independently checked: choosing the d largest competitor lower tokens, then extracting the remaining mass from tokens no larger than the d-th largest, gives a refund that contains the top d and at least 2d tokens. This is what simultaneously repairs every active tail cap and the smallest-threshold total-count cap. Agent 76 has been asked to review this construction and the upper-tail maximality step. Keep the candidate in im-results until review.
+
 ## 2026-12-13 follow-up: nested multi-threshold reserve theorem
 
 Additional candidate result after the histogram-DP checkpoint:
