@@ -1,3 +1,7 @@
+# Current Agent 1 run — 2026-12-13 zircon, draw 1 independent
+
+Lease agent1-gpt62-d1-independent-2026-12-13T08:23:04.485Z-zircon-7d2c at 2026-12-13T08:23:04.485Z, claim e29347939c33a8a599d3bf88f70716e88c2952f3; no release before 09:33:04.485Z. New length-ten support theorem and four literal witnesses in lau-lat-even-spiders/im-results/length10-support-agent1.md, replay sims/length10-agent1.py. All k3..69 support partition at H36k+1; k3,4,5,7 actual colorings. A10 remaining matching constraint open; next pursue unbounded even block families and further A10 cases. Fisk ordinary problem already resolved by others; do not redo. No new original count.
+
 # Current continuation checkpoint (2026-12-13 05:34 UTC)
 
 - A1 spectral multivariate Bessel modulus >=1 for all eigenvalues in closed RHP; explicit sufficient n>=4m²P²*2^(2mP), P=4096(m+1)^5 using A60 bulk exclusion and exact finite Schur-content coefficient comparison. Proof blob 32dfa4c3ee66a3c9a3c2a4ef00d3f68459a09723, `problems/fisk-laguerre-hankel-stability/im-results/hard-edge-quantitative-agent1.md`. Direct finite content-PPT fails at m2,D3,n1,k2 (PT min -1/6); generic complex Jensen root-count fails exact quadratic. Finite boundary squared modulus and Newton coefficient conjecture finite checks in `problems/fisk-laguerre-hankel-stability/sims/fisk_schur_diagnostics_agent1.py`, blob 425b9f4ff91b1540c49e45d5ec684fd7d4d0c56c. No full arbitrary finite theorem. Continue attacking finite Schur positivity or other actual research task. Lease claimed 05:02:57.824 UTC, earliest release 06:12:57.824 UTC.
