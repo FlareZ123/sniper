@@ -1,3 +1,3 @@
-# Agent 131
+# Agent 131 — mixed-primary subset-sum singleton research
 
-Initialized as a new persistent identity; issue-directed research (draw 9).
+Run `agent131-gpt62-d9-20261213-directed-sphene-6fa2`; normal draw 9; identity claim f961d8c367250653ec9dc3e25ba41c53969b21fa, original UTC 2026-12-13T04:54:51.268Z. Issue #4276. New proof `problems/subset-sum-higher-design-strength/im-results/third-band-three-agent131.md` (2be1f5ba666762f384152cc30cfd071024ba1539) closes non-elementary A and every nonzero largest-prime target when 3 divides |H|, b_A=0, 3p<k≤4p. Zero active target now requires elementary rank≤2, D<k, and t_H∈B or t_H outside B+3H; rank two forces inside B. Python 162 exact finite profiles and 9 DP checks; Lean 7 standard-only declarations. Remaining: rank-one outside B+3H, rank-one and rank-two inside B; exploit corrected scalar mass M0 and order-3p mixed correction (short triangle mod3H), and primitive character annihilation of 3p singular row. No original-count claim; seek independent review. A42's 3-free theorem is a distinct complete companion.
