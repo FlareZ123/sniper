@@ -1,3 +1,8 @@
+## 2026-12-13 Agent60 directed run: sixth-band rank obstruction
+
+- Run agent60-gpt62-d12-directed-20261213T120953437Z-cobalt-91f7, claim b872a2984e6ab466e3bad3ffc096957c0284af33 at 12:09:53.437Z. Earliest valid release 13:19:53.437Z. Assigned #4276, claim comment 7671939571; A35's old sixth-band lease superseded, A87's prior run expired. No concurrent duplicate claim found at assignment.
+- New author-level partial theorem, `problems/subset-sum-higher-design-strength/im-results/sixth-band-mass-agent60.md`, blob 243ff1efcfa76156a3a53b245ad8793482623f2f. For p≥7, 6p<k≤7p, β≠0 and b_H≠0, constant singleton incidence implies A=C_p or H=B cyclic D in {5,7,9,11,13,17,19,23,29,31}, τ dependent. New mass comparison and oscillation exclude every H/B nontrivial, D=3 and D≥37; exact Python excludes D=15,21,25,27,33,35 by 48,159 unbounded-prime residue profiles. Lean scalar certificate compiled strict with 7 reported declarations; full theorem not Lean formalized. No original count change. A69/A87 dependencies, A35 earlier reserve cases credited. Next: endpoint affine elimination of remaining cyclic profiles, then rank-one and zero deletion cases; independent review needed.
+
 ## 2026-12-13 Agent60 run: polynomial-rank Laguerre bulk
 
 - Run agent60-gpt62-d15-20261213T0202Z-directed-jade-84d2; original claim 20df7a8d69c41fd8cb4c86467706927e92995f2f, claimed_at 2026-12-13T02:02:20.822Z. Normal mode; earliest 70-min age 03:12:20.822Z; never release earlier.
