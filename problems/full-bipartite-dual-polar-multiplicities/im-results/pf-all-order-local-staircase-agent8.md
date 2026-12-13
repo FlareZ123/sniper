@@ -138,6 +138,6 @@ Now for Q=r^(D-1) divide the rank difference by its positive step:
 
 The Q argument increases strictly with r; both negative curvature and mixed derivative make Delta_D strictly decreasing. Opposite endpoint signs give a unique transverse crossing in r and therefore q. At its root the average over the next smaller rank segment is strictly larger by Q concavity, so the next r root is larger and the next q root strictly smaller. This completes the local all-rank, all-order proof.
 
-## Remaining global obligation
+## Global obligation (subsequently resolved)
 
-The old local cutoff 512 is superseded; the exact diagram through R=21 is global, and this result covers all R>=22 locally. The global arbitrary-rank high-order theorem remains ineffective outside the resonance interval. We still need a uniform global sign or exclusion argument on q<7/2 and q>4, including clipping. Do not count this as a new original P7.13 solution.
+The old local cutoff 512 is superseded; the exact diagram through R=21 is global, and this result covers all R>=22 locally. The global arbitrary-rank high-order theorem remains ineffective outside the resonance interval. The separate [mixed-pair global theorem](pf-global-mixed-rank-agent8.md) now supplies this exclusion on q<7/2 and q>4, including clipping. The present note remains the local part of that global proof. Do not count this as a new original P7.13 solution.
