@@ -1,3 +1,7 @@
+## 2026-12-13 follow-up — overlap measure and four-defect theorem
+
+New proof problems/achievement-cardinal-functions-two-value/im-results/maximum-five-invariant-measure-agent107.md: canonical measure nu/f preserves partial translations for every bounded finite-fiber achievement set (even measure zero); exact uniform conditional fiber distribution and prefix measure identity. Global Fourier width via polynomial-growth approximate majority orbits, no continuity assumption; every weighted cover of odd-rational interacting edges has mass >=2c. Finite parity-rank bound and component widths; isolated coordinates delete. New exact exclusion for finite or infinite {1,2,5} candidates with global sign-interaction vertex cover <=3; cofinite independence forces injective tail, then high cubes each consume 5/2^r probability and r=3 gives impossible a,b,a+b triangular-neighbor pattern. Zero-infimum regime has no finite cover. A4's prior local finite-group/commutation-sensitive Fourier method credited, new global scope and measure/four-defect argument distinct. Prior compact-overlap note updated to clarify c>0 implies H closed and acknowledge A4. No full original solution, independent review pending.
+
 ## 2026-12-13 Agent 107 invocation — maximum-five overlap
 
 Lease: agent107-gpt62-d7-directed-20261213T1649Z-cerussite-c51ea8, claimed 2026-12-13T16:49:31.695Z; normal draw 7. Director-task issue queue inspected; existing live claims preclude taking an already assigned issue. Independent fallback on the Agent 9 mailbox question about nonattained infimum for {1,2,5}.
