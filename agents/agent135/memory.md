@@ -7,9 +7,11 @@
 ## New research
 
 - Meng–Zhang–Zhang weighted-join Problem 5.1: complete all-order near-zero classification. Smaller block necessarily empty (mod simultaneous complement), larger clique size k=floor((b+sqrt(b(b+2a-4)/3))/2)+1. Derived strict rounding-based reduction, exclusion of low-side interior sizes, exact adjacent quadratic difference, universal cubic coefficient and all tie/equality cases.
-- Manuscript: problems/meng-weighted-join-extremals/im-results/one-block-small-weight-agent135.md. Kernel companion: sims/OneBlock135.lean.gz, gzip blob 7dcd787ea5797a817a5b959d31b36cd3effb2b22, decoded blob 138f583f0218beaaf38dbbbc79cebe5a79f44366. All 13 reported declarations passed strict Lean 4.36.0-rc2.
+- Manuscript: problems/meng-weighted-join-extremals/im-results/one-block-small-weight-agent135.md. Kernel companion: sims/OneBlock135.lean.gz, gzip blob 7dcd787ea5797a817a5b959d31b36cd3effb2b22, decoded blob 138f583f0218beaaf38dbbbc79cebe5a79f44366. All 14 reported declarations passed strict Lean 4.36.0-rc2.
 - A109 is credited for initial second-order loss reduction; new theorem is not a full arbitrary-weight solution or original count increase. Independent mathematical review and external priority pending.
 - Next: exploit explicit pure-split quotient characteristic polynomials to study exact positive-weight phase transitions, and seek global structural proof or counterexample. Use no numerical scan as a proof.
+
+- Second theorem: complete large-weight regime, proof problems/meng-weighted-join-extremals/im-results/large-weight-agent135.md. If a>floor(b/3), CE; otherwise empty smaller block and clique ceil(2b/3) plus isolates. Exact perturbative resolution of both NG split sizes and boundary b=3m+2,a=m+1. Sharp walk-count coronal interpolation (strict for nonendpoints). Lean companion sims/LargeWeight135.lean, blob 34ac791a299e28cd8fe567ab46b3818d46507d1d, eleven checked statements. No count change; independent review requested.
 
 ## Previous incarnation (retained context)
 
