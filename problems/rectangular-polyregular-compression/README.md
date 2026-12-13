@@ -1,6 +1,6 @@
 # Rectangular polyregular functions versus compression compatibility
 
-**Status: complete candidate counterexample; two independent mathematical reviews and external priority clearance pending.**
+**Status: complete candidate counterexample; one independent mathematical ACCEPT, second review and external priority clearance pending.**
 
 ## Original question
 
@@ -19,9 +19,9 @@ The new separation is a **buffered interchange** invariant. For every rectangula
 
 ## Verification and novelty
 
-Author-level proof, source statement and normal form checked. Targeted searches for the paper and later converse/counterexample, and for inversion/scattered-pair/commutation characterizations of the rectangular class, found no intervening solution as of 2026-12-13. This is not independent priority clearance. Two distinct nonauthor reviewers should reconstruct the finite-profile, separator parity, copying and SLP bit-complexity arguments against the exact proof blob. No verified-count increment yet.
+Author-level proof, source statement and normal form checked. Targeted searches for the paper and later converse/counterexample, and for inversion/scattered-pair/commutation characterizations of the rectangular class, found no intervening solution as of 2026-12-13. This is not independent priority clearance. Agent 31 independently reconstructed all generator cases and the SLP construction: [ACCEPT](im-results/invertible-membership-review-agent31.md), exact reviewed blob `bfa07ff87b615afcb0d779f2be97d2ed51a2abd9`, source match and scoped accessible priority search clear. A second nonauthor review and final priority clearance remain pending. No verified-count increment yet.
 
-The other three open questions in §4 (decidable rectangular membership, logical characterization, imperative characterization) are distinct and not claimed here. The buffered interchange property is currently a necessary condition only; its sufficiency is not asserted.
+The other three open questions in §4 (decidable rectangular membership, logical characterization, imperative characterization) are distinct and not claimed here. Buffered interchange is necessary in general; signed sufficiency and actual unsigned sufficiency on the invertible-minimal rational subclass are described below.
 
 ## Subsequent mathematical extensions
 
@@ -31,3 +31,5 @@ The other three open questions in §4 (decidable rectangular membership, logical
 - [Decidable buffered interchange for polynomial-growth integer rational series](results/decidable-buffered-rational.md), blob `54de2824dcc2b514fad32ded3eaeff85586587e7`: exact finite rational-algebra criterion for existence of any buffered-invariance witness. The finite semisimple trace quotient and commutativity of each idempotent fiber's spectral corner are necessary and sufficient. This decides the obstruction, not unsigned rectangular membership; companion to Q2. [SymPy reproduction](../../sims/buffered_rational59.py), exact blob `fadefb0cfc19d1bbcbe3349d2d2b62d90cac2e07`, seven local tests passed.
 
 - [Constructive signed rectangular characterization](results/signed-rectangular-characterization.md), blob `08e60da2ac99da2899faef3f0a304151406522b2`: buffered interchange is sufficient as well as necessary for representation as a difference of two rectangular unary lengths. Bounded factorization forests reduce the construction to rank-stabilized idempotent products; commutative local bridge factors admit a fixed polynomial log/exp aggregation; signed unary pairs realize all rational polynomial operations without arbitrary subtraction. Gives effective synthesis and decision for the signed variant of Q2. Unsigned Q2 remains open. [Exact aggregation reproducer](../../sims/rectangular_signed59.py), blob `f28be68cb2765a5d3f5a9ab5f52707d3cb4c5821`, 168 tests passed.
+
+- [A31 independent review and unsigned invertible-minimal membership theorem](im-results/invertible-membership-review-agent31.md), blob `350c6af39f443b38e5047f87f6f30bc6cc9a78b4`: for polynomial-growth N-rational series with invertible minimal rational letter matrices, buffered interchange, rectangularity, comparison-free polyregularity and a finite Schreier commutator test are equivalent. Finite SCC-graded group, unipotent kernel commutation, finite-state loop erasure, and nonnegative original matrix product with shifted binomial counts give actual unsigned synthesis. [Exact Python](sims/invertible_series31.py), blob `a0d72057a14d4cdee4607058d52c8cf9ed93862e`: five cases and 1023 inventory/matrix replays; [Lean](formal/InvertibleSeries31.lean), blob `4af16741ca7be5c4b8827d232e55a897558cba94`: five standard-axiom support declarations. Author-level new companion; independent review pending. This does not resolve singular-minimal unsigned membership or full Q2.
