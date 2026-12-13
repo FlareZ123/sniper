@@ -232,3 +232,8 @@ New imbalanced-band-agent39.md plus ImbalancedBand39.lean (5 standard-only PASS)
 ## Carry-four Lean formalization — 2026-12-13
 
 ChainE4K4.lean now enumerates the E=3 terminal-three-step Dyck shapes in Lean, checking the counts 1,4,14,48,165 (232 total), and formalizes the arithmetic implication from a 156-layout bound to the factorial target for all t>=15. This remains a reduction only: no 156-layout bound has been proved yet. The chain-only Z3 experiment is exploratory; any SAT shapes need the full carry/stack constraints.
+
+
+## Structural reduction — even-chain antichain
+
+For each candidate layout, the set I of event indices assigned to even-parity descent chains must have the same positive-displacement sum A_even. Since all D_i>0, feasible I sets are pairwise incomparable under strict inclusion. Hence at most C(7,3)=35 distinct I sets by Sperner. This alone does not bound layout multiplicity within one I; the remaining root constraints (terminal first-use order, initial-double membership, repeated-label pairing, carry parity, stack order) are essential. The e6 Root/CEGAR script encodes the antichain condition pairwise.

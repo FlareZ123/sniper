@@ -36,3 +36,14 @@ python3 chain_count_e4k4.py 7 all.
 
 ChainE4K4.lean proves the arithmetic reduction from a 156-layout bound to
 the factorial target. It does not prove that layout bound.
+
+A useful structural restriction for the full refinement is the even-chain
+antichain condition. For each layout, take the subset of the seven event
+indices assigned to even-parity chains. The even-area identity forces the
+sum of the corresponding positive displacements to be the same fixed value.
+Therefore no two feasible subsets can be strictly nested. Sperner's theorem
+bounds the number of distinct subsets by 35. The remaining difficulty is
+the multiplicity of layouts with the same subset; terminal first-use order,
+initial-double membership, repeated-label pairing, carry parity and stack
+constraints are needed to control it. The full e6 Root/CEGAR encoding uses
+this pairwise incomparability condition explicitly.

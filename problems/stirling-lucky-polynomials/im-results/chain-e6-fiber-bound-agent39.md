@@ -34,6 +34,28 @@ For each shape, a layout determines a surjection \(f:\{0,\ldots,6\}\to\{0,\ldots
 
 These are necessary conditions for every actual layout. The certificate asks whether 14 distinct chain assignments can satisfy them simultaneously. The answer is UNSAT for every one of the 34 shapes.
 
+## Even-chain antichain reduction
+
+For a candidate layout \(f\), let \(I_f\subseteq\{0,\ldots,6\}\) be the set
+of large-event indices assigned to even-parity descent chains. The even-area
+identity in the full root constraints requires
+\[
+\sum_{i\in I_f}D_i=A_{\mathrm{even}},
+\]
+where the right-hand side is fixed by the common sign shape. Since every
+\(D_i\) is strictly positive, two feasible sets cannot be strictly nested:
+if \(I_f\subsetneq I_g\), their sums would differ. Thus the feasible
+even-event sets form an antichain in the Boolean lattice on seven indices.
+Sperner's theorem bounds the number of distinct such sets by
+\(\binom{7}{3}=35\).
+
+This does not by itself prove the 156-layout bound: multiple layouts may
+share the same even-event set. The certificate additionally uses terminal
+first-use order, initial-double membership, repeated-label pairing, carry
+parity and stack constraints to control that multiplicity. The Root and
+CEGAR encodings explicitly add pairwise incomparability of the even-event
+sets; this is a necessary condition, not a heuristic pruning rule.
+
 ## Certificate coverage
 
 | Reduced upsteps \(U\) | Shapes | Chain-only QF_LIA UNSAT | Full root constraints UNSAT | Incremental CEGAR UNSAT |
