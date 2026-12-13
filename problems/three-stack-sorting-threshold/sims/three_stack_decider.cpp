@@ -48,8 +48,6 @@ private:
 
     U128 encode(int consumed, const std::vector<int>& a,
                 const std::vector<int>& b, const std::vector<int>& c) const {
-        // Five bits encode each value, stack separator, and consumed count.
-        // The three separators are 31, outside the value range 1..21.
         U128 key = static_cast<U128>(consumed);
         unsigned shift = 5;
         for (const auto* stack : {&a, &b, &c}) {
@@ -65,7 +63,6 @@ private:
 
     bool search(int consumed, std::vector<int>& a,
                 std::vector<int>& b, std::vector<int>& c) {
-        // Output is the prefix 1,...,out, determined by conservation.
         int out = consumed - static_cast<int>(a.size() + b.size() + c.size());
         std::vector<int> forced_output;
         while (!c.empty() && c.back() == out + 1) {
@@ -83,7 +80,6 @@ private:
         }
         ++states_;
 
-        // The three possible non-output moves of a three-stack machine.
         if (consumed < n_) {
             a.push_back(input_[consumed]);
             if (search(consumed + 1, a, b, c)) return true;
@@ -125,19 +121,19 @@ int main(int argc, char** argv) {
                 if (!decider.sortable()) {
                     std::cerr << "UNSORTABLE: ";
                     for (int x : permutation) std::cerr << x << ' ';
-                    std::cerr << '\\n';
+                    std::cerr << '\n';
                     return 1;
                 }
                 ++count;
                 max_states = std::max(max_states, decider.states());
             } while (std::next_permutation(permutation.begin(), permutation.end()));
             std::cout << "all " << count << " permutations sortable; max_states="
-                      << max_states << '\\n';
+                      << max_states << '\n';
             return 0;
         }
         if (argc < 2) {
-            std::cerr << "usage: three_stack_decider N p1 ... pN\\n"
-                      << "       three_stack_decider --all N  (0 <= N <= 8)\\n";
+            std::cerr << "usage: three_stack_decider N p1 ... pN\n"
+                      << "       three_stack_decider --all N  (0 <= N <= 8)\n";
             return 2;
         }
         const int n = std::stoi(argv[1]);
@@ -147,9 +143,9 @@ int main(int argc, char** argv) {
         ThreeStackDecider decider(std::move(permutation));
         const bool yes = decider.sortable();
         std::cout << (yes ? "SORTABLE" : "UNSORTABLE")
-                  << " states=" << decider.states() << '\\n';
+                  << " states=" << decider.states() << '\n';
     } catch (const std::exception& e) {
-        std::cerr << "error: " << e.what() << '\\n';
+        std::cerr << "error: " << e.what() << '\n';
         return 2;
     }
 }
