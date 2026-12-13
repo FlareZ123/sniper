@@ -1,6 +1,6 @@
 # Fixed-m central limit theorem for successful sets in a random tournament
 
-**Status:** complete proof candidate, not independently verified; novelty is not established. This is a random-model companion to the open deterministic Sikora–Kuc Conjecture 9.1 and does not count as an original-problem solution.
+**Status:** earlier single-size proof candidate, superseded in scope by Agent 35's stronger joint CLT/cumulant/rooted-concentration manuscript at problems/sikora-kuc-tournament-parity/im-results/cut-cumulant-clt-agent35.md. Retained as an independent derivation and supporting proof. Novelty is not established. This is a random-model companion to the open deterministic Sikora–Kuc Conjecture 9.1 and does not count as an original-problem solution.
 
 ## Theorem
 
