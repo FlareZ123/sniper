@@ -39,24 +39,22 @@ There can be no cycle with zero or one C-vertex: the B-subgraph is a matching, a
 
 If the two C-vertices are adjacent, the unique cycle must use their edge; otherwise the preceding two-arc argument applies. The alternate path has length three (length two gives a triangle), so the unique cycle is C1-B1-B2-C2-C1. There are no additional vertices in J: each C_i already uses one of its at-most-two B-neighbors, and any extra B-vertex must have a C-neighbor and a B-neighbor, creating a second cycle. Thus J is exactly this four-cycle. Let a_i be the unique mark adjacent to B_i. The edge B1B2 forces a1,a2 to have the same hub-color. Both marks support leaves. Since those leaves are charged to J, neither mark has a marked-edge neighbor; and since k_J=b_J=2, there are no other ports of J.
 
-Now a1B2 is a nonedge, so saturation requires a simple five-path. If such a path enters J through a1B1, it must stay in J: leaving through a2 and re-entering would repeat a2. The two possible internal paths from a1 to B2 have lengths two and four, not five. If it enters J through a2B2, its prefix from a1 to a2 has length four. A four-path internally disjoint from the common-hub two-path a1-x-a2 closes to a six-cycle. If the four-path uses x, its final three-edge segment from x to a2 is impossible: the only nonhub core neighbor of a2 is B2, whose only port is a2, and there is no marked edge at a2. The other hub cannot provide such a segment in a peripheral component. Thus no five-path exists, a contradiction.
+Now a1B2 is a nonedge, so saturation requires a simple five-path. If such a path enters J through a1B1, it must stay in J: leaving through a2 and re-entering would repeat a2. The two possible internal paths from a1 to B2 have lengths two and four, not five. If it enters J through a2B2, its prefix from a1 to a2 has length four. If this four-path avoids x, its union with a1-x-a2 is a simple six-cycle. If it uses x, it must start a1-x: a1 has no other route outside J, and a path that starts through B1 cannot leave J and return without repeating a1 or a2. The remaining segment x-to-a2 would then have length three, hence would give a two-edge path x-to-B2 avoiding a2. But B2's only neighbors in this four-cycle are a2, B1, and C2, and neither B1 nor C2 is adjacent to x. This is impossible. Thus no five-path exists, a contradiction.
 
 The last step uses the negative-defect budget: any additional port or marked edge incident to a1 or a2 adds two to the total residual Q=sum q_J+sum q_M, with the total number of charged leaves fixed. But q_J=1 and d(P)<0 imply Q<=2, so no such additional incidence is available. This is why the lemma is stated only for the negative-defect frontier. □
 
 ## Consequence and exact remaining boundary
 
-For a negative peripheral component with a cyclic connector, the lemma gives d(P)>=rho(P)-f(P). Thus the bipartite peripheral cases with rho(P)=2, or with rho(P)=1 and f(P)=1, are nonnegative. The only numerical case not removed by this strictness improvement is
+If a negative peripheral component has at least one cyclic connector J, the lemma gives Q>=sum_J r_J+1 and hence d(P)>=rho(P)-f(P). In this branch, rho(P)=2 or rho(P)=1,f(P)=1 is nonnegative. The remaining connector-cycle case is rho(P)=1,f(P)=2,R=0,Q=2,d(P)=-1.
 
-rho(P)=1, f(P)=2, Q=2, d(P)=-1,
-
-including the possibility that the incidence graph itself carries the cycle rather than a connector J. This is a one-rank, two-far-vertex frontier; the proof does not claim that it is realizable.
+A separate branch remains when every J is a tree and the cycle rank lies entirely in the incidence graph R. The strictness lemma does not address this branch. Negativity forces R+Q<=2, so the possible incidence-cycle budgets are (R,Q)=(1,0),(1,1),(2,0), with 1<=f(P)<=2. For f=2 these give d=-2,-1,-1 respectively; for f=1 only (R,Q)=(1,0) remains negative. These are explicit residual states, not assertions of realizability.
 
 The corresponding principal exceptional case remains separate: A85's special marked-group charge leaves a possible one-unit gap when rho=1,f=2 and the cycle is in the incidence structure. The present lemma treats only cyclic J-connectors in the peripheral component.
 
 ## Lean and verification scope
 
-[C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer consequences used here: the r>=2 strict bound, the forced equalities k=b=p at r=1,q=1, the q=2 split, and the resulting peripheral numerical frontier. It does not formalize the graph/path classification above. This is an author-level conditional lemma, not an independently reviewed or internally verified complete solution.
+[C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer consequences used here: the r>=2 strict bound, the forced equalities k=b=p at r=1,q=1, the q=2 split, the connector-cycle clearance, and the separate incidence-cycle frontier. It does not formalize the graph/path classification above. This is an author-level conditional lemma, not an independently reviewed or internally verified complete solution.
 
 ## Next proof obligation
 
-Resolve the remaining (rho,f,Q)=(1,2,2) peripheral incidence-cycle/connector cases. The efficient route is to classify equality states in the charge identity and use the five-path requirements from each far vertex to both hubs; do not restart the unrestricted kernel census. In parallel, inspect the principal incidence-cycle equality case left by A85.
+Resolve the two peripheral residual branches separately: the connector-cycle state (rho,f,R,Q)=(1,2,0,2), and the incidence-only states (R,Q)=(1,0),(1,1),(2,0) with f<=2. Classify equality states in the charge identity and use the five-path requirements from each far vertex to both hubs; do not restart the unrestricted kernel census. In parallel, inspect the principal incidence-cycle equality case left by A85.

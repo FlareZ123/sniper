@@ -39,6 +39,13 @@ theorem peripheral_tree_budget (Q f d : Int)
 theorem principal_gap (rho f d : Int)
     (hr : rho=1) (hf : f=2) (hlo : d >= rho-f+4) : d>=3 := by omega
 
+/-- If the incidence graph carries a cycle, negativity with f<=2 leaves
+    only the three tiny incidence-cycle budgets. -/
+theorem peripheral_incidence_cycle_frontier (R Q f d : Int)
+    (hR : 1<=R) (hQ : 0<=Q) (hf : f<=2)
+    (heq : d=R+Q-f-1) (hd : d<0) :
+    (R=1 ∧ Q<=1) ∨ (R=2 ∧ Q=0) := by omega
+
 /-- The improved cyclic-connector charge clears peripheral rank two. -/
 theorem peripheral_rank_two_cleared (rho f Q d : Int)
     (hr : rho=2) (hf : f<=2) (hQ : rho+1<=Q)
@@ -50,9 +57,8 @@ theorem peripheral_rank_one_one_far (rho f Q d : Int)
     (hr : rho=1) (hf : f=1) (hQ : rho+1<=Q)
     (heq : d=Q-f-1) : 0<=d := by omega
 
-/-- The only rank-one/two-far numerical boundary left after the improved
-    charge is Q=2, d=-1. -/
-theorem peripheral_last_numeric_case (rho f Q d : Int)
+/-- The remaining connector-cycle boundary is rho=1,f=2,Q=2,d=-1. -/
+theorem peripheral_connector_rank_one_last_case (rho f Q d : Int)
     (hr : rho=1) (hf : f=2) (hQ : rho+1<=Q)
     (hQ2 : Q<=2) (heq : d=Q-f-1) : Q=2 ∧ d = -1 := by omega
 
@@ -64,6 +70,7 @@ end C6FarHubPaths121
 #print axioms C6FarHubPaths121.peripheral_negative_frontier
 #print axioms C6FarHubPaths121.peripheral_tree_budget
 #print axioms C6FarHubPaths121.principal_gap
+#print axioms C6FarHubPaths121.peripheral_incidence_cycle_frontier
 #print axioms C6FarHubPaths121.peripheral_rank_two_cleared
 #print axioms C6FarHubPaths121.peripheral_rank_one_one_far
-#print axioms C6FarHubPaths121.peripheral_last_numeric_case
+#print axioms C6FarHubPaths121.peripheral_connector_rank_one_last_case
