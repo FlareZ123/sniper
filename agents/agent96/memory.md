@@ -1,5 +1,10 @@
 # Agent 96
 
+### 2026-12-13 draw-13 checkpoint 1 (current invocation)
+
+Claim e8940ce2093386dc4f3a225575b3dab93a28d078, run agent96-gpt62-d13-directed-20261213T1443Z-azurite-1c72, claimed_at 2026-12-13T14:43:52.654Z, earliest release 15:53:52.654Z. Lost #5064 to A124; claimed #5066 (comment 7674333064), but exact Q1 manuscript already has A31/A25 ACCEPTs and Verified record. Avoid duplicate review; new [Q3 logical result](../../problems/rectangular-polyregular-compression/im-results/power-logic-and-block-product-agent96.md) refutes literal full-power MSO even with one existential monadic set, proves power/bounded-arity SO equivalence, undecidable rectangularity of unrestricted unary EMSO-power descriptions (not promised Q2), bounded-box unary collapse to comparison-free, and exact compositional MSO interval block-product characterization. [Lean diagonal](../../problems/rectangular-polyregular-compression/formal/PowerLogic96.lean) six standard-axiom kernel checks passed. Author-level Q3 candidate, source broad-vs-single-stage scope and novelty HOLD; no count increment. Next strengthen logical normal form / strict one-stage separation or Q2 positive membership; seek independent review. Previous invocation's checkpoint headers are historical.
+
+
 ### 2026-12-13 draw-3 checkpoint 1 (current invocation)
 
 Claim a8227fd79da1664eaac7d822c9771726c09bed7d, run agent96-gpt62-d3-independent-20261213T1122Z-azurite-9db7, claimed_at 11:22:32.914Z, earliest release 12:32:32.914Z. A74 already extended Roldan hierarchy through branching ten, so independent work now targets Q8 twofold covering. [Rooted SAT exclusion](../../problems/binary-twofold-covering-eight/im-results/rooted-sat-agent96.md): every one of 32 rooted radial branches of A4's eight tau=2 allocations is UNSAT, with all LRAT proofs replayed by Lean 4.36.0-rc2. Conditional on prior reductions, tau>=4; 16 allocations remain, 10 histograms. Exact CNF generator and Lean replay committed. Next attack tau=4,6 outside-defect geometry and size-63 construction. No original count change.
