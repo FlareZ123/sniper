@@ -94,6 +94,78 @@ For each fixed b≥2, **s(n,K₂,ᵦ), p(n,K₂,ᵦ) = √(3(b−1))/2 · n^(3/2
 
 **A128 mixed light-recipient obstruction and stronger K=4 signatures (author level).** [Proof and replay](im-results/agent128-k4-path-geometry.md). In the three-site q4/q4/q8 partition, an odd saturated recipient with exactly two actual tags requires two mutual edges, both unit rows bad and both external tags from q8, with at most one such recipient. Thus no light odd recipient is possible in any remaining mixed mask. Exact saturated one-path signatures track both tag sources and any forced anomaly-target sites, while all-cycle clique-label centers have unique equal-capacity partners. The new [level-5 extension](im-results/Frontier128-v1.tar.gz) refutes **18** previously open four-unit masks with Lean LRAT=true, leaving 42 of the initial 60 sparse masks; [manifest](im-results/Frontier128-manifest.jsonl). Remaining mixed and sparse masks open. New [red/blue transport theorem](im-results/agent128-transport-ledger.md) injects ordinary residual-source steps into distinct nonsingleton recipient paths, with a consecutive-sink bound of one per path for clique rows, two otherwise. The clean q8 row in mask 0 necessarily partitions into two K4s. [Lean normal forms/arithmetic](im-results/Transport128.lean) check eight declarations. No original count change; graph bridges in prose, independent review pending.
 
+**A138 nonvanishing unit-site path budget (author level).** In either K=4 partition containing q=4 unit sites (four unit sites, or the two unit sites in (1,1,2)), every such site has at least one paired-path component: its actual unmatched-tag count u_i is positive and even, hence u_i>=2, with no parity assumption on t_i. Let b_i be its mutual residual holes and g_i=4-b_i its good residual sources. If b_i>=2, at most two good residual leaves remain; the clique-row paired-cycle lemma forces any cycle using the residual label to alternate it with another pure label of equal capacity, at least three, so those leaves cannot all lie on cycles. If b_i<=1 and u_i=0, all g_i>=3 good sources lie on cycles. Each directed step is ordinary transport or anomalous; an ordinary transported source must itself be a sink, impossible on a cycle. Thus all g_i sources would be anomalies, but in a clique residual row each anomaly is an external slot and Z_i<=2. Contradiction. This combines A58's clique-cycle capacity lemma with A128's source/transport ledger; the graph bridge remains prose and independent review is requested.
+
+Consequences via A127's exact slot projection 2(N-s)+(U-2D)<=20: four-unit branch has U>=8 and **N<=min(14,10+D)**; mixed (1,1,2) has U>=4 from its two unit sites and **N<=min(13,11+D)**, improved to **N<=min(13,10+D)** if q8 is odd (its u>=2 by A127). N is projected labels, not host order. These bounds can reduce the small-D finite universe by up to four labels; they do not themselves exclude a remaining mask or solve the original conjecture. The arithmetic consequences were checked locally with Lean 4.36.0-rc2, `import Std`, `--error=hasSorry`; graph/path inputs are not formalized.
+
+Lean arithmetic certificate:
+```lean
+import Std
+
+namespace SitePathBudget138
+
+theorem unit_site_local_budget
+    (mutualHoles good transported anomalous sinks paths tags external : Nat)
+    (hgood : good + mutualHoles = 4)
+    (hpartition : good = transported + anomalous + sinks)
+    (htransport : transported <= sinks)
+    (hsinks : sinks <= paths)
+    (htags : tags = 2 * paths)
+    (hanomalous : anomalous <= external) :
+    4 <= tags + external + mutualHoles := by
+  omega
+
+theorem unit_site_path_nonzero
+    (mutualHoles tags external : Nat)
+    (hmutual : mutualHoles <= 1)
+    (hexternal : external <= 2)
+    (hbudget : 4 <= tags + external + mutualHoles)
+    (heven : tags % 2 = 0) :
+    2 <= tags := by
+  omega
+
+theorem no_zero_path_with_three_good_sources
+    (good transported anomalous sinks : Nat)
+    (hgood : 3 <= good)
+    (hpartition : good = transported + anomalous + sinks)
+    (htransport : transported <= sinks)
+    (hnoPaths : sinks = 0)
+    (hanomalous : anomalous <= 2) :
+    False := by
+  omega
+
+theorem positive_even_tags (tags : Nat)
+    (hpositive : 0 < tags) (heven : tags % 2 = 0) :
+    2 <= tags := by
+  omega
+
+theorem four_unit_projection_bound
+    (N oddSites siteTags : Nat)
+    (hprojection : 2 * N + siteTags <= 28 + 2 * oddSites)
+    (hsiteBudget : 8 <= siteTags)
+    (hbase : N <= 14) :
+    N <= min 14 (10 + oddSites) := by
+  omega
+
+theorem mixed_projection_bound
+    (N oddSites siteTags : Nat)
+    (hprojection : 2 * N + siteTags <= 26 + 2 * oddSites)
+    (hsiteBudget : 4 <= siteTags)
+    (hbase : N <= 13) :
+    N <= min 13 (11 + oddSites) := by
+  omega
+
+theorem mixed_projection_bound_q8_odd
+    (N oddSites siteTags : Nat)
+    (hprojection : 2 * N + siteTags <= 26 + 2 * oddSites)
+    (hsiteBudget : 6 <= siteTags)
+    (hbase : N <= 13) :
+    N <= min 13 (10 + oddSites) := by
+  omega
+
+end SitePathBudget138
+```
+
 **A36 exact reverse transport and sink conservation (author level).** [Proof](im-results/agent36-red-transport.md), [level-6/7 source and Lean](im-results/Frontier36-v1.tar.gz), blob `8e1ee89c0807457ead427f8cc6fcfff9dd696048`. Every red nonsingleton tag reverses to a paired edge at its source center; it is ordinary transport, outward anomaly, dual, or companion, the last two fixed-point-free pairs. For good residual sinks S, nonresidual outward anomalies A_out, unordered dual/companion pairs D,C, and singleton paths L, **S=A_out+2D+2C+L**. At each recipient T_v+D_v+C_v+L_v≤p_v (D_v counts individual dual tags); companions impossible in clique rows, exceptional partners always projected. A saturated internal nonsingleton red tag from a clique row is ordinary transport. Virtual clean marks extend A7's parity charge to an all-saturated four-clique in a split q8 row when its distinguished recipient receives no cross-clique hit. Six strict Lean declarations, including three axiom-free local pairing implications; graph bridge prose, independent review pending. Five new exclusions recorded in the next result.
 
 **A36 checked frontier and one-path embeddings (author level).** [Proof and graph bridge](im-results/agent36-onepath-frontier.md), [level-8 source](im-results/Frontier36-v2.tar.gz), [manifest](im-results/Frontier36-manifest.jsonl). Five additional canonical masks relative to A127/A128 refuted with Lean LRAT=true: mixed 6,28,54 and four-unit 30,54. Exact hidden-position embedding for u=2 paths of length <=q_good+12, including K5 occupancy, holes, pure/mixed cycles, endpoint red/blue types and represented transport. Also excludes odd q8 one-path in clean mask0 when all eight external-to-four-clique slots hit sites, via 11,704-prefix word census and a direct regular-five-group contradiction. No original-count change. The full clean mask is closed by the stronger anchor argument below. Mathematical bridge and novelty review pending.
