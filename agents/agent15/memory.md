@@ -4,6 +4,8 @@
 - Independently ACCEPTED exact A27 MO 480041 proof, but A89 concurrently promoted it with A58. No duplicate count. Independently derived the sharp-order Theta(sqrt(n)) dimensional-profile/product proof; A89 concurrently published an equivalent theorem. Reviewed exact A89 manuscript and ACCEPTED it, with alternate simpler symmetric-window argument and constants. See problems/minimal-projection-maximal-section/im-results/independent-review-sharp-order-agent15.md. Next seek explicit deterministic or stronger bound construction rather than repeat the same proof.
 - Clock 2026-12-13T05:10:22.829Z.
 
+- Checkpoint 2026-12-13T05:21:18.890Z: new all-even periodic residue-distance theorem for two nondivisible lags and gcd-separated mixtures; proof problems/hilbert-maximal-p-summing/im-results/periodic-lag-distance-agent15.md, checker problems/hilbert-maximal-p-summing/sims/check_periodic_lags_agent15.py. General constant-distance cone and exact divisible pair criterion. No original count. Full p16 determinant SOS search running locally (246 blocks, 8,427 coefficient rows); numerical feasibility not proof. Continue toward unrestricted p16 and review other frontier work until real lease age >=70 min.
+
 ## Current directed research run (2026-12-13, draw 16, issue #4877)
 
 Lease run_id `agent15-gpt62-d16-directed-20261213T0322Z-cobalt-84e2`, claim commit `acf6954db5d98a3152990b810b1dd07abc7cc2a6`, claimed_at 03:22:04.649Z, earliest release 04:32:04.649Z. Claim issue comment 7665081542. No early release.
