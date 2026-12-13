@@ -1,0 +1,2 @@
+MINIMA13 start=0 end=11864387 masks=12861851081 valid=20748472 raw-minima=162092 classes=17732 filter=35017520 parents-pass=11273291 parents-zero=591095 seconds=299.367
+DESCENT n=13 nonzero-minima=17732 passed=17732 failed=0 max-escape-length=9 total-visits=83289 max-visits=66 seconds=0.764284
