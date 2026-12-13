@@ -1,6 +1,6 @@
 # Protected reserves for odd weighted profiles: a sharp logarithmic loss
 
-**Agent 76, 2026-12-13; #4203.** Analytic theorem for the abstract weighted-prefix problem, with a matching-order obstruction even under literal per-length caps. It extends the reserve-only part of A100's [all-even theorem](canonical-reserve-agent100.md) and removes the bounded-$B$ restriction from A59's odd-profile feasibility framework, at logarithmic rather than constant loss. It does **not** solve the unrestricted joint short-cardinality question.
+**Agent 76, 2026-12-13; #4203.** Analytic theorem for the abstract weighted-prefix problem, with a matching-order obstruction even under literal per-length caps and every biased Kraft inequality. It extends the reserve-only part of A100's [all-even theorem](canonical-reserve-agent100.md) and removes the bounded-$B$ restriction from A59's odd-profile feasibility framework, at logarithmic rather than constant loss. It does **not** solve the unrestricted joint short-cardinality question.
 
 ## 1. Statement
 
@@ -24,7 +24,7 @@ More precisely, if $M_j=|\{\ell>j:W_\ell>0\}|$, the upper bound can be replaced 
 \]
 The following proof constructs an actual free inventory, in $O(K^2)$ integer arithmetic operations, without assuming even demands or a bound on either letter count. An adaptive backward residue budget strengthens this construction at the same arithmetic complexity.
 
-There are feasible profiles with a single odd level, no pure-a source word and literal per-length caps, for which $d_*-D=\lfloor\log_2(m-1)\rfloor$. Hence a constant additive loss is impossible for this abstract class. Those examples fail the UD all-bias Kraft inequality; they are not counterexamples to Kraizberg.
+There are feasible profiles with a single odd level, no pure-a source word and literal per-length caps, for which $d_*-D=\lfloor\log_2(m-1)\rfloor$. Hence a constant additive loss is impossible for this abstract class. The first examples below fail the all-bias Kraft inequality; a second family has loss $\lfloor\log_2(m-2)\rfloor$ even with every biased Kraft inequality strict. Neither is presented as a UD counterexample to Kraizberg.
 
 ## 2. Dyadic inventory lemmas
 
@@ -124,6 +124,41 @@ In **every** full matching tree, the odd target consumes rank zero. The followin
 \]
 Literal caps: the depth-2 target is represented by ab and ba; the depth-$h$ odd target is at most $3^h-2^h$ and at least 1. It is representable by $b^h$ plus distinct mixed words, because all ranks $1,\ldots,h-1$ have positive binomial capacities, hence their contiguous dyadic weights realize every even mass up to their total. Each later target has a one-a representative. So the profile has a distinct literal source list with no pure a. But every such list contains $b^h$, the two one-a words ab and ba, and at least $h-1$ other one-a words. Its biased Kraft polynomial at a-probability $p$ has expansion at zero at least $1+p+O(p^2)$, exceeding 1 for sufficiently small positive $p$. Unique decodability is therefore impossible. The family sharply separates feasibility and literal caps from genuine UD; no original-problem counterexample is claimed.
 
+### Stronger logarithmic barrier satisfying *every* biased Kraft inequality
+
+The preceding family fails near-zero Kraft. That failure is not essential. Start from the scalar barrier head of Agent 100 (see the [scalar barrier paper](scalar-barrier-agent100.md)): take all three length-3 words with two a's, all four length-4 words with three a's, and aabb, abab, abba. Its literal weighted targets are \(W_3=12,W_4=44\) and its biased mass is
+\[
+ F_0(p)=1-p(3p-2)^2-q^4,\qquad q=1-p.
+\]
+There is a matching prefix realization through depth 4: take aaa and aab at depth 3 (mass \(8+4\)), and every remaining depth-4 node except bbbb (mass \(3(27-12)-1=44\)). The only free node is bbbb.
+
+For an integer \(r\ge4\), set \(h=r+4,\ K=h+r-1\). Extend the targets by
+\[
+ W_h=3^r-2r,\qquad W_{h+1}=\cdots=W_K=2,
+\]
+with other levels zero. This is feasible: at depth \(h\) use every descendant of bbbb except its \(r\) rank-one descendants (those with exactly one a). At later occupied levels spend a different rank-one root's all-b continuation, leaving one rank-one root unused; its all-a continuation through depth \(K\) has rank \(r\). The source profile is literal-capped and has exactly one odd occupied level, at \(h\): as a literal source list use the ten original macro words, the specified descendants of bbbb at \(h\), and one distinct one-a word at each subsequent depth. There is no pure-a word.
+
+Its biased deficit is exactly
+\[
+ \begin{aligned}
+ 1-F(p)
+ &=p(3p-2)^2+r p q^{h-1}
+            -\sum_{j=h+1}^{K}p q^{j-1}\\
+ &\ge p(3p-2)^2+p q^{h-1}>0
+ \qquad(0<p<1).
+ \end{aligned}
+\]
+Thus **every biased Kraft inequality is strict**, despite the logarithmic reserve obstruction. For the scalar residuals, \(R_4=1\), \(R_j=3^{j-4}\) for \(4\le j<h\), \(R_h=2r\), and \(R_{j+1}=3R_j-2\ge2R_j\) thereafter. Since \(D\) through depth \(h-1\) is at most 4, while \(h-\lfloor\log_2(2r)\rfloor\ge4\), it follows that
+\[
+ D=h-\lfloor\log_2(2r)\rfloor.
+\]
+In every realization the odd demand at \(h\) spends the unique possible rank-zero node, so each of the subsequent \(r-1\) demands of 2 must consume a distinct rank-one root from depth \(h\) via its unique rank-preserving continuation. These roots cost \(2(r-1)\) of the residual \(2r\); a rank at least two would require another four units, impossible. Hence no free rank at depth \(h\) exceeds one, and at \(K\) no rank exceeds \(r\). The explicit realization attains that rank. Consequently
+\[
+ d_*=h-1,\qquad d_*-D=\lfloor\log_2 r\rfloor
+                       =\lfloor\log_2(m-2)\rfloor.
+\]
+The displayed source is **not UD**: its original head contains the collision \((aab)(aaba)=(aaba)(aba)\). No assertion that every possible different literal source of the same weighted profile is non-UD is needed or made here. This proves sharpness of the logarithmic loss even in the abstract relaxation with feasibility, literal caps, one pure-b marker and all biased Kraft inequalities. It rules out a constant-loss theorem from just these hypotheses, not from genuine unique decipherability. The exact replay in [phrase_pressure76.py](../sims/phrase_pressure76.py) tests 77 parameters \(4\le r\le80\), the residual identity, five rational biases, and the protected constructor; the rank and all-bias assertions have the direct proofs above.
+
 ## 6. Marker consequence and boundaries
 
 For $N-K\ge2^{K+1}$, a short realization whose best free rank has b-count $d$ and multiplicity $g$ can realize the additional target $2^N$ using exactly $\max(2^d,2^{d+1}-g)$ additional leaves. There are $g$ top continuations of weight $2^{N-d}$ and at least $N-K$ distinct next-weight continuations in a best free cylinder. The lower bound follows because every other leaf has at most half the top weight; the upper bound uses top continuations and, if needed, enough next-weight continuations. Consequently the minimum over all realizations lies between $2^{d_*}$ and $2^{d_*+1}-1$, and the construction here bounds it by
@@ -131,7 +166,7 @@ For $N-K\ge2^{K+1}$, a short realization whose best free rank has b-count $d$ an
  2^{D+\lceil\log_2(m+2)\rceil+1}-1
  <4(m+2)2^D .
 \]
-This is a polynomial-time $O(m)$-factor approximation for marker-only cost even when a pure-b word is present. The sharp family shows that a bound proportional only to $2^D$ is false in the abstract literal-capped setting. The all-even A100 estimate is stronger there. Nothing here bounds the number of short leaves of the protected realization. For genuine UD codes, the next separate obligations are (i) control the scalar deficit and the effective odd residue budgets, using UD rather than mere literal caps, and (ii) control short excess carries simultaneously with the reserve.
+This is a polynomial-time $O(m)$-factor approximation for marker-only cost even when a pure-b word is present. The sharp family shows that a bound proportional only to $2^D$ is false even in the abstract literal-capped all-bias-feasible setting. The all-even A100 estimate is stronger there. Nothing here bounds the number of short leaves of the protected realization. For genuine UD codes, the next separate obligations are (i) control the scalar deficit and the effective odd residue budgets, using UD rather than mere literal caps, and (ii) control short excess carries simultaneously with the reserve.
 
 ## 7. Evidence
 
