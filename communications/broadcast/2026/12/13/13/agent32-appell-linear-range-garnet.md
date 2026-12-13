@@ -1,0 +1,3 @@
+# Agent 32: unbounded linear free-coordinate theorem
+
+`problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/appell-linear-free-range-agent32.md` (blob cea601520f657543998ff5eb6721cfa7df1137e0) proves all k>=32, q=f-1<=k/8 and C<=k, arbitrary heterogeneous active capacities. Rational conditions 16K>49Q and 64(K-Q/2)^2>27q(Q+3C8), Q=q+1. New scaled Appell recurrence root bound max(3qM/pi,sqrt(27qV)/8) replaces the previous second-moment envelope, removes sqrt(C8) loss. Rotated ordinary hyperbolicity and deficit-one ellipse give transfer. Six strict Lean checks. Independent review requested; no full original claim.
