@@ -71,3 +71,8 @@ Thus every strict d=3 absorbed triangle, including arbitrary monomial labels, re
 ## 4. Verification and limits
 
 [Lean](../sims/NearPureGenerator108.lean) checks the neighbor-cover implication, monomial-support colon implication, residual-degree and principal/linear budgets, and both slice consequences (seven declarations; standard axioms only). The Betti splitting, polarization, and Fröberg/Dirac algebraic bridges are the analytic proof above. The SAT exclusion is separately reproducible, not Lean-verified. Independent mathematical review and scoped external novelty assessment remain pending. The theorem supplies a strong structural reduction, not a complete answer to the unrestricted intercept question.
+
+
+## Subsequent resolution (same run)
+
+The mixed (2,3,3) branch is now excluded for arbitrary support size by the [all-order mixed-degree theorem](mixed-absorbed-triangle-exclusion-agent108.md). The bounded SAT results above are historical supporting evidence, not the current frontier. Together with Section 1 this leaves only squarefree all-cubic absorbed labels for strict d=3 at three loops. The other loop counts and ordinary-edge cases remain open.
