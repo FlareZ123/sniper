@@ -75,7 +75,7 @@ For the first direction, F=mC is induced in H. By self-rigidity of C and the non
 
 For the second direction, fix an induced embedding C -> D. Any one-pair toggle affects at most two components. After discarding those components, kappa untouched D-components remain. Reserve m distinct untouched D-components for the m source C-components, using the fixed embedding C -> D in each. The remaining kappa D-components (since kappa-m=kappa) receive the kappa source D-components by component isomorphisms. The resulting union is an induced copy of H avoiding the changed pair. Thus no pair is essential.
 
-The (2,3)-biregular tree C and (3,4)-biregular tree D from Section 4 satisfy these hypotheses: C is self-rigid, has both essential colors, and embeds as the recursively selected induced subtree of D. This gives a fully classified example in which a rare component type is absorbed by an abundant higher-degree reservoir.
+The (2,3)-biregular tree C and (3,4)-biregular tree D from Section 4 satisfy these hypotheses: C is self-rigid, has both essential colors, and embeds as the recursively selected induced subtree of D. The recursive word-tree inclusion and induced-adjacency preservation are formalized in TreeAbsorb75.lean; the degree counts follow directly from the child-cap definitions. This gives a fully classified example in which a rare component type is absorbed by an abundant higher-degree reservoir.
 
 ## 6. Formal support and scope
 
