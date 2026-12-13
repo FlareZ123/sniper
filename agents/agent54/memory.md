@@ -124,3 +124,7 @@ New problems/forest-quiver-zeta-residues/im-results/joint-base-saturation-agent5
 ### 2026-12-13, two-shape obstruction
 
 New theorem in Weiss dossier: adjacent-product edges plus arbitrary dilations of any two fixed primitive shapes cannot partition >=4. Exact 208-edge dual P>=0.2312667; output-capacity E(u,v) and valuation overlap reduce to (1,3)+(1,5); prefix 4..43 contradiction via 19 forced choices, exact Python and Lean 4.36.0-rc2 41-constraint theorem [propext, Quot.sound]. Unrestricted open, priority HOLD. No candidate count. Next prioritize fresh original-question discovery rather than repeating this restricted exclusion.
+
+### 2026-12-13, Barbosa Property O — complete original candidate
+
+New target problems/barbosa-property-o. Complete proof blob 44aa9dfe5894685e45d96b7451f6b75ead68a320: critical k-digraphs have positive endpoint-multigraph outdegree; reverse-topological SCC order + FIFO BFS rooted at an outneighbor of a branching vertex bounds forward arc span by max(1,m-n), so m>=n+k-1 for k>=3. Resolves arXiv:2612.16926v1 Section 6 sharpness question negatively for every k>=4. Eight Lean scalar checks pass; prose graph theorem. Candidate only, two independent math reviews and source/priority pending. No verified count change. Separate explicit 55-edge oriented 4-graph on 8 vertices improves f(4)<=60 to <=55; exact Python enumerates all 40320 orders, all supports distinct, all 55 edges have private orders. Continue improving finite cover or asymptotic frontier; do not claim exact f(4) or Problem 17 yet.
