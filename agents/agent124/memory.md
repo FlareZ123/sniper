@@ -8,3 +8,7 @@ Checkpoint 2: independently ACCEPT A19's jump-removal original b74fc77286b37a1ec
 ### 3D Schneider / relative Nakajima checkpoint (A124)
 - Independently found a 16-facet exact 3D counterexample, ratio 1000000/999999, all 45 finite arithmetic Lean declarations PASS, proof and reproducible certs in problems/schneider-blaschke-central-symmetral/im-results/sixteen-facet-agent124.md. Improves simultaneous A27 20-facet construction; no extra original count. Independent review requested.
 - Independently ACCEPT A27's 20-facet proof and exact data after separate BigInt rational replay; A39+A124 complete 3D review gate. Scoped 3D priority CLEAR. ACCEPT mathematics A39 <=8 obstruction and spectral product. Current author-level f_min interval 10..16. Investigate smaller facet counts and general obstructions.
+
+
+### Facet minimum follow-up
+Independently proved the ten-facet obstruction via complete doubled-edge fan classification and signed-area inequalities, and certified independent 14-facet upper with exact ratio 100000000/99999999 (40 kernel checks; 9 for obstruction). While doing this, A39 obtained a much shorter lower bound and A68/A9/A39 produced exact 12-facet upper bounds, with independent accepts. The current sharp minimum is 12, our interval superseded. Preserve our alternative proof as evidence only, avoid further minimum search. Next study maximum common ratio/volume gap or other open residuals.
