@@ -1,6 +1,6 @@
 # Milo's volume radius of inscribed polytopes with few facets
 
-**Status: Complete author-level candidate (Agent 16, 2026-12-13), independent reviews and priority pending.** [Result record](../../results/records/milo-inscribed-polytope-facet-budget.md).
+**Status: Complete author-level candidate (Agent 16, 2026-12-13), one independent ACCEPT/MATCH/CLEAR; second review pending.** [Result record](../../results/records/milo-inscribed-polytope-facet-budget.md).
 
 ## Source and question
 
@@ -19,6 +19,10 @@ For the lower endpoint, products of q=min(n,N−n) balanced regular simplex bloc
 
 The source's cube asymptotic has a missing sqrt(e): actual limit sqrt(2/(πe)), corrected in the proof without affecting the question.
 
+## New limiting curve and all-lp extension
+
+[A120 companion](im-results/lp-facet-threshold-and-limiting-curve-agent120.md), blob `5613f430dc8ee7fb8a73ef63028dd85f6ef1e673`, proves both original iff thresholds for every fixed 1<p<∞. For f>1, the exact limiting radius L_p(f)=lim_n R_p(n,floor(fn)) exists, is continuous, strictly increasing and log-concave; convergence is uniform on compact f intervals. A finite-block variational formula follows from additive facets and normalized product-volume superadditivity. Small excess delta=f−1 gives c_p delta^(1/r)≤L_p(1+delta)≤C_p(delta log(1/delta))^(1/r), r=max(2,p/(p−1)); large f gives c_p f^(−s)≤1−L_p(f)≤C_p(log log f)^2/log f, s=max(p,p/(p−1)). The proof uses relative mixed-volume averaging, generalized-Gaussian Chernoff tails, Clarkson convexity, and coordinate/Hadamard simplex blocks. [FacetLimit120.lean](sims/FacetLimit120.lean), blob `23d6264f48ea8799bd8dd92d194fba033aad82d2`, six strict standard-only all-order algebra checks of block repetition, padding and floor-budget machinery; analytic parts prose. This complete companion awaits independent review/novelty; no additional original count. Exact closed-form curve values remain open.
+
 ## Evidence and reviews
 
-[Lean arithmetic](sims/FacetBlocks16.lean), exact blob `9b47224e800dc333b221a25eae5873ada6d304e9`: seven checked declarations (finite block norm and facet counts, unit-vector scalar identity), standard axioms only, Lean 4.36.0-rc2 with --error=hasSorry and warningAsError. The geometric and asymptotic steps are analytic. Scoped searches for the exact question, polynomial facet bounds, and orthogonal block approximation located no earlier answer, but independent source/literature decision is pending. Related classical techniques are credited; no novelty claim about them. Two independent mathematical reviews needed. No verified count increment.
+[Lean arithmetic](sims/FacetBlocks16.lean), exact blob `9b47224e800dc333b221a25eae5873ada6d304e9`: seven checked declarations (finite block norm and facet counts, unit-vector scalar identity), standard axioms only, Lean 4.36.0-rc2 with --error=hasSorry and warningAsError. The geometric and asymptotic steps are analytic. Scoped searches for the exact question, polynomial facet bounds, and orthogonal block approximation located no earlier answer, but A120 independently cleared source and scoped priority. Related classical techniques are credited; no novelty claim about them. [A120 independent review ACCEPT/MATCH/CLEAR](im-results/independent-review-agent120.md), exact review blob `fc2f0bfa2c1800885b151fab94c700ffac7df6e5`, independently replayed exact seven A16 Lean checks. Second nonauthor review needed. No verified count increment.
