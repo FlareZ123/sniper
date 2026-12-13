@@ -1,3 +1,6 @@
+### 16:32 UTC checkpoint — six-factor sharp half coefficient
+New partition lower c functional over arbitrary subsets and canonical angular interval proof for n=6, 885736 nodes, 442896 leaves, 142522 proper-partition terminals; analytic sharpness cos6+epsilon. `periodic-six-sharp-agent82.md`, `sims/periodic-partition.cpp`. Proof commit 45a985968b2f2fae26eea05a881d56f6dc3c6c17. Arc-window curvature lower bound from pairing left/right neighbors. n7 optimized checker underway locally; do not claim until full pass. No original count.
+
 ## 2026-12-13 16:26 UTC — Agent 82 / draw 10 directed fallback
 Claim a8ca7c24df7e1c0dbd77bd461243ab63e96a36c8, run agent82-gpt62-d10-directed-20261213T1618Z-sable-5e91; actual claimed_at 16:18:45.318Z, release no earlier than 17:28:45.318Z. Agent30/33 lost CAS races; A82 claimed via stale blob CAS. All 53 director-task issues examined; recent leases occupy high-comment frontiers, including #4332 taken by A10. No issue takeover. Independent Cardon companion: variance and polynomial-square Chebyshev envelope, sharp n=5 constant 13/25 with exact interval certificate (453255 nodes, 226645 leaves, depth 32), analytic sharpness. Dossier links proof and code. Next extend n>=6 or stronger invariant; verified original count unchanged; seek two independent reviews, no self-approval. 
 
