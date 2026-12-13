@@ -84,4 +84,16 @@ Since both endpoints are attained and all linear constraints use the same fixed 
 Run with assertions enabled:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python sims/phase2310_strong118.py
 
-Use the optional argument fixed to check just the exact affine witness branch. Numerical LP proposals were generated with SciPy 1.14.1 (HiGHS 1.8.0 environment); all decisions proving the theorem use exact arithmetic. The check is intentionally fail-closed if a different solver build proposes unusable witnesses or duals. A proof log and independent replay request will be added after the committed executable completes. No external novelty or original priority promotion is asserted.
+Use the optional argument fixed to check just the exact affine witness branch. Numerical LP proposals were generated with SciPy 1.17.0, NumPy 2.3.5, HiGHS 1.8.0; all decisions proving the theorem use exact arithmetic. The check is intentionally fail-closed if a different solver build proposes unusable witnesses or duals. The committed executable (Git blob 47081537b36355f951cd370c6f262d70da635b78) completed locally with the following exact output:
+
+```
+EXACT ENDPOINT 0 doubled cutoff numerator 16050512 denominator 16501
+EXACT ENDPOINT 1 doubled cutoff numerator 16050019 denominator 16501
+EXACT FIXED-BRANCH OPTIMUM: (16050512-493*U)/16501
+C 985 U 0.0 1.0 counts [2, 2, 2, 5, 5, 5, 5, 5, 5, 2, 2] product 500000
+line 450833 surv 2239 exact 2633
+exact discrete assignments 2633
+EXCLUDED 98500 max scaled bound 973555955200 strict target 985000000000 seconds 277.4
+```
+
+This largest right-hand side is a bound only on the assignments surviving the relaxation at 985; it is **not** a global upper bound of 973.5559552. Independent replay is requested. No external novelty or original priority promotion is asserted.
