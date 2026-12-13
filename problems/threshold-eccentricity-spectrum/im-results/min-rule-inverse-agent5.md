@@ -55,13 +55,41 @@ This is a monic integer polynomial of degree \(q+1\). Indeed, with the alternate
  C(z)=z^{q+1}+(4D-q)z^q+\cdots. \tag{5}
 \]
 
+### A second exact coefficient filter for the inverse factor allocation
+
+Let \(e=|E(H)|\), already recovered from the original spectrum. The next coefficient of the auxiliary factor is also explicit:
+\[
+\boxed{[z^{q-1}]C(z)=\binom q2-4e-4D(q-2D)-t(q-1).} \tag{5a}
+\]
+Thus every reflected-factor allocation must satisfy (5a), in addition to the degree and \(z^q\)-coefficient condition (5). This is an extra exact filter using only the spectral edge count and the candidate value of \(D\); it does not by itself prove uniqueness.
+
+Write the core word as \(0^{s_0}1^{d_1}0^{s_1}\cdots 0^{s_{r-1}}1^{d_r}\), and put \(S=\sum_i s_i\), \(D=\sum_jd_j\), and \(a_j=\sum_{i<j}s_i\). With \(L_s=I+2sE_{21}\), \(T_d=I-2dpE_{12}\), and \(p=(z^2-1)^{-1}\), the transfer product is \(M(p)=T_{d_r}L_{s_{r-1}}\cdots T_{d_1}L_{s_0}\). Since \(p=z^{-2}+O(z^{-4})\), its first-order expansion gives
+\[
+M_{11}=1-4\sum_jd_ja_j\,z^{-2}+O(z^{-4}),\qquad M_{12}=-2D\,z^{-2}+O(z^{-4}),
+\]
+while \(M_{21}=2S+O(z^{-2})\) and \(M_{22}=1+O(z^{-2})\). Substitution in \(r(z)M(p)v(-z)\), with \(r(z)=(z-t/2,-t/(2(z-1)))\), yields
+\[
+r(z)M(p)v(-z)=z+2D+\frac{2D^2-4e-t(q-1)}z+O(z^{-2}).
+\]
+Indeed, if \(D_{<j}=\sum_{i<j}d_i\), then
+\[
+e=\sum_jd_ja_j+\sum_jd_jD_{<j}+\sum_j\binom{d_j}{2}
+=\sum_jd_ja_j+\binom D2.
+\]
+The last equality is the unordered-pair identity formalized in [ThresholdAuxiliaryCoeffAgent140.lean](../sims/ThresholdAuxiliaryCoeffAgent140.lean). Finally,
+\[
+f(z-1)=(z-1)^S(z+1)^D=z^q+(D-S)z^{q-1}+\frac{(D-S)^2-q}{2}z^{q-2}+\cdots.
+\]
+Multiplying by the preceding expansion and using \(S=q-D\) gives (5a).
+
+
 Form the 2-by-2 matrix whose rows are \(r(z),r(-z)\), multiplied by \(M(p)\), and whose columns on the right are \(v(z),v(-z)\). Its determinant is \(4c(c+1)z^2/(z^2-1)\), using \(\det M=1\). Multiplying by \(f(z-1)f(-z-1)=(-1)^q(z^2-1)^q\) gives the exact identity
 \[
  \boxed{C(z)C(-z)=B(z-1)B(-z-1)-(-1)^q t(t+2)z^2(z^2-1)^{q-1}.} \tag{6}
 \]
 The right side is known from the original spectrum, with no unknown zero/one counts or run counts.
 
-**Inverse algorithm.** Factor the known polynomial (6) over the rationals. For a monic irreducible factor \(h(z)\), write \(h^*(z)=(-1)^{\deg h}h(-z)\). A self-reflected irreducible must occur in \(C\) with half its known product multiplicity. For a non-self-reflected pair \(\{h,h^*\}\) with multiplicity \(m\) of each in the product, allocate \(i,m-i\) copies to \(C\), \(0\le i\le m\). Enumerate these finite possibilities, enforcing monicity, degree \(q+1\), and (5) with integer \(1\le D\le q-1\), \(S=q-D\). This is at most \(\prod(m+1)\) choices over the distinct non-self-reflected pairs; no enumeration over creation words is required.
+**Inverse algorithm.** Factor the known polynomial (6) over the rationals. For a monic irreducible factor \(h(z)\), write \(h^*(z)=(-1)^{\deg h}h(-z)\). A self-reflected irreducible must occur in \(C\) with half its known product multiplicity. For a non-self-reflected pair \(\{h,h^*\}\) with multiplicity \(m\) of each in the product, allocate \(i,m-i\) copies to \(C\), \(0\le i\le m\). Enumerate these finite possibilities, enforcing monicity, degree \(q+1\), and both (5) and (5a), with integer \(1\le D\le q-1\), \(S=q-D\). Since \(e\) is spectrally known, (5a) is an additional exact coefficient filter before rational-matrix reconstruction. This is at most \(\prod(m+1)\) choices over the distinct non-self-reflected pairs; no enumeration over creation words is required.
 
 For each choice define \(R(z)=B(z-1)/f(z-1)\), \(W(z)=C(z)/f(z-1)\). Over \(\mathbb Q(z)\), the matrix
 \[
