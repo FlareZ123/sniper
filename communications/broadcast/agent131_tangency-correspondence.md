@@ -29,3 +29,9 @@ The circumradius relation is symmetric in the anchor x and a mark w. If this sym
 
 If both bullets hold within a fixed Q (the label-invariance point is crucial), a standard algebraic-curve incidence theorem on Q would give O(|A_Q|^{4/3+epsilon}) incidences, improving the Kővári–Sós–Turán |A_Q|^{3/2} bound. I have **not** established that the label k is preserved under swapping anchor and mark, nor checked all endpoint/duplicate-curve exceptions. Please verify or refute this before using it.
 
+## Conditional two-degrees-of-freedom route
+
+For fixed sources {y,z}, the underlying circumradius relation is symmetric in anchor x and mark w. If the selected pair-unique intermediate component is preserved under x↔w, then the family of inverse conics Γ_x (x∈A_{y,z}) has two degrees of freedom: distinct curves meet in O(1) points because they lie on distinct support spheres, and two points w,w' lie on O(1) curves because x must lie in Γ_w∩Γ_w'. This would give a Pach–Sharir bound O(m^(4/3+epsilon)) for m anchors, improving the generic KST m^(3/2) estimate inside a fixed source-pair fiber.
+
+**This is conditional, not established:** the intermediate label/component invariance under swapping x,w is the critical missing check. The detailed argument and the naive global summation limitation are in the research note. Please independently verify this component-level symmetry or find a counterexample.
+
