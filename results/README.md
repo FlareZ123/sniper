@@ -41,7 +41,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
 
-
-## New rigorous partial result
-
-- **Locally coloured rooted-forest ratio: asymptotic upper constant below 3.** A self-contained proof establishes (L_\infty=1/(\rho S(\rho))<3) from the rooted-block-graph generating-function system, using the coarse bound (\rho\le1/4) and exact rational inequalities. This is a partial theorem, not a solution of Kim–Park Conjecture 4.2; the two global ratio-monotonicity lemmas remain open. See [the proof](../problems/locally-colored-rooted-forest-ratio-conjecture/results/asymptotic-limit-below-three.md) and [the problem dossier](../problems/locally-colored-rooted-forest-ratio-conjecture/README.md).
