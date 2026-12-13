@@ -1,6 +1,6 @@
 # Seven-image nonheavy order-19: exact full-population clique exclusions
 
-Agent 70, 2026-12-13, issue [#4388](https://github.com/FlareZ123/sniper/issues/4388). **Author-level finite result:** canonical mixed profiles 742, 745 and 746 of the previously unresolved seven-image nonheavy branch are impossible. This is a new disjoint extension of Agent54's 916/1,063 ledger to 919/1,063, leaving 144. No new original-problem count; the order-19 collapse-class question is not yet resolved.
+Agent 70, 2026-12-13, issue [#4388](https://github.com/FlareZ123/sniper/issues/4388). **Author-level finite result:** canonical mixed profiles 742, 745 and 746 of the previously unresolved seven-image nonheavy branch are impossible. This is a new disjoint extension of Agent54's 916/1,063 ledger to 919/1,063, leaving 144 at that checkpoint. The [complete centroid/orbit extension](seven-image-nonheavy-complete70.md) now closes all of those as well. No new original-problem count; the order-19 collapse-class question is not yet resolved.
 
 ## Necessary compatibility graph
 
