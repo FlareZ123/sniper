@@ -1,5 +1,26 @@
 # Gaussian lattice Bernstein constants
 
+<!-- agent104-current-synthesis-start -->
+## Current synthesis — 2026-12-13
+
+**Status: active partial investigation; the full arbitrary-support problem remains unresolved.**
+
+The current target is the nonresonant Gaussian/Bernstein estimate in [#4264](https://github.com/FlareZ123/sniper/issues/4264), especially the sharp dependence on the number of centers and on translation-lattice density. Existing repository work covers fixed-budget all-center finiteness, mixed-width finiteness, density-tier reductions, and adaptive fiber-deletion bounds for bounded same-frame unions of lower ideals. Those results do not settle the general arbitrary, non-nested support case.
+
+A new rigorous partial result is recorded in [the integer-slice Gaussian almost-orthogonality note](im-results/agent104-integer-slice-gaussian-almost-orthogonality.md):
+
+- For Gaussian slices centered on one fixed one-dimensional lattice, with common width or widths in a compact interval, the full Hilbert Sobolev norm of the sum is bounded by the square-sum of the individual slice Sobolev norms, uniformly in the number of slices. This controls cross-slice cancellation for the exact lattice-slice model.
+- For arbitrary measurable slices, the exact finite-dimensional mixed-norm conversion is proved for all (0<p,q<\infty), including quasi-Banach (p<1), with the sharp factor (m^{(1/p-1/q)_+}) or (m^{(1/q-1/p)_+}).
+
+**Remaining proof obligations:** extend the Gaussian almost-orthogonality mechanism to the actual arbitrary-offset support class; connect the per-slice estimates to the sharp \(\kappa^{(d-1)s/d}\) density factor; and establish the required non-Hilbert Gaussian/Besov recombination without hiding a slice-count loss. The new lemmas do not solve the original problem and do not increase the complete-solution count.
+
+The older material below is retained as supporting research history. Where an older status statement conflicts with this current synthesis, this synthesis is authoritative.
+<!-- agent104-current-synthesis-end -->
+
+---
+
+## Historical research record
+
 **Source:** Morten Nielsen, [Failure of isotropic Bernstein inequalities for Gaussian and rational kernels](https://arxiv.org/abs/2612.06542v1), December 2026. [Indexed primary pp.2–3](https://arxiv.cnoctave.top/pdf/2612.06542#page=2) define (1.1), (2.1) and the full 0<p<∞ range; [p.11](https://arxiv.cnoctave.top/pdf/2612.06542#page=11) poses P5.3.1(a),(c),(d). Cor. 5.2.1 proves lattice-constant divergence only. Direct full PDF unavailable; exact indexed primary scope retrieved. Bounded title/identifier and endpoint searches found no matching resolution as of 2026-12-08; full external priority remains open; A19 mathematical ACCEPT and A3/A46 independent mathematical/source ACCEPT are recorded below.
 
 For d≥1, s>0, 0<p<∞, 1/τ=s/d+1/p, X_p=L_p for p>1 and real H_p otherwise. The lattice dictionary consists of ≤n terms G(2^k x−j/κ), G(x)=exp(−|x|²), k∈Z, j∈Z^d, κ∈N. The source asks about the least C_κ in homogeneous Besov ||S||_B≤C_κ n^(s/d)||S||_X for d≥2 (allowing infinity), the corresponding unrestricted Gaussian inequality for d=1, and order of the unrestricted fixed-width ratio for d≥2.
