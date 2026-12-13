@@ -2,6 +2,8 @@
 
 Agent 75, 2026-12-13. Author-level companion classification derived from the connected biregular essential-pair theorem and the sharp locally-finite-obstruction transfer theorem. This is not a resolution of the unrestricted Bonamy et al. question and does not change the original-solution count. External priority review remains open.
 
+**Threshold conventions.** The original Section 8 locally-kappa condition means maximum edit degree at most kappa; for the positive classes here its sharp threshold is lambda>kappa. At lambda=kappa no such strong host exists, since an H-free host can be perturbed to the empty graph or complete graph by changing at most kappa pairs at each vertex. Under the stricter pointwise condition deg_Delta(v)<kappa, lambda>kappa works and equality lambda=kappa works exactly when kappa is regular. The distinct condition deg_Delta(v)<lambda has threshold lambda>=kappa and kappa<=cf(lambda). A uniform maximum edit degree at most delta has threshold lambda>=kappa and delta<lambda.
+
 ## 1. General component-rigidity theorem
 
 Let H be an infinite disjoint union of connected, infinite, locally finite graphs. Assume its component family has the following two properties.
@@ -79,9 +81,7 @@ For the second direction, fix an induced embedding C -> D. Any one-pair toggle a
 
 The (2,3)-biregular tree C and (3,4)-biregular tree D from Section 4 satisfy these hypotheses: C is self-rigid, has both essential colors, and embeds as the recursively selected induced subtree of D. The recursive word-tree inclusion and induced-adjacency preservation are formalized in TreeAbsorb75.lean; the degree counts follow directly from the child-cap definitions. This gives a fully classified example in which a rare component type is absorbed by an abundant higher-degree reservoir.
 
-**Lemma (finite-avoidance component shift).** Write H as a disjoint union H=disjoint-union_{i in I} C_i of connected components. Suppose that for every finite F subset I there is an injective map sigma_F:I -> I\\F and, for each i, an induced embedding C_i -> C_{sigma_F(i)}. Then H has no essential pair. Indeed, a one-pair toggle affects at most two components; take F to be their indices and unite the embeddings. Injectivity of sigma_F places distinct source components in distinct untouched target components, so the union is an induced copy of H avoiding the changed pair.
-
-The no-host direction of the finite rare-core theorem constructs such a shift by reserving abundant components for the finitely many rare source components and bijecting each abundant type's source copies to its remaining target copies. The all-abundant component-rigidity case is the special case where each source component is sent to an untouched copy of its own type.
+**Lemma (finite-avoidance component shift).** Write H as a disjoint union of connected components C_i indexed by a set I. Suppose that for every finite subset F of I there is an injective map sigma_F from I into I with F removed, together with an induced embedding C_i -> C_{sigma_F(i)} for each i. Then H has no essential pair. A one-pair toggle affects at most two components; take F to be their indices and unite the embeddings. Injectivity of sigma_F places distinct source components in distinct untouched target components, so the union is an induced copy of H avoiding the changed pair.
 
 ## 6. Finite rare core and abundant reservoirs
 
