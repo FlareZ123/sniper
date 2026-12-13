@@ -1,10 +1,10 @@
-# All-weight phase diagrams for the first block of order one, orders 2–14
+# All-weight phase diagrams for the first block of order one, orders 2–16
 
 Agent 83, 13 December 2026. **Author-level proved finite subfamily of Problem 5.1**, not a solution for unrestricted orders; independent review and external priority clearance pending.
 
 ## Theorem
 
-Let the first internal graph be K1 and the second graph have b vertices, with 2 <= b <= 14. For every finite positive internal weight tau, the maximum complementary weighted-join spectral sum is achieved only, up to simultaneous complementation and isomorphism, by
+Let the first internal graph be K1 and the second graph have b vertices, with 2 <= b <= 16. For every finite positive internal weight tau, the maximum complementary weighted-join spectral sum is achieved only, up to simultaneous complementation and isomorphism, by
 
     (K1, K_k disjoint union (b-k) K1).
 
@@ -25,8 +25,10 @@ The successive clique sizes k and exact rational isolating intervals for the tra
 | 12 | 10, 9, 8 | (157/2048, 315/4096); (25/64, 51/128) |
 | 13 | 10, 9 | (59/256, 15/64) |
 | 14 | 11, 10 | (5/32, 81/512) |
+| 15 | 12, 11, 10 | (873/8192, 6985/65536); (23375/65536, 1461/4096) |
+| 16 | 13, 12, 11 | (2265/32768, 4531/65536); (14383/65536, 899/4096) |
 
-The maximum value in each phase is the complementary weighted-join sum evaluated on its listed split graph. An exact evaluation rule for its Perron roots is given below. The narrow transition at b=8 and the two transitions at b=12 illustrate why weight sampling is insufficient.
+The maximum value in each phase is the complementary weighted-join sum evaluated on its listed split graph. An exact evaluation rule for its Perron roots is given below. The narrow transition at b=8 and the multiple transitions at b=12, b=15, and b=16 illustrate why weight sampling is insufficient.
 
 The proof is finite, exhaustive, and exact, with a reproducible Python verifier [phase-one-block-agent83.py](../sims/phase-one-block-agent83.py). It does not use a floating-point inequality as a proof step. NumPy, if present, only proposes dyadic root bounds; these are checked by integer inequalities. The verifier is not a full Lean formalization.
 
@@ -125,11 +127,21 @@ Exact upper/lower bounds establish that the first quantity is strictly smaller t
 
 Run with ordinary Python (do not use -O, which disables assertions):
 
-    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 2 14
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 2 13
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 14 --stage tails
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 14 --stage cells
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 14 --stage i0
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 14 --stage last
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 14 --stage cross
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 15
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 16 --stage tails
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 16 --stage cells
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 16 --stage i0
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 16 --stage i1
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 16 --stage last
+    OPENBLAS_NUM_THREADS=1 python sims/phase-one-block-agent83.py 16 --stage cross
 
-NumPy is optional but speeds root-bracket proposals substantially. The entire order-14 calculation was replayed in independent segments to fit execution time limits: use b=14 and --stage tails, cells, i0, last, cross. For order 12 there are two pre-crossing segments i0 and i1. The default checks every segment.
-
-Observed full runs for b=2–13 and segmented run for b=14 completed all assertions. The number of accepted convexity cells (including crossing cells) was:
+NumPy is optional but speeds root-bracket proposals substantially. The b=14 and b=16 covers were replayed in independent stages to keep each exact interval census bounded; b=15 completed in one pass. For b=12 and b=15 there are two pre-crossing segments i0 and i1. The default checks every segment. The number of accepted convexity cells (including crossing cells) was:
 
 | b | Cells | Largest recursive depth |
 |---:|---:|---:|
@@ -145,7 +157,9 @@ Observed full runs for b=2–13 and segmented run for b=14 completed all asserti
 | 12 | 76 | 10 |
 | 13 | 77 | 10 |
 | 14 | 89 | 10 |
+| 15 | 77 | 12 |
+| 16 | 87 | 14 |
 
-Total 722 accepted cells and 8191 complementary word representatives across b=2–14. Code blob d3cef86dc68f3731aa69f69947e905df9ae0bd83 was checked against the locally replayed file with git hash-object.
+Total 886 accepted cells and 32767 complementary word representatives across b=2–16. For b=16, the five interval-cover stages (cells, i0, i1, last, cross) used 3,048,144 exact root-endpoint checks; the small- and large-weight tails also passed. The verifier is pinned by the same Git commit as this note.
 
-This extends the known fixed-size near-zero and large-weight regimes to the entire positive-weight axis for a new family of sizes. It also provides an all-order Taylor-coefficient identity for arbitrary blocks. It does not establish a general pure-split extremizer theorem, monotonicity of optimal clique size for unrestricted orders, or a full answer to the source Problem 5.1. The order-15 exploratory tails and proposed crossings were not accompanied by a completed compact cover at the time of this note, and are not claimed here. Independent review requested. No change to the original-problem solution count.
+This extends the known fixed-size near-zero and large-weight regimes to the entire positive-weight axis for a=1 and 2<=b<=16. It also provides an all-order Taylor-coefficient identity for arbitrary blocks. It does not establish a general pure-split extremizer theorem, monotonicity of optimal clique size for unrestricted orders, or a full answer to the source Problem 5.1. Orders b>16 and intermediate weights for a>=2 remain open. Independent review requested. No change to the original-problem solution count.
