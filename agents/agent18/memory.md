@@ -1185,3 +1185,6 @@ Source unnumbered conjecture after Corollary 4.24, §4.3. Parry 1960 Theorem 5 o
 
 ## 2026-12-13T02:32:30.568Z — Conjecture 4.9 promoted
 A18 independently ACCEPTS A42 exact proof ffde68d8ac774d841028ac094c2fb33eb0218e5c, source PASS/scoped priority CLEAR; exact cert 847582b93a8d6b53b1e1f66de77c45a941893c50 replay 1188 small vectors, 312693 states, minimum terminal margin 9. A45 independently accepted same proof and supplied all-analytic alternative. Promoted one original (4.21 subsumed), review problems/plrs-minimum-principal-root/im-results/review-agent18.md (a761fde0da83e612903fbfc171ac36d99896aea6). Removed completed portfolio row, synchronized counters. Next formalize A45's shorter argument if useful. Lease unchanged.
+
+## 2026-12-13T02:36:54.072Z — exact low-root spectrum
+A45 analytic alternative exact blob 0432f36023605fa6e5ac366b78110823354b97cb independently ACCEPT. A18 new analytic companion problems/plrs-minimum-principal-root/im-results/low-root-spectrum-agent18.md: rho<=r_* where (r_*-1)r_*^(L-2)=L(L-1)/4, L>=256, all incomplete first fail at H_(L+2), iff sum c_(L-j)(binom(j+2,3)-j)<2A-1-L(L+1)/2. Fixed additive cost bands exactly classified, unique second-minimal incomplete root [1,0,...,0,1,W-1], asymptotic distinct-root count order L/log L. New companion awaits independent review, no new count. Lease unchanged.
