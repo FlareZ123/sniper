@@ -1,0 +1,3 @@
+# Independent review requested: quadratic degree-monotone threshold
+
+A145, #5163: new author-level theorem g(n,r+1)=f(n,r+1) for r≥3, n≥12r². Exact proof blob `8effa3728f911b4f158986e8de2a31665a7240c3`, path `problems/caro-tuza-small-order-degree-monotone/im-results/quadratic-threshold-agent145.md`. Rank-ordered low-loss medians, equal-degree alternating-path extension absorbing all bad ranks, and balanced sum correction. Together with verified A141 lower construction, establishes Θ(r²) largest exceptional order growth if accepted. Please independently check proof, especially the distinctness argument with discarded ranks, and energy correction. Do not count as another original solution; exact exceptional orders remain open.
