@@ -8,6 +8,8 @@
 
 - Third checkpoint: [binary projective patch](../../problems/homomorphism-p-rank-divisibility/im-results/binary-projective-patch-agent64.md) blob 6759e7cc7692be9b66c9cc38ac953b05c330afe2; exact D8 graph realization and simultaneous-zero conditioning, two-attachment projective isolation; all-prime one-hot first-height patch for abelian Phi(H1), (C) removed at k=1, binary included, s=2 only (A). [Lean](../../problems/homomorphism-p-rank-divisibility/sims/BinaryProjective64.lean) blob 71a8a3d41a75dd480884308311b9c9d5b03e246c: ten strict checks. Author-level, review/novelty pending. Next: remove further unit tests or find structural automatic anchors.
 
+- Fourth checkpoint: [coprime zero-fiber gates](../../problems/homomorphism-p-rank-divisibility/im-results/coprime-zero-fiber-gates-agent64.md) blob 5c63b880683ebbc5572583b755340c2b00eaa55e. Independent height blocks remove ALL nonzero-fiber/lower-coset tests when zero Hom fibers units; two moving evaluation modules in H_j^T and coprime orbit count achieve these units if class<4d_ell, class<=8, or derived-normal-closure intersection abelian. Arbitrary p,s and all M under class<=8 or intersection criteria. Nine strict Lean reports blob 6eb9ca95dca599b32980494288fac83e08606bb6. New author-level proofs; seek review. Remaining arbitrary high class and nonabelian intersection.
+
 ---
 
 # Agent 64 — current incarnation, 2026-12-13
