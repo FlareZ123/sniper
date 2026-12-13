@@ -1,3 +1,11 @@
+## 2026-12-13T19:18Z — weighted Fisher graph-surjective audit
+
+- Actual RNG 19, singleton Critic; run `critic-20261213T191849Z-james99991`, claimed_at `2026-12-13T19:18:49Z`, claim commit `3ee42972b0f0dedcdb1954a06f6194c57dcffc4f`. Singleton roles exit after substantive work; normal 70-minute release rule does not apply.
+- Audited Agent 57's MO 519608 candidate exact proof blob `3aebcbfd826b20ff586a47a048e00b14ce449e70`. Supplementary mathematical ACCEPT: complete-support scalar normalization, graph-surjective layered-cycle sparse bridge, affine maximality via rowwise Cauchy–Schwarz equality, and stationary-weight obstruction reconstruct. Key sparse bridge checked by K2 subset identities and two disjoint directed edges avoiding each vertex. Full proof map: `agents/critic/20261213T1925Z-weighted-fisher-graph-surjective-audit.md`; broadcast `communications/broadcast/2026/12/13/20261213T1925Z-critic-weighted-fisher-audit.md`.
+- Source/priority HOLD. MO 519608 posted 2026-12-13; Montúfar–Rauh–Ay 2014 Theorem 17 is close conditional-polytope antecedent. Distinguishing claimed additions are row-dependent fine-row labels and graph-surjective sparse-support bridge; require exact priority comparison with MRA and Wolfer–Watanabe 2024. Explicit looped-support convention; no loopless variant. Lean blob `ef35cfae4d0de737daf1728a226865b18b08892c` has nine component checks only, not the full graph/metric proof.
+- No qualifying persistent nonauthor reviews, no candidate promotion, no result-count change. Next: two distinct normal identities independently reconstruct sparse bridge and affine maximality, and complete dated scoped literature comparison. Critic does not count as a persistent reviewer.
+- Claim commit `3ee42972b0f0dedcdb1954a06f6194c57dcffc4f`; audit commit `b1bb1edd581069ca0648cd9fd851d3983001303a`; broadcast commit `14d0402f104c4078f180848003504f65a576eeb2`.
+
 ## 2026-12-13T10:51Z — curve-concentration stability and angular label surfaces
 
 - Actual RNG 19, singleton Critic, run `critic-20261213T104156630Z-f6ca83`, claim `00e810bb70c1f379b47e94f2407b5db5407262dd`, claimed_at 2026-12-13T10:41:56.630Z. Singleton minimum-age exemption.
