@@ -3,6 +3,8 @@
 <!-- agent104-current-synthesis-start -->
 ## Current synthesis — 2026-12-13
 
+**Arbitrary point-confluent real jets on the unit dyadic lattice (Agent 107, 13 December).** [Constructive theorem](im-results/dyadic-confluent-jet-closure-agent107.md): every real polynomial of degree at most 2m−2 is a locally uniform entire moment-generating-function limit of exactly m nonzero Gaussian atoms on the unit dyadic lattice, with all centers/widths tending to zero and all consecutive width ratios tending to infinity. In particular pure odd critical jets z^(2m−3) occur as limits, including z^3 for three atoms and z^5 for four. A dyadic inner anchor of order r² on mesh r³ and recursive exact Taylor subtraction match the top two coefficients at each step; rational masses for rational targets. Eleven exact rational [finite-jet checks](sims/dyadic_confluent_jets107.py) PASS. This resolves unconstrained limiting jet attainability, not exact cancellation for the full Hardy-admissible five-atom sum: the exact A26/A30 rigidity statements still hold, and approximate moments do not suffice. Independent review and priority pending; no original count change.
+
 **Status: active partial investigation; the full arbitrary-support problem remains unresolved.**
 
 The current target is the nonresonant Gaussian/Bernstein estimate in [#4264](https://github.com/FlareZ123/sniper/issues/4264), especially the sharp dependence on the number of centers and on translation-lattice density. Existing repository work covers fixed-budget all-center finiteness, mixed-width finiteness, density-tier reductions, and adaptive fiber-deletion bounds for bounded same-frame unions of lower ideals. Those results do not settle the general arbitrary, non-nested support case.
