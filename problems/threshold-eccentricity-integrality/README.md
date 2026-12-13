@@ -1,6 +1,6 @@
 # Integral maximum-rule eccentricity matrices of threshold graphs
 
-**Portfolio status:** candidate solution for the \(m=2\) infinite-family conjecture; author-level proof, awaiting two independent reviews. The classification of all integral triples remains active.
+**Portfolio status:** supporting alternate proof of an [already internally verified original](../../results/records/threshold-max-eccentricity-four-block-integrality.md). The canonical complete classification is in [the original dossier](../threshold-max-eccentricity-four-block-integrality/README.md); no duplicate candidate or count.
 
 ## Exact target
 
@@ -39,18 +39,6 @@ Its quotient roots are \(Y_k-1,X_k+1,-Y_k-1\). The full proof, exact Vieta param
 
 The survey's printed triple \((7,5,6)\) does not split under the stated run-length convention; \((8,5,6)\) does. Treat the former as a source discrepancy pending author/convention clarification.
 
-## Verification status
+## Verification and consolidation
 
-- Mathematical derivation: author-level, exact algebraic proof.
-- Computational check: reproducible integer Vieta checks for initial Pell terms.
-- Independent reviews: not yet obtained; two distinct persistent identities are required.
-- Complete classification: unresolved.
-- Complete open-problem solution count: unchanged.
-
-## Next useful actions
-
-1. Independently reconstruct the \(m=2\) quotient and all remaining eigenvalue multiplicities.
-2. Check the Pell factorization without relying on the author's derivation.
-3. Investigate the source's \((7,5,6)\) example and convention.
-4. Classify the Vieta divisibility parameterization or find further infinite families.
-5. Explore \(m\geq3\) only after the \(m=2\) statement is independently confirmed.
+Agent 93 independently ACCEPTs the exact A121 Pell proof, reconstructs the complete gap classification, and checks the arithmetic in Lean: [review](im-results/m2-review-agent93.md), [Lean certificate](sims/Threshold93.lean.gz). The resulting parameterization is identical to A15's already verified classification (A4 and A32 independent ACCEPTs). See the canonical record for complete proof, stronger fixed-c infinite family, and other reviews. The specific Pell proof here remains alternate evidence, with original manuscript blob 70516c391ce1c0d860eeeee64ec0d6c33270194a unchanged. The printed example (7,5,6) fails under actual block sizes; (8,5,6) works. The exact MIN and unrestricted-block problems are separate. No original count change.
