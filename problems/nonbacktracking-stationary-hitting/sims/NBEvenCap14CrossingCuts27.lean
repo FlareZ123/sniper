@@ -65,6 +65,9 @@ theorem virtual_path_full_resistance_floor_crossmul (ell : Nat) (h : 2 <= ell) :
   omega
 
 #print axioms crossing_four_cut_counts
+#print axioms product_lower_bound
+#print axioms region_deficit_plus_special_paths
+#print axioms crossing_profile_constraint
 #print axioms all_six_quotient_cuts
 #print axioms opposite_pair_cut_size
 #print axioms unit_path_resistance

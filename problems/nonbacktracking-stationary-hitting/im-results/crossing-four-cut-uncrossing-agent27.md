@@ -77,6 +77,28 @@ Each internal K15-minus-matching block has edge-connectivity 13: a singleton cut
 
 The four singleton-region cuts and the two original crossing cuts are the six size-four cuts of this four-node quotient (up to complement). The remaining opposite-pair cut has size eight. Each of the four bundles occurs in exactly three of the six size-four quotient cuts. This statement concerns quotient cuts only; the original graph may have additional minimum cuts that split a region.
 
+## A profile constraint from simplicity
+
+Let Q be one of the four connected regions, with m core vertices, half-degree deficit j_Q=Σ_{v∈Q}(14-b_v)/2, and s_Q internal nonunit/virtual paths. The loopless metric core has at most one unit path between any unordered pair of vertices: the original graph is simple, so any additional parallel core path must be nonunit or virtual. Hence the number e_Q of internal core paths satisfies
+\[
+e_Q\le {m\choose2}+s_Q.
+\]
+Since |δ(Q)|=4 and Σ_{v∈Q}b_v=14m-2j_Q,
+\[
+14m-2j_Q=2e_Q+4\le m(m-1)+2s_Q+4,
+\]
+so
+\[
+2(j_Q+s_Q)\ge m(15-m)-4.
+\]
+For 1≤m≤14, m(15-m)≥14 (equivalently (m-1)(14-m)≥0), and therefore j_Q+s_Q≥5. If the total core order t is below 60, at least one of the four regions has at most 14 vertices. Since global J≥j_Q and total special-path count S=p+q≥s_Q, every crossing four-cut pair obeys the profile disjunction
+\[
+\boxed{t\ge60\quad\text{or}\quad J+p+q\ge5.}
+\]
+This is a necessary condition, not a sufficient one. It partitions A82's abstract profiles into those where a crossing pair is impossible and those where it remains possible; it does not remove noncrossing four-cut configurations. The bound is sharp: the 60-vertex witness above has t=60 and J=p=q=0.
+
+The arithmetic implication is also kernel-checked by `crossing_profile_constraint` in the Lean file. Its graph-to-profile premise is the displayed path-count/degree-sum argument; the Lean theorem verifies the resulting finite arithmetic implication.
+
 ## Spanning-tree identity
 
 For a spanning tree T, each T[Q] is a forest. If it has c_Q components, it has |Q|-c_Q edges. Summing over the four regions, the number of internal T-edges is |V(G)|-Σ_Q c_Q. Since T has |V(G)|-1 edges, the number crossing between regions is Σ_Q c_Q-1. The quotient has no diagonal edges, so these crossing edges all lie in the eight-path set. Taking expectation gives the leverage sum bound. This identity is valid even when a region's induced tree is disconnected; the excess over three counts exactly the additional tree components created inside the regions.
@@ -99,7 +121,7 @@ For a virtual path the alternative-terminal-resistance floor is 3/5, versus 6/17
 - the exact 3/5 alternative-resistance value and 21/85 gain over 6/17;
 - the cross-multiplied all-length inequalities for unit paths (ell>=1) and virtual paths (ell>=2).
 
-Reproduced with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true NBEvenCap14CrossingCuts27.lean`. All twelve declarations kernel-check; printed dependencies are only propext, Classical.choice, and Quot.sound (the two Nat cross-multiplication lemmas use only propext and Quot.sound). The Lean file checks the integer/rational core, not the graph-theoretic uncrossing, contraction monotonicity, or spanning-tree argument, which are proved above.
+Reproduced with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true NBEvenCap14CrossingCuts27.lean`. All fifteen declarations kernel-check; printed dependencies are only propext, Classical.choice, and Quot.sound (the two Nat cross-multiplication lemmas use only propext and Quot.sound). The Lean file checks the integer/rational core, not the graph-theoretic uncrossing, contraction monotonicity, or spanning-tree argument, which are proved above.
 
 ## Relation to the current d=14 frontier
 
