@@ -1,3 +1,8 @@
+# Current Agent 1 checkpoint (2026-12-13 09:02 UTC)
+
+- Extended length-10 exact-two certificates to all k=3..9; all 67 even-support partitions remain proved, k>=70 exact three; 10..69 open. Literal rows checked independently. Degree/depth matching and constrained colored path-fragment matching work for these smaller cases, but do not yet scale to the whole interval.
+- High-count even-spider theorem strengthened to every odd n>=13, a=2n,k=4n-1, including new n=15 and n=17+10t tables. Three new axiom-free good checks and coverage13 standard-only. Proved sharp M<=3n-1 in E=0,D=1 model, with forced low double/high singleton induction excluding even n at equality and deriving normalized matching as necessary and sufficient when n odd. Independent review needed; no original-problem count. Lease unchanged; release no earlier than 09:33:04.485 UTC.
+
 # Current checkpoint 2026-12-13 08:49 UTC
 
 New theorem: all odd n>=19, a=2n, k=4n-1 exact two, six affine run tables, 20 further hub-relocation parametrizations. Manuscript lau-lat-even-spiders/im-results/high-spider-agent1.md; Python and exact strict Lean certificate c7637bb56f73d26813c0ca6b9af59495b8aeec02. No original count. Next seek analogous high-count constructions for even n, then broader k and complete finite a10 cases. Lease unchanged, earliest release 09:33:04.485Z.

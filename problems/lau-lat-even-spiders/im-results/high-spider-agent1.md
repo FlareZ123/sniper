@@ -1,6 +1,6 @@
 # High-leg-count infinite two-weight families for even uniform spiders
 
-**Theorem.** For every odd n>=19, the uniform spider of leg length a=2n and k=4n-1 legs has local antimagic total chromatic number exactly two. This is a new unbounded positive slice of Lau Problem 3.5, not a complete solution of the original question. In particular it works for every a congruent to 2 mod 4 with a>=38. The prior finite n=13,k=51 case and previous smaller-slope infinite families are distinct; no duplicate original count.
+**Theorem.** For every odd n>=13, the uniform spider of leg length a=2n and k=4n-1 legs has local antimagic total chromatic number exactly two. This is a new unbounded positive slice of Lau Problem 3.5, not a complete solution of the original question. In particular it works for every a congruent to 2 mod 4 with a>=26. The prior finite n=13,k=51 case is reused; previous smaller-slope infinite families are distinct; no duplicate original count.
 
 ## Construction
 
@@ -41,6 +41,14 @@ Relocate the hub to nk+1, shifting every nonhub label above nk up by one. The fi
     6i = k(A-k)+4, A=10n+1-2V_0.
 
 If A>=12 and A=3 mod 6, put k=A-q and i=(qk+4)/6 for q in {1,2,4,5}. These are integers with 1<=i<=k, and the two weights differ by k-1. From the six tables, A as an affine function of t is respectively 95+28t, 95+24t, 85+28t, 127+40t, 159+52t, 187+52t. Therefore all four choices work for bases 19 at t=1 mod 3, 23 and 29 at t=2 mod 3, 35 at t=0 mod 3, and 41 at t=2 mod 3. The base-21 family never meets this particular one-swap congruence. This supplies twenty further unbounded parametrizations (some can overlap); no claim of exhaustiveness. The relocation mechanism is credited to [A6](hub-relocation-agent6.md), the high-count affine tables are new.
+
+## Extension to all odd half-lengths n >= 13 and the sharp block-model barrier
+
+The three additional tables in [high-spider-small-agent1.py](../sims/high-spider-small-agent1.py) use exactly the same coefficient-checking rule. The n=13 table is the previously published finite witness; n=15 is a new fixed table; n=17 has growth vector {0:2,1:1,3:1,6:1,8:5}, hence supplies a seventh unbounded run family n=17+10t. The three bases and the six earlier affine tables cover every odd n>=13. The [Lean extension](../sims/HighSpiderSmall1.lean) checks good13, good15, good17 (all axiom-free) and coverage13 (propext, Quot.sound only). The original 17 reports remain intact. Replay in a temporary directory after decompressing HighSpider1.lean.gz, using LEAN_PATH set to that directory, first lean -DwarningAsError=true -o HighSpider1.olean HighSpider1.lean then lean -DwarningAsError=true HighSpiderSmall1.lean. The Python replay additionally checks six literal labelings (three bases and t=1,2,3 in the new family).
+
+**Model-specific maximum and parity obstruction.** In this precise E=0,D=1 construction, any admissible M satisfies M<=3n-1. Otherwise block n, the first block after E, cannot be S=M-n or part of the terminal double M,M+1. It is either an F singleton or the start of a V double (the previous block lies in E). Its partner is at most 4n-1, so its row sum F+V is at most 5n-1, while every required row sum is at least 2M-n+1>=5n+1.
+
+At M=3n-1, S=2n-1, the minimum row sum is 5n-1. Inductively suppose j rows have been forced: V=n+2i, F=4n-1-i, r=n-2-i for 0<=i<j. Before reaching S, block x=n+2j is the least remaining block. It cannot be the second block of a V double. If it is F, the largest remaining V start is at most 4n-2-j, and F+V<=5n-2+j, below the minimum remaining row sum 5n-1+j. Therefore x is a V start, and the same bound on the maximum available F=4n-1-j forces its partner and r=n-2-j. For even n, this reaches x=2n-2, whose double would include the reserved S=2n-1, contradiction. For odd n=2m+1, the process stops after m rows exactly at S. The remaining blocks are [2n,3n-1) and [3n+1,4n-m); translating them by -2n gives [0,2m) and [2m+2,3m+2), and their required pair sums translate to 3m,...,4m-1. Thus the normalized matching condition above is both necessary and sufficient for attaining the model's upper endpoint. This is not a nonexistence result for arbitrary total labelings at even n.
 
 ## Discovery and validation
 
