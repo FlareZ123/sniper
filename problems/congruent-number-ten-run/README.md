@@ -13,3 +13,7 @@ Six explicit rational triangles; four remaining positive derivatives certified b
 ## Exact minimality
 
 The modular Tunnell sieve lists 585 possible windows up to the exhibited run. Every one of the 584 earlier windows has a provably congruent neighbor: 579 certified positive derivatives and five exact points. [Full replay](sims/verify_minimal_ten48.py) passed; [five additional axiom-free Lean arithmetic checks](sims/CongruentTenMinimum48.lean). This is the exact minimum, not a conditional BSD enumeration.
+
+## Complete first-run table for lengths 1–16
+
+[Unconditional table and proof](im-results/run-minima-agent48.md) establishes the first maximal runs for all sixteen lengths, with 1,237 earlier windows excluded by actual congruence of neighbors, 900 rigorously positive derivatives, 51 explicit rational certificates, and 27 exact noncongruent boundary parts. [End-to-end verifier](sims/verify_run_minima48.py) and [51 axiom-free Lean checks](sims/CongruentRunMinima48.lean) passed. This includes the original ten-run and minimum; not separate original counts. Source and priority HOLD, independent reviews pending.
