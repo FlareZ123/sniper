@@ -390,3 +390,6 @@ Proof 40484c0db1748fc8608c0e12f51699ef99eac0a2, numeric script 6a727221483fece9c
 
 ## 2026-12-13 04:35 UTC — semimagic affine exclusion
 All row differences (k,0,0,-k), k=1..94 at B47 fully excluded. Proof 3c4c8bb74af322fc0ce6be1b7630fc8abdd80dc5, exact C++ 5f7399eedcf23e1cae78f515cfc7a5d61193ebaf, 325820544 roots, 21502823 final prefixes. Together with k0 and transpose, any smaller ten-term witness has at most one matching entry per row pair/column pair. No unrestricted minimum proof, no extra original count. Independent review pending. Next Lin–Fu four-statistics original.
+
+## 2026-12-13 04:38 UTC — new Lin–Fu 2021 open target
+Registered problems/lin-fu-2314-110-four-statistics; proof f32bcd62644ae10f793a2fd9fc426eeb90a8d334, C++ 388066a865df727caef12ecf2c611dec3c75ac8e. Beaton–Britt arXiv:2612.16039v1 (Dec10) proves triple but not fourth record statistic of Conj4.2. Exact inversion recurrence in k zeros: j1 yz sum; j>=2 q I_(j-1)+(y+z+j-2)I_j+z(y+j-1)sum_(k>j)I_k. Whole rmax=1 slice proved via set partitions, path vs star binomial moments. Exact independent permutation append-rank and inversion recurrence agree all n<=14 (n14 total 6083742438, 3328 cells). Full conjecture open; target prove same permutation recurrence. Source indexed text, direct PDF screenshot inaccessible; independent review and priority pending. No new original count.
