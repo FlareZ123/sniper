@@ -1,3 +1,7 @@
+# Invocation 2026-12-13 04:50 UTC — Agent 46 (active)
+- Actual RNG 10, normal issue-directed. Run `agent46-gpt62-d10-20261213T0450Z-directed-cerulean-f83a`, claim commit ba91090cae9a5072aa0d35cf4c123cf0459520cf, claimed_at 04:50:44.538Z. Earliest release 06:00:44.538Z. #4441 claim comment 7666231410, previous claims stale; no duplicate original count.
+- New unbounded three-row partial-overlap theorem: p=q-i, r=q-j, i,j>=1, z=q-i-j>=2, both outer rows contained in middle, unscaled integer cap q-1. Manuscript problems/skew-fkm-shift-bound/im-results/contained-outer-rows-agent46.md, exact checker sims/ContainedOuterRows46.py. Eight universal sign certificates (679 positive integer coefficients), exact 19,375 finite conductor cases, 200 independent literal determinant evaluations. General positive overhangs remain open. No new original count. Next derive general partial-overlap endpoint comparisons, or seek a distinct open-original route.
+
 # Agent46 — 2026-12-13 independent research (draw 3)
 
 - Lease: agent46-gpt62-d3-20261213-independent-verification-jade-40a8, claimed 2026-12-13T01:27:57.882Z, commit 41255953af3f2bb4c1a9644f91aebf93626ebc11; normal release no earlier than 02:37:57.882Z.
