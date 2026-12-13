@@ -18,7 +18,8 @@ If C is rare with multiplicity m and kappa=|H|, then for every infinite lambda >
 - ordinary single-pair saturated hosts of size lambda exist;
 - for every fixed cardinal delta with 1 <= delta < lambda, strong hosts exist against every nonempty edit set of maximum degree at most delta;
 - strong hosts against every nonempty edit set of pointwise local degree <lambda exist exactly when kappa <= cf(lambda).
-- against the original locally-kappa convention (every vertex is incident with fewer than kappa changed pairs), strong hosts exist for every lambda > kappa, with no cofinality or exponentiation hypothesis; at lambda=kappa they exist exactly when kappa is regular.
+- against the original locally-kappa convention (edit degree at most kappa), strong hosts exist exactly when lambda>kappa.
+- under the stricter pointwise degree <kappa convention, lambda>kappa always works and equality works exactly when kappa is regular.
 
 If no type is rare, every one-pair toggle of H still contains an induced copy of H, so no saturated host exists.
 
@@ -69,7 +70,7 @@ This example confirms that the antichain theorem cannot be extended by simply re
 The preceding absorption example is an instance of an exact two-type dichotomy. Let C be a connected infinite locally finite graph that is self-rigid under induced embeddings and has both an essential edge and an essential nonedge. Let D be any connected countable locally finite graph, and let H be the disjoint union of m copies of C and kappa copies of D, where 1 <= m < aleph_0 and kappa is infinite.
 
 Then:
-- If C does not embed inducedly into D, H has strong hosts with the three sharp thresholds of Section 1, in particular against all locally-kappa perturbations for every lambda>kappa (and at equality exactly for regular kappa).
+- If C does not embed inducedly into D, H has strong hosts with the three sharp thresholds of Section 1, in particular against the original locally-kappa (degree at most kappa) perturbations exactly when lambda>kappa; under the stricter degree <kappa convention, equality is also possible when kappa is regular.
 - If C does embed inducedly into D, no one-pair toggle of H contains H, so no single-pair saturated host exists.
 
 For the first direction, F=mC is induced in H. By self-rigidity of C and the nonembedding hypothesis, no component other than the m C-components can supply an induced C-copy. An essential edge edit and an essential nonedge edit in one C-component each remove that component's C-copy, so both edited targets are F-free. The transfer theorem applies.
@@ -78,7 +79,33 @@ For the second direction, fix an induced embedding C -> D. Any one-pair toggle a
 
 The (2,3)-biregular tree C and (3,4)-biregular tree D from Section 4 satisfy these hypotheses: C is self-rigid, has both essential colors, and embeds as the recursively selected induced subtree of D. The recursive word-tree inclusion and induced-adjacency preservation are formalized in TreeAbsorb75.lean; the degree counts follow directly from the child-cap definitions. This gives a fully classified example in which a rare component type is absorbed by an abundant higher-degree reservoir.
 
-## 6. Formal support and scope
+## 6. Finite rare core and abundant reservoirs
+
+Let H be a disjoint union of countable connected components. Let R be the finite set of component isomorphism types with finite positive multiplicity, and let A be the set of types with infinite multiplicity. Assume every C in R is infinite, locally finite, self-rigid (every induced self-embedding C -> C is onto), and has both an essential edge and an essential nonedge.
+
+Order R by C <= D when C has an induced embedding into D. This is a partial order: if C embeds into D and D embeds into C, their composition is a self-embedding of C and hence onto; injectivity of D -> C then forces C -> D to be onto as well.
+
+Then H has a single-pair induced-saturated host if and only if there is a maximal type C in R that does not embed into any component of any abundant type in A. In the positive case, the strong-host thresholds of Section 1 apply. If R is empty, no host exists.
+
+For sufficiency, let C be such a maximal rare type, of multiplicity m, and set F=mC. No distinct rare type can contain an induced C-copy, by maximality; no abundant type can contain one, by hypothesis; and self-rigidity excludes proper copies inside a C-component. Thus the only induced C-copies in H are its m whole C-components. An essential edge edit or essential nonedge edit in one of these components destroys all copies of F. The obstruction transfer theorem applies.
+
+For necessity, suppose every maximal rare type embeds into some abundant type. Every rare type lies below a maximal rare type because R is finite, so every rare component embeds into some abundant component by transitivity. There are only finitely many rare components in total. After any one-pair toggle, discard the at most two affected components and reserve distinct untouched abundant components for all rare source components, using their induced embeddings. Only finitely many copies of any abundant type are reserved or discarded, so its infinite multiplicity remains unchanged. Map all source abundant components bijectively onto the remaining untouched copies of their own type. The union of these maps is an induced embedding of H into the toggled graph, avoiding the changed pair. Thus no essential pair exists.
+
+This finite-poset theorem subsumes the two-type reservoir dichotomy. It also explains why the finite rare-type hypothesis matters: an infinite ascending chain of rare types can shift away every finite set of edited components, as in Section 7.
+
+## 7. An infinite chain of rare biregular trees can shift away every edit
+
+For each integer n >= 2, define T_n as the rooted word tree whose vertices are finite sequences w=(a_0,...,a_{d-1}) satisfying a_i < b_n(i), where b_n(0)=n+1, b_n(i)=n-1 for odd i, and b_n(i)=n for positive even i. Join two words exactly when one is obtained from the other by appending one coordinate. The root has degree n+1; a vertex at odd depth has one parent and n-1 children, hence degree n; a vertex at positive even depth has one parent and n children, hence degree n+1. Thus T_n is a countably infinite connected locally finite bipartite tree that is (n,n+1)-biregular.
+
+For every depth i, b_n(i) <= b_{n+1}(i). Therefore every valid word for T_n is valid for T_{n+1}; the identity on words is an induced embedding T_n -> T_{n+1}. Iterating gives T_n -> T_{n+N} for every N >= 0.
+
+Let H be the disjoint union of exactly one copy of T_n for each n >= 2. Every component type is rare, and the degree-pair types form a strictly increasing chain with no maximal element. Any one-pair toggle affects at most two components, say those indexed by i and j. Choose N > max(i,j), and map each source component T_n into the untouched target component T_{n+N} using the iterated induced embedding. The target components are all distinct and avoid the edited components, so the union is an induced copy of H in the toggled graph. Consequently no pair of H is essential and no single-pair saturated host exists.
+
+This is a locally finite, countably infinite counterexample with no isolated vertices and with every individual component having both essential colors. It shows that “some component type is rare” is insufficient when there are infinitely many rare types arranged in an infinite embedding chain. The finite rare-core theorem above gives the exact answer when the rare-type set is finite.
+
+The n=2 absorption step (a (2,3)-biregular tree embedding into a (3,4)-biregular tree) is formalized at the word-tree inclusion and induced-adjacency level in TreeAbsorb75.lean. The general T_n chain uses the same coordinatewise word-tree inclusion.
+
+## 8. Formal support and scope
 
 BiregularComponent75.lean formalizes two reusable bridges: an adjacency-closed image in a connected graph is the entire component, and an induced embedding between biregular degree pairs forces coordinatewise degree-pair comparison. It compiles with Lean 4.36.0-rc2, import Std only; both named theorems have no axioms. The graph degree-class reasoning, component multiplicity argument, and cardinal amalgamation are analytic; the connected biregular essential-pair theorem and the strong-host transfer are pinned in Agent 47's manuscript.
 
