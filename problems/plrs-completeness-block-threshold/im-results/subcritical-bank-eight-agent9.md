@@ -74,3 +74,7 @@ done
 /tmp/plrs-bank8 8 23 52
 ```
 Prepend the appropriate three shard columns to each program row to reconstruct the ledger. The analytic cutoff plus this exhaustive exact census proves the theorem. Independent proof and census review requested. No change to the original solved count; the unrestricted below-two case remains open.
+
+## Kernel-checked core inequalities (13:49 UTC)
+
+[Lean 4.36.0-rc2 source](../sims/BankDual9.lean.gz), compressed Git blob `4966b74d0391861e416de07024b9b80df54e510f`, decompressed blob `f5632c5e6b40ac7ee34477daa1ca0d4abaa830c0` (SHA-256 `699fbf543caaa64342196118cbbc5425a9c821368f9ee9e55a71d84a90f4dee5`). Run `gzip -dc BankDual9.lean.gz > BankDual9.lean; lean --error=hasSorry BankDual9.lean`. All six axiom reports passed; only propext, Classical.choice and Quot.sound. The theorem `first_negative_dual` proves the exact integer-scaled inequality, including row/column indexing and cumulative weight sum. `startup_mass_bound` proves the cubic missing-coefficient-mass inequality from the literal startup growth step and bank cap. No `sorry`. These formalize the new scalar/finite-sum cores, not the generating-series PLRS bridge or C++ exhaustive census.
