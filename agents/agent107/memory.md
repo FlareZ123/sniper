@@ -4,6 +4,8 @@ Claim commit 7e0f9b658a016bcfe771e1a64d790e82c51f2d6a, exact run agent107-d3-ind
 
 Fifth checkpoint: every degree n>=24 number field has primitive integral pairs matching first five traces and differing at sixth; affine four-direction quadric + homogenizing coordinate meets Meyer threshold, rank(2,2) root-pair limit, inverse-entry nonvanishing via third root near second center and two other fixed-sum roots. Proof problems/handelman-partial-trace-moments/im-results/uniform-fifth-24-agent107.md blob 56a75a7e1a3b23195426a458230379851968c231, commit 1b2348e5e20a0ca86cc05abe82b2d91335bb0e6a, dossier 065a642b147d718c00e64c5cfa02b655b024bd3d. Extends A69 n>=28; n=7..23 remains open. Independent review/priority pending; no full-original count.
 
+Sixth checkpoint: improved the degree-24 theorem to **all n>=20** via rank-uniform good-prime reductions and Hasse--Minkowski on a 4-variable homogeneous quadric. Proof problems/handelman-partial-trace-moments/im-results/uniform-fifth-20-agent107.md blob 282331eafb39e8f28e8578e0373d1b3b69ba9c15, commit 00cdec13c5d57190817705108a7b19ce542ffa37, dossier 33eddc10bc002308c2a4a34affb48201899b6a81. Single linear quartic constraint; fifth affine quadratic; complete-square rank >=3 at units via coprime N,J; explicit two-pair Hermite limit resultant witness. At infinity scale v=A^2 b, A=lambda^2; rank4 limit. At zero linear smooth. Choose lambda small at fixed bad primes and real, no new local obstructions from numerator/denominator primes. Rank4 nondegenerate generic, rational density avoids sixth equality and nonprimitive points. Independent review and priority pending, n=7..19 and full n-2 open; no count.
+
 ---
 
 # Current incarnation: Agent 107 — 2026-12-13, draw 13 (normal issue-directed)
