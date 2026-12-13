@@ -6,9 +6,10 @@
 
 Let L>=2, c_1,c_L>0, other c_i>=0 integral, principal root exactly 2, and ordinary nonterminal excess e=sum_(i<L)c_i-(L-1)>=2. If the first 2L-1 literal Brown gaps are nonnegative, write c_L=2(t+1) with t>=0 integral. Then
 
-    t <= max(floor((3e-8)/2), 1+2 floor((e+5)/2)) <= max(floor((3e-8)/2),e+6).
+    t <= min(1+2 floor((e+4)/2),
+             max(floor((3e-8)/2),1+2 floor((e+3)/2))) <= e+5.
 
-For e=2 the sharper Critic cap t<=5 is recovered; for e=3 we have t<=7 and the penultimate deficit at most 3 if t>0. This improves the previously proved bound t<=8e+7 to asymptotic coefficient 3/2. In particular e=9 and e=10 require t<=15 and t<=15 respectively (the convenient weaker cap e+6 is 15,16). The bound is unconditional at root two, does not claim that all passing profiles have t=0, and makes no below-two assertion.
+For e=2 the sharper Critic cap t<=5 is recovered; for e=3 we have t<=7 and the penultimate deficit at most 3 if t>0. This improves the previously proved bound t<=8e+7 to asymptotic coefficient 1. In particular e=9 and e=10 both require t<=13. Section 2 derives an intermediate bound; Section 2.1 gives the stronger simultaneous charge. The bound is unconditional at root two, does not claim that all passing profiles have t=0, and makes no below-two assertion.
 
 At e=3 there is exactly one passing PLRS: L=9, coefficients (1,0,3,0,3,0,3,1,2). It is complete, with zero-based Brown gap series (z^2+z^5)/(1-z^8). This classification independently corroborates the Critic's terminal-two classification and A18's terminal-heavy search, with a much smaller independent cap. The exact example was rediscovered during #4987 and then identified with the Critic's prior result; the general cap is the genuine new advance.
 
@@ -47,6 +48,24 @@ Because b_0=b_1=0, reflected support omits v_(m-1) and v_m; all other reflected 
 Doubling gives t<=1+2 floor((e+5)/2), proving the general cap, including the initially excluded range.
 
 For e=3, t>=1 automatically meets both strict inequalities. If no double gap occurs below m, b_(m-1)<=1, u<=2, eta=0. If a double gap occurs at j<m-1, its slack s=1 bounds the total subsequent gaps through m by 1, so b_(m-1)+u<=1 and eta<=1. If at m-1, b_(m-1)=2, u<=1 and eta=v_1=0. Thus u+b_(m-1)+eta<=3 in every case. Hence 2v_(m-1)<=6, v_(m-1)<=3, t<=7. This is the precise new excess-three cap.
+
+
+### 2.1. Stronger simultaneous charge at the final window (sharp linear improvement)
+
+We can remove the factor-3/2 loss entirely. Suppose t>=1 and t>e-3 (otherwise the desired linear cap is immediate), hence b_j<=2 through m. Put W=E-2(e-2)=2t-e+4, so W>e-2 and E<3W, both from t>e-3. For each double gap b_j=2 below m, let i=m-j>=1. The preceding slack transport still gives b_(m+j+1)>=W, without assuming E>4(e-2). All these distinct coefficients contribute to the SAME final equation (RB)_(2m)=E, with weights r_(i-1). Also b_m=u contributes (t+1)u. Thus
+
+    W A_*+(t+1)u<=E,   A_*=sum_(j<m:b_j=2) r_(m-j-1).
+
+The integer A_* is at most 2. If A_*>0 then u<=1 because W>e-2. If A_*=2 then u=0, since 2W+(t+1)-E=3(t-e+3)>0. By doubling, eta=sum v_i <=sum (2r_(i-1)-1), with the sum over the double gaps.
+
+Case A_*=0: eta=0, b_(m-1)<=1, u<=2, so u+b_(m-1)+eta<=3. Case A_*=1: exactly one double below m with r_(i-1)=1, so eta<=1. If at m-1 its reflected v_1=0, otherwise b_(m-1)<=1; since u<=1 the sum is <=3. Case A_*=2: if one double has r_(i-1)=2 then eta<=3, it cannot occur at m-1 (r_0=1), and u=0, giving sum<=4. Otherwise two doubles have r_(i-1)=1 each, so eta<=2. If one occurs at m-1 its v_1=0, so eta<=1 and b_(m-1)=2; otherwise b_(m-1)<=1. In either subcase the sum is <=3.
+
+The reflection identity from Section 2 therefore gives 2v_(m-1)<=e+4 and t<=1+2 floor((e+4)/2)<=e+5. Moreover if E<2W, equivalent to t>(3e-8)/2, then A_*<=1 and the stronger sum <=3 holds. Combining the two estimates proves the improved uniform bound
+
+    t <= min(1+2 floor((e+4)/2),
+             max(floor((3e-8)/2),1+2 floor((e+3)/2))).
+
+In particular e=2 gives t<=5, e=3 gives t<=7, and both e=9 and e=10 give t<=13. This supersedes the earlier weaker cap displayed in Section 2 and reduces the asymptotic coefficient all the way from 8 to 1. No bounded-length assumption is involved.
 
 ## 3. All-length finite support recursion for excess three
 
