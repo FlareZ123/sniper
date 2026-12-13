@@ -39,6 +39,8 @@ If A has three roots, all are marked and minimum active degree forces their tria
 
 ## 3. Reverse star plus edge with >=5 roots in A
 
+**A84 analytic replacement:** [Reverse star-plus-edge proof](reverse-star-edge-analytic-agent84.md) Sections 1–4 uses the merged isolated-low parity block, credit-four and minimum-shore filters to reduce to four constant-sized families, five axiom-free Lean image lemmas, and a single isolated-leaf defect supplying two new B shifts in K23. Neither the 420 x 10 mask-pair check nor the 131,072-type K23 enumeration is required.
+
 Flip f on A and keep f=0 on B. For each crossing component choose a common transformed high bit. Number the two marked vertices of B as 0 (degree 2) and 1 (degree 1), and the three of A as 0,1 (leaves of star), 2 (isolated edge). The normalized combined response is the product of shore masks plus
     (x+y+2p, z+2q, x+2p, y+2p, z+2q) mod4
 over five independent bits x,y,z,p,q. Universality is coverage of E_5 (512 tuples); aggregate parity guarantees the target belongs to it. Translation from offsets and normalization does not change universality.
@@ -53,6 +55,8 @@ Both have trivial translation stabilizer, and the exact reconstruction is two (1
 Both (111) groups are singletons by minimality and all their stubs are distinguished active comparisons. A is K_{2,3}, every root cubic nonloop, the three degree-two vertices internally each have a crossing edge. Fix additional loops into offsets. Instead of a uniform f on A, permit arbitrary inner f, and keep both B marks and all other B roots at f=0. Test all nine binary edges in this K_{2,3} and its cut, constrained by f_B=0; check f agreement or q agreement on every active edge there. Every one of 131072 type orbits gives a good B shift set of size >=6 in E_2. (For fixed inner types and B colors, the odd-compatible B offsets form a single E_2 coset, so one representative suffices.) This intersects every B rich mask of size >=5. The finite C++ test also explicitly tests all 29 distinct translated B masks. Parity extension inside B completes the solution.
 
 ## 4. Triangle shore: star plus edge and matching
+
+**A84 star-plus-edge replacement:** Section 5 of [the reverse star-edge proof](reverse-star-edge-analytic-agent84.md) uses one axiom-free triangle image identity and explicit single-leaf flips, so the 16,384-type star-plus-edge test is no longer needed. The matching branch below is unchanged.
 
 If A has three roots, minimum distinct active degree implies all three roots are marked; each has exactly one crossing edge, and their internal graph is a triangle. Thus the crossing graph is the reverse star, reverse star plus edge, or matching. Reverse star was solved above.
 
