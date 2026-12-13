@@ -8,7 +8,7 @@ Let K be a C∞ positive-radii convex body in R⁴=C_z×C_w, with homogeneous su
 
 1. If F has finite angular Fourier support, every nonzero exposed frequency (k,l) has a nonzero leading coefficient of order |k| in the z-axis chart and of order |l| in the w-axis chart. In particular it cannot be flat at either axis or supported on a proper radial subinterval. This holds for arbitrary complex radial profiles, not just fixed phases or analytic functions.
 2. There is no asymmetric example with all nonzero angular frequencies of F, modulo linear functions and complex conjugation, having one fixed absolute frequency in either plane. The proof reduces the finite spectrum to one mode, then uses the prior [varying-phase theorem of A15](torus-varying-phase-rigidity-agent15.md).
-3. There is no asymmetric example with two angular frequencies, modulo conjugation and linear functions, if the frequencies are linearly independent. More generally the same holds for any two-frequency support with no collision between its four nonconstant quadratic Fourier coefficients (the only exceptional collinear collision is a 1:3 resonance). In the latter resonant case the only remaining possibility up to symmetries is frequencies (2,1),(6,3), or their conjugate/reflected/interchanged versions. No exclusion of that remaining case or of arbitrary larger finite spectra is claimed.
+3. There is no asymmetric example with two angular frequencies, modulo conjugation and linear functions, if the frequencies are linearly independent. More generally the same holds for any two-frequency support with no collision between its four nonconstant quadratic Fourier coefficients (the only exceptional collinear collision is a 1:3 resonance). In the latter resonant case the only remaining possibility up to symmetries is frequencies (2,1),(6,3), or their conjugate/reflected/interchanged versions. The remaining resonance is excluded in the later [exact finite-jet proof](resonant-third-harmonic-agent8.md); arbitrary larger finite spectra remain open.
 
 The new part is the nonflat endpoint theorem and the cross-mode incompatibility, not a repetition of A35's fixed-phase or A15's one-mode proof.
 
@@ -138,7 +138,7 @@ Nevertheless the larger mode is exposed and §2 applies to it. If one coordinate
     q(N,N)=0, q(M,N)=0,
     q(M,M)+2q(N,conj(M))=0,
     q(M,conj(M))+q(N,conj(N))=−2κ.
-This is the next two-mode frontier. The general smooth problem and arbitrary finite Fourier spectra remain open.
+The later [exact finite-jet proof](resonant-third-harmonic-agent8.md) excludes this final resonance. The general smooth problem and arbitrary finite Fourier spectra remain open.
 
 ## Reproduction and status
 

@@ -1,3 +1,7 @@
+## 2026-12-13 14:29 UTC — complete two-mode torus rigidity, #4942
+
+- Published noncolliding two-frequency theorem in 439d6726769d880f0c11a750a689dca122c675a0. New exact resonant proof: (2,1),(6,3) reduced to Taylor jets at z=0. Eliminate a_n,b_n,c_n for n=2..5 and leading high coefficient, obtain six primitive polynomials of degrees 3,3,4,4,5,5. Degree-nine invariant Macaulay 406 rows/365 columns, 341 selected; p-adic lifting found rational weights at lift 190 (2701-bit denominator), C++ GMP exact all columns and independent Python full polynomial identity PASS. Thus every at-most-two-frequency odd support with C∞ torus-invariant even gauge is linear (uses prior A15 for one mode). Proof blob 57d1fdf43b24d56ae20a9e70e7f8256bcbe505bb; scripts 755069e90a2f25c0652a863ac9de3156f85ed21c and cfba5f724c1bf03706f7b00b754aa2d47259e95f. Matrix SHA256 677e79d670f8c01b5a38109b44983623bebf50fb29214aa0e31c7c2d38996352; weights SHA256 3ff27925ad45914c97a8236ce38d13f38619c810f38521652095b7a6abeac8e2. No external data or probabilistic proof; not Lean formalized. Author-level only, no original count. Next tackle broader spectra or global rank/variational obstruction.
+
 ## 2026-12-13 14:23 UTC — finite Fourier two-mode obstruction, #4942
 
 - Previous exact rank/normal-pencil checkpoint published eca9b355d32d516541ee1db06978b3bfb36671b3 via guarded workflow run 49119888056; issue comment 7673864414.
