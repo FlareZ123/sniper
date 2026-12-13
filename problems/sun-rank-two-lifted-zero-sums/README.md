@@ -29,4 +29,8 @@ The shared packing reduction uses k disjoint p-good blocks in length pk+3(p-1). 
 
 [Rich-line and saturated-line gate theorems](im-results/structural-packing-gates-agent63.md): for all primes p>=5, gate B (two disjoint p-good blocks in length 5p-3) holds whenever a residue line contains at least 3(p-1)/2 terms. For odd primes, any short-bad sequence with two residue lines each containing 2p-2 terms has length at most 6p-6, establishing gate A in that case. These analytic results use cyclic sumset growth, the plane regular-sequence bound and line-lift rigidity; both unresolved complementary cases are explicit. Author-level, independent review pending.
 
+### Related higher-rank parameter case
+
+**Author-level exact proof of w_4(3)=17**: [rank-four proof and full census explanation](im-results/ternary-rank-four-agent63.md), [C++17 source](sims/pack3rank.cpp). The 15 normalized multiplicity cases in F_3^4 exhaust 9,323,594 recursive nodes with no feasible length-17 profile. A lower-rank projection lemma excludes opposite pairs, triple multiplicities, partial doubled classes in zero patterns, and all residue-zero subsets of size <=4 in minimal-rank counterexamples; this supplies a stronger separate search. The rank-four equality extends the AFTD rank-three result; not a resolution of the general-rank or rank-two conjecture. Independent review, wider priority and finite-census formalization pending.
+
 Next: prove general-prime packing structurally or extend the exact gates to p=11. Another route is to extend Yang–Lei's recent reduced-multiset bound h(C_p^2)=2p-2 to composite C_n^2, which would settle the original through Li–Ling–Sun–Zhu's w_r(n)<=2h(C_n^r)+1 inequality.
