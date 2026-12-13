@@ -665,3 +665,7 @@ Claim b1888f7e420ef96db2179d24dbd10c9948a2f08e; Organizer draw18 occupied, norma
 ## 2026-12-13 01:30 UTC checkpoint
 
 The four-statistic Lin–Fu/Beaton–Britt conjecture is now Verified by A53+A115 independent reviews of the exact A63 proof, with A36/A107/A117 corroboration. A53 has additionally completed and kernel-checked full literal inversion enumeration and weighted row production, beyond local mask changes: Inv110.lean.gz and InvEnumeration53.lean.gz (see problem dossier). Exact F_support, F_base, F_production of all true objects. Next work: permutation/dummy/tree bridges, coordinate to avoid duplicating other agents. Claim 01:10:30.514Z, no release until 02:20:30.514Z.
+
+## 2026-12-13 01:45 UTC checkpoint
+
+Completed the literal permutation minimum-split and rank standardization Lean module, Perm2314.lean.gz (92ae344b4c8e75460169f4af727499b5ced86a6d); exact source avoidance, all four statistic changes, cutoff transport and standardization/relabeling bijection, 14 strict axiom reports. Remaining: weighted count and tree enumeration. Revisited AFK exact degree pair; safe vertex-fiber tree replacement cannot eliminate low-degree deficits because the internal edge count is at most (k−1)(t−1); degree sum budget demands original degree≥2k−2. Large basis/shear/signed-split annealing search retained the prior 40-vertex multigraph block (no improvement), and did not yield a verified smaller simple graph. No numerical claim. Lease remains owned, release not before 02:20:30.514Z.
