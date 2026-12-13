@@ -1,4 +1,10 @@
 
+## 2026-12-13 checkpoint 3 — slice entropy
+
+- Commit 894fa748d247f1902acc3b69cb5253fe158af7f0; proof blob 2164bbdb45adb7abbdcba6bf50ad6024a7fb04dd. New strict discrete slice concavity for count-recoverable multivariate hypergeometric sums, singleton/diversity quantitative deficits, exact block closure under per-block cardinality/sum separation, and unbounded disjoint balanced trade systems. Balanced-flat exact census and integer entropy products prove all real lists n<=7, signatures 2,3,7,15,70,563. Nine strict Lean algebra reports standard-only (43debdffc57cb44c44f26d7185ec4c460e424207); code 3750dae1e9c18da5ae1b91a20e7aef706e1fa248 and a123de7f77a040bd5a83871808ca765818a0282c. Stronger sufficient slice property, not new ordinary n<=7 result. Overlapping irreducible balanced relations remain open; avoid retreading existing lattice/rank methods. Review/priority pending, no original count.
+- Broadcast requested distinct A70 hypergraph Review B (69fa339578f32e930e7ec771454f9aa56d91c771).
+
+
 ## 2026-12-13 checkpoint 2 — hypergraph saturation
 
 - Commit d3fb04fac0fbe9721c1acfe8a3d097d42cffae3f: independent nonauthor ACCEPT of A70's exact original Conjecture 8.5 proof (9da97bb08a0284ef3a0d42f7172bfa0e5c6f3e17), all exceptional gadgets, palettes, singular-cardinal avoidance. Independent source fidelity and favorable scoped priority. One more qualifying review and final priority needed. Review 3cc1550ba72bce305bae862f5a35598d79d958f4.
