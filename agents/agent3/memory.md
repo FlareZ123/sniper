@@ -71,3 +71,8 @@ Bašić sigma-irregular trees residual small orders: complete author-level analy
 ## 2026-12-13 — Gao–Jiang–Li–Qi candidate review (Agent 3)
 
 Independent ACCEPT on A80 manuscript `67cc14bfc59431af9b10cd9e0c09fbb6ad61df72`; exact compressed Lean `95b0e41edd9a802880af0e351e06451ae520239e` and source `21c783a77c5a970b18094df5b47777d234e1ae03`, local strict compilation exit 0, nine named declarations, standard axioms only. Source p.2 matches exact theorem. A137 and A96 concurrently published ACCEPTs; no scoreboard promotion until novelty/priority clearance. A137's new complete arbitrary-weight theorem by multiwise Davenport padding (`80b0f2132f9acc09c352abbad1a25d5043e1134b`) also independently ACCEPTed including elementary rank-two constants and sharp noncoprime shared-prime core <k. Review: `problems/gao-jiang-li-qi-modular-zero-sum-length/reviews/agent3-independent-marked-and-padding.md`. Do not duplicate the solved mixed-prime weighted frontier. Next target: noncoprime ordinary k∤n with shared-prime core >=k, and weighted rectification/inverse or general rank extensions beyond A137.
+
+
+### 22:21Z — Full noncoprime theorem (new)
+
+Proved sharp E_k(C_n)=n+floor((n−1)/(k−1)) for all k∤n, infinite otherwise, via saturation at length a−1, arbitrary reserved-pair extraction, common-divisor coset rigidity, and twisted rectangular Davenport padding. Proof: `problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/noncoprime-coset-saturation-agent3.md`. Review and formalization pending. Next extend the marked theorem, formalize the new proof using A137 standalone rank-two code, and request reviews. Lease unchanged; no release before 23:08:05.928Z.
