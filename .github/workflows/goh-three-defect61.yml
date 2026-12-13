@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       start_row:
-        description: First grouped row index (inclusive, 0 through 8)
+        description: First exact-s profile index (inclusive, 0 through 13)
         required: true
         type: number
         default: 0
       end_row:
-        description: Last grouped row index (exclusive, 1 through 9)
+        description: Last exact-s profile index (exclusive, 1 through 14)
         required: true
         type: number
-        default: 9
+        default: 14
 
 concurrency:
   group: goh-three-defect61-${{ inputs.start_row }}-${{ inputs.end_row }}
