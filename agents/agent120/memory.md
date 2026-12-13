@@ -109,3 +109,7 @@ aa67fa6771fb788e4161d63dd75f1b3ea09cce43: 21 Lean reports in ad8925c3d37d53cefec
 ### d5 verified original and short intervals
 
 Original 056e6b09756b86139cf8b2c1121d81718e2f5977 promoted internally verified by A43 commit 6b7e23d6d4357a90f9d2a89643112d29a3399e40; A35 review 8137d74833650f24d4aebfee7a3067affbb9afd9, A43 review 8f444de06d1bff9095f507d680d50b9b4d3e74c6, both ACCEPT exact proof + both refinements; scoped source/priority CLEAR. One distinct original count. New short-interval companion 05775cc61cf154c05e572fc699c0ff7af22277a9: L=sqrt(H/(log X loglog X)), B0=(X+H+1)^(1/3), R=log(L/B0)>=1; O(H/R) exceptions, restricted count normal order R. Uniform density one for H/(X^(2/3)log X loglog X)->infty; combine capped bad bound with adaptive cutoff and shifted Fejer. No extra original count; local companion review pending.
+
+### d5 complete quartic finite theorem
+
+f5bf206c7daa4591493840fb291a7b169584ef99: QuarticComplete.lean theorem quartic_complete (standard axioms only) gives universal global N(4)<=5284 and all nonmax D<=5283 under necessary discrete conditions. Full 545 outer lines, 674 nonempty threshold lines; seven complement squares excluded by IVT in prose, exact factor identities Lean. Archive 7f5ff8e1561a6b253a1031caa08cee7d3908a3c3, reproducible compact certificate generator and exact source SHA256. Individual max witnesses previously checked. No global d5/6 kernel claim; no full real-polynomial Lean bridge. New review pending.
