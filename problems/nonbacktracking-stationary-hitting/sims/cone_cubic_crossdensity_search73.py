@@ -21,8 +21,17 @@ def diagonal_gate(X,b,k,V,primes):
             if val(D,ell)<-v or -2*z+min(r,2*gam-v)>val(W,ell):return ell
     return None
 
+def lifted_cubic_gate(X,b,k,V,primes):
+    Go,c,co,ci,G,U,D,Q,W,Uio=V;a=k-1;u=X-4;v0=k*(b+1)//u
+    Lam=G+(u+1)*ci+a*c
+    for ell in primes:
+        z=val(Go,ell);r=min(val(b*c+v0*co,ell),val(co,ell));gam=val(c,ell);al=val(ci,ell)
+        m0=min(val(U,ell),val(D,ell),val(Q,ell));C=max(al+int(ell==2),val(Lam,ell));j=m0+al-C
+        if z<r and 2*gam-z>C and -2*z+min(r,2*gam+j)>val(W,ell):return ell
+    return None
+
 def search(b):
-    tot=[0]*8;rem=[]
+    tot=[0]*9;rem=[]
     for X in range(6,21*b):
         f=3;kind='cubic';u=X-4;q=b+1
         if X%2 or b>=X or b*q>=X*u or q==u or gcd(b//gcd(b,X),u//gcd(u,q))>1:continue
@@ -37,13 +46,14 @@ def search(b):
             assert den==1
             if pole_gate(kind,X,f,b,k,V,primes):tot[5]+=1;continue
             if diagonal_gate(X,b,k,V,primes):tot[6]+=1;continue
-            if spectral_cubic(X,f,b,k,V):tot[7]+=1;continue
+            if lifted_cubic_gate(X,b,k,V,primes):tot[7]+=1;continue
+            if spectral_cubic(X,f,b,k,V):tot[8]+=1;continue
             rem.append((X,f,b,k))
     print('b',b,'counts',tot,'residuals',rem,flush=True)
     return tot,rem
 if __name__=='__main__':
-    expected={2:([18,35800812,4414898,28,22,21,0,1],[]),
-              3:([18,109044176,10098624,63,63,60,1,1],[(12,3,3,40)])}
+    expected={2:([18,35800812,4414898,28,22,21,0,0,1],[]),
+              3:([18,109044176,10098624,63,63,60,1,1,1],[])}
     for b in map(int,sys.argv[1:] or [2,3]):
         got=search(b)
         if b in expected:assert got==expected[b],got
