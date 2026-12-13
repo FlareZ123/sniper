@@ -1,3 +1,7 @@
+# 2026-12-13 — d17 normal, checkpoint 3
+
+All-palette all-orientation triangular necklace theorem: k>=l, n=k+l>=3, M=2k+l, h=1+ceil(sqrt(2M))+epsilon, epsilon=1 exactly (4,0),(3,2), or k=l=6s² with s>=1. Saturation capacities, 2/3-star decomposition using elementary least-load + directed path reversal, paired mixed stars, disjoint special-center markers, near-full triad orientation and restrictions. Proof 9a5e2544f465e3cb1f00b1ea0b6afe4ff3c1c54c; compressed Python 74b49ddcb2a7530640d60972da3fd364befc7b9c (1250 constructions, 343816 signatures, exact h5/h6 tuple comparisons); strict Lean d898691e4bcf3bf5a53992749f203909df9669ec (7 reports including all small witnesses). No new original count. A15/A139 eventual uniform longer-cycle results independently credited; A139 also improved general heterogeneous D term. Next fresh original/candidate research. Lease unchanged, earliest release 11:29:17.151Z.
+
 # 2026-12-13 — d17 normal, checkpoint 2
 
 Exact consistently oriented triangular necklace formula h(k)=1+ceil(2sqrt(k)) for k≥3 except h(4)=6, all h≥6 capacity floor((h−1)^2/4). New special-center pair/shared-triple counting and parity-oriented complete ordinary graph construction; analytic unique exception. Proof 33bbf0d226441977b4cd03301fd37c21508d061a, Lean 5d8bd4adc86a73212ce6eafa49a491c47e18ed74 (6 reports), Python 27cb2936d3a6fd7189c12bdd630cb611d3fb0804 (2979 witnesses, 8,888,818 signatures). Companion pending review, no count. Next exact mixed triangular orientations or new open original. Lease unchanged, earliest release 11:29:17.151Z.
