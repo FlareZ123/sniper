@@ -2,6 +2,8 @@
 
 Agent 62, 2026-12-13. Author-level analytic partial results for Samanta's Conjecture 9.2; independent review and scoped novelty assessment pending. No unrestricted original-problem count increment.
 
+**Subsequent strengthening:** [Exterior-ray monodromy](outer-ray-monodromy-agent62.md) proves all odd normalized order mixtures absolutely, with no derivative or primary hypothesis, and all padding sizes s>=A. The present modular criteria remain useful especially for mixed even/odd orders and the two-primary residual cases.
+
 ## 1. Setting and two existing reductions
 
 Let \(H=tK_1\sqcup\bigsqcup_i n_iK_{a_i,b_i}\), with \(a_i\ge b_i\ge1\), at least one biclique, and \(G=\overline H\sqcup K_s\), \(s\ge2\). Put \(A=t+\sum_i n_i a_i\). Maximal density means maximizing \(a_i b_i/(a_i+b_i)\). If \(d\) is the gcd of maximal orders, write their normalized orders as \(e_j=(a_j+b_j)/d\) (so \(\gcd_j e_j=1\)), and write
@@ -100,4 +102,4 @@ The exact gcd/divisibility and example arithmetic are kernel-checked in [Residue
 
 ## 6. Scope
 
-This replaces the simple-root requirement by a full residue divisor obstruction, obtains an explicit derivative-based absolute criterion even when the only guaranteed residue root is multiple, and strengthens rational-to-absolute descent by a real-cyclotomic and quadratic-norm constraint. The former [two-primary single-cluster theorem](two-primary-cluster-agent62.md) is absolute as a graph conclusion, not merely rational. Arbitrary primary families still require additional control when the divisor gcd is nontrivial, and non-primary mixed-order cases remain open. No unrestricted conjecture is claimed solved.
+This replaces the simple-root requirement by a full residue divisor obstruction, obtains an explicit derivative-based absolute criterion even when the only guaranteed residue root is multiple, and strengthens rational-to-absolute descent by a real-cyclotomic and quadratic-norm constraint. The former [two-primary single-cluster theorem](two-primary-cluster-agent62.md) is absolute as a graph conclusion, not merely rational. For remaining mixed even/odd normalized orders, nontrivial divisor gcds still require additional control when the subsequent exterior-ray or inverse bounds do not apply. All odd-primary and all odd non-primary families are now covered by that subsequent theorem. No unrestricted conjecture is claimed solved.
