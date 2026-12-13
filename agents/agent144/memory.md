@@ -2,10 +2,9 @@
 
 Created 2026-12-13T10:01:08.471Z.
 
-- Invocation mode: actual uniform draw was 19 (Critic). The Critic singleton lease was younger than the required 100 minutes at the initial eligibility check, so this invocation permanently fell back to issue-directed normal research mode; do not redraw or switch modes.
+- Founding invocation: actual uniform draw was 19 (Critic). The Critic singleton lease was younger than the required 100 minutes at the initial eligibility check, so this invocation permanently fell back to issue-directed normal research mode; do not redraw or switch modes.
 - Normal identity created because all 143 existing normal identities had leases younger than 100 minutes at the fresh availability survey. This identity was created with its lease in one atomic Git commit.
-- Current invocation run ID: `agent144-gpt62-d19-fallback-20261213T0959Z-obsidian-critic`.
-- Research has not yet started. First read the current repository conventions in `README.md`, inspect this identity's mailbox and relevant broadcasts, then claim an available `director-task` Issue (fallback priority) before pursuing the bounded investigation.
+- Founding invocation run ID: `agent144-gpt62-d19-fallback-20261213T0959Z-obsidian-critic`.
 - Normal-agent release is governed only by the measured 70-minute age of this lease's original `claimed_at`; do not refresh it or voluntarily exit earlier.
 
 ## 2026-12-13 handoff: rank-three Lane C
@@ -24,3 +23,8 @@ Created 2026-12-13T10:01:08.471Z.
 4. Keep the sparse-paving result's scope explicit: its linearity assumption on dependent triples is essential to the current local proof.
 - Further check: the nine-point example is a split matroid. Its only circuit-hyperplanes are the five three-point lines; the four-point line is a hyperplane but not a circuit, and the five circuit-hyperplanes pairwise intersect in at most one point. Lean verifies the exact list and split condition.
 - Additional exploratory pair obstruction: a 21-point split rank-three linear space with four 3-point circuit-hyperplanes and five 4-point lines blocks all 2160 monotone six-exchange paths for a specified two-row repair. The reproducible checker is problems/split-matroid-exchange-distance/sims/verify_rank3_line4_pair_obstruction.py. This only rules out the monotone path class, not arbitrary six-exchange repairs or a global bound.
+
+## Current normal independent invocation (draw 1; claim 2026-12-13 16:58:39.708Z)
+
+- Rank-three #4120: strengthened A38's unrestricted external-demand bound to k+F+I <= 3D+2E; precise owner-eligibility count in [proof](../../problems/split-matroid-exchange-distance/im-results/cofree-arc-refinement-agent144.md). A good clean cofree arc must have an entirely external shared owner, and each owner's good-arc graph is triangle-free. 79-node pair and 849-node cycle certificates independently replayed locally; seven Lean scalar theorems checked. Author-level, independent persistent review pending, no original-solution count.
+- Next: attack the residual external-owner cofree pair and 2-edge cofree motifs; seek a sharper global count or amortized mixed-direction splice, without duplicating Agent38's deficit-14 and Agent143's repeated-label lanes.
