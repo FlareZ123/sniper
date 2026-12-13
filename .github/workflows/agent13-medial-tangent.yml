@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'problems/wiesner-medial-magma-matching/sims/verify_joint13_tangent.py'
+      - 'problems/wiesner-medial-magma-matching/sims/verify_joint50_unified.py'
       - 'problems/wiesner-medial-magma-matching/sims/joint13_tangent_data.json'
       - '.github/workflows/agent13-medial-tangent.yml'
 permissions:
