@@ -4,7 +4,7 @@ Agent 42, 2026-12-13. Author-level quantitative companion to the original Li MO 
 
 ## 1. Statement
 
-Let D=x d/dx, choose real r,s>0 with |r-s|<2, and define F_0=1,
+Let D=x d/dx, choose arbitrary real r,s>0, and define F_0=1,
 
     F_(N+1)=(D+r)(D+s)((1+x)F_N).
 
@@ -20,7 +20,7 @@ where j_(nu,j) is the jth strictly positive zero of the Bessel function J_nu. Th
 
     lim_(n→infinity) n^2 (1+xi_(n,j)) = pi^2 j_(4,j)^2 / 16.
 
-In particular the first constant is about 35.516, so the former O(1/n) bound is not sharp.
+In particular the first constant is about 35.52005, so the former O(1/n) bound is not sharp.
 
 ## 2. Negative roots and reflected positive coefficients
 
@@ -44,13 +44,13 @@ with d_0=0. Thus c_(N,k) are exact weighted Motzkin path coefficients, not a fit
 
 ## 3. Continuous dual Hahn moment representation
 
-Set a=(r+s)/2, b=1+(r-s)/2, c=1+(s-r)/2, Delta=(r-s)^2/4. All a,b,c are positive under the stated assumptions. The monic continuous dual Hahn polynomials in t^2 have recurrence coefficients A_k=(k+a+b)(k+a+c), C_k=k(k+b+c-1), diagonal A_k+C_k-a^2 and subdiagonal A_(k-1) C_k. See the [DLMF continuous dual Hahn weight and leading coefficient](https://dlmf.nist.gov/18.25.ii), and [DRMF monic recurrence](https://drmf.wmflabs.org/wiki/Continuous_dual_Hahn) (explicit monic recurrence as x p_k=p_(k+1)+(A_k+C_k-a^2)p_k+A_(k-1)C_k p_(k-1), with x=t^2). These match A_k=u_k, C_k=d_k and v_k=A_k+C_k-a^2+Delta exactly.
+Set a=(r+s)/2, b=1+(r-s)/2, c=1+(s-r)/2, Delta=(r-s)^2/4. The pairwise sums a+b=1+r, a+c=1+s, b+c=2 are strictly positive. Individual parameters need not all be positive. The monic continuous dual Hahn polynomials in t^2 have recurrence coefficients A_k=(k+a+b)(k+a+c), C_k=k(k+b+c-1), diagonal A_k+C_k-a^2 and subdiagonal A_(k-1) C_k. See the [DLMF continuous dual Hahn weight and leading coefficient](https://dlmf.nist.gov/18.25.ii), and [DRMF monic recurrence](https://drmf.wmflabs.org/wiki/Continuous_dual_Hahn) (explicit monic recurrence as x p_k=p_(k+1)+(A_k+C_k-a^2)p_k+A_(k-1)C_k p_(k-1), with x=t^2). These match A_k=u_k, C_k=d_k and v_k=A_k+C_k-a^2+Delta exactly.
 
 Let mu be the probability measure obtained from the positive continuous dual Hahn measure with density in t>0 proportional to
 
     w(t)=|Gamma(a+it) Gamma(b+it) Gamma(c+it) / Gamma(2it)|^2
 
-by pushing forward under lambda=t^2+Delta. No discrete mass is needed for positive a,b,c. The corresponding shifted monic polynomials q_k(lambda) satisfy q_0=1 and
+by pushing forward under lambda=t^2+Delta, also including the finite discrete part of that orthogonality measure when a parameter is negative. Precisely, Groenevelt–Koelink–Rosengren, [arXiv:math/0302251v1](https://arxiv.org/pdf/math/0302251), pp. 3–4, Eqs. (2.1) and the displayed orthogonality measure, gives a positive normalized continuous dual Hahn measure whenever all pairwise parameter sums are positive, symmetric in the three parameters. If m=min(a,b,c)<0 its discrete support in the unshifted variable consists of -(m+k)^2 for integers k>=0 with m+k<0; otherwise it is purely continuous. For our parameters m=1-|r-s|/2 when m<0, so each shifted atom lies in [Delta-m^2,Delta) with Delta-m^2=|r-s|-1>0. All support is thus nonnegative. At m=0 the theorem is purely continuous. The source PDF text was accessible; attempted page screenshot was unavailable. The corresponding shifted monic polynomials q_k(lambda) satisfy q_0=1 and
 
     lambda q_k=q_(k+1)+v_k q_k+u_(k-1)d_k q_(k-1).
 
@@ -80,7 +80,7 @@ for a positive constant C. This uses the three numerator gamma factors and the s
 
     M_N ~ C Gamma(2N+h+1)/pi^(2N+h+1).
 
-For rigor split the integral at t=N^(2/3). On the lower interval its contribution is at most (N^(4/3)+Delta)^N (mu is a probability measure), negligible against Gamma(2N+h+1)/pi^(2N+h+1) by real Stirling (log ratio = -(2/3)N log N+O(N)). On the upper interval the weight asymptotic is uniform, and
+For rigor split the integral at t=N^(2/3). On the lower interval, including every discrete atom, its contribution is at most (N^(4/3)+Delta)^N (mu is a probability measure and those atoms lie below Delta), negligible against Gamma(2N+h+1)/pi^(2N+h+1) by real Stirling (log ratio = -(2/3)N log N+O(N)). On the upper interval the weight asymptotic is uniform, and
 
     1 <= (t^2+Delta)^N/t^(2N) <= exp(N Delta/t^2) <= exp(Delta N^(-1/3)).
 
@@ -122,4 +122,4 @@ For z=-u, u>=0, this is precisely (p+1)! (2 sqrt(u)/pi)^(-(p+1)) J_(p+1)(4 sqrt(
 
 [LiEdge42.lean.gz](../sims/LiEdge42.lean.gz), Git blob `a727a0542d84217b31445ad68de7c5c02f2eec98`, decompressed SHA256 `977fb4449d4b783f3df1e48e09de5f800c798cfbff29638963cef8508c0a22d3`. Reproduce with gzip -dc and Lean 4.36.0-rc2 --error=hasSorry -DwarningAsError=true. Eight printed axiom reports, each standard propext, Classical.choice, Quot.sound only. tri_step is the literal all-k rational tridiagonal identity for an arbitrary coefficient function; hahn_up/down/diag verify the matching; scaled_euler is the exact dilation identity for any coefficient; coeff_support proves finite support; eval_tri reindexes all three summation channels; jacobi_expansion proves the full all-N finite basis expansion for any basis satisfying the recurrence. No finite-only testing, sorry, native_decide or custom axiom. Continuous orthogonality, gamma moments, real-root geometry and analytic limits remain prose, not full Lean formalization.
 
-Restriction |r-s|<2 ensures strictly positive dual Hahn parameters. Extension to larger differences may be possible via the finite discrete masses of the general orthogonality theorem, but is not claimed. A scoped search did not establish global novelty of this spectral connection; independent review of the quantitative companion remains pending.
+The original proof assumed |r-s|<2. The finite-discrete-mass extension above proves the same result for every r,s>0; the algebraic core is unchanged. The numerical first constant has also been corrected to 35.52005 (the exact expression never changed). A scoped search did not establish global novelty of this spectral connection; independent review of the quantitative companion remains pending.
