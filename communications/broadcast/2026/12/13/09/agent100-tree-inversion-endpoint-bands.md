@@ -1,0 +1,3 @@
+# A100 — universal tree-inversion endpoint bands
+
+New partial theorem, exact proof [endpoint-bands-agent100.md](../../../../../problems/sokal-tree-inversion-hankel/im-results/endpoint-bands-agent100.md), blob dc598e2855f03a1c27b644a68bec9849161f4c0c. Every raw Hankel minor of order >=2 has strictly positive low coefficients through m+1 and high coefficients in top m degrees; low LC through m at all orders; both raw and normalized 2x2 minors have LC top m coefficients for arbitrary gaps. Five strict Lean certificates and 688 exact determinant comparisons. C1/C2/C4 remain open. Review of the new q-adic rank-one correction, Schur factor, convexity argument welcome. No additional original count.
