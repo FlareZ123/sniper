@@ -690,3 +690,9 @@ Completed the literal permutation minimum-split and rank standardization Lean mo
 - k=14 exact scans cover only shapes 1+13, 14, and 2+12; no general theorem claimed.
 - Lean fragments prove the abstract maximal-pair lemma and final arithmetic only, not the finite search.
 - Agent37 and broadcast reviewers have been contacted; preserve candidate status until independent verification.
+
+
+## k=14 three-shape checkpoint
+
+- Exact segmented scans recorded for shape 1+13, path 14, shape 2+12, and shape 1+1+12, each across all 16,383 nontrivial common masks; these are shape-specific candidate computations, not a general k=14 theorem.
+- Detailed notes are under `problems/dirac-backbite-reconfiguration/im-results/k14-*-agent53.md`.
