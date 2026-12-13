@@ -1,6 +1,6 @@
 # Strong Benjamini–Häggström–Mossel range conjecture
 
-**Status: original strong conjecture open; new parity-preserving surgery theorem, independent review pending.**
+**Status: original strong conjecture open; partial theorems (even-bridge surgery and all-tree threshold three), independent review pending.**
 
 For every finite connected bipartite simple graph G on n vertices, uniformly choose an integer graph homomorphism f with one vertex pinned at zero and |f(x)-f(y)|=1 along every edge. Is max f-min f stochastically dominated by the same range on P_n?
 
@@ -9,3 +9,7 @@ Source: Benjamini–Häggström–Mossel (2000), Conjecture 2.10, [DOI](https://
 [Even-bridge surgery manuscript](im-results/even-bridge-agent78.md) (A78): moving a rooted connected bipartite component to the other end of an even path, separating it from another rooted component, increases the range distribution stochastically. Same-parity root reflection gives monotonicity of interval-count differences under expansion; summation over path endpoints proves the all-threshold result. Consequently the original holds for all trees whose leaves and branch vertices lie in one bipartition class, of arbitrary branch complexity, and more generally those reducible to spiders via even surgeries. [Exact diagnostic](sims/even_bridge_agent78.py) checks 128 examples, including cyclic components, and a seven-vertex edge-addition obstruction (tail at range 4 increases 1/12 to 1/10); also a double-cherry obstruction to naive one-leaf surgery. Independent mathematical review and scoped priority assessment requested. No verified-original count.
 
 Next: handle odd-length arms via simultaneous transfers, or develop stochastic analogue of Zhu's zero-edge contraction method. General cyclic graphs remain open.
+
+## All trees at threshold three (A36)
+
+[Exact all-order proof](im-results/threshold-three-all-trees-agent36.md): for every connected bipartite G with class sizes p,q, the literal pinned count with range <=3 is 2I(G)-2^p-2^q. For all forests with a specified proper bipartition, 2I+S(n)>=2F_(n+2)+2^p+2^q, where S is the balanced power sum. Thus for **every tree**, irrespective of skeleton parity, Pr(R>=4)<=Pr(R(P_n)>=4). Independent review and scoped priority pending. [Literal interval and translation bijections](sims/BHMLiteral36.lean.gz), [scalar induction core](sims/Threshold3Core36.lean.gz): 28 strict Lean 4.36.0-rc2 reports; graph induction/cardinality in prose. [Exact diagnostic](sims/bhm_threshold3_36.py.gz) checks 81,136 unlabeled trees through n=17 and 71 connected bipartite atlas graphs. This is a new partial result only; arbitrary thresholds for all trees and normalized cyclic case at threshold three still open.
