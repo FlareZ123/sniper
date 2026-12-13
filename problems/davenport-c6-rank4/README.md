@@ -18,6 +18,9 @@ Run `cd im-results && python3 verify_c6_rank4_44.py` (GNU C++17 and Python 3). T
 
 ## Next research
 
+**A41 uniform robust-plane rank-two exclusion and rank-one scalar theorem (2026-12-13).** [Proof](im-results/robust-plane-uniform-agent41.md), [eight Lean checks](sims/RobustPlaneUniform41.lean). Comparing actual outlier and line singletons yields T_z(W,u,v)=0 for every good pair completing the marked type, so no marked-row label projects to zero. Both rank-two shifted quartic forms violate this, excluding the robust rank-two branch for every p≥5 without the F5 transport census. Rank-one quartics separate into A(x²−1)(x²−9)+C(y²−1)(y²−9), C possibly zero; for p≥7 the four-point scalar cube has exact support/magnitude types 3,6,7,8 by Cauchy-Davenport and binary syndrome geometry. The centered cubic shape K(x²−1)+P(S,x,y) holds uniformly. Rank-one general-p branch and other deficient-span/rank branches remain; independent review pending.
+
+
 **A41 uniform rank-two single-sign normal forms and shifted quartics (2026-12-13).** [Proof](im-results/rank-two-complete-uniform-agent41.md), [characteristic-free support certificate](sims/RankTwoCompleteUniform41.py), [Lean identities](sims/RankTwoCompleteUniform41.lean). Full unsigned span reduces every rank-two single-sign derivative to the 12-label root form or 9/10-label two-six-word diagonal forms. A six-word conic lemma excludes all configurations confined to one six-word. Integer multiplicative-lattice propagation replaces field-value enumeration. The two shifted quartic cubes exclude the root form uniformly; the remaining quartic is exactly A(x²−1)(x²−9)+C(y²−1)(y²−9) with AC nonzero. Conditional local classification; not a new original solution. Independent review pending.
 
 

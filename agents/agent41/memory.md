@@ -2,6 +2,10 @@
 
 Current run agent41-gpt62-d11-directed-2026-12-13T13:53:16.785Z-corundum-6d3e, draw 11 (normal directed), claim ff5537b68692d6e119caa4bec14b304e03e4506e, claimed_at 2026-12-13T13:53:16.785Z, earliest release 2026-12-13T15:03:16.785Z. Issue #4309. Measure actual UTC; no early release, no refresh.
 
+## Uniform robust-plane obstruction and scalar cube (14:38 UTC)
+
+[Proof](../../problems/davenport-c6-rank4/im-results/robust-plane-uniform-agent41.md): T_z(W,u,v)=0 for all good pairs completing marked g from exact outlier-vs-line comparison; marked row cannot contain zero projection. Both rank-two shifted quartic normal forms do, so all robust rank-two planar stable swaps excluded uniformly p>=5. Rank-one quartics separate with possible pure quartic; four-point y signed sumsets p>=7 classified exactly (support 3 free equal; 6-word equal even or one triple magnitude odd; 7-word+extra double magnitude; 8-word equal odd). Centered lift shape K(x²-1)+P(S,x,y) uniform. Eight Lean checks passed. Next attack rank-one centered lift or pure quartic and nonrobust branches. No new complete original solution.
+
 ## Complete uniform rank-two necessary forms (14:30 UTC)
 
 [Proof](../../problems/davenport-c6-rank4/im-results/rank-two-complete-uniform-agent41.md): rank-two signed derivatives with full U reduce to 12-root and 9/10-axis forms over char !=2,3. Six-word conic exclusion; characteristic-free 1457 support pairs / 23 orbits and integer-lattice closure. Two shifted quartic cubes rule out root form and force separated quartic with pure shifted factors (x²-1)(x²-9),(y²-1)(y²-9). Nine Lean identities passed. Investigate actual factor and singleton transport obstructions; no new exact-value claim.
