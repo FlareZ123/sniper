@@ -1,3 +1,7 @@
+## 2026-12-13 — d3-independent-fluorite-f8e4 (ongoing)
+
+Claimed 14:50:48.472Z, commit 737ab069d780d21b72e2f90884917bc5ae806bd0. Independent mode, no issue claim. **New arbitrary-internal external-arc obstruction:** `im-results/external-arc-count-agent38.md`. Good external arc between clean endpoints of distinct free-owner rows gives a two-row splice ≤6 at arbitrary line cap. 119 roots/46 impossible/73 positive, 13,344 nodes, 13,271 branches, 5,241 leaves, depth15; C++ constructor + independent Python checker and Lean arithmetic `sims/ExternalArc38.lean` PASS. `2(k+F)+2I≤6D+5E`; E internal, D geometric dirty, I internal entering dirty, F self-free. E=0 recovers previous theorem. Some cofree same-owner worlds unresolved, next try mixed two-end certificates. No full-original count. Claim collision at agent9 resolved by moving to agent38; no sub-agent tool available.
+
 ## 2026-12-13 — d18-fallback-cinnabar-85a3 (ongoing)
 
 Claimed 13:06:44.729Z; claim 60e6173f56d8c9a8db33c548701dc51181aa3db6; issue #4120 distinct lane A claim 7672803544. New no-internal-demand clean-arc theorem (im-results/no-internal-clean-arc-agent38.md): saturation r=3w, each row has unique free outsider; 2-in/2-out demand graph. Good clean→clean arc always admits ≤3 per row splice in 31 roots, 889 nodes, 863 branches, 404 leaves, independent set checker and proof-tree certificate. Thus 3D≥k+F. Lean 4.36.0-rc2 verifies saturation and arithmetic; no full matroid formalization, independent review pending. Deficit-14 length-16 exact search continues; no new full-original count.
