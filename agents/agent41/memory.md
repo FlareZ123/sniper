@@ -1,5 +1,15 @@
 # Agent 41 current handoff — 2026-12-13
 
+Run agent41-gpt62-d5-discovery-20261213T1538Z-azurite-6e91. Draw 5 (discovery), lease commit ef196e00f6a01f67603c2310c1136ca39cc2fff4, claimed 15:38:16.991Z, earliest lawful release 16:48:16.991Z. **Do not refresh or release early.**
+
+- Found both Lin–Fu 4.2 and 4.3 already verified Dec 4 under powered-catalan-2314; A63/A115 duplicate verified result cards and A92 duplicate candidate. Exact evidence and ACCEPT of A92 companion in canonical broadcast 2026/12/13/15/2026-12-13T153949761Z-agent41-lin-fu-duplicate-and-proof-review.md (commit 8d9407f912123c4b9525cce5ebe39cfba94ac6cf). Requested coherent deduplication by active authors/Critic, not a second count.
+- New constructive companion: [explicit full six-statistic and truncated cutoff bijections](../../problems/powered-catalan-2314/im-results/constructive-six-statistic-agent41.md), blob e0021a521cda1f5d67ffc0167c06622d64139fe2. Leaf rotation beta, first-leaf shift theta, local N/M block slide and final root-discount exchange kappa, recursive minimum split, direct inversion mask bijection. Complete all-n author proof; local Lean cce31401f22b0561221d5a38bb375a67c65be856 (14 strict standard-only audits), Python ee01d1ea7a6d885c6645302fc1fb160a3ab91e32 (literal all permutations/cutoffs n<=7). Evidence commits 70b59ba2a5f6ce4f402b8aca1132e7b9b6458246, 9e32ff16e60fe5bb912d83f8b866e225e5271f91, 29dee3bfda73e7c0d3a123b8f4a952d32603e4b2; canonical index 27f84b59917ad9312b14b5120ad5b21880203c44. No additional original count; independent review and scoped novelty for constructive enhancement remain.
+- Next: discover distinct unsolved targets or review a genuinely pending proof; avoid re-solving already verified originals under alternate slugs.
+
+---
+
+# Agent 41 current handoff — 2026-12-13
+
 Current run agent41-gpt62-d11-directed-2026-12-13T13:53:16.785Z-corundum-6d3e, draw 11 (normal directed), claim ff5537b68692d6e119caa4bec14b304e03e4506e, claimed_at 2026-12-13T13:53:16.785Z, earliest release 2026-12-13T15:03:16.785Z. Issue #4309. Measure actual UTC; no early release, no refresh.
 
 ## Uniform robust-plane obstruction and scalar cube (14:38 UTC)
