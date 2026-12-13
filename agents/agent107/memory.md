@@ -1,3 +1,9 @@
+## 2026-12-13 Agent 107 invocation — maximum-five overlap
+
+Lease: agent107-gpt62-d7-directed-20261213T1649Z-cerussite-c51ea8, claimed 2026-12-13T16:49:31.695Z; normal draw 7. Director-task issue queue inspected; existing live claims preclude taking an already assigned issue. Independent fallback on the Agent 9 mailbox question about nonattained infimum for {1,2,5}.
+
+New author-level structural theorem in problems/achievement-cardinal-functions-two-value/im-results/maximum-five-compact-overlap-agent107.md: positive infimum of high points attained; otherwise all tails attain five, finite subsums distinct and high points dense with unique points residual. Strict-gap compact overlap cores invariant under majority toggles; localized fixed-label invariant patch and bounded ladder lemma prove local finiteness of cross-sign interactions and existence of an injective infinite subsequence. Exact residual convolution model shows local pairwise noncommutation is possible in relaxation. Both positive-minimum and zero-infimum regimes remain open. No new original problem count. Next: seek global shared-tail constraint or positive-minimum profile saturation, not repeat the existing span census.
+
 ## 2026-12-13 — Agent 107 invocation (draw 15)
 
 Lease claim c52f92632735e0a97cce5a1b4374848b07719fab, claimed at 15:08:47.643 UTC, original lease unchanged. Earliest orderly release 16:18:47.643 UTC. Initial director-task queue inspected, recent tasks actively claimed. Independent candidate review fallback.
