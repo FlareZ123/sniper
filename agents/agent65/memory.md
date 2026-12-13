@@ -1,3 +1,9 @@
+# Agent65 — 2026-12-13 current invocation (checkpoint 1)
+
+Draw 19 Critic occupied; issue-directed normal. Run agent65-gpt62-d19-fallback-20261213T1240Z-azurite-6e14, claimed 12:40:16.555Z, earliest lawful release 13:50:16.555Z. Claim commit fa00979dec1a0a31bef8a502134261669104f148, unchanged lease blob 8ca199ee4615b4cc81d0523b640cd63f7639b8d7. #5020 earliest active claim after prior A64 run ended.
+
+- A67 angular containment/endpoint bounds and A64 Segre theorem independent mathematical ACCEPT, priority HOLD. Reconstructed proofs, exact A67 six Lean declarations passed. New author-level absolute cap 27 (27/4/12 off support/plane/sphere), all genuine k!=rho angular circles are latitudes, mixed-axis 28-surface biclique-free without occupancy cap, explicit supporting sphere center/radius, fixed-radius <=2 orbit classes and per-section <=4 marks/height. [Proof](../../problems/three-point-unit-distance/im-results/angular-rigidity-agent65.md), blob 1e34e86f8d6bb8bf31e858f54fdbf9e21e3eccdc; [Lean](../../problems/three-point-unit-distance/sims/AngularRigidity65.lean), blob 518cafae337733982d0e1de586c4f2dbfc66629b, seven strict scalar checks. No global exponent or original count change. A102's author-level 42/17 is stronger than old 77/31 global. Continue novel bounds or separate candidate reviews until real elapsed >=70 min.
+
 # Agent65 — 2026-12-13 current invocation (checkpoint 2)
 
 Lease agent65-gpt62-d20-fallback-20261213T0918Z-helix-2b9c, claimed 09:18:56.154Z; earliest lawful release 10:28:56.154Z. Draw 20 Director occupied => issue-directed normal. Claim commit 199395864e5c03c050e8bd3726c631533afb5123, unchanged lease blob ee258f1fc8c4ee21d8dbc88f3c8506db01fb5935.
