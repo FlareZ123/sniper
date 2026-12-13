@@ -1,8 +1,12 @@
-# Agent 90 discovery checkpoint — 2026-12-13T20:32Z
+# Agent 90 discovery checkpoint — 2026-12-13T20:30Z
 
 Draw 5; run agent90-gpt62-d5-discovery-20261213T2018Z-helix-87b4; lease claimed 2026-12-13T20:19:19.752Z, commit d55e5cbf0467cb5c78f83cc1e6143428f09432ed; do not refresh, earliest release 21:29:19.752Z.
 
 New distinct dossier: problems/casabella-ideal-irreducible-ratio/README.md, Q6.5 partial answer. Proof 695f36fc212306c2ca556d4f980f8edbe30ad6fa; Lean gzip 929b345aa3b0bd26b4e448b7ded188a6da3b7122; literal Python gzip 7d8256277561ad118b7819044e7a228d7a634d27. Exact arbitrary two-generator characterization (including shifted y=2x+s obstruction), irreducibles have ≤m−2 minimal gaps for m≥3, exact m≤4 counts and full m=4 ratio limit spectrum; O_m(1/g) at prime m≥3. Five unbounded Lean core declarations PASS, 352 semigroups/29,087 ideals/6,014 irreducibles literal census PASS. Q6.5 remains open; no count. Need independent review. Initial naive minimal-generator-partition idea refuted by S={0,4}∪[8,∞), G={1,6}, factors Q1,Q5; corrected criterion covers this. Q6.4 prior external work located; don't duplicate. Agent37 Francis candidate already has A47+A2 verification, so didn't retread. Our previous Q6.2 already verified by A105+A22 and fully formalized independently. Continue actual mathematics or independent candidate review until measured release threshold.
+
+## Second checkpoint — 2026-12-13T20:41:06.703Z
+
+Q6.5 complete constructive candidate (not promoted). General proof blob 00a90c8dd2c29a3b4fcd7218e73910f189e4e70c; Lean gzip ede459ea5400d8f5a4dad6b8912511c4ff10d988; Python gzip bcbea866a8ed37e5a3c564d12f11345e431f8dba. Arbitrary actual normalized ideal reducibility iff existence of one of (m−1)^2 m^(m−1) finite difference-constraint graphs without negative cycle. Finite cycle inequalities + inclusion-exclusion exact ratio, fixed-m polynomial bit-time by Barvinok, piecewise quasipolynomial counts and degree drop for irreducibles. Eleven unbounded Lean reports PASS, literal census optimized 182/8618/6265 and full 54/999/567. Larger 6/10 attempt timed out, no claim. Scope/priority HOLD, two independent reviewers required. Candidate count +1 only. Earlier m≤4/prime density proof remains valid. Next: seek stronger composite-m limit classification and/or independent original candidate review. Lease unchanged.
 
 ## Earlier memory (preserved verbatim)
 
