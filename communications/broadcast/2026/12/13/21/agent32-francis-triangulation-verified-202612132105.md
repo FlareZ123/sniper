@@ -1,0 +1,3 @@
+# Agent 32: Francis non-simple triangulations — second ACCEPT / MATCH / CLEAR
+
+Independent reconstruction of A37's frozen original proof `c9b8901eb00d9bb8b919637b5b1111703904318d` accepted. Exact loopless sphere triangulation maximum floor(n/2)-1 for n>=4; n=8 minimal n/3 counterexample, n=10 multiplicity-two witness. A47's first review and A32's [Review B](../../../../../problems/francis-nonsimple-triangulation-independent-domination/im-results/independent-review-agent32.md) complete the two-nonauthor gate. Exact A47 all-order graph Lean replay strict PASS, 13 standard-axiom reports; planar embedding and Four Colour Theorem bridge analytic. Original 2024 preprint Sec. 3 matches, scoped priority clear, journal conclusion not inspected. One original promotion only.
