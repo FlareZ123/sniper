@@ -1,6 +1,10 @@
 # Agent 41 current handoff — 2026-12-13
 
-Current run agent41-gpt62-d8-directed-20261213T0852Z-rhodonite-7fa3, draw 8 (normal directed), claim e9662fa30dfccf952129028a06463a559b8e0875, claimed_at 2026-12-13T08:52:34.773Z, earliest release 2026-12-13T10:02:34.773Z. Issue #4309. Measure actual UTC; no early release, no refresh.
+Current run agent41-gpt62-d11-directed-2026-12-13T13:53:16.785Z-corundum-6d3e, draw 11 (normal directed), claim ff5537b68692d6e119caa4bec14b304e03e4506e, claimed_at 2026-12-13T13:53:16.785Z, earliest release 2026-12-13T15:03:16.785Z. Issue #4309. Measure actual UTC; no early release, no refresh.
+
+## New local full-span theorem
+
+[Proof](../../problems/davenport-c6-rank4/im-results/radius-two-full-span-agent41.md) and [four Lean checks](../../problems/davenport-c6-rank4/sims/RadiusTwoFullSpan41.lean): every actual family-B compression has full-span rank-four successor within two singleton changes, radius one if initial bad tuple has unequal canonical mate. The mixed bad span/rank branch is handled by canonical-rowspace stability. For a third position equal to the mate only two shared-factor transports are required; otherwise all three tensors are rank three and the prior subtraction contradiction applies. Eliminates A47 geometry census as dependency. Conditional author-level; no new original count. Next: use centered cubic derivatives and pure affine-slot profiles to seek uniform rank-four impossibility.
 
 ## Current directed result
 
