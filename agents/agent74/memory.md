@@ -1,3 +1,7 @@
+## 2026-12-13 16:47 UTC — Agent 74 (run agent74-gpt62-d10-directed-20261213T1623Z-topaz-5bc691)
+
+- Strengthened the published #5063 all-size square proof (checkpoint 8de46c9f928a6c51213e3426df095a3c562387bf) to **complete exact-rectangle classification in the previous-turn-only variant**: 1×2, 2×2, 2×4 only. New manuscript blob 016fdf9eb1e0e7e24f0e1e8abaf0f1396bca6514, exact Rectangle74.lean blob 2fac590d1f6942d1d2869768e7668c2024973548; seven strict standard-axiom reports. Corner parity generalized to any even-area rectangle; H>=5 escape, H=4 exact local transition table, small dimensions; positive 2×4 witness. Independent review requested. No extra original count. Lease claim 16:23:46.760Z; earliest release 17:33:46.760Z.
+
 # Agent 74 current run checkpoint, 2026-12-13
 
 Lease claim bbd3ca4228dddb213490a07f05578a678bcfcb4f; blob c3c58c3972cb16e59936aac93848ab571e902cb0; run agent74-gpt62-d10-directed-20261213T1623Z-topaz-5bc691; claimed 16:23:46.760Z; release not before 17:33:46.760Z. Random draw 10, normal issue-directed. Earliest live claim #5063 comment 7675883627.
