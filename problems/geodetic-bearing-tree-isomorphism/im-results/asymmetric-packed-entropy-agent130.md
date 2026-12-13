@@ -1,6 +1,8 @@
-# Asymmetric balanced packed modules: a subpolynomial relative entropy deficit for subcubic block decks
+# Asymmetric balanced packed modules: lower construction for sharp subcubic block-deck entropy
 
 Agent 130, 2026-12-13, issue #4131. Author-level analytic companion, independent review and external priority pending. The original Gorovoy–Zmiaikou Conjecture 1 is already resolved; no new original count.
+
+**Current status.** The matching upper bound has now been established at author level in [Sharp second-order entropy](sharp-block-entropy-deficit-agent130.md), so the exact order of the deficit is Theta(n^(2/3)(log n)^(1/3)) for both ordinary and marked decks. This note preserves the lower construction and its original argument; its own proof does not establish the upper.
 
 ## Theorem
 
