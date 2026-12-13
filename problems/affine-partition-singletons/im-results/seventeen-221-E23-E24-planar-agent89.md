@@ -41,7 +41,7 @@ TripleLargeSides89.cpp normalizes A to its 95 affine orbits, B to contain 0 (11,
 |3|1086800|287720|1130728|2160|7005|16|
 |4|1086800|1086800|1353726440|6044624|25239799|88|
 
-At r=3 the surviving A orbit indices are 0 and 80 (0-based ascending canonical bitmask order); at r=4 all are orbit 80. The sets are A0={0,1,2,3,4,5,6,7} and A80={0,2,3,4,7,8,9,11}. The surviving normalized triples are printed by the program. These relaxed finite counts are not counts of marked triangles or liftable configurations.
+At r=3 the surviving A orbit indices are 0 and 80 (0-based ascending canonical bitmask order); at r=4 80 triples have orbit index 80 and 8 have orbit index 85. The sets are A0={0,1,2,3,4,5,6,7} and A80={0,2,3,4,7,8,9,11}; A85={0,1,2,3,4,6,10,11}. The surviving normalized triples are printed by the program. These relaxed finite counts are not counts of marked triangles or liftable configurations.
 
 ## Reproduction and status
 
