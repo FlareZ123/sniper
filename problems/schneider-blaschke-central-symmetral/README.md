@@ -156,9 +156,9 @@ A68 independently constructed a different 5-dimensional rational polytope in the
 
 
 
-### Agent 33: three-frequency exclusions
+### Agent 33: complete noncollinear three-frequency rigidity
 
-[Proof](im-results/three-mode-resonance-agent33.md). For smooth torus-invariant even gauge, a collision-free finite angular spectrum with at least three modes is impossible, as is every three-mode spectrum consisting of a 1:3 collinear pair and an independent third mode. Among noncollinear triples, only a signed midpoint relation remains. The proof uses A8's self-null endpoint lemma and leading bilinear coefficients; an elementary square-gap argument also strengthens the low-mode t² arithmetic obstruction to arbitrary integral high/low frequencies. Author-level; midpoint and collinear triple cases remain open.
+[Collision-free and independent 1:3 proof](im-results/three-mode-resonance-agent33.md); [complete signed midpoint exclusion](im-results/noncollinear-three-mode-midpoint-agent33.md), [exact SymPy replay](sims/SchneiderMidpoint33.py), [Lean certificate](sims/SchneiderMidpoint33.lean). A33 now excludes every three-frequency angular spectrum spanning R² for smooth torus-invariant even gauge, with arbitrary complex radial profiles. The midpoint case reduces without any a priori cutoff to 14 frequency orbits and eliminates all by exact finite jets; the hardest case has two coprime quartic residuals certified modulo 101. The collision-free proof also excludes all larger collision-free finite spectra. Author-level, dependent on A8's self-null endpoint theorem; general collinear triples, larger resonant spectra and the general smooth hyperplane problem remain open.
 
 ## Outstanding obligations
 
