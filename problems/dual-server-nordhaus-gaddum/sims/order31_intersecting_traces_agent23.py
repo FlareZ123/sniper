@@ -104,6 +104,88 @@ def check_range(d,l,umax,lex):
         lextraces.cache_clear();allsplit.cache_clear();P.prob.cache_clear()
         E.clear()
 
+# Explicit rational mixtures for the two non-individually-certified u=11 cases.
+# All W vertices selected, so S=a-R. Entries: Dc,R,alpha,beta,probability.
+MIX={
+((0,0,2,1,4,4),(0,0,0)):[
+((0,0,0),(0,0,0,0,3,2),'1/2','1/2','24/271'),
+((0,0,0),(0,0,0,0,4,1),'1/2','1/2','44/271'),
+((0,0,0),(0,0,1,0,0,4),'1/2','0','22/271'),
+((0,0,0),(0,0,1,0,4,0),'1/2','0','22/271'),
+((0,0,0),(0,0,2,0,2,1),'1/2','1/2','24/271'),
+((0,0,0),(0,0,2,0,3,0),'1/2','0','44/271'),
+((0,0,0),(0,0,2,1,1,1),'1/2','1/2','80/271'),
+((0,1,0),(0,0,2,0,0,4),'0','1','11/542'),
+((1,0,0),(0,0,2,0,4,0),'0','1','11/542')],
+((1,1,3,2,2,2),(0,0,0)):[
+((0,0,0),(0,0,0,1,2,1),'1/2','0','1/35'),
+((0,0,0),(0,0,0,1,2,2),'1/2','1/2','1/35'),
+((0,0,0),(0,0,0,2,1,2),'1/2','0','2/35'),
+((0,0,0),(0,0,0,2,2,1),'1/2','0','1/35'),
+((0,0,0),(0,0,1,1,1,2),'1/2','1/2','6/35'),
+((0,0,0),(0,0,1,1,2,0),'1/2','0','2/35'),
+((0,0,0),(0,0,1,2,0,2),'1/2','1/2','2/35'),
+((0,0,0),(0,0,2,1,0,2),'1/2','1/2','4/35'),
+((0,0,0),(0,0,3,0,0,2),'1/2','1/2','1/35'),
+((0,0,0),(0,0,3,0,2,0),'1/2','1/2','1/35'),
+((0,0,0),(0,0,3,1,0,1),'1/2','1/2','2/35'),
+((0,0,0),(0,1,0,0,1,2),'1/2','1/2','1/35'),
+((0,0,0),(0,1,0,1,1,2),'1/2','1/2','1/35'),
+((0,0,0),(0,1,1,1,0,2),'1/2','0','6/35'),
+((0,0,0),(0,1,2,0,0,2),'1/2','0','2/35'),
+((0,0,0),(0,1,2,0,2,0),'1/2','1/2','1/35'),
+((0,0,0),(1,0,2,0,0,2),'1/2','1/2','1/35')]
+}
+REFINED={
+((0,0,0,4,3,4),(4,4,3)):(0,0,0,0,1,3),
+((0,0,0,5,3,3),(4,4,3)):(0,0,0,1,1,2)
+}
+def exact_mixture(a,D,ts,rows):
+    e=M-sum(a);scores=[Q(0)]*len(ts);total=Q(0)
+    strategies=set(P.strategies(a,D))
+    for Dc,R,al,be,w in rows:
+        al,be,w=Q(al),Q(be),Q(w)
+        assert al>=0 and be>=0 and w>=0
+        total+=w;S=tuple(c-r for c,r in zip(a,R))
+        assert (Dc,R,S) in strategies
+        r,s=sum(R),sum(S);K=A-r-s-sum(x!=0 for x in Dc)
+        assert K>=0
+        pr=tuple(P.prob(a,R,m) for m in ts);pb=tuple(P.prob(a,S,m) for m in ts)
+        # All W selected, each actual exterior trace nonempty.
+        f=E.failfront(M,b,g,(6,2),t,LG,t,t,r,s,K,e,e if any(pr) else 0,e if any(pb) else 0)
+        assert all(al*x+be*y>=1 for x,y in f)
+        for k,(x,y) in enumerate(zip(pr,pb)):scores[k]+=e*w*(al*x+be*y)
+    assert total==1 and max(scores)<1
+    return max(scores)
+
+def complete_six():
+    n=0;counts=[0,0,0];worst=Q(0)
+    for a in P.profiles(11):
+        for D in P.valid_graphs(a):
+            n+=1;key=(a,D)
+            ans=solve(a,D,6,2,True)
+            if ans is not None:
+                counts[0]+=1
+            elif key in MIX:
+                ts=tuple(m for m,h in lextraces(a,6,D))
+                ans=exact_mixture(a,D,ts,MIX[key])
+                counts[1]+=1
+                print("PASS MIX",key,ans,flush=True)
+            elif key in REFINED:
+                ts=tuple({m for m,h in lextraces(a,7,D)}|
+                         {m for m,h in lextraces(a,6,D) if h==0 and sum(m)>=6})
+                R=REFINED[key]
+                ans=exact_mixture(a,D,ts,[((0,0,0),R,'1/2','1/2','1')])
+                counts[2]+=1
+                print("PASS REFINED",key,ans,flush=True)
+            else:
+                raise AssertionError(("unresolved u=11",a,D))
+            assert ans<1
+            worst=max(worst,ans)
+    assert n==2521 and sum(counts)==2521
+    print("PASS SIX u=11",counts,"worst",worst,flush=True)
+    E.clear();lextraces.cache_clear();allsplit.cache_clear();P.prob.cache_clear()
+
 def main():
     for d,r,s,k,cap in ((4,2,2,5,8),(5,2,3,4,6),(5,3,2,4,4)):
         assert E.cost(M,b,g,(d,2),t,LG,t,t,r,s,0,cap)<=k
@@ -112,6 +194,7 @@ def main():
     for d,l,umax,u0 in ((6,2,10,12),(7,2,9,10),(8,3,11,15)):
         assert mono(d,l,u0)
         check_range(d,l,umax,True)
-    print("PASS order-31 partial rows: d=4,5,7 all; d=6 u!=11; d=8 u<=11 or u>=15",flush=True)
+    complete_six()
+    print("PASS order-31 partial rows: d=4,5,6,7 all; d=8 u<=11 or u>=15",flush=True)
 
 if __name__=="__main__":main()
