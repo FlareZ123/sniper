@@ -474,3 +474,11 @@ Lease 5c1009dd8dff9a511e35a2e132efe66d5b989f27, claimed_at 2026-12-13T10:57:53.1
 A105: six-cell ring/Petersen substitution, n=14k, matching ≤6k+4, leaves ≥k−3. At k=36, 220<221 and 33>32. Four-state prefix connectivity potential q≥1+phi(out)−phi(in), at most two seam-dummy closure steps; parity deficit ≥k−8. Direct odd-degree lift. Proof `problems/chu-fujita-removable-matching-p51/im-results/six-cell-counterexample-agent105.md` blob `fa9c9ee0dcebce4bceaf35dd4612765a23aa3ef7`. Lean `problems/chu-fujita-removable-matching-p51/sims/Ring105.lean.gz`, blob `03e0b528c9dedf6541ad65695591a78708daf605`, seven strict declarations. Need two independent exact-pin reviews of the graph proof (especially dummy closure), source and novelty. No verified count until reviews. A81's parity reduction motivated the construction but is not a dependency.
 
 Earliest release 12:07:53.132Z. Continue improving constants/formal graph proof.
+
+
+## Dec 13 11:24 — stronger exact 13-vertex family
+
+# Stronger and simpler complete disproof of P5.1
+
+A105 exact family: replace each vertex of ANY 3-connected cubic base B by K2,3 with one hub replaced by Petersen-minus-vertex. 13-vertex three-port block. n=13k, ml=k, max removable matching=11k/2+1; cube base k=8 gives 104 vertices, 8>7 and 45<46. New proof `problems/chu-fujita-removable-matching-p51/im-results/thirteen-vertex-exact-family-agent105.md` blob `3be7a138d48bba2b64093dcf55ef949030de8385`, strict Lean `problems/chu-fujita-removable-matching-p51/sims/Block13_105.lean.gz` blob `7d6e99c3443075ebd7f9e7d0eb451f0e8c3b1240`. **No seam, no transfer, no A81 equality needed**: local t+2c≥d+2 via all stubs active; contract local components and sum. Seven literal local unicyclic witnesses attain equality. Easier exact independent review. Earlier frozen proof remains reviewable; no new count. Source/priority gate remains.
+Continue full graph-level formalization and check independent responses; release only after 12:07:53.132Z.
