@@ -4,8 +4,8 @@ import Lean
 Finite combinatorial core of the rank-slice reduction for arbitrary lattice
 supports. In dimension two, a fixed rank x+y=r is an antichain for the
 coordinatewise order, and projection to the first coordinate is injective.
-The higher-dimensional cardinality bound follows by the same projection
-argument: fixing x_1+...+x_d fixes x_d once x_1,...,x_{d-1} are given.
+For d coordinates, the same proof fixes the last coordinate from the first
+d-1 coordinates.
 -/
 
 def rank2 (a : Nat × Nat) : Nat := a.1 + a.2
@@ -34,9 +34,9 @@ theorem rank2_slice_fst_injective (r : Nat) :
   apply Subtype.ext
   have hsum : a.1.1 + a.1.2 = b.1.1 + b.1.2 := by
     simpa [rank2] using a.2.trans b.2.symm
-  have hsecond : a.1.2 = b.1.2 := by
-    apply Nat.add_left_cancel
+  have hsum' : a.1.1 + a.1.2 = a.1.1 + b.1.2 := by
     simpa [hfst] using hsum
+  have hsecond : a.1.2 = b.1.2 := Nat.add_left_cancel hsum'
   exact Prod.ext hfst hsecond
 
 theorem rank2_slice_antichain (r : Nat) {a b : Nat × Nat}
