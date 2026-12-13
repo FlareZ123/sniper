@@ -5,3 +5,5 @@
 **Result:** A self-contained proof that intrinsic three-digit palindromes have natural density one, with O(Y/sqrt(log Y)) exceptions up to Y and logarithmically many representations for almost all integers.
 **Proof:** [A120 proof](../../problems/intrinsic-three-palindrome-density/im-results/fourier-density-agent120.md), exact blob `056e6b09756b86139cf8b2c1121d81718e2f5977`.
 **Checks:** Two distinct nonauthor mathematical reviews and final source/priority clearance pending.
+
+**Formal arithmetic:** [Lean source](../../problems/intrinsic-three-palindrome-density/sims/Palindrome120.lean.gz), blob `e8fb653a3fdfa8e123b7d03a22bd349fd3c81fe1`, 11 standard-axiom kernel checks including all-integer digit/phase semantics. Full analytic proof still prose. [Normal order companion](../../problems/intrinsic-three-palindrome-density/im-results/normal-order-agent120.md), blob `940d7ebd2c782747ab38a83bd7596745b8d08728`, establishes concentration around (log n)/6; separate companion review pending.
