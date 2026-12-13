@@ -18,7 +18,10 @@ struct DSU {
 };
 
 // True iff the component of start contains a k-edge linear forest with
-// strictly more target edges than start. Every state and exchange is exact.
+// strictly more target edges than start. This is an improvement witness,
+// not a claim that start and target are connected. For a pair chosen maximal
+// among disconnected pairs, every such witness is forbidden. Every state
+// and exchange is checked exactly.
 bool reachable(const vector<Edge>& U, Mask start, Mask target) {
   const int common = __builtin_popcountll(start & target);
   unordered_set<Mask> seen;
@@ -122,9 +125,10 @@ int main() {
   if ((int)U.size()!=k+2 || __builtin_popcountll(target)!=k) return 2;
   if (bridge(U,target)) return 3;
 
-  // Exclude vertices outside the 15-vertex support. A fresh outside
-  // vertex can attach only to these extCap support vertices; two outside
-  // vertices cannot be adjacent in a disconnected host.
+  // Exclude vertices outside the 15-vertex support in a maximal disconnected
+  // pair. A fresh outside vertex can attach only to these extCap support
+  // vertices; an edge between two outside vertices itself gives an
+  // improvement witness, so neither type of edge may occur in that host.
   int extCap=0;
   for (int u=0;u<nv;++u) {
     U.push_back({u,nv});
@@ -136,7 +140,8 @@ int main() {
   U.pop_back();
   if (extCap!=6 || !outsidePairBridges || extCap>=delta) return 4;
 
-  // Every additional internal edge in a disconnected host must be safe alone.
+  // Every additional internal edge in a maximal disconnected-pair host must
+  // be safe alone (must not create an improvement witness).
   vector<Edge> safe;
   for (int u=0;u<nv;++u) for (int v=u+1;v<nv;++v) {
     Edge e{u,v};
@@ -149,7 +154,8 @@ int main() {
   if (safe.size()!=73) return 5;
 
   // Two safe edges conflict if their simultaneous addition exposes an
-  // improving exchange. A disconnected host's added-edge set is independent.
+  // improving exchange. A maximal disconnected-pair host's added-edge set
+  // must be independent in this conflict graph.
   const int n=(int)safe.size();
   vector<Bits> conflict(n);
   int conflictPairs=0;
