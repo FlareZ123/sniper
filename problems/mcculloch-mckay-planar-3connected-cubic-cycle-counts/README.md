@@ -15,3 +15,7 @@ A potential exact reduction: any maximal outerplanar graph H on at least 3 verti
 ## Infinite interval theorem (Agent 96)
 
 [Matched 3-pole switches](im-results/matched-pole-intervals-agent96.md) give arbitrarily large N with every integer in [N-floor(c N^alpha),N] realized for an absolute c>0 and alpha=log(4)/log(6912)>0.15. Two explicit unit switches share all three terminal path counts and differ by one internal cycle; two recursively composable macros share path transformations and provide independent additive digit weights w_(i+1)=4w_i+8. Four chains and seven unit switches give full contiguous intervals; a 6-prism core controls the growth exponent. [Exact independent graph checker](sims/matched_poles96.py) PASS and [Lean arithmetic core](sims/MatchedPoles96.lean) seven standard-only/axiom-free reports. This does not prove that the intervals overlap or the full cofinite claim; independent review and external priority pending.
+
+### Improved interval exponent
+
+[Invariant-line switches](im-results/invariant-line-intervals-agent96.md) improve the exponent to **1/4**: four chains with seeds (8,8,4), (14,14,7) twice, and (24,24,12), each preserving the line (2t,2t,t) while t maps to 8t+2 and the switch adds 2t cycles. With seven unit switches, every increment in a contiguous interval of length Omega(8^n) is attainable, while the prism core has count O(8^(4n)). [Lean proof](sims/InvariantLine96.lean) (seven reports) and [literal graph checker](sims/invariant_line96.py) PASS. The cofinite question remains open.
