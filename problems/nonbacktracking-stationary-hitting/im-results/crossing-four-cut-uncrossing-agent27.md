@@ -69,6 +69,12 @@ Each region is nonempty and proper, so edge-connectivity gives each of its bound
 
 If one region were disconnected, its distinct connected components would have no edges between them. Each component is a nonempty proper vertex set and therefore has boundary at least four. The boundary of the region would then be at least eight, contradicting its exact boundary four. Hence all four regions are connected.
 
+## A concrete simple 14-regular realization
+
+The crossing case is nonvacuous in the target d=14 class. Take four disjoint 15-vertex regions in cyclic order. Inside each region put K15 with two disjoint edges deleted. Its four exposed endpoints have internal degree 13; all other vertices have degree 14. Use those four distinct endpoints as ports, two for each neighboring region, and add two cross edges on each side of the four-cycle, using every port once. The resulting graph is simple and 14-regular.
+
+Each internal K15-minus-matching block has edge-connectivity 13: a singleton cut has size at least 13, while a cut with both sides of size at least two has at least 26-2=24 internal edges. Thus any vertex set that partially intersects one of the four regions has boundary at least 13. A union of whole regions has boundary given by the quotient C4 with two edges per side, whose minimum cut is four. Hence the full graph is 4-edge-connected. Each region has a four-edge boundary, and the unions of two adjacent regions in the two different directions give crossing four-cuts. Deleting any one vertex leaves each internal block connected and leaves at least one edge in each incident inter-region bundle, so the graph is also 2-vertex-connected. This supplies a simple biconnected Eulerian 14-regular witness that crossing four-cuts genuinely occur in the target class.
+
 ## Spanning-tree identity
 
 For a spanning tree T, each T[Q] is a forest. If it has c_Q components, it has |Q|-c_Q edges. Summing over the four regions, the number of internal T-edges is |V(G)|-Σ_Q c_Q. Since T has |V(G)|-1 edges, the number crossing between regions is Σ_Q c_Q-1. The quotient has no diagonal edges, so these crossing edges all lie in the eight-path set. Taking expectation gives the leverage sum bound. This identity is valid even when a region's induced tree is disconnected; the excess over three counts exactly the additional tree components created inside the regions.
