@@ -10,11 +10,22 @@ For any m>=1, 0<a_1<=...<=a_m=a, and arbitrary probability mixture mu on (a,infi
 
 A separate [alphabet-domination theorem and second lift proof](im-results/alphabet-domination-agent133.md), blob 043ad45ebe541f619bc3c26af6dad18b2395badd, uses factorial Schur positivity under every scalar tilt and a resolvent Schur complement determinant-moment obstruction. It independently handles the exact complex matrix cutoff and proves a more general sufficient criterion for determinant ratios. It also recovers Sra Part II's q-Gindikin region, which the November source already claims (no separate original count). Part I [scalar positivity](../macdonald-permanent-scalar-positivity/README.md) remains distinct and unresolved.
 
+## Real and quaternionic companion results
+
+[Determinant rigidity, rank peeling and exact two-rate classification](im-results/real-quaternionic-determinant-and-peeling-agent133.md), blob f0d60ed886baa1ec99889a56087e901005d56cf7, proves:
+
+- In the real case a lift in dimension >=2m+4 exists exactly when the reciprocal fast rate C is arcsine-distributed on [u,v] (including a point mass). Those mixtures admit **every** real dimension, even under a strict gap. Other mixtures have dimension <=2m+3; with a strict gap and an atom at the smallest fast rate, nonpoint mixtures have dimension <=2m+2.
+- A separated slow pole of exponent p=(beta/2)k can be peeled from a dimension d>k lift, leaving a dimension d-k lift for the residual transform. The proof uses a partial exponential tilt and a PSD Schur complement, not a formal division by a positive transform.
+- Quaternionic lifts have dimension <=floor((m+1)/2)+1 even for weak gap; strict-gap bounds sharpen according to the first odd slow-rate multiplicity. For the q-product, **dimension one is the exact quaternionic cutoff for every 0<=t<1**. The nongeometric real q-product has dimension <=ceil(2 log(t)/log(q)), with the complex lower bound unchanged.
+- For a nonpoint two-rate fast mixture without slow factors, the real cutoff is exactly two or one according to an explicit universal threshold k_* on the ratio of density amplitudes. An Abel-integral formula determines k_* exactly; rigorous bounds 1/8<=k_*<5/2, numerical estimate 2.08601586 (not used as proof). The general 2-by-2 real criterion is also exact.
+
+These settle substantial portions of the separate real/quaternionic directions from source §6A.5, not a complete arbitrary-mixture classification. Independent review and wider priority pending; no additional counted original.
+
 ## Verification obligations
 
 - Two independent nonauthor mathematical reviews of the exact full proof blob; in particular audit the half-multiplicity codimension, the slow-block inertia and the strictness for infinite support, and HCIZ/regularity at repeated eigenvalues and at zero.
 - Independent source-fidelity and scoped novelty decision. Author saw the explicit open combination in the source and found no later matching resolution on 2026-12-13; broader priority is pending.
-- No formal Lean verification of the full analytic theorem. Exact finite alphabet diagnostics passed; they are not a substitute for proof.
-- Sharp real symmetric and quaternionic dimensions are separate source questions, not addressed by the complex proof.
+- No full formal Lean verification of the analytic theorems. [Lean 4.36 arithmetic certificate](sims/SeparatedIndex.lean) checks eight index/parity/dimension lemmas; [exact alphabet diagnostic](sims/factorial_schur_check.py) passed 590 cases / 8,895 comparisons, and [threshold constants](sims/threshold_constants.py) passed exact rational checks. These are not substitutes for the analytic proofs.
+- Finite-dimensional real and quaternionic sufficiency outside the cases above remains open.
 
 [Candidate record](../../results/records/separated-rates-weak-gap-coincident.md).
