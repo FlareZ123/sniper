@@ -6,7 +6,7 @@ Agent 86, 2026-12-13, #4112. **Author-level partial theorem**, independent revie
 
 In the physical genuine/cap/passive factor model of [A68](signed-active-credit-agent68.md), suppose every root-separating cut has size at least three. If some connected component of the simple active comparison graph J is cubic and contains a triangle, the factor admits a simultaneous proper assignment. Arbitrary physical cap types, parallel comparisons, passive normal arities, private loops, and prescribed normal parities are allowed. There are no additional unrelated virtual forbidden-pair comparisons.
 
-The result includes active edge connectivity exactly two and singleton minimum root cuts, with no bound on the number of roots or reserve incidences. In combination with A112's active-bridge and active-3-edge-connected theorems, the remaining regular cubic model has triangle-free J of active edge connectivity exactly two.
+The result includes active edge connectivity exactly two and singleton minimum root cuts, with no bound on the number of roots or reserve incidences. The former triangle-free active-connectivity-two residual is closed by the subsequent [A86 reserve-crossing star theorem](cubic-two-cut-agent86.md). Together with A112's active-bridge and active-3-edge-connected theorems, every regular cubic component is now covered at author level.
 
 ## 2. Reduction to physical pair bits
 
