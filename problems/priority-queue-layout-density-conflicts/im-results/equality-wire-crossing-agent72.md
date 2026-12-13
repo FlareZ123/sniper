@@ -51,6 +51,43 @@ However the only original diamond terminal pair is 1,2: checking the edge list, 
 ```
 and no diamond. For an explicit check, the only triangles in this quotient are 014 and 057; they share no edge. Any diamond would require two triangles sharing an edge. Therefore iterated diamond contractions stop before inferring either 1=5 or 4=7. This exhibits a genuine limit of the preceding no-crossing theorem: replacing forced equality by diamond closure is not sound as a completeness assertion.
 
-## Consequences for issue #4042
+## Theorem 4: a genuine arbitrary equality crossover exists (12 vertices)
 
-The local diamond obstruction is rigorously settled, and Kempe-component invariance holds for every equality gadget. No unrestricted 3-coloring classification follows. The next viable step is to examine more general color-switching/implication components or construct a crossover that changes Kempe component. The eight-vertex gadget gives a concrete test beyond elementary wires. Existing quasipolynomial algorithms and independent review requirements remain unchanged. No external novelty claim is made; independent mathematical review is requested.
+The Kempe obstruction in Theorem 2 is sharp in the qualitative sense: the full grounded-L class **does admit a local unrestricted equality crossover**, so a universal no-crossing theorem for arbitrary forced equalities is false.
+
+Order the vertices 0 through 11 by anchor and take
+```
+H = (10,7,4,3,6,1,11,0,2,5,9,8)
+L = (0,1,2,0,1,3,0,4,2,0,0,0)
+```
+For i<j, ij is an edge iff i>=L[j] and H[i]>H[j]. Equivalently r(i)=2i+2, l(i)=2L[i]+1, h(i)=H[i]+1; these are valid positive integer intervals and weights (a uniform rank shift if desired). The 22 edges are
+```
+03 09 0-10 0-11
+13 14 19
+23 28
+35 38
+45 47 48 49
+57
+67 68 69 6-10 6-11
+10-11
+```
+The alternating terminals are (0,1,2,5), with wires 0=2 and 1=5. Their pairwise nonadjacency follows directly from the edge list.
+
+**Exact forcing proof.** Let c be any proper 3-coloring. Vertices 0 and 6 have the adjacent common neighbors 10,11, so c(0)=c(6)=a, say. The edges 03,67,68,69 imply c(3),c(7),c(8),c(9) are not a. Triangle 238 now forces c(2)=a. If c(7)!=c(9), they are the two colors other than a, and the edges 47 and 49 force c(4)=a. Triangles 149 and 457 give c(1)=c(7) and c(5)=c(9). But vertex 3 is adjacent to 0,1,5, hence would have neighbors of all three colors. Contradiction. Thus c(7)=c(9), and triangles 149 and 457 yield c(1)=c(5).
+
+**Extension proof.** The following explicit proper colorings realize equality and inequality between the two wires:
+```
+same      0,0,0,2,2,0,0,1,1,1,2,1
+different 0,1,0,2,0,1,0,2,1,2,2,1
+```
+Permuting the three color names realizes every assignment of one color to each wire, including all six ordered pairs of distinct colors and all three equal pairs. Thus the exact terminal relation is {(a,b,a,b): a,b in {0,1,2}}. This is a genuine crossover constraint on alternating ground anchors, not just an example of a Kempe-disconnected graph. By Theorem 2, the displayed same/different colorings lie in different Kempe components, even modulo color permutations.
+
+[EqualityCrossover72.lean](../sims/EqualityCrossover72.lean) kernel-checks the universal terminal equality theorem for **every** function Fin 12 -> Fin 3 satisfying the literal geometric edge predicate, plus both proper colorings and their respective terminal patterns. Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true passed five named theorems; dependencies only propext and Quot.sound (the witnesses only propext). Local source Git blob bc9dcf0f4e9324bcb917f3189585aab70cb72f46.
+
+Discovery: maximize a pair of planted proper colorings by taking each left threshold just after the last earlier higher vertex monochromatic in either coloring. Search rank/type mutations requiring each candidate forced pair to be Kempe-connected and strongly connected in the two-list implication digraph for every relabeling in which its color changes. (The implication u->v means f(u)=g(v) and uv is an edge, so switching v to g requires switching u too; if the endpoints were in distinct SCCs, a suitable closed switch set would separate them.) The 24-vertex hit was reduced to the 12 vertices above. The proof is independent of the search and does not rely on any exhaustive minimality claim.
+
+**Scope and open composition problem.** A local crossover does not itself prove NP-hardness for grounded-L representations. Gadgets must be composed with a polynomial-size construction preserving the one-sided horizontal/vertical geometry, the exact port order and all nonedges; the above coordinates provide no such gluing theorem. In particular the four terminal heights descend in anchor order and other gadget vertices can block access from outside. This is a positive local gadget result, complementing (not contradicting) Theorem 1: the two wires are not both elementary diamond wires or chains thereof. The unrestricted fixed-order k=3 question remains open.
+
+## Current conclusion for issue #4042
+
+The diamond-chain obstruction and general Kempe invariant are proved, but the explicit 12-vertex unrestricted crossover resolves the local existence question positively. Geometric gadget composition is now the decisive open obligation; no unrestricted complexity classification or original count follows. Independent mathematical review and external priority assessment remain pending.
