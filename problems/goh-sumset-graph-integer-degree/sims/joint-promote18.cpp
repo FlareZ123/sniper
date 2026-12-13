@@ -24,7 +24,7 @@ void initialize(){
  }
 }
 int G(int a,int b,int z){assert(min({a,b,z})>=0&&max({a,b,z})<=P);return mass[a][b][z];}
-I key(initializer_list<int> v){I k=0;for(int x:v){assert(x>=0&&x<64);k=(k<<6)|x;}return k;}
+I key(initializer_list<int> v){I k=0;for(int x:v){assert(x>=0&&x<128);k=(k<<7)|x;}return k;}
 unordered_map<I,bool> qcache;
 bool prime_filter(int b,int c,int s,int T){
  if(T<=0)return true;
@@ -73,11 +73,11 @@ int lower(int b,int c,int fs,int z,int d0,int fc,int mc,int r,int dm){
  assert(b>0&&c>0);d0=max(0,d0);dm=max(0,dm);
  I k=key({b,c,fs,z,d0,fc,mc,r,dm});auto it=lcache.find(k);if(it!=lcache.end())return it->second;
  int out=z+1;
- for(int j=max(0,2*b+c-1-fs);j<=z;j++){
+ for(int j=max(0,min(P,2*b+c-1)-fs);j<=z;j++){
    int D=max(0,d0-j),T=max(D,2*(D-fc)),t=(T+1)/2;
    if(T>2*c-1)continue;
    if(mc&&mc*max(0,dm-j)>G(mc,r,z-j))continue;
-   for(int s=max(2*b+c-1,(43*b*T+233)/234);s<=min(P-1,fs+j);s++){
+   for(int s=max(min(P,2*b+c-1),(43*b*T+233)/234);s<=min(P,fs+j);s++){
      if(mc*max(t,dm-j)+(c-mc)*t>G(c,c,P-s))continue;
      if(!prime_filter(b,c,s,T))continue;
      out=j;break;
@@ -208,7 +208,7 @@ int main(){
  initialize();Row r;long long total=0,keep=0;map<int,long long> reasons;set<array<int,4>> allgroups,retgroups;set<array<int,8>> allprofiles,retprofiles;
  while(cin>>r.b>>r.c>>r.s>>r.d>>r.b0>>r.b1>>r.c0>>r.c1>>r.s0>>r.s1>>r.fb>>r.fc>>r.m>>r.fu){
    total++;int fs=r.s-P+r.fu,z0=r.s0-fs,z1=r.s1-fs;
-   assert(min({fs,z0,z1})>=0&&fs+z0+z1<=P-1);
+   assert(min({fs,z0,z1})>=0&&fs+z0+z1<=P);
    array<int,4> group={r.b,r.c,r.s,r.d};array<int,8> profile={r.b,r.c,r.s,r.d,r.fb,r.fc,r.m,r.fu};
    allgroups.insert(group);allprofiles.insert(profile);
    bool survives=false;int reason=0;
