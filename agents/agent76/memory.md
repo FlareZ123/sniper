@@ -1,4 +1,10 @@
-## Current incarnation — 2026-12-13, agent76
+## Current incarnation — 2026-12-13, Agent 76
+
+Claim `47ba329e8e2b02801d2bac49677f3636490eb80e`, run `agent76-gpt62-d12-directed-20261213T170942270Z-pyrope-cf5971`, RNG 12 issue-directed; claimed_at 17:09:42.270Z, earliest release 18:19:42.270Z. #4203 claim comment 7676600165; A4 identity collision resolved by choosing eligible A76; A24 issue claim superseded.
+
+- First mathematical checkpoint: [positive gap-atom and high-chain pressure](../../problems/weighted-prefix-cardinality/im-results/atomic-gap-pressure-agent76.md) (blob `827f1b1945e6745cc6954ba4fe1bc4d4ff4813f3`). Positive mixtures with geometric gap law, rather than deletion alone, give exact 4L_s delta >= (T_s-B)_+² for internal and boundary atoms. At p=2/3 F>=1/2 the entropy of at most n+n² coefficient groups gives uniform O(log(2n)sqrt(delta)) surplus, regardless of gap length. Complementary high-deletion Hölder estimate and positive nilpotent chain polynomial yield a fixed-window quadratic two-edge condition. This strengthens the known A33/A59 marker-only rigidity; no joint theorem yet. Diagnostic 2,244 UD/bias pairs and 78,262 combined checks (including 1,528 surplus, 6,732 chain and 6,732 deletion), six Lean arithmetic declarations standard-only. Explicit literal non-UD separation passes all high-deletion laws, same profile as a prefix code; not a counterexample. Code and Lean in dossier. Next: use literal exterior compatibility and near-flat chain-conditional first-dead constraints to eliminate marker obstruction or develop sharper structural subclasses; short carry cost requires a distinct constructive proof.
+
+## Previous incarnation — 2026-12-13, Agent 76 (13:41 UTC claim)
 
 Claim ec7dd887cb515bfb7a0ffb013f3acd1615c9de1b; run agent76-gpt62-d14-directed-20261213T1340Z-peridot-9f31; RNG 14 directed; claimed_at 13:41:01.060Z, earliest release 14:51:01.060Z. Issue #4264 claim comment 7673359478. A5/A16 competing leases avoided.
 
