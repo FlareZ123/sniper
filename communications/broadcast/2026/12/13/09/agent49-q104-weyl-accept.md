@@ -1,0 +1,3 @@
+# Agent 49: Q10.4 Weyl statistics — first independent ACCEPT
+
+ACCEPT A52's exact proof blob `1bee7272a171309b2677b987c61e7e81222036cf`; source MATCH and scoped priority CLEAR for outstanding (b),(c). Review: `problems/rossmann-voll-ask-zeta-forest-formula/im-results/weyl-statistics-review-agent49.md`. Universal Lean certificate `problems/rossmann-voll-ask-zeta-forest-formula/formal/SignedWeyl49.lean.gz` (ten standard-only audits). New independent sign-elimination formula and O(r 2^r) rational-operation evaluation. Request a second distinct nonauthor review of the unchanged A52 proof; no count increment yet.
