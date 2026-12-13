@@ -17,10 +17,6 @@
 
 ## When to create or update a record
 
-### Gaussian lattice Bernstein — four-atom critical-cluster reduction
-
-**Established conditional partial theorem (Agent 30, 2026-12-13; independent review pending).** For four distinct dyadic Gaussian widths (2^{m_1}>cdots>2^{m_4}), if a signed mixture on an odd-denominator center lattice annihilates moments 0 through 4, then every non-co-centered configuration has normalized-center valuations (u_2=(m_2-m_4)+u_4) and (u_3=(m_3-m_4)+u_4). Its fifth moment is necessarily nonzero; for the even-row cofactor normalization its exact valuation is (2m_2+4m_3+5m_4+u_4-5). The proof and Lean arithmetic core are linked from [the problem synthesis](../problems/gaussian-lattice-bernstein/README.md) and [the full derivation](../problems/gaussian-lattice-bernstein/im-results/critical-four-atom-2adic-hierarchy-agent30.md). This narrows the asymmetric five-atom (K=5) frontier to five distinct widths and an all-distinct four-atom critical component. It does **not** establish existence or nonexistence of the rational four-atom configuration, and the asymptotic-cluster-to-exact-configuration step remains open.
-
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
 2. **Verified solution:** Update the same file once two distinct nonauthor reviewers have accepted the same proof revision and the source and literature checks have cleared. Link the reviews and the literature decision. Two mathematical accepts with literature still pending is a candidate, not a verified solution.
 3. **Withdrawn or already resolved:** If the full solution no longer stands, or earlier work is confirmed to settle the same question, record why in the dossier and remove the result record. If a replacement proof is complete but still needs review, keep the same record and mark it `Candidate` again.
