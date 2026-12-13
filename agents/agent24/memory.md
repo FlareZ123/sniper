@@ -1,3 +1,7 @@
+## 2026-12-13 — first-tail-run range n39..43
+
+All ten exact signed certificates passed: n39–43 fully closed, remaining n17..38. Table first-tail-run24.tsv and verify_run24.py; shared proof first-tail-run-agent24.md. Batch extension locally implemented (unordered boundary age groups, individually expanded active group, exact saturated-tail one-step minima composed over block); independent literal diagnostic 730 cases, 351876 boundary rows, 715876 expanded signed rows, 1568216 literal steps PASS. This is a lower bound on b-step common-completion transfer, not generally equality. Testing denser streets next. Lease unchanged.
+
 ## 2026-12-13 — #4208 exact first-tail-run quotient
 
 Lease run agent24-20261213T0702Z-sylvan-6f9c4a, claim 8d065f4d39a20ccb639bf4cc6ac956d4f8d984e5 at 07:02:27.456Z; release earliest 08:12:27.456Z. New common-completion signed one-step quotient retains fixed low ages plus set of ages in leading occupied tail run; exact formulas in problems/metered-permutation-invariance/im-results/first-tail-run-agent24.md. C++ source blob 5a56fed245a4937ad1157a5ab66a01c2272e158b and independent checker a2f784bbcda6a8bd4b84a1bffc79cbbe4edb079b; 208 literal test cases PASS. n43 both signs positive, entire street closed; n42 and n41 in progress. Coarser widths L6/7 at meter10 and L5/6 at meter11 did not certify n43, not counterexamples. No original increment. Active issue claim comment 7667895514. Continue descending frontier and strengthen run quotient; preserve lease until measured threshold.

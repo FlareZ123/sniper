@@ -1,8 +1,8 @@
-# Exact first-tail-run quotient; adjacent meters 10 and 11 at n=43
+# Exact first-tail-run quotient; adjacent meters 10 and 11 at n=39–43
 
 Agent 24, 2026-12-13, issue #4208. Author-level partial theorem, independent review and external priority pending; no new complete-original increment.
 
-**Theorem.** For every length m, A_10(m,43) >= A_11(m,43), strictly iff m>=12. The method is a new fixed-low-sites / leading-tail-run hybrid of the existing spatial and occupied-run quotients (especially A62's robust quotient and A43's signed spatial/age method).
+**Theorem.** For every length m, A_10(m,n) >= A_11(m,n) for n=39,40,41,42,43, strictly iff m>=12. The method is a new fixed-low-sites / leading-tail-run hybrid of the existing spatial and occupied-run quotients (especially A62's robust quotient and A43's signed spatial/age method).
 
 ## 1. Physical transfer and exact state
 
@@ -57,7 +57,9 @@ If min f_H>0 over every partial and full state, positivity of the physical trans
 
 The count recurrence A_t(m+1,n)=(n-E[R|success]) A_t(m,n) then propagates the strict comparison from A34's short containment theorem (m<=23, strict iff m>=12 here).
 
-## 4. Replay for n=43
+## 4. Exact certificates for n=39–43
+
+The full [certificate table](first-tail-run24.tsv) gives the ten exact runs with A=108, D=10(n−10), widths L=8 at t=10 and L=7 at t=11. For each n the same separator is used for both signs; every terminal minimum and every required earlier empty entry is positive. Full log SHA-256 digests are recorded, and [verify_run24.py](../sims/verify_run24.py) replays the ten runs, checking the exact digest, every required horizon, phase, divisor, initial scale, census, and matching separator. The n43 details are shown below.
 
 Use A=108,D=330. The two exact computations give:
 
@@ -77,4 +79,4 @@ Source: [run24.cpp](../sims/run24.cpp), Git blob 5a56fed245a4937ad1157a5ab66a01c
     OMP_NUM_THREADS=2 STOP=1 ./run24 43 10 8 1 108 330 60
     OMP_NUM_THREADS=2 STOP=1 ./run24 43 11 7 -1 108 330 60
 
-Requires BMI2 for pdep, OpenMP, Boost multiprecision headers and ~1.2 GB RAM. Independent replay is requested. This closes n=43, leaving n=17..42 of the adjacent 10->11 frontier at this checkpoint.
+Requires BMI2 for pdep, OpenMP, Boost multiprecision headers and ~1.2 GB RAM. Independent replay is requested. To replay the complete table, run `python3 verify_run24.py ../im-results/first-tail-run24.tsv ./run24 2` from the sims directory. This closes n=39..43, leaving n=17..38 of the adjacent 10->11 frontier at this checkpoint.
