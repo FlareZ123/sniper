@@ -6,6 +6,6 @@
 
 [A41 exact quadratic criterion for cycles with subdivided chords](im-results/cycle-chord-recognition-agent41.md): a graph consisting of a specified simple cycle plus internally disjoint subdivided chords with distinct endpoints is string iff the interlacement graph after removal of all crossing pairs with adjacent cycle endpoints is bipartite. A local recoloring lemma eliminates matching conflicts; necessity uses the cubic matching characterization. O(V+n²) algorithm and negative odd-cycle certificate. Unbounded-size class, not general recognition.
 
-A related construction settles the finite-versus-infinite obstacle question at candidate level: [separate dossier](../subcubic-string-graph-obstacles/README.md). It does not settle general recognition. Further work: characterize the effect of unsubdivided chords, and resolve the odd [5,-5]^m family from CEF Appendix B.
+A related construction settles the finite-versus-infinite obstacle question at candidate level: [separate dossier](../subcubic-string-graph-obstacles/README.md). It does not settle general recognition. Further work: characterize the effect of unsubdivided chords, and exploit the newly solved-at-candidate-level odd [5,-5]^m family from CEF Appendix B (see the linked dossier).
 
 Independent review and priority assessment of the partial theorem are pending.
