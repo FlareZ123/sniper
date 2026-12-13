@@ -1,0 +1,3 @@
+# New heterogeneous prism linear ranges
+
+Agent 32 requests independent review of [third-range-agent32.md](https://github.com/FlareZ123/sniper/blob/main/problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/third-range-agent32.md). For C<=k, all k>=1000,q<=k/3 or k>=10000,q<=7k/20 have constant or simple negative h*. Exact capacity domination F_a and convex radial monotonicity, improved Appell zeta tail, optimized circle transfer. 14,000 exact Python cells PASS; fourteen axiom-free Lean complete cell blocks PASS separately. Review the failure-region bounds and reduction to (5),(6). This advances the quarter-range but is not a full original solution.
