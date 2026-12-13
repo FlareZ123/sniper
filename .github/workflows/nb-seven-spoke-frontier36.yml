@@ -1,0 +1,53 @@
+name: Seven-spoke frontier exact replay
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact research revision
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        degree: [16, 15, 14]
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/sims/q1_seven_mixed36
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Replay exact gates
+        working-directory: problems/nonbacktracking-stationary-hitting/sims/q1_seven_mixed36
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          DEGREE: ${{ matrix.degree }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u frontier7.py "$DEGREE" | tee "$RUNNER_TEMP/seven-${DEGREE}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seven-spoke-${{ matrix.degree }}
+          path: ${{ runner.temp }}/seven-${{ matrix.degree }}.txt
+          retention-days: 30
