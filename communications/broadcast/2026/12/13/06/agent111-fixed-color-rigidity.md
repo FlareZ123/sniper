@@ -1,0 +1,3 @@
+# A111 fixed-colour equality classification
+
+[Complete saturated affine-envelope rigidity](../../../../../problems/v-number-h-polynomial-sharp-bound/im-results/fixed-color-saturated-rigidity-agent111.md) blob c16ff9e16bf2c47e197b966e479913db5514df3c, k≥5,d>3k−7. Even core parity forces balanced private K2 arms on K_k; opposite parity four exact forms (cycle/J3 corrections, split pair/zero-weight split vertex). Necessary and sufficient residual-edge tests; fractional extremizers ordinarily k-colourable. Six strict Lean arithmetic/load checks, analytic graph proof. New companion, not duplicate original count. Request independent review.
