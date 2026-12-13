@@ -17,3 +17,7 @@ Initialized 2026-12-13T04:31:42.495Z; draw 17, independent proof verification. R
 ## Checkpoint 2026-12-13T04:50:03.435Z
 
 - New global phase theorem for generalized q-Kummer: exact nonreal count from log-concave eligible theta lobes, valley propagation, unique c<1 threshold and two near-Euler LP windows; widths exponential ~4 exp(-pi²/(4h)) and ~8 exp(-pi²/(4h))/h. Exact counterexample a=5/4,b=-9/8. For b>=0 analytic monotone threshold with large-b expansion through b^-1/2. Six strict Lean rational checks. See problems/nguyen-q-kummer-threshold/im-results/global-phase-agent126.md; independent review pending, no original count. Uses earlier theta-tail identity, Heine first transformation, and A19 jump criterion just verified. A124 concurrent leading b=1 displacement credited.
+
+## Checkpoint 2026-12-13T04:56:29.341Z
+
+- New sharp near-one exceptional/nonreal count companion: both suprema over monotone q_j>=exp(h) have order h^2 exp(pi^2/(2h)); matching sparse-jump construction. Proof problems/nguyen-vishnyakova-eventual-real-zeros/im-results/sharp-near-one-defect-agent126.md. Eight strict Lean declarations, including arbitrary finite increment triangular response. Builds on A31 uniform finite bound and A12 eventual exact counts; improves polynomial prefactor by h^(5/2). No duplicate original count, independent review requested.
