@@ -82,6 +82,41 @@ theorem no_mutual_tag_bound
   have hp := no_mutual_sparse_path_site pathSites E hpathBound hSparse hallZero hnotFour
   omega
 
+/-- In the no-mutual case, a zero-path configuration has E=4. -/
+theorem no_mutual_zero_path_forces_E_four
+    (pathSites E : Nat)
+    (hzero : pathSites = 0)
+    (hSparse : E <= 5)
+    (hallZero : pathSites = 0 -> E % 2 = 0 /\ 4 <= E) :
+    E = 4 := by
+  obtain ⟨heven, hmin⟩ := hallZero hzero
+  omega
+
+/-- At most two mutual pairs can occur in an E<=5 site mask. -/
+theorem at_most_two_mutual_pairs
+    (B E : Nat)
+    (hSparse : E <= 5)
+    (hMutualIncidences : 2 * B <= E) :
+    B <= 2 := by
+  omega
+
+/-- In the no-mutual case, every nonexceptional configuration has at least
+    two unmatched tags. The only exception is P=0,E=4. -/
+theorem no_mutual_tag_bound
+    (pathSites E siteTags : Nat)
+    (hSparse : E <= 5)
+    (hallZero : pathSites = 0 -> E % 2 = 0 /\ 4 <= E)
+    (hNonexceptional : pathSites ≠ 0 ∨ E ≠ 4)
+    (hpathTags : 2 * pathSites <= siteTags) :
+    2 <= siteTags := by
+  by_cases hp : pathSites = 0
+  · have heq := no_mutual_zero_path_forces_E_four pathSites E hp hSparse hallZero
+    rcases hNonexceptional with hP | hE
+    · exact False.elim (hP hp)
+    · exact False.elim (hE heq)
+  · have hpPos : 1 <= pathSites := by omega
+    omega
+
 /-- Four-unit projection with one or more mutual pairs. -/
 theorem projection_from_four_tags
     (N oddSites siteTags : Nat)
