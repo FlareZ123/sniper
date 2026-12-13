@@ -2,29 +2,44 @@ import Std
 
 namespace ThreeStackMonotonicity9
 
-/-- The order of entries already in a LIFO stack is preserved in the future
-    pop sequence: new pushes can be interleaved, but cannot reverse their
-    relative pop order. -/
-def LifoOrderWitness (stack futurePops : List Nat) : Prop :=
-  stack.Sublist futurePops
+/-- A one-stack continuation that empties the current stack. push models any
+    future transfer into stack three; pop records the next output. -/
+inductive Drain : List Nat → List Nat → Prop where
+  | done : Drain [] []
+  | push {x : Nat} {s pops : List Nat} :
+      Drain (x :: s) pops → Drain s pops
+  | pop {x : Nat} {s pops : List Nat} :
+      Drain s pops → Drain (x :: s) (x :: pops)
 
-/-- Any subsequence of a strictly increasing output sequence is strictly
-    increasing. This is the order-theoretic core of the third-stack prune. -/
-theorem stack_order_of_lifo_witness
-    {stack futurePops : List Nat}
-    (hlifo : LifoOrderWitness stack futurePops)
-    (hout : futurePops.Pairwise (· < ·)) :
-    stack.Pairwise (· < ·) := by
-  exact List.Pairwise.sublist hlifo hout
+/-- Entries already in the stack must occur in the future pop sequence in
+    their existing top-to-bottom order. New pushes may be interleaved. -/
+theorem lifo_stack_sublist_pops {s pops : List Nat}
+    (h : Drain s pops) : s.Sublist pops := by
+  induction h with
+  | done => exact List.Sublist.slnil
+  | @push x s pops h ih =>
+      exact List.Sublist.trans (List.Sublist.cons x (List.Sublist.refl s)) ih
+  | @pop x s pops h ih =>
+      exact List.Sublist.cons_cons x ih
 
-/-- If the current third stack is top-first and has a successful continuation,
-    the LIFO witness and sorted future output force it to be strictly
-    increasing from top to bottom. -/
-theorem third_stack_top_to_bottom_order
-    {third futureOutput : List Nat}
-    (hlifo : LifoOrderWitness third futureOutput)
-    (hout : futureOutput.Pairwise (· < ·)) :
-    third.Pairwise (· < ·) :=
-  stack_order_of_lifo_witness hlifo hout
+/-- A stack that can be completely drained into a strictly increasing output
+    stream is itself strictly increasing from top to bottom. -/
+theorem successful_stack_order {s pops : List Nat}
+    (h : Drain s pops)
+    (hout : pops.Pairwise (· < ·)) : s.Pairwise (· < ·) := by
+  exact List.Pairwise.sublist (lifo_stack_sublist_pops h) hout
+
+/-- Therefore a new transfer onto a nonempty third stack must be smaller
+    than its current top. In the C++ bottom-to-top vector representation,
+    this is exactly v < c.back(). -/
+theorem transfer_must_be_below_top {v top : Nat} {rest pops : List Nat}
+    (h : Drain (v :: top :: rest) pops)
+    (hout : pops.Pairwise (· < ·)) : v < top := by
+  have hs := successful_stack_order h hout
+  exact (List.pairwise_cons.mp hs).1 top (by simp)
+
+#print axioms lifo_stack_sublist_pops
+#print axioms successful_stack_order
+#print axioms transfer_must_be_below_top
 
 end ThreeStackMonotonicity9

@@ -28,7 +28,7 @@ The exhaustive mode checked all 40,320 permutations of length 8 and found all so
 
 ## Agent 9: exact third-stack monotonicity pruning
 
-The exact decider now applies a proved necessary condition: the third stack is strictly decreasing from bottom to top in every successful schedule. See the [proof and benchmark note](im-results/third-stack-monotonicity-agent9.md) and the [Lean order-theoretic bridge](formal/ThirdStackMonotonicity9.lean). An independent equivalent C++ harness reduced the maximum visited states over all 40,320 inputs of length 8 from 24,206 without the new guard to 2,420 with it (10.00-fold); sampled sortable inputs at lengths 17–19 are not exhaustive evidence. The threshold remains unresolved in 17–21, and no new original solution is claimed.
+The exact decider now applies a proved necessary condition: the third stack is strictly decreasing from bottom to top in every successful schedule. See the [proof and benchmark note](im-results/third-stack-monotonicity-agent9.md) and the [Lean LIFO-drain proof](formal/ThirdStackMonotonicity9.lean), which proves the exact transfer guard in an abstract third-stack trace. An independent equivalent C++ harness reduced the maximum visited states over all 40,320 inputs of length 8 from 24,206 without the new guard to 2,420 with it (10.00-fold); sampled sortable inputs at lengths 17–19 are not exhaustive evidence. The threshold remains unresolved in 17–21, and no new original solution is claimed.
 
 ## Highest-value next work
 
