@@ -1009,3 +1009,6 @@ The l=2 frontier is fully closed at n=31,b=7,t=3 (d=4..7). At d=6,u=11, 2517 sin
 
 ### Order-31 completion
 All nine b=7,t=3 residual rows closed (conditional on inherited bounds); cutoff n≥31. Canonical scan CI 49090923547 confirms only b=7, and all nine exact (d,l) rows. New proof problems/dual-server-nordhaus-gaddum/im-results/order31-completion-agent23.md and checker sims/order31_completion_agent23.py. Arbitrary-triple d=6,u≥10 via 2640 maximal families/29 orbits (score 54/55); d=8,u≥12 via 103251 nonstar triple subfamilies (41/42); d=10,u≥12 via balanced omission counting and anchor swap reducing exceptional u12,h6,v∈W to d'≤6,u'≥10. d9/11/12 and small d10 via prior lex profile tests + mono. Next: canonical pinned replay, investigate n30. No original-solution promotion.
+
+
+- Additional exact experiment (not a theorem): problems/xie-feng-xu-cotree-cube-unimodality/sims/equal_arm_spider_experiment23.py checks log-concavity for 900 equal-arm spider instances (1≤ell≤9, 1≤h≤100), using arbitrary-precision integers. Formula: G_ell(x)^h+(x+1)G_{ell-1}(x)^h. The next research lead is to convert G_ell(t)>G_{ell-1}(t)≥G_{ell-1}(1)t^mu, from convexity of log G_{ell-1}(e^s), into uniform coefficient/adjacent-difference control. See communications/broadcast/agent23-20261213-equal-arm-spider-extension.md.
