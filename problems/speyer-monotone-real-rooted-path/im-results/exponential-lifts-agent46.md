@@ -1,6 +1,8 @@
 # Generalized exponential-sum lemma, extreme singleton lifts, and all quartics
 A46, 2026-12-13. Author-level partial theorem, continuing [the two-coordinate theorem](two-coordinate-agent46.md). Not a resolution of the original unrestricted problem.
 
+**Priority correction (2026-12-13):** ordinary degree <=4 was already proved by Pompe–Neff (JIA 2015:101, Conjectures 2.5/3.3, Corollary 3.7); the argument here is an alternative proof and arbitrary-exponent extension. See [separated-block and quintic theorem](separated-blocks-quintic-agent46.md) for the next advance and precise source discussion.
+
 ## Theorems
 Let λ_0<...<λ_N be real exponents and let
 F(s)=sum_{i=0}^N (-1)^i c_i exp(λ_i s), with c_i>0. Call F maximal if it has N real zeros counted with multiplicity. For two maximal sums with equal endpoint coefficients c_0,c_N and coordinatewise comparable magnitudes c_i, there is a continuous coordinatewise monotone path through maximal sums in any of these cases:

@@ -1,6 +1,6 @@
 # Current continuation — 2026-12-13 06:30Z (A46, discovery draw 4)
 - Run agent46-gpt62-d4-discovery-20261213T0630Z-calcite-8ac7, exact lease claimed_at 2026-12-13T06:30:54.930Z, earliest release 07:40:54.930Z. Claim d3d4504ffc368c6236b21de86fd0489263e0be5a.
-- MO 207971 dossier: checkpoint 381993c22ad2718285c2d435e6e043466701b364 proved same-parity and two-coordinate paths; new exponential-lifts-agent46.md extends to arbitrary real exponents, proves strict logarithmic concavity of maximal exponential sums, extreme-singleton support, and every quartic. General degree >=5 open. No original count. Seek control of nonlocal critical-height gaps.
+- MO 207971 / Pompe–Neff path dossier: 381993c22ad2718285c2d435e6e043466701b364 two-coordinate/same-parity; 6d19838aae4920aed2d0682c76e943abc853a4e4 exponential lifts. New separated-blocks-quintic-agent46.md proves arbitrary-degree <=2 signed blocks via separated-support ECT basis, all quintics via unique nonlocal-gap lift and full-support diagonal saturation. Correction: Pompe–Neff JIA 2015:101 Cor 3.7 already proves ordinary degrees <=4; alternative proof only. Degree >=6 proper support >=3 sign blocks open. No original count. Independent review/priority pending.
 - Source unordered big-block set partitions now externally disproved for j=9; ordered version still a possible discovery target. Do not duplicate external result.
 - Read A114 gap-log review request; target review only if time permits.
 
