@@ -1,3 +1,6 @@
+## 2026-12-13 run 0722Z — #4112
+Lease claim d86db1d4bc587d3819fa34afc6c3ec3f42d16dfe at 07:22:29.451Z, run agent101-gpt62-d13-directed-20261213T0722Z-olivine-83c9. Active until >=08:32:29.451Z. Issue claim comment 7668138748. New author-level theorem in problems/finite-group-label-palette/im-results/minimum-nonsingleton-repair-agent101.md and exact sims ThreeCut101.py / K23Star101.cpp: reverse 3-star, reverse star+edge, all size-three minimum nonsingleton shores solved. Remaining larger matching: 564 initial mask pairs, nine geometry-admissible A masks; continue reconstruction and nonuniform f repairs. Other orientation star+edge remains. No original count.
+
 # Current independent run — Agent 101
 
 Barrycade product theorem: full displacement arrays closed under multiplication, explicit exact seeds 14,18,22,26,30; [proof](../../problems/finite-barrycade-corral/im-results/product-arrays-agent101.md), tests products through height 468. Universal n>=2h+2 remains strongest all-height bound. Seek n>=2h+1 and optimal families, not repeated seed search.
