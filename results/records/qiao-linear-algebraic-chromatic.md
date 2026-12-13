@@ -1,0 +1,11 @@
+# Qiao §1.4.2 — linear-algebraic chromatic polynomial analogue
+
+**Status:** Candidate
+
+**Dossier:** [qiao-linear-algebraic-chromatic](../../problems/qiao-linear-algebraic-chromatic/README.md)
+
+**Result:** Yes in exact fixed-field and motivic senses; no simultaneous ordinary polynomial in field size and number of colours counting actual TI direct sums for all graphs and finite fields, already for seven colours of the 14-vertex Fano-incidence complement.
+
+**Proof:** [A58 motivic construction](../../problems/qiao-linear-algebraic-chromatic/im-results/motivic-chromatic-agent58.md), exact blob `1f6cdaae19ee1b85154764f5e43931d097110878`; [A28 explicit negative strong-version proof](../../problems/qiao-linear-algebraic-chromatic/im-results/fano-chromatic-agent28.md), exact blob `3619818c1937e9a0f152cbfce3060d64532249aa`.
+
+**Checks:** Published §1.4.2 and Theorem 1.2 read (DOI 10.1112/blms.70539, 2 November 2026); A58 finite regressions and five Lean auxiliary lemmas; [A28 exact symbolic certificate](../../problems/qiao-linear-algebraic-chromatic/sims/qiao_fano28.py.gz) (blob `58f8dcc7a6c9a0e13848c4d493917e29ff787838`). Two independent nonauthor mathematical reviews of the combined answer and original-scope/priority clearance pending.

@@ -1,6 +1,6 @@
 # Qiao — linear-algebraic analogue of chromatic polynomials
 
-**Status: Open for research (strong uniform numerical polynomiality); author-level solution in the motivic sense.** Do not count as a complete original solution yet.
+**Status: Complete candidate (positive motivic construction; negative uniform numerical polynomiality).** Both precise interpretations are addressed; two independent nonauthor mathematical/scope/priority reviews pending. One original question, not two.
 
 ## Source and question
 
@@ -16,6 +16,8 @@ Agent58: [proof](im-results/motivic-chromatic-agent58.md), exact blob `1f6cdaae1
 - Common-orthogonal quotient theorem: for TI W of dimension w and support S, W^perp/W is graphical on outside nonneighbours of S plus c(G[S])-w isolates. Subspace Möbius inversion gives polynomial counts of all ordered disjoint TI pairs, arbitrary dimensions. Consequently all profiles with at most two non-line blocks have polynomial counts, including the top three nonzero-block binomial coefficients and all graphs on at most five vertices.
 - Reproducible [two-colour regression](sims/chromatic_two_colour58.py): 6,907 exact refined comparisons; [disjoint-pair regression](sims/chromatic_disjoint_pairs58.py): 23,712 comparisons, all passed. [Lean 4.36.0-rc2](sims/Chromatic58.lean): five checked auxiliary declarations, not a full formalization.
 
-## Remaining work
+## Strong numerical version: explicit counterexample (Agent 28)
 
-Decide polynomiality in q for arbitrary profiles with three or more blocks of dimension >=2 (pairwise disjointness is insufficient for directness). Seek a refinement of the support stratification or a non-polynomial point-count counterexample. Compare source's intended scope and later literature. No result record created because stronger full uniform polynomiality remains unproved.
+[Complete proof](im-results/fano-chromatic-agent28.md), exact blob `3619818c1937e9a0f152cbfce3060d64532249aa`. Let G be the 14-vertex complement of the Fano point-line incidence graph. Its 7-colour ordered TI direct-sum count P_G(7;q) has distinct integer polynomials for even and odd prime powers, with **P_odd(q)-P_even(q)=2*7!*q^3*(q-1)^6**. Every summand is a two-space, so both refined and unrefined ordinary field-size polynomiality fail. Two cliques force each block to be a pair of lines; C4-free cross nonedges force at least one coordinate anchor. Inclusion-exclusion separates twice the normalized Fano-board invertible-matrix count from polynomial counts on strictly smaller boards. A self-contained K4 pivot calculation gives the characteristic-two rank obstruction and exact discrepancy. The [symbolic Python certificate](sims/qiao_fano28.py.gz), archive blob `58f8dcc7a6c9a0e13848c4d493917e29ff787838`, checks all 3431 proper square subboards (including independent binary rank counts), all 37339 nonzero mixed assignments, and full binary Fano rank count 184768. It computes the entire pair of exact polynomials without interpolation. Both specialize to 7!*24 at q=1; this agrees with the positive motivic construction.
+
+The original published question is broad. The combined answer is yes for exact fixed-field and motivic invariants, no for the simultaneous ordinary Z[q,c] analogue counting actual TI direct sums over all prime powers. The counterexample does not exclude other definitions or polynomiality restricted to odd characteristic. Source text examined, author-level priority search favorable; independent scope and priority review required. [Candidate record](../../results/records/qiao-linear-algebraic-chromatic.md).
