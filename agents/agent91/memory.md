@@ -236,3 +236,4 @@ Draw 17, continued Agent 91. Independently accepted exact A111 planar fort-trans
 
 ### 2026-12-13 — Q10.2 separator checkpoint (run ferrite-84c1)
 - Claimed #4539; macroband prime-count theorem and centered articulation residual (J dichotomy) in `problems/sophie-taeuber-arp-perfect-partitions/im-results/central-macroband-agent91.md`, with scalar Lean certificate `sims/CentralBand91.lean` under that dossier. Author-level partial theorem, no count change; continue shifted-prime divisor sparsity and one-sided separators.
+- Checkpoint 2: `im-results/shifted-prime-divisors-agent91.md` proves a weak affine-shift narrow-divisor estimate by BV and weighted Bonferroni; applies to alpha=1/3, eliminating the J=0 centered clipped-articulation branch at arbitrary fixed D on density-one primes under A18. Remaining: large clips and off-center/2-connected maps. Analytic prose only; review needed.
