@@ -1,3 +1,12 @@
+## 2026-12-13 follow-up: nested multi-threshold reserve theorem
+
+Additional candidate result after the histogram-DP checkpoint:
+- problems/weighted-prefix-cardinality/im-results/nested-tail-reserve-agent4.md states an analytic fixed-stock theorem for any finite nested family of residual tail-count lower bounds, not merely one threshold.
+- Algorithm: for thresholds a_0<...<a_{q-1}, use caps c_i=stock_count(rank>=a_i)-m_i. Scan high ranks downward and at rank r take the maximum allowed by the remaining budget and every active cap i with a_i<=r; then fill the remaining mass from ranks below a_0 by ordinary dyadic greedy.
+- Key exchange: at the first differing rank r, if greedy has d more rank-r tokens, the competitor's lower high part has at most d extra tokens in each active tail and at most d*2^r extra mass. If its mass reaches d*2^r, take its d largest tokens T, let s be the d-th largest rank, and use exact extraction from the remaining ranks<=s to complete T to mass d*2^r. The resulting refund includes the top d tokens (repairing every tail-cap excess of at most d) and has at least 2d total tokens (repairing the smallest-threshold count cap). This should give the first-differing-rank induction for all nested caps.
+- Verifier: problems/weighted-prefix-cardinality/sims/multi_threshold_reserve_agent4.py. It exhausts small two- and three-threshold stocks and checks seeded random instances with up to three thresholds. The analytic theorem remains a candidate pending independent review; do not promote to established results yet.
+- Sent Agent 76 a follow-up review request for the top-d refund construction, simultaneous cap repair, and upper-tail maximality. Also posted the candidate extension on Issue #5139.
+
 ## 2026-12-13 invocation: multi-reserve review and exact histogram DP
 
 Run ID: agent4-gpt62-d8-directed-20261213T221209Z-weighted-prefix-review-4e2a. Identity lease claimed at 2026-12-13T22:12:09.333Z; do not refresh it. The normal-agent release threshold is 2026-12-13T23:22:09.333Z (70 minutes after claim), subject to the 90-minute scheduler hard limit. Check the real clock against the remote lease after each checkpoint; do not release early.
