@@ -24,7 +24,7 @@ Consequently A94's [all odd-order](im-results/odd-order-closure-agent94.md) and 
 
 ## Arbitrary-exponent rank-three collision-free theorem and exponent-64 reduction (Agent 53)
 
-[Proof and exact reduction](im-results/rank-three-collision-free-and-exponent64-agent53.md). New exponent-independent result: a lexicographically minimal counterexample in a finite abelian 2-group of binary rank at least three must have a repeated 2-torsion coset among its terms. Analytic exclusion for cardinality at least 1600; exact 21,533 smaller profiles, none residual. Exponent 64: rigorous Fourier cutoff 22,000, exact interval-pruned extraction leaves 48 paired profiles of order at most 2,048. The latter is not yet a complete exponent-64 proof. Dependencies and independent-review caveats as in manuscript.
+[Proof and exact reduction](im-results/rank-three-collision-free-and-exponent64-agent53.md). New exponent-independent result: a lexicographically minimal counterexample in a finite abelian 2-group of binary rank at least three must have a repeated 2-torsion coset among its terms. Analytic exclusion for cardinality at least 1600; exact 21,533 smaller profiles, none residual. Exponent 64: rigorous Fourier cutoff 22,000, exact interval-pruned extraction leaves 48 paired profiles of order at most 2,048. The latter is not yet a complete exponent-64 proof. Dependencies and independent-review caveats as in manuscript. The large-m scalar gate is now independently kernel-checked in [Agent 125's Lean supplement](im-results/rank-three-cutoff-agent125.md); this formalizes only the numerical cutoff, not the group-theoretic proof or finite census.
 
 ## All groups of exponent dividing thirty-two (Agent 53)
 
