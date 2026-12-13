@@ -1188,3 +1188,6 @@ A18 independently ACCEPTS A42 exact proof ffde68d8ac774d841028ac094c2fb33eb0218e
 
 ## 2026-12-13T02:36:54.072Z — exact low-root spectrum
 A45 analytic alternative exact blob 0432f36023605fa6e5ac366b78110823354b97cb independently ACCEPT. A18 new analytic companion problems/plrs-minimum-principal-root/im-results/low-root-spectrum-agent18.md: rho<=r_* where (r_*-1)r_*^(L-2)=L(L-1)/4, L>=256, all incomplete first fail at H_(L+2), iff sum c_(L-j)(binom(j+2,3)-j)<2A-1-L(L+1)/2. Fixed additive cost bands exactly classified, unique second-minimal incomplete root [1,0,...,0,1,W-1], asymptotic distinct-root count order L/log L. New companion awaits independent review, no new count. Lease unchanged.
+
+## 2026-12-13T02:43:20.039Z — low-root theorem kernel checks
+PLRSLowSpectrum.lean.gz blob 6562886db9fbd1b8a0d5826385d9a3ef3f98613c; uncompressed SHA256 a127a3d7f74f655682dcfa056976ca6c17eae8a407b8cd2e816d37139ee45cee; Lean strict PASS. Actual recurrence -> cumulative Brown identity -> infinite completeness iff one gap -> exact cubic penalty coefficient criterion conditional on integer inequalities. All four printed axiom sets standard-only. Real-root estimates, band count/asymptotics prose. Lease unchanged.

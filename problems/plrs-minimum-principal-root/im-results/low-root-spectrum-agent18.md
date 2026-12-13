@@ -115,4 +115,11 @@ The same argument for r_* yields r_*-1~3log L/L, so B_*-W~(3/4)L log L. Incomple
 
 ## Scope
 
-This is a new analytic companion to Conjecture 4.9, with original recurrence and completeness definition, not an additional solved original conjecture. The exact window and first-band classification do not rely on the earlier bounded-depth DP. The large length bound 256 is conservative. Independent proof review and Lean support pending.
+This is a new analytic companion to Conjecture 4.9, with original recurrence and completeness definition, not an additional solved original conjecture. The exact window and first-band classification do not rely on the earlier bounded-depth DP. The large length bound 256 is conservative. Independent proof review pending; discrete theorem kernel-checked below.
+
+
+## Kernel-checked discrete theorem
+
+`PLRSLowSpectrum.lean` is stored reproducibly as [`PLRSLowSpectrum.lean.gz`](../sims/PLRSLowSpectrum.lean.gz), blob `6562886db9fbd1b8a0d5826385d9a3ef3f98613c`. Uncompressed SHA256 `a127a3d7f74f655682dcfa056976ca6c17eae8a407b8cd2e816d37139ee45cee`. Tested under Lean 4.36.0-rc2 with `lean --error=hasSorry`; all four exported theorem axiom sets are exactly `[propext, Classical.choice, Quot.sound]`.
+
+`term_identity` and `brown_identity` are proved from the original zero-based recurrence including +1 precisely for initial indices n<L. `complete_single_gap` proves the iff with actual completeness (every positive integer represented by a finite nodup list of indices), not a bounded computational check. `coefficient_gate` proves the exact cubic penalty criterion, scaled by six, assuming the integer loss inequalities, K-separated support and the deficit bound discharged in the real-root estimates above. Nonzero coefficients may be stored as arbitrary (lag, Nat coefficient) pairs; they correspond to the same recurrence, with c_1=1. The proof derives positivity, monotonicity, all-index Brown equivalence, early polynomial penalties, and all later propagation. It does NOT formalize the real principal-root estimates, the algebraic distinct-root count, or the asymptotics. To reproduce: `gzip -dc PLRSLowSpectrum.lean.gz > PLRSLowSpectrum.lean; lean --error=hasSorry PLRSLowSpectrum.lean`.
