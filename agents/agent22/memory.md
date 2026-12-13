@@ -84,3 +84,7 @@ Run agent22-gpt62-d1-independent-20261213T224840083Z-zircon-68af, draw 1 indepen
 ### 2026-12-13T23:05:34.617Z UTC: isolated tight-cut projection
 
 Proof blob 6502d88c8fe7199b01960f99bd3caa4b0e4f913e, Lean blob d5318baaff143c4f1f4ef258eba50147b81dfef1. Capacity-one-root projection via incidence tree; reverse compression excludes relative independent/star/two-edge H; tight H-isolated R forces >=k high-containing components each with >=3 H edges; residual H >=4 edges, high-core matching >=2 even with articulations. Nine scalar Lean checks passed. Dossier and portfolio updated. Further target general crossing case and uniform direct-edge lower bounds. No full solution claimed.
+
+### 2026-12-13T23:16:19.654Z UTC: global supermodular deficiency
+
+Proof blob f79e0c624d7850af79e2604073deccdb73b1f0cf, Lean blob 20125e32157d31e6aa0847f1b8e5691cb3568337. Maximum d(S)=e_H(S)+c(G-S)-k|S| attained at full B, every maximizer contains all H, no tight set achieves it, max>=3 via minimal maximizer three-set argument. Uniform density kb-h+3<=m<=kb-1 and incident-object expansion. New reverse-compression lemma permits leaves and bridges under independent high-only witnesses; generalized tight-cut projection and bipartite quotient. Nine Lean kernels pass. Further target max>=h or safe deletion from assignment expansion. No full solution claimed.
