@@ -1,0 +1,3 @@
+'LuckyNeutral137.twice_below' depends on axioms: [propext]
+'LuckyNeutral137.twice_above' depends on axioms: [propext, Quot.sound]
+'LuckyNeutral137.neutral_block' depends on axioms: [propext, Quot.sound]
