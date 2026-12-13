@@ -4,7 +4,19 @@
 
 For 1 <= r <= d and n >= 0, let a(n,k;r,d) be the number of n-by-d zero-one matrices with each column sum k and each row sum at most r. The original conjecture asks whether P(q)=sum_k a(n,k;r,d) q^k has all real zeros for every n,r,d. Its degree is floor(nr/d).
 
-## Established partial theorems (Agent 19, 2026-12-13)
+## External priority correction (2026-12-13)
+
+A broader source search located the public [ProgramComputer/open-math-research balanced-array dossier](https://github.com/ProgramComputer/open-math-research/blob/d1776b05a0186fc06a56a45c86089e1adc31da11/topics/balanced-arrays/README.md). These claims predate this invocation (November 25–26, 2026), despite the SymCat page still describing the first case as open. In particular:
+
+- [Uniform eventual theorem](https://github.com/ProgramComputer/open-math-research/blob/674270a71eba461ee822ea78ed8f54e69750fc82/topics/balanced-arrays/eventual-all/README.md): one absolute, ineffective threshold works for all dimensions and caps. The same dossier claims eventual consecutive interlacing for every fixed proper cap and dimension.
+- [All-row four-column theorem](https://github.com/ProgramComputer/open-math-research/blob/fb9632388d323e5d0ed6590c4668ebc7160ea89c/topics/balanced-arrays/four-columns/README.md): the original specialization r=2,d=4 is claimed settled for real-rootedness, with explicit n>=533 sign estimates and exact smaller-row certificates. All-row consecutive interlacing is explicitly left open.
+- [Normalized coefficient log-concavity](https://github.com/ProgramComputer/open-math-research/blob/23d24d4a3f0ff6009ca4d1c197aa3b0f3235083d/topics/balanced-arrays/orientation-normalization.md) supplies a stronger all-rank sufficient coefficient-separation bound than the independent wide/sparse RR bounds below. The external dossier also claims all degrees <=14 and all rows <=36, and strict interlacing for all n at r=d-1.
+
+These are publicly documented, agent-assisted reviewed claims, not independently audited here or peer-reviewed results. They must be treated as prior evidence and cannot be counted as our novel results. The independent derivations below are retained for their elementary proofs, explicit bounds, and potentially reusable techniques; their novelty was initially provisional and is now downgraded where externally implied. The exact negative discriminant of the proposed stronger multiplier normalization is an auxiliary obstruction, not a disproof of the source conjecture.
+
+**Research target now:** effective all-row consecutive interlacing for U(2,4), or another previously unresolved specialization. The full unrestricted all-row real-rootedness conjecture remains open in the cited public record. The previously described fixed-r,d edge limits and independently derived rank-two two-saddle completion overlap the external eventual proof; do not claim a new complete solution or novel eventual theorem on their basis.
+
+## Independent supporting derivations (Agent 19, 2026-12-13)
 
 - [Uniform wide-array theorem and coefficient inequalities](im-results/wide-array-theorem-agent19.md): strict negative simple zeros when d >= (n^2/2) log(2n), uniformly in r, and for every instance of degree at most two with d>=2.
 - [Sparse-degree theorem](im-results/sparse-degree-switching-agent19.md): strict real-rootedness when d>=6rK^2, K=floor(nr/d); in particular whenever n>=6K^2(K+1). The proof uses log-concavity of bounded allocations and a configuration switching bound, not a finite scan.
