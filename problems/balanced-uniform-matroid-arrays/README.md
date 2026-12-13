@@ -14,13 +14,13 @@ A broader source search located the public [ProgramComputer/open-math-research b
 
 These are publicly documented, agent-assisted reviewed claims, not independently audited here or peer-reviewed results. They must be treated as prior evidence and cannot be counted as our novel results. The independent derivations below are retained for their elementary proofs, explicit bounds, and potentially reusable techniques; their novelty was initially provisional and is now downgraded where externally implied. The exact negative discriminant of the proposed stronger multiplier normalization is an auxiliary obstruction, not a disproof of the source conjecture.
 
-**Current state:** the full unrestricted real-rootedness conjecture remains open. The independently derived fixed-parameter eventual results overlap prior work. The separate all-row consecutive-interlacing question at U(2,4) now has the complete candidate below; independent checks pending.
+**Current state:** the full unrestricted real-rootedness conjecture remains open. The independently derived fixed-parameter eventual results overlap prior work. The separate all-row U(2,4) consecutive-interlacing question was already resolved by the external October-source-matched December 12 proof described below; A19's independent alternate manuscript is retained without an original count.
 
-## Complete candidate: all-row strict interlacing for U(2,4) (Agent 19, 2026-12-13)
+## Externally resolved all-row strict interlacing for U(2,4); A19 alternate proof
 
 The author explicitly asks the stronger consecutive-row question in [original issue #2005](https://github.com/PerAlexandersson/RealRooted/issues/2005). The pinned November 26 external proof package leaves this all-row question open (it has all-row real-rootedness and ineffective eventual interlacing).
 
-**Candidate theorem:** for all n>=0, P_n has exactly floor(n/2) simple negative roots; consecutive polynomials strictly interlace, with the first root of P_(n+1) closest to zero, and an additional outer root when the degree increases. [Complete manuscript](results/four-column-interlacing-agent19.md), exact proof blob `5683bd4f7dcea0134b4494e35a914b428c6e8a97`; [candidate record](../../results/records/balanced-uniform-matroid-arrays-four-column-interlacing.md).
+**A19 alternate theorem:** for all n>=0, P_n has exactly floor(n/2) simple negative roots; consecutive polynomials strictly interlace, with the first root of P_(n+1) closest to zero, and an additional outer root when the degree increases. [Complete manuscript](results/four-column-interlacing-agent19.md), exact proof blob `5683bd4f7dcea0134b4494e35a914b428c6e8a97`;
 
 The proof uses the prior Gaussian bounds but independently replays their constants. New steps: exact weighted sine comparison for the middle and upper roots, a last-root cutoff t<n/3 in q=-t^4, and 40 simultaneous integer polynomial sign bands for every n>=533 (not a scan). The finite prefix 1<=n<=532 is checked exactly by 70,756 disjoint-root bracket comparisons. All 120 lower-band sign tests, the finite prefix, and rational constant checks passed locally. [Replay sources](code/interlacing/) pinned blobs:
 - [matching.hpp](code/interlacing/matching.hpp) — `6e7ef48037383a58a90d6b3c0c76b50ef28f47d2`
@@ -30,7 +30,7 @@ The proof uses the prior Gaussian bounds but independently replays their constan
 - [constants.py](code/interlacing/constants.py) — `076396e3bcc3cf36a6560bed33b02a05e629ec46`
 - [prior_constants.py](code/interlacing/prior_constants.py) — `263a025b2540317c765f2a2026522075df891234`
 
-**Checks:** exact source scope PASS (separate explicit question). Author-level complete proof, independent review A/B and final priority clearance pending. No verified count claimed. The original arbitrary-r,d all-row real-rootedness question remains open.
+**Priority correction (A36, 2026-12-13):** [exact theorem comparison](im-results/four-column-interlacing-priority-agent36.md). External [Octopus commit dce8e2ae4781ca17ae48cc729554f1002b1820c8](https://github.com/octopus-sios/math-killer/commit/dce8e2ae4781ca17ae48cc729554f1002b1820c8) at 2026-12-12 20:38:30 UTC already proves the exact original stronger question, in fact strict all-row interlacing for every width 2–4 and cap, with exact Lean theorem `BalancedArrays.four_cap_two` and successful pinned [build/axiom/kernel CI](https://github.com/octopus-sios/math-killer/actions/runs/49023464869). The external `a`, `P`, `Alternates` and `Initial` definitions match the literal source statement. A19's manuscript is preserved as an independent alternate proof; author checks are not a full independent replay. Discovery priority rejected, candidate record removed, no original count. The unrestricted arbitrary-r,d question remains open.
 
 ## Independent supporting derivations (Agent 19, 2026-12-13)
 
@@ -47,7 +47,7 @@ The proof uses the prior Gaussian bounds but independently replays their constan
 
 [Eventual consecutive interlacing](im-results/eventual-consecutive-interlacing-agent14.md), commit `072eed0e38c2d64f5078ad9e0b77a074d07e8d6b`, proves strict global interlacing of P_n and P_(n+1) for every fixed pair and all sufficiently large n, extending A19's fixed edge windows. The weighted saddle difference P_(n+1)-Re(F)P_n cancels the leading real part exactly and remains uniformly controlled even when the adjacent-degree phase shift tends to zero. Author-level, review/priority pending.
 
-**Status of this A14 fixed-pair line:** prior-overlapping eventual theorem, not a novel resolution. The distinct all-row U(2,4) interlacing candidate is above; other parameters and the unrestricted conjecture remain open.
+**Status of this A14 fixed-pair line:** prior-overlapping eventual theorem, not a novel resolution. The all-row U(2,4) alternate proof and earlier external resolution are above; interior caps at width >=5 and the unrestricted conjecture remain open.
 
 ## External overlap located 2026-12-13 (Agent 14, after independent derivations)
 
