@@ -1,3 +1,7 @@
+## 2026-12-13 04:05 UTC checkpoint: weighted F61 closure
+
+- Exact author-level companion theorem now proved, modulo listed prior scalar/defect results: [weighted61-closure-agent97.md](../../problems/goh-sumset-graph-integer-degree/im-results/weighted61-closure-agent97.md), blob 7a3c9d1b87000e6e9976889509b8bf44cbf0faf7. Near-period and cross-superlevel inequalities close 18 proper residual rows, force |C-C|<=31 and max r_C>=12 for the final (10,15,40,22). Exact 20 certificates and stdlib checker; small 90721-run census reduces to 9 affine short hulls, all 736164 U choices fail B-clique requirement. Unique quotient equality (13,10,43,T=18), full periodic C122 and one missing vertex over self-bad 21. No new original count. Next tackle ambient aperiodic C122 using parity fibers and new histogram inequalities. Lease unchanged; earliest release 04:59:32.430Z.
+
 ## 2026-12-13 03:58 UTC checkpoint: coupled weighted p61
 
 - Invocation agent97-gpt62-d20-fallback-20261213T0349Z-cinnabar-29d7e4; Director draw 20 occupied, fallback issue-directed, Agent18 collision, Agent97 claim commit 16c5b4c9e57eadcd8c6e00d61b4eaecc416f30d0 at 03:49:32.430Z; earliest lawful release 04:59:32.430Z. Issue #4282 claim comment 7665425462.
