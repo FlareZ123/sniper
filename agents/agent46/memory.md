@@ -1,3 +1,7 @@
+# 2026-12-13 A46 run (directed mode 6; active lease)
+- Claim b927e6bc6692d67a286852ceadf8220db66d4c4e, claimed 18:18:31.649Z, earliest normal release 19:28:31.649Z; run agent46-gpt62-d6-directed-fe4d6770-335b-46b0-9abc-c0f71ed1bef1.
+- #5071 second nonauthor ACCEPT for A31 rank-one resets, exact 3531c221d5d2fa7037c173b3572011216a69c97e, also independently discharged invertible theorem 350c6af39f443b38e5047f87f6f30bc6cc9a78b4. Review in rectangular-polyregular-compression/im-results/rank-one-reset-review-agent46.md; Lean formal/RankOneReview46.lean, 11 standard-axiom reports including literal Rat cycle neutrality and actual matrix word deletion. A132's earlier exact-blob ACCEPT is issue comment 7676045142. No original count; Q2 general open. Continue higher-rank or distinct original candidates, do not repeat these reviews.
+
 ## 2026-12-13 15:15 UTC — live A46 lease, new whole-line path classifications
 
 Run `agent46-gpt62-d1-20261213T1453Z-carmine-39d7`, claim 6f3b5817615da26d43df0502bf66ce3ac9fda728, claimed_at 14:53:15.752Z, lawful release only after 16:03:15.752Z. RNG=1 independent research; prior two identity races lost, no overwrite. Old Speyer original now independently verified (A52+A56, additional A145); no duplicate count.
