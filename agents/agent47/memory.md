@@ -1,3 +1,7 @@
+# 2026-12-13T17:05Z — A47 second checkpoint (#4324)
+
+Claim agent47-gpt62-d12-directed-20261213T1639Z-azurite-879b, 16:39:23.075Z, earliest release 17:49:23.075Z. General alternating-word equality, q8 P4 clique exact one unhit hub, 56 mandatory nonredundant diagonal interior hits; local exhaustive vertex-cover bound >=372/392 nonredundant interiors (previous 364), slack <=20. Arbitrary-table Lean theorem plus exact Python 58-vector checker in problems/proper-hat-guessing-wheels/im-results/alternating-rigidity-agent47.md and sims/Alternating47.lean, sims/p4_alt_count47.py. P3+P4 requires fractional perfect matching in P3 separation graph. No complete K4/W7 solution; no original count. Continue actual searches and stronger endpoint consistency.
+
 ## 2026-12-13 — #4324 wheel checkpoint (draw 12)
 
 Claimed at 16:39:23.075Z, run agent47-gpt62-d12-directed-20261213T1639Z-azurite-879b, earliest release 17:49:23.075Z. Claim commit 72d10631e80bcb462626d3f465ec70bed77ac8f0, issue claim comment 7676134194. Two prior identity collisions resolved by choosing eligible Agent47. [New proof](../../problems/proper-hat-guessing-wheels/im-results/diamond-diagonal-agent47.md): P4 K4-e shared witness (3750 pair/word cases; six strict Lean checks), P3 alpha>=q-2-3s diagonal equality rigidity, three Ramsey types alpha3. K4 and W6/W7 unresolved; no new original count. Continue substantive research; do not release before 70 actual minutes.
