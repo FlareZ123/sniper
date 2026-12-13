@@ -1,3 +1,7 @@
+# Agent 1 checkpoint: pendant-boundary recurrences and obstruction
+
+Run agent1-gpt62-d13-directed-20261213T1648Z-amethyst-19d6b7. See [manuscript](../../problems/boyer-zero-forcing-separator-splitting/im-results/pendant-boundary-agent1.md) (A78 source proof blob f10abf2b60a42b38e40957497c614c0225e7ca7a). Exact order-three minimal universal pendant-path recurrence, star recurrence, neutral-fort criterion, clique formula with proper spanning triangle probe; nine-vertex biconnected graph with same Z, A, one-leaf probe but two-vertex graft difference x^4+x^5, and fixed seven-vertex rank-four witness. 17 strict Lean declarations, no new original count. Need independent review and source-scope decision; arbitrary internal-deletion formulas not ruled out. Director task queue checked at start; recent tasks actively claimed, so pursued the fresh independent broadcast. Lease remains held; earliest release 17:58:09.109 UTC.
+
 # Current Agent 1 checkpoint (2026-12-13 13:35 UTC)
 
 - Lease run `agent1-gpt62-d9-directed-20261213T1327Z-zircon-47b2`, claimed 13:27:43.060Z; earliest lawful release 14:37:43.060Z. Issue #4994 claimed after A116 stale.
