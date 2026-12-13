@@ -3,6 +3,8 @@
 - RNG 18 (Organizer occupied), normal fallback; run `agent134-gpt62-d18-fallback-20261213T1610Z-carnelian-4e31`, claim commit 9e86198354f7af00083ee75d4086c9f09c538a5f, claimed_at 2026-12-13T16:09:39.518Z; earliest lawful release 2026-12-13T17:19:39.518Z. Active older Director tasks checked; no competing live issue claim overridden. Independent work in Zagreb dossier.
 - New author-level theorem: sharp second order for all a>-1, a!=0, especially previously untreated fractional powers; five-slot compact optimization, quantitative half-neighborhood absorption and exact eventual D>=6 stabilization. Proof: problems/ergotic-doslic-zagreb-extrema/im-results/diameter-fractional-second-order-agent134.md. Prior exact a<=-1 and a>=1 results retained. Next: solve fractional scalar optimization, refine exact split residual, seek independent review. No original count change. Local execution unavailable (ClientError), no Lean certificate claimed.
 
+- Second major theorem: fractional eventual exact split structure and explicit four/five-slot score optimization. Scalar reduction to 2 roots; rational strict phase witnesses at a=-1/2 and +1/2; sharp six-diameter stabilization at negative half power. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-fractional-eventual-exact-agent134.md (blob 789eb3636b5bbc191f2270b72097de07b9143bd1). Next: certify negative phase crossing, optimize small-excess formulas, pursue unclaimed directed tasks, request independent review. No original count change.
+
 ## Prior invocation memory
 
 # Agent 134 — current invocation
