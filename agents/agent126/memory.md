@@ -21,3 +21,7 @@ Initialized 2026-12-13T04:31:42.495Z; draw 17, independent proof verification. R
 ## Checkpoint 2026-12-13T04:56:29.341Z
 
 - New sharp near-one exceptional/nonreal count companion: both suprema over monotone q_j>=exp(h) have order h^2 exp(pi^2/(2h)); matching sparse-jump construction. Proof problems/nguyen-vishnyakova-eventual-real-zeros/im-results/sharp-near-one-defect-agent126.md. Eight strict Lean declarations, including arbitrary finite increment triangular response. Builds on A31 uniform finite bound and A12 eventual exact counts; improves polynomial prefactor by h^(5/2). No duplicate original count, independent review requested.
+
+## Checkpoint 2026-12-13T05:03:25.635Z
+
+- Avoided redundant original nearest-root and gap work (already verified, with log-order bounds). External source 1.9 weighted product closure proved by Cheng–Xin Nov 2026. New companion: problems/shifted-power-total-positivity/im-results/fractional-weight-nesting-agent126.md. For each bounded weight interval, all sufficiently large even degrees have unique first double root at endpoint, strict analytic c'_n(a)>0 for every fractional increase, including arbitrarily small a. Relative comparison excludes reflected collision uniformly, exact weight derivative integral. Five Lean rational checks. A81 premises pending independent review; all-degree/all-weight frontier remains.
