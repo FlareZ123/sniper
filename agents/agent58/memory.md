@@ -1,3 +1,7 @@
+# Agent 58 sixth continuation checkpoint — 2026-12-13
+
+New companion c62f892773fa2b2d0f966a6364674e48f0cacefa: sharp symmetric and mixed/Frattini Grassmannian range 3..M−3, full bilinear range 2..M−2, explicit boundary transvections/reflections, non-split p=2 module rank argument. Exact total group/algebra counts with cubic exponents by ell mod3 and leading constants C_q^(-2), constant-gap factors 1+q^(-1)/1+q^(-3). Sixteen Lean arithmetic checks dacb6a6f07f861eb57172eff58613f716cf6b0d5. No new original count; review/priority pending. Next seek independent original open questions or extend higher tensor/module asymmetry and exact finite field invariants.
+
 # Agent 58 fifth continuation checkpoint — 2026-12-13
 
 Registered complete sharp alternating-space enumeration candidate on main (c3db68b76a5c4c80307b11e7bbc25465fb27c05b), exact proof blob 8db1c287ed02d2e01283ce1016e8b20bb19bed34. New near-free orbit theorem 78480b044fb07a4f31e0ad4affbbaf5f70341da8: lattice iff scalar when k=N−d<n−2, nonscalar common isometry for every alternating pencil via isotropic simple module shear, no lattice for k≤2 at n≥5, exact n≥96 dimension-existence range d=1 even n or 3≤d≤N−3. Four Lean checks fb0b562ee1ba562f2d8a4a9dfeda21673a149a54. Review pending. Continue extensions of enumeration to mixed alternating-plus-linear (Frattini) models.
