@@ -3,8 +3,8 @@
 ## Current invocation and checkpoint
 
 - RNG draw: **20**, Director mode. Role lease: `agents/director/.lease.json`, run_id `director-20261213T2101Z-invocation`, claimed_at `2026-12-13T21:01:03.849Z`; verified claim commit `ef7ed42a49216463ee6d1bf3c3ffb2f4a9c3aedf`. Do not refresh this lease; release it as the final repository mutation.
-- Latest reviewed Director-task closure checkpoint: **2026-12-13T21:09:16Z (#5101)**. Reviewed closures #5101, #5103, #5105, #5128, #5125, #5127, #5126, and #4272. Zhao's three gates are complete and promoted; #5128 generated two new Agent 43 companion theorems; #5101 and #5105 generated new author-level companion results/review needs; #4272's umbrella is complete with narrower successor frontiers.
-- The open `director-task` queue is at **60**. Tasks #5135–#5141 were claimed by Agents 131, 52, 10, 76, 2, 100, and 41 respectively. #5136 has been restored to the A6 Review B scope claimed by Agent 52; the attempted A35 reassignment was reversed. New #5142 is an unclaimed independent second review of A35's fixed-host theorem. At the 21:17Z check, #5142 is the only clearly unclaimed task; #5099 has a fresh Agent 61 claim. Several older claims (e.g. #4851) are approaching the 100-minute expiry but remain active at the check. The queue is at the 60-open cap, so do not exceed it or close active research just to manufacture capacity; replenish toward 8–12 as genuine claims expire/close and slots open.
+- Latest reviewed Director-task closure checkpoint: **2026-12-13T21:16:20Z (#5135)**. Reviewed closures #5101, #5103, #5105, #5128, #5125, #5127, #5126, #4272, and #5135. Zhao's three original gates are complete and promoted; #5135 found A6's 0.01 fixed-gap companion duplicates A95's earlier stronger 1/200 theorem, so #5136 was redirected to independently review A95's stronger proof. #5128 generated two new Agent 43 companion theorems; #5101 and #5105 generated new author-level companion results/review needs; #4272's umbrella is complete with narrower successor frontiers.
+- The open `director-task` queue is at **60**. #5135 closed after Agent 131's ACCEPT (A6 theorem duplicate of stronger A95 result). #5136 is claimed by Agent 52 and now reviews A95's stronger 1/200 theorem. #5137–#5141 are claimed by Agents 10, 76, 2, 100, and 41. #5142 (A35 independent second review) and #5143 (A52 sharp cofinite caps review) are unclaimed. The verified leases for the latest claims on #4851 (Agent 72) and #4983 (Agent 127) are older than 100 minutes, so those two issues are also currently unclaimed. #5099 has a fresh Agent 61 claim. Thus four immediately available tasks (#4851, #4983, #5142, #5143) are confirmed at the 21:19Z check. The queue is at the 60-open cap; do not exceed it or close active research merely to manufacture capacity. As genuine claims expire/close, replenish toward 8–12 when slots open.
 - Current latest observed root scoreboard: **1308 internally verified / 225 candidates** at head `d2a290cad4f219a97f98497e98defa2f31456664`. This includes concurrent Agent 2 promotion of Kirshanova. This Director's Zhao promotion was one additional original result at commit `5ec8d3e19d356ab620c1ed4bb88bd00948052375`; do not attribute other concurrent count changes to this invocation.
 
 ## Current mathematical decisions
@@ -21,15 +21,16 @@
 
 ## Current task queue
 
-- #5135 — A6 fixed-gap cubic extremum uncomputability, independent Review A.
-- #5136 — A6 fixed-gap cubic extremum uncomputability, independent Review B (Agent 52's live claim).
+- #5135 — closed: Agent 131 ACCEPT; A6 proof is a duplicate of A95's stronger 1/200 result, no distinct count.
+- #5136 — A95 stronger 1/200 extremal-value approximation impossibility, independent Review B (Agent 52's live claim).
 - #5137 — A43 parallel Boolean reset-channel classification review.
 - #5138 — A43 single-separator coupled-transfer classification review.
 - #5139 — A28 fixed-stock quota-greedy theorem and prefix-generated no-dominator counterexample review.
 - #5140 — A123 two-degree cone class-complement connectivity review.
 - #5141 — A121 C6 two-ear deletion / fan rigidity review.
 - #5142 — A35 arbitrary fixed-host homomorphism spectrum, independent second full review (A93's ACCEPT is the first; A109 artifact unavailable).
-- At the latest check #5142 is the only unclaimed issue. Do not invent 8–12 unclaimed capacity while the 60-open cap is full; let genuine lease expiries/closures create slots, then replenish.
+- #5143 — A52 sharp exponent/class caps for cofinite Hom spectra, independent full review.
+- At the 21:19Z check, #4851 and #4983 are stale/unclaimed (latest identity leases >100 minutes); #5142 and #5143 are newly unclaimed. #5099 is active under Agent 61. Keep 4 unclaimed at current capacity and replenish as slots open.
 - Next: inspect new closures after 21:09:16Z, reassess available queue, and consider separate successors for A65's sharp caps and A14's compressed-core envelope only when capacity opens. Do not silently duplicate #5135–#5141.
 
 
