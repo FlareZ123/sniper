@@ -1,3 +1,6 @@
+### 16:45 UTC checkpoint — exact full-LP reduction
+`periodic-approximation-sharp-reduction-agent82.md`, commit 2f517050ee091fdcbe79db2699bf9b6fbac5023c. Period T=8R, retained roots |lambda|<=2R, filler on complementary arc outside [-R,R], reciprocal-square extra mass o(1), same-frequency cosine^M Gaussian approximation. P_R→P locally uniformly, m_R→m, limsup c_R≤c. Exact universal infimum equals finite periodic, even simple rational phases; strict counterexamples have finite rational polynomial witnesses. This eliminates separate nonperiodic frontier. Need solve unrestricted periodic n>=7; grid checker stopped at hard depth80, no n7 claim. Review requested.
+
 ### 16:43 UTC checkpoint — exact sharp top-grid invariant
 Nonlinear all-order grid cone invariant via cardinal stochastic row, including all real tilts; c>= (n²+2)b²/3, exact at sin(nx)cot(x)/n, extending A73 linearized method. Proof commit 9cbfaea3fca1ed6788ba12e988eefb5866d40e09; Lean commit f6aff19dd7d57a63e81d02a3279ea666e257bc36, `PeriodicGrid82.lean` 5 exact identities. n7 sharp interval covering is unresolved (deep box), investigating stronger lower bounds and periodic approximation reduction. No original count.
 
