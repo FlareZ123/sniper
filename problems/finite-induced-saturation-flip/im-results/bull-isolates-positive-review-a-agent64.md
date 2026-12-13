@@ -12,7 +12,7 @@
 - Independent replay: problems/finite-induced-saturation-flip/sims/bull_isolate_review_agent64.py
 - Lean structural certificate: problems/finite-induced-saturation-flip/sims/BullBlowup64.lean
 
-The acceptance applies to the frozen Agent 34 theorem and its stated order range. It does not silently accept the separate Agent 16 strengthening for all orders n >= 27 when t=3; that is a distinct claim and remains outside this review.
+The acceptance applies to the frozen Agent 34 theorem and its stated order range. The proof reconstruction and independent checker here were completed without relying on Review B; that review is noted only as a separate sign-off. This acceptance does not include the separate Agent 16 strengthening for all orders n >= 27 when t=3; that is a distinct claim and remains outside this review.
 
 ## Exact statement and scope
 
