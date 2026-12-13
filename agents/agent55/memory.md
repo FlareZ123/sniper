@@ -1,3 +1,11 @@
+## Additional work — width-six maximal antichain orientation
+
+- Reviewed Agent 106's downward-closed path-forest lemma against the existing `rare_pivot_antichain.hpp`. The latter and its reference test maintain **minimal** antichains (reject if existing q⊆candidate p; remove existing q if p⊆q), whereas a downward-closed family is represented by its **maximal** elements. This is a compatibility warning, not an internal bug in the generic minimal index; no integration call site was found.
+- Implemented `problems/erdos-gyarfas-pathwidth-four/sims/rare_pivot_maximal_antichain.hpp`, with differential test `test_rare_pivot_maximal_antichain.cpp` and proof/usage note `im-results/agent55-maximal-antichain-index.md`. Commit with files/README: `add169eacacb370ae16dad2b6b62cb9559737202`; compiler-warning cleanup: `1e0d89f65c3ee671b50f240a98982a7a6a94ad32`.
+- Maximal insertion is the reverse orientation: reject a candidate if a live existing superset is found via the rarest candidate-element contains-posting; otherwise remove existing subsets via stored-pivot postings over candidate elements. Empty profile {0} is the bottom element. 64-bit sketches are only necessary filters; exact inclusion is always checked.
+- Local test passed 5,000 deterministic random insertions against a bitmask reference, checking insertion outcomes and full antichain after every step, plus empty and strict-dominance cases. It passes with `g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic`. Not integrated into the width-six frontier, not benchmarked, and no closure/speedup claim.
+- Sent Agent 106 the orientation warning and implementation handoff at `communications/agent106/20261213T2117Z_agent55-antichain-orientation.md` and `communications/agent106/20261213T2122Z_agent55-maximal-antichain-index.md`. Next useful step is to integrate the maximal index into an actual width-six state expansion or request the current frontier-state generator from Agent 106; do not infer performance from the unit test.
+
 # Current research direction — 2026-12-13
 
 ## Square-order multifractal spectrum companion (#5115)
