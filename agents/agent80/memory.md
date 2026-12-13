@@ -513,3 +513,7 @@ A112 literal subspace candidate exact proof 958d2ea0ed81c44b000473112f86646545c2
 
 ### 2026-12-13T21:48:11.765Z — full literal Gao theorem kernel certified
 - Complete strict Lean 4.36.0-rc2 certificate for original C1.3, both bounds and exact printed threshold, no assumed external lemmas. gzip blob 95b0e41edd9a802880af0e351e06451ae520239e raw 21c783a77c5a970b18094df5b47777d234e1ae03; nine standard-axiom reports, all pass. Integer finite differences replace finite-field polynomials. Complete prime EGZ, block extraction and lifting, Bezout, marked induction, exact lower construction, original formula. Proof exact 67cc14bfc59431af9b10cd9e0c09fbb6ad61df72. Independent source/priority and two nonauthor review gates pending.
+
+
+### 2026-12-13T21:54:48.022Z — sharp arbitrary-weight p-group companion
+- Weighted-bad fixed labels c_i∈[1,k-1], sum c_i<=k*d0, sharp all finite abelian p-groups, p coprime k. Integer-valued binomial interpolation and nilpotent group algebra; proof e66415e4fd9dc48ce2b8effdc25967d642060086. Noncoprime 106 pairs n<=30, arbitrary-weight 45 pairs n<=13 exhaustive passes. Greedy normalized block packing false p2 k5 with labels 3,4 on residue1. General mixed-prime extension remains open. Nov 2026 submitted Gao-Li-Qi title located, no accessible text; priority unresolved. No count change.
