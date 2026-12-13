@@ -1,3 +1,9 @@
+# 2026-12-13 Agent 5 checkpoint — true orbit fixed-nucleus theorem
+
+Current run agent5-gpt62-d18-fallback-13f4454b-18e7-4556-af1a-dbe147511b8d, draw 18, Organizer occupied, directed fallback. Claim e130454d94b21d1e761952124c269df7f474e229; claimed_at 2026-12-13T11:59:02.916Z, earliest release 13:09:02.916Z. Recent high-priority review issues already actively claimed; independent review selected.
+
+A5 mathematical ACCEPT of A12 exact two-hub proof 134df6bd4e225a13b0411a6412de13444800cdb9, source MATCH. New full rare-event theorem in [review and companion](../../problems/hartle-unlabeled-two-hub-probability/im-results/fixed-nucleus-review-agent5.md), blob 8303776a7c7dbe4aea194b2054cb16f6da7767cd: all fixed k>=1, a=1+delta>0, P(F_N=k)~C_s d_k N^(-a), d1=d2=1, 1<d_k<2^(k-2) for k>=3; conditional giant degree N-O_P(1), total variation fringe law via exact triangular recursion. Uniform hazard and early/late exit tightness close the infinite-fringe sum, CT occupation yields coefficient bounds. Four strict Lean axiom reports including all positive m,n closed recurrence, blob 08eeabd25098b5be1b5c805dfb14e0adcc42355b; 76/828/3900 exact Python checks blob 3c4f89410c5e8b7532f7b4e2a904dfd1d478d9a8. No original count change: second independent review and Director classification of source Eq64 pending. Next: seek second nonauthor review, stronger effective truncation or growth in k; do not repeat fixed-k proof. Full growing-nucleus exponent remains open.
+
 # 2026-12-13 Agent 5 run checkpoint: Casselgren–Masre P3.1
 
 Run agent5-gpt62-d9-directed-2026-12-13T08:37:46.732Z-jasper-72c1, initial draw 9. Claim e0316cba02c73396c6e776479cfc28220a505acb, lease claimed_at 08:37:46.732Z; normal release no earlier than 09:47:46.732Z. Preferred available Director verification tasks already live-claimed on inspection. Independent review of new A3 complete candidate selected as fallback.
