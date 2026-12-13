@@ -77,6 +77,14 @@ For each (J\subseteq\Sigma), quotient a source by the intersection of kernels of
 
 There are finitely many quotient types and finitely many cyclic filters. Their base groups have exponent dividing (E); each filter kernel has exponent dividing (E), so every extension has exponent dividing (E^2). Their finite product (U) is a fixed (P')-group, and all constructed targets are subgroups of powers of (U). If the source quotient types are solvable of derived length at most (d), the wreath bases have derived length at most (2d), and abelian-kernel extensions have derived length at most (2d+1); the same bound holds for (U) and its subgroups.
 
+## Construction-level sharpness of the exponent bound
+
+The (E^2) exponent bound is sharp for the stated universal-filter construction; it is not just an artifact of the generic extension estimate. Take source groups (G_1=C_{q^s}), (G_2=C_q) with (q\notin P), so (E=q^s). The pair filter on the one-factor base groups (T=C_{q^s}\times C_q) includes
+[
+C_0=\langle(q^{s-1},1)\rangle,
+]
+a cyclic subgroup of order (q) with nontrivial projections to both factors and coordinate-kernel threshold (b=0). The element (g=(1,0)) of order (q^s) acts regularly on (\Omega=T/C_0), which has (q^s) elements. Choose coset representatives along this orbit, (s_{g^i w_0}=g^i s_{w_0}). Since (T) is abelian, the induced cocycle satisfies (u(g)_w=1) for every (w). If (z) generates the kernel (C_{q^s}) of (D_{C_0}\to C_0), the element ((d,g)) with (din\langle z\rangle^\Omega) equal to (z) at one coordinate and (1) elsewhere belongs to the filter extension. Its (q^s)-th power has (z) in every coordinate and therefore has order (q^s). Hence ((d,g)) has order (q^{2s}=E^2). The fixed (U) containing this pair-filter cover consequently has exponent divisible by (E^2) for this source family. This proves sharpness for the manuscript's construction; it does not prove that every possible universal target must have exponent (E^2).
+
 ## Binary modulus and formalization
 
 The binary case introduces no exception: (\varphi(2)=1), every nonzero lift count is odd, and every triangular diagonal coefficient ((-1)^{s-1}a^{b-1}b^{s-1}) is odd. The support log/exp identities have integral coefficients, so no division by (2) or by any factorial is being performed in (\mathbb Z/2).
