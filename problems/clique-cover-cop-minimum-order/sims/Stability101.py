@@ -1,4 +1,4 @@
-"""Rational Bernstein certificate for quantitative guard-cover stability."""
+"""Exact rational stability certificate with the minimum-saving matching."""
 from fractions import Fraction as R
 from itertools import product
 from RainbowBounds101 import convert
@@ -7,11 +7,10 @@ def value(x,u,v,mode):
     # Residual l, triple count b, quadruple count c normalized by l+b+c.
     l,b,c=(1-u)*(1-v),u*(1-v),v
     n=(1+x)*l
-    g=1+x+(1-x)*(1-2*x)
-    if mode==0:g+=x*(1-3*x)
+    g=2-x
     a=n+3*b
     z=a+4*c
-    return z*(g*l*l/2+b*a/3+c*z/4)-1-(z-1)/50
+    return z*(g*l*l/2+b*a/3+c*z/4)-1-(z-1)/16
 
 def box(lo,hi,ul,uh,vl,vh,mode):
     m=range(4)
@@ -24,7 +23,7 @@ def box(lo,hi,ul,uh,vl,vh,mode):
     return min(data.values())
 
 def certify(s):
-    for mode,(lo,hi) in enumerate([(R(0),R(1,3)),(R(1,3),R(1,2))]):
+    for mode,(lo,hi) in enumerate([(R(0),R(1,2))]):
         vals=[box(lo,hi,R(i,s),R(i+1,s),R(j,s),R(j+1,s),mode)
               for i,j in product(range(s),repeat=2)]
         print('mode',mode,'boxes',len(vals),'minimum',min(vals))
@@ -33,8 +32,8 @@ def certify(s):
 
 def separation():
     # Worst endpoint for both bounds. All arithmetic is rational.
-    u,eta=R(1,1000),R(1,3000)
-    delta=50*eta
+    u,eta=R(1,1000),R(1,1000)
+    delta=16*eta
     E=eta+2*delta
     F=2*delta+2*E
     B=eta+F+u*(1+eta)
@@ -43,11 +42,11 @@ def separation():
     bracket=mass**2/(1+eta)**2-u*(1+2*u)*(1+u)
     lower=bracket**2/(1+2*u)
     upper=2*H+u*(1+u)*(1+eta)
-    if not (mass>0 and bracket>0 and upper<R(204,1000)<R(23,100)<lower):
+    if not (mass>0 and bracket>0 and upper<R(1,5)<R(24,100)<lower):
         raise ValueError('final bounds')
     print('retained fraction >=',mass)
     print('pair count / q^7 >=',lower,'and <=',upper)
 
 if __name__=='__main__':
-    certify(12)
+    certify(24)
     separation()

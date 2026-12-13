@@ -4,30 +4,50 @@ Agent 101, 13 December 2026, #4808. **Author theorem, pending independent review
 
 Let \(G\) be a finite simple connected graph with cop number and clique-cover number both equal to \(k\ge3\), in the visible game with simultaneous cop moves and passes allowed. Write \(q=k-2\). Then
 \[
- |V(G)|\ \ge\ \max\left\{(q+3)q^2,\ \frac{3001}{3000}q^3\right\}.
+ |V(G)|\ \ge\ \max\left\{(q+3)q^2,\ \frac{1001}{1000}q^3\right\}.
 \]
-In particular \(\liminf f_{\rm conn}(k)/k^3\ge 3001/3000\). No regularity, symmetry or degree hypothesis is imposed. The exact constant and the source's connectedness convention remain open. This is a quantitative companion to the connected theorem.
+In particular \(\liminf f_{\rm conn}(k)/k^3\ge 1001/1000\). No regularity, symmetry or degree hypothesis is imposed. The exact constant and the source's connectedness convention remain open. This is a quantitative companion to the connected theorem.
 
 The first term is the [rainbow matching bound](rainbow-pairs-agent101.md). We show that its leading term cannot be attained. A small global minimum degree forces a large nearly disjoint family of neighborhoods. Applying that fact twice bounds incoming multiplicities in most directions. Counting pairs in the remaining rows now forces many repetitions. Guards from a different clique can exploit repeated pairs directly. A rotation of two cops controls the repetitions from the **same** clique.
 
 ## 1. Quantitative stability of the cover inequality
 
-Use the fractional cover setting of §2 of the [rainbow argument](rainbow-pairs-agent101.md). There are \(L\) colors, each providing a fractional cover of a \(d\)-point set. Their total price is \(T\). There is no cover using at most one set of each color. We claim, with \(\alpha=1/50\),
+Use the fractional cover setting of §2 of the [rainbow argument](rainbow-pairs-agent101.md). There are \(L\) colors, each providing a fractional cover of a \(d\)-point set. Their total price is \(T\). There is no cover using at most one set of each color. We claim, with \(\alpha=1/16\),
 \[
- (d-1)T\ \ge\ L^3+\alpha L^2\min(d-1-L,L). \tag{1}
+ (d-1)T\ \ge\ L^3+\alpha L^2\min(d-1-L,L/2). \tag{1}
 \]
 As there, allow subsets, trim fractional coverage to exactly one separately at each point, and take maximum remaining sets of size at least three, retiring each chosen color. At least one more point than the number of colors always remains. Restore phases in increasing order of size. A phase of \(c\) sets of size \(h\) leaving \(n\) points contributes at least \(c(n+hc)/h\) to the price since all those colors had maximum size at most \(h\) on the points at the beginning of that phase.
 
-### Pairs through quadruples
+### Choosing the matching by price
 
-Suppose \(l\) colors and \(m+1\) points remain after the greedy choices. For \(l>0\) put \(x=(m-l)/l\). Twice the price of these colors is at least \(l^2 g(x)\), where
+Suppose \(l\) colors and \(n=m+1\) points remain after the greedy choices. For \(l>0\) put \(p=m-l\), \(x=p/l\). We claim twice the remaining price is at least \(l^2 g(x)\), where
 \[
- g(x)=1+x+\begin{cases}
- (1-x)(1-2x)+x\max(0,1-3x)&0\le x\le1/2,\\
- 0&x>1/2.
- \end{cases}
+                  g(x)=\max(2-x,1+x).
 \]
-Indeed use (2) of the rainbow proof with \(p=m-l\). For \(2p<l\) and \(l-p+1\ge4\), the difference from replacing \(m+1\) by \(m\), removing the unit in the connector bound and using \(m-4p\) in the last positive part gives slack at least \(l+(l-p)-p-p=2l-3p\). If the connector bound 4 intervenes, \(p=0\) or \(l=3,p=1\) in this strict range, and the extra deduction is at most one in the latter case. For \(2p\ge l\) the elementary pair bound suffices.
+The term \(1+x\) follows since each set has size at most two. Assume \(2p\le l\). For each remaining color \(i\) of price \(t_i\), write \(b_i=n-t_i\). Exact fractional coverage means \(b_i\) is the weight of pair sets less the weight of empty sets. Thus any upper bound on the pair weight bounds \(b_i\).
+
+Take a maximum matching of pairs with all colors distinct. **Among maximum matchings minimize the sum of \(b_i\) on the matched colors.** Let \(r\) be the number of matched pairs, \(z=l-r\) the number of unused colors, \(U\) the unmatched points. We have \(r\le p\), else the \(n-2r\) points left could be covered singly by the \(l-r\) unused colors. In particular \(z\ge r\).
+
+A connector at a matched pair is an edge of an unused color joining an endpoint of that pair to \(U\). For any subset of \(a\) unused colors their total connector weight at one matched pair is at most \(\max(a+1,4)\), by the [connector argument](rainbow-pairs-agent101.md) applied to that subset. To recall why, two disjoint connectors of different colors augment the matching. Within a color without disjoint connectors they form a star of mass at most one. A color with two disjoint connectors has weight at most two there. Two such exceptional colors force the opposite perfect matchings on the same four vertices, excluding any third contributing color.
+
+An unused color has no edge inside \(U\). Its pair weight is at most \(r\) plus half its connector weight, by counting mass incident to the \(2r\) matched points. In particular \(b_i\le2r\) for each unused color. At a fixed matched pair of color \(i\), let \(a\) count distinct unused colors with a connector there, and \(C\) be their total connector weight. We show
+\[
+                     b_i+C/2\le 3p/2+z/2+2.
+\]
+If \(a=0\) use \(b_i\le n/2=(l+p+1)/2\) and \(l=z+r\). Otherwise replacing this pair by any one connector preserves matching size. Our choice of matching gives \(b_i\le b_j\) for **each** contributing unused color \(j\). For \(a=1,2\), use \(b_i\le2r,\ C\le4\) and \(r\le p,z\). For \(a\ge3\), the same \(a\) colors have connector mass at most \(a+1\) at each of the \(r\) matched pairs. Averaging the incident-mass bound yields
+\[
+ b_i\le r+\frac{r(a+1)}{2a},\qquad
+ b_i+C/2\le 3r/2+\frac{r}{2a}+\frac{a+1}2.
+\]
+Here \(r/a+a\le z+1\) since \(r\le z\) and \((z-a)(a-1)\ge0\). This proves the claimed bound.
+
+Now sum over matched pairs and add the unused-color estimate, folding its connectors into the \(C/2\) terms just bounded. Thus
+\[
+ \sum b_i\le rz+r(3p/2+z/2+2)\le 3pl/2+2p.
+\]
+The remaining price is at least \(ln-3pl/2-2p\ge l^2-lp/2\), using \(2p\le l\). This proves the claim without any asymptotic error term.
+
+### Restoring triples and quadruples
 
 Let \(b,c\) count the triple and quadruple choices, \(a=m+3b,\ z=a+4c,\ s=l+b+c\). It suffices to show
 \[
@@ -35,7 +55,7 @@ Let \(b,c\) count the triple and quadruple choices, \(a=m+3b,\ z=a+4c,\ s=l+b+c\
 \]
 We have dropped one point in each phase price. For \(m\ge3l/2\) take just \(lm/2\) as the first price, also when \(l=0\). The derivative of the left side in \(m\) is at least \(z(l/2+b/3+c/4)\ge s^2/4\), so use the endpoint. The zero case \(s=0\) is immediate.
 
-Normalize \(s=1\), write \(l=(1-u)(1-v), b=u(1-v), c=v\) with \(u,v\in[0,1]\), and set \(m=(1+x)l\). On each of \(0\le x\le1/3\) and \(1/3\le x\le1/2\) the gap in (2) has degree at most three in each variable. The exact rational [certificate](../sims/Stability101.py) splits each of the \(u,v\) axes into twelve equal intervals, leaving the two \(x\) intervals intact. In each of 288 boxes it interpolates the tensor cubic at coordinates \(0,1/3,2/3,1\) along each axis and applies the [Bernstein conversion](../sims/RainbowBounds101.py) of the rainbow proof. The minimum Bernstein coefficients in the two regions are respectively \(0\) and \(83/145800\). The basis functions are nonnegative on each box. This proves (2), including \(l=0\) at the endpoint.
+Normalize \(s=1\), write \(l=(1-u)(1-v), b=u(1-v), c=v\) with \(u,v\in[0,1]\), and set \(m=(1+x)l\). On \(0\le x\le1/2\) the gap in (2) has degree at most three in each variable. The exact rational [certificate](../sims/Stability101.py) splits each of the \(u,v\) axes into 24 equal intervals, leaving the \(x\) interval intact. In each of 576 boxes it interpolates the tensor cubic at coordinates \(0,1/3,2/3,1\) along each axis and applies the [Bernstein conversion](../sims/RainbowBounds101.py) of the rainbow proof. The minimum of all 36,864 Bernstein coefficients is zero. The basis functions are nonnegative on each box. This proves (2), including \(l=0\) at the endpoint.
 
 ### Restoring larger phases
 
@@ -45,15 +65,19 @@ Suppose (1) holds with \(l\) colors and \(m+1\) points and restore \(c\ge1\) set
 \]
 before accounting for the stability correction. We carry the old correction forward unchanged, since its multiplier \((m+hc)/m\) is at least one.
 
-If \(m\ge2l\), the increase in the correction divided by \(c\) is at most \(\alpha(3l^2+3lc+c^2)\). By AM–GM on two equal halves of \(h l^3/m\) and \(m^2/h\), the sum of the first two terms of \(A\) is at least \(3(h/4)^{1/3}l^2\ge(16/5)l^2\). This suffices since \(2m-3l\ge l\).
-
-Otherwise \(l\le m<2l\). On that interval \(h l^3/m+m^2/h\) decreases, so it is at least \((h/2+4/h)l^2\). Dropping the new cap in the correction, its increase divided by \(c\) is at most
+If \(2m\ge3l\), the increase in the correction divided by \(c\) is at most \(\alpha(3l^2+3lc+c^2)/2\). By AM–GM on two equal halves of \(h l^3/m\) and \(m^2/h\), the sum of the first two terms of \(A\) is at least \(3(h/4)^{1/3}l^2\ge(16/5)l^2\). Since \(2m-3l\ge0\), the remaining slack is at least
 \[
- \alpha\big((h+1)l^2+(2h-1)lc+(h-1)c^2\big).
+                 (l^2-lc+c^2)/10,
 \]
-Using \(h/2+4/h\ge33/10+17(h-5)/50\), the difference after paying this increase is at least
+by comparing the three coefficients.
+
+Otherwise \(l\le m<3l/2\). On that interval \(h l^3/m+m^2/h\) decreases, so it is at least \((2h/3+9/(4h))l^2\). Dropping the new cap in the correction, its increase divided by \(c\) is at most
 \[
- \frac{9l^2-59lc+196c^2+(h-5)(16l^2-2lc+49c^2)}{50}.
+ \alpha\big(hl^2+(2h-3/2)lc+(h-1)c^2\big).
+\]
+The weaker upper bound with \(2h\) in place of \(2h-3/2\) suffices. Using \(2h/3+9/(4h)\ge227/60+(h-5)/2\) for \(h\ge5\), the difference after paying this increase is at least
+\[
+ \frac{2l^2-13lc+30c^2+(h-5)(3l^2-lc+7c^2)}{8}.
 \]
 Both quadratics are nonnegative by their discriminants. This completes the proof of (1).
 
@@ -61,9 +85,9 @@ Both quadratics are nonnegative by their discriminants. This completes the proof
 
 Use the nonempty losing cores \(F_i\) from §1 of the [rainbow proof](rainbow-pairs-agent101.md), inside the cliques of a fixed minimum partition. Write \(m_i=|F_i|\), \(M=\sum_i m_i\), and \(D_j(y)=N(y)\cap F_j\) for \(y\in F_i,\ i\ne j\). Call \((y,j)\) a row, with size \(p_j(y)=q+1+e_j(y)\). All excesses \(e_j(y)\) are nonnegative. Every nonwinning aligned state with all guards in these cores has its robber in the vacant core. With one guard in each occupied clique, any legal aligned move must admit a nonwinning reply in the newly vacant core. We use only these consequences in the original game.
 
-Suppose for contradiction that \(M\le (1+\eta)q^3\) with \(\eta=1/3000\), and take \(q\ge1000\). Choose a minimum row of size \(d\). Giving every guard in the \(q\) other cores weight \(1/d\) fractionally covers this row in each color. No transversal cover exists by the ordinary transfer argument. Thus (1) and \(T\le M/d\) give
+Suppose for contradiction that \(M\le (1+\eta)q^3\) with \(\eta=1/1000\), and take \(q\ge1000\). Choose a minimum row of size \(d\). Giving every guard in the \(q\) other cores weight \(1/d\) fractionally covers this row in each color. No transversal cover exists by the ordinary transfer argument. Thus (1) and \(T\le M/d\) give
 \[
- 0\le d-q-1\le \delta q,\qquad \delta=50\eta=1/60. \tag{3}
+ 0\le d-q-1\le \delta q,\qquad \delta=16\eta=2/125. \tag{3}
 \]
 
 Fix any row \(D_j(y)\) from \(i\) into \(j\). There are \(q\) free guard cliques \(h\ne i,j\). Enlarge the set covered by a guard \(b\in F_h\) to include every \(a\in F_j\) such that **some** \(x\in D_j(b)\) satisfies
@@ -141,7 +165,7 @@ For each target the sum of squares is at least \(A_j^2/m_j^2\), so applying Cauc
    \frac{(1-F-H-B)^2}{(1+\eta)^2}-u(1+2u)(1+u)
  \right)^2. \tag{9}
 \]
-The bracket is positive. For \(0\le u\le1/1000\), \(F<0.101,\ H<0.102,\ B<0.103\). The right side of (9) exceeds \(0.23\), while (8) gives less than \(0.204\) using the stated exact constants. These comparisons follow by substituting \(u=1/1000\) in the expressions for \(H,B\) and the two bounds. This contradiction proves the second term for \(q\ge1000\). For \(q<1000\) it already follows from the first term.
+The bracket is positive. For \(0\le u\le1/1000\), \(F<0.101,\ H<0.102,\ B<0.103\). The right side of (9) exceeds \(0.24\), while (8) gives less than \(0.20\) using the stated exact constants. These comparisons follow by substituting \(u=1/1000\) in the expressions for \(H,B\) and the two bounds. This contradiction proves the second term for \(q\ge1000\). For \(q<1000\) it already follows from the first term.
 
 ## Scope of verification
 
@@ -152,4 +176,4 @@ python3 sims/Stability101.py
 lean --error=hasSorry -DwarningAsError=true sims/StrictPairs101.lean
 ~~~
 
-The Python code checks the full rational Bernstein certificate for (2) and the final rational separation. [Lean companion](../sims/StrictPairs101.lean) checks selected combinatorial implications and scalar steps. The mathematical argument above, including the derivation of the marked family, is in prose. Neither the finite SAT exclusions nor the regular-action searches are premises.
+The Python code checks the full rational Bernstein certificate for (2) and the final rational separation. [Lean companion](../sims/StrictPairs101.lean) checks selected combinatorial implications and scalar steps, including the price-biased exchange and both polynomial margins. The mathematical argument above, including the derivation of the marked family, is in prose. Neither the finite SAT exclusions nor the regular-action searches are premises.

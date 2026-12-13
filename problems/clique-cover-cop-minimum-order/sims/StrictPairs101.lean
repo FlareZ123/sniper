@@ -85,16 +85,44 @@ theorem cap_gain (h l m c : Int) :
     c*((h+1)*l^2+(2*h-1)*l*c+(h-1)*c^2-(2*l-m)*(2*l+c)) := by
   grind only
 
+-- b represents twice a color's saving, C twice the connector charge.
+-- An unused color with a connector may replace the corresponding edge.
+theorem exchange (cost : Int) (savingIn savingOut : Int)
+    (chosen : cost ≤ cost-savingIn+savingOut) : savingIn ≤ savingOut := by omega
+
+theorem many_colors (a z r p b C : Int)
+    (ha : 3 ≤ a) (hz : a ≤ z) (hr : r ≤ z) (hp : r ≤ p)
+    (av : a*b ≤ 3*a*r+r) (con : C ≤ a+1) :
+    b+C ≤ 3*p+z+2 := by
+  have t := Int.mul_nonneg (by omega : 0 ≤ z-a) (by omega : 0 ≤ a-1)
+  have g : a*(b+a+1)-a*(3*r+z+2) =
+      a*b-3*a*r-r + (r-z) - (z-a)*(a-1) := by grind only
+  have u : a*(b+a+1) ≤ a*(3*r+z+2) := by omega
+  by_cases k : b+a+1 ≤ 3*r+z+2
+  · omega
+  · have v := Int.mul_lt_mul_of_pos_left (by omega : 3*r+z+2 < b+a+1)
+        (by omega : 0<a)
+    omega
+
+theorem total_saving (l r p z : Int) (hp : r ≤ p)
+    (hz : 0 ≤ z) (part : z+r=l) :
+    2*r*z+r*(3*p+z+4) ≤ 3*p*l+4*p := by
+  subst l
+  have t := Int.mul_nonneg (by omega : 0 ≤ p-r) (by omega : 0 ≤ 3*z+4)
+  have eq : 3*p*(z+r)+4*p-(2*r*z+r*(3*p+z+4))=(p-r)*(3*z+4) := by
+    grind only
+  omega
+
 theorem min_height (h : Int) (hh : 5 ≤ h) :
-    h*(165+17*(h-5)) ≤ 25*h*h+200 := by
-  have sq := Int.mul_nonneg (by omega : 0 ≤ h-5) (by omega : 0 ≤ h-5)
-  have he : 25*h*h+200-h*(165+17*(h-5))=8*((h-5)*(h-5)) := by grind only
+    h*(227+30*(h-5)) ≤ 40*h*h+135 := by
+  have t := Int.mul_nonneg (by omega : 0 ≤ h-5) (by omega : 0 ≤ 10*h-27)
+  have he : 40*h*h+135-h*(227+30*(h-5))=(h-5)*(10*h-27) := by grind only
   omega
 
 theorem quadratic_slack (l c : Int) :
-    0 ≤ 9*l^2-59*l*c+196*c^2 ∧ 0 ≤ 16*l^2-2*l*c+49*c^2 := by
-  have h1 : 36*(9*l^2-59*l*c+196*c^2) = (18*l-59*c)^2+3575*c^2 := by grind only
-  have h2 : 16*(16*l^2-2*l*c+49*c^2) = (16*l-c)^2+783*c^2 := by grind only
+    0 ≤ 2*l^2-13*l*c+30*c^2 ∧ 0 ≤ 3*l^2-l*c+7*c^2 := by
+  have h1 : 8*(2*l^2-13*l*c+30*c^2) = (4*l-13*c)^2+71*c^2 := by grind only
+  have h2 : 12*(3*l^2-l*c+7*c^2) = (6*l-c)^2+83*c^2 := by grind only
   have sq (x : Int) : 0 ≤ x^2 := by
     rw [show x^2=x*x by grind only]
     by_cases h : 0 ≤ x
@@ -102,8 +130,8 @@ theorem quadratic_slack (l c : Int) :
     · have h1 := Int.mul_nonneg (by omega : 0 ≤ -x) (by omega : 0 ≤ -x)
       rw [Int.neg_mul_neg] at h1
       exact h1
-  have a := sq (18*l-59*c)
-  have b := sq (16*l-c)
+  have a := sq (4*l-13*c)
+  have b := sq (6*l-c)
   have d := sq c
   omega
 
@@ -116,6 +144,9 @@ theorem quadratic_slack (l c : Int) :
 #print axioms different_sources
 #print axioms phase_gain
 #print axioms cap_gain
+#print axioms exchange
+#print axioms many_colors
+#print axioms total_saving
 #print axioms min_height
 #print axioms quadratic_slack
 
