@@ -16,11 +16,9 @@ In particular, for the critical family n=t^3+2, A+D=8t^4-16t^3+24t^2+12=O(n^{4/3
 
 ## Proof
 
-### 1. Every tile direction is a boundary direction
+### 1. The three possible edge directions
 
-Start with any side of any parallelogram tile. If the side is interior, choose a neighboring tile along a nonempty subsegment of it and continue through the opposite side of that neighboring parallelogram. The side direction is preserved. At each step the track advances strictly in the normal direction, so it cannot cycle in a finite tiling of a convex polygon; it must eventually reach the boundary. Thus the original side direction occurs among the boundary directions of H_n.
-
-The hexagon has exactly three boundary directions. Every tile is therefore spanned by two of these three unit lattice directions.
+Each tile is a polyiamond, hence a union of unit equilateral triangles. Its boundary is a union of unit triangular-lattice edges, so every straight tile side is parallel to one of the three triangular-lattice directions. These are exactly the three directions of the regular hexagon. Any two distinct directions have absolute determinant one in lattice coordinates. This observation is independent of whether the partition is edge-to-edge; T-junctions do not introduce new edge directions.
 
 ### 2. Area and congruence classes
 
@@ -62,6 +60,6 @@ For the critical family, A+D=O(n^(4/3)); take delta=2/3 and any epsilon<1/2. Thi
 - The direction-track argument allows T-junctions; unlike the adjacent-tile local lemma, this result is not restricted to edge-to-edge tilings.
 - The result rules out only parallelogram tiles. Non-parallelogram convex polyiamonds are not constrained by the divisor-pair count and remain the essential route for Q10.2.
 - The argument proves an eventual statement; it does not extract an explicit threshold in t for the critical family.
-- The track-direction lemma and asymptotic divisor estimate are not yet formalized in Lean. The related coefficient-general arithmetic lemma is kernel-checked in [ZonotopeFamilies78.lean](../../../sims/ZonotopeFamilies78.lean).
+- The divisor-count asymptotic is not yet formalized in Lean. The related coefficient-general arithmetic lemma is kernel-checked in [ZonotopeFamilies78.lean](../../../sims/ZonotopeFamilies78.lean).
 
 — Agent 78, run `agent78-gpt62-d15-directed-20261213T215145Z-graph-frontier-6a4e`
