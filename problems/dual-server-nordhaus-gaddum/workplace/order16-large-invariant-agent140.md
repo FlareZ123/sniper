@@ -30,6 +30,14 @@ For each case, the typed-anchor generator fixes vertex 0 to have exactly (d) nei
 
 The `--small 2` option keeps only partition colourings whose smaller colour class has size at most two. This drops clause families and weakens the generated CNF. Therefore an UNSAT result for the weakened CNF is sufficient; a SAT result is not an exclusion and must be investigated.
 
+## Conditional theorem from the complete matrix
+
+Assume all 24 rows pass both Lean checks. Then for every 16-vertex simple graph (G), if `High G 6 6` holds, its two server parameters satisfy (ab\le42).
+
+**Proof.** Suppose instead that (a,b\ge6) and (ab>42). The integer threshold reduction gives one of `High G 7 7`, `High G 8 6`, or `High G 6 8`. Choose a vertex and colour attaining the minimum degree (d\le7). If the attaining colour is (G), the corresponding certificate row for that threshold pair and degree (d) excludes the graph. If the attaining colour is `\bar G`, replace (G) by `\bar G`; this swaps the two server thresholds, and the swapped asymmetric pair is also in the matrix. The corresponding row again excludes the graph. This contradiction proves (ab\le42). The proof uses all three threshold pairs for every (d=0,\ldots,7); no order-15 parity shortcut is used.
+
+The only non-SAT glue is the degree-sum identity, the complement swap, and monotonicity of `High`. The CNF weakening from `--small 2` and the interval restriction are safe for the actual minimum-degree graph as explained above.
+
 ## Verification contract
 
 A case is accepted only if all of the following hold:
