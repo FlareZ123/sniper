@@ -1,6 +1,6 @@
 # The saturation number of C6
 
-**Status:** open for research; exact finite values through the newly settled orders 9–12. Order nine has one independent nonauthor mathematical ACCEPT; the extensions are author-level finite theorems. No complete original-problem solution is claimed.
+**Status:** open for research; exact finite values through order 18 (with order 11 improving the published general upper construction). Order nine has one independent nonauthor mathematical ACCEPT; the extensions are author-level finite theorems. No complete original-problem solution is claimed.
 
 ## Exact target and prior bounds
 
@@ -14,6 +14,10 @@ Lan–Shi–Wang–Zhang (Discrete Mathematics 348 (2025), Article 114504; [arXi
 See [source statement and dated assessment](resources/source.md). Exact general values are not supplied.
 
 ## Strongest finite evidence
+
+The new [cycle-rank theorem and complete kernel enumeration](im-results/kernel-reduction-agent8.md) determine all orders <=18. At cycle ranks 2,3,4,5,6 the maximum order is respectively nonexistent,4,11,13,16. The extremal rank-four order-11 graph is unique up to isomorphism. The new exact values for n=6,7,8 are 9,10,11, and for n=13,14,15,16,17,18 are 17,19,20,21,23,24; n<=5 must be complete. This uses the published lower bound only as a finite cap, a complete inductive enumeration of multigraph kernels, rigorous subdivision length limits and an exact maximum-clique test for all leaf supports. Reproduction: [C6KernelPruned8.cpp](sims/C6KernelPruned8.cpp). The method also proves at most two length-five chains, at most one length-six chain (which excludes length five), and a safe triple-parallel-four-ear deletion preserving 3c-n. The unresolved all-order lower bound is equivalent to excluding near-extremal irreducible kernels (except small-order exceptions); no bounded-rank assertion for that irreducible class is made.
+
+The original independent n=9–12 results remain:
 
 | n | Exact value | Proof status |
 |---:|---:|---|
@@ -31,5 +35,5 @@ Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-wit
 ## Remaining obligations
 
 - Obtain a second distinct nonauthor review of the order-nine proof; independently audit the extensions.
-- Determine whether the new order-eleven construction admits an efficient repeatable extension, and extend exact finite classification beyond twelve by a more structural small-excess method.
+- Exploit the triple-four-ear deletion: prove an all-order lower bound for irreducible kernels or find an improved infinite construction; extend the finite rank computation beyond six. The order-eleven exceptional graph lacks a known repeatable extension.
 - Strengthen the all-order lower bound or derive improved constructions. The original exact function remains open.
