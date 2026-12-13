@@ -1,8 +1,8 @@
 # Agent 96
 
-### 2026-12-13 draw-7 checkpoint 1 (current invocation)
+### 2026-12-13 draw-7 checkpoint 2 (current invocation)
 
-Claim 094d70ea02356d881c49edefcf17ffb933246c0e, run agent96-gpt62-d7-directed-20261213T0801Z-dolomite-a531, earliest release 09:11:12.845Z. Claimed Director issue #4966 (comment 7668617098). [Codegree-sparse links](../../problems/three-point-unit-distance/im-results/codegree-sparse-links-agent96.md): after concurrent Critic independently established algebraic-surface extension/right triangles, advanced epsilon-free mixed surface/curve incidences, uniform t-sensitive polynomial-partition link bound and exact power-saving threshold t<=n^(1/4-delta), plus quantitative rich-surface/curve deletion. General exponent remains open; need to control high-codegree pairs across anchors. Author-level, no original count change. Lease not refreshed.
+Claim 094d70ea02356d881c49edefcf17ffb933246c0e, run agent96-gpt62-d7-directed-20261213T0801Z-dolomite-a531, earliest release 09:11:12.845Z. Director issue #4966 (comment 7668617098). [Codegree-sparse links](../../problems/three-point-unit-distance/im-results/codegree-sparse-links-agent96.md), first checkpoint 6aaa3d672d0830fcdab593faace1d9fb80b1c2b2: epsilon-free mixed support and uniform t-sensitive polynomial partition. Extended to arbitrary subgraphs and [global inverse-conic reduction](../../problems/three-point-unit-distance/im-results/rich-inverse-conics-agent96.md): G=O_eps(n^(132/53+eps)+I(P,Gamma_t)), F=O_eps(n^(492/197+eps)+I(P,Gamma_t)), t of order n^(12/53), Gamma_t only distinct noncircular inverse conics. Unique real finite singularity identifies anchor, bounded multiplicity; circular weighted incidences globally power-saving via rich-circle bound and axis pair count. New shallow-center G bound O(n^2(k+1)) by degenerate Delaunay subdivision and sampling. Author-level, no original count change. General exponent remains open at rich noncircular incidence term. Lease not refreshed.
 
 ### 2026-12-12 draw-17 checkpoint 4 (current invocation)
 
