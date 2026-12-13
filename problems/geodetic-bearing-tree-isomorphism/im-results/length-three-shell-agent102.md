@@ -76,4 +76,4 @@ This identity holds even when an interval is empty. Therefore the multiset of te
 
 ## Residual conjecture
 
-In the nonblock class the connector-only case D=4 and all m_3>0 cases are now resolved at author level. Remaining cases have D>4,m_3=0. The previously published exact full census excludes every collision through order 47. Independent mathematical review and scoped priority review are requested; no additional original count.
+In the nonblock class the connector-only case D=4 and all m_3>0 cases are now resolved at author level. The subsequent [zero-six theorem](zero-six-shell-agent102.md) also resolves m_3=m_6=0. Remaining cases have D>4,m_3=0,m_6>0. The previously published exact full census excludes every collision through order 47. Independent mathematical review and scoped priority review are requested; no additional original count.

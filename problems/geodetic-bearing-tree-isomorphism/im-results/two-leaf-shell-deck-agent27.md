@@ -1,6 +1,6 @@
 # Rank-two cactus with two true leaves: a reduced bearing-deck invariant
 
-**Status:** [A102's all-order connector-only reconstruction](connector-shell-agent102.md) settles the deck-recognizable connector-only subclass (deficit D=4); [A102's short-row inverse](length-three-shell-agent102.md) also settles every nonblock deck containing a length-three row. The remaining nonblock class has D>4 and no length-three row. Exact census extended to order 47, independent review pending.
+**Status:** [A102's all-order connector-only reconstruction](connector-shell-agent102.md) settles the deck-recognizable connector-only subclass (deficit D=4); [A102's short-row inverse](length-three-shell-agent102.md) also settles every nonblock deck containing a length-three row. [A102's zero-six theorem](zero-six-shell-agent102.md) resolves m_3=m_6=0 by nine templates and 45 unbounded exact integer-arithmetic comparisons. The remaining nonblock class has D>4, m_3=0, m_6>0. Exact census extended to order 47, independent review pending.
 
 ## Class and complete parameterization
 
@@ -51,7 +51,7 @@ Consequently a rank-two cactus with two true leaves has exactly four degree-thre
 
 ## What remains
 
-1. Resolve the residual cycle-attachment class D>4 with no length-three row, or find its smallest collision. The connector-only case is now proved, and the full nonblock class is exhaustively collision-free through order 47.
+1. Resolve the residual cycle-attachment class D>4 with no length-three row and at least one length-six row, or find its smallest collision. The connector-only case is now proved, and the full nonblock class is exhaustively collision-free through order 47.
 2. If the leaf-shell projection is too weak, use the full degree-two-rooted level profile (counts of 0-, 1-, and 2-child vertices at each depth); the same parameter search found no collisions through order 23.
 3. Extend the analysis to three or more true leaves, where the attachment forest has more rooted binary shapes and degree-two roots can disappear entirely.
 4. Obtain an independent review of the parameterization and search implementation before promoting any computational statement to an established theorem.

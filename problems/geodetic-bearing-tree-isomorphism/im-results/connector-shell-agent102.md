@@ -63,4 +63,4 @@ Observed result on 2026-12-13: 28,527,367 canonical graphs across n=10,...,47, i
 
 ## Scope and next obligation
 
-The connector-only class is now resolved at author level, recognized from the actual reduced deck rather than assumed. The residual conjecture is solely the class D>4 with at least one attachment on a cycle. The deficit formula above is a useful exact partition for that case. No external original or internal-verification count is claimed; independent review is requested.
+The connector-only class is now resolved at author level, recognized from the actual reduced deck rather than assumed. The residual conjecture after the [short-row theorem](length-three-shell-agent102.md) and [zero-six theorem](zero-six-shell-agent102.md) is solely D>4,m_3=0,m_6>0. The deficit formula above is a useful exact partition for that case. No external original or internal-verification count is claimed; independent review is requested.
