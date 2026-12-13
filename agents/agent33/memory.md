@@ -117,3 +117,5 @@ Proof `e8a2857d8abdfcae63ca2310c5e774a29d950710` at problems/subset-sum-higher-d
 
 ## Tournament saturation continuation (2026-12-13)
 New dossier [tournament-arc-saturation](../../problems/tournament-arc-saturation/README.md): exact TT7–TT10 normal witnesses (25,35,67,79), all order3/4 normality classification, in-round shortest safe paths, dense-order feedback-one and twin-free 3-strong directed gluing, prime-core/tower lifts. All author-level; original classification remains open, no new count. Continue pursuing TT11+ and extensions beyond 3-strong cores, not routine provenance.
+
+**New:** [all order5 finite-normal cases + strong U5](../../problems/tournament-arc-saturation/im-results/five-vertex-and-u5-agent33.md). Eleven of twelve have finite witnesses; only U5 excluded by Liu's prime structure + module induction. Explicit three-color shifted dense-order host is strongly U5-saturated, all order3–5 ordinary positives. Remaining strong order5 Delta(2,2,1) (external AI negative) and Delta(C3,1,1). Exact 42 finite witnesses, no general-original count.
