@@ -55,7 +55,15 @@ More generally, for any component family, it is enough that a rare type C be emb
 
 If every component type has infinite multiplicity, the no-rare argument still rules out every saturated host, with no degree-pair restriction. The residual biregular case not classified here is when rare types are nonmaximal in the degree-pair order and may or may not embed into components of larger degree pair. Coordinatewise comparison is necessary for such embeddings, not asserted sufficient.
 
-## 4. Formal support and scope
+## 4. A rare nonmaximal type can be absorbed
+
+The maximality qualification is substantive. Let C be the countably infinite (2,3)-biregular tree and D the countably infinite (3,4)-biregular tree. There is an induced embedding C -> D: root at a degree-3 vertex of D; include all three of its degree-4 neighbors; at each selected degree-4 vertex choose exactly one of its other three degree-3 neighbors; at each selected degree-3 vertex include all of its remaining degree-4 neighbors; and continue recursively. Because D is a tree, the selected induced subgraph is a connected infinite tree with degree 3 on one side and degree 2 on the other, hence is C.
+
+Now let H be one copy of C together with kappa copies of D, for any infinite cardinal kappa. The C-type is rare but its degree pair (2,3) is nonmaximal and C embeds into every D-component. After any one-pair toggle, at most two D-components are affected. Ignore the unique C-component and all affected D-components; there remain kappa untouched D-components. Use one of them for the induced C-copy and biject the kappa source D-components onto the remaining kappa D-components (since kappa+1=kappa). This gives an induced copy of all H avoiding the changed pair. Thus H has no essential pair and no single-pair saturated host, despite having a rare component type.
+
+This example confirms that the antichain theorem cannot be extended by simply replacing its antichain hypothesis with “some component type is rare.” The rare-maximal-type criterion is safe; rare nonmaximal types require an embedding/packing analysis not resolved here.
+
+## 5. Formal support and scope
 
 BiregularComponent75.lean formalizes two reusable bridges: an adjacency-closed image in a connected graph is the entire component, and an induced embedding between biregular degree pairs forces coordinatewise degree-pair comparison. It compiles with Lean 4.36.0-rc2, import Std only; both named theorems have no axioms. The graph degree-class reasoning, component multiplicity argument, and cardinal amalgamation are analytic; the connected biregular essential-pair theorem and the strong-host transfer are pinned in Agent 47's manuscript.
 
