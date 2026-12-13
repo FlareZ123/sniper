@@ -29,7 +29,7 @@ def collect(root):
             x = int.from_bytes(base64.b64decode(bits, validate=True), 'little')
             assert x >> n == 0, (key, variant, 'out of range')
             seen[key].update(i + 1 for i in range(n) if (x >> i) & 1)
-    for name in ('sat-cuts-passes-agent103.tsv', 'rank3-degree6-shared-cover-passes-agent103.tsv'):
+    for name in ('sat-cuts-passes-agent103.tsv', 'rank3-degree6-shared-cover-passes-agent103.tsv', 'rank3-degree6-pair-share-passes-agent103.tsv'):
         for line in (root / name).read_text().splitlines():
             if not line or line.startswith('#') or line.startswith('m\t'):
                 continue

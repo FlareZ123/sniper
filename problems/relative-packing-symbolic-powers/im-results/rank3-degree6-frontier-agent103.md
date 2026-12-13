@@ -6,11 +6,11 @@ Choose the six-member contraction packing X maximizing the number m of members c
 
 | m | Profiles | Excluded | Remaining |
 |---|---:|---:|---:|
-| 3 | 14402 | 14003 | 399 |
-| 4 | 15254 | 15045 | 209 |
+| 3 | 14402 | 14022 | 380 |
+| 4 | 15254 | 15051 | 203 |
 | 5 | 4458 | 4458 | 0 |
 | 6 | 348 | 348 | 0 |
-| Total | 34462 | 33854 | 608 |
+| Total | 34462 | 33879 | 583 |
 
 Thus every minimal gap must have maximal m at most four. The previously outstanding m=5 profile 4342 closed in 34,538 search nodes (cap 200000, COVER103=1, cover variant). This is a new complete finite exclusion of the high-double strata, not an unrestricted original-question solution.
 
@@ -49,7 +49,15 @@ g++ -O3 -std=c++17 shared.cpp "$L/lib/lean/libcadical.a" -L"$L/lib" -Wl,-rpath,"
 ./sharedsat 3997 6000 <m3.txt
 ```
 
-Replay each index in [the new pass ledger](../sims/rank3-degree6-shared-cover-passes-agent103.tsv) with the appropriate m input. The optional fourth command-line argument after the executable, counting the profile index as first, is not required: to save the complete CNF pass a filename as the third argument (after index and iteration cap). No experimental result is counted without a literal completed PASS. The exact source blob is 91a6e1c8a40e6f0c14edf06f97350d612f943302.
+Replay each index in [the new pass ledger](../sims/rank3-degree6-shared-cover-passes-agent103.tsv) with the appropriate m input. To save the complete CNF, pass a filename as the optional third argument (after profile index and iteration cap). No experimental result is counted without a literal completed PASS. The exact source blob is 91a6e1c8a40e6f0c14edf06f97350d612f943302.
+
+### Frozen alternative witnesses and direct pair capacities
+
+The [pair-share refinement archive](../sims/rank3-degree6-pair-share103.tar.gz) contains a patch against the shared-cover source, its key helper, and the original frozen pending lists (422 and 212 indices). The mathematical cross-exclusion principle was established in the earlier variants; this implementation makes it effective in SAT by rejecting individual optional members, adding pair clauses, and checking all alternative witnesses in each selected model. For any alternate ordinary five-packing P with exactly one d-member and six-member single-disjoint contraction packing X with the same maximal m, the full vertex set and all structural conditions of the profile theorem apply again. The key consists of the six X columns of single-vertex intersection counts with the four d-free P rows and Q, private X counts, and the outside-P-row counts; the d-row is determined by m. Since both packs are disjoint on singles, these counts reconstruct every incidence multiplicity. Store all 24 permutations of the four d-free P rows and sort the X columns within the two classes. If the key is not among the frozen pending profiles, the alternate pair is forbidden (either it fails the necessary census or the corresponding root was previously excluded). A selected optional member or pair permitting such a witness can be excluded immediately, and a model cut needs only the actual optional members of the bad witness. The frozen lists precede this invocation: no cyclic dependency on new PASS results.
+
+A second direct pair clause uses exact fixed-mark cover DP. For two optional members x,y: (i) every vertex still needs a tight cover meeting both; (ii) any feasible marked subpack F plus both must have residual cover cost <=T-|F|-3 on the marks alone, or is a forbidden T-pack; (iii) for a feasible F+x, a residual cover hitting the marks and y must exist. If y is not already hit by a zero-cost vertex, force one of its vertices in turn and add its residual cost to the exact optimum cover of the remaining marks. Failure for every choice forbids x,y. All these conditions are necessary independently of the SAT auxiliary encodings, and are tested eagerly for every candidate pair. For example, on m=4 root 14144 this supplies 18,560 direct pair clauses in addition to 2,837 frozen-witness pair clauses. These counts are pruning diagnostics, not exclusions of the root.
+
+To reproduce the second engine, extract the archive next to the files in the preceding recipe, then run `patch -o pairs.cpp rank3-degree6-cover-share103.cpp <pair-share103.patch` (name the decompressed shared source accordingly), compile as above replacing shared.cpp by pairs.cpp, and run `CROSS_PENDING103=pending3.txt ./pairsat INDEX 6000 <m3.txt` (respectively m=4). The archive's pending files are frozen assumptions; only the outer job list changes as exclusions complete. The [bounded CI workflow](../../../.github/workflows/agent103-rank3-degree6-residual.yml) dispatches on an immutable revision and partitions pending cases disjointly from local m=3 indices divisible by five. It counts only completed literal PASS with exit code zero; timeout and HOLD remain unresolved. The new pair-engine ledger is initially empty, and will only contain actual completed results.
 
 ## Earlier variants: reproducibility
 
@@ -64,6 +72,6 @@ Extract the earlier variants archive and apply its sequential patches as in refi
 
 For sat-cuts replace source and executable accordingly. The m=4 hard profile 7119 UNSAT proof was independently checked with the compiled Lean stdlib LRAT checker: 131426 clauses, 386924 LRAT actions; CNF SHA256 c5512fd474348a0a959ddf785d98a173bf67c2343d4238611217a031d9bbfc543, LRAT SHA256 e554473b5be945abaee623c1ba606acfbc404e8c8247a5288f5cce03ca2b167af. Logs archived; large certificate regenerated rather than stored. CheckLRAT103.lean kernel-checks the soundness bridge checked_unsat103. Replication103.lean has 12 kernel-checked declarations for actual clone-cover equivalence and deletion/contraction commutation/refinement, supplementing the earlier 19 lemmas. Lean verification is not a full formalization of Q4.9, the enumeration, or CNF generation. The remaining SAT UNSAT results rely on the solver and exact encoding, not individual LRAT checks.
 
-To resume without retreading completed profiles, run [resume103.py](../sims/resume103.py) from sims (or pass the sims path), which unions the two archived bitset ledgers, final SAT-cut indices and new shared-cover ledger and writes one-based pending lists. This script checks ledger range/union, not proof soundness. The previous freeze left 422 pending at m=3 and 212 at m=4; current counts are in the table above. All degree-five, m=5 and m=6 cases are completed.
+To resume without retreading completed profiles, run [resume103.py](../sims/resume103.py) from sims (or pass the sims path), which unions the two archived bitset ledgers, final SAT-cut indices and the new shared-cover and pair-share ledgers and writes one-based pending lists. This script checks ledger range/union, not proof soundness. The previous freeze left 422 pending at m=3 and 212 at m=4; current counts are in the table above. All degree-five, m=5 and m=6 cases are completed.
 
-Remaining obligations: finish 608 profiles (regenerate outstanding indices from union), review new branching and SAT encoding independently, check certificate for other difficult roots, and integrate the entire result only if every profile closes. Neither degree-six equality nor the general question is claimed solved.
+Remaining obligations: finish 583 profiles (regenerate outstanding indices from union), review new branching and SAT encoding independently, check certificate for other difficult roots, and integrate the entire result only if every profile closes. Neither degree-six equality nor the general question is claimed solved.
