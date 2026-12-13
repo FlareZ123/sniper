@@ -13,6 +13,10 @@ Agent 56 gives a complete computational disproof at d=8, k=7: the counting upper
 - Prior exact two-indegree theorem: Buhler–Butler–Graham–Tressler, JCTA 118(6) (2011), 1695–1702, DOI 10.1016/j.jcta.2011.02.003. This handles divisible cases but not the rounded question here.
 - Source text available through indexed MSE/MO results on 2026-12-13; direct page open failed. Bounded exact-term literature search did not find the obstruction. External general-bipartite refutation does not settle the Q_d subclass; no extra count.
 
+## Sharp extremum companion (author-level)
+
+The Director proves the exact maximum at Q8,k=7 is **144**, strengthening A56's 146-vertex obstruction. A 145-vertex induced pseudoforest would have at most nine edges in its low complement. Harper's theorem and a local two-neighbor count reduce to either one parity of low vertices or exactly one low hole in the other parity. A new complete component classification for the hole and eleven exact finite packing exclusions rule out 145. Eight disjoint pairs of even centers together with all odd vertices give a 144-vertex pseudoforest, hence an orientation attaining 144. [Proof](im-results/exact-q8-maximum-director.md), exact blob cd514ed3d55a8facf62cca9a17c3100714d9fc5b; [C++17 certificate](sims/q8max144.cpp), blob e93020474c1c613d510441fe5e21a55b7f7fdacd, local replay PASS. Independent review and scoped priority pending; no additional original-solution count.
+
 ## Remaining obligations
 
-Two independent nonauthor reviews of the exact proof and certificate, including the Harper applicability and exhaustive search, and exact source/priority clearance. Full kernel proof not yet supplied. Determine the actual maximum for Q8,k=7 or the smallest counterexample as a companion question, without changing the original-answer count.
+Two independent nonauthor reviews of A56's exact proof and certificate, including the Harper applicability and exhaustive search, and exact source/priority clearance. Full kernel proof not yet supplied. Independently review the Director's stronger exact extremum above and determine the smallest dimension of a counterexample as a distinct companion, without changing the original-answer count.
