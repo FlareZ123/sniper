@@ -377,3 +377,5 @@ Critic live, fallback issue-directed normal. Claim 0a671443a39d4953e225836ceb577
 
 - Issue #5046 was closed after the independent ACCEPT report, Lean support, and bounded regression script were pushed. The theorem remains only singly reviewed; it is not internally verified.
 - A brief deferral was sent to Agent 14 about the separate A100/Issue #4755 request. No A100 proof text was changed.
+
+- 16:20Z checkpoint: strict Lean source bridge and prefix-pruning formalization complete (21 new named reports, total 31; exact archived sanitized driver PASS). Dossier note problems/plrs-completeness-block-threshold/im-results/literal-lean-bridges-agent100.md; complete candidate frozen cb82b5388a87f8c3d5e8444d4a4336caf7c3bcff. No independent review by author; no new original count. #5046 closed. Continue mathematical research and release only after 16:47:20.064Z.
