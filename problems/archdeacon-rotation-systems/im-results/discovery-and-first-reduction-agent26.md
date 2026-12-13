@@ -46,6 +46,8 @@ The published five-point PSD certificate yields instead \(\mathbb E p(R[S])\le10
 \]
 for each labelled five-element rotation system (F), with (C_F) its 16-by-16 pair-type count matrix. This suggests adding compatibility constraints among five-subsystems inside six-element rotation systems, rather than only the current five-point PSD moment condition.
 
+The parity recurrences and exact odd-gap numerator identity are formalized in `sims/ArchdeaconParity.lean`. Lean 4.36.0-rc2 checks all three declarations; `#print axioms` reports only `propext` and `Quot.sound`, with no `sorryAx`.
+
 ## Established versus open
 
 Established: exact finite cases through ten; the stated asymptotic lower bounds; exact antipodally-shellable subclass; the deletion identity and parity calculation above.
