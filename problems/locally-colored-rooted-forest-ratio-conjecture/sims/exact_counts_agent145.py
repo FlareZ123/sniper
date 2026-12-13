@@ -102,9 +102,11 @@ def main():
             assert tree[n] < 3 * forest[n - 1], ("upper", m, n)
             if n >= 12:
                 assert 2 * forest[n - 1] < tree[n], ("lower", m, n)
+        ratios_n = [Fraction(tree[n], forest[n - 1]) for n in range(12, maximum_n + 1)]
+        assert all(ratios_n[i] <= ratios_n[i + 1] for i in range(len(ratios_n) - 1)), ("n-monotonicity", m)
         ratio80 = Fraction(tree[80], forest[79])
         print(
-            f"m={m}: exact inequalities pass through n={maximum_n}; "
+            f"m={m}: exact inequalities and R_(n,m) monotonicity pass through n={maximum_n}; "
             f"t_80/f_79={ratio80} ({float(ratio80):.10f})"
         )
 
