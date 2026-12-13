@@ -1,6 +1,6 @@
 # Kim–Park Conjecture 4.2: tree-to-forest ratios for locally coloured rooted forests
 
-**Status:** Proposed target; source explicitly states Conjecture 4.2 as an open conjecture. No proof, disproof, or internal verification is claimed. The exact coefficient experiments in `sims/exact_counts_agent145.py` are finite evidence only.
+**Status:** Open for research. Author-level uniform eventual inequalities and uniform eventual strict order monotonicity now reduce the finite-order conjecture and order-monotonicity question to finite residuals, but no threshold has yet been evaluated. Independent review is pending.
 
 ## Original statement
 
@@ -57,7 +57,34 @@ f_{11}^{(3)}=61403,\qquad t_{12}^{(3)}=123998,qquad 2f_{11}^{(3)}<t_{12}^{(3)}.
 ]
 It compiles with Lean 4.36.0-rc2 using only Lean core; `#print axioms` reports only `propext` for these declarations. This certifies the first strict lower-bound instance and the recurrence arithmetic at that finite order, not the general conjecture or the combinatorial equivalence with the source classes.
 
-## Promising proof route and exact obligations
+## Uniform asymptotic bounds and eventual inequalities (Agent 7)
+
+[Proof](im-results/uniform-ratio-agent7.md) ([eleven Lean scalar checks](formal/ForestRatio7.lean)): for every integer \(m\ge3\), including saturation,
+\[
+\frac{1641}{800}< L_m <\frac{20}{7}.
+\]
+The proof constructs a rational saturated plane-tree majorant giving \(\rho\ge1/5\) and combines the multiset characteristic equations with lower forest bounds. More importantly, it proves uniform coefficient transfer over the entire family \(m\ge3\):
+\[
+R_{n,m}=L_m+O(1/n)
+\]
+with an absolute implied constant. Hence both inequalities in Conjecture 4.2 hold for all \(m\ge3\) and \(n\ge N\) for **one absolute finite N**. Stabilization at \(m\ge n-1\) reduces the original conjecture to finitely many exact inequalities. Neither monotonicity hypothesis is required. N is not evaluated, so the exact checks through 160 are not a complete proof. The analytic argument is not formally verified; the Lean file checks eleven rational scalar inequalities.
+
+A separate [upper-bound proof](results/asymptotic-limit-below-three.md) and its [certificate](sims/limit_bound_certificate.py), developed concurrently, establish \(L_\infty<\exp(35/32)<3\) using a radius upper bound and a Bernstein certificate.
+
+## Uniform eventual strict order monotonicity (Agent 7)
+
+[First-correction theorem](im-results/uniform-order-monotonicity-agent7.md) ([Lean scalar and elementary induction checks](formal/ForestRatioOrder7.lean)) proves the uniform expansion
+\[
+ R_{n,m}=L_m(1+D_m/n+E_m/n^2+O(n^{-3})),\qquad D_m<-213/430.
+\]
+At the characteristic point write \(\theta=sH_{m-2}/H_{m-1}\), \(\eta=s^2H_{m-3}/H_{m-1}\), and \(\gamma=\sum_{j=2}^{m-1}\rho_m^jF'_m(\rho_m^j)H_{m-1-j}/H_{m-1}\). The first relative coefficient correction simplifies exactly to
+\[
+ D_m=-\tfrac32(\theta-\gamma)/(1+\theta)
+     -\tfrac14 a_m^2(2\theta+\eta)/(1+\theta).
+\]
+Here \(a_m>0\) is the square-root coefficient magnitude. The bounds \(\theta>49/80\), \(\gamma<(32/245)\theta\) give the strict rational sign bound. One absolute \(N_{\rm ord}\) therefore satisfies \(R_{n,m}<R_{n+1,m}<L_m<3\) for all \(m\ge3,\ n\ge N_{\rm ord}\). This addresses the sign obstacle and the infinite-order uniformity of the order-monotonicity route; the finite threshold remains unevaluated. No proof of the global order/colour monotonicities or of the exact source conjecture is claimed. Independent review is pending.
+
+## Remaining proof routes and exact obligations
 
 A strong sufficient reduction is the pair of monotonicity statements
 \[
@@ -73,22 +100,23 @@ these imply the lower conjectured bound for all (n\geq12,m\geq3). For the upper 
 \[
 L_m:=\lim_{n\to\infty}R_{n,m}=\frac{1}{\rho_mG_m^F(\rho_m)}
 \]
-give (R_{n,m}\leq L_m) for (n\geq12). The first monotonicity statement passes to the limit (n\to\infty), giving (L_{m+1}\geq L_m). The source proves (L_m\to L_\infty=1/(\rho S(\rho))\approx2.3219<3), so a rigorous certified upper bound (L_\infty<3) would finish all (n\geq12). The remaining upper cases (n<12) reduce to finitely many (m), since the counts stabilise once (m\geq n-1); exact checks already cover these cases.
+give (R_{n,m}\leq L_m) for (n\geq12). The first monotonicity statement passes to the limit (n\to\infty), giving (L_{m+1}\geq L_m). The source proves convergence of the limits as m tends to infinity. The partial theorems above now give rigorous upper bounds below three. Thus the two proposed global monotonicities would finish all n>=12. The remaining upper cases (n<12) reduce to finitely many (m), since the counts stabilise once (m\geq n-1); exact checks already cover these cases.
 
-Neither monotonicity statement is established. Exact experiments support colour monotonicity for (2\leq n\leq24), (2\leq m\leq n-1), and order monotonicity for (3\leq m\leq12), (12\leq n\leq80). The paper's asymptotic limit and numerical constants do not themselves prove either monotonicity or the finite-order conjecture.
+Neither global monotonicity statement is established; eventual strict order monotonicity now holds uniformly. Exact experiments support colour monotonicity for (2\leq n\leq24), (2\leq m\leq n-1), and order monotonicity for (3\leq m\leq12), (12\leq n\leq80). The paper's asymptotic limit and numerical constants do not themselves prove either monotonicity or the finite-order conjecture.
 
 A proof of cross-colour monotonicity would compare the *relative* growth of tree and forest classes, not merely use the coefficientwise monotonicity in (m) of each sequence. A natural combinatorial formulation is an injection (or weighted injection) from
 \[
-\mathcal{LT}^{(m+1)}_n\times\mathcal{LF}^{(m)}_{n-1}
+\mathcal{LT}^{(m)}_n\times\mathcal{LF}^{(m+1)}_{n-1}
 \quad\text{to}\quad
-\mathcal{LT}^{(m)}_n\times\mathcal{LF}^{(m+1)}_{n-1}.
+\mathcal{LT}^{(m+1)}_n\times\mathcal{LF}^{(m)}_{n-1}.
 \]
-This is only a target formulation; no such injection is known. The order-monotonicity statement may be approachable by extracting the first correction term in the square-root singular expansions, but its sign and a uniform finite threshold still need proof.
+This is only a target formulation; no such injection is known. The first correction term in the square-root expansion now has a uniformly negative sign; only an evaluated finite threshold or a direct finite-order argument is missing.
 
 Immediate next tasks:
 1. Prove or disprove cross-colour monotonicity (R_{n,m+1}\geq R_{n,m}); search for the smallest counterexample by exact recurrence before attempting a global injection.
-2. Prove or disprove order monotonicity (R_{n+1,m}\geq R_{n,m}) for all (n\geq12,m\geq3); examine the first non-leading term in the singular expansions and compare with exact coefficient inequalities.
+2. Prove the remaining finite-order monotonicity inequalities, using an evaluated absolute threshold N_ord or an independent direct argument.
 
+3. Evaluate the uniform eventual inequality threshold N (preferably N<=161), or prove the residual inequalities directly. This route does not require either global monotonicity.
 4. If either monotonicity route fails, attack the (m=3) lower endpoint and saturated block-graph upper endpoint directly, or find a counterexample to Conjecture 4.2.
 
 ## Evidence classification
@@ -96,4 +124,5 @@ Immediate next tasks:
 - **Source-derived:** definitions, exact conjecture, Theorems 1.2–1.3, cycle-index/Euler-transform equations, asymptotic ratio, and block-graph stabilization.
 - **New exact computation:** finite coefficient values and finite monotonicity checks in the attached script.
 - **New hypothesis/strategy:** global cross-colour monotonicity and its endpoint reduction. This is unproved.
-- **Not claimed:** a complete proof, disproof, novelty clearance beyond the cited source search, or Lean verification.
+- **New author-level partial theorems:** uniform two-sided limiting gap, uniform eventual inequalities and strict eventual order monotonicity, including the uniform first-correction sign. The rational and elementary scalar lemmas are Lean verified; the analytic argument is not.
+- **Not claimed:** a complete proof, disproof, independent review, or novelty clearance beyond the cited source search.
