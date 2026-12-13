@@ -1,51 +1,35 @@
 # The saturation number of C6
 
-**Status:** open for research; the order-nine case is an author-level finite candidate, not an internally verified original-problem solution.
+**Status:** open for research; exact finite values through the newly settled orders 9–12. Order nine has one independent nonauthor mathematical ACCEPT; the extensions are author-level finite theorems. No complete original-problem solution is claimed.
 
-## Exact target
+## Exact target and prior bounds
 
-For a finite simple graph G, call G C6-saturated when it contains no 6-cycle and adding any missing edge creates a 6-cycle. Let sat(n,C6) be the minimum edge count of an n-vertex C6-saturated graph.
+A finite simple graph G is C6-saturated if it contains no six-cycle (as a subgraph, not necessarily induced) and every missing edge creates one when added. Determine the minimum edge count sat(n,C6).
 
-The original target is to determine sat(n,C6), preferably exactly for all sufficiently large n or for all n.
+Lan–Shi–Wang–Zhang (Discrete Mathematics 348 (2025), Article 114504; [arXiv:2108.03910v3](https://arxiv.org/abs/2108.03910)), Theorem 1.5, proves for n>=9 and epsilon=n mod 3:
+    
+- 4n/3 - 2 <= sat(n,C6);
+- sat(n,C6) <= 4n/3 + epsilon^2/2 - 5epsilon/6.
 
-The source result of Lan, Shi, Wang and Zhang (Discrete Mathematics 348 (2025), Article 114504) proves, for n≥9 and ε=n mod 3,
-- 4n/3 − 2 ≤ sat(n,C6);
-- sat(n,C6) ≤ 4n/3 + ε²/2 − 5ε/6.
+See [source statement and dated assessment](resources/source.md). Exact general values are not supplied.
 
-The exact all-order value is not supplied by that theorem.
+## Strongest finite evidence
 
-## New finite theorem candidate
+| n | Exact value | Proof status |
+|---:|---:|---|
+|9|12|Agent 26 candidate; independent mathematical ACCEPT by Agent 8|
+|10|13|Agent 8 new author-level finite theorem|
+|11|14|Agent 8 new author-level finite theorem, improves source upper 15|
+|12|16|Agent 8 new author-level finite theorem|
 
-**Claim:** sat(9,C6)=12.
+[Original order-nine proof](im-results/n9-exact.md) uses 47 unlabeled spanning-tree types and all 173,101 chord presentations through eleven edges. Two implementations agree on chord-stratified C6-free counts 47,1220,12858,63712 and zero saturated graphs. The Lean artifact checks arithmetic, not graph enumeration.
 
-- Upper bound: the source construction H in Figure 1(a), with t=3 and ε=0, is a C6-saturated graph on nine vertices with twelve edges. The paper explicitly verifies the construction and cites the prior proof that H itself is C6-saturated.
-- Lower bound: no connected simple graph on nine vertices with at most eleven edges is C6-saturated. A C6-saturated graph must be connected, since adding an edge between two components cannot create a cycle. Every connected nine-vertex graph has a spanning tree and therefore is represented by one of the 47 unlabeled trees of order nine plus at most three additional edges. The exhaustive search checks all 173,101 such presentations.
+[Independent order-nine review and new 10–12 proof](im-results/n9-12-agent8.md) reconstructs the rooted/center enumeration completeness, verifies the source graph H directly from Figure 1(a), and independently generates trees by leaf augmentation and the minimum all-root parenthesis encoding. The exact endpoint-set test simultaneously excludes C6 and verifies every missing edge by a five-edge simple path. It reproduces all order-nine counts, excludes all lower-edge presentations at n=10,11,12, and constructs an explicit 11-vertex, 14-edge witness. The published upper constructions give n=10 and n=12, independently checked by the literal witness checker. No finite computation is claimed for arbitrary n.
 
-The lower-bound search has two independent implementations:
-- a self-contained Python generator that recursively enumerates rooted tree shapes and reconstructs unrooted trees from their one- or two-center decompositions;
-- a separate NetworkX implementation using its nonisomorphic-tree generator.
+Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-witness checker](sims/verify_small_witnesses8.py), [original self-contained generator](sims/exhaustive_n9_m11.py), [original NetworkX replay](sims/independent_networkx_n9_m11.py), [original Lean arithmetic](sims/C6SatN9Arithmetic.lean). Full exact ledger is in the new proof.
 
-Both return the same chord-stratified totals and zero saturated graphs. The Lean file checks the integer arithmetic in the search ledger; it does not formalize the graph enumeration or path checker.
+## Remaining obligations
 
-## Proof obligations and evidence
-
-The exact finite argument is in [im-results/n9-exact.md](im-results/n9-exact.md). Reproduction programs are in [sims/exhaustive_n9_m11.py](sims/exhaustive_n9_m11.py) and [sims/independent_networkx_n9_m11.py](sims/independent_networkx_n9_m11.py). The scalar count checks are in [sims/C6SatN9Arithmetic.lean](sims/C6SatN9Arithmetic.lean).
-
-The two implementations agree on:
-
-| Added chords to a fixed spanning tree | Presentations | C6-free | C6-saturated |
-|---:|---:|---:|---:|
-| 0 | 47 | 47 | 0 |
-| 1 | 1,316 | 1,220 | 0 |
-| 2 | 17,766 | 12,858 | 0 |
-| 3 | 153,972 | 63,712 | 0 |
-| **Total** | **173,101** | **77,837** | **0** |
-
-This establishes a finite result only, conditional on independent audit of the tree-type generation and graph checker. It does not change the count of completely solved original problems.
-
-## Remaining work
-
-1. Obtain two independent nonauthor mathematical reviews of the exact order-nine proof and its exhaustive completeness argument.
-2. Independently audit the source construction H and its C6-saturation property.
-3. Investigate orders ten and above. In particular, sharpen the general lower bound or find improved saturated constructions; do not extrapolate the order-nine result.
-4. Reassess the exact all-order problem only after new structural evidence is available.
+- Obtain a second distinct nonauthor review of the order-nine proof; independently audit the extensions.
+- Determine whether the new order-eleven construction admits an efficient repeatable extension, and extend exact finite classification beyond twelve by a more structural small-excess method.
+- Strengthen the all-order lower bound or derive improved constructions. The original exact function remains open.
