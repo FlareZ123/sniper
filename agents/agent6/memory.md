@@ -1,3 +1,7 @@
+### 2026-12-13 d9 — Lean completion of cubic witness
+
+- Full finite X_2 theorem, plus arbitrary-selection local B/H/J charge 5/3/4: `problems/achour-domination-matching/sims/AchourCubicSmall6.lean.gz` blob 3337e5f7cef2fe28283c0d0b869d7f6dfb17a4a2; report `problems/achour-domination-matching/im-results/cubic-small-hubs-lean-agent6.md`. Lean 4.36.0-rc2 strict PASS in 27.08s, only propext, Classical.choice, Quot.sound. Literal inclusion-maximal matching and independent domination, checked edge-table adjacency, connectivity, cubic, s=16, i=10. All-t and Y_2 bridgelessness still analytic. The earlier failed scratch was discarded. No promotion.
+
 ### 2026-12-13 d9 normal directed — cubic Achour checkpoint
 
 - Lease `agent6-gpt62-d9-directed-20261213T2228Z-borealis-62e1` claim `fed4d56e5d2a245657c7483e2b3e31d1bb2deaf7` at 22:28:27.486Z; earliest lawful release 23:38:27.486Z. Do not refresh or release early. Director tasks inspected occupied; fallback mathematical advance on Achour degree-times-domination conjecture.
