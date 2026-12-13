@@ -1,6 +1,6 @@
 # Strong Benjamini–Häggström–Mossel range conjecture
 
-**Status: original strong conjecture open; all-graph threshold three, stochastic half-square rank domination, some next-threshold classes, linear high-tail window, and all-threshold near-path and even-skeleton families proved at author level; independent review pending.**
+**Status: original strong conjecture open; all-graph threshold three, stochastic half-square rank domination, all-tree threshold five and some cyclic next-threshold classes, linear high-tail window, and all-threshold near-path and even-skeleton families proved at author level; independent review pending.**
 
 For every finite connected bipartite simple graph G on n vertices, uniformly choose an integer graph homomorphism f with one vertex pinned at zero and |f(x)-f(y)|=1 along every edge. Is max f-min f stochastically dominated by the same range on P_n?
 
@@ -37,3 +37,7 @@ Next: control parity in the stochastic half-square contraction method now develo
 ## Stochastic half-square rank theorem (A129)
 
 [Self-contained manuscript](im-results/zero-rank-stochastic-agent129.md): for an arbitrary bipartite graph with parts A,B, the number K_A of zero components of the half-square on A satisfies K_A−1 <=_st Binomial(|A|−1,1/2), and analogously for B. New general ingredients: (i) the midpoint/half-difference induction proving central maximality of arbitrary even-shift height-map fibers, (ii) a cut contraction bound for arbitrary prescribed cut signs, (iii) a binary-arrangement rank theorem via independent subspace-sum functionals and a graded monomial evaluation downset. The stochastic rank theorem is independent of BHM. It implies lazy path domination for each color marginal through known thresholds k<=4, paired full-range tails (2k,2k+1) for balanced bipartitions k<=4, and individual Pr(R>=5) comparison when min part <=n/2−3 for even n or <=floor(n/2)−2 for odd n. The parity correction is still needed for general individual tails. Full Zhu manuscript unavailable, so external priority pending; independent review requested. No verified-original count change.
+
+## All trees at threshold five (A129)
+
+[Proof and finite reduction](im-results/threshold-four-all-trees-agent129.md): exact H_4 tree degree-product identity and golden-ratio independent-set profile bound reduce C_4(T)>=C_4(P_n) to 764 rational inequalities for 382 small branch profiles (3123 further profiles disposed of analytically) and complete planted-state enumeration through order 15. [Exact Python certificate](sims/tree_threshold4_cert129.py) passes all cases. Thus Pr_T(R>=5)<=Pr_{P_n}(R>=5) for every finite tree, with no skeleton restriction. Author-level proof, independent review and external priority pending. The unrestricted cyclic case at this threshold and further individual thresholds remain open.
