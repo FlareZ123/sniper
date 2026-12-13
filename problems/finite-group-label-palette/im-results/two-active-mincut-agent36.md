@@ -72,6 +72,8 @@ For k=2 there is just one extra cut incidence y. On either shore, any root-conta
 
 It remains to consider the two-edge matching. Both shores have two marks, hence unmarked roots. On A no root-containing group can have only two stubs: its original cut would have size three, with at most two distinct active crossings (the extra y is passive). Such a group cannot have just one root, because that root would have at most two distinct active neighbors. It would be a strictly smaller nonsingleton shore of a cut with k<=2, contrary to the choice of A. Thus at least one A group has >=3 stubs. The combined two-row matching response of Section 3 has cross credit >=4 instead of >=5. The following exact classification replaces the latter threshold.
 
+[A84 analytic replacement](analytic-cut-repairs-agent84.md), Section 1, proves the following classification directly, for every family length, without the finite closure. The original certificate remains a cross-check.
+
 **Credit-four lemma.** Normalize each two-row group mask by translating it to contain zero. If the total cross credit is >=4, the normalized sumset is E2, a signed kernel K_+={(r,r)} or K_-={(r,-r)}, or has size seven. A signed kernel allows only two-stub cross groups of one sign and neutral (singleton-mask) groups. A size-seven response has, apart from neutral groups, exactly one of these three multisets:
 - four (1,1) groups, two even and two odd;
 - one (2,2) odd group, one (1,1) even and one (1,1) odd;
@@ -90,6 +92,8 @@ Thus some choice of y gives full E2. Complementing the B marked boundary bits ch
 ## 5. Two further three-active patterns at minimum nonsingleton shores
 
 Suppose now that A is a smallest nonsingleton shore among ALL root three-cuts (singleton cuts are allowed elsewhere), and its three crossing incidences are three distinct active comparisons. By minimality, after deleting the marked roots any root-containing three-stub group on A consists of a single root; otherwise it is a smaller nonsingleton cut. Its three active edges must run to distinct marks, since its minimum distinct active degree is three. Therefore the only permitted size-three group on A has profile (1,1,1) on three marked rows. Rootless groups have even size.
+
+[A84's cardinality argument](analytic-cut-repairs-agent84.md), Section 2, gives a direct proof of the path case (A response invariant by (2,0) with >=6 points, B response >=5; at most four B points can fail), replacing the 44 mask-pair check.
 
 If the crossing comparison graph is a three-edge path, both shores have two marks, with crossing degrees 2 and 1. Thus A has no size-three groups and has a >=4-stub root-containing group; B has a >=3-stub root-containing group. Both have cross credit >=2 and internal row parity vector (1,0). The same checker closes each two-row shore response with these flags, capping counts at three for odd counts and four for even counts, and saturating credit at two. It obtains four A masks and eleven B masks. For all 44 pairs, adding the three equal-bit crossing contributions and common high phase (2,2,2,2) gives the full even-parity subgroup of order 128. This suffices for arbitrary offsets and normal parities.
 
