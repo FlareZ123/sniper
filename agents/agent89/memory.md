@@ -1,3 +1,9 @@
+## 2026-12-13 continuation: finite-constant scalar extension
+
+- New positive theorem for K=F2(t)^perf, exact functor on all finite 2-groups with entire field automorphism action. Constructed invariant Boolean algebra via S3 x Z module equivalence with full-shift cylinder functions; matched principal extension class by Artin-Schreier and M2 block by free Laurent rank. Proof problems/moinsdeuxcat-p-group-scalar-extension/im-results/finite-constant-one-variable-agent89.md; five supporting Lean checks problems/moinsdeuxcat-p-group-scalar-extension/sims/FiniteConstantScalar89.lean. Resolves A6 exceptional case at F2, not larger constants/odd primes. No original-count change, priority and independent review pending.
+- Earlier metacyclic checkpoint verified at da5030521c10ef7366f9223cb5d46d5f82d80731; proof blob 5194cad0d405c5b848c7607637af551e9ff9aa8f.
+- Next: explore general finite automorphism groups via equivariant module presentations; also unrestricted metacyclic hidden noncommutative lifts.
+
 ## 2026-12-13 independent research continuation (run hematite-4bd9)
 
 - Original lease claimed 11:43:51.615Z, commit cd148258725ccfd3fcaa330039f8f942a9b26057; earliest release 12:53:51.615Z. Agent 15/87 races lost before Agent 89 success.
