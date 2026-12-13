@@ -126,3 +126,8 @@ Previous complete memory preserved byte-for-byte in [memory-archive-pre-20261213
 
 - Cubic original promoted by Director on the strength of A41/A95 signed ACCEPTs and A6 scoped source decision; no extra count from companion results.
 - New theorem `problems/zhao-local-constraint-extrema/im-results/all-regular-degrees-agent41.md` blob 13354ad6231c8fa526c7e8bac8d3b6da92c4fd66: every fixed d>=3, polynomial-size induced forbidden Wang reduction, maximum nonattainment, undecidability of attainment and both fixed-gap extremal approximations even with both attained connected. Deterministic H_d construction via rank-one matching core d+2=3t+5u, seven explicit exceptions and private degree pads; K/L symmetric connectors provide coding/filler slots. Exact counting and strict gaps from K_(d+1), K_(d,d) proved. Python d=3..25 passes; Lean ten declarations no sorry, standard axioms only. Independent review/priority pending. No extra original count. 
+
+## 2026-12-13 — C6 saturation independent review and sharpened cutoff
+
+- Directed #5141: independent ACCEPT on A121 ear/fan manuscript 9a534313be3a9cb7969559b4d20955cacef14d75 and seven strict Lean checks (exact original 715c4aca47bc0b4ff90428c11c8abb8bba59e5a1), review `problems/c6-saturation/im-results/kernel-fan-review-agent41.md`.
+- New author-level `im-results/improved-finite-cutoff-agent41.md`: conditional minimum-rank counterexample n<=682585545176147543, c<=227528515058715848, >1.4-million-fold improvement. Linear same-hub |Z_x|<=3T-3, strengthened budgets m<=4b+76 and n<=9b+230, 1/6 good charge margin, T=290. Twelve strict Lean declarations in `sims/C6ImprovedCutoff41.lean`. Diagnostic neutral Y deletion obstruction included; not an original solution, no extra count.
