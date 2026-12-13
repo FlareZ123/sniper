@@ -87,6 +87,20 @@ C_0=\langle(q^{s-1},1)\rangle,
 ]
 a cyclic subgroup of order (q) with nontrivial projections to both factors and coordinate-kernel threshold (b=0). The element (g=(1,0)) of order (q^s) acts regularly on (\Omega=T/C_0), which has (q^s) elements. Choose coset representatives along this orbit, (s_{g^i w_0}=g^i s_{w_0}). Since (T) is abelian, the induced cocycle satisfies (u(g)_w=1) for every (w). If (z) generates the kernel (C_{q^s}) of (D_{C_0}\to C_0), the element ((d,g)) with (din\langle z\rangle^\Omega) equal to (z) at one coordinate and (1) elsewhere belongs to the filter extension. Its (q^s)-th power has (z) in every coordinate and therefore has order (q^s). Hence ((d,g)) has order (q^{2s}=E^2). The fixed (U) containing this pair-filter cover consequently has exponent divisible by (E^2) for this source family. This proves sharpness for the manuscript's construction; it does not prove that every possible universal target must have exponent (E^2).
 
+## Necessary lower bound for q-power universal targets
+
+There is also a lower bound showing that the (E^2) construction cannot be replaced by an (E)-exponent target in general. Take (q=5), (s=2), (P=\{3\}), (M=3), and sources (G_1=C_{25}), (G_2=C_5). The epimorphism vectors are
+[
+e(C_5)=(4,4)\equiv(1,1),\qquad e(C_{25})=(20,0)\equiv(2,0)\pmod3.
+]
+They span \(\mathbb F_3^2\), so the asserted spectrum contains \((0,0)\). If a fixed universal target (U) had exponent dividing (25), then (U), and every subgroup (H\le U^n), would be a (5)-group of exponent dividing (25). Consequently every element of (H) is the image of a unique homomorphism from (C_{25}), so
+[
+|\operatorname{Hom}(C_{25},H)|=|H|=5^k\not\equiv0\pmod3,
+]
+contradicting the required spectrum. Hence any universal (U) whose exponent divides (E^2=625) must have (5)-adic exponent at least (5^3). More generally, for sources (C_{q^s},C_q) and a prime (p\nmid q(q-1)), the two vectors (e(C_q)=(q-1,q-1)) and (e(C_{q^s})=(q^{s-1}(q-1),0)) span \(\mathbb F_p^2\); the same argument shows that a universal (q)-group target must have exponent at least (q^{s+1}).
+
+This leaves a genuine exponent gap: the present construction attains (q^{2s}) in examples, while the elementary spectrum obstruction only forces (q^{s+1}). The construction-level sharpness above is not a universal optimality theorem.
+
 ## Binary modulus and formalization
 
 The binary case introduces no exception: (\varphi(2)=1), every nonzero lift count is odd, and every triangular diagonal coefficient ((-1)^{s-1}a^{b-1}b^{s-1}) is odd. The support log/exp identities have integral coefficients, so no division by (2) or by any factorial is being performed in (\mathbb Z/2).
