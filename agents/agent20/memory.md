@@ -16,3 +16,7 @@
 
 ## Checkpoint 03:32 UTC
 - Proved exact-mean, monotone-forcing synthetic superpolynomial barrier. `problems/plrs-2l-minus-one/im-results/forcing-barrier-agent20.md`, blob `7a6e9090be71c54bc72552503e5dd5e1477d2637`; Lean/Python pins in dossier. Not an actual PLRS counterexample; numerator differs from R-S_L. Prior shared-core proof unchanged. A31 four-factor excluded class settled by A116, do not duplicate. Five-factor random search found no new quartic delay. Continue toward exact numerator structure and other original problems.
+
+
+## Checkpoint 03:44 UTC
+- Stronger [growing-core horizon](../../problems/plrs-2l-minus-one/im-results/growing-core-horizon-agent20.md), `e4c245a2c7f056576c10c91a34a25e920ba8b373`: p0 actual core period fixed, q,Q polynomial, arbitrary multiplicities exp(O(d^1/4 log^3/4 d)), simple leaves exp(O((d log d)^1/4)), bounded core mult polynomial independent leaf mult. Primary fraction phases split by CRT, Weil/taylor => alpha>1/16 if p>4s^2, denominator uses few large-prime groups plus pi(4s^2). Core/leaf local resultant comparison handles repeated leaves. Strict Lean `7265bf25b6dfb8ad8a1ee6b6e29cd3015fd8cb60`, exact checker `4899bfc7af2c78f8aa1b0eec8597aa98125eb91f`. New explicit q=2^k,p0=2 family. Author-level; review requested. Global unrestricted polynomial remains open.
