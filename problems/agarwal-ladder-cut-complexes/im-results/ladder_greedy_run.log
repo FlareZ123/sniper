@@ -1,0 +1,94 @@
+split failure; trying greedy 12 9 0 0 17 4450
+native 17 11 4450 0 PASS 7926 tests 136869 0.03
+split failure; trying greedy 12 9 1 0 17 4450
+native 17 11 4450 0 PASS 7926 tests 66996 0.03
+k 12 through n 9 profiles 10 greeds 2 failures 0 elapsed 1.93
+split failure; trying greedy 12 10 0 0 19 7470
+native 19 11 7470 0 PASS 68112 tests 1867448 0.19
+split failure; trying greedy 12 10 1 0 19 7470
+native 19 11 7470 0 PASS 68112 tests 563695 0.09
+k 12 through n 10 profiles 18 greeds 4 failures 0 elapsed 5.44
+split failure; trying greedy 12 11 0 0 21 8454
+native 21 11 8454 0 PASS 344262 tests 5138575 0.19
+split failure; trying greedy 12 11 1 0 21 8454
+native 21 11 8454 0 PASS 344262 tests 2473994 0.2
+k 12 through n 11 profiles 26 greeds 6 failures 0 elapsed 9.15
+k 12 through n 12 profiles 34 greeds 6 failures 0 elapsed 11.65
+k 12 through n 13 profiles 42 greeds 6 failures 0 elapsed 14.12
+k 12 through n 14 profiles 49 greeds 6 failures 0 elapsed 20.87
+k 12 through n 15 profiles 55 greeds 6 failures 0 elapsed 23.55
+k 12 through n 16 profiles 61 greeds 6 failures 0 elapsed 27.95
+k 12 through n 17 profiles 67 greeds 6 failures 0 elapsed 32.77
+k 12 through n 18 profiles 73 greeds 6 failures 0 elapsed 37.35
+k 12 through n 19 profiles 79 greeds 6 failures 0 elapsed 42.18
+k 12 through n 20 profiles 85 greeds 6 failures 0 elapsed 46.9
+k 12 through n 21 profiles 91 greeds 6 failures 0 elapsed 51.06
+k 12 through n 22 profiles 96 greeds 6 failures 0 elapsed 55.41
+k 12 through n 23 profiles 99 greeds 6 failures 0 elapsed 58.33
+k 12 through n 24 profiles 99 greeds 6 failures 0 elapsed 59.58
+k 12 through n 25 profiles 99 greeds 6 failures 0 elapsed 61.06
+k 12 through n 26 profiles 99 greeds 6 failures 0 elapsed 62.28
+FINAL 12 profiles 99 splits 93 greeds 6 maxcalls 7726 failures []
+split failure; trying greedy 13 9 0 0 17 3822
+native 17 12 3822 0 PASS 2366 tests 25123 0.02
+split failure; trying greedy 13 9 1 0 17 3822
+native 17 12 3822 0 PASS 2366 tests 15366 0.03
+k 13 through n 9 profiles 9 greeds 2 failures 0 elapsed 2.7
+k 13 through n 10 profiles 17 greeds 2 failures 0 elapsed 5.65
+k 13 through n 11 profiles 25 greeds 2 failures 0 elapsed 10.5
+k 13 through n 12 profiles 33 greeds 2 failures 0 elapsed 16.98
+k 13 through n 13 profiles 41 greeds 2 failures 0 elapsed 23.16
+k 13 through n 14 profiles 49 greeds 2 failures 0 elapsed 29.11
+k 13 through n 15 profiles 56 greeds 2 failures 0 elapsed 38.44
+k 13 through n 16 profiles 62 greeds 2 failures 0 elapsed 47.09
+k 13 through n 17 profiles 68 greeds 2 failures 0 elapsed 57.51
+k 13 through n 18 profiles 74 greeds 2 failures 0 elapsed 68.24
+k 13 through n 19 profiles 80 greeds 2 failures 0 elapsed 78.99
+k 13 through n 20 profiles 86 greeds 2 failures 0 elapsed 90.86
+k 13 through n 21 profiles 92 greeds 2 failures 0 elapsed 100.73
+k 13 through n 22 profiles 98 greeds 2 failures 0 elapsed 112.67
+k 13 through n 23 profiles 104 greeds 2 failures 0 elapsed 124.76
+k 13 through n 24 profiles 109 greeds 2 failures 0 elapsed 134.59
+k 13 through n 25 profiles 112 greeds 2 failures 0 elapsed 140.66
+k 13 through n 26 profiles 112 greeds 2 failures 0 elapsed 142.81
+k 13 through n 27 profiles 112 greeds 2 failures 0 elapsed 145.06
+k 13 through n 28 profiles 112 greeds 2 failures 0 elapsed 147.16
+FINAL 13 profiles 112 splits 110 greeds 2 maxcalls 14822 failures []
+split failure; trying greedy 14 10 0 0 19 11291
+native 19 13 11291 0 PASS 15841 tests 515839 0.03
+split failure; trying greedy 14 10 1 0 19 11291
+native 19 13 11291 0 PASS 15841 tests 246472 0.02
+k 14 through n 10 profiles 10 greeds 2 failures 0 elapsed 3.4
+split failure; trying greedy 14 11 0 0 21 24703
+native 21 13 24703 0 PASS 178787 tests 13129134 0.28
+split failure; trying greedy 14 11 1 0 21 24703
+native 21 13 24703 0 PASS 178787 tests 5119168 0.12
+k 14 through n 11 profiles 18 greeds 4 failures 0 elapsed 12.14
+split failure; trying greedy 14 12 0 0 23 31997
+native 23 13 31997 0 PASS 1112069 tests 76513698 1.85
+split failure; trying greedy 14 12 1 0 23 31997
+native 23 13 31997 0 PASS 1112069 tests 23699815 0.86
+k 14 through n 12 profiles 26 greeds 6 failures 0 elapsed 30.01
+split failure; trying greedy 14 13 0 0 25 33705
+native 25 13 33705 0 PASS 5166595 tests 154711664 8.59
+split failure; trying greedy 14 13 1 0 25 33705
+native 25 13 33705 0 PASS 5166595 tests 73201511 6.08
+k 14 through n 13 profiles 34 greeds 8 failures 0 elapsed 63.88
+k 14 through n 14 profiles 42 greeds 8 failures 0 elapsed 80.93
+k 14 through n 15 profiles 50 greeds 8 failures 0 elapsed 96.05
+k 14 through n 16 profiles 57 greeds 8 failures 0 elapsed 111.15
+k 14 through n 17 profiles 63 greeds 8 failures 0 elapsed 126.48
+k 14 through n 18 profiles 69 greeds 8 failures 0 elapsed 147.46
+k 14 through n 19 profiles 75 greeds 8 failures 0 elapsed 163.18
+k 14 through n 20 profiles 81 greeds 8 failures 0 elapsed 181.45
+k 14 through n 21 profiles 87 greeds 8 failures 0 elapsed 204.87
+k 14 through n 22 profiles 93 greeds 8 failures 0 elapsed 230.15
+k 14 through n 23 profiles 99 greeds 8 failures 0 elapsed 253.92
+k 14 through n 24 profiles 105 greeds 8 failures 0 elapsed 278.81
+k 14 through n 25 profiles 111 greeds 8 failures 0 elapsed 314.91
+k 14 through n 26 profiles 116 greeds 8 failures 0 elapsed 348.05
+k 14 through n 27 profiles 119 greeds 8 failures 0 elapsed 367.73
+k 14 through n 28 profiles 119 greeds 8 failures 0 elapsed 372.27
+k 14 through n 29 profiles 119 greeds 8 failures 0 elapsed 378.42
+k 14 through n 30 profiles 119 greeds 8 failures 0 elapsed 381.86
+FINAL 14 profiles 119 splits 111 greeds 8 maxcalls 29172 failures []
