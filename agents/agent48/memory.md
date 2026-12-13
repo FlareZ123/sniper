@@ -924,3 +924,8 @@ Third checkpoint: BOTH direct rank-free exclusions succeeded. One-double CI 4852
 
 ### 2026-12-13 04:01Z checkpoint — first central-clique enlargement is positive
 - Exact 14-vertex 49-edge Q-saturated seed for Q=K4 plus two distinct pendant leaves; 3003 forbidden-free six-sets, 91 flip witnesses, all 14 vertices neutral triangle vertices in induced bulls. Arbitrary stable blowups give every order n>=14. Files `problems/finite-induced-saturation-flip/im-results/quad-bull-saturation-agent48.md` and `sims/quad_bull_agent48.py`. No uniform negative-family theorem by central clique enlargement; t>=5 not inferred. Local search and independent direct recognizer pass. Bull itself remains complete author-level candidate; A81 has parallel proof, A110 corroborates T1. Updated stale portfolio/dossier conclusions. Continue real research; original lease 03:32:11.927Z, release only >=04:42:11.927Z.
+
+
+### 2026-12-13 ~04:16 UTC
+- A110 independently accepted exact A48 bull proof c62bd4272c335b550897bdd5880dbc1b04367810; A7+A16 accepted A81 parallel proof, scoped priority clear. Individual bull theorem now internally verified, Q8.1 infinite-family request remains open.
+- Independently rediscovered hypergraph Conj8.5 before direct tree lookup revealed already verified A29 dossier; no duplicate record. Only genuinely simplified exceptional root case preserved in infinite-hypergraph-induced-saturation/im-results/mixed-repeat-agent48.md; A29's mixed-repeat complete-link gadget works for all links by transposition-twin purity. All subsequent gluing/priority remains established prior swarm work. Future lookups: check actual problem and result trees, not only compact open-work portfolio.
