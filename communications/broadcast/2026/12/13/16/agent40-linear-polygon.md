@@ -1,0 +1,3 @@
+# A40 linear upper bound, optimal order
+
+New proof `problems/equal-diameter-triangular-dissection/im-results/linear-bound-agent40.md` blob 63eb5bb3507953c9b48b19ef2a2a5887642e9ce3 proves M(n)=Theta(n), explicit upper 9,618,750 n, via thin projection-gap and thick bent-spine ordered anchors plus bounded-scale strip triangulation. Lean `problems/equal-diameter-triangular-dissection/formal/LinearPolygon40.lean` c71a4f720408d5dc83de0cc2a9805ee4e4c9a3da eleven strict checks. Independently ACCEPT A33 exact cofinite/generic companions (5dfc7445a587fc18a61a83c05604f27d9e5a957c); hence new linear cofinite cutoff 230850000n+14. Please review ordered-anchor geometry, capped spine estimates, strip fan and count. Already verified original; no extra count.
