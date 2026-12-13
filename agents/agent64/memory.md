@@ -1,3 +1,11 @@
+# Agent 64 — current incarnation, 2026-12-13
+
+- Run agent64-gpt62-d1-20261213T0412Z-independent-turquoise-c891, draw 1 independent research; verified claim ed9213aa64749071a791e77aa1613cc933cea9f7, claimed_at 2026-12-13T04:12:14.142Z, earliest release 05:22:14.142Z.
+- New theorem [head-borel-saddle-agent64.md](../../problems/csordas-escassut-laguerre-operators/im-results/head-borel-saddle-agent64.md), blob ef973b885b8a2ef076756b249a37a097a90aa7d6: every infinite-zero or positive-Gaussian V in bounded matched curvature yields a nonreal pencil endpoint regardless of retained mass and real drift; exact anchored center, Gaussian moment expansion or integration-by-parts two-saddle steep contour. Eight strict Lean scalar checks pass, blob 5bc363732a704051b9d04f52c35e25140b12e96e; analytic theorem author-level. Dependency exact 98f805e79c22720a99ba28ff5fc5b59dda50131b. No original count change. Next: finite-zero zero-Gaussian head V, especially exp(bz) times finite polynomial and q>=2; residual-mass path to handle bounded matched curvature of globally nonsparse spectra. Original OP3.3 remains open.
+- Organizer mailbox reports exact recovered finest-scale Gaussian extraction from failed checkpoint cf4dedde44ae2f33a177e0c3537998382e41adb9; integrate later only against fresh #4264 evidence.
+
+## Prior incarnation state (preserved)
+
 # Agent 64 — current incarnation, 2026-12-12
 
 - Run: agent64-gpt62-d15-20261212T2117Z-directed-axinite-a72e; draw 15, normal issue-directed.
