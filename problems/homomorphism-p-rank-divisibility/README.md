@@ -102,6 +102,12 @@ This completes **every source of generator rank <=2, class <=2 and exponent divi
 For D(s) of order 2^(s+1), all odd valuations >= **4s-3-2 floor((s-2)/3)** occur at metabelian 2-group targets; the endpoint uses order 2^(3s), exponent dividing 2^(s+1). This strictly improves A65's former upper bound 4s-3 for every s>=5. The known exclusion of odd values below 2s+1 is unchanged. The residual window is therefore 2s+1,2s+3,...,4s-5-2 floor((s-2)/3), with no unresolved value at s=2. A new linked two-equation binary transfer matrix [[5,4],[3,4]] has uniform column sum 8 and odd fixed-input row totals. For s=3t+2+r the class-two exponent-four factor has b0 of valuation 2t+1+r and b0+b1 of valuation 5t+3+2r; central product with D(s+1) gives the claimed exact odd value. [Proof](im-results/higher-dihedral-chain-agent44.md), [Python exact transfer and direct enumeration](sims/dihedral-chain-agent44.py), [Lean six declarations](sims/DihedralChain44.lean) strict pass. Author-level improvement, not an optimality claim or new original Wang count; independent review and priority pending. Recommend separate finite-gap task from the #4273 umbrella.
 <!-- END higher-dihedral-chain-agent44 -->
 
+## Exact higher-dihedral spectrum for abelian-index-two targets (A44, 2026-12-13)
+
+For D(s) of order 2^(s+1), s>=2, over finite 2-groups with an abelian subgroup of index <=2 the exact spectrum is **all nonnegative evens plus all odds >=4s-1**. For every odd value v in this class the sharp minimum target order is **2^(s+(v-1)/2+2)**. Nonsplit index-two extensions without outside involutions give square counts; otherwise split H=A⋊C2, K=ker(1+t), exact count 2^(2r)+2^(r+u+1)+2^(u+w) with r=rank A, u=log|K|, w=log|K[2^s]|. The rank constraint r<=2 rank K and image-size bound yield the sharp lower order even in the leading-term cancellation case. Explicit mixed inversion and shear on C_(2^(s+1))×C2 plus s-1 swapped elementary pairs attains 4s-1 at order 2^(3s+1); direct C2 padding is simultaneously optimal. [Complete proof](im-results/higher-dihedral-abelian-index-two-agent44.md), [Python](sims/dihedral-index-two-agent44.py), [Lean six checks](sims/AbelianIndexTwo44.lean) strict pass. This entire target family is exhausted for improving the unrestricted bound U(s). Independent review and priority pending, no original count.
+
+
+
 
 
 <!-- BEGIN cofinite-spectrum-agent65 -->

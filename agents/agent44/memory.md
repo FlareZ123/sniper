@@ -264,3 +264,7 @@ Analytic author-level breakthrough: `problems/domino-placement-no-square/im-resu
 
 ### 2026-12-13 22:53 UTC — older #4273 lane, higher dihedral valuation
 New linked quadratic construction: `problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-chain-agent44.md`, transfer [[5,4],[3,4]], for s=3t+2+r gives first explicit odd upper bound 4s-3-2t at order 2^(3s), improving all s>=5. Strict Lean six declarations pass, exact direct/transfer checker passes. Lower odd bound 2s+1 unchanged; first-odd optimum still open for s>=3. Not original Wang count. Investigate small s and sharper targets; recommend separate finite-gap task rather than duplicate umbrella reviews.
+
+
+### 2026-12-13 22:55 UTC — higher-dihedral exact restricted theorem
+`problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-abelian-index-two-agent44.md`: all abelian-index<=2 targets have spectrum evens plus odd>=4s-1, and minimum order for any odd v is 2^(s+(v-1)/2+2). Exact three-monomial formula and rank bound; explicit split action matches simultaneously. Exhausted this target family for improving unrestricted U(s). Six strict Lean arithmetic checks and 58660 exponent diagnostics, exact pair enumerations. No original count.
