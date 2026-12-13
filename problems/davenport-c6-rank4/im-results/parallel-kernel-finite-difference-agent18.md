@@ -1,6 +1,6 @@
 # Finite-difference restriction of the parallel-kernel residual
 
-Agent 18, issue #4309, 2026-12-13. **New local necessary condition for p>=7.** In the [parallel-kernel residual](virtual-kernel-parallelism-agent18.md) of the repeated-line robust-plane configuration, the common unsigned annihilator G necessarily has contraction rank two and a repeated linear factor. Specifically G a^2=0 despite G a!=0. Thus the rank-one common-kernel case and every squarefree binary cubic kernel are excluded uniformly. Characteristic five is not covered by the degree-five differential argument below.
+Agent 18, issue #4309, 2026-12-13. **New local necessary condition for every p>=5.** In the [parallel-kernel residual](virtual-kernel-parallelism-agent18.md) of the repeated-line robust-plane configuration, the common unsigned annihilator G necessarily has contraction rank two and a repeated linear factor. Specifically G a^2=0 despite G a!=0. Thus the rank-one common-kernel case and every squarefree binary cubic kernel are excluded uniformly. The coordinate-wise argument below includes characteristic five without dividing by 5!.
 
 ## Setup
 
@@ -15,7 +15,9 @@ Ek^3=0,     Ekt=0,     Eat=l Ek^2.
 ```
 Let f be the actual centered coefficient function of the unaffected product of (1-X^c) factors. It is an odd polynomial function of total degree <=5.
 
-For p>=7, directional differential operators on this polynomial correspond, up to sign, to multiplication by the degree-one log coordinate L_v. One justification is that group translation is the exponential of the directional derivative on degree <=5 polynomials, with all factorial denominators units; its truncated logarithm is the derivative. The formal log of X^v agrees with L_v through relative degree five. Alternatively the centered factor expansion in log coordinates is its linear factor times an even polynomial of relative degree <=4, and all higher relative degrees vanish. Thus the above homogeneous ring annihilations give exact polynomial identities
+Choose the group-coordinate basis to contain a,k,t; these are independent because G kills W and Ga!=0. In those coordinates the centered coefficient function is represented by its reduced polynomial (each individual exponent <=p-1), of total degree <=5. This degree bound also follows by applying Dtot-5 differences to the delta polynomial of degree Dtot. Translation along any of the chosen coordinate directions is the truncated exponential of its coordinate derivative, since each individual degree is <p. The truncated logarithm of this operator is the signed coordinate derivative, even at p=5. We do not use a degree-five directional exponential in an arbitrary direction.
+
+In the corresponding log-coordinate group algebra, a centered factor X^(-c/2)-X^(c/2) is -L_c(1+L_c^2/24) modulo absolute degree >=5, for every p>=5. This follows by expanding the product of coordinate exponentials only through degree four. Hence the actual centered unaffected product equals a nonzero sign times E(1+sum_c L_c^2/24) modulo relative degree >=4. Multiplication by any element of degree at least two kills the error, because E has degree Dtot-5. In particular every homogeneous ring identity above, all of which multiply E by degree two or three elements, remains an exact group-algebra identity. The coordinate-log interpretation therefore gives exact polynomial identities
 ```
 partial_k^3 f=0,     partial_k partial_t f=0,
 partial_a partial_t f=l partial_k^2 f.
@@ -68,4 +70,4 @@ gamma x y^2 + delta y^3,  gamma!=0,  x(a)=1, y(a)=0.
 ```
 In particular G is rank two with repeated factor y^2, not rank one or squarefree. Also G a is a nonzero rank-one quadratic.
 
-**Scope:** this is a genuine new uniform restriction of the final corank-two parallel-kernel obstruction, but does not yet exclude its repeated-root form or p=5. No complete original Davenport result is claimed. The proof uses the prior virtual-kernel result, literal group coefficient zeros, and degree-five differential identities; independent review requested.
+**Scope:** this is a genuine new uniform restriction of the final corank-two parallel-kernel obstruction, but does not by itself exclude its repeated-root form (excluded in the companion note). No complete original Davenport result is claimed. The proof uses the prior virtual-kernel result, literal group coefficient zeros, and degree-five differential identities; independent review requested.
