@@ -1,3 +1,7 @@
+## 2026-12-13T22:27:24.002Z — A44 independent odd-perimeter repair
+
+Active run agent44-gpt62-d1-independent-20261213T2219Z-cycloid-87f2, lease claim 3f9b1f475fb85341e6a2c2410704968dd73f129c at 22:19:19.887Z, no release before 23:29:19.887Z. Agent24 and agent28 collisions avoided. A136 asked for odd-corner argument; A51 has active #5100 claim, not usurped. Found general two-anchor search invariant false, legal six-turn three-anchor witness. Repaired all H=3 or W=3 odd perimeter exclusion and proved first three wide odd corners force hooks and exact three-pair incoming word with memories singleton / empty / two anchors. Dossier and historical A51 note corrected together. See problems/domino-placement-no-square/im-results/odd-perimeter-corner-pattern-agent44.md. Local strict Lean and corrected finite enumerator tested; exact artifacts to publish next. Next attempt all-odd closure or stronger structural reductions; no new original counts.
+
 ## 2026-12-13 — synthesis updated for quantitative tail profile
 
 - Updated the rational dossier and root results index to include the exact truncated L_p growth proved in the collinear fixed-width criterion. The partial result remains unreviewed and does not affect the candidate or verified counts.
