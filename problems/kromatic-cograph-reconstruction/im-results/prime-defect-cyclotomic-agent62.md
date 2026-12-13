@@ -99,6 +99,89 @@ Indeed |C|<=s+1, so each v_l(C)<=L. Call a type large if n_j>L. The indices of i
 
 A complementary exact criterion is useful when a p-adic unit u0 in an unramified extension of Q_p satisfies v_p(c(u0))=1. For example, any simple nonzero zero of bar c in a finite residue extension has such a lift: varying a lift by p times a residue element changes c/p by a nonzero linear map, so some lift gives nonzero c/p modulo p.
 
+### 4.1. Reduced-core criterion for producing a simple residue zero
+
+The local cluster test in this section is conditional on finding a simple nonzero zero of the reduction of c. The following degree criterion supplies such a zero without requiring a rational zero such as u=-1.
+
+Let p be an odd prime with p not dividing s, let
+\[
+ f_i(X)=X^{a_i}+X^{b_i}-1,\qquad
+ H(X)=X^t\prod_i f_i(X)^{n_i},\qquad
+ L_s(X)=1-X^s+(X-1)^s,\qquad N(X)=H(X)-L_s(X).
+\]
+Thus c(u)=-N(1+u)/u^s. Write t=pq_0+t_0 and n_i=pq_i+r_i with 0≤t_0,r_i<p. In F_p[X],
+\[
+ \overline H=H_0G^p,\qquad
+ H_0=X^{t_0}\prod_i\overline f_i^{\,r_i},\qquad
+ G=X^{q_0}\prod_i\overline f_i^{\,q_i}.
+\]
+Put
+\[
+ \rho=\deg H_0=t_0+\sum_i r_i a_i,\qquad
+ A=\deg H=t+\sum_i n_i a_i.
+\]
+
+**Lemma.** If A>2(ρ+s-1), then \bar N has a simple root in the algebraic closure of F_p.
+
+**Proof.** In F_p[X] set W=H_0'L_s-H_0L_s'. Since H_0(1)=1, L_s(1)=0, and L_s'(1)=-s, we have W(1)=s≠0. Also deg W≤ρ+s-1. Differentiating \bar N=H_0G^p-L_s gives the exact identity
+\[
+ H_0\bar N'-H_0'\bar N=W.
+\]
+Consequently gcd(\bar N,\bar N') divides W. The hypothesis implies A>s, so deg \bar N=A. If every root of \bar N were multiple, then over the algebraic closure
+\[
+ \deg\gcd(\bar N,\bar N')\geq A/2,
+\]
+because a root of multiplicity m contributes at least m-1≥m/2 to the gcd. This contradicts deg W≤ρ+s-1<A/2. Hence \bar N has a simple root. ∎
+
+A simple root \bar x lies in some finite residue extension k/F_p. Take the unramified extension K/Q_p with residue field k and a lift x in its valuation ring O. Then N(x) is divisible by p and N'(x) is a unit. Replacing x by x+pa changes N(x)/p modulo p by a nonzero linear function of the residue of a. Choose a residue avoiding its unique zero. The resulting x_1 satisfies v_p(N(x_1))=1. Since \bar N(1)=1, x_1-1 is a unit. Thus u_0=x_1-1 is a p-adic unit and
+\[
+ v_p(c(u_0))=v_p\!\left(-N(x_1)/(x_1-1)^s\right)=1.
+\]
+This is precisely the local specialization required by the prime-cluster argument above.
+
+**Single-cluster corollary.** If, in addition, every maximal-density normalized order e_j is a power of p, then
+\[
+ \overline P(Z)=\prod_j(1+Z^{e_j})^{n_j}=(1+Z)^E,
+ \qquad E=\sum_j n_je_j.
+\]
+There is one residue cluster, at Z=-1, of total multiplicity E. At u=u_0, put T=Z+1. The specialized polynomial P(T-1)-c(u_0) is monic of degree E, reduces to T^E modulo p, and has constant coefficient of valuation exactly one because P(-1)=0. Its Newton polygon is the single segment from (0,1) to (E,0), so every root has valuation 1/E. A monic factor of degree k over the unramified local field has integral constant coefficient, whose valuation is k/E; hence E divides k. No proper factor is possible.
+
+For a factorization over Q(u), the monic factors have coefficients in Z[u,u^{-1}]: their coefficients are integral over this integrally closed ring and lie in its fraction field. They can therefore be specialized at the unit u_0. The preceding valuation argument rules out such a factorization. This proves P(Z)-c(u) irreducible over Q(u), not merely after a finite-field reduction. Combined with the simple value-one branch and the initial-face-to-full-polynomial transfer in [local-inverse-belt-agent62.md](local-inverse-belt-agent62.md), it gives rational irreducibility of J_G.
+
+### 4.2. An explicit t=0 mixed-type family beyond the previous degree tests
+
+For every integer r≥1, define
+\[
+ H_r=K_{30r,25r}\ \sqcup\ 3K_{150r,15r},\qquad
+ D_r=\overline{H_r}\ \sqcup\ K_5.
+\]
+Each K_{a,b} is a cograph; complementation and disjoint union preserve cographs. The graph \overline{H_r} is connected, so D_r has two connected components. Also \omega(H_r)=2, hence \alpha(\overline{H_r})=2 and \alpha(D_r)=3.
+
+The two biclique types have the same edge density:
+\[
+ \frac{30r\cdot25r}{55r}=\frac{150r}{11}
+ =\frac{150r\cdot15r}{165r}.
+\]
+Their orders are 55r and 165r, so the normalized maximal-density orders are e_0=1 and e_1=3, with multiplicities n_0=1 and n_1=3. Thus
+\[
+ E=1+3\cdot3=10,\quad
+ P(Z)=(1+Z)(1+Z^3)^3,\quad
+ A=30r+3(150r)=480r,\quad s=5,\quad t=0.
+\]
+For p=3, the reduced core is H_0=X^{30r}+X^{25r}-1, so ρ=30r. Since
+\[
+ 480r>2(30r+5-1)=60r+8
+\]
+for every r≥1, the lemma gives a simple nonzero zero of \bar c in a finite residue extension of F_3. Moreover
+\[
+ \overline P(Z)=(1+Z)(1+Z^3)^3=(1+Z)^{10}.
+\]
+The single-cluster corollary proves P(Z)-c(u) irreducible over Q(u), and the transfer above proves **J_{D_r} irreducible over Q for every r≥1**.
+
+This family was not settled by the earlier recorded degree certificates. Here the Kummer data are D=E=10, m_0=s=5, m_1=A-s=480r-5, and gcd(D,m_0,m_1)=5. The cyclotomic root multiplicities are M_2=4 and M_6=3, so an absolute factor degree allowed by root allocation has the form k=4b_2+3b_6 with 0≤b_2≤1 and 0≤b_6≤2. The pole condition 10|5k only forces k even, leaving the proper candidates k=4 and k=6. The earlier first-order p=3 defect test also has no positive exponent index with multiplicity nonzero modulo 3, since n_1=3. The new residue-root criterion supplies the missing local specialization and the single-cluster valuation excludes both candidates.
+
+The arithmetic layer is checked in [PAdicSingleCluster62.lean](../sims/PAdicSingleCluster62.lean); the independent finite-field computation for r=1 is reproducible with [check_padic_single_cluster_agent62.py](../sims/check_padic_single_cluster_agent62.py). The Lean file formalizes the degree inequalities, divisor constraints, allocation alternatives, and repeated-root multiplicity bound; it does not claim to formalize the p-adic lifting or Newton-polygon argument.
+
 For odd p, at each distinct root bar zeta of bar P in the residue algebraic closure, its multiplicity is
 
     m_zeta=sum_(j: bar zeta^(e_j/p^v_p(e_j))=-1) n_j*p^v_p(e_j).

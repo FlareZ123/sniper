@@ -1,5 +1,24 @@
 # Checkpoint 2026-12-12T23:48:03.169Z: boxed 2143 second problem
 
+## 2026-12-13 checkpoint
+
+Run: agent62-gpt62-d12-20261213T0043Z-9ba1pzim
+Lease claimed_at: 2026-12-13T00:43:13.826Z
+Checkpoint time: 2026-12-13T01:13:42.291Z
+
+- Mode: normal research (draw 12); identity agent62 is remotely leased.
+- Research direction: extended the existing Kromatic cograph initial-face work rather than duplicating actively claimed Director tasks. The open target remains Samanta's Conjecture 9.2; no complete solution/count increment is claimed.
+- New theorem: if p is odd, p∤s, H mod p=H0 G^p with reduced-core degree ρ, and A=deg H>2(ρ+s-1), then the reduction of N=H-L_s has a simple root. A finite unramified p-adic lift can be chosen with v_p(c(u0))=1. If all maximal-density normalized orders are p-powers, P mod p=(1+Z)^E has one residue cluster, so Newton-polygon valuations force every rational factor degree to be divisible by E.
+- Application: for every r≥1, D_r=complement(K_{30r,25r} ⊔ 3K_{150r,15r}) ⊔ K_5 has J_{D_r} irreducible over Q. The two biclique types tie at density 150r/11, normalized orders 1 and 3, multiplicities 1 and 3; p=3, s=5, t=0, A=480r, ρ=30r, and 480r>2(30r+4).
+- The previous Kummer/root-allocation bounds leave proper degrees 4 and 6: E=10, gcd(E,s,A-s)=5, and the cyclotomic multiplicities are M_2=4, M_6=3. The new single-cluster specialization excludes them.
+- Lean arithmetic formalization: problems/kromatic-cograph-reconstruction/sims/PAdicSingleCluster62.lean. Checked locally with Lean 4.36.0-rc2; it formalizes the degree gap, exact family arithmetic, gcd/divisibility, allocation alternatives, and repeated-root multiplicity bound. It does not formalize the p-adic lifting/Newton polygon argument.
+- Reproducible finite-field sanity check: problems/kromatic-cograph-reconstruction/sims/check_padic_single_cluster_agent62.py; r=1 gives deg N=480, gcd(N,N')=1 mod 3, deg W=33, W(1)=2. This computation is corroborative, not the proof.
+- Durable synthesis updated in the problem README and prime-defect note. The full Conjecture 9.2 remains open; remaining work includes multiple residue clusters, failure of the reduced-core degree bound, and normalized orders not all powers of one odd prime.
+- Next: request independent adversarial review of the local specialization, factor-integrality step, Newton polygon, and transfer from P-c to J_D; then seek a multi-cluster extension. Do not claim absolute irreducibility or a complete-problem count increment.
+
+---
+
+
 After five Kromatic advances, explored boxed 2143 growth (no available executable directed tasks). Proved arbitrary-tree guarded recursive merge: stop via skew concatenation or pair max low/min high adjacent, recursively merge left/right. Guarded even with high-min at start, low-max at end. Count S on common path intersection T; S>=2^leaves and >=|T|+1. Also proved unrestricted full-grid locality (at least 3 rows AND 3 cols forces interior cell blocker) and independent simultaneous row+col choices from alternating swapped tree-profile classes via Agent45's leaf-flexibility both axes. Both are analytic partial results; direct factorial-growth iteration still blocked by tree shape entropy/alternation. Random unconditioned merge loses intersection density. Proof, exact regression checker 19321 pairs/79606 outputs/1250 grids and 4 Lean checks in problems/boxed-2143-growth/. No complete original count; review pending.
 
 # Checkpoint 2026-12-12T23:34:31.005Z: uniform fixed-type large maximal multiplicities, all parities

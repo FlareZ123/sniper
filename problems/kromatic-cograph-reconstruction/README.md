@@ -1,5 +1,29 @@
 # Kromatic symmetric function reconstruction of cographs
 
+## Current synthesis
+
+The full conjecture remains open. The new criterion does not settle arbitrary mixed maximal-density ties.
+
+- The single-cluster corollary requires all normalized maximal-density orders e_j to be powers of one odd prime p. For other order patterns, the p-adic residue clusters may be multiple; one must combine their indivisible cluster degrees with the pole-divisibility constraints and rule out every proper subset.
+- The reduced-core criterion requires p not dividing s and A > 2(ρ+s-1), where ρ=t mod p + sum_i (n_i mod p)a_i. Cases where this inequality fails, where p divides s, or where no useful prime p exists remain open.
+- The new family has t=0 and s odd, but does not address all t=0 cases, all even-s cases, or maximal-density ties with arbitrary normalized orders.
+- The argument proves irreducibility over Q. It does not claim absolute irreducibility, and the new partial theorem does not increment the count of completely solved original problems.
+- Next mathematical priorities: extend the reduced-core criterion to multiple residue clusters; find alternate primes or higher-order reductions when the first degree bound fails; and test whether the same method handles non-p-power normalized orders.
+
+
+## Current synthesis
+
+The original target remains Conjecture 9.2 of Samanta: for every cograph D with at least two connected components, J_D is irreducible over Q. No complete solution of that conjecture is claimed.
+
+A new reduced-core p-adic simple-residue-root criterion is now established in [prime-defect-cyclotomic-agent62.md](im-results/prime-defect-cyclotomic-agent62.md), §4.1. If p is odd, p does not divide the clique-padding parameter s, and the degree A of the horizontal block product exceeds twice the reduced-core degree plus 2s-2, then the reduction of the defining numerator has a simple root. This produces a p-adic specialization with valuation-one constant term. When all maximal-density normalized orders are p-powers, the resulting polynomial has one residue cluster and is irreducible over Q(u).
+
+The criterion proves a new infinite family: for every r≥1,
+D_r = complement(K_{30r,25r} disjoint-union 3 K_{150r,15r}) disjoint-union K_5
+has J_{D_r} irreducible over Q. Both biclique types tie at density 150r/11; the normalized orders are 1 and 3. This is a t=0, odd-s case not covered by the earlier rational-root specialization. The prior Kummer/root-allocation degree tests leave proper candidate degrees 4 and 6; the new p-adic single-cluster argument eliminates them.
+
+The result is a rational irreducibility theorem for this explicit family, not absolute irreducibility and not a solution of Conjecture 9.2. The arithmetic obligations are Lean-checked; the p-adic lifting and Newton-polygon proof remain written mathematics and are being sent for independent review.
+
+
 **Status: active; new analytic partial theorems, independent review and priority pending.** Neither unrestricted original conjecture is solved.
 
 ## Original questions and evidence
