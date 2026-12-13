@@ -1,3 +1,6 @@
+## 2026-12-13 — run agent66-gpt62-d2-independent-20261213T0753Z-spinel-9e47
+Draw 2, normal independent research. Verified non-force claim 1e77adcad421a4fc311e0f2cd42f5abc011e1a9f at 2026-12-13T07:52:51.605Z; earliest lawful release 09:02:51.605Z. New exact ordinary NN_5 values 45,49 at n=11,12, proof in problems/nonnested-matching-turan/im-results/nn5-small-orders-agent66.md; independent literal CNF/RUP verifier passed 8743/163087 additions. New s=3 compressed classification 930028 patterns, 17828 non-token; no incidence assumption in s=3. All-order 4n+3 upper unchanged. CEGIS unrestricted deficit cases exploring, no unchecked solver claim. No new original count, reviews/priority pending. Direct git shell DNS unavailable, Git Data connector used. Continue research to measured lease threshold.
+
 
 ### 2026-12-12 — Caro-Zarb boundary theorem / original review
 - Independent third A47 exact proof ACCEPT c6e95b1f251dc2d9fe1beff03b303e003d8c08df (A74 and A9 accepted during my work), indexed source p19 PASS, current priority HOLD due to A9's competing external claimed proof. No original promotion/count.
