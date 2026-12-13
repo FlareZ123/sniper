@@ -18,6 +18,7 @@ If C is rare with multiplicity m and kappa=|H|, then for every infinite lambda >
 - ordinary single-pair saturated hosts of size lambda exist;
 - for every fixed cardinal delta with 1 <= delta < lambda, strong hosts exist against every nonempty edit set of maximum degree at most delta;
 - strong hosts against every nonempty edit set of pointwise local degree <lambda exist exactly when kappa <= cf(lambda).
+- against the original locally-kappa convention (every vertex is incident with fewer than kappa changed pairs), strong hosts exist for every lambda > kappa, with no cofinality or exponentiation hypothesis; at lambda=kappa they exist exactly when kappa is regular.
 
 If no type is rare, every one-pair toggle of H still contains an induced copy of H, so no saturated host exists.
 
@@ -68,7 +69,7 @@ This example confirms that the antichain theorem cannot be extended by simply re
 The preceding absorption example is an instance of an exact two-type dichotomy. Let C be a connected infinite locally finite graph that is self-rigid under induced embeddings and has both an essential edge and an essential nonedge. Let D be any connected countable locally finite graph, and let H be the disjoint union of m copies of C and kappa copies of D, where 1 <= m < aleph_0 and kappa is infinite.
 
 Then:
-- If C does not embed inducedly into D, H has strong hosts with the three sharp thresholds of Section 1.
+- If C does not embed inducedly into D, H has strong hosts with the three sharp thresholds of Section 1, in particular against all locally-kappa perturbations for every lambda>kappa (and at equality exactly for regular kappa).
 - If C does embed inducedly into D, no one-pair toggle of H contains H, so no single-pair saturated host exists.
 
 For the first direction, F=mC is induced in H. By self-rigidity of C and the nonembedding hypothesis, no component other than the m C-components can supply an induced C-copy. An essential edge edit and an essential nonedge edit in one C-component each remove that component's C-copy, so both edited targets are F-free. The transfer theorem applies.
