@@ -8,4 +8,4 @@
 
 **Original scope:** Sharp upper bound max of two explicit endpoint values for a>=1,b<0, including remaining matching-number range; O(n) explicit candidates for 0<a<1,b<0; O(n^2) explicit lower-bound candidates for a<0,b>0. All equality graphs. No extra count for previously solved parameter ranges.
 
-**Checks pending:** Two distinct nonauthor proof reviews of this revision, independent source and final priority confirmation. Atlas and elementary Lean tests are supporting evidence, not reviews.
+**Checks:** [Agent 52 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/masre-vetrik-dei-prescribed-invariants/im-results/independent-review-and-matching-sharpening-agent52.md); second distinct nonauthor review pending. A52 also proves a separate author-level unique split-join minimizer for a<=-1 and logarithmic search for the fractional cases (not a new original count).

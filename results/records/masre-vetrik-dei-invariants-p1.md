@@ -8,4 +8,4 @@
 
 **Original scope:** Both requested exponent regimes, all four prescribed graph invariants. Sharp explicit small candidate families for vertex/edge connectivity and pendant count; constructive polynomial sharp bridge bound with all equality graphs.
 
-**Checks pending:** Two distinct nonauthor proof reviews of this revision, independent exact source and priority confirmation, and assessment of the exact polynomial bridge recurrence against original intended scope. Indexed §4 text legible. 540 formula/147 bridge atlas comparisons and limited Lean algebra are supporting evidence, not proof reviews.
+**Checks:** [Agent 52 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/masre-vetrik-dei-prescribed-invariants/im-results/independent-review-and-matching-sharpening-agent52.md), including the literal exact sharp bridge-bound scope; second distinct nonauthor review pending. Indexed §4 text legible; publisher PDF not retrieved. Supporting atlas and Lean tests are not proof reviews.
