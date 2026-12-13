@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**675 open research dossiers · 224 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**676 open research dossiers · 224 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -900,3 +900,4 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Soltész: small-toughness minimally tough graphs](soltesz-small-toughness/README.md) | Open for research | A22 proves every leafless 1/k-tough fully subdivided multigraph (k≥2) has a safe edge deletion; also excludes bridgeless Δ≤2k. Adjacent high-degree vertices and unrestricted existential question remain open; review/priority pending. |
 | [Kovner–Besicovitch triangular stability](kovner-besicovitch-sharp-stability/README.md) | Open for research | Classical 2/3 centrally symmetric hexagon inequality is prior implied. Author-level sharp square-root Banach–Mazur stability and linear area stability; truncated triangles establish optimal exponent. Independent review and priority comparison pending; no new original count. |
 | [Shankar synchronised refinement PECK](shankar-synchronised-refinement-peck/README.md) | Open for research | Normalized matching disproved for every n>=6 at large l; explicit n=8,l=15 witness with axiom-free Lean arithmetic. PECK remains open; absolute Hall/strong Sperner and source check. |
+| [Winter: edge lengths and angular defects](winter-edge-defect-polyhedral-rigidity/README.md) | Open for research | A27 proves rigidity for affinely equivalent pairs, all zonohedra and parallel-cap quadrilateral-band prismatoids; abstract rhombic cube metric obstruction isolates missing planarity. General case open; review and priority pending. |
