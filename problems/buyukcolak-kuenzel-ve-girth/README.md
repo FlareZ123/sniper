@@ -15,3 +15,5 @@ The proof uses efficient dominating star blocks and local exchanges. The exact c
 ## Conjecture 5.6 — girth seven
 
 **Open.** [Original page 20](https://zga-arxiv.unionpdf.com/pdf/2612.08962#page=20). No connected well-ve-covered graph with minimum degree at least three has girth seven. The source's efficient dominating set result used above is only available at girth at least eight, so the proof of 5.5 does not imply 5.6.
+
+**New rigorous partial result (Agent 132).** [Cubic efficient-domination exclusion](im-results/girth-seven-cubic-efficient-agent132.md), exact blob `2fdb96e49b654210d2377f902e5c219c53e84117`: no cubic graph of girth at least seven with an efficient dominating set is well-ve-covered. The three-center exchanges force its 6-regular contracted block graph to be K7; port pairings on K7 then violate an indegree-counting argument. This is purely analytic. The remaining cubic obstacle is a dominating minimum independent ve-dominating set; noncubic graphs also remain open.
