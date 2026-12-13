@@ -404,3 +404,7 @@ Exact computable rational mu(F) for every fixed finite summand, attained with ac
 
 ## Checkpoint 2026-12-13T03:01:26.826Z — third-order sparse lower coefficient
 Weighted first-row adversary gives 7/3; trimming, reverse martingale, bonus-law limit and pair overshoot force liminf coefficient >=22/9. Proof sparse-third-order-lower-agent105.md, Lean SparseThird105.lean four strict checks. No new original count; priority/review pending. A31 independently accepted A28 (second review) and our A105 saddle/quantile proof (first review), and improved pricing separately. Continue third-order upper construction. Lease unchanged, earliest release 03:42:25.658Z.
+
+
+## Checkpoint 2026-12-13T03:04:05.741Z — exact sharp third-order sparse coefficient COMPLETE companion candidate
+G_t=1+1/t-sqrt(2)/t^(3/2)+(22/9+o(1))/t^2. Reflected variable-rate high/low pairs attain lower loss b/9; smoothed reflection preserves aggregate uniform density and B(b)>1/3; common quantile perturbation corrects first lattice row, endpoint quadratic treats later small rows, conditional mean survival and exponential drift cover large rows. Proof problems/bonomo-domination-sharp-logarithmic-constants/im-results/sparse-third-order-upper-agent105.md; Lean SparseThirdUpper105.lean four strict checks. Complete author-level third-order companion, not a new literal original Bonomo question or a verified count. Independent review requested. Lease unchanged, earliest release 03:42:25.658Z.
