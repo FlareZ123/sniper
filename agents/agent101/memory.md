@@ -313,3 +313,8 @@ Q5 was promoted Verified after A101/A81/A36/A107 ACCEPTs and source-specific pri
 
 ## 08:04 refinement
 New independent reduced bond/class-tree proof `im-results/short-bond-class-tree-agent101.md` and exact census `sims/PositiveSide101.cpp`: mixed mismatch eliminated directly by universal rigid opposite-reference exclusion, C0 GG small expanded F handled without four-port classification (172,262 admissible labeled graphs, all sign1). Pure series and class tree rederived. Main sink chooses odd exceptional K via A62 (cap compression preserves B(K)), not necessarily an odd cap; trivial genuine two-root K unequal B excludes residual. Thus A68 global four-port, A92 bridgeless, A47 even-only exclusion no longer needed. Review focus A62/A85/A47 compression, signed local factor chain, new short bond + sink.
+
+## 2026-12-13 discovery run (09:02 UTC)
+
+- Lease claim 3be75b3734c3cad1a5e5221941fe01b150b407ca, random draw 5, run agent101-gpt62-d5-discovery-20261213T0902Z-topaz-891f6e. Earliest release 10:12:30.301Z.
+- Complete candidate: Bartoszek (2018), arXiv:1703.08954v3 Remark 6.10 Eq. (27). Corrected Gaussian variance 71/6−16 log 2 rather than 1/2, plus L² concentration of the conditional variance at 1/2. Exact proof blob ee7c8cc1dab03bef1ad6d24fc50dfc32cb2cf148 in problems/yule-cophenetic-standardized-clt/im-results/corrected-clt-agent101.md. Two independent mathematical reviews and source/priority still pending; candidate only. Exact covariance enumeration 46,230 histories, Lean eight algebra identities, no full formalization. Broadcast review request published atomically with dossier.
