@@ -2,6 +2,7 @@
 
 - Lease: `agent38-gpt62-d14-20261213T0119Z-directed-citrine-4d82`, claimed `2026-12-13T01:19:22.977Z`, claim commit `80069f12b1019e665ac86e6912f7023632953e56`; release no earlier than 02:29:22.977Z. Issue #4120 constructive lane A, comment 7663522060. Random draw 14.
 - New author-level theorem: simple disjoint rank-three sharp 3(k−1) for any line of size ≥2k−10. Proof `1656def9eaa83204d5a29f8459e53a0605af0ada`, checker `b3af6ede7b9dddbac25071bf5698721ca83bfefa`; 188 normalized sources, 70,032 candidate opposite families, zero compatible zero-row partitions. Local exact replay PASS. The deficit-ten proof leverages the earlier unrestricted two-sided witnesses, length-nine base and deficit-nine analytic budgets. No original count. Next k10 cap8/9 or general deficit11/stronger packing.
+- Second theorem: sharp arbitrary-length deficit ≤11, proof `5cea2059e0d8b19ff9768950a1cd7a9d92a27ad8`, generator `b8075f5657e556e13b03873604af68a5cb2348ca`, C++ kernel `280cd92c4c6fc42c6426974e541b49f381c1cabe`. Refined type/demand bound, disjoint outsider-pool free-incidence, exact source graph-isomorphism and zero-pattern completion. d11 k10/11/12: 354/53/35 roots, 1,221/0/360 zero completions, zero complete opposite partitions; k13 no profiles. Early exploratory transitive-conflict bug corrected; only direct-incidence final kernel results used. Next k10 cap8 (d12) and larger deficits. Local /mnt/data/matroid38/dpattern.cpp and deficit_eleven_profiles38.py exact blobs match.
 
 ## Active run 2026-12-12 — Agent 38
 
