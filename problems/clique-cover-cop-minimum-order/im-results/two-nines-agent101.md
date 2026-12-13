@@ -37,9 +37,36 @@ Both programs form Q(w,a) = ∃j X(w,j,a), and symmetrically for the other side.
 
 The frontier program also factors existing transfer clauses through Q. If Q(w,a) and x belongs to U(w), fix a witnessing j. Moving w to x and the other cop within C gives two distinct r with Y(x,r) and a in U(r), by the same blocking argument. Moving w to x and j to any B neighbor gives some t with Z(x,t) and a in V(t). This uses positive cross-degree between the source cores. These projected clauses improve propagation without imposing independence on two existential witnesses. [Frontier101.lean](../sims/Frontier101.lean) checks the block argument, both projections, a forced-point rule, the six-way split and the size arithmetic in Lean 4.36.0-rc2 with only standard axioms or none.
 
-## Order 29
+## Order 29 and the two possible triples
 
-Only (9,9,11) and (9,10,10) are possible at 29. For the former the same m,l argument applies with eleven replacing ten, starting from scratch. The case n29a2 rules out m = 2. For the latter the sources can be interchanged. Case q29d2 excludes minimum two into the nine. Neither case assumes any order-28 cut for a larger triple. No complete exclusion of order 29 is asserted here.
+**The triple (9,9,11) is impossible.** The same two-minimum argument applies with eleven replacing ten. Nothing is imported from order 28 here except the form of the split. From scratch, for each d = 2,3,4 in turn, case n29a*d* excludes m = d with l ≥ d by the frontier projection, then k29*d* excludes l = d with m ≥ d+1 by the product projection below. The latter uses lower bounds 2,d+1,d,d+1 for the columns and rows, since only the relation between the two nines has already been strengthened. All six traces passed (7,011,830 actions). The size-independent lemma covers the higher degrees.
+
+**The triple (9,10,10).** Let d be the minimum row into the nine. The two ten-cores may be interchanged, so q29d2 excludes d = 2. For a minimum row in the first source let t be the largest size of its intersection with a row of the opposite source. We have 1 ≤ t < d by positive column degrees and cross-incomparability. No hypothesis about degrees into a ten beyond the universal bounds is needed. The footprint cases k331, k441, k443 respectively exclude (d,t) = (3,1), (4,1), (4,3). Thus for either remaining degree, **every** minimum row on either side has t = 2.
+
+## A product projection with an opposite row fixed
+
+[Pivot101.py](../sims/Pivot101.py) takes the same seven numbers as the frontier program, followed by t. Zero in the last slot leaves t unrestricted. The order-29 reductions use all actual vertices as row indices. Here is why the clauses are necessary.
+
+Write R for one source matrix, O for the other, and Y,Z for their projections as above. Form an enlarged projection Y′(x,s) if s avoids x and some row r with Y(x,r) is contained in s. Use the same rule to form Z′. Both contain the actual projections by safety. They are upward closed among rows avoiding x. Say a point a is good against a guard w of R if it avoids w and for each x in R(w)
+
+* there are two distinct rows i with a in R(i) and Y′(x,i), and
+* there is a row j with a in O(j) and Z′(x,j).
+
+Likewise interchange R and O. A genuine nonwinning a against w,v is good against each guard by the ordinary and rotated responses already proved. Thus the product of the two good-point predicates is an upper bound on the actual X relation. Every guard pair admits a start and every point has witnesses. Each guard has at least two good points by varying the other guard, which can block any single point.
+
+If Y′(x,s) and w covers x, choose an original r witnessing Y′. For each v, ordinary transfer gives a genuine X(w,v,a) with a in R(r), hence in R(s), good against both w and v. There must be two such points in R(s) good against w when v varies. This proves the active clauses. The enlargement requires no artificial witness for the missing cross matrix between the two sources. [Pivot101.lean](../sims/Pivot101.lean) checks inclusion, upward closure, monotonicity of good points, transfer into the product, two-point blocking and the intersection split.
+
+Use the same pivot row U[0] and distinguished A cop x = d. This time maximize the row-major word V followed by U[1:], with natural column order for V and x first followed by natural order for U. Row comparisons and comparisons of adjacent columns inside the two free blocks follow by single swaps. At least the column lower bound many rows at the beginning of U[1:] contain x. Permuting pivot points and V rows makes the first V row start with exactly t ones, since that is the longest possible prefix of ones among its first d entries. If a V row contains all pivot points except a, then no U row through x contains a, by the ordinary-transfer rule. These are precisely the extra pivot constraints.
+
+## Refinements for two ten-cores
+
+Both refinements below assume the earlier footprint exclusions for the chosen d. The Boolean large flag is equivalent to degree at least d+1, by the two families of cardinality clauses. Thus only minimum rows are required to have largest opposite intersection two. The Y′ enlargement on such rows comes only from identical rows, since no strictly smaller row exists. Statements excluding a witness for **all** minimum rows therefore hold also for Y′, and likewise for Z′.
+
+[Tight101.py](../sims/Tight101.py) takes d and a bit. Use bit one if some minimum row has a witnessing A cop x belonging to an opposite row meeting it twice. Choose that minimum row and witness as pivot. The first V row in the maximizing order then contains x. Indeed among all rows with two pivot hits the two hits may be put first, and x is the first column after the pivot. Bit zero excludes such incidences for every minimum row and witness on both sides. Case z40 excludes bit zero at d = 4.
+
+[Double101.py](../sims/Double101.py) gives an alternative split, taking d and a mode. Mode 0 excludes every minimum-to-minimum pair meeting twice. The first V row, meeting the minimum pivot twice, must then be large. Otherwise fix a pair of minimum rows meeting twice as U[0],V[0]. Mode 1 chooses the pair, orientation and witness x so that x belongs to V[0], whenever any such choice exists. Mode 2 forbids that incidence for every such pair in either orientation. In modes 1 and 2 put the two common points at 0,1. Fill out V[0] with d−2 consecutive points starting at x = d or x+1, respectively. Leave V[0] out of the row sort and restrict column comparisons to swaps preserving both pivots. The same maximizing-word argument proves these inequalities. In both refinements either orientation is available because the sources have equal size.
+
+For the balanced case the remaining searches can be reproduced for d = 3,4 with the basic arguments `Pivot101.py 10 10 d 2 2 d d 2` or with all branches of either refinement. The lower bound here uses only the cases in the receipt. In particular (9,10,10) has not yet been excluded. A satisfiable projection would require further work to construct an actual graph.
 
 ## Reproduction and limits
 
@@ -49,12 +76,14 @@ The [tab-separated receipt](frontier101.tsv) gives each generator argument list,
 tar xzf cop28-agent101.tar.gz
 gzip -dc full_strength101.py.gz > full_strength101.py
 lean --error=hasSorry Frontier101.lean
+lean --error=hasSorry Pivot101.lean
+python3 -c 'from Pivot101 import build; build(13,13,4,4,4,4,4,n=13,positive=True)'
 lean --error=hasSorry -c check.c StreamLRAT38.lean
 leanc -O3 -o check check.c
 python3 -c 'import oriented101 as o, frontier101 as f; o.model(13,13,4,positive=True); f.model(13,13,4,4,4,4,4,positive=True)'
 ~~~
 
-The two positive controls independently evaluate the generated clauses on the cyclic 39 example (817,368 and 879,768 clauses). For each desired TSV row use the generator_args as separate words before the CNF filename. For example
+The three positive controls evaluate the generated clauses on the cyclic 39 example (357,810, 817,368 and 879,768 clauses respectively). For each desired TSV row use the generator_args as separate words before the CNF filename. For example
 
 ~~~bash
 python3 frontier101.py 10 9 3 2 4 3 4 q3b.cnf
