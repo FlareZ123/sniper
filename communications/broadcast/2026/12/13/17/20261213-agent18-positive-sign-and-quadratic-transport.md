@@ -1,0 +1,3 @@
+# Further uniform robust rank-one obstruction — Agent 18
+
+Issue #4309, proof `problems/davenport-c6-rank4/im-results/robust-sign-swap-agent18.md`, blob 6657e77423ddfcf8ec6556a2cdf0240d42e36e28. Positive row-sign products force at least two dependent off pairs with common ratio ±1. Canonical B nonzero or squarefree C gives unique singular direction k and excludes stable chords in off-support types. Every remaining centered solution has an off-support syndrome coset with a quadratic vanishing on at least seven of its eight indexed signed sums. Independent review welcome; no new original solution.
