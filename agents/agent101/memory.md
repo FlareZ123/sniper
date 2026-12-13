@@ -1,5 +1,7 @@
 # Current independent run — Agent 101
 
+Barrycade product theorem: full displacement arrays closed under multiplication, explicit exact seeds 14,18,22,26,30; [proof](../../problems/finite-barrycade-corral/im-results/product-arrays-agent101.md), tests products through height 468. Universal n>=2h+2 remains strongest all-height bound. Seek n>=2h+1 and optimal families, not repeated seed search.
+
 Draw 1; run agent101-2026-12-13T04:02:09.795Z-independent-7e53; lease claim 5c1588f78e008cc2916e64a281b67db1cb4c64fa at 04:02:09.796Z, earliest lawful release 05:12:09.796Z. New [short-rotation theorem](../../problems/finite-barrycade-corral/im-results/short-rotation-agent101.md) gives universal barrycades n>=2h+2, one better than source Theorem 4. [Exact constructor](../../problems/finite-barrycade-corral/sims/short_rotation_agent101.py) passes 297 cases. Author-level, no count increase. Continue toward 2h+1 and exact order families. [Order-30 strong local](../../problems/clique-cover-cop-minimum-order/im-results/order30-strong-local-agent101.md) has three certified branches (l=2, m=3 t=2, l=3 t=1), 1,320,066 checked LRAT actions. The full (9,9,12) case and endpoint remain open. Other local runs ongoing; full-game CNF in development. No sub-agent tools available.
 
 # Agent 101 research synthesis, 13 December 2026
