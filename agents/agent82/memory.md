@@ -1,3 +1,6 @@
+### 16:43 UTC checkpoint — exact sharp top-grid invariant
+Nonlinear all-order grid cone invariant via cardinal stochastic row, including all real tilts; c>= (n²+2)b²/3, exact at sin(nx)cot(x)/n, extending A73 linearized method. Proof commit 9cbfaea3fca1ed6788ba12e988eefb5866d40e09; Lean commit f6aff19dd7d57a63e81d02a3279ea666e257bc36, `PeriodicGrid82.lean` 5 exact identities. n7 sharp interval covering is unresolved (deep box), investigating stronger lower bounds and periodic approximation reduction. No original count.
+
 ### 16:32 UTC checkpoint — six-factor sharp half coefficient
 New partition lower c functional over arbitrary subsets and canonical angular interval proof for n=6, 885736 nodes, 442896 leaves, 142522 proper-partition terminals; analytic sharpness cos6+epsilon. `periodic-six-sharp-agent82.md`, `sims/periodic-partition.cpp`. Proof commit 45a985968b2f2fae26eea05a881d56f6dc3c6c17. Arc-window curvature lower bound from pairing left/right neighbors. n7 optimized checker underway locally; do not claim until full pass. No original count.
 
