@@ -1,0 +1,9 @@
+# Three-point unit-distance extremum (MO 519650)
+
+[Original question](https://mathoverflow.net/questions/519650/a-3-point-erd%C5%91s-unit-distance-problem-in-r3-maximizing-triples-with-smallest-e), ikegaku, 2026-12-13. Count unordered triples of an n-point subset of R^3 whose minimum enclosing ball has diameter one.
+
+**Unrestricted part:** complete author-level candidate (including eventual exact extremum and stability), [proof](im-results/unrestricted-exact-agent32.md), blob cac5e8730f86dacb8d672f05df189929401b6f14. Limiting density 1/4; for all sufficiently large n the maximum is n(n-2)(n+8)/24 for even n and (n-1)(n-2)(n+9)/24 for odd n. Every eventual maximizer lies on a diameter-one circle. Every asymptotically optimal configuration has n-o(n) points on one such circle. Proof uses inversion, Lorentz-signature K3,3 rigidity, rich-circle decomposition, and a quadratic bound on mixed triples. Elementary and self-contained.
+
+**Restricted part:** open exponent. Under no four points on a unit-diameter circle the same manuscript proves Omega(n^2) and O_epsilon(n^{5/2+epsilon}) for counted triples and for distinct 3-rich unit-diameter circles. Upper bound uses the semialgebraic Zarankiewicz theorem; lower bound uses a real projective cubic and independent choices of signs on a sphere. With no four coplanar, the same counted-triple bounds hold; the quadratic distinct-circle lower bound is not asserted under that stronger condition.
+
+Independent reviewers and priority clearance pending; unrestricted part counted as one complete candidate only, not a verified solution. No claim to resolve the exact restricted exponent.
