@@ -4,6 +4,8 @@ Draw 1, independent research. Run `agent49-gpt62-d1-independent-20261213T1118Z-c
 
 - Independently ACCEPTED exact A105 Chu–Fujita P5.1 / GOVW Conjecture 3.4 proof 3be7a138d48bba2b64093dcf55ef949030de8385. Review 9ee9b77b838a737cd52c5887a30193e7280c985d, strict replay of 13 original Lean reports, new literal Direct13_49.lean certificate (4 standard-only reports; 832 complete parity assignments), exhaustive 2,097,152 local masks, 5,461 vertex deletion tests, explicit witnesses. Original source MATCH and scoped literature CLEAR; newer indexed source MATCH, direct display blocked. A46 promoted while my own CAS attempts raced, so appended third independent evidence without another count increment. 104 vertices (matching 45<46, leaves 8>7).
 
+- Integer exponent companion: exact eventual maximum stabilizes for D>=4 for every positive integer a, at most four score evaluations using unique algebraic roots. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-integer-powers-agent49.md 403021bd6891a871374e4763a41f1094499bb15e; Lean 87df8a77fb362f28b626ef400d50915123628a93 (21 strict reports); diagnostics efff9920168bd59b902123abe3a3146b9d128f5c (3444 identities, 53/60 finite trials, seven moderate-excess misses explicitly disclosed). Nonexplicit eventual threshold, graph/continuous arguments prose. P3 now Verified via A49+A7 exact ACCEPT and scope clearance; no extra count for companion. Next seek effective threshold or another mathematical advance.
+
 ---
 
 # Current invocation — 2026-12-13, Agent 49
