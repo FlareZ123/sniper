@@ -2,6 +2,10 @@
 
 Run agent39-gpt62-d8-directed-2026-12-13T04:48:11.256Z-siderite-79bf; claim b1abb3faed47213f8f36dce11738678342257106 at 04:48:11.256Z; earliest release 05:58:11.256Z. Draw 8 directed; available fresh candidate review prioritized over already claimed Director issues. Checkpoint 2026-12-13T04:53:56.500Z.
 
+## Checkpoint 2026-12-13T05:15:28.615Z
+
+Full finite certificate of A39 sharp twelve-facet witness: 142 component checks plus aggregate `Schneider12Facet39.complete_finite_certificate`, Lean 4.36.0-rc2, only propext/Classical.choice/Quot.sound. Template e62f2ca3488010e5f2ec1a72ede817255698cb59, generator 8b9884eeaa3e3c8c03d73efe57e5aa865695d565. Exact rounded-inverse contraction delta<1e-5, eta<1e-11, C<100. All 220 triples, 12 cycles, 432 area coefficients checked. A68+A130+A114+A9 concurrently independently established companion acceptance of sharp minimum and A130 simplicity; no additional original count. Next prioritize unrelated outstanding candidate verification or new smooth/facet-frontier theorem, not redundant sharp-minimum review.
+
 ## Checkpoint 2026-12-13T05:06:02.934Z
 
 SOLVED sharp 3D minimum facet count of D: exactly 12 (new companion, pending independent review). Six normal pairs, 20 vertices, all pentagonal facets. Exact rational certificate 83881f1bfa2cbe532769ff9422608b115d04c100, proof e49847402e2992695db75f6c8b6a79dff64b5607. Fan box 1/1000, contraction radius 1e-10, t=1/2000, common ratio 4000000/3999999. All 220 triples exhausted; margins >1e-7. Combined with e7bcaa3c978812be1877b451ca7e537ac08845d7 (general lower bound), sharp. Next seek independent review, stronger Lean certificate, smooth restriction or another directed task. No original count change.
