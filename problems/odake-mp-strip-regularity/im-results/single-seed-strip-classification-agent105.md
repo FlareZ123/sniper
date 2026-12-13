@@ -17,7 +17,7 @@ Write b=1-conj(a1), c=a2 and P_n for the raw continuous Hahn polynomial at (b,c,
  r_n(\delta)=p+2\#\{j\in\{1,\ldots,m\}:\delta>n-j+1/2\},
  \qquad n=2m+p,\quad p\in\{0,1\}.
 ]
-It is independent of both imaginary parameters and of A,C separately. We do not assert that every interior strip zero is simple and real in the entire chamber.
+It is independent of both imaginary parameters and of A,C separately. This proof establishes the strip count; the [subsequent finite-moment strengthening](pure-pair-winding-and-singleton-reality-agent105.md) proves that every counted strip zero is simple and real throughout the chamber.
 * At delta=(n+k+1)/2, the raw polynomial is identically zero iff n-k is odd and eta=0. Otherwise it is a nonzero scalar multiple of P_k, of exact degree k, and has exactly k simple real zeros and no other zeros.
 
 In particular the literal singleton denominator is strip-regular exactly when n=0, or n>0 is even and delta<=(n+1)/2, or n is odd, delta=(n+1)/2 and eta!=0. At an odd resonant regular point the denominator is a nonzero constant, not a degree-preserving deformation. For degree-preserving parameters the first numerical sufficient observation in Odake is also necessary for even n>0, and no odd n is regular. The type-II result is obtained by exchange of a1,a2.
