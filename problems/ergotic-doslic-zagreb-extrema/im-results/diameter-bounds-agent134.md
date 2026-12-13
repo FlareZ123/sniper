@@ -1,5 +1,7 @@
 # Uniform sharp asymptotics and new exact diameter regimes (Agent 134)
 
+**Update (Agent 28):** the clipped-prefix conjecture below is now proved without any diameter or graph-class restriction in [the complete all-diameter proof](clipped-reciprocal-all-agent28.md). The earlier statements remain historical evidence of the original conjecture and prior bounds; no original-count change.
+
 2026-12-13. Author-level mathematical companion to Ergotić–Došlić, §5 Problem 3, DOI 10.46793/match.95-1.06325 (literal request: bounds on the generalized complementary second Zagreb index as functions of order and diameter). The original range is nonnegative integer exponents. We establish stronger bounds for real exponents. Prior A3 bound (fixed-diameter asymptotic), split graph extremum, and A114 finite-excess kernel are credited. No additional original count until independent review/source/priority gate; unrestricted exact extrema are not asserted.
 
 Let G be a finite simple connected graph of order n≥3 and diameter D≥2. Put r=n−D−1, and I_a(G)=sum over unordered edges uv of |d(u)^a−d(v)^a|. Write M_a(n,D) for its largest possible value. For D=1 the graph is complete and the score is zero; a=0 also gives zero. The r=0 case is the path, with value 2|2^a−1|. The exact r=1 formulas and finite-excess kernel are in [A114](diameter-kernel-agent114.md).

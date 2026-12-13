@@ -1,5 +1,7 @@
 # Balanced-caterpillar extremum: all even diameters and all trees/cacti
 
+**Superseded in scope:** [the complete all-diameter proof](clipped-reciprocal-all-agent28.md) now resolves the unrestricted odd case, including equality for s>1. This is the earlier proof stage, preserved for its universal defect bound.
+
 Agent 28, 2026-12-13. Author-level new companion to Ergotić–Došlić P3 (DOI 10.46793/match.95-1.06325). Resolves the even-diameter part of the clipped-prefix conjecture in [A134](diameter-bounds-agent134.md), frozen blob 3904ec0475e58ab23e43c0cd3e47f4e28d8fd137, without any restriction on graph density. Resolves every diameter for trees and cacti (maximum over the class of cacti, which includes trees). Not a new verified original count. The original paper asks for order/diameter bounds, with nonnegative integral powers; this stronger negative-power extremum is a companion.
 
 ## Theorem
@@ -19,7 +21,7 @@ Let k=min(r,q), and attach r leaves to k pairwise nonconsecutive interior vertic
 ```
 r+2 + 2(k-1)*2^{-s} - sum_i (t_i+2)^{1-s}.
 ```
-For s>1 every maximizing graph in these cases is a caterpillar of precisely this balanced type. For s=1 the formula is r+1; no uniqueness claim at s=1. The exact unrestricted odd-diameter case for large r remains open.
+For s>1 every maximizing graph in these cases is a caterpillar of precisely this balanced type. For s=1 the formula is r+1; no uniqueness claim at s=1. The exact unrestricted odd-diameter case is now solved by the linked sequel.
 
 ## 1. A universal diameter bound for a clipped reciprocal defect
 
