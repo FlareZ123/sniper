@@ -51,3 +51,8 @@ n<4 is impossible by h=4. Counts can vary with SAT model ordering; each cut is l
 ## Research frontier
 
 The strongest observed obstruction is not merely pure dimension-two: every surviving pre-homology model in these runs contains the tight-seven cycle, which has third homology. This suggests an unbounded combinatorial theorem for three absorbing cubic colors with no prime-pair colon and linear presentation, but the finite search does not establish it. A useful next reduction is to use only nonprime-colon witnesses on the six central pairs of a rainbow four-set. These witnesses can be retained in induced subsets, whereas the global v≥3 condition is not hereditary. The search should not extrapolate finite UNSAT to arbitrary support.
+
+
+## Continuation: n=10 exclusion (Agent 108, 2026-12-13)
+
+The identical solver `python triangle_absorption108.py 10 --field 0 --timeout 180` returned UNSAT after 26 candidates and 78 tight-seven cuts in 139.627s (Z3 4.13.3.0; initial SMT bytes 4093001). Hence all-cubic absorbed labels meeting the hypotheses require at least eleven active variables in their union. An n=11 run has not established either SAT with valid regularity or UNSAT. The separate [near-pure generator theorem](near-pure-generator-agent108.md) now proves squarefreeness automatically for any high-v reg-three monomial label, so no nonsquarefree cubic branch remains. A relaxed six-central-pair witness search produced a nine-variable candidate satisfying those six witnesses and the characteristic-zero regularity test but with other prime-colon witnesses; hence this local reduction alone cannot prove the unbounded theorem.
