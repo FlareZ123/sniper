@@ -67,3 +67,8 @@ By the Routh-Hurwitz criterion, a real polynomial with positive leading coeffici
 Run `python3 problems/fisk-laguerre-hankel-stability/sims/FiskShiftFourExact.py` with Python 3 and SymPy. The script constructs P_5, differentiates exactly, computes all twelve Hurwitz determinants over Q[c], factors them, checks positivity of the first ten, extracts and verifies the shared degree-30 factor, checks its unique Descartes sign change, and verifies the rational isolating interval. It writes a JSON certificate containing every exact determinant factor and coefficient vector. No floating-point value participates in an acceptance check; the decimal root is diagnostic only.
 
 This is an exact fixed-shift theorem. The analytic reduction to R uses the already established Christoffel identity in the problem dossier; the new part is the complete shift-four Hurwitz classification. The all-shift diagonal threshold, full rank-three product-RHP threshold, and same-sign multivariate extensions remain open.
+
+
+## Formal arithmetic boundary
+
+[Lean kernel checks](../sims/FiskShiftFour20.lean) independently encode the exact degree-30 coefficient vector and prove, by kernel reduction, the sign pattern (28 positive leading coefficients followed by three negative coefficients) and the two scaled rational endpoint signs. This verifies the Descartes input and isolating-bracket arithmetic. It does **not** formalize the symbolic Hurwitz determinant identities, the Christoffel reduction, or the Routh-Hurwitz theorem; those remain supported by the exact SymPy reconstruction and the written argument.
