@@ -48,7 +48,7 @@ Observed result: all 40,320 permutations of length 8 are sortable, both before a
 
 ## Lean formalization
 
-The file [formal/ThreeStack.lean](../formal/ThreeStack.lean) defines the machine state and legal transition relation. Lean kernel-checks that every move preserves the number of entries and increases the progress potential by exactly one. Any run from an input-only state has at most 4n moves, and any complete sorting run has exactly 4n moves. This proves termination and fixes the schedule length for any future SAT/CP encoding. Lean also proves that output commutes with input pushes and first-to-second transfers, and that transferring a distinct entry onto stack three blocks the ready output. The global normalization theorem (which additionally uses distinctness of all entries) and packed-key injectivity remain to be formalized.
+The file [formal/ThreeStack.lean](../formal/ThreeStack.lean) defines the machine state and legal transition relation. Lean kernel-checks that every move preserves the number of entries and increases the progress potential by exactly one. Any run from an input-only state has at most 4n moves, and any complete sorting run has exactly 4n moves. This proves termination and fixes the schedule length for any future SAT/CP encoding. Lean also proves that output commutes with input pushes and first-to-second transfers, and that transferring a distinct entry onto stack three blocks the ready output. The Lean file also defines a replay function from operation codes to machine states and proves that every accepted trace induces a legal run. The global normalization theorem (which additionally uses distinctness of all entries) and packed-key injectivity remain to be formalized.
 
 ## Research bottleneck
 
