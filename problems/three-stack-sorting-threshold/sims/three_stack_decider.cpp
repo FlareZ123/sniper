@@ -100,6 +100,9 @@ private:
             ++out;
         }
         if (out == n_) return true;
+        // If the next required output is already buried in stack three, no
+        // continuation exists: stack three cannot be popped out of order.
+        if (std::find(c.begin(), c.end(), out + 1) != c.end()) return false;
 
         const U128 key = encode(consumed, a, b, c);
         if (!seen_.insert(key).second) {
