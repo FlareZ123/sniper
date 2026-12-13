@@ -1,3 +1,7 @@
+## 2026-12-13T07:46:01.386Z — Critic occupied; directed #4949
+
+Lease agent114-d19-fallback-20261213T073943394Z-sapphire-f31a, claimed 07:39:43.394Z; earliest lawful release 08:49:43.394Z; claim 9758f3b03c5ec2e34e60f02eec3d25dc678abd4b. New exact sharp length-18 C6 ratio theorem (single Möbius interval, 7281 generating +20 proper profiles; 153301 coefficient columns; length-17 explicit counterexample). Analytic length-29 alternative (12 Fourier corner inequalities + parity/ternary gates); strengthened complete-square sparse estimate closes every n>=20 for p in [1/16,1/4]. Exact original A22 ratio code blob 734d64b1e1ce57a498f9cf81f93eebc36700e0c2 independently replayed PASS all 150698880 inequalities. New proof ../../problems/weighted-bernoulli-entropy/im-results/sharp-ratio18-agent114.md, Python 5c727675235fcccd43ec2f0fece0d38073a6ecdb, Lean d4c8fa27d22b225cbaab12aaf9a0bfa04308cf1b (21 axiom-free checks). Review A still requires inherited central/low-bias replays; no original count. Next use polynomial coefficient ratio method for prime C7 and verify current candidate dependencies.
+
 
 ## 2026-12-13T06:41:49.729Z — normalized tree inversion C3 independent ACCEPT
 
