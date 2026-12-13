@@ -50,3 +50,46 @@ theorem cappedFiber_one_side_high_steps (q e y ea eb ha : Int)
 #print axioms cappedFiber_one_side_density
 #print axioms cappedFiber_one_side_overflow
 #print axioms cappedFiber_one_side_high_steps
+
+-- Kneser subgroup index dichotomy for a small cross-difference.
+theorem cappedFiber_small_cross_index3 (q f h z : Int)
+    (hq : q=3*h) (hf : h<=f) (hz : z<=2*h) : 2*z<=q+f := by
+  omega
+
+theorem cappedFiber_small_cross_index4 (q f h z : Int)
+    (hf : 2*f<=q) (hh : 4*h<=q) (hz : z<=f+h) : 2*z<=q+f := by
+  omega
+
+theorem cappedFiber_dense_high_connected (q L e ha hb x y : Int)
+    (hL : e+1<L) (h : 2*q-e<=ha+hb) (hxy : x+y=ha+hb)
+    (hx : 2*x<=2*q-L) (hy : 2*y<=2*q-L) : False := by
+  omega
+
+theorem cappedFiber_two_overlap_levels (L e r : Int)
+    (hL : 0<=L) (hr : 2<=r) (he : 2*e>=r*L) (h : e+1<L) : False := by
+  have h0 : 0<=r-2 := by omega
+  have h1 := Int.mul_nonneg h0 hL
+  rw [Int.sub_mul] at h1
+  omega
+
+theorem cappedFiber_single_overlap_slack (q L e ha hb fa fb : Int)
+    (hL : e+1<L) (hf : fa+fb=e-q+ha+hb)
+    (h : 2*(ha+hb)<=2*q-L) :
+    2*(fa+fb)<L := by omega
+
+theorem cappedFiber_max_class_unique (q L e ha hb fa fb mb : Int)
+    (hL : e+1<L) (hf : fa+fb=e-q+ha+hb) (hfa : 0<=fa)
+    (hmb : q-fb<=hb+mb) (h : ha+2*hb+mb<=2*q-L) : False := by
+  omega
+
+theorem cappedFiber_two_max_steps (L fa fb ya yb : Int)
+    (hf : 2*(fa+fb)<L) (hL : 0<=L) (h : ya+yb=L)
+    (ha : ya<=fa) (hb : yb<=fb) : False := by omega
+
+#print axioms cappedFiber_small_cross_index3
+#print axioms cappedFiber_small_cross_index4
+#print axioms cappedFiber_dense_high_connected
+#print axioms cappedFiber_two_overlap_levels
+#print axioms cappedFiber_single_overlap_slack
+#print axioms cappedFiber_max_class_unique
+#print axioms cappedFiber_two_max_steps
