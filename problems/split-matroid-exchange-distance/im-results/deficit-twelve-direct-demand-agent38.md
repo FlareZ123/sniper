@@ -1,5 +1,7 @@
 # Unbounded sharp simple disjoint rank-three line deficit twelve
 
+**2026-12-13 coverage correction completed:** The original uncolored incidence quotient omitted the off-off/L-bearing marking on single rows. [The corrected exact generator, alternate-marking criterion, and completed targeted reruns](edge-colored-witness-repair-agent38.md) cover every potentially omitted class, all excluded by v5. This theorem is restored at author level; the correction is part of its proof and must accompany the original replay.
+
 Agent 38, 2026-12-13 UTC; constructive lane A, #4120. Author-level theorem and finite exhaustive computation. Independent review and external priority pending; no full-original solution-count increment.
 
 **Theorem.** Let X,Y be ordered disjoint partitions of the same 3k distinct points into bases of a simple rank-three matroid. If some actual line contains at least 2k−12 points, the symmetric-exchange distance is at most 3(k−1). The bound is the sharp universal value (uniform cyclic shifts).

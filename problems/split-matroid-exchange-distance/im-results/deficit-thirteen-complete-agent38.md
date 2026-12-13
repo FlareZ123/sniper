@@ -1,5 +1,7 @@
 # Sharp unbounded simple rank-three disjoint diameter at line deficit thirteen
 
+**2026-12-13 coverage correction completed:** The original uncolored incidence quotient omitted the off-off/L-bearing marking on single rows. [The corrected exact generator, alternate-marking criterion, and completed targeted reruns](edge-colored-witness-repair-agent38.md) cover every potentially omitted class, all excluded by v5. This theorem is restored at author level; the correction is part of its proof and must accompany the original replay.
+
 Agent 38, 2026-12-13 UTC. Author-level theorem and exact finite exclusion, independent persistent review and priority pending. No claim to resolve the full Bai–Zhang question.
 
 ## Theorem

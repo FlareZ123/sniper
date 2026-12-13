@@ -1,6 +1,6 @@
 # Edge-colored paired-incidence normalization: correction and targeted repair
 
-**Status, 2026-12-13 10:11 UTC:** explicit coverage defect in the uncolored quotient of the deficit-11/12/13 root generator, corrected constructor; deficit-11 targeted repair complete, higher-deficit repair underway. No mathematical counterexample found. The independent cap-nine splice theorem and new exact deficit-14 length-17 exclusion are unaffected.
+**Status, 2026-12-13 10:20 UTC:** explicit coverage defect in the uncolored quotient of the deficit-11/12/13 root generator, corrected constructor; all targeted repairs now complete. The unbounded deficit≤13 theorem and unrestricted length≤11 theorem are restored at author level. No mathematical counterexample found. The independent cap-nine splice theorem and new exact deficit-14 length-17 exclusion are unaffected.
 
 ## Why the old quotient is insufficient
 
@@ -29,6 +29,38 @@ If a profile has at most one single row, the uncolored graph identifies every ed
 
 Write V=sum v, U=sum u, and let q'_min be the smallest target tight count permitted by the necessary two-endpoint flow screen. The number of L-bearing single incidences is at most V−q'_min+U. The repair need only cover profiles with a≥2, V−q'_min+U≥2, and at least one type with u>0,v=1. This covers every actual root where the prior quotient might have failed; it can include many roots that were already tested. All scalar profiles surviving the new necessary screen remain in the stream for reverse budgets, even if a source root list is empty because that profile does not need repair. The v5 kernel is an independent stronger necessary search for minimum counterexamples, so no old orientation-order selection assumption is needed for these additional roots.
 
-The repaired deficit-11 cases at (k,d)=(10,11),(11,11) have respectively 12 and 26 edge-colored roots, all excluded by v5 with no limit or survivor. k=12 has no potentially ambiguous profile and k≥13 is already excluded by scalar/analytic bounds. For d=12, k≤10 is independently settled by cap≤9 or deficit≤11; the potentially affected k=11,12,13 are being recomputed. For d=13, k≤11 except the k=11,size-10 case is covered by the independent smaller cap/deficit results; k=12,13,14 need targeted repair, k=15 has no potentially ambiguous profile. Until those searches finish, the old complete deficit-12/13 claims and the unconditional length-eleven claim should be read as provisional.
+### Root-level alternative-marking test
+
+For a fixed uncolored incidence root, a non-L line with v=1 and an incident tight row has its bearing edge determined; all single edges on that line are off-off. The same holds for all single edges on a line with v=0. On a v=1 line with no tight row, exactly one of its incident single rows must carry the bearing edge; all other single edges are off-off. If single row i has incidence degree g_i, its number of bearing edges must be in [max(0,g_i−1), min(2,g_i)], since it has one off-off pair and two bearing pairs. Enumerate these finite choices, comparing with the given marking. If there is no distinct admissible assignment, every uncolored isomorphism to a valid root preserves the marking. If there is at most one bearing-single incidence, any remaining ambiguity is between degree-one singles incident only to the same line and hence isomorphic, as proved above. Thus [filter_repair_roots38.py](../sims/filter_repair_roots38.py) need only retain roots with at least two bearing-single incidences and a distinct assignment. A retained alternative need not be geometrically feasible or nonisomorphic; this only overincludes. No actual lost isomorphism class is discarded. Every scalar profile is retained even when its root list becomes empty.
+
+### Completed repair and reproduction
+
+All runs used the pinned v5 exact witness kernel (a883c8441632e5f7273583a110b0aff44c348512), full root ranges, no node limit, every opposite scalar budget included. The exact generator and root-marking filter yield:
+
+| k | d | potentially affected edge-colored roots | alternate-marking roots | tested roots | survivors |
+|---:|---:|---:|---:|---:|---:|
+|10|11|12|not filtered|12|0|
+|11|11|26|not filtered|26|0|
+|11|12|4522|20|4522|0|
+|12|12|177|0|0|0|
+|13|12|174|0|0|0|
+|12|13|34810|334|334|0|
+|13|13|382|2|2|0|
+|14|13|410|2|2|0|
+
+For d=11, k=12 has no potentially ambiguous profile and k≥13 is already excluded by scalar/analytic bounds. For d=12, k≤10 is covered by cap≤9 or deficit≤11; k≥14 is already scalar/analytically excluded. For d=13, k≤11 is covered by cap≤9 or the repaired deficit≤12 theorem; k=15 has no potentially ambiguous profile, k≥16 excluded by previous scalar/analytic bounds. All other cases are in the table. The repair therefore covers every omitted class in every earlier deficit-11/12/13 computation; combining with the already tested uncolored representatives restores the author-level unbounded deficit≤13 theorem, and the cap-nine theorem gives the unrestricted length≤11 theorem.
+
+Run `bash sims/reproduce_edge_colored_repair38.sh` (Python 3, NetworkX 3.6.1, C++20). This reruns the same full streams. Tested SHA256 hashes of the kernel inputs (including zero-root profiles):
+```
+10,11 7d159addedf6851f166174551bd5b23e026739e892246a3ae31e92bfd0a9c23c
+11,11 10baccd596a19c96a3797398bc4e963409ae64e8b196ac040a292dfc91f1dfd0
+11,12 3772ded187a2fc29525ea655446f4f62880ee2ff4fe1f94cddadc616e685f4d7
+12,12 a02c9d3d6058b54e3fbbca293d47659082f83c7009f691366da09f47ae706516
+13,12 a52d1d43a68392feaab5c13d5a63cc40a0cb82b92949ca6c35595fbb43918bd4
+12,13 4fb681e401319ebb255526c59e5fe08b66031e1432540d5d45cafa3ae54998ce
+13,13 3c363222b6794681b0c3080c888175a9d3659c86d3e32885884e30025d39110a
+14,13 b17d4bd9ba50682c92c13d7ebbe32ddd6a284c8ed81ee1c7333419380ba8b765
+```
+Length 11 deficit 12 was run in 119 completed chunks; d13 lengths 12/13/14 in 41/1/1 completed chunks. No SURVIVOR or LIMIT; every chunk returned exit 0. No original-problem count increment. Independent review still pending.
 
 The exact k=17,d=14 result does not use this quotient: its seven L-bearing pairs are all in tight rows and its three root types were derived analytically. The cap-nine certificate uses a separate exact local checker, not the defective incidence quotient.
