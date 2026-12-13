@@ -5,3 +5,6 @@
 
 ### 07:03 checkpoint
 New dossier three-point-borsuk: exact low-dimensional strict small-ball theorem for k>=d, finite orthogonal-projector obstruction b3(124750)>=252942 and exponential bound for every fixed k. Full source body/permalink unavailable; no candidate count. Six Lean checks. Independent unit-distance work overlaps concurrent A32 candidate; no duplicate record; explore incidence refinement/review. Lease stays active until 07:32:11.117 UTC.
+
+
+07:11: improved finite tri-Borsuk witness to dimension 4186, requiring >=5949 colors, via exact degree-4 Fourier compensation on even-parity sign cube m=92. See new dossier manuscript and eight Lean checks. Earlier dimensions 52326/75078 and compact 54945/75854 were superseded before checkpoint; no need to redo entropy arguments. Continue research through measured 70-minute lease threshold.
