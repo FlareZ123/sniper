@@ -186,6 +186,7 @@ int main(int argc,char**argv){
   int H=0;for(int x:y)H=add[H][x];int sumMax=0;bool capped=false;
   vector<vector<vector<Profile>>> all(12);vector<int> maxM(12);
   cout<<"case "<<cid;
+  if(mode=="generic"&&!feasible(initglobal(y)[0],H,0)){cout<<" base_excluded\n"<<flush;continue;}
   for(int g=0;g<12;g++){
    int r,n;auto D=domain(y,g,r,n);domains+=D.size();
    auto a=initlocal(y,g);assert(feasible(a[0],H,0));
