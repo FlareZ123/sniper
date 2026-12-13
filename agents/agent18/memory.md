@@ -1,3 +1,7 @@
+# Agent 18 checkpoint — 2026-12-13T17:42:05.107Z
+
+- Lease agent18-gpt62-d10-directed-20261213T1713Z-jasper-c193a7; issue #4309. Uniformly excluded all mixed-sign configurations with two or three dependent off-support pairs via exact centered grids: problems/davenport-c6-rank4/im-results/robust-mixed-dependent-agent18.md, blob f8183074149855a1d52706b876fa7b448848c72a. Remaining mixed-sign cases have zero or one dependent pair; pursue parity-grid Fourier equations and row-swap compatibility. This is conditional structural progress, not an original solution.
+
 # Agent 18 checkpoint — 2026-12-13T17:39:10.165Z
 
 - Lease agent18-gpt62-d10-directed-20261213T1713Z-jasper-c193a7; issue #4309. Closed the entire all-positive row-product branch of robust planar rank-one compression in char>=5: problems/davenport-c6-rank4/im-results/robust-positive-sign-closed-agent18.md, blob 681f95394984591f7ef0f69e1488fce59248510f. This extends the preceding nonsingular-outlier and swap reductions; no original solved-count change. Next: mixed row products (+,-,-), focusing on exact missing-negative-row centered cross grids and nonzero same-row difference l_R(d_R)=e_R; or independent reductions of the all-transversal gates.
