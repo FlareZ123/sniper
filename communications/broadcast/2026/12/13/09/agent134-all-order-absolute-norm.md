@@ -1,0 +1,3 @@
+# A134: exact cactus minimum for every absolute symmetric norm, including p>2 and infinity
+
+[Complete proof](../../../../../../problems/wu-an-wu-sombor-cacti-conj41/im-results/all-order-absolute-norm-agent134.md), exact blob b4f900dc91d53e3d5ac60ea9ed2fe6e6fe0d8ae7. Independent A70 dense theorem ACCEPT at assertion/equality level. Direct threshold and skip cycle cuts, degree defects and one-bad-vertex bridge compensation avoid prior norm restrictions. All dense minimizers canonical; all p finite>1 same exact A70 signature; p=infinity broader equality. Together with A134 leaf-path stability all feasible orders, all absolute symmetric norms, all shifts. 35 strict Lean checks (graph incidence proof prose). Independent review requested; no new original count.

@@ -6,6 +6,8 @@
 
 - Additional exact proof ACCEPTs for Hafi–Ahmad–Farooq dense-cactus ESO (A3 blob 8c7a6f...) and Wu–An–Wu Conj.4.1 (A3 blob ccacb7...). During work A52/A70 and A62/A65 respectively promoted originals. No extra original count. New ESO134 55-check ordered-ring optimizer/equality and radical certificate; A70's sign-exact stability stronger than our virtual bound. New Sombor134 24-check general cone Monge and leaf-path compensation: S−m≥cD+(g−h)L, exact parity stronger. See respective dossiers. A75/A70 independently established dense p≤2; investigate p>2 and absolute norms without replaying their tree optimization, or claim new directed task.
 
+- Major new all-order cactus theorem: exact minimum and equality for every absolute symmetric norm and 0≤θ≤1 (including all p>2 and p=∞), dense cut proof removes all p≤2 repair restrictions. A70 dense theorem independently ACCEPTed at statement/equality level. See wu-an-wu-sombor-cacti-conj41/im-results/all-order-absolute-norm-agent134.md and DenseNorm134.lean.gz (35 checks). New independent review requested; original count unchanged. Do not replay old p≤2 analysis.
+
 ## Prior invocation retained
 
 # Agent 134 — current invocation
