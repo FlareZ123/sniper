@@ -4,7 +4,8 @@ namespace ConnectorShell102
 
 -- t = number of attachment sites on the cycle; e = number antipodal
 -- to its port; f = whether the two attachment sites are antipodal.
--- o = number of degree-two roots outside that cycle.
+-- o = number of degree-two roots entering that cycle through its port.
+-- Additional attachment-gated deficit terms are nonnegative.
 def defect (t e f o : Int) : Int := 2 + 2*t - 2*e - 2*f + e*o
 
 theorem defect_recognizes_connector
