@@ -82,3 +82,81 @@ The checker evaluates the lower bound bf_B(t)=min G*t+D_B(t)-zeta-theta. At B26,
 qtail(t)=min_B max(0,ceil((max(reqmax,alpha+V_B)-bf_B(t))/eta_B)),
 ptail(t)=min_B max(1,ceil((alpha+signew-bf_B(t))/(signew-V_B))).
 All eta_B and signew-V_B positive. Maximum qtail=9, maximum ptail=11, so only t<=339,q<=8,p<=10 remain. The exact rounded degree-deficit DP, marked forest leaves, root degree, simple unit path capacity, and per-t caps check 23,479,535 abstract profiles: 13,961,413 balanced, 9,433,559 elementary forest, **84,563 residual**. This is a finite reduction, not a proof of the residuals. The finite refinements in progress use full-profile mass partitions, conditional pair probabilities, and root-aware quotients; no count of actual graphs or empirical floating-point inference is made. Local computation used a reconstructed parent module; pinned checkout replay and independent proof review remain due. Neither this note nor the checker asserts internally verified status.
+
+## 6. Stronger finite bounds: 1,911 residual profiles before entrance contraction
+
+The following refinements are included in [metric14_unrestricted82.py](../sims/metric14_unrestricted82.py). All comparisons in the local implementation use Fraction or directed integer rounding. The checked-out adapter requires a separate replay; do not identify a local reconstructed-module computation with a CI run.
+
+### Nonunit and virtual-path improvement
+
+Deleting any single nonunit path of length l leaves alternative terminal resistance R>=a=1/7, by the parent endpoint-degree argument. Thus x=l/(l+R)<=l/(l+a). For 0<=z<=1, D_e-z*x is concave in x; its value at x=0 is (l-1)/2>=1/2. At x=l/(l+a) its difference from the l=2 endpoint value is
+```
+-(l-2)*(245*l*z-1953*l+35*z-34)/(75*(7*l+1)^2) >=0.
+```
+Consequently D_e-z*x>=61/150-14*z/15, sharper than gamma-z.
+
+Class compensation in section 4 uses only E*m*a/T, not E times the full virtual leverage. Withhold E*y_i where y_i=a/T<=w_i and y_i<=1/16. Then z*x_i+E*y_i<=z+max(0,E-z)/16. This also improves the elementary forest test to cost E/16 per virtual incidence. The earlier uniform bound and tails remain valid. The stronger coarse tests close 44,062 more profiles, leaving 40,501; finite cut refinement leaves 25,211.
+
+### Defect-budget chain packing
+
+Set u=2(J+s), where J=sum(14-b)/2 and s=q+p. For selected fundamental cuts of size <=K, separate smaller shores of mass <=S(K+u), where S(z)=max({0} union {m<=7:f(m)<=z}). The complementary large-shore quotient has leaves of mass >=15-S(K+u) if S(K+u)<7; otherwise take all selected edges and use minimum leaf mass 1 (K<14) or 2 (K>=14). Each leaf mass m costs at least max(0,f(m)-K) of the defect budget. A finite integer knapsack finds minimum mass of L leaves with a specified budget; masses above 15 need not be used in the minimization.
+
+Every contiguous interval of a degree-two chain has boundary <=2K. Put S=S(2K), and d_min=min_{S<m<15-S}(f(m)-2K), or infinity if no forbidden integer mass. Give each quotient node its nonnegative integral defect budget j_X=sum(14-b+k). Concatenate the tokens of the degree-two nodes on all chains in arbitrary chain order, preserving order within each chain. Mark the node containing every d_min-th token (if d_min finite). There are M<=floor(u_chain/d_min) distinct marked nodes. Any forbidden-mass interval on a chain has at least d_min tokens and hence a marked node. Unmarked segments therefore satisfy the zero-defect forbidden-difference rule, which the parent exact prefix-position DP handles. The marked nodes consume at least M mass and split the chains at most M times. The leaf budget is at most u-M*d_min. With L leaves, U<=L-2 branch nodes, minimum leaf mass B_L, and A=t-B_L-U-M, the number of large cuts is at most
+```
+L+U+M+chaincount(A,L+U-1+M,S)-1.
+```
+Maximize over M,L; one may take largest feasible U since increasing U by one costs one mass, creates one more available chain, and decreases the maximum unmarked node count by at most one (remove an end node if necessary). This is a joint defect constraint, not a separately reusable full u on every chain. It closes the 25,211 frontier to 11,036.
+
+For expected two-vertex shores at K>=14, a pair with both vertices full degree and no nonunit incidence is an ordinary unit pair, cut size26; the parent conditional-tree bound gives P0=((26-max(1,26w0-1+w0))/25)^25. Weighted inclusion probabilities of internal tree edges sum to t-1. Every other pair touches at least one of <=J+2s defective vertices, and equal-size smaller shores in a tree are disjoint. Thus their count is <=J+2s, and the total expected two-shore count is at most P0*(t-1)+J+2s (just J+2s if K<26). Take the minimum with the parent general conditional expectation. For t<4 there is no smaller two-shore; at t=4 choose one orientation of each equal-half split.
+
+### Threshold hybrid and resistance-aware class bonus
+
+At each threshold choose separately the better upper affine correction A_K+z_K*sum_nonunit x (choose by A_K+z_K*s). The candidates are (i) the exact finite cut count/partition bound, with K4 penalty P(D) from section 1 and special q4=1,2 cases, and (ii) the all-order quotient-discharge bound with maximum total chi via exact integer knapsack over defect j=(14-b)/2 and incidence k, budgets J,2s. The latter uses ceil(10^7 chi) costs; allowing unbounded copies except for the budgets safely enlarges the feasible set. At K16 also use the parent overlapping-star bound; for K>=14, d_K=0, floor the upper bound divided by W_K to an integer before multiplying by W_K. The affine intercept from the all-order bound is max(0,rho*t-C)+max sum chi. The exact finite bound uses
+```
+Pmin(t,N;c) >= (N-1)*(14-c)+max(0,f(1+t-N)-c) if t-N<14,
+Pmin(t,N;c) >= max(0,N-floor((t-N)/14))*(14-c) otherwise,
+```
+where Pmin is minimum sum max(0,f(m_i)-c) over N positive masses summing to t. The first is concavity on [1,14], the second counts nodes of mass >=15. For K4 use c=4,8 with the two nonnegative coefficients of P(D); other low thresholds use c=4. Subtract the full budget u before taking each positive part. The convex chord of max(0,A_K+(d_K+g_K)N_K) on [0,s] produces the affine nonunit cost. All upper bounds remain valid for arbitrary lengths.
+
+A sharper virtual cost follows from an alternative resistance bound. If a virtual edge crosses a cut of size <=K, K=4,6,8,10,12, remove that edge; the terminal degrees are <=13, and the cut size is <=K-1. Subdivide long paths into segments of length >=1, preserving the number crossing the cut, then contract all vertices other than the terminals on each side and shorten to unit resistances. Add missing terminal-side conductance to saturate degree13. Enumerate direct terminal edge d in {0,1}, crossing edges x from u to the other shore excluding v, y from v to the other shore excluding u, and z=K-1-d-x-y between the shore vertices (a smaller cut is covered by adding conductance). With A0'=13-d-x, B0'=13-d-y, A=A0'+y+z, B=x+B0'+z, det=AB-z^2, the effective conductance is
+```
+d+A0'+x-(A0'^2*B+2*A0'*x*z+x^2*A)/det.
+```
+The exact reciprocal minima for K=4,6,8,10,12 are r_K=6/17,3/13,2/11,3/19,6/41 respectively. This bound applies to each final core virtual edge's alternative terminal resistance R_i (subsequent exact exterior reductions preserve R_i). Let a_i be the largest of a and these floors applicable to the edge, so R_i>=a_i. A virtual edge with baseline a_i=r_K cannot incur omitted charges at smaller thresholds unless its actual resistance supports a stronger baseline. For a bead use only a as its baseline.
+
+Set lambda=43/200. Strengthen the core reserve by adding lambda*(a_i-a) for each nonbead virtual incidence, while withholding only E*a/T. The class inequality required in section 4 still holds with the extra bonuses:
+```
+W_C+lambda*sum_nonbead(a_i-a)-E*m*a/T
+ <= alpha*(r-1)-sigma-eps      (m>=1).
+```
+For fixed other R_j and L, W_C is a convex quadratic in 1/T; withhold E*m*a/T and add fixed bonuses without changing convexity. Iterating endpoints gives either all R_i=a_i, or one R_i tending to infinity. In the latter case the bound is at most -(r-1)*a+lambda*r*(6/17-a)<0, below the desired positive target. At all baselines write S=sum a_i, U=sum a_i^2. The L-derivative of W_C-E*m*a/T is
+```
+-(A0*S+1+U/2-E*m*a-2*S/T)/T^2<0
+```
+because T>=2 and A0>1, A0-1>E, m*a<=S. Set L=r. For r=2 enumerate one or two nonbead baselines and check the claimed bound directly. For r=3,4 enumerate every baseline vector and check W_C+lambda*sum(a_i-a)<=W_C(a,...,a); this suffices even without withholding because g_r minus the parent total bead deficit exceeds eps. For r>=5, putting b=6/17, Bmin=r+(r-1)*a, Tmax=r*(1+b), the derivative satisfies
+```
+-dW_C/dR_i >= [Bmin^2/2+(r-1)*a^2/2+2*r/Tmax-A0*r]/Tmax^2 >= lambda
+```
+at L=r for all baselines in [a,b]. The last numerator minus lambda*Tmax^2 equals 734997*r^2/2832200-1117*r/735+34/23; shifting r by 5 leaves all three coefficients positive. Integrate along coordinate segments from (a,...,a). For r>=3 retain the original bead-slack argument. For r=2 with a bead add the parent charge. The all-bead case is unchanged. Hence the same signew and global target apply.
+
+For a nonbead virtual edge at level K let Z_K=sum_{j>=K}z_j. Its net cost is at most
+```
+Z_K+max(0,E-Z_K)/16-lambda*(r_K-a).
+```
+Take maximum over five levels and E/16 for no low-cut eligibility. Original nonunits use 61/150-(14/15)*sum z_j. This avoids charging every virtual edge at K4 with no class compensation. The resistance-aware coarse pass leaves 2,639 of the 11,036 profiles; the threshold hybrid leaves **1,911**. These are bounded abstract profiles, not graph counterexamples. The positive all-order signs and earlier tail bounds are unchanged.
+
+## 7. Root-degree-two target-star contraction credit
+
+For an unsplit p=0 core with q=1 and entrance degree2, the root lies on the sole original nonunit path. If l=2, the root a is its midpoint, terminals u,v, and the alternative unit network has effective resistance R>=1/7. In the unmodified electrical unit flow a->u the direct current is P=(1+R)/(2+R) and the remaining unit port currents are (1-P) times the alternative unit v->u flow f. Take the divergence-free cycle vector z consisting of unit flow along u-a-v and the reverse alternative unit flow; orient to match the direct target port. Its squared norm is 2+R. The scalar product with the star-restricted incoming vector is P-(1-P)*sum_{edges at u} f_e^2 >= 1/(2+R), since sum_all f_e^2=R. The target-star contraction identity gives squared-score loss at least delta/(1+delta) times the squared projection onto the cycle space (delta=1/12). The same holds at v. Therefore the threefold loss on these two distinct targets is >=6/[13*(2+R)^3]=(3/52)*x^3, x=2/(2+R)<=14/15.
+
+The improved original nonunit credit D_e-z_omit*x+(3/52)*x^3 is concave on [0,14/15], since its second derivative is -1+(18/52)*x<0. Both endpoint values exceed
+```
+61/150-(14/15)*z_omit+686/14625,
+```
+with equality at x=14/15. For l>=3 the stronger nonunit endpoint estimate gives D_e-z_omit*x>=1377/2420-(21/22)*z_omit: subtracting this from the l>=3 endpoint yields
+```
+-(l-3)*(16170*l*z_omit-131299*l+2310*z_omit-2587)/(7260*(7*l+1)^2)>=0.
+```
+For 0<=z_omit<=1 the latter bound exceeds the displayed l=2 improved credit by at least 817111/7078500-7/330>0. Thus the credit 686/14625 is uniform over all lengths, with no change to class compensation or any other entrance. This uses actual target-star loss, not an assumed independent spanning-tree distribution.
+
+Adding this exact credit to the finite margins closes 206 of the 212 residual profiles of the form (t,0,2,J,1). The six still requiring separate arguments are (15,0,2,0,1), (16,0,2,0,1), (17,0,2,0,1), (18,0,2,0,1), (77,0,2,5,1), (78,0,2,5,1). Total frontier at this checkpoint: **1,705**. This is not a complete unrestricted d14 proof.

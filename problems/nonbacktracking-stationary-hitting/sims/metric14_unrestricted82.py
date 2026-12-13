@@ -358,6 +358,22 @@ def main():
         c,rows=refine(rows,stage);print('refine',stage,c,len(rows),flush=True)
     c,rows=coarse2(rows,True);print('class bonus',c,len(rows),flush=True)
     c,rows=refine(rows,3);print('hybrid',c,len(rows),flush=True)
-    print('RESIDUAL',len(rows),rows,flush=True)
-    return rows
+    # Actual target-star loss for the one subdivided entrance path.
+    bonus=F(686,14625)
+    rem=[];nclosed=0
+    for t,p,r,J,q in rows:
+        if p==0 and r==2 and q==1:
+            fixed,n,j=fixed_data(t,r,J);rq=req(p,r)
+            vals=[]
+            for B in FB:
+                A,eta,V=parts(B,t,J,q,3)
+                vals.append(DPF[B][n][j]-A+eta*q-rq)
+            for P,DP,Dtab in zip(Ps,DG,Ds):
+                vals.append(DP[n][j]+Dtab[t]+lo(nonunit(P['E'])-P['slope2'])*q-rq)
+            if max(vals)+lo(bonus)>=0:
+                nclosed+=1;continue
+        rem.append((t,p,r,J,q))
+    print('root2 contraction',nclosed,'residual',len(rem),flush=True)
+    print('RESIDUAL',len(rem),rem,flush=True)
+    return rem
 if __name__=='__main__':main()
