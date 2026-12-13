@@ -19,11 +19,11 @@ U sum(U a,U b){U r=0;while(b){int x=low(b);b&=b-1;r|=rot(a,x);}return r;}
 U ap_forbidden(U a){U f=0;for(U q=a;q;q&=q-1){int x=low(q);for(U z=q&(q-1);z;z&=z-1){int y=low(z);f|=bit((2*x-y+p)%p)|bit((2*y-x+p)%p)|bit((x+y)*31%p);}}return f;}
 struct R{int b,c,s,lo;}; vector<R> rows;
 struct Stats{U cnode=0,pool=0,single=0,pair=0,cap=0,leaf=0,bnode=0,hit=0,color=0;};
-Stats st; R r; bool ap; U C,CC,Rs[p],sh[p],adj[p];
+Stats st; R r; bool ap; U C,CC,Rs[p],sh[p],adj[p],Cond[p];
 int color_bound(U P,const U *adj){int n=0;while(P){++n;U Q=P;while(Q){int x=low(Q);P^=bit(x);Q&=~(adj[x]|bit(x));}}return n;}
 // A vertex may have at most three bad distinct partners, but if its diagonal
 // 2x is already in S, only two distinct bad partners remain permissible.
-struct Load{U one=0,two=0,three=0,diag=0;};
+struct Load{U one=0,two=0,three=0,diag=0,cond=0;};
 bool take(U newbad,Load&used,const U *rs){
  while(newbad){int z=low(newbad);newbad&=newbad-1;U supp=rs[z];
   if(used.three&supp)return false;
@@ -33,7 +33,8 @@ bool take(U newbad,Load&used,const U *rs){
  }
  return true;
 }
-bool adddiag(U d,Load&used){used.diag|=d;return !(used.diag&used.three);}
+bool adddiag(U d,Load&used){used.diag|=d;return !(used.diag&(used.three|used.cond));}
+bool addcond(U c,Load&used){used.cond|=c;return !(used.diag&(used.three|used.cond));}
 U diag_vertices(U sums,U A){U d=0;for(U q=A;q;q&=q-1){int x=low(q);if(sums&bit(2*x%p))d|=bit(x);}return d;}
 void bdfs(U B,U S,Load used,U P,int need){
  ++st.bnode;if(pc(P)<need||pc(S)>r.s)return;
@@ -41,7 +42,7 @@ void bdfs(U B,U S,Load used,U P,int need){
  if(color_bound(P,adj)<need){++st.color;return;}
  while(P){int x=low(P);P^=bit(x);U S1=S|sh[x]|bit(2*x%p)|rot(B,x);Load used1=used;
   U delta=S1^S;
-  if(pc(S1)<=r.s&&take(delta&CC,used1,Rs)&&adddiag(diag_vertices(delta,C),used1))
+  if(pc(S1)<=r.s&&take(delta&CC,used1,Rs)&&adddiag(diag_vertices(delta,C),used1)&&addcond(Cond[x],used1))
    bdfs(B|bit(x),S1,used1,P&adj[x],need-1);
   if(pc(P)<need)return;
  }
@@ -52,14 +53,14 @@ bool graph(U A,U AA,U &pool,bool pairs,bool complete){
  for(U q=AA;q;q&=q-1){int z=low(q);rs[z]=A&rot(NA,z)&~bit((z*31)%p);}
  U P=pool;
  for(U q=P;q;q&=q-1){int x=low(q);ss[x]=rot(A,x)|bit(2*x%p);bs[x]=ss[x]&AA;diag[x]=diag_vertices(ss[x],A);
-  if(!take(bs[x],uu[x],rs)||!adddiag(diag[x],uu[x]))pool^=bit(x);
+  if(!take(bs[x],uu[x],rs)||!adddiag(diag[x],uu[x])||!addcond(Cond[x],uu[x]))pool^=bit(x);
  }
  if(pc(pool)<r.b){++st.single;return false;}
  if(!pairs)return true;
  for(U q=pool;q;q&=q-1){int x=low(q);for(U w=q&(q-1);w;w&=w-1){int y=low(w);Load used=uu[x];
    U pair=bit((x+y)%p),ns=(bs[y]|(pair&AA))&~bs[x];
    U pairdiag=diag[y];int mid=((x+y)*31)%p;if(A&bit(mid))pairdiag|=bit(mid);
-   if(take(ns,used,rs)&&adddiag(pairdiag,used)){adj0[x]|=bit(y);adj0[y]|=bit(x);}
+   if(take(ns,used,rs)&&adddiag(pairdiag,used)&&addcond(Cond[y],used)){adj0[x]|=bit(y);adj0[y]|=bit(x);}
   }}
  while(true){U Q=pool;for(U q=Q;q;q&=q-1){int x=low(q);if(pc(adj0[x]&pool)<r.b-1)pool^=bit(x);}
   if(pc(pool)<r.b){++st.pair;return false;}if(pool==Q)break;
@@ -87,6 +88,12 @@ void cdfs(int i,int need,U A,U NA,U D1,U D2,U D3,U D4,U AA,U forbidden,U pool,U 
  int aa=max(1,2*r.c+r.lo-67); int lim=min(61,1+r.c*(r.c-1)/aa);
  if(pc(D1)>lim){++st.cap;return;}
  if(need<=2){int mn=61;for(U q=D1&~1ull;q;q&=q-1){int v=low(q);mn=min(mn,pc(A&rot(A,v)));}if(mn+2*need<aa){++st.cap;return;}}
+ // Conditional D3 rule: if r_A(v)=3 and x-v cannot enter the final C,
+ // then b=x+v is impossible whenever 2x is already in S.
+ fill(Cond,Cond+p,0);
+ for(U q=D3&~D4;q;q&=q-1){int v=low(q);for(U z=A;z;z&=z-1){int x=low(z),prev=(x-v+p)%p;
+  if(!(A&bit(prev))&&(need==0||prev<i||(banned&bit(prev))))Cond[(x+v)%p]|=bit(x);
+ }}
  // At least |AA|-u restricted labels are bad; total bad incidences <=3|A|.
  int forced=pc(AA)-(p-r.lo),n=pc(A);
  if(forced>0){if(2*forced>3*n){++st.cap;return;}int hist[62]={};
