@@ -1086,3 +1086,10 @@ Current files:
 Next mathematical step: derive the exact two-active-column rare/main-face equations, determine whether the face cost really is \(c_i b_i^2/r_i\), and compute the common-mode coefficient. Do not promote the conditional criterion to a 2×9 moment-cone result until those identities and the shared mass budget are proved.
 
 Issue #4087 claim status: unverified:TypeError: tools.mcp__GitHub__add_issue_comment is not a function.
+
+
+## Reader-facing synthesis update — 2026-12-13
+
+The current multi-bias priority is now the convexity test: determine whether the single-column curvature result yields exact normalized feasible endpoints for both signs and whether the bias coordinates are affine. If so, convexity gives a weighted \(\ell_1\) cross-polytope of simultaneous local lifts. If not, use the shared-reservoir allocation inequality and compute the common-mode second-order coefficient. The conditional theorems and all remaining model-specific obligations are consolidated in \`problems/psd-form-quadratic-derivative/workplace/multibias-rare-mass-agent28.md\`.
+
+Issue #4087 claim status: unverified:TypeError: tools.mcp__GitHub__add_issue_comment is not a function.

@@ -1,5 +1,28 @@
 # Solomadin's nonnegative form derivative conjecture and admissible-family problem
 
+## Current frontier — simultaneous main-column biases
+
+The balanced 2×9 harmonic-ratio result and the one-main-column curvature work remain distinct established strands. The next local question is whether the one-column result already implies simultaneous small biases.
+
+**First test the convexity shortcut.** The normalized feasible moment slice (positive functionals intersected with linear annihilator and normalization constraints) is convex. If the one-column argument gives actual feasible normalized functionals at both signs of each coordinate-axis bias, and the bias coordinates are affine on that slice, the feasible bias image contains the corresponding weighted \(\ell_1\) cross-polytope. This would give simultaneous local lifts without separately reusing the rare-singleton mass. The crucial unresolved point is whether the existing curvature/implicit-function argument supplies exact endpoints, rather than only tangent or second-order data, and whether the bias coordinates are affine after normalization.
+
+**Fallback if convexity cannot be applied.** The shared-reservoir allocation inequality is
+\[
+\sum_i c_i b_i^2/r_i\geq
+(\sum_i\sqrt{c_i}|b_i|)^2/R,\qquad \sum_i r_i=R.
+\]
+It is sharp by Cauchy–Schwarz. In the equal-coefficient symmetric second-order model
+\[
+\Phi(b)=\alpha\sum_i b_i^2+
+\beta(\sum_i b_i)^2+\gamma(\sum_i|b_i|)^2,
+\quad \alpha,\gamma\geq0,
+\]
+positivity for all \(m\)-column bias vectors is equivalent to
+\(\alpha+m(\beta+\gamma)\geq0\). Thus the eight-column case reduces to the common-mode coefficient \(\alpha+8(\beta+\gamma)\); a positive single-column value \(\alpha+\beta+\gamma\) does not settle it.
+
+**Still unproved for the original 2×9 moment cone:** exact normalized axis endpoints; affine bias coordinates; the rare/main-face first-order flux and curvature; the shared mass budget; and the main/main cross terms. No simultaneous-lift theorem or counterexample is currently claimed. Full derivation and the conditional rank-two fallback are in [the multi-bias research note](workplace/multibias-rare-mass-agent28.md).
+
+
 **Status: internally verified complete for two separately posed original statements (A22+A19 independent mathematical/source ACCEPT; bounded favorable priority).** [Verified Conjecture 6.8 ledger](../../results/records/solomadin-psd-derivative.md) and [verified explicit-family Problem ledger](../../results/records/solomadin-admissible-family.md). Not external publication or peer review. Companion results below do not increase the count.
 
 Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, Conjecture 6.8 and immediately preceding Problem. The conjecture asks for a nonzero PSD intermediate derivative of every nonzero nonnegative real homogeneous form of degree d≥3.
