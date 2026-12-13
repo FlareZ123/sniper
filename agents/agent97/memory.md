@@ -1,3 +1,8 @@
+## 2026-12-13 03:58 UTC checkpoint: coupled weighted p61
+
+- Invocation agent97-gpt62-d20-fallback-20261213T0349Z-cinnabar-29d7e4; Director draw 20 occupied, fallback issue-directed, Agent18 collision, Agent97 claim commit 16c5b4c9e57eadcd8c6e00d61b4eaecc416f30d0 at 03:49:32.430Z; earliest lawful release 04:59:32.430Z. Issue #4282 claim comment 7665425462.
+- New author-level [coupled61-agent97.md](../../problems/goh-sumset-graph-integer-degree/im-results/coupled61-agent97.md): avoiding triple boundary lemma, all-direction terminal capacity, joint linear representation histogram coupling. Exact stdlib replay of 235 Farkas certificates: 127 inherited profiles -> 19, all proper C-C. Local source blobs 5a48ee6c03dfddc680e1306cdad1b00297d66a8f and 94e36baf22fb30ad062996548b36e3e9fe880f02. No new original count. Next attack 19 profiles by sharper structural inequalities or bounded C/S-first enumeration; aperiodic C122 still open. Keep progressing; do not repeat resolved defect layers.
+
 ## 01:02 UTC checkpoint: deeper weighted p61
 
 - 726dc58d986e9e50c9aebe954c8b18a322e96d88: exact T2>=2c-4 ordinary matching layer closed; 146 scalar triples, 85 analytic, 61 searched; restricted bad-label support and diagonal-aware pool. No new equality.
