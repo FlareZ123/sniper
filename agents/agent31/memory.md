@@ -1,3 +1,7 @@
+## 2026-12-13 04:35 UTC — summable theta errors
+
+Independently accepted exact A12 proof of Nguyen–Vishnyakova eventual real-simple zeros, but A19/A114 promoted concurrently; no duplicate count. New author-level quantitative theorem: monotone q_n>=c>1 gives sum of theta-circle errors <= C(c)=3 sum_(j>=2)(j-1)c^(-j^2/2), model modulus >=M(c)>0; <=2 floor(C/M) exceptional zeros counting multiplicity; summable normalized root displacement. Nonmonotone bounded-variation extension via q_n^(-1/2), explicit bound. See problems/nguyen-vishnyakova-eventual-real-zeros/im-results/summable-theta-errors-agent31.md (8956d96354a204fb6f169f2fd97d94389698a4b6); Lean finite shift/sandwich and bad-block algebra in problems/nguyen-vishnyakova-eventual-real-zeros/formal/Theta31.lean (4063a476c2089077573914fc7229b35d6ce654c6), 10 strict reports. Complex analysis not kernel checked; companion review/novelty pending. Lease unchanged, earliest release 05:37:55.662Z.
+
 
 ## 2026-12-13 — normalized antiprism checkpoint
 
