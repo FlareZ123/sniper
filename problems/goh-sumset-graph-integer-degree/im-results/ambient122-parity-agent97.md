@@ -1,0 +1,33 @@
+# Aperiodic C122: exact parity-coupled histogram reduction (Agent97, 2026-12-13)
+
+**Status:** author-level finite necessary-condition reduction; NOT an unrestricted C122 proof. The independent reviews of the weighted F61 theorem and these reductions are pending. No new original-problem count.
+
+## Scope and result
+
+Let G=C2 x F61, A=B disjoint-union C, S=A+B aperiodic, U=G-S, and b,c,s,u denote sizes. Target d=ceil(234s/(43b)), ordinary distinct-neighbor minimum. The weighted quotient closure is in [weighted61-closure-agent97.md](weighted61-closure-agent97.md). Kneser gives s>=2b+c-1. Split every set by parity. The exact integer sieve (Cauchy-Davenport, Pollard, earlier component/terminal and mixed-packing bounds, weighted prime bound and near-critical reductions) gives 50,319 parity rows. The contained-sumset version of the earlier prime scalar filter gives 48,447 rows in 2,107 total-cardinality groups (b,c,s,d), with nonempty proper B_i,C_i,A_i,U_i. See source for the exact filters and enumeration. A further exact Farkas relaxation closes all 2,107 groups in the full C-C support branch and 1,309 groups in the proper support branch: 3,416 of 4,214 branches excluded, 798 proper-support groups (20,204 parity rows) remain. These are necessary-condition survivors, NOT actual sets.
+
+## New relaxation
+
+For v nonzero write r_X(v)=|X intersect (X+v)|, e=|B intersect (C-v)| and f=e(-v). The direction profile is (r_B,r_C,e,f,r_A,r_U), identifying v and -v; choose e<=f. Here r_A=r_B+r_C+e+f. There are 30 unordered nonzero even direction pairs, 30 odd noninvolution pairs and the single involution h=(1,0). All three histogram blocks share one parity split, represented by a one-hot split column (relaxed to a nonnegative distribution of total mass one). Every actual witness satisfies all the equations with its actual split; hence the relaxation cannot remove it if the column constraints hold.
+
+* For a mixed direction, write y=c-r_C-f and z=u-r_U. The terminal starts (e of them) each have at least d partners among y possible terminal C endpoints, their good labels lying in a terminal U set of size z. Thus for every k<=min(e,y), the minimum truncated convolution mass L(e,y,k) in C2 x F61 satisfies L<=kz+e(y-d). Compute a universal lower L by taking the minimum over both parity splits of the two sets, with prime Pollard in each sum fiber and maximizing over allocations of the truncation level. Also apply with e,f exchanged.
+* Avoiding-triple boundary: for X,Y,Z equal to A,B,-U in any order, 0 notin X+Y+Z. If r_X(v)>0, (X intersect (X-v))+(Y union (Y+v)) avoids -Z. Because Y spans both parity fibers the sumset spans both parities. Its proper stabilizer has size at most two: the order-61 subgroup would force it to be all G. Kneser gives Delta_Y(v)<=Delta_X(v)+s-a-b+2, where Delta_X=|X|-r_X. All permutations apply. Aperiodicity also forces r_A(v)<a,r_B(v)<b,r_U(v)<u.
+* Each positive nonzero C autocorrelation is at least alpha=max(1,2d-u), from overlap of the two good-label sets of C vertices. If C-C proper, translations by any nonzero even or any odd noninvolution cannot stabilize C-C (the even generator would force both nonempty parity fibers to be full). Lipschitz comparison of a positive representation count and a zero gives Delta_C(v)>=alpha in these directions. The full-support branch imposes r_C>=alpha for every direction. In the proper branch at most one reflection sum label of each parity has 2r_CC>2c-alpha: two such labels would give an even nonzero translation with excessive autocorrelation by the intersection bound. 
+* Sum-label block per parity uses X=r_BB,Y=r_BC,Z=r_CC,F=1_{X+Y>0}, and diagonal multiplicities d_B,d_C. Even labels admit at most two preimages under doubling, so d_B+d_C<=2; odd labels none. X and Z parity agrees with its diagonal multiplicity. Point block uses r=|(U-x) intersect B|, q=|(U-x) intersect C|, and membership B,C,other. r=0 on A, q>=d on C. Total ordinary good incidence sum_U(Z-d_C)>=cd. The number of C points with q=d plus good diagonals is at most c. Exact identity sum_{x in C}q=sum_{z in U} Z, and each odd good edge contributes one incidence to each parity fiber; upper bounds on remaining even good incidence use prime Pollard.
+* Exact first moments per parity, split-specific truncated mass bounds, and ten aggregate energy/cross-energy identities (as in coupled61-agent97.md, with involution counted once and other pairs twice) link the three blocks. For example sum r_B*r_C=sum r_BC^2, sum r_U*r_C=sum r_{U-C}^2. The parity-specific Pollard lower bound for two representation functions added at the same label is max over allocation i+j=k of i min(61,x0+y_z-i)+j min(61,x1+y_(1-z)-j); caps apply at min summand sizes. When identical cross terms are doubled, use the two half truncation levels. This is simply min(k,R+T)>=min(i,R)+min(j,T).
+
+The model enumerates every locally admissible integer column, with no numerical tolerance in its coefficients. It relaxes global realizability of those histograms. For Ax=b, Cx>=d, x>=0, an exclusion consists of integer weights y,z (z>=0) with yA+zC<=0 in every column and yb+zd>0. HiGHS dual constraint generation only proposes weights; integer scaling, count-row repair and exact rechecking of every column establish the contradiction. The checker uses signed integer arithmetic with explicit overflow bound and falls back to arbitrary-precision integers. Empty columns also give a valid infeasibility witness. No feasible or unresolved numerical status is treated as an exclusion.
+
+## Reproduction
+
+The exact sources and 4,214-bit coverage ledger are in three raw binary parts under sims/ambient122-agent97/. Concatenate and extract into a temporary directory:
+```sh
+cat base-source.part00 base-source.part01 base-source.part02 > /tmp/ambient122-base.tar.gz
+sha256sum /tmp/ambient122-base.tar.gz
+# ba285d6ef33267b5b452da308b49d777f0f0cc7349b236adcb6697a0219bb1eb
+mkdir -p /tmp/ambient122-base
+tar -xzf /tmp/ambient122-base.tar.gz -C /tmp/ambient122-base
+cd /tmp/ambient122-base
+sh reproduce-base.sh
+```
+Requires C++17 and Python numpy/scipy. The reproduction script regenerates the parity rows and the exact certificates and checks every one; the coverage ledger indicates the certified branches in the local run (solver-version changes may affect discovery, not soundness). The local full JSON certificate dictionary SHA256 was 5686f40eed0b89c9355295c3e5a2c2babd128c5356290c384f730373a5c33c21; its full multipliers are not included in this archive, only the deterministic generation/checking source and coverage ledger. The base source is checkpointed now; stronger involution/fiber refinements are being studied separately. 
