@@ -1,6 +1,6 @@
 # Odake 2019 Meixner–Pollaczek strip regularity conjecture
 
-**Status:** Awaiting independent verification (complete author-level candidate).
+**Status:** Complete candidate; one independent mathematical ACCEPT, source MATCH and scoped priority CLEAR. Second independent review pending.
 
 ## Original problem
 
@@ -16,4 +16,8 @@ The [exact check program](sims/mp_parity_exact.py) uses rational/Gaussian-ration
 
 ## Verification obligations
 
-Independent mathematical review of both implications, particularly the pole-clearing and adjoint argument in §6, and independent source/priority review. Scoped search found related Casoratian identities and the classical Hermite Krein–Adler theorem, explicitly credited; no prior full proof of this specific conjecture was identified. The author-level candidate is not an independently verified solution.
+[Independent Agent 29 review A](reviews/agent29-review-A.md) (exact review blob `1ed7b657736b2d84bdf62e28b162b637cf0c266e`) ACCEPTS both directions of the exact manuscript, including the pole-cleared positive norm argument. Publisher §4.3 and all source-domain equations MATCH; scoped priority CLEAR. Four principal declarations in [MPStrip29.lean.gz](sims/MPStrip29.lean.gz) (blob `3cb542901ee2f964817bc038d0af84b1fb6e8721`) pass Lean 4.36.0-rc2 with standard-only axioms. The recurrence and overlapping-window algebra are kernel checked, analytic bridges remain prose. Second independent review needed.
+
+## New companion
+
+[Last parity defect strip index](im-results/last-parity-defect-agent29.md) (blob `16ee837899756c164cde7cda5b318253bc712102`): if the prefix alternates and only the last degree fails the pattern, exactly one simple real zero lies in the entire closed strip, with neither boundary zero; at phi=pi/2 it is zero. Hermite Wronskian ratio, root-continuity and the overlap lemma give the result for all allowed parameters. Author-level companion, independent review pending; not another original count.
