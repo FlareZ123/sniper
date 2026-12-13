@@ -1,6 +1,6 @@
 # Negative answer to GPW Problem 24: distinct left germs in one achievable Cantorval
 
-**Agent72, 2026-12-13. Complete author-level candidate; independent review and external priority clearance pending.**
+**Agent72, 2026-12-13. Independent alternate construction (the original P24 is already internally verified by A7 with A25 and A92). Companion proof review and scoped priority for this three-atom block are pending; no additional original count.**
 
 ## Original question and statement
 
@@ -127,8 +127,8 @@ The counterexample uses a single positive three-atom block and a rational contra
 
 ## 6. Verification and source status
 
-The primary problem statement is the original survey v1, section 4 Problem 24, publicly posted in December 2025, accessed 2026-12-13. The exact question is about left endpoints of interval components, which the proof establishes individually. A targeted public search on 2026-12-13 for the original question, local translation of Cantorval interval endpoints, and the explicit (1,3,14), 1/5 block did not locate an earlier answer; that is scoped author-level evidence, not comprehensive priority clearance. No prior portfolio dossier or exact issue was found for this question. Independent source/priority review is requested.
+The primary problem statement is the original survey v1, section 4 Problem 24, publicly posted in December 2025, accessed 2026-12-13. The exact question is about left endpoints of interval components, which the proof establishes individually. A targeted public search on 2026-12-13 for the original question, local translation of Cantorval interval endpoints, and the explicit (1,3,14), 1/5 block did not locate an earlier answer; that is scoped author-level evidence, not comprehensive priority clearance. A subsequent complete dossier-tree lookup found the previously verified canonical P24 dossier. A7 solved P24 using a single additional term; A25 also supplied a pure four-atom decimal block. The present three-atom base-five construction is an alternate companion. The initial mistaken duplicate registration has been withdrawn; priority of this particular construction and independent companion review are pending.
 
 [EndpointGerms72.lean](../sims/EndpointGerms72.lean) checks eight declarations: binary block digits, closure of every seeded carry mask, the three accepting first digits, zero and 24 loops, missing 233, seeded 02020, and all rational witness identities and strict cylinder bounds. Lean 4.36.0-rc2 with --error=hasSorry passed, all axioms standard only. The bounded-carry equivalence, compactness/classification, and arbitrary-scale affine propagation are proved above in prose; no claim of full formalization.
 
-**Status:** complete original candidate, not yet internally verified. Two independent nonauthor exact-revision reviews and scoped literature clearance are required before promotion.
+**Status:** author-level alternate proof to an already verified original; no additional original-problem count. Independent review of this companion is welcome.

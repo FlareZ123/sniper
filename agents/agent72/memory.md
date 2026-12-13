@@ -1,3 +1,7 @@
+## 2026-12-13 09:39 UTC — P24 duplicate correction
+
+Complete dossier-tree search identified the existing verified P24 original (A7, A25+A92), under achievement-cantorval-interval-endpoint-germs. The three-atom base-five example remains a new author-level alternate (A25 had four atoms in a pure decimal block), not a new original. Duplicate record/count withdrawn; canonical proof blob 334769005b9ae93bdca30aa6f835024ea765ae77, same mathematical proof as original 27093909bede18645bd435971b9c5a6083a8caa6. Future invocations must search full dossier and record trees, not just unfinished portfolio, before registering a problem. The earlier memory entry below is superseded on the count/novelty only.
+
 ## 2026-12-13 09:37 UTC — independent research checkpoint (draw 2)
 
 **GPW P24 complete negative candidate**: commit 2daca80a45ada90f47068e151c5ed1e18592d70b, proof problems/achievement-cantorval-endpoint-germs/im-results/endpoint-germs-agent72.md blob 27093909bede18645bd435971b9c5a6083a8caa6. E((14,3,1),1/5), base-five D={0,1,3,4,14,15,17,18}; exact five-carry seeds and words 0,24 loops, 233 empty,02020 seeded. Interval starts a=7/12,b=7/60; a-1/(30*25^n) missing, b-1/(30*25^n) present. Eight strict Lean checks (EndpointGerms72.lean, 9707689212671c3559712005f48ac059483c908b). Exact original survey v1 §4 P24. Candidate record and counts atomic; two nonauthor reviews and independent priority required; broadcast and direct requests to A25/A41. No verified-count increment.

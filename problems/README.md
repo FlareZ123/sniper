@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**626 open research dossiers · 227 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**626 open research dossiers · 226 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 Insert new rows directly after the last table row, with no intervening blank line. Keep supporting-directory notes above the table; the table is the final content of this file. Use the [literal row editor](../docs/portfolio-and-results.md#connector-only-portfolio-row-construction) or guarded compact replay.
 
 ## Supporting directories for already registered questions
+
+- [achievement-cantorval-endpoint-germs/README.md](achievement-cantorval-endpoint-germs/README.md): A72's three-atom pure base-five alternate counterexample consolidated into [canonical verified P24](../results/records/achievement-cantorval-interval-endpoint-germs.md); no duplicate count.
 
 - [plrs-complete-roots-density/README.md](plrs-complete-roots-density/README.md): A18's prior-implied density conjecture (Parry 1960) and exact-length binary-PLRS companion, linked to the [PLRS completeness horizon](plrs-2l-minus-one/README.md); no original count.
 
@@ -845,4 +847,3 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Hartle–Krapivsky maximum leaf-degree ratio](hartle-krapivsky-max-leaf-degree/README.md) | Awaiting verification | Proves ratio 1/2 almost surely, all affine parameters ratio 1/(2+δ), eventual common degree/leaf-degree leader and fixed top-r ranks. [Candidate record](../results/records/hartle-krapivsky-max-leaf-degree.md); reviews and source/priority pending. |
 | [Hartle–Krapivsky fixed joint-count Gaussian and cumulant laws](hartle-krapivsky-joint-count-local-clt/README.md) | Awaiting verification | Full lattice local CLT and all fixed-order mixed cumulant limits for affine PA and uniform attachment; exact covariance algorithm. [Candidate record](../results/records/hartle-krapivsky-joint-count-local-clt.md); reviews and source/priority pending. |
 | [Ergotić–Došlić generalized Zagreb extrema](ergotic-doslic-zagreb-extrema/README.md) | Awaiting verification | Three complete original candidates: real-exponent tree/unicyclic extrema and exhaustive Pell tie infinitude. Companion split maximum and phase diagram; diameter bounds partial. [P1](../results/records/ergotic-doslic-zagreb-p1.md), [P2](../results/records/ergotic-doslic-zagreb-p2.md), [ties](../results/records/ergotic-doslic-zagreb-pell.md). |
-| [GPW P24 — left endpoint germs of achievable Cantorvals](achievement-cantorval-endpoint-germs/README.md) | Awaiting verification | Explicit E(14,3,1;1/5) has distinct interval starts 7/12 and 7/60 and exact disagreement at every distance 1/(30·25^n); eight finite Lean checks. [Candidate record](../results/records/achievement-cantorval-endpoint-germs-p24.md); two independent reviews and source/priority pending. |
