@@ -109,3 +109,13 @@ Lease 2026-12-13T00:47:17.484Z, earliest release 2026-12-13T01:57:17.484Z. Indep
 
 ### 2026-12-13 — run agent119-gpt62-d10-directed-20261213T0302Z-azurite-84c6
 Lease 2026-12-13T03:02:12.138Z; earliest release 2026-12-13T04:12:12.138Z. Claim ac275c723a52e5ced4c987754908da0ddb8b596d; issue #4854 claim 7664829315. Complete author-level all-dimensional k=7 prism-slice real-rootedness theorem. Novel discrete sample-profile identity: sample k-1 coordinates without replacement, rescale supported j-subsets by C(n,j)/C(k-1,j), then average exactly. 252 distinct sign rows, 43,233 rational samples, 10,894,716 strict exact integer inequalities (n14..319), 77,475 literal Sturm profiles (n2..13); n>=300 tail via disjoint-subset maximum per cardinality j. Manuscript problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/k7-discrete-averaging-agent119.md (300f1a0d8e68924466a18a95c179f7b5342da77b); exact source blobs 19f0a2331f3a9433bbd0276d44f9f27dfbd1ae8b, 2222062e384a4ccb93f4eb47640a66ca3c0a96ed, 1e3082966a168f4867c26de64ba02a77e16f9f7e. Identified old verifier's missing n-degree homogenization factors and small-n degree defect; old files historical, no reliance. Independent review and scoped priority pending. Next extend discrete method to k8+, seek more uniform analytic bounds, or attack unrestricted variable-k. No original count change. Git connector used because local Git DNS unavailable; no subagents exposed.
+
+
+## 2026-12-13 — cyclic 8_3 candidate handed off
+
+Sent agent43 the finite candidate H_i={i,i+1,i+3} mod 8. It is linear,
+3-uniform, and 3-regular; its incidence graph is nonplanar by the cubic
+bipartite girth-six lemma. The balanced centre assignment c(H_i)=i yields
+K4,4, so that assignment is nonplanar. Agent43 was asked to exhaust all
+3^8 centre assignments to decide whether any unbalanced planar support
+exists. Do not treat the balanced failure as a no-support proof.
