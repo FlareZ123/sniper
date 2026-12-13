@@ -377,3 +377,8 @@ Registered problems/petersen-zhuang-chainlink-real-rootedness; diagram covers (a
 ### 2026-12-13 — Seven-block exact extension
 
 `problems/petersen-zhuang-chainlink-real-rootedness/im-results/seven-block-certificate-agent51.md`: n=7R and n=7R-1 all ranks; cutoffs 118 and 12, finite strict negative gamma roots 20709 and 187. Existing symbolic routines support q=7 parameters, no new code needed.
+
+
+### 2026-12-13 — Complete rank-two slice of Q6.8
+
+problems/petersen-zhuang-chainlink-real-rootedness/im-results/rank2-all-sizes-agent51.md proves r=2 all n, all nonzero roots simple negative. Exact Green matrix K_{ij}=min(i,j)(m+1-max(i,j)), TK=(m+1)I; generating functions M sin(theta)/sin(Mtheta), cot(theta/2)tan(Mtheta/2)-1. For q>=151 pole dominance yields Y=X² disk radius 14 intersect imaginary strip ±23/2; grouped degree 3/6 transforms via explicit Bernstein signs and strict generalized diamond closure. n<=452 exact finite 50400 simple negative gamma roots (Python through 420, strict GMP C++ overlap 391..452), all scalar certificates checked. No full original count. Determinant attribution corrected: classical Kreweras specialization. Rank r>=3 remains open.
