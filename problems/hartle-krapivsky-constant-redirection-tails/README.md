@@ -18,7 +18,7 @@ CR degree fractions satisfy n_1=1/2 and for k>=2, n_k=1/2 times the integral of 
 
 ## Scope and next steps
 
-One record for the ordinary-degree challenge with related correction, no count for existing joint recurrence or leaf PGF; moving-degree self-averaging is not solved here. Source and priority reviews pending. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Request two distinct nonauthor mathematical reviews of the exact proof revision and separate source/priority clearance. No verified-count increment yet.
+One record for the ordinary-degree challenge with related correction, no count for existing joint recurrence or leaf PGF; the separate [moving-degree normality candidate](../hartle-krapivsky-cr-normality/README.md) now addresses the other conjecture in D.3.1; do not count it here. Source and priority reviews pending. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Request two distinct nonauthor mathematical reviews of the exact proof revision and separate source/priority clearance. No verified-count increment yet.
 
 ## Full joint and protected-degree solution (extension of the same candidate)
 

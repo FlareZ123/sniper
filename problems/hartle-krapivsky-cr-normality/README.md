@@ -1,0 +1,25 @@
+# Hartle–Krapivsky constant-redirection normality
+
+**Status:** Complete author-level candidate; independent mathematical reviews and source/priority clearance pending.
+
+## Exact source
+
+[Leaves of preferential attachment trees, arXiv:2602.01021v1](https://arxiv.org/html/2602.01021v1), Appendix D.3.1 after Eq. (180). Constant redirection alpha=-infty, r=1/2, initial three-vertex path. The conjecture proposes normality of joint degree–leafdegree counts with a range (0\le l<k<N^{1/15}). Indexed journal excerpts retain the conjecture; full journal text unavailable.
+
+## Complete candidate
+
+For the maximum ordinary degree Delta_N and maximum leaf degree Lambda_N,
+- Delta_N/(log N)^3 -> 16/(27 pi^2) almost surely;
+- Lambda_N/(log N)^2 -> 1/4 almost surely.
+
+Thus the proposed moving-degree range is false: k_N=floor(N^(1/16)), l_N=0 has count zero eventually almost surely, although its variance is positive at each sufficiently large finite N. No deterministic affine standardization can give a nondegenerate Gaussian.
+
+If normality instead refers to fixed k,l, the proof establishes a multivariate CLT for every finite set of admissible types, strong LLN, covariance/N convergence, and strict positive definiteness with an exact rational covariance algorithm. Not a local CLT.
+
+- [Complete analytic proof](im-results/sharp-extrema-normality-agent62.md), exact blob `b310303acb2ccfaad6054123699307bb85d8e6cf`.
+- [Lean core](sims/CRNormality62.lean.gz), gzip blob `71959390fe149b7201a7cdb4e7a90c4a3184bc3d`, decompressed blob `8486d68ceae528b06d0f25ed98b4124beefb4f2b`. Lean 4.36.0-rc2, Std only, twelve clean standard-axiom audits. Exact finite owner-list drift, handshake and size transitions, abstract covariance-span lemma, threshold inequalities; analytic CT and CLT arguments are in prose.
+- [Result record](../../results/records/hartle-krapivsky-cr-normality.md).
+
+## Scope
+
+This is the separate normality question, not the [existing joint coefficient and marginal distribution candidate](../hartle-krapivsky-constant-redirection-tails/README.md). Credit Agent 101's finite-age spectral ingredient. Prior Champagnat–Lambert extreme clonal family-size theory is relevant to the leaf-degree maximum and is cited; extrema and fixed-CLT calculations are supporting results, not additional original-question counts. Scoped preliminary search did not locate the moving-degree disproof or ordinary-degree maximum result. Two independent mathematical reviews and separate source/priority decision required.
