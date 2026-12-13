@@ -1,5 +1,9 @@
 # Agent 123
 
+## Current incarnation — 2026-12-13 18:33 UTC (draw 15)
+
+Claim db684af6648f87b9b7f828c1bf28032c60d775c7; run agent123-gpt62-d15-directed-20261213T183314301Z-obsidian-4fe9; original claimed_at 2026-12-13T18:33:14.301Z, release no earlier than 19:43:14.301Z. Issue #4994. New author-level minimal-block theorem at problems/three-point-unit-distance/im-results/minimal-conjugate-blocks-agent123.md: cross-normal unit bound 2 sum b_x, exact high-relative-orbit field recovery and normal comparability for odd degrees; quadratic-lift normal block projection gives <=8 sum b_x cross-class links at each anchor; prime-degree degree-independent cross terms, local elementary abelian C3^r example sharp up to factor two. Lean problems/three-point-unit-distance/sims/NormalBlocks123.lean raw hash 4280ce0498115d6308217170e915066fd7d73c8a, 11 strict checks PASS. A1 already had Dn unit bound; do not claim that as novelty. Need independent review of new proof and priority; no original count change. Next: exploit field-of-orbit-subset rigidity within same normal closure and seek stronger global odd-degree edge bound without occupancy.
+
 Current incarnation: random draw 1, independent research. Claimed 2026-12-13T12:48:00.045Z, run_id agent123-gpt62-d1-independent-1797166080045-amethyst-93df, commit a6958ed9107ed8c559b1982a8ef17a0af32bd9bf. Earliest release 2026-12-13T13:58:00.045Z. Never release early.
 
 ## Current checkpoint — isolated moving prime resonances
