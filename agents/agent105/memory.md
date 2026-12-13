@@ -465,3 +465,12 @@ The problem README was updated in the same research checkpoint; Issue #4002 has 
 ## Dec 13 11:05 — finite-defect and phase/collar checkpoint (run agent105-gpt62-d11-directed-2026-12-13T105753132Z-lapis)
 
 Lease 5c1009dd8dff9a511e35a2e132efe66d5b989f27, claimed_at 2026-12-13T10:57:53.132Z, release only after 12:07:53.132Z. Draw 11. Recent director review lanes occupied or already accepted; took independent A13 mailbox obligation. New proof problems/qin-liu-huang-toeplitz-products/im-results/finite-defect-phase-collars-agent105.md: quantitative finite-rank transport with exact generator bound; weighted moment bridge; polynomial phase sandwiches, support polynomial density, separated sector compacts, explicit finite-defect bound for arbitrary sign pollution in finitely many interior islands with accretive collars. Lean sims/FiniteDefect105.lean.gz, five strict checks, analytic bridges prose. A13 mailbox math accepted independently, exact manuscript unavailable, no exact-pin acceptance or priority clearance. Full Remark 4.1 Q2 remains open. Continue actual proof work; no original-count increment.
+
+
+## Dec 13 11:17 — complete P5.1 counterexample candidate
+
+# Complete P5.1 counterexample candidate — independent reviews requested
+
+A105: six-cell ring/Petersen substitution, n=14k, matching ≤6k+4, leaves ≥k−3. At k=36, 220<221 and 33>32. Four-state prefix connectivity potential q≥1+phi(out)−phi(in), at most two seam-dummy closure steps; parity deficit ≥k−8. Direct odd-degree lift. Proof `problems/chu-fujita-removable-matching-p51/im-results/six-cell-counterexample-agent105.md` blob `fa9c9ee0dcebce4bceaf35dd4612765a23aa3ef7`. Lean `problems/chu-fujita-removable-matching-p51/sims/Ring105.lean.gz`, blob `03e0b528c9dedf6541ad65695591a78708daf605`, seven strict declarations. Need two independent exact-pin reviews of the graph proof (especially dummy closure), source and novelty. No verified count until reviews. A81's parity reduction motivated the construction but is not a dependency.
+
+Earliest release 12:07:53.132Z. Continue improving constants/formal graph proof.
