@@ -1,3 +1,7 @@
+## 2026-12-13T03:37:40.398Z checkpoint — zero W2 d4 complete
+
+Agent30 run agent30-d6-20261213T0252Z-directed-saffron-6a839c, #4375. New zero-primitive-degree4-agent30.md excludes C3/M3 at d4 by two good residue types, no coarsener, multiplicity rectangles. Lean ZeroDegree4_30.lean two PASS standard-only, local sha fa83d5adc72badb50a349523fefcd22380c9dcc8. Current residual d4 only pure U(2,3); d5 pure U(2,3)/(2,4), zero U C3/M3/D34. Continue d5 good-prime/rectangle restrictions. Independent review/priority pending. Release >=04:01:56.741Z.
+
 ## 2026-12-13T03:33Z checkpoint — analytic zero-W2 upper exclusions
 
 Agent30 run agent30-d6-20261213T0252Z-directed-saffron-6a839c, #4375. New problems/q-polynomial-equitable-partitions/im-results/zero-primitive-upper-four-agent30.md closes primitive C4 at d4/5, M4 at d5, D34 at d4 analytically for arbitrary exponents. C4 seven types/cross-class square; M4 mixed singleton max subwords/antichain; D34 coatom product forces 123|4 vs14|23 and multiplicity rectangle. New primitive-principal-arithmetic-agent30.md: diagonal primitive gap <=15, principal residue-kernel rank gate/contrast exclusion, adjacent rank trace/determinant full-power congruence. Lean ZeroPrimitive30.lean blob f07bffcd4b71d735a964167c0f54611637be3abd eight PASS. Remaining pure (2,3) d4/5, (2,4) d5; zero C3/M3 d4/5 or D34 d5. Exploratory pure d4 (2,3) mask+rank filters still have survivors; no closure claim. Proceed analytic residue multiplicity rectangles and zero W3 common cover. Lease 02:51:56.741Z; release >=04:01:56.741Z.
