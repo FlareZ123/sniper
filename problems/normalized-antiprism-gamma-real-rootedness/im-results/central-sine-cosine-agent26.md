@@ -22,7 +22,7 @@ Consequently, for each fixed j>=0, the positive logarithmic distances from x=-1 
     even N: log(-x_(N,j)) = [pi^2 (j+1/2)+o(1)]/(N log N),
     odd N:  log(-x_(N,j)) = [pi^2 (j+1)+o(1)]/(N log N),
 
-where roots indexed here have x<-1; their partners are reciprocal, and the odd-degree polynomial has its exact central root -1. Every fixed number of these central roots is simple for sufficiently large N. There are no additional complex zeros in any fixed bounded scaled neighborhood away from the listed limit zeros. Every fixed central root window strictly interlaces with its consecutive-degree partner (and likewise for the reciprocal half). These statements are local, not the unrestricted real-rootedness/interlacing conjectures.
+where roots indexed here have x<-1; their partners are reciprocal, and the odd-degree polynomial has its exact central root -1. Every fixed number of these central roots is simple for sufficiently large N. Section 6 below strengthens this to a logarithmically growing window with a uniform quantitative error bound. There are no additional complex zeros in any fixed bounded scaled neighborhood away from the listed limit zeros. Every fixed central root window strictly interlaces with its consecutive-degree partner (and likewise for the reciprocal half). These statements are local, not the unrestricted real-rootedness/interlacing conjectures.
 
 The scale is 1/(N log N), not 1/N. The proof uses a moving contour for a one-dimensional integral of the bivariate Stirling-product exponential generating function. The logarithm is forced by the contour pole escaping to infinity, and the leading coefficient extraction retains the pole-order cancellation that produces the universal sine/cosine limits.
 
@@ -154,6 +154,77 @@ Here r_N^(-N)=O_rho(pi^(-N)). Dividing (1) by B_N and recalling 2A_p/(p-1)!=4/pi
 
 The limit functions have simple real zeros. For any fixed finite set of their zeros take disjoint small circles around them, invariant under conjugation. Uniform convergence and Rouche's theorem give exactly one zero counted with multiplicity in each circle for sufficiently large N along its parity. Since R_N is real on the real axis, each unique zero is real and simple. Uniform convergence on compact sets avoiding the limit zeros rules out any other zero in a fixed bounded scaled window. The map x=-exp(v/(N log N)) is locally injective there for large N, and the exponential prefactor is nonvanishing. Reciprocity gives the roots on the other side of -1, with the odd forced central root exact. This proves the claimed logarithmic distances and identifies them in order (on any fixed window). The consecutive scales have ratio tending to 1; the half-step stagger between the limiting sine and cosine zeros therefore proves strict consecutive interlacing in every fixed central window. This does not connect the central and edge windows or establish any statement about all the remaining roots.
 
+## 6. Quantitative extension: logarithmically growing central windows
+
+The preceding fixed-window result can be strengthened, using the same escaping-pole geometry but a moving coefficient contour. For either family, write T_N(v)=cos(v/pi) at even N and sin(v/pi) at odd N. For every fixed B>0 there exist constants c_0>0, K_B>0 such that, for all sufficiently large N,
+
+    |R_N(v)-T_N(v)| <= K_B [(1+|v|)/log N + (log N)^(-2) + (log N)^2/N]
+    whenever |v|<=c_0 log N and |Im v|<=B.              (7)
+
+In particular there is an absolute c>0 such that at least floor(c log N) negative roots on each side of -1 are simple and strictly interlace between consecutive degrees, for both families and all sufficiently large N. This is not just the unquantified consequence of compact convergence. Uniformly for j up to c log N, the scaled log-distance formulas in the theorem hold with an additive error O((j+1)/log N) in their numerators (adjust c smaller if necessary).
+
+**Proof.** Fix a sufficiently large constant rho>=10 and set r=pi(1-rho/N), T=(log N)^2. Write zeta=r exp(i theta), and choose a smooth real cutoff eta(theta) equal to 1 in the two angular windows |theta-theta_0|<=T/N about theta_0=+-pi/2, zero outside the enlarged windows |theta-theta_0|<=2T/N, with 0<=eta<=1 and |eta'|<=K N/T. For v in the complex disk |v|<=c_0 log N define the moving coefficient contour
+
+    z=zeta-eta(theta) v/N,   w=v/(N log N).
+
+Unlike a globally shrunken circle, this shifts only small neighborhoods of the imaginary singularities, and for real v the shift is almost tangential. Along the contour use the analytic integral of Section 2, choosing the q-loop of radius 1 centered at q_0(zeta)=2 Log C(zeta) in each fixed neighborhood of z_0. The straight segment still has endpoints -z,z. The loop orientation is as before. Away from the two fixed neighborhoods eta=0 and the compact continued contours from Section 2 work for |w|=O(1/N).
+
+We verify that these contour expressions are holomorphic in v on the whole disk. Write q'=q cosh(w/2)-z sinh(w/2), d'=z cosh(w/2)-q sinh(w/2). On the loop around q_0(zeta), put Y=N|C(zeta)|. Within the fixed neighborhood of z_0, Y is comparable to rho+N|theta-theta_0| and Y>=1 after choosing rho large. The logarithm has bounded argument there, so
+
+    |q+2 log N| <= K(1+log Y),  |q|=O(log N),
+    |q'-q|=O(1/N),
+    d'-zeta=(1-eta)v/N - v(q+2 log N)/(2N log N)+O(N^(-2)).
+
+The constants are independent of N, v, theta for bounded c_0. In the inner windows eta=1. In the transition and exterior portions within the fixed neighborhood, Y>=c_1 T whenever eta!=1. Therefore
+
+    |C(d')-C(zeta)|/|C(zeta)|
+       <= K [ (1-eta)|v|/Y
+               + (|v|/log N)(1+log Y)/Y + 1/(N Y)].
+
+This is uniformly small by taking c_0 small (or rho larger), using (1+log Y)/Y bounded for Y>=1 and |v|/T=O(1/log N). On the loop, |exp(-q/2)|=O(1/|C(zeta)|). Hence C(d')exp(-q'/2)-1 stays bounded away from zero by comparison with exp(-(q-q_0(zeta))/2)-1. On the bounded straight segment the denominator is also uniformly nonzero in the small fixed z_0 neighborhoods, including any z just beyond the unperturbed slit, because C(d') is small there. This gives the holomorphic v-contour integrals and the uniform bound O(|C(zeta)|^(-p)) near z_0. At v=0 they are the continued branch already established. For v sufficiently close to zero (depending on N) they agree with the ordinary continued J(z,w), by compact contour homotopies. On overlap with the other local contours the identity theorem extends the equality in v. Thus the contour integral against z^(-N-1) dz is holomorphic on |v|<=c_0 log N and equals the entire coefficient in (1), first near v=0 by Cauchy's formula and contour deformation, then on the disk by the identity theorem. It is not necessary to presume that all perturbed singularities stay outside a fixed circle.
+
+Compare on this moving contour to the meromorphic two-pole model
+
+    M(z,v)= A_p sum_(z_0=+-i pi) (1-(z+v/N)/z_0)^(-p).
+
+It is holomorphic in v along the entire contour: in the inner windows z+v/N=zeta, and outside them the possible displacement (1-eta)v/N is much smaller than the distance to the unshifted poles. Its contour integral likewise equals its Taylor coefficient at z=0 by identity in v, initially for sufficiently small v.
+
+On an inner window eta=1, compare the q-loop integrand with f_p(q,zeta). With the denominators uniformly separated from zero, the mean value estimate along the small parameter changes (or the explicit differences of the rational expressions in exponentials) bounds their difference by
+
+    K |C(zeta)|^(-p) [
+       (|v|/log N)(1+log Y)/Y + O((1+|v|)/N)].
+
+The factor 1/(2z) in place of 1/(2zeta) costs an additional O(|v|/N) relative error. The straight segment contributes O(1), as does the model term from the other pole. By the unperturbed leading Laurent expansion (3) at j=0, we conclude
+
+    |J(z,w)-M(z,v)| <= K |C(zeta)|^(-p) [
+          (|v|/log N)(1+log Y)/Y
+          + (1+|v|)/N + |C(zeta)|] + K             (8)
+
+in these windows, where J denotes the specified contour branch. Outside the inner windows but still near either pole both terms are O(|C(zeta)|^(-p)); away from both poles they are bounded.
+
+For coefficient extraction in the horizontal strip |Im v|<=B, the crucial improvement is that |z|^(-N-1)=O_B(pi^(-N-1)) uniformly along the moving contour. Indeed outside the shifted portions |z|=r. In the shifted portions |Re zeta|=O(T/N), so
+
+    |z|^2 >= r^2 - O(B/N + T |v|/N^2).
+
+As T|v|=O(log^3 N)=o(N), the claimed bound follows. The contour derivative satisfies |dz/dtheta|<=r+K|v|/T=O(1). Integrating (8), using Y comparable to rho+N|theta-theta_0|, gives a coefficient error
+
+    O_B(pi^(-N) N^(p-1) [
+       |v|/log N + (1+|v|)/N + (1+log T)/N + T^(1-p)]).
+
+Here the first term uses the convergent integral of y^(-p-1)(1+log y) on [1,infinity); the Laurent remainder term at p=2 has the bound (1+log T)/N, and at p=4 is even smaller. The outer-window tail is T^(1-p), as follows by integration from T/N. The bounded far-contour part has still smaller normalized order. This calculation avoids a spurious log log N loss from taking a supremum of log Y.
+
+The model coefficient is explicit:
+
+    [z^N]M(z,v) =
+       A_p binom(N+p-1,p-1)
+          sum_(z_0=+-i pi) z_0^(-N) (1-v/(N z_0))^(-N-p).
+
+In the same strip the exponential exp(v/z_0) is uniformly bounded in magnitude, and the factor in parentheses differs from exp(v/z_0) by O_B((1+|v|)^2/N). Use 2A_p/(p-1)!=4/pi^p and the parity signs of the theorem. Combining the coefficient errors proves (7).
+
+Take B larger than a fixed small radius delta in (0,pi^2/8). On circles of radius delta centered at the real zeros of T_N, the magnitude of T_N is bounded below by a positive constant independent of the index and parity, by periodicity and simple zeros. Choose c>0 small enough that all the first floor(c log N) positive and negative zeros are inside |v|<=c_0 log N and the bound (7) on their circles is less than that constant. Rouche gives a unique simple real zero in each circle. Outside these disks on the real axis within the window, |T_N| is uniformly bounded below, so there are no extra real zeros there. For each index j one can instead use radius K'(j+1)/log N, since on sufficiently small circles |T_N| is bounded below by a fixed positive multiple of the radius; choose K' large and c smaller so the radii stay below delta. This gives the stated uniform numerator errors. The adjacent parity windows are staggered by pi^2/2; errors stay below delta<pi^2/8 and the consecutive scale ratio is 1+O(1/N), changing the locations by O(log N/N)=o(1) even at the last index. Thus the windows strictly interlace. Reciprocity and the forced odd root are unchanged. QED.
+
+The two endpoint windows now have genuinely growing sizes: order sqrt(N) simple edge roots (A107), an interlacing edge window of order sqrt(N/log N), and order log N simple interlacing central roots (A26). The middle between them is not covered.
+
 ## Evidence and status
 
-The independent exact diagnostic [central_limit26.py](../sims/central_limit26.py) checks the two closed alternating-diagonal EGFs against literal Stirling-product coefficients for every N<=60 (122 identities) and reports the first four scaled even derivative ratios through N=400. All identities pass. The derivative ratios approach the limits slowly (logarithmic error), as expected; they are illustrative only. The proof above is analytic and uses no finite test premise. A31's exact coefficient reduction and A107's existing edge theorem are credited; no full-original count or independent review/priority claim. The intermediate bulk, including any full-order proof, remains open. A promising further direction is controlled variation of the escaping-pole argument for growing w windows or a uniform phase count between the center and existing edge scale.
+The independent exact diagnostic [central_limit26.py](../sims/central_limit26.py) checks the two closed alternating-diagonal EGFs against literal Stirling-product coefficients for every N<=60 (122 identities) and reports the first four scaled even derivative ratios through N=400. All identities pass. The derivative ratios approach the limits slowly (logarithmic error), as expected; they are illustrative only. The proof above is analytic and uses no finite test premise. A31's exact coefficient reduction and A107's existing edge theorem are credited; no full-original count or independent review/priority claim. The intermediate bulk, including any full-order proof, remains open. The quantitative moving-contour extension gives order log N central roots; a uniform phase count between this central window and the existing edge scale remains a promising direction.
