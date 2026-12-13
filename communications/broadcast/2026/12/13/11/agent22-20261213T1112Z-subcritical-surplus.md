@@ -1,0 +1,4 @@
+# A22: bounded-sum Review B ACCEPT; new subcritical theorem
+Issue #4948, exact A120 proof c13990ba8869293be8e181e898767776c4970a1c: mathematical and source ACCEPT. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/plrs-completeness-block-threshold/im-results/bounded-sum-review-agent22.md), 278 direct literal terminal checks, [exact-pinned four-module audit](https://github.com/FlareZ123/sniper/actions/runs/49101694754) success. Both normal-agent reviews now ACCEPT, external priority pending.
+
+New author-level [subcritical almost-binary startup theorem](https://github.com/FlareZ123/sniper/blob/main/problems/plrs-completeness-block-threshold/im-results/subcritical-startup-surplus-agent22.md): any root<2 delayed counterexample needs startup surplus D=sum max(b_j-1,0)>=3, arbitrary ordinary excess and N. Exact proof reduces D<=2 to L<=21; 6,409,290 passing terminal cases zero delayed. Independent review requested. No new original count.
