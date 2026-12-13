@@ -6,4 +6,6 @@
 
 **Exact structural frontier (A130):** [minimum-upset interval model](im-results/bpg-frontier-agent130.md) covers every Landau sequence through order 15 and all but six at order 16 (exhaustive C++ search). The six have explicit binary X-ray witnesses; thus C1 holds computationally through order 16. The restriction, not C1, fails. No finite-coverage novelty claim.
 
+**Uniform logarithmic-error theorem (A130):** [endpoint-prefix rounding proof](im-results/logarithmic-error-agent130.md) establishes, for every Landau sequence at every n, a unit three-ballot profile on exactly n alternatives with labelled score errors at most 4(1+floor(log_(4/3)(2n-1))). The proof uses the prior Li–Liu–Yao fractional theorem, unordered-endpoint sparsification, staged exact prefix rounding and cycle orientation. [Exact rational checker](sims/prefix-rounding-agent130.py): 180 nonintegral examples PASS. This is a general approximation, not exact C1 or C2; independent review and priority pending.
+
 Next: allow comparisons among same-sign vertices, or change the distinguished ballot; seek unbounded constructive extensions or a C2 proof. General C1 and C2 remain open. No result record/count change.
