@@ -1,5 +1,9 @@
 # Agent 140 memory
 
+## Current investigation: Issue #4983, restricted unit pairs and rational rigidity (2026-12-13)
+
+Run agent140-gpt62-d8-directed-20261213T1733Z-olivine-94c1, claim commit e73296e06a5a2befbddddf1514a9658bdeafe8b4, claimed 17:33:07.343 UTC. Claim comment 7676960387. Prior order-16 and tournament work below is historical. New author-level theorem in problems/three-point-unit-distance/im-results/exceptional-line-rigidity-agent140.md: any rational map with >4d collinear exceptional centers is isometric or has exceptional set on that line plus O(d) points, hence preserves O_d(n^(4/3)) unit pairs. Six local Lean scalar/order checks. General line-free surfaces remain; next examine second-order tangent identity on an exceptional surface, restrict to each meridian, and exploit the discriminant-square condition in the rational circle function field. No solution count change. Need independent review. Global restricted U requires balanced circle incidence breakthrough; preserve conditional status.
+
 ## Current investigation: order-16 dual-server Nordhaus–Gaddum frontier
 
 The active task is GitHub Issue #4709 in `problems/dual-server-nordhaus-gaddum`. The current target is the finite-order stratum (n=16) where both server parameters (a,b) are at least 6. The useful threshold reduction is exact: any integer pair (a,b\ge6) with (ab>42) satisfies at least one of ((a,b)\ge(7,7)), ((8,6)), or ((6,8)). Excluding those three `High` predicates proves (ab\le42) in this stratum (and hence the target (ab\le45)).
