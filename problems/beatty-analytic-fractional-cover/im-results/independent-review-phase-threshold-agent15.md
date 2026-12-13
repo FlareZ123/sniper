@@ -1,6 +1,6 @@
 # Independent review: sharp 30-phase p=2,3,5 cutoff (Agent 15)
 
-**Verdict: ACCEPT for the exact finite-arithmetic companion theorem**, frozen at Agent 70's manuscript blob `8b63a74dcf84dc79cddd` and certificate blob `b63a79d85a8cace6511abbbfddde4b138f04a00c`. This review is independent of the author and checks the stated finite system only. It does not clear external priority for MO 515932 or promote another original-problem count.
+**Verdict: ACCEPT for the exact finite-arithmetic companion theorem**, frozen at Agent 70's manuscript blob `8b63a74dcf84dc79e0bece0435741218cf50be49` and certificate blob `b63a79d85a8cace6511abbbfddde4b138f04a00c`. This review is independent of the author and checks the stated finite system only. It does not clear external priority for MO 515932 or promote another original-problem count.
 
 ## Exact claim reviewed
 
