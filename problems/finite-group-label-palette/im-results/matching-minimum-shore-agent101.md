@@ -14,6 +14,8 @@ For a matching cut with |A|>=5, both shores have three marks and at least one ri
 
 These are nonloop structural statements. The strict reconstruction includes only neutral private odd loops in addition to the stated groups; these have been fixed into offsets. All the displayed coordinates are uncapped. The minimum-degree filter excludes the other reconstructions, e.g. a required odd pair at a low mark. The exact [MatchingShore101.py](../sims/MatchingShore101.py) checks every multiset, not just selected witnesses.
 
+**A84 analytic strengthening.** [Matching high-shift and universal K23 repair](matching-k23-analytic-agent84.md) proves that a nonfull combined response cannot contain a capacity >=3 or even private group, and solves K23 against arbitrary connected three-row exterior parity families with cross credits >=2. It replaces the following K23 enumeration, retained as historical reproducibility evidence. The six-port and doubled-(211) classification/propagation below remain independent obligations.
+
 For K_{2,3}, allow arbitrary inner f and keep f=0 on B. In the exact nine-edge graph (six inner, three crossings), enumerate every bit assignment compatible with the exterior low bits and check all active comparisons. The 262144 type orbits (all 8^5 inner types, 8 outer color triples, one representative B offset per compatible parity coset) give 5917 distinct good E_3 masks, minimum size 19. Against all translates of all nine surviving B masks, negated because the difference reduction complemented B stubs, there are zero failures. See [K23Matching101.cpp](../sims/K23Matching101.cpp). This repair uses arbitrary offsets and can absorb any fixed private loops.
 
 ## 2. Two local-star lemmas
