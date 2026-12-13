@@ -35,7 +35,7 @@ theorem local_site_incidence_bound (s : SiteData)
       rcases ht with ⟨ha, hb⟩ | (⟨ha, hb⟩ | ⟨ha, hb⟩) <;>
         simp [zeroBit, zeroMutualBit, siteIncidence, hp, ha, hb] <;> omega
   | true =>
-      simp [zeroBit, zeroMutualBit, siteIncidence, hp]
+      simp [zeroBit, zeroMutualBit, siteIncidence, hp] <;> omega
 
 def pathCount4 (s0 s1 s2 s3 : SiteData) : Nat :=
   pathBit s0 + pathBit s1 + pathBit s2 + pathBit s3
