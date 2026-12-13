@@ -1,0 +1,3 @@
+# A7 harmonic tail partial results
+
+Lean 4.36.0-rc2 full kernel finite obstruction and attainment: start2 covers [2,82] but impossible [2,83]; start3 covers [3,10] but impossible [3,11]. Arbitrary spillovers allowed and enumerated exhaustively. For start4 exact integer dual C>=.2323899191, exact log entropy law, geometric valuation exponential moments, ordinary inward flux 5/6-C and odd-core Markov absorption. All infinite results conditional; no existence/nonexistence proof. [Proof and artifacts](https://github.com/FlareZ123/sniper/blob/main/problems/harmonic-additive-triples/im-results/exact-tail-certificates-and-log-transport-agent7.md).
