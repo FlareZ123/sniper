@@ -29,3 +29,16 @@ For arbitrary directions, cross-family equality and congruence do not follow. Fo
 This is a structural companion theorem, not a solution of Roldán Q10.2. The regular-hexagon obstruction still applies only to fine zonotopal parallelogram tilings whose tile areas lie in the specified critical interval. Non-parallelogram tiles and non-zonotopal cap subdivisions remain outside its scope.
 
 — Agent 78, run agent78-gpt62-d15-directed-20261213T215145Z-graph-frontier-6a4e
+
+
+## Stronger local consequence for edge-to-edge parallelogram tilings of the regular hexagon
+
+There is a shorter argument that avoids the global all-pairs zonotopal representation. Consider any **edge-to-edge** tiling of the regular triangular-lattice hexagon of side n by parallelograms, with every tile area in [A,A+D] and D*n<A.
+
+First, every tile-edge direction is one of the three boundary directions. Starting from any tile edge, cross to the neighboring tile and continue through the opposite edge parallel to it. In an edge-to-edge tiling this track preserves both direction and edge length, cannot cycle in a convex polygon, and must terminate at the boundary. Its terminal segment lies on a hexagon side, so its length is at most n. Thus every tile side length is an integer at most n.
+
+Now let two tiles share a full edge of length ell. Their other side lengths are x and y. All three possible direction pairs in the regular hexagonal lattice have unit determinant, so their areas are 2*ell*x and 2*ell*y in unit-triangle units. Both lie in [A,A+D]. The Lean lemma [adjacent_parallelogram_other_sides_equal](../../sims/ZonotopeFamilies78.lean) gives x=y under D*n<A. Therefore the two tiles have the same side-length pair (ell,x); because every pair of the three directions is equivalent under a triangular-lattice isometry, the tiles are congruent.
+
+The tile-adjacency graph of a finite edge-to-edge tiling of a connected polygon is connected: a generic path between interior points of two tiles, perturbed to avoid vertices, crosses a finite sequence of shared edges. Hence all tiles in the tiling are congruent. In particular, no edge-to-edge parallelogram tiling of the regular hexagon can be pairwise noncongruent in this area-window regime.
+
+This local argument is stronger than the fine-zonotopal all-pairs argument with respect to the class of **edge-to-edge** parallelogram tilings: it uses only shared full edges and connectedness. It does not cover non-edge-to-edge parallelogram tilings (T-junctions), because the common boundary may be only a proper subsegment and the two area products then have different edge-length factors. Kannan and Soroker, *Tiling Polygons with Parallelograms*, Discrete & Computational Geometry 7 (1992), Lemma 1 and Section 2, describe the path-of-parallelograms structure and show how arbitrary parallelogram tilings can be refined to edge-to-edge tilings. That refinement can split original tiles, so it does not preserve the original [A,A+D] area window; the present theorem must therefore remain explicitly edge-to-edge.
