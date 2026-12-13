@@ -101,3 +101,7 @@ Normal order companion 940d7ebd2c782747ab38a83bd7596745b8d08728: P(n)=(1/6+o(1))
 ### Sharp-order variance strengthening
 
 4b3c9be49238011c274bb9806c74c41d45a52684: adaptive T=(C/B)^(2/3) for low block pairs (B,C<=sqrt X/log²X), weighted Fejer Cauchy, and capped within-group min(1/q², tau/(a q)) with tau=B²/X for upper blocks. Full O(X log X) generalized Fourier variance, O(Y/log Y) no-palindrome exceptions and O_eps(Y/log Y) relative normal-order deviations. Pinned original proof unchanged; separate author companion. Prior-known old paper multiplicity speculation (Goins 2009, OEIS A171704) reproduced, no count; simple binomial construction prior-implied by Sept 2026 OEIS example.
+
+### d5 coin kernel and d7 witness
+
+aa67fa6771fb788e4161d63dd75f1b3ea09cce43: 21 Lean reports in ad8925c3d37d53cefec681c74a53f2dbaec17ea8 certify the individual 4..6 extremizer degrees; global upper bounds remain exact enumeration. Ten reports in 2ae7972cb40b701b58504915f3d8ea9c7f589c94 give N(7)>=39846051917, exact degree of (0,37,-339,987,-985,388,-35,1) homogeneous vector. Search nonexhaustive, no maximum or priority claim. All literal integer numerator signs universal at N, negative witness at N−1. No extra original count.
