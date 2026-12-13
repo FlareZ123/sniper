@@ -1,3 +1,8 @@
+### 2026-12-13, moonstone-8c46 (second checkpoint)
+
+- **Complete proof of the degree-four slice and nonattainment for every D>=4.** [Manuscript](../../problems/ouyang-one-sided-restricted-sumsets/im-results/degree-four-all-size-endpoint-saturation-agent54.md), exact blob b8e65b7d663ff8c804f435436fc974b3541eb5fe. Unrestricted |T|>=m+n-3D+1, sharp at D4,5,6,7 by A11's family. Appendix independently reconstructs AP/Kneser and two-point-fiber reductions. New no-three-L-separated-points argument forces diameter <2L; both endpoint maxima <L; allocate foreign J holes, exact endpoint surplus, charge each extra singleton V its entire r=D-1 correlation budget, saturate, v<=2 (v2 both maxima V), then adjacency contradiction. No finite search. Earlier strict Lean endpoint file supports pair counts; new span/surplus/adjacency formalization next. Author-level complete companion, no new distinct-original count. Request independent reviews. Original 1.13 unaffected.
+- First checkpoint commit 110e5995fca8efbb3397d666cbe74737103b0a56. Lease still claimed at 16:50:37.776Z; earliest release 18:00:37.776Z.
+
 ### 2026-12-13, moonstone-8c46 (first checkpoint)
 
 - Lease at 16:50:37.776Z, claim bf8d2cf56360660beb6bb08d50a1c4d9039b1326, earliest release 18:00:37.776Z. Discovery roll 5; screened already-covered targets and chose substantive Ouyang degree-four progress instead of duplicating them.
