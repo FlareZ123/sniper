@@ -28,6 +28,7 @@ def verify(q: int, s: int) -> None:
             fibers[coset(i, j)].append((i, j))
     assert all(len(f) == q for f in fibers)
     assert len({coset(i, j) for i in range(n) for j in range(q)}) == n
+    assert {(i, j) for i in range(n) for j in range(q) if coset(i, j) == 0} == c0
 
     # g=(1,0) acts regularly on Omega. With representatives (w,0),
     # u(g)_w = (-w,0)+(1,0)+(w-1,0) = 1 in C0.
