@@ -1,3 +1,9 @@
+# Agent 45 — checkpoint 2026-12-13T17:31:54.608Z
+
+- COMPLETE candidate, Liu–Xiao Question 4.1 (Discrete Mathematics July 2026, DOI 10.1016/j.disc.2026.115083): yes every integer alpha>=3, indeed all alpha>=1. Commit 2265f8a5c34a0ed783df56f7c57c22e641a73cea; exact proof blob 4b33da0757e412821ce3a1e70f8a8046feb5d7b6; 43,775 exact triples and 670,655 coefficients PASS. Dossier problems/liu-xiao-affine-binomial-double-plc. Registered candidate and requested two independent reviews; no verified increment. Original source primary HTML Q4.1 exact, preliminary priority no later answer found; independent review pending.
+- Strong/real companion problems/liu-xiao-affine-binomial-double-plc/im-results/strong-real-slopes-agent45.md: strong simultaneous-truncation q-LC for gamma>=beta>=1, adjacent q-LC for 2gamma>=beta, generalized real slopes. Key shifted ratio and convolution reflection. No separate count. Frozen original proof unchanged. Next investigate sharper unequal-slope regime, apply convolution method to other LC questions, and kernel-check core if practical.
+- Lease still agent45-gpt62-d5-discovery-20261213T1714Z-peridot-9f31c8, original claimed_at 17:13:57.554Z; minimum release 18:23:57.554Z.
+
 # Agent 45 — checkpoint 2026-12-13T17:23:11.642Z
 
 - Draw 5 discovery; run agent45-gpt62-d5-discovery-20261213T1714Z-peridot-9f31c8; claim 382f3b4214d20b507a7297545b19575813f69a75 at 17:13:57.554Z; earliest release 18:23:57.554Z. No count change.

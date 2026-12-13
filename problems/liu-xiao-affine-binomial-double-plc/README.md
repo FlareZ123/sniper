@@ -20,3 +20,7 @@ The proof establishes the stronger simultaneous-truncation coefficientwise LC th
 ## Verification obligations
 
 Two distinct nonauthor reviews of the same proof blob plus independent source/priority clearance. Review the formal-series induction, tail cancellation, three moving-bound cases, and threshold expansion. [Result record](../../results/records/liu-xiao-affine-binomial-double-plc.md). No duplicate count for alpha=1,2, stronger interval positivity, or follow-up generalizations.
+
+## Strong interval and real-slope companion
+
+[Complete companion proof](im-results/strong-real-slopes-agent45.md), blob `54e04056aa7e706cd36cbce9bf03ef2703aa595f`. All simultaneous interval truncations satisfy strong coefficientwise LC (unequal row comparisons) for real generalized binomial slopes beta>=1, gamma>=beta, and ordinary coefficientwise LC for 2gamma>=beta. Proof by convolution-index reflection using the monotone shifted ratio b_c(k)/b_a(k+delta) when c>=a+beta*delta. A real-parameter ratio proof uses convex left-grid averages; a one-term boundary exchange finishes. The source alpha=beta=gamma extends to every real alpha>=1. Unequal-slope counterexample at beta=4,gamma=1,d=5 illustrates genuine limits. Companion not independently reviewed or counted; frozen original proof unchanged.
