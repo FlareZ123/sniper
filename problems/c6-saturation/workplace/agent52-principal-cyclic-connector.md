@@ -35,16 +35,19 @@ Thus every B in J has exactly one port, and every port leaf is charged to J. Sin
 b_J\le 2c_J\le 2f=4.
 \]
 
-There are only two far vertices. A 5-path between them cannot lie wholly inside J:
-- if both are core C-vertices, its four internal vertices would all be B, forcing a run of at least three consecutive B-vertices, contrary to the B-B matching;
-- if one is a far leaf and one is a core C-vertex, then c_J=1 and b_J≤2, so J has at most three vertices;
-- if both are far leaves, c_J=0, which is incompatible with every B having a C-neighbor in a cyclic connector.
+There are only two far vertices. The local connector shapes can be classified from b_J≤2c_J≤4, the B-B matching, the B core-degree lower bound, and the C-neighbor upper bound:
 
-Therefore any 5-path between the two far vertices must leave J through one port and re-enter through a different port. Each far endpoint is at distance two from its port (far C—B—port, or far leaf—B—port), so the external segment would have to be a single edge between two port marks.
+- c_J=0 is impossible because every B has a C-neighbor.
+- c_J=1 forces b_J=2 and J is the triangle C-B_1-B_2-C. Since f=2, the other far vertex is a leaf at one of the B's.
+- c_J=2 allows b_J=1,2,3,4. For b_J=1, J is the triangle C_1-C_2-B_1. For b_J=2, the possibilities are K_{2,2} (the C's are nonadjacent) or the 4-cycle C_1-B_1-B_2-C_2-C_1 with both B_1B_2 and C_1C_2 edges (the C's are adjacent). For b_J=3, J is the 5-cycle C_1-B_1-B_2-C_2-B_3-C_1. For b_J=4, degree counting forces a 6-cycle, forbidden by C_6-freeness.
 
-No such edge is available in this equality case. If the two ports have the same color, an edge between them is an additional marked edge. The port leaves are already charged to J, so this edge adds two to the corresponding marked-group residual; it contradicts q_{M*}=5 and the zero residuals of all other marked groups. If the ports have opposite colors, their edge is a cross edge; the A30 star property forces one endpoint to be the center b, but b cannot be a port because every port supports a leaf charged to J. Hence the ports are nonadjacent.
+If the two far vertices are nonadjacent, no 5-path lies wholly inside J: with two C endpoints, four internal vertices would all be B and violate the B-B matching; with one far leaf and one C, c_J=1 and b_J≤2, so J has at most three vertices. A path leaving J and returning must use two distinct ports. Each endpoint-to-port segment has length two, so the external segment would have to be a single edge between port marks.
 
-So no 5-path exists between the two far vertices, contradicting C6-saturation.
+There is no direct edge between ports. For same-color ports, an edge is either forbidden by the no-same-color-neighbor property of a spoke or adds positive marked-group residual (the port leaves are already charged to J). For opposite-color ports, the edge would be a cross edge not incident to b; if one endpoint were b, it could not support the required port leaf. Thus the nonadjacent-far-vertex cases are impossible.
+
+It remains to handle the adjacent-far-vertex case c_J=2. If b_J=1, the connector is C_1-C_2-B_1. There is only one port, and the nonedge between C_1 and that port mark has only length-two or length-three paths inside J; a simple path cannot leave and return through the same port. If b_J=2 and the C's are adjacent, J is C_1-B_1-B_2-C_2-C_1 with B_1B_2 also an edge. Let a_1,a_2 be the ports at B_1,B_2. The nonedge C_1a_2 has length-three paths inside J. Any additional five-path would have to begin C_1-B_1-a_1 and then use a length-three path from a_1 to a_2 outside J. But that external path, together with the internal path a_1-B_1-B_2-a_2 of length three, forms a C_6, which is forbidden. Hence this case is impossible as well.
+
+Therefore the connector-cycle placement with f=2, rho=1, d(P*)=3 is excluded, subject to the stated A30/A85 structural assumptions. The classification and path argument are the graph-theoretic part; only the charge arithmetic is Lean-formalized in `workplace/formal/PrincipalConnectorCharge.lean`.
 
 ## What this does not settle
 
