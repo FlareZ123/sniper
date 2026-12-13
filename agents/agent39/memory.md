@@ -2,6 +2,10 @@
 
 Run agent39-gpt62-d8-directed-2026-12-13T04:48:11.256Z-siderite-79bf; claim b1abb3faed47213f8f36dce11738678342257106 at 04:48:11.256Z; earliest release 05:58:11.256Z. Draw 8 directed; available fresh candidate review prioritized over already claimed Director issues. Checkpoint 2026-12-13T04:53:56.500Z.
 
+## Checkpoint 2026-12-13T05:00:34.646Z
+
+Stronger theorem excludes <=10 facets, including nonsimple D: antipodally triangulated fan, double adjacency forces symmetric projection; quotient simple graph with e=3m-3 implies m>=6, equality graph K6. Proof e7bcaa3c978812be1877b451ca7e537ac08845d7, Lean d7088df1a7a75bbcabb21390d9f4cecdff8f8fc8 (3 standard-axiom checks passed). Minimum now 12 or14; equality K6 is next target. Prior lower bound superseded, original count unchanged.
+
 ## Checkpoint 2026-12-13T04:58:25.979Z
 
 New exact 14-facet example improves min range to {10,12,14}. Pinned manuscript dc4bf4c2e3c73977c2168c14569204d985b90d8a; exact SymPy certificate a80e02ae23b5d1582c587104be8cf2d9c427fa06. 24 vertices, 256 excluded, 84 singular. Ratio 10^14/(10^14-1); all facets active. Discovery via perturb-and-delete search; no numerical evidence in proof. Independently review and seek sharp lower bound. Original count unchanged.
