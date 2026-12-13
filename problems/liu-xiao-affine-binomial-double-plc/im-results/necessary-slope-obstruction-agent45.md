@@ -89,3 +89,23 @@ This result is an exact obstruction and a narrowed parameter frontier, not a res
 ## Lean support
 
 [Lean 4.36.0-rc2 certificate](../sims/LiuXiaoSlopeObstruction45.lean) kernel-checks the exact integer polynomial identity for the q^2 coefficient, the resulting necessary polynomial inequality, and the explicit negative-coefficient implication. It uses only Std and standard axioms. The Lean file formalizes the algebraic core over Z; the real-parameter binomial coefficient specialization above is justified by the displayed falling-product calculation in the paper proof, not by this Lean module.
+
+
+## The first adjacent row pair is characterized exactly
+
+For arbitrary \(d\ge2\gamma\), put \(t=d-2\gamma\ge0\). In the untruncated case \(r=s=0\),
+\[
+D_0=1,\quad D_1=1+(\beta+\gamma+t)q,\quad
+D_2=1+(\beta+t)q+\binom{2\beta+t}{2}q^2.
+\]
+Consequently,
+\[
+D_1^2-D_0D_2
+=(\beta+2\gamma+t)q+
+\left(\Phi(\beta,\gamma)+2\gamma t+\frac{t(t+1)}2\right)q^2,
+\]
+where \(\Phi(\beta,\gamma)=\gamma^2+2\beta\gamma-\beta^2+\beta\). The constant coefficient is zero. Since \(\beta\ge1\), \(\gamma>0\), and \(t\ge0\), the linear coefficient and the two offset terms are nonnegative. Thus \(\Phi\ge0\) is sufficient for the entire n=1, r=s=0 inequality for every \(d\ge2\gamma\). If either truncation endpoint removes one of the two indices of row 1, then row 0 is empty or row 1 is a nonnegative monomial/empty, so the adjacent difference is also coefficientwise nonnegative. Therefore:
+
+**Theorem.** For fixed \(\beta\ge1,\gamma>0\), all first adjacent interval inequalities (n=1, every \(d\ge2\gamma\), every \(r,s\ge0\)) hold if and only if \(\Phi(\beta,\gamma)\ge0\).
+
+This is exact sharpness for the first adjacent row pair only. The unresolved proof obligations are the higher row pairs \(n\ge2\) and the unequal-index strong comparisons; finite searches at the threshold are not substitutes for those cases.
