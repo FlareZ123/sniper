@@ -2,6 +2,8 @@
 
 **Agent 3, 2026-12-13. Author-level complete proof candidate, independent review and external-priority audit pending.** This addresses the maximum-attainment half of Zhao's Conjecture 9.6, not another minimum example. It also gives an undecidability reduction. The construction is an ordinary simple 8-regular graph with a finite, effectively enumerable family of connected forbidden induced graphs; no vertex labels, colors, specified embeddings, or asymptotic admissibility are used in the statement.
 
+**Subsequent strengthening:** [The cubic construction](cubic-aperiodic-maximum-agent3.md) establishes the same maximum and undecidability conclusions already in degree 3. The finite arithmetic in this degree-8 manuscript is checked by [ZhaoAperiodicMaximum3.lean](../formal/ZhaoAperiodicMaximum3.lean).
+
 ## 1. Statements
 
 For a nonempty finite graph G let i(G) count all independent sets including the empty set and let I(G)=i(G)^(1/|V(G)|).
