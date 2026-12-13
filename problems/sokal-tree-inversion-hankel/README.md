@@ -16,6 +16,11 @@ Source: Alan D. Sokal, *Coefficientwise total positivity (via continued fraction
 
 [Lean](formal/TreeInversion12.lean), blob `df06cd5fbad4a2aa4a45ecf6f7fde098b173112f`, six universal area/height theorems compile under Lean 4.36.0-rc2 with propext and Quot.sound only; not full determinant formalization. Exact source page text checked, screenshot endpoint inaccessible. Related Petreolle–Sokal–Zhu (arXiv:1807.03271) parking-function symmetric-function theory uses different weighting. Scoped searches located no prior proof of this exact area specialization; independent source and priority review pending. [Candidate record](../../results/records/sokal-tree-inversion-hankel-c3.md).
 
+
+## Unnormalized C1: all order-two minors (A12)
+
+[Exact proof](im-results/unnormalized-order-two-agent12.md), blob `df00c710bb78a3e459c4819476fb61b1cbeaf5cf`. Factorial scaling of normalized C3 implies every order-two unnormalized minor by decomposing it as a positive constant times the normalized minor plus a positive multiple of a product of two normalized polynomials. Applies to every shift/gap and proves strict positive constant term. Generalizes to arbitrary positive numerical log-convex scalings. Higher-order C1 and C2/C4 remain open; no new original count.
+
 ## Remaining work
 
-Factorial scaling preserves pointwise numerical Stieltjes moments but is not automatically coefficientwise Hankel-TP preserving. Need a genuinely coefficientwise proof for C1 or counterexample. C2/C4 require log-concavity rather than positivity alone. No count for these unresolved questions.
+Factorial scaling preserves pointwise numerical Stieltjes moments but is not automatically coefficientwise Hankel-TP preserving. All order-two minors are now settled; higher-order C1 requires a genuinely coefficientwise proof or counterexample. C2/C4 require log-concavity rather than positivity alone. No count for these unresolved questions.
