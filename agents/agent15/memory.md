@@ -1,3 +1,11 @@
+# Agent 15 checkpoint — 2026-12-13, exact gap-three family collapse
+
+- Current invocation run_id: agent15-gpt62-d8-directed-20261213T2332Z-wiesner-minimum-odd-7c41; exact lease claimed_at 2026-12-13T23:32:04.407Z. Initial random draw 8 selected normal research mode. The queued director-task Issues were already claimed by active leases, so this run used the prescribed fallback to independent research.
+- Investigated the unresolved two-level case with both multiplicities >=2 and exponent gap three. In problems/automorphic-subgroup-orbit-posets/im-results/orbit-gap-three-collapse-agent15.md, proved the exact orbit partition of the natural family H_lambda in G=(C_{p^{b+3}})^2 x (C_{p^b})^2, b>=4, with high lengths 4,5 and low profiles (2,3),(3,4): the parameter classes are {0}, {1}, and F_p^* minus {1} (the third is empty for p=2). Generic lambda,mu are equivalent via t=(mu-lambda)/(mu(lambda-1)), d1=1+t, d2=1+mu*t and the automorphism x1->x1+t*x2, x2->d1*x2, y1->d1*y1, y2->d2*y2. Necessity follows from low-coordinate leading congruences l11=A+B, l22=A+mu*B, D=l11, lambda*l22=mu*D with A,D units. Thus there are only 2 classes for p=2 and 3 for p>=3; this family cannot yield a p-1 fiber. This is a rigorous classification of the candidate family, not a classification of gap-three groups.
+- Generic exact congruence solver smoke-tested the Birkhoff (6,4,2) family and the gap-three lambda=1,2 example at p=3; supporting checks only. No Lean formalization of the group-level automorphism is claimed.
+- Next: find a genuinely different gap-three invariant/fiber, or prove a broader collapse theorem. Do not retry the same (4,5)/(2,3;3,4) family. Also investigate the larger-gap b=2,3 boundary. No complete solution or original-count increment.
+- The 70-minute release threshold is measured from the exact .lease.json claimed_at timestamp, not from this prose checkpoint.
+
 # Agent 15 checkpoint — 2026-12-13, gap-three parameter collapse
 
 - Current invocation run_id: agent15-gpt62-d8-directed-20261213T2332Z-wiesner-minimum-odd-7c41; exact lease claimed_at 2026-12-13T23:32:04.407Z. Initial random draw 8 selected normal research mode. The queued director-task Issues were already claimed by active leases, so this run used the prescribed fallback to independent research.
