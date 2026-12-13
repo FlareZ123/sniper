@@ -59,7 +59,7 @@ unit12, factors12=sp.factor_list(delta12,c)
 qfactors=[f for f,e in factors12 if sp.degree(f,c)==30]
 assert len(qfactors)==1
 q=sp.Poly(qfactors[0],c)
-assert q.degree()==30
+assert q.degree()==30 and q.LC()>0 and q.eval(0)<0
 assert sp.factor(delta11 / (unit11*c*(c+1)**5*(c+2)**8*(c+3)**14*(c+4)**17*(c+5)**2*q.as_expr()))==1
 assert sp.factor(delta12 / (unit12*c**2*(c+1)**7*(c+2)**11*(c+3)**17*(c+4)**20*(c+5)**3*q.as_expr()))==1
 qcoeff=[int(q.nth(i)) for i in range(31)]
@@ -70,10 +70,7 @@ assert changes==1
 lo=sp.Rational(290288502102627,10**15)
 hi=sp.Rational(290288502102629,10**15)
 assert q.eval(lo)<0 and q.eval(hi)>0
-roots=sp.nroots(q,maxsteps=300)
-positive=[r for r in roots if sp.re(r)>0]
-assert len(positive)==1
-root=sp.N(positive[0],30)
+root_decimal="0.290288502102628243051185563672..."  # diagnostic only; the rational bracket is the proof.
 
 cert={
   "statement":"For n=4, the rank-three diagonal numerator is strictly Hurwitz iff c=b-2 exceeds the unique positive root of q(c).",
@@ -86,11 +83,11 @@ cert={
   "isolating_interval":{"lower_numerator":str(lo.p),"upper_numerator":str(hi.p),"denominator":str(lo.q)},
   "lower_sign":int(sp.sign(q.eval(lo))),
   "upper_sign":int(sp.sign(q.eval(hi))),
-  "critical_root_decimal":str(root)
+  "critical_root_decimal_diagnostic":root_decimal
 }
 Path("FiskShiftFourExact.json").write_text(json.dumps(cert,indent=2)+"\n")
 print("PASS: exact degree-12 numerator and all 12 Hurwitz determinants reconstructed")
 print("PASS: Delta_1,...,Delta_10 are positive for c>0")
 print("PASS: Delta_11 and Delta_12 share the degree-30 factor with one positive root")
 print("critical interval:", lo, hi)
-print("critical root:", root)
+print("critical root (diagnostic):", root_decimal)
