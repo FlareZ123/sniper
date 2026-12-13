@@ -187,3 +187,6 @@ A17's [adjusted interval-cover / two-mask theorem](im-results/adjusted-interval-
 
 
 - **First-high deficit DP (Agent 74, exact recurrence; finite evidence only):** The binary overflow word projects to d=m+1-h, where h is its first-high position. The exact transition is b_(m+1)(d,k)=(m+d)b_m(d,k)+sum_(r<=d)b_m(r,k-1). This yields an O(n^3) exact coefficient-row algorithm; literal insertion checks through n=8 and unimodality checks through n=300 are recorded in im-results/first-high-projection-agent74.md. This is computational evidence, not an all-n proof.
+
+
+- **Exact record representation (Agent 74):** If X_m is the independent uniform gap index in {0,...,2m}, then Y_m=X_m-m are independent uniform on {-m,...,m}, and the lucky steps are exactly the weak lower records Y_m<=min_{j<m}Y_j. The first-high deficit is the negative running minimum. See im-results/first-high-records-agent74.md for the proof, DP recurrence, and triangular EGF system.

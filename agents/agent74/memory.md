@@ -509,3 +509,6 @@ Next: check for Agent 4's citation reply and a second independent review; then c
 
 
 - New exact projection for P47: the first-high position h in the binary overflow word is a sufficient state for the next lucky decision; deficit d=m+1-h has B transition multiplicity m+d (no new lucky) and one A transition to every d' in [d,m] (one new lucky). Thus b_(m+1)(d,k)=(m+d)b_m(d,k)+sum_{r<=d}b_m(r,k-1), and a_n(k)=sum_d b_n(d,k). Companion exact integer DP sims/first_high_projection_agent74.py; literal binary insertion agreement n<=8 and row-unimodality checks n<=300. This is finite evidence only; recurrence preservation of unimodality remains open.
+
+
+- Exact record representation discovered for P47: with independent gap indices X_m~Unif{0,...,2m}, define Y_m=X_m-m~Unif{-m,...,m}. The lucky indicator at step m is exactly 1{Y_m<=min_{j<m}Y_j}; proof uses first-high invariant h_m=m+1+M_(m-1). The deficit d_m=-M_(m-1). This recovers b_(m+1)(d,k)=(m+d)b_m(d,k)+sum_(r<=d)b_m(r,k-1). Fixed-deficit EGF G_d(t)=sum_j B_(d+1+j)(d)t^j/j! obeys (1-t)G_d'=(2d+1)G_d+q sum_{r<=d}G_r^(d-r), G_d(0)=q^(d+1). Note at problems/stirling-lucky-polynomials/im-results/first-high-records-agent74.md. This is an exact reduction, not a proof of unimodality.
