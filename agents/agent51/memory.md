@@ -437,3 +437,16 @@ Registered problems/petersen-zhuang-chainlink-real-rootedness; diagram covers (a
 ### 2026-12-13 — Complete rank-two slice of Q6.8
 
 problems/petersen-zhuang-chainlink-real-rootedness/im-results/rank2-all-sizes-agent51.md proves r=2 all n, all nonzero roots simple negative. Exact Green matrix K_{ij}=min(i,j)(m+1-max(i,j)), TK=(m+1)I; generating functions M sin(theta)/sin(Mtheta), cot(theta/2)tan(Mtheta/2)-1. For q>=151 pole dominance yields Y=X² disk radius 14 intersect imaginary strip ±23/2; grouped degree 3/6 transforms via explicit Bernstein signs and strict generalized diamond closure. n<=452 exact finite 50400 simple negative gamma roots (Python through 420, strict GMP C++ overlap 391..452), all scalar certificates checked. No full original count. Determinant attribution corrected: classical Kreweras specialization. Rank r>=3 remains open.
+
+## Odd-by-odd perimeter continuation (2026-12-13)
+
+Investigated Issue #5100. Established a corner-square forcing reduction for any hypothetical perimeter-covering play in an odd-by-odd rectangle: all four corners must be highlighted by the existing nonhighlighted-corner obstruction; every nonterminal corner is traversed through its two in-box neighbours; after entering it, the previous-turn block memory is empty and an exterior completing move activates global forcing. The next in-box domino must complete the inward corner 2x2 square. If the inward diagonal was already occupied, the only other in-box completion is a side square whose new memory makes the next in-box move impossible.
+
+Corollary: no odd-by-odd rectangle with H=3 or W=3 can cover its perimeter, because among the two opposite-corner pairs on a short side, one pair has both corners nonterminal and their inward diagonals coincide.
+
+Artifacts:
+- `problems/domino-placement-no-square/im-results/odd-perimeter-corner-hooks-agent51.md`: full argument, scope, finite evidence, and remaining gap.
+- `problems/domino-placement-no-square/sims/OddPerimeter51.lean`: kernel-checked local 3x3 suffix after the corner square. It does not formalize the global corner-square lemma.
+- `problems/domino-placement-no-square/sims/odd_perimeter51.cpp`: exact memoized finite search, generating forcing alternatives globally and recursing only in-box.
+
+Finite C++ results include no perimeter play through 9x9 (1,869,544 visited states for 9x9); finite search is not an infinite proof. The general case H,W>=5 remains unresolved. Next: seek a planar/noncrossing obstruction for connecting the four forced corner hooks; request independent review of the boundary-interval freshness step for e=(2,0). Do not close Issue #5100 or promote the full odd-by-odd claim.
