@@ -40,7 +40,13 @@ function inspectPortfolioSyntax(content, countSummary=null) {
     if(!row.endsWith("|")||!first){add("row-shape",i,{label,...repairHint});continue;}
     if(offsets.length!==4){
       // Literal unescaped delimiters, not guesses about which to escape.
-      add("unescaped-pipes",i,{label,count:offsets.length,expected:4,
+      const compactPrefix=compact&&row.endsWith(" |")&&/^\| (\[[^\]\r\n]+\]\([a-z0-9][a-z0-9-]*\/README\.md\)) \| (Open for research|Awaiting verification) \| /.exec(row);
+      const thirdCellRepair=compactPrefix&&offsets.length>4&&offsets.length<=20&&
+        offsets.filter(offset=>offset<compactPrefix[0].length).length===3&&
+        offsets.at(-1)===row.length-1&&row.slice(compactPrefix[0].length,-2).trim()?
+        {possibleThirdCellPipeRepair:{expectedOffsets:offsets.slice(3,-1),
+          helper:"repairCompactThirdCellPipes (confirm every extra pipe is evidence text)",confirmationRequired:true}}:{};
+      add("unescaped-pipes",i,{label,count:offsets.length,expected:4,...thirdCellRepair,
         delimiters:offsets.slice(0,10).map(offset=>({offset,context:row.slice(Math.max(0,offset-28),offset+29)}))});
     }else if(offsets[3]!==row.length-1||first[0].length>offsets[1]){
       add("misplaced-delimiter",i,{label,...repairHint});
@@ -744,6 +750,13 @@ async function testCheckpointPreflight(){
   const compactPrefix="**1 open research dossiers · 0 complete candidates awaiting verification.**\n\n";
   const duplicateRow=valid.split("\n")[2].replace("[Sample]","[Sample companion]").replace("d\\|M","other question")+"\n";
   const compactValid=compactPrefix+valid.replace(" | Candidate | "," | Open for research | ").replace("d\\|M","Candidate d\\|M"),compactDuplicate=compactValid+duplicateRow;
+  const badCompact=compactValid.replace("d\\|M","3|M and |T|");
+  const repairLead=inspectPortfolioSyntax(badCompact)[0];
+  req(repairLead.kind==="unescaped-pipes"&&repairLead.possibleThirdCellPipeRepair?.confirmationRequired===true&&
+    repairLead.possibleThirdCellPipeRepair.expectedOffsets.length===3&&
+    !inspectPortfolioSyntax(invalid)[0].possibleThirdCellPipeRepair&&
+    !inspectPortfolioSyntax(badCompact.replace("[Sample]","[Sample|x]"))[0].possibleThirdCellPipeRepair,
+    "bounded exact third-cell repair lead only for known compact prefix; defect retained");
   const duplicate=inspectPortfolioSyntax(compactDuplicate);
   req(duplicate.length===1&&duplicate[0].kind==="duplicate-compact-dossier"&&duplicate[0].slug==="sample"&&duplicate[0].firstLine===5&&duplicate[0].line===6,"duplicate dossier detected despite different row label");
   req(inspectPortfolioSyntax(valid+duplicateRow).length===0,"historical multi-question table remains permitted");

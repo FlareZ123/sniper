@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts,portfolioRowWithEvidence,appendPortfolioEvidence,repairPortfolioAppendedEvidence} = require('./connector_portfolio_edit.js');
+const {compactThirdCellPipePlan,repairCompactThirdCellPipes,editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts,portfolioRowWithEvidence,appendPortfolioEvidence,repairPortfolioAppendedEvidence} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -239,4 +239,36 @@ console.log("17 exact directory-link repair checks passed.");
     [()=>repairPortfolioAppendedEvidence(broken,[{closedRow:a+" extra",trailingText:trailingA},selB]),/three-column row/]
   ]){rejectRepair(fn,re);checks++;}
   console.log(checks+" appended-evidence construction and exact repair checks passed.");
+}
+
+
+// Compact rows rejected in two 13 Dec research-checkpoint runs contained
+// mathematical bars in the third cell, not a changed statement or status.
+{
+  const header="| Problem | Status | Current result / next obligation |";
+  const marker="**1 open research dossiers · 1 complete candidates awaiting verification.**";
+  const a="| [A](a/README.md) | Open for research | rank-one 3|M; prior \\\\|G. |";
+  const b="| [B](b/README.md) | Awaiting verification | stable core |T|<=R; existing \\|S\\|. |";
+  const raw=[marker,"",header,"|---|---|---|",a,b,""].join("\n");
+  const p=compactThirdCellPipePlan(a),q=compactThirdCellPipePlan(b);
+  const x={row:a,expectedOffsets:p.offsets},y={row:b,expectedOffsets:q.offsets};
+  // Derive the exact expected edits from the selected positions, not a rewrite.
+  const escapeAt=(row,offsets)=>offsets.slice().reverse().reduce((s,i)=>s.slice(0,i)+"\\"+s.slice(i),row);
+  const wanted=raw.replace(a,escapeAt(a,p.offsets)).replace(b,escapeAt(b,q.offsets));
+  if(p.offsets.length!==2||q.offsets.length!==2||repairCompactThirdCellPipes(raw,[x,y])!==wanted||
+     repairCompactThirdCellPipes(raw.replaceAll("\n","\r\n"),[y,x])!==wanted.replaceAll("\n","\r\n"))
+    throw Error("Exact compact repair changed unselected bytes or parity");
+  for(const [fn,re] of [
+    [()=>repairCompactThirdCellPipes(raw,[x]),/Portfolio line/],
+    [()=>repairCompactThirdCellPipes(raw,[x,{...y,expectedOffsets:q.offsets.slice(1)}]),/Confirm every/],
+    [()=>repairCompactThirdCellPipes(raw,[x,{...y,expectedOffsets:[...q.offsets].reverse()}]),/Confirm every/],
+    [()=>repairCompactThirdCellPipes(raw,[x,x,y]),/Duplicate repair/],
+    [()=>repairCompactThirdCellPipes(raw.replace(marker,""),[x,y]),/compact unfinished-work/],
+    [()=>repairCompactThirdCellPipes(raw.replace(a,a+" changed"),[x,y]),/found 0/],
+    [()=>compactThirdCellPipePlan(b.replace("[B]","[B|C]")),/Unexpected pipe/],
+    [()=>compactThirdCellPipePlan(b.replace("Awaiting verification","Other")),/canonical dossier link/],
+    [()=>compactThirdCellPipePlan(b.slice(0,-2)),/standard-spaced/],
+    [()=>compactThirdCellPipePlan(escapeAt(b,q.offsets)),/1..16/]
+  ]) rejectRepair(fn,re);
+  console.log("Compact third-cell literal repair and refusal checks passed.");
 }

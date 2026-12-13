@@ -319,4 +319,37 @@ function repairPortfolioAppendedEvidence(portfolio,selections) {
   return repaired;
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts,portfolioRowWithEvidence,appendPortfolioEvidence,repairPortfolioAppendedEvidence};
+// Exact compact third-cell repair. Plan the raw cells from the known compact
+// prefix, then require explicit confirmation of every extra pipe offset.
+// This helper does not publish or infer mathematical intent.
+function compactThirdCellPipePlan(row) {
+  if(typeof row!=="string"||/[\r\n]/.test(row)||!row.endsWith(" |"))
+    throw Error("Supply one exact standard-spaced compact row");
+  const prefix=/^\| (\[[^\]\r\n]+\]\([a-z0-9][a-z0-9-]*\/README\.md\)) \| (Open for research|Awaiting verification) \| /.exec(row);
+  if(!prefix)throw Error("Expected exact canonical dossier link and compact status");
+  const offsets=[...row.matchAll(/(\\*)\|/g)].filter(m=>m[1].length%2===0).map(m=>m.index+m[1].length);
+  if(offsets.filter(i=>i<prefix[0].length).length!==3||offsets.at(-1)!==row.length-1)
+    throw Error("Unexpected pipe in first two cells or closing delimiter");
+  const cells=[prefix[1],prefix[2],row.slice(prefix[0].length,-2)];
+  const extra=offsets.slice(3,-1);
+  if(!cells[2].trim()||extra.length<1||extra.length>16)
+    throw Error("Require 1..16 unescaped third-cell pipes and nonempty evidence");
+  return {cells,offsets:extra};
+}
+
+function repairCompactThirdCellPipes(portfolio,selections) {
+  if(typeof portfolio!=="string"||!/^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |\r?$)/m.test(portfolio))
+    throw Error("Require the compact unfinished-work portfolio");
+  if(!Array.isArray(selections)||selections.length<1||selections.length>16)
+    throw Error("Supply 1..16 exact row and offset selections");
+  const cells=selections.map(selection=>{
+    const {row,expectedOffsets}=selection??{};
+    const plan=compactThirdCellPipePlan(row);
+    if(!Array.isArray(expectedOffsets)||expectedOffsets.length!==plan.offsets.length||expectedOffsets.some((x,i)=>x!==plan.offsets[i]))
+      throw Error("Confirm every exact third-cell pipe offset; no delimiter intent inferred");
+    return plan.cells;
+  });
+  return repairPortfolioRowsFromCells(portfolio,cells);
+}
+
+if (typeof module !== 'undefined') module.exports = {compactThirdCellPipePlan,repairCompactThirdCellPipes,editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts,portfolioRowWithEvidence,appendPortfolioEvidence,repairPortfolioAppendedEvidence};
