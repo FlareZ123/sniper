@@ -46,6 +46,33 @@ theorem bull_plus_isolate_no_true_twins : NoTrueTwins bullPlusIsoAdj := by
     | exact ⟨.a, by decide, by decide, by decide⟩
     | exact ⟨.b, by decide, by decide, by decide⟩
 
+inductive BullPlus3IsoV | bull (v : BullV) | i0 | i1 | i2 deriving DecidableEq, Repr
+
+def bullPlus3IsoAdj : BullPlus3IsoV -> BullPlus3IsoV -> Bool
+  | .bull u, .bull v => bullAdj u v
+  | _, _ => false
+
+theorem bull_plus_three_isolates_no_true_twins : NoTrueTwins bullPlus3IsoAdj := by
+  intro u v huv hadj
+  cases u with
+  | bull u =>
+    cases v with
+    | bull v =>
+      have huv' : u ≠ v := by
+        intro h
+        apply huv
+        cases h
+        rfl
+      have hadj' : bullAdj u v = true := by simpa [bullPlus3IsoAdj] using hadj
+      obtain ⟨w, hwu, hwv, hdiff⟩ := bull_no_true_twins u v huv' hadj'
+      exact ⟨.bull w, by simpa using hwu, by simpa using hwv, by simpa [bullPlus3IsoAdj] using hdiff⟩
+    | i0 => simp [bullPlus3IsoAdj] at hadj
+    | i1 => simp [bullPlus3IsoAdj] at hadj
+    | i2 => simp [bullPlus3IsoAdj] at hadj
+  | i0 => cases v <;> simp [bullPlus3IsoAdj] at hadj
+  | i1 => cases v <;> simp [bullPlus3IsoAdj] at hadj
+  | i2 => cases v <;> simp [bullPlus3IsoAdj] at hadj
+
 def BlowAdj {n : Nat} (E : Fin n -> Fin n -> Bool)
     (x y : Fin n × Nat) : Bool :=
   if x.1 = y.1 then decide (x.2 ≠ y.2) else E x.1 y.1
@@ -151,6 +178,12 @@ theorem bull_plus_isolate_copy_projects_from_clique_blowup {n : Nat}
     IsInducedBaseEmbedding bullPlusIsoAdj E (fun i => (f i).1) :=
   clique_blowup_embedding_projects_base bullPlusIsoAdj E bull_plus_isolate_no_true_twins f hEmb
 
+theorem bull_plus_three_isolates_copy_projects_from_clique_blowup {n : Nat}
+    (E : Fin n -> Fin n -> Bool) (f : BullPlus3IsoV -> Fin n × Nat)
+    (hEmb : IsInducedEmbedding bullPlus3IsoAdj E f) :
+    IsInducedBaseEmbedding bullPlus3IsoAdj E (fun i => (f i).1) :=
+  clique_blowup_embedding_projects_base bullPlus3IsoAdj E bull_plus_three_isolates_no_true_twins f hEmb
+
 def BlowIndependent {V : Type} [DecidableEq V] {n : Nat}
     (E : Fin n -> Fin n -> Bool) (f : V -> Fin n × Nat) : Prop :=
   Function.Injective f /\ forall i j, i ≠ j -> BlowAdj E (f i) (f j) = false
@@ -202,10 +235,12 @@ theorem clique_blowup_independent_lifts {V : Type} [DecidableEq V] {n : Nat}
 
 #print axioms bull_no_true_twins
 #print axioms bull_plus_isolate_no_true_twins
+#print axioms bull_plus_three_isolates_no_true_twins
 #print axioms clique_blowup_embedding_projects
 #print axioms clique_blowup_embedding_projects_base
 #print axioms bull_copy_projects_from_clique_blowup
 #print axioms bull_plus_isolate_copy_projects_from_clique_blowup
+#print axioms bull_plus_three_isolates_copy_projects_from_clique_blowup
 #print axioms clique_blowup_independent_projects
 #print axioms clique_blowup_independent_lifts
 
