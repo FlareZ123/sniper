@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -94,6 +95,34 @@ class PlanTests(unittest.TestCase):
         self.put('problems/a/Target.lean', 'import Lean\n')
         req = self.commit()
         with self.assertRaisesRegex(ValueError, 'standalone'):
+            plan(self.root, req, lean=LEAN)
+
+    @unittest.skipUnless(LEAN, 'Lean unavailable')
+    def test_gzip_dependency_closure_and_collision(self):
+        self.put('problems/a/Base.lean', 'import Lean\n')
+        base = self.root / 'problems/a/Base.lean'
+        target = self.root / 'problems/a/Target.lean.gz'
+        target.write_bytes(gzip.compress(b'import Base\n', mtime=0))
+        req = self.commit('problems/a/Target.lean.gz')
+        normalized, graph = plan(self.root, req, lean=LEAN)
+        self.assertEqual([m['source'] for m in normalized['modules']],
+                         ['problems/a/Base.lean', 'problems/a/Target.lean.gz'])
+        self.assertEqual(normalized['modules'][-1], req['target'])
+        self.assertEqual(graph['local_dependencies'], {'Target': ['Base'], 'Base': []})
+        self.assertEqual(graph['source_bytes'], len(b'import Lean\nimport Base\n'))
+        self.assertEqual(graph['stored_source_bytes'], base.stat().st_size + target.stat().st_size)
+        sibling = self.root / 'problems/a/Base.lean.gz'
+        sibling.write_bytes(gzip.compress(base.read_bytes(), mtime=0))
+        req = self.commit('problems/a/Target.lean.gz')
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            plan(self.root, req, lean=LEAN)
+        base.unlink()
+        req = self.commit('problems/a/Target.lean.gz')
+        normalized, _ = plan(self.root, req, lean=LEAN)
+        self.assertEqual(normalized['modules'][0]['source'], 'problems/a/Base.lean.gz')
+        sibling.write_bytes(b'bad gzip')
+        req = self.commit('problems/a/Target.lean.gz')
+        with self.assertRaisesRegex(ValueError, 'gzip source archive'):
             plan(self.root, req, lean=LEAN)
 
     @unittest.skipUnless(LEAN, 'Lean unavailable')
