@@ -4,21 +4,21 @@
 
 ## Statement
 
-Let G be a finite abelian group, H a cyclic subgroup (of arbitrary order, not necessarily prime), Q=G/H, and pi:G -> Q. Let A,B be nonempty sets, pi(A)=Q, and suppose pi restricted to B is injective. If D=A+B is aperiodic and c=min_y |D_y|, then
+Let G be a finite abelian group, H a cyclic subgroup (of arbitrary order, not necessarily prime), Q=G/H, and pi:G -> Q. Let A,B be arbitrary nonempty sets, and suppose pi restricted to B is injective. If D=A+B is aperiodic and c=min_y |D_y|, then
 
     sum_y min(c+1, |D_y|) >= sum_x min(c, |A_x|) + |B|-1.       (CT)
 
-Here X_x denotes X intersect pi^{-1}(x). No split-extension, coprimality, full-projection requirement on B, or aperiodicity of the individual minimum fibres is needed.
+Here X_x denotes X intersect pi^{-1}(x). No split-extension, coprimality, full-projection requirement on either summand, or aperiodicity of the individual minimum fibres is needed. The omission of full projection on A is a strengthening of the initial posted version.
 
 This extends the singleton-fibre sector of [capped partial prime fibres](capped-partial-prime-fiber-agent25.md) beyond prime kernels. The general composite-kernel assertion with nontransversal B is FALSE, even when both projections are full: in C12, H=<3> of order 4, A=B={0,1,2,6,7}, D={0,1,2,3,4,6,7,8,9}, with fibre sizes (4,3,2) and trivial translation stabilizer. The left side is 8, the right side is 9. Thus an unrestricted extension would not be a valid BGGH extraction lemma.
 
 ## 1. Failure, clipping, and minimum-shape components
 
-Put q=|Q|, M=pi(B), m=|B|=|M|, Y={y:|D_y|=c}, f=q-|Y|, and u=qc-sum_x min(c,|A_x|). If (CT) fails, then
+If c=0, the left side is |pi(D)|, at least |pi(B)|=|B| by a translate from any point of A, whereas the right side is |B|-1. Hence assume c>=1. Put q=|Q|, M=pi(B), m=|B|=|M|, Y={y:|D_y|=c}, f=q-|Y|, and u=qc-sum_x min(c,|A_x|). If (CT) fails, then
 
     f+u < m-1.                                                   (1)
 
-Since f<m, for every x some y=x+pi(b) is minimum. The corresponding translate of A_x lies in a size-c fibre, so |A_x|<=c and u=qc-|A|. In particular every A fibre is nonempty and c<h=|H| (c=h would make D=G, or G trivial, in which case failure is impossible).
+Since f<m, for every x some y=x+pi(b) is minimum. The corresponding translate of A_x lies in a size-c fibre, so |A_x|<=c and u=qc-|A|. Empty A fibres are permitted; each costs c units of u. We also have c<h=|H| (c=h would make D=G, or G trivial, in which case failure is impossible).
 
 Translate B to contain 0, translating D too, and let Q0=<M-M>=<M>. Work within each quotient coset of Q0, translating the corresponding A and D components by a common lift to G0=pi^{-1}(Q0). Write q0=|Q0|, f_i=# nonminimum output labels, u_i=q0*c-|A_i|. Thus sum_i f_i=f, sum_i u_i=u. In that component consider the bipartite graph on left and right copies of Q0 with x--y iff y-x in M. It is m-regular. Delete the left labels with |A_x|<c (at most u_i), and the f_i nonminimum right labels. The remaining graph is connected: every surviving vertex has a surviving neighbor since fewer than m vertices were deleted. If disconnected, partition its components into two nonempty groups with left and right sets X_1,Y_1 and X_2,Y_2; all four are nonempty. Both cross differences Y_2-X_1 and Y_1-X_2 avoid M. For the stabilizer K of either cross difference, K is proper and M meets at least two K-cosets (M-M generates Q0). The quantity beta(K)=|M+K|-|K| is >=max(m-|K|,|K|)>=m/2. Kneser and avoidance of M+K give |X_1|+|Y_2|<=q0-beta(K_1) and |X_2|+|Y_1|<=q0-beta(K_2). Summing forces at least m deletions, contradiction.
 
@@ -100,6 +100,6 @@ By (1), g_A^*+g_B^*<j-1; in particular j>=2. Every occupied L-coset of A contain
 
 ## 5. Scope, diagnostics, and research use
 
-The proof provides a new reusable Schur-product bridge: a small capped output forces a one-orbit multiplier algebra, the small dimension budget forces its graded saturation rank to be one, and this induces actual subgroup cosets even for periodic local shapes. It is not a proof for noncyclic H (the full-fibre Vandermonde rank requires a faithful character of H), and it does not extend to arbitrary B, as the explicit C12 counterexample shows. It applies to the earlier BGGH partial-center extraction when the larger half projects fully and the smaller half is a transversal modulo a cyclic kernel, after replacing B by -B for difference supports. It removes the prime-kernel restriction in exactly that regime; it does not assert that every minimum counterexample admits such an extraction.
+The proof provides a new reusable Schur-product bridge: a small capped output forces a one-orbit multiplier algebra, the small dimension budget forces its graded saturation rank to be one, and this induces actual subgroup cosets even for periodic local shapes. It is not a proof for noncyclic H (the full-fibre Vandermonde rank requires a faithful character of H), and it does not extend to arbitrary B, as the explicit C12 counterexample shows. It applies to the earlier BGGH partial-center extraction whenever the smaller half is a transversal modulo a cyclic kernel, after replacing B by -B for difference supports. It removes both the prime-kernel and full-projection restrictions in exactly that regime; it does not assert that every minimum counterexample admits such an extraction.
 
 Exact exhaustive integer diagnostics in C16 and C4 x C4, with cyclic order-four kernel, full A projection and all nonempty transversal B, gave respectively 20,563,712 and 18,041,088 aperiodic A+B pairs and zero failures. These are diagnostics, not the proof. [C++17 replay](../sims/CyclicTransversal25.cpp) regenerates these two counts. No Lean end-to-end formalization of this complex-linear/group theorem is claimed. Independent review and scoped external priority are required; original problem count unchanged.
