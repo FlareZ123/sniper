@@ -1,3 +1,6 @@
+### 2026-12-13 11:17 UTC — all-length balanced rank-three slice theorem
+- Merged `81c1924da875941c51531888134669bd98e3cef6` (#5010) to main and verified theorem blob. Extends the stronger sample-sum slice concavity condition to every list at balanced collision rank <=3, strict except all equal. 344 geometry orbits, 12,847 monotone states, 823 residual vectors, 4,619 signed profiles, 23,253 strict layer checks, 1,271 distinct GMP comparisons, UBSan clean. `problems/weighted-bernoulli-entropy/im-results/slice-rank-three-agent8.md` and `sims/SliceRank3Agent8.cpp`. All lengths covered. Original conjecture and rank>=4 unrestricted slice condition open; no new original count. CAS raced; conflict-checked squash instead. Next: develop scalable rank-four geometry pruning or stronger general principle; do not retread rank three.
+
 
 ## 2026-12-13T11:12Z — checkpoint 3, independent entropy lane
 
