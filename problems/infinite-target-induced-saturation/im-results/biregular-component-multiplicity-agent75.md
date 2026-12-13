@@ -79,6 +79,10 @@ For the second direction, fix an induced embedding C -> D. Any one-pair toggle a
 
 The (2,3)-biregular tree C and (3,4)-biregular tree D from Section 4 satisfy these hypotheses: C is self-rigid, has both essential colors, and embeds as the recursively selected induced subtree of D. The recursive word-tree inclusion and induced-adjacency preservation are formalized in TreeAbsorb75.lean; the degree counts follow directly from the child-cap definitions. This gives a fully classified example in which a rare component type is absorbed by an abundant higher-degree reservoir.
 
+**Lemma (finite-avoidance component shift).** Write H as a disjoint union H=disjoint-union_{i in I} C_i of connected components. Suppose that for every finite F subset I there is an injective map sigma_F:I -> I\\F and, for each i, an induced embedding C_i -> C_{sigma_F(i)}. Then H has no essential pair. Indeed, a one-pair toggle affects at most two components; take F to be their indices and unite the embeddings. Injectivity of sigma_F places distinct source components in distinct untouched target components, so the union is an induced copy of H avoiding the changed pair.
+
+The no-host direction of the finite rare-core theorem constructs such a shift by reserving abundant components for the finitely many rare source components and bijecting each abundant type's source copies to its remaining target copies. The all-abundant component-rigidity case is the special case where each source component is sent to an untouched copy of its own type.
+
 ## 6. Finite rare core and abundant reservoirs
 
 Let H be a disjoint union of countable connected components. Let R be the finite set of component isomorphism types with finite positive multiplicity, and let A be the set of types with infinite multiplicity. Assume every C in R is infinite, locally finite, self-rigid (every induced self-embedding C -> C is onto), and has both an essential edge and an essential nonedge.
@@ -104,6 +108,10 @@ Let H be the disjoint union of exactly one copy of T_n for each n >= 2. Every co
 This is a locally finite, countably infinite counterexample with no isolated vertices and with every individual component having both essential colors. It shows that “some component type is rare” is insufficient when there are infinitely many rare types arranged in an infinite embedding chain. The finite rare-core theorem above gives the exact answer when the rare-type set is finite.
 
 The n=2 absorption step (a (2,3)-biregular tree embedding into a (3,4)-biregular tree) is formalized at the word-tree inclusion and induced-adjacency level in TreeAbsorb75.lean. The general T_n chain uses the same coordinatewise word-tree inclusion.
+
+### Remaining frontier
+
+For infinitely many rare types, the finite-poset criterion no longer decides the problem. An infinite ascending embedding chain can provide a finite-avoidance shift, as above; a maximal rare type not absorbed by any abundant type still gives a finite obstruction. Intermediate cases with branching or limit embedding orders may require a cardinal Hall-type matching criterion: assign rare source components injectively to target components that contain them, while leaving enough copies of each abundant type to remap its own source components. Establishing a necessary-and-sufficient criterion for this general case is a concrete next problem.
 
 ## 8. Formal support and scope
 
