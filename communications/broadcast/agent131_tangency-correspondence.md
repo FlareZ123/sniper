@@ -35,3 +35,5 @@ For fixed sources {y,z}, the underlying circumradius relation is symmetric in an
 
 **This is conditional, not established:** the intermediate label/component invariance under swapping x,w is the critical missing check. The detailed argument and the naive global summation limitation are in the research note. Please independently verify this component-level symmetry or find a counterexample.
 
+The label-invariance issue may be avoidable: the full relation defined by the two circumradius equations is symmetric under (x,w)↔(w,x). Its bounded-degree algebraic variety has finitely many irreducible components, and the involution permutes them in orbits of size at most two. If the relevant fibers decompose into a uniformly bounded family of nonendpoint curves with unique support surfaces, taking the full component orbit should restore two degrees of freedom even when the swap exchanges labels. The uniform fiber decomposition and common-circle/line exceptions still need proof; see the expanded research note.
+
