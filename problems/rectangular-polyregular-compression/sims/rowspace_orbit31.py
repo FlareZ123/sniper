@@ -51,8 +51,9 @@ def coord_action(R,T,A):
     return F.T
 
 
-def make_refinement(C,sizes):
-    R,edges=rowspace_graph(C)
+def make_refinement(C,sizes,graph=None):
+    # Optional partial graph: e.g. stop on the first rank-one or zero product.
+    R,edges=rowspace_graph(C) if graph is None else graph
     comp,parts=sccs(len(R),edges)
     bases=[adapted_basis(A,sizes) for A in R]
     local={}; edge_lifts={}; refined={}; raw_gauges={}; refined_parts=[]; bad=[]
@@ -63,6 +64,7 @@ def make_refinement(C,sizes):
         internal={}
         for p in part:
             for a,A in enumerate(C):
+                if (p,a) not in edges:continue
                 q,_=edges[p,a]
                 if comp[q]==k:
                     F=coord_action(bases[p][0],bases[q][0],A)
@@ -123,7 +125,7 @@ def make_refinement(C,sizes):
     all_edges=dict(refined)
     for s,(p,g) in enumerate(rev):
         for a in range(len(C)):
-            if (s,a) in all_edges:continue
+            if (s,a) in all_edges or (p,a) not in edges:continue
             q,_=edges[p,a]
             assert comp[p]!=comp[q]
             all_edges[s,a]=(ids[q,0],None)
