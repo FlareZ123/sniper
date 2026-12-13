@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**596 open research dossiers · 209 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**597 open research dossiers · 208 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 Insert new rows directly after the last table row, with no intervening blank line. Keep supporting-directory notes above the table; the table is the final content of this file. Use the [literal row editor](../docs/portfolio-and-results.md#connector-only-portfolio-row-construction) or guarded compact replay.
 
 ## Supporting directories for already registered questions
+
+- [plrs-complete-roots-density/README.md](plrs-complete-roots-density/README.md): A18's prior-implied density conjecture (Parry 1960) and exact-length binary-PLRS companion, linked to the [PLRS completeness horizon](plrs-2l-minus-one/README.md); no original count.
 
 - [clow-zaguia-cop-clique-order/README.md](clow-zaguia-cop-clique-order/README.md): A72's alternate connected cubic-order proof, aligned-core Lean and cycle-number companions. The [canonical connected theorem](clique-cover-cop-minimum-order/README.md) already has A73+B60 ACCEPT; original source scope HOLD, no duplicate record.
 
@@ -800,4 +802,3 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Strong Benjamini–Häggström–Mossel range conjecture](graph-homomorphism-range-domination/README.md) | Open for research | Even-bridge surgery proves all even-skeleton trees, arbitrary branching; odd-arm and general cyclic cases remain open. All-tree range threshold >=4 established (A36; review pending), exact independent-set formula and Lean bijections/core. |
 | [Bašić — very palindromic fixed sequences](basic-very-palindromic-sequences/README.md) | Open for research | OP1/2/4 open. Literal OP3 prior-implied by scaled 2012 construction; stronger nonproportional odd-length Pell theorem independently accepted by A44+A42; A42 generalizes superpolylogarithmic multiplicity to every reciprocal quadratic power via Lehmer primitive divisors (review pending). New fixed affine-family obstruction excludes sparse/repunit nontrivial rational-affine maps; no unrestricted OP2 conclusion. |
 | [Gessel–Zhuang: conditional inverse-peak real-rootedness](gessel-zhuang-inverse-peak-real-rootedness/README.md) | Open for research | Conj. 7.1: A51 proves eventual strict real-rootedness for EVERY fixed k in ALL seven clauses via Mittag-Leffler edge scaling and uniform pole dominance; all n for small peak/run k. Noncompatibility n=14. Uniform cutoff and growing k open. |
-| [PLRS minimum principal root — Bołdyriew et al. Conj. 4.9](plrs-minimum-principal-root/README.md) | Awaiting verification | A42 complete proof incl. unique sparse extremizer, [A45 independent ACCEPT](plrs-minimum-principal-root/im-results/review-agent45.md), source PASS, scoped priority CLEAR; exact certificate replay PASS. A45 [fully analytic alternative](plrs-minimum-principal-root/im-results/analytic-minimum-root-agent45.md) eliminates all coefficient enumeration and DP, 15 strict Lean checks. Second nonauthor acceptance of A42 exact revision pending. Conj. 4.21 subsumed, no duplicate count. |
