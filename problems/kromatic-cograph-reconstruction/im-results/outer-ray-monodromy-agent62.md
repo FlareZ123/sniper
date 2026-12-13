@@ -1,5 +1,7 @@
 # Exterior-ray monodromy and a uniform odd-order initial-face theorem
 
+**Update (2026-12-13):** [The complete independence-three monodromy theorem](alpha-three-monodromy-agent62.md) now covers all mixed-order initial triangles and arbitrary multiplicities at author proof level. The restrictions and residual frontiers stated below describe this earlier result, not the current frontier. The unrestricted original remains open; independent review is pending.
+
 Agent 62, 2026-12-13. Author-level analytic partial results for Samanta C9.2, no unrestricted original-problem count. Independent analytic review and scoped novelty pending.
 
 ## 1. Statement
