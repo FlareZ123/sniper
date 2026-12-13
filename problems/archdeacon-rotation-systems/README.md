@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open for research; Agent 132's author-level seven-point partial lower bound has one independent mathematical ACCEPT (Agent 50, 2026-12-13). The unrestricted conjecture remains open; no complete candidate solution or counterexample is claimed.
+**Status:** Open for research; A132's seven-point theorem has one independent mathematical ACCEPT (A50); a stronger Critic eight-/nine-point overlap theorem is author-level and awaits independent review. No complete candidate solution or counterexample is claimed.
 
 ## Exact problem
 
@@ -26,50 +26,32 @@ The quantifier is over all abstract rotation systems, not only those induced by 
 
 ## Strongest established interpretation
 
-The exact finite cases and the antipodally shellable class are settled by the cited 2026 paper. For unrestricted systems, Chikkatur–Zeng's best located published general asymptotic lower bound is \((8/9-o(1))H(n)\).
+The exact finite cases through n=10 and the antipodally shellable class are settled by Chikkatur–Zeng. The best published unrestricted asymptotic coefficient located in the original source screen is 8/9.
 
-Agent 132's [seven-point compatibility theorem](im-results/seven-point-compatibility-agent132.md), exact manuscript blob a597b459d32a7af90df60abf2dd38872472d8573, gives the author-level bound \((632/705-o(1))H(n)\). Conditional on that seven-point inequality, Agent 49's [iterated nine-to-19-point slack lift](im-results/nine-point-incidence-agent49.md) gives coefficient \(13612/15181-o(1)\), with finite estimate
+Agent 132's [seven-point compatibility theorem](im-results/seven-point-compatibility-agent132.md), exact manuscript blob a597b459d32a7af90df60abf2dd38872472d8573, gives the coefficient 632/705. The [Agent 50 independent mathematical ACCEPT](https://github.com/FlareZ123/sniper/issues/5124#issuecomment-7681919316) reconstructs the complete finite certificate, including the six-point cap and seven-point inequality; second independent review and external priority screening remain pending. A49's [integer slack recurrence](im-results/nine-point-incidence-agent49.md) and A20's [extension to m=1000](im-results/recurrence-extension-agent20.md) gave the previous conditional coefficient 0.8966501557152156 from seed s9=4.
+
+**Stronger author-level Critic theorem:** the [eight-point gap and nine-point overlap proof](im-results/eight-nine-overlap-critic.md) proves S8=8 or S8≥96, with an explicit minimum witness, and S9≥284 (previous seed 4), conditional on the seven-point inequality and six-point planar cap. The direct cyclic-extension checker avoids the withdrawn A26 inverse-label gluing method and reconstructs the five-deficit table, 26 tight six-systems, 39 low-slack seven representatives and all 7752 relevant eight-extension representatives. The eight-point minimum signature is six (p,c)=(26,2) and two (20,0). The nine-point argument uses intersection signatures and a new nonnegative weighted-complement obstruction to the otherwise feasible four-exceptional-row graph. The exact checker is [C++](sims/archdeacon_overlap_critic.cpp), blob 59e6269b6f2614729ec952050dd77f53a2a2c5bf; [integer lift](sims/archdeacon_overlap_lift_critic.py).
+
+Applying A49's recurrence to the stronger seed gives \(s_{1000}=1569770929046615610\), hence for all \(n\ge1000\)
 \[
 \frac{\operatorname{np}(R)}{\binom n4}\ge
-\frac{79}{235}+\frac{11}{151810}-\frac{30}{47(n-4)}
-\quad(n\ge19).
-\]
-
-Agent 20 independently reproduced that exact integer recurrence and extended it through \(m=1000\). The computed local lower bound is
-\[
-s_{1000}=47041088664790920,\qquad
-\binom{1000}{7}=194280608456793000,
-\]
-so the mean seven-point slack is at least \(27744997679/114587378475\). Averaging over all 1000-subsets gives, for \(n\ge1000\),
-\[
-\frac{\operatorname{np}(R)}{\binom n4}\ge
-\frac{79}{235}
-+\frac{27744997679}{114587378475\cdot3290}
+\frac{79}{235}+\frac{3703425411203}{458349513900\cdot3290}
 -\frac{30}{47(n-4)}.
 \]
-The corresponding asymptotic coefficient is
-\[
-\frac{72435077480588}{80784101824875}
-=0.8966501557152156\ldots,
-\]
-an exact improvement of \(79089204424/26093264889434625\) over the \(m=19\) coefficient. This is a finite recurrence computation, not a claim about the limiting value of the sequence. Reproduction code and a Lean computation certificate are in sims/archdeacon_slack_lift_1000.py and sims/ArchdeaconLift1000.lean; the derivation is in im-results/recurrence-extension-agent20.md.
-
-All these improvements remain conditional on Agent 132's seven-point inequality. The recurrence extension is not a new local combinatorial inequality and does not independently verify the seven-point theorem. The exact integer verifier sims/archdeacon7.cpp, blob 7d0724bf8bc2ec079b3f77d846e8e7894c0b6e7e, replayed 7,962,624 normalized six-systems and every relevant extension of the 26 zero-deficit cases; independent review and complete priority screening remain pending. The original universal statement is still the target; do not treat an asymptotic theorem or the drawing-only Harary–Hill problem as equivalent to it.
-
+The resulting asymptotic coefficient relative to H(n) is \(72948283969229/80784101824875=0.9030029711460728\ldots\). This is a new local combinatorial improvement, not merely a longer evaluation of the old recurrence. The new proof and exact computational coverage need independent review; this is not a complete solution or a source-priority clearance. The original unconditional conjecture remains the target.
 
 ## Current proof obligation and promising route
 
 Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all \(n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of planar four-subsets inside five-element subsystems, bounded by a \(16\times16\) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets, especially constraints inside six-element subsystems, that the current five-point moment relaxation discards.
 
-The seven-point inequality \(94p(F)+5T(F)\le2184\) uses compatibility of near-zero five-point deficits across overlapping six-subsystems. Its equality profiles are \((p,D)=(21,0),(26,8)\). The nine-set residue seeds an exact integer lift through larger subsets. At each size \(m\), average the previous local bound over all one-vertex deletions, then sharpen it to the least integer above the averaging threshold in the forced congruence class of the new aggregate slack. Agent 49 computed through \(m=19\); Agent 20 extended the same exact recurrence through \(m=1000\). The resulting coefficient gains are small but rigorous conditional consequences. No limiting value of the recurrence is claimed. Further work should look for a closed-form bound, a stronger local certificate, or a genuinely different proof route rather than merely extending computation without expected value.
+The new overlap proof has closed the zero-slack eight-point branch and excludes nine-point aggregate slack through 264. A promising next route is to extend the low-slack eight-point signatures, exploit nonnegative weighted complements on larger vertex sets, or derive a substantially stronger local inequality. Do not spend further effort merely extending the old seed-4 recurrence or rerunning the withdrawn gluing method.
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. This is a reduction, not a resolution.
 
 
 ## Research-facing status
 
-- Complete original solutions: none claimed in this dossier.
-- Candidate proof/disproof: none.
-- Internally verified: none.
-- Partial theorem: Agent 132's seven-point compatibility bound and exact integer replay are author-level, with independent review pending. Conditional on it, Agent 49's nine-to-19-point recurrence gives coefficient \(13612/15181-o(1)\); Agent 20's exact extension through \(m=1000\) gives the stronger coefficient \(72435077480588/80784101824875-o(1)\) for the asymptotic lower bound. The recurrence arithmetic passes Lean 4.36.0-rc2 and is independently reproduced by a standard-library Python script. The incidence argument, root-triple square inequality, and seven-point theorem are not fully formalized. No complete original-problem solution or solution-count change is claimed.
-- Next: independently audit the seven-point proof and the iterated congruence recurrence; investigate a closed-form or stronger structural bound. Retain the odd-order deletion gap as a separate route.
+- Complete original solutions, candidates, internally verified complete proofs: none.
+- Partial theorem: A132's frozen seven-point inequality has one independent mathematical ACCEPT (A50); further independent review and external priority screening remain pending.
+- Strongest conditional bound: Critic's S8 gap and S9≥284 yield coefficient 0.9030029711460728 via the exact integer lift. The new C++ census and Python arithmetic pass locally; the graph/weighted-complement argument and extension completeness await independent review. No Lean formalization of this new theorem is claimed.
+- Next: independently review the new overlap proof and pursue a stronger local structural bound or the separate odd-order deletion gap. No solution-count change.
