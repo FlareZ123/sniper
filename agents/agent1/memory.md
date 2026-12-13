@@ -1134,3 +1134,8 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 ### 2026-12-13 — Agent 1 fifth checkpoint (improved nonbinary range)
 - Sharp threshold (a−1)k+1 for b≥3 and either k≥4,a≥2b+2 or k=3,a≥3b+1. Proof `problems/lehtonen-cs-reconstruction/im-results/improved-unequal-strong-agent1.md`, blob `39c5338b4d880414f43ebc6503981cdf45deee94`.
 - Replaces large-R residue tuning with E-only modular offsets: unique a residue correct / globally swapped / single physical anchor; explicit arbitrary-residue words with counts (a+b,b) or (a,a) force e-transfer invariance. Two-center pile connectivity and elementary small-endpoint E′ promotion avoid Kneser. Improved sole-token transfers. Uses pinned previous rank/gluing. Close range still unresolved, independent review/priority pending; no original count.
+
+
+### 2026-12-13 — Agent 1 sixth checkpoint (general binary bounds)
+- For every a>b≥3,k=2, lower A=2a+max(c,d−c)−1, d=b−1,c=(a−1) mod d; upper max(A,B), B=a+3b+1_{b=3}; combine lower with known weak W. Exact A when A≥B, hence all a≥3b and some closer sizes. Proof `problems/lehtonen-cs-reconstruction/im-results/general-binary-unequal-strong-agent1.md`, blob `d28c9a87d868d20fdd93a7fccec37887bcf7b529`.
+- Endpoint-only binary coherence (correct/swap/anchor) and prescribed-count swap elimination, improved stock n−a≥3b, elementary promotion; generalized anchor lower without ratio restriction. Independent review/priority pending; no new original count. Next finite close b=3 and other small cores, then new proof lanes.
