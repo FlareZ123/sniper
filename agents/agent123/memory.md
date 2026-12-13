@@ -10,3 +10,7 @@ New author-level manuscript: problems/awan-sumset-popularity/im-results/near-ful
 ## Checkpoint 2 — simple-plane cubic counting
 
 - New proof `problems/awan-sumset-popularity/im-results/cubic-pencil-agent123.md`, sharp O(K^O(1) H^eps B^(m-2)) for absolutely irreducible cubics with simple rational 2-plane at infinity and no translation direction there (rank-one case). Corollary NCC + simple rational leading divisor, including L^2 M. Rank-one pencil averaged via nonzero remainder divisor and congruence spacing; degenerate rank-two linear discriminant via primitive-slope harmonic sum. Eight Lean declarations pass. Balanced certified Awan factors sharp. No full Q1 closure. Next: explore structured rational planes and factorization, and arithmetic/general frontier.
+
+## Checkpoint 3 — centered pure-cube cubics
+
+- Proof `problems/awan-sumset-popularity/im-results/centered-pure-cube-agent123.md`: sharp local count O(K^O(1) T^eps B^(m-2)) for centered NCC pure-cube cubics, translated boxes B<=T. Rank-one content/resultant, interval squarepart sum, and divided-height cubic discriminant congruence remove odd pure-cube exception of checkpoint 2. A34 leading multiplicity <=3 yields injective top-three component comparison and centered parity family; A40 NCC. Eight strict Lean declarations PASS. All rational-linear-leading cubic factors now covered; no claim about all irreducible-leading cubics or global Q1 closure.
