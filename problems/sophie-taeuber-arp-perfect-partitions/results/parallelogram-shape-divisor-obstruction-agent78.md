@@ -4,7 +4,7 @@
 
 ## Statement
 
-Let H_n be a regular hexagon of side n in the triangular lattice. Consider any partition of H_n into lattice parallelograms; T-junctions are allowed. Let A be the minimum tile area and let D be the area defect, so every tile area lies in [A,A+D].
+Let P_n be any finite union of unit equilateral triangles in the triangular lattice with area at least c*n^2 for some fixed c>0. Consider any partition of P_n into lattice parallelogram polyiamonds; T-junctions are allowed. Let A be the minimum tile area and let D be the area defect, so every tile area lies in [A,A+D]. The regular hexagon H_n is the special case c=6.
 
 For fixed D and any fixed delta>0, if
 [
@@ -12,7 +12,7 @@ A+D=O(n^{2-delta}),
 ]
 then, for all sufficiently large n, at least two tiles are congruent. Equivalently, no pairwise-noncongruent parallelogram partition can exist in this regime.
 
-In particular, for the critical family n=t^3+2, A+D=8t^4-16t^3+24t^2+12=O(n^{4/3}) and D=71, so a pairwise-noncongruent all-parallelogram partition is impossible for all sufficiently large t, even when T-junctions are permitted.
+In particular, for regular hexagons H_n (where c=6), and for the critical family n=t^3+2, A+D=8t^4-16t^3+24t^2+12=O(n^{4/3}) with D=71, a pairwise-noncongruent all-parallelogram partition is impossible for all sufficiently large t, even when T-junctions are permitted.
 
 ## Proof
 
@@ -36,7 +36,7 @@ le (lfloor D/2floor+1)max_{kle(A+D)/2}	au(k).
 
 ### 3. Tile-count lower bound
 
-The hexagon has area 6n^2. Since every tile has area at most A+D, the number m of tiles satisfies
+The region has area at least c*n^2. Since every tile has area at most A+D, the number m of tiles satisfies
 [
 mge rac{6n^2}{A+D}.
 ]
