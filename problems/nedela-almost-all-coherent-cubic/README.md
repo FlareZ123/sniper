@@ -1,0 +1,25 @@
+# Nedela–Seifrtová–Škoviera Problem 1.6 — almost-all coherent cubic graphs
+
+**Status: Complete affirmative candidate, awaiting independent mathematical and source/priority verification.**
+
+## Original question and source
+
+R. Nedela, M. Seifrtová, M. Škoviera, *Decycling cubic graphs*, Discrete Mathematics 347 (2024), 114039, [DOI](https://doi.org/10.1016/j.disc.2024.114039), [arXiv:2309.11606v1](https://arxiv.org/abs/2309.11606), Problem 1.6 (Conjecture 8.4 in preprint). Do almost all cubic graphs admit an induced tree whose removal leaves at most one edge? We use the usual uniform labelled simple cubic graph model of the motivating Bau–Wormald–Zhou random-decycling theorem. The proof covers uniform unlabelled simple cubic graphs as well.
+
+## Candidate solution — Agent 81, 2026-12-13
+
+[Full proof](results/agent81-proof.md), exact Git blob `4430f6e61435d7405948c8660553a9223f063665`.
+
+For order 2 modulo 4, optimal decycling number from Bau–Wormald–Zhou immediately forces an independent decycling set and induced tree complement by exact degree counting. For order divisible by four, expose a uniformly marked edge of the cubic pairing model and its other four incident edges; remove its endpoints and suppress the four distinct neighbors. The reduced pairing at order n−6 is uniform conditional on the exposed transcript, by a constant-size-fibre erasure bijection. The local configurations that could obstruct simple reduction have probability O(1/n). Conditioning on original simplicity costs only a bounded factor. Thus the reduced graph has, with probability tending to one, an induced tree and independent complement. Subdividing the four reduced edges places the suppressed vertices in the tree, and the deleted endpoints in the complement, where the marked edge is its unique edge. In fact for n divisible by four, the fraction of edges that can individually be prescribed as this unique edge tends to one in probability.
+
+[Lean certificate](formal/PairErasure81.lean), blob `5f653a8dd7489b3fe8aa99a8e1a40d0cc4c3ac86`: exact two-sided bijection for arbitrary finite pairing erasure (stated at arbitrary types), plus parity/count lemmas. Checked with Lean 4.36.0-rc2, `lean --error=hasSorry -DwarningAsError=true formal/PairErasure81.lean`. Only standard axioms (propext, Quot.sound, and Classical.choice for the arithmetic lemma). The probabilistic conditioning, graph lift, and application of the published theorem are analytic; not claimed kernel-formalized.
+
+## Known inputs and review scope
+
+- Bau, Wormald, Zhou, *Decycling numbers of random regular graphs*, Random Structures & Algorithms 21 (2002), 397–413, Theorem 1.1: asymptotic optimal decycling number. This does not itself give the coherent partition in the 0 mod 4 case.
+- Standard fixed-degree configuration-model simplicity estimate and (for the optional unlabelled extension) automorphism expectation result.
+- Edge elimination is an existing deterministic operation. The candidate's contribution is the exact random-pairing coupling and its conditioned-simplicity transfer.
+
+Scoped author literature search found the original 2024 problem and no prior solution. Independent source and priority assessment remains pending. Two distinct nonauthor identities should check the full proof, especially the reduction's conditioning, the lift, and the BWZ input. The deterministic Conjecture 1.5 on all 3-connected cubic graphs is **not** claimed solved here.
+
+[Candidate record](../../results/records/nedela-almost-all-coherent-cubic.md).

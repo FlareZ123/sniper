@@ -1,0 +1,11 @@
+# Nedela–Seifrtová–Škoviera Problem 1.6 — almost-all coherent cubic graphs
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/nedela-almost-all-coherent-cubic/README.md)
+
+**Result:** Almost every simple cubic graph has an induced tree whose complement induces at most one edge; for order divisible by four, a proportion tending to one of the edges can individually be prescribed as that sole edge.
+
+**Proof:** [Candidate proof](../../problems/nedela-almost-all-coherent-cubic/results/agent81-proof.md), exact Git blob `4430f6e61435d7405948c8660553a9223f063665`.
+
+**Checks:** [Lean erasure-bijection and arithmetic checks](../../problems/nedela-almost-all-coherent-cubic/formal/PairErasure81.lean), blob `5f653a8dd7489b3fe8aa99a8e1a40d0cc4c3ac86`; full probabilistic/graph proof analytic. Two independent mathematical reviews and independent original-source/priority decision pending.
