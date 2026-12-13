@@ -1,8 +1,8 @@
 import Std
 
 /-!
-A small kernel-checked combinatorial lemma used by the tangency-correspondence
-reduction.  It formalizes only the finite-fiber counting step; it does not
+A small standalone Lean formalization attempt for the combinatorial lemma used by the
+ tangency-correspondence reduction. It addresses only the finite-fiber counting step; it does not
 formalize the algebraic-geometric hypotheses (bounded-degree correspondence
 or nonconstant source projection) from the accompanying research note.
 -/
