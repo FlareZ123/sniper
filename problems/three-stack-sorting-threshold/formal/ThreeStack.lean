@@ -87,4 +87,29 @@ theorem run_length_eq_four_input {xs : List Nat} {t : State} {n : Nat}
   simp [progress, mass] at hp
   omega
 
+
+theorem push_emit_commute (ys first second third output : List Nat) (x y : Nat)
+    (hx : x = output.length + 1) :
+    ∃ mid : State,
+      Step ⟨ys, y :: first, second, x :: third, output⟩ mid ∧
+      Step ⟨y :: ys, first, second, third, output ++ [x]⟩ mid := by
+  refine ⟨⟨ys, y :: first, second, third, output ++ [x]⟩, ?_, ?_⟩
+  · exact Step.emit ys (y :: first) second third output x hx
+  · exact Step.push ys first second third (output ++ [x]) y
+
+theorem transfer12_emit_commute (input xs second third output : List Nat) (x y : Nat)
+    (hx : x = output.length + 1) :
+    ∃ mid : State,
+      Step ⟨input, xs, y :: second, x :: third, output⟩ mid ∧
+      Step ⟨input, y :: xs, second, third, output ++ [x]⟩ mid := by
+  refine ⟨⟨input, xs, y :: second, third, output ++ [x]⟩, ?_, ?_⟩
+  · exact Step.emit input xs (y :: second) third output x hx
+  · exact Step.transfer12 input xs second third (output ++ [x]) y
+
+theorem transfer23_blocks_ready (third output : List Nat)
+    (x y : Nat) (hx : x ≠ y) (hy : y = output.length + 1) :
+    (x :: y :: third).head? ≠ some (output.length + 1) := by
+  simp [hy]
+  omega
+
 end ThreeStack
