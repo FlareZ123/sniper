@@ -40,7 +40,7 @@ The exact cycle-index/Euler-transform recurrence is implemented in Python and in
 - [Python verifier](sims/exact_counts_agent145.py) uses the triangular complete-homogeneous cycle-index recurrence and the Euler-transform coefficient recurrence. All coefficient and ratio comparisons are exact integer/rational operations.
 - [C++ verifier](sims/exact_counts_check.cpp) uses the same identities with Boost multiprecision integers; all inequalities and monotonicity comparisons use exact cross multiplication. Floating point is used only to display approximate ratios.
 
-The Python verifier checks the full square through order 120. The C++ verifier checks the full square through order 160:
+Reproduce with `python3 sims/exact_counts_agent145.py` (Python order 120), or `g++ -O3 -std=c++17 sims/exact_counts_check.cpp -o exact_counts_check && ./exact_counts_check 160` (C++ order 160; requires Boost headers). The Python verifier checks the full square through order 120. The C++ verifier checks the full square through order 160:
 - For every (3\leq m\leq160), both strict conjectured inequalities hold at all tested orders (1\leq n\leq160), with the lower inequality tested for (12\leq n\leq160).
 - The cross-colour ratios (R_{n,m}) are nondecreasing in (m) for every (2\leq n\leq160) and (2\leq m\leq n-1).
 - For each fixed (3\leq m\leq160), the ratios (R_{n,m}) are nondecreasing in (n) throughout (12\leq n\leq160).
