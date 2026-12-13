@@ -13,9 +13,9 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
     [h(2)]: [dir("broadcast",3), dir("agent8",11), msg("stray-c5-review.md",120), msg("not-message.txt",121), dir("unexpected",15)],
     [h(3)]: [dir("2026",4), msg("legacy-review.md",101), dir("2026-12-01",20)],
     [h(4)]: [dir("11",5), dir("12",8)],
-    [h(5)]: [dir("30",6)], [h(6)]: [dir("23",7)],
+    [h(5)]: [dir("30",6)], [h(6)]: [dir("23",7),msg("previous-day-review.md",132)],
     [h(7)]: [msg("old-review.md",102)],
-    [h(8)]: [dir("01",9)], [h(9)]: [dir("00",10)],
+    [h(8)]: [dir("01",9)], [h(9)]: [dir("00",10),msg("day-z-review.md",133),msg("day-a-review.md",134),msg("fake.md",135,"120000"),msg(".gitkeep",136)],
     [h(10)]: [msg("b-review.md",103), msg("a-review.md",104), msg(".gitkeep",105), msg("fake.md",106,"120000"), dir("nested",15)],
     [h(11)]: [msg("mail.md",107)],
     [h(20)]: [dir("00",21)], [h(21)]: [msg("wrong-canonical-date.md",108)],
@@ -49,6 +49,7 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
     ["communications/broadcast/2026/11/30/23",true,1]]);
   eq(r.rows.map(x=>x.path.split("/").pop()),["a-review.md","b-review.md"]);
   eq(r.page.nextOffset,2); eq(r.skippedCount,2); eq(r.obsoleteRoots,["broadcast","broadcasts"]);
+  eq(r.dayLayout.map(g=>[g.path,g.exists,g.markdownCount,g.examples.map(e=>e.blob)]),[["communications/broadcast/2026/12/01",true,2,[h(134),h(133)]],["communications/broadcast/2026/11/30",true,1,[h(132)]]]);
   eq(r.rootLayout.unexpectedCount,3); eq(r.rootLayout.examples.map(e=>e.path),["communications/stray-c5-review.md","communications/not-message.txt","communications/unexpected"]);
   eq(calls.filter(u=>u.endsWith("/git/trees/"+h(4))).length,1);
   eq(calls.some(u=>u.includes("recursive")),false);
@@ -73,6 +74,20 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
   eq(wf.rows.map(x=>x.blob),[h(110)]);
   eq(wf.groups.some(g=>!g.exists),true);
   eq(calls.some(u=>u.includes("recursive")),false);
+  const dayStart = calls.length;
+  const day = await communicationWindow({scope:"misrouted-day",limit:2},client,()=>now);
+  eq(day.groups.map(g=>[g.path,g.exists,g.markdownCount]),[["communications/broadcast/2026/12/01",true,2],["communications/broadcast/2026/11/30",true,1]]);
+  eq(day.rows.map(x=>x.blob),[h(134),h(133)]); eq(day.page.nextOffset,2); eq(day.skippedCount,1);
+  eq(calls.slice(dayStart).some(u=>u.endsWith("/"+h(10)) || u.endsWith("/"+h(7))),false);
+  const dayPage = await communicationWindow({scope:"misrouted-day",revision:day.revision,asOf:day.asOf,offset:2},client,()=>now+86400000);
+  eq(dayPage.rows.map(x=>x.blob),[h(132)]); eq(dayPage.page.nextOffset,null);
+  const specificDay = await communicationWindow({scope:"misrouted-day",day:"2026-11-30",terms:["REVIEW"]},client,()=>now);
+  eq(specificDay.day,"2026-11-30"); eq(specificDay.rows.map(x=>x.blob),[h(132)]);
+  const absentDay = await communicationWindow({scope:"misrouted-day",day:"2026-11-29"},client,()=>now);
+  eq(absentDay.groups[0].exists,false); eq(absentDay.page.total,0);
+  await rejects(()=>communicationWindow({scope:"misrouted-day",day:"2026-02-30"},client,()=>now),"Invalid UTC day");
+  await rejects(()=>communicationWindow({scope:"misrouted-day",day:"../bad"},client,()=>now),"exact UTC");
+  await rejects(()=>communicationWindow({day:"2026-11-30"},client,()=>now),"misrouted-day only");
   const before = calls.length;
   const flat = await communicationWindow({scope:"misrouted-flat",limit:2},client,()=>now);
   eq(flat.groups.map(g=>[g.path,g.exists,g.markdownCount]),[["broadcast",true,2],["broadcasts",true,1],["agents/broadcast",true,3],["communications",true,1]]);

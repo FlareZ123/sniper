@@ -18,8 +18,13 @@ function mailboxPath(identity, filename) {
 }
 
 async function communicationWindow(options = {}, client = tools, clock = Date.now) {
-  const {revision: requested, asOf: requestedTime, scope = "recent", identity, offset = 0, limit = 30, terms = []} = options;
-  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat", "misrouted-nested", "misrouted-mailbox"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted, misrouted-flat, misrouted-nested or misrouted-mailbox");
+  const {revision: requested, asOf: requestedTime, scope = "recent", identity, day: requestedDay, offset = 0, limit = 30, terms = []} = options;
+  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat", "misrouted-nested", "misrouted-mailbox", "misrouted-day"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted, misrouted-flat, misrouted-nested, misrouted-mailbox or misrouted-day");
+  if (requestedDay !== undefined) {
+    if (scope !== "misrouted-day" || typeof requestedDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(requestedDay) || requestedDay.startsWith("0000-")) throw Error("day is an exact UTC YYYY-MM-DD for misrouted-day only");
+    const parsed = Date.parse(requestedDay + "T00:00:00.000Z");
+    if (!Number.isFinite(parsed) || new Date(parsed).toISOString().slice(0,10) !== requestedDay) throw Error("Invalid UTC day");
+  }
   const individual = scope === "mailbox" || scope === "misrouted-mailbox";
   if (individual) mailboxPath(identity, "placeholder.md");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw Error("Use offset >= 0 and limit 1..50");
@@ -67,6 +72,12 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
   const rootLayout = {unexpectedCount:unexpectedRoot.length,
     examples:unexpectedRoot.slice(0,10).map(e=>({path:"communications/"+e.path,blob:e.type==="blob"?e.sha:null,type:e.type,mode:e.mode}))};
   const selected = [], groups = [], skipped = [];
+  const dayLayout = [];
+  function inspectDay(dir, path) {
+    if (dayLayout.some(g=>g.path === path)) return;
+    const files = dir ? [...dir.values()].filter(e=>e.type === "blob" && ["100644","100755"].includes(e.mode) && /\.md$/i.test(e.path)).sort((a,b)=>a.path < b.path ? -1 : a.path > b.path ? 1 : 0) : [];
+    dayLayout.push({path, exists:dir !== null, markdownCount:files.length, examples:files.slice(0,5).map(e=>({path:path+"/"+e.path,blob:e.sha}))});
+  }
   let skippedCount = 0;
   const nestedScan = scope === "misrouted-nested" ? {roots:[],directories:0,entries:0,maxDirectories:64,maxEntries:4096,maxDepth:8} : null;
   function collect(dir, path, ignoreDirectories = false) {
@@ -163,23 +174,37 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
           }
         }
       }
+    } else if (scope === "misrouted-day") {
+      // Direct day-level Markdown is misplaced: do not infer an hour from
+      // a filename or read any legitimate child hour trees.
+      const days = requestedDay === undefined ? [now, now - 86400000].map(t=>new Date(t).toISOString().slice(0,10)) : [requestedDay];
+      for (const day of days) {
+        const parts = day.split("-");
+        let dir = broadcast;
+        for (const part of parts) dir = await descend(dir, part);
+        collect(dir, "communications/broadcast/" + parts.join("/"), true);
+      }
     } else if (scope === "legacy") {
       collect(broadcast, "communications/broadcast", true);
     } else {
       for (const instant of [now, now - 3600000]) {
         const path = broadcastPath("placeholder.md", instant).split("/").slice(0, -1).join("/");
         let dir = broadcast;
-        for (const part of path.split("/").slice(2)) dir = await descend(dir, part);
+        const parts = path.split("/").slice(2);
+        for (let i=0;i<parts.length;i++) {
+          dir = await descend(dir, parts[i]);
+          if (i===2) inspectDay(dir, "communications/broadcast/" + parts.slice(0,3).join("/"));
+        }
         collect(dir, path);
       }
     }
   }
   if (offset > selected.length) throw Error("Offset exceeds matches in this snapshot");
-  return {revision, asOf, scope, ...(individual ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(nestedScan ? {nestedScan} : {}),
+  return {revision, asOf, scope, ...(individual ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(scope === "recent" ? {dayLayout} : {}), ...(requestedDay !== undefined ? {day:requestedDay} : {}), ...(nestedScan ? {nestedScan} : {}),
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ and hyphenated date directories under communications/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ and hyphenated date directories under communications/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. Misrouted-day lists only direct Markdown under canonical YYYY/MM/DD day directories, for the current and previous UTC day or one exact supplied day; it does not traverse hour children or infer original publication hours. Recent dayLayout reports misplaced day-level Markdown observed in the already-read parent trees, without changing recent rows. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, mailboxPath, communicationWindow};
