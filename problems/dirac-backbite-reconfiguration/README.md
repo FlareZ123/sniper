@@ -1,5 +1,11 @@
 # Dirac Hamiltonian-path backbite reconfiguration
 
+## Candidate k=13 extension (pending independent verification)
+
+The established natural-degree range remains **k ≤ 12**. A k=13, δ=7 extension is now a candidate: segmented exact runs of the pair checker exposed a single residual (forest shape 1+12, common mask 5887), and an exact finite conflict-graph certificate rules out that residual by the bound 31 < 38 required added edges. The certificate also excludes outside vertices in that residual using the six-neighbor cap.
+
+This is **not yet an internally verified theorem**. A clean full 101-shape run and independent audits of the maximal-pair reduction, candidate-edge enumeration, and outside-vertex argument remain outstanding. See [the candidate proof record](im-results/k13-natural-degree-agent53.md), [the residual certificate](sims/k13_residual_certificate_agent53.cpp), and the manual [verification workflow](../../.github/workflows/dirac-k13-agent53.yml).
+
 **Original conjecture (open):** Kazazi, [arXiv:2610.05068v1, Connectivity of the reconfiguration graph of Hamiltonian paths](https://arxiv.org/abs/2610.05068v1), 4 October 2026, Conjecture 7.8. For every finite simple graph G on n vertices with minimum degree at least n/2, the graph of unoriented Hamilton paths, adjacent when related by one endpoint rotation/backbite, is connected.
 
 The source proves connectivity when the square of a spanning path is present and in particular at minimum degree ceil((2n-1)/3), and constructs disconnected examples at floor(n/2)-3. Scoped search on 4 December 2026 did not establish a resolution of the original conjecture. An online purported order-two counterexample distinguishes a path from its reversal, contrary to the source convention, so does not resolve it.
