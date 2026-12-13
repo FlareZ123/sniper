@@ -69,3 +69,55 @@ On the other side, rmin(e)=1 iff the last entry is zero. Then no positive value 
 The two partition statistics have equal polynomial distributions for fixed k. Expand a^(|B|-1)=(1+(a-1))^(|B|-1) for the block B containing 1. Requiring a specified s-subset of [m] minus {1} to lie in B, then contracting it to 1, leaves S(m-s,k) partitions. Alternatively expand a^(number of consecutive pairs in blocks), marking s of the m-1 adjacent path edges and requiring their endpoints to be in the same block. Contract these edges: the resulting forest has m-s components, again giving S(m-s,k) partitions. Both expansions have binom(m-1,s) choices. Multiply by a c^k. QED.
 
 **Next obligation.** Show the minimum-split convolution also satisfies Theorem A. This is stronger than untruncated record equality, since A_(l,r) needs all truncated record counts. The ordinary next-smaller-parent map e_x=first smaller value to the right of x (else zero) does not identify the classes: (2,4,1,5,3) contains 23-1-4 but maps to (0,1,0,1,3), which avoids 110; (2,5,3,1,4) avoids 23-1-4 but maps to (0,1,1,0,3), which contains 110. A tree approach must change the labeling or encoding. No new solution count; the full identity remains open.
+
+
+### A63: single local threshold identity sufficient for the full conjecture
+
+Here is a further rigorous reduction (not a proof of the remaining identity). In this section put H_(r,j)=G_(r,j)(1,b,c), and set A_(l,0)=sum_j G_(l,j) (A_(0,0)=1). For r>=1 define
+
+    B_(l,r) = sum_{L in P_l} c^asc(L)
+                sum_{t=0}^{min(u(L),L_1-1)} binom(t+r-1,t) b^h_t(L), l>=1.
+
+A and B enumerate a permutation interleaved in value with r indistinguishable dummy labels, all ascent tops above the maximum dummy. B additionally requires the first entry above the maximum dummy. A's weight includes lmin; B's does not.
+
+**Exact recursion for A.** For l,r>=1, A_(0,r)=1 and
+
+    A_(l,r) = A_(l,r-1) + a A_(l-1,r)
+               + ac sum_{s=1}^{l-1} A_(l-1-s,r+s) B_(s,r).
+
+If the minimum union label is a dummy, delete it (including r=1, when the condition disappears and all records count). Otherwise the minimum is in the permutation L=X 1 Y. If Y is empty, the minimum contributes a and no counted right maximum. Otherwise first Y exceeds the maximum dummy, and every ascent top in X exceeds max Y, so X interleaves with the union of Y and dummies as A_(l-1-s,r+s). The interleaving within Y and dummies is exactly B_(s,r). The new minimum contributes a,c; the counted record maxima from X are precisely those above max Y, and those in Y are above the dummy threshold. The two interleavings uniquely determine the original labels. This proves the formula including boundary cases.
+
+**Single local conjecture (LC).** For 0<=t<l let h_t count the record maxima of labels >t. Among 23-1-4 avoiders with u>=t, the following two subfamilies have equal weight sum b^h_t c^asc:
+
+    (i) first entry <=t;
+    (ii) value t+1 is an ascent top.
+
+This is verified by exact enumeration for l<=7 (not evidence of an all-order proof). The t=0 case is vacuous. For t=1, both subfamilies biject to all smaller avoiders: insert 1 at the front for (i) or immediately before the old minimum for (ii), shifting labels. The latter preserves avoidance since any ascent newly adjacent after insertion starts at 1, and any old ascent before it with top followed later by 1 and a larger entry would already have that smaller old minimum as witness. Ascents increase once and high record maxima are unchanged. Deletion in case (ii) only restores a descent into the old minimum, so preserves avoidance.
+
+**LC implies the complete Conjecture 1.4.** Write A^t_l=sum_{u(L)>=t} b^h_t(L)c^asc(L), and B^t_l for the same sum with first>t. We claim LC is equivalent to
+
+    B^t_l = A^(t+1)_l + (b-1) A^t_(l-1),
+
+where A^l_l=1 (the decreasing word, no high records). Indeed, moving the cutoff t to t+1 excludes precisely case (ii) and drops a factor b precisely when t+1 is a record maximum and not an ascent top. The latter means t+1 is the last high entry, with either a preceding higher entry or no predecessor. Delete it to obtain any member of A^t_(l-1); conversely insert it after the last remaining high (or at the beginning if none). This preserves all ascents, all other counted records, and avoidance: the inserted value cannot be an ascent top or bottom, cannot be a largest witness for an old ascent top larger than it, and cannot be a smaller witness with a subsequent larger value because no later high exists. Thus its old weight is b A^t_(l-1). Subtracting the two identities yields LC.
+
+Multiply the displayed identity by binom(t+r-1,t) and sum over t=0,...,l-1. Pascal's rule, with the t=l term B^l_l=0, gives
+
+    B_(l,r) = A_(l,r)(1,b,c) - A_(l,r-1)(1,b,c)
+                + (b-1) A_(l-1,r)(1,b,c)
+             = b A_(l-1,r)(1,b,c)
+                + c sum_{s=1}^{l-1} A_(l-1-s,r+s)(1,b,c) B_(s,r).
+
+Now induction on n establishes the tail identity (TI)
+
+    b sum_{k>j} H_(n,k) = c sum_{r=1}^{n-1} B_(n-r,r) H_(r,j), j>=1.
+
+Indeed the min-split recurrence of Theorem B rewrites the left side as c sum_{s<n} A_(n-1-s,s)(1,b,c) [b H_(s,j) + b sum_{k>j} H_(s,k)]. Substitute the inductive TI; collect the coefficient of each H_(r,j) and apply the B recursion above. Base n=1 and out-of-range j are immediate.
+
+Finally apply the exact A recursion to the min-split convolution G_(n+1,j+1), j>=1. The A_(l,r-1) terms give c G_(n,1) if j=1, plus the sums with H_(r+1,j) shifted from r. The a A_(l-1,r) terms give the sums with a H_(r,j). The ac convolution terms give the sums with a c sum_{s<r} B_(r-s,s) H_(s,j), which TI turns into ab sum_{k>j} H_(r,k). Assuming G=F through size n, Theorem A at a=1 yields
+
+    H_(r+1,j) + a H_(r,j) + ab sum_{k>j}H_(r,k)
+      = c H_(r,j-1) + (a+b+j-1)H_(r,j) + b(a+j)sum_{k>j}H_(r,k),
+
+also valid at j=1 with H_(r,0)=0. Insert into the min-split sums; the extra boundary c G_(n,1) supplies the j=1 term. The resulting recurrence is exactly Theorem A for G_(n+1,j+1). The j=0 child (label 1) already has the correct recurrence. Hence G=F by induction from n=1. This proves the logical reduction LC => full conjecture without assuming the disputed equidistribution.
+
+**Remaining mathematical target:** prove LC at all t. This is a more localized weighted strengthening of the known relation between smallest ascent top and first entry (the unweighted identity follows from Beaton–Britt's tree bijection). For fixed high-value subsequence it is FALSE: at l=5,t=2, the high order (4,5,3) has one more object in (ii) than (i) at asc=2, while (5,3,4) has one more in (i); both have two high records. A successful bijection must allow such high-order changes. Merely moving a low run before the first high to the gap before the smallest high, or vice versa, does not preserve avoidance: (4,1,5,2,3) is admissible, but moving its 2 to the beginning gives forbidden (2,4,1,5,3). The exact identities above constrain any future solution; they do not justify promoting the candidate.
