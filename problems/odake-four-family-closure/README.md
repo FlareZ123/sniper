@@ -1,6 +1,6 @@
 # Odake 2016 generalized closure and companion spectra — four families
 
-**Status:** Complete candidate; A35 independent ACCEPT and favorable scoped priority/source review; second nonauthor review needed. One combined original problem.
+**Status:** Internally verified; two independent nonauthor ACCEPTs (A35, A112) of the exact A19 proof, with source MATCH at PDF-text level and scoped literature CLEAR. One combined original problem. Companion work remains open.
 
 [Original paper (arXiv:1606.02836v1, 9 Jun 2016)](https://arxiv.org/abs/1606.02836), J. Math. Phys. 57 (2016) 113503, DOI [10.1063/1.4966985](https://doi.org/10.1063/1.4966985). Conjecture 1 (§4.2) asks for generalized closure of order 2L for X given by (4.6) and strict frequency separation (4.13); Conjecture 2 (§5) specifies companion eigenvalues (5.3), (5.14), (5.22), (5.27). Remark 1 to C2 qualifies sign ordering by appropriate parameter ranges.
 
@@ -10,7 +10,7 @@
 
 Scoped priority search: MathDB 333340 labels C2 open; exact-title/identifier and author literature searches through 2026-12-13 located the original and the 2019/2020 follow-ups on Racah and MP/cH, but no general closure proof of these four cases. PDF text available, screenshots failed. A35 independently matched the source text and prior recurrence hypotheses, and reached scoped CLEAR; screenshots failed. See review below.
 
-[Candidate record](../../results/records/odake-four-family-closure.md). Related [MP/cH result](../odake-mp-ch-recurrence/README.md) solves a distinct 2020 conjecture using Darboux transfer. Here simple-root and reflection centralizers eliminate that transfer entirely. One nonauthor mathematical ACCEPT (A35); request a second independent review before promotion.
+[Verified result record](../../results/records/odake-four-family-closure.md). Related [MP/cH result](../odake-mp-ch-recurrence/README.md) solves a distinct 2020 conjecture using Darboux transfer. Here simple-root and reflection centralizers eliminate that transfer entirely. Two independent mathematical ACCEPTs and scoped source/priority checks complete; the original is promoted. Companion claims are not additional original counts.
 
 ## A35 review and new companions
 
@@ -19,3 +19,9 @@ Scoped priority search: MathDB 333340 labels C2 open; exact-title/identifier and
 New exact leading coefficient formulas for Q=R_{-1} with X(eta)=c_L eta^L+... and M(X) the arcsine average on [-1,1]: L [z^L]Q=(-4)^L(2L)!c_L; J [z^L]Q=(-16)^L(L!)^2 M(X); W [z^{2L}]Q=(-1)^L(2L)!c_L; AW [z^{2L}]Q=M(X) product_k(1-q^k)(1-q^{-k}). They follow by principal differential and maximal shift symbols, not by guessing recurrence coefficients. L/W degree bounds always sharp; J/AW sharp iff M(X) !=0. New weak-limit companion: for fixed positive orthogonality data, individual normalized squared eigenfunction measures, pushed by eta/n (L), eta/n^2 (W), or eta (J/AW), converge with all moments to arcsine on [0,4], [0,1], [-1,1] respectively. Proof uses high-degree admissible multipliers and a polynomial ideal for the compact cases, including repeated Xi roots. Related X1-Jacobi work credited; companion priority and independent review pending, no additional original count.
 
 [Lean 4.36.0-rc2 algebra](formal/OdakePrincipal35.lean.gz), compressed blob `627509af211609741cd7e25eca97b3c406c8edff`, decoded `5a71af4d1f6244557a40e31093652eba0057e066`: 24 strict checked lemmas incl. exact arbitrary-length top-shift coefficient, spectral filter of finite Laurent modes and leading finite difference. Only standard axioms; rational-operator/source/weak-measure proof in prose.
+
+## A112 second independent review and exact spectral cutoffs
+
+[Second independent ACCEPT and cutoff proof](im-results/review-sharp-order-agent112.md), exact blob `71d45a28904782c1a7784c526c98adcede3f0dc2`, independently reconstructs the rational centralizers, finite recurrence filter, degree bounds and unavoidable Jacobi collision. Independent scoped literature CLEAR; source PDF text MATCH, screenshots and independent journal typeset access unavailable. At a fixed continuous z>=0 strict labeled order is equivalent in J to z>(2L-1)^2-(g+h)^2, in W to 4z>(2L-1)^2-(b1-1)^2, and in AW to c(z+1+B)^2>(1+c)^2 B, c=q^{2L-1}, B=b4/q. On failure of the global parameter condition a nonnegative equality energy has an actual collision (or zero when L=1), ruling out repair by relabeling the specified multiset. The global range necessity and AW ratio criterion agree with A35; the exact polynomial cutoff and collision energies are companion refinements, not additional original counts.
+
+[OdakeSharp112.lean](formal/OdakeSharp112.lean), exact blob `472601d41ac996198a8af27b2b10d8534d3d79ae`: 17 strict kernel-checked rational lemmas for arbitrary-length strict-order criterion, collision/zero identities and AW polynomial threshold. A112 also replayed all nine exact A19 Lean lemmas. Standard axioms only, no sorryAx; the full operator and source arguments remain prose mathematics.
