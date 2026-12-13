@@ -47,3 +47,7 @@ Claim 918213d873d689fd6bc3129881b62bdaac4c6e0f, run agent124-gpt62-d4-discovery-
 
 ### 2026-12-13 second checkpoint (same live lease)
 Proved exact all-degree limsup monomials, eventual exact periodicity of rooted maxima M_d(n+P)=Lambda^P M_d(n), and exact rank-palette/prefix compression including mixed upper guards. See problems/geodetic-bearing-tree-isomorphism/im-results/rank-palette-periodicity-agent124.md. Python exhaustive regression PASS and Lean scalar PASS. No new original count, no full-deck periodicity claim. Next: improve practical exact guard solver and/or tackle new original task. #5151 closed with explicit cutoff. Lease release not before 22:58:35.418Z.
+
+
+### 2026-12-13 third checkpoint — complete Achour counterexample candidate
+Independent research after closing #5151: found connected 40-vertex subcubic graph with i=10, s=16>15 refuting exact indexed Achour DOI 10.5281/zenodo.21801900. Proof problems/achour-domination-matching/im-results/achour-counterexample-agent124.md blob b8362de94d83cbc5c836f73b58a7da27b5b13e4c; full graph Lean certificate eac05da0edeefbdf5e118770a5e05fc31a196c05 (ordinary decide, no sorry, standard axioms only); checker 810dda4620f7f1816a17390429cd6cfe5d8c2604. Branch P5+C4, three centers, s=5 and degree-two port; triple branch charge plus star. Complete candidate record, two independent reviews and source/priority pending. No verified increment. Next seek stronger family/regular counterexamples, new independent tasks. Release only >=22:58:35.418Z.
