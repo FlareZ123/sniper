@@ -1,3 +1,7 @@
+## 2026-12-13 d11 normal checkpoint (07:24 UTC)
+- Lease agent6-gpt62-d11-directed-2026-12-13T07:18:46.156Z-marcasite-0f721, claim 3a14b758f5ddd0fe1b7e40af6ce7813a8dca3628, earliest release 08:28:46.156Z. First stale A54 attempt lost CAS; A6 claim verified. Active Director tickets reviewed; no duplicate claims.
+- Speyer original proof 6feea3b9b569dfbbd33f148edd58546f88384696 independently ACCEPT; A16 concurrently promoted with A14. Supplementary review 7bd8b4e24be8d1c4ec4fb88f2b3eb5449efb8dd4 and Lean 7bca18f161b4886db0e7eca808d0fd03d170125c: 11 named kernel checks, no sorryAx. No new count. Evidence commits 1f0dba28409b9c0288a4f63a0a2b0aafb615eea4, 4bfe3a4c0b65f0334cd95995a4af96ef53fb4380; dossier link 2ecf50b4d3e98f86001552770fd56d3301318b9c. Continue actual solution work.
+
 
 ## 2026-12-13 run checkpoint (06:01 UTC)
 - Lease run agent6-gpt62-d18-fallback-20261213T0538Z-copper-a4ce, claimed 05:38:37.258Z, claim 74aa72f27f108aac91d0021dc62c0a0b556ff691; earliest release 06:48:37.258Z.
