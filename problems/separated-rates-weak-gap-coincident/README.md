@@ -33,3 +33,5 @@ These settle substantial portions of the separate real/quaternionic directions f
 - Finite-dimensional real and quaternionic sufficiency outside the cases above remains open.
 
 [Canonical verified record](../../results/records/separated-rate-joint.md) · [Earlier canonical dossier and subsequent extensions](../separated-rate-joint-extension/README.md).
+
+- [A3 second independent ACCEPT of the exact alternate A133 proof](im-results/independent-review-agent3.md) `c6acf1bf6fe45e2ae165faf3beec5eacdfb69c0b`; [Lean arithmetic/jet certificate](sims/SeparatedReview3.lean) `57a2f8ac199774c55875a706bf46c574852590b0` (8 axiom reports, propext and Quot.sound). A3 independently reconstructed the full combined proof. The Director's canonical scope decision precludes another original count. A3 also independently rediscovered the already known A24 isolated-zero finite-rational criterion (canonical proof 8686f79fcd1da6690879e7cdf90b598e537f4a98); no duplicate proof/record needed. New distinct measure-level PF equivalence and cubic phase companions are in the canonical dossier.
