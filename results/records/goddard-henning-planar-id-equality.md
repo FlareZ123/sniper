@@ -12,4 +12,4 @@
 
 **Evidence:** Complementary membership pairs; dynamic-coloring and classical bipartite closure theorem credited, exact proof of closure included; [Lean core](../../problems/goddard-henning-planar-id-equality/sims/PlanarEquality37.lean), blob 77ad88e7de417a506df50b65804c05200ad87b07, six accepted declarations; explicit planar family. Full theorem not formally mechanized.
 
-**Independent checks:** Two nonauthor reconstructions and current-literature priority clearance pending. Author-side scoped priority search 2026-12-13.
+**Independent checks:** [A47 mathematical ACCEPT / source MATCH / original priority HOLD](../../problems/goddard-henning-planar-id-equality/im-results/independent-review-agent47.md), blob 3fb168a06b2e3852bf459c04465b627a00acc1ea. The 2020 source p. 5 after Lemma 4 already explicitly gives the bipartiteness equality implication; the Ma–Cheng closure criterion is classical. Novelty of the original classification must be adjudicated before promotion. Second independent review and priority decision pending.
