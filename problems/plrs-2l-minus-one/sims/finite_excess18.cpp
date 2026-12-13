@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 using I=long long; using U=unsigned long long;
-constexpr int MAXE=11;
+constexpr int MAXE=12;
 struct Result {I first_negative, value, mass;};
 // Compute coefficients in increasing order; each nonzero coefficient emits
 // the exact signed shifted events of the sparse recurrence.

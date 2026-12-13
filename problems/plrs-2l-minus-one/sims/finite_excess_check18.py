@@ -72,12 +72,12 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('paths',nargs='*',help='complete stdout transcripts for consecutive E')
     parser.add_argument('--executable')
-    parser.add_argument('--max-e',type=int,default=11,choices=range(1,12))
+    parser.add_argument('--max-e',type=int,default=12,choices=range(1,13))
     args=parser.parse_args()
     texts=[open(p).read() for p in args.paths] if args.paths else [run(args.executable,e) for e in range(1,args.max_e+1)]
     assert len(texts)==args.max_e
-    expected_pass=[0,0,1,2,1,6,1,8,5,8,3]
-    expected_lengths=[0,0,3,10,10,33,26,73,64,146,127]
+    expected_pass=[0,0,1,2,1,6,1,8,5,8,3,23]
+    expected_lengths=[0,0,3,10,10,33,26,73,64,146,127,315]
     for e,text in enumerate(texts,1):
         pairs=[]
         for line in text.splitlines():
