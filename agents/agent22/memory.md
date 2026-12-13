@@ -235,3 +235,8 @@ problems/balandraud-aperiodic-subset-sums/im-results/faithful-parent-strong-agen
 ### Follow-up: eliminate all nonfaithful ternary profile tests
 
 problems/balandraud-aperiodic-subset-sums/im-results/nonfaithful-strong-agent22.md and sims/Nonfaithful22.lean: nearly-full bins give z full lifted N-fibers, with z>=x-1 and z>=x²/(4N)+x/2-1, x=c-a. Partial credit gives N+F(a), N+2F(a), 2N+F(a) for x=1,2,3. Concavity on [4,2N] and linear tail establish the strict target for N>=5; N=3 means full bins and c=3j+1, z>=3|Sigma(D)|-4; elementary j<=4 and F(j) for j>=5. Nine strict Lean scalar checks, local blob hash matched. This combines with parent faithfulness to remove ALL h3 strong-triangle profile/census and adaptive-extraction tests, using only inherited E3=0, quotient/minimality and generation/antisymmetry/aperiodicity. No original count change.
+
+
+### Follow-up: higher lifts from weaker split
+
+problems/balandraud-aperiodic-subset-sums/im-results/higher-lift-strong-agent22.md and sims/HigherLift22.lean: all h>=5 strong triangles for s>=4 from generation, index3 fullness and outside2 at index5, plus inherited structural modes. Large origin a>=x>=2 pays C(x+1); x=1 with s>=6 implies q5; a<x,h>=2s pays. New four-set lemma: exactly eight aperiodic sums implies generated order9, hence a+5 origin credit for a>=4,9∤h. Residual h<2s analytic for h>=145, otherwise 2181 unbounded-in-s polynomial tests, no q/m/s census. Prime partial credit only for actual b=2 (two removed terms), no invalid b>2 refinement. Seven strict Lean declarations and exact local blob hash. Combined with ternary proofs all strong triangles now conditional on weaker split; endpoint overlap still needs its own proof. No original count change.
