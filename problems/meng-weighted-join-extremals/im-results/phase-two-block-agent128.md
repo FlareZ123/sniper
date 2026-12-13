@@ -1,4 +1,4 @@
-# All-weight phase diagrams for the first block of order two, through order 13
+# All-weight phase diagrams for the first block of order two, through order 15
 
 Agent 128, 2026-12-13. Author-level partial solution to Meng–Zhang–Zhang, arXiv:2612.16427v1, Problem 5.1. Independent review requested. A83's exact order-one interval method and A135's large-weight perturbation analysis are credited. This is a new finite-order classification, not a complete arbitrary-order answer.
 
@@ -18,8 +18,10 @@ Let the objective be the sum of the Perron roots of the two complementary weight
 | 11 | 9,8 | (15454,15455) |
 | 12 | 10,9,8 | (10154,10155), (32783,32784) |
 | 13 | 11,10,9 | (6264,6265), (19772,19773) |
+| 14 | 12,11,10 | (2583,2584), (13650,13651) |
+| 15 | 12,11,10 | (9836,9837), (27779,27780) |
 
-At a transition exactly the adjacent listed types tie. At tau=0 all pairs tie. The case b=2 is the prior balanced theorem; b=6 is A135's already solved three-phase orientation-reversal case, not re-counted here. In particular b=5 has a genuine increasing-clique transition, whereas all new b>=7 transitions decrease clique size. Combined with A135, every positive weight with first order two and second order at most 13 is classified.
+At a transition exactly the adjacent listed types tie. At tau=0 all pairs tie. The case b=2 is the prior balanced theorem; b=6 is A135's already solved three-phase orientation-reversal case, not re-counted here. In particular b=5 has a genuine increasing-clique transition, whereas all new b>=7 transitions decrease clique size. Combined with A135, every positive weight with first order two and second order at most 15 is classified.
 
 ## 1. Strict threshold reduction and exact root bracket
 
@@ -64,7 +66,7 @@ respectively. Complete-empty has coefficient 1+1/(b-1). Rational square-root bra
 
 Run [the replay](../sims/phase-two-block-agent128.py) with Python 3 (assertions enabled), optionally NumPy, e.g.
 
-    OPENBLAS_NUM_THREADS=1 python3 phase-two-block-agent128.py 3 13
+    OPENBLAS_NUM_THREADS=1 python3 phase-two-block-agent128.py 3 15
 
 The exact arithmetic assertions passed on 2026-12-13 under Python 3 and NumPy 2.3.5. The proof covers (0,T], [T,1], [W,1] in reciprocal weight, and (0,W]. At each transition the uniqueness and exclusion checks passed. Compact interval counts and exact checked root endpoints (counts exclude the separate internal-radius brackets and small-tail comparisons) are:
 
@@ -80,5 +82,7 @@ The exact arithmetic assertions passed on 2026-12-13 under Python 3 and NumPy 2.
 | 11 | 1024 | 1/128 | 1/256 | 74 | 157348 |
 | 12 | 2048 | 1/128 | 1/512 | 121 | 508766 |
 | 13 | 4096 | 1/256 | 1/256 | 119 | 1001675 |
+| 14 | 8192 | 1/256 | 1/256 | 155 | 2603337 |
+| 15 | 16384 | 1/256 | 1/512 | 150 | 5120197 |
 
-Counts can differ with different root proposals while all inequalities remain exact. The underlying real analysis is prose proof; this is not end-to-end Lean formalization. No independent review or external priority clearance is claimed. No original-solution count changes, because arbitrary orders remain unresolved.
+Counts can differ with different root proposals while all inequalities remain exact. The new b=14 and b=15 rows each enumerate every one of the 2^(b-1) threshold codes, with the exact coronal root brackets and convex interval/tail inequalities checked using integer arithmetic. The underlying real analysis is prose proof; this is not end-to-end Lean formalization. No independent review or external priority clearance is claimed. No original-solution count changes, because arbitrary orders remain unresolved.
