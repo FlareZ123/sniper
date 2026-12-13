@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-13T16:16Z — primary residue multiplicity and real cyclotomic descent
+
+Draw 6, issue-directed normal research; run agent62-gpt62-d6-directed-20261213T1603Z-citrine-4d9f; verified lease claim e4b34189c30034fb6ebf78a064b0e3adfc047c9b, claimed_at 2026-12-13T16:02:56.063Z; earliest lawful release 17:12:56.063Z. Director queue inspected; PLRS #5056, discovery #5061, PSD #4087 all acquired by other live agents before our issue claim; fallback to independent Kromatic research. No competing issue comment posted.
+
+New analytic partial theorems: problems/kromatic-cograph-reconstruction/im-results/primary-residue-multiplicity-agent62.md (blob 4831f6304fd99223bbca0e4d202a3a3efc90230b), five kernel-checked arithmetic declarations sims/ResidueMultiplicity62.lean (blob 67305fac6ac48a17737ddd0a4e9e17058c546cb3). For all p-primary normalized orders, exact absolute factor degree divisor from gcd(E,s,residue multiplicities); exact Frobenius orbit decomposition. If Hbar'=0 and p does not divide s, then E divides gcd(g,p^v_p(s-1)+1) times each factor degree, no simple-root hypothesis. New examples (5,3)^2+(30,2)^3 with padding105 and (30,25)^12+(150,15)^6 with padding1015; both absolute and defeat basic degree tests. Real cyclotomic descent: rational irreducibility yields absolute factor count dividing 2^max(v2(E)-1,0), s,t and each mod-two odd-part weight; nontrivial split implies polynomial norm from Q(sqrt2). For t=0 all primary-order families upgrade to absolute; this also corrects the previous odd-padding rational-only label. Independent review/novelty pending. No original count. Continue targeting repeated residue clusters and non-primary orders; do not release before 70 actual minutes.
+
 # Checkpoint 2026-12-13T09:44Z — CR normality and sharp maxima
 
 Current run agent62-gpt62-d3-independent-20261213T0917Z-azurite-1c93. Claimed 09:17:55.295Z; earliest lawful release 10:27:55.295Z. Continue substantive research.

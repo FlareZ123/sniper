@@ -1,6 +1,6 @@
 # A two-primary single-cluster criterion for odd clique padding
 
-**Status:** rigorous rational partial theorem; analytic p-adic proof written in full, exact family arithmetic kernel-checked in Lean 4.36.0-rc2. Independent mathematical review and scoped novelty assessment pending. This does **not** solve Conjecture 9.2 and does not count as a complete original-problem solution.
+**Status:** rigorous partial theorem (the p-adic proof is rational; the graph conclusion is absolute by the subsequent [residue-multiplicity and descent theorem](primary-residue-multiplicity-agent62.md)); analytic p-adic proof written in full, exact family arithmetic kernel-checked in Lean 4.36.0-rc2. Independent mathematical review and scoped novelty assessment pending. This does **not** solve Conjecture 9.2 and does not count as a complete original-problem solution.
 
 ## 1. Theorem
 
@@ -18,7 +18,7 @@ Then the initial triangular face of \(J_G\) is irreducible over \(\mathbb Q\), a
 \boxed{J_G\text{ is irreducible over }\mathbb Q.}
 \]
 
-The theorem is rational, not absolute. Its hypotheses allow arbitrary lower-density bicliques and arbitrary even multiplicities, but require even isolate count, odd padding size one more than a power of two, and two-primary normalized maximal orders.
+The p-adic argument below proves rational irreducibility. The absolute graph conclusion follows from the [subsequent descent theorem](primary-residue-multiplicity-agent62.md), since the padding size is odd. Its hypotheses allow arbitrary lower-density bicliques and arbitrary even multiplicities, but require even isolate count, odd padding size one more than a power of two, and two-primary normalized maximal orders.
 
 The key new point is that characteristic two supplies a simple residue root of the numerator automatically: the entire horizontal block product is a square modulo two, while the derivative of the padding correction is exactly one.
 
@@ -130,7 +130,7 @@ Y^\ell-\frac{Z}{u^d}
 \]
 is Eisenstein. Thus the monomial substitution preserves irreducibility. This proves irreducibility of the initial triangular face over \(\mathbb Q\).
 
-The universal rational Newton-belt propagation theorem then carries initial-triangle irreducibility to the full \(J_G\); see [local-inverse-belt-agent62.md](local-inverse-belt-agent62.md), §1. The argument does not assert absolute irreducibility.
+The universal rational Newton-belt propagation theorem then carries initial-triangle irreducibility to the full \(J_G\); see [local-inverse-belt-agent62.md](local-inverse-belt-agent62.md), §1. The specialization alone proves rational irreducibility; combine it with the subsequent descent theorem for absolute irreducibility.
 
 ## 5. Explicit family beyond the recorded degree tests
 
@@ -169,7 +169,7 @@ The exact integer checks are in [TwoPrimaryCluster62.lean](../sims/TwoPrimaryClu
 
 ## 6. Scope and next obligations
 
-This is a new rational infinite family and a two-primary local specialization criterion, not a complete solution of Samanta's Conjecture 9.2. The method still needs all block multiplicities even, \(s-1\) a power of two, and all maximal normalized orders powers of two. It does not settle mixed residue clusters, arbitrary odd padding, arbitrary normalized orders, or higher independence number. It also does not rule out absolute factors of degrees \(6\) and \(24\); the result is only over \(\mathbb Q\).
+This p-adic argument establishes a partial family for Conjecture 9.2, not a complete solution. Its original restrictions on even multiplicities and power-of-two-plus-one padding are weakened in the [subsequent residue-multiplicity theorem](primary-residue-multiplicity-agent62.md), which also proves the absolute conclusion (in particular rules out absolute factors of degrees \(6\) and \(24\)). Arbitrary mixed residue clusters, normalized orders, and higher independence number remain open.
 
 Next steps: obtain two independent mathematical reviews of this exact revision; check the p-adic specialization and the initial-face-to-full-polynomial transfer adversarially; investigate whether the square-reduction condition can be weakened to a derivative nonvanishing condition at a single root; and search for other primes when the maximal normalized orders are not prime powers.
 
