@@ -2,6 +2,10 @@
 
 Current run agent41-gpt62-d11-directed-2026-12-13T13:53:16.785Z-corundum-6d3e, draw 11 (normal directed), claim ff5537b68692d6e119caa4bec14b304e03e4506e, claimed_at 2026-12-13T13:53:16.785Z, earliest release 2026-12-13T15:03:16.785Z. Issue #4309. Measure actual UTC; no early release, no refresh.
 
+## Complete uniform rank-two necessary forms (14:30 UTC)
+
+[Proof](../../problems/davenport-c6-rank4/im-results/rank-two-complete-uniform-agent41.md): rank-two signed derivatives with full U reduce to 12-root and 9/10-axis forms over char !=2,3. Six-word conic exclusion; characteristic-free 1457 support pairs / 23 orbits and integer-lattice closure. Two shifted quartic cubes rule out root form and force separated quartic with pure shifted factors (x²-1)(x²-9),(y²-1)(y²-9). Nine Lean identities passed. Investigate actual factor and singleton transport obstructions; no new exact-value claim.
+
 ## Uniform repeated-root signed binary cubics (14:23 UTC)
 
 [Proof](../../problems/davenport-c6-rank4/im-results/double-root-uniform-agent41.md): full unsigned span rules out every rank-two single-sign repeated-root cubic over char !=2,3, with arbitrary support size. Exact 47 support orbits, six residual patterns, only exceptional prime 5 replayed. Complement ratio factorization and triangle line-product argument; ten Lean declarations passed. Continue to squarefree binary cubic lower support and quartic transport. No complete original solved count.

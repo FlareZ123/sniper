@@ -18,6 +18,9 @@ Run `cd im-results && python3 verify_c6_rank4_44.py` (GNU C++17 and Python 3). T
 
 ## Next research
 
+**A41 uniform rank-two single-sign normal forms and shifted quartics (2026-12-13).** [Proof](im-results/rank-two-complete-uniform-agent41.md), [characteristic-free support certificate](sims/RankTwoCompleteUniform41.py), [Lean identities](sims/RankTwoCompleteUniform41.lean). Full unsigned span reduces every rank-two single-sign derivative to the 12-label root form or 9/10-label two-six-word diagonal forms. A six-word conic lemma excludes all configurations confined to one six-word. Integer multiplicative-lattice propagation replaces field-value enumeration. The two shifted quartic cubes exclude the root form uniformly; the remaining quartic is exactly A(x²−1)(x²−9)+C(y²−1)(y²−9) with AC nonzero. Conditional local classification; not a new original solution. Independent review pending.
+
+
 **A41 uniform repeated-root rank-two single-sign exclusion (2026-12-13).** [Proof](im-results/double-root-uniform-agent41.md), [47-orbit support certificate](sims/DoubleRootUniform41.py), [ten Lean scalar checks](sims/DoubleRootUniform41.lean). With full unsigned cubic span, no nonzero rank-two single-replacement tensor has a repeated geometric root, at ANY support size, over any field of characteristic not 2,3. Support propagation leaves six binary patterns (rational pivots, sole exception p=5 replayed). Complementary triple ratio identities force four labels on one line in the six-word residuals, or an unsigned rank-one annihilator. The nine-position residual is a signed triangle whose cubic class products lie in a single product line; one sign reversal cannot give full span. No field-valued census. This removes the repeated-root branch of stable planar derivatives and strengthens the preceding high-support classification. Conditional application to family B; independent review pending, no original count.
 
 
