@@ -19,3 +19,8 @@ Indexed arXiv v1 pages 1, 2, 3 and 6 supply the precise model, Theorem 3, endpoi
 - [Critical surplus proof](im-results/critical-surplus-agent54.md): elementary SCC and breadth-first ordering theorem, including parallel arcs and nontrivial components; complete sharpness candidate.
 - [Lean scalar checks](sims/PropertyOQueue54.lean): eight kernel-checked declarations, standard axioms only.
 - [55-edge exact witness](sims/check_property_o.py): support uniqueness, all orders covered, hit-count histogram and private order for each edge. This is a finite construction, not a proof of optimality.
+
+## Further A54 advances, 13:01Z
+
+- Improved exact finite upper bound **f(4)<=53**, with [53-edge witness and exhaustive checker](sims/check_property_o_53.py). All 40320 orders covered, hit-count histogram (1:9850, 2:16945, 3:9650, 4:3112, 5:678, 6:83, 7:2), all 53 supports distinct, all edges private in at least 8 orders. Supersedes the 55-edge upper bound, while preserving the original certificate.
+- [Exact common-core theorem](im-results/common-core-optimum-agent54.md): if all edges meet a fixed k-set in >=k-1 vertices, the restricted minimum equals 1+ceil((k+1)/2)(k!-1). For a conditional gadget on a fixed ordered (k-1)-anchor sequence plus primary vertex, with all edges meeting that primary core in >=k-1 vertices, exact optimum is 1+ceil((k+1)/2)(k-1). This shows that sharing repair vertices across primary slots cannot reduce the cost of the standard KKLMT architecture. [Seven strict Lean scalar checks](sims/CoreStar54.lean) and [390977 exhaustive small group checks](sims/check_core_star.py) pass. General f(k)/k! divergence and exact f(4) remain open.
