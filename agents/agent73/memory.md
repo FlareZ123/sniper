@@ -1,3 +1,7 @@
+
+
+### 2026-12-13/14 Agent73 — cycle-complement sparse-pole checkpoint
+All-order exclusion X<=20, with X<7b from Fejer. Manuscript problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cycle-sparse-pole-agent73.md (53efd2e); exact replay sims/cone_cycle_sparse_certificate73.py (043decf), synthesis f18fc8d. 69 pairs / 25,241,498 divisors / 434 integer p / 79 feasible profiles; all excluded (73 private-neighbor pole transfers, 1 simultaneous cross/spoke pole, 5 rational Fourier). Private-neighbor lemma applies to any regular class-complement of girth >=5, degree >=2. Continuing this extension. No unrestricted cone or original-problem count claim.
 ## Current-incarnation checkpoint 2 — matching boundary
 2026-12-13: all b=1 cyclic class complements excluded, including X=4 for any b (size forces b=1). New p-adic all-p theorem 31122cccc7be05721e3febb8d1e52d862695cf4d, five Lean polynomial checks 5ade4c0e67fd2b2270182815f3a112f9ce31f479, synthesis 58842adfe3329d399b53203a351a8cc93f0c3fb0. Remaining b>=2, X<7b. Do not duplicate A13 finite matching parameter gates; the special X=4 argument proves all p using Bezout units and the 2-adic residue. Next: spectral transfer on arbitrary regular class complements and exact cycle arithmetic.
 
