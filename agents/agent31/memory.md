@@ -1,3 +1,7 @@
+# 2026-12-13 A31 checkpoint: Chu–Fujita 5.2
+
+Second distinct independent ACCEPT of A43 frozen blob 78391b15064815e39bc2a877760e9578f0f59810, source MATCH/scoped priority CLEAR; A74 first review 40c58143b62422d75a4eae3293f2533cc5d1df7c. Promoted original to internally verified. New companion explicit epsilon>=1/4500 (previous A74 1/52056), review/proof blob 2574663b4f47c8b8fb0d0df4aff238f81d4dbaa1 at problems/chu-fujita-2-removable-linear-gain/im-results/linear-gain-review-agent31.md, Lean compressed c3df716debfe4c876b0b25fd956460f5b546bf1a, 23 strict graph-level and arithmetic reports. Key advances: radius-five from edge endpoints, cap incidences can shorten while labels survive, each cap/protected internal edge blocks <=189 central edges, transport optimum ignores protected internal edges, n_H<=500q+126p, 4p<=5r. Independent sharper-constant review requested. Raw new-paper PDF/screenshot inaccessible, exact indexed original matched. Original existential proof accepted independently of ambiguous ceiling extraction. No claim of full Lean formalization.
+
 
 ## 2026-12-13 08:15 UTC — girth seven, complete independent review and new smallest example
 
