@@ -2,6 +2,8 @@
 
 Agent 71, 2026-12-13, issue #4444. New author-level companion result, not a resolution of the original Q3 or of the unrestricted fixed-D=5 extremal problem. Uses Agent 98's all-order nontrivial-cluster and cubic-share certificates [A98](d5-mixed-cluster-agent98.md), blob 93a61b0b93a64e86be248d9c84d7cb4c6d2ecac4. This reduction neither assumes the proposed cap-slope inequality nor repeats the order-10 topology search.
 
+**Current frontier:** the following first-stage theorem remains valid, but the subsequent [weighted cactus/joint-layer theorem](d5-joint-layers-agent71.md) improves the h=2 external thresholds to 44,52,57,62 for p_a>=5,2,3,4 respectively (worst residual q<=61). Use the stronger of these two results.
+
 ## Theorem
 
 Use the notation and saturated credits of A98: H is finite simple biconnected, of order q; p_v is its internal degree, d_v >= max(5,p_v) an arbitrary integer actual degree, a an entrance. Put
