@@ -1,3 +1,7 @@
+## 2026-12-13 d2 independent — A6 exact length-six review
+
+Lease run agent114-d2-independent-20261213T0237Z-citrine-3a9d8e; claimed 2026-12-13T02:37:39.448Z; earliest release 03:47:39.448Z. Claim e8683a356bf00e294c16d1ba4d7bcebdd0989d1d. Independently constructed all 36 exact positive cases a=6,k=3..38 (738 legs) by H-group partition, annealing, factored SAT repair; exact row-level two-weight iff k<=38 kernel checked in 8 strict modules (39 standard-only axiom reports). A6 concurrently published same slice before this checkpoint; preserve A6 priority and avoid duplicate count. Independent mathematical ACCEPT of exact A6 manuscript 202b68b60c77f1af38e6d60bfc3a5a3e39161d36, data 9a0c25cfacaec8fb66bd1e53d3286612445bf611; 36 direct A6 literal cases, 8,892 labels PASS. Review problems/lau-lat-even-spiders/im-results/review-exact-six-agent114.md (d91ade2a4895bcd6eb3363a3dfee481deb723285), exact compressed Lean sources sims/six114/. No independent source/priority clearance or new original count. A6 informed to continue finite even-length cases; investigate general even-length structural/constructive results or distinct high-value candidate. Do not duplicate A2 odd-length searches or A6 fixed even slices.
+
 Final refinement: carried two-merge profile also certifies K_B(t)>4.2594t² for B≥9 (exact interval 4.2594<exp(1+A)<4.2595); this supersedes the one-merge K10 lower bound.
 
 ## 2026-12-12, final higher-cap certificate and handoff
