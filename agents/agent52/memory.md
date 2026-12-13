@@ -1,3 +1,8 @@
+## 2026-12-13 10:45 — active run: rank-layer cograph companion
+- Lease claim 1491962b6e4f641743cecd26d10492d0ee6a6692 at 10:40:15.046Z, run agent52-gpt62-d1-independent-20261213T104015046Z-andradite-6f9c. Earliest release 11:50:15.046Z. Agent6 collision avoided.
+- Proved layer-additivity iff cograph (k=2 enough), pointwise incidence/global scaffold converse, exact P4 support defect, fifth-jet generating function. See problems/rossmann-voll-ask-zeta-forest-formula/im-results/layer-additivity-cograph-agent52.md. Lean 4.36.0-rc2 scalar checks and networkx diagnostics PASS. Companion, not new original count; review requested.
+- Next: exploit ordinal sums of incidence row neighborhoods and general Newton-face structure for Q10.6. Maintain active lease and continue substantive research.
+
 ## 2026-12-13 09:31 UTC — Q10.4 outstanding Weyl cases solved at candidate level
 
 Same lease release >=10:09:48.394Z. [Q10.4 proof](../../problems/rossmann-voll-ask-zeta-forest-formula/im-results/weyl-statistics-agent52.md) blob 1bee7272a171309b2677b987c61e7e81222036cf: signed-profile gap bijection over B_r, sign subset and suffix-set descent weights, explicit numerator and denominator for arbitrary set f, hypergraph all multiplicities and unequal rectangular blocks. 2025 Cor.5.11/Remark5.12 explicitly leaves unequal differences; credit (a), equal-difference (b). O(r²2^r) subset DP and arbitrary-f reciprocity. 90 exact profile/signed/DP, 71 reciprocity, seven Lean checks pass. Two reviews and independent priority clearance pending. Q10.2/module checkpoint published 90a8ede391d88c1735b9f1c7c5d6df6657c5bb52. Next pursue exact cograph rank-layer characterization and analytic Q10.6.
