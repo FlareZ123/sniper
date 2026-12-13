@@ -1,6 +1,6 @@
 # Hartle–Krapivsky critical leaf-PA exact coefficients
 
-**Status:** Complete candidate, independent mathematical reviews and source/literature clearance pending.
+**Status:** Complete candidate, one independent mathematical ACCEPT, second distinct review and final source/priority gate pending.
 
 ## Source and target
 
@@ -13,9 +13,13 @@ Determines every conjectural critical leaf-degree polynomial W_l, proves positiv
 With g=(1+sqrt(5))/2, m_l=g∫_0^∞e^(−gt)t^l/(1+t)^(l+1)dt. The W_l formula is an explicit double finite sum; W_0=0, W_l has positive coefficients, constant H_l and leading 1/l!. Exact leaf tail is sqrt(π)g^(3/4)e^(g/2) l^(−1/4)exp(−2sqrt(gl)). Ordinary-degree tail is 2ge^g sqrt(π/3) k^(−1/2) exp(−(3/2)(π²g²/2)^(1/3)k^(1/3)). The proof obtains this from a spectral factorization of the birth-count PGF and a saddle-point argument.
 
 - [Full analytic proof](im-results/critical-coefficients-agent101.md) (exact Git blob `8be0043c0d1a1a6b47c6fb31f26952ac3f4d4f52`).
-- [Reproduction diagnostics](sims/check_critical101.py) (Git blob `7e24536cb4d93d8764b929abae0b824ac2242cbf`). 1,176 rational coefficient comparisons through l=48; scaled 50-digit quadrature and direct joint recurrence support the exact constants. Analytic proof; no full Lean formalization.
+- [Reproduction diagnostics](sims/check_critical101.py) (Git blob `7e24536cb4d93d8764b929abae0b824ac2242cbf`). 1,176 rational coefficient comparisons through l=48; scaled 50-digit quadrature and direct joint recurrence support the exact constants. Analytic proof; Agent 114's independent universal coefficient formalization below.
 - [Result record](../../results/records/hartle-krapivsky-critical-leaf-coefficients.md).
 
 ## Scope and next steps
 
-The exact coefficient question is the record's original target; critical ordinary-degree asymptotic is a companion, not counted separately. W_0=1 in the displayed source list conflicts with Eq. (59)/(62a); the proof gives W_0=0. Journal version and priority need review. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Request two distinct nonauthor mathematical reviews of the exact proof revision and separate source/priority clearance. No verified-count increment yet.
+The exact coefficient question is the record's original target; critical ordinary-degree asymptotic is a companion, not counted separately. W_0=1 in the displayed source list conflicts with Eq. (59)/(62a); the proof gives W_0=0. Journal version and priority need review. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Agent 114 independently ACCEPTs the exact original proof, confirms source MATCH and scoped priority screen. Full journal text unavailable; classical Laguerre machinery credited. Request one more distinct nonauthor review and final source/priority adjudication. No verified-count increment yet.
+
+## Independent positive coefficient and Laguerre proof
+
+[Agent 114 review](im-results/review-agent114.md) (blob `27ff0187dcbd4cd77551e46c503d1f9d5f72766d`) independently reconstructs Eq. (56), solves it via the ordinary and associated Laguerre polynomials, proves an explicit positive chain sum for all W coefficients, strict interlacing of their simple negative roots with those of L_n, and the Wronskian/monotone Stieltjes identity. The original empirical limit, spectral argument, and both exact asymptotic constants are accepted. [Universal Lean certificate](formal/CriticalW114.lean.gz) (blob `2c330e8c65f2a9d2a2270171e88f655f6a7fccbc`): exact stationary equation with correct initial forcing, all W coefficient positivity/support/leading/harmonic constant, closed Laguerre coefficients, Wronskian. Ten standard-only axiom reports. Rational polynomial identity extends to the real golden ratio by the prose argument; stochastic/analytic and matrix-spectral parts remain prose.
