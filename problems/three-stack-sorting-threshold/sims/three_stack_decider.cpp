@@ -130,7 +130,11 @@ private:
             b.pop_back();
             a.push_back(value);
         }
-        if (!b.empty()) {
+        // In every successful run, stack three is strictly decreasing
+        // from bottom to top: if x lies below y, LIFO forces y to be
+        // output first, so sorted output requires x > y.  Therefore a
+        // transfer may only place a value below the current top.
+        if (!b.empty() && (c.empty() || b.back() < c.back())) {
             const int value = b.back();
             b.pop_back();
             c.push_back(value);
