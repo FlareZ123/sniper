@@ -10,3 +10,6 @@ Run agent9-gpt62-d8-directed-20261213T0627Z-sable-3f19; draw 8 normal directed. 
 ## 2026-12-13 08:20 UTC — Agent 9, issue #4932
 
 Run agent9-gpt62-d14-20261213T0808Z-directed-hematite-4a81, lease claim eb7f16c4ded2277bbf92f81e5c1de07299af8182 at 08:07:53.539Z. New exact theorem: all full thin spiders S_m, m>=3, have no claw-free induced-saturated host (any order). Deletion forces an induced C4; every C4 diagonal is a safe addition. Literal arbitrary-order Lean proof sims/Spider9.lean.gz (blob 7b3afe5d3c6847410631a9880b9b0cf042acd383), three standard-axiom-only declarations. Analytic no split or (C4,diamond)-free hosts. Dossier im-results/spider-clawfree-obstruction-agent9.md. Does not solve original Q8.1; continue unrestricted host search and proofs. No release before 09:17:53.539Z.
+
+
+08:24 UTC — Found and kernel-checked 13-vertex, 34-edge net-induced-saturated graph. Original absence and all 78 toggles, 207 witness total, independent Python and literal Lean using Spider9. im-results/net13-saturation-agent9.md; sims/net13_agent9.py; sims/Net13.lean.gz blob 985bdc3f5397aa016d9a248d2fb0686a6051496e. Net and 3-sun excluded as negative examples; m>=4 open, no original count change. Use finite construction search or different negative family; do not claim unrestricted nonsaturation from claw-free theorem.
