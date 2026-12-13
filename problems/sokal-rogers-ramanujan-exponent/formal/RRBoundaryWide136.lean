@@ -99,4 +99,35 @@ theorem g5_massRatio : L5/M5 < 1 := by decide
 theorem g5_massCutoff : 2 < massTotal R5 L5 H5 M5 sn5 163 := by decide
 theorem g5_massPower : (2/5 : Frac)^3 <= L5/M5 := by decide
 theorem p5_at_two_thirds : (3*49+1 : Int)*8+(54*49+18)*12+(81*49+107)*18+(210-90*49)*27 < 0 := by decide
+
+-- Group 6: q in [808/1000,820/1000], with the shifted mass window.
+-- The exact geometric replay uses R=1/2, U=8, [L,H]=[.458,.462],
+-- first omitted coefficient j=42, and a 56-bit interval checker.
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 1000000000
+def q6 : Frac := 41/50
+def R6 : Frac := 1/2
+def U6 : Frac := 8
+def L6 : Frac := 458/1000
+def H6 : Frac := 462/1000
+def M6 : Frac := 4
+def sn6 : Frac := 1/20
+def Rt6 : Frac := 501/1000
+theorem g6_cBound : cn q6 42 < (10 : Frac)^196 := by decide
+theorem g6_decay : (1+q6)*Rt6 < 1 := by decide
+theorem g6_ratio0 : ratioTail q6 Rt6 U6 42 0 < 1 := by decide
+theorem g6_ratio1 : ratioTail q6 Rt6 U6 42 1 < 1 := by decide
+theorem g6_tail0 : tailBound q6 Rt6 U6 42 0 ((10 : Frac)^196) < eps := by decide
+theorem g6_tail1 : tailBound q6 Rt6 U6 42 1 ((10 : Frac)^196) < eps := by decide
+theorem g6_outerRatio : outerRatio q6 R6 v < 1 := by decide
+theorem g6_outerSmall : outerSmall q6 R6 v < R6 := by decide
+theorem g6_outerPower : (R6/v)^3 < 4 := by decide
+theorem g6_massNorm : M6 <= U6 := by decide
+theorem g6_sin1 : sn6 <= (1/5 : Frac)/M6 := by decide
+theorem g6_sin2 : sn6 <= 1/2 := by decide
+theorem g6_cutoffGrowth : H6 < R6 := by decide
+theorem g6_massRatio : L6/M6 < 1 := by decide
+theorem g6_massCutoff : 2 < massTotal R6 L6 H6 M6 sn6 172 := by decide
+theorem g6_massPower : (2/5 : Frac)^3 <= L6/M6 := by decide
+
 end RRBoundaryWide136
