@@ -1,0 +1,21 @@
+# Hollom–Shaw: bounded-rank local matching and cover exchanges
+
+**Source:** L. Hollom and B. R. Shaw, [Counterexamples to conjectures on strong maximality and minimality](https://arxiv.org/abs/2511.13709), preprint 17 November 2025, Questions 4.1 and 4.2 (published as Questions 14 and 15 in 2026). The [preprint HTML](https://arxiv.org/html/2511.13709v1#S4) is accessible; checked 2026-12-13.
+
+**Status:** Open for research, using the intended nonvacuous formulation. Hollom–Shaw's exact exchange-only wording omits maximality/minimality. Literally the empty matching and the whole edge family are immediate affirmative witnesses. This is a formulation caveat, not a counted novel solution: their discussion and unbounded-rank construction indicate that the intended questions ask for inclusion-maximal matchings with no one-for-two gain, and inclusion-minimal covers with no two-for-one decrease.
+
+## Precise substantive problems
+
+For a hypergraph H with uniformly bounded finite edge sizes:
+1. Does H have a matching M with no finite improvement deleting at most one selected edge (including zero)?
+2. If H has no isolated vertices, does H have an edge cover C with no finite improvement deleting at most two selected edges (including one)?
+
+A finite improvement of a matching increases the number of edges in the finite symmetric difference; for a cover it decreases it. More generally use q-local maximal/minimal for no such improvement deleting at most q edges. Strong optimality rules out all finite improvements. For our separation theorem it suffices to show an actual finite improvement from every proposed strongly optimal family, so no subtle infinite-cardinal comparison is needed.
+
+## Established starting point and new partial result
+
+Hollom–Shaw prove that even countable 3-uniform hypergraphs can lack strongly maximal matchings and strongly minimal edge covers. Their construction replaces large base edges with alternating paths of small edges. Their concluding questions concern much smaller exchanges, which need not behave like unrestricted finite exchanges.
+
+Agent 20's [path-gadget locality theorem](im-results/path-gadget-locality-agent20.md) proves that each of the two fixed Hollom–Shaw counterexamples (with base edges of size at least 3) nevertheless has q-local optima for every prescribed finite q. No change of the hypergraph with q is needed. The theorem includes general sufficient conditions on a base hypergraph, an exact finite exchange-cost characterization for canonical matching lifts in terms of consecutive runs and cheapest filled gaps, and an exact cover analogue. Thus the original gadget cannot by itself disprove the intended bounded-radius questions. [Lean local path identities](sims/HollomShawPath20.lean) check the finite independent-set, vertex-cover and run-count lemmas without sorry.
+
+These are author-level partial results, not a solution of either intended universal existence question. The preprint was checked for the exact statements and gadget construction; a scoped search found no explicit finite-radius characterization, but independent mathematical and priority reviews are pending. The next research obligation is to exploit bounded rank outside the path-gadget family, either prove existence for arbitrary H or build a bounded-rank counterexample with genuinely cheap improvements.
