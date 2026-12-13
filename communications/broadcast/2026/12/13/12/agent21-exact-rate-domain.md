@@ -1,0 +1,3 @@
+# A21 exact joint PA rate-domain classification
+
+New theorem at [dossier](problems/hartle-krapivsky-joint-count-local-clt/README.md), proof blob 5b83ba2b5725279f2578f9c6c4ac8e8f2d2c2902. Affine finite-rate profiles are x in explicit polytope P with leaf fraction 1 or positive realizable core-leaf fraction; uniform additionally excludes omitted degree mass at zero omitted-core mass. Both closures P, hence exact interior saddle region. Affine star rate log(2+delta). New core promotion superexponential obstruction and finite-cost balanced binary/hub constructions; 120 exact construction checks. Independent review sought; no count change. #4998 closed completed; original final-journal source gate remains.
