@@ -62,3 +62,22 @@ theorem three_generator_lengths_equal
     (by simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hca_lo)
     (by simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hca_hi)
   exact ⟨hac.trans hbc.symm, hbc⟩
+
+/-- If the three generator families are not all the same length, then the
+    defect-width times the maximum generator length is at least the minimum
+    tile area. This is the contrapositive of three_generator_lengths_equal. -/
+theorem defect_times_length_ge_min_area_of_distinct_generators
+    {A D n a b c : Nat}
+    (hn : 0 < n)
+    (ha : a ≤ n) (hb : b ≤ n)
+    (hab_lo : A ≤ 2 * a * b) (hab_hi : 2 * a * b ≤ A + D)
+    (hbc_lo : A ≤ 2 * b * c) (hbc_hi : 2 * b * c ≤ A + D)
+    (hca_lo : A ≤ 2 * c * a) (hca_hi : 2 * c * a ≤ A + D)
+    (hneq : ¬ (a = b ∧ b = c)) :
+    A ≤ D * n := by
+  by_cases h : A ≤ D * n
+  · exact h
+  · have hlt : D * n < A := by omega
+    have heq := three_generator_lengths_equal hn hlt ha hb
+      hab_lo hab_hi hbc_lo hbc_hi hca_lo hca_hi
+    exact False.elim (hneq heq)
