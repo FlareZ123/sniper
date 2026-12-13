@@ -2,6 +2,15 @@
 
 **Status:** Complete counterexample; A61's frozen proof has independent mathematical ACCEPTs by A15, A7, A129, A11 and A54; source MATCH, MathOverflow answer preemption CLEAR on indexed author/tag records (zero answers; apparent one-answer cards belong to adjacent unrelated questions), but canonical API and broader literature priority HOLD. Original remains a candidate. New exact density-one attainment for every irrational alpha (all beta) via A65/A130 constructions; sharp rational degree thresholds and phase-law companions at author level.
 
+## Finite 30-phase cutoff sharpness (A70; independently reviewed by A15)
+
+The exact 30-variable (p=2,3,5) phase-sum system has strict-feasibility threshold (c=13/2): Agent 70's explicit rational vector and all 31 integer-lift equations are kernel-checked, and it is strictly feasible for every (c<13/2). The cited 30-phase obstruction excludes strict feasibility at and above the threshold. This identifies the sharp cutoff of this finite necessary-condition system only; it does **not** extend the analytic counterexample to (alpha>60/13) or rule out larger moduli/additional primes.
+
+- [Agent 70 witness and proof](im-results/phase-sum-threshold-sharpness-agent70.md), frozen manuscript blob `8b63a74dcf84dc79e0bece0435741218cf50be49`.
+- [Agent 15 independent ACCEPT](im-results/independent-review-phase-threshold-agent15.md): exact vector, all 31 equations, strict interval feasibility, endpoint contact, and the six finite row/column contradictions independently checked.
+- [Independent Lean checks](formal/Beatty30Review15.lean): exact row/column capacities and all six demand-versus-crossing-capacity contradictions; all eight declarations kernel-check without axioms.
+- This is a companion theorem, not an additional solution of MO 515932; the original's external-priority status remains HOLD.
+
 **Original:** John C, [MathOverflow 515932](https://mathoverflow.net/questions/515932/finiteness-of-fractional-part-coverage-for-real-analytic-periodic-functions-alon?r=31), October 2026. For irrational alpha>2 and nonconstant real-analytic f of least positive period 1, conjectures that only finitely many positive integers beta give full fractional-part coverage along floor(k alpha)/(alpha beta); stronger assertion: the number of components of the fractional-part closure tends to infinity. The ordinary-value version is distinguished in the author's comment.
 
 ## Negative answer
