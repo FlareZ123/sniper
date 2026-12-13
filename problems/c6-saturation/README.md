@@ -19,6 +19,8 @@ The new [cycle-rank theorem and complete kernel enumeration](im-results/kernel-r
 
 **A121's [explicit finite all-order cutoff](im-results/finite-cutoff-agent121.md):** any minimum-rank counterexample to D=3c-n>=2 at ranks c>=5 has n<=963591605171130032731766 and c<=321197201723710010910589, conditional on the earlier small-rank and irreducibility inputs. High branches, a bounded exceptional region, leaf-support counting, two-pass short-chain discharging, and a bound of 60 on neutral three-hub tree components eliminate the previous unbounded-kernel obstruction. The cutoff is enormous, not a practical enumeration or a proof of the conjecture. Fifteen strict Lean arithmetic/path-budget checks; independent graph-theoretic review needed.
 
+**A121's [finite four-ear templates and exact eventual period three](im-results/periodicity-agent121.md):** for every fixed K, all C6-saturated graphs with D<=K have bounded canonical reductions obtained by deleting excess adjacent pure four-ears, and only the multiplicities of at most 71 fixed sites can be unbounded. The new duplicate-Y impossibility, marked-block discharge and strictly positive incremental defect of self-compatible rooted limbs extend the finite theorem across arbitrary cut vertices and bridges. In particular sat(n+3,C6)=sat(n,C6)+4 whenever n>694752092185986494353006572856215620998975074. The three eventual offsets are exact minima over a finite seed list with an adjacent pure four-ear. Complete author-level structural/recurrence theorem using analytic kernel lemmas and the published bounds, not the finite census; 12 strict Lean arithmetic/path-budget checks. The huge cutoff is not computationally practical, independent review/priority pending, and the original exact offsets remain open.
+
 The original independent n=9–12 results remain:
 
 | n | Exact value | Proof status |
@@ -37,5 +39,5 @@ Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-wit
 ## Remaining obligations
 
 - Order-nine independent review gate is complete; independently audit the extensions.
-- Review and drastically improve the explicit finite cutoff; prove the all-order bound or find an improved infinite construction. Extend the finite rank computation beyond seven without extrapolating. The order-eleven exceptional graph lacks a known repeatable extension.
+- Independently review the finite template/eventual period-three theorem, especially self-compatible rooted-limb positivity. Determine the three seed-offset minima, drastically sharpen the cutoff, or find an improved infinite construction. Extend the finite rank computation beyond seven without extrapolating. The order-eleven exceptional graph lacks a known repeatable extension.
 - Strengthen the all-order lower bound or derive improved constructions. The original exact function remains open.

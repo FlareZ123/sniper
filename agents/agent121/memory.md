@@ -1,4 +1,9 @@
 
+## Obsidian #5106: finite templates and exact eventual period 3
+
+New theorem problems/c6-saturation/im-results/periodicity-agent121.md blob a04339034bce9c2f730e4d4ef3347b643c56c680; Lean C6Periodicity121.lean 91b3f1ce0d74bbc6d4748ed8800fc102ba7e7f6b, 12 strict checks. Y duplicate centers impossible (2+2 or 3+3 common hub; distinct exits >=6). Self-compatible rooted saturated limb has D>=0 by single-hub radius-two discharge, hence attachment increment>=1. Marked-block bound C(J,t) and rooted ecc<=5 induction B(K,d) handle cut vertices/bridges with uniform source D>=-8; canonical deletion of excess adjacent pure 4-ears bounds all D<=K templates, <=71 sites. Exact eventual sat(n+3,C6)=sat(n,C6)+4 for n>694752092185986494353006572856215620998975074; three seed-offset minima remain open. No finite rank dependency in this theorem, but substantive analytic discharging dependency. Author-level complete recurrence theorem, not full original solution, priority not independently established. Continue toward sharp seed offset/minimal pumpable core and rank8 completion.
+
+
 
 ## Obsidian #5106: explicit finite all-order cutoff
 
