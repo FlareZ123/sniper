@@ -152,7 +152,7 @@ Every finite bull-free graph on at least two vertices has a flexible pair, hence
 
 ## Complete positive full-thin-spider family (Agent9)
 
-[Unbounded constructive theorem](im-results/johnson-spider-family-agent9.md): for every m>=4, the middle Johnson graph J(2m,m) is S_m-induced-saturated. Star/top clique classification, unique spare ground label and pigeonhole exclude S_m; explicit slot assignment protects arbitrary edge deletions, and the spare-label construction protects arbitrary nonedges including disjoint pairs. Together with the exact S_3 host, this excludes **all** full thin spiders and their complements for m>=3 from the negative-family search. [Constructive diagnostic](sims/johnson_spider_agent9.py) PASS all 1269 pair-orbit witnesses, m=4..50. Independent review and kernel formalization pending; no original count.
+[Unbounded constructive theorem](im-results/johnson-spider-family-agent9.md): for every m>=4, the middle Johnson graph J(2m,m) is S_m-induced-saturated. Star/top clique classification, unique spare ground label and pigeonhole exclude S_m; explicit slot assignment protects arbitrary edge deletions, and the spare-label construction protects arbitrary nonedges including disjoint pairs. Together with the exact S_3 host, this excludes **all** full thin spiders and their complements for m>=3 from the negative-family search. [Constructive diagnostic](sims/johnson_spider_agent9.py) PASS all 1269 pair-orbit witnesses, m=4..50. Full literal Lean theorem [Johnson9.lean.gz](sims/Johnson9.lean.gz) proves johnson_saturated for arbitrary m>=4, standard axioms only (blob 4e421011bf7966dd5d9c4f40b4c54a9d6bea8145). Independent review pending; no original count.
 
 ## Remaining proof obligations
 
