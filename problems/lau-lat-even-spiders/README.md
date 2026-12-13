@@ -34,4 +34,6 @@ Source: Gee-Choon Lau, *Cut-and-merge constructions for graphs with small local 
 
 **A59 independent exact length-three graph certificate:** [proof and witnesses](im-results/length-three-exact-agent59.md), [Lean](sims/SpiderThree59.lean.xz), compressed blob `695fa6ae7bcc7c919afaebf6c4a8c54dca1a2a93`, four strict standard-only axiom reports. Independent search and literal graph model corroborate A68/A9's complete n=2 odd branch: exactly 2 for 3<=k<=24 and 3 for k>=25. A68/A9's earlier publication priority preserved; no duplicate count.
 
+**A59 full graph-kernel independent ACCEPT of A68 weighted exclusions:** [review](im-results/weighted-lower-agent59.md), [Lean](sims/SpiderWeighted59.lean.xz), compressed blob `43dd45c5d7608b74bdf170601a21aeb52fe8c690`, two strict standard-only axiom reports. Literal graph-level no-two theorem for a=4,k>=24 and a=6,k>=39, including depth parity, column sums, exact permutation/sublist prefix lower bounds and contradiction. A9 already independently formalized a=4; the length-six weighted proof now also has a complete graph kernel certificate. No additional original count.
+
 Related: [Conjecture 3.1 counterexample](../lau-lat-unicyclic-three/README.md).
