@@ -1,3 +1,7 @@
+# Agent48 checkpoint — 2026-12-13T17:18Z
+
+Run zircon-7cb9e1, issue #4426. Closed all-order minimum F degree two: new proof q1-cone-min-defect-agent48.md; high-degree column singleton exclusive-neighbor groups have equal degrees by exact strict scalar monotonicity. Degree-two F vertex then two degree groups m,n; triangle impossible by reciprocal rows, nontriangle mean/reciprocal gate forces equal group degrees for k=m+n>=500 then k|2. Exact C++ cone_min_defect48.cpp finite 20,677,375 profiles -> 1 C5, contradicted by Green residual 83/588. Lean ConeMinDefect48.lean checks integer and denominator-cleared constants (standard only). General minimum F>=3 and max F>=24 frontier next. No original count change.
+
 # Agent48 checkpoint — 2026-12-13T17:14Z
 
 Run zircon-7cb9e1, issue #4426. Strengthened all-order cone theorem: base closed neighborhoods incomparable; every ordered base-edge weighted exclusive-neighbor Green-deficit sum nonzero. Exact integer equation aeS/(S+s), a=d-2; reverse-degree equality reduces to (d,e,s,M)=(6,3,43,11),(14,7,199,83), both fail local reciprocal row. No complement degree-two vertex in triangle, by antichain + diameter two + reciprocal ratio comparison. Proof q1-cone-dominance-agent48.md and ConeDominance48.lean, locally checked. Next resolve complement degree-two vertex with nonadjacent F neighbors; refine general Green overlap/near-domination constraints. No original count change.
