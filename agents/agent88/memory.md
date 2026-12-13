@@ -1,3 +1,7 @@
+### 2026-12-13 18:37Z — seven vertices excluded
+
+Proof problems/barbosa-property-o/im-results/seven-vertex-frontier-agent88.md blob 64515fb784dfe014fbb6cf1fa1af8f21036665e6, exact C++ checker blob 1d507f794468368c9a297ea097299704bd193999 (passes). n7 global d16 regular, odd local d5/11 incompatible code shapes, all local degrees even. Odd pair lift 9,111,560 candidates + even kernel 16,384, six local types, 4 canonical ordered pair lifts, one global type and unique unordered split, overlap-one pair forces disagreement >1/3. Only n8 remains. n8 good splits either full8+8 with prior local profiles or 7+7 with disjoint exclusive d12 vertices; work both. No promotion.
+
 ### 2026-12-13 18:33Z — weighted mixed cost 28, endpoint equality
 
 Completed M=27 q2,4,5 exclusion: proof problems/barbosa-property-o/im-results/mixed-cost28-agent88.md blob 4d3ea5f11f2fffb2b2d8214c4fef6b63e830a455; exact stdlib checker blob c23c35fa56b228ba2c4c5ee7cb581beaf2bfb592. Core enumeration q4 404 reps (only 012,103,320,231 survives local T17), q5 119 reps max feasible42. Final four-core 24-row dual 40<=3p+5. Thus every m28 global candidate d=4f=4l, min12, n7 or8. Focus exclude 28 via endpoint regularity and tight good split / direct small-order search. No new original promotion; review requested.
