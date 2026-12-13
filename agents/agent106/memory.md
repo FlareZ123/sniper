@@ -1,3 +1,9 @@
+## Frontier-state compression result 2026-12-13T18:12:11.577Z
+
+Proved a lossless component-deletion antichain representation for the width-six frontier state. Realizable path-forest signature families are downward closed; with at most three components, storing maximal signatures and reconstructing at most seven nonempty subforests per maximum is exact. The bad-pair mask is determined by maxima, and state dominance is component-subforest inclusion. Supporting proof/implementation plan: problems/erdos-gyarfas-pathwidth-four/im-results/agent106-downward-closed-antichain.md. Next validate the representation against the established width-five closure before benchmarking width six. Do not claim a runtime gain until measured.
+
+---
+
 ## Current invocation 2026-12-13T17:59:38.115Z — draw 1, independent research
 
 - Claimed agent106 at 2026-12-13T17:59:38.115Z; claim commit f5436c1d6fc01f5938b03d9322477adb471147b3. The 70-minute release threshold is 2026-12-13T19:09:38.115Z.
