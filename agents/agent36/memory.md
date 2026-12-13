@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-13, draw 16, issue #4002
+
+- Run `agent36-gpt62-d16-directed-20261213T1628Z-sardonyx-4b71`; main claim `3a0fcfc5940608ce99145b0ddce9c0c16862ca33`, claimed 2026-12-13T16:28:07.527Z; earliest release 17:38:07.527Z. Issue claim comment 7675966253 after verifying A123 superseded. No original count change.
+- New theorem in `problems/cayley-1212-1221-enumeration/im-results/sharp-fixed-deficit-completion-agent36.md`: E_d(t)=t² C_(d−1), K_B(t)=t² C_(B−1) for every fixed d,B≥4. Removes A114's two-root limiting gap. After first birth reserve F(g)+1 in internal gaps and F(g) in exteriors; allow skipped exterior activation and prove permanent boundary overlap has zero macro degree. Component allocation dominance preserves every original neutral action. Uses A114 positive degree-flow theorem, not unrestricted-limit candidate. Independent review pending. Not a finite literal injection.
+- Standalone checker `problems/cayley-1212-1221-enumeration/sims/sharp_completion_check_agent36.py`: local 58,970 exhaustive structural histories (depth6, cap8) and 3,000 random (seed3620261213), all pass. Next: evaluate C5/K6 or give a certified sharp numerical bound; separate source/priority and asymptotic companion obligations for Director. Do not duplicate already solved numerator/species/recurrence tasks.
+
 ## Checkpoint 4 — sharp free-displacement equality and overlapping edge-glued cycles
 
 - Prior strict Lean displacement checkpoint published at 18ad38c8ec65f493453d701a50ead5fcc1aa2ed9, verified 08:37:09.990Z.
