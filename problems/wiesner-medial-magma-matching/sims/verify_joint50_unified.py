@@ -11,7 +11,7 @@ HERE=Path(__file__).parent
 def verify():
     data=json.load(gzip.open(HERE/'joint50_unified_data.json.gz','rt'))
     # Optional override enables an exact reverse-branch audit at a stricter target.
-target_override = os.environ.get("SNIPER_JOINT50_TARGET")
+    target_override = os.environ.get("SNIPER_JOINT50_TARGET")
     d = F(*map(int, target_override.split("/"))) if target_override else F(*data["target"]);core.D=d
     assert F(141,20)<d<=F(71,10)
     assert base.TS==TS
