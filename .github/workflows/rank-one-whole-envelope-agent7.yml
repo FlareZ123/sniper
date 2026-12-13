@@ -17,8 +17,17 @@ jobs:
           mkdir -p "$RUNNER_TEMP/whole7"
           cd "$RUNNER_TEMP/whole7"
           for b in PairedSpan125 CrossSpan125 ActualSpan125; do tar xzf "$P/$b.tar.gz"; done
-          g++ -std=c++17 -O3 -Wall -Wextra -Werror PairedSpan125.cpp -o paired
-          ./paired 3 63
+          # CrossSpan's output omits the lower-bound column that its own input has.
+          # The archived generation of TernaryCross must therefore change its loader.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('replay-cross.sh')
+          s=p.read_text()
+          needle=" -e 's/\"cross-\"/\"ternary-\"/' CrossSpan125.cpp"
+          assert needle in s
+          s=s.replace(needle," -e 's/int lower,n;s>>p.m>>p.M>>p.u>>lower;/int n;s>>p.m>>p.M>>p.u;/'"+needle)
+          p.write_text(s)
+          PY
           sh replay-cross.sh
           sh replay-actual.sh
           echo '545773c8eb3ee020f511e15d1a2f4b6dd06b0e4be93b14472e18069f4fd74337  actual-24-63.tsv' | sha256sum -c
@@ -28,6 +37,12 @@ jobs:
           echo 'Residual extrema:'
           awk 'BEGIN{mm=0;mo=0} {if($1>mm) mm=$1;if($2>mo)mo=$2;n+=NF-3} END{print "rows="NR,"N="n,"max_m="mm,"max_M="mo}' residual7.tsv
           sha256sum residual7.tsv
+          echo "A125_INPUT_GZIP_BASE64_BEGIN"
+          gzip -9c actual-24-63.tsv | base64 -w 4000
+          echo "A125_INPUT_GZIP_BASE64_END"
+          echo "A7_RESIDUAL_GZIP_BASE64_BEGIN"
+          gzip -9c residual7.tsv | base64 -w 4000
+          echo "A7_RESIDUAL_GZIP_BASE64_END"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
