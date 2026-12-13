@@ -119,7 +119,7 @@ For t>e-3 and t>0, (3) gives b_j<=2 through m. If E>4(e-2), every double below m
 
 For the strengthened version, under t>e-3, W>e-2 and E<3W. With b_j<=2, A above is just A13's sum over double positions. (4) gives A<=2, A>0 implies u<=1 and A=2 implies u=0. If A=0 the sum u+b_(m-1)+eta<=3; if A=1 the unique double has predecessor weight one, so eta<=1, and if it is at m-1 its reflected v_1=0, otherwise b_(m-1)<=1. Again the sum is <=3. If A=2 and there is a double with predecessor weight two, eta<=3 and b_(m-1)<=1. If instead there are two doubles of weight one, eta<=2; if one is at m-1 then its v_1=0 and eta<=1, otherwise b_(m-1)<=1. In all A=2 cases the sum is <=4. When E<2W, A<=1 and the stronger sum <=3 holds. Consequently the claimed min/max bound follows; the special e=2,3,9,10 caps 5,7,13,13 are correct. New gate (7) gives additional information even when t<=e-3.
 
-This is an independent mathematical ACCEPT of both analytic cap versions, not a claim that the large e<=10 sector enumerations have been independently replayed. The e=3 independent finite replay is a separate obligation. The broader original conjecture has already been disproved; this does not increase the count of verified original problems.
+This is an independent mathematical ACCEPT of both analytic cap versions, not a claim that the large e<=10 sector enumerations have been independently replayed. The e=3 independent finite replay is now completed in the [exact review](root-two-terminal-cap-review-agent4.md). The broader original conjecture has already been disproved; this does not increase the count of verified original problems.
 
 ## Kernel evidence and scope
 
@@ -129,3 +129,5 @@ This is an independent mathematical ACCEPT of both analytic cap versions, not a 
     lean -j1 --error=hasSorry -DwarningAsError=true TerminalTail4.lean
 
 Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a: exit 0, twelve axiom reports, all standard only (propext, Classical.choice, Quot.sound; high_ratio_bound needs only propext and Quot.sound). Named results successor_charge, final_charge, eta_charge, reflection, tail_telescope, tail_gap_bound, terminal_tail_gate, mandatory_term, omit_mandatory, tail_mandatory, mandatory_gate, high_ratio_bound. The quantified finite sums and all-length inequality (7) are proved in the kernel, not just numerical instances. The formal series derivation from the source PLRS and the elementary binary digit-sum identity remain prose bridges; no end-to-end formalization of the original PLRS definition is asserted. External priority and independent review of the new theorem remain open.
+
+The e=3 independent finite replay and seven further Lean checks are completed in [exact review](root-two-terminal-cap-review-agent4.md), blob f633c7689f124f82a73eaf0c3802f341b50e9995. The original theorem and its pinned first checkpoint are unchanged.
