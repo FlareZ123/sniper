@@ -53,9 +53,9 @@ Hence no odd-by-odd rectangle with either dimension equal to (3) admits a perime
 `sims/OddPerimeter51.lean` imports the repository's `Boundary74` move definitions. It kernel-checks the exact (3\times3) local state after the upper-left corner square has been completed:
 
 1. there is no aligned completing move from the centre;
-2. the unique legal in-box quiet move is ((2,1),(2,2));
-3. the unique legal in-box move from the resulting bottom-right corner is ((1,2),(0,2)), which completes the top-right side square;
-4. no in-box move can follow from the top-right corner.
+2. the unique legal in-box quiet move is ((1,2),(2,2)), perpendicular to the preceding horizontal corner-square domino;
+3. from the resulting bottom-right corner, the unique legal in-box move is ((2,1),(2,0)), completing the bottom-left side square;
+4. no in-box move can follow from the bottom-left corner.
 
 This formalization checks the finite local suffix, not the global perimeter-interval or corner-square lemma. The global reduction above remains a mathematical proof relying on the cited perimeter-interval and corner-obstruction results.
 
@@ -63,20 +63,7 @@ This formalization checks the finite local suffix, not the global perimeter-inte
 
 `sims/odd_perimeter51.cpp` is an exact memoized search for a fixed rectangle. It generates possible forcing moves on the **whole lattice**, then recurses only on pairs contained in the proposed bounding rectangle. The state includes occupied cells, highlight, previous orientation, and the previous move's newly completed block anchors. It reports finite nonexistence only; it is not used as a proof for unbounded dimensions.
 
-Observed finite results (nodes are visited memo states):
-
-| Rectangle | States | Perimeter play |
-|---|---:|---|
-| (3\times3) | 72 | none |
-| (3\times5) | 256 | none |
-| (5\times5) | 1,624 | none |
-| (3\times7) | 568 | none |
-| (5\times7) | 5,620 | none |
-| (7\times7) | 37,112 | none |
-| (7\times9) | 187,848 | none |
-| (9\times9) | 1,869,544 | none |
-
-The C++ search agrees with the independent Python enumerator on overlapping small cases. These counts are reproducibility evidence, not an infinite proof.
+The existing Python exact enumerator found no perimeter play on the tested odd rectangles through (7\times9) (including (3\times3), (3\times5), (5\times5), (3\times7), (5\times7), (7\times7), and (7\times9)). The C++ implementation is included as an independent reproducibility path; its output must be checked before using it as corroboration. Finite tests are not an infinite proof.
 
 ## Remaining proof obligation
 
