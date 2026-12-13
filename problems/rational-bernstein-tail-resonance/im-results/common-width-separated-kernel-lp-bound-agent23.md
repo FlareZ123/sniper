@@ -17,28 +17,7 @@ F_w(x)=\sum_{j=1}^N c_jK_w(x-a_j),
 \]
 Then for every \(1\le p\le2\),
 \[
-\boxed{
-\|F_w\|_p^p
-\le
-\|K\|_1^{2-p}
-\left[C_{d,\eta}C_0
-      (w^{-d}+\delta^{-d})\sum_{j=1}^N c_j^2
-\right]^{p-1}
-\left(\sum_{j=1}^N c_j\right)^{2-p}
-\big/\|K\|_1^{2-p}
-}
-\]
-or, more transparently,
-\[
-\boxed{
-\|F_w\|_p^p
-\le
-\left(\|K\|_1\sum_jc_j\right)^{2-p}
-\left[
-C_{d,\eta}C_0(w^{-d}+\delta^{-d})\sum_jc_j^2
-\right]^{p-1}.
-}
-\]
+\boxed{\|F_w\|_p^p\le\left(\|K\|_1\sum_jc_j\right)^{2-p}\left[C_{d,\eta}C_0(w^{-d}+\delta^{-d})\sum_jc_j^2\right]^{p-1}.}
 For unit coefficients this simplifies to
 \[
 \|F_w\|_p^p
