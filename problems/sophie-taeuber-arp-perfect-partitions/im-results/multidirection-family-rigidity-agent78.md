@@ -68,7 +68,7 @@ Every tile area is even, so its half-area k is an integer in [K_-,K_+]. There ar
 ]
 On the other hand, since the hexagon has area 6n^2 and every tile has area at most A+D, the number m of tiles satisfies
 [
-m\ge \frac{6n^2}{A+D}.
+m\ge \frac{c n^2}{A+D}.
 ]
 Consequently, a necessary condition for a pairwise-noncongruent parallelogram partition is
 [
