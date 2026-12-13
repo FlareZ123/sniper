@@ -36,12 +36,18 @@ The paper explicitly calls Conjecture 4.2 a conjecture and says that its inequal
 
 ## Initial exact computational evidence
 
-The exact cycle-index/Euler-transform recurrence is implemented in [`sims/exact_counts_agent145.py`](sims/exact_counts_agent145.py). It uses rational arithmetic for the cycle-index coefficients and integer arithmetic for the Euler transform; no floating-point comparison is used.
+The exact cycle-index/Euler-transform recurrence is implemented in Python and independently in C++:
+- [Python verifier](sims/exact_counts_agent145.py) uses the triangular complete-homogeneous cycle-index recurrence and the Euler-transform coefficient recurrence. All coefficient and ratio comparisons are exact integer/rational operations.
+- [C++ verifier](sims/exact_counts_check.cpp) uses the same identities with Boost multiprecision integers; all inequalities and monotonicity comparisons use exact cross multiplication. Floating point is used only to display approximate ratios.
 
-- For every (3\leq m\leq120), the two strict inequalities hold at all tested orders (1\leq n\leq120) (the lower inequality is tested for (12\leq n\leq120)).
+The Python verifier checks the full square through order 120. The C++ verifier checks the full square through order 160:
+- For every (3\\leq m\\leq160), both strict conjectured inequalities hold at all tested orders (1\\leq n\\leq160), with the lower inequality tested for (12\\leq n\\leq160).
+- The cross-colour ratios (R_{n,m}) are nondecreasing in (m) for every (2\\leq n\\leq160) and (2\\leq m\\leq n-1).
+- For each fixed (3\\leq m\\leq160), the ratios (R_{n,m}) are nondecreasing in (n) throughout (12\\leq n\\leq160).
+- At (n=160), the ratios range from approximately (2.218337907) ((m=3)) to (2.304213045) ((m=20)); they have stabilised in (m) by this range.
 - At the first lower-bound order, (t_{12}^{(3)}=123998), (f_{11}^{(3)}=61403), so the strict margin is (t_{12}^{(3)}-2f_{11}^{(3)}=1192).
-- Define (R_{n,m}=t_n^{(m)}/f_{n-1}^{(m)}). Exact computations find (R_{n,m}) nondecreasing in (m) for every (2\leq m\leq n-1) and (2\leq n\leq120). This is a finite observation, not a theorem.
-- For each fixed (3\leq m\leq120), exact ratios (R_{n,m}) are also nondecreasing in (n) throughout the tested range (12\leq n\leq120). At (n=120), the ratios range from approximately (2.2130451340) ((m=3)) to (2.2983305998) ((m=20)); they have stabilised in (m) by this range.
+
+These are finite computational observations, not theorems. Both implementations derive the cycle-index coefficients from the exact recurrence, and no search for counterexamples has been exhausted beyond the tested ranges.
 
 ### Kernel-checked finite certificate
 
