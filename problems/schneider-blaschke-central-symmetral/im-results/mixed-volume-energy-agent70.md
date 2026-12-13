@@ -137,10 +137,45 @@ so it has the same inertia.
 
 **Conclusion:** every hypothetical asymmetric \(C^2_+\) solution in every dimension \(n\ge3\) has a topologically forced point where the linearized equation in the odd support is indefinite. In even ambient dimensions \(n\), it is also degenerate there. This is a necessary structural obstruction, not a contradiction. It rules out a globally elliptic maximum-principle treatment of the unrestricted smooth problem, while giving an exact paired-spectrum test for any candidate construction.
 
+### Quantitative spectral and linearization bounds
+
+Write \(x_i=a_i^2\in[0,1)\), so \(\lambda=\prod_{i=1}^r(1-x_i)\). The elementary product inequalities
+\[
+1-\lambda\le\sum_{i=1}^r x_i,\qquad
+\lambda\le 1-x_i
+\]
+give
+\[
+\max_i a_i^2\ge\frac{1-\lambda}{r},
+\qquad
+a_i^2\le1-\lambda\quad\text{for every }i.
+\]
+For a maximizing index \(i\), the corresponding positive/negative linearization eigenvalues have magnitude
+\[
+d_i=a_i\prod_{j\ne i}(1-a_j^2)
+=a_i\frac{\lambda}{1-a_i^2}
+\ge \lambda\sqrt{\frac{1-\lambda}{r}}.
+\]
+Thus the failure of ellipticity is quantitatively separated from zero whenever \(\lambda\) is bounded away from \(1\).
+
+In dimension four, \(r=1\), and the mixed-volume identity (4) and spectral identity (5) combine to give the exact local/global equality
+\[
+\boxed{\displaystyle
+a_1^2=1-\lambda
+=-3\,\frac{V(E,E,F,F)}{V(E,E,E,E)}.}
+\]
+The forced Hessian saddle magnitude at the Borsuk--Ulam zero is exactly the normalized negative Alexandrov--Fenchel energy of the odd support component.
+
 The Borsuk--Ulam and real spectral arguments are analytic. The existing Lean companion checks only the elementary scalar sign/pair arithmetic in the four-dimensional specialization; it does not formalize Borsuk--Ulam, spectral diagonalization, or the mixed-volume theorem.
 
 ## What this does and does not settle
 
 The new information is the exact dimension-four energy normalization (4), together with the general expansion (3). It gives a variational invariant against which any proposed smooth counterexample or rigidity argument can be tested, and isolates the higher-order mixed-volume terms that obstruct a direct extension to odd dimensions above four.
 
-It does **not** show that a non-linear odd \(F\) cannot satisfy the pointwise constant mixed-discriminant equation (1) for a general even positive \(P\). That pointwise rigidity problem is the remaining dimension-four obstruction. The existing torus, Hopf, polynomial, rational-pole and Cartan-cubic results impose additional structure and do not resolve it. No Lean proof of the geometric Alexandrov--Fenchel input is claimed; the local Lean distribution contains no Mathlib mixed-volume/Hilbert--Brunn--Minkowski library. The determinant expansion (2) is the elementary algebraic part, while (3)--(4) use the standard mixed-volume integral identity and Alexandrov--Fenchel theorem.
+It does **not** show that a non-linear odd \(F\) cannot satisfy the pointwise constant mixed-discriminant equation (1) for a general even positive \(P\). That pointwise rigidity problem is the remaining dimension-four obstruction. The existing torus, Hopf, polynomial, rational-pole and Cartan-cubic results impose additional structure and do not resolve it. No Lean proof of the geometric Alexandrov--Fenchel input or Borsuk--Ulam step is claimed; the local Lean distribution contains no Mathlib mixed-volume/Hilbert--Brunn--Minkowski/topology library. The determinant expansion (2) and the scalar sign/pair lemmas are the formalized algebraic parts, while (3)--(5) use the standard mixed-volume integral identity and Alexandrov--Fenchel theorem.
+
+## Classical inputs and scope of cited results
+
+The mixed-volume integral representation and Aleksandrov--Fenchel framework used above are presented in Károly J. Böröczky, Alessio Figalli and João P. G. Ramos, *Isoperimetric inequalities, Brunn--Minkowski theory and Minkowski-type Monge--Ampère equations on the sphere* (24 February 2026), §§8.4--8.5, especially (8.42), (8.44), and (8.46): https://www.renyi.hu/~carlos/Book-Brunn-Minkowski.pdf. The extension of the quadratic inequality to differences of support functions and its linear equality case are also explicitly discussed in Simon Larson, *On the Brunn--Minkowski and Aleksandrov--Fenchel Inequalities* (2014), §§4.1--4.2: https://www.diva-portal.org/smash/get/diva2:746246/FULLTEXT01.pdf. These are classical inputs, not claims of novelty. The novel contribution here is their application to the exact brightness equation and the Borsuk--Ulam spectral pairing.
+
+
