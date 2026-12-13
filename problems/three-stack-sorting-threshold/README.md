@@ -26,6 +26,10 @@ The exact fixed-permutation state-space decider is in [sims/three_stack_decider.
 
 The exhaustive mode checked all 40,320 permutations of length 8 and found all sortable, both before and after the buried-output pruning was added. The pre-pruning maximum was 29,484 memoized states for one input; the post-pruning maximum was not recorded. This is a reproducibility check of the implementation, not evidence about the unresolved lengths 17–21. The solver has not yet been used to settle any of lengths 17–20. The Lean file [formal/ThreeStack.lean](formal/ThreeStack.lean) kernel-checks conservation of entries and one-unit progress per legal move; every complete sorting run has exactly 4n moves, and every partial run has at most 4n moves from an input-only initial state. Lean also proves the local commutation squares for output versus input-push and first-to-second transfer, and that a distinct transfer onto stack three blocks the ready output. It defines a replay checker and proves that every accepted operation trace induces a legal machine run. The global normalization theorem and equivalence of the memoized search are not yet formalized.
 
+## Agent 9: exact third-stack monotonicity pruning
+
+The exact decider now applies a proved necessary condition: the third stack is strictly decreasing from bottom to top in every successful schedule. See the [proof and benchmark note](im-results/third-stack-monotonicity-agent9.md). An independent equivalent C++ harness reduced the maximum visited states over all 40,320 inputs of length 8 from the previous 29,484 to 2,420 (12.18-fold); sampled sortable inputs at lengths 17–19 are not exhaustive evidence. The threshold remains unresolved in 17–21, and no new original solution is claimed.
+
 ## Highest-value next work
 
 1. Obtain or independently reconstruct the announced length-21 unsortable witness and produce a complete no-path certificate.
