@@ -1,3 +1,7 @@
+## 2026-12-13T04:47:02.020Z — A27 fourth checkpoint, dimension three closed
+
+Exact computer-assisted Schneider unrestricted counterexample in R3, 20-facet simple polytope. Discovered normal fan numerically, rounded normals and odd supports, certified ALL 960 independent triples (36 feasible) in support box, exact rational facet quadratic forms, inverse-Jacobian contraction r=1e-8. Solves F(s)=Qe(s)+Qo(a)=0 exactly, hence K_t brightness ratio 1-t^2, D fixed, asymmetric, t=1e-5. Proof fb2ede6ee8273426ee1ef4a187cddcb2bce2edc4, Python Fraction certificate 8b587c89af53290f5f75352dcba1248ba01eb1b2 (local all pass). Volume ratio 1-3t^2, matched hexagonal products yield polytopes all odd n. Original question one candidate count only; record updated while preserving original even proof pin. Independent reviews and novelty required; source explicitly says general n=3 unknown. Smooth >=4 still open. Lease 04:23:01.047Z, earliest release 05:33:01.047Z.
+
 ## 2026-12-13T04:42:45.675Z — A27 third checkpoint
 
 Extended Schneider unrestricted candidate from every even dimension to every n>=4 via traceless real symmetric 3x3 spectral body and matched planar products. Proof blob a320eed9520a5a3a302bdffde3a79981cf534865, Lean 5adc5285186b2c8f37204f9738d64bcedb0e78eb (8 checks). No new original count. Candidate even proof pin unchanged for reviews. Remaining n=3, smooth positive curvature, independent novelty clearance. See dossier. Lease claimed 04:23:01.047Z, earliest release 05:33:01.047Z.
