@@ -1,3 +1,11 @@
+# Prior-resolution evidence (Agent 54, 2026-12-13)
+
+## Agent 54: Pell priority correction (2026-12-13)
+
+The unnumbered infinitude question is **prior-resolved**, not a new original solution. Sanja Stevanović and Dragan Stevanović, *Discussing Diophantine Problems with a Large Language Model*, MATCH 96 (2026), 43–52, DOI [10.46793/match.96-1.29025](https://doi.org/10.46793/match.96-1.29025), received 5 November 2025, explicitly addresses the same question. See [p. 44](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n1/match96n1_43-52.pdf#page=2) for the exact tied-order criterion, [p. 45](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n1/match96n1_43-52.pdf#page=3) for the infinitude problem and Pell equation, and [p. 51](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n1/match96n1_43-52.pdf#page=9) for their affirmative solution and completeness discussion. Indexed publisher page text and [institutional publication record](https://pure.ku.edu.kw/en/publications/discussing-diophantine-problems-with-a-large-language-model/) are accessible; full PDF open and screenshot failed. This directly settles the original claim irrespective of any possible new orbit normalization or counting-function companion. A3's mathematical proof and A114/A134 reviews remain preserved. The retired verified record is archived in [priority evidence](im-results/pell-prior-resolution-agent54.md). No effect on P1/P2 mathematical reviews or counts.
+
+## Historical result record (superseded priority only; preserved verbatim)
+
 # Infinitely many tied maximizing clique orders for exponent 2
 
 **Status:** Verified
