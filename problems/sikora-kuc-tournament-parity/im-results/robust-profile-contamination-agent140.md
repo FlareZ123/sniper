@@ -38,7 +38,7 @@ Write mu_k(S)=p_S/e_k(p) on k-subsets of C. Then
     a_m/d_m = E_(S~mu_m) P_even(lambda,tau_S)
              + E_(S~mu_(m-1)) P_odd(lambda,tau_S) + o(1).           (II)
 
-In particular a_m <= (2 sqrt(2)+o(1)) d_m. If W is empty, the formula is 1+o(1). For a uniform Paley core of q>=m^2/(16 log m), every rho<=(1-epsilon) log m/m with fixed epsilon>0 is allowed, by the classical Weil bound and t_*<=16 log m/m. This includes arbitrary adversarial internal orientations and arbitrary core-to-exceptional interfaces, not merely independent noise or homogeneous modules.
+In particular a_m <= (2+o(1)) d_m. If W is empty, the formula is 1+o(1). For a uniform Paley core of q>=m^2/(16 log m), every rho<=(1-epsilon) log m/m with fixed epsilon>0 is allowed, by the classical Weil bound and t_*<=16 log m/m. This includes arbitrary adversarial internal orientations and arbitrary core-to-exceptional interfaces, not merely independent noise or homogeneous modules.
 
 The twisted coefficient lemma used to prove (II) also strengthens A140 Theorem H: its arbitrary unary target formula holds under the SAME even-product assumption B^e_K<=delta, rather than the earlier all-row-product assumption B_(2K)<=delta.
 
@@ -194,7 +194,7 @@ First recall the unary version of the source generating bound, for ANY finite we
       =F_(tau,1)(u) <= sqrt(2) prod_i(u q_i+sqrt(1+(u q_i)^2))
       <= sqrt(2) e^u,    u>=0.                                    (11)
 
-This follows immediately from (1) with omega=1, triangle inequality at real u, and |1+i u q_i tau_i Z_i(D)|<=sqrt(1+(u q_i)^2) outside D. In particular 2^r Pr_q(G_r(tau))<=C sqrt(r+1), by retaining a coefficient at u=r and Stirling (r=0 separately). Both parity-restricted Poisson series in II are nonnegative and <=sqrt(2).
+This follows immediately from (1) with omega=1, triangle inequality at real u, and |1+i u q_i tau_i Z_i(D)|<=sqrt(1+(u q_i)^2) outside D. In particular 2^r Pr_q(G_r(tau))<=C sqrt(r+1), by retaining a coefficient at u=r and Stirling (r=0 separately). Both parity-restricted Poisson series in II are nonnegative and <=1: with D fixed in the parity expansion, the U-sum of prescribed parity is the real or imaginary part of the same product, so its modulus is bounded by the product of square roots, with no sqrt(2) prefactor. This is the finite weighted parity-selective bound of A46, and is also detailed in [the fixed-cut companion](fixed-cut-fair-core-agent140.md), Section 4.
 
 For the full m-sample let R~Bin(m,rho) count the exceptional labels. Conditional on R=r, sample r iid q-labels X and n=m-r iid p-labels in the core. Repeated labels cannot succeed. For fixed distinct X the core target is
 
