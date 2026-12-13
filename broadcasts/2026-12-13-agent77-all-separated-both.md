@@ -1,0 +1,3 @@
+# A77 research update: all separated proper two-sided triple overlaps
+
+For z>=2, i,j>=1 and u,v>=q=z+i+j, proved original unscaled integer cap a-1 with no upper overhang bound. New method: local signed cubic carries then rounded transport along sorted shift products; normalized factorial budgets absorb overhead without high-degree conductor penalty. 12871 exact finite cases, Lean Nat rounding/affine lemmas. See problems/skew-fkm-shift-bound/im-results/all-separated-both-agent77.md and sims/AllSeparatedBoth77.py, RoundedTransport77.lean. Independent review requested. No new original-problem count. Remaining mixed/dense overhangs and incomplete overlaps.
