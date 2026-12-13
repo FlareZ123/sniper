@@ -65,6 +65,7 @@ std::array<I,10> compose(T const& g,Imp const& y){std::array<I,10> z;z[0]=g.v;fo
 struct Bound{std::array<I,10> g;I At,Art,AQt,Att,vreal;};
 Bound evaluate(X const& b){auto ip=implicit(b);auto p=phase(b);return {compose(p.g,ip),ip.y[2][1],ip.yy[idx(0,2)][1],ip.yy[idx(1,2)][1],ip.yy[idx(2,2)][1],p.vreal};}
 void printBound(Bound const& b){std::cout<<"g";for(auto v:b.g)std::cout<<' '<<v;std::cout<<" At Art AQt Att Vreal "<<b.At<<b.Art<<b.AQt<<b.Att<<b.vreal<<'\n';}
+#ifndef PF_PHASE_NO_MAIN
 int main(int argc,char**argv){
  int mode=argc>1?std::atoi(argv[1]):0;int first=argc>2?std::atoi(argv[2]):100,second=argc>3?std::atoi(argv[3]):10000,asecond=argc>4?std::atoi(argv[4]):1000;
  X global={range(1,4,2,7),range(0,1,3,125),range(0,1,1,1000),range(9,20,1,2),range(21,10,16,5)};
@@ -84,3 +85,5 @@ int main(int argc,char**argv){
  }
  if(visits!=2*passed-1)throw std::runtime_error("bad cover");std::cout<<"PASS phase "<<visits<<" leaves "<<passed<<" depth "<<maxd<<" bounds "<<first<<' '<<second<<' '<<asecond<<'\n';printBound(all);
 }
+
+#endif
