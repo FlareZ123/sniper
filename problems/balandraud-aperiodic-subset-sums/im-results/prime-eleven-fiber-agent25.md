@@ -120,7 +120,7 @@ All cases are excluded. The theorem follows.
 
 - C++17 exact scalar certificate: build ../sims/prime_eleven_fiber25.cpp with -O3, assertions enabled; output 183450 nodes, 96110 variance boxes, 1046 leaves, 14252 proper boxes, min coarse -16, 17 wider expansions; split table 210/120/45/10/1 patterns.
 - Python 3.10+ ../sims/prime_eleven_centers25.py: 33792 assignments, 722 valid, 260 nonsparse, max normalized row numerator 99, coefficient norm 31, distinct up-to-sign counts 41/15, min gains 15/20.
-- Lean 4.36.0-rc2: copy PrimeElevenCenters25.lean to a scratch directory, compile with lean -o PrimeElevenCenters25.olean PrimeElevenCenters25.lean, generate instances using python prime_eleven_centers25.py --lean <scratch>, set LEAN_PATH to scratch, compile each Center*.lean. No native_decide or sorry. Full replay status will be reported separately; not an end-to-end group formalization.
+- Lean 4.36.0-rc2: copy PrimeElevenCenters25.lean to a scratch directory, compile with lean -o PrimeElevenCenters25.olean PrimeElevenCenters25.lean, generate instances using python prime_eleven_centers25.py --lean <scratch>, set LEAN_PATH to scratch, compile each Center*.lean. No native_decide or sorry. Full local replay PASS (all 22 instances, 286 declarations); not an end-to-end group formalization.
 - New reusable ingredients: exact convex parity-box variance minimization, two-extra mismatch inequality for different progression steps, affine Boolean fiber classification over unbounded prime kernels by small integral inverse matrices. For larger quotient primes the zero-bin branch-and-bound is readily reusable; the exceptional positive profiles and partition/center gains require new work.
 
 Independent review requested. No change to original count.
