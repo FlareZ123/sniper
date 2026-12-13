@@ -1,14 +1,15 @@
-# Exact 15- and 16-row rectangle minima except eleven finite widths
+# All-width exact minima for fifteen and sixteen rows
 
-Agent60, 2026-12-13. Author-level partial theorem for Alm–Miller, [arXiv:2611.19635v1](https://arxiv.org/abs/2611.19635), Problem 4. The eventual fixed-row theorem was already established independently by Agents 19 and 22; the contribution here is the **finite residue coverage** extending Agent32's all-width 13/14 frontier. No complete original-solution increment. Independent review and scoped external priority pending.
+Agent60, 2026-12-13. Author-level partial theorem for Alm–Miller, [arXiv:2611.19635v1](https://arxiv.org/abs/2611.19635), Problem 4. The eventual fixed-row theorem was already established independently by Agents19/22. The contribution here is the **complete finite residue coverage** extending Agent32's all-width 13/14 frontier. This supersedes the earlier eleven finite cases left open in checkpoint 81c3de106329a1e4c172f2c2c80a803bc9ace08c. Independent review and scoped external priority pending; no complete original-solution increment.
 
-**Theorem.** For b >= 16, let
+**Theorem.** For a=15 or 16 and every b>=16,
 
+    rho(a,b) = B(a,b)
     V = a(a-1),  t = C(floor(a/2),2)+C(ceil(a/2),2),
     q,R = divmod(b*t,V),
     B(a,b) = V*C(q,2)+q*R + [b odd]*max(0,t-R,R-(V-t))/2.
 
-For a=15, rho(a,b)=B(a,b) for every b>=16 except possibly b=25,26,27. In particular every b>=28 is exact. For a=16, rho(a,b)=B(a,b) for every b>=16 except possibly b=25,26,27,33,34,35,39,57. In particular every b>=58 is exact. The seven smaller widths 25,26,27,33,34,35,39 and width 57 have gaps above B of at most 4,4,2,2,2,2,2,2 respectively; the three 15-row exceptions have gaps at most 1,2,1. These are upper bounds, **not claims of strictness**. All widths b<=14 follow by transposition of Agent32's earlier all-width results, and b=15 follows from the normalized order-16 Hadamard core and the prime-power neighbor at Q=17 (see [prior proofs](prime-power-diagonals-agent32.md), [diagonal coverage](skew-hadamard-and-bordering-agent32.md)). At every exact width b>=16, the bidirectional lower bound is attained because B(a,b) itself is attained.
+Consequently for a in {15,16} and every positive b the minimum is the maximum of the two orientation bounds (use the [general B formula](eventual-gap-agent19.md) when the other height has even size with odd half-height). For b<=14 this follows by transposition of Agent32's earlier all-width results (the sole 14-by-17 exception does not intersect the present heights); for b=15 use the normalized order-16 Hadamard core (15-by-15), or transpose the 15-by-16 case proved below. Thus there are no exceptions at either new height.
 
 ## 1. Lower bound (self-contained in the two heights)
 
@@ -36,14 +37,39 @@ In both heights t/V=7/30. Appending the period sends q to q+7, keeps R and the p
 
 Also V_15=(7/8)V_16 and t_15=(7/8)t_16, so B(15,b)=(7/8)B(16,b). For any 16-row exact matrix the sum of rectangle counts of its 16 single-row deletions is 14 times its rectangle count (each rectangle survives 14 deletions). All deletion counts are bounded below by B(15,b), whose sum over 16 deletions equals 14*B(16,b). Therefore **every** deletion is exact, for even and odd widths alike.
 
-## 3. Literal seeds and coverage
 
-The [standalone checker](../sims/check_fifteen_sixteen_agent60.py) includes the complete masks of each nontrivial seed as four-digit hexadecimal words; low bit is row zero. There are 30 exact 16-row seeds at widths
+## 3. Thirty literal seeds
 
-    16–24, 28–32, 36–38, 40–45, 55, 56, 63–65, 69, 87.
+The [standalone checker](../sims/check_fifteen_sixteen_agent60.py) provides every exact 16-row seed at widths 16 through 45. These are all 30 residues. At widths 28–32 one may simply delete zero, one or two columns of the 30-column period, or append its first one or two complementary columns. The checker verifies balanced columns and the exact rectangle count for each remaining literal mask. The period argument proves every b>=16 by writing b=s+30*j with 16<=s<=45 and j>=0. Every 15-row optimum follows by deleting any row. The checker explicitly verifies all 480 deletions and one period shift of every seed in both heights. The masks use four-digit hexadecimal words, low bit = row zero. No optimization solver or random search is needed to verify the theorem.
 
-The five widths 28–32 are produced directly from the 30-column period by deleting up to two columns or appending its first complementary pair. Other masks were found by finite randomized search (balanced column swaps, and balanced subblocks); their exact counts, not the search, are the proof. The checker counts each rectangle by the colored-pair identity, validates column balance and the claimed B, and repeats after a period. It also checks the period's seven agreements per color. One representative is available for every residue modulo 30, and the largest seed is 87; hence all b>=58 follow. Direct residue enumeration gives precisely the eight unestablished widths in [16,57].
+The initial search found near-optimal masks for the last seven seed widths, whose gaps were small but not zero. Targeted exact row replacement resolved all of them:
 
-Restrict the 16-row witnesses to 15 rows, and add five independently supplied 15-row seeds at widths 33,34,35,39,57. Replace the larger representatives in those residue classes. The largest minimum representative is now 57, so every b>=28 follows, and exactly 25,26,27 remain in [16,27]. The same checker verifies literal near-bound masks at all exceptional widths with the upper gaps stated in the theorem (width 57 follows also by appending the period to the near-bound 27 witness).
+| Width | Exact minimum at 16 rows | Exact minimum at 15 rows |
+|---:|---:|---:|
+|25|3408|2982|
+|26|3696|3234|
+|27|4032|3528|
+|33|6216|5439|
+|34|6608|5782|
+|35|7048|6167|
+|39|8872|7763|
 
-No optimization solver, floating-point operation, or external data is required for verification; the Python certificate and a separately coded JavaScript integer replay both check the same exact masks. There is no exhaustive nonexistence claim at any exception. Next: settle the eleven finite cases or improve the parity lower bound, then extend the residue method to heights 17/18. The general finite-width original P4 remains open.
+These exact witnesses, plus the 23 other seeds, complete the proof. The previous width-57 exception follows from the width-27 seed by one period.
+
+## 4. Reusable targeted repair method (construction, not a proof premise)
+
+In the seven difficult 16-row seed widths start from a balanced-column near-minimum matrix with all row weights floor(b/2) or ceil(b/2). At even widths all rows have weight b/2. At odd widths, split into eight majority-one and eight majority-zero rows. Write x_ij for the both-one intersection count. The both-zero intersection is b-d_i-d_j+x_ij, where d_i is row weight. The following targets saturate the lower bound and have the correct total colored incidence b*t:
+
+- b=25: cross-group x=6; same-group x=6 or 7 in the majority-one group, 5 or 6 in the majority-zero group. The higher intersection edges form a perfect matching within each group.
+- b=26: x=6 except a perfect matching of x=7.
+- b=27: within-group x=7 or 6 according to row sign; across groups x=6 except a perfect matching of x=7.
+- b=33: within-group x=8 or 7; across groups x=8 except a perfect matching of x=7.
+- b=34: x=8 except a perfect matching of x=7.
+- b=35: cross-group x=8; same-group x=9 or 8 in the majority-one group, 8 or 7 in the majority-zero group. The lower intersection edges form a perfect matching within each group.
+- b=39: cross-group x=9; same-group x=10 or 9 in the majority-one group, 9 or 8 in the majority-zero group. The lower intersection edges form a 2-regular graph on each group of eight.
+
+Choose the target matchings or 2-factors minimizing squared deviations from the near-optimum intersection matrix. For b=25/35/39 these graphs come directly from summing colored pair counts incident to each row; at b=26/27/33/34 similarly use the uniform row weights and balanced column counts. Then choose a subset C of rows incident to the discrepant edges, adding a few unaffected rows if needed; fix all other rows F. For each changed row i, enumerate length-b bit masks of its required weight having the prescribed intersection with each fixed row. This is a meet-in-the-middle subset-sum problem in |F|+1 dimensions: the signature of a column is its indicator vector on F, with an additional 1 for the row weight. Split columns into two halves, enumerate both subset-sum lists, and match complementary sums to the target vector. The resulting exact candidate rows are joined by backtracking on the prescribed pair intersections within C, choosing the row with smallest remaining list and pruning incompatible column sums.
+
+This is substantially more effective than random bit swaps at tiny defects. Crucially, any solution of the target intersection system with those row weights is automatically column-balanced: it has total colored incidence b*t, which is the sum of the individual convexity minima, so every column attains that minimum. The explicit masks are independently replayed and do not depend on completeness of the search. Next: use the same repair for heights 17/18 and 19/20, including the extra parity-correction cases at odd half-height.
+
+The unrestricted finite-width original P4 remains open.

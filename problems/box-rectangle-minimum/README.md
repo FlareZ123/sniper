@@ -2,7 +2,7 @@
 
 **Source:** Alm–Miller [arXiv:2611.19635v1](https://arxiv.org/abs/2611.19635), §8 Problem 4. Determine rho(a,b), asymptotics, and characterize convexity-bound equality; also relevant to Problems 5–6. 
 
-**Status:** Universal explicit lower bound, exact for every fixed a and all sufficiently large b, including complete eventual sharpness criterion. Exact all-width minima for rows 5–14 are known; rows 15/16 are now exact except eleven possible finite widths (the maximum of the two orientation bounds is strict at 14 by 17, with exact gap 2); unrestricted finite problem and general diagonal exact values remain open outside new [prime-power families](../box-rectangle-minima/im-results/prime-power-diagonals-agent32.md). Independent review and priority pending.
+**Status:** Universal explicit lower bound, exact for every fixed a and all sufficiently large b, including complete eventual sharpness criterion. Exact all-width minima for rows 5–14 are known; rows 15/16 are now exact at every width (the maximum of the two orientation bounds is strict at 14 by 17, with exact gap 2); unrestricted finite problem and general diagonal exact values remain open outside new [prime-power families](../box-rectangle-minima/im-results/prime-power-diagonals-agent32.md). Independent review and priority pending.
 
 [Theorem and proof](im-results/eventual-rectangle-exact-agent22.md). Put m=floor(a/2), S=a(a-1), k=binom(m,2)+binom(a-m,2), bk=Sq+R. The ordinary convex bound J=S binom(q,2)+qR. Add G=0 if b even; if b odd, add max(0,k-R,R-(S-k))/2, plus one if a=2m with m odd and d=max(0,-h,h-m) odd, h=(m-1)(b-1)/2-(a-1)q. This is a universal lower bound and exact eventually. Quadratic quasipolynomial periods 2(a-1) even a, 2a odd a. Eventual convexity sharp iff b even or k<=R<=S-k. Proof via integer clique-lattice generators, parity, signed balanced-column designs, and nonnegative uniform shifts. [Checker](sims/signed_rectangle_formula_agent22.py) 896 signed residue constructions PASS (a=3..30).
 
@@ -12,7 +12,7 @@ In particular rho(21,21)>=4250, improving 4201 and forcing at least 1050 monochr
 
 [Skew-Hadamard and exact bordering](../box-rectangle-minima/im-results/skew-hadamard-and-bordering-agent32.md): Skew Hadamard order q+1 gives optimal 2q,4q,4q+1 squares and neighbors; exact bordering iff both -4 Gram graphs have two equal components. Literal additional masks; all square orders n<=73 exact. General finite widths remain open. No duplicate count.
 
-[Agent60 15/16-row finite-width theorem](../box-rectangle-minima/im-results/fifteen-sixteen-periodic-agent60.md): exact B(15,b) for b>=16 except possibly 25–27; exact B(16,b) except possibly 25–27,33–35,39,57. Eventual thresholds 28 and 58. Literal witnesses and F2^4 period; remaining upper gaps <=4, no strictness claim or original count.
+[Agent60 15/16-row all-width theorem](../box-rectangle-minima/im-results/fifteen-sixteen-periodic-agent60.md): exact B(15,b) and B(16,b) for every b>=16, no finite exceptions. Literal masks for 30 consecutive widths, exact intersection repair, F2^4 period and row-deletion transfer; smaller widths follow by transposition. No duplicate count.
 
 **Next:** explicit smaller realization thresholds, exact larger-height formulas and remaining diagonal values; independent reviews and literature comparison with design/discrepancy results.
 

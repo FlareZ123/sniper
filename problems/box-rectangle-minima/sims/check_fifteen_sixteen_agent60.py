@@ -1,6 +1,6 @@
-"""Exact certificate for Alm--Miller P4, 15/16 rows (Agent60).
-No solver, randomness, or third-party dependency is needed to replay.
-Each four-hex-digit word is one column, low bit = row 0.
+"""All-width rectangle minima for 15/16 rows, Agent60.
+Literal exact seed certificates; standard-library Python only.
+Each four-hex-digit word is a column, low bit = row 0.
 """
 from math import comb
 from itertools import combinations
@@ -15,102 +15,72 @@ HEX16 = {
     22: "7a1ac5270df8b2c56ba41c97b54ac279cec2313d61d39e2c93b20b4f7c61e49ca876d989575426ab50eeaf11",
     23: "686ec7a133d89c171b55d0baad8a6665570ee153aab41ce97a83ce58b12d05f6499d9b62263bf4c47d3082cfd23c",
     24: "d915347389eaf24c55a91e9c42f6b28bbc641b5a682feab05ae1434f399684ddd43a8f256dc8e5863743a1f1ce13273c",
+    25: "0d73363a5ae8394ebaa256d424fc4f9291b9a1d668a775259d8cc4cbcb3473c1bc91581fe8782f49d5629257e60e8e6503af",
+    26: "17a39a270f6962cd95d46b467d24f60964b5511f19cdad8aa13bb44e38d326763ab8c8ae5c78e1e18e95fb10479acc53d2e2837c",
+    27: "17e4baa22b5a60f993d14df05987d24b6617513e3b1c8d1ba58e94ba3c5322b71ccdca9c7e28c7628e35f9216789e8c6f454a16d0a6f",
+    33: "a7a458bc82dd6af0315e37a1f434cc4d45e9f20de986166ec27357079dc4cd1a296d10bf2e8bb8c34e955b8a3c536758d4e29b6883d6a4ba0d379b3171d1e12b6a66",
+    34: "25bc94d96c535f603a95d8b4cf05c9d17e883b49e06db82bbd0618f68a5e963a1756ade0c3aa71e2635a0d2f9365d68366355479518fa6cc4ccef11ca5930bb9ea3222e7",
+    35: "b9517591de053e681b9a32d69d466c8e4b65545da9ccd8952c738ea396c3f2b0635358cb871dd9327a64e30e572a25a7aa1bc0f6b43c91e90fb4312fe7c04dd8c47a02fde8a9",
     36: "91f10afccb927a61f10d993a5792689b06bd25b9436be495cd2c6de036a65a1d6956f22af470a3c398a73e58c636b8cc31aeb354ac1b6b25c2f82f4a9f815cc38c67864f55cc1557",
     37: "a96af2c4ee28c85e19b546e9da9253634f526476cc87553ab4277cc8395c7a3175c492bc8774d1aa2af2d4591e65b84be30726ae0c9f8de1692dc9b403cf1f0ea719bf806399a0f33593",
     38: "4c9e86e5a19b41db73c2686e6f4154d9ca5c741736715da2253dbd48f22a6b294bb4e0f493ccd067570d8f529d34ce89984ffc9083b3a987f314197a16ae25eca63a1af12ec63a17b8a9c563",
+    39: "d1658cb5eaa27915e70c6c9c72a59b98706ec647097d82deb50b36f0959657d09d68da51a9e13c366b13f0c92679a3c6a27c58ea1a8fcb2c6dc4b13621dbbe0907ad45abcc5a533a2f62c4b31e47",
     40: "c35c20bf36697a464c759b4a29ea7c324f31a93cc61e1fd0589e578c546db895e54594eae1f043e6f283271bb5a427a585d3caa3519bd929943e714792f1ba54e2723b19ac4b6cd81f26ee888d870aed",
     41: "3ab48eaa91b97558960f167987d22937cda82e8bdc25a0dd4bc9033fc85e493b1dc5ae435347f2b0ab2cc2d55ad2cc7174a329e3fb02b8cc6e15671c9b64f10b546ee5851c9eb26960ee3d58a572959647e4",
     42: "929bd235bc528d63946e9d948be873645e51be1406f3594beb186746d133f9a0a327d0d90df4d3c4255d0abec4b6578aaa8762f274ac681f3a7836a9c64e65b1ec2aa71938c71d2d499ea1cd4a6d317aecc11f83",
     43: "b1c69d4c2be15333165dbb21cf14e4652adac1ba05afd362625d2d7280f785f14ac7195b92f831970fac7cb0654b74391e36f06c6ccaaf41b80fa8b9ca2be316c95c7994366663ac5789dc838c3ea695d6d058e5b68a",
     44: "132f42d7c9e48f25495b0e6d099fd2e13aa9b4966d6295cc23f8ad9157a20eda639c79349b437c83e84ef24c5e8c1f546237c63ad459847726e674693978eb05a8ab5cb4350fe589ba52913ed8aa51d3a7c2a0f5c738be11",
     45: "e4a39ccc790b07ade52ce26652ad259b46dab6850aeed58639e80c3f815f9b2315f4506faa1d38b63e07d631a1e699b1c955533a3179d8c35c1e23576b947554e8b86cc96f2242f5db0cb2d24fc18f68f298b6493e70cc72879a",
-    55: "27662e55d62c6e58c11f38cdeb2128beb2715a727c0d534e67a4635949abd96286e60f3cf9441f86a3ca38baa0fcaba1656ccf8844ebca178c5755b1d1d47a86968b54d51d720a6f92e5c06f70b69b1aa51e13d9ced0bcc8ccb8f40b1d69bd05a5d2f238139d89b569c335336693",
-    56: "b631447b836d5ae2de28ab07df80d6163cd132bc8c374ab9875a8b9507abed881ccbf10b1d63b570915e159d51e5758a63b2582f62756713f04d2d665b58b4ac393a2acee1c67c543b256e0d5707c9399a96c9f0a89b90bea6c9cda4d2c3a8e3c4d5e26a695cbe6064b60e5e33d107ec",
-    63: "5c33e66463743627f0e29738e0bcad8601fbe9078cdad05d2fb0d9922aea58b57613863b296be12bbc2cf24996e231ce15cb4477be42a553853e5d4992f1c74c1d5c7172d34630ed2ad55b92fc188b39e970d3890a5f5d644e2d3da197856ec81b2ea595649ecaaa43a7ab514fc1ba0798f48ce574993a1e46d6339cc88f",
-    64: "a94e93a9a6651c76e8936ac35bb0fc841aab0acf6719325e1d4de307c9acab0e86e9a1bade0c358e49d657c293e2c297cc535ad494d978a5f660f1e043cd3ad8b94abc92d923627cd61aa5d4f31180bf8f343a35706bc4ec37859e07551b217786b64f62507e2eaaec4964e32cb9f03c473a8b59352715d52f706d984d2d9971",
-    65: "433e6b49db09cad40d3b2e5a83e6cc5ce61ae625925714ee6cb2c4cb07d50d57b2f0bc850bf19e92e34670d9a0b7a70d2e475acc81dbae707554b915aba830f9cce8caa336631e4b52a7702fa38b9a3cdd03633ab15a25ec507df48a5966298fc83d4799d5611b8e57321db2972c6da4f942a86e3e29b9317bc0c5e17694959c6897",
-    69: "297370cbf40b99a93a362cdc5936c7d0394bcae15de02375bc8c545d92d59b4c331b1d9a0ead87e262ba2ea961d674e4b2666e2c270f4c795e914f52d338847b38d571e8853d5a4eb645ed05dc52e09ee463c32d41e788b75715f9811e6ac89bb5a442cf25f8d34980fe15974f86e90e07ceab98ee50cd26ad43987cb6326a35f2a2753896931ba3abd0",
-    87: "6f0323f2694d53556556c5c64d6cb05e2f1a85b972ca171ef852c98b3d23bb14986b1d339e29268f9d981b9587c968f82a73e60bbc58562e0de9ccb2d47153c30de6ce94aea8e1e858ae09dde51a1cc7a707f50c1a6b54b530ee974cc22fb2e147726c4d6e8599a65b83c4b323f4a999b8555ed0ce644a3dda8c94d537b0abe083b640dfe0b5a927343ef125827bc3597139ae642c57db42827e1b3c76e071ac7561f8923699b2876a9adb3095ca",
-}
-HEX15 = {
-    33: "6724193c42d52af0315e372174b44d4d05e9728d698616e6437317075dc44d92286d10bf2e8b78430e1d1b8a3c5327d8546a5ae8425e643a0cb75b3131d161ab2b66",
-    34: "05fc5c9974536f601ad578b4370571916e881b49706d486b5d0608f6521e1e3a4f1655e033aa39a2635a152f4b652ec326352c39298f16cc64ce295c05d343b9327242a7",
-    35: "49b92c5955f04b3210fc06f671d060ab1387646763cc3279312e2ce3563555435c8c7e243b862d35073a3d52074d1ae10d954eca7709185f5a1b6097269a6a542be13ca8496e",
-    39: "55610cb36aa2391d67846c9c362b1b9234e6464d09f902de318f3278159a57d059661e5529e13c346b1570c962f123c6227e58ec5a890f2c6d4a713425537e0307ad412f4c5a533a2f6844b71a47",
-    57: "790e225b740b630f758970471c2d36717e44373225e517962c6745ae42b9197c45724e680fcc34ba78726ba1061f21fa5c920b6332cc19c62a6b33a8489f61d456c220dd6ed048b512a7792850f54a3e3a962d1344ea17593c3c5b51531c57252ea40d5c0f835cc919cb6b98651519b14366",
-}
-NEAR16 = {
-    25: "4a37e43c1eacaf48a8ae46da35b2da9884f5b2d469a9a26bc9c6d5838f32678538d30d5d79703e075366911f744edc6113e9",
-    26: "37a19e862b6a64cdb3d06dc459a6f20e6633751a1b4dad0b819f94ea187706d738b9caa95e58c363ae34dd1143bce8d2f065857c",
-    27: "37a19e862b6a64cdb3d06dc459a6f20e6633751a1b4dad0b819f94ea187706d738b9caa95e58c363ae34dd1143bce8d2f065857c2a1f",
-    33: "e724593cc2d56af0315e7721b4b48d4d45e9b28de98616e6837357079dc4cd92686d10bf2e8bf8434e1d5b8a3c5327d8d46a9ae8c25ee43a0cb79b3171d1a1ab2b66",
-    34: "05fcb499e453d76032d5f0b46f05e991de883b49e06d986bbd0618f6aa1e363a9716ade063aa79a2c35a252f936556c34e355c39518f2eccc4ce595c0dd383b96a728aa7",
-    35: "99593599ba153e701b9a52daf9426c8e4b69545dcdc4d8952c738ea396c3f6a0075778c3e7099d2a5e64a716332e45b3ca0f80fed43c91e54bb47127e3d02dcce07a22eda8b9",
-    39: "d5618cb3eaa2391de7846c9c362b9b9234e6c64d09f982de318fb278959a57d059661e55a9e1bc346b15f0c962f1a3c6227e58ecda898f2c6d4af134a5537e0307adc12fcc5a533a2f6844b79a47",
-}
-NEAR15 = {
-    25: "38a9216f70b41bf02ec6323e0f256d18534c486d43b31659099e37227942558b6a535a8714574e3a668c1cea45f43d1523d9",
-    26: "1bd14f4215b6326559e836e02cd27906331b3a8e0da5568740cf4a760c3b036b1c5d65552f2c61b357186e8921dc746a783142bc",
-    27: "1bd14f4215b6326559e836e02cd27906331b3a8e0da5568740cf4a760c3b036b1c5d65552f2c61b357186e8921dc746a783142bc150f",
 }
 
 def decode(h):
-    assert len(h) % 4 == 0
-    return [int(h[i:i+4], 16) for i in range(0, len(h), 4)]
+    assert len(h)%4 == 0
+    return [int(h[i:i+4],16) for i in range(0,len(h),4)]
 
-def bound(a, b):
-    v = a*(a-1)
-    t = comb(a//2, 2) + comb((a+1)//2, 2)
-    q, R = divmod(b*t, v)
-    return v*comb(q, 2) + q*R + (max(0, t-R, R-(v-t))//2 if b%2 else 0)
+def bound(a,b):
+    v=a*(a-1)
+    t=comb(a//2,2)+comb((a+1)//2,2)
+    q,R=divmod(b*t,v)
+    return v*comb(q,2)+q*R+(max(0,t-R,R-(v-t))//2 if b%2 else 0)
 
-def count(a, w):
-    return sum(comb(sum((u>>i&1)==(u>>j&1)==c for u in w), 2)
+def count(a,w):
+    return sum(comb(sum((u>>i&1)==(u>>j&1)==c for u in w),2)
                for i,j in combinations(range(a),2) for c in (0,1))
 
-def check(a, b, w, gap=0):
+def check(a,b,w):
     assert len(w)==b
     assert all(0<=u<1<<a and abs(2*u.bit_count()-a)<=1 for u in w)
-    assert count(a,w)==bound(a,b)+gap, (a,b,count(a,w),bound(a,b),gap)
+    assert count(a,w)==bound(a,b), (a,b,count(a,w),bound(a,b))
 
 def period():
     return [sum(1<<x for x in range(16) if (x&t).bit_count()%2==c)
             for t in range(1,16) for c in (0,1)]
 
+def delete(w,i):
+    return [(u&((1<<i)-1))|((u>>(i+1))<<i) for u in w]
+
 def seeds():
     P=period()
-    w16={b:decode(h) for b,h in HEX16.items()}
-    w16.update({b:P[:b] for b in (28,29,30)})
-    w16[31]=P+P[:1]
-    w16[32]=P+P[:2]
-    w15={b:[u&32767 for u in w] for b,w in w16.items()}
-    w15.update({b:decode(h) for b,h in HEX15.items()})
-    return w16,w15
+    w={b:decode(h) for b,h in HEX16.items()}
+    w.update({b:P[:b] for b in (28,29,30)})
+    w[31]=P+P[:1]
+    w[32]=P+P[:2]
+    return w
 
 def main():
     P=period()
-    assert len(P)==30
-    assert all(u.bit_count()==8 for u in P)
+    assert len(P)==30 and all(u.bit_count()==8 for u in P)
     assert all(sum((u>>i&1)==(u>>j&1)==c for u in P)==7
                for i,j in combinations(range(16),2) for c in (0,1))
-    w16,w15=seeds()
-    for a,S,T in ((16,w16,58),(15,w15,28)):
-        Q=[u&((1<<a)-1) for u in P]
-        for b,w in S.items():
-            check(a,b,w)
-            check(a,b+30,w+Q)
-        by_residue={r:min(b for b in S if b%30==r) for r in range(30)}
-        assert max(by_residue.values())-29==T
-        assert all(by_residue[b%30]<=b for b in range(T,T+30))
-        exceptions=[b for b in range(16,T) if b<by_residue[b%30]]
-        assert exceptions==([25,26,27,33,34,35,39,57] if a==16 else [25,26,27])
-        print(a, "rows:", len(S), "exact seeds, threshold", T, "exceptions", exceptions)
-    for b,h in NEAR16.items():
-        check(16,b,decode(h),4 if b<=26 else 2)
-    check(16,57,decode(NEAR16[27])+P,2)
-    for b,h in NEAR15.items():
-        check(15,b,decode(h),2 if b==26 else 1)
-    print("All exact constructions, period shifts, residue coverage and upper-bound witnesses PASS.")
+    w=seeds()
+    assert sorted(w)==list(range(16,46))
+    for b,Z in sorted(w.items()):
+        check(16,b,Z)
+        check(16,b+30,Z+P)
+        for i in range(16):
+            check(15,b,delete(Z,i))
+        check(15,b+30,delete(Z+P,15))
+    print("PASS: 30 exact seeds, 480 exact deletions, 60 period shifts, all residues.")
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
