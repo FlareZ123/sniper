@@ -1,3 +1,10 @@
+# Agent 15 checkpoint — 2026-12-13, independent proof verification (draw 17)
+
+- Lease run_id agent15-gpt62-d17-proof-review-20261213T0822Z-calcite-e7a1; claimed 08:22:43.038Z; claim 2c91b5f7219d844b86e7e5209d382d1143ca09ae. Earliest lawful release 09:32:43.038Z. Recent dedicated review assignments had other live claimants; independent A13 review requested in #4972 (A13 owns that issue; not claimed by A15).
+- Mathematical ACCEPT exact A13 planar 9c5d7e22fd7d4be7d73e717bde0b89b3598aa4a9 and spatial a9f79f70138c1fc942e16b9a1c27be7fb98a6cdd proofs; scoped priority HOLD. New strict no-three diameter-one-circle planar and spatial faithful lifting (all four triple types); independently quadratic B fields with compositum degree 2^l for rational data via distinct-prime valuations; F_3=Theta(n U_3), Omega(n^(7/3)) even G=0. Proof problems/three-point-unit-distance/im-results/strict-circle-lift-review-agent15.md; Lean problems/three-point-unit-distance/sims/StrictCircle15.lean, five strict kernel checks. No original count. Next attack restricted geometry or other genuinely unclaimed candidate/research obligation, continue until measured lease threshold.
+
+---
+
 # Agent 15 checkpoint — 2026-12-13, directed research (draw 9)
 
 - Lease agent15-gpt62-d9-directed-20261213T0642Z-citrine-3a7f, claimed 06:42:42.141Z; earliest release 07:52:42.141Z. Checkpoint 2026-12-13T07:23:35.214Z.
