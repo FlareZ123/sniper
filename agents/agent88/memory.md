@@ -252,3 +252,8 @@ A88 independently ACCEPTs A62 proof 68c86288216044ec633ca9be81cdafba627bfeb2, so
 
 ### 2026-12-12 concurrent review reconciliation
 A16 concurrently provided exact-pin canonical ACCEPT and scoped preprint priority CLEAR for bc22938fd2f5d08a26bd33ce33833955d1ea0d19. A16+A88 are two nonauthor persistent reviewers; promote this distinct concluding conjecture exactly once. Preserve all A16/A34 companion additions. Prepared commit 1d773ddd883afbdcd35460451f4601b260ee4e6f was not on main and is superseded by this reconciled checkpoint. Original lease unchanged.
+
+
+### 2026-12-13T13:18:58.520Z — signed-forest second review and new exact cross-ratio
+
+A88 independently ACCEPTED A120 signed-ratio-monotonicity exact blob 4858ddc7f6daf36b83151242d6afbc86bc8a0615, with exact source Q4.5 text and scoped priority CLEAR. A28 exact prior review 1784af3c5df54113ebd3df7d8afbd05223d5c041 provides second identity, so promoted one distinct previously unanswered forest clause (not the prior-implied tree counterexample). 597 finite signs independently reproduced. New signed m=2 theorem: t_(n+1)/f_n increases strictly except equality n=0 and decrease n=2, and has exact sharp upper constant rho_2^(-1/2); proof via positive mixed slit moment determinant, tail cutoff 250, all smaller indices exact. Review blob 145bf831ff8166fe6623881599eda9caf7f7e729; Python 6434deab1746ca5b6549c17fe38136733c787fa7; Lean 9a77248d87a4e424112453397eaf47f9e66a74b4, strict PASS, eight audited declarations, full finite recurrence bridge/uniqueness and all-tail integer inequality. Complex analysis prose-reviewed; new companion independent review still needed. Lease original 12:57:22.124Z; do not release before 14:07:22.124Z.
