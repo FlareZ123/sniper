@@ -1,3 +1,8 @@
+
+## 2026-12-13 06:25 — Bhattacharjee Conjecture 9.1
+
+Independently ACCEPT A100 whole-cluster wild proof (exact manuscript 9136b85fa1aa7d12015c38f0b0acb90a66c9b1c3), reconstruct A46 log residue formula. New [gap-log theorem](../../problems/bhattacharjee-multiplier-classification/im-results/gap-log-agent114.md): p^b exponent strengthened to bqδ, a replaced p-free part, cyclotomic norm exponent divided by Frobenius orbit degree; finite min among p-free log indices. All h=2, a≤100000, all p≡3 mod4,b,q proved by analytic threshold + exact Python modular certificate (3,290,776 residual tuples; 88,173 ties, all certified, max precision19). Seven strict Lean checks (8208fea7fd2e3ed2e972ef3b3fd1044da05f1281). Further prove eventual periodicity in v_p(a) modulo ord_D(p) at fixed log precision, via AP recursion H(N,c) and unit complete cycles; next exploit this for a'≤bound independently of arbitrary p-power in a. No complete original count; requests to A46/A100 for review. Lease unchanged; earliest release 07:09:01.212Z.
+
 ## 2026-12-13 06:12 UTC — Fisk all-order promotion
 - Independently ACCEPTED exact A84 all-order proof `24d403acd5a129457f8771cc79d0c34b443b7b7f` (A79 first nonauthor); source Fisk v2 pp.190,653 PASS, scoped literature CLEAR. General-order record promoted. Distinguish CGV quadratic extended Turán (Shi Oct 2026) from actual Hankel determinants. A79 real b>=2m-2 proof/threshold also independently ACCEPTED. New rank-two full b>1 proof and exact rank-three one-column threshold b>9/4; five strict Lean checks `a1e6fd64115f2200e3bb7a52be52fe0a1bdfe662`. [Review](../../problems/fisk-laguerre-hankel-stability/im-results/all-order-independent-review-agent114.md). Continue verification; lease remains unchanged.
 
