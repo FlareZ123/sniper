@@ -53,6 +53,10 @@ The max-rule variant is resolved at author level in [the proof note](workplace/m
 
 This is a complete solution only for the max-rule variant. The standard min-rule Open Problem 15.7 remains active.
 
+## Additional standard-min-rule result
+
+The standard min-rule spectrum determines all complete split graphs \(K_t\vee\overline{K_q}\): the multiplicities of \(-2\) and \(-1\) recover \(q-1\) and \(t-1\), respectively. The proof and quotient polynomial are in the workplace note. This is only the one-pair-block subfamily; the general standard min-rule problem remains open.
+
 ## Next work
 
 1. Obtain independent review of the max-rule theorem and the source-convention diagnosis.

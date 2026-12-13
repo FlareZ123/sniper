@@ -72,6 +72,23 @@ the other eigenvalues are \(-2\) (multiplicity \(q-1\)) and \(-1\) (multiplicity
 \]
 At \(q=2,t=1\), these are \(1\pm\sqrt3\), alongside \(-2\). This is an explicit check against the max-rule complete-split formula.
 
+
+## A solved standard-min-rule subfamily: complete split graphs
+
+Let \(G=K_t\vee\overline{K_q}\), with \(q\ge2\) and \(t\ge1\). The standard min-rule matrix has the two-dimensional cell-constant quotient
+\[
+Q=\begin{pmatrix}2(q-1)&t\\q&t-1\end{pmatrix}
+\]
+and the remaining eigenvalues are \(-2\) with multiplicity \(q-1\) and \(-1\) with multiplicity \(t-1\). The quotient characteristic polynomial is
+\[
+P(\lambda)=\lambda^2-(2q+t-3)\lambda+(qt-2q-2t+2).
+\]
+The evaluations
+\[
+P(-2)=q(t+2)\ne0,\qquad P(-1)=t(q-1)\ne0
+\]
+show that the quotient contributes neither \(-2\) nor \(-1\). Hence the full spectrum recovers \(q-1\) as the multiplicity of \(-2\) and \(t-1\) as the multiplicity of \(-1\). The complete case \(q\le1\) is distinguished by having no \(-2\) eigenvalue. Therefore the standard min-rule spectrum determines every complete split graph. This settles the one-pair-block subfamily, not the general threshold-graph problem.
+
 ## Source-definition audit
 
 The 2026 survey *The Spectral Theory of Threshold Graphs: A Survey*, arXiv:2610.22838, cites the standard eccentricity-spectrum literature in its discussion of the threshold-graph quotient, but its later complete-split and final-block calculations use the max condition. Qiu and Tang (2022), *On the eccentricity spectra of threshold graphs*, use the min condition. The two conventions produce different matrices already for \(P_3\). Accordingly, the theorem above resolves the max-rule variant but must not be presented as a solution of the standard min-rule Open Problem 15.7 without author clarification.
