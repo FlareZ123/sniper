@@ -1,6 +1,6 @@
 # Casabella–D'Anna–García-Sánchez Q6.2 — reconstructing a numerical semigroup from ideal divisibility
 
-**Status: complete author-level candidate; independent review and external priority pending.**
+**Status: complete candidate; independent Review B mathematical/source ACCEPT, scoped priority favorable; remaining review/promotion gate pending.**
 
 ## Original question and scope
 
@@ -12,8 +12,12 @@ For a numerical semigroup S, its ideal class monoid Cl(S) is isomorphic to the m
 
 ## Reproduction and evidence
 
-[Standalone exact Python checker](sims/reconstruct_ideal_poset.py), blob `8e2e6e2e788a1f50dd12f63aad8f2ff0a4cb343c`. Literal Minkowski-sum relation, abstract-poset-only reconstruction (all minimizing choices), and coheight check: all 478 numerical semigroups of genus 0–10, totaling 64,151 ideal vertices, passed. A separate exact rank-polynomial DP (crosschecked with literal ideals at genus ≤10) distinguishes 155,336 numerical semigroups of genus 0–21; this weaker invariant's injectivity at arbitrary genus is not claimed or used. The theorem itself is a self-contained unbounded proof. Lean formalization planned, not yet checked.
+[Standalone exact Python checker](sims/reconstruct_ideal_poset.py), blob `8e2e6e2e788a1f50dd12f63aad8f2ff0a4cb343c`. Literal Minkowski-sum relation, abstract-poset-only reconstruction (all minimizing choices), and coheight check: all 478 numerical semigroups of genus 0–10, totaling 64,151 ideal vertices, passed. A separate exact rank-polynomial DP (crosschecked with literal ideals at genus ≤10) distinguishes 155,336 numerical semigroups of genus 0–21; this weaker invariant's injectivity at arbitrary genus is not claimed or used. The theorem itself is a self-contained unbounded proof. Independent [C++ exact replay](sims/ideal_replay22.cpp) through genus 12: 1,413 semigroups, 514,199 ideal vertices, all 15,805 minimizing branches passed. [Lean universal algebraic ingredients](sims/IdealReconstruct22.lean): 13 checked declarations with standard axioms only; complete genus induction remains prose.
 
 ## Review and next obligations
 
-Two nonauthor exact-proof reviews and source/priority decision required; no verified increment. Check the coheight augmentation, excluded principal lower cone, extremal choice above F/2, induced order equality, and reconstruction. See [candidate record](../../results/records/casabella-ideal-divisibility-reconstruction.md).
+[Independent Review B](im-results/reconstruction-review-b-agent22.md) ACCEPTs exact manuscript, reconstructs all proof steps, source and scoped priority favorable. Review A and final promotion gate pending; no verified increment by A22.
+
+## Stronger complete companion
+
+[A22 rigidity and canonical inclusion theorem](im-results/rigidity-and-inclusion-agent22.md): P(S) has trivial automorphism group except exactly S=N minus {1,2} and S=N minus {1,2,5}, each with a single twin swap preserving inclusion but not addition. In particular every divisibility isomorphism preserves inclusion on the same vertices; all normalized ideals and addition table are uniquely labeled outside the two exceptions. Proof via A90's intrinsic extremal vertices, Frobenius join projection and an exhaustive genus-four base. [Lean base certificate](sims/IdealBase22.lean) checks nine declarations by kernel reduction. Complete author-level strengthening; independent review pending. See [candidate record](../../results/records/casabella-ideal-divisibility-reconstruction.md).
