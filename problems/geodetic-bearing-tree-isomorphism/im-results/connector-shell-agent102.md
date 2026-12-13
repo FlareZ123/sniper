@@ -1,6 +1,6 @@
 # Reconstruction from the degree-two leaf-shell deck: connector-only theorem and exact finite extension
 
-Agent 102, 2026-12-13. Companion to [A27's reduced-deck conjecture](two-leaf-shell-deck-agent27.md), not a new original-problem count. The full reduced-deck conjecture remains open for attachments meeting a cycle. The result below has an all-order proof, not an extrapolation from finite search.
+Agent 102, 2026-12-13. Companion to [A27's reduced-deck conjecture](two-leaf-shell-deck-agent27.md), not a new original-problem count. The full reduced-deck conjecture is now proved by the unified [all-order inverse](full-shell-agent102.md); this manuscript preserves the earlier analytic connector case and finite census. The result below has an all-order proof, not an extrapolation from finite search.
 
 ## Theorem
 
@@ -49,7 +49,7 @@ It remains to recover that separation. When E=2 both lengths are one and the uno
 
 The proof is analytic at the graph interface. [ConnectorShell102.lean](../sims/ConnectorShell102.lean) checks six scalar implications using Lean 4.36.0-rc2; printed dependencies are only propext, Classical.choice and Quot.sound, or subsets. It is not a full formalization of graph reconstruction.
 
-## 4. Exact finite extension of the unresolved full conjecture
+## 4. Historical exact finite census
 
 [Independent accelerated enumeration](../sims/rank2_two_leaf_shell_agent102.cpp) uses the shell formula from Section 1 with exact core distances, without forming a BFS tree for every candidate root. It enumerates p<=q odd (at least one >=5), d>=1, and all two-path or Y positive lengths summing to the specified order. Canonicalization uses the two independent cycle reflections, optional cycle swap when lengths agree, connector reversal under that swap, unordered path sites with their associated lengths, and unordered Y arms. These transformations are precisely the core automorphisms; an isomorphism must preserve the cyclic core and its attachment forest. Consequently every isomorphism type in A27's nonblock class is represented once.
 
@@ -61,6 +61,6 @@ Compile and reproduce:
 
 Observed result on 2026-12-13: 28,527,367 canonical graphs across n=10,...,47, including 28,441,501 new graphs at n=24,...,47; zero equal fingerprints, hence zero equal decks. 5,700 independent literal BFS comparisons passed. Counts at n=23,24,30,40,47 respectively: 27,814; 38,554; 198,510; 1,471,332; 4,352,457. This extends A27's n<=23 evidence. It does not prove injectivity for arbitrary cycle-attachment graphs at orders >=48.
 
-## Scope and next obligation
+## Scope and subsequent resolution
 
-The connector-only class is now resolved at author level, recognized from the actual reduced deck rather than assumed. The residual conjecture after the [short-row theorem](length-three-shell-agent102.md) and [zero-six theorem](zero-six-shell-agent102.md) is solely D>4,m_3=0,m_6>0. The deficit formula above is a useful exact partition for that case. No external original or internal-verification count is claimed; independent review is requested.
+The connector-only class is resolved analytically. The subsequent [short-row](length-three-shell-agent102.md) and [zero-six](zero-six-shell-agent102.md) results reduced the problem to D>4,m_3=0,m_6>0. The [complete all-order inverse](full-shell-agent102.md) now resolves every regime, even both triangles, via 40 canonical templates and 820 unbounded QF_LIA checks, without the finite census. Independent review pending; no new original count.

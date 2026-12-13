@@ -74,6 +74,6 @@ This identity holds even when an interval is empty. Therefore the multiset of te
 
 [Independent targeted decoder](../sims/length_three_shell_agent102.py) computes actual rows using direct metric formulas and reconstructs by the stated necessary candidate parameters and exact row comparison. All 22,088 one-short-row and 12,155 two-short-row descriptors through order 30 pass (34,243 total). This regression exposed the off-cycle gate correction incorporated in the connector manuscript; the theorem here uses the corrected rule. The exhaustive proof does not depend on the cutoff.
 
-## Residual conjecture
+## Subsequent resolution
 
-In the nonblock class the connector-only case D=4 and all m_3>0 cases are now resolved at author level. The subsequent [zero-six theorem](zero-six-shell-agent102.md) also resolves m_3=m_6=0. Remaining cases have D>4,m_3=0,m_6>0. The previously published exact full census excludes every collision through order 47. Independent mathematical review and scoped priority review are requested; no additional original count.
+This analytic short-row theorem and the [zero-six theorem](zero-six-shell-agent102.md) were partial steps. The [complete all-order inverse](full-shell-agent102.md) now resolves the entire rank-two two-leaf conjecture at author level, including the former D>4,m_3=0,m_6>0 frontier and two triangular blocks. Independent review pending; no new original count.

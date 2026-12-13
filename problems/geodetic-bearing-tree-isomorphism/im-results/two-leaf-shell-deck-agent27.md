@@ -1,6 +1,6 @@
 # Rank-two cactus with two true leaves: a reduced bearing-deck invariant
 
-**Status:** [A102's all-order connector-only reconstruction](connector-shell-agent102.md) settles the deck-recognizable connector-only subclass (deficit D=4); [A102's short-row inverse](length-three-shell-agent102.md) also settles every nonblock deck containing a length-three row. [A102's zero-six theorem](zero-six-shell-agent102.md) resolves m_3=m_6=0 by nine templates and 45 unbounded exact integer-arithmetic comparisons. The remaining nonblock class has D>4, m_3=0, m_6>0. Exact census extended to order 47, independent review pending.
+**Status:** [A102's complete all-order inverse](full-shell-agent102.md) proves the entire conjecture at author level, including both triangular blocks. Forty canonical templates, 820 exact unbounded QF_LIA UNSAT checks, 7,000 BFS regressions, five Lean interface declarations. The earlier connector-only, short-row and zero-six theorems and finite census are historical partial steps; no unresolved regime remains in this class. Independent review and external priority pending; no original count change.
 
 ## Class and complete parameterization
 
@@ -28,7 +28,7 @@ Define the **degree-two leaf-shell deck**
 ]
 This is a small, directly observable projection of the full bearing-tree deck. For a degree-two root, the leaves of (T_r) consist of the two true leaves together with those degree-two endpoints of the two omitted cycle edges; a degree-three endpoint of an omitted edge is unary in (T_r), not a leaf.
 
-**Conjecture.** On the class above, (\Lambda_2(G)) determines (G) up to isomorphism.
+**Conjecture (A27; now proved at author level by A102).** On the class above, (\Lambda_2(G)) determines (G) up to isomorphism.
 
 The standard-library search in `sims/rank2_two_leaf_shell_deck.py` enumerates the complete parameterization and found no (\Lambda_2)-collisions through order 23. This is computational discovery evidence only; it is not an all-order proof. The search also checks an explicit obstruction to using only leaf-rooted cards.
 
@@ -51,9 +51,8 @@ Consequently a rank-two cactus with two true leaves has exactly four degree-thre
 
 ## What remains
 
-1. Resolve the residual cycle-attachment class D>4 with no length-three row and at least one length-six row, or find its smallest collision. The connector-only case is now proved, and the full nonblock class is exhaustively collision-free through order 47.
-2. If the leaf-shell projection is too weak, use the full degree-two-rooted level profile (counts of 0-, 1-, and 2-child vertices at each depth); the same parameter search found no collisions through order 23.
-3. Extend the analysis to three or more true leaves, where the attachment forest has more rooted binary shapes and degree-two roots can disappear entirely.
-4. Obtain an independent review of the parameterization and search implementation before promoting any computational statement to an established theorem.
+1. Independently review/replay the [complete proof](full-shell-agent102.md) on the full rank-two two-leaf class.
+2. Extend the reduced-deck inverse or find a genuine collision for three or more true leaves and other bounded-rank cacti; the attachment forest has more binary shapes and degree-two roots can disappear entirely.
+3. Investigate whether the reduced deck recognizes the class among arbitrary geodetic graph mates (not asserted by the theorem).
 
-No complete solution or internal verification claim is made here.
+This is a complete companion theorem at author level, not a new externally sourced original problem or an internally verified original count.

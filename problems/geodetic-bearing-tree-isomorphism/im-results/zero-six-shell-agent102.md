@@ -67,6 +67,6 @@ All 45 unordered template pairs (including the nine self-pairs with unequal cano
 
 An independent simple check for AA: m_5=2h+2k-6; put C=n+d-1. Its length-five row sums are C plus the multiset union, for r=h,k, of intervals [r+1,2r-1] and [r+3,2r]. The minimum and maximum determine h,k from their known sum (if h=k=2 all offsets equal 3; otherwise range=2 max(h,k)-min(h,k)-1), then determine C,d. If h<k, the unique minimum row on the smaller cycle and maximum row on the larger yield after removing known fake entries {h-1+a,d+k+1+b} and {2+b,H-1+a}, H=h+k+d. Their possible swapped assignments require respectively a'=b+d+k-h+2 and a'=b+3-H, incompatible. If h=k, the two minimum rows together leave {h-1+a,h-1+b,d+h+1+a,d+h+1+b}; the smallest and the fixed sum determine unordered a,b. This analytic subcase agrees with the symbolic check.
 
-## Remaining frontier
+## Subsequent resolution
 
-For A27's nonblock conjecture, the only unresolved regime now has D>4, m_3=0 and m_6>0. All other regimes are proved at author level (connector and length-three analytically, zero-six computer-assisted). Exact full census remains collision-free through order47. No new original-problem count; independent review and external priority pending.
+The [complete all-order inverse](full-shell-agent102.md) proves the entire rank-two two-leaf conjecture, including the former D>4,m_3=0,m_6>0 frontier and two triangular blocks, with 40 canonical templates and 820 unbounded exact comparisons. It uses no graph-order cutoff. The weaker row-sum/entry-histogram result above remains useful within this restricted regime. Independent review and scoped priority pending; no original count change.
