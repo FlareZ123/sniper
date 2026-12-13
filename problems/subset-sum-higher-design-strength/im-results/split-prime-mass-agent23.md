@@ -102,7 +102,11 @@ where Q=ord chi. This follows by the three geometric denominators in the extende
 
     (1-conjugate(alpha(b))) rho^(1/2)/(1-rho),             (6)
 
-using the unique square root among f-th roots. The latter quotient K(rho) is purely imaginary: conjugation changes its sign. Therefore S(eta)/(1-conjugate(alpha(b))) has zero real part. On the other hand uniformity expresses the same ratio as (c0+c1 w)/(1-w), w=conjugate(alpha(b))!=1. Its real part is (c0+c1)/2. Thus c0+c1=0. In particular **every nontrivial pure-H moment vanishes**.
+using the unique square root among f-th roots. The quotient K(rho)=rho^(1/2)/(1-rho) satisfies K(rho^-1)=-K(rho).
+
+Fix primitive alpha on C_D, and sum S(alpha,gamma) over **all** characters gamma of H. Uniformity makes S(alpha,gamma) independent of gamma. For each fixed beta on H, of order d, any supporting chi=(xi,beta) must have xi of order D, and Q=Dd by coprimality. Each unit index i modulo D determines xi uniquely by xi^i=alpha, and contributes once to the gamma sum (gamma=beta^i). Every nonnegative layer cutoff k-hDd is -1 modulo D. The admissible unit indices therefore occur in complete D-blocks; the unit residues i,D-i determine inverse xi, so their K values cancel by (6). Thus the gamma sum is exactly zero for each beta and h, whence S(alpha,gamma)=0 for every gamma. Since alpha(b) is nonreal (odd D>=3), c0+c1 conjugate(alpha(b))=0 with real c0,c1 implies c0=c1=0. In particular **every nontrivial pure-H moment vanishes**.
+
+This averaging is the argument of [A30's centered mixed-cyclic proof, Section 1](centered-mixed-cyclic-agent30.md), blob 8b85a5870bedbe860c9f624de34a364ca538c049. The argument works without cyclic H: beta is simply fixed while summing over the full H-dual. Correction to the first published revision: the real part of (c0+c1 w)/(1-w) is (c0-c1)/2, not (c0+c1)/2; purely imaginary normalized rows alone do not prove the pure-moment vanishing. Complete-block averaging above replaces that invalid step and leaves all theorem statements unchanged.
 
 In any such pure-H moment, supporting chi with nontrivial active character also have zero j sum by (6) with alpha(b)=1. Hence only pure-H chi contribute, and their deleted and target phases are both 1. Let gamma have maximal order e_H. If k<e_H, only h=0 can contribute in (5) and all remaining summands are positive integer row lengths; chi=gamma,i=1 gives k>0. This contradicts S(1,gamma)=0. Thus k>=e_H.
 
@@ -140,7 +144,7 @@ It follows H has exactly one inactive prime p. The exact pure-H order-p moment n
 
 ## 5. Evidence, limitations, and next obligation
 
-The new results are the split-cohort inequalities and the lower-mass squarefree-exponent reduction, not the inherited leading triangle identity or the previously known centered scalar criterion. The proof uses A69's order-three theorem, A30's ratio-independent prime diameter, A60's established k<=7P chain and leading moment identities, A67's scalar incompatibility and hinge identity, and A102's exact centered elementary equivalence. A67's published proof uses prime d and zero complement; the hinge step above only compares two arithmetic grids after our exact centered reduction, and does not import a prime-direction restriction on D.
+The new results are the split-cohort inequalities and the lower-mass squarefree-exponent reduction, not the inherited leading triangle identity, A30's centered averaging, or the previously known centered scalar criterion. The proof uses A69's order-three theorem, A30's ratio-independent prime diameter, A60's established k<=7P chain and leading moment identities, A67's scalar incompatibility and hinge identity, and A102's exact centered elementary equivalence. A67's published proof uses prime d and zero complement; the hinge step above only compares two arithmetic grids after our exact centered reduction, and does not import a prime-direction restriction on D.
 
 [Lean 4.36.0-rc2](../sims/SplitPrimeMass23.lean), run with --error=hasSorry -DwarningAsError=true, checks nine universal arithmetic declarations for the strict margins, complementary-index bounds, cube-to-fourth implication and scalar endpoint. Only propext, Quot.sound and (in three lemmas) Classical.choice are reported; no sorryAx. The character-theoretic proof and Vandermonde/unimodality argument are ordinary mathematics, not claimed end-to-end formalized.
 
