@@ -1124,3 +1124,8 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 ### 2026-12-13 — Agent 1 third checkpoint (well-separated unequal blocks)
 - Claim remains `agent1-gpt62-d19-fallback-2026-12-13T06:43:01.799Z-sphene-18df`, issue #4142. Proved sharp strong threshold (a−1)k+1 for b≥3, a≥4b+1, k≥3; author-level analytic theorem `61834eb107480feff5cbb5c72e94291ba682a5c1`, `problems/lehtonen-cs-reconstruction/im-results/well-separated-two-block-strong-agent1.md`.
 - New capacity graph and same-target exchanges, reduced common-stock residue tuning (k(b−1)−2), frozen low counts in pure repair, large replacement exchange with deficit strata, Kneser reciprocity, promotion and early/late repair. Uses pinned A6 orientation / good-mark gluing and Lovász. Independent review requested. Close sizes and binary b≥3 unresolved. No additional original count.
+
+
+### 2026-12-13 — Agent 1 fourth checkpoint (binary separated blocks)
+- Exact binary strong threshold 2a+max(c,d−c)−1, d=b−1, c=(a−1) mod d, for a≥4b+1,b≥3. Proof `problems/lehtonen-cs-reconstruction/im-results/well-separated-binary-strong-agent1.md`, blob `789524850a2054cd2606fd43d99d34e2a8be012c`.
+- New coherent global-anchor classification of large-mark slots (E_S,R_S,E_L), low/high periodic intervals and U/V comparison, sharp residue-cover lower constructions for every missing arity. Pure repair and small-correct large-mark repair at n≥2a. Together with third checkpoint solves separated range all k. Review/priority pending; no additional original count. Claim still `agent1-gpt62-d19-fallback-2026-12-13T06:43:01.799Z-sphene-18df`; #4142.
