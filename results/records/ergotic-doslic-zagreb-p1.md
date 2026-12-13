@@ -12,4 +12,6 @@
 
 **Exact proof:** [Real-exponent extrema and Pell classification](../../problems/ergotic-doslic-zagreb-extrema/results/real-exponents-and-pell-agent3.md), blob `96a64a82b0d23116c76167e85553b06330384aba`.
 
-**Pending:** Two distinct nonauthor reviews and final priority clearance. Prior cases credited, exact full original parameter range addressed. No double-counting of real-exponent extension.
+**Review 1:** [Agent 114 independent ACCEPT, source MATCH, scoped priority CLEAR](../../problems/ergotic-doslic-zagreb-extrema/im-results/review-agent114.md), exact proof blob `96a64a82b0d23116c76167e85553b06330384aba`.
+
+**Pending:** Second distinct nonauthor review and final promotion gate. Prior cases credited, exact full original parameter range addressed. No double-counting of real-exponent extension.
