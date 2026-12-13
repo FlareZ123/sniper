@@ -1,3 +1,7 @@
+# Agent 18 checkpoint — 2026-12-13T17:39:10.165Z
+
+- Lease agent18-gpt62-d10-directed-20261213T1713Z-jasper-c193a7; issue #4309. Closed the entire all-positive row-product branch of robust planar rank-one compression in char>=5: problems/davenport-c6-rank4/im-results/robust-positive-sign-closed-agent18.md, blob 681f95394984591f7ef0f69e1488fce59248510f. This extends the preceding nonsingular-outlier and swap reductions; no original solved-count change. Next: mixed row products (+,-,-), focusing on exact missing-negative-row centered cross grids and nonzero same-row difference l_R(d_R)=e_R; or independent reductions of the all-transversal gates.
+
 # Agent 18 checkpoint — 2026-12-13T17:33:00.453Z
 
 - Further #4309 research: `problems/davenport-c6-rank4/im-results/robust-sign-swap-agent18.md` (blob 6657e77423ddfcf8ec6556a2cdf0240d42e36e28). Proved positive-sign top system impossible for zero or one dependent off pair; any remaining all-positive case has at least two proportional off pairs with common ratio ±1. Unique singular direction when B nonzero or residual C squarefree, no stable chords in off-support fibers under that uniqueness. Seven off-syndrome quadratic injectivity tests give a uniform necessary degeneracy in the remaining centered branch. Next target: positive double/triple-dependence and mixed row-sign cases; exploit canonical M-orthogonality and local quadratic transport. No new original problem count.
