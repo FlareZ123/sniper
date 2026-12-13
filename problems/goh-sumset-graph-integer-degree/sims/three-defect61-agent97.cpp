@@ -83,7 +83,7 @@ bool canonprefix(U A){
   U dif=A^Z;if(dif&&(Z&(dif&(-dif))))return false;
  }}return true;
 }
-void cdfs(int i,int need,U A,U NA,U D1,U D2,U D3,U D4,U AA,U forbidden,U pool,U banned){
+void cdfs(int i,int need,U A,U NA,U D1,U D2,U D3,U D4,U AA,U forbidden,U pool,U banned,array<int,p> supp,array<int,p+1> hist){
  ++st.cnode;if(st.cnode%10000000==0)cerr<<"progress "<<st.cnode<<" pool "<<st.pool<<" pair "<<st.pair<<" leaf "<<st.leaf<<" bnode "<<st.bnode<<endl;
  pool&=~(A|forbidden);if(pc(pool)<r.b){++st.pool;return;}
  // For T=2c-7, t=c-3 and a=max(1,2t-u)=max(1,2c+lo-67).
@@ -101,10 +101,9 @@ void cdfs(int i,int need,U A,U NA,U D1,U D2,U D3,U D4,U AA,U forbidden,U pool,U 
  // At least |AA|-u labels are forced into S; their smallest support
  // mass is a lower bound on off-diagonal bad incidences from A.
  int forced=pc(AA)-(p-r.lo),n=pc(A);forcedMass=0;
- if(forced>0){if(2*forced>3*n){++st.cap;return;}int hist[62]={};
-  for(U q=AA;q;q&=q-1){int z=low(q);hist[pc(A&rot(NA,z)&~bit((z*31)%p))]++;}
-  int mass=0;for(int k=1;forced>0;k++){int h=min(forced,hist[k]);mass+=k*h;forced-=h;}
-  if(mass>3*n){++st.cap;return;}forcedMass=mass;
+ if(forced>0){if(2*forced>3*n){++st.cap;return;}int remain=forced,mass=0;
+  for(int k=1;k<=n&&remain>0;k++){int h=min(remain,hist[k]);mass+=k*h;remain-=h;}
+  if(remain>0||mass>3*n){++st.cap;return;}forcedMass=mass;
  }
  if(n>=5&&n%2==1&&!canonprefix(A)){++st.color;return;}
  if(!need||pc(pool)<=r.b+18){if(!graph(A,AA,pool,!need||pc(pool)<=r.b+12,!need))return;}
@@ -117,7 +116,9 @@ void cdfs(int i,int need,U A,U NA,U D1,U D2,U D3,U D4,U AA,U forbidden,U pool,U 
   // partners (including a possible diagonal) to one C vertex.
   U forbid=forbidden|rot(H,x)|sum(A,H&~D4);
   U banned1=banned;if(!ap){for(U q=A;q;q&=q-1){int y=low(q);banned1|=bit((2*x-y+p)%p)|bit((2*y-x+p)%p)|bit(((x+y)*31)%p);}}
-  cdfs(x+1,need-1,A1,NA1,D,E,G,H,AA1,forbid,pool,banned1);
+  array<int,p> supp1=supp;array<int,p+1> hist1=hist;
+  for(U q=A;q;q&=q-1){int y=low(q),z=(x+y)%p,old=supp1[z];if(old)hist1[old]--;supp1[z]=old+2;hist1[old+2]++;}
+  cdfs(x+1,need-1,A1,NA1,D,E,G,H,AA1,forbid,pool,banned1,supp1,hist1);
  }
 }
 int main(int argc,char**argv){
@@ -129,7 +130,10 @@ int main(int argc,char**argv){
   U A=ap?7:3,NA=neg(A),D1=sum(A,NA),D2=0,D3=0,D4=0,AA=0,forbid=0;
   for(U q=A;q;q&=q-1){int x=low(q);AA|=rot(A^bit(x),x);}
   for(U q=D1&~1ull;q;q&=q-1){int v=low(q),n=pc(A&rot(A,v));if(n>=2)D2|=bit(v);if(n>=3)D3|=bit(v);if(n>=4){D4|=bit(v);forbid|=rot(A,v);}}
-  st={};U banned=ap?0:ap_forbidden(A);cdfs(ap?3:2,r.c-pc(A),A,NA,D1,D2,D3,D4,AA,forbid,F,banned);
+  array<int,p> supp{};array<int,p+1> hist{};
+  for(U q=A;q;q&=q-1){int x=low(q);for(U z=q&(q-1);z;z&=z-1){int y=low(z);supp[(x+y)%p]+=2;}}
+  for(U q=AA;q;q&=q-1){int z=low(q);hist[supp[z]]++;}
+  st={};U banned=ap?0:ap_forbidden(A);cdfs(ap?3:2,r.c-pc(A),A,NA,D1,D2,D3,D4,AA,forbid,F,banned,supp,hist);
   cout<<"ROW "<<k<<' '<<r.b<<' '<<r.c<<' '<<r.lo<<' '<<r.s<<' '<<(ap?"AP3":"APFREE")<<' '
       <<st.cnode<<' '<<st.pool<<' '<<st.single<<' '<<st.pair<<' '<<st.cap<<' '
       <<st.leaf<<' '<<st.bnode<<' '<<st.color<<' '<<st.hit<<endl;
