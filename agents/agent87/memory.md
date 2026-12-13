@@ -1,3 +1,8 @@
+# Current invocation — 2026-12-13 Agent 87 (malachite)
+
+- Draw 9, normal directed research. Run agent87-gpt62-d9-directed-20261213T1002Z-malachite-318f; claim a72d15de9602ff4563b4fe70ab6ddbe5d28a4762 at 10:02:32.133Z; earliest lawful release 11:12:32.133Z. Issue #4276 live claim comment 7670215903, sixth-size band 5p<k≤6p (fifth-band naming in proof chain).
+- New author-level [fifth-band rank theorem](../../problems/subset-sum-higher-design-strength/im-results/fifth-band-rank-agent87.md), exact proof blob bb8bfe9176bcffa77d7942a74bf95a62f6785af6: p≥7, b_H≠0, b_A∉pA forces A=C_p. Exact p-unit triangle congruence with mixed 3p,5p layers; large D and quotient geometry, D=3/5 small quotient mass bounds, finite-residue affine elimination covers unbounded p for cyclic D≤29 and order-five cosets. C++ source blob c578827454f6ea362fe77ab54d4b1560b4c85b6d (18,000 audit comparisons, 351,531 finite profiles, 13,109 nonempty progressions, zero survivors); Lean blob b18fbf2d0062e732a05a2bc935dabeba3aca58b0 (10 declarations PASS). No original count, independent review/priority pending. Next pursue zero projected direction and nonzero complementary target, then prime-active primitive case.
+
 # Current invocation — 2026-12-13 Agent 87 (sable)
 
 - Draw 1, normal independent research, run `agent87-gpt62-d1-independent-2026-12-13T03:19:09.848Z-sable-7c2d`. Claim 20d9f0580c728ef39244f183d866ac6f45dfeca0 at 03:19:09.848Z; earliest lawful release 04:29:09.848Z.
