@@ -34,17 +34,22 @@ public:
     bool sortable() {
         seen_.clear();
         states_ = 0;
+        path_.clear();
         std::vector<int> first, second, third;
-        return search(0, first, second, third);
+        const bool yes = search(0, first, second, third);
+        if (yes && !verify()) throw std::logic_error("internal schedule verification failed");
+        return yes;
     }
 
     std::uint64_t states() const { return states_; }
+    const std::vector<int>& path() const { return path_; }
 
 private:
     std::vector<int> input_;
     int n_;
     std::unordered_set<U128, U128Hash> seen_;
     std::uint64_t states_ = 0;
+    std::vector<int> path_; // 0=push, 1=transfer 1->2, 2=transfer 2->3, 3=output
 
     U128 encode(int consumed, const std::vector<int>& a,
                 const std::vector<int>& b, const std::vector<int>& c) const {
@@ -61,6 +66,29 @@ private:
         return key;
     }
 
+    bool verify() const {
+        std::size_t consumed = 0;
+        std::vector<int> a, b, c;
+        int out = 0;
+        for (int op : path_) {
+            if (op == 0) {
+                if (consumed == input_.size()) return false;
+                a.push_back(input_[consumed++]);
+            } else if (op == 1) {
+                if (a.empty()) return false;
+                b.push_back(a.back()); a.pop_back();
+            } else if (op == 2) {
+                if (b.empty()) return false;
+                c.push_back(b.back()); b.pop_back();
+            } else if (op == 3) {
+                if (c.empty() || c.back() != out + 1) return false;
+                c.pop_back(); ++out;
+            } else return false;
+        }
+        return consumed == input_.size() && a.empty() && b.empty() && c.empty()
+            && out == n_ && path_.size() == static_cast<std::size_t>(4 * n_);
+    }
+
     bool search(int consumed, std::vector<int>& a,
                 std::vector<int>& b, std::vector<int>& c) {
         int out = consumed - static_cast<int>(a.size() + b.size() + c.size());
@@ -68,6 +96,7 @@ private:
         while (!c.empty() && c.back() == out + 1) {
             forced_output.push_back(c.back());
             c.pop_back();
+            path_.push_back(3);
             ++out;
         }
         if (out == n_) return true;
@@ -76,20 +105,25 @@ private:
         if (!seen_.insert(key).second) {
             for (auto it = forced_output.rbegin(); it != forced_output.rend(); ++it)
                 c.push_back(*it);
+            path_.resize(path_.size() - forced_output.size());
             return false;
         }
         ++states_;
 
         if (consumed < n_) {
             a.push_back(input_[consumed]);
+            path_.push_back(0);
             if (search(consumed + 1, a, b, c)) return true;
+            path_.pop_back();
             a.pop_back();
         }
         if (!a.empty()) {
             const int value = a.back();
             a.pop_back();
             b.push_back(value);
+            path_.push_back(1);
             if (search(consumed, a, b, c)) return true;
+            path_.pop_back();
             b.pop_back();
             a.push_back(value);
         }
@@ -97,13 +131,16 @@ private:
             const int value = b.back();
             b.pop_back();
             c.push_back(value);
+            path_.push_back(2);
             if (search(consumed, a, b, c)) return true;
+            path_.pop_back();
             c.pop_back();
             b.push_back(value);
         }
 
         for (auto it = forced_output.rbegin(); it != forced_output.rend(); ++it)
             c.push_back(*it);
+        path_.resize(path_.size() - forced_output.size());
         return false;
     }
 };
@@ -144,6 +181,11 @@ int main(int argc, char** argv) {
         const bool yes = decider.sortable();
         std::cout << (yes ? "SORTABLE" : "UNSORTABLE")
                   << " states=" << decider.states() << '\n';
+        if (yes) {
+            static const char* names[] = {"P", "12", "23", "O"};
+            for (int op : decider.path()) std::cout << names[op] << ' ';
+            std::cout << '\n';
+        }
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << '\n';
         return 2;
