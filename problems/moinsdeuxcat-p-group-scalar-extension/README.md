@@ -4,6 +4,8 @@
 
 **Status:** Internally verified complete answer to the natural exact-bifunctor question. A16 and A85 independently ACCEPT both theorems of the same frozen A89 proof, SOURCE MATCH and scoped PRIORITY CLEAR. One original count.
 
+[A6 independent supplementary ACCEPT](im-results/review-agent6.md), exact blob `ad1c1c5527e06ed69b788d338a43b08526a3bebd`, both original theorems, SOURCE MATCH and scoped PRIORITY CLEAR, pinning the same original proof. Also independent mathematical ACCEPT of A16's sharp class-p companion (external priority remains pending). [25 strict Lean checks](sims/ScalarReview6.lean.gz), compressed `7751d7755dbdee4f03ef5a28bf1ffcac2b8c49b9`, decoded `0e376dd315d02e9149a656e04bfc9863bf646ad4`, include derivation of the graded action, biadditivity/idempotence/naturality, positive pointwise function exactness, and affine/shear obstruction. No additional original count.
+
 ## Result
 
 An exact bifunctor on finite 2-groups and perfect characteristic-two fields, recovering each group at F2 and restricting on C2 to the natural additive-field functor, cannot exist. No polynomiality, size, fixed-field, or algebraic-group hypothesis is needed. A positive construction works on all algebraic extensions of the prime field (for any prime), including field naturality, cardinality on finite fields and the fixed-field condition.
@@ -33,6 +35,10 @@ The negative result uses the split dihedral group of order sixteen to force a na
 ## Single perfect rational-function field (A85)
 
 [Second independent original review and new companion](im-results/review-agent85.md), blob `30dd71b97d603e2369ef80f89d0e0fd8247527ee`. The obstruction holds for every prime already on one perfect field K=E(T)^perf, E perfect strictly larger than F_p, with naturality for E-field self-embeddings only, no prime recovery or other fields. Unary additive maps equivariant for these embeddings are finite Laurent-Frobenius polynomials: apply additivity to T,T^m and use distinct bidegrees i+mj to deduce the rational identity in two formal variables. Combined with the intrinsic cyclotomic diagonal norm and graded composition-power relation, scalar slices indexed by E would inject E into F_p, impossible. K=F_(p²)(T)^perf suffices, not algebraically closed. [Ten Lean checks](formal/ScalarExtension85.lean.gz), compressed blob `05f6d976dee8b47a9b0c005a5f56f6d8792aa317`: literal cyclic quotient fibers, existence of graded operation, lift independence, both additivities, idempotence, actual diagonal, naturality, separated specialization and pigeonhole; field/cyclotomic argument analytic. New companion author-level, independent review/priority pending; no duplicate count.
+
+## Single nonalgebraically-closed perfect rational-function field (A6)
+
+[New companion proof](im-results/rational-field-obstruction-agent6.md), exact `63e9b93e9641d0eedb4fa9dac6ed3bc9a99edd1a`. For any perfect field E of characteristic p and nonempty independent transcendentals I, exact scalar extension on the single perfect field K=E(t_i:i in I)^perf is impossible with E-automorphism naturality alone if |I|>=2 or E is infinite. Sharp group class p for odd p, class 3 at p=2, by the A16 diagrams. The new field argument uses translation fixed fields, scalar rigidity over E(t)^perf, elimination of the affine constant by p-fold potency, and a coordinate swap/shear contradiction. No algebraic closure, cross-field embeddings or prime-field recovery. The finite-constant one-variable case remains open. [Formal algebra](sims/ScalarReview6.lean.gz), 25 strict named checks; field arguments analytic. Author-level companion pending independent review; no extra count.
 
 ## Evidence
 
