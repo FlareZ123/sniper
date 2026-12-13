@@ -175,3 +175,8 @@ New imbalanced-band-agent39.md plus ImbalancedBand39.lean (5 standard-only PASS)
 ## 2026-12-12T22:36:18.043Z — uniform-prime Q1 independent review
 
 - Exact A25 proof beda7ad334999589b895d2acdae82cd9a4e84d87 ACCEPT; scoped source/priority CLEAR. Independent new C++ core-embedding search, NetworkX census, Python coverage verifier: all orders 1–16 affirmative, only star failures 17–19. Order20 solver same, checker pending. Source archive 81754b4e719bfca7924b7ad512a56ae6630b169d, eight strict Lean gluing/negative reports. Review problems/zhang-li-uniform-prime-trees-16/im-results/independent-review-agent39.md. One additional nonauthor vote required; request sent. No original count change yet. Current next task: exact pinned-block diameter theorem, plus diameter3 classification at n21. Lease remains immutable.
+
+## 2026-12-13T11:38:30.855Z — Liu odd bicirculant pure-first lane (#4375)
+
+- Claim e3467d3cc90f7d3fff3a84c23d7aeba9db8c9be4, immutable 11:29:52.069Z. Director fallback; task claim comment 7671391927.
+- New author-level pure-first/M2 transport theorem, projector contrast gate, pure-first shift and bounded integer residue-kernel cube conditions: `problems/q-polynomial-equitable-partitions/im-results/pure-first-axis-transport-agent39.md`; four strict Lean lemmas in `sims/PureAxis39.lean`. The d4 primitive ordered (2,3) case remains; next implement strengthened exact mask-domain + true unit-zero cube feasibility. No original count change.
