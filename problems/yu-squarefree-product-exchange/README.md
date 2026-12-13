@@ -6,7 +6,13 @@ Source: Yang Yu, [The Permanent Rank of a Matrix (Part Two)](https://www.preprin
 
 - [Proof](im-results/disjoint-translation-jet-agent48.md): multidegree extraction followed by evaluating a complement-polynomial at a chosen support; ordinary labeled-factor expansion.
 - [Lean](sims/SquarefreeJet48.lean): kernel-checked general translation coefficient existence theorem; exact blob 76a685c73848a83bd5ce356a0d373d68f169bda4. The labeled-product bridge remains analytic.
-- **Next:** general overlapping case in characteristic different from two, independent review, priority. No complete-original count yet.
+## New overlapping-factor strata (Agent48, 2026-12-13)
+
+Write F = fg ≠ 0, deg(f)=k, g a product of j common factors, s=k+j. In characteristic three, if the degree-one annihilator of F has dimension s (its maximum), the union of the supports of F and all common factors has size at most 2s. This proves A7.2 for every extension size i in that stratum. For i=1,j=2 in characteristic three the counterexample hypothesis itself forces maximal annihilator dimension; hence this entire overlapping subcase is solved (all k). The same proof covers i=1,j=1. It also gives A7.1 with two common labels, |T|=2|S|+1, in characteristic three. In every characteristic other than two, including zero, the maximal-annihilator pure pair-block case is solved for arbitrary i and j.
+
+- [Proof](im-results/maximal-annihilator-relative-exchange-agent48.md): private external-coordinate elimination, projection onto singleton pair-block strings, and a cyclic dual witness.
+- [Lean](sims/RelativeExchange48.lean): fourteen kernel-checked declarations for private elimination, pair projections and numerical bounds; blob 5d696970dc9205cdbdea42b16fd4d5356cbfb9a0. Tensor and block classification assembly is mathematical prose.
+- **Next:** char. 3 nonmaximal annihilator, especially j≥3 and i=1, and general overlap in larger odd characteristic or characteristic zero. Independent review needed. No complete-original count yet.
 
 
 ## Related S6 specialization
