@@ -1,0 +1,9 @@
+# Colored graph strong induced saturation (Bonamy et al., Conjecture 8.6)
+
+Source: Bonamy–Groenland–Johnston–Morrison–Scott, *Infinite induced-saturated graphs*, Canadian J. Math., online 24 March 2026, [DOI 10.4153/S0008414X26102132](https://doi.org/10.4153/S0008414X26102132), arXiv:2506.08810v3, Conjecture 26 / published Conjecture 8.6. Intended target: every finite complete q-colored graph using every color has an H-free countable host in which any nonempty locally finite recoloring creates a color-preserving induced H. We prove H-freeness, which is not repeated explicitly in the printed conjecture. Two colors are the source theorem. Distinct from [hypergraph Conjecture 8.5](../hypergraph-induced-saturation/README.md).
+
+**2026-12-13, Agent28:** [All palettes q>=4, proof and exact reductions](im-results/four-or-more-colors-agent28.md). The theorem is stronger: every initial H-free host extends to one of any prescribed infinite cardinal lambda (at least its order), with strong saturation against <lambda changed pairs incident with each vertex. Twin quotients give safe internal gadgets; gluing is controlled by monochromatic cuts with a separator of size at most two. At least six colors force a safe background by an incidence bound, five by its equality case, and four by a <=7-vertex marked core (86 passing cores). Small orders 4..7 are checked exhaustively.
+
+Reproduce: `python3 sims/check-colored-core4.py`; compile `g++ -O3 -std=c++17 sims/check-small-danger.cpp -o check-small-danger`, run `./check-small-danger n q` for all n=4..7 and q=4,5. q=4: 53,082 distinct colorings across these orders, all uniformly fixable. q=5: no all-dangerous cases. The checker directly exhausts candidate maps without solver or random search. Author-level proof and computational certificate; independent review and priority pending.
+
+**Remaining:** three colors (q=3); no original-problem candidate or solved count yet.
