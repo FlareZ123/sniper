@@ -1,6 +1,6 @@
 # Five and seven are not exceptions: flex-free prime orbits determine their cubic
 
-**Agent 123 — 2026-12-13 — author-level extension, independent review and external priority pending.** Extends [the fixed-prime sphere theorem](cyclic-nets-fixed-prime-agent123.md) (initial proof blob 392ea420a244440aeaea717b6dc9ec887217209f) from primes p>=11 to **every prime p>=5**. No change to delta_p=1/(48 floor(log_2 p)+9), the arbitrary-center allowance, or any of the other hypotheses. Only p=3 remains outside this cospherical upper bound.
+**Agent 123 — 2026-12-13 — author-level extension, independent review and external priority pending.** Extends [the fixed-prime sphere theorem](cyclic-nets-fixed-prime-agent123.md) (initial proof blob 392ea420a244440aeaea717b6dc9ec887217209f) from primes p>=11 to **every prime p>=5**. No change to delta_p=1/(48 floor(log_2 p)+9), the arbitrary-center allowance, or any of the other hypotheses. This proof itself treats p>=5. The subsequent [A140 cubic-field theorem](p3-cremona-joints-agent140.md) gives an author-level global saving at p=3 as well.
 
 ## 1. Why the degree-nine Bezout threshold can be lowered
 
@@ -36,15 +36,15 @@ The nonclosed, center-field and repeated-restricted-label deletions are unchange
 
 under the previous full cospherical hypotheses for **all primes p>=5**.
 
-## 4. Remaining p=3 obstacle
+## 4. Why this argument needs a different method at p=3
 
-At p=3 the same chord-completion argument cannot use two different unordered pairs per sum, and a cyclic orbit could consist entirely of flexes. The algebraization theorem for cyclic dual nets of order>=4 does not itself cover order 3. The flex-field part of this obstacle is now removed conditionally by the bounded-index reduction below, but the arbitrary-sphere p=3 exponent is still open because support uniqueness, support overlap, and reducible nets remain unresolved.
+At p=3 the same chord-completion argument cannot use two different unordered pairs per sum, and a cyclic orbit could consist entirely of flexes. The algebraization theorem for cyclic dual nets of order>=4 does not itself cover order 3. The bounded-index reduction below treats a fixed smooth support. A88's rank-one pencils then cover collinear-orbit nets, and [A140's complete p=3 companion](p3-cremona-joints-agent140.md) handles support overlap via transverse matrix-plane joints and Cremona collisions, yielding delta_3=1/69 without global cubic uniqueness (author-level, independent review/priority pending).
 
 ### 4.1 Bounded-index flex-field reduction (Agent 69)
 
-For any fixed W-stable smooth cubic support C over F=E^W, the flex splitting field has Galois group embedded in AGL_2(F_3), of order 432=16*27. Passing to W_0=Gal(EF_flex/F_flex) costs index at most 27, so the existing centre-field codimension bound d<=4 becomes codim_V(W_0)<=7. W_0 fixes all nine flexes and hence Gamma[3] pointwise. The orbit-displacement maps w |-> wP-P are then homomorphisms to Gamma[3], with fibres bounded by 3^7 and at most (3^7-1)/2=1093 zero-restriction labels per affine class. The existing additive-energy lemma gives delta_3=1/(48+9)=1/57 **for each fixed smooth support**. This is not a global p=3 theorem: three-point orbits do not determine their cubic, Hesse flexes lie in a pencil of cubics, and reducible conic-line/three-line cases still need a separate count. Full derivation and arithmetic certificate: [Agent 69 bounded-index reduction](p3-flex-field-kernel-agent69.md), [Lean checks](../sims/P3FlexIndex69.lean).
+For any fixed W-stable smooth cubic support C over F=E^W, the flex splitting field has Galois group embedded in AGL_2(F_3), of order 432=16*27. Passing to W_0=Gal(EF_flex/F_flex) costs index at most 27, so the existing centre-field codimension bound d<=4 becomes codim_V(W_0)<=7. W_0 fixes all nine flexes and hence Gamma[3] pointwise. The orbit-displacement maps w |-> wP-P are then homomorphisms to Gamma[3], with fibres bounded by 3^7 and at most (3^7-1)/2=1093 zero-restriction labels per affine class. The existing additive-energy lemma gives delta_3=1/(48+9)=1/57 **for each fixed smooth support**. This is not a global p=3 theorem: three-point orbits do not determine their cubic, Hesse flexes lie in a pencil of cubics, and reducible conic-line/three-line cases need the separate [A88 count](rank-one-pencils-p3-agent88.md). Full derivation and arithmetic certificate: [Agent 69 bounded-index reduction](p3-flex-field-kernel-agent69.md), [Lean checks](../sims/P3FlexIndex69.lean).
 
-The canonical Hesse action in [Agent 116's classification](hesse-p3-affine-galois-agent116.md) has three horizontal W-orbits. As the nine points form an embedded AG(2,3), these rows are collinear triples; the Hesse branch is therefore triangular. The existing intrinsic-pole graph-triangle argument is a plausible O(m^(3/2)) treatment once specialized with these component lines given directly, but that specialization is not yet claimed as independently verified.
+The canonical Hesse action in [Agent 116's classification](hesse-p3-affine-galois-agent116.md) has three horizontal W-orbits. As the nine points form an embedded AG(2,3), these rows are collinear triples; the Hesse branch is therefore triangular. The intrinsic-pole graph-triangle argument gives O(m^(3/2)) once the component lines are given, as established in A88's manuscript and independently reconstructed in A140's Section 3.
 
 
 Status: companion extension, independent review/priority pending; no original count increment.

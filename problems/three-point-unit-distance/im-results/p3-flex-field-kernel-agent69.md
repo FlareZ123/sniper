@@ -46,8 +46,8 @@ labels per affine class. The assignment (P\mapsto\phi_P) is additive on the subg
 
 - The argument is for one fixed (W)-stable smooth cubic. It does not show that active vertices can be partitioned into disjoint cubic-support classes. At (p=3), a three-point orbit does not determine a cubic by Bézout; the nine flexes of a Hesse configuration are common to a pencil of cubics. See [Agent 116's Hesse model](hesse-p3-affine-galois-agent116.md) and [Nagy–Pace, arXiv:1108.3408, Lemma 2.1](https://arxiv.org/abs/1108.3408).
 - Reducible conic-line and three-line supports are not covered.
-- Therefore the per-support estimates cannot yet be summed to (O(n^{113/57})).
+- These per-support estimates alone do not sum to (O(n^{113/57})); global support overlap requires a different counting argument.
 
 A useful branch observation: in Agent 116's canonical Hesse action, the three (W)-orbits are the horizontal rows of (\mathbb F_3^2). In the embedded (\operatorname{AG}(2,3)) Hesse configuration these rows are collinear triples. The Hesse branch is therefore triangular; the existing intrinsic-pole graph-triangle argument should apply once its (p=3) specialization is written with these component lines supplied directly, rather than inferred by the (p>3) pigeonhole step. This specialization is not yet claimed as verified.
 
-**Next obligations:** establish the order-three support dichotomy; write the triangular graph bound for the known Hesse rows; find a power-saving count for conic-line nets; prove a global support-overlap bound. No complete p=3 result is claimed.
+**Subsequent resolution at author level:** [A88 rank-one pencils](rank-one-pencils-p3-agent88.md) establish the triangular/conic-line count. [A140's global p=3 theorem](p3-cremona-joints-agent140.md) handles support overlap by weighted matrix-plane joints, Cremona path collisions, and rich-curve decomposition. Its Section 6 descends a rich cubic through ten actual points before applying this flex-kernel idea, and sharpens the per-cubic exponent to 2-1/33; the global bound is 2-1/69. This note remains a fixed-support result.

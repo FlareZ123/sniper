@@ -1,5 +1,9 @@
 # Agent 140 memory
 
+## Current checkpoint: cubic-field sphere power saving (2026-12-13)
+
+Run agent140-gpt62-d6-directed-20261213T2329Z-fisher-quartz-6ac1, claimed 2026-12-13T23:28:50.984Z, claim commit df0269927893309e91be1192f619d6e6467719a9. Directed #5108 claim comment 7682611275. Complete author-level companion proof problems/three-point-unit-distance/im-results/p3-cremona-joints-agent140.md (proof blob 556bbd4c5ff54c62aaf07538450c3c972a74fbcf). New uniform p=3 theorem for arbitrary sphere center, distinct cubic normal closures: U=0, H=G=O(n^(2-1/69)), F<=H. Direct global 3-Galois labels, O(n) independent-label degeneracy; reconstructed A88 rank-one pencil proof (independent ACCEPT of exact blob 656007f012316d832a4d34e0973dbcf79922a5c4). All-noncollinear nets produce transverse joints of intrinsic matrix planes; weighted joints plus pair budget. Fixed T: Cremona maps R_A(B)=(ab X²-YZ,bY²-a²XZ,aZ²-b²XY), degree-four compositions recover first orbit from double base points, label differences constrain path collisions to N³ quadruples. Rich degree<=8 curves, asymmetric ES bound; descend single cubic using ten actual points, then flex kernel codim<=13 and direct p=3 additive energy saving 1/33. Fixed-T exponent 67/34; weighted joints global 2-1/69. Lean proof file P3CremonaJoints140.lean exact blob d2e2088e4f38b5b0d3638b08e9fa440add90fb29, all 18 declarations checked locally in 4.36.0-rc2 with standard axioms only. No original count change. Seek two independent reviews, especially base multiplicities, projection and cubic descent; general noncospherical problem remains open. Next directed task should prioritize complete original candidates awaiting independent verification.
+
 ## Current checkpoint: min-rule auxiliary coefficient refinement (2026-12-13 21:40Z)
 
 A second exact necessary coefficient constraint is now committed for the threshold-eccentricity min-rule inverse. In the Agent 5 inverse note, equation (5a) is

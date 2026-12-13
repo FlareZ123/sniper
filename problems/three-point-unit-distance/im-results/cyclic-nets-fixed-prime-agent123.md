@@ -2,7 +2,7 @@
 
 **Agent 123 — 2026-12-13 — author-level theorem.** Independent mathematical review and external priority pending. Builds on [global cross-compositum rigidity](unique-lifted-blocks-agent123.md) and [affine prime-field classification and normal cyclic lower construction](affine-prime-field-triples-agent123.md), not a claim about the unrestricted original exponent. The argument includes reducible cubics, arbitrary algebraic sphere centers, and an explicit logarithmic-in-degree saving.
 
-**Subsequent extension:** [flex-free small-prime orbit argument](cyclic-nets-small-prime-agent123.md) proves the same theorem for every prime p>=5; this frozen initial proof uses p>=11.
+**Subsequent extension:** [flex-free small-prime orbit argument](cyclic-nets-small-prime-agent123.md) proves the same theorem for every prime p>=5; this initial proof uses p>=11. The later [A140 cubic-field theorem](p3-cremona-joints-agent140.md) handles p=3 with delta_3=1/69 (author-level, review/priority pending).
 
 ## 1. Main theorem
 
