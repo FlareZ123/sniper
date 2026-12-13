@@ -83,39 +83,61 @@ For \(n=5\), by contrast, (3) already contains
 \]
 The quadratic term has the Alexandrov--Fenchel sign, but this argument supplies no sign for the quartic term. In higher dimensions further even mixed-volume terms occur. Thus the four-dimensional reduction is genuinely special; applying the quadratic inequality term-by-term in higher dimensions would be invalid.
 
-## A Borsuk--Ulam forced spectral saddle in dimension four
+## General Borsuk--Ulam spectral pairing and forced indefiniteness
 
-The pointwise equation has a stronger topological consequence than the existence of a singular direction. Since \(E\) is even and \(F\) is odd, the relative symmetric endomorphism field
+The dimension-four saddle is a special case of a general topological reduction. Put \(m=n-1\) and
 \[
-A(u)=P(u)^{-1/2}R(u)P(u)^{-1/2}
+g(A)=\frac{\det(I+A)+\det(I-A)}2
+=\sum_{j=0}^{\lfloor m/2\rfloor}\sigma_{2j}(A).
 \]
-satisfies \(A(-u)=-A(u)\) under the natural tangent-space identification. Therefore each of
+The exact pointwise equation is \(g(A(u))=\lambda\), where \(A=P^{-1/2}Q_FP^{-1/2}\). Antipodal parity gives \(A(-u)=-A(u)\), so every odd elementary symmetric invariant \(\sigma_1(A),\sigma_3(A),\ldots,\sigma_{2\lfloor(m-1)/2\rfloor+1}(A)\) is an odd scalar function; \(F\) is odd as well. There are
 \[
-u\longmapsto \operatorname{tr}A(u),\qquad
-u\longmapsto \det A(u),\qquad
-u\longmapsto F(u)
+q=\left\lceil\frac m2\right\rceil+1\le m\qquad(m\ge2)
 \]
-is an odd continuous scalar function. Apply the Borsuk--Ulam theorem to the odd map
+such functions. Pad the map
 \[
-\Phi:S^3\longrightarrow\mathbb R^3,\qquad
-\Phi(u)=(\operatorname{tr}A(u),\det A(u),F(u)).
+\Phi:S^m\to\mathbb R^m,\quad
+\Phi(u)=(\sigma_1(A(u)),\sigma_3(A(u)),\ldots,F(u))
 \]
-It has a zero \(u_*\).
+with zero coordinates. It is odd, so Borsuk--Ulam gives \(u_*\) where every component vanishes.
 
-At \(u_*\), \(A\) has trace zero and determinant zero. Its eigenvalues cannot have rank at most one because \(\sigma_2(A)=\lambda-1<0\). Thus, after reordering, they are
+Thus \(F(u_*)=0\), and all odd coefficients of the characteristic polynomial of \(A(u_*)\) vanish. Since \(A(u_*)\) is real symmetric, its spectrum is paired:
 \[
-\operatorname{spec}A(u_*)=(a,-a,0),\qquad
-a^2=1-\lambda>0.
+\operatorname{spec}A(u_*)=
+\begin{cases}
+\{+a_1,-a_1,\ldots,+a_r,-a_r\},&m=2r,\\
+\{+a_1,-a_1,\ldots,+a_r,-a_r,0\},&m=2r+1.
+\end{cases}
 \]
-Moreover \(F(u_*)=0\), so \(R(u_*)=Q_F(u_*)=\nabla^2F(u_*)\): the odd support itself vanishes at this direction and its spherical Hessian has, after congruence by \(P^{-1/2}\), the exact saddle spectrum \((a,-a,0)\).
-
-The Newton transform, which is the derivative of \(\sigma_2\), is
+Because \(P\pm R\) are positive definite, every eigenvalue of \(A\) lies in \((-1,1)\), so \(0\le a_i<1\). At the paired-spectrum point, \(\det(I+A)=\det(I-A)=g(A)=\lambda\), giving the exact relation
 \[
-T_1(A)=\sigma_1(A)I-A.
+\boxed{\lambda=\prod_{i=1}^r(1-a_i^2).}
+\tag{5}
 \]
-At this same point its spectrum is \((-a,a,0)\). Consequently the principal coefficient of the linearized equation in the odd support variable has exactly one positive, one negative, and one zero eigenvalue. Every hypothetical asymmetric smooth solution has a topologically forced *degenerate saddle point* with nonzero eigenvalue magnitude \(\sqrt{1-\lambda}\), occurring at a zero of its odd support component.
+For an asymmetric body \(\lambda<1\), so at least one \(a_i\) is nonzero. In particular, in every dimension \(n\ge3\), there is a zero of the odd support at which the relative curvature spectrum is symmetric about zero and nontrivial. For \(n=4\), \(r=1\) and (5) is precisely \(a_1^2=1-\lambda\), recovering the previous exact saddle.
 
-This does not contradict the equation and is not a solution. It isolates a precise local obstruction any future proof or counterexample must accommodate. The Borsuk--Ulam step and real spectral interpretation are analytic; the integer scalar sign/pair arithmetic is kernel-checked in [SchneiderIndefinite70.lean](../sims/SchneiderIndefinite70.lean).
+### The linearized operator is necessarily indefinite
+
+In an eigenbasis of \(A\), the derivative of \(g\) with respect to an eigenvalue \(x_i\) is
+\[
+\frac{\partial g}{\partial x_i}
+=\frac12\left(\prod_{j\ne i}(1+x_j)-\prod_{j\ne i}(1-x_j)\right).
+\]
+At the paired spectrum, the two entries corresponding to \(+a_i\) and \(-a_i\) are respectively
+\[
+-a_i\prod_{j\ne i}(1-a_j^2)
+\quad\text{and}\quad
++a_i\prod_{j\ne i}(1-a_j^2).
+\]
+Every nonzero pair therefore contributes one strictly negative and one strictly positive eigenvalue to the derivative matrix \(Dg(A)\). Since some \(a_i\ne0\), this matrix is indefinite. If \(m\) is odd, the additional zero eigenvalue of \(A\) also gives a zero eigenvalue of \(Dg(A)\), because the remaining spectrum is paired. The principal coefficient of the linearized equation in \(F\) is the positive congruence
+\[
+P^{-1/2}Dg(A)P^{-1/2},
+\]
+so it has the same inertia.
+
+**Conclusion:** every hypothetical asymmetric \(C^2_+\) solution in every dimension \(n\ge3\) has a topologically forced point where the linearized equation in the odd support is indefinite. In even ambient dimensions \(n\), it is also degenerate there. This is a necessary structural obstruction, not a contradiction. It rules out a globally elliptic maximum-principle treatment of the unrestricted smooth problem, while giving an exact paired-spectrum test for any candidate construction.
+
+The Borsuk--Ulam and real spectral arguments are analytic. The existing Lean companion checks only the elementary scalar sign/pair arithmetic in the four-dimensional specialization; it does not formalize Borsuk--Ulam, spectral diagonalization, or the mixed-volume theorem.
 
 ## What this does and does not settle
 
