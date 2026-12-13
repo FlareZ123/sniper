@@ -1,3 +1,7 @@
+## 2026-12-13T22:55:44.256Z — exponent-p root-closed centralizer and low-order theorem
+
+New exact c0=1_{R=1}-k where R=Omega1(C_H(E))/E subgroup and k counts root-liftable external lines with C_l intersect R trivial. All-j lower p^(j+3), p3 shifted 3^(j+4) under this hypothesis, p3 equality contradicted by order-3 splitting automorphism on elementary root orbits. Root-gen H order<=p^(p+2) has noncentral L=E in strict interval: class<=p H' exponent p via regular two-gen subgroup <x,[y,x]> for root x, class>p maximal class; T=C_H(E) class<p since center>=p². Thus unrestricted e1 j<=p for p>=5. Proof im-results/offray-odd-rootclosed-agent2.md. Prior all-j e>=2 commit 394f3c0ec52b1a2f44651f79b9d2a5df98672840 verified. Remaining high-class irregular-centralizer exponent-p cases. Lease unchanged.
+
 ## 2026-12-13T22:49:34.561Z — all-j unrestricted odd p, e>=2
 
 Exact constant-coefficient line identity settles all odd-prime first-interval minima for e>=2, unrestricted: p^(j+3), attaining H maximal class. Normal E order p^2; action kernel K and central line Z; each external quotient order-p line l has C_l={yE in K:[x,y] in Z}. Constant of |Hom|/X^2 = 1_{K=1}-#{l:C_l=1}, or 0 central E. Proof counts external lines p^s and uses sum elementary mu=delta_C=1. Bound k<=|K|, equality centralizer p in H/Z gives maximal class. im-results/offray-odd-unrestricted-agent2.md. Author proof, review pending. e1/binary e2 cancellation requires additional ideas. Lease unchanged.
