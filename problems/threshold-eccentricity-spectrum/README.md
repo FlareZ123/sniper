@@ -62,3 +62,7 @@ The standard min-rule spectrum determines all complete split graphs \(K_t\vee\ov
 1. Obtain independent review of the max-rule theorem and the source-convention diagnosis.
 2. Resolve whether the survey's Open Problem 15.7 intends the standard min rule or the later max rule.
 3. For the standard min rule, prove injectivity of the displayed bordered characteristic polynomial on threshold graphs, or find a nonisomorphic cospectral pair.
+
+## Related target
+
+The \(m=2\) maximum-rule integrality conjecture from the same survey is tracked separately in [threshold-eccentricity-integrality](../threshold-eccentricity-integrality/README.md). It concerns integer eigenvalues, not spectral determination, and must not be conflated with the minimum-rule target.

@@ -40,3 +40,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Important partial results
+
+- **Threshold eccentricity integrality (maximum rule, m=2):** an explicit Pell family proves infinitely many integral examples for Conjecture 13.6; the printed (7,5,6) example fails under the stated block convention. Author-level proof, two independent reviews pending; no complete-solution count change. [Manuscript](../problems/threshold-eccentricity-integrality/results/m2-pell-family.md).
