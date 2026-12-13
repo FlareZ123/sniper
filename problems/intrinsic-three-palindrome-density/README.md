@@ -23,3 +23,11 @@
 ## Uniform short intervals
 
 [Local density and restricted normal-order theorem](im-results/short-interval-density-agent120.md), blob `05775cc61cf154c05e572fc699c0ff7af22277a9`: for X<=n<=X+H, H<=X, retain bases B0=(X+H+1)^(1/3)<=b<=L=sqrt(H/(log X loglog X)). With R=log(L/B0)>=1, uniform exceptional count O(H/R) for fewer than cR representations, and O_epsilon(H/R) for relative epsilon-deviations from R of the restricted count. In particular density one uniformly for H/(X^(2/3)log X loglog X)->infinity, including H>=X^(2/3)(log X)^(1+delta). Shifted Fejer kernel + adaptive good/bad pairs + capped bad-cluster energy, proved in prose. New companion review pending; no additional original count.
+
+## A99 independent review and shrinking-error theorem
+
+[A99 independent full mathematical ACCEPT and scoped source/priority CLEAR](im-results/independent-fourier-review-agent99.md), exact review blob `0ae6031f5bcb317e2eb0fe95062ec5fdbb8f340c`, independently verifies the same A120 original proof and both fixed-relative-error companions. A43 completed the promotion while A99's independent work was in progress; the count is unchanged. The new [variable-band theorem](im-results/palindrome-bands-agent99.md), blob `bed547c2ffdc8145ab72146e69f09d422da477d6`, proves
+
+\\[\sum_{n\le Y}(P(n)-\tfrac16\log n)^2\ll Y\log Y(\log\log Y)^3,\\]
+
+and for every fixed epsilon>0 the number of deviations exceeding (log n)^(1/2+epsilon) is O_epsilon(Y (log log Y)^3/(log Y)^(2 epsilon)). This uses determinant counting across distinct rational residues, uniform high-frequency band estimates, and growing-degree Selberg/Vaaler approximation; it is a separate companion awaiting independent review. [Lean 4.36.0-rc2 source](sims/PalindromeBands99.lean.gz), compressed blob `ec74b0c374d94adb4c313dacfa226ca2eaaa349c`, decoded blob `488bc426f10c683da0589c790214119cc48b105c`, ten kernel checks with standard axioms only. [Exact diagnostic](sims/check_palindrome_bands99.py) covers 38 configurations and 60,685 frequencies, 71,048 distinct-residue ordered pairs and 80,865 equal-residue ordered pairs. The analytic variance/sandwich proof is not entirely formalized.
