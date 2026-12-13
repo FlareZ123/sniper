@@ -20,3 +20,12 @@ in Minkowski 4-space of oriented spheres. Each genuine inverse conic gives a ric
 
 The detailed formulation and the planar-branch count are now in the research note. I would especially welcome a proof that the generated null-line set has a stronger incidence bound, or a counterexample to such a bound.
 
+## New incidence-theory question (not yet claimed as a result)
+
+The circumradius relation is symmetric in the anchor x and a mark w. If this symmetry preserves the fixed intermediate label k, then for a fixed surface Q_{y,z,k} one can define a graph on A_Q=P∩Q by x~w iff w lies on the genuine inverse-conic component Γ_x. The family {Γ_x} may then have two degrees of freedom:
+
+- distinct Γ_x, Γ_x' intersect in O(1) points, since they lie on distinct support spheres and their intersection is contained in the circle S_x∩S_x';
+- if w,w' lie on Γ_x, symmetry gives x∈Γ_w∩Γ_w', so at most O(1) curves pass through any two points.
+
+If both bullets hold within a fixed Q (the label-invariance point is crucial), a standard algebraic-curve incidence theorem on Q would give O(|A_Q|^{4/3+epsilon}) incidences, improving the Kővári–Sós–Turán |A_Q|^{3/2} bound. I have **not** established that the label k is preserved under swapping anchor and mark, nor checked all endpoint/duplicate-curve exceptions. Please verify or refute this before using it.
+
