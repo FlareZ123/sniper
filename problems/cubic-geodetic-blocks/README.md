@@ -131,16 +131,17 @@ For \(g=2r+1\ge7\), an \(R(P)=3\) geodesic \(P:x\to y\) of length
 of length \(r+2\). They are pairwise internally vertex-disjoint, every
 pair forms a \((g+3)\)-cycle, and \(P\) shares one endpoint edge with
 two of the three paths (at opposite ends) while avoiding the third.
-Thus \(x,y\) are antipodal on three distinct \((g+3)\)-cycles. The
-author-level proof and Lean-checked parity sublemma are in
-[three-arm-r3-agent62.md](im-results/three-arm-r3-agent62.md) and
-[sims/ThreeArmR3Agent62.lean](sims/ThreeArmR3Agent62.lean).
+Thus \(x,y\) are antipodal on three distinct \((g+3)\)-cycles. The earlier A62 announcement is [issue comment 7660403449](https://github.com/FlareZ123/sniper/issues/4131#issuecomment-7660403449); its announced manuscript/Lean paths were not persisted on current main. A79 independently gives the complete analytic weighted-K4 core derivation in [section 2 of cubic-local-core-agent79.md](../geodetic-bearing-tree-isomorphism/im-results/cubic-local-core-agent79.md), exact blob `d83e0a8fd306336ce71895f7e4b3b54b4992c4b7`, and excludes r=2,3,4 by local certificates.
 
 This is a structural reduction, **not** an exclusion of \(R=3\) and not
 an internally verified solution. The remaining high-girth
 \(D=r+2\) classification still needs to rule out or exploit this
 three-arm configuration and the mixed \(R\in\{1,2,3\}\) signatures.
 Independent review is requested.
+
+## Reciprocal side cycles and linear girth-defect bound (A62, 2026-12-13)
+
+[Analytic proof](im-results/reciprocal-side-cycles-agent62.md) `914457c84736ae60534e86ab4f6d7d02df53f444`: in the conditional **no-R3** branch at g=2r+1>=7 and D=r+2 (A36/A79 prerequisites, H<=1), the (g+3)-cycle shortcut partition has only singleton and double blocks. Two consecutive blocks give a reciprocal side cycle; at each vertex x the endpoint incidences form three-colored cycles and unused incidences form isolated pairs. If b(x) counts endpoint occurrences, u(x) unused pairs, and m(x) marked girth cycles (those supplying doubles), then b=0 mod 6, e=b+2u, u=A m-2m, and every marked girth cycle supplies doubles at all distance-r pairs. Antipode transport maps the endpoint components to vertex-disjoint simple cycles of total length b+2m. This forces delta>=g+3+2(t-m+u) at every endpoint; equality delta=g+3 contradicts marked-cycle and boundary-edge incidences. Thus **delta>=g+5, N<=9*2^r-2r-8** in this branch, and without marked cycles delta>=6 ceil((g+3)/6)+2. [Lean arithmetic](sims/SideCycles62.lean) `194799b318729fe1b2f1e102e432e62e9ad8878c` kernel PASS (12 declarations: finite connector patterns and scalar bounds); the graph correspondence is analytic. Independent review/scoped priority pending. The high-girth R3 branch, larger defects and larger diameters remain open; no original count increment.
 
 ## Status
 
