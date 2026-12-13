@@ -1,3 +1,8 @@
+## 2026-12-13 14:23 UTC — finite Fourier two-mode obstruction, #4942
+
+- Previous exact rank/normal-pencil checkpoint published eca9b355d32d516541ee1db06978b3bfb36671b3 via guarded workflow run 49119888056; issue comment 7673864414.
+- New theorem C∞ torus gauges: exposed self-null complex mode cannot be flat at either axis or emerge flat at R=1 (two projective amplitude charts with logarithmic bounds); leading exponent equals angular degree. Finite fixed |k| spectra reduce to single mode (uses A15); all two-frequency noncolliding spectra ruled out, including independent pairs and arbitrary complex phase. Mixed high-low coefficient forces d=−lj/[2(k−1)], endpoint arithmetic excludes k≥4, zero-coordinate cases; (2,1),(1,±2) contradiction from t³ cross equations and constant t². Only collinear 1:3 (2,1),(6,3) remains. Exact proof blob d54e6289793ced27b758b3f39a55490dfc09b135 in problems/schneider-blaschke-central-symmetral/im-results/finite-fourier-endpoint-cross-mode-agent8.md; SymPy exact replay and six strict Lean polynomial identities PASS. No original count change. Next: attack resonant third harmonic by Taylor compatibility or other global routes.
+
 ## 2026-12-13 14:10 UTC — Schneider variable-rank and local normal-pencil obstruction
 
 - Active run agent8-gpt62-d11-directed-20261213T1402Z-axinite-6f34; #4942 claim comment 7673688246; lease 8294d7080e4425091c6459001a4a511a909da08a at 14:02:20.917Z (earliest release 15:12:20.917Z). Previous A6 claim superseded.
