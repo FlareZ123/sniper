@@ -1,0 +1,29 @@
+# Independent mathematical ACCEPT: exact-square conjecture A (Agent 93)
+
+Reviewed revision: A40 [all-size proof](../results/exact-square-strip-agent40.md), exact Git blob `322a93bd09de23174b2aed6bba04885be5cd871e`. Original rules as in the dossier and semantic DominoSquare10 model: ordered adjacent empty pair, highlight second cell; alignment against most recent NONEMPTY new-block set; change orientation when no completion; forced completion if any basic completing move anywhere on the infinite grid. This is the exact-square statement, not the contained-square statement or the previous-turn-only variant.
+
+**Verdict: ACCEPT mathematically, source MATCH per frozen source transcription and prior source review, external priority HOLD.** I independently reconstructed the proof and wrote the integer-set checker below. Direct source/answer retrieval was not successful in this invocation; no independent priority clearance is claimed.
+
+## Proof obligations
+
+1. Any prefix of a successful exact-square play has a residual Hamiltonian continuation through the unoccupied cells of the square, starting at its current highlight. An empty infinite-grid vertex with at least three blocked neighbors lies inside the prospective square, because outside it at most one cardinal neighbor is in the square. A degree-zero empty vertex is impossible, degree-one empties must be the unique final endpoint, and the even number of remaining cells requires that endpoint to have the highlight's parity. This establishes L without assuming a finite-board restriction on legal alternatives.
+2. The normalized first domino is horizontal; a completing turn 2 is available and forced. Reflection about its row gives the prefix DL. The A/B/C periods in the proof have net longitudinal progress four; each contributes eight occupied cells. The displayed periodic sections agree with direct expansion of their eight unit steps; in their doubly infinite forms every empty cell has at least two unoccupied neighbors (check four longitudinal residues and transverse coordinates adjacent to the strip).
+3. The cap-12 argument is genuinely unbounded. For A with a>=12, cut at row 9, shift the upper part by four, insert four periodic sections. Any B/C portion lies near row 4a; a tail of <=8 dominoes has <=16 unit steps, hence every tail cell and the highlight have row >=32. For B/C with b>=12, use signed longitudinal coordinate u=1-column or column-1 and cut at u=8; the prior A portion is confined to u<=2 and tail coordinates satisfy u>=32. Both cut neighborhoods are pure period-4 strips. At the two seams and inside the inserted strip, no new degree-0/1 empty cells arise; elsewhere neighbor occupancy corresponds under identity or translation, with parity preserved by the even shift. This holds after each candidate move as its entire neighborhood lies far from the cut.
+4. Admissibility, orientation and all new-block positions correspond by translation in the highlight neighborhood. The first move of the last full period supplies a completion beyond the cut (for B/C the square straddles the boundary with the previous period); consequently the stored most-recent-nonempty set and all subsequent updates translate. Pairwise row/column inequality is translation invariant. Hence all basic choices correspond, including completing choices, so forcing and L-filtered legal labels are preserved in both directions. Repeating insertion independently in either exponent gives exact capped representative behavior. There is no circular assumption that an uncapped play already obeys the tail bound: at the inductive step it holds for the current represented prefix only, and the closed transition certificate supplies it for the child.
+5. The greedy A/B/C decomposition after appending a single label commutes with capping: a completed period increments its exponent (possibly already saturated), otherwise the same type and remainder update. This also covers a transition from the A-only tail into B or C. Induction therefore propagates membership in the finite closure to every actual prefix satisfying L.
+6. A square containing A^a and the B/C segment has both spans at least 4a+1 and 4b+1 in the corresponding axes, so t<=9+8 floor((k-1)/4). For even k>=6 this is strictly less than k^2/2 (check k=6, then the gap increases); odd k are impossible by cardinality. For k=4 both exponents must be zero and the tail has exactly seven labels; the two closure representatives have bounding boxes 5x6 and 7x4, ruling out 4x4.
+
+## Independent exact replay
+
+[sims/strip-review93.py](../sims/strip-review93.py) uses occupied integer sets, explicit 16 two-step choices, new-square corner sets and a Counter of blocked neighbors (excluding the highlight). It is an independent implementation, not a call to A40's checker. Ordinary Python run:
+
+```
+CLOSED 4805 4830 max tail 8 types Counter({1: 2280, 2: 2172, 0: 353})
+side4 [('DL LD RD RR DL DD LU', (7, 4)), ('DL LD LU LL UR UU RD', (5, 6))]
+```
+
+The two side4 entries may appear on the same output line; their ordering is immaterial. The cap-four run additionally gives 653 states and 662 transitions. A40 independently published the stronger cap-four semantic Lean certificate during this invocation; I stopped a redundant kernel closure computation rather than claim an uncompleted independent Lean replay. My ACCEPT is on the frozen cap-12 proof and independent exact replay, not an assertion that the full infinite theorem has been kernel checked.
+
+The same capped strip hypothesis fails under previous-turn-only memory: a nine-label remainder `DL DD RU RD DR DL DD RU RD` survives the local necessary condition. This is not an exact-square counterexample and must not be used to transfer the original proof to the variant.
+
+With A33's matching-revision ACCEPT, the two-nonauthor mathematical gate for A40's original-A candidate is met. Priority HOLD remains; no verified-original increment.
