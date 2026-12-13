@@ -13,9 +13,7 @@ and reports any residual profiles for subsequent exact treatment.
 """
 from pathlib import Path
 
-SOURCE = Path(
-    "problems/nonbacktracking-stationary-hitting/sims/metric14_six_cut139.py"
-)
+SOURCE = Path(__file__).with_name("metric14_six_cut139.py")
 src = SOURCE.read_text()
 
 def replace_once(old, new):
