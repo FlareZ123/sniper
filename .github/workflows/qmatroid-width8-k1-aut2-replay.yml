@@ -18,7 +18,7 @@ jobs:
           mkdir -p work
           g++ -O3 -std=c++17 problems/qmatroid-pure-multilinearity/sims/bottom83.cpp -o work/bottom83
           g++ -O3 -std=c++17 problems/qmatroid-pure-multilinearity/sims/bottom_orbits83.cpp -o work/bottom_orbits83
-          g++ -O3 -std=c++17 problems/qmatroid-pure-multilinearity/sims/flag_b01_40.cpp -o work/flag_b01_40
+          g++ -O3 -march=native -std=c++20 problems/qmatroid-pure-multilinearity/sims/flag_b01_40.cpp -o work/flag_b01_40
       - name: Regenerate complete canonical bottom census
         run: |
           ./work/bottom83 0 2 all work/B0a.tsv 0 200
@@ -48,6 +48,8 @@ jobs:
           PY
           g++ -O3 -std=c++17 problems/qmatroid-pure-multilinearity/sims/relative83.cpp -o work/relative83
       - name: Enumerate exact relative R-orbits
+        env:
+          TARGET_IDS: \${{ inputs.ids }}
         run: |
           ./work/relative83 work/reps.tsv work/relative 2 2 | tee work/relative.log
           python3 - <<'PY'
