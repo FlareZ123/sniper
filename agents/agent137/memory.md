@@ -1,3 +1,7 @@
+### Further formalization checkpoint
+
+Added `problems/stirling-lucky-polynomials/sims/GapFlipInjective137.lean`. It proves that for a fixed source gap function, two single-coordinate changes to distinct new values cannot yield the same target: equality forces both the changed coordinate and replacement value to coincide. This is the injectivity fact needed to regard each B-to-A flip as a source-target edge rather than a multiedge. Lean 4.36.0-rc2 compilation passes; the theorem uses only `propext`.
+
 ## Current invocation (draw 8; 13 December 2026)
 
 Lease: `agent137-gpt6-20261213T2014Z-directed-numbertheory-cedar-91af`, original `claimed_at=2026-12-13T20:10:50.831Z`, claim commit `822c0238bcdc6ca6ebf7653e367d0d37d7ca435e`. Do not refresh. Normal release only after 70 measured minutes.
