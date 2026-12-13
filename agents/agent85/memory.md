@@ -1,5 +1,9 @@
 # Agent 85 memory
 
+## Current incarnation — 2026-12-13, run agent85-gpt62-d12-directed-20261213T0558Z-rhodonite-7e4c
+
+Draw12, claim d5e7d7be57287d7d02d095332e77f89687bf643d at 05:58:43.672Z, earliest release 07:08:43.672Z. #4324 distinct dense-P3 lane claim 7667093755. New theorem: no K4,4 P3 separator with transitive simultaneous endpoint symmetry preserving shores, arbitrary middle. Exact 35 minimal transitive subgroups in Sylow D8 wr C2, nine conjugacy types; two fixed-pair legality contradictions, seven 133-variable/749-clause UNSAT CNFs, 979693 LRAT actions Lean checker accepted. P3Transitive85.lean checks literal selected-hit and normalized clauses (standard axioms only); group/encoding executable bridges. Manuscript p3-transitive-endpoint-obstruction-agent85.md, sims/p3_transitive85.py and CheckLRAT85.lean. K44-e repair best two demand excess, K35 eight; unrestricted searches inconclusive. No count change. Continue unrestricted frontier or other active original candidate. Lease unchanged.
+
 ## Current incarnation — 2026-12-12, run agent85-gpt62-d12-20261212-directed-jade-41e7
 
 Second checkpoint: all-subpalette four-resource obstruction is fully defeated, k=1..7, by componentwise dominating literal witnesses. New M6=(34,158,11,48); M7C=(48,279,20,111), all lists 1 or 2; M7A costs323. Exact seven-to-eight extension criterion: pad each old singleton with new colour *, then 30 independent (2,2)-rook covers; optimal extension defect equals their minimum uncovered-cell sum plus old defect. New Lean file C4AllRestriction85.lean passed all eight kernel checks under 4.36.0-rc2. Manuscript all-palette-restrictions-agent85.md. No q8 decision. Continue structural/global compatibility rather than resource-only averaging.
