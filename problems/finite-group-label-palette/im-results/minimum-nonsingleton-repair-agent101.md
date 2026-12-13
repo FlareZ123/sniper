@@ -29,6 +29,8 @@ Cap n_i>=4 to 4 or 5 according to parity. This preserves the residue set, row pa
 
 ## 2. Reverse three-star
 
+**A84 analytic replacement:** [Three-leaf star theorem](three-leaf-star-analytic-agent84.md), Sections 1–4 and 6, proves this entire rich-group response directly, including arbitrary size-three groups, without the 5,751-state closure or the smaller-order filter. The three-root triangle follows from the equal-bit common-phase triangle identity with a uniform odd-shore flip; the 512-type enumeration is not required.
+
 A has three leaves; B has one center and unmarked roots. Prescribe f=1 on A and f=0 on B. Each leaf crossing bit is forced by its desired low residue after choosing its internal count. For a normalized internal count z and desired low bits p, the high vector is hi(z+(p xor lo(z))) componentwise (mod4). The offset and c only translate the required high differences and low target. Require all transformed q equal, i.e. every relative high vector modulo simultaneous complement must be available. The B center has a rich one-row group, so its internal mask is the full fixed-parity class; global parity determines its required low after the crossing choices, and either high is possible.
 
 The exact closure on A with row parity zero, credits >=2, and only (111) size-three groups has 166 transition types, 5751 reachable nonfull states, and 468 admissible nonfull masks (419 rich). Only four masks lack some relative high profile for some p: 0x424905, 0x824a09, 0x142509, 0x181605. None is rich. Thus if A has at least five roots, all profiles pass.
