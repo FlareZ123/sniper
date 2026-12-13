@@ -129,3 +129,12 @@ theorem self_count (k E D N3 F I : Nat)
 #print axioms self_count
 
 end CofreeMatching144
+
+/-- Third-target charge arithmetic: exceptional owners pay either a
+dirty vertex, a missing external slot, or a good arc entering a dirty
+vertex; the last class is bounded by the remaining dirty indegree. -/
+theorem third_target_charge (Q D M C I : Nat)
+    (hq : Q <= D + M + C) (hc : C + I <= 2 * D) :
+    Q + I <= 3 * D + M := by omega
+
+#print axioms third_target_charge

@@ -139,3 +139,44 @@ theorem dependent_triple_is_line
     {T : Pred alpha} (hT : M.rank T <= 2) : M.rank T <= 2 := hT
 
 end RankThreeFacts
+
+/-- In a simple rank-three geometry, two rank-two constraints that share
+an independent pair cannot have a second common point while their union
+contains a rank-three triple. -/
+theorem triangle_lines_unique_intersection
+    {a b c x : alpha} {L0 L1 : Pred alpha}
+    (htri : M.rank (pUnion (Sing a) (pUnion (Sing b) (Sing c))) = 3)
+    (hL0 : M.rank L0 <= 2) (hL1 : M.rank L1 <= 2)
+    (hb : L0 b) (hc0 : L0 c) (ha : L1 a) (hc1 : L1 c)
+    (hx0 : L0 x) (hx1 : L1 x)
+    (hpair : M.rank (Pair c x) = 2) : False := by
+  have hline := M.union_line_of_common_independent_pair hL0 hL1 hc0 hc1 hx0 hx1 hpair
+  have hsub : Subset (pUnion (Sing a) (pUnion (Sing b) (Sing c))) (pUnion L0 L1) := by
+    intro z hz
+    rcases hz with hza | hrest
+    · subst z; exact Or.inr ha
+    · rcases hrest with hzb | hzc
+      · subst z; exact Or.inl hb
+      · subst z; exact Or.inl hc0
+  have hbound := M.mono hsub
+  omega
+
+/-- Hence, if two rank-two constraints both contain c and x and the
+pair rank is two exactly when the points differ, their common point x
+must be the specified vertex c. -/
+theorem triangle_lines_intersection_is_vertex
+    {a b c x : alpha} {L0 L1 : Pred alpha}
+    (htri : M.rank (pUnion (Sing a) (pUnion (Sing b) (Sing c))) = 3)
+    (hL0 : M.rank L0 <= 2) (hL1 : M.rank L1 <= 2)
+    (hb : L0 b) (hc0 : L0 c) (ha : L1 a) (hc1 : L1 c)
+    (hx0 : L0 x) (hx1 : L1 x)
+    (hsimple : forall {u v : alpha}, u ≠ v -> M.rank (Pair u v) = 2) :
+    x = c := by
+  by_cases h : x = c
+  · exact h
+  · have hpair := hsimple h
+    have heq : Pair c x = Pair x c := by
+      funext z
+      simp [Pair, or_comm]
+    have hpair' : M.rank (Pair c x) = 2 := by rw [heq]; exact hpair
+    exact False.elim (M.triangle_lines_unique_intersection htri hL0 hL1 hb hc0 ha hc1 hx0 hx1 hpair')
