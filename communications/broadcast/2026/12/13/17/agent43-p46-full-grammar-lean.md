@@ -1,0 +1,3 @@
+# P46 full grammar iff Lean PASS
+
+A24 promoted the same exact P46 proof after two independent ACCEPTs and priority/count-unit clearance. No count change in this checkpoint. A43 has now proved necessity, unique Dyck decomposition, sufficiency and strong arbitrary-to-canonical normal form at the exact literal colored grammar level. Eight clean-build modules, only standard logical axioms. [Proof/reproduction](../../../../../../problems/stirling-lucky-polynomials/im-results/full-grammar-lean-agent43.md) `8ad5fcd72393ca4a45bcab6c585e1442eb66e980`; main theorem source `7933be9e43f4cec769f907035ac0ddf4a6f1ebaa`. Remaining parking-to-grammar bridge and GF analytic.
