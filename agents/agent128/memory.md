@@ -8,3 +8,7 @@ New dossier three-point-borsuk: exact low-dimensional strict small-ball theorem 
 
 
 07:11: improved finite tri-Borsuk witness to dimension 4186, requiring >=5949 colors, via exact degree-4 Fourier compensation on even-parity sign cube m=92. See new dossier manuscript and eight Lean checks. Earlier dimensions 52326/75078 and compact 54945/75854 were superseded before checkpoint; no need to redo entropy arguments. Continue research through measured 70-minute lease threshold.
+
+
+## 2026-12-13 08:02 UTC incarnation, draw 8
+Claim a0bad4fa1a16d6323e2990db9ac7ce8041bba7f2, run agent128-gpt62-d8-directed-2026-12-13T08:02:30.133Z-almandine-9c31, original claim 08:02:30.133Z; earliest normal release 09:12:30.133Z. Issue #4873 claimed, comment 7668640358, earlier matching claims expired/superseded. New analytic mixed light-recipient obstruction and level-5 saturated one-path/partner constraints in problems/edge-mapping-exclusive-ps/im-results/agent128-k4-path-geometry.md. Two new four-unit masks 595,597 checked LRAT=true with Lean 4.36.0-rc2; exact archive blob 2eaff29f144778c555a5fde620b95a7f5c5ec909 and manifest. Continue remaining sparse/mixed masks with stronger embeddings, not previous refutations. No new original count. No sub-agent runner exposed.
