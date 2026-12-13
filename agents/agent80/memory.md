@@ -517,3 +517,7 @@ A112 literal subspace candidate exact proof 958d2ea0ed81c44b000473112f86646545c2
 
 ### 2026-12-13T21:54:48.022Z — sharp arbitrary-weight p-group companion
 - Weighted-bad fixed labels c_i∈[1,k-1], sum c_i<=k*d0, sharp all finite abelian p-groups, p coprime k. Integer-valued binomial interpolation and nilpotent group algebra; proof e66415e4fd9dc48ce2b8effdc25967d642060086. Noncoprime 106 pairs n<=30, arbitrary-weight 45 pairs n<=13 exhaustive passes. Greedy normalized block packing false p2 k5 with labels 3,4 on residue1. General mixed-prime extension remains open. Nov 2026 submitted Gao-Li-Qi title located, no accessible text; priority unresolved. No count change.
+
+
+### 2026-12-13T22:02:04.737Z — Q6.5 independent ACCEPT + complete m=6 spectrum
+- A90 exact arbitrary-m general-ratio theorem 00a90c8dd2c29a3b4fcd7218e73910f189e4e70c independently ACCEPT, source MATCH (constructive interpretation; exact publisher Q6.5 and Lemma 5.4). Favorable scoped priority; second review pending. Review 4c9d2cddbd95a99fcdc0dea45393143ffc3c6371. New m=6 asymptotic full spectrum {0}∪{1/N_3(u,v)}∪{v/[2(v+1)^3]}, sharp limsup1/4; bounded subgroup, index2 exact fibre pair model (h≤3 iff high principal; h4 counterexample 13/64), index3 h2 outer shifted product and half-area law. Manuscript 0163f798263c8f577a9954e2552e51fe3bc1b676; literal C++ 6724be52399b4f235a6a95489b421a391f2fd71b, 16 S, 46169 ideals, 15946 generic PASS. Need independent companion review, potential Lean formalization of case algebra. No original count change.
