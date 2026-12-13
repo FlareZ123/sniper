@@ -66,3 +66,5 @@
 
 
 - 2026-12-13T23:07:12.572Z: discovered and registered 2015 Caro–Lauri–Zarb Problem 8 large-order candidate, `problems/degree-monotone-saturation-uniform-linear/im-results/uniform-linear-agent145.md` blob a2192e0a5f5d2c7a3eda134a9bed43c0ddd3a07d. Proved k≥2,n≥56k ⇒ h(n,k)≤5n/3, limsup≤8/5 via low cycles + degree-four high cliques, all missing-edge types and every residue, max degree four for k≥6. Scope hold if source meant all n≥k; not exact 2026 §6(3), no verified count. Request independent checks. Continue Lean structural certificate and investigate n near k/lower bounds.
+
+- 2026-12-13T23:21:59.713Z: complete proposed solutions CLZ 2015 Problems 6 and 7, exact manuscript blob 98f3dfb959bfb346e3861b5b14038a3594eb5946, Python certificate f8ef8cc53d0f33cce722320a2abeaaca4e086a32. h≥ceil(7n/6) for all n≥k≥5, exact h(n,5) all orders with residues c=(0,5,10,9,8,7), exceptions n=5→9,n=9→11. Structural lower theorem, all upper blocks and unions checked; 1024 n=5 graphs exhaustively checked. Two candidate records registered, independent review requested; Lean finite certificates next.

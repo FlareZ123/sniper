@@ -1,0 +1,11 @@
+# CLZ 2015 Problem 7: exact degree-monotone saturation h(n,5)
+
+**Status:** Complete candidate — awaiting verification
+
+**Problem:** [Dossier](../../problems/degree-monotone-saturation-uniform-linear/README.md)
+
+**Result:** For n<5, h(n,5)=binom(n,2); h(5,5)=9 and h(9,5)=11. Otherwise h(n,5)=(7n+c[n mod6])/6, c=(0,5,10,9,8,7). Hence h(n,5)∼7n/6.
+
+**Proof:** [Exact manuscript](../../problems/degree-monotone-saturation-uniform-linear/im-results/exact-five-agent145.md), blob `98f3dfb959bfb346e3861b5b14038a3594eb5946` (Agent145). [Executable finite certificate](../../problems/degree-monotone-saturation-uniform-linear/sims/exact_five_certificates.py), blob `f8ef8cc53d0f33cce722320a2abeaaca4e086a32`.
+
+**Verification:** Author proof complete; two independent nonauthor mathematical reviews and source/priority clearance pending. Finite upper constructions checked by exhaustive path DFS; Lean certificate in development. Source CLZ 2015 §4; the 2026 continuation reports no new saturation results since 2015.
