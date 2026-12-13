@@ -14,6 +14,10 @@ The negative result uses the split dihedral group of order sixteen to force a na
 
 [Exact scalar extension on all finite class-two p-groups](results/class-two-exact-functor-agent89.md), blob `f02006f1ca7ba88b609d822705e7b893bf09ba64`. Over perfect fields this provides a bifunctor for every prime, all exponents, all group homomorphisms and all short exact sequences, with natural recovery, size and fixed-field properties. At p=2, Frobenius-twisted powers on free class-two Witt-coordinate groups give functorial quotients; a flatness and semilinearity kernel lemma proves exactness. Together with the negative result using only D16 and abelian groups, class two is a sharp nilpotency-class boundary in characteristic two. Companion proof; independent review and literature priority pending.
 
+## Imperfect-field boundary: an order-eight obstruction
+
+[The order-eight obstruction on the category of all fields](results/all-fields-d8-obstruction-agent89.md), blob `852e6c7b1253df017e874df58ba14dd3276f37dd`. Natural exact extension on all characteristic-two fields fails already for D8 and abelian groups: the split involution subgroups and diagonal C4 force a natural biadditive operation with diagonal equal to identity. Generic-field naturality forces a polynomial of nonnegative Frobenius degrees, whose diagonal has no linear term. This excludes the full class-two subcategory if imperfect fields are admitted; it does not contradict the positive perfect-field theorem or an individual smooth D8 lift. Companion proof, independent review and literature priority pending.
+
 ## Evidence
 
 - [Proof, exact revision](results/natural-exact-functor-agent89.md), blob `ed84cf01c9e78f0749ab1448b19e835524dd2ba1`.
