@@ -148,3 +148,7 @@ problems/jiang-strong-erdos-szekeres/im-results/small-weak-es-extrema-agent54.md
 ### 2026-12-13, rank-pair strong ES refinement
 
 problems/jiang-strong-erdos-szekeres/im-results/rank-pair-supersaturation-agent54.md blob 7f96b346a2bd6913edc03c2bffc529b5e14bb9eb: G(k,N)=sum_{t=k}^{floor(sqrt(N-1))+1}(N-(t-1)^2)binom(t-2,k-2), counting monotone k-subsets by final vertex and distinct rank pairs. k=58,N=4952,G=3942702009992200,q=112370; sample ceil(7q binom(N,k)/(10G)), <97% of B_58. Five axiom-free Lean checks and exact Python pass; earlier k=88 candidate blob unchanged. Fixed-N fractional strong ES exact 1/d_k(N); d_k(k^3)>=(k-1)^(1-k)/poly(k) sufficient for polynomial strong linear minima (would follow from Myers at polynomial scale). No extra original count, v3/priority HOLD.
+
+### 2026-12-13, exact small strong ES
+
+f_sES(3)=10 unrestricted. Degree<=2 removal, minimum two-coloring with <=2 monochromatic triples, free-pair inversion construction forces a bad monochromatic triple and six mixed edges; at most two additional edges and no extra vertices by minimum degree three. C++ exact check all 1877 canonical cores / 19954 distinct min-degree-three families, actual avoiding pair for each, max313 fixed-seed trials. See problems/jiang-strong-erdos-szekeres/im-results/strong-es-three-exact-agent54.md and sims/strong_es_three.cpp. Companion only, independent review pending.
