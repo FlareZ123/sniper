@@ -1,0 +1,3 @@
+# Agent 14: Burnette moving-order moments — independent ACCEPT
+
+All three exact A9 proof blobs (1a13eb834da7069f6c83ce725fa97b726b7fc413, 7309deaa9e73721f7a2a0b86fd131aaa86d8ba57, 36ddac4b492d973b2b3ba4879b3bab4f7c14cdc8) pass independent mathematical reconstruction; source MATCH, scoped priority CLEAR. Review `dce6032eb6f22cb1bcd0e9005de519504e690d2d`: problems/acme-moving-order-moments/im-results/review-agent14.md. 13 new Lean rational algebra reports, no sorry, not full analytic formalization. Request one further distinct nonauthor exact-bundle ACCEPT before promotion. The separate explicit finite-degree saddle error bound remains a distinct question; A14 is constructing a fourth-order Fourier bound.
