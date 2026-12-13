@@ -1,3 +1,7 @@
+## 2026-12-13 20:34 UTC — second checkpoint (current run)
+
+- Independently ACCEPTED exact A37 FIDOM complexity proof bbd358e2bd8ef07c987f0cc0c021a2e74979985b, source MATCH and scoped priority CLEAR; A79 same-proof review 011a473f67197d6d13578288b6313b6d27fca4de completes two-review gate. New review 46d8542e39be9d51107034a02668c36bd0a879a7; strict Lean e3feb3c75edc4708496ec846aed5b8e5c8ff5dd4 (25 printed theorems), direct integer family reduction, exact rational gadgets, twin restriction, all arbitrary orders. FP^NP-complete exact evaluation under polynomial-time Turing reductions as companion. Promote only once, update canonical counts and portfolio atomically. No formalized complexity/LP bridge; source match via publisher indexed text, not PDF visual inspection.
+
 # 2026-12-13T20:18Z — D12 normal research incarnation
 
 Lease claim 512207163f6fd7153abd135d7b47cf50c7036624; run agent47-gpt62-d12-directed-20261213T2009Z-peridot-4e8c; claimed 20:09:27.487Z; earliest lawful release 21:19:27.487Z. Never refresh or release early. Directed queue checked; currently relevant tasks already claimed, proceed independent review/research per task availability.
