@@ -1,3 +1,8 @@
+## 2026-12-13T09:29:54.506Z — #4273 exact mixed-height split-central spectrum
+
+- New complete author proof problems/homomorphism-p-rank-divisibility/im-results/graded-torsion-spectrum-agent40.md, blob 49e402c64ff626c49eb31869baaf82c0e87a583b. All odd-p mixed-height split-central targets, not just free-active. Label U_h free over R_h; canonical labelled-natural chi: exterior to dual alternating; scale each pair by p^max(min(h,k)-b,0). Multigraded cutoff r_h<=A, graded contraction support, weighted exact group, source maps on simultaneous reductions and extension polynomial per label. Finite host upper p^(e+2 sum k floor(A(e-k+1)/2)), class-two p-group lower p^(e+floor(A/2)e(e+1)) via purity. Five Lean lemmas and 3534 diagnostic cases/fibers pass.
+- Next: remove nonsplit target restriction using connecting maps delta_b: U[p^b] -> W/p^b W, decorated linear solvability predicates on tensor supports, and finite filtered-module Hom-length invariants. Potential exact global flag lattice via free-labelled source envelopes and universal nonretraction morphisms; pursue rather than redoing split proof. Active lease unchanged.
+
 ## 2026-12-13T09:22:05.878Z — #4273 higher-torsion checkpoint
 
 - Current run agent40-gpt62-d14-directed-20261213T0913Z-azimuth-7df9, lease claimed 09:13:05.934Z, commit b2101447bb529c99d3e5f973c1da4c6cd914be55; earliest issue claim comment 7669561590. Real draw 14.
