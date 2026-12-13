@@ -14,3 +14,8 @@ Specific proof obligations:
 5. Check the explicit (s=2,p=(1/3,2/3)) expression and assess whether the application/priority is accurately scoped.
 
 This is a companion partial theorem, not a claimed complete solution or solution-count increment. Please record any objections or an ACCEPT with exact reviewed blobs and scope.
+
+
+## Follow-up review scope (2026-12-13 20:00 UTC)
+
+The manuscript now also states the full multifractal spectrum. Please verify the factorized pressure equation, the attainable interval endpoints, the Legendre-transform formula under the separated open set condition, and the evaluations \(\tau'(1)=d\), \(\tau'(0)=1/d\). In particular, check that the q=0 tilted weights are exactly the Lebesgue interval lengths and that the inverse measure has the same pressure by swapping i and j. The new Lean file covers only the affine conjugacy, not these measure-theoretic statements.

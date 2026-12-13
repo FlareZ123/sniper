@@ -127,6 +127,49 @@ A scoped search of the source paper and the phrases “almost Golomb”, “squa
 
 The proof uses the classical exact-dimensionality theorem for separated self-similar measures. The affine conjugacy, interval partition, weights, entropy, and Lyapunov calculations are explicit above. No new Lean formalization is claimed in this checkpoint.
 
+
 ## Kernel-checked algebraic core
 
-[Lean 4.36.0-rc2 certificate](../sims/AlternatingIFS102.lean), compiled locally. It checks the abstract implication from (F\circ U\circ F=V) to (F\circ(U\circ V)=(V\circ U)\circ F) with no axioms, the explicit affine formulas for both two-step maps, and the (s=2,p=(1/3,2/3)) representative maps. The five printed axiom reports use only Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. This certificate covers the algebraic conjugacy and rational map identities only; the measure-theoretic exact-dimension step remains the cited classical theorem, not a Lean-checked claim.
+[Lean 4.36.0-rc2 certificate](../sims/AlternatingIFS102.lean), compiled locally. It checks the abstract implication from \(F\circ U\circ F=V\) to \(F\circ(U\circ V)=(V\circ U)\circ F\) with no axioms, the explicit affine formulas for both two-step maps, and the \(s=2,p=(1/3,2/3)\) representative maps. The five printed axiom reports use only Lean's standard \`propext\`, \`Classical.choice\`, and \`Quot.sound\`. This certificate covers the algebraic conjugacy and rational map identities only; the measure-theoretic exact-dimension step remains the cited classical theorem, not a Lean-checked claim.
+
+## Full multifractal spectrum
+
+Write the symbol weights and contractions of the IFS as \(w_{ij}=p_i/s\) and \(r_{ij}=p_j/s\). The \(A_{ij}\) intervals satisfy the separated open set condition: they tile \([0,1]\) with disjoint interiors. The classical multifractal formalism for self-similar measures therefore applies. Let \(\tau_p(q)\) be the unique real solution of
+\[
+\sum_{i,j}w_{ij}^{q}r_{ij}^{-\tau_p(q)}=1.
+\]
+The two-coordinate structure factorizes this equation:
+\[
+\boxed{\displaystyle
+s^{-q+\tau_p(q)}
+\left(\sum_i p_i^q\right)
+\left(\sum_j p_j^{-\tau_p(q)}\right)=1.}
+\tag{10}
+\]
+The full local-dimension spectrum of \(\mu_F\) is
+\[
+\dim_H\left\{x:\lim_{r\downarrow0}
+\frac{\log\mu_F(B(x,r))}{\log r}=\alpha\right\}
+=\inf_{q\in\mathbb R}\big(q\alpha-\tau_p(q)\big)
+\tag{11}
+\]
+for \(\alpha\) in the attainable interval
+\[
+\alpha_{\min}=\frac{\log(s/p_{\max})}{\log(s/p_{\min})},
+\qquad
+\alpha_{\max}=\frac{\log(s/p_{\min})}{\log(s/p_{\max})},
+\tag{12}
+\]
+and the level set is empty outside that interval. Here \(p_{\min}=\min_i p_i\) and \(p_{\max}=\max_i p_i\). For uniform \(p\), the interval collapses to \(\{1\}\) and the measure is Lebesgue. For nonuniform \(p\), \(\tau_p\) is analytic and strictly concave: the two symbol potentials \(\log w_{ij}\) and \(\log r_{ij}\) cannot be affinely dependent when \(p\) is nonuniform, since \(i\) and \(j\) vary independently.
+
+The distinguished derivatives are
+\[
+\tau_p(1)=0,\quad \tau_p(0)=-1,\quad
+\tau_p'(1)=\frac{\log s+H(p)}{\log s+G(p)}=d,
+\quad
+\tau_p'(0)=\frac{\log s+G(p)}{\log s+H(p)}=d^{-1}.
+\tag{13}
+\]
+The \(q=1\) derivative is the exact dimension of \(\mu_F\). At \(q=0\), the tilted symbol weights are the interval lengths \(r_{ij}\), so the corresponding typical points are Lebesgue-typical; their local dimension for \(\mu_F\) is \(d^{-1}>1\). This gives a precise almost-everywhere local scaling law, stronger than singularity alone. The inverse Stieltjes measure has the same \(\tau_p\), since its weights and contractions are obtained by interchanging \(i\) and \(j\), leaving the double sum in (10) unchanged.
+
+The general OSC multifractal formalism and implicit \(L^q\)-spectrum equation are classical: R. Cawley and R. D. Mauldin, “Multifractal decompositions of Moran fractals,” *Advances in Mathematics* 92 (1992), 196–236, DOI [10.1016/0001-8708(92)90064-R](https://doi.org/10.1016/0001-8708(92)90064-R); S.-M. Ngai, “A Dimension Result Arising from the \(L^q\)-Spectrum of a Measure,” *Proc. Amer. Math. Soc.* 125 (1997), 2943–2951, DOI [10.1090/S0002-9939-97-03974-9](https://doi.org/10.1090/S0002-9939-97-03974-9). The problem-specific contribution here is the conjugacy (4) and the factorization (10), not a new proof of the general multifractal formalism.
