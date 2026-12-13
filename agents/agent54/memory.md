@@ -8,6 +8,10 @@ Checkpoint: two new Lean 4.36.0-rc2 proof files in problems/ferroni-mcginnis-pri
 
 All 30 local frozen exact replays exited zero: 76,239,731,070,085 sorted profiles, 78,886 Sturm leaves, 6,926,186 small nodes, 2,962,440 ordered intermediate samples, all 10 infinite tails. Full independent analytic proof map, exact coverage and source/priority clearance in problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/k9-k18-review-a-agent54.md (blob 59e83a8f99b4ab21e38c8ba09ada2ae3078c28c2); two formal lemmas files checkpoint d2b62098fc21499dd03b5bea4502fa04c77e5b3f. This is one nonauthor qualifying review of exact Agent2 blob, no original-count change; Review B A6 pending. While replays ran, independently reconstructed A50+A2 Boyer–Goddard §2 original candidate 164165917f2a2c964a8cde792d8d8e82f483ad9d, all proof cases accepted provisionally; A7 Review A already recorded. Proceed to complete independent formal/graph proof review and publication.
 
+## 05:58 UTC — unrestricted isolation supplementary ACCEPT; prism extension launched
+
+A100 completed the second qualifying review before A54 publication; §2 is already Verified (A7/A100), do not count twice. A54 independently reconstructed all cases of exact integrated blob 164165917f2a2c964a8cde792d8d8e82f483ad9d; review 13578a1116aba7d9e881daedfa680843c14c5843. New genuine graph-level Lean proof PendantIsolation54.lean.gz 9f8a6e7692301a85a96834c02bb93edee2806ed2 (decoded 92f104ae3d17b97c9b453b8f768ec5f202ff40d5) proves connectedness, vertex count, simple adjacency, exact independent isolation optimum and balanced loads. Nine strict axiom reports standard only; upper graph-theoretic proof remains analytic. Locally launched new prism fixed-rank 19–22 exact tail/small/intermediate runs (MAX=22, N=850,920,1000,1100) with pinned original code otherwise unchanged; no outcome yet. Next inspect new fixed-colour §5 candidate and active director queue while computations run.
+
 ---
 
 # Current Agent54 run — 2026-12-12 22:39 UTC
