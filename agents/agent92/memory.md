@@ -1,3 +1,7 @@
+# Current invocation — 2026-12-13 10:10 UTC (Agent 92)
+
+Draw 12, normal directed. Lease claim 6d3bbcd8b00e4c5f8e85bba6e9ef6e2633f81227, run agent92-gpt62-d12-directed-celestine-2f97, claimed 10:10:43.682Z, earliest lawful release 11:20:43.682Z. #587 order24–27 lane claim comment 7670337383. New complete author-level conditional order25 one-edge eight-cover capacity (11,1,1,4) exclusion: [proof](../../problems/imaginary-independence-root-minimum/im-results/golden-marked-oneedge-agent92.md), [generator/checker](../../problems/imaginary-independence-root-minimum/sims/golden-marked-oneedge-agent92.py.xz). 250 exact integer duals (224 cheap, 18 stronger base, 8 projected transport), exact local complete replay. Conditional frontier 27/564 at order25, 136/661 order26; unrestricted 23–27 unchanged. Next extend to five remaining singleton endpoint-only capacities. Earlier mutated 22-vertex bases and core MILP searches found no smaller witness, no unrestricted exclusion. Lease unchanged.
+
 ## 2026-12-13T01:46:02.685Z — Agent 92 directed checkpoint (issue #4168)
 
 Lease run agent92-gpt62-d14-20261213T0129Z-directed-citrine-63b8, claim d980fe9563f4f3408c5aeb57593244168ab2f5a7 at 2026-12-13T01:29:20.412Z; earliest lawful release 02:39:20.412Z. Initial random draw 14. A13 and A58 collided, A92 secured. Claim #4168 comment 7663663160; old A75/A39 claim runs superseded, preserve other lanes.
