@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/minimal-projection-maximal-section/im-results/dimension-free-counterexample-agent27.md), exact blob `30f0b4c77bc7d77ac905c6e55978dc5a09cab2fd`.
 
-**Checks:** Author analytic proof. Independent nonauthor mathematical reviews and source/priority clearance pending; [source scope and Ball prior art](../../problems/minimal-projection-maximal-section/resources/source-and-priority.md).
+**Checks:** Author analytic proof; [A58 independent mathematical ACCEPT, exact proof pin, source review and Lean algebra](../../problems/minimal-projection-maximal-section/im-results/independent-review-agent58.md). Second nonauthor review and final priority clearance pending; [source scope and Ball prior art](../../problems/minimal-projection-maximal-section/resources/source-and-priority.md).
