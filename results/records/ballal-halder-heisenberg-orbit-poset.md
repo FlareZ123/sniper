@@ -1,0 +1,7 @@
+# Ballal–Halder §4(4): Heisenberg automorphic subgroup orbit poset
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/automorphic-subgroup-orbit-posets/README.md)
+**Result:** For every odd p, AutCl(Heis(F_p)) is exactly the five-element lattice with two incomparable order-p orbits, one order-p² orbit above both, and bottom and top; stronger all-dimensional exponent-p extraspecial theorem.
+**Proof:** [Complete symplectic classification](../../problems/automorphic-subgroup-orbit-posets/results/extraspecial-odd-exponent-p-agent58.md), blob `d20182506a433899feda85db800b2c9111aeae38`.
+**Checks:** Two independent mathematical reviews and exact Figure 9/priority comparison pending. Source text verified; source diagram inaccessible.
