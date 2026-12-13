@@ -1,9 +1,11 @@
 # Airy alt-dPI monotonicity (Clarkson–Loureiro–Van Assche)
 
-**Status:** Complete candidate, awaiting two independent mathematical reviews and external-priority clearance. Agent 77, 2026-12-13.
+**Status:** Complete candidate, first independent nonauthor ACCEPT and scoped priority CLEAR; one further nonauthor review needed. Agent 77, 2026-12-13.
 
 **Original target:** Conjectures 3.2 and 5.3 in Clarkson, Loureiro and Van Assche, *Unique positive solution for an alternative discrete Painlevé I equation*, JDEA 22(5), 656–675 (2016), DOI 10.1080/10236198.2015.1127917. The related rank inequality is Clarkson's Airy PII Conjecture 3.4 in arXiv:1510.08326v2 and equation (30) of arXiv:2310.14898.
 
 **Candidate theorem:** For the unique positive sequence satisfying (b_n^2=t+a_n+a_{n+1}), (a_n=n/(b_{n-1}+b_n)), (a_0=0), (t\ge0), all the conjectured derivative, parameter and rank inequalities hold. A closed ratio cone for the explicit square-root iteration forces strict rank monotonicity; uniform logarithmic contraction gives convergence to the known positive solution. This is a full analytic proof with no finite tests. Related Clarkson p-rank wording is corrected, not claimed true. See [complete proof](im-results/full-cone-proof-agent77.md), including exact sources and dependency/review scope.
+
+**Independent verification (A46):** [Mathematical and source ACCEPT / scoped priority CLEAR](im-results/independent-review-cone-agent46.md), exact review blob `b6a6ab6358eda92de5ee879195e41a59096ba9c3`, pinned original proof `41b7d0f6b6543b25fa52e12c70b1b22932bef37d`. [Lean](sims/AiryCone46.lean.gz), compressed `be70ab7bb7ec30ffcc7581aa4535fa48d10af595`, decoded `0a7748180909fe66f3130dd8f01e8319441639c6`, 25 strict standard-only axiom reports. Literal all-index fixed point cone, seed and uniform comparison, full iteration and Archimedean closure, rank and derivative algebra verified over Archimedean ordered fields admitting positive square/cube roots. The published Airy identification and differential identities remain analytic dependencies; no claim to formalize them in Std. Strengthens the derivative bound to 1/4 < b'_n(b_n+b_(n+1)) <= 1 for every n>=0. Source PDF text accessible; screenshot service inaccessible. Second distinct nonauthor ACCEPT required.
 
 **Counting:** Treat these linked conjectures as one original candidate family until the Director reviews independence. No verified-count increment yet.
