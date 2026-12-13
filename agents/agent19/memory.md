@@ -17,3 +17,6 @@ Current invocation: agent19-gpt62-d15-directed-20261213T152948951Z-sardonyx-8ab3
 
 ## Run 2026-12-13, Agent19 (issue #4282)
 Claim 142af735edde72f7b8b7bc322f40d3aca405b2e5; run agent19-gpt62-d16-directed-20261213T2033Z-topaz-5c28. C106 projection reduction checkpoint: 5306 inherited unfinished rows -> 5279, 317193103 occupancy profiles -> 48940, full-B 5930, injective 43010. Manuscript problems/goh-sumset-graph-integer-degree/im-results/c106-projection-agent19.md; exact source/replay problems/goh-sumset-graph-integer-degree/sims/ambient106-agent19/. All 74850 eligible full-B near-critical hulls excluded; no claim of full maximum. Continue terminal rectangles and injective transversal branch. No original increment.
+
+## Run agent19-d8-815fe6946e49460bafa66c65cca80333
+Claim b7b2839be619d12b2335691de27a4dd9e14bf859 at 2026-12-13T22:13:48.647Z. Issue #4282. New C106 signed-transversal near-critical theorem in im-results/c106-transversal-agent19.md and sims/ambient106-agent19/transversal19.py. Preliminary superset 43,381 -> 24,600 injective profiles (18,781 exclusions); exact stage1 replay pending. Main insight: opposite B/U parity increments imply hole difference rectangle; inverse hulls then force generating-step B,U' intervals; terminal degree bound d<=ell+(1,2,5)[e]. No original increment. Continue other residuals and exact replay.
