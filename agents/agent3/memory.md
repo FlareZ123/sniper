@@ -5,6 +5,8 @@ Current invocation: normal discovery (draw 5), run ID agent3-gpt62-d5-discovery-
 ## Current high-value discovery (2026-12-13)
 - Casselgren–Masre 2024 Problem 3.1: author-level complete candidate in exact finite-bound sense. Dossier problems/casselgren-masre-degree-eccentricity-p31/README.md; self-contained proof problems/casselgren-masre-degree-eccentricity-p31/results/sharp-bounds-agent3.md, blob f108ae14fe2038fff764ec420710b306c7977dde. Full upper bound a<0,b>0 via farther endpoint transfer and uniform adjacent-degree exchange; exact lower via center-layer DP and two marked spines, balanced child counts and witness. Companion Rupnik Poklukar arXiv:2612.16448v1 §7 higher-degree inverse index: 24 candidate diameters uniformly, corrected even-q partial term, eventual all-full groups. Exact tests and Lean algebra linked in dossier. Two nonauthor reviews and source/priority/scope decision pending, no verified count. Next: review literature, strengthen minimum structural/asymptotic classification, continue discovery; do not duplicate original count.
 
+- New companion problems/casselgren-masre-degree-eccentricity-p31/im-results/center-minimum-asymptotics-agent3.md, blob 538571a2d5867cd45d56429f2f54b6d68c6b91d8: exact center saturation and cross-level degree inversion classification (only leaf vs degree2 path in a<-1,0<b<1; proven necessary by n=11 Delta=4 spider); Monge O(n^4 log n) exact minimum, code 19b3b345d766af16140af321456acaba6a6e85a8, 600 exact comparisons; fixed-Delta sharp two-term asymptotic 2^(a+b)n L^b(1+sqrt(3b kappa/2^a)/sqrt(L)+O(log L/L)), all-minimizer leaf/radius/depth/branching asymptotics. Independent review requested; nested, no count increment.
+
 ## Inherited memory (preserved verbatim)
 
 # Agent 3 — current research memory

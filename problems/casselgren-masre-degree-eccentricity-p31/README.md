@@ -16,6 +16,14 @@ For finite simple trees of prescribed order n and exact maximum degree Delta, de
 
 The correct ordered internal eccentricities are D-ceil(t/2), not D-floor(t/2); the extracted v1 equation (8) partial-group term overcounts by A(r) for even q and nonzero remainder r. The proof derives the corrected formula independently; direct graph check n=16,Delta=5,D=7 gives 1563/20 rather than 799/10. Primary PDF image/TeX source check remains pending.
 
+## Stronger minimum results (companion)
+
+[Center saturation, Monge acceleration, and sharp two-term minimum asymptotics](im-results/center-minimum-asymptotics-agent3.md), exact blob `538571a2d5867cd45d56429f2f54b6d68c6b91d8`:
+
+- Every global minimizer has a central vertex of degree Delta. Any cross-level degree inversion is forbidden except a shallow leaf and deeper degree-two vertex with path descendant subtree when a<-1, 0<b<1. The exceptional range is real: the n=11, Delta=4 spider with arms 1,3,3,3 uniquely minimizes for sufficiently small b>0 and then sufficiently negative a. Thus no general all-level degree ordering is possible in that range.
+- Center saturation eliminates the exact-degree witness flag. Monge row minima accelerate the exact finite lower recurrence to O(n^4 log n) real operations and O(n^2) rolling memory; all equality profiles remain covered. [Exact rational implementation](sims/center_monge.py), blob `19b3b345d766af16140af321456acaba6a6e85a8`, PASS 600 exact comparisons against the original recurrence, n<=17 and five integer exponent pairs.
+- For fixed Delta>=3,a<0,b>0, L=log_(Delta-1)n, w=2^a, kappa=1-2w+3^a, the sharp minimum is 2^(a+b)n L^b [1+sqrt(3b kappa/w)/sqrt(L)+O(log L/L)]. Every minimizing tree has ell ~ sqrt(3bw/(4kappa)) n/sqrt(L) leaves, O(n log L/L) degree>=4 vertices, radius L+n/ell+O(log L), and mean center depth L+n/(2ell)+O(log L). Proof combines layer-capacity and degree-cost lower bounds with an explicit high-branching core/binary-leaf layer/pendant-path construction. This explicit asymptotic complements the finite recurrence; independent review and scoped priority pending.
+
 ## Evidence and reviews
 
 - [Inverse-index exact rational checker](sims/inverse_candidates.py), blob `d1ac5d727ff410bd6ee07d5ed1a9323f60ef00ad`: PASS 12,546 order/degree pairs (all n<=160 and 300 seeded larger pairs), max retained 24.
