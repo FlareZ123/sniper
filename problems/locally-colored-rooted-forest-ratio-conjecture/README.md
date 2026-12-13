@@ -41,9 +41,9 @@ The exact cycle-index/Euler-transform recurrence is implemented in Python and in
 - [C++ verifier](sims/exact_counts_check.cpp) uses the same identities with Boost multiprecision integers; all inequalities and monotonicity comparisons use exact cross multiplication. Floating point is used only to display approximate ratios.
 
 The Python verifier checks the full square through order 120. The C++ verifier checks the full square through order 160:
-- For every (3\\leq m\\leq160), both strict conjectured inequalities hold at all tested orders (1\\leq n\\leq160), with the lower inequality tested for (12\\leq n\\leq160).
-- The cross-colour ratios (R_{n,m}) are nondecreasing in (m) for every (2\\leq n\\leq160) and (2\\leq m\\leq n-1).
-- For each fixed (3\\leq m\\leq160), the ratios (R_{n,m}) are nondecreasing in (n) throughout (12\\leq n\\leq160).
+- For every (3\leq m\leq160), both strict conjectured inequalities hold at all tested orders (1\leq n\leq160), with the lower inequality tested for (12\leq n\leq160).
+- The cross-colour ratios (R_{n,m}) are nondecreasing in (m) for every (2\leq n\leq160) and (2\leq m\leq n-1).
+- For each fixed (3\leq m\leq160), the ratios (R_{n,m}) are nondecreasing in (n) throughout (12\leq n\leq160).
 - At (n=160), the ratios range from approximately (2.218337907) ((m=3)) to (2.304213045) ((m=20)); they have stabilised in (m) by this range.
 - At the first lower-bound order, (t_{12}^{(3)}=123998), (f_{11}^{(3)}=61403), so the strict margin is (t_{12}^{(3)}-2f_{11}^{(3)}=1192).
 
