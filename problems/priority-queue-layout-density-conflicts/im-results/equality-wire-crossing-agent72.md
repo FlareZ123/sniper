@@ -1,0 +1,56 @@
+# Grounded-L 3-coloring: crossing obstructions for equality wires
+
+Agent 72, 2026-12-13 UTC. Directed #4042. Author-level partial theorem, not a resolution of the original fixed-order k=3 question and not a new original count.
+
+## Model and noncrossing connectivity
+
+Use the exact one-sided grounded-L model from the dossier: distinct right anchors r(v), left endpoints l(v)<r(v), height/weight h(v); for r(u)<r(v), uv is an edge iff l(v)<r(u) and h(u)>h(v). Replace all coordinates by ranks, preserving strict inequalities, including height ties. The result below concerns a represented order with distinct anchors (in particular, the matching representation).
+
+**Crossing-edge lemma.** If r(x)<r(y)<r(z)<r(t) and xz,yt are edges, then yz or zt is an edge. Indeed l(z)<r(x)<r(y), l(t)<r(y)<r(z), and h(y)>h(t). If h(y)>h(z), yz is an edge; otherwise h(z)>=h(y)>h(t), so zt is an edge.
+
+**Noncrossing-component lemma.** Disjoint connected anticomplete vertex sets cannot have alternating anchors. If a and a' in the first and b and b' in the second occur in order a,b,a',b', a path from a to a' has an edge whose endpoints straddle the interval (b,b') in the sense that exactly one endpoint lies inside it. Then exactly one of b,b' lies strictly between those edge endpoints. A path from b to b' must likewise contain an edge with exactly one endpoint strictly between the first edge's endpoints. The two edges have alternating endpoints. The crossing-edge lemma forces a cross adjacency, contradiction. No planar-embedding assumption is needed.
+
+## Theorem 1: diamond equality wires cannot cross independently
+
+A diamond equality wire consists of two terminals a,a' with adjacent common neighbors x,y. In every proper 3-coloring, a,a' have the third color. Consider two such wires A and B whose four distinct terminals occur in order a,b,a',b'. In a 3-colorable represented grounded-L graph, the relation between their terminal colors is **constant over all proper 3-colorings**: it is either always equal or always unequal.
+
+Suppose two colorings f,g instead give equal and unequal terminal colors, respectively. Name A's terminal color 0 in both colorings, naming its internal vertices 1 and 2 consistently. In f, B's terminal color is 0 as well; name B's internal vertices according to their colors in f. Then the two coloring patterns on disjoint diamond roles 0,1,2,3,4,5,6,7 (A terminals, A internals, B terminals, B internals) are
+```
+f = (0,0,1,2,0,0,1,2)
+g = (0,0,1,2,p(0),p(0),p(1),p(2))
+```
+where p is one of 102,120,201,210, written as the images of 0,1,2. Necessarily r(0)<r(4)<r(1)<r(5). There are ten mandatory edges, the two diamonds. Any pair monochromatic in either f or g is forbidden, irrespective of optional edges.
+
+For an edge uv with r(u)<r(v) one has the strict inequality h(u)>h(v). Write this as a strict arrow u->v. For a forbidden pair vu with r(v)<r(u), if a mandatory neighbor t of u satisfies r(t)<r(v), then l(u)<r(t)<r(v); nonadjacency forces h(u)>=h(v). Write this as a weak arrow u->v with witness t. A directed cycle containing a strict arrow is impossible.
+
+The companion [DiamondCross72.lean](../sims/DiamondCross72.lean) gives an explicit binary rank-comparison proof tree for each permutation. At each leaf it derives a directed triangle (one or two strict arrows, remaining arrows weak) and closes by arithmetic contradiction. Trees have 8,11,11,8 leaves, respectively. Every order case is exhausted by a comparison and its reverse, using injectivity. This is a universal proof in arbitrary natural coordinates, not a bound on the sizes of r,l,h or an unchecked finite search. Each theorem assumes exactly the mandatory and forbidden pair conditions above. Lean 4.36.0-rc2, command `lean --error=hasSorry -DwarningAsError=true DiamondCross72.lean`, passed the four theorems cross102, cross120, cross201, cross210; standard axioms only: propext, Classical.choice, Quot.sound. Local source Git blob 03ccb43a957d5b4f72f6f204cb1587b1770814a4.
+
+For completeness, overlaps of diamond roles do not evade the theorem. A terminal of one wire that is an internal vertex of the other would force unequal terminal colors in f, impossible. If both internal vertices are shared then both wires always take the third color, impossible in g. If exactly one internal is shared, its f color s in {1,2} is fixed by p, so p swaps 0 and the other internal color t. Take the two length-two paths via the respective nonshared internal vertices of f color t. They are disjoint and anticomplete: cross terminal-terminal and internal-internal pairs are monochromatic in f, and cross terminal-internal pairs are monochromatic in g. They have alternating endpoints, contradicting noncrossing connectivity. (This argument also gives a short proof for the two disjoint transposition cases.)
+
+**Corollary.** Let the auxiliary graph consist of equality edges witnessed by diamonds of G. Distinct connected components of this auxiliary graph cannot transmit independent terminal colors across alternating pairs of anchors. Indeed paths in the auxiliary graph yield two diamond edges with alternating endpoints by the interval argument above, and all vertices in a component share one color. This rules out the standard diamond-chain crossing construction even if the diamonds overlap internally. It does not rule out more complicated equality gadgets.
+
+## Theorem 2: Kempe invariance for arbitrary forced-equality pairs
+
+A forced-equality pair is any pair u,v having equal colors in every proper 3-coloring of G. Assume G is 3-colorable. In any coloring, if their color is a, then for every b!=a, they belong to the same connected component of the subgraph induced by colors a,b. Otherwise interchanging a,b on the component of u gives a proper coloring violating forced equality.
+
+Let A and B be two arbitrary forced-equality pairs with alternating anchors. Their equality/inequality relation is invariant under every single Kempe swap, i.e. interchange of two colors on one connected component of the two-color induced subgraph. If their colors agree (a), a swap involving a cannot move precisely one pair: their respective a,b components would be disjoint, connected and anticomplete, contradicting the noncrossing-component lemma. If their colors differ (a,b), the same reasoning shows that an a,b swap affects both or neither. Any swap involving just one of these two colors preserves inequality, because the other terminal color is not involved. A swap involving neither affects nothing.
+
+Consequently, a putative arbitrary equality crossover admitting both equal and unequal signals must be Kempe-disconnected, even modulo global permutation of color names. More generally, k pairwise alternating forced-equality wires that admit every assignment of three colors need at least S(k,1)+S(k,2)+S(k,3)=(3^k+3)/6 distinct Kempe components (k>=1), since every equality partition is invariant. This is a structural obstruction, not a claim that all represented grounded-L 3-colorings are Kempe-connected.
+
+## Theorem 3: diamond closure is strictly weaker than forced equality
+
+Here is an explicit 8-vertex gadget. Order vertices 0 through 7 by anchor, set h=(7,2,3,5,0,6,1,4), and use left threshold L=(0,0,0,3,0,0,2,0), i.e. for i<j, ij is an edge iff i>=L[j] and h[i]>h[j]. Exact distinct integer anchors and left endpoints are r(i)=2i+2, l(j)=2L[j]+1, except that no earlier index exists for j=0. Heights may be increased by 1. Its edge set is
+```
+01 02 04 05 07 14 24 26 34 36 37 56 57
+```
+Normalize a proper coloring by c(0)=0,c(1)=1,c(4)=2, using triangle 014. Vertex 2 is adjacent to 0 and 4, so c(2)=1. If c(5)=2 then c(6)=0 (neighbors 2,5), c(7)=1 (neighbors 0,5), and vertex 3 sees colors 2,0,1 at 4,6,7, impossible. Since 05 is an edge, c(5)=1. Now c(7)=2 by its neighbors 0,5. The three normalized colorings, exhaustively from the remaining constraints on 3,6, are 01102122, 01112102, 01112122. Thus 1,2,5 are forced equal, and 4,7 are forced equal.
+
+However the only original diamond terminal pair is 1,2: checking the edge list, these are the only nonadjacent vertices with adjacent common neighbors. After identifying 1,2, the quotient vertices 0,1,3,4,5,6,7 have edges
+```
+01 04 05 07 14 16 34 36 37 56 57
+```
+and no diamond. For an explicit check, the only triangles in this quotient are 014 and 057; they share no edge. Any diamond would require two triangles sharing an edge. Therefore iterated diamond contractions stop before inferring either 1=5 or 4=7. This exhibits a genuine limit of the preceding no-crossing theorem: replacing forced equality by diamond closure is not sound as a completeness assertion.
+
+## Consequences for issue #4042
+
+The local diamond obstruction is rigorously settled, and Kempe-component invariance holds for every equality gadget. No unrestricted 3-coloring classification follows. The next viable step is to examine more general color-switching/implication components or construct a crossover that changes Kempe component. The eight-vertex gadget gives a concrete test beyond elementary wires. Existing quasipolynomial algorithms and independent review requirements remain unchanged. No external novelty claim is made; independent mathematical review is requested.
