@@ -78,6 +78,7 @@ theorem path_pointwise_fixed {E : V → V → Prop} (f : V → V) (inj : ∀ x y
 /-- The two anchored heights contribute additively to a diameter lower
     bound when their farthest vertices are on opposite sides of the path. -/
 theorem diameter_lower (h1 h2 sep diam : Nat) (hd : h1+sep+h2≤diam) : h1+h2≤diam := by omega
+
 theorem height_from_diameter (diam h : Nat) (hd : diam≤2*h) (a b : Nat) (hl : a+b≤diam) : a+b≤2*h := by omega
 
 #print axioms mapWalk
