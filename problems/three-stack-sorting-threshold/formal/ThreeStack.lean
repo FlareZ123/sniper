@@ -112,4 +112,78 @@ theorem transfer23_blocks_ready (third output : List Nat)
   simp [hy]
   omega
 
+
+inductive Op where
+  | push | transfer12 | transfer23 | emit
+  deriving Repr, DecidableEq
+
+def applyOp (s : State) : Op → Option State
+  | .push => match s.input with
+    | [] => none
+    | x :: xs => some ⟨xs, x :: s.first, s.second, s.third, s.output⟩
+  | .transfer12 => match s.first with
+    | [] => none
+    | x :: xs => some ⟨s.input, xs, x :: s.second, s.third, s.output⟩
+  | .transfer23 => match s.second with
+    | [] => none
+    | x :: xs => some ⟨s.input, s.first, xs, x :: s.third, s.output⟩
+  | .emit => match s.third with
+    | [] => none
+    | x :: xs => if x = s.output.length + 1
+      then some ⟨s.input, s.first, s.second, xs, s.output ++ [x]⟩
+      else none
+
+theorem applyOp_step {s t : State} {op : Op} (h : applyOp s op = some t) : Step s t := by
+  cases op with
+  | push =>
+      cases hi : s.input with
+      | nil => simp [applyOp, hi] at h
+      | cons x xs =>
+          simp [applyOp, hi] at h
+          cases h
+          exact Step.push xs s.first s.second s.third s.output x
+  | transfer12 =>
+      cases ha : s.first with
+      | nil => simp [applyOp, ha] at h
+      | cons x xs =>
+          simp [applyOp, ha] at h
+          cases h
+          exact Step.transfer12 s.input xs s.second s.third s.output x
+  | transfer23 =>
+      cases hb : s.second with
+      | nil => simp [applyOp, hb] at h
+      | cons x xs =>
+          simp [applyOp, hb] at h
+          cases h
+          exact Step.transfer23 s.input s.first xs s.third s.output x
+  | emit =>
+      cases hc : s.third with
+      | nil => simp [applyOp, hc] at h
+      | cons x xs =>
+          simp [applyOp, hc] at h
+          split at h
+          · cases h
+            exact Step.emit s.input s.first s.second xs s.output x (by assumption)
+          · contradiction
+
+def replay (s : State) : List Op → Option State
+  | [] => some s
+  | op :: ops => (applyOp s op).bind (fun t => replay t ops)
+
+theorem replay_run {s t : State} {ops : List Op} (h : replay s ops = some t) :
+    Run s ops.length t := by
+  induction ops generalizing s t with
+  | nil =>
+      simp [replay] at h
+      subst t
+      exact Run.refl s
+  | cons op ops ih =>
+      simp [replay] at h
+      cases happ : applyOp s op with
+      | none => simp [happ] at h
+      | some mid =>
+          have hstep : Step s mid := applyOp_step happ
+          have hrest : Run mid ops.length t := ih h
+          exact Run.tail hstep hrest
+
 end ThreeStack
