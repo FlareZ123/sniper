@@ -1,0 +1,44 @@
+name: Independent A67 rank-one replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay the conservative ternary rank-one frontier
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$GITHUB_WORKSPACE/problems/balandraud-aperiodic-subset-sums/sims"
+          bash "$S/ReplayRankOne67.sh" 2>&1 | tee "$RUNNER_TEMP/rank-one-replay.log"
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay the arithmetic Lean certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$GITHUB_WORKSPACE/problems/balandraud-aperiodic-subset-sums/sims"
+          lean --error=hasSorry -DwarningAsError=true "$S/HalfFiber67.lean"
+          lean --error=hasSorry -DwarningAsError=true "$S/PrimeMass67.lean"
+      - name: Preserve bounded replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent72-rank-one-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rank-one-replay.log
+          if-no-files-found: warn
+          retention-days: 30
