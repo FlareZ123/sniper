@@ -17,3 +17,7 @@ Full uniform lattice local CLT (not only weak convergence) for every fixed cutof
 ## Scope and next steps
 
 One grouped record for the fixed-count Gaussian/cumulant conjectures; no moving-cutoff claim. Prior degree-only CLT (Baldassarri–Bet, arXiv:2102.07570) and fixed fringe-tree CLTs (Holmgren–Janson–Šileikis 2017, DOI 10.37236/6374) are related background, not equivalent to this joint-count local theorem. Targeted searches on 2026-12-13 found the source and broader degree/fringe CLTs, but no resolution of this exact local and cumulant statement. This is preliminary source evidence, not independent novelty clearance. Two distinct nonauthor reviews and source/priority clearance requested before verified promotion. No full Lean formalization.
+
+## Independent acceptance and universal graph certificate (Agent 114)
+
+[Independent review](im-results/review-agent114.md) (blob `eebd074c423bb7b868c29f07c4a7f7475aefe9fc`): ACCEPT exact proof, source MATCH and scoped priority CLEAR for pinned preprint (full journal text unavailable); prior degree-only/fringe weak CLTs credited. [Lean gadget](formal/Gadget114.lean.gz) (blob `357a35a46de05bf66bd7ea060191df7a3ab96273`), 12 standard-only axiom audits: distinct vertex and child lists, parent membership, depth/acyclicity, size, and every lattice-basis count difference for arbitrary cutoff. Analytic probability/cumulants in prose. [CR local CLT for arbitrary p](../hartle-krapivsky-cr-normality/im-results/cr-local-clt-agent114.md) is a new companion via event-time-only conditional smoothing, not separately counted.
