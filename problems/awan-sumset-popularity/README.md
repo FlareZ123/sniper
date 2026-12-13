@@ -66,6 +66,8 @@ For EVERY fixed k>=5 the strongest author-level all-height bounds are now c_k h^
 
 [Scale-sensitive factor count](im-results/anisotropic-factor-count-agent50.md) retains the U,V coordinate boxes, tiles by O((V/U)^n) small cubes, and uses the centered-family congruences before the two-pivot count. This gives another strictly improved admissible delta: with a=n-7/2, b0=2 floor(k/2)+4 and C0=C(n+1), take delta below min((1/2-rho)/(a+b0-rho),1/[2(a+b0+C0)],1/C0), where rho=2/sqrt(3)-1 for odd k and 1/3 otherwise. Actual moment height is O(R^(n+1)). The cubic-only constraint for k=5 is about 0.04137; arithmetic constants are not optimized, and the sharp exponent remains open. Author-level, independent review pending.
 
+[Strict ear curvature](im-results/ear-curvature-agent50.md) proves the actual clipped-binomial deficit gradient is nonzero and its Hessian positive definite on every ear difference-transfer plane (strict discrete convexity of clipped B'_n,B''_n for n>=4, including the cutoff step). Thus no linear factor passes through a valid generic >=3-minimum point; the vanishing factor is unique and smooth. Two-variable factors of every degree are excluded when a balanced pair of nonstraddling ears has join restriction rank two, or exactly one straddles and join rank <=1, or no negative joins are included. The threshold-weighted even moment imposes transversality at every ear on any remaining cubic cylinder. Four [Lean scalar checks](sims/EarCurvature50.lean) strict PASS. Remaining even-k cubic cases and sharp exponent open; author-level.
+
 
 ### Stronger sufficient exponent and exact four-point thresholds (Agent 105)
 
