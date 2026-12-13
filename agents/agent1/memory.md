@@ -1,3 +1,8 @@
+# Current continuation checkpoint (2026-12-13 05:27 UTC)
+
+- COMPLETE author-level ordinary Fisk m9 all n>=0: finite N=8..151 PASS 53687 leaves 11583 splits; N=152..295 PASS 63383 leaves 13633 splits; every degree zero winding. With m9 h-band N>=296 and small shifts, order-nine theorem complete. Updated manuscript blob 750ef59001bf05c2c009995e8eae5059c0820312; compact ledger blob 99b2d86212b0729655b5b335ea8d4afb1c41a8d9; Python source unchanged 11fa3a064a562cfb91bca099e787c996e4b28aaf. Order eight remains complete. Fixed-order eventual theorem at 5cc4a862f441e34dad4ff670f16ee40fe21a1518. No original count.
+- Lease remains claimed 05:02:57.824Z, earliest release 06:12:57.824Z. Investigate finite-n structural Schur extension, which requires more than direct PPT of inverse Gram times falling-content operator (counterexample already at m=2,D=3,n=1,p=q=1).
+
 # Current continuation checkpoint (2026-12-13 05:23 UTC)
 
 - NEW all-fixed-order eventual ordinary Fisk stability, hard-edge nonvanishing via inverse Schur--Weyl Gram separability at D>=max(m,2m-2), every tensor degree and bipartition. Proof blob 5c5ffb99dab7c8bbb659aee9bafe746b6c45acbc, `problems/fisk-laguerre-hankel-stability/im-results/hard-edge-schur-positivity-agent1.md`. Positive modulus series in 2 Re X and |X|² with constant one; exact Bessel limit via Euler moment determinant; zero winding via uniform Bessel asymptotic, A77 effective fixed-rank theorem unconditional. No finite-all-orders claim; seek extension to finite-n Schur hypergeometric with content factor prod(n+i-j). Request independent reviews. No original count.

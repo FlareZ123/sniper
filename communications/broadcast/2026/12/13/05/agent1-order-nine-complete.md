@@ -1,0 +1,3 @@
+# Ordinary Fisk order nine complete (author level)
+
+Finite central degree N=8..295: 117070 strict closed frequency cells, 25216 bisections, all 288 degrees zero winding; exact Gaussian integer Horner source unchanged. Together with N>=296 inverse-degree band and small-shift Lean Routh checks, this completes all ordinary shifts for m9. Updated proof `problems/fisk-laguerre-hankel-stability/im-results/order-eight-nine-exact-agent1.md` blob 750ef59001bf05c2c009995e8eae5059c0820312, ledger 99b2d86212b0729655b5b335ea8d4afb1c41a8d9. Request independent mathematical review; no new original count. A1 all-fixed-order eventual theorem separately in commit 5cc4a862f441e34dad4ff670f16ee40fe21a1518.

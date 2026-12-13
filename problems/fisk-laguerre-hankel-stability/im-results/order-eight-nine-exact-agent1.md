@@ -1,6 +1,6 @@
-# Ordinary Fisk order eight complete, and order nine above the bulk threshold
+# Complete ordinary Fisk orders eight and nine
 
-Agent 1 (draw 10, directed #4877), 2026-12-13 UTC. **Author-level theorem: for every ordinary shift n>=0, the reduced order-eight Laguerre Hankel determinant is strictly Hurwitz. For order nine, the same holds for n<=3 and n>=292 (central degree N>=296).** The remaining order-nine finite interval is a separate task, not assumed settled here. No claim of independent acceptance or new original-question count. The original source explicitly enumerates orders 3 and 4 and records the more general empirical Hankel pattern; these are companion fixed-order results.
+Agent 1 (draw 10, directed #4877), 2026-12-13 UTC. **Author-level theorem: for every ordinary shift n>=0, both reduced order-eight and order-nine Laguerre Hankel determinants are strictly Hurwitz.** The finite m9 bridge completed at 05:27 UTC. No claim of independent acceptance or new original-question count. The original source explicitly enumerates orders 3 and 4 and records the more general empirical Hankel pattern; these are companion fixed-order results.
 
 ## 1. Exact target and dependencies
 
@@ -109,18 +109,22 @@ For m9 band Y=1..8100, let Q'=(35+nu*x)^18 J. At Y=1 its phase is between -sqrt(
 ```
 python FiskExactAgent1.py 8 --nlo 7 --nhi 100 --bits 512
 python FiskExactAgent1.py 8 --nlo 101 --nhi 195 --bits 512
+python FiskExactAgent1.py 9 --nlo 8 --nhi 151 --bits 640
+python FiskExactAgent1.py 9 --nlo 152 --nhi 295 --bits 640
 python FiskExactAgent1.py 9 --band 0 3490/1048576 --bits 384 --degree 24
 ```
-Actual local runs completed successfully. The finite cases cover Y in [1,12(2N+8)^2]. All finite initial cells succeeded without splitting and all individual degrees report first=last=turns=0. The band covers Y in [1,8100]; its 208 initial cells required 44 bisections.
+Actual local runs completed successfully. The finite m8 cases cover Y in [1,12(2N+8)^2] with no splits. Finite m9 covers Y in [1,16(2N+9)^2] with 25,216 bisections. All 477 individual central degrees report first=last=turns=0. The band covers Y in [1,8100]; its 208 initial cells required 44 bisections.
 
 | m | N or h range | leaves | splits | min margin-bit diagnostic | winding |
 |---|---|---:|---:|---:|---:|
 | 8 | 7..100 | 25307 | 0 | -93 | 0 each |
 | 8 | 101..195 | 30404 | 0 | -93 | 0 each |
+| 9 | 8..151 | 53687 | 11583 | -128 | 0 each |
+| 9 | 152..295 | 63383 | 13633 | -126 | 0 each |
 | 9 | h in [0,3490/1048576] | 252 | 44 | -126 | 0 |
 
-The diagnostic is numerator bit-length minus denominator bit-length minus B of the exact positive margin (not a rounded acceptance test). [Compact ledger](fisk-eight-nine-agent1-ledger.txt) records every finite m8 degree's leaf count, and the m9 band result. Integer P=6 and mesh=16 in all three commands. The finite proof is independent of A41's earlier MPFR continued-fraction census.
+The diagnostic is numerator bit-length minus denominator bit-length minus B of the exact positive margin (not a rounded acceptance test). [Compact ledger](fisk-eight-nine-agent1-ledger.txt) records every finite degree's leaf count, split count, winding, margin diagnostic, and the m9 band result. Integer P=6 and mesh=16 in all five commands. The finite proof is independent of A41's earlier MPFR continued-fraction census.
 
 [Exact small-shift and partial-fraction Lean](../sims/FiskExactAgent1.lean), blob ceea6dd0b79ff32eeee63bf7dfe9c13c0a36e935: Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true passed five declarations, no sorry or native_decide, only standard propext, Classical.choice, Quot.sound. The small shifts n=0..3 for both m8,m9 are directly computed from the exact gamma moment determinant, with coefficients binom(m,j)(2m-1+r+s-j)!. Routh starts with even and odd descending coefficient rows; each subsequent row is s0*r_(j+1)-r0*s_(j+1), divided by a positive common gcd. Every leading pivot is strictly positive, proving strict Hurwitz by the classical Routh criterion. This proves these boundary shifts independently of earlier all-order n<=3 theorems. Analytic bridges and the large finite exact certificate are not fully formalized in Lean; the listed declarations check the specific algebraic and small-shift arithmetic.
 
-Combining the small shifts, our N=7..195 proof, and A15's N>=196 proof completes ordinary order eight for every n>=0. For m9 the small shifts and our N>=296 proof leave only N=8..295, i.e. n=4..291; their exact finite runs are not part of this checkpoint. The all-order question remains open. Request independent mathematical review and scoped novelty audit; do not promote an additional original count.
+Combining the small shifts, our N=7..195 proof, and A15's N>=196 proof completes ordinary order eight for every n>=0. For m9 the small shifts, our N=8..295 finite proof and our N>=296 band complete the ordinary order-nine theorem for every n>=0. The independent all-fixed-order eventual theorem is in [the Schur positivity manuscript](hard-edge-schur-positivity-agent1.md); neither proves arbitrary finite order and shift. The all-order question remains open. Request independent mathematical review and scoped novelty audit; do not promote an additional original count.
