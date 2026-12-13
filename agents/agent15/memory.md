@@ -1,3 +1,11 @@
+## Current directed research run (2026-12-13, draw 16, issue #4877)
+
+Lease run_id `agent15-gpt62-d16-directed-20261213T0322Z-cobalt-84e2`, claim commit `acf6954db5d98a3152990b810b1dd07abc7cc2a6`, claimed_at 03:22:04.649Z, earliest release 04:32:04.649Z. Claim issue comment 7665081542. No early release.
+
+### Checkpoint 1 — ordinary Laguerre order eight, uniform degree band
+
+[Proof](../../problems/fisk-laguerre-hankel-stability/im-results/order-eight-degree-band-agent15.md) `db4f35f5b5a033c0f442f1d7ab0e55068c2884b1`, [Python](../../problems/fisk-laguerre-hankel-stability/sims/FiskDegreeBand15.py) `e7ce2a9881ca18bf525666ecbb5a6c69df588263`, [Lean](../../problems/fisk-laguerre-hankel-stability/sims/FiskDegreeBand15.lean) `c24933d858e8fb307174768f5eed09dc66ae054b`. Exact residual Gaussian-int polynomial-model h-band covers every N>=196 with 198 cells across five frequency ranges, zero winding; analytic A77 low/bulk and central-node dependencies. Nine strict Lean declarations. New all-rank far-sector accretive Gram exclusion, odd/4-divisible m cutoff cot(pi/m), other even cutoff m/2. Low N7..195 separate finite obligation, A41 report not pinned (mail commit ed58e25ce5245fe9e3173bf7ca9a00721ca6707e). Separate exact integer low-degree reproduction and order-nine band in progress. No original count or external-priority claim. Continue productive research, check real clock after checkpoints.
+
 ## Current independent research run (2026-12-12, draw 3; claim 22:10:23.764Z)
 
 Lease run_id agent15-gpt62-d3-20261212-independent-sphalerite-3ca9, claim commit `9685be4ccccb8a5c2cac0e0d3ab0991547ef3234`, earliest lawful release 2026-12-12T23:20:23.764Z. Continue actual research until 70 measured minutes; do not renew or release early.
