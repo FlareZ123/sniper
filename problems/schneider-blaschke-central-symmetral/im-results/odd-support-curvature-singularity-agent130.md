@@ -1,39 +1,27 @@
-# Antipodal singularity of the odd support-curvature tensor
+# Antipodal symmetric endomorphisms of spheres must be singular
 
 **Status: rigorous intermediate lemma and a necessary reduction for the smooth hyperplane-brightness problem.** This is not a complete solution for \(n\ge4\), and no original-problem count is claimed. The topological ingredients are standard; literature novelty of this particular application has not been established.
 
-## Main lemma
+## General antipodal singularity lemma
 
-Let \(n\ge3\), let \(f\in C^2(S^{n-1})\) be odd, and define the self-adjoint endomorphism
+Let \(n\ge3\), and let \(R(u):T_uS^{n-1}\to T_uS^{n-1}\) be a continuous self-adjoint endomorphism field satisfying
 \[
-R_f(u)=\nabla^2_{S^{n-1}}f(u)+f(u)I
-\quad\text{on }T_uS^{n-1}.
-\]
-Then \(R_f(u)\) is singular for at least one \(u\in S^{n-1}\).
-
-### Antipodal identity
-
-The antipodal map \(A(u)=-u\) is an isometry and \(dA=-I\) on tangent spaces. Its pullback on spherical Hessians gives
-\[
-R_{f\circ A}(u)=R_f(-u)
-\]
-under the natural identification \(T_uS^{n-1}\simeq T_{-u}S^{n-1}\). Since \(f\circ A=-f\),
-\[
-R_f(-u)=-R_f(u).
+R(-u)=-R(u)
 \tag{1}
 \]
+under the natural tangent-space identification. Then \(R(u)\) is singular for at least one \(u\in S^{n-1}\).
 
 ### Even ambient dimension
 
 If \(n\) is even, the tangent rank \(n-1\) is odd. Hence
 \[
-\det R_f(-u)=-\det R_f(u).
+\det R(-u)=-\det R(u).
 \]
-The sphere \(S^{n-1}\) is connected, so continuity along a path from \(u\) to \(-u\) forces \(\det R_f\) to vanish.
+The sphere \(S^{n-1}\) is connected, so continuity along a path from \(u\) to \(-u\) forces \(\det R\) to vanish.
 
 ### Odd ambient dimension
 
-Let \(n=2m+1\), so the tangent rank is \(2m\). Suppose, for contradiction, that \(R_f\) is nonsingular everywhere. Its positive and negative spectral subspaces form continuous vector subbundles \(E_+\) and \(E_-\) of \(TS^{2m}\). Their ranks are constant because the sphere is connected. By (1), the antipodal differential exchanges positive and negative eigenspaces; therefore
+Let \(n=2m+1\), so the tangent rank is \(2m\). Suppose, for contradiction, that \(R\) is nonsingular everywhere. Its positive and negative spectral subspaces form continuous vector subbundles \(E_+\) and \(E_-\) of \(TS^{2m}\). Their ranks are constant because the sphere is connected. By (1), the antipodal differential exchanges positive and negative eigenspaces; therefore
 \[
 \operatorname{rank}E_+=\operatorname{rank}E_-=m.
 \]
@@ -46,9 +34,15 @@ Euler-class multiplicativity for oriented direct sums gives
 \[
 e(TS^{2m})=e(E_+)\smile e(E_-)=0.
 \]
-This contradicts \(\langle e(TS^{2m}),[S^{2m}]\rangle=\chi(S^{2m})=2\). Hence \(R_f\) must be singular somewhere.
+This contradicts \(\langle e(TS^{2m}),[S^{2m}]\rangle=\chi(S^{2m})=2\). Hence \(R\) must be singular somewhere.
 
-This includes the familiar \(n=3\) hairy-ball obstruction, but also gives the corresponding obstruction in every odd ambient dimension.
+### Application to odd support functions
+
+For odd \(f\in C^2(S^{n-1})\), the spherical support-curvature tensor
+\[
+R_f(u)=\nabla^2_{S^{n-1}}f(u)+f(u)I
+\]
+is self-adjoint and satisfies (1): the antipodal map is an isometry with differential \(-I\), and \(f\circ A=-f\). Therefore \(R_f\) is singular somewhere. This includes the familiar \(n=3\) hairy-ball obstruction and extends the same obstruction to every odd ambient dimension.
 
 ## Consequence for proportional hyperplane brightness
 
