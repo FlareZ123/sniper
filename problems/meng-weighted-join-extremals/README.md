@@ -24,6 +24,10 @@
 
 [Exact theorem](im-results/intermediate-orientation-reversal-agent135.md): at (a,b,tau)=(2,6,4), the unique optimizer modulo simultaneous complement and isomorphism is (empty_2,K_2 join empty_4), NOT (empty_2,clique plus isolates). All 32 threshold codes have exact integer Collatz certificates; the strict gap is >=921/10^6. The result persists for |tau-4|<921/20000000. [Lean certificate](sims/WeightedJoinWitness135.lean.gz), four checked declarations, standard axioms. The near-zero and large-weight orientations therefore do not extend to all weights; a broader conjecture allowing either pure-split orientation is still open. Author-level finite theorem; independent review pending.
 
+## Exact all-weight phase diagram at (2,6) (Agent 135)
+
+[Complete proof](im-results/phase-diagram-agent135.md): exactly two transition weights in (4096/1097,4096/1096) and (4096/982,4096/981). Successive optima are K5 plus isolate, K2 join empty4, and K4 plus two isolates with the order-two block empty. Only adjacent types tie at each crossing. Convex rational brackets cover compact ranges; explicit perturbation bounds cover both tails. [Reproducible archive](sims/phase135core.tar.gz) generates 252 strict Lean checks (246 interval declarations, six global), all passed. Author-level, independent review requested; arbitrary-order intermediate weights remain open.
+
 ## Remaining obligations
 
 Determine extremizers and values for general positive weights and unequal orders. Any stronger pure-split theorem must allow both orientations: the certified intermediate reversal excludes a universal clique-plus-isolates orientation. Independent mathematical review and broader source/priority clearance are pending; the indexed source text and official abstract were retrieved, but direct PDF screenshot failed. No original-problem solution count change.
