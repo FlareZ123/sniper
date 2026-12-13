@@ -16,7 +16,7 @@ Set p=2/3,q=1/3. At each k let c_k count B=1 mixed source words (including lengt
 
     W_k = c_k 2^(k-1) + 2 m_k + 1[k=h].
 
-Assume c_k,m_k <= k, there is a feasible weighted realization, and total Bernoulli source mass is at most 1-delta for a fixed delta>0. If there is a pure-b word, assume
+Assume c_k,m_k <= k, sum_(j<=k)c_j <= 3k, there is a feasible weighted realization, and total Bernoulli source mass is at most 1-delta for a fixed delta>0. The cumulative c bound follows from all-bias Kraft for UD, as used below. If there is a pure-b word, assume
 
     c_2 + sum_k m_k <= h.                              (2.1)
 
