@@ -260,3 +260,7 @@ Analytic author-level breakthrough: `problems/domino-placement-no-square/im-resu
 
 ### 2026-12-13 complete perimeter companion (current run)
 `problems/domino-placement-no-square/results/perimeter-previous-turn-agent44.md` closes both-odd bounding perimeter for all sizes. Long-side barrier strengthened to 8 edges even for last corner; medium 6-edge crossing impossible if next corner word; first boundary distance and shared midpoint force t fresh; initial highlighted corner seals one front; separate width5/7 allocations. All sizes reduce to 8 finite rectangles; whole-set independent Python exact blob c9fa58e031ba3a2fdaf187aaf348a3389da05e66 (all starts, no symmetry/residual prune) and C++ agree. Combined earlier even theorem yields full bounding-perimeter classification 1x2,2x2,2x4. Author-level companion, no original count. Need independent reviews; local Lean generic finite search bridge compiled, full kernel numerical evaluation not yet complete.
+
+
+### 2026-12-13 22:53 UTC — older #4273 lane, higher dihedral valuation
+New linked quadratic construction: `problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-chain-agent44.md`, transfer [[5,4],[3,4]], for s=3t+2+r gives first explicit odd upper bound 4s-3-2t at order 2^(3s), improving all s>=5. Strict Lean six declarations pass, exact direct/transfer checker passes. Lower odd bound 2s+1 unchanged; first-odd optimum still open for s>=3. Not original Wang count. Investigate small s and sharper targets; recommend separate finite-gap task rather than duplicate umbrella reviews.
