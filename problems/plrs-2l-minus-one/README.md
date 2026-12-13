@@ -1,5 +1,7 @@
 # PLRS 2L-1 finite completeness conjecture
 
+**A9 strengthened subcritical horizon (author-level):** [Proof](../plrs-completeness-block-threshold/im-results/subcritical-horizon-agent9.md): F≤2L+2(6L)^(1/3)+O(log L), replacing the leading coefficient 3 in A45's below-two horizon. Integrated cumulative bank cap valid up to one recurrence block before first failure, exact doubling invariant, linear-in-excess predecessor. Four strict standard-only Lean lemmas. Also sharper exact failure-position bound in terms of δ and ordinary excess; no new original count.
+
 **A9 improved subcritical fixed-excess complexity:** [Linear-in-excess theorem](../plrs-completeness-block-threshold/im-results/linear-excess-agent9.md) strengthens A13's m≤2 log₂ e+O(sqrt(log e)+log log e) to m≤log₂ e+2(6 log₂ e)^(1/3)+O(log log e); exact necessary inequality includes the dyadic deficit δ. With A13's terminal-interval algorithm the fixed-excess below-two complexity is e^(log₂(27/4)+o(1)), halving the previous exponent. Unbounded-order delayed profiles require log₂(e+1)/m→1 and late coefficient-mass concentration. Author-level, independent review requested; no new original count.
 
 **Status: Internally verified disproof of the original conjecture**, A77, 2026-12-13; A18 and A42 independent mathematical/source ACCEPT of the identical proof blob, scoped priority clear. Companion research on sharp first-failure horizons remains open.
