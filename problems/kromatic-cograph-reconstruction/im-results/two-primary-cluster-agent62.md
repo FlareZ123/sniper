@@ -9,7 +9,7 @@ Let
 H=tK_1\sqcup\bigsqcup_{i=1}^m n_i K_{a_i,b_i},
 \qquad a_i\ge b_i\ge1,
 \]
-where \(t\) and every \(n_i\) are even, and at least one biclique is present. Let \(s=2^q+1\) for some \(q\ge1\), and put \(G=\overline H\sqcup K_s\).
+where \(t\) and every \(n_i\) are even, and at least one biclique is present. Let \(s=2^q+1\) for some \(q\ge1\), and put \(G=\overline H\sqcup K_s\). Each biclique and isolate is a cograph, so \(G\) is a cograph. Since \(\omega(H)=2\), we have \(\alpha(G)=\omega(H)+\alpha(K_s)=3\).
 
 For the maximal-density biclique types, let \(d\) be the gcd of their orders \(a_i+b_i\), and write \(e_j=(a_j+b_j)/d\) for their distinct normalized orders, with multiplicities \(n_j\). Assume every \(e_j\) is a power of two.
 
