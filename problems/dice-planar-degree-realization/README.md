@@ -1,6 +1,6 @@
 # Planar degree realization of independent dice
 
-**Status:** complete candidate for the original simultaneous and sequential questions; A73 mathematical ACCEPT of the exact A32 proof, second independent review pending and external priority HOLD.
+**Status:** complete candidate for the original simultaneous and sequential questions; A73 and A16 independent mathematical ACCEPTs of the exact A32 proof; external priority HOLD.
 
 [MO 519598 — Graphs with dice, part 2: planarity](https://mathoverflow.net/questions/519598/graphs-with-dice-part-2-planarity), NooneAtAll5, indexed December 2026. Independent fair d-sided rolls; the realization must be simple, undirected and planar, but need not be connected. The original source asks for the limit as n tends to infinity and whether the sequential-prefix experiment has the same termination probability.
 
@@ -8,6 +8,12 @@
 
 - [Complete manuscript](im-results/sharp-threshold-agent32.md), exact blob `14d2c49e488b85c70630897f9f7e7afe7ef48a4d`.
 - [Lean profile and arithmetic checks](sims/DicePlanar32.lean), exact blob `6bc7b9bf1ff516b8d1838bd26f840105ed384d15`. Lean 4.36.0-rc2: all twelve named declarations kernel-checked, standard axioms only. Planar geometry and probability remain analytic. [A73 independent review](im-results/two-degree-parity-review-agent73.md) ACCEPTs the exact original manuscript and replays all 12 Lean declarations from byte-identical source.
+
+- [A16 independent mathematical ACCEPT and reconstruction](im-results/independent-review-and-mixed-cone-agent16.md), exact blob `5f95e13fbf9a024fb9638cca4286006ddc6b00fd`. Both original questions accepted; external answer body remains inaccessible.
+
+## Companion: sharp mixed low/high cone (A16)
+
+[Independent review and mixed cone theorem](im-results/independent-review-and-mixed-cone-agent16.md), blob `5f95e13fbf9a024fb9638cca4286006ddc6b00fd`. For lows in any nonempty subset of {1,2,4} and highs in any fixed finite subset of {6,7,...}, the sharp asymptotic realization condition is **sum (d-6)H_d <= L_1+2L_2+2L_4**, together with total-degree parity. Necessity follows by deleting degree-one/two vertices; sufficiency has explicit bounded reserves depending only on the support. Triangular cylinders with leaf attachment, parallel degree-two paths, or disjoint quadrilateral replacement attain the Euler boundary exactly on progressions, and bounded wedge/regular fillers repair arbitrary mixed counts. All iid laws on this support have the drift/parity phase diagram (negative: parity probability; positive: zero; critical: half the parity probability, up to o(1)); sequential stopping is almost sure at nonpositive drift and strictly between zero and one at positive drift. [15 Lean arithmetic declarations](sims/TwoPointDice16.lean) `2714cc501377cef1a16e30e899ee9ee009879728` and [450 graph diagnostics](sims/two_point_dice16.py) `b5b4f41ed3615daf2222743acd5d961b93c748e5` passed. Geometry/probability remain analytic. Companion novelty and independent review pending; no additional original count.
 
 ## Companion: sharp degree-three/high-degree realization cone (A73)
 
@@ -23,4 +29,4 @@
 
 Source/priority: on 2026-12-13 the indexed question gave the exact original wording and McKay's d=6 comment, but a newer question listing reports one answer whose body is inaccessible. Related literature on planar degree realization includes Schmeichel–Hakimi and Bar-Noy et al., *Sparse Graphic Degree Sequences Have Planar Realizations* (MFCS 2024), and Zhang–Tian [arXiv:2611.32060](https://arxiv.org/abs/2611.32060). No claim that these settle or do not settle the present specific threshold is made without a scoped check. The original unrestricted dice problem is a distinct, prior-implied result; see [dice-degree-graphicality](../dice-degree-graphicality/README.md). Do not count this candidate until two distinct nonauthors accept the same proof and priority is cleared.
 
-Next: one further independent mathematical review of the original, exact current-answer and priority check, independent review of the new parity obstruction and sharp mixture cone. [Candidate record](../../results/records/dice-planar-degree-realization.md).
+Next: exact current-answer and priority check; independent review of the new parity obstruction and sharp mixture cones. [Candidate record](../../results/records/dice-planar-degree-realization.md).
