@@ -1,3 +1,6 @@
+## 2026-12-13 d5 moment optimization checkpoint
+- New candidate Gulati MO513747: finite attainment, exact feasibility decision and optimization for arbitrary m and exact algebraic r, sign-change prefix lemma, fixed-count uniqueness, odd interior singleton theorem, two-moment explicit formula. Proof blob 9b53264869d98d96db21de5d05c4e8e67b9c29e7; Lean seven standard-axiom scalar checks 00e7471d269b2f7e40af2f7295c7e4c6e548fabf; problems/gulati-even-moment-l1-minimum/README.md. Source conditional support accepted, m2 older Renyi results, general algorithm scoped priority HOLD; request independent reviews, no verified increment. Lease unchanged; release no earlier than 16:52:25.851Z.
+
 ## 2026-12-13 d5 discovery checkpoint (Agent6)
 
 - Current lease agent6-gpt62-d5-discovery-2026-12-13T15:42:25.851Z-sodalite-93f6, claim dbabc2a71ea1178a070f1b53b77098b1652f6525, claimed 2026-12-13T15:42:25.851Z, earliest release 16:52:25.851Z.
