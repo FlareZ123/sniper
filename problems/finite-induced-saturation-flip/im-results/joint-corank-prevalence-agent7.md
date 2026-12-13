@@ -90,3 +90,25 @@ The C++ diagnostic enumerates all 2,131,018 labelled adjacency matrices of order
 ## 5. Scope
 
 This is a new refinement of the earlier author-level almost-all theorem for Bonamy et al., *Infinite induced-saturated graphs*, Canadian Journal of Mathematics, online 2026-03-24, Problem 8.1. It depends on that manuscript's rank criterion and conditional low-corank proof. It further restricts the possible negative family without settling its infinitude. No original-solution count increment, no assertion of exhaustive novelty, and no claim that failure of an algebraic certificate implies actual nonsaturation.
+
+## 6. The same asymptotic bound for unlabelled graphs
+
+The source asks about distinct graphs (isomorphism classes). The prevalence bound also holds when sampling an n-vertex isomorphism class uniformly, rather than a labelled graph. In particular this extension does not require equating the two sampling distributions.
+
+Let N=binom(n,2), and let P be any isomorphism-invariant subset of labelled graphs. For a permutation sigma with support size s>=2, the unordered vertex pairs involving its support number s(n-s)+binom(s,2). At most s/2 of them can be fixed individually (each such pair is a transposition); every other one lies in a pair-orbit of size at least two. Thus the loss in number of unordered-pair orbits, compared with N, is at least
+
+    (s(n-s)+binom(s,2)-s/2)/2
+    = s(2n-s-2)/4 >= s(n-2)/4.
+
+A sigma-fixed labelled graph is exactly a choice of a zero/one edge bit on every pair-orbit. There are at most n^s permutations of support s. Consequently the sum of the numbers of graphs fixed by nonidentity permutations, divided by 2^N, is bounded by
+
+    sum_{s=2}^n n^s 2^(-s(n-2)/4)
+    = O(n^2 2^(-n/2)).
+
+By Burnside, the number of unlabelled classes in P is at most (|P|+sum_{sigma!=id}|Fix(sigma)|)/n!, while the number of all unlabelled classes is at least 2^N/n!. Hence
+
+    proportion of unlabelled classes in P
+      <= |P|/2^N + O(n^2 2^(-n/2)).
+
+Apply this to the negative finite-saturation property, which is invariant under relabelling. The labelled estimate from section 2 yields the same bound 2^(-(1-o(1))(log_2 n)^2) on the proportion of negative isomorphism classes. The exponentially small correction does not change the leading squared-logarithm exponent. This is still only an upper proportion bound, not a proof of finiteness of negative graphs.
+
