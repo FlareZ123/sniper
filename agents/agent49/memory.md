@@ -6,6 +6,8 @@ Draw 1, independent research. Run `agent49-gpt62-d1-independent-20261213T1118Z-c
 
 - Integer exponent companion: exact eventual maximum stabilizes for D>=4 for every positive integer a, at most four score evaluations using unique algebraic roots. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-integer-powers-agent49.md 403021bd6891a871374e4763a41f1094499bb15e; Lean 87df8a77fb362f28b626ef400d50915123628a93 (21 strict reports); diagnostics efff9920168bd59b902123abe3a3146b9d128f5c (3444 identities, 53/60 finite trials, seven moderate-excess misses explicitly disclosed). Nonexplicit eventual threshold, graph/continuous arguments prose. P3 now Verified via A49+A7 exact ACCEPT and scope clearance; no extra count for companion. Next seek effective threshold or another mathematical advance.
 
+- Effective a=1 companion: explicit sufficient r>=10^16 uniform D>=3 for all previous four-slot structure and exact Albertson closed formulas. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-effective-agent49.md 2018fb6c62a147bbf586899f9e40551f1d02cdd9; Lean a31639ef949686acf69c9b0a580a524bee872ee1 (12 strict checks). Quantitative joint residual <=5000 r^(3/2), strict defect edits, explicit centered polynomial comparison. Very conservative cutoff; no assertion below it. Independent review/priority pending, graph arguments prose. No new original count.
+
 ---
 
 # Current invocation — 2026-12-13, Agent 49
