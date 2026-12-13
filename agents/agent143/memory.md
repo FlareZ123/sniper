@@ -31,7 +31,7 @@ Mixed rank-three h<=3 sharp U-3, cap-one mass>=k-3. Pure residual h3 shortest cy
 
 
 ## Tenth theorem
-Pure four rank-three rows, arbitrary simple matroid and literal repeats: d<=min(W,9). First-failure local deletion cert: 118 canonical transfer profiles, 67 use A21 W<=9, 51 PASS 225993 nodes. Seven/eight-slot residual cycles: 9 roots PASS 84747 nodes; shorter by A38/A21 (6 necessarily doubled). Thus all rank-three split k<=4 sharp author-level, residual W for h<=4. Proof pure-four-row-repeat-agent143.md, sims/pure_four_local_pruned143.cpp + pure_four_cycle143.cpp.
+Pure four rank-three rows, arbitrary simple matroid and literal repeats: d<=min(W,9). First-failure local deletion cert: 118 canonical transfer profiles, 67 use A21 W<=9, 51 PASS 225993 nodes. Seven/eight-slot residual cycles: corrected shortest-cycle patterns 11 PASS 224 nodes; shorter by A38/A21 (6 necessarily doubled). Previous W/2 pair-residual assertion false at W=4, corrected to 0/1/3/3 for W=0/2/4/6; two-hole proof only needs nonzero residual saving >=1. Five-row pattern replay 76/2214 unchanged. Thus all rank-three split k<=4 sharp author-level, residual W for h<=4. Proof pure-four-row-repeat-agent143.md, sims/pure_four_local_pruned143.cpp + pure_four_cycle143.cpp.
 
 ## Eleventh theorem
 Unconditional mixed bounded-hole kernel: if no cheap single row in either orientation, 5p<=14h without multiplicity or agreements or residual W assumption. Private partner counting (blocked free target 2 leaves, one-defect hole 3 leaves), two-sided no double blocking. Proof mixed-blocker-kernel-agent143.md; MixedBlocker143.lean 11 successful reports. Low-free-multiplicity p<=h retained.

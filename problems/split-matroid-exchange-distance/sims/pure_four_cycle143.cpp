@@ -63,7 +63,7 @@ int relaxed(const State&s,const State&t,int sel){int D=0;vector<int> rows;for(in
 bool complete(const State&s,const State&t,int sel,int depth){
  for(int i=0;i<k;i++)if((sel>>i&1)&&s[i]!=t[i])return false;
  int rem=0,W=0;for(int i=0;i<k;i++)if(!(sel>>i&1)){rem++;W+=bc(s[i]&~t[i]);}
- int bound=rem==2?W/2:min(W,3*(rem-1));
+ int bound=rem==2?(W==0?0:W==2?1:3):min(W,3*(rem-1));
  return depth+bound<=Winit;
 }
 void dfs(const State&s,const State&t,int sel,int left,int score,vector<State>&path,const Constraints&c,bool singles){tests++;if(score>=bestscore||relaxed(s,t,sel)>left)return;if(complete(s,t,sel,path.size()-1)){bestscore=score;bestpath=path;return;}if(!left)return;

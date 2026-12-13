@@ -20,7 +20,7 @@ For each pattern form the source and target triples, require all pairs in their 
 
 ## Certificate
 
-The first-failure engine `sims/shortest_cycle143.cpp` uses the same positive-witness and branching proof as the four-hole verifier. It searches both endpoint orientations for fixing one or two selected rows in at most the sum of their sizes. After fixing them, the remaining rows are compatible. With four or three residual rows, use min(W_res,3(R-1)) from the earlier discrepancy and sharp results; for two rows use W_res/2 (the rank-three split basis-pair bound). Accept only when the witness length plus this residual bound is <=s. A token witness is valid as a literal exchange sequence in every completion where its intermediate pairs/triples are independent. If not, branch on every possible first failing pair/triple, normalizing each child; forced equality and forbidden lines are both covered. No node is accepted merely because a local search fails.
+The first-failure engine `sims/shortest_cycle143.cpp` uses the same positive-witness and branching proof as the four-hole verifier. It searches both endpoint orientations for fixing one or two selected rows in at most the sum of their sizes. After fixing them, the remaining rows are compatible. With four or three residual rows, use min(W_res,3(R-1)) from the earlier discrepancy and sharp results; for two rows use 0,1,3,3 at W_res=0,2,4,6 respectively (direct swap at W_res=2 and the established sharp rank-three split basis-pair diameter 3 otherwise). Accept only when the witness length plus this residual bound is <=s. A token witness is valid as a literal exchange sequence in every completion where its intermediate pairs/triples are independent. If not, branch on every possible first failing pair/triple, normalizing each child; forced equality and forbidden lines are both covered. No node is accepted merely because a local search fails.
 
 The resulting tree search passes all 76 patterns, none excluded at seed initialization, with 2214 constraint nodes. Reproduce from a fresh build:
 
@@ -36,3 +36,5 @@ A decomposition into the implemented cycles therefore costs at most W in total. 
 ## Next work
 
 Close pure five-row W=13..15, using the earlier sharp all-distinct case and near-universal label theorem as available. With five holes and p>=2 free pairs the preceding rigidity and two-defect arguments now reduce the hard mixed case to p<=5, even before solving the sharp pure five-row endpoint problem. The latter is necessary for the p=0 base and for deleting a final free row.
+
+**Residual-budget correction (13 December):** the two-row bound W_res/2 was not valid at W_res=4; the corrected verifier uses the valid values above. Four-row shortest-pattern replay: all 11 patterns / 224 nodes pass. Five-row replay: all 76 patterns / 2214 nodes pass unchanged. The five-row run fixes at most two rows and so never uses a two-row terminal bound.

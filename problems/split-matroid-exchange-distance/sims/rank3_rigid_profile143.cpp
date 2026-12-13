@@ -66,7 +66,7 @@ int relaxed(const State&s,const State&t,int sel){int D=0;vector<int> rows;for(in
 bool complete(const State&s,const State&t,int sel,int depth){
  for(int i=0;i<k;i++)if((sel>>i&1)&&s[i]!=t[i])return false;
  int rem=0,agree=0,maxd=0,W=0,R=0;for(int i=0;i<k;i++)if(!(sel>>i&1)){rem+=sizes[i];agree+=bc(s[i]&t[i]);maxd=max(maxd,bc(s[i]&~t[i]));W+=bc(s[i]&~t[i]);R++;}
- if(mode==2){int bound=R==2?W/2:min(W,3*(R-1));return depth+bound<=Winit;}
+ if(mode==2){int bound=R==2?(W==0?0:W==2?1:3):min(W,3*(R-1));return depth+bound<=Winit;}
  if((sel&((1<<h)-1))!=((1<<h)-1))return true; // one hole remains: inductive bound rem-3
  return depth+rem-agree-maxd<=n-3;
 }
