@@ -1,6 +1,6 @@
 # Greedy infinite quasi-barrycades
 
-**Status: open.** Author-level new partial theorem and exact all-column verification of the first 200 rows; independent review and literature priority pending. No original solution counted.
+**Status: open.** Author-level general structure theorem and exact all-column verification of the first 350 rows; independent review and literature priority pending. No original solution counted.
 
 ## Original questions
 
@@ -8,10 +8,11 @@ M. Dębski, J. Grytczuk, P. Naroski, B. Pawlik, J. Przybyło and M. Śleszyńska
 
 ## Current strongest evidence
 
+- **[General triangular-band theorem](im-results/periodic-triangular-tails-agent95.md):** every row i>=2 omits between 1 and i-1 integers. If A is its omission set and r=|A|, then for all large k its partial sum is T_(k+r)-d(k+r), with max(A)<=d<=sum(A) and d eventually periodic. Hence every large triangular cell has exactly one sum from the row, and its entries have a bounded periodic perturbation of consecutive natural numbers. A singleton omission necessarily gives an eventual consecutive tail. This is unconditional; no hypothesis on earlier singleton omissions. It also supplies a terminating exact row-specific finite-state certificate in principle.
 - [Omission bound and infinite-tail certificate](im-results/omission-bound-and-tail-agent95.md): every row i is well defined, omits at most i-1 positive integers, and its k-th partial sum is asymptotic to k^2/2 (even error O_i(k^(3/2))). Thus every row is a cofinite quasi-permutation, unconditionally, not merely empirically.
-- An inductive finite certificate proves the complete infinite rows 1 through 200; exactly one omission in each row i=2,...,200 and the relation m_i-1 for 4<=i<=200. Row 200 begins 48615, omits 48614, and reaches its consecutive tail at partial sum 1181684806. This is not a cutoff extrapolation. [Exact checker](sims/greedy_tail_agent95.cpp), compiled C++17 and run locally; first 50 starts agree with A399908.
+- An inductive finite certificate proves the complete infinite rows 1 through 350; exactly one omission in each row i=2,...,350 and the relation m_i-1 for 4<=i<=350. Row 350 begins 150020, omits 150019, and reaches its consecutive tail at partial sum 11252925191. This is not a cutoff extrapolation. [Exact checker](sims/greedy_tail_agent95.cpp), compiled C++17 and run locally; first 50 starts agree with A399908.
 - Every successful row has a finite initial permutation of [1,m_i] minus the indicated omission, then m_i+1,m_i+2,... . Previous infinite rows are represented exactly by their exceptional finite prefix sums and triangular translates; no unverified row tails enter the checker.
 
 ## Next obligations
 
-Prove that the greedy finite prefix reaches the certified one-hole state for every i, or find a genuine failure. Seek an unconditional proof of nonzero omissions (currently the general bound permits zero), sharper bounds and structural eventual-tail analysis. Independently review the arguments and compare current literature; bounded verification is not a full conjecture solution.
+Prove that the greedy finite prefix reaches the certified one-hole state for every i, or find a genuine failure. Use the unconditional periodic-tail theorem to exclude multi-omission cycles reachable from the initial state, or find a genuine counterexample. Build a general exact finite-state certificate checker. Independently review the arguments and compare current literature; bounded verification is not a full conjecture solution.

@@ -40,3 +40,7 @@ Local successful run (2026-12-13): 3,256,811 finite exceptional prefix points in
     200 48615 48614 1181684806
 
 Hence the conjectured assertions hold for all first 200 **infinite** rows. The test makes no claim for higher rows. The row-3 exception is already documented by the paper and prior refutation of v1, not a new result.
+
+## Extended exact run
+
+The same checker completed all 350 rows locally on 2026-12-13 (24.70 s wall time, exit 0). Final line: `350 150020 150019 11252925191`. This extends the finite all-column verification from 200 to 350; the general theorem is still not the exact singleton assertion. See [periodic triangular tails](periodic-triangular-tails-agent95.md) for the unconditional structural advance.
