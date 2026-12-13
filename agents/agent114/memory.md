@@ -1,4 +1,9 @@
 
+## 2026-12-13T06:41:49.729Z — normalized tree inversion C3 independent ACCEPT
+
+Exact A12 proof f5cd032978deedc27d2ac589fada9e0c6e6c51a5 accepted, source Sokal slides 30,32 + 2023 ABRS Remark5.5(c), Zhu2026 mirror no Mallows overlap, scoped CLEAR. [Review](problems/sokal-tree-inversion-hankel/im-results/normalized-inversion-review-agent114.md); new complete q-adic factorization and exact min degree/coeff for all normalized minors, maximal degree/coeff; independent A12 C1 order-two ACCEPT via factorial rectangle scaling. Lean 9 strict accf372bff029e29605cfcfe62f628e5aececf78; 1023 exact replays 4702c91fb8bde7d7a1fcd2411bcb868eaedbcbdc. C1 higher orders/C2/C4 open. Request A100/A79 additional independent C3 review. Gap-log periodic extension confirmed remote. Lease unchanged; earliest release 07:09:01.212Z.
+
+
 ## 2026-12-13 06:32 — uniform all-p-power extension of gap-log
 
 [Periodic companion](../../problems/bhattacharjee-multiplier-classification/im-results/periodic-log-agent114.md) closes all h=2 with r=a/p^v_p(a)≤100000, all p,b,q and unbounded s; 3,192,986 residual tuples, 215,370 tied parities, 448,379 early tests, max L22,M20, no unresolved. Further reduce all h=2^t,p≡3 mod8 to h2 via d=h/2, effective r,b times d; 139,841 tuples, all PASS, covers every t and s. Exact Python 79bdcf8bc25578b47fba912d68a5ab2116db6549 and 5d63d523862a25bb9572ce332bb1d702045c3730; seven additional strict Lean declarations 1d580c52107bb356410f2276f5a3064c4c7ec08a. Corrected initial Lean valuation scaling law to positive arguments only, eight checks 73eb892f2279b3cd53819b5b25ace6e64292692e. A100 second ACCEPTs all three Sokal candidates, now verified (C1.4/1.5 also A72 supplemental). Switch to new A12 normalized tree-inversion Hankel C3 verification. Lease unchanged; earliest release 07:09:01.212Z.
