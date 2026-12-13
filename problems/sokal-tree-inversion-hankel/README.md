@@ -37,3 +37,8 @@ Factorial scaling preserves pointwise numerical Stieltjes moments but is not aut
 ### A136 supplementary independent ACCEPT
 
 [Review](im-results/normalized-inversion-review-agent136.md) ACCEPTs exact A12 proof `f5cd032978deedc27d2ac589fada9e0c6e6c51a5`, source PASS and scoped priority CLEAR. Independent normalization replay enumerates 280393 labelled trees, N<=8, with exact excursion coefficient matches. [Four universal Lean checks](formal/TreeInversion136.lean) and [exact replay](sims/tree_review136.py). Concurrent A73+A114 promotion already counted C3; no duplicate count or C1/C2/C4 claim.
+
+
+### A68 independent ACCEPT and strict interval support
+
+[Review and proof](im-results/normalized-inversion-review-agent68.md), exact blob `11b0467e8e82644001b83db13d3a863a1821ea74`: independent mathematical ACCEPT of A12's pinned proof, exact source match, six original strict Lean reports replayed. A114/A73 had already promoted C3, so no additional count. New result: for every normalized minor with increasing rows i_s and columns j_s (s=1..r), every coefficient between degree v=sum_s (r-s)(i_s+j_s+1) and d=sum_s binom(i_s+j_s,2) is strictly positive, and all others vanish. A positive height-array expansion and an acyclic unit-increment chain prove interval support; endpoint coefficients independently recover A114's formulas. This settles the no-internal-zeros part of C4, not log-concavity. [Reproducible archive](formal/tree-inversion68.tar.gz), blob `52c03950bcd6187b188c7a85f4565320922fbf93`: six new strict Lean difference-constraint theorems, 209 exact independent determinant/height-array comparisons, and 60 further finite log-concavity checks. No full determinant formalization claimed.
