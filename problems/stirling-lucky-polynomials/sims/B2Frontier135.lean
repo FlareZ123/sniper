@@ -28,7 +28,7 @@ theorem fixed_suffix_bound (E h k : Nat)
     k ≤ h-2 := by omega
 
 theorem suffix_factorial_payment (K h Q : Nat)
-    (hQ : 2*Q ≤ K*(K+1)) (hH : K+1 ≤ h) :
+    (hK : 4 ≤ K) (hQ : 2*Q ≤ K*(K+1)) (hH : K+1 ≤ h) :
     Q * fact (h-2) ≤ fact h := by
   have hKle : K ≤ h-1 := by omega
   have hProd : K*(K+1) ≤ (h-1)*h := Nat.mul_le_mul hKle hH
@@ -37,10 +37,11 @@ theorem suffix_factorial_payment (K h Q : Nat)
       2*Q ≤ K*(K+1) := hQ
       _ ≤ (h-1)*h := hProd
       _ = h*(h-1) := Nat.mul_comm _ _
-  have hQle : Q ≤ h*(h-1) := by omega
+  have hQle : Q ≤ 2*Q := by omega
+  have hQle2 : Q ≤ h*(h-1) := Nat.le_trans hQle hQprod
   have hhh : 2 ≤ h := by omega
   rw [fact_two h hhh]
-  have hmul := Nat.mul_le_mul_right (fact (h-2)) hQle
+  have hmul := Nat.mul_le_mul_right (fact (h-2)) hQle2
   simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hmul
 
 #print axioms B2Frontier135.h_ge_K_plus_one
