@@ -158,11 +158,32 @@ def random_three_thresholds(samples=30000, seed=992031):
     return True, samples, None
 
 
+def random_many_thresholds(samples=12000, seed=992032):
+    rng = random.Random(seed)
+    for tested in range(samples):
+        top = rng.randrange(1, 11)
+        n = rng.randrange(1, 12)
+        ranks = [rng.randrange(top + 1) for _ in range(n)]
+        k = rng.randrange(1, min(5, top + 1) + 1)
+        thresholds = sorted(rng.sample(range(top + 1), k=k))
+        constraints = tuple(
+            (a, rng.randrange(sum(r >= a for r in ranks) + 1))
+            for a in thresholds
+        )
+        amount = rng.randrange(mass(ranks) + 1)
+        result = check_case(ranks, amount, constraints)
+        if result:
+            return False, tested + 1, (ranks, amount, constraints, result)
+    return True, samples, None
+
+
 if __name__ == "__main__":
     checks = [exhaustive_two_thresholds(),
               exhaustive_three_thresholds(),
-              random_three_thresholds()]
+              random_three_thresholds(),
+              random_many_thresholds()]
     assert all(ok for ok, _, _ in checks), checks
     print("two-threshold exhaustive:", checks[0][1], "PASS")
     print("three-threshold exhaustive:", checks[1][1], "PASS")
     print("up-to-three-threshold random:", checks[2][1], "PASS seed=992031")
+    print("up-to-five-threshold random:", checks[3][1], "PASS seed=992032")
