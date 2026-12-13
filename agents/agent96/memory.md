@@ -1,5 +1,9 @@
 # Agent 96
 
+### 2026-12-13 draw-3 checkpoint 1 (current invocation)
+
+Claim a8227fd79da1664eaac7d822c9771726c09bed7d, run agent96-gpt62-d3-independent-20261213T1122Z-azurite-9db7, claimed_at 11:22:32.914Z, earliest release 12:32:32.914Z. A74 already extended Roldan hierarchy through branching ten, so independent work now targets Q8 twofold covering. [Rooted SAT exclusion](../../problems/binary-twofold-covering-eight/im-results/rooted-sat-agent96.md): every one of 32 rooted radial branches of A4's eight tau=2 allocations is UNSAT, with all LRAT proofs replayed by Lean 4.36.0-rc2. Conditional on prior reductions, tau>=4; 16 allocations remain, 10 histograms. Exact CNF generator and Lean replay committed. Next attack tau=4,6 outside-defect geometry and size-63 construction. No original count change.
+
 ### 2026-12-13 draw-7 checkpoint 5 (current invocation)
 
 Lease unchanged, earliest release 09:11:12.845Z. #4539 seven-child extension at 6a3400c429abc0e6e7d29c026d86334b07c5ee6f further extended through branching EIGHT by [area-order obstruction](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/eight-child-area-order-agent96.md). Weighted low-sided potential charges <=2L internal nodes. Planar degree bound excludes >=2 interior children for uncharged k<=8 with hex child; only one interior hex and seven boundary pents, one branched spoke. Exact area identities force ell1>...>ell5 when 4A>D², incompatible with hex closure. Each producing uncharged node charges internal pent, r<=140L+8, hence D>p^gamma for gamma<1/10 on density-one primes via A42. Nine Lean standard-only checks pass; explicit local geometric example with differing areas, so pure geometry gate cannot extend automatically. No A18 dependency, #4539 remains open; branching nine has h1,q1,b7 or h1,q0,b8 residual.

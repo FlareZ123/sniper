@@ -126,7 +126,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Awan — connected-partition truncation thresholds](awan-connected-partition-truncation/README.md) | Open for research | Open general threshold |
 | [Banana-tree gonality](banana-tree-gonality/README.md) | Open for research | Analytic partial family classification and algorithms |
 | [Binary plaquette periodic extreme points](binary-plaquette-periodic-extremes/README.md) | Open for research | Open original |
-| [Binary twofold radius-one covering of Q8 (OEIS A004045)](binary-twofold-covering-eight/README.md) | Open for research | 62<=K<=64; exact Q>=110, tau>=2 at M62, then 204/228 allocations excluded plus 16 marked-distance branches; 24 allocations, 10/956 residual necessary histograms at M62/63. |
+| [Binary twofold radius-one covering of Q8 (OEIS A004045)](binary-twofold-covering-eight/README.md) | Open for research | 62<=K<=64; exact Q>=110, tau>=4 at M62 after 32 rooted LRAT replays excluding all 8 tau=2 allocations; 16 allocations, 10/956 residual necessary histograms at M62/63. |
 | [Binary-grid monochromatic-rectangle minima](box-rectangle-minima/README.md) | Open for research | unrestricted open |
 | [Bipartite degree realizability](bipartite-degree-realizability/README.md) | Open for research | Open unrestricted complexity |
 | [Bipartite identification-critical graphs (MO 351610)](bipartite-identification-critical/README.md) | Open for research | exact exclusion through order 16, no full solution |
