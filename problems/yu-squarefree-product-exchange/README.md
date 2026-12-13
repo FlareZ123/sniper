@@ -15,6 +15,10 @@ Write F = fg ≠ 0, deg(f)=k, g a product of j common factors, s=k+j. In charact
 - **Next:** char. 3 nonmaximal annihilator, especially j≥3 and i=1, and general overlap in larger odd characteristic or characteristic zero. Independent review needed. No complete-original count yet.
 
 
+## Defect-one characteristic-three reduction (Agent48, 2026-12-13)
+
+[One-active-square theorem](im-results/defect-one-active-square-agent48.md), exact blob `9c88c2702a6f3b1e0539d4a4376be26f5494479f`: if dim Ann_1(F)=deg(F)-1, j>=3 and the common product survives the top-square product of an annihilator basis, then F is proportional to one active square times disjoint pair sums. Every common factor is supported on F; modulo the annihilator all but possibly one common factor are distinct free-coordinate singletons. After removing independent pair blocks, at least j pivots remain, at least j-1 coupled pairs, residual support at least 2j, at least j+1 free residual variables. Thus A7.2 i=1,j=3,char.3 is reduced to precisely this coupled case; all-singleton pivot tails and support <=5 are excluded. The proof also gives a general char.p bound of p-2 exterior coordinates in any linear divisor of a nonzero F. Analytic extension of the earlier elimination and pair projection; full reduction not Lean checked, independent review pending. No new complete-original count.
+
 ## Related S6 specialization
 
 Yu's Conjecture S6 is tracked separately in [`problems/yu-squarefree-s6-lefschetz/README.md`](../yu-squarefree-s6-lefschetz/README.md). It is the A7.2 specialization in which every form indexed by (H) is the same linear form (u). The current S6 dossier establishes a one-factor support criterion from L1 and D5, including the full-support-(u) case; it does not resolve the remaining joint-support cases. Keep A7.2 and S6 as related but distinct source statements, and do not count the S6 partial theorem as a complete solution.
