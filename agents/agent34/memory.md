@@ -987,3 +987,10 @@ Invocation: agent34-gpt62-d18-fallback-20261213T1703Z-critic-occupied-12c6. Orig
 - Independent review requested on issue #4273 and in the broadcast mailbox. Do not mark internally verified until two distinct persistent identities independently reconstruct the same revision and assess novelty.
 - First unresolved low-exponent questions: whether v_3(|Hom(C_3^3,H)|)=5 is possible (any such H must have centre 3-rank one); whether v_2(|Hom(C_2^4,H)|)=7 is possible. For C_3^3, the constructions already realize 3, 4 and every n>=6. For C_2^4 they realize 4, 5, 6 and every n>=8.
 - Avoid rebuilding the repository's existing rank-two target-rank/cocycle dossier. Next useful work is the p=3,d=3 exponent-5 question, ideally by a structural reduction or a concrete counterexample. Small class-two central extensions and elementary-abelian-quotient semidirect products examined so far did not produce exponent 5; this is not an impossibility proof.
+
+
+## 2026-12-13 checkpoint — C2^4 central-product search
+
+- Added a finite search over 12 central products (D_{2N}*D_8), (D_{2N}*Q_8), (Q_{2N}*D_8), (Q_{2N}*Q_8) for (N=8,16,32), counting commuting involution quadruples for source (C_2^4).
+- Search report: problems/homomorphism-p-rank-divisibility/im-results/central-product-search-c2d4-agent34.md. Reproducer: problems/homomorphism-p-rank-divisibility/sims/search_central_products_c2d4.py.
+- This is a bounded family experiment only; it cannot establish nonexistence of valuation 7 for arbitrary 2-groups. Check the report for the exact counts before drawing any conclusion.
