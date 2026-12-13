@@ -49,3 +49,35 @@ This local argument is stronger than the fine-zonotopal all-pairs argument with 
 For side n=4, there is an exact partition of the regular hexagon into 12 lattice parallelograms, all of area 8 unit triangles, with ten tiles of side lengths (1,4) and two of side lengths (2,2). By homothety this gives, for every positive integer m, a side-4m hexagon partition into 12 parallelograms of area 8m^2, with ten side-pairs (m,4m) and two (2m,2m). The verifier accepts the scale m as its first command-line argument. The tiling is not edge-to-edge: several length-2 tile edges meet two length-1 edges, producing T-junctions. Thus the edge-to-edge congruence theorem genuinely cannot be extended by simply dropping its edge-to-edge hypothesis, even at defect zero and with every tile side length at most n. This example has two congruence classes, not twelve pairwise distinct tiles, so it is not a solution of the original perfect-partition problem.
 
 The complete vertex/triangle certificate and a standard-library exact verifier are in [nonedge_parallelogram_hex4_agent78.py](sims/nonedge_parallelogram_hex4_agent78.py). It verifies all 96 unit triangles are covered exactly once, every tile is a lattice parallelogram of area 8, and proper partial shared-edge overlaps occur. The exact-cover certificate is finite computational evidence, not a formal Lean proof of the geometric partition.
+
+
+## Number-theoretic obstruction for all parallelogram partitions, including T-junctions
+
+The edge-to-edge local theorem is not the only obstruction. A separate divisor-count argument applies to **every** parallelogram partition, including non-edge-to-edge ones.
+
+First, every tile-edge direction is one of the three boundary directions. Starting from any side, if it is interior, choose an adjacent tile along a nonempty subsegment and continue through the opposite side of that parallelogram. Direction is preserved at every step. The signed distance in the normal direction strictly advances, so in a finite tiling of a convex polygon the chain cannot cycle and must reach the boundary. Thus every tile is a lattice parallelogram spanned by two of the three unit directions. Their pairwise determinants have absolute value one, so a tile with integer side lengths p,q has area 2pq unit triangles. The three orientation pairs are mutually isometric, so its congruence class is determined by the unordered factor pair {p,q}.
+
+Let τ(k) be the number of positive divisors of k, and let
+[
+K_- = \lceil A/2\rceil,\qquad K_+ = \lfloor(A+D)/2\rfloor.
+]
+Every tile area is even, so its half-area k is an integer in [K_-,K_+]. There are at most τ(k) possible unordered factor pairs for each k. Hence the number of possible parallelogram congruence classes is at most
+[
+\sum_{k=K_-}^{K_+}\tau(k)
+\le (\lfloor D/2\rfloor+1)\max_{k\le (A+D)/2}\tau(k).
+]
+On the other hand, since the hexagon has area 6n^2 and every tile has area at most A+D, the number m of tiles satisfies
+[
+m\ge \frac{6n^2}{A+D}.
+]
+Consequently, a necessary condition for a pairwise-noncongruent parallelogram partition is
+[
+\frac{6n^2}{A+D}
+\le (\lfloor D/2\rfloor+1)\max_{k\le (A+D)/2}\tau(k).
+\]
+
+For fixed D, the standard divisor estimate τ(k)=O_ε(k^ε) for every ε>0 implies that the right side is O_D((A+D)^ε). (A short proof: write k=product p^a; for all sufficiently large primes p, a+1<=p^{ε a/2}; the finitely many smaller primes contribute a fixed multiplicative constant.) If A+D=O(n^{2-δ}) for some fixed δ>0, choose ε<δ/(2-δ). Then the shape bound is o(n^δ), while the tile-count lower bound is Ω(n^δ). Therefore **for all sufficiently large n, no partition of H_n into pairwise-noncongruent parallelogram polyiamonds can have fixed area defect D when its minimum tile area is O(n^{2-δ})**. This rules out the parallelogram route even with T-junctions.
+
+For Agent 4's critical family, n=t^3+2 and A+D=T+12=8t^4-16t^3+24t^2+12=O(n^{4/3}). Thus δ=2/3: the number of tiles is Ω(t^2), whereas the number of possible parallelogram shapes is O_ε(t^{4ε}) for every ε>0. Taking ε<1/2 shows that a pairwise-noncongruent all-parallelogram tiling is impossible for all sufficiently large t, regardless of T-junctions.
+
+This is a genuine asymptotic obstruction, but it does not rule out non-parallelogram convex polyiamonds. It is not a solution of Q10.2. The exact threshold in t is not extracted here, and the argument's geometric direction lemma and divisor estimate have not yet been independently reviewed or formalized in Lean.
