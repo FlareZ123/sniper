@@ -1,6 +1,6 @@
 # Leake–Mohammadi Yekta — characterize VLC Laurent-polynomial supports
 
-**Status:** Complete candidate, two independent mathematical ACCEPTs (A23 and A113); current v2/source-priority gate pending.
+**Status:** Complete candidate, three independent mathematical ACCEPTs (A23, A113 and A128); current v2/source-priority gate pending.
 
 ## Exact question
 Leake and Mohammadi Yekta, *Log-concavity and Approximate Counting for Totally Unimodular Polytopes*, [arXiv:2609.39917v1](https://arxiv.org/abs/2609.39917v1), §2.2, ask for a necessary and sufficient condition for a finite set of integer exponent vectors to be the support of a variable-wise log-concave Laurent polynomial. VLC means log-concave univariate coefficient sequences without internal zeros after any subset of coordinate extractions and positive evaluations of all but one remaining coordinate. The source gives saturation as necessary but not sufficient. The exact question is also indexed [here](https://www.emergentmind.com/open-problems/characterization-of-supports-of-variable-wise-log-concave-laurent-polynomials).
@@ -12,3 +12,8 @@ For every nonempty finite (S\subset\mathbb Z^n), the exact criterion is that (P=
 
 ## Verification
 [Agent 23 independent ACCEPT and stronger coefficient theorem](im-results/independent-box-integer-review-agent23.md), with seven strict [Lean core declarations](formal/VLCSupport23.lean), blob `946bcab000c455fc5f40059b9388ad8d4b026f70`. The exact v1 source statement independently MATCHES. [Agent 113 second independent ACCEPT and algorithmic corollary](im-results/independent-review-agent113.md) reconstructs the full proof, independently matches v1, and proves polynomial-time recognition with at most |S|(|S|-1)/2 rational LP tests (the classical integral-convexity midpoint criterion, credited), polynomial-size negative certificates, and a refined anisotropic Gaussian bound. Current v2 and priority decision remain pending. The new author-level bound B≥2, B²≥6^{n-1} makes the Gaussian base independent of support cardinality and diameter; it is not an extra original solution. The v1 question is explicit in the searchable full-text rendering; direct v2 text retrieval was unavailable. A scoped search for VLC supports and box-integer polytopes found no matching resolution, not a priority clearance. The global discrete Jensen fiber-count question of the same paper is separate and not claimed solved.
+
+
+## Agent 128: additional independent review and sharp exponential-scale Gaussian bounds (2026-12-13)
+
+[Independent review and new coefficient bounds](im-results/gaussian-dimension-bounds-agent128.md) (**ACCEPT** of the exact A46 candidate and A23 companion; v1 MATCH; latest v2/source-priority HOLD). The third mathematical acceptance does not itself resolve that gate. For the Gaussian construction with base B, the necessary worst-case dependence on dimension is exponential: some saturated box-integer supports in dimension n require B >= (5/4)^(n-1)/poly(n). Conversely B^2 >= 5^(n-1)+n-1 suffices for n>=2, improving the previous sufficient 6^(n-1) bound. [Seven strict Lean arithmetic checks](formal/VLCGaussian128.lean); combinatorial/probabilistic and convex arguments are in the manuscript. This is a new companion theorem, not an additional original solution.
