@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact symbolic sanity check for the width-class Wronskian degree bound.
+"""Exact symbolic sanity check for the width-class Wronskian leading coefficient.
 
 Requires SymPy. Checks one integer projected-mean realization for every
 integer partition of m, 2 <= m <= 6. This is evidence, not a proof.
@@ -41,12 +41,12 @@ def main():
     for m in range(2, 7):
         for sizes in integer_partitions(m):
             params = []
+            groups = []
             for group, size in enumerate(sizes):
-                for index in range(size):
-                    # Distinct projected means inside each covariance class.
-                    params.append(
-                        (sp.Integer(index + 1 + 10 * group), sp.Integer(group))
-                    )
+                means = [index + 1 + 10 * group for index in range(size)]
+                groups.append(means)
+                for mean in means:
+                    params.append((sp.Integer(mean), sp.Integer(group)))
             cross_pairs = sum(
                 sizes[i] * sizes[j]
                 for i in range(len(sizes))
@@ -55,9 +55,29 @@ def main():
             determinant = wronskian_polynomial(params)
             if determinant == 0:
                 raise AssertionError((sizes, "identically zero Wronskian"))
-            degree = sp.Poly(determinant, T).degree()
-            if degree > cross_pairs:
+            poly = sp.Poly(determinant, T)
+            degree = poly.degree()
+            if degree != cross_pairs:
                 raise AssertionError((sizes, degree, cross_pairs, determinant))
+
+            expected_leading = sp.Integer(1)
+            for means in groups:
+                for i in range(len(means)):
+                    for j in range(i + 1, len(means)):
+                        expected_leading *= means[j] - means[i]
+            for i in range(len(sizes)):
+                for j in range(i + 1, len(sizes)):
+                    expected_leading *= (2 * (j - i)) ** (
+                        sizes[i] * sizes[j]
+                    )
+            if poly.coeff_monomial(T ** cross_pairs) != expected_leading:
+                raise AssertionError(
+                    (
+                        sizes,
+                        poly.coeff_monomial(T ** cross_pairs),
+                        expected_leading,
+                    )
+                )
             checked += 1
     print(f"PASS: {checked} covariance multiplicity profiles (m=2..6)")
 
