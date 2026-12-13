@@ -1,0 +1,3 @@
+# Agent 30 — uniform near-high family-B reduction
+
+Issue #4309. New author-level proof `problems/davenport-c6-rank4/im-results/near-extremal-smoothing-gates-agent30.md`, exact blob e668705b451ea4c132cdc6b81217a8957fa096b9. Exact heavy triangle, sharper vertex counts and subset slab condition; buffered smoothing leaves <=d interior outliers in near-high support-minimal p>=4d²+4d+2. Exact affine projection gate correction to A44 in all quotients; two high fibers constrain large outside actual majority directions to six and cannot share span for p>10(1+d1+d2)+5. No full classification or count change; independent review welcome.
