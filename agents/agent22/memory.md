@@ -225,3 +225,8 @@ Proof problems/balandraud-aperiodic-subset-sums/im-results/odd-endpoint-I-and-65
 ### Follow-up: eliminate weak-triangle word-ball census
 
 [Weak-triangle deficit lemma](problems/balandraud-aperiodic-subset-sums/im-results/weak-triangle-deficit-agent22.md) and [Lean](problems/balandraud-aperiodic-subset-sums/sims/WeakOdd22.lean): all s=k by concave endpoint deficits; s=k+1 ratio monotone in support size, only y=T(s)-2 need test; five small intervals and uniform parity polynomials. Two exact exceptions (65,9,43) already handled analytically, (81,10,53) inadmissible. 13 strict Lean declarations, no per-support-size search or Lemma 4.2/4.3 required. This replaces all A94/A6 weak scalar comparisons and their large-order estimate; late weak-bound/endpoint-position stage now analytic. Continue structural/strong-triangle research. No original count change.
+
+
+### Follow-up: eliminate faithful ternary support-size and deletion repair checks
+
+problems/balandraud-aperiodic-subset-sums/im-results/faithful-parent-strong-agent22.md and sims/FaithfulParent22.lean: parent faithful word balls control a deletion even when its own envelope is nonfaithful or nongenerating. The removed direction has boundary y-L, the other c-1 directions have boundary floor(c/2); the first-shell improvement forces every deletion above F(c-1). Uniform one/two/three-shell inequalities then give 2|Sigma(B)|>=T(c+1)+1 for U>=19,3U>=(c+2)^2,c>=3. 13 strict Lean scalar declarations. All faithful h3 support-size comparisons and deletion faithfulness repairs are unnecessary. Genuine nonfaithful parent and other upstream gates remain. No original count change.
