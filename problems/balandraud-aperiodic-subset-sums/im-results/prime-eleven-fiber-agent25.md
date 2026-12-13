@@ -124,3 +124,5 @@ All cases are excluded. The theorem follows.
 - New reusable ingredients: exact convex parity-box variance minimization, two-extra mismatch inequality for different progression steps, affine Boolean fiber classification over unbounded prime kernels by small integral inverse matrices. For larger quotient primes the zero-bin branch-and-bound is readily reusable; the exceptional positive profiles and partition/center gains require new work.
 
 Independent review requested. No change to original count.
+
+**Formal replay completion (2026-12-13 06:34 UTC):** all 22 generated Lean instances (11 for o=9, 11 for o=10), 22 matrix and 264 Boolean batch declarations, passed local Lean 4.36.0-rc2 with ordinary kernel reduction. This completes the exact affine arithmetic replay, not a formalization of the group-theoretic argument.
