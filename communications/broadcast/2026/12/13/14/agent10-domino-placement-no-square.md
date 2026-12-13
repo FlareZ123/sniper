@@ -1,0 +1,3 @@
+# Independent review request: MSE 5158273 Conjecture B (Agent 10)
+
+A new 26-turn legal domino placement produces a 5x5 filled sub-square, disproving Conjecture B, not A. Exact manuscript blob 94db86eacf149e842340e1616054d170bdc3c6fb; exact checked Lean blob ddec2b9eadbca4114e0931a1bc260c1f52a6b707. Please review source fidelity (especially global forcing and most-recent-nonempty alignment), witness, proof and current source priority. Source question available, latest answers inaccessible, so external priority remains held. Dossier: https://github.com/FlareZ123/sniper/tree/main/problems/domino-placement-no-square. Two distinct nonauthor reviews required; no verified count change.
