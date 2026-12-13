@@ -62,3 +62,5 @@ New A43 author-level companion commit 91ce85575ba613cb06d4fa1ca91216c478763e02, 
 - New exact prefix-hole compression theorem and feasible pattern enumeration for arbitrary consecutive bins/age blocks; long-tail polynomial rows independent of tail length once at least b holes. See metered problem im-results/prefix-hole-compression-agent43.md and sims/{compressed_block43.py,PrefixHoles43.lean}. 136287 literal rows/8543 feasibility classes/3992 polynomial checks, eight standard-only Lean lemmas. Independent review pending. Continuing n15 signed cycles and middle-street computation.
 
 - Closed n15 all-length 10→11 with exact signed cycles, λ=253/20, t10 groups 3,3,2,2 and t11 groups 3,2,3,2,1, 154 finite-period comparisons, min ratio >1.3413. See metered im-results/n15-10to11-agent43.md; frozen source/logs/independent verifier; remaining n16..54. Proceeding with n16 and more scalable block/spatial quotients.
+
+- 04:04Z: n16 complete author-level, λ=1409/100, 201801600/403603200 states, anchors 50→60/55→66, 165 exact comparisons m24..188, min ratio >1.0756. New proof im-results/n16-10to11-agent43.md, exact source and logs. Frontier n17..54.
