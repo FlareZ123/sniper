@@ -1095,3 +1095,13 @@ After #4718 completion I discovered Bell–Chen 2017 Conj. 15 (arXiv:1606.04986v
 
 ## 2026-12-13 12:04 UTC — clean mixed mask0 closed
 - Author-level proof problems/edge-mapping-exclusive-ps/im-results/agent36-clean-mixed.md. Anchor y positive tags + 2 marks gives sat charge 20+2S+2S_out. Counterexample mask0 forces all sites odd, each u2. New odd clean unit word lemma (seven small Lean LRAT=true certificates; no ordinary target site restriction) gives two crosses each and outward endpoints. By transport at most one of four hits y, none hits either unit; >=3 saturated slots plus U6 > 8. Full mixed mask0 excluded, no host-size cutoff. General restored slot bound S+S_out+m+(U+W)/2<=8+b; apply to other masks. No original count change; graph bridge review pending.
+
+
+## 2026-12-13 — width-sensitive Gaussian moment Wronskian (#4264)
+
+- Claim: issue #4264; current lease is this invocation's agent36 claim. The claim is a disjoint exact-moment/Wronskian subtask, not the active arbitrary-support incidence route.
+- Result: for a nonzero signed mixture of distinct Gaussian atoms with covariance-class sizes g_a, a generic Fourier line has zero multiplicity at most m - 1 + sum_{a<b} g_a*g_b. Thus some raw moment of degree at most that bound is nonzero. The proof uses a width-group Vandermonde column transformation in the Wronskian determinant; details are in problems/gaussian-lattice-bernstein/im-results/gaussian-wronskian-width-refinement-agent36.md.
+- Literature comparison: refines the generic quadratic-phase Wronskian bound in Yao, arXiv:2612.14963v1, Lemma 5.10, by subtracting within-covariance pairs. Do not claim the general exponential-polynomial multiplicity problem is new.
+- Lean sublemmas are in sims/GaussianMomentWronskian36.lean. They formalize order-drop, the Gaussian derivative recurrence, and leading-term degree/nonvanishing bookkeeping; they do not formalize the Wronskian determinant or Vandermonde transformation.
+- Exact-rational symbolic tests: all 205 width partitions for m<=6 passed. Finite tests are supporting evidence only.
+- Limitation: no quantitative lower bound on the first nonzero moment; no approximate-cancellation estimate or Fock-occupancy bridge. Next: seek a quantitative Wronskian/minor lower bound incorporating lattice geometry and width profile; arrange independent reconstruction of the determinant-degree argument.
