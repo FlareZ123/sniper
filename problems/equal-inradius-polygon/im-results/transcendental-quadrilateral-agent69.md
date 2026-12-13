@@ -5,9 +5,9 @@
 ## Theorem
 
 For every transcendental real number t > 1, the strictly convex quadrilateral
-[
+$$
  P_t=\operatorname{conv}\{(0,0),(1,0),(t,1),(0,t)\}
-]
+$$
 cannot be dissected into any finite number of nondegenerate triangles with one common positive Euclidean inradius. Dissections need not be edge-to-edge: arbitrary T-junctions and Steiner vertices are allowed. In particular t = pi gives an explicit example.
 
 This is a nonexistence theorem, not just unbounded piece count over a family. It is a variation on the classical nonarchimedean coloring technique of Monsky and the equidissection literature (Kasimatis and Stein, *Equidissections of polygons*, Discrete Math. 85 (1990), 281--294, DOI 10.1016/0012-365X(90)90384-T). The new ingredient is that a tricolored triangle's determinant dominates its **perimeter** in a nonarchimedean absolute value, forcing its inradius to have magnitude at least 1.
@@ -25,15 +25,15 @@ Color every point (x,y) by A, B, or C as follows:
 * C if |y| >= 1 and |y| > |x|.
 
 Suppose a triangle has one vertex a, b, c of each color A, B, C respectively. Then |x_b-x_a| = |x_b| and |y_c-y_a| = |y_c|. Meanwhile |x_c-x_a| < |y_c| and |y_b-y_a| <= |x_b|. The first term strictly dominates the second in its signed double-area determinant, so
-[
+$$
  |D|=|(x_b-x_a)(y_c-y_a)-(x_c-x_a)(y_b-y_a)|=|x_b||y_c|\ne 0.
-]
+$$
 Thus no three collinear points have three distinct colors.
 
 Put M = max(|x_b|, |y_c|). Every coordinate of every vertex has magnitude at most M. Consequently each Euclidean side length l satisfies |l|^2 = |(x_i-x_j)^2+(y_i-y_j)^2| <= M^2, so the perimeter L has |L| <= M. The real identity |D|_ordinary = r L gives, after applying the nonarchimedean magnitude (the signed determinant differs only by sign),
-[
+$$
  |r|=|D|/|L|\ge |x_b||y_c|/M=\min(|x_b|,|y_c|)\ge1. 
-]
+$$
 The perimeter is nonzero as a real number. This estimate does not need |2| = 1; the use of the doubled determinant makes it valid also for extensions of p-adic valuations.
 
 ## 3. Odd boundary parity forces an actual tricolored tile
@@ -49,9 +49,9 @@ For t > 1 the listed vertices, in order, form a strictly convex quadrilateral: t
 **First use of parity: r is algebraic over Q.** If r were transcendental, choose an extension of the r-adic absolute value, so |r| < 1. For *any* absolute value, if |t| >= 1 the four boundary colors in order are A,B,B,C; if |t| < 1 they are A,B,C,A. This follows directly from the fixed coordinate 1 in the third vertex and the positive t coordinate in the fourth. In either case exactly one boundary edge is A--B. Sections 2--3 force |r| >= 1, contradicting the choice of valuation. Hence r is algebraic over Q. This conclusion actually holds for every real t > 1, whether algebraic or transcendental.
 
 **Second use of parity: t cannot be transcendental.** If t is transcendental choose the absolute value at infinity with |t| > 1, extended to the same finite field of dissection data. Since r is a nonzero algebraic number, |r| = 1. Apply the similarity (x,y) -> (x/t,y/t). The resulting quadrilateral has vertices
-[
+$$
  (0,0),(1/t,0),(1,1/t),(0,1).
-]
+$$
 Its colors are A,A,B,C in that order. The scaled tiles have a common positive inradius r/t. Odd boundary parity forces |r/t| >= 1. But |r/t| = 1/|t| < 1, contradiction. This proves the theorem.
 
 ## 5. Consequences and why this supersedes the earlier continuous-radius approach
