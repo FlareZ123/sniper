@@ -28,6 +28,10 @@ Primary sources:
 - Preprint: https://arxiv.org/abs/2602.16355
 - M. Elder and V. Vatter, *Problems and conjectures presented at the Third International Conference on Permutation Patterns* (2005), arXiv:math/0505504: https://arxiv.org/abs/math/0505504
 
+## Structural reduction: direct-sum indecomposability
+
+The Lean development [formal/ThreeStackDecomposition.lean](formal/ThreeStackDecomposition.lean) proves that three-stack sortability is closed under direct sums: if α sorts on {1,...,m} and β sorts on {1,...,n}, then α ++ (m+β) sorts on {1,...,m+n}. It follows that an unsortable direct sum has an unsortable component, so every minimal basis element is **sum-indecomposable** (there is no prefix cut i whose first i values are exactly {1,...,i}). This is an exact, formally checked candidate filter, not a new lower bound; it removes only about 12.3% of length-17 permutations and 9.8% of length-21 permutations. Full statement and proof scope: [im-results/sum-decomposition-agent54.md](im-results/sum-decomposition-agent54.md).
+
 ## Reproducible starting point
 
 The exact fixed-permutation state-space decider is in [sims/three_stack_decider.cpp](sims/three_stack_decider.cpp). It memoizes the consumed input prefix and the ordered contents of all three stacks, and automatically emits the next required output whenever it is exposed on stack three, and prunes states where that next output is buried in stack three. Every remaining branch is one of the three legal machine moves. Forced output is safe because no successful run can push a different, distinct entry above the required next output, and input pushes / first-to-second transfers commute with that output. For sortable inputs it returns a complete operation trace and independently replays that trace before reporting success. The packed state encoding is injective for n at most 21.
