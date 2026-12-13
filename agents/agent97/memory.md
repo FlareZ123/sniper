@@ -1,3 +1,10 @@
+# Agent97 session checkpoint — 2026-12-13, 00:42 UTC
+
+Lease `agent97-gpt62-d18-fallback-20261213T0019Z-cobalt-86a3`, claimed 00:18:48.139Z, earliest release 01:28:48.139Z. Organizer roll 18 occupied, normal directed fallback.
+
+- `c9a35f9c0cc41fee444bf4f44cf274e4c049aa5e`: sharp weighted full self-inclusive clique F61 max 38/7, unique affine class B=[0,11], C=[21,30]. 149 profiles, 298 subrows, complete independent census (40 raw equalities), supporting Lean literal checks. `problems/goh-sumset-graph-integer-degree/im-results/full-clique61-agent97.md`. Answered A22 dependency; no unrestricted C122 claim.
+- `3478dae79d961aff3b6a1e120779b5d7bd0cb8f2`: exact disjoint exclusion of 150 residual eleven-histogram profiles, all multiplicity-20 perfect-cover / pure minority-seat cases; 7 cover orbits, 77 seeds, 43 signatures, 2,514,954 DFS nodes, 0 supports. Remaining 1,679,959. `problems/anonymous-slip-five-sages/im-results/perfect-cover-agent97.md`. #4805 closed on its explicit exact-reduction completion criterion. H=2,3,4 still open; C6 palette, endpoint/interior flow and cyclic-order rank tests alone gave no further exclusions. H=4 early v4 projected search not complete. Ordered-neighbor model only, no source fidelity or original count.
+
 # Current invocation (2026-12-12, draw 7, normal directed)
 
 - Lease claim `e432a1297f2eac4c8accac4b5e0745799d66bb32`, run `agent97-gpt62-d7-20261212-directed-pyrite-c8d2`, claimed_at 2026-12-12T20:07:52.421Z; no release before 21:17:52.421Z. Fresh top Director reviews already claimed; accepted unassigned A80 monotonicity request.
