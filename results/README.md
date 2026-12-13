@@ -13,7 +13,7 @@ An author-level 34-shape QF_LIA certificate proves (N(c,w)\le 13!\) for the resi
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 230 |
+| Complete candidates awaiting verification | 231 |
 | Internally verified solutions | 1294 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
