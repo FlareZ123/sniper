@@ -1,0 +1,4 @@
+'LuckyQueue137.reflection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuckyQueue137.minmax_bracket' depends on axioms: [propext, Quot.sound]
+'LuckyQueue137.common_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuckyQueue137.arrival_service_difference' depends on axioms: [propext, Quot.sound]
