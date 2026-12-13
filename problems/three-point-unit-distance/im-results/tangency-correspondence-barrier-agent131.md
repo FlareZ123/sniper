@@ -84,3 +84,17 @@ and consequently at most O(m^{4/3+\epsilon}/t) anchors can have at least t P-mar
 
 Even if valid, summing the bound naively over O(n^2) source pairs gives only O(n^{10/3+\epsilon}/t) and does not by itself improve the global exponent. Its value is a sharper local concentration estimate that may combine with the existing near-extremal concentration corollary.
 
+### Removing the label-invariance obstacle by component orbits
+
+The involution \(\tau(x,w)=(w,x)\) preserves the *full* algebraic relation defined by the two circumradius equations, whether or not it preserves one chosen label k. For fixed sources y,z, the relation
+\[
+R_{y,z}=\{(x,w): R(x,y,w)=R(x,z,w)=1/2\}
+\]
+is symmetric. Since it is defined by bounded-degree polynomial equations in \(\mathbb C^6\), it has only an absolute bounded number of irreducible components; \(\tau\) permutes these components in orbits of size at most two.
+
+This suggests replacing a single selected label by the union of all relevant intermediate components in its \(\tau\)-orbit (or, more conservatively, all nonendpoint curve components of the fiber). If each anchor fiber has at most B such irreducible curves, each of degree at most D, and each curve has a unique noncircular support sphere/plane except for bounded multiplicity controlled by the fixed-pair anchor theorem, then the entire curve family has two degrees of freedom:
+- two distinct curves intersect in O_{B,D}(1) points, by their support surfaces and Bézout (with the plane/sphere endpoint cases separated);
+- two points w,w' lie on O_{B,D}(1) curves, because symmetry sends each such curve through w,w' back to a bounded family of curves through w and w', whose intersections bound the possible anchors.
+
+Under these hypotheses, the standard algebraic-curve incidence theorem gives O(n^{4/3+\epsilon}) incidences for a fixed source pair, even if the involution swaps labels. This is a *conditional reduction*, not yet a theorem for the repository's exact quartic family: the missing verification is that the relevant fibers really decompose into a uniformly bounded family of irreducible curves with the stated unique-support and nonendpoint properties, and that no exceptional component is a common circle/line. The bounded-degree relation guarantees finitely many global irreducible components, but does not by itself prove the required uniform fiber decomposition at every anchor.
+
