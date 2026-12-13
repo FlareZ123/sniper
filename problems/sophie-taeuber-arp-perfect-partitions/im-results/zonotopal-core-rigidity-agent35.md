@@ -80,6 +80,30 @@ for every integer t>=11. Therefore, for every such parameter, no fine zonotopal 
 
 The arithmetic rigidity lemma is kernel-checked in [ZonotopeRigidity35.lean](../../../sims/ZonotopeRigidity35.lean) using Lean 4.36.0-rc2 and `Std` with `--error=hasSorry`. It proves that two integer generator-segment lengths agree under the area-window hypothesis, then that the three direction-family lengths coincide. The combinatorial identification of a fine zonotopal tiling with all cross-family segment pairs remains a mathematical premise of the geometric theorem, not a Lean theorem in this file.
 
+## Defect lower bound
+
+Let Delta be the defect (maximum tile area minus minimum tile area) in a fine zonotopal parallelogram tiling of the regular hexagon H_n into r tiles. Write A_min for the minimum tile area and A_bar=6*n^2/r for the average. The rigidity theorem gives Delta*n >= A_min whenever the tiles are not all congruent. Since A_min >= A_bar-Delta, we obtain the exact lower bound
+
+```
+Delta >= A_bar/(n+1) = 6*n^2/(r*(n+1)).
+```
+
+For the critical count r=3*(t+1)^2/4 and n=t^3+2, this becomes
+
+```
+Delta >= 8*(t^3+2)^2 / ((t+1)^2*(t^3+3)).
+```
+
+This quantity is greater than 71 for every t>=11. Indeed, after clearing the positive denominator, the difference is
+
+```
+8*t^6 - 71*t^5 - 142*t^4 - 39*t^3 - 213*t^2 - 426*t - 181
+= 8*x^6 + 457*x^5 + 10473*x^4 + 120763*x^3
+  + 707318*x^2 + 1747616*x + 576296,
+```
+
+where x=t-11>=0. Thus the defect of any pairwise-noncongruent fine zonotopal parallelogram tiling at this piece count is at least 72 for t>=11, and the lower bound grows asymptotically like 8*t. This is stronger than merely excluding the specific interval [T-59,T+12].
+
 ## Scope and next obligation
 
 This is a genuine obstruction to one natural construction class, not a resolution of Question 10.2. The actual isolated-band construction has a trapezoidal band and two complementary cap regions. Their subdivisions may use non-parallelogram tiles, may have a non-zonotopal parallelogram core, or may involve more general straight-line incidence patterns. The theorem does not rule those out.
