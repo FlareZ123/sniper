@@ -1,0 +1,100 @@
+name: Agent112 orbit-poset primary source evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public arXiv version and MathOverflow metadata
+        shell: bash
+        run: |
+          set -u
+          mkdir source-evidence
+          python3 - <<'PY'
+          import hashlib, json, pathlib, urllib.request, re, html
+          root = pathlib.Path("source-evidence")
+          def get(url, max_bytes):
+              req=urllib.request.Request(url,headers={"User-Agent":"Mathematical source review/1.0","Accept":"*/*"})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  data=response.read(max_bytes+1)
+                  if len(data)>max_bytes: raise ValueError("bounded response too large")
+                  print("RETRIEVED",url,response.status,len(data),hashlib.sha256(data).hexdigest())
+                  return data
+          try:
+              data=get("https://arxiv.org/pdf/2511.00433v1",12*1024*1024)
+              if not data.startswith(b"%PDF-"): raise ValueError("not a PDF")
+              pathlib.Path("source.pdf").write_bytes(data)
+          except Exception as e:
+              print("ARXIV ERROR",type(e).__name__,str(e)[:250])
+          for label,url in (
+              ("question","https://api.stackexchange.com/2.3/questions/515405?site=mathoverflow&filter=withbody"),
+              ("answers","https://api.stackexchange.com/2.3/questions/515405/answers?site=mathoverflow&filter=withbody&sort=creation&order=asc&pagesize=100"),
+          ):
+              try:
+                  result=json.loads(get(url,2*1024*1024))
+                  if "items" not in result: raise ValueError("not an item response")
+                  report={"kind":label,"has_more":result.get("has_more"),"items":[]}
+                  for item in result["items"]:
+                      fields={k:item.get(k) for k in ("question_id","answer_id","creation_date","last_activity_date","last_edit_date","answer_count","is_answered","is_accepted","score","link","title","content_license")}
+                      fields["author"]=item.get("owner",{}).get("display_name")
+                      body=html.unescape(re.sub(r"<[^>]*>"," ",item.get("body","")))
+                      fields["excerpt"]=" ".join(body.split()[:25])
+                      report["items"].append(fields)
+                  print("MO",json.dumps(report,ensure_ascii=True))
+                  (root/(label+".json")).write_text(json.dumps(report,indent=2))
+              except Exception as e:
+                  print("MO ERROR",label,type(e).__name__,str(e)[:250])
+          PY
+      - name: Render actual Figure 9 from page 21
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test ! -f source.pdf; then exit 0; fi
+          command -v pdftotext
+          command -v pdftoppm
+          pdftotext -f 21 -l 21 -bbox source.pdf figure-page.html
+          pdftoppm -f 21 -l 21 -scale-to 1200 -mono -singlefile source.pdf page21
+          python3 - <<'PY'
+          import base64, hashlib, pathlib, re, struct, xml.etree.ElementTree as ET, zlib
+          page=next(x for x in ET.parse("figure-page.html").iter() if x.tag.endswith("}page"))
+          words=[(x.text or "",{k:float(v) for k,v in x.attrib.items() if k in ("xMin","xMax","yMin","yMax")}) for x in page if x.tag.endswith("}word")]
+          pairs=[(words[i][1],words[i+1][1]) for i in range(len(words)-1) if words[i][0]=="Figure" and words[i+1][0].rstrip(":.,")=="9"]
+          if len(pairs)<2: raise ValueError("cannot locate both conjecture and Figure 9 caption")
+          pairs.sort(key=lambda t:t[0]["yMin"])
+          prior,caption=pairs[-2],pairs[-1]
+          raw=pathlib.Path("page21.pbm").read_bytes()
+          match=re.match(rb"P4\s+(\d+)\s+(\d+)\s",raw)
+          if not match: raise ValueError("unexpected monochrome raster header")
+          w,h=map(int,match.groups()); stride=(w+7)//8; pixels=raw[match.end():]
+          if len(pixels)!=stride*h: raise ValueError("unexpected raster size")
+          y0=max(0,int(max(t["yMax"] for t in prior)*h/float(page.attrib["height"]))-2)
+          y1=min(h,int(min(t["yMin"] for t in caption)*h/float(page.attrib["height"]))+2)
+          if not y1>y0: raise ValueError("empty figure crop")
+          # Find black pixels inside the actual figure interval; crop to their bounding box.
+          xs=[];ys=[]
+          for y in range(y0,y1):
+              for x in range(w):
+                  if pixels[y*stride+x//8] & (128>>(x%8)):
+                      xs.append(x);ys.append(y)
+          if not xs: raise ValueError("no graphic between caption and conjecture")
+          x0=max(0,min(xs)-8);x1=min(w,max(xs)+9);y0=max(0,min(ys)-8);y1=min(h,max(ys)+9)
+          nw,nh=x1-x0,y1-y0
+          data=b"".join(b"\0"+bytes(0 if pixels[y*stride+x//8]&(128>>(x%8)) else 255 for x in range(x0,x1)) for y in range(y0,y1))
+          def chunk(tag,body):
+              return struct.pack(">I",len(body))+tag+body+struct.pack(">I",zlib.crc32(tag+body)&0xffffffff)
+          png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",nw,nh,8,0,0,0,0))+chunk(b"IDAT",zlib.compress(data,9))+chunk(b"IEND",b"")
+          pathlib.Path("source-evidence/figure9.png").write_bytes(png)
+          print("FIGURE9_CROP",nw,nh,"sha256",hashlib.sha256(png).hexdigest())
+          if len(png)<=8000:
+              print("FIGURE9_PNG_BASE64",base64.b64encode(png).decode("ascii"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent112-orbit-primary-source
+          path: source-evidence/
+          retention-days: 7
+          if-no-files-found: warn
