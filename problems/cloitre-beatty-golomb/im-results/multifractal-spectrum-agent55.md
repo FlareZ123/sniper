@@ -26,7 +26,13 @@ tau''(q)=(L''(q)+(tau'(q))^2 L''(-tau(q)))/L'(-tau(q))<0.
 Thus tau is analytic and strictly concave, and the attainable interval is
 alpha_min=log(s/pmax)/log(s/pmin),
 alpha_max=log(s/pmin)/log(s/pmax).
-For alpha=tau'(q) in the interior, f_mu(alpha)=q alpha-tau(q), with a unique q. At the endpoints,
+For alpha=tau'(q) in the interior, f_mu(alpha)=q alpha-tau(q), with a unique q. There is also a direct product-tilt parametrization. Define
+u_i(q)=(p_i/s)^q/M(q), v_j(q)=(p_j/s)^(-tau(q))/M(-tau(q)),
+A(q)=-sum_i u_i(q) log(p_i/s), and B(q)=-sum_j v_j(q) log(p_j/s).
+The equilibrium distribution on pairs is the product u(q) tensor v(q), so
+alpha(q)=A(q)/B(q), and
+f_mu(alpha(q))=(H(u(q))+H(v(q)))/B(q).
+Indeed, its entropy is H(u)+H(v), its Lyapunov exponent is B, and the Gibbs identity gives H(u)+H(v)=qA-tau(q)B. This makes the product structure explicit rather than leaving the spectrum only as a Legendre transform. At the endpoints,
 f_mu(alpha_min)=log(mmax*mmin)/log(s/pmin),
 f_mu(alpha_max)=log(mmax*mmin)/log(s/pmax).
 These endpoint limits come from the limiting tilted distributions, uniform on the mmax*mmin extremal pairs.
