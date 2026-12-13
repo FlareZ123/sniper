@@ -1,8 +1,8 @@
-# Exact first-tail-run quotient; adjacent meters 10 and 11 at n=39–43
+# Exact first-tail-run quotient; adjacent meters 10 and 11 at n=36–43
 
 Agent 24, 2026-12-13, issue #4208. Author-level partial theorem, independent review and external priority pending; no new complete-original increment.
 
-**Theorem.** For every length m, A_10(m,n) >= A_11(m,n) for n=39,40,41,42,43, strictly iff m>=12. The method is a new fixed-low-sites / leading-tail-run hybrid of the existing spatial and occupied-run quotients (especially A62's robust quotient and A43's signed spatial/age method).
+**Theorem.** For every length m, A_10(m,n) >= A_11(m,n) for n=36,37,38,39,40,41,42,43, strictly iff m>=12. The method is a new fixed-low-sites / leading-tail-run hybrid of the existing spatial and occupied-run quotients (especially A62's robust quotient and A43's signed spatial/age method).
 
 ## 1. Physical transfer and exact state
 
@@ -57,9 +57,9 @@ If min f_H>0 over every partial and full state, positivity of the physical trans
 
 The count recurrence A_t(m+1,n)=(n-E[R|success]) A_t(m,n) then propagates the strict comparison from A34's short containment theorem (m<=23, strict iff m>=12 here).
 
-## 4. Exact certificates for n=39–43
+## 4. Exact certificates for n=36–43
 
-The full [certificate table](first-tail-run24.tsv) gives the ten exact runs with A=108, D=10(n−10), widths L=8 at t=10 and L=7 at t=11. For each n the same separator is used for both signs; every terminal minimum and every required earlier empty entry is positive. Full log SHA-256 digests are recorded, and [verify_run24.py](../sims/verify_run24.py) replays the ten runs, checking the exact digest, every required horizon, phase, divisor, initial scale, census, and matching separator. The n43 details are shown below.
+The full [certificate table](first-tail-run24.tsv) gives sixteen exact runs: at n=37..43 use A=108, D=10(n−10), widths L=8 at t=10 and L=7 at t=11; at n=36 use A=2,D=5, L=9 at t=10 and L=7 at t=11. For each n the same separator is used for both signs; every terminal minimum and every required earlier empty entry is positive. Full log SHA-256 digests are recorded, and [verify_run24.py](../sims/verify_run24.py) replays the sixteen runs, checking the exact digest, every required horizon, phase, divisor, initial scale, census, and matching separator. The n43 details are shown below.
 
 Use A=108,D=330. The two exact computations give:
 
@@ -70,13 +70,17 @@ Use A=108,D=330. The two exact computations give:
 
 All rows in h=23..33 for t=11 have positive empty entry, namely 150758151,194347449,251582589,316888556,347648527,382386775,400503664,431105151,476866030,513691729,537405498. No statistical estimates or unverified limiting spectral claims are used.
 
-Source: [run24.cpp](../sims/run24.cpp), Git blob 5a56fed245a4937ad1157a5ab66a01c2272e158b. The C++ uses absolute circular age slots and mixed-radix counts W(l,p)=W(l-1,p)+p W(l-1,p-1), W(0,p)=2^p. In-place full-layer updates are valid because a frozen low word partitions states by removing the active slot; its entire input fiber (active at each free low cell, in run, or far) is loaded before any write, and distinct frozen words have disjoint fibers. Partial layers are updated in increasing p. The code counts every output exactly once and asserts the exact layer sizes. Signed arithmetic uses int64 rows with CAP=10^9, n<=1000, and exact floor division, and arbitrary precision accumulated scale. For these t,L the counts fit uint64. Independent literal checker [check24.py](../sims/check24.py), blob a2f784bbcda6a8bd4b84a1bffc79cbbe4edb079b, directly enumerates every concrete queue and evaluates its full row before minimizing; 208 cases (n=3..8, t<=4, all feasible L, both signs and random signed functions), 23,460 projected rows and 252,060 literal queue steps PASS. This is native exact computation, not a fully kernel-checked proof.
+Source: [run24.cpp](../sims/run24.cpp), Git blob 5a56fed245a4937ad1157a5ab66a01c2272e158b. The C++ uses absolute circular age slots and mixed-radix counts W(l,p)=W(l-1,p)+p W(l-1,p-1), W(0,p)=2^p. In-place full-layer updates are valid because a frozen low word partitions states by removing the active slot; its entire input fiber (active at each free low cell, in run, or far) is loaded before any write, and distinct frozen words have disjoint fibers. Partial layers are updated in increasing p. The code counts every output exactly once and asserts the exact layer sizes. Signed arithmetic uses int64 rows with CAP=10^9 or CAP=32760 (16-bit variant), n<=1000, and exact floor division, and arbitrary precision accumulated scale. For these t,L the counts fit uint64. Independent literal checker [check24.py](../sims/check24.py), blob a2f784bbcda6a8bd4b84a1bffc79cbbe4edb079b, directly enumerates every concrete queue and evaluates its full row before minimizing; 208 cases (n=3..8, t<=4, all feasible L, both signs and random signed functions), 23,460 projected rows and 252,060 literal queue steps PASS. This is native exact computation, not a fully kernel-checked proof.
 
     cd problems/metered-permutation-invariance/sims
     g++ -O3 -march=native -fopenmp -std=c++17 run24.cpp -o run24
     g++ -O3 -march=native -fopenmp -std=c++17 -DDUMP run24.cpp -o run24dump
     python3 check24.py ./run24dump
+    python3 make_run24small.py run24.cpp run24small.cpp
+    g++ -O3 -march=native -fopenmp -std=c++17 run24small.cpp -o run24small
+    g++ -O3 -march=native -fopenmp -std=c++17 -DDUMP run24small.cpp -o run24smalldump
+    python3 check24.py ./run24smalldump
     OMP_NUM_THREADS=2 STOP=1 ./run24 43 10 8 1 108 330 60
     OMP_NUM_THREADS=2 STOP=1 ./run24 43 11 7 -1 108 330 60
 
-Requires BMI2 for pdep, OpenMP, Boost multiprecision headers and ~1.2 GB RAM. Independent replay is requested. To replay the complete table, run `python3 verify_run24.py ../im-results/first-tail-run24.tsv ./run24 2` from the sims directory. This closes n=39..43, leaving n=17..38 of the adjacent 10->11 frontier at this checkpoint.
+Requires BMI2 for pdep, OpenMP, Boost multiprecision headers and ~1.6 GB RAM for n36..43. Independent replay is requested. To replay the complete table, run `python3 verify_run24.py ../im-results/first-tail-run24.tsv ./run24 ./run24small 2` from the sims directory. The deterministic 16-bit generator changes only storage and CAP; it preserves signed int64 row arithmetic and its separate literal diagnostic also passes all 208 cases. The n36 lower certificate has H=35, minimum 1629, prior empty minimum 7598; upper H=29, minimum 21434901, prior empty minimum 333838923. This closes n=36..43, leaving n=17..35 of the adjacent 10->11 frontier at this checkpoint.
