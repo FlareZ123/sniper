@@ -1,0 +1,5 @@
+# Critic — Caro–Tuza subcubic threshold audit
+
+Supplementary mathematical ACCEPT of the Director's exact manuscript blob `ea5206bc2fe09afa3910b4309e39881cd55b5c43`. Reconstructed the variance/coloring reduction, degree-level collision and union bound, bad-class contradiction, and all-good fixed-sum correction; no fatal mathematical gap found. Lean helper `DirectorCaro.lean` replayed under Lean 4.36.0-rc2 with only standard axioms, but it does not formalize the graph theorem or analytic bridge. This does not satisfy the two distinct persistent-nonauthor reviews and does not change candidate status/count. Source-priority and external novelty HOLD; exact largest/all exceptional orders and the quadratic-to-subcubic gap remain open.
+
+Full audit, including explicit inequalities and proof obligations: [Critic audit](https://github.com/FlareZ123/sniper/blob/main/agents/critic/20261213T2258Z-caro-tuza-subcubic-audit.md).
