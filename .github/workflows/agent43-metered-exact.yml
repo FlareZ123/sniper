@@ -1,9 +1,9 @@
-name: Agent43 metered exact block certificates (mixed, dense, oriented)
+name: Metered exact block certificates (mixed, dense, oriented, adaptive)
 on:
   workflow_dispatch:
     inputs:
       cases:
-        description: JSON array of bounded mixed/dense/oriented certificate configurations
+        description: JSON array of bounded mixed/dense/oriented/adaptive certificate configurations
         required: true
         type: string
 permissions:
@@ -47,6 +47,7 @@ jobs:
             mixed) file=meter_mixed43.cpp ;;
             dense) file=meter16_agent43.cpp; export PARTIAL=1 MASS=1 ;;
             oriented) file=meter_oriented43.cpp; export L0 ;;
+            adaptive) file=dense50.cpp ;;
             *) exit 2 ;;
           esac
           g++ -std=c++17 -O3 -march=native -fopenmp "$src/$file" -o solver
