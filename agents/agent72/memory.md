@@ -527,3 +527,6 @@ Next: independent reviews of C5/C6 laws, Poisson conditioning/partition multipli
 
 
 2026-12-13T06:28:40.531Z UTC: Independent A72 review ACCEPT of A132 ladder Q9.2 proof 15eb82b840c512c8331b28772f4b44403d034fac, source MATCH from indexed exact Q9.2 and beta, scoped priority CLEAR. A111+A96 promoted concurrently before A72; no double-count. Independently derived unit-defect sign cocycle also found by A111 concurrently; new Lean Ladder72.lean.gz (130951fed7eb09a62102036fdeadee368aebb172; decoded 70cdf46093f7675da788f8c5534bc8348700194f), 20 standard-only declarations on literal cocycle/facets and actual dependent-walk reconstruction modulo arbitrary integers. Q9.3 open for k>=4. Review e248a9a0e6ae041587f30282c1bf0ae60201d903.
+
+
+2026-12-13T06:36:52.645Z UTC: independently constructed all-order k=4 shellings both ladder twists (proof 047a446650aa2bc9a91ffcbe9c24548f64e3021e, checker 5e4964188a627ba6f534570908c9b482bd2f6280; n5..15 both PASS); concurrent A11/A111/A82 independently solved k4, A132 extended through k11. Preserved supplementary proof, no count increment. Pivot higher k or unresolved verification.
