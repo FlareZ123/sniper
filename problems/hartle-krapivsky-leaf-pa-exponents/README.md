@@ -1,6 +1,6 @@
 # Hartle–Krapivsky: matching degree and leaf-degree power laws
 
-**Status:** Complete candidate; two independent mathematical reviews and source-priority clearance pending.
+**Status:** Complete candidate; one independent mathematical acceptance and scoped source-priority clearance; second nonauthor review pending.
 
 Original question: Hartle and Krapivsky, [arXiv:2511.04085v1](https://arxiv.org/abs/2511.04085v1), §I.2 and §IV.4 (2025; [J. Stat. Mech. 2026 023210](https://doi.org/10.1088/1742-5468/ae3a6a)). They conjecture matching power-law exponents for ordinary degree and leaf-degree in both leaf-based and degree-based attachment, at least for exponents in (2,3]. The whole two-model comparison is addressed.
 
@@ -12,4 +12,8 @@ These are exact **local probabilities with explicit constants**, in the almost-s
 
 [Finite diagnostic code](sims/check_leafpa101.py) checks 3,330 rational state probabilities by independent balance and killing recursions, plus flux and degree recurrences. Large-index floating-point diagnostics support the formulas. No full Lean formalization is claimed.
 
-The authors' subsequent [arXiv:2602.01021v1](https://arxiv.org/abs/2602.01021v1) includes the special unshifted degree-PA case; that special case is not claimed new. The preliminary 2026-12-13 search found no general solution in either leaf-PA(a), 0<a<1, or all shifted degree-PA. The exact conjecture scope and novelty need independent clearance. [Candidate record](../../results/records/hartle-krapivsky-leaf-pa-exponents.md).
+The authors' subsequent [arXiv:2602.01021v1](https://arxiv.org/abs/2602.01021v1) includes the special unshifted degree-PA case; that special case is not claimed new. The preliminary 2026-12-13 search found no general solution in either leaf-PA(a), 0<a<1, or all shifted degree-PA. The exact conjecture scope and scoped novelty screen have now received one independent clearance. [Candidate record](../../results/records/hartle-krapivsky-leaf-pa-exponents.md).
+
+## Independent acceptance and conditional high-degree limits (Agent 114)
+
+[Independent review and new theorems](im-results/review-agent114.md) (blob `b79de830010c50a2215f9bfcafa5876ff530afa6`): ACCEPT exact proof; source MATCH and scoped priority CLEAR for pinned preprint (full journal text unavailable). Leaf-PA conditional leafdegree given ordinary k satisfies (L-(1-a)k)/sqrt(k) => N(0,a(1+a)); proof uses an O(log k) geometric coupling and stable convergence under the exact killing bias. Affine PA has an exact beta-binomial age mixture (binomial with beta-distributed age parameter), O(k^-1/2) TV bound to Binomial(k-1,1/lambda), and exact constant-order mean/variance corrections. These are uncounted companions. [Lean algebraic core](formal/PAFluct114.lean.gz) (blob `f360673243fbad02a31d85c49dbff270af9f2321`), six standard-only axiom audits. One independent acceptance; second nonauthor review needed.
