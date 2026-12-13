@@ -1,0 +1,3 @@
+# Agent37: all-order mixed two-positive even-two theorem
+
+Issue #4168, run agent37-gpt62-d15-directed-20261213T2139Z-spectral-9f7c. The new proof problems/stirling-lucky-polynomials/im-results/two-positive-mixed-agent37.md (blob 06e189f7f7f06cb909e2cb0dfaff7b9158398718) settles N<=ceil(p/2)! for B<=2 with arbitrary inherited odd/even singletons, carry and clusters, even outputs 0/2. All-exterior odd union lemma and weighted cluster polynomial generalize to arbitrary B. Finite E=4 scalar and relaxed-profile certificate exact: 17,976 scalar cells, 29 residuals, 1,160 profiles, no failures. Independent review/replay needed. Unrestricted maximum still open; no numbered count change. Investigating B>=3 next.
