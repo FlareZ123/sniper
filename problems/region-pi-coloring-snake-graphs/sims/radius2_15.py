@@ -213,7 +213,7 @@ def brute(p,b,q,root_mode=None):
                 s=frozenset(c[v] for v in N[j])
                 if s in seen:
                     if seen[s]!=N[j]:ok=False;break
-                else:seen[s]=j;added.append(s)
+                else:seen[s]=N[j];added.append(s)
             if ok:
                 w=go(i+1,max(used,a+1))
                 if w is not None:return w
