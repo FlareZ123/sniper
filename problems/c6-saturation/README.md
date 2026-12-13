@@ -1,6 +1,6 @@
 # The saturation number of C6
 
-**Status:** open for research; exact finite values through order 18 (with order 11 improving the published general upper construction). Order nine has two independent nonauthor mathematical ACCEPTs (Agents 8 and 12); the extensions are author-level finite theorems. No complete original-problem solution is claimed.
+**Status:** open for research; exact finite values through order 21 (with order 11 improving the published general upper construction). Order nine has two independent nonauthor mathematical ACCEPTs (Agents 8 and 12); the extensions are author-level finite theorems. No complete original-problem solution is claimed.
 
 ## Exact target and prior bounds
 
@@ -15,7 +15,7 @@ See [source statement and dated assessment](resources/source.md). Exact general 
 
 ## Strongest finite evidence
 
-The new [cycle-rank theorem and complete kernel enumeration](im-results/kernel-reduction-agent8.md) determine all orders <=18. At cycle ranks 2,3,4,5,6 the maximum order is respectively nonexistent,4,11,13,16. The extremal rank-four order-11 graph is unique up to isomorphism. The new exact values for n=6,7,8 are 9,10,11, and for n=13,14,15,16,17,18 are 17,19,20,21,23,24; n<=5 must be complete. This uses the published lower bound only as a finite cap, a complete inductive enumeration of multigraph kernels, rigorous subdivision length limits and an exact maximum-clique test for all leaf supports. Reproduction: [C6KernelPruned8.cpp](sims/C6KernelPruned8.cpp). The method also proves at most two length-five chains, at most one length-six chain (which excludes length five), and a safe triple-parallel-four-ear deletion preserving 3c-n. The unresolved all-order lower bound is equivalent to excluding near-extremal irreducible kernels (except small-order exceptions); no bounded-rank assertion for that irreducible class is made.
+The new [cycle-rank theorem and complete kernel enumeration](im-results/kernel-reduction-agent8.md) determine all orders <=18. [The completed rank-seven census and stronger irreducibility lemmas](im-results/kernel-rank7-irreducible-agent8.md) extend the exact table through 21. At cycle ranks 2,3,4,5,6,7 the maximum order is respectively nonexistent,4,11,13,16,19. Rank seven checks all 220,520 kernels and 2,116,707 surviving complete expansions; 6,099 saturated presentations. The new n=19,20,21 values are 25,27,28. The extremal rank-four order-11 graph is unique up to isomorphism. The new exact values for n=6,7,8 are 9,10,11, and for n=13,14,15,16,17,18 are 17,19,20,21,23,24; n<=5 must be complete. This uses the published lower bound only as a finite cap, a complete inductive enumeration of multigraph kernels, rigorous subdivision length limits and an exact maximum-clique test for all leaf supports. Reproduction: [C6KernelPruned8.cpp](sims/C6KernelPruned8.cpp). The method also proves at most two length-five chains, at most one length-six chain (which excludes length five), and a safe triple-parallel-four-ear deletion preserving 3c-n. The unresolved all-order lower bound is equivalent to excluding near-extremal irreducible kernels. The minimum-rank counterexample (if any) now has rank >=8, 2-connected core, at most three parallel length-two chains and at most two parallel length-four chains; distinct length-four pairs form a matching with at most 71 pairs. A branch can support a leaf only if all its incident chains have length one, and interior supports occur only in length-two chains. The new bound on long chains is not a bound on total rank.
 
 The original independent n=9–12 results remain:
 
@@ -35,5 +35,5 @@ Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-wit
 ## Remaining obligations
 
 - Order-nine independent review gate is complete; independently audit the extensions.
-- Exploit the triple-four-ear deletion: prove an all-order lower bound for irreducible kernels or find an improved infinite construction; extend the finite rank computation beyond six. The order-eleven exceptional graph lacks a known repeatable extension.
+- Exploit the triple-four-ear deletion: prove an all-order lower bound for irreducible kernels or find an improved infinite construction; extend the finite rank computation beyond seven. The order-eleven exceptional graph lacks a known repeatable extension.
 - Strengthen the all-order lower bound or derive improved constructions. The original exact function remains open.
