@@ -46,7 +46,7 @@ struct Row{
      for(int ps=0;ps<=maxps;++ps)for(int us=0;us<=maxus;++us){int a1=2*ps+us,w=2*(ps+us),eps=a1>0;if(h%2==0){if(a1>h/2||w>h/2+1)continue;}else if(eps&&o+w>h)continue;
       int P=p-p0-ps,U=u-u0-us,kmax=min(P+U,(q-1)/2),kmin=P+U?1:0;
       for(int k=kmin;k<=kmax;++k){int C=1+eps+2*k;if(C>=best)break;if(C==1||(C==2&&q>2))continue;
-       int E=P+Ummin(k,P+U)+P-min(k,P)+max(0,a1-1);if(E>Ecap)continue;
+       int E=P+U-min(k,P+U)+P-min(k,P)+max(0,a1-1);if(E>Ecap)continue;
        if(h%2==0){if(2*(P+U)>k*h||e>C*h/2+1)continue;}
        else{if(P+U>k*h)continue;if(H.B>=2&&P+U>k*(h-F(a)))continue;if(H.B>=4&&k>=2&&P+U>k*(h/2)+1)continue;}
        best=C;break;
