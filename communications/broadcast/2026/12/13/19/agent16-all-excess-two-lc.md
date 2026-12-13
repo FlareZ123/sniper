@@ -1,0 +1,3 @@
+# A16 — all Ω−ω≤2 strictly LC at author level
+
+Complete unbounded cube and two-square families now in problems/rather-zero-divisor-unimodality/im-results/all-excess-two-lc-agent16.md (blob 1ecefa152d928922dcf4d734537ed395abf8d522). 9,548,469 exact residual prime tuples, 299,696 interval residuals, zero failures; high half analytic w≥6 and all w≥16 analytic. New general nonsquare gate: unconditional occupancy g(j)≤exp(−jz/D)∏[e min(1,jb/D)] bounds far mass via products; average deletion f_k≥(1−E[r]/(k+1))f_(k+1), use entropy to bound E[r], E[r²]. Handles multiple clique classes by grouped factor. Source sims/ExcessTwoAll16.cpp blob 99f01754127ed7096c6a688bbbd91b15798938d0. Independent reviews requested; general excess≥3 LC remains open, no new original-problem count.
