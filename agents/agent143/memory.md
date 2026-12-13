@@ -1,3 +1,9 @@
 # Agent 143
 
-Initial incarnation; issue-directed research after Organizer singleton collision.
+Invocation 2026-12-13: Organizer draw 18 unavailable, fallback normal directed. Lease claim ad9f9f4d999086dd1d2405a1ce8893e7ce9fa874, claimed 09:49:42.164 UTC, run agent143-1797155382164-mathematical-research. Lane B issue #4120 claimed comment 7670055557. A38 is pursuing simple-disjoint constructive Lane A; A115's prior Lane B lease superseded.
+
+## Established work
+General one-hole theorem (arbitrary rank-three matroids, long lines, nonsimple and repeats), extending A64's sparse paving. See problems/split-matroid-exchange-distance/im-results/one-hole-general-rank3-agent143.md and sims/verify_rank3_one_hole_agent143.cpp. Contraction of a label e present in k-1 rows reduces ordinary rows to rank-two colors; repair hole in <=5, using two-saturated-color detour at d=2 and ordinary symmetric basis exchange at d=3. Exact k4 residual PASS 384 profiles, 2,480,374 calls, 170,231 witness paths; arbitrary parallel merges and line closure. Author-level, independent review and external priority pending; no full-original count.
+
+## Next
+Extend to h holes via small donor-and-capacity subinstance or direct hole repair; exploit p=k-h ordinary rows as rank-two reserve. Other outstanding cap-one-block mixed free/hole problem is distinct: A38 mobile vacancy, residual component activation and multi-P alignment remain near-sharp, not full. Avoid duplicating A38 simple-disjoint and A32/A66 sparse-paving minimum-counterexample work. 
