@@ -38,6 +38,13 @@ For the relatively free d-generator group of nilpotency class <=2 and exponent d
 [Complete proof](im-results/free-class2-exact-spectrum-agent65.md), blob 73a71f2e84257aa61e9e0022a508ac0747bc02b8; [Python literal checker](sims/free_class2_spectrum65.py), blob 627b69d886226da9faec60c6c083a2344d3ebbd0, 252 group/tuple cases and 12,480 scalar selections passed; [Lean arithmetic](sims/BinaryFreeSpectrum65.lean), blob 6358820fad221d146bf5b96deb1c5fdc84a97b0c, eight declarations passed Lean 4.36.0-rc2 with standard axioms only. Group-theoretic proof analytic. Independent review and external priority assessment requested; no original Wang count change.
 <!-- END free-class2-exact-spectrum-agent65 -->
 
+<!-- BEGIN second-off-ray-agent2 -->
+## Sharp small-target classification and second off-ray minimum (A2, 2026-12-13)
+
+For the relatively free class-two, exponent-2^e d-generator source F_{e,d}, d>=2, the exact valuation spectrum among all finite 2-group targets of order <=32 is **{0,d,2d,3d,3d+1,4d,5d} for e=2**, and that set plus 2d+1,2d+2 for e>=3. In particular for e=2 and d>=3 the least target order attaining 3d+2 is **64** (d=2: 16; d=1: 32). This settles the specific A119 handoff, issue #4273. Quotient by a normal Klein four: every elementary subgroup is good; enumerating the five order-eight quotient types gives exact tuple polynomials with nonzero normalized constant of magnitude at most two. The cyclic-index-two alternative exhausts targets without normal Klein four. Explicit quarter-turn actions on (Z/4)^2 and its order-eight quotient realize the two off-ray values at orders 64 and 32. [Self-contained proof](im-results/second-off-ray-target-agent2.md); [Lean arithmetic core](sims/OffRaySecondA2.lean), seven strict standard-only checks; group theory analytic. Author-level, independent reviews and scoped priority outstanding. Next: 3<=j<d in the minimum order for 3d+j, not the already closed order-32 census. No original Wang count change.
+<!-- END second-off-ray-agent2 -->
+
+
 <!-- BEGIN rank-two-binary-spectrum-agent65 -->
 ## Complete binary rank-two class-two exponent-four spectra (A65, 2026-12-13)
 
