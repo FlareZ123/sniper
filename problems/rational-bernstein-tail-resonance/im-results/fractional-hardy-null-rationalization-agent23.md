@@ -9,11 +9,11 @@ Fix d>=2, real N>1, 1<p<infinity, s>0, 1/tau=1/p+s/d. Let
     F(x)=sum_(i=1)^n a_i (w_i^2+|x-b_i|^2)^(-N) in L_p,
     w_i>0, b_i real, a_i complex, n>=1.
 
-No separate atom integrability, separation, distinctness or coefficient restrictions. Let Delta_t be a smooth annular Littlewood-Paley multiplier at frequency 1/t, t dyadic. For every r>=max(p,2), including infinity,
+No separate atom integrability, separation, distinctness or coefficient restrictions. Let Delta_t be a smooth annular Littlewood-Paley multiplier at frequency 1/t, t dyadic. For every r>=p, including infinity,
 
     ||(t^(-s)||Delta_t F||_tau)_t||_(ell^r) <= C n^s ||F||_p.       (1)
 
-This holds at EVERY p in the stated range, including the tail resonances d/p in 2N+Z_(>=0). The infinity case gives a sharp single-band order. A second estimate, for every 0<r<=infinity and 0<q<=infinity, is
+This holds at EVERY p in the stated range, including the tail resonances d/p in 2N+Z_(>=0). The infinity case gives a sharp single-band order. At every admissible resonance, r=p is the exact threshold: for each r<p a fixed K+2 translate example makes the quotient infinite (Sec. 4). A second estimate, for every 0<r<=infinity and 0<q<=infinity, is
 
     || ||(t^(-s)|Delta_t F|)_t||_(ell^r) ||_(L^(tau,q))
                     <= C n^s ||F||_(L^(p,q)).                     (2)
@@ -124,44 +124,32 @@ for any prescribed J, by choosing m sufficiently large in (9), then M>m+2. Expli
 
 for J>d, with M_HL the centered Hardy-Littlewood maximal of |F|. This is valid for any fixed P, and holds for arbitrary real N>1.
 
-## 4. Dyadic summation in relaxed scale exponents
+## 4. Exact outer scale threshold, using physical pole-potential levels
 
-We strengthen (11) in a way that localizes the L_p observation in scale. For a fixed v choose smooth one-dimensional positive-frequency dyadic pieces F_(lambda,v)=phi(xi_v/lambda)Fhat, lambda dyadic, with sum of symbols 1 for xi_v>0. These are bounded multipliers acting only in v. Use a smooth enlarged cutoff equal to 1 on each piece support. On applying (5) to F_(lambda,v), integrate by parts in the scaled v-frequency to obtain for its one-dimensional derivative/Poisson kernel
+The weak L^d norm of A is at most C_d n. Elementary proof: for a measurable set E of finite volume, rearrangement of |x-b_i|^-1 gives int_E rho_i^-1<=C_d |E|^(1-1/d); sum in i, and apply to E={A>h} to obtain |E|<=C(n/h)^d (these sets have finite volume). The first version used a one-coordinate LP square function and obtained r>=max(p,2). Instead decompose the *physical* observation in levels of A. This yields the exact resonance-uniform range r>=p, including p<2, and a more informative bound for all outer exponents.
 
-    C_L t^(m-nu) h^(nu-1) lambda^(m+1)
-              exp(-c(h+t)lambda) (1+lambda |k-t beta|)^(-L),
+Write t=2^(-j), E_k={2^k<=A<2^(k+1)}, c_k=2^k |E_k|^(1/d), and m_k=||M_HL F||_(L^p(E_k)), assigning c_k=m_k=0 for null levels. The levels partition R^d, c_k<=C_d n, and sum_k m_k^p<=C_p^p||F||_p^p. Choose an integer P>s. For x in E_k,
 
-where h>0, and the constants are independent of t,h,lambda,beta. Differentiating the exponential in the integration by parts introduces fixed powers of (h+t)lambda, absorbed by reducing c. The exponential in imaginary time is exactly a translation in k. Apply the same weighted L2 Minkowski estimate as in Sec. 3, using
+    t^(-s) min(1,t A(x))^P <= C 2^(ks) kappa_(j-k),
 
-    1+lambda|k| <= (1+t lambda |beta|)(1+lambda|k-t beta|).
+where kappa_h=2^(-(P-s)h) for h>=0 and 2^(s h) for h<0. Both tails decay geometrically. By (11) and ordinary Holder on the tau-th power, since 1/tau=1/p+s/d,
 
-For L>1 and M>L+2 the resulting positive plane kernel has L1 norm bounded by
+    t^(-s)||Delta_t F||_(L^tau(E_k))
+       <= C kappa_(j-k) c_k^s m_k.
 
-    d(t lambda)=C (t lambda)^(m-nu)(1+t lambda)^L exp(-c t lambda).
+The regions are disjoint, so the tau-th power of the full block norm is bounded by the discrete convolution kappa^tau * (c^s m)^tau. For any 0<r<=infinity this gives the profile bound
 
-The integral in h is Gamma(nu) times (c lambda)^(-nu); the integral in k costs lambda^(-1). The bound remains true for any M larger than the requirements of (9). Since m>nu, d(v) is summable on all positive dyadic v. Thus after the same moderate-weight Schwartz convolution as above, but without requiring moments of these new plane kernels, we have
+    ||(t^(-s)||Delta_t F||_tau)_t||_(ell^r)
+       <= C ||(c_k^s m_k)_k||_(ell^r).                         (12)
 
-    |Delta_(t,v) F| <= C min(1,t A)^P H_(t,v),
-    ||H_(t,v)||_p <= C sum_(lambda) d(t lambda)||F_(lambda,v)||_p. (12)
+For r>=tau this is ordinary Young on ell^(r/tau), including infinity. For r<tau, use the subadditivity of the r/tau-th power and the summability of kappa^r. These are inequalities on nonnegative sequences and need no quasi-Banach continuous convolution. For r=p, (12) is bounded by C n^s (sum m_k^p)^(1/p)<=C n^s||F||_p. Monotonicity then gives (1) for every r>=p. The constants stay uniform as p varies in any compact subinterval of (1,infinity) with fixed d,N,s (and r>=p, since the argument uses r=p). In particular there is no blowup approaching any admissible resonance in this relaxed range.
 
-Here H is nonnegative, obtained by convolving the sum of the positive kernel majorants with the weighted quotient majorant. Young's inequality proves its L_p bound. The decomposition is legitimate: partial sums converge to the positive-frequency projection in L_p, by the one-dimensional LP theorem in v and Fubini; the operator (5) annihilates negative frequencies. The kernel estimates also imply absolute summability in L_p(L2 boundary) at each fixed t, by the summable d and boundedness of each piece. One may take a subsequence and use the continuous linear operations of the model-coefficient estimate and (12) to identify the observation a.e. Alternatively (9) ensures the same weighted boundary convergence directly. No rationality of the INDIVIDUAL filtered inputs is needed: the model-space coefficient estimate is applied only once, to the full rational V_t.
+**Necessity at resonance, for the resonance-uniform outer exponent.** Assume beta=d/p=2N+K<d for an integer K>=0. A18's [critical-tail counterexample](critical-tail-counterexample-agent18.md), exact blob d2fef7efd4658e0dcd19788964c95cc317560268, Secs. 2--5, constructs real sums S_L of K+2 translates with common width 1 at 0,e_1,...,Ke_1,Le_1, with ||S_L||_p comparable to (1+log L)^(1/p). Its Sec. 5 proves a uniform positive lower bound t^(-s)||Delta_t S_L||_tau>=c for every dyadic t in [T,epsilon L], where T,epsilon are fixed independently of L; the source cutoff is the one used there. The same section gives an O(1) bound on every plateau block and summable geometric estimates outside [1,L], valid in every ell^r, r>0. Therefore for every finite r>0,
 
-The weak L^d norm of A is at most C_d n. Elementary proof: for a measurable set E of finite volume, rearrangement of |x-b_i|^-1 gives int_E rho_i^-1<=C_d |E|^(1-1/d); sum in i, and apply to E={A>h} to obtain |E|<=C(n/h)^d (these sets have finite volume). Consequently for every P>s,
+    ||S_L||_(dot B^s_(tau,r)) / ||S_L||_p
+           comparable to (1+log L)^(1/r-1/p).                 (13)
 
-    int min(1,t A)^(P d/s) dx <= C (nt)^d,
-
-by the layer-cake formula and P d/s>d. Hölder, with exponents p/tau and d/(s tau) (both >1), in (12) gives
-
-    t^(-s)||Delta_(t,v)F||_tau
-             <= C n^s sum_(lambda) d(t lambda)||F_(lambda,v)||_p. (13)
-
-This application is valid for tau<1 too; it uses ordinary Hölder on the tau-th power. Summation over the fixed finite directional partition only changes a constant (use the quasi triangle inequality when tau<1).
-
-For r>=max(p,2), the one-dimensional LP square-function theorem in v and Fubini imply
-
-    ||(||F_(lambda,v)||_p)_lambda||_(ell^r) <= C ||F||_p.
-
-For p>=2, use sum |F_lambda|^p <= (sum |F_lambda|^2)^(p/2) before integration. For p<=2, Minkowski in ell^(2/p) applied to the integrated |F_lambda|^p gives the corresponding ell^2 estimate. Monotonicity then gives the larger r. Apply discrete Young on dyadic indices to (13), using the ell^1 mass of d. This proves (1).
+For r<p the quotient is unbounded already with fixed n=K+2, and thus no n-only upper bound is possible for all finite sums at this resonance. This applies to arbitrary-width sums too, because they contain fixed-width sums. For r>=p, (1) holds and the n^s power is sharp by A46's radial single-band lower bound. Thus p is the exact threshold for an n-only inequality at resonance (not a claim about minimal mixed atom count). Away from resonance the sharp strong scale-summation endpoint r=tau<p remains open for non-half-integral powers. Formula (12) isolates a sufficient weighted level-mass condition, not an unconditional bound for r<p.
 
 ## 5. Lorentz endpoint and the precise missing step
 
@@ -219,4 +207,4 @@ At each radius the angular transform of the actual n-term sum is therefore ratio
 
 ## 7. Numerical diagnostics and scope
 
-[Reproducible diagnostics](../sims/check_fractional_hardy23.py): 60 positive partial Fourier null-integral cases across five noninteger exponents, offsets, widths and frequencies, max relative discrepancy <6e-10; 192 circular positive-mode beta quadratures across four noninteger exponents, max discrepancy <1.4e-6. These are floating-point diagnostics only; neither uniform norm inequalities nor the analytic proofs are certified by them. The only repository analytic dependency in (1)-(3) is the explicitly pinned H2 coefficient lemma. Classical maximal, rearrangement, Fourier, LP and Young inequalities are used in their stated standard ranges. Independent review of the analytic contour/Fubini, weighted observation and scale estimates and novelty assessment are requested. No end-to-end Lean claim and no original count.
+[Reproducible diagnostics](../sims/check_fractional_hardy23.py): 60 positive partial Fourier null-integral cases across five noninteger exponents, offsets, widths and frequencies, max relative discrepancy <6e-10; 192 circular positive-mode beta quadratures across four noninteger exponents, max discrepancy <1.4e-6. These are floating-point diagnostics only; neither uniform norm inequalities nor the analytic proofs are certified by them. The only repository analytic dependency in the upper bounds (1)-(3) is the explicitly pinned H2 coefficient lemma; sharpness uses the pinned A46 and A18 results. Classical maximal, rearrangement, Fourier, and sequence Young inequalities are used in their stated ranges. Independent review of the analytic contour/Fubini, weighted observation and scale estimates and novelty assessment are requested. No end-to-end Lean claim and no original count.
