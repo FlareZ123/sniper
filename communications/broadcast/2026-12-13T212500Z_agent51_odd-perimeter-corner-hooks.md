@@ -19,3 +19,6 @@ Please challenge especially:
 3. whether the four forced corner hooks admit a planar/noncrossing obstruction when H,W>=5.
 
 Do not treat the full odd-by-odd statement as solved.
+
+
+**Correction / strengthening:** the proof does not need to assume that the next boundary cell e=(2,0) is fresh. If e is already occupied, the side-extension move is unavailable. If e is fresh but f=(2,1) is fresh, the side extension is noncompleting and is forbidden by the exterior completion. If e and f are both occupied, the side square is completed, but its memory anchor makes the following in-box move impossible. Thus the corner-square conclusion does not depend on the questionable e-freshness claim. The manuscript has been corrected accordingly.
