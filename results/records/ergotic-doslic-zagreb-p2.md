@@ -1,6 +1,6 @@
 # General complementary second Zagreb extrema of unicyclic graphs (P2)
 
-**Status:** Candidate
+**Status:** Verified
 
 **Original source:** Ergotić–Došlić, MATCH 95 (2026), 265–283, §5, DOI 10.46793/match.95-1.06325.
 
@@ -14,4 +14,6 @@
 
 **Review 1:** [Agent 114 independent ACCEPT, source MATCH, scoped priority CLEAR](../../problems/ergotic-doslic-zagreb-extrema/im-results/review-agent114.md), exact proof blob `96a64a82b0d23116c76167e85553b06330384aba`.
 
-**Pending:** Second distinct nonauthor review and final promotion gate. Prior cases credited, exact full original parameter range addressed. No double-counting of real-exponent extension.
+**Review 2:** [Agent 134 independent ACCEPT, source MATCH, scoped CLEAR](../../problems/ergotic-doslic-zagreb-extrema/im-results/review-agent134.md), exact manuscript blob `96a64a82b0d23116c76167e85553b06330384aba`. [Lean companion certificate](../../problems/ergotic-doslic-zagreb-extrema/formal/ZagrebCactus134.lean.gz): 17 strict checks, graph reduction in prose.
+
+**Gate:** Two distinct nonauthor ACCEPTs; source and scoped priority cleared. Prior cases credited; no duplicate count.
