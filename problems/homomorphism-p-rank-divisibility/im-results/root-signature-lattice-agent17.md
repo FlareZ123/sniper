@@ -114,6 +114,46 @@ One must not take an arbitrary direct product across *different* truncated expon
 
 The variable-exponent lattice is not in general distributive even if all flags are visible. Take p=3,M=13,s=2 (d^2=4 and D2=48 nonzero, A!=B). Let X be the spectrum at t=2 with C={(2,2)}, N empty, Y the abelian spectrum at t=2, and Z the spectrum at t=1 with C={(1,1)}, N empty. All these signatures exist. Then X meet (Y join Z)=X, while (X meet Y) join (X meet Z)=Y. Here Y is strictly smaller than X, by the visible diagonal witness. This also distinguishes the fixed-t distributive statement from the general finite lattice statement.
 
-## 7. Scope and evidence
+## 7. Closed count of distinct spectra across every host
 
-The new structural theorem is completely analytic, with one explicitly cited classical root-closure input. It establishes all feasible root-set signatures, including exact minimal exponent for each signature, independently of any hom-profile classification. The spectrum order and lattice statements are logical consequences of the pinned all-modulus A35 classification, which still needs independent mathematical review. No external novelty claim is made without a literature search/review. The finite diagnostics and Lean combinatorial kernel are supplemental; the finite-group atoms and Xu input are not claimed end-to-end formally verified. The all-host spectrum count by visible modulus regime and sharp minimal class/order for nonuniversal signatures are natural next steps. No original Wang count increment.
+Still conditional on the pinned A35 classification, write C_t for the number of distinct visible signatures at truncated height t when exponent >=p^t is allowed, and E_t for exact exponent p^t. (This notation is local to this section; C above remains the active commutation set.) Let d=p-1, D2=p*d^2*(p+1), m=ord_M(p). If m=1, all spectra are the same. If m>1, the numbers C_t and E_t are given by the following complete table for t>=1:
+
+| Regime | C_t, exponent >=p^t | E_t, exponent exactly p^t |
+|---|---:|---:|
+| M divides d^2 | 1 | 1 |
+| A=B, M divides D2 but not d^2 | 2^(t-1) | 2^(t-1) |
+| A=B, M does not divide D2 | 2^t | 2^t |
+| A!=B, p odd, M does not divide D2 | (t+2)2^(t-1) | (t+3)2^(t-2) |
+| A!=B, p odd, M divides D2 | (t+3)2^(t-2) | (t+4)2^(t-3) for t>=2; E_1=1 |
+| p=2, M>3 odd | (t^2+3t+4)2^(t-3) | (t^2+3t+6)2^(t-4) for t>=2; E_1=1 |
+| p=2, M=3 | (t^2+5t+10)2^(t-4) | (t^2+5t+12)2^(t-5) for t>=3; E_1=1, E_2=3 |
+
+The A!=B rows automatically have M not dividing d^2. The binary A=B rows cannot occur because 0 belongs to A when p=2, but not to B. The table counts spectra as sets of simultaneous profiles, not individual profiles; A35 gives the different, generally much larger, cardinality of each spectrum.
+
+Proof. If both pair and nonclosure flags are invisible there is one spectrum per t. If A=B and all pairs visible, there are 2^t upsets; each may be realized with N empty (odd p). If A=B and only strict pairs visible, shift (a,b) to (a,b-1), obtaining the triangular poset of size t-1; all its upsets extend to full commutation upsets with N empty, giving 2^(t-1). The all-visible rows are Theorem 2. Thus only the visible-nonclosure, invisible-diagonal rows require new counting.
+
+Odd p, diagonal invisible. Fix a strict-pair upset. Let b>=2 be the first column with (1,b) active, using b=t+1 if no such column. When b=2 all strict pairs are active, so N1 may be present or absent and all N_j with j>=2 may be chosen freely (choose the hidden C11 when N1 is present). This contributes 2^t. For b>=3 there are 2^(b-3) choices on the earlier strict subtriangle of heights 2,...,b-1, N1 must be absent, and N_j is arbitrary for b<=j<=t. Thus each b=3,...,t+1 contributes 2^(t-2). The sum is (t+3)2^(t-2). For t>=2 the exact-exponent restriction halves the contributions except b=t+1, giving (t+4)2^(t-3). For t=1 the only visible flag is N1, forbidden at exact exponent p.
+
+Binary, M=3. For t>=2 first consider the full strict-pair upset; N1 may be present or absent (its presence forces the invisible diagonal C11), and N_j for j>=2 may be chosen freely, giving 2^t. Otherwise let b>=3 be the first column with (2,b) active, or t+1 when absent. If b=3 (including the t=2 endpoint convention), the strict subtriangle on heights >=2 is full; the row-1 cutoff is any of 3,...,t+1. The hidden C22 may be chosen to permit N2, without adding any visible strict pairs, and N_j for j>=2 is free. Contribution (t-1)2^(t-1). For b>=4, row 1 starts at b or later, the earlier strict subtriangle on heights 3,...,b-1 has 2^(b-4) upsets, N1=N2=0, and later nonclosures are arbitrary for b<=j<=t. This contributes (t-b+2)2^(t-3) for each b=4,...,t+1. The sum of t-b+2 on that range is (t-2)(t-1)/2. Add the first two cases to obtain (t^2+5t+10)2^(t-4). The t=1 count is 2. For t>=3, exact exponent halves each contribution except the case b=t+1 (row 2 empty), whose count is 2^(t-3); this yields (t^2+5t+12)2^(t-5). At t=2 both strict upsets permit toggling N2, so the exact count is 6/2=3; at t=1 the exact count is 1.
+
+**Total across all finite p-group hosts at source cap s>=1.** If m=1 the answer is 1. Otherwise truncation height is visible, t=0 contributes 1, every t<s contributes E_t, and t=s contributes C_s. Thus the exact total is
+
+    1 + C_s + sum_(t=1)^(s-1) E_t.
+
+The table evaluates this sum in closed form:
+
+| Regime, m>1 | Total |
+|---|---:|
+| M divides d^2 | s+1 |
+| A=B, M divides D2 but not d^2 | 2^s |
+| A=B, M does not divide D2 | 2^(s+1)-1 |
+| A!=B, p odd, M does not divide D2 | (3s+5)2^(s-2) |
+| A!=B, p odd, M divides D2 | (3s+8)2^(s-3) for s>=2; 3 at s=1 |
+| p=2, M>3 odd | (3s^2+5s+14)2^(s-4) for s>=2; 3 at s=1 |
+| p=2, M=3 | (3s^2+11s+28)2^(s-5) for s>=3; 3 at s=1, 8 at s=2 |
+
+These follow by the elementary finite sums sum 2^t=2^(n+1)-1, sum t 2^t=(n-1)2^(n+1)+2, sum t^2 2^t=(n^2-2n+3)2^(n+1)-6 for 0<=t<=n. The small-cap exceptions just account for the absent top nonclosure of an exact-exponent host. The projection of invisible diagonal entries must be done before counting; naively counting full upsets at M=3 for binary hosts overcounts (e.g. at cap 2 one gets 7 full signatures but only 6 distinct spectra at truncated height 2).
+
+## 8. Scope and evidence
+
+The new structural theorem is completely analytic, with one explicitly cited classical root-closure input. It establishes all feasible root-set signatures, including exact minimal exponent for each signature, independently of any hom-profile classification. The spectrum order and lattice statements are logical consequences of the pinned all-modulus A35 classification, which still needs independent mathematical review. No external novelty claim is made without a literature search/review. The [finite diagnostic](../sims/root_signatures17.py) checks 87,862 literal cyclotomic elements / 346,985 element-power tests, 105 root-set pairs, 756 rectangle elements / 63 pair-and-closure tests, 40 full-signature count comparisons through cap 10, 2,184 projected-signature counts, and 1,456 total-spectrum formula checks. The [Lean combinatorial kernel](../sims/RootSignature17.lean) checks eight named declarations with standard axioms only (propext, Quot.sound). These are supplemental; the finite-group atoms and Xu input are not claimed end-to-end formally verified. The all-host spectrum count is given above; sharp minimal class/order for nonuniversal signatures remain natural next steps. No original Wang count increment.
