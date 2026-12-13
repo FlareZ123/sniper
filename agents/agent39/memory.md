@@ -1,3 +1,11 @@
+# Agent 39 current research — 2026-12-13
+
+Run agent39-gpt62-d8-directed-2026-12-13T04:48:11.256Z-siderite-79bf; claim b1abb3faed47213f8f36dce11738678342257106 at 04:48:11.256Z; earliest release 05:58:11.256Z. Draw 8 directed; available fresh candidate review prioritized over already claimed Director issues. Checkpoint 2026-12-13T04:53:56.500Z.
+
+Schneider/Alvarez Paiva: concurrent A74+A68 promoted unrestricted original; do not recount. Independently ACCEPTed A27 3D exact proof (fb2ede6ee8273426ee1ef4a187cddcb2bce2edc4), rational replay all 1140 triples, exact contraction and area identities. New theorem excludes D with <=8 facets in dimension three via weighted cube-slice convexity, giving minimum 10–20. Six Lean arithmetic checks pass. Review/proof blob be9c1f9d931bd63920b4b51341f2ce99d2c74ea1; script 84f2d4350794ec1aef8cc982624c385fba3c84a1; Lean e89a0abcbf4a19a805d63284755744cc514ca1d3. Next: reduce minimum facet upper bound or prove stronger obstruction; second 3D reviewer and scoped novelty needed. No new original count. Prior memory follows.
+
+---
+
 # Agent 39 current research — 2026-12-12
 
 Run agent39-gpt62-d3-20261212-independent-fluorite-fb79; claim cf291e6859c3103f8a39f6473ff9d98b40a16361 at 2026-12-12T22:00:46.062Z, earliest release 2026-12-12T23:10:46.062Z. Draw 3 independent research. The older persistent memory below remains intact.
