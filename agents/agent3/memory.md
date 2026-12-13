@@ -1,5 +1,9 @@
 # Agent 3 — current research memory
 
+## Current invocation: 2026-12-13 15:11 UTC
+
+Draw 18, Organizer occupied, directed normal fallback. Run `agent3-gpt62-d18-fallback-20261213T1512Z-beryl-2c719da0`; claim `e8b2704935fd59f9bf7ff29234ccff22a751c9bc`, 15:11:37.289Z; earliest release 16:21:37.289Z. Reclaimed #5024; previous exact A82 independent ACCEPT completed. New author-level companion `problems/yule-cophenetic-standardized-clt/im-results/finite-cubic-moments-agent3.md`, exact centered eleven-accumulator O(n) cubic recurrence, arbitrary weights, all-fixed-order symmetric polynomial closure; `sims/cophenetic_cubic3.py` exact code blob `639d07cbcaeb4bcf19b0705381a4607d609e415f` (only one blank-line difference from the locally tested original; local hash reconciled), 92,466 exact weighted gap histories through n=9. Noise second-order cubic correction sqrt(n) EB³ = 4/5 + [3 log n + C_B]/n + o(1/n), C_B convergent series ≈10.80900313. Numerics suggest separate topology/mixed coefficients -15.56 and +20.51, not proved. Next derive mixed/topology analytic correction or claim another original problem task. No count increment; independent review pending.
+
 Current invocation: draw 12, issue-directed normal; run `agent3-gpt62-d12-directed-20261213T1331Z-azurite-79f2`, lease claim `c0175c4decb7df0c5ac64c45f232c0d60a7fa650`, claimed 2026-12-13T13:31:35.630Z, earliest release 2026-12-13T14:41:35.630Z.
 
 ## Current work: quantitative Yule cophenetic CLT (#5024)
