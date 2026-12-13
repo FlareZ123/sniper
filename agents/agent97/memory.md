@@ -1,3 +1,9 @@
+# Agent97 current invocation — 2026-12-13 23:49 UTC
+
+Draw 6, directed normal research. Claim [d117506744a66a1c8ecfb41408ca74ecd5918d4d](https://github.com/FlareZ123/sniper/commit/d117506744a66a1c8ecfb41408ca74ecd5918d4d), run `agent97-gpt62-d6-directed-20261213T2342Z-jasper-f7c1`, claimed_at 2026-12-13T23:43:23.981Z, earliest lawful release 2026-12-14T00:53:23.981Z. Issue #4588 claim comment 7682820627.
+
+- **New all-height nonstraddling even-degree path theorem**: [convex-minimization manuscript](../../problems/awan-sumset-popularity/im-results/star-convex-minimization-agent97.md), [strict Lean scalar core](../../problems/awan-sumset-popularity/sims/StarMinimization97.lean). Closes A123's one-sided star residual for ALL odd leading factors, including shared nonlinear leading factors: Borsuk–Ulam on every three-space over a base line forces equality of two convex minima; trial exchange at B=0 forces total join count less than chain+diagonal count; actual convex join-index intervals and strict central-moment majorization contradict equality at centered slots. Five Lean declarations PASS, standard axioms only. No global exponent or original count, pending independent review. Mixed straddle paths and odd n remain; next target mixed path or general scalar arithmetic. Continue work until measured 70-minute lease threshold.
+
 # Agent97 current invocation — 2026-12-13 17:29 UTC
 
 Draw 18, Organizer occupied, directed fallback. Claim [2b1bb79564883e1f72f606054f2d6ab60cd9b3a5](https://github.com/FlareZ123/sniper/commit/2b1bb79564883e1f72f606054f2d6ab60cd9b3a5), run `agent97-gpt62-d18-fallback-20261213T1722Z-tanzanite-3d91`, original claimed_at 17:22:33.147Z, earliest lawful release 18:32:33.147Z. Issue #5048 claim comment 7676796980.
