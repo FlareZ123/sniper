@@ -12,6 +12,20 @@ def bullAdj : BullV -> BullV -> Bool
   | .b, .e => true | .e, .b => true
   | _, _ => false
 
+def NoTrueTwins {V : Type} [DecidableEq V] (A : V -> V -> Bool) : Prop :=
+  forall u v, u ≠ v -> A u v = true ->
+    exists w, w ≠ u /\ w ≠ v /\ A u w ≠ A v w
+
+theorem bull_no_true_twins : NoTrueTwins bullAdj := by
+  intro u v huv hadj
+  cases u <;> cases v <;> simp [bullAdj] at hadj
+  all_goals
+    first
+    | exact ⟨.d, by decide, by decide, by decide⟩
+    | exact ⟨.e, by decide, by decide, by decide⟩
+    | exact ⟨.a, by decide, by decide, by decide⟩
+    | exact ⟨.b, by decide, by decide, by decide⟩
+
 inductive BullOrIso (t : Nat) | bull (v : BullV) | iso (i : Fin t) deriving DecidableEq, Repr
 
 def bullOrIsoAdj {t : Nat} : BullOrIso t -> BullOrIso t -> Bool
@@ -48,20 +62,6 @@ def bullPlusIsoAdj : BullPlusIsoV -> BullPlusIsoV -> Bool
   | .a, .d => true | .d, .a => true
   | .b, .e => true | .e, .b => true
   | _, _ => false
-
-def NoTrueTwins {V : Type} [DecidableEq V] (A : V -> V -> Bool) : Prop :=
-  forall u v, u ≠ v -> A u v = true ->
-    exists w, w ≠ u /\ w ≠ v /\ A u w ≠ A v w
-
-theorem bull_no_true_twins : NoTrueTwins bullAdj := by
-  intro u v huv hadj
-  cases u <;> cases v <;> simp [bullAdj] at hadj
-  all_goals
-    first
-    | exact ⟨.d, by decide, by decide, by decide⟩
-    | exact ⟨.e, by decide, by decide, by decide⟩
-    | exact ⟨.a, by decide, by decide, by decide⟩
-    | exact ⟨.b, by decide, by decide, by decide⟩
 
 theorem bull_plus_isolate_no_true_twins : NoTrueTwins bullPlusIsoAdj := by
   intro u v huv hadj
