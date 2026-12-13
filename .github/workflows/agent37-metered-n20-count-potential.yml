@@ -1,0 +1,80 @@
+name: Agent 37 — metered n=20 adjacent 10-to-11 count potential
+
+on:
+  workflow_dispatch:
+    inputs:
+      separator:
+        description: "Common exact growth-rate separator, numerator/denominator"
+        required: false
+        default: "1905/100"
+      horizon:
+        description: "Maximum potential iteration"
+        required: false
+        default: "70"
+      first_cert:
+        description: "Earliest anchor allowed by the short-word prefix"
+        required: false
+        default: "23"
+      threads:
+        description: "OpenMP threads"
+        required: false
+        default: "4"
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      OMP_NUM_THREADS: ${{ inputs.threads }}
+      SEPARATOR: ${{ inputs.separator }}
+      HORIZON: ${{ inputs.horizon }}
+      FIRST_CERT: ${{ inputs.first_cert }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp
+            problems/metered-permutation-invariance/sims/check_grouped_cycle_agent91.py
+            problems/metered-permutation-invariance/sims/verify_meter10_11_agent37.py
+      - name: Compile exact grouped transfer
+        run: |
+          g++ -std=c++17 -O3 -march=native -fopenmp \
+            problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp \
+            -o /tmp/grouped_cycle_agent91
+      - name: Check grouped rows against the independent literal oracle
+        run: |
+          python3 problems/metered-permutation-invariance/sims/check_grouped_cycle_agent91.py /tmp/grouped_cycle_agent91
+      - name: Compute n=20 meter-10 and meter-11 signed potentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          IFS='/' read -r A D <<< "$SEPARATOR"
+          if [[ ! "$A" =~ ^[1-9][0-9]*$ || ! "$D" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Invalid separator: $SEPARATOR" >&2
+            exit 2
+          fi
+          # Capacities are consecutive spatial groups; each projected queue is realizable.
+          # Meter 10: seven singleton groups, one pair, and an 11-site tail.
+          OMP_NUM_THREADS="$OMP_NUM_THREADS" /tmp/grouped_cycle_agent91 \
+            10 "$HORIZON" 1 "$A" "$D" "$FIRST_CERT" \
+            1 1 1 1 1 1 1 2 11 > artifacts/lower.log 2>&1
+          # Meter 11: six singleton groups, one pair, and a 12-site tail.
+          OMP_NUM_THREADS="$OMP_NUM_THREADS" /tmp/grouped_cycle_agent91 \
+            11 "$HORIZON" -1 "$A" "$D" "$FIRST_CERT" \
+            1 1 1 1 1 1 2 12 > artifacts/upper.log 2>&1
+          tail -n 8 artifacts/lower.log
+          tail -n 8 artifacts/upper.log
+      - name: Verify the exact finite window and common future rate
+        run: |
+          python3 problems/metered-permutation-invariance/sims/verify_meter10_11_agent37.py \
+            artifacts/lower.log artifacts/upper.log \
+            --lambda-ratio "$SEPARATOR" --first-cert "$FIRST_CERT" | tee artifacts/summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent37-metered-n20-count-potential-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
