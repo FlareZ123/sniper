@@ -97,3 +97,7 @@ Fresh original MO 519586 and Di Scala–Sombra 2001/2004 critical k=3 question. 
 ### Palindrome strengthening
 
 Normal order companion 940d7ebd2c782747ab38a83bd7596745b8d08728: P(n)=(1/6+o(1)) log n in density, O_eps(Y/sqrt(log Y)) deviations. Selberg/Vaaler degree Kb and inner bases (2X+1)^(1/3) through sqrt(X)/log²X, outer first moment O(X loglog X). Lean e8fb653a3fdfa8e123b7d03a22bd349fd3c81fe1 (decoded 7bfe61db1ef8e6a26f013b883031fb01ece8ee99) 11 strict standard-only, literal Pal3 iff Window plus exact spacing and triangular arithmetic. Original proof unchanged, request two nonauthor reviews via Director. Next improve second moment, coin degree7 certificate, pursue further discovery if time.
+
+### Sharp-order variance strengthening
+
+4b3c9be49238011c274bb9806c74c41d45a52684: adaptive T=(C/B)^(2/3) for low block pairs (B,C<=sqrt X/log²X), weighted Fejer Cauchy, and capped within-group min(1/q², tau/(a q)) with tau=B²/X for upper blocks. Full O(X log X) generalized Fourier variance, O(Y/log Y) no-palindrome exceptions and O_eps(Y/log Y) relative normal-order deviations. Pinned original proof unchanged; separate author companion. Prior-known old paper multiplicity speculation (Goins 2009, OEIS A171704) reproduced, no count; simple binomial construction prior-implied by Sept 2026 OEIS example.
