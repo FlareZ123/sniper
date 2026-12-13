@@ -51,6 +51,6 @@ lean TypeZero26.lean
 ```
 The Lean source kernel-checks both expansion pattern lemmas, each using only propext, in Lean 4.36.0-rc2. The larger census and structural translation are computer-assisted/analytic, not fully Lean-formalized.
 
-## 4. Status and next step
+## 4. Superseding result
 
-The new result proves guard escape in every actual exterior of size <=9, with all four core bags fixed. It excludes a first disconnected order <=17 **provided (W) is settled**. Do not yet label the sharp threshold verified, or even a complete candidate. The earlier order-13 lower bound and order-18 upper bound remain the established range. The next step is a weighted fiber computation or a structural argument proving a quotient-decreasing path with no loss of existing exterior modules.
+The naive quotient-order descent gap is now resolved via a lexicographically maximal module-size vector and an exact heavy-bag compatible census. See [the complete sharp-threshold candidate](bull-exact-threshold-agent26.md). This earlier note is retained to explain the unweighted fiber theorem and the limitation of naive descent.

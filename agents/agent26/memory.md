@@ -611,3 +611,7 @@ T2 rank-zero skeleton leaf absorption: triangle leaf becomes clique/clique, tria
 
 ### 2026-12-13 07:25 UTC — exact colored exterior guard escape
 All 770,753 admissible colored exterior classes k<=9 reach guard-free states, C++ exact checker and two local Lean lemmas. Important remaining gap: actual exterior flips can destroy previous quotient modules, so cannot assert quotient-size descent after guard clearing. Need weighted-compatible descent (W) or a global minimum potential argument. First disconnected order still [14,18], not yet 18 theorem. See im-results/bull-typezero-fiber-agent26.md.
+
+
+### 2026-12-13 07:27 UTC — exact first disconnected order 18 candidate
+Closed weighted descent gap: lex-max nonincreasing module-size vector at first disconnected n<=17. Preserve heavy exterior modules >=4, split light ones; full type-zero escape merges four >=2 core bags into two >=4, strictly improving vector. Exact Python weighted checker: all 41,568 labeled states across 75 profiles reachable by certified row-major block toggles (seven failed individual frontier tests but alternate paths suffice). Unweighted census 770,753 colored classes through 9. Complete candidate im-results/bull-exact-threshold-agent26.md; independent review pending. No new original count. Next: classify order 18 components (k=10 census has 30 unreached colored states, profiles 1,1,8 and 4,1,5).
