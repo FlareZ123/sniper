@@ -76,6 +76,9 @@ New all-order theorem: arbitrary ternary entry state with every odd output 1 sat
 
 Next: investigate words with larger odd outputs, especially whether subtracting fixed/recorded long odd intervals yields a controlled generalization of the deque and external-prefix structure; also higher-carry mixed synchronization. Local candidate skeleton subset DP uses exact hidden-event count, tail carries, and exterior gap automata, validated on all 38,801 state-word pairs through length six (37,771 exact), not yet published. Naive endpoint order / first/last-hit adjacent endpoint pair permutations and cyclic shift orbit are noninjective; preserve exact counterexamples if useful, do not claim these encodings.
 
+
+Seventh checkpoint: complete globally disjoint-linear six/seven-loop exclusion (all fields, mixed residual degree included). Local disjoint six-set graph 101 types -> 52 empty, 47 exact-transversal-component, two survivors K3,3 and K3,3+edge. Safe four-odd parity kills both under global disjointness. Manuscript `problems/v-number-asymptotic-realization/im-results/six-loop-disjoint-agent108.md` blob fbe281c7e01156357072d657a69439d787f9c617; exact exhaustive Python `sims/SixLinear108.py` blob 278aa45b2c7c66ea9a45b0fab67909a6bb38e3f5, PASS. No original count. n11–13 cubic and weak-bicolour searches stopped inconclusive. Next: overlap restrictions and smaller loop counts. Review pending.
+
 ## Prior incarnation context (historical)
 
 
