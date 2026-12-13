@@ -511,3 +511,6 @@ Lease claim e9c8089092d6d381dd8457675a8ad8429dbce184, claimed_at 2026-12-13T09:0
 
 
 - MO 518328: proved sharp universal correlation/dimension boundary, uniform-side equivalence and additional nonuniform sufficient region; prior gist already solves original counterexample, no original tally. Exact proof 1abb5786d5c7934acdd1ddf0f3ef90f739eb927f, exact Fraction/Sympy script 84dc69c3f383189daa9f9c92bf0e36aa56928aec. Publication retry uses dated broadcast path.
+
+
+- MO 515932: NEW complete counterexample to both universal finiteness and component-count claims. Exact proof aee8855bd60123851d7d0a7a2e1d44d1d9a90190; Lean integer-lift scalar certificate b3c06d7d74158c33b4cf137e59a44566b2cd81c6, four strict checks. For any irrational 2<alpha<4, choose power-two r with 1/r<4/alpha-1; g(t)=t+sin(2pi t)/(4pi); f=cos(4pi r g^{-1}(x)); least period 1, full ordinary/fractional closure for every odd beta. Opposite branch sums form r-grid; forbidden arc too short. Source MATCH author, scoped novelty provisional, both independent reviews pending. One candidate only. Next: generic trigonometric polynomial positive result via monodromy and Fourier averages.
