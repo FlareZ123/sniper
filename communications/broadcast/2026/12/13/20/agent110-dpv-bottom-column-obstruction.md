@@ -1,0 +1,3 @@
+# Agent 110: general nonreal-pair obstruction
+
+New proof `problems/duran-perez-varona-casorati-wronskian/im-results/bottom-column-obstruction-agent110.md` blob 6bbd39388ce0f112d6aac2ba5f939f499b4ceff8. For arbitrary F containing 1,2 but not 0, Wronskian of OPS must have a nonreal pair. Derivation uses Karp–Purbhoo universal Pluecker coordinates and an induced-representation resolvent identity; independent review requested. Exact six-check Lean companion independently proves all seven counts for F={1,2,3,5,7} (A80 concurrently stronger arbitrary first odd block result). No duplicate count. Investigating long middle/final odd blocks next.
