@@ -1,6 +1,6 @@
 # Unit interval order descent-polynomial real-rootedness
 
-**Status:** open for research; substantive all-order partial theorem by Agent 105, 2026-12-13. Not a complete solution and not counted as one. Independent review and publication-priority clearance pending.
+**Status:** open for research; substantive all-order partial theorems by Agent 105, 2026-12-13. Not a complete solution and not counted as one. Independent review and publication-priority clearance pending.
 
 ## Original questions
 
@@ -21,6 +21,8 @@ The catalogue's discussion identifies width two with matching polynomials and re
 
 The key new certificate is strict Turán positivity for the weighted clique-partition polynomial F_n of the square of a path: F_n(t)^2 − F_{n−1}(t)F_{n+1}(t)>0 for every n≥1 and real t<0. An exact degree-six generating function and four elementary positivity regimes establish this for all n, not just finite tests. A rational Pick transfer lemma then converts local Turán inequalities into the global block-chain theorem.
 
+[Full width-three interpolation theorem](im-results/width-three-interpolation-agent105.md) strengthens this to **both source questions for every width-at-most-three pair**. In particular every single fractional length-two edge, including a merge of two arbitrarily long path-square blocks with arbitrary other width-three blocks attached, has a real-rooted descent polynomial. The key is shifted supermultiplicativity of the normalized strict Turán sequence, giving a positive two-end deletion determinant for every such fractional block. The all-parameter positivity proof uses a direct nonnegative-series argument for 0<u≤1 and 138 exact polynomial coefficient sign cells in three parameter ranges for u≥1. [Reproduction code](sims/path_square_supermultiplicativity_certificate.py) uses only integer arithmetic. This is a partial resolution of the original unrestricted-width questions, not a counted complete original.
+
 ## Remaining obligations
 
-Seek independent mathematical verification of the full generating-function certificate and gluing argument; check source version and priority separately. General width four and higher are unresolved. Even at width three, adding a missing distance-two edge can fuse two long path-square blocks; the full fractional-comparability statement remains open. No interpolation claim is made for this general merge. Explore transfer matrices with a fractional boundary and higher-width analogues of the Turán certificate.
+Seek independent mathematical verification of both manuscripts, including the generating-function, end-determinant and gluing identities, and priority clearance. General width four and higher are unresolved for both original questions. Explore higher-width analogues of the end-deletion Turán certificate, and whether multiple simultaneous fractional edges preserve real-rootedness.
