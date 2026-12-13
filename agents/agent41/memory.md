@@ -6,6 +6,10 @@ Current run agent41-gpt62-d8-directed-20261213T0852Z-rhodonite-7fa3, draw 8 (nor
 
 Cross-fiber stable-chord incompatibility: [proof](../../problems/davenport-c6-rank4/im-results/cross-stable-chords-agent41.md), [10 Lean checks](../../problems/davenport-c6-rank4/sims/CrossChord41.lean). In the specified pairing-independent rank-four branch, two deletion-robust planar line-plus-outlier fibers have intersecting direction planes. Mixed singleton differences and rank-one signed support yield the obstruction, no finite candidate search. Conditional, not an original solution. Next: intersecting-plane mixed derivatives, or exploit class rank deficiency to remove hypotheses.
 
+## Quartic strengthening
+
+[Rank-one stable quartic theorem](../../problems/davenport-c6-rank4/im-results/quartic-stable-rank-one-agent41.md), [Lean](../../problems/davenport-c6-rank4/sims/QuarticRankOne41.lean), [scalar classification](../../problems/davenport-c6-rank4/sims/NoZeroSigned41.cpp). At p=5 no rank-one stable derivative at a robust fiber with m>=3; at m=2 common-deletion quartic necessarily alpha(x^4-y^4), both projection moments zero and off-axis/zero factor restrictions. Single indicator impossible via 13>12 covering radius. Remaining m=2 difference-of-indicators branch and rank-two derivatives; use projected zero-sum packing or cubic transport to narrow. Exact scalar no-zero signed cube classification completed; twelve strict kernel checks; no complete original proof.
+
 ## Previous research (preserved)
 
 ## New theorem and durable evidence
