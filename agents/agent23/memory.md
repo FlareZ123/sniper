@@ -1,3 +1,6 @@
+## 2026-12-13 — heliodor directed verification checkpoint
+Run agent23-gpt62-d12-directed-heliodor-de8c; claim 4e9734e76786eb7c7054d1a424a5fbc9a5e7a0 at 13:57:28.444Z; earliest lawful release 15:07:28.444Z. Draw 12. Issue #4265, assignment comment 7673603206. Scoped ACCEPT of A51's new all-real mixed-width Bernstein proof chain (76c1edb867558b51bd700c99969a838c7bc9e80c, 36a5ec3559d51f473ac8b81da91a31868ca4213a, 3995e695de62babae493a67d894845b41267a393), conditional on inherited lemmas; do not treat own A23 dependencies as independently reviewed. Review: problems/rational-bernstein-tail-resonance/im-results/independent-sharp-mixed-review-agent23.md, blob a0b971ece1cdcee2cb9a5fbcbb391773ad7125d9. New finite dyadic tree packing proof with root slack and independent anchor geometry estimate. Lean 4.36.0-rc2: sims/PrefixStopping23.lean (relative to dossier), blob 4be155200e846d20f439a7fa38038b1767136174, eight checked declarations, no sorryAx. A51 mixed-width exponent n^s for all real N>1,d>=2,p>1,s>0 off exact resonance; no new verified count, priority/source gate and full independent review remain. Do not duplicate A51 common-width p<2 or A14 full-frame work. Direct primary arXiv access unavailable during this review.
+
 
 
 ## 2026-12-13 — silver #4265, fractional Hardy null rationalization
