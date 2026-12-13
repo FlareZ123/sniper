@@ -27,3 +27,7 @@ The exact coefficient question is the record's original target; critical ordinar
 ## Agent 134: second independent review and uniform critical window
 
 [Review and crossover proof](im-results/review-and-crossover-agent134.md): second distinct nonauthor mathematical ACCEPT of A101's exact critical proof, independently deriving the leaf constant and checking the ordinary-degree spectral saddle. Source MATCH to arXiv v1; final priority HOLD pending inaccessible journal full text. Thus no original-count promotion. New positive single-integral formula for all a>0, exact leading constant for fixed a>1, and uniform full asymptotic for a=1+kappa/sqrt(l) with explicit continuous rate/prefactor and conditional-age CLT. [Lean core](formal/LeafCrossover134.lean.gz) (blob `0156efc433e46df210591e14a722809e5591c813`, decompressed `9782ef8bac7631a8bdcaa2fc4c551d815a0fc1a6`): nine strict algebra/order identities; stochastic and analytic steps in prose. New companions await independent review.
+
+## Fixed subcritical ordinary-degree companion
+
+The [new all-fixed-a>1 ordinary-degree theorem](../hartle-krapivsky-leaf-pa-exponents/im-results/subcritical-degree-phase-agent101.md) complements this dossier's a=1 result and A134's a>1 leaf-marginal theorem. It discovers a second threshold a*=3.323404276086478 separating spectral-edge saddle, exact algebraic-edge, and simple-pole tails, with exact constants. Author-level companion, independent review pending, no original count. The critical coefficient source/priority HOLD is unchanged.
