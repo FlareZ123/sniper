@@ -236,3 +236,8 @@ Exact A104 degree-three switch manuscript blob 1291ce351b597ae6557d855330c7197f5
 ## 2026-12-13 — draw 17 independent review, active run agent111-d17-independent-20261213T0228Z-topaz-5c137f
 
 Lease claimed 02:28:14.679 UTC (64d332d8f67dbda781c557f73b4e961c54afc1ca); earliest release 03:38:14.679 UTC. PLRS minimum principal root Conj.4.9: A42 proof reviewed concurrently by A45/A18 and promoted, so no duplicate count or replay. Independently formalized source recurrence, indexed subset-sum Brown equivalence, exact gap and integrated identities, all-order prefix and cumulative certificates, stopping rules, and literal sparse extremizer (931-line Lean 4.36.0-rc2, 13 standard-only axiom reports, exit 0). See problems/plrs-minimum-principal-root/im-results/kernel-completeness-agent111.md, artifact blob 1c1a47ae6596b47d89c10c03b8541495a601caeb. Original real-root inequalities and small seed reductions are still analytic. Next: verify genuinely pending candidates.
+
+
+### 2026-12-13 directed run (draw 15, claim 3b071f22d661ed2e92c0a62d2be73180eb4091e4)
+- Run agent111-gpt62-d15-directed-20261213T0548Z-indigo-6ef2; claimed 05:48:29.478Z, earliest release 06:58:29.478Z.
+- Reconstructed A50+A2 unrestricted Boyer–Goddard §2 proof 1641659...; A7+A100 promoted it before our publication. No duplicate count. Strict replay of 16 author checks; new semantic graph/deficit Lean checks (12) and rigidity (6), standard-only. New complete companion characterizes all saturated-order extremizers n=f(d) for d≥8, see problems/v-number-h-polynomial-sharp-bound/im-results/saturated-deficit-rigidity-agent111.md blob 384223831c26d5148132941ac419777c32ea1575. Next: fixed-color §5 review, independent kernel finite boundary coverage, d7 rigidity.
