@@ -56,6 +56,19 @@ For \(c_j=1\), this is
 \|F_w\|_p^p\le N\left(\frac{1}{2\pi w}+Q^2\right)^{p-1}.
 \]
 
+### Stronger common-denominator corollary
+
+If all centres lie on the same rational grid, \(a_j=m_j/Q\) with distinct integers \(m_j\), then \(\delta\ge Q^{-1}\), not merely \(Q^{-2}\). The theorem therefore gives
+\[
+\|F_w\|_p^p
+\le
+\left(\sum_j c_j\right)^{2-p}
+\left[
+\left(\frac{1}{2\pi w}+Q\right)\sum_j c_j^2
+\right]^{p-1}.
+\]
+For unit coefficients this is \(N(1/(2\pi w)+Q)^{p-1}\). Keep this distinct from the weaker individual-denominator hypothesis \(q_j\le Q\), for which only \(\delta\ge Q^{-2}\) follows in general.
+
 ## Proof
 
 The Poisson semigroup identity is
