@@ -151,7 +151,7 @@ Finally (3) holds both for j0 and for these alternative j in {1,2}. If beta>=1/4
     (j+1)beta <= 3beta < 3/4    for j in {1,2},
     alpha(1-beta)beta=(1-beta)(t+beta^2)/2 > 9/8.
 
-In all cases j beta<1 and k=floor(j beta/(1-beta))+1<=2. If t>=5, alpha beta>2. If t=3, beta<3/(2alpha)<3/16 and j beta<=delta+beta<11/16 for j0, or j beta<=2beta<3/8 for the alternatives; thus j beta<1-beta, k=1, and alpha beta>1. Conditions (3) follow.
+In all cases j beta<1 and k=floor(j beta/(1-beta))+1<=2. If t>=5, alpha beta>2. If t=3, beta=(3-beta^2)/(2s)<3/(2s)<=3/16 and j beta<=delta+beta<11/16 for j0, or j beta<=2beta<3/8 for the alternatives; thus j beta<1-beta, k=1, and alpha beta>1. Conditions (3) follow.
 
 Every interior nonsquare with s>=8 now has a repeated ordered singleton split, so has no primitive raw-gap substitution.
 
