@@ -29,7 +29,7 @@ In particular with delta=1/2,
     A_r(n) <= [n H_(n-1)]^r/r!
              +4 sqrt(e) n^r (H_(n-1)+2)^(r-1)/(r-1)!.             (3)
 
-Compared to (nL)^r/r!, this is at most exp(r/L)+4 sqrt(e)(r/L)exp(3r/L) using H_(n-1)<=L+1. Thus for r=o(L) the upper bound has relative error O(r/L), and the exceptional histories Q have relative mass O(r/L) on the same reference scale, with absolute implied constants. No claim of a matching lower bound throughout r=o(L) is made.
+Compared to (nL)^r/r!, this is at most exp(r/L)+4 sqrt(e)(r/L)exp(3r/L) using H_(n-1)<=L+1. Thus for r=o(L) the upper bound has relative error O(r/L), and the exceptional histories Q have relative mass O(r/L) on the same reference scale, with absolute implied constants. The matching lower bound throughout r=o(L) is now established in [the latent-return convolution theorem](latent-return-agent7.md).
 
 A19 [separated complete interval proof](separated-excursions-agent19.md), sections 2--3, gives the lower bound (nL)^r/r! - O_r(n^r(1+L)^(r-1)) for every fixed r. For transparency, the complete intervals have aggregate W_n=n log n+O(n), per-start weight D_n<=1+H_n, length-weighted Q_n=O(n^2). The ordered intersecting-pair mass is <=2D_nQ_n, and the loss among r-tuples, divided by r!, is <=binom(r,2)2D_nQ_n W_n^(r-2)/r!, which is O_r(n^r(1+L)^(r-1)). For r=1 no intersection loss. All disjoint complete intervals are actual distinct histories, even allowing the boundary A intervals. Combined with (3), this resolves the sharper remainder explicitly left open in A41's section 5:
 
