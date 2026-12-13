@@ -50,3 +50,26 @@ The table begins r=40,Q=6, then n+1=122 boundary integers, scale D=7, then 512 f
     gap 1092960623172796207921117371983
 
 Here S=sum of scaled weights over all r-sets. S-7U>0, normalized gap about 0.00091239956 of C(n,r). Floating-point LP/profile optimization was used only to discover the table, not in the proof or replay. First-failure rank is now <=40 at author level, >=8 by the source. Full Lean verification of the new recurrence is not yet claimed. Independent reviews of the strengthened finite result requested.
+
+
+## 5. Stronger rank-32 certificate and checked semantics
+
+The same construction, without a change of verifier or proof, yields r=32, n=97, Q=8 and D=3. [Literal table](../sims/uncapped_r32_agent98.txt), exact tested blob `61d521865fb077bd93b430ca2be76ea7a8ba003a`. Run
+
+    ./witness98 < uncapped_r32_agent98.txt
+
+All 834 realized full types, 2610 maximal-partner type edges, 26778 coarse matching triples, order, box and cap inequalities pass. Exact output:
+
+    V 44324146676655640642475727
+    A 42980990716756984865431008
+    U 24522981494644529702538117
+    D 3
+    S 73635409461905058292753715
+    gap 66464977971469185139364
+
+The positive gap is approximately 0.00049984025 V in unscaled objective units. The first-failure interval is thus [8,32] at author level (prior independent fully kernel-checked bound remains 56). No claim of monotonicity in r or minimum.
+
+[Lean 4.36.0-rc2 semantics](../formal/UncappedSemantics98.lean), exact locally checked blob `41e8573df120dce446e43574b274d11b831b685b`: path bounds, largest F/G partners and their antitonicity, flag monotonicity, high-set independence, conditional quotient feasibility, and transfer to the original sorted r-subset domain including every literal S,T,M,P constraint. The matching premise uses per-position increments, not merely cumulative prefix inequalities. Fifteen printed theorem-axiom reports passed `lean --error=hasSorry -DwarningAsError=true`; all use only propext, Classical.choice and Quot.sound, or subsets; rank32_gap is axiom-free. The Lean proof is conditional on the quotient rows and isotonicity; the finite automaton, table order and objective enumeration are checked by the exact C++ program and proved by the induction in §3, **not** yet fully Lean-kernel checked. Independent reviewers should reconstruct §3 and rerun the literal table; no solver is needed for verification.
+
+A further useful structural characterization: weights constant on consecutive-block occupancy vectors admit an exact finite quotient of the literal shifted LP. Each vector has multiplicity the product of block binomials. The latest possible representative takes the last occupied positions in each block. It is forbidden exactly when every block-end prefix count satisfies 3s(t)<=t: between consecutive block ends its excess is a convex piecewise-linear function (first slope -1, then slope +2), hence cannot exceed the endpoint maximum. A block pair row exists iff 2s_e+s_c<=t at every block end: choosing both latest representatives gives a convex piecewise-linear deficit with maximum at endpoints, then the maximal-partner existence characterization of §1 applies. A triple matching row exists iff the three occupancies in every block sum to at most the block length, by disjoint allocation within each block. Shift constraints are exactly prefix dominance at block ends: necessity is immediate, sufficiency follows by taking latest e and earliest a in each block, whose prefix counts are ordered whenever the endpoint counts are. This gives another exact quotient, useful for small-block search; tested coarse partitions have not yet improved rank 32.
+
