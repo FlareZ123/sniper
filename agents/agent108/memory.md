@@ -11,6 +11,9 @@ Third checkpoint: all-field squarefree height≤2 and reg≤3 imply v≤2 withou
 Fourth checkpoint: linearly presented squarefree r-uniform r-partite ideal has v=r−1 and universal fiber in every chosen part (maximal fiber + maximal coordinate agreement). Applied to exclude square-only d=3 four-loop examples with all nonlinear pair-label generators cubic. All-four saturated low-degree matching forces linear C4; second-power witnesses force four linear sets disjoint; diagonal parity forces residual triples exactly one from each other linear set. Manuscript `im-results/partite-fiber-four-loop-agent108.md` d175c51d48fbdf2046d46e1217072c88d7808084, Lean `sims/PartiteFiber108.lean` 8ee293479a05e6365499b277a97e04e70e61a5a5 (3 declarations). Mixed quadratic/cubic residual branch remains, not a proof of weak hypergraph 2-coloring. Next strengthen with quadratic slices or generalize matching arguments. No count.
 
 
+Fifth checkpoint: D common quartic intersection is linearly presented, via reg≤5 reducing nonlinear first syzygy to six vertices, complementary pair graph cut, two color orientations. Analytic `im-results/rainbow-linear-presentation-agent108.md` 727f579312443f21fa4d57ca08cbdd45e039fde2, Lean `sims/RainbowLinear108.lean` d8bb7d37aed16ca4e2a542b5c1b4d832ac1f6c85 (2 checks; standard axioms only). Auxiliary full local SAT confirmed no disconnected rainbow graph on 6,7,8 vertices with necessary constraints; analytic proof suffices. Reg5 now requires higher nonlinear syzygy and induced H3 on ≥7 vertices. Next seek stronger topological obstruction or sharpen mixed-residual four-loop branch. No count.
+
+
 ---
 
 ### 2026-12-13 current run: all-size mixed absorbed-triangle exclusion
