@@ -25,7 +25,8 @@ public:
   const auto id=entries_.size();entries_.push_back(std::move(e));
   if(entries_.back().profile.size()==1)zero_only_.push_back(id);
   else{for(std::size_t k=1;k<entries_.back().profile.size();++k)contains_[entries_.back().profile[k]].push_back(id);pivot_postings_[entries_.back().pivot].push_back(id);}
-  if(seen_.size()<entries_.size())seen_.resize(entries_.size(),0);return true;
+  if(seen_.size()<entries_.size())seen_.resize(entries_.size(),0);
+  return true;
  }
  std::vector<std::vector<Signature>>liveProfiles()const{std::vector<std::vector<Signature>>o;for(const auto&e:entries_)if(e.live)o.push_back(e.profile);std::sort(o.begin(),o.end());return o;}
  std::size_t liveSize()const{std::size_t n=0;for(const auto&e:entries_)n+=e.live;return n;}
