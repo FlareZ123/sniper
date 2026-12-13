@@ -12,7 +12,7 @@ Use the notation of [the fixed-deficit variational theorem](fixed-deficit-variat
 
 **Proposed growing-cap theorem.** Fix \(t>0\). Let \(B=B_n\) be integer-valued with \(B_n\to\infty\) and
 \[
-B_n^3\bigl(\log(n+2)\bigr)^3=o(n).
+B_n^3\bigl(\log(n+2)\bigr)^2=o(n).
 \]
 Then
 \[
@@ -21,7 +21,7 @@ Then
 \]
 Equivalently, the fixed-cap variational formula remains valid uniformly for
 \[
-B_n=o\!\left(\frac{n^{1/3}}{\log n}\right).
+B_n=o\!\left(\frac{n^{1/3}}{(\log n)^{2/3}}\right).
 \]
 The range is mesoscopic and does not reach the currently expected endpoint-deficit scale \(n/\log\log n\).
 
@@ -49,50 +49,81 @@ All these overheads are \(e^{o(n)}\) under the stated condition.
 
 ### 2. Uniform binning of neutral epochs
 
-Put
+Choose
 \[
-\delta=\frac{1}{(B+1)^2(\log(n+2))^2},
-\qquad L=\lfloor \delta n\rfloor.
+L=\left\lfloor\sqrt{\frac{n}{B+1}}\right\rfloor,
+\qquad
+\delta=\frac{L}{n}.
 \]
-The hypothesis implies \(L\to\infty\). Partition every neutral epoch into consecutive bins of at most \(L\) insertion steps. Since the total number of neutral steps is at most \(n\), and there are at most \(3B+1\) epochs, the total number of bins is
+The hypothesis implies \(L\to\infty\), and
 \[
-O(n/L+B)=O(B^2\log^2(n+2)).
+\delta=O((Bn)^{-1/2}).
+\]
+Partition every neutral epoch into consecutive bins of at most \(L\) insertion steps. Since the total number of neutral steps is at most \(n\), and there are at most \(3B+1\) epochs, the total number of bins is
+\[
+O(n/L+B)=O(\sqrt{Bn}+B).
 \]
 
-For each bin record the counts of its \(O(B)\) neutral types and the transfer totals on its \(O(B)\) overlap channels. Every recorded integer lies between \(0\) and \(3n\). Hence there are at most \((3n+1)^{O(B)}\) summaries per bin, and the total logarithmic summary cost is
+For each bin record the counts of its \(O(B)\) neutral types and the transfer totals on its \(O(B)\) overlap channels. Every recorded integer lies between \(0\) and \(3n\). Hence there are at most \((3n+1)^{O(B)}\) summaries per bin, with logarithmic cost \(O(B\log(n+2))\) per bin. The total summary cost is therefore
 \[
-O(B^3\log^3(n+2))=o(n).
+O\!\left((\sqrt{Bn}+B)B\log(n+2)\right)
+=O\!\left(B^{3/2}\sqrt n\log(n+2)+B^2\log(n+2)\right)
+=o(n),
 \]
-The multinomial rank-word count and the weak-composition transfer count have Stirling error \(O(B\log(n+2))\) per bin, already covered by the same bound. In particular, the transfer entropy is not discarded: for \(a\) events of a given type and \(s\) transferred units on a channel, the exact weak-composition count is \(\binom{s+a-1}{a-1}\), whose normalized logarithm is
+because \(B^3(\log(n+2))^2=o(n)\). The multinomial rank-word count and weak-composition transfer count have Stirling errors \(O(B\log(n+2))\) per bin, already included in this bound.
+
+In particular, transfer entropy is not discarded: for \(a\) events of a given type and \(s\) transferred units on a channel, the exact weak-composition count is \(\binom{s+a-1}{a-1}\), whose normalized logarithm is
 \[
 \Phi(a/n,s/n)+O(\log(n+2)/n),
-\quad
+\qquad
 \Phi(x,y)=(x+y)\log(x+y)-x\log x-y\log y.
 \]
-By homogeneity of \(\Phi\), this is exactly the integral of the constant-density transfer action on the bin, up to the displayed Stirling error. The type-word multinomial similarly gives the bin integral of \(H(f)=-\sum_h f_h\log f_h\).
+By homogeneity of \(\Phi\), this is the constant-density transfer action on the bin, up to the displayed Stirling error. The type-word multinomial similarly gives the bin integral of \(H(f)=-\sum_h f_h\log f_h\).
 
 ### 3. Marker-integral error, including concentrated transfers
 
-Fix one neutral epoch and one type \(h\). Its private degree is nondecreasing throughout the epoch and is at most \(3n\). In a bin, the type-\(h\) frequency mass is at most \(L/n\le\delta\). Any two admissible within-bin degree paths with the same boundary degrees therefore change the normalized marker integral by at most
+Fix one neutral epoch and one type \(h\). Its private degree is nondecreasing throughout the epoch and is at most \(3n\). Let \(P^-\) and \(P^+\) be its integer degrees at the two ends of a bin, and let \(a_h\le L\) be the number of type-\(h\) events in that bin. Both the discrete degree path (for any ordering of the type word and any weak compositions of the transfers) and the bin-averaged continuous path are nondecreasing and remain between the same endpoints. Consequently their normalized marker contributions differ by at most
 \[
-\delta\,
-\operatorname{osc}_{\rm bin}\log(P_h+1).
+\frac{a_h}{n}\log\frac{P^++1}{P^-+1}
+\le \frac{L}{n}\log\frac{P^++1}{P^-+1}.
 \]
-This bound allows arbitrary concentration or atoms in the transfer measure: it uses only monotonicity and the common bin endpoints. Summing over bins telescopes the logarithmic oscillations, giving at most
+The \(+1\) is the exact integer regularization of the first marker, whose multiplier may equal one. This comparison does not assume an absolutely continuous transfer measure: arbitrary atoms and arbitrary within-bin concentration are covered by monotonicity and common endpoint degrees.
+
+Summing over bins telescopes the logarithmic oscillations. For this type in this epoch the discrepancy is at most
 \[
-\delta\log(3n+1)
+\frac{L}{n}\log(3n+1).
 \]
-for this type in this epoch. There are \(O(B)\) types per epoch and \(O(B)\) epochs, so the total normalized marker error is
+There are \(O(B)\) types per epoch and \(O(B)\) epochs, so the total normalized marker error is
 \[
-O(B^2\delta\log(n+2))=O(1/\log(n+2))=o(1).
+O\!\left(\frac{B^2L\log(n+2)}{n}\right)
+=O\!\left(\frac{B^{3/2}\log(n+2)}{\sqrt n}\right)
+=o(1).
 \]
-Thus every discrete summary maps to a feasible piecewise-constant continuous plan on the same skeleton with action at most \(V_B+o(1)\). The subexponential summary count then proves the upper bound.
+The last equality is exactly implied by \(B^3(\log(n+2))^2=o(n)\).
+
+For the continuous action, the regularized integrand \(\log(d_h+1/n)\) decreases to \(\log d_h\). Since \(d_h(s)\ge\int_0^s f_h(u)\,du\), the substitution \(v=\int_0^s f_h(u)\,du\) bounds the total regularization error by
+\[
+\int_0^{A_h}\log\!\left(1+\frac{1}{nv}\right)\,dv
+=O(\log(n+2)/n),
+\qquad A_h=\int_0^\alpha f_h(s)\,ds\le1.
+\]
+Summing over \(O(B^2)\) type/epoch pairs gives \(O(B^2\log(n+2)/n)=o(1)\). Thus every discrete summary maps to a feasible piecewise-constant continuous plan on the same skeleton with action at most \(V_B+o(1)\), and the reverse comparison gives the lower marker bound. The subexponential summary count then proves the upper bound.
 
 ### 4. Lower realization
 
-Choose a maximizing skeleton and continuous plan for \(V_B\). Average its type frequencies and transfer measures on the same bins. The constraints are linear, so the bin-averaged plan remains feasible. Concavity of \(H\) and \(\Phi\) means averaging does not decrease their integrated contributions. The marker term changes by at most the same \(O(B^2\delta\log n)=o(1)\), by the monotone-degree estimate above.
+Choose a maximizing skeleton and continuous plan for \(V_B\). Average its type frequencies and transfer measures on the same bins. The constraints are linear, so the bin-averaged plan remains feasible. In particular, for each overlap reservoir the sum of the outgoing masses on its one or two channels is at most its starting degree; this shared-reservoir constraint is linear and is preserved by bin averaging. Concavity of \(H\) and \(\Phi\) means averaging does not decrease their integrated contributions. The marker term changes by at most the variation error in Section 3.
 
-There are \(O(B)\) type/channel variables per bin and \(O(B^2\log^2 n)\) bins. Rounding these variables and the \(O(B^2)\) exceptional-arc degree coordinates requires at most \(O(B^3\log^2 n+B^2)\) unit corrections. Each correction changes only \(O(1)\) local factors, each bounded by \(3n+1\); the total logarithmic loss is \(O(B^3\log^3(n+2))=o(n)\). The exact reverse transition map from the fixed-deficit proof realizes the rounded exceptional arcs. This gives the lower bound \(2\log t+1+V_B-o(1)\).
+There are \(O(B)\) type/channel variables per bin and \(O(\sqrt{Bn}+B)\) bins. Round the positive type masses and channel totals to integers; if a type has zero limiting mass but positive transfer on one of its channels, include one event of that type. Restore the exact neutral-epoch length by adjusting a type of positive limiting mass. If rounded outgoing totals at a shared overlap exceed its actual integer degree, trim the excess; because the limiting plan satisfies the shared-reservoir inequality, the total trimming is bounded by the accumulated rounding error. Across all bins and the \(O(B)\) exceptional arcs, this requires at most
+\[
+O(B\sqrt{Bn}+B^2)=O(B^{3/2}\sqrt n+B^2)
+\]
+unit corrections. The \(O(B^2)\) exceptional-arc degree coordinates are rounded by the exact component allocations in the fixed-deficit proof. That proof's symbolic map has \(O(r+1)=O(B)\) components in total per exceptional arc: each old reservoir is passed through once, split into two pieces at most once, or augmented by a single swallowed-marker component; no old component is duplicated. Thus the allocation dimension and correction count used here are uniform in the cap.
+
+Every correction changes only \(O(1)\) local factors, each bounded by \(3n+1\). The total logarithmic loss is therefore
+\[
+O\!\left((B^{3/2}\sqrt n+B^2)\log(n+2)\right)=o(n).
+\]
+For each bin, all weak compositions with the chosen transfer totals are feasible: the total outgoing mass from an overlap is no larger than its incoming degree, and that degree only decreases during the epoch. The marker product of every such path is within the Section 3 variation error of the binned plan, even when transfers are atomic or concentrated. The exact reverse transition map from the fixed-deficit proof realizes the rounded exceptional arcs. This gives the lower bound \(2\log t+1+V_B-o(1)\).
 
 ### 5. Normalization
 
