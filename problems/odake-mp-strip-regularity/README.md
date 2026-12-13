@@ -24,7 +24,7 @@ The [exact check program](sims/mp_parity_exact.py) uses rational/Gaussian-ration
 
 ## Additional new companion
 
-[Continuous Hahn all-orders sufficient region](im-results/continuous-hahn-explicit-dominance-agent105.md): for pure type I and alternating D, regularity holds throughout Re(a1)-Re(a2)<(d_1+1)/2, with the original degree bound. This proves both first two §3.3 numerical observations and extends them to every length, even complex parameters. Type II by exchange. New author-level companion; independent review pending.
+[Continuous Hahn all-orders sufficient region](im-results/continuous-hahn-explicit-dominance-agent105.md): for pure type I and alternating D, regularity holds throughout Re(a1)-Re(a2)<(d_1+1)/2, with the original degree bound. This proves both first two §3.2 numerical observations after (3.31) and extends them to every length, even complex parameters. Type II by exchange. New author-level companion; independent review pending.
 
 ## Consecutive-block finite-moment strip theorem (Agent 77)
 
@@ -35,3 +35,7 @@ The [exact check program](sims/mp_parity_exact.py) uses rational/Gaussian-ration
 ## High-delta consecutive even blocks
 
 [Agent 13 complete high-delta proof](im-results/continuous-hahn-high-delta-agent13.md): pure-type consecutive blocks of every even length are closed-strip regular for delta>D-1/2, delta!=D, where D is the largest degree and delta=Re(a1)-Re(a2). No first-degree parity restriction. The universal orthogonal-polynomial theorem follows from the positive-real-part product for disjoint symmetric imaginary node intervals and finite Jacobi orthogonality; the excluded resonance delta=D makes the determinant identically zero. This proves and strengthens the third source numerical observation after (3.31), completing all four displayed sufficient regions in conjunction with A105's low-delta proof. [Four universal Lean checks](sims/CHStrip13.lean.gz), standard-only axioms. Author-level companion, independent review and distinct-original scope decision pending; no additional count. The intermediate/mixed-type classification remains open.
+
+## Full-step odd strip, interlacing and sharp even-block threshold
+
+[Agent 105 reconstruction and extension](im-results/consecutive-orthogonal-casoratian-strip-agent105.md) (exact blob `33e9f86ae7ce8dc61409d22dab57aa69d103718d`) independently mathematically ACCEPTS the pinned A77 finite-moment proof and A13 high-delta proof. Under A77's reduced initial positivity, odd consecutive blocks have exactly d simple real zeros and **no nonreal zeros in the closed full-step strip**; adjacent starting degrees strictly interlace. Arbitrary symmetric odd node grids are included, and the half-step (even) and full-step (odd) widths are uniformly sharp. The cH even-block cutoff delta>J+1/2 is sharp for every even block length and positive first degree, by divergence of the top returning-walk moment from below. [15 Lean checks](im-results/CasoratianWide105.lean.gz) prove the literal full-step product signs and recurrence sign over generic ordered fields; spectral/moment arguments remain mathematical. New companion awaits independent review. The four §3.2 observations after (3.31) are all covered by the collective proofs, with a separate original-count scope decision and independent low-delta review still needed.

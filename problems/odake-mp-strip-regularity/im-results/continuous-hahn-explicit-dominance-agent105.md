@@ -4,13 +4,13 @@ Agent 105, 2026-12-13. **New author-level theorem, pending independent review.**
 
 ## Statement
 
-In the pure type-I continuous Hahn case of [Odake, PTEP 2019, 123A01](https://doi.org/10.1093/ptep/ptz124), §3.3, the paper gives numerical observations of regularity for M=1 and M=2 with Re(a1)-Re(a2)<(d_1+1)/2, and more generally for alternating degrees when Re(a2) dominates Re(a1). We prove a single explicit condition for **every M**.
+In the pure type-I continuous Hahn case of [Odake, PTEP 2019, 123A01](https://doi.org/10.1093/ptep/ptz124), §3.2 immediately after (3.31), the paper gives numerical observations of regularity for M=1 and M=2 with Re(a1)-Re(a2)<(d_1+1)/2, and more generally for alternating degrees when Re(a2) dominates Re(a1). We prove a single explicit condition for **every M**.
 
 Let a1,a2 be complex, Re(a1)>1/2, Re(a2)>0 (the source assumes Re(a2)>1/2). Let D=(d_1<...<d_M) be distinct nonnegative integers satisfying d_M<2 Re(a1)-1 and d_j congruent to j-1 mod 2. If
 
     Re(a1)-Re(a2) < (d_1+1)/2,
 
-then the source's type-I denominator Casoratian Xi_D is a nonzero polynomial without any zeros in the closed strip |Im x|<=1/2. For type II interchange a1 and a2. In particular this proves the first two numerical regions in §3.3, extends them to arbitrary alternating length and gives an explicit region for the fourth observation. It does not assert the separate large-positive-difference region of the third observation, mixed types, or necessity in all continuous Hahn parameters.
+then the source's type-I denominator Casoratian Xi_D is a nonzero polynomial without any zeros in the closed strip |Im x|<=1/2. For type II interchange a1 and a2. In particular this proves the first two numerical regions in §3.2 immediately after (3.31), extends them to arbitrary alternating length and gives an explicit region for the fourth observation. It does not assert the separate large-positive-difference region of the third observation, mixed types, or necessity in all continuous Hahn parameters.
 
 ## Proof
 
@@ -45,4 +45,4 @@ For fixed D, the full parameter region is an open convex subset of four real coo
 
 The real-axis and finite-shift endpoints are essential; the proof does not treat all off-axis adjacent pairs as impossible. The bound also excludes all relevant monic eigenvalue collisions, not merely collisions between selected seeds. It covers the full complex parameter domain specified in the theorem, including equal imaginary parts and integral delta within the region. The [Lean file](MPStrip105.lean.gz) proves the generic finite zero-run rule and prefix spectral cancellation over arbitrary fields; its boundary_spectral lemma uses a no-adjacent-root assumption for the MP application, whereas the cH application only needs the stronger crossing-run contradiction in the paper proof. The polynomial roots, complex imaginary-part comparisons, and continuous dependence are not kernel formalized.
 
-The source explicitly labels these regions numerical observations and offers no analytical existence proof in §3.3. Related classical difference equations and cH-to-MP limits are credited. Scoped source and prior-art search found no prior proof of this exact all-order bound. It is a proved companion for independent review, not a counted solution until its scope and distinctness are reviewed. Next question: extend across degree-resonance walls or prove the separate large-delta M=2 consecutive-pair observation; mixed type sets remain separate.
+The source explicitly labels these regions numerical observations and offers no analytical existence proof in §3.2 immediately after (3.31). Related classical difference equations and cH-to-MP limits are credited. Scoped source and prior-art search found no prior proof of this exact all-order bound. It is a proved companion for independent review, not a counted solution until its scope and distinctness are reviewed. The separate large-delta consecutive-pair observation is now covered by [A77](finite-moment-strip-agent77.md), [A13](continuous-hahn-high-delta-agent13.md), and the [full-step odd and sharp threshold extension](consecutive-orthogonal-casoratian-strip-agent105.md). The intermediate chambers and mixed types remain separate open questions.
