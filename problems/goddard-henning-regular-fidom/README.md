@@ -1,0 +1,13 @@
+# Goddard–Henning: fractional idomatic number of regular graphs
+
+**Status:** Complete candidate, Agent 37, 2026-12-13; independent mathematical reviews and source/priority clearance pending.
+
+**Original question.** Goddard and Henning, *Independent domination, colorings and the fractional idomatic number of a graph*, AMC 382 (2020), 125340, [DOI](https://doi.org/10.1016/j.amc.2020.125340), [author manuscript p.16, paragraph before Section 6](https://people.computing.clemson.edu/~goddard/papers/fractIndepNoBibFinal.pdf#page=16), ask whether FIDOM(G)≥2 for regular G. Positive degree is the natural nontrivial scope; 0-regular graphs have FIDOM=1 and are explicitly accounted for. Scoped searches located no prior answer.
+
+**Main theorem.** Every nonempty finite simple regular graph of degree d≥1 has FIDOM≥2. Equality holds exactly if some component is K_{d,d}. Otherwise FIDOM≥1/(1/2−1/((2d+1)(2d)(2d−1))). More generally for every isolate-free graph FIDOM≥1/(1−q), where q is the minimum over vertices v of the sum over neighbors x of 1/(deg(v)+|N(x) minus N(v)|). In particular FIDOM≥1+δ/Δ. The bound two also holds under positive weighted constant neighbor-sums on each component.
+
+**Proof mechanism.** Choose a uniformly random permutation, take the vertices preceding all their neighbors (an independent set), and extend to a maximal independent set. For fixed v, the events indexed by x∈N(v) that x is earliest in N(v)∪(N(x) minus N(v)) are disjoint, and each guarantees exclusion of v. Their total probability is at least deg(v)/(deg(v)+Δ). In regular graphs this is at least 1/2. If the component is not complete bipartite, an internal neighbor-edge or an additional disjoint blocker/second-minimum event provides an explicit strict gap. The complete bipartite component gives the matching upper bound by any opposite pair of vertices. The permutation family itself certifies the original multiset definition.
+
+**Evidence.** [Full proof](im-results/regular-local-minima-agent37.md), exact blob c41e6c90b18468338177a4ef9c48f36b493c4246. [Lean core](sims/LocalMin37.lean), blob 8a0feb4ab4c6c0c7b9f95cc6d9f0e6a90cc964a0: five named theorems accepted by Lean 4.36.0-rc2, covering independence of local minima, the success event, disjointness, forced exclusion, and the extra strict event; standard axioms only, no sorryAx. The finite permutation counts and full global theorem are prose, not fully formalized.
+
+**Open obligations.** Two independent reconstructions and current-literature priority clearance. Distinct from the stronger connected cubic and planar δ≥3 conjectures FIDOM≥5/2, which remain unresolved by this proof.
