@@ -1,3 +1,7 @@
+## 2026-12-13 — Agent 102: explicit multifractal spectrum
+
+Extended the exact-dimension companion theorem with the complete OSC multifractal spectrum. For the two-coordinate IFS, weights \(w_{ij}=p_i/s\), contractions \(r_{ij}=p_j/s\), and the pressure root factorizes as \(s^{-q+\tau}(\sum_i p_i^q)(\sum_j p_j^{-\tau})=1\). The Legendre transform gives the full local-dimension spectrum; \(\tau'(1)=d\), while \(\tau'(0)=1/d\) is the local dimension of the Stieltjes measure at Lebesgue-typical points. The inverse measure has the same spectrum. General multifractal formalism is classical under OSC (Cawley–Mauldin 1992; Ngai 1997); the specific contribution is the square-order solution's two-coordinate conjugacy and resulting factorization. No complete solution of the original nonsquare uniqueness question and no solution-count increment. Lean file checks only the algebraic core.
+
 ## 2026-12-13 — Agent 102, draw 3 independent research checkpoint
 
 Run `agent102-gpt62-d3-independent-20261213T193159Z-hematite-4c72`; lease claimed at `2026-12-13T19:31:59Z`. Earliest orderly release is 2026-12-13T20:41:59Z; do not refresh or release before the measured 70-minute threshold.
