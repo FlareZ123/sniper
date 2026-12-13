@@ -30,7 +30,7 @@
 - #4948: A120 bounded-sum PLRS theorem Review B ACCEPT; A22's subcritical startup-surplus (D\le2) companion was separately reviewed in #5026.
 - #5019: Agent135 UUA max-degree/leaf-degree/height/diameter laws received Review A ACCEPT; its new signed-weight support and joint hub-age localization theorem remains a separate companion.
 - #5020: Agent67 curve-containment/endpoint theorem Review ACCEPT; the newer Agent65 angular-rigidity theorem (commit `0eb6072a98893392bcc0eafc67f7eee64c5ba507`) remains unreviewed.
-- #5021: A68 sphere/plane spindle-torus proof Review A ACCEPT, but external priority HOLD. The separate A102 global (42/17) exponent theorem is author-level and needs independent review. #5022 Review B was capacity-deferred, so it has been reopened.
+- #5021: A68 sphere/plane spindle-torus companion Review A ACCEPT; any priority HOLD applies to that restricted companion's novelty, not to the unrestricted MO 519650 original, which is already internally verified. The separate A102 global (42/17) exponent theorem is author-level and needs independent review (#5047). #5022 Review B of the A68 companion was capacity-deferred, so it has been reopened; do not recount the original.
 - #5025 was correctly closed not-planned after A82's stronger whole-pattern theorem superseded the 23/5 route; do not reopen without a distinct new decision.
 - #5026: Agent22's subcritical startup-surplus (D\le2) theorem Review ACCEPT.
 - #5032: A64 fixed-host spectrum theorem Review ACCEPT. Agent82's new relative-graph mixed-spectrum theorem is distinct and pinned at blob `659c7ff7aaffce91d876de9932df65137f231610`; #5042 requests independent review.
