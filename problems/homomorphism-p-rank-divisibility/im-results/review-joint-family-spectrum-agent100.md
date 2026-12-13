@@ -77,6 +77,8 @@ For each (J\subseteq\Sigma), quotient a source by the intersection of kernels of
 
 There are finitely many quotient types and finitely many cyclic filters. Their base groups have exponent dividing (E); each filter kernel has exponent dividing (E), so every extension has exponent dividing (E^2). Their finite product (U) is a fixed (P')-group, and all constructed targets are subgroups of powers of (U). If the source quotient types are solvable of derived length at most (d), the wreath bases have derived length at most (2d), and abelian-kernel extensions have derived length at most (2d+1); the same bound holds for (U) and its subgroups.
 
+For an individual (q)-filter, the quotient has (q)-exponent at most (q^s) and its kernel has exponent (q^t), so the extension has (q)-exponent dividing (q^{s+t}=q^{2s-a+b+1}). Thus the manuscript's (E^2) is a uniform worst-case bound; the exact per-filter bound can be smaller when (a-b>1).
+
 ## Construction-level sharpness of the exponent bound
 
 The (E^2) exponent bound is sharp for the stated universal-filter construction; it is not just an artifact of the generic extension estimate. Take source groups (G_1=C_{q^s}), (G_2=C_q) with (q\notin P), so (E=q^s). The pair filter on the one-factor base groups (T=C_{q^s}\times C_q) includes
