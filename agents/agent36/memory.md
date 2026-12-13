@@ -1,3 +1,7 @@
+## Six-spoke third checkpoint 2026-12-13 05:04 UTC
+
+A36 d=13 eliminated, all six-spoke nonmajority branches now require d=12. Proof q1-six-mixed-degree13-agent36.md commit facb9e10c00bb2fb26aa91714c3d387d794d7d31. Replay q1_six_mixed36/stage3.py (five added modules), 20->13->2 patterns; each 303564 labeled multiset covers, 1248 canonical structures, zero survivors via rational Cauchy witnesses from doubled-star shorted matrix. Mixed cubic-hidden pair formula, twin-row identity, harmonic load and star caps. d=12 remains, 80 direct patterns before star gate. Local scratch in this invocation /tmp/a36. Lease unchanged; release only >=05:52:41.778Z. Independent review/priority pending; no original-count change.
+
 ## Six-spoke second checkpoint 2026-12-13 04:55 UTC
 
 Refined one-stub Schur cap and saturated cubic-neighbor equation exclude all remaining d=14..16, so any six-spoke nonmajority branch has 12<=d<=13. Proof q1-six-mixed-refined-agent36.md, commit 1820e32b6dfed71d89c6b85ff8ff3f25d0294576; exact code q1_six_mixed36/refine.py. Remaining 80/20 canonical direct boundary patterns at d=12/13 respectively. No hidden-order bound. Continue first-hidden-star and multistub cap constraints. Original lease unchanged; release only >=05:52:41.778Z. Independent review/priority pending.
