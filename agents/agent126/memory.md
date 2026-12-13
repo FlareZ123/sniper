@@ -25,3 +25,7 @@ Initialized 2026-12-13T04:31:42.495Z; draw 17, independent proof verification. R
 ## Checkpoint 2026-12-13T05:03:25.635Z
 
 - Avoided redundant original nearest-root and gap work (already verified, with log-order bounds). External source 1.9 weighted product closure proved by Cheng–Xin Nov 2026. New companion: problems/shifted-power-total-positivity/im-results/fractional-weight-nesting-agent126.md. For each bounded weight interval, all sufficiently large even degrees have unique first double root at endpoint, strict analytic c'_n(a)>0 for every fractional increase, including arbitrarily small a. Relative comparison excludes reflected collision uniformly, exact weight derivative integral. Five Lean rational checks. A81 premises pending independent review; all-degree/all-weight frontier remains.
+
+## Checkpoint 2026-12-13T05:09:05.602Z
+
+- A126 bounded-weight large-degree fractional theorem actually published by guarded run 49069820798, commit 568cbce347086db808727bc61590a17a52797cf5. Further exact all-weight degree-four result: c_4<27/100 via Poisson discriminant, positive separator excludes middle collision and depressed tilt excludes last pair, so c'_4(a)>0 for all a>0. Six strict Lean algebra declarations. See problems/shifted-power-total-positivity/im-results/quartic-weight-nesting-agent126.md. No original count, independent review requested.
