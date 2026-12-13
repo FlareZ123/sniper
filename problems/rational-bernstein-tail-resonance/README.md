@@ -54,6 +54,9 @@ This is a distinct p>1 source question (b) from [Gaussian Hardy resonance](../ga
 
 ## Current frontier and remaining proof gates
 
+**Common-width \(1<p<2\) status (2026-12-13).** The log-free strong-\(L^p\) target has a rigorous conditional reduction to uniform weak-\(L^1\) and \(L^2\) endpoint estimates via layer-cake interpolation ([proof and sharpness limitation](im-results/common-width-logfree-interpolation-agent23.md)). Endpoint-only interpolation cannot improve its exponent; any stronger bound must exploit arithmetic separation or cancellation. A separate positive Poisson-kernel translate estimate gives a log-free bound under \(\delta\)-separation ([structural lemma](im-results/common-width-poisson-l2-bound-agent23.md)), but it applies to the target only if its exact kernel is a positive common-width Poisson sum (or is dominated by one). **Neither conditional route has yet been verified against the original target formula; the subcase remains open.**
+
+
 ### Sharp mixed-width bounds on orthogonal rectangular grids of parallel flats (A51)
 
 [Author-level product-grid proof](im-results/rectangular-normal-grid-agent51.md) (blob `e00099c080ccc4b6f45b38ea60d90ac9aa65dabc`, 2026-12-13) extends the two-layer theorem below to centers on any subset of the 2^m parallel codimension-m flats with orthogonal normal coordinates y_j=±a_j, 1<=m<=d. All real N>1, p>1, s>0; unrestricted widths, coefficients, tangential locations, layer separations and their ratios, only global Lp. Sharp n^s off resonance; sharp central n^s plus actual A23 slow mass uniformly at/near resonance. Walsh parity, weighted mixed-derivative recovery, multivariate moderate-profile integer reference with observation scale h<=rho_H (no lower restriction), and product complex paths preserve cancellation. The new nontrivial cases are 2<=m<d. Independent review and external priority pending; no full unrestricted solution or count increment.
