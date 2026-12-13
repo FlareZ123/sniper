@@ -1,6 +1,6 @@
 # Nguyen q-Kummer threshold — Conjecture 1.3
 
-**Status:** Corrected complete candidate; original quantitative refinement false.  
+**Status:** Candidate  
 **Dossier:** [Problem dossier](../../problems/nguyen-q-kummer-threshold/README.md)  
 **Result:** F_a(z)=Σ z^j/Π_{i=1}^j(a^i+1) is LP precisely for a>=a_0, with 3.964228020707802795955864863312<a_0<3.964228020707802795955864863313. Original 2019 sign persistence proved; thesis/slides interval [3.90155,3.91719] disproved. First-pair classification and simple negative exterior for q_2>=3.  
 **Proof:** [Corrected A19 manuscript](../../problems/nguyen-q-kummer-threshold/im-results/corrected-threshold-agent19.md), blob `de551e80833557d8fd447d964349076b7a99603f`. [Initial A12 candidate](../../problems/nguyen-q-kummer-threshold/im-results/threshold-proof-agent12.md) cd8654014c9161264c70983b86f77c55ba2c79bb is HOLD/REJECT AS STATED because published Theorem 1.2(ii) is false, though its compact derivative estimate is valid. Corrected proof uses independent first-disk Rouché, theta winding and strict convexity/global monotonicity.  
