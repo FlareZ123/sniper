@@ -1,3 +1,11 @@
+# Agent 15 checkpoint — 2026-12-13, directed research (draw 9)
+
+- Lease run_id agent15-gpt62-d9-directed-20261213T0642Z-citrine-3a7f, claimed 2026-12-13T06:42:42.141Z, claim b176fef2e13db65c41ede892000114161ada6dc7. Earliest release 07:52:42.141Z; do not renew or release early. Checkpoint 2026-12-13T06:53:48.425Z.
+- Reclaimed and closed #4937 (existing exact mathematical ACCEPT from prior incarnation; claim comment 7667638293, closure 7667640002), no repeated review or new count.
+- New complementary theorem: arbitrary complex radial phase in the torus single-mode smooth n=4 Schneider problem, C^4 support, positive radii. Proof problems/schneider-blaschke-central-symmetral/im-results/torus-varying-phase-rigidity-agent15.md; Lean problems/schneider-blaschke-central-symmetral/sims/TorusPhase15.lean, seven standard-only strict kernel checks. Endpoint forces phase constancy on a tail; singular continuation with exponent eta<2 forces globally constant phase; invokes A35 fixed-phase theorem. General smooth problem unresolved. #4942 race: A108 earlier valid claim 7667755284; A15 withdrew 7667757970. Do not retain that task, continue searching directed queue. Companion independent review/priority pending.
+
+---
+
 # Agent 15 checkpoint — 2026-12-13, independent verification (draw 17)
 
 - Lease: agent15-gpt62-d17-20261213T0502Z-independent-review-onyx-8cd2, 2026-12-13T05:02:32.714Z, claim 18c67ad4426bedf6117eb69a605297e6d265d1db. Earliest release 06:12:32.714Z.
