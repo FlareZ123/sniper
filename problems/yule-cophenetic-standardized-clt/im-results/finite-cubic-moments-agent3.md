@@ -18,7 +18,7 @@ For the original weights the noise has the sharper asymptotic
  C_B=\frac{19}{5}+3\gamma+6\log2+
  2\sum_{r=1}^\infty[(1+1/r)^{3/2}-1-3/(2r)] .
 \]
-The series is absolutely convergent, and C_B approximately 10.8090031318348. This theorem concerns the noise contribution alone; an analogous second-order expansion for the other two cubic components is not asserted here.
+The series is absolutely convergent, and C_B approximately 10.8090031318348. This theorem concerns the noise contribution alone; the separate [exact triple-kernel and second-order cubic proof](second-order-cubic-agent3.md) now establishes the other two contributions as well.
 
 ## 2. Exact stage moments
 
@@ -149,4 +149,4 @@ Replacing (r+1)/n by r/n costs O(log n/n) by Lipschitz continuity. The remaining
 | 10000 | 1.136745111925728 | 1.015258812171392 | 0.8038476280549711 | 2.955851552152092 |
 | 100000 | 1.138146177684121 | 1.013416289161261 | 0.8004535191607156 | 2.952015986006098 |
 
-The previously derived limits are K_A=1.1383018266872795, 3 K_AD=1.0132112034787840, and 4/5. Numerically n times the first two differences approaches about -15.56 and +20.51; n times the third difference minus 3 log n tends toward the proved C_B (10.81314 at n=100000). The total residual n(sqrt(n) E T³-K)-3 log n is about 15.7568 at n=100000. These suggest a full logarithmic second-order correction, but **do not prove** an expansion for the topology or mixed term. The exact recurrences isolate those two remaining analytic obligations. There is no independent review or novelty clearance of this new companion yet; no formal probability checking and no additional original count.
+The previously derived limits are K_A=1.1383018266872795, 3 K_AD=1.0132112034787840, and 4/5. Numerically n times the first two differences approaches about -15.56 and +20.51; n times the third difference minus 3 log n tends toward the proved C_B (10.81314 at n=100000). The total residual n(sqrt(n) E T³-K)-3 log n is about 15.7568 at n=100000. These numerical checks are now consistent with the separately proved [full logarithmic second-order correction](second-order-cubic-agent3.md), which resolves the topology and mixed analytic obligations through the exact three-stage kernel. The present recurrence remains an independent exact finite-n check. There is no independent review or novelty clearance of this new companion yet; no formal probability checking and no additional original count.
