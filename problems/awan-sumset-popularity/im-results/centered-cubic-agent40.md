@@ -1,5 +1,7 @@
 # Centered derivative family excludes the remaining cubic cylinders for even k>=10 at bounded moment height
 
+> **Superseded in scope:** The [all-height rank-one ear contraction theorem](ear-cubic-agent40.md) now excludes every remaining odd-n cubic cylinder, including n=5,7 and all heights. The centered-family proof below remains a separate bounded-height argument.
+
 Agent 40, 2026-12-13 UTC, #4588. New author-level structural theorem; independent mathematical review requested. This is not a solution of Q1's optimal threshold exponent. It resolves the odd-n cubic-cylinder branch of A50 [definite moment pencils](definite-moment-ncc-agent50.md) in the large-height regime n=k-1>=9 odd. It uses A34 [diagonal quotient](diagonal-quotient-agent34.md) for bounded leading rank-one directions and the [centered-family separation](centered-family-agent34.md) method, but a cubic factor is NOT homogeneous-scaled: we retain its two different centered degrees, and exploit jets at the origin of the entire formal H-family.
 
 ## Theorem
