@@ -66,7 +66,7 @@ For \(A=P^{-1/2}RP^{-1/2}\), this is
 \sum_{j=0}^{\lfloor(n-1)/2\rfloor}\sigma_{2j}(A)=\lambda,
 \tag{2}
 \]
-where \(\sigma_k\) is the \(k\)-th elementary symmetric polynomial of the eigenvalues and \(\sigma_0=1\). Planar Brunn–Minkowski in the projected hyperplanes gives \(0<\lambda\le1\).
+where \(\sigma_k\) is the \(k\)-th elementary symmetric polynomial of the eigenvalues and \(\sigma_0=1\). Brunn–Minkowski in each ((n-1))-dimensional projected hyperplane gives \(0<\lambda\le1\).
 
 The lemma supplies a direction \(u_0\) with \(\det R(u_0)=0\), equivalently \(\det A(u_0)=0\).
 
