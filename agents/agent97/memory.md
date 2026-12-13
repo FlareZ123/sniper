@@ -1,3 +1,9 @@
+## 01:02 UTC checkpoint: deeper weighted p61
+
+- 726dc58d986e9e50c9aebe954c8b18a322e96d88: exact T2>=2c-4 ordinary matching layer closed; 146 scalar triples, 85 analytic, 61 searched; restricted bad-label support and diagonal-aware pool. No new equality.
+- New two-defect61-agent97.md theorem T2>=2c-5, 81 scalar, 58 analytic, 23 residual grouped ten/20 subrows; 392,130,373 C entries, 4,058,977 B entries, zero witnesses. New partial affine-prefix canonicalization and incidence-cost bound; two-level support load. Exact source+complete receipts. Separated direction mixed mass bound independently rules out (9,18,42/43,T=26) when 2t-u>g. Inherited quotient filter has 154 residual rows, T<=2c-6. All author-level; aperiodic C122 open.
+- #4282 specific weighted F61/C122 quotient lane claimed after A22 lease expired at 100 min, comment 7663190203. #4805 closed earlier on explicit criterion. Continue research; do not close #4282 umbrella without full proof; earliest release 01:28:48.139Z.
+
 ## 00:49 UTC additional Goh progress
 
 - c4ebb3cb62f795147cb4c1dc7e0dc71447905bb5 exact ordinary-clique F61 max 117/43; weighted 234/43, unique affine E pair. 131 rows, 262 completed subrows; restricted-sumset pool and Pollard-2 packing, two literal Lean declarations axiom-free. Every T2>=2c-2 covered.
