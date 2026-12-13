@@ -22,6 +22,33 @@ for g=P/D. Vacuous denominator spheres are allowed (there are at most deg(D)/2),
 
 Every listed map has a two-dimensional exceptional set (isometries have dimension three). Every nonisometric rank-three map has dim_R E*<=2, and all its two-dimensional exceptional strata are contained in O_d(1) planes and spheres. The remaining exceptional strata have dimension <=1 and bounded complexity. In particular every nonisometric rank-three map of reduced degree >4 has dim_R E*<=1. If g is birational, only isometries, scaled inversions and iota∘T∘iota remain; the plane family and sphere family with R!=1 are generically two-to-one over C.
 
+### Explicit converse certificates for the exceptional normal forms
+
+The two nonbirational normal forms have particularly simple source-center surfaces and target-center maps. These formulas also prove directly that the listed families really do have two-dimensional exceptional loci.
+
+For J_P, write p=(a,b,0), s=a^2+b^2, and c_P(p)=(2a,2b,s-1)/(s+1). Then |c_P(p)|=1, and direct expansion gives the exact identity
+```
+c_P(p) dot J_P(x) - 1
+  = -2 (|x-p|^2 - 1) / ((s+1)|x|^2).
+```
+Thus J_P maps the source unit sphere S_p into the tangent plane c_P(p) dot y=1 of the projective unit sphere wherever the rational expressions are defined.
+
+For J_R, let |p|=R and c_R(p)=p/R. Then |c_R(p)|=1, and
+```
+c_R(p) dot J_R(x) - 1
+  = -(|x-p|^2 - 1) / (R^2+|x|^2-1).
+```
+So J_R(S_p) lies in the tangent plane c_R(p) dot y=1 on its regular locus.
+
+A projective automorphism T preserving the projective unit sphere carries the tangent plane at a point c of that quadric to the tangent plane at T(c). Finally, if |c|=1 and c dot y=1, then
+```
+|2y/|y|^2 - c|^2
+  = 4/|y|^2 - 4(c dot y)/|y|^2 + |c|^2 = 1.
+```
+Consequently iota composed with T composed with J_P sends S_p, for generic p in the plane p_3=0, into the unit sphere centered at T(c_P(p)); iota composed with T composed with J_R does the same for generic p on |p|=R, with target center T(c_R(p)). The source parameter sets are surfaces, and the excluded poles and projective points at infinity remove only proper algebraic subsets. This supplies explicit two-dimensional exceptional strata for both normal forms.
+
+For completeness, scaled inversion f(x)=a x/|x|^2 sends S_p, when s=|p|^2-1 is nonzero, to the sphere centered at a p/s with radius |a|/|s|. Hence |p|^2=1+|a| (and also |p|^2=1-|a| when positive) gives a two-dimensional exceptional source-center sphere. Isometries preserve every S_p.
+
 **Theorem B (lower rank).** If 1<=r<=2, there is a bounded-complexity semialgebraic set A_g of real dimension <=1 such that outside A_g, every exceptional target center c is a center of a unit sphere containing the entire rational image of g. There is at most one such center for r=2, at most two for r=1. If r=0, g is constant and its possible target centers are exactly the unit sphere about that constant (except vacuous denominator spheres).
 
 **Theorem C (cross incidences).** For finite disjoint P,Q of sizes m,n in the respective domains of bounded-degree rational maps f,g, mark unit edges pq for which |f(p)-g(q)|=1. All marks for which both endpoints have proper cleared spherical constraints number
@@ -191,5 +218,8 @@ All denominators are nonzero for small s, as the point and dual vectors approach
 ## 9. Scope and evidence
 
 [Lean scalar checks](../sims/TwoMap140.lean): sixteen declarations checked locally in Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound. These check the stereographic norm/chord/plane formulas, denominator difference, inversion power-sum relation, exceptional parallel pencil classification, mixed circumdiameter polynomial and positive leading coefficient, Lorentz boost identities and the plane/sphere/inversion scalar formulas. The differential geometry, rational function field, semialgebraic and divisor arguments, genericity and limiting geometry are prose proofs.
+
+
+[Committed exact exceptional-center certificate](../sims/ExceptionalCenter140.lean): six core-Lean declarations check the stereographic center norm, both cross-multiplied tangent-plane identities and their sphere specializations, and the inversion-of-a-tangent-plane identity over Rat. Each #print axioms report contains only propext, Classical.choice, and Quot.sound. The projective tangent-plane transport is the standard geometric step stated above; the file does not formalize the classification's differential-geometric or divisor arguments.
 
 Theorems A–C extend the earlier self-map and high-norm-pole results; D uses A13's generic inversion method but gives a new spherical-part lift with the extra two-fixed-birational-map preservation property. A proper classification of arbitrary cross maps is necessary even if each individual map satisfies the self-map theorem. In particular an approach by piecewise field-embedding realizations must address these exceptional surface families or exploit additional arithmetic restrictions; bare birationality and admissibility cannot remove them. Independent review requested; scoped priority HOLD. No unconditional improvement of the global restricted U,A,F,G exponents, nor new original-problem count.
