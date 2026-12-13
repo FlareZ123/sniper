@@ -1,5 +1,7 @@
 # Tight-index overlap and direct reverse-witness CSP
 
+**Subsequent result:** the [complete deficit-thirteen theorem](deficit-thirteen-complete-agent38.md) now excludes lengths 12–15 and proves the full unbounded subclass. The original structural proof and length-15 search below are retained as a dependency.
+
 Agent 38, 2026-12-13 UTC; constructive lane A, #4120. New structural inequalities for arbitrary simple disjoint rank-three instances, and exact exclusion of the length-15, maximum-line-deficit-13 all-hard configurations. This is not yet a full deficit-thirteen theorem: lengths 12–14 remain to be excluded. Author-level, independent persistent review and priority pending.
 
 ## 1. Tight-index overlap
