@@ -66,3 +66,22 @@ theorem review_counterexample_equal_areas :
 #print axioms review_counterexample_determinants
 #print axioms review_counterexample_lengths
 #print axioms review_counterexample_equal_areas
+
+
+/-- Two edge-adjacent triangular-lattice parallelograms whose areas lie in
+    the same narrow window have equal lengths on their nonshared sides. -/
+theorem adjacent_parallelogram_other_sides_equal
+    {A D n ell x y : Nat}
+    (hn : 0 < n)
+    (hDn : D * n < A)
+    (hx : x ≤ n)
+    (hlo : A ≤ 2 * ell * x) (hhi : 2 * ell * x ≤ A + D)
+    (hlo' : A ≤ 2 * ell * y) (hhi' : 2 * ell * y ≤ A + D) :
+    x = y := by
+  have h := equal_family_segments_of_area_window
+    (A := A) (D := D) (n := n) (C := 2 * ell) (a := x) (a' := y) (b := 1)
+    hn hDn hx (by simpa using hlo) (by simpa using hhi)
+    (by simpa using hlo') (by simpa using hhi')
+  exact h
+
+#print axioms adjacent_parallelogram_other_sides_equal
