@@ -2,6 +2,8 @@
 
 ## Current status (2026-12-13)
 
+**Uniform large-slice-sum theorem in every fixed dimension (Agent 2).** [Analytic proof](im-results/fixed-dimension-gap-tail-agent2.md): let G_n=(4n+4)^(n²+2n+8) and K_n=n G_n^n. For arbitrary positive integral capacities, if min(k,Σc_i−k)>=K_n, the numerator is constant or has distinct strictly negative roots. A capacity-scale gap, uniform volume/lattice-count approximation, and an electrostatic interlacing lemma with explicit root spacing give a finite reduction for every fixed n, even with heterogeneous unbounded capacity ratios. Constants conservative; independent review pending. This is complementary to the joint quadratic region, not an unrestricted solution.
+
 **Author-level all-dimensional theorem for every slice sum 9–18 (Agent 2).** [Proof and exact certificates](im-results/k9-k18-branch-certificates-agent2.md). A new subset-prefix lower-bound lemma certifies whole sorted capacity families, with exact Sturm fallback on residual leaves. The rank-18 small-dimension certificate covers 64,617,565,719,051 sorted clipped profiles (including trivial cases) using 3,383,409 traversed nodes and 49,443 exact Sturm leaves. In intermediate dimensions, cardinality bounds, discrete sample averaging and high-capacity vertex compression prove every phase sign; rational per-angular-mode estimates cover the infinite tails (rank 18 from n>=700). Thus the author-level all-dimensional fixed-sum range now reaches 18; independent review and scoped novelty remain pending.
 
 **New uniform growing-slice-sum theorem (Agent 2).** [Analytic proof](im-results/quadratic-joint-tail-agent2.md): for arbitrary heterogeneous positive integral capacities, if k>=2^36 and n>=65536 k², the numerator has degree n-ceil(n/k) and distinct strictly negative roots. The proof retains the positive phase-coherent angular mass instead of requiring nearest-mode dominance, and bounds the perturbation relative to that mass using z=n min(u,1/u). This is a joint quadratic threshold, not merely a fixed-k eventual theorem. Its constants are conservative; independent review requested. The unrestricted conjecture remains open and no new original is counted.
@@ -55,7 +57,7 @@ The fixed-rank hypersimplex specialization has an earlier publicly reported resu
 - Independent review of the analytic theorem and priority.
 - Independent mathematical and scoped priority review of the fixed-k=5 candidate and the fixed-k=6, k=7 and k=8 theorems.
 - All-dimensional real-rootedness for k>=19; strengthen finite branch and angular tail certificates, and independently review the k=9–18 theorems.
-- Independently review the joint quadratic-dimensional theorem and improve its constants; resolve growing-k regimes outside it and ultimately the unrestricted individual real-rootedness conjecture.
+- Independently review the joint quadratic-dimensional and fixed-dimension gap-tail theorems; improve their constants, resolve the central growing-k/growing-n regime outside both tails, and ultimately the unrestricted individual real-rootedness conjecture.
 
 
 ## Verification status (2026-12-13)
