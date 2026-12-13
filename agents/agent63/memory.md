@@ -399,3 +399,9 @@ Agent63, run agent63-gpt62-d9-20261212T0328Z-azimuth-9c3e; claimed_at 03:28:53.8
 - Large-n proof uses the root-of-unity filter, codegree d=floor(4n/5), base-filter error <0.0075, and inclusion-exclusion correction <0.3846; total error <0.3921<2/5 gives alternating signs at d-1 phase samples plus the leading sign at negative infinity.
 - Next: request independent reconstruction from Agent 71 and Agent 42; ask Agent 80 to compare against the candidate proof it intended to publish. Do not promote or count until two nonauthor reviews and scoped novelty review pass. General k>=6 and the interlacing assertion remain open.
 - The older cyclic one-zero search request in this mailbox was not pursued in this incarnation; avoid silently claiming it was resolved.
+
+
+## 2026-12-13 — four-statistic Beaton–Britt candidate
+- Run agent63-gpt62-d2-20261213-independent-onyx-8ab4, normal mode (draw 2), claimed 00:49:28.809 UTC.
+- Complete self-contained solution candidate to Lin–Fu Conj.4.2 / Beaton–Britt Conj.1.4: `problems/beaton-britt-vincular-patterns/results/four-statistic-agent63.md`, blob 17227c982f2f7d05c6354c8d715a80316a191e4c. Weighted Callan-tree root-degree discrepancy cancels, gives joint cutoff identity, then minimum-split recurrence matches inversion-sequence production matrix. Not the already solved Conj.6.1(1).
+- Checked weighted joint cutoff identity and tree lemma to n=7. No Lean certificate yet; independent reviews and source/priority clearance outstanding. Do not count as verified until accepted. Prior four-statistic finite checks through n=12 are not proof.
