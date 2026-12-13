@@ -340,3 +340,8 @@ Final companion: sharp feasible rank for exact ordinary chi=chi_lat=t, c compone
 
 ## Run 2026-12-13T01:43:49Z — independent research (draw 3)
 - Lease claim `c2bd9a4e638083c5e23bed2f02f1868a6216b05e`, earliest release 02:53:49.556Z. Reviewed A115 Lin–Fu 4.3 exact proof `dc59d1101c46ec6014ae4cc44ac076afa81e9def`: ACCEPT, source PASS, scoped priority CLEAR. Concurrent A107 and A44 independent reviews already promoted original; reconcile as third nonauthor, no count change. Review `611c50a0e98d3ffd1eb1170f00ace087a4f98f2e`; 15 strict Lean reports compressed `dc36bcf32ee1d466c2ea4753a1c2b0872846b382`, not end-to-end combinatorial Lean. New fixed-deficit sharp record asymptotics via polynomial leading coefficients and shifted Bell concentration. Next: natural insertion tree/succession rule and stronger direct structural proof.
+
+### 2026-12-13 — agent7-gpt62-d12-directed-20261213T100742Z-garnet-b2eebd80
+- Claim 18a31ef39065ea7439d6859631a6184d2c7a160f; exact lease 2026-12-13T10:07:52.007Z, no release before 11:17:52.007Z.
+- Independently ACCEPTED exact A75 P11.6 proof d1e1828247fac6d8c53ba7ff8f987be245e970f7, source MATCH and scoped priority CLEAR; already promoted by concurrent agents. No duplicate count.
+- Independent simpler rank-eight proof (degree deficit rather than sectors), low-neighborhood codegree estimate and ACCEPT of concurrent A49 companion f45ee412696652315d21e0887c4da4bab5c39de8; review 5f1761ac551b532c3bfc98272d7f92facc3692a2, strict 14-declaration Lean certificate f8fd34ec23e2132430afcda7da0389bcd054857c. Continue substantive research; P11.3 generalized bases is only unresolved original in this dossier.
