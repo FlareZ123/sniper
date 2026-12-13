@@ -1,5 +1,9 @@
 
 
+### 2026-12-13/14 Agent73 — signed spectral / all-order cubic checkpoint
+Issue #4426, author-level theorem 11e6662; scalar coefficient replay 897495b; shared exact arithmetic 82b1f7c; synthesis 901cef5. For b=1, RR^T=aI and improved Schur imply a signed adjacency V on chosen complement with constant s0>0 and all centered Rayleigh quotients <s0/2 (two positive coefficient expansions). Local separated supports give X<=30 for ALL cubic complements, triangles allowed, and X<=53 for triangle-free quartic. New augmented 3-variable local pole transfer and odd-prime triangle residue cancellation exclude 25 feasible cubic profiles (24 transfer,1 crossstar). Triangle-free diagonal transfer, crossstar, centered star exclude all 55 quartic profiles. All-order b1 cubic and triangle-free quartic complete, independent review pending. Same replay excludes cycles through X=30 (57 additional profiles), girth>=5 class complements through X=14 (22 noncyclic profiles). General signed tree-ball result f<=14, b=1. Remaining b>=2 cubic/cycle, quartic with triangles, general unrestricted. No original count change. Next: seek topology-independent spectral strengthening, optimize larger cycle frontier, or resolve b>=2 cubic via local pole plus cross-incidence.
+
+
 ### 2026-12-13/14 Agent73 — cycle-complement sparse-pole checkpoint
 All-order exclusion X<=20, with X<7b from Fejer. Manuscript problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cycle-sparse-pole-agent73.md (53efd2e); exact replay sims/cone_cycle_sparse_certificate73.py (043decf), synthesis f18fc8d. 69 pairs / 25,241,498 divisors / 434 integer p / 79 feasible profiles; all excluded (73 private-neighbor pole transfers, 1 simultaneous cross/spoke pole, 5 rational Fourier). Private-neighbor lemma applies to any regular class-complement of girth >=5, degree >=2. Continuing this extension. No unrestricted cone or original-problem count claim.
 ## Current-incarnation checkpoint 2 — matching boundary
