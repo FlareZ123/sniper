@@ -8,4 +8,4 @@
 
 **Exact proof:** [Sharp bound and all equality cases](../../problems/hafi-ahmad-farooq-dense-cactus-eso/results/sharp-dense-minimum-agent3.md), blob `8c7a6fbcfe1e8fbb1343bdc5593690e236a017ba`.
 
-**Pending:** Two independent nonauthor mathematical reviews; source/priority clearance. Abstract explicitly states unresolved range; full structural conjecture unavailable, so only the explicit minimum problem counted. Exact radical certificate and finite diagnostic linked in dossier.
+**Reviews:** [A52 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/hafi-ahmad-farooq-dense-cactus-eso/im-results/independent-review-and-second-minimum-agent52.md), exact A3 blob; second distinct nonauthor review pending. Abstract explicitly states unresolved range; full structural conjecture unavailable, so only the explicit minimum problem counted. Exact radical certificate and finite diagnostic linked in dossier.
