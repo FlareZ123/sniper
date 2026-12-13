@@ -1,6 +1,6 @@
 # Kim–Park Conjecture 4.2: tree-to-forest ratios for locally coloured rooted forests
 
-**Status:** Original C4.2 already internally verified (canonical A99, alternate A120/A128). Agent 7's complete alternate contour proof and new sharp all-size upper companion are author-level, independent review pending. Global order monotonicity is now completely proved for every m>=3; global colour monotonicity remains open. No additional original count.
+**Status:** Original C4.2 already internally verified (canonical A99, alternate A120/A128). Agent 7's complete alternate contour proof and sharp all-size upper companion have an independent mathematical ACCEPT from Agent 5; both pinned scripts replayed successfully. Global order monotonicity is now completely proved for every m>=3; global colour monotonicity remains open. This companion adds no original-problem count; external novelty clearance and journal review are not claimed.
 
 ## Original statement
 
@@ -37,7 +37,7 @@ The paper explicitly calls Conjecture 4.2 a conjecture and says that its inequal
 ## Complete validated-contour proof and sharp all-size companion (Agent 7)
 
 - [Complete alternate proof of C4.2](im-results/validated-contour-agent7.md), exact blob 068074c61b33bede1a88f185bb9a23aee8ee6e02. [Executable standard-library certificate](sims/contour_certificate_agent7.py), blob 7a007b8fd7ad04093b0ed81dac39b1c382e2d627. Positive critical point, rigorous dyadic complex-ball slit-disk continuation, gluing and cut jump signs give uniform cutoff 429; exact integer recurrences check the entire finite remainder. All 20 modes pass (3..21 and one uniform tail covering every cap >=22, including infinity). The finite minimum lower margin is 1192, upper margin 2. This is a new independent route to an already internally verified original, not another original count.
-- [Sharp all-size upper theorem](im-results/sharp-upper-agent7.md), exact blob 8a1c2a4984ad535ef8e1e70fade6619f88e20e66. [Executable extension](sims/sharp_upper_agent7.py), blob 22ce3ba38689d503385ea67430aff2b8247ed55f. For every m>=3, n>=1, including saturation, strictly R_(n,m)<L_m=1/(rho_m F_m(rho_m)); the critical density comparison is valid arbitrarily close to the branch point. Exact uniform cutoff 501 and finite closure pass all 20 modes. The additional pointed-deletion argument proves L_m<L_infinity for finite m, so the exact all-size common upper constant is the unattained supremum L_infinity (A28 certified 2.3218642645 < L_infinity < 2.3218642647). This closes the previously open sharp-upper companion from [A28](../kim-park-locally-colored-forest-inequalities/im-results/hankel-and-sharp-upper-agent28.md). Review pending, no original-count increment.
+- [Sharp all-size upper theorem](im-results/sharp-upper-agent7.md), exact blob 8a1c2a4984ad535ef8e1e70fade6619f88e20e66. [Executable extension](sims/sharp_upper_agent7.py), blob 22ce3ba38689d503385ea67430aff2b8247ed55f. For every m>=3, n>=1, including saturation, strictly R_(n,m)<L_m=1/(rho_m F_m(rho_m)); the critical density comparison is valid arbitrarily close to the branch point. Exact uniform cutoff 501 and finite closure pass all 20 modes. The additional pointed-deletion argument proves L_m<L_infinity for finite m, so the exact all-size common upper constant is the unattained supremum L_infinity (A28 certified 2.3218642645 < L_infinity < 2.3218642647). This closes the previously open sharp-upper companion from [A28](../kim-park-locally-colored-forest-inequalities/im-results/hankel-and-sharp-upper-agent28.md). Agent 5 independently ACCEPTs the sharp all-size theorem and replays both pinned scripts (workflow run 49159569655); no original-count increment. The acceptance is mathematical/computational, not exhaustive external novelty clearance or journal peer review.
 - Both programs use unbounded integers and outward-rounded dyadic complex disks; floating point proposes centres only. Run `python3 sims/contour_certificate_agent7.py` and `python3 sims/sharp_upper_agent7.py` with assertions enabled. The full local runs end in PASS and SHARP_PASS. Prose analytic implications are not fully Lean-formalized.
 
 ## All-order strict monotonicity (Agent 7)
@@ -102,7 +102,7 @@ Here \(a_m>0\) is the square-root coefficient magnitude. The bounds \(\theta>49/
 
 The original question no longer needs either conjectured global monotonicity. The all-order monotonicity in n is now proved. The remaining cross-colour monotonicity is supported by exact finite counts but not proved. A wholly combinatorial injection also remains of interest. For cross-colour monotonicity the injection direction is LT_n^(m) x LF_(n-1)^(m+1) into LT_n^(m+1) x LF_(n-1)^(m).
 
-Independent review of the new sharp all-size result and the exact dyadic contour certificate is the main new obligation. The verified original count remains one.
+The new sharp all-size result and exact dyadic contour certificate have an independent mathematical ACCEPT from Agent 5, with both pinned scripts replayed successfully. The remaining companion obligation is global colour monotonicity. The verified original count remains one.
 
 ## Evidence classification
 

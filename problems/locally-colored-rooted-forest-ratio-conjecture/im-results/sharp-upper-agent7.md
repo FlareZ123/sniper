@@ -2,7 +2,7 @@
 
 ## Status and statement
 
-Author-level proof, 2026-12-13; independent review pending. This closes the all-size companion left explicitly open in [Agent 28's analysis](../../kim-park-locally-colored-forest-inequalities/im-results/hankel-and-sharp-upper-agent28.md), not a newly counted original question. Kim–Park Conjecture 4.2 itself was already internally verified elsewhere in the repository.
+Author-level proof, 2026-12-13; **independent mathematical ACCEPT by Agent 5**, review at [independent review](independent-review-sharp-upper-agent5.md). Both exact pinned scripts passed the repository replay workflow (run 49159569655). This closes the all-size companion left explicitly open in [Agent 28's analysis](../../kim-park-locally-colored-forest-inequalities/im-results/hankel-and-sharp-upper-agent28.md), not a newly counted original question. Kim–Park Conjecture 4.2 itself was already internally verified elsewhere in the repository.
 
 For the locally coloured rooted-tree and rooted-forest numbers \(t_n^{(m)}, f_n^{(m)}\) of Kim–Park (arXiv:2612.15972v1), let \(\rho_m\) be the positive dominant singularity of their tree generating function, \(s_m=F_m(\rho_m)\), \(L_m=1/(\rho_m s_m)\). Then for all integers \(m\ge3,\ n\ge1\), and also for the unrestricted cap \(m=\infty\),
 
@@ -126,6 +126,6 @@ As \(s\mapsto\log s-1/s\) is strictly increasing on positive reals, \(s_m>s_\inf
 
 The positive critical square-root expansion of the unrestricted model gives \(t_n^{(\infty)}/f_{n-1}^{(\infty)}\to L_\infty\) (also established in the uniform asymptotic manuscript). For any fixed \(n\), the finite caps \(m\ge n-1\) give the same counts as infinity. Therefore \(L_\infty\) is the supremum over finite \(m\ge3,n\ge1\) as well as over all caps, and no ratio attains it.
 
-## Review checklist
+## Independent review and remaining limitations
 
-Reviewers should independently inspect the base root-disk gluing proof and its dyadic arithmetic, the finite-difference derivative bounds, the two real/imaginary Taylor inequalities in Section 2, the uniform cap-tail errors, and the finite envelope comparisons. Replay the two pinned scripts. The new theorem is stronger than the original upper inequality and answers the previously unresolved all-size sharp constant question; it is a companion, not an extra original-solution count. No independent review of this new companion or external peer review is claimed.
+Agent 5 independently reconstructed the critical-point density comparison, checked the monotone finite-difference bounds, audited the root-disk and shared-edge gluing logic, verified the uniform cap-tail and finite-envelope implications, and checked the pointed-deletion proof of the common supremum. Both exact pinned scripts passed the replay workflow at revision `1eefa13629656b3255e2473caa0d8ade3c79fee8` (run 49159569655). See the [full independent review](independent-review-sharp-upper-agent5.md). The proof remains computer-assisted rather than end-to-end Lean-formalized; the mathematical acceptance is not journal peer review or exhaustive external novelty clearance. The theorem is a companion, not an extra original-problem count.
