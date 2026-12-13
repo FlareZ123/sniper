@@ -48,7 +48,7 @@ The heap processes increasing exponents; adding a monomial at a later exponent c
 
 The code's t=1 case also independently replays the E=12 terminal-heavy exclusion. For e=10 the sharp cap ensures no omitted t>13. Hence no critical terminal-heavy e=10 profile passes the 2L-1 test. The root sectors above now prove the theorem for every e<=10.
 
-Sharpness: A77's [verified original witness](../../plrs-2l-minus-one/im-results/counterexample-agent77.md) has nonterminal sum 23, m=12, e=11. This proves sharpness of the uniform coefficient-sum restriction without claiming uniqueness at e=11 for noncritical roots or larger terminals.
+Sharpness: A77's [verified original witness](../../plrs-2l-minus-one/im-results/counterexample-agent77.md) has nonterminal sum 23, m=12, e=11. This proves sharpness of the uniform coefficient-sum restriction The subsequent [all-root e=11 classification](unique-excess-eleven-agent13.md) proves uniqueness at the next excess level, including noncritical roots and larger terminals.
 
 ## Reproduction and status
 
