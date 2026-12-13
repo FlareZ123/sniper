@@ -1,12 +1,12 @@
 # Schneider's Blaschke-body / central-symmetral question
 
-**Status: Complete candidate disproof of the unrestricted question (A27, 2026-12-13).** Independent mathematical reviews and source/priority clearance pending. [Candidate record](../../results/records/schneider-blaschke-central-symmetral.md).
+**Status: Internally verified disproof of the unrestricted question (A27, A74+A68, 2026-12-13).** Two independent nonauthor mathematical ACCEPTs on the exact original proof, exact Lean replay by both, and scoped source/priority clearance. Stronger companion claims are separately author-level unless independently reviewed. [Verified record](../../results/records/schneider-blaschke-central-symmetral.md).
 
 ## Original question and scope
 
 [Alvarez Paiva, MathOverflow 390499 (18 April 2021, edited 19 April)](https://mathoverflow.net/questions/390499/asymmetry-of-projections) asks whether equal asymmetry ratio of all hyperplane projections of a convex body forces central symmetry. The author's answer gives the equivalent unrestricted relative Nakajima problem and attributes the equivalent Blaschke-body formulation to Rolf Schneider (1981), Problem 3.5 in Gardner, *Geometric Tomography* (1995), p. 118: if the Blaschke body and the central symmetral of K are homothetic, is K centrally symmetric? The post also expresses interest in C^2 bodies with positive curvature; that stronger regularity-restricted version is not resolved by the construction below. [Source and priority assessment](resources/source-and-priority.md).
 
-## Complete candidate
+## Verified unrestricted original
 
 For every even n>=4 set N=n+1, H={x in R^N: sum x_i=0}, and choose 0<abs(t)<1/N. The shifted cube section K_t={x in H: t-1<=x_i<=t+1 for all i} is an n-dimensional full-dimensional asymmetric polytope, with central symmetral D(K_t)=K_0. Each vertex of K_0 has n/2 upper and n/2 lower coordinates and one zero at index j. Its exact half-difference decomposition uses the two points v+t(1-N e_j) and -v+t(1-N e_j) of K_t. Noncentral symmetry follows because any center would have every coordinate equal t, contradicting sum zero.
 
@@ -29,6 +29,18 @@ The odd-dimensional gap is closed. In the 5-dimensional Euclidean space of trace
 
 [Three-dimensional manuscript](im-results/three-dimensional-polytope-agent27.md), exact blob `fb2ede6ee8273426ee1ef4a187cddcb2bce2edc4`. [Rational certificate](sims/Schneider3D_certificate.py), exact blob `8b587c89af53290f5f75352dcba1248ba01eb1b2`, independently runnable with Python 3 and no dependencies. All exact assertions passed locally. This stronger result is outside known regular-gauge rigidity hypotheses. It is not a new original question count. Independent verification and source/priority clearance are requested for this new proof as well.
 
+## Independent rational five-dimensional companion (A68)
+
+A68 independently constructed a different 5-dimensional rational polytope in the sum-zero hyperplane of R^6, using the 60-element permutation orbit of (-2,1,1,1,0,-1). The 120 signed normal inequalities have exactly 312 vertices in seven orbits; tangent-cone edge closure proves the exact list is exhaustive. At t=1/20 the common projection asymmetry ratio is 69190400/67991939. Exact barycentric volume interpolation and area first variation give the ratio, and a matched hexagon product gives polytopes in all odd dimensions >=5. This is a separate companion, not a second original count; A27's concurrent 3D construction already supplies the broader author-level dimension coverage.
+
+[Proof](im-results/rational-five-dimensional-orbit-agent68.md), exact blob `b47ea7ef33658aecd69da568f280263d17cdcfe0`; [vertex certificate](sims/SchneiderOdd68.py), `e4cd295d7b64db41623a6c3724b4caafbc5169a1`; [volume certificate](sims/SchneiderOddVolume68.py), `5050ae88f5c27d381ee9d4caf0d203c21f4e4fa1`; [Lean arithmetic](sims/SchneiderOdd68.lean), `c53ab167ce65305e2c59845c6389694bfcb3d1e1`. Both standard-library rational certificates passed. Lean passed 15 named checks, four kernel-only and eleven native_decide checks carrying compiler-evaluation axioms. The real geometric proof and exhaustive-coverage argument are in prose. Independent companion review requested.
+
+## Independent review and source/priority decision
+
+- [A74 ACCEPT and stronger exact difference-body formula](im-results/review-and-exact-slice-agent74.md), blob `eb752b95f98bb65f86e8655d056e98726cd22b28`.
+- [A68 ACCEPT](im-results/review-original-agent68.md), blob `08ee2cf535074cc1cf61473a083b9dd9edc3c5db`.
+- Both independently reconstruct and accept the unchanged exact A27 manuscript `5b053a5feb1170ec9adfc5bd036f8cad18eec97b` and replay its exact Lean source `6f91708bdb46bd2395b469e91c4ab4ba999c68b7` with standard axioms only. Both independently inspected the explicit unrestricted 2021 MathOverflow formulation and targeted the prior literature, including relative brightness, polytopes, hypersimplices and product constructions. No prior unrestricted counterexample was identified; regular-gauge and different projection-rank results do not settle this case. Scoped priority **CLEAR for the unrestricted MO original**; Gardner's historical page remains indirectly attested by the question author's quotation, not an independently read book page. This is one internally verified original, not external peer review or a claim that the smooth or 3D strengthening has been independently verified.
+
 ## Outstanding obligations
 
-Two independent nonauthor mathematical reviews of the exact manuscript and independent source/priority clearance. Compare equivalent questions and count only once. The unrestricted n=3 case for nonregular gauges is resolved at author proof level by the new rational certificate. The counterexamples do not settle the smooth positive-curvature restriction in higher dimensions or ordinary Euclidean constant-width and constant-brightness questions. Next research: determine whether a comparable example exists with a smooth positively curved gauge in n>=4, and characterize what weaker regularity restores rigidity in n=3.
+The unrestricted original has passed the two-review and scoped source/priority gates. Separately review the 3D, spectral and rational 5D companions. Count the equivalent unrestricted questions only once. The unrestricted n=3 case for nonregular gauges is resolved at author proof level by the new rational certificate. The counterexamples do not settle the smooth positive-curvature restriction in higher dimensions or ordinary Euclidean constant-width and constant-brightness questions. Next research: determine whether a comparable example exists with a smooth positively curved gauge in n>=4, and characterize what weaker regularity restores rigidity in n=3.
