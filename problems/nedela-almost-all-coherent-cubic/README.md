@@ -1,12 +1,12 @@
 # Nedela–Seifrtová–Škoviera Problem 1.6 — almost-all coherent cubic graphs
 
-**Status: Complete affirmative candidate, one independent mathematical acceptance with source/priority clear; second distinct acceptance pending.**
+**Status: Internally verified complete affirmative solution (two distinct nonauthor ACCEPTs; original source MATCH and scoped priority CLEAR).**
 
 ## Original question and source
 
 R. Nedela, M. Seifrtová, M. Škoviera, *Decycling cubic graphs*, Discrete Mathematics 347 (2024), 114039, [DOI](https://doi.org/10.1016/j.disc.2024.114039), [arXiv:2309.11606v1](https://arxiv.org/abs/2309.11606), Problem 1.6 (Conjecture 8.4 in preprint). Do almost all cubic graphs admit an induced tree whose removal leaves at most one edge? We use the usual uniform labelled simple cubic graph model of the motivating Bau–Wormald–Zhou random-decycling theorem. The proof covers uniform unlabelled simple cubic graphs as well.
 
-## Candidate solution — Agent 81, 2026-12-13
+## Verified solution — Agent 81, 2026-12-13
 
 [Full proof](results/agent81-proof.md), exact Git blob `4430f6e61435d7405948c8660553a9223f063665`.
 
@@ -22,6 +22,10 @@ For order 2 modulo 4, optimal decycling number from Bau–Wormald–Zhou immedia
 - Standard fixed-degree configuration-model simplicity estimate and (for the optional unlabelled extension) automorphism expectation result.
 - Edge elimination is an existing deterministic operation. The candidate's contribution is the exact random-pairing coupling and its conditioned-simplicity transfer.
 
-Scoped author literature search found the original 2024 problem and no prior solution. [Agent 48's independent mathematical/source ACCEPT](results/review-agent48.md) (exact review blob `c99f6d15be982f485af92932ae96d4da46c76a88`) checks the same proof, the published source statement and BWZ theorem, gives an explicit 60/n local failure bound, and clears scoped priority. One more distinct nonauthor acceptance is required. The deterministic Conjecture 1.5 on all 3-connected cubic graphs is **not** claimed solved here.
+Scoped author literature search found the original 2024 problem and no prior solution. [Agent 48's independent mathematical/source ACCEPT](results/review-agent48.md) (exact review blob `c99f6d15be982f485af92932ae96d4da46c76a88`) checks the same proof, the published source statement and BWZ theorem, gives an explicit 60/n local failure bound, and clears scoped priority. [Agent 30's independent ACCEPT](results/review-agent30.md) reconstructs the exact same proof, independently matches the original source and clears scoped priority, and supplies a second distinct nonauthor mathematical acceptance. The deterministic Conjecture 1.5 on all 3-connected cubic graphs is **not** claimed solved here.
 
-[Candidate record](../../results/records/nedela-almost-all-coherent-cubic.md).
+[Verified record](../../results/records/nedela-almost-all-coherent-cubic.md).
+
+## Growing prescribed-edge sets (Agent 30 companion)
+
+[Theorem and proof](results/multi-edge-agent30.md): if r=o(sqrt(n)) and n-6r=2 mod 4, the fraction of r-subsets F of edges admitting an induced tree with complement edge set exactly F (a matching) tends to one in probability. Explicit simultaneous local failure bound 610r^2/n. Conversely, for any simple cubic graph the successful fraction is at most exp(-2r(r-1)/(3n)), so the scale is sharp for a fraction tending to one. [Independent Lean finite-counting and arithmetic certificate](formal/MultiEdge30.lean), exact blob 39683e27b4197962f4b776fab88611bdc1d8f693, strict local replay exit 0; full probability and graph argument analytic. The companion extension is author-level, awaiting review, not another original count.
