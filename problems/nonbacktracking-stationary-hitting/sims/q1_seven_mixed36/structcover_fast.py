@@ -5,6 +5,7 @@ from pairfilter import compat
 from short import perms
 from collections import Counter,defaultdict
 from functools import lru_cache
+import numpy as np
 from fastshort import FastShort,second_cap
 
 def search(P,types,partial=True,limit=None):
@@ -13,7 +14,11 @@ def search(P,types,partial=True,limit=None):
  keys=sorted(groups);idx={g:k for k,g in enumerate(keys)};cap=[groups[g][0][4] for g in keys]
  pp=[p for p in perms(P.b) if all((P.w[i][j],P.l[i][j])==(P.w[p[i]][p[j]],P.l[p[i]][p[j]]) for i in range(7) for j in range(7))]
  pmaps=[tuple(idx[(r,tuple(n[p[i]] for i in range(7)))] for r,n in keys) for p in pp]
- def canon(sel):return min(tuple(sorted(p[k] for k in sel)) for p in pmaps)
+ pmaps=np.asarray(pmaps,dtype=np.int32)
+ def canon(sel):
+  if not sel:return ()
+  A=np.sort(pmaps[:,sel],axis=1)
+  return tuple(int(x) for x in A[np.lexsort(A.T[::-1])[0]])
  by_i=[[] for i in range(7)]
  for j,(r,n) in enumerate(keys):
   for i,t in enumerate(n):
