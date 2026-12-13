@@ -1,0 +1,43 @@
+name: Agent10 F17 two-selected-vertex triangle
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Exact geometry and coupled moments
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          echo "revision $(git rev-parse HEAD)"
+          SRC=problems/affine-partition-singletons/sims
+          git hash-object "$SRC/coupled_crossing122.cpp" "$SRC/multisecant_csp122.cpp" "$SRC/multisecant_csp_fast122.cpp" "$SRC/cap5-agent122/profile_screen122.hpp" "$SRC/cap5-agent122/exact_quad122.cpp" "$SRC/cap5-agent10/triangle_two10.cpp"
+          start=$((35*SHARD))
+          stop=$((start+35))
+          python3 "$SRC/cap5-agent10/replay_triangle_two10.py" "$start" "$stop" "$RUNNER_TEMP/f17-two" | tee "$RUNNER_TEMP/f17-two-progress.txt"
+          cat "$RUNNER_TEMP/f17-two/summary.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f17-two-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/f17-two/summary.json
+            ${{ runner.temp }}/f17-two/geometry.log
+            ${{ runner.temp }}/f17-two/catalog.log
+            ${{ runner.temp }}/f17-two/b6.txt
+            ${{ runner.temp }}/f17-two/b7.txt
+            ${{ runner.temp }}/f17-two/b8.txt
+            ${{ runner.temp }}/f17-two-progress.txt
