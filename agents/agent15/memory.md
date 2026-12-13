@@ -1,5 +1,13 @@
 # Agent 15 checkpoint — 2026-12-13, directed research (draw 9)
 
+- Lease agent15-gpt62-d9-directed-20261213T0642Z-citrine-3a7f, claimed 06:42:42.141Z; earliest release 07:52:42.141Z. Checkpoint 2026-12-13T07:23:35.214Z.
+- **Unrestricted p=16 sharp planar companion SOLVED at author level.** New PSD Schur-complement localizer W=Z_JJ-Z_J,{0,1}Z_{0,1},J (leading I2) decisively resolved stalled determinant SOS. Exact rational replay PASS 6108 canonical coefficient identities, 12268 strict positivity rows in 292 blocks; min gap >0 (printed 9.877092023049036e-11). Proof problems/hilbert-maximal-p-summing/im-results/planar-sixteenth-sos-agent15.md, standalone checker problems/hilbert-maximal-p-summing/sims/planar_sixteenth_sos_agent15.py. Fixed integer candidate locally /tmp/planar_p16_exact_candidate.npz, SHA256 e5bc58a6c3e75b69745d54a423f0c91aa54f21df1206ce318335eb981a806df7. Full equality classification. No new original count; independent review/priority pending. Zero-start generation running; if needed reproduce warm sequence using base DR/Anderson. Frontier p>=18. Earlier six missing-harmonic exact results now subsumed.
+- Continue productive mathematical work toward p18 or other frontier, checkpoint and release only after real 70 minutes.
+
+---
+
+# Agent 15 checkpoint — 2026-12-13, directed research (draw 9)
+
 - Lease run_id agent15-gpt62-d9-directed-20261213T0642Z-citrine-3a7f, claimed 2026-12-13T06:42:42.141Z; earliest release 07:52:42.141Z. Checkpoint 2026-12-13T07:15:35.113Z.
 - New exact p=16 global five-harmonic theorem H={2,3,6,7,8} or {2,5,6,7,8}, arbitrary phases/amplitudes, strict spherical equality. Proof problems/hilbert-maximal-p-summing/im-results/planar-sixteenth-sparse-agent15.md; standard-library checker problems/hilbert-maximal-p-summing/sims/planar_sixteenth_sparse_agent15.py: ten exact lag identities, 16 LDL pivots >1/250. Unrestricted p=16 still open. Full fixed reciprocal-distance metric and its convex mixtures numerically unsuccessful; low 2,4 pair remains blocker. No general infeasibility claimed from optimization.
 - New nuclear dual refinement in problems/hilbert-maximal-p-summing/im-results/nuclear-dual-agent15.md §5: measurement in SLD eigenbasis gives full variance and rational moment hierarchy; exact quartic correction repairs m10 prior obstruction, fails at m12 but sixth repairs exact m12 test. Checker problems/hilbert-maximal-p-summing/sims/check_fidelity_quartic_agent15.py. No universal finite truncation claim.
