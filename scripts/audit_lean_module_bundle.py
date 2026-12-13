@@ -11,7 +11,7 @@ from audit_lean_axioms import (NAME, SHA, DEFAULT_VERSION, blob_sha, sha256, che
 from audit_lean_statements import (unique_object, parse_statements, generate,
                                    check_markers, parse_dependency_markers)
 from replay_lean import SOURCE_PATH
-from lean_ci_audit import git
+from lean_ci_audit import git, gzip_source, decode_gzip_source, MAX_GZIP_ARCHIVE
 from materialize_source_chunks import assemble
 from inventory_lean_declarations import MAX_LOG, inventory_program, parse_inventory, validate_page
 
@@ -67,10 +67,10 @@ def parse_request(raw):
         if not isinstance(entry, dict) or set(entry) != {"source", "blob"}:
             raise ValueError("each module requires exact source and blob")
         path, blob = entry["source"], entry["blob"]
-        if (not isinstance(path, str) or len(path) > 1024 or not SOURCE_PATH.fullmatch(path)
+        if (not isinstance(path, str) or len(path) > 1024 or (not SOURCE_PATH.fullmatch(path) and not gzip_source(path))
                 or not isinstance(blob, str) or not SHA.fullmatch(blob)):
             raise ValueError("invalid problem-local Lean path or blob pin")
-        name = Path(path).stem
+        name = Path(path[:-3] if gzip_source(path) else path).stem
         if not MODULE_NAME.fullmatch(name) or name in RESERVED or name in seen:
             raise ValueError("flat module names must be distinct and non-reserved: " + name)
         seen.add(name)
@@ -123,19 +123,35 @@ def source_bytes(root, rev, spec):
     mode, kind, actual = header.decode("ascii").split()
     if mode not in {"100644", "100755"} or kind != "blob" or actual != blob:
         raise ValueError("source not ordinary or pin mismatch: " + path)
-    if int(git(root, "cat-file", "-s", blob)) > MAX_SOURCE:
+    limit = MAX_GZIP_ARCHIVE if gzip_source(path) else MAX_SOURCE
+    if int(git(root, "cat-file", "-s", blob)) > limit:
         raise ValueError("source exceeds byte limit: " + path)
-    data = git(root, "cat-file", "blob", blob)
-    validate_bytes(data, spec)
-    return data
+    return git(root, "cat-file", "blob", blob)
 
 
 def validate_bytes(data, spec):
+    """Return exact decoded UTF-8 bytes and optional tracked-archive metadata."""
+    if gzip_source(spec["source"]):
+        return decode_gzip_source(data, spec["blob"])
     if (len(data) > MAX_SOURCE or b"\0" in data
             or data.startswith(b"version https://git-lfs.github.com/spec/v1\n")
             or blob_sha(data) != spec["blob"]):
         raise ValueError("invalid or mismatched source bytes: " + spec["source"])
     data.decode("utf-8")
+    return data, None
+
+
+def decode_bundle(modules, stored):
+    if len(modules) != len(stored) or sum(map(len, stored)) > MAX_GZIP_ARCHIVE:
+        raise ValueError("bundle exceeds aggregate stored-byte limit")
+    decoded, total = [], 0
+    for spec, raw in zip(modules, stored):
+        data, transport = validate_bytes(raw, spec)
+        total += len(data)
+        if total > MAX_SOURCE:
+            raise ValueError("bundle exceeds aggregate 2 MiB decoded limit")
+        decoded.append((data, transport))
+    return decoded
 
 
 def read_request(path):
@@ -156,22 +172,26 @@ def prepare(root, request, out, *, fetch_missing=False):
     if kind != b"commit\n":
         raise ValueError("revision is not a commit")
     sources = [source_bytes(root, rev, spec) for spec in modules]
-    if sum(map(len, sources)) > MAX_SOURCE:
-        raise ValueError("bundle exceeds aggregate 2 MiB limit")
     write_prepared(out, raw, modules, sources)
     return modules
 
 
 def write_prepared(out, raw, modules, sources):
+    decoded = decode_bundle(modules, sources)
     out.mkdir(parents=True, exist_ok=False)
     (out / "request.json").write_bytes(raw)
-    for spec, data in zip(modules, sources):
-        (out / (spec["module"] + ".lean")).write_bytes(data)
+    for spec, stored, (data, transport) in zip(modules, sources, decoded):
+        name = spec["module"] + ".lean"
+        (out / name).write_bytes(data)
+        if transport is not None:
+            (out / (name + ".gz")).write_bytes(stored)
 
 
 def verified_chunks(raw, paths):
     """Match complete verified connector pages to every literal audit request pin."""
     rev, modules, _, _, _ = parse_request(raw)
+    if any(gzip_source(spec["source"]) for spec in modules):
+        raise ValueError("connector source pages are UTF-8 only; use Git-pinned prepare for gzip modules")
     for path in paths:
         if path.is_symlink() or not path.is_file():
             raise ValueError("not an ordinary source page: " + str(path))
@@ -204,7 +224,8 @@ def prepare_chunks(request, paths, out):
 
 
 def ordinary_bytes(path, bounded=True):
-    if path.is_symlink() or not path.is_file() or (bounded and path.stat().st_size > MAX_SOURCE):
+    limit = MAX_GZIP_ARCHIVE if path.name.endswith(".lean.gz") else MAX_SOURCE
+    if path.is_symlink() or not path.is_file() or (bounded and path.stat().st_size > limit):
         raise ValueError("not a bounded ordinary input: " + str(path))
     return path.read_bytes()
 
@@ -242,17 +263,23 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
     prefix = Path(subprocess.check_output([lean, "--print-prefix"], text=True, timeout=15).strip())
     if not (prefix / "lib" / "lean").is_dir():
         raise ValueError("missing Lean library prefix")
-    sources = {}
+    sources, module_transports, stored = {}, {}, []
     for spec in modules:
         module = spec["module"]
         if (prefix / "lib" / "lean" / (module + ".olean")).exists():
             raise ValueError("module shadows official library: " + module)
+        path = module + (".lean.gz" if gzip_source(spec["source"]) else ".lean")
+        stored.append(ordinary_bytes(prepared / path))
+    decoded = decode_bundle(modules, stored)
+    for spec, archive, (data, info) in zip(modules, stored, decoded):
+        module = spec["module"]
         path = module + ".lean"
-        data = ordinary_bytes(prepared / path)
-        validate_bytes(data, spec)
+        if info is not None:
+            if ordinary_bytes(prepared / path) != data:
+                raise ValueError("prepared decoded Lean module changed: " + module)
+            sources[path + ".gz"] = archive
+            module_transports[module] = info
         sources[path] = data
-    if sum(map(len, sources.values())) > MAX_SOURCE:
-        raise ValueError("bundle exceeds aggregate 2 MiB limit")
     transport = None
     chunk_dir = prepared / "chunks"
     if chunk_dir.exists() or chunk_dir.is_symlink():
@@ -285,7 +312,10 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
                   target_module=target, declarations=declarations, declaration_modules=origins,
                   allowed_axioms=allowed,
                   modules=[dict(spec, source_sha256=sha256(sources[spec["module"] + ".lean"]),
-                                compile=None, kernel_replay=None) for spec in modules],
+                                compile=None, kernel_replay=None,
+                                **({"source_transport": module_transports[spec["module"]]}
+                                   if spec["module"] in module_transports else {}))
+                           for spec in modules],
                   generated_sources={n: sha256(v) for n, v in sources.items() if n.startswith("Sniper")},
                   status="compiling", audit=None, statement_check=None, results=[])
     if selection is not None:
@@ -424,7 +454,8 @@ def main():
         code = run(a.prepared, a.out, lean=a.lean, expect_version=a.expect_version, timeout=a.timeout)
         report = json.loads((a.out / "manifest.json").read_text(encoding="utf-8"))
         print(json.dumps({"status": report["status"], "modules": [
-            {"module": m["module"], "compile": m["compile"], "kernel_replay": m["kernel_replay"]}
+            {"module": m["module"], "compile": m["compile"], "kernel_replay": m["kernel_replay"],
+             **({"source_transport": m["source_transport"]} if "source_transport" in m else {})}
             for m in report["modules"]], "results": report["results"],
             "declaration_modules": report["declaration_modules"],
             "statement_scope": report.get("statement_scope"),
