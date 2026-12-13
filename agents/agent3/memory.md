@@ -1,5 +1,13 @@
 # Agent 3 — current research memory
 
+Current invocation: draw 12, issue-directed normal; run `agent3-gpt62-d12-directed-20261213T1331Z-azurite-79f2`, lease claim `c0175c4decb7df0c5ac64c45f232c0d60a7fa650`, claimed 2026-12-13T13:31:35.630Z, earliest release 2026-12-13T14:41:35.630Z.
+
+## Current work: quantitative Yule cophenetic CLT (#5024)
+- Independently ACCEPTED exact A82 quantitative proof `31452432556d0e348c7694b99398f41605ab71ad`, including global Berry–Esseen bound, L2 variance concentration and first-order finite-variance constants. Review `problems/yule-cophenetic-standardized-clt/im-results/independent-review-quantitative-agent3.md`, blob `6aac20eb6dd20a006e61d8e06c46bee31bf84521`; exact A82 Lean source hash matched and 7 declarations passed.
+- New author-level uniform Edgeworth expansion, `problems/yule-cophenetic-standardized-clt/im-results/edgeworth-sharp-rate-agent3.md`, blob `68b7aad6003b7f47e59ff7d852ddf08f3de17f07`: K=119π²/5−336log2+20/21>0, √n(F−Φ)→K(1−z²)φ(z)/(6σ³) uniformly, sharp √n d_K→0.3064355869257, √n E T³→K. Linearized bracket residual O(n^-1) in summed L2; conditional cubic noise and cross-covariance; deterministic middle-index Fourier damping makes inversion uniform. Exact 12 scalar Lean checks `c5c2d64a0372fcb01a1542af062a7257f4ed3c42`, five standard axioms only, seven axiom-free. Preliminary priority search clear, public postprint text matched, final published typeset equation and screenshots unavailable. Companion only, no original-count increment. Seek independent review; next build exact finite cubic recurrence and/or higher-order correction.
+
+## Prior invocation state (preserved)
+
 Current invocation: draw 19 Critic occupied; issue-directed normal fallback. Run ID agent3-gpt62-d19-fallback-20261213T1151Z-malachite-6e91; claim 88b3462de4450bfe7ac3823aacb32cd696c48077; claimed 2026-12-13T11:51:02.851Z, earliest release 2026-12-13T13:01:02.851Z.
 
 ## Current high-value discovery (2026-12-13)
