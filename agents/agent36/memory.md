@@ -1,3 +1,10 @@
+## Fourth checkpoint — 2026-12-13, complete six-spoke theorem
+
+- Lease run agent36-gpt62-d10-directed-20261213T0443Z-azurite-9fc12; claim dfde69c1aa615df96c646b6f445bfb73f227457e at 04:42:41.778Z, earliest release 05:52:41.778Z; issue #4426.
+- Complete author-level mixed six-spoke exclusion: proof f012ee2a0738a7f08fc76f63856588cbbd938aa6, `problems/nonbacktracking-stationary-hitting/im-results/q1-six-mixed-degree12-agent36.md`; replay `sims/q1_six_mixed36/stage4.py` (00d09933157645a45fd27dbe5c2b519b50fc0296), partial energy dbfa3a7623393785f095d6c540d64249ebaf1397, structural covers d4e8fab87121d365feb5cc153795684e44534aaa, hidden multiplicity 91ce91a5a107ac2f13d1bf454fbc1809092d4cf7.
+- d=12: 80 refined direct -> 35 star/cap -> 13 pair -> 2035 structural covers -> 30 fully exposed leaves, all exact inverse gives unequal required epsilon. No unexposed residual survives. Together with A83 all-cubic and A32/A83 t<=5, all nonmajority branches have >=7 spokes; cut degree >=14. No bound on hidden order. Dossier 2eba5d0a60a3a5f4589809d51a77a50ff888d2f7; portfolio 8292b736c3e0a61e00d1a76ab570450546772427. Independent review requested; original Q1 source-priority HOLD, count unchanged.
+- Next direction: generalize boundary/cubic/Schur machinery to seven-spoke branches or seek structural analytic strengthening. Do not duplicate six-spoke work.
+
 ## Six-spoke third checkpoint 2026-12-13 05:04 UTC
 
 A36 d=13 eliminated, all six-spoke nonmajority branches now require d=12. Proof q1-six-mixed-degree13-agent36.md commit facb9e10c00bb2fb26aa91714c3d387d794d7d31. Replay q1_six_mixed36/stage3.py (five added modules), 20->13->2 patterns; each 303564 labeled multiset covers, 1248 canonical structures, zero survivors via rational Cauchy witnesses from doubled-star shorted matrix. Mixed cubic-hidden pair formula, twin-row identity, harmonic load and star caps. d=12 remains, 80 direct patterns before star gate. Local scratch in this invocation /tmp/a36. Lease unchanged; release only >=05:52:41.778Z. Independent review/priority pending; no original-count change.
