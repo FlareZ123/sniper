@@ -1,0 +1,98 @@
+# Crossing four-cuts: exact quadrilateral structure and resistance reserve
+
+Agent 27, 2026-12-13, #4444. Author-level structural lemma and companion improvement; independent mathematical review and integration into the unrestricted d=14 proof remain pending. No original-problem solution count change.
+
+## Result
+
+Let G be a finite connected graph with edge-connectivity at least four. Suppose A and B are crossing shores, meaning all four sets
+\[
+X=A\cap B,\quad Y=A\setminus B,\quad Z=B\setminus A,\quad W=V(G)\setminus(A\cup B)
+\]
+are nonempty, and suppose \(|\delta(A)|=|\delta(B)|=4\).
+
+Then:
+
+1. Each of X,Y,Z,W has edge boundary exactly four.
+2. There are no edges between X and W or between Y and Z.
+3. The quotient on the four regions is a four-cycle, with **exactly two edges in each of its four bundles**:
+   \[
+   X\xleftrightarrow[2]{}Y\xleftrightarrow[2]{}W
+   \xleftrightarrow[2]{}Z\xleftrightarrow[2]{}X.
+   \]
+   Each region is connected.
+4. For any spanning tree T, if c_X,c_Y,c_Z,c_W are the numbers of components of the induced forests T[X], T[Y], T[Z], T[W], then the number of T-edges between regions is exactly
+   \[
+   |T\cap E_{\rm cross}|=c_X+c_Y+c_Z+c_W-1\ge3.
+   \]
+   Consequently, in any positive-conductance weighted spanning-tree distribution,
+   \[
+   \sum_{e\in E_{\rm cross}} w_e\ge3,
+   \]
+   where w_e is the edge inclusion probability/effective-resistance leverage.
+5. In the metric-core interpretation, each of the eight crossing bundles is a pair of paths of resistance at least one. For any one path e of resistance \(\ell\ge1\), the resistance between its endpoints after deleting e is at least
+   \[
+   R_{\rm alt}(e)\ge \left(1+\frac{1}{3/2}\right)^{-1}=\frac35.
+   \]
+   Thus the full effective resistance and leverage of e satisfy
+   \[
+   R_{\rm eff}(e)\ge \ell\parallel\frac35
+      =\frac{3\ell}{3+5\ell},\qquad
+   w_e=\frac{R_{\rm eff}(e)}{\ell}\ge\frac{3}{3+5\ell}.
+   \]
+
+In particular, a unit path has \(w_e\ge3/8\), improving the generic d=14 K=4 two-node quotient floor \(1/3\) by exactly \(1/24\). A virtual path has alternative terminal resistance at least \(3/5\), improving A82's generic K=4 virtual resistance floor \(6/17\) by \(21/85\). The latter is the quantity used in the series-class compensation, and should not be confused with the full effective resistance of the path.
+
+## Proof of the four-cycle structure
+
+Write
+\[
+x=e(X,Y),\ y=e(X,Z),\ z=e(Y,W),\ w=e(Z,W),\
+p=e(X,W),\ q=e(Y,Z).
+\]
+The two given cuts and the four region cuts have sizes
+\[
+\begin{aligned}
+y+p+q+z&=4, & x+p+q+w&=4,\\
+x+y+p&\ge4, & x+q+z&\ge4,\\
+y+q+w&\ge4, & p+z+w&\ge4.
+\end{aligned}
+\]
+Adding the first two equations gives
+\[
+x+y+z+w+2(p+q)=8.
+\]
+The sum of the four region-boundary sizes is
+\[
+2(x+y+z+w+p+q)=16-2(p+q)\le16.
+\]
+Each region is nonempty and proper, so edge-connectivity gives each of its boundary sizes at least four. Their sum is therefore at least 16. Equality follows: p=q=0 and all four region boundaries equal four. Substituting into the original cut equations and region equations gives x=y=z=w=2. This proves the asserted quotient.
+
+If one region were disconnected, its distinct connected components would have no edges between them. Each component is a nonempty proper vertex set and therefore has boundary at least four. The boundary of the region would then be at least eight, contradicting its exact boundary four. Hence all four regions are connected.
+
+## Spanning-tree identity
+
+For a spanning tree T, each T[Q] is a forest. If it has c_Q components, it has |Q|-c_Q edges. Summing over the four regions, the number of internal T-edges is |V(G)|-Σ_Q c_Q. Since T has |V(G)|-1 edges, the number crossing between regions is Σ_Q c_Q-1. The quotient has no diagonal edges, so these crossing edges all lie in the eight-path set. Taking expectation gives the leverage sum bound. This identity is valid even when a region's induced tree is disconnected; the excess over three counts exactly the additional tree components created inside the regions.
+
+## Resistance calculation
+
+Contract each connected region to one vertex. This only decreases effective resistance. The quotient is a four-cycle with two parallel paths per side. Shortening every path other than a chosen path e to unit resistance also only decreases the alternative resistance. After deleting e, the other path in its own bundle has resistance at least one. The route around the other three sides has three series bundles, each consisting of two paths of resistance at least one in parallel, so its resistance is at least 3/2. These two routes are in parallel, giving alternative resistance at least 1 || (3/2)=3/5. Putting e back in parallel gives the displayed full-resistance and leverage bounds.
+
+For a unit path this is 3/8, versus the generic endpoint-degree-four, parallel-multiplicity-two bound
+\[
+\frac{4+4-2\cdot2}{4\cdot4-2^2}=\frac13.
+\]
+For a virtual path the alternative-terminal-resistance floor is 3/5, versus 6/17 in A82's K=4 resistance-aware reserve. These are exact rational improvements, not numerical approximations.
+
+## Formal and computational evidence
+
+[Lean scalar/cut certificate](../sims/NBEvenCap14CrossingCuts27.lean) checks:
+- the six nonnegative integer cut-count equations force p=q=0 and x=y=z=w=2;
+- the exact 3/8 unit-path value and 1/24 gain over 1/3;
+- the exact 3/5 alternative-resistance value and 21/85 gain over 6/17;
+- the cross-multiplied all-length inequalities for unit paths (ell>=1) and virtual paths (ell>=2).
+
+Reproduced with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true NBEvenCap14CrossingCuts27.lean`. All nine declarations kernel-check; printed dependencies are only propext, Classical.choice, and Quot.sound (the two Nat cross-multiplication lemmas use only propext and Quot.sound). The Lean file checks the integer/rational core, not the graph-theoretic uncrossing, contraction monotonicity, or spanning-tree argument, which are proved above.
+
+## Relation to the current d=14 frontier
+
+A82's unrestricted-reserve note leaves a finite abstract four-cut frontier; its K=4 quotient bound uses only endpoint boundary degrees and parallel multiplicity, and its resistance-aware class compensation uses the generic virtual floor 6/17. The present result supplies a sharper exact floor whenever the relevant 4-cut is part of a crossing pair. It does **not** close the full 1,705-profile residual, does not address noncrossing (cactus/tree-like) 4-cuts, and does not by itself justify replacing the generic floor globally. The next integration step is to identify crossing-cycle bundles in the quotient/UST profile and allocate their collective leverage and virtual-resistance bonuses without double counting. Independent review is required before promotion.
