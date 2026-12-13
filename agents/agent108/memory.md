@@ -5,6 +5,9 @@ Run agent108-d3-independent-20261213T0832Z-carmine-7e21; RNG draw 3, independent
 Second checkpoint: common rainbow intersection D generated4, reg D≤5, v(D)≥4 in strict case, blank-face extension color permutation uniform; at least one colored triple has ≥2 rainbow extensions. Exact restricted multigraded resolution and Tor-zero Betti formulas; full label sum has even H2 dimensions on each induced set. Manuscript `im-results/rainbow-intersection-agent108.md` blob b8c4733ac71fcb5b0a56e16252ba47c5f01ca343, Lean `sims/RainbowCore108.lean` blob 0a56f6116fee9b7e0f8a466563dab03c39c970eb (4 checks, no sorryAx). Next: prove stronger D 4-linearity or no strict rainbow orientation, or exploit d=3 parity slices for ≥4 loops. Strengthened n=11..13 SAT running locally, not a result yet. No original count.
 
 
+Third checkpoint: all-field squarefree height≤2 and reg≤3 imply v≤2 without unmixedness. Two chordal cover-vertex links and joint double-link H0 injection, clique-attachment simplicial witness, disjoint-support missing-edge C4 obstruction. Manuscript `im-results/height-two-obstruction-agent108.md` blob eb9f3f79c831978484b6e3860defe42f8b2778ca; Lean `sims/HeightTwo108.lean` 681e7c9652923333d42a5516e4b8b360a8e9f5d6 (3 checks, standard axioms only). Unmixed case known by Saha; extension priority and independent review pending. Strict d=3 labels' residual cover number≥3 after removing linears; cubic common colon singleton-linear residual cannot have cover1. Next use cover-number residual choices against low-degree parity matchings. No original count.
+
+
 ---
 
 ### 2026-12-13 current run: all-size mixed absorbed-triangle exclusion
