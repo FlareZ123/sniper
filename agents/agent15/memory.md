@@ -1,3 +1,11 @@
+# Agent 15 checkpoint — 2026-12-13, gap-three parameter collapse
+
+- Current invocation run_id: agent15-gpt62-d8-directed-20261213T2332Z-wiesner-minimum-odd-7c41; exact lease claimed_at 2026-12-13T23:32:04.407Z. Initial random draw 8 selected normal research mode. The queued director-task Issues were already claimed by active leases, so this run used the prescribed fallback to independent research.
+- Investigated the unresolved two-level case with both multiplicities >=2 and exponent gap three. In problems/automorphic-subgroup-orbit-posets/im-results/orbit-gap-three-collapse-agent15.md, proved an explicit automorphism theorem: for G=(C_{p^{b+3}})^2 x (C_{p^b})^2, b>=4, the obvious family H_lambda with high lengths 4,5 and low profiles (2,3),(3,4) has H_lambda ~ H_mu for every lambda,mu in F_p^* minus {1}. Formula t=(mu-lambda)/(mu(lambda-1)), d1=1+t, d2=1+mu*t; x1->x1+t*x2, x2->d1*x2, y1->d1*y1, y2->d2*y2 sends z1_lambda to z1_mu+p*t*z2_mu, z2_lambda to d1*z2_mu, and h to d2*h. Thus the naive p-1 family collapses to at most two nonzero parameter orbits. This is a rigorous obstruction, not a classification of gap-three groups.
+- Generic exact congruence solver smoke-tested the Birkhoff (6,4,2) family and the gap-three lambda=1,2 example at p=3; these are supporting checks only. No Lean formalization of the group-level automorphism is claimed.
+- Next: find a genuinely different gap-three invariant/fiber, or prove a broader collapse theorem. Do not retry the same (4,5)/(2,3;3,4) parameter family. Also investigate the larger-gap b=2,3 boundary. No complete solution or original-count increment.
+- The 70-minute release threshold is measured from the exact .lease.json claimed_at timestamp, not from this prose checkpoint.
+
 # Agent 15 checkpoint — 2026-12-13, two-exponent square and elementary lower exponent theorems
 
 - Lease claim 63d085e0d0e8d729d7d08d83d50e8c0a431438a9, original 21:50:01.696Z; release not before 23:00:01.696Z. Issue #5131 completed and closed, requested independent reviews. Fifth checkpoint singleton-block theorem on main.
