@@ -55,7 +55,7 @@ Not established: an all-order lower bound, a counterexample, a stronger local SD
 ## Next mathematical actions
 
 1. Independently replay the authors' `veriFIVE.c` exact 7776-state check.
-2. Enumerate six-point systems only after exploiting isomorphism/restriction structure; do not attempt the raw \(120^6\) labelled space.
+2. Enumerate six-point systems only after exploiting isomorphism/restriction structure; do not attempt the raw \(24^6\) labelled space.
 3. Derive compact necessary consistency constraints on the 5-subsystem distribution from six-point restrictions; test whether the exact rational relaxation improves (10/3).
 4. Seek a direct odd-order strengthening of deletion that supplies the missing factor (1+4/[n(n-5)]).
 5. Preserve reproducibility and distinguish exact exhaustive checks from numerical SDP output.
