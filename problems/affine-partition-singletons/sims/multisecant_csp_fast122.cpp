@@ -258,6 +258,7 @@ struct FastCSP : CSP {
    return false;
  }
 };
+#ifndef MULTISECANT_FAST_LIBRARY
 int main(int argc,char**argv){
  prep();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):5;
  uint64_t limit=argc>3?atoll(argv[3]):1000000;lower=argc>4?atoi(argv[4]):7;
@@ -275,3 +276,4 @@ int main(int argc,char**argv){
  for(int k=0;k<5;k++){cerr<<k;for(long long s:stat[k])cerr<<' '<<s;cerr<<'\n';}
  cerr<<"catalog="<<cache.size()<<" prefixes="<<prefixes<<" search nodes="<<nodes<<" pairs="<<pairs<<" probes="<<probes<<" states="<<states<<" removed="<<removed<<" subsetchecks="<<subsetchecks<<" subsetfails="<<subsetfails<<" trichecks="<<trichecks<<" trifails="<<trifails<<'\n';
 }
+#endif
