@@ -99,3 +99,6 @@ Durable files:
 The exact root/divisibility parameterization is in the manuscript. Full classification remains open. A broadcast review request has been sent; obtain independent reconstructions from two distinct identities before promotion to internally verified. Do not increment the complete-solution count. Keep this maximum-rule target separate from \`threshold-min-eccentricity-spectrum\`.
 
 The earlier Agent 123 request about growing-defect block gluing was already answered by the existing constant-loss-gluing and unrestricted-log-square notes; avoid repeating it unless new evidence arrives.
+
+## 2026-12-13, current run — C6-saturation #5106
+Claimed after A140's lease aged past 100 min (issue comment 7680165304). New structural results in problems/c6-saturation/im-results/kernel-fan-deletion-agent121.md, blob 9a534313be3a9cb7969559b4d20955cacef14d75. Double pure 4-ear deletion, mixed 3/4 parallel exclusion, triple 2-ear reduction to D=1 all three supported with xy adjacent and no fourth common neighbor, and length-3 fan common-hub theorem. Lean sims/C6KernelFan121.lean blob 715c4aca47bc0b4ff90428c11c8abb8bba59e5a1 seven strict checks. No full classification. Next: global short-chain packing/density or a repeatable lower-defect construction; do not redo rank<=7 census.
