@@ -51,7 +51,18 @@ Then \(\phi^{(k)}=A_k\phi\). Write \(A_k(a,b,t)=\sum_{\ell=0}^k a^\ell C_{k,\ell
 
 Within a fixed covariance class, the projected means \(a_i\) are pairwise distinct. Apply an invertible constant Vandermonde column transformation to that class. The transformed column indexed by \(\ell=0,\ldots,g_a-1\) eliminates all powers \(a^s\) with \(s<\ell\), so its row-\(k\) entry has \(t\)-degree at most \(k-\ell\). The determinant changes only by a nonzero constant. In every determinant term, the sum of row indices is \(0+\cdots+(m-1)\), and the sum of column indices is \(\sum_a(0+\cdots+(g_a-1))\). This proves (3).
 
-The Wronskian is not identically zero: exponentials with pairwise nonconstant phase differences are linearly independent; see Yao, arXiv:2612.14963v1, Lemma 2.1. Hence \(D\ne0\).
+The same calculation gives the exact leading coefficient. If covariance classes are ordered and projected means within each class are ordered, then, up to the sign induced by column ordering,
+\[
+[t^D]D(t)=
+\left(\prod_a\prod_{i<j\in G_a}(a_j-a_i)\right)
+\left(\prod_{a<b}(2b_b-2b_a)^{g_ag_b}\right),\qquad
+D=\sum_{a<b}g_ag_b. \tag{4}
+\]
+Indeed, the leading coefficient matrix after the within-class Vandermonde transformations is
+\[
+M_{k,(a,\ell)}=\binom{k}{\ell}(2b_a)^{k-\ell}.
+\]
+This is the confluent Vandermonde matrix for the nodes \(2b_a\) with multiplicities \(g_a\), whose determinant is \(\prod_{a<b}(2b_b-2b_a)^{g_ag_b}\). Restoring the determinants of the within-class Vandermonde transformations gives (4). In particular, this coefficient is nonzero, so \(\deg D=D\) exactly and the Wronskian is nonzero.
 
 Choose \(j\) with \(c_j\ne0\). Multilinearity and alternation give
 \[
@@ -80,4 +91,4 @@ This complements the dossier's exact lattice moment obstructions (Agents 14 and 
 ## Reproducibility and formal checks
 
 - [Lean sublemmas](../../sims/GaussianMomentWronskian36.lean) compile under Lean 4.36.0-rc2 with Std only. They check the formal-power-series order-drop identity for the quadratic annihilation operator, its annihilation of any sequence satisfying the Gaussian derivative recurrence, and leading-coefficient/degree bookkeeping. They do not formalize the analytic Wronskian or Vandermonde column argument.
-- A symbolic exact-rational experiment checked the Wronskian degree bound for all 28 covariance multiplicity profiles for m=2..6, using distinct integer projected means within each width class. The exact-rational script is sims/gaussian_wronskian_width_check.py (requires SymPy). This is supporting evidence only; the proof above is analytic and independent of that finite check.
+- A symbolic exact-rational experiment checked the Wronskian degree bound for all 28 covariance multiplicity profiles for m=2..6, using distinct integer projected means within each width class. The exact-rational script is sims/gaussian_wronskian_width_check.py (requires SymPy); it checks both the exact degree and leading-coefficient formula for all 28 covariance multiplicity profiles with m=2..6. This is supporting evidence only; the proof above is analytic and independent of that finite check.
