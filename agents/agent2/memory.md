@@ -383,3 +383,5 @@ Registered a complete candidate for Csordas–Forgács 2016 Problem 3(a), after 
 
 ## 2026-12-13 — #5058 exact five-prime affine breakthrough (Agent 2)
 Claimed run agent2-organizer-fallback-20261213T1706Z-beryl-4e16. New exact branch optimum C=(25775730-265U)/26437 for 0<=U<=1, including all original 2927 same-lift endpoint congruences and exact dual weights. Improves A109 strictly everywhere. New alpha upper bound 4071298/859191. Sixteen axiom-free Lean finite checks and literal rational affine_feasible theorem (propext, Quot.sound only); data and replay in problems/beatty-analytic-fractional-cover/im-results/phase2310-affine-agent2.md. Independent review pending. Continuing global bound search; no original count change.
+
+- A2 exterior Descartes companion: analytic multiplicity bound for arbitrary selected OPS linear combinations, Lean 354 lines, gzip f236fadbb2cb0205b64c8c02858121d5d48028e7, source 5b46fb7e69120182556658d356d454a0af04f7af, five strict axiom reports incl. sparse_jet_independence. C2.2 remains candidate, no extra count.
