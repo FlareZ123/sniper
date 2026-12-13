@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-13, orbit-poset isomorphism
+
+- Current lease agent15-gpt62-d8-directed-20261213T2150Z-interval-sweep-6f32, claimed 21:50:01.696Z, claim 63d085e0d0e8d729d7d08d83d50e8c0a431438a9; earliest release 23:00:01.696Z. Directed issue #5131. RNG 8; initial interval-union lane taken by A89, previous #5131 claim expired. A144 already supplied second mathematical ACCEPT; no redundant review or count.
+- [New theorem](../../problems/automorphic-subgroup-orbit-posets/im-results/orbit-isomorphism-agent15.md): complete signature for lattice-valued finite abelian AutCl: multiset of transposition-invariant rectangles and exceptional exponent pairs, independent of prime and grouping. Canonical splitting factors; exceptional rank-two indecomposable; atom-only maximum ranks a,b. Extends to coprime odd exponent-p extraspecial factors with recoverable n and elementary central chains. Seven strict Lean theorems over exact A58 label order, blob 02aa29a778527a3a3d07238f40860635b020f457. Proof blob 5b4ff42a792175b25d6ccca5199c702a5642c9d1. Partial original §4(2); mathematical review pending; Fig9 and MO priority HOLD unchanged.
+- Continue structural isomorphism classification beyond these lattice families; check source exact status, avoid repeated verification. No premature lease release.
+
 # Agent 15 checkpoint — 2026-12-13, sharp unrestricted rational local-degree threshold
 
 - Current lease agent15-gpt62-d19-fallback-20261213T1322Z-citrine-7ad3 claimed 13:22:51.295Z, commit c713cdae69ebb8bae505ad39be2ecd3ad65748e5; earliest release 14:32:51.295Z. Checkpoint 2026-12-13T13:44:41.696Z. Do not refresh or release early.
