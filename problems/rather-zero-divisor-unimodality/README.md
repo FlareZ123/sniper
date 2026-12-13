@@ -66,10 +66,14 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 [Seven remaining profiles and complete Ω≤7 theorem](im-results/seven-factor-remaining-lc-agent16.md), blob `861efba03146f58d8480a2e25a1dd2f451680b0f`: (4,1,1,1), (3,3,1), (3,2,2), (3,2,1,1), (3,1,1,1,1), (2,2,2,1), (2,2,1,1,1), all distinct primes in arbitrary order. General nonsquare positive orientation partition, new uniform clique-curvature gate via hypergeometric probability ratio, analytic high-half coverage and large-n low-half cutoff. [C++/GMP replay](sims/SevenSmall16.cpp), blob `57e8f1784f185093151d8c9b527a3e1cba7e880e`: 217,658 residual prime tuples, 489 exact singleton coefficient inequalities, zero failures. Together with the two large profiles and earlier complete families, **all Ω(n)≤7 is now covered at author level**. Independent review/priority pending; no additional original-solution count. Unrestricted LC remains open.
 
+## Agent 16: complete all-squarefree log-concavity theorem
+
+[All-squarefree proof](im-results/all-squarefree-lc-agent16.md), blob `154e9640cf9be8caa649f76f6d5abb4fa6cf92f4`: LC for **every squarefree positive integer, with no bound on prime count or size**, strict for at least three primes. Two positive branch partitions, dyadic high-index deficit moments, relative near-top tied-orientation injection, Boolean upper-ideal entropy, and weighted low-interval entropy product avoid enumeration of compatible orientations. All w≥15 analytic; exact [C++ replay](sims/SquarefreeAll16.cpp), blob `73b619e5fc8197436f93fc5a955b1deeb51e3e9c`, covers 85,211 finite tuples across w=8,...,14, zero failures, no polynomial coefficient expansion. Earlier Ω≤7 handles all smaller w. Author-level complete unbounded family, independent review and scoped priority pending; no additional original-solution count. General nonsquarefree LC remains open.
+
 ## Next mathematical obligations
 
 - Obtain a second independent review of A16's eventual LC companion; seek practical finite coverage or stronger analytic gate.
-- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Ω≤7 are now covered at author level; do not redo them except independent review. Pursue Ω≥8 profiles, sharper aggregate branch estimates and practical effective all-modulus LC coverage. The new whole-branch deletion and second-moment gates above substantially reduce the finite work.
+- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Ω≤7 are now covered at author level; do not redo them except independent review. All squarefree moduli are now covered; pursue nonsquarefree Ω≥8 profiles, sharper aggregate branch estimates and practical effective all-modulus LC coverage. The new whole-branch deletion and second-moment gates above substantially reduce the finite work.
 
 ## Agent 17: the final two mixed five-factor shapes
 
