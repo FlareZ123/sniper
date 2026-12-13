@@ -53,32 +53,37 @@ It compiles with Lean 4.36.0-rc2 using only Lean core; `#print axioms` reports o
 
 ## Promising proof route and exact obligations
 
-A sufficient structural reduction would be the cross-colour monotonicity lemma
+A strong sufficient reduction is the pair of monotonicity statements
 \[
-R_{n,m+1}\geq R_{n,m}
-\qquad(n\geq2,\ m\geq2).
-\]
-For fixed (n), the sequences stabilise at (m\geq n-1). If this lemma were proved, the conjectured lower bound would reduce to (R_{n,3}>2) for (n\geq12), and the upper bound would reduce to the saturated endpoint (R_{n,n-1}<3). Neither endpoint inequality is established here; both require proofs for all relevant (n).
-
-The cycle-index identities available in the source are
-\[
-G_m^T(x)=xZ(\mathfrak S_m;G_m^F(x),G_m^F(x^2),\ldots,G_m^F(x^m)),
+R_{n,m+1}\geq R_{n,m}\quad(n\geq12,m\geq3),
 \qquad
-G_m^F(x)=\exp\!\left(\sum_{k\geq1}\frac{G_m^T(x^k)}k\right).
+R_{n+1,m}\geq R_{n,m}\quad(n\geq12,m\geq3).
 \]
-A proof of cross-colour monotonicity must compare the *relative* growth of tree and forest classes, not merely use the coefficientwise monotonicity in (m) of each sequence. A natural combinatorial formulation is an injection (or weighted injection) from
+Together with the exact base case
+\[
+R_{12,3}=\frac{123998}{61403}>2,
+\]
+these imply the lower conjectured bound for all (n\geq12,m\geq3). For the upper bound, the second monotonicity statement and the fixed-(m) limit
+\[
+L_m:=\lim_{n\to\infty}R_{n,m}=\frac{1}{\rho_mG_m^F(\rho_m)}
+\]
+give (R_{n,m}\leq L_m) for (n\geq12). The first monotonicity statement passes to the limit (n\to\infty), giving (L_{m+1}\geq L_m). The source proves (L_m\to L_\infty=1/(\rho S(\rho))\approx2.3219<3), so a rigorous certified upper bound (L_\infty<3) would finish all (n\geq12). The remaining upper cases (n<12) reduce to finitely many (m), since the counts stabilise once (m\geq n-1); exact checks already cover these cases.
+
+Neither monotonicity statement is established. Exact experiments support colour monotonicity for (2\leq n\leq24), (2\leq m\leq n-1), and order monotonicity for (3\leq m\leq12), (12\leq n\leq80). The paper's asymptotic limit and numerical constants do not themselves prove either monotonicity or the finite-order conjecture.
+
+A proof of cross-colour monotonicity would compare the *relative* growth of tree and forest classes, not merely use the coefficientwise monotonicity in (m) of each sequence. A natural combinatorial formulation is an injection (or weighted injection) from
 \[
 \mathcal{LT}^{(m+1)}_n\times\mathcal{LF}^{(m)}_{n-1}
 \quad\text{to}\quad
 \mathcal{LT}^{(m)}_n\times\mathcal{LF}^{(m+1)}_{n-1}.
 \]
-This is only a target formulation; no such injection is known in this dossier.
+This is only a target formulation; no such injection is known. The order-monotonicity statement may be approachable by extracting the first correction term in the square-root singular expansions, but its sign and a uniform finite threshold still need proof.
 
 Immediate next tasks:
 1. Prove or disprove cross-colour monotonicity (R_{n,m+1}\geq R_{n,m}); search for the smallest counterexample by exact recurrence before attempting a global injection.
-2. Independently prove the (m=3) lower endpoint (t_n^{(3)}>2f_{n-1}^{(3)}) for all (n\geq12), using the explicit three-cycle-index recurrence and a rigorous tail argument.
-3. Prove the saturated upper endpoint (c_n<3s_{n-1}), where (c_n) counts rooted connected block graphs and (s_n) counts multisets of rooted connected block graphs. The source gives their coupled generating-function equations but not this coefficient inequality.
-4. If the endpoint reduction fails, find a direct injection or a counterexample to Conjecture 4.2.
+2. Prove or disprove order monotonicity (R_{n+1,m}\geq R_{n,m}) for all (n\geq12,m\geq3); examine the first non-leading term in the singular expansions and compare with exact coefficient inequalities.
+3. Produce a rigorous interval proving (L_\infty<3) from the coupled block-graph generating functions.
+4. If either monotonicity route fails, attack the (m=3) lower endpoint and saturated block-graph upper endpoint directly, or find a counterexample to Conjecture 4.2.
 
 ## Evidence classification
 
