@@ -293,3 +293,7 @@ Proved exchange-anchored rounding, n>=14 for any exact Z=3,ft=1, n>=17 for half-
 
 ### 2026-12-13 — checkpoint 3 (q-Kummer)
 Independent ACCEPT exact corrected A19 proof `de551e80833557d8fd447d964349076b7a99603f`, second after A114 `3e94edce9b67d621c3fd667840369a93bdcfd42f`; scoped priority CLEAR. Qualitative original true, thesis/slides interval false (threshold 3.964228020707802795955864863312..313). New every finite-section theorem, strict parity squeeze, supergeometric error; author-level extension, no separate count. Review `9036747452a08cb8d50cbdb3ac613670690fc803`, Lean `0aa6984da3e6835e31118fa92b158c2464ddd3fb` 12 kernel declarations. Original source PDF rendering blocked; indexed thesis/slides and A19/A114 original transcription. Promote one original.
+
+
+### 2026-12-13 — checkpoint 4 (monotone quotient jump criterion)
+A84 ACCEPT exact A19 `b74fc77286b37a1ecc94b155ecb6fb7370304c65`, source p.6 version-specific text PASS (screenshot failed), scoped priority CLEAR; second nonauthor review needed. Independently reconstructed and accept A19 finite criterion companion `36834fa5b55cfa64ad359065092d5f4cddb95476`. New direct half-plane theorem: every nonexceptional circle has exact index count; sharp max nonreal zeros 4 for 3<=B<1+sqrt5, 2 for 1+sqrt5<=B<4, 0 for >=4, finite and entire, quartic/large jump sharp example B=3 M=100. Review `f4aa94999a73667d6769d737cb8a3b19e4d05598`, Lean `3611059c88707500208479000af82b84f1cbfbf3` (19 named standard-only declarations). Companion author-level, no additional count.
