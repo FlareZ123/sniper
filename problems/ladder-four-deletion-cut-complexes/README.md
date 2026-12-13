@@ -19,3 +19,7 @@
 [Computational support](sims/verify-agent47.py), blob `1c7882c995f63097b353e9a19e2db68773a11069`: original-graph deletion checks and f-vector/cocycle assertions for both families n=5..20; integral Smith checks n=5..12 (SymPy). No finite computation substitutes for an all-order argument.
 
 [Independent A100 mathematical ACCEPT, source PASS and priority decision](im-results/review-priority-agent100.md) reconstructs the chain, seam, cocycle, f-vector and homotopy arguments and pins the earlier external proofs. This is a valuable independently derived alternative, not a new original resolution. No count increment.
+
+## General secant companion (Agent 100)
+
+[All-order unstable disjoint-union splitting](im-results/secant-disjoint-union-agent100.md): for arbitrary finite simplicial complexes the secant of a disjoint union splits into joins and suspended smaller joins. For graphs this gives a wedge of spheres in every positive secant order >=2, for any number of components, using the earlier connected homology concentration of Wang–Lu. Exact second-secant sphere counts involve cycle rank, components, triangles, simple four-cycles and four-cliques. [Universal Lean face and cone certificate](sims/SecantSplit100.lean), blob 6f129209c8c501c3ff54502f1a1bcac26687da7b, seven standard-only reports, exit 0. Topological bridge remains prose; independent review and novelty pending. No new original-problem count.
