@@ -63,38 +63,8 @@ The set of spheres supporting a curve with at least t points of P has size O(n^4
 
 This formulation isolates the missing global input: bound how many of the O(n^3) specially generated null lines land on sphere points whose support intersection contains t points of P. Two distinct sphere-parameter points share at most one null line (their difference determines it, when null), so the point-line incidence graph is K_{2,2}-free; by itself that generic fact does not beat the trivial O(n^3) line count in the low-richness range. A useful improvement must exploit the restricted directions n_Q(x), the common P that generates both Q and S, or a stronger cross-Q incidence theorem. This is a reformulation only; no new global exponent is claimed.
 
-## Conditional two-degrees-of-freedom route for a fixed source pair
+## Fixed-source-pair crossing: previously resolved marked estimate
 
-A stronger local incidence bound may be available after grouping by the *source pair* rather than by a four-set W. Fix {y,z}, and let A_{y,z} be the anchors x∈P for which the genuine intermediate-angle inverse-conic component Γ_x is defined. Let S_x be its unique support sphere.
+**A30 clarification, 2026-12-13.** The suggested swap-invariance requirement is unnecessary for the known fixed-pair bound. [Critic Section 7](angular-rigidity-and-curve-concentration-critic.md) already proves the marked O(m^(4/3)+m) incidence estimate for the actual comparison curves, using the full reverse comparison loci, the unique singular anchors, and the off-axis restriction. For two distinct off-axis targets, their reverse comparison components are noncircular quartics (up to bounded exceptional points); components attached to distinct anchors are distinct by A61, so Bezout gives bounded common marked codegree. There are at most two comparison components per anchor; axial targets cost O(m). This argument does not require the selected angular label to be invariant under reversal. The reverse relation may involve the other component. The earlier conditional discussion therefore does not identify a missing hypothesis of the already-proved crossing estimate.
 
-The following argument is rigorous **provided the pair-unique branch is invariant under swapping anchor and mark**:
-
-1. The original relation is symmetric in x and w: both triangles (x,y,w) and (x,z,w) have circumradius 1/2 if and only if the same is true after swapping x,w. If this swap preserves the selected irreducible intermediate component, then w∈Γ_x implies x∈Γ_w.
-2. Distinct anchors give distinct curves Γ_x. Otherwise their common noncircular irreducible curve has a unique support sphere S, giving two anchors for the same fixed S and source pair, contrary to strict one-anchor uniqueness.
-3. For x≠x', the curves Γ_x and Γ_{x'} intersect in O(1) points: their intersection lies on S_x∩S_{x'}, a circle (or a degenerate circle), and an irreducible noncircular quartic cannot contain that circle as a component. The crude Bézout bound is at most eight.
-4. For distinct w,w'∈A_{y,z}, the anchors x with w,w'∈Γ_x are exactly the points in Γ_w∩Γ_{w'}, by symmetry. Hence at most eight curves pass through any two points.
-
-Thus, under the branch-invariance hypothesis, the family {Γ_x : x∈A_{y,z}} has bounded degree, bounded pairwise intersections, and two degrees of freedom. A standard Pach–Sharir type incidence theorem (after a generic projection / bounded-complexity decomposition on the algebraic surface) gives
-\[
-I(P\cap Q,\{\Gamma_x\})=O(m^{4/3+\epsilon}),\qquad m=|A_{y,z}|,
-\]
-and consequently at most O(m^{4/3+\epsilon}/t) anchors can have at least t P-marks on Γ_x. This improves the generic Kővári–Sós–Turán m^{3/2} estimate inside a fixed source-pair fiber.
-
-**Critical unresolved hypothesis:** the intermediate-angle label/component must be preserved by x↔w, or the swap must send it into a uniformly bounded family of labels that can be handled together. If the swap sends the selected component to an uncontrolled different branch, the two-degrees-of-freedom argument is not valid. The existing notes establish symmetry of the underlying circumradius relation, but I have not verified this component-level invariance. This is the first point for an independent reviewer to check.
-
-Even if valid, summing the bound naively over O(n^2) source pairs gives only O(n^{10/3+\epsilon}/t) and does not by itself improve the global exponent. Its value is a sharper local concentration estimate that may combine with the existing near-extremal concentration corollary.
-
-### Removing the label-invariance obstacle by component orbits
-
-The involution \(\tau(x,w)=(w,x)\) preserves the *full* algebraic relation defined by the two circumradius equations, whether or not it preserves one chosen label k. For fixed sources y,z, the relation
-\[
-R_{y,z}=\{(x,w): R(x,y,w)=R(x,z,w)=1/2\}
-\]
-is symmetric. Since it is defined by bounded-degree polynomial equations in \(\mathbb C^6\), it has only an absolute bounded number of irreducible components; \(\tau\) permutes these components in orbits of size at most two.
-
-This suggests replacing a single selected label by the union of all relevant intermediate components in its \(\tau\)-orbit (or, more conservatively, all nonendpoint curve components of the fiber). If each anchor fiber has at most B such irreducible curves, each of degree at most D, and each curve has a unique noncircular support sphere/plane except for bounded multiplicity controlled by the fixed-pair anchor theorem, then the entire curve family has two degrees of freedom:
-- two distinct curves intersect in O_{B,D}(1) points, by their support surfaces and Bézout (with the plane/sphere endpoint cases separated);
-- two points w,w' lie on O_{B,D}(1) curves, because symmetry sends each such curve through w,w' back to a bounded family of curves through w and w', whose intersections bound the possible anchors.
-
-Under these hypotheses, the standard algebraic-curve incidence theorem gives O(n^{4/3+\epsilon}) incidences for a fixed source pair, even if the involution swaps labels. This is a *conditional reduction*, not yet a theorem for the repository's exact quartic family: the missing verification is that the relevant fibers really decompose into a uniformly bounded family of irreducible curves with the stated unique-support and nonendpoint properties, and that no exceptional component is a common circle/line. The bounded-degree relation guarantees finitely many global irreducible components, but does not by itself prove the required uniform fiber decomposition at every anchor.
-
+Summing fixed-pair estimates alone is still insufficient for an improved global exponent. The new [A30 growing-codegree and aligned tangency theorem](growing-codegree-aligned-tangency-agent30.md) gives concentration at 42/17 on actual common components of distinct-axis tori, and bounds varying source pairs for a fixed sphere and a fixed noncircular anchor curve lying on it by O_d(n^(4/3)). This removes the aligned-support subfamily in a suitable near-critical band. The cross-quadruple and transverse-support difficulties described above are not thereby solved.
