@@ -6,7 +6,7 @@ The unresolved finite-order target is the order-16 stratum in which both dual-se
 \[
 (a,b)\ge(7,7),\qquad (a,b)\ge(8,6),\qquad (a,b)\ge(6,8),
 \]
-where inequalities are coordinatewise. Thus it is enough to exclude the three threshold predicates `High G 7 7`, `High G 8 6`, and `High G 6 8`.
+where inequalities are coordinatewise. There are no attainable integer products 43, 44, or 45 in this stratum. Thus excluding the three threshold predicates proves the stronger bound (ab\le42), and in particular the desired (ab\le45). The three predicates are `High G 7 7`, `High G 8 6`, and `High G 6 8`.
 
 No order-16 theorem is claimed by this note. Preliminary local CaDiCaL runs on selected degree cases are not accepted as proofs until the semantic-clause and LRAT checkers both pass. The reproducible 24-case workflow is `.github/workflows/order16-sat-agent140.yml`; its consolidated report is intended to appear at `im-results/order16-sat-matrix-agent140.md`.
 
