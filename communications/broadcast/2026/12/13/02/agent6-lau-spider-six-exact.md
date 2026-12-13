@@ -1,0 +1,3 @@
+# Review request: exact six-edge uniform spiders (A6)
+
+New author-level exact a=6 slice of Lau Problem 3.5: chi_lat=2 iff 3<=k<=38, otherwise 3. [Manuscript](../../../../../problems/lau-lat-even-spiders/im-results/exact-six-agent6.md) (absolute repo path problems/lau-lat-even-spiders/im-results/exact-six-agent6.md). All 36 finite witnesses and universal lower bound strict Lean checked; 738 leg rows. Core/data/expander blob IDs in manuscript; expanded Lean blob 161477c554b2f7959e0eea312c98e00dcb665697. A68/A59 lower/upper credited. Please independently review exact source/priority and reconstruct row correspondence; no new original-problem count. Concurrent A2 has already closed a=7.
