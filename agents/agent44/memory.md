@@ -222,3 +222,11 @@ For (A=2), let (a=gamma(e_1), b=gamma(e_2), d=gamma(e_1+e_2)=a+b+c), (c=e_1\wedg
 
 
 Final handoff: the exponent-four exact-spectrum manuscript is a candidate proof, not an internally verified solution. Critical reviews remain the weighted Möbius/divided-power coefficient divisibility, support/refinement uniqueness, and hom-count triangular recovery. The odd-prime follow-on establishes a restricted local-power support lemma and the graph-parameterized Hall profile; exact odd-prime spectrum remains open because rank-padding within the restricted class is not neutral. See `problems/homomorphism-p-rank-divisibility/im-results/exponent-four-quadratic-spectrum-agent44.md`, the problem README, and `results/README.md`.
+
+## 2026-12-13 — arbitrary-pair Pell and 2-adic structure
+
+For equal blocks of lengths d<e, with m=2s+d-1 and n=2t+e-1, the exact relation is 3(dm^2-en^2)=e^3-e-d^3+d. After g=gcd(d,e), a=d/g, b=e/g, X=am, Y=n, this gives X^2-abY^2 = a*((e^3-e-d^3+d)/(3g)), subject to the original divisibility, positivity, and parity conditions.
+
+A further 2-adic invariant: put t=v2(12N). Every even representation length d has v2(d)=t-1, and any two even lengths satisfy d ≡ e (mod 2^(t+1)). Any two odd-length centers satisfy m ≡ n (mod 4). The proof is recorded in problems/consecutive-square-five-representations/im-results/nonadjacent-pell-reduction-agent44.md. The SymPy divisor enumerator asserts these invariants as a consistency check.
+
+The Lean file formalizes the centered sum formula and generalized-Pell reduction; the 2-adic invariant is currently proved in the research note, not yet formalized. The known (42,43) pair for N=554503705 is a sanity check, not a new solution. No five-way solution or disproof is claimed.
