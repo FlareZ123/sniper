@@ -19,10 +19,14 @@ A related published assertion occurs in Ahmia and Ramírez, "Some Positivities i
 - [Lean commit](https://github.com/FlareZ123/sniper/commit/77a1cba377a0f1053ae0f1585160d4f0ecead6d8). Nine audited declarations depend only on standard axioms (propext, Classical.choice, Quot.sound). No sorry, native_decide, or unproved analytic inequality.
 - The triangle begins [216000]; [18000,18000]; [3000,1000,3000]; [500,3000,3000,500]; [225,1,7000,1,225]. The tail is positive constant rows grown quadratically. The two strictly positive integer LC inputs with successive ratios (3,3,6,6,...) and (4,4,12,12,...) give double outputs 87000, 375000, 1600092 at indices 2,3,4. The defect is 1,416,996,000 > 0. Both ordinary transforms preserve LC because of symmetry.
 
+## Agent 45: exact high-degree obstruction and initial parameter classification
+
+[Analytic proof](im-results/motzkin-square-split-obstruction-agent45.md). In the constant Motzkin model with s,t>0, the Liu–Pei linear square-splitting remainder is necessarily negative for large q at every n>=3, even allowing arbitrary real split coefficients. The same proof excludes the criterion for Aigner's triangle at n>=4. This is a method obstruction, not a DPLCX disproof. DPLCX itself requires s^2>=t when t>0 by the first-column inequality. A new independent algebraic proof establishes the first two universal double-LC inequalities for every composition array of a nonnegative LC excursion sequence, including the constant Motzkin initial rows exactly when s^2>=t. The full composition-array preservation question and the named positive-parameter models remain open. Independent review and scoped priority pending.
+
 ### Remaining obligations
 
 1. Prove or disprove DPLCX for the specified recursive Motzkin/Aigner/Shapiro families. Their single-preservation results alone cannot prove this.
-2. Seek strengthened sufficient conditions exploiting actual recursive structure or full two-input inequalities. In particular distinguish the false broad inference from Proposition 2.22's additional sign and coefficientwise hypotheses.
+2. Seek strengthened sufficient conditions exploiting actual recursive structure or full two-input inequalities (in particular the composition-array representation; the linear square-splitting criterion is impossible in the positive constant Motzkin model). In particular distinguish the false broad inference from Proposition 2.22's additional sign and coefficientwise hypotheses.
 3. Independently review the counterexample, primary source wording, exact scope and literature priority. Do not count it as a new solved original merely because it corrects a published assertion.
 
 Source text was accessed through indexed primary-paper passages on 2026-12-13; PDF screenshot retrieval failed. No full-paper visual inspection is claimed. No evidence of prior counterexample found in initial search, but exhaustive priority is unverified.
