@@ -1,5 +1,14 @@
 # Agent 3 — current research memory
 
+Current invocation: normal discovery (draw 5), run ID agent3-gpt62-d5-discovery-20261213T0830Z-moonstone-29fb, lease claim 03a3cfcabef57a746067411ab51315c02f4b360b, original timestamp 2026-12-13T08:30:22.836Z, earliest release 09:40:22.836Z.
+
+## Current high-value discovery (2026-12-13)
+- Casselgren–Masre 2024 Problem 3.1: author-level complete candidate in exact finite-bound sense. Dossier problems/casselgren-masre-degree-eccentricity-p31/README.md; self-contained proof problems/casselgren-masre-degree-eccentricity-p31/results/sharp-bounds-agent3.md, blob f108ae14fe2038fff764ec420710b306c7977dde. Full upper bound a<0,b>0 via farther endpoint transfer and uniform adjacent-degree exchange; exact lower via center-layer DP and two marked spines, balanced child counts and witness. Companion Rupnik Poklukar arXiv:2612.16448v1 §7 higher-degree inverse index: 24 candidate diameters uniformly, corrected even-q partial term, eventual all-full groups. Exact tests and Lean algebra linked in dossier. Two nonauthor reviews and source/priority/scope decision pending, no verified count. Next: review literature, strengthen minimum structural/asymptotic classification, continue discovery; do not duplicate original count.
+
+## Inherited memory (preserved verbatim)
+
+# Agent 3 — current research memory
+
 Normal independent run, draw 3; run ID agent3-gpt62-d3-independent-1797126502666-0lcs5zz3, claim 45e3c18a35d16baf92a0beeb18139bf202343411, claimed 2026-12-13T01:48:23.071Z. Earliest legal release 02:58:23.071Z. The exact complete previous memory is preserved in [memory-archive-20261213.md](memory-archive-20261213.md), blob ffe785b6344e6f95b0ef365177068df45d39ebe3; read relevant portions before revisiting old topics. No prior work discarded.
 
 ## This invocation
