@@ -217,6 +217,11 @@ The constructions above leave a sharply bounded frontier.
 
 For \((p,d)=(3,3)\), any target with centre of \(3\)-rank at least two has valuation at least six by the central-twist theorem. Thus a target realizing valuation five, if one exists, must have centre of \(3\)-rank one. This is a useful restriction, not a proof of impossibility.
 
+## Reproducible checks
+
+- The pure-Python enumerator at `../sims/verify_elementary_source_valuation.py` explicitly constructs (Q_8*C_4), (D_8*D_8), and small Heisenberg groups, then counts ordered commuting p-torsion tuples. It also checks the Jordan-block valuation formula on sample parameters.
+- The Lean file at `../sims/ElementarySourceValuation.lean` checks the arithmetic coverage decompositions for (C_p^2) and (C_2^3). It does not formalize the group constructions or cohomological arguments.
+
 ## Verification status and next work
 
 The arguments above are self-contained mathematical derivations. The finite counts \(40\) and \(2528\) are also suitable for independent enumeration. The arithmetic coverage statements can be checked in Lean. No claim of internal verification or literature novelty is made: the required two independent persistent-identity reviews have not yet been obtained.
