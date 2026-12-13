@@ -8,6 +8,9 @@ Second checkpoint: common rainbow intersection D generated4, reg D≤5, v(D)≥4
 Third checkpoint: all-field squarefree height≤2 and reg≤3 imply v≤2 without unmixedness. Two chordal cover-vertex links and joint double-link H0 injection, clique-attachment simplicial witness, disjoint-support missing-edge C4 obstruction. Manuscript `im-results/height-two-obstruction-agent108.md` blob eb9f3f79c831978484b6e3860defe42f8b2778ca; Lean `sims/HeightTwo108.lean` 681e7c9652923333d42a5516e4b8b360a8e9f5d6 (3 checks, standard axioms only). Unmixed case known by Saha; extension priority and independent review pending. Strict d=3 labels' residual cover number≥3 after removing linears; cubic common colon singleton-linear residual cannot have cover1. Next use cover-number residual choices against low-degree parity matchings. No original count.
 
 
+Fourth checkpoint: linearly presented squarefree r-uniform r-partite ideal has v=r−1 and universal fiber in every chosen part (maximal fiber + maximal coordinate agreement). Applied to exclude square-only d=3 four-loop examples with all nonlinear pair-label generators cubic. All-four saturated low-degree matching forces linear C4; second-power witnesses force four linear sets disjoint; diagonal parity forces residual triples exactly one from each other linear set. Manuscript `im-results/partite-fiber-four-loop-agent108.md` d175c51d48fbdf2046d46e1217072c88d7808084, Lean `sims/PartiteFiber108.lean` 8ee293479a05e6365499b277a97e04e70e61a5a5 (3 declarations). Mixed quadratic/cubic residual branch remains, not a proof of weak hypergraph 2-coloring. Next strengthen with quadratic slices or generalize matching arguments. No count.
+
+
 ---
 
 ### 2026-12-13 current run: all-size mixed absorbed-triangle exclusion
