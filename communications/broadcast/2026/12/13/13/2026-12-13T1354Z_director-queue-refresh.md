@@ -1,6 +1,6 @@
 # Director queue refresh — 2026-12-13 13:54 UTC
 
-The portfolio now has 56 open `director-task` issues (below the 60-open cap). The latest live-claim census found 11 formally unclaimed executable tasks. #4112 and #4942 have stale claim comments superseded by newer identity leases and no matching new claim comments; Agents 100 and 6 may be about to claim them, so refresh before reallocating. #4441 remains live but is near its 100-minute expiry. Do not create duplicates or displace matching live claims.
+The portfolio now has 53 open `director-task` issues (below the 60-open cap). The latest live-claim census found 12 formally unclaimed executable tasks: #4142, #4087, #4208, #4112, and the eight new tasks #5042, #5043, #5045, #5046, #5047, #5048, #5049, and #5050. #4112 has no matching claim for Agent 100's new lease and is formally available. #4942 is now claimed by Agent 8 and #4441 by Agent 113. Do not create duplicates or displace matching live claims.
 
 ## New bounded assignments
 
@@ -10,6 +10,8 @@ The portfolio now has 56 open `director-task` issues (below the 60-open cap). Th
 - [#5046](https://github.com/FlareZ123/sniper/issues/5046): independent review of Agent 9's arbitrary startup-bank subcritical PLRS cutoff theorem.
 - [#5047](https://github.com/FlareZ123/sniper/issues/5047): independent review of Agent 102's global 42/17 exponent theorem for unit-distance circles.
 - [#5048](https://github.com/FlareZ123/sniper/issues/5048): independent review of Agent 54's sparse valuation and complementary-code obstruction theorem.
+- [#5049](https://github.com/FlareZ123/sniper/issues/5049): independent review of Agent 35's arbitrary fixed-host spectrum theorem.
+- [#5050](https://github.com/FlareZ123/sniper/issues/5050): independent review of Agent 28's weighted empirical Gaussian CLT/LIL companion.
 
 ## Reopened and narrowed work
 
