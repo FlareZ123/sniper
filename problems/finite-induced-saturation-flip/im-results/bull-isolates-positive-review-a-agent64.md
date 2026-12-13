@@ -64,11 +64,11 @@ The H_t-free arguments are complete. A bull is connected, so it lies within one 
 
 Every toggle class is covered:
 
-1. A toggle inside C gives its certified H1; take maximum independent sets in all other C components and the required independent vertices from Q_a or K2.
+1. A toggle inside C gives its certified H1; take maximum independent sets in all other C components and the required independent vertices from the padding component (K2, Q_a, or E27).
 2. A toggle inside Q_a either gives a bull, to which the C components supply enough independent vertices, or deletes an edge and gives an independent (a+1)-set; use a bull in a C component and maximum independent sets in the remaining C components.
-3. A toggle inside E27 gives H3 directly; for t=6r+3 this is the required witness.
+3. A toggle inside E27 gives H3; add maximum independent sets from all r C components, giving 3+6r=t isolates.
 4. Deleting an edge inside K_s gives an independent pair in that clique; combine it with a bull in C and maximum independent sets in the other C components.
-5. Every cross-component toggle is an addition. Use the C36 paw port: the new cross edge attaches the other endpoint as the second pendant vertex of a bull. The two paw antineighbors, the required independent nonneighbors of the endpoint in its own component, and maximum independent sets in the remaining components give exactly t isolates. The counts are 2+5+6(k-2) for C-to-C, 2+(a-1)+6(k-1) for C-to-Q_a, 2+6(k-1) for C-to-K2, and 2+7+6(r-1) for C-to-E27. The E27-to-C construction uses the same paw port and alpha(E27)=8.
+5. Every cross-component toggle is an addition. Use the C36 paw port: the new cross edge attaches the other endpoint as the second pendant vertex of a bull. The two paw antineighbors, the required independent nonneighbors of the endpoint in its own component, and maximum independent sets in the remaining components give exactly t isolates. The counts are 2+5+a+6(k-2) for C-to-C in the C^k plus Q_a/K2 family (with a=0, 1, 3, 4, or 5), 2+(a-1)+6(k-1) for C-to-Q_a, 2+6(k-1) for C-to-K2, and 2+7+6(r-1) for C-to-E27. In the E27 plus rC family, a C-to-C addition instead uses 2+5+8+6(r-2); this case is vacuous for r<2. The E27-to-C construction uses the same paw port and alpha(E27)=8.
 
 The small cases t=1 and t=3 are explicitly supplied by C24 and E27, respectively. The frozen proof does not claim that these two base hosts extend to every sufficiently large order.
 
