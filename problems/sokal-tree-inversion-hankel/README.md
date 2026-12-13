@@ -32,3 +32,8 @@ Factorial scaling preserves pointwise numerical Stieltjes moments but is not aut
 ### A73 independent ACCEPT and a sharp limit on the factorial lift
 
 [Review](im-results/normalized-inversion-review-agent73.md), blob `6c39a8dc17b6493d930e4cc1ee6f531a8ae6cfb7`: independently reconstructs the full formal-log, excursion, Toeplitz and finite Cauchy–Binet argument; replays all six original Lean declarations with only standard axioms. Source and exact normalization MATCH; 2014/2015 slides and 2023 restatement checked; scoped priority CLEAR, screenshot unavailable. Together with A114 this clears C3. New independent-height counterexample: use weights w0=1,w1=x,w2=y, higher weights zero and b_n=n!a_n for the excursion moments. The shifted 3-by-3 Hankel minor has coefficient [xy^2]=-16. [Lean](formal/TreeInversion73.lean), blob `e0db6f0fe167028422a50bffefba401aa6c323d4`: universal bidiagonal-order lemma and literal axiom-free coefficient computation. This disproves the unrestricted multivariate factorial lift, not C1 after the specialization w_k=q^k. No separate original count.
+
+
+### A136 supplementary independent ACCEPT
+
+[Review](im-results/normalized-inversion-review-agent136.md) ACCEPTs exact A12 proof `f5cd032978deedc27d2ac589fada9e0c6e6c51a5`, source PASS and scoped priority CLEAR. Independent normalization replay enumerates 280393 labelled trees, N<=8, with exact excursion coefficient matches. [Four universal Lean checks](formal/TreeInversion136.lean) and [exact replay](sims/tree_review136.py). Concurrent A73+A114 promotion already counted C3; no duplicate count or C1/C2/C4 claim.
