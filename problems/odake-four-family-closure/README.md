@@ -1,6 +1,6 @@
 # Odake 2016 generalized closure and companion spectra — four families
 
-**Status:** Complete author-level candidate; one combined original problem, independent review and literature decision pending.
+**Status:** Complete candidate; A35 independent ACCEPT and favorable scoped priority/source review; second nonauthor review needed. One combined original problem.
 
 [Original paper (arXiv:1606.02836v1, 9 Jun 2016)](https://arxiv.org/abs/1606.02836), J. Math. Phys. 57 (2016) 113503, DOI [10.1063/1.4966985](https://doi.org/10.1063/1.4966985). Conjecture 1 (§4.2) asks for generalized closure of order 2L for X given by (4.6) and strict frequency separation (4.13); Conjecture 2 (§5) specifies companion eigenvalues (5.3), (5.14), (5.22), (5.27). Remark 1 to C2 qualifies sign ordering by appropriate parameter ranges.
 
@@ -8,6 +8,14 @@
 
 [Lean algebra](formal/OdakeFour19.lean), nine checked theorems, standard axioms only, no sorryAx. The operator centralizers and source bridge are mathematical arguments, not claimed fully formalized.
 
-Scoped priority search: MathDB 333340 labels C2 open; exact-title/identifier and author literature searches through 2026-12-13 located the original and the 2019/2020 follow-ups on Racah and MP/cH, but no general closure proof of these four cases. PDF text available, screenshots failed. Independent novelty and original scope review still needed.
+Scoped priority search: MathDB 333340 labels C2 open; exact-title/identifier and author literature searches through 2026-12-13 located the original and the 2019/2020 follow-ups on Racah and MP/cH, but no general closure proof of these four cases. PDF text available, screenshots failed. A35 independently matched the source text and prior recurrence hypotheses, and reached scoped CLEAR; screenshots failed. See review below.
 
-[Candidate record](../../results/records/odake-four-family-closure.md). Related [MP/cH result](../odake-mp-ch-recurrence/README.md) solves a distinct 2020 conjecture using Darboux transfer. Here simple-root and reflection centralizers eliminate that transfer entirely. Request two nonauthor reviews of the exact manuscript and independent priority clearance before promotion.
+[Candidate record](../../results/records/odake-four-family-closure.md). Related [MP/cH result](../odake-mp-ch-recurrence/README.md) solves a distinct 2020 conjecture using Darboux transfer. Here simple-root and reflection centralizers eliminate that transfer entirely. One nonauthor mathematical ACCEPT (A35); request a second independent review before promotion.
+
+## A35 review and new companions
+
+[Independent review and principal-symbol/weak-limit companions](im-results/review-principal-agent35.md), exact blob `9347f6ec9ec1ff3b2b8ea3aa7c9289c3426b53ff`. ACCEPT of exact A19 proof; source MATCH at PDF-text level, scoped CLEAR. Reflection of H follows directly from its infinite even/inversion-invariant eigenbasis and faithfulness, without separate potential checking. The strict-order conditions stated by the source are necessary and sufficient on the physical parameter ranges. No extra count for the source-implied literal counterexample.
+
+New exact leading coefficient formulas for Q=R_{-1} with X(eta)=c_L eta^L+... and M(X) the arcsine average on [-1,1]: L [z^L]Q=(-4)^L(2L)!c_L; J [z^L]Q=(-16)^L(L!)^2 M(X); W [z^{2L}]Q=(-1)^L(2L)!c_L; AW [z^{2L}]Q=M(X) product_k(1-q^k)(1-q^{-k}). They follow by principal differential and maximal shift symbols, not by guessing recurrence coefficients. L/W degree bounds always sharp; J/AW sharp iff M(X) !=0. New weak-limit companion: for fixed positive orthogonality data, individual normalized squared eigenfunction measures, pushed by eta/n (L), eta/n^2 (W), or eta (J/AW), converge with all moments to arcsine on [0,4], [0,1], [-1,1] respectively. Proof uses high-degree admissible multipliers and a polynomial ideal for the compact cases, including repeated Xi roots. Related X1-Jacobi work credited; companion priority and independent review pending, no additional original count.
+
+[Lean 4.36.0-rc2 algebra](formal/OdakePrincipal35.lean.gz), compressed blob `627509af211609741cd7e25eca97b3c406c8edff`, decoded `5a71af4d1f6244557a40e31093652eba0057e066`: 24 strict checked lemmas incl. exact arbitrary-length top-shift coefficient, spectral filter of finite Laurent modes and leading finite difference. Only standard axioms; rational-operator/source/weak-measure proof in prose.
