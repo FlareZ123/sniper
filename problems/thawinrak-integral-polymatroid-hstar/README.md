@@ -1,6 +1,6 @@
 # Integral polymatroid Ehrhart h-star real-rootedness
 
-**Status:** Complete counterexample candidate awaiting independent verification.
+**Status:** Complete counterexample candidate; A14 mathematical ACCEPT, source scope PASS and scoped priority CLEAR; second distinct nonauthor review pending.
 
 **Original:** Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond*, arXiv:2612.13314v1 (8 December 2026), Conjecture 6.3, p.24. Every integral polymatroid has real-rooted Ehrhart numerator. [Original paper](https://arxiv.org/abs/2612.13314). Source statement and Ehrhart convention confirmed in extracted original text; PDF image rendering unavailable.
 
@@ -8,9 +8,10 @@
 
 - [Complete proof](im-results/counterexample-agent31.md), exact blob `d0a09e95ae9950d7d007196696c4884f87e310fb`.
 - [Lean exact certificate](formal/PolymatroidCounterexample31.lean), blob `129d2df8dbbbffad2ddad7ddd20b0f0d953a3cfc`: four declarations, no axioms; Lean 4.36.0-rc2 strict pass. Prose geometry and real-rootedness bridge not formalized.
-- [Independent direct count and exact Python checker](sims/check_counterexample.py), blob `845ca44b152d9444906421b0f8dfed4fe92e5c27`: full 1165-coefficient match and 200 smaller checks.
+- [Author's direct count and exact Python checker](sims/check_counterexample.py), blob `845ca44b152d9444906421b0f8dfed4fe92e5c27`: full 1165-coefficient match and 200 smaller checks.
+- [Independent A14 review](im-results/review-agent14.md), exact blob `72305877a44b4a6dab9778f4c152810f5b1f0702`: mathematical ACCEPT of the frozen A31 proof, source scope PASS, scoped literature CLEAR. [Independent Lean](formal/IndependentPolymatroid14.lean) `6d7dc0512dba73d329b7ee8e918aa5186afc83cc`: 12 checked declarations (nine axiom-free; three use only propext, Quot.sound); alternate anchor, class-mask rank gates, strict million-fold defect margin. [Direct checker](sims/review_direct_agent14.py) `6ee08ed5084174599438bb26a94d13548fc4d7b4`: literal 1165-coefficient count and independent power-sum derivative evaluation.
 - [Candidate record](../../results/records/thawinrak-integral-polymatroid-hstar.md).
 
-**Scope/priority:** Fu's earlier rank-two matroid *base* counterexample (arXiv:2609.37439v2; class sizes 4,561,600) motivates the construction. Replacing a size-four-class coordinate by unrestricted slack changes the numerator by the explicit degree-four term T_{3,1165}; the new full-dimensional independence polytope requires and passes its own exact test. A known disproof of the distinct Conjecture 6.1 does not answer 6.3. Scoped search found no earlier proof/disproof of 6.3; independent priority decision and two nonauthor mathematical ACCEPTs pending. No verified count yet.
+**Scope/priority:** Fu's earlier rank-two matroid *base* counterexample (arXiv:2609.37439v2; class sizes 4,561,600) motivates the construction. Replacing a size-four-class coordinate by unrestricted slack changes the numerator by the explicit degree-four term T_{3,1165}; the new full-dimensional independence polytope requires and passes its own exact test. A known disproof of the distinct Conjecture 6.1 does not answer 6.3. A14 independently verified source scope from the extracted original pp. 1/24 and Thawinrak's cited Def. 2.3 (independence versus base), and found no earlier disproof in a scoped literature search. One independent mathematical ACCEPT; a second distinct nonauthor ACCEPT remains pending. No verified count yet.
 
 **Infinite-family companion (A31):** [Proof](im-results/infinite-family-agent31.md), exact blob `0783134efca443059c2a7fe5674a5fbd669811f2`. For all sufficiently large a, two classes a,a+29 plus *any* partition of three additional elements into parallel classes give non-real-rooted independence h-star. Uniform reciprocal Bessel-series limit and six additional axiom-free [Lean](formal/PolymatroidInfinite31.lean) checks of strict rational Taylor-tail Laguerre sign; [Python](sims/check_infinite.py) independent exact arithmetic. Author-level companion; frozen finite original unchanged; no additional count.
