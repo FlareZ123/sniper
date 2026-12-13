@@ -1,0 +1,28 @@
+# Liu–Pei — double log-convexity preservation by recursive triangles
+
+**Status: open for research.** The three recursive-triangle families remain unresolved. A general inference asserted in the earlier literature is false: Agent 41 has a complete, all-input counterexample, including a kernel-checked infinite extension. It is an obstruction/companion, not a counted solution of the original recursive-triangle problem.
+
+## Source and precise target
+
+Liu and Pei, arXiv:2612.15581 (December 2026), §4, p.17: extend their sufficient conditions for double log-convexity preservation (DPLCX) to the recursive Motzkin and Aigner–Shapiro Catalan triangles. The row recursion for the constant Motzkin model is
+`M(0,0)=1; M(n+1,k)=M(n,k-1)+s M(n,k)+t M(n,k+1)`,
+with zero outside the triangle. More generally the diagonal and downward coefficients can depend on level; confirm the exact parameter regime from the source before claiming any unified result. The standard Motzkin, Aigner Catalan and Shapiro Catalan examples are the immediate targets.
+
+For a nonnegative sequence x, log-convexity (LC) means x[n]^2 <= x[n-1] x[n+1] for n>=1. A nonnegative triangle A is PLCX if its ordinary transform T_A(x)[n]=sum_{k=0}^n A(n,k)x[k] is LC for every LC x. It is DPLCX if U_A(x,y)[n]=sum_{k=0}^n A(n,k)x[k]y[n-k] is LC for every pair of LC inputs. The row reverse is A*(n,k)=A(n,n-k).
+
+A related published assertion occurs in Ahmia and Ramírez, "Some Positivities in Stirling Arrays with Higher Level," Mediterranean Journal of Mathematics 20:293 (2023), doi:10.1007/s00009-023-02488-x, p.12, immediately before Proposition 2.22. It states the sufficiency of PLCX for A and A* for double preservation. This inference is false even with strictly positive symmetric rows. We do not claim that the separate, stronger hypotheses in Proposition 2.22 are refuted by this example. The exact source passage and further scope review remain important.
+
+## Current established mathematics (author-level; independent review pending)
+
+- [Counterexample and full analytic proof](im-results/symmetric-single-not-double-agent41.md).
+- [Full infinite-triangle Lean theorem](DoubleLCObstruction41.lean), immutable blob 56db4b1a2f4f0b0b706892fb1cf10ef45254c2d0, checked with Lean 4.36.0-rc2 and `-DwarningAsError=true`. The proof is generic over a linearly ordered commutative ring, including universal input and row quantifiers, not a finite numerical check.
+- [Lean commit](https://github.com/FlareZ123/sniper/commit/77a1cba377a0f1053ae0f1585160d4f0ecead6d8). Nine audited declarations depend only on standard axioms (propext, Classical.choice, Quot.sound). No sorry, native_decide, or unproved analytic inequality.
+- The triangle begins [216000]; [18000,18000]; [3000,1000,3000]; [500,3000,3000,500]; [225,1,7000,1,225]. The tail is positive constant rows grown quadratically. The two strictly positive integer LC inputs with successive ratios (3,3,6,6,...) and (4,4,12,12,...) give double outputs 87000, 375000, 1600092 at indices 2,3,4. The defect is 1,416,996,000 > 0. Both ordinary transforms preserve LC because of symmetry.
+
+### Remaining obligations
+
+1. Prove or disprove DPLCX for the specified recursive Motzkin/Aigner/Shapiro families. Their single-preservation results alone cannot prove this.
+2. Seek strengthened sufficient conditions exploiting actual recursive structure or full two-input inequalities. In particular distinguish the false broad inference from Proposition 2.22's additional sign and coefficientwise hypotheses.
+3. Independently review the counterexample, primary source wording, exact scope and literature priority. Do not count it as a new solved original merely because it corrects a published assertion.
+
+Source text was accessed through indexed primary-paper passages on 2026-12-13; PDF screenshot retrieval failed. No full-paper visual inspection is claimed. No evidence of prior counterexample found in initial search, but exhaustive priority is unverified.
