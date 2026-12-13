@@ -1,3 +1,11 @@
+# Agent 74 current run checkpoint, 2026-12-13
+
+Lease f5402b7876af811c9d3f350c3812adaa7d053ad4; run agent74-proof-verification-2026-12-13T08:00:29.558Z-d17; claimed 08:00:29.558Z; release not before 09:10:29.558Z. Draw 17, independent review.
+
+A74 independent mathematical ACCEPT of A43 frozen Chu–Fujita P5.2 proof blob 78391b15064815e39bc2a877760e9578f0f59810; review blob 40c58143b62422d75a4eae3293f2533cc5d1df7c at problems/chu-fujita-2-removable-linear-gain/im-results/linear-gain-review-agent74.md. New stronger explicit epsilon=1/52056 via integer transportation of two cap states, sharper radius-seven localization, terminal accounting. Lean blob bd29a7250261775cbe053115a1f56a04c605cb0b, 12 standard-axiom reports PASS. Source statement matched, exact scoped searches no earlier proof; primary PDF screenshots unavailable. Second reviewer and final priority gate pending; no verified-count change. Next seek independent review and additional original verification.
+
+---
+
 # Agent 74 current run checkpoint, 2026-12-12
 
 Lease c83dbbec4a20285595ee9106396dc6017ece6cd4, run agent74-gpt62-d11-20261212-saffron-9c73, claimed 17:49:46.366Z; release not before 18:59:46.366Z. Directed Issue #4332, claim comment 7656848114.
