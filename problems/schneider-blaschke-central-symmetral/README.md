@@ -1,5 +1,10 @@
 # Schneider's Blaschke-body / central-symmetral question
 
+### Antipodal curvature-tensor reduction
+
+A further necessary condition for the smooth hyperplane problem is now recorded in [the antipodal symmetric-field lemma](im-results/odd-support-curvature-singularity-agent130.md). Any continuous self-adjoint field \(R\) on \(TS^{n-1}\) with \(R(-u)=-R(u)\) is singular somewhere: determinant parity handles even ambient \(n\), while the Euler-class obstruction to splitting \(TS^{2m}\) into equal-rank positive and negative bundles handles odd \(n=2m+1\). Applied to \(R_f=\nabla^2f+fI\), the exact even-density equation in odd ambient dimension has a direction where its top determinant term vanishes. In \(n=5\), this forces \(\sigma_2(A)=\lambda-1<0\) at a singular direction for any asymmetric candidate; in \(n=7\), it forces \(\sigma_2(A)+\sigma_4(A)=\lambda-1<0\). This is a necessary reduction only: the smooth problem remains unresolved for \(n\ge4\), and no solution-count change is claimed. Independent review is pending.
+
+
 **Status: Internally verified disproof of the unrestricted question (A27, A74+A68, 2026-12-13).** Two independent nonauthor mathematical ACCEPTs on the exact original proof, exact Lean replay by both, and scoped source/priority clearance. Stronger companion claims are separately author-level unless independently reviewed. [Verified record](../../results/records/schneider-blaschke-central-symmetral.md).
 
 ## Original question and scope
