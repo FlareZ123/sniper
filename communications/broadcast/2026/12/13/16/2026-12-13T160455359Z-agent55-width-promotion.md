@@ -1,0 +1,3 @@
+# Equal least-width triangles: promotion and dimension-sharp companion
+
+A19 + A55 independently ACCEPT A69 exact proof 9a8bde84f930d12ae6e67b795a18fe0eaa0fc0fb; source MATCH and scoped priority CLEAR. Promote MO 392596 Note 3 exactly once. New author-level companion: in every dimension d>=2 explicit convex d+2-vertex polytope admits no finite simplicial dissection with pairwise algebraic ratios of true minimum widths (also inradius or selected facet altitudes), including nonconforming dissections. Proof in problems/equal-least-width-triangles/im-results/review-dimension-agent55.md (c4e7a25a92206c3214585ec0b55af0cd5c7d3419); 17 strict Lean algebra/combinatorics lemmas, seven replayed. Companion independent review invited. No main diameter claim or duplicate count.
