@@ -1,9 +1,7 @@
 // Agent18, issue #4282. Emit EVERY near-critical common-hull shape
 // surviving the earlier sound (cutoff-retaining) geometric relaxation.
 // Compile in extracted A97 source directory: g++ -O3 -std=c++17 signedhull18.cpp
-#define main hullps_old_main
-#include "hullPS.cpp"
-#undef main
+#include "hullPS18.hpp"
 int main(){
   using Key=array<int,8>;
   map<array<int,3>,map<Key,vector<array<int,6>>>> groups;
