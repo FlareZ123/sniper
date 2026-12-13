@@ -65,6 +65,18 @@ Using \(2c_ic_j\le c_i^2+c_j^2\) and symmetry,
 \]
 Since \(K\ge0\), \(\|F_w\|_1=\|K\|_1\sum_i c_i\). The strong \(L^1\)-\(L^2\) interpolation lemma in [the common-width interpolation note](common-width-logfree-interpolation-agent23.md) now gives the result. \(\square\)
 
+## Sharpness of the width/density scale
+
+For a long block of lattice centres \(a_j\in\delta\mathbb Z^d\), the density profile satisfies
+\[
+D_w(\mathbf a)\asymp_{d,\eta}1+(w/\delta)^d
+\]
+away from the block boundary, by comparison of the lattice sum with its radial integral. Thus
+\[
+w^{-d}D_w\asymp w^{-d}+\delta^{-d};
+\]
+the two terms in the separated-centre estimate are both necessary at the level of the Gram-matrix bound. When \(w\gg\delta\), the scaled lattice sum is a Riemann sum and \(F_w\) is approximately the constant \(\delta^{-d}\|K\|_1\) on the interior, yielding \(\|F_w\|_p^p\asymp N\delta^{-d(p-1)}\). When \(w\ll\delta\), the translates are essentially disjoint and \(\|F_w\|_p^p\asymp Nw^{-d(p-1)}\) (for kernels with the stated decay and \(K\in L^p\)). Hence the scale dependence in the upper bound is sharp for lattice configurations.
+
 ## Rational-centre consequences
 
 - If \(a_j\in Q^{-1}\mathbb Z^d\) are distinct (one common denominator/grid), then \(\delta\ge Q^{-1}\), so the scale factor is \(w^{-d}+Q^d\).
