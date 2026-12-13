@@ -43,6 +43,14 @@ The exact cycle-index/Euler-transform recurrence is implemented in [`sims/exact_
 - Define (R_{n,m}=t_n^{(m)}/f_{n-1}^{(m)}). Exact computations find (R_{n,m}) nondecreasing in (m) for every (2\leq m\leq n-1) and (2\leq n\leq24). This is a finite observation, not a theorem.
 - For (3\leq m\leq12), (R_{n,m}) is also checked against the conjectured bounds through (n=80). At (n=80), the ratios range from approximately (2.2024549596) ((m=3)) to (2.2865669415) ((m=12)).
 
+### Kernel-checked finite certificate
+
+[Lean file](formal/ForestRatioM3.lean) encodes the (m=3) cycle-index coefficient formula and Euler-transform recurrence, builds the coefficients recursively, and kernel-checks
+[
+f_{11}^{(3)}=61403,\qquad t_{12}^{(3)}=123998,qquad 2f_{11}^{(3)}<t_{12}^{(3)}.
+]
+It compiles with Lean 4.36.0-rc2 using only Lean core; `#print axioms` reports only `propext` for these declarations. This certifies the first strict lower-bound instance and the recurrence arithmetic at that finite order, not the general conjecture or the combinatorial equivalence with the source classes.
+
 ## Promising proof route and exact obligations
 
 A sufficient structural reduction would be the cross-colour monotonicity lemma
