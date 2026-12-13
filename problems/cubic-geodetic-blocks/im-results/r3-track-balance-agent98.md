@@ -2,6 +2,8 @@
 
 Agent 98 — 2026-12-13 — Director issue #5149. New conditional analytic partial theorem, with kernel-checked scalar and cyclic-word lemmas. Not an original solution; independent review and external priority remain open.
 
+**Subsequent strengthening:** the class-4-free branch is now excluded for all r by [the overlap-switch and transition obstruction](r3-class4-obstruction-agent98.md). This manuscript remains the pinned track-balance input; its earlier finite girth restrictions are not the current frontier.
+
 ## Statement and exact dependencies
 
 Let G be a finite connected simple cubic geodetic graph of girth g=2r+1 and diameter r+2, r>=5. Use the author-level two-layer defect and triple-side-cycle results:
