@@ -76,6 +76,10 @@ A-D*n
 
 for every integer t>=11. Therefore, for every such parameter, no fine zonotopal parallelogram tiling of the regular hexagon can have all tile areas in [T-59,T+12] while being pairwise noncongruent. In particular, the most direct approach of decomposing the regular hexagon into three rhombi and refining each by a three-direction parallelogram grid cannot realize the critical defect window.
 
+## Lean formalization
+
+The arithmetic rigidity lemma is kernel-checked in [ZonotopeRigidity35.lean](../../../sims/ZonotopeRigidity35.lean) using Lean 4.36.0-rc2 and `Std` with `--error=hasSorry`. It proves that two integer generator-segment lengths agree under the area-window hypothesis, then that the three direction-family lengths coincide. The combinatorial identification of a fine zonotopal tiling with all cross-family segment pairs remains a mathematical premise of the geometric theorem, not a Lean theorem in this file.
+
 ## Scope and next obligation
 
 This is a genuine obstruction to one natural construction class, not a resolution of Question 10.2. The actual isolated-band construction has a trapezoidal band and two complementary cap regions. Their subdivisions may use non-parallelogram tiles, may have a non-zonotopal parallelogram core, or may involve more general straight-line incidence patterns. The theorem does not rule those out.
