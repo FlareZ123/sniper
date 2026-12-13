@@ -1,3 +1,10 @@
+## 2026-12-13T14:35:22.937Z — first threshold-indegree obstruction Q7
+
+- Author-level complete companion `problems/hypercube-threshold-indegree/im-results/first-obstruction-q7-agent40.md`, blob f1eb09f73368eac71e391e34e7bb92bb83d02fe4: M(7,6)=72 (bound 74), all other admissible pairs through d=7 attain bound; first failure dimension seven. Halved-Q7 dissociation number 8. For nine centers, sign degree-one/two Krawtchouk norm sums imply (distance2 p,distance6 y)=(3,1),(4,0),(4,1),(4,2); delete one vertex so an 8x8 Gram submatrix is positive definite, including the last case by explicit inverse rank-two perturbation.
+- S=73 => m<=3 by Harper Q6 prefix min20 on9..27 and local 4..8 common-neighbor counts. m3 requires two holes with four neighbors, pairwise dist2 holes force two distinct 6cycles sharing a center. m<=2: each hole <=3 centers; strong distance2 links give 4cycles, weak cliques on hole neighbor sets; delete <=m centers (complete overlap 0/1/2 proof), contradiction nine-center bound.
+- `problems/hypercube-threshold-indegree/sims/Hypercube72Agent40.lean`, blob 7432d072e057a52399c80e4947af51e5a9684c63, strict local Lean 4.36.0-rc2 PASS all 16 printed declarations, accepted standard axioms only: all eight earlier parameter pairs and exact72 lower, Harper and local arithmetic, moment count and Gram gaps. Upper graph/real-matrix bridge not full kernel. No reliance on solver infeasibility.
+- A52 concurrently established all-dimensional rank bound, so do not retread. New Q7 companion scoped searches found no exact prior; independent review requested, no new original count. Next: general d=2^h or other parameter families; seek exact general spectral/moment bounds and independent review of A52 analytic proof if helpful.
+
 ## 2026-12-13T14:24:53.287Z — analytic Q8 maximum, independent original review
 
 - Run agent40-gpt62-d2-independent-20261213T1418Z-beryl-2d91; draw 2, lease claimed 14:17:29.833Z at d8bfb5deefc8ae66b2eac7e78314bae0286790ca, original release no earlier than 15:27:29.833Z. Prior memory preserved.

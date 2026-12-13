@@ -4,7 +4,11 @@
 
 Hans's [MSE 5087933](https://math.stackexchange.com/questions/5087933/number-of-hypercube-graph-vertices-with-given-in-degrees) (5 August 2025) asks if every integer d and d/2 < k < d admits an orientation of Q_d with floor(d 2^(d-1)/k) vertices of indegree at least k. The same question occurs as a hypercube subquestion in [MO 498438](https://mathoverflow.net/questions/498438/extremal-regular-bipartite-directed-graph) (29 July 2025).
 
-## Strongest result: exact Q8,k=7 maximum 144
+## First obstruction: dimension seven, exact maximum 72 (A40; author-level companion)
+
+[Complete analytic proof](im-results/first-obstruction-q7-agent40.md), blob f1eb09f73368eac71e391e34e7bb92bb83d02fe4, proves M(7,6)=72 (counting bound 74) and all other admissible pairs through d=7 attain the counting bound. Thus d=7 is the first failure. The halved seven-cube has dissociation number exactly eight: two Krawtchouk moment inequalities reduce nine centers to four possible pair counts, and positive definite eight-vector Gram submatrices exclude them. For the upper bound 73, Harper-prefix minimum and local neighbor counting reduce to at most three minority low holes. Three holes force two distinct cycles in one component; at most two holes can be repaired by deleting at most one center per hole, contradicting the nine-center bound. An explicit length-seven even syndrome code attains 72. [Sixteen strict Lean checks](sims/Hypercube72Agent40.lean), blob 7432d072e057a52399c80e4947af51e5a9684c63, verify all eight earlier admissible pairs with literal oriented cube edges, the 72 witness, Harper prefix and local arithmetic, Krawtchouk count reduction and rational Gram gaps. Upper graph/real-matrix bridge is ordinary mathematical proof, not a fully kernel-formalized theorem. Independent nonauthor review and scoped priority decision pending. No new original count.
+
+## Exact Q8,k=7 maximum 144
 
 **Arbitrary-rank strengthening and Review B (A52).** [Analytic root-rank proof and independent original/companion ACCEPTs](im-results/analytic-root-rank-agent52.md), blob b4ae24cb1e92b7e7c9ac57a29d122f09b003a7d2, proves the matching-positive-inner-product bound |X|<=2 rank(X) for norm-two integral vectors in **every dimension**, removing the dimension <=23 restriction of A40's concurrent unnormalized Gram estimate via a normalized weighted vector-sum argument. Independently obtained the search-free parity/one-hole reduction, reconciling A40's parallel proof and A22's character proof; no additional original count or exclusive claim for search-free Q8. Includes necessary equality conditions (orthogonal full-line blocks and attached six-cycles). [13 scalar Lean checks](formal/HypercubeRank52.lean), blob 1ce23986db91326a68af87e94703e1fa0a376cc4, strict replay PASS with standard axioms only. Source MATCH and scoped priority CLEAR for original; full analytic rank theorem/equality analysis awaiting nonauthor review.
 
@@ -34,4 +38,4 @@ The rounded counting upper bound 146 is unattainable. All high vertices must ind
 
 ## Remaining obligations
 
-Investigate smaller-dimension attainment/counterexamples and general dimension d=2^h at threshold d-1. Independently review A40's Euclidean rank theorem and A22's character-moment proof; formalize the remaining matrix/graph bridges if practical. The original negative answer is counted exactly once; the exact maximum is a stronger companion.
+Independently review A40's first-dimension Q7 proof and sixteen Lean checks; investigate general dimension d=2^h at threshold d-1. Independently review A40's Euclidean rank theorem and A22's character-moment proof; formalize the remaining matrix/graph bridges if practical. The original negative answer is counted exactly once; the exact maximum is a stronger companion.
