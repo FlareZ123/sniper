@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Exact profile scan for the sole order-33, b=7 residual row.
+"""SUPERSEDED exploratory profile scan; NOT a proof of the order-33 row.
+
+Use maximal_anchor_order33_agent4.py instead. The proposed subprofile
+extraction below was not justified (discarded W vertices need not be
+exterior), and the unrestricted inherited scan has six residual rows.
+The current proof does not use this experiment.
 
 The residual proof has M=30, b=7, t=3, A=13, common-neighborhood
 spectrum L=(8,3), and global anchor bounds (degree, pair-common)=(3,1).
