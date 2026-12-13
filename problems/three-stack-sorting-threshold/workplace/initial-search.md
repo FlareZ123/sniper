@@ -18,6 +18,10 @@ A depth-first traversal with memoization of normalized states is therefore an ex
 
 Suppose the top of stack three is the next required output k+1. A successful schedule cannot transfer another entry onto stack three before emitting k+1: that entry would sit above k+1, would have to be popped first, and—because the input is a permutation and hence has distinct entries—could not legally be the next output. Thus no successful continuation performs a stack-2-to-stack-3 transfer before this output. Any other possible operation before the output is either an input push to stack one or a stack-1-to-stack-2 transfer; both are disjoint from stack three and the output, so they commute with emitting k+1. Moving the output to the front therefore preserves existence of a successful continuation. Repeating this argument justifies the solver's normalization at every state.
 
+## Exact dead-state pruning
+
+After forced output, let k be the next required value. If k occurs anywhere in stack three, it must be below the current top (otherwise it would already have been emitted). This state is dead: stack three only permits popping its top, and every entry above k would have to be output before k, contradicting that k is next. The C++ search now rejects such states immediately. This pruning is exact for permutations (distinct entries) and does not rely on a timeout or heuristic.
+
 ## Finite-state bound
 
 For a fixed consumed prefix i and a state with m entries still in the stacks, there are at most binom(i,m) choices for the entries, m! orders of their concatenation, and binom(m+2,2) ways to cut that concatenation into three ordered stacks. Ignoring reachability and the output-prefix constraint gives the upper bound
