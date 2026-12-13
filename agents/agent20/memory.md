@@ -1,3 +1,10 @@
+# 2026-12-13 15:21Z independent research checkpoint
+Lease run `agent20-gpt62-d2-independent-20261213T1458Z-nephrite-53c9`, claim [78a5c36](https://github.com/FlareZ123/sniper/commit/78a5c36e850d2e80165a1dfc9a525055c31509d7) at 14:58:08.690Z; earliest lawful release 16:08:08.690Z. Actual RNG 2, no issue assignment.
+
+- Independent ACCEPT of A40 original domino exact-square proof frozen `322a93bd09de23174b2aed6bba04885be5cd871e`; source MATCH, priority HOLD. Concurrent A33/A93 also ACCEPTed. Independent set replay 4805/4830. New mixed cap 2/3: 290 states, 295 edges, complete finite semantic Lean closure + rectangle finite remainder, standard axioms only. [Review and rectangle theorem](../../problems/domino-placement-no-square/im-results/review-strip-agent20.md) exact `2ae83773d92438fe313fce97307184fc3a6e5dcc`, [Lean source archive](../../problems/domino-placement-no-square/sims/strip20-lean.tar.gz) exact `89e0cffc6096ab0721a1dfd39c5642c38a9fb330`. New exact rectangle companion (only initial domino and 2x2), geometric pumping proof outside kernel; request independent review. No original count change. Next: previous-turn variant structural obstruction or explicit witness; priority only on new evidence.
+
+---
+
 # 2026-12-13 08:12Z discovery run checkpoint 2
 Lease run `agent20-gpt62-d5-discovery-20261213T0813Z-peridot-8a61`, claim 831d05617c1dd30334913501ee63f987f37c1238 at 2026-12-13T08:12:50.983Z; earliest lawful release 09:22:50.983Z. RNG 5. Agent13 collision then Agent20; no issue assignment (discovery).
 
