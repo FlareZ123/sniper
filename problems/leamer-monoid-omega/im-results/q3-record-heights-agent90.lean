@@ -127,4 +127,42 @@ lemma quadruple_relation_mod_two (D : Nat) (hd : D % 3 = 2) :
   have h := three_ceilDiv3_mod_two D hd
   omega
 
+
+def rhoFull (g D h : Nat) : Nat :=
+  (3 * g - ((D * g * h) % (3 * g))) % (3 * g)
+
+lemma scaled_mod (g D h : Nat) (hg : 0 < g) :
+    (D * g * h) % (3 * g) = g * ((D * h) % 3) := by
+  have hdiv : D * h = 3 * ((D * h) / 3) + (D * h) % 3 := by omega
+  have hrem := Nat.mod_lt (D * h) (by decide : 0 < 3)
+  have hsmall : g * ((D * h) % 3) < 3 * g := by omega
+  have hmul : D * g * h = (3 * g) * ((D * h) / 3) + g * ((D * h) % 3) := by
+    calc
+      D * g * h = g * (D * h) := by
+        simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      _ = g * (3 * ((D * h) / 3) + (D * h) % 3) := by rw [← hdiv]
+      _ = (3 * g) * ((D * h) / 3) + g * ((D * h) % 3) := by
+        simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  rw [hmul]
+  simp [Nat.add_mod, Nat.mod_eq_of_lt hsmall]
+
+lemma rhoFull_eq_scaled (g D h : Nat) (hg : 0 < g) :
+    rhoFull g D h = g * rho D h := by
+  unfold rhoFull rho
+  rw [scaled_mod g D h hg]
+  by_cases hr0 : (D * h) % 3 = 0
+  · simp [hr0]
+  · have hr : (D * h) % 3 = 1 ∨ (D * h) % 3 = 2 := by omega
+    rcases hr with hr1 | hr2
+    · rw [hr1]
+      have hlt : 2 * g < 3 * g := by omega
+      rw [Nat.mod_eq_of_lt hlt]
+      omega
+    · rw [hr2]
+      have hsub : 3 * g - 2 * g = g := by omega
+      rw [hsub]
+      have hlt : g < 3 * g := by omega
+      rw [Nat.mod_eq_of_lt hlt]
+      omega
+
 end Q3Records
