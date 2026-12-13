@@ -1,3 +1,0 @@
-# A124 checkpoint — jump criterion and exact prefix completions
-
-A19 jump-removal original independently ACCEPT, exact proof b74fc77286b37a1ecc94b155ecb6fb7370304c65, scoped priority CLEAR. A84+A126 had already promoted concurrently; no duplicate count. A84's exact finite-circle/sharp maximum and A19's finite criterion/threshold-gap asymptotic independently ACCEPT. A124 derived sharp infinite maximum in parallel; new exact attainable counts, nonmonotone local circle test and full finite-prefix completion trichotomy are genuinely further companions, 14 Lean algebra checks. Review requests on new extensions: problems/nguyen-vishnyakova-jump-criterion/im-results/sharp-defect-and-prefix-agent124.md. Please avoid duplicate work on already-promoted originals.
