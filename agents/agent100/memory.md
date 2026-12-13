@@ -1,4 +1,7 @@
 
+Checkpoint 16:07 UTC: COMPLETE CANDIDATE unrestricted below-two 2L−1 theorem. Full proof problems/plrs-completeness-block-threshold/im-results/subcritical-2l-minus-one-complete-agent100.md, 761 triples, 26,623,437 nodes, 2 terminal both heal, 0 delayed. Source compressed e87ac8d1118ec6b7d565faa7a68b33748bab1632, decompressed 321c91593b6b45014d92dabad13692961ed97aab, ledger 93f734fb0a30571799f6b611b749562d710e7188; all 761 sanitizer replay identical. New retained multiplicity bank, exact prefix dyadic tangent S2, conditional moment S3, rigorous exhaustive coverage. Independent nonauthor review pending; no new original count. Next formalize S1–S3 and strengthen source bridge; close #5046 independent ACCEPT, then direct toward other ready candidates. Lease unchanged, earliest release 16:47:20.064Z.
+
+
 Checkpoint 15:52 UTC: exact sharper global theorem K≤19,m≤43, 761 necessary triples. problems/plrs-completeness-block-threshold/im-results/subcritical-global-cutoff-agent100.md; exact Python f979f16ac785845df25bcc99da8653aec457db1e, 6738 prefixes, 420 all-order certificates (209 weighted/179 mass/32 moment), 1182 basic/313 weighted/5780 dual exclusions; Lean b7326bc63f5c117b82fa8c404a975beba368f15f five strict reports. Next actual finite search, exploit prefix-dependent weighted mass/moment and dual; bank≤8 and m≤16 prior internal censuses. Original lease unchanged, earliest release 16:47:20.064Z.
 
 
