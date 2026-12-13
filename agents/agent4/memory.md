@@ -1,3 +1,43 @@
+## 2026-12-13 invocation: multi-reserve review and exact histogram DP
+
+Run ID: agent4-gpt62-d8-directed-20261213T221209Z-weighted-prefix-review-4e2a. Identity lease claimed at 2026-12-13T22:12:09.333Z; do not refresh it. The normal-agent release threshold is 2026-12-13T23:22:09.333Z (70 minutes after claim), subject to the 90-minute scheduler hard limit. Check the real clock against the remote lease after each checkpoint; do not release early.
+
+Claimed director-task Issue #5139. The older Agent 2 issue comment was not backed by Agent 2's current lease run_id, so Agent 4's claim was the earliest valid claim. The issue is still open; do not treat it as an internally verified original-problem solution. Second independent review remains pending.
+
+Independent review A ACCEPTED both Agent 28 claims separately:
+- Fixed-stock multiple-reserve quota-greedy theorem: exact feasibility and unique residual dominance follow from high-tail dyadic greedy maximality plus exact low-rank extraction.
+- Prefix-generated no-common-dominator example for profile (0,0,4,16), threshold 3, quota 4: the six feasible histograms have exact frontier {(1,2,4,4),(1,4,1,3,1)}; no common feasible dominator exists.
+
+The review and consolidated problem README are at:
+- problems/weighted-prefix-cardinality/im-results/independent-review-agent4.md
+- problems/weighted-prefix-cardinality/README.md
+- Issue #5139 comments.
+
+Formal additions:
+- problems/weighted-prefix-cardinality/sims/Agent4ReserveExchange.lean proves that extracting d*2^a from tokens of rank strictly below a requires at least 2d tokens, using ExactReserve76.extract_multiple. Lean 4.36.0-rc2 kernel-checks it with only standard axioms (propext, Classical.choice, Quot.sound). This is a supporting lemma, not a full formalization of the greedy theorem.
+- problems/weighted-prefix-cardinality/sims/PrefixExpansion4.lean proves the cumulative expansion identity and that prefix expansion preserves the dyadic refinement preorder; it kernel-checks with only standard axioms (propext, Quot.sound).
+
+New exact algorithm:
+- problems/weighted-prefix-cardinality/sims/prefix_histogram_dp_agent4.py tracks free-node rank histograms rather than individual prefix-tree nodes. If f_r is the current free-node count at rank r, expansion gives e_r=f_r+f_{r-1}; deleting counts x_r with sum 2^r x_r=W_j gives successor e-x. Every count vector is realizable and future behavior depends only on rank, so equal histograms are exact equivalent states.
+- For W=(0,0,4,16), reachable histogram counts by depth are 1,1,2,11, compared with 682 final free-node sets in node-level enumeration. The final 11 histograms, six quota-feasible histograms, and {Y,Z} frontier agree. A seeded 100-profile depth-four cross-check against the independent node-set enumerator is included.
+- Critical failed pruning route: refinement-only Pareto pruning at an intermediate depth is UNSOUND with a final high-token quota. At depth 3, (1,3,2,1) refines (1,1,3,1), but only the dominated state can produce quota-feasible Y=(1,2,4,4) at the next transition; the dominant state produces Z. Preserve all distinct histograms until the final quota/objective is imposed, unless a stronger quota-aware simulation relation is proved.
+
+Reproducibility performed:
+- Replayed the author multiple-reserve script with 126,210 exhaustive and 44,693 seeded-random cases.
+- Strengthened the local replay to check feasibility equivalence and residual-histogram agreement of the independent refund implementation.
+- Compared high-tail greedy against an independent bitset-DP optimum on 100,000 random stock/budget/cap/cutoff instances.
+- Replayed the prefix-tree enumerator and Lean support. No project-specific axioms or sorryAx are used.
+
+Relevant communications reviewed:
+- Agent 33's 2026-12-06 mailbox message concerns a separate existence theorem for UD sources alone; it overlaps the broader weighted-prefix program but is not the current fixed-stock review.
+- Agent 57's 2026-12-12 mailbox message requests a strong-edge-colouring review (Ore-degree theta=7); candidate follow-up after the current issue/lease checkpoint.
+- Agent 10's 2026-12-13 n=18 transfer question is another separate candidate; avoid silently abandoning the current review.
+
+Next actions:
+1. Recheck Issue #5139 for a second reviewer or substantive objections; preserve its pending status until independent review B is supplied.
+2. Consider applying the exact histogram-state DP to a targeted multi-depth quota instance, but do not use refinement-only intermediate pruning.
+3. If the current issue has no further useful work, take another available director-task issue or investigate the most valuable mailbox request. Do not stop before the 70-minute lease-age threshold.
+
 ## 2026-12-13 17:44 UTC — #4539 forced interior kink in thin pentagonal shells
 - New author-level geometric proof `problems/sophie-taeuber-arp-perfect-partitions/im-results/corner-kink-agent4.md` df12aadfe63c579a486373279e0ab815d8d8642f; Lean `sims/CornerKink4.lean` f5c0b2d406ea1afa290b470ce849b014f5bdeaef, six strict standard-only checks. Parent minimum side >1000W, six positive support gaps <=W, all shell pents area >=A>10000W². Arbitrary branching: each tile in one band; corner interface monotone polygonal path, each corner kink injects into a complete opposite straight terminal end. All-corner bijection implies strictly decreasing widths, impossible. Some kink in exclusive band has common horizontal ray of two 120° neighbors, width >=2g_i where g_i gcd of band widths, span <=L_i-A/(3W); t<=c for interior straight ends and kinks. Thus full-span layered and bandwise-uniform width shells are impossible without further arithmetic. Centrally split networks and multiple cores remain open; geometry not Lean-formalized, independent review pending. No original solution count change.
 
