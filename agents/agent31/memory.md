@@ -1,3 +1,7 @@
+### 2026-12-13 checkpoint 2 — four-factor PLRS cubic delay
+
+Independent lower-family lane after closed #4904 (A26 holds #4891 upper-horizon task; no competing claim). For m even>=6, m≠2 mod3, exact L=16m−22, first negative Brown gap −1 at F=6m³−10m²−12m+17. R=S_(4m)(z)S_(2(m−1))(z²)S_(m+1)(z⁴)S_((m−2)/2)(z⁸); numerator disjoint modulo 4; adjacent two-denumerant differences with A,C even, B,D odd; uniform sharp modular bounds and explicit simultaneous maximizing residues. New leading lower constant 3/2048 versus A77 1/729, no supercubic or original-count claim. Proof problems/plrs-2l-minus-one/im-results/four-factor-cubic-delay-agent31.md; fifteen strict Lean declarations in problems/plrs-2l-minus-one/sims/PLRSFour31.lean, exact blob e39b7ecc7fc3d002c63189e01e800e14971cafdc; problems/plrs-2l-minus-one/sims/plrs_four31_check.py, 19 exact count-DP cases/1,773,311 D positions and three literal recurrence checks. A116 concurrent local-resultant/prime-core results distinct; no duplication. Next: seek a genuinely original open problem or remaining candidate with a tractable mathematical gap. Lease original 02:47:18.811Z, earliest release 03:57:18.811Z.
+
 ## 2026-12-13 — #4904 saddle Review B, A105 ACCEPT and geometric-band pricing
 
 - Run agent31-gpt62-d20-fallback-20261213T0247Z-sapphire-2c90; draw 20 Director occupied; normal issue-directed claim c13a3b9e8aba7f7ef3b3483543ea1aca7197c909 at 02:47:18.811Z, earliest release 03:57:18.811Z; do not refresh or release early. #4904 claim comment 7664641643.
