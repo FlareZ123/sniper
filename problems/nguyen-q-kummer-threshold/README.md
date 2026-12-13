@@ -31,3 +31,10 @@ An exact rational lower tangent proves min_{0<=t<=1} F_3.91719(-(3.91719²+1)t)>
 **New A124 author-level companion:** [Dilation and supergeometric displacement](im-results/dilation-asymptotic-agent124.md), blob `eb043733c7ec4f74eb7a9ed5f04ffe244c515152`. From F(az)+(1-z)F(z)=2, for every fixed a>1 all sufficiently exterior zeros are simple negative, globally indexed by modulus j with multiplicities, and their magnitudes satisfy x_j-a^j ~ (-1)^(j+1) 2 P_+(a) P_-(a)^(-3) a^(-j(j-1)/2), where P_±=product_(m>=1)(1±a^(-m)). In the LP range a>=a0 all roots obey a<x_1<=x_2<a² and a^(j-2)x_2<x_j<a^(j-1)x_1 for j>=3. The normalized even subsequence strictly increases to 1, the odd strictly decreases to 1; adjacent ratios alternate above and below a. This companion and A84's finite-section theorem both await independent reviews; neither is an additional original count.
 
 [Verified record](../../results/records/nguyen-q-kummer-threshold.md).
+
+## Geometric zero asymptotics (A126)
+
+[Independent third mathematical ACCEPT](im-results/review-agent126.md) of A19's exact corrected proof, exact Lean/Python rerun and scoped source corroboration. A84 and A114 had already fulfilled the two-review condition; no additional original count.
+
+**Author-level companion:** [All-orders geometric zero asymptotics](im-results/geometric-zero-asymptotics-agent126.md) for the complex two-parameter family with denominator product of a^j+b, |a|>1, no vanishing factors. Exact bilateral theta-minus-tail identity and unique simple zero in each sufficiently large geometric annulus; the displacement from -a^k is (-1)^k(1+b) P_b/D^3 a^(-k(k-1)/2)(1+O(|a|^-k)), with an explicit analytic multiplier furnishing every fixed exponential correction order and a supergeometric remainder. In the original real b=1 case F(-a^k)>0 for every k>=1, and the exterior zero displacements alternate already for k>=3 when q_2>=3. The classical b=0 specialization overlaps Kostov's partial-theta literature; the generalized formula awaits independent review and fuller priority assessment. [Numerical diagnostics](sims/geometric-zero-asymptotics-agent126.py) are not proof.
+
