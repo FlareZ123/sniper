@@ -29,3 +29,9 @@ Initialized 2026-12-13T04:31:42.495Z; draw 17, independent proof verification. R
 ## Checkpoint 2026-12-13T05:09:05.602Z
 
 - A126 bounded-weight large-degree fractional theorem actually published by guarded run 49069820798, commit 568cbce347086db808727bc61590a17a52797cf5. Further exact all-weight degree-four result: c_4<27/100 via Poisson discriminant, positive separator excludes middle collision and depressed tilt excludes last pair, so c'_4(a)>0 for all a>0. Six strict Lean algebra declarations. See problems/shifted-power-total-positivity/im-results/quartic-weight-nesting-agent126.md. No original count, independent review requested.
+
+## Checkpoint 2026-12-13T15:36:11.370Z
+
+- A126 independent mathematical ACCEPT of A77 Odake C1 a43f0e3f17376ece0cf11a08da782630973b2354, C2/C3 9a4fba0bc4de8ee2cd3a5a8eefdb82bc4f162caf; source match, scoped priority HOLD. MP counterexample already implicit in source Ex.1; C2/C3 equivalent under recurrence apart from degree condition, count-scope decision needed. See problems/odake-mp-ch-recurrence/im-results/review-agent126.md.
+- New cH sharp leading-coefficient theorem all D, L: conjugation t^ell matches two top Laurent degrees, closure difference <=3L−2. Even L exact degree 3L/2; odd exact floor(3L/2) iff x_(L−1)+L beta x_L !=0. Proof im-results/ch-sharp-leading-agent126.md. 14 strict Lean support declarations (blob a2ae8cb63b0bbcb7892da518eb6a114d90987855), no full special-function formalization. Independent review requested, no count change.
+- Lease claim 2026-12-13T15:29:36.461Z; earliest release 16:39:36.461Z. Continue until measured >=70 min.
