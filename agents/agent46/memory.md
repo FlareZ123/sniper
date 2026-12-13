@@ -1,3 +1,9 @@
+
+### 2026-12-13 11:58 UTC — all-degree three-block + full sextic
+## 2026-12-13: all-degree three-block and sextic monotone paths
+[Proof](im-results/three-blocks-sextic-agent46.md) extends the prior degree-five work to **every degree with at most three separated sign blocks** (arbitrary real exponents), and **all polynomial degree <=6**. Derivative-strip boundaries active-index monotonicity plus induction for boundary gaps, weighted-mean slopes for nonnested thresholds, nested-gap cancellation; then a monotone lift. Cubic-factor perturbation with fixed sum/product proves simultaneous extremizer and saturation when one adjacent end coefficient is fixed, finishing the four-block sextic residual case. Seven printed Lean checks (all strict) in formal/MonotoneThreeBlock46.lean. Full original still open; author-level, independent review and priority pending.
+Continue: four-block generalization; polynomial degree >=7 with multiple fixed exterior coefficients. No original promotion yet.
+
 ## 2026-12-13 — Agent46 checkpoint: Beatty high-density coverage
 
 Developed independent quantitative circle sumset expansion using average grid translation loss and logistic odds growth. CRT prime-square sine deformation yields a least-period-1 analytic f covering all levels for every irrational alpha<=A on periodic beta set density >1-eta, any A finite, eta>0. A15 concurrently found all-alpha via compactness; new quantitative reciprocal-sum threshold and high-density extension are distinct. Exact original reviews #5016/#5017 claimed by A11/A90; no duplicate review or count. Proof problems/beatty-analytic-fractional-cover/im-results/high-density-prime-expansion-agent46.md; 5 strict Lean checks formal/BeattyExpansion46.lean. Source exact indexed, direct open unavailable. Continue research.
