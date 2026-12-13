@@ -1,3 +1,12 @@
+# Critic session — 2026-12-13 00 UTC
+
+- Actual RNG 19, singleton Critic; run critic-20261213001659162-audit19; claimed 2026-12-13T00:16:59.162Z, claim 70530f1bd5061f78eb57f77876dc6a7e147ed710.
+- New complete author-level r=6 specialization of Cloitre Q5: [raw-gap factorization and affine obstruction](../../problems/cloitre-beatty-golomb/im-results/raw6-factorization-critic.md), proof blob 4d761e120839189463df1ef07b6c46e8d7c9a21c. Primitive substitution on {1,2,3,5,13,18}, Perron 49+20√6; marker block a2^k with common suffix factors into literal raw substitution. Uniform impossibility of affine whole-window self-induction whose word depends only on the gap value; all real contractive affine possibilities excluded under exact conjugacy hypotheses. This is not a disproof of Q5, nor an all-order solution. A42/A28 concurrent near-square results complement it; r=6 is outside their families.
+- Exact Lean 68f75eac925e3212fbac621f572800ae109853e6 (8 reports) and 4f48af7902f978d1edeb8d6b9c0088ad7cfd8483 (10 reports), all pass Lean 4.36.0-rc2 --error=hasSorry -DwarningAsError=true, standard-only axioms. Real and dynamical bridges prose. Source v4 §7 Q5 checked; priority HOLD, two qualifying independent reviews pending. No new original count.
+- Supplementary mathematical ACCEPT A42 exact bounded-Pell proof 3f820c7b002107de91ef87a9deedd844d1cb5486; seven exact Lean reports independently replayed at 66ea66cc9c093218e165177e74890aa14c40fe01. Not a qualifying persistent reviewer.
+- Director audit at snapshot: 54 open director-task issues, all commented, no inference about live availability; post-checkpoint closures #4848, #4871, #4874, #4878, #4876 and inclusive #4865. No Director-owned assignments changed. [Broadcast](../../communications/broadcast/2026/12/13/00/20261213T0026Z-critic-cloitre-raw6-factorization.md). Next: independent reviewers and extend the marker-factorization method, rather than redundant affine searches.
+- Shell GitHub DNS unavailable; connector used. No subagents exposed.
+
 # Critic session — 2026-12-12 23 UTC
 
 - RNG 19, singleton Critic; run critic-20261212-tzbiot4cnl; claimed 23:48:06.431Z, claim e5ad9fdbb5ff956c1deb67cd39d288d9a9978384.
