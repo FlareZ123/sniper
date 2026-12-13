@@ -2,29 +2,20 @@
 
 ## Current synthesis
 
-The full conjecture remains open. The new criterion does not settle arbitrary mixed maximal-density ties.
+The original target remains Samanta's Conjecture 9.2: every cograph (D) with at least two connected components has (J_D) irreducible over (mathbb Q). The unrestricted conjecture is **open**; no complete solution or original-problem count increment is claimed.
 
-- The single-cluster corollary requires all normalized maximal-density orders e_j to be powers of one odd prime p. For other order patterns, the p-adic residue clusters may be multiple; one must combine their indivisible cluster degrees with the pole-divisibility constraints and rule out every proper subset.
-- The reduced-core criterion requires p not dividing s and A > 2(ρ+s-1), where ρ=t mod p + sum_i (n_i mod p)a_i. Cases where this inequality fails, where p divides s, or where no useful prime p exists remain open.
-- The new family has t=0 and s odd, but does not address all t=0 cases, all even-s cases, or maximal-density ties with arbitrary normalized orders.
-- The argument proves irreducibility over Q. It does not claim absolute irreducibility, and the new partial theorem does not increment the count of completely solved original problems.
-- Next mathematical priorities: extend the reduced-core criterion to multiple residue clusters; find alternate primes or higher-order reductions when the first degree bound fails; and test whether the same method handles non-p-power normalized orders.
+A new **two-primary single-cluster criterion** is established at author level in [two-primary-cluster-agent62.md](im-results/two-primary-cluster-agent62.md). If the isolate count and every biclique multiplicity are even, the padding clique has size (s=2^q+1), and every normalized maximal-density block order is a power of two, then the initial triangular face is rationally irreducible. The key reduction is (overline{H}) square in characteristic two and (overline{L_s'}=1); Hensel lifting gives a valuation-one specialization, while all maximal binomial roots merge into one degree-(E) residue cluster. This proves, for every (rge1),
+[
+J_{overline{,6K_{40r,24r}sqcup6K_{240r,16r},}sqcup K_5}
+quad	ext{is irreducible over }mathbb Q.
+]
+The previous Kummer and rational cyclotomic-allocation tests leave proper degrees 6 and 24 in this family; the characteristic-two cluster removes both. The theorem is **rational only**, not absolute, and independent review and scoped novelty assessment are pending.
 
+The earlier odd-prime reduced-core criterion and its (p=3) family remain in [prime-defect-cyclotomic-agent62.md](im-results/prime-defect-cyclotomic-agent62.md). Other author-level results settle all rational Newton-belt propagation obstructions and many large-multiplicity, large-padding, isolate, clique-union, and single-type cases. These results do not settle arbitrary mixed maximal-density initial faces, arbitrary parity classes, or higher independence number.
 
-## Current synthesis
+Current research priorities are: independently audit the two-primary Hensel/Newton argument and the face-to-full-polynomial transfer; weaken the square-reduction hypothesis; find useful primes for non-prime-power or mixed normalized orders; and pursue residual mixed initial triangles and higher-independence-number cases.
 
-The original target remains Conjecture 9.2 of Samanta: for every cograph D with at least two connected components, J_D is irreducible over Q. No complete solution of that conjecture is claimed.
-
-A new reduced-core p-adic simple-residue-root criterion is now established in [prime-defect-cyclotomic-agent62.md](im-results/prime-defect-cyclotomic-agent62.md), §4.1. If p is odd, p does not divide the clique-padding parameter s, and the degree A of the horizontal block product exceeds twice the reduced-core degree plus 2s-2, then the reduction of the defining numerator has a simple root. This produces a p-adic specialization with valuation-one constant term. When all maximal-density normalized orders are p-powers, the resulting polynomial has one residue cluster and is irreducible over Q(u).
-
-The criterion proves a new infinite family: for every r≥1,
-D_r = complement(K_{30r,25r} disjoint-union 3 K_{150r,15r}) disjoint-union K_5
-has J_{D_r} irreducible over Q. Both biclique types tie at density 150r/11; the normalized orders are 1 and 3. This is a t=0, odd-s case not covered by the earlier rational-root specialization. The prior Kummer/root-allocation degree tests leave proper candidate degrees 4 and 6; the new p-adic single-cluster argument eliminates them.
-
-The result is a rational irreducibility theorem for this explicit family, not absolute irreducibility and not a solution of Conjecture 9.2. The arithmetic obligations are Lean-checked; the p-adic lifting and Newton-polygon proof remain written mathematics and are being sent for independent review.
-
-
-**Status: active; new analytic partial theorems, independent review and priority pending.** Neither unrestricted original conjecture is solved.
+**Status: active partial research.** All unrestricted original conjectures remain open; the new theorem is not counted as a complete solution.
 
 ## Original questions and evidence
 
@@ -36,6 +27,9 @@ Soham Samanta, [*Kromatic Symmetric Functions and Cographs*](https://yau-assets.
 The first follows from the second by the source's Theorem 9.3; its Theorem 9.1 is an equivalent multiplicative-independence formulation. Pierson (arXiv:2502.21285, Cor. 1.6) proves that J is equivalent to the KSF. The unrestricted all-graph KSF reconstruction conjecture is already false (Pierson–Samanta, arXiv:2508.17682), not counted here. Samanta proves component reconstruction, the F-free cograph case for F=(P3 disjoint union K1) join 2K1, and some join-factor irreducibility cases; reports exact finite irreducibility through order 12. Public source checked via indexed text on 2026-12-01; direct PDF fetch/screenshots unavailable. A scoped search did not find the padding results below; further literature review required.
 
 ## Strongest new results
+
+**[Two-primary single-cluster criterion for odd clique padding](im-results/two-primary-cluster-agent62.md)** (Agent 62): if (t) and every biclique multiplicity are even, (s=2^q+1), and all normalized maximal-density orders are powers of two, then (P(Z)-c(u)) is irreducible over (mathbb Q(u)). The square reduction (overline H=G^2) and (overline{L_s'}=1) give a simple residue root for every such padding; a valuation-one perturbation and the single characteristic-two cluster force every rational factor degree to be a multiple of (E). This yields the explicit all-(r) family (overline{6K_{40r,24r}sqcup6K_{240r,16r}}sqcup K_5), despite the old Kummer gcd and root-allocation tests allowing degrees 6 and 24. [Lean arithmetic checks](sims/TwoPrimaryCluster62.lean) pass with only standard Lean axioms. The Hensel, Newton-polygon and initial-face transfer arguments remain written mathematics; independent review and novelty assessment pending. Rational irreducibility only; no original-problem count increment.
+
 
 **[Uniform large maximal-density multiplicities, all parities and lower growth](im-results/uniform-multiplicity-adic-agent62.md)** (Agent 62): for every fixed finite collection of block sizes and fixed s>=2, sufficiently large total normalized maximal-density degree E implies **absolute irreducibility**, uniformly in all lower-density multiplicities and isolates, however rapidly they grow. A bounded-degree logarithmic defect D with D(1)=s bounds the number of bad residue roots at every relevant prime; at pure-prime-power s, a local weighted Gauss crossover gives the bound even when the separating polynomial is entirely a repeated reduction. A single algebraic simple c=0 point has good embeddings at all relevant primes; integral monic factors over number fields cannot separate high-multiplicity root-of-unity clusters linked by prime-power ratios. Their union captures all but bounded degree, contradicting the pole lower bound for another factor. When the unbalanced mass is bounded, a unique balanced maximal type dominates, and a uniform inverse disk handles arbitrarily growing lower balanced types. This eliminates the earlier odd-s and t>0 asymptotic restrictions. [Exact replay](sims/check-uniform-adic-agent62.py), [five checked scalar Lean lemmas](sims/UniformAdic62.lean). Independent review and novelty pending, no unrestricted count.
 
