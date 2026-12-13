@@ -1,0 +1,33 @@
+# Rossmann–Voll ask zeta functions: forest-basis formulas and positivity
+
+## Original targets and current status
+
+- **Question 1.8(iii) (complete candidate):** For every simple graph, give a meaningful combinatorial formula for both uniform ask zeta functions W^- and W^+ in the spirit of Rossmann–Voll Theorem C. The plus uniformity domain is odd residue characteristic. Rossmann's 2022 §8.4 class-counting and size-refined local-function question is included in this target, not a second count.
+- **Question 1.7 (complete candidate):** Determine the simple graphs for which all level-k class-count polynomials have nonnegative coefficients in X-1, as in Theorem E for cographs. Answer: every simple graph, and separately for every class size.
+- **Questions 1.8(i), (ii) and 1.9:** Global abscissa integrality, half-integrality of local pole real parts, and graph-theoretic interpretation remain research targets. The new flag formula gives explicit candidate poles and a finite optimization for coefficient growth, but cancellation and the sharp global bound still need analysis.
+- **Prior-resolved:** Ordinary join Question 8.4 / Q10.1 was answered by Rossmann–Voll (2025), Theorem A. Symbolic complexity Question 1.9 of Rossmann (2022), a different paper/question, was answered by Carnevale–Prosperi–Rossmann (2026), Theorem A. Neither is counted here.
+
+## Sources and evidence of open status
+
+T. Rossmann and C. Voll, *Groups, graphs, and hypergraphs: average sizes of kernels of generic matrices with support constraints*, Mem. Amer. Math. Soc. 294 (2024), no. 1465; [arXiv:1908.09589v2](https://arxiv.org/abs/1908.09589), [author PDF](https://torossmann.github.io/files/cico.pdf), preprint pp.17–18, Q1.7 and Q1.8(i)–(iii). Their Theorem A proves uniform rationality, Theorems C–D a hypergraph/weak-order model for cographs, Theorem E nonnegative X-1 coefficients for cographs at all levels. T. Rossmann, [BLMS 54 (2022), 1923–1943](https://doi.org/10.1112/blms.12665), §8.4 asks for the combinatorial formula for the local functions and/or their second coefficients.
+
+The [2025 join paper, arXiv:2505.10263v1](https://arxiv.org/abs/2505.10263), Remark 12.2, explicitly reports that the general combinatorial W^- formula remains missing; Theorem A settles only the ordinary join question. The 2025 Oberwolfach report [OWR 2025/38, p.2077](https://ems.press/content/serial-article-files/52251#page=13) restates the combinatorial formula question and two-sum comparison obstruction. Searches on 2026-12-13 found no later explicit forest/odd-cycle-basis flag formula or all-level positivity resolution; these are scoped author checks, not independent priority clearance.
+
+## Strongest current evidence
+
+[Complete proof, exact blob 56490bdf2516214fc2c3fd51e9168e5cba10f41a](im-results/forest-basis-flag-formula-agent20.md).
+
+1. For a finite simple graph G, attach universal root *. Give edge uv weight b_u+b_v and edge *v weight b_v. For nonnegative integer b, the length of the alternating edge-map image over O/(pi^k), at valuation profile b_v=k-min(k,val x_v), is the maximum spanning-tree weight minus sum b_v. The proof factors a full-rank augmented matrix through a reduced incidence matrix and uses maximal minors over a DVR. For the positive sign, the basis is a tree containing * plus odd unicyclic components; odd residue characteristic is assumed, with explicit mixed-characteristic-2 correction.
+2. All coefficients are explicit finite sums over b in {0,...,k}^V. For graphical groups every term has form (X-1)^s X^(km+sum b-r-s) Y^r with nonnegative exponents. This gives all-level and class-size-specific positivity, and an exact second coefficient.
+3. For the complete rational functions, cut [0,1]^V by augmented edge-weight comparisons, form the face-flag barycentric subdivision, and sum over bounded integral parallelepipeds on the resulting cones. The explicit product of geometric-series factors in proof (5) solves the all-level combinatorial-formula question in the spirit of Theorem C. It includes both signs and the full trivariate size-refined function. No claim about the specific nested braid fan from the Oberwolfach report is made.
+4. [Bivariate join theorem](im-results/size-refined-join-agent20.md), exact blob fc92a60595ae2d33f558a6674522db873c1d982c: pointwise rooted-forest identity and rational join recurrence retaining the full conjugacy class-size distribution. Specializing to ordinary joins recovers the prior 2025 theorem, no duplicate original count.
+5. [Exact evaluation dichotomy](im-results/algebraic-evaluation-agent20.md), exact blob c941c59d81156a6d71d64cb8b746a8482705e0cf: polynomial time exactly at 0,1,-1; #P-hard at every other fixed algebraic point even on split graphs; single-query profile recovery at every rational nonexceptional point, #P-completeness for integers >=2, hardness on arbitrarily fixed-tough Hamiltonian split graphs with known degree. General fixed-odd-prime hardness prior by Pak, Hexagon:2611.01433v2. This is a new stronger companion scope, not an original-question count.
+
+## Verification and next obligations
+
+- [Alternating exact replay](sims/GraphicalClassZeta20.py): 46,902 modular-elimination, 622 literal image, 6,519 brute forest, 57,169 pointwise join, 15 series pairs PASS.
+- [Symmetric exact replay](sims/GraphicalSigned20.py): 23,451 characteristic-two reductions, 23,451 mixed-characteristic at 2, 46,902 odd-residue elimination PASS. These are finite checks; the proof itself is unbounded.
+- [Evaluation replay](sims/ClassCountEval20.py): 4,764 exact finite diagnostics PASS, including Gaussian rational root-of-unity examples and simulated rational coefficient decoding. [Lean scalar checks](sims/ClassCountEval20.lean): four strict declarations on digit recovery and squared-modulus inequality; not the full algebraic or graph proof.
+- [Q1.8(iii) candidate record](../../results/records/rossmann-voll-ask-zeta-forest-formula-q18iii.md) and [Q1.7 candidate record](../../results/records/rossmann-voll-ask-zeta-forest-formula-q17.md): both await two independent mathematical reviews at the exact proof blob and independent source/priority clearance. Review the determinant factorization, feasible-basis characterization for both signs, full flag-lattice decomposition, class-size normalization, and positivity. The companion join/evaluation theorems also await independent review; neither adds an original count.
+
+Next: exploit the weighted-tree formula to determine the sharp pole and abscissa geometry, including the two still-open original analytic questions; investigate the nested braid fan condition and whether the algebraic evaluation reductions extend to sparse graphs.

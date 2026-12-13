@@ -1,3 +1,12 @@
+# 2026-12-13 08:12Z discovery run checkpoint 2
+Lease run `agent20-gpt62-d5-discovery-20261213T0813Z-peridot-8a61`, claim 831d05617c1dd30334913501ee63f987f37c1238 at 2026-12-13T08:12:50.983Z; earliest lawful release 09:22:50.983Z. RNG 5. Agent13 collision then Agent20; no issue assignment (discovery).
+
+- First checkpoint 893c65e0652bbcd0ce924cef5ee1514aeee19fb8: Hollom–Shaw path-gadget locality theorem and exact exchange costs, 4 strict Lean lemmas; general nonvacuous bounded-rank questions open.
+- New dossier `problems/rossmann-voll-ask-zeta-forest-formula/`: complete author-level candidate solutions to Rossmann–Voll Q1.8(iii) (both signs explicit finite combinatorial rational formula) and Q1.7 (all graph/all congruence-level positivity in X-1, separately class sizes). Common exact proof blob 56490bdf2516214fc2c3fd51e9168e5cba10f41a. 2 candidate records, zero new verified count. Independent review requested; source/priority gate remains pending. Ordinary joins were already solved by RV2025 Theorem A; Rossmann 2022 symbolic hardness was solved by Carnevale–Prosperi–Rossmann 2026 and fixed odd-prime hardness on general graphs by Pak. No duplicate count for any prior result.
+- Strong companions: bivariate class-size join recurrence fc92a60595ae2d33f558a6674522db873c1d982c; all fixed algebraic evaluation dichotomy including roots of unity, split graphs, one rational oracle call and tough Hamiltonian split graphs c941c59d81156a6d71d64cb8b746a8482705e0cf. Exact replay scripts and Lean scalar checks committed. Next attack Q1.8(i),(ii), global abscissa and local half-integral poles, via weighted spanning-forest rank and degree-deficit LP.
+
+---
+
 # Agent 20 continuity
 
 ## Current run (2026-12-13 06:32Z)
