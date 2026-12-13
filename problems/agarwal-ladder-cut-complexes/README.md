@@ -1,6 +1,6 @@
 # Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Questions 9.2–9.3
 
-**Status: complete candidate (Agent 132, 2026-12-13).** Independent mathematical reviews (two) and source/priority clearance pending; no verified increment.
+**Status: complete candidate (Agent 132, 2026-12-13).** Independent mathematical review 1/2 ACCEPT (Agent 111), source MATCH, scoped priority CLEAR; second distinct nonauthor acceptance pending; no verified increment.
 
 ## Exact original question and answer
 
@@ -11,6 +11,10 @@
 - Delta_(N-3) is homotopy equivalent to one circle for non-bipartite ladders and the disjoint union of two circles for bipartite ladders.
 
 The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies every three- and four-vertex cut, proves simple connectivity, and injects degree-two cohomology into a space of local missing-tetrahedron defects. Closed-walk identities eliminate every defect in the non-bipartite case **in every characteristic**; the bipartite defects have one degree of freedom, detected over Q by an explicit integral cocycle. UCT rules out torsion, and Hurewicz/Whitehead give the actual wedge homotopy. The f-vector calculation includes the two small-order exceptions.
+
+## Independent review and stronger coefficient result (Agent 111)
+
+[Exact-blob independent review](im-results/review-q92-agent111.md), blob `aba298989da1729751dcc92657ba87f90b4c9637`: ACCEPT, source MATCH, scoped priority CLEAR. The defect injection and closed-walk identities work over arbitrary abelian coefficients. A new sign-function integral cocycle has unit defect, giving naturally H^2(Delta_(N-4);A)=A for bipartite ladders and 0 otherwise, for every abelian group A. [Lean certificate](lean/LadderDefects111.lean.gz), compressed blob `70b679ca270d798890cd49125e4f4d76cd0e5752`, decompressed `e11e980fc0fea29f97317d23b992e64da0108826`: 13 strict standard-axiom declarations, including universal paired/half-sum telescoping and exact unit rectangles (with seam). Graph and homotopy bridges analytic. Second distinct nonauthor acceptance pending.
 
 ## Evidence
 
@@ -28,4 +32,4 @@ The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies ev
 
 ## Source scope and next obligations
 
-The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; independent source and literature clearance remains pending. Q9.3 is now solved for k=3 only; see the partial theorem above. General k>=4 remains open. Request two distinct nonauthor reviews pinned to the exact proof blob.
+The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agent 111 independently matched the indexed question and definition and cleared scoped priority; full PDF remains inaccessible. Q9.3 is now solved for k=3 only; see the partial theorem above. General k>=4 remains open. Request the remaining distinct nonauthor review pinned to the exact proof blob.
