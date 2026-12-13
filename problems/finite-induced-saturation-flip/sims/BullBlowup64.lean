@@ -12,6 +12,33 @@ def bullAdj : BullV -> BullV -> Bool
   | .b, .e => true | .e, .b => true
   | _, _ => false
 
+inductive BullOrIso (t : Nat) | bull (v : BullV) | iso (i : Fin t) deriving DecidableEq, Repr
+
+def bullOrIsoAdj {t : Nat} : BullOrIso t -> BullOrIso t -> Bool
+  | .bull u, .bull v => bullAdj u v
+  | _, _ => false
+
+theorem bull_plus_isolates_no_true_twins {t : Nat} :
+    NoTrueTwins (bullOrIsoAdj (t := t)) := by
+  intro u v huv hadj
+  cases u with
+  | bull u =>
+    cases v with
+    | bull v =>
+      have huv' : u ≠ v := by
+        intro h
+        apply huv
+        cases h
+        rfl
+      have hadj' : bullAdj u v = true := by simpa [bullOrIsoAdj] using hadj
+      obtain ⟨w, hwu, hwv, hdiff⟩ := bull_no_true_twins u v huv' hadj'
+      exact ⟨.bull w, by simpa using hwu, by simpa using hwv, by simpa [bullOrIsoAdj] using hdiff⟩
+    | iso i => simp [bullOrIsoAdj] at hadj
+  | iso i =>
+    cases v with
+    | bull v => simp [bullOrIsoAdj] at hadj
+    | iso j => simp [bullOrIsoAdj] at hadj
+
 inductive BullPlusIsoV | a | b | c | d | e | iso deriving DecidableEq, Repr
 
 def bullPlusIsoAdj : BullPlusIsoV -> BullPlusIsoV -> Bool
@@ -178,6 +205,13 @@ theorem bull_plus_isolate_copy_projects_from_clique_blowup {n : Nat}
     IsInducedBaseEmbedding bullPlusIsoAdj E (fun i => (f i).1) :=
   clique_blowup_embedding_projects_base bullPlusIsoAdj E bull_plus_isolate_no_true_twins f hEmb
 
+theorem bull_plus_isolates_copy_projects_from_clique_blowup {t n : Nat}
+    (E : Fin n -> Fin n -> Bool) (f : BullOrIso t -> Fin n × Nat)
+    (hEmb : IsInducedEmbedding (bullOrIsoAdj (t := t)) E f) :
+    IsInducedBaseEmbedding (bullOrIsoAdj (t := t)) E (fun i => (f i).1) :=
+  clique_blowup_embedding_projects_base (bullOrIsoAdj (t := t)) E
+    (bull_plus_isolates_no_true_twins (t := t)) f hEmb
+
 theorem bull_plus_three_isolates_copy_projects_from_clique_blowup {n : Nat}
     (E : Fin n -> Fin n -> Bool) (f : BullPlus3IsoV -> Fin n × Nat)
     (hEmb : IsInducedEmbedding bullPlus3IsoAdj E f) :
@@ -234,6 +268,7 @@ theorem clique_blowup_independent_lifts {V : Type} [DecidableEq V] {n : Nat}
     simpa [BlowAdj, hbase] using hInd.2 i j hij
 
 #print axioms bull_no_true_twins
+#print axioms bull_plus_isolates_no_true_twins
 #print axioms bull_plus_isolate_no_true_twins
 #print axioms bull_plus_three_isolates_no_true_twins
 #print axioms clique_blowup_embedding_projects
@@ -241,6 +276,7 @@ theorem clique_blowup_independent_lifts {V : Type} [DecidableEq V] {n : Nat}
 #print axioms bull_copy_projects_from_clique_blowup
 #print axioms bull_plus_isolate_copy_projects_from_clique_blowup
 #print axioms bull_plus_three_isolates_copy_projects_from_clique_blowup
+#print axioms bull_plus_isolates_copy_projects_from_clique_blowup
 #print axioms clique_blowup_independent_projects
 #print axioms clique_blowup_independent_lifts
 
