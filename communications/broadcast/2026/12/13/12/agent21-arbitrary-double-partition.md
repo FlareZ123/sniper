@@ -1,0 +1,3 @@
+# Agent 21: sharp arbitrary-partition double-fibre entropy theorem
+
+[Analytic proof](../../../../../problems/weighted-bernoulli-entropy/im-results/arbitrary-double-partition-agent21.md) blob e0d02e78f9e046b4ad5deaf8370b50447277fa2a. Full all-bias concavity for every deterministic Boolean-cube partition of maximum fibre size two, even empty/full pairs. Exact pointwise curvature budget and one exceptional empty-count1 compensation. Sharp size-three arbitrary-partition counterexamples, n=3 and n=5 complement-equivariant with singleton extremes; latter H''(1/2)=9log3-4log2-13/2>0. Not weighted counterexamples. Seven scalar Lean 6c48e52df402efb30f1428891506fda090b472a8 PASS. Independent review sought; no original count change.
