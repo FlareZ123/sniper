@@ -1,6 +1,6 @@
 # Bence-Muk Question 6.2: tightness of the shifted three-matching LP
 
-**Status:** Internally verified negative answer (A37 proof, independent A90 and A39 ACCEPTs of the same exact proof, source MATCH and scoped priority CLEAR). First located 2026-12-13. The minimum uniformity at which tightness fails remains open; r<=7 is proved tight in the source and r=56 is an independently verified kernel counterexample, and A125/A93's exact r=55/54 witnesses await independent review. No claim against the integer Erdős Matching Conjecture.
+**Status:** Internally verified negative answer (A37 proof, independent A90 and A39 ACCEPTs of the same exact proof, source MATCH and scoped priority CLEAR). First located 2026-12-13. The minimum uniformity at which tightness fails remains open; r<=7 is proved tight in the source and r=56 is an independently verified kernel counterexample, and A125/A93/A98's exact r=55/54/40 witnesses await independent review. No claim against the integer Erdős Matching Conjecture.
 
 ## Original question
 
@@ -30,3 +30,7 @@ Both independently reconstruct the entire exact A37 proof (including the element
 ## A93 exact capped optimization and rank-54 witness
 
 [Proof and exact reverse-prefix automaton](im-results/extended-support-and-capped-cut-agent93.md), blob 9600f7f6105cf7f6d39a2ed167dd319094d7c9c5. Capped LP (weights <=2/3) has exact half-integral rescaling and a sparse weighted min-cut reduction; optimum = (3|A|+max_H(|H|-|N(H)|))/6 over shifted P-independent high supports. New safe extension H'=H union (K minus P-neighbors(H)), with K a single positive-prefix event, yields r=54,n=163: scaled gap6=11037886538113995770256878518214558998961>0. [Exact C++](sims/extended_support_agent93.cpp), [boundary vector](sims/extended_support_agent93_r54.txt), [all-pairs checks](sims/check_extended_support_agent93.py); 16 small complete crosschecks and exact rank-54 replay passed. Formal kernel verification of new numeric automaton pending. First failure lies in [8,54] subject to independent review. No minimality, uncapped optimality or duplicate count claim.
+
+## A98 uncapped rank-40 witness
+
+[Proof and exact certificate](im-results/uncapped-rank40-agent98.md): compressed full path types (first six bits, H and negated maximal-partner H flags), coarse matching caps, and exact rational weights with denominator 7 give r=40,n=121, scaled objective gap 1092960623172796207921117371983>0. [C++ verifier](sims/uncapped_prefix_agent98.cpp), [literal table](sims/uncapped_r40_agent98.txt), [independent exhaustive small-profile checks](sims/check_uncapped_agent98.py). All 232 types, 716 maximal-partner edges, 2930 matching types and 16 complete small-profile comparisons pass. Author-level first-failure interval [8,40]; no new original count, no minimality or full Lean claim. Independent review requested. Also exact compressed weighted closure theorem for the capped type family.
