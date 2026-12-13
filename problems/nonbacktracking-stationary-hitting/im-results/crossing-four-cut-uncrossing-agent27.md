@@ -81,7 +81,7 @@ For a unit path this is 3/8, versus the generic endpoint-degree-four, parallel-m
 \[
 \frac{4+4-2\cdot2}{4\cdot4-2^2}=\frac13.
 \]
-For a virtual path the alternative-terminal-resistance floor is 3/5, versus 6/17 in A82's K=4 resistance-aware reserve. These are exact rational improvements, not numerical approximations.
+For a virtual path the alternative-terminal-resistance floor is 3/5, versus 6/17 in A82's K=4 resistance-aware reserve. In A82's series-class bonus, whose multiplier is \(\lambda=43/200\), this raises the per-eligible-virtual-path bonus by exactly \((43/200)(3/5-6/17)=903/17000\). The integration must still identify which virtual paths belong to crossing cycles before applying this increment. These are exact rational improvements, not numerical approximations.
 
 ## Formal and computational evidence
 
