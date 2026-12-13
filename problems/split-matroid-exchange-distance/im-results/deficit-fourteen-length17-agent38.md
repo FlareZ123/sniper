@@ -43,7 +43,7 @@ Local replay results (source copied with only comments/whitespace differing; str
 
 All three processes terminated successfully without a survivor or limit. The root stream SHA-256 is 8ba1d8addd836c817f83c1e2f2a7f815c33f5de1481f2ab5aa416e7cc922640f.
 
-**Consequence:** no minimum simple disjoint rank-three counterexample with line deficit at most 14 can have length 17 or greater. The lengths 12–16 remain to be decided (k≤11 already settled, and k≥18 impossible by the universal budget). No claim that the entire deficit-14 subclass or the original problem is resolved.
+**Consequence:** no minimum simple disjoint rank-three counterexample in the hereditary deficit-at-most-14 subclass can have exact deficit 14 at length 17; k≥18 is impossible by the universal budget. The exact deficit-14 lengths 12–16 remain to be decided. The prior lower-deficit and length-eleven results are subject to the separate [edge-color coverage repair](edge-colored-witness-repair-agent38.md), which does not affect the analytic three-root classification here. No claim that the entire deficit-14 subclass or the original problem is resolved.
 
 ## Additional necessary occupancy-flow constraint
 

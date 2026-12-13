@@ -1,0 +1,34 @@
+# Edge-colored paired-incidence normalization: correction and targeted repair
+
+**Status, 2026-12-13 10:11 UTC:** explicit coverage defect in the uncolored quotient of the deficit-11/12/13 root generator, corrected constructor; deficit-11 targeted repair complete, higher-deficit repair underway. No mathematical counterexample found. The independent cap-nine splice theorem and new exact deficit-14 length-17 exclusion are unaffected.
+
+## Why the old quotient is insufficient
+
+The graph in `deficit_eleven_profiles38.py` marks the L-occupancy of rows and the five-parameter type of each selected non-L line, but not the kind of each individual row-line edge. A single row {l,x,y}, with l on L, has one off-off pair {x,y} and two L-bearing pairs {l,x},{l,y}. An uncolored isomorphism need not carry its off-off edge to an off-off edge. Thus the assertion that every such graph isomorphism lifts to a point bijection respecting L requires correction.
+
+An explicit pair in the necessary relaxed root space, k=10,d=12, (a,b,q,w0,h)=(2,5,3,1,7), with types (4,2,3,0,1),(4,2,2,1,1), and five copies of (3,1,2,0,1), is
+
+```
+A: 459571200 10485979 984581 83888680 671092032 100675590 118832 1335680
+B: 459571200 10485979 984581 83888680 671092032 100675590 1331248 123264
+```
+
+These are the L and seven non-L paired masks in order, source rows indexed 0..9 with labels 3i,3i+1,3i+2. Both pass the geometric paired-line tests, center assignment and L-demand capacity. Their uncolored graph has exactly one isomorphism A→B: interchange single rows 5 and 6, fixing all line vertices and other row vertices. But at line 2 this interchanges the off-off and L-bearing incidences, so the isomorphism cannot lift to a point bijection preserving L. The exact enumeration of colored graph isomorphisms gives zero. This explicit example is within cap nine (already separately solved), but it refutes the general quotient assertion and motivates the targeted correction at larger caps.
+
+## Corrected exact generator
+
+See [occupancy-flow screen](../sims/deficit_flow38.py) and [edge-colored constructor](../sims/deficit_colored_roots38.py). The scalar/flow screen is the necessary condition proved in [length 17](deficit-fourteen-length17-agent38.md). For each source profile, enumerate the off-off incidence hypergraph on zero rows and single rows. Every single off-off pair can occur at most once, so its row is new when its unique off edge is added. For zero rows, enumerate every subset of already encountered zero rows plus the prescribed number of new zero labels. Quotient partial off-off hypergraphs only by exact type-colored graph isomorphism; single off-off counts per line are in the line type, so the graph on zero rows alone determines all off-off single incidences up to permutation. Prefix isomorphisms preserve future possibilities, since remaining line types and all row-pair constraints are invariant under these renamings.
+
+For the full off-pattern, enumerate every L-bearing attachment to a single or tight row, at most two per row, retaining row-pair linearity. If U off-off single pairs and e tight L-bearing pairs occur, only U+e pool labels on L exist; hence e≥q'−U, where q' is the minimum possible target tight count from the flow screen. Also each line contributes at most min(w,u+e_line) tight target centers. Both are necessary tests. Check a bipartite center matching, construct the actual point-pair masks, and check geometric intersection and singleton budgets as before.
+
+The exact quotient now preserves each edge kind: fixed L, off-off, or L-bearing. For the common fast path, enumerate all type-preserving permutations of non-L line vertices that preserve the multiset of zero-row incidence masks. These are precisely the line projections of automorphisms of the off-off pattern. Under each such permutation, sort the (off-mask,bearing-mask) pairs of the single rows and sort the bearing masks of the tight rows. The minimum tuple is a complete canonical invariant of the marked incidence graph. Isolated rows are included. When the permutation lookup table would be large, use exact NetworkX node- and edge-colored isomorphism instead; WL hashes only bucket. Distinct off-off pattern classes cannot be identified by a marked isomorphism. A marked isomorphism lifts to point labels within each row: zero-row permutations realize arbitrary pair-slot permutations, single rows preserve their unique L point and off-off pair, and tight rows preserve their L pair and unique outsider. Thus the new quotient is exact.
+
+## Targeted repair criterion
+
+If a profile has at most one single row, the uncolored graph identifies every edge kind. Likewise if no non-L line has both u>0 and v=1. In any actual root with at most one L-bearing single-row incidence, the only possible ambiguous line has one such incidence and one or more off-off singles. A single row incident to any other selected non-L line has its off-off pair there (there is only one L-bearing single incidence globally); it must be the bearing row on the ambiguous line. If none of those singles is incident elsewhere, they are interchangeable. Thus there is no inequivalent ambiguity in this case either.
+
+Write V=sum v, U=sum u, and let q'_min be the smallest target tight count permitted by the necessary two-endpoint flow screen. The number of L-bearing single incidences is at most V−q'_min+U. The repair need only cover profiles with a≥2, V−q'_min+U≥2, and at least one type with u>0,v=1. This covers every actual root where the prior quotient might have failed; it can include many roots that were already tested. All scalar profiles surviving the new necessary screen remain in the stream for reverse budgets, even if a source root list is empty because that profile does not need repair. The v5 kernel is an independent stronger necessary search for minimum counterexamples, so no old orientation-order selection assumption is needed for these additional roots.
+
+The repaired deficit-11 cases at (k,d)=(10,11),(11,11) have respectively 12 and 26 edge-colored roots, all excluded by v5 with no limit or survivor. k=12 has no potentially ambiguous profile and k≥13 is already excluded by scalar/analytic bounds. For d=12, k≤10 is independently settled by cap≤9 or deficit≤11; the potentially affected k=11,12,13 are being recomputed. For d=13, k≤11 except the k=11,size-10 case is covered by the independent smaller cap/deficit results; k=12,13,14 need targeted repair, k=15 has no potentially ambiguous profile. Until those searches finish, the old complete deficit-12/13 claims and the unconditional length-eleven claim should be read as provisional.
+
+The exact k=17,d=14 result does not use this quotient: its seven L-bearing pairs are all in tight rows and its three root types were derived analytically. The cap-nine certificate uses a separate exact local checker, not the defective incidence quotient.
