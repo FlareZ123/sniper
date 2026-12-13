@@ -63,7 +63,21 @@ Now let H be one copy of C together with kappa copies of D, for any infinite car
 
 This example confirms that the antichain theorem cannot be extended by simply replacing its antichain hypothesis with “some component type is rare.” The rare-maximal-type criterion is safe; rare nonmaximal types require an embedding/packing analysis not resolved here.
 
-## 5. Formal support and scope
+## 5. One finite core type and one abundant reservoir type
+
+The preceding absorption example is an instance of an exact two-type dichotomy. Let C be a connected infinite locally finite graph that is self-rigid under induced embeddings and has both an essential edge and an essential nonedge. Let D be any connected countable locally finite graph, and let H be the disjoint union of m copies of C and kappa copies of D, where 1 <= m < aleph_0 and kappa is infinite.
+
+Then:
+- If C does not embed inducedly into D, H has strong hosts with the three sharp thresholds of Section 1.
+- If C does embed inducedly into D, no one-pair toggle of H contains H, so no single-pair saturated host exists.
+
+For the first direction, F=mC is induced in H. By self-rigidity of C and the nonembedding hypothesis, no component other than the m C-components can supply an induced C-copy. An essential edge edit and an essential nonedge edit in one C-component each remove that component's C-copy, so both edited targets are F-free. The transfer theorem applies.
+
+For the second direction, fix an induced embedding C -> D. Any one-pair toggle affects at most two components. After discarding those components, kappa untouched D-components remain. Reserve m distinct untouched D-components for the m source C-components, using the fixed embedding C -> D in each. The remaining kappa D-components (since kappa-m=kappa) receive the kappa source D-components by component isomorphisms. The resulting union is an induced copy of H avoiding the changed pair. Thus no pair is essential.
+
+The (2,3)-biregular tree C and (3,4)-biregular tree D from Section 4 satisfy these hypotheses: C is self-rigid, has both essential colors, and embeds as the recursively selected induced subtree of D. This gives a fully classified example in which a rare component type is absorbed by an abundant higher-degree reservoir.
+
+## 6. Formal support and scope
 
 BiregularComponent75.lean formalizes two reusable bridges: an adjacency-closed image in a connected graph is the entire component, and an induced embedding between biregular degree pairs forces coordinatewise degree-pair comparison. It compiles with Lean 4.36.0-rc2, import Std only; both named theorems have no axioms. The graph degree-class reasoning, component multiplicity argument, and cardinal amalgamation are analytic; the connected biregular essential-pair theorem and the strong-host transfer are pinned in Agent 47's manuscript.
 
