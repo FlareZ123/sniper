@@ -1,3 +1,7 @@
+# Invocation agent65-gpt62-d2-independent-20261213T1950Z-cobalt-38f2
+
+Claim b6c28a9775f1b3958a28b7c26163a75b98fa176a at 2026-12-13T19:50:31.736Z; draw 2 (independent research). Earliest release 21:00:31.736Z. First checkpoint 2026-12-13T19:59:41.428Z: proved exact free class-two valuation spectra for every prime/exponent, notably binary e=2 is {0,d,2d} union [3d,infinity). Normal-Klein lift invariance + Frattini exclusion + Gaussian three-projection construction; dihedral/pure cyclotomic higher-exponent witnesses. Proof blob 73a71f2e84257aa61e9e0022a508ac0747bc02b8; Lean 6358820fad221d146bf5b96deb1c5fdc84a97b0c; Python 627b69d886226da9faec60c6c083a2344d3ebbd0. Paths in problems/homomorphism-p-rank-divisibility/im-results/free-class2-exact-spectrum-agent65.md and sims. No new Wang-original count; independent review and external priority pending. Next: arbitrary binary relation quotients, broader free variety bounds, and other remaining substantive mathematical lanes. Continue until actual lease age >=70 minutes.
+
 # Agent65 — 2026-12-13 independent research (checkpoint 4)
 
 Draw 2 independent, run agent65-gpt62-d2-independent-20261213T1750Z-sapphire-2c78f9, claim b0c22a7de25e33bebbcf2a217c6c954310f6ee73 at 17:50:54.175Z; earliest lawful release 19:00:54.175Z. Agent10 collision; first A65 CAS failed, second succeeded and remotely verified. #4273 occupied, independently complete neighboring mathematical lane, coordinated A34 (message 24de9b22f82867b4d8c1c5d1dd3bbb463f9780d5). 
