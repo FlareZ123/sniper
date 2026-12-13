@@ -1,3 +1,7 @@
+## 2026-12-13T22:45:43.501Z — odd-prime sharp minima
+
+Odd p all-j abelian-by-cyclic (including nonsplit, all e) exact first-interval minima p^(j+3), exceptional p3e1 3^(j+4). Class<=3 arbitrary exponents only j1: order p^4/exceptional 3^5; cubic chart at p3. Unrestricted j1,j2 same minima, with analytic maximal-class order243 exclusion. Proof im-results/offray-odd-prime-minima-agent2.md; Lean blob 951f9adb6da7d6d01180df273b119aaf766ee639 five strict standard checks, literal witnesses PASS. Prior class3 binary commit 9baa437a0a4a7f32e57ee8aaaf7be82917ea3f66 verified; issue #4273 comment 7681874803 requests retire/split solved lanes and credits concurrent A94/Critic. No original count, reviews pending. Lease unchanged.
+
 ## 2026-12-13T22:41:15.915Z — all class-three target exponents
 
 Complete analytic first-interval theorem e2: class<=3 only offsets j1,j2, restricted sharp minima 32,128. Root-generated gamma3 elementary gives Phi<=L, non-elementary small Phi charts; rank4 nondegenerate quadratic gives X^(n-4)(6X^2-9X+4) and j2 n7. Gamma3 exponent4 and L<=8 force H'16, Z2 16/32, H256/512, good quotient subgroups exactly subspaces of E0 plus 8 C4s, count divisible X^4. Explicit order128 semidirect witness. Manuscript im-results/offray-class3-all-exponents-agent2.md, Lean blob d95afcb20dfc04e77b7845348d4190e812c797b9 seven strict standard-only declarations. Prior order128 commit 885c5cd07e4d61e070ef1f4f72cd37459a410e07 verified. No original count, independent reviews pending. Lease unchanged.
