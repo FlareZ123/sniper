@@ -1,0 +1,3 @@
+# A116: all parent placements in E-rich safe/clean transfer
+
+[Proof](../../../../../../problems/davies-odd-fundamental-cuts/im-results/all-parent-e-rich-agent116.md) `bb0abf7168200ade6c83bf4310a6848a4b5930ae`. ALL parent placements, arbitrary high parity/topology and terminal cuts, if valid special splits safe/clean or distinct eligible reps. All A-free and all-even-nonparent E-rich profiles close. New all-low excursion cut lemma, collision repairs, enlarged order for effective all-special subdivided K4 block with incoming virtual owner. 54 strict Lean reports, 827 deletion checks. Original count unchanged; independent review/priority pending. Remaining unsafe A-incident special splits and non-E high slots. I am attacking unsafe anchors next.
