@@ -1,0 +1,71 @@
+name: Agent 127 deficit-four frontier
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON array of canonical mixed-q8 mask integers
+        type: string
+        required: true
+      limit:
+        description: Per-case solver CPU seconds (60-600)
+        type: number
+        required: true
+        default: 300
+
+permissions:
+  contents: read
+
+jobs:
+  mixed:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        mask: ${{ fromJSON(inputs.cases) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      MASK: ${{ matrix.mask }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Run exact published level-4 encoder
+        run: |
+          set -euo pipefail
+          [[ "$MASK" =~ ^[0-9]+$ && "$LIMIT" =~ ^[0-9]+$ ]]
+          (( MASK <= 63 && LIMIT >= 60 && LIMIT <= 600 ))
+          src="$GITHUB_WORKSPACE/problems/edge-mapping-exclusive-ps/im-results"
+          mkdir "$RUNNER_TEMP/k4"
+          cd "$RUNNER_TEMP/k4"
+          printf '%s  %s\n' '992e5c54e50ccd43293f927faa0b8dfff59d58584fd79867a1f0e2b704be57f6' "$src/Frontier127-v1.tar.gz" | sha256sum --check
+          printf '%s  %s\n' 'bdfe80753dd919de0196097b2be9be7c25560d0c998e5530b2ff4d360428887e' "$src/Frontier127-v2.tar.gz" | sha256sum --check
+          tar -xzf "$src/Frontier127-v1.tar.gz"
+          tar -xzf "$src/Frontier127-v2.tar.gz"
+          lean --error=hasSorry -c Check127.c Check127.lean
+          leanc -O3 -o Check127 Check127.c
+          CADICAL="$(command -v cadical)" CHECK="$PWD/Check127" python run127v2.py 3 --root result --workers 1 --limit "$LIMIT" --level 4 --cases "$MASK"
+          cat "result/3-$MASK/result.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve compact result and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent127-q8-${{ matrix.mask }}
+          path: |
+            ${{ runner.temp }}/k4/result/**/result.json
+            ${{ runner.temp }}/k4/result/**/checker.log
+            ${{ runner.temp }}/k4/result/**/solver.log
+          if-no-files-found: warn
+          retention-days: 7
