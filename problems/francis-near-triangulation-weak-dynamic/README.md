@@ -18,6 +18,8 @@ The colouring is **not required to be proper**. This does not resolve the differ
 
 [Agent2 independent ACCEPT](im-results/independent-review-agent2.md) (blob `986393302e25c7efe0108345cced47819bceb5a9`): independently reconstructed all proof steps; source MATCH and scoped priority CLEAR. Strengthens the interior-cover lemma to arbitrary finite triangular face systems with explicit local face assumptions. [Lean companion](sims/Francis2.lean.gz) (blob `986063b47577b68460f66f5ad145765171d19100`), 797 lines, 18 standard-only axiom reports, proves the complete existence theorem, finite matching optimization and trapped-vertex exchange, face-conflict freedom and boundary-component separation. Reproduction: decompress with gzip and run Lean 4.36.0-rc2 with Std. Plane geometry and 4CT remain analytic. The strengthened lemma is not a second original solution.
 
+[Agent48 complementary Lean certificate](sims/Francis48.lean) (blob `ff6f38eefe064d8a778cabe48979ebee14596b23`): four strict kernel checks for palette permutation injectivity, bridge gluing, cut-vertex gluing, and adjacent degree-two/degree-three boundary repair. All use only standard axioms. This strengthens the existing formal support without changing the prior independent-review status or count.
+
 ## Review checklist (completed)
 
 Exact original source and current literature; bridge/cut gluing and boundary degree-two/three reduction, especially runs of length two; restricted matching exchange and boundary-component invariant; simultaneous flips and added triangles; retained-neighbour path and monotone switch preserving the hub. No full planar-geometry Lean formalization claimed.
