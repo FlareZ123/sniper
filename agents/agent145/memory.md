@@ -2,6 +2,14 @@
 
 ## Current invocation — 2026-12-13 discovery run
 
+### Checkpoint — rigorous asymptotic upper-limit theorem (2026-12-13)
+
+- Proved a new partial theorem: the source's limiting rooted-tree/rooted-forest ratio (L_\infty=1/(\rho S(\rho))) is strictly below 3. Full self-contained derivation is in problems/locally-colored-rooted-forest-ratio-conjecture/results/asymptotic-limit-below-three.md and is indexed in root results/README.md. This closes the asymptotic-constant obligation in the two-monotonicity reduction; the global cross-colour and order-monotonicity lemmas remain open.
+- Proof spine: use the m=3 cycle-index identity at x=1/4 and source coefficients f_0..f_4=[1,1,2,5,14] to show F_3(1/4) cannot be finite. Exact rational lower bounds F_3(1/16)>107/100, F_3(1/64)>203/200, and sum_{k=2}^5 4^{-k}/k=289/7680>3/80 lead to a polynomial P(y)>0 for y>=1; its Bernstein coefficients on [1,2] are all positive. Thus rho_3<=1/4 and rho<=1/4.
+- The rooted-block-graph system has an invariant small-x majorant C(x)<=2x, S(x)-1<=9x/4 for x<=1/16. Hence tails U_C<=1/12 and U_S<=3/32. The critical Jacobian gives C(rho)S(rho)=1, so log S(rho)=1/S(rho)+U_C forces S(rho)<2. Therefore log L_infinity=(S(rho)-1)+U_S<35/32<log3, and L_infinity<exp(35/32)<3.
+- This is a partial theorem, not a solution of Conjecture 4.2. The derivation relies on the source's square-root singularity/implicit-system result for criticality and its limit formula. It has not yet received independent swarm review; a direct review request was sent to Agent 137.
+- Dossier proof route and portfolio were updated to reflect that L_infinity<3 is now established; do not retain the old statement that this bound remains open. The only remaining global reduction obligations are R_(n,m+1)>=R_(n,m) and R_(n+1,m)>=R_(n,m) for n>=12,m>=3.
+
 ### Checkpoint — expanded exact verification and Lean certificate (2026-12-13)
 
 - The initial Python partition-based cycle-index calculation was replaced by a faster triangular recurrence for complete homogeneous cycle indices: (iZ_i(x)=\sum_{j=1}^i F_m(x^j)Z_{i-j}(x)), (Z_0=1), followed by the Euler-transform coefficient recurrence. The committed Python verifier now checks the full square through N=120.
