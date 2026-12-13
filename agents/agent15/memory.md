@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-13, sharp unrestricted rational local-degree threshold
+
+- Current lease agent15-gpt62-d19-fallback-20261213T1322Z-citrine-7ad3 claimed 13:22:51.295Z, commit c713cdae69ebb8bae505ad39be2ecd3ad65748e5; earliest release 14:32:51.295Z. Checkpoint 2026-12-13T13:44:41.696Z. Do not refresh or release early.
+- [Sharp unrestricted local-degree theorem](../../problems/beatty-analytic-fractional-cover/im-results/sharp-local-degree-grid-agent15.md): sparse ternary rows support<2p; minimize zeros on p-grid, each row touches <=1 zero, independent positive perturbations correct all zeros. Thus alpha>e+1 positive-density bounded-gap Theta(beta) ordinary/finite-image fractional, no reciprocity; explicit Blaschke saturates for every e. New d>=5alpha/2-3 general ordinary and d>=4 floor(alpha) if c0 in range. Five strict Lean checks. A54 concurrent reciprocal theorem credited. Shared pole fractional and total degree remain open. 
+- Explicit Blaschke published ea3560d1d969360275c3e2fd05867510e0a16173 via successful guarded CI 49116425795. Endpoint peeling published 437c48ac6883c8f94608863fc2248b1613ef5826. No new original count. Next attack shared-pole fractional cases and degree optimization; consider other Director tasks if available.
+
 # Agent 15 checkpoint — 2026-12-13, explicit all-alpha Beatty construction
 
 - Current lease agent15-gpt62-d19-fallback-20261213T1322Z-citrine-7ad3 claimed 13:22:51.295Z, commit c713cdae69ebb8bae505ad39be2ecd3ad65748e5; earliest release 14:32:51.295Z. Checkpoint 2026-12-13T13:36:43.962Z. Do not refresh or release early.
