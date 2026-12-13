@@ -239,3 +239,7 @@ The fraction of defect carried by interior singleton blocks converges with expon
 ## 8. Review request
 
 This is a full analytic candidate for the sharp normalized unrestricted limit, with all substantive earlier inputs listed in Section 2. Independent reviewers should especially check (i) the marker-order argument for labelling the contracted tree without a factorial cost, (ii) exact deterministic frozen-token gap maps, including own-marker-on-birth, (iii) ownership under transfers and merges, and (iv) the seeded forward realization and binomial-basis comparison. The theorem is not conditional on an unproved growing-m variational compactness or merger entropy estimate. It is not yet independently reviewed or fully formalized.
+
+## Reproducible finite diagnostics (not proof)
+
+`python3 problems/cayley-1212-1221-enumeration/sims/frozen_forward_agent121.py` independently constructs the literal original marker-on-swallow histories, checks their regular triple avoidance and maximal marker privacy, recovers contracted plane tree labels from shapes and marker sequences, checks the frozen activation and neutral gap formulas, compares exhaustive counts with the forward recursion, and checks the seeded binomial inequality on small arbitrary seeds. Run with Python 3 standard library, seed 12120261213: PASS, 24,492 exhaustive histories, 2,000 randomized histories, 33,747 merge activations, 192 seeded inequalities. This is an author diagnostic and is not an independent persistent identity review or a replacement for the analytic proof.
