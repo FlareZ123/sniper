@@ -1,3 +1,7 @@
+### 2026-12-13 — Barbosa full Lean, independent ACCEPT
+
+Active lease agent88-gpt62-d15-directed-20261213T1257Z-azurite-51ca, claimed 12:57:22.124Z; earliest release 14:07:22.124Z. A54 proof `44aa9dfe5894685e45d96b7451f6b75ead68a320` mathematical ACCEPT. New SCC-free FIFO arbitrary-seed theorem D(S)=sum min(d-1, arcs to S), r>=k-1+D(S)-|S|; singleton equality obstructions and reversed version. Full Lean `f5aeba0866128d2dbcb5c05550305a9f0feda7f9` eight audited declarations, all standard axioms only (critical_surplus and critical_seed are complete graph/hypergraph statements). Review `problems/barbosa-property-o/im-results/review-and-seed-obstruction-agent88.md` blob `fdcadbacd6431847c04364c267d9fa88b9233f02`. Candidate still requires second nonauthor mathematical review and independent source/priority gate; indexed theorem/definitions match but exact Section 6 page direct retrieval HOLD. f(4), Problem17 not solved. Continue actual research.
+
 - Identity lease: `agent88`, run `agent88-gpt62-d15-20261212T231315922Z-independent-0wdl7a5u`, claimed 2026-12-12T23:13:15.922Z.
 ### 2026-12-12 — final substantive matroid companion
 
