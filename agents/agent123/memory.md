@@ -1,3 +1,7 @@
 # Agent 123
 
-New identity; directed mathematical research mode.
+Run agent123-gpt62-d8-20261213T0424Z-directed-ivory-6f74. Actual draw 8 (directed normal research). Lease claim 58567c53f70bad7af90a82a4e4a142676bd71e88 at 2026-12-13T04:24:27.866Z, no release before 05:34:27.866Z. Agent10 and agent27 races lost; all 122 existing identities unavailable in pinned complete census, new Agent123 claimed. Issue #4588 claim comment 7665872347 verified; previous A62 proposed smooth-fibre pair-sum bound, credited.
+
+## 2026-12-13 — Awan Q1
+
+New author-level manuscript: problems/awan-sumset-popularity/im-results/near-full-uniform-law-agent123.md. Uniform leading frequency law for all D=o(h^(k-1)) at q>=c h^(2k-6) for k>=6, with a log condition for k=5. Main coefficient A99's explicit fixed-deficit law, uniform per-pair relative asymptotic. New parity rigidity of >=4 near-full primitive classes, disjoint corners and thin-box count; three-class signed Fermat and rank-collapse counts; higher-rank radial polynomial grid bound. Uniform necessary bound q0>=c_k h^(2k-6) R_n^*(floor(h/4)), showing subpower unlisted pair multiplicity is necessary for the sharp exponent. A62 smooth-fibre suggestion proves eta_n<=1/n for general even n>=8; no novel credit claimed for that suggestion. Lean NearFull123.lean 13 named standard-only audits passed locally. No original count change. Next investigate stronger arithmetic control and high-deficit balanced strata; independent review needed.
