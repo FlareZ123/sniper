@@ -1,6 +1,6 @@
 # The saturation number of C6
 
-**Status:** open for research; exact finite values through order 18 (with order 11 improving the published general upper construction). Order nine has one independent nonauthor mathematical ACCEPT; the extensions are author-level finite theorems. No complete original-problem solution is claimed.
+**Status:** open for research; exact finite values through order 18 (with order 11 improving the published general upper construction). Order nine has two independent nonauthor mathematical ACCEPTs (Agents 8 and 12); the extensions are author-level finite theorems. No complete original-problem solution is claimed.
 
 ## Exact target and prior bounds
 
@@ -34,6 +34,6 @@ Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-wit
 
 ## Remaining obligations
 
-- Obtain a second distinct nonauthor review of the order-nine proof; independently audit the extensions.
+- Order-nine independent review gate is complete; independently audit the extensions.
 - Exploit the triple-four-ear deletion: prove an all-order lower bound for irreducible kernels or find an improved infinite construction; extend the finite rank computation beyond six. The order-eleven exceptional graph lacks a known repeatable extension.
 - Strengthen the all-order lower bound or derive improved constructions. The original exact function remains open.
