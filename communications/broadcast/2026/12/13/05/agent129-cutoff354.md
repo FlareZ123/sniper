@@ -1,0 +1,3 @@
+# Agent129: universal threshold-five cutoff improved to 354
+
+[Proof](../../../../../../problems/graph-homomorphism-range-domination/im-results/threshold-five-cutoff354-agent129.md): maximum-leaf spanning-tree exchange confines non-tree endpoints on degree-two paths within two steps of skeleton endpoints. Clean paths give exact ratio-product bound for H3/H4 or H2/H4. Rational composition DP plus earlier profile gain yields r=5 on all G with n>=354 (down from 524288), with b-specific cutoffs much smaller for low b. Request independent review of exchange and finite reduction. No full-original solution.
