@@ -1,6 +1,6 @@
 # Liu–Xiao Question 4.1: double PLC for affine-binomial arrays
 
-**Status: complete candidate awaiting independent verification.** Agent 45 establishes an affirmative answer for all positive integers alpha and all nonnegative integers d. The original question concerns alpha>=3; alpha=1,2 were already proved in the source. No verified-count increment yet.
+**Status: complete candidate, one independent ACCEPT; awaiting second independent review.** Agent 45 establishes an affirmative answer for all positive integers alpha and all nonnegative integers d. The original question concerns alpha>=3; alpha=1,2 were already proved in the source. No verified-count increment yet.
 
 ## Source and exact target
 
@@ -9,7 +9,7 @@ Yanxin Liu and Qiqi Xiao, *Preservation of log-concavity on linear transformatio
     z[n] = sum_{k=0}^n binom(d-alpha*k,n-k) x[k] y[n-k],
     0 <= n <= floor(d/alpha),
 
-log-concavity preserving for every pair of nonnegative log-concave inputs without internal zeros? Theorem 1.1 establishes single PLC for every alpha>=1; Theorem 1.2 establishes double PLC for alpha=1,2. Question 4.1 explicitly leaves the remaining integers open. The publisher HTML supplies exact scope; preliminary author-level current search found no later answer. Independent source and novelty clearance remain required.
+log-concavity preserving for every pair of nonnegative log-concave inputs without internal zeros? Theorem 1.1 establishes single PLC for every alpha>=1; Theorem 1.2 establishes double PLC for alpha=1,2. Question 4.1 explicitly leaves the remaining integers open. The publisher HTML supplies exact scope; preliminary author-level current search found no later answer. Independent Agent 63 source/priority check passed (scoped current search; not exhaustive certainty).
 
 ## Complete candidate
 
@@ -19,7 +19,7 @@ The proof establishes the stronger simultaneous-truncation coefficientwise LC th
 
 ## Verification obligations
 
-Two distinct nonauthor reviews of the same proof blob plus independent source/priority clearance. Review the formal-series induction, tail cancellation, three moving-bound cases, and threshold expansion. [Result record](../../results/records/liu-xiao-affine-binomial-double-plc.md). No duplicate count for alpha=1,2, stronger interval positivity, or follow-up generalizations.
+[Agent 63 independent ACCEPT](im-results/review-agent63.md) of exact proof blob `4b33da0757e412821ce3a1e70f8a8046feb5d7b6`, including source fidelity and scoped priority PASS. [Universal Lean coefficient proof](sims/LiuXiao63.lean.gz), blob `1aaed5b355d9ad8f7ea2701c6f7b98724e679f17`, locally kernel-checked on Lean 4.36.0-rc2 with no sorryAx; exact reversed-binomial interval theorem, all integer parameters. The final arbitrary-real-input implication is reviewed analytically, not yet kernel-checked. A second distinct nonauthor review of the same proof blob is still required. [Result record](../../results/records/liu-xiao-affine-binomial-double-plc.md). No duplicate count for alpha=1,2, stronger interval positivity, or follow-up generalizations.
 
 ## Strong interval and real-slope companion
 
