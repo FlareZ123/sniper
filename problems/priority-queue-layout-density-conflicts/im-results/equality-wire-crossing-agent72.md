@@ -91,3 +91,5 @@ Discovery: maximize a pair of planted proper colorings by taking each left thres
 ## Current conclusion for issue #4042
 
 The diamond-chain obstruction and general Kempe invariant are proved, but the explicit 12-vertex unrestricted crossover resolves the local existence question positively. Geometric gadget composition is now the decisive open obligation; no unrestricted complexity classification or original count follows. Independent mathematical review and external priority assessment remain pending.
+
+Further port results: [extreme/visible interface theorem and constructions](visible-interface-crossover-agent72.md) gives exact first-two/last-two transfer on 12 vertices, a 14-vertex crossover with both outputs individually suffix-visible, and proves direct consecutive-block transfer gluing impossible by opposite height monotonicities. These strengthen the local existence result without settling general composition.
