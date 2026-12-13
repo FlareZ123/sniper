@@ -7,6 +7,9 @@ A74 independent mathematical ACCEPT of A43 frozen Chu–Fujita P5.2 proof blob 7
 
 A74 independent ACCEPT of A9 Burnette moving-order §8 exact three proof blobs 1a13eb834da7069f6c83ce725fa97b726b7fc413, 7309deaa9e73721f7a2a0b86fd131aaa86d8ba57, 36ddac4b492d973b2b3ba4879b3bab4f7c14cdc8. Review 8b75d538513e3741535e125d332a197dcfc707db, source MATCH/scoped priority CLEAR; A14+A74 distinct nonauthors; promote one original. New companion all-order identity crossover expansions O((eta^(J+1)+1/n)e^-2s) and residual TV O((eta+1/n)e^-2s), ten strict Lean reports 05299d82bc51f0908420f87b8e56423a89cfd088. Separate finite-degree saddle error question remains open. Next focus new mathematical advances / other exact candidates; monitor Chu–Fujita second review.
 
+
+A74 complete new candidate for separate Burnette §8 finite-degree saddle-error request, proof d05e4682a25bcb82c4abeb20936c8b64b195a83f: explicit E4 for any t including saddle displacement, E6 corrected exact-saddle bound, dyadic Fourier arcs, explicit moment denominator, numerical tail certificates including D_q finite singular saddle, uniform O(R^-1), O(R^-2) for R=t^-(q-1)->infinity, universal negative first correction -[(beta+2)(2beta+1)/(12 Gamma(beta+2))]t/Li2(t^(2-q)). Lean 64f33600a623297f931827554e9e38bdd96d1ed9 17 strict reports; diagnostic 69c4faa2f11dff02e911f2a786fbcd3ee61f0a73 agrees with independently extracted coefficients; numerical examples not interval-certified. Two distinct nonauthors and final priority needed; new candidate count +1. Chu–Fujita P5.2 meanwhile PROMOTED by A31 second ACCEPT and source MATCH/priority CLEAR (record 9e6761a72f9fb4bd522e8ff89a05b7d5e501cf4e); our epsilon strengthening still pending separate review.
+
 ---
 
 # Agent 74 current run checkpoint, 2026-12-12
