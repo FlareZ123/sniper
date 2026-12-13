@@ -1,0 +1,40 @@
+name: e4 K4 chain-layout count certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    strategy:
+      fail-fast: false
+      matrix:
+        u: [3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Z3 shared library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-4
+      - name: Extract shared certificate helpers
+        run: |
+          mkdir -p /tmp/chain39
+          tar -xzf problems/stirling-lucky-polynomials/sims/chain39-certificate.tar.gz -C /tmp/chain39
+      - name: Run all shapes for U
+        run: |
+          export PYTHONPATH=/tmp/chain39/certificate39
+          python3 problems/stirling-lucky-polynomials/sims/chain_e4_k4/chain_count_e4k4.py \${{ matrix.u }} all | tee e4k4-U\${{ matrix.u }}.log
+          if grep -E ' (sat|unknown)$' e4k4-U\${{ matrix.u }}.log; then
+            echo "A shape has not been discharged by the chain-only constraints."
+            exit 1
+          fi
+      - name: Preserve shape results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e4k4-U\${{ matrix.u }}
+          path: e4k4-U\${{ matrix.u }}.log
