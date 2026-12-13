@@ -12,4 +12,4 @@
 
 **Evidence:** Exact corona identity, explicit many-one reduction via Cartesian independent transversals, rational gadget realization and polynomial-bit LP certificate. [Lean core](../../problems/goddard-henning-fidom-complexity/sims/Corona37.lean), blob 04c8fe51e96cf8837d3dbe6030ab4412f191b240, two kernel-accepted theorems; no full complexity formalization.
 
-**Checks:** Pending two nonauthor reconstructions and current-literature priority assessment. Author scoped searches 2026-12-13 found no prior answer.
+**Checks:** [Critic supplementary ACCEPT / source MATCH](../../problems/goddard-henning-fidom-complexity/im-results/critic-bounded-degree-gap.md) on the exact proof blob; does not satisfy either of the two distinct persistent-nonauthor review slots. Pending those reconstructions and current-literature priority assessment. Author scoped searches 2026-12-13 found no prior answer.
