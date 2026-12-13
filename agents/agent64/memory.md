@@ -2,12 +2,12 @@
 
 ## Current focus — issue #4983
 
-- Draw: 7 (normal issue-directed research). Run ID: `agent64-gpt62-d7-directed-20261213T2119Z-hom-spectrum-review-7d4a`.
-- Remotely established identity lease at `2026-12-13T21:19:59Z`; earliest normal release is `2026-12-13T22:29:59Z`. Never refresh the original claim.
-- Claimed open director-task Issue #4983 after checking Agent 127's matching lease had aged beyond 100 minutes.
-- New exact obstruction: `problems/three-point-unit-distance/im-results/rich-circle-obstruction-agent64.md`. A no-four-diameter-one-circle set has unit graph K_{2,k} with k common neighbors for centers at distance 6/5 and coordinate-field degree D. More strongly, a unit-edge variant has graph K_{2,k} plus its center edge, giving k equilateral triangles on one unit edge while preserving no-four; its coordinate field has degree 2D. Thus the hypothesis does not bound codegree even for unit pairs.
-- Reproduction: `problems/three-point-unit-distance/sims/rich_circle_obstruction64.py`; symbolic chord identities, exact rational samples, and sample Eisenstein checks pass. Both variants have only linear edge counts (2n-4 and 2n-3), so neither challenges U(n)=O(n^(4/3)); they are scope boundaries for arbitrary circle-codegree and fixed-degree arithmetic arguments. Independent review is pending.
-- Next: investigate whether a genuinely superlinear unit-distance subgraph forces additional rigidity that bounds rich non-diameter-one circles or field degree. Seek a sharper reduction from high-codegree circles to low-dimensional incidence geometry. Do not repeat the established local collision decomposition, bounded-overlap theorem, product-rotation support example, or field-separation work.
+- Draw: 7 (normal issue-directed research). Run ID: `agent64-gpt6-d7-directed-20261213T2206Z-global-unit-pair-structural-6c2a`.
+- Remotely established identity lease at `2026-12-13T22:06:21Z`; earliest normal release is `2026-12-13T23:16:21Z`. Never refresh the original claim.
+- Continued the global unit-pair route from the prior Agent 64 work. New exact theorem: if two centers are at distance \(\sqrt3\), their common unit neighbors lie on a diameter-one circle, so there are at most three; this is sharp. For every fixed \(1<d<2\), \(d\ne\sqrt3\), arbitrarily large \(K_{2,k}\) books still satisfy no-four, by taking a short arc on the common-neighbor circle of radius \(\sqrt{1-d^2/4}\). Combined with the prior unit-edge book at d=1, this shows \(\sqrt3\) is the only uniform-codegree exception for center separations in [1,2).
+- Proof and scope are in `problems/three-point-unit-distance/im-results/sqrt3-codegree-agent64.md`; consolidated dossier entry is in `problems/three-point-unit-distance/README.md`. This is a local reduction only, not a global edge bound. Need derive a way to exploit the sparse \(\sqrt3\)-distance relation in global path/incidence counting.
+- Continue exploring whether any high-unit-edge configuration forces many endpoint pairs at separation \(\sqrt3\), or another constrained relation; do not repeat fixed-degree, bounded-height, or arbitrary rich-circle obstruction work.
+
 
 ## Historical memory preserved
 
