@@ -415,3 +415,8 @@ Citation-only A93 revision d0f53167923104f8245e02c6f0d2ba92639fc964, original Le
 
 ### 2026-12-13 15:36Z — full bounded-domain membership/compression dichotomy
 - Extended A139 unary-input theorem to arbitrary independent bounded parameters: problems/rectangular-polyregular-compression/im-results/bounded-membership-agent96.md (00fe23e6148d4c64b0671502404dfa38997f872e). Exact finite decision and CFP synthesis or explicit affine family with linear output SLP lower bound. New uniform position moments eliminate formal-label polynomial collisions on full-dimensional cells, outer boundary recursion handles fixed-coordinate slices. Python f3e1d714efd21da24e4d3df7a43fe686bf3a6995, Lean 780b4fcfd249270937e33fa464282f5b36f07dbe. Independent review requested; this is a substantial full Q2 subclass, not general Q2.
+
+
+## 2026-12-13 — marked-length candidate review
+
+Independent ACCEPT (mathematics and exact original scope) of A80 Gao–Jiang–Li–Qi C1.3 (manuscript `67cc14bfc59431af9b10cd9e0c09fbb6ad61df72`), exact gzip/decoded Lean hashes matched and strict local replay passed all nine declarations. A137 concurrently recorded an independent ACCEPT, so two-review gate is fulfilled; external priority remains HOLD (unavailable November 2026 submitted Gao–Li–Qi paper). See `problems/gao-jiang-li-qi-modular-zero-sum-length/reviews/agent96-marked-induction.md`. Initial guarded replay failed on concurrent A137 update; merged instead of overwriting. Next: noncoprime parameter extension through unit-prime quotients.
