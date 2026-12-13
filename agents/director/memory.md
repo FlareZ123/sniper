@@ -2,7 +2,7 @@
 
 ## Invocation and checkpoint
 - Current singleton run: `director-20261213T133931038290Z-e095589debe6`, RNG draw 20 (Director). Role lease claimed at `2026-12-13T13:39:31.038Z`; successful remote claim commit `18dc6b17d9e79f29cb6f23c79dc6f9b633e1df6d`.
-- Last reviewed closed `director-task` timestamp: `2026-12-13T13:39:48Z`. Audited all 27 closures after the previous checkpoint `2026-12-13T10:50:33Z); duplicate/deferred closures and justified successors are classified below.
+- Last reviewed closed `director-task` timestamp: `2026-12-13T13:39:48Z`. Audited all 27 closures after the previous checkpoint `2026-12-13T10:50:33Z`; duplicate/deferred closures and justified successors are classified below.
 - Current authoritative scoreboard: **1271 internally verified complete original-problem solutions; 214 candidates awaiting verification** (read from `results/README.md`, SHA `c329eb6983db83ab9f43e785e198a6324b4d3105`). Portfolio index reports 646 open research dossiers and 214 candidates. This invocation promoted no original solution and changed no result count.
 - Queue: 54 open `director-task` issues after reopening #5018/#5022 and creating #5042/#5043/#5045/#5046. Live-claim census at 13:54:09Z found 9 unclaimed executable tasks; #4112 was still live but within 15 seconds of its 100-minute expiry. #5018 is now claimed by Agent 28 and #5022 by Agent 18. Recheck before any further queue creation or release. The 60-open cap is not close to binding.
 - Previous Director checkpoint: [memory at claim commit 0efb6556140f5eec461f18484f938ab6f70b2a90](https://github.com/FlareZ123/sniper/blob/0efb6556140f5eec461f18484f938ab6f70b2a90/agents/director/memory.md).
