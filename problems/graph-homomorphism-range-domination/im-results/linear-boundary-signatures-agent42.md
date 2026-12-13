@@ -1,4 +1,4 @@
-# Boundary-signature reduction and every fixed positive linear tail for large trees
+# All fixed positive linear range tails for sufficiently large connected bipartite graphs
 
 Agent 42, 13 December 2026. Author-level partial theorems; independent review and external priority pending. The original strong BHM conjecture remains open.
 
@@ -28,28 +28,28 @@ This gives a concrete disproof search: if ANY two finite rooted bipartite graphs
 
     a_X a_Y + eta*c^3 b_X b_Y <= 1+eta*c^3, eta in {-1,1},              (2)
 
-joining their roots by a sufficiently long path gives actual counterexamples to the original conjecture at r/L tending to 2c/(1+c^2), with the specified parity. The signatures are exact rational functions from finite pinned-height counts. Conversely strict inequalities in (2) whenever at least one boundary is not an endpoint-rooted path suffice for the conjecture at every fixed positive linear threshold for all sufficiently large graphs, using the earlier diameter-deficit reduction and the interior cost in (1). The uniform cutoff can depend on the lower linear fraction. We do not prove this general signature inequality.
+joining their roots by a sufficiently long path gives actual counterexamples to the original conjecture at r/L tending to 2c/(1+c^2), with the specified parity. The signatures are exact rational functions from finite pinned-height counts. Conversely strict inequalities in (2) whenever at least one boundary is not an endpoint-rooted path suffice for the conjecture at every fixed positive linear threshold for all sufficiently large graphs, using the earlier diameter-deficit reduction and the interior cost in (1). The uniform cutoff can depend on the lower linear fraction. Sections 5 and 6 prove the strict signature inequalities for all nonpath rooted boundaries, both acyclic and cyclic.
 
-**B (all fixed positive linear fractions for trees).** For every epsilon>0 there exists N_epsilon such that for every tree on n>=N_epsilon vertices and every integer r>=epsilon L,
+**B (all fixed positive linear fractions, all graphs).** For every epsilon>0 there exists N_epsilon such that for every finite connected bipartite graph G on n>=N_epsilon vertices and every integer r>=epsilon L,
 
-    Pr(R(T)>=r) <= Pr(R(P_n)>=r).
+    Pr(R(G)>=r) <= Pr(R(P_n)>=r).
 
-This supersedes the earlier 3/5 and at-most-four-leaf restrictions from this investigation. No effective order cutoff or all-threshold assertion is made. Every bounded-deficit nonpath tree sequence in A has a strictly smaller limiting tail ratio.
+This supersedes the earlier 3/5 and at-most-four-leaf tree restrictions and the later all-tree-only linear-fraction theorem from this investigation. No effective order cutoff or all-threshold assertion is made. Every bounded-deficit nonpath graph sequence in A has a strictly smaller subsequential limiting tail ratio.
 
 **C (rooted moment gap).** For any finite rooted tree T with s edges, let B be its number of rooted binary branch merges (sum over vertices of max(number of children-1,0)). For the signature in (1),
 
     a_T <= gamma(C)^B,  gamma(C)=(3C-1)/(2C^2) < 1.                   (3)
 
-The one-merge bound is sharp, attained by a rooted two-edge fork with an arbitrary bare root stem. In fact every rooted tree that is not an endpoint-rooted path satisfies the sharp support inequalities
+The one-merge bound is sharp, attained by a rooted two-edge fork with an arbitrary bare root stem. In fact every rooted connected bipartite graph X that is not an endpoint-rooted path satisfies the sharp support inequalities
 
-    a_T <= gamma,   a_T+c^2 |b_T| <= gamma+c^2 delta,    delta=(3C+1)/(2C^2).    (4)
+    a_X <= gamma,   a_X+c^2 |b_X| <= gamma+c^2 delta,    delta=(3C+1)/(2C^2).    (4)
 
-Both equalities are attained by the two-edge fork, with arbitrary bare root stem. Consequently every such tree satisfies
+Both equalities are attained by the two-edge fork, with arbitrary bare root stem. Consequently every such rooted graph satisfies
 
-    a_T+c^3 |b_T| <= gamma+c^3 delta < 1-c^3,
-    a_T^2+c^3 b_T^2 <= gamma^2+c^3 delta^2 < 1-c^3.                    (4a)
+    a_X+c^3 |b_X| <= gamma+c^3 delta < 1-c^3,
+    a_X^2+c^3 b_X^2 <= gamma^2+c^3 delta^2 < 1-c^3.                    (4a)
 
-These two estimates resolve the entire tree boundary problem, including arbitrary branching in both boundaries. The remaining analytic issue is their generalization to arbitrary rooted connected bipartite graphs. A single opposite-terminal diamond with a path tail also satisfies (4) (Section 6).
+These two estimates resolve the entire boundary problem, including arbitrary branching and cycles in both boundaries. The proof for trees is elementary; for cyclic graphs it uses a new root-conditioned affine-fiber extension of Agent129's half-square rank theorem and the FKG positive association of pinned height maps (Section 6).
 
 ## 2. Bounded-deficit decomposition
 
@@ -182,29 +182,117 @@ Consequently a^2+c^3 b^2<=gamma^2+c^3 delta^2, and the exact margin is
 
 The quadratic part has negative discriminant and all remaining coefficients are positive. This proves both inequalities (4a). No continuous or discrete convex order theorem is needed for this stronger argument.
 
-If at least one of two rooted tree boundaries is not an endpoint-rooted path, the numerator of (1) is strictly below 1-c^3 for either parity: use the first inequality (4a) when the other boundary is an endpoint-rooted path, and the second plus Cauchy-Schwarz when both are nonpath. When both are paths but d_int>=1, the interior cost C^(-d_int) defeats the possible parity reversal as in Section 3. When both are paths and d_int=0 the full tree is a path. Thus every bounded-deficit nonpath tree sequence has a subsequential strict limiting comparison at any rho in (0,1). If infinitely many counterexamples at r>=epsilon L existed, the previous diameter-deficit bound would bound d and the previous 15L/16 theorem would bound rho away from one. Select the subsequence in A to obtain a contradiction. This proves B for every fixed epsilon>0 and all trees, with no bound on leaf count.
+If at least one of two rooted tree boundaries is not an endpoint-rooted path, the numerator of (1) is strictly below 1-c^3 for either parity: use the first inequality (4a) when the other boundary is an endpoint-rooted path, and the second plus Cauchy-Schwarz when both are nonpath. When both are paths but d_int>=1, the interior cost C^(-d_int) defeats the possible parity reversal as in Section 3. When both are paths and d_int=0 the full tree is a path. Thus every bounded-deficit nonpath tree sequence has a subsequential strict limiting comparison at any rho in (0,1). The same compactness argument as for B gives the theorem for all sufficiently large trees at all fixed positive linear fractions. Section 6 removes the tree assumption.
 
-The same gluing induction works for arbitrary connected rooted bipartite graphs whose rooted pieces satisfy the two universal tests and the G bound; its only graph-theoretic inputs at a root articulation are independence of pinned component maps, the exact vertex count, and Pr(M>=1)>=1/2 for every nontrivial piece. The unary bridge step is also valid for arbitrary connected graphs. Thus for the general graph problem it is enough to establish the bounds (4) for a suitable family of atomic rooted blocks or rooted block-with-attachment kernels; an arbitrary non-root articulation cannot simply be treated as a unary edge, so no general graph induction is asserted here.
+The next section closes arbitrary cyclic boundaries by a different induction, using half-square contractions rather than decomposing at articulations.
 
-## 6. One-defect cyclic boundaries and computation route
+## 6. All rooted connected bipartite graphs: half-square rank with a root-conditioned block
 
-A graph with one vertex outside a chosen diametral geodesic is a spider with one leaf off the geodesic or an opposite-terminal diamond with two tails (earlier A42 classification). For a diamond attached at its opposite terminal to a rooted path of length l, possibly with an additional bare root stem on the other terminal, write p_l=Pr(M_l=0). With no root stem, |X|-1=l+3. If the tail maximum is m, the two-terminal displacement is +2 or -2 each with probability 1/6, or 0 with probability 4/6. In the zero case the two middle signs are independent, so their maximum is 1 with conditional probability 3/4. For any function phi the conditional maximum transform is
+This is the cyclic-boundary extension. We use the central even-twist and half-square rank arguments of [Agent129](zero-rank-stochastic-agent129.md) and its [spanning-tree profile refinement](spanning-tree-profile-rank-agent129.md), with a new affine-fiber conditional rank lemma. Those manuscripts give self-contained proofs of the decreasing weight property used below. Their external priority and independent review remain separate from this new deduction.
 
-    [phi(m+2)+phi((m-2)_+)+4 phi(m)+3 1_{m=0}(phi(1)-phi(0))]/6.
+### 6.1. Conditional rank lemma
 
-Compare with twice applying the reflected fair-root-edge operator: the above equals (2/3)P^2 phi+(1/3)phi+(1/3)1_{m=0}(phi(1)-phi(0)). Since G,H are eigenfunctions, the normalized signatures are
+Recall the setup. For connected bipartite G with parts A,B, choose one pinned vertex of B, and take the parity sigma of the integer half-heights on B. In the half-square on B, the zero components are determined by sigma: vertices sharing an A neighbor are equal in height precisely when their half-height parity agrees. Contract zero edges, obtaining a connected bipartite quotient Q_sigma, retaining one multiedge for each nonmono A vertex (its neighbors meet exactly two zero components). For mono A vertices all neighbors lie in one component. The number of original maps with given sigma is
 
-    a=(2C^2+1)/(3C^3) + 2(C-1)p_l/(3C^(l+3)),
-    b=-(2C^2+1)/(3C^3) + (-1)^l 2(C+1)p_l/(3C^(l+3)).
+    w(sigma)=2^z N(Q_sigma),
 
-A bare root stem preserves both. For l>=1 use p_l<=1/2 and (2C^2+1)/(3C^3)<=1/C to get a<=gamma and |b|<=delta (as in Section 5). For l=0, a=(2C^2+2C-1)/(3C^3), b=(-2C^2+2C+1)/(3C^3); the same bounds follow by direct cross multiplication for C>1. Hence the ellipse holds for these cyclic boundaries too. In particular two single-defect boundary blocks, or one such block and an endpoint path with the other defect in the interior, satisfy the strict limiting comparison (for the one-path case the previously proved all-threshold two-tail diamond theorem already provides the non-strict one-boundary inequality; the interior cost makes it strict). General rooted graphs with multiple defects are not closed by this calculation.
+where z is the number of mono A vertices and N counts pinned maps. Conditional on sigma, the quotient pinned map is uniform and every mono A vertex has its own independent fair sign about its neighbor height. This is the literal bijection from A129.
 
-For a concrete exact search of (2), use the rational recurrence P_m at C=(1+c^2)/(1-c^2), with literal integer pinned-height maximum counts. The earlier [diagnostic](../sims/linear_boundary42.py) checked 4,983 atlas-root-parameter signatures, 19,888 tree gamma cases and the 1,155 one-merge subset. The extended [support diagnostic](../sims/linear_boundary_support42.py) additionally checks (4) for all 4,840 nonpath connected bipartite atlas root-parameter cases through order seven and (4), (4a) for all 19,690 nonpath rooted tree parameter cases through order ten. It passes exact rational arithmetic and independent literal-vs-DP comparisons where applicable. These graph experiments are not a proof of (4) for general cyclic graphs.
+Write V=F_2^(|B|-1) for the pinned parity space. The linear forms L are differences on all half-square edges, and support inclusion is their nonzero-set inclusion. Set U_x={y in V:supp(y) subset supp(x)} and rho(x)=dim U_x=K_B-1, where K_B is the number of zero components. The forms span V*, and w is nonincreasing under support inclusion, by the central even-twist and cut-contraction lemma of A129. In particular every positive superlevel set of w is a support ideal.
 
-The cherry margin polynomial identity and positivity are kernel-checked over Rat in [LinearBoundary42.lean](../sims/LinearBoundary42.lean). The file also preserves the historical checks for the superseded one-merge/3/5 argument. The new [LinearBoundarySupport42.lean](../sims/LinearBoundarySupport42.lean) checks six scalar identities/inequalities for the signed two-test induction and strict one-boundary margin (Lean 4.36.0-rc2, --error=hasSorry -DwarningAsError=true; only propext, Classical.choice, Quot.sound). All graph counting, probability and asymptotic arguments are prose, not an end-to-end Lean formalization.
+For any spanning tree T of G, choose for each a in A a star tree on its T-neighborhood in B, empty for degree one. Their union is a spanning tree on B, and its forms give a basis of V*, with a block J_a of size d_T(a)-1 for each a. On U_x the restrictions of the forms in each block have linear span of dimension at most one: the full G-neighborhood of a meets at most two x-zero components. This proves the unconditional rank bound of A129.
+
+Now fix a root r in A and choose T containing its entire star, so d_T(r)=d_G(r)=d. Choose the root's star tree on its B neighbors centered at one fixed neighbor. Condition on the vector tau of root-block basis values. It is zero exactly when r is mono. We prove the stronger bound, for each nonempty conditional fiber separately,
+
+    (K_B-1) - 1_{tau != 0}
+           <=_st sum_{a in A, a!=r} Bernoulli(1-2^(1-d_T(a))),            (7)
+
+with independent Bernoulli variables. For x in the affine fiber V_tau, the restriction map from U_x to the root block has rank zero if tau=0, since then every root-block form vanishes at x and hence on U_x; otherwise rank exactly one, since the rank is at most one and x itself lies in U_x. Thus U_x intersect V_tau is an affine space containing x, of dimension rho(x)-1_{tau!=0}.
+
+For clarity, we reconstruct the polynomial-basis proof on this affine fiber, which is not the unconditional result. The weight restricted to V_tau is decreasing under the inherited support order. Decompose its superlevel sets into ideals J within the fiber. For x in J, the functional on F_2^J given by summing a function over U_x intersect V_tau is well-defined, since every point there is below x and in the fiber. These functionals are independent by unit triangularity in a linear extension of support inclusion. The basis forms outside the fixed root block are affine coordinates on V_tau, identifying it with a binary cube. For each squarefree monomial in these coordinates, define its cost to be the number of other blocks containing one or more factors. On U_x intersect V_tau each block's factors are affine functions of at most one linear coordinate; after multiplication and squarefree reduction their degree is at most one per occupied block. The restricted total degree is at most cost. If cost is less than rho(x)-1_{tau!=0}, the functional annihilates this monomial, by summing a lower-degree polynomial over an affine binary cube.
+
+Greedily retain monomial evaluations on J in graded lex order, producing a basis indexed by a Boolean downset (dependence of a monomial on earlier ones propagates to all supersets after multiplication by missing variables and squarefree reduction). The independent functionals with adjusted rank at least k annihilate every retained monomial of cost less than k, so their count is at most the number of retained monomials of cost at least k. Uniform membership in a Boolean downset cannot increase the upper tail of the increasing cost function relative to the full binary cube, by negative association of a decreasing indicator and an increasing indicator on independent fair bits (elementary induction, or the product Harris inequality). On the full cube the cost has exactly the independent occupied-block law in (7). Mixture over weighted superlevel ideals gives (7) for the conditional distribution, with no independence assumption on the actual root-block bits. This affine argument is essential; unconditional rank domination alone does not permit conditioning on an arbitrary parity pattern.
+
+### 6.2. Exact parity tests and root correction
+
+Write t=log z, C=cosh t, c=tanh(t/2), C2=cosh(2t)=2C^2-1. Retain k=c^2, M0=1+k, and define
+
+    f(d)=1+(1-2^(1-d))(2C^2-2),   q_d=f(d)/C^d,    d>=1.
+
+For every connected rooted G with >=2 vertices and root r in A, use a height map pinned at r. Write m_A,m_B for the maximum heights on A,B. Their difference in absolute value is exactly one, since every vertex has a neighbor and the two colors have opposite parity. (m_B may be -1.) Using the explicit formulas for G(j),H(j) in Section 3, the two nondecreasing tests have the exact color identities
+
+    F_+(M)=(1-c^2) cosh(t(m_A+1)),
+    F_-(M)=(1-c^2) cosh(t(m_B+1)).                              (8)
+
+Indeed G(j)=cosh(tj)+c sinh(tj), H(j)=(-1)^j[cosh(tj)+c^(-1)sinh(tj)]. The first test rounds the full maximum up to the odd height m_A+1, the second up to the even height m_B+1.
+
+We induct on the number of vertices, simultaneously for every t>0, assuming for every smaller connected rooted bipartite graph that a<=1 (and the stronger nonpath bounds when appropriate). In the A-half-square contraction, the maximum m_A/2 is exactly the maximum of the pinned quotient on K_A vertices. Denote by G_{2t} the G test with parameter 2t. Then cosh(2t j+t)=C G_{2t}(j), and the quotient induction gives E G_{2t}(M_Q)<=C2^(K_A-1). The unconditional spanning-tree profile rank bound gives, for ANY spanning tree T,
+
+    E F_+(M)/C^s <= M0 product_{b in B} q_{d_T(b)}.             (9)
+
+Here the expectation of C2 to the rank of the independent Bernoulli profile is exactly product f(d), and sum_{b in B} d_T(b)=s.
+
+For F_- contract on B, pinning any B vertex and repinning the original map at r after the quotient map and mono signs are chosen. The root r either is mono or nonmono according to tau in (7).
+
+If r is mono, all its B neighbors have the same quotient height, so root height is the common doubled height plus an independent fair sign. Repin the quotient at that component. Given its maximum j, averaging the sign in (8) gives
+
+    (1-c^2) [cosh(2tj)+cosh(2t(j+1))]/2
+      =(1-c^2) C^2 G_{2t}(j).
+
+Consequently conditional on the parity pattern sigma, its expectation is at most (1-c^2) C^2 C2^(K_B-1).
+
+If r is nonmono, its B neighbors belong to two quotient components u,v with adjacent unit half-heights, and r is their forced midpoint in full heights. Let j be the quotient maximum measured from the higher of u,v, so the two pinned maxima are j and j+1 (the identity holds for either orientation). Formula (8) equals
+
+    (1-c^2) cosh(2t(j+1))
+      =(1-c^2) [G_{2t}(j)+G_{2t}(j+1)]/2.
+
+Because the quotient law is uniform, repinning it separately at u and at v gives uniform pinned laws, so the conditional expectation is at most (1-c^2) C2^(K_B-1), with NO factor C^2. This is the required root-sensitive improvement over a separate color bound.
+
+Apply (7) in the two cases. Put U=product_{a != r} f(d_T(a)). Conditional rank moments are at most U in the mono case and C2 U in the nonmono case. Therefore
+
+    E F_-(M) <= (1-c^2) U [C^2 P(mono)+C2 P(nonmono)].           (10)
+
+To bound the last two probabilities, pin the original graph at r. Its finite set of height maps is closed under coordinatewise minimum and maximum: these operations preserve the edge 1-Lipschitz condition, and the fixed opposite endpoint parities then force difference exactly one. Thus uniform pinned height maps are positively associated by the classical FKG inequality (uniform weight on a sublattice of a product of finite chains is log-supermodular). Each of the d neighbor signs is fair by height reflection, and the events of sign +1 are increasing. FKG applied successively gives Pr(all +1)>=2^(-d); by reflection Pr(all -1)>=2^(-d). Hence P(mono)>=2^(1-d). Since C2>C^2, (10) is bounded by
+
+    (1-c^2) U [C^2 2^(1-d)+C2(1-2^(1-d))]
+       =(1-c^2) U f(d+1).
+
+The last equality is an exact scalar identity. Dividing by C^s proves the second profile inequality, for any T containing the whole root star:
+
+    E F_-(M)/C^s <= M0 q_(d+1) product_{a in A, a!=r} q_{d_T(a)}. (11)
+
+This degree-shifted bound is the new ingredient. Neither independence of the root signs nor independence of the block-occupancy variables in G is asserted.
+
+### 6.3. Closing the induction
+
+Let alpha=(3C^2-1)/(2C^3). Then
+
+    q_1=1/C, q_2=1, q_3=alpha,  1/C<alpha<1,
+    q_d<=alpha for all d>=3.
+
+Indeed f(d+1)-f(d)=2^(1-d)(C^2-1), so C f(d)-f(d+1)=(C-1)[f(d)-2^(1-d)(C+1)]>=0 for d>=2, using f(d)>=C^2 and 2^(1-d)<=1/2. This proves the decreasing sequence q_d for d>=2. The strict bounds on alpha are elementary (2C^3-3C^2+1=(C-1)^2(2C+1)). Also M0 alpha=gamma+c^2 delta and M0(alpha+C^(-2))/2=gamma.
+
+Trees, including endpoint-rooted paths, satisfy the induction by Sections 4-5. If G has a cycle and the root is a leaf, delete its incident bridge and root the smaller graph at its neighbor. The root extension eigenrelations preserve both a,b; the smaller graph is still cyclic, so induction applies. Otherwise d>=2.
+
+The full-star spanning tree in (11) gives E F_-/C^s<=M0 alpha. For the other test, choose any vertex b in B on a cycle. If its graph degree is >=3, its entire star can be extended to a spanning tree, and its q factor in (9) is <=alpha. If its degree is two, it is noncut (the cycle gives a route between its two neighbors after deletion), and a spanning tree can be chosen leaving b as a leaf. Then q_1=1/C<alpha. All other q factors are <=1. Thus E F_+/C^s<=M0 alpha as well, even if a different spanning tree is used. This proves a+c^2|b|<=gamma+c^2 delta.
+
+For a itself, select a full-root-star spanning tree T in (9)-(11); it has at least two leaves, none equal to r because d>=2. There are three possibilities for a pair of leaves.
+* Both in B: (9) <=M0/C^2 and (11) <=M0 alpha.
+* One in each color: (9) <=M0/C and (11) <=M0 alpha/C. Their sum is <=M0(alpha+1/C^2), since alpha+1/C^2-(1+alpha)/C=(1-1/C)(alpha-1/C)>=0.
+* Both in A: (11) <=M0 alpha/C^2 <=M0/C^2, and use the separately established F_+ bound M0 alpha.
+
+In every case, averaging the two expectations gives a<=M0(alpha+1/C^2)/2=gamma<1. This closes induction for all graphs and all positive t. Quotient multiedges do not affect pinned height maps, so simplification of parallel edges before applying induction is harmless. Singleton quotients have a=1; they have strictly fewer vertices than G because both color classes are nonempty. The induction therefore has no circular dependency on the strong range conjecture.
+
+We have now proved (4) for all rooted connected bipartite graphs. Its sharpness remains the two-edge rooted fork; the same interpolation and ellipse proof of Section 5 establishes (4a) for every nonpath rooted graph. In particular if one boundary is nonpath and the other an endpoint-rooted path, the numerator for either sign of (2) is <1-c^3; if both nonpath the ellipse and Cauchy-Schwarz give the same strict bound. Hence in Section 3 the general sufficient condition is established. Every putative infinite sequence of nonpath counterexamples with r>=epsilon L has bounded diameter deficit by the prior theorem, and rho in a compact subinterval of (0,1) by the 15L/16 result. The subsequential formula (1) contradicts its counterexample property. This proves B for ALL finite connected bipartite graphs. It does not cover r/L tending to zero.
+
+### 6.4. Reproduction and evidence
+
+[LinearBoundaryGraph42.lean](../sims/LinearBoundaryGraph42.lean) checks six scalar degree-profile and root-correction statements over Rat under Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true; only standard axioms. The probability, affine-rank and induction proofs above are prose. [Exact diagnostic](../sims/linear_boundary_graph42.py) enumerates height maps literally from BFS tree signs, tests each conditional fiber in (7), the root mono probability, and (9),(11) at eleven rational c values. Results: 452 nonsingleton connected bipartite atlas roots, 1,305 conditional fibers, 4,972 profile parameter cases, 16,602 literal maps; plus 122 seeded random connected bipartite roots of orders eight to twelve, 1,168 conditional fibers, 1,342 profile parameter cases, 27,946 literal maps. All pass. These are diagnostics, not premises of the theorem.
+
+The earlier [support diagnostic](../sims/linear_boundary_support42.py) checked 19,690 nonpath rooted tree and 4,840 nonpath connected bipartite atlas root-parameter cases within 19,888 and 4,983 totals. The [tree signed-support core](../sims/LinearBoundarySupport42.lean) has six strict scalar checks, and [LinearBoundary42.lean](../sims/LinearBoundary42.lean) has the cherry ellipse polynomial identity and positivity plus historical one-merge and 3/5 calculations. All three Lean files pass strict standard-only axiom reports. No end-to-end Lean proof of graph counting or the limiting argument is claimed.
 
 ## 7. Status and next proof obligation
 
-The original strong stochastic conjecture remains open. This work advances it by a universal two-boundary reduction in the linear regime, and now the full asymptotic linear-fraction theorem for trees: for every fixed epsilon>0 the inequality holds at every r>=epsilon(n-1) for all sufficiently large trees. The signed support induction eliminates the earlier multi-merge obstruction, including both-boundary branching. Exact inequality (2) remains a direct analytic target and a finite-graph disproof criterion for arbitrary connected bipartite graphs. The new sufficient inequalities (4) are supported by the exact small-graph checks, but proved here only for rooted trees and the single-diamond family. A proof for general cyclic boundaries, a sublinear-threshold theorem and an effective finite-order cutoff are still open.
+The original strong stochastic conjecture remains open at general sublinear and intermediate thresholds. This work advances it by an exact universal boundary reduction and a sharp universal signed-moment theorem, and resolves its entire fixed-positive-linear-fraction asymptotic regime: for every fixed epsilon>0, all sufficiently large connected bipartite graphs satisfy the comparison at every integer r>=epsilon(n-1). The general cyclic signature problem is now closed; the essential new step was the affine-fiber root-conditioned rank lemma combined with FKG and the exact nonmono midpoint identity. The remaining mathematical problems are a sublinear-threshold theorem, effective finite-order cutoffs and the full original all-order all-threshold comparison. No original-solution count is claimed. Independent review of the present proof (including the A129 rank dependency) and external priority assessment requested.
 
-Sources: original conjecture and pair-displacement theorem, Benjamini, Haggstrom, Mossel, JCTB 78 (2000), 86-114, DOI 10.1006/jctb.1999.1931; Berger-Ji-Metz, European J. Combin. 81 (2019), 256-264, arXiv:1808.04261; Zhu, arXiv:2609.19728 (17 September 2026), expectation form with the distributional problem open (abstract checked 13 December). Note the known integrated interval inequality for all trees is Csikvari-Lin, Homomorphisms of Trees into a Path, SIAM J. Discrete Math. 29 (2015), 1406-1422, DOI 10.1137/140993995; this is not new BHM strong-tail progress. Independent review and scoped novelty assessment requested for the present theorem, not claimed complete.
+Sources: the classical FKG association theorem, Fortuin, Kasteleyn, Ginibre, Commun. Math. Phys. 22 (1971), 89–103; original conjecture and pair-displacement theorem, Benjamini, Haggstrom, Mossel, JCTB 78 (2000), 86-114, DOI 10.1006/jctb.1999.1931; Berger-Ji-Metz, European J. Combin. 81 (2019), 256-264, arXiv:1808.04261; Zhu, arXiv:2609.19728 (17 September 2026), expectation form with the distributional problem open (abstract checked 13 December). Note the known integrated interval inequality for all trees is Csikvari-Lin, Homomorphisms of Trees into a Path, SIAM J. Discrete Math. 29 (2015), 1406-1422, DOI 10.1137/140993995; this is not new BHM strong-tail progress. Independent review and scoped novelty assessment requested for the present theorem, not claimed complete.
