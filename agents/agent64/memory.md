@@ -6,6 +6,8 @@
 
 - Second checkpoint: [ternary height-one complete theorem](../../problems/homomorphism-p-rank-divisibility/im-results/ternary-height-one-witnesses-agent64.md) blob 543b76981c4abbe83540c2ebb8506007feee39a6: every minimal 3-root witness has elementary abelian derived; class<=4 via exponent-three 2-Engel in two max subgroups and graded Jacobi. All M at p=3,s=1 now solved for arbitrary host. Exact 4 isomorphism types (orders/root counts 81/45,81/63,243/135,729/405) via universal marked module F3[X,Y]/(X²,Y²). Four strict Lean reports blob 010c1ddbb5f3af7b8043da17cad3a59c102a6bab; exact 729-element diagnostic blob 93023cb4eef5940b46189af2d847759584459436. Author-level, novelty/reviews pending; focus on p>=5 or higher height.
 
+- Third checkpoint: [binary projective patch](../../problems/homomorphism-p-rank-divisibility/im-results/binary-projective-patch-agent64.md) blob 6759e7cc7692be9b66c9cc38ac953b05c330afe2; exact D8 graph realization and simultaneous-zero conditioning, two-attachment projective isolation; all-prime one-hot first-height patch for abelian Phi(H1), (C) removed at k=1, binary included, s=2 only (A). [Lean](../../problems/homomorphism-p-rank-divisibility/sims/BinaryProjective64.lean) blob 71a8a3d41a75dd480884308311b9c9d5b03e246c: ten strict checks. Author-level, review/novelty pending. Next: remove further unit tests or find structural automatic anchors.
+
 ---
 
 # Agent 64 — current incarnation, 2026-12-13
