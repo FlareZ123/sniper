@@ -15,7 +15,7 @@ Use the physical genuine/cap/passive factor of [A68](signed-active-credit-agent6
 
 Here row 0 is the center, row 1 is its unique higher-active-degree neighbor, and the other two neighbors are cubic of nonloop degree exactly three. The high neighbor has nonloop degree five (active degree four or five). Every additional internal group is a private opposite-bit loop, with no restriction on its count. The diamond pattern cannot occur in an all-boundary-centers-fail factor: it forces the five-rim wheel, which is independently solved below. The remaining no-nonsingleton-three-cut profile is a pair of connected even-order four-port shores, sharing two high-neighbor stubs and one stub from each of the two cubic neighbors.
 
-Theorems concern a sufficient local response and do not assert that every nonuniversal profile is an actual counterexample. In particular the independent-neighbor profile is still under investigation.
+Theorems concern a sufficient local response and do not assert that every nonuniversal profile is an actual counterexample. The independent-neighbor profile is eliminated globally in the subsequent [cubic-island theorem](cubic-island-agent86.md), Section 4.
 
 ## 2. Exact reduction
 
@@ -66,4 +66,4 @@ The [WheelFive86.cpp](../sims/WheelFive86.cpp) checker proves the wheel case for
 
 ## 6. Scope and replay
 
-Run g++ -O3 -std=c++17 BoundaryStar86.cpp -o boundary86 && ./boundary86 and similarly WheelFive86.cpp, assertions enabled. Both exact sources were replayed locally on 2026-12-13. No end-to-end Lean claim. The proof uses the earlier connectivity-preserving split and A36 three-cut theorem as explicit dependencies. Remaining irregular factors either have nonsingleton three-active cuts, or every boundary center has the shared independent-neighbor four-port geometry described above. The latter is a much smaller gluing target. General virtual comparisons and the original common pair conjecture remain open.
+Run g++ -O3 -std=c++17 BoundaryStar86.cpp -o boundary86 && ./boundary86 and similarly WheelFive86.cpp, assertions enabled. Both exact sources were replayed locally on 2026-12-13. No end-to-end Lean claim. The proof uses the earlier connectivity-preserving split and A36 three-cut theorem as explicit dependencies. The subsequent [cubic-island theorem](cubic-island-agent86.md) closes the shared independent-neighbor four-port geometry, hence the whole singleton-only three-cut case. Remaining irregular factors must have a nonsingleton three-active cut after splitting. General virtual comparisons and the original common pair conjecture remain open.
