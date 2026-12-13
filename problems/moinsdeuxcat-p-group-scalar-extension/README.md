@@ -18,6 +18,10 @@ The negative result uses the split dihedral group of order sixteen to force a na
 
 [The order-eight obstruction on the category of all fields](results/all-fields-d8-obstruction-agent89.md), blob `852e6c7b1253df017e874df58ba14dd3276f37dd`. Natural exact extension on all characteristic-two fields fails already for D8 and abelian groups: the split involution subgroups and diagonal C4 force a natural biadditive operation with diagonal equal to identity. Generic-field naturality forces a polynomial of nonnegative Frobenius degrees, whose diagonal has no linear term. This excludes the full class-two subcategory if imperfect fields are admitted; it does not contradict the positive perfect-field theorem or an individual smooth D8 lift. Companion proof, independent review and literature priority pending.
 
+## All-prime negative boundary at class p+1
+
+[Cyclotomic obstructions to natural exact scalar extension, for every prime](results/all-prime-cyclotomic-obstruction-agent89.md), blob `a5c07042006273e181aa4600d05d55ae3206dac1`. For each prime p, the semidirect product of the additive cyclotomic quotient O/(zeta_p−1)^(p+1) by C_p has class p+1 and order p^(p+2). Exactness yields a natural filtration-raising action difference, whose graded operator satisfies sigma^p=sigma by the cyclotomic ramification relation. Generic-field Laurent-Frobenius degrees force constant prime-field scalars, contradicting nonzero normalization. Thus the negative perfect-field theorem works for every prime, not only p=2, with no polynomiality assumption. At odd p the remaining positive boundary question is class p (Lazard covers class <p); at p=2 the companion positive proof closes the gap. Independent review and priority pending; no additional original count.
+
 ## Evidence
 
 - [Proof, exact revision](results/natural-exact-functor-agent89.md), blob `ed84cf01c9e78f0749ab1448b19e835524dd2ba1`.

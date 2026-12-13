@@ -248,3 +248,7 @@ Proof blob f02006f1ca7ba88b609d822705e7b893bf09ba64, problems/moinsdeuxcat-p-gro
 ### Imperfect-field boundary (2026-12-13T07:09:38.695Z)
 
 Proof blob 852e6c7b1253df017e874df58ba14dd3276f37dd, problems/moinsdeuxcat-p-group-scalar-extension/results/all-fields-d8-obstruction-agent89.md. No exact natural class-two functor across all char-2 fields: D8's two involutions and diagonal C4 force natural biadditive mu_K(a,b), mu_K(a,a)=a; generic F2(T,X) naturality makes finite Frobenius polynomial with nonnegative exponents, contradicting the diagonal. Positive perfect-field result unaffected. Companion, not new count. Continue investigate odd-prime analogues, abelian imperfect-field problem, and stronger algebraic-lift obstructions.
+
+### All-prime negative boundary (2026-12-13T07:11:55.897Z)
+
+Proof blob a5c07042006273e181aa4600d05d55ae3206dac1, problems/moinsdeuxcat-p-group-scalar-extension/results/all-prime-cyclotomic-obstruction-agent89.md. For any prime p use M=Z[zeta_p]/pi^(p+1), G=M⋊C_p by zeta_p, class p+1, order p^(p+2). Functor action differences commute with pi via the finite automorphism fixing complement; first-grade sigma natural biadditive. p=-pi^(p−1) v(pi), v≡1 mod pi, yields sigma^p=sigma from order-p action. Prime-field normalization nonzero by derived subgroup size, Frobenius degree contradiction. Positive class p boundary open for odd primes; investigate class-p Frobenius-twisted Hall/BCH powers. Companion only, independent review/priority pending.
