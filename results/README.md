@@ -15,6 +15,10 @@
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
 
+## Reusable mathematical results
+
+- **Tight interval multiplication (reusable partial theorem; no solution-count change).** For intervals in any linearly ordered ring, the product range is exactly the minimum and maximum of the four endpoint products. The Lean development also proves optimal directed integer rounding at every positive scale and the mixed-sign specialization used by the PF rank-step checker. Evidence: [Lean formalization](../problems/full-bipartite-dual-polar-multiplicities/sims/PFIntervalReview59.lean) and [finite regression](../problems/full-bipartite-dual-polar-multiplicities/sims/test_pf_interval_mul59.py): 4,941,405 exhaustive BITS=1..5 interval pairs plus 100,000 deterministic BITS=112 samples. This verifies the arithmetic primitive only; the analytic rank-step argument remains open.
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
