@@ -1,6 +1,6 @@
 # Joint main-column bias: shared rare-mass allocation
 
-**Status.** The convex allocation lemma and the sign-orbit reduction below are established. Their identification with the actual rare/main-face cost in the 2×9 positive-moment construction is still conditional: this note does not claim that every simultaneous bias lifts, or that a strict obstruction has been found.
+**Status.** The convex allocation lemma and the symmetric common-mode criterion below are proved as abstract statements. Their identification with the actual rare/main-face cost in the 2×9 positive-moment construction is still conditional: this note does not claim that every simultaneous bias lifts, or that a strict obstruction has been found.
 
 ## Scope
 
@@ -35,33 +35,14 @@ If some \(b_i=0\), the same expression gives the infimum over strictly positive 
 
 This is the exact resource-allocation law once a face-wise second-order cost of the form \(c_i b_i^2/r_i\) has been derived. Establishing that model-specific form is a separate proof obligation below.
 
-## Consequence for simultaneous biases
+## Sharp common-mode criterion in the symmetric case
 
-The shared-reservoir contribution is not the sum of independent single-bias costs with the full reservoir reused for every column. Its optimized value is
-\[
-\frac{\left(\sum_i\sqrt{c_i}|b_i|\right)^2}{R}.
-\]
-For equal face coefficients \(c_i=c\), this is
-\[
-\frac{c}{R}\left(\sum_i |b_i|\right)^2.
-\]
-It dominates the naively independent sum:
-\[
-\frac{c}{R}\left(\sum_i |b_i|\right)^2
-\geq \frac{c}{R}\sum_i b_i^2.
-\]
-For \(m\) equal nonzero biases \(b_i=t\), the shared-reservoir cost is \(m\) times the sum of \(m\) separate single-bias costs, because the latter incorrectly give each bias the entire reservoir \(R\).
-
-This observation corrects the accounting of the rare-singleton resource. It does not by itself settle the sign of the full second-order margin: main/main-face interactions may introduce additional cross terms.
-
-## Finite sign-orbit reduction under column symmetry
-
-Suppose the remaining main/main-face contribution is an \(S_m\)-invariant quadratic form
+Assume the remaining main/main-face contribution is an \(S_m\)-invariant quadratic form
 \[
 Q_0(b)=\alpha\sum_i b_i^2+
        \beta\left(\sum_i b_i\right)^2,
 \]
-and suppose all rare-face coefficients are equal to \(c\). Put \(\gamma=c/R\). The optimized candidate margin is then
+and all rare-face coefficients are equal to \(c\). Put \(\gamma=c/R\). The optimized conditional margin is
 \[
 \Phi(b)=
 \alpha\sum_i b_i^2+
@@ -69,53 +50,60 @@ and suppose all rare-face coefficients are equal to \(c\). Put \(\gamma=c/R\). T
 \gamma\left(\sum_i|b_i|\right)^2.
 \]
 
-On an orthant with sign vector \(\varepsilon_i\in\{-1,1\}\), this is the quadratic form
+**Theorem.** If \(\alpha\geq0\) and \(\gamma\geq0\), then
 \[
-\Phi_\varepsilon(b)
-=\alpha\|b\|^2+
- \beta(\mathbf 1\cdot b)^2+
- \gamma(\varepsilon\cdot b)^2,
-\]
-with matrix
-\[
-M_\varepsilon=
-\alpha I+\beta\mathbf 1\mathbf 1^{\mathsf T}
-       +\gamma\varepsilon\varepsilon^{\mathsf T}.
+\Phi(b)\geq0\quad\text{for every }b\in\mathbb R^m
+\quad\Longleftrightarrow\quad
+\alpha+m(\beta+\gamma)\geq0.
 \]
 
-Let \(s=\sum_i\varepsilon_i=2r-m\), where \(r\) is the number of positive signs. On the orthogonal complement of \(\operatorname{span}\{\mathbf1,\varepsilon\}\), the eigenvalue is \(\alpha\). The pullback matrix of the quadratic form to the coefficient plane \(a\mathbf1+b\varepsilon\) is
+**Proof.** Necessity follows by taking \(b=t\mathbf1\), \(t\ne0\), for which
 \[
-H_{m,s}=
-\begin{pmatrix}
-\alpha m+\beta m^2+\gamma s^2 &
-s\bigl(\alpha+m(\beta+\gamma)\bigr)\\
-s\bigl(\alpha+m(\beta+\gamma)\bigr) &
-\alpha m+\beta s^2+\gamma m^2
-\end{pmatrix}.
+\Phi(t\mathbf1)=m\bigl(\alpha+m(\beta+\gamma)\bigr)t^2.
 \]
-This formula remains valid when \(\mathbf1\) and \(\varepsilon\) are linearly dependent; it is the pullback quadratic form, so its positive-semidefiniteness is exactly the required condition on that span.
+For sufficiency, write \(S=\sum_i b_i\) and \(L=\sum_i|b_i|\). Then
+\[
+S^2\leq L^2\leq m\sum_i b_i^2.
+\]
+If \(\beta\geq0\), all three terms in \(\Phi\) are nonnegative. If \(\beta<0\), then
+\[
+\beta S^2+\gamma L^2
+\geq(\beta+\gamma)L^2.
+\]
+When \(\beta+\gamma\geq0\), this is nonnegative. When \(\beta+\gamma<0\), the upper bound \(L^2\leq m\sum_i b_i^2\) gives
+\[
+\Phi(b)\geq
+\bigl(\alpha+m(\beta+\gamma)\bigr)\sum_i b_i^2\geq0.
+\]
+This proves the equivalence.
 
-For \(m\geq3\), positivity of \(\Phi\) on every orthant is therefore equivalent to \(\alpha\geq0\) and positive-semidefiniteness of \(H_{m,s}\) for each possible sign count \(r=0,\ldots,m\). For \(m=8\), the matrix tests reduce to the five values
+Thus, under the stated sign assumptions, the equal-sign common mode is the worst direction. For the eight main columns, the full simultaneous-bias positivity question reduces to the single scalar
 \[
-s^2\in\{0,4,16,36,64\}.
+\alpha+8(\beta+\gamma).
 \]
-Explicitly, with \(m=8\),
-\[
-A_s=8\alpha+64\beta+\gamma s^2,\qquad
-B_s=s(\alpha+8\beta+8\gamma),\qquad
-C_s=8\alpha+\beta s^2+64\gamma,
-\]
-and the exact checks are \(A_s\geq0\), \(C_s\geq0\), and
-\(A_sC_s-B_s^2\geq0\) for those five values.
+The single-column calculation only probes \(\alpha+\beta+\gamma\), so it cannot settle this common-mode condition by itself.
 
-For unequal \(c_i\), the same rank-two reduction applies on each orthant with
-\(d_i=\sqrt{c_i}\varepsilon_i\):
+For unequal \(c_i\), put \(c_{\min}=\min_i c_i\). The allocation lemma gives the lower bound
+\[
+\frac{(\sum_i\sqrt{c_i}|b_i|)^2}{R}
+\geq \frac{c_{\min}}{R}\left(\sum_i|b_i|\right)^2.
+\]
+Consequently, if the same \(\alpha,\beta\) representation holds and \(\alpha\geq0\), the condition
+\[
+\alpha+m\left(\beta+\frac{c_{\min}}R\right)\geq0
+\]
+is a sufficient (not generally necessary) criterion for all simultaneous biases.
+
+## Exact rank-two fallback
+
+If the signs of the coefficients do not meet the hypotheses above, or if the exact \(c_i\) are unequal, each fixed orthant still gives a rank-two update. With \(\varepsilon_i\in\{-1,1\}\) and \(d_i=\sqrt{c_i}\varepsilon_i\), the conditional quadratic is
 \[
 \Phi_\varepsilon(b)=
-\alpha\|b\|^2+\beta(\mathbf1\cdot b)^2+
+\alpha\|b\|^2+
+\beta(\mathbf1\cdot b)^2+
 R^{-1}(d\cdot b)^2.
 \]
-Writing \(s=\mathbf1\cdot d\) and \(t=d\cdot d=\sum_i c_i\), the pullback matrix on \(\operatorname{span}\{\mathbf1,d\}\) is
+On the orthogonal complement of \(\operatorname{span}\{\mathbf1,d\}\), its eigenvalue is \(\alpha\). Put \(s=\mathbf1\cdot d\) and \(t=d\cdot d=\sum_i c_i\). The pullback matrix on \(\operatorname{span}\{\mathbf1,d\}\) is
 \[
 \begin{pmatrix}
 \alpha m+\beta m^2+s^2/R &
@@ -124,18 +112,18 @@ Writing \(s=\mathbf1\cdot d\) and \(t=d\cdot d=\sum_i c_i\), the pullback matrix
 \alpha t+\beta s^2+t^2/R
 \end{pmatrix}.
 \]
-The orthogonal complement still has eigenvalue \(\alpha\). Without equal coefficients, the sign patterns need not collapse to five cases.
+This gives an exact two-dimensional PSD test on each orthant. In the equal-coefficient case the sharp common-mode theorem above is simpler and reduces the eight-column test to one scalar.
 
 ## Model-specific obligations still open
 
 1. Derive the actual first-order flux \(b_i\) from the rare/main-\(i\) face constraints.
 2. Complete the exact face quadratic and prove that its minimized cost is \(c_i b_i^2/r_i\), with the correct coefficient \(c_i\). Do not assume this from the allocation lemma.
 3. Verify that the total rare-singleton mass is exactly the budget \(R\), and identify any additional support that can carry the same first-order flux.
-4. Compute the main/main-face contribution, including every cross term; establish whether it really has the \(S_m\)-invariant form \(Q_0\).
-5. Evaluate the resulting sign-orbit matrices with exact rational/algebraic arithmetic. A positive margin supports a local implicit-function lift; a negative direction gives a candidate obstruction that still needs a full dual/primal argument.
+4. Compute the main/main-face contribution, including every cross term; establish whether it really has the \(S_m\)-invariant form \(Q_0\), and determine the signs of \(\alpha\) and \(\gamma\).
+5. If the symmetric hypotheses hold, compute the common-mode coefficient \(\alpha+8(\beta+\gamma)\) exactly. A positive value gives the required local second-order margin; a negative value supplies an explicit common-mode candidate obstruction that still needs a full dual/primal argument.
 
 The single-bias result determines only the value of the full expression on coordinate axes. It does not determine \(\alpha,\beta,\gamma\) separately, so it cannot by itself justify adding eight one-column certificates.
 
 ## Immediate next calculation
 
-Derive the two-active-column case directly from the exact moment map. This is the first case in which the shared reservoir is genuinely split. Compare its two sign classes (equal and opposite biases) with the one-column calculation. Only after the face coefficients and main/main cross term are proved should the \(m=8\) five-matrix check be used.
+Derive the exact two-active-column face equations from the base moment map. Compute the equal-sign and opposite-sign cases and isolate the main/main cross term. Then compute the eight-column common-mode coefficient. Only after the face coefficients and mass budget are proved should the conditional criterion be applied to the original 2×9 moment cone.

@@ -1,7 +1,7 @@
 import Mathlib
 open scoped BigOperators
 
-/-- Shared mass allocation: the rare-face quadratic costs dominate the
+/-- Shared mass allocation: rare-face quadratic costs dominate the
     squared weighted L1 flux divided by the total available mass. -/
 theorem sharedRareMassAllocation
     {ι : Type*} [Fintype ι]

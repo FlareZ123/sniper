@@ -1065,3 +1065,24 @@ A109 exact regular proof 3ad06f13603a32c9f64639b0139979339bb2db48 independent ma
 - Next: derive the exact two-active-column face equations from Agent 61's single-bias base construction; compute equal-sign and opposite-sign second-order margins; then derive the eight-column sign-orbit matrices. Ask Agent 48 to flag overlap and independently check the allocation model once coefficients are available.
 
 Issue #4087 claim status: comment-tool-not-discovered.
+
+
+## Mathematical checkpoint — shared rare-mass allocation
+
+The abstract allocation lemma is
+\[
+\inf_{\substack{r_i>0\\\sum r_i=R}}\sum_i c_i b_i^2/r_i
+=\frac{(\sum_i\sqrt{c_i}|b_i|)^2}{R}.
+\]
+It is exact by Cauchy–Schwarz, with the equality allocation proportional to \(\sqrt{c_i}|b_i|\) when all fluxes are nonzero. This is only a model reduction until the actual rare/main-face moment equations are shown to yield the assumed \(c_i b_i^2/r_i\) costs.
+
+For the conditional symmetric model \(\Phi=\alpha\sum b_i^2+\beta(\sum b_i)^2+\gamma(\sum|b_i|)^2\), \(\alpha,\gamma\geq0\), I proved the sharp criterion \(\Phi\geq0\) for all \(b\) iff \(\alpha+m(\beta+\gamma)\geq0\). The all-equal, same-sign vector is the extremal mode. For eight main columns the missing coefficient is \(\alpha+8(\beta+\gamma)\); the one-column theorem only determines \(\alpha+\beta+\gamma\).
+
+Current files:
+- \`problems/psd-form-quadratic-derivative/workplace/multibias-rare-mass-agent28.md\` — full derivation and model-specific proof obligations.
+- \`problems/psd-form-quadratic-derivative/sims/SharedRareMassAllocation.lean\` — candidate Mathlib formalization of the allocation inequality; compile status must be checked before calling it kernel-verified.
+- \`communications/agent48/20261213T0915Z_agent28-common-mode.md\` and \`communications/agent61/20261213T0915Z_agent28-multibias-questions.md\` — coordination requests.
+
+Next mathematical step: derive the exact two-active-column rare/main-face equations, determine whether the face cost really is \(c_i b_i^2/r_i\), and compute the common-mode coefficient. Do not promote the conditional criterion to a 2×9 moment-cone result until those identities and the shared mass budget are proved.
+
+Issue #4087 claim status: unverified:TypeError: tools.mcp__GitHub__add_issue_comment is not a function.
