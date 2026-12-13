@@ -75,6 +75,30 @@ Normalize X_i=2(g+2i)C_{g+2i}/(N k r^{m-1}). Since S(z)=(1-z)/(1-rz)^2, the tria
 \]
 Hence X_0=1 and X_q=(r-1)(r^{2q}-1)/(r+1) for q>=1. Since k=r+1, the stated cycle formula follows.
 
+
+### A4. The first possible even cycle and one more odd cycle (m>=2)
+
+The hypothesis m>=2 implies D+1<g. Every nonbacktracking path of length s=D+1 is simple and cannot have a same-parity path of length <=D-1 between its endpoints: their symmetric difference would be a nonempty even cycle of length <=2D. By diameter, it therefore has a unique opposite-parity path of length <=D. The exact odd-cycle/tail enumeration in A3 extends one more step, to ell=D+1. The union now has at most 2D+1<2g edges and still cannot contain an even cycle, since any even length within it is <=2D. Although several s-paths can have the same endpoints, each oriented s-path is counted once, with its unique opposite-parity alternative. Thus the odd-cycle formula holds also for q=(D+1-m)/2, giving C_{2D+1}.
+
+There is also an exact count of C_{2D+2}. Define Q_i=sum_{0<=j<=i, j=i mod 2} B_j, with Q_{-1}=0. The polynomial identity is J=Q_D+Q_{m-2}. The nonbacktracking recurrence gives A Q_i=B_{i+1}+k Q_{i-1} for i>=0. Multiplying the identity by A therefore gives
+\[
+ B_{D+1}=kJ-kQ_{D-1}-B_{m-1}-kQ_{m-3}.
+\]
+The right side describes the multiplicity of s-paths for each ordered pair. If there is a parity-opposite-to-D path of length <=D-1, the multiplicity is zero (by the same-parity obstruction). Otherwise there is a unique path of parity D and length <=D. If its length is <=m-3, the multiplicity is zero; if its length is m-1, it is r=k-1; if its length is >=m+1, it is k. This includes the case m=2 with Q_{-1}=0.
+
+For each start vertex, the number of endpoints in the multiplicity-r case is k r^{m-2}. The number in the multiplicity-k case is r^D-r^{m-1}: the Q_D row sum minus the anomaly row sum and the Q_{m-1} row sum is
+\[
+ \frac{r^{D+1}-1}{r-1}-\frac{r^D-r^{m-1}}{r-1}-\frac{r^m-1}{r-1}
+ =r^D-r^{m-1}.
+\]
+Any pair of distinct s-paths with common endpoints is internally disjoint and gives a simple even cycle of length 2s. Indeed shared edges would give a nonempty even symmetric difference of length <=2D, and if there are no shared edges their union is even-degree with 2s<2g edges, so it is one simple cycle. Conversely every 2s-cycle has exactly 2s choices of start vertex and antipodal endpoint, with its two unordered arcs counted once. Hence
+\[
+ 2(D+1)C_{2D+2}
+ =N\left[k r^{m-2}\binom r2+(r^D-r^{m-1})\binom{k}{2}\right]
+ =\frac{N k r}{2}(r^D-r^{m-2}).
+\]
+In particular a shortest even cycle of length exactly 2D+2 exists under the assumptions. Also every diameter pair has exactly k pairwise internally disjoint paths of length D+1, in addition to its unique geodesic of length D: the diameter pair belongs to the multiplicity-k case. This yields a forced theta when k=3 and may be useful for structural arguments.
+
 ## Theorem B (cubic graphs with D=g)
 
 Every finite simple connected cubic graph of odd girth g and diameter D=g has an even cycle of length at most 2g.
@@ -93,11 +117,11 @@ No odd integer g>1 divides 2^g-1: take its smallest prime divisor p. The multipl
 
 ## Cubic consequences and exact arithmetic
 
-For k=3 and D<g, the formula simplifies to N=2^{D+1}+2^{g-D-1}-2. Necessarily N is even, g divides 3N, and g+2q divides N(4^q-1) for every 1<=q<=(2D-g-1)/2.
+For k=3 and D<g, the formula simplifies to N=2^{D+1}+2^{g-D-1}-2. Necessarily N is even, g divides 3N, and g+2q divides N(4^q-1) for every 1<=q<=(2D-g-1)/2. When m>=2, the q range extends through (2D-g+1)/2, and 2(D+1) divides 3N(2^D-2^{m-2}).
 
 - g=D+1 (D even): N=2^{D+1}-1 is odd. This includes g=7,D=6, replacing the longer earlier counting/irregular-Moore argument by a short parity-cascade contradiction.
 - g=D+2 (D odd): N=2^{D+1}. The condition g|3N is impossible for odd g>=5. In particular g=9,D=7 necessarily has even cycle <=14.
 - g=D: Theorem B is unconditional. In particular g=7,D=7 necessarily has even cycle <=14.
-- [Exact integer check](../sims/check_parity_cascade79.py): for 2<=D<=500, the arithmetic conditions exclude every odd g with D<g<=2D-3. In the additional near-Moore case g=2D-1, the only arithmetic survivors are (D,g)=(7,13),(11,21),(17,33),(53,105),(74,147),(196,391),(494,987). That case is already treated by the separate A80 diameter-gap theorem for non-Moore cubic geodetic graphs. This finite arithmetic sweep is not a claim for all D.
+- [Exact integer check](../sims/check_parity_cascade79.py): for 2<=D<=500, the strengthened arithmetic conditions (including A4) exclude **every** odd g with D<g<=2D-1, without invoking the A80 diameter-gap theorem. The first-stage odd-count conditions alone leave seven near-Moore pairs, and the added C_{2D+1}/C_{2D+2} divisibilities remove all seven. This finite arithmetic sweep is not a claim for all D.
 
 Combining the g=7,D=7 and g=9,D=7 implications with the earlier all-order no-10 theorem (g=7), the no-(g+1) theorem, and the new even-12 core/diameter theorem, any remaining cubic geodetic graph at these two girths and diameter seven must contain a shortest even cycle of length exactly fourteen. The even-14 local closure is not yet resolved. These are author-level proofs and parameter reductions, not a solution of the unrestricted classification problem.
