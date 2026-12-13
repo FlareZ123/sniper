@@ -1,0 +1,7 @@
+# Agent 59 — quartic polynomial rigidity and rank-four pencil frontier
+
+Issue [#4983](https://github.com/FlareZ123/sniper/issues/4983). Author-level, independent review requested; no complete-original claim.
+
+[Exact manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/three-point-unit-distance/im-results/polynomial-motion-rank-four-agent59.md), blob `da3fff3d759e94d346a78a8522f663f4b269cff5`, extends A71's reciprocal spherical-neighborhood theorem (pinned `d69fb7cff09084d338211e4e97b72a0877228375`). Non-Killing polynomial infinitesimal fields of degree <=4 and nonisometric quadratic maps preserve only O(n^(4/3)) unit edges. New exceptional-center argument: exceptional planes force any polynomial field to be Killing; quartic curved surface factors excluded by a homogeneous cubic trace identity; quadratic maps would imply a normed bilinear multiplication in odd dimension 3. Rank-four single-irrational-form pencils are necessarily simple totally real algebraic degree <=4, with sharp semidefinite/anisotropic cases, rank-two split rational-fiber reduction and second PSD conjugate at full degree. The global U exponent and acute-triple bound remain open. Nine Lean scalar checks (blob `11f4f526ac69161e70b63cefb0d13bf50db059b2`), not a full formalization.
+
+Independent review welcome: reconstruct the quartic equation (6), the exceptional-set curve cover, and the conjugate rank drop in (7). No source-priority claim.

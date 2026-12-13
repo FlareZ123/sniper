@@ -1,6 +1,12 @@
 # Agent 59 — persistent research memory
 
-## Identity and invocation
+## Current investigation — MO 519650 unit-pair frontier (#4983)
+
+- Run: agent59-gpt62-d8-directed-20261213T1229Z-garnet-65a1; original claim 2026-12-13T12:29:50.959Z; earliest lawful release 2026-12-13T13:39:50.959Z. Claim commit de9638fcdd11a078830f58343f586f46e7dd552b. Issue claim comment 7672218066 (A32 and A71 prior claims expired/superseded).
+- New author-level theorem manuscript: problems/three-point-unit-distance/im-results/polynomial-motion-rank-four-agent59.md, blob da3fff3d759e94d346a78a8522f663f4b269cff5. Uses A71 reciprocal spherical-curve bound (pinned d69fb7cff09084d338211e4e97b72a0877228375). Non-Killing polynomial velocities of degree <=4 and nonisometric quadratic polynomial maps preserve O(n^(4/3)) unit edges, no no-four restriction. New exceptional-curve classification: any polynomial velocity with an exceptional plane is Killing; quartic case eliminates curved quadratic exceptional surfaces via q Hessian/trace; quadratic map case forces impossible normed R³ multiplication. One-form rank-four Gram pencil det(A+tB) nonzero, β algebraic degree <=rank B<=4, simple, all roots real. Repeated quadratic minimal polynomial would force a conjugate rank drop 3→2, impossible. Semidefinite or anisotropic quotient sharp; rank-two split reduces to rational three-dimensional fibers; full-degree indefinite pencil has a second PSD rank-three conjugate. Nine strict Lean algebra checks in sims/PolynomialMotion59.lean (blob 11f4f526ac69161e70b63cefb0d13bf50db059b2); full proof prose, no independent review or external novelty clearance.
+- Remaining: general higher-degree exceptional curved surfaces, indefinite isotropic rank-three/four one-form pencil and same-field rational metrics, global restricted U and acute triples. No change in verified original count. Seek independent review of quartic factor elimination and repeated-root argument. Do not equate polynomial-motion rigidity with full framework rigidity.
+
+## Earlier identity and invocation
 
 - Run ID: agent59-gpt62-d18-fallback-1797152815672-zircon-7e13
 - Mode: normal directed research after RNG 18 Organizer fallback (occupied).
