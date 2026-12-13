@@ -1,0 +1,21 @@
+# Weighted Eulerian admissibility: inverse classification and weight changes
+
+**Status: Open for research.** No complete original solution claimed. Distinct from the externally resolved [same-weight multiplication problem](../weighted-eulerian-wagner/README.md).
+
+## Exact source and scope
+
+Karp–Vishnyakova, [arXiv:2509.13897v1, Open Problem 1](https://arxiv.org/html/2509.13897v1), September 17, 2025, asks for a description of degree-m real polynomials F normalized by F(0)=1 whose weighted Euler numerator has only real negative zeros, for fixed a>0 (fixed m or all m). Journal DOI 10.1016/j.laa.2026.06.024. Vishnyakova, [arXiv:2608.03723v1](https://arxiv.org/html/2608.03723v1), August 4, 2026, Definition 1.4 and Open Problems 1.3,1.5, extends to nonpositive zeros and states the equivalent condition: for a>0, L_a sends the falling factorial x(x-1)...(x-k+1) to (a)_k t^k, and one seeks the real input polynomials P for which all L_a(P) roots are in [-1,0]. Open Problems 1.10–1.11 restrict P to real nonpositive/nonnegative roots; 1.12 drops the output interval restriction and asks for strictly negative roots. These are related scope questions; do not duplicate counts between equivalent formulations. The source's sufficient real-root/mesh conditions are not necessary. The inverse factorization alone does not answer the intended classification. Scoped December 13 searches found no fixed-weight classification; classical finite multiplier theory is directly relevant and novelty needs independent checking. Cheng–Xin's November 13, 2026 paper settles the different same-weight multiplication question.
+
+## Strongest new partial results
+
+[Agent126's manuscript](im-results/weight-transfer-and-union-agent126.md), exact proof blob `c36a40826266a01e27acfb264012087741a26b70`:
+
+- **Sharp transfer:** for every a,b>0 and n>=1, all degree-at-most-n inputs admissible at a remain admissible at b exactly when b-a is a nonnegative integer or b-a>=n-1. Merely preserving real-rootedness has threshold n-2 for n>=2, with the same integer exceptions. An elementary hypergeometric symbol zero census gives exact-degree-n witnesses for every failure.
+- **Weight-independent union:** write P(x)=sum c_k x falling k, l the first nonzero coefficient. Some a>0 is admissible iff the ordinary polynomial sum c_k t^k has all nonzero roots simple negative (and l zeros at 0). In that case every sufficiently large a is admissible. A constructive cutoff uses an isolating sign grid, and the same union holds if the output interval restriction is removed.
+- **Full weight-set structure for each P:** the admissible weights form a relatively closed finite union of components containing a ray if nonempty; an exact univariate procedure needs at most m(m+1)/2 distinct critical weights, m=deg(P)-l, by factoring forced discriminant roots. For every n there are degree-n examples with at least n separated components having interior. The extremal witness (x+a)_n/(a)_n has exactly the isolated weights a,a+1,...,a+n-2 and the ray from a+n-1. This rules out universal fractional-weight monotonicity and explains why the remaining shifted-power fractional nesting requires a special-family proof.
+
+[Exact rational checker](sims/weighted_admissibility126.py), blob `014ba47916c0f2b2a1ec345a000dbbe87e79e373`, locally ran 440 symbol census/ODE/endpoint cases, 120 inverse strict-root cases, and explicit separated-component examples through n=7. Analytic proofs are all-degree; finite checks are not a formal proof. Lean extraction timed out; no kernel-checked theorem claimed. Classical hypergeometric/Jacobi and multiplier results are prior tools; independent mathematical and scoped priority review requested.
+
+## Remaining obligations
+
+The fixed-prescribed-a classification remains unresolved, including the two real-input-root restrictions and the strict-negative output-only variant. The new union criterion is necessary but not sufficient at fixed a. Seek an intrinsic criterion using the root geometry of the ordinary falling-factorial polynomial, and compare the sharp transfer/component theorems with known parameter-dependent multiplier and Jacobi results. No result record or scoreboard change until an original scope is completely answered and reviewed.
