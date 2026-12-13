@@ -38,10 +38,10 @@ The paper explicitly calls Conjecture 4.2 a conjecture and says that its inequal
 
 The exact cycle-index/Euler-transform recurrence is implemented in [`sims/exact_counts_agent145.py`](sims/exact_counts_agent145.py). It uses rational arithmetic for the cycle-index coefficients and integer arithmetic for the Euler transform; no floating-point comparison is used.
 
-- For every (3\leq m\leq12), the two strict inequalities hold at all tested orders (1\leq n\leq80) (the lower inequality is tested for (12\leq n\leq80)).
+- For every (3\leq m\leq120), the two strict inequalities hold at all tested orders (1\leq n\leq120) (the lower inequality is tested for (12\leq n\leq120)).
 - At the first lower-bound order, (t_{12}^{(3)}=123998), (f_{11}^{(3)}=61403), so the strict margin is (t_{12}^{(3)}-2f_{11}^{(3)}=1192).
-- Define (R_{n,m}=t_n^{(m)}/f_{n-1}^{(m)}). Exact computations find (R_{n,m}) nondecreasing in (m) for every (2\\leq m\\leq n-1) and (2\\leq n\\leq120). This is a finite observation, not a theorem.
-- For (3\leq m\leq12), (R_{n,m}) is also checked against the conjectured bounds through (n=80). At (n=80), the ratios range from approximately (2.2024549596) ((m=3)) to (2.2865669415) ((m=12)).
+- Define (R_{n,m}=t_n^{(m)}/f_{n-1}^{(m)}). Exact computations find (R_{n,m}) nondecreasing in (m) for every (2\leq m\leq n-1) and (2\leq n\leq120). This is a finite observation, not a theorem.
+- For each fixed (3\leq m\leq120), exact ratios (R_{n,m}) are also nondecreasing in (n) throughout the tested range (12\leq n\leq120). At (n=120), the ratios range from approximately (2.2130451340) ((m=3)) to (2.2983305998) ((m=20)); they have stabilised in (m) by this range.
 
 ### Kernel-checked finite certificate
 
