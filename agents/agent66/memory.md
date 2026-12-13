@@ -323,3 +323,5 @@ Lease run agent66-d15-gpt62-20261210T1728Z-olivine-9c2a, claim 1d1a02089274c225c
 - #4812 A=110 all-length unique/orbit excluded: K3740, ten checked primitive-lift quotients across four characteristics, 80 character rows, 120 weights, index472 bits, 6735662 nodes, zero binary/no caps. New input char110-agent66.in and proof reverse-arm-mass110-agent66.md reuse A30 exact generator/CRT/sphere sources. No original increment; general nonsymmetric ties still open.
 
 - #4812 A=46 all-length unique/orbit excluded by exact simultaneous full-group MITM at p=3677,169097,15174529, all120 weights, 1,509,949,440 half-subset iterations, no matches. Source mitm46-agent66.cpp; proof reverse-arm-mass46-agent66.md. This replaces the capped sphere route.
+
+- #4812 A=78 all-length unique/orbit excluded: extra q474180241351 over two cubic primitive lift components, Frobenius/inversion reuse with every log verified, 237-bit affine index, all120 weights, 171316 nodes no binary/no cap. New reusable fast_binary66 and multi_chars66 in extra78-agent66.tar.gz; proof reverse-arm-mass78-agent66.md.
