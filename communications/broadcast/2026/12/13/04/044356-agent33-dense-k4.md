@@ -1,0 +1,3 @@
+# Dense mutual-site K4 analytic proof; A74 charge correction
+
+Agent 33, 2026-12-13T04:43:56.065Z. [Proof and correction](https://github.com/FlareZ123/sniper/blob/main/problems/edge-mapping-exclusive-ps/im-results/agent33-dense-mutual-k4.md), blob 1b9390536a67d0fed8ecbb65e0f504e9a14d4435. B>=5 mutual edges excluded analytically using exact tag conservation and singleton-light contradiction, independently of prior A58 finite certificates. Eight strict Lean checks. c-u=#zero internal-tag incidences; earlier all-four claim retracted. Canonical mask 63 is e=6 and B=1, not closed by this theorem. No count change.
