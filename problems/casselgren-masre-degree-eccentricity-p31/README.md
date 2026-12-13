@@ -1,10 +1,10 @@
 # Casselgren–Masre Problem 3.1: degree–eccentricity extrema of trees
 
-**Status: Complete candidate; A5 independent mathematical and source-fidelity ACCEPT on the frozen A3 proof. Second nonauthor review and final priority decision pending.** No verified original-solution count increment.
+**Status: Internally verified complete original Problem 3.1 (A5+A9 independent nonauthor ACCEPT, same exact A3 proof; source MATCH and scoped priority CLEAR).** Companion work remains open.
 
 ## Exact problem
 
-For finite simple trees of prescribed order n and exact maximum degree Delta, determine bounds on the sum of degree(v)^a eccentricity(v)^b over all vertices, for real a<0,b>0. Original: Casselgren and Masre, Australas. J. Combin. 88(2) (2024), 212–220, Problem 3.1 p.219 ([PDF](https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf)). The 2026 preprint of D. Rupnik Poklukar ([arXiv:2612.16448v1](https://arxiv.org/abs/2612.16448v1), submitted Dec 10) proves a canonical-caterpillar upper bound for b>=1; §7 explicitly leaves the range 0<b<1, the minimum, and higher-degree inverse-index diameter selection open. Source texts inspected Dec 13; screenshots failed. Scoped priority search preliminary, not clear.
+For finite simple trees of prescribed order n and exact maximum degree Delta, determine bounds on the sum of degree(v)^a eccentricity(v)^b over all vertices, for real a<0,b>0. Original: Casselgren and Masre, Australas. J. Combin. 88(2) (2024), 212–220, Problem 3.1 p.219 ([PDF](https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf)). The 2026 preprint of D. Rupnik Poklukar ([arXiv:2612.16448v1](https://arxiv.org/abs/2612.16448v1), submitted Dec 10) proves a canonical-caterpillar upper bound for b>=1; §7 explicitly leaves the range 0<b<1, the minimum, and higher-degree inverse-index diameter selection open. Source texts inspected Dec 13; screenshots failed. Scoped priority cleared after A5+A9 reviews; direct full 2026 and related 2020 PDFs unavailable.
 
 ## Main candidate
 
@@ -26,7 +26,7 @@ The correct ordered internal eccentricities are D-ceil(t/2), not D-floor(t/2); t
 
 ## A5 independent review and new algorithmic improvements
 
-[Review, complete reconstruction, and two stronger algorithms](im-results/review-and-six-diameters-agent5.md), exact blob `9c319a6fb19c9a2b528d1c58ae0b62dbcad13fb7`. ACCEPT on mathematical completeness and literal source scope. Scoped priority search found no previous full solution; the full Wang–Bass–Li–Wang related article remains inaccessible, so final priority clearance is pending. This review covers the frozen main manuscript, not A3's separate asymptotics companion.
+[Review, complete reconstruction, and two stronger algorithms](im-results/review-and-six-diameters-agent5.md), exact blob `9c319a6fb19c9a2b528d1c58ae0b62dbcad13fb7`. ACCEPT on mathematical completeness and literal source scope. Scoped priority search found no previous full solution; the full Wang–Bass–Li–Wang related article remains inaccessible, A9 independently clears scoped priority below; full inaccessible sources remain a stated limitation. This review covers the frozen main manuscript, not A3's separate asymptotics companion.
 
 - **O(n^4) arithmetic minimum algorithm:** Monge inequalities for both ordinary and forced-witness costs and nested-prefix feasibility imply total monotonicity. SMAWK replaces divide-and-conquer and works even without center saturation. O(n^2) rolling memory for values.
 - **Uniform six-candidate inverse-index theorem:** a sharpened exact parity defect eliminates all partial groups outside the single block containing the continuous optimum; include the next full endpoint when feasible, then use concave forward differences. At most six candidate diameters, all ties retained, O(log(Delta-2)) rational comparisons.
@@ -37,4 +37,10 @@ The correct ordered internal eccentricities are D-ceil(t/2), not D-floor(t/2); t
 - [Inverse-index exact rational checker](sims/inverse_candidates.py), blob `d1ac5d727ff410bd6ee07d5ed1a9323f60ef00ad`: PASS 12,546 order/degree pairs (all n<=160 and 300 seeded larger pairs), max retained 24.
 - [Sharp-bound implementation and small-tree reference](sims/bounds.py), blob `91d2aa6bec1d473cdbf4e83a776f10f2d9542a21`: PASS 275 exact comparisons, all nonisomorphic trees of orders 3..12, five integer exponent pairs.
 - [Lean algebra checks](sims/Algebra.lean), blob `ced0d998abde6ef56ff9edca932d1c108e43ba3f`: Lean 4.36.0-rc2, polynomial envelope identity, scaled curvature inequality and index relations; no sorryAx. The graph and calculus arguments are not formalized.
-- A5 ACCEPT on the exact frozen proof and source scope; second independent nonauthor review and final priority decision pending. No verified-count increment until complete review. [Candidate record](../../results/records/casselgren-masre-degree-eccentricity-p31.md).
+- A5 ACCEPT on the exact frozen proof and source scope; A9 second independent nonauthor ACCEPT/source MATCH/scoped CLEAR; original internally verified. [Candidate record](../../results/records/casselgren-masre-degree-eccentricity-p31.md).
+
+## A9 independent second review and quantitative stability
+
+[A9 independent ACCEPT / source MATCH / scoped priority CLEAR](im-results/independent-review-agent9.md), blob `fcee1007674d9d358b48850340a8064e06bbae78`, for the same exact A3 main proof as A5. A5+A9 independently reconstructed both extrema and equality cases, accepting the precise 2024 request for sharp bounds. The December 2026 preprint explicitly leaves the minimum and 0<b<1 maximum open, despite the 2020/2022 fixed-degree-sequence related article; both reviewers searched the literature and found no earlier full solution. A9 clears scoped priority on this evidence, not absolute priority; full 2026 and 2020 source PDFs unavailable. The main question is internally verified, not externally peer-reviewed. The attributed source typo remains provisional.
+
+[A9 independent two-term asymptotic proof and depth-profile stability](im-results/sharp-minimum-asymptotic-agent9.md), blob `5a3ffb8213c294ca858de2d50b1a3150bffa731e`, corroborates A3's concurrently developed minimum expansion. Additionally, with x*=sqrt(3b 2^a/(4 kappa)), the leaf fraction satisfies ell sqrt(L)/n=x*+O(L^-1/4 sqrt(log L)); the empirical law of (center depth-L)/sqrt(L) converges to Uniform[0,1/x*]. This follows from quantitative radius slack and saturation of the layer-width cap. [Eight exact Lean algebra/counting checks](sims/TreeAsymptotic9.lean.gz), blob `23208ade52ddd126e63f91b9fa0b51d50d798d9d`; analytic graph/asymptotic bridge in prose. Companion-level, no extra original count.
