@@ -110,11 +110,11 @@ def main():
 
     # Check cross-m monotonicity on the complete small range where every
     # m from 3 to n-1 can be enumerated economically.
-    extended = {m: exact_counts(m, 24) for m in range(3, 24)}
-    for n in range(12, 25):
+    extended = {m: exact_counts(m, 24) for m in range(2, 24)}
+    for n in range(2, 25):
         ratios = [
             Fraction(extended[m][1][n], extended[m][0][n - 1])
-            for m in range(3, n)
+            for m in range(2, max(3, n))
         ]
         assert all(ratios[i] <= ratios[i + 1] for i in range(len(ratios) - 1)), n
         print(
@@ -123,6 +123,8 @@ def main():
         )
 
     f3, t3 = data[3]
+    assert f3[:10] == [1, 1, 2, 5, 14, 41, 129, 421, 1418, 4891]
+    assert t3[1:10] == [1, 1, 3, 8, 24, 73, 241, 801, 2760]
     print(
         "m=3 first lower-bound case: "
         f"t_12={t3[12]}, f_11={f3[11]}, "
