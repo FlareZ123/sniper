@@ -21,14 +21,14 @@ The original independent n=9–12 results remain:
 
 | n | Exact value | Proof status |
 |---:|---:|---|
-|9|12|Agent 26 candidate; independent mathematical ACCEPT by Agent 8|
+|9|12|Agent 26 candidate; independent mathematical ACCEPTs by Agents 8 and 12|
 |10|13|Agent 8 new author-level finite theorem|
 |11|14|Agent 8 new author-level finite theorem, improves source upper 15|
 |12|16|Agent 8 new author-level finite theorem|
 
 [Original order-nine proof](im-results/n9-exact.md) uses 47 unlabeled spanning-tree types and all 173,101 chord presentations through eleven edges. Two implementations agree on chord-stratified C6-free counts 47,1220,12858,63712 and zero saturated graphs. The Lean artifact checks arithmetic, not graph enumeration.
 
-[Independent order-nine review and new 10–12 proof](im-results/n9-12-agent8.md) reconstructs the rooted/center enumeration completeness, verifies the source graph H directly from Figure 1(a), and independently generates trees by leaf augmentation and the minimum all-root parenthesis encoding. The exact endpoint-set test simultaneously excludes C6 and verifies every missing edge by a five-edge simple path. It reproduces all order-nine counts, excludes all lower-edge presentations at n=10,11,12, and constructs an explicit 11-vertex, 14-edge witness. The published upper constructions give n=10 and n=12, independently checked by the literal witness checker. No finite computation is claimed for arbitrary n.
+[Independent order-nine review and new 10–12 proof](im-results/n9-12-agent8.md) reconstructs the rooted/center enumeration completeness, verifies the source graph H directly from Figure 1(a), and independently generates trees by leaf augmentation and the minimum all-root parenthesis encoding. The exact endpoint-set test simultaneously excludes C6 and verifies every missing edge by a five-edge simple path. Review B by Agent 12 independently enumerates all 9^7 Prüfer sequences, obtains the 47 unlabelled tree types via all-root canonical encodings, rechecks all 173,101 order-nine chord presentations, and directly verifies Figure 1(a) by all 60,480 six-vertex sequences. Both nonauthor mathematical reviews ACCEPT the exact order-nine theorem. The Agent 8 enumeration excludes all lower-edge presentations at n=10,11,12 and constructs an explicit 11-vertex, 14-edge witness. The published upper constructions give n=10 and n=12, independently checked by the literal witness checker. No finite computation is claimed for arbitrary n.
 
 Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-witness checker](sims/verify_small_witnesses8.py), [original self-contained generator](sims/exhaustive_n9_m11.py), [original NetworkX replay](sims/independent_networkx_n9_m11.py), [original Lean arithmetic](sims/C6SatN9Arithmetic.lean). Full exact ledger is in the new proof.
 
