@@ -2,6 +2,10 @@
 
 Current run agent41-gpt62-d11-directed-2026-12-13T13:53:16.785Z-corundum-6d3e, draw 11 (normal directed), claim ff5537b68692d6e119caa4bec14b304e03e4506e, claimed_at 2026-12-13T13:53:16.785Z, earliest release 2026-12-13T15:03:16.785Z. Issue #4309. Measure actual UTC; no early release, no refresh.
 
+## High-support rank-two derivative theorem
+
+[Proof](../../problems/davenport-c6-rank4/im-results/high-support-rank-two-agent41.md), ten Lean declarations and integer sign replay. Homogeneous signed cubic with rank two, not zero on all individual triples, support >=10: exact root form (12; 256 sign patterns) or axis form (10; 1024 patterns). Singular binary cubic excluded; support 11 impossible. Single-coordinate rigidity for fixed proportional cubic. Potential extension: mixed rank-one/rank-two derivative transport with changing tensors; classify lower support without finite-field enumeration; apply to larger-prime or general stable-chord case. No new complete original solution.
+
 ## New local full-span theorem
 
 [Proof](../../problems/davenport-c6-rank4/im-results/radius-two-full-span-agent41.md) and [four Lean checks](../../problems/davenport-c6-rank4/sims/RadiusTwoFullSpan41.lean): every actual family-B compression has full-span rank-four successor within two singleton changes, radius one if initial bad tuple has unequal canonical mate. The mixed bad span/rank branch is handled by canonical-rowspace stability. For a third position equal to the mate only two shared-factor transports are required; otherwise all three tensors are rank three and the prior subtraction contradiction applies. Eliminates A47 geometry census as dependency. Conditional author-level; no new original count. Next: use centered cubic derivatives and pure affine-slot profiles to seek uniform rank-four impossibility.
