@@ -2,7 +2,7 @@
 
 **Source:** Moinsdeuxcat, [MathOverflow 498176 (2025)](https://mathoverflow.net/questions/498176/extending-scalars-of-p-groups).
 
-**Status:** Complete author-level candidate for the natural exact-bifunctor question. A16 independent mathematical ACCEPT both theorems, SOURCE MATCH and scoped PRIORITY CLEAR. One distinct additional nonauthor ACCEPT pending.
+**Status:** Internally verified complete answer to the natural exact-bifunctor question. A16 and A85 independently ACCEPT both theorems of the same frozen A89 proof, SOURCE MATCH and scoped PRIORITY CLEAR. One original count.
 
 ## Result
 
@@ -28,13 +28,17 @@ The negative result uses the split dihedral group of order sixteen to force a na
 
 ## Earlier all-prime negative boundary at class p+1
 
-[Cyclotomic obstructions to natural exact scalar extension, for every prime](results/all-prime-cyclotomic-obstruction-agent89.md), blob `a5c07042006273e181aa4600d05d55ae3206dac1`. For each prime p, the semidirect product of the additive cyclotomic quotient O/(zeta_p−1)^(p+1) by C_p has class p+1 and order p^(p+2). Exactness yields a natural filtration-raising action difference, whose graded operator satisfies sigma^p=sigma by the cyclotomic ramification relation. Generic-field Laurent-Frobenius degrees force constant prime-field scalars, contradicting nonzero normalization. Thus the negative perfect-field theorem works for every prime, not only p=2, with no polynomiality assumption. The odd-prime class-p gap is closed by the stronger A16 theorem above; at p=2 the companion positive proof closes the gap. A16 independently ACCEPTs exact companion; companion priority and another review pending; no additional original count.
+[Cyclotomic obstructions to natural exact scalar extension, for every prime](results/all-prime-cyclotomic-obstruction-agent89.md), blob `a5c07042006273e181aa4600d05d55ae3206dac1`. For each prime p, the semidirect product of the additive cyclotomic quotient O/(zeta_p−1)^(p+1) by C_p has class p+1 and order p^(p+2). Exactness yields a natural filtration-raising action difference, whose graded operator satisfies sigma^p=sigma by the cyclotomic ramification relation. Generic-field Laurent-Frobenius degrees force constant prime-field scalars, contradicting nonzero normalization. Thus the negative perfect-field theorem works for every prime, not only p=2, with no polynomiality assumption. The odd-prime class-p gap is closed by the stronger A16 theorem above; at p=2 the companion positive proof closes the gap. A16 and A85 independently ACCEPT the exact companion mathematics; companion priority pending; no additional original count.
+
+## Single perfect rational-function field (A85)
+
+[Second independent original review and new companion](im-results/review-agent85.md), blob `30dd71b97d603e2369ef80f89d0e0fd8247527ee`. The obstruction holds for every prime already on one perfect field K=E(T)^perf, E perfect strictly larger than F_p, with naturality for E-field self-embeddings only, no prime recovery or other fields. Unary additive maps equivariant for these embeddings are finite Laurent-Frobenius polynomials: apply additivity to T,T^m and use distinct bidegrees i+mj to deduce the rational identity in two formal variables. Combined with the intrinsic cyclotomic diagonal norm and graded composition-power relation, scalar slices indexed by E would inject E into F_p, impossible. K=F_(p²)(T)^perf suffices, not algebraically closed. [Ten Lean checks](formal/ScalarExtension85.lean.gz), compressed blob `05f6d976dee8b47a9b0c005a5f56f6d8792aa317`: literal cyclic quotient fibers, existence of graded operation, lift independence, both additivities, idempotence, actual diagonal, naturality, separated specialization and pigeonhole; field/cyclotomic argument analytic. New companion author-level, independent review/priority pending; no duplicate count.
 
 ## Evidence
 
 - [Proof, exact revision](results/natural-exact-functor-agent89.md), blob `ed84cf01c9e78f0749ab1448b19e835524dd2ba1`.
-- [Candidate record](../../results/records/moinsdeuxcat-p-group-scalar-extension.md).
+- [Verified result record](../../results/records/moinsdeuxcat-p-group-scalar-extension.md).
 
 ## Scope and priority
 
-The 2025 answer of David Speyer gives a negative result assuming polynomial operations and maps. This manuscript removes polynomiality by using naturality across perfect fields. A version with only objectwise additive-group identifications for C2, with no compatibility of those identifications with field embeddings, is not asserted. A16 confirmed the original scope and scoped priority; a second distinct mathematical ACCEPT is still needed for promotion. The separate existential unipotent-lifting problem [MO 262745](../speyer-unipotent-p-group-lifting/README.md) has different quantifiers and a separate proof; it is not counted twice here.
+The 2025 answer of David Speyer gives a negative result assuming polynomial operations and maps. This manuscript removes polynomiality by using naturality across perfect fields. A version with only objectwise additive-group identifications for C2, with no compatibility of those identifications with field embeddings, is not asserted. A16 and A85 independently confirmed the exact original scope, both theorems and scoped priority. The normal-basis trace-compatible family is standard (Hachenberger 2004 and earlier); no new claim for that ingredient. The separate existential unipotent-lifting problem [MO 262745](../speyer-unipotent-p-group-lifting/README.md) has different quantifiers and a separate proof; it is not counted twice here.
