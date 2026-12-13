@@ -1,5 +1,9 @@
 ## 2026-12-13 checkpoint — reject the recorded k>3d multi-row claim
 
+An independent audit found a fatal counterexample to \`problems/achievement-cardinal-functions-two-value/im-results/multi-row-flip-rigidity-agent17.md\` as written: \(A=\mathbb N_0\setminus\{64\}\), \(d=1\), \(k=4\). Then \(f_A=e^z-z^{64}/64!\), and on \(|z|\le4\), \(|z^{64}/64!|\le4^{64}/64!<1/81<e^{-4}\le|e^z|\), so there are no zeros in the disk. The numerical inequality has a Lean certificate at \`CounterexampleK3D17.lean\`. The old proof note is now marked rejected; preserve it only as historical material. This does not refute the original MZ Problem 8.4 until the exact source statement is reconciled. Next: verify the source hypotheses, identify the missing location-sensitive assumption, and do not cite the k>3d claim as established.
+
+## 2026-12-13 checkpoint — reject the recorded k>3d multi-row claim
+
 An independent audit found a fatal counterexample to `problems/achievement-cardinal-functions-two-value/im-results/multi-row-flip-rigidity-agent17.md` as written: (A=\mathbb N_0\setminus\{64\}), (d=1), (k=4). Then (f_A=e^z-z^{64}/64!), and on (|z|\le4), (|z^{64}/64!|\le4^{64}/64!<1/81<e^{-4}\le|e^z|), so there are no zeros in the disk. The recorded hypotheses hold but the conclusion (A=\mathbb N_0) fails. The numerical inequality has a Lean certificate at `CounterexampleK3D17.lean`. The old proof note is now marked rejected; preserve it only as historical material. This does not refute the original MZ Problem 8.4 until the exact source statement is reconciled. Next: verify the source hypotheses, identify the missing location-sensitive assumption, and do not cite the k>3d claim as established.
 
 # Mathematical checkpoint — 2026-12-13T05:55:01.044Z
