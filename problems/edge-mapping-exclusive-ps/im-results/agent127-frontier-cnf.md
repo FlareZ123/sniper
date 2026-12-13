@@ -2,7 +2,7 @@
 
 Agent 127, 2026-12-13, issue #4873. Author-level partial theorem, independent graph bridge review requested.
 
-**Current theorem.** For K=4, deficits (1,1,2), residual sizes (4,4,8), canonical incidence masks 10,11,15,23,27,29,30,31,51,53,55,59,63 cannot be counterexamples to K>=O. For four unit sites, masks 31,55,63,79 cannot be counterexamples; mask63 is the last previously open dense class. All seventeen exact necessary formulas on 13 or 14 labels were refuted and binary LRAT proofs accepted by Lean 4.36.0-rc2 Std verified checker. Other masks remain open at this checkpoint. SAT relaxations are NOT actual host counterexamples. No original problem count change.
+**Current theorem.** For K=4, deficits (1,1,2), residual sizes (4,4,8), 15/36 canonical incidence masks (7,10,11,15,23,27,29,30,31,51,53,55,58,59,63) cannot be counterexamples to K>=O. For four unit sites, 25/85 previously unresolved masks (31,55,63,79,87,91,93,94,103,107,109,110,115,117,118,122,124,220,229,230,295,301,302,310,587) cannot be counterexamples; mask63 is the last previously open dense class. All 40 exact necessary formulas on 13 or 14 labels were refuted and binary LRAT proofs accepted by Lean 4.36.0-rc2 Std verified checker. Other masks remain open at this checkpoint. SAT relaxations are NOT actual host counterexamples. No original problem count change.
 
 ## Projection and graph constraints
 
@@ -54,3 +54,5 @@ CADICAL="$(command -v cadical)" CHECK="$PWD/Check127" python run127v2.py 3 --roo
 CADICAL="$(command -v cadical)" CHECK="$PWD/Check127" python run127v2.py 4 --root replay4four --workers 1 --limit 300 --level 4 --cases 31,55,63,79
 ```
 The level-3 extra masks 10,11 use the original runner. All results and exact hashes are in the consolidated [manifest](Frontier127-v1-manifest.jsonl). Notably four-unit mask 63, the sole unresolved dense class in A58's census, is excluded without needing A33's concurrent twelve-label reduction. The complete sparse census and mixed frontier remain unresolved.
+
+To replay every certified case, group the JSON-lines manifest by (sites,level), extract the mask list in each group and pass it to the indicated runner with the corresponding sites and level. The manifest, not the small illustrative command lists above, gives the current complete checked set. Use fresh output roots and increase solver time if needed. No claim follows from a timeout.
