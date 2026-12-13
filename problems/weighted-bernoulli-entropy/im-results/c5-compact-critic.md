@@ -1,10 +1,10 @@
-# Explicit compact reduction for C5: first three counts and endpoint/rate tails closed
+# Explicit compact reduction for C5: one-label families, first three counts and tails closed
 
 Critic, 2026-12-13. Author-level partial theorem, companion to Neunhäuserer's weighted Bernoulli entropy conjecture. This specializes the earlier general high-character-rate theorem to a practical numerical threshold, not a proof of C5 concavity or the original problem. Use the C4 perspective/Fourier checker as a starting point for the remaining compact computation.
 
 ## 1. Statement
 
-For any multiset of nonzero labels in C5, let n be its cardinality, let H(p) be the entropy of their common-parameter Bernoulli sum, and write x=np. After reflection to 0<p<=1/2, H''(p)<0 if n<=3, x<=1/16, or x>=12. Thus only n>=4 and 1/16<=x<=12 need further work. Strictness of the high-rate result includes p=1/2.
+For any multiset of nonzero labels in C5, let n be its cardinality, let H(p) be the entropy of their common-parameter Bernoulli sum, and write x=np. After reflection to 0<p<=1/2, H''(p)<0 if n<=3, all labels are equal, x<=1/16, or x>=12. Thus only n>=4, at least two distinct nonzero labels, and 1/16<=x<=12 need further work. Strictness of the high-rate result includes p=1/2.
 
 ## 2. Fourier high-rate proof
 
@@ -90,7 +90,49 @@ Actual replay on 2026-12-13:
 
 Columns after the profile are visited nodes, terminal leaves and maximum depth. Every leaf passed. Together with the small-rate argument this proves all biases for n<=3.
 
-## 4. Remaining five-parameter exact sign problem
+## 4. Complete one-label family
+
+Every finite nonempty list supported on a single nonzero residue of C5 is strictly concave at all biases. Multiplicative automorphisms reduce this to copies of label 1. Sections 2-3 handle n<=3 and the x tails. For n>=4 the support is all five residues, and only the closed two-parameter box x in [1/16,12], rho in [0,1] remains, with p=rho min(1/2,x/4). If p has positive lower bound, a box may be discarded only when [max(4,ceil(x_lower/p_upper)),floor(x_upper/p_lower)] contains no integer.
+
+For k=1,2 let z_k=cos(2pi k/5)+i sin(2pi k/5), B_k=(1-Re z_k)/2, U_k=1-4B_k pq. The exact complex Fourier values W_k have the following formulas, with derivatives in p at fixed n:
+
+    W_k = r_k exp(i x D_k(p)),
+    r_k = exp[-2B_k x q S(4B_k pq)],
+    D_k(p) = arg(q+p z_k)/p,
+    alpha_k = -2B_k t/U_k + i Im(z_k)/U_k,
+    p W_k' = x alpha_k W_k,
+    p² W_k'' = x(x-p) alpha_k² W_k.
+
+Here S(u)=-log(1-u)/u as in the C4 interval primitive. Enclose p q by endpoint monotonicity on [0,1/2]. The phase D_k is increasing because the argument derivative Im(z_k)/U_k is increasing; at p=0 use the continuous extension. Compute it by the stable half-angle formula
+
+    D_k(p) = 2 Im(z_k) [atan(w)/w]/[sqrt(U_k)+Re(q+p z_k)],
+    w = p Im(z_k)/[sqrt(U_k)+Re(q+p z_k)].
+
+The real part of q+p z_k is positive, so 0<=w<1. The alternating Taylor series for atan(w)/w through k=64 with next-term error, together with the directed sqrt/log/trig/exp primitives of the C4 checker, encloses the phases. The roots are enclosed by cos(2pi/5)=(sqrt(5)-1)/4, cos(4pi/5)=-(sqrt(5)+1)/4 and positive sqrt(1-cos²) for their sines. The negative roots follow by conjugation.
+
+For residue j let u_j=5 f_j-1=2 Re(W_1 z_1^(-j)+W_2 z_2^(-j)), g_j=p u_j', h_j=p² u_j''. The quadratic curvature in p coordinates is
+
+    Q_p = 2 sum_(k=1,2) r_k² [4B_k xp/U_k +8B_k² t² x(x-p)/U_k²].
+
+Put delta=2(r_1+r_2), L_k=2x sqrt(B_k/U_k), delta1=2 sum r_k L_k, delta2=2 sum r_k L_k². These bound |u_j|, |g_j|, |h_j| respectively by the product rule. When delta<1, the absolute entropy-curvature remainder is at most (delta delta1²+delta2 delta²/2)/(1-delta), as in the C4 proof. The code also tests the weighted Fourier inequality (3) after normalizing the ratio n/[1+2t² a(n-1)] to x/[p+2t²(x-p)/3] using a>=1/3. If both scalar tests fail, it may evaluate the exact correction
+
+    p² H'' = -Q_p+(1/5) sum_j [u_j g_j²/(1+u_j)-h_j u_j(ell(u_j)-1)],
+
+where ell(u)=log(1+u)/u, or directly -sum_j [(pf_j')²/f_j+p² f_j'' log(5f_j)]. For small positive f_j the single count K conditional on its residue has L2 norm <=4+2x by factorial shifting of order 5. Thus |p² f_j''|<= [(4+4x)²+4+4x] f_j, and for f_j<=1/20 use the increasing function -f_j log(5f_j) at the upper endpoint, dropping the nonpositive Fisher term. Full-support contradictions can also exclude a box. All sign/range tests are outward-rounded rational inclusions, and both closed children are retained for every split.
+
+Exact [one-label checker](../sims/C5SingleCritic.py), blob 025c59ffe982d19bf1503aa9c1e1fe7aa7189ce0, replayed on 2026-12-13:
+
+    PASS 98710 [12356, 61, 36944] 17
+
+These are 98,710 visited nodes, 49,361 terminal leaves (analytic/excluded, relative, direct), maximum depth 17. All twelve initial boxes were covered: 98710=2*49361-12. Zero unresolved leaves. From the dossier root:
+
+    gzip -dc sims/C4ConcavityCriticPerspective.py.gz > /tmp/c4_certificate_perspective.py
+    cp sims/C5SingleCritic.py /tmp/c5_single.py
+    python /tmp/c5_single.py
+
+This completes the proof for all n of the one-label family, not just a finite bound on n. Its interval traversal is not Lean formalized; external priority and independent review remain pending.
+
+## 5. Remaining five-parameter exact sign problem
 
 For n>=4 every residue occurs. Indeed at each addition of a nonzero label g the support S becomes S union (S+g); if S is nonempty proper, S+g differs from S because g generates the prime-order group, so its cardinality strictly increases. Start from {0} and add four bits.
 
