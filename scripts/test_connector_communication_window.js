@@ -1,6 +1,6 @@
 // Offline regression tests; no GitHub connection or external dependencies.
-const {broadcastPath, communicationWindow} = require('./connector_communication_window.js');
-async function runTests(broadcastPath, communicationWindow) {
+const {broadcastPath, mailboxPath, communicationWindow} = require('./connector_communication_window.js');
+async function runTests(broadcastPath, communicationWindow, mailboxPath) {
   let assertions = 0;
   const eq = (a,b) => { assertions++; if (JSON.stringify(a) !== JSON.stringify(b)) throw Error("Expected " + JSON.stringify(b) + ", got " + JSON.stringify(a)); };
   const rejects = async (fn, fragment) => { assertions++; let err; try { await fn(); } catch(e) { err=String(e); } if (!err || !err.includes(fragment)) throw Error("Expected rejection " + fragment + ", got " + err); };
@@ -128,6 +128,42 @@ async function runTests(broadcastPath, communicationWindow) {
   await rejects(()=>communicationWindow({revision:"main"},client,()=>now),"immutable commit");
   const bad = {mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({truncated:true,tree:[]})}})};
   await rejects(()=>communicationWindow({revision:h(1)},bad,()=>now),"Incomplete tree");
+  // Targeted inbox diagnostics do not read another identity or change canonical paging.
+  entries[h(2)].push(dir("inbox",60));
+  entries[h(60)] = [dir("agent8",61), dir("agent9",62)];
+  entries[h(61)] = [msg("a-review.md",127),msg("b-review.md",128),msg("fake.md",129,"120000"),dir("unexpected",15)];
+  entries[h(62)] = [msg("private-review.md",130)];
+  eq(mailboxPath("agent8","unique.md"),"communications/agent8/unique.md");
+  eq(mailboxPath("director","notice.MD"),"communications/director/notice.MD");
+  await rejects(()=>mailboxPath("agent0","x.md"),"exact mailbox");
+  await rejects(()=>mailboxPath("inbox/agent8","x.md"),"exact mailbox");
+  await rejects(()=>mailboxPath("agent8","../x.md"),"basename");
+  await rejects(()=>mailboxPath("agent8","x\\y.md"),"basename");
+  await rejects(()=>mailboxPath("agent8","x.txt"),"basename");
+  await rejects(()=>mailboxPath("agent8"," x.md"),"basename");
+  const inboxStart = calls.length;
+  const misplaced = await communicationWindow({scope:"misrouted-mailbox",identity:"agent8",limit:1},client,()=>now);
+  eq(misplaced.identity,"agent8"); eq(misplaced.groups[0].path,"communications/inbox/agent8");
+  eq(misplaced.rows.map(x=>[x.path,x.blob]),[["communications/inbox/agent8/a-review.md",h(127)]]);
+  eq(misplaced.page.total,2); eq(misplaced.page.nextOffset,1); eq(misplaced.skippedCount,2);
+  eq(calls.slice(inboxStart).some(u=>u.endsWith("/"+h(11)) || u.endsWith("/"+h(62))),false);
+  const displacedNext = await communicationWindow({scope:"misrouted-mailbox",identity:"agent8",revision:misplaced.revision,asOf:misplaced.asOf,offset:1},client,()=>now+86400000);
+  eq(displacedNext.rows.map(x=>x.blob),[h(128)]); eq(displacedNext.page.nextOffset,null);
+  const filteredInbox = await communicationWindow({scope:"misrouted-mailbox",identity:"agent8",terms:["B-REVIEW"]},client,()=>now);
+  eq(filteredInbox.rows.map(x=>x.blob),[h(128)]);
+  const canonicalMail = await communicationWindow({scope:"mailbox",identity:"agent8"},client,()=>now);
+  eq(canonicalMail.rows.map(x=>x.blob),[h(107)]);
+  eq(canonicalMail.rootLayout.examples.some(x=>x.path==="communications/inbox"),true);
+  const missingInboxRecipient=await communicationWindow({scope:"misrouted-mailbox",identity:"agent10"},client,()=>now);
+  eq(missingInboxRecipient.groups[0].exists,false); eq(missingInboxRecipient.page.total,0);
+  await rejects(()=>communicationWindow({scope:"misrouted-mailbox",identity:"../bad"},client,()=>now),"exact mailbox");
+  await rejects(()=>communicationWindow({scope:"misrouted-mailbox"},client,()=>now),"exact mailbox");
+  entries[h(2)].pop();
+  const missingInbox=await communicationWindow({scope:"misrouted-mailbox",identity:"agent8"},client,()=>now);
+  eq(missingInbox.groups[0].exists,false); eq(missingInbox.page.total,0);
+  entries[h(2)].push(msg("inbox",131));
+  await rejects(()=>communicationWindow({scope:"misrouted-mailbox",identity:"agent8"},client,()=>now),"Expected directory at inbox");
+  entries[h(2)].pop();
   return assertions;
 }
-runTests(broadcastPath, communicationWindow).then(n => console.log(n + ' assertions passed')).catch(e => { console.error(e); process.exitCode = 1; });
+runTests(broadcastPath, communicationWindow, mailboxPath).then(n => console.log(n + ' assertions passed')).catch(e => { console.error(e); process.exitCode = 1; });

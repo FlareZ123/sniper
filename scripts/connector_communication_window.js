@@ -1,6 +1,7 @@
-// Optional read-only Code Mode helper; paste both functions into one execution.
+// Optional read-only Code Mode helper; paste all three functions into one execution.
 // text(await communicationWindow({terms:["review"]}));
-// For routing a new broadcast, call broadcastPath(uniqueFilename) inside the write execution.
+// For routing a new broadcast or mailbox message, call broadcastPath(uniqueFilename)
+// or mailboxPath(identity, uniqueFilename) inside the write execution.
 function broadcastPath(filename, now = Date.now()) {
   if (typeof filename !== "string" || !/^.+\.md$/i.test(filename) || /[\/\\\x00-\x1f\x7f]/.test(filename) || filename.trim() !== filename) throw Error("Use a unique Markdown basename, not a path");
   if (typeof now !== "number" || !Number.isFinite(now)) throw Error("Invalid UTC clock");
@@ -9,10 +10,18 @@ function broadcastPath(filename, now = Date.now()) {
   return "communications/broadcast/" + iso.slice(0, 13).replace(/[-T]/g, "/") + "/" + filename;
 }
 
+// Individual messages have no date buckets or intermediate inbox directory.
+function mailboxPath(identity, filename) {
+  if (typeof identity !== "string" || !/^(?:agent[1-9][0-9]*|director|critic|organizer)$/.test(identity)) throw Error("Use an exact mailbox identity");
+  if (typeof filename !== "string" || !/^.+\.md$/i.test(filename) || /[\/\\\x00-\x1f\x7f]/.test(filename) || filename.trim() !== filename) throw Error("Use a unique Markdown basename, not a path");
+  return "communications/" + identity + "/" + filename;
+}
+
 async function communicationWindow(options = {}, client = tools, clock = Date.now) {
   const {revision: requested, asOf: requestedTime, scope = "recent", identity, offset = 0, limit = 30, terms = []} = options;
-  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat", "misrouted-nested"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted, misrouted-flat or misrouted-nested");
-  if (scope === "mailbox" && (typeof identity !== "string" || !/^(?:agent[1-9][0-9]*|director|critic|organizer)$/.test(identity))) throw Error("Use an exact mailbox identity");
+  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat", "misrouted-nested", "misrouted-mailbox"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted, misrouted-flat, misrouted-nested or misrouted-mailbox");
+  const individual = scope === "mailbox" || scope === "misrouted-mailbox";
+  if (individual) mailboxPath(identity, "placeholder.md");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw Error("Use offset >= 0 and limit 1..50");
   if (!Array.isArray(terms) || terms.length > 8 || terms.some(t => typeof t !== "string" || !t.trim() || t.length > 128)) throw Error("Use up to eight nonempty literal path terms");
   if (offset > 0 && (!requested || !requestedTime)) throw Error("Continue with the original revision and asOf");
@@ -83,6 +92,11 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
   }
   if (scope === "mailbox") {
     collect(await descend(comm, identity), "communications/" + identity);
+  } else if (scope === "misrouted-mailbox") {
+    // Explicit, read-only recovery of one identity's notices under the forbidden
+    // intermediate inbox. Do not mix with canonical results or enumerate others.
+    const inbox = await descend(comm, "inbox");
+    collect(await descend(inbox, identity), "communications/inbox/" + identity);
   } else if (scope === "misrouted-flat") {
     // Direct ordinary Markdown files only. A basename date does not establish
     // an hour or publication chronology. Keep the existing scopes unchanged.
@@ -161,11 +175,11 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     }
   }
   if (offset > selected.length) throw Error("Offset exceeds matches in this snapshot");
-  return {revision, asOf, scope, ...(scope === "mailbox" ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(nestedScan ? {nestedScan} : {}),
+  return {revision, asOf, scope, ...(individual ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(nestedScan ? {nestedScan} : {}),
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ and hyphenated date directories under communications/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ and hyphenated date directories under communications/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
-if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};
+if (typeof module !== "undefined") module.exports = {broadcastPath, mailboxPath, communicationWindow};
