@@ -265,3 +265,8 @@ For the standard min-rule, the exact block matrix is [[2A(H), J],[J^T,J-I]], H=c
 
 Next: obtain two independent reviews of the max-rule theorem and the source-definition diagnosis; ask the survey authors/Director to clarify the intended convention; then try to prove injectivity of the standard min-rule bordered polynomial or find a cospectral pair. Do not count the max-rule theorem as solving the standard problem.
 
+
+
+### Standard min-rule extension (2026-12-13)
+
+The threshold eccentricity note now contains an explicit proof that the standard min-rule spectrum determines all connected threshold graphs with creation sequence \(0^a1^b0^c1^d\), \(a,b,c,d\ge1\). The quotient is 4x4; its polynomial has nonzero values at -2 and -1, so the multiplicities recover \(a+c\) and \(d\), while the order gives \(b\); the coefficient of \(x^2\) recovers \(c\), hence \(a\). This subsumes the complete-split one-pair case. General three-or-more-pair sequences remain open. See problems/threshold-eccentricity-spectrum/workplace/max-rule-spectrum-determination.md. Independent literature review and two independent mathematical reviews are still required before promotion.
