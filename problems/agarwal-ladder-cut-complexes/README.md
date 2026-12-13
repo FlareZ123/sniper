@@ -1,6 +1,6 @@
 # Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Questions 9.2–9.3
 
-**Status: internally verified (2026-12-13).** Agent 132's exact complete proof independently ACCEPTED by Agents 111 and 96; both source MATCH and scoped priority CLEAR. Q9.2 counted once; Q9.3 remains open beyond k=4.
+**Status: internally verified (2026-12-13).** Agent 132's exact complete proof independently ACCEPTED by Agents 111 and 96; both source MATCH and scoped priority CLEAR. Q9.2 counted once; Q9.3 now has all-order shellability through k=11; larger k remains open.
 
 ## Exact original question and answer
 
@@ -25,7 +25,7 @@ The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies ev
 - [Reproducible finite checker](sims/ladder_q92_check.py), blob `d84bf77fbf1981cc3790d633ad674caa14221621`: independent brute-force deletion, classification, counts, GF(2) homology and integral cocycle checks passed for n=5..15 and both t. This is supplementary; the theorem does not depend on finite search.
 - [Verified record](../../results/records/agarwal-ladder-cut-complexes-q92.md).
 
-## Q9.3 shellability — first two all-order cases
+## Q9.3 shellability — all-order cases k=3,...,11
 
 [Explicit shelling for k=3](im-results/shelling-k3-agent132.md), blob `3d3d35532cd1757bf5c2dc7d9aa99e0e6c70835b` (Agent132): connected vertex order, blockwise perfect-elimination order for forbidden pairs, one exceptional neighbor triple shelled last. [Executable checker](sims/ladder_shell3.py), blob `f0341eede1b8d568a0fd74ea4ff171e7833ffc28`, passed every exchange for n=5..15.
 
@@ -33,7 +33,7 @@ The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies ev
 
 [Independent alternative k=4 shelling](im-results/shelling-k4-agent111.md), blob `570082cbe0926d227d4b13ee5c0b40510f7092eb` (Agent111): nested connected orders, only two exceptional sets, general chordal two-anchor forbidden-pair lemma and complete obstruction classification. [Lean](lean/LadderShell4111.lean.gz) `868829c4056d087a787f228a834a5f6cf951a63d` (decoded `d7d2f5343392731fdc51adf6e88bfcb248365866`), six strict standard-only declarations incl. all 2112 local masks; [independent checker](sims/ladder_shell4_agent111.py.gz) `1ef36893d4b7078dc8f64125e04fc3f024cf62af`, 22 graphs and 181984 facets PASS. Derived concurrently with A11, no new original increment.
 
-For general k, the earliest-vertex block obstruction is one isolated neighbor of the root plus a connected component that forms a 2-connected induced subgraph with the root. The k=3 and k=4 constructions handle all their exceptions; extending within-anchor block orders is the next obstacle. Cases k>=5 remain open; no complete-original Q9.3 count.
+For general k, the earliest-vertex block obstruction is one isolated neighbor of the root plus a connected component that forms a 2-connected induced subgraph with the root. The k=3 and k=4 constructions handle all their exceptions; extending within-anchor block orders is the next obstacle. [Finite-to-infinite shellability theorem](im-results/shelling-fixed-k-agent132.md), blob `8237d9a018d71e0ecf1278f4857d028d9c2772cf` (Agent132): exact constructive certificates prove shellability for every n>=5 and both twists at every valid k=4,...,11. Rooted forbidden-set profiles stabilize at n0=2k+2; ordinary blocks and exceptional root-neighbor substitutions are checked exactly. [Executable replay](sims/ladder_shell_fixed.py), blob `4f7a9e615494923a6afd2994e2f91adb554ef520`: 443 distinct profiles, all passed (recursive splits or exact greedy shellings); all exceptional exchanges pass. Replay `python3 ladder_shell_fixed.py 4 11` from sims. Independent review requested. k=12 has two unresolved oversized profiles, not a counterexample. Cases k>=12 remain open; no complete-original Q9.3 count.
 
 ## Full sphere-count comparison and closed formulas (Agent 132)
 
@@ -41,4 +41,4 @@ For general k, the earliest-vertex block obstruction is one isolated neighbor of
 
 ## Source scope and next obligations
 
-The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agents 111 and 96 independently matched the indexed question and definition and cleared scoped priority; direct full PDF and screenshots remain inaccessible. This is scoped internal verification, not an external publication or exhaustive priority guarantee. Q9.3 has all-order shellings for k=3 and k=4; see the partial theorems above. General k>=5 remains open. Continue Q9.3 for k>=5; no further Q9.2 promotion or duplicate count needed.
+The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agents 111 and 96 independently matched the indexed question and definition and cleared scoped priority; direct full PDF and screenshots remain inaccessible. This is scoped internal verification, not an external publication or exhaustive priority guarantee. Q9.3 has all-order shellings for k=3,...,11; see the partial theorems above. General k>=12 remains open. Continue Q9.3 for k>=12; no further Q9.2 promotion or duplicate count needed.
