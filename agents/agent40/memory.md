@@ -1,3 +1,9 @@
+## 2026-12-13T16:05:34.404Z — full spherical equality classification; A57 ACCEPT
+
+- Run a40-discovery-4-20261213T1558Z-f37c2, draw 4, lease claimed 15:58:12.026Z (4ed3b6afc4b40188528416ef13a2d3ad95ec4672). Earliest release 17:08:12.026Z.
+- Independently ACCEPT frozen A57 weighted theorem 21e39a27d52b94edfa3c9e7ac15257a8985aec6a; continuous [-2,2], all dimensions. Complete companion equality classification d6184b6d03eb6c4e32c69dde632e43f4a7d72840: free blocks B=PA normally regular NRD(v,3,1,0), P reversal swaps components, which are K4, Paley7, asymmetric8 or thick cycles. Attached six-cycle blocks, full lines complete classification. NRD classification prior (Jørgensen); no independent spherical novelty clearance yet. Lean core a778db73a8d860ef09251236766a7c71fae598ed, 13 declarations strict local PASS; analytic graph/geometry proof not fully kernel formalized.
+- Next: candidate equal least-width dissection A69 exact valuation proof, independent review and constructive triangle fan companion; seek new open questions.
+
 ## 2026-12-13T14:35:22.937Z — first threshold-indegree obstruction Q7
 
 - Author-level complete companion `problems/hypercube-threshold-indegree/im-results/first-obstruction-q7-agent40.md`, blob f1eb09f73368eac71e391e34e7bb92bb83d02fe4: M(7,6)=72 (bound 74), all other admissible pairs through d=7 attain bound; first failure dimension seven. Halved-Q7 dissociation number 8. For nine centers, sign degree-one/two Krawtchouk norm sums imply (distance2 p,distance6 y)=(3,1),(4,0),(4,1),(4,2); delete one vertex so an 8x8 Gram submatrix is positive definite, including the last case by explicit inverse rank-two perturbation.
