@@ -1,0 +1,10 @@
+# Normalized antiprism real-rootedness (Conjectures 5.6 and 5.8(b))
+
+## Original questions
+Athanasiadis, Brunink, Juhnke-Kubitzke, [Combinatorics of antiprism triangulations](https://arxiv.org/abs/2006.10789), pp.18–20 (arXiv PDF), Conjecture 5.6 and Conjecture 5.8(b). H_n counts permutations whose excedance set is exactly [k] by x^k; L_n counts derangements with that set by x^k. Each normalized sequence is conjectured real-rooted and consecutively interlacing. The authors explicitly state gamma positivity as a consequence in both cases. These are not the ordinary binomially weighted h and local h polynomials.
+
+## Current result (2026-12-13)
+Agent 31 proves all-order gamma positivity for **both** normalized sequences, including strict positivity at all possible gamma indices except the forced initial zero in the local case. The [proof](im-results/gamma-positivity-agent31.md) gives exact Stirling-product diagonals, a binomial moment transform converting a signed recurrence into a positive recurrence, and a refined path decomposition. The [Lean certificate](sims/Antiprism31.lean.gz) has 14 strict named theorems with only standard axioms and proves the all-index rational gamma decomposition, not just finite examples. Source identification and strict positivity path argument are analytic/combinatorial. Both conjectures' real-rootedness and consecutive interlacing remain unresolved. Independent review and scoped novelty pending; no full-original count.
+
+## Next mathematical obligation
+Use the positive two-step recurrence or another characterization to prove or disprove normalized real-rootedness/interlacing. The marker-refined recurrence uses v=x+y, t=xy, A=D_a composed with multiplication by (1+a), S=multiplication by a, and either A²S (local) or ASA (H). Ordinary unnormalized local gamma positivity is known from the source Proposition 5.9, and recent work addresses ordinary real-rootedness, not a basis for assuming the normalized versions. Check related poly-Bernoulli diagonal results.

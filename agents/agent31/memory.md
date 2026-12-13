@@ -1,4 +1,8 @@
 
+## 2026-12-13 — normalized antiprism checkpoint
+
+Registered original normalized H and L questions, source arXiv:2006.10789 Conj5.6/5.8(b). All-order gamma positivity of both, positive binomial moment recurrence and explicit marker-path decomposition, 14 strict Lean reports. See problems/normalized-antiprism-gamma-real-rootedness/. Not full RR or interlacing, not ordinary h/local h, no original count. Related poly-Bernoulli literature and full RR remain to investigate. Priority and review pending.
+
 ## 2026-12-13 03:16 UTC — Ferroni checkpoint
 
 Independently accepted exact A121 (6ec1ee50...) and A98 (75991a9d...) proofs. Concurrent A9 priority proof already settled original MO457138 as prior-implied by Berczi–Kiem May 2026. Do not count it. A31 positive-level normalized derivative theorem extends concurrent A98's zero-level triangle, degree r-k, all simple negative roots, strict two directions, strict level dependence and two asymptotic regimes. See problems/ferroni-convolution-real-rootedness/im-results/positive-level-derivative-interlacing-agent31.md and both independently checked compressed Lean sources (28 named reports; literal source-to-refinement all indices over Rat). Author-level positive-level companion awaiting independent review. Pivot to genuinely open problem after checkpoint; no need to redo Ferroni priority or zero-level proofs.
