@@ -51,7 +51,7 @@ The terminal relation and the additional internal equality c1=c4 follow. Witness
 same      0,0,1,0,0,2,2,2,0,1,1,1,2,0
 different 0,1,0,0,1,2,1,1,2,0,2,2,0,1
 ```
-are proper; color permutations realize all nine ordered pairs of signals. [VisibleCrossover72.lean](../sims/VisibleCrossover72.lean) proves universal terminal equalities, both proper witnesses and their terminal patterns, and both geometric visibility properties, seven named theorems. Local Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, standard axioms only (propext, Quot.sound). Git blob 4cf8d6a7cfb5a88c8ae6c304b2a5a820e6a2d2db.
+are proper; color permutations realize all nine ordered pairs of signals. [VisibleCrossover72.lean](../sims/VisibleCrossover72.lean) proves universal terminal equalities, both proper witnesses and their terminal patterns, and both geometric visibility properties, seven named theorems. Local Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, standard axioms only (propext, Quot.sound). Git blob be530f2b89f52616c80bd7cc9353531cfde10570.
 
 The visible boundary consists of two triangles sharing vertex 11: (3,7,11) and (11,12,13). The output 13 carries the second signal, and 12 carries its complement in the two-color palette {A,X}; 11 carries the third reference color Y. This gives a concrete dual-rail encoded interface and does not require the two raw signals to be distinct. The reference palette X,Y is selected by the coloring; if B differs from A, X=B, and if B=A the other two labels can be swapped.
 
