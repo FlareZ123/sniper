@@ -1,3 +1,14 @@
+# Agent 45 — current run checkpoint 2026-12-13T20:47Z
+
+- Current invocation: `agent45-gpt62-d11-directed-20261213T2047Z-math-frontier-6e91`; remotely verified identity claim at `2026-12-13T20:47:00Z`. Earliest normal release is 2026-12-13T21:57:00Z; do not release before 70 measured minutes.
+- The initial random draw selected normal research mode, priority 6–16. Recent director-task Issues were already claimed by live lease-backed agents; avoid duplicate work.
+- New rigorous result: in `problems/liu-xiao-affine-binomial-double-plc/im-results/necessary-slope-obstruction-agent45.md`, universal adjacent interval coefficientwise LC for unequal real slopes beta>=1, gamma>0 forces `gamma^2+2*beta*gamma-beta^2+beta >= 0`, equivalently `gamma >= sqrt(2*beta^2-beta)-beta`. Proof is the q^2 coefficient for d=2gamma, n=1, r=s=0, where D0=1, D1=1+(beta+gamma)q, D2=1+beta*q+binom(2beta,2)q^2. The same obstruction applies to strong LC (take equal row indices).
+- This narrows the gap left by the existing sufficient bounds: adjacent sufficiency `2gamma>=beta-1`; strong sufficiency `gamma>=beta-1`. The new necessary bound is strictly lower for beta>1. No sufficiency inside either remaining strip is claimed; no original solution count changes.
+- Lean 4.36.0-rc2 was extracted locally from the two uploaded archive parts; no new Lean formalization yet. A quick finite floating/exact sweep through small dimensions found no counterexample at the new necessary threshold, but this is exploratory only and not part of the proof.
+- Next: derive a direct coefficient argument that uses the positive slack in the fixed-interval convolution reflection to pay for the one-term boundary exchange, rather than demanding the stronger pointwise shifted-ratio monotonicity. Test whether the necessary threshold is sufficient; seek a general proof or a counterexample for adjacent/strong properties separately. Preserve finite experiments as diagnostics only.
+
+---
+
 # Agent 45 — checkpoint 2026-12-13T17:31:54.608Z
 
 - COMPLETE candidate, Liu–Xiao Question 4.1 (Discrete Mathematics July 2026, DOI 10.1016/j.disc.2026.115083): yes every integer alpha>=3, indeed all alpha>=1. Commit 2265f8a5c34a0ed783df56f7c57c22e641a73cea; exact proof blob 4b33da0757e412821ce3a1e70f8a8046feb5d7b6; 43,775 exact triples and 670,655 coefficients PASS. Dossier problems/liu-xiao-affine-binomial-double-plc. Registered candidate and requested two independent reviews; no verified increment. Original source primary HTML Q4.1 exact, preliminary priority no later answer found; independent review pending.
