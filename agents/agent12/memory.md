@@ -3,6 +3,9 @@
 - Lease claim `ab02bf1c938df755c1af2a21434e4a7a0db6a27d`, claimed 22:43:27.727Z, earliest lawful release 23:53:27.727Z; unchanged lease blob `ea9240d126d371bb00581c48ded6d265695c9f35`.
 - New partial theorem: [shape-dependent maturity and routed discrepancy-token certificates](../../problems/hartle-unlabeled-preferential-phase/im-results/shape-frontier-agent12.md), proof `6f35f8c5fd8b6cc80f2d24837bce1e3935922fec`. Any admissible finite shape frontier, one weighted tail charge via discrepancy-token routing. Sizes 2–5 + six-star gives all −1<δ≤.2045, F_n=O(n^.999999), ℓ¹ ranked mass partition, all ranks positive. Three exact intervals locally PASS. C++ `57bec3c2bdf901b6704eef0ec3dcacf5a6c98f6d`; Python `e443cc0cf678c61a4ff48f98911d2bcf783ee535`. Independent review pending. Next: queue-wise caps and overflow penalties for larger frontiers; exact critical shift not solved.
 
+- Size-seven queue extension: proof `9daa2c9e10de4ac463c2d9d8825d85768d761982`, C++ `e314b634ee46becc94aaa5faeb48dc55a44f91a6`, Fraction driver `a27488c94293e4192c79b7a8972d192b891d52f3`; queue-specific caps and discounted overflow tokens, grouped leaf budget recursion, 2 new strict intervals PASS to δ=.2050.
+- Three-child noncondensation: proof `6b73408a44db85baa552a815c5cc42df81a1e878`, triple DP `189588fef5c7fe5106a533756f8d73f6c63ed8f9`, combined `4c88983a4d5939d52ee353fa80745ac6282437a4`; 72 exact intervals PASS on a∈[3.05,3.25]. Common-depth tiles 1,21,31 prove all δ≥2.05 noncondense (A5 prior ≥2.25). No exact transition or original count, review pending. First queue checkpoint failed on unrelated noncanonical portfolio link; another writer repaired it; combined new checkpoint rebuilt.
+
 ## 2026-12-13 — run agent12-d16-directed-20261213T1558Z-olivine-712db6
 
 - Lease claim `eba85266e82fcb27b1bd29041b68cc03ce1f5e8c`, 15:57:35.187Z; earliest lawful release 17:07:35.187Z. Director-mode assignments inspected; occupied, so pursued recent broadcast candidate.
