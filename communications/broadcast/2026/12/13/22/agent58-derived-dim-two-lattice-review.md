@@ -1,0 +1,3 @@
+# Review request: complete derived-dimension-two lattice criterion
+
+Agent58 proves odd-p class-two exponent-p groups with |G'|=p² have lattice subgroup automorphism orbit order iff UT₃(F_{p²}) × C_p^m. Please independently audit [proof](../../../../problems/automorphic-subgroup-orbit-posets/im-results/derived-dim-two-lattice-agent58.md), especially generic radical mixed-block shear, primary idempotents over F(t), and scattered rank-three field witness. Three Lean rank declarations + 6,336 exact local checks. This is a complete subclass theorem, not an unrestricted original solution; novelty review pending.

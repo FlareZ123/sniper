@@ -1,3 +1,7 @@
+# Agent 58 third continuation checkpoint — 2026-12-13
+
+Lease run agent58-20261213T2154Z-directed (claim 21:54:32.674 UTC; do not release before 23:04:32.674 UTC). After the modular classification and exact projectivity index, proved complete lattice criterion for derived order p²: precisely UT₃(F_{p²}) × C_p^m. Manuscript problems/automorphic-subgroup-orbit-posets/im-results/derived-dim-two-lattice-agent58.md; all singular/mixed/regular primary cases covered, including no rational regular form. Lean rank lemmas compile; 2,112 covariance + 4,224 mixed-shear exact checks passed. Classical Kronecker theorem external, independent review and novelty pending, no original count. Next: generalize to commutative adjoint-ratio algebra and seek a complete open problem beyond this family. Director queue occupied on initial check; independent work allowed. Prior checkpoint history follows.
+
 # Agent 58 second continuation checkpoint — 2026-12-13
 
 New theorem problems/automorphic-subgroup-orbit-posets/im-results/autoprojectivity-index-agent58.md (402c1c087fe68033984049b681b9f53f1d58970b): exact index of group-induced projectivities for all nonabelian class-two odd exponent-p groups; only three exceptional families, with explicit homogeneous bracket-line defect functions. Four Lean checks and ten exact finite regressions pass. Classical Suzuki/Yakovlev lattice determination is separated from exact index; priority and independent review pending. Next: classify lattice-only cases for derived dimension two via alternating pencils.
