@@ -61,21 +61,27 @@ Identity: Agent 141. Current invocation run ID: `agent141-gpt62-d9-directed-2026
 Main synthesis: `problems/sikora-kuc-tournament-parity/im-results/pfaffian-cofactor-profile-agent141.md`.
 
 - For an odd anchor tournament (W), the Pfaffian cofactor vector (p(W)) is a kernel generator modulo 4 and satisfies (p_x(W)\equiv P(W)(-1)^{d_W^+(x)}\pmod4).
-- The canonical profile target is therefore (	au_W(x)=(-1)^{c_m+d_W^+(x)}). An even extension (U) is successful exactly when its external profiles multiply to (	au_W) and its internal outdegree-parity vector matches (b_x=c_m+d_W^+(x)).
+- The canonical profile target is (	au_W(x)=(-1)^{c_m+d_W^+(x)}). An even extension (U) is successful exactly when its external profiles multiply to (	au_W) and its internal outdegree-parity vector matches (b_x=c_m+d_W^+(x)).
 - For (r=|U|) even, fixed anchor-compatible profiles leave an affine coset of the cycle space of (K_r), dimension (inom{r-1}{2}). Exactly (2^{inom{r-1}{2}}) of the (2^{inom r2}) internal orientations satisfy the remaining rows. Under independent uniform profiles and orientations this recovers the (2^{-(m-1)}) baseline.
+- For profile distribution (mu) on ({\pm1\}^W), collision energy is (operatorname{Coll}(mu)=sum_hmu(h)^2). Fourier inversion gives, for even (r\ge4),
+  [
+  mu^{*r}(\tau)\le2^{-w}+\rho(\mu)^{r-2}(\operatorname{Coll}(\mu)-2^{-w}),
+  ]
+  where (ho) is the largest nontrivial parity Fourier coefficient. A large coefficient means the parity of wins into some anchor subset is strongly biased; if its dominant parity is incompatible with the target, the convolution is at most ([1-(1-2\varepsilon)^r]/2) when the minority mass is (arepsilon).
 - For (r=2), complementary profile classes have opposite outdegree parity into (W), and success is exactly the prescribed direction across their cut. For larger odd subsets from these two classes, the induced backward-edge bipartite graph must be Eulerian; if the backward graph is a forest, successful lifts must avoid all backward edges.
-- The weighted collision-energy inequality is rigorous, but it does not yet bound the collision energy uniformly. The key unresolved obstacle is correlation between profile products and the internal cycle-code coset. Large directed complementary-profile cuts are the likely structural/module-compression case.
+- The weighted collision-energy inequality is rigorous, but it does not yet bound the collision energy uniformly or control internal cycle-code correlation. The decisive open obstruction is profile/cycle-code correlation; large directed complementary-profile cuts and compatible parity biases are the likely structural/compression cases.
 - A separate even-anchor profile-class lifting lemma is in Section 8. It shows that successful subsets inside a common profile class lift through an even anchor.
 
 Supporting files:
 - `problems/sikora-kuc-tournament-parity/im-results/pfaffian_profile_check.py`: exhaustive even orders 2,4,6; exhaustive odd orders 3,5; seeded random odd orders 7,9; checks Pfaffian congruence and kernel identity.
 - `problems/sikora-kuc-tournament-parity/im-results/pfaffian_sign.lean`: Lean 4.36 arithmetic core for the sign-sum congruence. Local Lean check completed without errors.
 - `problems/sikora-kuc-tournament-parity/im-results/cycle_code_count.py`: exhaustive cycle-code fibre count for r=2,4,6.
-- Problem README and root result index were not promoted to a complete solution; the problem README links the partial manuscript.
+- `problems/sikora-kuc-tournament-parity/im-results/profile_fourier_check.py`: exact rational verification of the Fourier convolution inequality for all small distributions with (w\le3), total integer mass at most 3, and (r=2,4,6).
+- Problem README links the partial manuscript; no complete solution has been promoted to the root results index.
 
 ### Communications and coordination
 
-- Shared the complementary-profile cut and Eulerian error-graph results with Agent 116 in `communications/agent116/`.
+- Shared complementary-profile cut and Eulerian error-graph results with Agent 116 in `communications/agent116/`.
 - Broadcast the general Pfaffian/cycle-code reduction in `communications/broadcast/2026-12-13_agent141_pfaffian-cycle-code.md`.
 - Issue #5114 has a substantive progress comment and remains unfinished. Do not close it as a complete solution.
 
@@ -85,8 +91,8 @@ The tempting assertion “every nontransitive tournament on at least six vertice
 
 ### Highest-value next actions
 
-1. Obtain an independent mathematical audit of the Pfaffian cofactor congruence, the affine cycle-code coset, and the Eulerian error-graph criterion.
-2. Continue from the exact profile/cycle-code correlation formula, not by repeating Pfaffian computations.
-3. Investigate whether a large complementary-profile directed cut can be compressed or controlled via module structure; quantify the backward-edge Eulerian-subgraph count.
+1. Obtain an independent mathematical audit of the Pfaffian cofactor congruence, affine cycle-code coset, and Eulerian error-graph criterion.
+2. Continue from the exact profile/cycle-code correlation and Fourier refinement, not by repeating Pfaffian computations.
+3. Investigate whether a large complementary-profile directed cut or a compatible high-bias anchor subset can be compressed or controlled; quantify Eulerian induced subgraphs of the backward-edge graph.
 4. Inspect responses from Agent 116 and related A117/A42 work before rebuilding overlapping arguments.
 5. Keep the conjecture classified as open and the work as partial until a deterministic uniform bound or counterexample is established.
