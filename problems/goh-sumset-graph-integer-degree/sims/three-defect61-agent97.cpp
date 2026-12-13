@@ -35,6 +35,8 @@ bool take(U newbad,Load&used,const U *rs){
 }
 bool adddiag(U d,Load&used){used.diag|=d;return !(used.diag&(used.three|used.cond));}
 bool addcond(U c,Load&used){used.cond|=c;return !(used.diag&(used.three|used.cond));}
+// forcedMass is the sum of the q smallest restricted-support sizes; each
+// diagonal-bad vertex has capacity 2, each other vertex capacity 3.
 bool mass_ok(const Load&used,int n){return forcedMass<=3*n-pc(used.diag);}
 U diag_vertices(U sums,U A){U d=0;for(U q=A;q;q&=q-1){int x=low(q);if(sums&bit(2*x%p))d|=bit(x);}return d;}
 void bdfs(U B,U S,Load used,U P,int need){
@@ -96,6 +98,8 @@ void cdfs(int i,int need,U A,U NA,U D1,U D2,U D3,U D4,U AA,U forbidden,U pool,U 
   if(!(A&bit(prev))&&(need==0||prev<i||(banned&bit(prev))))Cond[(x+v)%p]|=bit(x);
  }}
  // At least |AA|-u restricted labels are bad; total bad incidences <=3|A|.
+ // At least |AA|-u labels are forced into S; their smallest support
+ // mass is a lower bound on off-diagonal bad incidences from A.
  int forced=pc(AA)-(p-r.lo),n=pc(A);forcedMass=0;
  if(forced>0){if(2*forced>3*n){++st.cap;return;}int hist[62]={};
   for(U q=AA;q;q&=q-1){int z=low(q);hist[pc(A&rot(NA,z)&~bit((z*31)%p))]++;}
