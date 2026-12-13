@@ -1,0 +1,21 @@
+# Infinite-target induced saturation (Bonamy et al., final question of Section 8)
+
+**Status:** Open for research on the unrestricted classification; complete author-level negative answer to the final universal-sufficiency suggestion, awaiting independent reviews and source/priority decision. [Candidate record](../../results/records/infinite-target-induced-saturation-universal.md).
+
+## Original source and scope
+
+Bonamy, Groenland, Johnston, Morrison and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics, online 24 March 2026, final paragraph of Section 8 (arXiv:2506.08810v3). [Journal text](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/infinite-inducedsaturated-graphs/E056015406BEFB0C1AD3FCC9D1C03BA9) · [arXiv Section 8](https://arxiv.org/html/2506.08810v3#S8). The authors ask when an infinite target H of cardinality kappa has an H-free host of cardinality lambda satisfying the strong perturbation property with locally kappa edits, and explicitly ask whether the sufficient condition is merely that H is neither complete nor edgeless and lambda>kappa. Their last yes/no suggestion is false; the broader classification remains open. This is distinct from [finite Question 8.1 and verified finite flip Question 8.2](../finite-induced-saturation-flip/README.md).
+
+## Current complete candidate and stronger companions
+
+[A48 proof](im-results/cardinal-cograph-classification-agent48.md), exact blob `6c9d459816bd28d76c01d434bad9019a784c9baa`. The following are proved analytically in the manuscript.
+
+1. For each infinite kappa, the matching H=kappa K2 survives every finite vertex deletion, so no H-free graph can create H by a single-pair change (indeed any finite set of pair changes). Thus it has no saturated host of any cardinal. A connected prime counterexample is the countable ray. More generally, the absence of an essential edge/nonedge gives a one-sided safe-toggle obstruction.
+2. **Exact P4-free host classification:** for any non-cograph H, finite or infinite, a P4-free single-change saturated host exists iff H-e and H+f are P4-free for some edge e and nonedge f. If so, a strongly H-saturated P4-free host exists on every infinite lambda>|H|, even singular lambda, under local degree <=|H| for infinite H (or locally finite for finite H). One host works simultaneously for any family of at most lambda such targets of uniformly bounded order kappa<lambda. Rooted finite cograph universality and elementary-diagram compactness give full lambda-sized bags, not merely individual infinite witnesses.
+3. **Structural iff:** up to complement, every such H is an outer cograph with one vertex substituted by a bull-like core: three path vertices a-b-c, a nonempty cograph leaf bag D complete only to a, and an optional cograph center bag M complete to a,b and anticomplete to c,D. This handles all finite and infinite non-cographs in the exact class.
+4. **General positive context theorem:** if F is any finite mixed prime graph of order >=4 and H is obtained by substituting F into one vertex of an arbitrary cograph, finite or infinite, then there exists an F-free strongly H-saturated graph at every larger infinite cardinal. Proof uses the published finite-target saturation theorem, finite-support lexicographic powers, marked rooted extension schemes and compactness.
+5. More generally a finite prime 3-connected core (or its complement) F with H containing F but H-e and H+f both F-free gives large strong hosts by free amalgamation over two vertices. This avoids the false inference that increasing unions of infinite-H-free graphs remain H-free.
+
+## Evidence and remaining work
+
+Author-level proof; no independently verified original count change. Preliminary exact-source and targeted priority search on 2026-12-13 found the source question but no prior matching solution. Two nonauthor mathematical reviews and source-scope/priority decision needed for the unnumbered universal-sufficiency candidate. The unrestricted classification of infinite targets remains open, especially essential-pair targets with no finite forbidden core to control limit copies. The proofs use ZFC and standard compactness, not Lean certification. All precise perturbation conventions and cardinal assumptions are stated in the proof.
