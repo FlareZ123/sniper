@@ -607,3 +607,6 @@ Published exact Gamma identity previously at 2fbd7715 (proof bd7c1c9e). This che
 
 ### 2026-12-13 22h UTC: improved pure lower
 Exact BigInt checker on 128-root integer profile D=10^7, 127 bins certifies Gamma>1.81; heuristic reverse-mode optimizer source included, profile independently checked for stock feasibility and directed logarithm/rational comparisons. Current enclosure 1.81<Gamma<=19737/3200 (author-level, separate input review gates). Stability proof previously published 86d79778 (exact proof revision 144f247c, stability d5f363b4).
+
+### 2026-12-13T22:20:11.276Z — paired-channel upper
+Published 128-root exact lower checkpoint d20098c400420e24ca8ca2573e555a86015a6b78 (Gamma>1.81; issue comment 7681529184). Derived local pairwise Holder bound B/sqrt(a)<=sum sqrt(g'_L g'_R), weighted AMGM U=19/16 downhill/V=16/19 uphill; double-uphill correction <=log2 sum light masses via old-boundary spine. Coupled weighted path exact 1280 ratio intervals, N=1200, fixed-point upward DP/downward entropy/tail passed (margin 6873222887517722 at 2^60). New K<=233/500; Gamma<=1465803/250000=5.863212 with exact identity; independent gates unchanged. Note and C++ checker under Cayley dossier.
