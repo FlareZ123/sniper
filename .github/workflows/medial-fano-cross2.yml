@@ -1,0 +1,76 @@
+name: Medial Fano cross-slack exact partitions (A2)
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: Canonical FanoConfig106.py case
+        required: true
+        default: "13"
+      hi:
+        description: Exclusive root upper bound (cover whole first domain)
+        required: true
+        default: "1627"
+      step:
+        description: Roots per job
+        required: true
+        default: "64"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          CASE: ${{ inputs.case }}
+          HI: ${{ inputs.hi }}
+          STEP: ${{ inputs.step }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json,os
+          c,h,s=map(int,(os.environ['CASE'],os.environ['HI'],os.environ['STEP']))
+          assert 0<=c<510 and 0<h<=50000 and 0<s<=50000
+          parts=[dict(case=c,lo=x,hi=min(x+s,h)) for x in range(0,h,s)]
+          assert len(parts)<=256
+          print("matrix="+json.dumps({"include":parts},separators=(",",":")))
+          PY
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 86a4b272a849ac256a021d3d4476d44a97425012
+      - name: Compile pinned exact solver
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          gzip -dc FanoWeighted106.cpp.gz > old.cpp
+          python FanoCrossPatch2.py old.cpp new.cpp
+          g++ -O3 -march=native -std=c++17 new.cpp -o search
+          python FanoMixedMasks2.py
+      - name: Exact root partition
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        env:
+          CASE: ${{ matrix.case }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+        run: |
+          python FanoConfig106.py "$CASE" > case.txt
+          ./search case.txt 9 "$LO" "$HI" 0 > result.txt 2> search.log
+          cat result.txt
+          tail -10 search.log
+          cat result.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fano-${{ matrix.case }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: |
+            problems/wiesner-medial-magma-matching/sims/case.txt
+            problems/wiesner-medial-magma-matching/sims/result.txt
+            problems/wiesner-medial-magma-matching/sims/search.log
+          retention-days: 7
