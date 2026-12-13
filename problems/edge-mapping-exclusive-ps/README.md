@@ -98,7 +98,7 @@ For each fixed b≥2, **s(n,K₂,ᵦ), p(n,K₂,ᵦ) = √(3(b−1))/2 · n^(3/2
 
 Consequences via A127's exact slot projection 2(N-s)+(U-2D)<=20: four-unit branch has U>=8 and **N<=min(14,10+D)**; mixed (1,1,2) has U>=4 from its two unit sites and **N<=min(13,11+D)**, improved to **N<=min(13,10+D)** if q8 is odd (its u>=2 by A127). N is projected labels, not host order. These bounds can reduce the small-D finite universe by up to four labels; they do not themselves exclude a remaining mask or solve the original conjecture. The arithmetic consequences were checked locally with Lean 4.36.0-rc2, `import Std`, `--error=hasSorry`; graph/path inputs are not formalized.
 
-Lean arithmetic certificate:
+Lean arithmetic certificate ([standalone Lean file](im-results/SitePathBudget138.lean), Lean 4.36.0-rc2, `--error=hasSorry`):
 ```lean
 import Std
 
