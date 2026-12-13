@@ -98,7 +98,7 @@ bool periodic(Group&g,const Support&A,const vector<int>&pg){if(A.n==g.M)return t
 int paired_lower(int n){return max(F(n),Q(n)+(n%2==0||n<=3));}
 struct Stats{ll shapes=0,doubles=0,legal=0,base=0,nodes=0,hits=0,cuts=0;};
 struct Search{
- const Row&r;int D2,runs;Stats st;bool stop=false;ll nodeLimit;
+ const Row&r;int D2,runs,baseExact=-1;Stats st;bool stop=false;ll nodeLimit;
  Search(const Row&r_,int D2_,ll lim):r(r_),D2(D2_),runs(D2-2*r.e+2),nodeLimit(lim){}
  bool dfs(Group&g,const vector<int>&cand,const vector<int>&pg,int i,int left,const Support&A){
   if(++st.nodes>nodeLimit){++st.cuts;return true;}
@@ -122,7 +122,7 @@ struct Search{
   if(int(dirs.size())!=r.s||int(cand.size())<r.p)return false;
   ++st.legal;Support A(g.M);
   for(int x:dirs){A=extend(g,A,x);if(A.n+paired_lower(r.p)-1>r.N)return false;}
-  if((r.p>0&&A.n<F(r.s))||A.n+paired_lower(r.p)-1>r.N)return false;
+  if((baseExact>=0&&A.n!=baseExact)||(r.p>0&&A.n<F(r.s))||A.n+paired_lower(r.p)-1>r.N)return false;
   ++st.base;auto pg=prime_generators(g);
   if(periodic(g,A,pg))return false;
   return dfs(g,cand,pg,0,r.p,A);
@@ -167,4 +167,5 @@ int main(int argc,char**argv){ll lim=argc>1?atoll(argv[1]):2000000;ll rows=0,ns=
  ++rows;if(atom)++atomRows;closedN+=count-left.size();if(left.empty())++closed;else{cout<<m<<'\t'<<M<<'\t'<<u;for(int n:left)cout<<'\t'<<n;cout<<'\n';}
  }
  cerr<<"SUMMARY rows="<<rows<<" N="<<ns<<" closed="<<closed<<" closedN="<<closedN<<" atomRows="<<atomRows<<" atomN="<<atomN<<" boundaryN="<<boundaryN<<" skippedN="<<skipN<<" shapes="<<all.shapes<<" doubles="<<all.doubles<<" legal="<<all.legal<<" base="<<all.base<<" nodes="<<all.nodes<<" hits="<<all.hits<<" cuts="<<all.cuts<<'\n';
+ return 0;
 }
