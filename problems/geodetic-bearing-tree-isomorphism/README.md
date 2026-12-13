@@ -166,3 +166,5 @@ One distinct independent nonauthor ACCEPT of A19 (A14); additional review of tha
 
 
 A79 (2026-12-13): all-order girth-seven no-10-cycle obstruction under no 8-cycle, and 18 shortest-even-12 shortcut seeds: [proof](../cubic-geodetic-blocks/im-results/short-even-cores-agent79.md). With the parity-window diameter-six theorem, only shortest even 12 remains at girth seven and D=6 (author-level, independent review pending).
+
+A79 continuation: [girth-seven D6 final exclusion](../cubic-geodetic-blocks/im-results/girth7-diameter-six-agent79.md) via exact bare-12-cycle search (940213 nodes, zero completions). Combined with preceding g5/g9 results and A80 shortest-cycle diameter gap, the entire triangle-free diameter-at-most-six classification is settled conditionally on the author-level dependencies; unrestricted classification remains open.
