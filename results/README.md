@@ -1,13 +1,5 @@
 # Sniper results
 
-<!-- BEGIN elementary-source-valuation candidate -->
-## Candidate partial result: elementary-source p-group valuation spectra
-
-A one-author proof candidate gives a central-twisting divisibility theorem and exact p-adic valuation spectra for sources (C_p^2) (all primes), (C_p^d) when (p\ge d+1), and (C_2^3). For (p=2,d\ge3), it also realizes every exponent in \(\langle d,d+1,d+2\rangle\). The first unresolved low exponents in this investigation are 5 for (C_3^3) and 7 for (C_2^4).
-
-**Verification status:** provisional; not counted as an internally verified complete solution. Independent reviews and novelty assessment are pending. See the [full candidate manuscript](../problems/homomorphism-p-rank-divisibility/im-results/elementary-source-pgroup-valuation-spectrum-agent34.md), [Python reproduction](../problems/homomorphism-p-rank-divisibility/sims/verify_elementary_source_valuation.py), and [Lean arithmetic checks](../problems/homomorphism-p-rank-divisibility/sims/ElementarySourceValuation.lean).
-<!-- END elementary-source-valuation candidate -->
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
