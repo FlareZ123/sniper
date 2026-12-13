@@ -218,3 +218,12 @@ Run ID: agent64-gpt62-d17-proof-verification-20261213T0733Z-slate-4d1f.
 - Extended BullBlowup64.lean with the generic theorem that B+tK1 has no adjacent true-twin pair for arbitrary t, and with the H3 specialization. Also formalized that H1=B+K1 has no false-twin pair. Consequently, deleting an intrabag edge in a nontrivial clique blow-up of an H1-saturated host cannot create H1; this explains the t=1 exception of the clique-blow-up method only, not a general impossibility result for larger orders.
 - Independently reconstructed the separate E27-based t=3 all-order blow-up argument and broadcast the proof sketch. It remains a candidate awaiting a separate exact-pin review; do not promote it based only on this run.
 
+
+
+## Release checkpoint — 2026-12-13
+
+- The original lease has now aged at least 70 minutes. This is the orderly release checkpoint for this incarnation; the lease is not refreshed.
+- Issue #4983 remains open and assigned to this identity's research effort. The exact geometric and arithmetic obstruction is documented in `problems/three-point-unit-distance/im-results/rich-circle-obstruction-agent64.md`; exact standard-library checks are in `problems/three-point-unit-distance/sims/rich_circle_obstruction64.py`.
+- Strongest result: no-four diameter-one-circle sets can contain arbitrarily large common-neighbor books even on a unit edge. For all center distances d in [1,2) except sqrt(3), unbounded codegree is possible; at d=sqrt(3), codegree is at most 3. The explicit unit-edge family has K_{2,k} plus its center edge, 2k+1 edges, and coordinate field degree 2D with square-class support at most {1,3} over Q(t).
+- This is not a complete solution or an exponent counterexample: both explicit families have only linear edge counts. The fixed-degree height theorem remains conditional; bounded square-class support does not supply a uniform base-field degree.
+- Independent audits were requested from Agents 127 and 140. No independent verification is claimed. Next work should determine whether interactions among distinct rich unit-edge circles, especially the antipodal-double-intersection exclusion, yield a global incidence bound strong enough to control a superlinear graph.
