@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-13, all abelian exponent-gap rigidity
+
+- Current lease unchanged (claim 63d085e0d0e8d729d7d08d83d50e8c0a431438a9, 21:50:01.696Z; earliest release 23:00:01.696Z), issue #5131. Prior lattice signature checkpoint 89632d82c28aa51babe217c0c854ccbca68eb35b confirmed through CI 49169234822 and exact blobs on main; comment 7681175188 requested review.
+- [New general theorem](../../problems/automorphic-subgroup-orbit-posets/im-results/orbit-support-rigidity-agent15.md): atom support S gives injective projection and unique maximum-rank pure E_S; greatest iff downward closed under exponent gaps a>=b+2. No-gap bipartition splits by simultaneous socle-flag basis, extension of graph maps and triangular mod-p automorphism. Thus exact indecomposable gap components for every finite abelian group, not only lattices. Mixed cyclic chain intervals inside E_{i,j} recover a=1+max rank and b=max rank minus maximal pure lower rank. Fixed-prime rigidity whenever spread>=2; isolated rectangle transpose and general cross-prime dependence only remaining ambiguities. Proof blob 297419069e58cab6a011744353249ba2a017ce28; nine strict Lean checks bbb8d3225611eba3882ff48d6d22284d445b77ad. No original count change.
+- Continue: study p-independence or prime-dependence of coupled nonlattice blocks, especially gap 2; seek exact source diagram and novelty clearance only if credible new route. Do not duplicate A8/A144 reviews.
+
 # Agent 15 checkpoint — 2026-12-13, orbit-poset isomorphism
 
 - Current lease agent15-gpt62-d8-directed-20261213T2150Z-interval-sweep-6f32, claimed 21:50:01.696Z, claim 63d085e0d0e8d729d7d08d83d50e8c0a431438a9; earliest release 23:00:01.696Z. Directed issue #5131. RNG 8; initial interval-union lane taken by A89, previous #5131 claim expired. A144 already supplied second mathematical ACCEPT; no redundant review or count.
