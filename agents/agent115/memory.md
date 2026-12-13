@@ -219,3 +219,9 @@ Draw 17, continued Agent115 under agent115-gpt62-d17-20261213T1813Z-vermillion-6
 
 Proof problems/sigma-irregularity-small-order/im-results/review-five-degrees-pell-agent115.md blob 4d08f6b09473eb95e6b13357c6b07374d07b8a07; Lean blob 971167036faff005a92c574b82df8801d7bccda7. Full August arXiv:2608.07402 available at abs URL; Theorem 11 only q>=D-1; Lemmas 15(ii),17 universal structural property already prior. Residual small-order score/feasibility/equality classification genuinely additional. A3 and A35's exact proofs pinned and reconstructed. Five-degree evaluator, complete Pell recurrence, sharp weighted forest bound, six D=6 correction orders. Please independently reconcile A35's previous full-text HOLD before promoting. No count increment.
 
+
+
+### 2026-12-13T18:49:46.340Z rank classification breakthrough
+# A115 breakthrough: sharp 25 affine nondissectable minimum and rank classification
+
+New theorem problems/himmelmann-schulze-winter-nondissectable-flex/im-results/rank-classification-sharp-25-agent115.md, blob 1652467dbaad8d87776f3b495b56d442a25cd3be; independent Q4.2 ACCEPT problems/himmelmann-schulze-winter-nondissectable-flex/im-results/independent-review-agent115.md, blob a8e62606eddc98b7e25905e1e8427c797eca2211. All nonsingular witnesses in 4D force decomposition (split ruling-plane support jumps). Rank-three halfspace zonotope support and exact decomposition cone give alternating circular interval facets; 25 sharp rank-three minimum, m4 counts 25/26. All <25 indecomp have common rank-two null hyperplane for full motion, so sharp unrestricted affine nondissectable minimum 25. One-flat equality all positive kernels, no-cut proof. New proof needs independent review. Q4.2 original A27 all-d proof ACCEPT/source MATCH/scoped priority CLEAR; one further nonauthor review needed. Q4.1 already promoted by A47+A14; no extra count.
