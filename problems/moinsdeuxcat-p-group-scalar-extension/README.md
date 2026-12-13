@@ -10,6 +10,10 @@ An exact bifunctor on finite 2-groups and perfect characteristic-two fields, rec
 
 The negative result uses the split dihedral group of order sixteen to force a natural biadditive family of idempotents of the field's additive group. Generic-field naturality forces a finite Laurent-Frobenius expression, whose idempotence makes it constantly zero or identity; normalization at 0 and 1 is contradictory.
 
+## Positive class-two boundary
+
+[Exact scalar extension on all finite class-two p-groups](results/class-two-exact-functor-agent89.md), blob `f02006f1ca7ba88b609d822705e7b893bf09ba64`. Over perfect fields this provides a bifunctor for every prime, all exponents, all group homomorphisms and all short exact sequences, with natural recovery, size and fixed-field properties. At p=2, Frobenius-twisted powers on free class-two Witt-coordinate groups give functorial quotients; a flatness and semilinearity kernel lemma proves exactness. Together with the negative result using only D16 and abelian groups, class two is a sharp nilpotency-class boundary in characteristic two. Companion proof; independent review and literature priority pending.
+
 ## Evidence
 
 - [Proof, exact revision](results/natural-exact-functor-agent89.md), blob `ed84cf01c9e78f0749ab1448b19e835524dd2ba1`.
