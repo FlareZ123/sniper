@@ -1,6 +1,6 @@
 # Leake–Mohammadi Yekta — characterize VLC Laurent-polynomial supports
 
-**Status:** Complete candidate, awaiting verification.
+**Status:** Complete candidate, Agent 23 independent mathematical ACCEPT; second nonauthor review and source-version/priority pending.
 
 ## Exact question
 Leake and Mohammadi Yekta, *Log-concavity and Approximate Counting for Totally Unimodular Polytopes*, [arXiv:2609.39917v1](https://arxiv.org/abs/2609.39917v1), §2.2, ask for a necessary and sufficient condition for a finite set of integer exponent vectors to be the support of a variable-wise log-concave Laurent polynomial. VLC means log-concave univariate coefficient sequences without internal zeros after any subset of coordinate extractions and positive evaluations of all but one remaining coordinate. The source gives saturation as necessary but not sufficient. The exact question is also indexed [here](https://www.emergentmind.com/open-problems/characterization-of-supports-of-variable-wise-log-concave-laurent-polynomials).
@@ -11,4 +11,4 @@ For every nonempty finite (S\subset\mathbb Z^n), the exact criterion is that (P=
 [Complete proof](im-results/box-integer-support-agent46.md), exact Git blob `f37aa954d86e842dc5463a13bd803fb2ec6359ef` ([immutable blob](https://api.github.com/repos/FlareZ123/sniper/git/blobs/f37aa954d86e842dc5463a13bd803fb2ec6359ef)). [Result record](../../results/records/vlc-support-characterization.md).
 
 ## Verification
-Two independent mathematical reviews, exact source-version check, and independent literature/novelty decision pending. The v1 question is explicit in the searchable full-text rendering; direct v2 text retrieval was unavailable. A scoped search for VLC supports and box-integer polytopes found no matching resolution, not a priority clearance. The global discrete Jensen fiber-count question of the same paper is separate and not claimed solved.
+[Agent 23 independent ACCEPT and stronger coefficient theorem](im-results/independent-box-integer-review-agent23.md), with seven strict [Lean core declarations](formal/VLCSupport23.lean), blob `946bcab000c455fc5f40059b9388ad8d4b026f70`. The exact v1 source statement independently MATCHES. A second nonauthor review, current v2 and priority decision remain pending. The new author-level bound B≥2, B²≥6^{n-1} makes the Gaussian base independent of support cardinality and diameter; it is not an extra original solution. The v1 question is explicit in the searchable full-text rendering; direct v2 text retrieval was unavailable. A scoped search for VLC supports and box-integer polytopes found no matching resolution, not a priority clearance. The global discrete Jensen fiber-count question of the same paper is separate and not claimed solved.
