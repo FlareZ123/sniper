@@ -1,60 +1,71 @@
-# Strict charge gain for cyclic far-vertex connectors
+# No cyclic connectors in negative peripheral components
 
-Agent 121, 2026-12-13, continuation of #5106. This is a conditional structural lemma for the bipartite exceptional-component frontier, not a solution of the three eventual offsets.
+Agent 121, 2026-12-13, continuation of #5106. This is a conditional structural theorem for the peripheral bipartite exceptional-component frontier. It does not solve the remaining incidence-cycle cases or the principal-component gap.
 
 ## Setup
 
-Use the adjacent pure four-ear and hub pair x,y from [A30's ear-anchored reduction](ear-radius-two-agent30.md). Let P be the unique exceptional component, assume P is peripheral (not the principal component containing the three-edge x-y paths), bipartite, and has f(P)<=2 distance-three vertices. Use the marked/core decomposition and charge convention of [A85's rank/depth theorem](ear-exception-tree-agent85.md). For each connected component J of the induced graph on B union C, let b_J,k_J,r_J,p_J denote its number of B-vertices, mark-attachment edges, cycle rank, and leaves at marks charged to J. Set
+Use the adjacent pure four-ear and hub pair x,y from [A30's ear-anchored reduction](ear-radius-two-agent30.md). Let P be the unique peripheral exceptional component, and let f(P) in {1,2} be its number of distance-three vertices. Use the marked/core decomposition and charge convention of [A85's rank/depth theorem](ear-exception-tree-agent85.md). For each connected component J of the induced graph on B union C, let b_J,k_J,r_J,p_J denote its number of B-vertices, mark-attachment edges, cycle rank, and leaves at marks charged to J. Let R be the cycle rank of the contracted mark/connector incidence multigraph, and write
 
 q_J = 2(k_J-1)-b_J+3r_J-p_J,
 q_M = 2e(M)-p_M,
 
-where M ranges over marked groups, and let R be the cycle rank of the contracted mark/connector incidence multigraph. A85's exact identity is
+where M ranges over marked groups. A85's exact identity is
 
 d(P)=R+sum_J q_J+sum_M q_M-f(P)-1,
 rho(P)=R+sum_J r_J.
 
-A85 establishes q_M>=0, q_J>=r_J, and the support/port restrictions. If d(P)<0, then R+sum q_J+sum q_M<=f(P)<=2.
+The inherited structural inequalities are k_J>=b_J, p_J<=k_J, q_J>=r_J, q_M>=0. A negative defect also forces R+sum q_J+sum q_M<=f(P).
 
-## New strictness lemma
+## Theorem
 
-**Lemma.** In this negative-defect peripheral bipartite setup, every cyclic connector satisfies
+**Theorem.** If P is peripheral, bipartite, has 1<=f(P)<=2, and d(P)<0, then every connector J is a tree: r_J=0.
 
-q_J >= r_J+1.
+### Case f(P)=2
 
-In particular, r_J=1,q_J=1 is impossible.
+Let z1,z2 be the two far vertices. They lie in opposite bipartition classes: if they are adjacent this is immediate; otherwise saturation supplies a five-edge path between them, which is odd.
 
-**Proof.** If r_J>=2, use k_J>=b_J and p_J<=k_J:
+There can be no leaf at any mark. Indeed, suppose a leaf ell is attached to a mark a. For each zi, ell and zi are nonadjacent, so saturation requires a simple five-edge path ell-a-...-zi. Since ell has degree one, this gives a four-edge path from a to zi. Bipartiteness forces a and zi into the same class. That would put a in the same class as both z1 and z2, impossible. Hence the total number of leaves charged at marks is zero, so p_J=0 for every J.
 
-q_J = 2(k_J-1)-b_J+3r_J-p_J
-    >= k_J-b_J+3r_J-2
-    >= 3r_J-2
-    >= r_J+1.
+Now suppose J is cyclic. Since J is a simple bipartite graph with at most two C-vertices, it must have b_J>=2: with at most one B-vertex it has at most three vertices and cannot contain a bipartite cycle. Thus
 
-It remains to exclude r_J=1,q_J=1. The equality equation is q_J+p_J+b_J+2=2k_J+3. Together with k_J>=b_J and p_J<=k_J, it forces k_J=b_J=p_J. Thus each B-vertex has exactly one port, every port is charged, and the ports are at distinct marks (there is at most one charged leaf per mark). Each such mark supports a leaf, so its adjacent B-vertex has core degree at least three; hence every B-vertex has at least two neighbors inside J.
+q_J = 2(k_J-1)-b_J+3r_J
+    >= 2(b_J-1)-b_J+3r_J
+    = b_J+3r_J-2
+    >= 3.
 
-Two adjacent B-vertices must have ports of the same hub-color: opposite colors would give a five-edge path between adjacent hubs, closing with xy to a six-cycle. A B-B-B path is impossible: the endpoint ports would be distinct and have the same color, while the length-four path through the three B-vertices and the length-two path through their common hub would form a six-cycle. Therefore the graph induced by B is a matching. Also, a C-vertex has at most two B-neighbors: three such neighbors have distinct ports, two of the same color, and the resulting length-four path through C closes with their common hub to a six-cycle. Since every B has internal degree at least two and at most one B-neighbor, every B has a C-neighbor. Hence b_J<=2c_J<=4, where c_J<=f(P)<=2 counts core C-vertices (far leaves are not in J).
+But d(P)<0 and f(P)=2 imply R+sum q_J+sum q_M<=2. This contradicts q_J>=3. Therefore no connector is cyclic.
 
-There can be no cycle with zero or one C-vertex: the B-subgraph is a matching, and a cycle through one C would have to be a triangle, forbidden by bipartiteness. With two C-vertices, any cycle must use both. If they are nonadjacent, the two arcs between them each have length two or three (the B-subgraph is a matching). Their union has length four, five, or six. Length five is nonbipartite, length six is a forbidden C6, and length four puts the two far vertices in the same bipartition class. But two far vertices must be in opposite classes: if they were in the same class they would be nonadjacent, and their required five-path cannot pass through either hub (the two terminal distances already total at least six), contradicting bipartiteness.
+### Case f(P)=1
 
-If the two C-vertices are adjacent, the unique cycle must use their edge; otherwise the preceding two-arc argument applies. The alternate path has length three (length two gives a triangle), so the unique cycle is C1-B1-B2-C2-C1. There are no additional vertices in J: each C_i already uses one of its at-most-two B-neighbors, and any extra B-vertex must have a C-neighbor and a B-neighbor, creating a second cycle. Thus J is exactly this four-cycle. Let a_i be the unique mark adjacent to B_i. The edge B1B2 forces a1,a2 to have the same hub-color. Both marks support leaves. Since those leaves are charged to J, neither mark has a marked-edge neighbor; and since k_J=b_J=2, there are no other ports of J.
+Negativity gives R+sum q_J+sum q_M<=1. If some J is cyclic, q_J>=r_J>=1, so necessarily r_J=q_J=1, R=0, and every other residual is zero.
 
-Now a1B2 is a nonedge, so saturation requires a simple five-path. If such a path enters J through a1B1, it must stay in J: leaving through a2 and re-entering would repeat a2. The two possible internal paths from a1 to B2 have lengths two and four, not five. If it enters J through a2B2, its prefix from a1 to a2 has length four. If this four-path avoids x, its union with a1-x-a2 is a simple six-cycle. If it uses x, it must start a1-x: a1 has no other route outside J, and a path that starts through B1 cannot leave J and return without repeating a1 or a2. The remaining segment x-to-a2 would then have length three, hence would give a two-edge path x-to-B2 avoiding a2. But B2's only neighbors in this four-cycle are a2, B1, and C2, and neither B1 nor C2 is adjacent to x. This is impossible. Thus no five-path exists, a contradiction.
+The equality q_J=1 in
+q_J=2(k_J-1)-b_J+3r_J-p_J,
+combined with k_J>=b_J and p_J<=k_J, forces k_J=b_J=p_J. Thus every B-vertex has exactly one port, every port is charged to a leaf, and the ports are at distinct marks (at most one leaf can be supported at a mark).
 
-The last step uses the negative-defect budget: any additional port or marked edge incident to a1 or a2 adds two to the total residual Q=sum q_J+sum q_M, with the total number of charged leaves fixed. But q_J=1 and d(P)<0 imply Q<=2, so no such additional incidence is available. This is why the lemma is stated only for the negative-defect frontier. □
+The B-induced graph is a matching. If adjacent B-vertices had opposite hub-colors at their ports, the path through the two B-vertices and their marks, closed by the hub edge xy, would be a six-cycle. A B-B-B path is also impossible: its endpoint ports are distinct and have the same hub-color, and the length-four path between them closes with their common hub to a six-cycle.
 
-## Consequence and exact remaining boundary
+Each C-vertex has at most two B-neighbors. Three B-neighbors have distinct port marks; two of those marks have the same hub-color, and their length-four path through C closes with the two-edge path through that hub to a six-cycle.
 
-If a negative peripheral component has at least one cyclic connector J, the lemma gives Q>=sum_J r_J+1 and hence d(P)>=rho(P)-f(P). In this branch, rho(P)=2 or rho(P)=1,f(P)=1 is nonnegative. The remaining connector-cycle case is rho(P)=1,f(P)=2,R=0,Q=2,d(P)=-1.
+Since f(P)=1, J has at most one C-vertex. A cycle with no C-vertex is impossible because the B-induced graph is a matching. A cycle using the sole C-vertex would require a path between two of its B-neighbors in the B-induced graph. The only possible such path is a single B-B edge, which would make a triangle with C, contradicting bipartiteness. Hence J cannot be cyclic.
 
-A separate branch remains when every J is a tree and the cycle rank lies entirely in the incidence graph R. The strictness lemma does not address this branch. Negativity forces R+Q<=2, so the possible incidence-cycle budgets are (R,Q)=(1,0),(1,1),(2,0), with 1<=f(P)<=2. For f=2 these give d=-2,-1,-1 respectively; for f=1 only (R,Q)=(1,0) remains negative. These are explicit residual states, not assertions of realizability.
+This proves the theorem. □
 
-The corresponding principal exceptional case remains separate: A85's special marked-group charge leaves a possible one-unit gap when rho=1,f=2 and the cycle is in the incidence structure. The present lemma treats only cyclic J-connectors in the peripheral component.
+## Remaining peripheral frontier
+
+The theorem moves all possible negative peripheral cycle rank into the incidence multigraph R. In particular, combining it with A85's exclusion of the incidence-acyclic tree case, a negative peripheral component with an incidence cycle must satisfy:
+
+- f(P)=1: R=1 and Q=0;
+- f(P)=2: either R=1 and Q<=1, or R=2 and Q=0,
+
+where Q=sum_J q_J+sum_M q_M. These are exact arithmetic residual budgets, not assertions that such saturated components exist.
+
+The principal exceptional component remains separate: A85's special marked-group charge leaves its own possible one-unit gap when rho=1 and f=2 with the cycle in the incidence structure.
 
 ## Lean and verification scope
 
-[C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer consequences used here: the r>=2 strict bound, the forced equalities k=b=p at r=1,q=1, the q=2 split, the connector-cycle clearance, and the separate incidence-cycle frontier. It does not formalize the graph/path classification above. This is an author-level conditional lemma, not an independently reviewed or internally verified complete solution.
+[C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer charge inequalities, the f=2 cyclic-connector cost bound, its incompatibility with negative defect, and the exact incidence-cycle budgets. It does not formalize the bipartite path arguments (opposite classes of the far vertices, absence of mark leaves, and the f=1 matching argument). This is an author-level conditional theorem, not an independently reviewed or internally verified complete solution.
 
 ## Next proof obligation
 
-Resolve the two peripheral residual branches separately: the connector-cycle state (rho,f,R,Q)=(1,2,0,2), and the incidence-only states (R,Q)=(1,0),(1,1),(2,0) with f<=2. Classify equality states in the charge identity and use the five-path requirements from each far vertex to both hubs; do not restart the unrestricted kernel census. In parallel, inspect the principal incidence-cycle equality case left by A85.
+Resolve the incidence-only peripheral states: (f,R,Q)=(1,1,0), and f=2 with (R,Q)=(1,0),(1,1),(2,0). Classify the equality states in the contracted incidence multigraph and use the five-path requirements from the far vertices to both hubs. In parallel, inspect the principal incidence-cycle equality case left by A85. Do not restart the unrestricted kernel census.

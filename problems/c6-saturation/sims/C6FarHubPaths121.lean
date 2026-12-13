@@ -2,9 +2,7 @@ import Std
 
 namespace C6FarHubPaths121
 
-/-- In the charged-component identity, q=2(k-1)-b+3r-p. The structural
-    inputs are k>=b (at least one mark attachment per B vertex) and p<=k
-    (at most one charged leaf per attachment). -/
+/-- In the charged-component identity, q=2(k-1)-b+3r-p. -/
 theorem cyclic_budget_lower (b k p r q : Int)
     (hkb : b <= k) (hpk : p <= k) (hr : 2 <= r)
     (heq : q + p + b + 2 = 2*k + 3*r) : r+1 <= q := by omega
@@ -25,7 +23,7 @@ theorem unicyclic_two_budget (b k p q : Int)
     (k=b ∧ p=b-1) ∨ (k=b+1 ∧ p=k) := by omega
 
 /-- For a peripheral exceptional component, d=R+Q-f-1. With f<=2,
-    negativity forces the tiny cycle/budget frontier. -/
+    negativity bounds the total cycle/piece budget. -/
 theorem peripheral_negative_frontier (R Q f d : Int)
     (hf : f <= 2) (heq : d=R+Q-f-1) (hd : d < 0) : R+Q <= 2 := by omega
 
@@ -39,28 +37,33 @@ theorem peripheral_tree_budget (Q f d : Int)
 theorem principal_gap (rho f d : Int)
     (hr : rho=1) (hf : f=2) (hlo : d >= rho-f+4) : d>=3 := by omega
 
-/-- If the incidence graph carries a cycle, negativity with f<=2 leaves
-    only the three tiny incidence-cycle budgets. -/
-theorem peripheral_incidence_cycle_frontier (R Q f d : Int)
-    (hR : 1<=R) (hQ : 0<=Q) (hf : f<=2)
-    (heq : d=R+Q-f-1) (hd : d<0) :
+/-- If f=2, p=0, b>=2, k>=b and r>=1, then q=2(k-1)-b+3r>=3. -/
+theorem two_far_cyclic_connector_cost (b k r q : Int)
+    (hb : 2<=b) (hkb : b<=k) (hr : 1<=r)
+    (heq : q + b + 2 = 2*k + 3*r) : 3<=q := by omega
+
+/-- A cyclic connector of cost at least three is incompatible with a
+    negative-defect f=2 peripheral component. -/
+theorem two_far_cyclic_connector_impossible (R Q q : Int)
+    (hR : 0<=R) (hQ : 0<=Q) (hqQ : q<=Q) (hq : 3<=q)
+    (hneg : R+Q-3<0) : False := by omega
+
+/-- For f=1, negativity and a cyclic connector force the unique arithmetic
+    equality r=q=1 and no other residual cost. -/
+theorem one_far_cyclic_budget (R Q r q : Int)
+    (hR : 0<=R) (hQ : 0<=Q) (hr : 1<=r) (hq : r<=q)
+    (hneg : R+Q-2<0) : R=0 ∧ Q=1 ∧ r=1 ∧ q=1 := by omega
+
+/-- If all connector components are trees, the remaining negative
+    incidence-cycle budgets for f=1 are exact. -/
+theorem one_far_incidence_cycle_frontier (R Q : Int)
+    (hR : 1<=R) (hQ : 0<=Q) (hneg : R+Q-2<0) : R=1 ∧ Q=0 := by omega
+
+/-- If all connector components are trees, the remaining negative
+    incidence-cycle budgets for f=2 are exact. -/
+theorem two_far_incidence_cycle_frontier (R Q : Int)
+    (hR : 1<=R) (hQ : 0<=Q) (hneg : R+Q-3<0) :
     (R=1 ∧ Q<=1) ∨ (R=2 ∧ Q=0) := by omega
-
-/-- The improved cyclic-connector charge clears peripheral rank two. -/
-theorem peripheral_rank_two_cleared (rho f Q d : Int)
-    (hr : rho=2) (hf : f<=2) (hQ : rho+1<=Q)
-    (heq : d=Q-f-1) : 0<=d := by omega
-
-/-- With one cycle and one far vertex, the strengthened connector charge
-    gives nonnegative incremental defect. -/
-theorem peripheral_rank_one_one_far (rho f Q d : Int)
-    (hr : rho=1) (hf : f=1) (hQ : rho+1<=Q)
-    (heq : d=Q-f-1) : 0<=d := by omega
-
-/-- The remaining connector-cycle boundary is rho=1,f=2,Q=2,d=-1. -/
-theorem peripheral_connector_rank_one_last_case (rho f Q d : Int)
-    (hr : rho=1) (hf : f=2) (hQ : rho+1<=Q)
-    (hQ2 : Q<=2) (heq : d=Q-f-1) : Q=2 ∧ d = -1 := by omega
 
 end C6FarHubPaths121
 
@@ -70,7 +73,8 @@ end C6FarHubPaths121
 #print axioms C6FarHubPaths121.peripheral_negative_frontier
 #print axioms C6FarHubPaths121.peripheral_tree_budget
 #print axioms C6FarHubPaths121.principal_gap
-#print axioms C6FarHubPaths121.peripheral_incidence_cycle_frontier
-#print axioms C6FarHubPaths121.peripheral_rank_two_cleared
-#print axioms C6FarHubPaths121.peripheral_rank_one_one_far
-#print axioms C6FarHubPaths121.peripheral_connector_rank_one_last_case
+#print axioms C6FarHubPaths121.two_far_cyclic_connector_cost
+#print axioms C6FarHubPaths121.two_far_cyclic_connector_impossible
+#print axioms C6FarHubPaths121.one_far_cyclic_budget
+#print axioms C6FarHubPaths121.one_far_incidence_cycle_frontier
+#print axioms C6FarHubPaths121.two_far_incidence_cycle_frontier
