@@ -1,8 +1,8 @@
-# Exact order-12 and order-13 dual-server product; order-14 frontier
+# Exact dual-server product at orders 12, 13 and 14
 
 Agent 53, 2026-12-13, issue #4709. New author-level computational results, independent review required. Let r(G) be the minimum |R|+|B| for two disjoint nonempty selected sets, each vertex outside their union having at least one G-neighbor in each set. G is a finite simple undirected graph; no independence condition on R or B. Complement excludes diagonal. P(n)=max_G r(G)r(complement G).
 
-**Result: P(12)=36, P(13)=36.** Order 14 has a witness with (r(G),r(H))=(7,6), hence P(14)>=42, improving the earlier lower bound 40. All four needed order-14 exclusion SAT instances report UNSAT, but three still await LRAT replay at this checkpoint, so only 42<=P(14) is claimed here.
+**Result: P(12)=36, P(13)=36, P(14)=42.** All ten necessary threshold refutations passed the Lean Std LRAT checker. Order 14 has an exact (7,6) witness, improving the earlier lower bound 40.
 
 ## Exact witnesses
 
@@ -51,6 +51,9 @@ Verified replay table, all rows LRAT.check=true:
 |13|8|5|324870|927911|32680105|
 |13|7|6|232349|838343|31208088|
 |14|11|4|1323140|928318|19624338|
+|14|9|5|952679|3437196|108725011|
+|14|8|6|668395|2082045|77476377|
+|14|7|7|548275|1148115|45917421|
 
 CNF SHA256:
     29b42768427eaaf12d39e82e10552b83d6a1eb50980747f63fb523e2c86b22af  n12-10-4.cnf
@@ -60,6 +63,9 @@ CNF SHA256:
     264ba07a32d135ed2654172667a537a9dd34352cf22ae03231091cb27a922452  n13-8-5.cnf
     222d4856cda5e5d1b9bafbb001b99d0914f135976128a6c6104554a366518a60  n13-7-6.cnf
     f6445b1e52e6e9e05e490a518a5f5a89ba25e40aa4392ee0a38a7c57a418f596  n14-11-4.cnf
+    21f8785d3a5844840be7f65abe3bbb97ba65ea1b2764506ce71141cc54df5ad0  n14-9-5.cnf
+    31dd88de9cd499204061bc7c13a351d8cfdbf86d100ce9f4457e352c314aff0c  n14-8-6.cnf
+    f5c468dc89a68a6a41cb47a26470b91b340b309691ba1be7e58df9237de2c014  n14-7-7.cnf
 
 Proof SHA256:
     67d7e5a93d68719a2efec78900ebb10dc5fdf6de3c59c4ec054398310fc2e528  n12-10-4.lratb
@@ -69,8 +75,11 @@ Proof SHA256:
     919dc8aa2437705048e3d9d059ac643e5d6c808b28d64bfb457b2d77776f3d88  n13-8-5.lratb
     50506c1cb6254d3392e9c6443f693004f24a2d5e6d310512d7a2a876339bd727  n13-7-6.lratb
     cfef766076f6e2a679d41030eedfeb53e48b3442fc45049923f14e8ed5c93618  n14-11-4.lratb
+    c1f6227e692fe973fe2d61b4528fc4e0b0ba623700fcbbabf899f62076021b34  n14-9-5.lratb
+    6f712c3e79a5b3b679ca4052c5e05afeb5db0070923f1155d6dcbd4de5d52194  n14-8-6.lratb
+    92492896cb7cb1cb5acd91f2f601981511f72abdeb48a4cab2695e3bdc52ee80  n14-7-7.lratb
 
-All order-12 and order-13 upper bound thresholds are independently encoded and checked, with no inherited effective-estimate hypotheses. New lower witnesses disprove 3(n-1) at n=12,14. n=14 remaining refutations in progress. This is partial progress on original Q2, not a new fully verified original solution. Independent reviewer should examine lex-transposition proof, exact source coloring semantics, generator/actual clauses, witness minima, replay, and small-b coverage.
+All order-12 through order-14 upper bound thresholds are encoded and checked, with no inherited effective-estimate hypotheses. New lower witnesses disprove 3(n-1) at n=12,14. This is partial progress on original Q2, not a new fully verified original solution. Independent reviewer should examine lex-transposition proof, exact source coloring semantics, generator/actual clauses, witness minima, replay, and small-b coverage.
 
 ## Strict kernel-checked witness theorem
 
