@@ -49,7 +49,7 @@ recovering Agent 102's exact typical dimension. At q=0 the tilted distribution f
 
 - The IFS maps, partition, weights, pressure factorization, pressure involution, endpoint limits, and Legendre-transform parametrization are derived above.
 - The passage from pressure to ball-local-dimension Hausdorff spectrum is the cited classical OSC multifractal theorem; it is not reproved here.
-- Existing AlternatingIFS102.lean checks only the two-step conjugacy and affine map formulas. It does not formalize the pressure equation, its involution, or the measure-theoretic multifractal theorem. No new Lean kernel result is claimed.
+- Lean formalization: sims/AlternatingPressure55.lean kernel-checks the abstract pressure involution from injectivity of M, the factorized pressure equation, commutativity, nonvanishing of a factor of a unit product, and cancellation by nonzero factors. Pinned Lean 4.36.0-rc2 replay passed in GitHub Actions run 49164500095. The concrete analytic proof that M is injective/positive is not formalized, and neither is the OSC multifractal theorem. Existing AlternatingIFS102.lean still checks only the two-step conjugacy and affine map formulas.
 - The result is a square-order companion theorem, not a classification of nonsquare continuous solutions.
 
 ## References
