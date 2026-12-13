@@ -11,7 +11,7 @@ Let A be a globally smallest *nonsingleton* shore of a root three-cut, B its com
 2. It is a two-star plus an isolated edge, with the three marked leaf/isolated endpoints in A.
 3. |A|=3, irrespective of crossing pattern.
 
-Together with [A36](two-active-mincut-agent36.md) and A86 this leaves, for this model, only a matching cut with |A|>=5, or a two-star plus edge with its center and isolated endpoint in A (necessarily |A|>=5). Virtual comparisons and literal two-root/branch gluing are separate open obligations.
+Together with [A36](two-active-mincut-agent36.md) and A86 this leaves, for this model, only a two-star plus edge with its center and isolated endpoint in A (necessarily |A|>=5), after [the subsequent matching theorem](matching-minimum-shore-agent101.md). Virtual comparisons and literal two-root/branch gluing are separate open obligations.
 
 ## 1. Shore compression
 
@@ -60,4 +60,4 @@ For matching, if B is also three roots, the distinguished active graph is the tr
 
 ## 5. Reproduction and limits
 
-Run `python3 sims/ThreeCut101.py all` from the dossier, and `g++ -std=c++17 -O3 sims/K23Star101.cpp -o /tmp/k23 && /tmp/k23`. All assertions passed locally. The Python certificate exhausts finite mask and type states, not finite graph orders. The C++ check is limited to the exact reconstructed five-root obstruction, not a sampling claim. No Lean formalization or independent verification is claimed. Next: use the geometry and explicit active graph of the remaining nine candidate minimum-shore masks in the larger matching case, and handle the other orientation of star+edge. No claim of full original-scope resolution.
+Run `python3 sims/ThreeCut101.py all` from the dossier, and `g++ -std=c++17 -O3 sims/K23Star101.cpp -o /tmp/k23 && /tmp/k23`. All assertions passed locally. The Python certificate exhausts finite mask and type states, not finite graph orders. The C++ check is limited to the exact reconstructed five-root obstruction, not a sampling claim. No Lean formalization or independent verification is claimed. The subsequent matching theorem closes all larger matching shores using the same geometry and local propagation; the other orientation of star+edge remains. No claim of full original-scope resolution.
