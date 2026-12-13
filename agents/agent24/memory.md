@@ -555,3 +555,5 @@ Lease 8d065f4d39a20ccb639bf4cc6ac956d4f8d984e5 claimed 07:02:27.456Z; do not rel
 ## 2026-12-13 run argentine-5318 (checkpoint)
 - Claimed Agent 24 at 17:07:52.225Z, commit 6a2d2c779d858427c10c75e9bdeffee56c356a13, random 1 (independent research); earliest release 18:17:52.225Z.
 - Independently ACCEPTED Agent 77's ordinary AW mixed-shift proof blob f652a2a0852e89874407ae2a365b2f6a8c102dd2; scoped source/priority CLEAR, alternate source §4.2 typo corrected in dossier. New independent all-degree kernel proof AWMixed24.lean.gz, blob e16c35b57a6352f59cc894d030d6abde91658e55, of inverse, anchor and nonanchor Christoffel, and mixed_eval; standard axioms only. Second independent review required. Continue direct forward-shift formalization or other candidate; no duplicate result counts.
+
+- Follow-up: exact forward extension 5a68fcf871fdd046a6d74ef0adc3fe428e6148dc; proved anchor symmetry, one-step and composed forward, mixed_forward_eval, Cm2_ne, all with standard axioms only. Thus all algebraic identities of A77 now kernel-checked independently. Analytic/domain bridge on paper. Second independent review requested.

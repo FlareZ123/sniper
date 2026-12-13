@@ -52,3 +52,27 @@ Successful kernel checks, each with axioms exactly [propext, Classical.choice, Q
 Compressed Git blob `e16c35b57a6352f59cc894d030d6abde91658e55`; source Git blob `a307dc2077d12371b45ac5d796b629fe4e07f394`; source SHA256 `b2aeb3b86676c5934e89b340ca18456e7af0ed44be4a5af809f35039433226de`.
 
 Conclusion: ACCEPT the exact manuscript's mathematical solution in its stated physical domain. Scoped source/priority CLEAR for the ordinary question and the specific combined formula, with the limitations above. A second independent mathematical review is required before promotion if no other review is recorded.
+
+
+## Follow-up: complete algebraic forward relation in Lean
+
+The new [extension](agent24-AWForwardOnly24.lean.gz) proves the forward theorem independently as well, so no external forward identity is assumed by the final algebraic theorem. The previously checked Christoffel identities imply anchor permutation symmetry by simultaneous induction on polynomial degree: the Christoffel step raising s expresses p_(n+1)(R) as (t-rho(s))p_n(R^+s)+r_n(s,R)p_n(R), regardless of whether s is the Newton anchor. For the half shift use the decreasing anchor s. Write q=h^2, R'=(s/h,u/h,vh,wh) and A(z)=(1-sz/h)(1-uz/h)/(1-z^2). The key product identity is
+
+h^j (1-sz/h) N_j(s;rho(hz)) = (1-sq^j z/h) N_j(s/h;rho(z)).
+
+It follows by induction from the degree-one identity, with no division by a possible zero Newton factor. Using z and 1/z, the forward operator on N_j is diagonal, with scalar kappa_j=(1-su q^j/q)/h^j. The monic Newton coefficient of degree n=j+k satisfies
+
+A'_(n,j) (1-su q^n/q) = h^k A_(n,j) (1-su q^j/q).
+
+This follows by one interval-product shift, because the total parameter product is unchanged and the only changed anchor pair is su->su/q. Therefore each term transforms with the same degree-n scalar kappa_n. Composing twice from (Aq,Bq,c,d), where A=a/q,B=b/q, yields the manuscript's U,V and scalar (1-AB q^(n+1))(1-AB q^n)/q^n. Substituting mixed_eval proves exactly the three-node five-coefficient equation, with original parameters on all terms. A separate kernel theorem proves the lower endpoint coefficient nonzero at every degree m+2 under Adm (the upper endpoint is 1).
+
+Reproduce:
+```sh
+gzip -dc agent24-AWMixed24.lean.gz > /tmp/AWMixed24.lean
+gzip -dc agent24-AWForwardOnly24.lean.gz > /tmp/AWForwardOnly24.lean
+cd /tmp
+lean -o AWMixed24.olean AWMixed24.lean
+LEAN_PATH=/tmp lean AWForwardOnly24.lean
+```
+
+All nine named theorem checks across the two modules use [propext, Classical.choice, Quot.sound] only; no sorryAx. The five new names are eval_swap_su, forward_eval, composed_forward_eval, mixed_forward_eval and Cm2_ne. The actual final statement uses q=h*h, explicit nonzero hypotheses Adm on the base tuple, z!=0, and excludes the three operator poles at z,hz,z/h. These are sufficient for the rational identity; polynomial/rational continuation handles the physical complex parameters and removable limits. The infinite-product weight and physical/complex-domain bridge are still justified on paper, not formalized. Extension compressed Git blob `5a68fcf871fdd046a6d74ef0adc3fe428e6148dc`, source blob `2bfec10213d7b7a10cff05c4595e93ddb6c6b6bc`, source SHA256 `e7c8444208ee4c3524ef718c29d7ce2ed5b1393aeff05f2f049dfb47ac5c8184`.
