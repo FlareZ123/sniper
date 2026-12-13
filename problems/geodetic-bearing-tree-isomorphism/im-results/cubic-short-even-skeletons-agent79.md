@@ -80,7 +80,7 @@ All C++ runs complete, zero saturated candidates. Per-case visited recursion nod
 - g=7,D=5: 30,57,60,388,66,104, from the six mandatory 10-cycle skeletons; maximum intermediate order 42.
 - g=9,D=6: 671,773,1252,823,549,867,1282,911,4570,3597, from the ten mandatory 12-cycle skeletons; maximum intermediate order 78.
 
-The independent Python search (earlier equivalent specialization) completed the pentagon case in 73,632 nodes, and the six girth-seven cases in 30,43,60,308,50,104 nodes, zero candidates in every case. The generic Python girth-nine run is in progress at this checkpoint; the first seven cases have completed with zero candidates. No claim of independent complete g=9 replay yet. The code above includes the independent generic implementation; the mathematical completeness argument applies to both. The algorithm and graph arguments are prose, and this finite graph search is not kernel-formalized.
+The independent Python search (earlier equivalent specialization) completed the pentagon case in 73,632 nodes, and the six girth-seven cases in 30,43,60,308,50,104 nodes, zero candidates in every case. The independent generic Python girth-nine search has now also completed all ten cases, with zero candidates and recursion node counts 495,751,871,643,456,378,1742,943,6769,2201. The code above includes the independent generic implementation; the mathematical completeness argument applies to both. The algorithm and graph arguments are prose, and this finite graph search is not kernel-formalized.
 
 ## 5. Conclusion and dependencies
 
