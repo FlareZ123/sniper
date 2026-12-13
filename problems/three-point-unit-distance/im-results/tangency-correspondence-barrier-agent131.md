@@ -48,3 +48,18 @@ A plausible next attack is to compare the tangent cones of (D_W) and the inverse
 ## Status
 
 Established: the finite-cover/finite-fiber reduction and the (O(n)) per-good-quadruple cap, conditional only on the cited algebraic inputs. Not established: any improved global exponent, a sublinear per-(W) bound, or a full treatment of the low-occupancy support-sphere band. The generic-sampling observation is only a local obstruction to an (O(1)) claim; it is not a counterexample to the original global theorem.
+
+## Oriented-sphere (null-line) formulation of the global bottleneck
+
+There is a useful parameter-space reformulation of the same tangency condition. Represent an oriented sphere by σ=(c,\rho)\in\mathbb R^3\times\mathbb R, where c is its center and \rho its signed radius. At a smooth point x of a surface Q, choose its unit normal n_Q(x). The oriented spheres tangent to Q at x are exactly
+\[
+L_{Q,x}=\{(x+\rho n_Q(x),\rho):\rho\in\mathbb R\}.
+\]
+This is an affine line in four-dimensional sphere-parameter space. Its direction (n_Q(x),1) is null for the Minkowski quadratic form \(|dc|^2-d\rho^2\). A support sphere S for an inverse conic \Gamma=Q\cap S with singular anchor x is a point on this null line.
+
+For the intermediate-angle family, Q is indexed by the unordered source pair (y,z) and one of finitely many labels, while x ranges over P\cap Q. Thus there are at most O(n^3) candidate null lines. A61's uniqueness of the inverse conic for fixed (x,y,z,k) means that each indexed (Q,x) contributes at most one actual support-sphere point in the pair-unique branch. A22's fixed-support theorem says that a fixed sphere point lies on at most two of the lines belonging to any one Q (one in the strict intermediate branch).
+
+The set of spheres supporting a curve with at least t points of P has size O(n^4/t^4) in the nonplanar spherical branch: choose four noncoplanar points of the curve, which determine its sphere. The planar-support branch is handled separately by three noncollinear points and has the analogous O(n^3/t^3) count. The current fixed-support estimate bounds the number of relevant null lines through each rich sphere point by O(n^{3/2+\epsilon}), reproducing the existing per-support estimate.
+
+This formulation isolates the missing global input: bound how many of the O(n^3) specially generated null lines land on sphere points whose support intersection contains t points of P. Two distinct sphere-parameter points share at most one null line (their difference determines it, when null), so the point-line incidence graph is K_{2,2}-free; by itself that generic fact does not beat the trivial O(n^3) line count in the low-richness range. A useful improvement must exploit the restricted directions n_Q(x), the common P that generates both Q and S, or a stronger cross-Q incidence theorem. This is a reformulation only; no new global exponent is claimed.
+
