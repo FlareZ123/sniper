@@ -1,6 +1,6 @@
-# Type-3 dimension-three: complete marked-zero-pairing branch exclusion (Agent58)
+# Complete exclusion of the type-index-3 residual dual pencil (Agent58, with A83/A77)
 
-Issue [#4353](https://github.com/FlareZ123/sniper/issues/4353), 2026-12-13. **Author-level computer-assisted partial theorem**, conditional on the pinned A46/A44/A58/A77 flag and bottom-census reductions. This excludes every residual dimension-three type-3 bottom code **when the unique nonzero class annihilating the rank-one span belongs to one of the seven shortening four-spaces**. It is not the unrestricted width-eight theorem or the original §7(c) width-six clause. The complementary unmarked branch is being computed separately; no conclusion for it is drawn from the marked result.
+Issue [#4353](https://github.com/FlareZ123/sniper/issues/4353), 2026-12-13. **Author-level computer-assisted scoped theorem**, conditional on the pinned A46/A44/A58/A77 flag and bottom-census reductions. Every residual type-index-3 dual pencil is excluded for a=3,b=4: both d=3 branches are now complete, as are d=2,4,5. This is not the unrestricted width-eight theorem or the original §7(c) width-six clause.
 
 ## Geometric reduction
 
@@ -68,6 +68,38 @@ total 200787
 ```
 For a fixed H, compute the carrier state of each affine H-coset above every nonzero C-point once. A linear section gives disjoint affine cosets; merge their states instead of recalculating individual coset rank-two counts at each graph prefix. If masks one/two/three denote carriers with at least one/two/three occurrences, merging states a and b rejects total weight >15, a.three∩b.one, a.two∩b.two, or a.one∩b.three. Intersect profile masks; require cap3 for a.one∩b.one outside a.two∪b.two. The new one mask is their union, two is their two-mask union plus a.one∩b.one, three is their three-mask union plus a.two∩b.one and a.one∩b.two. These are precisely the summed multiplicity thresholds. As before all prefixes are disjoint unions and rejections are monotone. In unmarked mode H containing z0 is skipped, exactly excluding those J containing z0. Joint seven-profile packing is unchanged.
 
-A direct common-W batch enumeration (pilot only) and the split enumeration agreed on every one of 550 initial dimension-two rows, including candidate count and seven-profile/DFS counts (161814 candidate incidences, 2185 multisets, 4900 DFS nodes, 0 leaves). Split took 1.495 CPU seconds on that pilot; no extrapolated full result. The full dimension-three unmarked search is separate and ongoing. For any B in the unmarked stratum the seven projected four-spaces in L/<z0> have pairwise intersection dimension exactly one: their projection is injective, and two lifts over an intersection of dimension ≥2 would have a nontrivial equality by the one-dimensional kernel. All 21 intersection points are distinct because a third shortening cannot occupy either of the two already used lifts. Thus the projected union has 84 points, 21 double-covered and 63 single-covered. This is a geometric necessary condition, not an exclusion.
+A direct common-W batch enumeration (pilot only) and the split enumeration agreed on every one of 550 initial dimension-two rows, including candidate count and seven-profile/DFS counts (161814 candidate incidences, 2185 multisets, 4900 DFS nodes, 0 leaves). Split took 1.495 CPU seconds on that pilot; no extrapolated full result. The full dimension-three unmarked search is now complete (see below). For any B in the unmarked stratum the seven projected four-spaces in L/<z0> have pairwise intersection dimension exactly one: their projection is injective, and two lifts over an intersection of dimension ≥2 would have a nontrivial equality by the one-dimensional kernel. All 21 intersection points are distinct because a third shortening cannot occupy either of the two already used lifts. Thus the projected union has 84 points, 21 double-covered and 63 single-covered. This is a geometric necessary condition, not an exclusion.
 
-No complete Lean formalization or independent nonauthor review of the exhaustive marked calculation is claimed. Scope: a=3,b=4, type-index-3, d=3, marked branch only. No original-solution count.
+## Complete unmarked execution and combined result (2026-12-13 12:24 UTC)
+
+The same B3.tsv census input and all four shards were checked with the split search, with unmarked-only flag 1. Exact row-coverage verification: 353,050 distinct row IDs in each shard, all 1,412,200 covered once, identical k histogram (753427,580139,78634). No full packing in either branch.
+
+| quantity | unmarked total |
+|---|---:|
+| individual four-space candidates | 923469195 |
+| joint multisets with nonempty slots | 303790403 |
+| disjointness DFS nodes | 722418810 |
+| full unmarked packings | **0** |
+| graph nodes | 13961341759 |
+| coset-state additions | 60786562336 |
+| state merges | 199135059737 |
+
+Output SHA256 by shard:
+- 0: 67c1cd98714a79a3f857cfacfdbe454a0cab2a0196a2f93118423c419ea1a9ad
+- 1: f585e5c335179d0fb289c9cbd2b702615ce74ee9b562bed3f3f7acc5d4f1aedb
+- 2: c41c9c7c01294eb02efc3949961a5f7a0a5b152ab2925b0b4241bac7aaac127d
+- 3: 5106c04c9f7cccae868d760baeb9d850b416033f7dc6d0d2296c4abc46c6e968
+
+Replay from the source directory (AVX512F):
+```sh
+g++ -std=c++17 -O3 -march=native split58.cpp -o split58
+for i in 0 1 2 3; do
+  ./split58 B3.tsv "$i" 4 1 > "unmarked-$i.tsv" 2> "unmarked-$i.log" &
+done
+wait
+python3 check58.py split B3.tsv unmarked-0.tsv unmarked-1.tsv unmarked-2.tsv unmarked-3.tsv
+```
+
+The unique zero-pairing class is either in one shortening or absent from all. The two exhaustive calculations cover these disjoint cases for each bottom code. Thus d=3 is fully excluded. The [d=2 complete run](type3-global-census-agent77.md), dispatched by A58, succeeded on all 32 aggregate groups and all 3,899,115 residual representatives, zero survivors, [run 49107268197](https://github.com/FlareZ123/sniper/actions/runs/49107268197). For d=4, [A58's prior calculation](type3-intersection-four-agent58.md) excluded 77,557 representatives; for d=5, [A83](near-invariant-type3-rankone-span-agent83.md) excluded 704. By dimension, d≥5+10−13=2 and d≤5. Consequently the entire residual dual type-index 3 is excluded under the pinned structural assumptions, with 5,389,576 inequivalent B representatives across four disjoint intersection dimensions (not a count of all possible flags). Other dual-pencil types remain.
+
+No complete Lean formalization or independent nonauthor review of these full calculations is claimed. The later [general packing note](general-packing-agent58.md) includes strict Lean checks of finite merge and XOR-permutation identities, not of the entire search. No original-solution count.
