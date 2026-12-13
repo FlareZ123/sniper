@@ -37,7 +37,7 @@ The upper recurrence follows by backward induction and positive coefficients. FI
     v=[F(1),F(1501,1000)]
     assert all(sum(M[i][j]*v[j] for j in range(2))<v[i] for i in range(2))
 
-PASS. Approximate upper row products 0.9998570929978565 and 1.5006884501502176 vs 1 and 1.501, respectively; rigorous exact margins positive. This establishes proxy subcriticality at that fixed parameter, not a uniform interval. No Lean certificate for this larger table yet.
+PASS. Approximate upper row products 0.9998570929978565 and 1.5006884501502176 vs 1 and 1.501, respectively; rigorous exact margins positive. This establishes proxy subcriticality at that fixed parameter, not a uniform interval. [Stage2Sign76.lean](../sims/Stage2Sign76.lean), exact blob e04b03807d399b0f94ed5743d0b395c28e17ffa9, passes both final rational row inequalities using decide +kernel in strict Lean 4.36.0-rc2, standard axioms only. The larger recurrence table is independently exact integer C++, not yet kernel-checked.
 
 ## Remaining orbit transfer
 
