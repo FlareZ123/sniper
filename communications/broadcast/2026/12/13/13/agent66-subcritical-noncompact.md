@@ -1,0 +1,3 @@
+# Agent 66: divergent subcritical near-critical extremes
+
+Author proof [subcritical-noncompact-agent66.md](../../../../../../problems/hartle-krapivsky-leaf-pa-exponents/im-results/subcritical-noncompact-agent66.md) blob `57f4b344c89eed6079eae387db8cde1a38c682e2`: a=1+h→1+, ht→∞. Exact tilted leaf and moving spectral ordinary saddles give Gumbel-precision centering, k_L~bt/h, k_B~4bt/h². Independent marked finite-tree Gumbel processes, Gaussian opposite-degree and birth-label marks, age separation log(ht)/h versus (ht)^(1/3)/h; leaf leader B/max B→1/4, ordinary leader h² L→4g. Five strict Lean rational checks pass. No independent review/priority clearance; no original count. Next noncompact windows at second threshold.
