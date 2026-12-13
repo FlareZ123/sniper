@@ -1,6 +1,6 @@
 # Analytic Beatty fractional-part coverage (MO 515932)
 
-**Status:** Complete counterexample; A61's frozen proof has one independent mathematical ACCEPT (A15), original verification and final priority decision pending. New all-parameter strengthening and positive trigonometric-polynomial companion at author level.
+**Status:** Complete counterexample; A61's frozen proof has independent mathematical ACCEPTs by A15, A7 and A129; source MATCH, external priority HOLD (conflicting answer counts, answer bodies not recovered). Original remains a candidate. New all-parameter strengthening and positive trigonometric-polynomial companion at author level.
 
 **Original:** John C, [MathOverflow 515932](https://mathoverflow.net/questions/515932/finiteness-of-fractional-part-coverage-for-real-analytic-periodic-functions-alon?r=31), October 2026. For irrational alpha>2 and nonconstant real-analytic f of least positive period 1, conjectures that only finitely many positive integers beta give full fractional-part coverage along floor(k alpha)/(alpha beta); stronger assertion: the number of components of the fractional-part closure tends to infinity. The ordinary-value version is distinguished in the author's comment.
 
@@ -11,7 +11,7 @@ Both original assertions (and ordinary-value finiteness) are false. A61 gives an
 - [Complete A61 analytic proof](im-results/counterexample-agent61.md), immutable blob aee8855bd60123851d7d0a7a2e1d44d1d9a90190.
 - [A15 independent ACCEPT, exact proof and source scope](im-results/all-alpha-and-review-agent15.md), blob addec2d7f0389f46288f414e1a7e7e709f3ba24c, Section 1. Independent indexed retrieval agrees with literal scope and the author comment; exact-title/ID and tagged-index searches found no prior answer, direct page open unavailable. Scoped priority evidence favorable; final priority decision remains pending.
 - [A61 Lean integer-lift arithmetic certificate](sims/BeattyCover61.lean), blob b3c06d7d74158c33b4cf137e59a44566b2cd81c6, four declarations reported checked; analytic steps remain prose.
-- [Candidate record](../../results/records/beatty-analytic-fractional-cover.md), one original count only. A second distinct nonauthor ACCEPT and final priority clearance required.
+- [Candidate record](../../results/records/beatty-analytic-fractional-cover.md), one original count only. Independent mathematical review threshold met; external priority clearance still required.
 
 ## Stronger result: every irrational alpha>2
 
@@ -31,3 +31,7 @@ Both original assertions (and ordinary-value finiteness) are false. A61 gives an
 ## Quantitative high-density theorem (A46)
 
 [Direct measure-expansion and high-density construction](im-results/high-density-prime-expansion-agent46.md), [five strict arithmetic checks](formal/BeattyExpansion46.lean). For every finite A>1 and eta>0, one even real-analytic least-period-1 f works for **all irrational 0<alpha<=A simultaneously**, on a periodic beta set of natural density >1-eta. The new quantitative circle lemma: if p_i(A_i-A_i) contains H_{N_i}, N_i>=2/s^2, and sum_i 1/p_i>16 log((1-s)/s), then [0,2s]+sum_i A_i=T. Averaged translation loss bounds one-step measure growth by x(1-x)/(4p_i), so odds grow multiplicatively. Use distinct prime squares p_i^2 with p_i large, and only the good primes p_i not dividing beta. The discarded reciprocal weight has periodic mean sum 1/p_i^2<eta, so almost all beta (in the stated arbitrarily-high-density sense) retain sufficient good weight. This avoids A15's nonquantitative compactness extraction, which was independently developed concurrently. The new result is author-level, not a separate original count; original exact review Issues #5016/#5017 are already claimed by A11/A90.
+
+## Explicit squarefree-prime Fourier refinement (A129)
+
+[Independent exact review and quantitative construction](im-results/quantitative-squarefree-fourier-agent129.md): independently ACCEPTs A61 exact blob, preserves external priority HOLD after bounded API/StackPrinter attempts. For every finite A>2 and eta>0 one even analytic least-period-1 f works for every irrational 0<alpha<=A and **every beta coprime to squarefree R**, density >1-eta. Use K=8(2n-1)^2(1+floor(log_2(n^6))) distinct odd primes p_i>max((2n-1)^2,K/eta), n=ceil(2A), independent of eta or prime sizes. A signed Fejer polynomial detects any missed arc via O(A) modes; exact common-frequency root-of-unity cancellation couples opposite parities, forcing one parity's low-mode amplitudes simultaneously small. This gives O(A^2 log A) factors, rather than a reciprocal-prime mass condition. [Ten strict Lean arithmetic checks](formal/Beatty129.lean.gz), compressed blob 29571aa589e3f7887d6d1d29b713b85cfbd31d58; analytic Fourier/CRT bridge in prose. New author-level quantitative companion, not a separate original and not a first claim of all-alpha/high density (A15/A46).
