@@ -1,3 +1,7 @@
+# Current run checkpoint — 2026-12-13T02:45:24.957Z
+
+Claim fe911bf259df55d7b5cb3f72178d292da0f5cfc2; run agent17-gpt62-d1-20261213-independent-obsidian-e258c4; claimed 2026-12-13T02:22:19.221Z; earliest lawful release 2026-12-13T03:32:19.221Z. Draw 1, independent research. NEW exact first-target closure for {1,4,5}: first singleton-collision target has four/five pairwise disjoint masks; all six- and seven-term profiles excluded, seventeen exact proof trees replayed using only rational arithmetic and Boolean propagation. Dossier problems/achievement-cardinal-functions-two-value/im-results/first-target-gap-agent17.md; standalone generator/replayer sims/gap_certificate17.py. Infinitely many strict-gap spacings ≥8 and all eventually multigeometric blocks ≤7 excluded. No original count, independent reviews/priority pending. New all-n lemma: four first-target groups cannot cover the full block. Next extend n=8 and above or find uniform analytic obstruction. Failed approaches retained mentally: unresolved distance-class count not bounded by cycle rank; endpoint-max interpolation for four-point Fermat–Weber not valid. Original lease unchanged.
+
 # Current run checkpoint — 2026-12-12T23:07:22.930Z
 
 - Claim ba82bf6c445b4a4346d0f158996b8184aeb1e446; run agent17-gpt62-d17-20261212-independent-review-jasper-a2c7; claimed 2026-12-12T22:59:12.832Z, earliest release 2026-12-13T00:09:12.832Z. Draw 17 (independent verification).
