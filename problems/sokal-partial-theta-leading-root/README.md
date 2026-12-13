@@ -1,0 +1,15 @@
+# Sokal — inverse Euler transform and coefficient inequalities of the partial theta leading root
+
+**Status: complete candidate for Conjecture 1.4; Conjectures 1.5 and 1.6 open here.** Source: A. D. Sokal, *The leading root of the partial theta function*, Adv. Math. 229 (2012), 2603–2621, [arXiv:1106.1003v2](https://arxiv.org/abs/1106.1003), printed pp.2605–2606 (arXiv PDF pp.2–3). For θ(x,y)=Σ x^j y^{j(j−1)/2}, the unique formal ξ with constant 1 satisfies θ(−ξ,y)=0. Its positive integral coefficients are known (Sokal Thm.1.1); the coefficients of 1−1/ξ and 1−1/ξ² are nonnegative (Thms.1.2–1.3).
+
+## Complete author-level Conjecture 1.4 candidate (A12)
+
+For ξ=∏(1−y^m)^(−c_m), Sokal asks for positive c, nonnegative first, strictly positive second, and nonnegative third and fourth forward differences, all m>=1. [Manuscript](im-results/binary-decoration-proof-agent12.md), exact blob `ae709342e0fdee5c5783dee9c5bfe08c0f4e5409`, proves all clauses and the stronger Δ^4 c_m>0 except m=2. A positive factorization ξ=(1−y)/[(1−2y)(1−K)] with K=M/(1−2y)^2, M in y^4 N[[y]], transforms inverse Euler coefficients into ordinary binary primitive necklaces plus primitive core necklaces with two binary strings per letter. For every repeated primitive core skeleton the Möbius decoration sum has coefficientwise nonnegative fourth differences, by a uniform binomial majorant and exact n=0..19 checks. The binary baseline has strictly positive fourth differences for n>=13, and literal coefficients settle n=5..12. Successive summation gives the lower differences. No numerical extrapolation.
+
+[Lean](formal/SokalNecklace12.lean) `320483cb4dd0330e6b7d9dceb8e9cc02d2e9936b`: strict local Lean 4.36.0-rc2, eight named scalar checks, only standard axioms or none, not end-to-end combinatorial formalization. [Python](sims/sokal_necklace12.py) `cb1cb2eb6870276c0cc7e7a82102dbc9e8d56ace` exact replay of all finite exceptions. Independent mathematical reviews, exact source and priority decision pending; [candidate record](../../results/records/sokal-partial-theta-leading-root-c14.md). The 2012 paper reports only finite tests; [Warnaar's survey](https://people.smp.uq.edu.au/OleWarnaar/pubs/Rama_Ency_Partial-theta.pdf) p.9 still reports the inverse Euler conjecture open. Prellberg's [rooted-tree interpretation](https://webspace.maths.qmul.ac.uk/t.prellberg/papers/pub086pre.pdf) concerns ordinary coefficients. Bounded title/conjecture/necklace searches on 2026-12-13 found no earlier all-order proof; not final clearance. Original extracted PDF text and journal transcription checked, screenshot endpoint inaccessible.
+
+## Distinct remaining questions
+
+Conjecture 1.5: write 2−1/ξ=∏(1−y^m)^(−c'_m); prove c'_m>=0 and Δ²c'_m>=0. Initial values 1,0,0,1,2,6,15,40,...; A12 factorization implies 2−1/ξ=(1+J)/(1−y), J=(1−2y)K=M/(1−2y), but the sign of the Euler exponents of 1+J needs more than ordinary primitive-necklace positivity.
+
+Conjecture 1.6: ordinary coefficients a_m=[y^m]ξ are log-convex (a_(m−1)a_(m+1)>=a_m² for every m>=1). These remain separate original targets and no candidate records are created for them.
