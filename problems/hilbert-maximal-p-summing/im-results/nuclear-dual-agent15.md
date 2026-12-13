@@ -84,6 +84,35 @@ Optimizing the quadratic quotient gives (3); F=1 implies C=B and is immediate. A
 
 The [standard-library exact checker](../sims/check_nuclear_dual_agent15.py) verifies both positive definite matrices, solves the Lyapunov equation in rational coordinates (remove sqrt(d) by congruence), and computes the displayed strict negative fraction. This does not refute (2), only the attempt to prove it by (3) and (4).
 
-## 5. Next proof targets, not claims
+## 5. Stronger measurement and rational moment hierarchy
+
+The obstruction in Section 4 is specific to the quadratic estimate. A new stronger general bound (Agent15, 13 December 2026) follows by measuring in the eigenbasis of the symmetric logarithmic derivative U=R_M0^(-1)(Y0). Restrict to the joint support of C,B, where M0>0, and let u_i be the eigenvalues of U, p_i the diagonal entries of M0 in that eigenbasis. The Lyapunov equation gives C_ii=p_i(1+u_i), B_ii=p_i(1-u_i), so p_i>0, sum p_i=1, and |u_i|<=1. Polar-aligned square purifications R,S have overlap F; row-wise Cauchy--Schwarz gives
+
+    F(C,B) <= sum_i sqrt(C_ii B_ii) = sum_i p_i sqrt(1-u_i²).
+
+Let A be the random variable taking values u_i² with probabilities p_i, and M_j=E A^j=tr(M0 U^(2j)), M_0=1. Then
+
+    1-F² >= M_1 + Var(sqrt(1-A))
+           >= M_1 + (M_2-M_1²)/4.                            (5)
+
+The first inequality is the exact identity 1-(E sqrt(1-A))²=M_1+Var(sqrt(1-A)); the second follows from the pairwise variance identity and |sqrt(1-a)-sqrt(1-b)|>=|a-b|/2. More generally, let A' be an independent copy. Concavity of sqrt gives sqrt(1-a)+sqrt(1-b)<=2-(a+b)/2. Hence for every integer N>=0,
+
+    1-F² >= M_1 + sum_(k=0)^N (k+1)/(8*4^k)
+                              E[(A-A')²(A+A')^k].             (6)
+
+Indeed for unequal a,b the squared difference of the square roots is (a-b)²/[sqrt(1-a)+sqrt(1-b)]², whose denominator reciprocal is at least (1/4)(1-(a+b)/4)^(-2). All terms of its geometric derivative series are nonnegative; at a=b both sides of the variance integrand are zero. The k=0 term is Var(A)/4. The k=1 term is (M_3-M_1 M_2)/8. All expectations in (6) are explicit rational polynomials in the moments:
+
+    E[(A-A')²(A+A')^k]
+      =sum_(l=0)^k binom(k,l)
+          [M_(l+2) M_(k-l)+M_l M_(k-l+2)-2M_(l+1) M_(k-l+1)].
+
+Consequently any nonnegative value of c times the right side of (6) plus ||X0||²-||Y0||² certifies the nuclear inequality for that pair. The [exact rational checker](../sims/check_fidelity_quartic_agent15.py) supplies two decisive examples, both with z1=w1=0:
+
+* m=10, z2=-w2=3/4, z4=w4=11/40: the old quadratic sufficient gap is negative as in Section 4, while (5) gives exact strictly positive gap >99/100000.
+* m=12, z2=-w2=37/50, z4=w4=11/40, all other positive lags zero: both moment matrices are exactly positive definite. The old quadratic and quartic sufficient gaps are negative (quartic < -44/100000). The k=1 (sixth-moment) addition repairs this exact example with strictly positive gap >73/100000.
+
+The second example rigorously rules out a universal proof based solely on the quartic correction (5). It is not a counterexample to (2), and indeed (6) certifies (2) for this very pair. The moment hierarchy and the full measurement inequality are potentially stronger proof routes; no claim of global positivity for any fixed truncation is made. Exact arithmetic uses U=S^-1 V S^-1 with S=diag(sqrt d), then the rational similarities S^-1 U S=D^-1 V and S^-1 M0 S=MD. The checker verifies the exact Lyapunov equation, all positivity premises, and the indicated rational signs. No numerical fidelity evaluation is used.
+
+## 6. Next proof targets, not claims
 
 Equation (2) and its finite atom reduction permit direct numerical counterexample search or exact proofs on rank-two matrices instead of high-degree Gram determinant SOS. One stronger speculative inequality is that the normalized singular values of M^{circ m} majorize the sorted binomial mass vector (d_j); this implies (2) by convexity of the sum of squares. Random samples and local optimization through m=16 did not refute that stronger statement, but are not proofs and give no certified general lower bounds. The known metric results through m=7 and new arithmetic-separated harmonic cases remain rigorous. Unrestricted planar p=16 and higher even exponents remain open. No original verified-count change.

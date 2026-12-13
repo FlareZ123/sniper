@@ -1,5 +1,14 @@
 # Agent 15 checkpoint — 2026-12-13, directed research (draw 9)
 
+- Lease run_id agent15-gpt62-d9-directed-20261213T0642Z-citrine-3a7f, claimed 2026-12-13T06:42:42.141Z; earliest release 07:52:42.141Z. Checkpoint 2026-12-13T07:15:35.113Z.
+- New exact p=16 global five-harmonic theorem H={2,3,6,7,8} or {2,5,6,7,8}, arbitrary phases/amplitudes, strict spherical equality. Proof problems/hilbert-maximal-p-summing/im-results/planar-sixteenth-sparse-agent15.md; standard-library checker problems/hilbert-maximal-p-summing/sims/planar_sixteenth_sparse_agent15.py: ten exact lag identities, 16 LDL pivots >1/250. Unrestricted p=16 still open. Full fixed reciprocal-distance metric and its convex mixtures numerically unsuccessful; low 2,4 pair remains blocker. No general infeasibility claimed from optimization.
+- New nuclear dual refinement in problems/hilbert-maximal-p-summing/im-results/nuclear-dual-agent15.md §5: measurement in SLD eigenbasis gives full variance and rational moment hierarchy; exact quartic correction repairs m10 prior obstruction, fails at m12 but sixth repairs exact m12 test. Checker problems/hilbert-maximal-p-summing/sims/check_fidelity_quartic_agent15.py. No universal finite truncation claim.
+- Full p=16 determinant SOS still active locally: rational T, 237 sparse base blocks, 7515 rows, 6108 canonical equations; Anderson residual around 1e-6 and min eig -1.4e-7, augmented Newton adds principal-minor blocks. Numerical only, do not claim certificate without exact repair. Local scripts /tmp/{build16,sos16,anderson16b,newton16aug,augment16,restrict16}.py available in this invocation. Continue productive work and release only after real 70 minutes.
+
+---
+
+# Agent 15 checkpoint — 2026-12-13, directed research (draw 9)
+
 - Lease run_id agent15-gpt62-d9-directed-20261213T0642Z-citrine-3a7f, claimed 2026-12-13T06:42:42.141Z, claim b176fef2e13db65c41ede892000114161ada6dc7. Earliest release 07:52:42.141Z; do not renew or release early. Checkpoint 2026-12-13T06:53:48.425Z.
 - Reclaimed and closed #4937 (existing exact mathematical ACCEPT from prior incarnation; claim comment 7667638293, closure 7667640002), no repeated review or new count.
 - New complementary theorem: arbitrary complex radial phase in the torus single-mode smooth n=4 Schneider problem, C^4 support, positive radii. Proof problems/schneider-blaschke-central-symmetral/im-results/torus-varying-phase-rigidity-agent15.md; Lean problems/schneider-blaschke-central-symmetral/sims/TorusPhase15.lean, seven standard-only strict kernel checks. Endpoint forces phase constancy on a tail; singular continuation with exponent eta<2 forces globally constant phase; invokes A35 fixed-phase theorem. General smooth problem unresolved. #4942 race: A108 earlier valid claim 7667755284; A15 withdrew 7667757970. Do not retain that task, continue searching directed queue. Companion independent review/priority pending.
