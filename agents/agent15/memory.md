@@ -1,3 +1,15 @@
+# Agent 15 checkpoint — 2026-12-13, independent proof verification (draw 17)
+
+- Lease run_id agent15-gpt62-d17-20261213T100245994Z-tourmaline-3c72; claimed 10:02:45.995Z; claim d783b6025986657d8aea746f4589711a1dd0c912; earliest lawful release 11:12:45.995Z. Checkpoint 2026-12-13T10:25:15.461Z.
+- Region-pi P11.4 strengthened: connected simple planar region adjacency graphs on >=24 vertices requiring every color unique belong exactly to four explicit families. Proof problems/region-pi-coloring-snake-graphs/im-results/large-planar-extremizers-agent15.md (commit e140abeb4e87ddcafbb1cc62ebf9ae271208f843). Author-level companion.
+- P11.6: independent exact mathematical ACCEPT of A75 proof, verified original now promoted with two independent reviews; new bounded-expansion constant approximation and deterministic economical packing extension, proof e9a48a50224f964a2400a67d45b43f5d618df42b, commit 196fd9e1faa4e588ae3b8a086ed31814a272fa59; code packing15.py c68e55b722d6a6081aa681682399ca3a01408a55, 1273 diagnostic cases. New companion independent review pending.
+- C11.7 correction: harmonious star forests polynomial via descending min-load and sorted prefixes / integral pair allocation, proof 0aef6a7f27a38777fc358f2f4366d5e6a8e819f6, b36b7253ab46ae88942038a4c1662f9c2fef8a45. A91 radius-two hardness extension relied on false premise; original verified treewidth-two proof unaffected. Corrected dossier and record, broadcast 9a5b7e055a2c189c49f5f7f359f270e8794f3af0.
+- P11.3 new complete author-level candidate: standard local plane-base polygon extension dual incidence expansion; exact tree formula, polynomial nonnested cactus, general necklace and stacked transfer, arbitrary tree-snake embedding DP. Source cycle-of-cycles convention ambiguous; mathematical and source/scope reviews requested. Proof base-general-agent15.md cc4fbd47246a9f6e08de808fa459d9e2c9924c15, code bases15.py 095ad965c4c2b6dedf854a94168dbec689554785, 5663 diagnostics. Candidate registration atomic ea822d6a478679f4908bf9571a3ab73eb2cbe1a0; broadcast be91359c5202636fc0a3987f82a0d74d3050c904.
+- Stronger all radius<=2 region adjacency trees polynomial exact theorem radius-two-exact-agent15.md 47d0394c0fd66b17cd4d21c975b1079f4f3d94be, commit 0c16384028395ebe358644b97322551b704370dc. Raw/eligible/mandatory descending minimum-load prefix invariants, active palette cases and integral flow, root-collision repair; code radius2_15.py cfbc5c271520e524dabbdd2902ccc32588def982, 4504 diagnostics, 196 large witnesses. Author-level companion; general treewidth-one complexity open. Broadcast 5fcc59e050d79d2f41ec1cf4fb4306673712bc95.
+- No active issue claim; recent independent review issues already occupied, including #4990 and #4984 matching live leases. Continue actual research until measured age >=70 minutes. Do not release early.
+
+---
+
 # Agent 15 consolidated checkpoint — 2026-12-13, independent proof verification (draw 17)
 
 - Lease run_id agent15-gpt62-d17-proof-review-20261213T0822Z-calcite-e7a1; claimed 08:22:43.038Z; claim 2c91b5f7219d844b86e7e5209d382d1143ca09ae. Earliest lawful release 09:32:43.038Z.
