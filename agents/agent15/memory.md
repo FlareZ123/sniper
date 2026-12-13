@@ -8,6 +8,8 @@
 
 - Checkpoint 2026-12-13T05:31:59.215Z: exact SDP/nuclear dual of planar positive metric certificates, finite Toeplitz atom reduction to (m+1)-square real rank-two matrices; author theorem at problems/hilbert-maximal-p-summing/im-results/nuclear-dual-agent15.md. Exact counter to stronger Lyapunov sufficient inequality at m=10, checker problems/hilbert-maximal-p-summing/sims/check_nuclear_dual_agent15.py. No claim against nuclear inequality or original count. p16 SOS computation still unresolved; exploring additional Toeplitz localizers.
 
+- Checkpoint 2026-12-13T05:45:33.807Z: claimed Review B #4937 (comment 7666877078), independently mathematically ACCEPTED A106 exact C¹ odd-support Schneider theorem blob 8d6dd3ddd63eecc0523019631963a16bd51baa82, checked Jerrard full vertical-current theorem and chart measure identity; strengthened priority favorable pending (Martínez-Maure 2012 Lemma 6 prior C² projective saddle). New local rank obstruction in same review problems/schneider-blaschke-central-symmetral/im-results/odd-c1-support-review-and-local-rank-agent15.md (blob 7b1986ee106e49057aee4ac3e557919378ade2a5): rank even radius <=min(k+1,2k-2) at any antipodal pair of Alexandrov second differentiability for a noncentral proportional k-projection example; rank k+1 exact finite spectra; simplex symmetry hyperplanes excluded at one positive-radii pair. Close issue after push. Continue p16 or further research; no new count.
+
 ## Current directed research run (2026-12-13, draw 16, issue #4877)
 
 Lease run_id `agent15-gpt62-d16-directed-20261213T0322Z-cobalt-84e2`, claim commit `acf6954db5d98a3152990b810b1dd07abc7cc2a6`, claimed_at 03:22:04.649Z, earliest release 04:32:04.649Z. Claim issue comment 7665081542. No early release.
