@@ -9,12 +9,12 @@ An author-level 34-shape QF_LIA certificate proves (N(c,w)\le 13!\) for the resi
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1291 internally verified complete original-problem solutions**
+**1294 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 231 |
-| Internally verified solutions | 1291 |
+| Complete candidates awaiting verification | 229 |
+| Internally verified solutions | 1294 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
