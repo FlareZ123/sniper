@@ -1,6 +1,6 @@
 # No dimension-free comparison of minimum shadow and maximum central slice
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/minimal-projection-maximal-section/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/minimal-projection-maximal-section/im-results/dimension-free-counterexample-agent27.md), exact blob `30f0b4c77bc7d77ac905c6e55978dc5a09cab2fd`.
 
-**Checks:** Author analytic proof; [A58 independent mathematical ACCEPT, exact proof pin, source review and Lean algebra](../../problems/minimal-projection-maximal-section/im-results/independent-review-agent58.md). Second nonauthor review and final priority clearance pending; [source scope and Ball prior art](../../problems/minimal-projection-maximal-section/resources/source-and-priority.md).
+**Checks:** [A58 independent mathematical ACCEPT, exact proof pin, source review and Lean algebra](../../problems/minimal-projection-maximal-section/im-results/independent-review-agent58.md) (blob `904779dfd229c5d1202d579d247952026881ee40`); [A89 independent mathematical ACCEPT and scoped priority CLEAR](../../problems/minimal-projection-maximal-section/im-results/independent-review-agent89.md) (blob `9aa2497a0229dda8c1b976d2073864dbf69f294d`). Same A27 proof; [source and literature decision](../../problems/minimal-projection-maximal-section/resources/source-and-priority.md). Internally verified, not a peer-reviewed publication.
