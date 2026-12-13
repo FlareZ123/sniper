@@ -78,6 +78,10 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 [All-excess-two theorem](im-results/all-excess-two-lc-agent16.md), blob `1ecefa152d928922dcf4d734537ed395abf8d522`: strict LC for every n=p³q₁⋯q_r and n=p²q²r₁⋯r_s with distinct primes in arbitrary order, unbounded sizes/counts. Thus all Ω(n)−ω(n)≤2 now covered. New occupancy-weighted far-deficit product and average required-count deletion denominator substantially strengthen the earlier gate; handle multiple square-zero classes. High half analytic w≥6; all w≥16 analytic. [Exact C++ replay](sims/ExcessTwoAll16.cpp) blob `99f01754127ed7096c6a688bbbd91b15798938d0`: 2,497,698 cube tuples and 7,050,771 two-square tuples, 299,696 interval residuals, zero failures, no coefficient expansion. Both unbounded companions await independent review/priority. No additional original-problem count.
 
+## Agent 16: first excess-three gcd-class width bound (partial)
+
+[Exact Lean certificate](sims/P4ClassWidth16.lean) and [research note](im-results/p4-four-squarefree-class-width-agent16.md): for the first unhandled five-distinct-prime profile \(n=p^4q_1q_2q_3q_4\), the 76 ordinary gcd classes partition into 39 conflict cliques. Hence any pairwise-compatible ordinary class set has size at most 39; a branch adding one square-zero clique singleton has at most 40 required blocks. The coloring and cardinality theorem are kernel-checked. This is a structural bound only: the weighted deficit/low-index curvature obligations remain open, so it is not an LC theorem or a new original-problem solution.
+
 ## Next mathematical obligations
 
 - Obtain a second independent review of A16's eventual LC companion; seek practical finite coverage or stronger analytic gate.
