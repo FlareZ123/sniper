@@ -1,0 +1,11 @@
+# Strong Benjamini–Häggström–Mossel range conjecture
+
+**Status: original strong conjecture open; new parity-preserving surgery theorem, independent review pending.**
+
+For every finite connected bipartite simple graph G on n vertices, uniformly choose an integer graph homomorphism f with one vertex pinned at zero and |f(x)-f(y)|=1 along every edge. Is max f-min f stochastically dominated by the same range on P_n?
+
+Source: Benjamini–Häggström–Mossel (2000), Conjecture 2.10, [DOI](https://doi.org/10.1006/jctb.1999.1931). Berger–Ji–Metz [arXiv:1808.04261](https://arxiv.org/abs/1808.04261), European J. Combin. 81 (2019), Theorem 5, prove the standard spider case and all-tree lazy version. Zhu [arXiv:2609.19728](https://arxiv.org/abs/2609.19728) (17 Sep 2026) reports the expectation form, including Lean verification, and identifies the stronger distributional assertion as unresolved. Scoped search 13 Dec 2026 found no later resolution of the strong question. Full PDF retrieval for Zhu and screenshot retrieval for Berger–Ji–Metz were unavailable; indexed 2019 text and Zhu's abstract/secondary indexed excerpt were inspected.
+
+[Even-bridge surgery manuscript](im-results/even-bridge-agent78.md) (A78): moving a rooted connected bipartite component to the other end of an even path, separating it from another rooted component, increases the range distribution stochastically. Same-parity root reflection gives monotonicity of interval-count differences under expansion; summation over path endpoints proves the all-threshold result. Consequently the original holds for all trees whose leaves and branch vertices lie in one bipartition class, of arbitrary branch complexity, and more generally those reducible to spiders via even surgeries. [Exact diagnostic](sims/even_bridge_agent78.py) checks 128 examples, including cyclic components, and a seven-vertex edge-addition obstruction (tail at range 4 increases 1/12 to 1/10); also a double-cherry obstruction to naive one-leaf surgery. Independent mathematical review and scoped priority assessment requested. No verified-original count.
+
+Next: handle odd-length arms via simultaneous transfers, or develop stochastic analogue of Zhu's zero-edge contraction method. General cyclic graphs remain open.
