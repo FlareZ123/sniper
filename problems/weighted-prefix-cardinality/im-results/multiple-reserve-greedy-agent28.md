@@ -50,17 +50,35 @@ The theorem is stronger than merely reserving m arbitrary tokens: quota greedy o
 
 This theorem is local to one fixed stock.
 
-### A concrete obstruction to count-only lifting
+### A prefix-generated counterexample: no multi-reserve dominant stock in general
 
-The lineage issue is real, not merely a missing detail in the proof. At threshold a=1 and quota m=2, let the refined stock and parent stock be
-[
-P=\{4,4,1,1\},\qquad Y=\{8,2\}.
-]
-Both stocks have total mass 10; each has exactly two tokens of rank at least 1. Moreover P refines Y, by the partition {4,4} of mass 8 and {1,1} of mass 2. But no refinement partition can place one rank-at-least-1 token in each Y-group: a token of mass 4 cannot fit in the mass-2 group, so both high tokens of P must lie in the mass-8 group. Thus even when both stocks contain m high tokens, the m tokens in the refinement need not admit distinct representatives in the m high parent groups. Any multi-level theorem must carry a stronger marked-group state or exploit additional structure of prefix-generated stocks; the unmarked multiplicity count is insufficient.
+The failure of count-only lifting occurs inside actual prefix-free realizations. Take the weighted profile
+\[
+(W_1,W_2,W_3,W_4)=(0,0,4,16).
+\]
+Two prefix-free dictionaries realizing it are
+\[
+D_Y=\{abb,bab,aaaa\},\qquad
+D_Z=\{aab,abab,abba,baab,baba\}.
+\]
+At threshold \(a=3\) and quota \(m=4\), their final free-stock histograms are
+\[
+Y=(1,2,4,4),\qquad Z=(1,4,1,3,1),
+\]
+with equal total mass 53. Their cumulative low-rank masses through ranks 0 to 4 are
+\[
+(1,5,21,53,53),\qquad (1,9,13,37,53).
+\]
+Exact prefix-tree enumeration gives 682 distinct final free-node sets and 11 histograms; exactly six histograms satisfy the threshold quota:
+\[
+\begin{aligned}
+&(1,0,1,4,1),\quad (1,0,3,3,1),\quad (1,2,0,4,1),\\
+&(1,2,2,3,1),\quad Y=(1,2,4,4),\quad Z=(1,4,1,3,1).
+\end{aligned}
+\]
+The first four are dominated by Y. Y and Z are incomparable, and no feasible histogram dominates both: a common dominator would need cumulative low masses at least \((1,9,21,53,53)\), while the only feasible stock reaching rank-1 cumulative mass 9 is Z, whose rank-2 cumulative mass is only 13; the only one reaching rank-2 cumulative mass 21 is Y, whose rank-1 cumulative mass is 5. Thus the exact Pareto frontier is \(\{Y,Z\}\); there is **no unique dominant histogram** in this multi-reserve feasible family.
 
-This explicit obstruction explains why the local theorem does not automatically iterate. A multi-level lift must carry a stronger marked-group state or use additional prefix-generated structure. It does not by itself yield a recursive dominant stock P_j(a,m) for a whole weighted prefix profile. A parent-stock refinement can distribute the mass of one ancestor token among several smaller tokens. For m>1, preserving m high descendants requires compatible placement of m marked tokens in m distinct ancestor groups; a global count of m high tokens in the refined stock does not automatically provide that matching. The single-token transfer in Agent 76's proof avoids this distribution issue, but its direct iteration does not establish the multiple-token case.
-
-Thus the exact maximum multiplicity g of final top-rank free prefixes, and the resulting joint optimization of short leaves plus a long pure-a marker, remain open. No original-problem solution count changes. Independent review and the multi-level lifting argument are pending.
+This disproves the naive extension of Agent 76's unique dominant-stock theorem from one protected high token to arbitrary multiplicity. It does not disprove the fixed-stock quota-greedy theorem above. Rather, an exact multi-level multiplicity optimizer cannot in general be represented by one dominant histogram \(P_j(a,m)\); it must retain an incomparable Pareto frontier or use an objective-specific optimization. The finite frontier check is kernel-checked for the six enumerated histograms in the companion Lean file; completeness of the prefix enumeration is independently replayed by the Python script.
 
 ## 5. Reproducibility and formal support
 
