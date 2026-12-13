@@ -20,10 +20,11 @@ def crossingResistance (ell : Rat) : Rat := 3 * ell / (3 + 5 * ell)
 
 /-- Corresponding UST leverage (effective resistance divided by path length). -/
 def crossingLeverage (ell : Rat) : Rat := 3 / (3 + 5 * ell)
+def parallelResistance (r s : Rat) : Rat := r * s / (r + s)
 
 def genericFourCutFloor : Rat := 1 / 3
 def genericVirtualFloor : Rat := 6 / 17
-def crossingAlternativeResistance : Rat := 3 / 5
+def crossingAlternativeResistance : Rat := parallelResistance 1 (3 / 2)
 def classBonusMultiplier : Rat := 43 / 200
 def crossingClassBonusGain : Rat := classBonusMultiplier * (crossingAlternativeResistance - genericVirtualFloor)
 
