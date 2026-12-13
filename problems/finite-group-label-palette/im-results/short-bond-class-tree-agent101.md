@@ -60,6 +60,8 @@ If C=0, the E obligatory references are I_D(t), O_D(t), distinct because the bit
 
 Thus C=1, F terminals have delta_F=0, B_u=B_v=D and cap type D. The initial wire labeling supplies the opposite-sign E labeling, and all such E labelings have the obligatory references. This proves exactly the reduced theorem for all crossing types.
 
+**A84 distinct-terminal corollary.** The E terminals are also distinct: their obligatory references at opposite bits differ, whether both genuine, both cap, or mixed. A two-edge cut repeated at an odd vertex therefore has no odd comparison, by series purity below. [A84's exact genuine-bridge response](odd-bridge-response-agent84.md) further proves that every odd-shore P bridge in a minimum counterexample is an isolated nonexceptional genuine edge, and characterizes its remaining six-vertex equality form. This is derived *after* the two-cut even-piece and bond lemmas, so no odd-shore bridge claim is needed as a premise.
+
 ## 5. Series-class and class-tree theorem
 
 In a bridgeless graph two edges form a two-edge cut iff every cycle containing one contains the other. The resulting equivalence classes are series classes. For a class of size >=2, delete the class and contract the connected components; the quotient is connected, has no loops (a loop would give an original cycle containing only one member), and every quotient simple cycle lifts to an original cycle or contains an original cycle through a chosen member using only those class edges. Thus every quotient cycle uses the whole class, and the quotient is one cycle, including a parallel digon.
