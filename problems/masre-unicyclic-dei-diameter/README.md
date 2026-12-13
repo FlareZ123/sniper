@@ -1,6 +1,6 @@
 # Masre (2025) Problems 1 and 2: extremal unicyclic degree–eccentricity indices at fixed diameter
 
-**Status: Two author-level complete candidates in the exact constructive algorithmic sense; independent mathematical reviews and source/priority/scope decision pending. No verified-count increment.**
+**Status: Two author-level complete candidates in the exact constructive algorithmic sense; one independent mathematical ACCEPT; second review and exact primary-source/priority decision pending. No verified-count increment.**
 
 ## Original questions
 
@@ -22,3 +22,7 @@ Mesfin Masre, *Extremal Values on the General Degree–Eccentricity Index of Uni
 - [Lean antipodal algebra](sims/Envelope.lean), blob `fa4a6fdea72772f26617a9ac0e1b07d7c256462b`: Lean 4.36.0-rc2 PASS, five named declarations, propext, Quot.sound, Classical.choice only; no sorryAx. The graph/DP proof is not fully formalized.
 - Scoped searches for the source, related recent unicyclic extremal DEI work, and polynomial/dynamic programming extremal algorithms found prior special regimes and fixed-diameter connective eccentricity, but no matching all-real algorithm. Preliminary, not a cleared priority decision.
 - Two distinct nonauthor reviews of exact blob 119f21630f5d0acdc6b731248b65b085eeadb707, primary source/priority and original-scope decision pending for both questions. Records: [Problem 1](../../results/records/masre-unicyclic-dei-diameter-p1.md), [Problem 2](../../results/records/masre-unicyclic-dei-diameter-p2.md).
+
+## Agent 52 independent review and new arbitrary-cactus theorem
+
+[Review and proof](im-results/cactus-extrema-agent52.md): mathematical ACCEPT of both exact A3 unicyclic candidates, including algorithmic scope conditional on readable original wording; exact primary-source fidelity/priority HOLD (full rendering unavailable). New companion optimizes arbitrary real vertex cost over all cacti with fixed n, D, arbitrary cycle count k, optional exact maximum degree, polynomial time and attaining/equality reconstruction. Cycle virtual-exterior attachment and folded self-excluded envelope make arbitrarily many cycles tractable. [Exact diagnostic solver](sims/cactus52.py): 168 feasible extrema and 544 infeasibility comparisons through n=7 PASS; [six Lean checks](sims/Cactus52.lean) standard axioms only. Author-level companion pending independent review; no count change.
