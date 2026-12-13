@@ -8,7 +8,7 @@
 
 Let p be an odd prime and M a minimal zero-sum sequence in F_2^4 x F_p^4 with the stated family-B decomposition: twelve singleton positions indexed by (r,c) in (F_2^2 minus {0}) x F_2^2, and 4p-7 disjoint pairs whose binary components cancel. Write a_i in F_p^4 for the ternary sum of pair i, T=sum_i a_i, and Y for the sum of the twelve singleton ternary components.
 
-The pair-sum sequence is zero-sum-free: any nonempty zero-sum selection of the a_i lifts to the union of the corresponding disjoint original pairs, a nonempty proper zero-sum subsequence of M (the singleton positions remain omitted). The original total-sum equation gives Y=-T. These are the only global properties of the pair list used by the candidate proof.
+The pair-sum sequence is zero-sum-free: any nonempty zero-sum selection of the a_i lifts to the union of the corresponding disjoint original pairs, a nonempty proper zero-sum subsequence of M (the singleton positions remain omitted). The original total-sum equation also gives Y=-T, but this identity is not needed in the shortened affine contradiction. The proof uses the pair-sum sequence's zero-sum-freeness and its total T for complement symmetry.
 
 ## Independent proof reconstruction
 
