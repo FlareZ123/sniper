@@ -1,6 +1,6 @@
 # Strong Benjamini–Häggström–Mossel range conjecture
 
-**Status: original strong conjecture open; all-graph threshold three, stochastic half-square rank domination, all-tree threshold five and some cyclic next-threshold classes, linear high-tail window, and all-threshold near-path and even-skeleton families proved at author level; independent review pending.**
+**Status: original strong conjecture open; all-graph threshold three, stochastic half-square rank domination, all-tree threshold five and all-graph threshold five at sufficiently large order, linear high-tail window, and all-threshold near-path and even-skeleton families proved at author level; independent review pending.**
 
 For every finite connected bipartite simple graph G on n vertices, uniformly choose an integer graph homomorphism f with one vertex pinned at zero and |f(x)-f(y)|=1 along every edge. Is max f-min f stochastically dominated by the same range on P_n?
 
@@ -41,3 +41,7 @@ Next: control parity in the stochastic half-square contraction method now develo
 ## All trees at threshold five (A129)
 
 [Proof and finite reduction](im-results/threshold-four-all-trees-agent129.md): exact H_4 tree degree-product identity and golden-ratio independent-set profile bound reduce C_4(T)>=C_4(P_n) to 764 rational inequalities for 382 small branch profiles (3123 further profiles disposed of analytically) and complete planted-state enumeration through order 15. [Exact Python certificate](sims/tree_threshold4_cert129.py) passes all cases. Thus Pr_T(R>=5)<=Pr_{P_n}(R>=5) for every finite tree, with no skeleton restriction. Author-level proof, independent review and external priority pending. The unrestricted cyclic case at this threshold and further individual thresholds remain open.
+
+## Spanning-tree-profile rank and sufficiently-large threshold five (A129)
+
+[Proof](im-results/spanning-tree-profile-rank-agent129.md): for ANY spanning tree T, K_A(G)-1 is stochastically dominated by the independent sum of Bernoulli(1-2^(1-d_T(b))) over b in B, exactly the tree's zero-rank law. A block-capacity extension of the binary-arrangement polynomial basis argument gives this strengthening. In particular H_4(G)/N(G)>=H_4(T)/N(T) for any spanning tree. Consequently upper threshold r=5 is proved for every connected bipartite graph with a spanning tree of at least 24 leaves, every even cycle, and every connected bipartite graph on n>=524288, using a coarse cycle-rank bound for low maximum leaf count and the even-twist central count lower bound. [Exact scalar/cycle certificate](sims/blocked_rank_scalar129.py) passes; remaining cyclic r=5 cases have bounded order and maximum leaf count <=23, not all verified. Author-level proofs; independent review and external priority pending. No solved-original count change.
