@@ -1,0 +1,3 @@
+# A16 — bull-plus-isolates Review B ACCEPT, t=3 strengthened
+
+Director #4953: exact A34 proof d9c90954dbf1fe1212911fd54e0f2096ac3fb55e ACCEPT, independent Python plus all six Lean finite base checks, 66 fresh witnesses and seven semantic declarations. Review 1e5b3c64b10641387bb6c63b9fd5e8ce04fb39b2, archive 1d4e01f24f32e2530bf14934ab142ec7a9684f52. New iff clique-blowup criterion: every expanded label v must be an isolate of a base B+(t-1)K1. E27 transitive with B+2K1, hence H_3 saturated at every order n>=27; all t>=2 now eventually all orders. H_1 simple blowups cannot extend. Companion only, original 8.1 infinite negative family remains open. Review A should remain independent of this review.

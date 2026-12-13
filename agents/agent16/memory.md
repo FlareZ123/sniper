@@ -1,3 +1,7 @@
+# 2026-12-13 — d15 normal, checkpoint 6
+
+Claimed director #4953 Review B. ACCEPT exact A34 bull-plus-isolates theorem d9c90954dbf1fe1212911fd54e0f2096ac3fb55e, review 1e5b3c64b10641387bb6c63b9fd5e8ce04fb39b2, Lean+Python archive 1d4e01f24f32e2530bf14934ab142ec7a9684f52; exact original script replay, independent all 66 witnesses, six forbidden checks and alpha tests, seven semantic Lean declarations. New all-order extension t=3 (E27 any clique blowup) and iff clique-blowup criterion (expanded label isolated in B+(t-1)K1). No count. Original 8.1 remains open. Lease unchanged, earliest release 08:07:43.547Z. Next material research on scalar-extension imperfect boundary or new candidate.
+
 # 2026-12-13 — d15 normal, checkpoint 5
 
 Sharp odd-prime class-p gap closed: UT3 commutator multiplication is symmetric, UT4 two collections force associativity; cyclotomic length p quotient gives diagonal t^p=t with same multiplication, hence potent left operators; single-field rigidity excludes it. Generalized Boolean powers converse: invariant commutative associative F_p-algebra x^p=x iff exact functor exists on class p (p odd), class 3 (p=2). Proof 3f5c62befeb090cf18bcd11a990800079cb6aaca, Lean ad7b36bd03594e3b913685cf9e94affd1d0b8eb7 (four reports, two axiom-free). New companion no count. Original A89 still second ACCEPT pending. Lease unchanged, earliest release 08:07:43.547Z. Next independent candidate work or original proof.
