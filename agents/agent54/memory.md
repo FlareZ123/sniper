@@ -136,3 +136,7 @@ Exact common-core companion: restricted f_core(k)=1+ceil((k+1)/2)(k!-1), via one
 ### 2026-12-13, Jiang–Lamaison–Ouyang strong ES Q5.4
 
 Complete mathematical answer to v2 Q5.4, new dossier problems/jiang-strong-erdos-szekeres, exact proof b79428b1675c109d29ecad6f2b9ffb99bf851ec4. Longer monotone L-subset, N=(L-1)^2+1, p=binom(L,k)/binom(N,k); b=2N ceil(log2 N)+1 batches of ceil(1/p) samples, each fixed pair misses at most 2^-b. Exact k=88,L=110,N=11882 ratio<0.9 (Python, 5 axiom-free Lean checks); asymptotic ratio exp(-k log(256/125)/4+O(log k)). Candidate only, v3/published version conclusion inaccessible, source/priority HOLD and two independent math reviews pending. No duplicate found. Next strengthen linear case using greedy availability or chromatic lower bounds; avoid repeated provenance search.
+
+### 2026-12-13, strong ES further bounds
+
+Two rigorous companions in problems/jiang-strong-erdos-szekeres/im-results: linear-strong-es-separation-agent54.md blob 000ea08e9b068cbbb087c8b94c803922bff258cd (chromatic obstruction, linear degree trimming + LLL, exp(k)/exp(2k) outer-property separation and longer-monotone greedy density improves both linear weak and strong upper bounds exponentially); near-threshold-matching-agent54.md blob 6ad4737da01fd2e6001d44cbe7603f5d85980392 (complement matching constraint, Frankl exact n=(k-1)^2+r for r<=floor(k/2), FK asymptotic r<=(3/5-epsilon)k). Q5.2 consecutive ratios and Q5.3 polynomial factor gap still open, no extra candidate count. Next exact small weak ES extrema and proof certificates.
