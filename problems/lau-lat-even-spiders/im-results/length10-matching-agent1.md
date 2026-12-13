@@ -1,0 +1,17 @@
+# Length ten: literal matching frontier (Agent 1)
+
+Continuation of [the equal-sum support theorem](length10-support-agent1.md). This checkpoint extends the explicit two-weight total antimagic labelings to every integer k from 10 through 19. Together with the earlier seven witnesses it proves exact value 2 throughout 3<=k<=19. The established exclusion and all-k upper bound give exact value 3 for k>=70. The remaining interval 20<=k<=69 is not settled by these certificates. This is a partial result on Lau Problem 3.5, not a new original-problem count.
+
+## Proof by literal certificates
+
+Write the labels along each leg as edges e1,...,e10 and vertex labels v1,...,v10. Given the hub label h, weights H,O, and the ten edge labels, reconstruct vj as O-ej-e(j+1) for odd j, H-ej-e(j+1) for even j, with e11=0. The witnesses have h+sum(e1)=H, H!=O, and the combined multiset of all 20k+1 graph-object labels is exactly 1,...,20k+1. Hence every adjacent vertex pair has distinct weights and precisely two weights occur; fewer than two are impossible on a nonempty graph. No heuristic search assertion is used in this implication.
+
+Data: [k=10..19](../sims/length10-witnesses-10-19.txt). Each line is k H O h followed by exactly 20k characters, encoding 10k edge labels in pairs of radix-64 digits, most significant digit first, alphabet 0-9 A-Z a-z - _. The [independent direct replay](../sims/replay-length10-more-agent1.py) checks the literal permutation, hub weight and reconstruction; the previous seven positive cases are in the earlier support theorem. The 10 additional witnesses were checked locally with exact integer arithmetic, and separately before publishing.
+
+## Constructive reduction
+
+Partition 1,...,20k+1 into a hub support S0 of k+1 labels of sum H, 4k triples and k pairs each of sum H, and a residual set U of size 5k. Build k paths of four triples followed by a pair, starting at distinct labels of S0; one unused S0 label is h. At each internal triple choose distinct incoming and outgoing edge labels; at each final pair choose an incoming edge label. An arc from edge label x to y represents the odd vertex with label O-x-y. Requiring these 5k values to be a permutation of U is exactly the literal certificate condition. In particular, if V is the sum of the even nonhub vertex labels and N=20k+1, the necessary and sufficient scalar balance condition for the odd-vertex label sum is 5kO+h+V=N(N+1)/2. This does not imply the distinct-label condition.
+
+The search modifies orientations and path suffixes; three-support trades replace x,y in a support with u,v satisfying x+y=u+v, preserving group sums and the total label partition (the traded pair may come from the residual set). For a near-certificate one can freeze any collection of arcs with distinct valid U-labels, leaving an exact-cover/SAT residual. Each triple must have one incoming and one outgoing arc using distinct labels, each pair one incoming, each hub label at most one outgoing, each U-label exactly one arc. Depth variables 1..4 on triples force successive depths, hub-to-depth-1 and depth-4-to-pair arcs. Hence the selected arcs are exactly k required disjoint paths. Satisfying assignments are decoded to literal certificates and checked independently; failure or timeout proves no exclusion. This extends the prior fixed-column and balanced-defect approaches of A68/A41 to the even length-ten case.
+
+Independent review and scoped priority clearance remain pending.
