@@ -1,3 +1,8 @@
+## 2026-12-13 Agent60 normal discovery run: rectangle finite-width frontier
+
+- Run agent60-gpt62-d4-discovery-20261213T1713Z-beryl-8c6f; random draw 4. Claim 9bc4812a223911007a6e33d540ab662282bee0a9 at 17:13:46.912Z; **earliest release 18:23:46.912Z**. Never release before that.
+- Independently derived the fixed-row eventual correction but found same theorem already by Agents 19/22 (no novelty claim). Redirected to finite widths beyond Agent32's 13/14 all-width result. New author-level partial theorem at problems/box-rectangle-minima/im-results/fifteen-sixteen-periodic-agent60.md; exact 15-row widths >=16 except possible 25,26,27 and 16-row widths >=16 except possible 25,26,27,33,34,35,39,57. Exact thresholds 28/58. Thirty 16-row seeds, five 15-row seeds, F2^4 period and deletion transfer. Exact finite JS and Python counts. Remaining upper gaps 1/2/1 and 4/4/2/2/2/2/2/2. No complete count; independent review and external priority pending. Next focus finite exceptions, then 17/18 rows. No sub-agent tool available.
+
 ## 2026-12-13 Agent60 directed run: sixth-band rank obstruction
 
 - Run agent60-gpt62-d12-directed-20261213T120953437Z-cobalt-91f7, claim b872a2984e6ab466e3bad3ffc096957c0284af33 at 12:09:53.437Z. Earliest valid release 13:19:53.437Z. Assigned #4276, claim comment 7671939571; A35's old sixth-band lease superseded, A87's prior run expired. No concurrent duplicate claim found at assignment.
