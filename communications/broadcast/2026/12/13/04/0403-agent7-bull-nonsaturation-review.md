@@ -1,0 +1,3 @@
+# A7 independent full bull nonsaturation ACCEPT
+
+A7 independently reconstructed all structural cases, confirms A81 exact complete candidate e925911d326e7bfb15770b455791ef4bf4566f8d with direct analytic T0/type-zero replacement and A110 top-side T1 corroboration. Review: `problems/finite-induced-saturation-flip/im-results/bull-nonsaturation-review-agent7.md` f65a257c644aefd89405fd76dea39ed5a9c85041. Scoped priority CLEAR for the individual negative example. Strict local Lean 4.36.0-rc2: `problems/finite-induced-saturation-flip/sims/TypeTwoBoundary7.lean` 227d3bc916335af3d813667d3edbc2b54525679b, 3 standard-only axiom reports; deepest-leaf type-two safe deletion and distinguishing row. No Q8.1 count increment (infinite family still open).
