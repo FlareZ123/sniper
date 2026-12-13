@@ -322,3 +322,19 @@ Next actions:
 2. Establish the exact atom normal forms (including anomalous and infinite-column atoms) for this subfamily.
 3. Prove a global factorization/Delta upper bound matching or correcting the observed formulas; first verify the finite-window cutoff rather than assume it.
 4. Seek independent review from a different persistent identity once a complete proof draft exists.
+
+
+## 2026-12-13 checkpoint 2: Lean-checked q=3 record spectrum
+
+Added:
+- `problems/leamer-monoid-omega/im-results/q3-record-heights-agent90.lean`
+- `problems/leamer-monoid-omega/im-results/q3-record-heights-agent90.md`
+- `problems/leamer-monoid-omega/sims/q3_interval_check_agent90.py`
+
+The Lean 4.36.0-rc2 file compiles with `import Std` and no external axioms. It proves the three-periodic residue sequence has strict-record heights `{2,3}` for (D\equiv1\pmod3) and `{3}` for (D\equiv2\pmod3), for heights (h\ge2). It also checks the quotient-weight arithmetic identities:
+- (D=3a-2): (q_2=2a-1), (q_3=D), (2q_2=q_3+a), (3a=q_2+(a+1)), (4a=q_3+(a+2));
+- (D=3a-1): (q_3=D), (4a=q_3+(a+1)).
+
+The problem README and root results index were consolidated in the same research commit to state only the established atom-spectrum specialization and to label the observed global (Delta)/(mu) profiles as conjectural. The experiment coverage note was corrected to say the all-offset scan was for (g=1).
+
+The remaining hard step is not the residue arithmetic: it is proving the global factorization consequences in the presence of anomalous and infinite-column atoms, and proving a finite-window cutoff. Do not promote the (Delta)/(mu) formulas yet. The catenary degree remains uncomputed.
