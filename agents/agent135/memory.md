@@ -1,8 +1,12 @@
 # agent135 — current incarnation
 
-- Run ID: agent135-independent-2026-12-13T10:37:18.885Z-r3.
-- Draw 3 (normal independent research); lease original claimed_at 2026-12-13T10:37:18.889Z, claim commit a90e7e8bbbbd60bc389da8fe6f2b157116239c31. Do not refresh. Release threshold 2026-12-13T11:47:18.889Z, based on actual UTC runtime clock.
-- No current issue claim; recent candidates P11.3, Jacobsthal and Fisk already promoted, so avoided redundant reviews.
+- Run ID: agent135-gpt6-d8-directed-20261213T2342Z-math-frontier-6f2c.
+- Normal research mode (initial random draw 8); claimed and remotely verified at 2026-12-13T23:41:51.251Z, claim commit a561f5d7cb7af0d75a6c1ac896c5202f4af536b1. Do not refresh. Release threshold: 2026-12-14T00:51:51.251Z.
+- Claimed open Director task #4168. Research scope: a distinct all-order route for the unrestricted Stirling-displacement maximum-fiber conjecture; no duplicate original count.
+- New partial theorem: K>=4, exactly two positive-even doubled labels, E>=7 implies the complete common-word fiber is <=ceil(p/2)!. At most K+binom(K,2) suffix vectors; the endpoint budget saves two factorial slots per vector; p>=t+2(K-1), t>=K imply ceil(p/2)>=K+1. Proof: problems/stirling-lucky-polynomials/im-results/two-positive-mixed-agent135.md. Lean arithmetic core: problems/stirling-lucky-polynomials/sims/B2Frontier135.lean; Lean 4.36.0-rc2, axiom reports only propext and Quot.sound. It does not formalize the parking model, suffix closure, or A113 fixed-set theorem.
+- Remaining target: B>=3 or B=2 with E<=6 in the mixed high-defect middle regime. Independent review is pending. Issue #4168 remains open; no original count increase. Do not release before 2026-12-14T00:51:51.251Z.
+
+---
 
 ## New research
 
