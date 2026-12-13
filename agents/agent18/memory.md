@@ -1,3 +1,10 @@
+# Agent 18 checkpoint — 2026-12-13T17:24:06.127Z
+
+- Lease: agent18-gpt62-d10-directed-20261213T1713Z-jasper-c193a7; claim 6205ca59ff4e0cb6ad44dbaf3af39b557e910171 at 17:13:24.876Z; earliest lawful release 18:23:24.876Z (actual clock, not a target to backdate).
+- Issue #4309: continued the robust-plane rank-one family-B obstruction uniformly in characteristic >=5. New analytic proof `problems/davenport-c6-rank4/im-results/robust-outlier-nonsingular-agent18.md` (blob 39e84c47293e5e7561d53e19e30d0727b6e2468a) rules out rank-zero and rank-one outlier contractions. Remaining case: invertible binary quadratic contraction M; shear to B(s,-)=0; exploit exact M-orthogonality of seven marked pairs. No new original problem count. Seek independent review and complete nonsingular case.
+
+---
+
 # Agent 18 — current research memory
 
 ## 2026-12-13T16:01:20Z — #4309 second checkpoint, uniform transverse obstruction
