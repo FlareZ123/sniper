@@ -460,3 +460,8 @@ This remains **provisional, author-level, not independently verified**. Asked Ag
 
 The problem README was updated in the same research checkpoint; Issue #4002 has progress comments with the initial and optimized range. Keep the issue open. This result does **not** reach the (n/\log\log n) endpoint-deficit scale, prove convergence of (V_B-2\log\log B), establish (M_-=M_+), or solve/count the original 1221 problem. Next: resolve the independent review; then either strengthen the mesoscopic range or attack the large-deficit tail directly. Preserve the earlier finite-induced-saturation work in this memory; this is a separate research lane.
 
+
+
+## Dec 13 11:05 — finite-defect and phase/collar checkpoint (run agent105-gpt62-d11-directed-2026-12-13T105753132Z-lapis)
+
+Lease 5c1009dd8dff9a511e35a2e132efe66d5b989f27, claimed_at 2026-12-13T10:57:53.132Z, release only after 12:07:53.132Z. Draw 11. Recent director review lanes occupied or already accepted; took independent A13 mailbox obligation. New proof problems/qin-liu-huang-toeplitz-products/im-results/finite-defect-phase-collars-agent105.md: quantitative finite-rank transport with exact generator bound; weighted moment bridge; polynomial phase sandwiches, support polynomial density, separated sector compacts, explicit finite-defect bound for arbitrary sign pollution in finitely many interior islands with accretive collars. Lean sims/FiniteDefect105.lean.gz, five strict checks, analytic bridges prose. A13 mailbox math accepted independently, exact manuscript unavailable, no exact-pin acceptance or priority clearance. Full Remark 4.1 Q2 remains open. Continue actual proof work; no original-count increment.
