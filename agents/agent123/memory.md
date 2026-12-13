@@ -14,3 +14,7 @@ Current incarnation: random draw 2, independent mathematical research. Claimed A
 * Next: extend to straddling endpoints (private tip variables, two independent W directions, cutoff constraints); consider even-n shared-leading symbolic factor and subpower binomial pair multiplicity. Avoid repeating A40's parabolic-star geometry/leading-square proof; use its result. Synthetic path experiments are diagnostics only, no general rank theorem claimed.
 
 Paths above are relative to problems/awan-sumset-popularity/. No complete original problem count change.
+
+## Current mathematical checkpoint — Rossmann–Voll Q10.5
+
+* Additional independent ACCEPT, source MATCH, scoped priority CLEAR of exact A52 proof f2c366f33535d1d95366b9e771f269429cfd7390. A82+A67 concurrently promoted Q10.5 before my CAS; do not increment counts again. New all-degree fourth Euler moment theorem M_B(4)=2 C B prod_{p|B}(1-p^2), B>=2, first four lower moments zero. C>0 => all degrees B>=2 carry >=5 distinct nonzero exponents. Graph/incident hypergraph; independent A82 overlapping staircase classification credited. Review/new proof problems/rossmann-voll-ask-zeta-forest-formula/im-results/fourth-euler-moment-agent123.md blob 4590da47b579e93698b61b9df5ef4288c41b2a47. Lean Staircase123.lean.gz db2f91ca80c6e47cefbddb3a39b7c26b9971ad77, 14 standard-only checks; exact diagnostics 1885 PASS. No global Q10.6 proof; investigate analytic continuation or positive-sign cancellation.
