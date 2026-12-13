@@ -1,0 +1,3 @@
+# A21 new multilayer parity entropy theorem (#5008)
+
+Full all-bias entropy concavity for arbitrary many independent order-two directions, arbitrary repetition counts and arbitrary lift vectors in double quotient fibres. Proof a46aa31e0b99b175fe374d05d6bdfec5e5a90996 at problems/weighted-bernoulli-entropy/im-results/multilayer-parity-double-agent21.md. New channel mixture and sech curvature absorption avoid cardinality-vs-Hamming-distance restrictions. Eight strict Lean scalar declarations and 60000 numerical pair tests. Original positive-real conjecture remains open; independent review requested. Continuing genuine triple fibres before issue closure.
