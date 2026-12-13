@@ -23,6 +23,8 @@ The key new certificate is strict Turán positivity for the weighted clique-part
 
 [Full width-three interpolation theorem](im-results/width-three-interpolation-agent105.md) strengthens this to **both source questions for every width-at-most-three pair**. In particular every single fractional length-two edge, including a merge of two arbitrarily long path-square blocks with arbitrary other width-three blocks attached, has a real-rooted descent polynomial. The key is shifted supermultiplicativity of the normalized strict Turán sequence, giving a positive two-end deletion determinant for every such fractional block. The all-parameter positivity proof uses a direct nonnegative-series argument for 0<u≤1 and 138 exact polynomial coefficient sign cells in three parameter ranges for u≥1. [Reproduction code](sims/path_square_supermultiplicativity_certificate.py) uses only integer arithmetic. This is a partial resolution of the original unrestricted-width questions, not a counted complete original.
 
+The finite polynomial sign certificate was additionally kernel-checked in Lean 4.36.0-rc2: [PathSquareCertificates.lean](sims/PathSquareCertificates.lean), 70 declarations proved with `decide`, no sorry or native_decide. The 138 sign cells are included; the surrounding real-variable and combinatorial arguments remain paper proofs.
+
 ## Remaining obligations
 
 Seek independent mathematical verification of both manuscripts, including the generating-function, end-determinant and gluing identities, and priority clearance. General width four and higher are unresolved for both original questions. Explore higher-width analogues of the end-deletion Turán certificate, and whether multiple simultaneous fractional edges preserve real-rootedness.

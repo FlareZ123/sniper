@@ -74,3 +74,7 @@ For two naturally ordered unit interval orders differing by one removed comparab
 If the larger graph has clique number ≤3, the added edge has label distance one or two by the umbrella property. In the first case it joins two components (an edge of distance two crossing a missing adjacent edge would violate the umbrella property), giving a fractional bridge. In the second it is the single fractional distance-two edge treated above. The induction proves real-rootedness for all λ∈[0,1] and any number of vertices. In particular both questions have affirmative answers without size restriction in width at most three.
 
 Unrestricted width≥4 and several simultaneous fractional distance-two edges remain open here. The finite sign certificate is exact, but the analytic and combinatorial arguments still require independent mathematical review and the new partial theorem needs priority clearance.
+
+## 5. Kernel-checked finite certificate
+
+The finite polynomial sign certificate was additionally kernel-checked in Lean 4.36.0-rc2: [PathSquareCertificates.lean](../sims/PathSquareCertificates.lean), 70 declarations proved with `decide`, no sorry or native_decide. The 138 sign cells are included; the surrounding real-variable and combinatorial arguments remain paper proofs.
