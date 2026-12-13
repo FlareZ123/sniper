@@ -4,6 +4,8 @@
 - Issue #4441, claim comment 7676955467. Completed the remaining one-zero-middle-deficit three-row unscaled integer sector at cap a−1, exact proof blob ce492e6c4b5170248168c7ece70904733dc37b42. Combined earlier A31/A46/A77/A113 results give the complete three-row repaired cap at author level. No additional original-problem count; independent review and external priority pending.
 - New proof: problems/skew-fkm-shift-bound/im-results/zero-middle-deficit-agent86.md; exact symbolic, grid, finite scripts and Lean scalar lemmas in sims/ZeroDeficit*. 8,000 rational cells; exact bounded remainder 1,582,457 reserve + 7,429 endpoint + 846 direct carry, plus 150,577 budget and 37,962 monotone tail closures. All passed locally. Continue with new mathematical work, not the already-covered original disproof.
 
+- Further substantive checkpoints: `4217057648436826ac58395db1de413a1d0579ed` proves all four-row sparse-overlap diagrams at unscaled width−1, with exact threshold 2−√3 and new batched merge transport (proof `im-results/four-row-overlap-agent86.md`, code/Lean `sims/FourRowOverlap86.*`). `c21c62c35e558d5d19a997de63e337fa632c2fa8` proves arbitrary-row Hessenberg cap under exact rational local load or linear all-splits separation ≥11r/2, plus balanced-pair family outside separation (`im-results/hessenberg-local-load-agent86.md`, `sims/HessenbergLoad86.py`). Dossier integrated. All are author-level; no new original-problem count. Current next task: attack dense Hessenberg/general repaired bound, including targeted exact endpoint-cone falsification.
+
 ---
 
 # Current invocation (2026-12-13, draw 2 — independent research)
