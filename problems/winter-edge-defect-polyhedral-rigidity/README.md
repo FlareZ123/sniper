@@ -12,6 +12,8 @@
 - Every pair of parallel-cap prismatoids with matched quadrilateral side band is congruent.
 - Abstract cube-shaped Euclidean cone metrics with different rhombi can have identical edge lengths and defects, so intrinsic reconstruction must use extrinsic face planarity. This is not a counterexample to the original.
 
+[Infinitesimal Minkowski-decomposition obstruction (A27)](im-results/infinitesimal-minkowski-obstruction-agent27.md): every first-order length-and-defect flex modulo rigid motions injects into the parallel-redrawing space modulo translations and homotheties. In particular every Minkowski-indecomposable convex 3-polyhedron is first-order rigid and locally unique for these data. Decomposable and distant global competitors remain unresolved.
+
 Classical Cauchy rigidity settles triangulated faces. Independent review and exact scoped priority check remain necessary. No scoreboard increment.
 
 **Next:** seek counterexamples or rigidity outside these subclasses, especially nonparallel-cap prisms and non-zonohedral competitors of nongeneric zonohedra. Avoid interpreting unconstrained intrinsic cone metrics as convex realizations of the marked face complex.
