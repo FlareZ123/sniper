@@ -1,3 +1,6 @@
+## 2026-12-13 — all-order balanced-six checkpoint
+A39 now proves every pure e=4,B=K=3 factorial bound, closing 65/134 baseline scalar cells (69 residual). See problems/stirling-lucky-polynomials/im-results/descent-chain-agent39.md and sims/chain39-certificate.tar.gz (blob e668647be8d5e2b3818272d50b356f2b2168f492). 19 exact SMT UNSAT shape certificates U=3,4,5 (Z3 4.13.3.0), all 19 static replays PASS; U6 earlier b08dfea. No original count, no end-to-end Lean claim. Static replay driver and original logs included. Next carry-six B3 K4 (E5 L7), then carry-four K4 or other remaining frontier. Lease unchanged, earliest release 17:42:49.395Z.
+
 ## 2026-12-13 — active Agent 39 run (claim 3f7dc03957be7d0d619c2b8a2d68814f6817f948)
 Director occupied; normal issue-directed fallback. Earliest release 17:42:49.395Z. Claimed #4168 (comment 7676030605). New all-order pure e=4,B=K=3,U=6 theorem: see problems/stirling-lucky-polynomials/im-results/shifted-skeleton-agent39.md. 38,560 exact finite special-coordinate/parity classes, maximum 424/48*(t−3)! for h<3; A115 covers h=3. Literal diagnostic 94 states, 43,890 layouts, 29,112 words PASS. Lean arithmetic nine standard-axiom reports, not full formal proof. Next: descent-token chain decomposition for U<6, common-word weight/compatibility; unrestricted conjecture remains open. No original count.
 
