@@ -2,29 +2,34 @@ import Std
 
 namespace AlternatingPressure55
 
-/-- The factorized pressure equation determines an involution whenever its
-one-variable factor is injective. This is the algebraic core of
-tau(-tau(q)) = -q; monotonicity of the concrete M is an analytic input. -/
+/-- Abstract algebraic core of tau(-tau(q)) = -q. The hypotheses
+commutativity, cancellation by a nonzero factor, and nonvanishing of a
+factor of a unit product are field properties; strict monotonicity of the
+concrete pressure factor M is the separate analytic input. -/
 theorem pressure_involution
     (M tau : Rat → Rat)
     (hinj : Function.Injective M)
+    (hcomm : ∀ a b : Rat, a * b = b * a)
+    (hmul_nonzero : ∀ a b : Rat, a * b = 1 → a ≠ 0)
+    (hcancel : ∀ a b c : Rat, a ≠ 0 → a * b = a * c → b = c)
     (hpress : ∀ q, M q * M (-tau q) = 1)
     (q : Rat) :
     tau (-tau q) = -q := by
-  have hnonzero : M (-tau q) ≠ 0 := by
-    intro hz
-    have h := hpress q
-    rw [hz] at h
-    simp at h
+  have hunit : M (-tau q) * M q = 1 := by
+    calc
+      M (-tau q) * M q = M q * M (-tau q) := hcomm _ _
+      _ = 1 := hpress q
+  have hnonzero : M (-tau q) ≠ 0 := hmul_nonzero _ _ hunit
   have hprod :
       M (-tau q) * M (-tau (-tau q)) = M (-tau q) * M q := by
     calc
       M (-tau q) * M (-tau (-tau q)) = 1 := hpress (-tau q)
       _ = M (-tau q) * M q := by
-        rw [← hpress q]
-        exact mul_comm _ _
+        calc
+          1 = M q * M (-tau q) := (hpress q).symm
+          _ = M (-tau q) * M q := hcomm _ _
   have hvalue : M (-tau (-tau q)) = M q :=
-    mul_left_cancel₀ hnonzero hprod
+    hcancel _ _ _ hnonzero hprod
   have hargument : -tau (-tau q) = q := hinj hvalue
   have hneg := congrArg (fun x : Rat => -x) hargument
   simpa using hneg
