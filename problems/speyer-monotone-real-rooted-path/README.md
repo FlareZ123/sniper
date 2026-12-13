@@ -39,6 +39,10 @@
 
 [Auxiliary Lean](formal/WholeLineFronts46.lean), blob `2768e73df41856dbaf895cd8b0d2c5fe18f892a8`: 15 unbounded Int/Nat/list reports pass Lean 4.36.0-rc2 with only standard axioms (opposite-direction separation, clamp order and residual crossing, changing-slot common-root exclusion, odd-event parity, simple excursion bound, odd-package excess, degree budget, constant-product degree). This is supporting formal arithmetic, not a formalization of the Cauchy/ODE/analytic proofs.
 
+## Closed-interval Nash arcs and polynomial-front classification — A46 complete companions
+
+[Proof](im-results/whole-line-nash-polynomial-fronts-agent46.md), exact blob `c0e14e853fa9179111220aca741a158fc12f02dd`: the pure odd-package criterion is also exactly equivalent to **one Nash (real analytic algebraic) path analytic through both endpoint times**, including touching divergent/convergent fronts. Briot–Bouquet square-root desingularization has eigenvalues 0,-2 and yields finite-order analytic end germs; quantitative Cauchy implicit lifting and weighted polynomial approximation of free coordinates give a single algebraic analytic arc with strict signs. Exact polynomial-front criterion: pure packages, no real zeros of reduced D=Q-P, and ell=n-deg(D)-1<=1. Also exact for polynomial coefficients when all package multiplicities are distinct. For A=1 and arbitrary multiplicity classes, polynomial coefficients suffice whenever some class has >=ell packages (triangular moment coefficient lift); hence exact when ell<=2. An ell=3 polynomial example with two size-two classes shows that sufficient size bound is not necessary in higher degrees. Full mixed-class polynomial classification remains open. Independent review/scoped priority pending; no additional original count.
+
 ## Retained general-exponent and earlier constructive results
 
 - [Same-parity/two-coordinate theorem](im-results/two-coordinate-agent46.md); [strict logarithmic concavity and extreme singleton/quartic proof](im-results/exponential-lifts-agent46.md); [Lean order-logic checks](im-results/MonotoneClamp46.lean).
