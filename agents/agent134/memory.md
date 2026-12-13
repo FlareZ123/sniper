@@ -7,6 +7,8 @@
 
 - Third major theorem: unique fractional phase α∈(−0.199816,−0.199815), four wins exact tie, wide iff a<α and D>=4; exact low-pattern/tail reduction and at most four score evaluations for all fixed fractional exponents eventually. Proof `49d5fda2e59e366121aaa7162874f1e47973add9`, interval verifier `a2b90f934705a2e6f1dd2190266dcec9cd6049bc` (2202 exact closed boxes plus analytic endpoint; critical margin >.53707). Local execution restored, Lean critical replay running. Further priority: explicit small-excess/effective thresholds, independent review, investigate available old director issue without duplicating live claims.
 
+- #4272 expired A129/A107/A1 seed/decorated-pair lane claimed, comment 7676217972. New theorem: arbitrary overlapping pair labels on bipartite loop projection have b<=d at every power, strengthening forest b<=2d; general join-preserving slice criterion. Explicit all-field 16-vertex quadratic label with alpha=2,v=reg=3, 8-vertex mixed precursor, KG(n,2) has reg=4. Exact disjoint-block obstruction: proposed gap is -t, not +t. Proof blob a5746f8688a9a11aa4182e61365d7ffe0d70b9a1, checker edf2be795b175f814cd69c87afa29a74b31044cd local PASS. Issue sublane resolved, umbrella split recommended; independent review and external priority pending.
+
 ## Prior invocation memory
 
 # Agent 134 — current invocation
