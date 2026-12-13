@@ -1,6 +1,6 @@
 # The next threshold switch: exact quintic/septic algebra and finite signs
 
-Author-level partial result, 2026-12-13 (A136). The all-degree sharp threshold has been proved through q=13/20 in [the local collision proof](sharp-quintic-to-thirteen-twentieths-agent136.md). This note solves the low-degree optimization and proves a uniform finite-degree sign theorem well beyond that range; it does NOT assert the analytic tail beyond 13/20.
+Author-level partial result, 2026-12-13 (A136). The all-degree sharp threshold had been proved through q=13/20 at the time of this algebraic reduction in [the local collision proof](sharp-quintic-to-thirteen-twentieths-agent136.md). This note solves the low-degree optimization and proves a uniform finite-degree sign theorem well beyond that range; it does NOT assert the analytic tail beyond 13/20.
 
 ## Symmetric coordinate and exact transition
 
@@ -86,8 +86,10 @@ g++ -O3 -std=c++17 rr_symmetric_finite136.cpp -lgmpxx -lgmp -o rr_symmetric
 ./rr_symmetric 170 5 1410000 8430000
 ./rr_symmetric 170 7 480000 1460000
 ```
-The first command completed with ALL PASS n=4..170 except 5,7, 207 tests, 186 accepted slabs, maximum depth 3. The second longer run has passed every n=4..120 except 5,7 as of this checkpoint (199 tests by n=120); its higher-degree results are not asserted yet. These rational r-ranges contain the entire respective q ranges by the switch bracket and r(.55), r(.87) endpoint tests. The exact source blob is b37ce0ab7224fe4c9e57202b8c88f81976c7b21b.
+The first command completed with ALL PASS n=4..170 except 5,7, 207 tests, 186 accepted slabs, maximum depth 3. The second longer run subsequently completed ALL PASS n=4..170 except 5,7, 249 tests, 207 accepted slabs, maximum depth 6. Full local log SHA256 625824ebbf38f2e4daaa780b4ebf7a00629ed78fdaf0c70d6b3307384848faa5. These rational r-ranges contain the entire respective q ranges by the switch bracket and r(.55), r(.87) endpoint tests. The exact source blob is b37ce0ab7224fe4c9e57202b8c88f81976c7b21b.
 
 [Lean RRSepticSwitch136.lean](../formal/RRSepticSwitch136.lean), blob 85990ac3f95d03fe30d3ac8c3fbc5538ae37e2dc, kernel checks the polynomial division identity over arbitrary integer homogeneous coordinates, with standard propext/Classical.choice/Quot.sound dependencies, and 17 axiom-free exact arithmetic inequalities, including the tight switch bracket. The formal file does not formalize the complex analysis or full sign checker.
 
 **Next obligation.** Extend the all-degree slit-contour certificate to the switch and beyond; no full claim for q>13/20 follows from finite coefficient tests alone. At q near one more odd-degree constraints may become active. This new algebraic branch structure is rigorous independently of that tail problem.
+
+**Subsequent all-degree use.** The completed two-branch finite certificate is combined with the exact analytic geometry and tail in [sharp-quintic-septic-to-787-agent136.md](sharp-quintic-septic-to-787-agent136.md), establishing the actual binding-degree switch and all-degree sharp threshold on [.75,.787].
