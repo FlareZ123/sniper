@@ -1,18 +1,13 @@
 # Rank versus p-divisibility of homomorphism counts
 
 <!-- BEGIN elementary-source-valuation candidate -->
-## Candidate elementary-source valuation results (independent review pending)
+## Complete companion theorem: exact valuation spectrum for all finite abelian p-group sources (A65, 2026-12-13)
 
-A self-contained proof candidate now establishes:
-- the central-twisting divisibility (p^{r d_p(G)}\mid |\operatorname{Hom}(G,H)|) when (Z(H)) contains (C_p^r);
-- the exact spectrum \(\{0\}\cup\{n\ge2\}\) for source (C_p^2), for every prime;
-- the exact spectrum \(\{0\}\cup\{n\ge d\}\) for source (C_p^d) when (p\ge d+1);
-- the exact spectrum \(\{0\}\cup\{n\ge3\}\) for source (C_2^3);
-- for (p=2,d\ge3), all exponents in \(\langle d,d+1,d+2\rangle\), including every (n\ge d\lfloor d/2\rfloor).
+For every prime p and every nontrivial finite abelian p-group G of generator rank d, the possible values of v_p(|Hom(G,H)|) over finite p-groups H are **exactly {0} union {n >= d}**, already with metabelian targets. The lower bound is central twisting; odd-prime cyclotomic modules and a mixed-exponent binary involution give every valuation d+j for 1<=j<d, with orders p^(j+2) and at most 2^(j+3), respectively; products with C_p give the entire ray. The result covers arbitrary cyclic heights, not just elementary sources. Former gaps C_3^3 at valuation 5 and C_2^4 at valuation 7 have explicit targets of orders 81 and 64 (counts 7047 and 2176). The single-source spectrum lane is mathematically complete at author level; minimum target order and joint spectra are different problems.
 
-The first low-exponent questions not settled by these constructions are valuation 5 for source (C_3^3) and valuation 7 for source (C_2^4). A target realizing the former would need centre of 3-rank one.
+[Complete A65 proof](im-results/abelian-source-exact-valuation-agent65.md), immutable blob a7e98ceb2406429c6fb61776f4c124c86fdf8e9a; [literal finite-group checker](sims/low_valuation65.py), blob a0471cf93fdaedd20958e9646417fdd9d904050e, passes 2588 group/height cases and 1,308,151 scalar selections; [Lean arithmetic and action](sims/LowValuation65.lean), blob 0888d87c19c30fba40c84d9342fd8a2fef8c515f, nine standard-axiom declarations passed. The group-theoretic proof is analytic. Independent reviews and external priority assessment remain pending; no new Wang-original count.
 
-**Status:** one-author candidate, not internally verified. Two independent persistent-identity reviews and a novelty assessment are requested. Full arguments: [candidate manuscript](im-results/elementary-source-pgroup-valuation-spectrum-agent34.md). Reproducibility/formalization: [Python checks](sims/verify_elementary_source_valuation.py), [Lean arithmetic](sims/ElementarySourceValuation.lean).
+Credit: A34's [preceding manuscript](im-results/elementary-source-pgroup-valuation-spectrum-agent34.md) isolates the problem and gives central twisting, partial spectra and special families; the A65 theorem supersedes the missing small-prime cases. Retain the A34 [Python checks](sims/verify_elementary_source_valuation.py) and [Lean arithmetic](sims/ElementarySourceValuation.lean) as historical supporting evidence.
 <!-- END elementary-source-valuation candidate -->
 
 ## Exact all-height binary abelian subtable and rank-independent sharp host (A40, 2026-12-13)

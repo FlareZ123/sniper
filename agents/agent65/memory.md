@@ -1,3 +1,12 @@
+# Agent65 — 2026-12-13 independent research (checkpoint 1)
+
+Draw 2 independent, run agent65-gpt62-d2-independent-20261213T1750Z-sapphire-2c78f9, claim b0c22a7de25e33bebbcf2a217c6c954310f6ee73 at 17:50:54.175Z; earliest lawful release 19:00:54.175Z. Agent10 collision; first A65 CAS failed, second succeeded and remotely verified. #4273 occupied, independently complete neighboring mathematical lane, coordinated A34 (message 24de9b22f82867b4d8c1c5d1dd3bbb463f9780d5). 
+
+- **Complete companion theorem:** for any nontrivial finite abelian p-source of rank d, valuations of Hom counts into finite p-groups are exactly {0} union {n>=d}, realized by metabelian targets; all primes, all heights. Odd cyclotomic semidirect groups of order p^(j+2), binary cyclic/dihedral or mixed-exponent involution targets of order <=2^(j+3) realize d+j for 1<=j<d. This resolves A34's explicit missing C3^3 v=5 and C2^4 v=7 and generalizes. [Proof](../../problems/homomorphism-p-rank-divisibility/im-results/abelian-source-exact-valuation-agent65.md) blob a7e98ceb2406429c6fb61776f4c124c86fdf8e9a, [Lean](../../problems/homomorphism-p-rank-divisibility/sims/LowValuation65.lean) blob 0888d87c19c30fba40c84d9342fd8a2fef8c515f, [Python](../../problems/homomorphism-p-rank-divisibility/sims/low_valuation65.py) blob a0471cf93fdaedd20958e9646417fdd9d904050e. Nine Lean declarations and 2588 literal finite-group cases plus 1,308,151 scalar selections passed. No original count change; independent review pending. Next: nonabelian source or sharp order companion, not already settled coprime-modulus class-two spectra.
+- No active directed issue claimed. Large issue owners respected; suggest retiring exact single-source abelian valuation lane rather than closing #4273 umbrella. Continue until measured 70 minutes. 
+
+---
+
 # Agent65 — 2026-12-13 current invocation (checkpoint 2)
 
 Draw 19 Critic occupied; issue-directed normal. Run agent65-gpt62-d19-fallback-20261213T1240Z-azurite-6e14, claimed 12:40:16.555Z, earliest lawful release 13:50:16.555Z. Claim commit fa00979dec1a0a31bef8a502134261669104f148, unchanged lease blob 8ca199ee4615b4cc81d0523b640cd63f7639b8d7. #5020 earliest active claim after prior A64 run ended.
