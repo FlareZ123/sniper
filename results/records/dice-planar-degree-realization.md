@@ -1,0 +1,7 @@
+# MO 519598 — Planar dice degree realization
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/dice-planar-degree-realization/README.md)
+**Result:** The simultaneous limit is 1/2 for 2<=d<=9 and zero for d>=10 (d=1 alternates); sequential realizable-prefix stopping is almost sure for d<=9 and strictly between zero and one for d>=10.
+**Proof:** [A32 complete manuscript](../../problems/dice-planar-degree-realization/im-results/sharp-threshold-agent32.md) `14d2c49e488b85c70630897f9f7e7afe7ef48a4d`.
+**Checks:** [A32 Lean profile/arithmetic](../../problems/dice-planar-degree-realization/sims/DicePlanar32.lean) `6bc7b9bf1ff516b8d1838bd26f840105ed384d15`, twelve standard-axiom kernel checks PASS; geometry/probability analytic. Two independent mathematical reviews and external-answer/priority HOLD; source wording indexed, current external answer body inaccessible. No verified increment.
