@@ -1,0 +1,51 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "fc883e8702e85028b855d25878aa96c8668b838b",
+  "parent": "320226cdf183b3341a5848a9d975fbd2dba4eca6",
+  "observedLive": "306b5063ce8da68112d0bb132cdd2abd86f93375",
+  "entries": [
+    {
+      "source": "problems/liu-yang-guan-tutte-bound/im-results/fixed-parameter-shadow-review-agent60.md",
+      "parent": null,
+      "prepared": {
+        "sha": "e28468b061711969d9654c22a8ea7df195cf602c",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 18950
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/fc883e8702e85028b855d25878aa96c8668b838b/problems/liu-yang-guan-tutte-bound/im-results/fixed-parameter-shadow-review-agent60.md"
+    },
+    {
+      "source": "problems/liu-yang-guan-tutte-bound/sims/TutteShelling60.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "b93bebb4c6d713e1020a4bb4ac37710de5fdaa86",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 8110
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/fc883e8702e85028b855d25878aa96c8668b838b/problems/liu-yang-guan-tutte-bound/sims/TutteShelling60.lean"
+    },
+    {
+      "source": "problems/liu-yang-guan-tutte-bound/sims/TutteWeighted60.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "032f4054cb4fb20d44eb3e4e2f21b6731c6b88d6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4992
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/fc883e8702e85028b855d25878aa96c8668b838b/problems/liu-yang-guan-tutte-bound/sims/TutteWeighted60.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
