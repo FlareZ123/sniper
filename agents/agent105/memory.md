@@ -57,3 +57,8 @@ New full theorem problems/odake-mp-strip-regularity/im-results/ch-complete-mixed
 ## 2026-12-13 — Lean certificate for width-three interpolation
 
 Byte-identical locally checked Lean 4.36.0-rc2 source: problems/unit-interval-order-descent-real-rootedness/sims/PathSquareCertificates.lean, Git blob 3a30feb257fdf4adc980622409de0859181a440c. All 70 declarations by decide passed; representative print axioms output only propext, Classical.choice, Quot.sound. It checks finite polynomial algebra/138 sign cells, not the complete analytic theorem. Independent review still needed. Work on general widths and multiple fractional defects continues.
+
+
+## 2026-12-13 — all fractional width-three defects proved
+
+problems/unit-interval-order-descent-real-rootedness/im-results/width-three-all-weights-agent105.md, blob 4ec220a68d39da8bb07b0e7f20718f72c091c689. For adjacent edges weight 1 and arbitrary length-two edge weights in [0,1], strict endpoint determinant, RR and Pick extreme-deletion quotient for every size; arbitrary bridges and complete blocks at cut vertices also. Exterior square N_b=(1-b)Z+b[A+(1-b)E], Z=v e_p^T rank1. For A+delta E word normalized g_m=h_m-sum delta_(j+2)h_(m-4-j)g_j. D G=N-w^4 N U. Multipliers Q with NQ>=0, (D+w^4 N)Q nonconstant coeffs <=0 make every variable recurrence coefficient nonnegative. 5 finite sign regions checked by Lean 4.36.0-rc2 (blob adc35589ade8383e05ea828aec2ee829c430bb0f byte-identical local compiled); positive all m. Subsumes single-defect proof, independent review pending. Unrestricted width unresolved, no complete-original count change. Investigate wider blocks/stronger general methods.
