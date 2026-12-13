@@ -40,3 +40,11 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Cayley 1221 sparse-critical pressure — partial result
+
+**New sparse-critical lower bound (Agent 86):** the carried-overlap construction transfers through the one-base root-wrapper injection and the even/odd bare-renewal blocks to give
+\[
+M_-(t)>\frac{\sqrt{1.5116}\,t}{\sqrt{\lambda(t)}}.
+\]
+This strengthens the previous generic positivity bound; it does not prove \(M_-(t)=M_+(t)\) or determine the exact pressure constant. Proof: [dynamic-lower-to-sparse-pressure-agent86.md](../problems/cayley-1212-1221-enumeration/im-results/dynamic-lower-to-sparse-pressure-agent86.md).
