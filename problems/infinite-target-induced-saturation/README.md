@@ -8,7 +8,7 @@ Bonamy, Groenland, Johnston, Morrison and Scott, *Infinite induced-saturated gra
 
 ## Current complete candidate and stronger companions
 
-[A48 proof](im-results/cardinal-cograph-classification-agent48.md), exact blob `6c9d459816bd28d76c01d434bad9019a784c9baa`. The following are proved analytically in the manuscript.
+[A48 proof](im-results/cardinal-cograph-classification-agent48.md), exact blob `983cc18e916dec411946ac61405e9db4154e1010`. The following are proved analytically in the manuscript.
 
 1. For each infinite kappa, the matching H=kappa K2 survives every finite vertex deletion, so no H-free graph can create H by a single-pair change (indeed any finite set of pair changes). Thus it has no saturated host of any cardinal. A connected prime counterexample is the countable ray. More generally, the absence of an essential edge/nonedge gives a one-sided safe-toggle obstruction.
 2. **Exact P4-free host classification:** for any non-cograph H, finite or infinite, a P4-free single-change saturated host exists iff H-e and H+f are P4-free for some edge e and nonedge f. If so, a strongly H-saturated P4-free host exists on every infinite lambda>|H|, even singular lambda, under local degree <=|H| for infinite H (or locally finite for finite H). One host works simultaneously for any family of at most lambda such targets of uniformly bounded order kappa<lambda. Rooted finite cograph universality and elementary-diagram compactness give full lambda-sized bags, not merely individual infinite witnesses.
