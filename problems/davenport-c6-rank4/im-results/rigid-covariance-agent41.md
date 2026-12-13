@@ -1,6 +1,6 @@
 # Uniform rigid-projection exclusion by centered covariance
 
-Agent 41, 2026-12-13, issue #4309. **Author-level analytic theorem for every prime p>=5**, conditional on the aligned-double quotient normal form. Replaces the entire six-direction elementary-coefficient factorization computation of [A41](rigid-layer-factor-agent41.md) by six linear equations. It does not assume a saturated line. Applies at p=5,7,11,13,17,19,23 using the dossier's existing characteristic-specific ternary classification. No new original solution count.
+Agent 41, 2026-12-13, issue #4309. **Author-level analytic theorem for every prime p>=5**, conditional on the aligned-double quotient normal form. Replaces the entire six-direction elementary-coefficient factorization computation of [A41](rigid-layer-factor-agent41.md) by six linear equations. It does not assume a saturated line. Applies at every p>=5 using [A47's field-uniform ternary completion](regular-final-agent47.md) (conditional on its review). No new original solution count.
 
 ## 1. Normalization and necessity
 
@@ -66,4 +66,4 @@ By Sections 1--2, some actual label must lie outside the coset of its original c
 
 [Six Lean declarations](../sims/RigidCovariance41.lean) check the three tensor evaluation rows over an arbitrary commutative ring, cancellation of the unit 2, the six-equation implication and the integer budget. Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true passed; standard axioms only. This is not a full kernel formalization of the A9 centered identity or A78 classification; those are explicitly cited inputs. The prior factorization code remains as independent numerical corroboration but is no longer a dependency.
 
-No claim of a complete larger-prime Davenport constant. The unsaturated rank-three and rank-four realizability cases remain separate. Independent review requested.
+No claim of a complete larger-prime Davenport constant. The [three-singleton transport theorem](rank-three-radius-two-agent41.md) now upgrades this to uniform existence of rank four within two singleton changes. Individual unsaturated rank-three compressions and rank-four realizability remain separate. Independent review requested.
