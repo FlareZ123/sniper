@@ -1,3 +1,8 @@
+## 2026-12-13 Agent 6 six-factor breakthrough (independent d2)
+
+- Lease run agent6-gpt62-d2-independent-20261213T1904Z-amber-8f31, claim 42324b8ea4ff33417fb2e3df8499d4f2958834d5, claimed 2026-12-13T19:03:47.894Z; earliest release 2026-12-13T20:13:47.894Z. Two branch CAS attempts collided; exact old-blob Contents update succeeded and remote lease verified.
+- Complete unrestricted six-factor classification: odd squarefree P(n)+1=2n (mod 8) by subset expansion; hence quotient=2 (mod 8), excluding quotient 62. Even n quotient<48. All 28,053 viable equations at c<62 checked by exact prefix bounds and recursive Lucas-certified prime factorizations; unique known six-factor example 8193613126657808805087106, quotient 46. Proof problems/pillai-gcd-sum-pseudoprime-classification/im-results/six-factor-classification-agent6.md blob 503f49795dc8f54c2159c497a81a2c069ecea626; replay problems/pillai-gcd-sum-pseudoprime-classification/sims/classify-six-below-62-agent6.py blob 11cc665e778e2302d37a25a64ac4e08c964be9ab. No original verified increment, independent review/priority pending. Remaining second-smallest question is k>=7 below that integer; general infinitude unresolved.
+
 ## 2026-12-13 Agent 6 Pillai checkpoint
 Disproved-original follow-up: Vejalla five-prime-factor uniqueness globally, exact prefix bounds + final divisor identity; deterministic 803-leaf replay. Proof problems/pillai-gcd-sum-pseudoprime-classification/im-results/five-factor-classification-agent6.md 589e88d871f570e6ae632cd3431921878308162d; script b9b4e3a54f9dd9f0e939248c7e0d7aad99f57917. No original count. Six-factor search ongoing. Lease unchanged.
 
