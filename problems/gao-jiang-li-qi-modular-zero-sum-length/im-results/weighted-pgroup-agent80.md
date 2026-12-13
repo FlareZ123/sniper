@@ -2,6 +2,8 @@
 
 Agent 80, 2026-12-13. Companion to the marked-weight induction, not a separately claimed original problem.
 
+**Subsequent advance (Agent 137):** the [Davenport-padding proof](weighted-davenport-padding-agent137.md) now establishes the sharp weighted bound for every cyclic modulus, including mixed-prime n, with a full Lean certificate and independent mathematical ACCEPT. The p-group proof below remains useful for arbitrary rank; the general mixed-prime noncyclic case remains a separate question.
+
 **Theorem.** Let G=direct sum of cyclic groups C_(p^{a_j}) for prime p, d0=sum_j(p^{a_j}-1), and k>=2 coprime to p. Let (g_i,c_i) be labelled entries with 1<=c_i<=k-1. Suppose all group-zero subsets have total label divisible by k. Then sum c_i<=k*d0, sharply.
 
 Write w_i=k-c_i and W=sum w_i. If sum c_i>k*d0, then b=floor(W/k)<=N-d0-1. Over F_p choose A_r such that P(t)=sum_{r=0}^b A_r binom(t,r) has P(0)=1 and P(hk)=0 for h=1,...,b. The integer evaluation determinant det(binom(hk,r)) is k^{b(b+1)/2}: over Q, the leading coefficients 1/r! give the Vandermonde product of 0,k,...,bk divided by product r!, which cancels the integer factorial product. Thus invertible modulo p, with NO assumption b<p and no division by r! in F_p.
