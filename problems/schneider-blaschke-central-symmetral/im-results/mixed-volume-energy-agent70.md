@@ -83,25 +83,40 @@ For \(n=5\), by contrast, (3) already contains
 \]
 The quadratic term has the Alexandrov--Fenchel sign, but this argument supplies no sign for the quartic term. In higher dimensions further even mixed-volume terms occur. Thus the four-dimensional reduction is genuinely special; applying the quadratic inequality term-by-term in higher dimensions would be invalid.
 
-## A topologically forced non-elliptic point in dimension four
+## A Borsuk--Ulam forced spectral degeneracy in dimension four
 
-The pointwise equation (1) has a second consequence when combined with the antipodal singularity lemma already proved in [A130's curvature-tensor reduction](odd-support-curvature-singularity-agent130.md). In dimension four, the tangent rank is three and
+The pointwise equation has a stronger topological consequence than the existence of a singular direction. Since \(E\) is even and \(F\) is odd, the relative symmetric endomorphism field
 \[
-\det R(-u)=-\det R(u),
+A(u)=P(u)^{-1/2}R(u)P(u)^{-1/2}
 \]
-so \(R(u_0)\) is singular for some \(u_0\). Congruence by \(P^{-1/2}\) shows that \(A=P^{-1/2}RP^{-1/2}\) is singular there too. If \(F\) is nonlinear, (4) gives \(\lambda-1<0\), while the pointwise equation for a \(3\times3\) matrix is simply
+satisfies \(A(-u)=-A(u)\) under the natural tangent-space identification. Therefore both scalar functions
 \[
-\sigma_2(A(u))=\lambda-1.
+u\longmapsto \operatorname{tr}A(u),\qquad
+u\longmapsto \det A(u)
 \]
-At \(u_0\), the eigenvalues are therefore \((a,b,0)\) with \(ab=\lambda-1<0\). In particular \(A(u_0)\) has rank exactly two and its nonzero eigenvalues have opposite signs.
+are odd. Apply the Borsuk--Ulam theorem to the odd map
+\[
+\Phi:S^3\longrightarrow\mathbb R^2,\qquad
+\Phi(u)=(\operatorname{tr}A(u),\det A(u)).
+\]
+It has a zero \(u_*\). (In this special case, if \(\Phi\) had no zero, normalization would give an odd map \(S^3\to S^1\). Since \(S^3\) is simply connected this map lifts to an angle \(\theta:S^3\to\mathbb R\); oddness makes \(\theta(-u)-\theta(u)\) a constant odd multiple of \(\pi\), contradicted by replacing \(u\) by \(-u\).)
 
-The linearization of \(\sigma_2\) at \(A\) is the Newton transform
+At \(u_*\), \(A\) has trace zero and determinant zero. Its eigenvalues cannot have rank at most one because \(\sigma_2(A)=\lambda-1<0\). Thus, after reordering, they are
 \[
-T_1(A)=\sigma_1(A)I-A.
+\operatorname{spec}A(u_*)=(a,-a,0),\qquad
+a^2=1-\lambda>0.
 \]
-At \(u_0\), its eigenvalues are \(b,a,a+b\). The first two have opposite signs, so \(T_1(A(u_0))\) is indefinite. Congruence by \(P^{-1/2}\) preserves inertia; hence the linearized second-order operator in the odd support variable is not elliptic at this necessarily existing point.
+The Newton transform, which is the derivative of \(\sigma_2\), is
+\[
+T_1(A)=\sigma_1(A)I-A,
+\]
+so at this same point
+\[
+\operatorname{spec}T_1(A(u_*))=(-a,a,0).
+\]
+Consequently the principal coefficient of the linearized equation in the odd support variable has exactly one positive, one negative, and one zero eigenvalue at \(u_*\). This is stronger than merely proving that the linearization is non-elliptic somewhere: every hypothetical asymmetric smooth solution has a topologically forced *degenerate saddle point* with a quantitatively fixed eigenvalue magnitude \(\sqrt{1-\lambda}\).
 
-This is a new obstruction to a straightforward global elliptic maximum-principle strategy: every hypothetical asymmetric smooth solution in dimension four must pass through a rank-two, mixed-sign, non-elliptic point. The conclusion does not rule out such a solution. It narrows the analytic problem to a degenerate/indefinite Codazzi-tensor equation. The scalar sign implication for the two nonzero eigenvalues and the corresponding Newton-transform entries is kernel-checked in [SchneiderIndefinite70.lean](../sims/SchneiderIndefinite70.lean); the topological bundle/sphere argument and the geometric identification remain analytic.
+This does not contradict the equation and is not a solution. It isolates a precise local obstruction any future proof or counterexample must accommodate. The topological Borsuk--Ulam step and real spectral interpretation are analytic; the integer scalar sign/pair arithmetic is kernel-checked in [SchneiderIndefinite70.lean](../sims/SchneiderIndefinite70.lean).
 
 ## What this does and does not settle
 

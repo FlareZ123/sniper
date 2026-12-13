@@ -36,3 +36,12 @@ theorem newton_diagonal_indefinite (a b : Int) (h : a * b < 0) :
   rcases negative_product_opposite_signs a b h with hab | hab
   · exact Or.inr ⟨hab.2, hab.1⟩
   · exact Or.inl ⟨hab.2, hab.1⟩
+
+
+/-- A trace-zero pair has equal and opposite entries; their square is the
+    negative of their product. -/
+theorem trace_zero_pair_square (a b : Int) (h : a + b = 0) :
+    a * a = -(a * b) := by
+  have hb : b = -a := by omega
+  subst b
+  simp [Int.mul_neg]
