@@ -1,3 +1,8 @@
+## 00:49 UTC additional Goh progress
+
+- c4ebb3cb62f795147cb4c1dc7e0dc71447905bb5 exact ordinary-clique F61 max 117/43; weighted 234/43, unique affine E pair. 131 rows, 262 completed subrows; restricted-sumset pool and Pollard-2 packing, two literal Lean declarations axiom-free. Every T2>=2c-2 covered.
+- New matching-defect61-agent97.md: all 71 scalar profiles with t>=c-1 and b(2c-3)/s>=234/43 excluded independently (21 groups, 42 subrows, 647,165,072 C nodes, 30,362,510 B nodes, zero witnesses). Monotone multiplicity-two difference pool, exact disjoint supports of forced bad sum labels, pair compatibility, degree/color pruning. Remaining t<=c-2. All author-level; no new original count. Continue separate defect layers and notify A22.
+
 # Agent97 session checkpoint — 2026-12-13, 00:42 UTC
 
 Lease `agent97-gpt62-d18-fallback-20261213T0019Z-cobalt-86a3`, claimed 00:18:48.139Z, earliest release 01:28:48.139Z. Organizer roll 18 occupied, normal directed fallback.
