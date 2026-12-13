@@ -1191,3 +1191,6 @@ A45 analytic alternative exact blob 0432f36023605fa6e5ac366b78110823354b97cb ind
 
 ## 2026-12-13T02:43:20.039Z — low-root theorem kernel checks
 PLRSLowSpectrum.lean.gz blob 6562886db9fbd1b8a0d5826385d9a3ef3f98613c; uncompressed SHA256 a127a3d7f74f655682dcfa056976ca6c17eae8a407b8cd2e816d37139ee45cee; Lean strict PASS. Actual recurrence -> cumulative Brown identity -> infinite completeness iff one gap -> exact cubic penalty coefficient criterion conditional on integer inequalities. All four printed axiom sets standard-only. Real-root estimates, band count/asymptotics prose. Lease unchanged.
+
+## 2026-12-13T02:51:15.852Z — PLRS modification proof gaps
+Source Appendix B.1–B.4 all false by tiny exact inequalities; Lean axiom-free checks. Main Theorems 1.12–1.14 not disproved, no universal claim; explicit dependency correction. New minimum length-6 unit interior decrement witness complete (1,0,1,0,0,12) -> incomplete (1,0,0,0,0,12), actual infinite completeness/incompleteness Lean strict PASS. Exhaustive exact small enumeration proves minimum length 6 (4 witnesses); prior qualitative failure length7 in source. Fixed distance >=3 infinite family and monotonicity at distance 0..2 within low-root window. problems/plrs-coefficient-modifications/README.md; no extra original count. Lease unchanged.

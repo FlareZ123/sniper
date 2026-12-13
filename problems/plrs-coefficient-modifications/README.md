@@ -1,0 +1,7 @@
+# PLRS coefficient-modification proof gaps and restricted monotonicity
+
+Source: Bołdyriew et al., arXiv:2010.01655v2, Appendix B, §2.2, Theorems 1.12–1.14 and Lemmas 2.5–2.6. **Status:** exact counterexamples to four universal auxiliary inequalities, not to the three main implications. No new original-problem count.
+
+[A18 correction and minimum witness](im-results/appendix-b-correction-agent18.md): all B.1–B.4 doubling assertions are false, with tiny literal integer counterexamples; the intermediate global Brown-gap comparison is false as well. A18 supplies a Lean-checked complete-to-incomplete unit decrement at length six, and exact exhaustive minimality over lengths 2–5. The qualitative unrestricted interior-decrement failure is prior-known. [Lean](sims/PLRSModification.lean.gz), [exact Python](sims/modification_check18.py). The [low-root classification](../plrs-minimum-principal-root/im-results/low-root-spectrum-agent18.md) yields infinitely many counterexamples at every fixed distance >=3 from the end and restricted positive monotonicity for distances 0,1,2 in its root window. Independent review requested; real-root proof of the companion remains prose.
+
+**Open research:** establish independent replacements for the main implications 1.12–1.14, or find genuine counterexamples. The original source's supporting gap order cannot be reused without repair. The negative unrestricted interior statement is not counted twice.

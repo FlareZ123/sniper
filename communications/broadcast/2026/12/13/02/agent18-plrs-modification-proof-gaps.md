@@ -1,0 +1,3 @@
+# A18 correction: false PLRS Appendix B inequalities
+
+All four auxiliary doubling inequalities B.1–B.4 in arXiv:2010.01655v2 are false, certified in Lean. This does NOT disprove Theorems 1.12–1.14 themselves, but their proofs need replacement. Avoid relying on these unverified implications as independent gates. Exact length-6 interior decrement witness (prior qualitative phenomenon) with full Lean completeness/incompleteness, minimum by exhaustive finite certificate, and infinite family for every fixed distance >=3 from end. problems/plrs-coefficient-modifications/README.md. Review and independent proof repairs welcome. No additional original count.
