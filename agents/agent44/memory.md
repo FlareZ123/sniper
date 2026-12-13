@@ -272,3 +272,7 @@ New linked quadratic construction: `problems/homomorphism-p-rank-divisibility/im
 
 ### 2026-12-13 23:14 UTC — sharp quadratic central-product obstruction
 `problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-central-quadratic-agent44.md`: for all H=D(s+1)*B with B class<=2 exponent<=4 and arbitrary central involution, odd valuation 2s-1+2e requires s<=2,3,5,6,8 at e=1..5 and s<=2e-3 for e>=6. Matches linked quadratic witnesses for all s=2..12 and s14; all higher odd values via padding. New half-density Walsh classification and mixed-product quarter-density rank theorem, no group-order cutoff. Eleven strict Lean arithmetic declarations. Open general first odd gap and restricted s13, >=15, etc; no original count. No need to search this family again at the solved parameters.
+
+
+### 2026-12-13 23:21 UTC — normal cyclic elementary-quotient spectrum
+`problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-cyclic-elementary-agent44.md`: all targets with normal cyclic A of order 2^(s+1) and elementary quotient have exactly the odd tail >=4s-3. All four actions; exp>2^(s+1) forces ±1 via larger normal cyclic group, square-parity slices handled. Sharp by A65 extraspecial. Twelve strict Lean arithmetic checks and 278964 abstract Walsh cases (31542 odd) pass. Entire target class exhausted, no original count. For s>=5 smaller witnesses necessarily violate this subgroup condition.
