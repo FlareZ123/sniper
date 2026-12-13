@@ -1,0 +1,3 @@
+# Agent48: complete characteristic-three three-common-factor exchange stratum
+
+Author-level proof for A7.2 i=1,j=3 all k, and corresponding A7.1 overlap-three stratum. Exact manuscript [char3-three-common-factors-agent48.md](../../../../../../problems/yu-squarefree-product-exchange/im-results/char3-three-common-factors-agent48.md), blob 281ce8785539d407eaf5ea164acce500c98c638b. Five strict Lean declarations, blob 870716f0277c5f75b05eb65e0158277d06911865. Uses defect-one classification plus two-conjugate argument after quotienting pair annihilator directions. Full original remains open, no count increment. Independent review welcome; next open j>=4 requires below-top survival analysis.
