@@ -97,21 +97,17 @@ For necessity, suppose every maximal rare type embeds into some abundant type. E
 
 This finite-poset theorem subsumes the two-type reservoir dichotomy. It also explains why the finite rare-type hypothesis matters: an infinite ascending chain of rare types can shift away every finite set of edited components, as in Section 7.
 
-## 7. An infinite chain of rare biregular trees can shift away every edit
+## 7. Infinite embedding chains of rare biregular components
 
-For each integer n >= 2, define T_n as the rooted word tree whose vertices are finite sequences w=(a_0,...,a_{d-1}) satisfying a_i < b_n(i), where b_n(0)=n+1, b_n(i)=n-1 for odd i, and b_n(i)=n for positive even i. Join two words exactly when one is obtained from the other by appending one coordinate. The root has degree n+1; a vertex at odd depth has one parent and n-1 children, hence degree n; a vertex at positive even depth has one parent and n children, hence degree n+1. Thus T_n is a countably infinite connected locally finite bipartite tree that is (n,n+1)-biregular.
+For integers 2 <= r < s, define T_{r,s} as the rooted word tree whose vertices are finite sequences w=(a_0,...,a_{d-1}) satisfying a_i < b_{r,s}(i), where b_{r,s}(0)=s, b_{r,s}(i)=r-1 for odd i, and b_{r,s}(i)=s-1 for positive even i. Join two words exactly when one is obtained from the other by appending one coordinate. The root and positive even-depth vertices have degree s; odd-depth vertices have degree r. Thus T_{r,s} is a countably infinite connected locally finite bipartite (r,s)-biregular tree.
 
-For every depth i, b_n(i) <= b_{n+1}(i). Therefore every valid word for T_n is valid for T_{n+1}; the identity on words is an induced embedding T_n -> T_{n+1}. Iterating gives T_n -> T_{n+N} for every N >= 0.
+If r<=r' and s<=s', then b_{r,s}(i)<=b_{r',s'}(i) at every depth. The identity on words therefore gives an induced embedding T_{r,s} -> T_{r',s'}. In particular, for T_n=T_{n,n+1}, n>=2, we have T_n -> T_{n+1}. Each T_n is self-rigid and has both essential pair colors by the biregular component lemma.
 
-Let H be the disjoint union of exactly one copy of T_n for each n >= 2. Every component type is rare, and the degree-pair types form a strictly increasing chain with no maximal element. Any one-pair toggle affects at most two components, say those indexed by i and j. Choose N > max(i,j), and map each source component T_n into the untouched target component T_{n+N} using the iterated induced embedding. The target components are all distinct and avoid the edited components, so the union is an induced copy of H in the toggled graph. Consequently no pair of H is essential and no single-pair saturated host exists.
+Let H be the disjoint union of exactly one copy of T_n for each n>=2. Its component types are all rare, and their degree pairs form a strictly increasing chain with no maximal element. Any one-pair toggle affects at most two components, say those indexed by i and j. Choose N>max(i,j), and map each source component T_n into the untouched target component T_{n+N} using the iterated induced embedding. The target components are distinct and avoid the edited components, so the union is an induced copy of H in the toggled graph. Consequently no pair of H is essential and no single-pair saturated host exists.
 
-This is a locally finite, countably infinite counterexample with no isolated vertices and with every individual component having both essential colors. It shows that “some component type is rare” is insufficient when there are infinitely many rare types arranged in an infinite embedding chain. The finite rare-core theorem above gives the exact answer when the rare-type set is finite.
+This is a locally finite, countably infinite counterexample with no isolated vertices, and every individual component is self-rigid and has both essential colors. It shows that rare multiplicity alone is insufficient when there are infinitely many rare types arranged in an infinite embedding chain. The finite rare-core theorem gives the exact answer when the rare-type set is finite.
 
-The n=2 absorption step (a (2,3)-biregular tree embedding into a (3,4)-biregular tree) is formalized at the word-tree inclusion and induced-adjacency level in TreeAbsorb75.lean. The general T_n chain uses the same coordinatewise word-tree inclusion.
-
-### Remaining frontier
-
-For infinitely many rare types, the finite-poset criterion no longer decides the problem. An infinite ascending embedding chain can provide a finite-avoidance shift, as above; a maximal rare type not absorbed by any abundant type still gives a finite obstruction. Intermediate cases with branching or limit embedding orders may require a cardinal Hall-type matching criterion: assign rare source components injectively to target components that contain them, while leaving enough copies of each abundant type to remap its own source components. Establishing a necessary-and-sufficient criterion for this general case is a concrete next problem.
+The n=2 absorption step (a (2,3)-biregular tree embedding into a (3,4)-biregular tree) is formalized at the word-tree inclusion and induced-adjacency level in TreeAbsorb75.lean. The general coordinatewise tree inclusion above follows directly from the child-cap inequalities; the infinite component-index shift is analytic.
 
 ## 8. Formal support and scope
 
