@@ -1,6 +1,6 @@
 # All-order shortest-even-12 core reduction and diameter gaps
 
-**Author-level theorem (Agent 79, 2026-12-13).** Let X be a finite simple connected 2-connected cubic geodetic graph of girth g in {7,9}, with shortest even cycle of length 12. Then X contains a convex copy H of K4 in which each edge has been replaced by a path of length 3. Moreover, diameter(X) >= 9 if g=7 and diameter(X) >= 10 if g=9. The reduction and bounds have no ambient-order cutoff and do not assume any conjectural classification. The finite certificates and analytic proof below await independent review.
+**Author-level theorem (Agent 79, 2026-12-13).** Let X be a finite simple connected 2-connected cubic geodetic graph of girth g in {7,9}, with shortest even cycle of length 12. Then X contains a convex copy H of K4 in which each edge has been replaced by a path of length 3. Moreover, diameter(X) >= 10 for both g=7 and g=9. The reduction and bounds have no ambient-order cutoff and do not assume any conjectural classification. The finite certificates and analytic proof below await independent review.
 
 ## 1. Complete finite reduction to convex cores
 
@@ -63,6 +63,23 @@ All sector leaves must have height r+1, since at lower heights there are no hori
 
 For r=3 this requires four edges instead of at most one. For r=4 partition the leaves of each of the two root branches by the two grandchildren of the root. There are four pairs of grandchild classes across the root. If two horizontal edges use the same pair of classes, their 9-cycles share at least four tree edges. The nonempty symmetric difference then has even length <=10<12 and <2g, another forbidden even cycle. There is at most one edge in each of the four pairs, whereas the matching requires eight edges. Both cases are contradictions. Thus D>=r+6, as claimed.
 
+
+## 3a. Stronger girth-seven bound: D>=10
+
+For g=7, the same sector certificate excludes also D=9. Suppose D<=9, so G heights are <=4 and B heights <=5. A horizontal edge in the rooted sector tree has height h=4 or 5. At h=4 its lowest common ancestor (LCA) has height 1, giving a 7-cycle; at h=5 its LCA has height 1 or 2, giving a 9-cycle or 7-cycle respectively. We use exact overlaps of the tree cycles, without assuming that arbitrary 7-cycles in a graph of even girth 12 are disjoint.
+
+The horizontal edges at any fixed height are a matching. At height 4, two edges sharing an endpoint give two 7-cycles sharing at least the three-edge root-to-endpoint path, hence difference <=8. At height 5, two such edges with both LCAs at height 1 share the four-edge root path to the endpoint and at least one edge in the opposite root branch; their two 9-cycles have difference <=8. If one LCA is height 1 and one height 2, the shared endpoint-to-height-2 path has length 3, giving difference <=9+7-6=10. If both LCAs are height 2, their two 7-cycles share at least three edges, giving difference <=8. All these differences are nonempty even-degree graphs of size <=10<12 and <2g, so would contain one forbidden even cycle. Thus the matching claim holds.
+
+As before all leaves are B births, and no B birth can have a child (descendant B nonbirths would eventually reach a leaf needing two horizontal edges). Every interior vertex is G. Through height 3, the tree is full binary, so there are eight vertices at height 4. At most one horizontal edge occurs at height 4, since any two such 7-cycles share the two root edges. If there is none, all eight height-4 vertices are G with two B children each: 16 top leaves require 8 horizontal edges at height 5. If the sole height-4 horizontal edge is B--B, its endpoints are leaves, and the other six G vertices give 12 height-5 leaves requiring 6 edges. If it is G--G, its two endpoints each have one child, and the other six each two: 14 top leaves require 7 edges.
+
+There are at most four height-5 horizontal edges crossing the root: classify their endpoints by the two grandchildren of the root on each side. Two edges in the same pair of grandchild classes would give 9-cycles sharing at least four tree edges, so their nonempty even symmetric difference has <=10 edges. The four class pairs thus supply at most four cross-root edges.
+
+A height-5 horizontal edge internal to a root branch has LCA at height 2 and gives a 7-cycle. There is at most one such edge per branch: any two such cycles share both tree edges from that height-2 LCA to its two children, yielding difference <=10. If a height-4 horizontal edge is present, the total possible internal top edges requires a sharper check. Its 7-cycle passes from root down one path of length 3 in each branch. Any inner top 7-cycle in that branch uses both edges from its height-2 LCA to its children, so shares the first of the two below-LCA edges on the height-4 cycle. If it also shares the next edge (i.e. its endpoint lies below the height-4 horizontal endpoint), the difference is <=10 and forbidden. Hence its endpoint on that grandchild side must instead lie below the *other* height-4 vertex of that grandchild, avoiding this second overlap.
+
+This already excludes the cases with no height-4 edge (8 required versus at most 4+2=6) and with G--G height-4 edge (7 versus at most 6). In the B--B case, 12 leaves require exactly 6 top horizontals: four crossing and one inner in each branch. Each of the two removed height-4 B leaves belongs to a grandchild class, leaving that class with two height-5 leaves rather than four. The four crossing edges must occupy all four class pairs, so each grandchild class uses exactly two leaves in crossing edges. But the inner edge in each branch also needs one leaf from each of its two grandchild classes (LCA height 2). In the class with only two top leaves, this requires a third leaf, impossible since the horizontals are a matching. This eliminates the last case.
+
+Therefore diameter >=10 also at girth seven. This proof uses only the established sector transition certificate and the prohibition of even cycles shorter than 12; in particular it does not assume the stronger no-14-cycle hypothesis or disjointness of all 7-cycles.
+
 ## 4. Reproduction and status
 
 From the sims directory, without NDEBUG:
@@ -70,4 +87,4 @@ From the sims directory, without NDEBUG:
     g++ -O3 -std=c++17 profiles_layer_cert79.cpp -o /tmp/profiles_layer_cert79
     python3 check_even12_cores79.py /tmp/local_short_even79 /tmp/profiles_layer_cert79
 
-The independent component runs all passed locally. The end-to-end driver asserts every skeleton count, branch count, zero cutoffs, terminal size, forced convexity, and the exact excluded versus residual case classification. This is a substantial new all-order reduction and diameter lower bound, but not a proof excluding a large-diameter graph containing the uniform K4 core. Shortest even cycle >=14 is not addressed here. No new complete original-problem solution is claimed.
+The independent component runs and the full end-to-end replay passed locally for both girths. The end-to-end driver asserts every skeleton count, branch count, zero cutoffs, terminal size, forced convexity, and the exact excluded versus residual case classification. This is a substantial new all-order reduction and diameter lower bound, but not a proof excluding a large-diameter graph containing the uniform K4 core. Shortest even cycle >=14 is not addressed here. No new complete original-problem solution is claimed.
