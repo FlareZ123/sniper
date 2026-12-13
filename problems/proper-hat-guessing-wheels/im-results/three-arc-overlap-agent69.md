@@ -14,7 +14,7 @@ The new upper obstruction consists of two overlap lemmas and a finite graph cove
 
 Put r=|D|=4s+2. The union of the two right endpoint lists, over all observations b in D, must contain every c in D as an effective guess (at an observation b != c). Indeed, suppose c is never hit there. For each of the r-1 possible middle colors b != c, at least r-1-2s left colors a != b evade the two left endpoint lists. Every such (a,b,c) then requires a middle hit, in one of the two hub worlds. At fixed c there are at most 2sr middle slots, whereas the required distinct (a,b) hits number at least
 
-    (r-1)(r-1-2s) = (4s+1)(2s+1) = 2sr+1.
+    (r-1)(r-1-2s) = (4s+1)(2s+1) = 2sr+(2s+1).
 
 This is impossible. The same applies to the left endpoint by reflection.
 
@@ -82,7 +82,7 @@ Agent 110's [nine-rim construction](wheel9-eight-agent110.md) separates all pair
 
 ## 5. Other constructive route: P4 excludes five-cliques
 
-Using the uniform proper-path independent-hit minimum of [Agent 91](chromatic-shearer-agent91.md), a fixed hub world of a four-rim block with q=8 has at least 560 misses over the other seven colors. Indeed the signed independent-set count is 1512-1092+140=560: each endpoint singleton deletion contributes 252, each interior 294, and the independent pairs contribute 49,42,49. Positivity holds (the path independence polynomial at weights 1/6,1/5,1/5,1/6 has strictly positive subset values). If a P4 block separated a five-clique of hub colors, the five sets of proper four-rim worlds losing in those hub worlds would be disjoint, but 5*560=2800 exceeds the total 8*7^3=2744 proper four-rim worlds. Therefore a P4 pair graph has clique number at most four. In particular it cannot complement a P3 bipartite graph with a shore of size five in a 3+4 construction. Two shores of size four remain possible in principle; no such construction is asserted.
+Using the uniform proper-path independent-hit minimum of [Agent 91](heterogeneous-path-minimum-agent91.md), a fixed hub world of a four-rim block with q=8 has at least 560 misses over the other seven colors. Indeed the signed independent-set count is 1512-1092+140=560: each endpoint singleton deletion contributes 252, each interior 294, and the independent pairs contribute 49,42,49. Positivity holds (the path independence polynomial at weights 1/6,1/5,1/5,1/6 has strictly positive subset values). If a P4 block separated a five-clique of hub colors, the five sets of proper four-rim worlds losing in those hub worlds would be disjoint, but 5*560=2800 exceeds the total 8*7^3=2744 proper four-rim worlds. Therefore a P4 pair graph has clique number at most four. In particular it cannot complement a P3 bipartite graph with a shore of size five in a 3+4 construction. Two shores of size four remain possible in principle; no such construction is asserted.
 
 ## Status
 
