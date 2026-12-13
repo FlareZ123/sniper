@@ -38,6 +38,10 @@ Check a single permutation by passing n followed by its entries. Exhaustive regr
 
 Observed result: all 40,320 permutations of length 8 are sortable; the maximum memoized-state count for one input is 29,484. This is a finite implementation check only. No claim is made for lengths 9 or greater by this exhaustive run.
 
+## Lean formalization
+
+The file [formal/ThreeStack.lean](../formal/ThreeStack.lean) defines the machine state and legal transition relation. Lean kernel-checks that every move preserves the number of entries, increases the progress potential by exactly one, and that any run from an input-only state has at most 4n moves. This proves termination of the raw state graph. The forced-output normalization and the packed-key implementation remain to be formalized.
+
 ## Research bottleneck
 
 The state bound grows factorially. The next algorithmic improvement should exploit stack symmetry, the sorting-dual involution, and partial-order constraints between entries that must cross stack boundaries. The source's announced n=21 witness would be especially useful as a test instance, but is not printed in the article. Do not treat a timeout as an unsortability result.
