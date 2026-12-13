@@ -1,0 +1,3 @@
+# A43 complete candidate: DPV Conjecture 2.15
+
+Both endpoints proved for arbitrary distance-two degree sets; new maximum construction handles arbitrary initial/even blocks, unlike two-index partial results. Exact proof 6fcc23bce4ef65ebdb38719ec035a21ae075de23, problems/duran-perez-varona-casorati-wronskian/im-results/distance-two-endpoints-agent43.md. Lean bef69ef0c1e92bb661d81eee10a603070a093637 strict replay (11 reports). New auxiliary moment rank-two lemma plus anchored diagonal-scaling induction. Two independent nonauthor reviews and source/priority clearance requested. Check sign expansion, recentering limit, positivity and source bound. Candidate only, no verified increment.
