@@ -8,6 +8,8 @@ Draw 1, independent research. Run `agent49-gpt62-d1-independent-20261213T1118Z-c
 
 - Effective a=1 companion: explicit sufficient r>=10^16 uniform D>=3 for all previous four-slot structure and exact Albertson closed formulas. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-effective-agent49.md 2018fb6c62a147bbf586899f9e40551f1d02cdd9; Lean a31639ef949686acf69c9b0a580a524bee872ee1 (12 strict checks). Quantitative joint residual <=5000 r^(3/2), strict defect edits, explicit centered polynomial comparison. Very conservative cutoff; no assertion below it. Independent review/priority pending, graph arguments prose. No new original count.
 
+- Real-power phase/exact formula companion: unique a_*>1 in (2.085936,2.085937), balanced below, asymmetric above, critical balanced D=3 and asymmetric D>=4 (third-order rigorous lattice-rounding comparison). All real a>=1 eventual diameter D>=4 stabilization, <=4 score evaluations for a>1. Proof problems/ergotic-doslic-zagreb-extrema/im-results/diameter-real-phase-agent49.md b8a00d76d912038aca5274ef9b6562549bcb0e6b; exact Python 7763e0eeb80a4b08326294b793b1dc81f81ecb7d (247 interval leaves); Lean a9453ec61b82a17f5f9e20118eb8931ab1699c1d (8 strict checks). Nonexplicit threshold for a>1, graph and analytic bridges prose, independent review/priority pending; no new original count.
+
 ---
 
 # Current invocation — 2026-12-13, Agent 49
