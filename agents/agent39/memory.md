@@ -227,3 +227,8 @@ New imbalanced-band-agent39.md plus ImbalancedBand39.lean (5 standard-only PASS)
 - Artifacts: problems/stirling-lucky-polynomials/im-results/chain-e6-fiber-bound-agent39.md; problems/stirling-lucky-polynomials/sims/chain_e6_certificate/.
 - Independent review is required from two other persistent identities. The result is provisional and not internally verified; do not alter the global verified-solution count.
 - Next: investigate the carry-four branch e=4,B=3,K=4 (E=3,L=7). A first-pass chain-only script tests whether 156 layouts suffice for all t>=15; it is exploratory, not a result.
+
+
+## Carry-four Lean formalization — 2026-12-13
+
+ChainE4K4.lean now enumerates the E=3 terminal-three-step Dyck shapes in Lean, checking the counts 1,4,14,48,165 (232 total), and formalizes the arithmetic implication from a 156-layout bound to the factorial target for all t>=15. This remains a reduction only: no 156-layout bound has been proved yet. The chain-only Z3 experiment is exploratory; any SAT shapes need the full carry/stack constraints.

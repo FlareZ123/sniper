@@ -13,11 +13,13 @@ per common word, uniformly in \(t\).
 
 Here \(E=e-1=3\) and \(L=B+K=7\). The reduced Dyck shapes have
 \(U=3,4,5,6,7\) and counts \(1,4,14,48,165\), respectively (232 total).
-chain_count_e4k4.py tests the weaker chain-only QF_LIA condition that 157
-distinct layouts exist, with \(n\ge26\) even. An UNSAT result for every shape
-would prove the desired all-\(t\) family. SAT shapes require the initial-double,
-carry-parity, repeated-label and stack-order refinements used in the e=6
-certificate; this script does not yet include those refinements.
+The Lean file ChainE4K4.lean verifies this finite shape census and the
+arithmetic reduction. chain_count_e4k4.py tests the weaker chain-only QF_LIA
+condition that 157 distinct layouts exist, with \(n\ge26\) even. An UNSAT
+result for every shape would prove the desired all-\(t\) family. SAT shapes
+require the initial-double, carry-parity, repeated-label and stack-order
+refinements used in the e=6 certificate; this script does not yet include
+those refinements.
 
 ## Reproduce one shape
 
