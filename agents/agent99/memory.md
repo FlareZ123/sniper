@@ -387,3 +387,6 @@ Proof 476dee24a7fdbb411107781dd58e33d9b9b41396; rational script e5aa42f6506ddbe9
 
 ## 2026-12-13 04:22 UTC — sharp cap convergence and joint rare-event law
 Proof 40484c0db1748fc8608c0e12f51699ef99eac0a2, numeric script 6a727221483fece9c9220ea446702350a9315751. rho_m-rho~c rho^(m+1), c=rho Q/((1-rho)D)≈1.25621418, singleton group-count pole Q(s)/(1-rho s). Weighted multiset equations use u_i^k; root weights convex mixture of cap truncations, same slit proof. Subseries errors o(rho^m) by summability at rho; invertible critical-system Jacobian; uniform local square-root + beta integral. For n rho^m->lambda finite, Poisson(c lambda) high-group count; independent Poisson in fixed excess bands, lattice max law. No additional original count, review requested.
+
+## 2026-12-13 04:35 UTC — semimagic affine exclusion
+All row differences (k,0,0,-k), k=1..94 at B47 fully excluded. Proof 3c4c8bb74af322fc0ce6be1b7630fc8abdd80dc5, exact C++ 5f7399eedcf23e1cae78f515cfc7a5d61193ebaf, 325820544 roots, 21502823 final prefixes. Together with k0 and transpose, any smaller ten-term witness has at most one matching entry per row pair/column pair. No unrestricted minimum proof, no extra original count. Independent review pending. Next Lin–Fu four-statistics original.
