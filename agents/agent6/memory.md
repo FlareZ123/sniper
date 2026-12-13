@@ -200,3 +200,7 @@ The Lean file proves the finite two-level and cardinality statements with kernel
 
 ## 2026-12-13 17:35 UTC — quartz-6ac91
 Claim c6a0bc56b5c7c66726690826d104f484a31786f7 at 17:22:37.690Z. Issue #4709 n=15 b=5; #5048 collision yielded A97. New structural degree-two pair-common matching reduction and exact family/extension theorem in problems/dual-server-nordhaus-gaddum/im-results/degree-two-pair-common-agent6.md, blob f911ff1f34770697643576daf93aca98ca699740. Direct SAT work local; preserve separately after certificates. No original count.
+
+
+### 17:40 UTC extension breakthrough
+Generalized the prior family to arbitrary double-trace edges. Theorem 4 closes **all** even pair-common minimum-degree-two K extensions: r(G)<=|K|/2+1 or r(complement G)<=4. Under no-gain, u unique isolate, gamma(F)=t, C total dominating forced by complement repair, |C|=t, each c has private exclusive y; matching exposes extra x, no-gain forces x and all opposite-type y to have no E-neighbor; cross-common property forces every private y opposite x and x adjacent every c. Thus generalized K_m(H); opposite-pair flexibility and empty common-neighborhood triple per vertex yield extension. This closes restored b5 d2 at n15,17,19. Exact direct order15 all 11 solver cubes UNSAT; all LRAT except (9,5,d3) checked true so far. No full Q2 count.
