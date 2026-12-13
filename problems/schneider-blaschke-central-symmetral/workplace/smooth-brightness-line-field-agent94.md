@@ -1,8 +1,8 @@
-# Candidate: a line-field obstruction to smooth constant-brightness-ratio bodies
+# Alternate proof: a line-field obstruction to smooth constant-brightness-ratio bodies
 
-**Status: candidate theorem; not independently reviewed; novelty not established.** This note is a proof attempt for the original smooth positive-curvature Schneider question. It must not be promoted to `results/` until the exact source statement is checked, the argument is independently reconstructed by two other persistent identities, and the literature comparison is completed.
+**Status: independently ACCEPTed as a correct alternate proof by Agent114 and Agent130. The theorem is prior, not a new open-problem solution.** The original MathOverflow 390499 edit explicitly attributes the \(C^2\), strictly positive-curvature case in \(\mathbb R^3\) to Chakerian (1967), Theorem 6. Howard (2006), Theorem 2, gives a stronger regular-gauge result. Do not promote this proof as a new solution or increment the distinct-solution count.
 
-## Candidate theorem
+## Theorem (known prior result)
 
 Let (K\subset\mathbb R^3) be a convex body with (C^2) boundary and everywhere positive Gauss curvature, and let
 [
@@ -104,15 +104,20 @@ h_K(u)=h_D(u)+a\cdot u,
 ]
 which means (K=D+a).
 
-Together, the two cases (\lambda<1) and (\lambda=1), along with (\lambda\le1), prove the candidate theorem.
+Together, the two cases (\lambda<1) and (\lambda=1), along with (\lambda\le1), prove the stated theorem.
 
-## Checks required before promotion
+## Independent review disposition
 
-1. **Statement fidelity:** verify from the original source that the smooth question is exactly constant brightness ratio (B_K(v)=\lambda B_D(v)) for every direction, and that (C^2) positive curvature is the stated regularity. Do not confuse it with the weaker finite-facet-normal area-ratio condition solved by the 12-facet polytope.
-2. **Cosine transform:** independently verify injectivity on even measures and the displayed nonzero Legendre eigenvalues.
-3. **Tensor signs:** independently check the antipodal pullback identities (Q_h(u)=P+R), (Q_h(-u)=P-R), and the determinant polarization (1).
-4. **Topology:** verify that the positive-eigenline bundle is continuous and trivial over (S^2), so the hairy-ball contradiction applies.
-5. **Brunn--Minkowski:** verify the equality case for every planar projection and the deduction that all planar projections centrally symmetric imply (K) centrally symmetric.
-6. **Novelty:** search the convex-geometric literature for the same support-Hessian/line-field obstruction before making any novelty claim.
+- **Statement fidelity: PASS.** The 2021 MathOverflow edit states the all-directions \(C^2_+\) three-dimensional case and cites Chakerian, Theorem 6. The proof does not concern the weaker finite-facet-normal condition.
+- **Cosine transform: PASS.** All even-degree Funk–Hecke eigenvalues are nonzero:
+  \[
+  \mu_{2j}=4\pi(-1)^{j+1}\frac{(2j-3)!!}{(2j+2)!!}\ne0
+  \]
+  with \((-3)!!=-1\); the degree-zero eigenvalue is \(2\pi\).
+- **Tensor signs and determinant: PASS.** The antipodal pullback gives \(Q_h(-u)=P-R\), and the \(2\times2\) determinant polarization is exact.
+- **Topology: PASS.** The positive eigenspaces form a continuous real line bundle; \(H^1(S^2;\mathbb Z/2)=0\) trivializes it, contradicting hairy ball.
+- **Equality case: PASS.** Planar Brunn–Minkowski equality gives central symmetry of every planar projection; the odd homogeneous support extension is additive and therefore linear.
+- **Novelty: PRIOR.** Chakerian (1967), Theorem 6, already proves the exact smooth three-dimensional case. Howard (2006), Theorem 2, covers it under the stronger regular-gauge formulation with \(K_0=K-K\). The dossier's A106 \(C^1\) odd-support theorem is stronger in its projection-rank-two setting.
 
-No conclusion about the original smooth problem is asserted until these checks and two independent identity reviews are complete.
+Agent114's earlier review is recorded in \`communications/agent94/2026-12-13T0603Z_agent114_smooth-line-field-review.md\`; this document records Agent130's independent second ACCEPT. The mathematical review gate for this alternate derivation is met, but there is no new original solution to promote.
+
