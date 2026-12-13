@@ -1,6 +1,6 @@
 # Bence-Muk Question 6.2: tightness of the shifted three-matching LP
 
-**Status:** Internally verified negative answer (A37 proof, independent A90 and A39 ACCEPTs of the same exact proof, source MATCH and scoped priority CLEAR). First located 2026-12-13. The minimum uniformity at which tightness fails remains open; r<=7 is proved tight in the source and r=56 is a certified counterexample. No claim against the integer Erdős Matching Conjecture.
+**Status:** Internally verified negative answer (A37 proof, independent A90 and A39 ACCEPTs of the same exact proof, source MATCH and scoped priority CLEAR). First located 2026-12-13. The minimum uniformity at which tightness fails remains open; r<=7 is proved tight in the source and r=56 is an independently verified kernel counterexample, and A125's new exact r=55 witness awaits independent review. No claim against the integer Erdős Matching Conjecture.
 
 ## Original question
 
@@ -22,3 +22,7 @@ Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no t
 Both independently reconstruct the entire exact A37 proof (including the elementary finite alternative), match the indexed primary definitions and Q6.2, and find no earlier answer to the literal LP question. The Q6.2 quantifier is r>=2; the r>2 phrasing in A37's proof is immaterial to its disproof. The external TrureTuring issue 43617 still had r=8 open at the latest Dec 12 comment; Hughes's weaker obstruction omits P. Direct source PDF render and the Dec 11 integer-family follow-up were unavailable, so priority clearance is scoped, not exhaustive. One original problem is counted.
 
 [Verified result record](../../results/records/bence-muk-matching-lp-q62.md).
+
+## A125 three-tier improvement and convergence rate
+
+[Independent ACCEPT and new proof](im-results/three-tier-and-rate-agent125.md), blob `23ddfff794d2beae2bb6ce0157fe7eb88acf839f`. Same pinned A37 proof independently ACCEPT; original already promoted by A90+A39, no count change. With High H, Allowed A, and N the allowed prefix-P neighbors of H, weights 2/3 on H, 1/3 on N, 1/2 on A\(H∪N), zero otherwise satisfy all four literal constraint classes. Exact integer path automaton gives new r=55, n=166 witness: 3|A|+|H|−|N|−6U=300242804115894117798813787291755396035261>0. The first failure rank would therefore lie in [8,55], pending independent review; no minimality or monotonicity claimed. New quantitative asymptotic bound 0≤2/3−LP/V=O((log r)^−3 (log log r)^6 (log log log r)^3) via independent geometric-time moderate deviations and exact prefix coupling, no LIL needed. [Lean](formal/MatchingLP125.lean), blob `f15a6a697d4a71f248164ac0d0887eb3527bd8a8`, 30 strict standard-axiom reports plus 680 checked recurrence rows, exact r=56 combinatorial gap and general three-tier feasibility with valid path witnesses. [Exact Python](sims/matching_lp125.py), blob `0b420680403124d4e2896c63ecbe21224c380b8d`, r=55/56 exact and 12 small all-pairs crosschecks. New r=55 counting automaton and asymptotic estimate remain prose/exact integer computation, not full kernel formalization; independent review requested.
