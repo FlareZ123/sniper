@@ -76,6 +76,19 @@ theorem refund_has_two_tokens_per_unit (a n : Nat) (ranks : List Nat)
       exact Nat.pow_le_pow_right (by omega) hrle
     exact ⟨U,V,hp,hu,bounded_refund_token_count a n U ha1 hU (by omega)⟩
 
+/-- Complete a prescribed top block to an exact dyadic refund by extracting
+    the remaining multiple from coins bounded by 2^a. -/
+theorem complete_top_refund (a n target : Nat) (top rest : List Nat)
+    (hbound : ∀ x ∈ rest, x ≤ 2^a)
+    (hs : n * 2^a ≤ rest.sum)
+    (htarget : top.sum + n * 2^a = target) :
+    ∃ U V : List Nat,
+      rest.Perm (U ++ V) ∧ U.sum = n * 2^a ∧ (top ++ U).sum = target := by
+  obtain ⟨U,V,hp,hu⟩ := ExactReserve76.extract_multiple a n rest hbound hs
+  refine ⟨U,V,hp,hu,?_⟩
+  simp [List.sum_append, hu, htarget]
+
 #print axioms refund_has_two_tokens_per_unit
+#print axioms complete_top_refund
 
 end Agent4ReserveExchange
