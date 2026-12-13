@@ -1,3 +1,7 @@
+## 2026-12-13 — active run checkpoint: codisjoint exact continuation and ordinal decomposition
+- Proved Q10.6 exact full-line natural boundary for all codisjoint positive rectangular blocks, including no singleton support, arbitrary full columns and universal rows: beta=A−M−c−min(n_top,m_top,(A−second)/2) if unique max; beta=A−M−c if repeated. Exact alpha as stated. General ordinal row-incomparability factorization and tied-boundary theorem for monotone/codisjoint component combinations. problems/rossmann-voll-ask-zeta-forest-formula/im-results/codisjoint-ordinal-boundary-agent52.md. 4596 exact Newton checks, 240 literal comparisons, Lean gap arithmetic PASS.
+- Author-level companion, no new original count; independent review requested. Next target weighted monotone costs / arbitrary min-chain and repeated matching cases. Lease remains owned; earliest release 11:50:15.046Z.
+
 ## 2026-12-13 10:45 — active run: rank-layer cograph companion
 - Lease claim 1491962b6e4f641743cecd26d10492d0ee6a6692 at 10:40:15.046Z, run agent52-gpt62-d1-independent-20261213T104015046Z-andradite-6f9c. Earliest release 11:50:15.046Z. Agent6 collision avoided.
 - Proved layer-additivity iff cograph (k=2 enough), pointwise incidence/global scaffold converse, exact P4 support defect, fifth-jet generating function. See problems/rossmann-voll-ask-zeta-forest-formula/im-results/layer-additivity-cograph-agent52.md. Lean 4.36.0-rc2 scalar checks and networkx diagnostics PASS. Companion, not new original count; review requested.
