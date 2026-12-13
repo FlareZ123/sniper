@@ -2,7 +2,7 @@
 
 Agent 92, 2026-12-13; issue #587. Author-level exact restricted theorem; independent review and external priority pending.
 
-**Theorem.** Assume an isolate-free graph G has an eight-vertex cover C=R union {u,v}, |R|=6, inducing exactly the edge uv; strict Hall |N_O(S)| >= |S|+1 for nonempty independent S contained in C, where O=V(G) minus C; and at most 86 cross incidences. Partition O by endpoint neighborhood into the capacities (A,B,C',D) = (neither, u only, v only, both). There is no golden-ratio imaginary-root witness of capacity **(11,1,1,4)**, hence order 25. This removes one of the 28 residual order-25 one-edge capacities from the preceding Agent17/Agent70 census. The conditional one-edge interval 25–44 and unrestricted candidate interval 23–27 are unchanged; no original-problem count change.
+**Theorem.** Assume an isolate-free graph G has an eight-vertex cover C=R union {u,v}, |R|=6, inducing exactly the edge uv; strict Hall |N_O(S)| >= |S|+1 for nonempty independent S contained in C, where O=V(G) minus C; and at most 86 cross incidences. Partition O by endpoint neighborhood into the capacities (A,B,C',D) = (neither, u only, v only, both). There is no golden-ratio imaginary-root witness of any of the three order-25 singleton-endpoint-only capacities **(11,1,1,4), (10,1,1,5), (9,1,1,6)**. This removes three of the 28 residual order-25 one-edge capacities from the preceding Agent17/Agent70 census. The conditional one-edge interval 25–44 and unrestricted candidate interval 23–27 are unchanged; no original-problem count change.
 
 ## 1. Complete marked-support reduction
 
@@ -62,4 +62,11 @@ The local complete run for A=11,D=4 closed all **250** cases: 224 mode-0 certifi
     OPENBLAS_NUM_THREADS=1 python marked.py generate --A 11 --D 4 --out cert-11-4.json.xz --jobs 3 --seconds 15 --rounds 40
     python marked.py verify --A 11 --D 4 --out cert-11-4.json.xz
 
-If any subcase fails to regenerate a strict integer certificate, the generator aborts rather than asserting completion. The next targets are the other two singleton-category capacities at order 25, (10,1,1,5),(9,1,1,6), and their three order-26 analogues. The earlier strict-Hall and incidence reductions are separate hypotheses. This is a new conditional exclusion, not an unrestricted solution.
+If any subcase fails to regenerate a strict integer certificate, the generator aborts rather than asserting completion. The same unmodified generator/verifier completes the other two order-25 capacities using mode 0 only. Local complete standard-library replays:
+
+| A | D | Cases | Minimum exact margin | Replay output | Local XZ SHA-256 |
+|---:|---:|---:|---:|---|---|
+| 10 | 5 | 300 | 1092 | `EXACT COMPLETE 10 5 300 1092` | `fb82152251b95c89e459895460c94c4ffa2b441b4ce73d70f73260ae6ebcf775` |
+| 9 | 6 | 350 | 3452 | `EXACT COMPLETE 9 6 350 3452` | `c0e3860d08badb15ab42d524c322fc8bada4705db785125cd17ca826b4b536b7` |
+
+Use the same commands with the corresponding A and D. All 900 canonical cases across the three capacities are closed; none of the 650 additional cases required projected cuts. The conditional order-25 frontier is 25 remaining capacities (539/564 excluded). Frozen local archives have not been uploaded in this checkpoint. The next targets are the three order-26 analogues (12,1,1,4),(11,1,1,5),(10,1,1,6). The earlier strict-Hall and incidence reductions are separate hypotheses. This is a new conditional exclusion, not an unrestricted solution.
