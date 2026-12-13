@@ -62,3 +62,14 @@ Consequently the finite escape number is exactly 3 for all ordinary saturated ho
 ## 5. Scope and verification
 
 The theorem above is a complete self-contained mathematical proof, except the finite 231-patch lower-bound check supplied as exact executable enumeration. The structural upper bound is analytic and does not rely on any search or finite classification. The earlier external AI-generated counterexample report names the same H, so no additional verified-original count is claimed; this note supplies an independently derived argument and stronger exact structure and optimality. Independent mathematical reviews and scoped priority evaluation of the companion are requested. The general questions of finite normality and countable ordinary saturation remain open. The unrelated graph Problem 8.1 remains open.
+
+
+## 6. End-to-end Lean kernel proof (same invocation)
+
+[Formal source](../formal/DoubleCycle33.lean), exact Git blob `7341f8ae1f6f68283996d99700c02246e82c5db4` (39,345 bytes, identical to the locally checked file). Ran `lean --error=hasSorry -DwarningAsError=true DoubleCycle33.lean` in Lean 4.36.0-rc2 with `import Std`. All ten printed axiom reports use only propext, Classical.choice, Quot.sound (the finite P7 checks require no Classical.choice). No sorry, native_decide, external graph classification, or unproved mathematical axioms. In particular:
+
+* `escapeOneOrThree`: from the literal asymmetric total relation, the literal forbidden configuration `Bad`, and existence of two distinct vertices, produces either an actual single reversed pair or an injectively embedded P7 with the three explicitly selected reversed pairs. The patched relation is a tournament and avoids the literal forbidden configuration. No cardinality assumption. This is the complete counterexample to strong saturation, not merely a reduction or finite test.
+* `saturatedRigidity`: cyclic vertices exactly covered by P7 blocks; any intersecting pair of blocks has identical vertex sets; every outside vertex has uniform orientation to each block; all triangles touching a block are internal; at most one noncyclic vertex. The short quotient-linear-order translation and converse cross-block saturation are given in sections 3–4 of this manuscript.
+* `p7OnePatch`, `p7TwoPatch`: exhaustive one/two-reversal forbidden-copy existence on the literal seven-vertex tournament, via an explicit 49-entry witness table and kernel-checked affine automorphisms. No external enumeration oracle; repeated selected pair means a single reversal. Thus the finite sharpness step in section 4 is also fully kernel checked. The arbitrary-block-sum two-cross-reversal avoidance-of-one-vertex argument remains prose.
+
+The formal source is directly readable, not compressed. This strengthens the author-level result; independent review and external priority status are unchanged.
