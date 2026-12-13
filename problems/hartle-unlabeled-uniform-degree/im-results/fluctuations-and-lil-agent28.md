@@ -92,11 +92,63 @@ Write \(Y_t=V_t(I-\Pi)\). For a coordinate indicator \(e_x\) at \(u=m\) (take \(
 \[
  \mathbb E|Y_t e_x|^2\le C\zeta^{-2m}e^{\alpha t}. \tag{5}
 \]
-All integrals of these unbounded tests can be localized at finite population and maximum type, then passed in \(L^2\) by the displayed bracket bound. The same bound for the coordinate martingale increment supremum over \([k,k+1]\) follows by Doob, with \(e^{\alpha k}\) on the right. For any \(1\le d<\zeta\), the sum \(\sum_{m\ge0}(m+K+1)(d/\zeta)^m\) is finite. Minkowski's inequality in \(L^2\), then bounded preadjoint drift and Gronwall in \(\ell^1_d\), imply
+All integrals of these unbounded tests are first localized at finite population and maximum type; the bracket bound above permits passage in \(L^2\). The following maximal estimate is taken in the **weighted norm itself**, not by an invalid countable union of coordinate events. Put \(\widetilde M_t=M_t(I-\Pi)\). Since \(\Pi\) is the spectral projection, \(\mathcal A\Pi=\Pi\mathcal A=\alpha\Pi\), and the compensated jump equation gives, coordinatewise,
 \[
- \mathbb E\sup_{k\le t\le k+1}\|Y_t\|_d^2\le C_d e^{\alpha k}. \tag{6}
+Y_t=Y_k+\int_k^t Y_s\mathcal A\,ds+\widetilde M_t-\widetilde M_k,
+\qquad k\le t\le k+1. \tag{6a}
 \]
-One may first use finite coordinate sums for the martingale estimates and take their monotone limits; the measure integral equation holds coordinatewise and is absolutely summable by these estimates and boundedness of the operator. Markov and Borel–Cantelli with threshold \(e^{\alpha k/2}(k+1)^{1/2+\epsilon}\) prove the corresponding almost-sure bound for every \(\epsilon>0\). Since the size-centered count satisfies \(V_tD=Y_tD\) and \(D\) is bounded on \(B_d\), (2) yields, writing \(E_n=V_n-np\),
+The preadjoint of \(\mathcal A\) is bounded on \(\ell^1_d\): every row has finite support and a transition changes \(u\) by at most one. Write \(C_d\) for this operator norm. The rank-one projection and \(I-\Pi\) are bounded on \(B_\zeta\), since \(h\) is bounded and \(\nu\) has a finite \(\zeta^u\)-moment.
+
+For a nonleaf coordinate \(x=(m,j)\), put \(g_x=(I-\Pi)e_x\); for the leaf coordinate take \(m=0\). Then \(\|g_x\|_{B_\zeta}\le C\zeta^{-m}\). A jump from a parent of type \(y=(u,j)\) changes \(g_x\) by at most \(C\zeta^{u-m}\), because each allowed event changes \(u\) by at most one and adds only the fixed birth type. Hence the predictable bracket of the scalar martingale \(\widetilde M(e_x)=M(g_x)\) satisfies
+\[
+\mathbb E\!\left[\langle\widetilde M(e_x)\rangle_{[k,k+1]}\right]
+ \le C\zeta^{-2m}\mathbb E\!\int_k^{k+1}H_s(\zeta^2)\,ds
+ \le C\zeta^{-2m}e^{\alpha k},
+\]
+using (4) at \(z_0=\zeta^2\). Localization followed by monotone convergence justifies the bracket calculation for the unbounded weighted population. Doob's \(L^2\) inequality therefore gives
+\[
+\left(\mathbb E\sup_{k\le t\le k+1}
+ |\widetilde M_t(e_x)-\widetilde M_k(e_x)|^2\right)^{1/2}
+ \le C\zeta^{-m}e^{\alpha k/2}. \tag{6b}
+\]
+
+For \(1\le d<\zeta\), define
+\[
+R_k=\sum_{x\in E}d^{u(x)}
+ \sup_{k\le t\le k+1}|\widetilde M_t(e_x)-\widetilde M_k(e_x)|,
+\qquad u(\ell)=0.
+\]
+There are at most \(u+K+1\) nonleaf coordinates at level \(u\). Minkowski's inequality in \(L^2\), applied to the **sum of coordinate suprema**, gives
+\[
+(\mathbb E R_k^2)^{1/2}
+ \le C e^{\alpha k/2}
+ \left(1+\sum_{u\ge0}(u+K+1)(d/\zeta)^u\right)<\infty. \tag{6c}
+\]
+The same Minkowski estimate applied to (5) gives
+\[
+(\mathbb E\|Y_k\|_d^2)^{1/2}
+ \le C e^{\alpha k/2}
+ \left(1+\sum_{u\ge0}(u+K+1)(d/\zeta)^u\right). \tag{6d}
+\]
+In particular, the tails \(u>J\) in both bounds tend to zero in \(L^2\). Thus finite-coordinate truncations of \(\widetilde M_t-\widetilde M_k\) converge in \(L^2\), uniformly for \(t\in[k,k+1]\), in \(\ell^1_d\); the coordinatewise identity (6a) is consequently an identity of \(\ell^1_d\)-valued paths. Taking norms in (6a), using the preadjoint bound, and then applying Gronwall yields
+\[
+\sup_{k\le t\le k+1}\|Y_t\|_d
+ \le e^{C_d}\bigl(\|Y_k\|_d+R_k\bigr).
+\]
+Combining (6c) and (6d) proves
+\[
+ \mathbb E\sup_{k\le t\le k+1}\|Y_t\|_d^2
+ \le C_{d,\zeta}e^{\alpha k}. \tag{6}
+\]
+Markov's inequality is now applied once to this norm estimate:
+\[
+\Pr\!\left\{\sup_{k\le t\le k+1}\|Y_t\|_d>
+ e^{\alpha k/2}(k+1)^{1/2+\epsilon}\right\}
+ \le C_{d,\zeta}(k+1)^{-1-2\epsilon}.
+\]
+The right-hand side is summable. Borel--Cantelli therefore gives the claimed almost-sure weighted-norm bound for every \(\epsilon>0\), without taking a union over the countably infinite type space.
+
+Since the size-centered count satisfies \(V_tD=Y_tD\) and \(D\) is bounded on \(B_d\), (2) yields, writing \(E_n=V_n-np\),
 \[
  \|E_n\|_d=O_\omega(\sqrt n(\log n)^{1/2+\epsilon}),\qquad d<\zeta. \tag{7}
 \]
@@ -177,6 +229,6 @@ All standard types \(0\le j\le u+1\) have positive \(v\)-mass: a finite path of 
 
 ## 8. Reproducibility, evidence and novelty limits
 
-The independent 25-declaration exact Lean replay above checks the finite type dynamics. [ProxyFluctuations28.lean](../sims/ProxyFluctuations28.lean) adds nine strict Lean 4.36.0-rc2 checks for the integer versions of jump-kernel propagation, weight increments, conserved sums, centering and the scalar leaf-bracket identity. The real-valued algebra, Banach spectra, martingale CLT, Freedman and Stout LIL are analytic, not claimed fully formalized. The LIL uses only bounded increments and linear limiting predictable bracket; the upper proof uses the discrete Freedman inequality on stopped arrays. These are standard results: W. F. Stout, Z. Wahrscheinlichkeitstheorie verw. Geb. 15 (1970), 279–290, DOI 10.1007/BF00533299; D. A. Freedman, Ann. Probab. 3 (1975), 100–118; Hall–Heyde, Martingale Limit Theory and Its Application (1980), martingale triangular-array CLT.
+The independent 25-declaration exact Lean replay above checks the finite type dynamics. [ProxyFluctuations28.lean](../sims/ProxyFluctuations28.lean) adds nine strict Lean 4.36.0-rc2 checks for the integer versions of jump-kernel propagation, weight increments, conserved sums, centering and the scalar leaf-bracket identity. After this amendment, the exact Lean file was replayed on 2026-12-13 with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true ProxyFluctuations28.lean`; all nine declarations compile, with only the standard axioms `propext`, `Classical.choice`, and `Quot.sound` and no `sorryAx`. The Lean file formalizes the finite integer jump-kernel, triangular-support propagation, weight/conservation identities, centering cancellation and leaf-bracket identity. The following remain analytic proof obligations rather than kernel-checked declarations: the weighted Banach-space generator and spectral separation, bounded preadjoints, the projected coordinate bracket/Doob estimate, the ℓ¹_d-valued martingale identity and Minkowski/Gronwall maximal bound, the deterministic-size linearization, infinite-dimensional tightness, the Gaussian martingale CLT, and the Freedman/Stout LIL. The replay is a check of the unchanged exact Lean blob `8a52fa44a1ed280575e74123ae278dd4e80b5332`, not a formalization of those analytic steps. The LIL uses only bounded increments and linear limiting predictable bracket; the upper proof uses the discrete Freedman inequality on stopped arrays. These are standard results: W. F. Stout, Z. Wahrscheinlichkeitstheorie verw. Geb. 15 (1970), 279–290, DOI 10.1007/BF00533299; D. A. Freedman, Ann. Probab. 3 (1975), 100–118; Hall–Heyde, Martingale Limit Theory and Its Application (1980), martingale triangular-array CLT.
 
 Source scope checked directly at https://arxiv.org/html/2509.17200v1, Sec. III.2–III.3.1 and IV.1 Eq. (52). Scoped search on 2026-12-13 for the model's empirical-rate/CLT/LIL results did not find a prior exact weighted joint theorem. General fluctuation methodology is not novel: Janson, Functional limit theorems for multitype branching processes and generalized Polya urns, SPA 2004, DOI 10.1016/j.spa.2003.12.002, treats finite types; Janson–Mailler–Villemonais, Fluctuations of balanced urns with infinitely many colours, EJP 28 (2023), DOI 10.1214/23-EJP951, develops the infinite-colour stochastic-approximation and spectral fluctuation method. Here the activity normalization varies with the sampled state, so the direct centered recursion and the weighted strong-tail argument are explicitly proved, not simply assumed from a balanced-urn theorem. Hartle–Krapivsky arXiv:2602.01021 studies joint degree/leaf-degree counts and fluctuations in the different preferential-attachment model. The specific A76 strong-rate/PGF review is ACCEPT on mathematics and source match; scoped external priority is favorable but not exhaustive, and the new CLT/LIL manuscript needs independent review and closer comparison with general measure-valued urn theorems. Neither the review nor the new companions change the original verified-solution count.
