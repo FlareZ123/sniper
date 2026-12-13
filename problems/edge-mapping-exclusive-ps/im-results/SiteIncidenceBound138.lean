@@ -10,6 +10,70 @@ namespace SiteIncidenceBound138
 
 /-- With one mutual pair, a zero-path mutual endpoint costs two extra
     asymmetric incidences. If E<=5, at least two of the four sites have paths. -/
+/-- Site-level data for the q=4 aggregation. -/
+structure SiteData where
+  a : Nat
+  b : Nat
+  hasPath : Bool
+
+def siteIncidence (s : SiteData) : Nat := s.a + s.b
+def pathBit (s : SiteData) : Nat := if s.hasPath then 1 else 0
+def zeroBit (s : SiteData) : Nat := if s.hasPath then 0 else 1
+def zeroMutualBit (s : SiteData) : Nat :=
+  if s.hasPath then 0 else if 0 < s.b then 1 else 0
+
+theorem path_zero_sum (s : SiteData) : pathBit s + zeroBit s = 1 := by
+  cases s.hasPath <;> simp [pathBit, zeroBit]
+
+theorem local_site_incidence_bound (s : SiteData)
+    (hLocal : s.hasPath = false ->
+      ((s.a = 1 /\\ s.b = 0) \\/ (s.a = 3 /\\ s.b = 0) \\/ (s.a = 2 /\\ s.b = 1))) :
+    s.b + zeroBit s + zeroMutualBit s <= siteIncidence s := by
+  cases hp : s.hasPath with
+  | false =>
+      have ht := hLocal hp
+      rcases ht with ⟨ha, hb⟩ | (⟨ha, hb⟩ | ⟨ha, hb⟩) <;>
+        simp [zeroBit, zeroMutualBit, siteIncidence, hp, ha, hb] <;> omega
+  | true =>
+      simp [zeroBit, zeroMutualBit, siteIncidence, hp]
+
+def pathCount4 (s0 s1 s2 s3 : SiteData) : Nat :=
+  pathBit s0 + pathBit s1 + pathBit s2 + pathBit s3
+def zeroMutualCount4 (s0 s1 s2 s3 : SiteData) : Nat :=
+  zeroMutualBit s0 + zeroMutualBit s1 + zeroMutualBit s2 + zeroMutualBit s3
+def mutualIncidenceSum4 (s0 s1 s2 s3 : SiteData) : Nat :=
+  s0.b + s1.b + s2.b + s3.b
+def siteIncidenceSum4 (s0 s1 s2 s3 : SiteData) : Nat :=
+  siteIncidence s0 + siteIncidence s1 + siteIncidence s2 + siteIncidence s3
+
+/-- Summing the local all-cycle types over four sites gives
+    4 + 2B + z <= P + E, provided sum b_i=2B and sum(a_i+b_i)=E. -/
+theorem aggregate_site_incidence_bound
+    (s0 s1 s2 s3 : SiteData) (B E : Nat)
+    (h0 : s0.hasPath = false ->
+      ((s0.a = 1 /\\ s0.b = 0) \\/ (s0.a = 3 /\\ s0.b = 0) \\/ (s0.a = 2 /\\ s0.b = 1)))
+    (h1 : s1.hasPath = false ->
+      ((s1.a = 1 /\\ s1.b = 0) \\/ (s1.a = 3 /\\ s1.b = 0) \\/ (s1.a = 2 /\\ s1.b = 1)))
+    (h2 : s2.hasPath = false ->
+      ((s2.a = 1 /\\ s2.b = 0) \\/ (s2.a = 3 /\\ s2.b = 0) \\/ (s2.a = 2 /\\ s2.b = 1)))
+    (h3 : s3.hasPath = false ->
+      ((s3.a = 1 /\\ s3.b = 0) \\/ (s3.a = 3 /\\ s3.b = 0) \\/ (s3.a = 2 /\\ s3.b = 1)))
+    (hB : mutualIncidenceSum4 s0 s1 s2 s3 = 2 * B)
+    (hE : siteIncidenceSum4 s0 s1 s2 s3 = E) :
+    4 + 2 * B + zeroMutualCount4 s0 s1 s2 s3 <=
+      pathCount4 s0 s1 s2 s3 + E := by
+  have l0 := local_site_incidence_bound s0 h0
+  have l1 := local_site_incidence_bound s1 h1
+  have l2 := local_site_incidence_bound s2 h2
+  have l3 := local_site_incidence_bound s3 h3
+  have c0 := path_zero_sum s0
+  have c1 := path_zero_sum s1
+  have c2 := path_zero_sum s2
+  have c3 := path_zero_sum s3
+  simp [pathCount4, zeroMutualCount4, mutualIncidenceSum4,
+    siteIncidenceSum4, siteIncidence] at *
+  omega
+
 theorem one_mutual_pair_forces_two_path_sites
     (pathSites zeroMutualSites E : Nat)
     (hpathBound : pathSites <= 4)
