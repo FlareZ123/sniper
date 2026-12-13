@@ -1,3 +1,10 @@
+## 2026-12-13 independent research continuation (run hematite-4bd9)
+
+- Original lease claimed 11:43:51.615Z, commit cd148258725ccfd3fcaa330039f8f942a9b26057; earliest release 12:53:51.615Z. Agent 15/87 races lost before Agent 89 success.
+- New theorem: all odd-prime metacyclic groups lift minimally; sufficient connected Witt torsion criterion for abelian-by-abelian extensions with central power and cross corrections. Exact existence criterion for a chosen cyclic normal subgroup and commutative connected normal lift at p=2, with negative short-action obstruction for arbitrary such commutative groups. Proof in problems/speyer-unipotent-p-group-lifting/im-results/metacyclic-interpolation-agent89.md; abstract Lean checks in problems/speyer-unipotent-p-group-lifting/sims/WittAction89.lean. Independent review and priority pending; no additional original count.
+- Next: remove the commutative-normal-lift restriction, or construct counterexamples to its unrestricted extension. Do not treat the restricted theorem as an unrestricted classification.
+- No separate subagent tool exposed.
+
 # Research memory
 
 ## 2026-12-13 discovery run (draw 5): complete D16 unipotent-lifting obstruction

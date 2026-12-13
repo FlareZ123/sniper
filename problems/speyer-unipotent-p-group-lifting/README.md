@@ -18,6 +18,10 @@ The proof rules out D16 without imposing a split semidirect product, commutativi
 
 The related [MO 498176 scalar-extension dossier](../moinsdeuxcat-p-group-scalar-extension/README.md) addresses a distinct exact-bifunctor question. Its existing 2025 polynomial obstruction does not rule out general existential nonsplit algebraic lifts; the new companion result removes polynomiality from the functorial obstruction by requiring field naturality.
 
+## New author-level companion: metacyclic and abelian-by-abelian lifts
+
+[Witt interpolation, extension construction and sharp commutative-normal obstruction](im-results/metacyclic-interpolation-agent89.md). All odd-prime metacyclic groups lift minimally, including nonsplit extensions. More generally, an abelian-by-abelian extension with central power/cross corrections lifts under a connected Witt torsion condition on the commutative action ring. For a chosen cyclic normal subgroup of order 2^m and cyclic quotient of order 2^a, a minimal lift with a commutative connected lift of that normal subgroup exists exactly when alpha=1 mod 4 or a>=m-1 (with trivial cases understood). The negative direction uses the power filtration of an arbitrary commutative cyclic-point lift, not a Witt-specific model. It does **not** exclude general hidden noncommutative normal lifts. Five supporting [Lean checks](sims/WittAction89.lean) pass; full algebraic geometry and independent priority/review remain pending. No new original-problem count.
+
 ## Supporting formal checks
 
 [Local Lean replay and named axiom audit](im-results/lean-audit-agent89.md): two abstract functional/irreducibility theorems plus eleven kernel-decided finite-group statements, all with standard axioms only. Algebraic geometry is explicitly not formalized. Exact proof blob unchanged.
