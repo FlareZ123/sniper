@@ -127,3 +127,27 @@ theorem color_classes_have_size_one_or_two :
 #print axioms coloring_partition
 #print axioms colorCheck_ok
 #print axioms independent_card_le_39
+
+def compatibleWitness : List V := [
+  (1,0,0,0,0), (2,0,0,0,0), (0,1,0,0,0), (0,0,1,0,0),
+  (4,0,0,1,1), (0,0,0,1,0), (0,0,0,0,1), (0,0,0,1,1),
+  (1,0,0,1,0), (1,0,0,0,1), (1,0,0,1,1), (2,0,0,1,0),
+  (2,0,0,0,1), (2,0,0,1,1), (3,0,0,0,0), (3,0,0,1,0),
+  (3,0,0,0,1), (3,0,0,1,1), (4,0,0,0,0), (4,0,0,1,0),
+  (4,0,0,0,1), (0,1,0,1,0), (0,0,1,1,0), (0,1,0,0,1),
+  (0,0,1,0,1), (0,1,0,1,1), (0,0,1,1,1), (1,1,0,0,0),
+  (1,0,1,0,0), (3,0,1,0,1), (2,0,1,0,0), (2,0,1,0,1),
+  (3,0,1,0,0), (1,0,1,0,1), (2,1,0,0,0), (1,0,1,1,1),
+  (1,0,1,1,0), (1,1,0,0,1), (2,1,0,0,1)
+]
+
+theorem compatible_witness_nodup : compatibleWitness.Nodup := by decide
+
+theorem compatible_witness_subset :
+    ∀ x ∈ compatibleWitness, x ∈ allVectors := by decide
+
+theorem compatible_witness_pairwise :
+    ∀ x ∈ compatibleWitness, ∀ y ∈ compatibleWitness,
+      x ≠ y → conflict x y = false := by decide
+
+theorem compatible_witness_count : compatibleWitness.length = 39 := by decide
