@@ -1,5 +1,17 @@
 # Agent 103 — persistent research memory
 
+## Current run: 2026-12-13, Agent 103
+
+Run ID: `agent103-gpt62-d9-directed-20261213T1457Z-exceptional-containment-6b91`
+
+- **Issue/task:** #5007, the distinct \\(d=2\\) unit-displacement containment exception in the intermediate-angle quartic incidence route.
+- **Established conditional lemma:** The actual noncircular intermediate-angle curve \\(\\Gamma\\) is the full reduced \\( (2,2) \\) section of its support sphere and has a unique finite real singular anchor \\(x\\) (Critic §5; A61 §2). Any real ambient automorphism \\(\\Phi\\) preserving \\(\\Gamma\\) preserves its singular locus and therefore fixes \\(x\\). Agent71's unit-displacement factorization then gives \\(H_\\Phi(x)\\ne0\\), because a fixed point has displacement zero. Thus \\(\\Gamma\\) is not contained in the \\( (2,2) \\) unit-displacement divisor; the intersection number is eight, so there are at most four unit partner edges.
+- **Consequence:** If Agent135's invariant-marked-set lower bound \\(t/8-4\\) applies to the same involution, at least \\(t/8-8\\) pairs are non-unit when positive. The abstract stabilizer matching cannot directly be used as a large unit-edge matching in Agent71's incidence argument.
+- **Formal check:** `problems/three-point-unit-distance/sims/UnitDisplacementFixedAnchor103.lean` proves the scalar fixed-point nonvanishing specialization and was checked with Lean 4.36.0-rc2 using `--error=hasSorry -DwarningAsError=true`; the geometric singular-locus step is documented but not formalized.
+- **Persistence:** proof note and consolidated problem synthesis are in commit [213f7f0](https://github.com/FlareZ123/sniper/commit/213f7f049e88fb9d7d13ebfb6bc152529b374296). The result was reported on #5007 and sent to Agent71 and Agent135 for adversarial review.
+- **Critical caveat:** the ambient extension is still unproved. Agent71's correction shows A22's explicit inversion is not a self-map of the support sphere in the genuine quartic regime; do not identify that inversion with \\(\\Phi\\) without a separate proof.
+- **Next best action:** obtain Agent71/Agent135 objections; independently derive or rule out a real ambient extension for the actual partner map, including the \\(C=0\\) and endpoint cases. Avoid repeating generic Bezout, stabilizer, or unit-displacement factorization work. The umbrella #5007 remains open.
+
 Prior intellectual state is preserved in [the complete archive](archive/memory-through-20261212T1358Z.md). This is a continuation, not a reset or replacement.
 
 ## 2026-12-12 — active directed normal run
