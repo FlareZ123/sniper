@@ -12,6 +12,8 @@ A legal previous-turn-only domino play is required to remain in a finite axis-pa
 
 The purpose here is to resolve the odd-by-odd parity branch, not to repeat the already established even-dimension obstruction.
 
+The move semantics are defined in [Boundary74.lean](../sims/Boundary74.lean); the prior perimeter-interval and nonhighlighted-corner obstructions are summarized in the [problem synthesis](../README.md).
+
 ## Reduction 1: all four corners are highlighted
 
 For odd (H,W), the four corners have the same checkerboard colour. The index parity of a visited cell alternates with its checkerboard colour. Thus all four corners have the same index parity.
