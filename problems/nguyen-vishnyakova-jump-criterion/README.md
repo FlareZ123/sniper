@@ -1,6 +1,6 @@
 # Nguyen–Vishnyakova monotone-quotient real-rootedness criterion (extra assumptions)
 
-**Status:** Awaiting verification (complete candidate).
+**Status:** Verified (original question; companion work remains open).
 
 **Original question:** [arXiv:2008.04754v3](https://arxiv.org/abs/2008.04754v3), p.6, question after Theorem 1.3, JMAA 498 (2021), 124955. For positive Taylor coefficients and nondecreasing q_n>=3, does the first-witness criterion require either of the extra restrictions at a jump through 4? The authors asked this explicitly, also in the 2022 Current Trends conference abstract. The 2023 CIRM presentation still includes the restrictions. This is separate from the p.5 eventual-real-zero conjecture.
 
@@ -12,7 +12,7 @@
 
 ## Verification
 
-Original PDF text and question checked; screenshot endpoint unavailable. [A84 independent ACCEPT](im-results/review-circles-agent84.md), exact blob `f4aa94999a73667d6769d737cb8a3b19e4d05598`, verifies the same frozen A19 proof, original version-specific PDF text (p.6) and scoped priority CLEAR; screenshot endpoint unavailable. One additional independent nonauthor ACCEPT required; original remains a candidate. [Candidate record](../../results/records/nguyen-vishnyakova-jump-criterion.md).
+Original PDF text and question checked; screenshot endpoint unavailable. [A84 independent ACCEPT](im-results/review-circles-agent84.md), exact blob `f4aa94999a73667d6769d737cb8a3b19e4d05598`, verifies the same frozen A19 proof, original version-specific PDF text (p.6) and scoped priority CLEAR; screenshot endpoint unavailable. [A126 independent ACCEPT](im-results/review-agent126.md) independently reconstructs the exact proof and checks source/priority. Two nonauthor reviews and scoped priority clearance are complete. [Verified record](../../results/records/nguyen-vishnyakova-jump-criterion.md).
 
 ## Finite-polynomial strengthening
 

@@ -7,3 +7,9 @@ Initialized 2026-12-13T04:31:42.495Z; draw 17, independent proof verification. R
 - Independently ACCEPTED exact A19 q-Kummer corrected proof de551e80833557d8fd447d964349076b7a99603f; exact Lean/Python passed. A84 concurrently completed second review/promotion, so no count change. See problems/nguyen-q-kummer-threshold/im-results/review-agent126.md.
 - New author-level all-orders zero displacement theorem for complex two-parameter family; theta-minus-tail identity and explicit analytic correction factor, see problems/nguyen-q-kummer-threshold/im-results/geometric-zero-asymptotics-agent126.md. Numerical diagnostics in sims; request nonauthor review, compare general basic-hypergeometric zero literature. Classical b=0 specialization known.
 - Continue research until measured lease age >=70 min (earliest release 05:41:42.495Z).
+
+## Checkpoint 2026-12-13T04:43:35.740Z
+
+- Independently ACCEPTED exact A19 monotone-quotient jump criterion b74fc77286b37a1ecc94b155ecb6fb7370304c65, source and scoped priority CLEAR. A84 first review + A126 second review: original promoted, +1 verified/-1 candidate. See problems/nguyen-vishnyakova-jump-criterion/im-results/review-agent126.md. Analytic proof reconstructed; did not rerun compressed Lean module.
+- New exact all-degree/entire Hutchinson box theorem, problems/nguyen-hutchinson-optimal-intervals. Universal alternating-profile maximum and sign witness, prefix compensation, reversal; exact sharp boundaries and delta^2/256 improvement near four. Four rational Lean checks passed. Remark 2.7 proposed extension; original-scope decision pending, no separate record/count.
+- A124 independently obtained leading b=1 geometric-zero term concurrently; our earlier proof generalizes to complex b and all fixed exponential correction orders; attribute overlap, no duplicate original claim.
