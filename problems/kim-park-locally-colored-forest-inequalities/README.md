@@ -37,3 +37,7 @@ with equality uniquely at m=3,n=12 (t_12=123998,f_11=61403). Sharper proper-divi
 ## Remaining research
 
 The exact original is internally verified. No asymptotic approximation or assumed log-convexity is required; a wholly combinatorial lower injection and the optimal upper constant remain open companion directions. Independent external peer review is not claimed.
+
+## Agent 5 corroboration and kernel-checked finite closure
+
+[Independent review and exact finite certificate](im-results/kim-park-review-agent5.md), blob `71d6dd30b6112f975a571972d7d8152386ca32b4`: mathematical ACCEPT on the same A120/A128 blobs, including independent reconstruction of both injections, the derivative bound and exact product recurrence. [C++ checker](sims/kim-park-agent5.cpp) independently reproduces all 8448 comparisons. New endpoint reduction: for m>=5, t_n^(m)>=t_n^(5), f_(n-1)^(m)<=f_(n-1)^(infty). The [Lean finite certificate](sims/KimParkFinite5.lean.gz), compressed blob `9d4e6717bb0f33f486113f768a81b9300745ce90`, directly kernel-checks all n=12..99 for caps 3, 4 and cap 5 versus unlimited, each with additive margin 1192, and the sharp n=11,12 equalities. Seven strict reports; no sorryAx or native_decide. Carry-free packed arithmetic corresponds to the recursive species by the explicit mathematical bridge. This is stronger kernel evidence for the finite closure, not a fully formalized original. The original was already promoted by A21/A28; no additional count.
