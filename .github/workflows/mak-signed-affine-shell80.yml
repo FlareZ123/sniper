@@ -1,0 +1,118 @@
+name: MAK signed-affine shell 80 exact search
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First macro norm shell (multiple of 24)
+        required: true
+        default: "1728"
+      stop:
+        description: Last macro norm shell, inclusive
+        required: true
+        default: "1704"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mak-signed-shell80-${{ github.ref }}-${{ inputs.start }}-${{ inputs.stop }}
+  cancel-in-progress: false
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    env:
+      OMP_NUM_THREADS: "2"
+      START: ${{ inputs.start }}
+      STOP: ${{ inputs.stop }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencies and checked input
+        run: |
+          set -euo pipefail
+          [[ "$START" =~ ^[0-9]+$ && "$STOP" =~ ^[0-9]+$ ]]
+          (( STOP > 0 && START >= STOP && START <= 1728 && START % 24 == 0 && STOP % 24 == 0 ))
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          python -m pip install --disable-pip-version-check numpy==1.26.4 sympy==1.13.3
+      - name: Exact rank orbits and joint moment gate
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -fopenmp -std=c++17 rank_orbit_parity80.cpp -o rank_orbit_parity80
+          ./rank_orbit_parity80 11 2>&1 | tee orbit.log
+          cp parity_pair80_11.bin parity_survivors67.bin
+          ./rank_orbit_parity80 15 12 parity_pair80_11.bin 5 2>&1 | tee orbit15.log
+          python parity_gate67.py 2>&1 | tee parity_gate67.log
+          g++ -O3 -march=native -fopenmp -std=c++17 moment_congruences67.cpp -o moment_congruences67
+          ./moment_congruences67 8 2>&1 | tee moment_congruences67.log
+          python moment_gate_data67.py 2>&1 | tee moment_gate_data67.log
+          g++ -O3 -march=native -fopenmp -std=c++17 moment_gate67.cpp -o moment_gate67
+          ./moment_gate67 2>&1 | tee moment_gate67.log
+          python - <<'PY'
+          import numpy as np
+          from merge_signed_lifts80 import load,write
+          a=load('parity_moment_lifts67.bin')
+          assert len(a)==153464
+          p=np.fromfile('parity_block80_15.bin',dtype='<u4')
+          assert len(p)==409532
+          a=a[np.isin(a['r'],p)]
+          assert len(a)==152488
+          write('joint_input_lifts80.bin',a)
+          PY
+      - name: Exact signed affine conditions
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -fopenmp -std=c++17 mak_signed_derivative80.cpp -o mak_signed_derivative80
+          ./mak_signed_derivative80 4 9 joint_input_lifts80.bin 2>&1 | tee signed.log
+          python - <<'PY'
+          from merge_signed_lifts80 import load
+          assert len(load('signed_deriv_lifts80_9.bin'))==139528
+          PY
+      - name: Exact macro data
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 mak_cumulant3_agent14.cpp -o mak_cumulant3
+          ./mak_cumulant3 cum3.bin 2>&1 | tee cum3.log
+          python mak_macro_data14.py 2>&1 | tee macrodata.log
+      - name: Exhaust signed-affine conditioned shells
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          python signed_affine_shell80.py > /tmp/shell80.cpp
+          g++ -O3 -march=native -fopenmp -std=c++17 -DCHECK_KERNEL /tmp/shell80.cpp -lgmpxx -lgmp -o shell80
+          python mak_affine_input14.py "$START" "$STOP" 6 > shell_input.txt
+          set +e
+          ./shell80 macrodata.txt signed_deriv_lifts80_9.bin 9 < shell_input.txt > shell.out 2> shell.log
+          status=$?
+          set -e
+          cat shell.out
+          tail -n 100 shell.log
+          printf 'exit_status=%s\n' "$status" >> shell.out
+          if [[ "$status" == 2 ]]; then
+            echo CANDIDATE_FOUND >> shell.out
+          elif [[ "$status" == 0 ]]; then
+            for ((q=START; q>=STOP; q-=24)); do grep -q "PASS shell $q " shell.out; done
+          else
+            exit "$status"
+          fi
+          { echo "## Exact signed-affine shells $START to $STOP"; cat shell.out; tail -n 100 shell.log; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve exact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mak-signed-shell80-${{ inputs.start }}-${{ inputs.stop }}
+          if-no-files-found: warn
+          path: |
+            problems/mahonian-positive-representations/sims/*.log
+            problems/mahonian-positive-representations/sims/shell.out
+            problems/mahonian-positive-representations/sims/shell_input.txt
+            problems/mahonian-positive-representations/sims/signed_deriv_lifts80_9.bin
+            problems/mahonian-positive-representations/sims/signed_deriv80_*.bin

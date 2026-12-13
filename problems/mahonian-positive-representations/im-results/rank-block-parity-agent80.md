@@ -74,3 +74,8 @@ To reproduce the joint gate, first reproduce A67's moment gate using parity_pair
     OMP_NUM_THREADS=4 /tmp/deriv80 9 9 joint_signed_moment_lifts80_8.bin
 
 The final signed_deriv_lifts80_9.bin is directly compatible with macro_shell67.cpp; the signed_deriv80_n.bin files store the exact signed affine equations for stronger future conditioning. This gate alone proves neither additional complete shells nor any new all-order law.
+
+
+## Exact affine-conditioned shell search (implementation)
+
+The original A67 stage-3 search is preserved by [the new source generator](../sims/signed_affine_shell80.py). For a selected macro direction and residue r, test each signed derivative row on the exact shared real ellipsoid: for equation a*x+b=0, reject only if (a*centre+b)^2 exceeds the squared radius times a*shape*a^T (in the integer common-denominator form). For each surviving integer parity/lift coset, impose every original exact signed derivative equality by A67's saturated unimodular lattice slice and exact rational ellipsoid condition. Every true Mahonian point remains in its disjoint branch. The residual exhaustive Hall/variance/histogram checker is unchanged. The stronger S10 combined gate has also completed locally: **131114 coefficient parities and 2192 macro parities**, with 24 gcd, 476 parity, and 7914 inconsistent-lift rejections from the S9 list. The [bounded shell workflow](../../../.github/workflows/mak-signed-affine-shell80.yml) uses S4–S9 initially to limit preparation cost. No completed additional shell is claimed until the full PASS output is obtained.
