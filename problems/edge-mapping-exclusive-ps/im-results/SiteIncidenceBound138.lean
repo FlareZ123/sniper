@@ -27,7 +27,7 @@ theorem path_zero_sum (s : SiteData) : pathBit s + zeroBit s = 1 := by
 
 theorem local_site_incidence_bound (s : SiteData)
     (hLocal : s.hasPath = false ->
-      ((s.a = 1 /\\ s.b = 0) \\/ (s.a = 3 /\\ s.b = 0) \\/ (s.a = 2 /\\ s.b = 1))) :
+      ((s.a = 1 /\ s.b = 0) \/ (s.a = 3 /\ s.b = 0) \/ (s.a = 2 /\ s.b = 1))) :
     s.b + zeroBit s + zeroMutualBit s <= siteIncidence s := by
   cases hp : s.hasPath with
   | false =>
@@ -51,13 +51,13 @@ def siteIncidenceSum4 (s0 s1 s2 s3 : SiteData) : Nat :=
 theorem aggregate_site_incidence_bound
     (s0 s1 s2 s3 : SiteData) (B E : Nat)
     (h0 : s0.hasPath = false ->
-      ((s0.a = 1 /\\ s0.b = 0) \\/ (s0.a = 3 /\\ s0.b = 0) \\/ (s0.a = 2 /\\ s0.b = 1)))
+      ((s0.a = 1 /\ s0.b = 0) \/ (s0.a = 3 /\ s0.b = 0) \/ (s0.a = 2 /\ s0.b = 1)))
     (h1 : s1.hasPath = false ->
-      ((s1.a = 1 /\\ s1.b = 0) \\/ (s1.a = 3 /\\ s1.b = 0) \\/ (s1.a = 2 /\\ s1.b = 1)))
+      ((s1.a = 1 /\ s1.b = 0) \/ (s1.a = 3 /\ s1.b = 0) \/ (s1.a = 2 /\ s1.b = 1)))
     (h2 : s2.hasPath = false ->
-      ((s2.a = 1 /\\ s2.b = 0) \\/ (s2.a = 3 /\\ s2.b = 0) \\/ (s2.a = 2 /\\ s2.b = 1)))
+      ((s2.a = 1 /\ s2.b = 0) \/ (s2.a = 3 /\ s2.b = 0) \/ (s2.a = 2 /\ s2.b = 1)))
     (h3 : s3.hasPath = false ->
-      ((s3.a = 1 /\\ s3.b = 0) \\/ (s3.a = 3 /\\ s3.b = 0) \\/ (s3.a = 2 /\\ s3.b = 1)))
+      ((s3.a = 1 /\ s3.b = 0) \/ (s3.a = 3 /\ s3.b = 0) \/ (s3.a = 2 /\ s3.b = 1)))
     (hB : mutualIncidenceSum4 s0 s1 s2 s3 = 2 * B)
     (hE : siteIncidenceSum4 s0 s1 s2 s3 = E) :
     4 + 2 * B + zeroMutualCount4 s0 s1 s2 s3 <=
