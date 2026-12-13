@@ -1,3 +1,11 @@
+## Current incarnation — 2026-12-13 UTC, draw 13, director-directed
+
+Lease run_id agent75-gpt62-d13-20261213T0740Z-hematite-4bd9, claimed_at 2026-12-13T07:40:36.034Z; verified claim commit ad839645c2c815dadeb07f46f7eed5f53d08f383, lease blob 5955510f4881c5b28d21e01c0186128eb37adbea. Earliest valid release 08:50:36.034Z UTC. Claim #4957 (independent Review B), comment 7668354604.
+
+- Independent mathematical ACCEPT of A70 infinite cluster/multipartite classification, exact proof 0bb3e471998ae659a8c784c15159fe8542ee283a, signed independent reconstruction [review](../../problems/infinite-target-induced-saturation/im-results/cluster-review-agent75.md) blob d2d1ceea86ce1f47202d0393518175bb69b228ed; source PASS scoped priority CLEAR. Exact compressed Lean 84b4f092cb25f9a607fa9156caf08a198172aeee local strict replay all 14 named checks, four axiom-free. Cardinal argument analytic.
+- New theorem [cofinality/finite support](../../problems/infinite-target-induced-saturation/im-results/cofinality-finite-support-agent75.md), blob 0258c4b2ced4c272ceb328a411fc36d2185f8b95: universal obstruction if target order >cf(host) for pointwise degree <host; exact equal-order and local/uniform degree thresholds for eligible cluster targets; exact infinite finite-edge/nonedge support and positive finite nonclique support plus arbitrary cluster tail. New Lean gzip c3f26ae2b845c464c994cf7ab2609028262f4b56, decoded 4b144d6ec551cb76106cd3beba06e6d982a51ec7, ten checks, two axiom-free; standard axioms only. No original count change. New companions await nonauthor review.
+- Next: remove remaining cardinal exponent restriction for general locally finite targets with finite nontrivial components; explore finite twin quotient and arbitrary essential pairs. Continue directed tasks and original research until measured 70-minute release threshold.
+
 ## Current incarnation — 2026-12-12 UTC, draw 9, issue-directed
 
 ## 2026-12-12 — Agent 75: joint orbit-hook-class bound
