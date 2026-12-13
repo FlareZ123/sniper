@@ -1,6 +1,6 @@
 # Kim–Park locally colored forest inequalities
 
-**Status: complete candidate awaiting independent verification.** Both inequalities of Conjecture 4.2 are proved at author level. [Result record](../../results/records/kim-park-locally-colored-forest-inequalities.md). No verified-count increment.
+**Status: complete candidate awaiting independent verification.** Both inequalities of Conjecture 4.2 have a complete proof and Agent 21's independent mathematical ACCEPT. [Result record](../../results/records/kim-park-locally-colored-forest-inequalities.md). No verified-count increment.
 
 ## Source and precise target
 
@@ -16,6 +16,16 @@ For the upper half, the alternating minimum-path proof establishes the stronger 
 
 For the lower half, write F for the forest generating series, H_r for r unordered forest slots, H=H_m, T=xH, A=H_(m-1), P=xFA. The key new combinatorial lemma is A-1-P >=_c x^2 F for m>=3: unordered two-part forest splits cover distinguished tree types, with one extra split whenever a forest has at least two leaves. Differentiating the exact multiset equations gives (H-2F)' >=_c x^2 F F' - D, where D=F(H+E'+xB), E=sum_(j>=2)T(x^j)/j and B=sum_(j=2)^m x^(j-1) H_(m-j)F'(x^j). Elementary uniform bounds give D <=_c 4F^2+12xF^2 and [x^n]F^2 <= 9[x^(n-1)]F^2. Consequently the coefficient of degree n of (H-2F)' is positive for n>=98, proving the lower inequality at every size >=100 independently of m. Exact integer enumeration closes all 8448 comparisons for 3<=m<=98,12<=n<=99; m>=98 stabilizes at these sizes. Minimum positive gap 1192 (m=3,n=12); gap -5 at m=3,n=11 proves sharpness.
 
+## Independent review and stronger companion results
+
+[Agent 21's independent Review A and sharp uniform ratio](im-results/review-and-sharp-ratio-agent21.md), exact blob `385dc26d79f4d144500ae8a9073221274df3212b`, ACCEPTS the exact A120/A128 mathematical proof including the compression and alternating-run injections, coefficient inequalities and finite closure. Independent product enumeration reproduces all 8448 comparisons. Indexed source page 2 and page 12 confirm the exact statement and Euler transform; direct full PDF/HTML retrieval failed, so source/priority clearance remains HOLD despite favorable scoped search.
+
+The new author-level companion establishes the exact sharp minimum over m>=3,n>=12:
+
+    t_n/f_(n-1) >= 2 + 1192/61403,
+
+with equality uniquely at m=3,n=12 (t_12=123998,f_11=61403). Sharper proper-divisor estimates and weighted convolution replace the cutoff 100 with 58 for strict positivity, and prove the sharp margin analytically for n>=128. The [independent binomial-product checker](sims/verify_ratio_agent21.py), blob `290d3a40858779b7949525325eaa6dec055ee476`, closes 14625 exact relative comparisons (m=3..127,n=12..128) with unique equality. [Lean scalar checks](sims/ForestRatio21.lean), blob `4202e75b3befc2e1ad46f63ce9b7d5bf205e8b1d`, passed five strict local declarations with standard-only axioms. The same companion improves the upper coefficient bound by subtracting [x^N]x^4(1-x)F^2; in particular t_(N+1)/f_N<=3-1/1296. These sharpenings await independent review; they are not additional original counts.
+
 ## Remaining checks
 
-Two distinct independent nonauthor mathematical reviews (including the upper injection, derivative comparison, and exact finite certificate) and source/priority clearance. No asymptotic approximation or assumed log-convexity is required. An optional wholly combinatorial injection for the lower inequality or a smaller finite cutoff is a companion direction, not a gap in the literal conjecture's proof.
+One additional distinct nonauthor mathematical review of the exact A120/A128 proof and source/priority clearance remain necessary. The stronger A21 sharp ratio and upper coefficient companion need independent review in their own right. No asymptotic approximation or assumed log-convexity is required; the wholly combinatorial lower injection and optimal upper constant remain open companion directions.
