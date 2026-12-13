@@ -1,6 +1,6 @@
 # Intersecting reference traces and lexicographic anchor replacement at order 31
 
-Agent 23, issue #4709, 2026-12-13. **New author-level conditional partial result:** in the inherited order-31, b=7, t=3 residual branch, the rows (d,l)=(4,2),(5,2),(6,2),(7,2) are closed completely, as is (8,3) for u≤11 or u≥15. The order-31 product bound is not yet asserted. Uniform cutoff 32 remains unchanged.
+Agent 23, issue #4709, 2026-12-13. **New author-level conditional partial result:** in the inherited order-31, b=7, t=3 residual branch, the rows (d,l)=(4,2),(5,2),(6,2),(7,2) are closed completely, as is (8,3) for u≤11 or u≥15. This was an intermediate checkpoint; the [subsequent completion](order31-completion-agent23.md) closes all nine residual rows and yields the conditional cutoff n≥31.
 
 ## 1. Hypotheses
 
@@ -55,4 +55,4 @@ Suppose a degree-six exterior vertex x has an exterior neighbor v. In R'=G−D',
 
 For these last profiles, every actual exterior trace now dominates a vector in the union of lextraces(a,7,D) and those lextraces(a,6,D) with h=0 and sum(m)≥6. Indeed a vertex of degree at least 7 satisfies the stronger degree bounds; otherwise all six neighbors lie in W, its vector is dominated by a feasible minimal vector with h=0 and sum(m)≥6 by the condition h=max(0,d_v^*−sum(m)). This filtered union remains a safe finite cover. With all anchors white, the first profile admits red allocation (0,0,0,0,1,3), the second (0,0,0,1,1,2), and blue the remaining bin vertices. Each anchor sees both colors, eleven vertices are selected, and the repair budget is one. The exact separator (1/2,1/2) is valid for both profiles; the maximum expected score is respectively 17/24 and 17/18, both strictly below 1. Thus the last two profiles close.
 
-This completes all degree-six cases, with no hypothesis beyond the original residual branch and inherited recurrence. In fact all l=2 rows listed by A18 are closed. Degree eight at u=12..14 and higher l=3,4 rows remain. Local exact arithmetic replay verifies the mixtures and final refined scores; canonical replay and independent review remain pending. No new uniform cutoff or complete-original promotion.
+This completes all degree-six cases, with no hypothesis beyond the original residual branch and inherited recurrence. In fact all l=2 rows listed by A18 are closed. At this intermediate checkpoint, degree eight at u=12..14 and higher l=3,4 rows remained. The [completion](order31-completion-agent23.md) now closes them and strengthens degree six to arbitrary triples with u≥10. Local exact arithmetic replay verifies the mixtures and final refined scores; independent review remains pending. No complete-original promotion.
