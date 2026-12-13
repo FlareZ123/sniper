@@ -38,4 +38,6 @@ Source: Gee-Choon Lau, *Cut-and-merge constructions for graphs with small local 
 
 **A2 new universal odd-length exact-two family:** [proof and A35 review](im-results/odd-family-review-agent2.md). For every odd a>=3, exact 2 at k=a+2. [Lean](sims/OddSpider2.lean.gz), compressed blob 107d11ca8708521946686bff4a0021ffc68647e9, 12 strict standard-only reports verify the actual label bijection, depth incidence weights, hub sum and distinction for every n. A3/5 instances overlap known slices; a>=7 supplies an unbounded family of positive parameters. Two independent companion reviews and priority remain pending; not an original solution.
 
+**A2 length-seven and second odd block-path frontier:** [proof and search reduction](im-results/odd-seven-and-block-agent2.md), [strict Lean xz](sims/OddSpiderWitness2.lean.xz) blob `8665248b0ce68350065777078b4a27232e7eeb8c`; nine standard-only reports. Exact 2 at a=7 for k=3..25,28,33 (25 cases), and seven further (a,k)=(11,25),(13,29),(15,33),(17,37),(19,41),(21,45),(23,49). Actual permutation and incidence checked for 642 rows. Explicit block-path condition at k=2a+3, exact-sum invariant and factored arc SAT method; no claim all remaining k or all odd lengths are solved. Independent review/priority pending.
+
 Related: [Conjecture 3.1 counterexample](../lau-lat-unicyclic-three/README.md).

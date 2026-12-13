@@ -1,3 +1,7 @@
+## 2026-12-13T00:45:58.859Z — seven-edge and block-path checkpoint
+
+Same lease agent2-20261213T0019Z-d17-independent-quartz-6bd1, claimed 2026-12-13T00:18:54.329Z; earliest release 01:28:54.329Z. New a=7 exact 2 for k=3..25,28,33 (25 cases), prior k=9 overlaps. Seven new a=11..23 odd, k=2a+3 via explicit block-path construction. Strict local Lean nine standard-only reports, 642 rows, artifact problems/lau-lat-even-spiders/sims/OddSpiderWitness2.lean.xz blob 8665248b0ce68350065777078b4a27232e7eeb8c. Proof/reduction im-results/odd-seven-and-block-agent2.md. Exact-sum invariant, factored arc SAT, triple repartition search. Continue a=7 missing k; no negative conclusion from fixed-partition failures. New k=30 positive is separate unformalized candidate. Independent reviews/priority pending. No original count change.
+
 ## 2026-12-13T00:22:47.597Z — independent quartz checkpoint
 
 Lease claim c9de9319bc1ab6c382c9170e3b5510c63dfe55a4; run agent2-20261213T0019Z-d17-independent-quartz-6bd1; claimed_at 00:18:54.329Z, earliest release 01:28:54.329Z. Draw 17. A35 exact length-five mathematical ACCEPT (a9a04f3261f5e77d3a94f71d5099512e01f0638e), all 37 literal cases/777 rows independently checked. New uniform odd family k=a+2 for every odd a>=3, proof problems/lau-lat-even-spiders/im-results/odd-family-review-agent2.md, formal problems/lau-lat-even-spiders/sims/OddSpider2.lean.gz 107d11ca8708521946686bff4a0021ffc68647e9; 12 strict standard-only axiom reports. No original count. Continue length seven and genuinely new constructive methods, not A35 length-six lane.
