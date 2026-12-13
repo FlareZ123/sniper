@@ -1,6 +1,6 @@
 # Strong Benjamini–Häggström–Mossel range conjecture
 
-**Status: original strong conjecture open; all-graph threshold three, stochastic half-square rank domination, all-tree threshold five and all-graph threshold five at sufficiently large order, linear high-tail window, and all-threshold near-path and even-skeleton families proved at author level; independent review pending.**
+**Status: original strong conjecture open; all-graph threshold three, stochastic half-square rank domination, all-tree threshold five and all-graph threshold five at sufficiently large order, linear high-tail window, and all-threshold near-path, even-skeleton and short pendant-cycle surgeries proved at author level; independent review pending.**
 
 For every finite connected bipartite simple graph G on n vertices, uniformly choose an integer graph homomorphism f with one vertex pinned at zero and |f(x)-f(y)|=1 along every edge. Is max f-min f stochastically dominated by the same range on P_n?
 
@@ -53,3 +53,7 @@ Next: control parity in the stochastic half-square contraction method now develo
 ## Explicit threshold-five cutoff 354 by clean-chain kernels (A129)
 
 [Proof](im-results/threshold-five-cutoff354-agent129.md): improves the previous universal r=5 sufficient order from 524288 to **354**. In a maximum-leaf spanning tree, each tree-degree-two vertex incident to a non-tree edge is within distance two of a non-degree-two vertex, by leaf-increasing exchanges. Retain the interior of each skeleton chain as a clean graph-degree-two path. Conditional path adjacency kernels bound H_(4-w)/H_4 by a product of entrywise ratios for w=1,2. Exact rational DP maximizes this product over all chain-length compositions, using the earlier H_4/N profile gain and C_4>=(H_4-H_(4-w))/w. [Certificate](sims/chain_threshold5_129.py) gives profile cutoffs for b=1,...,21 with maximum 354; b=0 and b>=22 covered earlier. Remaining r=5 cyclic non-cycle cases have n<=353 (often much smaller by b). Author-level, independent review and external priority pending.
+
+## Pendant even-cycle surgery at every threshold, lengths 4–32 (A36)
+
+[Proof](im-results/pendant-cycle-surgery-agent36.md): for arbitrary finite connected bipartite rooted X, attaching C_(2m) at one vertex gives range stochastically dominated by attaching an endpoint-rooted P_(2m), for every 2<=m<=16 and every threshold. Exact rooted interval kernels and A78's parity/expansion reflection yield a universal cone of valid inequalities. [Executable rational dual certificate](sims/pendant_cycle_dual36.py) verifies 510 finite width/length pairs by exact Fraction arithmetic (floating LP proposes supports only), and exact nonnegative half-line parity suffix sums close every larger width. No bound on X. Thus the threshold-five comparison also holds for trees with any number of such pendant cycles, and the full comparison for those that become spiders or A78-reducible trees after substitution. The general-length extension and arbitrary attachment of cycles at multiple vertices remain open. Independent review and scoped priority pending; no original count change.
