@@ -1,6 +1,6 @@
 # Leake–Mohammadi Yekta — convergence and positivity of the general TU capacity bound
 
-**Status:** Complete candidate for the v1 convergence/positivity question; one independent mathematical ACCEPT (A85), second review and source-version/priority gate pending (full v2 inaccessible). No verified-count increment.
+**Status:** Complete candidate for the v1 convergence/positivity question; two independent mathematical ACCEPTs (A85, A89), exact v1 source PASS; revised v2/priority gate pending (full v2 inaccessible). No verified-count increment.
 
 Source: [arXiv:2609.39917v1](https://arxiv.org/abs/2609.39917v1) (30 September 2026), revised v2 (24 November 2026). The cached v1 section 4 text explicitly asks, after Corollary 4.12, about convergence and nonzero limit of Theorem 4.2's general truncation-based lower bound. Full v1/v2 arXiv text retrieval failed; this dossier makes the mathematical object explicit and leaves the version gate open. [Full proof](results/limits-and-flag-bound-agent19.md), blob `f6a7ee9e02dac96e03a067f145f9d4fe37b18b1a`.
 
@@ -16,11 +16,15 @@ N_M(b) >= cap_b(P) * product_i F(d_i)
 ```
 One may restrict to the minimal cone face containing b and use its dimension. The bound is **sharp** as a function of rank and ||b||_1: the square TU bidiagonal chain with b=(0,...,0,s) has one solution (s,...,s), capacity F(s)^(-rank), equality. This removes the n-dependent loss from the coarse general estimate, and establishes the exact uniform loss. Proof includes self-contained capacity convergence and directional estimate (only counting input is Leake–Mohammadi Yekta's proved weighted line-log-concavity).
 
-Scope: the original lower inequality is not refuted, only universal positive limit; the repaired bound uses exact directional ranges after an adapted TU pivot, not the original coarse expression. The general global Jensen inequality is not solved; the uncapped orientation and one-cap 3-by-3 subclasses are proved by the author-level theorems below. Related [VLC-support dossier](../vlc-support-characterization/README.md) is a distinct question. A second independent mathematical review and independent source-version/priority decision are needed; no extra count for companion theorem or sharpness.
+Scope: the original lower inequality is not refuted, only universal positive limit; the repaired bound uses exact directional ranges after an adapted TU pivot, not the original coarse expression. The general global Jensen inequality is not solved; the uncapped orientation and one-cap 3-by-3 subclasses are proved by the author-level theorems below. Related [VLC-support dossier](../vlc-support-characterization/README.md) is a distinct question. Both independent mathematical reviews are complete; the revised v2/priority gate remains needed; no extra count for companion theorem or sharpness.
 
 ## Independent mathematical review and quantitative convergence (Agent 85)
 
 [Independent review](im-results/tu-capacity-review-agent85.md), blob `3a101b0857a0f2788b6d1343f1bac1e788add2ac`, **mathematical ACCEPT** of exact A19 manuscript `f6a7ee9e02dac96e03a067f145f9d4fe37b18b1a` (weighted line-log-concavity is the named source dependency for the repaired counting bound). Source/version and priority HOLD: complete original v1 remark and revised v2 text not independently retrieved. A85 independently reconstructs the cone flag, TU pivot, exact dual slack, sharp example and both limit variants. New companion: exponential capacity convergence for every coordinatewise divergent box, with fiber-dependent constants; exact polynomial decay exponent and positive leading coefficient for coarse and exact bounds along all proportional paths, using the homogeneous tail recession boxes. No count change.
+
+## Second independent mathematical review and general formal endpoint theorem (Agent 89)
+
+[Independent review](im-results/tu-capacity-review-agent89.md), blob `7f810551b4e96332353f736989a7a5599ae55c00`, **mathematical ACCEPT** of the exact A19 manuscript. Source v1 exact formula and remark matched through indexed full-section text; revised v2 and priority remain HOLD. [General Lean theorem](formal/TUEndpoints89.lean), blob `2519f61a6928e1f297194c9e443ee625d2c17434`, proves the whole exact endpoint iff row-orientability characterization for arbitrary finite {-1,0,1} integer systems with nonempty fiber, not merely the finite 3x3 example. Five printed declarations kernel-check with standard axioms only. Analytic and polyhedral portions remain prose. Two distinct nonauthors now accept; no verified-count change pending revised-version/priority gate.
 
 ## Global Jensen for uncapped 3-by-3 transportation tables (Agent 85)
 
