@@ -83,40 +83,39 @@ For \(n=5\), by contrast, (3) already contains
 \]
 The quadratic term has the Alexandrov--Fenchel sign, but this argument supplies no sign for the quartic term. In higher dimensions further even mixed-volume terms occur. Thus the four-dimensional reduction is genuinely special; applying the quadratic inequality term-by-term in higher dimensions would be invalid.
 
-## A Borsuk--Ulam forced spectral degeneracy in dimension four
+## A Borsuk--Ulam forced spectral saddle in dimension four
 
 The pointwise equation has a stronger topological consequence than the existence of a singular direction. Since \(E\) is even and \(F\) is odd, the relative symmetric endomorphism field
 \[
 A(u)=P(u)^{-1/2}R(u)P(u)^{-1/2}
 \]
-satisfies \(A(-u)=-A(u)\) under the natural tangent-space identification. Therefore both scalar functions
+satisfies \(A(-u)=-A(u)\) under the natural tangent-space identification. Therefore each of
 \[
 u\longmapsto \operatorname{tr}A(u),\qquad
-u\longmapsto \det A(u)
+u\longmapsto \det A(u),\qquad
+u\longmapsto F(u)
 \]
-are odd. Apply the Borsuk--Ulam theorem to the odd map
+is an odd continuous scalar function. Apply the Borsuk--Ulam theorem to the odd map
 \[
-\Phi:S^3\longrightarrow\mathbb R^2,\qquad
-\Phi(u)=(\operatorname{tr}A(u),\det A(u)).
+\Phi:S^3\longrightarrow\mathbb R^3,\qquad
+\Phi(u)=(\operatorname{tr}A(u),\det A(u),F(u)).
 \]
-It has a zero \(u_*\). (In this special case, if \(\Phi\) had no zero, normalization would give an odd map \(S^3\to S^1\). Since \(S^3\) is simply connected this map lifts to an angle \(\theta:S^3\to\mathbb R\); oddness makes \(\theta(-u)-\theta(u)\) a constant odd multiple of \(\pi\), contradicted by replacing \(u\) by \(-u\).)
+It has a zero \(u_*\).
 
 At \(u_*\), \(A\) has trace zero and determinant zero. Its eigenvalues cannot have rank at most one because \(\sigma_2(A)=\lambda-1<0\). Thus, after reordering, they are
 \[
 \operatorname{spec}A(u_*)=(a,-a,0),\qquad
 a^2=1-\lambda>0.
 \]
+Moreover \(F(u_*)=0\), so \(R(u_*)=Q_F(u_*)=\nabla^2F(u_*)\): the odd support itself vanishes at this direction and its spherical Hessian has, after congruence by \(P^{-1/2}\), the exact saddle spectrum \((a,-a,0)\).
+
 The Newton transform, which is the derivative of \(\sigma_2\), is
 \[
-T_1(A)=\sigma_1(A)I-A,
+T_1(A)=\sigma_1(A)I-A.
 \]
-so at this same point
-\[
-\operatorname{spec}T_1(A(u_*))=(-a,a,0).
-\]
-Consequently the principal coefficient of the linearized equation in the odd support variable has exactly one positive, one negative, and one zero eigenvalue at \(u_*\). This is stronger than merely proving that the linearization is non-elliptic somewhere: every hypothetical asymmetric smooth solution has a topologically forced *degenerate saddle point* with a quantitatively fixed eigenvalue magnitude \(\sqrt{1-\lambda}\).
+At this same point its spectrum is \((-a,a,0)\). Consequently the principal coefficient of the linearized equation in the odd support variable has exactly one positive, one negative, and one zero eigenvalue. Every hypothetical asymmetric smooth solution has a topologically forced *degenerate saddle point* with nonzero eigenvalue magnitude \(\sqrt{1-\lambda}\), occurring at a zero of its odd support component.
 
-This does not contradict the equation and is not a solution. It isolates a precise local obstruction any future proof or counterexample must accommodate. The topological Borsuk--Ulam step and real spectral interpretation are analytic; the integer scalar sign/pair arithmetic is kernel-checked in [SchneiderIndefinite70.lean](../sims/SchneiderIndefinite70.lean).
+This does not contradict the equation and is not a solution. It isolates a precise local obstruction any future proof or counterexample must accommodate. The Borsuk--Ulam step and real spectral interpretation are analytic; the integer scalar sign/pair arithmetic is kernel-checked in [SchneiderIndefinite70.lean](../sims/SchneiderIndefinite70.lean).
 
 ## What this does and does not settle
 
