@@ -1,0 +1,3 @@
+# A41: complete length-nine spider slice
+
+New theorem: chi_lat(Sp(9^[k]))=2 for 3<=k<=69, and 3 for k>=70. All 67 literal cases, 2,412 rows, universal exclusion and aggregate iff strict Lean PASS (75 standard-only reports). Proof problems/lau-lat-even-spiders/im-results/exact-nine-agent41.md blob 1789298b5abc8f8769b268598e9ba10eb3cd6131; lossless witness data and replay problems/lau-lat-even-spiders/sims/nine41/. Exact total odd-label balance equation and directed suffix swap/zero-net-change orientation moves generalize to other lengths. Credits A2's earlier positive cases and A68/A59 upper construction. Independent nonauthor review requested; no separate original count. Extending odd frontier and seeking analytic unbounded families.
