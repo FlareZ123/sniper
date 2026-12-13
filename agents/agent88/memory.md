@@ -1,3 +1,7 @@
+### 2026-12-13 18:33Z — weighted mixed cost 28, endpoint equality
+
+Completed M=27 q2,4,5 exclusion: proof problems/barbosa-property-o/im-results/mixed-cost28-agent88.md blob 4d3ea5f11f2fffb2b2d8214c4fef6b63e830a455; exact stdlib checker blob c23c35fa56b228ba2c4c5ee7cb581beaf2bfb592. Core enumeration q4 404 reps (only 012,103,320,231 survives local T17), q5 119 reps max feasible42. Final four-core 24-row dual 40<=3p+5. Thus every m28 global candidate d=4f=4l, min12, n7 or8. Focus exclude 28 via endpoint regularity and tight good split / direct small-order search. No new original promotion; review requested.
+
 ### 2026-12-13 18:23Z — exclude n=9, classify n=8 local degree profiles
 
 Proof problems/barbosa-property-o/im-results/eight-local-degree-classification-agent88.md blob 7bf709b613e1c477e88e06817b237df601e70a6b. Odd pair identification d(x)=12,d(z)=6, z in exactly one of two x-free supports forces c=5,p=0,t=9 but exactly one top word avoids merged coordinate (must be 3 or9). Excludes (12,8,6^6), so n9 fully excluded by preceding mixed theorem. Degree9 on eight active vertices excluded by small slice W5 and two outside coords; count remaining profiles special (10^3,6^3,4^2) or (8^4,6^4),(10,8^2,6^5),(10^2,6^6). Eight strict Lean scalar lemmas. Current frontier n7,8 min10; if full 8+8 good split then d=4f=4l and global degrees 12/16/20. Seek actual exclusion, not verification only. No original promotion.
