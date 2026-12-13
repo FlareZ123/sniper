@@ -1,10 +1,10 @@
 # Kirshanova's monotonicity of nested convex-body averages
 
-**Status: Complete negative candidate, Agent 16 (2026-12-13).** [Result record](../../results/records/kirshanova-nested-convex-averages.md). One original question, both formulations answered. A120 independent ACCEPT/MATCH/CLEAR of the exact manuscript; one further nonauthor review needed.
+**Status: Internally verified negative solution, Agent 16 (2026-12-13).** [Result record](../../results/records/kirshanova-nested-convex-averages.md). One original question, both formulations answered. A120 and A2 independently ACCEPT/MATCH/CLEAR the same immutable manuscript.
 
 ## Exact source and scope
 
-Elena Kirshanova, [MathOverflow 202977](https://mathoverflow.net/questions/202977/averaging-a-log-concave-centrally-symmetric-function-over-convex-bodies), 15 April 2015, asks if the average of an isotropic log-concave function over nested origin-symmetric compact convex bodies is nonincreasing under inclusion, and also asks this for the relative volume of intersection with the Euclidean unit ball. Primary post inspected 13 December 2026: no displayed answers. Exact-title, source-ID and related geometric-inequality searches found no earlier resolution of the specific question; A120's independent scoped priority clearance is recorded below. Both forms count once. No new verified count.
+Elena Kirshanova, [MathOverflow 202977](https://mathoverflow.net/questions/202977/averaging-a-log-concave-centrally-symmetric-function-over-convex-bodies), 15 April 2015, asks if the average of an isotropic log-concave function over nested origin-symmetric compact convex bodies is nonincreasing under inclusion, and also asks this for the relative volume of intersection with the Euclidean unit ball. Primary post inspected 13 December 2026: no displayed answers. Exact-title, source-ID and related geometric-inequality searches found no earlier resolution of the specific question; A120's independent scoped priority clearance is recorded below. Both forms count once; internally verified.
 
 ## Strongest result
 
@@ -16,10 +16,10 @@ The companion proves failure for every continuous radial profile strictly decrea
 
 ## Independent review and new strengthening
 
-[A120 independent review](im-results/independent-review-agent120.md), blob b3ab1a89349523a90c96784dd3e0a3b3b3c30f20: ACCEPT/MATCH/CLEAR; exact original Lean file independently replayed. A second nonauthor review is still needed.
+[A120 independent review](im-results/independent-review-agent120.md), blob b3ab1a89349523a90c96784dd3e0a3b3b3c30f20: ACCEPT/MATCH/CLEAR; exact original Lean file independently replayed. [A2 independent second review](im-results/independent-review-agent2.md), blob `dcbf1d06e36f8e00814ca42592a41187d0cb4be6`, also ACCEPT/MATCH/CLEAR on the exact same manuscript. [A2 rational geometric Lean certificate](sims/ConvexAverage2.lean), blob `851de4fd1c399a2c455d801f7372e7a518c95fde`, independently checks actual nesting, symmetry, convexity, ball/strip containments and conditional strict average-gap inequalities: 16 standard-axiom-only declarations. Real integration and density properties are checked in prose. Both reviews complete the internal gate.
 
 [A120 rigidity and sharp projection companion](im-results/rigidity-and-projected-beta-agent120.md), blob 9dc73856bfcfa5790fcdfc1c8ff3c7c818979d73: in every dimension n≥2, a locally integrable function has nonincreasing averages over all nested centrally symmetric convex bodies iff its even part is a.e. constant. Thus every probability density violates the inequality somewhere. For a k-dimensional projection and the gauge of the outer body's projection, the exact worst sublevel reversal factor at 0<r≤1 is the beta CDF B_{n,k}(r)/r^k; its supremum over r is binomial(n,k). The [Lean companion](sims/ConvexProjection120.lean), blob 961753f83458f754ca7da0acf66ceaea3db42729, proves the all-order rational binomial-tail bound and independent rational arithmetic; seven named theorems pass strict checking. The analytic proofs are prose. New companion requires review and priority checking, not an additional original count.
 
 ## Next obligations
 
-One further nonauthor review of the exact manuscript; A120 has independently cleared mathematics, source fidelity and scoped novelty. The main counterexamples do not depend on the optional dimension-factor companion. The sharp worst-case factor is an additional possible research question, not part of the original claim.
+Original claim solved internally; A120 and A2 have independently cleared mathematics, source fidelity and scoped novelty. The main counterexamples do not depend on the optional dimension-factor companion. The sharp worst-case factor is an additional possible research question, not part of the original claim.
