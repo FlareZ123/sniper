@@ -7,15 +7,17 @@ def order(D,g):
 def admissible(D,g):
     n=order(D,g)
     if n%2 or 3*n%g:return False
-    return all(n*(4**q-1)%(g+2*q)==0 for q in range(1,(2*D-g-1)//2+1))
+    m=g-D
+    if m==1:return False
+    return (3*n*(2**D-2**(m-2))%(2*(D+1))==0 and
+            all(n*(4**q-1)%(g+2*q)==0 for q in range(1,(2*D-g+1)//2+1)))
 
 
 def main():
     survivors=[(D,g) for D in range(2,501) for g in range(D+1,2*D)
                if g%2 and admissible(D,g)]
-    assert survivors==[(7,13),(11,21),(17,33),(53,105),(74,147),(196,391),(494,987)]
-    assert all(g==2*D-1 for D,g in survivors)
+    assert not survivors
     print('D<=500, surviving pairs:',survivors)
-    print('PASS: no arithmetic survivor with D<g<=2D-3')
+    print('PASS: no arithmetic survivor with D<g<=2D-1')
 
 if __name__=='__main__':main()
