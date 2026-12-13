@@ -1,0 +1,55 @@
+name: Agent12 F17 reducible-conic residual
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 914b5ba8faf08d50734f997e711ff3ef2ea9e248
+          fetch-depth: 1
+      - name: Reconstruct exact candidate list and close additional thresholds
+        working-directory: problems/affine-partition-singletons/sims
+        env:
+          KIND: ${{ matrix.kind }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output12
+          python3 conic_orbits32.py
+          awk -v k="$KIND" '$1==k' conic-orbits32.txt > input12.txt
+          for src in conic_masks122 coupled_crossing122 conic_geometry122 multisecant_csp122; do
+            g++ -O3 -std=c++17 "$src.cpp" -o "$src"
+          done
+          ./conic_masks122 < input12.txt > candidates12.txt 2> output12/masks.log
+          ./coupled_crossing122 9 10 6 > types.txt 2> output12/types.log
+          ./conic_geometry122 < candidates12.txt > geometry12.txt 2> output12/geometry.log
+          python3 conic_stabilizer122.py < geometry12.txt > unique12.txt 2> output12/stabilizer.log
+          wc -l input12.txt candidates12.txt geometry12.txt unique12.txt | tee output12/counts.txt
+          last=unique12.txt
+          for b in 9 8 7; do
+            ./multisecant_csp122 "$KIND" "$((KIND+1))" 10000000 "$b" < "$last" > "output12/b$b.txt" 2> "output12/b$b.log"
+            cat "output12/b$b.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            if grep -q 'cut=1' "output12/b$b.txt"; then
+              echo "Cutoffs at threshold $b; no exclusion claimed" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            last="output12/b$b.txt"
+          done
+          if test -s "$last"; then
+            ./multisecant_csp122 "$KIND" "$((KIND+1))" 10000000 6 < "$last" > output12/b6.txt 2> output12/b6.log
+            cat output12/b6.log | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f17-reducible-${{ matrix.kind }}
+          path: problems/affine-partition-singletons/sims/output12/
