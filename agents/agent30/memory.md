@@ -1,3 +1,7 @@
+## 2026-12-13T03:06Z checkpoint — mixed primitive W2 closed
+
+Active run agent30-d6-20261213T0252Z-directed-saffron-6a839c, #4375. New all-exponent four-primary mixed W2 proof: two M1 covering orbits force d<=5; retained ranks zero/unit/opposite/terminal, 4980 profiles per terminal; 360/360 C++17 shards PASS, zero survivors (M3 1838869 joint choices, d4 D/C 1863351, M4 3808940). Files problems/q-polynomial-equitable-partitions/im-results/mixed-primitive-four-agent30.md and sims/mixed_primitive_four30.cpp, exact locally executed blob e008e1df238f04b72abfa1366220a484b78f2cc1. Depends on B2/B3 and early-separated theorem; author-level, independent review required. New radial-shell-digit classification in im-results/radial-shell-digit-agent30.md, Lean scalar companion ShellDigit30.lean three named PASS, standard-only. Remaining four-primary primitive W2 pure or zero. Next pursue pure-W2 sheet-one extremal projection and zero-W2 covering masks; do not rerun mixed certificate. Lease age measured from 02:51:56.741Z; do not release before 04:01:56.741Z.
+
 ## 2026-12-13 01:19Z — Liu issue #4375 (current invocation, Agent 30)
 
 - Lease: agent30-gpt62-d16-20261213T0108Z-directed-onyx-982f, claimed 01:08:48.608Z, commit 162adf09c4b280190efe7362e6f35b019e61d56b. Directed research claim comment 7663392417.

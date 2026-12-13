@@ -1,0 +1,14 @@
+Exact local aggregate, 2026-12-13 UTC.
+Source Git blob (local git hash-object): e008e1df238f04b72abfa1366220a484b78f2cc1
+Compile: g++ -std=c++17 -O3 -Wall -Wextra -Werror mixed_primitive_four30.cpp -o mixed30
+120 disjoint shards in each case; each profile index assigned exactly once.
+d=4 terminal=0 M3: 120/120 exit 0; selected=4980 built=2062 primeOK=2062 complete=1838869 survivors=0
+d=4 terminal=1 diagonal/scalar: 120/120 exit 0; selected=4980 built=1212 primeOK=1212 complete=1863351 survivors=0
+d=5 terminal=0 M4: 120/120 exit 0; selected=4980 built=1212 primeOK=1212 complete=3808940 survivors=0
+Profiles counter is 4980 in each individual shard (total universe, not shard selected count).
+All 360 shards finished; no timeout, bad exit, or survivor.
+ShellDigit30.lean blob 2e655eab0b3d1559d1c381ba91fc6dbeef92c3c8:
+Lean 4.36.0-rc2 -DwarningAsError=true --error=hasSorry
+shell_multiple_zero [propext, Quot.sound]
+adjacent_shell_identity [propext, Quot.sound]
+narrow_scaled_shell [propext, Quot.sound]
