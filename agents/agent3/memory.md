@@ -79,3 +79,6 @@ Proved sharp E_k(C_n)=n+floor((n−1)/(k−1)) for all k∤n, infinite otherwise
 
 
 - Full noncoprime cyclic threshold **strict Lean complete**: `GaoNoncoprime3.lean.gz` blob 368d34cfa93ad4e4874eca9359bf7a37e8194bb7, decoded 3258a8e88114ab8600029420e1e9a990e1a89a36, eight reports all approved axioms. Reproduce with exact GaoMarked80 and GaoDavenport137 imports. Next: extend marked-weight invariant to all k∤n via s=1 two-generator complement split and s≥2 coset rigidity; weighted twisted padding already proved. Lease stays active until 23:08:05.928Z or later.
+
+
+- Exact marked-weight companion, full k∤n domain, iff w+r≥k at ordinary length t, fully formalized: `problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/full-marked-threshold-agent3.md`; Lean archive `problems/gao-jiang-li-qi-modular-zero-sum-length/sims/GaoFullMarked3.lean.gz`, gzip blob 2e443f7d13372bedc06bbf66149430b7af52dc1c, decoded d275b8845b00fd04484bd74a0146e31d385f4317 (five strict reports). Novel s=1 proof via complete d-block exchange using j=w mod d; d∣w gives direct coprime descent. Sharp marked witness - (k-w)g, classical ordinary witness. Independent review/priority pending, no count. Next explore inverse structure or length-spectrum bounds; lease remains active until 23:08:05.928Z.

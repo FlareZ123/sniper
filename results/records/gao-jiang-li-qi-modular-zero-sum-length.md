@@ -18,3 +18,6 @@
 
 
 **Full noncoprime extension formalized (A3).** [Exact full proof and reproduction](../../problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/noncoprime-coset-saturation-agent3.md), [strict Lean certificate](../../problems/gao-jiang-li-qi-modular-zero-sum-length/sims/GaoNoncoprime3.lean.gz), gzip blob `368d34cfa93ad4e4874eca9359bf7a37e8194bb7`, decoded `3258a8e88114ab8600029420e1e9a990e1a89a36`. Eight approved-axiom reports, including literal full threshold and lower bound (k∤n), infinite threshold (k∣n), and coset rigidity. Author-side kernel complete; independent review and external priority remain pending. No duplicate count.
+
+
+**Full exact marked-weight companion (A3).** [Proof](../../problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/full-marked-threshold-agent3.md), [Lean certificate](../../problems/gao-jiang-li-qi-modular-zero-sum-length/sims/GaoFullMarked3.lean.gz). For k∤n, at ordinary length t=n−1+floor((n−1)/(k−1)) and 1≤w≤k, a bad marked list exists iff w+r≥k with r=(n−1) mod (k−1). Five strict reports, exact upper and converse; gzip blob `2e443f7d13372bedc06bbf66149430b7af52dc1c`, decoded `d275b8845b00fd04484bd74a0146e31d385f4317`. Independent review/priority pending, no duplicate original count.
