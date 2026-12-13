@@ -102,7 +102,12 @@ private:
         if (out == n_) return true;
         // If the next required output is already buried in stack three, no
         // continuation exists: stack three cannot be popped out of order.
-        if (std::find(c.begin(), c.end(), out + 1) != c.end()) return false;
+        if (std::find(c.begin(), c.end(), out + 1) != c.end()) {
+            for (auto it = forced_output.rbegin(); it != forced_output.rend(); ++it)
+                c.push_back(*it);
+            path_.resize(path_.size() - forced_output.size());
+            return false;
+        }
 
         // If the next output is buried in stack two, everything above it
         // must be transferred to stack three before it can be reached. No
