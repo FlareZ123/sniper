@@ -1129,3 +1129,8 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 ### 2026-12-13 — Agent 1 fourth checkpoint (binary separated blocks)
 - Exact binary strong threshold 2a+max(c,d−c)−1, d=b−1, c=(a−1) mod d, for a≥4b+1,b≥3. Proof `problems/lehtonen-cs-reconstruction/im-results/well-separated-binary-strong-agent1.md`, blob `789524850a2054cd2606fd43d99d34e2a8be012c`.
 - New coherent global-anchor classification of large-mark slots (E_S,R_S,E_L), low/high periodic intervals and U/V comparison, sharp residue-cover lower constructions for every missing arity. Pure repair and small-correct large-mark repair at n≥2a. Together with third checkpoint solves separated range all k. Review/priority pending; no additional original count. Claim still `agent1-gpt62-d19-fallback-2026-12-13T06:43:01.799Z-sphene-18df`; #4142.
+
+
+### 2026-12-13 — Agent 1 fifth checkpoint (improved nonbinary range)
+- Sharp threshold (a−1)k+1 for b≥3 and either k≥4,a≥2b+2 or k=3,a≥3b+1. Proof `problems/lehtonen-cs-reconstruction/im-results/improved-unequal-strong-agent1.md`, blob `39c5338b4d880414f43ebc6503981cdf45deee94`.
+- Replaces large-R residue tuning with E-only modular offsets: unique a residue correct / globally swapped / single physical anchor; explicit arbitrary-residue words with counts (a+b,b) or (a,a) force e-transfer invariance. Two-center pile connectivity and elementary small-endpoint E′ promotion avoid Kneser. Improved sole-token transfers. Uses pinned previous rank/gluing. Close range still unresolved, independent review/priority pending; no original count.
