@@ -1,3 +1,7 @@
+## 2026-12-13 checkpoint 4: m≤540
+
+Whole-envelope cyclic completion, dense intervals s≥97, sharp odd-bin extraction and parity-reserved growth in arbitrary even spans reduce to m≤540 (M≤146340). Manuscript problems/balandraud-aperiodic-subset-sums/im-results/rank-one-whole541-agent80.md; replays in sims/{Dense97.py,ExtractSharp80.py,WholeEnergy80.py,RankOneWhole80.cpp}. Two axiom-free generated Lean checks, 454 blocks; 8,916,329 extraction rows; 967,200 total parameter rows, 407,028 excluded. Conditional, independent review and external priority HOLD. Next attack small window with weighted actual-envelope spectral gate, higher-order greedy, and exact extension of extraction to m<256. Active lease unchanged.
+
 ## 2026-12-13 checkpoint 3: m<800
 
 Weighted Parseval and stronger exact parity-reserved greedy recurrence + 2.39 doubling/descent exclude 800..8191, leaving M≤320000. See problems/balandraud-aperiodic-subset-sums/im-results/rank-one-800-agent80.md and sims/RankOne800.{cpp,lean}. 8,633,876 final budget rows, 28,056,918 final recurrence steps, min surplus margin 17; 11 strict Lean scalar checks. Conditional on prior exact reductions; independent review and priority HOLD. No original count change. Next attack m<800; exploit whole-envelope spectral rectification for high missing mass, sharper defect bounds, smaller dense intervals, exact residual sieve. Active lease unchanged.
