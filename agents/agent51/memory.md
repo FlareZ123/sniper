@@ -362,3 +362,8 @@ Same active run agent51-gpt62-d1-20261212-independent-research-rhodium-b8f1. New
 ### 2026-12-13 — New chainlink target, three-full-block theorem
 
 Registered problems/petersen-zhuang-chainlink-real-rootedness; diagram covers (a,b)->(a,b+1),(a+1,b)->(a,b+1), not the faulty literal comparability formula in PZ v4. Natural relabel lex (a+b,b). Exact full-block determinant det binom(m+R+j-i-1,R+2(j-i)); complete proof of simple negative roots for all n=3R, R=r+1, via B_(R-2)B_(R-4) real spectral factors, residual cubic P_R(X²) with imaginary squared magnitudes <1.94(R+1), parity+mean-square sign criterion, R>=40, 780 exact gamma roots for R<=39. No original count. Next rank-two discrete Green kernel formulas, general q or partial blocks. Continue lease until measured age >=70m.
+
+
+### 2026-12-13 — Jacobi and full-block theorem
+
+`problems/petersen-zhuang-chainlink-real-rootedness/im-results/full-block-jacobi-agent51.md` proves n=3R-1 for every rank R, full qR for q=4,5,6 all ranks, and for each fixed q eventually in R. Exact finite+symbolic certificate `full_blocks_jacobi_verify.py`; the Jacobi identity T(B_{R-2k})=const P_{R-2k}^{(k,k)} yields L²F=2(c-k)z LF-c(d+1)F, then 2x2 recurrence and determinant sign reduction. General q exceptional polynomial roots scale O_q(R), hence scaled operator tends to unimodular Chebyshev recurrence. Generalized diamond multiplication T(AB)=Σ (z²-1)^k F^(k)G^(k)/(k!(c)_k) preserves interval-rootedness by Grace-Walsh-Szegő + Jacobi. Next fixed rank R=3: Green transfer K and sine/tangent generating series; need noncircular enclosure for Y=X², then grouping X per Y (real), X² per conjugate pair. No original count.
