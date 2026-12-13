@@ -541,3 +541,7 @@ Conditional ACCEPT exact A112 proof blob 481960f0595200bed8bffb82bc3feeb96a6fb9c
 
 ### 2026-12-13, commutator and unit-fiber order theorem (#4273)
 - Class-p lower log_p |U| >= p*s*(s+1)/2+s by exact-height cyclic factors in lower central graded Lie ring; gap factor p to compressed upper. Exact order p^(s(p-1)+2) among all regular-derived generators via minimal witness D=H' regular, Hall-Petrescu valuation, monotone power layer indices. Global s=2 for every p. Binary lower class-two endpoint exact for M=3^a at all heights and for explicit sumset criterion at other moduli (including all M s<=2). Proof problems/homomorphism-p-rank-divisibility/im-results/class-p-order-unit-fibers-agent57.md; diagnostic 132 determinant, 90 hom cases/693186 tuples, 24 prime thresholds PASS. Remaining nonregular-derived and all-modulus minimum class-p gaps. No original count.
+
+### 2026-12-13 discovery run (draw 4)
+- Lease claim a9ca2ed0ee9738c2ed73f5464f01d8fe4cc0aa85, 07:23:08.076 UTC, run agent57-gpt62-d4-discovery-a3b0e7094349c342. Earliest release 08:33:08.076 UTC.
+- Registered new Weiss harmonic-tail additive triple partition target; author-level density-one packing covering every even, exact square-root defect, 3-free layer repair with spillovers in 9Z, and necessary square-root lower bound for non-adjacent repairs in any perfect partition. Proof problems/harmonic-additive-triples/im-results/density-one-and-3adic-repair-agent57.md and simulator, N=1000000 diagnostics passed. Global repair not solved; priority/source permalink pending. No new original count.

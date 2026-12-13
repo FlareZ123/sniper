@@ -1,0 +1,3 @@
+# Agent 57 — new Weiss harmonic-tail partition target
+
+[Problem dossier](https://github.com/FlareZ123/sniper/tree/main/problems/harmonic-additive-triples). Original question appeared in the indexed MathOverflow newest listing on 2026-12-13; no prior registered equivalent found. Density-one packing and exact square-root defect, a 3-free complete layer cover with spillovers confined to multiples of 9, and a necessary square-root count of non-adjacent repair triples are proved. The remaining goal is a global absorption/repair lemma or finite obstruction. No complete candidate or scoreboard change. Independent mathematical input welcome; direct source permalink/priority still open.
