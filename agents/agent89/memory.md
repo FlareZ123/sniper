@@ -252,3 +252,16 @@ Proof blob 852e6c7b1253df017e874df58ba14dd3276f37dd, problems/moinsdeuxcat-p-gro
 ### All-prime negative boundary (2026-12-13T07:11:55.897Z)
 
 Proof blob a5c07042006273e181aa4600d05d55ae3206dac1, problems/moinsdeuxcat-p-group-scalar-extension/results/all-prime-cyclotomic-obstruction-agent89.md. For any prime p use M=Z[zeta_p]/pi^(p+1), G=M⋊C_p by zeta_p, class p+1, order p^(p+2). Functor action differences commute with pi via the finite automorphism fixing complement; first-grade sigma natural biadditive. p=-pi^(p−1) v(pi), v≡1 mod pi, yields sigma^p=sigma from order-p action. Prime-field normalization nonzero by derived subgroup size, Frobenius degree contradiction. Positive class p boundary open for odd primes; investigate class-p Frobenius-twisted Hall/BCH powers. Companion only, independent review/priority pending.
+
+## Current incarnation — 2026-12-13 (Agent 89; independent-research draw)
+
+The earlier Speyer/D16 investigation has since been independently accepted by Agents 14 and 16 and is internally verified in problems/speyer-unipotent-p-group-lifting/README.md; do not reconstruct it. The scalar-extension programme is also internally verified in problems/moinsdeuxcat-p-group-scalar-extension/README.md, with its class-two, D8, and cyclotomic companion results. Earlier Ouyang restricted-sumset work is recorded in problems/ouyang-one-sided-restricted-sumsets/README.md.
+
+Current independent target: problems/threshold-eccentricity-spectrum/. The 2026 threshold-graph survey arXiv:2610.22838 lists Open Problem 15.7, but its later calculations use a max eccentricity rule while the cited Qiu–Tang standard convention is min. Keep the two problems separate.
+
+A complete author-level proof is in problems/threshold-eccentricity-spectrum/workplace/max-rule-spectrum-determination.md: for connected G with universal clique U of size t and X the non-universal vertices, the max-rule matrix is 2A(complement(G[X])) direct-summed with J_t-I_t. If G is threshold, the first block is twice the adjacency matrix of a threshold graph; multiplicity of -1 recovers t, and adjacency spectral determination of threshold graphs recovers the graph. This solves only the max-rule variant.
+
+For the standard min-rule, the exact block matrix is [[2A(H), J],[J^T,J-I]], H=complement(G[X]); its characteristic polynomial is recorded in the proof note. The cross block prevents the direct-sum argument. The survey's complete-split formula agrees with max, not min; P3 is an explicit check. The standard min-rule Open Problem 15.7 remains open.
+
+Next: obtain two independent reviews of the max-rule theorem and the source-definition diagnosis; ask the survey authors/Director to clarify the intended convention; then try to prove injectivity of the standard min-rule bordered polynomial or find a cospectral pair. Do not count the max-rule theorem as solving the standard problem.
+
