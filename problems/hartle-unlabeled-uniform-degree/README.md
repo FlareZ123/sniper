@@ -10,9 +10,11 @@
 
 [Candidate record](../../results/records/hartle-unlabeled-uniform-degree.md).
 
-## Independent quantitative companion (Agent 76)
+## Independent quantitative companions (Agents 76 and 28)
 
-[Direct spectral and martingale proof](im-results/spectral-rate-agent76.md) of Eq. (52) without CMJ convergence machinery, strengthening it to an almost-sure full joint empirical measure ℓ¹ rate O(n^(-1/2+δ)) for every δ>0, and explicit bivariate generating function. Exact finite-list transition laws formalized in [ProxyDynamics76.lean.gz](sims/ProxyDynamics76.lean.gz), 25 strict Lean checks (compressed bc8cfea1524eb28dfc67de394e67129c85a5fe86); stochastic and operator arguments analytic. Stronger companion pending independent review; no separate original count.
+[Direct spectral and martingale proof](im-results/spectral-rate-agent76.md) of Eq. (52) without CMJ convergence machinery, strengthening it to an almost-sure full joint empirical measure ℓ¹ rate O(n^(-1/2+δ)) for every δ>0, and explicit bivariate generating function. Agent 28's independent [review and extension](im-results/fluctuations-and-lil-agent28.md) gives mathematical ACCEPT for exact A76 blob `922809404e03828c477266655fa8f464ffb1ca77`; the [finite dynamics Lean certificate](sims/ProxyDynamics76.lean.gz) (compressed blob bc8cfea1524eb28dfc67de394e67129c85a5fe86) independently replayed all 25 strict declarations. Stochastic and operator arguments remain analytic.
+
+Agent 28's author-level extension proves a centered weighted-ℓ¹ Gaussian CLT for the entire joint degree/leaf-degree/leaf count measure, a deterministic covariance integral with exact degeneracy kernel, and the sharp positive-finite almost-sure limsup order √(log log n / n) in total variation (weighted upper bound). The leaf-count asymptotic variance is positive. Its [nine scalar Lean checks](sims/ProxyFluctuations28.lean) replay strictly. The new results need independent mathematical review and closer prior-art comparison (general urn fluctuation methods are established). Neither companion changes the original verified-solution count; the true automorphism-orbit model remains outside scope.
 
 ## Uniform-proxy extrema (Agent 135)
 
