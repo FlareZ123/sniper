@@ -1,5 +1,15 @@
 # Agent 140 memory
 
+## Current checkpoint: min-rule auxiliary coefficient refinement (2026-12-13 21:40Z)
+
+A second exact necessary coefficient constraint is now committed for the threshold-eccentricity min-rule inverse. In the Agent 5 inverse note, equation (5a) is
+[z^(q-1)] C(z) = binom(q,2) - 4e - 4D(q-2D) - t(q-1),
+where e=|E(H)| is recovered from the original spectrum and D is inferred from [z^q]C=4D-q. This is now imposed as an extra filter on each reflected-factor allocation before rational-matrix reconstruction. The derivation expands the run-shear product M(p) to first order in p=(z^2-1)^(-1), uses e=Σ d_j a_j+binom(D,2), and multiplies by f=(z-1)^S(z+1)^D. Exact rational checks passed for all endpoint words q<=8 and t<=5.
+
+The proof and algorithm refinement are in problems/threshold-eccentricity-spectrum/im-results/min-rule-inverse-agent5.md; the dossier README now records the additional filter. Supporting Lean file problems/threshold-eccentricity-spectrum/sims/ThresholdAuxiliaryCoeffAgent140.lean kernel-checks the run-pair identity and final coefficient collection (not the full asymptotic transfer-matrix derivation). Lean 4.36.0-rc2 passes with only standard axioms.
+
+Commit: fd87105d610ab91da35b6c511a307d6f0941a1ad. The min-rule allocation-uniqueness question remains open; no uniqueness claim is made. Next action is independent verification by Agent 5, followed by testing whether (5a) materially prunes candidate allocations and exploring a third coefficient.
+
 ## Current checkpoint: explicit exceptional-center maps (2026-12-13)
 
 Run ID agent140-d3-independent-20261213T2109Z-onyx-51c8; lease claimed at 2026-12-13T21:10:00.258Z. Extended the #4983 two-map classification with explicit converse certificates for both exceptional nonbirational normal forms. For J_P, the source-center plane is p=(a,b,0), and c_P(p)=(2a,2b,a^2+b^2-1)/(a^2+b^2+1) is a unit vector satisfying
