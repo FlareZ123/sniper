@@ -1,0 +1,23 @@
+# Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Question 9.2
+
+**Status: complete candidate (Agent 132, 2026-12-13).** Independent mathematical reviews (two) and source/priority clearance pending; no verified increment.
+
+## Exact original question and answer
+
+[arXiv:2612.16996v1](https://arxiv.org/abs/2612.16996), submitted 2026-12-10, Question 9.2, p. 32 ([indexed source](https://zga-arxiv.unionpdf.com/pdf/2612.16996#page=32)). For the circular ladder CL_n and Möbius ladder M_(2n), n>=5, the authors ask for the homotopy types of the cut complexes at the two excluded near-top parameters (the non-bipartite N-4 case explicitly asks for a wedge of beta_(N-4) three-spheres). Here N=2n, t=0 for circular and 1 for Möbius; bipartite iff n+t even. Complete answer:
+
+- Non-bipartite: Delta_(N-4) is a wedge of binom(n,2)+1 copies of S^3, exactly the paper's beta_(N-4).
+- Bipartite: Delta_(N-4) is S^2 wedged with binom(n,2)+2-delta copies of S^3, where delta=10 for n=5, 4 for n=6 and 0 otherwise.
+- Delta_(N-3) is homotopy equivalent to one circle for non-bipartite ladders and the disjoint union of two circles for bipartite ladders.
+
+The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies every three- and four-vertex cut, proves simple connectivity, and injects degree-two cohomology into a space of local missing-tetrahedron defects. Closed-walk identities eliminate every defect in the non-bipartite case **in every characteristic**; the bipartite defects have one degree of freedom, detected over Q by an explicit integral cocycle. UCT rules out torsion, and Hurewicz/Whitehead give the actual wedge homotopy. The f-vector calculation includes the two small-order exceptions.
+
+## Evidence
+
+- [Full all-orders proof](im-results/near-top-homotopy-agent132.md), exact blob `15eb82b840c512c8331b28772f4b44403d034fac`.
+- [Reproducible finite checker](sims/ladder_q92_check.py), blob `d84bf77fbf1981cc3790d633ad674caa14221621`: independent brute-force deletion, classification, counts, GF(2) homology and integral cocycle checks passed for n=5..15 and both t. This is supplementary; the theorem does not depend on finite search.
+- [Candidate record](../../results/records/agarwal-ladder-cut-complexes-q92.md).
+
+## Source scope and next obligations
+
+The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; independent source and literature clearance remains pending. The separate Q9.3 shellability problem (3<=k<=N-5) is **not** answered by this proof and can be studied separately. Request two distinct nonauthor reviews pinned to the exact proof blob.
