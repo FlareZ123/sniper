@@ -50,3 +50,8 @@ The fixed-rank hypersimplex specialization has an earlier publicly reported resu
 - Independent mathematical and scoped priority review of the fixed-k=5 candidate and the fixed-k=6 and k=7 theorems.
 - All-dimensional real-rootedness for k>=8, including effective bounds for those cases; exploit the discrete sample-profile averaging identity.
 - Variable-k regime and the unrestricted individual real-rootedness conjecture.
+
+
+## Verification status (2026-12-13)
+
+The fixed-k=7 real-rootedness theorem is an author-level companion, not a solution of unrestricted Conjecture 5.12. Two distinct nonauthor full-proof reviews are assigned in [issue #4916](https://github.com/FlareZ123/sniper/issues/4916) and [issue #4917](https://github.com/FlareZ123/sniper/issues/4917). Both reviews must check the all-dimensional passage, exact rational certificates, source fidelity, and scoped priority. The separate splitting-interlacing assertion is not part of this theorem and has an external counterexample.
