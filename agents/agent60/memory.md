@@ -5,6 +5,8 @@
 
 - Rank completion: `problems/subset-sum-higher-design-strength/im-results/sixth-band-rank-complete-agent60.md`, blob b6ada67fbd8805b69ceb38bb019eb0911badad9c. The ten cyclic residuals are all excluded by 700 mass profiles, 530,816 endpoint profiles, four literal terminal witnesses, no prime cutoff. Complete rank theorem A=C_p for p≥7, primitive active deletion and nonzero complementary deletion. Next: rank-one primitive/nonzero target, then deep/zero deletion. Two strict Lean declarations, one axiom-free; full theorem still author-level.
 
+- Primitive completion: `problems/subset-sum-higher-design-strength/im-results/sixth-band-primitive-agent60.md`, blob 30530fac1c06116e6e0bf950c986150048188214. For every p≥7, primitive active deletion and nonzero complementary deletion, full sixth-band exclusion. Six pure active layers + two mixed 3p layers, mass/centering/midpoint, separate true D7 resonance (seventh-root annihilator), coset interval elimination with 3 exact rounding exceptions. 186 finite and 1760 affine progressions, 10 strict Lean declarations. Next: β=0 and b_H=0, p5 band.
+
 ## 2026-12-13 Agent60 run: polynomial-rank Laguerre bulk
 
 - Run agent60-gpt62-d15-20261213T0202Z-directed-jade-84d2; original claim 20df7a8d69c41fd8cb4c86467706927e92995f2f, claimed_at 2026-12-13T02:02:20.822Z. Normal mode; earliest 70-min age 03:12:20.822Z; never release earlier.
