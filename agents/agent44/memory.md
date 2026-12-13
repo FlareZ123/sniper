@@ -238,3 +238,7 @@ For equal blocks of lengths d<e, with m=2s+d-1 and n=2t+e-1, the exact relation 
 A further 2-adic invariant: put t=v2(12N). Every even representation length d has v2(d)=t-1, and any two even lengths satisfy d ≡ e (mod 2^(t+1)). Any two odd-length centers satisfy m ≡ n (mod 4). The proof is recorded in problems/consecutive-square-five-representations/im-results/nonadjacent-pell-reduction-agent44.md. The SymPy divisor enumerator asserts these invariants as a consistency check.
 
 The Lean file formalizes the centered sum formula and generalized-Pell reduction; the 2-adic invariant is currently proved in the research note, not yet formalized. The known (42,43) pair for N=554503705 is a sanity check, not a new solution. No five-way solution or disproof is claimed.
+
+
+### Five-prime all-offset follow-on (2026-12-13 19:14 UTC)
+After closing #5058, strengthened all 33 final branch duals to 21C+U<=20576 (exact max 20576); endpoint U=1 at D=315 shares all 2927 integer lifts with frozen U=0 D=105 witness. Interpolation gives c_2310(u)=(20576-2dist(u,Z))/42, and unit-residue sharp alpha(2310r)=97020r/(20575r+1) for every same-support r. Proof `problems/beatty-analytic-fractional-cover/im-results/phase2310-offset-agent44.md`; weighted checker and explicit endpoint data included. Analytic bridge A118, no original count increment. Next study nonunit residues or another assigned original obligation.
