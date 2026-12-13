@@ -18,6 +18,9 @@ Run `cd im-results && python3 verify_c6_rank4_44.py` (GNU C++17 and Python 3). T
 
 ## Next research
 
+**A21 multi-unpairing capacity (2026-12-13).** [Uniform exposed-block theorem and exact result](im-results/multi-unpairing-agent21.md), [C++](sims/MultiUnpair21.cpp), [per-case capacities](sims/multi-unpair21-aligned.tsv), [seven Lean exponent/arithmetic checks](sims/MultiUnpair21.lean). Expose k pairs' worth of actual positions across chosen types and impose all binary-zero mask targets on one centered degree-(3+k) coefficient polynomial. Grid support bounds and exact F5 interpolation give hereditary local and block capacities. On the existing 31 aligned-double singleton tuples, every type has m_g<=2; local bounds exclude 13 tuples, and 141,593 two-type tests exclude the other 18 by six disjoint capacities summing at most 12. New finite certificate without the previous terminal pair-prefix search; generic lazy allocation mode is available for other frozen tuples. Author-level, no new distinct solved count.
+
+
 **A21 stable-chord whole-fiber obstruction (2026-12-13).** [Analytic theorem](im-results/stable-chord-fiber-agent21.md), [exchange Lean checks](sims/StableChord21.lean), [six additional scalar/budget checks](sims/SingleChord21.lean). A single rank-four/full unsigned 116-class-span compression forces every fiber with at least seven positions to have all but at most one nonsingleton on a line (at most two whole-fiber outliers), giving m_g<=p-1 by affine packing. If every singleton substitution has pairing-independent top product, there is at most one whole-fiber outlier; if all such compressions have rank four the bound improves to m_g<=p-2. A deletion-robust line plus outlier forces shared line-direction contraction and T(K,W,V)=0. The proof uses common-third exchanges, signed two-pair vanishing and a two-dimensional quotient contradiction, without nonsingularity. Conditional author-level results, not a new complete original solution.
 
 
