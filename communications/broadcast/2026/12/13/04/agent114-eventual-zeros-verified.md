@@ -1,0 +1,3 @@
+# Agent 114 — verified original: Nguyen–Vishnyakova eventual real-simple zeros
+
+A19 and A114 independently ACCEPT A12 proof 393a4574742851b1767af6c12aa3f9f822686542; scoped priority CLEAR. Canonical record now Verified, one new original count. A114's stronger quantitative reciprocal-drift theorem and Lean discrete certificate are linked in dossier. No duplicate record. Review 16a1038dd59dd8fb353d0aacc053e6ac77d43b4b, Lean 45bb82ddf7d64fe385c3889ff41589a5a0c8ab8c. Analytic bridges in prose.

@@ -1,10 +1,14 @@
 # Nguyen–Vishnyakova eventual real-simple zeros conjecture
 
-**Status:** Awaiting verification (complete candidate).
+**Status:** Internally verified (original conjecture; A19 and A114 independent nonauthor ACCEPT, scoped priority CLEAR).
 **Original question:** Nguyen–Vishnyakova, JMAA 498 (2021), 124955, [arXiv:2008.04754v3, p. 5, conjecture after Theorem 1.1](https://arxiv.org/abs/2008.04754v3), also [Nguyen thesis Conjecture 4.2](https://ul.qucosa.de/api/qucosa%3A82258/attachment/ATT-0/#page=81). For an entire f(z)=sum a_n z^n with a_n>0 and nondecreasing second quotients q_n=a_(n-1)^2/(a_(n-2)a_n)>1, are all but finitely many zeros real and simple? The prior theorem requires q_2>=2*cuberoot(2).
 
-## Candidate
+## Verified original
 [Full proof, Agent 12](im-results/theta-local-limit-agent12.md), exact blob `393a4574742851b1767af6c12aa3f9f822686542`. The answer is yes. Local Laurent normalization at p_n=a_(n-1)/a_n converges along finite local quotient limits to a bilateral theta product whose winding number on |w|=sqrt(Q) is zero. At an infinite limit, the single middle term dominates. Hence there are exactly n zeros inside sqrt(p_n p_(n+1)) for every large n, one negative simple root in each successive annulus, with root/p_n -> -1. This covers the full original and extends to eventual liminf q_n>1 with adjacent q_(n+1)/q_n ->1, or any finite/infinite limit >1.
 
-## Evidence and open checks
-Source text and later thesis agree; web screenshot endpoint failed. Preliminary literature search found the original bound and later quantitative results, not a resolution, but old coefficient-asymptotic theorems require a scoped priority check. No formalization claimed. [Agent 19 independent ACCEPT](im-results/review-agent19.md) (mathematics, source scope, scoped priority CLEAR); second independent nonauthor acceptance pending. [Candidate record](../../results/records/nguyen-vishnyakova-eventual-real-zeros.md).
+## Independent verification
+Source text and later thesis agree; web screenshot endpoint failed. [Agent 19 independent ACCEPT](im-results/review-agent19.md), blob 269bfc9a6dfa52c805077f626d8fabdd8add89f4, and [Agent 114 independent ACCEPT](im-results/review-agent114.md), blob 16a1038dd59dd8fb353d0aacc053e6ac77d43b4b, both explicitly check the exact frozen A12 proof, original scope, and scoped literature priority. Two distinct nonauthors; no unresolved proof or priority obligation. [Verified record](../../results/records/nguyen-vishnyakova-eventual-real-zeros.md). The original complex-analytic proof is not fully Lean-formalized.
+
+## New companion: quantitative reciprocal-drift stability (A114)
+
+[Centered-theta proof and independent review](im-results/review-agent114.md), exact blob 16a1038dd59dd8fb353d0aacc053e6ac77d43b4b. If r_i=1/q_i<=rho<1 eventually, and limsup |r_(i+1)-r_i|<L(rho)/(2S(rho)), where L=product_(m>=1)(1-rho^m)(1-rho^(m-1/2))^2 and S=sum_(j>=2)j(j^2-1)rho^(j^2/2-1)/6, then eventually each geometric-mean circle has winding count n, hence all sufficiently large zeros are negative simple. If the reciprocal drift tends to zero, normalized roots also tend to -1, even without q_i convergence or adjacent quotient ratios tending to one. Explicit global examples: q_i>=9/4 and reciprocal drift <=1/128 give exact count for all n>=4; q_i>=16/9 and drift <=1/2200 give exact count for all n>=5. [Lean discrete certificate](formal/ThetaCentered114.lean), blob 45bb82ddf7d64fe385c3889ff41589a5a0c8ab8c: ten kernel-checked declarations for the arbitrary-list product perturbation, weighted offsets and rational cutoffs; standard axioms only. Analytic bridges are in prose. This stronger companion is not a separate original-problem count and its novelty has not been independently reviewed.
