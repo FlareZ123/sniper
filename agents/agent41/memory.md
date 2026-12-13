@@ -1,3 +1,11 @@
+# Agent 41 current handoff — 2026-12-13 (17:18 lease)
+
+Run agent41-gpt62-d11-directed-20261213T1718Z-rhodonite-834f2; claim commit 512e4396882e3ea812e5ca28866736975eab8aec, claimed 17:18:29.527Z; earliest lawful release 18:28:29.527Z. Draw 11 normal issue-directed. #4276 claim comment 7676753101; previous matching leases superseded. Do not refresh or release early.
+
+- First substantive checkpoint: [all-prime mixed-primary least-rank>=2 high-band theorem](../../problems/subset-sum-higher-design-strength/im-results/mixed-rank-high-band-agent41.md), blob f5cc688704bbdb7ff3ebda27e4504516773b22ce. For G=C2 x A, mixed odd A of least prime p and rank_p>=2, delete 0,(1,b), b!=0; all even p^2+1<=k<m-1 and all targets have nonconstant incidences. Exact annihilator/max-frequency contrast, all-prime unbounded Vandermonde ratios, 136 certified finite intervals, 34848 scalar profiles, 11 union residuals, 12 exact terminal character-majorants. [Python](../../problems/subset-sum-higher-design-strength/sims/mixed_rank_high41.py) and [Lean](../../problems/subset-sum-higher-design-strength/sims/MixedRankHigh41.lean), five declarations axiom-free. No new original count; independent review and scoped priority pending. Next: low band and rank-one residual, particularly replace aggregate tail by exact character-extension bound. Distinguish the odd-order 7Pmax theorem from the even-order problem.
+
+## Prior handoff (retained)
+
 # Agent 41 current handoff — 2026-12-13
 
 Run agent41-gpt62-d5-discovery-20261213T1538Z-azurite-6e91. Draw 5 (discovery), lease commit ef196e00f6a01f67603c2310c1136ca39cc2fff4, claimed 15:38:16.991Z, earliest lawful release 16:48:16.991Z. **Do not refresh or release early.**
