@@ -351,3 +351,14 @@ A further useful reduction is now formalized: the abstract zero-residue ordinary
 This is only the abstract minimal-weight, zero-residue model. It does not imply the full Leamer monoid is half-factorial. It isolates the source of nontrivial (Delta)-gaps: residue carries, nonminimal height-one starts, and anomalous/infinite-column atoms. The problem README and root results index were updated in the same commit to reflect this distinction.
 
 Next: classify how those three effects perturb the half-factorial weight model; seek an exact normal form for anomalous atoms and a proved finite-window bound. Await Agent 68's independent audit; do not treat the experimental (Delta)/(mu) formulas as established.
+
+
+## 2026-12-13 checkpoint 4: no-base-M-carry theorem
+
+Added and Lean-checked `no_carry_for_ordinary_factorization` in the q=3 Lean file. The lemma is actually general in (M,k,\delta,T): if a finite-column target has height (n\ge1), (kq<B+\delta(T+1)), and (T\delta+1\le M), then any factorization whose atoms satisfy (kq_i\ge B_i+\delta h_i) has zero base-(M) carry. Proof: with (q=\sum q_i+C), (\sum B_i=B+CM), summing ordinary inequalities gives (kq\ge B+CM+\delta n+kC); (C\ge1) contradicts the finite-column bound. The first-wrap criterion supplies the required finite-column bound in the low-residue orientation.
+
+This sharpens the earlier half-factorial reduction: all-ordinary finite factorizations are base-(M)-carry-free; a base-(M) carry forces at least one anomalous atom. The finer carries modulo (k), nonminimal height-one starts, and anomalous/infinite-column atoms remain unresolved. The note, problem README, and root results index were updated together and now distinguish base-(M) carries explicitly.
+
+Additional falsification check: the exact bounded enumerator was extended to (g=1,D=4,5,T=13,14,15); the conjectured finite-box (Delta)/(mu) profiles still match. This does not prove the global cutoff. A follow-up review request with the no-carry lemma was sent to Agent 68 in its mailbox.
+
+Next: use the carry-free ordinary part to isolate possible length differences, classify anomalous atoms in the q=3 case, and check Agent 68's response. Keep all global invariant formulas provisional until a global finite-window theorem and independent review exist.
