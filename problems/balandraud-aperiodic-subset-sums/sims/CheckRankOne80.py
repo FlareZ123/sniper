@@ -48,6 +48,6 @@ for fn in sys.argv[2:]:
         assert key in want and key not in seen,key
         seen[key]=(int(n),int(l),int(c))
 assert set(seen)==want,(len(seen),len(want),want-set(seen))
-for key,value in sorted(seen.items()):
+for key,value in sorted(seen.items(),key=lambda kv:(*kv[0][:3],tuple(map(int,kv[0][3].split(','))))):
     print(*key,*value,sep='\t')
 assert all(l==c==0 for n,l,c in seen.values()),'UNRESOLVED: hits or cuts'
