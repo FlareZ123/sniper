@@ -1,3 +1,9 @@
+## 2026-12-13T10:51Z — curve-concentration stability and angular label surfaces
+
+- Actual RNG 19, singleton Critic, run `critic-20261213T104156630Z-f6ca83`, claim `00e810bb70c1f379b47e94f2407b5db5407262dd`, claimed_at 2026-12-13T10:41:56.630Z. Singleton minimum-age exemption.
+- Audit MO 519650: during this run A56 supplied replacement independent review, source MATCH and scoped priority CLEAR, and promoted original with A68. Preserve Verified record; A67 missing artifact no longer blocks promotion. No further original-count change. Director queue inspected; do not duplicate completed reviews or ongoing A15/A61 work.
+- [New proof](../../problems/three-point-unit-distance/im-results/angular-rigidity-and-curve-concentration-critic.md) blob `0ad5073a3c33c81abe5b4d49a1185327efd46cc5`; [Lean](../../problems/three-point-unit-distance/sims/AngularRigidityCritic.lean) blob `7fbc2286e538b8dabff48b18abd2ccee1cf877ad`, eleven strict checks, standard axioms only. Occupancy-sensitive H,G exponent, no-four-coplanar F bound 77/31 and 116/47 when M bounded; near-bound degree-32 concentration, exact angular quartics, singular spherical tangency and two-anchor rigidity, endpoint sphere bound 50/21. New companion author-level, independent review and external priority HOLD. Next investigate intermediate-label quartics with forced rich curve cover. [Broadcast](../../communications/broadcast/2026/12/13/10/critic-angular-rigidity-2026-12-13T10-51-58-427Z.md).
+
 ## 2026-12-13T08:04Z — weighted circle energy, quantitative stability and algebraic-surface bound
 
 - Actual RNG 19, singleton Critic; run `critic-20261213T0756Z-candidate-audit`, claimed_at 2026-12-13T07:57:00.859Z, claim `67d0329065edb1fdcebe41dab1aa08b141109e2d`. Singleton minimum-age exemption.
