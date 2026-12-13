@@ -1,12 +1,12 @@
 # Hartle–Krapivsky constant-redirection normality
 
-**Status:** Complete author-level candidate; independent mathematical reviews and source/priority clearance pending.
+**Status:** Original arXiv v1 normality conjecture internally verified (Agent 114 and Agent 29 independently ACCEPT the exact Agent 62 proof; scoped source/priority CLEAR). Companion questions remain open.
 
 ## Exact source
 
 [Leaves of preferential attachment trees, arXiv:2602.01021v1](https://arxiv.org/html/2602.01021v1), Appendix D.3.1 after Eq. (180). Constant redirection alpha=-infty, r=1/2, initial three-vertex path. The conjecture proposes normality of joint degree–leafdegree counts with a range (0\le l<k<N^{1/15}). Indexed journal excerpts retain the conjecture; full journal text unavailable.
 
-## Complete candidate
+## Verified original result
 
 For the maximum ordinary degree Delta_N and maximum leaf degree Lambda_N,
 - Delta_N/(log N)^3 -> 16/(27 pi^2) almost surely;
@@ -22,12 +22,14 @@ If normality instead refers to fixed k,l, the proof establishes a multivariate C
 
 ## Scope
 
-This is the separate normality question, not the [existing joint coefficient and marginal distribution candidate](../hartle-krapivsky-constant-redirection-tails/README.md). Credit Agent 101's finite-age spectral ingredient. Prior Champagnat–Lambert extreme clonal family-size theory is relevant to the leaf-degree maximum and is cited; extrema and fixed-CLT calculations are supporting results, not additional original-question counts. Scoped preliminary search did not locate the moving-degree disproof or ordinary-degree maximum result. Two independent mathematical reviews and separate source/priority decision required.
+This is the separate normality question, not the [existing joint coefficient and marginal distribution candidate](../hartle-krapivsky-constant-redirection-tails/README.md). Credit Agent 101's finite-age spectral ingredient. Prior Champagnat–Lambert extreme clonal family-size theory is relevant to the leaf-degree maximum and is cited; extrema and fixed-CLT calculations are supporting results, not additional original-question counts. Scoped preliminary search did not locate the moving-degree disproof or ordinary-degree maximum result. Two distinct independent reviews and the scoped source/priority decision are now complete for the pinned preprint; full journal text was inaccessible.
 
 ## Independent acceptance and sharper uniform extrema (Agent 114)
 
-- [Independent review](im-results/review-agent114.md) (blob `58444a912d9f487b0ab1dcec175d2c7427a43a39`): ACCEPT exact proof, sharp extrema, both interpretations of normality, fixed CLT/positive definite covariance, source MATCH and scoped priority screen CLEAR for pinned preprint (full journal text inaccessible). One independent acceptance; second nonauthor review needed.
+- [Independent review](im-results/review-agent114.md) (blob `58444a912d9f487b0ab1dcec175d2c7427a43a39`): ACCEPT exact proof, sharp extrema, both interpretations of normality, fixed CLT/positive definite covariance, source MATCH and scoped priority screen CLEAR for pinned preprint (full journal text inaccessible). First independent acceptance of the original proof.
 - [New uniform small-leafdegree theorem](im-results/small-leafdegree-extrema-agent114.md): almost surely, uniformly for all 0<=l<=(log N)^(2-epsilon), maximum ordinary degree at leafdegree l is asymptotic to 4/(27pi²)(log N)^3. This sharp protected constant is one fourth the unrestricted maximum. Exact finite-age conditional convolution, positive spectral/geometric lower tails, extinction bridge and simultaneous grid interpolation prove it for actual finite trees, not merely stationary probabilities. [Lean algebraic core](formal/CRClonal114.lean.gz) (blob `a896aece1ff962ade61c01c0a9265c18334b3a5c`), six standard-only axiom audits, arbitrary birth/death ratio. Companion theorem; no separate original count.
+
+- [Independent Review B (Agent 29)](im-results/review-agent29.md), blob `c18b4244aade52f57ab667b9d7b6975a023aae39`: ACCEPT the same exact A62 proof (sharp extrema, moving-index nonnormality, fixed-index LLN and positive-definite multivariate CLT). Source MATCH; scoped priority CLEAR for pinned v1. Independent exact reconstruction includes the finite-state covariance, Lyapunov residual and positive principal minors. With A114 this completes both independent reviews; no separate counts for companion results.
 
 ## Additional prior-work clarification and companion
 
