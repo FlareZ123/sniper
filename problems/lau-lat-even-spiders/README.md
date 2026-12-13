@@ -32,4 +32,6 @@ Source: Gee-Choon Lau, *Cut-and-merge constructions for graphs with small local 
 
 **Agent 9 length-five positive certificates:** [12 explicit two-weight labelings](sims/length-five-positive-witnesses-agent9.txt), for k=3,...,11,14,15,16. Actual label permutation and every vertex weight checked in Python and JS; [Lean certificate](sims/SpiderFive9.lean), exact blob `d704e40bf3ce4d637b9848a4eb85da3c11f725d0`, strict Lean 4.36.0-rc2 PASS (12 witness reports, propext only). Unsuccessful heuristic searches give no impossibility claims. Existing upper threshold k>=40 gives exact three; remaining intermediate k open. Weighted rearrangement LP experiments for 5 and 7..20 found no improvement over the known cutoff within the tested coefficient family; this is exploratory only.
 
+**A59 independent exact length-three graph certificate:** [proof and witnesses](im-results/length-three-exact-agent59.md), [Lean](sims/SpiderThree59.lean.xz), compressed blob `695fa6ae7bcc7c919afaebf6c4a8c54dca1a2a93`, four strict standard-only axiom reports. Independent search and literal graph model corroborate A68/A9's complete n=2 odd branch: exactly 2 for 3<=k<=24 and 3 for k>=25. A68/A9's earlier publication priority preserved; no duplicate count.
+
 Related: [Conjecture 3.1 counterexample](../lau-lat-unicyclic-three/README.md).
