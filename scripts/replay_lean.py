@@ -76,6 +76,41 @@ def sources():
                    if p.startswith("problems/") and p.endswith(".lean")})
 
 
+def _path_preview(path):
+    """Bound diagnostic output and escape newlines/control characters."""
+    return repr(path if len(path) <= 240 else path[:240] + "...")
+
+
+def missing_source_message(available, missing):
+    """Exact-path failure; bounded hints never substitute or select a source."""
+    first = missing[0]
+    shown = ", ".join(_path_preview(path) for path in missing[:4])
+    if len(missing) > 4:
+        shown += f" (+{len(missing) - 4} more)"
+    message = "requested Lean source(s) not tracked at this checkout: " + shown
+    parts = first.split("/")
+    if len(parts) >= 3 and parts[0] == "problems" and parts[1] not in {"", ".", ".."}:
+        prefix = f"problems/{parts[1]}/"
+        leaf = parts[-1].casefold()
+        parent = first.rpartition("/")[0]
+        nearby = [
+            p for p in available if p.startswith(prefix)
+            and (p.rsplit("/", 1)[-1].casefold() == leaf or p.rpartition("/")[0] == parent)
+        ]
+        nearby.sort(key=lambda p: (p.rsplit("/", 1)[-1].casefold() != leaf, p))
+        if nearby:
+            message += "; nearby tracked paths (hints only): " + ", ".join(
+                _path_preview(p) for p in nearby[:6]
+            )
+            if len(nearby) > 6:
+                message += f" (+{len(nearby) - 6} more)"
+        message += "; inspect --list --problem " + _path_preview(parts[1])
+    message += "; confirm the exact revision and publish missing evidence before retrying"
+    if first.endswith(".lean.gz"):
+        message += "; ordinary replay selects .lean only; use a pinned named or inventory audit for .lean.gz"
+    return message
+
+
 def select_sources(available, *, files=(), problem=None, all_files=False, listing=False, max_files=None):
     """Select exact tracked sources; problem IDs never act as glob patterns."""
     if problem is not None and (not problem or "/" in problem or "\\" in problem or problem in {".", ".."}):
@@ -91,7 +126,13 @@ def select_sources(available, *, files=(), problem=None, all_files=False, listin
         selected = list(available)
     else:
         selected = list(dict.fromkeys(files))
-    if (not selected and (not listing or problem is not None)) or not set(selected) <= set(available):
+    available_set = set(available)
+    missing = [path for path in selected if path not in available_set]
+    if missing:
+        raise ValueError(missing_source_message(available, missing))
+    if not selected and (not listing or problem is not None):
+        if problem is not None:
+            raise ValueError("no tracked .lean sources for exact problem " + _path_preview(problem))
         raise ValueError("select at least one tracked path from --list, --all, or --problem")
     if max_files is not None and (max_files <= 0 or len(selected) > max_files):
         raise ValueError(f"--max-files must be positive and cover all {len(selected)} selected files")
@@ -309,6 +350,8 @@ def main():
     parser.add_argument("files", nargs="*", help="exact tracked paths from --list")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--list", action="store_true")
+    group.add_argument("--select-only", action="store_true",
+                       help="validate explicit paths or --problem and print selection; do not invoke Lean")
     group.add_argument("--all", action="store_true")
     parser.add_argument("--problem", help="exact problem directory name; may be combined with --list")
     group.add_argument("--bundle", type=Path, help="verified connector bundle; no checkout needed")
@@ -331,7 +374,7 @@ def main():
             selected = select_sources(available_sources, all_files=True, max_files=args.max_files)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
-    if args.list:
+    if args.list or args.select_only:
         print("\n".join(selected))
         return 0
     if args.timeout <= 0 or args.out is None:

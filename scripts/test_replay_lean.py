@@ -1,5 +1,7 @@
 """Regression tests for exact Lean replay selection and durable manifests."""
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -34,6 +36,45 @@ class SourceSelectionTests(unittest.TestCase):
             select_sources(PATHS, files=["problems/a/Untracked.lean"])
         with self.assertRaises(ValueError):
             select_sources(PATHS)
+
+    def test_missing_source_names_revision_failure_and_bounded_hints(self):
+        missing = "problems/a/im-results/one.lean"
+        extra = [f"problems/a/im-results/N{i}.lean" for i in range(12)]
+        with self.assertRaises(ValueError) as caught:
+            select_sources(PATHS + extra, files=[missing])
+        message = str(caught.exception)
+        self.assertIn("not tracked at this checkout", message)
+        self.assertIn(repr(missing), message)
+        self.assertIn(repr(PATHS[0]), message)  # basename hint across subdirectories
+        self.assertNotIn(PATHS[2], message)  # a-other is not a
+        self.assertNotIn(PATHS[3], message)
+        self.assertIn("(+8 more)", message)
+        self.assertIn("hints only", message)
+        self.assertIn("--list --problem 'a'", message)
+        with self.assertRaisesRegex(ValueError, "ordinary replay selects"):
+            select_sources(PATHS, files=["problems/a/One.lean.gz"])
+        with self.assertRaisesRegex(ValueError, "no tracked \\.lean sources"):
+            select_sources(PATHS, problem="missing")
+
+    def test_selection_only_never_invokes_lean(self):
+        with patch.object(runner, "sources", return_value=PATHS), \
+                patch.object(runner.subprocess, "check_output",
+                             side_effect=AssertionError("Lean must not run")), \
+                patch("sys.argv", ["replay_lean.py", "--select-only", "--max-files", "4", "--", PATHS[0]]):
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(runner.main(), 0)
+            self.assertEqual(output.getvalue(), PATHS[0] + "\n")
+        with patch.object(runner, "sources", return_value=PATHS), \
+                patch.object(runner.subprocess, "check_output",
+                             side_effect=AssertionError("Lean must not run")), \
+                patch("sys.argv", ["replay_lean.py", "--select-only", "--", "problems/a/Missing.lean"]):
+            error = io.StringIO()
+            with redirect_stderr(error), self.assertRaises(SystemExit) as caught:
+                runner.main()
+            self.assertEqual(caught.exception.code, 2)
+            self.assertIn("problems/a/Missing.lean", error.getvalue())
+            self.assertIn("not tracked at this checkout", error.getvalue())
 
     def test_bound_never_silently_truncates(self):
         self.assertEqual(select_sources(PATHS, problem="a", max_files=2), PATHS[:2])

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: Exact problem-local .lean path, or .lean.gz for single named/strict/inventory audits
+        description: Exact tracked problem-local .lean path at dispatch checkout (or .lean.gz for pinned named/strict/inventory audits)
         required: false
         type: string
         default: problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean
@@ -113,12 +113,11 @@ jobs:
               --revision="$LEAN_AUDIT_REVISION" --declarations="$LEAN_AUDIT_DECLARATIONS" \
               --allowed="$LEAN_AUDIT_ALLOW" --statements-json="$LEAN_AUDIT_STATEMENTS" "${subset_args[@]}" --fetch-missing --out "$RUNNER_TEMP/lean-audit-input"
           elif [[ -n "$LEAN_PROBLEM" ]]; then
+            echo "Lean replay checkout: $(git rev-parse HEAD)"
             python3 scripts/replay_lean.py --list --problem "$LEAN_PROBLEM" --max-files 4 > "$RUNNER_TEMP/lean-selected.txt"
           else
-            python3 scripts/replay_lean.py --list > "$RUNNER_TEMP/lean-sources.txt"
-            test -n "$LEAN_SOURCE"
-            grep -Fxq -- "$LEAN_SOURCE" "$RUNNER_TEMP/lean-sources.txt"
-            printf '%s\n' "$LEAN_SOURCE" > "$RUNNER_TEMP/lean-selected.txt"
+            echo "Lean replay checkout: $(git rev-parse HEAD)"
+            python3 scripts/replay_lean.py --select-only --max-files 4 -- "$LEAN_SOURCE" > "$RUNNER_TEMP/lean-selected.txt"
           fi
       - name: Install pinned official Lean distribution
         run: |

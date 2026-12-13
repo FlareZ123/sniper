@@ -129,7 +129,7 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 ## Formal verification replay
 
-[Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.
+[Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests; validate exact tracked selections without installing Lean or dispatching CI. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.
 
 ### Named Lean declaration and axiom audit
 
