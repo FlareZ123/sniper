@@ -107,6 +107,22 @@ The substitutions cover the full feasible domain, not a sampled subset. In the f
 
 The argument applies with either class chosen, so both induced class complements are connected. A connected 1-regular graph is (K_2); that would force zero internal degree in the corresponding base class, already excluded by A8. Thus each complement degree is at least two.
 
+## Additional quantitative corollary: edge expansion
+
+The displayed spectral gate immediately yields a simpler explicit lower bound. Put (A=Q_{ii}-XU). The scalar certificate gives (AL<1); also (U,L,c_i>0). For any unit (x\perp\mathbf1), the gate gives
+[
+(A+U\gamma)(L-c_i\gamma)\ge1,qquad 0<L-c_i\gamma\le L.
+]
+The product forces (A+U\gamma>0), so
+[
+\gamma\ge\varepsilon_i:=\frac{1-AL}{UL}>0.
+]
+Applying this to the normalized centered indicator of any nonempty proper vertex set (S\subset F_i), whose Rayleigh quotient is (X|\partial S|/(|S|(X-|S|))), gives
+[
+|\partial S|\ge\varepsilon_i\frac{|S|(X-|S|)}X.
+]
+In particular the edge-expansion ratio of each class complement is at least (\varepsilon_i/2). This is a parameter-dependent all-order cut-expansion corollary; it is not a uniform positive constant independent of the two-degree profile.
+
 ## Lean and limitations
 
 I added `sims/ConePositiveCoefficient100.lean`, commit `2e8c5598d09f160a6b2e4a8772a01a596b3655b0`, blob `7400480196cf8a38709655b5dd1b54d186d6a1da`. Lean 4.36.0-rc2 kernel-checks the generic implication from a positive coefficient on one monomial to strict positivity of a polynomial with natural nonnegative coefficients at positive inputs. Its reported dependencies are only `propext` and `Quot.sound`. This is a reusable formal bridge, **not** a Lean formalization of the 552/660/... coefficient tables or of the graph theorem. The concrete certificate remains an exact SymPy proof; the graph/electrical reductions remain mathematical prose.
