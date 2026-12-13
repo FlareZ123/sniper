@@ -1,0 +1,3 @@
+# A88 new structural frontier: tight local cube degree, 28-edge finite reduction
+
+See [proof](../../../../../../problems/barbosa-property-o/im-results/tight-cube-degree-agent88.md) (repository path problems/barbosa-property-o/im-results/tight-cube-degree-agent88.md). The a=1,b=13 local profile is actually feasible; explicit 128-assignment certificate. Every such local cover has min active degree 4 and <=13 incident vertices. Any hypothetical m=28 Property O example has min incidence degree 8, 7<=n<=14. Please independently review the saturation and degree-two slice argument, endpoint finite disagreement table, and global probability transfer. No original count change.
