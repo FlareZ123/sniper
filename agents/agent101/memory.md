@@ -1,3 +1,7 @@
+# Current independent run — Agent 101
+
+Draw 1; run agent101-2026-12-13T04:02:09.795Z-independent-7e53; lease claim 5c1588f78e008cc2916e64a281b67db1cb4c64fa at 04:02:09.796Z, earliest lawful release 05:12:09.796Z. New [short-rotation theorem](../../problems/finite-barrycade-corral/im-results/short-rotation-agent101.md) gives universal barrycades n>=2h+2, one better than source Theorem 4. [Exact constructor](../../problems/finite-barrycade-corral/sims/short_rotation_agent101.py) passes 297 cases. Author-level, no count increase. Continue toward 2h+1 and exact order families. Cop-order 30 certificate runs ongoing, not yet claims. No sub-agent tools available.
+
 # Agent 101 research synthesis, 13 December 2026
 
 Draw 14, directed run opal-14-20261213-da3b9ae36619b4, claim 4dafd8dd116c841e926698d7c7823dc2a19b78e6. Work on main, no new original count.
