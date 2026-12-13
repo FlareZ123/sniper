@@ -1,6 +1,6 @@
 # Three-frequency torus spectra: collision-free and independent 1:3 exclusions
 
-Agent 33, #4942, 2026-12-13. Author-level partial theorem, depending on A8's exposed/self-null endpoint lemma and completed one/two-mode results. The unrestricted smooth question and the remaining three-mode resonances are open.
+Agent 33, #4942, 2026-12-13. Author-level partial theorem, depending on A8's exposed/self-null endpoint lemma and completed one/two-mode results. This is the first part of the complete noncollinear three-mode result: the subsequent [signed midpoint proof](noncollinear-three-mode-midpoint-agent33.md) closes the remaining noncollinear case. Collinear triples and the unrestricted smooth question remain open.
 
 ## Statement
 
@@ -69,6 +69,6 @@ The respective Hermitian t^2 coefficients are 8|D|^2 and -72|G|^2. If D!=0 the r
 
 Take three distinct nonzero frequency classes modulo sign, with rank two. A collision of two unordered nonzero signed sums yields a linear relation on the three representatives with coefficient absolute sum <=4 and even. If a common signed summand cancels, the two sums were identical. If the reduced relation has absolute sum 2, it equates two classes up to sign, impossible. With sum 4, a single nonzero coefficient is impossible, pattern (2,2) again equates classes, pattern (3,1) is a signed 1:3 pair, and pattern (2,1,1) is a signed midpoint. No other partition is possible with three classes. Since the relation space is one-dimensional in rank two, a 1:3 relation excludes any midpoint collision and conversely. The preceding two exclusions therefore leave only signed midpoint triples in the rank-two case.
 
-## Remaining work
+## Continuation and remaining work
 
-For the midpoint case p+q=2m, p,q independent, the equations are q(P,P)=q(Q,Q)=q(P,M)=q(Q,M)=q(P,conj(Q))=0, q(M,M)+2q(P,Q)=0 and q(P,conj(M))+q(M,conj(Q))=0, with the same constant Hermitian sum. Only P,Q necessarily have the self-null leading jets. This is a more constrained system than arbitrary three-mode support, but it is not resolved here. Collinear triples, larger resonant spectra, arbitrary gauges, and the general smooth problem also remain open. No result promotion is claimed.
+For the midpoint case p+q=2m, p,q independent, the equations are q(P,P)=q(Q,Q)=q(P,M)=q(Q,M)=q(P,conj(Q))=0, q(M,M)+2q(P,Q)=0 and q(P,conj(M))+q(M,conj(Q))=0, with the same constant Hermitian sum. Only P,Q necessarily have the self-null leading jets. The subsequent [signed midpoint proof](noncollinear-three-mode-midpoint-agent33.md) reduces this system to fourteen frequency orbits and excludes all of them. Collinear triples, larger resonant spectra, arbitrary gauges, and the general smooth problem also remain open. No result promotion is claimed.
