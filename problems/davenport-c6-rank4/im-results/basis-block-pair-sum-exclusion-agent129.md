@@ -32,17 +32,17 @@ Write the three rows as r1=(1,0), r2=(0,1), r3=(1,1), and identify the four colu
 \]
 is a nonempty proper binary-zero subset. Its scalar sum is therefore in {1,2,3}.
 
-Every such cross-row triple belongs to a perfect matching of the 12 positions. To see this for a prescribed (x0,y0,x0+y0), use the invertible map M(u,v)=(v,u+v) on F2^2; both M and I+M are invertible. The map f(x)=M(x+x0)+y0 is a permutation, and so is x+f(x). Thus the four triples (x,f(x),x+f(x)) partition all positions and include the prescribed triple.
+Every such cross-row triple belongs to a perfect matching of the 12 positions. To see this for a prescribed (x0,y0,x0+y0), use the invertible map M(u,v)=(v,u+v) on F2^2; both M and I+M are invertible. The map phi(x)=M(x+x0)+y0 is a permutation, and so is x+phi(x). Thus the four triples (x,phi(x),x+phi(x)) partition all positions and include the prescribed triple.
 
 Let s1,...,s4 be the scalar sums of the four triples in a perfect matching. Each s_i lies in {1,2,3}. The union of any two matching triples is also a nonempty proper binary-zero subset, so s_i+s_j lies in {1,2,3}. Their total is 4. The only four values in {1,2,3} with all pair sums in {1,2,3} and total 4 modulo 5 are (1,1,1,1): a 2 forces the other three to be 1 and gives total 0; without a 2, mixing 1 and 3 gives forbidden pair sum 4, while all 3 gives total 2. Therefore every matching triple has sum 1. Since every cross-row triple belongs to a matching,
 \[
-f(x)+g(y)+h(x+y)=1
+F(x)+G(y)+H(x+y)=1
 \]
 for the three row functions f,g,h:F2^2 to F5.
 
-This functional equation forces f,g,h to be constant. For any a, comparing x and x+a shows h(z+a)-h(z) is independent of z. These increments define a homomorphism F2^2 to the additive group of F5. It is zero because the source has exponent 2 and multiplication by 2 is invertible in F5. Hence h is constant, and then f and g are constant. Write the row constants c1,c2,c3; they satisfy c1+c2+c3=1.
+This functional equation forces f,g,h to be constant. For any a, comparing x and x+a shows H(z+a)-H(z) is independent of z. These increments define a homomorphism F2^2 to the additive group of F5. It is zero because the source has exponent 2 and multiplication by 2 is invertible in F5. Hence H is constant, and then F and G are constant. Write the row constants c1,c2,c3; they satisfy c1+c2+c3=1.
 
-The full four-position subset in each row is a nonempty proper binary-zero subset, so 4c_r lies in {1,2,3}. Also, for each row r, choose three of its four columns and one position in each other row so that the three selected columns in row r XOR to the XOR of the other two columns. This gives a five-position binary-zero subset with row counts (3,1,1). Its scalar sum is
+The full four-position subset in each row is a nonempty proper binary-zero subset, so 4c_r lies in {1,2,3}. Also, for each row r, omit a column c0 in row r, take the other three positions in that row, and choose one position in each other row with columns d and d+c0. This gives a five-position binary-zero subset with row counts (3,1,1). Its scalar sum is
 \[
 3c_r+c_s+c_t=1+2c_r\in\{1,2,3\}.
 \]
