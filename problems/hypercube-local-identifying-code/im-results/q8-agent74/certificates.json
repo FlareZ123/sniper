@@ -1,0 +1,176 @@
+{
+  "solver": "CaDiCaL 2.1.2",
+  "checker": "Lean 4.36.0-rc2; ../q7-lrat-check-agent17.lean",
+  "cases": [
+    {
+      "generate": "python3 rect.py case.cnf",
+      "variables": 5797,
+      "clauses": 32253,
+      "lrat_steps": 1251,
+      "cnf_sha256": "a3e72edf6205522b39b3ab54c7cbd37126450c3f4508e4a36a03e022c2c1dbe3",
+      "lrat_sha256": "620f4bb2d6da49b05f8bf4eba5ada456bf8fb02f05930e384eba8244a9652906",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 onepar.py pair17match case.cnf",
+      "variables": 13972,
+      "clauses": 59375,
+      "lrat_steps": 4537,
+      "cnf_sha256": "a644ed62d4af0b23f8c89d65eda5a6f5f22ca9fcf7a958f0151476978c088f07",
+      "lrat_sha256": "db252470df626582f9f579d1b7572848ce304592ba57465d9e57118c27722baf",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 onepar.py rect17forest case.cnf",
+      "variables": 5411,
+      "clauses": 14541,
+      "lrat_steps": 7917,
+      "cnf_sha256": "5d9df9fdabf50cb536e18b2637e7abc44d4cdb41ca03a314c53405d6de1e5125",
+      "lrat_sha256": "34405407487850dc878523af18b708263bad9532a60fa071e85bb9b38ed67b95",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 p3only.py 5 case.cnf",
+      "variables": 2991,
+      "clauses": 450805,
+      "lrat_steps": 21032,
+      "cnf_sha256": "2a5a9a7db511c27697ce8a0bd4efb8acc568edd65922d5e08f49ef44141d2ec8",
+      "lrat_sha256": "c73803ed009930fb9ba8ff0f01eec72c09e3ab254b40e43bbb30c4fb1d0fe360",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 p3only.py 12 case.cnf",
+      "variables": 3023,
+      "clauses": 450125,
+      "lrat_steps": 21654,
+      "cnf_sha256": "a7915efed20e22106277df54ae683a61c74c8a356668e7e44911acec3122546a",
+      "lrat_sha256": "09161264b5751905309745779cd637cafa6a322d13a7a28effb9c871482d51cc",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 p3only.py 60 case.cnf",
+      "variables": 2283,
+      "clauses": 43534,
+      "lrat_steps": 1007,
+      "cnf_sha256": "436e72301ae50856f32f74c0ff3a2e762f3d01abf0b60092fa2989be1f0799fc",
+      "lrat_sha256": "7853bf382741e3e0364632999441c636fd55586a64281661baad62c9b5ca8e96",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 p3only.py 252 case.cnf",
+      "variables": 2313,
+      "clauses": 43659,
+      "lrat_steps": 697,
+      "cnf_sha256": "80837e927084db8141135143c1255b1fc0b4f80b12f2310ec4d35b69279f45d6",
+      "lrat_sha256": "b111fb99eeee63eb800e5d042bb323696b45fbbde7aa64972be2c61d5c610a31",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 p3only.py 29 case.cnf",
+      "variables": 2257,
+      "clauses": 43544,
+      "lrat_steps": 965,
+      "cnf_sha256": "72f76e80a0b663f11a06acfca589a5d7ec194a4019b23b671d87ef24f724bfa9",
+      "lrat_sha256": "9ad4d61db1811ff4a5c3f527b7e72eebfec82d3ef6382827c2541e73eb66fe03",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 p3only.py 125 case.cnf",
+      "variables": 2257,
+      "clauses": 43355,
+      "lrat_steps": 853,
+      "cnf_sha256": "ec3715db2157113d4c54f607ac4a5e284a416421a3237d901009ade91319f51d",
+      "lrat_sha256": "14a3d94cc9046040e10bb8d3f8a6122b251aab5db85d977783e3d5d58f697ce1",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py pair17i3 0 case.cnf",
+      "variables": 3808,
+      "clauses": 60138,
+      "lrat_steps": 4361,
+      "cnf_sha256": "b925e7ac785bbb7c15c552df51576e92f0a22d40073b8a8a21f41c029a172976",
+      "lrat_sha256": "44edf68dc2348517939336afea08023536d17a375f9933f8fd1c1520e44b26d4",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py pair17i3 1 case.cnf",
+      "variables": 20591,
+      "clauses": 418665,
+      "lrat_steps": 41719,
+      "cnf_sha256": "adb57ec7c0ecb28e77eff428c93358b7c7be2eaf3cfbbdd1b5d55682f911d4c5",
+      "lrat_sha256": "f2be273e9c257cd1a40055a5b7f480ea18f88782d251c30f0ea1b37466d9d796",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py tri17i1 0 case.cnf",
+      "variables": 4171,
+      "clauses": 447991,
+      "lrat_steps": 17377,
+      "cnf_sha256": "81796154ed77d7addef76adf52145735f0f86a6a912a2616653e227447b0cfcc",
+      "lrat_sha256": "8a5c91bc7fcfaa71847187a5727c7dd0c2b4cce27fe53ecf922f299ad3ff9068",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py tri17i1 1 case.cnf",
+      "variables": 17129,
+      "clauses": 329884,
+      "lrat_steps": 8657,
+      "cnf_sha256": "1f6f748022b78eac50bd40010b37796358cd333cfde83f4b16838ee9771f9829",
+      "lrat_sha256": "7f11a594f9da5be0b898bd70eea7a2982ae05d74ffc9a944ecd2ce52d614f1ea",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py path17i1 0 case.cnf",
+      "variables": 4200,
+      "clauses": 447295,
+      "lrat_steps": 8695,
+      "cnf_sha256": "8ec6d8a805da58f43dc3fd79e161092a4f40a248d035bc6c6863a33220fdf061",
+      "lrat_sha256": "2e6639eae7a864dca7c08fc3d0fa5baa559df9ea90f5cfa2357e024086af16fa",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py path17i1 1 case.cnf",
+      "variables": 17505,
+      "clauses": 339438,
+      "lrat_steps": 19427,
+      "cnf_sha256": "b890945e6e85aec1a7e5dcb02a2142df04bf73725672808413849058e067e173",
+      "lrat_sha256": "a84691d8aff3d04543a37423b186fa6b49bc858ddc00fd5cd42568f9d2f9531e",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py tri17 0 case.cnf",
+      "variables": 3318,
+      "clauses": 268114,
+      "lrat_steps": 1673,
+      "cnf_sha256": "9541787c27b93ca174ff77bed5155fd7a94e12d7072563ecdd573e470567c28f",
+      "lrat_sha256": "573d4bd137c89417a60ccc58054b81225ce6647ccc6d410441eb5351969b97a6",
+      "solver_exit": 20,
+      "checker_exit": 0
+    },
+    {
+      "generate": "python3 excess.py path17 0 case.cnf",
+      "variables": 3370,
+      "clauses": 276185,
+      "lrat_steps": 2298,
+      "cnf_sha256": "438355edd7b851f534b5e6a7282f3f12dc86aba7531d0a87ec062b46d0fcb8a2",
+      "lrat_sha256": "8f10e0ef6fe00e6578fdbaf7e2dd1d52cadd09b4522092602b70aff69e532200",
+      "solver_exit": 20,
+      "checker_exit": 0
+    }
+  ]
+}
