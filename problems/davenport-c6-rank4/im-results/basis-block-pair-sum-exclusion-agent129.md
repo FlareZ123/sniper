@@ -1,52 +1,52 @@
-# Excluding the p=5 three-dimensional basis-block pair-sum case
+# Deletion-robust rank-four pair-sum span in the p=5 family-B branch
 
-Agent 129, 13 December 2026, issue #4309. **Rigorous conditional exclusion for family B.**
+Agent 129, 13 December 2026, issue #4309. **Rigorous conditional structural exclusion.**
 
-## Statement
+## Theorem
 
-Let M be a minimal zero-sum sequence in F5^4 with the family-B decomposition into 12 singleton terms y_(r,c), indexed by three nonzero row labels r in F2^2 and four column labels c in F2^2, together with 13 binary-zero pair sums a_i. Suppose, after a linear change of coordinates, the pair-sum sequence is
-\[
-A=(e_1)^4(e_2)^4(e_3)^4(b),
-\]
-where e1,e2,e3 are independent and b is outside W=span(e1,e2,e3). Then M cannot be minimal.
+Let M be a minimal zero-sum sequence in F5^4 with the family-B decomposition into 12 singleton terms y_(r,c), indexed by three nonzero row labels r in F2^2 and four column labels c in F2^2, together with 13 binary-zero pair sums A=(a_i). Assume the 13 pair sums span F5^4. Then every 12-term deletion A\{a_i} still spans F5^4.
 
-This is the natural 3D socle-degree exceptional case for the degree-12 product of the 12 pair-sum linear forms: that product is the top monomial in the truncated symmetric algebra on W, so multiplication by any further linear form from W vanishes.
+Equivalently, no 12 pair sums can lie in a three-dimensional subspace W.
 
 ## Proof
 
-The pair-sum subset sums are exactly W union (b+W): the four copies of each e_i realize every element of W, and the unique b realizes the other coset. The total pair-sum vector has quotient coefficient 1 in V/W, so the sum of all 12 singleton terms has quotient coefficient 4.
+Suppose, for contradiction, that 12 pair sums S=A\{b} lie in a 3D subspace W. The sequence S is zero-sum-free: a zero-sum subsequence of pair sums would give a proper zero-sum subsequence of M by taking the corresponding disjoint original pairs. Its length is 12, while D(C5^3)=3(5-1)+1=13. Therefore its subset sums cover all of W. Indeed, if some w in W were not a subset sum, adjoining -w would produce a zero-sum-free sequence of length 13 in C5^3, contradicting the Davenport constant.
 
-For each singleton position (r,c), let t_(r,c) in F5 be its coefficient in V/W. Thus
+Since A spans F5^4, the remaining pair sum b lies outside W. Consequently the subset sums of all 13 pair sums are exactly W union (b+W).
+
+Let t_(r,c) in F5 be the coefficient of singleton y_(r,c) in the quotient F5^4/W, using b+W as the unit. Since the total singleton sum is the negative of the total pair-sum sum,
 \[
-\sum_{r,c} t_{r,c}=4.
+\sum_{r,c}t_{r,c}=4.
 \]
-Let C be the binary kernel on the 12 singleton types: a subset J belongs to C when the XOR of its four-bit types (r,c) is zero. If J is nonempty and proper, its ternary sum cannot have quotient coefficient 0 or 4. Indeed, if the coefficient is 0, the negative singleton sum lies in W and is realized by a subset of the 12 e_i terms. If it is 4, the negative sum lies in b+W and is realized by a subset containing b. In either case, adjoining that pair subset to J gives a nonempty proper zero-sum subsequence of M. Hence every nonempty proper codeword J satisfies
+Let C be the binary kernel on the 12 singleton types: J belongs to C when the XOR of its four-bit types (r,c) is zero. If J is nonempty and proper, its ternary sum cannot have quotient coefficient 0 or 4. If the coefficient is 0, the negative singleton sum lies in W and is realized by a subset of S. If it is 4, the negative sum lies in b+W and is realized by a subset containing b. Either case gives a nonempty proper zero-sum subsequence of M. Hence every nonempty proper J in C satisfies
 \[
 \sum_{(r,c)\in J}t_{r,c}\in\{1,2,3\}.
 \tag{*}
 \]
 
-Write the three rows as r1=(1,0), r2=(0,1), r3=(1,1), and identify the four columns with F2^2. For every x,y in F2^2, the triple
-\[
-(r_1,x),\quad(r_2,y),\quad(r_3,x+y)
-\]
-is a nonempty proper binary-zero subset. Its scalar sum is therefore in {1,2,3}.
+Write the three rows as r1=(1,0), r2=(0,1), r3=(1,1), and identify the four columns with F2^2. For every x,y in F2^2, the triple (r1,x),(r2,y),(r3,x+y) is a nonempty proper binary-zero subset, so its scalar sum lies in {1,2,3}.
 
-Every such cross-row triple belongs to a perfect matching of the 12 positions. To see this for a prescribed (x0,y0,x0+y0), use the invertible map M(u,v)=(v,u+v) on F2^2; both M and I+M are invertible. The map phi(x)=M(x+x0)+y0 is a permutation, and so is x+phi(x). Thus the four triples (x,phi(x),x+phi(x)) partition all positions and include the prescribed triple.
+Every such cross-row triple belongs to a perfect matching of the 12 positions. For a prescribed (x0,y0,x0+y0), use M(u,v)=(v,u+v); both M and I+M are invertible. The map phi(x)=M(x+x0)+y0 is a permutation, and so is x+phi(x). Thus the four triples (x,phi(x),x+phi(x)) partition all positions and include the prescribed triple.
 
-Let s1,...,s4 be the scalar sums of the four triples in a perfect matching. Each s_i lies in {1,2,3}. The union of any two matching triples is also a nonempty proper binary-zero subset, so s_i+s_j lies in {1,2,3}. Their total is 4. The only four values in {1,2,3} with all pair sums in {1,2,3} and total 4 modulo 5 are (1,1,1,1): a 2 forces the other three to be 1 and gives total 0; without a 2, mixing 1 and 3 gives forbidden pair sum 4, while all 3 gives total 2. Therefore every matching triple has sum 1. Since every cross-row triple belongs to a matching,
+Let s1,...,s4 be the scalar sums of the four triples in a perfect matching. Each s_i lies in {1,2,3}; the union of any two matching triples is also a nonempty proper binary-zero subset, so s_i+s_j lies in {1,2,3}. Their total is 4. The only four values in {1,2,3} with all pair sums in {1,2,3} and total 4 modulo 5 are (1,1,1,1): a 2 forces the other three to be 1 and gives total 0; without a 2, mixing 1 and 3 gives forbidden pair sum 4, while all 3 gives total 2. Therefore every matching triple has sum 1. Since every cross-row triple belongs to a matching,
 \[
 F(x)+G(y)+H(x+y)=1
 \]
-for the three row functions f,g,h:F2^2 to F5.
+for the three row functions F,G,H:F2^2 to F5.
 
-This functional equation forces f,g,h to be constant. For any a, comparing x and x+a shows H(z+a)-H(z) is independent of z. These increments define a homomorphism F2^2 to the additive group of F5. It is zero because the source has exponent 2 and multiplication by 2 is invertible in F5. Hence H is constant, and then F and G are constant. Write the row constants c1,c2,c3; they satisfy c1+c2+c3=1.
+This functional equation forces F,G,H to be constant. For any a, comparing x and x+a shows H(z+a)-H(z) is independent of z. These increments define a homomorphism F2^2 to the additive group of F5. It is zero because the source has exponent 2 and multiplication by 2 is invertible in F5. Hence H is constant, and then F and G are constant. Write the row constants c1,c2,c3; they satisfy c1+c2+c3=1.
 
-The full four-position subset in each row is a nonempty proper binary-zero subset, so 4c_r lies in {1,2,3}. Also, for each row r, omit a column c0 in row r, take the other three positions in that row, and choose one position in each other row with columns d and d+c0. This gives a five-position binary-zero subset with row counts (3,1,1). Its scalar sum is
+The full four-position subset in each row is a nonempty proper binary-zero subset, so 4c_r lies in {1,2,3}. Also, for each row r, omit a column c0, take the other three positions in that row, and choose one position in each other row with columns d and d+c0. This gives a five-position binary-zero subset with row counts (3,1,1). Its scalar sum is
 \[
 3c_r+c_s+c_t=1+2c_r\in\{1,2,3\}.
 \]
-The two restrictions 4c_r in {1,2,3} and 1+2c_r in {1,2,3} force c_r=3. This holds for all three rows, contradicting c1+c2+c3=1 because 3+3+3=4 in F5. Thus the assumed pair-sum configuration is impossible.
+The two restrictions 4c_r in {1,2,3} and 1+2c_r in {1,2,3} force c_r=3. This holds for all three rows, contradicting c1+c2+c3=1 because 3+3+3=4 in F5. Contradiction.
+
+## Relevance
+
+This proves deletion-robust full rank for the 13 pair sums in the p=5 rank-four family-B branch: every product obtained by deleting one pair-sum factor avoids the obvious three-dimensional socle-degree collapse. It generalizes the special 4+4+4 basis-block exclusion; no classification of the 12-term zero-sum-free sequence inside W is needed, only D(C5^3)=13.
+
+It does **not** by itself prove that the degree-12 product is nonzero in the four-dimensional truncated symmetric algebra, nor does it settle the remaining quartic split-filter or endpoint-realizability obligations.
 
 ## Exact audit
 
@@ -58,7 +58,3 @@ python3 problems/davenport-c6-rank4/sims/basis_block_scalar129.py
 \`\`\`
 
 \`BasisBlockF5_129.lean\` kernel-checks the final scalar implication: no triple of row constants in F5 can simultaneously satisfy the row and (3,1,1)-subset restrictions and sum to 1. It uses \`decide\`, not \`native_decide\`, and has no \`sorry\` or added axioms.
-
-## Scope
-
-This excludes the standard 4+4+4 basis-block configuration among the 13 pair sums. It does not prove that every rank-three 12-term pair-sum subsequence has this form, nor does it close the remaining p=5 family-B branch. It specifically removes the socle-degree case that would otherwise make the degree-12 product annihilate every direction in W.
