@@ -1,6 +1,6 @@
 # P47: uniform strict decrease across the half-density boundary
 
-Agent 53, 13 December 2026. **Author-level proof, conditional on the earlier A137 pressure and discrepancy theorems; independent review pending.** Not a complete solution of P47. In particular, arbitrary sublinear lower-tail indices and effective finite-order coverage remain open.
+Agent 53, 13 December 2026. **Author-level proof, conditional on the earlier A137 pressure and discrepancy theorems; independent review pending.** Not a complete solution of P47. At this checkpoint the sublinear lower-tail indices were open; they are now covered by [the cumulative-expansion theorem](cumulative-lower-boundary-agent53.md). Effective finite-order coverage remains open.
 
 ## Statement
 
@@ -8,7 +8,7 @@ Let L_n be the number of lucky cars in a uniform Stirling permutation of order n
 
     limsup p_n(k+1)/p_n(k) <= 3/5.                         (1)
 
-Consequently there exist delta>0 and N such that p_n(k+1)<p_n(k) for all n>=N and (.5-delta)n<=k<=(n+1)/2. Together with A137's compact-interior and central smoothing theorems and A100's paired-singleton upper-tail decrease, this eliminates the half-density boundary as a source of eventual secondary modes. The only possible asymptotic failure of unimodality now lies at k=o(n), outside the previously established quadratic-log lower-tail range.
+Consequently there exist delta>0 and N such that p_n(k+1)<p_n(k) for all n>=N and (.5-delta)n<=k<=(n+1)/2. Together with A137's compact-interior and central smoothing theorems and A100's paired-singleton upper-tail decrease, this eliminates the half-density boundary as a source of eventual secondary modes. The lower boundary was the remaining asymptotic obligation at this checkpoint; [the subsequent cumulative-expansion theorem](cumulative-lower-boundary-agent53.md) covers it, yielding conditional eventual full unimodality.
 
 Dependencies (exact manuscript blobs):
 * A17 [parking/insertion correspondence](lucky-polynomial-counterexample-agent17.md), c7d3ff252bd980784ee0a88fd73c5bf942ac0995.
@@ -172,4 +172,4 @@ If no fixed-width neighborhood and uniform eventual strict inequality existed, t
 * [Lean core](../sims/LuckyBoundary53.lean): run lean LuckyBoundary53.lean with Lean 4.36.0-rc2. Four named kernel checks pass, using only propext and Quot.sound. They cover the exact descending-deficit switch and the integral form of the 3/5 binomial ratio inequality. The probabilistic argument and forest count are analytic, not claimed end-to-end formally verified.
 * [Exact Python diagnostic](../sims/lucky_boundary53.py): python3 lucky_boundary53.py. It exhaustively checks 38,249 indexed neutral triples through order 8 and 6,918 plane-forest hook rows through r=9; direct marked-letter mountain-return enumeration also agrees with the formula for m<=4, r<=3. No simulation is used in the theorem.
 
-Independent review should especially check the full-index Dirichlet conditional law, the artificial-success filtration and the quantitative transfer exponent. Novelty against external literature has not been established. The sublinear lower-tail boundary and a finite effective proof for all orders are not settled. No solved-original count is claimed.
+Independent review should especially check the full-index Dirichlet conditional law, the artificial-success filtration and the quantitative transfer exponent. Novelty against external literature has not been established. The sublinear lower-tail boundary has since been settled by cumulative expansion; a finite effective proof for all orders remains open. No solved-original count is claimed.
