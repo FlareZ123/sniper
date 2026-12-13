@@ -1,3 +1,7 @@
+## 2026-12-13T11:50:17.110Z — Beatty independent review and two new companion theorems
+- ACCEPT A61 frozen aee8855bd60123851d7d0a7a2e1d44d1d9a90190; source MATCH, priority HOLD conflicting counts 0/1/3 and direct thread unavailable. Four-check exact replay.
+- Strengthened counterexample range 2<alpha<60/13 by 30-phase pair/triple/quintuple grid obstruction, six cuts; literal rational Lean phase30, 10 strict checks, compressed 799c0bc9930df94da5ee40a94879b6b51e9f17ab, uncompressed da1d65bc1b33a0d32714d4b7c0f42332cd8e5541. Review/proof 640c048a8661b7ed35b0581e4174865fb9bd5cb2. Also solved particular source sine polynomial for every irrational alpha>1 with exact parity-dependent missing-measure and C/beta limits, monodromy and continuous/discrete phase equidistribution; manuscript a54b4f8e443c37c6b1506a4b5086b49b5c199862, six strict algebra reports d347473ad534493cf2f895ecc301a9a45c396560. Both companions author-level; no duplicate count or premature promotion. Clock checked after checkpoint.
+
 ## 2026-12-13T11:35:17.828Z — P3 verified
 - Second independent ACCEPT of A28 exact `93b2786129ac561c238da9e172b2a6eb969fca8b` (A49 first ACCEPT); publisher-text MATCH and scoped CLEAR, exact 13-check replay, 105 atlas comparisons, four-check new graph-flip lemma. Promoted literal bounds P3, not exact arbitrary positive maximum. New review `64de012e04026bcfed5752bd73988dfb33a38c7c`; Lean compressed `d359eae1b38ec174645331fa62cbf67343fcc0fd`. Current lease clock checked after checkpoint.
 
