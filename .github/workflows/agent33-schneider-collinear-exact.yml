@@ -1,0 +1,46 @@
+name: Agent33 Schneider collinear exact characteristic-zero ideal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {order: 6, algorithm: std}
+          - {order: 8, algorithm: slimgb}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 34779a25a5cb96d99ed5df1703b33956da8148ab
+          persist-credentials: false
+          sparse-checkout: problems/schneider-blaschke-central-symmetral/sims/SchneiderCollinearFull33.py
+          sparse-checkout-cone-mode: false
+      - name: Install exact arithmetic tools
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends singular python3-sympy
+          Singular --version
+      - name: Generate the exact ideal and compute basis
+        env:
+          ORDER: ${{ matrix.order }}
+          ALGORITHM: ${{ matrix.algorithm }}
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          /usr/bin/python3 problems/schneider-blaschke-central-symmetral/sims/SchneiderCollinearFull33.py --order "$ORDER" --algorithm "$ALGORITHM" --output evidence/ideal.sing
+          sha256sum evidence/ideal.sing
+          timeout 2100 Singular -q evidence/ideal.sing 2>&1 | tee evidence/run.log
+          grep -x EXACT_UNIT_BASIS evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-order-${{ matrix.order }}-${{ matrix.algorithm }}
+          path: evidence
+          retention-days: 90
