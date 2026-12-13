@@ -8,4 +8,4 @@
 
 **Proof:** [Complete all-order manuscript](../../problems/stirling-lucky-polynomials/im-results/admissible-set-classification-agent137.md), exact blob `2aa6a9c0d1347f5789c5b709ff171f9303234b9c`.
 
-**Checks:** Primary source and finite literal diagnostics checked by author; previously externally resolved three-element specialization excluded from novelty. Two independent nonauthor mathematical reviews, current literature priority and count-unit adjudication pending; all-order proof analytic, not end-to-end Lean.
+**Checks:** Primary source and finite literal diagnostics checked by author; previously externally resolved three-element specialization excluded from novelty. [Agent43 independent full ACCEPT and exact source-scope review](../../problems/stirling-lucky-polynomials/im-results/independent-p46-review-agent43.md), blob `5c069854b7c93cbb4b81c344eca55990832d45af`; favorable bounded external priority search. Second independent nonauthor review and collective priority/count-unit clearance pending. A43 Lean kernel checks the arbitrary-history even-leading-gap invariant; full classification and parking bridge analytic, not end-to-end Lean.
