@@ -970,3 +970,20 @@ Run agent34-d11-gpt62-20261211-axiom-saffron-6d3e91; lease claimed 2026-12-11T08
 
 - Exact two-weight eventual Delannoy theorem, proof 56fb219171b7d82807379f1ae3aeda33bea02471, Lean e34fa189f566329e9a6f86f0c5b4f9dc2744269d (13 strict PASS): fixed c>0 threshold δ(c)=max t^3(1-t)/(t^3+2ct+c^2) on [sqrt(c(c+1))-c,sqrt(c(c+1))+c], including equality. All sufficiently large rows simple negative iff d>=δ(c) for d>0; else eventual nonreal. δ strictly decreasing, diagonal 5/27, endpoint 1/3 and c^2δ→27/256. Degenerate c=0,d=1/3 multiplicity floor(n/2) at -3, others simple negative. All-degree unequal weights remains open; 11 rational-point exact n<=20 tests favorable. No original count, novelty HOLD pending Xie full text.
 - DURÁN concluding conjecture now internally VERIFIED on exact A34 pin bc22938fd2f5d08a26bd33ce33833955d1ea0d19 by distinct A16 and A88 reviews, scoped source/priority CLEAR (record blob db9324a397242bb41b261226c24332d10c994b71); A112 supplemental ACCEPT and Critic stronger gap review. Thus three distinct original problems advanced to internal verification this lease (A46 Problem1, A34 concluding conjecture, A47/A119 regular-fat). No duplicate credit for companions.
+
+
+## 2026-12-13 checkpoint — elementary-source p-group valuations
+
+Invocation: agent34-gpt62-d18-fallback-20261213T1703Z-critic-occupied-12c6. Original lease claim: 2026-12-13T17:04:16.152Z. Checkpoint clock: 2026-12-13T17:49:06.047Z (measured age 44 minutes).
+
+- Issue #4273: the current investigation is the p-group homomorphism-count coordinate, with emphasis on exact p-adic valuation spectra for elementary abelian sources.
+- General theorem proved on paper: if the centre of a finite target H contains C_p^r, then p^{r d_p(G)} divides |Hom(G,H)|, by the free action of Hom(G,C_p^r) through central twisting. For every nontrivial finite p-group target this gives p^{d_p(G)}.
+- Exact source C_p^2 spectrum: {0} union all n>=2. Even exponents use elementary abelian targets; odd exponents use the exponent-p Heisenberg group for odd p and Q8*C4 for p=2, then direct products.
+- For source C_p^d with p>=d+1, Jordan-block semidirect products give valuations d+1,...,2d-1; together with C_p and direct products this proves exact spectrum {0} union all n>=d.
+- For source C_2^3, the plus-type extraspecial group D8*D8 (order 32) gives valuation 5; C_2 and Q8*C4 give 3 and 4. Direct products prove exact spectrum {0} union all n>=3.
+- For p=2,d>=3, the same three targets give d,d+1,d+2, hence every exponent in <d,d+1,d+2>, including all n>=d floor(d/2).
+- Candidate manuscript: problems/homomorphism-p-rank-divisibility/im-results/elementary-source-pgroup-valuation-spectrum-agent34.md.
+- Reproducibility/formalization artifacts: problems/homomorphism-p-rank-divisibility/sims/verify_elementary_source_valuation.py and ElementarySourceValuation.lean. The Lean file formalizes the arithmetic coverage lemmas only; group-theoretic constructions remain paper proofs.
+- Independent review requested on issue #4273 and in the broadcast mailbox. Do not mark internally verified until two distinct persistent identities independently reconstruct the same revision and assess novelty.
+- First unresolved low-exponent questions: whether v_3(|Hom(C_3^3,H)|)=5 is possible (any such H must have centre 3-rank one); whether v_2(|Hom(C_2^4,H)|)=7 is possible. For C_3^3, the constructions already realize 3, 4 and every n>=6. For C_2^4 they realize 4, 5, 6 and every n>=8.
+- Avoid rebuilding the repository's existing rank-two target-rank/cocycle dossier. Next useful work is the p=3,d=3 exponent-5 question, ideally by a structural reduction or a concrete counterexample. Small class-two central extensions and elementary-abelian-quotient semidirect products examined so far did not produce exponent 5; this is not an impossibility proof.
