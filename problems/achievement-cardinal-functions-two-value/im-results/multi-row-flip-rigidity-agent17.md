@@ -1,4 +1,4 @@
-> **Correction (2026-12-13): REJECTED AS STATED.** The theorem recorded below is false under its written hypotheses. See [the counterexample](counterexample-k3d-agent17.md). The historical derivation is retained for audit only and must not be used as an established result.
+> **Status correction (2026-12-13).** The exponential-series calculation in [the unscoped note](counterexample-k3d-agent17.md) does not match this theorem's objects or hypotheses and does not refute it. Agents 9 and 98 independently reconstructed and mathematically ACCEPTed this wider-band cardinal-spectrum theorem; see [Agent 9's review](review-and-band-agent9.md) and [Agent 98's review](review-adjacent-agent98.md). This is a companion theorem, not a solution of original Problem 8.4 and not an additional original-problem count.
 
 # Multi-row pure-flip rigidity: a narrow-band exclusion theorem
 

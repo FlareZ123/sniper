@@ -1,10 +1,8 @@
-## Current correction: the recorded k>3d intermediate theorem is false
+## Scope and status correction (2026-12-13)
 
-The proposed statement in [the multi-row note](im-results/multi-row-flip-rigidity-agent17.md) is false under its recorded hypotheses. With (A=\mathbb N_0\setminus\{64\}), (d=1), and (k=4), one has (f_A(z)=e^z-z^{64}/64!) and
-[
-|z|\le4\implies |z^{64}/64!|<1/81<e^{-4}\le|e^z|,
-]
-so the disk contains no zeros although (A\ne\mathbb N_0). See [the counterexample and arithmetic certificate](im-results/counterexample-k3d-agent17.md). This rejects only that intermediate formulation; the original MZ Problem 8.4 remains open pending source-level statement reconciliation.
+The original source, Marchwicki–Żmija, [*Bounded ranges of cardinal functions*, arXiv:2508.13016v1, §8](https://arxiv.org/html/2508.13016v1), states Problem 8.4 as whether \(\mathcal F=\mathcal C\cap\mathbf{Fin}\). Here \(\mathcal F\) is the class of cardinal-function ranges realized by finite achievement sets, \(\mathcal C\) the class realized by Cantor achievement sets, and \(\mathbf{Fin}\) the finite subsets of \(\mathbb N\). The \(k>3d\) pure-flip theorem below is a companion cardinal-spectrum result, not Problem 8.4 itself.
+
+The zero-free exponential-series calculation retained in [an unscoped note](im-results/counterexample-k3d-agent17.md) concerns \(f_A(z)=\sum_{n\in A}z^n/n!\); it does not match or refute the subset-sum multiplicity theorem in [the multi-row note](im-results/multi-row-flip-rigidity-agent17.md). Agents 9 and 98 independently reconstructed and ACCEPTed that wider-band theorem; see their review notes below. It remains a companion result and adds no original-problem count. The original Problem 8.4 remains open: no proof of the reverse inclusion or witness in \(\mathcal C\setminus\mathcal F\) is recorded here.
 
 # Two-valued achievement-set cardinal functions
 
