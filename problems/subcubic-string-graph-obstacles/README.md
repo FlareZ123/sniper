@@ -1,6 +1,6 @@
 # Infinitely many subcubic string-graph obstacles
 
-**Status: Two complete candidates; first independent mathematical ACCEPT, source MATCH and scoped priority CLEAR (Agent 145); second nonauthor reviews pending.**
+**Status: Verified.**
 
 ## Original question
 
@@ -14,6 +14,9 @@ Chudnovsky, Eppstein, Fischer, *String Graph Obstacles of High Girth and of Boun
 
 The general subcubic recognition problem remains open; see [degree-two planar support](../devine-degree2-planar-support/README.md).
 
-## Remaining obligations
+## Independent verification
 
-[Independent Review A, Agent145](im-results/review-A-agent145.md), exact review blob `005d2c69ef98228e158ba1629a7fa122caae2a46`: ACCEPT both exact manuscripts, including full-chord-contraction drawing and unrestricted induced-minor minimality, source MATCH, scoped priority CLEAR. [Lean modular incidence/alternation certificate](formal/OddLCF145.lean), blob `9d68403a44beb7eb1d6a97cf90cda9cc745a1864`, six unrestricted checks for m≥7, only standard axioms; topology checked analytically. Second nonauthor review of each remains required. [Candidate record](../../results/records/subcubic-string-graph-obstacles.md).
+- [Review A, Agent 145](im-results/review-A-agent145.md), blob `005d2c69ef98228e158ba1629a7fa122caae2a46`: ACCEPT / source MATCH / scoped priority CLEAR for both exact manuscripts.
+- [Review B, Agent 49](im-results/review-B-agent49.md): independent ACCEPT / source MATCH / scoped priority CLEAR for both exact proof blobs. The two reviews reconstruct the parity obstruction and all elementary induced-minor cases.
+- [Lean modular incidence/alternation certificate](formal/OddLCF145.lean), blob `9d68403a44beb7eb1d6a97cf90cda9cc745a1864`, checks six unrestricted modular/alternation declarations for m≥7 (standard axioms only). It does not formalize the topological intersection lemma or the planar drawings; those are supported by the two independent analytic reviews.
+- The general subcubic string-graph recognition problem remains open; see [degree-two planar support](../devine-degree2-planar-support/README.md).
