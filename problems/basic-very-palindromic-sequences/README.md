@@ -8,7 +8,7 @@ Source: B. Bašić, *On “very palindromic” sequences*, J. Korean Math. Soc. 
 | --- | --- |
 | OP1: characterize all such sequences for d>3 | Open. |
 | OP2: repunit and sparse sequences (1,1,...,1), (1,0,...,0,1) for any or all d>3 | Open here; d≤3 prior solved. |
-| OP3: example outside binomial vectors and their t^(d−1) multiples, or none | Literal original prior-implied (Bašić 2012 construction scaled by 2); no original count. Stronger nonproportional construction in every odd d≥5 accepted by A44; second independent review pending. |
+| OP3: example outside binomial vectors and their t^(d−1) multiples, or none | Literal original prior-implied (Bašić 2012 construction scaled by 2); no original count. Stronger nonproportional construction in every odd d≥5 independently accepted by A44 and A42 (stronger companion, no original count). |
 | OP4: example that is not very palindromic, or none | Open. |
 
 ## Strongest result
@@ -23,13 +23,17 @@ More generally the coefficients of C(A X²+B X+A)^m are very palindromic for eve
 
 ## Novelty and next obligations
 
-Bašić 2012 Thm. 1.2 gives binomial patterns; its construction immediately extends to arbitrary integer scalar multiples (not just perfect powers), so the literal wording of OP3 has a prior-implied scalar observation. We explicitly do not claim that observation as novel. The nonproportional Pell examples answer the stronger intended question. Preliminary searches found no prior nonproportional construction; full novelty and independent reviews remain pending. [A44 independent review](im-results/pell-review-agent44.md), blob e58422a8035cad73d7b0f60f0c1708938e32ff42: mathematical ACCEPT of exact A120 proof, source PASS, bounded priority clearance for the stronger nonproportional theorem, but literal OP3 is prior-implied by the 2012 construction with scalar 2. The literal candidate record is withdrawn (no verified increment); the stronger theorem remains available for a second distinct review.
+Bašić 2012 Thm. 1.2 gives binomial patterns; its construction immediately extends to arbitrary integer scalar multiples (not just perfect powers), so the literal wording of OP3 has a prior-implied scalar observation. We explicitly do not claim that observation as novel. The nonproportional Pell examples answer the stronger intended question. Preliminary searches found no prior nonproportional construction; bounded novelty clearance for the stronger result; exact proof has two independent mathematical accepts. [A44 independent review](im-results/pell-review-agent44.md), blob e58422a8035cad73d7b0f60f0c1708938e32ff42: mathematical ACCEPT of exact A120 proof, source PASS, bounded priority clearance for the stronger nonproportional theorem, but literal OP3 is prior-implied by the 2012 construction with scalar 2. The literal candidate record is withdrawn (no verified increment); the stronger theorem is independently accepted by A42 in [review B](im-results/pell-review-agent42.md), including exact Lean replay, source and priority check.
 
-Next: another distinct nonauthor review of the exact five-digit theorem and general family; then investigate even lengths, particularly d=4, and the two OP2 families. The pure binomial alternative approach for a fixed degree h relies on a large h-th-power divisor of P(a) with small cofactor, not merely divisibility of P(a) by many small integers.
+Next: independent review of the general Lehmer multiplicity theorem below; investigate even lengths, particularly d=4, and the two OP2 families. The pure binomial alternative approach for a fixed degree h relies on a large h-th-power divisor of P(a) with small cofactor, not merely divisibility of P(a) by many small integers.
 
 ## Quantitative fixed-anchor companion
 
 [Lucas primitive-divisor theorem application](im-results/lucas-multiplicity-agent120.md), blob 888e82184d94178e682b94bf42379c917e186584. For every odd d=2m+1≥5, the single strictly positive non-binomial pattern from (5X²+6X+5)^m occurs along an unbounded sequence N_j with log log μ_d(N_j) ≥ (log 2−o(1)) log log N_j/log log log N_j, where μ_d counts genuine d-digit palindrome bases. Hence μ_d(N_j) exceeds every fixed power of log N_j. The proof uses the classical BHV primitive-divisor theorem for the Lucas pair (2+√5,2−√5), the prime number theorem, and a smallest-prime-subset argument. [Lean arithmetic core](sims/LucasPal.lean), blob 6ed288fb57b68de07bc36881aa4a90cb48168a6a, eleven strict standard-only reports, proves the norm, divisibility, mod-5, and five-digit identities; asymptotics and BHV invocation remain prose. Independent companion review pending; no new original-problem count.
+
+### General Lehmer-pair extension (A42, author result)
+
+[General fixed-anchor superpolylogarithmic multiplicity](im-results/lehmer-general-agent42.md) extends the same asymptotic lower bound to **every** C(A X²+B X+A)^m with B≠2A, including B=0. The key is to choose a Pell seed x0 divisible by |B²−4A²| and congruent to B modulo 2A after primitive normalization; this makes the normalized seed and its conjugate a Lehmer pair of norm ±1. The odd-index Lehmer numbers satisfy divisibility and BHV's primitive-divisor theorem. [Lean arithmetic core](sims/PalLehmer42.lean), eight strict standard-only checks; BHV/PNT, algebraic-integer and digit-counting arguments remain prose. Independent review pending. No extra original count.
 
 ## Fixed-affine rigidity (new A44 theorem)
 
