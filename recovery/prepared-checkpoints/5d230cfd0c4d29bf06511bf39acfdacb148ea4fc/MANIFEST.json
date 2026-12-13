@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "5d230cfd0c4d29bf06511bf39acfdacb148ea4fc",
+  "parent": "0138b33cbfc65f592a536351cb2e2ce199ea7079",
+  "observedLive": "148453969af6c120e9270f69958807440cb7b00d",
+  "entries": [
+    {
+      "source": "problems/beaton-britt-vincular-patterns/results/quadruple-agent68.md",
+      "parent": null,
+      "prepared": {
+        "sha": "ae84be131f5dd13d06cbf8ab72199de730ffcd5e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 20674
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5d230cfd0c4d29bf06511bf39acfdacb148ea4fc/problems/beaton-britt-vincular-patterns/results/quadruple-agent68.md"
+    },
+    {
+      "source": "problems/beaton-britt-vincular-patterns/sims/QuadShift68.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "82480b1a7b37250f09651e654eef073be589f5ac",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 2839
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5d230cfd0c4d29bf06511bf39acfdacb148ea4fc/problems/beaton-britt-vincular-patterns/sims/QuadShift68.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
