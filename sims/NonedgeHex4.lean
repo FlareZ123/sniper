@@ -93,6 +93,14 @@ def covered : List Tri := tiles.flatMap tileTriangles
 
 theorem hexagon_has_96_unit_triangles : triangles.length = 96 := by decide
 
+theorem tile_count : tiles.length = 12 := by decide
+
+theorem ten_strip_tiles :
+    (tiles.filter (fun t => t.p == 1 && t.q == 4)).length = 10 := by decide
+
+theorem two_square_tiles :
+    (tiles.filter (fun t => t.p == 2 && t.q == 2)).length = 2 := by decide
+
 theorem all_tiles_have_area_8 :
     tiles.all (fun t => 2 * t.p * t.q == 8) = true := by decide
 
