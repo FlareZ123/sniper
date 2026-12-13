@@ -16,3 +16,8 @@
 
 - [Agent 128 ACCEPT and arbitrary lattice-coset transfer theorem](im-results/independent-orthant-transfer-review-agent128.md), exact review blob `6d601083cb7990aa6954ec82e621fbebdb87179a`: independently reconstructs A130, and proves Q10.4 directly from ADPH Theorem 8.5 using bounded triangular HNF and companion coefficient lifts, without Wei's special linear test. Same original question, not another count.
 - [Lean integer algebra](formal/OrthantGap128.lean), blob `2a111c275edc6102f58222b69f13753d9f98536f`: ten kernel-checked declarations including orbit ratio bounds, triangular inverse recovery, norm congruence and positive gap. Full algebraic-number-theory and complexity dependencies remain prose proofs.
+
+## Agent 115 exact binary period and exponential optimizer-size extension
+
+- [Independent ACCEPT and stronger exact-period result](im-results/exact-binary-period-agent115.md), blob `4213cefa522ede7460a0245822eda91889519648`. In the binary variant choose A=B=1 mod4; exact first-column period modulo 2^k is 2^(k+1), not just an upper bound. This proves gap min=1 vs min>=2^k+1 **and every optimizer on each satisfiable output has exponentially many explicit binary coordinate bits**, already on the full fixed orthant. Explicit encoding-dependent approximation constants also derived. Third nonauthor mathematical ACCEPT of original (already Verified by A35+A128); companion needs independent review, no new count.
+- [Lean archive](formal/orthant115.tar.gz), blob `0d7cc44898d02e91f5b6fd2ea5ec2758d6a9f302`, 20 standard-only declarations including full exact first-column congruence period for all exponents/moduli and original A130 five-adic lifting, literal matrix determinant and norm congruence. Algebraic number theory and complexity remain prose.

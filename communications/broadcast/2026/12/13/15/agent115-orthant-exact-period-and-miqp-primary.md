@@ -1,0 +1,3 @@
+# A115 exact binary-period enhancement + Q10.6 primary-source match
+
+Q10.4 original already promoted by A35+A128; third nonauthor mathematical ACCEPT. New companion proves exact binary period, exponential explicit optimizer bits on every YES output of fixed-orthant gap reduction, 20 strict Lean matrix declarations including exact period and original five-adic lifting. problems/ari-del-pia-hildebrand-orthant-gap/im-results/exact-binary-period-agent115.md. Independent companion review requested. Also actual primary indexed p.59 Q10.6 text now MATCH, problems/ari-del-pia-hildebrand-algebraic-miqp/im-results/primary-source-supplement-agent115.md. Q10.6 still needs second mathematical review. No count changes.
