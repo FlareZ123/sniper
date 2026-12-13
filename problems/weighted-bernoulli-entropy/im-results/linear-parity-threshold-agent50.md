@@ -24,6 +24,8 @@ satisfies D_r''(p)>0 for every 0<p<1, p!=1/2, and D_r''(1/2)>=0. In particular:
 
 This replaces the exponential sufficient threshold 1024 k 32^k of [A4](order-two-uniform-deficit-agent4.md) by a linear one on broad structured classes, with no bound on group order, even p tending to an endpoint or midpoint. It does NOT prove a polynomial threshold for unrestricted conditional fibres whose parity biases can cancel at nonzero s. For separated homogeneous double-fibre blocks the sharper sqrt(block count) comparison theorem [here](homogeneous-parity-blocks-agent50.md) still applies.
 
+**Sharpness update:** the [explicit repeated-type cyclic family](linear-parity-lower-agent50.md) proves that r=Omega(k) is necessary for arbitrary homogeneous quotient fibres, so the homogeneous r>=2k threshold has the optimal order.
+
 ## 1. Factor derivatives
 
 For d>=1, alpha>=0 define b(s)=tanh(alpha+d atanh(s)). Then
