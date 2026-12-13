@@ -125,7 +125,7 @@ For a≤100000, the analytic threshold handles p≥633 (and all p where p^δ≥4
     211..632             1380867                   0
     total                3290776                   0
 
-Exactly 88173 of those had a tied minimum and used modular residues; the largest precision needed was M=19. All counts concern parameter quadruples (p,a,b,q) left after our analytic threshold and parity, not distinct newly solved original questions, nor novelty-deduplicated against every previous sieve. The proof covers every q,b outside the finite loop analytically. The conjecture remains open for some h=2 cases with a>100000 and for general h.
+Exactly 88173 of those had a tied minimum and used modular residues; the largest precision needed was M=19. All counts concern parameter quadruples (p,a,b,q) left after our analytic threshold and parity, not distinct newly solved original questions, nor novelty-deduplicated against every previous sieve. The proof covers every q,b outside the finite loop analytically. **Superseded finite frontier:** the [periodic companion](periodic-log-agent114.md) subsequently extends this to all a with p-free part a'≤100000, and to all h=2^t when p≡3 mod8. The conjecture remains open outside those and the analytic threshold ranges.
 
 ## 7. Eventual periodicity of the normalized log as the p-part of a grows
 
