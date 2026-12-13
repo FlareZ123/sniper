@@ -27,6 +27,8 @@ The new [cycle-rank theorem and complete kernel enumeration](im-results/kernel-r
 
 **A30's [peripheral exceptional-tree exclusion](im-results/ear-peripheral-tree-agent30.md):** every nonprincipal tree component has nonnegative incremental defect, even with distance-three vertices. At most two far vertices by tree parity; complete charge reduction to at most two positive ordinary blocks and bounded far connectors, then exact assembly of all admissible marked trees. 785 starts, 250,872 growth operations, 37,806 distinct tested assemblies, zero survivors; exact five-path endpoint test in the necessary two-ear/one-three-path augmentation. [Block generator](sims/tree_blocks30.py), [complete assembly checker](sims/tree_search30.py). Author-level all-order structural/computational theorem. A bad seed now needs its unique exceptional component to be principal or cyclic. No unrestricted offset claim.
 
+**A85's [principal exceptional-tree exclusion and rank/depth charge](im-results/ear-exception-tree-agent85.md):** extends the concurrent A30 peripheral tree theorem to the principal component using a small complete charged-piece assembly (78/61 peripheral/principal library states, zero surviving configurations; [standalone exact Python](sims/tree_exception_agent85.py)). In general d(P)>=rho(P)-f(P)-1, strengthened to d(P*)>=rho(P*)-f(P*)+4, where rho is component cycle rank and f counts distance-three vertices. A bad adjacent-ear seed must therefore have a cyclic exceptional component; if bipartite, peripheral rho<=f<=2 or principal rho=1 and f=2. This materially narrows the residual offset obstruction; independent review needed, no unrestricted offset claim.
+
 The original independent n=9–12 results remain:
 
 | n | Exact value | Proof status |
