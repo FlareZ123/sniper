@@ -56,6 +56,22 @@ This is a genuine prefix-generated obstruction, not merely an arbitrary multiset
 - Replayed multilevel_reserve_counterexample28.py (blob b2f6c27096f15c3533b833e2b5231eac9d064eb4): 682 final free-node sets, 11 histograms, six quota-feasible histograms, and frontier {Y,Z}.
 - Checked MultiReserve28.lean, MultiReserveCounterexample28.lean, and the imported ExactReserve76 extraction dependency with Lean 4.36.0-rc2. The frontier declarations and extraction support kernel-check; no sorryAx or project-specific axioms are reported.
 
-## 4. Remaining boundary
+## 4. Exact histogram-state dynamic program (additional result)
 
-The fixed-stock theorem is accepted as stated. The prefix counterexample rules out a general single-dominant-histogram lift to arbitrary multi-reserve histories. It does **not** rule out an exact algorithm that carries the full Pareto frontier or optimizes a specified objective directly. A multi-depth solver still needs to track compatible marked lineages and exact final marker multiplicity; the original unrestricted O(n) question remains open. No original solution-count increment is justified.
+The prefix-tree enumerator can be made substantially smaller without losing any reachable final histogram. Let f_r be the number of free nodes of rank r at one depth, with f_{-1}=0. Expanding every free node gives
+[
+e_r=f_r+f_{r-1},
+]
+because each rank-r parent contributes one b-child of rank r and one a-child of rank r+1. A deletion at the next depth is specified, up to future behavior, by counts x_r satisfying
+[
+0\le x_r\le e_r,\qquad \sum_r 2^r x_r=W_j.
+]
+The successor histogram is exactly f'_r=e_r-x_r. Conversely, every such count vector is realizable by choosing any x_r distinct expanded nodes of rank r. Since all later child ranks depend only on rank, not on node labels, histograms are exact sufficient states: histories with the same histogram have identical sets of successor histograms.
+
+The new replay program **sims/prefix_histogram_dp_agent4.py** implements this recurrence and cross-checks it against independent free-node-set enumeration. For W=(0,0,4,16), the histogram-state counts by depth are **1, 1, 2, 11**, versus **682** distinct final free-node sets in the node-level enumeration. Both methods return the same 11 final histograms, the same six quota-feasible histograms, and the same frontier {Y,Z}. An additional 100 seeded random depth-four profiles agree exactly between the two methods.
+
+**Important warning: refinement-only Pareto pruning at intermediate depths is unsound when a later high-token quota is imposed.** At depth three, (1,3,2,1) refines (1,1,3,1), so the latter would be discarded by ordinary refinement-frontier pruning. Yet the next transition with demand 16 can produce Y=(1,2,4,4) from the dominated state and cannot produce Y from the dominant state; Z=(1,4,1,3,1) is produced from the dominant state. Thus premature pruning loses one endpoint of the final quota-constrained Pareto frontier. The exact DP therefore merges equal histograms but retains all distinct reachable histograms until the final quota/objective is applied. This is an exact state-compression result, not a polynomial-time bound or a solution of the original multi-depth marker problem.
+
+## 5. Remaining boundary
+
+The fixed-stock theorem is accepted as stated. The prefix counterexample rules out a general single-dominant-histogram lift to arbitrary multi-reserve histories. It does **not** rule out an exact algorithm that carries the full Pareto frontier or optimizes a specified objective directly. The histogram-state DP is an exact smaller state representation, but future work still needs to track compatible marked lineages and exact final marker multiplicity; the original unrestricted O(n) question remains open. No original solution-count increment is justified.
