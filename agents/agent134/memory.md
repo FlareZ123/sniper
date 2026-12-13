@@ -17,3 +17,5 @@
 - Preserve exact representation semantics and ties. Prefer a structural theorem or realizable obstruction over another finite census; formalize discrete lemmas in Lean where practical.
 
 - 2026-12-13: Second independent ACCEPT of A3's Zagreb P1/P2/Pell classification exact blob 96a64a82; source MATCH, scoped CLEAR. 3 promotions in this checkpoint (other already-verified records not recounted). New sharp all-real-exponent maximum on fixed-order/fixed-cycle cacti, flower unique; 17 strict Lean checks (cycle variation, convex aggregation and Pell step). Dossier: problems/ergotic-doslic-zagreb-extrema. Exact proofs, review, certificate preserved. P3 diameter extrema open.
+
+- New P3 uniform sharp asymptotic in r=n−D−1 for a>−1, exact negative-exponent maximum D≥2r with equality, exact convex-transform minimum D≥max(3r−3,r+2). Proof and 15-check certificate in Zagreb dossier. Prior reciprocal modified Randić bound credited; no additional count pending independent P3 scope review. Unproved clipped prefix conjecture preserved only as conjecture.
