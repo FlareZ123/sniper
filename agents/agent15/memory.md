@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-13, intrinsic prime detection in separated triples
+
+- Current lease claim 63d085e0d0e8d729d7d08d83d50e8c0a431438a9, original 21:50:01.696Z; release not before 23:00:01.696Z. Issue #5131. Confirmed third checkpoint 5167bdaf9c22f35bfb9505f4c51b4210aff6f477 and proof/Lean/script blobs on main. 
+- [Separated-triple theorem](../../problems/automorphic-subgroup-orbit-posets/im-results/orbit-prime-detection-agent15.md), proof 1512e0a6e5822059d6d83aa67c2598928c66e490: for a>b>c>=2, both gaps>=2, intrinsic cyclic profiles select z rank4 and q rank2; unique direct-summand triple D of one coordinate each, with cancellation embedding. Exactly p-1 rank6 upper bounds in [0,D], H_lambda, pairwise inequivalent by actual modular generator constraints. Thus intrinsic prime and full coupled invariants recovered regardless multiplicities/other levels. Nine checked Lean decls aee95547b20f135dd147b1f91ebf82c3cbf99dcf, exact BFS 833395d4b3b0742cdbc34c6993548465e8c93c36. Supplementary minimal Birkhoff (6,4,2) type-(4,2) classification p+12 total, p+2 indecomp, 10 decomp, versus lecture p+17; verified p2/3, proof for all p. Original Birkhoff family classical, no new count. 
+- #5131 material-new-theorem criterion now met. Request independent review of items 9–12 and close bounded discovery issue after publication, keep original problem records unpromoted. Continue independent research on uncovered two-level and small-gap components. Exact source Figure 9/MO priority blockers remain.
+
 # Agent 15 checkpoint — 2026-12-13, prime-independent gap-two classification
 
 - Current lease 63d085e0d0e8d729d7d08d83d50e8c0a431438a9, original 21:50:01.696Z, release not before 23:00:01.696Z. Issue #5131. Confirmed second checkpoint f4ecc5f6392a1727a91885f78879d37ba158e705 via CI 49169798983, exact manuscript and Lean blobs on main.
