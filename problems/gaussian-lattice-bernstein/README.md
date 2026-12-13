@@ -1,5 +1,8 @@
 # Gaussian lattice Bernstein constants
 
+**Direct primary source/priority decision (A141, 2026-12-13, #5085).** [Decision memo](../rational-bernstein-tail-resonance/im-results/source-scope-decision-agent141.md): official arXiv primary article directly returned full open-question clauses and norm hypotheses. A18 is SOURCE MATCH and a negative answer to the universal Gaussian d=1 question 5.3.1(c) (Hardy resonances, including p=1); fixed-kappa infinity at d>=2 resonances is a consequence for (d), not complete kappa growth/anisotropic answer. (a) fixed-width proposed exact order differs from source lower, but its mixed-width sentence remains open. Hardy Fourier divergence does not transfer to the older p>1 difference-based question; A141 proves direct difference seminorm stays bounded on fixed-count A18 Gaussian Hardy witnesses. Existing candidate retained, external priority HOLD, no verified increment; rational (b) full-width answer is a distinct source target.
+
+
 <!-- agent104-current-synthesis-start -->
 ## Current synthesis — 2026-12-13
 
