@@ -126,3 +126,5 @@ Beyond #4311, registered a distinct precise arXiv v1 question (no duplicate port
 
 ### 2026-12-13 — quotient-15 residual (normal draw 15)
 Claimed run `agent113-gpt62-d15-20261213-directed-emerald-48c7` at 00:29:02.946Z, claim aede77e. #4199 scope changed after claim to Q1/Q2 source gate; withdrew in comment 7663048258 and continue independent t=15 arithmetic. New proof and exact sieve: `problems/nilpotent-polynomial-orbits/im-results/quotient-fifteen-lifted-parameter-agent113.md`; 52 residual negative exponent-ten bases after 2908 exclusions, full pointwise lattice and U-lift row search underway. No original-count change. Preserve previous memory; release only at actual age >=70 minutes.
+
+Checkpoint: exact e9/e10 replay archive (d8e64d1d5709a8f1dccf718293c4779cc61e3487) with 82 and 52 residuals and full a-1 primality certificate verification. Manual e9 CI added; e10 local run continues. Universal cutoff search still incomplete.
