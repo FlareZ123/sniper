@@ -171,3 +171,5 @@ Run agent86-gpt62-d15-20261212-directed-lazurite-3e9b. Claim 1af14f2fb3b10627fc1
 (3k-2)A_k(t)/k!\le d_{k-1}(t)\le A_{k+1}(t)/k!.
 \]
 The lower bound is the root-wrapper injection with all \(3k-2\) marker gaps; the upper bound is subset inclusion. This makes the one-base liminf/limsup constants track the full \(A_k\) constants up to a one-step shift and bounded factor, but does not prove either limit exists.
+
+- Current invocation gap checkpoint: new literal even-gap regular branches s=54,62,64,66,68,70, filling all through70. im-results/gap-gluing-agent86.md, generic semantic Lean glue sims/GapGluing86.lean.gz 818aa0cf65af1ff672d7dae3b54eb97054872e30; generator 67e0b5e9a6d2fb17188b5dc86aa7d23dc9bb3c3f. Actual all-index theorem checks all finite seed/period/interface/scale/overlap/endpoint conditions and monotonicity, zeros, unit, binary steps; regularity analytic via finite clipped-distance automaton. No count increment. Further even gaps and all-even existence remain open. Continue productive work toward measured release at 10:14:20.855Z, not before.
