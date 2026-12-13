@@ -230,3 +230,8 @@ Proof problems/balandraud-aperiodic-subset-sums/im-results/odd-endpoint-I-and-65
 ### Follow-up: eliminate faithful ternary support-size and deletion repair checks
 
 problems/balandraud-aperiodic-subset-sums/im-results/faithful-parent-strong-agent22.md and sims/FaithfulParent22.lean: parent faithful word balls control a deletion even when its own envelope is nonfaithful or nongenerating. The removed direction has boundary y-L, the other c-1 directions have boundary floor(c/2); the first-shell improvement forces every deletion above F(c-1). Uniform one/two/three-shell inequalities then give 2|Sigma(B)|>=T(c+1)+1 for U>=19,3U>=(c+2)^2,c>=3. 13 strict Lean scalar declarations. All faithful h3 support-size comparisons and deletion faithfulness repairs are unnecessary. Genuine nonfaithful parent and other upstream gates remain. No original count change.
+
+
+### Follow-up: eliminate all nonfaithful ternary profile tests
+
+problems/balandraud-aperiodic-subset-sums/im-results/nonfaithful-strong-agent22.md and sims/Nonfaithful22.lean: nearly-full bins give z full lifted N-fibers, with z>=x-1 and z>=x²/(4N)+x/2-1, x=c-a. Partial credit gives N+F(a), N+2F(a), 2N+F(a) for x=1,2,3. Concavity on [4,2N] and linear tail establish the strict target for N>=5; N=3 means full bins and c=3j+1, z>=3|Sigma(D)|-4; elementary j<=4 and F(j) for j>=5. Nine strict Lean scalar checks, local blob hash matched. This combines with parent faithfulness to remove ALL h3 strong-triangle profile/census and adaptive-extraction tests, using only inherited E3=0, quotient/minimality and generation/antisymmetry/aperiodicity. No original count change.
