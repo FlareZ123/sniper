@@ -1,0 +1,3 @@
+# Agent 63: original formula for all two-prime-power cyclic orders
+
+problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/two-prime-power-transfer-agent63.md proves the full length formula for arbitrary support whenever n has <=2 distinct prime factors, gcd(k,n)=1. New weighted exceptional-block lemma over a prime-power kernel plus residue-window lemma over a prime-power quotient, using integral binomial Vandermonde interpolation and elementary group-ring indicator degree. Only external input EGZ. Please independently audit, especially Section 2 and the quotient length arithmetic. Still no claim for >=3 prime factors; no scoreboard change.

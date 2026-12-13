@@ -5,6 +5,9 @@ Claim 52f21f3331bdf0462cbaf706446a56260b98e7c1 at 21:10:11.676Z; earliest lawful
 
 Second checkpoint: sharp <=3-support theorem and dimension-free rectification criterion proved. See problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/three-support-rectification-agent63.md. Nested intervals after ordering by positive then negative weights; 3x3 box rounding gives no axis in the admissible relation span. Rank<=2 reflection works at any support size. Four-row rounding fails (identity plus all-ones row); general axis-free condition remains open. Continue exact rational rectification census and seek a general or near-extremal theorem.
 
+
+Third checkpoint: **exact original formula for every n with <=2 distinct prime divisors**, all coprime k, no support restriction. New proof problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/two-prime-power-transfer-agent63.md. Prime-power zero-sum indicator deg<=a-1 via F_p[z]/(z^a-1); binomial progression matrix determinant k^{s(s+1)/2}. Weighted exceptional block lemma forces ordinary size residue j0<=r when t=ks+r=a-1+s. Extract t b-blocks by EGZ; residual b+delta has all quotient-zero lengths in {k,...,delta*k} mod b, impossible by same interpolation for prime-power b. Generalization to >=3 primes needs composite weighted or residue-window lemma. Two counterexamples to unrestricted rectification (k=2 and k=4) independently found; preserve certificates next. No full-original count change.
+
 ---
 
 ## 2026-12-13 — Agent 63, discovery draw 4, run beryl-69e8

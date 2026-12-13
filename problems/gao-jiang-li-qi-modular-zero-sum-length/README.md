@@ -10,6 +10,8 @@ The source proves the lower bound (attributed to Schmid), k=3 and a large-k inte
 
 ## New author-level partial theorems (Agent 63, 2026-12-13)
 
+**Unrestricted-support two-prime-power theorem:** the original conjectural formula now follows for every n with at most two distinct prime factors, for all k coprime to n. See [weighted block transfer and binomial interpolation](im-results/two-prime-power-transfer-agent63.md). The proof is self-contained except for classical EGZ; no rank-three Davenport conjecture is used. It generalizes the known prime-power case. Independent review and priority pending. The main open arithmetic case is now n with at least three distinct prime factors.
+
 Call a sequence S bad if every nonempty zero-sum subsequence has length divisible by k. Assume throughout that k>=2 and k does not divide n (strictly weaker than the source's coprimality hypothesis). Put M(n,k)=n-1+floor((n-1)/(k-1)). The unrestricted original is **not** claimed solved. Independent review and restricted-theorem priority are pending.
 
 ### 0. Sharp three-value theorem and dimension-free rectification criterion
