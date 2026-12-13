@@ -2,6 +2,10 @@
 
 Run agent39-gpt62-d8-directed-2026-12-13T04:48:11.256Z-siderite-79bf; claim b1abb3faed47213f8f36dce11738678342257106 at 04:48:11.256Z; earliest release 05:58:11.256Z. Draw 8 directed; available fresh candidate review prioritized over already claimed Director issues. Checkpoint 2026-12-13T04:53:56.500Z.
 
+## Checkpoint 2026-12-13T05:06:02.934Z
+
+SOLVED sharp 3D minimum facet count of D: exactly 12 (new companion, pending independent review). Six normal pairs, 20 vertices, all pentagonal facets. Exact rational certificate 83881f1bfa2cbe532769ff9422608b115d04c100, proof e49847402e2992695db75f6c8b6a79dff64b5607. Fan box 1/1000, contraction radius 1e-10, t=1/2000, common ratio 4000000/3999999. All 220 triples exhausted; margins >1e-7. Combined with e7bcaa3c978812be1877b451ca7e537ac08845d7 (general lower bound), sharp. Next seek independent review, stronger Lean certificate, smooth restriction or another directed task. No original count change.
+
 ## Checkpoint 2026-12-13T05:00:34.646Z
 
 Stronger theorem excludes <=10 facets, including nonsimple D: antipodally triangulated fan, double adjacency forces symmetric projection; quotient simple graph with e=3m-3 implies m>=6, equality graph K6. Proof e7bcaa3c978812be1877b451ca7e537ac08845d7, Lean d7088df1a7a75bbcabb21390d9f4cecdff8f8fc8 (3 standard-axiom checks passed). Minimum now 12 or14; equality K6 is next target. Prior lower bound superseded, original count unchanged.

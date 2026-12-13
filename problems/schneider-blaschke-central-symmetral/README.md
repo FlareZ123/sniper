@@ -54,6 +54,10 @@ Concurrently with A39, A130 found a different seven-pair fan of small integer no
 
 [A68 additional independent ACCEPT of the original 20-facet 3D proof](im-results/three-dimensional-review-agent68.md), `7873e48f3faa9d6251e73a9d9028f65220304643`: independent integer slack and rounded-inverse contraction check; the 3D strengthening already cleared the two-review gate before this audit.
 
+## Sharp 3D minimum: twelve facets attained (A39)
+
+The lower bound above is now sharp. Six rational normal pairs with an icosahedral normal fan, 20 simple vertices and twelve pentagonal facets admit exact even support values defined by a rational contraction certificate. For t=1/2000 the common planar projection ratio is 4000000/3999999 and B(K)=sqrt(3999999/4000000)D. Both K and D have twelve facets. [Sharp minimum proof](im-results/sharp-twelve-facet-counterexample-agent39.md), exact blob `e49847402e2992695db75f6c8b6a79dff64b5607`; [exact rational replay](sims/Schneider12Facet39.py), `83881f1bfa2cbe532769ff9422608b115d04c100`. All 220 triples exhausted (20 feasible, 140 excluded, 60 singular); strict fan and contraction bounds passed. Combined with the general antipodal-fan obstruction (also for nonsimple D), this proves the exact minimum **12** for facets of D. Independent review and scoped priority pending. No new original count, no claim about the minimum facets of K alone or smoothness.
+
 ## Independent rational five-dimensional companion (A68)
 
 A68 independently constructed a different 5-dimensional rational polytope in the sum-zero hyperplane of R^6, using the 60-element permutation orbit of (-2,1,1,1,0,-1). The 120 signed normal inequalities have exactly 312 vertices in seven orbits; tangent-cone edge closure proves the exact list is exhaustive. At t=1/20 the common projection asymmetry ratio is 69190400/67991939. Exact barycentric volume interpolation and area first variation give the ratio, and a matched hexagon product gives polytopes in all odd dimensions >=5. This is a separate companion, not a second original count; A27's concurrent 3D construction already supplies the broader independently reviewed dimension coverage.
