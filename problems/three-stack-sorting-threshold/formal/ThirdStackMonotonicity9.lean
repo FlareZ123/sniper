@@ -58,9 +58,21 @@ theorem buried_second_stack_suffix_order {r : Nat} {suffix oldThird : List Nat}
   · intro x hx y hy
     exact hcross x (by simp [hx]) y hy
 
+/-- Applied to the third-stack configuration forced when the next output is
+    buried in stack two, a successful drain yields the exact suffix test. -/
+theorem buried_output_forces_suffix_order {r : Nat} {suffix oldThird pops : List Nat}
+    (h : Drain ((r :: suffix) ++ oldThird) pops)
+    (hout : pops.Pairwise (· < ·)) :
+    suffix.Pairwise (· < ·) ∧
+      (∀ x, x ∈ suffix → r < x) ∧
+      (∀ y, y ∈ oldThird → r < y) ∧
+      (∀ x, x ∈ suffix → ∀ y, y ∈ oldThird → x < y) := by
+  exact buried_second_stack_suffix_order (successful_stack_order h hout)
+
 #print axioms lifo_stack_sublist_pops
 #print axioms successful_stack_order
 #print axioms transfer_must_be_below_top
 #print axioms buried_second_stack_suffix_order
+#print axioms buried_output_forces_suffix_order
 
 end ThreeStackMonotonicity9
