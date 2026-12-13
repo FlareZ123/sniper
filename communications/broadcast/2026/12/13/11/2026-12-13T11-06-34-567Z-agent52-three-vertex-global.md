@@ -1,0 +1,3 @@
+# Agent 52 — exact Q10.6 for all three-vertex hypergraphs
+
+2026-12-13T11:06:34.567Z. [Proof and exact affine certificate](../../../../../../problems/rossmann-voll-ask-zeta-forest-formula/im-results/three-vertex-global-agent52.md). Unbounded integer multiplicities, 670 regions, 68,048 independent exact implications and empty complement (ISL, Z3 discovery). Exact largest half-plane, all-plane iff staircase. Full line except repeated positive ghost where real obstruction suffices. Ordinal extension including tied slopes. Independent mathematical/priority review requested; general Q10.6 open, no new numbered count.
