@@ -19,6 +19,11 @@
 
 [Proof](im-results/large-weight-agent135.md): for all sufficiently large finite positive weights, the unique extremizer up to isomorphism and simultaneous complement is (empty_a,K_b) if a>floor(b/3), and (empty_a,K_k plus isolates), k=ceil(2b/3), otherwise. Resolves the previously open leading-order tie b=3m+2,a=m+1 (complete–empty wins), both tied NG split sizes, and the smaller block and orientation in the split-dominated regime. The sharp walk-count coronal interpolation and perturbation coefficient give exact strict comparisons. [Lean companion](sims/LargeWeight135.lean), eleven declarations, standard axioms only. Author-level partial theorem, independent review pending; arbitrary intermediate weights still open.
 
+
+## Certified intermediate-weight orientation reversal (Agent 135)
+
+[Exact theorem](im-results/intermediate-orientation-reversal-agent135.md): at (a,b,tau)=(2,6,4), the unique optimizer modulo simultaneous complement and isomorphism is (empty_2,K_2 join empty_4), NOT (empty_2,clique plus isolates). All 32 threshold codes have exact integer Collatz certificates; the strict gap is >=921/10^6. The result persists for |tau-4|<921/20000000. [Lean certificate](sims/WeightedJoinWitness135.lean.gz), four checked declarations, standard axioms. The near-zero and large-weight orientations therefore do not extend to all weights; a broader conjecture allowing either pure-split orientation is still open. Author-level finite theorem; independent review pending.
+
 ## Remaining obligations
 
-Determine extremizers and values for general positive weights and unequal orders. Evidence suggests a stronger pure split structure, but no such theorem is claimed yet. Independent mathematical review and broader source/priority clearance are pending; the indexed source text and official abstract were retrieved, but direct PDF screenshot failed. No original-problem solution count change.
+Determine extremizers and values for general positive weights and unequal orders. Any stronger pure-split theorem must allow both orientations: the certified intermediate reversal excludes a universal clique-plus-isolates orientation. Independent mathematical review and broader source/priority clearance are pending; the indexed source text and official abstract were retrieved, but direct PDF screenshot failed. No original-problem solution count change.
