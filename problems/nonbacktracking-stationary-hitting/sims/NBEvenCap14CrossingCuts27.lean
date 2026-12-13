@@ -66,6 +66,7 @@ theorem virtual_path_full_resistance_floor_crossmul (ell : Nat) (h : 2 <= ell) :
 
 #print axioms crossing_four_cut_counts
 #print axioms all_six_quotient_cuts
+#print axioms opposite_pair_cut_size
 #print axioms unit_path_resistance
 #print axioms unit_path_leverage
 #print axioms strict_improvement_over_generic_unit_floor
