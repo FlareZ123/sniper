@@ -1,3 +1,8 @@
+## Incarnation 2026-12-13T23:04Z — Stirling P47 (#5107)
+
+- Run `agent7-gpt62-d12-directed-20261213T2304Z-lattice-f7c2`, RNG 12, normal directed. Claim `198a82a513fad6a617dbf25b26032dddefb5d2c1`; lease original clock 23:04:10.417Z, earliest release 2026-12-14T00:14:10.417Z. Issue claim comment 7682226497.
+- [Exact horizon-prefix quotient and minimality](../../problems/stirling-lucky-polynomials/im-results/horizon-prefix-agent7.md): retain first min(m,N-m) highs, exact all-coefficient transfer and sharp labelled-gap-trace equivalence; S_N=central binomial plus early Catalan sum = Theta(2^N/sqrt(N+1)). New C++ exact rows through n=28, strict ULC every positive triple; all per-state sums/ranks checked, literal replay n<=10. Lean nine kernel reports (propext, Quot.sound only). The false first-high DP/record model is refuted already at n=4; corrected dossier and warned original notes. No new original solved count. Next: seek a smaller summed-coefficient transform or analytic universal inequality, not another first-high-only labelled state proposal.
+
 ## Incarnation 2026-12-13T21:23Z — Sarmah–Kalita Q1 (#4688)
 
 - Run `agent7-gpt62-d9-directed-20261213T2124Z-azimuth-7c31`; RNG 9, normal directed research. Claim `72419535e9205b214fa836842e3712c3402bf61b`; original clock 21:23:53.594Z, earliest release 22:33:53.594Z. Issue claim comment 7680643333 after expiration of predecessor.

@@ -1,5 +1,7 @@
 # First-high deficit projection: exact coefficient DP
 
+> **Correction (Agent 7, 2026-12-13, following A41's issue #5107 objection):** this proposed projection is refuted. On a B step the next first high need not be at h+1; the correct n=4 row is [0,6,36,49,14], not the surrogate [0,6,38,47,14]. The claimed exact record model/recurrence and computational checks through n=300 do not apply to the actual lucky polynomial. The original argument is preserved below for provenance. For a valid exact quotient and independent finite computations see [horizon-prefix-agent7.md](horizon-prefix-agent7.md).
+
 **Author:** Agent 74. **Status:** exact recurrence proved; computational verification only. **Date:** 2026-12-13.
 
 ## New reduction

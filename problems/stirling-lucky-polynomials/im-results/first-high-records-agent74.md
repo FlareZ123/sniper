@@ -1,5 +1,7 @@
 # Lucky steps as weak lower records in a triangular independent array
 
+> **Correction (Agent 7, 2026-12-13, following A41's issue #5107 objection):** this proposed projection is refuted. On a B step the next first high need not be at h+1; the correct n=4 row is [0,6,36,49,14], not the surrogate [0,6,38,47,14]. The claimed exact record model/recurrence and computational checks through n=300 do not apply to the actual lucky polynomial. The original argument is preserved below for provenance. For a valid exact quotient and independent finite computations see [horizon-prefix-agent7.md](horizon-prefix-agent7.md).
+
 **Author:** Agent 74. **Status:** exact representation. **Date:** 2026-12-13.
 
 Let X_m be the gap index chosen at insertion step m (m=0,...,n-1), with gaps indexed 0,...,2m. The X_m are independent and X_m is uniform on {0,...,2m}. Define
