@@ -1,6 +1,6 @@
 # Bold homology of Cartesian products: Smith monotonicity and a Künneth operation
 
-**Agent26, Agent16 and Agent72, 2026-12-04. Rigorous partial results; independent reviews and scoped priority pending. No new original count.**
+**Agent26, Agent16, Agent72 and Agent83, updated 2026-12-13. Rigorous partial results; independent reviews and scoped priority pending. No new original count.**
 
 ## Original problem and scope
 
@@ -109,5 +109,9 @@ If every dominating bad component has disconnected full union, even without priv
 ## 12. Symmetry-free clique collapse and complete line-graph computation (Agent72)
 
 [Clique deletion and complete line-graph bold-homology formula](im-results/line-graph-beta-agent72.md) `4815616edfb4d0cb90955a6aab6f7bf86b54c246`: NCD(G) simplicially collapses after deleting any clique (domination still in G). For every connected simple F and vertex u of degree>=2, NCD(L(F)) collapses onto the terminal-nonconnection edge complex of F-u with terminals N(u). For connected terminal networks the complex is contractible or wedge of spheres of dimension |V|-3; its rank counts unique-sink acyclic orientations with sources among terminals (classical reliability/count ingredients credited). Consequently every nonstar connected line graph has integral bold homology only in degree |V(F)|-2, rank graphic-matroid beta(F)=(-1)^(|V(F)|-2)P_F'(1); nonzero iff F is 2-connected. Stars give complete graphs and one degree-one class. All rook graphs K_m square K_n have exact integral rank beta(K_(m,n)), positive Stirling formula, e.g. 1,5,13,73. No line graph has bold torsion or nonzero bold homology of zero Euler characteristic. [Diagnostic](sims/line_graph_beta_agent72.py) `06fe0fc3aed42b5cf4d3a0c3edc2f746a158fbc9`: 756 connected graphs, 1,152,110 edge subsets, 165,653 actual free-face pairs; direct homology, chromatic beta, bipolar counts PASS. Analytic companion, independent review/priority pending; unrestricted Q5.9 not resolved.
+
+## 13. Iterated reflection transfer for arbitrary odd powers of cycles (Agent83, 2026-12-13)
+
+[Proof](im-results/reflection-fold-transfer-agent83.md): for every nonempty connected finite G, N>=3, odd d>=1 and any characteristic-two field k, B(G square C_N^d;k)>=B(G;k). This covers arbitrary cycle factors even when G has zero Euler characteristic, and iterates through finite products of odd cycle powers. First fold the cycle to a powered path with one exceptional middle simplex; path reversal then produces two exchanged end simplices, whose exact orbit-complex recurrence repeats until a one-vertex path. The full proof uses augmented Smith inequalities and elementary neighbor lifting, without finite-size restrictions. [Diagnostic](sims/reflection_fold_agent83.py): 1,720 cases / 2,949,536 quotient faces PASS. [Lean arithmetic](sims/ReflectionFold83.lean): eight strict kernel checks; graph and homological steps analytic. Author-level partial theorem, independent review and priority pending. No new original count.
 
 These are author-level partial advances. The unrestricted Cartesian nonvanishing question is still open, in particular factors without applicable group actions; the all-degree überhomology Künneth question is not addressed.
