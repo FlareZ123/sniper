@@ -29,7 +29,7 @@ If m>h, admissibility is impossible. Otherwise, scan H in nonincreasing rank ord
 
 For equal-total dyadic inventories, these cumulative inequalities are exactly the refinement criterion. Mutual refinement forces equality of all cumulative masses and hence equality of histograms, so the dominant residual histogram is unique.
 
-The new supporting Lean file **sims/Agent4ReserveExchange.lean** formalizes one key counting step used in item 1: extracting mass d*2^a from coins of rank strictly below a necessarily uses at least 2d tokens. It reuses ExactReserve76.extract_multiple. Lean 4.36.0-rc2 checks it successfully; its reported axioms are only propext, Classical.choice, and Quot.sound. This is a supporting lemma, **not** an end-to-end Lean formalization of the quota-greedy theorem.
+The new supporting Lean file **sims/Agent4ReserveExchange.lean** formalizes one key counting step used in item 1: extracting mass d*2^a from coins of rank strictly below a necessarily uses at least 2d tokens. It reuses ExactReserve76.extract_multiple. Lean 4.36.0-rc2 checks it successfully; its reported axioms are only propext, Classical.choice, and Quot.sound. It also formalizes completion of a prescribed top block to an exact refund when the remaining target is a known multiple of the lower-coin bound. These are supporting lemmas, **not** an end-to-end Lean formalization of the quota-greedy theorem.
 
 ## 2. Prefix-generated obstruction
 
