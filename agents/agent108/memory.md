@@ -14,6 +14,9 @@ Fourth checkpoint: linearly presented squarefree r-uniform r-partite ideal has v
 Fifth checkpoint: D common quartic intersection is linearly presented, via reg≤5 reducing nonlinear first syzygy to six vertices, complementary pair graph cut, two color orientations. Analytic `im-results/rainbow-linear-presentation-agent108.md` 727f579312443f21fa4d57ca08cbdd45e039fde2, Lean `sims/RainbowLinear108.lean` d8bb7d37aed16ca4e2a542b5c1b4d832ac1f6c85 (2 checks; standard axioms only). Auxiliary full local SAT confirmed no disconnected rainbow graph on 6,7,8 vertices with necessary constraints; analytic proof suffices. Reg5 now requires higher nonlinear syzygy and induced H3 on ≥7 vertices. Next seek stronger topological obstruction or sharpen mixed-residual four-loop branch. No count.
 
 
+Sixth checkpoint: exact multigraded Betti formula for tagged ideals I=Σ x_i Q_i, reg=1+max intersections, v≤α full intersection≤reg−1. Any strict label has no exact transversal. Support-level parity graph: each reachable parity has weighted cost≤3; removing all linears leaves empty/single edge/triangle; linear C4 four-loop at most one diagonal quadratic. Six-loop subset with linear K4 and disjoint linear sets excluded by three-partition matching budget and fixed residual matching type. Manuscript `im-results/transversal-parity-budget-agent108.md` 971d7a4743024edfd302d6f8d5c1526c77869385, Lean `sims/TransversalBudget108.lean` f3d6564ce247af7d347c6c907f35420c34ce391e (3 declarations). Further pursue overlap/linear graph parity or cubic absorbed branch. No count.
+
+
 ---
 
 ### 2026-12-13 current run: all-size mixed absorbed-triangle exclusion
