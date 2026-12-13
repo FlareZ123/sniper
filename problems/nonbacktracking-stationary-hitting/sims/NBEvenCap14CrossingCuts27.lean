@@ -24,6 +24,8 @@ def crossingLeverage (ell : Rat) : Rat := 3 / (3 + 5 * ell)
 def genericFourCutFloor : Rat := 1 / 3
 def genericVirtualFloor : Rat := 6 / 17
 def crossingAlternativeResistance : Rat := 3 / 5
+def classBonusMultiplier : Rat := 43 / 200
+def crossingClassBonusGain : Rat := classBonusMultiplier * (crossingAlternativeResistance - genericVirtualFloor)
 
 theorem unit_path_resistance : crossingResistance 1 = 3 / 8 := by
   decide +kernel
@@ -46,6 +48,9 @@ theorem virtual_alternative_resistance_improves_generic_floor :
     crossingAlternativeResistance - genericVirtualFloor = 21 / 85 := by
   decide +kernel
 
+theorem exact_series_class_bonus_gain : crossingClassBonusGain = 903 / 17000 := by
+  decide +kernel
+
 /-- Clearing positive denominators, the unit-path resistance floor is valid
 for every integral path length at least one. -/
 theorem unit_resistance_floor_crossmul (ell : Nat) (h : 1 <= ell) :
@@ -65,6 +70,7 @@ theorem virtual_path_full_resistance_floor_crossmul (ell : Nat) (h : 2 <= ell) :
 #print axioms virtual_path_full_resistance
 #print axioms crossing_alternative_resistance
 #print axioms virtual_alternative_resistance_improves_generic_floor
+#print axioms exact_series_class_bonus_gain
 #print axioms unit_resistance_floor_crossmul
 #print axioms virtual_path_full_resistance_floor_crossmul
 

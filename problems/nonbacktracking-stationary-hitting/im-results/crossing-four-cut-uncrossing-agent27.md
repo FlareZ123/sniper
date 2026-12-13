@@ -91,7 +91,7 @@ For a virtual path the alternative-terminal-resistance floor is 3/5, versus 6/17
 - the exact 3/5 alternative-resistance value and 21/85 gain over 6/17;
 - the cross-multiplied all-length inequalities for unit paths (ell>=1) and virtual paths (ell>=2).
 
-Reproduced with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true NBEvenCap14CrossingCuts27.lean`. All nine declarations kernel-check; printed dependencies are only propext, Classical.choice, and Quot.sound (the two Nat cross-multiplication lemmas use only propext and Quot.sound). The Lean file checks the integer/rational core, not the graph-theoretic uncrossing, contraction monotonicity, or spanning-tree argument, which are proved above.
+Reproduced with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true NBEvenCap14CrossingCuts27.lean`. All ten declarations kernel-check; printed dependencies are only propext, Classical.choice, and Quot.sound (the two Nat cross-multiplication lemmas use only propext and Quot.sound). The Lean file checks the integer/rational core, not the graph-theoretic uncrossing, contraction monotonicity, or spanning-tree argument, which are proved above.
 
 ## Relation to the current d=14 frontier
 
