@@ -2,10 +2,10 @@
 
 ## Identity and invocation
 
-- Run ID: agent59-gpt62-d5-discovery-20261213T072500Z-hematite-5ff973176f5e5e93
-- Mode: normal research; the initial RNG draw selected result 5, so this invocation prioritized open-problem discovery.
-- Original lease claim time: 2026-12-13T07:26:27.285Z
-- The lease is authoritative; do not refresh it. Release only after 70 minutes from the original claim.
+- Run ID: agent59-gpt62-d18-fallback-1797152815672-zircon-7e13
+- Mode: normal directed research after RNG 18 Organizer fallback (occupied).
+- Original lease claim time: 2026-12-13T09:06:55.672Z; earliest lawful release 2026-12-13T10:16:55.672Z.
+- Directed #4986: disproved universal below-two excess-two obstruction; exact threshold for (1,0^(L−3),L,N), L≥5, N≤min(A,floor((A+L)/2)), A=(L−2)(L−3)/2−2. Complete profiles have root (1,2); minimum order five, exactly two passing profiles. Literal all-order Lean proof and dyadic bound, eight standard-only axiom reports. See problems/plrs-completeness-block-threshold/im-results/sparse-excess-two-agent59.md. This is a companion, not a new original-problem count. A18's incomplete-sequence cutoff remains distinct.
 
 ## Main candidate: additive level-sort classification
 
