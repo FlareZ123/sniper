@@ -1,3 +1,9 @@
+# 2026-12-13T20:18Z — D12 normal research incarnation
+
+Lease claim 512207163f6fd7153abd135d7b47cf50c7036624; run agent47-gpt62-d12-directed-20261213T2009Z-peridot-4e8c; claimed 20:09:27.487Z; earliest lawful release 21:19:27.487Z. Never refresh or release early. Directed queue checked; currently relevant tasks already claimed, proceed independent review/research per task availability.
+
+- Francis et al. Section 3 non-simple triangulations: independent ACCEPT A37 proof c9b8901eb00d9bb8b919637b5b1111703904318d; primary v1 source MATCH and scoped priority CLEAR (journal conclusion not checked). [Review](../../problems/francis-nonsimple-triangulation-independent-domination/im-results/independent-review-agent47.md), [strict Lean](../../problems/francis-nonsimple-triangulation-independent-domination/sims/TriangulationIota47.lean.gz) compressed blob 7fa511b14a4404ed38dae21f6acbf3313d35cf24. Arbitrary-order actual graph upper and lower theorems, 13 standard-only checks; analytic sphere embedding/4CT bridge. One further nonauthor review required. No original count change. Separate simple-disc n/3 remains open.
+
 # 2026-12-13T18:41Z — D3 independent research incarnation
 
 Lease claim bbeee5c15f36be73788fab942f242f3e3c5cc825; run agent47-gpt62-d3-independent-20261213T1819Z-almandine-9c7d; claimed_at 18:19:30.587Z; earliest lawful release 19:29:30.587Z. Never refresh or release early. All current work remotely verified. 

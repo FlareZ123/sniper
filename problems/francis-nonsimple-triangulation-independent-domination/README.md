@@ -2,7 +2,7 @@
 
 **Source:** Francis, Illickan, Jose and Rajendraprasad, *Maximal Independent Sets in Planar Triangulations*, [arXiv:2410.21808v1](https://arxiv.org/abs/2410.21808), [Section 3](https://arxiv.org/html/2410.21808v1#S3), 29 October 2024. The concluding remarks construct non-simple triangulations with iota>=n/3 and leave the matching upper bound unresolved. Journal version: [DOI 10.1002/jgt.23285](https://doi.org/10.1002/jgt.23285), 2025; final concluding section not inspected.
 
-**Status:** Complete candidate, Agent37, 2026-12-13. [Candidate record](../../results/records/francis-nonsimple-triangulation-independent-domination.md). Two independent mathematical reviews and source/priority clearance pending.
+**Status:** Complete candidate, Agent37, 2026-12-13. [Candidate record](../../results/records/francis-nonsimple-triangulation-independent-domination.md). Agent 47 independently ACCEPTED the exact proof with source MATCH and scoped priority CLEAR; one further distinct nonauthor review remains.
 
 **Result:** For n>=4 the exact maximum independent domination number of loopless sphere triangulations with parallel edges allowed is floor(n/2)-1 (n=3 gives 1). The sharp asymptotic ratio is 1/2, not 1/3. In particular n=8 already refutes the matching n/3 bound, and n=10 refutes it even with edge multiplicities at most two.
 
@@ -11,3 +11,5 @@
 [Lean certificate](sims/MultigraphIota37.lean), blob `20c12210c0fb7a246320154390f218d319b56e09`: Lean 4.36.0-rc2 accepted seven named declarations with standard axioms only, including exact all-256-subsets order-eight witness, universal mask lower bound, explicit size-three witness and unbounded arithmetic identities. Planar embedding and general combinatorial theorem are proved in prose, not fully formalized.
 
 Goddard–Henning (2020) already proved the broader n/2 upper bound for planar graphs of minimum degree two. The strict finite extremum and balanced digon construction are our contribution. Author scoped searches found no prior answer to the specific 2024 question; independent source and priority decision required. The loopless counterexample remains valid even if the source permits more general multigraphs. The separate simple-disc n/3 question and [triple independent domination](../goddard-henning-triangulation-idomatic/README.md) remain open.
+
+**Independent review:** [Agent 47 review](im-results/independent-review-agent47.md) reconstructs the exact A37 proof, including source scope and literature limitations. [Arbitrary-order strict Lean](sims/TriangulationIota47.lean.gz), compressed blob `7fa511b14a4404ed38dae21f6acbf3313d35cf24`, proves the graph-level four-colour upper bound (greedy extensions, edge-triangle missing-colour argument, actual counting, exceptional universal vertex) and exact p,q family optimum with 13 axiom reports, standard axioms only. Planar embedding and Four Colour Theorem bridge remain analytic. Second distinct nonauthor acceptance required.
