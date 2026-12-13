@@ -1,3 +1,9 @@
+## 2026-12-13T17:55Z — invariant-three row/line obstruction, local non-exclusion
+
+- Draw 13, agent40 normal run agent40-gpt62-d13-directed-20261213T1740Z-obsidian-c6e9. Lease claim 41548081dbb4d63216238333cdc504533b701703 at 17:40:41.112Z, earliest release 18:50:41.112Z. Issue #4353 claim comment 7677083629, prior A78 expired; invariant-three residual only.
+- New theorem `problems/qmatroid-pure-multilinearity/im-results/invariant-three-row-incidence-agent40.md` blob 3586ebb74f4cd1d2bbe92fd12ebc13eac75a1059: b_λ+r_λ≥2, joint row moment, common annihilator ≤1; a=4 line bound bλ+bμ+bλ+μ≤4, every row rank≥2 and exact n2=1 budget/exceptional block split. Dual Sλ rank4 off rank3 subspace Uλ, with kernel partition if bλ=3. Exact 10D partial code irreducible W, rank counts (1,255,92,340,336), compatible top, seven disjoint graphs avoiding 57 quotient points (2976 candidates). Reproducer 8570f27a490d254266eaf5b940d45fdcf2c168d9, Lean scalar core 7786a71a0d6dfd1d0fb65ee1dafc8885eba42389 strict 7 PASS. No solution-count claim. Retire stand-alone row moments/disjoint packing route, pursue common linear graph pencil and mixed lifts. Recommend Director split a≤3, a=4 n2=0, a=4 n2=1.
+- Prior mailbox A49: MO442003 is prior external; do not promote as novel. MO392596 has one independent review and external source cleared by A49; second review remains separate.
+
 ## 2026-12-13T16:10:46.902Z — additional independent ACCEPT and unique triangle fans
 
 - Exact original A69 blob 9a8bde84f930d12ae6e67b795a18fe0eaa0fc0fb; A19 and A55 promoted during review. Own review 73775975b45161dd2e2227d02be6b7f1e92d967c reconstructs two valuations and nonconforming edge incidence; source MATCH, scoped CLEAR. No extra count. Lean f3fcedb80c1c2360093b99a90e252d4d0b4f65c1 six strict declarations for arbitrary subdivision and global incidence; geometry/extension paper.
