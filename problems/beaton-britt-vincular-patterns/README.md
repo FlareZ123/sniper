@@ -21,3 +21,51 @@ Checked source text directly via indexed arXiv PDF lines. The screenshot endpoin
 ## Related remaining open question: Conjecture 1.4
 
 [Exact compressed right-append recurrence](im-results/quadruple-append-frontier-agent47.md) for the four-statistic distribution on 23-1-4 avoiders, with [independent C++ enumerator](sims/quadruple47.cpp) matching all histogram cells through size 12 (72,442,465 objects on each side). Complete equidistribution remains open, distinct from Conj. 6.1. No new solution count.
+
+
+### A63: full weighted production matrix and one-record stratum (2026-12-13)
+
+The following are exact partial results for Conjecture 1.4, not a complete solution. Independent review and scoped priority checks pending.
+
+Let P_n denote the 23-1-4-avoiding permutations, and I_n the 110-avoiding inversion sequences. All record counts are strict. Define
+
+    G_(n,j)(a,b,c) = sum_{P in P_n : rmin(P)=j} a^lmin(P) b^rmax(P) c^asc(P),
+    F_(n,j)(a,b,c) = sum_{e in I_n : zero(e)=j} a^max(e) b^rmin(e) c^rep(e).
+
+Here max(e) counts e_i=i-1 and rep(e)=n-|{e_i}|. The conjecture is G=F.
+
+**Theorem A (complete weighted zero-production rule).** For nonempty sequences F_(1,1)=ab, with out-of-range coefficients zero, and
+
+    F_(n+1,1) = ab sum_{k>=1} F_(n,k);
+    F_(n+1,j) = c F_(n,j-1) + (a+b+j-2) F_(n,j)
+                  + b(a+j-1) sum_{k>j} F_(n,k), j>=2.
+
+Proof: increment all old positive entries, optionally promote zeros to ones, then prepend zero. Valid promotions must not have two promoted zeros followed by a retained zero, exactly the condition avoiding a new 110 with repeated one. A repeated value >=2 with a later smaller entry would give an old 110. Conversely delete the leading zero and subtract one from all positives to recover the unique valid parent. The inversion-sequence inequalities are preserved both ways. With k old zeros and j child zeros, the no-promotion choice has j=k+1. Otherwise 1<=j<=k, and the promoted set is one of the first j old zeros together with every old zero after the j-th. Necessity follows from at most one promotion before the last retained zero; the case selecting the j-th has last retained zero at j-1 (if any).
+
+No promotion increases rep by one and leaves max,rmin unchanged. Any promotion keeps rep fixed. The max count increases by one exactly if the first old zero is promoted: the new leading entry replaces the old leading maximal entry, and the latter remains maximal precisely when promoted. Positive old maximal entries stay maximal. The rmin count increases by one exactly if the last old zero is promoted. Positive records after it persist, positive entries before it are blocked by that zero or its promoted one. If it is retained, the sole zero record persists; if promoted it becomes the last one and hence a record, and a distinct last zero (possibly the prepended zero) is also a record. Thus j=1 has the single weight ab; j=k>=2 gives weights a,b and k-2 copies of 1; 2<=j<k gives weights ab and j-1 copies of b. QED.
+
+**Theorem B (exact minimum-split convolution).** Let u(L) be one less than the smallest ascent top of L, or |L| if there is no ascent, and h_t(L) the number of its right-to-left maxima greater than t. Include the empty permutation with all these statistics zero. For r>=1 define
+
+    A_(l,r) = sum_{L in P_l} a^lmin(L) c^asc(L)
+                         sum_{t=0}^{u(L)} binom(t+r-1,t) b^h_t(L).
+
+Then G_(1,1)=ab; for n>=2,
+
+    G_(n,1) = ab sum_{k>=1} G_(n-1,k);
+    G_(n,j) = ac sum_{r=1}^{n-1} A_(n-1-r,r)(a,b,c) G_(r,j-1)(1,b,c), j>=2.
+
+Proof: split P=L 1 R and standardize both subwords. They avoid individually; if R is nonempty, every ascent top in L must exceed max R (otherwise that ascent, 1, and a larger element in R violate avoidance). This is sufficient, since any crossing occurrence needs its ascent in L and last element in R; the ascent starting at 1 cannot begin a forbidden occurrence. With t L-labels below max R, the condition is precisely t<=u(L). There are binom(t+r-1,t) choices of interleaving below max R, and the other l-t L-labels lie above max R. For r>0, rmin(P)=1+rmin(R), lmin(P)=1+lmin(L), asc(P)=asc(L)+asc(R)+1, and rmax(P)=rmax(R)+h_t(L). If r=0, appending the minimum preserves asc and adds one to both lmin and rmax, with rmin=1. QED.
+
+**Theorem C (all-order b-degree-one identity).** For every n,j, [b]G_(n,j)=[b]F_(n,j). For n>=2, m=n-1, k=j-1, the common polynomial is
+
+    c^k a sum_{s=0}^{m-1} binom(m-1,s) (a-1)^s S(m-s,k),
+
+where S is the Stirling number of the second kind. For n=1 the common coefficient is a at j=1.
+
+Proof: rmax(P)=1 iff P ends with its largest entry n. Its preceding word avoids adjacent 23-1, since any such occurrence extends to 23-1-4 using n. This means the maximal decreasing runs have strictly increasing minima: the ascent from a run's final minimum to the next run cannot be followed by a smaller entry. Conversely these increasing run minima preclude every 23-1. Thus the prefix consists exactly of blocks of a set partition of [m], written decreasing within blocks and ordered by increasing block minimum. With k blocks, rmin(P)=k+1, asc(P)=k, and lmin(P)=the size of the block of 1.
+
+On the other side, rmin(e)=1 iff the last entry is zero. Then no positive value in the prefix can repeat, because the final zero would witness 110. Conversely distinct positive values and final zero suffice. The prefix of length m is in bijection with set partitions of [m]: e_i=0 at each block minimum, otherwise e_i is the immediately preceding element of its increasing block. The inverse follows from the disjoint increasing chains of predecessor pointers, since positive values are distinct. Here zero(e)=k+1, rep(e)=k and max(e)=1 plus the number of consecutive pairs i,i+1 in the same block.
+
+The two partition statistics have equal polynomial distributions for fixed k. Expand a^(|B|-1)=(1+(a-1))^(|B|-1) for the block B containing 1. Requiring a specified s-subset of [m] minus {1} to lie in B, then contracting it to 1, leaves S(m-s,k) partitions. Alternatively expand a^(number of consecutive pairs in blocks), marking s of the m-1 adjacent path edges and requiring their endpoints to be in the same block. Contract these edges: the resulting forest has m-s components, again giving S(m-s,k) partitions. Both expansions have binom(m-1,s) choices. Multiply by a c^k. QED.
+
+**Next obligation.** Show the minimum-split convolution also satisfies Theorem A. This is stronger than untruncated record equality, since A_(l,r) needs all truncated record counts. The ordinary next-smaller-parent map e_x=first smaller value to the right of x (else zero) does not identify the classes: (2,4,1,5,3) contains 23-1-4 but maps to (0,1,0,1,3), which avoids 110; (2,5,3,1,4) avoids 23-1-4 but maps to (0,1,1,0,3), which contains 110. A tree approach must change the labeling or encoding. No new solution count; the full identity remains open.
