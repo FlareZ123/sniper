@@ -24,12 +24,14 @@ def read_witnesses():
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--lean',default=os.environ.get('LEAN','lean'));p.add_argument('--jobs',type=int,default=1);p.add_argument('--data-only',action='store_true');args=p.parse_args()
-    rows=list(read_witnesses());print('literal PASS:',[r[0] for r in rows], 'legs:',sum(r[0] for r in rows),flush=True)
+    rows=list(read_witnesses());assert [r[0] for r in rows]==list(range(3,55));print('literal PASS:',[r[0] for r in rows], 'legs:',sum(r[0] for r in rows),flush=True)
     if args.data_only:return
     with tempfile.TemporaryDirectory() as t:
-        t=pathlib.Path(t);shutil.copyfile(BASE/'Core.lean',t/'Core.lean')
+        t=pathlib.Path(t)
+        for name in ('Core.lean','Bound.lean','Aggregate.lean'):shutil.copyfile(BASE/name,t/name)
         env=dict(os.environ,LEAN_PATH=str(t)+(':'+os.environ['LEAN_PATH'] if os.environ.get('LEAN_PATH') else ''))
         subprocess.run([args.lean,'-DwarningAsError=true','-o','Core.olean','Core.lean'],cwd=t,env=env,check=True)
+        subprocess.run([args.lean,'-DwarningAsError=true','-o','Bound.olean','Bound.lean'],cwd=t,env=env,check=True)
         def one(case):
             k,H,O,h,rs=case;dat='['+','.join('['+','.join(map(str,r))+']' for r in rs)+']'
             s=f'''import Core
@@ -43,9 +45,10 @@ theorem witness{k} : LiteralTwo {k} {H} {O} {h} rows{k} :=
 end SpiderEight68
 '''
             f=t/f'W{k}.lean';f.write_text(s)
-            result=subprocess.run([args.lean,'-DwarningAsError=true',f.name],cwd=t,env=env,check=True,capture_output=True,text=True)
+            result=subprocess.run([args.lean,'-DwarningAsError=true','-o',f'W{k}.olean',f.name],cwd=t,env=env,check=True,capture_output=True,text=True)
             assert 'sorryAx' not in result.stdout and f'witness{k}' in result.stdout
             return result.stdout.strip()
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
             for s in ex.map(one,rows):print(s,flush=True)
+        subprocess.run([args.lean,'-DwarningAsError=true','Aggregate.lean'],cwd=t,env=env,check=True)
 if __name__=='__main__':main()
