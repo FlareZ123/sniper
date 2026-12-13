@@ -175,6 +175,7 @@ theorem no_next_inside (x y : Cell) (hx : Inside3 x) :
 
 #print axioms center_quiet_move_legal
 #print axioms bottom_left_move_legal
+#print axioms no_side_square_continuation_inside
 #print axioms no_next_inside
 
 end OddPerimeter51
