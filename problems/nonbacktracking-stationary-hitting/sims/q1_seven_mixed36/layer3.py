@@ -16,7 +16,7 @@ def partitions(xs):
   yield ((x,),)+ps
   for i,p in enumerate(ps):yield ps[:i]+((x,)+p,)+ps[i+1:]
 
-def check(P,g,ed,groups,rs,extra=(),complete=False):
+def check(P,g,ed,groups,rs,extra=(),complete=False,unassigned=()):
  D=DeepGate(P,g);n=D.N;N=n+len(groups);A=np.zeros((N,N));A[:n,:n]=D.A;edges=D.edges.copy();ts=D.ts.copy();adj=[a.copy() for a in D.adj]+[[] for _ in groups];degrees=list(P.b)+D.r+list(rs)
  rem=[r-len(p) for r,p in zip(rs,groups)]
  def edge(i,j,k=1):
@@ -39,6 +39,7 @@ def check(P,g,ed,groups,rs,extra=(),complete=False):
    ts.append((n+j,None,1,gw+max(F(0),slope)*P.ehi))
   if P.d>14:ts.append((n+j,None,1,(phi(r)-phi(P.d))/(1-F(14,P.d))))
  s=[F(0)]*n+[(1 if complete else 2)*t*h(r,3) for r,t in zip(rs,rem)]
+ for z in unassigned:s[z+7]=h(3,3)
  if not energy_gate(A,P.c,edges,s,ts):return False,None
  if complete and not any(rem):
   M=[[F(0)]*N for _ in range(N)]
@@ -55,20 +56,29 @@ def solve(P,res):
   rem=[r-sum(n) for r,n in g]
   for z,w,k in ed:rem[z]-=k;rem[w]-=k
   assert any(rem) and all(t<=1 for t in rem) and all(r==3 for r,n in g)
-  for ps in partitions([i for i,t in enumerate(rem) if t]):
-   for rs in product(*(tuple(r for r in P.rs if r>=len(p)) for p in ps)):
-    ct['third']+=1
-    if not check(P,g,ed,ps,rs)[0]:continue
-    ct['partial_pass']+=1
-    remain=[r-len(p) for r,p in zip(rs,ps)];pairs=list(combinations(range(len(ps)),2))
-    def walk(i,extra):
-     if i==len(pairs):
-      ct['leaf']+=1;ok,r=check(P,g,ed,ps,rs,extra,True)
-      if ok:out.append((idx,ps,rs,extra,r));ct['survive']+=1
-      return
-     z,w=pairs[i];kmax=min(remain[z],remain[w]) if rs[z]==rs[w] else min(remain[z],remain[w],1)
-     for k in range(kmax+1):
-      remain[z]-=k;remain[w]-=k;walk(i+1,extra+((z,w,k),) if k else extra);remain[z]+=k;remain[w]+=k
-    walk(0,())
+  def rec(left,ps,rs):
+   if left:
+    z,*tail=left
+    for k in range(len(tail)+1):
+     for group in combinations(tail,k):
+      p=(z,)+group;new=tuple(j for j in tail if j not in group)
+      for r in P.rs:
+       if r<len(p):continue
+       ct['partial_states']+=1
+       if check(P,g,ed,ps+(p,),rs+(r,),unassigned=new)[0]:rec(new,ps+(p,),rs+(r,))
+    return
+   ct['partial_pass']+=1
+   remain=[r-len(p) for r,p in zip(rs,ps)];pairs=list(combinations(range(len(ps)),2))
+   def walk(i,extra):
+    if i==len(pairs):
+     ct['leaf']+=1;ok,r=check(P,g,ed,ps,rs,extra,True)
+     if ok:out.append((idx,ps,rs,extra,r));ct['survive']+=1
+     return
+    z,w=pairs[i];kmax=min(remain[z],remain[w]) if rs[z]==rs[w] else min(remain[z],remain[w],1)
+    for k in range(kmax+1):
+     remain[z]-=k;remain[w]-=k;walk(i+1,extra+((z,w,k),) if k else extra);remain[z]+=k;remain[w]+=k
+   walk(0,())
+  rec(tuple(i for i,t in enumerate(rem) if t),(),())
+  print('LAYER3 case',P.d,idx,dict(ct),'survivors',len(out),flush=True)
  print('LAYER3',P.d,dict(ct),'survivors',len(out),flush=True)
  return out,ct
