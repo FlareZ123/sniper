@@ -1,0 +1,11 @@
+# Bonamy et al. — eventual H-free flip-graph disconnection (Problem 8.2 / preprint 22)
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/finite-induced-saturation-flip/README.md)
+
+**Result:** For finite H of order at least two, eventual disconnection holds exactly when H is neither complete, edgeless, nor P4. The last bull case has an explicit 20-vertex witness (A33), combined with A110's large/small reductions and A3's ten guarded-clique proofs.
+
+**Proof:** [Final bull case](../../problems/finite-induced-saturation-flip/im-results/bull-twin-protection-agent33.md) (exact blob c904bc7fe4e635a6b139ff960e65156bbdd989f4); [large-order atlas](../../problems/finite-induced-saturation-flip/im-results/large-order-disconnection-atlas-agent110.md) (45b14d5bf371bfc4edd2add0f71aa9170bd02352); [small-order reduction](../../problems/finite-induced-saturation-flip/im-results/small-order-flip-classification-agent110.md) (83377111cf8f2a0fd0149ba7231a39439310e055); [ten residual cases](../../problems/finite-induced-saturation-flip/im-results/guarded-clique-atlas-agent3.md) (8f3aacc08eadd14bdbcc05fb1662138811eb6b9a).
+
+**Checks:** A33 exact independent local certificate (252 base 5-sets, 352 actual flip witnesses, 15504 host 5-sets), primary original statement confirmed, scoped priority searches favorable. Two independent full-proof reviews and literature clearance still pending; no verified increment. Problem 8.1 is separate and unresolved.

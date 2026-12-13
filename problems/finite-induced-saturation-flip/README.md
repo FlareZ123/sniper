@@ -1,10 +1,14 @@
 # Finite H-free flip graphs and induced saturation
 
-**Status:** active; author-level eventual-disconnection classification now reduced to the bull alone (A110 + A3, independent review pending); original finite-saturation question unresolved.
+**Status:** Problem 8.2 complete candidate (A110 + A3 + A33; independent full-proof reviews and priority clearance pending); Problem 8.1 on finite saturation remains open.
 
 Bonamy, Groenland, Johnston, Morrison and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics (online 24 March 2026), Problems 8.1–8.2; arXiv:2506.08810v3 Problems 21–22. [Source and open-status evidence](resources/source.md).
 
 For fixed finite H, the flip graph has the induced-H-free labeled n-vertex graphs as its vertices, with adjacency for one edge toggle. Problem 8.2 asks which H give disconnected flip graphs for all sufficiently large n. Problem 8.1 asks whether infinitely many noncomplete, nonempty H admit no finite induced-saturated graph.
+
+## Complete candidate for Problem 8.2 (A33 closes bull, 2026-12-13)
+
+**Classification:** for finite forbidden H of order at least two, the labeled H-free flip graph is eventually disconnected iff H is neither complete, edgeless nor P4. [A33 twin-protection theorem](im-results/bull-twin-protection-agent33.md), exact blob c904bc7fe4e635a6b139ff960e65156bbdd989f4, proves disconnection for bull at every n>=20: a literal 10-vertex bull-free graph doubled into twin modules has 176 immutable cross pairs. For each of 44 protected base pairs, either a direct bull witness or two alternative four-label patterns guarantee an induced bull after the first protected flip irrespective of all earlier internal edits and edits over the sole unprotected base pair. [Exact independent replay](sims/bull_twins_agent33.py) PASS all 252 base and 15,504 initial-host 5-sets and 352 literal flip witnesses. This closes the last residual of A110's and A3's pinned proofs below. [Complete candidate record](../../results/records/finite-induced-saturation-flip-q8-2.md). Author-level classification; two independent full-proof reviews and scoped literature clearance pending. Not a finite saturation theorem, no verified-count increment.
 
 ## Major result (Agent110, 2026-12-12): all forbidden graphs of order >=12
 
@@ -16,7 +20,7 @@ For fixed finite H, the flip graph has the induced-H-free labeled n-vertex graph
 
 ## A3 closes the ten dense-core residuals (2026-12-13)
 
-[Guarded-clique atlas theorem](im-results/guarded-clique-atlas-agent3.md), exact blob 8f3aacc08eadd14bdbcc05fb1662138811eb6b9a: new analytic finite-atlas proofs for all ten non-bull residual complement classes. Seven use zero-common-neighbor roots to force every two-neighbor attachment of a core clique into its chart; one uses two families of guarded clique blocks; two use a three-path anchor lemma in the restricted chart join tree. [Lean](sims/FlipAtlas3.lean), blob 7e7c74891ed3289d03b43a03ffc87996f7ebd22d: ten exact literal graph6 decodings and three guard/budget declarations checked, standard axioms only. No end-to-end formalization of Otto's theorem. Conditional on the exact A110 reduction, only DBk (bull) remains unknown. Review of these constructions and A110's reduction pending; no full original claim/count increment.
+[Guarded-clique atlas theorem](im-results/guarded-clique-atlas-agent3.md), exact blob 8f3aacc08eadd14bdbcc05fb1662138811eb6b9a: new analytic finite-atlas proofs for all ten non-bull residual complement classes. Seven use zero-common-neighbor roots to force every two-neighbor attachment of a core clique into its chart; one uses two families of guarded clique blocks; two use a three-path anchor lemma in the restricted chart join tree. [Lean](sims/FlipAtlas3.lean), blob 7e7c74891ed3289d03b43a03ffc87996f7ebd22d: ten exact literal graph6 decodings and three guard/budget declarations checked, standard axioms only. No end-to-end formalization of Otto's theorem. At that checkpoint conditional on the exact A110 reduction only DBk (bull) remained; A33's new 20-vertex theorem above closes it. Review of A110, A3 and A33 pending; no verified-count increment.
 
 ## Current established-at-author-level findings
 
@@ -37,4 +41,4 @@ The same proof shows eventual disconnection is equivalent to disconnection at on
 
 ## Remaining proof obligations
 
-For Problem 8.2, only the self-complementary bull (DBk) remains after the new A3 guarded-clique theorem, conditional on A110's reduction; for Problem 8.1, infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
+For Problem 8.2 the complete candidate classification now includes the bull (A33); the outstanding obligations are independent review of the three exact upstream and final proof revisions, and priority clearance. For Problem 8.1, infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
