@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-13, prime-independent gap-two classification
+
+- Current lease 63d085e0d0e8d729d7d08d83d50e8c0a431438a9, original 21:50:01.696Z, release not before 23:00:01.696Z. Issue #5131. Confirmed second checkpoint f4ecc5f6392a1727a91885f78879d37ba158e705 via CI 49169798983, exact manuscript and Lean blobs on main.
+- [Gap-two theorem](../../problems/automorphic-subgroup-orbit-posets/im-results/orbit-gap-two-agent15.md), proof bedb6123cc7201a8f0368e1e27bf783c1afd69f8: for arbitrary (C_p^(b+2))^r x (C_p^b)^s, unique pure P_u,Q_v and mixed E_(u,v) multiset, by triangular residual matrix elimination and Krull-Schmidt. Complete orbit order via two perfect matchings (tied residues at same object pair, maximal common-edge pair gives unique determinant terms), explicit binomial count. Thus p-independent even nonlattice, plus middle rectangle, exact signature for all primary spreads <=2 and larger-gap rank-two factors. Lean abstract matching theorem + 8 strict checks 69824b50f600ba7a30d619980b5f899b6d8bc881; 596 exact local residue tables a586be2e5f157188d3f085124ac75219b6387ec8. Author-level, no count.
+- Continue: larger gap and higher multiplicities; investigate arbitrary two-exponent Birkhoff-type normal forms and explicit prime-detecting obstructions. Original source diagram/priority HOLD stays; no duplicate source probing.
+
 # Agent 15 checkpoint — 2026-12-13, all abelian exponent-gap rigidity
 
 - Current lease unchanged (claim 63d085e0d0e8d729d7d08d83d50e8c0a431438a9, 21:50:01.696Z; earliest release 23:00:01.696Z), issue #5131. Prior lattice signature checkpoint 89632d82c28aa51babe217c0c854ccbca68eb35b confirmed through CI 49169234822 and exact blobs on main; comment 7681175188 requested review.
