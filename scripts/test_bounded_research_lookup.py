@@ -363,6 +363,63 @@ class TestBoundedLookup(unittest.TestCase):
                          ["result-status", "literal", "result-status"])
         self.assertEqual(batch["cases"][2]["page"]["total_matching_records"], 1)
 
+    def test_unclassified_pages_pin_and_explain_every_entry(self):
+        self.make_records()
+        pinned_clean = self.rev
+        # More than five malformed records: the old examples were not pageable.
+        for i in range(7):
+            self.write(f"results/records/issue-{i:02}.md",
+                       "# Missing fields\n**Status:** Candidate; review pending\n")
+        self.write("results/records/issue-fenced.md",
+                   "# Fenced\n" + chr(96)*3 + "\n**Status:** Candidate\n"
+                   "**Dossier:** [Problem dossier](../../problems/alpha/README.md)\n"
+                   "**Result:** r\n**Proof:** p\n**Checks:** c\n" + chr(96)*3 + "\n")
+        self.write("results/records/issue-big.md", "x" * (64 * 1024 + 1))
+        (self.repo / "results/records/issue-binary.md").write_bytes(b"\xff")
+        (self.repo / "results/records/issue-link.md").symlink_to("card-0001.md")
+        self.git("add", ".")
+        self.git("commit", "-qm", "unclassified fixtures")
+        self.rev = self.git("rev-parse", "HEAD")
+        dirty = self.rev
+        with mock.patch.object(lookup, "research_documents", side_effect=AssertionError("unnecessary corpus read")):
+            first = self.page("result-status", "Unclassified", limit=3)
+            self.assertEqual(first["unclassified_count"], 11)
+            self.assertEqual(first["selection"], "Unclassified")
+            self.assertNotIn("status", first)
+            self.assertEqual(first["next_offset"], 3)
+            all_rows = self.page("result-status", "Unclassified", limit=20)["rows"]
+            self.assertEqual(len(all_rows), 11)
+            self.assertEqual([r["source"] for r in all_rows], sorted(r["source"] for r in all_rows))
+            self.assertEqual(self.page("result-status", "Unclassified", offset=3, limit=3)["rows"], all_rows[3:6])
+            self.assertIsNone(self.page("result-status", "Unclassified", offset=9, limit=3)["next_offset"])
+            self.assertEqual(self.page("result-status", "Unclassified", offset=99)["rows"], [])
+            ordinary = next(r for r in all_rows if r["source"].endswith("issue-00.md"))
+            self.assertIn("Status: expected exactly one bare Candidate or Verified", ordinary["diagnostic"])
+            self.assertIn("Dossier:", ordinary["diagnostic"])
+            self.assertEqual(ordinary["blob"], self.git("rev-parse", dirty + ":" + ordinary["source"]))
+            self.assertIn(dirty, ordinary["url"])
+            by_name = {r["source"].split("/")[-1]: r for r in all_rows}
+            self.assertEqual(by_name["issue-binary.md"]["diagnostic"], "invalid UTF-8")
+            self.assertIn("outside fenced code", by_name["issue-fenced.md"]["diagnostic"])
+            self.assertEqual(by_name["issue-link.md"]["mode"], "120000")
+            self.assertEqual(by_name["issue-big.md"]["bytes"], 64 * 1024 + 1)
+            self.assertNotIn("diagnostic", by_name["issue-link.md"])
+            cases = [{"kind": "result-status", "query": "Unclassified", "limit": 3},
+                     {"kind": "result-status", "query": "Candidate", "limit": 3}]
+            with mock.patch.object(result_lookup, "load_result_records",
+                                   wraps=result_lookup.load_result_records) as load:
+                batch = bounded.batch_page(self.repo, dirty, json.dumps(cases))
+                self.assertEqual(load.call_count, 1)
+                self.assertEqual(batch["cases"][0]["page"], first)
+        self.assertEqual(bounded.lookup_page(self.repo, pinned_clean, "result-status", "Unclassified")["rows"], [])
+        self.write("results/records/issue-00.md", "# changed after pin\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "moved live revision")
+        self.assertEqual(bounded.lookup_page(self.repo, dirty, "result-status", "Unclassified", limit=3), first)
+        for query in ("unclassified", "Unclassified:pending", "Unclassified@Checks:pending"):
+            with self.assertRaises(ValueError):
+                self.page("result-status", query)
+
     def test_result_status_explicit_evidence_fields(self):
         self.make_records(5)
         for i, proof, checks in (

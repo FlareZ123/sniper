@@ -17,25 +17,35 @@ PATTERNS = (
 )
 
 
-def record(blob, path):
-    """Return one dossier and one status from a plain Markdown result card."""
+def record(blob, path, *, side=None):
+    """Return one dossier and one status; report exact format defects, not verdicts."""
     blob.decode("utf-8")
     statuses = STATUS.findall(blob)
     dossiers = DOSSIER.findall(blob)
     # The display label is cosmetic; the exact canonical relative path is identity.
     dossier_fields = re.findall(rb"(?m)^\*\*Dossier:\*\*", blob)
-    if (len(statuses) != 1 or len(dossiers) != 1 or len(dossier_fields) != 1
-            or not blob.startswith(b"# ")
-            or any(len(re.findall(rb"(?m)^\*\*" + field + rb":\*\* \S[^\r\n]*", blob)) != 1
-                   for field in (b"Result", b"Proof", b"Checks"))):
-        raise ValueError(f"Malformed result record: {path}")
+    defects = []
+    if not blob.startswith(b"# "):
+        defects.append("missing leading # title")
+    if len(statuses) != 1:
+        defects.append(f"Status: expected exactly one bare Candidate or Verified, found {len(statuses)}")
+    if len(dossiers) != 1:
+        defects.append(f"Dossier: expected exactly one canonical ../../problems/<slug>/README.md link, found {len(dossiers)}")
+    if len(dossier_fields) != 1:
+        defects.append(f"Dossier: expected one field label, found {len(dossier_fields)}")
+    for field in (b"Result", b"Proof", b"Checks"):
+        count = len(re.findall(rb"(?m)^\*\*" + field + rb":\*\* \S[^\r\n]*", blob))
+        if count != 1:
+            defects.append(f"{field.decode('ascii')}: expected exactly one nonempty field, found {count}")
+    if defects:
+        where = f"{path} ({side})" if side else path
+        raise ValueError(f"Malformed result record: {where}; " + "; ".join(defects))
     return dossiers[0].decode("ascii"), statuses[0].decode("ascii")
-
 
 def transition(old, new, path):
     """Return dossier, verified delta, pending delta; require a stable dossier."""
-    records = [record(blob, path) if blob is not None else (None, None)
-               for blob in (old, new)]
+    records = [record(blob, path, side=side) if blob is not None else (None, None)
+               for side, blob in (("parent", old), ("prepared", new))]
     (before, s1), (after, s2) = records
     if before and after and before != after:
         raise ValueError(f"Record cannot change dossier: {path}")

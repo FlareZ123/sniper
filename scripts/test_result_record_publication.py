@@ -50,6 +50,20 @@ class RecordPublication(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Record cannot change dossier"):
             result_records.transition(before.encode(), after.replace("problems/x/", "problems/y/").encode(), "record")
 
+    def test_malformed_record_diagnostic_names_side_and_fields(self):
+        valid = card("x", "Candidate").encode()
+        invalid = valid.replace(b"**Status:** Candidate", b"**Status:** Candidate; review pending")
+        invalid = invalid.replace(b"**Checks:** recorded", b"**Review:** recorded")
+        for before, after, side in ((invalid, valid, "parent"), (valid, invalid, "prepared")):
+            with self.subTest(side=side), self.assertRaises(ValueError) as err:
+                result_records.transition(before, after, "results/records/x.md")
+            diagnostic = str(err.exception)
+            self.assertIn("Malformed result record: results/records/x.md (" + side + ")", diagnostic)
+            self.assertIn("Status: expected exactly one bare Candidate or Verified, found 0", diagnostic)
+            self.assertIn("Checks: expected exactly one nonempty field, found 0", diagnostic)
+        self.assertEqual(result_records.transition(valid, valid, "results/records/x.md"),
+                         ("problems/x", 0, 0))
+
     def test_rejects_mismatched_counters(self):
         self.publish("counts")
 

@@ -87,13 +87,16 @@ def parse_query(query: str) -> tuple[str, str, str]:
     Status@LinkedArtifacts:{"suffixes":[".py"],"checks":["pending"]} selects
     exact local Proof/Checks artifact links by suffix and same-record Checks.
     """
+    # This is a structural selection, not a third mathematical status.
+    if query == "Unclassified":
+        return "Unclassified", "Issues", ""
     head, sep, term = query.partition(":")
     status, at, field = head.partition("@")
     if (status not in ("Candidate", "Verified") or (sep and not term.strip())
             or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "LeanLinked", "Portfolio", "ChecksAny", "LeanLinkedChecks", "LinkedArtifacts")
                         or (field not in ("Lean", "LeanLinked", "Portfolio") and not sep)
                         or (field == "Portfolio" and sep and term not in PORTFOLIO_RELATIONS)))):
-        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny/@LeanLinkedChecks:[JSON literals] or @LinkedArtifacts:{JSON options}")
+        raise ValueError("result-status requires Unclassified (exact query) or Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny/@LeanLinkedChecks:[JSON literals] or @LinkedArtifacts:{JSON options}")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
     if field in ("ChecksAny", "LeanLinkedChecks"):
@@ -134,11 +137,13 @@ def load_result_records(repo: Path, revision: str) -> dict:
         path = "results/records/" + name.decode("utf-8", errors="backslashreplace")
         if (mode not in ("100644", "100755") or kind != "blob"
                 or not RECORD_PATH.fullmatch(path) or not SHA.fullmatch(oid)):
-            issues.append({"source": path, "reason": "not an ordinary direct result record"})
+            issues.append({"source": path, "object": oid, "mode": mode, "object_type": kind,
+                           "reason": "not an ordinary direct result record"})
             continue
         n = int(size)
         if not 0 <= n <= MAX_RECORD_BYTES:
-            issues.append({"source": path, "reason": "record exceeds 64 KiB bound"})
+            issues.append({"source": path, "blob": oid, "bytes": n,
+                           "reason": "record exceeds 64 KiB bound"})
             continue
         total_bytes += n
         if total_bytes > MAX_TOTAL_BYTES:
@@ -173,7 +178,7 @@ def load_result_records(repo: Path, revision: str) -> dict:
                 hits = [(line, value[len(prefix):]) for line, value in visible
                         if value.startswith(prefix)]
                 if len(hits) != 1:
-                    raise ValueError("missing or ambiguous visible field")
+                    raise ValueError(f"{field}: expected one visible field outside fenced code, found {len(hits)}")
                 fields[field] = hits[0]
             if fields["Status"][1].strip() != status:
                 raise ValueError("inconsistent status field")
@@ -185,13 +190,16 @@ def load_result_records(repo: Path, revision: str) -> dict:
                 "proof": fields["Proof"][1].rstrip(),
             })
             counts[status] += 1
-        except (ValueError, UnicodeError):
-            issues.append({"source": path, "reason": "malformed result record or visible fields"})
+        except (ValueError, UnicodeError) as exc:
+            detail = "invalid UTF-8" if isinstance(exc, UnicodeError) else str(exc)
+            issues.append({"source": path, "blob": oid, "bytes": n,
+                           "reason": "malformed result record or visible fields",
+                           "diagnostic": detail[:512]})
     if pos != len(stream):
         raise ValueError("unexpected trailing data from Git batch reader")
     return {"revision": revision, "record_tree": tree, "direct_entries": len(entries) - 1,
             "parsed_counts": counts, "records": sorted(records, key=lambda x: x["source"]),
-            "issues": issues}
+            "issues": sorted(issues, key=lambda x: x["source"])}
 
 
 def load_lean_inventory(repo: Path, revision: str, records: list[dict]) -> tuple[dict, int]:
@@ -690,12 +698,30 @@ def linked_artifact_status_page(repo: Path, corpus: dict, query: str, status: st
 
 def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path | None = None) -> dict:
     status, selector, term = parse_query(query)
+    if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
+        raise ValueError("offset must be 0..1000000; limit must be 1..20")
+    if selector == "Issues":
+        issues = corpus["issues"]
+        revision = corpus["revision"]
+        return {
+            "schema": "sniper-result-record-issues-page-v1", "revision": revision,
+            "record_tree": corpus["record_tree"], "kind": "result-status",
+            "query": query, "selection": "Unclassified",
+            "direct_entries": corpus["direct_entries"],
+            "parsed_counts": corpus["parsed_counts"], "unclassified_count": len(issues),
+            "offset": offset, "limit": limit, "total_matching_entries": len(issues),
+            "next_offset": offset + limit if offset + limit < len(issues) else None,
+            "rows": [{**issue,
+                      "url": "https://github.com/FlareZ123/sniper/blob/" + revision + "/" +
+                             quote(issue["source"], safe="/")}
+                     for issue in issues[offset:offset + limit]],
+            "scope_note": ("Structural lookup only; no mathematical status inferred. "
+                           "Do not promote, withdraw, or change counters based on these rows alone."),
+        }
     explicit = "@" in query.partition(":")[0]
     literals = checks_any_literals(term) if selector == "ChecksAny" else None
     alternatives = [re.compile(re.escape(value), re.IGNORECASE) for value in literals] if literals is not None else []
     fields = ("Proof", "Checks") if selector == "Evidence" else ("Checks",) if literals is not None else (selector,)
-    if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
-        raise ValueError("offset must be 0..1000000; limit must be 1..20")
     if selector in ("Lean", "LeanLinked", "LeanLinkedChecks"):
         if repo is None:
             raise ValueError("Lean path lookup requires the pinned research repository")
