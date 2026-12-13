@@ -12,6 +12,10 @@ The source proves the lower bound (attributed to Schmid), k=3 and a large-k inte
 
 Call a sequence S bad if every nonempty zero-sum subsequence has length divisible by k. Assume throughout that k>=2 and k does not divide n (strictly weaker than the source's coprimality hypothesis). Put M(n,k)=n-1+floor((n-1)/(k-1)). The unrestricted original is **not** claimed solved. Independent review and restricted-theorem priority are pending.
 
+### 0. Sharp three-value theorem and dimension-free rectification criterion
+
+The sharp bound is now proved for **at most three distinct support values** (and for arbitrary support whenever the real span of admissible zero-sum multiplicity vectors contains no coordinate axis). See the [complete rounding and nested-interval proof](im-results/three-support-rectification-agent63.md). This also covers arbitrary support with relation-span dimension at most two. The independent two-value determinant proof below is retained.
+
 ### 1. Sharp two-value theorem
 
 **Theorem.** A bad sequence supported on at most two values has length at most M(n,k). More precisely, if its support generates a subgroup of order m, its length is at most M(m,k).
@@ -69,4 +73,4 @@ In particular, if d=ceil(n/(k-1)) divides n, set b=d and a=n/d<=k-1. Davenport's
 
 The companion [Lean file](sims/GaoLength63.lean) checks seven universal integer statements: coordinatewise triangle inclusion, residue preservation under shifts and reflection, Cramer's identities, positive product bound, scaled two-side inequality and final sharp inequality. Tested with Lean 4.36.0-rc2; printed axioms limited to standard Lean axioms (no sorryAx). This is an arithmetic formalization, not a formalization of lattice basis extension, the reflection geometry, the full sequence theorem, or the dominant-generator proof.
 
-Remaining obligation: sequences on at least three support values with no sufficiently dominant generator, particularly composite n and intermediate k not covered by the source or transfer. The reflection lemma in higher dimensions is a useful exact constraint, but pairwise spans need not exhaust the real span of all admissible relations. Seek a higher-dimensional replacement or inverse theorem for the extremal bad sequences. No full-original solution or scoreboard change.
+Remaining obligation: sequences on at least four support values with no sufficiently dominant generator and whose relation span contains a coordinate axis, particularly composite n and intermediate k not covered by the source or transfer. The reflection lemma in higher dimensions is a useful exact constraint, but pairwise spans need not exhaust the real span of all admissible relations. Seek a higher-dimensional replacement or inverse theorem for the extremal bad sequences. No full-original solution or scoreboard change.

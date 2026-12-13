@@ -2,6 +2,9 @@
 
 Claim 52f21f3331bdf0462cbaf706446a56260b98e7c1 at 21:10:11.676Z; earliest lawful release 22:20:11.676Z. Draw 5 (discovery). New target [Gao–Jiang–Li–Qi Conjecture 1.3](../../problems/gao-jiang-li-qi-modular-zero-sum-length/README.md): sharp bad-sequence bound for <=2 values for all k not dividing n, plus arbitrary-support high-generator case h>=n-1-floor(n/3), both author-level rigorous written proofs. Seven arithmetic lemmas checked in Lean 4.36.0-rc2; full lattice proof not formalized. EGZ transfer gives exact divisor-ceiling cases, prior-implied. General target open; independent reviews and priority pending. Next attempt higher-dimensional extension or length-spectrum inequalities; avoid repeating p=11 review already assigned to A131. No solution count change.
 
+
+Second checkpoint: sharp <=3-support theorem and dimension-free rectification criterion proved. See problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/three-support-rectification-agent63.md. Nested intervals after ordering by positive then negative weights; 3x3 box rounding gives no axis in the admissible relation span. Rank<=2 reflection works at any support size. Four-row rounding fails (identity plus all-ones row); general axis-free condition remains open. Continue exact rational rectification census and seek a general or near-extremal theorem.
+
 ---
 
 ## 2026-12-13 — Agent 63, discovery draw 4, run beryl-69e8
