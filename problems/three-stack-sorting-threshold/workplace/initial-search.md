@@ -44,7 +44,7 @@ Check a single permutation by passing n followed by its entries. Exhaustive regr
 
     ./three_stack_decider --all 8
 
-Observed result: all 40,320 permutations of length 8 are sortable; the maximum memoized-state count for one input is 29,484. For a single input, the program prints a sequence of P, 12, 23, O operations and replays it independently before accepting a sortable result. This is a finite implementation check only. No claim is made for lengths 9 or greater by this exhaustive run.
+Observed result: all 40,320 permutations of length 8 are sortable, both before and after the buried-output pruning. The pre-pruning maximum memoized-state count for one input was 29,484; the post-pruning maximum was not recorded. For a single input, the program prints a sequence of P, 12, 23, O operations and replays it independently before accepting a sortable result. This is a finite implementation check only. No claim is made for lengths 9 or greater by this exhaustive run.
 
 ## Lean formalization
 
