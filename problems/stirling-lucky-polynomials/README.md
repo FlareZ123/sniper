@@ -1,5 +1,10 @@
 # Stirling-permutation lucky polynomial and admissible sets
 
+
+## Provisional fixed-parameter result: e=6, B=3, K=4
+
+An author-level certificate now covers the previously residual cell (e=6,B=3,K=4,t=16). It proves at most 13 large-event layouts for each common word, with at most (12!) histories per layout, giving (N(c,w)\le 13!\) at (p=26). This combines with the already established bounds outside (t=16) to cover the fixed-parameter pure (e=6,B=3,K=4) branch. The 34-shape Z3 replay and the limited Lean formalization are documented in [the proof note](im-results/chain-e6-fiber-bound-agent39.md) and [the certificate directory](sims/chain_e6_certificate/README.md). **Status remains provisional:** independent reconstruction by two identities is required; do not reduce the authoritative residual-cell count or mark this internally verified yet.
+
 ## Current frontier: joint orbit-hook and punctured-mask capacity (2026-12-13)
 
 The unrestricted maximum-fiber conjecture remains open. The strongest current partial certificate intersects three per-template bounds (rooted-forest hook, allowed-class product, and Hall-interval bottleneck), sums by parity key, intersects with the run-aware Burnside capacity at that key, and takes max-flow. It is sharp on the documented fiber with exact count 120, improving the run-only bound 180 to 120. A seeded mixed t=15,r=4,e=4,B=K=3 search also finds an individual fiber with joint bound at most 15! (its exact count is not separately computed). See [the full statement and proof](results/joint-orbit-hook-agent75.md), [reproducible implementation](sims/joint_orbit_hook75.py), and [Lean-checked interval-cover lemma](sims/TwoScaleCover75.lean). This does not resolve the heterogeneous high-defect middle regime or certify the 134 residual parameter cells.

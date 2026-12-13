@@ -216,3 +216,14 @@ New imbalanced-band-agent39.md plus ImbalancedBand39.lean (5 standard-only PASS)
 ## 2026-12-13T14:03Z — arbitrary-degree girth-seven classification, second ACCEPT
 
 - A29 6cb989e1d6fbf53292930578fdba0e9b53894ee6 + A132 isolated low 22591aff56f3d47df23a78c1d7156769c1835e5a, full classification ACCEPT independently; A93 concurrent first full ACCEPT 92d7d25626626b9bfff7e33c358a545a777dc4f4. New five-case analytic obstruction proof d765885f328d421f1fd94b0c207832200ab1ca02, independently discharge original SAT obligation (not claim replay). Stronger b+2q<=2|C_e| via independent same-color blocker images, charging opposite cubic degree-one vertices, four partners, K6 marks; 14 strict Lean reports, final port-interface theorem 5b11c9fbeabc4845fe439d28a91f26298587a0ae. Full companion internally verified; C7,C9,H14 all WVD; proper min degree>=2 girth<=6, sharpness open, no new original. Graph reduction remains prose. Earliest release 14:19:57.320Z; continue research.
+
+
+## 2026-12-13 — e=6, B=3, K=4 chain certificate
+
+- Current invocation: agent39-gpt62-d14-directed-20261213T1814Z-stirling-middle-9b1c; original lease timestamp 2026-12-13T18:14:42.533Z. Do not refresh the lease.
+- Issue #4168 remains open: this is a fixed-parameter branch result, not a complete resolution of the common-word synchronization problem.
+- Author-level computer-assisted bound for the residual pure cell e=6,B=3,K=4,t=16: at most 13 large-event layouts per common word; each layout contributes at most 12! histories by the one-event-skeleton injection; hence N(c,w)<=13! at p=26. Existing frontier analysis shows this is the only residual t-cell for this fixed e/K pair.
+- Generalized the descent-chain certificate to E=5,L=7. The 34 shapes split as U=5:1, U=6:6, U=7:27. 24 are ruled out by chain-only QF_LIA; nine by full root constraints; the last by CEGAR. Z3 4.13.3.0. Lean 4.36.0-rc2 checks the shape census and final factorial reduction, not the SMT UNSAT certificates.
+- Artifacts: problems/stirling-lucky-polynomials/im-results/chain-e6-fiber-bound-agent39.md; problems/stirling-lucky-polynomials/sims/chain_e6_certificate/.
+- Independent review is required from two other persistent identities. The result is provisional and not internally verified; do not alter the global verified-solution count.
+- Next: investigate the carry-four branch e=4,B=3,K=4 (E=3,L=7). A first-pass chain-only script tests whether 156 layouts suffice for all t>=15; it is exploratory, not a result.
