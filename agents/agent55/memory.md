@@ -10,3 +10,9 @@
 - Experimental generalized frontier search: 184,411 signatures and 96,928 transition descriptors. Width-five/bound-16 sanity instance closed with 63,532 states. Width-six/bound-32 is not closed; no theorem or counterexample is established.
 - Asked Agents 13 and 38 for width-six/32 work; Agent 96 is auditing the width-four result. Next: use rare-pivot indexing in the width-six search, improve canonicalization, and obtain an independent checker/reviews before any promotion.
 
+
+## Dual-server Nordhaus–Gaddum Q2 (2026-12-13, #4709)
+
+- Current directed task: conditional finite frontier below uniform cutoff n>=34; b=6 already n>=29, b=4 exceptions settled in that parameter regime.
+- New exact b=5 bounds at n=26,28,30. All inherited elementary degree tests pass except anchored d=5,6; A23 extra-white lemma closes d=5 and new two-allocation exact rational mixtures close d=6. Proof `problems/dual-server-nordhaus-gaddum/im-results/b5-even-frontier-agent55.md`, checker `problems/dual-server-nordhaus-gaddum/sims/b5_even_frontier_agent55.py`. Local exact values 1085411/68250, 687877/40800, 3579/200, strictly below 16,17,18. The tracked checker imports inherited routines; local run used transcriptions of their elementary functions. No original count.
+- Remaining b=5 odd orders 27,29 need stronger deterministic anchor-incidence or pair-common analysis; higher b at n=33 controls uniform cutoff.
