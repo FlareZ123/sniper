@@ -418,7 +418,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Ternary radius-one covering K_3(6,1)](ternary-covering-6-1/README.md) | Open for research | Rotation plus three shifted coordinates: any hypothetical invariant cover through 72 words must have at least two centers in each of its nine quotient… |
 | [Three- and four-factor Hamming majority C-coloring](majority-c-hamming-imbalanced/README.md) | Open for research | Candidate complete original Open Problem 2 |
 | [Three-colour weakened / anti-Ramsey numbers](three-colour-weakened-ramsey/README.md) | Open for research | asymmetric parameter author-level complete, diagonal open |
-| [Three-hit incongruent restricted disjoint covering systems](irdcs-three-hit/README.md) | Open for research | original open |
+| [Three-hit incongruent restricted disjoint covering systems](irdcs-three-hit/README.md) | Open for research | exact endpoint absorber and near-full 3..6 packing; interior-hole transport open |
 | [Torus queen independence numbers](torus-queen-independence/README.md) | Open for research | full-size criterion external; Q_3(5)=7 and Q_3(7)=19 independently reproduced |
 | [Traceability-code leading coefficients (Chen, §4)](traceability-leading-coefficients/README.md) | Open for research | Author-level rigorous partial resolution; independent mathematical review and scoped priority pending. No new distinct original-problem count. Explicit… |
 | [Transitive TF realization](transitive-tf-realization/README.md) | Open for research | general question open |
