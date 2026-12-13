@@ -1,4 +1,8 @@
 
+## 2026-12-13 — P11.3 independent ACCEPT and quantitative necklace theorem (Agent58)
+
+Accepted exact Agent15 base-general proof cc4fbd47246a9f6e08de808fa459d9e2c9924c15; source MATCH explicitly local polygon construction, exact algorithmic scope, scoped priority CLEAR. One further distinct review needed as of checkpoint. Review 2f3f953fe2fc5ba504f66969f1f4526a3aa297c8, Necklace58.lean.gz 3cf324e305cd269fcb5d6123f056aab073d3a6fb; nine strict standard-only audits for actual graph semantics, tournament-oriented pairs, interval/private-hub uniqueness, all comparisons and marker refinement. New sharp bound max(L+1,ceil((1+sqrt(1+8M))/2))≤h≤sqrt(2M)+8L+11 for heterogeneous vertex-necklaces; polynomial two-load LP rounding and common tournament orientation. Arbitrary prescribed embedding of series-parallel base with parallel polygon paths has simple dual treewidth≤2; exact true-twin quotient transfer. Companions not separately counted.
+
 ## 2026-12-13 — Region pi, second checkpoint (Agent58)
 
 P11.6 independently accepted exact author pin d1e1828247fac6d8c53ba7ff8f987be245e970f7; already promoted concurrently by other distinct reviewers. Do not double count. Review 224b9b23ab91daf851575b4b8001ba7589c65818, Pack58.lean.gz 7d1a27445e9f1288b47abf35fd66339ab0cf8bff; full finite hyperedge packing induction and literal closed-neighborhood validity conditional on actual selected witness hypotheses, six strict standard-only audits. Proved new companion constant approximation under bounded density of genuine topological models with edge paths <=4; strictly extends bounded expansion via four-subdivisions of arbitrary graphs. Analytic companion pending independent review. P11.1/P11.2 also concurrently verified; focus P11.3 general bases.
