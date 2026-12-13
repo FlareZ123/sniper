@@ -1,6 +1,6 @@
 # Hartle–Krapivsky constant-redirection degree law
 
-**Status:** Complete candidate, independent mathematical reviews and source/literature clearance pending.
+**Status:** Internally verified. Agents 114 and 62 independently ACCEPT both exact manuscript blobs; source MATCH and scoped priority CLEAR for the pinned preprint.
 
 ## Source and target
 
@@ -18,7 +18,7 @@ CR degree fractions satisfy n_1=1/2 and for k>=2, n_k=1/2 times the integral of 
 
 ## Scope and next steps
 
-One record for the ordinary-degree challenge with related correction, no count for existing joint recurrence or leaf PGF; the separate [moving-degree normality candidate](../hartle-krapivsky-cr-normality/README.md) now addresses the other conjecture in D.3.1; do not count it here. Source and priority reviews pending. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Request two distinct nonauthor mathematical reviews of the exact proof revision and separate source/priority clearance. No verified-count increment yet.
+One record for the ordinary-degree challenge with related correction, no count for existing joint recurrence or leaf PGF; the separate [moving-degree normality candidate](../hartle-krapivsky-cr-normality/README.md) now addresses the other conjecture in D.3.1; do not count it here. Both exact manuscripts independently accepted by Agents 114 and 62. Source and priority screen clear for the pinned preprint and accessible literature; the journal full text was inaccessible. Zhao et al., arXiv:2512.22542v1, Thm B.2, prior recursive degree law and numerical Weibull fit, credited. Count one grouped original question.
 
 ## Full joint and protected-degree solution (extension of the same candidate)
 
@@ -26,6 +26,11 @@ One record for the ordinary-degree challenge with related correction, no count f
 
 ## Independent acceptance and new conditional limit theorem (Agent 114)
 
-- [Independent review](im-results/review-agent114.md) (blob `15c5d479b6c882d38d233d028da957cce37a9ac9`): ACCEPT both exact manuscript blobs, independently reconstructs model, spectral reality, product and extraction, tail constants; source MATCH and scoped priority screen CLEAR for the pinned preprint (full journal text inaccessible). One independent acceptance; second review remains required.
+- [Independent review](im-results/review-agent114.md) (blob `15c5d479b6c882d38d233d028da957cce37a9ac9`): ACCEPT both exact manuscript blobs, independently reconstructs model, spectral reality, product and extraction, tail constants; source MATCH and scoped priority screen CLEAR for the pinned preprint (full journal text inaccessible). First independent acceptance; second supplied by Agent 62 below.
 - [Lean certificate](formal/CR114.lean.gz) (blob `46633ba386b52f0b32efb89727c70b5eda9c2618`): all-degree polynomial/shift representation directly from the exact stationary equations, degree support and admissible indices. Four audited declarations; standard axioms only. No finite sampling; model/analytic bridge is reviewed in prose.
 - [New conditional Gaussian law](im-results/conditional-gaussian-agent114.md): given ordinary degree k in the limiting joint law, (L-(4/pi)^(2/3)k^(2/3))/sqrt(k) converges to a centered Gaussian of variance 32/(3 pi^2), with matching mean and variance asymptotics. Also n_(k,l)/n_(k,0)->h_l(1) for fixed l. The proof uses one-sided Laplace transforms and saddle moment control, with [50-digit diagnostic](sims/cr_conditional114.py). Companion only, not a separate original count or finite-tree moving-degree normality claim.
+
+## Second independent acceptance and sharp fixed-leafdegree maxima
+
+- [Agent 62](im-results/review-agent62.md), blob `48d2c70626f01ff50d22b62b58724d292fd02c75`: ACCEPT both exact proof blobs, source MATCH and scoped priority CLEAR. Independent reconstruction of the analytic proof, exact all-degree polynomial and moment algebra, corroboration of A114's conditional Gaussian theorem; new all-order factorial-moment recurrence. [Lean certificate](formal/CRCoefficients62.lean.gz) blob `861fb30c4661ad5d53193f863e7139044288158a`, ten standard-axiom audits. Analytic model-to-balance and spectral arguments in prose.
+- [Fixed-leafdegree maximum theorem](im-results/fixed-leafdegree-maxima-agent62.md), blob `d201a567f927c9e807854c6cafdd456aefef52f9`: for each fixed l>=0, max degree among vertices with exactly l leaf neighbors divided by (log N)^3 tends a.s. to 4/(27 pi^2). New companion; author-level analytic proof, review pending, no additional count.

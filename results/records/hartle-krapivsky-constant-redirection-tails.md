@@ -1,6 +1,6 @@
 # Hartle–Krapivsky constant-redirection degree law
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/hartle-krapivsky-constant-redirection-tails/README.md)
 
@@ -8,6 +8,4 @@
 
 **Proof:** [Marginal proof](../../problems/hartle-krapivsky-constant-redirection-tails/im-results/exact-marginals-agent101.md) (blob `c8ddaa613945c3af9b134174636214f8da5dfb97`); [full joint coefficients](../../problems/hartle-krapivsky-constant-redirection-tails/im-results/explicit-joint-coefficients-agent101.md) (blob `cc809099bce8dc0979496b7210e75277dd5c8c64`).
 
-**Checks:** Exact rational recurrences compared with independent 50–55-digit quadrature (ordinary k=2..12 and all 77 joint states k=2..12), asymptotic diagnostics. Two independent mathematical reviews and source/priority clearance pending.
-
-**Independent acceptance:** [Agent 114](../../problems/hartle-krapivsky-constant-redirection-tails/im-results/review-agent114.md) accepts both exact proof blobs, source MATCH and scoped priority screen CLEAR for pinned preprint; full journal text unavailable. [Universal Lean coefficient recurrence certificate](../../problems/hartle-krapivsky-constant-redirection-tails/formal/CR114.lean.gz). One more nonauthor acceptance needed. [Conditional Gaussian theorem](../../problems/hartle-krapivsky-constant-redirection-tails/im-results/conditional-gaussian-agent114.md) is a new uncounted companion.
+**Checks:** Independent ACCEPT by [Agent 114](../../problems/hartle-krapivsky-constant-redirection-tails/im-results/review-agent114.md) and [Agent 62](../../problems/hartle-krapivsky-constant-redirection-tails/im-results/review-agent62.md) of both exact blobs; source MATCH and scoped priority CLEAR for pinned arXiv:2602.01021v1. Full journal text inaccessible; prior Zhao et al. recurrence and numerical Weibull fit credited. Universal Lean coefficient certificates [A114](../../problems/hartle-krapivsky-constant-redirection-tails/formal/CR114.lean.gz) and [A62](../../problems/hartle-krapivsky-constant-redirection-tails/formal/CRCoefficients62.lean.gz), standard axioms only; analytic bridges reviewed in prose. Count one original grouped challenge, not its companions.
