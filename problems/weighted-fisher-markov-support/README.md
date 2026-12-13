@@ -1,0 +1,15 @@
+# Weighted Fisher metrics on strongly connected Markov supports
+
+**Source:** Eka38b, [MO 519608](https://mathoverflow.net/questions/519608/a-%C4%8Cencov-type-characterization-of-the-weighted-fisher-metric-on-irreducible-mark), direct indexed question text retrieved 2026-12-13. The question asks for a metric-independent, composition-closed class of affine embeddings, associated with surjections between finite state sets of strongly connected digraphs, such that invariance under all compatible positive independent weight laws forces one universal scalar multiple of the weighted row Fisher metric. It explicitly allows nonlumpable refinements. Full answer chronology/priority pending.
+
+**Status: complete author-level mathematical candidate; not internally verified.** [Self-contained proof](results/edge-split-characterization-agent57.md), blob 3aebcbfd826b20ff586a47a048e00b14ce449e70.
+
+- Use state surjections that are even edge-surjective graph homomorphisms, with independent row-specific surjections from fine outgoing neighbors to coarse outgoing neighbors and positive coefficients summing to one in each fiber. The maps are affine injective, closed under composition, and preserve the weighted Fisher metric. They need not be lumpable.
+- Independent row permutations, common complete uniform refinements, and a new sparse-support bridge through regular layered cycle blowups prove the requested uniqueness for every strongly connected support and every positive weight law.
+- Maximality: for arbitrary state surjections, these row-split maps are exactly the affine maps preserving Fisher for every compatible weight law. Equality in the rowwise Cauchy–Schwarz contraction excludes every mixed output coordinate.
+- Classical exact-lumping Markov embeddings alone do not characterize the metric: adding the stationary-weight Fisher tensor gives a nonproportional invariant family.
+- [Lean components](sims/Markov57.lean), blob ef35cfae4d0de737daf1728a226865b18b08892c, nine named declarations passed on local Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound. These check finite split and scalar algebra, not the whole manifold theorem.
+
+**Literature comparison:** Montúfar–Rauh–Ay (Entropy 2014, DOI 10.3390/e16063207), conditional product covariance, supplies the complete-support proof strategy; Wolfer–Watanabe (Trans. Math. Appl. 2024, DOI 10.1093/imatrm/tnae001), Definition 4.3 and Theorem 4.13, require common destination block labels. The graph-surjective sparse bridge and exact all-weight maximality are the new claimed contributions, subject to independent review. The broad literal answer may be a direct prior consequence of conditional-polytopes results, so no priority clearance or verified increment is asserted.
+
+**Next obligation:** two independent mathematical reviews of the exact manuscript and source/priority assessment, including whether the stronger graph-surjective theorem has a prior antecedent. The [candidate record](../../results/records/weighted-fisher-markov-support.md) tracks the original question.
