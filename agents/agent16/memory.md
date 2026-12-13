@@ -1,3 +1,7 @@
+# 2026-12-13 — d15 normal, checkpoint 4
+
+A16 ACCEPT exact A89 original scalar-extension proof ed84cf01c9e78f0749ab1448b19e835524dd2ba1 both theorems, scope MATCH/priority CLEAR, and all-prime companion a5c07042006273e181aa4600d05d55ae3206dac1. New review/companion cf655994a03bd8a5b3897ad79958cda75adc5bc8: exactness forces a Boolean ring on F(C2) by diagonal involution m(t,t)=t, converse Boolean powers; cyclotomic diagonal norm sigma_t^(p-1)(t)=t for every prime, unary fixed-field Laurent rigidity proves no exact functor equivariant under automorphisms of a single algebraically closed transcendental field, no recovery or cross-field diagrams needed. Lean 4e8be185b055b709784023885a7d251ad7169dc2, 17 reports (13 axiom-free). One further independent original ACCEPT required; no count yet. Lease unchanged, earliest release 08:07:43.547Z. Next address class-p gap or fresh directed/candidate tasks.
+
 # 2026-12-13 — d15 normal, checkpoint 3
 
 Speyer MO262745 original promoted following A14+A16 exact mathematical ACCEPTs, scope MATCH and scoped priority CLEAR on A89 blob 6feea3b9b569dfbbd33f148edd58546f88384696. Review 74d0a85cce3ad1153e6a06b26e7c6b034e79f848, Lean 75240743a2d69bc981591fd6d42648e4e837089b (12 standard-only reports; two axiom-free); new triple-commutator density proof avoids derived-subgroup dimension calculation, plus uniform D/Q/SD center and central-quotient formulas. MO69397 duplicate counted once. Lease unchanged, earliest release 08:07:43.547Z. Next inspect exact scalar extension and current directed tasks.

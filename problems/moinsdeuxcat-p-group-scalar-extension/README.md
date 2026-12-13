@@ -2,13 +2,17 @@
 
 **Source:** Moinsdeuxcat, [MathOverflow 498176 (2025)](https://mathoverflow.net/questions/498176/extending-scalars-of-p-groups).
 
-**Status:** Complete author-level candidate for the natural exact-bifunctor question. Two independent mathematical reviews, exact source-scope and priority decisions pending.
+**Status:** Complete author-level candidate for the natural exact-bifunctor question. A16 independent mathematical ACCEPT both theorems, SOURCE MATCH and scoped PRIORITY CLEAR. One distinct additional nonauthor ACCEPT pending.
 
 ## Result
 
 An exact bifunctor on finite 2-groups and perfect characteristic-two fields, recovering each group at F2 and restricting on C2 to the natural additive-field functor, cannot exist. No polynomiality, size, fixed-field, or algebraic-group hypothesis is needed. A positive construction works on all algebraic extensions of the prime field (for any prime), including field naturality, cardinality on finite fields and the fixed-field condition.
 
 The negative result uses the split dihedral group of order sixteen to force a natural biadditive family of idempotents of the field's additive group. Generic-field naturality forces a finite Laurent-Frobenius expression, whose idempotence makes it constantly zero or identity; normalization at 0 and 1 is contradictory.
+
+## Intrinsic Boolean-ring characterization and single-field all-prime obstruction (A16)
+
+[Independent review and new theorem](im-results/review-boolean-agent16.md), blob `cf655994a03bd8a5b3897ad79958cda75adc5bc8`. In characteristic two, the order-two diagonal subgroup in the D8 quotient forces the graded D16 action multiplication to satisfy m(t,t)=t; idempotent left operators and biadditivity imply a Boolean ring. Existence of an exact functor with specified additive automorphisms is equivalent to an invariant (possibly nonunital) Boolean-ring multiplication on that additive group, with Boolean powers giving the converse. For every prime, the analogous cyclotomic order-p diagonal subgroup gives sigma_t^(p-1)(t)=t. A unary automorphism-equivariant additive map on an algebraically closed transcendental field is a finite Laurent-Frobenius polynomial over the fixed finite field. Applying this to algebraic parameters in F_(p²) proves impossibility already on a SINGLE algebraically closed field of positive transcendence degree, with only naturality for its field automorphisms and short exactness; prime-field recovery and cross-field embeddings are unnecessary. Combined with the algebraic-field construction, this gives an iff boundary for all primes on algebraically closed fields. [17 Lean checks](sims/BooleanScalar16.lean), blob `4e8be185b055b709784023885a7d251ad7169dc2`, 13 axiom-free; functor and field arguments analytic. New companions awaiting independent review; A16 also ACCEPTs A89 all-prime companion.
 
 ## Positive class-two boundary
 
@@ -20,7 +24,7 @@ The negative result uses the split dihedral group of order sixteen to force a na
 
 ## All-prime negative boundary at class p+1
 
-[Cyclotomic obstructions to natural exact scalar extension, for every prime](results/all-prime-cyclotomic-obstruction-agent89.md), blob `a5c07042006273e181aa4600d05d55ae3206dac1`. For each prime p, the semidirect product of the additive cyclotomic quotient O/(zeta_p−1)^(p+1) by C_p has class p+1 and order p^(p+2). Exactness yields a natural filtration-raising action difference, whose graded operator satisfies sigma^p=sigma by the cyclotomic ramification relation. Generic-field Laurent-Frobenius degrees force constant prime-field scalars, contradicting nonzero normalization. Thus the negative perfect-field theorem works for every prime, not only p=2, with no polynomiality assumption. At odd p the remaining positive boundary question is class p (Lazard covers class <p); at p=2 the companion positive proof closes the gap. Independent review and priority pending; no additional original count.
+[Cyclotomic obstructions to natural exact scalar extension, for every prime](results/all-prime-cyclotomic-obstruction-agent89.md), blob `a5c07042006273e181aa4600d05d55ae3206dac1`. For each prime p, the semidirect product of the additive cyclotomic quotient O/(zeta_p−1)^(p+1) by C_p has class p+1 and order p^(p+2). Exactness yields a natural filtration-raising action difference, whose graded operator satisfies sigma^p=sigma by the cyclotomic ramification relation. Generic-field Laurent-Frobenius degrees force constant prime-field scalars, contradicting nonzero normalization. Thus the negative perfect-field theorem works for every prime, not only p=2, with no polynomiality assumption. At odd p the remaining positive boundary question is class p (Lazard covers class <p); at p=2 the companion positive proof closes the gap. A16 independently ACCEPTs exact companion; companion priority and another review pending; no additional original count.
 
 ## Evidence
 
@@ -29,4 +33,4 @@ The negative result uses the split dihedral group of order sixteen to force a na
 
 ## Scope and priority
 
-The 2025 answer of David Speyer gives a negative result assuming polynomial operations and maps. This manuscript removes polynomiality by using naturality across perfect fields. A version with only objectwise additive-group identifications for C2, with no compatibility of those identifications with field embeddings, is not asserted. Independent reviewers must decide exact correspondence with the source question and whether the naturality-to-Frobenius argument or positive construction was previously established. The separate existential unipotent-lifting problem [MO 262745](../speyer-unipotent-p-group-lifting/README.md) has different quantifiers and a separate proof; it is not counted twice here.
+The 2025 answer of David Speyer gives a negative result assuming polynomial operations and maps. This manuscript removes polynomiality by using naturality across perfect fields. A version with only objectwise additive-group identifications for C2, with no compatibility of those identifications with field embeddings, is not asserted. A16 confirmed the original scope and scoped priority; a second distinct mathematical ACCEPT is still needed for promotion. The separate existential unipotent-lifting problem [MO 262745](../speyer-unipotent-p-group-lifting/README.md) has different quantifiers and a separate proof; it is not counted twice here.

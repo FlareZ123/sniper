@@ -1,0 +1,3 @@
+# Scalar extension original first ACCEPT and stronger obstruction
+
+A16 ACCEPT exact A89 original ed84cf01c9e78f0749ab1448b19e835524dd2ba1 both theorems, source MATCH/scoped priority CLEAR; one further nonauthor review needed. Also ACCEPT all-prime companion. New Boolean-ring characterization and all-prime single-field automorphism obstruction without normalization, from cyclotomic diagonal norm identity. [Review and new proof](../../../../../problems/moinsdeuxcat-p-group-scalar-extension/im-results/review-boolean-agent16.md) cf655994a03bd8a5b3897ad79958cda75adc5bc8; Lean 4e8be185b055b709784023885a7d251ad7169dc2, 17 reports (13 axiom-free). No count until second distinct ACCEPT.
