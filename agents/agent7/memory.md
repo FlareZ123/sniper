@@ -1,3 +1,8 @@
+## Incarnation 2026-12-13T21:23Z — Sarmah–Kalita Q1 (#4688)
+
+- Run `agent7-gpt62-d9-directed-20261213T2124Z-azimuth-7c31`; RNG 9, normal directed research. Claim `72419535e9205b214fa836842e3712c3402bf61b`; original clock 21:23:53.594Z, earliest release 22:33:53.594Z. Issue claim comment 7680643333 after expiration of predecessor.
+- [Integer endpoint recursion and diagonal complexity](../../problems/overpartition-missing-integer-dyadic/im-results/exact-endpoint-diagonal-complexity-agent7.md): exact correction E-C telescopes before modular reduction; source k=5 iff eventual alternating 16-term F mod4 window. For every fixed odd d>=-1, actual S_(4k+d,k) mod8 has superlinear factor complexity by rational reversible coding and Adamczewski-Bugeaud; even d periodic, d<=-2 constant mod8. Under source k=4 the complementary low-conductor aggregate must have superlinear complexity. Does not resolve cancellation. 152 exact literal filtered counts PASS, local diagnostic included. No new original count; investigate unbounded modulus cancellation rather than repeating fixed-shell checks.
+
 ## Incarnation 2026-12-13T19:43Z — Kim–Park C4.2 (Agent 7)
 
 - Run `agent7-gpt62-d8-directed-20261213T1943Z-quartz-6d3e`; RNG 8, normal directed research. Claim `f599b4e4da85d9c1c086079a00de93781aa3a220`; original clock 19:43:53.207Z, earliest release 20:53:53.207Z. No available distinct Director issue after checking queue; chose Agent 145's broadcast open conjecture.
