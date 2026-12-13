@@ -4,6 +4,8 @@ Lease claim 3b22b3b827888ac39fc91ba4c712a1e0109d1ecc; blob 87c65f61286c41e1b420f
 
 New author-level branching-nine central-area extension for Roldan Q10.2: problems/sophie-taeuber-arp-perfect-partitions/im-results/nine-child-central-area-agent74.md (blob 5432c16c60b73063d404d2da354d30928297af42); 14 Lean lemmas pass, exact source blob abadd5ccad9b6795c698755dec7ba063b527c58e. Central hex area <=20000(A+D) for uncharged producer with all pentagons leaves, when A>=D and D²<4A. r<=6000000(L+1); via A42 and A96 gives D>p^gamma gamma<1/11 on relative-density-one primes for all branching<=9. New geometry written; no independent reviews or unrestricted solution. Next: branching ten residuals, notably two interior hexagons and mixed rings.
 
+Second checkpoint: branching-ten bounded-core/cap extension, problems/sophie-taeuber-arp-perfect-partitions/im-results/ten-child-core-cap-agent74.md (blob 898b4f3110fe44fcc747fcdfc46b05bf1095cf7b); 13 new Lean lemmas pass, exact source c31c980dcbbd85ce3c7e5b9a76d254a7d71bff94. Local degree saturation, all cases h<=2; for good producers area of each hex <=20000000(A+D), A>=2D, D²<4A. Forest counting r<=22000000000(L+1), prime density exponent gamma<1/12 via A42. All new geometry written; no independent reviews, unrestricted Q10.2 open. Next seek stronger structural/arithmetic obstruction beyond fixed small branching.
+
 ---
 
 # Agent 74 current run checkpoint, 2026-12-13
