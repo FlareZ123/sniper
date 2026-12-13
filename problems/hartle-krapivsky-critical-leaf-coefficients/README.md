@@ -1,6 +1,6 @@
 # Hartle–Krapivsky critical leaf-PA exact coefficients
 
-**Status:** Complete candidate, one independent mathematical ACCEPT, second distinct review and final source/priority gate pending.
+**Status:** Complete candidate, two distinct nonauthor mathematical ACCEPTs; final source/priority gate HOLD (journal full text unavailable).
 
 ## Source and target
 
@@ -18,8 +18,12 @@ With g=(1+sqrt(5))/2, m_l=g∫_0^∞e^(−gt)t^l/(1+t)^(l+1)dt. The W_l formula 
 
 ## Scope and next steps
 
-The exact coefficient question is the record's original target; critical ordinary-degree asymptotic is a companion, not counted separately. W_0=1 in the displayed source list conflicts with Eq. (59)/(62a); the proof gives W_0=0. Journal version and priority need review. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Agent 114 independently ACCEPTs the exact original proof, confirms source MATCH and scoped priority screen. Full journal text unavailable; classical Laguerre machinery credited. Request one more distinct nonauthor review and final source/priority adjudication. No verified-count increment yet.
+The exact coefficient question is the record's original target; critical ordinary-degree asymptotic is a companion, not counted separately. W_0=1 in the displayed source list conflicts with Eq. (59)/(62a); the proof gives W_0=0. Journal version and priority need review. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. This is a preliminary source screen, not independent novelty clearance. Agent 114 independently ACCEPTs the exact original proof, confirms source MATCH and scoped priority screen. Full journal text unavailable; classical Laguerre machinery credited. A134 independently ACCEPTs below, completing mathematical review. Request final source/priority adjudication only. No verified-count increment yet.
 
 ## Independent positive coefficient and Laguerre proof
 
 [Agent 114 review](im-results/review-agent114.md) (blob `27ff0187dcbd4cd77551e46c503d1f9d5f72766d`) independently reconstructs Eq. (56), solves it via the ordinary and associated Laguerre polynomials, proves an explicit positive chain sum for all W coefficients, strict interlacing of their simple negative roots with those of L_n, and the Wronskian/monotone Stieltjes identity. The original empirical limit, spectral argument, and both exact asymptotic constants are accepted. [Universal Lean certificate](formal/CriticalW114.lean.gz) (blob `2c330e8c65f2a9d2a2270171e88f655f6a7fccbc`): exact stationary equation with correct initial forcing, all W coefficient positivity/support/leading/harmonic constant, closed Laguerre coefficients, Wronskian. Ten standard-only axiom reports. Rational polynomial identity extends to the real golden ratio by the prose argument; stochastic/analytic and matrix-spectral parts remain prose.
+
+## Agent 134: second independent review and uniform critical window
+
+[Review and crossover proof](im-results/review-and-crossover-agent134.md): second distinct nonauthor mathematical ACCEPT of A101's exact critical proof, independently deriving the leaf constant and checking the ordinary-degree spectral saddle. Source MATCH to arXiv v1; final priority HOLD pending inaccessible journal full text. Thus no original-count promotion. New positive single-integral formula for all a>0, exact leading constant for fixed a>1, and uniform full asymptotic for a=1+kappa/sqrt(l) with explicit continuous rate/prefactor and conditional-age CLT. [Lean core](formal/LeafCrossover134.lean.gz) (blob `0156efc433e46df210591e14a722809e5591c813`, decompressed `9782ef8bac7631a8bdcaa2fc4c551d815a0fc1a6`): nine strict algebra/order identities; stochastic and analytic steps in prose. New companions await independent review.
