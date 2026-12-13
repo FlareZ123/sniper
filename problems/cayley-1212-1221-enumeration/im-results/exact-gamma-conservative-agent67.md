@@ -78,7 +78,7 @@ Apply the unary-release batching of that theorem with threshold delta_p U_Q. The
 
     N=1+2M ceil(1/delta_p)+10M
 
-output groups. The first release on each side of a chain is kept to establish its dead boundary; subsequent releases on that side are batched, with total pending mass <delta_p U_Q; flush before retained branch splits and chain ends. The same count holds because the local total mass M_Q<=U_Q, and compressed tree size is controlled by terminal U, not actual seed mass. Each original exit is in one group b, whose new release time is no earlier than every member exit's original release time. Its mass is m_b=sum_(i in b)m_i; its terminal assigned mass is U_b=sum_(i in b)U_i. Zero-mass exits may be retained or grouped; they still have terminal U_i for the reference law.
+output groups. The first release on each side of a chain is kept to establish its dead boundary; subsequent releases on that side are batched, with total pending mass <delta_p U_Q; flush before retained branch splits and chain ends. The same count holds because the local total mass M_Q<=U_Q, and compressed tree size is controlled by terminal U, not actual seed mass. Each original exit is in one group b, whose new release time is no earlier than every member exit's original release time. Its mass is m_b=sum_(i in b)m_i; its terminal assigned mass is U_b=sum_(i in b)U_i. For the reference law we must group *every* original exit, including those with zero actual mass but positive terminal U_i. Keep a pending queue of exit identities on each side even when its pending actual mass is zero. At a chain-end flush, a nonempty identity queue with zero actual mass creates one zero-mass released private; it is assigned the terminal U_i of all those exits. At a global-threshold flush, also flush the nonempty identity queues. This uses exactly the same bound on flush count, since zero-actual-mass queues never trigger a threshold flush. Thus every original exit belongs to a bounded group and its group's release time is no earlier than its own. Zero-mass first releases still establish dead boundaries.
 
 Let A_tilde_Q(s) and B_tilde_Q(s) denote this local pure open stock and capacity. For positive original q_Q,
 
@@ -136,40 +136,36 @@ Define Z_b=T_b+k log p_b, omitting zero p_b. Its mean is <=alpha_0 and Z_b<=C. A
 
 The first inequality uses T_i<=T_b and p_i<=p_b. This is why batching is needed even though the capacity itself was already local: it gives a uniform second log-moment despite arbitrarily many tiny unary exits. For an unusable Q, T_i=0 and the sum on the left is <=1, so (8) holds without any bounded-alphabet hypothesis there.
 
-Along a reference path, conditional expectation and induction multiply (8) for the first L component exits, stopping earlier if the fine leaf is reached. If T^L is the accumulated clock and S^L=sum -log p_i its reference surprisal over those exits, then
+A full-path exponential supermartingale removes the need to truncate at a predetermined depth. Let T and S=sum -log p_i be accumulated clock and reference surprisal along the entire terminal component path, and D_path its number of component exits. Put kappa=t alpha_0+C_2 t^2. By induction from the leaves of the finite component tree,
 
-    E_nu exp(t(T^L-k S^L)) <= exp(L(t alpha_0+C_2 t^2)).
+    E_nu exp(t(T-k S)-kappa D_path) <= 1.
 
-By the entropy inequality (nonnegativity of KL to the exponentially tilted nu law), (7) gives
+Indeed at a terminal leaf the remaining exponential is 1. At each internal component, condition on its exit, use the child bound, then use (8) after multiplying by exp(-kappa). This induction is valid for unequal path depths and arbitrary numbers of exits in unusable components; no probabilistic stopping-time regularity or infinite-tree assertion is needed.
 
-    E_pi T^L <= k E_pi S^L + 1/(t lambda_r)
-                    + L(alpha_0+C_2 t).
-    E_pi S^L <= E_pi[-log nu_leaf] = H(pi)+D(pi||nu)
-                    <= log m+1/lambda_r.                (9)
+The entropy inequality against nu, obtained by normalizing the exponential tilt, now gives
 
-We may take L=ceil(2 log m/W)+3. Along a private-tree path, each successive component strictly increases the log-mass bin index; its component count is <=log(U_root/U_leaf)/W+2<=(-log pi_leaf)/W+2. Thus for pi_leaf>=m^(-2), the truncated clock equals the full clock. For the other leaves the expected missing clock is bounded by (4) and
+    E_pi T <= k E_pi S + D(pi||nu)/t
+                    + (alpha_0+C_2 t) E_pi D_path.
+    E_pi S <= H(pi)+D(pi||nu) <= H(pi)+1/lambda_r.       (9)
 
-    C [(1/W) sum_(pi_i<m^-2) pi_i log(1/pi_i)
-          +2 sum_(pi_i<m^-2) pi_i]
-      <= C [2 log m/(W m)+2/m].
-
-Here there are at most m leaves and x log(1/x) is increasing on [0,m^-2] for m>=3. This estimate avoids requiring a pointwise positive minimum terminal weight.
+The top-root surprisal omitted in S is nonnegative. Every successive component on a private-tree path strictly increases its log-mass bin index, so D_path <= (-log pi_leaf)/W+2 on each positive terminal leaf. Therefore E_pi D_path <= H(pi)/W+2, without a lower bound on terminal weights.
 
 Let tau_Q(s)=V_Q(s)/3 be the terminal probability of the currently assigned active private descendants in Q. A terminal tag's path passes through Q exactly from its activation until its exit, independently of whether that tag has yet been generated. Its full path clock is therefore the integral of q_Q(s) on that interval. By finite Fubini, the terminal mean clock is
 
     L_clock = integral_0^1 sum_Q tau_Q(s) q_Q(s) ds = E_pi T.
 
-Combining (9) yields the explicit uniform bound
+Combining (7)-(9) yields the stronger explicit uniform bound
 
-    L_clock <= k log m + k/lambda_r + 1/(t lambda_r)
-              + (ceil(2 log m/W)+3)(alpha_0+C_2 t)
-              + C[2 log m/(W m)+2/m].                    (10)
+    L_clock <= [k+(alpha_0+C_2 t)/W] H(pi)
+               + k/lambda_r + 1/(t lambda_r)
+               + 2(alpha_0+C_2 t).                     (10)
 
-All constants depend only on chosen approximation parameters, not the plan or m. For any fixed epsilon_b and desired clock slack epsilon_c>0 choose delta_g,delta_p so cK-K<epsilon_c/3 (using K<=1/2); then choose lambda_r small so 2 alpha_0/W<epsilon_c/3; then t small so 2 C_2 t/W<epsilon_c/3. The constants may be enormous but are computable. This proves uniformly over plans
+All constants depend only on chosen approximation parameters, not the plan or m. For any fixed epsilon_b and desired clock slack epsilon_c>0 choose delta_g,delta_p so cK-K<epsilon_c/3 (using K<=1/2); then choose lambda_r small so alpha_0/W<epsilon_c/3; then t small so C_2 t/W<epsilon_c/3. The constants may be enormous but are computable. In particular uniformly over plans
 
-    limsup_(m->infinity) L_clock/log m <= K+epsilon_c.    (11)
+    L_clock <= (K+epsilon_c) H(pi)+C_clock
+            <= (K+epsilon_c) log m+C_clock.             (11)
 
-The limits are in this order; no parameter is shrunk while using a nonuniform finite-m error. This is a terminal-measure bound, not merely a bound on the stock-weighted mean clock. It closes the gap of the earlier chronological-window argument.
+This strengthens the earlier terminal-depth truncation argument: the entire terminal mean clock is controlled by its actual entropy, with an additive dimension-independent constant. The stopping penalty is handled directly on the finite component tree. It remains a terminal-measure bound, not merely a bound on the stock-weighted mean clock.
 
 ## 6. Smoothed entropy balance between actual stock and final tags
 
@@ -288,8 +284,8 @@ The exact identity closes the previously non-effective infinite-template limit a
 Independent reviewers should specifically check:
 * the reassignment of terminal overlap tags, preservation of good raw rates under open pre-positioning and dead-edge drains, and batching of exits including zero actual but positive final stock;
 * the use of mass generated at its assigned component exactly once in G_Q, which makes the smoothing likelihood (6)-(7) telescope even when a future branch has zero initial stock;
-* the bounded local clock (4), grouped mean (5), exponential moment (8) and truncation by terminal bin depth; these control the *terminal*-weighted clock, not the easier actual-stock-weighted one;
+* the bounded local clock (4), grouped mean (5), exponential moment (8), depth-penalized full-path induction, and terminal mean bin depth; these control the *terminal*-weighted clock, not the easier actual-stock-weighted one;
 * the refinement entropy balance (12) and the soft frequency decomposition in (13)-(15), with the two smoothings kept distinct;
 * the uniform finite approximation and computable lower enumeration, including zero-duration transfer atoms and the strict T_m inequality from A36.
 
-The prior factor-e^2 comparison and <46 numerical upper remain valid but are now superseded by (1)-(2) at the same author-level evidence gate.
+The prior factor-e^2 comparison and <46 numerical upper remain valid but are now superseded by (1)-(2) at the same author-level evidence gate. The revised full-path clock estimate (10) also gives an entropy-sensitive sharp asymptotic upper, and retaining the KL gaps yields necessary stability conditions for logarithmically normalized maximizers; see [gamma-entropy-stability-agent67.md](gamma-entropy-stability-agent67.md).
