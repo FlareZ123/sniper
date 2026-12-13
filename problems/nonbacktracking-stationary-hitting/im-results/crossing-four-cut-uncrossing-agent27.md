@@ -29,7 +29,7 @@ Then:
    \sum_{e\in E_{\rm cross}} w_e\ge3,
    \]
    where w_e is the edge inclusion probability/effective-resistance leverage.
-5. In the metric-core interpretation, each of the eight crossing bundles is a pair of paths of resistance at least one. For any one path e of resistance \(\ell\ge1\), the resistance between its endpoints after deleting e is at least
+5. In the metric-core interpretation, each of the four crossing bundles consists of two paths; all eight crossing paths have resistance at least one. For any one path e of resistance \(\ell\ge1\), the resistance between its endpoints after deleting e is at least
    \[
    R_{\rm alt}(e)\ge \left(1+\frac{1}{3/2}\right)^{-1}=\frac35.
    \]
