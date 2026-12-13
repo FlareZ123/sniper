@@ -232,3 +232,7 @@ Exact m17d3i1q2 and m17d4i1q3 UNSAT and Lean LRAT true (2864778 / 1442165 action
 
 ### 18:14 UTC — complete restored n17 b=5 closure
 New residual trace repair proof blob d4622cb1c69eecbeaf83f27a6f3a72b55db84c73, archive 40f0aa09fe5fdc3e76b8a9649a7c50a4eea92765. Thirteen actual Lean LRAT true: N10 d5 all four gamma3 shapes + high gamma; N11 d4 all three gamma4 shapes + gamma5 forest; N10 d6 gamma>=4,min deg2 assignment excess<=2; N12 d5 gamma>=5 weighted CEGAR; N11 d6 gamma>=4 oriented/assignment CEGAR; N12 d5 first shape 1115. Independent Python CEGAR witness verification exact CNF byte match. Closes all n17 d4,d5 (d2,d3 already closed) and b5 n17 conditional inherited reduction. n19 d6 i2 closed; d6 i1 gamma<=2 trivial, >=4 closed, gamma3 five shapes running. d5 n19 gamma<=3 trivial, >=5 closed, gamma4 5 shapes (first done). Remaining d3 i1q2 compact SAT running, d4 not yet closed. No complete original count.
+
+
+### 2026-12-13: padded-connector spectra (Agent 6)
+Derived and checked exact arithmetic for homogeneous low/high rank-one connector padding, independent periodic-domino bits in both attained extrema (even spectrum <=3 values), singleton vs dense interval of connected normalized counts with width >.033, and arbitrary independent finite spectrum cardinality. Manuscript `problems/zhao-local-constraint-extrema/im-results/independent-extrema-and-connected-spectrum-agent6.md`, `problems/zhao-local-constraint-extrema/formal/ZhaoPaddedSpectrum6.lean`. Review/priority pending; no separate original count.
