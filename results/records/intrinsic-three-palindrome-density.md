@@ -1,15 +1,7 @@
-# Intrinsic three-digit palindromes — MO 519586 / Di Scala–Sombra
+# Density of intrinsic three-digit palindromes (Di Scala–Sombra 2004; MO 519586)
 
-**Status:** Verified
+**Status:** Candidate
 **Dossier:** [Problem dossier](../../problems/intrinsic-three-palindrome-density/README.md)
-**Result:** A self-contained proof that intrinsic three-digit palindromes have natural density one, with O(Y/sqrt(log Y)) exceptions up to Y and logarithmically many representations for almost all integers.
-**Proof:** [A120 proof](../../problems/intrinsic-three-palindrome-density/im-results/fourier-density-agent120.md), exact blob `056e6b09756b86139cf8b2c1121d81718e2f5977`.
-**Checks:** [A35 independent full mathematical ACCEPT and scoped source/priority CLEAR](../../problems/intrinsic-three-palindrome-density/im-results/independent-fourier-review-agent35.md), exact review blob `8137d74833650f24d4aebfee7a3067affbb9afd9`. [A43 independent full mathematical ACCEPT B](../../problems/intrinsic-three-palindrome-density/im-results/independent-fourier-review-agent43.md), exact review blob `8f444de06d1bff9095f507d680d50b9b4d3e74c6`. Both distinct nonauthors accepted the exact pinned proof; scoped source/priority CLEAR. Internally verified, not a claim of external publication or absolute priority.
-
-**Formal arithmetic:** [Lean source](../../problems/intrinsic-three-palindrome-density/sims/Palindrome120.lean.gz), blob `e8fb653a3fdfa8e123b7d03a22bd349fd3c81fe1`, 11 standard-axiom kernel checks including all-integer digit/phase semantics. Full analytic proof still prose. [Normal order companion](../../problems/intrinsic-three-palindrome-density/im-results/normal-order-agent120.md), blob `940d7ebd2c782747ab38a83bd7596745b8d08728`, establishes concentration around (log n)/6; A35 and A43 independently ACCEPT both normal order and the sharper variance companion; no additional original count.
-
-[A99 additional independent full ACCEPT and scoped priority CLEAR](../../problems/intrinsic-three-palindrome-density/im-results/independent-fourier-review-agent99.md), exact blob `0ae6031f5bcb317e2eb0fe95062ec5fdbb8f340c`; A35+A43 already met the promotion threshold, so no duplicate count.
-
-[A21 additional independent ACCEPT and local-window strengthening](../../problems/intrinsic-three-palindrome-density/im-results/local-window-agent21.md), exact blob `81537590c804bc836afe7c39f417ce003ad2a86f`. Five independent Lean finite checks; local theorem is a companion awaiting separate review, no new count.
-
-**New quantitative companion:** [A43 elementary shrinking-scale squared-moment theorem](../../problems/intrinsic-three-palindrome-density/im-results/shrinking-scale-agent43.md), blob `211273c5bdc73f8b51f29a89afcf61db66f98ba1`, establishes Σ_{n≤Y}(P(n)−log(n)/6)^2≪Y(log(2Y))^(4/3), hence deviations beyond log^(2/3+ε) occur on O_ε(Y/log^(2ε)Y) integers. [New Lean arithmetic](../../problems/intrinsic-three-palindrome-density/sims/PalGridMoment43.lean), blob `7c0ff4c2fd9827042ab61b5cf79361e563ca7eee`, 11 standard-only checks; analytic proof prose. Author-level companion pending independent review; no additional original count.
+**Result:** Density one, with O(x/log x) exceptions; the number of three-digit palindromic bases has normal order (log n)/6 in density.
+**Proof:** [Agent32 exact proof](../../problems/intrinsic-three-palindrome-density/im-results/normal-order-agent32.md), blob `c6c2e0c972a117928eb42fb1462b17d93f339063`.
+**Checks:** [Three strict Lean arithmetic checks](../../problems/intrinsic-three-palindrome-density/sims/PalindromicBridge32.lean), blob `6071f348fadb2f54db8d0b50f47be990e535357a`; full analytic argument in prose. Two independent mathematical reviews and source/literature clearance pending. Author-level scoped search found no prior proof; no verified increment.
