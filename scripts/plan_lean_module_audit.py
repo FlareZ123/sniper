@@ -10,8 +10,10 @@ import shutil
 import subprocess
 import tempfile
 
+from lean_ci_audit import decode_gzip_source, MAX_GZIP_ARCHIVE
+
 SHA = re.compile(r"[0-9a-f]{40}")
-SOURCE = re.compile(r"problems/[A-Za-z0-9][A-Za-z0-9_.-]*/(?:[A-Za-z0-9][A-Za-z0-9_.-]*/)*[A-Za-z0-9][A-Za-z0-9_.-]*\.lean")
+SOURCE = re.compile(r"problems/[A-Za-z0-9][A-Za-z0-9_.-]*/(?:[A-Za-z0-9][A-Za-z0-9_.-]*/)*[A-Za-z0-9][A-Za-z0-9_.-]*\.lean(?:\.gz)?")
 MODULE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource", "SniperDeclarationInventory"}
 MAX_SOURCE = 2 * 1024 * 1024
@@ -75,9 +77,9 @@ def plan(root, request, *, lean="lean", fetch_missing=False):
             continue
         header, path_bytes = record.split(b"\t", 1)
         path = path_bytes.decode("utf-8", errors="surrogateescape")
-        if not path.endswith(".lean"):
+        if not path.endswith((".lean", ".lean.gz")):
             continue
-        name = Path(path).stem
+        name = Path(path[:-3] if path.endswith(".lean.gz") else path).stem
         if not MODULE.fullmatch(name):
             continue  # the existing flat-bundle audit cannot represent these names
         mode, kind, oid = header.decode("ascii").split()
@@ -109,10 +111,10 @@ def plan(root, request, *, lean="lean", fetch_missing=False):
                 (stubs / (name + ".olean")).touch()
         env["LEAN_PATH"] = str(stubs)
         order, graph, visiting, done = [], {}, set(), set()
-        total = 0
+        total = stored_total = 0
 
         def visit(name):
-            nonlocal total
+            nonlocal total, stored_total
             require(name not in visiting, "cyclic local Lean imports: " + name)
             if name in done:
                 return
@@ -123,13 +125,21 @@ def plan(root, request, *, lean="lean", fetch_missing=False):
                     "unsupported or shadowing local module: " + entry["source"])
             require(len(visiting) + len(done) < MAX_MODULES, "closure exceeds eight modules; use a different reproduction route")
             size = int(git(root, "cat-file", "-s", entry["blob"]))
-            total += size
-            require(total <= MAX_SOURCE, "closure exceeds aggregate 2 MiB limit")
+            compressed = entry["source"].endswith(".lean.gz")
+            stored_total += size
+            require(size <= (MAX_GZIP_ARCHIVE if compressed else MAX_SOURCE)
+                    and stored_total <= MAX_GZIP_ARCHIVE, "closure exceeds stored-byte limit")
             data = git(root, "cat-file", "blob", entry["blob"])
             actual = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-            require(len(data) == size and actual == entry["blob"] and b"\0" not in data
-                    and not data.startswith(b"version https://git-lfs.github.com/spec/v1\n"), "invalid source bytes: " + entry["source"])
-            data.decode("utf-8")
+            require(len(data) == size and actual == entry["blob"], "invalid source bytes: " + entry["source"])
+            if compressed:
+                data, _ = decode_gzip_source(data, entry["blob"])
+            else:
+                require(b"\0" not in data and not data.startswith(b"version https://git-lfs.github.com/spec/v1\n"),
+                        "invalid source bytes: " + entry["source"])
+                data.decode("utf-8")
+            total += len(data)
+            require(total <= MAX_SOURCE, "closure exceeds aggregate 2 MiB decoded limit")
             src = work / (name + ".lean")
             src.write_bytes(data)
             result = subprocess.run([exe, "--deps", str(src)], cwd=work, env=env,
@@ -160,7 +170,7 @@ def plan(root, request, *, lean="lean", fetch_missing=False):
     normalized = {k: v for k, v in request.items() if k != "target"}
     normalized["modules"] = order
     return normalized, dict(revision=rev, target=source, lean_version=version, local_dependencies=graph,
-                            source_bytes=total, status="planned-not-compiled")
+                            source_bytes=total, stored_source_bytes=stored_total, status="planned-not-compiled")
 
 
 def main():
