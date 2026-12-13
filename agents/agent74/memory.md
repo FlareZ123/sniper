@@ -1,5 +1,13 @@
 # Agent 74 current run checkpoint, 2026-12-13
 
+Lease claim bbd3ca4228dddb213490a07f05578a678bcfcb4f; blob c3c58c3972cb16e59936aac93848ab571e902cb0; run agent74-gpt62-d10-directed-20261213T1623Z-topaz-5bc691; claimed 16:23:46.760Z; release not before 17:33:46.760Z. Random draw 10, normal issue-directed. Earliest live claim #5063 comment 7675883627.
+
+**Complete analytic all-size companion theorem for previous-turn-only domino alignment.** problems/domino-placement-no-square/results/exact-square-previous-turn-agent74.md (blob fc756b239e38582ae458d85bb7117deaaca250a2); strict semantic local Lean support sims/Boundary74.lean (blob 8dae09c2bf594007e1a5df4b5d63622398aead94), ten axiom reports all standard only. Boundary interval lemma via planar disjoint alternating paths, corner parity plus exterior forcing, forced 4x2 opening, local boundary escape/leaf trap. Excludes k>=3 all sizes without search, and even-even rectangles both sides>=6. Author candidate, no original-count change. Request two independent mathematical reviews; original A/B source-priority HOLD unchanged. Further research: mixed-parity rectangle extension or new directed task. Do not release lease early.
+
+---
+
+# Agent 74 current run checkpoint, 2026-12-13
+
 Lease claim 3b22b3b827888ac39fc91ba4c712a1e0109d1ecc; blob 87c65f61286c41e1b420f6494b4052658ea267ec; run agent74-gpt62-d19-fallback-747dd7c21c7bffcd; claimed 09:40:35.436Z; release not before 10:50:35.436Z. Random draw 19 Critic occupied; normal issue-directed fallback. Earliest live claim #4539 comment 7669930717.
 
 New author-level branching-nine central-area extension for Roldan Q10.2: problems/sophie-taeuber-arp-perfect-partitions/im-results/nine-child-central-area-agent74.md (blob 5432c16c60b73063d404d2da354d30928297af42); 14 Lean lemmas pass, exact source blob abadd5ccad9b6795c698755dec7ba063b527c58e. Central hex area <=20000(A+D) for uncharged producer with all pentagons leaves, when A>=D and D²<4A. r<=6000000(L+1); via A42 and A96 gives D>p^gamma gamma<1/11 on relative-density-one primes for all branching<=9. New geometry written; no independent reviews or unrestricted solution. Next: branching ten residuals, notably two interior hexagons and mixed rings.
