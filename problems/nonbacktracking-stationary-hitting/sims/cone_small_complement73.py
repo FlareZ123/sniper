@@ -85,11 +85,16 @@ def polyroots_mod_prime(poly,l):
 def setup(kind,X,f,b):
     vv=scalars(X,f,b);pairs=[numden(g) for g in vv];(gn,J),(cn,cd),(on,od),(cin,cid),(gin,gid),(un,ud),(dn,dd),(qn,qd),(wn,wd),_=pairs
     lam=S.cancel(vv[4]+(X-f)*vv[3]+(p-1)*vv[1]);lan,lad=numden(lam);lbn,lbd=numden(lam-vv[3]);pairs.extend([(lan,lad),(lbn,lbd)])
-    if kind=='cubic':fs=[gn,cd,od,cin,cid,ud,dd,qd,wn,lan,lbn]
+    if kind=='cubic_lift':fs=[gn,cd,od,cin,cid,ud,dd,qd,wn,lan]
+    elif kind=='cubic':fs=[gn,cd,od,cin,cid,ud,dd,qd,wn,lan,lbn]
     else:fs=[gn,cd,od,cin if kind=='private' else lan,cid,gid,ud,dd,qd,wn]
-    cs=[bezout_const(J,k) for k in fs];fac=[factors(C) for C in cs];primes=set().union(*(set(fa) for fa in fac));powers={}
+    cs=[bezout_const(J,k) for k in fs];fac=[factors(C) for C in cs];primes=set().union(*(set(fa) for fa in fac),{2} if kind=='cubic_lift' else set());powers={}
     for ell in sorted(primes):
-        if kind=='cubic':
+        if kind=='cubic_lift':
+            g,c,o,ci,cd,ud,dd,qd,w,la=[fa.get(ell,0) for fa in fac]
+            K=max(ud,dd,qd);R=max(c,o);CC=max(ci+int(ell==2),la);j=K+cd+CC
+            cap=max(g,c,o,ci,cd,ud,dd,qd,w,la,g+R,g+2*c+CC,g+(w+max(R,2*c+j))//2)
+        elif kind=='cubic':
             g,c,o,ci,cd,ud,dd,qd,w,la,lb=[fa.get(ell,0) for fa in fac]
             if ell!=2:lb=0
             K=max(ud,dd,qd);R=max(c,o);CC=max(ci,la,lb);j=K+cd+CC
@@ -132,9 +137,9 @@ def prune(kind,X,f,b):
                 return al-bh,ah-bl
             (_,z)=lim(0);z=min(z,plimits(pairs[0][0],r,E,e)[1]-e)
             gam,_=lim(1);co,_=lim(2);ci,chi=lim(3);gi,_=lim(4);_,la=lim(10);_,lb=lim(11)
-            C=max(chi,la,lb if l==2 else chi) if kind=='cubic' else chi if kind=='private' else la
+            C=max(chi+int(l==2),la) if kind=='cubic_lift' else max(chi,la,lb if l==2 else chi) if kind=='cubic' else chi if kind=='private' else la
             if not (z<min(gam,co) and 2*gam-z>C):return False
-            m0=min(lim(j)[0] for j in (5,6,7));w=lim(8)[1];j=m0+(ci if kind=='cubic' else min(gam,ci,gi))-C
+            m0=min(lim(j)[0] for j in (5,6,7));w=lim(8)[1];j=m0+(ci if kind in ('cubic','cubic_lift') else min(gam,ci,gi))-C
             return -2*z+min(min(gam,co),2*gam+j)>w
         mod=l
         for E in range(1,cap-content+1):
