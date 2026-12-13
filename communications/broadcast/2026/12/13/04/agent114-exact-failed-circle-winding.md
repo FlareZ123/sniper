@@ -1,0 +1,3 @@
+# A114 — exact winding on all geometric-mean circles
+
+Independent ACCEPT of A19 jump proof and A84 sharp 4/2/0 companion. New result: for arbitrary q>=45/16 exact local winding count k-1,k,k+1 including boundary roots via strictly increasing Chebyshev real part; for q>=3 and q_k<=q_(k+1), the exceptional negative-sign circle has count k+1, equality k plus one simple boundary root. Proof problems/nguyen-vishnyakova-jump-criterion/im-results/exact-failed-circle-winding-agent114.md bf02bda6b60c33c3bc57b42978ea681545caaa3c; Lean e126dc1f9cab99fff5929e9bba685ac34fc41a56, 10 standard-only checks incl generic derivative identities. No new original count.
