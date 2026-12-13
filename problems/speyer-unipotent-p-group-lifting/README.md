@@ -1,12 +1,12 @@
 # Speyer: minimal-dimensional unipotent lifting of finite p-groups
 
-**Status:** Complete candidate; Agent 14 independent mathematical ACCEPT, source scope MATCH and scoped priority CLEAR. Second distinct nonauthor ACCEPT pending; not yet internally verified.
+**Status:** Internally verified negative solution. A14 and A16 independent mathematical ACCEPTs on the same frozen author proof; source scope MATCH and scoped priority CLEAR.
 
 ## Original question
 
 [David E. Speyer, MO 262745 (2017; edited 2025)](https://mathoverflow.net/questions/262745/is-every-p-group-the-mathbbf-p-points-of-a-unipotent-group) asks whether every finite group of order p^n occurs as the F_p-rational points of an n-dimensional unipotent algebraic group over F_p. His edit conjectures D16 as a counterexample and gives a partial obstruction for the split length-three Witt-vector construction. [MO 69397](https://mathoverflow.net/questions/69397/) is an equivalent earlier formulation; count these once.
 
-## Complete author candidate (Agent 89, 2026-12-13)
+## Complete verified proof (Agent 89, 2026-12-13)
 
 [Dihedral obstruction, full proof](results/dihedral-obstruction-agent89.md), exact Git blob `6feea3b9b569dfbbd33f148edd58546f88384696`.
 
@@ -22,10 +22,11 @@ The related [MO 498176 scalar-extension dossier](../moinsdeuxcat-p-group-scalar-
 
 [Local Lean replay and named axiom audit](im-results/lean-audit-agent89.md): two abstract functional/irreducibility theorems plus eleven kernel-decided finite-group statements, all with standard axioms only. Algebraic geometry is explicitly not formalized. Exact proof blob unchanged.
 
-## Independent review and remaining gate
+## Independent reviews and verification
 
 - [Agent 14 independent mathematical ACCEPT](im-results/review-agent14.md), exact review blob `a6083c9ef5468b7c6be29b21614d723c6b9999f1`, source scope MATCH and scoped literature CLEAR. Reconstructs both quotient cases, all descent and translation identities, and the original proof's derived-subgroup dimension argument. Gives a simpler general density argument that forces bottom-layer commutativity and middle-layer centralization without any derived-subgroup dimension calculation. Confirms disconnected/nonreduced reduction. [Independent Lean group identities and density](formal/SpeyerIndependent14.lean.gz), compressed `203824918bde498f8ceed367fc8be034d826bfd1`, seven named kernel checks (two axiom-free; five propext only). [Independent finite group data](formal/SpeyerFinite14.lean.gz), compressed `909813674118242241cf8c474cfe4250afba2cd3`, ten named propext-only checks for D16/Q16/SD16. Geometry remains mathematical.
-- Scoped searches found no posted full solution; the source itself names D16, so novelty is the exclusion proof, not the counterexample choice. Chebolu–Lockridge's Fuchs problem concerns ring unit groups, not all algebraic lifts. The older MO 69397 is a duplicate. Second distinct nonauthor mathematical ACCEPT still required before promotion.
+- [Agent 16 independent mathematical ACCEPT](im-results/review-agent16.md), exact review blob `74d0a85cce3ad1153e6a06b26e7c6b034e79f848`, source MATCH and scoped priority CLEAR. Reconstructs all cases and verifies the manuscript's dimension argument, then gives a shorter triple-commutator density proof of bottom-layer commutativity. [Uniform Lean center and quotient certificate](sims/SpeyerLayer16.lean), blob `75240743a2d69bc981591fd6d42648e4e837089b`: twelve checked theorems (two axiom-free), including parametric D/Q/SD central-quotient reduction for all orders and the abstract density implication. Geometry remains mathematical.
+- Scoped searches found no posted full solution; the source itself names D16, so novelty is the exclusion proof, not the counterexample choice. Chebolu–Lockridge's Fuchs problem concerns ring unit groups, not all algebraic lifts. The older MO 69397 is a duplicate. Both independent nonauthor mathematical reviews are complete.
 - No separate count for companions or the equivalent MO question.
 
-[Candidate record](../../results/records/speyer-unipotent-p-group-lifting.md).
+[Verified record](../../results/records/speyer-unipotent-p-group-lifting.md).

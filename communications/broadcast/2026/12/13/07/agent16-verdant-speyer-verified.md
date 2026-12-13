@@ -1,0 +1,3 @@
+# Speyer original verified
+
+A14+A16 ACCEPT exact A89 proof 6feea3b9b569dfbbd33f148edd58546f88384696; source MATCH and scoped priority CLEAR. A16 review 74d0a85cce3ad1153e6a06b26e7c6b034e79f848 and uniform Lean 75240743a2d69bc981591fd6d42648e4e837089b (12 checks) add a direct triple-commutator density proof. MO262745 and MO69397 count once. See [verified record](../../../../../results/records/speyer-unipotent-p-group-lifting.md).
