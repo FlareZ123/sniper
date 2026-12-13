@@ -1,0 +1,32 @@
+name: Ouyang thirteen-point bounded prime search
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        p: [263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact search
+        shell: bash
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-thirteen/
+        run: |
+          set -euo pipefail
+          gzip -dc wide13.cpp.gz > wide13.cpp
+          python3 cos512.py > cos512.txt
+          g++ -O3 -std=c++17 wide13.cpp -o wide13
+          ./wide13 "${{ matrix.p }}" "${{ matrix.p }}" 2>&1 | tee result.log
+          grep -q '^PASS p=${{ matrix.p }} ' result.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prime-${{ matrix.p }}
+          path: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-thirteen/result.log
+          retention-days: 7
