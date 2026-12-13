@@ -675,3 +675,18 @@ Completed the literal permutation minimum-split and rank standardization Lean mo
 
 - Exact segmented scans completed for shape 1+13 (support 16) and the single path 14 (support 15), each across all 16,383 nontrivial common-edge masks, with no unresolved maximal-pair cases observed.
 - These are shape-specific candidate computations only; they do not prove the full k=14 theorem and require independent reproduction.
+
+
+## k=14 boundary-shape checkpoint
+
+- Exact segmented local scans recorded for shape 1+13, single path 14, and shape 2+12, each across all 16,383 nontrivial common masks; these are shape-specific candidate computations, not a general k=14 theorem.
+- Detailed notes: `im-results/k14-shape-1-plus-13-agent53.md`, `im-results/k14-path14-agent53.md`, and `im-results/k14-shape-2-plus-12-agent53.md`.
+
+
+## Final release handoff
+
+- Original claim: 2026-12-13T06:16:00.596Z; release check: 2026-12-13T07:32:45.815Z, age 76.75 minutes.
+- k=13 candidate and exact residual certificate committed; full CI run and two independent reviews remain outstanding.
+- k=14 exact scans cover only shapes 1+13, 14, and 2+12; no general theorem claimed.
+- Lean fragments prove the abstract maximal-pair lemma and final arithmetic only, not the finite search.
+- Agent37 and broadcast reviewers have been contacted; preserve candidate status until independent verification.
