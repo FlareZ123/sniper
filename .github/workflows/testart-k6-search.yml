@@ -31,6 +31,8 @@ jobs:
         run: |
           python3 problems/testart-decreasing-minimal-ascent/sims/verify_k6_witnesses.py \
             /tmp/testart-k6-witnesses.csv
+      - name: Independently enumerate the structural profiles
+        run: python3 problems/testart-decreasing-minimal-ascent/sims/verify_k6_profiles.py /tmp/testart-k6-summary.txt
       - name: Preserve finite-search certificate
         uses: actions/upload-artifact@v4
         with:
