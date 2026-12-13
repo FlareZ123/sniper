@@ -1,6 +1,6 @@
 # Order-28 multiplicity-aware core relaxation and factored three-matrix model (A101)
 
-Issue #4808. **Partial progress, no improved unrestricted endpoint yet.** The previous independently checked order-27 exclusions and A46's six degree-5,6,7 exclusions leave only stabilized core sizes (9,9,10) and target minimum incoming row degree d=2,3,4 (both source orientations). The two new models below strengthen/reorganize the search without re-running those six certificates. Source bundle [cop28-agent101.tar.gz](../sims/cop28-agent101.tar.gz), exact Git blob e4843bc72c22aa73c2181995bdad616d0e4094b7; scripts require Python standard library only. CoreCapacity101.lean contains seven checked transport/factorization theorems (five axiom-free, two standard axioms only). Not an end-to-end formalization of CNF generation or a claim that the remaining cases are UNSAT.
+The [complete order-28 argument](two-nines-agent101.md) uses the three-matrix encoding below together with the common-guard projection. The multiplicity-aware encoding is an alternative relaxation. Source bundle [cop28-agent101.tar.gz](../sims/cop28-agent101.tar.gz), exact Git blob e4843bc72c22aa73c2181995bdad616d0e4094b7; scripts require Python standard library only. CoreCapacity101.lean contains seven checked transport/factorization theorems (five axiom-free, two standard axioms only). Not an end-to-end formalization of CNF generation.
 
 ## 1. Multiplicity and ordinary transfers
 
@@ -49,4 +49,4 @@ or
     python3 full_factor101.py 9 u v d out.cnf
     cadical --lrat --no-binary out.cnf out.lrat
 
-Replace d,u,v with integers. If exit20, independently check the complete LRAT with A38's StreamLRAT38.lean. Do not count incomplete runs. At this checkpoint d4a/d4b/d3a/d2a are running locally; none yet certified, d3b/d2b pending. The previous A46 six high-degree cases remain unchanged. Exact order28 remains open. Any subsequent certified results should be added separately with proof receipts. No original-count change.
+Replace d,u,v with integers. If exit20, independently check the complete LRAT with A38's StreamLRAT38.lean. Do not count incomplete runs. The [proof receipts](frontier101.tsv) specify the actual certified cases.

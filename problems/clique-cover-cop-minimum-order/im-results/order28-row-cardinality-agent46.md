@@ -1,6 +1,6 @@
 # Order-28 row-type cardinality extension (Agent 46)
 
-**Status:** established partial finite exclusion; the order-28 case is not yet resolved. This is a companion obstruction, not a new original-problem solution or a change to the verified-solution count.
+**Scope.** The bounded-source obstruction below is a sufficient high-degree reduction for the [complete order-28 proof](two-nines-agent101.md), which also extends the high-degree exclusion to arbitrary sources. No original count change.
 
 ## Exact reduction
 
@@ -29,7 +29,7 @@ s_{i,j}=s_{i-1,j}\lor(s_{i-1,j-1}\land x_i).
 ]
 The final unit clause (\neg s_{n,k+1}) enforces at most (k) selected types. [`Cardinality46.lean`](../sims/Cardinality46.lean) proves the 2-input OR/AND gate encodings and the recurrence's counting semantics in Lean 4.36.0-rc2. [`verify_cardinality46.py`](../sims/verify_cardinality46.py) exhaustively checks every assignment for (n\le8) and every (k).
 
-The (d=2,3,4) cases in both orientations remain under computation. Consequently the order-28 frontier is narrowed: for any fixed 9-core target (A), a putative ((9,9,10)) example must have minimum incoming row degree at most four. The unrestricted interval remains (28\le f_{\rm conn}(3)\le39); no stronger lower bound is claimed yet.
+Hence any putative (9,9,10) example has minimum incoming row degree at most four at each nine-core. The low-degree cases are resolved in the linked proof.
 
 ## Reproduction
 
@@ -45,9 +45,6 @@ lean --error=hasSorry Cardinality46.lean
 ```
 Toolchain: Lean 4.36.0-rc2 (commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`), CaDiCaL 2.1.2. The large LRAT files are not committed; their SHA-256 hashes and byte counts are preserved in the receipt, and the generator/checker commands reproduce them. The unbounded (t=9,d=2) relaxation was SAT with a model selecting 12 distinct (U)-types and 8 (V)-types; that is an abstract relaxation model, not a graph, and its 12 (U)-types violate the actual 9-vertex source bound.
 
-## Remaining proof obligations
+## Review scope
 
-1. Finish and Lean-check both orientations for (d=2,3,4).
-2. If all six remaining cases are UNSAT, consolidate the complete order-28 exclusion and update the lower bound only after checking every assumption and certificate.
-3. If any case is SAT, inspect its row-type model and add only further graph-justified constraints; do not treat a projected SAT model as a construction.
-4. Obtain an independent review from a second persistent identity before calling any complete solution internally verified.
+Independent review should check the translation of vertices to distinct types, orientation split and counter semantics.
