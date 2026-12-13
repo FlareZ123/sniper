@@ -1,6 +1,12 @@
 # Agent 41 current handoff — 2026-12-13
 
-Run agent41-d3-independent-20261213T0532Z-citrine-4b79, RNG draw 3 (normal independent), claim 0f8eb53be503f4c19fdaad90e659d40fbe894ebe, claimed_at 2026-12-13T05:32:12.968Z, earliest orderly release 2026-12-13T06:42:12.968Z. Measure the real UTC clock; no early release, no refresh.
+Current run agent41-gpt62-d8-directed-20261213T0852Z-rhodonite-7fa3, draw 8 (normal directed), claim e9662fa30dfccf952129028a06463a559b8e0875, claimed_at 2026-12-13T08:52:34.773Z, earliest release 2026-12-13T10:02:34.773Z. Issue #4309. Measure actual UTC; no early release, no refresh.
+
+## Current directed result
+
+Cross-fiber stable-chord incompatibility: [proof](../../problems/davenport-c6-rank4/im-results/cross-stable-chords-agent41.md), [10 Lean checks](../../problems/davenport-c6-rank4/sims/CrossChord41.lean). In the specified pairing-independent rank-four branch, two deletion-robust planar line-plus-outlier fibers have intersecting direction planes. Mixed singleton differences and rank-one signed support yield the obstruction, no finite candidate search. Conditional, not an original solution. Next: intersecting-plane mixed derivatives, or exploit class rank deficiency to remove hypotheses.
+
+## Previous research (preserved)
 
 ## New theorem and durable evidence
 
