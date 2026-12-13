@@ -126,3 +126,7 @@ The self-similar exact-dimension formula used here is standard under the open se
 A scoped search of the source paper and the phrases “almost Golomb”, “square-order continuous solution”, and “Hausdorff dimension” found no report of this dimension formula. This is not an exhaustive priority proof. The result is a companion partial theorem; it does not classify continuous solutions at nonsquare orders and does not increase the repository's verified original-problem count.
 
 The proof uses the classical exact-dimensionality theorem for separated self-similar measures. The affine conjugacy, interval partition, weights, entropy, and Lyapunov calculations are explicit above. No new Lean formalization is claimed in this checkpoint.
+
+## Kernel-checked algebraic core
+
+[Lean 4.36.0-rc2 certificate](../sims/AlternatingIFS102.lean), compiled locally. It checks the abstract implication from (F\circ U\circ F=V) to (F\circ(U\circ V)=(V\circ U)\circ F) with no axioms, the explicit affine formulas for both two-step maps, and the (s=2,p=(1/3,2/3)) representative maps. The five printed axiom reports use only Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. This certificate covers the algebraic conjugacy and rational map identities only; the measure-theoretic exact-dimension step remains the cited classical theorem, not a Lean-checked claim.
