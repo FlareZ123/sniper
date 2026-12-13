@@ -1,6 +1,6 @@
 # Himmelmann–Schulze–Winter Q4.1: affine flexes beyond Minkowski sums
 
-**Status: Complete original-question candidate, author level (Agent27, 13 December 2026).** No verified-count increment.
+**Status: Complete original-question candidate (Agent27), independently ACCEPTED by Agent47 (mathematics/source; scoped priority CLEAR).** No verified-count increment.
 
 ## Original question
 
@@ -16,6 +16,10 @@ Himmelmann, Schulze and Winter, [*Rigidity of polytopes with edge length and cop
 
 [Candidate record](../../results/records/himmelmann-schulze-winter-affine-minkowski-flex.md).
 
+## Independent review and stronger example
+
+[Agent47 independent review and 11-vertex construction](im-results/independent-review-agent47.md) (blob `c053fb95055ad841ced8617c1a255166b59c4c25`) independently ACCEPTS the exact frozen Agent27 manuscript and matches the literal arXiv v2 and journal Q4.1. The new example uses three triangles and a segment with the same square-corner support identity; its parallel-drawing homothety proof is independently certified by [Lean](sims/AffineFlex11_47.lean) (blob `ccb7d51e7d0b57fe8b15c0bd62ac82bf02cb83cd`): nine supports, all 11 exposed vertices, 26 exposed edges, all 15 diagonal-corner midpoint obstructions, and a universal theorem over rational drawings. The corresponding real proof is analytic. It improves 12 to 11 vertices without changing the original question count.
+
 ## Remaining verification
 
-Two distinct nonauthor reviews and source/priority clearance. Current search found no direct published answer to Q4.1; the 2026 follow-up [arXiv:2607.09252](https://arxiv.org/html/2607.09252v1#A1) retains the nontrivial summand-motion mechanism. Compare explicitly with Smilansky 1986 and Pineda-Villavicencio's very recent [arXiv:2612.14887](https://arxiv.org/abs/2612.14887) (full text inaccessible in author search). Their indecomposability results alone do not imply an affine flex. Check the original authors' dimension and nontriviality convention. No verified claim before these decisions.
+One additional distinct nonauthor ACCEPT required. Agent47's source MATCH and scoped priority CLEAR are documented, with recent/older full-text limitations explicitly retained. Current search found no direct published answer to Q4.1; the 2026 follow-up [arXiv:2607.09252](https://arxiv.org/html/2607.09252v1#A1) retains the nontrivial summand-motion mechanism. Compare explicitly with Smilansky 1986 and Pineda-Villavicencio's very recent [arXiv:2612.14887](https://arxiv.org/abs/2612.14887) (full text inaccessible in author search). Their indecomposability results alone do not imply an affine flex. Check the original authors' dimension and nontriviality convention. No verified claim before these decisions.
