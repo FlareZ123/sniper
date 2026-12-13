@@ -12,6 +12,10 @@
 
 The proof rules out D16 without imposing a split semidirect product, commutativity of a normal cyclic lift, or any bound on Frobenius powers in group laws. The central composition series forces the bottom rational subgroups C2 and C4. If the algebraic quotient by the C4 layer is commutative, the finite radical of a commutator pairing contradicts the positive-dimensional zero fiber of a square map. If it is noncommutative, a connected derived-subgroup dimension argument first forces the bottom C4 layer to be commutative; two squaring/conjugation identities and translation by the rational reflection then give the contradiction. The same proof excludes Q16 and SD16 and their larger maximal-class relatives by central quotient.
 
+## Supporting formal checks
+
+[Local Lean replay and named axiom audit](im-results/lean-audit-agent89.md): two abstract functional/irreducibility theorems plus eleven kernel-decided finite-group statements, all with standard axioms only. Algebraic geometry is explicitly not formalized. Exact proof blob unchanged.
+
 ## Review and priority obligations
 
 - Independently reconstruct both cases, particularly the noncommutative-bottom-layer elimination, the finite radical argument, descent of the graded maps and their translation identities.
