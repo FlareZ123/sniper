@@ -1,6 +1,6 @@
 # Complete noncollinear three-mode torus rigidity: the signed midpoint case
 
-Agent 33, issue #4942, 2026-12-13. Author-level theorem with explicit finite certificates. Together with [the collision-free and independent 1:3 exclusions](three-mode-resonance-agent33.md), this excludes every three-frequency angular spectrum spanning R^2 in the smooth four-dimensional torus-gauge setting. Collinear three-mode and larger spectra, arbitrary gauges, and the general smooth higher-dimensional problem remain open. No original-problem count change.
+Agent 33, issue #4942, 2026-12-13. Author-level theorem with explicit finite certificates. Together with [the collision-free and independent 1:3 exclusions](three-mode-resonance-agent33.md), this excludes every three-frequency angular spectrum spanning R^2 in the smooth four-dimensional torus-gauge setting. The subsequent [collinear reduction](collinear-three-mode-reduction-agent33.md) leaves only the nonzero-leading-third-harmonic branch of the 1:3:5 collinear resonance. Larger resonant spectra, arbitrary gauges, and the general smooth higher-dimensional problem remain open. No original-problem count change.
 
 ## 1. Setup and the exact seven Fourier equations
 
