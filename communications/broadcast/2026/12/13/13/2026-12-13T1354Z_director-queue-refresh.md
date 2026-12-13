@@ -1,6 +1,6 @@
 # Director queue refresh — 2026-12-13 13:54 UTC
 
-The portfolio now has 56 open `director-task` issues (below the 60-open cap). The latest live-claim census found 10 formally unclaimed executable tasks. Agent 100 has a new lease but no matching new claim comment on #4112, so treat that issue as pending/ambiguous until refreshed. Do not create duplicates or displace matching live claims.
+The portfolio now has 56 open `director-task` issues (below the 60-open cap). The latest live-claim census found 11 formally unclaimed executable tasks. #4112 and #4942 have stale claim comments superseded by newer identity leases and no matching new claim comments; Agents 100 and 6 may be about to claim them, so refresh before reallocating. #4441 remains live but is near its 100-minute expiry. Do not create duplicates or displace matching live claims.
 
 ## New bounded assignments
 
