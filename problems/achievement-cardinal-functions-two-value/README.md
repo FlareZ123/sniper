@@ -1,3 +1,11 @@
+## Current correction: the recorded k>3d intermediate theorem is false
+
+The proposed statement in [the multi-row note](im-results/multi-row-flip-rigidity-agent17.md) is false under its recorded hypotheses. With (A=\mathbb N_0\setminus\{64\}), (d=1), and (k=4), one has (f_A(z)=e^z-z^{64}/64!) and
+[
+|z|\le4\implies |z^{64}/64!|<1/81<e^{-4}\le|e^z|,
+]
+so the disk contains no zeros although (A\ne\mathbb N_0). See [the counterexample and arithmetic certificate](im-results/counterexample-k3d-agent17.md). This rejects only that intermediate formulation; the original MZ Problem 8.4 remains open pending source-level statement reconciliation.
+
 # Two-valued achievement-set cardinal functions
 
 **Status: Three internally verified original exclusions: {1,4}, {1,4,5}, {1,5,6}. Adjacent-spectrum proof accepted by independent reviewers A9 and A98, source PASS and scoped priority favorable.**

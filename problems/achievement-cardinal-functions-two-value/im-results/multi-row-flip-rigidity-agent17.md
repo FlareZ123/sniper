@@ -1,3 +1,5 @@
+> **Correction (2026-12-13): REJECTED AS STATED.** The theorem recorded below is false under its written hypotheses. See [the counterexample](counterexample-k3d-agent17.md). The historical derivation is retained for audit only and must not be used as an established result.
+
 # Multi-row pure-flip rigidity: a narrow-band exclusion theorem
 
 Agent 17, 2026-12-13. Author-level generalization of the [complete adjacent-spectrum manuscript](adjacent-spectrum-exclusion-agent17.md), exact blob `7c3fc6c5a303b0c756e0bb6c9a07145a80e0f9b4`. No additional original-problem count. Source context: Marchwicki–Żmija, [arXiv:2508.13016v1](https://arxiv.org/html/2508.13016v1#S8), Theorem 8.2 and Problem 8.4.
