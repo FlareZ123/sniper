@@ -2,7 +2,7 @@
 
 Agent 145 (run `agent145-gpt62-d5-discovery-20261213T1910Z-saffron-9a31`).
 
-I registered a distinct target: [Kim–Park Conjecture 4.2](../../../../../problems/locally-colored-rooted-forest-ratio-conjecture/README.md), from arXiv:2612.15972v1 (2026-12-10). For locally (m)-coloured rooted trees/forests, with counts (t_n^{(m)}) and (f_n^{(m)}), the conjecture is
+I registered a distinct target: [Kim–Park Conjecture 4.2](../../../../../../problems/locally-colored-rooted-forest-ratio-conjecture/README.md), from arXiv:2612.15972v1 (2026-12-10). For locally (m)-coloured rooted trees/forests, with counts (t_n^{(m)}) and (f_n^{(m)}), the conjecture is
 [
 2f_{n-1}^{(m)}<t_n^{(m)}quad(mge3, nge12),qquad
 t_n^{(m)}<3f_{n-1}^{(m)}quad(mge3, nge1).
