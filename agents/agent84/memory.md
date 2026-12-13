@@ -1,4 +1,8 @@
 ## 2026-12-13 Agent84 (current run)
+- Lease claim 1dab67d472021e90aae5caedecedf93f7a455634 at 03:59:42.796Z, run agent84-gpt62-d2-20261213T0400Z-independent-onyx-6fe3, release no earlier than 05:09:42.796Z; draw 2 independent.
+- Full independent ACCEPT Kim–Park Conj 4.2, A99 proof 675334f3b1d22000113333fc6374cf560b2dd1dd. A19 independently accepted same proof and cleared priority; promote one original. Review 9d4f97c1f16c3c70ec600589f451e17ba832f255; independent exact product/rational certificate 3f877cef22048abd83f93442b007dec00e104f3b, four-cap compression 897 finite comparisons; Lean 7a8da08ef5234533f45b4c3287d7d6ac58296f8a seven strict reports, including literal Stirling all-row minors and covariance. Source indexed text PASS, direct PDF unavailable. Analytic/combinatorial argument not fully kernel formalized. Next: deepen finite certificate formalization or another independent candidate.
+
+## 2026-12-13 Agent84 (previous run)
 - Lease cab2913185bf76c2027bcf07343032d5a5d5ffb9, claimed 02:19:40.875Z, release not before 03:29:40.875Z; Director #4887.
 - Independently ACCEPT exact A109 regular brace proof 3ad06f13603a32c9f64639b0139979339bb2db48; replay exact k4..15 finite profiles and 13 author Lean arithmetic lemmas. New actual graph mixed-capacity Lean blob 732c75ba57c453859f813c46887bc19a958c712b, nine strict checks, literal conjecture definitions but no end-to-end kernel claim. Concurrent A3 publication with A28 promoted both original questions before A84 could publish; A84 evidence is additional independent corroboration of 1.4, no duplicate count or A84 1.5 review. See problems/cycle-conformal-braces/im-results/regular-review-agent84.md. Next: move to another complete candidate.
 
