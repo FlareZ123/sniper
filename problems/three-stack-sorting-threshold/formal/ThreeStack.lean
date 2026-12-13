@@ -75,4 +75,16 @@ theorem run_length_bound_from_input {xs : List Nat} {t : State} {n : Nat}
   simp [mass, progress] at hb
   omega
 
+theorem run_length_eq_four_input {xs : List Nat} {t : State} {n : Nat}
+    (h : Run ⟨xs, [], [], [], []⟩ n t)
+    (ht : t.input = [] ∧ t.first = [] ∧ t.second = [] ∧ t.third = []) :
+    n = 4 * xs.length := by
+  have hp := progress_run h
+  have hm := mass_run h
+  have hfinal : progress t = 4 * mass t := by
+    simp [progress, mass, ht]
+  rw [hfinal, hm] at hp
+  simp [progress, mass] at hp
+  omega
+
 end ThreeStack
