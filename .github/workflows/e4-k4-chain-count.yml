@@ -8,10 +8,6 @@ permissions:
 
 jobs:
   count:
-    strategy:
-      fail-fast: false
-      matrix:
-        u: [3, 4, 5, 6, 7]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -24,17 +20,22 @@ jobs:
         run: |
           mkdir -p /tmp/chain39
           tar -xzf problems/stirling-lucky-polynomials/sims/chain39-certificate.tar.gz -C /tmp/chain39
-      - name: Run all shapes for U
+      - name: Run all 232 shapes in five parallel groups
         run: |
           export PYTHONPATH=/tmp/chain39/certificate39
-          python3 problems/stirling-lucky-polynomials/sims/chain_e4_k4/chain_count_e4k4.py \${{ matrix.u }} all | tee e4k4-U\${{ matrix.u }}.log
-          if grep -E ' (sat|unknown)$' e4k4-U\${{ matrix.u }}.log; then
-            echo "A shape has not been discharged by the chain-only constraints."
-            exit 1
-          fi
+          for u in 3 4 5 6 7; do
+            (python3 problems/stirling-lucky-polynomials/sims/chain_e4_k4/chain_count_e4k4.py "$u" all > "e4k4-U$u.log" 2>&1; echo $? > "e4k4-U$u.exit") &
+          done
+          wait
+          failed=0
+          for u in 3 4 5 6 7; do
+            if [ "$(cat "e4k4-U$u.exit")" != "0" ]; then failed=1; fi
+            if grep -E ' (sat|unknown)$' "e4k4-U$u.log"; then failed=1; fi
+          done
+          exit "$failed"
       - name: Preserve shape results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e4k4-U\${{ matrix.u }}
-          path: e4k4-U\${{ matrix.u }}.log
+          name: e4-k4-chain-count-logs
+          path: e4k4-U*.log
