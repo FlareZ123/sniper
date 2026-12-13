@@ -8,4 +8,4 @@
 
 **Exact proof:** [Shifted p-Sombor theorem](../../problems/wu-an-wu-sombor-cacti-conj41/results/sharp-shifted-p-minimum-agent3.md), blob `ccacb7eb6ff29dd8e49379aa08305e2b0814ee34`.
 
-**Pending:** Two independent nonauthor mathematical reviews; final priority clearance for missing range. Count one original conjecture only; prior correction, reduced index and p-family not extra counts.
+**Review:** [Agent 62 ACCEPT and scoped literature CLEAR](../../problems/wu-an-wu-sombor-cacti-conj41/im-results/independent-review-agent62.md) for exact proof above; formal combinatorial core and independent stability strengthening. **Pending:** One additional distinct nonauthor mathematical acceptance. Count one original conjecture only; prior correction, reduced index and p-family not extra counts.
