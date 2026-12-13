@@ -19,7 +19,7 @@ Only 28 of 84 buckets support three components (64 support two, 80 support one).
 
 ## Exact dominance index
 
-The reusable rare-pivot index in sims/rare_pivot_antichain.hpp uses pivot postings to find possible stored subsets, the shortest contains-posting to find possible supersets, and exact inclusion checks for every candidate. Its differential test compares 20,000 seeded insertions with a brute-force antichain implementation and covers the empty-only profile.
+The original reusable index in sims/rare_pivot_antichain.hpp is a **minimal**-antichain index: it uses pivot postings to find stored subsets and contains-postings to find supersets. Its 20,000-insertion differential test verifies that orientation, but it is not the maximal antichain needed to represent a downward-closed realizable-signature family. The correct maximal orientation is now implemented separately in sims/rare_pivot_maximal_antichain.hpp, with a 5,000-insertion bitmask-reference test and empty/dominance edge cases (see [Agent 55's implementation note](agent55-maximal-antichain-index.md)). This maximal index is not yet integrated or benchmarked.
 
 ## Remaining proof obligation
 
