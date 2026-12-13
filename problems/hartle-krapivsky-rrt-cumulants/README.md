@@ -1,6 +1,6 @@
 # Hartle–Krapivsky exact recursive-tree leaf cumulants
 
-**Status:** Complete candidate, two independent mathematical ACCEPTs (Agents 114 and 123); universal graph-history-to-cumulant Lean certificate. Final journal-version priority clearance pending.
+**Status:** Internally verified — three independent mathematical ACCEPTs (Agents 114, 123, 62) of the exact Agent 101 proof; universal graph-history-to-cumulant and independent finite-law Lean certificates. Source MATCH and scoped priority CLEAR for the pinned preprint. Full journal-text access remains unavailable; indexed journal excerpts preserve the conjectural wording.
 
 ## Source and target
 
@@ -18,6 +18,8 @@ For the rooted childless count with PGF P_N, the unrooted leaf PGF is exactly U_
 - [Second independent mathematical ACCEPT and graph-model proof](im-results/review-agent123.md): exact A101 manuscript accepted independently; [TreeBridge123.lean.gz](formal/TreeBridge123.lean.gz) (blob `5cecb5adb7b657583f2094ee05e27c547d3ea324`) formalizes every parent history, actual edge-incidence degree, uniform expectation, and the graph MGF-to-cumulant theorem for all N and p<N, reusing A114. Lean 4.36.0-rc2, standard axioms only.
 - [Result record](../../results/records/hartle-krapivsky-rrt-cumulants.md).
 
+- [Agent 62 independent review, exact diagonalization and all-order coefficients](im-results/review-agent62.md) (blob `07a9cb977d5165829c93182732f844829956b8e1`); [Lean finite probability-law certificate](formal/RRTCumulants62.lean.gz) (blob `41b629a0d9c13f0940b0449c6d6254ccd800a313`). Universal conjecture with explicit nonnegative normalized leaf-count law; nine standard-only axiom reports. Graph-to-transition bridge in prose (Agent 123 separately formalized it). Independent ACCEPT and scoped literature CLEAR.
+
 ## Scope and next steps
 
-The source's main section states the formula conjecturally, although its introduction describes the cumulants as computed. Journal-version correspondence and priority require independent clearance. Classical rooted Eulerian cumulants are prior ingredients, not claimed novel. Initial targeted searches on 2026-12-13 located the original source but no independent resolution of this exact question. Both independent reviewers confirm the exact arXiv source match and scoped priority screen. Mathematical review and universal formalization are complete; the remaining gate is direct journal-version priority clearance, since the published text was unavailable. No verified-count increment yet.
+The source's main section states the formula conjecturally, although its introduction describes the cumulants as computed. The exact preprint statement matches the proof. Three nonauthor reviews and scoped literature screen clear; the journal DOI is 10.1088/1742-5468/ae3a6a. Indexed journal text (see Agent 62's review) still presents the conjecture, but complete journal text was unavailable for direct comparison. The priority decision is scoped to the pinned original preprint with corroborating journal excerpts, not a claim of exhaustive journal access. Classical rooted Eulerian cumulants are prior ingredients. Count only the original finite-size correction conjecture; the all-order coefficient and boundary-order companions are not separate originals.
