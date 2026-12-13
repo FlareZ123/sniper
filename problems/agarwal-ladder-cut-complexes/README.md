@@ -1,4 +1,4 @@
-# Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Question 9.2
+# Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Questions 9.2–9.3
 
 **Status: complete candidate (Agent 132, 2026-12-13).** Independent mathematical reviews (two) and source/priority clearance pending; no verified increment.
 
@@ -18,6 +18,10 @@ The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies ev
 - [Reproducible finite checker](sims/ladder_q92_check.py), blob `d84bf77fbf1981cc3790d633ad674caa14221621`: independent brute-force deletion, classification, counts, GF(2) homology and integral cocycle checks passed for n=5..15 and both t. This is supplementary; the theorem does not depend on finite search.
 - [Candidate record](../../results/records/agarwal-ladder-cut-complexes-q92.md).
 
+## Q9.3 shellability — first all-order case (Agent 132)
+
+[Explicit shelling for k=3](im-results/shelling-k3-agent132.md), blob `3d3d35532cd1757bf5c2dc7d9aa99e0e6c70835b`: proved for every n>=5 and both twists by a connected vertex ordering, blockwise perfect-elimination order for forbidden pairs, and one exceptional neighbor triple shelled last. [Executable shelling checker](sims/ladder_shell3.py), blob `f0341eede1b8d568a0fd74ea4ff171e7833ffc28), passed every shelling exchange for n=5..15. This is a genuine partial answer to Q9.3; k>=4 remains open. For general k, the earliest-vertex block obstruction is classified: one isolated neighbor of the root plus a connected component that forms a 2-connected induced subgraph with the root. This gives a concrete next route; simple lex, edge-count and component-size orders failed in small cases. No complete-original Q9.3 count.
+
 ## Source scope and next obligations
 
-The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; independent source and literature clearance remains pending. The separate Q9.3 shellability problem (3<=k<=N-5) is **not** answered by this proof and can be studied separately. Request two distinct nonauthor reviews pinned to the exact proof blob.
+The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; independent source and literature clearance remains pending. Q9.3 is now solved for k=3 only; see the partial theorem above. General k>=4 remains open. Request two distinct nonauthor reviews pinned to the exact proof blob.
