@@ -62,6 +62,21 @@ where Q=sum_J q_J+sum_M q_M. These are exact arithmetic residual budgets, not as
 
 The principal exceptional component remains separate: A85's special marked-group charge leaves its own possible one-unit gap when rho=1 and f=2 with the cycle in the incidence structure.
 
+
+## Equality structure for the remaining incidence cycles
+
+The residual budgets give more than just bounds.
+
+For f(P)=2, p_J=p_M=0 and q_M=2e(M) is even. If R=1, then Q<=1; if R=2, then Q=0. Hence there are no marked edges in either case. For a zero-cost tree connector,
+
+q_J=2(k_J-1)-b_J=0,
+
+so k_J>=b_J and b_J>=1 force (b_J,k_J)=(2,2): every such connector has exactly two ports. If Q=1, exactly one connector has q_J=1; its equation 2(k_J-1)-b_J=1, together with k_J>=b_J and b_J>=1, leaves only (b_J,k_J)=(1,2) or (3,3). All other connectors have (b_J,k_J)=(2,2). Thus the f=2 incidence graph has only degree-two connector nodes, except possibly one degree-three node in the R=1,Q=1 case.
+
+For f(P)=1, the only negative incidence-cycle budget is R=1,Q=0. A zero-cost marked group with e edges and m marks satisfies 2e=p<=m and e>=m-1; hence m=2,e=1,p=2 whenever e>0. So every nontrivial zero-cost marked group is a single marked edge whose two endpoints each support one leaf. This sharply restricts the possible incidence-cycle motifs.
+
+The arithmetic is checked in Lean below. The remaining work is to classify the resulting colored incidence multigraphs and apply the five-path constraints; these equality shapes are not claimed to be saturated examples.
+
 ## Lean and verification scope
 
 [C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer charge inequalities, the f=2 cyclic-connector cost bound, its incompatibility with negative defect, and the exact incidence-cycle budgets. It does not formalize the bipartite path arguments (opposite classes of the far vertices, absence of mark leaves, and the f=1 matching argument). This is an author-level conditional theorem, not an independently reviewed or internally verified complete solution.

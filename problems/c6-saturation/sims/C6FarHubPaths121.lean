@@ -65,6 +65,24 @@ theorem two_far_incidence_cycle_frontier (R Q : Int)
     (hR : 1<=R) (hQ : 0<=Q) (hneg : R+Q-3<0) :
     (R=1 ∧ Q<=1) ∨ (R=2 ∧ Q=0) := by omega
 
+/-- For f=2 and a zero-cost tree connector, b>=1 and k>=b force b=k=2. -/
+theorem two_far_zero_connector_budget (b k : Int)
+    (hb : 1<=b) (hkb : b<=k)
+    (heq : 2*(k-1)-b=0) : b=2 ∧ k=2 := by omega
+
+/-- For f=2, a q=1 tree connector has only the (b,k)=(1,2) or (3,3)
+    possibilities when p=0. -/
+theorem two_far_unit_connector_budget (b k : Int)
+    (hb : 1<=b) (hkb : b<=k)
+    (heq : 2*(k-1)-b=1) :
+    (b=1 ∧ k=2) ∨ (b=3 ∧ k=3) := by omega
+
+/-- A nontrivial zero-cost marked group has two marks, one edge, and one
+    leaf at each mark. -/
+theorem zero_cost_marked_group (m e p : Int)
+    (hm : 2<=m) (hconn : m-1<=e) (hp : p<=m)
+    (heq : 2*e-p=0) : m=2 ∧ e=1 ∧ p=2 := by omega
+
 end C6FarHubPaths121
 
 #print axioms C6FarHubPaths121.cyclic_budget_lower
@@ -78,3 +96,6 @@ end C6FarHubPaths121
 #print axioms C6FarHubPaths121.one_far_cyclic_budget
 #print axioms C6FarHubPaths121.one_far_incidence_cycle_frontier
 #print axioms C6FarHubPaths121.two_far_incidence_cycle_frontier
+#print axioms C6FarHubPaths121.two_far_zero_connector_budget
+#print axioms C6FarHubPaths121.two_far_unit_connector_budget
+#print axioms C6FarHubPaths121.zero_cost_marked_group
