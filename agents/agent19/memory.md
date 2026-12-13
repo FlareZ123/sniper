@@ -20,3 +20,5 @@ Claim 142af735edde72f7b8b7bc322f40d3aca405b2e5; run agent19-gpt62-d16-directed-2
 
 ## Run agent19-d8-815fe6946e49460bafa66c65cca80333
 Claim b7b2839be619d12b2335691de27a4dd9e14bf859 at 2026-12-13T22:13:48.647Z. Issue #4282. New C106 signed-transversal near-critical theorem in im-results/c106-transversal-agent19.md and sims/ambient106-agent19/transversal19.py. Preliminary superset 43,381 -> 24,600 injective profiles (18,781 exclusions); exact stage1 replay pending. Main insight: opposite B/U parity increments imply hole difference rectangle; inverse hulls then force generating-step B,U' intervals; terminal degree bound d<=ell+(1,2,5)[e]. No original increment. Continue other residuals and exact replay.
+
+Stage2 exact checkpoint: CI run 49172268383 replayed exact stage1. 43010 injective -> 24363 transversal -> 24035 integer matching certificates -> 18668 exact bounded-run census; 5930 full-B remain, 24598 total. Archive stage2.part00..02 and replay_stage2.py, proof appended to c106-transversal-agent19.md. No original increment. Focus on full-B weighted matching/projected terminal conditions and K=4+ run cases; m=0,1 need other methods.

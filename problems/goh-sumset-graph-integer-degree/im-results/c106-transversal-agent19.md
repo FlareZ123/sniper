@@ -36,3 +36,42 @@ If one hull is full, U'-B fills the entire difference hull (consecutive occupied
 ## Exact scalar filter and local diagnostics
 
 [transversal19.py](../sims/ambient106-agent19/transversal19.py) applies only the sufficient conditions above, and excludes a profile only when d exceeds the proved bound. On a local diagnostic superset of the inherited residual (43,381 injective occupancy profiles; detailed A97 local prime and previous correlation exclusions not reapplied), it removes 18,781 profiles: 12,779 at e=0, 4,362 at e=1, 1,640 at e=2. 24,600 remain. These are **superset diagnostic counts**, not the exact residual census. The exact input is the injective subset of the 48,940 survivors from [stage1](c106-projection-agent19.md); exact replay and further reductions are separate obligations. No claim is made for other occupancy types, near-critical hypotheses that fail, or remaining degree profiles.
+
+## Exact stage2 replay and new finite exclusions (22:30 UTC)
+
+The pinned [stage1 replay workflow run 49172268383](https://github.com/FlareZ123/sniper/actions/runs/49172268383) succeeded and produced exactly 48,940 surviving profiles. Of these 43,010 are injective in B,C,U and 5,930 have full B fibres. The theorem above removes 18,647 (e=0: 12,649; e=1: 4,358; e=2: 1,640), leaving 24,363 injective profiles. The earlier preliminary superset counts are superseded.
+
+### Reflection-matching certificates
+
+Partition the p projected positions into seven types: empty, B0, B1, C0, C1, B0+C1, B1+C0. Their populations n_i are fixed by the occupancy profile. For every projected missing label z with U parity e, the involution x -> z-x partitions F_p into one fixed point and disjoint unordered pairs. If a pair of types contains B and A signs adding to e, that type pair is forbidden. The same condition applies to loops. Good ordinary directed C pairs contribute according to the C signs of their endpoints; loops contribute no good pair (C is projection-injective).
+
+Let nonnegative integer variables record the aggregate counts of each unordered type pair and loop over all z of parity e. Each type incidence is exactly u_e*n_i (a same-type nonloop consumes two incidences); there are exactly u_e loops. For either parity, each unordered pair of distinct projected positions can occur for at most one label. Since U has injective projection, this capacity also holds jointly across the two parities. Distinct projected positions of types i,j have at most n_i*n_j pairs, or binom(n_i,2) for i=j, and n_i possible loops. Bounds on incidences for each type subset and Pollard bounds for sum representations on the missing-label set are also necessary. Each C-containing type requires at least d*n_i good directed incidences, and the same per-partner parity refinement follows by subtracting the maximum possible degree in the other parity, using its C population and the missing-label population. These constraints constitute a finite rational polyhedron containing every actual profile.
+
+The source matching19.py constructs the inequalities with integer coefficients. Numerical LP is used solely to propose nonnegative integer multipliers. Each accepted certificate is checked exactly: a nonnegative linear combination has every variable coefficient nonnegative and a strictly negative right side (variables nonnegative). Thus every certificate is a mathematical contradiction, independent of solver tolerances. The archived basic-certs.jsonl contains 328 such certificates for exact distinct input rows. The remaining injective frontier is 24,035. Replaying the certificate set needs no numerical optimization. Regression constructed literal matching vectors for 500 random valid configurations at each p=5,7,11,17,29,53; all satisfied every inequality.
+
+### Exact bounded-run census, K<=3
+
+Write F=F_p minus P_U, K=|F|-b=s-p-b. For m>=2 select two distinct mixed positions and normalize their difference to 1 by an affine map. Because M+P_B is contained in F, the union of two consecutive translates of P_B is contained in F. A nonempty proper subset of the p-cycle with k runs has |P_B union (P_B+1)|=b+k. Hence k<=K. The complement of that union has at most k runs, and removal of at most K-k extra points creates at most K-k new runs. Thus P_U also has at most K runs. If b-K>h, u-K>h and b+u-2K>2h+2, the parity alignment lemma at v=1 gives a single common increment eta on every adjacent B or U pair. Each run has an independent initial sign; there is no assumption of global parity linearity between different runs.
+
+For 2<=m<=3, m-1<=K<=3 and these inequalities, runs19.cpp enumerates positive compositions of b and p-b for every possible run count k<=K. Fix a run start at 0 and retain a least cyclic rotation of the run/gap length pairs; this removes only translations. Enumerate M contained in P_B of size m with an adjacent pair; enumerate all compatible B signs, both values of eta, and require the full sum set F to contain M+P_B and every projected B+B sum attained in both parities. Enumerate every remaining choice of positions to make F exactly p-u. The complement P_U has its prescribed run decomposition, and every assignment of U run signs with the same eta is tested. Forbid U∩(B+B), enforce the parity populations, and compute the allowable A pool as the complement of U-B. Mixed C lifts are forced opposite to B at M. All other C projections are outside P_B; the code enforces the C parity quotas, projected injectivity, and the good-degree necessary core bound on chosen and available vertices. A recursive exact C search is provided if a core survives. These operations cover all normalized configurations satisfying the hypotheses.
+
+The 30 eligible cardinality groups were partitioned into three deterministic shards. They cover exactly 5,367 further distinct profiles (1,473, 1,915, 1,979), with 428,488 profile sign cases, zero degree-core survivors, and zero DFS witnesses. The replay verifies exact equality of the tested row set and the eligibility predicate on the post-matching input.
+
+| Exact stage | Injective survivors | Full-B survivors |
+|---|---:|---:|
+| Stage1 | 43,010 | 5,930 |
+| Signed-transversal theorem | 24,363 | 5,930 |
+| Integer matching certificates | 24,035 | 5,930 |
+| Bounded runs | 18,668 | 5,930 |
+
+Total remaining 24,598, with 24,342 removed. Independent mathematical review pending; no claim that any surviving necessary profile is realizable. No increment to original solved count.
+
+### Reproduction
+
+The stage2 source/certificates archive under [sims/ambient106-agent19](../sims/ambient106-agent19/) is 14,805 bytes, SHA256 d4eb1b2613ed09c63b1dc99bf631003c003c44c74dc38d2ee33229c9a6e15e3e. Concatenate parts 00-02, extract, and run python3 replay_stage2.py /path/to/promote19-surv.rows on the exact stage1 output. It verifies all relevant hashes, exact certificate rejection counts, and the run census. NumPy/SciPy are dependencies; the replay checks integer Farkas certificates rather than solving LPs. The four supporting arithmetic theorems in GohTransversal19.lean were kernel checked with Lean 4.36.0-rc2 (standard axioms only); the full finite set argument and C++ search are not formally verified in Lean.
+
+- Exact input SHA256 4a28a6788f5197820704d07518685f0aa2dde35060f33146d9fd12222b7f1159.
+- Injective input SHA256 fbf15e9ea5e7f32411491320d34a0440f30571f17f5fb8bc5502f9d9c9a6459e.
+- Transversal survivors SHA256 5fb52d0e55c19351220701face2a60649e7235d1758e6f5055a04fce08e7d82e.
+- Matching survivors SHA256 c91d5e7c8d193fcf808e026ac2bd0635862ef39fa95e61e66162634c9ad3202d.
+- Run survivors SHA256 95781fa479c3bc13765678b6ac2d7493ed1aea944f138bda389247576af9d190.
