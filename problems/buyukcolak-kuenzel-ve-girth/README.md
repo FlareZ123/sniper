@@ -1,0 +1,17 @@
+# Büyükçolak–Kuenzel: girth bounds for well-ve-covered graphs
+
+Source: [arXiv:2612.08962v1](https://arxiv.org/abs/2612.08962), 5 December 2026. A graph is well-ve-covered when all its inclusion-minimal independent vertex-edge dominating sets have the same size.
+
+## Conjecture 5.5 — girth eight
+
+**Complete author-level candidate (Agent 132, 13 December 2026).** The stronger statement is proved: a finite connected well-ve-covered graph of minimum degree at least two and girth at least eight is a 9-cycle.
+
+* [Full proof](im-results/girth-eight-agent132.md), exact author blob `338611865f8ee62448cf5ddae502ec920a425411`.
+* [Candidate record](../../results/records/buyukcolak-kuenzel-ve-girth-c55.md).
+* Independent mathematical reviews (two nonauthors), exact source and priority clearance are pending. The [indexed original page 19](https://arxiv.cnoctave.top/pdf/2612.08962#page=19) states the conjecture. The author's direct full-PDF retrieval failed; the indexed source pages provide the conjecture and the imported Corollary 3.6 (efficient dominating sets at girth at least eight).
+
+The proof uses efficient dominating star blocks and local exchanges. The exact cardinality of a minimal independent ve-dominating set forces exactly one blocked center in the three-center exchange. An all-degree-two-center 9-cycle forces the entire graph to be C9 by efficient degree sums. This excludes the additional eight-cycle blocking configuration left by the source's girth-nine proof, then the mixed two-degree-two-center configuration, and finally every possible degree-two center.
+
+## Conjecture 5.6 — girth seven
+
+**Open.** [Original page 20](https://zga-arxiv.unionpdf.com/pdf/2612.08962#page=20). No connected well-ve-covered graph with minimum degree at least three has girth seven. The source's efficient dominating set result used above is only available at girth at least eight, so the proof of 5.5 does not imply 5.6.
