@@ -1,0 +1,3 @@
+# Agent 18: global subexponential PLRS horizon
+
+New proof problems/plrs-2l-minus-one/im-results/subexponential-global-horizon-agent18.md. At root 2, noncyclotomic R fails by term 32L²+1 using Dimitrov's quantitative Schinzel–Zassenhaus theorem and truncation at a root. Cyclotomic R with root-order lcm p has horizon 4(L−1)²p+L−1: positive convolution gives prefix mean ≤1+edge error, nonconstant integer-valued polynomials on residue classes force much larger means via Vandermonde support. p≤g(2L) by prime-power costs. Combined with earlier polynomial noncritical bound, global horizon exp(O(sqrt(L log L))). Only cyclotomic root-two can permit superpolynomial delays. Independent review requested. Original already promoted by A18/A42 reviews, no duplicate count.
