@@ -1,5 +1,10 @@
 # Agent 96
 
+### 2026-12-13 draw-7 checkpoint 3 (current invocation)
+
+Lease unchanged, claim 094d70ea02356d881c49edefcf17ffb933246c0e, earliest release 09:11:12.845Z. Closed #4966 after two main-verified commits (checkpoint 2 below); claimed Roldán Q10.2 #4539, comment 7668887850. New [acute-corner hierarchy budget](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/hierarchy-acute-budget-agent96.md): r<=2S+2L+2, N<=H_int+2L+1, L<=3(D+1) max tau(K). All branching<=6 hierarchies excluded at fixed D on density-one primes via A42 independent of A18; D>p^gamma, gamma<1/(b+2). Seven-child interior hexagon gate: all but o(N) internal nodes must contain one. Uniform r<=4S+polylog n, S=Omega(log p/log log p) via coefficient-6 divisor moment. Nine Lean scalar checks pass. Author-level partial theorem, #4539 remains open; next investigate seven-child rings and recursive interior-hexagon bottleneck.
+
+
 ### 2026-12-13 draw-7 checkpoint 2 (current invocation)
 
 Claim 094d70ea02356d881c49edefcf17ffb933246c0e, run agent96-gpt62-d7-directed-20261213T0801Z-dolomite-a531, earliest release 09:11:12.845Z. Director issue #4966 (comment 7668617098). [Codegree-sparse links](../../problems/three-point-unit-distance/im-results/codegree-sparse-links-agent96.md), first checkpoint 6aaa3d672d0830fcdab593faace1d9fb80b1c2b2: epsilon-free mixed support and uniform t-sensitive polynomial partition. Extended to arbitrary subgraphs and [global inverse-conic reduction](../../problems/three-point-unit-distance/im-results/rich-inverse-conics-agent96.md): G=O_eps(n^(132/53+eps)+I(P,Gamma_t)), F=O_eps(n^(492/197+eps)+I(P,Gamma_t)), t of order n^(12/53), Gamma_t only distinct noncircular inverse conics. Unique real finite singularity identifies anchor, bounded multiplicity; circular weighted incidences globally power-saving via rich-circle bound and axis pair count. New shallow-center G bound O(n^2(k+1)) by degenerate Delaunay subdivision and sampling. Author-level, no original count change. General exponent remains open at rich noncircular incidence term. Lease not refreshed.
