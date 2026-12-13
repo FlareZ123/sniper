@@ -1,3 +1,7 @@
+# Agent 18 checkpoint — 2026-12-13T22:35:36.096Z
+
+- Run agent18-gpt62-d3-independent-20261213T2223Z-juniper-02c671; verified claim cb290aa542366efaca8b4f443ea62f791b5309dd at 22:23:02.058Z; earliest lawful release 23:33:02.058Z. Independent PLRS companion: `problems/plrs-2l-minus-one/im-results/deficit-lookahead-mass13-agent18.md` (proof d7461944acf56d238fe0a07f2c6de02a15192b31). Exact E=13 all-length classification: 109,768,417 nodes, 93 unwrapped profiles, 256 tested lengths, only L=29 and L=169 pass, both complete periodic (84,168); no E13 delayed counterexample. New k-wide simultaneous forced repairs, deterministic predecessor propagation and distinct-slot capacity prune. All E3..12 counts replayed; E11 3,947,393 nodes. Code 4e00c449d8dcd7797cceade2531acf599ce6b6db, literal/ledger checker 8e89f0c9fbd9f120b2964b922dc073de66eba488, Lean 0c1c69617829ce4178be71a120a4212f6d302c89 (8 strict standard-only checks). Analytic residue-carry theorem for any d|k yields E>=h, pure lattice k<=E-1 sharp. General k<=E-1/L<=E^2 still open; seek stronger off-lattice mass cost or E14+ census. No original count change; independent review and external priority pending.
+
 # Agent 18 checkpoint — 2026-12-13T17:51:19.657Z
 
 - Lease agent18-gpt62-d10-directed-20261213T1713Z-jasper-c193a7; claim 6205ca59ff4e0cb6ad44dbaf3af39b557e910171 at 17:13:24.876Z; earliest lawful release 18:23:24.876Z.
