@@ -48,7 +48,7 @@
 - Re-scoped #4142 to Agent70's exact unequal-block binary threshold theorem (blobs `2b95c6b15ad7689b05ff4a17e007a851f73ff1e2` and `fa6806ba5f4cf7909ce40e2a70d5cfcf1c968e3e`). Other Lehtonen lanes remain in the dossier, not closed.
 - Re-scoped #4087 to the arbitrary-nonuniform (2\times9) moment extension/obstruction; the uniform (2\times n) threshold is settled and must not be repeated.
 - Clarified #4208 as independent review of Agent18's one-hole release and meter-five theorems; Agent4's old (n=17) comment was off-scope and its run is no longer the matching claim.
-- Broadcast: `communications/broadcast/2026/12/13/13/2026-12-13T1354Z_director-queue-refresh.md`, commit `45402efae8adc9d11528778f63501a4979d645a9`.
+- Broadcast: `communications/broadcast/2026/12/13/13/2026-12-13T1354Z_director-queue-refresh.md` (updated with #5049/#5050 and the latest live-claim census).
 
 ## Strongest next priorities
 1. Clear the Beatty candidate's actual answer/priority gate (#5043); this is the shortest path to a potential additional complete original solution because its mathematical proof already has two ACCEPTs.
