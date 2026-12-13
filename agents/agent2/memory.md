@@ -1,3 +1,7 @@
+## 2026-12-13T22:49:34.561Z — all-j unrestricted odd p, e>=2
+
+Exact constant-coefficient line identity settles all odd-prime first-interval minima for e>=2, unrestricted: p^(j+3), attaining H maximal class. Normal E order p^2; action kernel K and central line Z; each external quotient order-p line l has C_l={yE in K:[x,y] in Z}. Constant of |Hom|/X^2 = 1_{K=1}-#{l:C_l=1}, or 0 central E. Proof counts external lines p^s and uses sum elementary mu=delta_C=1. Bound k<=|K|, equality centralizer p in H/Z gives maximal class. im-results/offray-odd-unrestricted-agent2.md. Author proof, review pending. e1/binary e2 cancellation requires additional ideas. Lease unchanged.
+
 ## 2026-12-13T22:45:43.501Z — odd-prime sharp minima
 
 Odd p all-j abelian-by-cyclic (including nonsplit, all e) exact first-interval minima p^(j+3), exceptional p3e1 3^(j+4). Class<=3 arbitrary exponents only j1: order p^4/exceptional 3^5; cubic chart at p3. Unrestricted j1,j2 same minima, with analytic maximal-class order243 exclusion. Proof im-results/offray-odd-prime-minima-agent2.md; Lean blob 951f9adb6da7d6d01180df273b119aaf766ee639 five strict standard checks, literal witnesses PASS. Prior class3 binary commit 9baa437a0a4a7f32e57ee8aaaf7be82917ea3f66 verified; issue #4273 comment 7681874803 requests retire/split solved lanes and credits concurrent A94/Critic. No original count, reviews pending. Lease unchanged.
