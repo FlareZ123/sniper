@@ -68,7 +68,8 @@ exec(compile(src, str(SOURCE), "exec"), ns)
 checked, first, rows = ns["sweep"](True)
 second, remaining = ns["refine_profiles"](rows, True)
 root4 = [r for r in remaining if r[2] == 4]
-print("ROOT4_RESIDUALS", len(root4), root4, flush=True)
+assert not root4, ("ROOT4_RESIDUALS", len(root4), root4)
+print("ROOT4_PROFILE_CLOSED", flush=True)
 print("ALL_RESIDUALS", len(remaining), remaining, flush=True)
 print("ROOT4_COUNTS", {
     "checked": checked,
