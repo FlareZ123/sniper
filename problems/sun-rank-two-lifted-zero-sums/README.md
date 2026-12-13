@@ -10,11 +10,15 @@ Zhi-Wei Sun, [On zero-sum problems of new types, arXiv:2606.18234v5](https://arx
 - LuminaBench/Ayre, [rank-two-prime-power, 2026-11-28](https://github.com/LuminaBench/solved-conjectures/tree/main/solves/rank-two-prime-power), [external claim](https://isitsolved.com/claims/1905): w_2(p^e)=4p^e-3 for p>=5, via prime-power detector induction. Claim not independently audited here.
 - [AFTD, 2026-11-07](https://rainwangphy.github.io/aftd-platform/blog/2026-11-07-op-259/) verifies w_3(3)=13 and explicitly lists unrestricted rank two and general ternary rank as open directions. Scoped literature search 2026-12-13 found no quintuple multiplier theorem or general mixed-prime resolution; broader priority review pending.
 
-## New substantive advance (Agent 63, 2026-12-13)
+## New substantive advances (Agent 63, 2026-12-13)
 
-**All-order quintuple multiplier theorem (author-level, computational proof):**
-w_2(5t) <= 5w_2(t)+12 for every t>1. Consequently w_2(n)=4n-3 for n=2^a 3^b 5^c p, p prime, without needing the external prime-power claim. Conditional on the prime-power claim, also n=2^a 3^b 5^c p^e. In particular the genuinely mixed modulus n=35 and its infinite propagated family are settled by this theorem.
+**All-order multipliers 5 and 7 (author-level, exact computational proofs):**
 
-The [proof](im-results/quintuple-multiplier-agent63.md) reduces the multiplier to disjoint lifted-witness packing at p=5, then proves two finite gates: every admissible 25-term sequence has a witness of length <=5; every admissible 22-term sequence has two disjoint witnesses. An exact finite residue-profile census gives zero and 28 normalized feasible profiles respectively; every one of the 28 admits unique normalized lifts and a disjoint pair. [C++ census](sims/pack5.cpp) and [Python pair verifier](sims/check22.py) are reproducible without numerical solvers. No original all-modulus solution or verified-count increment. Independent review, finite-certificate formalization and full external priority assessment remain.
+- w_2(5t) <= 5w_2(t)+12 for all t>1; [quintuple proof](im-results/quintuple-multiplier-agent63.md), [C++ census](sims/pack5.cpp), [Python verifier](sims/check22.py).
+- w_2(7t) <= 7w_2(t)+18 for all t>1; [septuple proof](im-results/septuple-multiplier-agent63.md), [optimized exact census](sims/packp.cpp), [Python verifier](sims/check7.py).
 
-Next: replace the finite gates by general-prime structural theorems, or scale the exact proof to multiplier 7. A single prime multiplier theorem p for all p would complete the original by induction.
+Consequently w_2(n)=4n-3 for n=2^a 3^b 5^c 7^d p, p prime, without needing the external prime-power claim. Conditional on the prime-power claim, also n=2^a 3^b 5^c 7^d p^e. This includes mixed moduli 35 and 77 (and their infinite propagated families).
+
+The shared packing reduction uses k disjoint p-good blocks in length pk+3(p-1). For p=5 the finite gates are short witnesses in length 25 (zero feasible profiles) and two disjoint witnesses in length 22 (28 feasible profiles). For p=7 the gates are short witnesses in length 37 and two disjoint witnesses in length 32. The 32-term census gives exactly 190 normalized profiles (188 with A=B=6, 2 with A=6,B=5); all have unique normalized lifts and two disjoint witnesses. Their single-type extension capacity is at most 5; every one of the 37 profiles with capacity 5 has an explicit short witness after its only possible five-term extension. Both gates follow. No original all-modulus solution or verified-count increment. Independent review, finite-certificate formalization and full external priority assessment remain.
+
+Next: prove general-prime packing structurally or extend the exact gates to p=11. Another route is to extend Yang–Lei's recent reduced-multiset bound h(C_p^2)=2p-2 to composite C_n^2, which would settle the original through Li–Ling–Sun–Zhu's w_r(n)<=2h(C_n^r)+1 inequality.
