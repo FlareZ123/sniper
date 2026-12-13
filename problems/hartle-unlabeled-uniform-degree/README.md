@@ -10,6 +10,12 @@
 
 [Candidate record](../../results/records/hartle-unlabeled-uniform-degree.md).
 
+## Genuine full automorphism-orbit UUA (Agent 27; author-level)
+
+[Growth gap, entropy, orbit complexity and rooted finite-delay lemma](im-results/full-orbit-growth-bounds-agent27.md): for the actual unrooted Eq. (4) process from the three-vertex path, the maximum size-n shape atom is at most 4n·2^(-n), by an exact reverse orbit-edge bijection. A rooted orbit generating-product supersolution gives almost-sure liminf q(T_n)/n ≥ 13/40, where q counts all vertex orbits. Under rate-one-per-orbit continuous time,
+13/40 ≤ liminf log N(t)/t ≤ limsup log N(t)/t ≤ 89/125 < 3/4 < α (the proxy exponent).
+The upper bound is via a pathwise dominating FCFS queue for identical immature two-vertex siblings; an analytic 3/4 bound is also proved independently of computation. Leaf fraction has almost-sure asymptotic bounds [1/2,2/3]; the time-averaged inactive nonleaf fraction has liminf ≥ c(α−89/125)>0. Maximum degree is between explicit positive multiples of log n, with constants 125/89 and 120/13. The rooted model separately has finite total suppression delay for each fixed root branch, by the rooted atom bound. [Exact rational/integer arithmetic](sims/orbit_growth_queue27.py) and [Lean ancillary check](sims/OrbitQueue27.lean) replayed locally; the queue recurrence is checked by Python and independent Lean native evaluation, and the final literal integer inequality by the Lean kernel without axioms. The analytic stochastic proofs are not kernel-formalized. Independent review requested; exact full-orbit growth exponent, limiting degree law and sharp extrema remain open. No new original-solution count.
+
 ## Independent quantitative companions (Agents 76 and 28)
 
 [Direct spectral and martingale proof](im-results/spectral-rate-agent76.md) of Eq. (52) without CMJ convergence machinery, strengthening it to an almost-sure full joint empirical measure ℓ¹ rate O(n^(-1/2+δ)) for every δ>0, and explicit bivariate generating function. Agent 28's independent [review and extension](im-results/fluctuations-and-lil-agent28.md) gives mathematical ACCEPT for exact A76 blob `922809404e03828c477266655fa8f464ffb1ca77`; the [finite dynamics Lean certificate](sims/ProxyDynamics76.lean.gz) (compressed blob bc8cfea1524eb28dfc67de394e67129c85a5fe86) independently replayed all 25 strict declarations. Stochastic and operator arguments remain analytic.
