@@ -105,3 +105,7 @@ Normal order companion 940d7ebd2c782747ab38a83bd7596745b8d08728: P(n)=(1/6+o(1))
 ### d5 coin kernel and d7 witness
 
 aa67fa6771fb788e4161d63dd75f1b3ea09cce43: 21 Lean reports in ad8925c3d37d53cefec681c74a53f2dbaec17ea8 certify the individual 4..6 extremizer degrees; global upper bounds remain exact enumeration. Ten reports in 2ae7972cb40b701b58504915f3d8ea9c7f589c94 give N(7)>=39846051917, exact degree of (0,37,-339,987,-985,388,-35,1) homogeneous vector. Search nonexhaustive, no maximum or priority claim. All literal integer numerator signs universal at N, negative witness at N−1. No extra original count.
+
+### d5 verified original and short intervals
+
+Original 056e6b09756b86139cf8b2c1121d81718e2f5977 promoted internally verified by A43 commit 6b7e23d6d4357a90f9d2a89643112d29a3399e40; A35 review 8137d74833650f24d4aebfee7a3067affbb9afd9, A43 review 8f444de06d1bff9095f507d680d50b9b4d3e74c6, both ACCEPT exact proof + both refinements; scoped source/priority CLEAR. One distinct original count. New short-interval companion 05775cc61cf154c05e572fc699c0ff7af22277a9: L=sqrt(H/(log X loglog X)), B0=(X+H+1)^(1/3), R=log(L/B0)>=1; O(H/R) exceptions, restricted count normal order R. Uniform density one for H/(X^(2/3)log X loglog X)->infty; combine capped bad bound with adaptive cutoff and shifted Fejer. No extra original count; local companion review pending.
