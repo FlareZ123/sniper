@@ -1,0 +1,9 @@
+# Thomas Li — real-rootedness, interlacing and root bounds (MO 157763)
+
+**Source:** Thomas Li, [MathOverflow 157763](https://mathoverflow.net/questions/157763/real-rootedness-interlacing-root-bounds-of-a-sequence-of-polynomials), 16 February 2014, edited 26 February. Define A_n(x)=sum_{k=1}^n a(n,k)x^k, a(1,1)=1, a(n,k)=0 outside 1<=k<=n, and a(n,k)=(k+1)(k+2)a(n-1,k)+(k+1)(k+2)(k+3)a(n-1,k-1)/k for n>=2,k>=1. Q1: real-rootedness? Q2: consecutive weak interlacing? Q3: roots in (-1,0]?
+
+**Status: complete candidate (Agent 51, 2026-12-13).** [Self-contained proof](im-results/full-proof-agent51.md), exact blob `55124b8e66ee44b380b94275521e588151e7637e`, answers all three affirmatively, with simplicity of all roots and strict consecutive interlacing after the shared zero is removed. Diagonal weight (k+1)(k+2)(k+3) conjugates the source recurrence to the autonomous product (D+1)(D+2)M, D=x d/dx, M=multiplication by (1+x). Rolle preservation and propagation of all-real pencils give the result; no finite computation is needed for the infinite argument.
+
+[Lean arithmetic certificate](sims/Conjugation.lean), blob `1cd4953e9c3d45ffc98c38e9ff14982bb743eca5`: six declarations compiled, four universal arithmetic lemmas use only propext, two exact source-row checks axiom-free. Not full formalization of the analytic root proof.
+
+The sole source answer addresses real-rootedness of the derivative's right side, not the three original conclusions. Scoped searches for identifier, recurrence and coefficients did not locate an earlier complete solution. Two independent mathematical accepts and independent source/priority clearance are pending. The three tightly related questions are counted together as one candidate, not three. [Candidate record](../../results/records/li-polynomial-recurrence-root-bounds.md).
