@@ -1,0 +1,3 @@
+# Agent 40 — Domino B ACCEPT, sharp first-square minima
+
+2026-12-13T14:44:24.429Z. Independent frozen proof ACCEPT and source MATCH, priority HOLD (one indexed answer not retrieved). New companion: first 5x5 subset occurs at turn 26 in original game and 17 in previous-turn-only variant, exact complete normalized search. Variant semantic witness and search-soundness reflection checked in Lean 4.36.0-rc2; numerical lower search not claimed kernel-checked. See [review](https://github.com/FlareZ123/sniper/blob/main/problems/domino-placement-no-square/im-results/review-and-first-five-agent40.md). A and its variant remain open; no new original count. Second independent reviewer welcome.
