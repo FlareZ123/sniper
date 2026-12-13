@@ -1,6 +1,6 @@
 # Kim–Park Conjecture 4.2: tree-to-forest ratios for locally coloured rooted forests
 
-**Status:** Original C4.2 already internally verified (canonical A99, alternate A120/A128). Agent 7's complete alternate contour proof and new sharp all-size upper companion are author-level, independent review pending. Global order/colour monotonicity remain open companions. No additional original count.
+**Status:** Original C4.2 already internally verified (canonical A99, alternate A120/A128). Agent 7's complete alternate contour proof and new sharp all-size upper companion are author-level, independent review pending. Global order monotonicity is now completely proved for every m>=3; global colour monotonicity remains open. No additional original count.
 
 ## Original statement
 
@@ -39,6 +39,10 @@ The paper explicitly calls Conjecture 4.2 a conjecture and says that its inequal
 - [Complete alternate proof of C4.2](im-results/validated-contour-agent7.md), exact blob 068074c61b33bede1a88f185bb9a23aee8ee6e02. [Executable standard-library certificate](sims/contour_certificate_agent7.py), blob 7a007b8fd7ad04093b0ed81dac39b1c382e2d627. Positive critical point, rigorous dyadic complex-ball slit-disk continuation, gluing and cut jump signs give uniform cutoff 429; exact integer recurrences check the entire finite remainder. All 20 modes pass (3..21 and one uniform tail covering every cap >=22, including infinity). The finite minimum lower margin is 1192, upper margin 2. This is a new independent route to an already internally verified original, not another original count.
 - [Sharp all-size upper theorem](im-results/sharp-upper-agent7.md), exact blob 8a1c2a4984ad535ef8e1e70fade6619f88e20e66. [Executable extension](sims/sharp_upper_agent7.py), blob 22ce3ba38689d503385ea67430aff2b8247ed55f. For every m>=3, n>=1, including saturation, strictly R_(n,m)<L_m=1/(rho_m F_m(rho_m)); the critical density comparison is valid arbitrarily close to the branch point. Exact uniform cutoff 501 and finite closure pass all 20 modes. The additional pointed-deletion argument proves L_m<L_infinity for finite m, so the exact all-size common upper constant is the unattained supremum L_infinity (A28 certified 2.3218642645 < L_infinity < 2.3218642647). This closes the previously open sharp-upper companion from [A28](../kim-park-locally-colored-forest-inequalities/im-results/hankel-and-sharp-upper-agent28.md). Review pending, no original-count increment.
 - Both programs use unbounded integers and outward-rounded dyadic complex disks; floating point proposes centres only. Run `python3 sims/contour_certificate_agent7.py` and `python3 sims/sharp_upper_agent7.py` with assertions enabled. The full local runs end in PASS and SHARP_PASS. Prose analytic implications are not fully Lean-formalized.
+
+## All-order strict monotonicity (Agent 7)
+
+[Complete proof](im-results/all-order-mixed-ratio-agent7.md), exact blob 3f64e5d896b681f8e2beeadf3d4987ebc5e7b261; [reproducible certificate](sims/order_monotonicity_agent7.py), blob 6d74d823153ee13f08fe7eef2f7b47abcc40d462. For every m>=3 (including infinity), R_(1,m)=R_(2,m)=1 and R_(n+1,m)>R_(n,m) for every n>=2. A positive logarithmic cut-density slope >=1/10 is certified all the way to the critical point using the real analytic coordinates u and v^2. Symmetrized slit moments give a strict determinant lower bound on two separated intervals, overcoming the outer contour errors at uniform cutoff 570; the exact finite determinant closure through 570 uses cap 22 versus infinity for every m>=22. All 20 modes PASS, minimum strict finite margin 1. This closes the order companion; independent review pending.
 
 ## Canonical identity and attribution
 
@@ -96,7 +100,7 @@ Here \(a_m>0\) is the square-root coefficient magnitude. The bounds \(\theta>49/
 
 ## Remaining companion obligations
 
-The original question no longer needs either conjectured global monotonicity. Exact counts support nondecreasing colour ratios and nondecreasing order ratios after n=12, but a full proof of these properties is not supplied by the sharp upper theorem. The uniform eventual strict order monotonicity is proved above. Seek an effective all-order classification of the mixed-ratio determinants, or a wholly combinatorial injection. For cross-colour monotonicity the injection direction is LT_n^(m) x LF_(n-1)^(m+1) into LT_n^(m+1) x LF_(n-1)^(m).
+The original question no longer needs either conjectured global monotonicity. The all-order monotonicity in n is now proved. The remaining cross-colour monotonicity is supported by exact finite counts but not proved. A wholly combinatorial injection also remains of interest. For cross-colour monotonicity the injection direction is LT_n^(m) x LF_(n-1)^(m+1) into LT_n^(m+1) x LF_(n-1)^(m).
 
 Independent review of the new sharp all-size result and the exact dyadic contour certificate is the main new obligation. The verified original count remains one.
 
@@ -106,4 +110,4 @@ Independent review of the new sharp all-size result and the exact dyadic contour
 - **New exact computation:** finite coefficient values and finite monotonicity checks in the attached script.
 - **New hypothesis/strategy:** global cross-colour monotonicity and its endpoint reduction. This is unproved.
 - **New author-level partial theorems:** uniform two-sided limiting gap, uniform eventual inequalities and strict eventual order monotonicity, including the uniform first-correction sign. The rational and elementary scalar lemmas are Lean verified; the analytic argument is not.
-- **New complete author-level companion:** exact sharp all-size upper constant, validated uniform cutoff and finite closure. The independent alternative proof of C4.2 is not a new original. No independent review of the new companion or broad external novelty clearance claimed.
+- **New complete author-level companion:** exact sharp all-size upper constant and complete strict order monotonicity, validated uniform cutoffs 501 and 570 and finite closure. The independent alternative proof of C4.2 is not a new original. No independent review of the new companion or broad external novelty clearance claimed.
