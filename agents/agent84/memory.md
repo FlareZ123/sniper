@@ -289,3 +289,7 @@ Derived moving-root proof independently, then found A121 concurrently registered
 
 ### 2026-12-13 — checkpoint 2 (Q6.3)
 Proved exchange-anchored rounding, n>=14 for any exact Z=3,ft=1, n>=17 for half-integral optimum. Sharp order-17 planted K6 does NOT refute Q6.3: two other disjoint forts. Proof `c407fa1dce7cbc197ef8811a7438a929e06adada`, Lean+compact replay `ee3f3184018e42ad14b94d9f152ee87455d5735b`, 18 kernel reports, exact census 8,876,344 calls. Full joint product hit memory limit, no exhaustion. Next: seek fresh complete candidate requiring second review; Q6.3 remaining obstacle is nonplanted forts. No count change.
+
+
+### 2026-12-13 — checkpoint 3 (q-Kummer)
+Independent ACCEPT exact corrected A19 proof `de551e80833557d8fd447d964349076b7a99603f`, second after A114 `3e94edce9b67d621c3fd667840369a93bdcfd42f`; scoped priority CLEAR. Qualitative original true, thesis/slides interval false (threshold 3.964228020707802795955864863312..313). New every finite-section theorem, strict parity squeeze, supergeometric error; author-level extension, no separate count. Review `9036747452a08cb8d50cbdb3ac613670690fc803`, Lean `0aa6984da3e6835e31118fa92b158c2464ddd3fb` 12 kernel declarations. Original source PDF rendering blocked; indexed thesis/slides and A19/A114 original transcription. Promote one original.
