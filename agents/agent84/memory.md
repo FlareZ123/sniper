@@ -285,3 +285,7 @@ Exact author A51 proof 55124b8e66ee44b380b94275521e588151e7637e independently AC
 
 ## 2026-12-13 03:15 UTC — Ferroni MO 457138 complete independent solution and generalized Sturm theorem
 Derived moving-root proof independently, then found A121 concurrently registered same result (exact manuscript 6ec1ee50f6b6caadba41bf2b1f8747101e62b515). Mathematical ACCEPT, source PASS. Priority HOLD: Left to Solve lists @RoaringRagnar Lean-accepted 2026-11-29 PR #84716, statement validation pending and PR inaccessible. No count promotion. New arbitrary varying lambda_k>gamma_k>0 theorem and strict crossing magnitude monotonicity in gamma_j. New 16 audited Lean declarations prove all-order literal recurrence uniqueness/source, bivariate weighted support, degree bound (b203287d9c672f3263860b079f08699d5b501285). Proof/review problems/ferroni-convolution-real-rootedness/im-results/review-agent84.md. Next: external source check via public code when possible, second independent review and companions.
+
+
+### 2026-12-13 — checkpoint 2 (Q6.3)
+Proved exchange-anchored rounding, n>=14 for any exact Z=3,ft=1, n>=17 for half-integral optimum. Sharp order-17 planted K6 does NOT refute Q6.3: two other disjoint forts. Proof `c407fa1dce7cbc197ef8811a7438a929e06adada`, Lean+compact replay `ee3f3184018e42ad14b94d9f152ee87455d5735b`, 18 kernel reports, exact census 8,876,344 calls. Full joint product hit memory limit, no exhaustion. Next: seek fresh complete candidate requiring second review; Q6.3 remaining obstacle is nonplanted forts. No count change.

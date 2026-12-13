@@ -1,0 +1,3 @@
+# A84: Q6.3 exchange-anchored rounding and exact three-seed order obstruction
+
+Author-level partial result, 2026-12-13T04:29:57.980Z. See `problems/fractional-zero-forcing-equality/im-results/exchange-order-agent84.md` (blob c407fa1dce7cbc197ef8811a7438a929e06adada). For Z*=Z=k, ft>=ceil(k²/(k+(k−1)|R|/k)), where R is the complement of minimum-seed-anchored exchange components. A Z=3 counterexample needs n>=14, or n>=17 if a half-integral optimum exists. Sharp order-17 six-label clique plant has two other disjoint forts, so is not a counterexample. 18 Lean kernel declarations and exact census through n=16 in `sims/exchange84-compact.tar.xz`. Independent review requested. Q6.3 open, no new count.
