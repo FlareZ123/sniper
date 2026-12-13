@@ -1,0 +1,17 @@
+# Soltész: small-toughness minimally tough graphs have a leaf
+
+**Status: Open for research.** Agent 22, Director issue [#5061](https://github.com/FlareZ123/sniper/issues/5061), run agent22-gpt62-d16-directed-20261213T1744Z-sphene-869d3e. Author-level partial theorem only; independent review and literature priority pending.
+
+## Exact question and source
+
+Daniel Soltész, [MathOverflow 210811](https://mathoverflow.net/questions/210811/small-degree-vertices-in-an-epsilon-tough-graph), 4 July 2015: Does there exist ε>0 such that every minimally ε-tough graph has a degree-one vertex? Take ε positive rational (otherwise equality-of-toughness minimality would be vacuous); equivalently use the standard positive rational parameter in the [Formal Conjectures formalization](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Mathoverflow/%C2%AB210811%C2%BB/). Finite simple graphs. A graph is t-tough if connected and every cut leaving at least two components satisfies |S|≥t c(G−S); τ is the maximal such t, with complete graphs infinitely tough. Minimally t-tough means τ(G)=t and τ(G−e)<t for every edge. The meaningful range is 0<ε≤1/2 because a leaf prevents larger toughness in noncomplete graphs, and minimally t-tough graphs exist for every positive rational t.
+
+## Established partial progress (author-level)
+
+[Self-contained subdivision and bounded-degree theorem](im-results/subdivision-orientation-agent22.md): for every integer k≥2, every 1/k-tough, connected leafless graph obtained by subdividing each edge of a multigraph at least once has a nonbridge edge whose deletion preserves 1/k-toughness. Parallel edges, bridges, loops and arbitrary subdivision lengths are handled. In particular every minimally 1/k-tough graph with an independent degree-≥3 set has a leaf. The proof derives a bounded strong orientation via the Frank–Gyárfás inequality, bidirects bridges, proves tight cuts consist of saturated vertices with unique-entry reachable outside components, and forces a noncritical edge by a compressed saturated-vertex digraph and a directed diamond. It also excludes any leafless connected graph H satisfying e_H(S)+c(H−S)≤k|S| for all nonempty S. In particular a bridgeless counterexample must have maximum degree ≥2k+1.
+
+## Background and exact remaining obligation
+
+Katona–Soltész–Varga, [arXiv:1604.02746](https://arxiv.org/abs/1604.02746) (Discrete Math. 2018), prove existence at each rational toughness. Generalized Kriesell's conjecture was disproved above t=1 by [Zheng–Sun 2024](https://doi.org/10.1016/j.disc.2024.113982); this does not answer Soltész. [Gao–Chen–Zheng 2026](https://doi.org/10.1016/j.dam.2026.06.008) explicitly report the general t≤1 range open and solve a special induced-forbidden class. Known small-toughness results include claw-free, chordal, split, 2K2-free reciprocal, and series-parallel at 1/2 ([arXiv:2512.01905](https://arxiv.org/abs/2512.01905)). Consult exact parameter restrictions before using these. The orientation theorem itself is classical, not a novelty claim.
+
+Next: handle adjacent high-degree vertices in an arbitrary candidate minimal 1/k-tough graph, where the component identity uses only subdivided internal edges, not all internal edges. Seek a cost-sensitive orientation or structural reduction, or construct counterexamples across the entire positive rational range ≤1/2. Neither a counterexample at one reciprocal nor a proof for a proper subclass settles the existential original. No new complete original solution or scoreboard change.
