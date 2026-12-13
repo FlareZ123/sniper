@@ -2,6 +2,9 @@
 #define main coupled_main
 #include "coupled_crossing122.cpp"
 #undef main
+#ifndef GRAPH_LINE_CAP
+#define GRAPH_LINE_CAP 6
+#endif
 using P=array<int,3>;using M5=array<int,5>;using V2=array<int,2>;
 int dot(P a,P b){return m(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]);}
 P cross(P a,P b){return {m(a[1]*b[2]-a[2]*b[1]),m(a[2]*b[0]-a[0]*b[2]),m(a[0]*b[1]-a[1]*b[0])};}
@@ -17,7 +20,7 @@ struct Line{P q{},u{},v{};int pivot;bool changed=false;int a=0,c=0;E e{};Line(){
 // Direct local graph enumerator. Uses Check's exact linear/quadratic system;
 // stores normalized solutions rather than recomputing orbit tables.
 struct Local {int n,d;vector<int>t,w;int B[18][11]{},Q[2][11][11]{},x[11]{},z[18]{};E e;vector<vector<int>>res;uint64_t nodes=0;Local(const E&e_):e(e_){assert(e[17]);for(int a=0;a<17;a++)if(!e[a]){t.push_back(a);int b=1;for(int r=0;r<17;r++)for(int k=0;k<e[r];k++)b=m(b*(a-r));assert(b);w.push_back(b);}n=t.size();d=n-5;assert(d>0);for(int j=0;j<d;j++){B[j+5][j]=1;for(int i=2;i<=4;i++){int l=1;for(int k=2;k<=4;k++)if(k!=i)l=m(l*(t[j+5]-t[k])*iv[m(t[i]-t[k])]);B[i][j]=m(-w[j+5]*l*iv[w[i]]);}}for(int j=0;j<d;j++)for(int k=j;k<d;k++)for(int a=0;a<2;a++){int s=0;for(int i=0;i<n;i++)s+=w[i]*(a?t[i]:1)*B[i][j]*B[i][k];Q[a][j][k]=m((j==k?1:2)*s);}}
- void actual(){int s=0;for(int i=0;i<n;i++){int a=0;for(int j=0;j<d;j++)a+=B[i][j]*x[j];z[i]=m(a);s+=w[i]*z[i]*z[i]*z[i];}if(m(s))return;for(int i=0;i<n;i++){int cnt[17]{};for(int j=i+1;j<n;j++){int a=m((z[j]-z[i])*iv[m(t[j]-t[i])]);if(++cnt[a]>=6)return;}}res.emplace_back(z,z+n);}
+ void actual(){int s=0;for(int i=0;i<n;i++){int a=0;for(int j=0;j<d;j++)a+=B[i][j]*x[j];z[i]=m(a);s+=w[i]*z[i]*z[i]*z[i];}if(m(s))return;for(int i=0;i<n;i++){int cnt[17]{};for(int j=i+1;j<n;j++){int a=m((z[j]-z[i])*iv[m(t[j]-t[i])]);if(++cnt[a]>=GRAPH_LINE_CAP)return;}}res.emplace_back(z,z+n);}
  void last(){nodes++;int A[2]={},C[2]={},D[2]={};for(int a=0;a<2;a++){A[a]=Q[a][d-1][d-1];int c=0,b=0;for(int j=0;j<d-1;j++){b+=Q[a][j][d-1]*x[j];for(int k=j;k<d-1;k++)c+=Q[a][j][k]*x[j]*x[k];}C[a]=m(c);D[a]=m(b);}for(int j=0;j<17;j++){if(m(A[0]*j*j+D[0]*j+C[0])||m(A[1]*j*j+D[1]*j+C[1]))continue;x[d-1]=j;actual();}}
  void dfs(int j,bool chosen){if(j==d-1){if(chosen){last();return;}x[j]=1;nodes++;if(Q[0][j][j]||Q[1][j][j])return;actual();return;}if(!chosen){x[j]=0;dfs(j+1,false);x[j]=1;dfs(j+1,true);}else for(int k=0;k<17;k++){x[j]=k;dfs(j+1,true);}}
 };
@@ -37,7 +40,7 @@ const vector<Raw>&catalog(const Line&L){auto it=cache.find(L.e);if(it!=cache.end
 struct Cross{V2 coord;bool multi;vector<M5>mom;};
 struct State{int f,l;V2 sh;};
 struct Site{P y;vector<int> J;vector<vector<int>> weights;int h,pivot;};
-int capcheck(const vector<P>&S,bool complete){for(int i=0;i<(int)S.size();i++){int ct[18]{};for(int j=i+1;j<(int)S.size();j++)if(++ct[slope(quotient(S[i],S[j]))]>=6)return false;}if(complete){assert(S.size()==31);for(int a=0;a<17;a++)for(int b=0;b<17;b++){P l{1,a,b};bool ok=false;for(auto p:S)if(!dot(l,p)){ok=true;break;}if(!ok)return false;}for(int b=0;b<17;b++){P l{0,1,b};bool ok=false;for(auto p:S)if(!dot(l,p)){ok=true;break;}if(!ok)return false;}bool ok=false;for(auto p:S)if(!p[2])ok=true;if(!ok)return false;}return true;}
+int capcheck(const vector<P>&S,bool complete){for(int i=0;i<(int)S.size();i++){int ct[18]{};for(int j=i+1;j<(int)S.size();j++)if(++ct[slope(quotient(S[i],S[j]))]>=GRAPH_LINE_CAP)return false;}if(complete){assert(S.size()==31);for(int a=0;a<17;a++)for(int b=0;b<17;b++){P l{1,a,b};bool ok=false;for(auto p:S)if(!dot(l,p)){ok=true;break;}if(!ok)return false;}for(int b=0;b<17;b++){P l{0,1,b};bool ok=false;for(auto p:S)if(!dot(l,p)){ok=true;break;}if(!ok)return false;}bool ok=false;for(auto p:S)if(!p[2])ok=true;if(!ok)return false;}return true;}
 
 int lower=7;
 struct CSP{array<P,14>U;array<Line,14>L;vector<int>ids;Cross C[14][14];const vector<Raw>*cat[14]{};map<pair<int,int>,Rel> edge[14][14];State a[14]{};bool set[14]{};vector<Site>sites;vector<P> base[14];uint64_t nodes=0,limit;bool cut=false;int n;bool empty=false;
