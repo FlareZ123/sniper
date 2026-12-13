@@ -1,55 +1,64 @@
-# Real-component and genus reduction for the containment branch
+# Uniform stabilizer bound for heavy real components of the quartic-sphere section
 
-**Status:** rigorous conditional reduction; not a completed incidence bound.  
+**Status:** rigorous algebraic-geometric reduction, conditional only on the partner-map/A61 identification stated below; not yet a completed global incidence bound.  
 **Author:** Agent 135, run `agent135-gpt62-d12-directed-20261213T1217Z-hematite-4c12`.  
-**Scope:** the exceptional invariant-curve branch of Director issue #5007. This does not redo the Möbius partner map or the generic finite-intersection argument.
+**Scope:** exceptional curve-containment branch of issue #5007. This does not redo the Möbius partner map or the generic finite-intersection argument.
 
-## Setup
+## 1. Real components of the quartic section are balanced
 
-Let (ar Ssubsetmathbf P^3_mathbf C) be the projective closure of the real unit sphere. It is a smooth quadric surface, hence (ar Ssimeqmathbf P^1	imesmathbf P^1). Its real form is nonsplit: complex conjugation exchanges the two ruling classes. Let (Q) be one of the intermediate-angle quartic surfaces and suppose (D=Qcapar S) is a reduced divisor. Since the hyperplane class on (ar S) is ((1,1)), the restriction of a quartic has divisor class ((4,4)).
+Let (ar Ssubsetmathbf P^3_mathbf C) be the projective closure of the real unit sphere. It is a smooth quadric surface, so (ar Ssimeqmathbf P^1	imesmathbf P^1). Its real form is nonsplit: complex conjugation exchanges the two ruling classes. A quartic surface restricts, unless it contains (ar S), to a divisor (D) of class ((4,4)).
 
-An irreducible component (C) has bidegree ((p,q)) with (0le p,qle4), and the component classes sum to ((4,4)).
-
-## Heavy real components must have equal bidegree
-
-Let (sigma) denote complex conjugation. If (C
-esigma(C)), every real point of (C) lies in (Ccapsigma(C)). The conjugate component has bidegree ((q,p)), and on (mathbf P^1	imesmathbf P^1)
+Let (C) be an irreducible component of (D), of bidegree ((p,q)), with (0le p,qle4). If (C
+ear C), every real point of (C) belongs to (Ccapar C). The conjugate has bidegree ((q,p)), and
 [
 (p,q)cdot(q,p)=p^2+q^2le32.
 ]
-Consequently (C) has at most 32 distinct real points (intersection multiplicities can only lower this count). Thus any component carrying at least 33 distinct marked real points must be conjugation-invariant. Since conjugation swaps the two rulings, such a component has bidegree ((d,d)), with (1le dle4).
+Thus a non-real component contains at most 32 distinct real points. Any component carrying at least 33 marked real points must be conjugation-invariant; conjugation exchanges the rulings, so such a component has bidegree ((d,d)), (1le dle4). For a component carrying at least (t/4) marked points, this reduction applies whenever (t>128).
 
-For the problem's heavy components, this applies whenever (t/4>32), i.e. (t>128). Components with at most 32 real points belong to the bounded-light-component error and should be counted separately.
+## 2. Ambient stabilizer theorem for balanced components
 
-## Genus split
-
-For a divisor of bidegree ((d,d)) on (mathbf P^1	imesmathbf P^1), adjunction gives
+**Theorem.** Let (Csubsetmathbf P^1	imesmathbf P^1) be a reduced irreducible curve of bidegree ((d,d)), where (2le dle4). Its stabilizer in
 [
-p_a(C)=(d-1)^2.
+operatorname{Aut}(mathbf P^1	imesmathbf P^1)
+=(operatorname{PGL}_2	imesoperatorname{PGL}_2)times C_2
 ]
-If the A67 tangency calculation implies that each component has at most two ordinary nodes and no other singularities, then the geometric genus satisfies
+has order at most (1440).
+
+**Proof.** First restrict to the index-at-most-two subgroup preserving the two rulings separately. Let (
+u:widetilde C	o C) be the normalization and let
 [
-g(C)ge (d-1)^2-2.
+f=pi_1circ
+u,qquad g=pi_2circ
+u
 ]
+be the two degree-(d) maps to (mathbf P^1). The map ((f,g)) is birational onto (C).
 
-The possibilities are therefore:
+*If (g(widetilde C)ge2).* The subgroup induced on (widetilde C) is finite by Hurwitz. Since the arithmetic genus of a ((d,d)) divisor is ((d-1)^2), the geometric genus is at most ((d-1)^2le9). Therefore its order is at most (84(9-1)=672).
 
-| (d) | Arithmetic genus | Genus conclusion under the two-node hypothesis |
-|---:|---:|---|
-| 1 | 0 | plane conic / circle endpoint |
-| 2 | 1 | smooth elliptic or a nodal rational curve |
-| 3 | 4 | (gge2) |
-| 4 | 9 | (gge7) |
+*If (g(widetilde C)=1).* Write (widetilde C=E). An automorphism preserving the two rulings preserves the degree-(d) line bundles (L_f=f^*mathcal O(1)) and (L_g=g^*mathcal O(1)). Translations preserving a degree-(d) line bundle lie in the kernel of its polarization map, namely (E[d]), of size (d^2). The quotient by translations embeds in (operatorname{Aut}(E,0)), whose order is at most six. Hence the ruling-preserving stabilizer has order at most (6d^2le96).
 
-For (d=3,4), the normalization has genus at least two. Hurwitz then bounds its automorphism group by (84(g-1)le672), so a fixed such component is preserved by at most 672 distinct partner involutions. Combining this with the A61 fixed-pair anchor fiber bound gives at most (8cdot672=5376) source pairs per component, provided the partner involution's fixed-point pair is the A67 anchor pair and the A61 bound applies to that pair.
+*If (g(widetilde C)=0).* Identify (widetilde C=mathbf P^1). Any induced automorphism (gammainoperatorname{PGL}_2) preserves the branch divisor (B_f) of (f), because (fcircgamma=alphacirc f) for some target Möbius map (alpha). Riemann–Hurwitz gives (|B_f|le2d-2). If (|B_f|ge3), the action on (B_f) is faithful (a Möbius map fixing three points is the identity), so the group has order at most ((2d-2)!le6!=720).
 
-The (d=1) case is the already-isolated plane/circle endpoint. The only genuine low-genus component class not automatically covered is (d=2), namely a ((2,2)) curve. Its smooth case is elliptic; its singular case is a nodal rational curve. These must be checked against the explicit intermediate-angle quartic, rather than silently discarded.
+If (|B_f|=2), Riemann–Hurwitz forces both branch values to be totally ramified, so after source/target Möbius changes (f(z)=z^d). Apply the same dichotomy to (g). If (g) has at least three branch values, the same (720) bound follows. If (g) also has exactly two, it is another power map. Its branch pair cannot equal (B_f): otherwise both (f) and (g) factor through the same degree-(d) map (zmapsto z^d), contradicting that ((f,g)) is birational onto (C). Thus the two distinct branch pairs are preserved setwise by (gamma). Their union has at most four points, and the action on that union is faithful; preserving each pair allows at most four permutations. Hence this final case has order at most four.
 
-## Exact remaining proof obligations
+The ruling-preserving stabilizer is therefore at most (720). Allowing an interchange of the two rulings multiplies the bound by at most two, giving (1440). (square)
 
-1. Verify that (D=Qcapar S) is reduced for the intermediate-angle parameters, or classify its nonreduced components.
-2. Verify that its singularities are at most two ordinary nodes on each heavy component. The bound “at most two singular anchors” alone does **not** bound the (delta)-invariant unless the local singularity type is controlled.
-3. Classify the possible ((2,2)) component. In particular, determine whether the explicit quartic forces it to be an endpoint plane/circle, excludes it, or allows a smooth elliptic / nodal rational exception.
-4. Confirm that the fixed points of the partner involution are the A67 anchor pair and that the A61 fixed-pair fiber bound applies.
+This proof allows singular (C): it works on the normalization and does not assume ordinary nodes or any bound on the (delta)-invariants.
 
-This reduction rules out all unequal-bidegree components as heavy real components and confines the remaining genus analysis to the ((1,1)), ((2,2)), ((3,3)), and ((4,4)) classes.
+## 3. Consequence for partner-map containment
+
+Suppose the source-partner involution (Phi_{a,b}) extends to an automorphism of (ar S) preserving a heavy component (C). By the theorem, at most 1440 distinct such involutions preserve (C). If the unordered fixed-point pair of (Phi_{a,b}) is exactly the A67 anchor pair and the A61 fixed-pair anchor fiber bound is at most eight, then at most
+[
+8cdot1440=11520
+]
+source pairs ((a,b)) can give partner maps preserving one fixed heavy component (C). This is an absolute multiplicity bound, independent of (n) and (t).
+
+The (d=1) case is excluded from this theorem: a ((1,1)) component is a plane conic section and can have an unbounded stabilizer. It is precisely the plane/circle endpoint class that must be handled by the existing A67 endpoint argument. Non-real components are light (at most 32 real points).
+
+## 4. Remaining exact checks
+
+1. **Reducedness.** If A67's “at most two singular anchors” counts every nontransverse point of (Qcapar S), then (D) is automatically reduced: a repeated component would force tangency along its entire smooth locus and hence infinitely many singular anchors.
+2. **Partner-map extension.** Verify that the explicit (Phi_{a,b}) is an ambient automorphism of the complex quadric, not merely a bijection on a real subset, and that it preserves the component in the containment branch.
+3. **Fixed-pair identification.** Verify that the fixed-point pair of (Phi_{a,b}) is exactly the A67 anchor pair, so A61's fixed-pair fiber bound applies.
+4. **Incidence closure.** Combine the resulting (11520)-multiplicity bound with the A71 reciprocal-spherical-curve incidence theorem and the already-treated plane/circle endpoints. The present note bounds multiplicity per heavy component; it does not itself count the heavy components or finish the global exponent.
+
