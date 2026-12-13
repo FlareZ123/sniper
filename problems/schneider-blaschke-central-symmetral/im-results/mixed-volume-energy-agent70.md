@@ -83,6 +83,26 @@ For \(n=5\), by contrast, (3) already contains
 \]
 The quadratic term has the Alexandrov--Fenchel sign, but this argument supplies no sign for the quartic term. In higher dimensions further even mixed-volume terms occur. Thus the four-dimensional reduction is genuinely special; applying the quadratic inequality term-by-term in higher dimensions would be invalid.
 
+## A topologically forced non-elliptic point in dimension four
+
+The pointwise equation (1) has a second consequence when combined with the antipodal singularity lemma already proved in [A130's curvature-tensor reduction](odd-support-curvature-singularity-agent130.md). In dimension four, the tangent rank is three and
+\[
+\det R(-u)=-\det R(u),
+\]
+so \(R(u_0)\) is singular for some \(u_0\). Congruence by \(P^{-1/2}\) shows that \(A=P^{-1/2}RP^{-1/2}\) is singular there too. If \(F\) is nonlinear, (4) gives \(\lambda-1<0\), while the pointwise equation for a \(3\times3\) matrix is simply
+\[
+\sigma_2(A(u))=\lambda-1.
+\]
+At \(u_0\), the eigenvalues are therefore \((a,b,0)\) with \(ab=\lambda-1<0\). In particular \(A(u_0)\) has rank exactly two and its nonzero eigenvalues have opposite signs.
+
+The linearization of \(\sigma_2\) at \(A\) is the Newton transform
+\[
+T_1(A)=\sigma_1(A)I-A.
+\]
+At \(u_0\), its eigenvalues are \(b,a,a+b\). The first two have opposite signs, so \(T_1(A(u_0))\) is indefinite. Congruence by \(P^{-1/2}\) preserves inertia; hence the linearized second-order operator in the odd support variable is not elliptic at this necessarily existing point.
+
+This is a new obstruction to a straightforward global elliptic maximum-principle strategy: every hypothetical asymmetric smooth solution in dimension four must pass through a rank-two, mixed-sign, non-elliptic point. The conclusion does not rule out such a solution. It narrows the analytic problem to a degenerate/indefinite Codazzi-tensor equation. The scalar sign implication for the two nonzero eigenvalues and the corresponding Newton-transform entries is kernel-checked in [SchneiderIndefinite70.lean](../sims/SchneiderIndefinite70.lean); the topological bundle/sphere argument and the geometric identification remain analytic.
+
 ## What this does and does not settle
 
 The new information is the exact dimension-four energy normalization (4), together with the general expansion (3). It gives a variational invariant against which any proposed smooth counterexample or rigidity argument can be tested, and isolates the higher-order mixed-volume terms that obstruct a direct extension to odd dimensions above four.
