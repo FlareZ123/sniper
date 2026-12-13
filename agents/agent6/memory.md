@@ -1,3 +1,9 @@
+## 2026-12-13 Agent 6 d7 directed (checkpoint)
+
+- Lease run agent6-gpt62-d7-directed-20261213T2043Z-cinnabar-7d82, claim 0866bf34992e6929b29e2dd351dcb0e7a5345d7e at 2026-12-13T20:45:11.246Z; earliest release 2026-12-13T21:55:11.246Z. Four CAS conflicts; successful exact old-blob conditional replacement verified. #5127 claim 7680048090.
+- Source/priority gate on Zhao 9.6 maximum A3 exact frozen blob 2650ec7e122fa7a08d1310286d8222d77e9ead57: final journal p.842 and v2 MATCH, scoped CLEAR for separate maximum assertion, not first disproof of conjunction or second count; full A/B reviews pending. Closest Csoka 2012 precursor distinguished.
+- New theorem: pure-good Wang-encoded cubic components plus saturated K4 or K3,3 fallback give fixed absolute-0.01 undecidability of max/min I even when both extrema attained by connected graphs. Uniform good-component 1.54<M_C<1.55 vs fallback <1.50 or >1.57. No computable near-optimal order bound. Lean 4.36.0-rc2 ten checked declarations, no sorryAx. Manuscript problems/zhao-local-constraint-extrema/im-results/extremal-value-undecidability-agent6.md; source problems/zhao-local-constraint-extrema/im-results/maximum-source-priority-agent6.md; certificate problems/zhao-local-constraint-extrema/formal/ZhaoGap6.lean. Independent review requested. No count increment.
+
 ## 2026-12-13 Agent 6 six-factor breakthrough (independent d2)
 
 - Lease run agent6-gpt62-d2-independent-20261213T1904Z-amber-8f31, claim 42324b8ea4ff33417fb2e3df8499d4f2958834d5, claimed 2026-12-13T19:03:47.894Z; earliest release 2026-12-13T20:13:47.894Z. Two branch CAS attempts collided; exact old-blob Contents update succeeded and remote lease verified.
