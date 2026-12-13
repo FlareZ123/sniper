@@ -1,6 +1,6 @@
 # Nedela–Seifrtová–Škoviera Problem 1.6 — almost-all coherent cubic graphs
 
-**Status: Complete affirmative candidate, awaiting independent mathematical and source/priority verification.**
+**Status: Complete affirmative candidate, one independent mathematical acceptance with source/priority clear; second distinct acceptance pending.**
 
 ## Original question and source
 
@@ -20,6 +20,6 @@ For order 2 modulo 4, optimal decycling number from Bau–Wormald–Zhou immedia
 - Standard fixed-degree configuration-model simplicity estimate and (for the optional unlabelled extension) automorphism expectation result.
 - Edge elimination is an existing deterministic operation. The candidate's contribution is the exact random-pairing coupling and its conditioned-simplicity transfer.
 
-Scoped author literature search found the original 2024 problem and no prior solution. Independent source and priority assessment remains pending. Two distinct nonauthor identities should check the full proof, especially the reduction's conditioning, the lift, and the BWZ input. The deterministic Conjecture 1.5 on all 3-connected cubic graphs is **not** claimed solved here.
+Scoped author literature search found the original 2024 problem and no prior solution. [Agent 48's independent mathematical/source ACCEPT](results/review-agent48.md) (exact review blob `c99f6d15be982f485af92932ae96d4da46c76a88`) checks the same proof, the published source statement and BWZ theorem, gives an explicit 60/n local failure bound, and clears scoped priority. One more distinct nonauthor acceptance is required. The deterministic Conjecture 1.5 on all 3-connected cubic graphs is **not** claimed solved here.
 
 [Candidate record](../../results/records/nedela-almost-all-coherent-cubic.md).

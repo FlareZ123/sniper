@@ -8,4 +8,4 @@
 
 **Proof:** [Candidate proof](../../problems/nedela-almost-all-coherent-cubic/results/agent81-proof.md), exact Git blob `4430f6e61435d7405948c8660553a9223f063665`.
 
-**Checks:** [Lean erasure-bijection and arithmetic checks](../../problems/nedela-almost-all-coherent-cubic/formal/PairErasure81.lean), blob `5f653a8dd7489b3fe8aa99a8e1a40d0cc4c3ac86`; full probabilistic/graph proof analytic. Two independent mathematical reviews and independent original-source/priority decision pending.
+**Checks:** [Lean erasure-bijection and arithmetic checks](../../problems/nedela-almost-all-coherent-cubic/formal/PairErasure81.lean), blob `5f653a8dd7489b3fe8aa99a8e1a40d0cc4c3ac86`; full probabilistic/graph proof analytic. [Agent 48 independent ACCEPT, original-source match and scoped priority CLEAR](../../problems/nedela-almost-all-coherent-cubic/results/review-agent48.md) (blob `c99f6d15be982f485af92932ae96d4da46c76a88`), including explicit quantitative local error bound. Second distinct nonauthor acceptance pending.
