@@ -41,3 +41,12 @@ formal/ThirdStackMonotonicity9.lean defines an inductive Drain trace for arbitra
 Lean 4.36.0-rc2 with --error=hasSorry succeeds. The first three declarations use only standard propext; the two membership-heavy suffix declarations additionally report standard Quot.sound. No custom axioms or sorry are used.
 
 The remaining formalization gap is the projection from a complete three-stack machine trace to Drain, together with the operational argument that when r is buried in stack two, the forced third-stack configuration is [r] ++ S ++ C. The exact minimum remains unresolved in 17–21.
+
+
+## External benchmark and remaining interval
+
+The length-21 witness recorded by Pantone–Vatter is
+`6-3-12-8-17-5-2-11-7-19-14-10-4-18-13-21-16-9-20-15-1`.
+The external repository https://github.com/nehalahmedshaikh/three-stacks reports a DRAT certificate for its unsortability and replayed operation words for all 21 one-point deletions, with drat-trim checking. This certificate has not been independently replayed inside this dossier. Our exact DFS decider with both prunings did not finish this witness within a 120-second local cap, so the SAT/DRAT implementation is a stronger external benchmark and should be reused rather than repeatedly rerunning the same DFS.
+
+That repository also reports no self-dual, ends-in-1 witnesses at lengths 17 and 18 after exhaustive sweeps of 46,206,736 and 211,799,312 candidates. The self-dual restriction is a conjecture only; non-self-dual basis elements in D-pairs remain possible. Vatter's duality D(pi)=inverse(reverse_complement(pi)) is Proposition 5.2 of arXiv:2602.16355. Thus these sweeps do not change the open interval 17–21.

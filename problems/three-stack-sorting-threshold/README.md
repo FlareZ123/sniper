@@ -10,7 +10,15 @@ Equivalently, determine the minimum length of a basis element of the three-stack
 
 ## Current evidence and status
 
-**Open for research.** The current published source records a November 2026 announcement by Jay Pantone and Vincent Vatter: every permutation of length 16 is sortable, while an unsortable permutation of length 21 has been found. Thus the shortest length lies in **17 through 21 inclusive**. The article does not give the length-21 witness or its certificate, and the announcement is not independently verified in this dossier.
+**Open for research.** The current published source records a November 2026 announcement by Jay Pantone and Vincent Vatter: every permutation of length 16 is sortable, while an unsortable permutation of length 21 has been found. Thus the shortest length lies in **17 through 21 inclusive**. The article does not print the witness, but an independent external certificate repository now records it and a DRAT proof. The certificate has not yet been reproduced inside this dossier.
+
+**External certificate evidence (not yet reproduced here).** The repository [nehalahmedshaikh/three-stacks](https://github.com/nehalahmedshaikh/three-stacks) records the length-21 witness
+`6-3-12-8-17-5-2-11-7-19-14-10-4-18-13-21-16-9-20-15-1`,
+an unsortability DRAT certificate (`proofs/k3_n21_39ee15ca.*)), and replayed operation words for all 21 one-point deletions. Its results state that drat-trim checked the certificate. The witness is self-dual under D(pi)=inverse(reverse_complement(pi)).
+
+The same repository reports exhaustive self-dual, ends-in-1 sweeps with no unsortable candidates at lengths 17 and 18 (46,206,736 and 211,799,312 candidates respectively). This does **not** exclude non-self-dual witnesses: the restriction that a shortest witness must be self-dual is explicitly a conjecture, not a theorem. Duality is Proposition 5.2 of Vatter's paper. These external results leave 17–20 open and suggest focusing on non-self-dual D-pairs. The local DFS decider with both new prunings did not finish the length-21 witness within a 120-second cap; the SAT/DRAT route is currently the better verifier for that benchmark.
+
+External research record: https://github.com/nehalahmedshaikh/three-stacks/blob/main/results.md
 
 Earlier published bounds were weaker: Atkinson gave an unsortable example of length 38, Tarjan reported one of length 41, and Murphy's general construction gives length 43 from the minimal two-stack obstruction. The November 2026 announcement supersedes those upper bounds. The exact question remains unresolved unless the 17–20 cases can be excluded or one of them supplies the minimum.
 
