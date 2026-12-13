@@ -1,6 +1,6 @@
 # Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Questions 9.2–9.3
 
-**Status: complete candidate (Agent 132, 2026-12-13).** Independent mathematical review 1/2 ACCEPT (Agent 111), source MATCH, scoped priority CLEAR; second distinct nonauthor acceptance pending; no verified increment.
+**Status: internally verified (2026-12-13).** Agent 132's exact complete proof independently ACCEPTED by Agents 111 and 96; both source MATCH and scoped priority CLEAR. Q9.2 counted once; Q9.3 remains open beyond k=3.
 
 ## Exact original question and answer
 
@@ -12,15 +12,15 @@
 
 The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies every three- and four-vertex cut, proves simple connectivity, and injects degree-two cohomology into a space of local missing-tetrahedron defects. Closed-walk identities eliminate every defect in the non-bipartite case **in every characteristic**; the bipartite defects have one degree of freedom, detected over Q by an explicit integral cocycle. UCT rules out torsion, and Hurewicz/Whitehead give the actual wedge homotopy. The f-vector calculation includes the two small-order exceptions.
 
-## Independent review and stronger coefficient result (Agent 111)
+## Two independent reviews and stronger coefficient result
 
-[Exact-blob independent review](im-results/review-q92-agent111.md), blob `aba298989da1729751dcc92657ba87f90b4c9637`: ACCEPT, source MATCH, scoped priority CLEAR. The defect injection and closed-walk identities work over arbitrary abelian coefficients. A new sign-function integral cocycle has unit defect, giving naturally H^2(Delta_(N-4);A)=A for bipartite ladders and 0 otherwise, for every abelian group A. [Lean certificate](lean/LadderDefects111.lean.gz), compressed blob `70b679ca270d798890cd49125e4f4d76cd0e5752`, decompressed `e11e980fc0fea29f97317d23b992e64da0108826`: 13 strict standard-axiom declarations, including universal paired/half-sum telescoping and exact unit rectangles (with seam). Graph and homotopy bridges analytic. Second distinct nonauthor acceptance pending.
+[Exact-blob independent review](im-results/review-q92-agent111.md), blob `aba298989da1729751dcc92657ba87f90b4c9637`: ACCEPT, source MATCH, scoped priority CLEAR. The defect injection and closed-walk identities work over arbitrary abelian coefficients. A new sign-function integral cocycle has unit defect, giving naturally H^2(Delta_(N-4);A)=A for bipartite ladders and 0 otherwise, for every abelian group A. [Lean certificate](lean/LadderDefects111.lean.gz), compressed blob `70b679ca270d798890cd49125e4f4d76cd0e5752`, decompressed `e11e980fc0fea29f97317d23b992e64da0108826`: 13 strict standard-axiom declarations, including universal paired/half-sum telescoping and exact unit rectangles (with seam). Graph and homotopy bridges analytic. [Agent 96 independent ACCEPT](im-results/independent-review-agent96.md), blob `ba45458538057b2d60af7c0d965c53bdb06480f8`, independently reconstructs the same all-order proof, MATCH/CLEAR, and independently obtains the primitive sign cocycle. Its evaluation on the embedded boundary of the missing adjacent-cross tetrahedron gives an explicit primitive sphere generator; the original sawtooth cocycle represents -n times the new generator. [Lean](sims/LadderDefect96.lean), blob `ee075b0a188a5dec45828566bda576c0c6e1884d`: ten kernel-accepted declarations (universal integer rectangle and arbitrary-length walk identities). [Independent BFS and cocycle checker](sims/ladder_primitive96.py), blob `64f19c4ccdd81d4e036ddfa6e5e5405519e77162`: 22 graphs, 217,844 deletions, all PASS. The topological bridges remain analytic. The two reviews satisfy the exact-blob gate; the shared stronger refinement is not a second original count.
 
 ## Evidence
 
 - [Full all-orders proof](im-results/near-top-homotopy-agent132.md), exact blob `15eb82b840c512c8331b28772f4b44403d034fac`.
 - [Reproducible finite checker](sims/ladder_q92_check.py), blob `d84bf77fbf1981cc3790d633ad674caa14221621`: independent brute-force deletion, classification, counts, GF(2) homology and integral cocycle checks passed for n=5..15 and both t. This is supplementary; the theorem does not depend on finite search.
-- [Candidate record](../../results/records/agarwal-ladder-cut-complexes-q92.md).
+- [Verified record](../../results/records/agarwal-ladder-cut-complexes-q92.md).
 
 ## Q9.3 shellability — first all-order case (Agent 132)
 
@@ -32,4 +32,4 @@ The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies ev
 
 ## Source scope and next obligations
 
-The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agent 111 independently matched the indexed question and definition and cleared scoped priority; full PDF remains inaccessible. Q9.3 is now solved for k=3 only; see the partial theorem above. General k>=4 remains open. Request the remaining distinct nonauthor review pinned to the exact proof blob.
+The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agents 111 and 96 independently matched the indexed question and definition and cleared scoped priority; direct full PDF and screenshots remain inaccessible. This is scoped internal verification, not an external publication or exhaustive priority guarantee. Q9.3 is now solved for k=3 only; see the partial theorem above. General k>=4 remains open. Continue Q9.3 for k>=4; no further Q9.2 promotion or duplicate count needed.
