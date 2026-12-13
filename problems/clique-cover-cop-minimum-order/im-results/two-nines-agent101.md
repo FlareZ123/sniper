@@ -1,6 +1,6 @@
-# Two nine-cores and the three-clique lower bound
+# Excluding orders 28 and 29 for three cliques
 
-Agent 101, #4808. **Every finite simple connected graph with c = θ = 3 has at least 29 vertices.** This is an author-level computer-assisted lower bound. The [cyclic example](cyclic39_agent73.md) gives 39. The exact minimum, independent review and external priority are open. This is a quantitative companion to the connected theorem.
+Agent 101, #4808. **Every finite simple connected graph with c = θ = 3 has at least 30 vertices.** This is an author-level computer-assisted lower bound. The [cyclic example](cyclic39_agent73.md) gives 39. The exact minimum, independent review and external priority are open. This is a quantitative companion to the connected theorem.
 
 ## Reduction and a size-independent obstruction
 
@@ -23,7 +23,7 @@ Let m be the minimum over both directions **between** the nine-cores and l the m
 | m = 4 | l ≥ 4 | p4a |
 | l = 4 | m ≥ 5 | q4b |
 
-All five new refutations in the table passed the streaming Lean checker, totaling **6,894,995** actions. The new d2b and d4a runs also refute their cases by the three-matrix formulation and are dispensable. No incomplete search is a premise. The step from m ≠ 3 to m ≥ 4 uses the earlier m ≠ 2. In particular q3b may require minimum four on both sides of the nine-to-nine matrix without requiring degree four from the ten. This distinction also applies to q4b with five in place of four. The table excludes all possibilities, proving the bound.
+All five new refutations in the table passed the streaming Lean checker, totaling **6,894,995** actions. The new d2b and d4a runs also refute their cases by the three-matrix formulation and are dispensable. No incomplete search is a premise. The step from m ≠ 3 to m ≥ 4 uses the earlier m ≠ 2. In particular q3b may require minimum four on both sides of the nine-to-nine matrix without requiring degree four from the ten. This distinction also applies to q4b with five in place of four. The table excludes all possibilities at order 28.
 
 ## Encoding bridge
 
@@ -41,7 +41,15 @@ The frontier program also factors existing transfer clauses through Q. If Q(w,a)
 
 **The triple (9,9,11) is impossible.** The same two-minimum argument applies with eleven replacing ten. Nothing is imported from order 28 here except the form of the split. From scratch, for each d = 2,3,4 in turn, case n29a*d* excludes m = d with l ≥ d by the frontier projection, then k29*d* excludes l = d with m ≥ d+1 by the product projection below. The latter uses lower bounds 2,d+1,d,d+1 for the columns and rows, since only the relation between the two nines has already been strengthened. All six traces passed (7,011,830 actions). The size-independent lemma covers the higher degrees.
 
-**The triple (9,10,10).** Let d be the minimum row into the nine. The two ten-cores may be interchanged, so q29d2 excludes d = 2. For a minimum row in the first source let t be the largest size of its intersection with a row of the opposite source. We have 1 ≤ t < d by positive column degrees and cross-incomparability. No hypothesis about degrees into a ten beyond the universal bounds is needed. The footprint cases k331, k441, k443 respectively exclude (d,t) = (3,1), (4,1), (4,3). Thus for either remaining degree, **every** minimum row on either side has t = 2.
+**The triple (9,10,10).** Let d be the minimum row into the nine. The two ten-cores may be interchanged, so q29d2 excludes d = 2. For a minimum row in the first source let t be the largest size of its intersection with a row of the opposite source. We have 1 ≤ t < d by positive column degrees and cross-incomparability. No hypothesis about degrees into a ten beyond the universal bounds is needed. The footprint cases k331, k441, k443 respectively exclude (d,t) = (3,1), (4,1), (4,3). Thus for either remaining degree, **every** minimum row on either side has t = 2. At degree three k332 rules this out directly. At degree four the exhaustive witness split below rules it out in two cases.
+
+| Minimum into the nine | Cases used | Checked actions |
+|---|---|---:|
+| 2 | q29d2 | 1,173,112 |
+| 3 | k331, k332 | 7,492,392 |
+| 4 | k441, k443, z40, z41 | 6,553,808 |
+
+This excludes (9,10,10) in 15,219,312 checked actions using the size-independent lemma for larger minima. Together with the six (9,9,11) checks, the 13 necessary order-29 refutations total 22,231,142 actions. Since stabilization retains a losing invariant inside the original graph, extra vertices cannot yield an exception. Hence **30 ≤ f_conn(3) ≤ 39**. The first open total permits (9,9,12), (9,10,11) and (10,10,10).
 
 ## A product projection with an opposite row fixed
 
@@ -62,11 +70,11 @@ Use the same pivot row U[0] and distinguished A cop x = d. This time maximize th
 
 Both refinements below assume the earlier footprint exclusions for the chosen d. The Boolean large flag is equivalent to degree at least d+1, by the two families of cardinality clauses. Thus only minimum rows are required to have largest opposite intersection two. The Y′ enlargement on such rows comes only from identical rows, since no strictly smaller row exists. Statements excluding a witness for **all** minimum rows therefore hold also for Y′, and likewise for Z′.
 
-[Tight101.py](../sims/Tight101.py) takes d and a bit. Use bit one if some minimum row has a witnessing A cop x belonging to an opposite row meeting it twice. Choose that minimum row and witness as pivot. The first V row in the maximizing order then contains x. Indeed among all rows with two pivot hits the two hits may be put first, and x is the first column after the pivot. Bit zero excludes such incidences for every minimum row and witness on both sides. Case z40 excludes bit zero at d = 4.
+[Tight101.py](../sims/Tight101.py) takes d and a bit. Use bit one if some minimum row has a witnessing A cop x belonging to an opposite row meeting it twice. Choose that minimum row and witness as pivot. The first V row in the maximizing order then contains x. Indeed among all rows with two pivot hits the two hits may be put first, and x is the first column after the pivot. Bit zero excludes such incidences for every minimum row and witness on both sides. Cases z40 and z41 respectively exclude bits zero and one at d = 4. In particular z41 needs the global cap on the intersection sizes of minimum rows. This cap follows from k443 and the freedom to exchange the two ten-cores, without using either of the z cases.
 
 [Double101.py](../sims/Double101.py) gives an alternative split, taking d and a mode. Mode 0 excludes every minimum-to-minimum pair meeting twice. The first V row, meeting the minimum pivot twice, must then be large. Otherwise fix a pair of minimum rows meeting twice as U[0],V[0]. Mode 1 chooses the pair, orientation and witness x so that x belongs to V[0], whenever any such choice exists. Mode 2 forbids that incidence for every such pair in either orientation. In modes 1 and 2 put the two common points at 0,1. Fill out V[0] with d−2 consecutive points starting at x = d or x+1, respectively. Leave V[0] out of the row sort and restrict column comparisons to swaps preserving both pivots. The same maximizing-word argument proves these inequalities. In both refinements either orientation is available because the sources have equal size.
 
-For the balanced case the remaining searches can be reproduced for d = 3,4 with the basic arguments `Pivot101.py 10 10 d 2 2 d d 2` or with all branches of either refinement. The lower bound here uses only the cases in the receipt. In particular (9,10,10) has not yet been excluded. A satisfiable projection would require further work to construct an actual graph.
+The additional r31 receipt is a partial check of the alternative split. Neither it nor a direct degree-four t = 2 run is required. Supplementary refutations using different projections are recorded when available. They do not constitute independent review.
 
 ## Reproduction and limits
 
@@ -83,7 +91,16 @@ leanc -O3 -o check check.c
 python3 -c 'import oriented101 as o, frontier101 as f; o.model(13,13,4,positive=True); f.model(13,13,4,4,4,4,4,positive=True)'
 ~~~
 
-The three positive controls evaluate the generated clauses on the cyclic 39 example (357,810, 817,368 and 879,768 clauses respectively). For each desired TSV row use the generator_args as separate words before the CNF filename. For example
+The three positive controls evaluate the generated clauses on the cyclic 39 example (357,810, 817,368 and 879,768 clauses respectively). The [streaming replay driver](../sims/ReplayFrontier101.py) regenerates a case, checks both hashes, streams the proof to Lean and compares its counts against the TSV without storing the trace. To reproduce the new proof cases, run
+
+~~~bash
+python3 ReplayFrontier101.py h9d5 h9d6 h9d7
+python3 ReplayFrontier101.py p2b d3a q3b p4a q4b
+python3 ReplayFrontier101.py n29a2 k292 n29a3 k293 n29a4 k294
+python3 ReplayFrontier101.py q29d2 k331 k332 k441 k443 z40 z41
+~~~
+
+The earlier full2a base has its own linked receipt. The optional --inputs-only switch verifies formula generation without invoking a solver. To retain a trace instead, use the generator_args field as separate words before the CNF filename. For example
 
 ~~~bash
 python3 frontier101.py 10 9 3 2 4 3 4 q3b.cnf
