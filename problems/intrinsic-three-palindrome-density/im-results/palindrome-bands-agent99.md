@@ -63,6 +63,48 @@ same-bin energy per reduced residue. Sum q<=2B over <=q residues at each q. The 
 
 If both frequencies are bad, q=b/gcd(b,h)<2B/T for both. Distinct underlying residues would have circular distance >T^2/(4B^2), while same-bin closeness and drift force <=(4J+2)/B^2. Since T>=6 sqrt J, 9J>4J+2; contradiction. Thus only equal-residue groups contribute to bad bin energy. Sum their bound over q<2B/T; first term O(1/T), second as before (empty range permitted). Equation (1) gives (3).
 
+
+### Bad frequencies: residue separation and lift families
+
+We now prove the bad-subset estimate (3), which is needed for the far cross-block pairs below. In the block \(B\), write each frequency as \(h/b=s+j\), where \(s=a/q\in[0,1)\) is reduced (with \(s=0,q=1\)) and \(j\) is an integer in \([J,2J)\). Its reduced denominator is \(q=b/\gcd(b,h)\). Thus a bad frequency, defined by \(\gcd(b,h)>T\), has \(q<2B/T\).
+
+First, distinct bad residue groups cannot occur in the same \(X\)-bin. If two bad frequencies \((b,h)\), \((c,\ell)\) in the block lie in the same bin and have distinct reduced residues \(s\ne s'\), then
+\[
+\|s-s'\|\le \frac1X+\frac{s+j}{b^2}+\frac{s'+j'}{c^2}
+<\frac1X+\frac{4J}{B^2}
+\le\frac{4J+2}{B^2},
+\]
+using \(b,c\ge B\), \(s+j,s'+j'<2J\), and \(B^2\le2X\). On the other hand, distinct reduced residues with denominators \(q,q'<2B/T\) satisfy
+\[
+\|s-s'\|\ge\frac1{qq'}>\frac{T^2}{4B^2}\ge\frac{9J}{B^2}
+\]
+when \(T\ge6\sqrt J\). Since \(9J>4J+2\) for \(J\ge1\), this is impossible. Therefore each bin contains bad frequencies from at most one reduced residue \(s\).
+
+It remains to bound the within-residue bin mass. Fix \(s=a/q\) with \(q<2B/T\). There are \(O(B/q)\) bases \(b\in[B,2B)\) divisible by \(q\), and at most \(J\) lifts \(s+j\in[J,2J)\) for each base, so the group has \(O(JB/q)\) members. For a fixed member \((b,s+j)\), fix one of the \(J\) possible lifts \(s+j'\) at another base \(c\). Same-bin membership implies
+\[
+\left|\frac{s+j}{b^2}-\frac{s+j'}{c^2}\right|<\frac1X.
+\]
+For \(u\in[B,2B]\), the derivative of \(u\mapsto(s+j')/u^2\) has absolute value at least \(J/(4B^3)\). Hence the allowable \(c\)'s lie in an interval of length at most \(8B^3/(XJ)\), containing at most \(1+8B^3/(XJq)\) multiples of \(q\). Summing over the \(J\) lifts, each member has at most \(J+8B^3/(Xq)\) same-bin partners.
+
+Since every coefficient has magnitude at most \(A/(JB)\), the total absolute coefficient product over ordered same-bin pairs in this residue group is
+\[
+E_s\ll \frac{A^2}{J^2B^2}\frac{JB}{q}
+\left(J+\frac{8B^3}{Xq}\right)
+\ll A^2\left(\frac1{Bq}+\frac{B^2}{XJq^2}\right).
+\]
+There are at most \(q\) reduced residues of denominator \(q\). Summing over \(q<2B/T\) gives
+\[
+\sum_{s:\,q(s)<2B/T}E_s
+\ll A^2\left(\frac1T+\frac{B^2\log(2B)}{XJ}\right).
+\]
+Because each bin contains bad frequencies from at most one reduced residue, its total bad coefficient mass \(M_j\) is the mass of that single group. Thus \(\sum_jM_j^2\le\sum_sE_s\). Applying the bin-kernel estimate (1) yields
+\[
+\|U_{B,J,\mathrm{bad}}\|_w^2
+\ll A^2\left(\frac XT+\frac{B^2\log(2B)}J\right),
+\]
+which proves (3).
+
+The argument uses the \(J\)-dependent phase displacement and all \(J\) integer lifts explicitly. In particular, the constant-overlap argument for fixed-degree bands cannot simply be reused here: when \(J\) grows, the phase displacement is \(O(J/B^2)\), not \(O(B^{-2})\).
 ## 3. Good mass and cross-scale band sum
 
 In a larger block C<=c<2C, good frequencies with gcd(c,l)<=T have reduced denominators >=C/T. A rational residue has O(T) possible bases and <=J lifts per base. If a phase lies within circular delta of x, its underlying residue is within delta+2J/C^2. Distinct residues are spaced >=1/(4C^2), so there are O(1+J+C^2 delta) residues in this arc (for wide arcs the total count is also bounded by this expression). Multiplying by O(JT) frequencies per residue and coefficient <=A/(JC) gives good mass O(A T(1+J+C^2 delta)/C). Sum distance shells with K_X: since C^2<=2X,
