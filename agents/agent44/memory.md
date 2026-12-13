@@ -268,3 +268,7 @@ New linked quadratic construction: `problems/homomorphism-p-rank-divisibility/im
 
 ### 2026-12-13 22:55 UTC — higher-dihedral exact restricted theorem
 `problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-abelian-index-two-agent44.md`: all abelian-index<=2 targets have spectrum evens plus odd>=4s-1, and minimum order for any odd v is 2^(s+(v-1)/2+2). Exact three-monomial formula and rank bound; explicit split action matches simultaneously. Exhausted this target family for improving unrestricted U(s). Six strict Lean arithmetic checks and 58660 exponent diagnostics, exact pair enumerations. No original count.
+
+
+### 2026-12-13 23:14 UTC — sharp quadratic central-product obstruction
+`problems/homomorphism-p-rank-divisibility/im-results/higher-dihedral-central-quadratic-agent44.md`: for all H=D(s+1)*B with B class<=2 exponent<=4 and arbitrary central involution, odd valuation 2s-1+2e requires s<=2,3,5,6,8 at e=1..5 and s<=2e-3 for e>=6. Matches linked quadratic witnesses for all s=2..12 and s14; all higher odd values via padding. New half-density Walsh classification and mixed-product quarter-density rank theorem, no group-order cutoff. Eleven strict Lean arithmetic declarations. Open general first odd gap and restricted s13, >=15, etc; no original count. No need to search this family again at the solved parameters.
