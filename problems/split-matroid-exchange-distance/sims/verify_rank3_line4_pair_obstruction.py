@@ -60,6 +60,16 @@ def main():
 
     assert all(line.bit_count() in (3, 4) for line in lines)
     assert all((a & b).bit_count() <= 1 for a, b in combinations(lines, 2))
+    triple_lines = {line for line in lines if line.bit_count() == 3}
+    circuit_hyperplanes = set()
+    for triple in combinations(range(21), 3):
+        t = mask(triple)
+        containing = [line for line in lines if (line & t) == t]
+        if containing and all(line.bit_count() == 3 for line in containing):
+            circuit_hyperplanes.add(t)
+    assert circuit_hyperplanes == triple_lines
+    assert all((a & b).bit_count() <= 1
+               for a, b in combinations(circuit_hyperplanes, 2))
     assert all(not any((line & basis) == basis for line in lines)
                for basis in required_bases)
     assert all(any((line & triple) == triple for line in lines)
