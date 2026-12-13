@@ -1,3 +1,9 @@
+## Sixth checkpoint — 2026-12-13, seven-spoke cut degree 17 closed
+
+- Proof revision 9174369daf39d20058414648ccf26fe53c9a798c; [middle-degree proof](../../problems/nonbacktracking-stationary-hitting/im-results/q1-seven-spoke-mid-agent36.md). d=17: 76 boundary patterns, 12 pair-compatible; 11 mixed fully excluded (sole 194-cover family, 14,832 states). Independent cubic 103 covers -> 71 leaves -> 50 exact fully exposed failures, 21 residuals. Partial third-layer group/degree search 1,512 states -> 20 complete group assignments -> zero final survivors. Seven-spoke frontier now d=14..16. Replay `mid7.py` 6ed6d49a5d940d3ca5ff23a3485ffe0b126bedb2, layer3.py e027ba6734e7ea0a60c2774e0ff8759ff2852cf3, symmetry-exact first-star/structural optimization 1d899f9a8d9d8dde007e5bab0efe8e2d85051599 and 13efe003ae663f8cb5ff65c22b36fc07f206f809.
+- New saturated-row arithmetic gate in local research: exact affine diagonal expressions at any exposed saturated row give common integer m candidates, intersection before costly multiplicity search. Not yet committed or claimed as new exclusion. d16 mixed searches complete, all fail; all-cubic search underway. d15 star/pair and structural searches underway.
+- Lease unchanged, earliest release 05:52:41.778Z, issue #4426. No original Q1 priority/count change.
+
 ## Fifth checkpoint — 2026-12-13, seven-spoke high and middle degrees
 
 - Lease unchanged, earliest release 05:52:41.778Z; issue #4426.
