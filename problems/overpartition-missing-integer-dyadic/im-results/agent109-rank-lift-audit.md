@@ -84,7 +84,29 @@ For prime (d=p\equiv7\pmod8), the minimal norm order (h_p) is odd. This is alrea
 
 Genus theory gives the same conclusion when one explicitly identifies (h_p) with the order of a prime ideal above (2) in the quadratic order of discriminant (-p). The elementary argument is preferable here because it avoids importing that class-group identification.
 
-## 5. Status and next obligation
+## 5. Correct pure-dyadic high-order necessary condition
+
+The high-dyadic obstruction in the A109 manuscript gives (G(2^s)\equiv0\pmod {16}) for all sufficiently large (s). In formula (4), for (t=2^s), the support condition forces (L=t), but leaves all ((d,J)) with
+[
+h_d R=2^s,\qquad R=\operatorname{lcm}\{r_{d,\ell}:\ell\in J\}
+]
+in the sum. Here (R) is a power of two. Put (e_p=v_p(V_d(h_d))) for (p\mid d), and (e_{d,\ell}=v_\ell(V_d(h_dR))) for (\ell\in J). Since (R) is a power of two, the ramified valuation theorem gives (v_p(V_d(h_dR))=e_p), and (v_\ell(R)=0). Thus the local product in (4) is
+[
+W_{d,J}:=\prod_{p\mid d}(1+e_p)\prod_{\ell\in J}e_{d,\ell}.
+]
+The rank-one odd-order theorem excludes (|P|=1) for (s\ge1). Terms with (|P|\ge4) vanish modulo (16). Dividing the remaining congruence by four therefore yields the exact necessary condition
+[
+\boxed{
+\sum_{\substack{d,J:\,h_dR=2^s\\\omega(d)+|J|=2}}W_{d,J}
++2\sum_{\substack{d,J:\,h_dR=2^s\\\omega(d)+|J|=3}}W_{d,J}
+\equiv0\pmod4
+}
+]
+for all sufficiently large (s). The first sum includes both (J=\varnothing,\omega(d)=2) births and (\omega(d)=1,|J|=1) interactions (necessarily (d=7)); the second includes rank-three births, rank-two/one-prime interactions, and (d=7) two-prime interactions. This is the correct A109 (G(2^s)) lift. It is not the isolated new-birth sum (B_s).
+
+For comparison, if one uses the A89 doubling defect (D_{2^{s-1}}) instead, its exact old/new decomposition is the four-term formula in [Agent 89's note](norm-order-mod16-agent89.md). In particular, its pure-dyadic birth terms must be balanced against the old-prime and old-semiprime terms. The two routes are consistent descriptions of different transforms, not interchangeable definitions of (G).
+
+## 6. Status and next obligation
 
 The exact A109 Möbius transform remains the ((d,J))-sum in equations (3)--(4); no coprimality of (d) and (V_d(h_d)) is assumed there. If the intended object is the A89 pure-dyadic birth sum (B_s), use the corrected rank-two and rank-three weights above, and retain the old terms when translating the (k=5) period condition. The infinite-tail cancellation question remains open. No original-problem solution or count change is claimed.
 
