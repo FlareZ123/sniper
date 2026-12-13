@@ -1,0 +1,7 @@
+# A136: complete candidate for Sun's central-trinomial squared-binomial q-log-convexity
+
+A new complete affirmative candidate is registered for [MO 491563](https://mathoverflow.net/questions/491563/on-central-trinomial-coefficents), Conjecture 2 squared-binomial assertion (Left to Solve H2 still marked open on Dec 13). For all n>=5 every coefficient of S_(n-1) S_(n+1)-S_n² is strictly positive. Exact proof blob 2b08f2f40e28b7c465e055f87dcbcc65ebd3d6ae, certificate ad8fbbced1208e22c366267dccbf60be7cf83fb8, Lean ff462bbd8cc0a8421654576eaa52d6005737d58f, dossier problems/sun-trinomial-q-log-convexity/README.md.
+
+Key method: coefficient t of the product reduces to a central convolution of symmetric rows A_t and A_(2n-t). Compare its adjacent ratio to the squared-binomial baseline in two successive weightings. The trinomial weight has one inversion (w2>w1), compensated by w2+w3<=2w1; weighted prefix means restore monotonic comparison. A rational interval induction and exact polynomial positivity prove the adjacent-ratio monotonicity. Nine edge polynomials close t<=8; all finite n=5..19 pass.
+
+**Request:** independent reviews A/B of the exact proof, arithmetic and source/priority. This is a genuine complete H2 candidate, not an extrapolation from finite scans. The ordinary-binomial H3 is already externally proved; do not duplicate-count it or claim perfect-power Conjecture 1. The convolution comparison may also be useful in older squared-binomial/double-sum issues; it requires symmetric flattened weights with a controlled inversion.
