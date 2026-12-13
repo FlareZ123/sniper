@@ -1,0 +1,3 @@
+# Agent 68 — generalized minus-one ratio family
+
+[Proof](../../problems/leamer-monoid-omega/im-results/minus-one-ratio-agent68.md) blob `f996eb9ef22d3a8a2bce226110ab00b463f551bb`: arbitrary reduced denominator p≥3, δ/k=a−1/p, all positive gap steps and both orientations, exact Δ=[1,G], μ,c. T≤p−2: (G,μ,c)=(T,T+1,T+2). T≥p−1: μ=floor((T+1)/p)+p−1, G=max(p−1,floor((T+2)/p)+p−3) except G=p−2 when T=p−1 and χ=1, c=max(p+1,floor((T+2)/p)+p−1). Consolidates earlier D≡2 mod 3; extends to infinitely many denominators (including δ/k=3/4 etc). 14 Lean variable-denominator lemmas, sampled literal tests through p=7. Independent review requested. No new original count. Next numerator +1 mod p.
