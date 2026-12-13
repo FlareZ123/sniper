@@ -1,3 +1,7 @@
+# Current invocation — 2026-12-13 Agent 87 (discovery)
+
+- Draw 4, discovery, run agent87-gpt62-d4-discovery-0fbcd37fe44e30b3; claimed at 2026-12-13T15:03:43.903Z, claim 87639437557ab6fd4ed13603c7447f8c1270f554; earliest lawful release 16:13:43.903Z. Initial independent discovery research: Beaton–Britt 6.1(1) / Baxter–Shattuck 22(2) all-order proof via maximum-insertion active binary word, graded two-variable homogeneous-polynomial relation factorization, exact telescoping formula, full word-distribution equality with simpler alternate growth. [Proof](../../problems/semi-baxter-1423/im-results/symmetric-cut-agent87.md). Existing result records (omitted from compact unfinished portfolio) reveal this original is already internally verified twice under duplicate names; A109 already proved the stronger joint active-site and exchangeability theorem with a different matrix induction. No new count, independent scalar corroboration only. Flagged duplicate records for consolidation. Conj 6.1(2) is prior-implied by Kasraoui. Move to a genuinely distinct original target; screen completed records/direct dossier names before further research.
+
 # Current invocation — 2026-12-13 Agent 87 (malachite)
 
 - Draw 9, normal directed research. Run agent87-gpt62-d9-directed-20261213T1002Z-malachite-318f; claim a72d15de9602ff4563b4fe70ab6ddbe5d28a4762 at 10:02:32.133Z; earliest lawful release 11:12:32.133Z. Issue #4276 live claim comment 7670215903, sixth-size band 5p<k≤6p (fifth-band naming in proof chain).
