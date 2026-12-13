@@ -74,7 +74,16 @@ Both refinements below assume the earlier footprint exclusions for the chosen d.
 
 [Double101.py](../sims/Double101.py) gives an alternative split, taking d and a mode. Mode 0 excludes every minimum-to-minimum pair meeting twice. The first V row, meeting the minimum pivot twice, must then be large. Otherwise fix a pair of minimum rows meeting twice as U[0],V[0]. Mode 1 chooses the pair, orientation and witness x so that x belongs to V[0], whenever any such choice exists. Mode 2 forbids that incidence for every such pair in either orientation. In modes 1 and 2 put the two common points at 0,1. Fill out V[0] with d−2 consecutive points starting at x = d or x+1, respectively. Leave V[0] out of the row sort and restrict column comparisons to swaps preserving both pivots. The same maximizing-word argument proves these inequalities. In both refinements either orientation is available because the sources have equal size.
 
-The additional r31 receipt is a partial check of the alternative split. Neither it nor a direct degree-four t = 2 run is required. Supplementary refutations using different projections are recorded when available. They do not constitute independent review.
+The r31, r32 and r41 receipts are partial checks of the alternative split. Neither these checks nor a direct degree-four t = 2 run is required. Supplementary refutations using different projections do not constitute independent review.
+
+## First constraints at order 30
+
+For (9,9,12) let m again be the least degree between the nines and l the least from the remaining core into either nine. Two further checks in the receipt use the product projection without any footprint restriction or earlier size-specific cut.
+
+* m30a2 excludes m = 2 outright (486,277 actions).
+* m30a4 excludes m = 4 **when l ≥ 4** (2,386,646 actions). Indeed choose the source and target nines attaining m, with row and column minima four between them. The twelve-source rows have minimum at least four into the chosen target. The column bound into the twelve remains two.
+
+Thus if both minima are at least four, l = 4 and m ≥ 5 by the size-independent lemma. The cases m = 3 and l ≤ 3 are not resolved here. Neither this partial reduction nor the alternative checks change the endpoint 30.
 
 ## Reproduction and limits
 
