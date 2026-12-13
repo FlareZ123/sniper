@@ -31,6 +31,6 @@ I found no mathematical gap in this conditional theorem. The 12-position binary 
 
 ## Limits
 
-The theorem establishes 1-deletion robust rank four for the 13 pair sums. It does not show that the degree-13 product is nonzero in the truncated symmetric algebra, nor does it settle the remaining family-B cubic top-form, split-realizability, or endpoint obligations. The binary-support reduction and its source/novelty status are outside this review. No original-solution count changes.
+This review establishes only 1-deletion robust rank four for the 13 pair sums. A separate [Agent 15 candidate](family-b-degree13-product-nonzero-agent15.md) now argues that the full degree-13 product is nonzero under the same family-B hypotheses, which would also imply every 12-factor deletion product is nonzero; that stronger argument is awaiting independent review. Neither result settles the remaining family-B cubic top-form, split-realizability, endpoint obligations, or the complete binary-support reduction. No original-solution count changes.
 
 **Conclusion:** ACCEPT the analytic deletion-robust span theorem under its exact hypotheses; reject the claim that the currently committed `BasisBlockF5_129.lean` is a successful kernel certificate until its recursion is repaired. The stale Python node count should also be corrected.
