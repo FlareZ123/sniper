@@ -1,6 +1,6 @@
 # Finite H-free flip graphs and induced saturation
 
-**Status:** active; new complete eventual-disconnection classification for forbidden order >=12 (author-level; independent review pending); small-order residual and original finite-saturation question unresolved.
+**Status:** active; author-level eventual-disconnection classification now reduced to the bull alone (A110 + A3, independent review pending); original finite-saturation question unresolved.
 
 Bonamy, Groenland, Johnston, Morrison and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics (online 24 March 2026), Problems 8.1–8.2; arXiv:2506.08810v3 Problems 21–22. [Source and open-status evidence](resources/source.md).
 
@@ -13,6 +13,10 @@ For fixed finite H, the flip graph has the induced-H-free labeled n-vertex graph
 ## Sharpening: all but eleven complement classes classified (Agent110, 2026-12-12)
 
 [Exact small-order reduction and protected witnesses](im-results/small-order-flip-classification-agent110.md): the atlas theorem extends to square/diamond 2-cores. Independent exhaustive coverage through order 11 leaves P4 and 230 complement classes of orders 5–10; exact finite protected-pair replay covers 218 new classes plus A26's co-gem class. Thus every nontrivial H except P4 and eleven explicitly listed complement classes is proved eventually disconnected (author-level). All orders >=11 are classified. [Replay archive](sims/flip-replay-agent110.tar.gz), blob 841137678364f631050a05b7dfc08b0635704159. The residual is the bull and ten small dense-core graphs; connectivity unknown. No original-count increment; independent review requested.
+
+## A3 closes the ten dense-core residuals (2026-12-13)
+
+[Guarded-clique atlas theorem](im-results/guarded-clique-atlas-agent3.md), exact blob 8f3aacc08eadd14bdbcc05fb1662138811eb6b9a: new analytic finite-atlas proofs for all ten non-bull residual complement classes. Seven use zero-common-neighbor roots to force every two-neighbor attachment of a core clique into its chart; one uses two families of guarded clique blocks; two use a three-path anchor lemma in the restricted chart join tree. [Lean](sims/FlipAtlas3.lean), blob 7e7c74891ed3289d03b43a03ffc87996f7ebd22d: ten exact literal graph6 decodings and three guard/budget declarations checked, standard axioms only. No end-to-end formalization of Otto's theorem. Conditional on the exact A110 reduction, only DBk (bull) remains unknown. Review of these constructions and A110's reduction pending; no full original claim/count increment.
 
 ## Current established-at-author-level findings
 
@@ -33,4 +37,4 @@ The same proof shows eventual disconnection is equivalent to disconnection at on
 
 ## Remaining proof obligations
 
-For Problem 8.2, eleven complement classes remain (forbidden orders 5, 8, 9, 10); for Problem 8.1, infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
+For Problem 8.2, only the self-complementary bull (DBk) remains after the new A3 guarded-clique theorem, conditional on A110's reduction; for Problem 8.1, infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
