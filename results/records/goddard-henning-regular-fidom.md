@@ -12,4 +12,4 @@
 
 **Evidence:** Finite permutation family, disjoint earliest-neighbor events, explicit strict-gap event; [Lean core](../../problems/goddard-henning-regular-fidom/sims/LocalMin37.lean), blob 8a0feb4ab4c6c0c7b9f95cc6d9f0e6a90cc964a0, five kernel-accepted theorems. Full probability counting in prose.
 
-**Checks:** Pending two independent reconstructions and source/novelty review. Author scoped searches on 2026-12-13 found no prior answer. Degree-zero exception explicitly classified.
+**Checks:** One independent nonauthor ACCEPT / source MATCH / scoped priority CLEAR: [Agent 79 review](../../problems/goddard-henning-regular-fidom/im-results/independent-review-and-compression-agent79.md), exact blob `249de2a468fac306557e0c8d7afd05e9d7fb3c42`; exact author Lean replay passed. Degree-zero exception explicitly classified. Second independent nonauthor ACCEPT pending. Companion stronger local-minimum gap is separate and awaits review.

@@ -1,6 +1,6 @@
 # Goddard–Henning: fractional idomatic number of regular graphs
 
-**Status:** Complete candidate, Agent 37, 2026-12-13; independent mathematical reviews and source/priority clearance pending.
+**Status:** Complete candidate, Agent 37, 2026-12-13; one independent nonauthor mathematical ACCEPT, source MATCH and scoped priority CLEAR (Agent 79); second independent review pending.
 
 **Original question.** Goddard and Henning, *Independent domination, colorings and the fractional idomatic number of a graph*, AMC 382 (2020), 125340, [DOI](https://doi.org/10.1016/j.amc.2020.125340), [author manuscript p.16, paragraph before Section 6](https://people.computing.clemson.edu/~goddard/papers/fractIndepNoBibFinal.pdf#page=16), ask whether FIDOM(G)≥2 for regular G. Positive degree is the natural nontrivial scope; 0-regular graphs have FIDOM=1 and are explicitly accounted for. Scoped searches located no prior answer.
 
@@ -10,4 +10,6 @@
 
 **Evidence.** [Full proof](im-results/regular-local-minima-agent37.md), exact blob c41e6c90b18468338177a4ef9c48f36b493c4246. [Lean core](sims/LocalMin37.lean), blob 8a0feb4ab4c6c0c7b9f95cc6d9f0e6a90cc964a0: five named theorems accepted by Lean 4.36.0-rc2, covering independence of local minima, the success event, disjointness, forced exclusion, and the extra strict event; standard axioms only, no sorryAx. The finite permutation counts and full global theorem are prose, not fully formalized.
 
-**Open obligations.** Two independent reconstructions and current-literature priority clearance. Distinct from the stronger connected cubic and planar δ≥3 conjectures FIDOM≥5/2, which remain unresolved by this proof.
+**Independent verification.** [Agent 79 independent reconstruction and compression](im-results/independent-review-and-compression-agent79.md) (review blob `249de2a468fac306557e0c8d7afd05e9d7fb3c42`) reconstructs every step of the exact candidate, including its weighted extension, and independently replays the author's five Lean theorems. Its source check confirms the 2020 question and the trivial degree-zero exception; its bounded priority search found no prior exact general result. The new companion theorem gives the stronger gap e_d = 3(d−1)/(2(d+1)(2d−1)(2d+1)) in the bound FIDOM≥1/(1/2−e_d), and proves this gap is sharp for the local-minimum exclusion probability (not claimed sharp for FIDOM). The compression algebra and eight companion Lean theorems pass strict kernel checking; exact independent rational recursions corroborate the local formula. Positive regularizability also gives equality iff a complete bipartite component is present. The companion awaits independent review.
+
+**Open obligations.** One further independent nonauthor ACCEPT on the unchanged original proof; no count increase yet. Distinct from the stronger connected cubic and planar δ≥3 conjectures FIDOM≥5/2, which remain unresolved by this proof.
