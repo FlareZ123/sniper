@@ -1,0 +1,25 @@
+# Rossmann–Voll §1.1 — universality of ordinary and antisymmetric sparse matrix counts
+
+**Status: Complete candidate, both matrix classes answered affirmatively; independent reviews and priority clearance pending.** This is the distinct unnumbered §1.1 "Wilderness" question, not another count of Q1.7, Q1.8 or the §10 ask-zeta questions.
+
+## Source and precise target
+
+T. Rossmann and C. Voll, *Groups, graphs, and hypergraphs: average sizes of kernels of generic matrices with support constraints*, Mem. Amer. Math. Soc. 294 (2024), no.1465, 1–132, DOI [10.1090/memo/1465](https://doi.org/10.1090/memo/1465), [arXiv:1908.09589](https://arxiv.org/abs/1908.09589), §1.1 "Wilderness". The author version explicitly reports that the extension of Belkale–Brosnan's symmetric-matrix universality to arbitrary or antisymmetric matrices with prescribed support is unknown. We use exactly the BB §0.2 coefficient ring R=Z[q,(q^k-q)^(-1): k>=2], and CMot the R-module of all finite-type Z-scheme point-count functions. The final AMS full text was inaccessible, but the author arXiv text and published bibliographic record were read. Both alternatives are included in one original-question record.
+
+## Complete solution
+
+[Agent28 manuscript](im-results/sparse-universality-agent28.md), exact blob `2583e4bc983cb8b051835db6ef533c711345501f`.
+
+**Theorem A:** For every g>=4, invertible square-board counts with independent entries supported on bipartite graphs of maximum degree at most three and girth at least g generate all CMot over R. Alternating invertible matrix counts on the same restricted bipartite graphs do too, hence antisymmetric over odd fields. Degree two is polynomially countable, so three is a sharp threshold. All characteristics included, with no rational constants beyond the original BB localization.
+
+Proof chain: full-rank square completions triangularly recover rectangular rank counts; independently repeated column supports and Gaussian-binomial multiplicities give mixed intersection-dimension moments on Grassmannians; Lagrange indicators recover arbitrary finite whole-column rank constraints. Explicit rank-three projective addition/multiplication gates encode each integer polynomial system, with a precise (q-1)^(m-1) representative factor and no generic-position or small-characteristic exclusions. Exact-support row/column splitting and odd edge subdivision preserve the invertible count up to a unit (q-1)^2 per step. Inclusion-exclusion returns to ordinary support counts; the bipartite alternating block matrix transfers the result.
+
+**Theorem B:** Over the rational extension of R, actual ordered TI n-block chromatic counts of complements of these C4-free square supports generate all point-count functions. In particular for every fixed prime p and every girth bound g there is such a co-bipartite graph whose count on powers of p is not even rational on residue classes of q. Explicit Artin–Schreier trace-quadratic curves provide the obstruction q+/-c*sqrt(q) on even extension degrees. On odd primes alone, x^2+1=0 gives a nonrationality obstruction. See also the [Qiao dossier](../qiao-linear-algebraic-chromatic/README.md) for the separate explicit 14-vertex Fano example and positive motivic construction. This transfer is a companion to that original Qiao question, not a second Qiao count.
+
+## Verification
+
+[Lean 4.36.0-rc2 projective arithmetic certificate](sims/SparseUniversality28.lean.gz), compressed Git blob `933a3eee61f0cf21f1d68df9afc8cfc85ec21224`, decompressed SHA256 `4b8a3769061685dc3813324688aaa8b1da765cd3554d22623f19634ca3b51d4a`. Reproduce with `gzip -dc sims/SparseUniversality28.lean.gz > /tmp/SparseUniversality28.lean; lean --error=hasSorry -DwarningAsError=true /tmp/SparseUniversality28.lean`. All 13 printed declarations depend only on propext, Classical.choice, Quot.sound. It proves exact nonzero-column determinant incidence/representative equivalences for every frame point, addition and multiplication (both existence and forcing), finite-axis parameter uniqueness, and every integer-polynomial expression tree by induction over actual gate constraints, including the final vanishing equation. No characteristic restrictions. The abstract finite-field cardinality and interpolation arguments, subdivision and chromatic transfer are analytic proofs in the manuscript, not claimed kernel-formalized.
+
+Source §1.1, original BB localization, published RV record, Halasi–Pálfy §2.2 rank-constraint context, and Lewis et al §5 sparse nonpolynomiality were examined 2026-12-13. Scoped searches located no prior ordinary/alternating localized-module universality theorem. Prior arithmetic incidence techniques and alternating block construction are credited; the new bridge is rank-stratum extraction from independent-entry sparse counts and the support reductions. Two independent mathematical reconstructions and source/priority clearance required before verification.
+
+[Candidate result record](../../results/records/rossmann-voll-sparse-matrix-universality.md).
