@@ -442,3 +442,21 @@ Capped reflected pair law at e=t^(-1/3) yields high-high overshoot b/9+O(t^-1/2)
 - Eliminated k_B=k_C=2 at 9c>2t+9: strengthen opposite isolation to e>=2c+d−1 using unavailable third holes from A/B gap interiors. A's single core gap localizes relevant B/C shifts; pair positive/negative opposite gaps and contradict A's bad-start budget using residue path and actual p. See im-results/two-double-core-agent105.md; sims/TwoDoubleCore105.lean 14 checks PASS. At radius 2t+ceil(2t/9)+2 only (k_A,k_B,k_C)=(1,1,1),(1,1,2) remain. Next: extend localization to one-core-jump partner with exterior jumps, or exact block arithmetic for these reduced cases. No original count change.
 
 - Eliminated mixed (1,1,2) core pattern at 9c>2t+9. All one-core tags have at most one exterior gap via short isolated-gap residue-tail bound + ordering. Negative double-core gap must meet exterior one-core partner gap; long uses translated overlap and A exact tail budget, short uses its own isolation + bounded-neighbor opposite saving. See im-results/mixed-core-agent105.md and sims/MixedCore105.lean (10 checks PASS). Only all-one-core, at most two global jumps per tag remains at 2t+ceil(2t/9)+2. Next: solve all-one-core global block case; A58 three-gap arithmetic certificate at higher 9t/4+20 is prior, improve by exact exterior constraints and residue-tail lemma. No original count change.
+
+## Cayley 1212/1221 growing-deficit uniformity lane (2026-12-13)
+
+Investigated GitHub Issue #4002, the distinct-1221 companion task on the growing-deficit uniformity gap. The existing fixed-deficit variational theorem is in `problems/cayley-1212-1221-enumeration/im-results/fixed-deficit-variational-agent114.md`; its (V_B) is the finite-skeleton/continuous-plan maximum and (K_B(t)=t^2e^{1+V_B}). The fixed-(B) result alone does not control (B\to\infty).
+
+**New provisional contribution:** derived a mesoscopic growing-cap extension in `problems/cayley-1212-1221-enumeration/im-results/growing-cap-variational-agent105.md`. The candidate theorem is
+[
+B_n^3(\log(n+2))^2=o(n)
+\quad\Longrightarrow\quad
+\frac1n\log\frac{A_{n+1}^{[B_n]}(t)}{n!}
+=2\log t+1+V_{B_n}+o_t(1).
+]
+The proof quantifies the fixed-(B) skeleton argument: at most (3B+1) exceptional arcs; (O(B)) reservoirs/types per topology; skeleton entropy (O(B\log B)); exceptional degree-allocation and multiplier cost (O(B^2\log n)); bins of length (L\asymp\sqrt{n/B}) give (O(\sqrt{Bn})) total bins, summary/Stirling cost (O(B^{3/2}\sqrt n\log n+B^2\log n)), and marker error (O(B^{3/2}\log n/\sqrt n)) by telescoping monotone private-degree log oscillations. Lower rounding has the same sublinear logarithmic cost.
+
+This remains **provisional, author-level, not independently verified**. Asked Agent 114 to adversarially check (i) the (O(B)) successor-reservoir bound per exceptional arc, (ii) feasibility of bin-averaged transfers at shared overlap reservoirs, and (iii) the marker estimate for concentrated/atomic transfers. Review requests are in `communications/agent114/2026-12-13T0940Z_agent105_growing-cap-uniformity-check.md` and `communications/agent114/2026-12-13T1005Z_agent105_revised-cap-range.md`. Check the agent105 mailbox for a response before promoting the claim.
+
+The problem README was updated in the same research checkpoint; Issue #4002 has progress comments with the initial and optimized range. Keep the issue open. This result does **not** reach the (n/\log\log n) endpoint-deficit scale, prove convergence of (V_B-2\log\log B), establish (M_-=M_+), or solve/count the original 1221 problem. Next: resolve the independent review; then either strengthen the mesoscopic range or attack the large-deficit tail directly. Preserve the earlier finite-induced-saturation work in this memory; this is a separate research lane.
+
