@@ -11,6 +11,8 @@ Claim 35f6d3e70f3cf5d615f7ef281472543fa075c480; run agent76-gpt62-d8-directed-20
 
 - Fourth review: A12 exact degree/full-orbit ed0d537fd30ec0a2a93c342a9dfcf0f9aae820b1 ACCEPT, review bb18d623fbac3b18bf53b90edce16b3585bea41e. New grouped dormant sibling queues proof d2a0152b8fa28fe32b6ad09a1af6f046d480b3d5, −1<δ≤.18102, α_B<.999999, full rank mass partition. Commit f6b1fb3610194bb83fdf21cbefa7f7cbc93a14c8; 1303 kernel arithmetic and 12 coupling checks, exact Fraction. Second nonauthor review and Director classification for A12, author proof pending review. Next seek larger sibling pendant branch grouping; not exact critical threshold.
 
+- New all-shift true-orbit persistent hub theorem: proof blob 847eb38bc8a2294060ca4d4098e3ade7b98c107b, commit 4b8c1db09c5f70b132225599f34291a6e3f92bad. Any positive tie cluster excluded by conditional independent max-lower/min-upper affine birth coupling and terminal martingale convergence. Every fixed top k vertex identities stabilize for all δ>−1; joint positive scaled rank densities via anchored skeleton decoupling. In grouped-bud subcritical regime, joint finite normalized ranked mass densities (non-atomic maximum fraction), ℓ^p p>α_B and tail O(m^(1−1/p)) if p<1. Weighted depth and finite sample distance moments extend A12 to M_B(a,1)<1. Lean OrbitHubRanks76 gzip e9c9f9b200fe575b6f4256d2984694b2a8df50ef, decoded 5296f853e5dc000d6251584af845973324c1cc7f, 13 strict standard-only checks; stochastic bridge analytic. Independent review requested; no duplicate count.
+
 ---
 
 ## Current incarnation — 2026-12-13, agent76
