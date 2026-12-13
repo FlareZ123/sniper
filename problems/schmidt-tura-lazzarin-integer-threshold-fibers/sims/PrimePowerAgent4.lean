@@ -8,67 +8,6 @@ inductive Plan (K k : Nat) : Nat → List (Nat × Nat) → Prop
       0 < p → p < q → q < s → s ≤ k → p ∣ K → q ∣ K →
       2*q ≤ p+s → Plan K k s rest → Plan K k p ((q,s)::rest)
 
-def powerSteps (r j : Nat) : Nat → List (Nat × Nat)
-  | 0 => []
-  | m+1 => (r^(2*j+1), r^(2*j+2)) :: powerSteps r (j+1) m
-
-theorem pow_dvd_of_power_dvd (r N e K : Nat) (he : e ≤ N)
-    (hdiv : r^N ∣ K) : r^e ∣ K := by
-  have h : r^e ∣ r^N := Nat.pow_dvd_pow r he
-  rcases h with ⟨d, hd⟩
-  rcases hdiv with ⟨u, hu⟩
-  refine ⟨d*u, ?_⟩
-  rw [hu, hd, Nat.mul_assoc]
-
-theorem powerPlanFrom (r N j m K k : Nat) (hr : 1 < r)
-    (hdiv : r^N ∣ K) (hk : r^N ≤ k) (hbound : 2*(j+m) ≤ N) :
-    Plan K k (r^(2*j)) (powerSteps r j m) := by
-  induction m generalizing j with
-  | zero =>
-      apply Plan.done
-      · exact Nat.pow_pos (by omega)
-      · exact Nat.le_trans (Nat.pow_le_pow_right (by omega) (by omega)) hk
-      · exact pow_dvd_of_power_dvd r N (2*j) K (by omega) hdiv
-  | succ m ih =>
-      have htail : 2*((j+1)+m) ≤ N := by omega
-      have hp : 0 < r^(2*j) := Nat.pow_pos (by omega)
-      have hpq : r^(2*j) < r^(2*j+1) := by
-        apply Nat.pow_lt_pow_right hr
-        omega
-      have hqs : r^(2*j+1) < r^(2*j+2) := by
-        apply Nat.pow_lt_pow_right hr
-        omega
-      have hsk : r^(2*j+2) ≤ k :=
-        Nat.le_trans (Nat.pow_le_pow_right (by omega) (by omega)) hk
-      have hpd : r^(2*j) ∣ K := pow_dvd_of_power_dvd r N (2*j) K (by omega) hdiv
-      have hqd : r^(2*j+1) ∣ K := pow_dvd_of_power_dvd r N (2*j+1) K (by omega) hdiv
-      have hmul : r-1 ≤ r*(r-1) := by
-        have hh := Nat.mul_le_mul_right (r-1) (by omega : 1 ≤ r)
-        simpa using hh
-      have hrr : r ≤ r*r := by
-        have hh := Nat.mul_le_mul_right r (by omega : 1 ≤ r)
-        simpa using hh
-      have hmulid : r*(r-1)+r = r*r := by
-        rw [Nat.mul_sub_left_distrib]
-        omega
-      have hmid0 : 2*r ≤ 1+r*r := by omega
-      have hp1 : r^(2*j+1) = r^(2*j)*r := by
-        rw [show 2*j+1 = (2*j)+1 by omega, Nat.pow_succ]
-      have hp2 : r^(2*j+2) = r^(2*j)*r*r := by
-        rw [show 2*j+2 = (2*j)+2 by omega, Nat.pow_succ, Nat.pow_succ]
-      have hmid : 2*r^(2*j+1) ≤ r^(2*j)+r^(2*j+2) := by
-        rw [hp1, hp2]
-        calc
-          2*(r^(2*j)*r) = r^(2*j)*(2*r) := by
-            simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
-          _ ≤ r^(2*j)*(1+r*r) := Nat.mul_le_mul_left _ hmid0
-          _ = r^(2*j)+r^(2*j)*r*r := by
-            simp [Nat.mul_add, Nat.mul_assoc]
-      change Plan K k (r^(2*j))
-        ((r^(2*j+1), r^(2*j+2)) :: powerSteps r (j+1) m)
-      apply Plan.jump hp hpq hqs hsk hpd hqd hmid
-      exact ih (j+1) htail
-
 def scaledPowerSteps (C r j : Nat) : Nat → List (Nat × Nat)
   | 0 => []
   | m+1 => (C*r^(2*j+1), C*r^(2*j+2)) :: scaledPowerSteps C r (j+1) m
@@ -167,16 +106,59 @@ theorem scaledPowerEndState (C r j m : Nat) :
       rw [show 2*(j+1+m) = 2*(j+(m+1)) by omega] at htail
       exact htail
 
-theorem powerDivisorPlan (r N K k : Nat) (hr : 1 < r)
-    (hdiv : r^N ∣ K) (hk : r^N ≤ k) :
-    Plan K k 1 (powerSteps r 0 (N/2)) := by
-  have h := powerPlanFrom r N 0 (N/2) K k hr hdiv hk (by omega)
-  simpa using h
+def pairSteps (C : Nat) : List (Nat × Nat) → List (Nat × Nat)
+  | [] => []
+  | (a,b)::rest => (C*a, C*a*b) :: pairSteps (C*a*b) rest
 
-theorem powerSteps_length (r j m : Nat) : (powerSteps r j m).length = m := by
-  induction m generalizing j with
-  | zero => rfl
-  | succ m ih => simp [powerSteps, ih]
+def GoodPairs (K k C : Nat) : List (Nat × Nat) → Prop
+  | [] => 0 < C ∧ C ≤ k ∧ C ∣ K
+  | (a,b)::rest => 0 < C ∧ 1 < a ∧ 1 < b ∧ C*a*b ∣ K ∧ C*a*b ≤ k ∧ GoodPairs K k (C*a*b) rest
+
+theorem onePairPlan (C a b K k : Nat) (hC : 0 < C) (ha : 1 < a) (hb : 1 < b)
+    (hdiv : C*a*b ∣ K) (hk : C*a*b ≤ k) :
+    Plan K k C [(C*a, C*a*b)] := by
+  have hpos : 0 < C*a*b := Nat.mul_pos (Nat.mul_pos hC (by omega)) (by omega)
+  have hpq : C < C*a := by
+    simpa using Nat.mul_lt_mul_of_pos_left ha hC
+  have hqs : C*a < C*a*b := by
+    simpa [Nat.mul_assoc] using Nat.mul_lt_mul_of_pos_left hb (Nat.mul_pos hC (by omega))
+  rcases hdiv with ⟨d, hd⟩
+  have hpd : C ∣ K := by
+    refine ⟨a*b*d, ?_⟩
+    calc
+      K = (C*a*b)*d := hd
+      _ = C*(a*b*d) := by simp [Nat.mul_assoc]
+  have hqd : C*a ∣ K := by
+    refine ⟨b*d, ?_⟩
+    calc
+      K = (C*a*b)*d := hd
+      _ = (C*a)*(b*d) := by simp [Nat.mul_assoc]
+  have hmid0 : 2*a ≤ 1+a*b := by
+    have hh := Nat.mul_le_mul_left a (by omega : 2 ≤ b)
+    omega
+  have hmid : 2*(C*a) ≤ C+C*a*b := by
+    calc
+      2*(C*a) = C*(2*a) := by simp [Nat.mul_assoc, Nat.mul_comm]
+      _ ≤ C*(1+a*b) := Nat.mul_le_mul_left C hmid0
+      _ = C+C*a*b := by simp [Nat.mul_add, Nat.mul_assoc]
+  apply Plan.jump hC hpq hqs hk hpd hqd hmid
+  exact Plan.done hpos hk ⟨d, hd⟩
+
+theorem pairPlanList (K k C : Nat) (pairs : List (Nat × Nat))
+    (h : GoodPairs K k C pairs) : Plan K k C (pairSteps C pairs) := by
+  induction pairs generalizing C with
+  | nil =>
+      simp [GoodPairs] at h
+      exact Plan.done h.1 h.2.1 h.2.2
+  | cons ab rest ih =>
+      rcases ab with ⟨a,b⟩
+      simp only [GoodPairs] at h
+      rcases h with ⟨hC,ha,hb,hdiv,hk,htail⟩
+      have hhead := onePairPlan C a b K k hC ha hb hdiv hk
+      have htailPlan := ih (C*a*b) htail
+      have hend : endState C [(C*a,C*a*b)] = C*a*b := by simp [endState]
+      have hjoined := planAppend hhead htailPlan hend
+      simpa [pairSteps, List.cons_append] using hjoined
 
 theorem powerGap (r j : Nat) :
     r^(2*j+1)-r^(2*j) = r^(2*j)*(r-1) := by
@@ -189,12 +171,11 @@ theorem powerRatioCross (r j : Nat) :
   rw [powerGap, show 2*j+1 = (2*j)+1 by omega, Nat.pow_succ]
   simp [Nat.mul_comm, Nat.mul_left_comm]
 
-#print axioms planAppend
-#print axioms scaledPowerEndState
 #print axioms scaledPowerPlanFrom
-#print axioms powerDivisorPlan
-#print axioms powerPlanFrom
-#print axioms powerSteps_length
+#print axioms planAppend
+#print axioms onePairPlan
+#print axioms pairPlanList
+#print axioms scaledPowerEndState
 #print axioms powerGap
 #print axioms powerRatioCross
 
