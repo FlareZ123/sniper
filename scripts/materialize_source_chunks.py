@@ -62,8 +62,12 @@ def load_page(path):
     return (rev, name, blob, size, total, index, data, raw)
 
 
-def assemble(paths, *, max_files=4):
-    """Validate every page and full Git blob; module audits may select up to eight files."""
+def assemble(paths, *, max_files=4, gzip_paths=()):
+    """Validate every page and full Git blob; exact module requests may opt in to gzip archives."""
+    gzip_paths = frozenset(gzip_paths)
+    if any(not isinstance(p, str) or not PATH.fullmatch(p) or not p.endswith(".lean.gz")
+           for p in gzip_paths):
+        raise ValueError("invalid explicit gzip source path")
     if type(max_files) is not int or not 1 <= max_files <= 8:
         raise ValueError("invalid source file limit")
     if not 1 <= len(paths) <= MAX_PAGES:
@@ -80,6 +84,8 @@ def assemble(paths, *, max_files=4):
         group["pages"][index] = (data, raw)
     if not 1 <= len(groups) <= max_files or len({n.split("/")[1] for n in groups}) != 1:
         raise ValueError(f"require 1-{max_files} files from one problem")
+    if not gzip_paths <= groups.keys():
+        raise ValueError("missing explicitly selected gzip source")
     if sum(g["pin"][1] for g in groups.values()) > MAX_BYTES:
         raise ValueError("combined source bytes exceed 512 KiB")
     if any(b.startswith(a + "/") for a in groups for b in groups if a != b):
@@ -93,12 +99,18 @@ def assemble(paths, *, max_files=4):
         content = b"".join(pages[i][0] for i in range(total))
         if len(content) != size or hashlib.sha1(f"blob {size}\0".encode("ascii") + content).hexdigest() != blob:
             raise ValueError("full Git blob hash mismatch: " + name)
-        try:
-            content.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            raise ValueError("non-UTF-8 source: " + name) from exc
-        if b"\0" in content or content.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
-            raise ValueError("binary data or Git LFS pointer: " + name)
+        if name in gzip_paths:
+            # The caller must pass these exact stored bytes to the bounded Lean
+            # archive decoder; do not treat arbitrary binary files as text.
+            if not content.startswith(b"\x1f\x8b"):
+                raise ValueError("invalid gzip source archive: " + name)
+        else:
+            try:
+                content.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise ValueError("non-UTF-8 source: " + name) from exc
+            if b"\0" in content or content.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
+                raise ValueError("binary data or Git LFS pointer: " + name)
         sources[name] = content
         chunk_records = []
         for i in range(total):

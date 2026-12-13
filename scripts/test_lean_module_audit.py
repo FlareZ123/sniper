@@ -243,9 +243,23 @@ class BundleTest(unittest.TestCase):
             archive = (self.repo / spec["source"]).read_bytes()
             self.assertEqual((good / (name + ".gz")).read_bytes(), archive)
             self.assertEqual((good / name).read_bytes(), gzip.decompress(archive))
-        request = self.root / "gzip.json"
-        with self.assertRaisesRegex(ValueError, "UTF-8 only"):
-            prepare_chunks(request, [], self.root / "gzip-chunks")
+        request, pages = self.chunk_inputs("gzip-pages")
+        # Ordinary text materialization stays text-only; only exact module
+        # requests opt in to archive transport.
+        with self.assertRaises(ValueError):
+            assemble(pages)
+        from_pages = self.root / "gzip-chunks"
+        prepare_chunks(request, pages[::-1], from_pages)
+        for path in good.glob("*.lean*"):
+            self.assertEqual((from_pages / path.name).read_bytes(), path.read_bytes())
+        self.assertEqual(len(list((from_pages / "chunks").glob("*.json"))), len(pages))
+        with self.assertRaises(ValueError):
+            prepare_chunks(request, pages[:-1], self.root / "gzip-missing-page")
+        wrong = json.loads(request.read_text())
+        wrong["modules"][0]["blob"] = "0" * 40
+        request.write_text(json.dumps(wrong))
+        with self.assertRaisesRegex(ValueError, "blob differs"):
+            prepare_chunks(request, pages, self.root / "gzip-page-wrong-pin")
         self.request["modules"][0]["blob"] = "0" * 40
         with self.assertRaisesRegex(ValueError, "pin mismatch"):
             self.prepared("gzip-wrong-pin")
@@ -264,16 +278,27 @@ class BundleTest(unittest.TestCase):
             spec["blob"] = blob_sha(data)
             self.request["revision"] = subprocess.check_output(
                 ["git", "-C", str(self.repo), "rev-parse", "HEAD"]).decode().strip()
+        def reject_pages(label, message):
+            request, pages = self.chunk_inputs(label)
+            out = self.root / (label + "-rejected")
+            with self.assertRaisesRegex(ValueError, message):
+                prepare_chunks(request, pages, out)
+            self.assertFalse(out.exists())
         replace(b"not gzip", "bad archive")
         with self.assertRaisesRegex(ValueError, "gzip source archive"):
             self.prepared("corrupt")
+        reject_pages("corrupt-pages", "gzip source archive")
+        replace(b"\x1f\x8b\x08", "truncated archive")
+        reject_pages("truncated-pages", "incomplete gzip")
         replace(gzip.compress(b"x" * (MAX_SOURCE + 1), mtime=0), "expanded oversized")
         with self.assertRaisesRegex(ValueError, "expanded gzip"):
             self.prepared("expanded")
+        reject_pages("expanded-pages", "expanded gzip")
         replace(gzip.compress(b"x" * MAX_SOURCE, mtime=0), "aggregate oversized")
         with self.assertRaisesRegex(ValueError, "aggregate 2 MiB decoded"):
             self.prepared("aggregate")
         self.assertFalse((self.root / "aggregate-prepared").exists())
+        reject_pages("aggregate-pages", "aggregate 2 MiB decoded")
 
     @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
     def test_real_mixed_gzip_bundle_and_tamper(self):
@@ -299,6 +324,38 @@ class BundleTest(unittest.TestCase):
         (prepared / "BundleFinal.lean.gz").write_bytes(gzip.compress(b"import Lean", mtime=0))
         with self.assertRaisesRegex(ValueError, "mismatched gzip"):
             run(prepared, self.root / "tampered-archive")
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_mixed_gzip_connector_pages(self):
+        self.compress_fixture((1,))
+        request, pages = self.chunk_inputs("mixed-gzip-pages")
+        prepared, out = self.root / "mixed-page-prepared", self.root / "mixed-page-audit"
+        prepare_chunks(request, pages[::-1], prepared)
+        self.assertEqual(run(prepared, out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "statements-match-within-allowlist")
+        self.assertEqual(record["input_kind"], "connector-source-chunks")
+        self.assertEqual(record["source_transport"]["revision"], self.request["revision"])
+        self.assertTrue(all(x["compile"]["status"] == x["kernel_replay"]["status"] == "pass"
+                            for x in record["modules"]))
+        spec = self.request["modules"][1]
+        transport = record["modules"][1]["source_transport"]
+        archive = (self.repo / spec["source"]).read_bytes()
+        self.assertEqual(transport["archive_blob"], spec["blob"])
+        self.assertEqual(transport["decoded_blob"], blob_sha(gzip.decompress(archive)))
+        self.assertEqual(record["source_transport"]["files"][spec["source"]]["blob_sha"], spec["blob"])
+        self.assertEqual((out / "BundleFinal.lean.gz").read_bytes(), archive)
+        self.assertEqual((out / "BundleFinal.lean").read_bytes(), gzip.decompress(archive))
+        self.assertEqual(len(list((out / "chunks").glob("*.json"))), len(pages))
+        # The retained compressed page is mandatory even with intact flat copies.
+        for page in (prepared / "chunks").glob("*.json"):
+            if json.loads(page.read_text())["path"] == spec["source"]:
+                page.write_text("{}")
+                break
+        rejected = self.root / "mixed-page-rejected"
+        with self.assertRaises(ValueError):
+            run(prepared, rejected)
+        self.assertFalse(rejected.exists())
 
     def test_exact_pins(self):
         self.prepared("good")

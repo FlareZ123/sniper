@@ -190,21 +190,21 @@ def write_prepared(out, raw, modules, sources):
 def verified_chunks(raw, paths):
     """Match complete verified connector pages to every literal audit request pin."""
     rev, modules, _, _, _ = parse_request(raw)
-    if any(gzip_source(spec["source"]) for spec in modules):
-        raise ValueError("connector source pages are UTF-8 only; use Git-pinned prepare for gzip modules")
+    gzip_paths = {spec["source"] for spec in modules if gzip_source(spec["source"])}
     for path in paths:
         if path.is_symlink() or not path.is_file():
             raise ValueError("not an ordinary source page: " + str(path))
-    sources, pages, manifest = assemble(paths, max_files=MAX_MODULES)
+    sources, pages, manifest = assemble(paths, max_files=MAX_MODULES, gzip_paths=gzip_paths)
     if manifest["revision"] != rev or set(sources) != {m["source"] for m in modules}:
         raise ValueError("connector pages do not exactly cover the requested revision and paths")
     data = []
     for spec in modules:
         if manifest["files"][spec["source"]]["blob_sha"] != spec["blob"]:
             raise ValueError("connector page blob differs from request: " + spec["source"])
-        source = sources[spec["source"]]
-        validate_bytes(source, spec)
-        data.append(source)
+        data.append(sources[spec["source"]])
+    # Check archive and decoded bytes, including the aggregate expansion bound,
+    # before preparation or replay; the page manifest pins the stored bytes.
+    decode_bundle(modules, data)
     return modules, data, pages, manifest
 
 
@@ -289,7 +289,8 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
         if any(not re.fullmatch(r"[0-9]{3}\.json", p.name) for p in paths):
             raise ValueError("unexpected prepared source-page filename")
         _, data, pages, transport = verified_chunks(raw, paths)
-        if any(sources[m["module"] + ".lean"] != b for m, b in zip(modules, data)):
+        if any(sources[m["module"] + (".lean.gz" if gzip_source(m["source"]) else ".lean")] != b
+               for m, b in zip(modules, data)):
             raise ValueError("prepared modules differ from verified source pages")
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=False)
