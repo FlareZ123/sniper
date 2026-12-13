@@ -136,7 +136,7 @@ The [iterated-cap constant theorem](iterated-cap-constant-agent121.md), blob `b9
 
 The last error is o(n), uniformly for B=o(n). Thus (3) holds in this range. The [endpoint-tail bound](logsquare-endpoint-density-agent114.md), blob `1f1f4500b5302ba88ca146493160f4082d99c39e`, says Pr_t(D>=d)<=exp(K_t n)ell(n)^(-d). Choose B_n=ceil((K_t+2)n/log ell(n)), enlarged if necessary; this is sublinear, log B_n/log n->1, and omits at most exp(-2n) of the weighted numerator. Equation (11) and the uniform lower prove (2). For any remaining diverging caps, below n/sqrt(log ell(n)) use (11); above that threshold log(min(B,n))/log n->1 and the full limit (2) bounds the cap. This proves (3) for all caps. The same [full-to-sparse bridge](sparse-block-constant-bridge-agent114.md) and [sparse critical theorem](sparse-critical-pressure-agent121.md) give the sharp sparse phase conclusions in A121 Section 7, conditional on their identified inputs.
 
-A further explicit consequence of (2)-(3) is the **logarithmic free-endpoint deficit large-deviation law**. Under the t-weighted distribution of saturated numerator histories, D is their free-endpoint deficit. For every fixed 0<x<1, with B_n=floor(n^x),
+A further explicit consequence of (2)-(3) is the **logarithmic free-endpoint deficit large-deviation law**, already derived from the sharp limits in [A121's probabilistic consequences](sharp-deficit-and-entire-growth-agent121.md). We give the short implication here only to record that the new direct route recovers the same law, not as a separate novelty claim. Under the t-weighted distribution of saturated numerator histories, D is their free-endpoint deficit. For every fixed 0<x<1, with B_n=floor(n^x),
 
     lim_n (1/n) log Pr_t(D<=n^x) = 2 log x.                   (12)
 
