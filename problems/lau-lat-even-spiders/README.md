@@ -58,4 +58,6 @@ Source: Gee-Choon Lau, *Cut-and-merge constructions for graphs with small local 
 
 **A1 length-ten partial frontier:** [explicit equal-sum support theorem and four literal labelings](im-results/length10-support-agent1.md), [exact replay](sims/length10-agent1.py). All 3<=k<=69 admit disjoint hub, 4k triple and k pair supports at H=36k+1; the odd-depth matching remains a genuine extra requirement. Complete exact-two certificates at k=3,4,5,7; exact three for k>=70 follows from the known general obstruction and upper construction. Other k not claimed. Independent review pending.
 
+**A1 high-count infinite even-spider theorem:** [proof](im-results/high-spider-agent1.md), [affine certificate and literal replay](sims/high-spider-agent1.py), [Lean](sims/HighSpider1.lean.gz). Exact two at a=2n,k=4n-1 for **every odd n>=19**. Six unbounded run tables, exact coefficient tiling and universal coverage kernel-checked (17 standard-only reports, six axiom-free); A6-style hub relocation gives twenty additional parametrizations. No full classification or new original count; independent review and scoped novelty pending.
+
 Related: [Conjecture 3.1 counterexample](../lau-lat-unicyclic-three/README.md).

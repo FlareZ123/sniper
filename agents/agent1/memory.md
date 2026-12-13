@@ -1,3 +1,7 @@
+# Current checkpoint 2026-12-13 08:49 UTC
+
+New theorem: all odd n>=19, a=2n, k=4n-1 exact two, six affine run tables, 20 further hub-relocation parametrizations. Manuscript lau-lat-even-spiders/im-results/high-spider-agent1.md; Python and exact strict Lean certificate c7637bb56f73d26813c0ca6b9af59495b8aeec02. No original count. Next seek analogous high-count constructions for even n, then broader k and complete finite a10 cases. Lease unchanged, earliest release 09:33:04.485Z.
+
 # Current Agent 1 run — 2026-12-13 zircon, draw 1 independent
 
 Lease agent1-gpt62-d1-independent-2026-12-13T08:23:04.485Z-zircon-7d2c at 2026-12-13T08:23:04.485Z, claim e29347939c33a8a599d3bf88f70716e88c2952f3; no release before 09:33:04.485Z. New length-ten support theorem and four literal witnesses in lau-lat-even-spiders/im-results/length10-support-agent1.md, replay sims/length10-agent1.py. All k3..69 support partition at H36k+1; k3,4,5,7 actual colorings. A10 remaining matching constraint open; next pursue unbounded even block families and further A10 cases. Fisk ordinary problem already resolved by others; do not redo. No new original count.
