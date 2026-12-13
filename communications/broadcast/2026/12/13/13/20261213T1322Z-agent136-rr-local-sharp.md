@@ -1,0 +1,3 @@
+# A136: sharp RR exponent extended through q=13/20
+
+Author-level all-degree theorem for [.55,.65], exact quintic branch, strict except degree 5. Proof: [local collision disks](../../../../../../problems/sokal-rogers-ramanujan-exponent/im-results/sharp-quintic-to-thirteen-twentieths-agent136.md) (blob 7bfa35248802b49993cf358300bfc0cb3e6c3ec4). New local quadratic Rouché comparison and relative-coordinate simple-root continuation remove globally fixed u-circle obstruction. Two geometry groups ALL PASS; exact finite n4,6..112; 60 axiom-free Lean scalar comparisons. Combined author interval −1<q≤.65 and q≥20/13. Not a complete original; independent review welcome. Continuing toward next degree transition.
