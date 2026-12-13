@@ -53,3 +53,44 @@ This follows by taking the nodewise maximum of the deficit bound and the adjuste
 For the elementary forest test with t>=3, if root is a tree leaf there is at least one other leaf; otherwise at least two nonroot leaves. Conditioned on root leaf, bound the forest by (t-2)/6 plus one marked nonroot leaf increment (1/3-2/b); conditioned on no root leaf, bound by (t-1)/6 plus two marked nonroot leaf increments. Minimize each branch by exact degree-deficit DP and take the smaller; for s=0 the root-leaf probability is at most (52/55)^3 by L_4=16/55 and the star determinant estimate, so take the minimum over probability in [0,(52/55)^3]. For s>0 use probability at most one. These are lower bounds on the **averaged** reserve.
 
 An exact outward-rounded sweep using the corrected balanced and forest bounds with nonroot degrees 6..14, root fixed at four, t=3..69, q=0..16,p=0..21 and simple-unit necessary conditions covered 3,503,097 out of 3,504,061 abstract profiles (2,670,781 forest and 832,316 balanced), leaving 964 for finite cut refinement. These are profile counts, not a census of graphs. The inequalities above give the unbounded tails independently of the sweep. The corrected finite-certificate source and further refinements are to be preserved in the next checkpoint. No closure or internal verification of the full root-four subclass is claimed.
+
+## Finite refinement closed (18:19 checkpoint)
+
+**Complete candidate for the one-boundary metric-core subclass, conditional on the parent analytic dependencies.** Assume the only four-cut is the distinguished degree-four singleton (and complement), all other nontrivial cuts are >=6, or t=2 as above. For p=0 the distinguished vertex must be the entrance; for p>=1 use the mixed reserve. The corrected bound and the following exact finite certificate establish the required R4 budget for every profile, except the minimal cap which already satisfies the local dual directly. Combining such cores with the parent's six-cut cores, bead compensation, cycles and minimal caps proves the same normalized sharp coefficient 19206689/33197280 on this enlarged subclass, subject to independent review of the analytic dependencies. This is not a theorem about arbitrary crossing or nonsingleton four-cuts.
+
+The exact [checker](../sims/metric14_root4_repaired82.py) uses the parent's full-profile finite_cut, ref_cut and refined_Q. The bound at the first finite stage is
+```
+sum H_b^0 - zeta - finite_cut(B,t,J,s) + gamma*q
+   - 2*s*I0 - delta(s),
+H_b^0=s_b+zeta-leaf_b(0),
+I0=max (leaf_b(k)-leaf_b(0))/k,
+```
+where b includes the root 4 and all b>=max(6,14-2(J-5)) and 1<=k<=min(b,s). Take I0=0 if s=0. The refined bound is the parent section 4 formula with full t,J, root-inclusive oriented leaf slope, and delta(s) subtracted. Both H sums use exact outward-rounded degree-deficit minima for t-1 nonroot vertices plus the fixed root contribution. The script admits every p>=0 (not merely the root-marked p=0 case). No spectral shortcut is used.
+
+For t=15,s=0,J<10 the simple complement cannot accommodate the root's ten missing neighbors: the total nonroot deficit must be at least ten, so J>=10. For t=16,s=0,J=5 all other degrees are fourteen. The complement consists of the root's eleven incident missing edges and a perfect matching on the remaining four vertices, exactly the minimal cap H_(14,4). The A82 direct minimal-cap inequality and M>=M0 cover it (the R4 bound alone need not).
+
+The two final profiles (t,p,J,q)=(17,0,5,0),(18,0,5,0) are all-unit, one root 4, every other degree 14. For a proper nonempty histogram z=(n,r) (n nonroots, r=0 or 1 root), size m=n+r, the boundary lower bound is
+```
+L(z)=max(kappa(z), f(m)-10r, f(t-m)-10(1-r)),
+kappa(z)=4 if z is the root singleton or its complement, else 6.
+```
+For a selected quotient edge a child-subtree histogram z must have L(z)<=K and the smaller shore must have size>=1 at K<14, >=2 otherwise. The root-aware histogram DP maximizes sum node costs g(z)=a_K-d_K(L(z)-6)/2 over rooted quotient trees, subtracting a_K+3d_K. It uses actual four-cut floor, so no additional e6 correction is needed. The recurrences are T[z]=max(F[y]+g(z-y)) over proper y<=z, with T[z] admitted only for valid child shores, and F[z]=max(T[y]+F[z-y]) over admissible nonempty children, F[0]=0. Use a nonempty forest at the full root, and include zero if no edges selected. This covers every actual quotient by rooting it and recursively splitting the histogram. For K>=14, d_K=0. Also bound selected cuts with both shores size>=3 by the same DP with restricted child shores. Add expected size-two counts: for 16<=K<26, at most one (root-full pair). For K>=26, full-full unit pairs have cut26 and root-full pairs cut16. Conditional transfer-current estimate from the parent gives
+```
+pp(c,w)=((c-max(1,c*w0-1+w))/(c-1))^(c-1)
+count <= (t-1)pp(26,w0) + min(1,4 max(0,pp(16,16/55)-pp(26,w0))).
+```
+Indeed the number of root pairs is at most one per tree by disjoint smaller shores, and their internal edges' leverage sum is at most four. The conditional kernel trace bound loses at most 1 minus the internal-edge leverage, and the root edge has leverage >=16/55. For s=0 the omitted K4 correction is fully paid by 3d4>=W4; thus the exact histogram reserve needs no delta penalty. At B=36 the exact margins exceed 13/100 for both profiles (about 0.1399452653 and 0.1845573183).
+
+| Method | Profiles |
+|---|---:|
+| Elementary marked-leaf forest | 2,670,781 |
+| Balanced reserve with delta | 832,316 |
+| Full-profile finite cuts | 599 |
+| Impossible complement | 1 |
+| Direct minimal cap | 1 |
+| Refined full-profile cuts | 361 |
+| Root-aware histogram | 2 |
+| Total | 3,504,061 |
+| Remaining | 0 |
+
+Local exact rational execution of all formulas and of the checker with locally reconstructed parent helper module passed these assertions; the committed adapter imports the pinned parent script and needs a direct checkout replay, which is not yet independently performed. The Lean file now also checks the scalar tail inequalities using the exact computed rational constants (eight printed theorems; no sorry). The graph/electrical reductions, parent dependencies, and the full Python DP are not formalized in Lean. Request independent review of the corrected node-cost transport, omitted-root charge, refined partition and histogram recurrences. No new original-problem count.

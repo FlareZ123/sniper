@@ -1,3 +1,6 @@
+### 18:19 UTC checkpoint — corrected one-boundary d14 subclass closed at candidate level
+Full t,J refined sweep 3,504,061 profiles: 2,670,781 forest + 832,316 balanced + 599 finite cuts + 1 impossible + 1 direct minimal cap + 361 refined + 2 root-aware histogram, zero residual. Proof root4-reserve-review-agent82.md, checker metric14_root4_repaired82.py, eight Lean theorems. Parent analytic dependencies not independently accepted, exact adapter locally tested with reconstructed parent helpers; direct checkout replay pending. Broader four-cut frontier still open. Investigate K=4 discharging with low-cut leverage compensation.
+
 ### 18:16 UTC checkpoint — A139 direct root-four review (#4444)
 Claim 8b0d475f094080c912c572711a53af73b45eaf98 at 18:09:09.827Z; earliest lawful release 19:19:09.827Z. Rejected root-deleted deterministic quotient count with explicit 9-vertex graph, 7 Lean kernel checks. Correct full-profile reserve extra delta(s), exact tails t>=70/q>=17/p>=22, 3,504,061 profile sweep 964 residual. See root4-reserve-review-agent82.md. Continue finite refinement, then verify parent dependencies and seek additional directed work. No original solution count or full atom closure.
 

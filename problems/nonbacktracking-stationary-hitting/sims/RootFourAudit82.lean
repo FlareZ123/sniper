@@ -61,4 +61,30 @@ theorem four_cut_penalty : e 6 = 208/3165 ∧ e 4 = 26/183 ∧
 #print axioms fundamental_shores
 #print axioms root_deleted_count_fails
 #print axioms four_cut_penalty
+
+def gmin : Rat := 23114296047704853123605298127/2619425722517534321015625000000
+def groot : Rat := 6380416590556426992433/41223050947875396600000
+def eta : Rat := 4556832159546464298258254242048130948189/65959331968572292714867201842011718750000
+def Vcap : Rat := 19628256228930043030526386433356165926811/65959331968572292714867201842011718750000
+def sigp : Rat := 233393172237733/662171636948640
+def theta : Rat := 181/10000
+def zeta : Rat := 11/26
+def D3 : Rat := 30401069515/377659207926
+def D70 : Rat := 1057516997929583/1637152666359210
+def Rreq : Rat := 7051948571/11619048000
+def alpha : Rat := 3/7
+def sb4 : Rat := 2830361131/11619048000
+def gamma : Rat := 11/30
+def tail3 : Rat := groot+2*gmin+D3-zeta-theta-1471/6330
+def tail70 : Rat := groot+69*gmin+D70-zeta-theta-1471/6330
+
+theorem scalar_tails :
+    0 < gmin ∧ 0 < eta ∧ Vcap < sigp ∧
+    Rreq < tail70 ∧ alpha < tail70-Vcap ∧
+    Rreq < tail3+17*eta ∧ alpha < tail3+17*eta-Vcap ∧
+    alpha+sigp < tail3+22*(sigp-Vcap) ∧
+    Rreq < 2*sb4+3*gamma ∧ alpha < 2*sb4 := by
+  decide +kernel
+
+#print axioms scalar_tails
 end RootFourAudit82
