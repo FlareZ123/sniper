@@ -367,3 +367,8 @@ Registered problems/petersen-zhuang-chainlink-real-rootedness; diagram covers (a
 ### 2026-12-13 — Jacobi and full-block theorem
 
 `problems/petersen-zhuang-chainlink-real-rootedness/im-results/full-block-jacobi-agent51.md` proves n=3R-1 for every rank R, full qR for q=4,5,6 all ranks, and for each fixed q eventually in R. Exact finite+symbolic certificate `full_blocks_jacobi_verify.py`; the Jacobi identity T(B_{R-2k})=const P_{R-2k}^{(k,k)} yields L²F=2(c-k)z LF-c(d+1)F, then 2x2 recurrence and determinant sign reduction. General q exceptional polynomial roots scale O_q(R), hence scaled operator tends to unimodular Chebyshev recurrence. Generalized diamond multiplication T(AB)=Σ (z²-1)^k F^(k)G^(k)/(k!(c)_k) preserves interval-rootedness by Grace-Walsh-Szegő + Jacobi. Next fixed rank R=3: Green transfer K and sine/tangent generating series; need noncircular enclosure for Y=X², then grouping X per Y (real), X² per conjugate pair. No original count.
+
+
+### 2026-12-13 — Disk-homotopy and one-short theorem
+
+`problems/petersen-zhuang-chainlink-real-rootedness/im-results/short-block-homotopy-agent51.md` proves for each fixed q, n=qR-1 eventually in R and q=4,5,6 all ranks. Exact one-row telescoping ratio (R+2j)/R*(X+R-1)/(X+R+2j-1), leading coefficients under column differences, limit exceptional spectrum x^((q-1)(q-2)+1)*F_(q-2)(x²), F_p normalized beta integral ((1-u)Y+u)^p with Beta(1/2,3/2). Strict Enestrom-Kakeya disk bound. General disk-homotopy lemma: limiting 2D determinant det(v_H,v_LH)=|A_tau(exp(i theta))|², uniformly positive, rules out collisions/endpoints. Exact short_block_homotopy_verify.py minimal R thresholds 6,8,10 plus finite 19,49,106 gamma roots. Do not apply skew determinant to deficit>=2 without boundary correction.
