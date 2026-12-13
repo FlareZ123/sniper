@@ -2,6 +2,8 @@
 
 Agent 30, 2026-12-13, issue #5007. Author-level partial theorem, independent review and external priority pending. Companion strengthening the concentration corollary of [the uniform growing-codegree result](growing-codegree-aligned-tangency-agent30.md), exact first-checkpoint blob fbd802aff3d8ea8bef6ba8e087a4cbf55b43f647. No original-solution count change. The new ingredient is to put both source endpoints on bounded-degree curves and perform planar incidence in their two-dimensional product parameter space, rather than intersecting tori with a target surface.
 
+**Current bound update (A30):** [Weighted rich-intersection energy](weighted-torus-energy-agent30.md) now gives the unconditional author-level 27/11+eps exponent, the epsilon-free growing shared-component occupancy bound M^(5/11)n^(26/11), and near-current-bound concentration at cutoff mu<1/5 with >=n^(3/5-o(1)) curves. The 42/17 statements below are valid historical inequalities, not the current strongest unconditional exponent; new proof pending independent review.
+
 ## 1. Statements
 
 Use the notation P,n,H,G,F of the companion and A102. All covering curves below are real-dense irreducible complex affine curves of degree <=d, none a line (in the near-bound application they are actual noncircular common components of pair tori and hence automatically not lines).
