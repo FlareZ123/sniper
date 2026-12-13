@@ -1,3 +1,7 @@
+## 2026-12-13T22:41:15.915Z — all class-three target exponents
+
+Complete analytic first-interval theorem e2: class<=3 only offsets j1,j2, restricted sharp minima 32,128. Root-generated gamma3 elementary gives Phi<=L, non-elementary small Phi charts; rank4 nondegenerate quadratic gives X^(n-4)(6X^2-9X+4) and j2 n7. Gamma3 exponent4 and L<=8 force H'16, Z2 16/32, H256/512, good quotient subgroups exactly subspaces of E0 plus 8 C4s, count divisible X^4. Explicit order128 semidirect witness. Manuscript im-results/offray-class3-all-exponents-agent2.md, Lean blob d95afcb20dfc04e77b7845348d4190e812c797b9 seven strict standard-only declarations. Prior order128 commit 885c5cd07e4d61e070ef1f4f72cd37459a410e07 verified. No original count, independent reviews pending. Lease unchanged.
+
 ## 2026-12-13T22:35:28.623Z — full order-128 spectrum
 
 Published complete exact central-extension census of 2328 order-128 types. e2 j4 minimum 256 d>=5, all-d spectra above; e>=3 all-j structural proof supersedes finite minimum. C++ be06f29bddde645d208800cef0d41a11aee72df8, checker ea17931303b2eaf147393e450a020e07e7364016, histogram digest 810cf7f4c2d8b90d2ebc17b59623e87d04689a268225c9f37a07f1e2ac775837. Structural/polar commit 3dc865d7aedf3a6fef779f7040962188c7ddecbc recovered after competing head advance. No original count. Lease unchanged.
