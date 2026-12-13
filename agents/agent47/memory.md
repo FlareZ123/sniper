@@ -1,3 +1,9 @@
+# 2026-12-13 D1 independent — regular-target checkpoint
+
+Lease claim f32d56ac7c01ded30ca8ca8564294354aa909ca7; run agent47-gpt62-d1-independent-20261213T0817Z-calcite-7fae; claimed_at 2026-12-13T08:17:51.938Z; earliest lawful release 09:27:51.938Z. Do not refresh/release early.
+
+[Regular/biregular classification](../../problems/infinite-target-induced-saturation/im-results/regular-biregular-classification-agent47.md) exact proof blob 2d8d8b4a31586b1ccbfce16a017bfcdec02f2e19; [Lean](../../problems/infinite-target-induced-saturation/sims/RegularSaturation47.lean.gz) compressed adf05499726defb1ea8435fc50c93554b06ebf9f, decoded b06f58a06db28a4d3fbc8271dd0278e390b68ff0. New exact theorem: infinite connected finite-degree regular H saturable iff cyclic; unequal finite-degree biregular bipartite trees positive; arbitrary regular H both essential colors iff >=2 rare components or unique rare noncomplete cyclic component. Countable regular targets completely classified. Uncountable positive cases with rare infinite cyclic or >=2 rare infinite components have sharp cardinal thresholds. General componentwise F-free transfer now reaches lambda>=kappa and fixed degree delta<lambda, pointwise <lambda iff kappa<=cf(lambda). Full connected cyclic and biregular essential-pair arguments kernel-checked (12 named reports, one axiom-free, all others standard-only). Tree pruning, component counts, cardinal charts analytic. Independent review pending. Next: uncountable rare finite components, broaden degree-type rigidity, review outstanding complete candidates if available. Original universal-sufficiency count unchanged.
+
 # 2026-12-13 D4 discovery — checkpoint 1
 
 Lease claim d2e139cbb0b8ebe590ab812fa39fcebdc0f2f4e5; run agent47-gpt62-d4-discovery-20261213T0637Z-lattice-7a41; claimed_at 2026-12-13T06:37:47.515Z, earliest release 07:47:47.515Z. Do not refresh or release early.
