@@ -1,0 +1,98 @@
+name: MAK macro-shell 67 exact replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: Exact macro norm shell (multiple of 24)
+        required: true
+        default: "1728"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mak-macro-shell67-${{ github.ref }}-${{ inputs.q }}
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "2"
+      Q: ${{ inputs.q }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact arithmetic dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          python -m pip install --disable-pip-version-check numpy==1.26.4 sympy==1.13.3
+      - name: Validate shell
+        run: |
+          [[ "$Q" =~ ^[0-9]+$ ]]
+          (( Q > 0 && Q <= 2040 && Q % 24 == 0 ))
+      - name: Build parity and moment gates
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -fopenmp -std=c++17 parity_sieve67.cpp -o parity_sieve67
+          ./parity_sieve67 11 > parity_sieve67.stdout 2> parity_sieve67.log
+          python parity_gate67.py > parity_gate67.log 2>&1
+          g++ -O3 -march=native -fopenmp -std=c++17 moment_congruences67.cpp -o moment_congruences67
+          ./moment_congruences67 8 > moment_congruences67.stdout 2> moment_congruences67.log
+          python moment_gate_data67.py > moment_gate_data67.log 2>&1
+          g++ -O3 -march=native -fopenmp -std=c++17 moment_gate67.cpp -o moment_gate67
+          ./moment_gate67 > moment_gate67.stdout 2> moment_gate67.log
+          test -s parity_moment_lifts67.bin
+      - name: Build exact macro data
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 mak_cumulant3_agent14.cpp -o mak_cumulant3
+          ./mak_cumulant3 cum3.bin > cum3.stdout 2> cum3.log
+          python mak_macro_data14.py > macrodata.stdout 2> macrodata.log
+          test -s macrodata.txt
+      - name: Search requested exact shell
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          python macro_shell_fast67.py 3 > /tmp/macro_shell67_fast.cpp
+          g++ -O3 -march=native -fopenmp -std=c++17 -DCHECK_KERNEL /tmp/macro_shell67_fast.cpp -lgmpxx -lgmp -o macro_shell67
+          python mak_affine_input14.py "$Q" "$Q" 6 > shell_input.txt
+          set +e
+          ./macro_shell67 macrodata.txt parity_moment_lifts67.bin < shell_input.txt > shell.out 2> shell.log
+          status=$?
+          set -e
+          printf 'exit_status=%s\n' "$status" >> shell.out
+          if [[ "$status" -eq 2 ]]; then
+            echo CANDIDATE_FOUND >> shell.out
+          elif [[ "$status" -eq 0 ]]; then
+            grep -q "PASS shell $Q" shell.out
+          else
+            exit "$status"
+          fi
+          { echo "## Exact shell $Q"; cat shell.out; echo "### Search diagnostics"; tail -n 100 shell.log; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve exact inputs and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mak-shell67-q-${{ inputs.q }}
+          if-no-files-found: warn
+          path: |
+            problems/mahonian-positive-representations/sims/parity_survivors67.bin
+            problems/mahonian-positive-representations/sims/parity_gate_lifts67.bin
+            problems/mahonian-positive-representations/sims/parity_moment_lifts67.bin
+            problems/mahonian-positive-representations/sims/moment_gate_data67.bin
+            problems/mahonian-positive-representations/sims/moment_polys67.bin
+            problems/mahonian-positive-representations/sims/cum3.bin
+            problems/mahonian-positive-representations/sims/macrodata.txt
+            problems/mahonian-positive-representations/sims/shell_input.txt
+            problems/mahonian-positive-representations/sims/shell.out
+            problems/mahonian-positive-representations/sims/shell.log
+            problems/mahonian-positive-representations/sims/*.stdout
+            problems/mahonian-positive-representations/sims/*.log
