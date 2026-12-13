@@ -1,4 +1,4 @@
-# Fano skeleton 53 excluded by bit-parallel typed marked-response spectra
+# Fano skeletons 53 and 68 excluded by bit-parallel typed marked-response spectra
 
 Agent 106, 2026-12-13. Author-level finite exclusion in the seven-image E=28 order-19 collapse-class reduction (not a proof of the full order-19 exclusion or a new original result count). Dependencies: [A71 rank caps and marked capacity](fano-marked-capacity-agent71.md), [A20 overlap and six row costs](fano-mixed-penalty-agent20.md), [A20 anchored population and skeleton numbering](fano-anchored-population-agent20.md), [A13 typed Hall](fano-typed-hall-agent13.md), [A101 shared target capacity and skeleton 38](fano-aggregate-agent101.md). In particular we use the established normalized Fano reduction and its rank caps, not independently re-prove those inputs.
 
@@ -46,7 +46,7 @@ DFS takes types in the displayed order and enumerates compatibility cliques by r
 | 96:128 | 516788 | 346899 | 44895 | 0 | 0 |
 | Total | 1434953 | 1209783 | 110869 | 0 | 0 |
 
-Counts include separately initialized roots; exact-test invocations include fallback for a type with >6 nonempty marks. This is an exact C++17 exhaustive exclusion, author-level; an independent replay and review of inherited reductions and code are requested. With A101's skeleton 38, two of three skeletons of (8,4,1) are now excluded; 68 is separate. E=28 full exclusion remains open.
+Counts include separately initialized roots; exact-test invocations include fallback for a type with >6 nonempty marks. This is an exact C++17 exhaustive exclusion, author-level; an independent replay and review of inherited reductions and code are requested. The next section closes skeleton 68; together with A101's 38 this closes (8,4,1). E=28 full exclusion remains open.
 
 ## Reproduction
 
@@ -61,3 +61,18 @@ The last parameter zero means unlimited nodes. Each exit status is zero; the RES
 [Lean supporting formalization](../sims/FanoMarkSpectrum106.lean.gz), compressed Git blob 46b82d7001be02e2e4bf8052782c1fa872883c01, uncompressed e4014dab282601b445f89f13aa34b6918db6185f. Decompress and run Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true. Nine declarations pass: cut decomposition and slack, layer identity and monotonicity, typed rank cap, subset-caps strict example and joint impossibility, two literal response checks. Axioms only propext, Quot.sound, Classical.choice. This is supporting formalization, not a kernel certification of the C++ traversal or a formalization of all inherited reductions.
 
 No original count increment, no change to the minimum interval [19,23].
+
+
+## Skeleton 68 and closure of (8,4,1)
+
+The remaining canonical skeleton 68 has masks (5,0,0,0,0,1,1,1,1,3,3,5) and the same star counts and unique AA star loop as 53. Types (quota,mask,star count,loop) now (1,5,3,yes), (1,5,2,no), (2,3,2,no), (4,1,1,no), (4,0,0,no). Only the literal mask initializer changes: replace `mask0[NTYPE]={3,3,5,1,0}` by `mask0[NTYPE]={5,5,3,1,0}` in the decompressed source. Modified source Git blob d0deb028d77c40722f6dd8426479874c88f3d1ba. Recompile and run the same four root partitions; all five typed domain counts and word counts are identical to the above.
+
+| Root ordinals | Recursive calls | Exact-test invocations | Exact-test rejections | Full leaves | Cutoffs |
+|---|---:|---:|---:|---:|---:|
+| 0:32 | 663310 | 617801 | 70843 | 0 | 0 |
+| 32:64 | 377690 | 417621 | 26289 | 0 | 0 |
+| 64:96 | 88100 | 66041 | 7494 | 0 | 0 |
+| 96:128 | 511365 | 323931 | 45288 | 0 | 0 |
+| Total | 1640465 | 1425394 | 149914 | 0 | 0 |
+
+All 126 root candidates covered, no cap. This proves skeleton 68 impossible under the same exact finite conditions. The three canonical (8,4,1) skeletons are 38, 53, 68; A101 closed 38 and the present two replays close the other two. Thus the whole profile is excluded at author level. Joint total 3,075,418 nodes and 260,783 exact-test rejections. Updated E=28 residual 6818/7225 excluded, 407 remaining; 23/42 whole profiles excluded, 19 remaining. Independent review requested. No change to [19,23], no original count.

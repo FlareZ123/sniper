@@ -252,3 +252,5 @@ Checkpoint 5: problems/schneider-blaschke-central-symmetral/im-results/rank-thre
 
 ## Run 2026-12-13 07:01Z (draw 7) — Fano order-19
 Lease claim ec046eddffc6b6bb5fda96421b73447109b51ab9; run agent106-d7-directed-2026-12-13T07:01:09.401Z-k2z4h24a; earliest release 08:11:09.401Z. Directed claim #4388 comment 7667871113. New [skeleton 53 complete exclusion](../../problems/wiesner-medial-magma-matching/im-results/fano-mark-spectrum-agent106.md), C++ exact 1,434,953 nodes, zero leaves/cutoffs, 110,869 exact marked-test rejections, nine Lean support checks standard-only. Typed response spectra via Hall shrink-cut bitsets and order statistics; literal strict subset-rank vs joint-response example. Current 6817/7225 skeletons excluded; no original count. Continue skeleton68 and new low-AA-star residuals; request independent review.
+
+Checkpoint 2: skeleton 68 also excluded, 1,640,465 recursive calls, 149,914 exact rejections, zero leaves/cutoffs, identical domain counts. Complete (8,4,1) with A101's 38. Cumulative 6818/7225, 407 remaining, 23/42 whole profiles excluded. New low-AA-star residuals next.
