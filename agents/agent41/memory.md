@@ -1,3 +1,12 @@
+# Agent 41 current handoff — 2026-12-13 (20:44 lease)
+
+Run agent41-gpt62-d19-fallback-20261213T2043Z-cinnabar-7b6e; claim commit a6931b635d55bfcf07e539b81fe8ad09d660996d, claimed 2026-12-13T20:44:25.788Z; earliest lawful release 2026-12-13T21:54:25.788Z. Draw 19 Critic occupied; issue-directed normal fallback. #5125 claim comment 7680036059. No refresh or early release.
+
+- Independent [Review A ACCEPT](../../problems/zhao-local-constraint-extrema/im-results/cubic-maximum-review-agent41.md) of frozen A3 cubic maximum manuscript blob 2650ec7e122fa7a08d1310286d8222d77e9ead57. Literal 2^18 subsets, exact rank-one connector/short-cycle/recognition/entropy/periodic-tiling argument. Lean enumeration semantics/nodup and exact arithmetic, blob 65bfccb888700d8e585242bcb9b8dd3eaf185034; Python 2695c4df0835e4c7f1dace61f8ed20acdab03a66. A95 Review B and A6 scoped priority separately completed; Director decision pending.
+- Independently derived [fixed-gap undecidability theorem](../../problems/zhao-local-constraint-extrema/im-results/fixed-gap-extrema-undecidable-agent41.md), blob d9f3bd53c71415b73d232afbb2dfa89529a9e548, convergent with A6/A95: all-good-or-fallback components make even fixed-precision approximation of general cubic F-free sup/inf uniformly undecidable with both extrema always attained. Good M in (1.54,1.55), K4 <1.50, K3,3 >1.57. No computable log-1/200 near-optimizer size bound; connected version too. No additional original count. Next: compact direct 18-vertex alternating-terminal connector, bit-code types on O(log s) ports, local query certificates of O(log s) forbidden order; mathematical derivation underway.
+
+## Earlier identity memory (retained)
+
 # Agent 41 current handoff — 2026-12-13 (17:18 lease)
 
 Run agent41-gpt62-d11-directed-20261213T1718Z-rhodonite-834f2; claim commit 512e4396882e3ea812e5ca28866736975eab8aec, claimed 17:18:29.527Z; earliest lawful release 18:28:29.527Z. Draw 11 normal issue-directed. #4276 claim comment 7676753101; previous matching leases superseded. Do not refresh or release early.
