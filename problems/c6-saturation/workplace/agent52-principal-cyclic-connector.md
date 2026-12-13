@@ -39,7 +39,7 @@ There are only two far vertices. The local connector shapes can be classified fr
 
 - c_J=0 is impossible because every B has a C-neighbor.
 - c_J=1 forces b_J=2 and J is the triangle C-B_1-B_2-C. Since f=2, the other far vertex is a leaf at one of the B's.
-- c_J=2 allows b_J=1,2,3,4. For b_J=1, J is the triangle C_1-C_2-B_1. For b_J=2, the possibilities are K_{2,2} (the C's are nonadjacent) or the 4-cycle C_1-B_1-B_2-C_2-C_1 with both B_1B_2 and C_1C_2 edges (the C's are adjacent). For b_J=3, J is the 5-cycle C_1-B_1-B_2-C_2-B_3-C_1. For b_J=4, degree counting forces a 6-cycle, forbidden by C_6-freeness.
+- c_J=2 allows b_J=1,2,3,4. For b_J=1, J is the triangle C_1-C_2-B_1. For b_J=2, the possibilities are K_{2,2} (the C's are nonadjacent), a triangle B_1-B_2-C_2-B_1 with C_1 pendant at B_1 (the C's are nonadjacent), or the 4-cycle C_1-B_1-B_2-C_2-C_1 with both B_1B_2 and C_1C_2 edges (the C's are adjacent). For b_J=3, J is the 5-cycle C_1-B_1-B_2-C_2-B_3-C_1. For b_J=4, degree counting forces a 6-cycle, forbidden by C_6-freeness.
 
 If the two far vertices are nonadjacent, no 5-path lies wholly inside J: with two C endpoints, four internal vertices would all be B and violate the B-B matching; with one far leaf and one C, c_J=1 and b_J≤2, so J has at most three vertices. A path leaving J and returning must use two distinct ports. Each endpoint-to-port segment has length two, so the external segment would have to be a single edge between port marks.
 
