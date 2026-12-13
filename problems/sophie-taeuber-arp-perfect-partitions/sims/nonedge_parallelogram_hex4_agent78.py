@@ -7,11 +7,14 @@ contradict the edge-to-edge rigidity theorem.
 """
 from fractions import Fraction as F
 from math import gcd
+import sys
 
-N = 4
+SCALE = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+assert SCALE >= 1
+N = 4 * SCALE
 DIRECTIONS = ((1, 0), (0, 1), (1, 1))
 # (first direction index, second direction index, side lengths p,q, origin x,y)
-TILES = (
+BASE_TILES = (
     (0, 2, 1, 4, 3, 0),
     (0, 1, 1, 4, 7, 4),
     (0, 1, 1, 4, 0, 0),
@@ -25,6 +28,8 @@ TILES = (
     (1, 2, 2, 2, 5, 2),
     (1, 2, 2, 2, 3, 0),
 )
+TILES = tuple((i, j, p*SCALE, q*SCALE, x*SCALE, y*SCALE)
+              for i, j, p, q, x, y in BASE_TILES)
 
 
 def in_hexagon(x, y):
@@ -45,7 +50,7 @@ for i in range(2 * N):
                 hex_triangles.add(tri)
                 centroids[tri] = (x, y)
 
-assert len(hex_triangles) == 6 * N * N == 96
+assert len(hex_triangles) == 6 * N * N == 96 * SCALE * SCALE
 
 covered = {}
 all_edges = []
@@ -63,7 +68,7 @@ for tile_index, (i1, i2, p, q, ox, oy) in enumerate(TILES):
             tile_triangles.add(tri)
 
     # A p-by-q lattice parallelogram contains exactly 2*p*q unit triangles.
-    assert len(tile_triangles) == 2 * p * q == 8
+    assert len(tile_triangles) == 2 * p * q == 8 * SCALE * SCALE
     assert tile_triangles <= hex_triangles
     for tri in tile_triangles:
         assert tri not in covered, (tri, covered.get(tri), tile_index)
@@ -81,8 +86,8 @@ for tile_index, (i1, i2, p, q, ox, oy) in enumerate(TILES):
 
 assert set(covered) == hex_triangles
 assert len(TILES) == 12
-assert shape_classes == {(1, 4), (2, 2)}
-assert all(2 * tile[2] * tile[3] == 8 for tile in TILES)
+assert shape_classes == {(SCALE, 4*SCALE), (2*SCALE, 2*SCALE)}
+assert all(2 * tile[2] * tile[3] == 8 * SCALE * SCALE for tile in TILES)
 
 
 def primitive_direction(a, b):
@@ -117,7 +122,7 @@ for i in range(len(all_edges)):
                         partial_overlaps.append((i, j, (lo, hi)))
 
 assert partial_overlaps, "certificate should contain T-junctions"
-print("verified: 12 parallelograms, area 8 each, 96/96 unit triangles covered")
+print(f"verified scale={SCALE}: 12 parallelograms, area {8*SCALE*SCALE} each, {96*SCALE*SCALE}/{96*SCALE*SCALE} unit triangles covered")
 print("shape classes:", sorted(shape_classes))
 print("proper partial edge overlaps (T-junction witnesses):",
       len(partial_overlaps))
