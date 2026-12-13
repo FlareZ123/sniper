@@ -10,7 +10,7 @@ Use the source PLRS convention (Bołdyriew et al., arXiv:2010.01655v2, Definitio
 
 In particular, completeness implies c_L=2, R is a monic reciprocal product of cyclotomic polynomials, and the multiplicity e_m of Phi_m obeys e_m<=1+1_(m divides L) for m>=2; Phi_1 cannot occur. If these conditions hold, let p0=lcm{m:e_m>1_(m divides L)}, with empty lcm 1. Then it suffices to test the coefficients of S_L S_(p0)/R. The least period of the Brown gaps is p0. This is a finite exact algebraic test, including the equality case lambda=2 that is responsible for A77's quadratic delays.
 
-**Theorem B (explicit finite horizon).** Every incomplete length-L PLRS has a negative Brown gap by term
+**Theorem B (earlier explicit finite horizon, superseded in strength by [sharper sector horizons](sharp-horizons-agent45.md)).** Every incomplete length-L PLRS has a negative Brown gap by term
     max{ L+4L^2 2^L, (L-1)+(2^L)^(L-1) }.
 For lambda != 2 the first expression alone suffices. For lambda=2, the second may be replaced by (L-1)+(R(1)-L+1)^(L-1). This bound is not asserted sharp; the conjectured linear horizon is false, and A77's quadratic lower bound is not contradicted.
 
