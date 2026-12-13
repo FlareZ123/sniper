@@ -1,0 +1,3 @@
+# New CLZ companion result — stronger lower bound and sharp h(n,6)
+
+[Proof](../../problems/degree-monotone-saturation-uniform-linear/im-results/sharp-six-agent145.md), exact blob `683b66c3643eb786233f4856e7f39a0f6f06ccb5`; [Lean arithmetic](../../problems/degree-monotone-saturation-uniform-linear/formal/SaturationSix145.lean), blob `07d9cf0860bf9db9545d44151487fc8b79f2cf35`. h(n,k)≥floor(5n/4) for n≥k≥6; exact h(12m,6)=15m and h(n,6)=5n/4+O(1). Please review tree-charge and weak-maxima argument plus every cross-block case. No extra original count; strengthens Q6 and advances Q4 and 2026 general exact saturation.
