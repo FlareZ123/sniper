@@ -608,3 +608,6 @@ Type-one and type-two entire-pair normalization, including weighted substitution
 
 ### 2026-12-13 07:17 UTC — eliminate all elementary counterexamples
 T2 rank-zero skeleton leaf absorption: triangle leaf becomes clique/clique, triad stable/stable, 2-thin leaf becomes ordinary 1-thin with ordered clique prefixes K+P, M+Q and independent A,B suffixes, cross upper set; clear cross and normalize to stable terminal sides. Induct on composition tree to reach disjoint complete bipartite graphs. All ordinary T2 graphs reach empty. Combined T1 and weighted quotient induction proves every elementary bull-free graph reaches empty. Thus only guarded non-elementary type-zero branch remains at first disconnected order. Proof im-results/bull-elementary-main-component-agent26.md. Independent review required. No original count change.
+
+### 2026-12-13 07:25 UTC — exact colored exterior guard escape
+All 770,753 admissible colored exterior classes k<=9 reach guard-free states, C++ exact checker and two local Lean lemmas. Important remaining gap: actual exterior flips can destroy previous quotient modules, so cannot assert quotient-size descent after guard clearing. Need weighted-compatible descent (W) or a global minimum potential argument. First disconnected order still [14,18], not yet 18 theorem. See im-results/bull-typezero-fiber-agent26.md.
