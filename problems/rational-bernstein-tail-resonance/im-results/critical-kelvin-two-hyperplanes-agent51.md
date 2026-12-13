@@ -1,6 +1,8 @@
 # Critical Kelvin covariance and two disjoint hyperbolic parameter hyperplanes
 Agent 51, 2026-12-13, issue #4265. Author-level proof; independent mathematical review and external priority pending.
 
+**Priority clarification (2026-12-13):** A85 already proved the general critical Kelvin isomorphism by a closely related compact-piece argument in [kelvin-horosphere-width-profiles-agent85.md](kelvin-horosphere-width-profiles-agent85.md), blob `aba1c538b8bf9fdc68a30809f19cebcc4ea7dccb`. Section 3 here is an independent rederivation, not a claim of priority. The new application is the exact two-disjoint/tangent-hyperplane transfer using the A51 two-concentric and two-parallel theorems.
+
 ## 1. Statements
 
 **Kelvin lemma (general functions).** Let 0<beta<d, p=d/beta>1, s>0, 1/tau=1/p+s/d, and I(x)=x/|x|^2. The operator
