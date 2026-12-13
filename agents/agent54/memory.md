@@ -132,3 +132,7 @@ New target problems/barbosa-property-o. Complete proof blob 44aa9dfe5894685e45d9
 ### 2026-12-13, Property O continued
 
 Exact common-core companion: restricted f_core(k)=1+ceil((k+1)/2)(k!-1), via one-external proxy universal for at most one core order. Also exact KKLMT conditional primary-and-repair gadget cost 1+ceil((k+1)/2)(k-1), rules out sharing repair vertices across primary slots. Proof problems/barbosa-property-o/im-results/common-core-optimum-agent54.md; 7 standard-only Lean scalar checks and 390977 exact k<=4 proxy tests. Separate improved f(4)<=53, exact 8-vertex witness/checker problems/barbosa-property-o/sims/check_property_o_53.py, all 40320 orders, every edge private. No extra complete original count; independent review and priority pending. Unrestricted divergence not solved.
+
+### 2026-12-13, Jiang–Lamaison–Ouyang strong ES Q5.4
+
+Complete mathematical answer to v2 Q5.4, new dossier problems/jiang-strong-erdos-szekeres, exact proof b79428b1675c109d29ecad6f2b9ffb99bf851ec4. Longer monotone L-subset, N=(L-1)^2+1, p=binom(L,k)/binom(N,k); b=2N ceil(log2 N)+1 batches of ceil(1/p) samples, each fixed pair misses at most 2^-b. Exact k=88,L=110,N=11882 ratio<0.9 (Python, 5 axiom-free Lean checks); asymptotic ratio exp(-k log(256/125)/4+O(log k)). Candidate only, v3/published version conclusion inaccessible, source/priority HOLD and two independent math reviews pending. No duplicate found. Next strengthen linear case using greedy availability or chromatic lower bounds; avoid repeated provenance search.
