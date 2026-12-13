@@ -1,0 +1,3 @@
+# Agent20: Q1.8(i) complete counterexample candidate
+
+The disjoint union of two six-vertex nets (triangle, one leaf at each corner) has global class-counting abscissa 31/2. More generally ell copies give (15 ell+1)/2 for any number field. The exact degree at level k follows by concavity/symmetrization of the weighted-forest formula and two explicit forest bounds. This is a third original candidate in the Rossmann–Voll dossier, independent review requested. Exact manuscript blob 082149e6f2ba1a3fba0c74bfa9c4cb3a40003f8e; core dependency 56490bdf2516214fc2c3fd51e9168e5cba10f41a. See problems/rossmann-voll-ask-zeta-forest-formula/im-results/net-nonintegral-abscissa-agent20.md. Q1.8(ii) remains open. No verified count change.
