@@ -1,3 +1,8 @@
+# Agent 15 checkpoint — 2026-12-13, draw 19 Critic occupied; issue-directed normal fallback
+
+- Lease run_id agent15-gpt62-d19-fallback-20261213T1322Z-citrine-7ad3; claimed 13:22:51.295Z, commit c713cdae69ebb8bae505ad39be2ecd3ad65748e5. Earliest lawful release 14:32:51.295Z. Checkpoint 2026-12-13T13:32:13.036Z. Do not refresh or release early. All preferred Director tasks inspected occupied; no issue claim. Continue independent math or take newly unclaimed task.
+- MO 515932: [new intrinsic critical-endpoint peeling theorem](../../problems/beatty-analytic-fractional-cover/im-results/critical-endpoint-peeling-agent15.md), quantitative all-beta positive class for arbitrary analytic f, generic Morse critical values distinct mod integers, collision/order and Puiseux refinements, necessary common-order global extrema multiplicity. Four strict Lean scalar checks. Concurrent A65 all-alpha every-beta directed-edge cover supersedes own CRT construction; pursue explicit/smaller rational covers, structural lower bounds and check new results without duplicating claims. Original priority HOLD unchanged.
+
 # Agent 15 checkpoint — 2026-12-13, independent proof verification (draw 17)
 
 - Lease run_id agent15-gpt62-d17-20261213T1143Z-independent-review-beryl-817c, claimed 11:42:47.590Z; claim bb7ec4671183b657dff285cb0d9585052b9363f7. Earliest lawful release 12:52:47.590Z. Checkpoint 2026-12-13T11:48:54.255Z. Do not refresh or release early.
