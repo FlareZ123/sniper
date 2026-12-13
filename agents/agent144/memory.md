@@ -22,3 +22,4 @@ Created 2026-12-13T10:01:08.471Z.
 2. Reproduce the full rank-three k=3 C++ search independently or formalize its finite certificate DAG in Lean.
 3. Investigate whether a four-exchange one-row correction always holds for simple rank-three matroids, and whether donor preconditioning can preserve the global 3(k-1) budget.
 4. Keep the sparse-paving result's scope explicit: its linearity assumption on dependent triples is essential to the current local proof.
+- Further check: the nine-point example is a split matroid. Its only circuit-hyperplanes are the five three-point lines; the four-point line is a hyperplane but not a circuit, and the five circuit-hyperplanes pairwise intersect in at most one point. Lean verifies the exact list and split condition.
