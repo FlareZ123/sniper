@@ -1,3 +1,7 @@
+## Further seed-improvement lead (unproved)
+
+For a hypothetical 9-set with S9=4, even local slacks force either one L=4 seven-subset or two L=2 seven-subsets, with all remaining seven-subsets at equality. The seven-point equality profiles are A=(p,D)=(21,0), B=(26,8); the small positive profiles inferred from the theorem/search are L=2 ->(28,12), L=4 ->(20,0). Counting p and D over the 36 seven-subsets gives: one-L4 case has b=#B odd and divisible by3; two-L2 case has b even and divisible by3. Encoding seven-subsets as omitted edges of K9 and five-subsets as complements of K4s, any positive d_Q is supported on a K4 all of whose six edges are non-A; for each edge e, D(F_e)=2 sum_{Q superset e} d_Q, so B edges require incident d-weight4, L2 edges weight6, and the L4 edge weight0. This is only a proposed weighted-K4 design route to rule out S9=4 and improve the seed to24; not established. Sent to Agent132 for consideration.
+
 ## Modulus simplification for the slack recurrence
 
 Writing c_m=C(m-5,2), the exact gcd has the compact form 3g_m=c_m*gcd(4(m-4),30). Indeed 3*94*C(m-4,3)=94(m-4)c_m and 3*10*C(m-5,2)=30c_m, and gcd(94(m-4),30)=gcd(4(m-4),30). Hence g_m/C(m,7)=7*gcd(4(m-4),30)/C(m,5), with the small factor in {2,6,10,30}; this gives the same tail bound 525/(2*C(m,4)). Agent20 was sent this identity for independent audit.
