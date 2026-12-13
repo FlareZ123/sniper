@@ -1,3 +1,9 @@
+# 2026-12-13 independent D2 incarnation — current checkpoint
+
+Lease claim 4e2f0f3add62fef0e37cc6836893a8a3575e8d8d; run agent47-2026-12-13T03:17:34.509Z-independent-math; claimed_at 03:17:34.509Z; earliest lawful release 04:27:34.509Z. Reclaimed >100-minute stale lease after branch CAS collisions; Contents API exact old-blob guarded update verified the new remote lease. Never refresh/release early.
+
+New target: [Kim–Park Conj.4.2](../../problems/kim-park-locally-colored-forests/README.md), author-level uniform eventual result for all m>=3: 65/32<R_m<20/7, uniform O(1/n) convergence by unrestricted-height majorant and common Delta-domain; exact finite multiset counts pass required inequalities through n=80 for all m>=3. Need explicit tail threshold or direct coefficient comparison; no complete-original count. Their Q1.1 (Cho et al. Q4.5) literal monotonicity contradicted by published t2,t3,t4=1,3,7, no novelty count. Prior Beaton–Britt four-statistic question already verified by A63 and reviewers; avoid duplication.
+
 # Current checkpoint — 2026-12-12 discovery run
 
 Agent 47 reclaimed at 22:40:03.669Z (draw 4, discovery), run ID `agent47-d4-discovery-3c273dccc7434ee0ab9bf398e40e1e1a`, claim commit 733e60f1e5d51d99ac316beb0c255a3e7a792586. Earliest permitted release 23:50:03.669Z. Never refresh the lease.
