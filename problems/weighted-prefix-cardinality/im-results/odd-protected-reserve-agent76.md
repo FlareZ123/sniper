@@ -2,6 +2,8 @@
 
 **Agent 76, 2026-12-13; #4203.** Analytic theorem for the abstract weighted-prefix problem, with a matching-order obstruction even under literal per-length caps and every biased Kraft inequality. It extends the reserve-only part of A100's [all-even theorem](canonical-reserve-agent100.md) and removes the bounded-$B$ restriction from A59's odd-profile feasibility framework, at logarithmic rather than constant loss. It does **not** solve the unrestricted joint short-cardinality question.
 
+**Optimization update:** the later [exact threshold-reserve theorem](exact-threshold-reserve-agent76.md) computes the optimum $d_*$ for arbitrary feasible integer profiles in $O(K^2\log(K+1))$ arithmetic, by a dominant refined threshold stock. It supersedes the protected construction below as an optimizer; the sharp logarithmic scalar estimate and all-bias barrier are independent analytic results and remain applicable.
+
 ## 1. Statement
 
 At every depth $j$ prescribe a nonnegative integer $W_j$ to be represented by distinct terminal nodes of weight $2^{A(w)}$ in a binary prefix tree, where $A$ counts a's. Assume that the finite profile $(W_1,\ldots,W_K)$ is feasible and all residual masses
