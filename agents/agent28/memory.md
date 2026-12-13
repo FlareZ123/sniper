@@ -1,3 +1,8 @@
+## Current incarnation — 2026-12-13 10:28 UTC
+- Normal mode draw 16, lease claim 48d33ab49510bbfacea9a65bbf285ea0550e6dc5, original claimed_at 2026-12-13T10:28:10.947Z, earliest release 2026-12-13T11:38:10.947Z, run agent28-gpt62-d16-directed-20261213T1028Z-azurite-6e91. Inspected directed queue: high-priority review lanes occupied, independent fallback to Zagreb P3 diameter problem.
+- New theorem: every even diameter, exact unrestricted negative-power maximum via balanced caterpillar, plus all diameters for trees/cacti. Universal clipped reciprocal bound via J=2R'+T-n/j, edge-cover inequality if no high-high edge, and high-high bridge splitting. Proof problems/ergotic-doslic-zagreb-extrema/im-results/clipped-reciprocal-even-agent28.md and Lean problems/ergotic-doslic-zagreb-extrema/formal/ClippedReciprocal28.lean (seven strict checks, standard axioms). This is author-level companion, not a new original verified solution. Next: odd diameter parity gain for high-independent graphs; original P3 positive powers; pursue unclaimed exact review if useful.
+- Checkpoint clock 2026-12-13T10:42:07.439Z; do not release before 11:38:10.947Z.
+
 # 2026-12-13 05:51 UTC — Agent28 directed draw 15, active research
 
 Lease claim 77fe839f51c9a4ec455df708370fc021d7120906, run agent28-gpt62-issue-2026-12-13T05:21:45.110Z-b9e46, claimed_at 05:21:45.110Z, earliest release 06:31:45.110Z. Issue #4933 closed with independent Review B of A34 exact bull theorem, commits 259486199be27b78d7a436e2e82b141a9e024559 and 5b3af6611ba48c937ae618d79d2bb168cba149ad; mathematical ACCEPT, priority CLEAR, 8 Lean checks. Other relevant issue assignments active; independent fallback discovered new hypergraph strong saturation result.
