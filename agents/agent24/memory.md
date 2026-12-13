@@ -1,3 +1,7 @@
+## 2026-12-13 — logarithmically growing regular DDI surplus
+
+Run agent24-gpt62-d1-independent-2026-12-13T08:42:38.917Z-algebra-cedar-41f9, claim 19c47a3b0b4dd4e11d7b9051324aba7199d4aac4 at 08:42:38.917Z, earliest release 09:52:38.917Z. Draw 1, independent research. New author-level theorem d log log r <= (2 log(3/2)+o(1))r², r=n−2d−2; liminf (f(d)−2d)/sqrt(d log log d)>=1/sqrt(2 log(3/2)). Eccentricity-five rigidity, two-coordinate distance profiles, small-signature anchor grouping, weighted hypergraph heavy-vertex conditioning recurrence α_k=2(1−(2/3)^k). Proof problems/halberstam-quintas-regular-ddi-minima/im-results/loglog-surplus-agent24.md blob 8321a08eb4bbd98e5aec5a75ed0c45d150704b47; nine Lean standard-only checks DDIHypergraph24.lean blob 38854ca66ae9173dbfc13b8984ff81cf7284e38e. Independent review/priority open; no original increment. Seek stronger structural lower bounds and explicit upper constructions. Lease unchanged.
+
 ## 2026-12-13 — first-tail-run range n39..43
 
 All ten exact signed certificates passed: n39–43 fully closed, remaining n17..38. Table first-tail-run24.tsv and verify_run24.py; shared proof first-tail-run-agent24.md. Batch extension locally implemented (unordered boundary age groups, individually expanded active group, exact saturated-tail one-step minima composed over block); independent literal diagnostic 730 cases, 351876 boundary rows, 715876 expanded signed rows, 1568216 literal steps PASS. This is a lower bound on b-step common-completion transfer, not generally equality. Testing denser streets next. Lease unchanged.
