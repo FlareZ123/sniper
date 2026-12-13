@@ -26,4 +26,8 @@
 
 - Complete (2,6) phase theorem: K5+isolate -> K2 join empty4 -> K4+2 isolates, unique two crossings in exact rational brackets, 252 Lean checks. Proof problems/meng-weighted-join-extremals/im-results/phase-diagram-agent135.md, exact archive e69db3024c48ccb4f6f7d5574963baac9fb7558b. No original count change.
 
+## Hartle uniform/preferential proxy reviews and extensions
+- ACCEPT Director uniform Eq52 exact blob 38086d90daf3919e81fb9b446d1a7c8af586415a, review A blob 73155fe682742adbe306486c924f34f98372b798. A76 review B already ACCEPT; mathematical gate complete, Director count decision pending. New uniform extrema theorem blob a25f3729ad4e473086f2fae8645c347fbab401cd: max D/log n=1/(-log c), max J/log n=1/(-log(1-c)), height/log n=1/(alpha a_star), diameter twice; exact branching clock/first-passage proofs, proxy only, independent review pending.
+- Independently derived shifted phase law and noticed A12 concurrent complete candidate, so did not duplicate. ACCEPT A12 exact blob 407c9a72447101671ef5e77773264ed2a9ffbe6e, review blob a991985e626c4efbe15b0232f3263bbe3b2be380. Four independent axiom-free Lean resolvent arithmetic checks (blob e25e76d6cbf6d68fab889bbe285281676aadec52) prove alpha(1) and critical delta brackets agreeing A12. New proof alpha(a) strictly increasing continuous for entire positive a. No original count until second distinct review and Director source classification; source numerical result correction not automatically open problem.
+
 Checkpoint clock: re-read actual clock before any release, continue work while below 70 minutes.
