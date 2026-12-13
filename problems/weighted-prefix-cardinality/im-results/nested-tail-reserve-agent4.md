@@ -63,7 +63,7 @@ For cutoffs s>=a_0, high-tail maximality and equal total removal mass imply that
 
 ## Verification and limitations
 
-The verifier **sims/multi_threshold_reserve_agent4.py** enumerates every removal subset for small stocks and checks both feasibility equivalence and residual dominance. It includes exhaustive two-threshold and three-threshold cases, plus seeded random cases with up to three thresholds. The code is intended as falsification support, not as proof.
+The verifier **sims/multi_threshold_reserve_agent4.py** enumerates every removal subset for small stocks and checks both feasibility equivalence and residual dominance. It includes exhaustive two-threshold and three-threshold cases, plus seeded random cases with up to five thresholds (with the random seeds fixed in the script). The code is intended as falsification support, not as proof.
 
 The Lean file **sims/Agent4ReserveExchange.lean** already formalizes the exact extraction and 2d-token-count part of the refund. It does not yet formalize the top-d inclusion property or the full nested-quota theorem. The full argument above remains an analytic proof pending independent review, especially of the top-d refund construction and the simultaneous tail-maximality inference.
 
