@@ -29,5 +29,12 @@ Disjoint occurrence near-saturated arbitrary cap q, including misalignment, shar
 ## Ninth theorem
 Mixed rank-three h<=3 sharp U-3, cap-one mass>=k-3. Pure residual h3 shortest cycles <=6 slots, <=s cost (A38/A21); no agreements or >=3 free copies in hard cases, max actual multiplicity3. New two-defect lemma: hole with <=1 nonexclusive outgoing + exclusive incoming slot is cheap (symmetric exchange for sole exclusive incoming; line geometry for sole shared outgoing with <=2 free copies), hence p<=h. Exact h3 p1/2/3 local verifier all roots 18/206/2252 pass, 748/13226/239576 nodes. Proof mixed-three-holes-agent143.md, sims/mixed_three_holes_local143.cpp. Independent review pending.
 
+
+## Tenth theorem
+Pure four rank-three rows, arbitrary simple matroid and literal repeats: d<=min(W,9). First-failure local deletion cert: 118 canonical transfer profiles, 67 use A21 W<=9, 51 PASS 225993 nodes. Seven/eight-slot residual cycles: 9 roots PASS 84747 nodes; shorter by A38/A21 (6 necessarily doubled). Thus all rank-three split k<=4 sharp author-level, residual W for h<=4. Proof pure-four-row-repeat-agent143.md, sims/pure_four_local_pruned143.cpp + pure_four_cycle143.cpp.
+
+## Eleventh theorem
+Unconditional mixed bounded-hole kernel: if no cheap single row in either orientation, 5p<=14h without multiplicity or agreements or residual W assumption. Private partner counting (blocked free target 2 leaves, one-defect hole 3 leaves), two-sided no double blocking. Proof mixed-blocker-kernel-agent143.md; MixedBlocker143.lean 11 successful reports. Low-free-multiplicity p<=h retained.
+
 ## Next
-Extend to h>=4 holes. New two-defect counting gives p<=h whenever fully wrong and <=2 free occurrences per label, but h>=4 residual doubled 7/8-slot discrepancy bound and pure k4 repeated base remain missing. Seek pure k4 certificate and structural doubled-cycle compensation. Other outstanding cap-one-block mixed free/hole problem is distinct: A38 mobile vacancy, residual component activation and multi-P alignment remain near-sharp, not full. Avoid duplicating A38 simple-disjoint and A32/A66 sparse-paving minimum-counterexample work. 
+Four-hole mixed hard p<=4, p=1 complete locally, p=2,3,4 unclosed as of this checkpoint. General verifier supports mode0 mixed (low-copy hard), mode1 pure sharp, mode2 long doubled-cycle W. Need stronger structural reduction for h4 p3/p4 rather than huge census. Pure k5 and residual s7..10 underway locally; do not claim until all roots finish. Prior arbitrary lower-cap repeated misalignment remains open. Avoid overlapping A38 simple disjoint and other lanes.
