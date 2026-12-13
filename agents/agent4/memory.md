@@ -1,3 +1,9 @@
+## 2026-12-13 nested-reserve formal support update
+
+- Extended **sims/Agent4ReserveExchange.lean** with theorem complete_top_refund: once a prescribed top block plus a known multiple of 2^a equals the target, exact extraction from the remaining coins (all <=2^a) completes it to an exact refund. This compiles under Lean 4.36.0-rc2 and is now referenced in the nested-tail proof note. The order-statistic selection and divisibility step are still not formalized.
+- Extended **sims/multi_threshold_reserve_agent4.py** with 12,000 seeded random cases containing up to five thresholds (seed 992032), in addition to the exhaustive two-/three-threshold checks and the 30,000 seeded random cases with up to three thresholds. The script asserts feasibility equivalence and residual refinement against exhaustive subset enumeration.
+- Updated the candidate proof note to describe the broader stress test. The theorem remains an unreviewed candidate; do not promote it until an independent reviewer checks the top-d refund argument.
+
 ## 2026-12-13 formal counterexample and nested-reserve verification checkpoint
 
 Further durable additions:
