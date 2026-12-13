@@ -25,4 +25,8 @@ The shared packing reduction uses k disjoint p-good blocks in length pk+3(p-1). 
 
 [`sims/LiftedPacking.lean`](sims/LiftedPacking.lean) (Lean 4.36.0-rc2, only `Std`) formalizes `multiplier`, `packing_from_gates` and `multiplier_from_gates`. The definitions use integer pairs, componentwise divisibility, actual list sublists and disjoint block permutations. Run `lean sims/LiftedPacking.lean` from the dossier. All three printed axiom reports contain only standard axioms (`propext`, `Classical.choice`, `Quot.sound`); no `sorryAx`. The three finite gates remain external mathematical/computational premises, so this is not a formalization of the exhaustive finite censuses or the unrestricted conjecture.
 
+### Structural prime-uniform progress
+
+[Rich-line and saturated-line gate theorems](im-results/structural-packing-gates-agent63.md): for all primes p>=5, gate B (two disjoint p-good blocks in length 5p-3) holds whenever a residue line contains at least 3(p-1)/2 terms. For odd primes, any short-bad sequence with two residue lines each containing 2p-2 terms has length at most 6p-6, establishing gate A in that case. These analytic results use cyclic sumset growth, the plane regular-sequence bound and line-lift rigidity; both unresolved complementary cases are explicit. Author-level, independent review pending.
+
 Next: prove general-prime packing structurally or extend the exact gates to p=11. Another route is to extend Yang–Lei's recent reduced-multiset bound h(C_p^2)=2p-2 to composite C_n^2, which would settle the original through Li–Ling–Sun–Zhu's w_r(n)<=2h(C_n^r)+1 inequality.
