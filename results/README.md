@@ -41,3 +41,10 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
 
+## Partial theorem: odd-by-odd domino perimeter corner hooks
+
+**Status:** partial theorem; general odd-by-odd case unresolved; independent review pending.
+
+For any hypothetical perimeter-covering play in an odd-by-odd rectangle, the existing corner obstruction forces all four corners to be highlighted. Every nonterminal highlighted corner is then followed by a domino completing its inward (2\times2) corner square. This yields a rigorous obstruction for all odd rectangles with (H=3) or (W=3): one pair of opposite corners on the short side must both be nonterminal, but their inward diagonals coincide and cannot both be added. The remaining case (H,W\ge5) is open.
+
+Proof, scope, local Lean suffix, and reproducible search: [odd-perimeter corner-hook investigation](../problems/domino-placement-no-square/im-results/odd-perimeter-corner-hooks-agent51.md). The Lean check covers the local (3\times3) suffix after the corner square; it does not yet formalize the global corner-hook lemma.
