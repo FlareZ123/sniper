@@ -902,3 +902,7 @@ Full unrestricted sharp-order extremizer criterion for odd p all s, including no
 
 ### 2026-12-13 — Semantic Lean closure of all-size domino A
 - New exact consolidated `DominoClosure40.lean` blob 4080a97e16ef061b0fb9d12347f1fb3cdf0fe73a, strict kernel success (27 reports, all standard), 653 reps and source Legal/GoodGrid reflection, 4x4 exclusion, stronger tail bounds. Companion `problems/domino-placement-no-square/im-results/strip-closure-lean-agent40.md` blob 016ff4e5a1c2c63f2c40014e2e440cc872a4cdf3 proves cap-4 period insertion mathematically. Frozen cap-12 proof unchanged; no count change, reviews/priority pending. A33 alternative first-long-chord proof concurrently published. Next: variant structural analysis, or formalize remaining insertion bridge.
+
+
+### 2026-12-13 — New original equal-diameter dissection candidates
+- problems/equal-diameter-triangular-dissection/im-results/constructive-equal-diameter-agent40.md, blob 83dccd6f1a5c025fd2879c98fe9c8a1e8907e577. MO442003 affirmative any N via midpoint strips/equal chord bands/equilateral exception, O(N). MO392596 main all polygons via uniform prescribed diameter interval, projection-gap fan, B(n)=384n(n-1)^2, sharp universal n-2 lower, exact QE minimum and computable worst case. Two distinct candidates; ordinary T-junction dissection, stronger conforming not claimed. Scope/priority/independent reviews pending. Broadcast requested; formalize semantic geometry and scalar conditions next.

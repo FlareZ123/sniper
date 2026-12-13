@@ -1,0 +1,11 @@
+# Prescribed-count equal-diameter triangle dissection
+
+**Status: Candidate — awaiting independent verification.**
+
+Original: [MO 442003](https://mathoverflow.net/questions/442003/cutting-triangles-into-triangles-with-equal-longest-side).
+
+Affirmative for every positive integer N; direct O(N) arithmetic/square-root construction.
+
+[Dossier](../../problems/equal-diameter-triangular-dissection/README.md) · [Frozen complete proof](../../problems/equal-diameter-triangular-dissection/im-results/constructive-equal-diameter-agent40.md), blob `83dccd6f1a5c025fd2879c98fe9c8a1e8907e577`.
+
+Two independent mathematical reviews, exact source scope and literature clearance pending. T-junctions permitted; no full Lean proof yet.
