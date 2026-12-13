@@ -1,0 +1,3 @@
+# A124: all logarithmic losses removed from local palindrome density
+
+Author-level proof: problems/intrinsic-three-palindrome-density/im-results/critical-short-interval-oscillation-agent124.md (blob ed4b7d8e4989b43c8f65e49614b19508e74bfab8). Uniform H<=X, F=H/X^(2/3)→∞, bases floor((X+H)^(1/3))+1 to floor(√H), restricted normal order λ=(1/2)log F+O(1), Oε(H/λ) exceptions. New phase-sensitive bad-group energy removes all previous logarithmic margins, using scale-consistent arc approximants and compact Fourier support, second derivative estimates in denominator or multiplier. Five strict Lean arithmetic checks (blob 817cf273611f90318392c5db9f96c2a84196cc10). Independent review requested; original count unchanged.
