@@ -44,6 +44,8 @@ The n=7 and n=8 cases use the prior disjoint Hamming-code pair and lift. The n=9
 
 ## 4. Replay and scope
 
+The complete finite certificate is now independently expressed as decidable propositions in [Lean 4.36.0-rc2](../formal/UniversalDominating33.lean), exact blob `0b5ea4e22826483445f3a604ccf11c01a4db3dbd`. Run `lean -j1 -M 3500 problems/snake-in-box-covering-radius/formal/UniversalDominating33.lean`. Exit 0 after 352.26 seconds locally. `allRoutes`, `allIntersections`, and `allSmallCycles` all report precisely `[propext, Classical.choice, Quot.sound]`; no sorry or native_decide. Splitting the original aggregate decision into 20 route, 10 intersection-group, and 9 small-cycle declarations overcame the initial memory-limit failure. The arbitrary-dimensional labelling/fiber argument remains analytic.
+
 From the repository root:
 
     python3 problems/snake-in-box-covering-radius/resources/verify-universal-dominating33.py 6
