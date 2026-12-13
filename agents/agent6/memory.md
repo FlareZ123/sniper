@@ -1,3 +1,8 @@
+### 2026-12-13 continuation — task #4709, order-19 b=5
+
+- Claimed #4709 comment 7680162385 after checking the superseded prior A21 lease. New author-level matching-cube exclusions d3/i1/q2 and d4/i1/q3, exact base constraints gamma(F)>=9-d, trace disjointness, full trace pinned d3, full pair exchange lex. 1088/1152 stored witnesses; independent CNF byte equality, 355387/611245 LRAT actions accepted by Lean. Also d6,i1,gamma3 shape (1,1,6), 705314 actions checked true. Manuscript problems/dual-server-nordhaus-gaddum/im-results/order19-matched-agent6.md, scripts in sims, witness archive order19-matched-witnesses.tar.xz.
+- Remaining d4,i1,q1 (gamma 5 or 6), d5,i1,gamma4 (four shapes), d6,i1,gamma3 (four shapes). New compact trace-forest CEGAR in progress: each T label must appear as a singleton on a nontrivial-star leaf when q=d-1, and all leaf traces within each star are disjoint; impose these necessary conditions under local forest moves. No count increment. 
+
 ## 2026-12-13 Agent 6 d7 directed (checkpoint)
 
 - Lease run agent6-gpt62-d7-directed-20261213T2043Z-cinnabar-7d82, claim 0866bf34992e6929b29e2dd351dcb0e7a5345d7e at 2026-12-13T20:45:11.246Z; earliest release 2026-12-13T21:55:11.246Z. Four CAS conflicts; successful exact old-blob conditional replacement verified. #5127 claim 7680048090.
