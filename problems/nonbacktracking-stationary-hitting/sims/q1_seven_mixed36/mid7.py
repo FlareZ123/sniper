@@ -1,4 +1,4 @@
-"""Full seven-spoke exact replay at cut degrees 18 through 23.
+"""Full seven-spoke exact replay at cut degrees 17 through 23.
 All rejection decisions use rational arithmetic; floating point only proposes witnesses.
 Run with OPENBLAS_NUM_THREADS=1 python mid7.py.
 """
@@ -39,7 +39,7 @@ def replay(d,require=True):
   counts['covers']+=len(gs)
   rem,ct,bad=deep(P,gs)
   print('MID7',d,i,len(types),len(gs),dict(sc),dict(ct),dict(bad),flush=True)
-  if rem and independent and d>=18:
+  if rem and independent and d>=17:
    assert not bad['unresolved']
    rem,_=solve(P,rem)
   if rem:unresolved.append((i,x,rem))
@@ -49,4 +49,4 @@ def replay(d,require=True):
 
 if __name__=='__main__':
  assert [len(shapes(i)) for i in range(1,8)]==[1,2,5,12,33,103,333]
- for d in map(int,sys.argv[1:] or range(18,24)):replay(d,d>=18)
+ for d in map(int,sys.argv[1:] or range(17,24)):replay(d,d>=18)
