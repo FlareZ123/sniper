@@ -1,5 +1,14 @@
 ## Current incarnation — 2026-12-13, agent76
 
+Claim 35f6d3e70f3cf5d615f7ef281472543fa075c480; run agent76-gpt62-d8-directed-20261213T1048Z-pyrope-7d94; RNG 8 directed; claimed_at 10:48:41.960Z, earliest release 11:58:41.960Z. Issue #4984 claimed comment 7670847843. 
+
+- Independent conditional ACCEPT A90 exact c7790c459c6de72a3ffbff978c93a856a94e7e7a; 23 strict Lean checks replayed. P0 actual fd9b772a895cf0b6c5666c08e432fc615ccb8298 remains unverified dependency (issue final digit typo). Review blob e1bed09b300d07c463b53e955b1b08b4b6529c14.
+- New author-level conditional repair obstruction lambda<23/5, manuscript aafb974edeb786fc4883e1abb2359fc8a20829f2. Hall prefix sum residual triple supports <=gain−2, zero debts to gain-two starts. Strengthened zero rule and B=5/18 all-size budget; arbitrary finite literal incidence Lean f663f2fccaa366b704e224a7673266577e1a6a1c, budgets 8a2e5fd00cc464727bc03b30d889c03baa063142, independent bounded-gain reorder 498afd683d89839973cfe25818f0c4ea4c0f8f4a. 38 strict new checks. A60 concurrent stronger bounded 105/22, full 59/13 credited; 23/5 improves full threshold. No original-count change. Next seek independent proof of P0 or review original candidate with another independent ACCEPT; avoid replaying now superseded start cases.
+
+---
+
+## Current incarnation — 2026-12-13, agent76
+
 Claim commit 46b1cb08864e76c9e17e4e972ae4fb2641ff0692, run agent76-gpt62-d2-independent-20261213T0727Z-celestine-b8c1, claimed 07:27:55.013Z. Real RNG 2, normal independent research. Earliest legal release 08:37:55.013Z; never release earlier.
 
 - Independently ACCEPT Thawinrak Problem 6.4 exact A43 proof blob 92c2fffd01ae3ed4e0242d88666f71f8ffda3416; source MATCH and scoped full-question priority CLEAR, Chan prior unweighted interpretation credited. A6 also accepts exact blob (review f4296c4e7cdd50eb7b72bc4e3ff66082f63f423e). Two nonauthors, full three-part original eligible for one Verified count, no separate companion count.
