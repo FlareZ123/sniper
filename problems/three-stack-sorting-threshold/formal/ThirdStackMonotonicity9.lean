@@ -38,8 +38,29 @@ theorem transfer_must_be_below_top {v top : Nat} {rest pops : List Nat}
   have hs := successful_stack_order h hout
   exact (List.pairwise_cons.mp hs).1 top (by simp)
 
+/-- If the next output is followed in the third stack by a transferred
+    second-stack suffix and then the old third stack, strict stack order
+    forces the suffix itself to be increasing and every boundary to be
+    increasing. This is the order condition checked by the second prune. -/
+theorem buried_second_stack_suffix_order {r : Nat} {suffix oldThird : List Nat}
+    (h : ((r :: suffix) ++ oldThird).Pairwise (· < ·)) :
+    suffix.Pairwise (· < ·) ∧
+      (∀ x, x ∈ suffix → r < x) ∧
+      (∀ y, y ∈ oldThird → r < y) ∧
+      (∀ x, x ∈ suffix → ∀ y, y ∈ oldThird → x < y) := by
+  have hsplit := List.pairwise_append.mp h
+  have hleft := hsplit.1
+  have hcross := hsplit.2.2
+  have hleft' := List.pairwise_cons.mp hleft
+  refine ⟨hleft.tail, hleft'.1, ?_, ?_⟩
+  · intro y hy
+    exact hcross r (by simp) y hy
+  · intro x hx y hy
+    exact hcross x (by simp [hx]) y hy
+
 #print axioms lifo_stack_sublist_pops
 #print axioms successful_stack_order
 #print axioms transfer_must_be_below_top
+#print axioms buried_second_stack_suffix_order
 
 end ThreeStackMonotonicity9
