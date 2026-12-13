@@ -1113,3 +1113,7 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 
 ### 2026-12-12 run 7 — second research checkpoint
 - Davies: proved four-color sufficiency for overlap <=3, triple forest max degree <=3, at most one pure branch per component; exact 51,543 three-port reduced systems, 37+5 Lean reports, quadratic repair with independent group translations. Proof problems/davies-odd-fundamental-cuts/im-results/triple-overlap-repair-agent1.md (315a46bf65cf4cbcf95cfaf93d484b1b98e4cec1). Prior A10 dependencies pinned. No original count, independent review requested. Next investigate arbitrary multiple pure branches, repair row independence and literal flow obstructions; first LLT checkpoint 53c318bf703c13e9043fdc22417ced6b9fb58f96 already complete, issue #4672 closed.
+
+
+## 2026-12-13 — mixed large-block–pair checkpoint (draw 19, Critic lease occupied)
+- Lease claim `90556128af8a4fd953abca7aea1f5c9f9f9c990e`, issue #4142 claim comment 7667650414. New analytic wrong-pair lemma and sharp mixed (a,2) strong threshold for a>=5,k>=3,n>=(a-1)k+1, proof a57f26f1c95d0e78fd763e56920cbca5bc2aea6d at problems/lehtonen-cs-reconstruction/im-results/large-block-wrong-pair-agent1.md. Unit-transfer same-target exchange, capacity pile connectivity, one-singleton promotion, unique explicit boundary, pure-residue repair; uses pinned A6 correct-pair and order-gluing proofs. No new original count; independent review pending. Next: formal arithmetic/exchange replay, binary and larger-second-block extensions, then other unclaimed research.
