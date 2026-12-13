@@ -64,6 +64,13 @@ M_{k,(a,\ell)}=\binom{k}{\ell}(2b_a)^{k-\ell}.
 \]
 This is the confluent Vandermonde matrix for the nodes \(2b_a\) with multiplicities \(g_a\), whose determinant is \(\prod_{a<b}(2b_b-2b_a)^{g_ag_b}\). Restoring the determinants of the within-class Vandermonde transformations gives (4). In particular, this coefficient is nonzero, so \(\deg D=D\) exactly and the Wronskian is nonzero.
 
+In original Gaussian parameters, the absolute value of this coefficient is
+\[
+\prod_a\prod_{i<j\in G_a}|(\mu_j-\mu_i)\cdot v|\;
+\prod_{a<b}|v^T(\Sigma_b-\Sigma_a)v|^{g_ag_b}. \tag{5}
+\]
+Thus the Wronskian has an explicit nonzero determinant certificate in terms of projected within-covariance center separations and cross-covariance separations. For lattice atoms these factors can be bounded below after a direction and scale normalization are fixed, but the bound deteriorates with the finest scale and with the chosen projection. This is precisely why (1) alone does not give the uniform quantitative moment residual needed in #4264.
+
 Choose \(j\) with \(c_j\ne0\). Multilinearity and alternation give
 \[
 W(F,\phi_1,\ldots,\widehat{\phi_j},\ldots,\phi_m)
