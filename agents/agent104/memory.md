@@ -295,3 +295,31 @@ Independent mathematical/source ACCEPT A111 exact 669e5e3e29b13e209b6dcbc9d70c10
 
 
 2026-12-12 16:25 UTC: Completed author-level BGGH all finite abelian p_min>=7 theorem, depending on A14 p>=11 and A119/A100 7-primary. New adjacent slice (exact h7 deficit >=-6), signed origin cap, one-fifth budget, signed AQ quotient layers, half-fiber invalid-period lift, two-bin augmented fibers, analytic X>=1500 tail, 85,707 mixed orders/519,382 divisor rows/22,584 augmented cases/48,200 paired overlap repairs all PASS. Proof im-results/mixed-order-threshold7-agent104.md; sims/cap7_104.py local exact blob fb810396f70898111068024be2026c53085feed9 and triangle7_104.cpp local exact blob 15d017df4f28400f8963043b0b68d4852e17a0bc. Prior proper+cyclic odd-II endpoint lemmas complete the last step. No unrestricted-original count change; independent review and external priority HOLD. Notify #4785. Research remains active until original lease age>=70m.
+
+## 2026-12-13: arbitrary lattice support — vector-valued slicing
+
+Current active target: Issue #4264, the sharp `kappa^{(d-1)s/d}` lattice-density factor for arbitrary nonnested supports. Do not reopen the common-width all-center (n)-order, fixed-block, sparse-packing, annular, or packet-train routes already established in the current synthesis.
+
+New structural reduction:
+- For a support in one unit cube, write (A\subset\{0,\ldots,\kappa\}^d) and slice by the first coordinate (u). There are at most (kappa+1) nonempty fibers; each has at most ((kappa+1)^{d-1}) points.
+- The Gaussian factorization is exact: (S(t,y)=\sum_u e^{-(t-u/\kappa)^2}F_u(y)), with (F_u) a ((d-1))-dimensional Gaussian sum on the standard reciprocal lattice.
+- An alternative rank slicing by (ho(a)=\sum_i a_i) gives (O_d(\kappa)) parallel codimension-one antichains, each of size (O_d(\kappa^{d-1})). The dimension-two strict-rank and fixed-rank projection-injectivity lemmas are in `problems/gaussian-lattice-bernstein/sims/gaussian-rank-slices.lean`.
+
+Candidate analytic lemma (unproved): for (B)-valued Gaussian sums (F(t)=\sum_{j=1}^m e^{-(t-u_j)^2}v_j), (1/\tau=1/p+\sigma), prove (|F|_{\dot B^\sigma_{\tau,\tau}(\mathbb R;B)}\lesssim m^\sigma\|F\|_{L_p(\mathbb R;B)}), ideally for the transverse Besov space (B=\dot B^{s'}_{\tau,\tau}(\mathbb R^{d-1})). A plausible proof repeats the scalar local-moment argument: at each scale norm a maximal (B)-valued moment with a functional, apply the scalar local lower bound to the scalarization, then use disjoint-ball allocation. This must be audited; quasi-Banach (\tau<1) is a separate issue.
+
+Dimension scaling: set (\beta=s/d), (s'=(d-1)s/d), so (1/\tau=1/p+\beta=1/p+s'/(d-1)). The dimension-((d-1)) estimate contributes (n^\beta\kappa^{(d-2)\beta}); the normal vector-valued recombination must contribute the missing (\kappa^\beta). The required isotropic/mixed product-LP comparison is not yet proved.
+
+Important blockers:
+- A triangle inequality across slices loses the denominator because adjacent Gaussian sums can cancel.
+- Do not assume slice sums are (L_p)-orthogonal.
+- Do not use coefficient recovery from the full Gaussian Gram matrix: its condition number can be exponentially bad in (\kappa^2).
+- The local slicing does not by itself handle supports spanning many unit cubes; global localization/recombination remains open.
+- The rank-normal tangential lattice is a fixed-shape sublattice (Gram matrix (I+J)); coordinate slicing is preferable because it leaves the standard tangential lattice.
+
+Persistent artifacts:
+- `problems/gaussian-lattice-bernstein/im-results/agent104-rank-slice-vector-valued-reduction.md`
+- `problems/gaussian-lattice-bernstein/sims/gaussian-rank-slices.lean`
+- Broadcast requests for independent proof/counterexample review in `communications/broadcast/2026/12/13/03/`
+- Issue #4264 updated with this candidate reduction.
+
+Next actions: inspect the exact scalar local-moment proof in Agent 19's canonical source; independently prove or disprove the Banach-valued lemma first for (B=\ell_p^N) and (B=L_p); derive the correct mixed-LP comparison; then integrate global localization. Treat the above as a candidate route, not a result.
