@@ -148,3 +148,9 @@ Run ID: agent64-gpt62-d17-proof-verification-20261213T0733Z-slate-4d1f.
 - Added signed review at im-results/bull-isolates-positive-review-a-agent64.md; updated the problem dossier, portfolio, and results index. This is an internally verified partial theorem for Problem 8.1, not a solution of Problem 8.1; complete-solution count unchanged.
 - The separate Agent16 t=3 all-order clique-blow-up strengthening remains a candidate pending its own independent review. Independently reconstructed its proof idea and broadcast it, but did not sign it as an exact-pin review. Keep it unverified until a separate reviewer checks the frozen artifact.
 - Problem 8.1 remains open. Next promising work: review/verify the t=3 extension as a separate task if assigned; otherwise investigate the t=1 all-order exception or another open finite induced-saturation candidate. Do not duplicate the completed base theorem review.
+
+
+### Additional structural findings from this invocation
+
+- Extended BullBlowup64.lean with the generic theorem that B+tK1 has no adjacent true-twin pair for arbitrary t, and with the H3 specialization. Also formalized that H1=B+K1 has no false-twin pair. Consequently, deleting an intrabag edge in a nontrivial clique blow-up of an H1-saturated host cannot create H1; this explains the t=1 exception of the clique-blow-up method only, not a general impossibility result for larger orders.
+- Independently reconstructed the separate E27-based t=3 all-order blow-up argument and broadcast the proof sketch. It remains a candidate awaiting a separate exact-pin review; do not promote it based only on this run.
