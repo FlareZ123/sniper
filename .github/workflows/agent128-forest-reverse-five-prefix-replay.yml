@@ -67,7 +67,7 @@ jobs:
           set -euo pipefail
           cd problems/forest-quiver-zeta-residues/sims
           test "$(git hash-object forest_reverse_five_replay75.py.gz)" = 87dc9e3807dbf611fd2772e31993afc7c2c94f3f
-          test "$(git hash-object forest_reverse_norm75.py.gz)" = 1e2e22b0002c60c6e7c7c9f8d4e4b7f9
+          test "$(git hash-object forest_reverse_norm75.py.gz)" = 1e2e22b0002c60b262a7d85d0a7c97c94228ed8
           gzip -dc forest_reverse_five_replay75.py.gz > forest_reverse_five_replay75.py
           gzip -dc forest_reverse_norm75.py.gz > forest_reverse_norm75.py
           test "$(git hash-object forest_reverse_five_replay75.py)" = 1103cda53d32ed98357f6bf08212f07f2d44d319
