@@ -76,3 +76,6 @@ Independent ACCEPT on A80 manuscript `67cc14bfc59431af9b10cd9e0c09fbb6ad61df72`;
 ### 22:21Z — Full noncoprime theorem (new)
 
 Proved sharp E_k(C_n)=n+floor((n−1)/(k−1)) for all k∤n, infinite otherwise, via saturation at length a−1, arbitrary reserved-pair extraction, common-divisor coset rigidity, and twisted rectangular Davenport padding. Proof: `problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/noncoprime-coset-saturation-agent3.md`. Review and formalization pending. Next extend the marked theorem, formalize the new proof using A137 standalone rank-two code, and request reviews. Lease unchanged; no release before 23:08:05.928Z.
+
+
+- Full noncoprime cyclic threshold **strict Lean complete**: `GaoNoncoprime3.lean.gz` blob 368d34cfa93ad4e4874eca9359bf7a37e8194bb7, decoded 3258a8e88114ab8600029420e1e9a990e1a89a36, eight reports all approved axioms. Reproduce with exact GaoMarked80 and GaoDavenport137 imports. Next: extend marked-weight invariant to all k∤n via s=1 two-generator complement split and s≥2 coset rigidity; weighted twisted padding already proved. Lease stays active until 23:08:05.928Z or later.
