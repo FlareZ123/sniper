@@ -128,15 +128,37 @@ theorem two_bead_F3_eval : 3-A0+2*beadR (2/25)-classW3=twoBeadF3 := by decide +k
 theorem two_bead_endpoint : twoBeadF3-3*rootMax=twoBeadMargin /\ twoBeadMargin>0 := by decide +kernel
 theorem two_bead_delta_at_three : twoBeadDelta 3=0 := by decide +kernel
 theorem two_bead_delta_nonneg (L : Nat) (hL : 3 <= L) : 0 <= twoBeadDelta L := by
-  have hL' : (3:Rat) <= (L:Rat) := Nat.cast_le.mpr hL
-  have h1 : 0 <= (L:Rat)-3 := sub_nonneg.mpr hL'
-  have h2 : 0 <= (19831:Rat)*(L:Rat)+6532 :=
-    add_nonneg (mul_nonneg (by decide) (Nat.cast_nonneg L)) (by decide)
-  have h3 : 0 <= (7:Rat)*(L:Rat)+4 :=
-    add_nonneg (mul_nonneg (by decide) (Nat.cast_nonneg L)) (by decide)
-  have h4 : 0 <= 625*((7:Rat)*(L:Rat)+4)^2 :=
-    mul_nonneg (by decide) (sq_nonneg ((7:Rat)*(L:Rat)+4))
-  exact div_nonneg (mul_nonneg h1 h2) h4
+  let x : Rat := (L:Rat)
+  let num : Rat := (x-3)*((19831:Rat)*x+6532)
+  let den : Rat := 625*((7:Rat)*x+4)^2
+  have hx0 : 0 <= x := by exact Rat.natCast_nonneg
+  have hsubEq : x-3 = ((L-3:Nat):Rat) := by
+    dsimp [x]
+    rw [← Nat.sub_add_cancel hL, Rat.natCast_add]
+    exact Rat.add_sub_cancel
+  have hsub : 0 <= x-3 := by
+    rw [hsubEq]
+    exact Rat.natCast_nonneg
+  have hlinear : 0 <= (19831:Rat)*x+6532 :=
+    Rat.add_nonneg (Rat.mul_nonneg (by exact Rat.natCast_nonneg) hx0) (by exact Rat.natCast_nonneg)
+  have hnum : 0 <= num := Rat.mul_nonneg hsub hlinear
+  have hbaseEq : (7:Rat)*x+4 = ((7*L+4:Nat):Rat) := by
+    simp [x, Rat.natCast_add, Rat.natCast_mul]
+  have hbase : 0 < (7:Rat)*x+4 := by
+    rw [hbaseEq]
+    exact (Rat.natCast_pos).2 (Nat.add_pos_right (7*L) (by decide))
+  have hden : 0 < den := by
+    have hsq : 0 < ((7:Rat)*x+4)^2 := Rat.pow_pos hbase
+    exact Rat.mul_pos (Rat.natCast_pos.mpr (by decide)) hsq
+  have hden0 : den ≠ 0 := by
+    intro hz
+    rw [hz] at hden
+    exact Rat.lt_irrefl hden
+  have hquot : 0 <= num/den := by
+    apply Rat.le_of_mul_le_mul_right (c:=den) ?_ hden
+    rw [Rat.div_mul_cancel hden0]
+    simpa using hnum
+  simpa [twoBeadDelta, x, num, den] using hquot
 def base : Rat := 4319/1800
 def baseGap : Rat := -4014511/52619400
 theorem global_base_gap : base-3*rootMax=baseGap /\ baseGap<0 := by decide +kernel
