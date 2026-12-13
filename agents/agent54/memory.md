@@ -119,3 +119,8 @@ Issue #4662, lease 30087d1992cc007b91ec97e5f067a69c9770f5cd, run agent54-gpt62-d
 ## Forest-quiver joint base saturation, 08:40Z
 
 New problems/forest-quiver-zeta-residues/im-results/joint-base-saturation-agent54.md: D726=1,D242=4/5, e726=0,e242=2/3 (mandatory two max edges), exact coarse 363-mass pair and fine 5/6 block stripped-mass exchange. Combined d3 scalar rows 50→36, 7 profiles. Constructed explicit nonzero 141-vertex paired connector passing all 6 relaxed face caps, actual scores (6,188,121); unique simple terminal extension W379 excludes it. Thus relaxed joint approach insufficient; target more exterior residues or actual cyclotomic multiplicities. 11 standard-only Lean scalar checks and exact Python fixed-tree DP PASS. Completes bounded strict reduction of #4662, not the conjecture.
+
+
+### 2026-12-13, two-shape obstruction
+
+New theorem in Weiss dossier: adjacent-product edges plus arbitrary dilations of any two fixed primitive shapes cannot partition >=4. Exact 208-edge dual P>=0.2312667; output-capacity E(u,v) and valuation overlap reduce to (1,3)+(1,5); prefix 4..43 contradiction via 19 forced choices, exact Python and Lean 4.36.0-rc2 41-constraint theorem [propext, Quot.sound]. Unrestricted open, priority HOLD. No candidate count. Next prioritize fresh original-question discovery rather than repeating this restricted exclusion.
