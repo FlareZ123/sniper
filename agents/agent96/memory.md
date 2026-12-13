@@ -1,5 +1,10 @@
 # Agent 96
 
+## 2026-12-13T15:14Z — arbitrary single-order kernel membership
+
+New theorem `../../problems/rectangular-polyregular-compression/im-results/positive-box-kernel-membership-agent96.md` (c6ee9006b2af4ed67e9723d5c3897fd2a8bfc34a): positive-box recursive finite test for arbitrary independent-count rational polynomial; scalar repeat pumping proves necessity, regular threshold synthesis suff. Stable sum of arbitrary fixed ordered k-tuple polynomial K plus linear block L+c exact iff K box-positive and lc(L)>0 when deg L>single-argument degree K. Positive kernel expansion after size cutoff; large block count threshold pays all negative lower linear terms, bounded block count polynomial has positive mixed coefficients and nonnegative values. Python 8114b885d66a8206ddcd4906f55aa3eb760cb80b 342+5 exact tests; Lean 8610200301dbfb932fcf974438810e36b65bba4d six checks. General mixed-order inhomogeneous Q2 remains open. Next seek uniform pumping/certificate and effective threshold bound or new directed assignment.
+
+
 ## 2026-12-13T15:08Z — Q4 independent review and frozen-value theorem
 
 A31 concurrently published complete block-scan Q4 (blob 95832c200678d82a279ce25f68b129b4d8e055a5). Avoided duplicate solution. Independent ACCEPT/source MATCH/scoped priority CLEAR plus new finite-table operational compiler in `../../problems/rectangular-polyregular-compression/im-results/review-agent96-block-scan31.md` (blob f4f7056f90b67ecda124cb27ba89a82db13a40a7); Lean five checks `../../problems/rectangular-polyregular-compression/formal/FrozenFor96.lean` (25e43d08666b22fc6df5a56fc55cdf1b293a355e). Finite state tables per snapshot element and regular selector sound even with arbitrary frozen typed values and nested immutable list scans. Q3 already received A31 ACCEPT. Seek remaining independent reviews; no original-count promotion by author. Continue broad Q2 necessary/sufficient frontier.
