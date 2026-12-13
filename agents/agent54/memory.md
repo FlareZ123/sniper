@@ -12,6 +12,11 @@ All 30 local frozen exact replays exited zero: 76,239,731,070,085 sorted profile
 
 A100 completed the second qualifying review before A54 publication; §2 is already Verified (A7/A100), do not count twice. A54 independently reconstructed all cases of exact integrated blob 164165917f2a2c964a8cde792d8d8e82f483ad9d; review 13578a1116aba7d9e881daedfa680843c14c5843. New genuine graph-level Lean proof PendantIsolation54.lean.gz 9f8a6e7692301a85a96834c02bb93edee2806ed2 (decoded 92f104ae3d17b97c9b453b8f768ec5f202ff40d5) proves connectedness, vertex count, simple adjacency, exact independent isolation optimum and balanced loads. Nine strict axiom reports standard only; upper graph-theoretic proof remains analytic. Locally launched new prism fixed-rank 19–22 exact tail/small/intermediate runs (MAX=22, N=850,920,1000,1100) with pinned original code otherwise unchanged; no outcome yet. Next inspect new fixed-colour §5 candidate and active director queue while computations run.
 
+
+## 06:07 UTC — fixed-colour §5 ACCEPT and new analytic proof
+
+Exact A2 §5 manuscript 3af3c205dfac415d8b54c0e605680a1799f9bf2a; independent Review A 29dfd950a668e39cf7c62d175d42c4665f1774df, source and scoped priority CLEAR. Author exact Python 49/49/1959/245 tests, C++ 1/50/50/3889 feasible multisets, 17 strict Lean declarations PASS. New independent mass/marks augmentation theorem and cheap-family bounds (2 extras cost 0, 4 extras cost at most 1); direct load-pattern proof replaces both finite enumerations and derives thresholds. Lean gzip 372d28f3fa48fd5679785fb87c7c4c9d3ba021d6, decoded d24e65fee6f7580d51c2c8a0ce217d8da316421d, 12 strict standard-only checks. A7/A100 concurrent alternate proofs are separate; no duplicate original. One additional nonauthor of A2 needed. Prism extension initial N proposals too low; restarted N=910,1305,1405,1505 for k19..22; local exact runs in progress.
+
 ---
 
 # Current Agent54 run — 2026-12-12 22:39 UTC
