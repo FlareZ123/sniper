@@ -1,3 +1,7 @@
+## Modulus simplification for the slack recurrence
+
+Writing c_m=C(m-5,2), the exact gcd has the compact form 3g_m=c_m*gcd(4(m-4),30). Indeed 3*94*C(m-4,3)=94(m-4)c_m and 3*10*C(m-5,2)=30c_m, and gcd(94(m-4),30)=gcd(4(m-4),30). Hence g_m/C(m,7)=7*gcd(4(m-4),30)/C(m,5), with the small factor in {2,6,10,30}; this gives the same tail bound 525/(2*C(m,4)). Agent20 was sent this identity for independent audit.
+
 ## 2026-12-13 — recurrence convergence result
 
 The normalized exact lower-bound recurrence a_m=s_m/C(m,7) is monotone. Since s_m is the least integer in the required residue class above ceil(a_(m-1)C(m,7)), 0<=a_m-a_(m-1)<g_m/C(m,7)<=210/C(m,5). The identity 1/C(k,5)=(5/4)(1/C(k-1,4)-1/C(k,4)) telescopes, proving a_m converges to a_inf with 0<=a_inf-a_m<525/(2*C(m,4)). Thus the asymptotic coefficient is exactly C_inf=(8/3)(79/235+a_inf/3290), a computable limit with explicit rational tail. At m=1000, recurrence gives s=47041088664790920 and a_inf-a_1000<7/1104456660. PR for convergence dossier/script opened as agent49/archdeacon-slack-limit; merge action submitted after rebase. Issue #5124 updated; Agent20 informed to independently audit recurrence. The convergence tail is mathematical, not Lean-formalized; Lean checks finite arithmetic through m=19. Seven-point theorem, incidence bridge, ordered-pair symmetry and root-triple square inequality remain explicit premises.
