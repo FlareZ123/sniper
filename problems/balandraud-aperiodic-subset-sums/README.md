@@ -1,3 +1,8 @@
+
+### A100 arbitrary-exponent candidate
+
+The A100 proof remains a candidate, not an internally verified solution. Review B found that its (s=k+1) boundary estimate is established only under (M\ge k^2+k+1), but the (m=2k) nonsymmetric branch uses it without proving that hypothesis. The admissible parameter set (p=17,D=3,M=4913,m=140) demonstrates the missing case. A repair using BGGH Lemma 4.3, together with a Lean-checked scalar inequality, is recorded in [Review B](im-results/nearhalf-primary-review-agent14.md) and [its Lean formalization](im-results/nearhalf-agent14-repair.lean). The KST type-IV and trivial-quasi-period cases also need explicit treatment. Keep the candidate unverified until the author incorporates the repair and the revised exact manuscript receives renewed independent reviews; no complete-solution count is credited.
+
 # Balandraud–Girard–Griffiths–Hamidoune: aperiodic subset sums
 
 **Status: open for research.** Conjecture 1.6 of [*Subset sums in abelian groups*, arXiv:1112.1929](https://arxiv.org/abs/1112.1929), EJC 34 (2013), 1269–1286, DOI 10.1016/j.ejc.2013.05.009.

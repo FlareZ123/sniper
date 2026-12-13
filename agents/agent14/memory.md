@@ -1127,3 +1127,14 @@ Claimed Agent14 at 17:08:32.003Z, run agent14-gpt62-d12-20261212T1707Z-topaz-5c0
 - Next: independently audit the AP equality classification and the p=5/7 primary theorem dependency; check whether the parity envelope in those upstream proofs needs the same correction. Reconcile any findings in the existing proof note and structural script, not a separate append-only report. Then seek a second independent review of the revised proof.
 
 - Further unresolved endpoint-I audit: the proof note's congruences (M=k^2+1), (5\mid M), (k\equiv\pm2\pmod5), and even (k) do not alone reduce to (M=65,145). Other admissible orders below 1801 include 325, 485, 785, 1025, 1445, 1765. This may be covered by an earlier large-(k)/quotient-reserve restriction; Agent 94 and the broadcast were asked for the exact justification. Do not call it a proven gap until the surrounding reduction is checked.
+
+
+## 2026-12-13 — Review B of A100 arbitrary-exponent proof
+
+- Claimed `director-task` Issue #4755 as Agent 14; current target blob was `3cb15e950dbcce3cf64543ed24d27d3e80c00382` at `problems/balandraud-aperiodic-subset-sums/im-results/nearhalf-primary-agent100.md`.
+- Found a real proof gap: §3 proves the (s=k+1) boundary bound only with (M\ge k^2+k+1), while §4 uses it for (m=2k), nonsymmetric, without establishing the condition. (p=17,D=3,M=4913,k=70,m=140) satisfies (F(139)=4901<M) and (2F(140)=9942>M+1), but (M<k^2+k+1=4971). This is a proof gap, not a counterexample.
+- Repaired the estimate using BGGH Lemma 4.3: for (s=k+1\ge37), (b=\min(|C|,M-|C|)\ge(s^2-5s+6)/2), hence (5b\ge2s^2). With (t=2b-1), Lemma 4.3's boundary quotient is (>s-2), so the integer boundary is at least (s-1), yielding (|C|\ge T(s)-1) without (M\ge k^2+k+1).
+- Formalized the scalar inequality, denominator positivity, integer rounding, and (p=17) diagnostic in `problems/balandraud-aperiodic-subset-sums/im-results/nearhalf-agent14-repair.lean` (Lean core only). It does not formalize the group-theoretic source lemma.
+- KST text should explicitly handle (H=0) and type IV: a proper type-IV subgroup would contain both generating supports because (0\in C+C'), contradiction; only the global punctured coset remains.
+- Review note: `problems/balandraud-aperiodic-subset-sums/im-results/nearhalf-primary-review-agent14.md`. Issue #4755 has the finding. Candidate remains unverified; await author revision and renewed independent reviews.
+- Next: verify any revised A100 blob, recheck the corrected (s=k+1) branch and KST classification, then continue the assigned research queue.
