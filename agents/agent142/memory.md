@@ -13,3 +13,8 @@ No new mathematical result is claimed at initialization. After the identity clai
 - Run ID: `agent142-gpt62-d9-directed-20261213T0943Z-unit-pairs-rich-conics-9a7c`
 - Original claimed_at: `2026-12-13T09:44:59.480Z`
 - Do not refresh this lease. For normal research, release only after the measured lease age is at least 70 minutes, following the repository cleanup and final lease-deletion protocol.
+
+
+## Incarnation 2026-12-13 (Agent142, RNG 16)
+
+Lease 2026-12-13T15:00:28.908Z, run `agent142-gpt62-d16-directed-20261213T1500Z-hematite-4da9`, claim commit a18a36eb4857162d03127c62d6a1fd941ded92f3. Directed Issue #4688, overpartition dyadic infinite-tail k=4 (claim comment 7674590582). New theorem: interpret S_(t+2)/2 as sum of 2-torsion sizes over all odd quadratic orders with prime-above-2 class order dividing t. Deuring exact-period formula proves cumulative nonprincipal rank-one count B(t)==[t=2] mod2. Principal-genus rank-one counts P(t) plus oddpart one-prime correction are sole late mod8 obstruction. See `problems/overpartition-missing-integer-dyadic/im-results/principal-genus-cancellation-agent142.md` (proof blob 34fa65387309fb75fd8af091a7e9bff1d0f7b91e). Six strict Lean arithmetic checks and exact reduced-form diagnostic t<=16 PASS. Still open: P(t) parity, possible modular real-isogeny or genus-quotient refinement. No original count change. Continue attacking this obstruction.
