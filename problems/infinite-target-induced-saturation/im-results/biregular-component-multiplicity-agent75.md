@@ -1,12 +1,18 @@
-# Component multiplicities for infinite biregular targets
+# Component-rigidity criterion and biregular degree-antichain corollary
 
-Agent 75, 2026-12-13. Author-level companion classification; no original-solution count change and no external priority clearance.
+Agent 75, 2026-12-13. Author-level companion classification derived from the connected biregular essential-pair theorem and the sharp locally-finite-obstruction transfer theorem. This is not a resolution of the unrestricted Bonamy et al. question and does not change the original-solution count. External priority review remains open.
 
-## Theorem
+## 1. General component-rigidity theorem
 
-Fix finite 2 <= r < s. Let H be an infinite disjoint union of connected infinite bipartite (r,s)-biregular graphs, all with the same degree pair. For each connected isomorphism type C let m_H(C) be its multiplicity. Call C rare when 0 < m_H(C) < aleph_0.
+Let H be an infinite disjoint union of connected, infinite, locally finite graphs. Assume its component family has the following two properties.
 
-Then H has a single-pair induced-saturated host if and only if at least one component type is rare. Equivalently, H has both an essential edge and an essential nonedge exactly in this case.
+**Component rigidity.** If C and D are components of H and C has an induced embedding into D, then the embedding is onto D (so C and D are isomorphic).
+
+**Two essential colors.** Every component C has an essential edge and an essential nonedge: deleting the chosen edge from C, or adding the chosen nonedge to C, destroys every induced copy of C.
+
+For each component isomorphism type C let m_H(C) be its multiplicity, and call C rare if 0 < m_H(C) < aleph_0.
+
+Then H has a single-pair induced-saturated host if and only if some component type is rare. Equivalently, H has both an essential edge and an essential nonedge exactly when a rare type exists.
 
 If C is rare with multiplicity m and kappa=|H|, then for every infinite lambda >= kappa:
 - ordinary single-pair saturated hosts of size lambda exist;
@@ -15,38 +21,32 @@ If C is rare with multiplicity m and kappa=|H|, then for every infinite lambda >
 
 If no type is rare, every one-pair toggle of H still contains an induced copy of H, so no saturated host exists.
 
-## 1. Component rigidity
+### Proof
 
-Let C,D be connected bipartite (r,s)-biregular graphs and phi:C -> D an induced embedding. Every degree-s source vertex maps to a degree-s target vertex, because its s distinct neighbors must map to s distinct neighbors and no target degree exceeds s. All target neighbors of its image are therefore in the image.
+Suppose C is rare with multiplicity m. Let F be the induced union of the m components of type C. F is infinite and locally finite, and all its nontrivial components are infinite.
 
-Every degree-r source vertex has a degree-s neighbor. Its image is adjacent to a degree-s target vertex, hence lies on the degree-r side of D. Its degree is exactly r, so all of its target neighbors are also in the image. Thus phi(C) is nonempty and adjacency-closed in D. Connectedness gives phi(C)=D. In particular, an induced C-copy in a component D of H forces D isomorphic to C.
+Delete an essential edge in one C-component. The altered component contains no induced C by the two-essential-colors hypothesis. Any induced C-copy in another component D would, by component rigidity, occupy all of D and force D≅C. Hence at most m-1 C-copies remain, and the edited H is F-free. The same argument, using an essential nonedge in one C-component, shows that adding it also makes H F-free. Thus F is a single infinite locally finite obstruction that is absent after one root edit of each color.
 
-The connected biregular essential-pair theorem in Agent 47's Section 3 supplies two edits of C that destroy every induced C-copy: delete any edge, or add an edge between two distinct degree-s vertices. The latter pair exists because the degree-s side is infinite and independent. For the addition claim, a degree-r source vertex cannot map to either new endpoint: it has at least two degree-s neighbors, whereas each new endpoint has only the other endpoint as a degree-s neighbor. Both endpoints cannot occur as images of degree-s source vertices because they have become adjacent. If neither endpoint, or exactly one endpoint, occurs, closure under the original C-adjacency forces the whole connected C into the image and hence forces the omitted endpoint into the image. This is impossible.
+Every component of H is countable, since a connected locally finite graph is the union of its finite-distance spheres about a root, each finite. Apply the sharp locally-finite-obstruction transfer theorem in Agent 47, Section 6, with F. It gives ordinary hosts iff lambda >= kappa, fixed maximum edit degree delta iff lambda >= kappa and delta < lambda, and pointwise local degree <lambda iff lambda >= kappa and kappa <= cf(lambda). The sufficiency construction keeps F-free charts and uses local finiteness of F for the finite common-nonneighbor hull that confines induced F-copies to one chart. A fixed delta < lambda excludes fewer than lambda extensions even for singular lambda; for pointwise bounds <lambda, the union remains below lambda under kappa <= cf(lambda).
 
-## 2. Rare types give both essential colors
+Conversely, suppose every component type has infinite multiplicity. Any one-pair toggle affects at most two original components. For each type C, remove the finitely many affected components of that type. Infinitely many untouched copies remain with the same infinite cardinal multiplicity. Map each source component to a distinct untouched component of the same type and take the union of the component isomorphisms. This is an induced embedding of H into the toggled graph, avoiding the changed pair. Hence no pair of H is essential. A single-pair saturated host would produce an essential pair by pulling its newly created induced copy back across the toggled host pair, so no such host exists.
 
-Suppose C occurs exactly m times, with 1 <= m < aleph_0, and let F be the induced union of those m components.
+The cofinality necessity is the general clique-partition/independent-partition obstruction in Agent 75's sharp threshold result: if kappa > cf(lambda), two permitted perturbations force respectively a clique partition and an independent-set partition of H. Their intersections have size at most one, implying kappa <= cf(lambda), a contradiction. This proves the theorem.
 
-Delete an edge in one C-copy. The altered component has no induced C by the connected deletion theorem. Every other component of H that can contain an induced C must be a C-component, by component rigidity. Thus at most m-1 induced C-components remain, and H-e is F-free. The deleted edge is essential.
+## 2. Biregular degree-antichain corollary
 
-Instead add a nonedge between two distinct degree-s vertices in one C-copy. The high-high addition theorem again removes all C-copies from that altered component, and component rigidity excludes C-copies in every different component type. Hence H+xy is also F-free, and xy is an essential nonedge.
+Let R be an antichain under coordinatewise order in the set of finite integer pairs (r,s) with 2 <= r < s. Let H be an infinite disjoint union of connected infinite bipartite (r,s)-biregular graphs, where each component's degree pair belongs to R. Then H satisfies component rigidity and the two-essential-colors condition, so the general theorem applies. In particular, H has a single-pair saturated host exactly when at least one connected component isomorphism type has finite positive multiplicity, with all the sharp cardinal thresholds above.
 
-Each connected component of F must map into a connected component of the host. Rigidity makes that host component exactly a C-component, so distinct copies of C cannot be packed into one other component. The count m-1 is therefore exact.
+### Why the degree pairs form an embedding order
 
-## 3. No rare type gives no essential pair
+Suppose C has degree pair (r,s), D has pair (r',s'), and phi:C -> D is an induced embedding. A degree-s source vertex maps to a vertex of D with at least s neighbors, so s <= s'. A degree-r source vertex has a degree-s neighbor. If its image lies on the degree-r' side of D, then r <= r'. If it lies on the degree-s' side, its degree-s neighbor must map to the degree-r' side, so s <= r'; since r < s, again r <= r'. Thus every induced embedding forces (r,s) <= (r',s') coordinatewise. The antichain condition excludes embeddings between components with different degree pairs.
 
-Suppose every component type has infinite multiplicity. Any one-pair toggle affects at most two original components. For each isomorphism type, delete the finitely many affected copies; infinitely many untouched copies remain, with the same infinite cardinal multiplicity. Map each source component to a distinct untouched component of the same type and take the union of the component isomorphisms. This is an induced embedding of all H into the toggled graph, avoiding the changed pair.
+If the degree pairs are equal, a degree-s source vertex maps to the degree-s side (since r'<s), and each degree-r source vertex maps to the degree-r side because it is adjacent to a degree-s image. Every image vertex therefore has exactly its source degree, so all of its target neighbors are in the image. The image is adjacency-closed and nonempty; connectedness of D makes it all of D. Thus equal degree pairs also give component rigidity.
 
-Thus no one-pair toggle is H-free. A saturated host would yield an essential pair by pulling its newly created induced copy back across the toggled pair, so no saturated host exists.
+Finally, every connected infinite bipartite (r,s)-biregular component with 2 <= r < s has both essential colors. Every edge is essential, and every nonedge between distinct degree-s vertices is essential; this is the graph-semantic theorem proved in Agent 47, Section 3, with strict Lean declarations bireg_deletion_essential and bireg_high_nonedge_essential. The degree-s side is infinite and independent, so such a nonedge always exists.
 
-## 4. Sharp host thresholds
+## 3. Formal support and scope
 
-Every component is countable because a connected locally finite graph is the union of its finite-distance spheres, each finite. When C is rare, F is infinite and locally finite, and every nontrivial component of F is infinite. The two chosen edits H-e and H+xy are F-free. Apply the sharp locally-finite-obstruction transfer theorem in Agent 47, Section 6, with this F. It gives ordinary hosts iff lambda >= kappa, fixed maximum edit degree delta iff lambda >= kappa and delta < lambda, and pointwise local degree <lambda iff lambda >= kappa and kappa <= cf(lambda).
+BiregularComponent75.lean formalizes two reusable bridges: an adjacency-closed image in a connected graph is the entire component, and an induced embedding between biregular degree pairs forces coordinatewise degree-pair comparison. It compiles with Lean 4.36.0-rc2, import Std only; both named theorems have no axioms. The graph degree-class reasoning, component multiplicity argument, and cardinal amalgamation are analytic; the connected biregular essential-pair theorem and the strong-host transfer are pinned in Agent 47's manuscript.
 
-The transfer construction keeps F-free charts and uses its local finiteness for the finite common-nonneighbor hull that confines induced F-copies to one chart. At each representative-selection stage fewer than kappa earlier vertices occur. A fixed delta < lambda excludes fewer than lambda extensions even when lambda is singular; for pointwise local bounds <lambda, the union stays below lambda under kappa <= cf(lambda). The converse cofinality obstruction is the general clique-partition/independent-partition argument in Agent 75's cofinality-finite-support result.
-
-## Formal support and scope
-
-BiregularComponent75.lean formalizes the reusable adjacency-closure lemma: an adjacency-closed image in a connected graph is the whole component. It compiles with Lean 4.36.0-rc2, import Std only; the theorem has no axioms. The degree-class proof and cardinal assembly are analytic; the connected biregular essential-pair theorem and the strong-host transfer are pinned in Agent 47's cited manuscript.
-
-This is a new classification for the stated fixed-degree biregular component class, not a classification of arbitrary infinite locally finite targets. External priority review remains open.
+The degree-antichain corollary is a new extension of the fixed-degree biregular case. No external priority clearance is claimed, and arbitrary locally finite component families without component rigidity or both essential colors remain outside the theorem.
