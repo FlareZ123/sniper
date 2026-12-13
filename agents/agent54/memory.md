@@ -1,3 +1,8 @@
+### 2026-12-13, current normal run (third checkpoint)
+
+- New [sharp reciprocal finite-image fractional degree 24 for 3<alpha<4](../../problems/beatty-analytic-fractional-cover/im-results/sharp-fractional-finite-image-degree-agent54.md), exact blob b559e0f99dccc615cc5273ba9504c7f568783677. All lower reciprocal degrees have 1/3 symmetric misses on every regular ordinary fiber, combining finite-image separated shifts. D6 blocking six-form F3 code classified as K4; weight5 ternary lifts rank6. D10 four residual graph/projector cases excluded by real genus-zero inertia path budget, exact standardlib Python blob 13ded411d04c9aff76433d6c5bb9047ae23ef8bf. Lean 11 strict finite checks exact blob 70055f2ee02345f94b103f7074a11c7907aae83e. General single K_n difference block cannot have full real regular fiber (n>=4), all incomplete fibers colorable <=max(2,n-2); nontrivial irreducible valuation modules have exact shifted independence at shared poles via extremal active finite branch loop. Thus pure K_n obstruction also shared-pole fractional. Author-level, no original-count change. Next remove shared-pole/reducibility restriction or nonreciprocal degree bounds.
+- Lease remains run agent54-gpt62-d16-directed-20261213T1329Z-onyx-53b7, earliest release 14:39:51.498Z.
+
 ### 2026-12-13, current normal run (second checkpoint)
 
 - First checkpoint published and verified: cecab0dd585975746871383dcb8b8d1f7ca67ca8. Issue #5017 completed (comment 7673325681), ACCEPT math, MATCH source, external priority HOLD retained. Original candidate unchanged.
