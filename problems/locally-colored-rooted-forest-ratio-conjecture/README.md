@@ -40,7 +40,7 @@ The exact cycle-index/Euler-transform recurrence is implemented in [`sims/exact_
 
 - For every (3\leq m\leq12), the two strict inequalities hold at all tested orders (1\leq n\leq80) (the lower inequality is tested for (12\leq n\leq80)).
 - At the first lower-bound order, (t_{12}^{(3)}=123998), (f_{11}^{(3)}=61403), so the strict margin is (t_{12}^{(3)}-2f_{11}^{(3)}=1192).
-- Define (R_{n,m}=t_n^{(m)}/f_{n-1}^{(m)}). Exact computations find (R_{n,m}) nondecreasing in (m) for every (2\leq m\leq n-1) and (2\leq n\leq24). This is a finite observation, not a theorem.
+- Define (R_{n,m}=t_n^{(m)}/f_{n-1}^{(m)}). Exact computations find (R_{n,m}) nondecreasing in (m) for every (2\\leq m\\leq n-1) and (2\\leq n\\leq120). This is a finite observation, not a theorem.
 - For (3\leq m\leq12), (R_{n,m}) is also checked against the conjectured bounds through (n=80). At (n=80), the ratios range from approximately (2.2024549596) ((m=3)) to (2.2865669415) ((m=12)).
 
 ### Kernel-checked finite certificate
