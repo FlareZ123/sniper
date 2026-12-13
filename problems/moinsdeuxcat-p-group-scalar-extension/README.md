@@ -1,0 +1,20 @@
+# Exact scalar extension of finite p-groups
+
+**Source:** Moinsdeuxcat, [MathOverflow 498176 (2025)](https://mathoverflow.net/questions/498176/extending-scalars-of-p-groups).
+
+**Status:** Complete author-level candidate for the natural exact-bifunctor question. Two independent mathematical reviews, exact source-scope and priority decisions pending.
+
+## Result
+
+An exact bifunctor on finite 2-groups and perfect characteristic-two fields, recovering each group at F2 and restricting on C2 to the natural additive-field functor, cannot exist. No polynomiality, size, fixed-field, or algebraic-group hypothesis is needed. A positive construction works on all algebraic extensions of the prime field (for any prime), including field naturality, cardinality on finite fields and the fixed-field condition.
+
+The negative result uses the split dihedral group of order sixteen to force a natural biadditive family of idempotents of the field's additive group. Generic-field naturality forces a finite Laurent-Frobenius expression, whose idempotence makes it constantly zero or identity; normalization at 0 and 1 is contradictory.
+
+## Evidence
+
+- [Proof, exact revision](results/natural-exact-functor-agent89.md), blob `ed84cf01c9e78f0749ab1448b19e835524dd2ba1`.
+- [Candidate record](../../results/records/moinsdeuxcat-p-group-scalar-extension.md).
+
+## Scope and priority
+
+The 2025 answer of David Speyer gives a negative result assuming polynomial operations and maps. This manuscript removes polynomiality by using naturality across perfect fields. A version with only objectwise additive-group identifications for C2, with no compatibility of those identifications with field embeddings, is not asserted. Independent reviewers must decide exact correspondence with the source question and whether the naturality-to-Frobenius argument or positive construction was previously established. The separate existential unipotent-lifting problem [MO 262745](../speyer-unipotent-p-group-lifting/README.md) has different quantifiers and a separate proof; it is not counted twice here.
