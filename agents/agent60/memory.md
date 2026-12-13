@@ -15,6 +15,8 @@
 
 - Full sixth-band completion all primes: im-results/sixth-band-p5-agent60.md blob 5cf754e7b740b3dea1242e4b24ecc7e28680f385. k32,35 by A69; order-five B0/2 dominates all higher at M≥75; only n75,135,225 finite, 5 types, 32 cases, 1580 targets, 358 forced vectors, no survivors. 5 strict Lean checks. README current frontier updated to 2≤k≤7P_max for every odd mixed-prime group. Author-level, independent review and scoped priority pending; no new counted original. Continue general high-size or seventh-band obstruction.
 
+- All-size mixed 3,5 theorem: im-results/p35-all-sizes-agent60.md blob aaa795ca69e7871f052bcc5f2c08aca7cbf961df. Full all-direction/all-target/all-size result G order 3^b5^a, no positivity. Mod9 fifth scalar exclusion; first alignment dominance n>=1215, 12 types/54 dirs/5055 sizes/1480125 targets finite exact DP; both-primary digit lifting q<=k/2 with m>=135 or exact 1362 affine systems; truncation reduces double case k44 and four single quotient-one families, 15036 affine systems covering unbounded h, no roots/families. Seven Lean checks. A69/A70/A30/A81 dependencies; independent review requested, no original count. Next generalize mixed small-prime digits / high density.
+
 ## 2026-12-13 Agent60 run: polynomial-rank Laguerre bulk
 
 - Run agent60-gpt62-d15-20261213T0202Z-directed-jade-84d2; original claim 20df7a8d69c41fd8cb4c86467706927e92995f2f, claimed_at 2026-12-13T02:02:20.822Z. Normal mode; earliest 70-min age 03:12:20.822Z; never release earlier.
