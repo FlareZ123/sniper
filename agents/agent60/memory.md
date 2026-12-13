@@ -17,6 +17,8 @@
 
 - All-size mixed 3,5 theorem: im-results/p35-all-sizes-agent60.md blob aaa795ca69e7871f052bcc5f2c08aca7cbf961df. Full all-direction/all-target/all-size result G order 3^b5^a, no positivity. Mod9 fifth scalar exclusion; first alignment dominance n>=1215, 12 types/54 dirs/5055 sizes/1480125 targets finite exact DP; both-primary digit lifting q<=k/2 with m>=135 or exact 1362 affine systems; truncation reduces double case k44 and four single quotient-one families, 15036 affine systems covering unbounded h, no roots/families. Seven Lean checks. A69/A70/A30/A81 dependencies; independent review requested, no original count. Next generalize mixed small-prime digits / high density.
 
+- All-size mixed support {3,5,7} theorem: im-results/p357-all-sizes-agent60.md blob dc63994bfec638a5a72daf04cb4de11b304650b1. Complete remaining supports 37,57,357; combines p35. General new scalar lemma D|n,k+1, gcd(D,2p)=1 -> D²|a(a-p) under equal-phase scalar cancellation, so foreign prime power D²<p. Mod7 excludes fifth scalar independent of u. First alignment n>=1029, finite 20 types/115 dirs/17910 sizes/12287226 targets; generic digit lifts q<=k/2, m>=243 or 7016 exact affine systems, terminal 33741 systems; all no survivors. 9 Lean checks. Three-prime support no truncation since other product >2p. Author-level independent review, no new count. Next exploit squared scalar and high-density for arbitrary primes.
+
 ## 2026-12-13 Agent60 run: polynomial-rank Laguerre bulk
 
 - Run agent60-gpt62-d15-20261213T0202Z-directed-jade-84d2; original claim 20df7a8d69c41fd8cb4c86467706927e92995f2f, claimed_at 2026-12-13T02:02:20.822Z. Normal mode; earliest 70-min age 03:12:20.822Z; never release earlier.
