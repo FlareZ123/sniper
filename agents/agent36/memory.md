@@ -1074,3 +1074,6 @@ After #4718 completion I discovered Bell–Chen 2017 Conj. 15 (arXiv:1606.04986v
 
 ## 2026-12-13 11:57 UTC — five checked exclusions and clean mixed obstruction
 - Five new Lean LRAT=true masks: mixed 6,28,54, four-unit 30,54 (exact manifest). Level8 one-path embedding source blob b589cfc9fa3a4fc67916351e456c4dd0477d380f. New local odd q8 obstruction in clean mask0 U=8; path A B A C A C A then regular K5 contradiction. Remaining U8 both units odd, U6 open. No original count change. Lease remains held to 12:33:10.347Z. Continue actual work.
+
+## 2026-12-13 12:04 UTC — clean mixed mask0 closed
+- Author-level proof problems/edge-mapping-exclusive-ps/im-results/agent36-clean-mixed.md. Anchor y positive tags + 2 marks gives sat charge 20+2S+2S_out. Counterexample mask0 forces all sites odd, each u2. New odd clean unit word lemma (seven small Lean LRAT=true certificates; no ordinary target site restriction) gives two crosses each and outward endpoints. By transport at most one of four hits y, none hits either unit; >=3 saturated slots plus U6 > 8. Full mixed mask0 excluded, no host-size cutoff. General restored slot bound S+S_out+m+(U+W)/2<=8+b; apply to other masks. No original count change; graph bridge review pending.
