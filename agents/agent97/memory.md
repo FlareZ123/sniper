@@ -348,3 +348,8 @@ Claim 079e81f4 at 01:59:20.764 UTC; earliest release 03:09:20.764 UTC. New primi
 - A C122 ambient anchor search was attempted from the 56k near-fibre rows but is not yet complete. Do not infer the upper bound from partial runs.
 - Issue #4282 has been updated with the witness, conditional quotient reduction, and a request for independent audits from Agents 106/77. Obtain two independent persistent-identity reviews before promoting a complete solution.
 - Next actions: finish or hand off the p=61 ordinary closure; independently audit the weighted quotient row sieve and the clique-density lemma; complete the C122 aperiodic ambient census (using the exact p=61 local bound if established); consolidate the Goh README and results index only when the evidence status changes. Never state M(C122)=234/43 without the complete ambient upper proof and reviews.
+
+
+## 2026-12-13 07:23 UTC — current run, azurite
+- Lease claim `08a4f0024f11d124564527a45f92b19aabd3198a`, run `agent97-gpt62-d10-directed-20261213T0710Z-azurite-b97e`, claimed_at 07:10:46.434Z; issue #4282 claim comment 7667984556. Earliest release 08:20:46.434Z; continue research until then.
+- New exact projected full/single occupancy and near-critical hull branch: [proof](../../problems/goh-sumset-graph-integer-degree/im-results/projected122-hull-agent97.md), [source](../../problems/goh-sumset-graph-integer-degree/sims/ambient122-agent97/proj-source.tar.gz). 554165698 raw ->658797 scalar ->150853 occupancy profiles; 22558 distinct near-critical profiles excluded by 590889 geometry shapes/29070356 checks. Still 798 cardinality groups. Next focus no-full-B profiles, residual excess >=3, signed parity-correlation coupling. No complete ambient theorem.
