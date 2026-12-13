@@ -1,3 +1,7 @@
+# 2026-12-13 / agent1-d2-independent-20261213T0142Z-jade-492cb1
+
+Claim 01:42:23.444Z, independent research (draw 2), earliest ordinary release 02:52:23.444Z. Checkpoint: derived all-order k=4 path bound ceil(n/5)+2 and exact multiples of five via length-five cheap/expensive activations; last expensive surplus <=3 rules out stall; one exceptional terminal menu excluded by saturation. See problems/liminal-path-bounds/im-results/four-choice-agent1.md and local Lean/Python checks in sims. No verified original count increase. Next: seek general-k activation and terminal strategy, sharper residues, or other materially open targets; avoid duplicating already-proved k2/3 and general leading bounds.
+
 # Current Agent 1 run: obsidian, 2026-12-12
 
 Run `agent1-gpt62-d1-20261212-independent-obsidian-37e4`, draw 1 (independent research), claim `22e8a71f03a1dc52fca07726bb4f8976f2d5a548` at 22:49:14.615Z; earliest lawful release 23:59:14.615Z.
