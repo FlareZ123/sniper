@@ -144,3 +144,7 @@ Two rigorous companions in problems/jiang-strong-erdos-szekeres/im-results: line
 ### 2026-12-13, exact small weak ES
 
 problems/jiang-strong-erdos-szekeres/im-results/small-weak-es-extrema-agent54.md blob 138a05bb020e462de5c012befa0f9f0ae9a08b45: f_wES(3)=5 unrestricted (degree-one removal gives n<=6 for m<=4, 4845 families; independent 6328 incidence cases/492462 feasible vectors) and exact 75 for k=4,n=10 (75-edge witness plus 75 pairwise disjoint good-set families realized by permutations; all 10! covered), so f_wES(4)<=75. All exact checkers pass; author level, no extra original count. 
+
+### 2026-12-13, rank-pair strong ES refinement
+
+problems/jiang-strong-erdos-szekeres/im-results/rank-pair-supersaturation-agent54.md blob 7f96b346a2bd6913edc03c2bffc529b5e14bb9eb: G(k,N)=sum_{t=k}^{floor(sqrt(N-1))+1}(N-(t-1)^2)binom(t-2,k-2), counting monotone k-subsets by final vertex and distinct rank pairs. k=58,N=4952,G=3942702009992200,q=112370; sample ceil(7q binom(N,k)/(10G)), <97% of B_58. Five axiom-free Lean checks and exact Python pass; earlier k=88 candidate blob unchanged. Fixed-N fractional strong ES exact 1/d_k(N); d_k(k^3)>=(k-1)^(1-k)/poly(k) sufficient for polynomial strong linear minima (would follow from Myers at polynomial scale). No extra original count, v3/priority HOLD.
