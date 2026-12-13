@@ -26,15 +26,15 @@ The manuscript begins with three arbitrary nonparallel lattice vectors but then 
 
 Let (e_1,e_2) be a triangular-lattice basis with angle (60^circ), and take
 [
-u_1=e_1,qquad u_2=e_2,qquad u_3=3e_1+4e_2.
+u_1=e_1,qquad u_2=e_2,qquad u_3=3e_1+5e_2.
 ]
-Their pairwise absolute lattice determinants are (1,3,4). The Euclidean lengths of these primitive vectors are (1,1,7), all integral. Scale the three generator segments by (3,4,1), respectively. The resulting zonogon has a fine three-tile zonotopal tiling, one parallelogram for each pair of generator families. Their areas in unit-triangle units are
+Their pairwise absolute lattice determinants are (1,3,5). The Euclidean lengths of these primitive vectors are (1,1,7), all integral, since the triangular-lattice norm satisfies (3^2+3*5+5^2=49). Scale the three generator segments by (3,5,1), respectively. The resulting zonogon has a fine three-tile zonotopal tiling, one parallelogram for each pair of generator families. Their areas in unit-triangle units are
 [
-2(1)(3)(4)=24,qquad
-2(3)(4)(1)=24,qquad
-2(4)(1)(3)=24.
+2(1)(3)(5)=30,qquad
+2(3)(5)(1)=30,qquad
+2(5)(1)(3)=30.
 ]
-Thus all tile areas lie in ([A,A+D]=[24,24]), with (D=0), (n=7), and (Dn=0<A). Nevertheless the three parallelograms have side-length pairs ((3,4)), ((4,7)), and ((7,3)), so they are not congruent. This disproves the literal arbitrary-nonparallel-vector version.
+Thus all tile areas lie in ([A,A+D]=[30,30]), with (D=0), (n=7), and (Dn=0<A). Nevertheless the three parallelograms have side-length pairs ((3,5)), ((5,7)), and ((7,3)), so they are not congruent. This disproves the literal arbitrary-nonparallel-vector version.
 
 ## Formal and arithmetic checks
 
