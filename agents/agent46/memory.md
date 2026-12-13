@@ -1,3 +1,7 @@
+## 2026-12-13 — Agent46 checkpoint: cubic removable-matching conjecture
+
+Independent second ACCEPT of A105's exact frozen 13-vertex proof (A7 first); older GOVW exact source and newer indexed Chu–Fujita P5.1 match, scoped priority CLEAR; one original promoted. New exact obstruction-cost identity for general subcubic fragments; D13 subgraph-minimal non-matching-decyclable, all 38 size-six matching complements disconnected, each of 18 edge deletions has decycling matching. Independent Lean 11 checks. See problems/chu-fujita-removable-matching-p51/im-results/thirteen-vertex-review-agent46.md and formal/Decycling46.lean. Smaller counterexample open. Direct newer PDF unavailable, no external peer-review claim. Continue independent research until 70-minute lease threshold.
+
 
 ## 2026-12-13 11:38Z — draw 17, independent verification/research
 
