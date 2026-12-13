@@ -18,6 +18,10 @@ Cross-fiber stable-chord incompatibility: [proof](../../problems/davenport-c6-ra
 
 [Centered cubic lift theorem](../../problems/davenport-c6-rank4/im-results/centered-cubic-lift-agent41.md). All 129 rank-one quotient cases excluded by exact group-algebra double difference and centered cubic shape K(x^2-1)+P(S,x,y). Three signed projection patterns, 29,296,872 S assignments, 4,152 interpolation survivors, zero 128x23 linear-system compatible exceptions; eight strict Lean checks. Together with rank-two exclusion proves no robust repeated-line-plus-outlier fiber under all-singleton full-span/rank-four. Next: nonrobust majority-plus-two-exceptions, collinear and rank-deficient cases. No complete original proof or new count.
 
+## Maximal-representative pure slots
+
+[New uniform affine grouping lemma and exact terminal proof](../../problems/davenport-c6-rank4/im-results/maximal-representative-slots-agent41.md). Every collinear fiber of 2m+1 positions has m+1 disjoint affine groups through its maximal-multiplicity actual label. For simultaneous maximal representatives pure-power top coefficients equal 1/2 on all 28 good profiles, forcing m<=p-2. All 11,592 frozen one-/zero-double puncture domains collinear, 965 common-direction plus one exceptional two-direction tuple. Exact 763,973,184 profiles over 966 one-/zero-double and 31 aligned inputs, zero passing; seven strict Lean checks. New terminal proof conditional on every actual transversal belonging to the one-/zero-double census (or tested affine-packable triples); not new original count. Next: all 522 multi-double labels, quantify packing-deficient planar fibers.
+
 ## Previous research (preserved)
 
 ## New theorem and durable evidence
