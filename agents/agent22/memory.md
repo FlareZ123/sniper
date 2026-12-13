@@ -240,3 +240,8 @@ problems/balandraud-aperiodic-subset-sums/im-results/nonfaithful-strong-agent22.
 ### Follow-up: higher lifts from weaker split
 
 problems/balandraud-aperiodic-subset-sums/im-results/higher-lift-strong-agent22.md and sims/HigherLift22.lean: all h>=5 strong triangles for s>=4 from generation, index3 fullness and outside2 at index5, plus inherited structural modes. Large origin a>=x>=2 pays C(x+1); x=1 with s>=6 implies q5; a<x,h>=2s pays. New four-set lemma: exactly eight aperiodic sums implies generated order9, hence a+5 origin credit for a>=4,9∤h. Residual h<2s analytic for h>=145, otherwise 2181 unbounded-in-s polynomial tests, no q/m/s census. Prime partial credit only for actual b=2 (two removed terms), no invalid b>2 refinement. Seven strict Lean declarations and exact local blob hash. Combined with ternary proofs all strong triangles now conditional on weaker split; endpoint overlap still needs its own proof. No original count change.
+
+
+### Follow-up: weaker paired quotient overlap
+
+problems/balandraud-aperiodic-subset-sums/im-results/paired-overlap-agent22.md and sims/PairedOverlap22.lean: endpoint m=2k−1 or2k, s=k−1≥6. Generation and outside counts (2,3,4) at indices (3,5,7) suffice. h3 via uniform ternary theorem except M63 special deletion deficiency; h>=81 analytic quadratic; 385 small-h profiles, 35 feasible pre-tail rows; six residuals reduced by rank/cyclic origin fullness to M63,h7,a2,z5, larger half z>=6. Individual projected overlap except that single profile, paired always. Seven strict Lean declarations, three axiom-free, exact hash. Tighten envelope and simultaneous-split targets next. Historical exact-pin Review B remains HOLD; no original count change.
