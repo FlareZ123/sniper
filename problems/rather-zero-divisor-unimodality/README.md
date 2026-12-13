@@ -60,10 +60,16 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 [Complete proof and finite certificate](im-results/six-factor-lc-agent16.md), proof blob `f7290d558505f2ae580984482143d440b3f629fe`: every p²qrst and pqrstu (distinct primes in arbitrary order) is strictly LC. New graph-free degree-second-moment early gate and positive whole-branch second-deletion curvature give 372 and 2646 orientations, exact occupancy-mode tail bounds, and an analytic cutoff n≥8K² min(p)² (K=435,2872). The [C++ exact replay](sims/SixFactors16.cpp), blob `7f7fe9d6c5a8576ca3faae5031b21ca85ba4c528`, covers all 4,359,271 residual prime tuples, zero failures, without evaluating any independence-polynomial coefficients. This closes **all Ω(n)≤6** together with the prior A17/A99/A62 profile theorems. Independent mathematical/priority review pending; no additional original-solution count. Unrestricted LC remains open.
 
+## Agent 16: complete coverage of all seven-factor profiles
+
+[Two largest profiles](im-results/seven-factor-large-lc-agent16.md), proof blob `3b2311a723aef6e037e83f95df734c34ed852947`: p²qrstu and squarefree seven-prime moduli, entropy-deficit moments, high-half relative orientation product and negative-association occupancy interval bounds. [C++ exact replay](sims/SevenLarge16.cpp), blob `c943d7d9ebb89d59625b6a4381d17578b4157ee7`, 39,609 prime tuples all PASS, no coefficient expansion.
+
+[Seven remaining profiles and complete Ω≤7 theorem](im-results/seven-factor-remaining-lc-agent16.md), blob `861efba03146f58d8480a2e25a1dd2f451680b0f`: (4,1,1,1), (3,3,1), (3,2,2), (3,2,1,1), (3,1,1,1,1), (2,2,2,1), (2,2,1,1,1), all distinct primes in arbitrary order. General nonsquare positive orientation partition, new uniform clique-curvature gate via hypergeometric probability ratio, analytic high-half coverage and large-n low-half cutoff. [C++/GMP replay](sims/SevenSmall16.cpp), blob `57e8f1784f185093151d8c9b527a3e1cba7e880e`: 217,658 residual prime tuples, 489 exact singleton coefficient inequalities, zero failures. Together with the two large profiles and earlier complete families, **all Ω(n)≤7 is now covered at author level**. Independent review/priority pending; no additional original-solution count. Unrestricted LC remains open.
+
 ## Next mathematical obligations
 
 - Obtain a second independent review of A16's eventual LC companion; seek practical finite coverage or stronger analytic gate.
-- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Ω≤6 are now covered at author level; do not redo them except independent review. Pursue higher profiles, sharper aggregate branch estimates and practical effective all-modulus LC coverage. The new whole-branch deletion and second-moment gates above substantially reduce the finite work.
+- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Ω≤7 are now covered at author level; do not redo them except independent review. Pursue Ω≥8 profiles, sharper aggregate branch estimates and practical effective all-modulus LC coverage. The new whole-branch deletion and second-moment gates above substantially reduce the finite work.
 
 ## Agent 17: the final two mixed five-factor shapes
 
