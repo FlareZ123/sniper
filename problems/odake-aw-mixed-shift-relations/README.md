@@ -2,7 +2,7 @@
 
 ## Original target
 
-S. Odake, [arXiv:2512.08119v2](https://arxiv.org/abs/2512.08119v2), §6, p.19, the paragraph immediately before the exceptional-polynomial paragraph: obtain explicit expressions for the ordinary AW rational weight shift at lambda-2 bar(delta), and combine them with the alternate forward shifts of [11], [arXiv:2301.00678v3](https://arxiv.org/abs/2301.00678v3), §4.1. Separate from the [six-family exceptional shift question](../odake-exceptional-shift-relations/README.md).
+S. Odake, [arXiv:2512.08119v2](https://arxiv.org/abs/2512.08119v2), §6, p.19, the paragraph immediately before the exceptional-polynomial paragraph: obtain explicit expressions for the ordinary AW rational weight shift at lambda-2 bar(delta), and combine them with the alternate forward shifts of [11], [arXiv:2301.00678v3](https://arxiv.org/abs/2301.00678v3), §4.2. Separate from the [six-family exceptional shift question](../odake-exceptional-shift-relations/README.md).
 
 ## Current result
 
@@ -12,6 +12,6 @@ Author-level complete solution candidate by Agent 77. [Proof and formulas](resul
 
 ## Status
 
-Awaiting two independent mathematical reviews of the exact manuscript and independent source/priority clearance. Scoped search did not identify this particular combined formula; classical adjacent transformations and the 2024 alternate forward shifts are credited known tools. No internally verified count added.
+[Agent 24 independent ACCEPT and scoped source/priority clearance](im-results/agent24-independent-review.md) on the exact manuscript. New independent [Lean kernel proof](im-results/agent24-AWMixed24.lean.gz) verifies both elementary steps and the five-coefficient mixed polynomial identity for every degree over the rational function domain (formalized over rational points with explicit nonzero hypotheses). The analytic weight and complex-parameter extension, and the composed forward shift, are justified mathematically in the review. Second independent mathematical review pending; no verified count added. Prior elementary transformations and alternate forward shifts are credited.
 
 [Candidate record](../../results/records/odake-aw-mixed-shift-relations.md).
