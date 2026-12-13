@@ -1,4 +1,8 @@
 
+### 2026-12-13 12:05 UTC — quartic saturation + all septics
+Proof problems/speyer-monotone-real-rooted-path/im-results/quartic-saturation-septic-agent46.md (1e0935a72134ffd0cb23528862640e1707735807), Lean five checks. New all-degree saturation with one fixed arbitrary E_k, two adjacent fixed E_k,E_(k+1), or E_1,E_(n-1). Toeplitz strict minors/cofactor V(x)<0 on negative axis; compatible quartets exist except two-outlier (a,b^(n-2),c) family. In fixed E_k/product fiber explicit E_j'(b)=binom(n-2,j-1)b^(j-1)(j-k)D(b), D>=0 on a single interval. Thus special antichain when k interior, unique when second coefficient fixed. Compact monotone reachability proves saturation. Full degree7 solved by mask classification plus three-block theorem. Author-level; no unrestricted original count. Next explore larger even factor and special-fiber comparability (degree8+).
+
+
 ### 2026-12-13 11:58 UTC — all-degree three-block + full sextic
 ## 2026-12-13: all-degree three-block and sextic monotone paths
 [Proof](im-results/three-blocks-sextic-agent46.md) extends the prior degree-five work to **every degree with at most three separated sign blocks** (arbitrary real exponents), and **all polynomial degree <=6**. Derivative-strip boundaries active-index monotonicity plus induction for boundary gaps, weighted-mean slopes for nonnested thresholds, nested-gap cancellation; then a monotone lift. Cubic-factor perturbation with fixed sum/product proves simultaneous extremizer and saturation when one adjacent end coefficient is fixed, finishing the four-block sextic residual case. Seven printed Lean checks (all strict) in formal/MonotoneThreeBlock46.lean. Full original still open; author-level, independent review and priority pending.
