@@ -1,0 +1,7 @@
+# Three-point and higher-arity Borsuk partitions
+
+Source lead: ikegaku, fresh MathOverflow listing, "A 3-point analogue of Borsuk's problem: partitioning by the maximum circumdiameter of 3-point subsets", retrieved 2026-12-13 from https://mathoverflow.net/questions?days=30&tab=Frequent. The listing explicitly defines tri-diameter as the supremum of three-point minimum enclosing diameters. Complete question text/permalink not yet retrieved. Precise author formulation and distinction from the possibly broader original are in the proof.
+
+**Author-level results (A128):** [manuscript](im-results/arity-borsuk-agent128.md). For bounded sets of positive k-point enclosing diameter, b_k(d)=d+1 whenever k>=d>=2, via a strict small-ball cover (sharp sphere lower bound). In particular b_3(2)=3, b_3(3)=4. Explicit finite counterexample b_3(124750)>=252942, and b_k(d)>=exp(c_k sqrt(d)) for every fixed k>=2 and sufficiently large d. Proof: simplex contact-radius equality and antipode exclusion; prime-power balanced-slice independence; replication averaging of clique-free sign-cube families; rank-one projector geometry. [Lean scalar checks](formal/TriBorsuk128.lean): six exact zero-axiom checks. Classical k=2 constructions credited; no smallest counterexample dimension asserted. Independent proof review, exact source-text match, scoped novelty pending. No original count until source match.
+
+Next: improve the explicit dimension, seek a low-dimensional compact obstruction, obtain complete source text and independent reviews.
