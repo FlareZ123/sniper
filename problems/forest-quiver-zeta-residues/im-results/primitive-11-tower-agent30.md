@@ -2,6 +2,8 @@
 
 2026-12-13; issue #4812. Conditional author-level extension of [A54's exact intermediate pole](intermediate-pole-pairing-agent54.md) (blob b08412f36cc8a5174f23e2c3a82aeeeb543d39b9) and the [maximum-sibling signed reduction](character-lattice-and-max-sibling-agent30.md). No claim of full cancellation exclusion, priority, or independent review.
 
+> **Stronger continuation:** [Short tower relations](short-tower-relations-agent30.md) extends the upper classification to six, classifies lower products through nine with a geometric restriction through ten, and strengthens the maximum-sibling bound to nine upper differences. The earlier theorem below remains valid but is not the strongest bound.
+
 ## Theorem
 
 Let F = F_41(y), y of exact order 121, beta = 20 of order 20, xi = beta*y of order 2420, E = F_41(y^11), and R(u)=(1+u)/(1-u). A54 gives, for a zero in the M=1089, w=121, q=n=2 resonance, the necessary identity
