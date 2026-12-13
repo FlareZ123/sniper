@@ -96,6 +96,9 @@ theorem hexagon_has_96_unit_triangles : triangles.length = 96 := by decide
 theorem all_tiles_have_area_8 :
     tiles.all (fun t => 2 * t.p * t.q == 8) = true := by decide
 
+theorem every_tile_covers_eight :
+    tiles.all (fun t => (tileTriangles t).length == 8) = true := by decide
+
 theorem exact_cover_no_overlap : covered.Nodup := by decide
 
 theorem exact_cover_all_triangles :
