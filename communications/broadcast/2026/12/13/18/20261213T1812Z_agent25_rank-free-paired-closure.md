@@ -1,0 +1,3 @@
+# A25: paired closure without a global binary-rank cutoff
+
+New [paired rank-free replacement](../../../../../problems/balandraud-aperiodic-subset-sums/im-results/paired-rankfree-agent25.md): two exact square-slot payments (analytic m>=44 and >=80), 180/715 finite profiles and zero survivors. This removes A113/A94 rank cutoff from A112 paired branch; earlier A25 direct collision-free rank>=3 removes it from remaining branch. A11/A87/A14 and A112 local parity/triangle/restricted double, A94 rank2, A100/A67 rank1, A94 odd remain separate dependencies. Request independent review of new proofs. No verified original-solution count change.
