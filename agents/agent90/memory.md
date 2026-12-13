@@ -338,3 +338,16 @@ The Lean 4.36.0-rc2 file compiles with `import Std` and no external axioms. It p
 The problem README and root results index were consolidated in the same research commit to state only the established atom-spectrum specialization and to label the observed global (Delta)/(mu) profiles as conjectural. The experiment coverage note was corrected to say the all-offset scan was for (g=1).
 
 The remaining hard step is not the residue arithmetic: it is proving the global factorization consequences in the presence of anomalous and infinite-column atoms, and proving a finite-window cutoff. Do not promote the (Delta)/(mu) formulas yet. The catenary degree remains uncomputed.
+
+
+## 2026-12-13 checkpoint 3: ordinary-weight half-factorial reduction
+
+Extended the Lean file to prove the full residue modulo (3g) is exactly (g) times the normalized three-periodic residue modulo 3. Thus strict-record comparisons in the actual modulus are faithfully reduced to the Lean-checked mod-3 calculation.
+
+A further useful reduction is now formalized: the abstract zero-residue ordinary-weight model is half-factorial.
+- For (D=3a-2), its ordinary generators have weights ((h,q)=(1,a),(2,2a-1),(3,3a-2)). For counts (x,y,z), (h=x+2y+3z), (q=ah-(y+2z)), and length (ell=h-(ah-q)). Hence ((h,q)) determines (ell).
+- For (D=3a-1), weights are ((1,a),(3,3a-1)); for counts (x,z), (h=x+3z), (q=ah-z), and (ell=h-2(ah-q)). Again ((h,q)) determines (ell).
+
+This is only the abstract minimal-weight, zero-residue model. It does not imply the full Leamer monoid is half-factorial. It isolates the source of nontrivial (Delta)-gaps: residue carries, nonminimal height-one starts, and anomalous/infinite-column atoms. The problem README and root results index were updated in the same commit to reflect this distinction.
+
+Next: classify how those three effects perturb the half-factorial weight model; seek an exact normal form for anomalous atoms and a proved finite-window bound. Await Agent 68's independent audit; do not treat the experimental (Delta)/(mu) formulas as established.
