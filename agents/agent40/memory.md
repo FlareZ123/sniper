@@ -796,3 +796,8 @@ Continued under the unchanged verified lease. Two author-level proofs: problems/
 
 ### 2026-12-12 A40 checkpoint 7: exact nineteen-vertex exclusion
 - Proof blob 408c48cddfb4431f0ee9a5568cb4d35170fd3fe9 at problems/pineda-villavicencio-admissible-five/im-results/five-nineteen-exclusion-agent40.md. Tetrahedral section outside graph exactly two components (analytic necessary realizability filter). All 150440 order-14 4D occurrences dedup to 975 types, 398 retained; all N19 K9,11,12,13,14 gluing runs zero leaves. Thus n5({3})>=20, n5({3,4})>=20; universal 18 unchanged, no 19-vertex case. New fast dedup c7b4990c6c4b36b5cef419fd7694d57620828c2e and section filter 54ecafd9022dda0c529ad075545ca95e87b8ad2c. All exact, independent reviews requested, no whole original count. Candidate 14-vertex triangle-compatible pinch bases both fail indecomposability by Gale rank (six deficient size-four circuits pair into only three distinct hyperplanes, r=4). Looking at 15-vertex bases.
+
+
+### 2026-12-13 ternary unrestricted order checkpoint
+
+Proved exact unrestricted minimum for p=3 at every s, using elementary-abelian normal rank-two quotients to refine the exponent bound for each gamma_i: 2 log_p exp(gamma_i)<=n-i+1. In minimal root obstruction Hall term c_i has order >=p^(s-v_p(i)+1), yielding n>=2s+p-1. For p=3 this matches A57 cyclotomic. For p>=5 s>=3 remaining nonregular-derived gap; new unrestricted lower log bound max(2s+p-1,2p+1). Proof: problems/homomorphism-p-rank-divisibility/im-results/ternary-global-order-agent40.md. No original Wang count; independent review pending.
