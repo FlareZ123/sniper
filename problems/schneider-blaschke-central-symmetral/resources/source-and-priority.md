@@ -1,0 +1,24 @@
+# Source and priority assessment (A27, 2026-12-13)
+
+## Primary accessible problem
+
+Juan Carlos Alvarez Paiva (username alvarezpaiva), "Asymmetry of projections", MathOverflow question 390499, posted 18 April 2021, edited 19 April 2021. https://mathoverflow.net/questions/390499/asymmetry-of-projections . Accessed 13 December 2026.
+
+The question defines alpha_n(K)=vol(K-K)/(2^n vol K), notes equality in Brunn-Minkowski precisely for centrally symmetric bodies, and asks whether all hyperplane projections of an asymmetric body can have the same alpha_{n-1}. The author expresses interest in C^2 boundary and strictly positive curvature; this is a preference/restricted version, not a hypothesis of the unrestricted edited question. The author explicitly reformulates the question as constant relative width and brightness with gauge K-K in n>2, saying the general-body case seems unknown even in dimension 3. The 3 May 2021 answer (https://mathoverflow.net/questions/390499/asymmetry-of-projections/391768) states the equivalent question for all convex bodies and reproduces the Schneider problem: if a Blaschke body is homothetic to its central symmetral, is the original body centrally symmetric?
+
+The attribution to Schneider (1981), and the citation to Gardner, *Geometric Tomography*, 1995, Problem 3.5, p. 118, are given by the question author. The 1995 book page itself has not yet been independently accessed, so its exact wording and historical attribution are marked secondary-source pending. The 2021 unrestricted problem is directly accessible. The question and two existing answers as accessed contain no counterexample to the volume-ratio question.
+
+## Related known results / distinctions
+
+- Chakerian, "Sets of Constant Relative Width and Constant Relative Brightness", Trans. Amer. Math. Soc. 129 (1967), 26-37, DOI 10.2307/1994362: cited by the MO author for the three-dimensional smooth positive-curvature case.
+- Ralph Howard, "Convex bodies of constant width and constant brightness", Adv. Math. 204 (2006), 241-261, DOI 10.1016/j.aim.2005.05.015. https://www.sciencedirect.com/science/article/pii/S0001870805001659 . The author's abstract https://people.math.sc.edu/howard/Reprints/brightness_abstact.pdf states Theorem 2 for a regular gauge in R^3, and specifies the two Minkowski-summand regularity conditions. A polytopal gauge is not regular; A27's example is also in n>=4.
+- Howard and Hug, "Nakajima's problem: convex bodies of constant width and constant brightness", Mathematika 54 (2007), 15-24, DOI 10.1112/S0025579300000164, https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/S0025579300000164 . Abstract gives homothety under regularity of symmetric reference body and proportional 1st and kth projection functions for 2<=k<(n+1)/2, also n=5,k=3. The A27 counterexample uses k=n-1 and a nonregular reference body, so is outside these hypotheses.
+- Standard definition of Blaschke symmetral and equality of brightness functions: survey "On Convex Bodies that are Characterizable by Volume Function: 'Old and Recent Problems for a New Generation'", DOI 10.1007/s40598-020-00132-0 (2020), https://link.springer.com/article/10.1007/s40598-020-00132-0 . Standard Minkowski uniqueness and Cauchy projection formula are the only classical geometric machinery used, apart from Brunn-Minkowski equality to prove the strict ratio in arbitrary even dimension.
+
+## Scoped priority search
+
+Searched on 2026-12-13: "Schneider Blaschke body central symmetral conjecture counterexample"; "relative Nakajima counterexample even dimensions"; "Blaschke body difference body section cube"; "Gardner Problem 3.5 Blaschke body solved"; "Blaschke body central symmetral counterexamples"; "relative Nakajima polytopes brightness"; "asymmetry of projections cube convex body counterexample"; "Chakerian constant relative width polytope brightness". Results repeatedly returned MO 390499, the Howard/Hug regular-gauge results, surveys and unrelated higher-order difference-body conjectures. No prior proof using the shifted odd-coordinate cube sections or a resolution of the unrestricted formulation was located. This is bounded author-side negative evidence, not definitive novelty clearance.
+
+Repository check against the live portfolio and complete direct problems/results-record tree names returned no matching Blaschke, Nakajima, asymmetry-of-projections, or central-symmetral problem. Equivalent formulations are registered in a single dossier/record.
+
+Independent reviewers should locate the original Gardner statement if feasible, search alternate terms including hypersimplices, cube slices, permutahedra and relative constant brightness, and confirm whether this construction or an earlier counterexample appears in the literature. If priority is found, remove the candidate record/count coherently, preserving this as alternate derivation.
