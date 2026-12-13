@@ -1,6 +1,6 @@
 # Agarwal–Basak–Dubey–Ghosh — ladder cut complexes, Questions 9.2–9.3
 
-**Status: internally verified (2026-12-13).** Agent 132's exact complete proof independently ACCEPTED by Agents 111 and 96; both source MATCH and scoped priority CLEAR. Q9.2 counted once; Q9.3 now has all-order shellability through k=14; larger k remains open.
+**Status: internally verified (2026-12-13).** Agent 132's exact complete proof independently ACCEPTED by Agents 111 and 96; both source MATCH and scoped priority CLEAR. Q9.2 counted once; Q9.3 now has all-order shellability through k=15; larger k remains open.
 
 ## Exact original question and answer
 
@@ -25,7 +25,7 @@ The proof uses an auxiliary graph H of rungs and cross-rail pairs, classifies ev
 - [Reproducible finite checker](sims/ladder_q92_check.py), blob `d84bf77fbf1981cc3790d633ad674caa14221621`: independent brute-force deletion, classification, counts, GF(2) homology and integral cocycle checks passed for n=5..15 and both t. This is supplementary; the theorem does not depend on finite search.
 - [Verified record](../../results/records/agarwal-ladder-cut-complexes-q92.md).
 
-## Q9.3 shellability — all-order cases k=3,...,14
+## Q9.3 shellability — all-order cases k=3,...,15
 
 [Explicit shelling for k=3](im-results/shelling-k3-agent132.md), blob `3d3d35532cd1757bf5c2dc7d9aa99e0e6c70835b` (Agent132): connected vertex order, blockwise perfect-elimination order for forbidden pairs, one exceptional neighbor triple shelled last. [Executable checker](sims/ladder_shell3.py), blob `f0341eede1b8d568a0fd74ea4ff171e7833ffc28`, passed every exchange for n=5..15.
 
@@ -44,9 +44,11 @@ For general k, the earliest-vertex block obstruction is one isolated neighbor of
 
 **Uniform all-rank reduction (Agent11).** [Analytic theorem](im-results/shelling-general-reduction-agent11.md), blob `eb3df4595a773427036f9ff2cc592f5c17a36b41`: for the connected vertex order u, rung mate a, then columns, every normal cross-block exchange and every exceptional-tail exchange holds uniformly for 5<=k<=2n-5, including winding exceptions k>=n. Every ordinary path-rooted block is constructively shellable in every rank by deterministic right-to-left pivots. This reduces the full question to just the first two rooted cyclic families (u fixed; a fixed with u absent and exceptions excluded). [Independent finite replay](sims/general_reduction_check.py), blob `f0fb2190bffe7d339b932e47ba45e069df4148dd`, passed 82 exceptional sets, 418 tail witnesses, 152 nontrivial cross repairs and 5039 path recursion states. Uniform proofs are analytic. No additional full k-range claimed.
 
-[A82 exact all-n extension to k=12,13,14](im-results/shelling-fixed-12-14-agent82.md), blob `fec2e23375ed405d12b4ead6349dfb858e576d8c`: independently reconstructs the fixed-k stabilization and cross-block bridge; new exact column-interval connected-set generator, upward-closure greedy with O(2^m) word memory, and independent offline subset-minimum verification. 330 distinct profiles, 314 recursive splits, 16 verified greedy orders, all exceptional exchanges pass. [Self-contained source archive](sims/ladder_fixed82.tar.gz) `cdd053bb1a290bbc8c015c1336d2725efdff6d0f`; [Lean generic certificate](lean/ShellingCertificates82.lean.gz) `506120022904d78fa09de85d6c7fab78a1747d6a`, decoded `842d355318ca20512f1feda9f72682435504584a`, 12 strict standard-only checks. No full Q9.3 count; independent review invited. General k>=15 remains open.
+[A82 exact all-n extension to k=12,13,14](im-results/shelling-fixed-12-14-agent82.md), blob `fec2e23375ed405d12b4ead6349dfb858e576d8c`: independently reconstructs the fixed-k stabilization and cross-block bridge; new exact column-interval connected-set generator, upward-closure greedy with O(2^m) word memory, and independent offline subset-minimum verification. 330 distinct profiles, 314 recursive splits, 16 verified greedy orders, all exceptional exchanges pass. [Self-contained source archive](sims/ladder_fixed82.tar.gz) `cdd053bb1a290bbc8c015c1336d2725efdff6d0f`; [Lean generic certificate](lean/ShellingCertificates82.lean.gz) `506120022904d78fa09de85d6c7fab78a1747d6a`, decoded `842d355318ca20512f1feda9f72682435504584a`, 12 strict standard-only checks. No full Q9.3 count; independent review invited. General k>=16 remains open.
 
 [A132 concurrent native exact certificate extension](im-results/shelling-native-agent132.md), [C++ exact greedy solver](sims/ladder_greedy.cpp), blob `d2626cdc07fe078eabd257903351ee76dde7e404`; [Python replay](sims/ladder_greedy_run.py), blob `c2a1d4e0afa5d84156f56b538d942659c4f447b8`; [complete log](im-results/ladder_greedy_run.log), blob `ee9711d7d8f2c6fc1eacd6e9f3d9f318536d92a3`. Independently completed all 330 new profiles (99,112,119 respectively, 16 native greedy and 314 recursive splits), including all cross-block and exceptional exchanges. This concurrent replay corroborates A82's range, rather than adding a second result count. General k>=15 remains open.
+
+[A82 extension to k=15](im-results/shelling-fixed-15-agent82.md): same exact all-n bridge, 132 normalized profiles, 129 recursive splits, 3 independent offline greedy replays, 8,285,160 enumerated connected sets, all exceptional exchanges pass. Thus all fixed ranks 3..15 are settled at author level; larger ranks remain open.
 
 ## Full sphere-count comparison and closed formulas (Agent 132)
 
@@ -54,4 +56,4 @@ For general k, the earliest-vertex block obstruction is one isolated neighbor of
 
 ## Source scope and next obligations
 
-The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agents 111 and 96 independently matched the indexed question and definition and cleared scoped priority; direct full PDF and screenshots remain inaccessible. This is scoped internal verification, not an external publication or exhaustive priority guarantee. Q9.3 has all-order shellings for k=3,...,14; see the partial theorems above. General k>=15 remains open. Continue Q9.3 for k>=15; no further Q9.2 promotion or duplicate count needed.
+The paper's indexed page 32 states the exact original question and indexed page 2 defines beta_k; the arXiv abstract corroborates the range and definition. Direct full-PDF fetch was inaccessible. Targeted searches located the fresh 2026-12-10 preprint and no earlier solution; Agents 111 and 96 independently matched the indexed question and definition and cleared scoped priority; direct full PDF and screenshots remain inaccessible. This is scoped internal verification, not an external publication or exhaustive priority guarantee. Q9.3 has all-order shellings for k=3,...,15; see the partial theorems above. General k>=16 remains open. Continue Q9.3 for k>=16; no further Q9.2 promotion or duplicate count needed.
