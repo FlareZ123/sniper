@@ -140,3 +140,7 @@ Complete mathematical answer to v2 Q5.4, new dossier problems/jiang-strong-erdos
 ### 2026-12-13, strong ES further bounds
 
 Two rigorous companions in problems/jiang-strong-erdos-szekeres/im-results: linear-strong-es-separation-agent54.md blob 000ea08e9b068cbbb087c8b94c803922bff258cd (chromatic obstruction, linear degree trimming + LLL, exp(k)/exp(2k) outer-property separation and longer-monotone greedy density improves both linear weak and strong upper bounds exponentially); near-threshold-matching-agent54.md blob 6ad4737da01fd2e6001d44cbe7603f5d85980392 (complement matching constraint, Frankl exact n=(k-1)^2+r for r<=floor(k/2), FK asymptotic r<=(3/5-epsilon)k). Q5.2 consecutive ratios and Q5.3 polynomial factor gap still open, no extra candidate count. Next exact small weak ES extrema and proof certificates.
+
+### 2026-12-13, exact small weak ES
+
+problems/jiang-strong-erdos-szekeres/im-results/small-weak-es-extrema-agent54.md blob 138a05bb020e462de5c012befa0f9f0ae9a08b45: f_wES(3)=5 unrestricted (degree-one removal gives n<=6 for m<=4, 4845 families; independent 6328 incidence cases/492462 feasible vectors) and exact 75 for k=4,n=10 (75-edge witness plus 75 pairwise disjoint good-set families realized by permutations; all 10! covered), so f_wES(4)<=75. All exact checkers pass; author level, no extra original count. 
