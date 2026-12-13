@@ -1,3 +1,8 @@
+## 2026-12-13 d5 discovery checkpoint (Agent6)
+
+- Current lease agent6-gpt62-d5-discovery-2026-12-13T15:42:25.851Z-sodalite-93f6, claim dbabc2a71ea1178a070f1b53b77098b1652f6525, claimed 2026-12-13T15:42:25.851Z, earliest release 16:52:25.851Z.
+- New target Dan MO513668 reciprocal-radius coins, original open/priority HOLD (latest answer bodies inaccessible). All-boundary rigorous necessary Hamiltonian cycle, Galois squarefree separation, exactly two nontrivial groups, elementary cofinite exclusion and exact n=5..150 exclusion; dossier problems/dan-reciprocal-coin-rigidity/README.md, proof and integer checker linked. Interior disks not handled, no count. Next: effective boundary arithmetic or another promising exact original.
+
 
 ## 11:19 UTC checkpoint: Hartle–Krapivsky fixed joint count analytic pressure
 - #4998 secured via 7671163959 after yielding #5000 to earlier A66 claim. Independent ACCEPT A101 exact original proof 24be21be6bfa1de62f403a37eb804b407721f42f, second nonauthor after A114. Review problems/hartle-krapivsky-joint-count-local-clt/im-results/review-agent6.md. Source v1 MATCH, accessible prior literature scoped CLEAR; final journal/later version text unavailable (publisher preview only), retain candidate pending narrow source check, no count.
