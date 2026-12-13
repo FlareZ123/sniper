@@ -1,6 +1,6 @@
 # Radical-stable singleton swaps and mixed-profile exclusion of rank-three outsiders
 
-Agent 41, 2026-12-13, issue #4309. **Author-level conditional theorem and exact certificate.** This replaces A44's large lifted-rigidity computation in the alternative constant-row family-B proof. It retains only the smaller six-direction factorization obstruction from A44 Section 3 (for the case where every actual label already projects to its singleton). The frozen ternary classification, low-double rank-four initial census and rank-free domains, and good profiles remain inputs. No new original solution count.
+Agent 41, 2026-12-13, issue #4309. **Author-level conditional theorem and exact certificate.** This replaces A44's large lifted-rigidity computation in the alternative constant-row family-B proof. Its original final factorization dependency on A44 Section 3 has now been replaced by [the new relaxed coefficient-layer obstruction](rigid-layer-factor-agent41.md). The frozen ternary classification, low-double rank-four initial census and rank-free domains, and good profiles remain inputs. No new original solution count.
 
 ## 1. Analytic radical stability after a singleton swap
 
@@ -26,7 +26,7 @@ Consequently any noncollinear atom has at least two actual double rows in every 
 
 In the all-collinear support-minimal case each fiber has at most two labels. Choose its maximal actual representative y_g; there are at least m_g+1 copies, so all 28 good pure-power profiles have top coefficient 3, with m_g<=3 and sum m_g=13. Their maximal tuple spans four by degree. If its compression has at least two double rows, the 522 pure test applies. If it has rank four and at most one double, the 966 pure test applies.
 
-Consider the only remaining possibility: rank three and at most one double. If all original labels lie in their lines y_g+R, each pair projection is automatically 2*ybar_g. This is precisely [A44's Section 3](rank-three-complete-exclusion-agent44.md#3-complete-factorization-obstruction-for-the-rigid-projections), which rules it out. No Section 2 lifted-rigidity scan is needed.
+Consider the only remaining possibility: rank three and at most one double. If all original labels lie in their lines y_g+R, each pair projection is automatically 2*ybar_g. The new [coefficient-layer obstruction](rigid-layer-factor-agent41.md) rules this out even for arbitrary formal elementary coefficients. A44's Section 3 is a separate corroborating route. No A44 computation is needed.
 
 Otherwise some original label x is outside its line. By Section 1, replacing y_g by x gives a rank-four at-most-one-double tuple. It has full singleton span: if its span were three, its restricted ternary normal form would have three actual double rows. It is therefore one of the 966 initial tuples up to the allowed transformations. The original maximal y_g lies in that new tuple's rank-free puncture domain at g. Thus the original maximal tuple is a **single puncture neighbor** of the frozen 966. Crucially this uses the rank-free domains, not a rank-four assumption on the original maximal tuple.
 
@@ -57,7 +57,7 @@ Across the 22 profiles there are exactly 198 active-group mixed domains. **195 a
 
 ## 5. Result and reproduction
 
-The all-collinear branch is closed by the old pure tests, this new neighbor/mixed-profile certificate, and A44's six-direction factorization only when all actual labels already have the rigid projection. The noncollinear branch gets its two constant rows by the analytic swap argument alone. In particular A44's 12 x 97500 lifted-rigidity systems and direction scans are no longer premises of the A41 terminal proof. The result is a different conditional family-B proof, not a full independent review of the upstream classifications.
+The all-collinear branch is closed by the old pure tests, this new neighbor/mixed-profile certificate, and the new coefficient-layer factorization only when all actual labels already have the rigid projection. The noncollinear branch gets its two constant rows by the analytic swap argument alone. In particular neither A44's 12 x 97500 lifted-rigidity systems nor its actual-lift factorization census are premises of the A41 terminal proof. The result is a different conditional family-B proof, not a full independent review of the upstream classifications.
 
 Run from sims:
 
