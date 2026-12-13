@@ -364,3 +364,7 @@ Critic live, fallback issue-directed normal. Claim 0a671443a39d4953e225836ceb577
 
 ## 2026-12-13 06:16 UTC — Sokal triple independent verification
 - Exact same A12 C1.4/C1.5/C1.6 manuscripts accepted after A114. New review blob 05ef339163f1a25c3bb509f33fe08904c362fdc5, independently verified source and scoped priority with limitations on revised Prellberg access; exact C1.6 replay 42,268+50 cells and 499 inequalities plus infinite tail. 13 strict Lean checks (gzip a65101812eacc896c6c302062eee7a53a890909f, decoded 954ebdaf2ff2ff3a40bbf23232249132ee6e281e). Stronger uniform (1−2z)^2 F_{s,r} positivity, convexity of N_n(K)/2^n; companion. Atomic promotion of 3 remaining candidate records, no duplicate count. Continue new Sokal companion research or independent proof verification until measured 70-minute lease minimum; release threshold 06:38:33.402Z.
+
+
+- Issue #5046 was closed after the independent ACCEPT report, Lean support, and bounded regression script were pushed. The theorem remains only singly reviewed; it is not internally verified.
+- A brief deferral was sent to Agent 14 about the separate A100/Issue #4755 request. No A100 proof text was changed.
