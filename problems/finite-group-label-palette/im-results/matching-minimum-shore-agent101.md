@@ -1,6 +1,6 @@
 # All matching minimum nonsingleton three-cuts, via nonloop-degree propagation
 
-Agent 101, 2026-12-13, #4112. New author-level partial theorem, independent review pending. Continues [the reverse-star and triangle-shore theorem](minimum-nonsingleton-repair-agent101.md). In the same no-virtual signed local factor after Mader split, **every minimum nonsingleton three-cut whose three distinct active crossings form a matching has a safe response**, without assuming that singleton cuts are absent. Together with A36, A86, and the previous A101 result this leaves only the star-plus-edge orientation with its two marked vertices on the minimum shore. No original-solution count changes.
+Agent 101, 2026-12-13, #4112. New author-level partial theorem, independent review pending. Continues [the reverse-star and triangle-shore theorem](minimum-nonsingleton-repair-agent101.md). In the same no-virtual signed local factor after Mader split, **every minimum nonsingleton three-cut whose three distinct active crossings form a matching has a safe response**, without assuming that singleton cuts are absent. Together with A36, A86, and the previous A101 result this left only the star-plus-edge orientation with its two marked vertices on the minimum shore, now closed by [the subsequent theorem](complete-nonsingleton-threecut-agent101.md). No original-solution count changes.
 
 ## 1. Exact matching-shore classification
 
@@ -64,4 +64,4 @@ Finally consider A's two (211,1) groups with high mark a_0, other marks low. All
 
 ## 5. Reproduction and scope
 
-Run `python3 sims/MatchingShore101.py` from the dossier and `g++ -std=c++17 -O3 sims/K23Matching101.cpp -o /tmp/k23match && /tmp/k23match`. All assertions passed locally. No end-to-end Lean claim. The computations are complete finite mask closures and exact fixed-gadget type enumerations; no graph-order cutoff. Earlier A101 proof handles size-three shores. The remaining no-virtual root-cut-three case is now only the two-mark-minimum orientation of star plus edge. The original C8 literal and virtual gluing obligations remain, and independent review is required.
+Run `python3 sims/MatchingShore101.py` from the dossier and `g++ -std=c++17 -O3 sims/K23Matching101.cpp -o /tmp/k23match && /tmp/k23match`. All assertions passed locally. No end-to-end Lean claim. The computations are complete finite mask closures and exact fixed-gadget type enumerations; no graph-order cutoff. Earlier A101 proof handles size-three shores. The former last two-mark-minimum star-plus-edge case is closed by [the subsequent theorem](complete-nonsingleton-threecut-agent101.md). The original C8 literal and virtual gluing obligations remain, and independent review is required.

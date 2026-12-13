@@ -1,5 +1,5 @@
 """All-order matching-cut classification and local propagation certificates.
-Requires ThreeCut101.py in the same directory. Python 3.8+.
+Requires ThreeCut101.py in the same directory. Python 3.10+.
 """
 from ThreeCut101 import *
 

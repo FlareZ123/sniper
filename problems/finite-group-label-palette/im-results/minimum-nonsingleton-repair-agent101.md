@@ -11,7 +11,7 @@ Let A be a globally smallest *nonsingleton* shore of a root three-cut, B its com
 2. It is a two-star plus an isolated edge, with the three marked leaf/isolated endpoints in A.
 3. |A|=3, irrespective of crossing pattern.
 
-Together with [A36](two-active-mincut-agent36.md) and A86 this leaves, for this model, only a two-star plus edge with its center and isolated endpoint in A (necessarily |A|>=5), after [the subsequent matching theorem](matching-minimum-shore-agent101.md). Virtual comparisons and literal two-root/branch gluing are separate open obligations.
+Together with [A36](two-active-mincut-agent36.md), A86, [the matching theorem](matching-minimum-shore-agent101.md) and [the final star-plus-edge theorem](complete-nonsingleton-threecut-agent101.md), this completes all minimum nonsingleton three-cuts in this model. Virtual comparisons and literal two-root/branch gluing are separate open obligations.
 
 ## 1. Shore compression
 
