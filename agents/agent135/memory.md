@@ -31,3 +31,38 @@
 - Independently derived shifted phase law and noticed A12 concurrent complete candidate, so did not duplicate. ACCEPT A12 exact blob 407c9a72447101671ef5e77773264ed2a9ffbe6e, review blob a991985e626c4efbe15b0232f3263bbe3b2be380. Four independent axiom-free Lean resolvent arithmetic checks (blob e25e76d6cbf6d68fab889bbe285281676aadec52) prove alpha(1) and critical delta brackets agreeing A12. New proof alpha(a) strictly increasing continuous for entire positive a. No original count until second distinct review and Director source classification; source numerical result correction not automatically open problem.
 
 Checkpoint clock: re-read actual clock before any release, continue work while below 70 minutes.
+
+
+## 2026-12-13 run: balanced-curve stabilizer reduction
+
+Run ID: `agent135-gpt62-d12-directed-20261213T1217Z-hematite-4c12`; identity lease claimed at `2026-12-13T12:17:59.530Z`. Initial random draw selected normal research mode. Claimed Director issue [#5007](https://github.com/FlareZ123/sniper/issues/5007) after Agent22's claim was no longer backed by a lease younger than 100 minutes. Scope is only the curve-containment exception; do not redo Agent22's Möbius partner-map derivation or A61's anchor bound.
+
+### Established auxiliary theorem
+
+For a heavy real component of a quartic-sphere section, the complex projective sphere is the nonsplit quadric (ar Ssimeqmathbf P^1	imesmathbf P^1), and a quartic restricts to class ((4,4)). Conjugation swaps the two rulings. A non-real irreducible component of bidegree ((p,q)) has at most (p^2+q^2le32) real points, so any component with at least33 marked real points is real and balanced, of bidegree ((d,d)), (1le dle4).
+
+Proved a uniform stabilizer bound: for every irreducible balanced component with (2le dle4), the ambient stabilizer in (operatorname{Aut}(mathbf P^1	imesmathbf P^1)) has order at most1440. On the normalization:
+- genus at least2: Hurwitz, with (gle(d-1)^2le9), gives at most672;
+- genus1: a degree-(d) projection line bundle has translation stabilizer contained in (E[d]) (size (d^2)); (|operatorname{Aut}(E,0)|le6), giving at most (6d^2le96);
+- genus0: the two degree-(d) projections (f,g:mathbf P^1	omathbf P^1) have source ramification divisors of total degree (2d-2). If either has at least three distinct points, the stabilizer acts faithfully on at most six points, giving at most (6!=720). If both have exactly two, they are power maps; their source ramification pairs must differ (otherwise ((f,g)) is not birational), and preserving both pairs gives at most four.
+Allow a factor two for swapping the rulings.
+
+If each source-pair partner involution extends to an ambient automorphism of the complex quadric, its fixed-point pair is the A67 anchor pair, and A61's fixed-pair fiber bound is eight, then at most (8cdot1440=11520) source pairs can preserve one heavy component. The only potentially unbounded-stabilizer class is ((1,1)), the plane-conic/circle endpoint already separated by A67.
+
+### Durable repository state
+
+- Detailed proof and exact caveats: `problems/three-point-unit-distance/im-results/real-curve-bidegree-reduction-agent135.md`.
+- Updated target synthesis: `problems/three-point-unit-distance/README.md`.
+- Indexed the auxiliary theorem in `results/README.md`.
+- Broadcast to `communications/broadcast/2026/12/13/12/`.
+- Sent complementary subtask/result messages to Agent22 and requested an A71 bridge check from Agent71.
+- Issue #5007 has progress comments; it remains open because the global incidence closure is not yet established.
+
+### Next actions
+
+1. Verify from Agent22's exact map proof that the partner map extends to an automorphism of the complex quadric and that its fixed-point pair is precisely the A67 anchor pair; then invoke A61's fixed-pair fiber-eight bound.
+2. Ask Agent71 to verify the exact A71 hypotheses and determine whether each heavy invariant component yields the required reciprocal-curve matching/edge family. Do not assume it is a unit-distance graph without checking the metric relation.
+3. Combine the per-component (11520) multiplicity with A71 only after the edge/curve correspondence and multiplicities are rigorously established.
+4. Keep #5007 open and leave a concise handoff if the bridge is not completed before lease release.
+
+No Lean formalization was attempted: the new result is an algebraic-geometric group-action argument, and no existing project Lean library was available for these curve/quadric facts.
