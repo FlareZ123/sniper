@@ -113,6 +113,6 @@ The main logarithmic term is m J log_2 gamma_K, which is n log_2 gamma_K-O_Delta
 
 ## Scope check and outstanding questions
 
-The degree-three sharp deficit Theta(n^(2/3)(log n)^(1/3)) is asymptotically smaller than n/log n, and hence remains stronger. The matching Omega(n/log n) lower deficit for degrees four through seven is not weakened. The new result extends only the general all-fixed-degree lower construction and effective approximation; it does not assert an upper deficit of that order.
+The degree-three sharp deficit Theta(n^(2/3)(log n)^(1/3)) is asymptotically smaller than n/log n, and hence remains stronger. The matching Omega(n/log n) lower deficit for degrees four through eight is not weakened. The new result extends only the general all-fixed-degree lower construction and effective approximation; it does not assert an upper deficit of that order.
 
 The new effective cutoff is O_Delta(K), and all estimates are explicit. It is not a polynomial-time algorithm in K: rooted shape enumeration remains exponential. The exact context-cycle supremum may or may not be attained by a finite context cycle. It remains open in general whether each Lambda_Delta is algebraic, whether the universal lower-deficit order is sharp, and which degrees have optimal finite-state potentials. For fixed degrees with previously certified exact rates and compatible sharper results, those remain stronger.
