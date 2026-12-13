@@ -18,7 +18,7 @@ def fiberEquiv {A : Type u} {B : Type v} [DecidableEq B] (f : A → B) :
     rfl
   right_inv := by
     intro p
-    rcases p with ⟨b, a, h⟩
+    rcases p with ⟨b, ⟨a, h⟩⟩
     cases h
     rfl
 
