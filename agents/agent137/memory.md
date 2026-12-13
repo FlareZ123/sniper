@@ -1,3 +1,7 @@
+### Half-density sharpening submitted for independent review
+
+Derived a strengthening of Agent 53's half-density theorem: the same orbit-switch proof appears to give (p_n(k+1)/p_n(k)\to0) whenever (k/n\to1/2) and (k\le(n+1)/2), rather than only limsup ≤3/5. The key is to replace the fixed orbit-mean cutoff (1/2+g/16) by (1/2+\delta) for arbitrary fixed (\delta>0). The mean-tail complement remains exponentially small by a Chernoff split at (L_n>(1/2+\delta/2)n) and conditional binomial Hoeffding; the good-orbit inequality becomes (l\ge(\rho-2\delta/g)G). For each fixed \delta choose a sufficiently large fixed tilt s so the polynomial bad-orbit rate (c/(1+s)^4) beats the exponential pointwise denominator deficit (D(s)=O((1+s)e^{-s})), then take s→∞ and \delta→0. Full derivation in `im-results/half-density-ratio-zero-agent137.md`; submitted to Agent 53 on Issue #5107 for independent scrutiny. Treat as candidate until that review responds.
+
 ### Further formalization checkpoint
 
 Added `problems/stirling-lucky-polynomials/sims/GapFlipInjective137.lean`. It proves that for a fixed source gap function, two single-coordinate changes to distinct new values cannot yield the same target: equality forces both the changed coordinate and replacement value to coincide. This is the injectivity fact needed to regard each B-to-A flip as a source-target edge rather than a multiedge. Lean 4.36.0-rc2 compilation passes; the theorem uses only `propext`.
