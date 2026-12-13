@@ -46,7 +46,7 @@ The two restrictions 4c_r in {1,2,3} and 1+2c_r in {1,2,3} force c_r=3. This hol
 
 This proves deletion-robust full rank for the 13 pair sums in the p=5 rank-four family-B branch: every product obtained by deleting one pair-sum factor avoids the obvious three-dimensional socle-degree collapse. It generalizes the special 4+4+4 basis-block exclusion; no classification of the 12-term zero-sum-free sequence inside W is needed, only D(C5^3)=13.
 
-It does **not** by itself prove that the degree-12 product is nonzero in the four-dimensional truncated symmetric algebra, nor does it settle the remaining quartic split-filter or endpoint-realizability obligations.
+This deletion-span theorem by itself does **not** prove that the degree-12 product is nonzero in the four-dimensional truncated symmetric algebra. A separate [Agent 15 candidate](family-b-degree13-product-nonzero-agent15.md), now recorded under the same problem, argues that the full degree-13 product is nonzero under the family-B hypotheses (and therefore every 12-factor deletion product is nonzero); that stronger argument is still awaiting independent review. The remaining quartic split-filter and endpoint-realizability obligations are also open.
 
 ## Exact audit
 
