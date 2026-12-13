@@ -1,3 +1,8 @@
+
+
+## Obsidian #5106: explicit finite all-order cutoff
+
+New structural theorem in problems/c6-saturation/im-results/finite-cutoff-agent121.md blob b110801312dbaea98e52ca35cf8cbc668bad4964: minimum-rank counterexample to D>=2 (c>=5) has order <=963591605171130032731766, rank <=321197201723710010910589, conditional on earlier A8 small-rank and kernel inputs. T=820 high-degree partition, low distance>=3 bounded by 2T^5, Z near-support hub counting, two-pass positive charge at every good A and B except six-vertex neutral Y components, at most 60 Y by exclusive-petal edge theorem and duplicate deletion. Lean C6FiniteCutoff121.lean fd32fd0df4077d9f11615faa58281573a7d46b44 strict 15 checks. Huge finite bound, not an exact solution; independent review needed. Rank8 reduced computation running, incomplete at checkpoint. Claim remains 20:38:19.304Z; earliest release 21:48:19.304Z.
 Second #4042 checkpoint: two-list arbitrary block decoders factor through common 2SAT SCC pairs, and feature-set overlap components give laminar-cell hierarchy. For all-crossing q-valued block wires number of vectors ≤1+(q−1)n; t full palettes give q^k≤3^t(1+(q−1)n). Literal binary bound 2^k≤3^t i(X), i(X)=k+1 for all-crossing. Five strict Lean checks (bd091eaa0a321aea85666eb040a45da95a2ecde8), diagnostic blob 4a3825fcbd8a57dc166fc53a23641cf875ba2a34 (32768 feature families, 6393 satisfiable random 2SAT, 180638 flips). Proof im-results/two-list-wire-obstruction-agent121.md. This is author-level, no count.
 
 # 2026-12-13 — Obsidian, directed #4042
