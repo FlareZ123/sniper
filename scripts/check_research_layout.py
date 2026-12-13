@@ -284,21 +284,28 @@ def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
 RECOVERY_HEADER = "| Packet | Canonical evidence | Current disposition |"
 RECOVERY_DIVIDER = "|---|---|---|"
 RECOVERY_END = "## Reconciliation convention"
-RECOVERY_PACKET = re.compile(r"^recovery/([A-Za-z0-9_.-]+/[0-9]+-[0-9]+)/.+$")
-RECOVERY_ROW_LINK = re.compile(r"^\|\s*\[[^\]]+\]\(([A-Za-z0-9_.-]+/[0-9]+-[0-9]+)/[^()\s]+\)")
+RECOVERY_PREPARED_SECTION = "## Prepared-checkpoint evidence preservation"
+RECOVERY_PACKET_ROOT = r"(?:[A-Za-z0-9_.-]+/[0-9]+-[0-9]+|prepared-checkpoints/[0-9a-f]{40})"
+RECOVERY_PACKET = re.compile(r"^recovery/(" + RECOVERY_PACKET_ROOT + r")/.+$")
+RECOVERY_ROW_LINK = re.compile(r"^\|\s*\[[^\]]+\]\((" + RECOVERY_PACKET_ROOT + r")/([^()\s]+)\)")
 
 
 def recovery_inventory_check(inventory: str, paths: list[str]) -> tuple[list[str], list[str]]:
-    """Audit packet discoverability; an unindexed packet is not a proof status."""
+    """Audit both packet families; an unindexed packet is not a proof status."""
     errors, warnings = [], []
     tracked = set(paths)
     expected = {m.group(1) for path in tracked if (m := RECOVERY_PACKET.fullmatch(path))}
     lines = inventory.splitlines()
     headers = [i for i, line in enumerate(lines) if line == RECOVERY_HEADER]
     ends = [i for i, line in enumerate(lines) if line == RECOVERY_END]
+    prepared_sections = [i for i, line in enumerate(lines) if line == RECOVERY_PREPARED_SECTION]
     if len(headers) != 1 or len(ends) != 1 or ends[0] <= headers[0] + 1:
         return ["recovery inventory: expected one canonical table before reconciliation convention"], warnings
     h, end = headers[0], ends[0]
+    if prepared_sections:
+        if len(prepared_sections) != 1 or not h + 1 < prepared_sections[0] < end:
+            return ["recovery inventory: misplaced or duplicate prepared-checkpoint section"], warnings
+        end = prepared_sections[0]
     if lines[h + 1] != RECOVERY_DIVIDER:
         errors.append("recovery inventory: separator must immediately follow header")
     body = lines[h + 2:end]
@@ -310,12 +317,19 @@ def recovery_inventory_check(inventory: str, paths: list[str]) -> tuple[list[str
         if not match or not line.endswith("|") or pipe_count(line) != 4:
             errors.append(f"recovery/README.md:{i}: expected contiguous three-column packet row")
             continue
-        packet = match.group(1)
+        packet, target = match.groups()
         if packet in indexed:
             errors.append(f"recovery/README.md:{i}: duplicate packet {packet}")
         indexed.add(packet)
         if packet not in expected:
             errors.append(f"recovery/README.md:{i}: no tracked packet {packet}")
+        elif packet.startswith("prepared-checkpoints/") and target != "MANIFEST.json":
+            errors.append(f"recovery/README.md:{i}: prepared packet row must link MANIFEST.json: {packet}")
+        elif f"recovery/{packet}/{target}" not in tracked:
+            errors.append(f"recovery/README.md:{i}: untracked packet link {packet}/{target}")
+    for packet in sorted(expected):
+        if packet.startswith("prepared-checkpoints/") and f"recovery/{packet}/MANIFEST.json" not in tracked:
+            errors.append(f"recovery/{packet}: missing tracked MANIFEST.json")
     for packet in sorted(expected - indexed):
         warnings.append(f"recovery/{packet}: absent from recovery inventory; assess and index, not a proof status")
     return errors, warnings

@@ -5,7 +5,7 @@ from check_research_layout import (
     index_capacity_warnings, detail_shard_capacity_warnings, DETAIL_SHARD_WARN_BYTES,
     result_card_capacity_warnings, RESULT_CARD_WARN_BYTES,
     pipe_count, recovery_inventory_check,
-    RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
+    RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END, RECOVERY_PREPARED_SECTION,
     ROOT_CATALOG_HEADING, root_navigation_warnings,
     ROOT_HISTORICAL_HEADING, root_historical_warnings, root_scoreboard_warnings,
 )
@@ -200,6 +200,62 @@ class ResearchLayoutTests(unittest.TestCase):
     def test_recovery_empty_inventory(self):
         inventory = "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, "", RECOVERY_END])
         self.assertEqual(recovery_inventory_check(inventory, ["recovery/README.md"]), ([], []))
+
+    def test_prepared_recovery_inventory_and_prose_boundary(self):
+        packet = "prepared-checkpoints/" + "a" * 40
+        row = "| [Legacy](a/1-1/HANDOFF.md) | proof | pending |"
+        prepared = f"| [Prepared]({packet}/MANIFEST.json) | proof | pending |"
+        paths = ["recovery/a/1-1/HANDOFF.md", f"recovery/{packet}/MANIFEST.json",
+                 f"recovery/{packet}/problems/a/proof.md"]
+        def inventory(*rows):
+            return "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, *rows, "",
+                              RECOVERY_PREPARED_SECTION, "", "### Preserve selected exact objects",
+                              "", "Instructions with | literal pipes.", "", RECOVERY_END])
+        self.assertEqual(recovery_inventory_check(inventory(row, prepared), paths), ([], []))
+        errors, warnings = recovery_inventory_check(inventory(row), paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn(packet, warnings[0])
+        errors, warnings = recovery_inventory_check(inventory(row, "", prepared), paths)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(warnings, [])
+        errors, warnings = recovery_inventory_check(inventory(row, prepared, prepared), paths)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("duplicate packet", errors[0])
+        stale = prepared.replace("a" * 40, "b" * 40)
+        errors, warnings = recovery_inventory_check(inventory(row, stale), paths)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("no tracked packet", errors[0])
+        self.assertEqual(len(warnings), 1)
+        duplicate_section = inventory(row, prepared).replace(
+            RECOVERY_PREPARED_SECTION, RECOVERY_PREPARED_SECTION + "\n" + RECOVERY_PREPARED_SECTION)
+        errors, warnings = recovery_inventory_check(duplicate_section, paths)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("duplicate prepared-checkpoint section", errors[0])
+
+    def test_prepared_recovery_requires_tracked_manifest_and_link(self):
+        packet = "prepared-checkpoints/" + "c" * 40
+        row = f"| [Prepared]({packet}/MANIFEST.json) | proof | pending |"
+        manifest = f"recovery/{packet}/MANIFEST.json"
+        proof = f"recovery/{packet}/problems/a/proof.md"
+        def inventory(*rows):
+            return "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, *rows, "",
+                              RECOVERY_PREPARED_SECTION, "", RECOVERY_END])
+        errors, warnings = recovery_inventory_check(inventory(row), [proof])
+        self.assertTrue(any("missing tracked MANIFEST.json" in e for e in errors))
+        self.assertEqual(warnings, [])
+        wrong = row.replace("MANIFEST.json", "problems/a/proof.md")
+        errors, warnings = recovery_inventory_check(inventory(wrong), [manifest, proof])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("must link MANIFEST.json", errors[0])
+        self.assertEqual(warnings, [])
+        legacy = "| [Legacy](a/1-1/missing.md) | proof | pending |"
+        errors, warnings = recovery_inventory_check(
+            inventory(legacy, row), ["recovery/a/1-1/HANDOFF.md", manifest, proof])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("untracked packet link", errors[0])
+        self.assertEqual(warnings, [])
+        self.assertEqual(recovery_inventory_check(inventory(), []), ([], []))
 
 
 class ScoreboardLayoutTests(unittest.TestCase):
