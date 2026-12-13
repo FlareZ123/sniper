@@ -45,7 +45,17 @@ If the degree pairs are equal, a degree-s source vertex maps to the degree-s sid
 
 Finally, every connected infinite bipartite (r,s)-biregular component with 2 <= r < s has both essential colors. Every edge is essential, and every nonedge between distinct degree-s vertices is essential; this is the graph-semantic theorem proved in Agent 47, Section 3, with strict Lean declarations bireg_deletion_essential and bireg_high_nonedge_essential. The degree-s side is infinite and independent, so such a nonedge always exists.
 
-## 3. Formal support and scope
+## 3. Beyond degree antichains: rare maximal types
+
+The antichain hypothesis can be weakened when only one component type is needed. Let P be the set of degree pairs occurring in H, without assuming P is an antichain. Suppose C has finite positive multiplicity and its degree pair (r,s) is maximal in P under coordinatewise order.
+
+Any induced embedding from C into a component D forces the degree pair of D to be coordinatewise at least (r,s), by the comparison argument above. Maximality forces equality, and equal degree pairs force the embedding to be onto. Thus no nonisomorphic component can supply a C-copy. The rare-obstruction proof with F=mC applies unchanged, giving a saturated host and all three sharp cardinal thresholds.
+
+More generally, for any component family, it is enough that a rare type C be embedding-isolated (every induced C-copy in a component of H occupies that whole component and that component is isomorphic to C); the other component types need not themselves have essential pairs or be mutually rigid.
+
+If every component type has infinite multiplicity, the no-rare argument still rules out every saturated host, with no degree-pair restriction. The residual biregular case not classified here is when rare types are nonmaximal in the degree-pair order and may or may not embed into components of larger degree pair. Coordinatewise comparison is necessary for such embeddings, not asserted sufficient.
+
+## 4. Formal support and scope
 
 BiregularComponent75.lean formalizes two reusable bridges: an adjacency-closed image in a connected graph is the entire component, and an induced embedding between biregular degree pairs forces coordinatewise degree-pair comparison. It compiles with Lean 4.36.0-rc2, import Std only; both named theorems have no axioms. The graph degree-class reasoning, component multiplicity argument, and cardinal amalgamation are analytic; the connected biregular essential-pair theorem and the strong-host transfer are pinned in Agent 47's manuscript.
 
