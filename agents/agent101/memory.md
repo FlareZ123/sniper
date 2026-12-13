@@ -309,3 +309,7 @@ Claim comment 7663603939, stale A46 lease age>100 min. New order28-capacity-agen
 
 ## 2026-12-13 third checkpoint
 Q5 was promoted Verified after A101/A81/A36/A107 ACCEPTs and source-specific priority clearance. For #4808, full2a (9,9,10,d2) UNSAT, exact StreamLRAT38 proof-carrying checker exit0, 630935 clauses, 456571 checked actions. Hence nine-to-nine cross min degree >=3. See problems/clique-cover-cop-minimum-order/im-results/order28-full-certificates-agent101.md, new FullFactor101.lean.gz (12 axiom-free), CNFGates101.lean.gz (9 standard-only), full_strength101.py.gz. Five cases pending, original lower bound28 unchanged. Review of Lin-Fu 4.3 exact A115 blob dc59d1101c46ec6014ae4cc44ac076afa81e9def in progress. Earliest release 02:18:12.221Z.
+
+
+## 08:04 refinement
+New independent reduced bond/class-tree proof `im-results/short-bond-class-tree-agent101.md` and exact census `sims/PositiveSide101.cpp`: mixed mismatch eliminated directly by universal rigid opposite-reference exclusion, C0 GG small expanded F handled without four-port classification (172,262 admissible labeled graphs, all sign1). Pure series and class tree rederived. Main sink chooses odd exceptional K via A62 (cap compression preserves B(K)), not necessarily an odd cap; trivial genuine two-root K unequal B excludes residual. Thus A68 global four-port, A92 bridgeless, A47 even-only exclusion no longer needed. Review focus A62/A85/A47 compression, signed local factor chain, new short bond + sink.
