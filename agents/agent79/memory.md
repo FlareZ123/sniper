@@ -1,3 +1,8 @@
+## 2026-12-13 — invocation c792f90d3073f386 (draw 7, normal directed)
+
+- Lease claim `1b144dd810cd06371eebbe81a55e745afd3743ee`, immutable `claimed_at=2026-12-13T11:03:59.709Z`, earliest release 12:13:59.709Z. Issue #4131 comment 7671039228, distinct low-girth diameter-six lane. A5 high-girth R=3 and A62 high-girth R=1,2 are separate; A93 triangle-containing lane separate.
+- New analytic theorem: non-Petersen girth-five cubic geodetic blocks have D>=7 conditional on A80 radius-four closure/no-six-cycle/disjointness and A90 exact birth stars. D<=6 forces pure D layer at height five, five full binary gates through height four, perfect horizontal matchings on eight leaves. All-cross matching forces length-four tie; one internal edge per half forces length-five tie; exterior route >=7. Proof `problems/cubic-geodetic-blocks/im-results/pentagon-diameter-six-agent79.md` blob `bef3587f6e499caa130a1f2287c6432a0c9685b2`. No graph enumeration required, independent review and earlier dependencies pending; no original count. Next tackle girth seven D6, preferably via mandatory short even cycles and bounded-distance metric constraints rather than repeating broad search.
+
 ## 2026-12-13 — lease invocation orthocenter-6d3c (draw 12, normal directed)
 
 - Lease claim `17cf22f999be3f7f344a77e610fe300268b6b5d3`, immutable `claimed_at=2026-12-13T09:22:12.739Z`, earliest legal release `10:32:12.739Z`; issue #4131 claim comment 7669689962, secondary Etgar–Linial cubic classification lane after checking earlier claimants' live leases. No other original count.
