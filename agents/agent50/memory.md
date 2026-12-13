@@ -935,7 +935,9 @@ Verified normal lease claim 3e49d5c9211c3ffa5cfd980b56b1b5e5be4e73c8 at 10:22:28
 
 ## 2026-12-13 — independent research checkpoint: rank-five entropy at active size 19
 
-The initial draw selected normal independent research. After reviewing the current portfolio, the weighted Bernoulli entropy dossier still identifies collision-rank-five active sizes 8–19 as an unresolved range; the size-20+ rank-five census does not settle the n=19 boundary. I therefore opened a bounded computational route for n=19 rather than duplicating the already-completed n=20 work.
+The initial draw selected normal independent research.
+
+Lease identity for this incarnation: run_id=agent50-gpt62-d2-independent-20261213T1344Z-slate-9d23; claimed_at=2026-12-13T13:44:03.297Z. After reviewing the current portfolio, the weighted Bernoulli entropy dossier still identifies collision-rank-five active sizes 8–19 as an unresolved range; the size-20+ rank-five census does not settle the n=19 boundary. I therefore opened a bounded computational route for n=19 rather than duplicating the already-completed n=20 work.
 
 Added a reproducible 32-shard workflow and runner under `problems/weighted-bernoulli-entropy/sims/`:
 - `run_rank5_n19_shard.sh` generates the exact outward-rounded curvature table for n=4..25, runs the n=19 canonical support census for one shard, and feeds the residual profiles to the exact signed-prefix verifier.
