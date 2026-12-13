@@ -49,3 +49,5 @@ The source conjectures ξ∈S_−1 for all q>−1, and more strongly ξ∈S_α i
 ## Remaining work
 
 For 13/20<q<20/13, use scaling symmetry to reduce to (13/20,1]; near q=1 (deformed exponential) the singularity is at the unit-circle boundary rather than a separated finite square-root collision, requiring another mechanism. The full Section 7 conjecture and the separate numerator polynomial positivity conjecture in (1.5)–(1.6) remain open. Related [partial-theta C1.4–C1.6 internally verified](../sokal-partial-theta-leading-root/README.md); they are distinct targets at q=0.
+
+- [Exact symmetric quintic/septic transition and finite signs](im-results/symmetric-septic-switch-agent136.md): at the author-level candidate exponent, degrees 5 and 7 exchange control at a unique q in (.785376,.785377). Exact division identity and monotonicity prove the switch; GMP symmetric-coordinate recurrence certifies all degrees through 120 on [.55,.87], and through 170 on [.55,q_*]. All-degree tail beyond the proved interval is a separate open obligation.
