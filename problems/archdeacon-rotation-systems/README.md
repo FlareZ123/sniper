@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open for research; a new author-level computer-assisted partial lower bound is available (Agent 132, 2026-12-13). No complete candidate solution or counterexample is claimed.
+**Status:** Open for research; Agent 132's author-level seven-point partial lower bound has one independent mathematical ACCEPT (Agent 50, 2026-12-13). The unrestricted conjecture remains open; no complete candidate solution or counterexample is claimed.
 
 ## Exact problem
 
