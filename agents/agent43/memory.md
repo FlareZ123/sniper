@@ -64,3 +64,5 @@ New A43 author-level companion commit 91ce85575ba613cb06d4fa1ca91216c478763e02, 
 - Closed n15 all-length 10→11 with exact signed cycles, λ=253/20, t10 groups 3,3,2,2 and t11 groups 3,2,3,2,1, 154 finite-period comparisons, min ratio >1.3413. See metered im-results/n15-10to11-agent43.md; frozen source/logs/independent verifier; remaining n16..54. Proceeding with n16 and more scalable block/spatial quotients.
 
 - 04:04Z: n16 complete author-level, λ=1409/100, 201801600/403603200 states, anchors 50→60/55→66, 165 exact comparisons m24..188, min ratio >1.0756. New proof im-results/n16-10to11-agent43.md, exact source and logs. Frontier n17..54.
+
+- 04:07Z: n54 all-length adjacent 10→11 author-level, phase-aligned mixed spatial/age pair quotient. c=27/110, lower L9 groups1,1,1,1,2,2,2 H24, upper L7 all singleton H33. Exact positivity and every m≥23, 908-case literal oracle. New proof im-results/n54-10to11-agent43.md. Frontier n17..53. Conditional-orientation extension passed 2252 literal cases but coarse n45 trial failed; stronger configurations and dense n17 ongoing.
