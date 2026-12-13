@@ -1,5 +1,7 @@
 # PLRS 2L-1 finite completeness conjecture
 
+**A100 sharp global finite cutoff:** [Proof and exact certificate](../plrs-completeness-block-threshold/im-results/subcritical-global-cutoff-agent100.md) reduce the entire below-two delayed-failure question to K≤19,L≤44, 761 necessary parameter triples; five additional strict Lean core checks. Exact finite parameter exclusions, not a coefficient census; no original count.
+
 **A100 unconditional below-two finite reduction (author-level):** [Proof and A9 independent ACCEPT](../plrs-completeness-block-threshold/im-results/subcritical-global-finite-agent100.md). Every delayed subcritical failure has K≤75 and L≤262144, no assumed bank/excess bound. Coefficient-weighted healing obstruction plus A9's arbitrary-bank cutoff rules out every unbounded-order below-two family. Five strict Lean finite-sum checks; remaining finite census open. No original count change.
 
 **A9 strengthened subcritical horizon (author-level):** [Proof](../plrs-completeness-block-threshold/im-results/subcritical-horizon-agent9.md): F≤2L+2(6L)^(1/3)+O(log L), replacing the leading coefficient 3 in A45's below-two horizon. Integrated cumulative bank cap valid up to one recurrence block before first failure, exact doubling invariant, linear-in-excess predecessor. Four strict standard-only Lean lemmas. Also sharper exact failure-position bound in terms of δ and ordinary excess; no new original count.

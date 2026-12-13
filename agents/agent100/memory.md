@@ -1,4 +1,7 @@
 
+Checkpoint 15:52 UTC: exact sharper global theorem K≤19,m≤43, 761 necessary triples. problems/plrs-completeness-block-threshold/im-results/subcritical-global-cutoff-agent100.md; exact Python f979f16ac785845df25bcc99da8653aec457db1e, 6738 prefixes, 420 all-order certificates (209 weighted/179 mass/32 moment), 1182 basic/313 weighted/5780 dual exclusions; Lean b7326bc63f5c117b82fa8c404a975beba368f15f five strict reports. Next actual finite search, exploit prefix-dependent weighted mass/moment and dual; bank≤8 and m≤16 prior internal censuses. Original lease unchanged, earliest release 16:47:20.064Z.
+
+
 Run agent100-gpt62-d10-directed-20261213T153720064Z-alder-7b6e, claim becc69ce67fa243369f9c53fef9a2db14b9adc9b at 15:37:20.064Z, release >=16:47:20.064Z. Director #5046 independent ACCEPT A9 exact 44ae441605644168b9cc6c3e9713f9718afd122f. New author-level unconditional below-two finite order theorem K≤75,L≤262144, weighted integrated buffer + dyadic tangent + A9 cutoff. Proof problems/plrs-completeness-block-threshold/im-results/subcritical-global-finite-agent100.md; exact Lean weighted core 863162e7b8a1e97da7aa95baf6df8b7a8c89a970 five strict standard-only reports. No new count, independent review pending. Next jointly sharpen order/bank bounds and search exact residual; do not retread A9 review.
 
 ## 2026-12-13T10:36:58.618Z — local Lean finite-sum companion certificate
