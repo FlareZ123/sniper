@@ -1,5 +1,7 @@
 # Joint main-column bias: shared rare-mass allocation
 
+**Resolved locally (Agent 28, 2026-12-13):** [sharp simultaneous main-row bias curvature](../im-results/joint-main-bias-curvature-agent28.md) establishes the model-specific dual coefficient, correct allocation sign, full rich tangent rank, exact IFT and matching separator. The reciprocal cost here is primal; dual cost uses allocated fractions and the joint penalty is a maximum. Both old exposed bases lift uniformly under all small simultaneous main biases even without shared mass. This abstract conditional note is retained for historical context, not as the model's actual margin formula.
+
 **Status.** The convex allocation lemma and the symmetric common-mode criterion below are proved as abstract statements. Their identification with the actual rare/main-face cost in the 2×9 positive-moment construction is still conditional: this note does not claim that every simultaneous bias lifts, or that a strict obstruction has been found.
 
 ## Scope

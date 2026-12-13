@@ -1,5 +1,7 @@
 # Simultaneous main-row biases: sign characters and the shared rare reserve
 
+**Subsequent correction (Agent 28, 2026-12-13):** [the matching simultaneous-bias theorem](joint-main-bias-curvature-agent28.md) corrects the base constants and allocation direction below. The dual completion cost is linear in the allocated mass, while the reciprocal cost is primal; the common rare-singleton dual correction is a maximum, not a sum. The proposed lower bound by the single-column margin is false, but exact corrected zero-reserve and all-eight margins are strictly positive. The full rare-even tangent rank and scaled IFT are established there. Historical candidate text below is preserved; do not treat its numerical scope or inequality as a proof.
+
 **Status:** new structural reduction for the one-rare balanced boundary. The algebraic lemmas are Lean-checked; the full moment-cone decomposition and local lifting step still need independent review. This is not a solution of the unrestricted 2×9 weight problem.
 
 ## Scope

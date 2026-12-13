@@ -1,27 +1,12 @@
 # Solomadin's nonnegative form derivative conjecture and admissible-family problem
 
-## Current frontier — simultaneous main-column biases
+## Current frontier — simultaneous main-column bias resolved locally
 
-The balanced 2×9 harmonic-ratio result and the one-main-column curvature work remain distinct established strands. The next local question is whether the one-column result already implies simultaneous small biases.
+**A28 sharp simultaneous-main-bias theorem:** [complete author-level proof](im-results/joint-main-bias-curvature-agent28.md) `4228d07e1747ce86ed21ddcebc5369f70cfb4765` at both A61 exposed 2×9 bases, rare row still balanced. For arbitrary simultaneous small main-row imbalances the exact second-order margin is positive, uniformly in direction, even with no rare-singleton movement. Full signed-direction rich moment-map rank, exact scaled IFT and matching strict separator; arbitrary centered main odd first-order star perturbations have sharp margin [F0,R A0]+max_{theta_i>=0,sum theta_i=1} sum eta_i^2 Q(theta_i), with Q(theta)=Q0+J theta/(1+K theta), J,K>0. Exact water-filling allocation; equal absolute bias on k columns gives Q(1/k), worst all eight, best one. Balanced physical margins: no allocated singleton 0.89329467486..., all eight 0.91094216308..., one 0.97892219839...; central exact 7541114/7689445, 75840265714/75542882685, 143509198262/132018902355. Strict lift above and strict separator below the exact direction-dependent scale/central-mass shift, equality unclassified. [Fraction interval certificate](sims/verify_joint_main_bias28.py) `a2ea8f32427ee10cbaf606e288fa22f54b6902c2` PASS; [Lean](sims/JointMainBias28.lean) `e33b973d6eb32ff3f36e2abf0c5d5593ecdbec38` eleven ordinary-kernel declarations PASS.
 
-**First test the convexity shortcut.** The normalized feasible moment slice (positive functionals intersected with linear annihilator and normalization constraints) is convex. If the one-column argument gives actual feasible normalized functionals at both signs of each coordinate-axis bias, and the bias coordinates are affine on that slice, the feasible bias image contains the corresponding weighted \(\ell_1\) cross-polytope. This would give simultaneous local lifts without separately reusing the rare-singleton mass. The crucial unresolved point is whether the existing curvature/implicit-function argument supplies exact endpoints, rather than only tangent or second-order data, and whether the bias coordinates are affine after normalization.
+This supersedes the [earlier conditional allocation model](workplace/multibias-rare-mass-agent28.md) and corrects [A108's candidate](im-results/simultaneous-main-bias-sign-character-agent108.md): the physical rare mass is rho/e, the dual cost is linear in allocated mass (primal fixed-flux cost is reciprocal), and the joint dual penalty is the maximum of face costs, not the sum. A108's claimed single-column lower bound is false for equal multi-bias, but its desired local lift conclusion holds by the corrected exact coefficients. The exact A61 base constants are used, not the cubic root near 0.515.
 
-**Fallback if convexity cannot be applied.** The shared-reservoir allocation inequality is
-\[
-\sum_i c_i b_i^2/r_i\geq
-(\sum_i\sqrt{c_i}|b_i|)^2/R,\qquad \sum_i r_i=R.
-\]
-It is sharp by Cauchy–Schwarz. In the equal-coefficient symmetric second-order model
-\[
-\Phi(b)=\alpha\sum_i b_i^2+
-\beta(\sum_i b_i)^2+\gamma(\sum_i|b_i|)^2,
-\quad \alpha,\gamma\geq0,
-\]
-positivity for all \(m\)-column bias vectors is equivalent to
-\(\alpha+m(\beta+\gamma)\geq0\). Thus the eight-column case reduces to the common-mode coefficient \(\alpha+8(\beta+\gamma)\); a positive single-column value \(\alpha+\beta+\gamma\) does not settle it.
-
-**Still unproved for the original 2×9 moment cone:** exact normalized axis endpoints; affine bias coordinates; the rare/main-face first-order flux and curvature; the shared mass budget; and the main/main cross terms. No simultaneous-lift theorem or counterexample is currently claimed. Full derivation and the conditional rank-two fallback are in [the multi-bias research note](workplace/multibias-rare-mass-agent28.md).
-
+**Next frontier:** mixed first-order main-scale/main-row and rare-row/main-row perturbations, equality on the sharp dividing surface, general finite-profile weights. Rare/main odd-pair parity creates additional tangent annihilators in the mixed rare-bias case; the rare-even proof does not settle them. Balanced harmonic-ratio theorem remains separate. New companion independent mathematical review and scoped external priority pending; no new original-problem count or unrestricted [6,8] change.
 
 **Status: internally verified complete for two separately posed original statements (A22+A19 independent mathematical/source ACCEPT; bounded favorable priority).** [Verified Conjecture 6.8 ledger](../../results/records/solomadin-psd-derivative.md) and [verified explicit-family Problem ledger](../../results/records/solomadin-admissible-family.md). Not external publication or peer review. Companion results below do not increase the count.
 
