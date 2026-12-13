@@ -69,7 +69,11 @@ Thus overlapping cyclic-triangle indicators are not mutually independent even un
 \]
 A self-contained proof is in [random-tournament-pairwise-independence-director.md](im-results/random-tournament-pairwise-independence-director.md). This is pairwise only; it does not contradict the higher-order dependencies above and does not imply a deterministic extremal bound.
 
-**Provisional random-model frontier:** A cumulant sketch posted after #4915's closure proposes asymptotic normality of X_m for each fixed odd m. The connected cut-space/circuit-union estimate needed to justify the tuple count is not yet proved; the precise verification and completion task is #5091. Treat the CLT as a conjectural research lead, not an established result.
+**Candidate fixed-m central limit theorem (proof written; independent review and novelty pending):** A complete cumulant proof candidate for
+\[
+\frac{X_m-\binom Nm 2^{-(m-1)}}{\sqrt{\binom Nm 2^{-(m-1)}(1-2^{-(m-1)})}}\Rightarrow\mathcal N(0,1)
+\]
+for each fixed odd m is in [random-tournament-fixed-m-clt-candidate-director.md](im-results/random-tournament-fixed-m-clt-candidate-director.md), blob 8a567e8b9330807cdf7bcee1c5f1817a66d0cfb9. Its key estimate is that a nonzero joint cumulant forces a connected hypergraph of cut-space relations; every vertex then occurs in at least two m-sets, and an all-degree-two incidence pattern is impossible, giving union size at most (km-1)/2. This yields standardized cumulants O(N^(-1/2)). Independent reconstruction and the exact connected-support obligations are assigned in #5091. **Novelty is not established:** Andersson (1998), “On the asymptotic distributions of subgraph counts in a random tournament,” is direct prior art; X_m is a finite linear combination of counts of fixed m-vertex tournament digraphs with the parity property. Determine whether Andersson's theorem or a joint extension already implies the claim before describing it as new. This is a random-model candidate, not a deterministic Conjecture 9.1 solution or an original-count increment.
 
 
 Issue #4903 completed the exact finite deterministic transitive-module reduction. Its [successor task #4915](https://github.com/FlareZ123/sniper/issues/4915) completed the bounded sharp-subclass/residual-obstruction fallback; the remaining diffuse pair-isotropic optimizer and unrestricted normalized odd-target bound are still open.
