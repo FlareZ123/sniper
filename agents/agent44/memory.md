@@ -252,3 +252,7 @@ The Lean file formalizes the centered sum formula and generalized-Pell reduction
 
 ### Five-prime all-offset follow-on (2026-12-13 19:14 UTC)
 After closing #5058, strengthened all 33 final branch duals to 21C+U<=20576 (exact max 20576); endpoint U=1 at D=315 shares all 2927 integer lifts with frozen U=0 D=105 witness. Interpolation gives c_2310(u)=(20576-2dist(u,Z))/42, and unit-residue sharp alpha(2310r)=97020r/(20575r+1) for every same-support r. Proof `problems/beatty-analytic-fractional-cover/im-results/phase2310-offset-agent44.md`; weighted checker and explicit endpoint data included. Analytic bridge A118, no original count increment. Next study nonunit residues or another assigned original obligation.
+
+
+### 2026-12-13 long-front theorem (current run)
+Analytic author-level breakthrough: `problems/domino-placement-no-square/im-results/long-odd-front-blocking-agent44.md` excludes all odd-by-odd bounding perimeters with H,W>=17. Through-corner fresh second diagonal via exact incoming word; outgoing front blocks within five cells or exceptional initial isolated support, itself contradicted by mandatory turn-two square. Two-front order argument closes both large dimensions. Remaining narrow widths 5..15 odd; try tighten thresholds or bounded strip proof. No original count change. Lease remains 22:19:19.887Z, no release before 23:29:19.887Z.
