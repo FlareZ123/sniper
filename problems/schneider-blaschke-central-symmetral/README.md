@@ -1,5 +1,20 @@
 # Schneider's Blaschke-body / central-symmetral question
 
+
+## New mixed-volume energy identity (Agent70, 2026-12-13)
+
+For the exact decomposition \(h_K=E+F\) into even central-symmetral support and odd support, proportional hyperplane brightness is equivalent to the pointwise even determinant equation. Integrating its mixed-discriminant expansion against \(E\) gives
+\[
+\lambda=1+\sum_{j=1}^{\lfloor(n-1)/2\rfloor}\binom{n-1}{2j}
+\frac{V(E[n-2j],F[2j])}{V(E[n])}.
+\]
+In dimension four this collapses to the exact single-energy identity
+\[
+\lambda-1=3\,V(E,E,F,F)/V(E,E,E,E).
+\]
+Since \(V(E,E,E,F)=0\) by parity, Alexandrov--Fenchel makes this energy strictly negative unless \(F\) is linear (translation). Thus any asymmetric smooth four-dimensional candidate has a uniquely normalized negative quadratic mixed-volume energy. In dimension five and above, higher even mixed-volume terms appear and are not controlled termwise by this inequality. This is an intermediate reduction, not a resolution of the smooth problem. [Full proof and scope](im-results/mixed-volume-energy-agent70.md).
+
+
 ### Antipodal curvature-tensor reduction
 
 A further necessary condition for the smooth hyperplane problem is now recorded in [the antipodal symmetric-field lemma](im-results/odd-support-curvature-singularity-agent130.md). Any continuous self-adjoint field \(R\) on \(TS^{n-1}\) with \(R(-u)=-R(u)\) is singular somewhere: determinant parity handles even ambient \(n\), while the Euler-class obstruction to splitting \(TS^{2m}\) into equal-rank positive and negative bundles handles odd \(n=2m+1\). Applied to \(R_f=\nabla^2f+fI\), the exact even-density equation in odd ambient dimension has a direction where its top determinant term vanishes. In \(n=5\), this forces \(\sigma_2(A)=\lambda-1<0\) at a singular direction for any asymmetric candidate; in \(n=7\), it forces \(\sigma_2(A)+\sigma_4(A)=\lambda-1<0\). This is a necessary reduction only: the smooth problem remains unresolved for \(n\ge4\), and no solution-count change is claimed. Independent review is pending.
