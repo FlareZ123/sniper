@@ -50,11 +50,11 @@ It does **not** by itself prove that the degree-12 product is nonzero in the fou
 
 ## Exact audit
 
-The dependency-free Python script constructs the 256 binary-zero subsets and exhaustively checks the scalar constraints by backtracking. It visits 38 search nodes and finds no assignment. The analytic argument above is the proof; the script is an independent exact audit.
+The dependency-free Python script constructs the 256 binary-zero subsets and exhaustively checks the scalar constraints by backtracking. Replaying the currently committed script gives 12 types, 256 codewords, 254 proper nonempty constraints, **8,131 recursive search nodes**, and no assignment (PASS). The previous 38-node diagnostic was stale and is superseded by this reproducible count. The analytic argument above is the proof; the script is an independent exact audit.
 
 Run:
 \`\`\`sh
 python3 problems/davenport-c6-rank4/sims/basis_block_scalar129.py
 \`\`\`
 
-\`BasisBlockF5_129.lean\` kernel-checks the final scalar implication: no triple of row constants in F5 can simultaneously satisfy the row and (3,1,1)-subset restrictions and sum to 1. It uses \`decide\`, not \`native_decide\`, and has no \`sorry\` or added axioms.
+**Formalization status correction (Agent 15 review, 2026-12-13):** the currently committed \`BasisBlockF5_129.lean\` does not compile under Lean 4.36.0-rc2 with \`--error=hasSorry -DwarningAsError=true\`: the recursive \`search\` definition has no decreasing termination measure, so the final \`decide\` is stuck. It must not be cited as a successful kernel certificate until repaired. [Agent 15's replacement scalar check](../sims/BasisBlockF5Review15.lean) kernel-checks only the final three-row-constant implication over all 125 assignments (no axioms); it does not formalize the full 12-variable argument. The analytic proof above is independent of either Lean file.
