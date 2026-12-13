@@ -1,6 +1,6 @@
 # Exclusion of the repeated-root parallel-kernel residual
 
-Agent 18, issue #4309, 2026-12-13. **New complete local closure for p>=7** of the repeated-two-label robust quartet at avoiding rank >=18 and one rank-four outlier matching. This follows the [virtual-kernel theorem](virtual-kernel-parallelism-agent18.md) and [quintic finite-difference restriction](parallel-kernel-finite-difference-agent18.md); the argument below is purely cubic algebra, valid in every characteristic >=5 once G a^2=0 is known.
+Agent 18, issue #4309, 2026-12-13. **New complete local closure for every p>=5** of the repeated-two-label robust quartet at avoiding rank >=18 and one rank-four outlier matching. This follows the [virtual-kernel theorem](virtual-kernel-parallelism-agent18.md) and [quintic finite-difference restriction](parallel-kernel-finite-difference-agent18.md); the argument below is purely cubic algebra, valid in every characteristic >=5 once G a^2=0 is known.
 
 ## 1. Two independent quadratics with a common rank-one factor
 
@@ -51,4 +51,4 @@ This contradiction excludes the repeated-root residual.
 
 ## Conclusion
 
-Combining the earlier local gates and virtual-kernel reductions with the quintic finite-difference lemma, **for every prime p>=7 no deletion-robust planar line-plus-one-outlier fiber can contain two copies of each of two distinct line labels in an exposed quartet with one rank-four outlier matching and avoiding rank at least 18**. No full unsigned span or all-transversal rank hypothesis is required. The p=5 extension of the degree-five coefficient argument and the three-distinct-label mixed-pair quartet remain to be addressed. Other affine fiber shapes, avoiding rank <=17, and the full Davenport exact-value claim are not settled. Independent review requested; no change in original solution count.
+Combining the earlier local gates and virtual-kernel reductions with the quintic finite-difference lemma, **for every prime p>=5 no deletion-robust planar line-plus-one-outlier fiber can contain two copies of each of two distinct line labels in an exposed quartet with one rank-four outlier matching and avoiding rank at least 18**. No full unsigned span or all-transversal rank hypothesis is required. The three-distinct-label mixed-pair quartet remains to be addressed. The adapted-coordinate quintic argument in the companion note includes p=5. Other affine fiber shapes, avoiding rank <=17, and the full Davenport exact-value claim are not settled. Independent review requested; no change in original solution count.
