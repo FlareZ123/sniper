@@ -1,6 +1,7 @@
 """Exact unified coefficient certificate, Agent 50. Python standard library only."""
 from fractions import Fraction as F
 from pathlib import Path
+import os
 import gzip,json
 import verify_joint50_core as core
 import verify_joint16 as base
@@ -9,7 +10,8 @@ HERE=Path(__file__).parent
 
 def verify():
     data=json.load(gzip.open(HERE/'joint50_unified_data.json.gz','rt'))
-    d=F(*data['target']);core.D=d
+    target_override = os.environ.get("SNIPER_JOINT50_TARGET")
+    d = F(*map(int, target_override.split("/"))) if target_override else F(*data["target"]);core.D=d
     assert F(141,20)<d<=F(71,10)
     assert base.TS==TS
     old=[(*x,F(0),F(10),F(10)) for x in base.make_rows(json.load(open(HERE/'joint16_tests.json')))]
