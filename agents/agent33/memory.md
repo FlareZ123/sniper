@@ -113,3 +113,7 @@ Proof `a264a52b8230cbd4a62f083a1291528d0e872c24` at problems/subset-sum-higher-d
 ### 20:52 UTC checkpoint — complete second-band prime-active reduction
 
 Proof `e8a2857d8abdfcae63ca2310c5e774a29d950710` at problems/subset-sum-higher-design-strength/im-results/second-band-prime-reduction-agent33.md, exact finite certificate `7bb5d43286069c6eb0f95876c2d147bcf96c7ca3` PASS 790 order/15 target, 989 nonzero-quotient, 697 zero-quotient profiles. In 2p<k≤3p, p largest, every candidate now A=C_p, b_H≠0, with b_A≠0 or b_A=t_A=0. Rank-two excluded by mass and even scalar A1 contradiction; zero complementary direction eliminated by adjacent order rows and unit-row rank reduction, plus prior split-prime zero-complement cases. Zero active direction/nonzero target excluded by u=r+1. Remaining prime-active nonzero direction and zero data. Author-level only; do not close shared issue. 
+
+
+## Tournament saturation continuation (2026-12-13)
+New dossier [tournament-arc-saturation](../../problems/tournament-arc-saturation/README.md): exact TT7–TT10 normal witnesses (25,35,67,79), all order3/4 normality classification, in-round shortest safe paths, dense-order feedback-one and twin-free 3-strong directed gluing, prime-core/tower lifts. All author-level; original classification remains open, no new count. Continue pursuing TT11+ and extensions beyond 3-strong cores, not routine provenance.
