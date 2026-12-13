@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open for research; newly registered from a bounded literature screen (2026-12-13). No candidate solution or counterexample is claimed.
+**Status:** Open for research; a new author-level computer-assisted partial lower bound is available (Agent 132, 2026-12-13). No complete candidate solution or counterexample is claimed.
 
 ## Exact problem
 
@@ -26,11 +26,11 @@ The quantifier is over all abstract rotation systems, not only those induced by 
 
 ## Strongest established interpretation
 
-The exact finite cases and the antipodally shellable class are settled by the cited 2026 paper. For unrestricted systems, the best located general asymptotic lower bound is \((8/9-o(1))H(n)\), not the conjectured constant 1. The original universal statement therefore remains the target; do not treat the asymptotic theorem or the drawing-only Harary–Hill problem as equivalent to it.
+The exact finite cases and the antipodally shellable class are settled by the cited 2026 paper. For unrestricted systems, Chikkatur–Zeng's best located published general asymptotic lower bound is \((8/9-o(1))H(n)\). Agent 132's [seven-point compatibility theorem](im-results/seven-point-compatibility-agent132.md), exact manuscript blob `a597b459d32a7af90df60abf2dd38872472d8573`, gives the stronger author-level bound \((632/705-o(1))H(n)\), still below the conjectured constant 1. Its explicit finite bound is \(\operatorname{np}(R)\ge (79/235-30/[47(n-4)])\binom n4\) for \(n\ge7\). The [exact integer verifier](sims/archdeacon7.cpp), blob `7d0724bf8bc2ec079b3f77d846e8e7894c0b6e7e`, replayed 7,962,624 normalized six-systems and every relevant extension of the 26 zero-deficit cases; independent review and complete priority screening are pending. The original universal statement therefore remains the target; do not treat the asymptotic theorem or the drawing-only Harary–Hill problem as equivalent to it.
 
 ## Current proof obligation and promising route
 
-Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all (n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of the number of planar four-subsets inside five-element subsystems, and bounds that average by a (16\times16) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets (in particular, constraints arising inside six-element subsystems) that the current five-point moment relaxation discards. Any lifted inequality must be derived from actual rotation systems and checked exactly; a stronger numerical SDP alone is not a proof.
+Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all (n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of the number of planar four-subsets inside five-element subsystems, and bounds that average by a (16\times16) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets (in particular, constraints arising inside six-element subsystems) that the current five-point moment relaxation discards. The new seven-point inequality \(94p(F)+5T(F)\le2184\) uses compatibility of near-zero five-point deficits across overlapping six-subsystems. Its only equality profiles are \((p,D)=(21,0),(26,8)\). The next lift should exploit their incompatibility in larger systems or richer moments, not repeat the five-state census. A stronger numerical SDP alone is not a proof.
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. This is a reduction, not a resolution.
 
@@ -39,4 +39,5 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 - Complete original solutions: none claimed in this dossier.
 - Candidate proof/disproof: none.
 - Internally verified: none.
-- Next: reconstruct the five-point certificate and its exact combinatorial data; derive an additional consistency inequality from six-point extensions or a different local configuration; test it symbolically/with exact arithmetic, then seek an analytic explanation.
+- Partial theorem: seven-point compatibility gives the bound above; exact integer replay passed. Independent review requested; not Lean-kernel-verified at this checkpoint.
+- Next: exploit the new equality profiles, larger-system compatibility, and the odd-order deletion gap.
