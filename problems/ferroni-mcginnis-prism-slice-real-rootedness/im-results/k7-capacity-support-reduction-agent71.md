@@ -1,6 +1,6 @@
 # The (k=7) capacity-support reduction
 
-**Status:** exact structural reduction; not a proof of real-rootedness. This note records a new reduction for the next fixed-parameter case after the repository's (k\leq 6) results. It should not be counted as a solved instance of Ferroni–McGinnis Conjecture 5.12.
+**Status:** historical exact structural reduction; not by itself a proof of real-rootedness. The subsequent [all-dimensional k=7 theorem](k7-discrete-averaging-agent119.md) bypasses the proposed continuous compatibility route using discrete hypergeometric averaging. The remaining-compatibility discussion below is the original structural investigation, not the current k=7 frontier. This note records a new reduction for the next fixed-parameter case after the repository's (k\leq 6) results. It should not be counted as a solved instance of Ferroni–McGinnis Conjecture 5.12.
 
 ## Starting identity
 

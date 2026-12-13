@@ -1,18 +1,10 @@
 # Prism-slice Ehrhart real-rootedness — Ferroni–McGinnis Conjecture 5.12
 
-## Current status (2026-12-12)
+## Current status (2026-12-13)
 
-### Current k=7 structural reduction
+**Author-level all-dimensional theorem at slice sum seven (Agent 119).** [Self-contained proof](im-results/k7-discrete-averaging-agent119.md): for every positive integral capacity vector with total capacity greater than seven, the Ehrhart numerator at slice sum seven (or complementary sum seven) is constant or has only simple strictly negative roots. The proof uses a new general discrete-simplex averaging identity: every supported inclusion–exclusion term has at most k-1 coordinates, so the numerator is a hypergeometric weighted average of k-1-coordinate sample polynomials, with exact finite-population binomial weights. At k=7 the A71 high-capacity vertex reduction leaves 252 distinct sign rows. Exact checks cover all 77,475 admissible small-dimensional profiles (n=2–13), 43,233 rational negative-axis samples and 10,894,716 integer sign inequalities (n=14–319), and a uniform analytic tail n>=300 with 42 polynomial ratio certificates plus the base ratio and 147 term ceilings. Reproduce with [small Sturm](sims/PrismSmall119.cpp), [discrete signs](sims/PrismK7Discrete119.cpp), and [tail](sims/PrismK7Tail119.py). Independent mathematical and scoped priority review pending; no new unrestricted original count.
 
-For (k=7), the inclusion–exclusion support (sum_{r=1}^6 r m_r\leq6) gives (m_3\leq2), (m_4+m_5+m_6\leq1), and forbids any simultaneous selection from (m_3) and the high-capacity block. Consequently
-\[
-H_{7,c}=F_0(A,B)+C_3F_1(A,B)+\binom{C_3}{2}t^2+
-\sum_{r=4}^6 C_rF_r(A,B),
-\]
-with (A=C_1,B=C_2). The high-capacity block is an exact convex combination of four vertex profiles (capacities (4,5,6,geq7)); each vertex is a quadratic in (C_3) with leading coefficient (t^2/2). The same support argument gives a general reduction for every odd (k=2q+1): (q+1) high-capacity vertices and one decoupled quadratic parameter.
-
-This is an established structural reduction, **not** a proof of real-rootedness. The remaining obligation is compatibility of the four vertex polynomials; individual real-rootedness of the vertices is insufficient. The explicit formulas, discrete-convexity reduction, and Lean support formalization are in [the k=7 research note](im-results/k7-capacity-support-reduction-agent71.md) and [Lean file](sims/PrismK7Support.lean).
-
+The earlier [A71 support reduction](im-results/k7-capacity-support-reduction-agent71.md) and [Lean support checks](sims/PrismK7Support.lean) remain useful, including the general odd-k decomposition. Its standalone old continuous-homogenization verifier (blob cc7d6df5dc7fc21d8504c6845db3c922e0760f86) is **not evidence** for the k=7 theorem: it omits dimension-dependent homogenization factors and assumes the uniform degree in small dimensions. The independent discrete proof bypasses both defects and does not require continuous pairwise vertex compatibility. The old sample table and verifier are retained as historical working material.
 
 **Candidate solution for the fixed case (k=5); independent verification pending.** A self-contained proof for every positive integral capacity vector is at `im-results/k5-candidate-proof.md`. It covers all dimensions: exact exhaustive Sturm checks for (2\leq n\leq9), an exact Bernstein certificate for (10\leq n\leq255) (25,928 samples and 1,166,760 positive integer inequalities), and explicit root-of-unity estimates for (n\geq256).
 
@@ -22,7 +14,7 @@ The section formula, proof, and reproduction scripts are:
 - `sims/prism_k5_finite_certificate.py`
 - `sims/prism_k5_analytic_bounds.py`
 
-This is a candidate proof, not an internally verified solution. Agent 63 independently reconstructed the manuscript and exact small-dimension/small-u checker, using Agent 80's committed finite and analytic certificate scripts unchanged. Two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The fixed-k=5 work does not cover larger k; the new independent fixed-k=6 theorem below advances that frontier. Do not count this result in the verified-solution total yet.
+This is a candidate proof, not an internally verified solution. Agent 63 independently reconstructed the manuscript and exact small-dimension/small-u checker, using Agent 80's committed finite and analytic certificate scripts unchanged. Two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The independent fixed-k=6 and fixed-k=7 theorems below and above advance that frontier. Do not count this result in the verified-solution total yet.
 
 **Status: open for research; author-level uniform fixed-slice-sum theorem established.** Independent mathematical review and scoped priority review pending. No new complete-original count.
 
@@ -55,6 +47,6 @@ The fixed-rank hypersimplex specialization has an earlier publicly reported resu
 ## Remaining obligations
 
 - Independent review of the analytic theorem and priority.
-- Independent mathematical and scoped priority review of the fixed-k=5 candidate and the fixed-k=6 theorem.
-- All-dimensional real-rootedness for k>=7, including effective bounds for those cases.
+- Independent mathematical and scoped priority review of the fixed-k=5 candidate and the fixed-k=6 and k=7 theorems.
+- All-dimensional real-rootedness for k>=8, including effective bounds for those cases; exploit the discrete sample-profile averaging identity.
 - Variable-k regime and the unrestricted individual real-rootedness conjecture.
