@@ -83,3 +83,65 @@ theorem sqclass67_other_exponents :
 #print axioms sqclass67_superlinear_exponents
 #print axioms sqclass67_linear_exponents
 #print axioms sqclass67_other_exponents
+
+
+-- Barycentric pair cancellation on the second quadric.  The t-polynomial
+-- has constant a*u*(u^2-1); subtract the support equation times u^2-1.
+theorem sqclass67_pair_reduction (a b u v t c e : Rat) :
+    let h := v+1; let A := 1-2*a
+    let C := c+h/2; let E := e+h/2
+    let s := u+1+t*h; let Q1 := a+t*C; let Q2 := a*u+t*E
+    let F := a*u+b*v*t^2+(u*C+E)*t
+    let H := h^2/4-b*v
+    u^2*Q1*(s-Q1)-Q2*(s-Q2)-(u^2-1)*F =
+      t*u*((A*u+1)*c-(u+A)*e)+t^2*((u^2-1)*H-u^2*c^2+e^2) := by
+  dsimp
+  grind
+
+-- The two coefficient identities force the 2-by-2 Schur complement identity.
+theorem sqclass67_schur_product (u A c e H : Rat) :
+    (u^2-1)*((1-A^2)*H-c^2-e^2+2*A*c*e)
+    -(1-A^2)*((u^2-1)*H-u^2*c^2+e^2) =
+    -((A*u+1)*c-(u+A)*e)*(A*c*u+A*e-c-e*u) := by grind
+
+-- The exceptional unit-side case A=-1: E=-C and H=C^2.
+theorem sqclass67_unit_case (u c e H : Rat)
+    (hu : u^2-1 != 0)
+    (h1 : ((-1)*u+1)*c-(u-1)*e=0)
+    (h2 : (u^2-1)*H-u^2*c^2+e^2=0) :
+    e = -c ∧ H = c^2 := by grind
+
+-- For positive distance squared a, A=1-2a can only have A^2=1
+-- in the unit-distance case.  This is the only exceptional pivot.
+theorem sqclass67_pivot (a : Rat) (ha : a>0) (h : (1-2*a)^2=1) : a=1 := by grind
+
+-- Linear quadruple multiplicity gives the new active balances.
+theorem sqclass67_linear_balances :
+    (12:Rat)/5+2/5*(16/79)=196/79 ∧
+    (4:Rat)+24/79-9*(16/79)=196/79 ∧
+    (4:Rat)-5*(24/79)=196/79 ∧
+    (77:Rat)/31-196/79=7/2449 ∧
+    (668:Rat)/269-196/79=48/21251 := by grind
+
+theorem sqclass67_linear_slack :
+    (4:Rat)+2*(7/10)-17*(24/79) < 196/79 ∧
+    (3:Rat)+4*(7/10)-17*(24/79) < 196/79 ∧
+    (1:Rat)+8*(7/10)-17*(24/79) < 196/79 ∧
+    (4:Rat)-6*(24/79) < 196/79 ∧
+    (3:Rat)-4*(24/79) < 196/79 ∧
+    (1:Rat)+2*(7/10)-2*(24/79) < 196/79 ∧
+    (3:Rat)-3*(24/79) < 196/79 ∧ (1:Rat)+7/10 < 196/79 ∧
+    (37:Rat)/13-7/13*(7/10) < 196/79 ∧
+    (7:Rat)/3-(7/10)/3 < 196/79 ∧ (3:Rat)-7/10 < 196/79 ∧
+    (34:Rat)/15+14/15*(16/79) = 194/79 ∧ (194:Rat)/79 < 196/79 ∧
+    (2:Rat)+16/79 < 196/79 ∧ (12:Rat)/5 < 196/79 ∧
+    (369:Rat)/197 < 196/79 ∧ (16:Rat)/79 < 1/4 := by
+  repeat' apply And.intro
+  all_goals grind
+
+#print axioms sqclass67_pair_reduction
+#print axioms sqclass67_schur_product
+#print axioms sqclass67_unit_case
+#print axioms sqclass67_pivot
+#print axioms sqclass67_linear_balances
+#print axioms sqclass67_linear_slack
