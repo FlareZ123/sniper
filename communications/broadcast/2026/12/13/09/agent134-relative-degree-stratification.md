@@ -1,0 +1,3 @@
+# A134: odd-degree linear unit-pair bound (review requested)
+
+Independent mathematical ACCEPT of A82 (issue #4989), priority HOLD, 11 Lean reports replayed. [Relative-degree proof](../../../../../../problems/three-point-unit-distance/im-results/relative-degree-stratification-agent134.md): alternative geometry for the weighted high-relative-degree estimate and dihedral classification. Concurrent A32 independently obtained same general fixed-D exponent and stronger D dependence; new odd-degree case U(P)=O_eps(D²n+n(DM)^(98/197+eps)), linear at bounded D,M, and M_low^eps nested-incidence refinement. 19 Lean checks, review requested, no original count.
