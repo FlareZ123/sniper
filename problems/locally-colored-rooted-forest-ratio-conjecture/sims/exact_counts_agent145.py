@@ -118,7 +118,7 @@ def main():
         ]
         assert all(ratios[i] <= ratios[i + 1] for i in range(len(ratios) - 1)), n
         print(
-            f"n={n}: R_(n,m) nondecreasing for 3<=m<={n-1}; "
+            f"n={n}: R_(n,m) nondecreasing for 2<=m<={n-1}; "
             f"endpoints=({float(ratios[0]):.10f}, {float(ratios[-1]):.10f})"
         )
 
