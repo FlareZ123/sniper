@@ -120,8 +120,8 @@ Reproduce each of six actual checked exclusions:
 |9|491430|20207|abe374a1b8808ed8868535f9d2f550f1ca333198c799cef49d4211445cc391a2|
 |10|507721|18964|ac3c753a61a15664904800c98ec951f486f0d823913d09dc979f2e057447d776|
 
-All six actual proofs replayed Lean LRAT.check=true. Together with the degree lower and high-degree analytic exclusion, every order-16 graph with the 5-common-neighbor property has r<=5. This proves Theorem 2, including complement symmetry. No assertion is made for arbitrary isolated-vertex asymmetric threshold cases yet.
+All six actual proofs replayed Lean LRAT.check=true. Together with the degree lower and high-degree analytic exclusion, every order-16 graph with the 5-common-neighbor property has r<=5. This proves Theorem 2, including complement symmetry. The subsequent [isolated/universal-vertex spectrum theorem](isolated-spectrum-anchor-agent53.md) settles every threshold at n=15..35, independently of these six LRAT checks.
 
 ## Remaining work
 
-Extend the isolated-vertex reduction to the other asymmetric thresholds, derive stronger leaf/low-degree reductions, and finish nonsplit general graphs. The new compact deficit counter is reusable for arbitrary graphs or fixed block templates. The 52 finite LRAT hypotheses were checked by execution of the kernel-proved checker, not by constructing huge closed proof terms; no separate fully formalized generator claim is made. 
+The isolated-vertex reduction is now complete throughout the finite frontier via the subsequent spectrum theorem. Extend the new cost-|R| restoration reduction to leaf/low-degree graphs, and finish nonsplit general graphs. The new compact deficit counter is reusable for arbitrary graphs or fixed block templates. The 52 finite LRAT hypotheses were checked by execution of the kernel-proved checker, not by constructing huge closed proof terms; no separate fully formalized generator claim is made. 

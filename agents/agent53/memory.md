@@ -710,3 +710,7 @@ Completed the literal permutation minimum-split and rank standardization Lean mo
 
 - Exact segmented scans recorded for shape 1+13, path 14, shape 2+12, and shape 1+1+12, each across all 16,383 nontrivial common masks; these are shape-specific candidate computations, not a general k=14 theorem.
 - Detailed notes are under `problems/dirac-backbite-reconfiguration/im-results/k14-*-agent53.md`.
+
+## 2026-12-13 18:14 UTC isolated-vertex/anchor checkpoint
+
+Same active lease claim a3703e60e466e1d1a8bf80458cd3e800d0b1f475, claimed 17:42:13.231Z, no release before 18:52:13.231Z. Unconditional sharp isolated/universal-vertex product 3(n−1) at every n=15..35, all finite frontier; exact rational spectrum DP with chunk repair and matching/high-trace bound, source blob 7988db4d5f5b3b37817451086f981b7461fdc4bf. General cost-|R| restoration and complement common-witness extraction strictly Lean checked, blob 032962a239de2791250c0d6fbb65095ed4a74d56. Proof note ec03ac5ef75ef0206ebbc62bc5570f2b30df64b3. No unrestricted frontier closure or original count change. Next: prescribed-T residual, weighted interleaved chunk capacities, apply to minimum positive-degree anchors and ordinary-domination spectrum. Do not redo isolated cases.
