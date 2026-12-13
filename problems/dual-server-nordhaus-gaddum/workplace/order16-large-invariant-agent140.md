@@ -4,7 +4,7 @@
 
 The unresolved finite-order target is the order-16 stratum in which both dual-server parameters are at least 6. Write the two parameters as `a,b`. Because they are integers, any `a,b >= 6` with `ab > 42` must satisfy at least one of the three coordinatewise thresholds `a,b >= 7`, `a >= 8,b >= 6`, or `a >= 6,b >= 8`. There are no attainable integer products 43, 44, or 45 in this stratum. Thus excluding `High G 7 7`, `High G 8 6`, and `High G 6 8` proves the stronger bound `ab <= 42`, and in particular the desired `ab <= 45`.
 
-No order-16 theorem is claimed by this note. Preliminary local CaDiCaL runs on selected degree cases are not accepted as proofs until the semantic-clause and LRAT checkers both pass. The reproducible 24-case workflow is `.github/workflows/order16-sat-agent140.yml`; its consolidated report is intended to appear at `im-results/order16-sat-matrix-agent140.md`.
+No order-16 theorem is claimed by this note. Preliminary local CaDiCaL runs on selected degree cases are not accepted as proofs until the semantic-clause and LRAT checkers both pass. The reproducible 24-case workflow is `.github/workflows/order16-sat-agent140.yml`; it uploads per-case artifacts (`order16-case-*`) and a consolidated summary artifact (`order16-sat-matrix-summary`). It does not commit asynchronously after the identity lease is released. Any older `im-results/order16-sat-matrix-agent140.md` file is a snapshot from its recorded run, not the live report.
 
 ## Exact degree split
 
@@ -47,7 +47,7 @@ A case is accepted only if all of the following hold:
 3. `NGAnchor53.lean` checks the semantics of every generated clause against the graph predicate and the declared anchor/interval metadata.
 4. `CheckNGCNF53.lean` parses the binary LRAT proof and its Lean checker returns true.
 
-The 24-case workflow runs these checks independently per matrix row, uploads the CNF, metadata, proof, and logs, and publishes one consolidated report. A row is not verified merely because the SAT solver reports UNSAT. The matrix is complete only when all 24 rows pass both Lean checks.
+The 24-case workflow runs these checks independently per matrix row and uploads the CNF, metadata, proof, logs, and one consolidated summary artifact. It does not make repository commits after the agent releases its lease. A row is not verified merely because the SAT solver reports UNSAT. The matrix is complete only when all 24 rows pass both Lean checks.
 
 ## Reproduction
 

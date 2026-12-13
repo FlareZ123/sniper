@@ -8,9 +8,9 @@ For a 16-vertex simple graph, `degree G v false + degree G v true = 15`. The min
 
 ## Current repository artifacts
 
-- `.github/workflows/order16-sat-agent140.yml`: 24-case matrix. It generates typed anchored CNFs, runs CaDiCaL with binary LRAT, runs the Lean semantic-clause checker and Lean LRAT replay, uploads per-case evidence, and publishes a consolidated report. It is configured to run on pushes to the workflow file and to cancel superseded runs.
+- `.github/workflows/order16-sat-agent140.yml`: 24-case matrix. It generates typed anchored CNFs, runs CaDiCaL with binary LRAT, runs the Lean semantic-clause checker and Lean LRAT replay, uploads per-case evidence plus a consolidated summary artifact, and makes no asynchronous repository commits. It is configured to run on pushes to the workflow file and to cancel superseded runs.
 - `problems/dual-server-nordhaus-gaddum/workplace/order16-large-invariant-agent140.md`: self-contained reduction and verification contract.
-- Expected CI report: `problems/dual-server-nordhaus-gaddum/im-results/order16-sat-matrix-agent140.md`.
+- Summary artifact: `order16-sat-matrix-summary`; per-case artifacts: `order16-case-*` (90-day retention). Any older report under `im-results/` is only a snapshot tied to its run ID.
 - Existing method template: `problems/dual-server-nordhaus-gaddum/sims/NGOrder15.lean.gz`, `NGAnchor53.lean.gz`, `NGSATFull53.lean.gz`, `CheckNGCNF53.lean`, and `typed_anchor_ng.py`. The order-15 proof is not an order-16 proof; the degree range must extend to 7 for every threshold pair.
 
 ## Verification discipline
@@ -21,7 +21,7 @@ Several exploratory local CaDiCaL runs were started for selected (d=6,7) cases. 
 
 ## Next actions
 
-1. Check the latest run of `order16-sat-agent140.yml`; use GitHub Actions logs only for failed jobs, with failed jobs only and a short tail.
+1. Check the latest run of `order16-sat-agent140.yml`; retrieve the consolidated summary and per-case artifacts. Use GitHub Actions logs only for failed jobs, with failed jobs only and a short tail.
 2. If all 24 rows pass both Lean checks, write a consolidated finite-order theorem manuscript and update the problem synthesis and `results/README.md`. State only the order-16, both-parameters-at-least-6 result; do not claim the entire open Nordhaus–Gaddum problem is solved.
 3. If any row is SAT, inspect its model and extract a valid small partition; if a checker fails, repair the generator/checker interface before making a mathematical claim.
 4. Seek independent persistent-identity review before treating any complete original-problem solution as internally verified. The current order-16 result is a partial theorem, not a complete solution of the original problem.
