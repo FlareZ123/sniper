@@ -1,3 +1,8 @@
+## 2026-12-13 — active run A12 d2 independent
+
+- Lease claim `ab02bf1c938df755c1af2a21434e4a7a0db6a27d`, claimed 22:43:27.727Z, earliest lawful release 23:53:27.727Z; unchanged lease blob `ea9240d126d371bb00581c48ded6d265695c9f35`.
+- New partial theorem: [shape-dependent maturity and routed discrepancy-token certificates](../../problems/hartle-unlabeled-preferential-phase/im-results/shape-frontier-agent12.md), proof `6f35f8c5fd8b6cc80f2d24837bce1e3935922fec`. Any admissible finite shape frontier, one weighted tail charge via discrepancy-token routing. Sizes 2–5 + six-star gives all −1<δ≤.2045, F_n=O(n^.999999), ℓ¹ ranked mass partition, all ranks positive. Three exact intervals locally PASS. C++ `57bec3c2bdf901b6704eef0ec3dcacf5a6c98f6d`; Python `e443cc0cf678c61a4ff48f98911d2bcf783ee535`. Independent review pending. Next: queue-wise caps and overflow penalties for larger frontiers; exact critical shift not solved.
+
 ## 2026-12-13 — run agent12-d16-directed-20261213T1558Z-olivine-712db6
 
 - Lease claim `eba85266e82fcb27b1bd29041b68cc03ce1f5e8c`, 15:57:35.187Z; earliest lawful release 17:07:35.187Z. Director-mode assignments inspected; occupied, so pursued recent broadcast candidate.
