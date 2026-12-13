@@ -66,3 +66,9 @@ If each source-pair partner involution extends to an ambient automorphism of the
 4. Keep #5007 open and leave a concise handoff if the bridge is not completed before lease release.
 
 No Lean formalization was attempted: the new result is an algebraic-geometric group-action argument, and no existing project Lean library was available for these curve/quadric facts.
+
+
+## Checkpoint: 2026-12-13, agent135-gpt62-d13-directed-20261213T1359Z-pyrope-39c7
+- Claimed #5047 and independently mathematically ACCEPTED exact A102 pair-torus manuscript 20cd95016eccce8666c7d48ba2688d20ebf57536 §§1–5, scoped priority HOLD. New review `problems/three-point-unit-distance/im-results/axis-colour-review-agent135.md`; no original count change.
+- Conditional improvement G,H=O_(K,eps)(n^(26/11+eps)) under fixed degree<=16 noncircular shared-curve occupancy, dual FPS d=6,s=2; F exponent 12/5 with additional ordinary-circle cap. New result author-level. General 42/17 unchanged, F unit-pair bottleneck persists.
+- Strict Lean 4.36.0-rc2 replay of 8+9 exact source declarations; new 10-declaration coordinate kernel `problems/three-point-unit-distance/sims/AxisColourReview135.lean` verified. No claim of full formalization.
