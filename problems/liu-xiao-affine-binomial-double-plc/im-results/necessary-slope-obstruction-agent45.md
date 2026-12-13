@@ -109,3 +109,68 @@ where \(\Phi(\beta,\gamma)=\gamma^2+2\beta\gamma-\beta^2+\beta\). The constant c
 **Theorem.** For fixed \(\beta\ge1,\gamma>0\), all first adjacent interval inequalities (n=1, every \(d\ge2\gamma\), every \(r,s\ge0\)) hold if and only if \(\Phi(\beta,\gamma)\ge0\).
 
 This is exact sharpness for the first adjacent row pair only. The unresolved proof obligations are the higher row pairs \(n\ge2\) and the unequal-index strong comparisons; finite searches at the threshold are not substitutes for those cases.
+
+
+## The n=2 adjacent slice also closes
+
+Assume \(N=\lfloor d/\gamma\rfloor\ge3\), and put \(u=d-3\gamma\ge0\). For \(r=s=0\),
+\[
+\begin{aligned}
+D_1&=1+(\beta+2\gamma+u)q,\\
+D_2&=1+(\beta+\gamma+u)q+\binom{2\beta+\gamma+u}{2}q^2,\\
+D_3&=1+(\beta+u)q+\binom{2\beta+u}{2}q^2+\binom{3\beta+u}{3}q^3.
+\end{aligned}
+\]
+Let \(\Delta=D_2^2-D_1D_3\) and \(\Phi=\gamma^2+2\beta\gamma-\beta^2+\beta\). Its only possibly nonzero coefficients are
+\[
+[q^2]\Delta=\frac{(2\beta+2\gamma+u)(2\beta+2\gamma+u-1)}2,
+\]
+\[
+\begin{aligned}
+[q^3]\Delta={}&\frac{5\beta+2\gamma-2}{2}\Phi+\frac{\beta\gamma^2}{2}\\
+&+u\left(\frac12\Phi+5\beta\gamma+\beta+\frac52\gamma^2-\gamma-\frac13\right)
++u^2(\beta+2\gamma)+\frac{u^3}{3},
+\end{aligned}
+\]
+and
+\[
+\begin{aligned}
+[q^4]\Delta={}&\frac{u^4}{12}+\frac{\beta+2\gamma}{3}u^3
++\left(3\beta\gamma+\frac\beta2+\frac{3\gamma^2}2-\frac\gamma2-\frac1{12}\right)u^2\\
+&+u\left[
+\frac{2\beta-2\gamma-1}{2}\Phi+
+\frac{42\beta\gamma^2+12\beta\gamma+\beta+12\gamma^3-6\gamma^2-\gamma}{6}
+\right]\\
+&+\frac{\beta^2+4\beta\gamma-3\gamma^2-2\gamma}{2}\Phi
++\frac{\gamma^2(12\beta\gamma+2\beta+7\gamma^2+2\gamma+1)}4.
+\end{aligned}
+\]
+The q^2 coefficient is positive. The q^3 coefficient is nonnegative when \(\Phi\ge0\), since
+\[
+5\beta\gamma+\beta+\frac52\gamma^2-\gamma-\frac13
+=(5\beta-1)\gamma+\frac52\gamma^2+\beta-\frac13>0.
+\]
+
+For q^4, if \(\gamma\ge\beta-1\), the previously established adjacent sufficient theorem \(2\gamma\ge\beta-1\) applies. In the remaining regime \(0<\gamma\le\beta-1\), both multipliers of \(\Phi\) in the q^4 expression are positive:
+\[
+2\beta-2\gamma-1\ge1,\qquad
+\beta^2+4\beta\gamma-3\gamma^2-2\gamma
+=\beta^2+\gamma(4\beta-3\gamma-2)\ge\beta^2+\gamma(\beta+1)>0.
+\]
+The q^4 remainders are positive because
+\[
+42\beta\gamma^2-6\gamma^2=6\gamma^2(7\beta-1)>0,
+\quad
+12\beta\gamma-\gamma=\gamma(12\beta-1)>0,
+\]
+and all remaining terms are positive. The u^2, u^3, and u^4 coefficients are also positive. Hence the untruncated n=2 adjacent inequality holds whenever \(\Phi\ge0\).
+
+The other truncations reduce to these coefficients: for \(r=1,s=0\), the q^2 coefficient is \(\gamma^2\), the q^3 coefficient is the untruncated q^3 coefficient plus \(\binom{3\beta+u}{3}\), and q^4 is unchanged; for \(r=0,s=1\), the only nonzero coefficients are \((\beta+2\gamma+u)q\) and
+\[
+\left(\Phi+2\gamma u+\frac{u(u+1)}2\right)q^2;
+\]
+for \(r=s=1\), row 1 is empty and the difference is a square. Every remaining endpoint choice makes row 1 empty or leaves a nonnegative monomial square. Thus:
+
+**Theorem.** If \(\beta\ge1,\gamma>0\) and \(\Phi(\beta,\gamma)\ge0\), then every n=2 adjacent interval inequality holds for all admissible \(d,r,s\). Together with the exact n=1 characterization above, the necessary threshold is sufficient for the first two adjacent row pairs. This does not yet cover \(n\ge3\) or unequal-index strong comparisons.
+
+The polynomial identities in this section are reproducibly checked by [verify_slope_n2_identities.py](../sims/verify_slope_n2_identities.py) (SymPy 1.14.0; exact symbolic arithmetic). The inequalities are established by the displayed factorizations and parameter bounds, not by finite numerical sampling.
