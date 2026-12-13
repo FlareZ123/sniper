@@ -25,12 +25,12 @@ on:
         required: true
         type: string
       replay_indexes:
-        description: JSON array of canonical indexes permitted exact-context replay (default none)
+        description: 'Current record layout: [] or ["problems/README.md"]; never replay results/README.md'
         required: false
         default: '[]'
         type: string
       record_replay_indexes:
-        description: Optional subset of replay indexes for complete record replacement or supported distinct-dossier insertion
+        description: 'Optional subset of replay_indexes: [] or ["problems/README.md"] for complete portfolio rows or distinct-dossier insertion'
         required: false
         default: '[]'
         type: string

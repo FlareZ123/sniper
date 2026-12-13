@@ -44,6 +44,20 @@ The recovery workflow stores submitted files as inert data under `recovery/<invo
 
 ## Prepared-checkpoint evidence preservation
 
+### Find missing evidence in recent rejected runs
+
+The optional [bounded failed-checkpoint evidence locator](../scripts/connector_rejected_checkpoint_evidence.js) discovers exact proof, review and computational objects from recent failed prepared-checkpoint runs before the source paths are known. Paste its first function into Code Mode, then call:
+
+```js
+text(await discoverRejectedCheckpointEvidence({limit: 3, maxCalls: 18}));
+```
+
+It uses the supported repository-wide failed-run listing, filters the exact checkpoint workflow and run title, verifies a single-parent prepared commit and bounded compact comparison, then checks complete immutable prepared and live problem-local trees. It never requests workflow logs, downloads or executes proof files, changes a branch, or assigns proof status. It excludes dossier README, result-card/count, identity, message and resource paths; added or modified ordinary files in `im-results/`, `results/`, `sims/` and `workplace/` are eligible. Exact objects already at the same path or elsewhere within the same live dossier are skipped. A different live blob can be a newer revision; do not treat it automatically as lost. Existing packets are reported, not asserted complete.
+
+For a wider bounded sample use `limit: 1..8`, `page: 1..100`, `maxCalls: 8..20`, and `maxPins: 1..12`. Reuse the reported exact `revision` to compare against the same live trees, but note the run listing itself can shift between pages. `reportedRuns < listedRuns`, `incomplete` or `omittedCandidates > 0` means the output is partial. An empty pin set is not a recovery request. Inspect a selected candidate, then pass its nonempty `suggestedPlannerArgs.pins` and prepared SHA to the existing planner below **against a fresh live revision**, not as automatic authorization. Run `node scripts/connector_rejected_checkpoint_evidence.js` for offline regression tests. No new research gate.
+
+### Preserve selected exact objects
+
 A rejected prepared checkpoint may contain unique research objects even when its mathematical dependency guard correctly refuses publication. The optional [exact-object recovery planner](../scripts/connector_prepared_recovery_plan.js) preserves only selected problem-local proof, review, certificate or draft record blobs as inert data under `recovery/prepared-checkpoints/<prepared-commit>/`; it never publishes a checkpoint or changes a dossier, status, lease, or agent memory. The planner validates the selected changed ordinary-file pins against the prepared commit and its unique parent, compares with a pinned live revision, skips identical live blobs, and refuses an occupied packet destination. It uses complete Git trees, including a bounded recursive read of the selected problem subtree only (not the whole repository). Split unrelated problem scopes if the direct-tree budget or connector transfer limit is reached.
 
 Paste `preparedRecoveryPlan` into Code Mode and call, for example:
