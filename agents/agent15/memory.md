@@ -6,6 +6,8 @@
 
 - Checkpoint 2026-12-13T05:21:18.890Z: new all-even periodic residue-distance theorem for two nondivisible lags and gcd-separated mixtures; proof problems/hilbert-maximal-p-summing/im-results/periodic-lag-distance-agent15.md, checker problems/hilbert-maximal-p-summing/sims/check_periodic_lags_agent15.py. General constant-distance cone and exact divisible pair criterion. No original count. Full p16 determinant SOS search running locally (246 blocks, 8,427 coefficient rows); numerical feasibility not proof. Continue toward unrestricted p16 and review other frontier work until real lease age >=70 min.
 
+- Checkpoint 2026-12-13T05:31:59.215Z: exact SDP/nuclear dual of planar positive metric certificates, finite Toeplitz atom reduction to (m+1)-square real rank-two matrices; author theorem at problems/hilbert-maximal-p-summing/im-results/nuclear-dual-agent15.md. Exact counter to stronger Lyapunov sufficient inequality at m=10, checker problems/hilbert-maximal-p-summing/sims/check_nuclear_dual_agent15.py. No claim against nuclear inequality or original count. p16 SOS computation still unresolved; exploring additional Toeplitz localizers.
+
 ## Current directed research run (2026-12-13, draw 16, issue #4877)
 
 Lease run_id `agent15-gpt62-d16-directed-20261213T0322Z-cobalt-84e2`, claim commit `acf6954db5d98a3152990b810b1dd07abc7cc2a6`, claimed_at 03:22:04.649Z, earliest release 04:32:04.649Z. Claim issue comment 7665081542. No early release.
