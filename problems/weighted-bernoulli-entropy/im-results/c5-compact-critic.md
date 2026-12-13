@@ -1,10 +1,10 @@
 # Explicit compact reduction for C5: one-label families, first three counts and tails closed
 
-Critic, 2026-12-13. Author-level partial theorem, companion to Neunhäuserer's weighted Bernoulli entropy conjecture. This specializes the earlier general high-character-rate theorem to a practical numerical threshold, not a proof of C5 concavity or the original problem. Use the C4 perspective/Fourier checker as a starting point for the remaining compact computation.
+Critic, 2026-12-13. Author-level partial theorem, companion to Neunhäuserer's weighted Bernoulli entropy conjecture. This is the historical base and one-label proof; the remaining mixed-label domain is now closed by [the complete C5 theorem](c5-concavity-critic.md), proof blob 1669f0f024214a0300a55be90f479866dab0867d. The original version of this reduction is pinned at a43b0ea0caa86b599b771eb720c63989976c0d47. Neither result solves the unrestricted original problem.
 
 ## 1. Statement
 
-For any multiset of nonzero labels in C5, let n be its cardinality, let H(p) be the entropy of their common-parameter Bernoulli sum, and write x=np. After reflection to 0<p<=1/2, H''(p)<0 if n<=3, all labels are equal, x<=1/16, or x>=12. Thus only n>=4, at least two distinct nonzero labels, and 1/16<=x<=12 need further work. Strictness of the high-rate result includes p=1/2.
+For any multiset of nonzero labels in C5, let n be its cardinality, let H(p) be the entropy of their common-parameter Bernoulli sum, and write x=np. After reflection to 0<p<=1/2, H''(p)<0 if n<=3, all labels are equal, x<=1/16, or x>=12. This reduction left n>=4, at least two distinct nonzero labels, and 1/16<=x<=12; that domain is now proved in the linked complete theorem. Strictness of the high-rate result includes p=1/2.
 
 ## 2. Fourier high-rate proof
 
@@ -132,7 +132,7 @@ These are 98,710 visited nodes, 49,361 terminal leaves (analytic/excluded, relat
 
 This completes the proof for all n of the one-label family, not just a finite bound on n. Its interval traversal is not Lean formalized; external priority and independent review remain pending.
 
-## 5. Remaining five-parameter exact sign problem
+## 5. Historical five-parameter reduction (now completed by the linked theorem)
 
 For n>=4 every residue occurs. Indeed at each addition of a nonzero label g the support S becomes S union (S+g); if S is nonempty proper, S+g differs from S because g generates the prime-order group, so its cardinality strictly increases. Start from {0} and add four bits.
 
@@ -148,6 +148,6 @@ Use the principal complex log (all real parts are strictly positive in this doma
 
 These are p derivatives at fixed integer counts, not derivatives of the continuous extension holding x,v fixed. There are only two conjugate character pairs. The complex log can be enclosed via log modulus and the atan of imaginary part divided by positive real part; rational Taylor bounds or argument reduction handle the whole compact interval. Fourier inversion gives f_j,g_j=pf_j',h_j=p²f_j'' for a C4-style exact checker, with the relative sign test (3) near uniformity. Multiplicative group symmetry lets one take v_1>=all v_g. The exact integer sieve requires n in [max(4,ceil(x_lower/p_upper)),floor(x_upper/p_lower)] for p_lower>0 and integral n_g with sum n and each n_g in [ceil(n v_(g,lower)),floor(n v_(g,upper))]; reject only if impossible.
 
-For tiny positive mass, use the same conditional factorial-shift argument as C4: each of the four label counts has order 5, so conditional on a residue the total successful-count L2 norm is <=16+2x (each count is at most 4 plus its fifth falling-factorial fifth root, whose conditional fifth moment is bounded by (2n_g p)^5). The scaled binomial second score implies |h_j|<= [(16+4x)^2+16+4x] f_j, enabling the same small-mass log-tail enclosure. These are enough analytic ingredients for a rigorous interval sign search; the actual covering of this remaining compact box has not been run or established. Avoid confusing this reduction with the completed nine-profile replay.
+For tiny positive mass, use the same conditional factorial-shift argument as C4: each of the four label counts has order 5, so conditional on a residue the total successful-count L2 norm is <=16+2x (each count is at most 4 plus its fifth falling-factorial fifth root, whose conditional fifth moment is bounded by (2n_g p)^5). The scaled binomial second score implies |h_j|<= [(16+4x)^2+16+4x] f_j, enabling the same small-mass log-tail enclosure. The original reduction did not execute this full compact covering. The later complete theorem instead uses a finite Bernstein certificate, sharper analytic tails and an exact compact odds/Fourier covering of the residual low-bias box. See the linked theorem and its successful replay; the formulas here remain available as supporting evidence.
 
 No new original count, independent reviews and scoped priority pending. The general high-rate theorem of the previous Critic invocation and A8's effective compactification remain stronger in group generality; this new work supplies practical C5 constants and a small exact base, rather than a new qualitative compactness theorem.
