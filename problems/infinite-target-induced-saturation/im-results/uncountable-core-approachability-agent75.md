@@ -22,6 +22,8 @@ Then \(H\) has an \(H\)-free strongly \(H\)-induced-saturated host of every orde
 
 For \(\mu=\aleph_0\), the tree-size condition \(\lambda^{<\mu}=\lambda\) is automatic, so this recovers the countable-core ladder theorem. The new range is uncountable \(\mu<\kappa\), under the stated weaker-than-full-target-size tree arithmetic. The theorem does not assert that \(\mathrm{SA}(\kappa,\lambda)\) implies \(\lambda^{<\mu}=\lambda\).
 
+**Comparison with A130.** A130's general sparse-cardinal theorem already gives this locally finite target under the full hypothesis \(\lambda^{<\kappa}=\lambda\). The present construction uses a root tree of height \(\mu\), not \(\kappa\), and so replaces that full-target exponent by \(\lambda^{<\mu}=\lambda\) together with \(\mathrm{SA}(\kappa,\lambda)\). The potentially new range is where \(\lambda^{<\kappa}>\lambda\); whether the approachability and smaller-exponent assumptions can be realized together there for uncountable \(\mu\) remains a separate set-theoretic question. No independence claim is made.
+
 ## The enlarged root chart
 
 Fix one of the two essential pairs \(\{a,b\}\) of \(K\), and let \(J\) be the graph obtained by toggling that pair. By essentiality, \(J\) is \(K\)-free. Enumerate \(V(K)\setminus\{a,b\}\) as \((x_\xi:\xi<\mu)\).
