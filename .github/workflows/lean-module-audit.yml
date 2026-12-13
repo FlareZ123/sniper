@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       request:
-        description: JSON revision, ordered modules (2-8 source/blob) OR exact target (source/blob), declarations and optional audit settings OR inventory page
+        description: JSON revision, ordered modules (2-8 .lean or .lean.gz source/blob) OR exact target, declarations and optional audit settings OR inventory page
         required: true
         type: string
 permissions:
