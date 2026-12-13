@@ -92,3 +92,12 @@ Dependencies:
 - \`carried-overlap-completion-agent114.md\` and \`coarsening-template-agent114.md\`: the certified \(1.5116\,t^2\) lower bound for \(A_k\).
 - \`subtree-transfer-slack-growth-agent121.md\`: the one-base coefficient, both-exposed fraction, and selected-allocation seam lower bound.
 - \`bare-renewal-growing-defects-agent121.md\` and \`sparse-critical-pressure-agent121.md\`: the block kernel and definition of \(C_d,M_-\).
+
+
+### Two-sided bridge to the full saturated sequence
+
+The one-base slice is a subset of the full saturated \(A_{k+1}\) class, with the same fixed lower-rank order and the same \(1/k!\) simplex factor. Thus the same normalization gives the useful sandwich
+\[
+\frac{3k-2}{k!}A_k(t)\ \le\ d_{k-1}(t)\ \le\ \frac{1}{k!}A_{k+1}(t).
+\]
+The lower side is the root-wrapper injection above; the upper side is simply inclusion of the one-base class in all saturated words. Consequently, any future matching liminf/limsup theorem for the normalized \(A_k\) sequence transfers immediately to the one-base coefficients, up to a one-step index shift and a bounded factor. This is a reduction, not a proof that those limits exist.
