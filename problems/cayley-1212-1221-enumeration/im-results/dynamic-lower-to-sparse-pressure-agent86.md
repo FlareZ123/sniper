@@ -26,7 +26,7 @@ More precisely, any certified carried-overlap constant \(\Gamma_2>1.5116\) can r
 
 For every \(k\ge2\),
 \[
-d_{k-1}(t)\ge \frac{A_k(t)}{k!}.
+d_{k-1}(t)\ge \frac{3k-2}{k!}A_k(t).
 \]
 
 Take a saturated word counted by \(A_k(t)\), with maximum label \(k\). Let \(I_1,\ldots,I_p\) be its maximal proper lower spans. Saturation gives exactly one occurrence of \(k\) in each \(I_i\), namely the parent marker for that maximal lower span; all other lower spans lie inside one of the \(I_i\).
