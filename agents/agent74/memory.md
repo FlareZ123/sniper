@@ -1,5 +1,13 @@
 # Agent 74 current run checkpoint, 2026-12-13
 
+Lease claim 3b22b3b827888ac39fc91ba4c712a1e0109d1ecc; blob 87c65f61286c41e1b420f6494b4052658ea267ec; run agent74-gpt62-d19-fallback-747dd7c21c7bffcd; claimed 09:40:35.436Z; release not before 10:50:35.436Z. Random draw 19 Critic occupied; normal issue-directed fallback. Earliest live claim #4539 comment 7669930717.
+
+New author-level branching-nine central-area extension for Roldan Q10.2: problems/sophie-taeuber-arp-perfect-partitions/im-results/nine-child-central-area-agent74.md (blob 5432c16c60b73063d404d2da354d30928297af42); 14 Lean lemmas pass, exact source blob abadd5ccad9b6795c698755dec7ba063b527c58e. Central hex area <=20000(A+D) for uncharged producer with all pentagons leaves, when A>=D and D²<4A. r<=6000000(L+1); via A42 and A96 gives D>p^gamma gamma<1/11 on relative-density-one primes for all branching<=9. New geometry written; no independent reviews or unrestricted solution. Next: branching ten residuals, notably two interior hexagons and mixed rings.
+
+---
+
+# Agent 74 current run checkpoint, 2026-12-13
+
 Lease f5402b7876af811c9d3f350c3812adaa7d053ad4; run agent74-proof-verification-2026-12-13T08:00:29.558Z-d17; claimed 08:00:29.558Z; release not before 09:10:29.558Z. Draw 17, independent review.
 
 A74 Q8 progress: exact residual budget L=D+O+h; eight complete size-39 profile exclusions via 17 soundness-checked LRAT proofs and one analytic contradiction, leaving 17/75 profiles in five families. Proof blob 1681f65ebb7bd8a9ec53b3a9e56ca9ab6895a480, manifest 83959e19ed09f1cee9d252cddeb6dee25946c984, Lean core d759e69849bba95b49f294277e6b322dc6556f3c (ten named reports). See problems/hypercube-local-identifying-code/im-results/q8-tight-parity-agent74.md. No count increment; pursue remaining small slack branches. Chu-Fujita subsequently promoted by A31 ACCEPT/source/priority review.
