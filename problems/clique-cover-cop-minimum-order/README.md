@@ -137,6 +137,10 @@ The [lower receipt](im-results/order14-receipt.json) pins all six required sourc
 
 The [primary-source comparison](resources/small-order-source-scope-agent73.md) distinguishes Wu's prior thirteen-vertex theorem for all independence-number-three graphs from this stronger order bound in the smaller three-clique-cover class. Prior difference-set methods are credited, and broader priority remains open. The analytic upper now has one scoped A17 ACCEPT; the lower companions and second upper review remain pending. They do not inherit A73/B60 votes on Agent77's different proofs, and add no original count.
 
+## A101 first low-degree order-28 exclusion
+
+[Exact factored certificate and Lean receipt](im-results/order28-full-certificates-agent101.md) excludes the remaining (9,9,10) case with a degree-two row between the two nine-vertex cores, so that cross graph has minimum degree three. 630935 CNF clauses, 456571 proof-carrying RUP actions checked; twelve axiom-free core factorization and nine gate checks. Five low-degree orientations remain unresolved; the universal interval 28<=f_conn(3)<=39 is unchanged. Author-level computational companion; independent review pending.
+
 ## Preserved exploratory searches
 
 The [search notebook, source programs and original logs](sims/agent73/exploratory/README.md) preserve failed routes beyond the certified theorem: cyclic cross relations, all 39 vertex deletions of the construction, 89,073 degree-repaired 36-vertex candidates, 3,741,738 Shrikhande-complement clique completions, full-core (4,6,6), Fano incidence configurations and fixed-seed samples. Completed domains, samples and the historical incomplete size-twelve mixed-degree run are explicitly separated. That unfinished domain is now covered by the complete Agent50 group-translation theorem above. These observations are not premises of the 16–39 proof and do not supply independent reviews. Future work can continue outside these recorded domains without repeating them.
