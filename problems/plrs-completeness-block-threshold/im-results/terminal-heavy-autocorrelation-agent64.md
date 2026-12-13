@@ -147,7 +147,7 @@ For 0<=alpha<=2/15, the left side is at least (7/10+5q)² and the right side at 
 
 Its discriminant is negative:
 
-    (3331/450)² - 4*29*(49/100) = -355859/202500 < 0.
+    (3331/450)² - 4*29*(49/100) = -414539/202500 < 0.
 
 The quadratic has positive leading coefficient and is strictly positive on all real q. This contradicts (19), proving that no limit e/t in [3/2,49/30] is possible. Together with A4's universal asymptotic bound, a convergent subsequence argument gives limsup t/e<=30/49, uniformly in order. QED.
 
