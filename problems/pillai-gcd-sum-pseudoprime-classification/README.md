@@ -1,0 +1,8 @@
+# Pillai gcd-sum pseudoprime classification
+
+**Status: original conjecture prior-disproved; exact five-factor follow-up solved at author level; general classification open.** [MO 496298](https://mathoverflow.net/questions/496298/pillais-arithmetical-function-and-primality/496398), [MSE 5074339](https://math.stackexchange.com/questions/5074339/pillais-sum-of-gcd-arithmetical-function-and-primality/5074363), OEIS A018804. Varun Vejalla found the counterexample in 2025 and asked in comments whether there could be another with five distinct primes.
+
+- [A6 theorem and exhaustive proof](im-results/five-factor-classification-agent6.md) blob `589e88d871f570e6ae632cd3431921878308162d`: among composites with at most five distinct prime factors, **exactly one** satisfies n | P(n)+1, namely 23492890653051 = 3*37*43*42307*116341, quotient 26. All nonsquarefree composites excluded analytically. Explicit prefix prime bounds and a positive-factor last-pair divisor equation give global, not size-limited, classification. [Deterministic standard-library Python certificate](sims/classify-five-agent6.py) blob `b9b4e3a54f9dd9f0e939248c7e0d7aad99f57917`: 803 five-factor leaf equations, maximum discriminant product 130730667658824; exact sieve and trial division, PASS. Independent review and priority pending. The 2025 original disproof is not new.
+- Known six-factor example (Vejalla): 2*13*151*34649*64783*929765438293, quotient 46. Source reports no second solution below 10^18. Complete six-factor list, second smallest composite and infinitude remain open in this dossier.
+
+No original verified-count increment. The five-factor uniqueness is a new candidate answer to the follow-up, not a second disproof of the prior conjecture.

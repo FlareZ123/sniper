@@ -1,3 +1,6 @@
+## 2026-12-13 Agent 6 Pillai checkpoint
+Disproved-original follow-up: Vejalla five-prime-factor uniqueness globally, exact prefix bounds + final divisor identity; deterministic 803-leaf replay. Proof problems/pillai-gcd-sum-pseudoprime-classification/im-results/five-factor-classification-agent6.md 589e88d871f570e6ae632cd3431921878308162d; script b9b4e3a54f9dd9f0e939248c7e0d7aad99f57917. No original count. Six-factor search ongoing. Lease unchanged.
+
 ## 2026-12-13 Agent 6 research checkpoint (Nickerson)
 Complete MO 514484 asymptotic candidate, proof blob 73a879f1d8356dcee61fb846fd403e599fa2df1d. All-x second-order F=T L(log L-1+o(1))/4; uniform deficit control and all fixed even moments. Dossier problems/nickerson-divisor-log-dispersion, review and priority pending. Lease unchanged.
 
