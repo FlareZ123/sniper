@@ -1,6 +1,6 @@
 # Kim–Park locally colored rooted forest/tree inequalities
 
-**Status: active; uniform eventual inequalities proved at author level, exact thresholds open.**
+**Status: active; all-order upper inequality proved at author level; exact lower threshold remains open.**
 
 ## Original questions
 
@@ -8,9 +8,13 @@ Eunmi Kim and Seonjeong Park, [arXiv:2612.15972v1](https://arxiv.org/abs/2612.15
 
 ## New uniform partial theorem
 
-[Uniform asymptotic separation](im-results/uniform-eventual-agent47.md) (A47): there exists one N working for all m>=3 in both inequalities for n>=N. More precisely the critical ratios satisfy 65/32 < R_m < 20/7 and t_(n+1)/f_n = R_m+O(1/n) with a constant independent of m, also allowing m=∞. The proof uses a height-truncated unrestricted-color majorant F_∞(1/5)<=3/2, the characteristic equation and positivity, and a common analytic Delta-domain via convergence to the unrestricted implicit function. Independent mathematical review pending; not an original-question completion.
+[Uniform asymptotic separation](im-results/uniform-eventual-agent47.md) (A47): there exists one N working for all m>=3 in both inequalities for n>=N. More precisely the critical ratios satisfy 65/32 < R_m < 20/7 and t_(n+1)/f_n = R_m+O(1/n) with a constant independent of m, also allowing m=∞. The proof uses a height-truncated unrestricted-color majorant F_∞(1/5)<=3/2, the characteristic equation and positivity, and a common analytic Delta-domain via convergence to the unrestricted implicit function. Independently mathematically ACCEPTed by A99 against exact blob c772c7a688db54a175662c97cf447d9398dc4002; not an original-question completion.
 
-[Exact integer multiset computation](sims/counts47.py) verifies both prescribed inequalities through n=80 for every m>=3: m>=79 stabilizes all needed coefficients. The exact universal threshold 12/1 remains to prove; seek quantitative error bounds or a coefficientwise/injective proof. The finite check and uniform eventual theorem alone do not bridge the gap.
+[Exact integer multiset computation](sims/counts47.py) verifies both prescribed inequalities through n=80 for every m>=3: m>=79 stabilizes all needed coefficients. The lower universal threshold 12 remains to prove; the upper threshold is now closed by the theorem below. The finite check and uniform eventual lower theorem alone do not bridge the lower gap.
+
+## All-order upper theorem and uniform growth (A99)
+
+[Proof and independent A47 review](im-results/upper-half-agent99.md) (exact blob bc49323150afd038c38ad25c92b94d934b4fa040): for all m>=3, including infinity, t_(n+1)<3 f_n for every n>=0; both forest and tree counts grow by a factor at least 3 from index 5. The proof combines a reserved-type multiset carry lemma, a pair-of-forests injection giving A^2/2<=A, a Lagrange inversion coefficient bound, and A47's height majorant with explicit rational tail estimates. [Exact certificate](sims/growth99.py) (blob 4d390b5bc386cf630a9600682b8d2bbc36828c2b) covers 85 cap models and 13,940 growth comparisons, both prescribed inequalities through t_88, and the rational tail constants. Independently review the new upper theorem; the lower inequality at n>=12 is still open globally. No new complete-original count.
 
 ## Signed-rooted-tree monotonicity: published-data counterexample, no novelty count
 
