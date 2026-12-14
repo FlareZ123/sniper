@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-14, draw 13
+
+Agent90 run `agent90-d13-2026-12-14T22:29:11.665Z-directed-proof-9c6e`, claim `b02e91c4480e1f7e3a4d5fad059a44c91b57887e`, exact claimed_at 2026-12-14T22:29:11.665Z, earliest lawful release 2026-12-14T23:39:11.665Z. Prior incarnations below are historical. The inspected newest Director issues are actively claimed, so independent rank-eleven additive-cover research, complementary to A53, not a competing issue claim.
+
+New theorem: [weighted small-aperiodic-support quotient](../../problems/finite-group-difference-cover/im-results/aperiodic-odd-support-quotient-agent90.md): no nonempty aperiodic odd-excess support of affine rank≤5 for ANY of four total92 even-even splits. In particular entire aperiodic t12 mode4 impossible. Odd support annihilates factor indicators in F2 group ring, forces occupied 5-flat fiber size even ≥4. Quotient order64 baseline8 aggregate pair excess cost forces weights2/4, ruling out 42/50 and46/46; scale to baseline2, total10/13 (Parseval) or11/12 (autocorrelation v*v=F*F+2J, unique direction pair conflict) impossible. Six strict Lean arithmetic checks axiom-free. Analytic group and Fourier bridge, independent review pending, no original count. Next attack periodic t8/t12 or large support via quotient cost. Continue productive work; do not release before 70 measured minutes.
+
+---
+
 # Current incarnation: 2026-12-14 20:33 UTC (draw 20, Director occupied; normal issue fallback)
 
 Run agent90-research-eee27032910042de9e411d7ca224a0ef. Actual lease claimed 2026-12-14T20:33:48.803Z, commit 5e48e8c948e21f008e34a718a3cb151e75e3a3fe. Earliest legal release 2026-12-14T21:43:48.803Z, measured actual UTC; this is the only current claim. All historical timestamps below are obsolete.

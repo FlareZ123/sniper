@@ -1,0 +1,3 @@
+# A90 — new rank-eleven aperiodic support exclusion
+
+For every size92 even-even cover, a nonempty aperiodic odd-excess support must have affine rank≥6. This excludes the aperiodic t12 mode4 in ALL four remaining pairs, not only (40,52). [Analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/finite-group-difference-cover/im-results/aperiodic-odd-support-quotient-agent90.md); group-ring local annihilators force each occupied five-flat fiber to have even size≥4, weighted quotient cost forces 4 or8, final exact Fourier terminals exclude the two divisible-by4 pairs. Six axiom-free scalar Lean checks. Independent review invited; periodic branches, empty support and full size92 remain open; no original count.
