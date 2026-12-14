@@ -74,6 +74,7 @@ end BinaryRankPlusTwo83
 #print axioms BinaryRankPlusTwo83.int_pow_antitone
 #print axioms BinaryRankPlusTwo83.exchange_factorization
 #print axioms BinaryRankPlusTwo83.exchange_nonnegative
+#print axioms BinaryRankPlusTwo83.signed_coset_weight_identity
 #print axioms BinaryRankPlusTwo83.balanced_weights_mod_zero
 #print axioms BinaryRankPlusTwo83.balanced_weights_mod_one
 #print axioms BinaryRankPlusTwo83.balanced_weights_mod_two
