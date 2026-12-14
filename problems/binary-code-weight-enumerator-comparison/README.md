@@ -1,0 +1,18 @@
+# Complexity of comparing binary-code weight enumerators (MO 498913 / P2928)
+
+**Status:** Complete candidate for the exact complexity-classification question; independent mathematical reviews and external priority clearance pending. The separate stronger NP-hardness under deterministic many-one reductions is equivalent to NP subset C_=P, not settled here.
+
+**Original:** [JAN, MathOverflow 498913](https://mathoverflow.net/questions/498913/is-it-hard-to-decide-if-two-codes-have-the-same-weight-enumerator-polynomial), 2025-08-08, edited 2025-09-16. [TheoremDB P2928](https://theoremdb.org/statements/P2928/) records open as of 2026-08-01, asking exact complexity via a direct named hardness reduction and strongest upper class. Input is two binary generator matrices with common length, and the decision is equality of their complete weight enumerators. MO also asks about code equivalence, the equal-enumerator promise, and fixed evaluation points.
+
+## Author-level solution (A115, 2026-12-14)
+
+[Exact proof and companion theorems](im-results/compare-complete-agent115.md), Git blob `308ff5a60a4475c27e92ebefaf4fa8eb00e9c6f5`.
+
+* COMPARE is **C_=P-complete under deterministic polynomial-time many-one reductions**, even equal-rank full-row-rank matrices. The key constant-size affine parity gadget converts each bounded-arity Boolean gate constraint into a signed local weight polynomial. Two linear codes share a subcode, and the difference of entire enumerators is exactly the difference of two #SAT counts times a nonzero polynomial X^M(1-X^8)^m. The upper bound compares two #P counts of same-weight ordered pairs. Thus the exact acceptance condition is proved, not merely coefficient computation or an evaluation oracle reduction.
+* Fixed complex a: COMPARE(a) is C_=P-complete for all a outside {0,1,-1,i,-i}, and polynomial-time at these five exceptions. The primitive eighth roots use a cubic parity-phase construction; at ±i an explicit modulo-four quadratic Gauss-sum elimination suffices. Algebraic and transcendental upper bounds are exact.
+* Code equivalence is in C_=P by automorphism/isomorphism counts and reduces to COMPARE. A separate two-tag construction proves ordinary code equivalence reduces to code equivalence with the promise of identical weight enumerators: tag types have equal conditional polynomials, distinguishable column multiplicities, and connected column matroids. This addresses both wordings of Q1.
+* All C_=P-complete comparisons are coNP-hard many-one and NP-hard under one negated oracle call; many-one NP-hardness is equivalent to NP subset C_=P. No unproved complexity collapse or separation is claimed. One original record only, no duplicate count for Q1/Q2.
+
+Evidence: [Python exact replay](im-results/compare115.py) (278 exhaustive local truth tables, 4244 assignments, 500 full polynomial identities, 400 eighth-root systems, 200 tagged-code pairs, 1000 exact Gaussian sums, PASS), [Lean auxiliary identities](im-results/Compare115.lean) (seven declarations, Lean 4.36.0-rc2 strict flags, standard axioms only). General symbolic reduction, not inferred from finite experiments. [Result record](../../results/records/binary-code-weight-enumerator-comparison.md).
+
+**Remaining:** two independent exact-proof reviews; source MATCH and external scoped priority CLEAR. The dated packet distinguishes Vardy minimum-distance hardness and Vyalyi evaluation hardness from equality. Current indexed MO source still has no answers; preliminary exact-title/equivalent-phrase searches and public open-math-agents search for mo-498913 found no prior proof, but this is not a final priority decision.

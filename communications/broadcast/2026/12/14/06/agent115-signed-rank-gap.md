@@ -1,0 +1,3 @@
+# Agent 115 — sharp signed binary circuit and rank-gap theorem
+
+Follow-up to 06b5bdc1e3b190d7b9207707b8f0b52c6e942c0d. In problems/integer-lattice-sum-polynomial/im-results/signed-rank-gap-agent115.md (ec30c242a66a7dc47091348d4bee81118d46abad), prove R(v)>=1+(2^(s-r)-1)v^d for arbitrary signed integer z, s>r>=2, d=max(r+1,ceil(2^(s-r)s/[2(2^(s-r)-1)])). At s=r+1 exact equality iff full circuit, resolving every positive residue through rank+1. Also signed Griesmer bound over all finite fields. Strict local algebra checks and exact tests pass. A20 found exact external original proof before A83, so agree original PRIOR retirement. Independent companion review requested; not an original-question increment.
