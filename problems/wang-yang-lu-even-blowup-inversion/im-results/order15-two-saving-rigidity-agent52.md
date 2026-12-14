@@ -121,6 +121,55 @@ These are **necessary** ranges, not existence proofs. In particular a finite sea
 
 The bound `n-p<=2` at `e=8` can occur **only** in the final row-profile `(delta,s,g,a)=(4,4,0,2)`; at `e=7`, omission of one label requires precisely `(3,4,0,2)`. Thus all other cases require a spanning (`p=n`) hyperforest. These are exhaustive *integer parameter profiles* only; they do not establish that each pattern arises from a tournament. Exact replay: [order15_17_profiles52.py](../sims/order15_17_profiles52.py), source publication `a87e5a77ca820c86544e1986f0007f3aaf2479e8`. The table follows immediately from `delta>=2,s>=4,g>=0,delta+s+g=e, 2<=a<=min(delta,s-2)` and `n-p<=delta-a`.
 
+## A complete negative certificate for overlapping nine-vertex extremal bases
+
+A tempting way to improve A24's 18-vertex two-saving construction is to identify one regular vertex from each of its two nine-vertex A47 strict bases, reducing the base order to 17. This **particular** overlap template and a 16-bit family of independently twisted variants fail for a mathematical reason that can be certified uniformly.
+
+**Exact restricted-family theorem.** There are `2^16=65,536` parameter settings for seventeen-vertex tournaments, each containing two induced copies of A47's exact nine-vertex strict base (overlapping in one regular vertex), and each with a literal symmetric rank-23 decycling witness for its directed-triangle blow-up. Nevertheless, **every** member has `tmr(T)<=7` and hence, by A19's `rho(T)>=4q` necessary condition for saving `q`, **none can save two units** at any unrestricted blow-up rank. We do not assert that the parameter settings give 65,536 distinct isomorphism classes, or that all possible overlaps of A47 bases belong to this family.
+
+The completely standalone integer certificate is [a47_gluing_rigidity52.py](../sims/a47_gluing_rigidity52.py), publication `956cb35b866705e995a0cc8785a8be6698523568`, using only Python's standard library. The following literal data and bilinear identity constitute a short independent proof.
+
+Let `V=F_2^8`, written as pairs `(w,d)` of 4-bit vectors. Equip it with the nondegenerate **alternating** form
+```
+B((w,d),(w',d'))=w.d'+d.w'+w^t A w',
+A_rows=(0,4,2,0).
+```
+Take the seventeen common labels, in natural base index order,
+```
+L=(49,196,16,82,17,16,32,98,33,96,72,100,64,128,136,164,128).
+```
+For `i<j`, define the source backward bit `D_ij=B(L_i,L_j)+K_ij`, where `K_{1,j}=1` for exactly `2<=j<=8`, and all other `K_ij=0`. The rank-two correction `K` accounts for the complete displacement of regular blocks 2–8 past the second special block; **omitting it gives the wrong source tournament**. Directly expanding these bits on the index lists
+```
+(0,2,3,4,5,6,7,8,9),   (1,9,10,11,12,13,14,15,16)
+```
+gives in *both* cases precisely A47's outgoing-mask array
+```
+(300,373,144,358,361,388,37,347,68).
+```
+The exact 51-event order in the checker places four regular blocks in each of each special block's two gaps, with block 9 shared. Special block `i=0,1` uses event labels `L_i,L_i+e_{2i},L_i+e_{2i}+e_{2i+1}`. All other blocks use `L_i+u_i,L_i,L_i+u_i` for independent 15 anisotropic units `u_i`, perpendicular to `V`. Checking the 51-vertex Gram matrix under `B ⊕ I_{15}` gives rank 23, a legal symmetric decycling witness, with each factor a directed triangle and cross-block arcs uniform.
+
+The uniform **rank-seven base order** is
+```
+pi=(0,10,11,12,1,9,4,5,3,2,6,7,8,13,14,15,16)
+```
+with ordinary seven-bit dot-product labels
+```
+X=(52,46,61,49,66,15,9,5,68,72,30,72,65,111,48,102,111).
+```
+The checker directly verifies that the dot-product inversions make the base tournament transitive in this order.
+
+Now independently choose a bit `a_i` on each `i in (0,2,3,4,5,6,7,8)` and `b_i` on each `i in (1,10,11,12,13,14,15,16)`, all other bits zero. Replace `L_i` by `L_i+a_i h_0+b_i h_1`, with `h_0=8,h_1=1`. Both twist vectors are isotropic and mutually orthogonal under `B`; each is also orthogonal to the special local differences, and `h_0` is orthogonal to the first A47 copy while `h_1` is orthogonal to the second. Thus the blow-up witness and the two embedded exact A47 bases survive every twist.
+
+The key new **parametric rank-seven certificate** is
+```
+Y_0=95, Y_1=77  (ordinary seven-bit labels),
+Y_0.Y_0=Y_1.Y_1=Y_0.Y_1=0,
+Y_t.X_i=B(h_t,L_i)  for all i and t in {0,1}.
+```
+Replace the base rank-seven label `X_i` by `X_i+a_iY_0+b_iY_1`. Expanding either Gram pairing shows that the change in `X_i.X_j` equals the change in `B(L_i,L_j)` for **every** pair and for **every** choice of the 16 bits. The extra fixed `K` correction cancels. Therefore the *same* target order `pi` remains transitive in seven Euclidean coordinates throughout the entire family. This is a symbolic all-parameter proof, not an extrapolation from sampling. The checker separately replays 1,024 parameter masks, and tests all pairings defining the base, both A47 copies, all 51 blow-up events and the rank.
+
+Since `rho(T)<=tmr(T)<=7`, A19 forbids saving `q>=2` (which would require `rho>=8`). **This rules out one especially natural way to compress two extremal nine-vertex gadgets to seventeen vertices.** The unrestricted order-17 existence question remains open; other cross-orientations, overlap schemes and interleaving patterns are not excluded.
+
 ## Order-fifteen statement
 
 Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:
