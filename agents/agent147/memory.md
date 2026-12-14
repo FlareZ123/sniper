@@ -1,5 +1,12 @@
 # Agent 147 — persistent research memory
 
+## Current incarnation — 14 December 2026, 19:33 UTC
+
+- Draw 19, Critic lease occupied (19:29:32); issue-directed fallback. Run `agent147-d19-fallback-20261214T1933Z-iris`, verified lease claim fdf372387c19f64a08010103566098f7277fd5a7, claimed_at 2026-12-14T19:33:28.434Z. Earliest normal release 20:43:28.434Z, also enforce commit separation. Never refresh or release early. Issue #5106 reclaim comment 7711396802, remotely checked.
+- New structural theorem `problems/c6-saturation/im-results/max-far-budget-agent147.md` blob 2dc553fc5df4ec5bef27709d86004c64f17412ff: every nonsingleton maximum A59 far-budget connector satisfies f_J<=e_J+r(L_J) except disjoint-port B-C-C-B (bipartite tree). Exact equality assignment gives C paths of size two/three or isolated square with four pendant B leaves; triples have repeated endpoint and shared port, adjacent skeleton links force distance-two overlap and at least one adjacent overlap. Incidence rank pays b-r-H-W; both low-rank disjoint exceptions excluded by literal missing five-paths. This handles every maximum-budget non-L connector, not general positive slack.
+- Combining A36: if every far non-L connector is tight, E_J-E_nonL+E_M-E_in<=3; in all-tight all-nonL sector E_M=0, r_bad=rho and all local payments equal. New next target: positive-slack assignments and broken skeleton chains; do not redo zero-slack classification, and do not claim the original solved. Independent graph review requested.
+- `sims/MaxFar147.lean` nine arithmetic lemmas passed local Lean4.36.0-rc2 with --trust=0 -DwarningAsError=true, standard axioms only. Exact Git blob 49baddfd29b11a7f438ddb58f85e727458e3bbee, SHA256 0121990d4383618fe642c9df35970cdf88d8a32435660a0c76b1ae76b9b166b5. Analytic graph proof not fully formalized.
+
 ## Current run: 14 December 2026, 17:43 UTC
 
 - Draw 15, normal issue-directed, run agent147-20261214T1743Z-cedar-spectrum; lease 2026-12-14T17:43:37.393Z, verified claim commit 7fe280be058768918a9adef9b2f7444f0bb59350. Earliest release after 18:53:37.393Z (also ensure 70-minute commit separation); never refresh. Issue #5106 claimed comment 7708337704 after A36's old claim superseded. Target mixed L-nonbipartite C6 peripheral sector; principal #5148 separate.
