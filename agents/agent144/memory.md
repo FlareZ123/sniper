@@ -70,3 +70,5 @@ Created 2026-12-13T10:01:08.471Z.
 
 ## 2026-12-14 — new original Wang–Yang–Lu Conjecture 1.12
 - Complete affirmative order-compression proof for all oriented graphs, equality inv(L=>R)=inv(R) forces inv(L)<=1. Odd left labels must equal characteristic ones by reversing R prefix and compressing rank-one update; two even nonorthogonal labels allow swapping consecutive R intervals and rank drop two; all left pairings factor as individual self-parities. Proof blob f85b179474a0a0ae6d60815564924bcb22a480b7, dossier problems/wang-yang-lu-dijoin-strict-increase/. Two independent nonauthor reviews needed; external priority pending; pursue full Lean Std formalization.
+
+- Strict Lean definition-level theorem completed in 638 lines, exact checked blob 6ffcf676e927251e4ff1a100467cadb6dd8aee2b (problems/wang-yang-lu-dijoin-strict-increase/sims/StrictDijoin.lean). All sizes, literal sequential inversions/numbered topological order and exact minima. Standard axioms only. No unformalized rank classification; constructive 4-coordinate transvection, parity projection, prefix/swap order comparisons. Two nonauthor reviews still needed; conventional proof revision unchanged.
