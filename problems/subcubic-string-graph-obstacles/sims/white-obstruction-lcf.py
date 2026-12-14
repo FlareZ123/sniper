@@ -96,7 +96,7 @@ def full_white_obstruction(m, s):
 
 
 def main():
-    for s in range(2, 9):
+    for s in range(2, 11):
         results = [
             full_white_obstruction(m, s)
             for m in range(2 * s + 3, min(5 * s + 5, 38))
