@@ -12,7 +12,7 @@ with c(n)=0 for every other n>1. A divisibility-chain covariance matrix has entr
 
 The following assertions hold.
 
-1. Every finite divisibility-chain matrix is positive semidefinite if and only if |tau|<=1/3.
+1. Every finite divisibility-chain matrix is positive semidefinite if and only if |tau|<=1/3. Throughout that closed range, every finite chain with distinct labels is strictly positive definite, including at both endpoints.
 2. A global covariance extension necessarily satisfies |tau|<=8/25.
 3. A global covariance extension exists whenever |tau|<=2 sqrt(2)/9.
 4. In particular, tau=1/3 is a counterexample to chain positivity implying global extendability, with the comparable nonunit supports p and pq. One concrete instance is c(2)=c(6)=1/3.
@@ -60,6 +60,14 @@ Adding the two inequalities cancels the deficit -x_v^2. The reserved vertices an
 Every edge changes x, the p exponent, by one. Thus the graph is bipartite, and conjugation by the diagonal signs (-1)^x changes A to -A. Consequently 3I+A is also positive semidefinite. This proves I+tau A is positive semidefinite for |tau|<=1/3.
 
 The same real quadratic-form calculation also proves the corresponding Hermitian assertion, either by applying it separately to real and imaginary parts or by replacing squares with absolute squares and products with real parts.
+
+### Strictness on every finite distinct-label chain
+
+The endpoint matrices are in fact strictly positive definite for every finite chain of distinct labels. After charging, the quadratic form for 3I-A is the sum of unreserved-edge squares (x_u-x_v)^2, selected-edge squares 2(x_u-x_v/2)^2 (v is the degree-four vertex), and nonnegative residual diagonal terms. On each selected edge this is the exact identity (x_v-x_u)^2+x_u^2-x_v^2/2=2(x_u-x_v/2)^2.
+
+In each finite connected component choose its lexicographically greatest exponent pair u. Both possible forward neighbors have greater first coordinate, so deg(u)<=2. Also u cannot be a selected horizontal neighbor of a degree-four vertex v: u=v-e would give a larger first coordinate at v, while u=v+e would force v+f in the same component, with the same first coordinate as u and a larger second coordinate. Thus u retains an unspent positive diagonal coefficient 3-deg(u)>=1.
+
+If the quadratic form is zero, x_u=0. Along every edge, its zero square makes a zero at either endpoint force a zero at the other: the relation is x_u=x_v for an unreserved edge and x_u=x_v/2 for a selected edge. Connectedness propagates zero throughout the component. Therefore 3I-A is strictly positive definite. Bipartite conjugation proves the same for 3I+A, and convex combinations cover every |tau|<=1/3. Repeated labels can introduce duplicate rows, so the general statement with repetitions remains positive semidefiniteness.
 
 ### Sharpness of the chain bound
 
