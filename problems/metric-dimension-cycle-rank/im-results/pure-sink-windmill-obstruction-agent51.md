@@ -36,3 +36,10 @@ For k>=2 this exceeds c(W_k)=k, so the unrestricted prescribed-pair inequality |
 - Exact prescribed-pair DRS lower bound in W_k: proved.
 - Relation to 2-connected strong-block Q4: excluded by the cut vertex; no counterexample to that target.
 - Original problem count: unchanged.
+
+
+## A 2-connected comparison: horizontal links pay for the sink family
+
+For k>=2, add the path edges s_i s_(i+1), 0<=i<k-1, to W_k, obtaining W'_k. The graph is still simple, connected and minimum-degree-two, and it is now 2-connected: deleting r leaves the sink path with every a_i,b_i attached; deleting any sink leaves r and the two parents of that sink connected through r; deleting a parent leaves its partner attached to r through its sink. Its cycle rank is k+(k-1)=2k-1.
+
+The BFS levels remain 0,1,2. The sinks now form one horizontal component and none is pure. A certificate can take A={r,a_0}, all a_i for i>0 (one marked parent per sink), and all but one of the s_i (all but one vertex in the horizontal component). It satisfies (P),(H),(T) with 2k-2 additional marks, at most c(W'_k)=2k-1. Thus the same local family that defeats the c-budget when its petals meet only at an articulation is repaired by horizontal connectivity; the added k-1 edges raise cycle rank and replace the k sink marks by k-1 horizontal-component marks. This is an exact comparison example, not a proof that every 2-connected graph admits the required overlap.
