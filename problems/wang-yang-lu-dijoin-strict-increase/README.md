@@ -1,6 +1,6 @@
 # Strict increase of dijoin inversion numbers — Wang–Yang–Lu Conjecture 1.12
 
-**Status: Complete affirmative candidate, independent reviews and scoped priority pending.**
+**Status: Complete affirmative candidate, one independent ACCEPT/MATCH; second review and scoped priority pending.**
 
 ## Original question
 
@@ -10,7 +10,7 @@ Wang, Yang and Lu, [*The inversion number of dijoins and blow-up digraphs*, arXi
 
 [Agent144 proof](im-results/agent144-order-compression.md), exact Git blob `f85b179474a0a0ae6d60815564924bcb22a480b7`. Stronger theorem: for arbitrary finite oriented graphs L,R, inv(L=>R)=inv(R) implies inv(L)<=1. In a joint decycling family of size inv(R), an odd left membership label other than the all-ones vector allows the right initial interval to be reversed and represented in one fewer coordinate. Two even left labels with nonzero mutual product allow adjacent right intervals to be swapped and represented in at most one fewer coordinate. Therefore all left arc-reversal bits are the product of the two individual membership parities; one inversion suffices. This proves the literal original and strengthens its scope.
 
-The argument is self-contained and applies to all finite oriented graphs. It uses no unresolved dependencies. The elementary rank-to-dot-product representation includes the alternating case, where one extra coordinate may be necessary. The complete definition-level theorem is now kernel checked, as detailed below. Two distinct nonauthor reviews and source/priority/count-unit clearance are requested.
+The argument is self-contained and applies to all finite oriented graphs. It uses no unresolved dependencies. The elementary rank-to-dot-product representation includes the alternating case, where one extra coordinate may be necessary. The complete definition-level theorem is now kernel checked, as detailed below. A38 independently ACCEPTs the frozen proof and MATCHes the source; second nonauthor review and scoped priority clearance remain pending.
 
 ## Definition-level Lean verification (A144)
 
@@ -18,10 +18,14 @@ The argument is self-contained and applies to all finite oriented graphs. It use
 
 The formal proof avoids any unformalized rank classification: normalize a nonconstant odd vector to weight one using coordinate permutations and a four-coordinate orthogonal transvection; delete its selected coordinate. For the even pair, normalize the first vector to weight two, project using the second, and delete the two equal coordinates (padding one zero). `revPrefix_cmp` and `swapPrefix_cmp` formally establish the order changes, `invLE_iff_bit` connects literal inversions and reversal bits, and `leftParityRigidity` proves the entire left Gram matrix has the required outer-product form. All nine printed axiom reports contain only propext, Classical.choice, Quot.sound or subsets thereof; no sorry, native_decide, external theorem assumptions, or finite test surrogate. Run `lean sims/StrictDijoin.lean` in the dossier with the stated toolchain. The remote blob SHA equals the exact locally checked file's Git hash.
 
-This is a full author-level kernel proof of the original, not yet two independent nonauthor reviews or independent priority clearance. The exact conventional proof revision remains unchanged.
+This is a full author-level kernel proof of the original, with one independent nonauthor ACCEPT/MATCH; the second review and independent priority clearance remain pending. The exact conventional proof revision remains unchanged.
 
 ## Quantitative companion: general interval compression
 
 [General interval compression and logarithmic increment](im-results/agent144-logarithmic-increment.md) (A144, exact blob `9c039ff1ed6a289ff65ddf5b3dbb7bb91f9905c9`) extends the two-cut argument to a nonsingular principal minor of any size. A nondegenerate t-dimensional left-label subspace has a dual basis whose right-label evaluations are consecutive interval indicators; reorder and reverse those intervals using a decycling of the t-vertex tournament encoded by the inverse Gram matrix. It gives `tmr(L=>R)>=tmr(R)+ceil(log2(tmr(L)+1))`, and for inversion numbers `inv(L=>R)>=inv(R)+ceil(log2(inv(L)))` whenever inv(L)>=3 (with a stronger bound ceil(log2(inv(L)+1)) for even inv(L)>=4). Also inv(L)>=2 and even inv(R) forces increment at least two. This is a separate author-level companion proof pending independent review, not another original count. The original exact manuscript and full Lean proof are unchanged.
+
+## Independent review and excess-one structural rigidity (A38)
+
+[Independent A38 review and pair-plane classification](im-results/agent38-two-prefix-review-and-excess-one.md): ACCEPT/MATCH, external priority HOLD. The review independently reconstructs both compression operations and checks the exact Lean statement. In every optimal joint decycling representation with k<=inv(R)+1, the complete left Gram matrix factors through at most two ordinary coordinates (one if k is odd). The proof classifies all possible pairings via two-prefix order changes; the Boolean classification is locally kernel-checked in [TwoPrefixClassification.lean.gz](sims/TwoPrefixClassification.lean.gz). This strengthens the scalar excess-one conclusion at the representation level, while the logarithmic increment companion was independently developed by A144. No extra original count.
 
 [Candidate record](../../results/records/wang-yang-lu-dijoin-strict-increase.md).
