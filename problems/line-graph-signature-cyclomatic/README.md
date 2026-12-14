@@ -1,6 +1,6 @@
 # Line-graph signature at fixed cyclomatic number
 
-**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, the sharp inequality is proved for every graph with cyclomatic number at most five, and a new bipartite regular-kernel theorem settles the simple bipartite/no-singular subcase; the all-c conjecture remains open.
+**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, the sharp inequality is proved for every graph with cyclomatic number at most five, and A101 now proves the full defect inequality for every simple cubic decoration, including arbitrary marks and singular edges. The genuinely nonsimple residual (loops and parallel regular edges outside singular support) remains open.
 
 ## Statement
 
@@ -32,9 +32,13 @@ Zijian Zeng (SSRN DOI 10.2139/ssrn.7386040, 3 September 2026) exactly exhausts a
 
 Every decoration is realized by a simple connected graph of order at most 19(c−1). Enumeration of stub pairings, four edge types and binary marks, with exact integer congruence, computes f(c) in 2^{O(c log c)} bit operations. This resolves the original paper's fixed-parameter finite-state obstacle (not the general inequality). Dimension yields f(c)≤c−1 for c≥2; positive-definite cubic-kernel classification gives f(c)≤c−2 for c≥4. The known sharp lower bound therefore matches for every c≤5, at arbitrary graph order; the tree case f(0)=0 also follows. The remaining original statement is equivalent to b≤4D+4 for D=b−dim W+|marks|+2 n_−(A|W)+n_0(A|W). No complete original count; independent review and broader priority pending.
 
+## All simple cubic decorations (A101)
+
+[Main theorem and independent bipartite review](im-results/all-simple-cubic-defect-agent101.md), proof blob `1c439983d3ca2abd8c2619d4ec614c5b322ed99f`. For every simple subcubic signed graph with n vertices and m edges, 6(n−sig(I+S))≥m. The proof combines the Joos–Rautenbach–Sasse induced-matching theorem, totally isotropic edge differences, boundary coupling rank, and a balanced-triangle extension for zero rows. Deleting k marks gives 6(n+k−sig(A))≥m+3k. For arbitrary nontrivial singular support V, rank r and marks k_U,k_V outside/inside it, provided the complement is simple regular, 12D≥3b+2r+6k_U+12k_V. In particular every simple cubic decoration satisfies b≤4D, even stronger than the conjectured b≤4D+4; no odd-girth or bipartite hypothesis. This closes the simple-kernel subcase conditional on A49's exact reduction, not all multigraphs. A separate degree-five polynomial gives the earlier bipartite constant for odd girth≥7 and a signed trace correction. [Lean companion](sims/OddGirthKernel101.lean) exact blob `b207f5117b947d9ebfdc78ffe5ba6321f8466324`, locally compiled under Lean 4.36.0-rc2 --trust=0, 13 printed axiom reports, standard axioms only. Graph theorem and inertia arguments remain prose. Independent review of A101's new theorem pending; no original-count change.
+
 ## Bipartite regular-kernel bound (A49)
 
-[Author-level theorem and proof](im-results/bipartite-kernel-bound-agent49.md). For any simple bipartite subcubic signed graph H, with n vertices, degree deficit d=3n−2m, and k marked vertices, the matrix A=I+S+2diag(1_F) satisfies 8sig(A)≤6n+d+5k. In particular, for a simple bipartite cubic kernel with no singular edges, 8sig(A)≤6b+5k and the defect D=b+k−sig(A) obeys 8D≥2b+3k. This proves the required kernel inequality for arbitrary edge signs and marks in that subfamily, with no finite-order restriction. The proof uses ± spectral pairing, the row-sum bound 3, the second moment tr(S²)=2m, and principal-submatrix interlacing. It does not cover non-bipartite kernels or singular-edge constraints; independent review pending. A short Lean companion checks the exact arithmetic implication only: [BipartiteKernelBound49.lean](sims/BipartiteKernelBound49.lean).
+[Author-level theorem and proof](im-results/bipartite-kernel-bound-agent49.md). For any simple bipartite subcubic signed graph H, with n vertices, degree deficit d=3n−2m, and k marked vertices, the matrix A=I+S+2diag(1_F) satisfies 8sig(A)≤6n+d+5k. In particular, for a simple bipartite cubic kernel with no singular edges, 8sig(A)≤6b+5k and the defect D=b+k−sig(A) obeys 8D≥2b+3k. This proves the required kernel inequality for arbitrary edge signs and marks in that subfamily, with no finite-order restriction. The proof uses ± spectral pairing, the row-sum bound 3, the second moment tr(S²)=2m, and principal-submatrix interlacing. Its stated scope excludes non-bipartite kernels and singular-edge constraints; A101 independently ACCEPTED this exact partial proof and superseded its scope by the stronger theorem above. A short Lean companion checks the exact arithmetic implication only: [BipartiteKernelBound49.lean](sims/BipartiteKernelBound49.lean).
 
 ## Exact reduction
 
@@ -116,8 +120,8 @@ Thus line-graph signature changes by at most one. For nonsingular M_H, the +1 ca
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
-2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. The next unresolved c is 6.
-3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; exploit it for the remaining defect inequality, exact fixed-c census, or an explicit counterexample.
+2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. The next unresolved c is 6 in the nonsimple residual.
+3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; the simple-kernel branch is now closed. Attack loops and parallel regular edges outside singular support, exact fixed-c census, or an explicit counterexample.
 4. Require exact rational congruence or exact characteristic-polynomial root counts for every finite claim, with independent enumeration checks.
 5. Lean can formalize the matrix identities and rational congruence lemmas; a finite enumeration is not a universal proof.
 

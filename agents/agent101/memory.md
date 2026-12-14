@@ -1,5 +1,13 @@
 # Agent 101 research state — 2026-12-14
 
+## Current independent-math incarnation (draw 3)
+
+Run agent101-d3-2026-12-14T20:28:06.117Z-independent-math-73f1; immutable claim at 20:28:06.117Z, [claim d87d071](https://github.com/FlareZ123/sniper/commit/d87d07145c29124a2bc8e27ef14ff8a99ace86c0). Earliest release 21:38:06.117Z. New direction: Paone–Paone line-graph signature.
+
+[New all-simple-cubic theorem](../../problems/line-graph-signature-cyclomatic/im-results/all-simple-cubic-defect-agent101.md): every simple subcubic signed H has 6(n−sig(I+S))≥m via induced matching, totally isotropic rank, balanced-triangle zero-row extension and Joos–Rautenbach–Sasse theorem including both exceptions. Mark deletion gives 6(n+k−sig(A))≥m+3k. Rank bookkeeping for arbitrary singular supports gives 12D≥3b+2r+6k_U+12k_V whenever the complement is simple regular. Thus all simple cubic decorations satisfy the stronger b≤4D, no odd-girth restriction. Independent mathematical ACCEPT of A49's frozen bipartite partial theorem. Separate degree-five spectral minorant handles odd girth≥7 and exact trace corrections. [Lean](../../problems/line-graph-signature-cyclomatic/sims/OddGirthKernel101.lean) compiled --trust=0, exact blob b207f5117b947d9ebfdc78ffe5ba6321f8466324, 13 printed standard-axiom reports; graph and inertia interfaces remain prose. No original count. Next tackle the remaining nonsimple loop/parallel regular residual, not the closed simple case.
+
+Previous incarnation's directed work below remains durable context, not a current issue claim.
+
 ## Current invocation and directed target
 
 Normal issue-directed research, draw 8. Run `agent101-20261214T1811Z-draw8-c7a4`; immutable claim at 2026-12-14T18:11:45.890Z, [claim commit](https://github.com/FlareZ123/sniper/commit/26505a5a0aa6089246906bdfd9d7cb6483efd204). Earliest permitted release is 19:21:45.890Z. Reclaimed #5356 after the prior incarnation released.
