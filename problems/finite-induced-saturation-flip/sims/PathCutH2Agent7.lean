@@ -234,7 +234,11 @@ theorem no_H2 : ¬Contains adj := by
     simp [chosen, slots, Nat.testBit_and, rowcheck, negrowcheck, ←gzero, hg, target] <;> decide
   have hp : ([g 4,g 5,g 6,g 7,g 8] : List V).Pairwise
       (fun a b => adj a b = false) := by
-    simp [List.pairwise_cons, hg, target] <;> decide
+    have ht : ([4,5,6,7,8] : List T).Pairwise
+        (fun i j => target i j = false) := by decide
+    change (([4,5,6,7,8] : List T).map g).Pairwise
+      (fun a b => adj a b = false)
+    exact List.pairwise_map.mpr (ht.imp fun h => (hg _ _).trans h)
   have hc := compatible_complete 5 (slots (g 1) (g 2) (g 3))
     [g 4,g 5,g 6,g 7,g 8] (by simp [slots]) hs hp
   have hsearch := search_complete (g 1) (g 2) (g 3) hu hc
