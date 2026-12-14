@@ -11,15 +11,15 @@ Fix a nonnegative deletion margin r. For an n-vertex tournament T, suppose m=n-r
 
 with the second term zero when r=0.
 
-**Theorem A (exact finite extremum).** For every fixed r, and more generally for j>=2 when r=2j and n>=10^6 j^4, or r=2j+1 and n-1>=10^6 j^4, for hosts of the required parity,
+**Theorem A (exact finite extremum).** For every fixed r, and more generally for j>=2 when r=2j and n>=10^6 j^2, or r=2j+1 and n-1>=10^6 j^3, for hosts of the required parity,
 
     max_T F_r(T)=L(n,n-r).
 
-For r>=2, the extremizers for sufficiently large n are precisely, up to isomorphism, the odd carousel when n is odd and a one-vertex deletion of the next odd carousel when n is even. For r=0 and r=1 the upper bounds 1 and 2 hold at every admissible n, without such uniqueness. The explicit uniform growing-margin proof is Section 9; it permits r=Theta(n^(1/4)) with a small absolute coefficient, not arbitrarily large r.
+For r>=2, the extremizers for sufficiently large n are precisely, up to isomorphism, the odd carousel when n is odd and a one-vertex deletion of the next odd carousel when n is even. For r=0 and r=1 the upper bounds 1 and 2 hold at every admissible n, without such uniqueness. The explicit uniform growing-margin proof is Section 9; it permits even r of order sqrt(n) and odd r of order n^(1/3) with small absolute coefficients, not arbitrarily large r.
 
 The key statement is a rooted strengthening:
 
-**Theorem B.** Fix j>=1. For every odd N>=10^6 j^4 if j>=2, or N>=7 if j=1, and every tournament T on N vertices, let F=F_(2j)(T) and d_v count its deletion sets containing a specified vertex v. Then
+**Theorem B.** Fix j>=1. For every odd N>=10^6 j^2 if j>=2, or N>=7 if j=1, and every tournament T on N vertices, let F=F_(2j)(T) and d_v count its deletion sets containing a specified vertex v. Then
 
     F - (1/2)d_v <= binom(N-j,j).                                      (1)
 
@@ -193,112 +193,144 @@ Adding proves F<=2 binom(n-j-1,j)=L(n,n-2j-1). Equality forces both T-u and T-v 
 
 For a concrete low-margin range, r=3 has the claimed exact maximum and equality for every even n>=64. Here the pair codegree B<=2, the vertex degree D<=n-1, and the heavy threshold 2rB<=12. If at most one heavy vertex, a maximal matching cover has at most six vertices and yields F<=n-1+5*12=n+59 if a heavy vertex exists, or <=72 otherwise. Both are below 2n-4 at n>=64. Thus the two-star case and rooted j=1 bound apply. For r=4 at odd n>=65, double count by (3) using this r=3 result to get n(n-3)/2. Equality forces all one-vertex deletions to be even carousel deletions. Their outdegrees are (n-1)/2 or (n-3)/2, so every vertex of T (which has both an in- and an out-neighbor, as follows from those deletion degrees) has outdegree (n-1)/2. A regular extension of a given even carousel deletion is unique by the degree argument just used, giving the odd carousel.
 
-## 9. Explicit growing-margin theorem: N >= 10^6 j^4
 
-The preceding proof has a quantitative version, extending the exact extremum beyond every fixed margin. For every integer j>=2 and odd N>=10^6 j^4, the marked inequality (1), including its unique-carousel equality, holds. Consequently the exact maximum and equality in Theorem A hold at even deletion margin 2j for odd n>=10^6 j^4, and at odd margin 2j+1 for even n with n-1>=10^6 j^4. The explicit low-margin bounds from Section 8 are much smaller. In particular margins of order n^(1/4) are allowed, with the displayed absolute constant. The following explicit proof replaces any unspecified fixed-j thresholds in the preceding asymptotic proof.
+## 9. Sharper uniform range: square-root even margins and cubic-root odd margins
 
-### 9a. Uniform finite layer bounds and the partner graph
+The following new information-set inverse eliminates the loss in the original fourth-power threshold (prior manuscript blob 4e24dddfe24ebd90ed0784f7c749c3f8a62a4fb6). It proves (1) with equality characterization for every j>=2 and odd N>=10^6 j^2. The odd-margin conclusion then holds for j>=2 and even n with n-1>=10^6 j^3. Thus the even-margin range reaches order sqrt(N). The argument is deterministic and does not rely on an asymptotic stability assumption.
 
-For any host size n and any deletion margin r, the graph-code map in Section 5 works on the affine hyperplane sum x=r mod 2. Its image after the fixed external target shift is a coset of the same (n-1)-dimensional self-orthogonal code. The projection and weight identity (7) hold for either parity. By the two disjoint information sets argument there,
+### 9a. The two disjoint information sets and sparse-layer swaps
+
+For any n and deletion margin r, the graph-code map (7) on the affine hyperplane sum x=r mod 2 has image, after the fixed external target shift, a coset of the same (n-1)-dimensional self-orthogonal code. If a binary self-orthogonal code of dimension d is put in systematic form [I_d P], then PP^T=I_d. In particular P has rank d, so there are two disjoint information sets of size d. Projection onto either is injective on any affine coset. A weight-2h word either projects to weight h on both sets or to weight less than h on at least one; for odd weight 2h+1 at least one projection has weight at most h. This proves the elementary layer bounds
 
     M_(2h)(n)   <= binom(n-1,h)+2 sum_(a<h) binom(n-1,a),
     M_(2h+1)(n) <= 2 sum_(a<=h) binom(n-1,a).                         (12)
 
-The odd layer uses the fact at least one information set has weight at most h. These elementary bounds apply also to arbitrary external target vectors, not only constant ones. All sums use binomial zero conventions.
+They also apply to any fixed external target vector. Use binom(n,a)=0 when a<0 or a>n.
 
-Fix j>=2 and odd N>=10^6 j^4. Suppose the marked bound is met or exceeded, so F=F_(2j)(T)>=binom(N-j,j). Write B=binom(N,j), b=binom(N-1,j-1)=jB/N. Telescoping the j removed upper arguments yields
+Fix j>=2, odd N>=10^6 j^2, and suppose the marked bound (1) is met or exceeded. Write
 
-    F >= B-j b = (1-j^2/N) B.
+    B=binom(N,j), b=binom(N-1,j-1)=jB/N, epsilon=3j^2/N.
 
-From (12), the maximal vertex, pair and triple codegrees obey respectively
+Then F>=binom(N-j,j)>=B-jb. We will first produce a nearly spanning block of disjoint coordinate pairs directly from the code. Put d=N-1 and choose disjoint information sets I,J of C, of size d each, leaving two coordinates. In the actual successful weight-2j deletion words of K, the unbalanced words (not having both information weights j) number at most
 
-    U=(2+8j/N)b,    V=(1+8j/N)b,    W=(8j/N)b.                         (13)
+    2 sum_(a<j) binom(d,a) <=4b.
 
-Here the relevant smaller margins are 2j-1, 2j-2, 2j-3. For details, each step down from binom(N-1,j-1) has ratio <=2j/N<=1/2, so the sum of all lower terms is <=(4j/N)b. The corresponding highest term for triples is at most binom(N-2,j-2)=(j-1)b/(N-1)<=2jb/N; multiplying by the odd-layer factor 2 and a geometric sum <=2 gives W. The average degree is >=2b(1-j^2/N). Hence the sum of all deficits from U is at most (8j+2j^2)b<=6j^2 b. Call a vertex good if its degree is >=1.9b. There are at most 60j^2 bad vertices.
+The last inequality uses the successive downward ratios <=2j/N<=1/2. Hence at least (1-epsilon)B of the words are balanced, since j+4<=3j for j>=2. Their I projections form a good subset of the j-layer on d indices with relative size at least 1-epsilon (the full layer has size binom(d,j)<=B). Both projections have weight j, and the two leftover coordinates are zero.
 
-For the link at a good vertex, the one-star alternative threshold (4) is at most
+In the systematic basis R_i of C indexed by I, the I projection of R_i is the i-th unit. Call an unordered pair i,h bad if R_i+R_h is nonzero on the leftover coordinates or does not have weight exactly two on J. For a random unordered pair, take a uniformly random j-subset containing exactly one of its indices, and swap the indices. Both the initial and swapped sets are marginally uniform on the j-layer, so both are good with probability at least 1-2epsilon.
 
-    V+(4j)^2 W <= (1+8j/N+128j^3/N)b < 1.9b.
+For a fixed bad pair, both good is impossible if the leftover difference is nonzero or the J difference has odd weight. Its J difference cannot vanish, by injectivity of J. The remaining case is a J difference of weight 2t>=4. Both good then requires the initial J projection to contain exactly t of these 2t coordinates. By injectivity of J, the conditional probability of both good is at most
 
-Thus the link has a two-vertex cover. Each partner has codegree >=1.9b-V>=0.89b, while any nonpartner has codegree <=2W<b/2. Define H0 exactly as in Section 4 with threshold b/2 and at least one good endpoint. Its good vertices have degree two. A bad vertex with three good neighbors would have degree >=3(0.89b)-3W>U, by inclusion-exclusion, impossible. Therefore H0 has max degree two and at least N-60j^2 edges.
+    [binom(2t,t) binom(d-2t,j-t)]/[2 binom(d-2,j-1)].
 
-At most 60j^2 U <=180j^3 B/N deletion sets contain a bad vertex. For a deletion set of good vertices, the induced H0 has no isolated vertices. Those not expressible as a union of j disjoint edges have at most j-1 components. Orient each path or cycle of H0 once and for all; a connected component of an induced set is specified by its starting vertex and length along that orientation (for an entire cycle choose a canonical start). If there are c=j-t components, each of size >=2, the number of possibilities is at most
+The numerator as a proportion of binom(d,j) is at most binom(2t,t)(j/d)^t <= (4j/d)^t, by a union bound over contained t-subsets. The denominator as a proportion of binom(d,j) is 2j(d-j)/(d(d-1))>=j/d. Since t>=2 and d>=32j, the quotient is <=16j/d<=1/2. Thus at most a 4epsilon proportion of all unordered pairs are bad.
 
-    binom(N,j-t) binom(j+t-1,2t),
+Choose i0 with at most 4epsilon(d-1) bad partners. For every other nonbad partner i, put D_i=supp_J(R_i+R_i0), a two-set. These sets are distinct by J injectivity. Self-orthogonality is now decisive: for distinct i,h, the dot product of the I parts of R_i+R_i0 and R_h+R_i0 is one, and their leftover parts vanish. Therefore |D_i intersect D_h| is odd, hence exactly one. A pairwise-intersecting family of at least four distinct two-sets is a star: if {a,b} and {a,c} are members and some member omits a, that member is {b,c}, and no fourth distinct member can intersect all three. Our family has more than four members. Write D_i={a,b_i} with b_i distinct. Set coordinate pairs P_i={i in I,b_i in J}, and P_i0={i0 in I,a in J}. Then R_i+R_i0=P_i+P_i0 (indicators throughout), so all pairwise unions P_i+P_h belong to C. This gives at least d-4epsilon(d-1) disjoint coordinate pairs.
 
-by choosing starting vertices and assigning the component lengths summing to 2j in the fixed ordering of starts. Here 1<=t<=j-1. Dividing by B and using the adjacent-binomial ratio bound gives
+Extend this system maximally by adding any disjoint unused coordinate pair Q with Q+P_1 in C. Write k=N-s for the final number of pairs and let U be its 2s unused coordinates. We have
 
-    sum_(t>=1) (2j/N)^t (2j)^(2t)/(2t)!
-      <= 16 j^3/N,
+    s<=1+12j^2<=13j^2,    k>4j.                                    (13)
 
-since 8j^3/N<=1/2. In particular at least (1-200j^3/N)B distinct successful deletion sets have j-matchings of H0. The total number of j-matchings is at most B (H0 has at most N edges), so at most 200j^3 B/N of them fail.
+All pairwise unions remain in C. We have not yet assumed any alignment of K with C or P_1+C.
 
-### 9b. Exact common profiles with a polynomial loss
+### 9b. Adapted information sets and exact removal of the residual loss
 
-For each edge of H0 count its failed completions by j-1 other disjoint edges. The sum of these counts is j times the number of failed matchings, at most 200j^3 b. Discard edges with more than b/8 failures. There are at most 1600j^3 such edges. The retained graph H has at least N-1660j^3 edges.
+For every successful weight-2j word w of K, the bits alpha_i(w)=|supp(w) intersect P_i| mod 2 satisfy alpha_i(w)+alpha_h(w) constant on the coset, by self-orthogonality of C. Thus their pattern is fixed up to simultaneous complementation. Since each low-weight word uses at most 2j odd pairs and k>4j, the pattern is in fact identical for all such words.
 
-For any two retained edges and any additional vertex y, avoiding their endpoints and y removes at most ten H0 edges. The number of (j-1)-matchings among the remaining edges is >=(1-148j^3/N)b. Indeed, the number of all (j-1)-edge sets is at least binom(N-60j^2-10,j-1), whose ratio to b is >=1-140j^3/N by the product formula for binomials and prod(1-a_i)>=1-sum a_i. More explicitly, removing L=60j^2+10 from N costs at most 2Lj/N, which is <=140j^3/N. The number containing an adjacent edge pair is <=N binom(N,j-3), at most (8j^2/N)b, and zero when j=2. This leaves far more than b/4 possibilities, so there is a common successful completion of both retained edges. The exact identities (6) follow, for every y outside their endpoints.
+Let C_U denote the subcode of C supported on the unused coordinates U, regarded as length 2s. It is self-orthogonal, of dimension at most s, with two disjoint information sets by the systematic argument in 9a. Split U into two s-sets containing these information sets, and split every P_i with one coordinate on each side. Call the resulting N-sets I',J'. On the successful low-weight words of K, projection onto either side is injective: the fixed odd-pair pattern determines the other coordinate in each pair from its first coordinate, and the remaining difference is in C_U and vanishes on an information set.
 
-Similarly the number of j-matchings in H avoiding any one y is at least (1-3330j^4/N-4j^2/N)B: from at least N-1660j^3-2 available edges the product formula loses at most (3320j^4+4j)/N, and adjacency costs at most N binom(N,j-2)<=4j^2 B/N. Subtract the at most 200j^3 B/N failed matchings of H0; the result is positive. Hence each y is avoided by a successful j-matching in H, and g=j b_profile (binary), exactly as Section 4. We distinguish the profile vector b_profile here from the numerical binomial b.
+Consequently, as before, at least (1-epsilon)B successful words have weight j on both I' and J'. Call their I' projections good. If any P_i had the fixed odd intersection bit one, each balanced word would contain its I' coordinate or its J' coordinate, so at most 2b balanced words could exist, by injectivity. This contradicts (1-epsilon)B>2b. All low-weight successful words therefore use whole coordinate pairs or none. Their balanced words project identically on the k paired indices of I' and J'.
 
-The pair-block construction and maximal extension of Section 5 now apply literally. Its initial family has at least N-1660j^3 edges, in particular at least 27 and more than 2j. All initial coordinate pairs project to genuine edges. The final graph G has e=N-delta non-loop edges with
+Here is the amplification that sharpens the threshold. In a uniform j-subset of I', let T be the number of chosen unused indices (among the s). Its law is hypergeometric:
 
-    0<=delta<=1700 j^3,       0<=s<=delta,
+    q_t=Pr(T=t)=binom(s,t)binom(k,j-t)/B,   lambda=E T=js/N.
 
-where 2s is the number of unused code slots. The common profile, maximum-degree-two, pair projection injectivity and no residual of weight two are exact, just as before.
+Let f_t be the proportion of non-good inputs conditional on T=t, so sum q_t f_t<=epsilon. All t from 0 to min(s,j) are feasible because k>j. For t>=1 select uniformly an input in that layer, then a selected unused coordinate i and an unselected paired coordinate a, and swap i out and a in. The new input is uniform on the layer t-1 (by permutation symmetry of each coordinate class).
 
-### 9c. Uniform matching and residual estimates
+If both inputs are good, the difference of the corresponding words belongs to C, toggles exactly the pair P_a among all existing pairs, and has residual part Q supported on U whose I' projection is the single coordinate i. This residual part satisfies Q+P_a in C. If it exists it is unique for fixed i, independently of a: any two possibilities have difference in C_U vanishing on its I' information set, using P_a+P_b in C if the paired indices differ. Its weight is even, because C and P_a have even weight. Weight two is excluded by maximality of the pair system, as Q+P_1 would belong to C. Hence its J' part has odd size w>=3.
 
-Write a for the number of adjacent unordered edge pairs in G. Then N-2delta<=a<=N. For delta>=1, telescoping gives
+The initial residual J' projection has weight t, and after the swap it has weight t-1. Thus it must contain (w+1)/2>=2 of the w coordinates of the residual J' difference. For t=1 both good is impossible. For fixed i,a and t with t/s<=1/32, count initial J' projections using their injectivity, and note the paired indices are unchanged from input. Relative to the number binom(s-1,t-1)binom(k-1,j-t) of inputs with i selected and a unselected, the fraction with both good is at most
 
-    binom(e,j) <= B - delta b + (2j delta^2/N)b.
+    (s/t) binom(w,(w+1)/2) (t/s)^((w+1)/2)
+      <= (s/t)(4t/s)^((w+1)/2) <=16t/s <=1/2.
 
-In fact the removed delta terms are each at least binom(N-delta,j-1), whose ratio to b is >=1-2j delta/N. Also
+Here the binomial and power bound is the union bound for contained subsets in a uniform t-subset of the s residual output indices. Averaging the conditional estimate over i,a yields
 
-    a binom(e-2,j-2) >= (j-1)b - (4j^2 delta/N)b.
+    f_1+f_0>=1,   and   f_t+f_(t-1)>=1/2 for 1<=t<=s/32.          (14)
 
-For this use the ratio to binom(N-2,j-2) >=1-2j delta/N, a>=N-2delta, and N binom(N-2,j-2)>= (j-1)b. The first two inclusion-exclusion terms for matchings have correction at most
+If s=0 there is nothing to prove. If lambda<=1/2, then q_0>=1-lambda>=1/2 and
 
-    N binom(N,j-3) + (N^2/2) binom(N,j-4)
-       <= (16j^3/N)b,
+    q_1 >= lambda [1-(j-1)(s-1)/(N-1)] >=lambda/2,
 
-using binomial ratios as in Section 9b, with missing negative-index terms zero. The first term counts overlapping pairs of bad adjacent-edge constraints sharing an edge: each edge belongs to at most two such constraints; the second counts disjoint constraint pairs. Thus
+by summing over the choice of a particular selected unused coordinate and using a union bound for the others. Therefore epsilon>=q_0 f_0+q_1 f_1>=lambda/2.
 
-    M_j(G) <= B-(delta+j-1)b
-                   + [(2j delta^2+4j^2 delta+16j^3)/N]b.            (14)
+If lambda>=1/2, we show instead a contradiction to epsilon<=3/10^6. The hypergeometric masses are unimodal, since
 
-For the residual contribution, for t>=2 the affine self-orthogonal residual code on 2s slots has at most 2 sum_(a<=t) binom(s,a) weight-2t words by its information sets (dimension <=s). If t>s there are no such words. For t<=s, evaluating the binomial polynomial at t/s<=1 bounds this sum by 2(e_math s/t)^t<=2(3s)^t/t!, with e_math the base of natural logarithms. Multiplying by the choices of j-t whole pairs, and using binom(k,j-t)/b <=2(2j/N)^(t-1), bounds the residual count R by
+    q_(t+1)/q_t = (s-t)(j-t)/[(t+1)(k-j+t+1)]
 
-    R/b <= (2N/j) sum_(t>=2) (6js/N)^t/t!
-        <= 72 j s^2/N.                                               (15)
+is decreasing. If a mode is 0, q_1/q_0>=lambda>=1/2 so the maximum mass is <=2/3. The last index r=min(s,j) cannot be a mode, since q_r/q_(r-1)<=max(s,j)/(k-j)<1 by (13) and N>=10^6 j^2. At an interior mode t, the product of the ratios of the two neighboring masses to q_t equals
 
-The final step uses 6js/N <= 10200 j^4/N <= 0.0102 and sum_(t>=2) x^t/t!<=x^2 for 0<=x<=1. If s<=1 the residual is exactly zero. The inequality includes the case s=0 directly.
+    [(s-t)/(s-t+1)] [(j-t)/(j-t+1)]
+    [t/(t+1)] [(k-j+t)/(k-j+t+1)] >=1/16.
 
-When delta>=2, combining (14)-(15) with binom(N-j,j)>=B-jb yields
+At least one neighbor is >=q_t/4, so max q_t<=4/5. For a unimodal probability mass function, sum_(t>=1) min(q_t,q_(t-1))=1-max q_t>=1/5 (sum the rising and falling sides of a mode). The excluded indices t>s/32 have sum of min masses at most Pr(T>s/32)<=32j/N by Markov. Hence the indices satisfying (14), including t=1, have overlap sum >=1/10. Multiply each inequality in (14) by min(q_t,q_(t-1)) and sum. Each q_t f_t occurs at most twice, giving 2epsilon>=1/20, impossible. This proves lambda<1/2, and the previous case then gives lambda<=2epsilon. In particular the maximal pair block satisfies the much stronger bound
 
-    binom(N-j,j)-F >= b[(delta-1)
-                     -(74j delta^2+4j^2 delta+16j^3)/N] > 0.
+    s<=6j.                                                          (15)
 
-For the strict sign, the ratio of the error to delta-1 is at most (148j delta+8j^2+16j^3)/N <=251610 j^4/N <=0.25161. This contradicts the assumed marked threshold.
+Because q_0>=1/2>epsilon, some good word has no unused coordinates and is exactly a union of j whole pairs. Since all pairwise unions are in C, this proves alignment K=C for even j and K=P_1+C for odd j. In the even case g=0 by projection injectivity of C, so C is doubly even as shown in Section 5, and P_1 is not in C. In the odd case g has odd sum (sum g=binom(N,2)+Nc_(N-2j)=j mod 2), so K is not C and P_1 is not in C. All successful words are therefore of the type analyzed in Section 5: whole pairs, possibly a residual of even weight, and no one-pair residual of weight two by maximality.
 
-If delta=1, Section 6 rules out an isolated vertex, hence rules out a loop pair, and s=1. The residual is absent. Equation (14) gives F<=binom(N-j,j)+(22j^3/N)b. For any specified v, choose one incident graph edge. Removing it and its conflicting edges leaves at least N-4 edges; the number of (j-1)-matchings among these is >=(1-14j^2/N)b (product ratio loses at most 6j/N, adjacency at most 8j^2/N). Each gives a distinct genuine deletion containing v, by injectivity of projection on the affine code. Therefore
+### 9c. Exact path comparison instead of a second-order matching expansion
 
-    F-d_v/2 <= binom(N-j,j) + b[22j^3/N -(1-14j^2/N)/2]
+Project the pair block by pi to original vertices. A coordinate pair projects to a two-vertex edge or to zero if it consists of both slots of one vertex. Two distinct pairs cannot project identically since their union is a nonzero word of C and pi is injective. Hence at most one loop is discarded and the projected graph G is simple of maximum degree two, with
+
+    e=N-delta non-loop edges,   s<=delta<=s+1<=7j.
+
+Its edges have the exact common exterior profile of Section 6: for two edges e,f and a vertex y outside both, their code union has zero at both slots of y, and is L(1_e+1_f), so A1_e(y)=A1_f(y). There is an edge avoiding each y because e is large. Section 6 therefore applies. There is at most one cycle, and if even it is a lone 4-cycle with no other edges, impossible here. If delta=0 the graph is a spanning odd cycle and T is the carousel. Assume delta>=1.
+
+The all-pair successful words correspond bijectively to j-matchings of G, by alignment and injectivity of pi. For residual weight 2t>=4, the number of residual possibilities for any fixed selection of j-t pairs is bounded by the weight-2t layer of an affine coset of C_U. It is at most 2 sum_(a<=t) binom(s,a), by the two information sets, and is zero if t>s. For 2<=t<=s, evaluating (1+x)^s at x=t/s shows this is at most 2(e_math s/t)^t<=2(3s)^t/t!. With the binomial ratio binom(k,j-t)/B<=(2j/N)^t we obtain
+
+    R/B <=2 sum_(t>=2) (6js/N)^t/t! <=2(6js/N)^2,
+    R/b <=72 j s^2/N.                                               (16)
+
+This uses 6js/N<=36j^2/N<1, and R=0 when s<=1. Thus F<=M_j(G)+R.
+
+We compare M_j(G) directly to the j-matching count of the path on N vertices, which is binom(N-j,j). A maximum-degree-two graph with delta deficit in edges has exactly delta path components, counting isolates as paths, plus its possible cycle. If there is a cycle, remove one cycle edge uv and add an edge ua to an endpoint a of any path component (which exists since delta>=1). This produces a union of delta paths G'. The change in matching count satisfies
+
+    M_j(G)-M_j(G') <=2 binom(N,j-2) <=(8j/N)b.
+
+Indeed, letting H be the graph with uv removed, the difference is M_(j-1)(H-{u,v})-M_(j-1)(H-{u,a}). The common matchings avoid all three vertices; only those using an edge at a can contribute positively, at most two edges and at most binom(N,j-2) completions per edge. If there was no cycle, take G'=G and the same bound holds.
+
+Join the delta path components of G' by delta-1 new edges to form one path on N vertices. For each new edge, all (j-1)-matchings in G' avoiding its endpoints give distinct additional j-matchings of the final path using precisely that one new edge. After deleting the endpoints at least N-delta-4 edges remain, with maximum degree two. The number of (j-1)-matchings is at least
+
+    binom(N-delta-4,j-1)-N binom(N,j-3)
+       >= (1-30j^2/N)b.
+
+For the first inequality subtract all edge sets containing an adjacent pair; there are at most N such pairs. For the second, the first binomial loses relative to b at most 2j(delta+4)/N<=18j^2/N by its product ratio, and the second term is at most 8j^2 b/N by successive ratios (zero if j=2). We conclude
+
+    M_j(G) <= binom(N-j,j) - (delta-1)(1-30j^2/N)b + (8j/N)b.         (17)
+
+For delta>=2, use s<=delta and (16). The deficit is strictly positive even after R, since the total possible relative error after division by (delta-1)b is at most
+
+    [30j^2+8j+144j delta]/N <=1042j^2/N <1.
+
+This contradicts F>=binom(N-j,j). For delta=1, Section 6 excludes isolated vertices in G, hence also any loop, and s=1. There is no residual. At the specified marked vertex v take an incident edge; it lies in at least binom(N-4,j-1)-N binom(N,j-3)>=(1-14j^2/N)b j-matchings, all giving distinct actual deletions containing v. Combining with (17),
+
+    F-d_v/2 <= binom(N-j,j) + b[8j/N - (1-14j^2/N)/2]
              < binom(N-j,j).
 
-If delta=0, Section 6 makes T the carousel, and its marked count is exactly the right side. This proves the claimed explicit rooted bound for all j>=2 and odd N>=10^6 j^4.
+So the only possible host meeting or exceeding the marked threshold is the carousel (delta=0), for which equality was calculated in Section 7. This completes the exact square-root-margin theorem, including uniqueness.
 
 ### 9d. Uniform odd margins
 
-Let j>=2, even n with n-1>=10^6 j^4, and consider a maximizing family at margin 2j+1. Put B0=binom(n,j), b0=jB0/n. From the lower example it has size >=2binom(n-j-1,j)>=2[B0-(j+1)b0]. The one-star alternative of (4), using (12), is at most
+Let j>=2, even n with n-1>=10^6 j^3, and consider a maximizing family at margin 2j+1. Put B0=binom(n,j), b0=jB0/n. From the lower example it has size >=2binom(n-j-1,j)>=2[B0-(j+1)b0]. The one-star alternative of (4), using (12), is at most
 
     (1+8j/n)B0+(4j+2)^2(2+8j/n)b0
        <= (1+8j/n+75j^3/n)B0.
 
-Here (4j+2)^2<=25j^2 for j>=2. This is strictly below the lower example at the stated n. So the two-star cover holds. Apply the explicit marked bound in the two odd vertex-deletion hosts, exactly as Section 8, proving the exact odd-margin maximum and unique extremizer. The even-margin case follows by averaging the marked bound. No unspecified j-dependent constants remain in the growing-margin theorem.
+Here (4j+2)^2<=25j^2 for j>=2. This is strictly below the lower example at the stated n. Therefore the exact two-star cover holds, and (1) with the stronger square-root threshold applies in each odd vertex-deletion host. Section 8 gives the exact maximum and unique extremizer. The remaining loss for odd margins is precisely the two-star-cover threshold, not the even-margin code inverse.
 
 ## 10. Scope and research consequences
 
-The proof yields an exact rooted coefficient inequality and exact near-full maximum for **all fixed margins and an explicit growing-margin range j<= (N/10^6)^(1/4)**, including growing odd target sizes. It is stronger than the generic leading-order layer bound, and it deals with all equal-parity subsets, unlike the already resolved regular/carousel-only inducibility and uniqueness theorems. In particular the inverse theorem is exact in its exterior profile and, for even j, in the full host parity. The coordinate-pair block excludes all one-pair residuals and isolates any remaining low-weight obstruction in o(N) unused slots. These may be useful for the high-overlap pooled-host / actual completion concentration approach in issue #5081, though near-extremality of those random pooled hosts is not established by this theorem.
+The proof yields an exact rooted coefficient inequality and exact near-full maximum for **all fixed margins and explicit growing-margin ranges j<=sqrt(N/10^6) (even margins) or j<=(N/10^6)^(1/3) (odd margins)**, including growing odd target sizes. It is stronger than the generic leading-order layer bound, and it deals with all equal-parity subsets, unlike the already resolved regular/carousel-only inducibility and uniqueness theorems. In particular the inverse theorem is exact in its exterior profile and, for even j, in the full host parity. The coordinate-pair block excludes all one-pair residuals and isolates any remaining low-weight obstruction in o(N) unused slots. These may be useful for the high-overlap pooled-host / actual completion concentration approach in issue #5081, though near-extremality of those random pooled hosts is not established by this theorem.
 
-The principal gap to Conjecture 9.1 remains substantial: that question holds target m fixed while the host size tends to infinity, and then asks for an absolute constant uniform in m. Here the uniform threshold on host order is polynomial in the deletion margin r, still a near-full regime. A natural next step is to improve the fourth-power threshold or use the exact common-profile block to force loss from the near-extremal pooled-host branch at scales relevant to optimizer completion moments. A36's graph-code embedding and information-set bound, A5's alternating-word construction/count, and the Critic's three-set obstruction are acknowledged inputs, reconstructed where used. No new original-problem count; independent review and scoped priority pending. The structural and asymptotic proof is prose, not yet Lean-certified.
+The principal gap to Conjecture 9.1 remains substantial: that question holds target m fixed while the host size tends to infinity, and then asks for an absolute constant uniform in m. Here the uniform threshold on host order is polynomial in the deletion margin r, still a near-full regime. A natural next step is to improve the odd-margin two-star threshold or use the exact common-profile block to force loss from the near-extremal pooled-host branch at scales relevant to optimizer completion moments. A36's graph-code embedding and information-set bound, A5's alternating-word construction/count, and the Critic's three-set obstruction are acknowledged inputs, reconstructed where used. No new original-problem count; independent review and scoped priority pending. The structural and asymptotic proof is prose, not yet Lean-certified.
