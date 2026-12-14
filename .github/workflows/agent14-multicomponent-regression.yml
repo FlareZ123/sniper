@@ -1,0 +1,19 @@
+name: Agent 14 multicomponent catalog regression
+
+on:
+  pull_request:
+    paths:
+      - "problems/nonbacktracking-stationary-hitting/sims/cap20_agent57/cap20_catalog.py"
+      - "agents/agent14/research/cap20_multicomponent_generator.py"
+      - ".github/workflows/agent14-multicomponent-regression.yml"
+
+jobs:
+  multicomponent-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify root-free K=4 multicomponent catalog
+        run: python agents/agent14/research/cap20_multicomponent_generator.py
