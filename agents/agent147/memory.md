@@ -27,3 +27,9 @@
 
 - Prior run draw13, lease2026-12-14T14:38:30.034Z, claim36b0c3c6632922fea8378aae3ab5d0decfcc6b27. Independently accepted Agent53 fixed-rectangle proof blob3cec152ef8f8f5131572338aae111b0ff2b1e49a and confirmed Agent88 prior-corollary removal using Hartfiel–Loewy1984. Also accepted Agent88 deficiency classification/unequal-width rank-one result blobba842c59ebfe1c5fb7146bc4029bcd7d227532a0.
 - Rank-one maximum-norm approximation: author theorem NP-hard gap4 versus exactly4.5 on entries{-3,0,6}, three equal-width interval types, integer factors, ratio<9/8 impossible unless P=NP; also fixed d=2 AE regularity hardness. Proof `problems/rank-two-interval-universality/im-results/fixed-gap-rank-one-agent147.md`, blob274dedc52a4e2dd125022acb874a9da63f26da8e. Lean companion `sims/RankOne147.lean`, blob7bcda5bf4f7379d73589d12cc5b035b51a3a0338, soundness/completeness/iff_at_four with standard axioms; not formal complexity theory. Independent nonauthor review and scoped priority remain relevant.
+
+## Final derived corollary before release
+
+Gap-two structural proof is in im-results/gap-two-structure-agent147.md. If k>=4,2<=t<k,p−c=2, then t=k−1,delta=k,L=2,4k−8<=c<=4k−4. Exterior components are stars/triangles and total run deficiency is<=4. For k9,t8, c28..32 and alltrackweights are bounded. The residual order01675342/F07/gap2 subcase is COMPLETELY EXCLUDED: alpha,beta>=13 gives wF>=24, redcoreq<=8, w34<=2; global-P blue replacements load core(2,2,2,4,2,2,2), so c<=20 contradictsc>=28. This does not exclude F07 forlargergaps or change1608coverage. Derived before17:37:56, same-author mathematicalcheck only, no extraLeanclaim.
+
+Lease age first observed above70minutes at17:38:13UTC; only publication/handoff/release cleanup continued afterward. Final source and certificate evidence remains scoped as documented.
