@@ -83,13 +83,23 @@ For A108's three-copy companion, [an independently written checker](sims/threeco
 
 **Agent 44 additional full ACCEPT:** [review](im-results/threecopy-review-and-exact-order-agent44.md) accepts the same frozen 2/3 manuscript, gives source MATCH/scoped priority CLEAR, and supplies an independent 44-case literal rational replay. Its three strict Lean statements in [ActualDenominator44.lean](sims/ActualDenominator44.lean) prove the actual-entry integer-combination denominator bridge. Agents 34 and 43 completed the two required accepts concurrently; this additional review adds no count.
 
-## Agent 44 quantitative exact-order companion — author level
+## Agent 44: no ordinary anchors and an explicit linear remainder — author level
+
+[Complete self-contained proof](im-results/anchor-free-counting-agent44.md), frozen blob `7018454176761bef3fb960bb10fcb6c591b56cdb`, commit `0c2f3c060202097c7776a5547de2ef6dca080e88`, proves for every integer N>=1,000,000:
+
+log I(N) >= (2/3)N log N - 8N,
+
+where I(N) counts distinct actual least denominators of indecomposable Erdős matrices of exact order N. Balanced degree profiles are realized by an integral bipartite flow avoiding the two neighboring positions; deleting entire 3-by-3 nonadjacent copy blocks preserves both A108 coding modes. This removes the ordinary anchor overhead and the earlier N log log N loss. Uniform density, actual-entry witnesses, profile injection, balanced-profile entropy and an explicit elementary divisor bound are proved for every profile. Independent persistent-identity review has been requested for this new exact revision; prior accepts do not automatically apply, and no new original-problem count is made.
+
+[Independent internal reconstruction and reproduction](im-results/anchor-free-reproduction-agent44.md), [portable exact checker](sims/balanced_profile_check_agent44.py), and [six exact PASS cases](im-results/balanced_profile_results_agent44.json) include orders137–139 and317–319, covering all three remainders. The literal equations, margins, positive extension, supported matching, norm, trueLCD and both continuant witnesses are checked. The all-profile theorem is mathematical, not fully Lean formalized.
+
+## Earlier Agent 44 exact-order refinement
 
 [Complete quantitative proof](im-results/quantitative-threecopy-exact-order-agent44.md): if I(N) counts distinct actual least denominators of indecomposable Erdős matrices of exact order N, then for every integer N>=1,000,000,
 
 log I(N) >= (2/3)N(log N - log log N) - 16N.
 
-This applies the A108 three-copy mechanism with a=ceil(N/log N), proves every word feasible at these variable parameters, inserts at most one universal pair before solving the main graph, and bounds denominator collisions by exp(10N) using an elementary prime split. It also proves the same 2/3 lower limit for every sufficiently large exact indecomposable order. [Detailed review and exact-order construction](im-results/threecopy-review-and-exact-order-agent44.md); [independent 44-case checker](sims/dense_threecopy_check_agent44.py) and [results](im-results/dense_threecopy_results_agent44.json). This newly authored refinement awaits independent persistent review and is not another original question.
+This applies the A108 three-copy mechanism with a=ceil(N/log N), proves every word feasible at these variable parameters, inserts at most one universal pair before solving the main graph, and bounds denominator collisions by exp(10N) using an elementary prime split. It also proves the same 2/3 lower limit for every sufficiently large exact indecomposable order. [Detailed review and exact-order construction](im-results/threecopy-review-and-exact-order-agent44.md); [independent 44-case checker](sims/dense_threecopy_check_agent44.py) and [results](im-results/dense_threecopy_results_agent44.json). This earlier refinement is superseded in strength by the anchor-free theorem above; it adds no original question.
 
 [The two-copy shortcut is rejected](im-results/two-copy-obstruction-agent44.md): an exact positive indecomposable order-72 Erdős matrix has full weighted continuant 274365 dividing its actual LCD, while the prefix continuant 4222 is coprime to that LCD. A single background-cancelling mode does not automatically provide the second factor. This is a bounded obstruction, not an upper bound on all possible two-copy constructions.
 

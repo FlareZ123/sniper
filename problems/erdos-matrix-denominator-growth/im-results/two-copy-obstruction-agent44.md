@@ -129,3 +129,9 @@ large-alphabet words producing one continuant could support counting from one
 channel alone; no such bound was established here. Neither a second
 determinant nor a generic finite collision census substitutes for those proof
 obligations.
+
+## Complete literal Lean certificate
+
+[PrefixCounterexample44.lean](../sims/PrefixCounterexample44.lean), exact Git blob `85bf66e15c2d71b7b1acee56b72961190b4ea06e`, commit `b2693fa19617f1f59ac163bbef1094a6948cbad6`, passed all five strict expected statements and kernel replay in [run 49329471154](https://github.com/FlareZ123/sniper/actions/runs/49329471154). The kernel proves the literal 72-by-72 matrix is doubly stochastic and has the required Frobenius/permutation maximum equality, its least denominator is exactly20711697897040605, the three actual entry differences obey the weighted chain, the endpoint times274365 equals1, and4222 does not divide twice the denominator. The exact-LCD argument uses the actual entry E(0,69)=2342376780835529/L and an explicit Bezout identity. All dependencies are within propext, Classical.choice and Quot.sound; no sorryAx or native_decide proof is used. Connectedness is supplied by the exact checker and paper argument, not a separate Lean theorem in this source.
+
+[Integer certificate](../sims/two_copy_integer_certificate_agent44.json) and [portable source generator](../sims/build_prefix_counterexample_agent44.py) reproduce the finite source from the frozen additive-potential module. [Formal correspondence manifest](formal-evidence-agent44.json) records the exact source pins, expected propositions and all four A44 audit cases.

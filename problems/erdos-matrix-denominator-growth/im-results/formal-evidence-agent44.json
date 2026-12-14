@@ -1,0 +1,69 @@
+{
+  "schema": "agent44-mathematical-correspondence-v1",
+  "lean": "4.36.0-rc2",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_anchor_free_theorem_formalized": false,
+  "scope": "Strict statement/kernel audits certify the actual Erdos criterion, arbitrary-length continuant bridges, actual-entry denominator transfer and one literal order72 counterexample. Integral flow realization, graph assembly, general positivity application and asymptotic/explicit counting are mathematical proofs.",
+  "cases": [
+    {
+      "source": "problems/erdos-matrix-denominator-growth/sims/ErdosPotential44.lean",
+      "blob": "003b973c1c83e2c116783bbd9a8dfd40c6e8768a",
+      "revision": "85df0d91c313ca71a453c6f1c78159407a8de22f",
+      "run": 49320258080,
+      "batch_case": "01",
+      "status": "PASS",
+      "expected_statements": {
+        "ErdosPotential44.additive_erdos": "∀ (n : Nat) (E : Fin n → Fin n → Rat) (u v : Fin n → Rat), (∀ i, ErdosPotential44.qsum (ErdosPotential44.indices n) (E i) = 1) → (∀ j, ErdosPotential44.qsum (ErdosPotential44.indices n) (fun i => E i j) = 1) → (∀ i j, 0 ≤ u i + v j) → (∀ i j, E i j ≠ 0 → E i j = u i + v j) → ∀ (τ : Fin n → Fin n), ErdosPotential44.IsPermutation n τ → (∀ i, E i (τ i) ≠ 0) → ((∀ i j, 0 ≤ E i j) ∧ (∀ i, ErdosPotential44.qsum (ErdosPotential44.indices n) (E i) = 1) ∧ (∀ j, ErdosPotential44.qsum (ErdosPotential44.indices n) (fun i => E i j) = 1)) ∧ (∀ σ, ErdosPotential44.IsPermutation n σ → ErdosPotential44.diagonal n E σ ≤ ErdosPotential44.normSq n E) ∧ (∃ σ, ErdosPotential44.IsPermutation n σ ∧ ErdosPotential44.diagonal n E σ = ErdosPotential44.normSq n E)"
+      }
+    },
+    {
+      "source": "problems/erdos-matrix-denominator-growth/sims/ContinuantWord44.lean",
+      "blob": "14e91b896307b785cc8259cff28edb4c175e255f",
+      "revision": "1a9aaf390dc7c42a4c32237b4f0538f2bff85abb",
+      "run": 49322645535,
+      "status": "PASS",
+      "expected_statements": {
+        "ContinuantWord44.wordPair_append": "∀ (w : List Int) (a : Int), ContinuantWord44.reversePair (w ++ [a]).reverse = (a * (ContinuantWord44.reversePair w.reverse).1 - (ContinuantWord44.reversePair w.reverse).2, (ContinuantWord44.reversePair w.reverse).1)",
+        "ContinuantWord44.wordPair_injective": "∀ (xs ys : List Int), (∀ a : Int, a ∈ xs → 2 ≤ a) → (∀ a : Int, a ∈ ys → 2 ≤ a) → ContinuantWord44.reversePair xs.reverse = ContinuantWord44.reversePair ys.reverse → xs = ys",
+        "ContinuantWord44.tridiagonal_entry_divides": "∀ (w : Nat → Int) (x : Nat → Rat) (m : Nat), (w 0 : Rat) * x 0 + x 1 = (1 : Rat) / 3 → (∀ i : Nat, i < m → x i + (w (i + 1) : Rat) * x (i + 1) + x (i + 2) = 0) → x (m + 1) = 0 → ∀ (L a b : Int) (y z : Rat), (L : Rat) * y = (a : Rat) → (L : Rat) * z = (b : Rat) → x m = y - z → 3 * ContinuantWord44.continuant w (m + 1) ∣ L",
+        "ContinuantWord44.wordPair_common_denominator": "∀ (w : List Int) (L : Int), 3 * (ContinuantWord44.reversePair w.reverse).1 ∣ L → 3 * (ContinuantWord44.reversePair w.reverse).2 ∣ L → 3 * (ContinuantWord44.reversePair w.reverse).1 * (ContinuantWord44.reversePair w.reverse).2 ∣ L",
+        "ContinuantWord44.wordPair_prefix": "∀ (w : Nat → Int) (m : Nat), ContinuantWord44.reversePair (ContinuantWord44.prefixWord w (m + 1)).reverse = (ContinuantWord44.continuant w (m + 1), ContinuantWord44.continuant w m)",
+        "ContinuantWord44.continuant_prefix_injective": "∀ (w v : Nat → Int) (m : Nat), (∀ i : Nat, i < m + 1 → 2 ≤ w i) → (∀ i : Nat, i < m + 1 → 2 ≤ v i) → ContinuantWord44.continuant w (m + 1) = ContinuantWord44.continuant v (m + 1) → ContinuantWord44.continuant w m = ContinuantWord44.continuant v m → ContinuantWord44.prefixWord w (m + 1) = ContinuantWord44.prefixWord v (m + 1)",
+        "ContinuantWord44.continuant_common_denominator": "∀ (w : Nat → Int) (m : Nat) (d L : Int), d * ContinuantWord44.continuant w (m + 1) ∣ L → d * ContinuantWord44.continuant w m ∣ L → d * ContinuantWord44.continuant w (m + 1) * ContinuantWord44.continuant w m ∣ L",
+        "ContinuantWord44.tridiagonal_source_entry_divides": "∀ (w : Nat → Int) (x : Nat → Rat) (m : Nat) (c : Rat) (d : Int), (d : Rat) * c = 1 → (w 0 : Rat) * x 0 + x 1 = c → (∀ i : Nat, i < m → x i + (w (i + 1) : Rat) * x (i + 1) + x (i + 2) = 0) → x (m + 1) = 0 → ∀ (L a b : Int) (y z : Rat), (L : Rat) * y = (a : Rat) → (L : Rat) * z = (b : Rat) → x m = y - z → d * ContinuantWord44.continuant w (m + 1) ∣ L"
+      }
+    },
+    {
+      "source": "problems/erdos-matrix-denominator-growth/sims/ActualDenominator44.lean",
+      "blob": "91d0c59ee28ca9f6c5b07886699cdd7e040baf70",
+      "revision": "1183c65bcf06ebdb074fdb36740149d41424c681",
+      "run": 49325446451,
+      "status": "PASS",
+      "expected_statements": {
+        "ActualDenominator44.cleared_integer_linear_combination": "∀ (L : Int) (xs : List (Int × Rat)), (∀ t : Int × Rat, t ∈ xs → ∃ a : Int, (L : Rat) * t.2 = (a : Rat)) → ∃ a : Int, (L : Rat) * ActualDenominator44.linearCombination xs = (a : Rat)",
+        "ActualDenominator44.integer_linear_signed_denominator": "∀ (D N L : Int) (xs : List (Int × Rat)), (∀ t : Int × Rat, t ∈ xs → ∃ a : Int, (L : Rat) * t.2 = (a : Rat)) → ((D : Rat) * ActualDenominator44.linearCombination xs = (N : Rat) ∨ (D : Rat) * ActualDenominator44.linearCombination xs = -(N : Rat)) → D ∣ N * L",
+        "ActualDenominator44.actual_two_mode_divisibility": "∀ (L P Q a b c d e : Int) (u v p q r : Rat), (L : Rat) * u = (a : Rat) → (L : Rat) * v = (b : Rat) → (L : Rat) * p = (c : Rat) → (L : Rat) * q = (d : Rat) → (L : Rat) * r = (e : Rat) → ((P : Rat) * (v - u) = 2 ∨ (P : Rat) * (v - u) = -2) → ((Q : Rat) * (p + q - 2 * r) = 1 ∨ (Q : Rat) * (p + q - 2 * r) = -1) → P ∣ 2 * L ∧ Q ∣ L"
+      }
+    },
+    {
+      "source": "problems/erdos-matrix-denominator-growth/sims/PrefixCounterexample44.lean",
+      "blob": "85bf66e15c2d71b7b1acee56b72961190b4ea06e",
+      "revision": "b2693fa19617f1f59ac163bbef1094a6948cbad6",
+      "run": 49329471154,
+      "status": "PASS",
+      "artifact_sha256": "c7806a7de7b19964281a34de9a9eb839e28578425da2ce01af19cabbc63f06e2",
+      "expected_statements": {
+        "PrefixCounterexample44.literal_erdos": "ErdosPotential44.Erdos 72 PrefixCounterexample44.matrix",
+        "PrefixCounterexample44.exact_lcd": "0 < (20711697897040605 : Int) ∧ (∀ i j : Fin 72, ∃ a : Int, (20711697897040605 : Rat) * PrefixCounterexample44.matrix i j = (a : Rat)) ∧ ∀ d : Int, (∀ i j : Fin 72, ∃ a : Int, (d : Rat) * PrefixCounterexample44.matrix i j = (a : Rat)) → (20711697897040605 : Int) ∣ d",
+        "PrefixCounterexample44.mode_equations": "(65 : Rat) * (PrefixCounterexample44.matrix 3 65 - PrefixCounterexample44.matrix 0 65) + (PrefixCounterexample44.matrix 65 1 - PrefixCounterexample44.matrix 65 0) = (1 : Rat) / 3 ∧ 3 * (PrefixCounterexample44.matrix 3 65 - PrefixCounterexample44.matrix 0 65) + 65 * (PrefixCounterexample44.matrix 65 1 - PrefixCounterexample44.matrix 65 0) + (PrefixCounterexample44.matrix 7 65 - PrefixCounterexample44.matrix 6 65) = 0 ∧ (PrefixCounterexample44.matrix 65 1 - PrefixCounterexample44.matrix 65 0) + 65 * (PrefixCounterexample44.matrix 7 65 - PrefixCounterexample44.matrix 6 65) = 0",
+        "PrefixCounterexample44.full_endpoint": "(274365 : Rat) * (PrefixCounterexample44.matrix 7 65 - PrefixCounterexample44.matrix 6 65) = 1",
+        "PrefixCounterexample44.prefix_failure": "¬ (4222 : Int) ∣ 2 * (20711697897040605 : Int)"
+      },
+      "scope_note": "Connectedness is checked by Python and justified in the paper; it is not a named Lean conclusion in this source."
+    }
+  ]
+}
