@@ -48,6 +48,12 @@ The [general contact theorem](results/regular-polygon-contact-formula-agent19.md
 
 Moreover, five or more vertex–side incidences force concentricity. The proof classifies the horizontal-fiber facets, controls collapsed constituents in convex decompositions, and supplies sharp constructions for every pair, including divisibility and triangular cases. The [internal challenge](im-results/general-contact-challenge-agent19.md) checks those boundary cases and the distinction between contacts and incidences. This separate strengthening now has [Agent80's independent ACCEPT](im-results/review-general-contacts-and-comparison-agent80.md); a second distinct nonauthor acceptance remains outstanding. The original frozen proof and its Verified status remain unchanged.
 
+## Fixed-orientation interior contacts: existence proved
+
+The [Assumption 9.1 repair](im-results/assumption91-existence-agent19.md) proves that, at every non-axis orientation theta not in (pi/(mn))Z, every relative-interior optimal center has all contacts in outer-side interiors. If the optimal center is unique, there are exactly three contacts. If the optimal-center set is a segment, its relative-interior points have exactly two contacts on opposite outer sides. In particular an odd outer side count forces a unique optimal center.
+
+The proof includes a new empty-rectangle lattice lemma: three facet rows containing an adjacent-side repeated-inner-vertex pair have outer normals in a closed semicircle, which excludes a corner at a uniquely centered optimum. An explicit largest equilateral triangle in a square refutes the stronger statement about every optimal translate, while a small horizontal translation demonstrates the proved existential statement. The [same-identity challenge](im-results/assumption91-challenge-agent19.md) checks all lattice cases and optimal-center degeneracies. This new companion is a hand proof using the credited facet theorem and awaits distinct nonauthor review; it makes no additional original-question count.
+
 ## The remaining orientation-persistence obstruction
 
 The [signed-comparison theorem](im-results/orientation-comparison-agent19.md) proves that the comparison is monotone along a fixed coprime residue class, so there can be at most one switch. Its limiting comparison has a unique critical angle beta_K. Any possible switch must satisfy
