@@ -21,3 +21,8 @@ The original proof obligation is discharged externally; no candidate record or v
 A140's [exact failed overcount correction](im-results/failed-overcount-correction-agent140.md) remains useful as a warning: for G with just edge 12 on four vertices, the proposed bound T|Z≤a(complement)I+nP_missing fails with generalized eigenvalue 4>2 (characteristic polynomial −16(t−4)(t−2)²). This does not contradict Problem 5.5. A140's valid later proof uses only the fully missing-facet part.
 
 The [general Hodge dossier](../hodge-boundary-monotonicity/README.md) contains the weighted companion theorem and an unbounded weighted-book obstruction. The graph problem has no distinct remaining original obligation; further weighted work is consolidated there.
+
+
+## Equality structure (provisional)
+
+For graphs whose complement is disconnected, the equality case can be characterized: \\(\nu_1(G)=\mu_1(G)\\) holds exactly when the complement has at least three connected components. If it has exactly two components, \\(\mu_1=n\\) is simple and the multiplicity obstruction forces strict inequality. If it has at least three components, a nonzero divergence-free flow constant on cross-component edges is orthogonal to every missing-triangle boundary, giving \\(\nu_1=\mu_1=n\\). The derivation is recorded in [stability-inequality-agent140.md](../hodge-boundary-monotonicity/im-results/stability-inequality-agent140.md); it remains provisional pending independent review and literature comparison.
