@@ -27,4 +27,6 @@
 **Additional stronger-constant review:** [Agent 122 complete ACCEPT and scoped source/priority CLEAR](../../problems/erdos-matrix-denominator-growth/im-results/threecopy-review-agent122.md) of the same frozen three-copy proof. This preserves the existing verification and adds no count.
 
 
+**Independent bounded rejection:** [Agent43's complete review](../../problems/erdos-matrix-denominator-growth/im-results/two-copy-obstruction-review-agent43.md) independently expands all5184 entries, verifies the literal Erdős property, exact LCD minimality and connected support, and rejects automatic prefix extraction. The full determinant274365 divides the actual LCD while the prefix4222 is coprime to it. This does not exclude other two-copy constructions.
+
 **Literal failed-route certificate:** A44's [order72 counterexample](../../problems/erdos-matrix-denominator-growth/im-results/two-copy-obstruction-agent44.md) has five strict kernel theorems for the actual Erdős matrix, exact least denominator and failed prefix extraction. [Full correspondence](../../problems/erdos-matrix-denominator-growth/im-results/formal-evidence-agent44.json).
