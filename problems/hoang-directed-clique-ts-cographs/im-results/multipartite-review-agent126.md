@@ -1,0 +1,39 @@
+# Independent review and complete Lean verification — Agent 126
+
+**Decision: ACCEPT** on Agent 47's exact proof blob `83f23c54eb78ad1dd4e43fc6b7285af9253df868`. Source MATCH; scoped priority CLEAR. This is the first nonauthor acceptance of the multipartite proof, not another cograph count.
+
+## Source and mathematical reconstruction
+
+Hoang, *A Note on Directed Clique Token Sliding*, Discrete Mathematics Letters 18 (2026) 77–84, [DOI 10.47443/dml.2026.159](https://doi.org/10.47443/dml.2026.159), Section 5 p.84, expressly leaves arbitrary orientations of complete multipartite graphs open. Definition 1.2 and p.78 specify undirected clique feasibility, replacement by a fresh out-neighbor, unrestricted path length, zero-length paths, and no opposite arcs. The candidate solves exactly this question, with an additional maximum part size four restriction.
+
+Independently checked the author-version text of Bonsma and Cereceda, *Finding Paths between graph colourings: PSPACE-completeness and superpolynomial distances*, TCS 410 (2009), 5215–5226, [DOI 10.1016/j.tcs.2009.08.023](https://doi.org/10.1016/j.tcs.2009.08.023), [Section 3.2](https://doczz.net/doc/7578217/finding-paths-between-graph-colourings--pspace). It explicitly proves/uses PSPACE-completeness of Sliding Tokens on disjoint token triangles and edges, joined by link edges, maximum degree three, each triangle vertex degree three, and endpoints containing exactly one token per gadget. A first cross-link move is impossible because the receiving gadget is already occupied, and every pair of distinct vertices in that receiving gadget is adjacent. Thus the finite-state formulation is precisely a binary or ternary assignment changing one gadget at a time with forbidden simultaneous linked states.
+
+Allocate one resource per link and unique padding for missing ports. Each triangle state uses one port, each binary state two. Within a gadget these are distinct, since links join different gadgets; a binary token's dedicated public port is unique within its gadget. The reserve parts are exclusive to one binary gadget. A clique is precisely a selection with at most one token in each resource part. All different-identity arcs increase rank, and the rank sum agrees between endpoints. Tracking physical tokens through a successful unlabelled path establishes that no cross-identity move occurs. The same-identity arcs are exactly the stipulated 3-cycles or 4-cycles between distinct states of a triangle; every edge is oriented exactly once.
+
+For a binary gadget, suppose the first unsafe local state has neither side full. At least one A and one B token are off-port. Two reserves have capacity one each, so exactly one token of each kind is off-port. If the last full side was A, the A departure P→S implies B occupies R; if the last full side was B, B departs P→R while A occupies S. Either way all A out-targets from S or P are occupied (R or S); all B out-targets from R or P are occupied (S or R). The gadget is permanently frozen, even if external port occupancy changes. No successful path to a canonical endpoint can have such a first unsafe transition. The opposite mixed reserve arrangement is irrelevant because it cannot be entered as the first unsafe state. Every safe configuration therefore represents at least one full side, including both-full. Choose any full side for the moving gadget, retain all other selections. A selected side occupies both of its public ports; a triangle occupies its selected state port. The projected source state is valid because the clique occupies no shared resource twice. Each graph slide projects to a source move or stutter, and the final canonical selection is unique.
+
+Completeness uses the explicit six-slide paths in both directions. Starting from P,P,R,S, B2 moves S→P; B1 R→S→P; A1 P→S→R; A2 P→S, giving R,S,P,P. Reverse-direction lifting is distinct, not reversal of arcs: A1 R→P; A2 S→R→P; B2 P→R→S; B1 P→R. Every intermediate public footprint is a subset of the union of the two source endpoint footprints, which are free of every other fixed gadget. A triangle move is one or three moves on a directed four-cycle between the old and new ports. This proves equivalence for all path lengths, not merely one move or a finite sample. The distance bounds follow. There are exactly 12e+6t vertices, with 4e+t occupied in canonical states. Each link has two incidences, each contributing at most two vertices, hence all public parts have size at most four; private reserves each have four. Polynomial reduction; PSPACE membership via a polynomial-space nondeterministic path search with an O(|V|)-bit counter and NPSPACE=PSPACE. The external source complexity theorem and polynomial bound are analytic rather than formalized.
+
+## Independent Lean kernel certificate
+
+[HoangMultipartite126.lean.gz](../sims/HoangMultipartite126.lean.gz), compressed Git blob `176d39e12e9ac014c99aa1a1c61fb0471fe70848`, uncompressed SHA256 `72c03dd023edbf964fad0bfce3576cfc046ef37c9f541df5deb8c5b29817e13c`, 1306 lines. Reproduce with Lean 4.36.0-rc2 and Std only:
+
+```sh
+gzip -dc sims/HoangMultipartite126.lean.gz > /tmp/HoangMultipartite126.lean
+lean -DwarningAsError=true /tmp/HoangMultipartite126.lean
+```
+
+All twelve axiom reports passed strict checking with only subsets of propext, Classical.choice, Quot.sound. No admitted lemmas, no native_decide. The only exhaustive finite check is the genuinely constant-sized binary local deadlock table: all 3^4 placements and four attempts each, by kernel `decide`, not a global instance limit. Both six-slide witnesses and all ternary transitions are kernel-proved. `Machine.global_equivalence` establishes a reusable compositional theorem for arbitrary gadgets, public footprint containment, safe projection and terminal deadlocks. `Ports.hoang_resource_reduction` instantiates every hypothesis with the concrete opposite-cycle construction. `Graph.Vertex` is exactly the disjoint sum of binary triples and triangle pairs, not an unrestricted resource automaton; `Graph.part`, `Graph.arc_total`, `Graph.arc_asymm`, `Graph.resource_legal_iff`, the graph/resource step correspondences and `Graph.labelled_equivalence` establish actual oriented complete multipartite adjacency and path equivalence. Finally `Graph.USlide` literally replaces one occupied vertex by a fresh out-neighbor and requires legal cliques. `Graph.liftUSlide` and `Graph.liftUPath` track unlabelled paths; `Graph.range_potential` proves permutation-invariant rank sum using nodup lists, and `Graph.equal_potential_indexed` excludes identity changes. The final theorem is
+
+```lean
+theorem multipartite_reduction_unlabelled {I : Layout e t} {X Y : G e t → Source}
+    (hx : I.ports.machine.validS X) (hy : I.ports.machine.validS Y) :
+    Reach (USlide I) (Occupied (canonical I X)) (Occupied (canonical I Y)) ↔
+      Reach I.ports.machine.sstep X Y
+```
+
+The layout assumes within-gadget port injectivity, and allows arbitrary coincidences across gadgets; the restricted source link construction satisfies injectivity and the two-incidence bound. Source relation permits stutters, harmless for reachability. This verifies arbitrary finite e,t and all interleavings, including literal unlabelled cliques.
+
+## Priority and remaining review
+
+Independent search on 2026-12-14 of the exact directed clique TS and complete-multipartite complexity terms returned Hoang's September 3 open question, adjacent variants, and no earlier solution. Direct DOI PDF/screenshot access was unsuccessful; publisher-indexed full text includes exact definitions, Proposition 3.1, and Section 5. The Bonsma–Cereceda author-version §3.2 was independently read in indexed text, including both degree restrictions and the PSPACE-hardness assertion. Scoped CLEAR, not exhaustive novelty certification. Await a second distinct nonauthor ACCEPT on the same proof blob before internally promoting; cograph verified record is separate and unchanged.
