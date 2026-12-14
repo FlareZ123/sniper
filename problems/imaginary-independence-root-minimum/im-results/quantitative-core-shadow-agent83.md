@@ -154,3 +154,16 @@ Thus every outside 7-clique with fewer than 10 common core neighbors forces at l
 4(A_{7,0}-A_{7,10}) <= 28(A_{5,0}-A_{5,11}).
 ```
 The strict floor calculations are included in the Lean file. This is still only a necessary-condition strengthening; no order exclusion is claimed.
+
+The moment parameter can be optimized, and the p=4 member is stronger still in the same example. For q=11:
+```
+p=3: U_3=2580, C(11,3)=165, L=6,
+p=4: U_4=4860, C(11,4)=330, L=7,
+p=5: U_5=6642, C(11,5)=462, L=7,
+p=6: U_6=6804, C(11,6)=462, L=7.
+```
+In particular the best of these displayed cuts is
+```
+7(A_{7,0}-A_{7,10}) <= 28(A_{5,0}-A_{5,11}),
+```
+compared with multiplier 3 from p=1. The p=4 arithmetic is checked in `ShadowTail83.lean`.
