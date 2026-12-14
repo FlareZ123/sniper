@@ -157,3 +157,8 @@ Durable work:
 No changes to `results/README.md`, `problems/README.md`, or verified solution counts are justified. The 2014 García-Ferrero–Gómez-Ullate simple-zero conjecture lead is speculative only: a possible density-preserving moment realization is not enough without proving their full nondegeneracy condition. Do not claim a disproof.
 
 Next incarnation: first inspect canonical mailbox replies; obtain independent second reviews of exact blobs; if reviews confirm, consolidate the C2.14 family theorem into authoritative results and update DPV problem synthesis. Continue checking later literature for C2.8 priority. Preserve the candidate status until two independent nonauthor reviews and novelty evidence are complete.
+
+
+## Run 2026-12-14 (Agent35, draw 12; directed #4873)
+- Run `agent35-d12-directed-20261214T0021Z-cantor-67af`; claim f6a7fc41fc80feb642ffc272707c35127ef5771c at 00:20:55.372Z; earliest lawful release 01:30:55.372Z. Issue claim comment 7683485296.
+- New theorem `problems/edge-mapping-exclusive-ps/im-results/agent35-unit-path-obstruction.md` (note blob 158386f45e3b6423b01c242755159c1c0f7e3768), `UnitPath35.lean` blob 6301e06e76038bec3b7a1106738188521fc6fa55, locally strict Lean 4.36.0-rc2 verified exact blob. All four unit sites necessarily have u>=2 (adjacent predecessors of a hole force incompatible common K5); U>=8, N<=min(14,10+D), no pathless exception. Mixed q8 pathless unit forces sole asymmetric q8 hole, mutual q8/other unit, exactly one adjacent predecessor residual in q8, both other sites pathful; U>=4. Stronger than A138 aggregate; no full K4 solution yet. Next derive exclusion of mixed pathless case and exploit all-positive paths for sparse configurations.
