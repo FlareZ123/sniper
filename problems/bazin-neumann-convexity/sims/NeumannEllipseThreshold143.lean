@@ -16,7 +16,7 @@ theorem ellipse4_displacement_squared_bound :
 theorem ellipse4_chord_cosine_squared_bound :
     (65:Rat)^2 / (5 * ((63:Rat)^2 + (64:Rat)^2)) < ((1:Rat)/3)^2 := by grind
 
-theorem ellipse4_jensen_ratio_bound :
+theorem ellipse4_jensen_constant_bound :
     ((17:Rat)/25)^2 < (8:Rat)/17 := by grind
 
 /-- The sharper chord estimate leaves a strict rational scalar gap. -/
@@ -53,7 +53,7 @@ theorem cosine_bound_all_x (x : Rat) (hx : (36:Rat) <= x) :
 #print axioms ellipse4_beta_squared_bound
 #print axioms ellipse4_displacement_squared_bound
 #print axioms ellipse4_chord_cosine_squared_bound
-#print axioms ellipse4_jensen_ratio_bound
+#print axioms ellipse4_jensen_constant_bound
 #print axioms ellipse4_refined_numeric_gap
 #print axioms ellipse4_refined_three_normal_contradiction
 #print axioms cosine_bound_all_x
