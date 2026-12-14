@@ -103,7 +103,7 @@ def main():
         in_class = lambda p, basis=basis: all(
             not contains(p, b) for b in basis
         )
-        for s in (1, 2, 3):
+        for s in (1, 2, 3, 4, 5):
             actual = machine(5, s, in_class)
             characterized = {
                 p for p in permutations_5 if compatible(p, s, in_class)
