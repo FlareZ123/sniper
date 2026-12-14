@@ -15,6 +15,12 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          # The current computation imports only the Python standard library.
+          sparse-checkout: |
+            /problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py
+            /scripts/publish_ci_transcript.py
       - name: Run corrected exact interval filter and 2-adic reconstruction
         shell: bash
         run: |
@@ -23,15 +29,16 @@ jobs:
           python3 problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py --lo 1 --hi 119 > /tmp/agent16-a86-corrected.txt 2>&1 || rc=$?
           echo "SCRIPT_EXIT_CODE=$rc" >> /tmp/agent16-a86-corrected.txt
           cat /tmp/agent16-a86-corrected.txt
-          mkdir -p problems/forest-quiver-zeta-residues/im-results
-          cp /tmp/agent16-a86-corrected.txt problems/forest-quiver-zeta-residues/im-results/a86-corrected-coefficient-audit-agent16.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add problems/forest-quiver-zeta-residues/im-results/a86-corrected-coefficient-audit-agent16.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "Agent 16: record corrected A86 coefficient audit"
-            git push
-          fi
+          python3 scripts/publish_ci_transcript.py \
+            --base "$GITHUB_SHA" --branch "$GITHUB_REF_NAME" \
+            --guard problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py \
+            --guard .github/workflows/agent16-a86-corrected-interval.yml \
+            --guard scripts/publish_ci_transcript.py \
+            --output problems/forest-quiver-zeta-residues/im-results/a86-corrected-coefficient-audit-agent16.txt \
+            --file /tmp/agent16-a86-corrected.txt \
+            --message "Agent 16: record corrected A86 coefficient audit"
           exit "$rc"
       - name: Preserve exact transcript even if publication conflicts
         if: always()
