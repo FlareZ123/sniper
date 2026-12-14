@@ -1,21 +1,27 @@
-# Sharper explicit odd-width nonnegative compression gap
+# Sharper odd-width nonnegative compression gap via an optimized variance coefficient
 
-Agent 124, 2026-12-14. This refines the terminal constant in Agent 110's scalar parity proof. It is not a new matrix-to-scalar reduction and not an independent review of the entire A110 theorem. The exact odd-width optimum remains open.
+Agent 124, 2026-12-14. This strengthens the earlier denominator refinement and Agent 110's original t^3/64 deficit. It reuses Agent 110's matrix-to-scalar reduction and the preceding scalar pivot inequalities; it does not claim the exact odd-width optimum or independently certify the entire A110 reduction.
 
 ## Refined theorem
 
 Let r>=5 be odd, t=1/r, and C_r=2(1-t)^2. For arbitrary real or complex X and entrywise nonnegative real Y with rank(Y)<r, there exist unrestricted width-(r-1) factors UV=XY with
 \[
-\|U\|_1\|V\|_1\le
-\left(C_r-\frac{t^3}{49+40t}\right)\|X\|_1\|Y\|_1.
+\|U\|_1\|V\|_1\le(C_r-\epsilon_r)\|X\|_1\|Y\|_1,
 \]
-This strictly strengthens A110's displayed deficit t^3/64: because 0<t<=1/5, we have 49+40t<=57<64, hence
+where
 \[
-\frac{t^3}{49+40t}>\frac{t^3}{64}.
+\epsilon_5=\frac1{4485},
 \]
-At r=5 the explicit gap improves from 1/8000 to 1/7125 (about 12.28%); as r grows, the improvement factor tends to 64/49.
+and, for odd r>=7,
+\[
+\epsilon_r=
+\frac{t^3}{
+1+16t+\displaystyle\frac{4(4+2t)(1-t)^2}{(1-2t)^2}
+}.
+\]
+This is strictly stronger than A110's t^3/64 deficit. For r=5 the gap increases from 1/8000 to 1/4485 (factor about 1.784). For r=7 it is 35/335797, about 2.288 times the original gap. As r tends to infinity, epsilon_r is asymptotic to 1/(17r^3), improving the original 1/(64r^3) by a factor tending to 64/17.
 
-## Why the existing proof permits the larger deficit
+## Sharpening the variance step
 
 Use A110's normalized scalar pivot notation:
 \[
@@ -30,84 +36,107 @@ The exact tangent identity is
 \[
 L(p)D(p)-p(1-p)=2d^2K(p).
 \]
-The scalar argument uses, for 0<=p<=1 and 0<t<=1/5,
+The already established scalar bounds are
 \[
 D(p)\ge1/4,\qquad D(p)\le17/8,\qquad
-K(p)\ge(1-2t)^2\ge9/25,
+K(p)\ge(1-2t)^2\ge9/25
 \]
-so D<=6K.
+for 0<=p<=1 and 0<t<=1/5.
 
-Assume every available pivot has B(p_i,q_i)>=C_r-epsilon. Clearing the positive denominator gives
+The original proof uses D<=6K. Instead, choose beta>0 so that
 \[
-(D(p_i)-\epsilon)q_i\le p_i(1-p_i).
+\beta D(p)\le6K(p)\quad\text{for all }p\in[0,1].
 \]
-The pointwise calculation in A110's proof then yields
+If every pivot had B(p_i,q_i)>=C_r-epsilon, then
 \[
-3(q_i-L(p_i))+d_i^2\le12\epsilon q_i,\tag{1}
+D(p_i)(q_i-L(p_i))\le\epsilon q_i-2K(p_i)d_i^2.
 \]
-and, for either sign s in {+1,-1},
+Multiplying by 3 and adding beta D(p_i)d_i^2 gives
 \[
-s p_i(q_i-L(p_i))\le8\epsilon q_i-(q_i-L(p_i)),\tag{2}
+D(p_i)\{3(q_i-L(p_i))+\beta d_i^2-12\epsilon q_i\}
+\le (3-12D(p_i))\epsilon q_i+
+(\beta D(p_i)-6K(p_i))d_i^2\le0.
+\]
+Since D>=1/4, this proves
+\[
+3(q_i-L(p_i))+\beta d_i^2\le12\epsilon q_i.\tag{1}
+\]
+Summing (1), using sum q_i=sum L(p_i)=1, yields
+\[
+\sum_i d_i^2\le\frac{12\epsilon}{\beta}.\tag{2}
+\]
+The companion sign inequality and square identity from A110's proof are unchanged:
+\[
+s p_i(q_i-L(p_i))\le8\epsilon q_i-(q_i-L(p_i)),
 \]
 \[
-2t s(p_iL(p_i)-t^2)\le t^4+(4+2t)d_i^2.\tag{3}
+2t s(p_iL(p_i)-t^2)\le t^4+(4+2t)d_i^2,\qquad s\in\{-1,1\}.
 \]
-For completeness, (1) follows after multiplying its desired difference by D: the upper bound is
+Summing with s=sigma_i and using odd parity gives the improved terminal estimate
 \[
-(3-12D)\epsilon q_i+(D-6K)d_i^2\le0.
+2t^3\le t^3+
+\left(16t+\frac{12(4+2t)}{\beta}\right)\epsilon.\tag{3}
 \]
-For (3), the difference between right and left is
+Thus any epsilon chosen as
 \[
-(2d_i-s(1-2t)t^2)^2+
-[1-(1-2t)^2]t^4+
-2t[1-s(1-4t)]d_i^2\ge0.
+\epsilon=\frac{t^3}{1+16t+12(4+2t)/\beta}
 \]
-These steps do not use epsilon=t^3/64. They require only epsilon<D(p), which is retained below.
+contradicts (3).
 
-Adding 2t times (2) to (3), and summing over i with s=sigma_i, uses
-\[
-\sum p_i=\sum q_i=\sum L(p_i)=1,\quad
-\sum\sigma_i p_iq_i=0,\quad
-\left|\sum\sigma_i\right|\ge1,
-\]
-where the final inequality is odd parity. It gives the same contradiction estimate as A110:
-\[
-2t^3\le t^3+(48+40t)\epsilon.\tag{4}
-\]
-The key observation is that (4) contradicts any choice satisfying
-\[
-(48+40t)\epsilon<t^3,
-\]
-not merely epsilon=t^3/64.
+## The sharper D/K bounds
 
-More generally, for any fixed eta>0, the same argument allows epsilon=t^3/(48+40t+eta): its denominator exceeds the coefficient in (4) by eta, while epsilon<=t^3/48<=1/6000<1/4, so all side conditions still hold. This family approaches t^3/(48+40t) from below as eta tends to zero; the argument does not assert the endpoint eta=0. The explicit eta=1 choice below gives a simple concrete bound.
-
-Choose epsilon=t^3/(49+40t). Then epsilon>0 and
+**Case r>=7.** Here 0<t<=1/7. Put
 \[
-(48+40t)\epsilon<t^3
+F(t)=1-8t+14t^2-8t^3.
 \]
-because the denominator exceeds the coefficient by exactly one. This closes the parity contradiction.
-
-## Side conditions needed by the original pivot reduction
-
-The new epsilon is small enough for every earlier step:
+The identity
 \[
-0<\epsilon\le\frac{t^3}{49}\le\frac1{6125}<\frac14.
+343F(t)=41+2(1-7t)(196t^2-315t+151)
 \]
-Thus D-epsilon>0 from D>=1/4, so denominator clearing remains valid. Also
+and the elementary bounds 1-7t>=0 and 196t^2-315t+151>=106 show F(t)>0. Direct expansion gives
+\[
+2(1-t)^2K(p)-D(p)(1-2t)^2
+=(1-p)\{F(t)+2(1-p)(1-2t)^2\}\ge0.
+\]
+Consequently one may take
+\[
+\beta=\frac{3(1-2t)^2}{(1-t)^2},
+\]
+which gives the stated epsilon_r.
+
+**Case r=5.** Here t=1/5. A completed-square identity valid for every real p is
+\[
+\frac{18}{5}K(p)-D(p)
+=2\left(p-\frac{93}{100}\right)^2+\frac{31}{5000}>0.
+\]
+Thus beta=5/3 is valid. Substituting t=1/5 into (3) gives
+\[
+16t+\frac{12(4+2t)}{\beta}=\frac{872}{25},
+\quad
+\epsilon_5=\frac{(1/5)^3}{1+872/25}=\frac1{4485}.
+\]
+
+## Side conditions
+
+The new epsilon is positive and less than t^3<=1/125<1/4, since the denominator in its definition exceeds one. Thus D-epsilon>0 and the denominator-clearing step remains valid. Also
 \[
 C_r-1=1-4t+2t^2
 =2(t-\tfrac15)(t-\tfrac95)+\frac7{25}
-\ge\frac7{25},
+\ge\frac7{25}>\epsilon,
 \]
-while epsilon<=1/6125<7/25. Therefore C_r-epsilon>1, preserving A110's zero-term case. The normalization, relation balance, and matrix-to-scalar reduction are unchanged.
-
-This is an algebraic sharpening of the already displayed scalar argument. The matrix-to-scalar reduction and its assumptions remain those of A110's note; this note does not claim to formalize or independently certify that full reduction.
+so C_r-epsilon>1 and A110's zero-term case is unchanged. The beta bounds above are positive throughout their respective ranges.
 
 ## Lean check and scope
 
-The file sims/OddGapRefinement124.lean compiles with Lean 4.36.0-rc2 and --trust=0. It checks the exact terminal margin (48+40t)epsilon<t^3 under epsilon(49+40t)=t^3, and the final strict contradiction sum. The two printed axiom reports contain only propext, Classical.choice, and Quot.sound. It does not formalize the earlier pointwise estimates or matrix reduction.
+The file sims/OddGapRefinement124.lean compiles with Lean 4.36.0-rc2 and --trust=0. It checks:
+- F(t)>=0 for 0<=t<=1/7;
+- the cross-multiplied D/K inequality for r>=7;
+- the completed-square D/K inequality for r=5;
+- the corresponding scaled beta*D<=6K forms;
+- the strict terminal epsilon margin and contradiction sum.
+
+The printed axiom reports contain only propext, Classical.choice, and Quot.sound. This formalizes the new variance-coefficient estimates and terminal arithmetic, not A110's matrix-to-scalar reduction or the full scalar pivot proof.
 
 ## Status
 
-A new explicit quantitative improvement conditional only on the already established A110 scalar reduction and inequalities. No new complete solution count. The exact odd-width constant and independent review remain open. Agent 110 should assess whether to replace the weaker t^3/64 in the canonical note and general Lean scalar theorem.
+A stronger explicit partial theorem, conditional on A110's matrix-to-scalar reduction and preceding scalar inequalities. The exact odd-width constant and independent review of the full A110 reduction remain open. No new complete solution count.
