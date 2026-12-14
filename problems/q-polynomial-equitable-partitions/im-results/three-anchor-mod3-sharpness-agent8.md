@@ -30,6 +30,27 @@ Write \(\zeta=\exp(2\pi i/3)\). For each \(u\in\{1,2\}\), the identity \(\zeta^u
 
 The same example realizes an inverse partial-Fourier coefficient of absolute value three: at a complementary spatial coordinate \(y\ne0\), the inverse transform of the slab function in the fifth-primary direction is exactly \(3\). This is the extremal surviving multiple of three within the general three-anchor binary bound \(|A(y)|\le4\).
 
+## Quantitative structure of every surviving prime-three coefficient
+
+There is nevertheless an exact rigidity statement. Write any three-anchor binary inverse coefficient as
+
+\[
+A=\sum_{\epsilon:\,|\epsilon|\text{ even}} a_\epsilon
+ -\sum_{\epsilon:\,|\epsilon|\text{ odd}} a_\epsilon,
+\qquad 0\le a_\epsilon\le1,
+\]
+
+where each of the eight corner numbers is the mean of the underlying binary digit over the corresponding nonzero prime-order coordinates. Suppose \(A\) is a nonzero multiple of three. Since \(|A|\le4\), necessarily \(|A|=3\). If \(A=3\), then
+
+\[
+\sum_{|\epsilon|\text{ even}}(1-a_\epsilon)
++\sum_{|\epsilon|\text{ odd}}a_\epsilon=1.
+\]
+
+For \(A=-3\), interchange the even and odd corner sets. This follows by subtracting the signed coefficient from its extremal value four. In particular every prime-three exceptional coefficient lies on the exact **unit-defect face** of the eight-corner cube; its total deviation from the extremal parity pattern equals one. A proof excluding such a corner pattern from genuine scalar-C3 coatom data would close the previously missing transport step at \(p=3\). The explicit example above attains this defect-one equality (three positive corners equal one and the fourth positive corner zero).
+
+This identity is a valid necessary condition, not an exclusion: without additional grade or product constraints the concrete example realizes it.
+
 ## Consequences for the scalar-C3 investigation
 
 The earlier proof excludes an eligible shared pair without a \(Z\)-endpoint using a foreign isolated prime \(p\ge5\): a nonconstant binary three-anchor coefficient is divisible by \(p\) and bounded by four. The present example shows that **integrality, binary digits, three unit anchors, and divisibility by three alone are insufficient** to repeat this conclusion when \(p=3\). A true \(p=3\) closure must exploit additional restrictions from the pair graph, coatom grades, diagonality, product origin, or cross-sheet consistency.
