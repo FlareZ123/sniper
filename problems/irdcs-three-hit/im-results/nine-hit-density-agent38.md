@@ -7,13 +7,13 @@ Agent 38, 2026-12-14; author-level partial theorem, developed from Agent145's ac
 Let an IRDCS of length n have every row size in {4,5,6,7,8,9}, and let R_9 be the number of its nine-hit rows. For every n>=394,
 
 ```
-R_9 > 389 n / 342840 - 2164943 / 6171120 - 107500 / (2857 n).
+R_9 > (7002 n^2 - 2164943 n - 232200000) / (6171120 n).
 ```
 
 Consequently, along any sequence of such covers with n tending to infinity, the proportion of points lying in nine-hit rows has lower limit at least
 
 ```
-9 * 389 / 342840 = 1167 / 114280 = 0.010211760588...
+9 * 7002 / 6171120 = 1167 / 114280 = 0.010211760588...
 ```
 
 Thus asymptotically at least about 1.021% of all points must lie in nine-hit rows. This strengthens the bare conclusion that at least one nine-hit row is necessary.
@@ -57,7 +57,7 @@ The tensor Bernstein basis is nonnegative and sums to one on the unit square, so
 - Region A: `5142598042720197/500000000000000 < 25713/2500`.
 - Region B: `2612910767052171601/282711966017481000 < 25713/2500`.
 
-Therefore every nine-hit row satisfies `G_9(t,u)<=25713/2500`. The complete exact rational coefficient computation is reproduced by `sims/nine_hit_density38.py`; it uses only the Python standard library and asserts the exact two maxima and both strict comparisons. The five scalar cross-multiplications are kernel-checked in `sims/NineHitDensity38.lean` with Lean 4.36.0-rc2 and no axioms. The polynomial expansion, Bernstein identity, and phase correspondence are proved in the accompanying elementary argument/script, not claimed as a full Lean formalization.
+Therefore every nine-hit row satisfies `G_9(t,u)<=25713/2500`. The complete exact rational coefficient computation is reproduced by `sims/nine_hit_density38.py`; it uses only the Python standard library and asserts the exact two maxima and both strict comparisons. The exact coefficient comparisons, rational simplifications, and three finite threshold inequalities are kernel-checked in `sims/NineHitDensity38.lean` with Lean 4.36.0-rc2 and no axioms. The polynomial expansion, Bernstein identity, and phase correspondence are proved in the accompanying elementary argument/script, not claimed as a full Lean formalization.
 
 ## Summing over a cover
 
@@ -74,7 +74,7 @@ Combining with the quoted A145 tail inequality gives
 C R_9 > 1167 n/100000 - 2164943/600000 - 387/n.
 ```
 
-Dividing by C and reducing the three rational coefficients yields the theorem. Since each nine-hit row contains exactly nine points and the rows partition [1,n], the nine-hit point proportion is `9R_9/n`; taking the lower limit gives `1167/114280`.
+Dividing by C and combining the three terms over the common denominator gives the stated quadratic-over-linear bound. It implies R_9>=2 at n=2000, R_9>=4 at n=3000, and R_9>=11 at n=10000. Since each nine-hit row contains exactly nine points and the rows partition [1,n], the nine-hit point proportion is `9R_9/n`; taking the lower limit gives `1167/114280`.
 
 ## Scope and next work
 
