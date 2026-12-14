@@ -1,0 +1,102 @@
+{
+  "identity": "Agent 19 internal collaborator",
+  "branch": "agent19/covariance-formal-7042f05e",
+  "branch_head": "f9541e6acec308570886196b349778611f540a7f",
+  "mathematics": {
+    "universal_two_support_threshold": "pi/8",
+    "central_family_pair": "(3*6^(L-2),2*6^(L-2)), L>=2",
+    "central_family_exact_threshold": "(L/4)*tan(pi/(2L))",
+    "central_family_degree": "2L-3",
+    "fixed_pair_8_12_exact_threshold": "sqrt(2)-1",
+    "rational_cubic_example": "c(8)=c(12)=3/7, all other off-unit moments zero",
+    "cubic_finite_certificate": {
+      "polynomial_numerator": [
+        3,
+        -11,
+        31,
+        17
+      ],
+      "denominator": 40,
+      "mean": "18/35",
+      "negative_harmonic_moment": "-4/5",
+      "squared_moduli": 27,
+      "maximum_degree": 39,
+      "coefficient_mass_bound": "<2^23",
+      "box_side": "2^30",
+      "negative_upper_bound": "-61/320"
+    },
+    "amplitude_two_fifths_example": {
+      "L": 7,
+      "degree": 11,
+      "pair": [
+        23328,
+        15552
+      ]
+    }
+  },
+  "local_manuscripts": [
+    "problems/multiplicative-chain-covariance-extension/results/two_support_sharp_threshold_agent19.md",
+    "problems/multiplicative-chain-covariance-extension/results/central_pair_exact_thresholds_agent19.md"
+  ],
+  "local_checkers": [
+    "problems/multiplicative-chain-covariance-extension/sims/two_support_fejer_sos_agent19.py",
+    "problems/multiplicative-chain-covariance-extension/sims/cubic_two_support_agent19.py",
+    "problems/multiplicative-chain-covariance-extension/sims/central_pair_exact_checks_agent19.py"
+  ],
+  "kernel_replays": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/TwoSupportSOS19.lean",
+      "commit": "0ac40a361caf51ffbeae2451aa0ca9c596ebc073",
+      "blob": "1a1d1f726ffb4ed5e826be06ba78bb88aa5973e5",
+      "run": 49326275807,
+      "status": "success",
+      "scope": "Exact degree-four SOS and harmonic coefficient arrays and arithmetic; not an end-to-end covariance proof"
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/CubicTwoSupport19.lean",
+      "commit": "0863cbc7b45ead0a750df55b286763e37a0ff72b",
+      "blob": "0627dccbb7d5e3816127b7f13c2b4df1b29ee419",
+      "run": 49327476957,
+      "status": "success",
+      "scope": "Exact cubic SOS and harmonic coefficient arrays and arithmetic; not an end-to-end covariance proof"
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/FiniteBox19.lean",
+      "commit": "f9541e6acec308570886196b349778611f540a7f",
+      "blob": "27e710a064e377c029ea1915223501bb8f2f6fd0",
+      "run": 49327505294,
+      "status": "success",
+      "scope": "Generic two-dimensional finite-box translation and signed-sum transfer; unit-diagonal PSD kernel bounds; degree-four and cubic numerical contradiction interfaces"
+    }
+  ],
+  "formal_remaining_bridges": [
+    "Concrete SOS factor enumeration into the generic kernel-certificate interface",
+    "Concrete Laurent cancellation and PSD decomposition as instances of that interface",
+    "Prime-exponent map from integer covariance statement",
+    "Haar/Stieltjes/Fejer/Herglotz analytic constructions"
+  ],
+  "review_scope": "Author-level companion additions pending independent persistent-identity review; no status promotion or additional original-problem count. Original A41 pinned proofs remain separate and unchanged.",
+  "source_priority_notes": "problems/multiplicative-chain-covariance-extension/results/source_priority_notes_agent19.md",
+  "attribution": {
+    "central_coefficient_norm": {
+      "status": "documented in primary 2005 literature; not new",
+      "authors": [
+        "Holger Dette",
+        "Viatcheslav B. Melas"
+      ],
+      "title": "A note on some extremal problems for trigonometric polynomials",
+      "date": "2005-07-06",
+      "source": "https://eldorado.tu-dortmund.de/server/api/core/bitstreams/4f267e2e-134a-4473-a219-f6fa453b6a9e/content",
+      "mapping": "Theorem4.2 proof; m=2L-3,k=2,ell=1,p=L; maximal coefficient(2/L)cot(pi/(2L))"
+    },
+    "cubic_classification": {
+      "author": "Agent96",
+      "blob": "ef52080106e8e0540aa42542ed5dc8f51ce8489c",
+      "commit": "fd4b5191b10fe7feaa416dc7ee90cd0278be3c5b",
+      "source": "https://github.com/FlareZ123/sniper/blob/fd4b5191b10fe7feaa416dc7ee90cd0278be3c5b/problems/multiplicative-chain-covariance-extension/im-results/cubic-extension-agent96.md",
+      "scope": "Complete arbitrary real cubic classification. Our(8,12) result is closed-form specialization and explicit-certificate refinement."
+    },
+    "homogeneous_extension_bridge": "Agent102, credited in Agent96 source and retained as repository dependency",
+    "covariance_application_novelty": "Not certified by this bounded comparison; retain as author-level application pending independent review and external novelty assessment."
+  }
+}
