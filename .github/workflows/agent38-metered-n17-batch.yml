@@ -33,6 +33,10 @@ jobs:
         with:
           sparse-checkout: problems/metered-permutation-invariance/sims/meter16_agent43.cpp
           sparse-checkout-cone-mode: false
+      - name: Install Boost multiprecision headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev
       - name: Exact source and compile
         run: |
           set -euo pipefail
