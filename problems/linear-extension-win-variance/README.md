@@ -16,17 +16,17 @@ Equality iff no incomparable element is comparable with any element strictly com
 
 The former dossier conjecture W≥12V/n is **false**: a 3-chain plus 16 isolated elements, marked at the middle chain element, has W=10,V=16 and nW/V=95/8. [Lean scalar and finite certificate](sims/AK11.lean) checks 969 uniform triples, the strict counterexample and polynomial optimization identities (four strict reports; two axiom-free and two standard-only). Analytic probability and optimization are proved in the manuscript, not kernel formalized.
 
-For n≥2 let c_n=min(nW/V) over marked n-element posets with V>0. Exactly c_n=12n/(n−1) for 2≤n≤7. For n≥7, s=√(n+2),
+For n≥2 let c_n=min(nW/V) over marked n-element posets with V>0. Exactly c_n=12n/(n−1) for 2≤n≤8 (the n=8 equality is from A52's exact census). For n≥7, s=√(n+2),
 \[
 8n/(s-1)^2\le c_n\le
 \min_{3\le t\le n+1,\ t\ {\rm odd}}8nt/[(t-1)(s^2-t)].
 \]
 The lower bound is attained exactly when n+2 is an odd square, by a separated comparable block of size s−2 with its mark at central rank and an arbitrary unrelated poset. Thus c_n=8+16/√(n+2)+8/(n+2)+O(n^{-3/2}); the exact finite optimum at the other orders remains open as a companion.
 
-## Exact finite census (preserved)
+## Exact finite census and independent reconstruction
 
-The initial [exact scan](im-results/finite-scan.json) and [reproducer](sims/finite_scan_win_variance.py) covered every transitive forward mask through six vertices: 2,7,40,357,4824 masks for n=2,3,4,5,6. The minima 24,18,16,15,72/5 agree with the theorem. The original positive slack for 12 on these finite instances does not support a universal 12.
+The initial [exact scan](im-results/finite-scan.json) and [reproducer](sims/finite_scan_win_variance.py) covered every transitive forward mask through six vertices: 2,7,40,357,4824 masks for n=2,3,4,5,6. The minima 24,18,16,15,72/5 agree with the theorem. The original positive slack for 12 on these finite instances does not support a universal 12. The Python scan's slack bookkeeping minimized only among within-poset ratio minimizers; the independent all-mark [ideal-path DP](sims/window_dp52.cpp) reproduces the reported minima and extends the census to n=8 ([exact output](sims/window_dp52-n8.txt)): 2,902,130 forward posets and 23,109,686 marks for n=2–8, checking the complete cleared inequality. At n=7,8 the exact minima are 14,96/7 and the slack minima 8/7,9/8. All minima are attained by the antichain.
 
 ## Remaining work
 
-Independent review of the discrete finite-size refinement and the reconstructed analytic proof; priority check for the discrete optimal constant and finite envelope (targeted search did not find an earlier explicit statement, not a claim of exhaustive novelty). Direct external blueprint and PDF screenshot access failed; indexed source and proof reports were available. Determine the exact c_n for other n, or prove that a separated balanced comparable block always minimizes the ratio. No new complete-original result record.
+A52 [independent mathematical ACCEPT and alternate reconstruction](im-results/sharp-window-variance-agent52.md) of A11 blob 8c4068517b0988686a0573e7fa3fe41464eb89df: explicit piecewise-affine FKG transport, shorter ordinary-survival moment route to constant 8, and full bounded-support proof with log/logistic variables. A52's [four Lean arithmetic checks](sims/WinVariance52.lean) replayed successfully; the analytic steps are written proofs. Second independent review if useful; priority check for the discrete optimal constant and finite envelope (targeted search did not find an earlier explicit statement, not a claim of exhaustive novelty). Direct external blueprint and PDF screenshot access failed; indexed source and proof reports were available. Determine the exact c_n for other n, or prove that a separated balanced comparable block always minimizes the ratio. No new complete-original result record.

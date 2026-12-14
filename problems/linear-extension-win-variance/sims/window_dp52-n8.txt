@@ -1,0 +1,7 @@
+2 posets=2 marks=4 nonconstant=2 min_ratio=24/1 min_slack12=3/2 ratio_mark=0 ratio_pred=0,0, slack_mark=0 slack_pred=0,0,
+3 posets=7 marks=21 nonconstant=16 min_ratio=18/1 min_slack12=4/3 ratio_mark=0 ratio_pred=0,0,0, slack_mark=0 slack_pred=0,0,0,
+4 posets=40 marks=160 nonconstant=142 min_ratio=16/1 min_slack12=5/4 ratio_mark=0 ratio_pred=0,0,0,0, slack_mark=0 slack_pred=0,0,0,0,
+5 posets=357 marks=1785 nonconstant=1687 min_ratio=15/1 min_slack12=6/5 ratio_mark=0 ratio_pred=0,0,0,0,0, slack_mark=0 slack_pred=0,0,0,0,0,
+6 posets=4824 marks=28944 nonconstant=28122 min_ratio=72/5 min_slack12=7/6 ratio_mark=0 ratio_pred=0,0,0,0,0,0, slack_mark=0 slack_pred=0,0,0,0,0,0,
+7 posets=96428 marks=674996 nonconstant=664425 min_ratio=14/1 min_slack12=8/7 ratio_mark=0 ratio_pred=0,0,0,0,0,0,0, slack_mark=0 slack_pred=0,0,0,0,0,0,0,
+8 posets=2800472 marks=22403776 nonconstant=22199284 min_ratio=96/7 min_slack12=9/8 ratio_mark=0 ratio_pred=0,0,0,0,0,0,0,0, slack_mark=0 slack_pred=0,0,0,0,0,0,0,0,
