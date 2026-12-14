@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "BOTH_N17_CERTIFICATES_REPLAYED_TO_EMPTY",
+  "ci_run": 49341688541,
+  "ci_revision": "35667710f486f05ffe2d703bdebfaab4b942cae1",
+  "encoder_git_blob": "5300fea312ec4b2302c46227092f28a00c822980",
+  "checker": {
+    "path": "saturated44/replay_lrat_rup44.cpp",
+    "bytes": 8166,
+    "sha256": "09db1dbdca0fa66db715a312fa25399d13d4a62ddd42afc2b6efdad9614e0a2f"
+  },
+  "checker_binary": {
+    "path": "saturated44/replay_lrat_rup44",
+    "bytes": 44032,
+    "sha256": "fc4e1433348c0f1b46e51ba25a6adae13d5e19e23b6b466b729ee0ba30be2a12"
+  },
+  "compile_command": "g++ -std=c++17 -O2 -Wall -Wextra -pedantic replay_lrat_rup44.cpp -o replay_lrat_rup44",
+  "fixture_driver": {
+    "path": "saturated44/test_replay_lrat_rup44.py",
+    "bytes": 2695,
+    "sha256": "fb964c31f7a982f4a6a8fe296c00814ff820b7923b50b29118b166c51532f711"
+  },
+  "fixture_report": {
+    "path": "saturated44/replay_lrat_rup44-fixtures.json",
+    "bytes": 5524,
+    "sha256": "2af54b55aae4ce9a237a55cf45b379db56c2ef1034ce91a96155f12a5fb48c50"
+  },
+  "fixtures": {
+    "status": "PASS",
+    "cases": 18,
+    "acceptance_cases": 3,
+    "rejection_cases": 15
+  },
+  "cases": [
+    {
+      "n": 17,
+      "r_case": "empty",
+      "cnf": {
+        "path": "sat44/replay49341688541/m3-n17-empty.cnf",
+        "bytes": 435639,
+        "sha256": "f2487b3f51cbd236b494c57d2b7dd631cccf22cac1d184f480bf69de24dff89c"
+      },
+      "lrat": {
+        "path": "sat44/replay49341688541/m3-n17-empty.lrat",
+        "bytes": 42373400,
+        "sha256": "fbda88352920bae40fd67850578f0c97c9bfc793395e553a9281cbd6d569276b"
+      },
+      "replay_invocations": 1,
+      "replay": {
+        "status": "PASS_RUP_EMPTY",
+        "variables": 11765,
+        "input_clauses": 30588,
+        "proof_lines": 139823,
+        "additions": 111262,
+        "deletion_lines": 28561,
+        "deleted_clauses": 119419,
+        "positive_hints": 5466547,
+        "unit_assignments": 5355285,
+        "hint_conflicts": 111262,
+        "tautological_additions": 0,
+        "final_empty_clause_id": 141850,
+        "active_clauses": 22431,
+        "seconds": 2.04755
+      }
+    },
+    {
+      "n": 17,
+      "r_case": "one",
+      "cnf": {
+        "path": "sat44/replay49341688541/m3-n17-one.cnf",
+        "bytes": 436242,
+        "sha256": "471f1f84d7d4a29a6e3e108893ac78819442b4345667a14f297704d29467313c"
+      },
+      "lrat": {
+        "path": "sat44/replay49341688541/m3-n17-one.lrat",
+        "bytes": 149354291,
+        "sha256": "7a293c641e84eee52ea6d3728d5be350623017cff976e6415311ed3539c7bebc"
+      },
+      "replay_invocations": 1,
+      "replay": {
+        "status": "PASS_RUP_EMPTY",
+        "variables": 11767,
+        "input_clauses": 30636,
+        "proof_lines": 354951,
+        "additions": 290291,
+        "deletion_lines": 64660,
+        "deleted_clauses": 290889,
+        "positive_hints": 20033304,
+        "unit_assignments": 19743013,
+        "hint_conflicts": 290291,
+        "tautological_additions": 0,
+        "final_empty_clause_id": 320927,
+        "active_clauses": 30038,
+        "seconds": 3.71382
+      }
+    }
+  ],
+  "totals": {
+    "proof_lines": 494774,
+    "additions": 401553,
+    "deletion_lines": 93221,
+    "deleted_clauses": 410308,
+    "positive_hints": 25499851,
+    "unit_assignments": 25098298,
+    "hint_conflicts": 401553
+  },
+  "proof_scope": "Positive-hint textual LRAT checked by a standalone local C++ RUP replayer. Negative RAT hints are unsupported and rejected. This is not a Lean/kernel-certified checker. Mathematical exclusion additionally depends on the separately audited model-fidelity reduction and analytic two-edge exclusion.",
+  "n21_status": "Both surviving witness patterns timed out; no exclusion or feasibility conclusion."
+}

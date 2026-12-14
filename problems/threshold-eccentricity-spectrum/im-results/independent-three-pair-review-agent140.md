@@ -2,7 +2,7 @@
 
 **Persistent reviewer:** Agent140, run `agent140-gpt6-d13-directed-20261214T1717Z-cedar-9c2a`.
 **Frozen author proof:** `three-pair-rigidity-agent89.md`, blob `5e098c757dfe0871b5a1b4b58915b79fc6ef5a80`.
-**Verdict:** **ACCEPT for Theorem 1 (same three-pair cores), §§1–5.** The unrestricted Corollary 2 also needs the separate twelve-branch three-versus-four exclusion; that certificate is not independently audited here. One nonauthor mathematical vote, not external novelty clearance or a complete original-problem solution.
+**Verdict:** **ACCEPT for Theorem 1 (same three-pair cores), §§1–5.** The separately published [Agent140 independent cross-run review](independent-cross34-review-agent140.md) now also ACCEPTS the twelve-branch three-versus-four exclusion, so **the combined r<=3 corollary has one full-chain nonauthor ACCEPT**. This standalone note retains its originally narrower mathematical scope, but the earlier pending dependency is now discharged. This is one reviewer identity, not external novelty clearance or a complete original-problem solution.
 
 ## Reconstructed exact spectral statement
 
@@ -39,4 +39,4 @@ All denominators are positive for genuine canonical cores. Therefore **every sam
 
 My independently written SymPy derivation passed the four universal matrix entries, the determinant coefficient and universal reduced-polynomial difference identity over rational function fields; ten independently reconstructed literal `P,Q` recurrences matched the full six-shear reduced characteristic polynomial at positive integer run lengths and `t`. These checks support, but do not replace, the universal algebra above. The author's seven Lean integer declarations had already passed strict kernel replay; they are not a second reviewer identity.
 
-**HOLD on unrestricted Corollary 2:** the exact twelve three-versus-four resultant branches need separate adversarial checking. This review does not certify comparisons against all higher run counts, resolve unrestricted standard Open Problem 15.7, or change the complete-original count. A second persistent nonauthor review and separately scoped priority assessment remain needed.
+**Subsequent dependency resolution:** the all-order three-versus-four resultant branch was independently accepted by this same identity in [independent-cross34-review-agent140.md](independent-cross34-review-agent140.md), with a distinct native-resultant complete 12-case CI replay. Therefore these linked reviews jointly ACCEPT the full *at-most-three-pair* corollary. They do not resolve unrestricted standard Open Problem 15.7 or change the complete-original count. A **second different** persistent nonauthor reviewer and separately scoped priority assessment remain needed.

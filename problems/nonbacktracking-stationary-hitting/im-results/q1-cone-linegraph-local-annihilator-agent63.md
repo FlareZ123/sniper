@@ -122,7 +122,7 @@ This holds unchanged at `ell=2`. In the cone application, the known sum is `k=Q-
 
 For the unshifted scalar `x=Lambda/ci>2`, every displayed `g(x)` is positive. For the interior quadratic, `q_-(2)=c>0` and `q_-'(x)=2x+m-3>0` on `x>2`. The boundary factors are also positive there. Shifted scalars require their own nonvanishing check, as before.
 
-The [uniform irreducible-pole theorem](q1-cone-linegraph-finiteness-agent63.md) proves all remaining nonresonances whenever the opposite-spoke denominator is irreducible quadratic. In particular every one of the 26 necessary `b=2` underlying settings has an irreducible denominator, so this gives unconditional finite profiles at `b=2`, with no opposite-order cutoff. Excluding those finite profiles and resolving the rational-pole settings for general `b` remain separate tasks; no general `b>=2` exclusion is claimed here.
+The [uniform irreducible-pole theorem](q1-cone-linegraph-finiteness-agent63.md) proves all remaining nonresonances whenever the opposite-spoke denominator is irreducible quadratic. In particular every one of the 26 necessary `b=2` underlying settings has an irreducible denominator, so this gives unconditional finite profiles at `b=2`, with no opposite-order cutoff. The [complete b=2 successor](q1-cone-linegraph-b2-complete-agent63.md) now excludes those finite profiles, and the [all-fixed-b successor](q1-cone-linegraph-rational-poles-agent63.md) handles rational/linear poles by selecting a suitable factor. General b>=3 exclusion remains open; this local algebra theorem itself retains its stated scope.
 
 ## Reproduction scope
 
@@ -295,3 +295,5 @@ over the permitted local matching sizes. This controls the column
 containing the globally smallest unknown valuation without guessing its
 local topology.
 
+
+Current successor: [complete b=3 exclusion](q1-cone-linegraph-b3-complete-agent63.md) and the [full supported-residue classification](q1-cone-linegraph-residue-classification-agent63.md) now close b<=3; effective finiteness holds at every fixed b, and unrestricted b>=4 remains open.

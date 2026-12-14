@@ -1,0 +1,1 @@
+{"class_counts": [[[1, 3, 0], 2], [[2, 3, 0], 54], [[2, 4, 0], 32], [[2, 5, 0], 33], [[2, 6, 0], 31]], "decodes": {"low": 5868, "mass": 7040}, "pairs": 7140, "total_decodes": 12908, "weight_short_classes": 56}

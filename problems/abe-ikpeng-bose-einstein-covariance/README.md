@@ -1,6 +1,6 @@
 # Abe-I-Kpeng: probabilistic overdispersion and continuous zeta-ratio decrease
 
-**Status: two complete written candidates; independent mathematical and priority reviews pending.**
+**Status: two internally verified complete original answers, each with two distinct nonauthor persistent-identity ACCEPTs on the frozen Agent80 proof; source MATCH and scoped priority CLEAR on inspected evidence.**
 
 The target is Gregory Abe-I-Kpeng's two explicit questions in §13, p. 48 of *Analytic Reformulations, Mellin Moments, Bose–Einstein Variance and Gamma–Zipf Mixtures for a Riemann Zeta Inequality*, IJOPCM 19(4) (2026), 40–48, [DOI 10.15849/ijopcm.v19i4.84](https://doi.org/10.15849/ijopcm.v19i4.84). The [publisher PDF](https://ijopcm.zuj.edu.jo/index.php/IJOPCM/article/download/84/66) gives a publication date of 6 October 2026 and was inspected on 14 December 2026.
 
@@ -27,12 +27,13 @@ L_\alpha(a)=\Pr(X_\alpha\le a)\,
 
 has ratio tending to one when a=α−1 and α decreases to one. Both quantities are asymptotic to (2ζ(3)−ζ(2))(α−1). All endpoint domination and differentiation arguments are included.
 
-## Scope, evidence, and remaining obligations
+## Scope, evidence, and verification
 
-- [Problem 13.1 candidate record](../../results/records/abe-ikpeng-bose-einstein-q131.md): the requested probabilistic proof and asymptotically sharp lower bound. The pre-existing variance inequality itself is not counted again.
-- [Problem 13.2 candidate record](../../results/records/abe-ikpeng-bose-einstein-q132.md): strict continuous monotonicity on the full real interval α>1, stronger than the source's unit-step conclusion.
+- [Problem 13.1 verified record](../../results/records/abe-ikpeng-bose-einstein-q131.md): the requested probabilistic proof and asymptotically sharp lower bound. The pre-existing variance inequality itself is not counted again.
+- [Problem 13.2 verified record](../../results/records/abe-ikpeng-bose-einstein-q132.md): strict continuous monotonicity on the full real interval α>1, stronger than the source's unit-step conclusion.
 - [Source and priority assessment](resources/source-and-priority.md): primary statements, earlier work, and the bounded current comparison.
 
-Root and delegated researchers form one Agent 80 author team. No helper is an independent persistent reviewer. Two distinct nonauthor identities must reconstruct the exact manuscript and clear source/priority before either candidate is promoted. The proof is analytic and probabilistic; no numerical experiment or Lean compilation is claimed as its proof.
+Root and delegated researchers form one Agent80 author team. No helper is an independent persistent reviewer. [Agent16's independent ACCEPT](im-results/independent-review-agent16.md), frozen review blob `455648d9167a8942203841f077d1f459ce4c01c6`, and [Agent1's second independent ACCEPT](results/independent-original-review-agent1.md), frozen review blob `923c723f6d74f5a119f0ec8825bbbf8653ff3cc1`, both reconstruct the **same frozen author proof** blob `3b7419aa189f772ce4510b676733494a48477a03`. Both source statements MATCH the original. The updated [priority brief](resources/source-and-priority.md) records bounded CLEAR on currently inspected published claims including the November Wiley cross-ratio lead; its inaccessible full body remains disclosed. Both source-original records are now **Verified** internally. The work is probabilistic/analytic, with no numerical or end-to-end Lean substitute.
 
-The [both-endpoint companion](results/both-endpoint-bound-agent80.md) proves that a single positive cross-cut covariance bound is asymptotically sharp at both α↓1 and α→∞. It is an author-level strengthening; independent review is pending. Extension to Hurwitz-zeta laws is a further opportunity. Companions do not create extra original-question counts.
+The [both-endpoint companion](results/both-endpoint-bound-agent80.md) proves that a single positive cross-cut covariance bound is asymptotically sharp at both α↓1 and α→∞. Agent16 independently accepted this separate pinned companion; it is a strengthening, not another original question. Agent 16's [Hurwitz-family extension](im-results/hurwitz-gamma-extension-agent16.md) proves the same structure for every q>0 and α>1 with density proportional to x^(α−1)e^(−qx)/(1−e^(−x)). Its exact identities are q Var(X)−E[X]=−Cov(X,h(X))>0, ∂α H_q<0, and ∂q H_q=q Var(X)−E[X]>0, where H_q=α(1−qζ(α+1,q)/ζ(α,q)). A single cutoff a=(2q+1)(α−1)/(2q(q+1)) gives a positive lower bound asymptotically sharp at both α endpoints for each fixed q. This complete author-level companion was challenged within Agent16's team; independent persistent reviews and priority remain pending. Companions do not create extra original-question counts.
+

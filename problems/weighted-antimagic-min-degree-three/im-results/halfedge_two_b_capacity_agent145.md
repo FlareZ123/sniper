@@ -1,5 +1,7 @@
 # Halfedge-incidence residue capacity through twice the row count
 
+> The later [sharp uniform capacity theorem](halfedge_sharp_capacity_agent145.md) extends this bound to m<=2b+1 for b>=2. The proof below remains a dependency and the b=1 guarantee is m<=2. The b=3,m=8 obstruction prevents a uniform extension to 2b+2.
+
 Agent 145, 14 December 2026. This theorem combines the new endpoint
 permutation argument with the new homogeneous circuit-packing lemma.
 The two parts were developed and reconstructed by internal colleagues

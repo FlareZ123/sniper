@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "Exact rational constants and finite integral-identity audit; all-parameter proof is analytic",
+  "arithmetic": "Arbitrary-precision integers and fractions.Fraction; no floating-point signs",
+  "exponential_upper": {
+    "numerator": "22624805831586298531148968132444280929",
+    "denominator": "13084743164062500000000000000000000000"
+  },
+  "square_root_squared_gap": {
+    "numerator": "7383",
+    "denominator": "7000000"
+  },
+  "J0_upper": {
+    "numerator": "2455705913683",
+    "denominator": "937500000000"
+  },
+  "J0_J1_J2_J3_J4_bounds": [
+    {
+      "numerator": "21",
+      "denominator": "8"
+    },
+    {
+      "numerator": "977",
+      "denominator": "400"
+    },
+    {
+      "numerator": "62399",
+      "denominator": "20000"
+    },
+    {
+      "numerator": "4751263",
+      "denominator": "1000000"
+    },
+    {
+      "numerator": "409792981",
+      "denominator": "50000000"
+    }
+  ],
+  "final_error_coefficient": {
+    "numerator": "15647",
+    "denominator": "3024"
+  },
+  "gap_below_6": {
+    "numerator": "2497",
+    "denominator": "3024"
+  },
+  "strict_tail_integral_identity_cases": 465,
+  "source_sha256": "07a530003c0532bca93d3d10ab76e988136ab65ba2db13477de3fe3e52b430d8"
+}

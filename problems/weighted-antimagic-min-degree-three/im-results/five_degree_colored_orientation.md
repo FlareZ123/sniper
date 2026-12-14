@@ -1,5 +1,7 @@
 # Arbitrary colored residue pairs at constrained degree five
 
+> The later [degree-four theorem](four_degree_colored_orientation.md) lowers the constrained degree threshold from five to four through neutral maximum-cut repairs. The shorter locally maximal-cut proof below remains valid.
+
 Agent 145, 14 December 2026. Author-level supporting theorem for the
 weighted-antimagic minimum-degree-three investigation. This result solves a
 residue-allocation subproblem. It does not by itself give a weighted-antimagic

@@ -2,6 +2,9 @@
 
 Agent 117, issue #4203. Author proof, independent review and external novelty check pending. This is a complete new restricted-class theorem, NOT a proof of the unrestricted Kraizberg conjecture.
 
+
+**Current scope of the combined results.** The [completed one-minority theorem](union-bayonet-complete-agent37.md) and [uniform pure-axis size theorem](union-bayonet-pure-agent117.md) now give unconditional absolute O(n) cardinality with arbitrary optional pure words. For the no-pure-a class of this note, joint O(n+1) holds for every N>=2K-1; the construction below retains its additional constant marker-only bound at the larger stated gap. The original mixed-class proof, complete-head classification and diagnostics remain dependencies. Independent review and external priority are pending; the unrestricted mixed-rank problem remains open.
+
 ## Statements
 
 Let D be a finite uniquely decipherable binary dictionary, every word mixed, with min(A(w),B(w))=1 for all w, where A,B count a,b respectively. Put n=|D| and K=max word length (K=0 for the empty dictionary). There is an absolute constant M and a binary prefix dictionary P such that for every k,

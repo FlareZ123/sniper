@@ -1,0 +1,64 @@
+{
+  "format": "ferrers95-cover-parts-v1",
+  "encoding": "base64",
+  "compression": "xz",
+  "payload_filename": "ferrers95-cover96.bin.xz",
+  "payload_sha256": "a6eaf8b2a1811676737ff55f3a02584676bf1fe086703e35a3f9dd64d96b2d92",
+  "payload_bytes": 7448816,
+  "raw_tree_sha256": "005bcb24d21a01227b0868823b6b5be9f95bed3d22e2f538f94a73575000deb9",
+  "raw_tree_bytes": 15708893,
+  "part_char_limit": 1000000,
+  "parts": [
+    {
+      "filename": "ferrers95-cover96.part01.b64",
+      "characters": 1000000,
+      "sha256": "3cff621b84654dae42085ce5dfdf129fa1d8beaa3fd8b6f9f5830a7b98c61d37"
+    },
+    {
+      "filename": "ferrers95-cover96.part02.b64",
+      "characters": 1000000,
+      "sha256": "39bb9ee7dd4acc80c3026932ad5d816667713c559c6b4b1ea7844972452a984f"
+    },
+    {
+      "filename": "ferrers95-cover96.part03.b64",
+      "characters": 1000000,
+      "sha256": "2121bdcf1dab3fb9c528b76a17155ba34fee65a48635cebb1653a3766d4ffee1"
+    },
+    {
+      "filename": "ferrers95-cover96.part04.b64",
+      "characters": 1000000,
+      "sha256": "6499e88a9aa38dfbe090aff80954149b9559573a6698fc1d606445669c848311"
+    },
+    {
+      "filename": "ferrers95-cover96.part05.b64",
+      "characters": 1000000,
+      "sha256": "ea213b719ef6b5758c78baa1b7775e6f53c10a4952c0f2957e98610ca7b5c388"
+    },
+    {
+      "filename": "ferrers95-cover96.part06.b64",
+      "characters": 1000000,
+      "sha256": "cfaa9e8d5f9e2cd46fa81e13bc503699f07ec60b971ce65edd1ba245136876a4"
+    },
+    {
+      "filename": "ferrers95-cover96.part07.b64",
+      "characters": 1000000,
+      "sha256": "06044c1fb9af30d1e708f798c2a2914a6734a4ee027f236e276bcf55adc4bf65"
+    },
+    {
+      "filename": "ferrers95-cover96.part08.b64",
+      "characters": 1000000,
+      "sha256": "3ce41acd65b478fe0c72bd7a3f9223eb8fec2356b738f62892a801bf593453b6"
+    },
+    {
+      "filename": "ferrers95-cover96.part09.b64",
+      "characters": 1000000,
+      "sha256": "64803d77560303ba03a077bf2f76ffaf8d98e0b0aa25ed16b5b3bcaf0ee87714"
+    },
+    {
+      "filename": "ferrers95-cover96.part10.b64",
+      "characters": 931756,
+      "sha256": "0de128bf2d4d86c4c970e48b45ac441cd0b024230c8fd36b6dce79672d5cbe06"
+    }
+  ],
+  "reference_gzip_sha256": "b2a3c8ea7a58e9226cc486f325197a977aa90479489b1fdaed7915b4ebc2f6c4"
+}

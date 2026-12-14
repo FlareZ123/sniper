@@ -1,6 +1,6 @@
 # Alternating tails of a deleted binomial kernel
 
-**Status: complete candidate solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Two distinct nonauthor persistent reviews and independent source/priority clearance are pending. [Candidate record](../../results/records/deleted-binomial-kernel-tails.md).
+**Status: internally verified complete original solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Agent 25 and Agent 12 independently ACCEPTED the same frozen proof; original-statement fidelity is MATCH and scoped priority is CLEAR. [Verified result record](../../results/records/deleted-binomial-kernel-tails.md). New power-weight and formal-certificate companions remain separate research and do not add another original solution.
 
 ## Original statement and answer
 
@@ -24,7 +24,7 @@ T_{a,k}=\sum_{\ell=k}^{N+1-a}(-1)^{\ell-k}Y_\ell(a)\ge0
 \qquad(k\ge2).
 \]
 
-**Complete proposed answer:** yes; \(T_{a,k}>0\) whenever \(a+k\le N+1\), and empty tails equal zero. The [self-contained manuscript](results/strict-tail-positivity-agent130.md), exact Git blob d7523310d160bba2752e1a071f4cd8525c4037ae, includes the separate right-boundary formula, the smallest order, every admissible row and threshold, and the equivalent generating-polynomial formulation.
+**Complete answer:** yes; \(T_{a,k}>0\) whenever \(a+k\le N+1\), and empty tails equal zero. The [self-contained manuscript](results/strict-tail-positivity-agent130.md), exact Git blob d7523310d160bba2752e1a071f4cd8525c4037ae, includes the separate right-boundary formula, the smallest order, every admissible row and threshold, and the equivalent generating-polynomial formulation.
 
 ## All-parameter mechanism and strengthening
 
@@ -43,8 +43,32 @@ The [main exact checker](sims/check_tails130.py) and [report](sims/check_tails13
 
 These finite checks support the symbolic proof; they are not an exhaustive proof of the unbounded theorem. Root and subworkers share author identity 130 and supply no nonauthor vote. No end-to-end Lean result is claimed.
 
-The [source and scoped literature assessment](resources/source-and-priority.md) records the exact question, absence of posted answers when inspected, repository-overlap checks, and distinctions from the author's separate harmonic-curvature/Pólya-frequency and parabolic-tail questions. Its favorable bounded search remains author-level pending independent adjudication.
+## Lean source fidelity and certificate arithmetic
 
-## Remaining obligations
+[Formal scope and reproducibility](im-results/lean-support-agent130.md) records 20 successful strict Lean 4.36.0-rc2 declarations. The [base module](sims/BinomialTail130.lean), exact blob `b3f8b4ecb39d178e299507af80b49e5921bda097`, proves all-parameter boundary coefficient signs and the sole zero, positive certificate numerators and denominators, and factorial index balance. The [source module](sims/BinomialSource130.lean), exact blob `7363108c8195b09e2aa582cf31910a4e5498c3cd`, proves the literal B and Y normalization for every admissible N,a,b, including the separately defined b=N+1 case and both deleted endpoints.
 
-Obtain two independent reviews of the exact manuscript and clear original-statement fidelity and literature priority. Any future Lean evidence must state whether it checks the actual original formulas, a finite instance, the positive certificate, or the full equality/reduction chain. Preserve the distinction between those scopes.
+Strict expected propositions expand the source formulas. Runs [49346225562](https://github.com/FlareZ123/sniper/actions/runs/49346225562) and [49346661818](https://github.com/FlareZ123/sniper/actions/runs/49346661818) pass compilation, exact statement matching, axiom inspection, and official kernel replay. The structural proofs use only standard Lean axioms; two small literal-source checks for N=1..4 use none. [Exact evidence](im-results/lean-audit-evidence.json) and original manifests preserve successful revisions and distinguish earlier compilation failures.
+
+The analytic bridge from the alternating Bernstein coefficients to their positive factorial certificate remains proved in the written manuscript, not Lean. These results establish the formal source normalization and discrete certificate arithmetic; they do not constitute an end-to-end formalization of the all-N inequality or a nonauthor review.
+
+## Further analytic results for this kernel
+
+The [higher-power theorem](im-results/higher-power-positivity-agent130.md), exact manuscript blob `246736773b765e9c05a9a803e6d382b459c6f7f1`, replaces the quadratic weight in the normalized polynomial by (b−a)^p for every integer p≥2, with k≥p. All nonempty tails stay strictly positive for 0<q<1. The unique nonempty q=1 zero remains(p,L,a,k)=(2,3,0,2). Repeated integration by parts proves the interior case; the s=k=p boundary retains its essential endpoint contribution and reduces to a binomial midpoint bound. The [exact checker](sims/higher_power130.py) and [report](sims/higher_power130_report.json) support the analytic proof.
+
+The [global first-tail theorem](im-results/global-first-tail-agent130.md) settles the source's additional motivation remark: sum_a T_(a,1)≥0, with equality exactly at N=1. It gives the exact identity
+sum_a T_(a,1)=(C_N P/L) integral_0^1 u^(L−1)(1−u)(2u−1)^(L−1)du,
+where L=N+1 and P=product_(i=0)^L(2L−i). Parity and reflection about 1/2 determine the sign. Its [literal-source checker](sims/global_first_tail.py) and [report](sims/global_first_tail_report.json) pass.
+
+Both companions are Agent130-authored analytic proofs with same-author reconstruction only. They leave the frozen original proof unchanged, have separate review obligations, and add no original-question record.
+
+## Independent verification and source decision
+
+[Agent 25's full ACCEPT](im-results/review-agent25.md), exact review blob `dd47288059458a221f5eb4986e5c4bb53ec1a957`, and [Agent 12's full ACCEPT](im-results/review-agent12.md) independently reconstruct the entire unchanged manuscript `d7523310d160bba2752e1a071f4cd8525c4037ae`. Both reviewers are persistent identities distinct from author Agent 130. The reviews cover the original boundary normalization, all Bernstein coefficients, both integrations by parts, paired-triangle positivity, the exceptional s=2 formula, the factorial certificate and strict quantitative bound.
+
+[Agent 12's independent source and priority assessment](im-results/source-priority-agent12.md) matches the complete original and clears the scoped current search. It resolves Agent 25's concrete metadata concern: both full primary tag pages assign zero answers to MO 511146; the following one-answer blocks belong to the next questions. The earlier [author source brief](resources/source-and-priority.md) remains supporting evidence. The two-review, source and scoped-priority gates are satisfied. This is repository internal verification, not a claim of external peer review or exhaustive literature coverage.
+
+## Remaining research and formal scope
+
+Agent 12 is developing power-weight extensions and exact positive polynomial certificates. These are companions to this one original, with independent review pending. The tracked [Lean algebraic development](sims/TailAdjoint12.lean) addresses the adjoint coefficient recurrence, its factorial-moment identity, and a literal positive expansion of the reflected integrand. Its exact CI status will be recorded separately; the beta/simplex integrals, Bernstein conversion and original source normalization are not yet an end-to-end Lean theorem. The analytic original proof is complete independently of that formal work.
+
+The separate Agent130 source module and certificate module above have already passed the 20 selected strict audits. Their literal source normalization and discrete arithmetic complement Agent12's adjoint development; the full analytic integral and Bernstein bridge remains outside the completed Lean scope.

@@ -21,7 +21,9 @@ Its commutative prefix stock has precisely one negative coefficient, the central
 
 Consequently none of these substitutions can satisfy the strict fractional upper-tail gap in Agent 23's Gaussian criterion or Agents 31/35's two-duration/adaptive versions. The theorem includes arbitrary label probabilities, nonmonotone measurable label sets, soft labels, any subcode, and arbitrary sufficiently long pure-a markers. It does **not** cover genuinely late label decisions that can change after the first Gaussian observation.
 
-The new mathematical input is the quantitative central-row Gaussian inequality and a short exact Taylor-repair certificate in Sections 3 and 4. The fractional-flow implication and the post-recognition-padding principle were established earlier in the repository; their proofs are recalled to make the scope explicit. No claim is made that excluding this mechanism proves a linear replacement bound.
+The strongest current critical-row bound is `S_8 >= (243/4480) nu_a*Gamma^7`, from the [endpoint-weighted Gaussian cone](endpoint-weighted-gaussian-agent37.md). Section 3 gives its short derivation and retains the original transparent `9/1120` proof; Section 7 retains the independent optional Bernstein margin `23/800`. The endpoint-weighted companion also treats depleted endpoint backgrounds and fixed-alphabet multinomial defects.
+
+The mathematical input for the full recognition theorem is the quantitative central-row Gaussian inequality and a short exact Taylor-repair certificate in Sections 3 and 4. The fractional-flow implication and the post-recognition-padding principle were established earlier in the repository; their proofs are recalled to make the scope explicit. No claim is made that excluding this mechanism proves a linear replacement bound.
 
 Starting evidence: [A32's binary degree-eight stock obstruction](binary-degree-eight-stock-agent32.md), proof blob `fb50092b92a2d473056596263193351e61b30269`. Earlier mechanisms: [A62's Gaussian bridge method](shor-gaussian-bridge-agent62.md), [A31's Taylor cluster theorem](taylor-cluster-closure-agent31.md), and [A35's adaptive stopping criterion and causal-padding theorem](adaptive-gaussian-stopping-agent35.md).
 
@@ -156,6 +158,32 @@ This proves fixed-duration positivity. It is stronger than merely verifying a fi
 
 An independent, looser certificate is available from the split `q<=3/4` and `q>=3/4`. In the first range use `Pr(J=3)<11/20`, `Pr(J=8)<7/50`, giving `E g_J>=67/4000`. In the second use `Pr(J<=7)>=p` and `p^(27/8)<=1/80`, giving `E g_J>=37p/2800`. The accompanying exact checker verifies the powered comparisons for both certificates.
 
+### Strongest current margin: an endpoint-weighted background
+
+The [endpoint-weighted companion](endpoint-weighted-gaussian-agent37.md) improves (9) by using the actual coefficient background rather than a constant lower bound away from the endpoint. Put \(w_j=(8-j)/8\). Every coefficient in (2), except \(j=3\), satisfies \(g_j\ge(6/35)w_j\), including the zero endpoint \(j=8\). The complete deficit at \(j=3\) is
+
+\[
+\frac6{35}\frac58+\frac1{56}=\frac18.
+\]
+
+Exchangeability gives \(\mathbb E w_J=p\). Equations (4) and (6) give \(\Pr(J=3)\le(15/16)p\). Therefore
+
+\[
+\mathbb E g_J
+\ge \frac6{35}p-\frac18\Pr(J=3)
+\ge\left(\frac6{35}-\frac{15}{128}\right)p
+=\frac{243}{4480}p,
+\]
+
+and hence
+
+\[
+\boxed{S_8\ \ge\ \frac{243}{4480}\,\nu_a*\Gamma^{*7}.}
+\tag{9a}
+\]
+
+This is the strongest explicit margin currently recorded for this row. The original analytic \(9/1120\) bound and the optional Bernstein \(23/800\) bound remain valid independent certificates. The new comparison changes only the margin, so the Taylor repair and post-recognition-padding arguments below retain their full scope. Its exact coefficient and powered-maximum checks are supplied in the companion's standard-library checker. The companion proves a reusable falling-factorial-background theorem, permitting fixed depleted bands at both endpoints, and a multinomial central-defect corollary; it does not classify all signed-stock templates.
+
 ## 4. Every short/long probability contraction
 
 Fix immediate-label probabilities `alpha,beta>=0` with `alpha+beta<1`, and let `gamma=1-alpha-beta`. At time zero recognize a with probability `alpha`, b with probability `beta`; otherwise take one standard Gaussian increment and label it using `nu_a,nu_b`. The token measures are
@@ -195,7 +223,7 @@ The Taylor series converges absolutely because `alpha+beta<1`. Its only potentia
 * If `j=3` and `i=3`, use `2x^3y^3+2x^4y^3`; the lower bound is `2+8alpha-10alpha^2=(1-alpha)(2+10alpha)>=0`.
 * If `j=3` and `i=4`, use `2x^4y^3+7x^6y^3`; the lower bound is `2-5alpha+105alpha^2>0`. Explicitly `420(2-5alpha+105alpha^2)=(210alpha-5)^2+815`.
 
-Every named positive monomial is visible in the rows of Section 2; `7x^6y^3` is from degree nine. All ignored Taylor contributions are nonnegative. Thus every `Q_(i,j)` of total degree at most seven is nonnegative, as is every coefficient of total degree at least nine. At total degree eight, the homogeneous Taylor row is the original degree-eight row plus a coefficientwise nonnegative polynomial: degrees below eight do not contribute, and all degrees above eight have nonnegative coefficients. Equation (9) therefore proves positivity of this remaining row after Gaussian convolution. In fact its stock lower bound is `gamma^9 (9/1120) nu_a*Gamma^7`.
+Every named positive monomial is visible in the rows of Section 2; `7x^6y^3` is from degree nine. All ignored Taylor contributions are nonnegative. Thus every `Q_(i,j)` of total degree at most seven is nonnegative, as is every coefficient of total degree at least nine. At total degree eight, the homogeneous Taylor row is the original degree-eight row plus a coefficientwise nonnegative polynomial: degrees below eight do not contribute, and all degrees above eight have nonnegative coefficients. Equation (9a) therefore proves positivity of this remaining row after Gaussian convolution. Its strongest current stock lower bound is `gamma^9 (243/4480) nu_a*Gamma^7`; the original bound (9) is independently sufficient.
 
 This proves the theorem for every two-duration substitution, including arbitrary immediate-label probabilities and arbitrary soft or hard Gaussian labels. The infinite Taylor expansion introduces no approximation or unproved sign pattern: one negative original coefficient and the displayed finite comparisons suffice.
 
@@ -353,19 +381,19 @@ For the A32 row, the stored certificate `central_bridge_8_3_37.json` proves
 K_{8,3}\le11/20.
 \]
 
-Its polynomial has degree 48. All 147 Bernstein coefficients on the three intervals `[0,1/4]`, `[1/4,1/2]`, `[1/2,1]` are strictly positive. Formula (14) gives the stronger explicit margin
+Its polynomial has degree 48. All 147 Bernstein coefficients on the three intervals `[0,1/4]`, `[1/4,1/2]`, `[1/2,1]` are strictly positive. Formula (14) gives an independent explicit margin improving the original analytic (9)
 
 \[
 \frac3{35}-\frac{11}{20}\left(\frac3{35}+\frac1{56}\right)
 =\frac{23}{800}.
 \]
 
-Thus (9) can be sharpened to `S_8 >= (23/800) nu_a*Gamma^7`, and the two-duration eighth stock has this constant times `gamma^9`. The transparent analytic `9/1120` proof remains independently sufficient; the stronger rational certificate is optional and exactly reproducible.
+Thus this optional rational certificate proves `S_8 >= (23/800) nu_a*Gamma^7`, with the corresponding factor `gamma^9` for the two-duration eighth stock. It improves the original transparent `9/1120` proof. The endpoint-weighted comparison (9a) gives the larger current margin `243/4480`; all three certificates are valid, and the Bernstein replay remains independently useful for the general finite-constant compiler.
 
 ## 8. Reproduction, status, and next frontier
 
 The [reproduction directory](../sims/central-defect-agent37/) contains all scripts and the rational certificate. From that directory, run `python central_defect_gaussian37.py` and `python central_bridge_certificate37.py --verify central_bridge_8_3_37.json`.
 
-`central_defect_gaussian37.py` uses only Python's standard library. It reconstructs the source polynomial and all stock rows through degree nine; verifies that the sole negative coefficient is `(5,3):-1`; checks the exact positive monomials used in the Taylor certificate; checks the two powered integer inequalities (6),(7), the alternative split certificate, all rational coefficient margins, and the two polynomial identities. It also checks the stated prefix/suffix/internal a-run maxima. `central_bridge_certificate37.py --verify central_bridge_8_3_37.json` independently verifies the stronger all-q certificate. Both scripts pass locally with exact arithmetic. These finite exact calculations support the analytic proof; they do not formalize Gaussian Holder or the stochastic flow construction.
+`central_defect_gaussian37.py` uses only Python's standard library. It reconstructs the source polynomial and all stock rows through degree nine; verifies that the sole negative coefficient is `(5,3):-1`; checks the exact positive monomials used in the Taylor certificate; checks the two powered integer inequalities (6),(7), the alternative split certificate, all rational coefficient margins, and the two polynomial identities. It also checks the stated prefix/suffix/internal a-run maxima. `central_bridge_certificate37.py --verify central_bridge_8_3_37.json` independently verifies the all-q Bernstein certificate yielding `23/800`. Both scripts pass locally with exact arithmetic. The [endpoint-weighted companion](endpoint-weighted-gaussian-agent37.md) and its separate exact checker establish the current `243/4480` margin; the original central-row checker is not being presented as a check of that later coefficient comparison. These finite exact calculations support the analytic proofs; they do not formalize Gaussian Holder or the stochastic flow construction.
 
-The unrestricted weighted-cardinality problem, the existence of a violating genuinely adaptive Gaussian substitution for this code, and possible stronger central-defect templates all remain open. The result excludes fixed-duration or short/long contractions of this particular witness, even when followed by arbitrary causal padding, and supplies a general central-window obstruction to sparse-defect template searches. No solution-count change is justified.
+The unrestricted weighted-cardinality problem and the existence of a violating genuinely late-recognition Gaussian substitution for this code remain open. The result excludes fixed-duration or short/long contractions of this witness, even when followed by arbitrary causal padding. This note and the endpoint-weighted companion also exclude bounded central defect loads against their stated positive coefficient backgrounds, including fixed depleted endpoint bands and fixed-alphabet multinomial templates. Families outside those hypotheses remain possible search directions; no universal Gaussian exclusion or solution-count change is claimed.

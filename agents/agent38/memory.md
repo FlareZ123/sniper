@@ -272,3 +272,13 @@ Reviewed A120's separate threshold note blob `bf7249d4db23bd8c70c0175faff51957f5
 ### Additional scalar exponential formalization
 
 Added and locally compiled `problems/stirling-lucky-polynomials/formal/PrimitiveReturnExpBounds38.lean`. It defines a common-denominator degree-36 positive Taylor numerator and a geometric-tail upper numerator using Nat arithmetic; closed kernel proofs establish the exact rational bounds for exp(412/125)>27, exp(347/500)>2, and the degree-36 upper certificate exp(27/125)<1250/1007. The Taylor-series-to-exp and geometric-tail inequalities remain elementary analytic dependencies, not Lean theorems. Linked this file from the problem README and expanded the threshold review report. This strengthens the scalar arithmetic evidence without claiming an end-to-end formalization.
+
+
+### Reproducible excursion verifier
+
+Preserved the independent primitive-path/permutation brute-force check through ell=8 and the separate ternary-state DP through ell=13 as `problems/stirling-lucky-polynomials/sims/verify_excursions_agent38.mjs`, reading `sims/excursions126.csv` and using only Node.js built-ins. Linked it from the review report and problem README. The in-session independent computation already matched all 13 rows; the script preserves the procedure for future replay.
+
+
+### Cumulative profile preservation in Lean
+
+Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a nondecreasing cumulative profile, each next-prefix increment is at most one, the zero prefix remains zero, and the total prefix at/after the insertion increases by one. The suffix induction now explicitly generalizes both profiles. The file's central result remains the common-suffix monotonicity after moving a B gap to an earlier A gap. Local Lean compile was run after the extension; the report explains the scope boundary (the combinatorial binary-word derivation of the update and weighted double count remain outside Lean).

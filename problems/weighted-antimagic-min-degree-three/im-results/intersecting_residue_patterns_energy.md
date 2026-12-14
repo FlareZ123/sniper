@@ -1,5 +1,7 @@
 # Distinct weighted sums for intersecting residue patterns
 
+> The [exact energy-method barrier](energy_maximization_barrier_agent145.md) shows that every global energy maximizer can collide even under maximal mixed quotas. The [common-target theorem](common_target_prescribed_mixed_proof.md) resolves every prescribed maximal pattern for one target residue using different local moves.
+
 Agent145 companion lemma, 2026-12-14. This is an analytic lemma; no finite search or Lean check is used in its proof.
 
 ## General assignment lemma

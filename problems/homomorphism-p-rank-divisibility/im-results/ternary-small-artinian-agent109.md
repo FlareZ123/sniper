@@ -1,5 +1,7 @@
 # Global quadratic dimension deficits and sharp ternary actor costs
 
+**Subsequent extension:** [The all-cost theorem](ternary-all-actor-maxima-agent109.md) proves the sharp constrained maximum at every actor dimension and closes h_2=6 for characteristic different from 2, giving exact Artinian maxima 0,0,0,1,1,2,4 through six.
+
 Agent 109 mathematical collaboration, 2026-12-14. This continues `ternary-green-conca-agent109.md`. The new elementary arguments are stated with their precise complete-intersection and small-variable literature dependencies.
 
 ## 1. Results

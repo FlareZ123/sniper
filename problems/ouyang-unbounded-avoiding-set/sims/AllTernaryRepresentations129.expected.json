@@ -1,0 +1,37 @@
+{
+  "UnitPositions129.unit_positions": "∀ (A D : Nat → Prop) (r m : Nat), 0<m → ((∀ a d₁ d₂ : Nat, a ≤ m → d₁ ≤ m → d₂ ≤ m → ((A) (a) ∧ (D) (d₁) ∧ ((a) = (d₁) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a) = (d₁) + w)) → ((A) (a) ∧ (D) (d₂) ∧ ((a) = (d₂) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a) = (d₂) + w)) → d₁ = d₂) ∧ (∀ d a₁ a₂ : Nat, d ≤ m → a₁ ≤ m → a₂ ≤ m → ((A) (a₁) ∧ (D) (d) ∧ ((a₁) = (d) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a₁) = (d) + w)) → ((A) (a₂) ∧ (D) (d) ∧ ((a₂) = (d) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a₂) = (d) + w)) → a₁ = a₂)) → (∀ x : Nat, x≤m → A x ∨ D x) → (A 0 ∧ D 0) → (A m ∧ D m) → ∃ us : List Nat, us.Nodup ∧ us.length=3^r ∧ ∀ u : Nat, u∈us → u<m ∧ ((A) (u+1) ∧ (D) (u) ∧ ((u+1) = (u) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (u+1) = (u) + w))",
+  "UnitCount129.clean_unit_count": "∀ (A D : Nat → Bool) (r m : Nat), 0<m → ((∀ a d₁ d₂ : Nat, a≤m → d₁≤m → d₂≤m → (A (a) = true ∧ D (d₁) = true ∧ ((a) = (d₁) ∨ ∃ w, (fun w => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a) = (d₁) + w)) → (A (a) = true ∧ D (d₂) = true ∧ ((a) = (d₂) ∨ ∃ w, (fun w => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a) = (d₂) + w)) → d₁=d₂) ∧ (∀ d a₁ a₂ : Nat, d≤m → a₁≤m → a₂≤m → (A (a₁) = true ∧ D (d) = true ∧ ((a₁) = (d) ∨ ∃ w, (fun w => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a₁) = (d) + w)) → (A (a₂) = true ∧ D (d) = true ∧ ((a₂) = (d) ∨ ∃ w, (fun w => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a₂) = (d) + w)) → a₁=a₂)) → (∀ x, x≤m → A x=true ∨ D x=true) → (A 0=true ∧ D 0=true) → (A m=true ∧ D m=true) → 3^r ≤ ((List.range m).filter (fun u => D u && A (u+1))).length",
+  "ChainRepresentation129.countTrue_eq_filter_range": "∀ (B : Nat → Bool) (n : Nat), ChainWindow129.countTrue B n = ((List.range n).filter B).length",
+  "ChainRepresentation129.weighted_window_count": "∀ (A D : Nat → Bool) (r M n : Nat), ((∀ a d₁ d₂ : Nat, a ≤ M → d₁ ≤ M → d₂ ≤ M → ((fun i : Nat => A i=true) (a) ∧ (fun i : Nat => D i=true) (d₁) ∧ ((a) = (d₁) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a) = (d₁) + w)) → ((fun i : Nat => A i=true) (a) ∧ (fun i : Nat => D i=true) (d₂) ∧ ((a) = (d₂) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a) = (d₂) + w)) → d₁ = d₂) ∧ (∀ d a₁ a₂ : Nat, d ≤ M → a₁ ≤ M → a₂ ≤ M → ((fun i : Nat => A i=true) (a₁) ∧ (fun i : Nat => D i=true) (d) ∧ ((a₁) = (d) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a₁) = (d) + w)) → ((fun i : Nat => A i=true) (a₂) ∧ (fun i : Nat => D i=true) (d) ∧ ((a₂) = (d) ∨ ∃ w : Nat, (fun w : Nat => ∃ i : Nat, i<r+1 ∧ w=3^i) w ∧ (a₂) = (d) + w)) → a₁ = a₂)) → n≤M+1 → Int.ofNat (3^r) * (Int.ofNat (ChainWindow129.countTrue A n) + Int.ofNat (ChainWindow129.countTrue D n) - Int.ofNat n - 1) ≤ Int.ofNat (ChainWindow129.countTrue (fun u : Nat => D u && A (u+1)) n)",
+  "ChainRepresentation129.unit_average": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {α : Type u} (xs : List α) (T : α → α) (A D : α → Bool), (xs.map T).Perm xs → ∀ n : Nat, ChainAverage129.isum (xs.map (fun x => (ChainWindow129.countTrue (fun j => D (ChainAverage129.step T j x) && A (ChainAverage129.step T (j+1) x)) n : Int))) = (n : Int) * ChainAverage129.isum (xs.map (fun x => if D x && A (T x) then (1 : Int) else 0))"
+  },
+  "ChainRepresentation129.integer_window_limit": "∀ (W N : Nat) (delta R : Int), (∀ L : Nat, 0<L → (L : Int)*((W : Int)*delta-R)≤(W : Int)*(N : Int)) → (W : Int)*delta≤R",
+  "ChainRepresentation129.averaged_representation_window": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {α : Type u} (xs : List α) (T : α → α) (A D : α → Bool) (r : Nat), (xs.map T).Perm xs → ((∀ a d₁ d₂, (A (a)=true ∧ D (d₁)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a)=ChainAverage129.step T w (d₁)) → (A (a)=true ∧ D (d₂)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a)=ChainAverage129.step T w (d₂)) → d₁=d₂) ∧ (∀ d a₁ a₂, (A (a₁)=true ∧ D (d)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a₁)=ChainAverage129.step T w (d)) → (A (a₂)=true ∧ D (d)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a₂)=ChainAverage129.step T w (d)) → a₁=a₂)) → (∀ x u v, ((u)=0 ∨ ∃ i : Nat, i<r+1 ∧ (u)=3^i) → ((v)=0 ∨ ∃ i : Nat, i<r+1 ∧ (v)=3^i) → ChainAverage129.step T u x=ChainAverage129.step T v x → u=v) → ∀ L : Nat, 0<L → (L : Int)*((((3^r : Nat) : Int)*ChainAverage129.isum (xs.map (fun x => (if A x then (1 : Int) else 0) + (if D x then (1 : Int) else 0) - 1)))-ChainAverage129.isum (xs.map (fun x => if D x && A (T x) then (1 : Int) else 0)))≤((3^r : Nat) : Int)*(xs.length : Int)"
+  },
+  "ChainRepresentation129.unit_representation_global": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {α : Type u} (xs : List α) (T : α → α) (A D : α → Bool) (r : Nat), (xs.map T).Perm xs → ((∀ a d₁ d₂, (A (a)=true ∧ D (d₁)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a)=ChainAverage129.step T w (d₁)) → (A (a)=true ∧ D (d₂)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a)=ChainAverage129.step T w (d₂)) → d₁=d₂) ∧ (∀ d a₁ a₂, (A (a₁)=true ∧ D (d)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a₁)=ChainAverage129.step T w (d)) → (A (a₂)=true ∧ D (d)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<r+1 ∧ (w)=3^i) ∧ (a₂)=ChainAverage129.step T w (d)) → a₁=a₂)) → (∀ x u v, ((u)=0 ∨ ∃ i : Nat, i<r+1 ∧ (u)=3^i) → ((v)=0 ∨ ∃ i : Nat, i<r+1 ∧ (v)=3^i) → ChainAverage129.step T u x=ChainAverage129.step T v x → u=v) → ((3^r : Nat) : Int)*(((xs.filter A).length : Int)+((xs.filter D).length : Int)-(xs.length : Int))≤((xs.filter (fun x => D x && A (T x))).length : Int)"
+  },
+  "ChainRepresentation129.step_iterate_mul": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {α : Type u} (T : α → α) (k n : Nat) (x : α), ChainAverage129.step (ChainAverage129.step T k) n x = ChainAverage129.step T (k*n) x"
+  },
+  "ChainRepresentation129.all_label_representation_global": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {α : Type u} (xs : List α) (T : α → α) (A D : α → Bool) (R j : Nat), (xs.map T).Perm xs → ((∀ a d₁ d₂, (A (a)=true ∧ D (d₁)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<R ∧ (w)=3^i) ∧ (a)=ChainAverage129.step T w (d₁)) → (A (a)=true ∧ D (d₂)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<R ∧ (w)=3^i) ∧ (a)=ChainAverage129.step T w (d₂)) → d₁=d₂) ∧ (∀ d a₁ a₂, (A (a₁)=true ∧ D (d)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<R ∧ (w)=3^i) ∧ (a₁)=ChainAverage129.step T w (d)) → (A (a₂)=true ∧ D (d)=true ∧ ∃ w, ((w)=0 ∨ ∃ i : Nat, i<R ∧ (w)=3^i) ∧ (a₂)=ChainAverage129.step T w (d)) → a₁=a₂)) → (∀ x a b, ((a)=0 ∨ ∃ i : Nat, i<R ∧ (a)=3^i) → ((b)=0 ∨ ∃ i : Nat, i<R ∧ (b)=3^i) → ChainAverage129.step T a x=ChainAverage129.step T b x → a=b) → j<R → ((3^(R-1-j) : Nat) : Int)*(((xs.filter A).length : Int)+((xs.filter D).length : Int)-(xs.length : Int))≤((xs.filter (fun x => D x && A (ChainAverage129.step T (3^j) x))).length : Int)"
+  }
+}

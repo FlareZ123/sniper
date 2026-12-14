@@ -90,6 +90,37 @@ Bipartiteness supplies a diagonal signature \(S\) with entries ±1 such that \(S
 
 This excludes an **infinite two-parameter family of factor candidates** with no finite search. The proof does not claim that every possible factor is bipartite or regular; the seven-vertex exact witness uses nonregular bipartite trees. It also excludes every cycle \(C_n\) directly (n even cycles are 2-regular bipartite; odd cycles are nonbipartite but have an odd number of edges in a connected factor component, contradicting the mixed-triangle involution).
 
+## Mixed-biclique partition and irreducibility (all orders)
+
+**Theorem.** For any exact tournament factorization \(BC=T\), define for each vertex w its two disjoint colored neighborhoods \(X_w=N_B(w)\), \(Y_w=N_C(w)\). Then:
+
+1. The \(\binom n2\) edges of \(K_n\) are partitioned **exactly once** into the complete bipartite graphs \(K_{X_w,Y_w}\), with w omitted from both shores.
+2. **At least n−1** of these n bicliques are nonempty. Equivalently, **at most one vertex** has degree zero in either factor.
+3. If a factor B or C has an isolated vertex v, deleting v from both factors gives an exact tournament factorization at order n−1. In particular any *minimal nontrivial order* exact factorization has no isolated factor vertex. Since the explicit finite census proves n=8,9,10 impossible, any hypothetical order-eleven exact factorization must have positive degree in **both** factors at every vertex.
+4. The union graph \(B\cup C\) has diameter at most two and obeys the useful degree bound
+   \[
+     \max_v\bigl(d_B(v)+d_C(v)\bigr)\ge \sqrt{2(n-1)}.
+   \]
+
+**Proof.** By symmetry, \(BC+CB=J-I\). Each off-diagonal entry counts alternating two-edge paths between the corresponding vertices, with no repeats, and equals exactly one. Paths centered at w connect one vertex in \(X_w\) with one in \(Y_w\); the two sets are disjoint from disjointness of B,C. Thus the bicliques partition K_n, proving (1).
+
+Here is an elementary Graham–Pollak rank argument for (2), included to make the lower bound self-contained. Suppose only m≤n−2 of the bicliques are nonempty. There is a nonzero real vector x on V satisfying the at most m+1 homogeneous linear equations
+\[
+  \sum_i x_i=0,\qquad \sum_{i\in X_w}x_i=0
+  \quad\text{for each nonempty biclique }w.
+\]
+Every biclique contributes
+\(\sum_{u\in X_w,\ v\in Y_w}x_ux_v=0\). By the exact edge partition this implies \(\sum_{i<j}x_ix_j=0\). But the first equation gives \(\sum_{i<j}x_ix_j=-\tfrac12\sum_i x_i^2<0\), contradiction.
+
+If B has an isolated vertex v, the product \(BC\) restricted to vertices other than v coincides with \(B' C'\), because all summands through v vanish (B_{iv}=0). The induced subtournament is exactly \(B'C'\). If C isolates v, the same statement follows from C_{vj}=0. This proves (3). Finally the unique alternating path between any two vertices lies in their union, proving diameter≤2. Write \(D_w=|X_w|+|Y_w|\) and \(\Delta=\max_w D_w\). Counting edges in the biclique partition yields
+\[
+ \binom n2=\sum_w |X_w||Y_w|
+  \le\frac14\sum_w D_w^2\le\frac{n\Delta^2}4,
+\]
+hence \(\Delta^2\ge2(n-1)\), proving (4). \(\square\)
+
+These conclusions hold for arbitrary n and are independent of exhaustive computations, apart from the stated application of (3) to the established order-ten finite boundary. The rank argument clarifies why an exact factorization is extremely constrained: it realizes a near-minimal decomposition of \(K_n\) into at most n (and at least n−1) labeled bicliques, with the extra reciprocal adjacency symmetry connecting the two shores across centers.
+
 ## Complete exclusion of orders 2 through 6
 
 Suppose BC=T is a tournament. Its diagonal satisfies
@@ -188,6 +219,37 @@ first-factor graphs B, covering *every* ten-vertex first factor up to simultaneo
 The checker was replayed against the same n8 mask catalogue to reproduce the **independently obtained** nine-vertex totals (3,160,576 B, 852 mod-two-compatible, 2,979 integer-tested C, zero exact). This confirms that the updated highest-pivot implementation computes the same mathematical reduction as the previously used column-reduction search. An independent Python implementation [verify_n10_survivors20.py](../sims/verify_n10_survivors20.py) separately reconstructs all mod-two C solutions and checks all exact integer equations on the 944 surviving B; its validation report and per-free-dimension census are reproducible from the C++ \`DUMP_CONSISTENT_B=1\` output. This second check validates the survivor arithmetic, while the independent graph-class generation and vertex-deletion argument validate first-factor completeness.
 
 The search is a **complete finite computational proof**, conditional only on correct execution of the published finite integer algorithms and graph atlas; it is **not a Lean-kernel-checked universal finite exclusion**. In the exact zero-error tournament factor problem, therefore, **the only orders \(1\le n\le10\) admitting such a factorization are n=1 (trivial) and n=7 (the previously Lean-checked example)**. The existence question for n>=11 is not settled by these tests.
+
+## Order-eleven tree-factor exclusion: four Lean-checked dual certificates
+
+**Theorem.** No eleven-vertex tournament T has an exact factorization \(T=BC\) in which B or C is the adjacency matrix of a tree. More generally, neither factor can be a forest: the all-order forest theorem above already forces such a forest to be a spanning tree when n=11. This is a complete **restricted-factor theorem**, not an impossibility proof for arbitrary eleven-vertex factors.
+
+**Reduction to four graphs.** The exhaustive generator [check_tree11_duals20.py](../sims/check_tree11_duals20.py) uses the complete NetworkX catalogue of all **235 unlabelled eleven-vertex trees**, and forms each literal integer adjacency matrix B. An exact factor requires B to have real nullity at most one, from the all-order kernel identity. Because an odd-order tree is bipartite, its adjacency spectrum has symmetric positive and negative eigenvalues and thus nullity at least one; hence its nullity must be exactly one. For a nonzero exact-rational nullvector v the same identity additionally demands
+\[
+  \left(\sum_{i=1}^{11}v_i\right)^2=\sum_{i=1}^{11}v_i^2. \tag{K}
+\]
+Exact SymPy rational linear algebra on the 235 complete isomorphism representatives gives **exactly four** trees satisfying both conditions, with catalogue indices 57, 140, 147, and 162 (zero based). All others fail a necessary analytic identity before any second factor is considered.
+
+**Short exact contradictions for all four survivors.** Encode the undirected graph B by its 55 upper-triangular edges in row-major order. For each of the four survivors, the following dual bitmask selects a set S of off-diagonal anticommutator equations, indexed by the same upper-triangular edge convention:
+
+| Tree catalogue index | Decimal B edge mask | Decimal dual equation mask | Number of selected equations |
+|---|---:|---:|---:|
+| 57 | 4544281692341777 | 17601065822376 | 13 |
+| 140 | 738888994264609 | 2427722968601765 | 15 |
+| 147 | 4538801179858593 | 1168777422848 | 7 |
+| 162 | 18055080440239377 | 1407413894816256 | 11 |
+
+All four selected equation sets have **odd** cardinality. For every candidate binary undirected C whose edge set avoids B, the literal GF(2) sum of their left-hand sides
+\[
+ \bigoplus_{\{i,j\}\in S}
+  \left(\sum_{k\ne i,j}
+       B_{ik} C_{kj}+ B_{jk} C_{ki}\right)
+\]
+is **identically zero**, because each available C-edge variable appears an even number of times in the sum. But each original anticommutator equation must equal 1, so the parity of the selected right-hand sides is \(|S|\equiv1\pmod2\). Thus every survivor yields the impossible equality 0=1 in GF(2). This conclusion applies a fortiori to integer-exact tournament products.
+
+The complete [Tree11Dual20.lean](../sims/Tree11Dual20.lean) encodes the **literal coefficient row for every unordered vertex pair**, the B-edges prohibited for C, the exact selected-row XOR, and the odd selection parity. All four dual-cancellation theorems pass Lean 4.36.0-rc2 with \`--trust=0 -DwarningAsError=true\`, using \`by decide\`, no admitted axioms. The finite **235-tree completeness and four-survivor filter** are performed by the separately reproducible Python/NetworkX/SymPy checker, not by Lean. Accordingly, the combined proof is a rigorous finite catalogue plus four kernel-certified arithmetic contradictions, with a precise separation between its analytic reduction, exhaustive catalogue, and formal certificate.
+
+In any hypothetical exact tournament factorization on eleven vertices, **both factors therefore contain at least one cycle and have no isolated vertices** (the latter also follows by deleting an isolated vertex and using the complete n=10 exclusion). Each factor also has an even number of edges by the mixed-triangle involution. If such a factor is **connected**, it has at least **12 edges**: a connected eleven-vertex non-tree has at least eleven edges, and odd edge totals are forbidden. This 12-edge lower bound is not asserted for disconnected factors. No exact order-eleven factorization is claimed either way; the unrestricted n=11 existence decision remains open within this dossier.
 
 ## Full seven-vertex classification and extension obstruction
 

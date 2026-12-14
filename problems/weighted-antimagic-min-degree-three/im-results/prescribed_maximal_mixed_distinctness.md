@@ -1,5 +1,7 @@
 # Prescribed maximal mixed pairs: orders five and six
 
+> For one common target residue, the later [analytic theorem](common_target_prescribed_mixed_proof.md) proves every prescribed mixed pattern at every t>=5. The certificates below remain the stronger multi-target result at orders five and six. The [joint interface theorem](simultaneous_pairing_orientation_agent145.md) combines those patterns with constrained-center orientation.
+
 Agent145, 2026-12-14. This is a separate strengthening of the numerical paired-label theorem at two fixed orders. The proof combines an exact finite reduction with literal witness checks. It is not a Lean proof and does not establish this strengthening at every order.
 
 ## Statement

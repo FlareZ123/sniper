@@ -1,0 +1,160 @@
+{
+  "largest_frozen_expiry_array": 2,
+  "largest_random_layer": 31,
+  "random_totals": {
+    "canonical_steps": 7717,
+    "critical_steps": 864,
+    "frozen_steps": 820,
+    "instances": 340,
+    "models": 1469,
+    "oracle_calls": 2820,
+    "pairs": 12510,
+    "prefixes": 40544,
+    "saturated_steps": 944,
+    "words": 32422
+  },
+  "scope": "Exact finite comparison; the general median proof is analytic. P--P edges ignored; counts are distinct nonempty projected words.",
+  "seed": 4504042,
+  "star_q_source": "2^m+1 analytically; enumerated independently for m<=12",
+  "status": "PASS",
+  "targeted_fixtures": {
+    "frozen_history_witness": {
+      "B": [
+        {
+          "h": 1,
+          "list": [
+            0,
+            1
+          ],
+          "r": 2
+        },
+        {
+          "h": 5,
+          "list": [
+            0,
+            1
+          ],
+          "r": 5
+        }
+      ],
+      "P_heights": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "common_top_two": [
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "distinguishing_suffix": [
+        0
+      ],
+      "extension_outcomes": [
+        false,
+        true
+      ],
+      "prefixes": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ]
+    },
+    "third_event_checked_before_compression": true
+  },
+  "unbounded_q_t1_stars": [
+    {
+      "boundary_colorings": "3",
+      "expiries": 1,
+      "leaves": 1,
+      "mask_peak": 9,
+      "nonempty_mask_words": 27,
+      "oracle_calls": 119,
+      "singleton_peak": 9,
+      "singleton_words": 12
+    },
+    {
+      "boundary_colorings": "5",
+      "expiries": 1,
+      "leaves": 2,
+      "mask_peak": 9,
+      "nonempty_mask_words": 27,
+      "oracle_calls": 119,
+      "singleton_peak": 9,
+      "singleton_words": 12
+    },
+    {
+      "boundary_colorings": "17",
+      "expiries": 1,
+      "leaves": 4,
+      "mask_peak": 6,
+      "nonempty_mask_words": 9,
+      "oracle_calls": 98,
+      "singleton_peak": 6,
+      "singleton_words": 6
+    },
+    {
+      "boundary_colorings": "257",
+      "expiries": 1,
+      "leaves": 8,
+      "mask_peak": 6,
+      "nonempty_mask_words": 9,
+      "oracle_calls": 98,
+      "singleton_peak": 6,
+      "singleton_words": 6
+    },
+    {
+      "boundary_colorings": "4097",
+      "expiries": 1,
+      "leaves": 12,
+      "mask_peak": 6,
+      "nonempty_mask_words": 9,
+      "oracle_calls": 98,
+      "singleton_peak": 6,
+      "singleton_words": 6
+    },
+    {
+      "boundary_colorings": "16777217",
+      "expiries": 1,
+      "leaves": 24,
+      "mask_peak": 6,
+      "nonempty_mask_words": 9,
+      "oracle_calls": 98,
+      "singleton_peak": 6,
+      "singleton_words": 6
+    },
+    {
+      "boundary_colorings": "281474976710657",
+      "expiries": 1,
+      "leaves": 48,
+      "mask_peak": 6,
+      "nonempty_mask_words": 9,
+      "oracle_calls": 98,
+      "singleton_peak": 6,
+      "singleton_words": 6
+    },
+    {
+      "boundary_colorings": "79228162514264337593543950337",
+      "expiries": 1,
+      "leaves": 96,
+      "mask_peak": 6,
+      "nonempty_mask_words": 9,
+      "oracle_calls": 98,
+      "singleton_peak": 6,
+      "singleton_words": 6
+    }
+  ]
+}

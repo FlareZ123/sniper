@@ -46,6 +46,18 @@ Put \(h=1/(16Bn)\), so consecutive time intervals have lengths \(g_jh,g_{j+1}h\)
 \]
 Combining with \(1/\kappa\le |(W_j)_k|\) gives the claimed inequality. \(\square\)
 
+## Exact local gcd refinement
+
+The proof yields more information than the uniform \(B\)-loss. At any index \(j\) with \(W_j\ne0\), let \(d_j=\gcd(g_j,g_{j+1})\). Since both integer weights are divisible by \(d_j\), every coordinate of \(W_j\) belongs to \((d_j/\kappa)\mathbb Z\). The exact Taylor estimate before replacing the gaps by \(B\) therefore gives
+\[
+\boxed{\quad
+\kappa\ge
+\frac{64B^2n^2\,d_j}
+{MR\,g_jg_{j+1}(g_j+g_{j+1})}.
+\quad}\tag{*}
+\]
+This is a *witness-local* bound, not a simultaneous bound for arbitrary \(j\). In the constant-gap case \(g_j=g_{j+1}=B\), equation (*) reduces exactly to the equal-spacing lower bound \(32n^2/(MR)\), recovering A12 without the apparent \(B\)-loss. It also shows precisely why genuine nonuniform coprime gaps, not just rescaling all times by a common integer, are relevant to the deterioration in the uniform estimate.
+
 ## Boundary and significance
 
 - This is a genuine robustness extension to independently chosen nonuniform time gaps in \(\{1,\ldots,B\}\); no permutation or equally spaced lattice index is assumed.

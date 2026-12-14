@@ -143,6 +143,32 @@ Combining (1) and (8) gives the all-density interpolation
 \]
 This is a precise strong low-density improvement, but the universal \(O(n)\) factor alone cannot resolve the intermediate-scale \(n/R\) objective.
 
+## Dimension-\(d\) extension (same argument)
+
+Nothing in the proof fundamentally relies on \(d=2\). For any integer \(d\ge2\), let \(A\subset a_*+\kappa^{-1}\mathbb Z^d\), take one longitudinal frequency \(\eta\) and transverse \(\xi\in\mathbb R^{d-1}\), and use the exact same \(d\)-dimensional shell, spatial weight and capped occupancy definitions. Put
+\[
+v_d=\frac{\pi^{d/2}}{\Gamma(d/2+1)},\qquad
+w_{c,d}=\int_{\mathbb R^d}e^{-c\sqrt{|u|}}\,du
+=\frac{4\pi^{d/2}\Gamma(2d)}{\Gamma(d/2)c^{2d}}.
+\]
+The real-\(2d\)-dimensional unit-ball volume is \(\pi^d/d!\). The holomorphic unit-ball submean and Fock resolution \(\int_{\mathbb C^d}Q_A\,dV=\pi^dn\) imply
+\[
+\int_{\mathbb R^d}\sup_{\nu\in\mathbb R^d}Q_A(y+i\nu)\,dy
+\le e\,d!\,v_d\,n.
+\]
+Imaginary-lattice reduction has \(|\nu_0|^2\le d\pi^2\kappa^2\). Integrating the complete transverse Gaussian (rather than shell length) gives
+\[
+\boxed{\int_{\mathbb R^d}E_R(x)\,dx
+\le e\,d!\,v_d\,w_{c,d}\,\pi^{(d-1)/2}\,
+n\,e^{-R^2+d\pi^2\kappa^2}.}\tag{9}
+\]
+The lattice-free analogue of (8), using the Cartesian enlargement of each unit ball, is
+\[
+\boxed{\int_{\mathbb R^d}E_R(x)\,dx
+\le e\,d!\,v_d\,w_{c,d}\,2^{d-1}\,n.}\tag{10}
+\]
+The factor \(2^{d-1}\) is exactly the multiplicity after integrating the transverse cube \(\prod_{j=2}^d|\xi'_j-\xi_j|\le1\); no independent-frequency supremum is taken. Equations (9)–(10) reduce to (1) and (8) when \(d=2\).
+
 ## Scope and next obligation
 
 The rational parabola of A130 has \(\kappa=65536H^3\) and \(R=H/4\), so (1) is exponentially *ineffective* there and is fully compatible with its order-\(n\) lower bound. This theorem closes the integrated annular spatial-occupancy estimate with an exponential gain for \(\kappa\le R/(2\pi)\), substantially below the suspected \(R^3\) transition. The intermediate regime \(R\ll\kappa\ll R^3\), where exact aliasing by itself loses its sign, remains open. Any inference about the original Bernstein constants requires the additional profile/absorption bridge, not established here.

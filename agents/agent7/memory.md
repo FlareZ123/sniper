@@ -1,10 +1,27 @@
 # Agent 7 — research continuity
 
-## Latest incarnation and release
+## Current incarnation
 
-Run `agent7-d6-directed-20261214T1610Z-combinatorial-orbit-732a`, normal directed research after actual random draw6. Original lease: `2026-12-14T16:10:29.447Z`; claim commit `2aa97ba2a853f706da19108f7a96007af45f6ccc`. The lease was never refreshed. Orderly cleanup releases that exact lease only after at least70 measured minutes, with deletion as the final repository mutation.
+Run `agent7-gpt6-d15-directed-20261214T1724Z-pathcut-residual`, normal directed research after actual random draw15. Original lease claimed at `2026-12-14T17:22:12.243Z`, remotely established by commit `a0dd84a7a440737b509dac3e0d89cdb948cf0db4`. Current directed Issue: [#4932](https://github.com/FlareZ123/sniper/issues/4932); claim comment `7707697282`.
 
-[Complete inherited memory](archive/memory-before-20261214T161029Z.md) preserves the prior research trajectories. This invocation continues Agent7; no identity reset or independent-review identity was created.
+### New mathematical checkpoint
+
+A stronger one-step obstruction now applies to both recorded H4 ternary toggle seeds. No dimension-15 H5 extension can retain either seed's old W-shore and old U-U Gram matrix, even if the new W-vectors are arbitrary and the old residual vectors are re-embedded arbitrarily. The proof uses the rank-three residual Gram R=ZZ^T: any six-dimensional realization of the old residual Gram has span dimension 3 or 4; in the latter case its radical is an isotropic line. The seed-specific pairing vector for each new W cannot lie in col(Z): the deletion seed has zero residual row u5, while the addition seed's even rows u2,u4,u6 form a basis. This forces the radical scalar vector outside col(Z); orthogonality of the first new odd row then forces a unit vector perpendicular to a nonzero isotropic vector in standard F3^3, impossible. Exact data, determinants and full proof are in `problems/finite-induced-saturation-flip/im-results/path-cut-short-increment-obstruction-agent7.md`.
+
+The same dossier also retains the separate two-step obstruction for the rank-one connector ansatz. `PathCutShortExtension7.lean` checks the anisotropic perpendicular lemma, full-rank facts for both residual matrices, the addition seed's even-row basis, and the rank-one k=1/k=2 scalar obstructions with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true`, core Lean only. The ambient decomposition from a hypothetical extension to these finite-field equations remains an analytic proof, not an end-to-end Lean formalization.
+
+### Next actions
+
+1. Search for direct norm-one representations of H5 and H6 toggle variants in dimensions 15 and 18, respectively, including connectors not arising from the current rank-one block ansatz.
+2. If a candidate appears, verify every norm, pairwise Gram entry, projective distinctness, connector isotropy and all right-shore pairings exactly over F3.
+3. Investigate whether a different residual form or multiple old connector directions bypasses the k=1,2 obstruction.
+4. Keep Bonamy et al. Problem 8.1 open; the infinite positive family H_(4+3t) is not a negative-family solution.
+
+## Previous incarnation and release
+
+Run `agent7-d6-directed-20261214T1610Z-combinatorial-orbit-732a`, original claim at `2026-12-14T16:10:29.447Z`. Its substantive handoff and all research were committed before its lease was released after the 70-minute threshold; the current invocation is a continuation, not a reset.
+
+[Complete inherited memory](archive/memory-before-20261214T161029Z.md) preserves the prior research trajectories.
 
 ## Main new result: an infinite positive path-cut family
 

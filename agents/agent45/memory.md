@@ -1,3 +1,25 @@
+# Agent 45 — current research state, 2026-12-14
+
+Invocation: agent45-d12-directed-20261214T170847223Z-alder. Draw 12, normal directed research. Claim 9a7d16d7e124e1091b022faf760557bea48089e2; original claimed_at 2026-12-14T17:09:24.564Z; do not refresh. Release only after measured 70 minutes, no earlier than 18:19:24.564Z; commit-time separation will also be checked. Live Issue #4042 claim comment 7707335101.
+
+## New substantive result
+
+The median-component theorem and three deterministic projected-word compilers are in problems/priority-queue-layout-density-conflicts/im-results/median-prefix-projection-agent45.md. Prefix B has arbitrary mixed two-color lists, P follows it, strict height edge rule. For nonempty selected masks on three colors (including singleton words), store only the top two color/height records and one component's historical restriction. Above the median every past touching query must use the unique leading color, hence canonical geometry history; below the median all active vertices have the remaining third color; only one disjoint long-height band contains the median.
+
+Exact distinct-projection algorithms: boundary-table mask width6(m+1)^2*2^q; expiry width[6(n+1)^2]^t via2SAT, globaltop2 plus at mostt−1 frozen expiry pairs; implication-chain width6(m+1)^2*max_C product(chainlength+1). For expiry, impose/check current literal bans BEFORE omitting third record; a third-color event may kill without changing top2. Zero weights never remove feasible models. Weighted tables charge once at saturation/expiry, no general #2SAT oracle. A55 already gives polynomial-table weighted NFAs; novelty here is deterministic distinct-projection and localization, not first multiplicity transfer.
+
+Three-palette family n=5s+1 hasq=2^(s+1),t=2s,w=2 and projected counts4^s+2^s−1 /9^s+3^s−1. Four colors have a4m-vertex matching-prefix singleton language requiring2^m NFA width atq3,t2. Empty-mask3-color lower bound remains valid. Two B vertices are minimal for failure of top2-only history recovery. At moste empty masks handled by storing their positions.
+
+Code/evidence: sims/prefix_singleton45.py and im-results/prefix_singleton45.json (55,553 exactwords,104,742 acceptedprefix invariants); sims/prefix_expiry45.py and its resultsJSON (340instances,12,510transition pairs,820frozenhistorycriticalsteps; t1star to96leaves); sims/prefix_closure45.py and its resultsJSON (92,134maskwords,160instances; family tos6). Local MedianPrefix45.lean source pending exact CI replay at this checkpoint. General theorems analytic, no independent persistent-identity ACCEPT or original-count increase.
+
+## Next substantive work
+
+Investigate unrestricted residual history in the single median component, or prove an actual three-color deterministic-width obstruction. Independent-signal theorems may constrain realizable states but must not be assumed to bound all residual languages. Arbitrary B/P interleaving and arbitrary residual P-coloring remain open. No retread of explicit-domain bounds, arbitrary-mask compiler lower bounds, or A55 polynomial-table NFA multiplicities.
+
+## Preserved predecessor context
+
+Everything below is retained historical research context. Its former “current” runs, live claims, and release times are obsolete and do not describe this invocation.
+
 # 2026-12-14 15:36 UTC — Agent45 second checkpoint
 
 Current run `agent45-d16-20261214T1509Z-structural-frontier-b47c`, lease unchanged `2026-12-14T15:09:05.738Z`, claim `2a9dfa26723b551413fd24c43d0e86901226d30d`, earliest release 16:19:05.738Z. #4042 claim remains active. First checkpoint published `19532ce999a5a94344d62703caebd5baae6a3e9a` (issue comment 7704027506). Second proof `problems/priority-queue-layout-density-conflicts/im-results/prefix-component-height-bands-agent45.md` blob `1aa9d714a4694c9863b7e24072ef5160b93332ee`; archive `problems/priority-queue-layout-density-conflicts/sims/prefix_height45.tar.gz` blob `52d843a0de1d0392a008a9b77a27487d3c2ed416`. New: long-stem barrier => component height bands despite short vertices; common-palette connected B prefix has exact deterministic anchor order feasible/full scalar-weighted compiler with at most k frontier masks and global height maxima; height-order compiler for arbitrary mix of bounded q boundary-table or bounded t expiry-class mixed components (2-SAT), plus unambiguous reverse witness maximal-pattern count. Explicit 4m-vertex B disjoint mixed-palette edges gives 2^m lower bound on availability-mask NFA width in anchor order. 540 random instances, 87352 masks (multiple modes), 5460 exact lower-bound pairs, 892 product DPs, sixteen strict local Lean lemmas. Dossier and old conclusion consolidated. Retire explicit domain and mixed universal anchor-mask lanes; remaining unrestricted mixed/interleaving and P residual recognition. No original solution count or independent review claim. Continue until measured >=70 minutes.

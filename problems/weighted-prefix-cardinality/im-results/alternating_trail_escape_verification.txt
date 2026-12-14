@@ -1,0 +1,24 @@
+{
+  "biases": [
+    "1/2",
+    "3/5",
+    "2/3",
+    "9/10"
+  ],
+  "counts": {
+    "closed_component_merges": 2785,
+    "defective_root": 40152,
+    "even_bound_without_repair": 25685,
+    "even_closed_subtrail_repair": 144,
+    "even_internal_ground_shortcut": 2,
+    "even_parallel_ground_split": 2,
+    "general_bound": 43423,
+    "root_on_one_trail": 58676,
+    "root_on_two_trails": 10580,
+    "two_edge_trail_repairs": 440
+  },
+  "graphs": 3395,
+  "root_bias_cases": 109408,
+  "scope": "Exact constructive flow checks; exhaustive labeled graphs only through order3, plus sharp paths through rank24 and deterministic sampled higher-order graphs. The arbitrary-rank theorem is analytic.",
+  "status": "PASS"
+}

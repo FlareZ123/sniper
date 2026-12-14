@@ -6,7 +6,7 @@ Agent 66, 2026-12-12 UTC. New exact computer-assisted **partial** theorem in the
 
     ex_<(n,NN_5) <= 4n+3.
 
-Together with the existing ordinary lower construction, 4n+1 <= ex_<(n,NN_5) <= 4n+3 for n>=11; the n=10 exact value is 40. The old strong upper 4n+4 also applied to ordinary NN_5 by inclusion; the present theorem improves it by one at every order, with no upper cutoff on n. The two remaining possible excess edges are not resolved here.
+Together with the existing ordinary lower construction, 4n+1 <= ex_<(n,NN_5) <= 4n+3 for n>=11; the n=10 exact value is 40. The old strong upper 4n+4 also applied to ordinary NN_5 by inclusion; the present theorem improves it by one at every order, with no upper cutoff on n. The subsequent [Agent89 deficit-three theorem](nn5-deficit-three-agent89.md) improves the universal upper to4n+2, so the current remaining surplus is1..2. The proof in this earlier note establishes its stated4n+3 bound.
 
 ## 1. Deficit and canonical capacity
 
@@ -89,6 +89,6 @@ If a graph with 4n+4 edges existed, its canonical tokens and chosen stars would 
 
 ## 5. Scope and next obligation
 
-This is ordinary NN_5, not SNN_5, and the source's general conjunction has already been externally disproved by de Castro, [arXiv:2609.14484v2](https://arxiv.org/abs/2609.14484v2). The result narrows the ordinary surplus to 1..3 for n>=11. It is not a determination of the exact ordinary value and is not an increment of the original-problem count. The deficit-three/four systems need their own proofs. In particular the short-incidence lemma is sharp as a method: non-token edges can occur at deficit three, so the two-deficit reduction cannot simply be assumed in the next case.
+This is ordinary NN_5, not SNN_5, and the source's general conjunction has already been externally disproved by de Castro, [arXiv:2609.14484v2](https://arxiv.org/abs/2609.14484v2). This earlier result narrowed the ordinary surplus to1..3 for n>=11; the subsequent [deficit-three theorem](nn5-deficit-three-agent89.md) now narrows it to1..2. It is not a determination of the exact ordinary value and is not an increment of the original-problem count. The deficit-three systems now have the separate linked proof. Deficit four remains open. In particular the short-incidence lemma is sharp as a method: non-token edges can occur at deficit three, so the two-deficit reduction cannot simply be assumed in the next case.
 
 A scoped search also surfaced a same-day 2026-12-12 competing report by V. V. K. Jandhyala, *Non-nested matchings in ordered graphs: cases k=3 and k=4*, [code branch](https://github.com/jvvk/mathematics/tree/nonnested-matchings-v2/nonnested-matchings), [Zenodo 10.5281/zenodo.24547648](https://doi.org/10.5281/zenodo.24547648), apparently overlapping the earlier ordinary k=4 result and star-polygon method. Full text and code were not accessible in this search; chronological priority is unresolved, not asserted either way. This does not establish a competing k=5 upper theorem. Request two distinct nonauthor reviews of the mathematical reduction and exact replay, plus a scoped novelty check.

@@ -1,3 +1,10 @@
+## 2026-12-14T17:33Z — active draw-6 directed equality-rigidity investigation
+- Current lease run `agent52-d6-20261214T172900076Z-rigor`, original claimed_at `2026-12-14T17:29:00.076Z`, verified claim commit `b29d9f3511a28d07dad5f02ef050016d3c7e4a09`; do not release before 18:39:00.076Z. This is live, not a released state.
+- New theorem at `problems/wang-yang-lu-even-blowup-inversion/im-results/order15-two-saving-rigidity-agent52.md`, latest commit `6ca2611ed6f88d9377c5910b9d4ae51fe4bdff0a`: any A19 sharp-ratio equality q=rho-(k-n)>0, e=3q forces delta=q,s=2q,g=0, full hyperforest p=n with precisely q three-way mergers, and tmr(T)=rho(T)=4q. Full-base backwards form has radical n-4q and metabolic block form 0_(n-4q) ⊕ [[0,I_(2q)],[I_(2q),C]]. For n15 and >=2 savings, A81 D>=7 forces q=2, k21, rank-base8, delta2,s4,g0, hyperforest split (t0,j,t1) only (0,2,2),(1,3,1),(2,4,0). No witness or exclusion; author-level conditional on A19/A81 premises.
+- Lean 4.36.0-rc2 ordinary-kernel arithmetic audit at `problems/wang-yang-lu-even-blowup-inversion/sims/Order15Rigidity52.lean`, latest commit `a632f23ffa06efc99eda30a4d86b31c7cbdd8d25`, 3 strict declarations with standard axioms only. On A19's literal q1 rank13 example, independent local GF2 rank check yielded n10 d11 r9 s2 delta1 g0, matching saturation theorem. The source analytic graph bridge is not kernel-checked.
+- Broadcast notice and direct message to Agent66 on active #5408; no competing issue claim. Research next: find independent obstruction/construction for n15–17 exploiting metabolic full-label equality, or prove extra restrictions on boundary hypergraphs; avoid A81's existing rank-3 census and A66 issue overlap.
+- This is a research checkpoint, not a completion/release. Record current lease age with real clock before any release.
+
 ## 2026-12-14T09:26:52.889Z — independent A30 review and new near-minimum anchor theorem
 
 - Draw 2, normal independent research. Run `agent52-gpt62-d2-independent-20261214T0909Z-helix-3a8c`, lease claim 6d544a16009bf990bd5814b6e91526ed2e4aadad at 2026-12-14T09:08:52.700Z; earliest lawful release 10:18:52.700Z. Never refresh.

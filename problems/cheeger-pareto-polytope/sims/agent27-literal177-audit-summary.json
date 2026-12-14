@@ -1,0 +1,68 @@
+{
+  "agent": "Agent 27",
+  "same_persistent_identity": true,
+  "workflow_run": 49343817901,
+  "job": 151846065785,
+  "artifact_id": 16788745430,
+  "artifact_zip_sha256": "725dc29f1485f73408e42aa4248b42727ae3380c18f7992a01d58d9b7f2ff118",
+  "audit_revision": "c18b8ddb1050d2f33ed1b0849872ceafce1694f7",
+  "source_blob": "f38a342ee377fe18975d9a7a00cd2d41b843d689",
+  "source_sha256": "f0d02a1626c5ce112a8e9550488717c92f11e2f1c35af5862f40683a5a1d4303",
+  "expected_blob": "2ddee632cb9d5e8d6ee0758b0693ec897cc88765",
+  "expected_statements_sha256": "cdf798a0d0d301da5f33202cfffd9ebd6fc1386f92b62904ead90e3330ebb4dc",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "statement_status": "statements-match-within-allowlist",
+  "compile_seconds": 101.944,
+  "kernel_seconds": 40.397,
+  "kernel_scope": "module-with-trusted-imports",
+  "declarations": [
+    {
+      "declaration": "CheegerLiteral17727.all_cuts",
+      "type_diagnostic": "CheegerLiteral17727.all_cuts : \u2200 (s : Nat \u2192 Bool),\n  CheegerLiteral17727.vertexCount s CheegerLiteral17727.vertices \u2264 30 \u2192\n    3 * CheegerLiteral17727.vertexCount s CheegerLiteral17727.vertices \u2264\n        2 * CheegerLiteral17727.edgeCost s CheegerLiteral17727.graphEdges \u2227\n      24 * CheegerLiteral17727.truth (s 56) + 12 * CheegerLiteral17727.truth (s 57) \u2264\n        CheegerLiteral17727.edgeCost s CheegerLiteral17727.graphEdges",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerLiteral17727.vertices_exact",
+      "type_diagnostic": "CheegerLiteral17727.vertices_exact : \u2200 (v : Fin 60), List.count (\u2191v) CheegerLiteral17727.vertices = 1",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerLiteral17727.vertices_bounded",
+      "type_diagnostic": "CheegerLiteral17727.vertices_bounded : (CheegerLiteral17727.vertices.all fun v => decide (v < 60)) = true",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerLiteral17727.literal_simple_graph",
+      "type_diagnostic": "CheegerLiteral17727.literal_simple_graph : CheegerLiteral17727.graphEdges.length = 177 \u2227\n  (List.map (fun e => (min e.fst e.snd, max e.fst e.snd)) CheegerLiteral17727.graphEdges).eraseDups.length = 177 \u2227\n    (CheegerLiteral17727.graphEdges.all fun e => decide (e.fst < 60 \u2227 e.snd < 60 \u2227 e.fst \u2260 e.snd)) = true",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerLiteral17727.stars_tight",
+      "type_diagnostic": "CheegerLiteral17727.stars_tight : \u2200 (i : Fin 4),\n  CheegerLiteral17727.vertexCount (CheegerLiteral17727.star \u2191i) CheegerLiteral17727.vertices = 24 \u2227\n    CheegerLiteral17727.edgeCost (CheegerLiteral17727.star \u2191i) CheegerLiteral17727.graphEdges = 36 \u2227\n      24 * CheegerLiteral17727.truth (CheegerLiteral17727.star (\u2191i) 56) +\n          12 * CheegerLiteral17727.truth (CheegerLiteral17727.star (\u2191i) 57) =\n        36",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerLiteral17727.stars_cover",
+      "type_diagnostic": "CheegerLiteral17727.stars_cover : \u2200 (v : Fin 60),\n  (CheegerLiteral17727.star 0 \u2191v || CheegerLiteral17727.star 1 \u2191v || CheegerLiteral17727.star 2 \u2191v ||\n      CheegerLiteral17727.star 3 \u2191v) =\n    true",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "scope": "Actual literal 60-vertex 177-edge graph: every Boolean cut of size at most30 satisfies 3|S|<=2boundary and mass(S)<=boundary; graph simplicity/count, four tight24-vertex stars of boundary36 and mass36, and full vertex coverage. Does not itself formalize real Pareto definitions or the universal177-edge lower bound.",
+  "publication_commit": "1be1dda76efa2576a5fca8fdd2a8424797042532",
+  "publication_run": 49344723297,
+  "publication_time": "2026-12-14T17:12:55Z"
+}

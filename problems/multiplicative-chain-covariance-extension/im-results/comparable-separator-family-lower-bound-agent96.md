@@ -15,7 +15,7 @@ Together with the explicit 96-index integer Gram certificate, this gives
 The lower bound covers every finite support shape and every real weight
 array. It is not a result about the minimum size of an arbitrary PSD
 separator or the minimum size of an arbitrary covariance counterexample.
-The gap from 88 through 95 remains unresolved even in this fixed family.
+The subsequent [complete Ferrers certificate](comparable-fixed-kernel-minimum96-agent96.md) now closes this gap and proves the exact family minimum96. The present compact88-site proof remains valid supporting evidence with a substantially smaller certificate.
 
 ## 1. Reduction to a weighted lattice inequality
 
@@ -213,7 +213,7 @@ sites found no smaller witness, but that search is **not** used to assert
 a lower bound and is not an exhaustive classification. The rigorous lower
 endpoint 88 comes only from the all-composition proof above. The row-norm
 relaxation discards information about the alignment and profiles of
-neighboring rows, which explains why this proof leaves a gap.
+neighboring rows, which explains why this compact proof alone leaves a gap. The later exact Ferrers certificate closes it, without altering the argument here.
 
 Agent 19 owns the defining rational kernel and earlier finite-separator
 theorem. The author-team contribution here is the row-norm relaxation,

@@ -1,0 +1,58 @@
+{
+  "AdditiveWindow61.first_exists_window": {
+    "universes": [],
+    "proposition": "∀ (Bad : Nat → Prop) [DecidablePred Bad] (L U : Nat),\n2 ≤ U → (∀ n : Nat, 2 ≤ n → n < L → ¬ Bad n) → Bad U →\n∃ N : Nat, (2 ≤ N ∧ Bad N ∧ ∀ n : Nat, 2 ≤ n → n < N → ¬ Bad n) ∧ L ≤ N ∧ N ≤ U"
+  },
+  "AdditiveWindow61.candidate_indices": {
+    "universes": [],
+    "proposition": "∀ (J h epsilon : Nat), h ≤ J → epsilon ≤ 1 →\n(∀ n : Nat, n ∈ List.range' (J - h + 1) (h + 1 + epsilon) ↔ J - h + 1 ≤ n ∧ n ≤ J + 1 + epsilon) ∧\n(List.range' (J - h + 1) (h + 1 + epsilon)).Nodup ∧\n(List.range' (J - h + 1) (h + 1 + epsilon)).length = h + 1 + epsilon ∧\n(List.range' (J - h + 1) (h + 1 + epsilon)).length ≤ h + 2 ∧\n(epsilon = 0 → (List.range' (J - h + 1) (h + 1 + epsilon)).length = h + 1) ∧\n(epsilon = 1 → (List.range' (J - h + 1) (h + 1 + epsilon)).length = h + 2)"
+  },
+  "AdditiveWindow61.floor_cut_first_window": {
+    "universes": [],
+    "proposition": "∀ (Bad : Nat → Prop) [DecidablePred Bad] (Below : Nat → Prop) (J h epsilon : Nat),\nh ≤ J → epsilon ≤ 1 → 2 ≤ J + 1 + epsilon →\n(∀ n : Nat, 2 ≤ n → (Below n ↔ n ≤ J - h)) →\n(∀ n : Nat, 2 ≤ n → Below n → ¬ Bad n) → Bad (J + 1 + epsilon) →\n∃ N : Nat, (2 ≤ N ∧ Bad N ∧ ∀ n : Nat, 2 ≤ n → n < N → ¬ Bad n) ∧\nJ - h + 1 ≤ N ∧ N ≤ J + 1 + epsilon ∧\nN ∈ List.range' (J - h + 1) (h + 1 + epsilon) ∧\n(List.range' (J - h + 1) (h + 1 + epsilon)).length ≤ h + 2"
+  },
+  "AdditiveWindow61.broad_coefficients": {
+    "universes": [],
+    "proposition": "((((43 : Rat) / (450 : Rat)) / ((1 : Rat) - ((2 : Rat) / (100 : Rat)))) = ((43 : Rat) / (441 : Rat))) ∧ ((((63 : Rat) / (20 : Rat)) / ((1 : Rat) - ((23 : Rat) / (400 : Rat)))) = ((1260 : Rat) / (377 : Rat))) ∧ (((1260 : Rat) / (377 : Rat)) < ((7 : Rat) / (2 : Rat))) ∧ ((((4 : Rat) / (3 : Rat)) - (((51 : Rat) / (100 : Rat)) * ((43 : Rat) / (441 : Rat)))) > ((32 : Rat) / (25 : Rat))) ∧ (((32 : Rat) / (25 : Rat)) > ((5 : Rat) / (4 : Rat))) ∧ (((4 : Rat) * ((1260 : Rat) / (377 : Rat))) = ((5040 : Rat) / (377 : Rat))) ∧ (((5040 : Rat) / (377 : Rat)) < (14 : Rat))"
+  },
+  "AdditiveWindow61.broad_slope_and_root": {
+    "universes": [],
+    "proposition": "((((5 : Rat) / (4 : Rat)) * ((49 : Rat) / (100 : Rat))) = ((49 : Rat) / (80 : Rat))) ∧ (((49 : Rat) / (80 : Rat)) > ((11 : Rat) / (18 : Rat))) ∧ ((((49 : Rat) / (80 : Rat)) - ((11 : Rat) / (18 : Rat))) = ((1 : Rat) / (720 : Rat))) ∧ ((((5 : Rat) / ((56 : Rat) * ((1 : Rat) / (100 : Rat)))) ^ 2) = ((15625 : Rat) / (196 : Rat))) ∧ (((15625 : Rat) / (196 : Rat)) > (79 : Rat)) ∧ ((((9 : Rat) / (2 : Rat)) ^ 2) > (20 : Rat))"
+  },
+  "AdditiveWindow61.early_sign": {
+    "universes": [],
+    "proposition": "(((((9 : Rat) / (2 : Rat)) * ((151 : Rat) / (100 : Rat))) * ((7 : Rat) / (2 : Rat))) < (24 : Rat)) ∧ ((((43 : Rat) / (441 : Rat)) + ((9167 : Rat) / (14700 : Rat))) = ((31801 : Rat) / (44100 : Rat))) ∧ (((31801 : Rat) / (44100 : Rat)) < ((3 : Rat) / (4 : Rat))) ∧ (((((51 : Rat) / (100 : Rat)) ^ 2) * ((151 : Rat) / (100 : Rat))) = ((392751 : Rat) / (1000000 : Rat))) ∧ (((392751 : Rat) / (1000000 : Rat)) < ((2 : Rat) / (5 : Rat))) ∧ ((((24 : Rat) / (50 : Rat)) + (((2 : Rat) / (5 : Rat)) * ((3 : Rat) / (4 : Rat)))) = ((39 : Rat) / (50 : Rat))) ∧ (((39 : Rat) / (50 : Rat)) < (1 : Rat))"
+  },
+  "AdditiveWindow61.broad_endpoints": {
+    "universes": [],
+    "proposition": "(((20 : Rat) * ((((14 : Rat) / (100 : Rat)) * ((9 : Rat) / (2 : Rat))) - ((5 : Rat) / (4 : Rat)))) = (-((62 : Rat) / (5 : Rat)))) ∧ ((-((62 : Rat) / (5 : Rat))) < (-((14 : Rat) / (3 : Rat)))) ∧ ((((32 : Rat) / (25 : Rat)) * ((49 : Rat) / (100 : Rat))) = ((392 : Rat) / (625 : Rat))) ∧ (((((392 : Rat) / (625 : Rat)) * (9 : Rat)) * ((1 : Rat) - ((9 : Rat) / (79 : Rat)))) > ((14 : Rat) / (3 : Rat))) ∧ ((((((392 : Rat) / (625 : Rat)) * (9 : Rat)) * ((1 : Rat) - ((9 : Rat) / (79 : Rat)))) - ((14 : Rat) / (3 : Rat))) = ((9926 : Rat) / (29625 : Rat)))"
+  },
+  "AdditiveWindow61.small_coefficients": {
+    "universes": [],
+    "proposition": "((((43 : Rat) / (450 : Rat)) / ((1 : Rat) - ((2 : Rat) / (1000 : Rat)))) = ((430 : Rat) / (4491 : Rat))) ∧ ((((4 : Rat) * ((63 : Rat) / (20 : Rat))) / ((1 : Rat) - ((23 : Rat) / (4000 : Rat)))) = ((50400 : Rat) / (3977 : Rat))) ∧ (((50400 : Rat) / (3977 : Rat)) < (13 : Rat)) ∧ ((((4 : Rat) / (3 : Rat)) - (((501 : Rat) / (1000 : Rat)) * ((430 : Rat) / (4491 : Rat)))) > ((257 : Rat) / (200 : Rat))) ∧ ((((257 : Rat) / (200 : Rat)) * ((499 : Rat) / (1000 : Rat))) = ((128243 : Rat) / (200000 : Rat))) ∧ (((128243 : Rat) / (200000 : Rat)) > ((16 : Rat) / (25 : Rat))) ∧ (((16 : Rat) / (25 : Rat)) > ((11 : Rat) / (18 : Rat))) ∧ ((((5 : Rat) / ((52 : Rat) * ((1 : Rat) / (1000 : Rat)))) ^ 2) > (9000 : Rat))"
+  },
+  "AdditiveWindow61.moments": {
+    "universes": [],
+    "proposition": "((((((2 : Rat) * ((51 : Rat) / (100 : Rat))) + (1 : Rat)) + ((51 : Rat) / (151 : Rat))) / (6 : Rat)) < ((2 : Rat) / (5 : Rat))) ∧ ((((10000 : Rat) / ((49 : Rat) * (149 : Rat))) + ((1 : Rat) / (2 : Rat))) < ((15 : Rat) / (8 : Rat))) ∧ ((((((2 : Rat) * ((501 : Rat) / (1000 : Rat))) + (1 : Rat)) + ((501 : Rat) / (1501 : Rat))) / (6 : Rat)) < ((39 : Rat) / (100 : Rat))) ∧ ((((1000000 : Rat) / ((499 : Rat) * (1499 : Rat))) + ((1 : Rat) / (2 : Rat))) < ((147 : Rat) / (80 : Rat)))"
+  },
+  "AdditiveWindow61.left_kernel": {
+    "universes": [],
+    "proposition": "((((17 : Rat) / (12 : Rat)) ^ 2) > (2 : Rat)) ∧ ((((1 : Rat) + ((3 : Rat) / (4 : Rat))) + ((((3 : Rat) / (4 : Rat)) ^ 2) / (2 : Rat))) > (2 : Rat)) ∧ ((((4 : Rat) * ((17 : Rat) / (12 : Rat))) / ((1 : Rat) - ((3 : Rat) / (400 : Rat)))) = ((6800 : Rat) / (1191 : Rat))) ∧ (((6800 : Rat) / (1191 : Rat)) < ((23 : Rat) / (4 : Rat))) ∧ ((((151 : Rat) / (100 : Rat)) * ((23 : Rat) / (4 : Rat))) < ((35 : Rat) / (4 : Rat)))"
+  },
+  "AdditiveWindow61.right_kernel": {
+    "universes": [],
+    "proposition": "((((29 : Rat) / (20 : Rat)) ^ 2) > ((21 : Rat) / (10 : Rat))) ∧ (((8 : Rat) / (3 : Rat)) > ((21 : Rat) / (10 : Rat))) ∧ (((((441 : Rat) / (100 : Rat)) * ((29 : Rat) / (20 : Rat))) / ((1 : Rat) - ((1 : Rat) / (100 : Rat)))) = ((12789 : Rat) / (1980 : Rat))) ∧ (((12789 : Rat) / (1980 : Rat)) < ((13 : Rat) / (2 : Rat)))"
+  },
+  "AdditiveWindow61.broad_remainder": {
+    "universes": [],
+    "proposition": "(((((35 : Rat) / (4 : Rat)) * ((2 : Rat) / (5 : Rat))) + ((((13 : Rat) / (2 : Rat)) * ((51 : Rat) / (100 : Rat))) * ((15 : Rat) / (8 : Rat)))) = ((15545 : Rat) / (1600 : Rat))) ∧ (((((51 : Rat) / (100 : Rat)) * ((15545 : Rat) / (1600 : Rat))) - ((100 : Rat) / (251 : Rat))) < ((14 : Rat) / (3 : Rat)))"
+  },
+  "AdditiveWindow61.small_remainder": {
+    "universes": [],
+    "proposition": "((((35 : Rat) / (4 : Rat)) * ((39 : Rat) / (100 : Rat))) = ((273 : Rat) / (80 : Rat))) ∧ (((((13 : Rat) / (2 : Rat)) * ((501 : Rat) / (1000 : Rat))) * ((147 : Rat) / (80 : Rat))) = ((957411 : Rat) / (160000 : Rat))) ∧ (((957411 : Rat) / (160000 : Rat)) < (6 : Rat)) ∧ ((((273 : Rat) / (80 : Rat)) + (6 : Rat)) = ((753 : Rat) / (80 : Rat))) ∧ (((((501 : Rat) / (1000 : Rat)) * ((753 : Rat) / (80 : Rat))) - ((1000 : Rat) / (2501 : Rat))) < ((13 : Rat) / (3 : Rat)))"
+  },
+  "AdditiveWindow61.small_endpoints": {
+    "universes": [],
+    "proposition": "(((20 : Rat) * ((((13 : Rat) / (1000 : Rat)) * (5 : Rat)) - ((5 : Rat) / (4 : Rat)))) = (-((237 : Rat) / (10 : Rat)))) ∧ ((-((237 : Rat) / (10 : Rat))) < (-((13 : Rat) / (3 : Rat)))) ∧ (((((16 : Rat) / (25 : Rat)) * (7 : Rat)) * ((1 : Rat) - ((7 : Rat) / (9000 : Rat)))) > ((13 : Rat) / (3 : Rat)))"
+  }
+}

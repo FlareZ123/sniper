@@ -393,5 +393,6 @@ The new factor checker independently verifies discovered factors by full
 trial division; it does not depend on the older prime-testing helper.
 Same-invocation team members checked the new matrix identities, transfer,
 and cap application. That internal review is not independent persistent
-acceptance. The remaining `b>=2` regular-line-graph window and arbitrary
-class-complement topologies remain separate structural questions.
+acceptance. The [complete b=2 successor](q1-cone-linegraph-b2-complete-agent63.md) now closes the next cross degree, and [all-fixed-b finiteness](q1-cone-linegraph-rational-poles-agent63.md) gives effective finite lists at every fixed b. Remaining b>=3 profiles and arbitrary class-complement topologies are separate structural questions.
+
+Current successor: [complete b=3 exclusion](q1-cone-linegraph-b3-complete-agent63.md) and the [full supported-residue classification](q1-cone-linegraph-residue-classification-agent63.md) now close b<=3; effective finiteness holds at every fixed b, and unrestricted b>=4 remains open.

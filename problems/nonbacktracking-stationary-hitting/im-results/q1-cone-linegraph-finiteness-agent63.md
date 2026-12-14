@@ -6,6 +6,10 @@ branch. It does not assert that the remaining finite candidates are empty,
 does not settle unrestricted cone rigidity, and changes no original-problem
 solution count. Independent persistent review remains pending.
 
+## Current successor status
+
+The [complete b=2 theorem](q1-cone-linegraph-b2-complete-agent63.md) now excludes all26 settings and every opposite order. The [all-fixed-b successor](q1-cone-linegraph-rational-poles-agent63.md) also resolves the rational and linear pole gap, giving effective finite profiles at every fixed b. The irreducible-pole argument and explicit bounds below remain valid foundations; their former open b=2 and rational-pole obligations are no longer the current frontier.
+
 ## 1. Statements and dependencies
 
 Suppose the chosen degree-class complement of a noncomplete locally uniform
@@ -363,9 +367,6 @@ integer `C`. The trace-only mode is `--trace-only`. The output is an exact
 arithmetic certificate; no probabilistic factorization, graph sampling or
 floating-point comparison is used.
 
-Remaining work is to sharpen the caps, enumerate and exclude the bounded
-`b=2` profiles, and treat rational-pole settings for general `b`. A reduced
-linear denominator or reducible quadratic is not covered by Theorem A.
-No assertion of universal rational-pole nonresonance is made. Neither the
-finite theorem nor the computational census replaces independent
-persistent mathematical review.
+The successor manuscripts linked above complete the b=2 exclusion and treat every rational/linear setting for fixed-b finiteness. The remaining task is to exclude the finite lists at b>=3 or prove a uniform obstruction. This paper's Theorem A retains its irreducible-quadratic scope; the successor may select one good factor instead of claiming full-denominator nonresonance. Neither the finite theorem nor the later census replaces independent persistent mathematical review.
+
+Current successor: [complete b=3 exclusion](q1-cone-linegraph-b3-complete-agent63.md) and the [full supported-residue classification](q1-cone-linegraph-residue-classification-agent63.md) now close b<=3; effective finiteness holds at every fixed b, and unrestricted b>=4 remains open.
