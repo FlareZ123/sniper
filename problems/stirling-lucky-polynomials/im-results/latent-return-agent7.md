@@ -135,3 +135,6 @@ The preceding proofs do not give uniform asymptotic equivalence at r comparable 
 ## 7. Exact diagnostics and dependencies
 
 The accompanying [latent_return7.py](../sims/latent_return7.py) independently enumerates all primitive Dyck states through order seven, using exact rational harmonic B probabilities and integer target-vector counts. It verifies 1,275 cut drift equalities, 197 Lyapunov drift inequalities, 618 latent-return convolutions, and 3,621 exact first-hit masses through return order 22. These are diagnostics, not the proof. The all-order analytic dependencies are the reviewed A17 binary model, A41's exact height/potential identities, A19's arbitrary-vector excursion formula, and A7's successive Gauss-sum transform. No end-to-end Lean claim, universal unimodality proof, new solved count or exhaustive external priority check is made.
+
+
+The [regularized all-state return product](return-product-agent7.md) extends the exact latent convolution to positive regularization, including strict A_0 and nonprimitive states, and evaluates the resulting virtual height-product law, moments and tail constant. The uniform lower bound above uses delta=0 only; no wider ordinary-coefficient range is inferred from this extension.

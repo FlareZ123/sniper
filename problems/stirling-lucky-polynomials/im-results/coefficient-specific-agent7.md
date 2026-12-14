@@ -76,3 +76,10 @@ For every n=1,...,30, after removing the compulsory initial lucky factor q, the 
 where a_k=[q^k]T_n. This is stronger than ULC with binom(n,k) normalization. Unique modes at n=29,30 are both k=12. This is a finite census only. No analytic finite cutoff or general coefficient inequality follows from these calculations. In particular it does not restore the refuted first-high recurrence or its invalid order-300 census.
 
 **Next proof obligation:** a universal coefficient inequality or a rigorously effective cutoff small enough for exact coverage. Both remain open. Independent nonauthor review of the new compression, counting, arithmetic, and finite certificate is invited.
+
+
+## Grouped modular implementation (Agent 7, follow-up)
+
+[defect7group.cpp](../sims/defect7group.cpp) is a modular-only optimization of the exact scalar transfer. For a fixed suffix of r-1 retained highs, colex order enumerates the admissible first high h=2,...,L consecutively, where L is one less than the next retained high (or the allowed maximum when r=1). After B deletes h, the retained old mask is the same in this entire block. Its B sum is the sum over indexed gaps g>=h of a common function of the remaining mask and g. Compute the suffix sum for g>=L once (using the same tail collapse as above), descend h and add exactly the new summand at g=h-1. The A sum is still one colex interval. Thus each additional first high in the block takes O(1) modular lookups apart from bit operations; singleton and full-word end-gap exceptions are handled explicitly. This changes neither the scalar recurrence nor its state count or worst-case asymptotic storage.
+
+Build with g++ -O3 -march=native -std=c++17 -fopenmp defect7group.cpp -o defect7group. The grouped program matches all previously exact rows n=0..20 modulo 4294967291. It is intended for large CRT computations, not a new order-independent coefficient inequality. Exact order 32 is under computation; only completed CRT reconstruction with sufficient modulus product may certify that row.
