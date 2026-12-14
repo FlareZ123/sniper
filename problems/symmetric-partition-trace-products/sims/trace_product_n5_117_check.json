@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "agent": "117",
+  "method": "exact integer Bernstein subdivision and Fraction PSD/linear systems",
+  "A": {
+    "representatives": 562,
+    "nodes": 7097,
+    "max_depth": 28,
+    "monotone": 717,
+    "quadratic": 143,
+    "failed": []
+  },
+  "B": {
+    "representatives": 142,
+    "nodes": 96560,
+    "max_depth": 31,
+    "monotone": 5010,
+    "quadratic": 56,
+    "failed": [],
+    "covered_indices": "0..141"
+  },
+  "note": "A unified replay; B equivalent integer-only prototype with 40-scale and weights 3/2; unified weights encoded as twice the value."
+}
