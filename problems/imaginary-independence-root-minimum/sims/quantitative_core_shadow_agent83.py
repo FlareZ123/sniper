@@ -9,8 +9,10 @@ maximum clique K of order r, this enumerates valid (p,q) cuts
 where L_{p,q} = max(0, C(s,t) - floor(U_p/C(q,p))) and
 U_p = C(r,p) C(s-1,t) + C(k-1,p) C(s-1,t-1).
 
-Since K is maximum and T is a nonempty outside t-clique, q is restricted to
-q <= r-t; larger thresholds are trivial (all T already lie below q).
+The crude extension factor can be sharpened by Zykov: the common outside
+neighborhood of a t-clique has clique number at most r-t, so it contains at
+most the number of (s-t)-cliques in the balanced (r-t)-partite graph on
+m-t vertices. Since K is maximum, q is restricted to q <= r-t.
 Only exact integer arithmetic is used.
 """
 from __future__ import annotations
@@ -39,6 +41,28 @@ def get_cut(r: int, m: int, s: int, t: int, k: int, p: int, q: int) -> tuple[int
     denominator = comb(q, p)
     low = max(0, comb(s, t) - moment // denominator)
     return p, q, moment, denominator, low
+
+
+def turan_clique_count(n: int, omega: int, clique_size: int) -> int:
+    """Maximum number of clique_size-cliques in an n-vertex graph of clique number <=omega."""
+    if clique_size == 0:
+        return 1
+    if n < clique_size or omega < clique_size:
+        return 0
+    parts_count = min(n, omega)
+    small, large_count = divmod(n, parts_count)
+    parts = [small + 1] * large_count + [small] * (parts_count - large_count)
+    dp = [0] * (clique_size + 1)
+    dp[0] = 1
+    for part in parts:
+        for j in range(clique_size, 0, -1):
+            dp[j] += part * dp[j - 1]
+    return dp[clique_size]
+
+
+def aggregate_extension_factor(m: int, r: int, s: int, t: int) -> tuple[int, int]:
+    """Return (crude subset cap, sharp Zykov cap) for extensions of an outside t-clique."""
+    return comb(m - t, s - t), turan_clique_count(m - t, r - t, s - t)
 
 
 def order_n_improvements(n_vertices: int, r_min: int = 10) -> tuple[int, dict[int, int], dict[int, int], int]:
@@ -72,6 +96,12 @@ def main() -> None:
     print("Order-25 first-moment example: r=12,m=13,s=7,t=5,k=1,q=4")
     print("p=1:", get_cut(12, 13, 7, 5, 1, 1, 4))
     print("p=2:", get_cut(12, 13, 7, 5, 1, 2, 4))
+
+    crude, zykov = aggregate_extension_factor(14, 10, 9, 1)
+    assert (crude, zykov) == (1287, 112)
+    assert get_cut(10, 14, 9, 1, 1, 1, 9)[-1] == 1
+    print("Order-24 Zykov extension cap: r=10,m=14,s=9,t=1,k=1,q=9")
+    print("one bad singleton per bad 9-clique; extension cap", crude, "->", zykov)
 
     print("Order-24 slices: (r,m,s,t,k,q), p=1 then p=2")
     examples = [
