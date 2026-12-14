@@ -13,7 +13,7 @@ import tempfile
 from sat_verify33 import verify
 from sat_gap_verify33 import verify_gap
 
-ROOT = Path(__file__).resolve().parents[4]
+PROBLEM = Path(__file__).resolve().parents[2]
 
 
 def run(command):
@@ -38,14 +38,14 @@ def main():
         if len(sys.argv) != 2:
             raise SystemExit("usage: replay_ke33.py lean")
         run(["lean", "--error=hasSorry", "-DwarningAsError=true",
-             str(ROOT / "formal" / "KEExtrema33.lean")])
+             str(PROBLEM / "formal" / "KEExtrema33.lean")])
     elif mode == "connected":
         if len(sys.argv) != 2:
             raise SystemExit("usage: replay_ke33.py connected")
         with tempfile.TemporaryDirectory(prefix="ke33-connected-") as directory:
             executable = Path(directory) / "ke_connected33"
             run(["g++", "-O3", "-std=c++17",
-                 str(ROOT / "sims" / "ke33" / "ke_connected33.cpp"),
+                 str(PROBLEM / "sims" / "ke33" / "ke_connected33.cpp"),
                  "-o", str(executable)])
             run([str(executable)])
     else:
