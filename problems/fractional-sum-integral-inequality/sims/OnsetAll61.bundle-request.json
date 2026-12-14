@@ -1,0 +1,57 @@
+{
+  "revision": "c420205965af7759401448b266463cde9d9fd27a",
+  "modules": [
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetArithmetic61.lean",
+      "blob": "c98b0375bce72453330a4423d0721901bc481ab4"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersA61.lean",
+      "blob": "81d956a1065cd92c42be2cd1ebb886f9342d2c0d"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersB61.lean",
+      "blob": "d250ab9d4610b0a67f64458a1cfffa337092708b"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersC61.lean",
+      "blob": "358591fa6451fa346c6ee919e39ea3b3e9043260"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersD61.lean",
+      "blob": "fd984ed29c2123e76bb40a1e782b90a86fa91756"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetEtaPositive61.lean",
+      "blob": "a9bc53091e8430e3a49a113ebac4014f01ddcc75"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetEtaNegative61.lean",
+      "blob": "640fe4681532298e8911446dd20e424f8bcd5ef2"
+    },
+    {
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetAll61.lean",
+      "blob": "fca842d024f4e6ef5a68ee0a586f4108a0d47297"
+    }
+  ],
+  "declarations": [
+    "ExactOnset61.strict_integer_signs",
+    "ExactOnset61.power_input_coverage",
+    "ExactOnset61.parameters"
+  ],
+  "allowed_axioms": [],
+  "expected_statements": {
+    "ExactOnset61.strict_integer_signs": {
+      "universes": [],
+      "proposition": "(let c := ExactOnset61.coefficients (ExactOnset61.eulerEta (ExactOnset61.powerBatch 500001 1000000 1 32 ++ ExactOnset61.powerBatch 500001 1000000 33 32 ++ ExactOnset61.powerBatch 500001 1000000 65 32 ++ ExactOnset61.powerBatch 500001 1000000 97 32) false) (ExactOnset61.eulerEta (ExactOnset61.powerBatch 499999 1000000 1 32 ++ ExactOnset61.powerBatch 499999 1000000 33 32 ++ ExactOnset61.powerBatch 499999 1000000 65 32 ++ ExactOnset61.powerBatch 499999 1000000 97 32) true)\n let left := ExactOnset61.probe c 10816562869\n let right := ExactOnset61.probe c 10816562870\n left.ok && right.ok && decide (left.hi < 0 ∧ 0 < right.lo ∧ (-41)*ExactOnset61.scale < left.lo*1000000000000 ∧ left.hi*1000000000000 < (-40)*ExactOnset61.scale ∧ 19*ExactOnset61.scale < right.lo*1000000000000 ∧ right.hi*1000000000000 < 20*ExactOnset61.scale)) = true"
+    },
+    "ExactOnset61.power_input_coverage": {
+      "universes": [],
+      "proposition": "((List.range 32).map (fun j => 1+j) ++ (List.range 32).map (fun j => 33+j) ++ (List.range 32).map (fun j => 65+j) ++ (List.range 32).map (fun j => 97+j)) = (List.range 128).map (fun j => j+1)"
+    },
+    "ExactOnset61.parameters": {
+      "universes": [],
+      "proposition": "ExactOnset61.scale = (2 : Int)^256 ∧ ExactOnset61.powerTerms = 192 ∧ ExactOnset61.etaTerms = 128 ∧ ExactOnset61.betaTerms = 160 ∧ ExactOnset61.numerator = (500001 : Int) ∧ ExactOnset61.denominator = (1000000 : Int) ∧ ExactOnset61.firstFailure = (10816562870 : Int) ∧ ExactOnset61.binomialTail = (2 : Int)^256 / 2^193 ∧ ExactOnset61.etaTail = (2 : Int)^256 / 2^128"
+    }
+  }
+}
