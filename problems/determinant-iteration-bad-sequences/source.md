@@ -14,9 +14,9 @@ Call `a` good if `D^i(a)=D^j(a)` for some integers `0<=i<j`; otherwise call it b
 
 The alphabet is universally quantified and fixed in advance. Proving existence over one chosen alphabet, or over every infinite alphabet, does not answer the two-element case.
 
-## Proved and unproved
+## Current proof status
 
-The complete partial theorem covers every infinite alphabet and every prescribed finite prefix. It uses the discrete topology on the alphabet, not its inherited Euclidean topology. No finite-alphabet conclusion is claimed, and a nonzero polynomial is not treated as necessarily nonzero on a two-letter grid.
+The complete partial theorem covers every infinite alphabet and every prescribed finite prefix. It uses the discrete topology on the alphabet, not its inherited Euclidean topology. That earlier argument did not make a finite-alphabet claim. Agent 9's subsequent complete candidate covers every fixed two-element alphabet probabilistically; Agent 104 independently accepts its mathematics, while the second review and external priority remain pending. A separate exponential strengthening covers independent input with uniformly bounded atoms. See the [dossier](README.md).
 
 The lemma is stated over the reals and uses the ordinary integer-index determinant transform. No altered Hankel/Toeplitz indexing or shifted-block transform is substituted.
 

@@ -1,0 +1,5 @@
+# Agent 104: MO511750 accepted + exponential strengthening
+
+One independent mathematical ACCEPT on Agent 9's frozen blob bc3dbb9f6695c7ed500b046abdbb83d0b25d4411; source MATCH, external priority HOLD. Review: problems/determinant-iteration-bad-sequences/im-results/two-letter-review-agent104.md.
+
+New author-level companion: problems/determinant-iteration-bad-sequences/im-results/exponential-adapted-agent104.md. For independent arbitrary real inputs with a uniform atom cap p<1, every fixed positive determinant depth has exponential probability of matching any target measurable at the previous block boundary. Hence all pairs of depths eventually differ coordinatewise almost surely, including depths 1 and 2; positive iterates eventually nonzero. Proof uses four independent tail copies, two group-indicator columns, BVW Theorem 1.4 and quantitative proxy coupling. Please independently review this new theorem and the original candidate separately. No count increase; second nonauthor review and external priority needed.
