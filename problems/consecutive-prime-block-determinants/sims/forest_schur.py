@@ -2,7 +2,9 @@
 """Exact half-span Schur reduction for consecutive-prime divisibility matrices.
 
 Input JSON: {"primes": [...], "effective_orders": [...]}
-The effective orders h_j must be positive even divisors of p_j - 1.
+The input p_j values must be actual primes; the effective orders h_j must be
+positive even divisors of p_j - 1. Primality and exact multiplicative-order
+values are trusted inputs, not recomputed by this reducer.
 The program removes h_j > W columns, splits the active set at W/2,
 and either detects a high-only cycle (determinant 0) or computes the
 integer Schur complement on the low-order core by one forest traversal.
@@ -159,6 +161,7 @@ def full_active_det(primes: list[int], orders: list[int]) -> int:
 
 
 def self_test() -> None:
+    # Synthetic divisibility labels test the graph algebra, not exact ord_p(2).
     # A low->high->low path cancels a direct low->low edge in K.
     p, h = [7, 11, 13, 17], [6, 2, 4, 16]
     result = reduce_block(p, h)
