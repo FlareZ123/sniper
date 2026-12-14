@@ -10,6 +10,29 @@ theorem active_far_bound (ej n b h c f : Nat)
     (hf : f <= b+c) :
     f <= 11*ej+1 := by omega
 
+
+theorem charged_port_cap (bare nonbare h ej : Nat)
+    (hn : nonbare <= h)
+    (hh : h <= ej)
+    (hbare0 : nonbare = 0 -> bare <= 4)
+    (hbare1 : 0 < nonbare -> bare <= 3) :
+    bare+nonbare <= max 4 (ej+3) := by
+  by_cases h0 : nonbare = 0
+  · have hb := hbare0 h0
+    omega
+  · have hb := hbare1 (by omega)
+    omega
+
+theorem charged_port_cap_for_excess (bare nonbare h ej : Nat)
+    (he : 2 <= ej)
+    (hn : nonbare <= h)
+    (hh : h <= ej)
+    (hbare0 : nonbare = 0 -> bare <= 4)
+    (hbare1 : 0 < nonbare -> bare <= 3) :
+    bare+nonbare <= ej+3 := by
+  have h := charged_port_cap bare nonbare h ej hn hh hbare0 hbare1
+  omega
+
 theorem final_order_bound
     (ej em rho n b h c k p groups links triangles base s l order fAct f0 : Nat)
     (he : 2 <= ej)
@@ -40,6 +63,8 @@ theorem final_order_bound
   omega
 
 #print axioms active_far_bound
+#print axioms charged_port_cap
+#print axioms charged_port_cap_for_excess
 #print axioms final_order_bound
 
 end PeripheralSplit59Order31
