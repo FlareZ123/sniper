@@ -9,8 +9,9 @@ maximum clique K of order r, this enumerates valid (p,q) cuts
 where L_{p,q} = max(0, C(s,t) - floor(U_p/C(q,p))) and
 U_p = C(r,p) C(s-1,t) + C(k-1,p) C(s-1,t-1).
 
-Only exact integer arithmetic is used. The output is a necessary-condition
-library, not a graph-realizability test.
+Since K is maximum and T is a nonempty outside t-clique, q is restricted to
+q <= r-t; larger thresholds are trivial (all T already lie below q).
+Only exact integer arithmetic is used.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ def cuts(r: int, m: int, s: int, t: int, k: int) -> Iterator[tuple[int, int, int
     if not (1 <= k <= r and 1 <= t < s <= m and s <= r):
         raise ValueError("require 1 <= k <= r and 1 <= t < s <= min(m,r)")
     n = comb(s, t)
-    for q in range(1, r):
+    for q in range(1, r - t + 1):
         for p in range(1, q + 1):
             moment = comb(r, p) * comb(s - 1, t) + comb(k - 1, p) * comb(s - 1, t - 1)
             denominator = comb(q, p)
@@ -32,8 +33,8 @@ def cuts(r: int, m: int, s: int, t: int, k: int) -> Iterator[tuple[int, int, int
 
 
 def get_cut(r: int, m: int, s: int, t: int, k: int, p: int, q: int) -> tuple[int, int, int, int, int]:
-    if not (1 <= p <= q < r):
-        raise ValueError("require 1 <= p <= q < r")
+    if not (1 <= p <= q <= r - t):
+        raise ValueError("require 1 <= p <= q <= r-t for a nontrivial maximum-clique threshold")
     moment = comb(r, p) * comb(s - 1, t) + comb(k - 1, p) * comb(s - 1, t - 1)
     denominator = comb(q, p)
     low = max(0, comb(s, t) - moment // denominator)
@@ -41,12 +42,9 @@ def get_cut(r: int, m: int, s: int, t: int, k: int, p: int, q: int) -> tuple[int
 
 
 def main() -> None:
-    print("Order-25 example: r=12,m=13,s=7,t=5,k=10,q=11")
-    for p in range(1, 7):
-        print(get_cut(12, 13, 7, 5, 10, p, 11))
-    best = max(cuts(12, 13, 7, 5, 10), key=lambda row: row[-1])
-    assert best == (4, 11, 4860, 330, 7), best
-    print("best order-25 cut:", best)
+    print("Order-25 first-moment example: r=12,m=13,s=7,t=5,k=1,q=4")
+    print("p=1:", get_cut(12, 13, 7, 5, 1, 1, 4))
+    print("p=2:", get_cut(12, 13, 7, 5, 1, 2, 4))
 
     print("Order-24 slices: (r,m,s,t,k,q), p=1 then p=2")
     examples = [
