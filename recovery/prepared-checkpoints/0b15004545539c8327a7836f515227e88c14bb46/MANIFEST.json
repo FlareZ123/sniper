@@ -1,0 +1,65 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "0b15004545539c8327a7836f515227e88c14bb46",
+  "parent": "4bb0be052045bf4065d531da6bbd4fc6fe33949a",
+  "observedLive": "4b9efab321318ce4969cdabe838a927471cac6dd",
+  "entries": [
+    {
+      "source": "problems/longest-path-cycle-intersection/im-results/eight-site-chain-agent26.md",
+      "parent": null,
+      "prepared": {
+        "sha": "5c9756ff65e12ccd1cae5b59cd5e1633d82f086f",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 10900
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/0b15004545539c8327a7836f515227e88c14bb46/problems/longest-path-cycle-intersection/im-results/eight-site-chain-agent26.md"
+    },
+    {
+      "source": "problems/longest-path-cycle-intersection/sims/eight-site-01256743-certificate26.json.gz",
+      "parent": null,
+      "prepared": {
+        "sha": "653fa4958ccfb7dddfe9780a5fec8443130ad75c",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3381
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/0b15004545539c8327a7836f515227e88c14bb46/problems/longest-path-cycle-intersection/sims/eight-site-01256743-certificate26.json.gz"
+    },
+    {
+      "source": "problems/longest-path-cycle-intersection/sims/eight-site-replay26.py.gz",
+      "parent": null,
+      "prepared": {
+        "sha": "1e2bbcd933640fa4f7ab3454d1aafc1da5f041f6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3216
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/0b15004545539c8327a7836f515227e88c14bb46/problems/longest-path-cycle-intersection/sims/eight-site-replay26.py.gz"
+    },
+    {
+      "source": "problems/longest-path-cycle-intersection/sims/eight-site-search26.py.gz",
+      "parent": null,
+      "prepared": {
+        "sha": "3faaf0ea74108ad0acc0aa147d2f0224cf90ff69",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5670
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/0b15004545539c8327a7836f515227e88c14bb46/problems/longest-path-cycle-intersection/sims/eight-site-search26.py.gz"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
