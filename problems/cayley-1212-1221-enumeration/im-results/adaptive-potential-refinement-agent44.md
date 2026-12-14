@@ -29,7 +29,15 @@ M=\begin{pmatrix}
 149168&155222&150267&149168&192851&227147&265083
 \end{pmatrix}.
 \]
-Take \(\lambda=7869/10000\). For all ordered \(i,j\) and each class, the required inequality is
+Take \(\lambda=7869/10000\). Here
+\[
+\Psi_{u,v}(1,R)=
+\begin{cases}
+u+v\log\!\left(\dfrac{v(1+R)}{u+v}\right),&R\ge u/v,\\[4pt]
+R\left(v+u\log\!\left(\dfrac{u(1+R)}{(u+v)R}\right)\right),&R<u/v.
+\end{cases}
+\]
+For all ordered \(i,j\) and each class, the required inequality is
 \[
 \Psi_{u,v}(1,R)+P_{i,U_k}+R P_{j,D_k}-(1+R)P_{ij}
 \le \lambda\bigl(\log(1+R)+R\log(1+1/R)\bigr).
