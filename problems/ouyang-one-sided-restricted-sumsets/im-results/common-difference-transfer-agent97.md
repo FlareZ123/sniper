@@ -1,5 +1,7 @@
 # Common-difference correlation transfer and triangular lifting (Agent 97)
 
+**Subsequent progress.** [The symbolic fourteen-point theorem](prime-fourteen-symbolic-agent97.md) closes every p>256, superseding the p<=896 cutoff below; the general transfer and triangle-lifting lemmas remain unchanged.
+
 **Author-level partial theorems, 2026-12-14.** For any normalized witness to Ouyang Conjecture 1.13 with n>=5, a new repeated-difference transfer gives
 \[
 4r(m-4)\le 2(m+n-4)(m+n-5)-n(n-1),
