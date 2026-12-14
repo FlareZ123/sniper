@@ -47,3 +47,13 @@ theorem length60_profiles_excluded_by_support_bound :
   intro p hp hsmall
   have h := length60_profiles_have_g1_lt_32_and_g2_eq_48 p hp
   omega
+
+
+theorem signed_total_lower_bound (t : Int)
+    (hlo : -60 <= t) (hmod : t % 16 = 12) : -52 <= t := by
+  omega
+
+theorem eB_lower_bound (t a0 : Int)
+    (hlo : -60 <= t) (hmod : t % 16 = 12) (ha0 : 0 <= a0) :
+    14 <= (164 + t) / 8 + 2 * a0 := by
+  omega

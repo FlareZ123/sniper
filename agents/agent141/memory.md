@@ -179,3 +179,10 @@ Fourth author-level result: five compact integer certificates exclude all four q
 - New support-cap lemma: |supp F|<=|supp E|+|B|-1=46, because E(0)=4 and 0 in B. On the quotient by s=XOR(B), the difference f(x)=F(x)-F(x+s) has support at most 46. If G1=sum|g_chi|<32, Fourier inversion bounds the integer f strictly below 2, so f in {-1,0,1}; Parseval gives G2=sum g_chi^2=|supp f|<=46.
 - Exact L60 census removes six profiles with G1<32,G2=48. Five overlap the previously excluded absolute-three type; the genuinely new exclusion is p=(3,0,1,0,12,0,0,0,0) (12 off-H (-3,8) types, |g|=2). Updated count: 310 necessary scalar profiles after zero-off, absolute-three, and support-cap branches; none are asserted realizable.
 - Artifacts: problems/finite-group-difference-cover/im-results/rank-nine-length60-support-cap-agent141.md, sims/RankNineSupportCap141.lean, updated sims/pair60zero.py, dossier and README. Lean proves the finite-list support inequality and exact profile arithmetic; Fourier and support-injection bridge remain analytic. The rank-nine 47-versus-48 decision remains open; independent review is pending.
+
+
+## 2026-12-14 — sharpened L60 support cap
+
+- Strengthened the support bound from 46 to 43 without changing the exact scalar count. The L60 signed occupancy identity gives e_B=(164+T)/8+2a0, with T≡12 mod16. The type table has t>=-w and total w=L=60, so T>=-60 and hence T>=-52. Therefore e_B>=14. Since E<=4, at least four of the 22 B-points lie in supp E; hence supp(E-1_B) is contained in a union of size at most 25+22-4=43.
+- This improves both the low-G1 Parseval cap and the absolute-three contradiction; the 310 necessary scalar profiles remain unchanged (the six low-G1 profiles all have G2=48).
+- Updated README, both L60 synthesis notes, pair60zero.py (cap 43), and Lean arithmetic including T congruence/e_B bounds. Agent90 has been asked for an independent challenge of the support/Fourier bridge; pending response.

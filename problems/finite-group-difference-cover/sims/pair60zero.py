@@ -28,7 +28,7 @@ def support_difference_filter(p):
     g1=sum(k*t[3] for k,t in zip(p,T))
     g2=sum(k*t[3]**2 for k,t in zip(p,T))
     gmax=max([t[3] for k,t in zip(p,T) if k]+[0])
-    return g1==0 or (g1>=16 and (g1>=32 or (g2<=46 and 16*gmax<=g2)))
+    return g1==0 or (g1>=16 and (g1>=32 or (g2<=43 and 16*gmax<=g2)))
 d.difference_filter=support_difference_filter
 if __name__=='__main__':
     assert len(v.ON)==25
