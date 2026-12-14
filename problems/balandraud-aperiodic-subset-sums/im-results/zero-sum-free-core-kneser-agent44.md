@@ -227,3 +227,15 @@ A useful sufficient condition for the growth side of the unresolved representati
 has exactly \(7^r\) elements: the addition map from the product of the seven-element supports is injective by the direct-sum hypothesis. Hence \(|\Sigma(S)|\ge7^r\), and BGGH follows as soon as \(7^r\ge F(m)\).
 
 The triple \(\{e_i,2e_i,-3e_i\}\) in the direct-product model satisfies these hypotheses. This criterion isolates one mechanism by which disjoint pair representations can force large growth. The unresolved issue is to obtain a sufficiently large independent packing, or to understand the dependencies when the generated subgroups are not in direct sum.
+
+## Block-product / quotient amplification
+
+The independent-block and proper-subgroup criteria combine. Let \(C_1,\ldots,C_r\subseteq S\) be disjoint blocks whose generated subgroups \(H_i=\langle C_i\rangle\) form an internal direct sum \(H=\bigoplus_iH_i\), and write \(s_i=|\Sigma(C_i)|\). Then
+\[
+|\Sigma(C_1\cup\cdots\cup C_r)|=\prod_{i=1}^r s_i.
+\]
+If H=G, this immediately gives \(|\Sigma(S)|\ge\prod_i s_i\). If H is proper, A11 quotient saturation and \(\pi_H(C_1\cup\cdots\cup C_r)=\{0\}\) imply that \(\Sigma(\pi_H(S\setminus\bigcup_i C_i))=G/H\). Choosing one complement subset sum in each coset and translating the block support gives disjoint copies of \(\Sigma(\bigcup_iC_i)\), so
+\[
+\boxed{|\Sigma(S)|\ge [G:H]\prod_{i=1}^r s_i.}
+\]
+In particular, triples with seven subset sums and one four-element zero-sum block with at least nine subset sums yield factors \(7\) and \(9\), respectively. This packages both product growth and quotient saturation into a single reusable criterion.
