@@ -86,3 +86,24 @@ The rectangle, balanced-partition, large-packing, and small-packing bounds are i
 [RandomDirectedMPFOrbit20.lean](../sims/RandomDirectedMPFOrbit20.lean) kernel-checks the two-bit shared-variable relation, the at-most-two nonexceptional assignments, the fixed-orbit bound, and the pair-range square inequality used in Hoeffding. [check_directed_orbit20.py](../sims/check_directed_orbit20.py) exhausts all perfect matchings for u=2,4,6,8 with 0–3 isolated vertices and verifies that the orbit rule chooses exactly one orientation of every unordered pair. These checks support the orientation bookkeeping; they do not formalize the probability or asymptotic counting proof.
 
 The new statement is a genuine extension of the target distribution, not a resolution of the original explicit-family problem. Literature novelty and independent review remain open.
+
+
+## Corollary: uniform random regular tournaments
+
+For odd n, let T be uniform among all regular tournaments on n vertices. Then there is an absolute c'>0 such that
+\[
+\Pr\big[d_{\rm und}(T)\le2^{-21}n^2\big]\le\exp(-c'n^2)
+\]
+for all sufficiently large odd n.
+
+**Proof.** First take a uniform random tournament. Each vertex outdegree is Bin(n−1,1/2), so Hoeffding and a union bound show that with probability (1-o(1)), every outdegree differs from (d=(n-1)/2) by at most (n^{2/3}). On this event the total degree deviation (D=\sum_v|d^+(v)-d|\le n^{5/3}).
+
+If (d^+(u)>d^+(v)), then there is a directed path from u to v of length at most two. If u→v, use that edge. Otherwise v→u; if no w satisfied u→w→v, then v would beat u and every out-neighbor of u, forcing (d^+(v)>d^+(u)), a contradiction. Reverse the orientation of every edge on such a path. This transfers one unit of outdegree from u to v and leaves any internal vertex unchanged, reducing D by exactly two while reversing at most two edges. Since the total outdegree is fixed, repeatedly choosing a surplus u and deficit v produces a regular tournament after at most D/2 steps and at most D≤n^{5/3} edge reversals. Fix deterministic tie-breaking to obtain a repair map.
+
+Let N=binom(n,2) and L=ceil(n^{5/3}). Every typical tournament is within L edge reversals of its repaired regular tournament. The Hamming ball size (B=\sum_{j\le L}\binom Nj=2^{o(n^2)}). Since at least half of all tournaments are typical for large n, counting preimages gives
+\[
+\Pr[\text{uniform tournament is regular}]\ge (2B)^{-1}=\exp(-o(n^2)).
+\]
+Conditioning the fair-marginal directed-target theorem on regularity therefore changes its ε-exponent by only (o(n^2)), leaving an exponential bound with some c'>0. (square)
+
+The key two-step path lemma is kernel-checked in [RegularTournamentRepair20.lean](../sims/RegularTournamentRepair20.lean); [check_regular_tournament20.py](../sims/check_regular_tournament20.py) exhausts all tournaments through n=5 and seed-samples larger odd orders while checking the repair invariant. The counting argument above, not the finite test, proves the corollary.
