@@ -69,6 +69,26 @@ Because \(0<\omega<180^\circ\), at least one of these two signed expressions is 
 \]
 In particular, every actual complementary two-flush triangle has an acute common apex; if both nonadjacent complementary sectors are available, both apex angles are below 72 degrees. Such a triangle cannot be another high-high peak. This is consistent with, but more explicit than, the already established exclusion of two disjoint high-high peaks.
 
+
+## Low-D exclusivity for a complementary double-flush minimum
+
+Combine the acute-apex angle bound above with the fixed-base comparison theorem in the cyclic-block result. Let S be a complementary two-flush minimum on either pair (AW, A0B0) or (WB, A0B0). Its apex angle is acute. Write its other two triangle angles as theta_1 and theta_2, at the endpoints of its two flush sides. Since theta_1+theta_2=180°−delta>90°, at least one of theta_1,theta_2 is at most 90°.
+
+For the flush label whose triangle endpoint angle is at most 90 degrees, its fixed-base denominator product is
+\[
+D_S=(1+\tan^2(\delta/2))(1+\tan^2(\theta_i/2))<4,
+\]
+because the apex angle is acute and the other factor's angle is at most 90 degrees. The cyclic-block fixed-base theorem gives D_T<4 for every one-flush minimum T on the same polygon edge, while any two distinct minima on a common base satisfy D_S D_T≥16. Therefore **no other one-flush minimum can share that low-D flush label**. Nor can another two-flush minimum share it: the same pair of flush edges determines at most one minimum, and the alternative pair of far edges AW/WB is prohibited by the selected peak's free-contact barrier.
+
+Consequently, at least one of the two flush labels of a complementary double-flush minimum is exclusive among all global minima. If both endpoint angles theta_1,theta_2 were at most 90 degrees, both labels would be exclusive. The remaining two complementary minima would then have to lie on the third label, but two one-flush minima on one base are impossible because both have D<4 and their product would be <16; a two-flush minimum on that third label would require one of the now-exclusive labels or the prohibited AW/WB pair. Thus **a six-minimum configuration containing a complementary double-flush triangle must have exactly one obtuse non-apex angle; the other is at most 90 degrees**. Its obtuse-angle flush label is the only one that can be shared.
+
+This leaves a finite incidence split for S on AW/A0B0:
+- If the AW label is low-D/exclusive, the other two minima must cover WB and A0B0. They are either one-flush minima on those two labels, or a second two-flush minimum on WB/A0B0 together with a one-flush minimum on A0B0.
+- If the A0B0 label is low-D/exclusive, the other two minima must be one-flush minima on AW and WB.
+The mirror split holds for S on WB/A0B0. If both complementary double-flush pairs occur, their low-D labels must be AW and WB respectively, and the third complementary minimum must be one-flush on A0B0. In that case the two complementary apex angles sum to 180°−omega<72°.
+
+The only ingredients beyond the already established angle identities are the fixed-base inequalities D_T<4 for one-flush minima, D_i D_j≥16 for distinct minima on a common base, uniqueness for a fixed pair of flush edges, and the peak-contact barrier against AW/WB as a double-flush pair. This reduction does not yet exclude the remaining incidence patterns.
+
 ## What this does and does not resolve
 
 This sharply localizes the complementary double-flush alternative: it is necessarily a low-apex-angle configuration, not a second high-high peak. It also shows that the two far corners jointly have less than 144 degrees available.
