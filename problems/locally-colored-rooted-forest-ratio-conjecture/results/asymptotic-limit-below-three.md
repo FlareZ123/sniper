@@ -4,7 +4,7 @@
 
 ## Theorem
 
-Let (C(x)) and (S(x)) be the ordinary generating functions for rooted connected block graphs and rooted block forests, respectively, and let (ho) be their common dominant singularity. Then the limiting ratio from Theorem 4.1 satisfies
+Let (C(x)) and (S(x)) be the ordinary generating functions for rooted connected block graphs and rooted block forests, respectively, and let (\rho) be their common dominant singularity. Then the limiting ratio from Theorem 4.1 satisfies
 [
 L_\infty:=\frac{1}{\rho S(\rho)}<3.
 ]
@@ -24,7 +24,7 @@ C(x)=x\exp\!\left(\sum_{k\ge1}\frac{S(x^k)-1}{k}\right),
 \qquad
 S(x)=\exp\!\left(\sum_{k\ge1}\frac{C(x^k)}{k}\right).
 \]
-It also proves that the finite-colour radii (ho_m) decrease to (ho), and Theorem 4.1 identifies (L_\infty=1/(\rho S(\rho))).
+It also proves that the finite-colour radii (\rho_m) decrease to (\rho), and Theorem 4.1 identifies (L_\infty=1/(\rho S(\rho))).
 
 At the square-root singularity, the analytic implicit-function system has vanishing Jacobian determinant. The terms with (k\ge2) are analytic at (x=\rho), since (\rho^k<\rho). The Jacobian with respect to ((C,S)) is
 [
@@ -41,7 +41,7 @@ L_\infty=\frac1{\rho S(\rho)}
 \tag{1}
 ]
 
-## Step 1: a coarse radius bound (ho\le1/4)
+## Step 1: a coarse radius bound (\rho\le1/4)
 
 Write (F_3(x)=G_3^F(x)), (T_3(x)=G_3^T(x)). The (m=3) cycle-index identity and Euler transform give
 [
@@ -110,7 +110,7 @@ Every coefficient is strictly positive. Since each Bernstein basis function (\bi
 [
 \rho_3\le\frac14.
 ]
-Since (ho_m\downarrow\rho), it follows that
+Since (\rho_m\downarrow\rho), it follows that
 [
 \rho\le\frac14.
 \tag{4}
