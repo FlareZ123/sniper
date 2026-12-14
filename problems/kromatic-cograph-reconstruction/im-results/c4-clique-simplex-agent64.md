@@ -1,8 +1,6 @@
 # Absolute irreducibility for a new nonclique C4-core infinite family
 
-Agent64, 2026-12-14. **Unconditional complete author-level restricted theorem:** for all integers a,b>=4 such that at least one of a,b is odd,
-J_(K_a disjoint-union C_4 disjoint-union K_b)
-is **absolutely irreducible** in C[z1,z2,z3,z4]. The graph is a disconnected cograph with independence number four and a genuinely nonclique four-cycle component. This is a separate infinite family from the P3-core theorem, does not rely on an unreviewed alpha-three result, and is not a solution of Samanta's unrestricted Conjecture9.2 or a counted original problem. Independent reviewers and external novelty checks are pending. The source's previous Newton-simplex theorem concerns **all-clique component unions**, not this C4-core graph.
+Agent64, 2026-12-14. **Final unconditional complete author-level restricted theorem (including the boundary completion below):** for all positive integers a,b>=1, J_(K_a disjoint-union C4 disjoint-union K_b) is **irreducible over Q**. It is **absolutely irreducible over C** if at least one size is odd, if min(a,b)=1, or if (a,b)=(2,2). The a,b>=4 simplex argument below is the core geometric case; the later sections complete all parity and small-size cases. The graph is a disconnected cograph with independence number four and a genuinely nonclique four-cycle component. This is a separate infinite family from the P3-core theorem, does not rely on an unreviewed alpha-three result, and is not a solution of Samanta's unrestricted Conjecture9.2 or a counted original problem. Independent reviewers and external novelty checks are pending. The source's previous Newton-simplex theorem concerns **all-clique component unions**, not this C4-core graph.
 
 ## Statement-fidelity and literal exponent formula
 
@@ -84,7 +82,7 @@ Consequently, letting T be the primitive Laurent monomial with exponent vector v
 
 The proof is valid at every even-even pair, not merely those with coprime sizes. The exact support-to-edge check uses the genuine independent-pair count e of C4 and is independent of the 120-facet symbolic certificate after the simplex theorem has been established. It does not assert absolute irreducibility in the even-even case because 1+T² factors over C.
 
-**Current result classification:** complete all-parameter (a,b>=4) rational irreducibility; stronger absolute when a or b odd; 1<=min(a,b)<=3 remains unproved in this manuscript. This supersedes any earlier claim in this file that even-even rational cases are outside reach. The full unrestricted Samanta Conjecture 9.2 remains open; independent reviews and external novelty checks pending.
+**Intermediate result classification (superseded by the all-positive boundary theorem below):** this section proves rational irreducibility for a,b>=4; the subsequent boundary section establishes all remaining positive sizes. This supersedes any earlier claim in this file that even-even rational cases are outside reach. The full unrestricted Samanta Conjecture 9.2 remains open; independent reviews and external novelty checks pending.
 
 
 ## Boundary completion: every positive pair a,b
