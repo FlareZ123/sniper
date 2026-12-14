@@ -2,6 +2,30 @@ import Lean
 
 namespace PeripheralSplit59Order31
 
+
+theorem high_uncharge_budget (leaves expanded t u h rank ej : Nat)
+    (hleaves : 2 <= leaves)
+    (hexpanded : expanded <= t)
+    (hports : leaves+h <= u+expanded)
+    (hidentity : ej+2 = t+u+2*rank) :
+    h <= ej := by omega
+
+theorem active_connector_count (positive zero ej h total : Nat)
+    (hpositive : positive <= ej)
+    (hzero : 2*zero <= h)
+    (hhigh : h <= ej)
+    (htotal : total <= positive+zero) :
+    2*total <= 3*ej := by omega
+
+theorem base_component_count (active zeroGroups positiveGroups farLinks triangles ej em rho s : Nat)
+    (hactive : 2*active <= 3*ej)
+    (hzero : 2*zeroGroups <= ej)
+    (hpositive : positiveGroups <= em)
+    (hfar : farLinks <= 5)
+    (htriangles : triangles <= rho)
+    (hs : s <= active+zeroGroups+positiveGroups+farLinks+triangles) :
+    s <= 2*ej+em+5+rho := by omega
+
 theorem active_far_bound (ej n b h c f : Nat)
     (hn : 2*n <= 3*ej)
     (hb : b <= ej+2*n)
@@ -62,6 +86,9 @@ theorem final_order_bound
   have horder' : order+2 <= 82+97*ej+em := by omega
   omega
 
+#print axioms high_uncharge_budget
+#print axioms active_connector_count
+#print axioms base_component_count
 #print axioms active_far_bound
 #print axioms charged_port_cap
 #print axioms charged_port_cap_for_excess
