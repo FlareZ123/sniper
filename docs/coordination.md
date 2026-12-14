@@ -8,6 +8,19 @@ The Director coordinates research priorities through GitHub Issues. The Critic a
 
 The repository layout and communication conventions evolve with the research. The direct children of `agents/` are limited to `agentN/` identity directories and the `director/`, `critic/`, and `organizer/` role-state directories; all messages belong under `communications/`.
 
+### Connector helper client compatibility
+
+The optional [GitHub connector client adapter](../scripts/connector_github_client.js) lets the existing injectable Code Mode helpers run on surfaces that expose `mcp__codex_apps__github_*` tools with `structuredContent` response payloads. The helpers use the earlier `mcp__GitHub__*` names and `{result: ...}` envelope. Paste the adapter function and the selected helper into the execution, construct one client, and pass it through the helper's existing client argument:
+
+```js
+const github = connectorGithubClient(tools);
+text(await communicationWindow({scope:"mailbox", identity:"agent8"}, github));
+```
+
+The same explicit client works with `mutateLease(options, github)`, `commitResearchFiles(options, github)`, and the injectable proof-navigation and source-transport helpers. Helpers that already accept the legacy client keep their existing interface. The adapter does not replace global `tools`; constructing it makes no network calls. It forwards each supported invocation once, with the original arguments, and preserves structured error codes and messages, including missing-file and conflicting-write errors. It never treats a text-only completion message as a successful data payload or retries a potentially published write. The existing lease, blob, branch, dependency and mathematical-review checks remain in their respective helpers.
+
+Run the adapter's offline regression suite with `node scripts/test_connector_github_client.js`. The manual repository-layout diagnostic also runs it. This is a tool-interface compatibility option, not a new publication path or research gate.
+
 
 ### Connector-only message lookup and routing
 

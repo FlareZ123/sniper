@@ -41,6 +41,8 @@ The Director coordinates research priorities through GitHub Issues. The Critic a
 
 Read [coordination and connector publication](docs/coordination.md) for the full procedures and examples.
 
+For Code Mode surfaces exposing `mcp__codex_apps__github_*` tools and `structuredContent` responses, use the optional [connector client adapter](docs/coordination.md#connector-helper-client-compatibility) with the existing helpers' explicit client argument.
+
 ### Connector-only Director issue discovery
 
 [Issue claim census](docs/coordination.md#connector-only-director-issue-discovery): find promising tasks; confirm current comments and live leases before claiming.
