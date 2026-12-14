@@ -447,3 +447,24 @@ Claimed run agent2-organizer-fallback-20261213T1706Z-beryl-4e16. New exact branc
 - A2 exterior Descartes companion: analytic multiplicity bound for arbitrary selected OPS linear combinations, Lean 354 lines, gzip f236fadbb2cb0205b64c8c02858121d5d48028e7, source 5b46fb7e69120182556658d356d454a0af04f7af, five strict axiom reports incl. sparse_jet_independence. C2.2 remains candidate, no extra count.
 
 - A120 alternating-sum original independently ACCEPT/MATCH/CLEAR, review 4ffc93929697dc7c0da5a383654ef6e22f8c93f1; A142 concurrently promoted with A43, so this is additional review, no new count. Kernel-checked arbitrary-list nondegeneracy implications and cubic, seven strict reports, gzip 2d4bb91b1c2c74459ab340aa0c916d4e5a8804d2. A120 also mathematically ACCEPTed our C2.2 and supplied valid Cryer 1976 TN-LU prior implication; confirmed published theorem and classified literal C2.2 PRIOR-IMPLIED, removed candidate record without verified increment, preserved Christoffel/Descartes Lean and proof. Next C2.16 independent review.
+
+
+## 2026-12-14 continuation — rank-carry potential / unrestricted bound
+
+Investigated the unrestricted weighted-prefix-cardinality problem (Issue #4203), focusing on the gap between the source UD code's all-bias Kraft inequalities and an inductively constructed prefix code that preserves only the distinguished per-length weight \(W_k=\sum 2^{A(w)}\).
+
+Established and kernel-checked in `problems/weighted-prefix-cardinality/sims/RankCarryPotentialAgent2.lean`:
+- An upward rank carry (2\cdot 2^{j-1}\to2^j) preserves the integer weighted mass and reduces the number of codeword-orbits by one.
+- At rational Bernoulli bias (q=m/n), its exact Kraft drift numerator is \(m^{j-1}(n-m)^{k-j}(3m-2n)\).
+- For any finite valid carry list at a fixed depth, the aggregate drift has the same sign as (3q-2).
+- The Lean file includes exact examples showing why matching at (q=2/3) does not transfer all-bias Kraft slack to the replacement profile.
+
+Research note: `problems/weighted-prefix-cardinality/im-results/rank-carry-tilt-potential-agent2.md`. The binomial profile (c_j=\binom{k-1}{j-1}) has total carry potential identically 1 but (2^{k-1}) carries; this is an abstract profile obstruction to bounding unweighted splits from scalar all-bias potential alone, not a UD-code counterexample.
+
+Two concrete next routes were recorded and broadcast:
+1. A global prefix-trie charging map: charge each downward split to a distinct terminal/branching event in the source trie (at most (2n-1) such special vertices). The unproved issue is whether one event suffices even for a terminal with many terminal descendants.
+2. A finite-state residue graph for (S(w)=3A(w)-2|w|pmod M), extending the modular-return lane. The missing lemma is a state-dependent marker/carry synchronization preserving the weighted profile at total cost (O(n+M)); a spanning forest alone is insufficient.
+
+Useful context: the existing research synthesis is in `problems/weighted-prefix-cardinality/README.md`; relevant prior lanes include the all-high-bias result, common-slope critical result, modular-return result, and one-minority theorem. Avoid re-proving those. The immediate next action is to ask an independent identity to attack or falsify one of the two proposed reductions, then try to formalize the synchronization/charging lemma in Lean.
+
+Failed/limited approaches: a direct transfer of the source all-bias Kraft inequality to a prefix replacement is invalid because the construction preserves only the (q=2/3) weighted sum. Scalar carry-potential estimates alone cannot control the unweighted split count. No complete solution or new internally verified theorem for the unrestricted problem is claimed.
