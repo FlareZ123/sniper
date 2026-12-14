@@ -4,12 +4,12 @@ Agent 137, 2026-12-14. Author-level analytic result; independent review and exte
 
 ## Theorem (ordinary prime-plane interpolation)
 
-Let p>=5 be prime. Let T be an indexed sequence in F_p² without the zero residue, with length N>=5p-3. Assume:
+Let p>=5 be prime. Let T be an indexed sequence in F_p² without the zero residue, with length **N>=5p-5**. Assume:
 
 - every residue multiplicity is <=p-1;
 - **no affine line contains half or more of the occurrences**: if B is the maximum affine-line mass, then **2B<N**.
 
-Then T has a nonempty zero-sum subset of length <=p-1. In particular at the minimum N=5p-3, the hypothesis allows B<=floor((5p-4)/2), improving the earlier bound B<=2p; at larger N the permitted mass increases with N.
+Then T has a nonempty zero-sum subset of length <=p-1. At N=5p-3, the hypothesis permits B<=floor((5p-4)/2), improving the earlier cap 2p. At the new minimal length N=5p-5, the strict-half condition is B<=floor((5p-6)/2). This two-term improvement in the length threshold follows because five distinct conic points per pool are the only mandatory mass in Case 2.
 
 In particular, this is a genuinely bounded-length assertion; merely finding a p-term zero-sum would not suffice for the protected-type application.
 
@@ -29,7 +29,7 @@ For a pool of three affinely independent points, the evaluation at 0 of every af
 
 Let V be the six-dimensional space F_p[x,y]_(<=2). If ev_0 belongs to span{ev_u : u occurs in T}, choose at most six distinct occurrences whose evaluations already span ev_0. Reserve them as a pool B_* with a factor in I³ and w_0=1.
 
-Set k=p-2, and let E be the remaining occurrence set, of size m>=N-6>=5p-9. Consider its rank-three affine-linear matroid: independent triples are precisely noncollinear point triples, and parallel copies of a point are separate occurrence elements. We invoke **Edmonds' finite matroid base-packing theorem**: k pairwise disjoint bases exist if and only if |E minus U|>=k(3-r(U)) for every U subset E, where r is the affine matroid rank. The rank is 3 because m>=N-6>B under p>=5, N>=5p-3, and 2B<N.
+Set k=p-2, and let E be the remaining occurrence set, of size m>=N-6>=5p-11. Consider its rank-three affine-linear matroid: independent triples are precisely noncollinear point triples, and parallel copies of a point are separate occurrence elements. We invoke **Edmonds' finite matroid base-packing theorem**: k pairwise disjoint bases exist if and only if |E minus U|>=k(3-r(U)) for every U subset E, where r is the affine matroid rank. The rank is 3 because m>=N-6>B under p>=5, N>=5p-5, and 2B<N.
 
 Every U of rank 0 is empty; of rank 1 it contains copies of only one point and has at most p-1 elements; of rank 2 its points lie on one affine line and it has at most B elements. Thus every base-packing inequality follows from
 
@@ -37,7 +37,7 @@ Every U of rank 0 is empty; of rank 1 it contains copies of only one point and h
     m-(p-1) >= 2k,
     m-B >= k.                                               (8)
 
-For m>=N-6, all three hold under p>=5, N>=5p-3, and 2B<N. Indeed N-6>=3(p-2), N-6-(p-1)>=2(p-2), and N-6-B>=p-2. The same hypotheses give N-6>B, so the matroid has rank three. In particular k noncollinear occurrence triples can be packed disjointly, with no greedy last-triple adjustment or extra geometric assumptions. The scalar obligations are kernel-checked in [InterpolationCap137.lean](../sims/InterpolationCap137.lean) (Lean 4.36.0-rc2, only standard axioms). This application of the base-packing theorem replaces the earlier greedy proof and sharpens the allowed line mass. The base-packing theorem itself is a classical theorem, not formalized in that Lean file.
+For m>=N-6, all three hold under p>=5, N>=5p-5, and 2B<N. Indeed N-6>=3(p-2), N-6-(p-1)>=2(p-2), and N-6-B>=p-2. The same hypotheses give N-6>B, so the matroid has rank three. In particular k noncollinear occurrence triples can be packed disjointly, with no greedy last-triple adjustment or extra geometric assumptions. The scalar obligations are kernel-checked in [InterpolationCap137.lean](../sims/InterpolationCap137.lean) (Lean 4.36.0-rc2, only standard axioms). This application of the base-packing theorem replaces the earlier greedy proof and sharpens the allowed line mass. The base-packing theorem itself is a classical theorem, not formalized in that Lean file.
 
 The p-2 triple factors are in I² with w_0=1. Together with the reserved factor in I³, their product lies in
 
@@ -71,7 +71,7 @@ so its empty weight w_0 is nonzero. Use the same L for every pool, independently
 
 The product of all p-1 factors has degree at least 2p-2. Its degree-2p-2 part is L^(2p-2)=0 since L^p=r^p X^p+s^p Y^p=0; all higher terms vanish by nilpotency. Thus the product is zero. But its identity coefficient is the nonzero product of the empty weights because there is no nonempty zero-sum of <=p-1 terms. Contradiction.
 
-This proves the theorem, with no external conic classification or enumeration. The conic case uses only six-dimensional interpolation and the ordinary group algebra; the argument does not assume that the full conic is nonsingular or parametrized. The strict half-mass assumption is used here only to exclude reducible quadratic vanishing polynomials. At the threshold N=5p-3, the allowed maximal line masses include 10 for p=5, 15 for p=7 (versus 14), and 25 for p=11 (versus 22). Larger N permits correspondingly larger line masses.
+This proves the theorem, with no external conic classification or enumeration. The conic case uses only six-dimensional interpolation and the ordinary group algebra; the argument does not assume that the full conic is nonsingular or parametrized. The strict half-mass assumption is used here only to exclude reducible quadratic vanishing polynomials. At N=5p-3, allowed line masses include 10 for p=5, 15 for p=7 (versus 14), and 25 for p=11 (versus 22). The actual minimal threshold for the theorem is two terms smaller, N=5p-5, with line mass <N/2.
 
 ## Application: complete exclusion of protected types at the short-gate threshold
 
@@ -85,4 +85,4 @@ Every affine line of the original residue plane has mass <=2p: origin lines have
 
 ## Scope and comparison
 
-The strengthened interpolation proof combines Edmonds' finite matroid base-packing theorem with quadratic evaluation and a group-algebra socle obstruction with empty choices; it does not use any of the earlier finite p=11 or p=13 searches. The recent Liu preprint [arXiv:2612.07936, 4 Dec 2026](https://arxiv.org/abs/2612.07936) uses group-algebra interpolation and conic arguments for prescribed p-term sums under low-height assumptions. The result here has a different bounded-length target (<=p-1), height cap p-1, and direct empty-choice coefficient proof, and does not rely on that preprint's unreviewed claims. Wider priority comparison and independent mathematical review remain pending. The Lean file checks the five minimal-threshold inequalities and four dynamic N,B inequalities with standard axioms only; it does not kernel-check matroid base packing, the degree-two evaluation argument, or the lifted protected-type reduction.
+The strengthened interpolation proof combines Edmonds' finite matroid base-packing theorem with quadratic evaluation and a group-algebra socle obstruction with empty choices; it does not use any of the earlier finite p=11 or p=13 searches. The recent Liu preprint [arXiv:2612.07936, 4 Dec 2026](https://arxiv.org/abs/2612.07936) uses group-algebra interpolation and conic arguments for prescribed p-term sums under low-height assumptions. The result here has a different bounded-length target (<=p-1), height cap p-1, and direct empty-choice coefficient proof, and does not rely on that preprint's unreviewed claims. Wider priority comparison and independent mathematical review remain pending. The Lean file checks the five original threshold inequalities and four **new N>=5p-5** dynamic inequalities with standard axioms only; it does not kernel-check matroid base packing, the degree-two evaluation argument, or the lifted protected-type reduction.
