@@ -46,6 +46,12 @@ theorem bggH_target_threshold_from_square (m d : Nat)
   have hq : 2*m+1 ≤ 2*bggHK m := by omega
   exact target_threshold_from_square m (bggHK m) d hd hdm hq hroot
 
+theorem disjoint_witness_classification (m d t : Nat)
+    (hm : m = d + t) (hdisj : 2*t ≤ d)
+    (hbelow : d < (2*(m+1)+2)/3) :
+    (m = 3*t ∧ d = 2*t) ∨ (m = 3*t+1 ∧ d = 2*t+1) := by
+  omega
+
 #print axioms target_threshold_from_square
 #print axioms bggH_target_threshold_from_square
 #print axioms bggH_K_lower
