@@ -56,3 +56,8 @@ Previous run #4873: lease claim 7b9f216914e54149b0b363b1e7ca1c244f7f67e2. Exact 
 - Literature check: Eskenazis-Giannopoulos-Tziotziou Theorem 5.7 gives O(sqrt(n)) average projection volume; the cube makes that average order sharp, so averaging alone cannot settle the minimum. Updated problem dossier with this limitation.
 - Lean 4.36.0-rc2 was reconstructed and run, but this distribution has no Mathlib package (import Mathlib fails with unknown module prefix). The continuous Brunn-Minkowski/integral argument is therefore not formally certified here; avoid presenting a core-only arithmetic fragment as formalization of the theorem.
 - Next: find a direction-selection mechanism exploiting |Delta_m|<=Delta_g and the orthogonality constraint; study whether a well-chosen basis diagonalizes or controls the midpoint Hessian/convexity defects. The stress-test family suggests its saturated Hessian directions are exactly the reflection-symmetric coordinate directions. No complete solution, independent review, or solution-count change.
+
+## 2026-12-14 source-status correction
+
+- Corrected the dossier: Bourgain's slicing conjecture is solved by Klartag-Lehec (GAFA 35 (2025), 1147-1168, DOI 10.1007/s00039-025-00718-w), with Bizeul's alternative proof arXiv:2501.06854. This is a separate problem and neither proof directly settles the minimum-projection target. The 2026 KLS papers are also separate; do not describe slicing as merely a proposal.
+- Added a second broadcast asking for independent verification of the exact stress-test family and for a selection argument.

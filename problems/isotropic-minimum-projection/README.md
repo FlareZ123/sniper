@@ -8,12 +8,12 @@ Find an absolute constant C, independent of n and B, such that every convex body
 
 **Related literature and current limits:**
 
+- **Slicing is solved, but this target is distinct.** Klartag and Lehec, *Affirmative Resolution of Bourgain's Slicing Problem Using Guan's Bound*, Geometric and Functional Analysis 35 (2025), 1147–1168, [DOI](https://doi.org/10.1007/s00039-025-00718-w), prove a dimension-free bound on isotropic constants. Bizeul gives an alternative proof in [arXiv:2501.06854](https://arxiv.org/abs/2501.06854). Neither result by itself gives a constant upper bound on the minimum hyperplane projection ratio considered here.
 - Alonso-Gutierrez, Bastero, Bernues and Wolff, *On the isotropy constant of projections of polytopes*, JFA 258 (2010), 1452-1465, [DOI](https://doi.org/10.1016/j.jfa.2009.10.019), Corollary 5.1 compares isotropic constants of hyperplane projections with the original body. Its estimate incurs a dimension-dependent factor after conversion to the desired volume ratio; comparability alone does not give the requested constant.
 - Eskenazis, Giannopoulos and Tziotziou, *Functional perimeter and the dimensional Brunn-Minkowski inequality for log-concave measures*, Theorem 5.7 (2026 preprint), gives an O(sqrt(n)) upper bound for the average hyperplane projection volume of an isotropic convex body, using Cauchy's projection formula and a functional perimeter estimate. The cube has average projection ratio of order sqrt(n), so averaging cannot by itself yield the minimum-direction constant. [Paper](https://webusers.imj-prg.fr/~alexandros.eskenazis/Perimeter-BM.pdf).
 - Koldobsky, [Stability inequalities for projections](https://arxiv.org/abs/1506.04290), treats projection bodies and related surface-area bounds, not this arbitrary-body assertion.
-- The 2026 slicing/KLS proof proposals give important context for isotropic constants, but they do not by themselves resolve the sharper minimum-projection assertion; see Bizeul-Klartag-Lehec, [arXiv:2610.05474](https://arxiv.org/abs/2610.05474). Their proposed proof status should not be confused with independent verification of this problem.
 
-**Repository distinction:** This is not the existing minimum-projection/maximum-central-section problem. That target has a different denominator and lacks the covariance-isotropic constraint.
+**Repository distinction:** This is not the existing minimum-projection/maximum-central-section problem. That target has a different denominator and lacks the covariance-isotropic constraint. It is also not Bourgain's slicing problem: slicing concerns a large central hyperplane section, whereas the present target concerns a small orthogonal projection in isotropic position.
 
 ## Strongest established partial results
 
