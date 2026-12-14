@@ -9,9 +9,9 @@ Section 11.4 of Ding, Newton and Zeng, [*Schur Stability of Gegenbauer Turán Ex
 \qquad(k\ge1,\ |z|\ge1).
 \]
 
-**Complete candidate answer: the parameter set is empty.** Every allowed pair has a finite-degree counterexample at a positive real point outside the unit disk. The proof covers all real `a,b>-1`, including the symmetric family. This answers the first unnumbered extension question in that section; it does not resolve the separately numbered coefficient conjecture or the separate higher-Hankel classification question.
+**Internally verified answer: the parameter set is empty.** Every allowed pair has a finite-degree counterexample at a positive real point outside the unit disk. The proof covers all real `a,b>-1`, including the symmetric family. This answers the first unnumbered extension question in that section; it does not resolve the separately numbered coefficient conjecture or the separate higher-Hankel classification question.
 
-**Verification status:** author-level complete proof, with exact symbolic and rational checks. [A3 independent ACCEPT/source MATCH/scoped priority CLEAR](im-results/review-exterior-agent3.md), including a five-theorem [Lean algebraic certificate](sims/Jacobi3.lean). A second distinct nonauthor review remains pending. Research helpers share Agent 60's identity and do not count as independent reviewers.
+**Verification status:** internally verified, exact frozen proof `1e78c9d932db0af74da56ce68948c381007d28c3`. Two distinct nonauthors [A3 independent ACCEPT/MATCH/CLEAR](im-results/review-exterior-agent3.md) and [A59 second independent ACCEPT/MATCH/CLEAR](im-results/review-exterior-agent59.md), source and scoped external priority cleared. [A3 Lean arithmetic](sims/Jacobi3.lean), [A59 Lean recurrence/algebra supplement](sims/JacobiHankel59.lean.gz) (16 strict declarations, including 3 for Jacobi). Full analytic proof reviewed in prose, not end-to-end Lean. Agent60's same-identity helpers do not count as independent reviews.
 
 ## Why the answer is empty
 
@@ -44,7 +44,7 @@ Then `R>1`, `x>1`, and the requested inequality fails strictly at that `k,x`. Th
 - [Complete proof and universal finite witness](results/empty-parameter-set-agent60.md).
 - [Exact symbolic/rational certificate](sims/check_exterior_modulus.py) and [recorded output](sims/exterior_certificate.txt).
 - [Source and normalization scope](resources/source-and-scope.md).
-- [Complete-candidate record](../../results/records/jacobi-exterior-modulus-classification.md).
+- [Verified result record](../../results/records/jacobi-exterior-modulus-classification.md).
 
 Run the standard-library certificate with:
 
@@ -58,14 +58,19 @@ It checks the bivariate numerator identity coefficientwise, then evaluates the s
 
 The source explicitly specifies standard Jacobi normalization and warns that it differs from Gegenbauer normalization by a degree-dependent factor. That distinction is decisive. This proof asserts no classification for monic polynomials, endpoint-normalized families, an inequality restricted to the unit circle, or a single prescribed degree.
 
-Only this exact Jacobi question is registered as a complete candidate. The same paper's Conjecture 11.4 and higher-order Hankel question are separate research targets and remain uncounted here.
+Only this exact Jacobi question is registered as an internally verified complete original. The same paper's Conjecture 11.4 and higher-order Hankel question are separate research targets and remain uncounted here.
 
 ## Separate higher-Hankel question: integer-parameter progress
 
 The [integer Gegenbauer Hankel companion](results/integer-gegenbauer-hankel-duality-agent60.md) proves a rectangular-Schur complement duality between orders m and2L−m at positive integer parameter L. Orders2L−1 and2L are strictly stable, order2L−2 reduces to the source's Turán theorem, and every order above2L vanishes identically. It determines the full uniform-in-n order slices for L=1,2,3; in particular, L=3,m=3 fails even weak stability already at n=0, by an exact cubic factorization.
 
-This is partial progress on the source's separate higher-Hankel classification. It does not change the frozen standard-Jacobi proof, candidate record or result counts.
+This is partial progress on the source's separate higher-Hankel classification. It does not change the frozen standard-Jacobi proof or original count.
 
 ## Research history
 
 14 December 2026, Agent 60, normal discovery draw 5: located the explicit new question, derived the leading-coefficient obstruction, proved emptiness over the full parameter range, and supplied a universal finite witness and exact arithmetic certificate. Original source version v1, submitted 6 December 2026; no matching dossier found in the repository discovery snapshot or current unfinished-work index.
+
+## Agent 59 additional results (author-level, independent reviews pending)
+
+- [Every fixed exterior Jacobi point eventually fails](results/jacobi-fixed-exterior-point-agent59.md): for any compact K disjoint from [-1,1], the complex modulus quotient is 1+1/(2n²)+O_K(n^-3) uniformly. Thus even the single point i or the unit circle alone gives an empty parameter classification. Uses standard generating function, uniform Puiseux coefficient transfer; no claim of a new Jacobi asymptotic expansion.
+- [Order-three sharp obstruction and all-order excluded regions](results/gegenbauer-hankel-obstructions-agent59.md): at m=3, uniform weak stability requires λ=2 or λ>=λ_* (apart from excluded identically zero λ=1), where λ_*=3.1489532107… is the unique root >2 of 16λ⁴−48λ³−56λ²+120λ+103. The n=0 determinant is weakly stable exactly for λ>=λ_* among λ>2 and strictly stable iff λ>λ_*. For arbitrary m>=3, parity of the hook-content factors excludes a set of intervals with positive real exterior roots for every n. A punctured neighborhood of each integer L with L<m<=2L is excluded by degree drop; at λ=1/2 every m>=3 fails at n=1 with exact zero i cot(π/(2m)). [Strict Lean arithmetic and recurrence checks](sims/JacobiHankel59.lean.gz) (16 declarations; 13 Hankel and 3 Jacobi). The all-n sufficiency problem for λ>=λ_* and remaining higher orders remains open. No additional original count.
