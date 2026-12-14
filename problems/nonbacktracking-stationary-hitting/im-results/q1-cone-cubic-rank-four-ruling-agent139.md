@@ -119,7 +119,7 @@ s_at_c\beta=4.
 \]
 For each fixed \(a\), at most one \(c\) can satisfy this equation, because the two \(t\)-parameters are distinct; similarly each \(c\) has at most one such \(a\). Hence:
 
-**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
+**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the active cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
 
 In particular, when the four external neighbors are distinct, the active support has the six path/spoke edges and at most two further active cross edges, which must be disjoint. If both cross edges are active, the active subgraph on these seven vertices contains the theta graph with path lengths \(2,3,3\). This requires distinct directions; the same-direction case has no active cross edge. The ambient cubic graph may still contain additional inactive F-edges among these vertices, so this is not a classification or exclusion of the corresponding F 5-cut.
 
