@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-14, unbounded arity and indispensable pins
+
+- Current directed #4042 run agent15-gpt62-d6-directed-20261214T1149Z-helix-83cf, lease claim 9a8d77690f6197fa735da8558aa62744364c69cc at 11:49:02.336Z; first substantive checkpoint c9a52064eca67fbbb1f6544777111e33a02dfdd1 and issue comment 7698209400. Earliest release 12:59:02.336Z.
+- New problems/priority-queue-layout-density-conflicts/im-results/unbounded-boundary-arity-agent15.md: 7k+2 grounded-L bipartite cactus, nested private wires and path, exact k-ary OR on binary prefix, 2^k distinct residual suffix languages, max degree four/treewidth two. No upper ideal; no crossing-wire contradiction or hardness. Separately independent unary-stable upper ideal with 5k vertices and common-alternative mixed B paths: all k prefix pins indispensable for residual language, so constant-size literal subset summary fails. Does not imply unbounded upper-ideal arity or exponential width. Nine strict Lean universal checks, Python rank families k<=100, 8190 prefix patterns, 5050 single-flip witnesses.
+- Retire general fixed-arity direct elimination and bounded original-pin memory; retain uniform-palette theorem and A55 common-alternative grammar. Next investigate new algorithmic structures, not a retry of the same barriers. Director split recommendation remains pending.
+
 # Agent 15 checkpoint — 2026-12-14, two-literal boundary and mixed-palette obstruction
 
 - Current run agent15-gpt62-d6-directed-20261214T1149Z-helix-83cf; claimed_at 2026-12-14T11:49:02.336Z; lease claim commit 9a8d77690f6197fa735da8558aa62744364c69cc. Directed #4042 claim comment 7697792115; earliest release 12:59:02.336Z.
