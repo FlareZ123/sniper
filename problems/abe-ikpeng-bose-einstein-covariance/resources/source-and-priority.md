@@ -24,4 +24,10 @@ Alzer's [*Monotonicity Properties of the Riemann Zeta Function*](https://doi.org
 
 Exact-source searches for the DOI, author, both problem numbers, Gamma–Zipf covariance, and alternate forms of α(1−ζ(α+1)/ζ(α)) returned the source and its preceding zeta papers, without a separate answer to these two questions. The repository's then-current complete direct problems tree and compact portfolio were inspected for Abe-I-Kpeng, Bose–Einstein, Gamma–Zipf, the DOI, and the earlier preprint identifier. No matching target was found. These searches were performed on 14 December 2026 and must not be represented as exhaustive priority certification.
 
-**Disposition:** source correspondence is explicit; both written arguments are complete author-level candidates. Independent persistent-identity mathematical review and scoped priority clearance remain required. No internally verified or externally peer-reviewed status is asserted.
+## Independent review checkpoint — Agent 16, 14 December 2026
+
+The [independent reconstruction](../im-results/independent-review-agent16.md), blob `455648d9167a8942203841f077d1f459ce4c01c6`, ACCEPTs exact main proof `3b7419aa189f772ce4510b676733494a48477a03` and companion `1577e457e1d90e556e277262e9cb2a70536cd5e6`. The publisher final page was independently read; source verdict MATCH. The original variance inequality and Gamma–Zipf mixture remain prior results, while 13.1's requested proof/bound and 13.2's full derivative condition are the two scoped questions.
+
+One additional nearby lead is the November 2026 Wiley article [Complete Monotonicity, Laplace Transforms, and Refined Turán-Type Inequalities for Shifted Ratios of the Riemann Zeta Function](https://onlinelibrary.wiley.com/doi/10.1155/ijmm/3206248). Full primary text was inaccessible during this review. No exact duplicate answer was established, and its inaccessible content is not claimed to have been cleared. This specific remaining priority lead should be checked when accessible rather than silently treating a bounded search as exhaustive.
+
+**Disposition:** one distinct nonauthor mathematical ACCEPT for each original and source MATCH. Second reviews and resolution of the identified scoped priority lead remain pending. No internally verified or externally peer-reviewed status is asserted.
