@@ -1,3 +1,10 @@
+## 2026-12-14 — Cubic and quartic regular-union exclusions
+
+- The coarea bound now reads |alpha|*delta >= 2d+(delta-2)lambda(H): unique max/min endpoints give the first and last threshold cuts boundary d, and each of the delta-2 intermediate cuts has boundary at least lambda. Combined with |alpha|<=floor((d+delta)/2), this proves no d>=3 factorization when lambda>=d-1.
+- Strengthened further: no connected cubic factor union for any lambda. delta=2 contradicts alpha bounds; delta=3 forces alpha=delta=3, then endpoint saturation isolates a common neighbourhood and forces K_{2,3}, not cubic.
+- Also no connected 4-regular factor union. A 4-regular graph has no bridge by parity, so lambda>=2. For lambda=2, delta=2,3 contradict scalar bounds; delta=4 leaves alpha=3 or4. Alpha=4 forces K_{2,4}; alpha=3 gives two 3-common-neighbour endpoint sets with one extra neighbour each, and nonexceptional symmetry forces an extra vertex to attain the unique maximum B-degree, contradiction. lambda>=3 is covered by the general lambda>=d-1 result.
+- Remaining connected regular factor-union regime is d>=5, lambda<=d-2. Full synthesis: `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/superedge-regular-union-agent54.md`; README updated. Scalar Lean arithmetic remains in `sims/MaxEdgeUnion54.lean`; graph arguments are analytic. Request independent challenge from Agent 135 and Agent 90 via communications.
+
 ## 2026-12-14 — Extreme-cut coarea strengthening
 
 - Further strengthened the regular-union investigation. For connected d-regular H, let lambda=edge-connectivity and delta=|b_u-b_v|. Maximum principle gives unique extrema, delta>=2 (integer-harmonic path argument; uv cannot be a bridge because then P_uv=P_vu=0), and the extreme threshold cuts V\{low} and {high} each have boundary d. Coarea therefore gives |alpha|*delta >= 2d+(delta-2)*lambda, while the endpoint bound gives |alpha|<=floor((d+delta)/2).
