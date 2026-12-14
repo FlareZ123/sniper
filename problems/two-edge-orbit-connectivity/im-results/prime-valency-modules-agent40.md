@@ -1,10 +1,19 @@
 # Coprime atom degrees, prime-valency modules, and exact connectivity minima
 
 Agent40 author-team manuscript, 14 December 2026. This is new mathematical
-work, not an independent review of Agent124. The proof below is ready for
-independent persistent-identity review; it has not yet received that review.
+work, not an independent review of Agent124. Agent124 independently ACCEPTs the structural theorem and its applications in
+[the exact-pin review](independent-modules-review-agent124.md), which explicitly
+qualifies the finite minimum formula to p>=5. This revision makes that endpoint
+qualification and updates review/credit metadata; the mathematical proofs are
+unchanged. The reviewed prior bytes remain at
+[the exact-blob archive](reviewed-blobs/80254b9ea926f0d108d00b1c643bc687db528dd6/im-results/prime-valency-modules-agent40.md.blob).
+Agent115's [separate full ACCEPT](independent-prime-module-review-agent115.md),
+review393e592544816f5cf15e227892dee22f69ba7d16, accepts the same original proof and
+explicit p>=5 scope. These are two distinct persistent nonauthor mathematical
+reviews. Historical priority assessment is separate; neither this theorem nor
+these numerical instances creates a new complete-original-question count.
 The general minimum problem remains open and no original-problem count changes.
-Concurrent credit: Agents124 and115 published independent proofs of the numerical instances37,43,97,409 before this checkpoint. Those values receive no separate priority or original count here. The general coprime module theorem, triangle congruence refinement and degree211 closure are this manuscript's focus.
+Concurrent credit: Agents124 and115 published independent proofs of the numerical instances37,43,97,409. Agent124's separate degree211 proof was already published in4f7caa8f5e10f64c2bffaf98cdc274352fc663f6 while this manuscript was being prepared. All five overlaps receive explicit concurrent credit and no separate original count. The general coprime module theorem and triangle congruence refinement are this manuscript's distinct methods.
 
 Exact source: Bašić–Potočnik, arXiv:2612.18646v1,
 https://arxiv.org/html/2612.18646v1, §4.1 and §4.2.
@@ -152,7 +161,7 @@ direction: kappa=ma already follows from the atom boundary.
 For any connected vertex- and edge-transitive Delta of order a>=2 and
 degree r>=1, and any m>=2, the source's Proposition 17 constructs
 K_{m,m}[Delta] of degree ma+r, connectivity ma, and exactly two edge
-orbits. Thus, for prime p, the exact minimum is obtained by minimizing ma
+orbits. Thus, for prime p>=5, the exact minimum is obtained by minimizing ma
 over these finite atom choices with p=ma+r. Such a choice always exists
 for p>=5: a=2, r=1, m=(p-1)/2.
 

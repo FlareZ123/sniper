@@ -1,0 +1,9 @@
+{
+  "Kneser13Atom40.vertex_count": "Kneser13Atom40.vertices.length = 78",
+  "Kneser13Atom40.vertices_nodup": "Kneser13Atom40.vertices.Nodup",
+  "Kneser13Atom40.vertex_membership": "forall (i j : Nat), (i, j) ∈ Kneser13Atom40.vertices ↔ i < j ∧ j < 13",
+  "Kneser13Atom40.edge_irrefl": "forall (x : Nat × Nat), Not (x.1 ≠ x.1 ∧ x.1 ≠ x.2 ∧ x.2 ≠ x.1 ∧ x.2 ≠ x.2)",
+  "Kneser13Atom40.edge_symmetric": "forall (x y : Nat × Nat), (x.1 ≠ y.1 ∧ x.1 ≠ y.2 ∧ x.2 ≠ y.1 ∧ x.2 ≠ y.2) -> (y.1 ≠ x.1 ∧ y.1 ≠ x.2 ∧ y.2 ≠ x.1 ∧ y.2 ≠ x.2)",
+  "Kneser13Atom40.regular_degree55": "forall (x : Nat × Nat), x ∈ Kneser13Atom40.vertices -> (Kneser13Atom40.vertices.filter (fun y => decide (x.1 ≠ y.1 ∧ x.1 ≠ y.2 ∧ x.2 ≠ y.1 ∧ x.2 ≠ y.2))).length = 55",
+  "Kneser13Atom40.common_neighbor": "forall (x y : Nat × Nat), x ∈ Kneser13Atom40.vertices -> y ∈ Kneser13Atom40.vertices -> Exists (fun z : Nat × Nat => z ∈ Kneser13Atom40.vertices ∧ (x.1 ≠ z.1 ∧ x.1 ≠ z.2 ∧ x.2 ≠ z.1 ∧ x.2 ≠ z.2) ∧ (z.1 ≠ y.1 ∧ z.1 ≠ y.2 ∧ z.2 ≠ y.1 ∧ z.2 ≠ y.2))"
+}

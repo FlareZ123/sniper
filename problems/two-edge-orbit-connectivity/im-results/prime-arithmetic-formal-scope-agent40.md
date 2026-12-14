@@ -6,7 +6,7 @@ persistent-identity review or an internally verified status.
 
 Let G be a finite, simple, undirected, connected, p-regular graph with at most
 two edge orbits under its full automorphism group, where p is one of
-37, 43, 97, 409. All four are odd primes congruent to 1 modulo 6. Write c
+37, 43, 97, 211, 409. All five are odd primes congruent to 1 modulo 6. Write c
 for vertex connectivity. To prove the proposed lower bound L, it suffices
 to consider c<L. Each L is below p, so this assumption implies c<p.
 
@@ -148,6 +148,41 @@ violate the strengthened complement inequality:
 This table explains the finite result; the certificate still verifies the
 entire interval, rather than assuming this shorter survivor list complete.
 
+## The additional degree-211 triangle count
+
+For p=211 the source lower bound is 143. The same UNCHANGED admission
+predicate, tested on every 143<=c<156 and 0<=a<=c, leaves exactly
+
+    (c,a,r,s) = (152,76,59,16).
+
+`Prime211Arithmetic40.lower211_or_exception` certifies precisely that
+alternative; `exceptional_tuple_eligible` also proves that the exceptional
+tuple satisfies the predicate. Thus its exclusion is not hidden in the
+arithmetic admission test.
+
+There is a further elementary graph-derived condition. Vertex transitivity
+of F makes T, the number of edges in an F-neighborhood, independent of the
+chosen vertex. Counting each triangle at its three vertices gives
+
+    aT = 3 * (number of triangles of F),
+
+so 3 divides aT. At the exceptional tuple, the two count identities become
+
+    59 mu + 2T = 240,       3 divides 76T.
+
+Because 76=1 modulo 3, T is divisible by 3. Reducing the first identity
+modulo 3 then makes mu divisible by 3. Reducing it modulo 2 makes mu even.
+Since the nonclique connected-complement argument gives mu>0, one obtains
+mu>=6. But then 59 mu>=354>240, a contradiction.
+
+More generally, `Prime211Triangle40.triangle_six_bound` proves
+6r<=s(s-1) from exactly the count identity, 3 dividing aT, mu>0, and the
+residues r=5 modulo 6, s=4 modulo 6, a=1 modulo 3. These residues hold at
+the exceptional tuple. The module `Prime211Combined40` imports the exact
+exception certificate and the triangle-count proof, and derives c>=156
+from the source lower bound and the explicit existence of these counts in
+the exceptional case. It assumes no graph impossibility or group theorem.
+
 ## Separate upper-bound obligations
 
 The proposed attaining atom graphs are:
@@ -157,6 +192,7 @@ The proposed attaining atom graphs are:
 | 37 | 32 | 16 | 5 | 2 | Even subsets of a 5-set, edges of symmetric difference 4. |
 | 43 | 33 | 11 | 10 | 3 | Complete graph K11. |
 | 97 | 72 | 36 | 25 | 2 | Complement of the 6-by-6 rook graph. |
+| 211 | 156 | 78 | 55 | 2 | Kneser graph KG(13,2). |
 | 409 | 288 | 144 | 121 | 2 | Complement of the 12-by-12 rook graph. |
 
 For connected vertex- and edge-transitive Delta, take G=K_(m,m)[Delta]. It
@@ -169,8 +205,23 @@ group: an internal edge has ma plus its number of common Delta-neighbors as
 common neighbors, whereas an external edge has exactly 2r. Since ma>=2a>2r,
 these counts differ. The constructed graph has exactly two edge orbits.
 
-The Lean attainer theorem verifies only the numerical rows. Graph existence,
+The PrimeAtomFinite40 Lean attainer theorem verifies only the numerical rows. Graph existence,
 connectedness and symmetry must be supplied separately, as in the manuscript.
-These four explicit instances do not determine the minimum for all primes
+These five explicit instances do not determine the minimum for all primes
 in the source's infinite family and must not be presented as that stronger
 result.
+
+
+## Successfully audited additional components
+
+The degree211 final arithmetic conclusion passed strict expanded-statement, ordinary-kernel and axiom checks in [module run49338011959](https://github.com/FlareZ123/sniper/actions/runs/49338011959), compiling and replaying all three imported modules. The standalone triangle source passed all3 statements in [run49338029467](https://github.com/FlareZ123/sniper/actions/runs/49338029467). Both use only propext and Quot.sound. These are the exact graph-derived numerical premises described above; graph atom theory is not assumed to be formalized.
+
+The actual Kneser graph source passed7 expanded statements in [run49338544618](https://github.com/FlareZ123/sniper/actions/runs/49338544618), blob809573317be7535af142e8fe8b633476ee5c4204. Its vertices are precisely pairs i<j<13, representing unordered two-element subsets; adjacency is disjointness. It proves enumeration size78, no duplicates, exact membership, symmetry, irreflexivity,55 distinct neighbors at every vertex, and a common graph neighbor for every pair. The initial narrower allowlist omitted the standard Classical.choice dependency of two theorems; it was recorded explicitly, and the same source now passes with Classical.choice,propext,Quot.sound only.
+
+The separate generic join source passed3 expanded statements in [run49338069510](https://github.com/FlareZ123/sniper/actions/runs/49338069510), blob4158f32fc8ee25846e5b9fc8b04e5223dfba5ceb. It uses two disjoint duplicate-free vertex lists of size k and an inductive walk whose every vertex belongs to the graph and survives deletion. Every list with fewer than k deletions leaves connectedness, while deleting one side separates two surviving vertices with different atom labels when internal adjacency preserves labels. Its exact separating-list minimum equals ordinary vertex connectivity for these noncomplete finite joins: the exhibited cut is a k-element vertex set and the lower statement includes every smaller vertex-set cut. Standard Classical.choice,propext,Quot.sound are its declared axiom envelope.
+
+These are separate formal components. No machine-checked instantiation connecting KG(13,2) to the generic join theorem is supplied here. The concrete product identification, coordinate automorphism vertex/edge transitivity and full-group orbit separation remain analytical. No unrestricted reachability predicate replaces actual surviving edges: the walk relation's constructors were inspected, and every intermediate vertex is alive.
+
+Finally [PrimeSRGRange40.lean](../sims/PrimeSRGRange40.lean), blobee61f749901efafdcc1ecaee25567e6fce4576ef, passed all3 expanded statements in [run49338708476](https://github.com/FlareZ123/sniper/actions/runs/49338708476), with only propext and Quot.sound. Its explicit parameter equations, density, parity, p≤1000 and actual discriminant square equation imply precisely the surviving degree157 row. The original source exceeded the tactic budget; explicit finite lambda branches fixed that without changing the statements or raising the budget. The local-orbit theorem and spectral necessity remain analytical.
+
+[Machine-audit summary](../sims/prime-graph40-audit.json) records exact pins, successful runs, manifest digests, axiom envelopes and the preceding failed attempts. Together these five audits cover17 new expanded named statements. They supplement the11 earlier prime arithmetic statements and3 original-equality statements, not replace independent mathematical review.
