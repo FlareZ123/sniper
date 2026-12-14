@@ -71,15 +71,15 @@ def witness():
 def main():
     target=signature(witness(),11)
     assert target==((3,3,(2,2,2)),(4,5,(2,2,3,3)),(4,5,(2,2,3,3)))
-    old={signature(E,11) for E in c.free_eleven(4)}
-    new={signature(E,11) for E in free_components_multiset(4,11)}
+    catalog={signature(E,11) for E in c.free_eleven(4)}
+    prototype={signature(E,11) for E in free_components_multiset(4,11)}
     print("witness_signature:",target)
-    print("present_in_frozen_generator:",target in old)
-    print("present_in_multicomponent_generator:",target in new)
-    print("frozen_catalog_representatives:",len(old))
-    print("multicomponent_signatures:",len(new))
-    assert target in new
-    assert target not in old, "The frozen generator already contains this component multiset."
+    print("present_in_repaired_catalog:",target in catalog)
+    print("present_in_multicomponent_prototype:",target in prototype)
+    print("repaired_catalog_signatures:",len(catalog))
+    print("prototype_signatures:",len(prototype))
+    assert target in prototype
+    assert target in catalog, "The repaired catalog still omits the witness."
 
 if __name__=="__main__":
     main()
