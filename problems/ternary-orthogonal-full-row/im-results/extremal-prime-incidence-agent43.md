@@ -39,7 +39,7 @@ $$
 \|Qx\|^2\le (k-5)\|x\|^2.
 $$
 
-This is an exact codimension-one spectral-norm constraint on the high-induced graph, not merely a bound on its degrees. It may be useful for excluding the remaining admissible h values by interlacing or an integral spectral argument.
+This also implies that **at most one eigenvalue of Q, counted with multiplicity, can lie outside** the interval [-sqrt(k-5),sqrt(k-5)]. Indeed, if the span of eigenvectors with eigenvalues outside that interval had dimension at least two, it would contain a nonzero vector perpendicular to 1, contradicting the displayed norm bound. Thus all but at most one eigenvalue of the high-induced graph lie in [-6,6] for p=47, and in [-sqrt(37),sqrt(37)] for p=37. This is a sharper spectral statement than a bound on the degrees.
 
 ## The all-high case is impossible
 
