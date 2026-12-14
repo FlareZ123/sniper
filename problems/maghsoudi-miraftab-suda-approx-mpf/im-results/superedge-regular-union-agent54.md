@@ -24,7 +24,7 @@ Since C*1=d*1-b, multiplication by the all-ones vector gives Agent 90's potentia
 
 `L_H b = alpha(e_u-e_v)`.
 
-The maximum principle for this Dirichlet problem puts every b_w between b_u and b_v. The energy identity shows that these endpoint values differ and that alpha has the same sign as b_u-b_v. Orient u,v so alpha>0 and b_u=b_v+delta, where delta>0. Since every B-degree lies in [0,d], delta<=d.
+The maximum principle for this Dirichlet problem puts every b_w between b_u and b_v. The energy identity shows that these endpoint values differ and that alpha has the same sign as b_u-b_v. By interchanging B,C (which transposes P and changes the sign of the exceptional coefficient) if necessary, assume alpha>0 and b_u=b_v+delta, where delta>0. Since every B-degree lies in [0,d], delta<=d.
 
 The exceptional product entry satisfies
 
