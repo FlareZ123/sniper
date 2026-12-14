@@ -48,6 +48,26 @@ Substitute \(X=A-1+P\), \(Y=u+B-1-L\), and \(c=Au+Bv\), then collect terms. The 
 
 Because \(kj>0\), this contradicts \(W\in\operatorname{Ap}(S,m)\): it exhibits \(W-kjm\in H\subseteq S\). Thus a type-five candidate is excluded as soon as the common extremal index admits a \(k\) satisfying (*).
 
+
+## A sharper feasibility target
+
+Set \(k_0=\lceil(L+1)/s\rceil\). By definition,
+\[
+L+1\le k_0s\le L+s,\qquad (k_0-1)s\le L.
+\]
+Consequently, the two scale inequalities
+\[
+(L+s)p\le s(v+P-1),\qquad (L+1)t\le sd
+\tag{**}
+\]
+are sufficient for all three conditions (*): the first gives \(k_0p\le v+P-1\), and the second gives
+\[
+(k_0-1)t < \frac{(L+1)t}{s}\le d,
+\]
+hence \((k_0-1)t\le d-1\). Thus proving (**) from the full common-minimum/orbit hypotheses would close the symmetric-\(H\) branch through the conditional lemma.
+
+The inequalities (**) are a sharper, explicit target for independent work. They are **not proved here** and must not be treated as consequences of the existing bounds alone.
+
 ## What remains
 
 The original conductor-extrema argument already supplies the common index and the bounds on \(p,s,t,P,L\). The unresolved step is to prove that a suitable \(k\) exists from the full arithmetic hypotheses, including the four local conditions \(C-w_i\in H\), the orbit relation, and the symmetric-\(H\) parameter restrictions. A natural first choice is \(k=\lceil(L+1)/s\rceil\); the last inequality in (*) is automatic, while the other two still require proof. Do not promote the conditional lemma to a universal exclusion until this feasibility step is established.
