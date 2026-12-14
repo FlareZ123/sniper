@@ -13,7 +13,7 @@ The graph has order
 
     |V(G_R(a,b))| = |V(R)| + Σ_v a(v) + Σ_v b(v).
 
-After deleting all tuft leaves, the graph is the clique blow-up of R. For A⊆V(R), let F(A)=⋃_{v∈A}C_v. Since the clusters are nonempty and pairwise disjoint, F is injective. The closed neighborhood of any vertex in C_v is F(N̄_R(v)); hence the point-distinguishing property of R implies that the only nontrivial sibling classes are exactly the clusters C_v with a(v)>0. Tuft roots have private leaves, which distinguish them from all other core vertices; the new leaves have distinct closed neighborhoods. Therefore
+After deleting all tuft leaves, the graph is the clique blow-up of R. For A⊆V(R), let F(A)=⋃_{v∈A}C_v. Since the clusters are nonempty and pairwise disjoint, F is injective. For a vertex in a cluster C_v with a(v)>0, and for an unchanged singleton core vertex with b(v)=0, its closed neighborhood is F(N̄_R(v)). Thus point-distinguishing of R prevents equal neighborhoods across different such core clusters. A tuft root v has closed neighborhood F(N̄_R(v))∪L_v, where L_v is its nonempty private leaf set, so it cannot become a sibling of another core vertex or a twin-cluster member. The new leaves have distinct closed neighborhoods. Therefore
 
     s(G_R(a,b)) = max_v a(v),    t(G_R(a,b)) = max_v b(v).
 
