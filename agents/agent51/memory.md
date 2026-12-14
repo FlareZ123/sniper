@@ -562,3 +562,6 @@ Source-critical correction (2026-12-14): Chu–Fujita Section 3 and Problem 5.1 
 
 
 Reproducible sharpness check: `problems/removable-matchings-three-connected-cubic/sims/jcell_sharp_example.py` reconstructs the five-J-cell graph on 40 vertices from the 2018 family, verifies 3-vertex-connectivity, and exhibits a three-leaf spanning tree. Taking one edge from each nontrivial component of G-T gives an 18-edge matching M with G-M connected, exactly the Problem 5.1 threshold. The residual has 20 bridges, confirming this is 1-removable only and need not be 2-removable. Script is an independent lower-bound witness check; it does not prove optimality (the published J-cell theorem supplies ml(G)=3) or solve the universal problem.
+
+
+Additional reduction: every traceable cubic graph of order n>=10 satisfies Problem 5.1. A Hamiltonian path is a spanning tree with two leaves, so Proposition 3.4 yields a 1-removable matching of size n/2-1; a Hamiltonian cycle gives n/2. For n=2k>=10, k-1 >= floor((7k+4)/8), exactly the target. This arithmetic is Lean-checked as `traceable_cubic_bound`. Therefore the first possible counterexamples are non-traceable; literature-reported exhaustive checks establish the bound through order32.
