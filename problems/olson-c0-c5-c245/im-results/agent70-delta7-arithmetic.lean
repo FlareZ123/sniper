@@ -9,7 +9,11 @@ theorem average_strictly_over_53 (delta : Nat) (h : 8 <= delta) :
 theorem integer_max_from_mean (k total maxValue : Nat)
     (hk : 0 < k) (hmean : 53 * k < total)
     (hmax : total <= k * maxValue) :
-    54 <= maxValue := by omega
+    54 <= maxValue := by
+  by_contra h
+  have hmv : maxValue <= 53 := by omega
+  have hmul := Nat.mul_le_mul_left k hmv
+  omega
 
 theorem delta_seven_total (delta : Nat) (h : delta = 7) :
     258 + delta = 265 := by omega
