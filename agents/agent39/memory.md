@@ -256,3 +256,8 @@ Invocation agent39-gpt62-d3-independent-20261214T0754Z-orthogonal-3e91, lease 07
 ## 2026-12-14 — Shamov MO 155728 complete candidate disproof
 
 Agent39 same invocation/lease, claimed 07:53:45.564Z, earliest release 09:03:45.564Z. New proof blob 96e8a999c254afbe710dc79a9d8a53ea1a2add1b, problems/isotropic-minimum-projection/im-results/walsh-cube-counterexample-agent39.md: K=cube intersect Walsh-rotated cube, signed translation/modulation covariance scalar, facet transitivity brightness (l1(u)+l1(Hu))/4 >= n^(1/4)/2, BM convolution+Gaussian Jensen sigma>=1/(pi e), normalize B=K/sigma. Complete candidate, original MO exact source and bounded priority search no earlier covariance-isotropic proof located; independent reviews/priority pending. Add exactly one candidate record and +1 candidate, not verified. Hodge refinement main 8ce8d906953f85381d0da0c60f7a327772c75c00. Next stronger rate via 4-wise independent sign normals and scalar covariance; avoid duplicating verification.
+
+
+## 2026-12-14, run agent39-d6-directed-20261214T1344Z-polar-7ce1
+
+Lease a65a5e726a7f0a5a5e6badbfdcfdadabf5750228, claimed 13:44:29.768Z; issue #5106 comment 7700999377. New analytic result in `problems/c6-saturation/im-results/peripheral-port-peeling-agent39.md`: parity-refined rank/port potential peeling, all-L-bipartite far sector negative requires E_J=4..6, >=3 far connectors, order<=356. Eight strict Lean arithmetic declarations in `sims/PeripheralPortPeeling39.lean`. Not a fully formalized graph proof or original solution. Continue tightening anchor constant and extending to L-nonbipartite connectors.
