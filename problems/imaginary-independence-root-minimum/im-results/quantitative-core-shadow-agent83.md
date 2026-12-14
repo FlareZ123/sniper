@@ -90,16 +90,16 @@ Integrate the full p,q-indexed cuts into the exact order-24 profile model, begin
 
 ### Exhaustive parameter sweep for order 24
 
-The exact script also sweeps every nontrivial parameter tuple with n=24, r=10,...,23, m=24-r, 2<=s<=min(r,m), 1<=t<s, 1<=k<=r-s+1, and 2<=q<=r-t. It finds **246** tuples where some p>=2 gives a strictly larger L_{p,q} than p=1. Of these, 234 are improved by p=2 and 12 by p=3; the maximum multiplier gain over p=1 in this finite parameter sweep is one. Counts by r are: 10:1, 11:1, 12:6, 13:7, 14:14, 15:22, 16:28, 17:39, 18:48, 19:41, 20:29, 21:10; r=22,23 have none. This is exhaustive over the stated integer parameter domain, not over graphs and not a proof that any listed clique profile is realizable. It supplies a complete candidate-cut library for integrating into the order-24 profile investigation.
+The exact script also sweeps every nontrivial parameter tuple with n=24, r=10,...,23, m=24-r, 2<=s<=min(r,m), 1<=t<s, 1<=k<=r-s+1, and 2<=q<=r-t. It finds **246** tuples where some p>=2 gives a strictly larger L_{p,q} than p=1. Of these, the maximizing moment order is p=2 in 234 cases and p=3 in 12; the maximum multiplier gain over p=1 in this finite parameter sweep is one. Counts by r are: 10:1, 11:1, 12:6, 13:7, 14:14, 15:22, 16:28, 17:39, 18:48, 19:41, 20:29, 21:10; r=22,23 have none. This is exhaustive over the stated integer parameter domain, not over graphs and not a proof that any listed clique profile is realizable. It supplies a complete candidate-cut library for integrating into the order-24 profile investigation.
 
 ## Cross-order exact parameter sweep (orders 23–27)
 
 The enumerator was extended to all n=23,...,27, with r=10,...,n-1, m=n-r, 2<=s<=min(r,m), 1<=t<s, 1<=k<=r-s+1, 2<=q<=r-t, and p=1,...,q. It counts parameter tuples for which some p>=2 gives L_{p,q}>L_{1,q}. Exact results:
-- n=23: 183 improvements (p=2:176, p=3:7), maximum multiplier gain 1.
-- n=24: 246 improvements (p=2:234, p=3:12), maximum gain 1.
-- n=25: 340 improvements (p=2:322, p=3:18), maximum gain 1.
-- n=26: 460 improvements (p=2:435, p=3:24, p=4:1), maximum gain 1.
-- n=27: 608 improvements (p=2:572, p=3:33, p=4:3), maximum gain 2.
+- n=23: 183 improvements (maximizing p=2:176, p=3:7), maximum multiplier gain 1.
+- n=24: 246 improvements (maximizing p=2:234, p=3:12), maximum gain 1.
+- n=25: 340 improvements (maximizing p=2:322, p=3:18), maximum gain 1.
+- n=26: 460 improvements (maximizing p=2:435, p=3:24, p=4:1), maximum gain 1.
+- n=27: 608 improvements (maximizing p=2:572, p=3:33, p=4:3), maximum gain 2.
 
 These are exhaustive arithmetic sweeps over the stated profile-parameter domain, not graph censuses, profile-feasibility proofs, or order exclusions. The script asserts the total and p-distribution for each order. The order-23 slice may be useful to the current Agent 46 investigation; the order-24 slice has been sent to Agent 17.
 
