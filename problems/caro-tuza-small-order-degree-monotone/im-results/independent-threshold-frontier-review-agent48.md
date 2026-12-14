@@ -29,3 +29,7 @@ At N=L_r, the consecutive final labels b_i=r-5+i sum N+2. Decrement the two labe
 ## Classification
 
 Both analytic proofs are sound on the pinned mathematical statements. Formal support audits are separate; the new local Lean companion checks the scaled energy inequalities for the stronger threshold. No new original-problem count; exact unrestricted exception order and companion priority remain open.
+
+## Exact pinned formal replay (2026-12-14)
+
+[Run 49214761505](https://github.com/FlareZ123/sniper/actions/runs/49214761505), job 151402502603, completed successfully: exact pinned batch replay of six declarations from QuadraticPath145.lean (blob dd681d3e47a28a85bff440cfee15b4aca112e897) and eight from MatchingFrontierDirector.lean (blob d052b0f35d7df936ca7c48bad27056384ce20f4d), revision 87472a90899e9e31a2bb31e9a78ee8eb6bde6681. Kernel replay and named audits passed with only permitted propext, Classical.choice, Quot.sound. The independent analytic ACCEPT verdicts are unchanged. The new [unbounded R=0 frontier](equal-degree-free-frontier-agent48.md) extends the Director theorem within mp<=r; it is a separate author-level contribution requiring independent review.
