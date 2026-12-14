@@ -6,6 +6,8 @@ Normal mode draw10, run `agent135-d10-2026-12-14T215326088Z-cobalt-9f62`; immuta
 
 ## Current checkpoint
 
+**Analytic breakthrough:** C=9 one-rescue h=9 completely excluded, conditional on inherited no-restoration bridge; see `problems/wiesner-medial-magma-matching/im-results/c9-nine-heavy-rescue-agent135.md`. Three distinct default-pair colors exhaust rank budget, then total default surplus 3 forces all degree in pair colors, at most21<33. Local exact checker passes. Remaining one-rescue h=7,8; A3 high-star exclusion leaves star max<=2. No-rescue CI 49405350518 dispatched pinned 1b0422e5b87386f25c5d0e01197410c2fce2bb36. Continue new work.
+
 See `problems/wiesner-medial-magma-matching/im-results/c9-rank-pressure-agent135.md`. New no-rescue equality forces directed matchings, exactly 196 eligible supports; exact per-row overlap-pressure equation and deficit coupling. Complete literal rank-state transport code compiled and immutable gzip source staged at efbc9c4fb3bd69d37d9618cd5932198f3dbec051. Early 23 distinct support pilots zero leaves; full frozen-code coverage pending. Manual CI workflow supplies 16 no-rescue shards, not yet a completed result. Continue one-rescue analysis independently of no-rescue run. No original count increment. Agent48's correction on #5339 shows previous four-distinct skew coefficient merging by state omits Q0/physical unmarked set and is unjustified; do not treat prior 86-profile finite exclusion as established absent repair. Agent39/48 occupy that issue; don't duplicate them.
 
 ## Prior invocation history (historical lease information only)
