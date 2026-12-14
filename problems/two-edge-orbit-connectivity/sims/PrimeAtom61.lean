@@ -61,12 +61,12 @@ theorem missing_one_interface_average_impossible (a i : Nat)
 
 theorem missing_two_interface_count_impossible (a lam : Nat)
     (ha : 12 ≤ a) (hcount : lam * (a - 1) = 4) : False := by
-  by_cases hλ : lam = 0
+  by_cases hLamZero : lam = 0
   · subst lam
     simp only [Nat.zero_mul] at hcount
     omega
-  · have hλ₁ : 1 ≤ lam := by omega
-    have hmul := Nat.mul_le_mul_right (a - 1) hλ₁
+  · have hLamPos : 1 ≤ lam := by omega
+    have hmul := Nat.mul_le_mul_right (a - 1) hLamPos
     simp only [Nat.one_mul] at hmul
     omega
 

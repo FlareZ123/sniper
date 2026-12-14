@@ -34,8 +34,13 @@ theorem parameter_polynomial_expansion (w a c d : Nat)
     2 * d = 243 * w ^ 4 + 63 * w ^ 2 + 8 := by
   have hpow : w ^ 2 * w ^ 2 = w ^ 4 := (Nat.pow_add w 2 2).symm
   have hcc : c * c = 81 * w ^ 4 + 36 * w ^ 2 + 4 := by
-    rw [hc]
-    simpa only [hpow] using square_linear_expansion (w ^ 2)
+    calc
+      c * c = (9 * w ^ 2 + 2) * (9 * w ^ 2 + 2) :=
+        congrArg (fun n : Nat => n * n) hc
+      _ = 81 * (w ^ 2 * w ^ 2) + 36 * w ^ 2 + 4 :=
+        square_linear_expansion (w ^ 2)
+      _ = 81 * w ^ 4 + 36 * w ^ 2 + 4 :=
+        congrArg (fun n : Nat => 81 * n + 36 * w ^ 2 + 4) hpow
   have hc₁ : 1 ≤ c := by omega
   have hmul := Nat.mul_le_mul_right c hc₁
   simp only [Nat.one_mul] at hmul
@@ -130,7 +135,6 @@ theorem degree739_equality_profile (κ a c : Nat)
   have hc : c = 23 := by omega
   refine ⟨ha, hc, ?_⟩
   rw [ha, hc]
-  decide
 
 theorem degree739_next_multiple (κ : Nat)
     (hbound : 508 ≤ κ) (hfour : κ % 4 = 0) (hne : κ ≠ 508) :
