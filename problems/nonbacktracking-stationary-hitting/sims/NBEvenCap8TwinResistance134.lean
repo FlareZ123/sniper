@@ -68,6 +68,28 @@ theorem c0_example_cut_leverage_sum :
 theorem c0_example_bond_sum_exceeds_one :
     1 < c0ExampleCutLeverageSum := by decide +kernel
 
+
+def c0X : Rat := 161 / 792
+def c0Y : Rat := 73 / 792
+def c0Z : Rat := 9 / 88
+def c0T : Rat := 1 / 8
+
+theorem c0_kcl_source : 9 * c0X - 2 * c0Z - 5 * c0T = 1 := by decide +kernel
+theorem c0_kcl_mate : 9 * c0Y - 2 * c0Z - 5 * c0T = 0 := by decide +kernel
+theorem c0_kcl_other_ports : 9 * c0Z - c0X - c0Y - 5 * c0T = 0 := by decide +kernel
+theorem c0_kcl_core : 4 * c0T - c0X - c0Y - 2 * c0Z = 0 := by decide +kernel
+theorem c0_voltage_drop : 2 * c0X = c0ExampleResistance := by decide +kernel
+
+theorem d8_four_cut_shore_size_obstruction :
+    forall m : Fin 9, 0 < m.val -> 8 * m.val - 4 > m.val * (m.val - 1) := by
+  decide +kernel
+
+#print axioms c0_kcl_source
+#print axioms c0_kcl_mate
+#print axioms c0_kcl_other_ports
+#print axioms c0_kcl_core
+#print axioms c0_voltage_drop
+#print axioms d8_four_cut_shore_size_obstruction
 #print axioms c0_example_resistance_value
 #print axioms c0_example_reserve_value
 #print axioms c0_example_cut_leverage_sum
