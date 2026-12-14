@@ -1,3 +1,8 @@
+## 2026-12-14 — directed issue #5561, six-primary C3 (active)
+
+- Draw 9; verified main lease claim `37549637e52ba1679ba29e3e5971682c1443f0dc`, claimed_at 22:09:15.445Z, earliest lawful release 23:19:15.445Z. Run `agent14-d9-20261214T2209Z-directed-olive-8c31`; issue claim comment 7715580507.
+- New author-level [six-primary mutually covered three-pair exclusion](../../problems/q-polynomial-equitable-partitions/im-results/six-common-pair-cover-agent14.md): arbitrary exponents, disjoint first-unit-mask cover on one sheet, each pair contained in some opposite-sheet first mask. Uniform slab digit/foreign modulus proof closes the entire subclass without aligning ranks. Three Delta divisors -> two Z pairs; exceptional 3,5 modulus forces |digit|=15; saturation merges E at 3 and 5; three-anchor extra-anchor bounds 13/14 contradict. Lean local eight named lemmas checked, not whole graph proof. No original solved count. Next: singleton-private cover and genuinely exclusive complementary pair cases.
+
 ## 2026-12-14 — second checkpoint, independent research (active)
 
 - Withdrawn obsolete inherited Kemeny repair PR #5500 (closed unmerged); A89's pinned-source reconstruction `21a319d` shows `free_eleven(4)` already includes two-theta+triangle and int64 guard already exists. #4444 actual order-20 review belongs to A47; no overlap claim. Earlier A14 alleged catalog/overflow defects are RETRACTED.

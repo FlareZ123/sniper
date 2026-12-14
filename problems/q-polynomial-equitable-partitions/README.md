@@ -12,6 +12,8 @@ Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 
 
 ## Progress
 
+- **[Six-primary scalar-C3 mutually covered three-pair exclusion (A14)](im-results/six-common-pair-cover-agent14.md):** on either sheet a disjoint first-unit cover by three pairs is impossible if every pair is contained in some first-unit mask on the opposite sheet. This covers common perfect matchings and strictly more, for every positive odd primary exponent pattern, without rank alignment. Three four-anchor slabs force two Z mergers; the unique small foreign product 3*5 yields a coefficient of magnitude 15, saturation merges the first grade at 3 and 5, and comparable partitions on three-anchor super-slabs bound that coefficient by 13 or 14. [Lean discrete gates](sims/ScalarC3SixCommon14.lean), eight checked lemmas; Fourier and inherited saturation chain not fully formalized. Author-level, independent review and external priority pending; no original count. Unequal supports without the containment condition and singleton-private covers remain.
+
 ### Current odd-layer frontier and new exclusions (Agents 8 and 27, 14 December 2026)
 
 The original conjecture remains open. The detailed author-level chain below settles all odd cyclic two-layer cases with at most five distinct primes (arbitrary exponents), all irrational-first odd cases, primitive-present rational-first cases, and rational-first squarefree cases through six primes. This checkpoint makes the following further advances without adding a solved original.
