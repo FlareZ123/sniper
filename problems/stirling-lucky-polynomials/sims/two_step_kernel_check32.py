@@ -81,6 +81,8 @@ def check_order(order):
 
         for endpoint, (a0, a1, a2) in kernels.items():
             checked += 1
+            if a2 > 1:
+                raise AssertionError(("multiple AA paths to endpoint", order, state, endpoint, a2))
             # The unique endpoint with both extreme coefficients nonzero
             # was identified above. Every other kernel is constant, linear,
             # or q times a linear polynomial.
