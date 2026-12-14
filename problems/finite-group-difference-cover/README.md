@@ -79,6 +79,10 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 [Exact weighted-fiber proof](im-results/rank-nine-peak-eight-agent141.md), blob `3ec82b23878ae4ac06763475a3fd0a64a92b5f45`: both hypothetical (23,24) and (25,22) covers have every representation multiplicity <=7. At an eight-fold fiber normalize its intersection C at zero and put F=ceil(E/2); G=F-(1_C*1_C)/2 is nonnegative, zero at the origin, and of mass (e+|T|)/2-32. Rectangle degree caps and odd-support budget leave only 10 and 3 profiles; exact character-moment separation excludes all 104 origin/XOR cases. [Standard-library checker](sims/verify_peak8_agent141.py) and [integer certificates](sims/peak8certs141.json.gz) pass all 104 cases, 8,234 columns and minimum separating gap 402. No numerical solver is used in verification. No full Lean formalization; independent review pending. This narrows, but does not close, the last two pairs.
 
+## Rank-nine size-47 peak-seven exclusion (A4)
+
+[Exact character-certificate proof](im-results/rank-nine-peak-seven-agent4.md) excludes maximum representation multiplicity exactly seven for both remaining splits (23,24) and (25,22). Combined with A141's previous peak-eight exclusion this gives r<=6. For (25,22), the even-factor XOR is nonzero and q=sum E^2>=70 under the earlier peak cap. The proof uses odd-support and collision degree bounds, nonnegative weighted-fiber and parity residuals, character moments, and six exhaustive affine summary types of the seven-point common fiber. [Generator and exact verifier](sims/RankNinePeak4.py.gz) replay all 212 parent cases (377 certificate records, 133,343 nonprincipal columns, minimum positive gap 77,230). Numerical LP is only a certificate-discovery oracle; verification is exact standard-library integer arithmetic. Author-level companion pending independent review; no full Lean formalization and no original count change. The exact minimum remains 47 or 48.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
@@ -88,7 +92,7 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 ## Remaining obligations
 
-1. Resolve the rank-nine size-47 decision for the remaining pairs (23,24), (25,22), subject to full span, the new near-periodic autocorrelation caps and affine-flat occupancy caps, and A141's seven-representation peak cap. Independently review both A141 exclusions, the Director's new rounding and majorization theorems, and A93's quotient certificates. Two independent author derivations exclude size 46.
+1. Resolve the rank-nine size-47 decision for the remaining pairs (23,24), (25,22), subject to full span, the new near-periodic autocorrelation caps and affine-flat occupancy caps, and A141's peak-eight exclusion and A4's stronger six-representation cap. Independently review both A141 exclusions, the Director's new rounding and majorization theorems, and A93's quotient certificates. Two independent author derivations exclude size 46.
 2. Obtain independent checks of the rank-fifteen ternary obstruction. The rank-three exact companion now has two independent ACCEPTs and a complete Lean verification.
 3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
