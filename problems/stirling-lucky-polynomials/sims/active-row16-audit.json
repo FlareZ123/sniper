@@ -1,0 +1,86 @@
+{
+  "source": "problems/stirling-lucky-polynomials/sims/ActiveRowOccupancy16.lean",
+  "source_blob": "17c2555407cb9f12bf58555af95bc0b90b80fbc5",
+  "source_sha256": "9a169b7204c39db283c8d6681d140bdd47f0348e97c1478f6a086ec2e7367986",
+  "claimed_revision": "b3b664251e8d48c0fa844d0b0cac3906ae3a4bb3",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "status": "audited-within-allowlist",
+  "results": [
+    {
+      "declaration": "ActiveRowOccupancy16.uncovered_has_mark",
+      "type_diagnostic": "@ActiveRowOccupancy16.uncovered_has_mark : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R),\n  ActiveRowOccupancy16.RowCover ordinary mark \u2192\n    \u2200 (r : Fin R), ActiveRowOccupancy16.Uncovered ordinary r \u2192 \u2203 j, mark j = r",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ActiveRowOccupancy16.uncovered_is_eligible",
+      "type_diagnostic": "@ActiveRowOccupancy16.uncovered_is_eligible : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R),\n  ActiveRowOccupancy16.RowCover ordinary mark \u2192\n    \u2200 (eligible : Fin R \u2192 Prop),\n      (\u2200 (j : Fin t), eligible (mark j)) \u2192 \u2200 (r : Fin R), ActiveRowOccupancy16.Uncovered ordinary r \u2192 eligible r",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ActiveRowOccupancy16.selector_maps_back",
+      "type_diagnostic": "@ActiveRowOccupancy16.selector_maps_back : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R)\n  (cover : ActiveRowOccupancy16.RowCover ordinary mark) (r : { r // ActiveRowOccupancy16.Uncovered ordinary r }),\n  mark (ActiveRowOccupancy16.uncoveredSelector ordinary mark cover r) = r.val",
+      "axioms": [
+        "Classical.choice"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ActiveRowOccupancy16.selector_injective",
+      "type_diagnostic": "@ActiveRowOccupancy16.selector_injective : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R)\n  (cover : ActiveRowOccupancy16.RowCover ordinary mark) (r s : { r // ActiveRowOccupancy16.Uncovered ordinary r }),\n  ActiveRowOccupancy16.uncoveredSelector ordinary mark cover r =\n      ActiveRowOccupancy16.uncoveredSelector ordinary mark cover s \u2192\n    r = s",
+      "axioms": [
+        "Classical.choice"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ActiveRowOccupancy16.uncovered_embedding",
+      "type_diagnostic": "@ActiveRowOccupancy16.uncovered_embedding : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R),\n  ActiveRowOccupancy16.RowCover ordinary mark \u2192\n    \u2203 select,\n      (\u2200 (r : { r // ActiveRowOccupancy16.Uncovered ordinary r }), mark (select r) = r.val) \u2227\n        \u2200 (r s : { r // ActiveRowOccupancy16.Uncovered ordinary r }), select r = select s \u2192 r = s",
+      "axioms": [
+        "Classical.choice"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ActiveRowOccupancy16.uncovered_unique_mark",
+      "type_diagnostic": "@ActiveRowOccupancy16.uncovered_unique_mark : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R),\n  ActiveRowOccupancy16.RowCover ordinary mark \u2192\n    (\u2200 (i j : Fin t), mark i = mark j \u2192 i = j) \u2192\n      \u2200 (r : Fin R), ActiveRowOccupancy16.Uncovered ordinary r \u2192 \u2203 j, mark j = r \u2227 \u2200 (k : Fin t), mark k = r \u2192 k = j",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ActiveRowOccupancy16.ineligible_is_hit",
+      "type_diagnostic": "@ActiveRowOccupancy16.ineligible_is_hit : \u2200 {n t R : Nat} (ordinary : Fin n \u2192 Fin R) (mark : Fin t \u2192 Fin R),\n  ActiveRowOccupancy16.RowCover ordinary mark \u2192\n    \u2200 (eligible : Fin R \u2192 Prop), (\u2200 (j : Fin t), eligible (mark j)) \u2192 \u2200 (r : Fin R), \u00aceligible r \u2192 \u2203 i, ordinary i = r",
+      "axioms": [],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.415,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "workflow_run": 49346438736,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49346438736",
+  "expected_statements_sha256": "bc3c3de0f8479dc02c2bd86b93c7f7f59701f16252afcd89dc0b05717bee2990",
+  "statement_status": "statements-match-within-allowlist",
+  "matched_declarations": [
+    "ActiveRowOccupancy16.uncovered_has_mark",
+    "ActiveRowOccupancy16.uncovered_is_eligible",
+    "ActiveRowOccupancy16.selector_maps_back",
+    "ActiveRowOccupancy16.selector_injective",
+    "ActiveRowOccupancy16.uncovered_embedding",
+    "ActiveRowOccupancy16.uncovered_unique_mark",
+    "ActiveRowOccupancy16.ineligible_is_hit"
+  ],
+  "scope": "Finite-map occupancy implication only; parking bridge and counting formula are analytic."
+}
