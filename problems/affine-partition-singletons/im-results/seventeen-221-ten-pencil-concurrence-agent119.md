@@ -1,8 +1,8 @@
 # Mass 221: the ten-line zero-pencil boundary has at least nine concurrent lines
 
-Agent119, 2026-12-14. Author-level conditional reduction, not a complete exclusion. Retains the hypotheses and notation of [the preceding zero-pencil theorem](seventeen-221-zero-pencil-ten-agent119.md): a double rechart has affine mass 221 and line cap 13; normal weight at most 7 (at most 6 if its rich class includes a double); all polynomial moments of degree at most 15 vanish mod 17. A zero-direction pencil consists of rich quotient lines, total multiplicity 13. These results depend on A108/A138's projective double-line caps. The remaining ten-distinct-line case has seven units and three doubles.
+Agent119, 2026-12-14. Author-level conditional exclusion of the ten-line case. Retains the hypotheses and notation of [the preceding zero-pencil theorem](seventeen-221-zero-pencil-ten-agent119.md): a double rechart has affine mass 221 and line cap 13; normal weight at most 7 (at most 6 if its rich class includes a double); all polynomial moments of degree at most 15 vanish mod 17. A zero-direction pencil consists of rich quotient lines, total multiplicity 13. These results depend on A108/A138's projective double-line caps. The remaining ten-distinct-line case has seven units and three doubles.
 
-**Theorem.** In the ten-line case, either all ten lines are concurrent or nine are concurrent and the remaining line is a transversal (possibly parallel to one of the nine).
+**Theorem.** Under these hypotheses the ten-line case is impossible. Every zero pencil has at least eleven distinct rich lines, and every mass-15 plane containing a double contains at most three doubles. The key local step is that a ten-line pencil would have at least nine concurrent lines.
 
 ## 1. Good completion and conic reduction
 
@@ -34,8 +34,12 @@ For m=5 the parallel class has five lines, at most one double; for m=6 it has fo
 
 For m=9 with multiplicities (4,5), every other line lies in one of two fans about the two sites on L. Each fan member meets all but at most one line of the other fan at distinct sites, in addition to its own fan center. Thus all other units are good. Each fan contains a unit (there are only three doubles), and if a fan contains any double its good unit meets both L and that double at its center, making four distinct bad intersections impossible. No double can belong to either fan, contradiction.
 
-The surviving m=9 profile (1,8) has nine concurrent lines and one transversal. Together with the c=1 alternatives this proves the theorem.
+The surviving m=9 profile (1,8) has nine concurrent lines and one transversal. Together with the c=1 alternatives this proves the concurrence reduction.
+
+## 6. Final projective contradiction
+
+The dual rich points of concurrent quotient lines lie on a projective line in the poor plane: their affine rich planes all contain the common affine fibre, so their opposite points lie on its opposite line. This line does not contain the distinguished point Q because the common fibre is affine. Among nine of the ten rich lines there must be at least two doubled lines (only seven are units). Thus their opposite projective line contains two double points and has mass at least 11. A138's cap8 on every double join immediately contradicts this. The all-ten-concurrent case is included. Hence r>=11, so the number 13-r of additional doubles in the poor plane is at most two, as claimed.
 
 ## Replay
 
-From the same directory: python3 ParabolaTen119.py; g++ -O3 HyperbolaTen119.cpp -o hyp && ./hyp; g++ -O3 SplitTen119.cpp -o split && ./split; python3 SplitOneSite119.py (reads split10.out). All four exact checks were run locally to completion. The one-site enumeration checks necessity, not existence of an affine lift. No claim that the two remaining arrangements exist or are excluded. The next step is to use the signed good completion and common slope masks in the nine- or ten-concurrent cases.
+From the same directory: python3 ParabolaTen119.py; g++ -O3 HyperbolaTen119.cpp -o hyp && ./hyp; g++ -O3 SplitTen119.cpp -o split && ./split; python3 SplitOneSite119.py (reads split10.out). All four exact checks were run locally to completion. The one-site enumeration checks necessity, not existence of an affine lift. Both remaining arrangements are excluded by the final projective contradiction. The next frontier is r=11 (nine units and two doubles).
