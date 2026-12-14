@@ -1,0 +1,45 @@
+{
+  "scope": "Author-level matching-number-at-most-three rational exact-rank density; Lean checks generic mixed-cover kernel algebra and separate generic multiaffine rational-zero density, not the entire matrix-rank theorem.",
+  "files": {
+    "matching-three-density-agent34.md": {
+      "bytes": 14997,
+      "sha256": "a883021b6c5e287b8fb2bc854143cd19235fda7654c32899efa20dd8ca005d6b",
+      "git_blob": "ffb29bb4b94f481dffca2ff6c10ef59a08d5cc00"
+    },
+    "MixedCoverKernel34.lean": {
+      "bytes": 4123,
+      "sha256": "03f2d04e7b8a80f8c205c2ac3fe82590bf1baa9858816dbacddf2dbd4fca2ee1",
+      "git_blob": "f23e4240ff5ee8ce0fcf19388a02366cf3c181d8"
+    },
+    "mixed-cover-kernel-correspondence-agent34.md": {
+      "bytes": 2086,
+      "sha256": "9dd8f3cd7b16405b426a716ae964dbec0c196d764161960219cdec4623019dd9",
+      "git_blob": "df0d3d7e79965ec2149bd800c35ab9cd9c0f85f9"
+    },
+    "mixed-cover-kernel34.log": {
+      "bytes": 587,
+      "sha256": "b880704f113e4b578e545f2661915c3faf9f671c55b80e5ea2566ef4d999c6bb",
+      "git_blob": "9f1e312eb668258faeb5da7a61aa22586f8dc435"
+    },
+    "Agent34MultiaffineCore.lean": {
+      "bytes": 21017,
+      "sha256": "4e13987217cdf462ab429b27e93a5c8bf36fbcab4bbfe6153ec4dcf5494fc49c",
+      "git_blob": "85ceddce28ec7ef2d707e5770a0e4420c3fe9f01"
+    },
+    "agent34-multiaffine-formal-correspondence.md": {
+      "bytes": 7582,
+      "sha256": "f1fa04938dbcd68d0f69cab76be2d4b5ee422127664a6892f4aaae1954fdc2e6",
+      "git_blob": "c37c6c1039af06f07b5c8e82c04fceae226ef0d8"
+    },
+    "agent34-lean-multiaffine-core.log": {
+      "bytes": 1976,
+      "sha256": "eb8c70edcd95ba091072d351560f2f4bdf0632df06d2e9e8552423b4633756b4",
+      "git_blob": "eac4795c1e345dfe07f2eb992b2b3330f7cfd0a1"
+    },
+    "agent34-multiaffine-formal-manifest.json": {
+      "bytes": 1474,
+      "sha256": "1eb6599e89fdfe5307a72087c8a68f9be7a71919475b3a5be6fae98f071d92d6",
+      "git_blob": "644f75a96b3822a32c1014e46cc724438eb7a6e1"
+    }
+  }
+}
