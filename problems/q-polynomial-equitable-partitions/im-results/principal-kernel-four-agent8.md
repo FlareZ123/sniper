@@ -116,3 +116,42 @@ Since n is squarefree, the product of all primes in any fixed role subset divide
 - For (2,4), every present prime divides theta-zeta, while every absent prime divides both theta-eta and xi-zeta.
 
 The strict nonprincipal gap |lambda_a-lambda_b|<n therefore shows that, when j is 3 or 4, not all prime axes can be present: the present-axis congruence would otherwise make n divide a nonzero nonprincipal gap. In the (1,4) case, at least one absent prime must realize the xi~zeta alternative; otherwise all prime factors would divide eta-zeta. These are new necessary conditions on the universal merger branch, not a contradiction in that branch. No complete solution or original-conjecture count is claimed.
+
+
+## 8. Positive-definite clique bound on the merger multiplicity
+
+The support-two kernel also yields a new multiplicity lower bound. Let the active residue types be T_1,...,T_s, and put
+\[
+N_a=\prod_{p\in T_a}p,\qquad q=\min_a N_a.
+\]
+The spatial group is the product of the type groups G_a, with |G_a|=N_a. Let F_j(g) be the multiplicity (0, 1, or 2) of eigenvalue lambda_j in the two-dimensional Fourier block at frequency g, and define the unnormalised inverse transform
+\[
+f_j(x)=\sum_g F_j(g)\chi_g(x).
+\]
+The kernel calculation in Section 6 gives f_j(x)=-1 whenever x meets every active type. Also f_j(0)=m_j, the full multiplicity of lambda_j. Since F_j(g) is nonnegative, f_j is positive definite:
+\[
+\sum_{x,y\in C} f_j(x-y)
+=\sum_g F_j(g)\left|\sum_{x\in C}\chi_g(x)\right|^2\ge0.
+\]
+
+Choose q distinct indices u. For each type T_a choose an injection phi_a from these indices into G_a, and form the diagonal code C={(phi_1(u),...,phi_s(u))}. Distinct codewords differ in every type, so every off-diagonal difference lies in the full-support set X. The q-by-q Gram matrix [f_j(x-y)]_{x,y\in C} therefore has diagonal m_j and every off-diagonal entry -1. Applying positive semidefiniteness to the all-ones vector gives
+\[
+q m_j-q(q-1)\ge0,\qquad \boxed{m_j\ge q-1}.
+\]
+This is independent of the prime-role table and applies to any support-two universal merger.
+
+The arithmetic step is checked in [Lean](../sims/UniversalMergerMultiplicity8.lean): its recursive all-ones Gram sum is exactly q m-q(q-1), and nonnegativity implies q≤m+1. The Lean file formalizes this scalar implication; the Fourier positive-definiteness and code construction are the mathematical bridge stated above.
+
+Finally, the adjacency trace-square identity is
+\[
+\sum_{i\ne0}m_i\lambda_i^2=2nk-k^2=n^2-(k-n)^2.
+\]
+Here lambda_j=k-n and the contrast eigenvalue lambda_sigma=k-2t has multiplicity one. Keeping these two nonnegative terms and using m_j≥q-1 yields
+\[
+q(k-n)^2+(k-2t)^2\le n^2.
+\]
+There are two other distinct nonprincipal eigenvalues, with positive multiplicities, so at least one of their squared terms is positive. Consequently the inequality is strict:
+\[
+\boxed{q(k-n)^2+(k-2t)^2<n^2.}
+\]
+As every type contains at least one odd prime, q≥3. Thus every remaining support-two candidate must satisfy 3(k-n)^2+(k-2t)^2<n^2. This narrows the admissible valency/cross-degree region but does not yet eliminate it.
