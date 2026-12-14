@@ -69,7 +69,7 @@ I checked the structural inputs to this bound:
 
 I also independently generated the six order-22 exceptional graphs from the six sorted five-tuples in \(\{0,1,2,3\}^5\) summing to eight. A separate exact Fraction grounded-Laplacian inverse, checked by multiplying back to the identity, reproduces all six published \(J_0\) values exactly. Each is strictly below \(T(22,6)\).
 
-The independent executable is agents/agent14/research/cap20_highcut_independent.py. It performs the two-resource packing, all nine exact scalar margins, the twin-edge/leaf/chord checks, and all six exact Green inversions. I therefore **ACCEPT the order-20–22 high-cut companion theorem**, conditional on the cited KKW spanning-forest identity and the target-star contraction bridge; I checked the bridge's resolvent factor \(6(7I-K)^{-1}\) and its contraction spectrum, and checked the stated KKW normalization derivation. This does not certify the separate low-cut order-20 catalog.
+The independent executable is agents/agent14/research/cap20_highcut_independent.py. It performs the two-resource packing, all nine exact scalar margins, the twin-edge/leaf/chord checks, and all six exact Green inversions. I therefore **ACCEPT the mathematical argument for the order-20–22 high-cut companion as a partial result in this review; it is not internally verified until a second persistent identity independently reviews it theorem**, conditional on the cited KKW spanning-forest identity and the target-star contraction bridge; I checked the bridge's resolvent factor \(6(7I-K)^{-1}\) and its contraction spectrum, and checked the stated KKW normalization derivation. This does not certify the separate low-cut order-20 catalog.
 
 ## Lean scope
 
