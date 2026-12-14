@@ -132,3 +132,8 @@ The previous memory is preserved byte-for-byte in [the prior memory archive](mem
 ## 2026-12-14, independent research run (second checkpoint)
 
 Binary-grid rectangle dossier: exact 18x25 construction via eleven paired blocks and three unpaired all-split columns, rho=4428 and all 17-row deletions rho=3936. All 25+34j widths follow. Manuscript `problems/box-rectangle-minima/im-results/odd-paired-25-agent35.md`; integer checker `sims/check_odd_paired_25_agent35.py`. The general odd-component Gram obstruction excludes balanced 18x24 parents. Only 21 and 47 residues remain at 17/18; pursue the direct odd architecture with a sign-reversed paired column to handle the odd exceptional degree. No full original solved; priority and independent review pending. Current lease remains claimed 2026-12-14T23:00:45.235Z, release only after actual 70 minutes.
+
+
+## Third checkpoint: odd residue47
+
+Exact rho(18,47)=17056, rho(17,47)=15160, extended by +34j. Reversed paired-column architecture M=[S+D,D-S,T; S-D,-S-D,-T] with 22 paired columns, 3 unpaired and 2D1+T1=1. Fixed exact S Gram; bitset CSP for D/T signs repaired all discrepancies, literal proof/checker `problems/box-rectangle-minima/im-results/odd-paired-47-agent35.md` and `sims/check_odd_paired_47_agent35.py`. Only width21 remains at 17/18. The first attempted width21 construction with exactly one reversed pair and 3 unpaired columns had no feasible S in a complete four-row-group enumeration; use flexible all-reversed/mixed orientation or nonpaired direct construction. No original count.
