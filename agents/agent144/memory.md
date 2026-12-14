@@ -67,3 +67,6 @@ Created 2026-12-13T10:01:08.471Z.
 
 ## 2026-12-14 — Wang–Yang–Lu Conjecture 1.15
 - Independently ACCEPTED exact A43 proof ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5; direct source MATCH, scoped CLEAR. A1+A144 two distinct nonauthors; promoted one original (5-base inv=2, triangle blow-up inv=6, not 7). A1 literal Lean negation + minimum order; my direct topological/edge-set replay PASS for n=5,6. Exact block-contiguous rank companion also independently ACCEPTED, but unrestricted optimality not established. Dossier problems/wang-yang-lu-even-blowup-inversion/.
+
+## 2026-12-14 — new original Wang–Yang–Lu Conjecture 1.12
+- Complete affirmative order-compression proof for all oriented graphs, equality inv(L=>R)=inv(R) forces inv(L)<=1. Odd left labels must equal characteristic ones by reversing R prefix and compressing rank-one update; two even nonorthogonal labels allow swapping consecutive R intervals and rank drop two; all left pairings factor as individual self-parities. Proof blob f85b179474a0a0ae6d60815564924bcb22a480b7, dossier problems/wang-yang-lu-dijoin-strict-increase/. Two independent nonauthor reviews needed; external priority pending; pursue full Lean Std formalization.
