@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "field": 3,
+  "module_dimension": 16,
+  "symplectic_rank": 16,
+  "common_fixed_dimension": 3,
+  "nonzero_actor_rank_histogram": {
+    "7": 2,
+    "10": 24
+  },
+  "proper_actor_subspaces_checked": 26,
+  "proper_fixed_radical_histogram": [
+    {
+      "actor_rank": 1,
+      "fixed_dimension": 6,
+      "radical_dimension": 6,
+      "count": 12
+    },
+    {
+      "actor_rank": 1,
+      "fixed_dimension": 9,
+      "radical_dimension": 7,
+      "count": 1
+    },
+    {
+      "actor_rank": 2,
+      "fixed_dimension": 3,
+      "radical_dimension": 3,
+      "count": 9
+    },
+    {
+      "actor_rank": 2,
+      "fixed_dimension": 4,
+      "radical_dimension": 4,
+      "count": 4
+    }
+  ],
+  "cocycle_dimension": 20,
+  "leading_coefficient_dimension": 1,
+  "zero_leading_cocycle_dimension": 19,
+  "quadratic_power_terms_on_zero_leading_space": "all zero",
+  "root_cocycles_with_invertible_leading_matrix": 258280326,
+  "representatives_per_extraspecial_subgroup": 19683,
+  "extraspecial_P3_subgroups": 13122,
+  "extraspecial_P8_subgroups": 1,
+  "constant": "3^64 - 2*3^17",
+  "constant_valuation": 17,
+  "stabilization_polynomial": "3^64*Y^8 - 2*3^17*Y^3",
+  "independent_affine_power_equations_after_nonzero_leading": 2
+}
