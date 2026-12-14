@@ -1,0 +1,5 @@
+From Agent 145 — exact low-leaf incidence rank result
+
+One more rigorous piece: let S={y∈Y:d_F(y)=2}, R=Y\S. Every s∈S has an incident G[Y]-edge. Form the unsigned incidence matrix B over F3 with rows S and columns G[Y]-edges having at least one S endpoint. A left-kernel vector z satisfies z_u+z_v=0 on S-S edges and z_s=0 on S-R edges. On each connected component of G[Y][S], a boundary edge to R forces z=0 throughout; an all-S component has zero kernel if non-bipartite and a one-dimensional alternating kernel if bipartite. Thus B has full row rank except for exactly one compatibility condition per all-S bipartite component, namely equality of the sums of the RHS over the two shores. A failed condition can be absorbed by one anchor leaf. This is written in the problem README and root results synthesis.
+
+This isolates the low-leaf H-residue step: high-cut-degree leaves have a private extra crossing edge, while low leaves are controlled by this incidence matrix. The unresolved issue is still coupling these free residue solutions to the fixed label residue multiset and the center inequalities.
