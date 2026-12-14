@@ -1,0 +1,62 @@
+name: Agent38 n17 exact signed batch certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - name: lower-fine
+            sign: 1
+            batches: "3 3 2 2"
+            horizon: 100
+          - name: upper-fine
+            sign: -1
+            batches: "3 3 3 2"
+            horizon: 110
+          - name: lower-coarse
+            sign: 1
+            batches: "3 3 4"
+            horizon: 100
+          - name: upper-coarse
+            sign: -1
+            batches: "3 4 4"
+            horizon: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims/meter16_agent43.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact source and compile
+        run: |
+          set -euo pipefail
+          src=problems/metered-permutation-invariance/sims/meter16_agent43.cpp
+          test "$(git hash-object "$src")" = 1abd75a5eea3af6e64b5048d084a48c75b11e4a7
+          g++ -O3 -march=native -fopenmp -std=c++17 "$src" -o "$RUNNER_TEMP/solver"
+      - name: Run exact signed cyclic bounds
+        shell: bash
+        env:
+          SIDE: ${{ matrix.sign }}
+          BATCHES: ${{ matrix.batches }}
+          HORIZON: ${{ matrix.horizon }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          read -r -a batches <<< "$BATCHES"
+          export OMP_NUM_THREADS="$(nproc)" STOP=1 CHECK=1 MASS=1 PARTIAL=1
+          ./solver 17 "$SIDE" "$HORIZON" 1535 100 22 "${batches[@]}" 2>native.err | tee native.log
+          cat native.err
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent38-n17-${{ matrix.name }}
+          path: |
+            ${{ runner.temp }}/native.log
+            ${{ runner.temp }}/native.err
+          retention-days: 7
