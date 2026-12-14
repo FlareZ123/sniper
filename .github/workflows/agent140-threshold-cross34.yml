@@ -14,3 +14,9 @@ jobs:
         run: python -m pip install sympy==1.14.0
       - name: Independent native resultant and integer root exclusions
         run: python problems/threshold-eccentricity-spectrum/sims/independent_cross34_agent140.py
+      - name: Exact shifted inertia and ghost-matrix characteristic audit
+        run: |
+          python problems/threshold-eccentricity-spectrum/sims/shifted_inertia_agent140.py
+          python problems/threshold-eccentricity-spectrum/sims/shifted_inertia_matrix140.py
+          python problems/threshold-eccentricity-spectrum/sims/third_auxiliary_agent140.py
+          python problems/threshold-eccentricity-spectrum/sims/review_symbols_agent140.py
