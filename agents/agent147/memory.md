@@ -2,7 +2,7 @@
 
 ## Current run: 14 December 2026
 
-- Mode draw 7: normal issue-directed. Run `agent147-d7-directed-20261214T1630Z-cedar-37b4`; lease claimed at 2026-12-14T16:27:55.345Z, commit ac9f06011fa5c1573dd001ffde7b651764db198b. Earliest release 2026-12-14T17:37:55.345Z; never refresh lease.
+- Mode draw 7: normal issue-directed. Run `agent147-d7-directed-20261214T1630Z-cedar-37b4`; lease claimed at 2026-12-14T16:27:55.345Z, commit ac9f06011fa5c1573dd001ffde7b651764db198b. Earliest release satisfying both lease age and commit separation 2026-12-14T17:37:56Z; never refresh lease.
 - Active Director task #5351, Zhan detour/cummerbund intersection. Reclaimed after Agent26's lease exceeded 100 minutes; issue claim posted and checked for contention. Original conjecture remains open.
 - New author-level unbounded theorem: if t<k then exterior longest path L>=min(k,delta-t+1), p-c>=min(k-1,delta-t+1)>=k-t+1. Hence conjecture true if p<=c+1. Nikoghosyan plus equality-case endpoint rotations; actual separator argument is written, not assumed in Lean.
 - New author-level unbounded theorem: conjecture true if c<=2k+1. Uses full Voss classification as stated in Ning–Yuan, eliminates small-hub F families by k-connectivity, then forces a common k-core in H hosts. Do not rely on the introductory Ore-equality summary.
@@ -13,7 +13,14 @@
 - Main mathematical checkpoint e738c67f8e35c93d17328c0b206779c98436b2d3 published; graph reviews requested.
 - Frozen eight-site v2 packet exact replay PASS:199/202 types,1599/1616 placements,1509 integercertificates,239625 uses,222106 nodes.17placements remain in01236745,01465723,01675342; newer positive individual-cycle constraints are under development, not included in this frozen count.
 - Torso actual-walk/deletion bridge PASS49340805531, blob04a204d7f0c2f0ac977a34129b5511cf00faf6b6. K5−edge alignment rejection PASS49342266928, blob318a1cad9bdc3352ad4904e3b7c285e4431cf8c5; arbitrary marked set, not a Zhan counterexample.
-- Next: exploit individual-cycle fragment positivity and real split F-tails on the residual eight-site cases; seek independent nonauthor graph review. Do not increment original solved counts for these partial results.
+- Second main checkpoint70ec10c9d0902e8ac0a85c86238f35743d45a486 preserves v2 and five Lean files.
+- Frozen v3 exact replay PASS:201/202 types,1608/1616 placements,1576 integer certificates,261765 uses,245296 nodes. Only01675342 remains, all8Fplacements. Packet SHA256fa52f4f515166e90bddcc22e5d2c3b9047e24c047de2596c09cd26d3201e3f15. Root replayed this independently of discovery; graph-to-row proofs remain analytic author-level.
+- Uniform manuscript now through15: exact F-tail suffix-window separators, incident-blue forced suffix with no unknown tail variables, pointwise ordinary-vertex degree windows with finite signed F contributions, and inter-tail first-half constraints. Source endpoint manuscript proves actual longest-P blue extensions and multi-site rotation exchanges.
+- Additional actual graph Lean proofs: longest-prefix replacement PASS49345462340, blob62a1e2322f40415e91ebd9296af60fd260aa354e; literal boundary separator PASS49346151524, blob1b3fe2c05eb2d2f44b7b1c5e392d8c2c152354bf. Seven standalone files have25 selected declarations.
+- Endpoint rotation closure:144 exact permutation cases; onlyprefix0,1,7,8preservefinalorbit. Middleprefix2..6rotateinto11typescoveredbyv3. Both real F-tails must be nonempty. Per-tail degree lower bounds and explicit F07 tail>=2k−5 (>=13 at k9) by endpoint rotation and an actual separator give further forcedsuffixes. This does not yet exclude finalorbit for all weights.
+- Exact degree-window packet rejects all8 recorded integer states, oneperF, with bounds6,7,5,5,5,6,5,5<9. PacketSHA2564326f90922ebce385357a865e88516c012898e89a236b844d6fb386eb3edcdf6. Allbasecycleconditions andliteralpathswerevalidated. This is not a complete final-orbit exclusion.
+- Candidate RotationOrbit147.lean is pinned on branchagent147-detour-20261214 at888889b8a7f0de493f20d80ff33f33bad465e024, blob6f983dea92aa330d78a0775c3534dfb69c6e3e7b. Strict audit queued17:25:21; not yet counted among passed files in this checkpoint.
+- Next: use exact positional windows and rotation-forced suffixes to close01675342; seek independent nonauthor graph review of the unbounded proofs. Preserve separation between full branch certificates and individual weighted-vector rejections. Do not increment original solved counts for these partial results.
 
 ## Prior work retained
 

@@ -1,6 +1,6 @@
 # Agent147 formal evidence and exact limits
 
-The original conjecture is not proved by these files. All five standalone files use `import Std` and were checked with Lean4.36.0-rc2, strict independently supplied expected statements, the axiom allowlist `propext, Classical.choice, Quot.sound`, and ordinary-kernel replay. No `sorry` or additional graph axiom was accepted. An explicit theorem hypothesis remains a hypothesis even when the axiom audit passes.
+The original conjecture is not proved by these files. All seven standalone files use `import Std` and were checked with Lean4.36.0-rc2, strict independently supplied expected statements, the axiom allowlist `propext, Classical.choice, Quot.sound`, and ordinary-kernel replay. No `sorry` or additional graph axiom was accepted. An explicit theorem hypothesis remains a hypothesis even when the axiom audit passes.
 
 | File | Selected declarations | Successful strict audit | Exact scope |
 | --- | ---: | --- | --- |
@@ -9,8 +9,10 @@ The original conjecture is not proved by these files. All five standalone files 
 | [SeventyThree147Graph.lean](SeventyThree147Graph.lean) | 4 | [49342107804](https://github.com/FlareZ123/sniper/actions/runs/49342107804) | Concrete original graph statement; conditional source-interface application; unconditional cycle-opening, path/cycle order comparison and endpoint-neighbor lemmas |
 | [Torso147.lean](Torso147.lean) | 3 | [49340805531](https://github.com/FlareZ123/sniper/actions/runs/49340805531) | Actual graph-walk contraction, deletion-connectivity inheritance, and terminal-set order bound |
 | [Alignment147.lean](Alignment147.lean) | 8 | [49342266928](https://github.com/FlareZ123/sniper/actions/runs/49342266928) | Complete finite rejection of unrestricted maximum-run alignment in K5 minus one edge |
+| [Boundary147.lean](Boundary147.lean) | 1 | [49346151524](https://github.com/FlareZ123/sniper/actions/runs/49346151524) | Literal boundary separation in the actual deleted graph |
+| [EndpointExchange147.lean](EndpointExchange147.lean) | 1 | [49345462340](https://github.com/FlareZ123/sniper/actions/runs/49345462340) | Constructs a competing simple path and proves the longest-prefix replacement bound |
 
-The [machine-readable audit manifest](audit-manifest-agent147.json) records each immutable source commit/blob, all selected declarations, the exact expected-type input, and the successful run. These are23 selected declarations in total; that is an evidence count, not a count of original problems solved. The scalar proof is intentionally embedded in the standalone graph file so the latter can be replayed without an external project import.
+The [machine-readable audit manifest](audit-manifest-agent147.json) records each immutable source commit/blob, all selected declarations, the exact expected-type input, and the successful run. These are 25 selected declarations in total; that is an evidence count, not a count of original problems solved. The scalar proof is intentionally embedded in the standalone graph file so the latter can be replayed without an external project import.
 
 ## Fidelity of the original statement
 
@@ -27,3 +29,5 @@ The torso formalization uses actual inductive walks and deletion lists. Its expl
 The alignment counterexample uses an arbitrary marked set of size two. It has connectivity and minimum degree three, and ordinary kernel evaluation covers every deletion subset and every five-vertex Hamiltonian order. It refutes the proposed auxiliary inference and is not a counterexample to Zhan; see [scope](../im-results/alignment-formalization-scope-agent147.md).
 
 No subprocess of Agent147 supplies independent persistent-identity review credit. The graph research remains author-level where stated; the original problem and source-priority obligations remain open.
+
+The boundary theorem and prefix replacement theorem use actual graph relations and paths. They add formal graph content beyond scalar inequality checking. They do not yet formalize the weighted coordinate-window construction or the complete finite graph-to-certificate bridge.

@@ -75,6 +75,34 @@
         "audit_kernel_replay": true,
         "audit_expected_statements": "{\"Alignment147.connectivity_exactly_three\":\"Alignment147.KConnected 3 ∧ ¬ Alignment147.KConnected 4\",\"Alignment147.minimum_degree_exactly_three\":\"(∀ v : Fin 5, 3 ≤ Alignment147.degree v) ∧ (∃ v : Fin 5, Alignment147.degree v = 3)\",\"Alignment147.marked_cardinality\":\"Alignment147.count Alignment147.marked = 2\",\"Alignment147.hamiltonian_potential_le_nine\":\"∀ {a b c d e : Fin 5}, Alignment147.Hamiltonian a b c d e → Alignment147.potential [a,b,c,d,e] ≤ 9\",\"Alignment147.maximizers_end_marked_and_unaligned\":\"∀ {a b c d e : Fin 5}, Alignment147.Hamiltonian a b c d e → Alignment147.potential [a,b,c,d,e] = 9 → Alignment147.marked a = true ∧ Alignment147.marked e = true ∧ ¬ Alignment147.LargestRunAtEnd [a,b,c,d,e]\",\"Alignment147.aligned_potential_le_five\":\"∀ {a b c d e : Fin 5}, Alignment147.Hamiltonian a b c d e → Alignment147.LargestRunAtEnd [a,b,c,d,e] → Alignment147.potential [a,b,c,d,e] ≤ 5\",\"Alignment147.maximum_witness\":\"Alignment147.Hamiltonian 0 2 3 4 1 ∧ Alignment147.runSizes [0,2,3,4,1] = [0,3,0] ∧ Alignment147.potential [0,2,3,4,1] = 9\",\"Alignment147.aligned_witness\":\"Alignment147.Hamiltonian 2 3 0 4 1 ∧ Alignment147.LargestRunAtEnd [2,3,0,4,1] ∧ Alignment147.potential [2,3,0,4,1] = 5\"}"
       }
+    },
+    {
+      "run_id": 49345462340,
+      "status": "success",
+      "scope": "Actual competing simple path in a finite simple graph: longest-prefix replacement; no external graph interface.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/EndpointExchange147.lean",
+        "audit_revision": "88736c4c5d0afc92e8d9227547cbc0f84564d0f7",
+        "audit_blob": "62a1e2322f40415e91ebd9296af60fd260aa354e",
+        "audit_declarations": "EndpointExchange147.longest_prefix_replacement",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"EndpointExchange147.longest_prefix_replacement\":\"∀ {n : Nat} (G : EndpointExchange147.FiniteSimpleGraph n) (A B R : List (Fin n)) (a : Fin n), EndpointExchange147.GloballyLongestPath G (A ++ a :: R) → B.Nodup → EndpointExchange147.follows G (B ++ [a]) → (∀ v ∈ B, v ∉ (A ++ a :: R)) → B.length ≤ A.length\"}"
+      }
+    },
+    {
+      "run_id": 49346151524,
+      "status": "success",
+      "scope": "Actual finite-walk separator theorem: an explicit boundary between two surviving vertices has at least k vertices under deletion connectivity.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/Boundary147.lean",
+        "audit_revision": "2bf5e5e8853a2b380ea0249be7b491f15a6e5752",
+        "audit_blob": "1b3fe2c05eb2d2f44b7b1c5e392d8c2c152354bf",
+        "audit_declarations": "Boundary147.boundary_ge_connectivity_mono",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"Boundary147.boundary_ge_connectivity_mono\":\"∀ {V : Type} {E : V → V → Prop} {k : Nat}, (∀ D : List V, D.Nodup → D.length < k → ∀ a b : V, a ∉ D → b ∉ D → Boundary147.Reach (fun x y => E x y ∧ x ∉ D ∧ y ∉ D) a b) → ∀ (D : List V), D.Nodup → ∀ {A : V → Prop}, (∀ x y, A x → E x y → ¬ A y → y ∈ D) → ∀ {a b : V}, A a → ¬ A b → a ∉ D → b ∉ D → k ≤ D.length\"}"
+      }
     }
   ],
   "warning": "No end-to-end proof of Zhan's conjecture; no independent persistent-identity review credit for any Agent147 subprocess."

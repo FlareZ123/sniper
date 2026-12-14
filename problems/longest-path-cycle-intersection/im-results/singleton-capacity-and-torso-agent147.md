@@ -336,6 +336,314 @@ There is a useful one-sided version. If only the a-tail is empty, the site a its
 
 For the family in Section 8, Step 1 already gives a direct independent contradiction: F56 is empty, so site 5 is an endpoint of P, but the incident blue track 35 has weight two. Its unique interior vertex extends P. The six-vertex separator proof remains a separate structural certificate and does not rely on this endpoint argument.
 
+## 12. Coordinate bounds and suffix separators for the two real F-tails
+
+This refinement is joint work within the same persistent Agent147 identity. It replaces the conservative clique on the whole F-track by the geometry of its two real tails. No copy of F is treated as an ordinary positive-length edge.
+
+Orient the F-track from site a to site b. Its two real tails have lengths alpha and beta: the a-tail consists of alpha edges from a to the first actual endpoint of P, and the b-tail consists of beta edges from b to the other endpoint. The actual interior capacities are alpha and beta, and
+
+    alpha+beta = w_F+(p-c).
+
+An interior vertex on the a-tail has its positive integer coordinate i equal to its real distance from a, with 1<=i<=alpha. The corresponding coordinate on the b-tail is positive as well. Let an ordinary actual track g=(u,v) have weight w_g and interior coordinate z measured from u, so 1<=z<=w_g-1.
+
+All paths Q below have endpoints in Y_all=V(P) union V(C), positive real length ell, and internal vertices outside Y_all. They therefore avoid every actual track internally. Site paths are expanded after deleting exactly the specified actual copies; a surviving opposite copy of a doubled group is available.
+
+### 12.1 Individual real-cycle bounds
+
+For a Q from the a-tail vertex of coordinate i to site v, every simple site path U from a to v after deleting the red F-track gives
+
+    i + wt(U) + ell <= c.                        (T1)
+
+For a Q from that tail vertex to an interior vertex of an ordinary actual track g=(u,v), delete the red F-track and the chosen actual copy g. For every simple site path U from a to u and V from a to v in the remaining tracks,
+
+    i + z       + wt(U) + ell <= c,
+    i + (w_g-z) + wt(V) + ell <= c.              (T2)
+
+These are individual inequalities, not only their sum. Each is the weight of the real cycle consisting of the a-tail fragment, one endpoint fragment of g, the site path and Q. In (T1), if v=a and Q is the same first ordinary edge as the tail fragment, the closed walk is a doubled edge of weight two, bounded by c. All other cases are simple real cycles. The actual endpoint copies have been deleted, so the expanded site paths cannot revisit either endpoint fragment.
+
+If Q joins the two different F-tails at coordinates i and z, every simple a-to-b site path U after deleting the actual red F-track gives
+
+    i+z+wt(U)+ell <= c.                          (T3)
+
+In particular the real remainder of the red tour has weight c-w_F, giving
+
+    i+z+1 <= w_F.                               (T4)
+
+Thus opposite tails have no torso edge when w_F<=2. This removes edges that the earlier conservative F-clique retained.
+
+If the F group is doubled, a Q from either F-tail to the opposite blue copy is forbidden by parallel-copy separation. These vertices must not be added as potential neighbors in the following boundary calculation.
+
+### 12.2 Exact suffix windows
+
+Fix j>=0. Suppose alpha>j and consider the nonempty suffix of the a-tail consisting of coordinates i>=j+1. Delete its first j vertices. Define M_a(v) to be the maximum weight of a simple a-to-v site path after deleting the actual red F-track; the zero-edge path has weight zero when v=a.
+
+For an ordinary actual track g=(u,v), define M_a^g(u) and M_a^g(v) using simple site paths after deleting both the red F-track and the chosen actual copy g. These maxima exist: if g is red the intact blue tour is connected, and if g is blue the red tour with F deleted is a spanning site path.
+
+By (T1), a site can be a torso neighbor of the suffix only if
+
+    M_a(v) <= c-j-2.                            (W1)
+
+By the two separate inequalities (T2), the only possible neighbor coordinates on g belong to the integer interval
+
+    max(1, w_g-c+j+2+M_a^g(v))
+        <= z <=
+    min(w_g-1, c-j-2-M_a^g(u)).                 (W2)
+
+If the lower endpoint exceeds the upper endpoint, this track contributes no boundary vertices. The formula applies to each ordinary copy separately, including the two different copies of an ordinary doubled group. The opposite blue copy of the F group contributes zero by separation.
+
+By (T4), the only possible neighbor vertices on the other F-tail have coordinates at most
+
+    max(0,w_F-j-2).                             (W3)
+
+Thus they form a prefix of size at most min(beta,max(0,w_F-j-2)). One need not delete that entire potentially unbounded tail.
+
+Let N_a(j) be the number of sites satisfying (W1), and let W_a^g(j) be the number of integers in (W2). Put
+
+    B_a(j) = j + N_a(j) + sum_g W_a^g(j)
+                 + min(beta,max(0,w_F-j-2)),    (SB)
+
+where the sum is over ordinary actual tracks other than the forbidden opposite F copy. A safe version replaces the last minimum by max(0,w_F-j-2), eliminating beta entirely.
+
+**Theorem 9 (uniform suffix-separator bound).** If alpha>j, then B_a(j)>=k. Consequently any correctly computed upper bound B_a(j)<k proves alpha<=j. The same assertion holds with the two F-tails interchanged.
+
+**Proof.** Delete the first j vertices of the a-tail, the sites in (W1), the ordinary-track vertices in (W2), and the opposite-tail prefix in (W3). These sets are disjoint, and their total size is at most B_a(j). Every torso edge from the remaining a-tail suffix to a different part of Y_all meets one of these deleted sets by (T1)--(T4) and parallel-copy separation. Edges staying inside the same suffix cause no problem; an edge to its deleted prefix cannot survive.
+
+If B_a(j)<k, at least one vertex of C survives, because c>=k+1 and the suffix contains no C vertex. A real path from the nonempty suffix to that surviving C vertex would project through consecutive visits to Y_all and eventually have a surviving torso edge leaving the suffix. This is impossible. The deleted vertices therefore separate G with fewer than k vertices, contradicting k-connectivity. QED.
+
+The theorem gives a concrete finite alternative to assigning the F-track infinite capacity. It uses actual positions on ordinary tracks and the bounded prefix of the opposite tail. Merely summing two endpoint-fragment cycle inequalities can miss an empty window in (W2), even when their sum passes.
+
+### 12.3 A second unbounded family: two more F placements excluded
+
+Consider again the second family from Section 10, for every integer h>=0:
+
+| Group | 01 | 05 | 07 | 12 | 23 | 34 | 36 | 45 | 47 | 56 | 67 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Weight | h+5 | h+5 | h+5 | 1 | 2 | 2 | 2 | 1 | 1 | 1 | 1 |
+
+The red order is 01234567, the blue order is 01236745, and c=2h+18. The following literal suffix bounds are universal in h:
+
+| F group | Tail attachment | Deleted prefix j | Possible site boundary | Ordinary track boundary | Opposite tail boundary | Cut size |
+| --- | --- | --- | --- | --- | --- | --- |
+| 23 | 2 | 0 | {0,2,3,4,6} | empty | empty | 5 |
+| 34 | 3 | 1 | {0,1,3,5,7} | empty | empty | 6 |
+| 34 | 4 | 0 | {0,2,3,4,6} | empty | empty | 5 |
+
+For completeness, these are the site paths excluding all sites outside the stated boundary. Their weights are c-j-1, and each survives deletion of the actual red F-track.
+
+| F, attachment, j | Forbidden site | Simple path |
+| --- | --- | --- |
+| 23, 2, 0 | 1 | 23456701 |
+| 23, 2, 0 | 5 | 21074365 |
+| 23, 2, 0 | 7 | 21054367 |
+| 34, 3, 1 | 2 | 36547012 |
+| 34, 3, 1 | 4 | 32105674 |
+| 34, 3, 1 | 6 | 32105476 |
+| 34, 4, 0 | 1 | 45076321 |
+| 34, 4, 0 | 5 | 47012365 |
+| 34, 4, 0 | 7 | 45012367 |
+
+For each occupied ordinary group, one endpoint path of weight at least c-j-2 is enough to forbid every interior vertex: a real tail fragment of length at least j+1, an ordinary fragment of length at least one and Q of length at least one would otherwise form a cycle longer than c. The following paths survive deletion of F-red and the chosen ordinary copy. A doubled ordinary group is covered for either copy separately.
+
+| F, attachment, j | Ordinary group | Path to one endpoint |
+| --- | --- | --- |
+| 23, 2, 0 | 01 | 23456701 |
+| 23, 2, 0 | 05 | 21074365 |
+| 23, 2, 0 | 07 | 21054367 |
+| 23, 2, 0 | 34 | 21054763 |
+| 23, 2, 0 | 36 | 21056743 |
+| 34, 3, 1 | 01 | 3654701 |
+| 34, 3, 1 | 05 | 3210745 |
+| 34, 3, 1 | 07 | 3210547 |
+| 34, 3, 1 | 23 | 36547012 |
+| 34, 3, 1 | 36 | 32105476 |
+| 34, 4, 0 | 01 | 45076321 |
+| 34, 4, 0 | 05 | 47012365 |
+| 34, 4, 0 | 07 | 45012367 |
+| 34, 4, 0 | 23 | 4507632 |
+| 34, 4, 0 | 36 | 45670123 |
+
+All omitted ordinary groups have weight one and no interior. For F23, the remaining blue23 copy is forbidden by parallel-copy separation. In every case w_F=2, so the opposite F-tail contributes no possible neighbor by (T4).
+
+**Theorem 10.** Neither F23 nor F34 in this family can arise in a counterexample with k>=9, for any integer h>=0.
+
+**Proof for F23.** The five-vertex boundary forces its tail attached at 2 to be empty. Site 2 would then be an endpoint of P, adjacent to the interior vertex of blue23, which lies outside P. This contradicts longestness of P.
+
+**Proof for F34.** Its tail at 4 must be empty, and its tail at 3 has length at most one. Hence its total actual interior capacity is at most one. In a counterexample C is nonspanning: if it were spanning, the Hamilton path obtained from C would force every longest path to contain all c vertices, giving t=c>=k+1. Since G is connected and C is nonspanning, an edge from C to its outside component extends a spanning path of C to a path with c edges, so p>=c. The F-track capacity is therefore w_F+(p-c)>=2, a contradiction. This proof does not require the stronger Agent147 detour-gap theorem.
+
+The standalone script `suffix_family147.py` verifies all 24 literal paths, copy multiplicities, complete coverage of occupied ordinary groups, and affine weight inequalities using only exact integer arithmetic. Observed replay:
+
+    PASS: 9 site paths and 15 group paths checked exactly as affine identities; F23 and F34 are excluded for every integer h>=0 by explicit suffix separators.
+
+This excludes two additional unbounded weighted families distinguished by F placement. It does not claim that every weighting of order 01236745, every F placement in this family, or the general conjecture is settled. In particular larger h with F01 or F07 still require further conditions beyond the suffix cuts reported here.
+
+## 13. Longest-path lower bounds and a suffix condition without tail variables
+
+The following longest-P observations were supplied by the source/global Agent147 subtask and combined with Section 12. They use actual global longestness, rather than only the augmented-cycle upper bounds.
+
+### 13.1 Incident-blue lower bounds
+
+If a blue track of weight b is incident with F attachment site a, then
+
+    alpha >= b-1.                              (P1)
+
+Indeed follow P from its opposite actual endpoint to a, omitting the alpha-edge a-tail, and then traverse all b-1 interior vertices of that blue track, stopping just before the other site. Every appended vertex is outside P, so this is a simple path with p-alpha+b-1 edges. Longestness gives (P1). This quantitatively strengthens the empty-tail unit condition in Section 11.
+
+If F belongs to a doubled group of weight w_F, its blue copy is incident at both attachment sites. Consequently
+
+    alpha,beta >= w_F-1,
+    p-c = alpha+beta-w_F >= w_F-2.              (P2)
+
+For a torso path Q from the a-tail coordinate i to blue-track coordinate z on an ordinary blue track g of weight w_g, let ell=|E(Q)| and d=alpha-i. Following P from its opposite endpoint up to i, then Q, then g toward either endpoint and stopping at its last interior vertex gives
+
+    d >= ell+max(z-1,w_g-z-1),
+    max(z,w_g-z) <= alpha-i.                   (P3)
+
+The appended Q interior and blue-track interior avoid P. In particular no actual P endpoint has a torso neighbor in a blue-track interior. Given a proved upper bound alpha<=A, a suffix with i>=j+1 can have blue neighbors only in
+
+    w_g-(A-j-1) <= z <= A-j-1.                 (P4)
+
+Intersecting (P4) with (W2) can shrink the suffix boundary further and permit iterative improvement of tail-length upper bounds. There is no analogous blue-interior argument for an ordinary red track, whose interiors already belong to P.
+
+### 13.2 Forced suffix from an incident blue track
+
+Choose any blue track of weight b>=2 incident with a. By (P1), the suffix starting at coordinate b-1 is nonempty. Set j=b-2 in Theorem 9. Define
+
+    I_a^g(b) = [max(1,w_g-c+b+M_a^g(v)),
+                min(w_g-1,c-b-M_a^g(u))] intersect the integers
+
+for each ordinary actual track g=(u,v), excluding the blue copy of the F group. An inverted interval has cardinality zero.
+
+**Corollary 11 (incident-blue forced suffix).** Every counterexample satisfies
+
+    b-2 + #{v in S : M_a(v)<=c-b}
+        + sum_g |I_a^g(b)| + max(0,w_F-b) >= k. (P5)
+
+This contains no unknown alpha, beta, or p-c. The final term safely bounds the opposite-tail prefix; if its exact length is known it may be reduced. For a doubled F group with w_F>=2, take b=w_F. Then the opposite-tail term is zero.
+
+**Proof.** The incident blue track forces alpha>=b-1, and Theorem 9 with j=b-2 yields precisely (P5), after replacing the opposite-tail minimum by its safe upper bound. QED.
+
+For a linear relaxation, a sound weaker form retains an entire ordinary copy g only when all endpoint-path positivity bounds
+
+    M_a^g(u), M_a^g(v) <= c-b-1,
+    w_g+M_a^g(u)+M_a^g(v) <= 2c-2b
+
+pass, and then charges its full ordinary capacity w_g-1. Site compatibility is M_a(v)<=c-b. Every maximum can be represented by its finitely many literal simple-path inequalities. Split the final maximum at w_F=b if a purely linear branch representation is desired. The exact coordinate windows are stronger, but this whole-copy bound is conservative and does not require adding unknown tail-length variables.
+
+### 13.3 Two exact residual vectors rejected in the final eight-site order
+
+These are individual weighted witnesses, not exclusions of their entire LP branch. The red order is 01234567 and blue order is 01675342. List weights in the order
+
+    (01,02,07,12,16,23,24,34,35,45,56,57,67).
+
+For F01 and weights
+
+    (6,4,2,5,3,2,2,1,2,2,4,4,5),  c=27,
+
+the tail at 0 has length at most two: the relevant suffix boundary consists of its first two vertices, sites {0,1,2,5}, and the first two vertices of the opposite tail, a set of size at most eight. Every ordinary coordinate window is empty. But the incident blue01 track has weight six, so (P1) requires alpha>=5. Equivalently, the forced suffix with b=6 has j=4 and only the sites {0,1,5} on its external boundary, yielding a seven-vertex separator.
+
+For F45 and weights
+
+    (4,1,2,3,2,2,2,4,2,2,1,3,4),  c=22,
+
+the tail at 4 has length at most two: delete its first two vertices and the four sites {1,3,4,7}. Every ordinary window is empty, and w_F=2 forbids any opposite-tail connector. The incident blue34 track has weight four, so (P1) requires alpha>=3, a contradiction. This is directly (P5) with b=4 and boundary size six.
+
+The exact fixed-weight diagnostic `tail_bounds147.py` implements (W1)--(W3), (P1), and the optional iterative shrinking (P4). It proves only the bounds for its specified integral input. It does not certify unresolved search branches, produce a graph realization, or promote a finite candidate to a solution of the original conjecture.
+
+## 14. Pointwise ordinary-track degree bounds with finite F windows
+
+This refinement was proposed by the root Agent147 task and checked here on the remaining eight-site vectors. Unlike a whole F-copy capacity, its contribution is finite without knowing either real tail length or p-c.
+
+Fix an ordinary actual source track e=(a,b) of weight w_e>=2, and its actual interior vertex at coordinate z from a, where 1<=z<=w_e-1. Let g=(u,v) be another actual track with a different endpoint group. After deleting the actual source and target copies, write M_au,M_av,M_bu,M_bv for the maximum simple site-path weights between the indicated endpoints. Every possible torso neighbor of coordinate y on g satisfies the four individual cycle inequalities
+
+    z+y+M_au <= c-1,
+    z+(w_g-y)+M_av <= c-1,
+    (w_e-z)+y+M_bu <= c-1,
+    (w_e-z)+(w_g-y)+M_bv <= c-1.               (V1)
+
+Each bound comes from one source fragment, one target fragment, a site path and the real torso connector of positive length. The two actual endpoint copies have been deleted, so these pieces form simple augmented cycles. At most one occurrence of the artificial edge is possible, and the augmented-cycle upper bound applies.
+
+Define the finite integer bounds
+
+    L_g = max(z+w_g+M_av-c+1,
+              w_e-z+w_g+M_bv-c+1),
+    U_g = min(c-1-z-M_au,
+              c-1-w_e+z-M_bu).                (V2)
+
+An ordinary target copy contributes at most
+
+    |[max(1,L_g), min(w_g-1,U_g)] intersect Z|  (V3)
+
+neighbors. Empty intervals contribute zero. Copies of doubled groups are counted separately, except that the opposite copy of the source's own group contributes zero by parallel-copy separation.
+
+For the actual red F-track, use w_g=w_F in (V2), and remove its actual red copy when computing the site paths. A vertex on its a-tail has augmented coordinate y=i>=1, while a vertex on its b-tail has augmented coordinate y=w_F-j<=w_F-1. Therefore the F contribution is at most
+
+    |[max(1,L_F),U_F] intersect Z|
+       + |[L_F,min(w_F-1,U_F)] intersect Z|.   (V4)
+
+Both intervals are finite. If they overlap numerically, the overlap is counted twice because it can represent two different real vertices, one on each tail. Ignoring the actual finite tail lengths only increases this bound. If the source is the blue copy of the F group, the entire red F contribution is instead zero by parallel-copy separation.
+
+For a site v, let M_a(v),M_b(v) be maximum simple site-path weights after deleting only the actual source copy. That site is a possible torso neighbor only if
+
+    z+M_a(v)<=c-1,
+    (w_e-z)+M_b(v)<=c-1.                       (V5)
+
+The one-edge overlap degeneracy is harmless as in Section 7: it gives a doubled edge of weight two, bounded by c.
+
+**Theorem 12 (ordinary-vertex degree window).** For every ordinary track vertex as above,
+
+    w_e-2 + #{sites satisfying (V5)}
+        + sum_{other ordinary copies} (V3)
+        + (V4) >= k,                           (V6)
+
+with the zero contributions specified above for opposite copies of one doubled group.
+
+**Proof.** The full torso on Y_all inherits k-connectivity and has at least c>=k+1 vertices. Its source vertex therefore has at least k distinct torso neighbors. At most w_e-2 lie in its own actual track. Equations (V1)--(V5) bound all other possible neighbors, with distinct actual copies disjoint in their interiors. Summing these finite bounds proves (V6). QED.
+
+This condition uses actual source and target positions, retains the separate red and blue copies, and never substitutes w_F-1 for an exceptional F capacity. It applies uniformly to every t, k, and admissible F weight. The exact diagnostic `ordinary_degree147.py` enumerates the site paths and these integer windows for a specified integral weighting.
+
+As a fixed-weight illustration in order 01675342, the later F45 residual vector
+
+    (5,3,4,2,2,2,2,4,2,2,2,3,5),  c=26,
+
+in the group order of Section 13 has an ordinary red01 vertex at coordinate one. Its own track contributes three possible neighbors, only sites 0 and 1 satisfy (V5), and every other ordinary and F window is empty. Its torso degree is at most five, contradicting k>=9. This is a fixed-vector rejection; no all-weight exclusion of that order follows merely from this example.
+
+**Generator and replay bridge.** `degree_descriptor147.py` supplies fixed affine cut descriptors from literal site paths. For each target interval, choosing any one of its valid upper bounds U and any one of its valid lower bounds L gives the global neighbor-count upper bound max(0,U-L+1). The chosen paths need not remain longest after weights change: every literal available path yields a necessary individual cycle inequality. Longest-path selection at a floating candidate is only a discovery heuristic.
+
+A descriptor records an ordinary source group and its first or last interior coordinate, literal paths witnessing chosen site-absence inequalities, and one selected affine bound for every required target contribution. The source activation w_e>=2 ensures that the selected vertex exists. Site absence is the integer negation of a necessary adjacency inequality. Each max term may be split exactly into its nonpositive and positive integer cases. After these conditions are established, the resulting linear degree upper bound must be at least k by Theorem 12.
+
+The function `validate_descriptor` reconstructs every coefficient from the literal paths, checks path simplicity and surviving-copy multiplicities, checks the selected upper/lower formulas, and enforces complete coverage of all target ordinary copies and both applicable F tails. It never trusts a claimed numerical maximum or invokes an optimizer. It does not by itself certify a complete search tree; the finite Agent147 replay must verify all branches and every resulting Farkas combination separately.
+
+## 15. Inter-tail connectors occupy only the first halves
+
+This is the joint extension of the source/global subtask's endpoint ban. Let a real torso path Q of length ell>=1 join an a-tail vertex at coordinate i to a b-tail vertex at coordinate j. Opening C to a spanning path ending at a, then following the a-tail to i, Q, and the b-tail suffix from j to its actual endpoint gives a simple real path of length
+
+    c-1+i+ell+beta-j.
+
+The opened cycle uses only C vertices, both real tail pieces are outside C except their attachment sites, and the interior of Q avoids every track. Hence global longestness of P, together with p=c+alpha+beta-w_F, gives
+
+    j >= w_F-alpha+i+ell-1.                    (H1)
+
+Opening C in the opposite direction and ending at b gives
+
+    i >= w_F-beta+j+ell-1.                     (H2)
+
+The real red-remainder cycle already gives i+j+ell<=w_F. Combining it separately with (H1) and (H2) yields
+
+    2i+2ell-1 <= alpha,
+    2j+2ell-1 <= beta.                         (H3)
+
+In particular i<alpha/2 and j<beta/2 for positive integer ell. Every inter-tail torso connector meets the portion strictly before the midpoint of each real tail. Neither actual endpoint of P can have a torso neighbor on the opposite F-tail, regardless of w_F.
+
+Adding (H1) and (H2) also gives
+
+    alpha+beta >= 2w_F+2ell-2,
+    p-c >= w_F+2ell-2 >= w_F.                  (H4)
+
+These are uniform necessary conditions from global longestness, not augmented-cycle inequalities alone. If upper bounds on alpha or beta are already known, (H3) can further reduce the opposite-tail prefixes used in suffix separators. No positivity assumption on w_F was used; when w_F is too small, the independent real-cycle inequality already forbids any such connector.
+
+
 ## Formal connectivity bridge
 
 [Torso147.lean](../formal/Torso147.lean) proves actual finite-walk contraction and inheritance of deletion connectivity on retained terminal vertices. Its premise requires each terminal-to-terminal segment to give equality or a compatibility edge; it does not assume the conclusion that the compatibility graph is connected. The standard graph-order bound is proved separately. The three selected statements passed strict audit [49340805531](https://github.com/FlareZ123/sniper/actions/runs/49340805531), exact blob04a204d7f0c2f0ac977a34129b5511cf00faf6b6 at commit0e06a54bc415ce344d2655b551a877164fb80b87. Weighted exchanges, loop erasure, Menger applications and explicit cut identification remain written mathematical bridges.
+
+[Boundary147.lean](../formal/Boundary147.lean) additionally proves the literal separator step: if all deletions of fewer than k vertices preserve actual walk connectivity, a distinct boundary list separating two surviving vertices has length at least k. Strict statement, axiom and kernel audit [49346151524](https://github.com/FlareZ123/sniper/actions/runs/49346151524) passed at commit2bf5e5e8853a2b380ea0249be7b491f15a6e5752, blob1b3fe2c05eb2d2f44b7b1c5e392d8c2c152354bf. Identifying the concrete boundary in the weighted model remains the explicit mathematical argument above.
