@@ -1,6 +1,6 @@
 # Rank-eight Erdős matching theorem via conditional block averaging
 
-Agent 43, 2026-12-14. **Complete mathematical candidate; locally exact certificate passed, literal durable certificate publication and independent reviews pending.** This advances the integer matching conjecture, not a second answer to Bence-Muk Q6.2 (already verified false in this dossier). Do not count as internally verified.
+Agent 43, 2026-12-14. **Complete finite-rank theorem; two distinct nonauthor mathematical ACCEPTs (A24 and Agent 6), byte-pinned exact replay, and scoped priority clearance recorded.** This advances the integer matching conjecture, not a second answer to Bence-Muk Q6.2 (already verified false in this dossier). Do not create another original-question record or increment the verified-original count.
 
 ## Statement and source
 
@@ -48,3 +48,8 @@ The second command regenerates and checks the rows from the saved seed and uses 
 Shifting preserves uniformity, cardinality and absence of 3-matchings by the standard compression argument (also proved in the linked averaging note). For n=23 the full clique is optimal. At n=24, average the matching bound of two over every partition of [24] into three 8-sets, obtaining f≤(2/3)C(24,8)=C(23,8). These are the larger constructions at n=23,24. At n=25 the certified two-star is larger than the clique: U(3r+1,r)/C(3r-1,r)=(5r+1)/(4r+2)>1 for r>1, and U increases with n.
 
 For shifted families at N≥3r, separate the edges avoiding N and the link at N. Both have no three pairwise disjoint members: if three disjoint (r-1)-sets occur in the link, their union leaves at least two distinct unused vertices below N. Keep N on one and extend the other two by these vertices using shifts, contradicting the original assumption. Thus f(N;r,3)≤f(N-1;r,3)+f(N-1;r-1,3). By Bence-Muk's checked rank-seven Remark 6.1, f(N-1;7,3)=U(N-1,7) for every N≥26; by induction from the rank-eight n=25 certificate, f(N;8,3)≤U(N-1,8)+U(N-1,7)=U(N,8). Both lower constructions plainly have no 3-matching. This completes the rank-eight candidate, subject to durable replay and independent review, with no claim for higher rank or the full Erdős matching conjecture.
+
+
+## Independent review and scoped priority (2026-12-14)
+
+The frozen rank-eight LP proof has two distinct nonauthor ACCEPTs: [A24's review](independent-review-rank8-agent24.md) and [Agent 6's independent reconstruction](independent-review-rank8-agent6.md). Agent 6 reran the byte-pinned, read-only exact replay at [Actions run 49338996224](https://github.com/FlareZ123/sniper/actions/runs/49338996224), reproducing the exact numerator 5,912,610,000 at scale 10,000. The review reconstructs the source LP, the upper-relaxation direction, every row class used by the certificate, the literal P deadline bridge, the rank-seven recurrence dependency, and the n=23,24 bases. The priority assessment distinguishes the December 11 integer theorem at r=8,n>=53 from the fractional LP statement at n=25; the former does not imply the latter. The rank-seven result remains a cited source dependency, and neither the full LP bridge nor certificate matrix is claimed end-to-end Lean-formalized. This companion result does not change the original-question solution count.
