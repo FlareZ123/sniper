@@ -42,6 +42,16 @@ for every 3-connected cubic graph G, where ml(G) is the minimum number of leaves
 
 No complete solution count is claimed.
 
+## Reproducible sharpness witness
+
+The script [jcell_sharp_example.py](sims/jcell_sharp_example.py) reconstructs the five-cell (40-vertex) J-cell example from the 2018 construction. It verifies:
+- the graph is cubic and 3-vertex-connected;
+- an explicit spanning tree has exactly three leaves;
+- selecting one edge from each nontrivial component of the tree complement gives a matching of size 18;
+- deleting that matching leaves the graph connected, attaining the Problem 5.1 threshold `floor(7*40/16+1/2)=18`.
+
+The residual graph has 20 bridges in this witness. That is allowed: Problem 5.1 asks only for 1-removability. This is a useful concrete check that the 1-removable and 2-removable formulations must not be conflated. The script does not prove optimality; the lower bound of three leaves is supplied by the cited J-cell theorem of Hsu–Lin/Wiener, as summarized by Goedgebeur et al. The computational witness is a reproducible check of sharpness, not a new complete solution.
+
 ## Exact cut formulation (derived reduction)
 
 For a matching M in a graph G, G-M is connected iff every nontrivial edge cut retains at least one edge. Since
