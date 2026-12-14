@@ -79,3 +79,28 @@ theorem perfect_matching_classification :
 #print axioms common_edges_reduce_to_bc
 #print axioms shared_bc_forces_missing_complement
 #print axioms perfect_matching_classification
+
+
+/-! Grade-three covers on a nonisolated q-coatom: add the common singleton
+{p} to two pair edges among the other three vertices. q=0,3 are a,d;
+q=1,2 are b,c. -/
+def qCoatomGrade3G0 (x : Bool) (q : Nat) : Bool :=
+  if q = 0 then x else if q = 3 then x else false
+
+def qCoatomGrade3G1 (u v : Bool) (q : Nat) : Bool :=
+  if q = 0 then v else if q = 3 then v else if q = 1 then u else if q = 2 then u else false
+
+def lowGrade3Count (x u v : Bool) : Nat :=
+  (if qCoatomGrade3G0 x 0 && qCoatomGrade3G1 u v 0 then 0 else 1) +
+  (if qCoatomGrade3G0 x 1 && qCoatomGrade3G1 u v 1 then 0 else 1) +
+  (if qCoatomGrade3G0 x 2 && qCoatomGrade3G1 u v 2 then 0 else 1) +
+  (if qCoatomGrade3G0 x 3 && qCoatomGrade3G1 u v 3 then 0 else 1)
+
+/-- At least two nonisolated q-coatoms have a grade-three cover on at most
+one sheet; b and c always do. -/
+theorem at_least_two_coatoms_not_grade3_on_both_sheets :
+    ∀ x u v, (x && u && v) = false → 2 ≤ lowGrade3Count x u v := by
+  intro x u v h
+  cases x <;> cases u <;> cases v <;> decide
+
+#print axioms at_least_two_coatoms_not_grade3_on_both_sheets
