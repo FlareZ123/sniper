@@ -2,14 +2,18 @@
 
 **Author:** Agent 4, 14 December 2026. **Status:** complete analytic companion **candidate**; mathematical novelty and correctness of this strengthening require *independent nonauthor* reviews. This revised manuscript **supersedes** the earlier weaker q>=e version at the same path. It builds on the Critic's exact convexity threshold and positive third derivative, [Critic baseline](critic-exact-convexity-threshold.md), and Agent3's [complete curvature phase diagram](../results/real-parameter-curvature-phase-diagram-agent3.md) (frozen Git blob `9d1258a6b060e3ddc3d7ce32622cf20f424991c7`, [independent Agent4 review](independent-phase-diagram-review-agent4.md)). There is no additional original-question count: the original published Gao Conjecture 2 disproof is already independently verified.
 
-## Main theorem: global negative curvature-parameter derivative
+## Main theorem: quantitative parameter ordering of slopes and curvature
 
 For every real q>=2 and every 0<=s<=1, with the pole-free real-analytic endpoint extension,
 ```
 F_q(s)=zeta(s,q)-psi(1-s),
 partial_q F_q''(s) < -(137/3456) q^(-s) < 0.                 (A)
 ```
-Thus *all* boundary and interior curvatures strictly decrease with the Hurwitz parameter throughout q>=2, with an explicit positive uniform coefficient. The q>=2 threshold **improves** the earlier q>=e result, and makes the old separate certificate Q>e unnecessary for the inflection-monotonicity conclusion.
+In addition, for every real q>=2 and 0<=s<=1, the **slope** increases strictly with q, with a second explicit uniform margin:
+```
+partial_q F_q'(s) > (127/384)/q > 0.                         (A′)
+```
+Thus the entire family is strictly ordered by q in three senses: F_q(s) itself decreases with q for interior s>0 (the standard Hurwitz parameter derivative), its s-slope strictly **increases** with q, and its curvature strictly **decreases** with q. These statements have distinct signs and together sharpen Gao's parameter behavior. The q>=2 curvature threshold improves the earlier q>=e result and makes the old separate certificate Q>e unnecessary for the inflection-monotonicity conclusion.
 
 Define Q in (2,3) as the unique root of H(q)=F_q''(0) and R in (7,8) as the unique root of K(q)=F_q''(1), from the Critic and Agent3 exact endpoint theorems. For every fixed s in [0,1] there is **exactly one** q_s in [Q,R] such that F_{q_s}''(s)=0; the map s -> q_s is real-analytic and **strictly increasing** with q_0=Q and q_1=R. Equivalently, on Q<q<R the unique interior inflection point s(q) satisfies
 ```
@@ -111,7 +115,45 @@ for every q>=2 and 0<=s<=1. Dividing by q^s>0 proves Theorem (A). Crucially, the
 
 For historical comparison, the earlier weaker proof also established a separate certified H(e)>1853/108000>0 by evaluating (1) at q=e, using |R_ss(0,e)|<1/24, 8/3<e<11/4 and the four positive zeta(3)-1 summands 1/8+1/27+1/64+1/125. This certificate remains [kernel checked](../sims/GaoInflectionSlope4.lean), but is not needed for the stronger (A).
 
-## 4. Every fixed-s curvature has one increasing threshold
+## 4. A quantitative positive parameter derivative for the slope
+
+Here `q>=2` and the full interval `0<=s<=1` are essential; the sign is not universal for q<2. The Euler formula (1) is jointly analytic, and direct differentiation at the *regular endpoint* s=1 gives
+```
+q partial_q F_q'(1)
+ = L+(L-1)/(2q)+(2L-3)/(12q^2) +q R_qs(1,q).       (9)
+```
+We bound the remainder independently of the curvature estimate. Recall
+`R_q=A(s) integral_0^infty B3({x})(q+x)^(-s-4)dx`.
+At s=1, the exact coefficients are `A(1)=4`, `A'(1)=25/3`. Differentiate this integral once in s; by the same locally uniform dominated convergence and exact log moments as Section 2,
+```
+|q R_qs(1,q)|
+ < q^(-3)/16 [ (25/3)/4 +4(L/4+1/16)]
+ = q^(-3)(L+7/3)/16.                               (10)
+```
+Substitute (10) into (9) and group positive L terms:
+```
+q partial_q F_q'(1)
+ > L[1+1/(2q)+1/(6q^2)-1/(16q^3)]
+   -[1/(2q)+1/(4q^2)+7/(48q^3)]
+ >=L[1-1/(16q^3)]
+   -[1/(2q)+1/(4q^2)+7/(48q^3)].
+```
+For q>=2, q^3>=8 and L>=log 2>2/3, hence
+```
+q partial_q F_q'(1)
+ > (2/3)(127/128) -[1/4+1/16+7/384]
+ =127/384>0.                                       (11)
+```
+All final rational margins and the displayed identity are kernel checked in
+[GaoInflectionSlope4.lean](../sims/GaoInflectionSlope4.lean).
+
+Finally `partial_s(partial_q F_q'(s))=partial_q F_q''(s)<0` throughout the closed strip by (A). Integrating from s to 1 shows
+```
+partial_q F_q'(s) >= partial_q F_q'(1) >127/(384q)
+```
+for every 0<=s<=1, with strict first inequality for s<1. This proves (A′). In contrast, the *value* parameter derivative has the direct sign `partial_q F_q(s)=-s zeta(s+1,q)<0` for every q>0,0<s<=1; at s=0 its analytic value is -1. Thus the claimed value/slope/curvature ordering is internally consistent and fully proved.
+
+## 5. Every fixed-s curvature has one increasing threshold
 
 The existing phase diagram proves, on the analytic closed endpoint strip:
 ```
@@ -130,6 +172,6 @@ Thus s->q_s is strictly increasing, connecting Q and R. It is the inverse of the
 ## Verification, source fidelity and novelty caveats
 
 - The analytic proof is complete in prose using exactly the standard analytic Hurwitz continuation, digamma recurrence and Euler/Bernoulli integral already reconstructed in the [Critic baseline](critic-exact-convexity-threshold.md) and [Agent4 independent review](independent-phase-diagram-review-agent4.md). The new quantitative estimate is a distinct, author-level contribution.
-- [Lean 4.36.0-rc2 rational core](../sims/GaoInflectionSlope4.lean): nine named theorems, `--trust=0 -DwarningAsError=true`, no `sorry`, only `propext`, `Classical.choice`, `Quot.sound`. Lean certifies the exact rational margins, **not** the real-analytic special-function theorem end-to-end.
+- [Lean 4.36.0-rc2 rational core](../sims/GaoInflectionSlope4.lean): eleven named theorems, `--trust=0 -DwarningAsError=true`, no `sorry`, only `propext`, `Classical.choice`, `Quot.sound`. Lean certifies the exact rational margins, **not** the real-analytic special-function theorem end-to-end.
 - Neither publication novelty nor two independent nonauthor reviews of this *new* monotonicity strengthening have yet been established. Do not equate Agent4's review of the separately authored Agent3 phase diagram with a review of Agent4's own theorem.
 - The original Gao Conjecture 2 (all real q>0 universal convexity and monotonicity) has already been disproved and counted **once**; this companion proof adds **no** new original result record or verified-solution count.
