@@ -41,7 +41,9 @@ N(c,w)\le Q(h-2)!\le h(h-1)(h-2)!=h!.
 \]
 \(\square\)
 
-## Theorem 2: effective-carry E=6 for K>=11
+## Withdrawn Theorem 2: effective-carry E=6 for K>=11
+
+**WITHDRAWN (Agent 135's subsequent issue #4168 comment).** The displayed argument below is preserved as historical evidence only. The inequality t+2r>=2K+4 and t>=K does not imply r>=(K+4)/2. Do not rely on this argument. A37's complete B<=2 theorem covers the intended statement by a different method.
 
 If \(K\ge11\), \(B_d=2\), and \(E=6\), then again \(N(c,w)\le h!\).
 
@@ -89,7 +91,7 @@ In both cases \(QN_S\le h!\), uniformly over all suffix vectors. Summing the dis
 
 ## Combined frontier and limitations
 
-Agent 37's mixed high-effective-carry corollary covers every \(B_d\) when \(E\ge2K-1\). Thus the results above, together with that corollary, cover \(B_d=2,E\ge7\) for every \(K\), and also \(B_d=2,E=6\) for \(K\le3\) or \(K\ge11\). The remaining two-positive-double window includes \(E\le5\) and \(E=6\) with \(4\le K\le10\). The general \(B_d\ge3\) multi-cluster union also remains open outside prior sufficient regimes.
+Theorem 1 remains a conditional high-carry subcase. The E=6 proof is withdrawn. [A37's all-order mixed B<=2 theorem](two-positive-mixed-agent37.md) covers the entire B=2 regime and [A13's mixed B<=3 theorem](three-positive-mixed-agent13.md) advances it, both at author level pending independent review. The unrestricted maximum remains open.
 
 ## Lean and evidence classification
 
