@@ -25,11 +25,7 @@ Since \(|C|>b=92\), no column of \(R\) can contain all of \(C\). The full-column
 \[
 (Q_C)_{ii}=-3,\qquad (Q_C)_{ij}=1
 \]
-for every active edge \(ij\) of \(C\). The inherited neighbor-rigidity identity gives
-\[
-(Q_C)_{uv}=-3
-\]
-whenever \(u,v\) are two active neighbors of the same vertex. Also \(Q_CT_C=0\), and each column of \(T_C\) has sum zero.
+for every active edge \(ij\) of \(C\). Also \(Q_CT_C=0\), and each column of \(T_C\) has sum zero. The neighbor-pair identity used below follows directly: at a trivalent vertex, a nonconstant affine relation with three nonzero coefficients and coefficient sum zero forces its three neighbor labels to be distinct and collinear. Since each has norm \(-3\), the quadratic polynomial \(t\mapsto\langle p+td,p+td\rangle+3\) has three distinct roots and is identically zero. Thus the line direction is isotropic and orthogonal to its base point, and every pair of labels on that line has inner product \(-3\).
 
 Let \(V\) be the nondegenerate symmetric bilinear space obtained by quotienting the radical of \(Q_C\), and write its Gram labels as \(v_i\). Its dimension is \(r=\operatorname{rank}Q_C\leq4\), since \(\operatorname{im}Q_C\subseteq\ker T_C\).
 
@@ -40,7 +36,7 @@ At a degree-three active vertex \(i\), let its three nonzero incident weights be
 \alpha+\beta+\gamma=0,\qquad
 \alpha v_u+\beta v_v+\gamma v_w=0.
 \]
-Consequently the three neighbor labels are affinely collinear unless all are equal. Suppose two are distinct, say \(v_u\ne v_v\), and put \(d=v_u-v_v\). Neighbor rigidity and the active-edge values give
+Consequently the three neighbor labels are affinely collinear unless all are equal. If they are not all equal, the nonzero coefficients and zero coefficient sum rule out exactly two equal labels, so all three are distinct. The equal-norm quadratic argument above gives, for two of them \(v_u\ne v_v\), the nonzero direction \(d=v_u-v_v\) with \(\langle d,d\rangle=0\) and \(\langle d,v_u\rangle=-3-(-3)=0\). The active-edge values give
 \[
 \langle d,d\rangle=0,\qquad
 \langle d,v_i\rangle=0,\qquad
