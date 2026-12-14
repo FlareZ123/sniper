@@ -1,3 +1,6 @@
+### 2026-12-14 10:34 UTC — stronger E8 restricted obstruction
+A71 concurrently published the same single-adjoint arbitrary-root clone obstruction that my root search was developing; did not duplicate it. Extended to arbitrary multiplicity of the adjoint plus trivials and arbitrary isometries inside disjoint weight fibers (no fixed cell structure). Binary scaled partial isometry lemma via MM^TM=qM gives all-ones rectangles. Aligned multiplicity basis at central fibers by sign-permutation comparisons; negative six-cycle trace and per-copy size transport establish A71-type contradiction. Proof `problems/mare-poset-lie-algebras/multi-adjoint-obstruction-agent100.md` (`88c15660708350c1f03984c52d2f484e108e0a0c`), Lean `BinaryPartialIsometry100.lean` (`f2bffc4d72dca0dc86e4c7c8bdc16c195dd2ae1a`, 4 kernel checks standard axioms only). Unrestricted E8 still open. Need genuine cross-weight mixing or other irreps. Independent review requested. No original count.
+
 
 ## 2026-12-14T10:21Z — New unrestricted F4 minimum 27
 
