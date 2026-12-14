@@ -19,6 +19,14 @@ theorem discriminant_ge_17 (h c : Nat) (hh : 2 <= h) (hc : 1 <= c) :
     omega
   omega
 
+/-- Rayleigh's two-variable stability inequality for the exceptional
+    two-step endpoint kernel. -/
+theorem rayleigh_special_nonneg (h c : Nat) (hh : 1 <= h) :
+    c*(c+1) <= h*(c+1)*c := by
+  have hm := Nat.mul_le_mul_right (c*(c+1)) hh
+  simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
+
 #print axioms discriminant_ge_17
+#print axioms rayleigh_special_nonneg
 
 end TwoStepKernel32
