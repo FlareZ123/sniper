@@ -57,9 +57,41 @@ theorem principal_charge_bound_small_y
     Q <= 8 * E + 11 - 2 * (E % 2) := by
   omega
 
-theorem principal_seed_order_bound
-    (E Q n : Nat)
+theorem principal_mark_count_bound
+    (E Q A h Nexp : Nat)
+    (hh : h <= E)
+    (hN : Nexp <= E + E / 2)
+    (hA : A <= 3 * Q + 3 * h + 2 * (E + 2 * Nexp) + 2 * E + 1) :
+    A <= 3 * Q + 11 * E + 4 * (E / 2) + 1 := by
+  omega
+
+theorem principal_core_order_bound
+    (E Q A S rho ncore : Nat)
+    (hA : A <= 3 * Q + 11 * E + 4 * (E / 2) + 1)
+    (hrho : rho <= 5 * E + Q + 2 * S + 6)
+    (hcore : ncore <= 5 * A + 11 * E + 3 * S + 6 * Q + 2 * rho) :
+    ncore <= 23 * Q + 76 * E + 20 * (E / 2) + 7 * S + 17 := by
+  omega
+
+theorem principal_seed_order_large_y
+    (E Q A S rho ncore nseed : Nat)
     (hQ : Q <= 8 * E + 11 - 2 * (E % 2))
-    (hn : n <= 54 * Q + 192 * E + 42) :
-    n <= 624 * E + 636 - 108 * (E % 2) := by
+    (hS : S <= 2 + E + (3 * E) / 2)
+    (hA : A <= 3 * Q + 11 * E + 4 * (E / 2) + 1)
+    (hrho : rho <= 5 * E + Q + 2 * S + 6)
+    (hcore : ncore <= 5 * A + 11 * E + 3 * S + 6 * Q + 2 * rho)
+    (hseed : nseed <= 2 * ncore + 8) :
+    nseed <= 575 * E + 576 - 119 * (E % 2) := by
+  omega
+
+theorem principal_seed_order_small_y
+    (E Q A S rho ncore nseed : Nat)
+    (hE : 3 <= E)
+    (hQ : Q <= 8 * E + 11 - 2 * (E % 2))
+    (hS : S <= E + 3)
+    (hA : A <= 3 * Q + 11 * E + 4 * (E / 2) + 1)
+    (hrho : rho <= 5 * E + Q + 2 * S + 6)
+    (hcore : ncore <= 5 * A + 11 * E + 3 * S + 6 * Q + 2 * rho)
+    (hseed : nseed <= 2 * ncore + 8) :
+    nseed <= 575 * E + 576 - 119 * (E % 2) := by
   omega

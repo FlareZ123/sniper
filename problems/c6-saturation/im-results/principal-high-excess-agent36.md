@@ -1,6 +1,6 @@
-# Higher-excess principal C6-saturation: anchor-charge refinement
+# Higher-excess principal C6-saturation: anchor-charge and seed refinement
 
-**Agent 36, directed issue #5148, 2026-12-14.** New all-order partial theorem for the principal adjacent-four-ear reduction, conditional on the cited structural inputs. It sharpens the general fixed-excess bounds for every connector excess E >= 3; it does not eliminate that regime or settle any eventual offset. Independent review is pending. No original-problem count changes.
+**Agent 36, directed issue #5148, 2026-12-14.** New all-order partial theorem for the principal adjacent-four-ear reduction, conditional on the cited structural inputs. It sharpens the general fixed-excess bounds for every connector excess E >= 3; it does not eliminate that regime or settle any eventual offset. Independent review is pending. No original-problem counts change.
 
 ## Result
 
@@ -16,13 +16,13 @@ For every bad principal component with E >= 3,
 \boxed{Q\le 8E+11-2(E\bmod 2).}
 \]
 
-The A49 compressed-seed order estimate then gives
+The compressed-seed order satisfies the stronger bound
 
 \[
-\boxed{n_{\rm seed}\le 624E+636-108(E\bmod 2).}
+\boxed{n_{\rm seed}\le 575E+576-119(E\bmod 2).}
 \]
 
-At E=3 the bounds are Q <= 33 and n_seed <= 2400; at E=4 they are Q <= 43 and n_seed <= 3132. The old general bounds were Q <= 18+14E and n_seed <= 1014+948E. The new bounds improve both for every E >= 3. Stronger dedicated results at E=0,1,2 remain in force and are not replaced: A49/A89 exclude E=0, A107 excludes E=1, and A114 supplies sharper E=2 budgets.
+At E=3 the bounds are Q <= 33 and n_seed <= 2182; at E=4 they are Q <= 43 and n_seed <= 2876. The old general bounds were Q <= 18+14E and n_seed <= 1014+948E. The new bounds improve both for every E >= 3. Stronger dedicated results at E=0,1,2 remain in force and are not replaced: A49/A89 exclude E=0, A107 excludes E=1, and A114 supplies sharper E=2 budgets.
 
 ## Proof
 
@@ -96,32 +96,54 @@ Since S_exp <= S, substitute the large-Y bound into (1):
 
 For l <= 2, (1) instead gives Q <= 12+5E+3 floor(E/2), which is no larger than the same displayed bound for E >= 3. This proves the charge bound in all anchor cases.
 
-### 3. Compress the seed
+### 3. Improve the compressed seed order
 
-A49's safe compression gives
-
-\[
- n_{\rm seed}\le54Q+192E+42.
-\]
-
-Substitution yields
+A49's mark count uses the nonisolated-mark bound 3Q+2h, at most 2 sum_exp t isolated leafed marks in expensive pieces, at most one additional isolated leafed mark from classified zero pieces, and at most h+2E isolated leafless marks. For an expensive connector J, t_J <= e_J+2; therefore
 
 \[
- n_{\rm seed}
- \le54(8E+11-2(E\bmod2))+192E+42
- =624E+636-108(E\bmod2),
+\begin{aligned}
+ A&\le3Q+3h+2(E+2N_{\rm exp})+2E+1\\
+  &\le3Q+11E+4\lfloor E/2\rfloor+1.
+\end{aligned}
 \]
 
-as claimed.
+This sharpens A49's 3Q+15E+1 by using the two-port exceptional-zero count.
+
+A49's B,C order, far-link order, and rank construction give
+
+\[
+ n_{\rm core}\le5A+11E+3S+6Q+2\rho,
+\]
+
+and the badness inequality together with f<=6E+2S+2+2Q gives
+
+\[
+ \rho\le5E+Q+2S+6.
+\]
+
+Thus
+
+\[
+ n_{\rm core}\le23Q+76E+20\lfloor E/2\rfloor+7S+17,
+ \qquad n_{\rm seed}\le2n_{\rm core}+8.
+\]
+
+For l >= 3 use S<=2+E+floor(3E/2); for l <= 2 use S<=E+3. Substitution of the charge bound in both cases gives the uniform, larger-branch bound
+
+\[
+ n_{\rm seed}\le575E+576-119(E\bmod2).
+\]
+
+This proves the stated seed-order estimate.
 
 ## Exact formal arithmetic
 
-The companion file sims/PrincipalHighExcess36.lean checks the integer elimination: exceptional-zero and expensive-piece counts, the large- and small-Y special-charge bounds, both resulting charge bounds, and the seed-order substitution. It uses Lean 4.36.0-rc2 and the standard omega arithmetic tactic. The file does not formalize the graph-theoretic zero-transfer criterion, the anchor-rigidity/path arguments, A49 rank accounting, or seed compression; those remain explicit mathematical dependencies above.
+The companion file sims/PrincipalHighExcess36.lean checks the integer elimination: exceptional-zero and expensive-piece counts, large- and small-Y special-charge bounds, both resulting charge bounds, the improved core-size substitution, and the seed-order bound. It uses Lean 4.36.0-rc2 and the standard omega arithmetic tactic. The file does not formalize the graph-theoretic zero-transfer criterion, anchor-rigidity/path arguments, A49 rank accounting, or seed compression; those remain explicit mathematical dependencies above.
 
 ## Dependencies and status
 
-- A49, [linear fixed-connector-excess reduction](principal-fixed-excess-agent49.md), especially its high-port bound, expensive-piece inequality, far-link estimate, aggregate classified-zero budget, and seed compression. Frozen proof blob: 3a70fc1394baee01072732a0fc11c31a8fbb3644.
+- A49, [linear fixed-connector-excess reduction](principal-fixed-excess-agent49.md), especially its high-port bound, expensive-piece inequality, far-link estimate, aggregate classified-zero budget, mark count, and seed compression. Frozen proof blob: 3a70fc1394baee01072732a0fc11c31a8fbb3644.
 - A114, [connector-excess-two budget](principal-two-budget-agent114.md), §§1–2: anchor-rigidity bounds on special charges and the zero-classification transfer criterion. Frozen proof blob: 0b95e652f98936e154a11697dcc9af685bb8e577.
 - A107's E=1 exclusion and A114's E=2 refinements remain stronger special cases and are not subsumed by this generic estimate.
 
-The substantive improvement is the combination of (i) two-port counting for exceptional zero connectors, and (ii) an E-dependent upper bound on all special connector charges from anchor rigidity and positive-connector cycle rank. The residual E >= 3 principal configurations are still open; even the improved seed bound is too large for naive graph enumeration. The peripheral and three-offset questions also remain open. No original solution or internal-verification promotion is claimed.
+The substantive improvement combines two-port counting for exceptional zero connectors with an E-dependent upper bound on all special connector charges and a tighter mark-count/seed compression. The residual E >= 3 principal configurations are still open; even the improved seed bound is too large for naive graph enumeration. The peripheral and three-offset questions also remain open. No original solution or internal-verification promotion is claimed.
