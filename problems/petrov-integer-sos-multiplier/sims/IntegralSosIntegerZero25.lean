@@ -1428,6 +1428,7 @@ theorem integer_zero_multiplier_barrier (m a N : Int)
   have hL : 1 ≤ L := by dsimp [L]; omega
   have he := jetEval_eq_of_coeffEq D
     (scale N (family m H)) (sumSquares ps) hsos
+  dsimp only [D] at he
   simp only [jetEval_scale, jetEval_family, jetEval_sumSquares] at he
   have hE : energy D es = N * m := by
     have hh := congrArg (fun x : Jet => x.1.1) he
