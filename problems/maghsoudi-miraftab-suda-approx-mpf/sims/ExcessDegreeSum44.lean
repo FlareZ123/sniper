@@ -8,6 +8,9 @@ formalized by this file. No sorry or additional axioms are used.
 -/
 namespace ExcessDegreeSum44
 
+-- Keep strict compilation; this file suppresses only redundant simp-argument lint.
+set_option linter.unusedSimpArgs false
+
 theorem rectangle_gap (r s b c : Int)
     (hb : 1 <= b) (hc : 1 <= c) (hbr : b < r) (hcs : c < s) :
     r+s-2 <= b*(s-c)+c*(r-b) := by
@@ -163,15 +166,23 @@ theorem order_bound (D r s n : Int)
     (hD : 0 <= D) (hr : 0 <= r) (hs : 0 <= s)
     (hSum : r+s <= D+2) (hn : n <= r*s+D+1) :
     n <= ((D+2)*(D+2))/4+D+1 := by
-  have sq := Int.mul_self_nonneg (r-s)
+  have square : 4*(r*s) <= (r+s)*(r+s) := by
+    by_cases h : 0 <= r-s
+    · have sq := Int.mul_nonneg h h
+      simp only [Int.sub_mul, Int.mul_sub] at sq
+      simp only [Int.add_mul, Int.mul_add]
+      rw [Int.mul_comm s r] at sq ⊢
+      omega
+    · have h' : 0 <= s-r := by omega
+      have sq := Int.mul_nonneg h' h'
+      simp only [Int.sub_mul, Int.mul_sub] at sq
+      simp only [Int.add_mul, Int.mul_add]
+      rw [Int.mul_comm s r] at sq ⊢
+      omega
   have m1 := Int.mul_le_mul_of_nonneg_right hSum (show 0 <= r+s by omega)
   have m2 := Int.mul_le_mul_of_nonneg_left hSum (show 0 <= D+2 by omega)
   have m := Int.le_trans m1 m2
-  have four : 4*(r*s) <= (D+2)*(D+2) := by
-    simp only [Int.sub_mul, Int.mul_sub] at sq
-    simp only [Int.add_mul, Int.mul_add] at m
-    rw [Int.mul_comm s r] at sq m
-    omega
+  have four : 4*(r*s) <= (D+2)*(D+2) := Int.le_trans square m
   omega
 
 #print axioms rectangle_gap
