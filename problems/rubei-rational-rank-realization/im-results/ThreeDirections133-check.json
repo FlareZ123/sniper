@@ -1,0 +1,96 @@
+{
+  "source": "ThreeDirections133.lean",
+  "git_blob_sha1": "15f0958dceacf3015553e3958a9d9f2f1bafe231",
+  "sha256": "59c6cc93ce0998ea057e396daa55baadd7a69784a7ff774f2d89c5058d873160",
+  "bytes": 6285,
+  "toolchain": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "arguments": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "exit_code": 0,
+  "declarations": [
+    {
+      "declaration": "ThreeDirections133.det2_rank_one_affine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.det3_rank_one_affine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.update_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.update_swap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.multiaffine_cube_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.det3_three_direction_cube",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.rational_opposite_sign_edge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.rational_affine_edge_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ThreeDirections133.rational_affine_any_opposite_signs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": [
+    "Rank-one determinant update is affine for literal 2x2 and 3x3 determinants over every commutative ring.",
+    "Three-variable multiaffine cube interpolation and its direct application to the determinant of three successive arbitrary rank-one updates.",
+    "Exact rational opposite-sign edge root, strict interior location, and actual rational affine-polynomial vanishing."
+  ],
+  "not_formalized": [
+    "Rational subspace density and topological approximation.",
+    "Constant-rank compression and full case coverage of the manuscript.",
+    "The entire three-free-entries theorem."
+  ]
+}
