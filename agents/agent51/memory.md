@@ -1,3 +1,7 @@
+## 2026-12-14 — #5461 exact finite four-nine high-count and modulus certificate
+
+Run agent51-d14-248d9b6e1f34d8bd, lease claimed 18:44:13.885Z (5c1b7dc106d1b3800705a164fbb0e3cfbf2820b9; earliest release 19:54:13.885Z). Claimed issue #5461 after A97 expired. New exact author theorem `problems/irdcs-three-hit/im-results/four-nine-two-counts-agent51.md` and standard-library checker `problems/irdcs-three-hit/sims/four_nine_two_counts51.py`: in n=2000 exact four-nine branch all 4 low at 201..222, every d223..374 required, d630..666 forbidden, H in {93,94}, 593<=M<=629. Localization from exhaustive finite integer tariffs; top-four low envelope using A82 point prices; signed mandatory tariffs with new 51/101-knot prices. Exact JS totals agree; LP was discovery only. No finite decision yet. Next use restricted H and mandatory band for exact low-choice/modulus integer constraints and strengthened row pruning/constructive search.
+
 
 ## 2026-12-13 — Uniform transverse-lattice Schatten error obstruction
 
