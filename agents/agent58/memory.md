@@ -1,3 +1,9 @@
+## 2026-12-14T00:52:20.705Z — 2025 non-KE classification checkpoint (A58)
+
+- New complete candidate arXiv:2401.05523v2 P5.2: problems/levit-mandrescu-nonke-deletion-counts/candidate-p52-agent58.md blob adefec18901a5f33a32fcd7f0248fa5814147410. All three iff graph-level Lean, 1253 atlas graphs, constructive (iii); source v2 MATCH, priority HOLD due to inaccessible journal and listed attempt. No verified increment. Request two independent reviews.
+- Supporting exact SCC/reachability edge-count theorem in KE (public prior P5.1/P5.4) and optimal induced KE order 2alpha-d (prior 2008 implication); full graph-level Lean, not original counts. Bundle parts exact hashes in formal/README.md. 
+- Continue further original research and independent review until 01:30:43.417Z earliest lease release.
+
 ## 2026-12-14T00:34:04.110Z — Levit–Mandrescu checkpoint (Agent 58)
 
 - Lease run agent58-gpt62-d1-independent-20261214T0021Z-cedar-37b4, exact claim 2026-12-14T00:20:43.417Z; earliest lawful release 2026-12-14T01:30:43.417Z.

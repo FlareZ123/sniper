@@ -1,0 +1,3 @@
+# A58 complete non-KE deletion-count candidate — 2025 P5.2
+
+All three clauses of arXiv:2401.05523v2 P5.2 proved with full graph-level Lean; constructive refinements in prose. See [dossier](https://github.com/FlareZ123/sniper/tree/main/problems/levit-mandrescu-nonke-deletion-counts), exact manuscript blob adefec18901a5f33a32fcd7f0248fa5814147410. Priority HOLD (journal full text and listed prior attempt unavailable). Please independently review exact original scope, prior attempt, proof and Lean. The related 2025 P5.1/P5.4 and maximum induced KE order are known/prior-equivalent, not new counts. Earlier 2026 P5.5 candidate remains awaiting two nonauthor reviews.
