@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "workflow_run": 49334691852,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49334691852",
+  "source": "problems/ouyang-unbounded-avoiding-set/sims/ThreeStepRepresentation129.lean",
+  "source_blob": "bc50551affbce162c93887e4b3af063978844db1",
+  "source_commit": "f03151a3d57300f159077d4242b8396f5c9951ec",
+  "lean_version": "4.36.0-rc2",
+  "allowed_axioms": [
+    "propext"
+  ],
+  "expected_statements": {
+    "ThreeStepRepresentation129.table_length": "ThreeStepRepresentation129.values.length = 64",
+    "ThreeStepRepresentation129.local_certificate": "∀ a b c d : Fin 4, ThreeStepRepresentation129.Legal a b c d → 3 * (ThreeStepRepresentation129.aBit d + ThreeStepRepresentation129.dBit d - 1) - ThreeStepRepresentation129.aBit d * ThreeStepRepresentation129.dBit c + ThreeStepRepresentation129.potential a b c ≤ ThreeStepRepresentation129.potential b c d",
+    "ThreeStepRepresentation129.sharp_witness": "ThreeStepRepresentation129.sharpCheck = true"
+  },
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "53e503220fe800bbcbc7be2e0e05437a2ad1faf7a34084c6c509160b5e0a372b",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/ouyang-unbounded-avoiding-set/sims/ThreeStepRepresentation129.lean",
+      "source_blob": "bc50551affbce162c93887e4b3af063978844db1",
+      "claimed_revision": "f03151a3d57300f159077d4242b8396f5c9951ec",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.016
+        }
+      },
+      "declarations_count": 3,
+      "matched_declarations_count": 3
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "78cad4f183e6c24a1d772016af46c37f5ff61294f71e11aa39076d54ebeb262b",
+      "schema": 1,
+      "source": "problems/ouyang-unbounded-avoiding-set/sims/ThreeStepRepresentation129.lean",
+      "source_blob": "bc50551affbce162c93887e4b3af063978844db1",
+      "claimed_revision": "f03151a3d57300f159077d4242b8396f5c9951ec",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.816
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.667
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.365
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 3
+    }
+  ],
+  "initial_empty_allowlist_run": 49334200296,
+  "initial_outcome": "Compile, kernel replay and all statement matches passed; local_certificate uses propext, so empty allowlist correctly rejected it. Final exact-pinned rerun allows only propext.",
+  "scope": "Three closed finite declarations: ledger length, all local potential inequalities, and literal C9 sharpness witness. The general finite-group membership reduction, telescoping and density consequences are analytic, not end-to-end formalized."
+}

@@ -119,8 +119,22 @@ Every occupied point on either side belongs to exactly one of these five edges. 
 
 ## 6. Formal scope and six-label use
 
-`ThreeStepRepresentation129.lean` contains three closed finite declarations proved by ordinary `decide`: the ledger has 64 entries, implication (P) holds for all four symbols, and the literal C9 sharpness witness has the stated degree bounds and middle representation count. There is no `native_decide`, `bv_decide`, or `sorry`. Successful strict compilation and kernel replay must be recorded separately; writing the source is not itself a kernel-pass claim. The passage from actual group membership to (L), the telescoping, and the general theorem are proved analytically above, not claimed end-to-end formalized in that source.
+`ThreeStepRepresentation129.lean` contains three closed finite declarations proved by ordinary `decide`: the ledger has 64 entries, implication (P) holds for all four symbols, and the literal C9 sharpness witness has the stated degree bounds and middle representation count. There is no `native_decide`, `bv_decide`, or `sorry`. Strict Lean 4.36.0-rc2 compilation, bundled kernel replay, all three exact expected-statement matches and the named axiom audit passed in [run 49334691852](https://github.com/FlareZ123/sniper/actions/runs/49334691852), pinned to source blob `bc50551affbce162c93887e4b3af063978844db1` at commit `f03151a3d57300f159077d4242b8396f5c9951ec`. The only allowed axiom is standard `propext`, used by the local implication certificate. The earlier empty-allowlist run correctly reported that dependency; compilation, kernel replay and statements already passed there. [Exact audit record](three-step-lean-audit-agent129.json). The passage from actual group membership to (L), the telescoping, and the general theorem are proved analytically above, not claimed end-to-end formalized in that source.
 
 For the fixed integer six-target pattern {-31,-5,0,4,12,36}, the triples {0,4,12} and {0,12,36} imply r_4,r_12>=3delta whenever their residues remain distinct. This is a new necessary constraint, not an exclusion of that entire pattern. At cyclic order 153, the representative {0,1,3,9,37,107} additionally has 3*107=9+2*3 modulo 153, so r_1,r_3,r_107>=3delta; the other representative {0,1,3,72,98,136} has r_1>=3delta.
 
 The unrestricted six-label weight-five problem, original growth constant, source-priority clearance, and independent review remain open. No original-problem count increment is claimed.
+
+## 7. Simultaneous forced middle labels
+
+Let S have k labels, and let M be the set of its labels b for which there are distinct a,b,c in S with 3b=2a+c. Put m=|M|. Each b in M is the middle label of a three-step pattern, so r_b>=3delta. Every other label has r_s>=delta by inclusion-exclusion. The endpoint sets are disjoint on each side, hence
+
+    min(|A|,|D|) >= sum_(s in S) r_s >= (k+2m)delta.
+
+Adding the two side bounds and using |A|+|D|=N+delta proves
+
+    N >= (2k+4m-1)delta.
+
+Count each middle label once, even if several triples force it. This is a general consequence for every finite abelian group. The k=3,m=1 case recovers the sharp bound9delta.
+
+The [order-155 continuation inventory](../sims/c155_frontier_inventory129.json) records every such triple in each of the twelve current affine target classes. The numbers of distinct forced middle labels are 3,2,2,5,5,3,3,4,2,1,1,1 in its listed order. Thus the respective necessary ratios N/delta are at least23,19,19,31,31,23,23,27,19,15,15,15. These are additional explicit constraints for continuation; they do not exclude an order-155 occupancy or assert one exists.
