@@ -3,30 +3,26 @@ import Lean
 
 namespace NeumannEllipseThreshold143
 
-/-
-For the planar prolate ellipse with semiaxes 6 and 1, use p=(6,0) and
-q±=(858/145, ±24/145). The unit outward normal at q+ is proportional to
-(143,144). The chord d=q+-p has length 12*sqrt(5)/145 and makes cosine
-145/(sqrt(5)*sqrt(143^2+144^2)) with that normal. The exact squared
-comparisons below support rational upper bounds for beta, |d| and cos.
--/
+/- Exact planar endpoint a=4: p=(4,0), q±=(252/65, ±16/65).
+   Their normal vectors are proportional to (63,±64), the chord length is
+   8*sqrt(5)/65, and its normal cosine is 65/(sqrt(5)*sqrt(63^2+64^2)). -/
 
-theorem ellipse6_beta_squared_bound :
-    (143:Rat)^2 / ((143:Rat)^2 + (144:Rat)^2) < ((71:Rat)/100)^2 := by
-  grind
+theorem ellipse4_beta_squared_bound :
+    (63:Rat)^2 / ((63:Rat)^2 + (64:Rat)^2) < ((71:Rat)/100)^2 := by grind
 
-theorem ellipse6_displacement_squared_bound :
-    (12:Rat)^2 * 5 / (145:Rat)^2 < ((3:Rat)/16)^2 := by
-  grind
+theorem ellipse4_displacement_squared_bound :
+    (8:Rat)^2 * 5 / (65:Rat)^2 < ((7:Rat)/25)^2 := by grind
 
-theorem ellipse6_chord_cosine_squared_bound :
-    (145:Rat)^2 / (5 * ((143:Rat)^2 + (144:Rat)^2)) < ((1:Rat)/3)^2 := by
-  grind
+theorem ellipse4_chord_cosine_squared_bound :
+    (65:Rat)^2 / (5 * ((63:Rat)^2 + (64:Rat)^2)) < ((1:Rat)/3)^2 := by grind
+
+theorem ellipse4_jensen_ratio_bound :
+    ((17:Rat)/25)^2 < (8:Rat)/17 := by grind
 
 /-- The sharper chord estimate leaves a strict rational scalar gap. -/
-theorem ellipse6_refined_numeric_gap (c beta d cosine : Rat)
-    (hc : (1:Rat)/2 <= c) (hb : beta < (71:Rat)/100)
-    (hd : d < (3:Rat)/16) (hcos : cosine < (1:Rat)/3)
+theorem ellipse4_refined_numeric_gap (c beta d cosine : Rat)
+    (hc : (17:Rat)/25 <= c) (hb : beta < (71:Rat)/100)
+    (hd : d < (7:Rat)/25) (hcos : cosine < (1:Rat)/3)
     (hcos0 : 0 <= cosine) :
     d*(1+cosine)/2 < c*(1-beta) := by
   have hbeta : (29:Rat)/100 < 1-beta := by grind
@@ -38,28 +34,28 @@ theorem ellipse6_refined_numeric_gap (c beta d cosine : Rat)
   have hmul3 := Rat.mul_lt_mul_of_pos_left hmul2 (show (0:Rat) < (1:Rat)/2 by grind)
   grind
 
-/-- Contradiction with the necessary refined three-normal flux inequality. -/
-theorem ellipse6_refined_three_normal_contradiction (c beta d cosine : Rat)
-    (hc : (1:Rat)/2 <= c) (hb : beta < (71:Rat)/100)
-    (hd : d < (3:Rat)/16) (hcos : cosine < (1:Rat)/3)
+theorem ellipse4_refined_three_normal_contradiction (c beta d cosine : Rat)
+    (hc : (17:Rat)/25 <= c) (hb : beta < (71:Rat)/100)
+    (hd : d < (7:Rat)/25) (hcos : cosine < (1:Rat)/3)
     (hcos0 : 0 <= cosine)
     (hnecessary : c*(1-beta) <= d*(1+cosine)/2) : False := by
-  have hgap := ellipse6_refined_numeric_gap c beta d cosine hc hb hd hcos hcos0
+  have hgap := ellipse4_refined_numeric_gap c beta d cosine hc hb hd hcos hcos0
   grind
 
-/-- Uniform rational form of the angular estimate: kappa < 1/3 when x=4a^2 >= 144. -/
-theorem cosine_bound_all_x (x : Rat) (hx : (144:Rat) <= x) :
+/-- Uniform angular estimate: kappa<1/3 whenever x=4a^2>=36. -/
+theorem cosine_bound_all_x (x : Rat) (hx : (36:Rat) <= x) :
     9*(x+1)^2 < 5*((x-1)^2+x^2) := by
   have hx0 : (0:Rat) <= x := by grind
   have hmul := Rat.mul_le_mul_of_nonneg_right hx hx0
-  have hpos : (0:Rat) < 116*x-4 := by grind
+  have hpos : (0:Rat) < 8*x-4 := by grind
   grind
 
+#print axioms ellipse4_beta_squared_bound
+#print axioms ellipse4_displacement_squared_bound
+#print axioms ellipse4_chord_cosine_squared_bound
+#print axioms ellipse4_jensen_ratio_bound
+#print axioms ellipse4_refined_numeric_gap
+#print axioms ellipse4_refined_three_normal_contradiction
 #print axioms cosine_bound_all_x
-#print axioms ellipse6_beta_squared_bound
-#print axioms ellipse6_displacement_squared_bound
-#print axioms ellipse6_chord_cosine_squared_bound
-#print axioms ellipse6_refined_numeric_gap
-#print axioms ellipse6_refined_three_normal_contradiction
 
 end NeumannEllipseThreshold143
