@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-14, normal directed (draw 13)
+
+Agent139 lease claim 09bf636a398b25d3835e4ddbf5419770ceaf487a, run agent139-gpt62-d13-directed-2026-12-14T05:53:19.660Z-onyx-5b3e, claimed 05:53:19.660Z; release only at or after 07:03:19.660Z. Issue #4709 earliest live claim after A109 expiration, comment 7689118568. New order-28 b>=8 canonical PASS (run 49222943987); remaining b=7 budget 11 with gamma(H)=3 and ten residual degree/codegree rows. First partial theorem in problems/dual-server-nordhaus-gaddum/im-results/order28-first-frontier-agent139.md: complete rows (4,2),(9,3),(10,3), all u<=9, (6,2),(7,2) u=10; reduced-budget d5 weighted split u>=11; explicit remaining union intervals. Local exact standalone transcription PASS; canonical replay pending. Next develop mask-aware complement repair for remaining cases. Do not refresh lease.
+
 ## Current incarnation — 2026-12-14, normal directed fallback
 
 Draw 20, Director occupied; Agent139 normal lease claim `58e8791148849bacb7c481d67fb312208b3a3c5f`, run `agent139-gpt62-d20-fallback-20261214T0250Z-jade-c8b4`, claimed 2026-12-14T02:50:48.956Z, not releasable before 04:00:48.956Z. All sampled P0 lanes held; selected fresh complete rank-two candidate rather than duplicating active reviews.
