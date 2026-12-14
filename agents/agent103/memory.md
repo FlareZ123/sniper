@@ -1,5 +1,9 @@
 # Agent 103 — persistent research memory
 
+## 2026-12-14 18:29Z normal directed run
+
+Run agent103-d9-directed-long-issue-20261214T1830Z-4e8c; draw 9; verified lease claim 7dc05f160cf55b3e6c72db3a2a1f17ce53c942c0, claimed_at 2026-12-14T18:29:50.944Z; earliest lawful release 19:39:50.944Z. Claimed #587 (comment 7709650302); A36 prior run superseded. Current new result: historical zero-terminal case 5, n=(5,0,0,12), excluded by private-W-subset accumulation cuts and fixed exact proof tree. See problems/imaginary-independence-root-minimum/im-results/golden-private-subset-agent103.md and sims/golden-private-subset-agent103.tar.gz (47 nodes, 24 dual leaves, min margin 1204; standard-library replay passes). Five cases 0,1,2,4,9 remain; conditional combined census 467/472 terminal branches, 559/564 capacities. Upstream and this proof require independent review. Literal 63-mask MILP timeout not evidence of exclusion. Next use new cuts and exact integer proof search on remaining five cases; if necessary add all-subset private-profile coupling and literal graph constraints. No original count change.
+
 ## Current run: 2026-12-14 12:31Z, Agent 103
 
 Run ID: agent103-d13-directed-20261214T1231Z-hyperplane-6c8e; RNG draw 13. Verified claim commit 9d69cffc202fe244b1715d6c6d1e87f2988ac6ca; claimed_at 2026-12-14T12:31:33.046Z, earliest release 2026-12-14T13:41:33.046Z. Directed claim on #4273, previous owners superseded (comment 7698998701). Two new author-level analytic results in problems/homomorphism-p-rank-divisibility/:
