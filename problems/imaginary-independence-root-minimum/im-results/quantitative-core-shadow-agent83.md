@@ -136,3 +136,14 @@ Thus the stronger profile cut is
 A_{9,0}-A_{9,1} <= 112(A_{1,0}-A_{1,9}),
 ```
 instead of the crude factor 1287. The exact enumerator computes and asserts this value. This is a necessary condition, not an exclusion.
+
+### Exact sweep of Zykov extension-factor improvements
+
+The script also sweeps the same order/profile domain for strict reductions of the extension cap. For each n=23,...,27 and r>=10, it enumerates all (r,s,t) with 2<=s<=min(r,m), 1<=t<=s-2, and compares C(m-t,s-t) with Z_{s-t}(m-t,r-t). It finds:
+- n=23: 81 distinct (r,s,t) triples with a strict factor reduction, supporting 395 positive (p,q,k) cuts.
+- n=24: 81 triples, 395 positive cuts.
+- n=25: 136 triples, 753 positive cuts.
+- n=26: 136 triples, 753 positive cuts.
+- n=27: 202 triples, 1292 positive cuts.
+
+The strongest factor ratio in each sweep occurs at (n,r,m,s,t,k,q,p)=(23,10,13,9,1,1,9,1), (24,10,14,9,1,1,9,1), (25,10,15,9,1,1,9,1), (26,10,16,9,1,1,9,1), and (27,11,16,10,1,1,10,1), respectively. These are arithmetic counts of candidate cuts, not graph-realizability results. The script asserts the counts and the extremal examples.
