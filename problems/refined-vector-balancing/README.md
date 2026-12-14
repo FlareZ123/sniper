@@ -87,6 +87,10 @@ $
 $
 The preceding argument applies to all four indices, and the next sentence claims all eight odd-parity transversals of the four pairs $(a_i,b_i)$. That count requires $1\leq i\leq4$. The printed range appears to omit the fourth three-$a$ facet; this is likely a second typographical error, but the $i=4$ case must be explicitly confirmed because the subsequent pairwise-independence argument uses the full eight-element class.
 
+### Exact §4 algebra checks
+
+The standard-library script sims/audit_zhao_li_five_cycle.py passes exact checks of $\Sigma^2=5I$, $(I+\Sigma)(\Sigma-I)=4I$, the ten support sign patterns, the sixteen odd-parity sign vectors up to global negation, and all degree-2/degree-4 monomial moments. It also verifies the Rademacher matrix identity (4) by exhaustive enumeration in dimensions 1–6. See [the audit report](im-results/zhao-li-five-cycle-exact-check.md). This does not verify the geometric support classification or the complete eigenvalue argument.
+
 ### Remaining independent verification obligations
 
 - Reconstruct Lemma 1.2, especially the dependent rounding on $I$, the moment identity (4), and the strict deficit inequality.
