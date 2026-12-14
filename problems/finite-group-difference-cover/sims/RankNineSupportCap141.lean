@@ -34,7 +34,7 @@ def profileG1 (p : List Nat) : Nat :=
   p.zipWith (fun n i => n * [0,0,0,1,2,3,1,2,2][i]!) (List.range p.length) |>.sum
 
 def profileG2 (p : List Nat) : Nat :=
-  p.zipWith (fun n i => n * ([0,0,0,1,4,9,1,2,2][i]!)) (List.range p.length) |>.sum
+  p.zipWith (fun n i => n * [0,0,0,1,4,9,1,4,4][i]!) (List.range p.length) |>.sum
 
 theorem length60_profiles_have_g1_lt_32_and_g2_eq_48 :
     ∀ p ∈ length60Profiles, profileG1 p < 32 ∧ profileG2 p = 48 := by
