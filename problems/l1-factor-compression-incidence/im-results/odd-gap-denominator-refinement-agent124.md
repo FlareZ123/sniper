@@ -20,7 +20,7 @@ and, for odd r>=7,
 +\displaystyle\frac{(4+2t)(1-t)^2}{D_0(1-2t)^2}
 }.
 \]
-This improves A110's original t^3/64 deficit by a factor about 2.084 at r=5 and about 4.337 at r=7. As r tends to infinity, epsilon_r is asymptotic to 1/(5r^3), improving the original 1/(64r^3) by a factor tending to 64/5.
+This improves A110's original t^3/64 deficit by a factor about 2.084 at r=5 and about 4.337 at r=7 (where epsilon_7=115/582071). As r tends to infinity, epsilon_r is asymptotic to 1/(5r^3), improving the original 1/(64r^3) by a factor tending to 64/5.
 
 ## Scalar pivot identities and the sharper D lower bound
 
