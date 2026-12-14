@@ -188,3 +188,32 @@ structure of the all-22 and one-22 cases without yet excluding either.
 The same Lean file now also proves `degree_two_ports_zero` from the
 three nonnegativity inequalities `2*r_j ≥ r_0+r_1+r_2`; this is the
 arithmetic core of the degree-two port-vanishing consequence above.
+
+
+### Singleton-complement 45-cut bound
+
+In the same setting, take C=P_i\{v} and t=2. For any two matching-Q
+neighbors j,k, the six component incidences into C sum to
+18-r_{ij}(v)-r_{ik}(v), so the two largest contain at least
+\[
+\left\lceil\frac{18-r_{ij}(v)-r_{ik}(v)}{3}\right\rceil
+\]
+edges into C. Since c_i(C)=d_i(v) and r_i(C)=27-r_i(v), the resulting
+45-vertex cut forces
+\[
+d_i(v)-r_i(v)-
+2\left\lceil\frac{18-r_{ij}(v)-r_{ik}(v)}{3}\right\rceil
+\ge -10
+\]
+for every v and every pair j,k. Together with
+\(r_i(v)\le 3d_i(v)-6\), which follows by summing the three local
+nonnegativity inequalities g_j(v)≥0, this implies:
+- if d_i(v)=3, then r_i(v)≤1;
+- if d_i(v)=4, then r_i(v)≤2.
+
+For d=3, the only other locally possible totals are r=2 (impossible
+because each r_j≥1) and r=3 (forces r_j=1 for all j, then the displayed
+45-cut bound fails). For d=4, r=5 is impossible by local nonnegativity;
+r=3,4,6 are excluded by the 45-cut bound (r=6 forces all r_j=2, and
+r=4 forces a permutation of (1,1,2)). These are necessary local degree/port
+restrictions for any 22-edge P cell with three matching-Q neighbors.
