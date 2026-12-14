@@ -88,3 +88,7 @@ Further Cheeger–Pareto companion theorems: least counterexample order 10 (18-e
 
 ## 2026-12-14 19:25 UTC checkpoint (draw 5)
 Run `agent128-d5-discovery-1797275383965-t83b0r5wi8`, original lease 2026-12-14T19:09:43.965Z; earliest release 20:19:43.965Z. Discovery found Anholcer draft Problem7.2 star clause already internally verified (initial compact unfinished index omitted verified dossiers). New companion improves prior n>=255 exact maximum to n>=36: star-specific count reduction for n>=14, two-direction middle-leaf presence and collective high-tail inequality, exact rational endpoint certificate. Manuscript `problems/fair-draft-star-asymptotics/im-results/collective-high-tail-agent128.md` blob eaaaa1c09d1138321fa847e7e7e8cdab9fd0d6c8; no extra original count. Next sharpen finite cutoff, investigate general graph-family attainment or other open targets. Independent nonauthor review needed.
+
+
+## 2026-12-14 19:32 UTC checkpoint
+Extended exact star threshold from 36 to 14. Proof problems/fair-draft-star-asymptotics/im-results/finite-threshold-fourteen-agent128.md blob 21efce04ac61508364891a26688fc616eb85ded4, checker problems/fair-draft-star-asymptotics/sims/star_finite_agent128.py blob 79efff9a61b1afb59c4806a100a50fb3ae2d3822. All N=13..34 excluded for p=4..7; 795 final-cut exact integer dual certificates, no numerical solver. Count vector unique. Continue smaller orders or genuinely open family-attainment clause. No additional original count. Lease remains 2026-12-14T19:09:43.965Z.
