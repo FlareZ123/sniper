@@ -44,6 +44,37 @@ expected = -4*p*p*sp.re(u*(ct+sp.I*st)**3 + (2*v+sp.conjugate(w))*(ct+sp.I*st)*(
 remainder = sp.rem(sp.Poly(det-expected, ct), sp.Poly(ct*ct+st*st-1, ct)).as_expr()
 assert sp.expand(remainder) == 0
 
+# General p phase, without choosing an angular origin. This polynomial
+# identity is the denominator-free version of alpha=u*exp(2i arg p),
+# beta=2v+conjugate(w)*exp(2i arg p).
+pr, pi = sp.symbols("pr pi", real=True)
+pp = pr+sp.I*pi
+cc_general = sp.Matrix([2*sp.I*pp, 2*pp])
+Cm_general = H.row_join(cc_general).col_join(cc_general.T.row_join(sp.zeros(1,1)))
+Rm_general = ((ct+sp.I*st)*Cm_general).applyfunc(sp.re)
+general_expected = -4*sp.re(
+    pp**2*u*(ct+sp.I*st)**3
+    +(2*(pr**2+pi**2)*v+pp**2*sp.conjugate(w))
+      *(ct+sp.I*st)*(ct**2+st**2)
+)
+assert sp.expand(Rm_general.det()-general_expected) == 0
+
+# Align the phases at a positive-index zero. U>0, 0<=t<1, with
+# u=U*A^2, v=U*t*A*B, w=U*t^2*B^2 and A,B unit phases.
+# e^(2i arg p)=A*B^3 and e^(i shift)=(A*B)^(-1).
+UU, tt = sp.symbols("U t", real=True)
+phase_a, phase_b = sp.symbols("phase_a phase_b", nonzero=True)
+phase_p2 = phase_a*phase_b**3
+phase_shift = 1/(phase_a*phase_b)
+aligned_alpha = UU*phase_a**2*phase_p2*phase_shift**3
+aligned_beta = (2*UU*tt*phase_a*phase_b
+                +UU*tt**2/phase_b**2*phase_p2)*phase_shift
+assert sp.cancel(aligned_alpha-UU) == 0
+assert sp.cancel(aligned_beta-UU*(2*tt+tt**2)) == 0
+rr = 2*tt+tt**2
+aligned_disc = 108*UU**4-72*UU**4*rr**2-4*UU**4*rr**4+32*UU**4*rr**3
+assert sp.expand(aligned_disc-4*UU**4*(1-tt)**3*(tt+3)**3*(tt+1)**2) == 0
+
 for t in (0, 2, -1, 1):
     beta = 2*t+t*t
     case = sp.factor((4*x*x-3)+beta)
@@ -52,3 +83,4 @@ for t in (0, 2, -1, 1):
     print(f"t={t}: determinant factor cos(theta)*({case}); d={density}")
 
 print("PASS cubic conversion, complex discriminant, determinant, four strict-negative fiber jets")
+print("PASS general p-phase determinant, positive-zero phase alignment, positive discriminant factor")
