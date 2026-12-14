@@ -70,14 +70,14 @@ Consequently, if \(r_0s_0\not\equiv n-1\pmod4\), every row has at least one erro
 Two useful consequences do not require regularity.
 
 1. If \(n\) is even and either factor is Eulerian (all its degrees even), then \(e\ge n\). If \(C\) is Eulerian, every row sum of \(BC\) is a sum of even \(C\)-degrees and hence is even, whereas the target row sum \(n-1\) is odd; thus every row contains an error. If \(B\) is Eulerian, apply the same argument to column sums.
-2. Suppose \(n\equiv3\pmod4\) and \(C\) is Eulerian. Let \(C_2=\{w:d_C(w)\equiv2\pmod4\}\). For every error-free row \(u\),
+2. Suppose \(n\equiv3\pmod4\) and \(C\) is Eulerian. Let \(C_0=\{w:d_C(w)\equiv0\pmod4\}\) and \(C_2=\{w:d_C(w)\equiv2\pmod4\}\). For every error-free row \(u\), the clean-row quadratic-form parity gives \(d_B(u)\) even, while
    \[
    2\equiv n-1=\sum_{w\in N_B(u)}d_C(w)
      \equiv 2|N_B(u)\cap C_2|\pmod4.
    \]
-   Therefore \(|N_B(u)\cap C_2|\) is odd. In particular, \(C_2\) must B-dominate every clean row. Since at most \(e\) rows are dirty, \(|N_B(C_2)|\ge n-e\). Dually, if \(B\) is Eulerian, the set \(B_2=\{w:d_B(w)\equiv2\pmod4\}\) must C-dominate every clean column, so \(|N_C(B_2)|\ge n-e\).
+   Thus the number of neighbors in \(C_2\) is odd. Since \(d_B(u)\) is even and \(C_0,C_2\) partition the vertices, the number of neighbors in \(C_0\) is odd as well. Both \(C_0\) and \(C_2\) therefore B-dominate every clean row, so \(|N_B(C_0)|,|N_B(C_2)|\ge n-e\). Dually, if \(B\) is Eulerian, the degree classes \(B_0,B_2\) each C-dominate every clean column, and \(|N_C(B_0)|,|N_C(B_2)|\ge n-e\).
 
-Thus a hypothetical sublinear-error construction in the odd nonfactorizable class \(n\equiv3\pmod4\), if both factors are Eulerian, must have two special degree-2-mod-4 sets whose opposite-factor neighborhoods cover all but \(e=o(n)\) vertices. If the opposite factor has maximum degree \(\Delta\), this also gives \(e\ge n-\Delta|C_2|\) (and the transpose bound). These are structural necessities, not an unrestricted lower bound.
+Thus a hypothetical sublinear-error construction in the odd nonfactorizable class \(n\equiv3\pmod4\), if both factors are Eulerian, must have both degree-residue classes in each factor nearly dominate the opposite graph. If the opposite factor has maximum degree \(\Delta\), each class \(C_i\) also satisfies \(e\ge n-\Delta|C_i|\) (and similarly for \(B_i\)). These are structural necessities, not an unrestricted lower bound.
 
 ## Formal certificate and scope
 
