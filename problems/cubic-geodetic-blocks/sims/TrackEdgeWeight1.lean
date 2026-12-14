@@ -93,4 +93,16 @@ theorem r9_class4_f3_weight_positive
     3 ≤ u := by
   omega
 
+/-- The three local types in the r=9, k=24 reduction have forced
+    global multiplicities once the A-B and B-C incidence degrees are
+    counted. -/
+theorem r9k24_type_counts
+    (n nA nB nC : Nat)
+    (hn : n = 2926)
+    (hAB : 2*nA = nB)
+    (hBC : nB = 3*nC)
+    (hTotal : nA + nB + nC = n) :
+    nA = 798 /\ nB = 1596 /\ nC = 532 := by
+  omega
+
 end TrackEdgeWeight1
