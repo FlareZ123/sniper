@@ -1,6 +1,6 @@
 # Hooshmand: finite k-index stability and cyclic subindex densities
 
-**Status (2026-12-14): open for research; complete author-level characterization of all finite k=3 and k=4 index-stable groups (including nonabelian groups), classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
+**Status (2026-12-14): open for research; complete author-level characterization of all finite k=3, k=4 and k=5 index-stable groups (including nonabelian groups), classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
 
 ## Source and precise targets
 
@@ -12,11 +12,25 @@ In an additive finite group, for A nonempty define a subfactor B by disjointness
 
 The minimum and maximum possible |B| are the lower and upper subindices. A group is k-index stable if every k-subset has equal subindices (left and right agree in the abelian case).
 
-**Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3 and k=4 specializations of the original broader Problem II(b); unrestricted k remains open here.
+**Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3, k=4 and k=5 specializations of the original broader Problem II(b); unrestricted k remains open here.
 
 ## Related literature discovered after the first checkpoint
 
 Chea Luke Berg, [*Subindices and Subfactor Spectra in Finite Cyclic Groups*](https://hexagonmath.org/pdf/2612.01923v2#page=1), dated 11 December 2026 and revised 14 December 2026, proves the lower bound U_3(n) >= n phi(n)(n-2)/6 for composite n>11, using a distinct equal-neighborhood replacement in the triangular lattice and a finite-modulus verification (Section 2). It also gives arithmetic reconstructions of subfactor spectra. That prior result must be credited for the local-replacement method and for the lower-bound question; our work is not a priority claim for either. Our explicit cylinder replacements, full HNF enumeration, generated-order cutoff 19, and exact divisor-sum formula go beyond that lower bound and apply to all finite abelian groups. The group-wide all-finite-group theorem is a different classification. The full September arXiv revision and other related results remain to be checked independently.
+
+## All finite groups: complete k=5 theorem (Agent 111)
+
+[Full proof, exact finite census, and Lean literal certificates](im-results/five-stable-agent111.md).
+
+Right five-index stability is equivalent to equality of all four indices and to the following complete list:
+
+- All groups of order at most 14.
+- All groups of order 16 except C16 and the dihedral group of order 16.
+- C2^r, C4 × C2^r, Q8 × C2^r for r≥0.
+- The additional order-32 group (C2^2 ⋊ C4) × C2, with coordinate-swap action.
+- C3^3.
+
+An exact central-C2-extension census covers all 14 order-16 types (12 stable), 46 rank≤4 order-32 candidates from stable parents (three stable), and 48 rank≤4 order-64 candidates (all unstable). A four-generator subgroup bound extends this to all 2-groups. Sylow restrictions, Thompson's minimal-simple-group theorem, and a complete solvable mixed-prime reduction exclude every remaining mixed group of order greater than 14. The [standalone checker](im-results/five-stable-census-agent111.py) verifies 154 explicit small-group unequal-size maximal packings and six larger irreducible semidirect module witnesses (up to order 53,248), and exhaustively checks the stable models. All 154 small witnesses passed Lean kernel verification with a [literal subfactor definition and soundness theorem](im-results/FivePackingBridge111.lean); [43 stable-model representatives](im-results/FiveStableReps111.lean) also passed. Abstract group reductions and completeness of the census are textual proofs. Author-level complete result; independent review and source/priority clearance pending, no original count.
 
 ## All finite groups: complete k=4 theorem
 
@@ -185,6 +199,6 @@ For arbitrary odd n the number of primes cannot be bounded by this argument. In 
 ## Next steps
 
 1. Independent review of the abelian theorem and exact witnesses; consult v2 and literature for status before counting any original result.
-2. Independently review the complete all-finite-group k=3 characterization, including quotient lifting, the finite central-extension census, and the mixed-prime obstructions. Independently review the new global 2-group structural classification and its seven quadratic-map cores. Review the k=4 theorem and its explicit group-theory dependencies.
+2. Independently review the complete all-finite-group k=3 characterization, including quotient lifting, the finite central-extension census, and the mixed-prime obstructions. Independently review the new global 2-group structural classification and its seven quadratic-map cores. Review the k=4 theorem and its explicit group-theory dependencies; review A111's complete k=5 proof, particularly the mixed-prime reduction and finite census coverage.
 3. The individual stable-triple classification is now complete at author level; review its local replacement reduction and exact HNF certificate. Extend the method to individual k>=4 subsets, or develop a nonabelian analogue.
 4. The odd density equation beyond four primes is a number-theory problem of separate difficulty, including Lehmer-type constraints. Avoid an unsupported universal classification.
