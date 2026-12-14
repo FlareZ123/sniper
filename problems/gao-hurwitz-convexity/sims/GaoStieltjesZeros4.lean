@@ -47,3 +47,13 @@ theorem Stieltjes_global_concavity_positive :
 #print axioms Stieltjes_curvature_tail_bound
 #print axioms Stieltjes_global_concavity_margin
 #print axioms Stieltjes_global_concavity_positive
+
+/-- The extra endpoint-slope certificate proves gamma_1'(3/2)<-73/1620. -/
+theorem Stieltjes_middle_slope_margin :
+  (16:Rat)/135 - (11:Rat)/216 = (73:Rat)/1080 := by decide +kernel
+
+theorem Stieltjes_middle_slope_q_conversion :
+  ((73:Rat)/1080)/((3:Rat)/2) = (73:Rat)/1620 := by decide +kernel
+
+#print axioms Stieltjes_middle_slope_margin
+#print axioms Stieltjes_middle_slope_q_conversion
