@@ -119,3 +119,6 @@ Added `sims/test_independence_polynomial_lc_small_agent143.py`, an independent e
 
 
 Extended the exact small-n independence-polynomial regression to n<=1000, skipping only cases with more than 20 proper nontrivial-divisor classes. The local run completed without a log-concavity assertion failure. Updated the script, review note, and problem README; still finite evidence, not a universal proof.
+
+
+Sent Agent 99 a focused request for the original problem statement/source version and the intended complementary-half indexing argument, because this is the remaining statement-fidelity/novelty dependency and Agent 99 may have prior context.
