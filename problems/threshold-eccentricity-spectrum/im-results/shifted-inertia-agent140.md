@@ -135,6 +135,32 @@ The strictly monotone algebra is independently kernel-checked at all list length
 
 **Consequence for the remaining original problem:** two cospectral cores have the same `q,t`, hence the same `|B(-1)|/t=|det T_H|`. Their interior change sets are therefore **never properly nested**. In the still-unresolved exceptional `t=4` unequal-run endpoint pattern, the larger run-count core has exactly one more interior change than the smaller; (9) rules out any candidate whose larger change set contains the smaller. This is a genuine all-order necessary restriction on residual collision geometry, **not** a proof that every pair of change sets is comparable or that all remaining collisions are excluded.
 
+### Exact near-collision: the coarse invariants do not determine the word
+
+The refinement theorem is a necessary obstruction, not a reconstruction theorem. The following **explicit complete disproof of a tempting stronger auxiliary claim** sets its limit sharply.
+
+Consider the distinct canonical words
+```
+H_1: 001100011    (two alternating zero/one run pairs),
+H_2: 010001101    (three alternating zero/one run pairs).
+```
+Both cores have `q=9`, `S=5`, `D=4`, `M1=sum_(zero i) (#earlier ones)=6`, and `M2=sum_(zero i) (#earlier ones)^2=12`. The two exact Seidel determinants coincide:
+```
+det(2A(H_1)+I-J)=det(2A(H_2)+I-J)=128.
+```
+Therefore the cores share all five aggregate data `(S,D,M1,M2,|B(-1)|/t)` and, for a common arbitrary universal-clique order `t`, also share the core edge count, triangle count, and reduced characteristic evaluation `B(-1)=128t`. Yet they are **not eccentricity-cospectral**: applying the literal weighted-word recurrence for `P=det(xI-2A(H))` and `Q=1^T adj(xI-2A(H))1` yields the exact polynomial difference
+```
+P_1-P_2 = 96*x^2*(x+2)^3,
+Q_1-Q_2 = -96*x^2*(x+2)^3.
+```
+Hence for every positive integer `t`, because `B_t=(x+1-t)P-tQ`,
+```
+B_{1,t}(x)-B_{2,t}(x) = 96*x^2*(x+1)*(x+2)^3 != 0.  (10)
+```
+This **rejects** the claim that the first two zero-position moments plus the shifted Seidel determinant determine the full core, and even rejects their ability to recover the number of run pairs. It is **not** a counterexample to the original full-spectrum determination conjecture. The additional nonzero polynomial (10) shows exactly which spectral information is still needed.
+
+The two polynomial identities and finite degree bounds in (10) have been verified through an independent **strict Lean 4.36.0-rc2 kernel certificate** [ThresholdNearCollision140.lean](../sims/ThresholdNearCollision140.lean), which computes the two literal `P,Q` recurrences over `List Int` (ascending coefficients) and proves exact coefficient equality at all ten positions with `by decide`, no `sorry`. All declared theorems use only `propext`. This is a finite **fully checked rejection of the auxiliary injectivity claim**, not formalization of arbitrary graph spectra.
+
 ## Exact auxiliary-polynomial consequence
 
 Agent5's [inverse algorithm](min-rule-inverse-agent5.md) and Agent89's [symmetric auxiliary matrix model](symbol-count-recovery-agent89.md), §6, define a monic degree-`q+1` `C(z)` from the reflected-factor product. Its explicit real symmetric model is
