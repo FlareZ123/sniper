@@ -1,0 +1,617 @@
+{
+  "coverage": {
+    "labeled_trees": 125,
+    "labeled_marked_inputs": 1375,
+    "marked_tree_isomorphism_types": 18
+  },
+  "cases": [
+    {
+      "id": 1,
+      "shape": "path",
+      "marks": [
+        0,
+        1,
+        2
+      ],
+      "rows": [
+        30,
+        3,
+        24,
+        16
+      ],
+      "host_order": 29,
+      "distances": [
+        1,
+        3,
+        4,
+        5,
+        8,
+        10
+      ],
+      "host_degree": 12,
+      "toggle_orbits": 14,
+      "actual_host_pairs": 406,
+      "exclusion": {
+        "ordered_independent_U": 528,
+        "all_W_classes_nonempty": 248,
+        "transversal_nodes": 1298,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "shape": "path",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "rows": [
+        30,
+        3,
+        7,
+        16
+      ],
+      "host_order": 29,
+      "distances": [
+        2,
+        3,
+        4,
+        6,
+        9
+      ],
+      "host_degree": 10,
+      "toggle_orbits": 14,
+      "actual_host_pairs": 406,
+      "exclusion": {
+        "ordered_independent_U": 816,
+        "all_W_classes_nonempty": 284,
+        "transversal_nodes": 1258,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "shape": "path",
+      "marks": [
+        0,
+        1,
+        4
+      ],
+      "rows": [
+        30,
+        3,
+        7,
+        15
+      ],
+      "host_order": 29,
+      "distances": [
+        2,
+        4,
+        5,
+        8,
+        9
+      ],
+      "host_degree": 10,
+      "toggle_orbits": 14,
+      "actual_host_pairs": 406,
+      "exclusion": {
+        "ordered_independent_U": 1080,
+        "all_W_classes_nonempty": 152,
+        "transversal_nodes": 616,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "shape": "path",
+      "marks": [
+        0,
+        2,
+        3
+      ],
+      "rows": [
+        30,
+        28,
+        7,
+        16
+      ],
+      "host_order": 25,
+      "distances": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 720,
+        "all_W_classes_nonempty": 16,
+        "transversal_nodes": 164,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "shape": "path",
+      "marks": [
+        0,
+        2,
+        4
+      ],
+      "rows": [
+        30,
+        28,
+        7,
+        15
+      ],
+      "host_order": 31,
+      "distances": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "host_degree": 14,
+      "toggle_orbits": 15,
+      "actual_host_pairs": 465,
+      "exclusion": {
+        "ordered_independent_U": 432,
+        "all_W_classes_nonempty": 210,
+        "transversal_nodes": 1458,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "shape": "path",
+      "marks": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        1,
+        28,
+        7,
+        16
+      ],
+      "host_order": 31,
+      "distances": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "host_degree": 12,
+      "toggle_orbits": 15,
+      "actual_host_pairs": 465,
+      "exclusion": {
+        "ordered_independent_U": 1200,
+        "all_W_classes_nonempty": 516,
+        "transversal_nodes": 4266,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 7,
+      "shape": "path",
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        30,
+        3,
+        24,
+        15
+      ],
+      "host_order": 24,
+      "distances": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 276,
+      "exclusion": {
+        "ordered_independent_U": 618,
+        "all_W_classes_nonempty": 48,
+        "transversal_nodes": 204,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 8,
+      "shape": "fork",
+      "marks": [
+        0,
+        1,
+        2
+      ],
+      "rows": [
+        30,
+        3,
+        8,
+        16
+      ],
+      "host_order": 25,
+      "distances": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 744,
+        "all_W_classes_nonempty": 348,
+        "transversal_nodes": 2318,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 9,
+      "shape": "fork",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "rows": [
+        30,
+        3,
+        23,
+        16
+      ],
+      "host_order": 25,
+      "distances": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 864,
+        "all_W_classes_nonempty": 60,
+        "transversal_nodes": 296,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 10,
+      "shape": "fork",
+      "marks": [
+        0,
+        2,
+        3
+      ],
+      "rows": [
+        30,
+        28,
+        23,
+        16
+      ],
+      "host_order": 29,
+      "distances": [
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "host_degree": 10,
+      "toggle_orbits": 14,
+      "actual_host_pairs": 406,
+      "exclusion": {
+        "ordered_independent_U": 1200,
+        "all_W_classes_nonempty": 128,
+        "transversal_nodes": 838,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 11,
+      "shape": "fork",
+      "marks": [
+        0,
+        3,
+        4
+      ],
+      "rows": [
+        30,
+        28,
+        23,
+        15
+      ],
+      "host_order": 25,
+      "distances": [
+        3,
+        4,
+        5,
+        10
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 840,
+        "all_W_classes_nonempty": 40,
+        "transversal_nodes": 208,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 12,
+      "shape": "fork",
+      "marks": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        1,
+        28,
+        23,
+        16
+      ],
+      "host_order": 29,
+      "distances": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "host_degree": 10,
+      "toggle_orbits": 14,
+      "actual_host_pairs": 406,
+      "exclusion": {
+        "ordered_independent_U": 768,
+        "all_W_classes_nonempty": 182,
+        "transversal_nodes": 858,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 13,
+      "shape": "fork",
+      "marks": [
+        1,
+        3,
+        4
+      ],
+      "rows": [
+        1,
+        28,
+        23,
+        15
+      ],
+      "host_order": 25,
+      "distances": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 888,
+        "all_W_classes_nonempty": 96,
+        "transversal_nodes": 356,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 14,
+      "shape": "fork",
+      "marks": [
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        1,
+        3,
+        23,
+        15
+      ],
+      "host_order": 29,
+      "distances": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 14,
+      "actual_host_pairs": 406,
+      "exclusion": {
+        "ordered_independent_U": 2208,
+        "all_W_classes_nonempty": 68,
+        "transversal_nodes": 302,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 15,
+      "shape": "fork",
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        30,
+        3,
+        23,
+        15
+      ],
+      "host_order": 25,
+      "distances": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "host_degree": 12,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 216,
+        "all_W_classes_nonempty": 16,
+        "transversal_nodes": 176,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 16,
+      "shape": "star",
+      "marks": [
+        0,
+        1,
+        2
+      ],
+      "rows": [
+        29,
+        27,
+        8,
+        16
+      ],
+      "host_order": 25,
+      "distances": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "host_degree": 8,
+      "toggle_orbits": 12,
+      "actual_host_pairs": 300,
+      "exclusion": {
+        "ordered_independent_U": 864,
+        "all_W_classes_nonempty": 88,
+        "transversal_nodes": 512,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 17,
+      "shape": "star",
+      "marks": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        29,
+        27,
+        23,
+        16
+      ],
+      "host_order": 31,
+      "distances": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        10
+      ],
+      "host_degree": 12,
+      "toggle_orbits": 15,
+      "actual_host_pairs": 465,
+      "exclusion": {
+        "ordered_independent_U": 984,
+        "all_W_classes_nonempty": 228,
+        "transversal_nodes": 1200,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": 18,
+      "shape": "star",
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        29,
+        27,
+        23,
+        15
+      ],
+      "host_order": 36,
+      "distances": [
+        1,
+        4,
+        5,
+        6,
+        11,
+        13,
+        14,
+        15,
+        18
+      ],
+      "host_degree": 17,
+      "toggle_orbits": 18,
+      "actual_host_pairs": 630,
+      "exclusion": {
+        "ordered_independent_U": 840,
+        "all_W_classes_nonempty": 408,
+        "transversal_nodes": 5968,
+        "full_independent_W_transversals": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "total_toggle_orbits": 243,
+  "total_literal_pair_checks": 6837,
+  "total_normalized_independent_U": 15810,
+  "total_transversal_nodes": 22296,
+  "seconds": 3.3968354490007187,
+  "status": "PASS"
+}
