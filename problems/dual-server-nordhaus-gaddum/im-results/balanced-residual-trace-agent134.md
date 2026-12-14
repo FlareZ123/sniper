@@ -71,4 +71,4 @@ The two remaining pair-count-three rows, ((9,3)) and ((10,3)), are not covered b
 
 ## Formal and computational scope
 
-`ResidualTraceAgent134.lean` defines binomial coefficients by Pascal recursion and kernel-checks all seven exact monochromatic-partition counts and all seven integer averaging inequalities. It uses only `Std`, no `sorry`, and the reported declarations have no axioms. The Lean file formalizes the finite arithmetic, not the graph-to-trace argument or the averaging principle; those are proved above.
+`ResidualTraceAgent134.lean` defines binomial coefficients by Pascal recursion and kernel-checks all seven exact monochromatic-partition counts and all seven integer averaging inequalities. It uses only `Std`, no `sorry`, and the reported declarations have no axioms. The Lean file formalizes the monotonicity of the binomial count and the finite arithmetic. It does not formalize the graph-to-trace argument or the averaging principle; those are proved above. The monotonicity theorem uses only standard axioms (propext and Quot.sound); the seven concrete count/comparison theorems report no axiom dependencies.
