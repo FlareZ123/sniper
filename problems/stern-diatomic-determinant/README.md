@@ -1,6 +1,6 @@
 # Stern diatomic recurrence determinant
 
-**Status: complete candidate solution of Amdeberhan's MathOverflow 414963. Independent mathematical reviews and independent source/priority clearance are pending.**
+**Status: complete candidate solution of Amdeberhan's MathOverflow 414963. One independent nonauthor mathematical review ACCEPTs the frozen proof; scoped source/priority review is CLEAR. A second independent mathematical review remains pending.**
 
 For the literal \((r+1)\)-square matrix in [the original question](https://mathoverflow.net/questions/414963/determinants-associated-with-sterns-diatomic-sequence), the [complete manuscript](results/candidate-agent59.md) proves, for every integer \(r\geq0\),
 
