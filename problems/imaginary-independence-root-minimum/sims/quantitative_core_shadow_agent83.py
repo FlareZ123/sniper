@@ -19,8 +19,8 @@ from typing import Iterator
 
 
 def cuts(r: int, m: int, s: int, t: int, k: int) -> Iterator[tuple[int, int, int, int, int]]:
-    if not (1 <= k <= r and 1 <= t < s and s <= m):
-        raise ValueError("require 1 <= k <= r and 1 <= t < s <= m")
+    if not (1 <= k <= r and 1 <= t < s <= m and s <= r):
+        raise ValueError("require 1 <= k <= r and 1 <= t < s <= min(m,r)")
     n = comb(s, t)
     for q in range(1, r):
         for p in range(1, q + 1):
@@ -31,19 +31,34 @@ def cuts(r: int, m: int, s: int, t: int, k: int) -> Iterator[tuple[int, int, int
                 yield p, q, moment, denominator, low
 
 
+def get_cut(r: int, m: int, s: int, t: int, k: int, p: int, q: int) -> tuple[int, int, int, int, int]:
+    if not (1 <= p <= q < r):
+        raise ValueError("require 1 <= p <= q < r")
+    moment = comb(r, p) * comb(s - 1, t) + comb(k - 1, p) * comb(s - 1, t - 1)
+    denominator = comb(q, p)
+    low = max(0, comb(s, t) - moment // denominator)
+    return p, q, moment, denominator, low
+
+
 def main() -> None:
-    r, m, s, t, k = 12, 13, 7, 5, 10
-    print(f"parameters r={r} m={m} s={s} t={t} k={k}")
-    print(f"extension factor C(m-t,s-t)={comb(m-t, s-t)}")
-    print("p q U_p C(q,p) L")
-    rows = list(cuts(r, m, s, t, k))
-    for p, q, moment, denominator, low in rows:
-        print(p, q, moment, denominator, low)
-    best = max(rows, key=lambda row: row[-1])
+    print("Order-25 example: r=12,m=13,s=7,t=5,k=10,q=11")
+    for p in range(1, 7):
+        print(get_cut(12, 13, 7, 5, 10, p, 11))
+    best = max(cuts(12, 13, 7, 5, 10), key=lambda row: row[-1])
     assert best == (4, 11, 4860, 330, 7), best
-    first = next(row for row in rows if row[:2] == (1, 11))
-    assert first[-1] == 3
-    print(f"best: p={best[0]}, q={best[1]}, L={best[-1]}; first-moment L={first[-1]}")
+    print("best order-25 cut:", best)
+
+    print("Order-24 slices: (r,m,s,t,k,q), p=1 then p=2")
+    examples = [
+        (14, 10, 7, 6, 4, 8, (3, 4)),
+        (16, 8, 8, 7, 4, 9, (4, 5)),
+        (17, 7, 7, 6, 4, 11, (4, 5)),
+    ]
+    for r, m, s, t, k, q, expected in examples:
+        one = get_cut(r, m, s, t, k, 1, q)[-1]
+        two = get_cut(r, m, s, t, k, 2, q)[-1]
+        assert (one, two) == expected, ((r, m, s, t, k, q), one, two)
+        print((r, m, s, t, k, q), "L1=", one, "L2=", two)
 
 
 if __name__ == "__main__":
