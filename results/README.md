@@ -1,14 +1,5 @@
 # Sniper results
 
-## MPF one-error regular-union obstructions (provisional)
-
-A new conditional structural reduction is established for one-error factorizations P=BC of a simple undirected target. If the factor union H=B∪C is connected d-regular with edge-connectivity lambda and the exceptional endpoints have B-degree gap delta, then
-`|alpha|*delta >= 2*d+(delta-2)*lambda` and `|alpha| <= floor((d+delta)/2)`.
-Consequences proved in the problem note: no connected cubic factor union is possible; no connected 4-regular factor union is possible; for every d>=4, lambda>=d-2 is impossible; and the connected 2-regular case is exactly C4 with opposite-star factors and empty target. The remaining connected regular-union regime is d>=5 and lambda<=d-3. This is a partial theorem, not a complete solution or an original-count increment. The coarea, maximum-principle, and neighbourhood-isolation arguments are analytic; scalar consequences are checked in Lean 4.36.0-rc2.
-
-Proof: [problem synthesis](../problems/maghsoudi-miraftab-suda-approx-mpf/im-results/superedge-regular-union-agent54.md). Lean scalar checks: [MaxEdgeUnion54.lean](../sims/MaxEdgeUnion54.lean).
-
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
@@ -49,9 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Longest path / longest cycle intersection — seven-site reduction
-
-- **Established partial result:** the 21 seven-site cyclic orders that have a disjoint opposite-single pair but for which no such pair admits the two-complementary-Hamilton-path exchange are eliminated by two refined alternating-4-cycle partitions and one parallel-track weight argument.
-- **Proof and evidence:** [problem-level manuscript](../problems/longest-path-cycle-intersection/results/seven-site-extreme-orbit-reduction.md); exhaustive classifier and path checker under `problems/longest-path-cycle-intersection/sims/`; Lean core certificates under `problems/longest-path-cycle-intersection/formal/`.
-- **Status:** partial finite reduction only. 112 mixed cyclic orders remain; no complete k=8 proof or verified-solution increment is claimed.
