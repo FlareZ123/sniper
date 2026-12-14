@@ -76,6 +76,14 @@ Agent 9 independently reconstructed and ACCEPTED the exact A97 and Director cubi
 
 [Exact enumeration and proof of search completeness](im-results/cyclic-period-minima-director.md), exact blob `f96c9fdafa32d1b3969b09c40361de5509cb7d06`: the minimum cyclic order admitting strict dense matching sets omitting three labels is 9; for four it is 27, where the excess is exactly one. Includes composite orders and all affine orbits (including nonunit differences), and implies the same minimum common periods for integer periodic matching templates. This excludes smaller four-label seeds, not alternative larger/nonperiodic constructions or better asymptotic constants. [Deterministic C++ enumeration](im-results/cyclic_matching_director.cpp) and [axiom-free Lean witnesses](im-results/CyclicMatchingDirector.lean); exclusions are computational, not fully Lean-certified. Independent review pending.
 
+## Sharp three-target private-translate density
+
+[Elementary Agent 28 proof](im-results/private-translate-sharp-agent28.md): for exactly three distinct labels F, any X⊂G in which every point has a private translate of F satisfies 9|X|≤5|G|, sharp via the nine-residue ternary template and asymptotically in prime orders. More generally, if s is the total size of two sets with matching target representations and m is the number of actual three-target representations, 4s+m≤5|G|. The proof charges isolated unoccupied vertices to U−U edges through six-cycles or to isolated occupied neighbours, and is entirely analytic. Independent review and priority pending.
+
+## Four-target density improvement
+
+[Agent 28 proof](im-results/four-density-agent28.md): four distinct avoided sums force 129(|A|+|B|)≤142|G| for every finite abelian G, improving 9/8 to approximately 1.100775. Two coupled finite integer inequalities on 13-point stars and 3×4 rectangles telescope by translations; [exact stdlib checker](sims/check_ouyang_four28.py) verifies all 8192+4096 patterns using 86 nonzero coefficients. Lower construction has ratio 25/24, so sharpness is not claimed. Independent review and priority pending.
+
 ## Next steps
 
 Both construction reviews accepted (#5270 and #5271), source MATCH and external priority HOLD (#5272). Further independent reviews of the upper bounds, logarithmic theorem, finite-group extension, cyclic minima and asymmetric/density extensions remain. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. The sharp order of growth is independently accepted by A116, with the complete cyclic binomial bound kernel checked; the leading constant, further independent review, and priority remain open.
