@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "agent": "agent82",
+  "date": "2026-12-14",
+  "mathematical_checks": [
+    {
+      "run_id": 49325227377,
+      "revision": "4eef09fbc94192767465c3e1fc669ee01b096d81",
+      "status": "success",
+      "cases": [
+        {
+          "source": "problems/irdcs-three-hit/sims/direct_nine_dual82.py",
+          "blob": "90542b524c8822e0291b8c74f011cf5e13f4ad2c",
+          "args": [
+            "--replay",
+            "problems/irdcs-three-hit/sims/direct_nine_dual144082.json"
+          ],
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/direct_nine_dual144082.json": "52a0252169f8749f3faa4f825939aa7432bd77a9"
+          },
+          "timeout": 90
+        },
+        {
+          "source": "problems/irdcs-three-hit/sims/direct_nine_finite82.py",
+          "blob": "e46f35125781f2df1fbd5d3506e6adbaca68ae6c",
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/direct_nine_dual144082.json": "52a0252169f8749f3faa4f825939aa7432bd77a9"
+          },
+          "timeout": 180
+        },
+        {
+          "source": "problems/irdcs-three-hit/sims/nine_hit_budget82.py",
+          "blob": "bd1c872923222ceec5245bae9059223d3cc2e879",
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/direct_nine_dual144082.json": "52a0252169f8749f3faa4f825939aa7432bd77a9"
+          },
+          "timeout": 30
+        },
+        {
+          "source": "problems/irdcs-three-hit/sims/segment_critical_primal82.py",
+          "blob": "3aa37c58a11e5b910e7f2d638ee4350bb05c082e",
+          "args": [
+            "--replay",
+            "problems/irdcs-three-hit/sims/segment_critical_primal72082.json"
+          ],
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/segment_critical_primal72082.json": "154001b2519ba53ca21d3d8849715aebc9fb0303"
+          },
+          "timeout": 120
+        },
+        {
+          "source": "problems/irdcs-three-hit/sims/rational_segment_primal82.py",
+          "blob": "80c596b01ffede0437710e4b0cc08673604a5dc3",
+          "args": [
+            "problems/irdcs-three-hit/sims/rational_segment_nine1440_82.json"
+          ],
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/rational_segment_nine1440_82.json": "df1152ebfca6ac14e6e96a36a92f995794f225f8"
+          },
+          "timeout": 300
+        },
+        {
+          "source": "problems/irdcs-three-hit/sims/modset_obstruction82.py",
+          "blob": "c46620d7b867b5ef305f9dab15d1b0cac3cdf77e",
+          "args": [
+            "problems/irdcs-three-hit/sims/modset256_positive82.json",
+            "problems/irdcs-three-hit/sims/modset256_signed82.json"
+          ],
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/modset256_positive82.json": "0a1a51218615968c6a8ee0ca2e069acf1678c4a1",
+            "problems/irdcs-three-hit/sims/modset256_signed82.json": "1b871b60d4e3ceaaeb5dbf4228676efd26bb8261"
+          },
+          "timeout": 30
+        }
+      ]
+    },
+    {
+      "run_id": 49327079573,
+      "revision": "ea47bf8438a34781a42c179dd256e2751192cdbb",
+      "status": "success",
+      "cases": [
+        {
+          "source": "problems/irdcs-three-hit/sims/mixed_segment_endpoint_primal82.py",
+          "blob": "ffadf78aaf7a0ae8b7de5e8e7b383f70192fe756",
+          "args": [
+            "problems/irdcs-three-hit/sims/mixed_segment_endpoint_primal144082.json"
+          ],
+          "dependencies": {
+            "problems/irdcs-three-hit/sims/mixed_segment_endpoint_primal144082.json": "7e3349c9095736cc3e454ec621fc488cc61cd5ab"
+          },
+          "timeout": 300
+        }
+      ]
+    }
+  ],
+  "bounded_searches": [
+    {
+      "run_id": 49317110830,
+      "revision": "8580d0729ed73fec11bbae218fe80e1f1b11bb7b",
+      "artifact_id": 16772108637,
+      "artifact_sha256": "748eb56b3e606cf8144fef9e07ed6fd8ccce156e81fcc19fddd63da4a75da621",
+      "reports": [
+        {
+          "n": 384,
+          "min_hits": 3,
+          "max_hits": 14,
+          "seed": 82,
+          "elapsed": 600.043828483,
+          "status": "unresolved"
+        },
+        {
+          "n": 768,
+          "min_hits": 3,
+          "max_hits": 14,
+          "seed": 82,
+          "elapsed": 720.051066218,
+          "status": "unresolved"
+        },
+        {
+          "n": 768,
+          "min_hits": 4,
+          "max_hits": 14,
+          "seed": 82,
+          "elapsed": 720.080238129,
+          "status": "unresolved"
+        }
+      ]
+    },
+    {
+      "run_id": 49321198228,
+      "revision": "6670fa5a2b444c8ea33f7da54be6640c1f7776b1",
+      "artifact_id": 16775216674,
+      "artifact_sha256": "4ef95e7c0ada9cf9ca4b7904ea33f7aa483da2fd1cc3e04876b94ac758566c51",
+      "reports": [
+        {
+          "file": "case-01/irdcs-256-3-14-s83.json",
+          "n": 256,
+          "min_hits": 3,
+          "max_hits": 14,
+          "rows": 3744,
+          "variables": 22123,
+          "clauses": 57027,
+          "seed": 83,
+          "solver": "2.1.2",
+          "exitcode": 0,
+          "elapsed": 840.053316615,
+          "allowed_moduli": [
+            19,
+            34,
+            35,
+            36,
+            37,
+            39,
+            40,
+            41,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            83,
+            84,
+            85,
+            86,
+            87,
+            90,
+            91,
+            92,
+            93,
+            94,
+            96,
+            98,
+            100,
+            101,
+            102,
+            103,
+            104,
+            107,
+            117
+          ],
+          "status": "unresolved"
+        },
+        {
+          "file": "case-02/irdcs-257-3-14-s84.json",
+          "n": 257,
+          "min_hits": 3,
+          "max_hits": 14,
+          "rows": 5346,
+          "variables": 33266,
+          "clauses": 89660,
+          "seed": 84,
+          "solver": "2.1.2",
+          "exitcode": 0,
+          "elapsed": 840.030128717,
+          "allowed_moduli": null,
+          "status": "unresolved"
+        }
+      ]
+    }
+  ],
+  "scope": "Successful search workflow execution is not a SAT witness. All five result JSON files report unresolved. No bare solver status or timeout is used as a nonexistence proof."
+}
