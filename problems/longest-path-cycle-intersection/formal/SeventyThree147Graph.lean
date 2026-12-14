@@ -258,6 +258,47 @@ theorem conditional_mixed_bound
     (external.twoThirds I) (external.largeInput I)
   omega
 
+/-- A prefix of a consecutive-edge list is still a consecutive-edge list. -/
+theorem follows_prefix {n : Nat} (G : FiniteSimpleGraph n)
+    (P Q : List (Fin n)) (h : follows G (P ++ Q)) : follows G P := by
+  induction P with
+  | nil => trivial
+  | cons a rest ih =>
+      cases rest with
+      | nil => trivial
+      | cons b tail =>
+          exact ⟨h.1, ih h.2⟩
+
+/-- Opening a literal simple cycle retains exactly its vertex list. -/
+theorem cycle_is_path {n : Nat} (G : FiniteSimpleGraph n)
+    (C : List (Fin n)) (h : IsCycle G C) : IsPath G C := by
+  rcases h with ⟨hlen, hnodup, hclose⟩
+  cases C with
+  | nil => simp at hlen
+  | cons a rest =>
+      exact ⟨List.cons_ne_nil, hnodup,
+        follows_prefix G (a :: rest) [a] hclose⟩
+
+/-- Cycle edge count is at most detour edge count plus one, in vertex-list form. -/
+theorem cycle_order_le_longest_path_order {n : Nat} (G : FiniteSimpleGraph n)
+    (P C : List (Fin n)) (hP : GloballyLongestPath G P)
+    (hC : IsCycle G C) : C.length ≤ P.length :=
+  hP.2 C (cycle_is_path G C hC)
+
+/-- Any neighbor of the first vertex of a globally longest path lies on that path. -/
+theorem endpoint_neighbor_mem {n : Nat} (G : FiniteSimpleGraph n)
+    (a x : Fin n) (rest : List (Fin n))
+    (hP : GloballyLongestPath G (a :: rest))
+    (hax : G.edge a x) : x ∈ a :: rest := by
+  by_contra hx
+  have hnew : IsPath G (x :: a :: rest) := by
+    refine ⟨List.cons_ne_nil, ?_, ?_⟩
+    · exact List.nodup_cons.mpr ⟨hx, hP.1.2.1⟩
+    · exact ⟨G.symmetric a x hax, hP.1.2.2⟩
+  have hlen := hP.2 (x :: a :: rest) hnew
+  simp only [List.length_cons] at hlen
+  omega
+
 end GraphModel147
 
 #check GraphModel147.OriginalConjecture
