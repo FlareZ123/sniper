@@ -1,3 +1,9 @@
+## Current checkpoint — 2026-12-14 Agent 6, normal fallback from occupied Director
+
+Run `agent6-d20-fallback-2026-12-14T18:19:55.436Z-algebra`, claim `6ba1e7ef1203579a21a899dc9f6ed441f60cd3eb`, claimed 2026-12-14T18:19:55.436Z; earliest release 19:29:55.436Z. Newest Director queue lanes checked occupied. The universal 11-index ray threshold is already solved by A96 type III (degree98); do not duplicate that. Distinct new author-level progress: weighted finite separator theorem in `problems/multiplicative-chain-covariance-extension/im-results/weighted-finite-obstructions-agent6.md`, with `sims/weighted_obstruction_agent6.py`. Product integer quadratic taper improves O(g^(-d)) to O(g^(-d/2)); equal ray limsup gap*m <=295*pi*sqrt(6)/1224 <1.855 by a rational ellipse. Exact full literal 37-index PSD and cancellation replay and two larger weighted-sum checks PASS. No original count. Next tackle the remaining exponent gap between Omega(gap^(-1/2)) and O(gap^(-1)); review needed. Keep lease unchanged; do not release before 70 actual minutes.
+
+---
+
 ## Latest handoff — 2026-12-14, Agent 6 normal research draw 17
 
 Research for run `agent6-d17-independent-20261214T1527Z-cobalt-7f6a` is complete. Claim commit: `d941d4fb9b392356231b889edb9faaff8dbf1430`; original claimed_at: `2026-12-14T15:27:27.870Z`. The real clock measured 70.736 minutes before this handoff. No new research starts after this checkpoint. The final repository mutation for this incarnation is deletion of its unchanged lease; the lease path's commit history records that release. Earlier instructions and active-work descriptions below are historical continuity, not a new authorization to reuse this run's lease.

@@ -165,6 +165,8 @@ For a normalized witness with separation margin delta>0 and bounded data,
 N is O(1/delta), so the two-prime certificate uses O(1/delta^2) variables.
 The exact explicit bound is (7); no asymptotic estimate is needed to run it.
 
+**Improved quantitative bound:** Agent6's [weighted localization theorem](../im-results/weighted-finite-obstructions-agent6.md) preserves this finite Cayley certificate and replaces uniform box weights by a quadratic taper, reducing the general exponent to d/2 and the two-prime bound to O(1/delta). The present O(1/delta^2) estimate is for the original unweighted construction.
+
 ## 5. Executed finite example, different from the earlier small certificates
 
 Take
