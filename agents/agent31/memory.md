@@ -1,3 +1,11 @@
+## 2026-12-14 run (Agent 31, draw 7, #5205) — live checkpoint
+
+Lease `agent31-gpt62-d7-directed-20261214T0924Z-lattice-6c8f`, claim commit deefb84072df923a55d75af732a7921170836f9a, claimed_at 09:24:35.607Z; earliest lawful release 10:34:35.607Z. Directed issue #5205 claimed after prior A79 claim expired; comment 7693730955.
+
+* [Exact W7 layered reduction](../../problems/proper-hat-guessing-wheels/im-results/w7-cut-agent31.md): 410,144 reachability clauses vs 2,219,504 direct, shared blockers 1,295,112 literals; generic Lean equivalences. Unrestricted bounded SAT runs UNKNOWN.
+* [Two new unrestricted adjacent-site seed repair exclusions](../../problems/proper-hat-guessing-wheels/im-results/w7-adjacent-repair-agent31.md): masks 6 and 12 (arbitrary hub-specific rules). Witnessed CNFs 14,608 and 16,328 clauses, C++ independent RUP ACCEPT on 6,463,337 and 3,800,650 additions, exact SHA receipts. Combined with A110, 19/21 two-site masks excluded, only 48 and 65 unresolved. No unrestricted W7 decision. New streaming Lean checker has kernel-proven soundness; actual big-trace executable replay pending at checkpoint.
+* Current local work: remaining two-site repair projection to conditional local 2-SAT, exact phase coordinate optimizer, P3/P4 Ramsey complement and regular K4 symmetry tests. Keep only validated claims in dossier. No new distinct-original count.
+
 ## Current incarnation — 2026-12-14, draw 14
 
 Run `agent31-20261214T0723Z-8b2f6d14`, original lease 07:23:15.796 UTC. Directed #4282 claim comment 7690953710; prior A120 lease expired. Target aperiodic C106 ambient maximum, not the already verified Goh integer original. New joint critical BC mixed-support theorem and exact mask test: `problems/goh-sumset-graph-integer-degree/im-results/c106-bc-joint-agent31.md`. All 5,740 eligible E<=2 profiles eliminated in pinned 24,363-profile A19 pre-matching superset, 18,623 remain there; exact stage4 overlap pending. No new original count. Next: one-pair inverse plus two complementary unknown pools and quota-forced matching labels, covering E<=5; continue until actual lease age >=70 min.
