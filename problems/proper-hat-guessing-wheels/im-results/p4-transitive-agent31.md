@@ -55,3 +55,24 @@ CaDiCaL returns exit status 20 on UNSAT. The traces are hundreds of megabytes to
 ## Consequence for W7
 
 A P3/P4 construction in which the P3 separation graph is K4,4 requires a P4 K4 separator for each part (possibly with different tables). Every such separator, if it exists, has intransitive hub symmetry. This closes the whole hub-transitive construction avenue, including nonregular transitive groups, but leaves asymmetric K4 and general W7 open.
+
+## Sharper symmetry classification: the full group has order at most four
+
+There is a further purely combinatorial restriction on any hypothetical separator, once the transitive families above are excluded. Write S+ for the subgroup with no path reversal.
+
+**Fixed-palette lemma.** If an orientation-preserving symmetry fixes a hub h and has a pointwise fixed palette P of size m containing h, then either m=1 or m>=6. Indeed, alternating equality forces each of the four diagonal-observation guesses to be legal. For any b in P other than h, equivariance forces the corresponding output into the fixed palette. There are thus 4(m-1) distinct site-hit incidences among the (m-1)(m-2) ordered alternating words on P excluding h. At most one site may hit each such word. For m>1, division by m-1 gives m>=6. If m=6, every such word has exactly one hit in world h.
+
+In particular no nonidentity orientation-preserving symmetry can fix all four hub colours. If it did, its nonidentity spectator permutation would leave a fixed palette of size m between four and six. Sizes four and five violate the lemma. At size six, every eligible hub has a hit on every alternating word in that fixed palette, contradicting the unique all-miss hub. Therefore S+ injects into the hub permutation group.
+
+An orientation-preserving hub transposition is impossible: take the alternating word on the two fixed hub colours, leaving exactly the two exchanged hubs eligible. The fixed word's unique all-miss hub cannot be fixed. A hub three-cycle is also impossible: if the spectator permutation has a fixed point, use that point and the fixed hub colour in the word; no eligible hub is fixed. Otherwise the spectator permutation is a derangement of order two or four, and raising to that order reduces to the preceding case while retaining a hub three-cycle. A four-cycle is already excluded by the transitive-family theorem. The sole possible nonidentity orientation-preserving hub action is a double transposition. By injectivity its lift is an involution, and it cannot fix two spectators; hence its spectator action is also a double transposition.
+
+The three double transpositions on H together with the identity form the regular Klein four. Since S+ cannot be transitive, it contains at most one nonidentity element. Thus |S+|<=2 and |S|<=4.
+
+For an orientation-reversing element, its hub permutation cannot be a four-cycle (transitivity), a three-cycle (square is an orientation-preserving three-cycle), or a double transposition (the fixed alternating word on one exchanged hub pair excludes it as above). It projects to the identity or a single transposition; its square is in the trivial kernel of S+, so it is an involution. If |S|=4, the two reversing elements must project to disjoint hub transpositions: their product projects to the nonidentity double transposition, and neither can project to the identity. Consequently the only possible symmetry types of an arbitrary K4 separator are:
+
+* the trivial group;
+* an order-two orientation-preserving group swapping two pairs in H and in O;
+* an order-two reversing group whose hub action is the identity or one transposition;
+* a Klein four with two reversing elements acting on disjoint hub pairs, their product acting without reversal by simultaneous double transpositions.
+
+This is a necessary classification, not a claim that any of these types is realizable. In particular every hypothetical K4 separator has at least two hub orbits, with full palette/path automorphism group of order at most four. The endpoint-only symmetry problem is distinct: these restrictions apply to symmetries of the complete tables.
