@@ -59,8 +59,9 @@ theorem e3_unit_Q_bound_no_special_connector
   omega
 
 theorem e3_unit_seed_order_no_special_connector
-    (nseed Q : Nat)
+    (nseed Q S : Nat)
     (hQ : Q <= 21)
-    (hseed : nseed <= 46 * Q + 30 * 3 + 82 * 3 + 40 * 3 + 42) :
-    nseed <= 1464 := by
+    (hS : S <= 8)
+    (hseed : nseed <= 46 * Q + 30 * 3 + 82 * 3 + 40 * 3 + 14 * S + 42) :
+    nseed <= 1576 := by
   omega
