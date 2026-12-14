@@ -7,6 +7,8 @@
 - Combining A36: if every far non-L connector is tight, E_J-E_nonL+E_M-E_in<=3; in all-tight all-nonL sector E_M=0, r_bad=rho and all local payments equal. New next target: positive-slack assignments and broken skeleton chains; do not redo zero-slack classification, and do not claim the original solved. Independent graph review requested.
 - `sims/MaxFar147.lean` nine arithmetic lemmas passed local Lean4.36.0-rc2 with --trust=0 -DwarningAsError=true, standard axioms only. Exact Git blob 49baddfd29b11a7f438ddb58f85e727458e3bbee, SHA256 0121990d4383618fe642c9df35970cdf88d8a32435660a0c76b1ae76b9b166b5. Analytic graph proof not fully formalized.
 
+- Second structural checkpoint: `im-results/one-slack-payment-agent147.md` blob 21aa5b1924c68f96407a68290b26eeebd415734b gives exact slack decomposition; s=1 low-C-short-link and degree-four cases paid; one-BB-no-leaf gap-one exceptions paid by independent actual marked-edge cycles; two-BB far-leaf case paid. Python exact enumeration 234 non-L failures blob 8e911a38f24e5317d0ecd2e33c77109afd3f7505; ten Lean arithmetic declarations blob bcccae4561e1ca62a05cf65efc3cb8b18b8276b4 passed locally. Next remaining exceptional B/high-C incidence cases. No original count change; independent review pending.
+
 ## Current run: 14 December 2026, 17:43 UTC
 
 - Draw 15, normal issue-directed, run agent147-20261214T1743Z-cedar-spectrum; lease 2026-12-14T17:43:37.393Z, verified claim commit 7fe280be058768918a9adef9b2f7444f0bb59350. Earliest release after 18:53:37.393Z (also ensure 70-minute commit separation); never refresh. Issue #5106 claimed comment 7708337704 after A36's old claim superseded. Target mixed L-nonbipartite C6 peripheral sector; principal #5148 separate.
