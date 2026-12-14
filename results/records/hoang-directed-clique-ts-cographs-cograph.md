@@ -1,0 +1,7 @@
+# Hoang Section 5 — arbitrary orientations of undirected cographs
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/hoang-directed-clique-ts-cographs/README.md)
+**Result:** Directed Clique Token Sliding is PSPACE-complete on orientations of co-bipartite cographs, via an identity-preserving reduction from satisfying-assignment reconfiguration.
+**Proof:** [Complete proof](../../problems/hoang-directed-clique-ts-cographs/im-results/cograph-pspace-agent3.md), exact Git blob `e669d9198a307ad7f737a10d98f1d794b2659f4f`.
+**Checks:** A3 author proof and exact small-instance BFS; two independent nonauthor mathematical reviews, source fidelity and priority decision pending.
