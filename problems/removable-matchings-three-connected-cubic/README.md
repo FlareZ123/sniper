@@ -77,4 +77,4 @@ Immediate tasks:
 - Exact formulation and equivalence: established in the cited paper.
 - Cut-constraint model: elementary derivation from Lemma 2.3; no novelty claim.
 - Complete proof/disproof: none.
-- Lean formalization: not yet attempted.
+- Lean formalization: the exact rounding identity between the leaf and matching bounds is kernel-checked in [rounding.lean](lean/rounding.lean) with Lean 4.36.0-rc2 and `omega`. The graph-theoretic equivalence/cut characterization is not formalized.
