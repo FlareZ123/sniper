@@ -114,6 +114,16 @@ contradiction. Thus \(v\ge\lceil(m-1)e/m\rceil-r\) for every \(p\mid D\) (and \(
 
 For \(a=\pm1\), the stronger exact equivalence (P1) applies; for \(|a|>1\), (G1) is a necessary bound, not an exact classification. The leading coefficient \(a\) is fixed independently of \(n,H,D\), so its constant loss does not change the degree exponent. Clearing coefficients of a rational polynomial gives a fixed integer polynomial but requires explicitly rescaling \(\kappa H\) to an integer before applying this literal statement.
 
+## Unit-leading-coefficient-at-the-scale refinement
+
+The monic hypothesis in the exact mesh equivalence (P1) can be relaxed: if \(P\in\mathbb Z[t]\) has leading coefficient \(a\ne0\) and \(\gcd(a,D)=1\), then for every integer \(b\),
+\[
+D P(b/D)\in\mathbb Z
+\quad\Longleftrightarrow\quad
+D^{m-1}\mid b^m.
+\]
+At each prime \(p\mid D\) the leading term \(ab^m\) remains a \(p\)-adic unit multiple of \(b^m\), and the unique-minimum argument in the proof of (P1) is unchanged. The converse follows because every term has sufficiently large valuation whenever \(D^{m-1}\mid b^m\), regardless of coefficients. Thus the literal monomial mesh is exact whenever the leading coefficient is **coprime to the reciprocal lattice parameter \(D\)**. In particular, lower-degree integer perturbations cannot create any additional lattice samples at such scales.
+
 ## Rational polynomial corollary for integral \(\kappa H\)
 
 The preceding integer-coefficient theorem actually covers **every fixed rational polynomial** at an integral parameter \(D=\kappa H\). If \(Q\in\mathbb Q[t]\) has degree \(m\ge2\), select any positive integer \(C\) clearing its denominators and write \(P=CQ\in\mathbb Z[t]\), with integer leading coefficient \(a\ne0\). For any lattice point \((Ht,HQ(t))\), setting \(b=Dt\in\mathbb Z\) gives \(D Q(b/D)\in\mathbb Z\), hence \(D P(b/D)=C D Q(b/D)\in\mathbb Z\). The necessary divisibility and packing bound (G1) therefore apply unchanged:
