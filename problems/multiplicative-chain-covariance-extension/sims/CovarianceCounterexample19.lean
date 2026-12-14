@@ -1545,6 +1545,14 @@ def HasPSDCompletion (c : Nat → F) : Prop :=
       0 ≤ CovarianceFull19.sumN n (fun i => CovarianceFull19.sumN n
         (fun j => x i * K (ns i) (ns j) * x j)))
 
+theorem sumN_same (n : Nat) (f : Nat → F) :
+    CovarianceFull19.sumN n f = ChainPositivity19.sumN n f := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change CovarianceFull19.sumN n f + f n = ChainPositivity19.sumN n f + f n
+    rw [ih]
+
 /- Both obligations for one explicit, normalized sequence in one theorem:
 all finite chain tests pass, yet no positive semidefinite completion exists.
 Only the linearly ordered field laws appear as scalar hypotheses. -/
@@ -1556,6 +1564,7 @@ theorem twoSupportCounterexample :
   · intro q
     rfl
   · intro n ns hpos hchain x
+    simp only [sumN_same]
     exact ChainPositivity19.adjacentChain_normalized_positiveSemidefinite n ns hpos hchain x
   · rintro ⟨K, hs, hc, hp⟩
     exact CovarianceFull19.noCompletionNormalizedTwo K hs hc hp
