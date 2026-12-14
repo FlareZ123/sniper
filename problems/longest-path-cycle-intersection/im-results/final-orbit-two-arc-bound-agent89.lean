@@ -1,0 +1,64 @@
+import Std.Tactic
+
+/-
+The two C-arcs between the F endpoints can each replace the red-core path
+between those endpoints in P. Thus each arc has weight at most q, where
+c=q+w_F, and consequently 2*w_F<=c. Combining this with the two endpoint
+rotation bounds gives a uniform inequality involving c and the path gap.
+-/
+namespace FinalOrbitTwoArcBound
+
+theorem formal_edge_half (c q wF arc1 arc2 : Nat)
+    (hc : c = arc1 + arc2) (hred : c = q + wF)
+    (h1 : arc1 <= q) (h2 : arc2 <= q) :
+    2*wF <= c := by omega
+
+theorem paired_tail_bound (alpha beta delta wF c X K : Nat)
+    (ha : alpha + X >= K) (hb : beta + X >= K)
+    (hsum : alpha + beta = wF + delta) (hhalf : 2*wF <= c) :
+    c + 2*delta + 4*X >= 4*K := by omega
+
+theorem F01 (alpha beta delta w01 w07 w12 c : Nat)
+    (ha : alpha + 2*w07 + 2*w12 >= 17)
+    (hb : beta + 2*w07 + 2*w12 >= 17)
+    (hsum : alpha + beta = w01 + delta) (hhalf : 2*w01 <= c) :
+    c + 2*delta + 8*w07 + 8*w12 >= 68 := by omega
+
+theorem F12 (alpha beta delta w12 w23 c : Nat)
+    (ha : alpha + 2*w23 >= 15) (hb : beta + 2*w23 >= 15)
+    (hsum : alpha + beta = w12 + delta) (hhalf : 2*w12 <= c) :
+    c + 2*delta + 8*w23 >= 60 := by omega
+
+theorem F23 (alpha beta delta w23 w12 c : Nat)
+    (ha : alpha + 2*w12 >= 15) (hb : beta + 2*w12 >= 15)
+    (hsum : alpha + beta = w23 + delta) (hhalf : 2*w23 <= c) :
+    c + 2*delta + 8*w12 >= 60 := by omega
+
+theorem F34 (alpha beta delta w34 w23 w45 c : Nat)
+    (ha : alpha + 2*w23 + 2*w45 >= 17)
+    (hb : beta + 2*w23 + 2*w45 >= 17)
+    (hsum : alpha + beta = w34 + delta) (hhalf : 2*w34 <= c) :
+    c + 2*delta + 8*w23 + 8*w45 >= 68 := by omega
+
+theorem F45 (alpha beta delta w45 w56 c : Nat)
+    (ha : alpha + 2*w56 >= 15) (hb : beta + 2*w56 >= 15)
+    (hsum : alpha + beta = w45 + delta) (hhalf : 2*w45 <= c) :
+    c + 2*delta + 8*w56 >= 60 := by omega
+
+theorem F56 (alpha beta delta w56 w45 c : Nat)
+    (ha : alpha + 2*w45 >= 15) (hb : beta + 2*w45 >= 15)
+    (hsum : alpha + beta = w56 + delta) (hhalf : 2*w56 <= c) :
+    c + 2*delta + 8*w45 >= 60 := by omega
+
+theorem F67 (alpha beta delta w67 w56 w07 c : Nat)
+    (ha : alpha + 2*w56 + 2*w07 >= 17)
+    (hb : beta + 2*w56 + 2*w07 >= 17)
+    (hsum : alpha + beta = w67 + delta) (hhalf : 2*w67 <= c) :
+    c + 2*delta + 8*w56 + 8*w07 >= 68 := by omega
+
+theorem F07 (alpha beta delta w07 c : Nat)
+    (ha : alpha >= 13) (hb : beta >= 13)
+    (hsum : alpha + beta = w07 + delta) (hhalf : 2*w07 <= c) :
+    c + 2*delta >= 52 := by omega
+
+end FinalOrbitTwoArcBound
