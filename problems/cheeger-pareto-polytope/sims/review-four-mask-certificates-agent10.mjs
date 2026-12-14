@@ -155,3 +155,6 @@ if(dualCerts!==17||dualChecks!==938||survivors.length!==13||
 console.log(JSON.stringify({status:"PASS",additionalDuals:dualCerts,
   additionalChecks:dualChecks,emptyEliminations:empty,
   divisibleSurvivors:divisible,survivingLeaves:[41,44,46,48]}));
+
+// Exact rational-span companion checker imports this already-audited model.
+export {src,certs,FULL,nums,tight,knownCuts,known,paths,vars,row,tightRow,M,N,has,boundary,size,mass};
