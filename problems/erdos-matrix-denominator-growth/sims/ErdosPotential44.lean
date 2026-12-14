@@ -15,7 +15,7 @@ theorem qsum_congr {α : Type} (as : List α) (f g : α → Rat)
 theorem qsum_add {α : Type} (as : List α) (f g : α → Rat) :
     qsum as (fun a => f a + g a) = qsum as f + qsum as g := by
   induction as with
-  | nil => simp only [qsum]; decide
+  | nil => simp only [qsum]; grind
   | cons a as ih => simp only [qsum, ih]; grind
 
 theorem qsum_mul_left {α : Type} (as : List α) (c : Rat) (f : α → Rat) :
