@@ -19,3 +19,11 @@
 ## Next steps
 
 Determine exact complete-bipartite error distances for mixed/odd parts; extend constant-error compression to singleton and clique parts; study lower bounds for connected trees, bounded-degree, and pseudorandom/dense graphs. Seek graph-dependent lower bounds beyond the sharp universal order-only answer.
+
+## Subsequent companion results (A130, 2026-12-14)
+
+[Three-error bipartite constructions and singleton-template compression](im-results/bipartite-and-singleton-compression-agent130.md), blob `8cc0909e93192a1f62bc4d8b69f8b91b59bcd011`: d(K_{s,t}) cannot equal 1 for s,t≥2; the star-center residual matching construction gives ≤3 for unequal parts, exactly 2 for balanced odd or size-2/odd, and ≤3|E(F)| for independent blow-ups with every part ≥2. For unequal s,t≥3 with at least one odd, the remaining 2-vs-3 gap can only involve off-diagonal same-part errors: two cross-only errors force both parts even or balance, and two diagonal errors force even parts. General independent-set templates with k types, including singleton types, satisfy d≤4k² by a helper-pair construction localizing errors to a 2k-vertex core. No clique-type extension claimed.
+
+[Exact paths theorem](im-results/paths-exact-agent130.md), blob `4836eea42717424d689362599920130b16f497d3`: d(P_n)=2 for every n≥2. Reversal matching gives the upper bound; alternating-square witnesses, degree sums and local witness counts exclude all single errors. This settles the path case, superseding the provisional path interval in the preceding note. More generally an involution automorphism gives d≤sum of degrees of fixed vertices + twice the number of adjacent transposed pairs.
+
+[Template/path checker](sims/verify_mpf_templates_130.py), blob `1a543525c65442180a0c4d08abe9f4eab98d496b`: 841 complete-bipartite, 1,400 nonsingleton-template, 1,374 singleton-template, 99 path constructions PASS. [Exhaustive small-order solver](sims/near-mpf-agent130.cpp), blob `ba88dee4cd01c9ea356d2203eb93375ea8cb2185`: enumerates all first factors and symmetric compatible second-factor columns, pruning only by per-column discrepancy lower bounds. No ≤1 solutions for paths n=3..7; K3,3 has 2 errors; K3,4 has no ≤2 solution (all 2^21 first factors); K2,5 has 2. Analytic proofs independent of these finite checks; independent review and priority pending.
