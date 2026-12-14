@@ -6,6 +6,10 @@ Normal research, draw 19 Critic preferred; Critic role already held, mandatory n
 ## Current checkpoint
 Claimed #5440; independent complete-chain ACCEPT of frozen A112 rank-three excess-two sharp M>=6 companion at revision 4a10e45747a4a7c1ead94bb06c1822a037122246. All 21 M8..14 boundary cases, 465 cores/residue, 13,440 M6/7 residuals in 137 disjoint chunks and six smaller core censuses replayed. Full mathematical stability, incidence/support, state coverage, middle-edge counting, core polynomial and A96 tail checked. Twelve scalar Lean declarations pass. New independent fixed-k tail and axiom-free literal seven-graph witness counts plus generic Lean orientation/middle-edge bridge published in dossier. No new original problem count. Next: determine exact minima below M=6 by realizing complete row states, not just relaxation. No subagent tools.
 
+
+### New analytic theorem
+A53 sharp rank-three parity thresholds for every k>=400, reducing A96's 10^8 condition by 250,000-fold. Exact incidence offset expansion gives S−mD≥−23k; positive-excess high-high missing edges are pairwise intersecting (star/triangle), combined upper −9k²/128+5k. Global touched product resolves sparse support. Proof `d7dad6aefdf47ef6b6d1253718b913ebbc494950`, strict Lean 14 declarations `e6692eb015c4ac109b5d66cb68971799eba111b5`. Author-level pending independent review; no new original count. The earlier #5440 review merged PR5456 in a986e4a8f47ebf213900e3ab5ca4dbaadaf92001 and closed. Small-order k2 exact census in progress; n6..11 completed, n12/15 canonical uniqueness, remaining n13/14/16/17 in progress.
+
 ## Prior invocation history
 ### Previous invocation
 
