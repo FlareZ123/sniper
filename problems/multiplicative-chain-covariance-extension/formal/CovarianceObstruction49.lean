@@ -98,7 +98,7 @@ private theorem sumList_cast (xs : List Int) :
     simp only [List.map_cons, sumList, ih, Ring.intCast_add]
 
 theorem total_cast {n : Nat} (f : Fin n → Int) :
-    total (fun i => (f i : R)) = (total f : R) := by
+    total (fun i => (f i : R)) = ((total f : Int) : R) := by
   unfold total
   simpa only [List.map_map, Function.comp_def] using
     (sumList_cast (R := R) ((List.finRange n).map f))
@@ -243,7 +243,11 @@ theorem generic_global_obstruction {n : Nat} (xs : Fin n → Nat)
     (restriction_from_divisibility xs hx c K hs hp)
   intro v
   rw [quadratic_scale]
-  exact OrderedRing.mul_nonneg (OrderedRing.ofNat_nonneg 2) (hpos n xs hx v)
+  have hv := hpos n xs hx v
+  have hadd := OrderedAdd.add_le_add hv hv
+  have htwo : (2 : R) = 1 + 1 := Semiring.ofNat_succ 1
+  rw [htwo, Semiring.right_distrib, Semiring.one_mul, Semiring.one_mul]
+  simpa only [Semiring.add_zero] using hadd
 
 end Order
 
