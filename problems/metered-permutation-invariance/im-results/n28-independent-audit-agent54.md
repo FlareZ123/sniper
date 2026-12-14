@@ -43,9 +43,11 @@ This resolves a potentially dangerous edge case in the general transfer formula:
 
 2. The selected-edge canonicalization is consistent with the Ferrers monotonicity used here: for a nonincreasing board, an edge selected after insertion was already selected before insertion. A surviving edge's old spatial rank is no greater than its new rank; its old threshold is therefore at least the new threshold. Inserting a newest age preserves surviving age ranks, while inserting an oldest age shifts them upward by one; in either case selection after insertion implies selection before insertion. The inserted edge is known. For the actual n=28 settings, the lower projection is \(k(M)=\min(4,|M|)\) with board threshold 2, and the upper projection is \(k(M)=\min(5,|M|)\) with board threshold 1.
 
-3. The rank of a newly inserted visible hole \(y_j\) is \(y_j-j\), since exactly \(j\) earlier sites are holes. The code uses this value as the insertion rank. The two age-rank maps use the new age rank \(b\) for a newest insertion and rank 0 for an oldest insertion, matching the chronological convention in the proof.
+3. The full-layer age-mask rotation is the elementary bijection \(M=2S+b\), where \(S\) is the survivor age mask and \(b\in\{0,1\}\) records whether the oldest predecessor car is visible. The source's cyclic left rotation sends \(S\) to \(2S\) and \(S+2^{t-1}\) to \(2S+1\). The Lean file proves every \(t\)-bit mask has the unique quotient/remainder decomposition \(S=M/2\), \(b=M\bmod2\), with \(S<2^{t-1}\) and \(b\in\{0,1\}\). This validates the ownership permutation itself; the surrounding buffer overwrite discipline is separately checked against the source loops.
 
-4. The exact reciprocal-floor argument is arithmetically safe for the stated cap. With \(C=32760\), \(e=\lceil28\max|f|/C\rceil\le28\), the shifted numerator lies in \([0,2Ce]\), and
+4. The rank of a newly inserted visible hole \(y_j\) is \(y_j-j\), since exactly \(j\) earlier sites are holes. The code uses this value as the insertion rank. The two age-rank maps use the new age rank \(b\) for a newest insertion and rank 0 for an oldest insertion, matching the chronological convention in the proof.
+
+5. The exact reciprocal-floor argument is arithmetically safe for the stated cap. With \(C=32760\), \(e=\lceil28\max|f|/C\rceil\le28\), the shifted numerator lies in \([0,2Ce]\), and
    \[
    2Ce^2\le2\cdot32760\cdot28^2=51,367,680<2^{32}.
    \]
