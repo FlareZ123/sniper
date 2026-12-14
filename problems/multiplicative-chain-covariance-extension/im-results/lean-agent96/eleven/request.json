@@ -1,0 +1,38 @@
+{
+  "revision": "1f5932a63e7dbfe573804b28be96e8455b1103e5",
+  "modules": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/OrderedCovariance96.lean",
+      "blob": "bc25f7f2e0f53a606ca899de9c51b146d9997112"
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/ElevenCovariance96.lean",
+      "blob": "6d0260f5845ca1b8a15ce7fc96dfa6ac7c28fc05"
+    }
+  ],
+  "declarations": [
+    "ElevenCovariance96.eleven_literal_indices",
+    "ElevenCovariance96.eleven_literal_witnesses",
+    "ElevenCovariance96.eleven_distinct_positive",
+    "ElevenCovariance96.eleven_maximum_index",
+    "ElevenCovariance96.eleven_unknown_cancel",
+    "ElevenCovariance96.eleven_integer_certificate",
+    "ElevenCovariance96.eleven_trace_identity",
+    "ElevenCovariance96.eleven_no_psd_completion"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "ElevenCovariance96.eleven_literal_indices": "(List.finRange 11).map (fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776) = [1,4,6,24,36,144,216,864,1296,5184,7776]",
+    "ElevenCovariance96.eleven_literal_witnesses": "let a : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -2 | 1 => 4 | 2 => 0 | 3 => -6 | 4 => 4 | 5 => 3 | 6 => -6 | 7 => 0 | 8 => 5 | 9 => -2 | _ => -2; let b : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -3 | 1 => 0 | 2 => 6 | 3 => -4 | 4 => -6 | 5 => 6 | 6 => 3 | 7 => -6 | 8 => 0 | 9 => 4 | _ => -1; (List.finRange 11).map a = [-2,4,0,-6,4,3,-6,0,5,-2,-2] ∧ (List.finRange 11).map b = [-3,0,6,-4,-6,6,3,-6,0,4,-1]",
+    "ElevenCovariance96.eleven_distinct_positive": "let k : Fin 11 → Nat := fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776; (∀ i : Fin 11, 0 < k i) ∧ (∀ i j : Fin 11, k i = k j → i = j)",
+    "ElevenCovariance96.eleven_maximum_index": "let k : Fin 11 → Nat := fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776; (∀ i : Fin 11, k i ≤ 7776) ∧ (∃ i : Fin 11, k i = 7776)",
+    "ElevenCovariance96.eleven_unknown_cancel": "let k : Fin 11 → Nat := fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776; let a : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -2 | 1 => 4 | 2 => 0 | 3 => -6 | 4 => 4 | 5 => 3 | 6 => -6 | 7 => 0 | 8 => 5 | 9 => -2 | _ => -2; let b : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -3 | 1 => 0 | 2 => 6 | 3 => -4 | 4 => -6 | 5 => 6 | 6 => 3 | 7 => -6 | 8 => 0 | 9 => 4 | _ => -1; ∀ i j : Fin 11, ¬ k i ∣ k j → ¬ k j ∣ k i → a i * a j + b i * b j = 0",
+    "ElevenCovariance96.eleven_integer_certificate": "let k : Fin 11 → Nat := fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776; let a : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -2 | 1 => 4 | 2 => 0 | 3 => -6 | 4 => 4 | 5 => 3 | 6 => -6 | 7 => 0 | 8 => 5 | 9 => -2 | _ => -2; let b : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -3 | 1 => 0 | 2 => 6 | 3 => -4 | 4 => -6 | 5 => 6 | 6 => 3 | 7 => -6 | 8 => 0 | 9 => 4 | _ => -1; let p : Nat → Int := fun q => if q = 1 then 2 else if q = 4 ∨ q = 6 then 1 else 0; OrderedCovariance96.sumZ (List.finRange 11) (fun i => OrderedCovariance96.sumZ (List.finRange 11) (fun j => (a i * a j + b i * b j) * (if k i ∣ k j then p (k j / k i) else if k j ∣ k i then p (k i / k j) else 0))) = -2",
+    "ElevenCovariance96.eleven_trace_identity": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; let k : Fin 11 → Nat := fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776; let a : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -2 | 1 => 4 | 2 => 0 | 3 => -6 | 4 => 4 | 5 => 3 | 6 => -6 | 7 => 0 | 8 => 5 | 9 => -2 | _ => -2; let b : Fin 11 → Int := fun i : Fin 11 => match i.val with | 0 => -3 | 1 => 0 | 2 => 6 | 3 => -4 | 4 => -6 | 5 => 6 | 6 => 3 | 7 => -6 | 8 => 0 | 9 => 4 | _ => -1; let p : Nat → Int := fun q => if q = 1 then 2 else if q = 4 ∨ q = 6 then 1 else 0; ∀ (C : Fin 11 → Fin 11 → R), (∀ i j, C i j = C j i) → (∀ i j, k i ∣ k j → 2 * C i j = (p (k j / k i) : R)) → OrderedCovariance96.sumR (List.finRange 11) (fun i => OrderedCovariance96.sumR (List.finRange 11) (fun j => (a i : R) * (a j : R) * C i j)) + OrderedCovariance96.sumR (List.finRange 11) (fun i => OrderedCovariance96.sumR (List.finRange 11) (fun j => (b i : R) * (b j : R) * C i j)) = -1",
+    "ElevenCovariance96.eleven_no_psd_completion": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; let k : Fin 11 → Nat := fun i : Fin 11 => match i.val with | 0 => 1 | 1 => 4 | 2 => 6 | 3 => 24 | 4 => 36 | 5 => 144 | 6 => 216 | 7 => 864 | 8 => 1296 | 9 => 5184 | _ => 7776; let p : Nat → Int := fun q => if q = 1 then 2 else if q = 4 ∨ q = 6 then 1 else 0; ∀ (C : Fin 11 → Fin 11 → R), (∀ i j, C i j = C j i) → (∀ i j, k i ∣ k j → 2 * C i j = (p (k j / k i) : R)) → ¬ (∀ v : Fin 11 → R, 0 ≤ OrderedCovariance96.sumR (List.finRange 11) (fun i => OrderedCovariance96.sumR (List.finRange 11) (fun j => v i * v j * C i j)))"
+  }
+}
