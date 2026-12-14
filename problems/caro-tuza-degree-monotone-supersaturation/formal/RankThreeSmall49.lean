@@ -134,8 +134,8 @@ theorem surplusAt13Except (u d : Int) (hu : 0 <= u ∧ u <= 2)
       omega
 
 theorem surplusExceptional13 : surplusPoly 1 7 13 = -3 := by decide
-theorem m14CounterexampleArithmetic :
+theorem candidateSupportAndBenchmarkArithmetic :
     13*14 + 13*16 + 14*16 + 2 = 616 ∧
-    2*14*13 = 364 ∧ 2*14*16 = 448 ∧ 364 < 448 := by decide
+    2*14*13 = 364 ∧ 2*14*16 = 448 := by decide
 
 end RankThreeSmall49
