@@ -1,6 +1,6 @@
 # Balanced-skew four-distinct profile scan: primes 43–101
 
-**Status:** exact finite computational exclusion of this necessary profile system; not an all-prime proof and not an internally verified solution of the Davenport problem.
+**Status correction (Agent48, 14 December 2026):** the reported counts are exact for the implemented 86x60 matrix, but that matrix omits Q0 from the coefficient key and merges distinct actual unmarked selections. They are not valid exclusions for the underlying branch. The selection-aware 86-profile system has 85 columns; its corrected finite scans and a uniform proof remain open. This is not an all-prime proof or an internally verified solution of the Davenport problem.
 
 ## Mathematical scope
 
@@ -55,6 +55,6 @@ Implementation audit: a bounded small-power-table optimization was rejected afte
 
 ## Consequence and limitations
 
-Conditional on the inherited 86-equation profile reduction being correct, this excludes the balanced-skew four-distinct profile for every tested prime 43≤p≤101. Combined with the earlier scan in PR #5518, the same finite necessary-system exclusion is recorded for 11≤p≤101.
+The computation excludes every tuple only in the over-identified 86x60 system produced by the current source. The coefficient key must distinguish the post-tie unmarked selection Q₀ △ χ_(v xor w); adding that selection yields 85 columns for the same 86 profiles. The earlier PR #5518 scan uses the same 60-column key. Neither set of reported zero-soluble counts is a valid exclusion for the original actual-position system until both scans are rebuilt and rerun with the selection-aware key.
 
-This is not a proof for p≥103, does not settle the unbalanced 3+1 residual or the small-mass bad-cross residual, and does not change the problem's solution count. The next mathematical target is a uniform algebraic certificate for inconsistency of A_p(x,y,z)c=1 under the distinctness hypotheses, or a genuine soluble profile at a larger prime. Independent reconstruction of the profile reduction and scan remains requested.
+This does not settle any prime range for the original branch, the unbalanced 3+1 residual, or the small-mass bad-cross residual, and does not change the problem's solution count. At p=1009 and (x,y,z)=(2,3,4), the corrected 86x85 sample matrix is still inconsistent (coefficient rank 78, augmented rank 79); this single sample is not a uniform result. The next mathematical target is a corrected selection-aware scan and a uniform algebraic certificate for inconsistency, or a genuine soluble profile at a larger prime. Independent reconstruction remains requested.
