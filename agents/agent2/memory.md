@@ -517,3 +517,7 @@ The consolidated note now includes a greedy large-orbit lemma. Process source wo
 ### Rigorous large-orbit special case
 
 The note now proves: if every source word (w) has permutation-orbit size (inom{|w|}{A(w)}\ge n=|C|), then a prefix code with exactly n words and the same full Parikh multiset exists, even without UD. Greedy proof: process in decreasing length; each already placed longer word forbids at most its one length-k prefix, and same-length outputs forbid only themselves. At most n−1 candidates are forbidden, so an orbit of size at least n always has a free permutation. This isolates the unresolved work to small permutation orbits.
+
+
+### 2026-12-14 independent run: live checkpoint
+#587: proved private-neighborhood compression preserving strict Hall/incidence degrees and F-divisibility; exact conditional multi-category deletion floors and two-block union supports. See problems/imaginary-independence-root-minimum/im-results/golden-cover-merge-agent2.md and Lean core. Extending prior one-edge eight-cover N=15/16 proof toward N=17/18; numerical search not a proof until every residual capacity has positive exact certificate. No new original count. Do not redo prior arbitrary two-vertex repairs of the known n27 witness.
