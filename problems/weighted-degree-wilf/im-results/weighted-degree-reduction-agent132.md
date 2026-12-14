@@ -10,6 +10,10 @@ A vector x lies below a gap vector h exactly when h=x+z for some z∈N^d. Hence 
 
 If t is a minimal positive generator of U, no vector x of weight t can split as x=y+z with nonzero y,z∈S: such a split would write t=(w·y)+(w·z) as a sum of two positive elements of U. Thus every representation of every minimal generator of U contributes to e(S).
 
+## Any weight vector containing 1
+
+If w₁=1 and F is the Frobenius number of T, then C={x∈N^d:w·x≤F}. For the forward inclusion, given x with w·x≤F, add F-w·x copies of e₁ to obtain a gap vector of weight F that dominates x. The reverse inclusion follows because every gap has weight at most F. Therefore c=Σ_{t=0}^F p_w(t) and n=Σ_{t∈T, t≤F}p_w(t). This exact count reduction does not by itself determine e(S(T,w)).
+
 ## Exact formula for weights (1,2)
 
 For S={(x,y):x+2y∈T}, the weight-1 coordinate means every vector of weight at most F lies below the gap vector (F-2y,y) of weight F; therefore C is exactly the weighted triangle x+2y≤F. Each weight t has floor(t/2)+1 representations.

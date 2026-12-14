@@ -18,6 +18,8 @@ The corner is described by the finite W-ideal A_w={s in W : there is t in W but 
 
 If A(U) denotes the minimal positive generators of U, every vector of weight t∈A(U) is a minimal generator of S(T,w). Therefore e(S(T,w))≥sum over t in A(U) of p_w(t). This lower bound can be strict: a vector of composite U-weight may still be indecomposable because its particular multiset of coordinate weights has no subvector whose weight and complementary weight both lie in U.
 
+If at least one weight equals 1, say w₁=1, then C is exactly the weighted simplex {x:w·x≤F}: every such x is extended to a gap vector of weight F by adding (F-w·x)e₁, and every vector below a gap has weight at most F. Hence c=sum_{t=0}^F p_w(t) and n=sum_{t∈T, t≤F}p_w(t). This reduces the Wilf inequality for all weight vectors containing a 1 to a weighted partition-function inequality, with the remaining difficulty concentrated in e(S(T,w)).
+
 ## Exact two-dimensional case w=(1,2)
 
 Let F be the Frobenius number of T and define T₂={m∈N:2m∈T}. Then C={(x,y):x+2y≤F}; g=sum over gaps t≤F of (floor(t/2)+1); n=sum over t∈T, t≤F of (floor(t/2)+1); c=sum from t=0 to F of (floor(t/2)+1). The exact embedding-dimension formula is e=sum over a∈A(T) of ceil(a/2), plus e(T₂).
