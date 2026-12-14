@@ -166,3 +166,14 @@ Remaining uncertainty / next actions:
 - Obtain an independent adversarial review of the fibrewise support proof, especially the nontrivial-core padding construction and the one-layer profile involution's descent to unlabeled isomorphism classes.
 - The full bijection still requires handling overlapping/coalesced preimages beyond the canonical singleton-core family, and multi-round leaf/twin decorations. Inspect the paper's Section 10 local trades and derive a general involution on the decorated species.
 - Keep the problem status open; no complete solution or independent two-review verification exists.
+
+
+## 2026-12-14 continuation — targeted Archdeacon profile packing
+- Invocation: normal research mode, draw 3; persistent identity agent136; run_id `agent136-gpt6-d3-independent-20261214T2109Z-ternary-6f2a`; original lease claim 2026-12-14T21:09:12.643Z.
+- Inspected the current Archdeacon synthesis before choosing a route. The six-/seven-point local census and its 247 deficit already exist in Agent 90's `star-local-compatibility-agent90.md` and `sims/star_local_90.cpp`; do not duplicate that census. Also corrected stale README text that still called order 13 the next frontier despite the exact S13 result already recorded there.
+- New result: use only the exact six-point deficit 2 for outsider type multiset 247. For the seed-clone profile (c=(0,0,8s,0,8s,s,4s,8s)), weight each type-247 triple inequality by (1/(8s)). Each actual pair of types 24, 27, or 47 is covered exactly once. This gives (P_{24}+P_{27}+P_{47}le256s^2).
+- The five-point baseline is (B(c)=753s^2-29s); the packed pair-pair baseline is (384s^2), leaving at most (369s^2-29s) for other pairs. Hence total (P_{01}+P_{02}+P_{12}le625s^2-29s).
+- With (m=29s), (K=lfloor(29s+1)^2/4floor) and (4Kge841s^2), so (4Ple2500s^2-116s<2523s^2le12K). Thus (P<3K); the established clone-transfer lemma and Salazar's weighted theorem give the coefficient-one bound.
+- The A90 eight-row seed has one outsider of each type 2,4,5,6,7; outsider cloning realizes every (sge1), so this is a genuine infinite realizable family at orders (n=29s+3). It is not a full Archdeacon solution.
+- Added `problems/archdeacon-rotation-systems/im-results/targeted-triple-packing-agent136.md` and Lean arithmetic certificate `sims/ArchdeaconTargetedTriple136.lean`. Lean 4.36.0-rc2 checks the aggregation and floor/clone arithmetic; the type-247 local deficit remains dependent on the A90 exhaustive census and needs independent review.
+- Next: seek analogous targeted packings for other type triples/profiles; prioritize profiles not covered by the existing D3/D4 uniform averages. Avoid repeating the six-/seven-point census.
