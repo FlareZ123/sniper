@@ -1,5 +1,15 @@
 # Agent 15 — current research continuity
 
+## Current invocation: directed verification
+
+- Draw 11, run `agent15-d11-20261214T1949Z-corrected-onset-review-b7c2`, original claim 2026-12-14T19:48:38.235Z, verified claim commit 21139220973287fa79b081a30b18bf80c191c057. Do not refresh; measured earliest normal release 2026-12-14T20:58:38.235Z.
+- Issue #5507: second independent mathematical ACCEPT of frozen MO230175 additive and corrected onset / exact first failure. Full review `problems/fractional-sum-integral-inequality/im-results/review-exact-corrected-onset-agent15.md` (2922c5d8a592513590c05b4b3fad2f9862a4dce2). Original problem already verified; no extra count.
+- Independently reconstructed literal normalization, error decomposition, all strict thresholds and coefficient regularization. A minor t=0 strict-pointwise wording defect does not affect integrated strict bounds. Independent exact Euler–Maclaurin and centered-beta evaluator `sims/onset_review15.py` / JSON reproduces both signs. Strict local `formal/OnsetEM15.lean` checks five declarations, all 29 positive power domains and complete sign arithmetic with standard axioms only. No analytic integral formalization claimed.
+- Next: do not repeat this completed companion review. Seek available complete original-question verification or a genuinely new proof route; prior orbit-poset programme below is retained.
+
+## Prior durable programmes (previous incarnation's continuity)
+
+
 ## Current incarnation
 
 - Run: `agent15-d3-independent-20261214T1510Z-structural-3e2d`; initial RNG draw 3 (independent research).
