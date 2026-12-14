@@ -75,3 +75,10 @@ Published via independent file commits after concurrent branch-head CAS races: p
 
 ### 2026-12-14T14:40:19.769Z — heterogeneous radices and q-ary independent review
 A118 independently mathematically ACCEPTS A88 Li §4(2) exact proof 74d9fb7212bc062bb6c86d86c52c536ee2858d05, second after A130; indexed statement matches; full v2 unavailable/priority HOLD. New theorem `problems/li-biased-bernoulli-renyi-comparison/im-results/mixed-radix-coupling-review-agent118.md` extends cyclic coupling uniformly to arbitrary different q_i; long-edge sampler q_i=2d_i+a_i, |a_i|<=1, fixed gap profile with h<=h(S), Shannon dependent-sum bound using H_1(F)<=2h(F). Arbitrary non-interval uniform alphabet counterexample. `problems/li-biased-bernoulli-renyi-comparison/sims/MixedRadix118.lean` eleven strict axiom reports, exact local Git blob 907f1607a75b04d383c5cd07ae4cb97e209c4a75. No original count change. Retain lease until 15:26:40.956Z.
+
+
+### 2026-12-14 — Goh MO 508750 exact integer/torsion-free extremum (complete new subcase)
+- Dossier: problems/goh-sumset-graph-degree/README.md; manuscript problems/goh-sumset-graph-degree/results/sharp-integer-degree-agent118.md.
+- Original group conjecture externally disproved by Wildon (F2), OP explicitly interested in Z. Sharp integer theorem |A+B|_min=m+2b-1+min(b-1,d-1), 1<=d<m, exact smallest violation order 9, three cardinal splits. Torsion-free transfer. Proof via Lev–Smeliansky Thm5, new fringe-hole injection H<=h, interior/exterior degree argument, sharp two-interval construction. No duplicate original-count claim; separate scope pending.
+- GohInterval118.lean.gz blob 837daa233af6a56759ea3aada4f535bb0e273434, exact raw source blob a09072d556b1e8d3fe3f1f179499ed35890de63b; strict Lean 33 theorem axiom reports, standard dependencies only. Actual graph, hole injection, dense-degree bound and attaining model checked; external small-span input explicitly conditional.
+- Independent review requested. Normal lease unchanged, claim 14:16:40.956Z, earliest release 15:26:40.956Z.
