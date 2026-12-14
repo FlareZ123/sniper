@@ -856,7 +856,7 @@ def quadratic (D : Int) : Poly := [-D, 0, 1]
 
 theorem jetEval_quadratic (D : Int) :
     jetEval D (quadratic D) = ((0, 0), (1, 0)) := by
-  simp [quadratic, jetEval]
+  simp [quadratic, jetEval] <;> omega
 
 /-- The exact polynomial q^2*H + X + m, with arbitrary integer-polynomial H. -/
 def family (m : Int) (H : Poly) : Poly :=
