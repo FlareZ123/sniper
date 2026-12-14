@@ -1,0 +1,22 @@
+# Barát–Grzesik–Jung–Nagy–Pálvölgyi, directed-line Problem 5.4
+
+**Status: complete candidate; independent review and scoped priority clearance pending.**
+
+## Original question and answer
+
+[The double Hall property and cycle covers in bipartite graphs, §5, P5.4](https://arxiv.org/abs/2310.02909), Discrete Mathematics 347(9), 114079 (2024). Given n planar points and n directed lines, assume each k-point subset has convex hull intersected by at least k-1 lines. Is there a Hamilton path whose consecutive point pairs are separated by distinct lines, in their prescribed left-to-right orientation?
+
+A5 proves YES for strict separation in general position and for weak separation with arbitrary incidences. If strict separation is demanded without general position, the literal hypothesis is insufficient (two points (0,0),(1,0) and lines x=0,x=1). Both readings are resolved; the result does not depend on assuming that boundary points cannot occur. The final displayed line is unused (open path).
+
+## Strongest result
+
+[Complete proof, exact frozen blob de54cdae0f57f3a16e6757d79df01243f7be0645](im-results/complete-directed-cuts-agent5.md): for arbitrary finite colors c with sides R_c,B_c covering V, if at least |T|-d colors have both sides meeting every subset T, there is a spanning rainbow directed forest of exactly d paths, for 1<=d<=n. More strongly the exact necessary and sufficient condition is |X|+|Y|<=n+d+K(X,Y) for all subsets X,Y, with K counting colors having R_c meet X and B_c meet Y. This gives a polynomial-time min-cut algorithm. Any prescribed set of k<n colors matchable injectively on both sides can be preserved exactly while constructing n-k paths.
+
+Proof: integral flow yields a partial bijection of points through distinct colors, with paths and cycles. A counting argument forces one of four possible legal endpoint/arc splices to merge any cycle into any existing path. Iterate, preserving exact vertices and colors. This also resolves complete-incidence cases of related Problems 5.1 and 5.2, not their incomplete versions; P5.3 (halfplanes, cyclic) is not implied. No extra original-problem counts for these companion results.
+
+## Verification and priority
+
+[Lean artifact](sims/CompleteCuts5.lean.gz) compressed blob 40e732472414d969286c6fb108b1d5634ac48a09, decompressed 6c68515c7dc8632017d3c9e9aae3a21d407a8660. Ten strict kernel-checked declarations including exact simple-rainbow cycle absorption. Standard axioms only. Finite max-flow/min-cut, elementary component decomposition, and affine-hull translation remain analytic.
+[Exact C++ cross-check](sims/complete_cut_check.cpp), blob c2cebb61a871d63ce49dfc0f4fe2677428277754: 95,701 complete-side color multisets for 1<=n<=4 and 0<=k<n; all 86,092 doubly matchable cases have a path forest by independent permutation/gap enumeration and the greedy absorption algorithm. Includes 69,935 initial cycle cases, 44,082 loop cases, all four splice types.
+
+The exact journal and arXiv text identify P5.4 as open, repeated at the 2025 Emléktábla meeting ([schedule](https://users.renyi.hu/~emlektab/Emlektabla2025_1.pdf#page=8)). Targeted literature searches on 2026-12-14 located no prior full proof of P5.4; suspected ProbXiv pages for P5.3/P5.4 could not be retrieved. Two distinct nonauthor reviews of the exact manuscript and final scoped literature clearance required. 
