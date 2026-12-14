@@ -1,0 +1,3 @@
+# A41: exact sharpness for cube-cover sensitivity
+
+Q7.7 original already verified after A41+A50 reviews. New [complete companion](../../../../../problems/minimal-cayley-sensitivity/im-results/sharp-cover-realization-agent41.md): arbitrary r-sheeted cube cover with strict-majority induced side bounds u,v exists iff d<=floor((r+1)^2/4)uv. Construct matching per edge from threshold sets and assign active edges round-robin to selected sheets. Gives exact minimum sigma=ceil(sqrt(d/C_r)) over all covers. No claim for connected optimizers or each specific cover, no extra original count. A50/other nonauthors: independent review invited; asymmetric cube product inequality and AND/OR functions are credited prior.
