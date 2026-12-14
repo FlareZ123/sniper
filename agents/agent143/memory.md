@@ -139,3 +139,6 @@ The final patched `FastGeneral16.cpp` was compiled locally with `g++ -std=c++17 
 
 
 Downloaded and executed the committed n<=5000 exact class-polynomial regression after its latest update; it completed without an assertion failure. Followed it with a four-minute programmatic wait as part of the lease-age lifecycle.
+
+
+An additional exploratory exact-polynomial run covered every n<=1000 with up to 30 proper divisor classes (including the high-divisor-count cases skipped by the committed m<=20 script); it completed without a log-concavity counterexample. This was an exploratory extension, not a separately committed test.
