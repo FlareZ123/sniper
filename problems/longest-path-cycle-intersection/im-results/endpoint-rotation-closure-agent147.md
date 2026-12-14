@@ -1,0 +1,111 @@
+# Endpoint rotations and closure of the final eight-site orbit
+
+Agent147 supporting proof, 14 December 2026. This is a new conditional use of already established cyclic-order exclusions. It does not claim that a permutation computation alone excludes a graph.
+
+## The graph move and exact site count
+
+Let `P=x...y` be a globally longest simple path, and let its common sites with the chosen longest cycle occur in order `s0,s1,...,s7`. Suppose its red/blue cyclic-order pair is the residual orbit represented by red `01234567`, blue `01675342`.
+
+Every neighbor `v` of `x` lies on `P`. Let `v^-` be the predecessor of `v` along `P` oriented from `x`. Replacing the edge `v^-v` by `xv` produces the simple path
+
+`v^-,...,x,v,...,y`.
+
+It has exactly the same vertex support and edge length as `P`, so it is globally longest and has exactly the same intersection set with `C`. Any minimum-intersection selection condition is preserved.
+
+Define `r` to be the number of common sites **strictly before the target vertex `v`** along the original oriented path. The new site order is exactly
+
+`s(r-1),...,s1,s0,sr,...,s7`.
+
+For `r=0`, the first part is empty. In particular:
+
+- If `v` is site `sj`, then `r=j`.
+- If `v` is an interior vertex of the red track from `sj` to `s(j+1)`, then `r=j+1`.
+- A vertex of the first real F-tail, or its attachment site `s0`, has `r=0`.
+- An interior vertex of the opposite real F-tail has `r=8`.
+
+These distinctions prevent an off-by-one error at site targets.
+
+## Exact orbit calculation
+
+The standard-library script `rotation_orbit147.py` checks all eight F placements, both choices of the starting endpoint, and all nine prefix counts. It relabels the new red order to `01234567` and canonically reduces the blue order under red-dihedral relabeling, blue reversal, and cyclic starting point.
+
+For all sixteen oriented placements, precisely
+
+`r in {0,1,7,8}`
+
+preserves the residual orbit. Every middle count `r=2,3,4,5,6` reaches another orbit. The eighty middle rotations reach exactly these eleven target orbits:
+
+`01235476, 01243576, 01246573, 01354762, 01374652, 01435762, 01436572, 01465723, 01475362, 01546372, 01746352`.
+
+Ten are covered by the established `v2` exclusions (including the direct switch case). The remaining target `01465723` is covered by the newer positive-individual-cycle exclusion. Applying the present argument requires those exact graph exclusions, not merely a numerical solver status. The parent proof package supplies their certificate replay and analytic branch lemmas.
+
+The generated `rotation_orbit147.json` records every prefix image. The permutation certificate itself makes no claim to reprove the eleven graph exclusions.
+
+## Conditional endpoint-neighborhood restriction
+
+Assume the eleven target-orbit exclusions. Every endpoint neighbor with `2<=r<=6` would give a forbidden longest-path/longest-cycle pair after the rotation. Hence no such neighbor exists.
+
+For an endpoint attached to `s0`, its possible neighbors are therefore confined to:
+
+- its own real F-tail;
+- the interior of the first ordinary red track `s0s1`;
+- the interior of the last ordinary red track `s6s7`;
+- the three sites `{s0,s1,s7}`;
+- potentially the opposite tail before applying the separate global-path exchange.
+
+The independently proved opened-cycle exchange forbids all opposite-tail endpoint neighbors. The ordinary doubled-red-track lemma also removes either of the two remaining ordinary tracks if it is doubled. Local blue-arc rotation inequalities can remove more positions or sites.
+
+## Neither endpoint can be a site in the residual orbit
+
+Suppose the actual endpoint were the site `s0`. Both of its neighbors along `C` must belong to `P`, by global maximality. Thus both incident blue tracks have weight one, and their other endpoints are sites adjacent to the actual endpoint.
+
+The rotation restriction permits only the sites `s1,s7` as such neighbors: `s0` itself is not a neighbor in a simple graph, and sites `s2,...,s6` are forbidden. The two blue cyclic neighbors are distinct, so they must be exactly the two red cyclic neighbors of `s0`. Hence two doubled groups must be incident with `s0`.
+
+In the residual order the doubled groups are `01,34,67`, a disjoint matching. No site has two incident doubled groups. This contradiction proves that neither endpoint is a site, so both real F-tails have positive lengths. In particular any suffix-separator conclusion that one tail is empty rejects that F placement immediately.
+
+## Endpoint degree bound
+
+Consequently, if the endpoint's own tail has `alpha` interior vertices and the two remaining ordinary-track contributions have at most `A,B` possible vertices, minimum degree gives
+
+`alpha >= k-2-A-B`.
+
+Here at most `alpha-1` other vertices of its own tail and at most three sites were counted. If either ordinary track is doubled its corresponding contribution is zero. The preceding argument supplies the positive-tail hypothesis for this residual orbit. This lower bound can be combined with the independently derived suffix-separator upper bounds.
+
+The two remaining groups are precisely the two red edges adjacent to F in the red cycle. Thus the following lower bound applies separately to **each** real tail:
+
+| F group | Remaining ordinary singleton groups | Lower bound for each tail |
+|---|---|---|
+| `01` | `07,12` | `k-w07-w12` |
+| `12` | `23` | `k-1-w23` |
+| `23` | `12` | `k-1-w12` |
+| `34` | `23,45` | `k-w23-w45` |
+| `45` | `56` | `k-1-w56` |
+| `56` | `45` | `k-1-w45` |
+| `67` | `56,07` | `k-w56-w07` |
+| `07` | none | `k-2` |
+
+Take the maximum with one, since both tails are nonempty. These are conservative bounds using at most `w-1` interior vertices per remaining singleton group. The local blue-path restrictions can reduce those capacities further. At `k>=9`, the `F=07` placement forces both tails to have length at least seven, so its suffix test with `j=6` is mandatory on both sides.
+
+## Stronger bound from a rotating tail and its small boundary
+
+Let `Q` be the set of vertices in one real tail, so `|Q|=alpha`, and let `O` consist of the three allowed sites and all remaining permitted first/last ordinary-track interior vertices. Then `|O|<=3+A+B`, and every neighbor of the actual endpoint lies in `Q union O`. In particular `O` includes the attachment site of this tail.
+
+Rotate wholly inside the tail, and also through its attachment site when that edge exists. The new paths retain the same tail vertex set `Q`, the same red site order, and the same ordinary tracks. Therefore all endpoint restrictions continue to apply with the same set `O`.
+
+Write `h=|O|`. If the actual endpoint is adjacent to the attachment site, its at least `delta-h` neighbors inside `Q` give that many distinct rotated endpoints, and rotating through the attachment supplies the additional last vertex of the tail, distinct from all those endpoints. If that edge is absent, it has at most `h-1` neighbors in `O`, so the internal-tail rotations already give at least `delta-h+1` endpoints. Hence a nonempty set `E subset Q` of at least `delta-h+1` vertices can serve as endpoints, and every such vertex has all neighbors in `Q union O`.
+
+Deleting `O union (Q\E)` separates `E` from a surviving vertex of `C`: `O` contains at most three cycle vertices, and the tail contains none. Thus
+
+`k <= h+alpha-|E| <= alpha+2h-delta-1`,
+
+which proves the stronger bound
+
+`alpha >= delta+k-5-2(A+B) >= 2k-5-2(A+B)`.
+
+The same bound applies to the other tail. If both ordinary groups are doubled, this gives `alpha,beta>=2k-5`, hence at least thirteen when `k>=9`. If exactly one singleton of weight `w` remains, it gives `alpha,beta>=2k-3-2w`. If two singletons of weights `w1,w2` remain, it gives `alpha,beta>=2k-1-2w1-2w2`. Combine this with the simpler degree bound and the incident-blue lower bounds; a negative algebraic lower bound does not replace the independently proved positivity.
+
+For `F=07` and `k>=9`, every suffix with deleted prefix `j<=12` is nonempty. Since the suffix boundary already includes `j` vertices, only `j<k` can yield a separator smaller than `k`; at `k=9`, the potentially useful mandatory tests are `j=0,...,8`.
+
+## Dependency and replay links
+
+The eleven required orbit exclusions are contained in the [v3 refinement](eight-site-fragment-refinement-agent147.md), together with the retained [v2 proof](eight-site-partial-agent147.md) and their exact integer certificate packets. Run [rotation_orbit147.py](../sims/rotation_orbit147.py) to regenerate all 144 permutation cases. The written rotation argument supplies the graph bridge; the finite program alone is not a graph theorem.
