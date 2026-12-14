@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "base_legal_words": 109536,
+  "base_tight_words": 869,
+  "compatible_pairs": 1000,
+  "joined_legal_words": 1000,
+  "merged_sites": 13,
+  "merged_edges": 34,
+  "ranges": [
+    9,
+    8,
+    8
+  ],
+  "H": 26,
+  "maximum_zero_set_reward": 0,
+  "uniform_factor": "26000000001/5200000000",
+  "integer_consequence": "r_a>=5delta+1 for delta>0",
+  "base_sha256": "79242b73d42324da643b8436fb3809861b508c2eb78b74e4524df9eb1510a94a",
+  "extension_sha256": "015fe0c640299532ce669fb18c484f2a573974d62eea6f2bd069bf1febb7a72d"
+}
