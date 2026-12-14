@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "arithmetic": "fractions.Fraction only",
+  "positive_anchor": "H(1,s)>1/1000 for every real 0<=s<=1",
+  "bernstein_minimum": "1163/1152000",
+  "bernstein_margin_above_1_over_1000": "11/1152000",
+  "qL_lower": "2001/2000",
+  "qL_upper": "101/100",
+  "negative_test_upper_H_101_over_100_at_half": "-677/303000",
+  "bernstein_rows": [
+    [
+      "77/1000",
+      "8609/144000",
+      "8569/192000",
+      "146771/4608000",
+      "8411/384000"
+    ],
+    [
+      "8411/384000",
+      "55093/4608000",
+      "223/46080",
+      "1163/1152000",
+      "17/16000"
+    ],
+    [
+      "17/16000",
+      "257/230400",
+      "5819/1152000",
+      "62051/4608000",
+      "2081/76800"
+    ],
+    [
+      "2081/76800",
+      "187669/4608000",
+      "5719/96000",
+      "24299/288000",
+      "29/250"
+    ]
+  ],
+  "scope": "finite exact certificates; analytic proof in manuscript"
+}

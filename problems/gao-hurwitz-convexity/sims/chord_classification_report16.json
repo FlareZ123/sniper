@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "arithmetic": "fractions.Fraction only; no floating-point premises",
+  "strict_sign_margins": {
+    "T(3) lower": "1/20",
+    "T(4) upper": "-29/180",
+    "U(4) lower": "11/144",
+    "U(5) upper": "-23/240",
+    "U'(2) upper": "-1/360"
+  },
+  "normalized_gap_derivative_lower": "1/288",
+  "scope": "finite rational constants only; analytic proof in manuscript"
+}

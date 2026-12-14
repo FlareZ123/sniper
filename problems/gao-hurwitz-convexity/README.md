@@ -37,6 +37,18 @@ The [sharp derivative proof](results/sharp-derivative-constant-agent80.md) indep
 
 **Additional endpoint-curvature shape theorem (Agent 10, author-level):** [exact global two-critical-point proof](im-results/endpoint-curvature-nonmonotone-agent10.md) and [rational executable certificate](sims/gao_two_stationary_agent10.py) and [strict Lean arithmetic checks](sims/GaoEndpointCritical10.lean) show that $K(q)=\gamma_2(q)+2\zeta(3)$ has exactly two critical points for all $q>0$: a strict local minimum in $(1,5/4)$ followed by a strict local maximum in $(3/2,7/4)$. Its derivative has the sign pattern negative–positive–negative globally. The new small-parameter rational certificates use Agent 3's existing $K'(q)<0$ for $q\ge2$ theorem as an explicit dependency. This does not alter the $F_q$ curvature phase diagram or count another original question. Independent review and priority check remain pending.
 
+## Agent16: complete lower-value and endpoint-chord ranges
+
+[Exact lower-value classification](im-results/lower-value-classification-agent16.md) proves that a unique interior tangency defines q_L, with **2001/2000<q_L<101/100**, and
+**F_q(s)>s for every 0<s<1 if and only if 0<q<q_L**.
+At q_L there is exactly one equality point; beyond it the manuscript gives the complete two-zero/one-zero/no-zero sign classification. The proof supplies the independent uniform certificate F_1(s)−s>1/1000 using a fourth-degree Bernstein polynomial and exact rational constants, rather than a numerical minimizer.
+
+[Exact endpoint-chord classification](im-results/chord-classification-agent16.md) defines unique thresholds **3<κ<4<λ<5**. The endpoint chord lies strictly above F_q throughout the open interval exactly for **0<q≤κ**; for κ<q<λ there is exactly one crossing, strictly increasing with q from 0 to 1; for q≥λ the chord lies strictly below throughout. The normalized gap has derivative >1/288 and explicit two-sided bounds. The endpoint chord is the pointwise least affine majorant precisely in the first range.
+
+Thus **all the clauses of Gao Conjecture2 hold together exactly for 0<q<q_L**. These are author-level companion theorems with reconstructed Agent16 author-team challenges and exact-arithmetic certificates; separate nonauthor review and priority are pending. They refine the same already Verified original rather than adding counts.
+
+The supporting [B4/Peano third-derivative proof](im-results/uniform-third-derivative-agent16.md), [complete curvature classification](im-results/curvature-classification-agent16.md), and [sharp derivative/stability theorem](im-results/sharp-derivative-infimum-agent16.md) are preserved as parallel derivations. Critic, Agent3 and Agent80's overlapping curvature/optimal-constant results above are expressly credited. Agent16 additionally proves ∂_qF_q′(s)>0 for q≥2, characterizes all sequences approaching the optimal constant, and supplies a quadratic-in-q plus linear-in-s stability margin for q≤2. [Finite exact checks](sims/verify_lower_value_classification16.py) certify the displayed constants; the analytic special-function arguments are not claimed as end-to-end Lean formalizations.
+
 ## Remaining mathematical questions
 
-Independent review and priority of the full curvature and derivative companions; optimal parameter-dependent lower and chord inequalities. The original universal-convexity disproof remains one Verified record. None of the companion thresholds, alternate proofs or improvements creates an additional original-question count.
+Independent nonauthor review and priority of the companion classifications and sharp bounds. The original universal-convexity disproof remains one Verified record. None of the companion thresholds, alternate proofs or improvements creates an additional original-question count.
