@@ -1,0 +1,283 @@
+{
+  "toolchain": "Lean 4.36.0-rc2",
+  "toolchain_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "source": "ConvexConcentration91.lean",
+  "source_bytes": 30348,
+  "git_blob": "7d9442ae6cd3fae8952161b1a8b030a289d33399",
+  "sha256": "60793ab41957d43e222b75e8c0ad118988115835f89da2996ed31088349ca426",
+  "compile": {
+    "exit_code": 0,
+    "options": [
+      "--error=hasSorry",
+      "-DwarningAsError=true"
+    ],
+    "log_sha256": "81975ed161350e14cd5534eb82c5114e4c8c8c9c6b08e9426a3f14c09c7b5819"
+  },
+  "kernel_replay": {
+    "exit_code": 0,
+    "command": "leanchecker --verbose ConvexConcentration91",
+    "log_sha256": "9e1dae5d87a4b5e7fd0aa89a1d09daa23e36c982678f97b9857c0803cb637530"
+  },
+  "declarations": [
+    {
+      "name": "ConvexConcentration91.table500_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.table400_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.table350_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.table300_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.table250_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases400_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases350_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases300_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases250_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.convex_saving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.saving_lipschitz",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.table200_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.all_caps_nonnegative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.endpoints200",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.endpoints250",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases250_initial_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.saving_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.saving_strict_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.convex_hh_correction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.saving_eq_H_phi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.convex_hh_min",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.scaled_min_cap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.phi_hh_correction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.quadratic_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.convex_row_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.convex_count_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.edge_budget_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.row_connection_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.saving_threshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.conditional_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases250_complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ConvexConcentration91.cases300_complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "olean_parts": {
+    "ConvexConcentration91.olean": "a3b1c4f076a9486aeb6c6e4ff80879093b4a36ac201e34c834ae50c5084be192"
+  },
+  "scope": "Generic scalar concentration, capped high-high correction, rational bootstrap and conditional tables, scalar inference and profile coverage. Graph-to-scalar correspondence and the full graph classification are analytic obligations outside this Lean source."
+}

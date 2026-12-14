@@ -1,0 +1,43 @@
+rational200.json PASS 12 rows final j<= 3 m/k<= 4059/10000
+rational250.json PASS 8 rows final j<= 2 m/k<= 2387/10000
+conditional250.json PASS 6 conditional cases
+{
+  "dynamic": {
+    "D_offsets": {
+      "0": 18327,
+      "1": 6,
+      "2": 1,
+      "3": 2
+    },
+    "counts": {
+      "excluded-concentration": 139323,
+      "excluded-high-budget": 4838,
+      "excluded-j1m": 6623,
+      "excluded-j1zero": 150,
+      "excluded-many-m": 12375,
+      "excluded-triangle": 19451,
+      "terminal-m0": 300,
+      "terminal-m1": 300
+    },
+    "groups": 18336,
+    "k_max": 249,
+    "k_min": 200,
+    "states": 183360
+  },
+  "failures": 0,
+  "static": {
+    "counts": {
+      "excluded-concentration": 457529,
+      "excluded-high-budget": 47000,
+      "excluded-j1m": 53845,
+      "excluded-j1zero": 1050,
+      "excluded-many-m": 111389,
+      "excluded-triangle": 53876,
+      "terminal-m0": 2100,
+      "terminal-m1": 2100
+    },
+    "k_max": 599,
+    "k_min": 250,
+    "states": 728889
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "k>=200 candidate; exact scalar certificates, analytic graph bridge",
+  "files": {
+    "ConvexConcentration91.audit.json": {
+      "bytes": 6324,
+      "sha256": "01f08923b9ded11da2eef98484d9967330fb7ec2f5c99c6844867b82f618f1f1",
+      "git_blob": "ec9af9cc2fa6f17d1637feb0da1c33842a639503"
+    },
+    "ConvexConcentration91.compile.log": {
+      "bytes": 3181,
+      "sha256": "81975ed161350e14cd5534eb82c5114e4c8c8c9c6b08e9426a3f14c09c7b5819",
+      "git_blob": "bdde351544bfd9e3bbc1c8aef07a4a2d1fb54276"
+    },
+    "ConvexConcentration91.kernel.log": {
+      "bytes": 32,
+      "sha256": "9e1dae5d87a4b5e7fd0aa89a1d09daa23e36c982678f97b9857c0803cb637530",
+      "git_blob": "ff130fd6a1ce1d5b2f4e1cef8081794dba2956a5"
+    },
+    "ConvexConcentration91.lean": {
+      "bytes": 30348,
+      "sha256": "60793ab41957d43e222b75e8c0ad118988115835f89da2996ed31088349ca426",
+      "git_blob": "7d9442ae6cd3fae8952161b1a8b030a289d33399"
+    },
+    "README.md": {
+      "bytes": 2515,
+      "sha256": "9efedba5456021a2ae0a45f867999168d6ad35de52e57137309e026437451907",
+      "git_blob": "34fff7998e9e52caf3b81642fe3c506bae74171a"
+    },
+    "conditional250.json": {
+      "bytes": 873,
+      "sha256": "6b5fa8593fd1f069a3c9689aeced5087cceb2f3ff067c49a2ebf625b9fde71aa",
+      "git_blob": "53377601adde609be4edb2400ece1cd960e9e442"
+    },
+    "python-verification.txt": {
+      "bytes": 995,
+      "sha256": "cceeda791d266ff31c7e04a99f3f7e1e48dac084d8b08f746c9dfe17b32a4acb",
+      "git_blob": "6bbfe20e67c28a5e1037e1383b9285708760e990"
+    },
+    "rational200.json": {
+      "bytes": 2863,
+      "sha256": "f996c78c2e20847114348953971dc12a3ee5f2846aa70e184ac69c3ffa5c1bd5",
+      "git_blob": "3e8aec68d5758f5832e58b76baf66b4715f854e7"
+    },
+    "rational250.json": {
+      "bytes": 1900,
+      "sha256": "e8b69f307fad9d420c02c6201b7c41f96d47a1968bf717c14c84c466bcd15c81",
+      "git_blob": "36c85ba2f6aff3186abc1fb12f7e3a28e7000038"
+    },
+    "verify_finite.py": {
+      "bytes": 6346,
+      "sha256": "005b7ae743986dc1b79a7e303f7832b62a2b24a3893069e29f9e463abd6328fc",
+      "git_blob": "6ae205c1ee30e18bbf553d4797f9a45646667e17"
+    },
+    "verify_rational.py": {
+      "bytes": 2665,
+      "sha256": "0348b665c85e076185dce2e32f58dd59d366bcd99cd1f0159901cb6360a47ffd",
+      "git_blob": "99882f00dd498e8304cb5e0e9ac69416e7c12cfb"
+    }
+  }
+}
