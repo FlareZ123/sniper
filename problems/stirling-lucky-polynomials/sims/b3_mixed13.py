@@ -152,6 +152,32 @@ def profiles(maxm,first,aug):
                 out.add((m,A,R,A-aug,*data))
     return tuple(sorted(out))
 
+
+def literal_profile_check():
+    # Independently construct each binary gap pattern and recompute run ranks.
+    for m in range(1,11):
+        for first,g in ((0,0),(1,0),(1,1)):
+            out=set()
+            for bits in product((0,1),repeat=m-1):
+                def ar(k):
+                    if k==0:return 0,0
+                    b=(1,)*g+bits[:k-1]
+                    run=1;rank=0
+                    for x in b:
+                        if x:run+=1
+                        else:rank+=run//2;run=1
+                    return sum(b),rank+run//2
+                A,R=ar(m);data=[]
+                for s in range(1,B+1):
+                    k=m-s
+                    if k<first:data.extend((-1,0,0));continue
+                    aa,rr=ar(k)
+                    data.extend((R-rr,aa-(g if k else 0),
+                                 s-sum(bits[-(s-1):]) if s>=2 else s))
+                out.add((m,A,R,A-g,*data))
+            assert {p for p in profiles(m,first,g) if p[0]==m}==out
+    print('PASS literal profile equivalence m<=10',flush=True)
+
 def check_profile(cell):
     h,d,a,u,L,R,A,K=cell[:8];t=h+d-a-u;g=int(a==1 and L==1)
     D=1 if g else fac(a+1)//(L+1)
@@ -328,6 +354,7 @@ def check_state(h,c):
 
 def main():
     analytic_bases()
+    literal_profile_check()
     bad=residuals();total=0;fails=[]
     for c in bad:
         n,fail=check_profile(c);total+=n
