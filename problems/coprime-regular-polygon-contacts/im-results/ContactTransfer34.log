@@ -1,0 +1,22 @@
+'ContactTransfer34.affineEval_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.nonzero_coordinate_constituent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.noncollapsed_constituent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.summand_zero_of_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.active_bound_inheritance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.active_unit_inheritance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.active_affine_inheritance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.noncollapsed_active_constituent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.finiteCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.noncollapsed_contact_constituent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactTransfer34.all_placement_contact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ContactTransfer34.all_placement_contact_bound {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (n d labels facets M : Nat) (w : Fin n → K) (v : Fin n → Fin d → K)
+  (a : Fin labels → Fin facets → Fin d → K) (c b : Fin labels → Fin facets → K) (r s : Fin d)
+  (hwpos : ∀ (i : Fin n), 0 < w i) (hwnorm : ContactTransfer34.finiteSum n w = 1)
+  (hfeasible :
+    ∀ (i : Fin n) (p : Fin labels) (q : Fin facets), ContactTransfer34.affineEval d (a p q) (c p q) (v i) ≤ b p q)
+  (hshape : ContactTransfer34.Noncollapsed r s (ContactTransfer34.mixture n d w v))
+  (hbound :
+    ∀ (i : Fin n),
+      ContactTransfer34.Noncollapsed r s (v i) → ContactTransfer34.contactCount d labels facets a c b (v i) ≤ M) :
+  ContactTransfer34.contactCount d labels facets a c b (ContactTransfer34.mixture n d w v) ≤ M

@@ -1,0 +1,18 @@
+'CircleIncidence34.projection_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.same_square_two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.three_equal_squares_repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.projection_pair_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.similarity_support_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.similarity_support_placement_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.similarity_distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.similarity_unit_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.normSq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.normSq_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.three_unit_points_constant_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.three_unit_points_common_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleIncidence34.three_common_circle_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleIncidence34.three_unit_points_constant_linear {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (c p q r : CircleIncidence34.Point K)
+  (hp : CircleIncidence34.UnitCircle p) (hq : CircleIncidence34.UnitCircle q) (hr : CircleIncidence34.UnitCircle r)
+  (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) (hlinpq : CircleIncidence34.dot c p = CircleIncidence34.dot c q)
+  (hlinpr : CircleIncidence34.dot c p = CircleIncidence34.dot c r) : c.fst = 0 ∧ c.snd = 0

@@ -1,0 +1,22 @@
+'PolygonContainment34.supportRow_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.containment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.contactCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.noncollapsed_iff' depends on axioms: [propext]
+'PolygonContainment34.noncollapsed_positive_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.noncollapsed_similarity_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.noncollapsed_distinct_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.noncollapsed_unit_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonContainment34.geometric_all_placement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonContainment34.geometric_all_placement_bound {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (n N M B : Nat) (weights : Fin n → K) (parts : Fin n → Fin 4 → K)
+  (vertices : Fin N → CircleIncidence34.Point K) (normals : Fin M → CircleIncidence34.Point K) (bounds : Fin M → K)
+  (hpositive : ∀ (i : Fin n), 0 < weights i) (hnormalized : ContactTransfer34.finiteSum n weights = 1)
+  (hfeasible : ∀ (i : Fin n), PolygonContainment34.GeometricContainment N M vertices normals bounds (parts i))
+  (hshape : ContactTransfer34.Noncollapsed 2 3 (ContactTransfer34.mixture n 4 weights parts))
+  (hbound :
+    ∀ (i : Fin n),
+      ContactTransfer34.Noncollapsed 2 3 (parts i) →
+        PolygonContainment34.geometricContactCount N M vertices normals bounds (parts i) ≤ B) :
+  PolygonContainment34.geometricContactCount N M vertices normals bounds (ContactTransfer34.mixture n 4 weights parts) ≤
+    B

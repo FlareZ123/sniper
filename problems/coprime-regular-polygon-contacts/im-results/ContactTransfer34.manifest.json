@@ -1,0 +1,32 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/ContactTransfer34.lean",
+  "source_sha256": "1b3e4ef5e78bc8f71ebeaca245aaa74278fe0f97b904d9208d783118456e9b30",
+  "source_git_blob_sha1": "4aab4ac79e73e5117dbcd4bff7c8208d52e56886",
+  "source_bytes": 14200,
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "formal_work/ContactTransfer34.olean",
+    "formal_work/ContactTransfer34.lean"
+  ],
+  "cwd": "/workspace/scratch/4ca85c739a73",
+  "checked_at": "2026-12-14T16:16:21.332478+00:00",
+  "exit_code": 0,
+  "log_sha256": "f715857f6b567314034aca8dde3e71f8e27edd20a90ab4dcaa766f1c6b6d2f2c",
+  "printed_axiom_reports": 11,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification_scope": "Ordinary Lean elaboration/kernel checking of unchanged standalone source, with explicit transitive axiom reports. No separate leanchecker replay or strict independently written statement audit.",
+  "external_obligations": [
+    "Existence of a finite positive convex decomposition into suitable polytope vertices",
+    "Correspondence of affine inequalities with geometric containment and contacts",
+    "Interpretation of two selected coordinates as the noncollapsed similarity multiplier",
+    "The geometric bound for the noncollapsed vertex constituents, including Smilansky/circle incidence arguments"
+  ]
+}

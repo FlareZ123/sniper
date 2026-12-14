@@ -1,0 +1,38 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/CircleIncidence34.lean",
+  "source_sha256": "d9bea3567a7830aeba692ed5dc6968d72d1e917f77fbb4b88576cb00694304e0",
+  "source_git_blob_sha1": "2afa5d2ee85ee4cedc2320aa96f8352701e72886",
+  "source_bytes": 8681,
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "formal_work/CircleIncidence34.olean",
+    "formal_work/CircleIncidence34.lean"
+  ],
+  "cwd": "/workspace/scratch/4ca85c739a73",
+  "checked_at": "2026-12-14T16:18:54.842244+00:00",
+  "exit_code": 0,
+  "log_sha256": "4b078d407a8f162af8dff4e0ddb00b2aa8fda4b098abde7047d02f73b8265758",
+  "printed_axiom_reports": 13,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification_scope": "Ordinary Lean elaboration/kernel checking of unchanged standalone source, with explicit transitive axiom reports. No separate leanchecker replay or strict independently written statement audit.",
+  "main_statement": "Three pairwise distinct points with x^2+y^2=1 on which c_x*x+c_y*y has one common value force c_x=c_y=0, over any linearly ordered field.",
+  "derived_corollaries": [
+    "Same common-level result including level=0",
+    "Two circles sharing three distinct unit-circle points have center (0,0) and squared radius 1",
+    "Literal support-row expansion for c+M(w) eta, both in eta and in four placement coordinates",
+    "Literal squared-distance identity for the same similarity"
+  ],
+  "external_obligations": [
+    "Polygon containment and contact interpretation",
+    "Polytope and positive convex decomposition arguments",
+    "Smilansky theorem and its application to >4 incidences"
+  ]
+}
