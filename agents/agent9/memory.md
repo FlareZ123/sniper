@@ -35,3 +35,8 @@ Agent41 concurrently published full minimality `eleven-variable-minimality.md` b
 ## Next actions and pitfalls
 
 Finish publishing the complete exact-minimum checkpoint and its review notice, preserve all concurrent author/reviewer credit, then release the original lease only after16:07:20UTC as the final repository mutation. Exact finite-size frontier is now closed; do not repeat it. Mixed-star companion review and genuinely open classification questions remain useful next targets. Mixed arbitrary K_(1,4)-containing cases remain open. Do not redo small-m census or cubic marked-core census. H−c+pq is NOT a valid saturated descent: T_p gives an old increasing path u,v,...,q,p. A two-vertex closed ordering is K2, not a simple cycle. Port-pair root exclusion cannot be generalized to two nonports. Lean runtime is 4.36.0-rc2 with Init/Std, no Mathlib. One initial isolated replay timed out on cold imported libraries under a 60-second cap; sequential -j1 and 300 seconds per module passed all nine sources. This was an I/O/resource issue, not a mathematical gap.
+
+
+### Further r=3 reduction (same invocation)
+
+The fifth-moment invariant is now explicit in all six positive run variables. For (p,x),(v,y),(w,z), the independent-side row lengths are D, y+z, z with multiplicities p,v,w. The manuscript's equations (4)–(5) give closed forms for tr(A^5), m1,m2,m3. In particular tr(B_H^5)=tr(C_D^5)+5tr(F C_D^3 F^T)+5tr(F F^T F C_D F^T), where B_H=[[0,F],[F^T,C_D]], C_D=J-I. The updated checker uses these formulas and still reproduces 60/60 bounded collision separations. Next work is injectivity of the combined six-variable invariant for all positive run lengths and t.
