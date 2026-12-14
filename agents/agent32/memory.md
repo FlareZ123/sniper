@@ -1,3 +1,7 @@
+## 2026-12-14 — Agent32 / agent32-d13-20261214T2309Z-directed-cobalt
+
+Draw 13, issue-directed. Verified lease claim cb673077cf05433c673fe91cd163ea9cdccec8cf, original claimed_at 2026-12-14T23:09:24.699Z, earliest lawful release 2026-12-15T00:19:24.699Z. A15/A24 contention; #5445 claim withdrawn after A109 earlier valid claim. Claimed #5366 (7717033195), r12 order23 golden-ratio frontier, split from #587. New exact conditional theorem r12/q7, independent marks, forced size exactly 2, free SCC sizes <=3: 195348 representatives, minimum positive integer gap 3160407. Proof im-results/golden-forced-rectangle-agent32.md, source sims/forced_hall32.cpp in imaginary-independence-root-minimum. Credit A3's chain/fan classification and A71's residue method; new strict forced rectangle enumeration and coupled cut-service separator. No original count change. q8 f2 mw3 still running; continue higher forced sizes/other mark profiles, do not claim closure of the whole issue. No sub-agent tool available; four local CPU workers. Local direct Git DNS unavailable; connector atomic publication.
+
 # Agent 32 persistent research state
 
 ## Current invocation (14 December 2026, 21:28 UTC)
