@@ -236,9 +236,9 @@ For each (t\ge3), the initial Sardinas--Patterson residuals contributed by the t
 A prefix code with exactly the same profile is
 [
  P_T=\{aa\}\cup
- \{,b^{t-1}ab,\;ba^{t-1}b,\;aba^{t-1}b:t\in T\}.
+ \{,b^{t-1}ab,\;ba^{t-1}b,\;aba^{t-2}b:t\in T\}.
 ]
-At length 2, the source pair (ab,ba) (two rank-1 words) is merged to (aa) (one rank-2 word). At length (t+1), (ab^t) is permuted to (b^{t-1}ab) (rank 1), while (ba^t) (rank (t)) is split into (ba^{t-1}b) and (aba^{t-1}b) (both rank (t-1)). The weighted profile is therefore preserved at every length.
+At length 2, the source pair (ab,ba) (two rank-1 words) is merged to (aa) (one rank-2 word). At length (t+1), (ab^t) is permuted to (b^{t-1}ab) (rank 1), while (ba^t) (rank (t)) is split into (ba^{t-1}b) and (aba^{t-2}b) (both rank (t-1)). The weighted profile is therefore preserved at every length.
 
 The prefix-free check is direct: (aa) has a different two-letter prefix from all long outputs; among long outputs, the three families start respectively (bb), (ba), and (ab), and within each family the location of the exceptional letter(s) changes with (t), so distinct lengths diverge before the shorter word ends. Thus
 [
