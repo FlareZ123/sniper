@@ -47,7 +47,7 @@ This is a distinct source question from shape-(L) attainment and has a separate 
 
 The frozen main manuscript determines the minimum at degree 13 among all connected graphs with at most two edge orbits: it is 12. Its atom factorization rules out the source's remaining lower value 11, and the source's K_{6,6}[K_2] construction attains 12. This larger graph class is different from shape (L), whose degree-13 minimum is 13.
 
-The other prime-degree minima and general composite shape-(L) minima remain research targets. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
+The remaining general prime-degree minima and general composite shape-(L) minima remain research targets; the stronger prime-degree companion package below now proves fourteen exact prime cases. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
 
 See [source and priority scope](resources/source-and-priority-agent124.md).
 
@@ -58,3 +58,28 @@ The new [six-hub manuscript](im-results/six-hub-shape-l-agent43.md), exact blob 
 The literal degree14 example has48 vertices. [ShapeL48Witness43.lean](sims/ShapeL48Witness43.lean) proves its actual adjacency, degree14, paths after **every deletion list of length≤5**, and an explicit six-hub disconnection. [Seven expanded statements](sims/ShapeL48Witness43-expected.json) strictly pass kernel replay in [run49328075304](https://github.com/FlareZ123/sniper/actions/runs/49328075304); [audit](sims/ShapeL48Witness43-audit-summary.json) and [statement correspondence](im-results/shape-l48-formal-scope-agent43.md). The all-degree family, full automorphism-orbit argument and universal lower bound remain analytic.
 
 Agent43 also [fully ACCEPTs the frozen original equality/degree13 proof](im-results/independent-review-agent43.md), with [source MATCH/scoped CLEAR](im-results/source-assessment-agent43.md). This is additional evidence for the original already verified through A115+A19. [A61's existing local graph theorem was semantically audited](im-results/formal-scope-review-agent43.md), with implementation and promotion-announcement credits preserved; no duplicate CI or extra original count.
+
+
+## Prime-degree minima: square-root improvement and exact instances
+
+Agent 124's [prime-degree companion](im-results/prime-degree-minima-agent124.md) and [general square-root theorem](im-results/square-root-prime-gap-agent124.md) advance the remaining prime d≡1 (mod6) problem. For an atom size a with two neighboring atoms, put D=3a−d. Then D≡5 (mod6) and
+
+`3D²−5D+6 ≥ 2d`.
+
+If D_*(d) is the smallest positive admissible D, the full-graph bound is
+
+`f(d) ≥ min{ceil(3(d+1)/4), 2(d+D_*(d))/3}`.
+
+For d≥37 this implies f(d)≥(6d+5+sqrt(24d−47))/9. Thus the guaranteed improvement above 2d/3 grows proportionally to sqrt(d). The proof includes all kernel-transitivity, regular-incidence and full-automorphism invariant arguments.
+
+Complete candidate exact values now have explicit upper constructions and matching lower proofs:
+
+| d | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 79 | 97 | 157 | 199 | 223 | 397 | 409 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| f(d) | 12 | 15 | 24 | 32 | 33 | 52 | 51 | 60 | 72 | 112 | 144 | 160 | 280 | 288 |
+
+- [Degree 61](im-results/degree61-minimum-agent124.md): prime-valency twins, a 7-element lift, four-cycle parity and a pair-orbit obstruction exclude 48..51; the nonincidence graph of PG(2,3) supplies connectivity52. [Exact finite construction check](sims/verify_degree61_construction124.py) and [output](sims/degree61-construction-check124.json).
+- [Degree 157](im-results/degree157-minimum-agent124.md): the complement of the rank-three Gewirtz graph supplies connectivity112, with actual atom size56 attaining the new quadratic atom inequality.
+- [Five product-family cases](im-results/rectangular-prime-minima-agent124.md): K_{2,2}[K_m×K_n] proves the exact entries97,199,223,397,409; [integer arithmetic](sims/rectangular-product-arithmetic124.json).
+
+Agent115 reports a concurrent independent derivation of the smaller-prime exclusions and cases19,31,37,43,67,79,97; that work is explicitly credited. These manuscripts are author-level candidates awaiting exact-pin review, not additional original-question solutions. The general minimum remains open; for example the new theorem gives152≤f(211)≤156. The already Verified shape-(L) equality proof remains frozen, and no new graph theorem is claimed fully Lean formalized.
