@@ -1,0 +1,89 @@
+{
+  "fixed_block": "PASS",
+  "seed_connectors": "PASS",
+  "literal_iterations": [
+    {
+      "r": 4,
+      "dimension": 12,
+      "vertices": 17,
+      "literal_pairs": 136,
+      "kind": "deletion_u6_w5",
+      "status": "PASS"
+    },
+    {
+      "r": 7,
+      "dimension": 21,
+      "vertices": 29,
+      "literal_pairs": 406,
+      "kind": "deletion_u6_w5",
+      "status": "PASS"
+    },
+    {
+      "r": 10,
+      "dimension": 30,
+      "vertices": 41,
+      "literal_pairs": 820,
+      "kind": "deletion_u6_w5",
+      "status": "PASS"
+    },
+    {
+      "r": 13,
+      "dimension": 39,
+      "vertices": 53,
+      "literal_pairs": 1378,
+      "kind": "deletion_u6_w5",
+      "status": "PASS"
+    },
+    {
+      "r": 16,
+      "dimension": 48,
+      "vertices": 65,
+      "literal_pairs": 2080,
+      "kind": "deletion_u6_w5",
+      "status": "PASS"
+    },
+    {
+      "r": 4,
+      "dimension": 12,
+      "vertices": 17,
+      "literal_pairs": 136,
+      "kind": "addition_u2_u7",
+      "status": "PASS"
+    },
+    {
+      "r": 7,
+      "dimension": 21,
+      "vertices": 29,
+      "literal_pairs": 406,
+      "kind": "addition_u2_u7",
+      "status": "PASS"
+    },
+    {
+      "r": 10,
+      "dimension": 30,
+      "vertices": 41,
+      "literal_pairs": 820,
+      "kind": "addition_u2_u7",
+      "status": "PASS"
+    },
+    {
+      "r": 13,
+      "dimension": 39,
+      "vertices": 53,
+      "literal_pairs": 1378,
+      "kind": "addition_u2_u7",
+      "status": "PASS"
+    },
+    {
+      "r": 16,
+      "dimension": 48,
+      "vertices": 65,
+      "literal_pairs": 2080,
+      "kind": "addition_u2_u7",
+      "status": "PASS"
+    }
+  ],
+  "unbounded_proof": "explicit invariant induction in companion manuscript",
+  "scope": "H_(4+3t) and its complement for every t>=0",
+  "status": "PASS"
+}

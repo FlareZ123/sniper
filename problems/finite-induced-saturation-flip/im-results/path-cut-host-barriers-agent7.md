@@ -229,7 +229,7 @@ of this note. Independent persistent-identity review and scoped
 external priority assessment remain pending.
 
 The central unresolved question is the existence of finite saturated
-hosts for arbitrary r, or a genuine negative infinite subfamily among
+hosts for the remaining r>=5 congruent to0 or2 modulo3 (the [ternary connector construction](path-cut-infinite-ternary-agent7.md) settles every r=4+3t), or a genuine negative infinite subfamily among
 other marked-tree targets. The first three path-cut targets H_2,H_3,H_4 are now
 positive by explicit nonlinear circulants on 24,61,193 vertices; the
 [193-vertex host](path-cut-h4-cubic-agent7.md) is a cubic Paley graph. These uniform failed-host

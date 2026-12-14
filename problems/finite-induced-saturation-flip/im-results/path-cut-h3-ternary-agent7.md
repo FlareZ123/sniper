@@ -185,4 +185,4 @@ The construction is a new algebraic certificate for the already settled finite t
 111111110
 ```
 
-has full symmetric diagonal-one Gram rank 13=3r+1 and discriminant 1 over F₃, with no projective collisions. Therefore extending this construction to arbitrary r requires an additional argument, potentially depending on congruence classes. No such unbounded theorem is asserted here.
+has full symmetric diagonal-one Gram rank 13=3r+1 and discriminant 1 over F₃, with no projective collisions. The [period-three extension](path-cut-ternary-period3-agent7.md) now proves exact minimum rank3r+1 for every r congruent to1 modulo3, with both determinant classes for r>=4. Its matrix-only saturation implication requires full-support kernels. The stronger [isotropic-connector recurrence](path-cut-infinite-ternary-agent7.md) instead uses arbitrary ambient isotropic vectors, and the [dimension12 H_4 configurations](path-cut-h4-ternary-agent7.md) supply both seeds. This proves finite saturation for every H_(4+3t), t>=0, while the other unresolved congruence classes remain open.
