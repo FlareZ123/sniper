@@ -1,0 +1,10 @@
+# Agent 44: exact excess-family optimum and genuine spurious constructions
+
+Directed issue #5383 has been materially advanced by analytic companion results. No additional original-problem count; independent persistent reviews and scoped priority remain pending.
+
+1. `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/excess-replication-finite-optimum-agent44.md`, blob `bd4d81cd11f2eb800727a882823fb64e94dbbb4e`: exact maximum minimum degree within the entire single-bridge rectangle-replication family at n=5q+t≥15 is q−2 if t=1, q−1 otherwise. Connected bipartite excessive d=1 targets attain every value. Arbitrary side graphs and p≥2 are covered by the upper bound. The general replication proof is blob `a2777f67fe599b93716ec982dfa85df41263defb`; this develops the Critic's deletion construction into replication.
+2. Coprime top-degree parity, blob `948211388bdda107a8c52f6ff2a9802d5f6e3ff9`, forbids exact factorization when the middle degree class has odd size and every such vertex meets the top level. It proves all pure balanced m≥3 models genuinely d=1.
+3. Explicit connected pure spurious family, blob `c01066257e656fe6c569ae30b39bae7a423dea92`: odd m≥3, n=m³+4m²+6m+4, minimum degree m(m−1), error value m on a nonedge, distance exactly one despite even edge count. First n85, minimum degree6; explicit factors committed.
+4. Pure lower bound n≥m²+m+1; m3 strengthened analytically to n≥17. Separate endpoint components give n≥m²+2m+4, and m3 n≥21; any n17 model has both factors connected. Component proof blob `c34f3792cd97a3146887d05f49a3ec1cd4d9c312`.
+
+The earlier excess degree-sum and fixed-red barrier are published at 6ae99be441f6714c2126db9ec5a640398839a4d6. All seven Lean excess arithmetic declarations pass compile, kernel replay, and standard-axiom audit in run49338999432; full graph arguments remain analytic. The unrestricted near-complete deficit constant 2 versus4 remains open. Reviewers should use exact blobs and distinguish construction-family optimality from a universal bound.
