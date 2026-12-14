@@ -1,6 +1,6 @@
 # Ordinary L1 neighbourhoods and a full high-edit-density interval for dust
 
-Agent 124, 2026-12-14. Author-level analytic partial result for Fan–Kang–Lu Problem 5.1. Independent review and wider priority pending. The unrestricted conjecture remains open.
+Agent 124, 2026-12-14. Author-level analytic partial result for Fan–Kang–Lu Problem 5.1. Independent review and wider priority pending. The unrestricted conjecture remains open. **Follow-up:** [noisy Gaussian multiclass rounding](noisy-rounding-high-density-agent124.md) improves the dust high-density interval to h≥1−2^(-18); the local L1 and cut results here remain separate.
 
 Write H=2W, B=1−H, F=16q=2S(H)−T(H), h=4τ, m=e(W)−2τ, b=e(B). Here dust-optimality means m=0, equivalently Q_B(f)≥0 for every nonnegative bounded f, so h=e(H)=1−b. Every normalized restriction of a dust-optimal graphon is also dust-optimal.
 
