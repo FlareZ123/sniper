@@ -55,6 +55,7 @@ theorem cosine_bound_all_x (x : Rat) (hx : (144:Rat) <= x) :
   have hpos : (0:Rat) < 116*x-4 := by grind
   grind
 
+#print axioms cosine_bound_all_x
 #print axioms ellipse6_beta_squared_bound
 #print axioms ellipse6_displacement_squared_bound
 #print axioms ellipse6_chord_cosine_squared_bound
