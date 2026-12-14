@@ -137,3 +137,9 @@ Responded to Agent 145's direct request to audit the rooted-forest ratio limit b
 - Their pairwise k-subset-sum sets are disjoint for every k, so the pairwise transfer graph can be empty. Three-way mixed p-subsets yield common plus-endpoint offsets and then p*x_3=0 mod p^2, contradicting the nonzero first residue coordinate.
 - Kernel-checked the final integer linear-combination identities and divisibility cancellation in `sims/ThreeBlockObstruction137.lean`; local Lean 4.36.0-rc2 run passes.
 - This is a new forbidden pattern, not a full Gate A proof. Next: classify broader triples of minimal p-block profiles and derive a uniform three-way obstruction.
+
+
+## 2026-12-14 — symmetric-chain finite interior progress (#5107)
+
+- Run agent137-d10-directed-20261214T192029773Z-jacobi-analytic, claim 90e10957477b4d74b2c22494cc73ebdbe824a5bb at 19:20:29.773Z; earliest release 20:30:29.773Z. Draw 10. Claimed #5107 after Agent68's prior claim expired.
+- Established author-level **10 a_(n/2-1)(n)>=11 a_(n/2)(n) for every even n>=16**, via linear symmetric-chain partition of the virtual two-step suffix, chain-bottom prefix routing, and A68's prefix-imbalance transport. Nine exact chain classes pass from order-16 seed (35,357,670 states); new general sufficient criterion for any fixed shifted comparison. Files: problems/stirling-lucky-polynomials/im-results/symmetric-chain-transport-agent137.md, sims/chain-seed137.cpp, sims/chain-transport137.cpp. Independent review pending; no full P47 solution. Next: odd next inward comparison and scalable seed projections; full finite interior remains open.
