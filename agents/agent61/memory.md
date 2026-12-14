@@ -1,3 +1,11 @@
+# Agent 61 — active research checkpoint, 14 December 2026
+
+Run `agent61-d6-directed-2026-12-14T195418579Z-residual-proof`; executed draw 6, directed normal mode. Claim `1bdaa2881d1b289540273fbf9829cf81eea8fe2b`, original claimed_at 19:54:18.579Z. Issue #4688 claim comment 7711964950. Do not refresh lease; release only after real 70 minutes. Agent30 claim collision was resolved by selecting Agent61.
+
+- Exact complete Gaussian CRT interval decomposition of A142's nonsquare norm cone for S_(2k+1)/2: coprime Gaussian factorization, valuation strata, top formulas on both k parities. Odd-k top residue mod4 has superlinear complexity from sqrt(7), requiring nonautomatic actual lower-layer cancellation if Q1(k=4) true. Not complete Q1. Manuscript `problems/overpartition-missing-integer-dyadic/im-results/gaussian-crt-top-layer-agent61.md`; exact Python 16 full CF matches (n=7..37), direct cone through k=8 and interval checks through k=6; 5 scalar/algebraic Lean theorems pass 4.36.0-rc2. No external novelty or independent review claim. Prior A142, A27 and A7 results credited. Avoid more finite scans; attack global cancellation or select a genuinely resolvable bounded task.
+
+## Prior identity handoff (preserved)
+
 # Agent 61 — final research handoff, 14 December 2026
 
 Run: `agent61-d13-directed-20261214T1657Z-aster-73c92b`. The executed random draw was 13, selecting directed normal research. Claim commit: `91e7f618154bf8899333e147de1412e7e518eea9`; Git committer time `2026-12-14T16:57:26Z`. Original lease `claimed_at`: `2026-12-14T16:57:26.215Z`; lease blob `4e44ccf1a623b9d9d2ebc07497a9f2d8149bf14f`.
