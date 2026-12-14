@@ -1,0 +1,30 @@
+{
+  "agent": "agent13",
+  "date": "2026-12-14",
+  "scope": "complete constant-two-double terminal; original integration conditional",
+  "source_revisions": {
+    "first_checkpoint": "e06e3587f461ed4745398bc2f302c1abd3a8dfd0"
+  },
+  "lean_fullspan": {
+    "run_id": 49332099943,
+    "job_id": 151803850044,
+    "source_blob": "b8abfaf9fee239d00be1a71a4db12b48005ed4ee",
+    "revision": "e06e3587f461ed4745398bc2f302c1abd3a8dfd0",
+    "status": "statements-match-within-allowlist",
+    "compile": "pass",
+    "kernel_replay": "pass",
+    "statement_check": "pass",
+    "outside_allowlist": [],
+    "strict_manifest_sha256": "45ae979b9adcaf81ae1bd561458c6475c1fdb5c88ba51a5e3002c945f0157210",
+    "named_manifest_sha256": "1b23a68bd121028da61e566580a708296fa0494d2626bd5f847a325c450d1250"
+  },
+  "new_js_sources": {
+    "small_double": "1aa1e4cb254f362c66a40849cd3197e945382648",
+    "sole_c4": "006002a773602217d2fc0e49a8a00140a07f8530",
+    "seven": "c30d5d8692e2c816aac525ef3438ca04d5985378"
+  },
+  "terminal_expected_report": "5277123f80f3a03182d4c729775ac4a6846a8e6a",
+  "integrated_ci": "pending",
+  "structural_lean_ci": "pending",
+  "seven_lean_ci": "pending"
+}

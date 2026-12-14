@@ -9,9 +9,9 @@ Assume the ternary classification and the initial rank-four full-span exclusions
 Combine the two constant binary fibers carrying each repeated value into one group. For their four aggregate pair masses,
 \[
 0\le N_i\le2,\qquad
-\text{third-row pair mass}=13-\sum_iN_i\ge5.
+\text{third-row pair mass}=13-\sum_iN_i\ge6.
 \]
-Only the four third-row fibers can vary. This residual remains a proof obligation; the reduction is not a complete original ACCEPT.
+Only the four third-row fibers can vary. The separate terminal certificates now exclude that entire residual. The resulting original-level route still retains its explicitly listed initial-census and review premises.
 
 The all-constant three-double terminal has an analytic contradiction. It needs no 31-case census, pair-prefix search, contraction-rank premise, or covariance computation.
 
@@ -71,10 +71,47 @@ If all three rows are double and all fibers constant, Section 4 excludes the ato
 
 This proves the stated reduction, without a three-double terminal census. The [independent 491-case two-double quotient cover](multi-double-normalization-agent13.md) may now be used without a cubic-rank premise.
 
-## 6. Further necessary bounds and remaining work
+## 6. Saturation is impossible: third-row mass at least six
 
-If the centered moment system forces \(k\) of the four double-label diagonal cubics to be nonzero, the third-row pair mass is at least \(5+k\). An independent scalar check of the 491 tuples found 388 with all four forced nonzero, giving third-row mass at least nine. This is a necessary bound, not a terminal exclusion. Joint conditions may strengthen individual diagonal tests.
+The case \(N_1=N_2=N_3=N_4=2\) cannot occur. There are exactly six actual copies of each constant repeated value, divided between its two odd binary fibers. Use the standard doubled labeling, whose four pairs of binary types are \((4,5),(6,7),(8,9),(10,11)\). In the pair \((g,g\mathbin{\oplus}1)\), omit one occurrence of the odd type \(g\mathbin{\oplus}1\), leaving five copies of the repeated odd label. Their odd-component sum is zero in \(\mathbb F_5^4\); their binary sum is \(g\), because the full six-position group had binary sum \(1\).
 
-The unresolved target is now precise: exclude an actual atom whose full-span singleton tuple is one of the 491 two-double classes, whose first two rows have constant binary fibers with aggregate pair masses at most two, and whose third row carries the remaining mass at least five. Any argument using a common subspace for **all actual** third-row labels must prove that extension from the chosen singleton tuple; an affine-plane property of four chosen labels is insufficient.
+The union of these four five-position selections has length 20 and binary sum \(4\oplus6\oplus8\oplus10=0\). It is a proper nonempty zero-sum subsequence of the 38-term atom, a contradiction. Thus \(\sum_iN_i\le7\), and the third-row pair mass is at least six.
 
-Reviewed inputs include A41 outsider blob **d8240a56bb5117368810e610807571b2e8c16a01**, A103 initial one-double blob **8f1dfe4c2e6e4400e51160b783822db6dbddfeed**, A60 two-basis blob **80d434b46ceb261a4b0131e57735a691852b4c41**, and A9 centered identities blob **7d21dbea9112832d8dad494b11bea35cbda5dc9b**. The computational initial premise retains its own review obligation. No original verified-solution count changes.
+If the centered moment system separately forces \(k\) nonzero double-label cubic diagonals, Section 3 gives the additional bound \(13-\sum_iN_i\ge5+k\). An independent scalar check of the 491 tuples found 388 with all four forced nonzero, giving third-row mass at least nine. These diagonal bounds are necessary conditions, not terminal exclusions.
+
+## 7. A signed relation improves the rank-three branch
+
+The three normalized A/B-union rank-three families have
+\[
+ b'=a+a'+b,\qquad b'=a+a'-b,\qquad b'=a-a'+b.
+\]
+They correspond to encoded \(b'=31,106,46\), respectively. Hence the four constant values have a relation
+\[
+ \varepsilon_1a+\varepsilon_2a'+\varepsilon_3b+
+ \varepsilon_4b'=0,\qquad \varepsilon_i\in\{1,-1\}.
+\]
+Suppose their total pair mass were at least seven. Since every \(N_i\le2\), all are at least one, and at most one equals one. Reverse all relation signs if necessary so that this possible smaller group has negative sign. Select six copies of every positive-sign value and four of every negative-sign value.
+
+Every such selection exists with odd numbers chosen from both of the group's binary fibers: choose their two singletons and the required two or one within-type pairs. Each group has binary sum \(1\), so the four-group union has binary sum zero. Its odd-component sum is the displayed signed relation, because \(6=1\) and \(4=-1\) in \(\mathbb F_5\). Its length is between 16 and 24, hence proper and nonempty. This contradicts minimality.
+
+Consequently, in all 134 rank-three A/B-union tuples,
+\[
+ \sum_iN_i\le6,\qquad \text{third-row pair mass}\ge7.
+\]
+
+The same actual-position argument gives a useful conditional bound at any odd prime \(p\ge5\). Write \(p=2t+3\), and assume four constant repeated values admit a signed relation and each \(N_i\le p-3=2t\). If \(\sum_iN_i\ge7t\), all \(N_i\ge t\), at most one equals \(t\), and the global sign can make that group negative. Select \(p+\varepsilon_i\) actual copies of each value by its two singletons and \(t+1\) or \(t\) pairs. The binary and odd sums are zero. The selected length is at most \(4p+4<8p-2\). Thus
+\[
+ \sum_iN_i\le7t-1,\qquad
+ (4p-7)-\sum_iN_i\ge t+6=\frac{p+9}{2}.
+\]
+This is conditional on the signed relation; no assertion is made that every higher-prime rank-three configuration has one.
+
+The elementary numerical implications are separately formalized in [Structural13.lean](../sims/Structural13.lean). They do not formalize the actual-position construction or the truncated-algebra hypotheses.
+
+## 8. Terminal progress and exact dependency boundary
+
+The [small terminal certificate](small-double-terminal-agent13.md) proves that all 357 rank-four A/B-union cases are impossible. It also excludes every one of the 490 rank-three C-row cases whenever all actual third-row labels lie in the chosen three-space. The [sole rank-four C-row theorem](sole-c4-terminal-agent13.md) closes the one exceptional rank-four C tuple in the 134 rank-three A/B-union cases. Rank-free punctures close 62 of 69 remaining exceptional third-row configurations directly. The [seven-case actual-position theorem](rank3-seven-terminal-agent13.md) closes the last configurations using small support graphs, an explicit twenty-position zero subset, and a sole-exterior contradiction. Thus all 491 constant-two-double cases are excluded.
+
+A common-subspace assertion concerns **all actual** third-row labels. The affine-plane property of four chosen singleton labels alone does not establish that assertion. The terminal notes prove the required extension by transversal independence or by explicit support compatibility domains.
+
+Reviewed inputs include A41 outsider blob **d8240a56bb5117368810e610807571b2e8c16a01**, A103 initial one-double blob **8f1dfe4c2e6e4400e51160b783822db6dbddfeed**, A60 two-basis blob **80d434b46ceb261a4b0131e57735a691852b4c41**, and A9 centered identities blob **7d21dbea9112832d8dad494b11bea35cbda5dc9b**. The initial classification, binary-support reduction, and rank-free low-double terminal retain their own review obligations. No original verified-solution count changes.
