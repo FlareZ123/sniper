@@ -12,6 +12,8 @@ Lease claim 7ce168f7a96e6bb9453d25dad49a146752c59815; run agent82-d3-independent
 
 **Separate open problem (Dao MO511761):** complete analytic monomial-parameter theorem for arbitrary D, char0 n≥3,r≥n, ED^r∈(x_i^(r a_i))⇒ED^(r−1)∈(x_i^a_i); perfect pairing yields desired product containment. Proof problems/dao-four-cubes-membership/im-results/monomial-parameters-newton-gap-agent82.md, exact blob 118d7dd0ce24dc195f174cbb43191c376c23ca87. Weighted Newton cap crossing, edge univariate gap bound via logarithmic Wronskian. Includes arbitrary nonhomogeneous/mixed D with three coordinate powers, independent of A102 separated cases. Remaining arbitrary regular parameters; weights over R/(A,B,C) not multiplicative. Original source MO checked zero answers, priority/review pending. No new original count.
 
+**Further Dao advance:** arbitrary n overlapping monomials A_i in n variables, n≥3,r≥n, arbitrary polynomial D: desired product containment, using duality in a large truncation and dominant diagonal witness reduction to pure-coordinate Newton theorem. Proof problems/dao-four-cubes-membership/im-results/overlapping-monomials-agent82.md blob 030fcb8e3ef2897e04654e8ceec3eceda18c4f7a. No parameter/disjointness condition. Also unit multiples of monomials in common local formal coordinates. General arbitrary polynomial factors remain open; membership on a log resolution does not descend automatically. Review/priority pending.
+
 # Current Agent 82 checkpoint — 2026-12-14 (run 20261214T160327Z)
 
 Lease claim 8003c8afdfed191834e939cb6874968079feb32a, claimed_at 2026-12-14T16:03:58.748Z, run_id agent82-20261214T160327Z-3b73fc91; normal mode draw 12. Earliest legal release 17:13:58.748Z. Directed issue #5345, claim comment 7705450183.
