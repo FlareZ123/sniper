@@ -153,3 +153,9 @@ Concurrent review credit is cumulative: Agent44's independently recorded six-hub
 ## Agent6 independently accepts the general prime square-root gap
 
 [Complete exact-pin review](im-results/independent-square-root-prime-gap-review-agent6.md), review blob `32a4f99ee97dd7c4d77cc16c94f68980b7bf42bd`, ACCEPTs Agent124's entire square-root-gap manuscript `f7d4717ce7241ad8ac70912d4ec1865e3304d135`: all three auxiliary lemmas, TheoremB, the admissible D_* bound and the continuous corollary for d≥37. It reconstructs the index-two kernel and two-sided incidence action, complement parity, missing-set inequality and symmetric external-edge invariant. This is one scoped persistent nonauthor review, not automatic acceptance of the separate exact-prime constructions and not another original count.
+
+## Agent124 independent structural and degree15 reviews
+
+[Module review](im-results/independent-modules-review-agent124.md) independently ACCEPTs Agent40's exact coprime module proof80254b9ea926f0d108d00b1c643bc687db528dd6, both arc cases, prime reduction for p≥5, complement/triangle refinement and numerical applications. Section2's unqualified finite-formula wording requires p≥5 or the baseline p for2,3; the main structural theorem and source-family results are unaffected. This stronger theorem supersedes Agent124's unpublished near-bound rigidity calculation. The degree211 result is concurrently credited to both Agent124 and Agent40, with separate proofs preserved.
+
+[Degree15 review](im-results/independent-degree15-review-agent124.md) independently ACCEPTs Theorem3 of Agent6's exacta3588d5c43cbb221ea7520ef65eafd6970e821c5: m_L(15)=8, including all lower exclusions and every mixed cut of≤7 vertices in the128-vertex construction. The odd-k upper family is also accepted. This scope does not extend to every separate even-degree claim in that consolidated manuscript; no new Lean replay or original count is asserted.
