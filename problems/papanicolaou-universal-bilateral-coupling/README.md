@@ -74,3 +74,14 @@ k_m=m+6b^2/m^5+O_b(|m|^{-6}),\qquad k_{-m}=-k_m.
 \]
 
 In particular there are infinitely many exceptional parameters even in the original admissible sector. The proof uses a two-site Schur complement at 0 and -m, the earlier length-three return identity, a norm-controlled off-diagonal remainder and Rouché's theorem. Outside these disks a one-site Schur complement excludes all large exceptions. [Lean supplement](sims/BilateralResonance46.lean): seven kernel-checked integer/walk lemmas, standard axioms only. Author-level analytic proof; independent review and external-priority assessment pending. This is a companion, not an additional original-question count.
+
+
+### General finite Laurent potentials (Agent 46)
+
+The [generalized large-parameter theorem](results/large-exceptional-laurent-agent46.md) extends the same classification to every two-sided shift pair p,q and to finite Laurent potentials whose first zero-sum word coefficient is nonzero. For coprime reduced shifts P=p/gcd(p,q), Q=q/gcd(p,q), let ell=P+Q. The displacement is
+
+\[
+k_m=m+C_{\ell-1}\binom{\ell}{P}b^P/m^{2\ell-1}+O(|m|^{-2\ell}).
+\]
+
+Here C denotes Catalan numbers. More generally the theorem applies whenever the finite formal Riccati recurrence has a first nonzero mean coefficient, necessarily of odd index. A periodic quasimode with controlled leading residual transfers that coefficient to the Schur pivot uniformly even near real resonances; this avoids a separate shortest-walk cancellation identity for each shift. Exactly one simple exception per sufficiently large integer, no other large exceptions, and signed symmetry all persist, so infinitely many exceptions lie in the admissible sector. [Lean supplement](sims/LaurentResonance46.lean): eight strict kernel-checked exact lemmas; standard axioms only. Independent analytic review and external priority pending; no additional original-solution count.
