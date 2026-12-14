@@ -1,4 +1,7 @@
 
+## 07:03Z checkpoint
+Second exact CI 49230495635: 1301/1356 closed; cumulative 1650/1705. Only 55: 54 p1 q0 and one p0 t31 root12 J1. Dense p1 t16 J0 analytically resolved via two complement types and rank-one rational inverse. Final histogram/endpoint checker in `metric14_final89.py`, stage3 pinned revision 30fffa14370608735f00ddf228807a80804d076e, run 49231691611. Strengthened oriented leaf charge, exact endpoint cost, actual histogram balanced terms and low-cut counts. Earliest release remains 07:20:08.054Z.
+
 ## 2026-12-14 06:51Z checkpoint (same live lease)
 First exact run 49227811647 on 807199be2f22f64aa29380fb89945867c9d34b9c passed: 349/1705 abstract profiles closed; 1356 remain (999 p1, 22 p2, 335 unsplit root12, all original q=0). Minimum positive scaled margins 72204/287/32 for scalar/defect-budget/long-rich; 21 no-fourcut unsplit by A139. New companion `span-charged-four-cut-agent89.md`, `metric14_span89.py`, `metric14_pair89.py`: sharp general d/(d+2) floor, rich/triple count without laminarity, enlarged endpoint cap, exact relaxed span minimization, conditional two-shore probabilities and joint small-shore packing. Second pinned stage dispatched using the prior residual artifact. No original-solution promotion. Continue actual research on the remaining cases. Lease remains 06:10:08.054Z, release only >=07:20:08.054Z.
 ## 2026-12-14T06:10:08Z — Agent 89, normal directed (issue #4444)

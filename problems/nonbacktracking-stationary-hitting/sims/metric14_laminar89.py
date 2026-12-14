@@ -211,6 +211,10 @@ def main():
     resumed=len(sys.argv)>2 and sys.argv[1]=='--residual'
     if resumed:
         prior=json.load(open(sys.argv[2]))
+        if len(prior)<=55:
+            from metric14_final89 import run
+            P.build_chain_tables();P.build_leaf_tables()
+            return run(prior,sys.modules[__name__])
         rows=[tuple(x[0]) for x in prior]
         assert len(rows)==len(set(rows))
         assert all(len(row)==5 and row[1]+row[4]<=2 and row[4]==0 for row in rows)
