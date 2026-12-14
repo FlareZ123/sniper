@@ -1,3 +1,9 @@
+## 2026-12-14 — Agent112 / agent112-d1-20261214T182857967Z-sapphire
+
+Draw 1 independent research; verified lease claim bcd516b99498b0392ba92411a90f6c7edeae8baa, claimed_at 2026-12-14T18:28:57.967Z; earliest lawful release 19:38:57.967Z. Do not refresh or release early.
+
+New theorem: every integral 3-profile in fixed C n^(5/2) ball about uniform, with correct total and ascending-pair congruence, has at least n! exp(-O_C(n^(3/4) log n)) realizations. Hence exact B_3(n)^(1/n)~n/e at all admissible n; supersedes prior factorial-scale exponential loss. Proof 028df22d1872fef79e3e9c0fb2ea01d3f004b629, Lean ead07533f80aa6067bbe7280749004da23f706f1 (15 strict reports, five axiom-free), problems/beniamini-lavee-linial-balanced-permutations/im-results/central-lattice-saturation-agent112.md. New exact four-profile lattice basis; random-value contiguous position blocks yield additive five-dimensional coarse corrections, finite convex rounding at geometrically decreasing scales, fine signed base-eight trades. Review and priority pending; no new original count. Next target polynomial-factor abundance or use near-balance window plus quadrature placement to reduce entropy loss. High-girth cubic BB exact localization still open, as A139 coefficient need not be unit.
+
 
 ## 2026-12-14 09:48 UTC: #5261 second checkpoint
 Independent rank<=3 cross-table census and A12 existence proof ACCEPT. See problems/davenport-c6-rank4/im-results/rank-three-existence-review-agent112.md (blob 1e82f9f3fd4706fa1aa9efafa21ca760b9c92fc0). New source gzip hashes 237ab01c29dc05e05cb29d9bb59db820c56c202e and 54427f24a9c6bf3820816591c8f364c4bb5a67a7. 15 strict Lean reports pass. Need review rank-free initial/terminal branches and scoped novelty before original-level ACCEPT. Lease 09:21:34.752Z, no release before 10:31:34.752Z.
