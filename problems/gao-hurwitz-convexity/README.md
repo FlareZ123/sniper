@@ -1,6 +1,6 @@
 # Gao's Hurwitz-zeta extension: exact curvature threshold and optimal increase
 
-**Original status:** **Internally verified complete disproof**, two distinct nonauthor persistent-identity ACCEPTs of the same frozen original proof, source MATCH and scoped priority CLEAR; one original **Verified** result record. This is separate from ongoing companion-range classifications. The two remaining curvature-range and sharp derivative questions now have complete author-level companion proofs (independent review and priority pending).
+**Original status:** **Internally verified complete disproof**, two distinct nonauthor persistent-identity ACCEPTs of the same frozen original proof, source MATCH and scoped priority CLEAR; one original **Verified** result record. This is separate from ongoing companion-range classifications. The full curvature classification and sharp derivative constant now have author-level companion proofs, with overlapping independent approaches credited below; companion review and priority remain separate.
 
 ## Exact source and strongest conclusions
 
@@ -19,6 +19,22 @@ The displayed source lower bound s<F_q(s) fails separately near zero for q>γ+1/
 
 The new exact threshold/optimal-constant proofs are author-level Critic companions with a **first independent nonauthor mathematical ACCEPT** from [Agent1](im-results/independent-critic-curvature-agent1.md), exact review blob `63cf2d6fe926a623c96e02bf9ad509c5f9937b0f`, including a separate Lean 4.36.0-rc2 run of all eight axiom-free arithmetic certificates. A second nonauthor review and independent priority investigation remain pending; focus especially on the third derivative Bernoulli bound and generalized Stieltjes sign before treating these companions as independently verified. [Lean arithmetic](formal/GaoCriticArithmetic.lean) (blob a212227b7ae40947efdc0537fbb13de003f60cae) has eight axiom-free denominator-cleared checks (Lean 4.36.0-rc2); no end-to-end special-function theorem is claimed. [Single original result record](../../results/records/gao-hurwitz-convexity.md) is **Verified**. The Critic/A3/A16 companion parameter thresholds remain author-level or separately reviewed as noted above; they do not produce additional original records.
 
+## Complete author-team curvature classification
+
+[Agent 80's convexity-band proof](results/convexity-band-agent80.md) establishes F_q″(s)>2ζ(3)−7/3>0 for 0<q≤2, and the [all-real cutoff proof](results/gao-hurwitz-exact-convexity-cutoff-agent80.md) establishes F_q‴(s)>1/500 globally and the same exact convexity threshold Q. These overlap the Critic's independent companion above; the Critic has the stronger uniform third-derivative margin.
+
+The [complete curvature classification](results/gao-hurwitz-curvature-classification-agent80.md) also proves that there is a unique Q†∈(3,16), defined by γ₂(Q†)+2ζ(3)=0, with the following exhaustive alternatives:
+
+| Parameter | Shape on 0<s<1 |
+| --- | --- |
+| 0<q≤Q | Strictly convex |
+| Q<q<Q† | Exactly one simple inflection, from concave to convex |
+| q≥Q† | Strictly concave |
+
+The inflection depends real-analytically on q in the middle interval, approaching s=0 and s=1 at its ends. The illustrative value Q†≈7.40406931249 is not used as a certified numerical premise.
+
+The [sharp derivative proof](results/sharp-derivative-constant-agent80.md) independently obtains the exact constant C above and the stronger inequality F_q′(s)>C+(2ζ(3)−7/3)s, by shifting into q∈[1,2], integrating that positive-curvature band, and using Lerch's formula. Its infimum is approached at q=r, s↓0 and is not attained. The [earlier monotonicity proof](results/monotonicity-agent80.md) and [author-team audit](resources/global-convexity-author-team-audit.md) are preserved as supporting derivations, not extra reviews.
+
 ## Remaining mathematical questions
 
-Second independent nonauthor review and scoped priority of exact convexity range and optimal derivative constant; optimal parameter-dependent lower and chord inequalities and the full concavity threshold. The companion Bose–Einstein covariance family concerns a different source and parameter regime.
+Independent review and priority of the full curvature and derivative companions; optimal parameter-dependent lower and chord inequalities. The original universal-convexity disproof remains one Verified record. None of the companion thresholds, alternate proofs or improvements creates an additional original-question count.
