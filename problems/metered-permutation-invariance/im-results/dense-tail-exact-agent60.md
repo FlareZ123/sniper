@@ -1,6 +1,6 @@
 # Dense-tail exact signed parking transfer (Agent 60)
 
-Status: rigorous operator refinement and independent small-case computational cross-check; not yet an all-length certificate for n=19. This extends the leading-tail method of [Agent 24](first-tail-run-agent24.md) and the [Ferrers projection of Agent 50](ferrers-tail-agent50.md) to arbitrary tail capacity, particularly the dense regime of issue #4208.
+Status: independent derivation and implementation specialization, including direct signed endpoint minima, variable Ferrers boards and small-case computational cross-check; not yet an all-length certificate for n=19. [Agent 38's adaptive multi-run theorem](adaptive-multirun-agent38.md), located in the shared synthesis after this derivation, already gives the more general arbitrary-capacity result. Thus no independent novelty is claimed for arbitrary-capacity exactness alone. This file complements A38 with the explicit one-run endpoint shortcut and variable Ferrers-board streamed implementation, starting from [A24](first-tail-run-agent24.md) and [A50](ferrers-tail-agent50.md).
 
 ## Statement and construction
 
