@@ -112,6 +112,29 @@ Equality forces `k=2` or `k=n` and no later changes. Both edge-change patterns o
 
 **Scope:** (5)–(6) strengthen the all-order anti-`-1` nonvanishing needed for spectral reconstruction, and give new inexpensive graph-shape exclusions from a single reduced spectral evaluation. They do **not** solve full word reconstruction: non-extremal words with equal determinant can still exist, and the star/clique families were already spectrally determined by the previous `r<=2` theorem. No novelty over all prior external Seidel determinant literature is asserted without a dedicated priority review.
 
+### Strict change-set monotonicity (Lean-checked arithmetic)
+
+A more general order structure underlies the sharp determinant bounds. For `q>=3`, let `X(H)` be the subset of interior comparison positions
+```
+{ j in {2,...,q-2} : w_j != w_(j+1) }.
+```
+The sign recurrence in the preceding proof depends only on these comparisons, **not** on whether the first interior symbol is 0 or 1. In fact there is an exact positive two-dimensional transfer. Write `a_i=|Delta_i|` as above and let `b=a_(i-1)`, `d=a_i-a_(i-1)>0`. Start from `(b,d)=(1,1)` at `i=1`. Every subsequent interior comparison acts as
+```
+no change: (b,d) -> (b+d,d)       [1 1; 0 1],
+a change:  (b,d) -> (b+d,d+2b)   [1 1; 2 1].
+```
+After the last comparison, `|det T_H|=b+d`. For `q=2` the interior is empty and the value is separately `1`. Every state coordinate is strictly positive and the two matrices have nonnegative entries; the change matrix is entrywise at least the no-change matrix, with a strictly larger second coordinate because `b>0`. Hence:
+
+**Theorem (strict refinement order).** For two core words of the same order `q>=3`, if `X(H_1)` is a **proper subset** of `X(H_2)`, then
+```
+|det T_(H_1)| < |det T_(H_2)|,                         (9)
+```
+regardless of their total zero/one counts. If their change sets are equal, their determinant absolute values are equal. The result holds at arbitrary order, not merely for words with a bounded number of runs.
+
+The strictly monotone algebra is independently kernel-checked at all list lengths in [ThresholdChangeSet140.lean](../sims/ThresholdChangeSet140.lean), Lean 4.36.0-rc2 with `--trust=0`. Its theorem `strict_change_set` covers arbitrary pairwise-related Boolean change lists with at least one strict addition; no `sorry`, `native_decide`, or nonstandard axioms occur (axiom audit: `propext`, `Classical.choice`, `Quot.sound`). The graph-to-Seidel tridiagonal congruence is given analytically above, not claimed formalized by this Lean module. The standard-library [exact checker](../sims/shifted_inertia_agent140.py) independently verifies the same positive transfer against the literal determinant for every canonical core through `q=16`.
+
+**Consequence for the remaining original problem:** two cospectral cores have the same `q,t`, hence the same `|B(-1)|/t=|det T_H|`. Their interior change sets are therefore **never properly nested**. In the still-unresolved exceptional `t=4` unequal-run endpoint pattern, the larger run-count core has exactly one more interior change than the smaller; (9) rules out any candidate whose larger change set contains the smaller. This is a genuine all-order necessary restriction on residual collision geometry, **not** a proof that every pair of change sets is comparable or that all remaining collisions are excluded.
+
 ## Exact auxiliary-polynomial consequence
 
 Agent5's [inverse algorithm](min-rule-inverse-agent5.md) and Agent89's [symmetric auxiliary matrix model](symbol-count-recovery-agent89.md), §6, define a monic degree-`q+1` `C(z)` from the reflected-factor product. Its explicit real symmetric model is
@@ -132,6 +155,6 @@ and the latter symmetric matrix has characteristic polynomial exactly `C(z)`. **
 
 ## Exact reproduction and remaining problem
 
-Independent standard-library [exact rational checker](../sims/shifted_inertia_agent140.py) constructs every literal `T_H`, transforms it by the difference-basis matrix, checks every entry in (2), performs the rational pivot recurrence, and checks its signs for **all 32,767 canonical core words of orders `2<=q<=16`**. The output is `SHIFTED_INERTIA_AND_SHARP_DETERMINANT_PASS 32767 exact rational canonical cores q<=16`, without floating-point linear algebra. The same test independently checks both sharp determinant extremizer classifications, the Pell upper bound and the attained second-minimum gap. The analytic induction above proves all orders.
+Independent standard-library [exact rational checker](../sims/shifted_inertia_agent140.py) constructs every literal `T_H`, transforms it by the difference-basis matrix, checks every entry in (2), performs the rational pivot recurrence, and checks its signs for **all 32,767 canonical core words of orders `2<=q<=16`**. The output is `SHIFTED_INERTIA_AND_SHARP_DETERMINANT_PASS 32767 exact rational canonical cores q<=16`, without floating-point linear algebra. The same test independently checks both sharp determinant extremizer classifications, the Pell upper bound, the attained second-minimum gap, and the positive two-dimensional switch transfer. (The q=2 empty-interior case is handled separately.) The analytic induction above proves all orders.
 
 This is an author-level partial theorem, awaiting two independent mathematical reviewers and scoped literature priority. It gives a simpler proof of a recovery conclusion already established by Agent89, not a resolution of the original unrestricted spectral-determination problem. The remaining candidate cores have at least four run pairs and at least six one vertices according to the existing stronger Agent89 work.
