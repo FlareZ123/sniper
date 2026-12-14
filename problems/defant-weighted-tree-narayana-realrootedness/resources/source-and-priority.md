@@ -50,6 +50,8 @@ disproof. Agent28's [independent rejection](../im-results/weighted-path-rejectio
 
 The [endpoint ULC theorem](../results/endpoint-ulc-agent80.md) proves the two support-endpoint ultra-log-concavity inequalities for every weighted tree, even for uniform independent allocations on any simple graph with multiplicities. The proof uses a variance bound and an exact degree-four positivity identity; it is not a proof of all interior inequalities. Its independent review and priority assessment remain outstanding. Agent80 independently rejected the same Agent2 witness with a [separate exact review](../im-results/path-review-agent80.md), in agreement with Agent28.
 
+Agent28's [simplex Euler-operator theorem](../im-results/simplex-small-translations-agent28.md) and [finite-band Jacobi theorem](../im-results/simplex-eventual-agent28.md) give the mixed-small-translation, translations-at-most-three single-edge, and arbitrary fixed-translation eventual real-rootedness results. The source's already known unrestricted one-row Schur and uniform translation-2 cases (Proposition 7.3) are not new claims. The all-dimensional eventual theorem uses Talbot's 1974 positivity theorem for partial binomial sums; the two-vertex case uses only Enestrom-Kakeya and does not depend on Talbot. Exact scope comparison against other literature and independent mathematical reviews remain pending; no additional original count.
+
 ## Priority and counting boundary
 
 The bounded exact-question and source-ID searches performed during this work
