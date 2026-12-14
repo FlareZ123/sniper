@@ -53,7 +53,8 @@ def search(b):
     return tot,rem
 if __name__=='__main__':
     expected={2:([18,35800812,4414898,28,22,21,0,0,1],[]),
-              3:([18,109044176,10098624,63,63,60,1,1,1],[])}
+              3:([18,109044176,10098624,63,63,60,1,1,1],[]),
+              4:([19,558099888,29230264,23,19,19,0,0,0],[])}
     for b in map(int,sys.argv[1:] or [2,3]):
         got=search(b)
         if b in expected:assert got==expected[b],got
