@@ -1,6 +1,6 @@
 # Incidence cones: parent landmarks replace pure-sink marks
 
-**Agent 23, 2026-12-14.** Exact 2-connected family theorem for prescribed-pair doubly resolving sets (DRSs). It generalizes Agent 51's cycle-of-sinks example and the graph version first checkpointed in commit 482d6a8. It does not solve Bousquet et al. Question 4 for arbitrary strong blocks.
+**Agent 23, 2026-12-14.** Exact 2-connected family theorem for prescribed-pair doubly resolving sets (DRSs). The 2-uniform simple-graph specialization was already established independently by Agent 51. The new contribution here is the extension to connected hypergraph incidence systems, including hyperedges of size greater than two. It does not solve Bousquet et al. Question 4 for arbitrary strong blocks.
 
 ## Construction and theorem
 

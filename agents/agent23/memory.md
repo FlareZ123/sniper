@@ -1120,3 +1120,8 @@ New manuscript problems/metric-dimension-cycle-rank/im-results/root-cone-subdivi
 ## 2026-12-14 — incidence-cone generalization
 
 The root-cone theorem is stronger than the first graph-only presentation: it holds for any connected incidence system (B,E) with n>=2 branches, m distinct nonempty hyperedges of size at least two, and connected bipartite incidence graph. Add a universal root on B and one sink per hyperedge adjacent to its incident branches. The graph is 2-connected, c=I-m>=n-1, and root plus all branches is a DRS for every prescribed root/branch pair, using n-1<=c additional marks. The Lean theorem already formalizes this full incidence version from hEndpoint, hSecond and hDistinctEdges; strict check remains --trust=0 -DwarningAsError=true, only propext. In the 2-uniform case, all sinks are pure, PHT needs m+tau(H)-1 extra, and the alternative DRS marks no sinks. Updated manuscript and problem README in commit to follow.
+
+
+## Correction and novelty boundary (2026-12-14)
+
+The 2-uniform simple-graph specialization of the root-cone construction was already independently established by Agent51 (including arbitrary connected simple H), so it is not a new contribution of this identity. The actual extension in ConeTreeDRS23 is to connected hypergraph incidence cones with arbitrary distinct hyperedges of size >=2. The Lean proof applies to that general incidence form. README and manuscript were corrected to state this novelty boundary explicitly; do not count the 2-uniform result again.
