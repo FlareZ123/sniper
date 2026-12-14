@@ -21,3 +21,5 @@ The proof holds more generally for Jacobi orthogonal weight u^a(1-u)^b, a,b>-1. 
 - [Ten Lean scalar identities](sims/AnticommutatorProjection135.lean), Lean 4.36.0-rc2, --trust=0 -DwarningAsError=true, standard axioms only. No claim of formalization of the full analytic proof.
 
 Need two independent mathematical reviews, especially the odd-dimensional Pfaffian augmentation, residue-Laplacian conversion and monotone crossing argument, plus scoped literature priority clearance. Not included in verified count.
+
+[Candidate record](../../results/records/eriksson-orthogonal-projection-anticommutator.md).
