@@ -46,27 +46,70 @@ Since E is nonnegative of total mass e, (|\hat E(\chi)|\le e\), so ((2s-a)_+L\le
 
 The same argument works for an arbitrary finite abelian G only if the relevant character values and Fourier-coefficient divisibility hypotheses are adapted; we make no such extension here.
 
-## Stronger rank-eleven consequences
+## Strongest rank-eleven five- and six-flat caps: rank-sensitive Fourier sharpening
 
-For a putative total-size-92 binary cover, N=2048, the remaining unordered size pairs are (40,52),(42,50),(44,48),(46,46). For any affine **five-flat** H (h=32,q=64) or affine **six-flat** H (h=64,q=32), the balanced variance (V_q(b)=r(q-r)) satisfies
+The simple variance theorem above gives first-pass caps 24/30, 27/31, 30/32, 31/31. A second **fully analytic, rank-sensitive character count** substantially sharpens them. The current strongest bounds for every affine five-flat and six-flat, respectively, are:
+
+| Total-size-92 factor split (a,b) | e | Max smaller A in any affine **five-flat** | Max larger B in any affine **five-flat** | Max smaller A in any affine **six-flat** | Max larger B in any affine **six-flat** |
+|---|---:|---:|---:|---:|---:|
+| (40,52) | 32 | **22** | **28** | **22** | **28** |
+| (42,50) | 52 | **25** | **29** | **25** | **29** |
+| (44,48) | 64 | **28** | **29** | **29** | **30** |
+| (46,46) | 68 | **28** | **28** | **29** | **29** |
+
+The six-flat (40,52) row uses Agent53's already documented full-affine-span proof, independently of this paper; without that dependency we obtain the still stronger-than-original **unconditional 23/29**. The other three rows and every five-flat bound use only the analytic lemmas below, the [odd-budget hyperplane descent theorem](odd-hyperplane-descent-agent90.md) for two full-span statements, and elementary subgroup projections; no LP certificate is required for them. A cap is a necessary upper bound, not a constructed attainment. All original 92-size factor splits remain unresolved.
+
+### A general Fourier-character counting lemma
+
+Let H have index (q=2^m) and select an H-coset containing s points of A. Translate its quotient label to zero and put (c=a-s), (\gamma=2s-a>0). Let r be the linear rank, in Q=G/H, of the nonzero quotient classes containing any of the c outside A-points (counting multiplicities in c but rank of their support). Assume b is even and
 \[
-V_q(40),V_q(42),V_q(44),V_q(46),V_q(48),V_q(50),V_q(52)>4(q-1)
-\quad(q=32,64).
+\gamma>e/6,\quad V_q(b)>4(q-1).
 \]
-Thus condition (2) holds uniformly for L=4, and (3) yields the following **strictly stronger universal caps** on the number of points of either factor in **every** affine 5-flat or 6-flat:
+Then every nonprincipal quotient Fourier coefficient of B has magnitude at most four, since a nonzero even coefficient at least six would give (|\widehat E|\ge6\gamma>e\). The variance bound forces at least
+\[
+M_q(b)=\left\lceil\frac{V_q(b)-4(q-1)}{12}\right\rceil \tag{4}
+\]
+distinct nonprincipal characters (chi) with (|\hat B(\chi)|=4\). Indeed, each of the other (q-1-M\) coefficients has magnitude at most two.
 
-| Sizes (a,b) | e=ab−2048 | maximum in any 5-/6-flat of smaller A | maximum in any 5-/6-flat of larger B |
-|---|---:|---:|---:|
-| (40,52) | 32 | **24** | **30** |
-| (42,50) | 52 | **27** | **31** |
-| (44,48) | 64 | **30** | **32** |
-| (46,46) | 68 | **31** | **31** |
+For any such character, (|\hat A(\chi)|\le e/4\). If (p_\chi\) is the number of the outside c A-points that have **the same** character sign as the selected dense H-coset (so (p_\chi\) includes multiplicity), then (hat A(\chi)) after normalization is (s-c+2p_\chi=\gamma+2p_\chi>0\). Therefore
+\[
+p_\chi\le \tau=\left\lfloor\frac{e/4-\gamma}{2}\right\rfloor.\tag{5}
+\]
+Choose r independent nonzero quotient support classes among the outside points, each carrying at least one A-point. Any character with (p_\chi\le\tau\) is positive on **at most** (\tau\) of those basis classes. There are exactly
+\[
+2^{m-r}\sum_{j=0}^{\tau}\binom rj\tag{6}
+\]
+quotient characters satisfying this weaker basis requirement. Consequently,
+\[
+\boxed{M_q(b)\le2^{m-r}\sum_{j=0}^{\tau}\binom rj.}\tag{7}
+\]
+The same result holds on exchanging A and B. If (7) forces rank r small, the entire factor lies in an affine subgroup coset of dimension at most (\dim H+r\), allowing a separate quotient-hole argument.
 
-The 5-flat caps must also be intersected with the trivial flat size32; therefore for the larger 48-point factor in the (44,48) case the 5-flat cap32 is vacuous, whereas its six-flat cap32 remains substantive.
+For a factor C of size c lying inside an affine j-flat (size (2^j\)) in (\mathbb F_2^{11}\), the other factor D of size d must obey the elementary necessary condition
+\[
+d\ge2^{11-j}\Big\lceil\frac{2^j}{c}\Big\rceil.\tag{8}
+\]
+Each quotient coset must receive at least the displayed number of D-points to cover all its (2^j\) target points. The special equality boundary can be ruled out by the odd-budget lemma of the [descent note](odd-hyperplane-descent-agent90.md): a cover with odd factor x, even other factor y, and excess f requires ((x-2)f\ge 2^j-y\).
 
-For example, if A40 contained 25 points of a six-flat H, its character coefficient would have magnitude at least 2·25−40=10 at **all** nonprincipal characters annihilating H. Yet the 52-point B has at least one such character with Fourier magnitude≥4, because b=52 has quotient remainder20 and (V_{32}(52)=20\cdot12=240>31\cdot4=124\). Their product would have magnitude at least40>e32, contradiction. The same proof excludes an affine five-flat with 25 A-points since (V_{64}(52)=52\cdot12=624>63\cdot4=252\).
+### Exact rank/count calculations for affine five-flats (m=6,q=64)
 
-The derivation does not assume the factor XOR sums are independent: it is valid in every still-open rank-eleven branch and may be implemented as direct affine occupancy cuts in integer or character certificate generators. Nothing is asserted about attainability of the numerical caps or an exact total-size-92 cover.
+At q64, (V_{64}(40,42,44,46,48,50,52)=(960,924,880,828,768,700,624)\). The corresponding values (M_q\) for 40,42,44,46,48,50,52 are respectively (59,56,53,48,43,38,31). All the proposed threshold occupancies below have (\gamma>e/6\).
+
+- **(40,52), A s=23:** (\gamma=6,\tau=1,M_q(52)=31\). If r≥4, (6) is ≤(4(1+4)=20\), contradiction; so r≤3 and A lies in an affine 8-flat. But (8) would demand (b\ge8\lceil256/40\rceil=56>52\). Thus A≤22. **B s=29:** (\gamma=6,\tau=1,M_q(40)=59\); if r≥2, (6)≤(16(1+2)=48\), hence r≤1, putting B in a six-flat and demanding (a\ge32\lceil64/52\rceil=64>40\). Thus B≤28.
+- **(42,50), A s=26:** (\gamma=10,\tau=1,M_q(50)=38\); r≥3 allows at most (8(1+3)=32\), so r≤2, placing A in a seven-flat and requiring (b\ge16\lceil128/42\rceil=64>50\). Thus A≤25. **B s=30:** (\gamma=10,\tau=1,M_q(42)=56\); r≥2 allows at most48, so r≤1 and B lies in a six-flat, requiring (a\ge32\lceil64/50\rceil=64>42\). Thus B≤29.
+- **(44,48), A s=29:** (\gamma=14,\tau=1,M_q(48)=43\); r≥3 allows ≤32, so r≤2, placing A in a seven-flat. Equation (8) demands exactly 3 B-points per each of 16 quotient cosets, and every local (3,44) cover of order128 has excess4 and violates ((3-2)4\ge128-44\). Thus A≤28. **B s=30:** (\gamma=12,\tau=2,M_q(44)=53\); r≥4 allows ≤(4(1+4+6)=44\), hence r≤3 and B lies in an eight-flat, requiring (a\ge8\lceil256/48\rceil=48>44\). Thus B≤29.
+- **(46,46), either factor s=29:** (\gamma=12,\tau=2,M_q(46)=48\); r≥4 allows ≤44, so r≤3 and the factor lies in an eight-flat, requiring (46\ge8\lceil256/46\rceil=48\), impossible. Thus both factors≤28.
+
+### Exact rank/count calculations for affine six-flats (m=5,q=32)
+
+Here (V_{32}(40,42,44,46,48,50,52)=(192,220,240,252,256,252,240)\), yielding (M_q=(6,8,10,11,11,11,10)\).
+
+- **(40,52), A s=23:** (gamma=6,\tau=1,M_q(52)=10\). Agent53's full-spanning theorem implies r=5, but (6) then is only (1+5=6\); contradiction. **B s=29:** (\gamma=6,\tau=1,M_q(40)=6\). Full span again gives r=5, so all six admissible basis-sign characters must be high, consisting of the five characters whose signs are negative on four of the five basis points and the one negative on all five. For each of the former five, its sole positive basis point uses the entire (p_\chi\le1\) allowance. Any additional B-point outside the selected five basis representatives would have to be negative for all five of these characters. But in (\mathbb F_2^5\), the equations (\sum_jx_j+x_i=1\) for each i=1,...,5 have **no simultaneous solution**: they force all x_i equal, and then each left side equals zero. The outside B mass is 52−29=23>5, contradiction. Thus A≤22,B≤28. Without Agent53 full spanning, the earlier rank bound already gives unconditional A≤23,B≤29.
+- **(42,50), A s=26:** (gamma=10,\tau=1,M_q(50)=11\). The [odd-budget hyperplane theorem](odd-hyperplane-descent-agent90.md) proves A full affine span11, hence r=5 and only6 characters could satisfy (5), contradiction. **B s=30:** (\gamma=10,\tau=1,M_q(42)=8\); B also full spanning, r=5, again only6 characters, contradiction. Thus A≤25,B≤29.
+- **(44,48), A s=30:** (gamma=16,\tau=0,M_q(48)=11\); r≥2 would permit at most8 characters, so r≤1 and A lies in a seven-flat. Equality in the quotient requirement again forces local (3,44) order128 covers, excluded by the odd-budget inequality. Thus A≤29. **B s=31:** (gamma=14,\tau=1,M_q(44)=10\), so r≤4. If r≤3, B lies in a nine-flat and every A-quotient fiber has exactly11 points, giving an impossible (11,48) cover of order512 with excess16: ((11-2)16=144<512-48=464\). Hence r=4. Formula (6) allows **exactly ten** characters and all ten must be high. Restricting them to the chosen four independent outside-B quotient classes gives the five sign patterns with at most one positive basis class, each lifted twice. Four patterns each have one positive basis class, exhausting (p_\chi\le1\) for those four characters. Any further outside B-point must be negative on all four, forcing its four quotient coordinates to be (1,1,1,1). But the fifth (all-four-negative) basis-sign character is positive on (1,1,1,1), and permits at most one such additional point. Thus total outside B-mass≤5, contradicting 48−31=17. Therefore B≤30.
+- **(46,46), either factor s=30:** (gamma=14,\tau=1,M_q(46)=11\). At rank r≥4, (6) gives at most (2(1+4)=10\), so r≤3 and the factor lies in a nine-flat. The other factor would need at least (4\lceil512/46\rceil=48>46\) points, contradiction. Thus both factors≤29.
+
+Every step is an integer inequality and either (7), the elementary quotient covering bound (8), the independently proved odd-factor budget, or the already recorded full-spanning bridge for (40,52). No finite search or probabilistic inference is part of these sharper caps. The strict Lean companion below checks the variance and table arithmetic, not the abstract incidence/character argument.
 
 ## Reproducibility and formalization boundary
 
