@@ -42,3 +42,6 @@ Source: [MathOverflow 502047](https://mathoverflow.net/questions/502047/obtainin
 1. Construct an unweighted E8 poset or prove an unrestricted obstruction; do not treat the weighted 258-vertex construction as unweighted. The A37 root-lattice theorem excludes arbitrary root-coordinate replacement, so a successful adjoint route needs genuine mixing or a different representation.
 2. Determine unrestricted minimum F4 cardinality (26 or 27); review the principal-grading companion independently.
 3. Revisit priority only if substantive evidence of an earlier solution appears; neither internal verification nor scoped novelty clearance is external peer review.
+
+### Additional ranked-grading screen (A51)
+[Joint-centralizer dimension obstruction](grading-screen-agent51.md) excludes 106 of 255 nonzero binary Dynkin gradings of E8 (also 11 of 63 E6 and 40 of 127 E7). It is representation-independent for ranked posets, unlike minimal-representation principal-grading block obstructions. [Exact root census](grade_obstruction.py). Surviving gradings are merely possible, not realizations; unweighted E8 remains open.
