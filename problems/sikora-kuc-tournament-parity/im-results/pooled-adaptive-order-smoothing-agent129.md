@@ -116,3 +116,26 @@ This connects finite pooled structural information directly to actual density sm
 [Exact diagnostic](check_pooled_order129.py), requiring the prior [rank checker](check_inverse_rank129.py), deterministic seed, stdlib Python. PASS window-patterns=8190 reveal-cells=37800 switch-assignments=46481. Checks the exact mixture pair probability and telescoping bound for all occupancy patterns through length 12, and the actual unary tournament parity predicate under every preserving toggle for the sampled finite reveal cells. The concentration proof is analytic and uses A116; diagnostics are not an end-to-end formal certificate.
 
 [Lean finite core](PooledWindow129.lean), blob `ef427f517f9964f08d72481bae80ec7711b7affc`, Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, exit 0; five named reports, mixture_mass axiom-free, all others propext and Quot.sound only. Checks exact mixture normalization, the arbitrary list telescoping lower envelope, and insertion parity arithmetic; the conditional Poisson and affine concentration bridges remain prose.
+
+## 8. Stronger adaptive multipart theorem (supersedes the numerical twin threshold above)
+
+The quotient rank in Section 5 need NOT be charged. Suppose the unmarked realized pool admits a membership-independent partition into ordered parts, with transitive reference orientations inside parts and arbitrary constant reference arcs between parts, and an additional symmetric flip matrix of rank d_pool. All of these choices may depend on the full pooled geometry. Reveal the actual count parity in each part, as well as the global feature XOR. The incoming reference contribution from other parts is then a known unary bit; every 00/11 pair toggle within a part preserves these count parities. The same legitimate reveal and affine-code argument in Sections 2–3 applies, with rank at most d_pool, NOT the quotient rank or the number of parts.
+
+Let H=sum_i (k_i-1)_+, where k_i is the actual occupancy of part i. Choose an integer L>=2, choose distance j=1,...,L-1 with probability (j+1)(L-j)/Z_L, where Z_L=(L-1)L(L+4)/6, and choose a uniform offset separately within every part. The identity for Z_L follows by summing j,j^2. The exact selection probability of a pair of distance ell is (L-ell)_+/Z_L. For each actual-consecutive pair within its part, selection guarantees a passing switch as before. Sum the telescoping span bounds across the occupied parts: their total span is at most K, hence
+
+    E[B_match | pool,actual] >= (L H-K)/Z_L.
+
+The distance may be common to all parts (independence is unnecessary for the expectation); the windows themselves are disjoint. The upper bound B_match<=m/2 still holds. Thus, for any fixed a>0, rho>=0, if E H/m>=a and E d_pool/m<=rho under fixed-size success, and some fixed L has
+
+    (L a-3)/Z_L > 2 rho,
+
+with fixed positive margin, then b_m is uniformly bounded by precisely the affine-atom argument of Section 4. The same holds conditional on even K. This improves the single-order criterion whenever the pooled quotient has large rank but many actual labels share parts.
+
+**Strong projective-twin consequence.** For the projective-twin paths of Section 5, use the paths as the reference parts after the common vertex switching; in the spanning-cycle case use a single switched-transitive order. The only required flip matrix is the rank-at-most-two switching matrix. Let H be the number of excess actual occupants beyond one per occupied part. If E H/m stays bounded away from zero, choose L>3/a; the mean surplus is then a positive linear fraction of m and b_m is bounded. Consequently on EVERY divergent sequence, E H/m ->0 under success-conditioned pooling (also on even K). This directly concerns actual occupied modules, rather than global relation abundance. In particular with h the number of parts, H>=m-h; h<=K-e_tw+1. Therefore divergence forces
+
+    liminf E[(K-e_tw)/m | N=m,E_m,K even] >= 1,
+    limsup E[R_(q,t) | N=m,E_m,K even] <= 2/3
+
+for every fixed q and t=o(m), using Section 6. This supersedes 1/30 in the twin-deficit hypothesis and 1-1/90 in the moment obstruction: a strict limsup twin deficit below 1 or a strict liminf normalized moment above 2/3 suffices. The exact adaptive occupancy criterion E H/m>=a is stronger still. No assumption of an a priori global module partition or low quotient rank. It does NOT prove that divergence forces actual repeated occupancy in these pooled twin paths; that is the remaining structural question.
+
+The random-window mixture for the single-order case is optimal among stationary distance/offset mixtures using one pair per disjoint interval: for asymptotic mean actual gap <=3, the gap distribution (2,3,4,5,1)/15 on distances 1,...,5 has mean 3 and each mass divided by (d+1) <=1/15. Thus no distance mixture can guarantee more than m/15 against every such gap distribution; the L=5 mixture attains this. This optimality is only within this restricted sampling scheme, not among arbitrary switch algorithms.
