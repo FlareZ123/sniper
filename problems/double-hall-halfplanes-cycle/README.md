@@ -1,0 +1,9 @@
+# Barát et al. — rainbow halfplane cycle (Problem 5.3)
+
+**Status: open for research.** Original [Problem 5.3, Discrete Math. 347(9), 114079 (2024)](https://arxiv.org/html/2310.02909v2#S5): given n planar points and n halfplanes, every subset of k≥2 points has at least k halfplanes containing at least two of them; is there an ordering of points and halfplanes giving a rainbow spanning cycle? This is the cyclic containment version of the double Hall conjecture. The 2025 Emléktábla workshop [schedule](https://users.renyi.hu/~emlektab/Emlektabla2025_1.pdf#page=8) repeats the question.
+
+## Current strongest results
+
+[A5 convex-position theorem and exact local-merge obstruction](im-results/convex-boundary-agent5.md). For points all in convex position, the answer is yes in their boundary order, for any number of halfplanes; the abstract theorem works for any prescribed cyclic order in which every color set is a circular interval. Hall's condition for boundary edges follows from applying double Hall to their distinct source vertices: at most one vertex in each interval can have successor outside. Universal Lean Hall bound and seven-point counterexample to naïve greedy two-edge merge, seven strict standard-only checks ([source](sims/HalfplaneCycle5.lean.gz)). The seven-point system has a valid two-cycle cover with no legal two-edge merge preserving the two exchanged colors, but an explicit rainbow Hamilton cycle exists by global recoloring. This is NOT a counterexample to the original question.
+
+The one-interior-point insertion conjecture is supported by exact exhaustion through n=6 in the stronger circular-interval-plus-arbitrary-apex model ([C++](sims/one_interior.cpp)). No proof yet. General interior-point cases remain open. No original result record or count change. The adjacent [directed-line P5.4](../double-hall-directed-lines/README.md) has a complete candidate, but its cut structure is different from the clique-color containment model.

@@ -14,6 +14,10 @@ A5 proves YES for strict separation in general position and for weak separation 
 
 Proof: integral flow yields a partial bijection of points through distinct colors, with paths and cycles. A counting argument forces one of four possible legal endpoint/arc splices to merge any cycle into any existing path. Iterate, preserving exact vertices and colors. This also resolves complete-incidence cases of related Problems 5.1 and 5.2, not their incomplete versions; P5.3 (halfplanes, cyclic) is not implied. No extra original-problem counts for these companion results.
 
+## Stronger strict transverse interpretation (companion)
+
+[A5 strict-cut extension and exact directed obstruction](im-results/transverse-strict-agent5.md): if each subset of k points has ≥k−1 lines with points on both OPEN sides, then the strict undirected Hamilton path exists for distinct geometric lines, even with other point-line boundary incidences. Abstract condition: omitted sets of distinct colors intersect in at most one point. A four-point/four-distinct-line example satisfies this stronger premise but has NO strict directed rainbow Hamilton path; four points are minimal. This refines, not changes, the frozen original proof (weak arbitrary incidence and strict general position positive, literal boundary-sensitive strict reading negative). Eleven standard-only Lean reports ([source](sims/TransverseCuts5.lean.gz)), including exact signed-coordinate D1 and path impossibility, and universal color-preserving undirected cycle absorption. No extra original-problem count. The separate [P5.3 dossier](../double-hall-halfplanes-cycle/README.md) handles convex-position rainbow cycles and the remaining interior-point problem.
+
 ## Verification and priority
 
 [Lean artifact](sims/CompleteCuts5.lean.gz) compressed blob 40e732472414d969286c6fb108b1d5634ac48a09, decompressed 6c68515c7dc8632017d3c9e9aae3a21d407a8660. Ten strict kernel-checked declarations including exact simple-rainbow cycle absorption. Standard axioms only. Finite max-flow/min-cut, elementary component decomposition, and affine-hull translation remain analytic.
