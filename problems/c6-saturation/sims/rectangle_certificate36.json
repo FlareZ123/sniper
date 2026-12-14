@@ -1,0 +1,7 @@
+{
+  "edges_with_hubs": 19,
+  "far_pairs_with_five_path": 6,
+  "forbidden_same_hue_four_paths": 0,
+  "six_cycles": 0,
+  "vertices_with_hubs": 14
+}

@@ -100,3 +100,15 @@ The [complete equality supplement](peripheral-one-hue-four-agent36.md) strengthe
     f_nonL-r_bad >= E_J+E_M-4  (negative defect).
 
 It checks every root case, including exceptional singles and the K4 alternative, with total actual local slack charged from the outset. All eleven declarations in the one-hue resource companion passed exact-pinned CI, bringing the formal component total to 47; the full constant-four graph proof remains analytic. The [source-only E_J=4 exploration](../sims/four36/README.md) records 12 of 15 completed assembly patterns, not an exhaustive computational theorem, and is not a premise of this analytic exclusion.
+
+## Two-hue continuation with exact matching certificates
+
+The [actual witness-port matching theorem](peripheral-two-hue-witness-matching-agent36.md) removes the hue restriction from the local reservation inequality, retaining the exact deficiency correction. For each selected connector, Gamma_J=max(0,r_J+Tau_J-Delta_J) is a certified local payment. Hence, with Gamma=sum Gamma_J,
+
+    f_L+r_bad+Gamma <= rho+min(E_in+3,floor(E_in/2)+4).
+
+The full witness graph uses actual terminal ports and one fixed representative per occupied far parity; its deficiency has an exact Hall certificate. If those full witness graphs all admit covering matchings for one consistent representative choice, the [matched two-hue corollary](peripheral-matched-two-hue-four-agent36.md) transfers the complete constant-four proof even when both marked hues occur:
+
+    f_L+r_bad <= rho+min(E_in+3,4).
+
+This is a verified-condition extension, not an unrestricted constant-four theorem. [Opposite-hue Hall-support payments](peripheral-hall-support-agent36.md) describe additional structure in the smallest deficiency obstructions. All new matching and graph proofs are analytic; they do not add to the 47 Lean component declarations.
