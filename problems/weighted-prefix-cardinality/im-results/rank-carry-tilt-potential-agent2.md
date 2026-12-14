@@ -169,3 +169,16 @@ The exact integer thresholds are:
 - (3A\le2k-1) implies (2inom{k}{A+1}\geinom{k}{A}), so the rank-((A+1)) class has enough raw capacity to absorb pairwise merges of rank-(A) words.
 - The finite critical band (3A\in\{2k,2k+1\}) is where neither direction has strict capacity surplus. This is precisely where a local binomial count is insufficient and the global UD/return-pair structure must do the work.
 
+
+## Rank-level integer-flow formulation
+
+At depth (k), let (c_A) be the source multiplicity at rank (A), (b_A=\binom{k}{A}) the raw orbit capacity, and (s_A) the currently free stock after shorter output words have been placed. The local allocation problem is
+[
+  0\le d_A\le s_A,\qquad \sum_A2^A d_A=W_k,
+]
+with objective to minimize (sum_A d_A). The source profile is feasible against the *full* capacity (b_A), but need not be feasible against the residual stock (s_A).
+
+Upward carries (2\cdot2^A\to2^{A+1}) and downward splits (2^{A+1}\to2\cdot2^A) are the elementary integer-flow moves on this rank line; their costs are respectively (-1) and (+1) in leaf count. The adjacent binomial-capacity ratios above say which direction has raw capacity surplus away from the critical slope. The rank-carry tilt factor (3q-2) is the corresponding dual potential at the distinguished bias.
+
+The global problem is therefore to choose these rank flows across successive depths so that the residual stocks (s_A) remain feasible, while the total positive (split) cost is (O(n)). This formulation makes the prefix-tree coupling explicit: local coin feasibility is easy, but the stock at depth (k) is determined by all earlier allocations.
+
