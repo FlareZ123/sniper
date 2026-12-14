@@ -40,3 +40,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+### R3 missing-edge edge-weight theorem (partial result)
+
+In the cubic-geodetic R3 strip, the transported angle identities yield an integer edge weight \(w_{xy}=q(x)-3q_i(x)+T_i(x)\), independent of the endpoint. Its incident weights sum to \(2k\) at every vertex, and the pair-incidence trie bound gives \(w_{xy}\ge q_i(x),q_i(y)\) for \(r\ge8\). Thus \(\sum_{e}w_e=nk\) and \(\sum_{xy}|q(x)-q(y)|\le nk\). For \(r=9\), all root angles are occupied, so the edge weights are strictly positive. This is a proved structural restriction, not a complete resolution of the remaining \(r=8,9\) cases. See [derivation](../problems/cubic-geodetic-blocks/im-results/r3-edge-profile-transport-agent1.md) and [Lean algebra](../problems/cubic-geodetic-blocks/sims/TrackEdgeWeight1.lean).
+
