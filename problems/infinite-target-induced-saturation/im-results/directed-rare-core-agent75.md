@@ -57,3 +57,18 @@ The directedness assumption is substantive: no maximal element alone need not gi
 ## Formal support and limitations
 
 `sims/DirectedRareCore75.lean` proves the finite index-shift injection and the separation of its reserved prefix from its displaced tail under Lean 4.36.0-rc2. The graph embeddings, cardinal fact that an infinite set survives finite deletion, and the assembly of the componentwise embedding are proved analytically above; the Lean file is a local combinatorial certificate, not a formalization of the full theorem.
+
+## Example with continuum many rare component types
+
+The hypothesis is nonvacuous at uncountable scale. Let (X) be the set of binary sequences (x\in\{0,1\}^{\mathbb N}) having infinitely many zeros and infinitely many ones; (|X|=2^{\aleph_0}).
+
+For (x\in X), define (E_x) to be a one-way infinite spine (v_0v_1v_2\cdots), with one pendant path attached at each (v_i), of length (1+x_i). For (n\ge1), let (C_n) be the same spine with a pendant path of length (n+1) attached at every spine vertex.
+
+The spine is exactly the set of vertices lying on an infinite simple path, so it is intrinsically identifiable; its induced graph is a ray with a distinguished endpoint. Consequently (E_x\cong E_y) iff (x=y), and the (C_n) are pairwise nonisomorphic. Also (C_n\not\cong E_x), since every (E_x) has infinitely many pendant paths of length one.
+
+Every (E_x) embeds inducedly into (C_1), by selecting the initial segment of length (1+x_i\le2) in each length-two pendant path. For (n\le m), (C_n\preceq C_m) by truncating each pendant path. Conversely (C_1\not\preceq E_x): an embedding must send the spine to a tail of the spine, but every tail of (E_x) has a length-one pendant path, whereas (C_1) has length two at every spine vertex. Thus every component type in
+[
+H=\bigsqcup_{x\in X}E_x\;\sqcup\;\bigsqcup_{n\ge1}C_n
+]
+is rare (multiplicity one), the mutual-embeddability poset is directed (all types embed into some (C_m)), and it has no maximal element ((C_n\prec C_{n+1}), while each (E_x\prec C_1)). The theorem therefore applies to a graph with continuum many distinct rare component types and (|H|=2^{\aleph_0}): no finite pair-edit set can destroy every induced copy of (H).
+
