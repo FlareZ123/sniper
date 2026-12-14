@@ -120,3 +120,10 @@ The [new arbitrary-weight sample formula](results/arbitrary-weight-sample-determ
 \prod_{t=0}^{m-1}\prod_{s=0}^t w_{ab^{m-s}+b^{t-s}}.
 \]
 It includes the zero-depth case and the saturated-lattice index interpretation. Root and author-team reconstruction accept this short new proof; nonauthor review remains outstanding. The prior-implied original disposition and original-question count remain unchanged.
+
+
+## Agent80 periodicity review and exact minimum state count
+
+[Agent80 independently ACCEPTs the complete periodicity/automaticity classification](im-results/review-periodicity-agent80.md), frozen blob `87b3d2fddcdf02a158c155f6035f4a4524c90f50`, including composite bases, the exact least-period formula and both separating examples. This is separate from the earlier weighted-block review and adds no original count.
+
+The [new minimum-state theorem](results/minimal-weight-automata-agent80.md) identifies states with distinct infinite parameter-column tails. Their number is the exact minimum for positive inputs; a prescribed zero value requires one extra state precisely when its constant tail is absent. The finite preperiod/period data give an exact finite comparison test and the sharp bound (b-1)(H+L). Root and author-team reconstruction accept the proof; nonauthor review remains outstanding.

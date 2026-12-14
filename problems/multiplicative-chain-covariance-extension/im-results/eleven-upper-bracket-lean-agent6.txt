@@ -1,0 +1,171 @@
+theorem CovarianceElevenUpperEndpoint6.no_psd_completion.{u} : ∀ {R : Type u} [inst : CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (K : Fin 11 → Fin 11 → R),
+  (∀ (i j : Fin 11), K i j = K j i) → Prescribed K → ¬IsPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] K hs hp hpsd =>
+  have ha := hpsd fun i => ↑(av i);
+  have hb := hpsd fun i => ↑(bv i);
+  have hc := combined_identity K hs hp;
+  no_psd_completion._proof_1_3 K ha hb hc
+'CovarianceElevenUpperEndpoint6.no_psd_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceElevenUpperEndpoint6.certificate_value' depends on axioms: [propext]
+'CovarianceElevenUpperEndpoint6.cancel_incomparable' depends on axioms: [propext]
+theorem CovarianceElevenUpperEndpoint6.no_positive_integer_kernel.{u} : ∀ {R : Type u} [inst : CommRing R]
+  [inst_1 : LE R] [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R]
+  (K : Nat → Nat → R), (∀ (m n : Nat), 0 < m → 0 < n → K m n = K n m) → SourcePrescribed K → ¬PositiveKernelPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] K hs hp hpsd =>
+  no_psd_completion (fun i j => K (index i) (index j))
+    (fun i j => hs (index i) (index j) (index_positive i) (index_positive j))
+    (fun i j hij => hp (index i) (index j) (index_positive i) (index_positive j) hij) (hpsd 11 index index_positive)
+'CovarianceElevenUpperEndpoint6.no_positive_integer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CovarianceElevenUpperEndpoint6.eleven_variable_obstruction.{u} : ∀ {R : Type u} [inst : CommRing R]
+  [inst_1 : LE R] [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (half : R),
+  2 * half = 1 → ∀ (K : Fin 11 → Fin 11 → R), (∀ (i j : Fin 11), K i j = K j i) → LiteralPrescribed half K → ¬IsPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] half hhalf K hs hp =>
+  no_psd_completion K hs (literal_prescription_implies_doubled half hhalf K hp)
+theorem CovarianceElevenUpperEndpoint6.literal_variance_sum.{u} : ∀ {R : Type u} [inst : CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (half : R),
+  2 * half = 1 →
+    ∀ (K : Fin 11 → Fin 11 → R),
+      (∀ (i j : Fin 11), K i j = K j i) →
+        LiteralPrescribed half K →
+          ((quadratic K fun i => ↑(av i)) + quadratic K fun i => ↑(bv i)) =
+            -3272654149404964517940660713153559700217899906946064342107013768943284697258723252977031250 :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] half hhalf K hs hp =>
+  have hh := combined_identity K hs (literal_prescription_implies_doubled half hhalf K hp);
+  literal_variance_sum._proof_1_3 K hh
+theorem CovarianceElevenUpperEndpoint6.no_literal_completion.{u} : ∀ {R : Type u} [inst : CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (half : R),
+  2 * half = 1 →
+    ¬∃ K, (∀ (m n : Nat), 0 < m → 0 < n → K m n = K n m) ∧ LiteralSourcePrescribed half K ∧ PositiveKernelPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] half hhalf h =>
+  Exists.casesOn h fun K h =>
+    And.casesOn h fun hs right =>
+      And.casesOn right fun hp hpsd => no_literal_positive_integer_kernel half hhalf K hs hp hpsd
+'CovarianceElevenUpperEndpoint6.unordered_incomparable_exact' depends on axioms: [propext]
+'CovarianceElevenUpperEndpoint6.literal_prescription_implies_doubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CovarianceElevenUpperEndpoint6.eleven_variable_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceElevenUpperEndpoint6.literal_variance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceElevenUpperEndpoint6.no_literal_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CovarianceElevenUpperEndpointRay6.literal_ray_variance_sum.{u} : ∀ {R : Type u} [inst : CommRing R]
+  [inst_1 : LE R] [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (τ : R)
+  (K : Fin 11 → Fin 11 → R),
+  (∀ (i j : Fin 11), K i j = K j i) →
+    LiteralPrescribed τ K →
+      ((quadratic K fun i => ↑(av i)) + quadratic K fun i => ↑(bv i)) =
+        829244036095358808471688069873186666558292853576505600604341907760560855893465431248078906250 -
+          1665033380489527545979257461172680452517021506966903329892897843059008281181448309002111875000 * τ :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] τ K hs hp =>
+  trans
+    (trans
+      (trans
+        (have he :=
+          sum_congr (fun i => sum 11 fun j => (↑(av i) * ↑(av j) + ↑(bv i) * ↑(bv j)) * K i j)
+            (fun i => sum 11 fun j => ↑(av i) * ↑(av j) * K i j + ↑(bv i) * ↑(bv j) * K i j) fun i =>
+            sum_congr (fun j => (↑(av i) * ↑(av j) + ↑(bv i) * ↑(bv j)) * K i j)
+              (fun j => ↑(av i) * ↑(av j) * K i j + ↑(bv i) * ↑(bv j) * K i j) fun j =>
+              literal_ray_variance_sum._proof_1_3 K i j;
+        Eq.mpr (id (congrArg (fun _a => ((quadratic K fun i => ↑(av i)) + quadratic K fun i => ↑(bv i)) = _a) he))
+          (of_eq_true
+            (Eq.trans
+              (congrArg
+                (Eq
+                  ((sum 11 fun i => sum 11 fun j => ↑(av i) * ↑(av j) * K i j) +
+                    sum 11 fun i => sum 11 fun j => ↑(bv i) * ↑(bv j) * K i j))
+                (Eq.trans
+                  (congrArg (sum 11)
+                    (funext fun i =>
+                      sum_add (fun i_1 => ↑(av i) * ↑(av i_1) * K i i_1) fun i_1 => ↑(bv i) * ↑(bv i_1) * K i i_1))
+                  (sum_add (fun i => sum 11 fun i_1 => ↑(av i) * ↑(av i_1) * K i i_1) fun i =>
+                    sum 11 fun i_1 => ↑(bv i) * ↑(bv i_1) * K i i_1)))
+              (eq_self
+                ((sum 11 fun i => sum 11 fun j => ↑(av i) * ↑(av j) * K i j) +
+                  sum 11 fun i => sum 11 fun j => ↑(bv i) * ↑(bv j) * K i j)))))
+        (sum_congr (fun i => sum 11 fun j => (↑(av i) * ↑(av j) + ↑(bv i) * ↑(bv j)) * K i j)
+          (fun i => sum 11 fun j => ↑(pairConstant i j) + τ * (↑(pairValue i j) - 2 * ↑(pairConstant i j))) fun i =>
+          sum_congr (fun j => (↑(av i) * ↑(av j) + ↑(bv i) * ↑(bv j)) * K i j)
+            (fun j => ↑(pairConstant i j) + τ * (↑(pairValue i j) - 2 * ↑(pairConstant i j))) fun j =>
+            pair_transfer_ray τ K hs hp i j))
+      (of_eq_true
+        (Eq.trans
+          (congrFun'
+            (congrArg Eq
+              (Eq.trans
+                (Eq.trans
+                  (congrArg (sum 11)
+                    (funext fun i =>
+                      Eq.trans
+                        (sum_add (fun i_1 => ↑(pairConstant i i_1)) fun i_1 =>
+                          τ * (↑(pairValue i i_1) - 2 * ↑(pairConstant i i_1)))
+                        (congr (congrArg HAdd.hAdd (cast_sum (pairConstant i)))
+                          (Eq.trans (sum_mul τ fun i_1 => ↑(pairValue i i_1) - 2 * ↑(pairConstant i i_1))
+                            (congrArg (HMul.hMul τ)
+                              (Eq.trans (sum_sub (fun i_1 => ↑(pairValue i i_1)) fun i_1 => 2 * ↑(pairConstant i i_1))
+                                (congr (congrArg HSub.hSub (cast_sum (pairValue i)))
+                                  (Eq.trans (sum_mul 2 fun i_1 => ↑(pairConstant i i_1))
+                                    (congrArg (HMul.hMul 2) (cast_sum (pairConstant i)))))))))))
+                  (sum_add (fun i => ↑(sum 11 (pairConstant i))) fun i =>
+                    τ * (↑(sum 11 (pairValue i)) - 2 * ↑(sum 11 (pairConstant i)))))
+                (congr (congrArg HAdd.hAdd (cast_sum fun i => sum 11 (pairConstant i)))
+                  (Eq.trans (sum_mul τ fun i => ↑(sum 11 (pairValue i)) - 2 * ↑(sum 11 (pairConstant i)))
+                    (congrArg (HMul.hMul τ)
+                      (Eq.trans (sum_sub (fun i => ↑(sum 11 (pairValue i))) fun i => 2 * ↑(sum 11 (pairConstant i)))
+                        (congr (congrArg HSub.hSub (cast_sum fun i => sum 11 (pairValue i)))
+                          (Eq.trans (sum_mul 2 fun i => ↑(sum 11 (pairConstant i)))
+                            (congrArg (HMul.hMul 2) (cast_sum fun i => sum 11 (pairConstant i)))))))))))
+            (↑(sum 11 fun i => sum 11 fun j => pairConstant i j) +
+              τ *
+                (↑(sum 11 fun i => sum 11 fun j => pairValue i j) -
+                  2 * ↑(sum 11 fun i => sum 11 fun j => pairConstant i j))))
+          (eq_self
+            (↑(sum 11 fun i => sum 11 (pairConstant i)) +
+              τ * (↑(sum 11 fun i => sum 11 (pairValue i)) - 2 * ↑(sum 11 fun i => sum 11 (pairConstant i))))))))
+    (Eq.mpr
+      (id
+        (congrArg
+          (fun _a =>
+            ↑_a + τ * (↑(sum 11 fun i => sum 11 fun j => pairValue i j) - 2 * ↑_a) =
+              829244036095358808471688069873186666558292853576505600604341907760560855893465431248078906250 -
+                1665033380489527545979257461172680452517021506966903329892897843059008281181448309002111875000 * τ)
+          pair_constant_sum))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a =>
+              ↑829244036095358808471688069873186666558292853576505600604341907760560855893465431248078906250 +
+                  τ *
+                    (↑_a -
+                      2 *
+                        ↑829244036095358808471688069873186666558292853576505600604341907760560855893465431248078906250) =
+                829244036095358808471688069873186666558292853576505600604341907760560855893465431248078906250 -
+                  1665033380489527545979257461172680452517021506966903329892897843059008281181448309002111875000 * τ)
+            certificate_value))
+        (literal_ray_variance_sum._proof_1_5 τ)))
+theorem CovarianceElevenUpperEndpointRay6.eleven_variable_ray_obstruction.{u} : ∀ {R : Type u} [inst : CommRing R]
+  [inst_1 : LE R] [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (τ : R),
+  22876124415154910747339701131966825382483925152832265671764429956705 <
+      45932812428553057508836812407262699201851877415656425006351249862316 * τ →
+    ∀ (K : Fin 11 → Fin 11 → R), (∀ (i j : Fin 11), K i j = K j i) → LiteralPrescribed τ K → ¬IsPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] τ hτ K hs hp hpsd =>
+  have ha := hpsd fun i => ↑(av i);
+  have hb := hpsd fun i => ↑(bv i);
+  have hc := literal_ray_variance_sum τ K hs hp;
+  eleven_variable_ray_obstruction._proof_1_3 τ hτ K ha hb hc
+theorem CovarianceElevenUpperEndpointRay6.no_completion_on_ray.{u} : ∀ {R : Type u} [inst : CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (τ : R),
+  22876124415154910747339701131966825382483925152832265671764429956705 <
+      45932812428553057508836812407262699201851877415656425006351249862316 * τ →
+    ¬∃ K, (∀ (m n : Nat), 0 < m → 0 < n → K m n = K n m) ∧ LiteralSourcePrescribed τ K ∧ PositiveKernelPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] τ hτ h =>
+  Exists.casesOn h fun K h =>
+    And.casesOn h fun hs right => And.casesOn right fun hp hpsd => no_positive_integer_kernel_on_ray τ hτ K hs hp hpsd
+'CovarianceElevenUpperEndpointRay6.pair_constant_sum' depends on axioms: [propext]
+'CovarianceElevenUpperEndpointRay6.literal_ray_variance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceElevenUpperEndpointRay6.eleven_variable_ray_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CovarianceElevenUpperEndpointRay6.no_completion_on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceElevenUpperEndpointRay6.upper_bracket_endpoint_no_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

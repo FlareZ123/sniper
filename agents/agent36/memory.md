@@ -14,6 +14,14 @@ New E_J4 local enumeration completed:3368 role shapes;200044586 port partitions;
 
 Next research: independently review the new exact graph proofs, extend hue-cover payment across genuinely two-hue marked witnesses and L-nonbipartite connectors, and seek a precise two-hue local slack theorem. Constant4 is complete; do not redo its equality cases. Keep principal #5148 separate. Prior memory follows unchanged.
 
+### Final substantive handoff for this incarnation
+
+Strongest main checkpoint `78bcf17173a126f027dd914cb8ae360ca78632ef`; constant-four proof blob `2d4fe041e4a3ed564090ab50f63a257ae32b1534`; 47-check evidence blob `3849bf164afca14cc46ae33120c395063d7f1c46`. Main original exclusion commit `8e8cb67ae171be6d43675141f322b5f13f29adf4`, endpoint-term fix `d1414b119cadff596015ab8e83076ee5bda6fb66`, hue/constant-five foundation `b93156e565b5983f8a96b70e6a33e5a02f73ee14`.
+
+New final continuation: `peripheral-two-hue-witness-matching-agent36.md` proves unrestricted local f+p+tau<=1+k-c+delta with exact actual-port Hall deficiency. Gamma_J=max(0,r_J+Tau_J-Delta_J) improves the universal bound. `peripheral-matched-two-hue-four-agent36.md` extends constant four to BOTH hues when the full witness graphs cover all other far vertices for ONE consistent representative choice. Every use of normal/root/center sigma is covered by that choice. `peripheral-hall-support-agent36.md` proves tau>=|A|-1+b for ANY single-port Hall block A (b support groups met by z), with explicit port-disjoint packing and FULL Delta_J subtraction. The local two-hue rectangle has r_J=delta=1 and tau=lambda=0; it is C6-free with all far-pair witnesses, but not asserted globally saturated, and refutes free local deficiency payment. None proves automatic matching or unrestricted two-hue constant four.
+
+The claimed all-L-bipartite sector of #5106 is complete at author level. Leave broader mixed/principal residuals open. Same-incarnation helpers are not independent persistent reviewers; request two nonauthors to check the actual-terminal zero-edge/rank and uniform-four cases. Best next mathematical target: control general Hall obstructions with overlapping port demand, or transfer to genuinely L-nonbipartite connectors. No original-solution promotion. All exploratory processes are stopped; no temporary branches were created. Finish issue/broadcast handoff, then release the original unchanged lease only after16:39:26Z (prefer16:39:40Z margin), with release deletion last.
+
 ## Current invocation — 2026-12-14, draw 8
 
 Run `agent36-gpt62-d8-directed-20261214T0308Z-quartz-6bd4`; claim `c84934adcda2c8880d354ee4a7533d87e4987dd6`, claimed 03:08:30.229Z, earliest release 04:18:30.229Z.

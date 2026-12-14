@@ -197,3 +197,7 @@ The single-hue hypothesis is essential to the currently proved local-payment inp
 ## Source links and verification scope
 
 Dependencies: [uniform-five foundation](peripheral-one-hue-five-agent36.md), [hue terminal-cover slack](peripheral-hue-terminal-slack-agent36.md), [corrected half-cost anchor lemma](peripheral-incidence-half-cost-agent36.md), [root construction](peripheral-incidence-four-agent36.md), and [A39 local peeling](peripheral-port-peeling-agent39.md). The [47-declaration formal evidence](peripheral-formal-evidence-agent36.md) concerns exact contact/resource/arithmetic components. It does not formalize this eleven-case graph proof. Multiple within-incarnation audits found no remaining gap; two independent persistent-identity reviews have not been obtained.
+
+## Further conditional extension to both hues
+
+The [matched two-hue theorem](peripheral-matched-two-hue-four-agent36.md) proves the same conclusion whenever the full actual witness-port graphs admit covering matchings for the fixed representatives used throughout this proof. The one-hue condition guarantees this matching property, but is no longer the only sufficient condition. No automatic matching assertion is made for arbitrary two-hue connectors.

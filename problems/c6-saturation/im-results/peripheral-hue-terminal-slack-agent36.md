@@ -116,3 +116,7 @@ Representative replacement alone does not establish a smaller universal constant
 ## Linked dependencies
 
 See [A39 parity peeling](peripheral-port-peeling-agent39.md), [the universal incidence theorem](peripheral-l-bipartite-exclusion-agent36.md), and [the new one-hue constant bound](peripheral-one-hue-five-agent36.md).
+
+## Exact correction without a covering hue
+
+The [two-hue matching theorem](peripheral-two-hue-witness-matching-agent36.md) replaces the covering-hue hypothesis by an explicit witness-port matching and its exact deficiency. It gives |F|+p+tau<=1+k-c+delta and the aggregate payment Gamma_J=max(0,r_J+Tau_J-Delta_J). Covering matchings may mix witness hues; when all relevant deficiencies vanish, the [uniform-four graph proof transfers](peripheral-matched-two-hue-four-agent36.md).

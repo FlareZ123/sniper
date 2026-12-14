@@ -152,11 +152,17 @@ assert c4_gap > F(6, 5)
 
 # Necessary aggregate bound in the surviving connected exact-four case.
 # It is explicitly compatible with the inherited signed lower bound.
-exceptional_weight_bound = (8 - 4 * d * F(123, 62) - rho * Y * F(39, 31) ** 2) / 2
-assert exceptional_weight_bound == F(88866490253667847427296518049215113924, 149943999200207481240270970600477338005)
-assert 4 * ell < exceptional_weight_bound < F(592665, 1000000)
+assert 4 * 2 * a - 2 * Y == 3180 and Y - 2 * a == 848
+exceptional_weight_bound = (8 - 4 * d * F(123, 62) - rho * (Y * F(39, 31) ** 2 + 3180 * F(8, 31) ** 2)) / 2
+assert exceptional_weight_bound == F(2184431159792928664294129921973742228924, 4648263975206431918448400088614797478155)
+union_edge_bound = 1 - (d * F(123, 62) + rho * 848 * F(23, 31) ** 2) / 2
+assert union_edge_bound == F(8800562711137238747875727631844200089009, 13944791925619295755345200265844392434465)
+exceptional_weight_lower = 4 * (1 - 2 * union_edge_bound)
+assert exceptional_weight_lower == F(-14625333986620726961625019991376030974212, 13944791925619295755345200265844392434465)
+assert F(-1048803, 1000000) < exceptional_weight_lower < exceptional_weight_bound < F(469946, 1000000)
+assert 4 * ell < exceptional_weight_lower
 exceptional_Z_bound = 4 * ci / L**2 + s0 * exceptional_weight_bound
-assert exceptional_Z_bound < F(227416, 10**11)
+assert exceptional_Z_bound < F(2186369, 10**12)
 for x, y in product(range(p), repeat=2):
     solutions = [mask for mask in (1, 2, 3) if ((x if mask & 1 else 0) + (y if mask & 2 else 0)) % p == 1]
     common = 3
@@ -234,8 +240,8 @@ print("With exactly4 exceptional entries, all4 have valuation>=0")
 print("Connected four-edge case: residues Pi_e-U=1; exactly1 F-edge per column")
 print("Each exceptional edge overlap is between64 and1074; total3286")
 print("C4 arithmetic forces q_full239; localized real Schur gap>6/5 excludes it")
-print("Surviving connected case: sum of4 exceptional W weights<0.592665")
-print("This remains compatible with the inherited lower bound4*ell")
+print("Surviving connected case: -1.048803<sum of4 exceptional W weights<0.469946")
+print("The strengthened exact bounds remain compatible; no exclusion claimed")
 print("Balanced boundary zero-sum assignments checked:", boundary_cases)
 print("Dumbbell residue contradiction: 20+20-19=21 != a=0 mod23")
 print("Odd-triangle zero-row cases checked:", triangle_cases)
