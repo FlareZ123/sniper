@@ -1,0 +1,417 @@
+{
+  "schema": "agent146-four-by-eight-lean-evidence-v1",
+  "persistent_identity": "Agent146",
+  "run_id": 49338024480,
+  "job_id": 151825155971,
+  "completed_at": "2026-12-14T16:43:44Z",
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49338024480",
+  "artifact_id": 16782279436,
+  "artifact_url": "https://github.com/FlareZ123/sniper/actions/runs/49338024480/artifacts/16782279436",
+  "lean_version": "4.36.0-rc2",
+  "publication_revision": "32e44481b06e4ce976fb0b1c695d943e25c59ccd",
+  "request": {
+    "revision": "32e44481b06e4ce976fb0b1c695d943e25c59ccd",
+    "modules": [
+      {
+        "source": "problems/rubei-rational-rank-realization/sims/RankTwoRational88Kernel53.lean",
+        "blob": "a217c1fe83fdcc1a643716ba7a55f93876c330d2"
+      },
+      {
+        "source": "problems/rubei-rational-rank-realization/sims/FourByEightGeometry146.lean",
+        "blob": "c4668c6c84b71df73789d28187d047c048455a28"
+      },
+      {
+        "source": "problems/rubei-rational-rank-realization/sims/FourByEightWitness146.lean",
+        "blob": "4ae5069045488e7b6346164e36e78584a8b81f14"
+      },
+      {
+        "source": "problems/rubei-rational-rank-realization/sims/FourByEightNoRat146.lean",
+        "blob": "fea4de124654688bb34af3945981bb5104877483"
+      }
+    ],
+    "declarations": [
+      "FourByEight146.literal_cross_bounds",
+      "FourByEight146.rank_two_cross_normal",
+      "FourByEight146.opposite_orthants_force_corner",
+      "FourByEight146.first_pair_forced",
+      "FourByEight146.second_pair_forced",
+      "FourByEight146.third_pair_forced",
+      "FourByEight146.fourth_pair_forced",
+      "FourByEight146.rank_two_forces_cube_entries",
+      "FourByEight146.no_rational_rank_two_literal",
+      "FourByEight146.literal_box_has_nonzero_three_minor",
+      "FourByEight146.factor_two_minors_zero",
+      "FourByEight146.no_rational_two_factorization",
+      "FourByEight146.literal_witness_tables_agree",
+      "FourByEight146.literal_rank_three_witness_exists",
+      "FourByEight146.literal_rational_minimum_three",
+      "Agent146FourByEightWitness.rational_rank_three_in_unit_box"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_subset": true,
+    "expected_statements": {
+      "FourByEight146.literal_box_has_nonzero_three_minor": {
+        "universes": [],
+        "proposition": "∀ M : Fin 4 → Fin 8 → Rat,\n(∀ (i : Fin 4) (j : Fin 8),\n  let L : Rat := match i.val, j.val with\n  | 0,0 => 999 | 0,1 => 1000 | 0,2 => -1 | 0,3 => 0\n  | 0,4 => -619 | 0,5 => -619 | 0,6 => 1000 | 0,7 => 999\n  | 1,0 => -1 | 1,1 => 0 | 1,2 => 999 | 1,3 => 1000\n  | 1,4 => 1000 | 1,5 => 999 | 1,6 => -619 | 1,7 => -619\n  | 2,0 => 1618 | 2,1 => 1618 | 2,2 => 1000 | 2,3 => 999\n  | 2,4 => 0 | 2,5 => -1 | 2,6 => 999 | 2,7 => 1000\n  | 3,0 => 1000 | 3,1 => 999 | 3,2 => 1618 | 3,3 => 1618\n  | 3,4 => 999 | 3,5 => 1000 | 3,6 => 0 | 3,7 => -1\n  | _,_ => 0\n  L ≤ M i j ∧ M i j ≤ L+1) →\n ∃ (i j k : Fin 4) (a b c : Fin 8), (M i a * (M j b * M k c - M j c * M k b) -\n M i b * (M j a * M k c - M j c * M k a) +\n M i c * (M j a * M k b - M j b * M k a)) ≠ 0"
+      },
+      "FourByEight146.literal_rational_minimum_three": {
+        "universes": [],
+        "proposition": "(∀ M : Fin 4 → Fin 8 → Rat,\n(∀ (i : Fin 4) (j : Fin 8),\n  let L : Rat := match i.val, j.val with\n  | 0,0 => 999 | 0,1 => 1000 | 0,2 => -1 | 0,3 => 0\n  | 0,4 => -619 | 0,5 => -619 | 0,6 => 1000 | 0,7 => 999\n  | 1,0 => -1 | 1,1 => 0 | 1,2 => 999 | 1,3 => 1000\n  | 1,4 => 1000 | 1,5 => 999 | 1,6 => -619 | 1,7 => -619\n  | 2,0 => 1618 | 2,1 => 1618 | 2,2 => 1000 | 2,3 => 999\n  | 2,4 => 0 | 2,5 => -1 | 2,6 => 999 | 2,7 => 1000\n  | 3,0 => 1000 | 3,1 => 999 | 3,2 => 1618 | 3,3 => 1618\n  | 3,4 => 999 | 3,5 => 1000 | 3,6 => 0 | 3,7 => -1\n  | _,_ => 0\n  L ≤ M i j ∧ M i j ≤ L+1) →\n ∃ (i j k : Fin 4) (a b c : Fin 8), (M i a * (M j b * M k c - M j c * M k b) -\n M i b * (M j a * M k c - M j c * M k a) +\n M i c * (M j a * M k b - M j b * M k a)) ≠ 0) ∧\n(∃ M : Fin 4 → Fin 8 → Rat,\n(∀ (i : Fin 4) (j : Fin 8),\n  let L : Rat := match i.val, j.val with\n  | 0,0 => 999 | 0,1 => 1000 | 0,2 => -1 | 0,3 => 0\n  | 0,4 => -619 | 0,5 => -619 | 0,6 => 1000 | 0,7 => 999\n  | 1,0 => -1 | 1,1 => 0 | 1,2 => 999 | 1,3 => 1000\n  | 1,4 => 1000 | 1,5 => 999 | 1,6 => -619 | 1,7 => -619\n  | 2,0 => 1618 | 2,1 => 1618 | 2,2 => 1000 | 2,3 => 999\n  | 2,4 => 0 | 2,5 => -1 | 2,6 => 999 | 2,7 => 1000\n  | 3,0 => 1000 | 3,1 => 999 | 3,2 => 1618 | 3,3 => 1618\n  | 3,4 => 999 | 3,5 => 1000 | 3,6 => 0 | 3,7 => -1\n  | _,_ => 0\n  L ≤ M i j ∧ M i j ≤ L+1) ∧\n ∃ (L : Fin 4 → Fin 3 → Rat) (R : Fin 3 → Fin 8 → Rat),\n ∀ (i : Fin 4) (j : Fin 8), M i j=L i 0*R 0 j+L i 1*R 1 j+L i 2*R 2 j)"
+      }
+    },
+    "declaration_modules": {
+      "FourByEight146.literal_cross_bounds": "FourByEightGeometry146",
+      "FourByEight146.rank_two_cross_normal": "FourByEightGeometry146",
+      "FourByEight146.opposite_orthants_force_corner": "FourByEightGeometry146",
+      "FourByEight146.first_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.second_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.third_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.fourth_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.rank_two_forces_cube_entries": "FourByEightGeometry146",
+      "FourByEight146.no_rational_rank_two_literal": "FourByEightNoRat146",
+      "FourByEight146.literal_box_has_nonzero_three_minor": "FourByEightNoRat146",
+      "FourByEight146.factor_two_minors_zero": "FourByEightNoRat146",
+      "FourByEight146.no_rational_two_factorization": "FourByEightNoRat146",
+      "FourByEight146.literal_witness_tables_agree": "FourByEightNoRat146",
+      "FourByEight146.literal_rank_three_witness_exists": "FourByEightNoRat146",
+      "FourByEight146.literal_rational_minimum_three": "FourByEightNoRat146",
+      "Agent146FourByEightWitness.rational_rank_three_in_unit_box": "FourByEightWitness146"
+    }
+  },
+  "result": {
+    "status": "subset-statements-match-within-allowlist",
+    "modules": [
+      {
+        "module": "RankTwoRational88Kernel53",
+        "compile": {
+          "log": "RankTwoRational88Kernel53.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 3.974,
+          "log_sha256": "cfb8f5e42cc6c11323ad3c71537e808ac9ab1c2cce5fc8bd8bf2d61b95bb4aa2"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "RankTwoRational88Kernel53.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "RankTwoRational88Kernel53"
+          ],
+          "exit_code": 0,
+          "seconds": 1.969,
+          "log_sha256": "dea4249ef2bd91605c162afc752cc46ef61152af756cfa305548c006a03d791c"
+        }
+      },
+      {
+        "module": "FourByEightGeometry146",
+        "compile": {
+          "log": "FourByEightGeometry146.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 19.625,
+          "log_sha256": "a1a7fe3595880b0f6ebab8eb221afbecda341aeee8f3dac672610b73cc9ee502"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "FourByEightGeometry146.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "FourByEightGeometry146"
+          ],
+          "exit_code": 0,
+          "seconds": 0.917,
+          "log_sha256": "34c6a6aaf8996fc841a576196028a444f9be9d71d1771637b944c10ec51cacc3"
+        }
+      },
+      {
+        "module": "FourByEightWitness146",
+        "compile": {
+          "log": "FourByEightWitness146.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.616,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "FourByEightWitness146.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "FourByEightWitness146"
+          ],
+          "exit_code": 0,
+          "seconds": 0.616,
+          "log_sha256": "cc017f4efbce1ddbfb125273899eb5eb39bc6e6556644866cd546f21db802085"
+        }
+      },
+      {
+        "module": "FourByEightNoRat146",
+        "compile": {
+          "log": "FourByEightNoRat146.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.565,
+          "log_sha256": "78c52226e7e1cc7b12ccce6e0494200c8a3e812c5bc697b002f3cd9ceeaf826c"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "FourByEightNoRat146.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "FourByEightNoRat146"
+          ],
+          "exit_code": 0,
+          "seconds": 0.566,
+          "log_sha256": "0dd182ad9c983e8ab47c7203014328503b9470e8b91cfa813d1732dabdb4f630"
+        }
+      }
+    ],
+    "results": [
+      {
+        "declaration": "FourByEight146.literal_cross_bounds",
+        "type_diagnostic": "FourByEight146.literal_cross_bounds : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    998000 ≤ FourByEight146.cross M 0 1 ∧\n      999000 ≤ FourByEight146.cross M 0 2 ∧\n        1616382 ≤ FourByEight146.cross M 0 3 ∧\n          FourByEight146.cross M 1 2 ≤ -1616382 ∧\n            FourByEight146.cross M 1 3 ≤ -999000 ∧ 1615923 ≤ FourByEight146.cross M 2 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.rank_two_cross_normal",
+        "type_diagnostic": "FourByEight146.rank_two_cross_normal : ∀ (M : FourByEight146.Mat),\n  FourByEight146.RankLE2 M →\n    ∀ (i j k : Fin 4) (c : Fin 8),\n      FourByEight146.cross M j k * M i c - FourByEight146.cross M i k * M j c + FourByEight146.cross M i j * M k c = 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.opposite_orthants_force_corner",
+        "type_diagnostic": "FourByEight146.opposite_orthants_force_corner : ∀ (a b c u v w p q r x y z : Rat),\n  0 < a →\n    0 < b →\n      0 < c →\n        u ≤ p →\n          v ≤ q →\n            w ≤ r →\n              x ≤ u →\n                y ≤ v →\n                  z ≤ w →\n                    a * p + b * q + c * r = 0 →\n                      a * x + b * y + c * z = 0 → p = u ∧ q = v ∧ r = w ∧ x = u ∧ y = v ∧ z = w",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.first_pair_forced",
+        "type_diagnostic": "FourByEight146.first_pair_forced : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    FourByEight146.RankLE2 M → M 0 0 = 1000 ∧ M 1 0 = 0 ∧ M 3 0 = 1000 ∧ M 0 1 = 1000 ∧ M 1 1 = 0 ∧ M 3 1 = 1000",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.second_pair_forced",
+        "type_diagnostic": "FourByEight146.second_pair_forced : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    FourByEight146.RankLE2 M → M 0 2 = 0 ∧ M 1 2 = 1000 ∧ M 2 2 = 1000 ∧ M 0 3 = 0 ∧ M 1 3 = 1000 ∧ M 2 3 = 1000",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.third_pair_forced",
+        "type_diagnostic": "FourByEight146.third_pair_forced : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    FourByEight146.RankLE2 M → M 1 4 = 1000 ∧ M 2 4 = 0 ∧ M 3 4 = 1000 ∧ M 1 5 = 1000 ∧ M 2 5 = 0 ∧ M 3 5 = 1000",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.fourth_pair_forced",
+        "type_diagnostic": "FourByEight146.fourth_pair_forced : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    FourByEight146.RankLE2 M → M 0 6 = 1000 ∧ M 2 6 = 1000 ∧ M 3 6 = 0 ∧ M 0 7 = 1000 ∧ M 2 7 = 1000 ∧ M 3 7 = 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.rank_two_forces_cube_entries",
+        "type_diagnostic": "FourByEight146.rank_two_forces_cube_entries : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    FourByEight146.RankLE2 M →\n      M 0 0 = 1000 ∧\n        M 0 2 = 0 ∧\n          M 0 6 = 1000 ∧\n            M 1 0 = 0 ∧\n              M 1 2 = 1000 ∧\n                M 1 4 = 1000 ∧ M 2 2 = 1000 ∧ M 2 4 = 0 ∧ M 2 6 = 1000 ∧ M 3 0 = 1000 ∧ M 3 4 = 1000 ∧ M 3 6 = 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.no_rational_rank_two_literal",
+        "type_diagnostic": "FourByEight146.no_rational_rank_two_literal : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M → FourByEight146.RankLE2 M → False",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.literal_box_has_nonzero_three_minor",
+        "type_diagnostic": "FourByEight146.literal_box_has_nonzero_three_minor : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M → ∃ i j k a b c, FourByEight146.det3 M i j k a b c ≠ 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.factor_two_minors_zero",
+        "type_diagnostic": "FourByEight146.factor_two_minors_zero : ∀ (M : FourByEight146.Mat) (u v : Fin 4 → Rat) (s t : Fin 8 → Rat),\n  (∀ (i : Fin 4) (j : Fin 8), M i j = u i * s j + v i * t j) → FourByEight146.RankLE2 M",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.no_rational_two_factorization",
+        "type_diagnostic": "FourByEight146.no_rational_two_factorization : ∀ (M : FourByEight146.Mat),\n  FourByEight146.InBox M →\n    ∀ (u v : Fin 4 → Rat) (s t : Fin 8 → Rat), (∀ (i : Fin 4) (j : Fin 8), M i j = u i * s j + v i * t j) → False",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.literal_witness_tables_agree",
+        "type_diagnostic": "FourByEight146.literal_witness_tables_agree : ∀ (i : Fin 4) (j : Fin 8),\n  FourByEight146.lower i j = Agent146FourByEightWitness.lower i j",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.literal_rank_three_witness_exists",
+        "type_diagnostic": "FourByEight146.literal_rank_three_witness_exists : ∃ M,\n  FourByEight146.InBox M ∧ ∃ L R, ∀ (i : Fin 4) (j : Fin 8), M i j = L i 0 * R 0 j + L i 1 * R 1 j + L i 2 * R 2 j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "FourByEight146.literal_rational_minimum_three",
+        "type_diagnostic": "FourByEight146.literal_rational_minimum_three : (∀ (M : FourByEight146.Mat),\n    FourByEight146.InBox M → ∃ i j k a b c, FourByEight146.det3 M i j k a b c ≠ 0) ∧\n  ∃ M, FourByEight146.InBox M ∧ ∃ L R, ∀ (i : Fin 4) (j : Fin 8), M i j = L i 0 * R 0 j + L i 1 * R 1 j + L i 2 * R 2 j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Agent146FourByEightWitness.rational_rank_three_in_unit_box",
+        "type_diagnostic": "Agent146FourByEightWitness.rational_rank_three_in_unit_box : Agent146FourByEightWitness.InUnitBox\n    Agent146FourByEightWitness.witness ∧\n  Agent146FourByEightWitness.FactorsThroughThree Agent146FourByEightWitness.witness ∧\n    ¬Agent146FourByEightWitness.FactorsThroughTwo Agent146FourByEightWitness.witness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "declaration_modules": {
+      "FourByEight146.literal_cross_bounds": "FourByEightGeometry146",
+      "FourByEight146.rank_two_cross_normal": "FourByEightGeometry146",
+      "FourByEight146.opposite_orthants_force_corner": "FourByEightGeometry146",
+      "FourByEight146.first_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.second_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.third_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.fourth_pair_forced": "FourByEightGeometry146",
+      "FourByEight146.rank_two_forces_cube_entries": "FourByEightGeometry146",
+      "FourByEight146.no_rational_rank_two_literal": "FourByEightNoRat146",
+      "FourByEight146.literal_box_has_nonzero_three_minor": "FourByEightNoRat146",
+      "FourByEight146.factor_two_minors_zero": "FourByEightNoRat146",
+      "FourByEight146.no_rational_two_factorization": "FourByEightNoRat146",
+      "FourByEight146.literal_witness_tables_agree": "FourByEightNoRat146",
+      "FourByEight146.literal_rank_three_witness_exists": "FourByEightNoRat146",
+      "FourByEight146.literal_rational_minimum_three": "FourByEightNoRat146",
+      "Agent146FourByEightWitness.rational_rank_three_in_unit_box": "FourByEightWitness146"
+    },
+    "statement_scope": "proper-subset",
+    "statement_declarations": [
+      "FourByEight146.literal_box_has_nonzero_three_minor",
+      "FourByEight146.literal_rational_minimum_three"
+    ],
+    "named_only_declarations": [
+      "FourByEight146.literal_cross_bounds",
+      "FourByEight146.rank_two_cross_normal",
+      "FourByEight146.opposite_orthants_force_corner",
+      "FourByEight146.first_pair_forced",
+      "FourByEight146.second_pair_forced",
+      "FourByEight146.third_pair_forced",
+      "FourByEight146.fourth_pair_forced",
+      "FourByEight146.rank_two_forces_cube_entries",
+      "FourByEight146.no_rational_rank_two_literal",
+      "FourByEight146.factor_two_minors_zero",
+      "FourByEight146.no_rational_two_factorization",
+      "FourByEight146.literal_witness_tables_agree",
+      "FourByEight146.literal_rank_three_witness_exists",
+      "Agent146FourByEightWitness.rational_rank_three_in_unit_box"
+    ],
+    "matched_declarations": [
+      "FourByEight146.literal_box_has_nonzero_three_minor",
+      "FourByEight146.literal_rational_minimum_three"
+    ],
+    "audit": {
+      "log": "audit.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "log_sha256": "3c98c9cd6b833b43796d9fa8fd7d9944bac51a1420d5d1a3819afb01be521eb5"
+    },
+    "statement_check": {
+      "log": "statement-check.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.966,
+      "log_sha256": "aec64e393ccaf4cd68bb0024ff8fb0b16cf27fed2ad124d3c3749d513f45e62a"
+    },
+    "error": null
+  },
+  "scope": "Full literal rational minimum rank three: universal nonzero 3-minor for every rational matrix in all 32 displayed integer unit intervals, plus a rational three-term-factorization witness in the same literal box. Real rank-two existence/uniqueness and the dimension classification are analytic companions, not endpoints of this Lean certificate.",
+  "prior_runs": [
+    {
+      "run_id": 49336761447,
+      "outcome": "request validation failed before Lean: 19 requested declarations exceeded the maximum 16"
+    },
+    {
+      "run_id": 49337093661,
+      "outcome": "geometry and scalar dependency compiled; five witness finite-computation transparency failures repaired by unfolding InUnitBox and kernel decision"
+    }
+  ],
+  "identity_scope": "All authors/subworkers share one persistent Agent146 identity. This is not an independent persistent review vote."
+}
