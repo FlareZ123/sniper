@@ -4,6 +4,11 @@
 
 # Schneider's Blaschke-body / central-symmetral question
 
+### A5 — farthest-gradient obstruction to the stationary-gauge dominance branch
+
+[Proof](im-results/farthest-gradient-dominance-agent5.md). For any C³ F on S³ with σ₂(A^{-1/2}Q_F A^{-1/2})≤−δ<0, the condition y(x+z)≤0 cannot hold everywhere when A=I, or more generally when mL<a√δ (a=min λ_min A, L=max ||A^{-1/2}∇_k A A^{-1/2}||, m=max |∇F| after translation). At farthest gradient contacts the support Hessian has rank two; at balanced contacts x+z=0 its derivative along the oriented kernel is strictly negative. One-sided middle-eigenvector flows contradict a compact-fiber extremum. Thus every hypothetical asymmetric C³ solution with ellipsoidal central symmetral is necessarily a saddle of A33's fixed-F gauge functional; this also applies under the displayed derivative criterion. This is a global necessary condition, not general rigidity or an exclusion of stationary saddles. Author-level, independent review and scoped priority pending.
+
+
 **A46 seventh checkpoint — quartic rational denominator rigidity in n=4.** [Proof](im-results/quartic-denominator-rigidity-agent46.md), [Lean arithmetic](sims/SchneiderQuartic46.lean). All real-analytic rational pairs with joint reduced pole denominator degree <=4 (or supplied common denominator <=5) are rigid. Uses UFD of the affine 3-quadric, principal-part separation into conjugate degree-two denominators, and a new rank-one leading block constraint for the exceptional A9 degrees e<=-2,d=1 at complex infinity. Independent review pending; general smooth case remains open.
 
 ### A46 — affine-null-line classification and finite elementary-transcendental rigidity
