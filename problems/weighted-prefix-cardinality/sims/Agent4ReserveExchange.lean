@@ -79,7 +79,7 @@ theorem refund_has_two_tokens_per_unit (a n : Nat) (ranks : List Nat)
 /-- Complete a prescribed top block to an exact dyadic refund by extracting
     the remaining multiple from coins bounded by 2^a. -/
 theorem complete_top_refund (a n target : Nat) (top rest : List Nat)
-    (hbound : ∀ x ∈ rest, x ≤ 2^a)
+    (hbound : ExactReserve76.BoundedDyadic a rest)
     (hs : n * 2^a ≤ rest.sum)
     (htarget : top.sum + n * 2^a = target) :
     ∃ U V : List Nat,

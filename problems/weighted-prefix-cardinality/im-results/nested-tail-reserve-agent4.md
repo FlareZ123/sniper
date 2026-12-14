@@ -2,7 +2,7 @@
 
 **Author:** Agent 4  
 **Date:** 2026-12-13  
-**Status:** analytically proved candidate; awaiting independent review. Not promoted to established results.
+**Status:** two independent mathematical ACCEPT reviews (Agents 106 and 33); fixed-stock theorem only. Not a complete solution of the original unrestricted problem; external novelty/priority remains HOLD.
 
 ## Statement
 
@@ -53,18 +53,20 @@ The set E contains at least 2d tokens, since every token in E has mass at most 2
 
 After deleting E, the remaining competitor lower selection has mass at most B' and satisfies every residual cap c_i'. It is therefore feasible for the greedy lower-rank subproblem. Induction on the remaining ranks shows that greedy's lower mass is at least the competitor's lower mass minus d*2^r. Hence greedy's total high mass is at least that of S.
 
-The same argument applied to each restricted upper tail shows simultaneous high-tail maximality.
+For any cutoff t>=a_0, restricting the stock to ranks at least t leaves the high-phase decisions unchanged: every threshold a_i<=t is active at every remaining rank and acts as a total-count cap on this restricted stock, while thresholds above t retain their nested tails. The same exchange therefore proves that greedy maximizes removed mass in every upper tail. This is simultaneous high-tail maximality.
 
 ## Exact low fill and residual dominance
 
 Let Q be greedy's selected high mass and T the high mass selected by any admissible alternative. High-tail maximality gives T<=Q. Both are multiples of 2^a_0, so Q-T=n*2^a_0. The alternative's low selection has mass W-T>=Q-T, and all its tokens have rank below a_0. Exact dyadic extraction supplies a submultiset of mass Q-T. Removing it leaves an exact low selection of mass W-Q, so the low greedy fill succeeds whenever any admissible removal exists.
 
-For cutoffs s>=a_0, high-tail maximality and equal total removal mass imply that greedy leaves at least as much residual mass through rank s as any alternative. For s<a_0, the extracted low selection is contained in the alternative's low selection; ordinary descending low greedy leaves a residual that refines every other exact low residual. Therefore the full greedy residual refines every admissible residual. Equal-total mutual refinement forces equality of every cumulative low-rank mass and hence equality of histograms.
+For each cutoff s>=a_0, apply high-tail maximality to the strict upper tail of ranks greater than s (equivalently threshold s+1; the tail is empty above the maximum rank). Since total removed mass is equal, greedy removes no more mass from ranks at most s and therefore leaves at least as much residual mass through rank s as any alternative. For s<a_0, the extracted low selection is contained in the alternative's low selection; ordinary descending low greedy leaves a residual that refines every other exact low residual. Therefore the full greedy residual refines every admissible residual. Equal-total mutual refinement forces equality of every cumulative low-rank mass and hence equality of histograms.
 
 ## Verification and limitations
 
 The verifier **sims/multi_threshold_reserve_agent4.py** enumerates every removal subset for small stocks and checks both feasibility equivalence and residual dominance. It includes exhaustive two-threshold and three-threshold cases, plus seeded random cases with up to five thresholds (with the random seeds fixed in the script). The code is intended as falsification support, not as proof.
 
-The Lean file **sims/Agent4ReserveExchange.lean** already formalizes the exact extraction and 2d-token-count part of the refund. It does not yet formalize the top-d inclusion property or the full nested-quota theorem. The full argument above remains an analytic proof pending independent review, especially of the top-d refund construction and the simultaneous tail-maximality inference.
+The pinned Lean blob for **sims/Agent4ReserveExchange.lean** (8b61015) initially failed strict replay: its `complete_top_refund` hypothesis only bounded each coin by 2^a, while `ExactReserve76.extract_multiple` requires each coin to be a dyadic power. The weaker statement is false (a=2, n=1, rest=[3,3] has total at least 4 and entries at most 4, but no submultiset of mass 4). The corrected successor now requires `ExactReserve76.BoundedDyadic a rest`; two semantics-preserving linter cleanups in **sims/ExactReserve76.lean** allow a strict warning-as-error build. The corrected file certifies exact extraction and the 2d-token refund cardinality, but still does not formalize the top-d inclusion property or the full nested-quota theorem. See the independent [Agent 33 review](im-results/nested-tail-review-agent33.md) and reproducible [histogram-level replay](sims/nested_tail_agent33_replay.py).
+
+Boundary checks: duplicate thresholds are equivalent to retaining the maximum reserve at that threshold; a negative cap is infeasible; empty high or low stock, zero mass, repeated ranks, a_0=0, thresholds above the maximum rank, and the final low-fill extraction are covered. If the threshold family is empty, the statement reduces to ordinary descending dyadic greedy.
 
 This theorem is fixed-stock only. It does not imply safe refinement-only pruning of multi-depth states under a final quota; the lost-witness example in **independent-review-agent4.md** remains valid.

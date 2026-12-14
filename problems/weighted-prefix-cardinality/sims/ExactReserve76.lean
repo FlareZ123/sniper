@@ -8,7 +8,7 @@ theorem perm_sum_nat {xs ys : List Nat} (h : xs.Perm ys) : xs.sum = ys.sum := by
   induction h with
   | nil => rfl
   | cons _ _ ih => simp [List.sum_cons, ih]
-  | swap x y l => simp [List.sum_cons, Nat.add_comm, Nat.add_left_comm]
+  | swap x y l => simp [List.sum_cons, Nat.add_left_comm]
   | trans _ _ ih1 ih2 => exact ih1.trans ih2
 
 def BoundedDyadic (a : Nat) (xs : List Nat) : Prop :=
@@ -34,7 +34,7 @@ theorem extract_pow (a : Nat) (xs : List Nat)
       refine ⟨[2^(a+1)], s++t, ?_, by simp⟩
       rw [ht]
       have hp : (s ++ [2^(a+1)]).Perm ([2^(a+1)] ++ s) := List.perm_append_comm
-      simpa [List.append_assoc] using hp.append_right t
+      simp
     · have hsmall : BoundedDyadic a xs := by
         intro x hx
         obtain ⟨r,hr,hxr⟩ := h x hx
