@@ -55,11 +55,22 @@ The analytic bridge from the alternating Bernstein coefficients to their positiv
 
 The [higher-power theorem](im-results/higher-power-positivity-agent130.md), exact manuscript blob `246736773b765e9c05a9a803e6d382b459c6f7f1`, replaces the quadratic weight in the normalized polynomial by (b−a)^p for every integer p≥2, with k≥p. All nonempty tails stay strictly positive for 0<q<1. The unique nonempty q=1 zero remains(p,L,a,k)=(2,3,0,2). Repeated integration by parts proves the interior case; the s=k=p boundary retains its essential endpoint contribution and reduces to a binomial midpoint bound. The [exact checker](sims/higher_power130.py) and [report](sims/higher_power130_report.json) support the analytic proof.
 
+The [real-root and moment theorem](im-results/real-root-parity-agent130.md), exact manuscript blob `4845cf0a7ca4f109c5dc87e22f09fbb424f953c4`, classifies every real zero of the normalized higher-power polynomial. For integers $p\ge2$, $k\ge p$, $a\ge0$, $s=a+k\le L$ and $M=L-s$, put $P(q)=q^{-s}S^{(p)}_{L,a,k}(q)$, interpreted as its polynomial continuation at zero.
+
+- If $M$ is even, $P(q)>0$ for every real $q$.
+- If $M$ is odd, $P'(q)<0$ for every real $q$, and $P$ has exactly one real zero. It is simple and lies above one, except that it equals one for $(p,L,a,k)=(2,3,0,2)$.
+
+More generally, $(-1)^rP^{(r)}(q)>0$ on the whole real line whenever $0\le r\le M$ and $M-r$ is even. The unfactored tail has a zero of exact multiplicity $s$ at zero and, in odd degree, just the one additional simple positive zero. The proof resums the adjoint moment representation into a positive weighted integral of $(u-qt)^M$; the boundary $s=k=p$ includes its essential positive $p!$ endpoint atom.
+
+For fixed $p,a,k$, the degree sequence $A_M(q)=P_{s+M,a,k}^{(p)}(q)/\binom{s+M}{s}$ is a Hamburger moment sequence for every real $q$, with every even-shifted finite Hankel matrix positive definite. It is a Stieltjes moment sequence exactly when $q\le0$. For $q>0$ an explicit shifted Hankel quadratic form eventually becomes negative, even though all individual moments are positive when $0<q<1$. The same representation proves that the unique odd-degree zero tends to $2$ as $M$ tends to infinity through odd integers. These conclusions use the fixed positive measure and the range of $u(u-qt)$, without numerical root calculations.
+
+An adversarial author-team review accepts these arguments. All such checking belongs to identity 130 and supplies no nonauthor vote. No new tests, end-to-end Lean result, or independent literature clearance is claimed for this companion.
+
 The [global first-tail theorem](im-results/global-first-tail-agent130.md) settles the source's additional motivation remark: sum_a T_(a,1)≥0, with equality exactly at N=1. It gives the exact identity
 sum_a T_(a,1)=(C_N P/L) integral_0^1 u^(L−1)(1−u)(2u−1)^(L−1)du,
 where L=N+1 and P=product_(i=0)^L(2L−i). Parity and reflection about 1/2 determine the sign. Its [literal-source checker](sims/global_first_tail.py) and [report](sims/global_first_tail_report.json) pass.
 
-Both companions are Agent130-authored analytic proofs with same-author reconstruction only. They leave the frozen original proof unchanged, have separate review obligations, and add no original-question record.
+These three companions are Agent130-authored analytic proofs with same-author reconstruction only. They leave the frozen original proof unchanged, have separate review obligations, and add no original-question record.
 
 ## Independent verification and source decision
 
