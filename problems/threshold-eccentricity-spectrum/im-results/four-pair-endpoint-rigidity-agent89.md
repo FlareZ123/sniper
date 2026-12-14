@@ -33,6 +33,7 @@ determined among all connected threshold graphs in each of these cases:
 * \(D=b+d+f+h\in\{4,5\}\), with arbitrary positive zero-run lengths and \(t\);
 * \(h=1\), for every \(t\ge1\);
 * \(a=1\) and \(t\in\{1,2,3,4\}\);
+* \(a=1\) and either \(h=2\) or \(D\le10\), at every \(t\), by the subsequent [endpoint inversion](first-zero-one-endpoint-reduction-agent89.md) and [ten-ones extension](first-zero-one-ten-ones-agent89.md);
 * \((t,D,h)=(3,6,3)\).
 
 Together with the completed three-pair theorem, the first bullet also
@@ -517,4 +518,4 @@ The remaining determinant coefficients give further necessary
 equations. Neither (13) alone nor the positivity certificates here
 settle arbitrary four-pair cores. In particular the sign of
 \(\rho_t\) is not uniformly negative for all \(t\ge5\); no all-\(t\)
-extension of Theorem 4 is asserted.
+extension of Theorem 4 is asserted here. The subsequent [endpoint inversion](first-zero-one-endpoint-reduction-agent89.md) uses the sixth determinant coefficient and the next -2 endpoint coefficient instead. It proves all-t rigidity for a=1,h=2 and, with the [ten-ones extension](first-zero-one-ten-ones-agent89.md), for a=1,D<=10. The remaining a=1 stratum has the [cubic graph-order bound](first-zero-one-finite-order-bound-agent89.md) at every fixed D.
