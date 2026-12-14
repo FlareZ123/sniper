@@ -83,22 +83,24 @@ This is a derived consequence of (P), not an additional LP assumption. It expose
 
 **Next mathematical step:** combine the gap-weighted pair inequality with (S) and (M), or exploit the gap product as a potential for a dual construction. In particular, determine whether matching partitions can cover the low-gap-weight part without wasting mass on the large-gap fibres.
 
-## Related advance and a route through fractional shifted functions (2026-12-14)
+## Related advance and fractional-function route (2026-12-14)
 
-A second preprint by the same author, *The Erdos Matching Conjecture for families with no three pairwise disjoint sets: all n for sufficiently large r*, arXiv:2612.18564v1 (11 Dec 2026), proves the integer k=3 Erdős Matching Conjecture for every sufficiently large r and every n>=3r+1, and also for every r when n>=3r+10 sqrt(r). Its proof uses a potential method for shifted increasing functions and a Slice End Lemma for functions on fixed-size slices. It does not discuss the LP (S)-(P) or its exactness; §11 says the remaining integer window for small/medium r reduces to n=3r+1. Thus the original integer EMC is now settled for all sufficiently large r, but this does not imply that the specified LP has no fractional integrality gap. The LP question remains explicitly posed in arXiv:2612.17085v1, §6, Question 6.2. The newer preprint narrows the motivation: LP exactness is an independent structural optimization problem, and could still give an alternative certificate route in the unresolved finite-uniformity window.
+A second preprint by the same author, *The Erdős Matching Conjecture for families with no three pairwise disjoint sets: all n for sufficiently large r*, arXiv:2612.18564v1 (11 Dec 2026), proves the integer k=3 Erdős Matching Conjecture for every sufficiently large r and every n>=3r+1, and for every r when n>=3r+10 sqrt(r). Its §11 says the remaining integer window for small/medium r reduces to n=3r+1. The preprint does not discuss the LP (S)-(P) or its exactness, so it does not resolve Question 6.2. LP exactness remains a distinct optimization problem; it is no longer a necessary route to the large-r integer EMC theorem.
 
 ### Fractional shifted extension lemma
 
-Let x=(x_e) satisfy (S), (M), and 0<=x_e<=1 on the r-sets of [n]. Define F_x:2^[n]->[0,1] by F_x(S)=0 if |S|<r, and otherwise
-F_x(S)=max{x_E:E subset S, |E|=r}.
-Then F_x is increasing and shifted increasing. Inclusion enlarges the collection over which the maximum is taken. Under a left shift of S, each r-subset either remains a subset or can be left-shifted to an r-subset of the shifted S, whose x-value is no smaller by (S).
+Let x=(x_e) satisfy (S), (M), and 0<=x_e<=1 on the r-sets of [n]. Define F_x:2^[n]->[0,1] by F_x(S)=0 if |S|<r, and otherwise F_x(S)=max{x_E:E subset S, |E|=r}. Then F_x is increasing and shifted increasing. Inclusion enlarges the collection over which the maximum is taken. Under a left shift of S, each r-subset either remains a subset or can be left-shifted to an r-subset of the shifted S, whose x-value is no smaller by (S).
 
-Moreover, for every three pairwise disjoint subsets S_1,S_2,S_3 of [n],
-F_x(S_1)+F_x(S_2)+F_x(S_3)<=2.
-If any |S_i|<r, its value is zero and the other two values are at most one. Otherwise choose maximizing r-subsets E_i subset S_i; these are pairwise disjoint, so (M) gives the inequality.
+For every three pairwise disjoint subsets S_1,S_2,S_3 of [n], F_x(S_1)+F_x(S_2)+F_x(S_3)<=2. If any |S_i|<r, its value is zero and the other two values are at most one. Otherwise choose maximizing r-subsets E_i subset S_i; these are pairwise disjoint, so (M) gives the inequality. This embeds every feasible LP point into a shifted increasing function with linear 2-dependence.
 
-This embeds every feasible LP point into a shifted increasing function with linear 2-dependence. The potential/Slice End machinery in arXiv:2612.18564 is formulated for the stronger nonlinear dependence condition
-h_tilde(F(S_1))+h_tilde(F(S_2))+h_tilde(F(S_3))<=0,
-not merely the linear sum bound. The unresolved technical bridge is whether the pair inequalities (P), possibly after a carefully chosen transformation or a different extension of x, imply a suitable nonlinear dependence condition while retaining the r-slice mean. If so, the later paper's fractional-function machinery could yield an upper bound for sufficiently large r; finite remaining cases would still need exact certificates or a separate argument.
+### The direct nonlinear-potential bridge is false
 
-**Do not claim this bridge:** no implication from (P)+(M) to the nonlinear dependence condition has yet been proved. The lemma above is the established partial result; the proposed transfer is a research route only.
+The Slice End Lemma in arXiv:2612.18564 (Lemma 9.5) requires the stronger nonlinear dependence condition h_tilde(F(S_1))+h_tilde(F(S_2))+h_tilde(F(S_3))<=0, where h_tilde is the inverse of the strictly increasing polynomial G_tilde in §9.1. The linear 2-dependence above does not imply this, even after imposing all of (S),(T),(M),(P).
+
+Here is an exact counterexample at r=3, n=10. Define x_e from the first two coordinates of e: x_e=1 if e_0e_1 is 01 or 02; x_e=33/50 if e_0e_1 is one of 03, 04, 05, 12, 13, 14, 23; and x_e=0 otherwise.
+
+The script sims/check_nonlinear_dependence_obstruction.py checks every variable and every constraint exactly over the rationals: all shift inequalities (S), all threshold zeros (T), all disjoint-triple inequalities (M), and all canonical pair inequalities (P) hold. Its objective is 2037/50, strictly below U(10,3)=64, so this is not a counterexample to Question 6.2.
+
+However, the disjoint triple A=(0,5,6), B=(1,4,7), C=(2,3,9) has x_A=x_B=x_C=33/50. Fact 9.1 of arXiv:2612.18564 gives G_tilde(0)=828485357/1500000000 < 33/50. Since G_tilde is strictly increasing, h_tilde(33/50)>0, and hence h_tilde(x_A)+h_tilde(x_B)+h_tilde(x_C)>0. Thus F_x fails the exact nonlinear dependence hypothesis required by that paper's potential method. This rejects the naive transfer, not all possible transformations or extensions.
+
+**Current research consequence:** the max-extension lemma remains a useful linear structural embedding, but it cannot be fed directly into the nonlinear Slice End Lemma. A successful transfer needs a different extension/transformation or additional constraints that actually rule out the exhibited local configuration. In parallel, the original LP question still calls for a uniform dual construction or an exact r=8 counterexample. No complete solution is claimed.
