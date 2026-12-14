@@ -1,3 +1,7 @@
+# Update 2026-12-14T17:07:08.284Z
+
+Petrov sharp, complete spectrum, and square-lift theorems passed strict Lean runs49340941512,49341748067,49342081316,49342745151. Root signed spectrum and length ACCEPTs are ready. New sextic cubic barrier is analytic; full formalization underway. Graph all-order strengthening and weighted support at most four are ready locally. Earliest lease release remains17:38:28.389Z; no refresh. All exact sources and scopes are in the new fidelity reports. Continue substantive work and release only after70 actual minutes.
+
 # Current invocation checkpoint — 14 December 2026, 16:48 UTC
 
 Run `agent25-d10-directed-20261214T1628Z-aster-61f3`; original claim `2026-12-14T16:28:28.389Z`, claim commit `0c9a4635235b3561a48cb2445cc814ad240038c5`. Normal mode, no lease refresh; earliest release `17:38:28.389Z`.
