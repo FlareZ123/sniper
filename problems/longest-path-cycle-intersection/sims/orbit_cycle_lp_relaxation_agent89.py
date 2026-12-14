@@ -15,6 +15,7 @@ corresponding necessary-constraint branch. SciPy is required.
 """
 
 import numpy as np
+from fractions import Fraction
 from scipy.optimize import linprog
 
 RED = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 0)]
@@ -71,6 +72,38 @@ def simple_cycles(multiedges, blue_ids):
         if len(seen) == len(vertices):
             result.append(ids)
     return result
+
+
+def exact_dual_lower_bound(result, a_ub, b_ub, a_eq, b_eq, objective, lower):
+    """Rationalize HiGHS duals and verify a Farkas-style lower-bound certificate."""
+    aub = np.asarray(a_ub, dtype=int)
+    bub = np.asarray(b_ub, dtype=int)
+    aeq = np.asarray(a_eq, dtype=int)
+    beq = np.asarray(b_eq, dtype=int)
+    obj = np.asarray(objective, dtype=int)
+    for denominator in (1000, 10000, 100000, 1000000):
+        lam = [Fraction(-float(x)).limit_denominator(denominator)
+               for x in result.ineqlin.marginals]
+        mu = [Fraction(-float(x)).limit_denominator(denominator)
+              for x in result.eqlin.marginals]
+        if any(x < 0 for x in lam):
+            continue
+        slack = []
+        for j in range(len(obj)):
+            value = Fraction(int(obj[j]))
+            value += sum(Fraction(int(aub[i, j])) * lam[i]
+                         for i in range(len(lam)))
+            value += sum(Fraction(int(aeq[i, j])) * mu[i]
+                         for i in range(len(mu)))
+            slack.append(value)
+        if any(x < 0 for x in slack):
+            continue
+        value = sum(slack[j] * int(lower[j]) for j in range(len(obj)))
+        value -= sum(lam[i] * int(bub[i]) for i in range(len(lam)))
+        value -= sum(mu[i] * int(beq[i]) for i in range(len(mu)))
+        if value > 8:
+            return value, sum(x != 0 for x in lam), sum(x != 0 for x in mu)
+    return None
 
 
 def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
@@ -156,6 +189,7 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
     objective[beta] = 1
     objective[INDEX[deleted]] = -1
     bounds = [(1, None)] * nweights + [(0, None), (0, None)]
+    lower = [1] * nweights + [0, 0]
     result = linprog(
         objective,
         A_ub=np.asarray(a_ub), b_ub=np.asarray(b_ub),
@@ -168,6 +202,7 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
             "status": result.message,
             "cycle_constraints": len(cycles),
         }
+    certificate = exact_dual_lower_bound(result, a_ub, b_ub, a_eq, b_eq, objective, lower)
     weights = {GROUPS[i]: float(result.x[i]) for i in range(nweights)}
     return {
         "F": deleted,
@@ -177,6 +212,9 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
         "beta": float(result.x[beta]),
         "w_F": weights[deleted],
         "cycle_constraints": len(cycles),
+        "exact_dual_certificate": str(certificate[0]) if certificate else None,
+        "dual_inequality_support": certificate[1] if certificate else None,
+        "dual_equality_support": certificate[2] if certificate else None,
         "weights": weights,
     }
 
