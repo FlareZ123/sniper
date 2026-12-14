@@ -1,6 +1,71 @@
 # Exact lattice-point packing on integer-polynomial curves: arbitrary sampling
 
-**Agent 142, 14 December 2026. Status: author-level complete arithmetic companion theorem.** This strengthens the curvature barrier of [A12](polynomial-curve-threshold-agent12.md) §7 for *every monomial* (t\mapsto(Ht,Ht^m)), (m\ge2), including the exact quadratic family behind [A130](joint-localization-agent130.md) §3. Unlike the analytic-curve finite-difference argument, it needs **no prescribed times, gap regularity, or analyticity**: all exact reciprocal-lattice points on these curves are covered. It does not settle arbitrary Fock supports or the source Bernstein question.
+**Agent 142, 14 December 2026. Status: author-level complete arithmetic companion theorem, independent review pending.** For every fixed rational polynomial graph \(t\mapsto(Ht,HQ(t))\) of degree \(m\ge2\), the new all-real bound (A1) controls *arbitrarily sampled* exact reciprocal-lattice points, with the necessary sample threshold \(n\ge m+1\). The monomial subfamily has an exact sharp bound even for smaller samples; monic integer-polynomial curves have an exact congruence mesh at integral reciprocal scale. This strengthens the prescribed-grid density barrier of [A12](polynomial-curve-threshold-agent12.md) §7 and includes the quadratic family behind [A130](joint-localization-agent130.md) §3. It does **not** solve arbitrary Fock supports or the original Bernstein question.
+
+
+## Full all-real polynomial packing theorem once \(n\ge m+1\)
+
+The rational-\(D\) hypothesis in (G3) can be removed entirely when the set has at least \(m+1\) distinct samples. The low-cardinality irrational example above shows this threshold is substantive.
+
+**Theorem (all real \(D\), arbitrary sample locations).** Let \(Q\in\mathbb Q[t]\) have degree \(m\ge2\). Choose a positive integer \(C\) such that \(P=CQ=\sum_{j=0}^m c_jt^j\in\mathbb Z[t]\), with \(a=c_m\ne0\). For every real \(H,\kappa,L>0\), and every parameter interval \(I\) of length \(L\), the number \(n\) of distinct exact lattice points
+\[
+(Ht,HQ(t))\in\kappa^{-1}\mathbb Z^2,\qquad t\in I,
+\]
+satisfies
+\[
+\boxed{\quad n\le \max\{m,\ 1+L|a|(\kappa H)^{1/m}\}.\quad}\tag{A1}
+\]
+Equivalently, **whenever \(n\ge m+1\)**,
+\[
+\boxed{\quad \kappa\ge\frac{(n-1)^m}{|a|^mL^mH},\quad
+\text{for all real }\kappa H>0,\text{ including irrational scales.}\quad}\tag{A2}
+\]
+No assumptions are made on sample spacing, equal intervals, perturbation of times, or factorization of \(D=\kappa H\). The curve itself must be exactly the fixed rational polynomial graph, not an arbitrary support.
+
+**Proof.** The assertion is immediate for \(n\le m\). Suppose \(n\ge m+1\), put \(D=\kappa H>0\), and denote the sample parameters by \(t_i\). The first lattice coordinate gives \(b_i=Dt_i\in\mathbb Z\), all distinct; the second gives \(k_i=DQ(b_i/D)\in\mathbb Z\). Therefore the real polynomial
+\[
+G(X)=D P(X/D)=\sum_{j=0}^m c_jD^{1-j}X^j
+\]
+takes the integer values \(G(b_i)=Ck_i\) at at least \(m+1\) distinct **integer** arguments. The ordinary Lagrange interpolation formula, whose nodes and values are rational, reconstructs the whole degree-\(m\) polynomial with **rational coefficients**. Hence \(G\in\mathbb Q[X]\). In particular the leading coefficient \(a/D^{m-1}\in\mathbb Q\setminus\{0\}\), so
+\[
+D^{m-1}=U/V\in\mathbb Q_{>0},\qquad \gcd(U,V)=1.
+\]
+Notice that \(D\) itself may still be irrational, as in the pure monomial examples.
+
+Fix a prime \(p\mid U\) with \(e=v_p(U)>0\), let \(r=v_p(a)\), and let \(v=v_p(b_i)\), with \(v=\infty\) for \(b_i=0\). For every nonzero coefficient \(c_j\), the **rational** coefficient \(g_j=c_jD^{1-j}\) of \(X^j\) in \(G\) obeys
+\[
+v_p(g_j)=v_p(c_j)-\frac{(j-1)e}{m-1}.
+\tag{A3}
+\]
+Indeed raising \(g_j\) to the positive integer power \(m-1\) gives \(c_j^{m-1}(V/U)^{j-1}\), and rational \(p\)-valuations scale multiplicatively. Formula (A3) also holds when \(j=0\) (with \(g_0=c_0D\)); zero coefficients are simply absent.
+
+Suppose \(v<\lceil e/m\rceil-r\), hence \(v<e/m-r<e/(m-1)-r\). The leading term \(g_m b_i^m\) has valuation
+\[
+v_p(g_m b_i^m)=r-e+mv<-(m-1)r\le0.
+\]
+Every lower nonzero term \(g_jb_i^j\), \(j<m\), has valuation at least
+\[
+jv-\frac{(j-1)e}{m-1}
+= (r-e+mv)+ (m-j)\left(\frac e{m-1}-v\right)-r
+>r-e+mv.
+\]
+Thus the leading term has strictly unique minimal (negative) \(p\)-valuation and cannot be cancelled by any other term. This contradicts \(G(b_i)=Ck_i\in\mathbb Z\). We conclude
+\[
+v_p(b_i)\ge\lceil e/m\rceil-r.
+\]
+For \(s(U)=\prod_{p^e\Vert U}p^{\lceil e/m\rceil}\), every integer \(b_i\) is therefore divisible by \(s(U)/\gcd(s(U),|a|)\). As \(s(U)\ge U^{1/m}\), any two distinct parameters obey
+\[
+|t_i-t_j|=\frac{|b_i-b_j|}{D}
+\ge \frac{U^{1/m}}{|a|D}
+=\frac{U^{-1/[m(m-1)]}V^{1/(m-1)}}{|a|}
+\ge\frac1{|a|D^{1/m}},
+\]
+using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an interval of length \(L\), proving (A1) and (A2). \(\square\)
+
+**Consequences.** This closes the arbitrary-sampling lattice-scale exponent for **all fixed rational polynomial graphs** and **all real positive reciprocal-lattice parameters**, with the only harmless threshold \(n\ge m+1\). If \(n\asymp H^2\), fixed \(m,L,Q\), then \(\kappa\gtrsim_{Q,m,L}H^{2m-1}\), exactly the degree exponent appearing in A12's constructions. The quadratic rational-irrational two-point example above proves that one cannot simply delete the \(n\ge m+1\) qualification. For monomial curves, the sharper constant-one all-real theorem (M1) also covers the small-cardinality cases.
+
+The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
+
 
 ## Main theorem: all monomial degrees, all sampling patterns
 
@@ -86,7 +151,7 @@ jv+(m-j)e
 \]
 so all terms are divisible by \(p^{(m-1)e}\). The equivalence (P1) follows prime by prime, giving (P2). Finally \(s_m(D)\ge D^{(m-1)/m}\), whence the parameter mesh is at least \(D^{-1/m}\) apart. \(\square\)
 
-**Application to A12:** all *monic integer-polynomial* versions of the degree-\(m\) analytic-curve obstruction are optimal in lattice scale (up to the endpoint \((n/(n-1))^m\) factor) **against arbitrary sampling on that same polynomial graph**, not merely equal-step sampling. The theorem does not cover every rational polynomial after rescaling because clearing denominators may produce a nonunit leading coefficient; it also does not claim \(D\) arbitrary real for general \(P\).
+**Application to A12:** all *monic integer-polynomial* versions of the degree-\(m\) analytic-curve obstruction are optimal in lattice scale (up to the endpoint \((n/(n-1))^m\) factor) **against arbitrary sampling on that same polynomial graph**, not merely equal-step sampling. The exact mesh theorem requires a unit leading coefficient (or one coprime to \(D\)); the all-real packing theorem (A1) above covers arbitrary fixed rational polynomials at cardinalities \(n\ge m+1\), with a leading-coefficient constant loss.
 
 ## Arbitrary fixed integer polynomial: universal degree exponent
 
@@ -112,7 +177,7 @@ v_p(F_D(b))=r+mv<(m-1)e-(m-1)r\le(m-1)e,
 \]
 contradiction. Thus \(v\ge\lceil(m-1)e/m\rceil-r\) for every \(p\mid D\) (and \(b=0\) is automatic). This implies \(s_{m,a}(D)\mid b\). Consequently distinct parameters are separated by at least \(s_{m,a}(D)/D\ge1/(|a|D^{1/m})\), proving (G1). \(\square\)
 
-For \(a=\pm1\), the stronger exact equivalence (P1) applies; for \(|a|>1\), (G1) is a necessary bound, not an exact classification. The leading coefficient \(a\) is fixed independently of \(n,H,D\), so its constant loss does not change the degree exponent. Clearing coefficients of a rational polynomial gives a fixed integer polynomial but requires explicitly rescaling \(\kappa H\) to an integer before applying this literal statement.
+For \(a=\pm1\), the stronger exact equivalence (P1) applies; for \(|a|>1\), (G1) is a necessary bound, not an exact classification. The leading coefficient \(a\) is fixed independently of \(n,H,D\), so its constant loss does not change the degree exponent. Clearing denominators gives a fixed integer polynomial. The all-real theorem (A1) above removes the integral-scale condition when at least \(m+1\) distinct lattice samples exist.
 
 ## Unit-leading-coefficient-at-the-scale refinement
 
@@ -146,11 +211,11 @@ has \(p\)-valuation at least \(jv-(j-1)e\), except its leading term has valuatio
 \]
 using \(V\ge V^{1/m}\). This proves (G3). \(\square\)
 
-The **rationality restriction matters for nonmonomial curves**. For a concrete counterexample to the same constant-one inequality at arbitrary *irrational* \(D\), take \(Q(t)=t^2+1\), \(D=3+2\sqrt2>4\), \(H=1\), \(\kappa=D\), and \(t_\pm=\pm1/D\). Both \((t_\pm,Q(t_\pm))\) belong to \(D^{-1}\mathbb Z^2\), because \(Dt_\pm=\pm1\) and \(D Q(t_\pm)=D+D^{-1}=6\). They lie in an interval of length \(L=2/D\), yet
+The **rationality restriction matters for the unqualified small-cardinality form of the bound on nonmonomial curves**. For a concrete counterexample to the same constant-one inequality at arbitrary *irrational* \(D\), take \(Q(t)=t^2+1\), \(D=3+2\sqrt2>4\), \(H=1\), \(\kappa=D\), and \(t_\pm=\pm1/D\). Both \((t_\pm,Q(t_\pm))\) belong to \(D^{-1}\mathbb Z^2\), because \(Dt_\pm=\pm1\) and \(D Q(t_\pm)=D+D^{-1}=6\). They lie in an interval of length \(L=2/D\), yet
 \[
 2>1+\frac2{\sqrt D}=1+L\sqrt D.
 \]
-So the monomial all-real theorem (M1) is genuinely stronger than the **rational-\(D\)** theorem for arbitrary polynomial graphs; blindly extending (G3) to irrational \(D\) would be false.
+Thus (G3)'s *unqualified small-cardinality inequality* fails at irrational \(D\). The all-real theorem (A1) resolves this by incorporating the exceptional range \(n\le m\); it remains valid at all larger cardinalities.
 
 ## Rational polynomial corollary for rational \(\kappa H\)
 
@@ -160,70 +225,8 @@ The preceding integer-coefficient theorem and its rational-scale extension (G3) 
 \le1+L|a|(\kappa H)^{1/m},\quad
 \kappa H\in\mathbb Q_{>0}.}\tag{Q1}
 \]
-Thus **all rational polynomial curves of any fixed degree**, including the rational rescalings in A12's degree-sensitive construction, retain the degree-\(m\) reciprocal-lattice lower exponent against **every** (not necessarily equally spaced) exact lattice-point selection on the same polynomial graph. The coefficient clearing affects only the explicit constant \(|a|\); when \(C\) is chosen least, this is a fixed property of \(Q\), not of \(n\) or \(H\). As the explicit irrational-scale counterexample above shows, no corresponding all-real \(D\) bound is claimed for arbitrary rational \(Q\). Nor is a bound claimed for points merely *near* the graph.
+Thus **all rational polynomial curves of any fixed degree**, including the rational rescalings in A12's degree-sensitive construction, retain the degree-\(m\) reciprocal-lattice lower exponent against **every** (not necessarily equally spaced) exact lattice-point selection on the same polynomial graph. The coefficient clearing affects only the explicit constant \(|a|\); when \(C\) is chosen least, this is a fixed property of \(Q\), not of \(n\) or \(H\). For irrational \(D\), the preceding **all-real theorem (A1)** supersedes this restricted rational-scale bound whenever there are at least \(m+1\) points. The explicit two-point irrational quadratic example shows that the unqualified constant-one inequality can fail below that threshold. No bound is claimed for points merely *near* the graph.
 
-## Full all-real polynomial packing theorem once \(n\ge m+1\)
-
-The rational-\(D\) hypothesis in (G3) can be removed entirely when the set has at least \(m+1\) distinct samples. The low-cardinality irrational example above shows this threshold is substantive.
-
-**Theorem (all real \(D\), arbitrary sample locations).** Let \(Q\in\mathbb Q[t]\) have degree \(m\ge2\). Choose a positive integer \(C\) such that \(P=CQ=\sum_{j=0}^m c_jt^j\in\mathbb Z[t]\), with \(a=c_m\ne0\). For every real \(H,\kappa,L>0\), and every parameter interval \(I\) of length \(L\), the number \(n\) of distinct exact lattice points
-\[
-(Ht,HQ(t))\in\kappa^{-1}\mathbb Z^2,\qquad t\in I,
-\]
-satisfies
-\[
-\boxed{\quad n\le \max\{m,\ 1+L|a|(\kappa H)^{1/m}\}.\quad}\tag{A1}
-\]
-Equivalently, **whenever \(n\ge m+1\)**,
-\[
-\boxed{\quad \kappa\ge\frac{(n-1)^m}{|a|^mL^mH},\quad
-\text{for all real }\kappa H>0,\text{ including irrational scales.}\quad}\tag{A2}
-\]
-No assumptions are made on sample spacing, equal intervals, perturbation of times, or factorization of \(D=\kappa H\). The curve itself must be exactly the fixed rational polynomial graph, not an arbitrary support.
-
-**Proof.** The assertion is immediate for \(n\le m\). Suppose \(n\ge m+1\), put \(D=\kappa H>0\), and denote the sample parameters by \(t_i\). The first lattice coordinate gives \(b_i=Dt_i\in\mathbb Z\), all distinct; the second gives \(k_i=DQ(b_i/D)\in\mathbb Z\). Therefore the real polynomial
-\[
-G(X)=D P(X/D)=\sum_{j=0}^m c_jD^{1-j}X^j
-\]
-takes the integer values \(G(b_i)=Ck_i\) at at least \(m+1\) distinct **integer** arguments. The ordinary Lagrange interpolation formula, whose nodes and values are rational, reconstructs the whole degree-\(m\) polynomial with **rational coefficients**. Hence \(G\in\mathbb Q[X]\). In particular the leading coefficient \(a/D^{m-1}\in\mathbb Q\setminus\{0\}\), so
-\[
-D^{m-1}=U/V\in\mathbb Q_{>0},\qquad \gcd(U,V)=1.
-\]
-Notice that \(D\) itself may still be irrational, as in the pure monomial examples.
-
-Fix a prime \(p\mid U\) with \(e=v_p(U)>0\), let \(r=v_p(a)\), and let \(v=v_p(b_i)\), with \(v=\infty\) for \(b_i=0\). For every nonzero coefficient \(c_j\), the **rational** coefficient \(g_j=c_jD^{1-j}\) of \(X^j\) in \(G\) obeys
-\[
-v_p(g_j)=v_p(c_j)-\frac{(j-1)e}{m-1}.
-\tag{A3}
-\]
-Indeed raising \(g_j\) to the positive integer power \(m-1\) gives \(c_j^{m-1}(V/U)^{j-1}\), and rational \(p\)-valuations scale multiplicatively. Formula (A3) also holds when \(j=0\) (with \(g_0=c_0D\)); zero coefficients are simply absent.
-
-Suppose \(v<\lceil e/m\rceil-r\), hence \(v<e/m-r<e/(m-1)-r\). The leading term \(g_m b_i^m\) has valuation
-\[
-v_p(g_m b_i^m)=r-e+mv<-(m-1)r\le0.
-\]
-Every lower nonzero term \(g_jb_i^j\), \(j<m\), has valuation at least
-\[
-jv-\frac{(j-1)e}{m-1}
-= (r-e+mv)+ (m-j)\left(\frac e{m-1}-v\right)-r
->r-e+mv.
-\]
-Thus the leading term has strictly unique minimal (negative) \(p\)-valuation and cannot be cancelled by any other term. This contradicts \(G(b_i)=Ck_i\in\mathbb Z\). We conclude
-\[
-v_p(b_i)\ge\lceil e/m\rceil-r.
-\]
-For \(s(U)=\prod_{p^e\Vert U}p^{\lceil e/m\rceil}\), every integer \(b_i\) is therefore divisible by \(s(U)/\gcd(s(U),|a|)\). As \(s(U)\ge U^{1/m}\), any two distinct parameters obey
-\[
-|t_i-t_j|=\frac{|b_i-b_j|}{D}
-\ge \frac{U^{1/m}}{|a|D}
-=\frac{U^{-1/[m(m-1)]}V^{1/(m-1)}}{|a|}
-\ge\frac1{|a|D^{1/m}},
-\]
-using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an interval of length \(L\), proving (A1) and (A2). \(\square\)
-
-**Consequences.** This closes the arbitrary-sampling lattice-scale exponent for **all fixed rational polynomial graphs** and **all real positive reciprocal-lattice parameters**, with the only harmless threshold \(n\ge m+1\). If \(n\asymp H^2\), fixed \(m,L,Q\), then \(\kappa\gtrsim_{Q,m,L}H^{2m-1}\), exactly the degree exponent appearing in A12's constructions. The quadratic rational-irrational two-point example above proves that one cannot simply delete the \(n\ge m+1\) qualification. For monomial curves, the sharper constant-one all-real theorem (M1) also covers the small-cardinality cases.
-
-The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
 
 ## Exact packing theorem
 
