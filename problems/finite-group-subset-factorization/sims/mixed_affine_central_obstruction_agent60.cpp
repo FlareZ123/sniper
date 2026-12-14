@@ -80,4 +80,5 @@ int main(){
   for(int n=0;n<=128;n++)if(histogram[w][n])cout<<n<<":"<<histogram[w][n]<<" ";cout<<endl;
  }
  assert(tested==307440&&fail_small[0]==307384&&fail_flat[0]==56&&fail_small[1]==307440&&survive[0]==0&&survive[1]==0);
+ return 0;
 }

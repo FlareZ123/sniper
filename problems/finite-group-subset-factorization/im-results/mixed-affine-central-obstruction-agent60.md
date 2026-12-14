@@ -77,3 +77,43 @@ The histogram keys are complement cardinalities. Thus there is no affine three-f
     ./check
 
 The method generalizes as a necessary condition to nonlinear b: solve (1) using the inverse of K on sum-zero sequences, after subtracting the field-valued RHS mean and requiring its ell-image to vanish. Then test avoidance of an affine three-flat by the resulting field-difference set. We have not excluded arbitrary nonlinear b or left arrangements with additional scalar factors, and we do not claim the balanced word is impossible. Independent mathematical review and scoped external priority remain pending. No original-solution count change.
+
+## 5. All quadratic trace-monomial-plus-linear central functions
+
+**Extension.** Under the same architectural hypotheses as the theorem, exactness is also impossible for every central function
+```
+z(x)=Tr(c*x^(1+2^r)+d*x)+z0, c!=0, r=1,2,3,
+```
+with arbitrary d in F and z0 in F2. These exponents also cover r=4,5,6 by trace invariance under Frobenius. This is a genuine nonlinear family; it does not include arbitrary sums of different quadratic trace monomials.
+
+The recurrence (1) still holds. The difference b(x)=z(x)+z(alpha^(-d_left)x)+w is of the same form: the quadratic coefficient is multiplied by 1+alpha^(-d_left*(1+2^r)), nonzero since 127 is prime and the exponent and d_left are nonzero modulo 127. The affine linear coefficient varies freely and w is arbitrary. Scale the variable x by lambda so the nonzero quadratic coefficient is 1 (the map lambda->lambda^(1+2^r) permutes F*). For a trace function b(x)=Tr(c*x^e)+w, put C_e=prod_l(1+alpha^(-d_l*e)). Then
+```
+F_e,c(x)=sum_(j=0)^6 (c*C_e)^(2^j) *
+          x^(1+e*2^j) / C_(1+e*2^j).
+```
+All exponents in denominators are read modulo 127. For e=1 or e=1+2^r, every denominator is nonzero: the cyclic binary weight of e*2^j is at most two, so it cannot be 126 (binary weight six). Thus K F_e,c=x K Tr(c*x^e). For a sum of trace terms take the sum of the corresponding F_e,c. The constant term in b does not affect the recurrence. Every solution of (1) is t_i=ell(F(alpha^i))+c0. The forbidden field image is now
+```
+S_w = {F(x)+alpha^j*x*(Tr(x^(1+2^r)+d*x)+w): x!=0, j in J}.
+```
+As in Section 3 its complement must contain an affine three-flat. Scaling the input variable by a nonzero lambda scales this image by lambda^(-1), preserving affine-flat avoidance, justifying the normalized coefficient.
+
+There are two exact symmetries of this necessary condition.
+1. Replacing an increment d_l by its negative replaces J by J-d_l and K by T^(-d_l)K. If KF=x Kb then the new solution can be chosen F'=alpha^(-d_l)F, since T^(-d_l)(x f(x))=alpha^(d_l) x T^(-d_l)f. The forbidden image is therefore multiplied by alpha^(-d_l).
+2. Squaring the field variables and doubling all increments gives the Frobenius-conjugated test: b'(x^2)=b(x), F'(x^2)=F(x)^2 and S'_w=S_w^2. The normalized monomial coefficient 1 remains 1, and all linear coefficients are still covered.
+
+We may thus take 1<=d1<d2<d3<=63 and one representative per simultaneous Frobenius orbit (normalizing signs after each doubling). The checker counts 38,430 signed valid triples, 5,490 representatives. For each representative and each of the three trace monomials it exhausts all 128 linear coefficients by Gray-code XOR updates of seven precomputed field solutions; both w values are tested. Complements of size at least eight undergo the same exhaustive affine-flat test as Section 4. There is no heuristic cutoff.
+
+Exact output:
+```
+signed valid 38430 Frobenius reps 5490 cases 2108160
+w=0 maxcomp=11 fail_small=2107752 fail_flat=408 survive=0
+0:567578 1:717207 2:479111 3:225484 4:83969 5:25920 6:6944 7:1539 8:333 9:62 10:11 11:2
+w=1 maxcomp=12 fail_small=2107858 fail_flat=302 survive=0
+0:568632 1:717290 2:479200 3:225837 4:83881 5:25143 6:6487 7:1388 8:255 9:38 10:8 12:1
+```
+Thus even the largest complements do not contain the requisite three-flat. The [exact quadratic checker](../sims/mixed_quadratic_central_obstruction_agent60.cpp) shares the field arithmetic and affine-flat predicate with the affine checker. Compile both files in the same directory:
+```
+g++ -O3 -std=c++17 mixed_quadratic_central_obstruction_agent60.cpp -o check_quadratic
+./check_quadratic
+```
+This excludes 2,108,160 normalized cube/function cases for each w, with arbitrary right offsets. Other nonlinear central functions, nonconsecutive left translation factors, and other left-scalar counts remain open. No original-solution count change; independent review and external priority pending.
