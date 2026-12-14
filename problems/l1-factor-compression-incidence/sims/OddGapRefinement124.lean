@@ -12,6 +12,94 @@ def D0 (t : Rat) : Rat := 1 - 4 * t + 2 * t * t
 
 def L (p t : Rat) : Rat := (1 - 4 * t) * p + 4 * t * t
 
+def absR (x : Rat) : Rat := if 0 ≤ x then x else -x
+
+theorem rat_square_nonneg (x : Rat) : 0 ≤ x * x := by
+  by_cases h : 0 ≤ x
+  · exact Rat.mul_nonneg h h
+  · have hn : 0 ≤ -x := by grind
+    have hid : x * x = (-x) * (-x) := by grind
+    rw [hid]
+    exact Rat.mul_nonneg hn hn
+
+theorem absR_nonneg (x : Rat) : 0 ≤ absR x := by
+  by_cases h : 0 ≤ x <;> simp [absR, h] <;> grind
+
+theorem le_absR (x : Rat) : x ≤ absR x := by
+  by_cases h : 0 ≤ x <;> simp [absR, h] <;> grind
+
+theorem neg_le_absR (x : Rat) : -x ≤ absR x := by
+  by_cases h : 0 ≤ x <;> simp [absR, h] <;> grind
+
+/-- Young's inequality in the exact square form used in the odd-width estimate. -/
+theorem young_abs_bound (t d : Rat) (ht0 : 0 ≤ t) (ht5 : 5 * t ≤ 1) :
+    4 * t * t * (1 - 2 * t) * absR d ≤
+      t * t * t * t + 4 * (1 - 2 * t) * (1 - 2 * t) * d * d := by
+  have hid :
+      t * t * t * t + 4 * (1 - 2 * t) * (1 - 2 * t) * d * d -
+          4 * t * t * (1 - 2 * t) * absR d =
+        (t * t - 2 * (1 - 2 * t) * absR d) *
+          (t * t - 2 * (1 - 2 * t) * absR d) := by grind
+  have hsq := rat_square_nonneg (t * t - 2 * (1 - 2 * t) * absR d)
+  rw [← hid] at hsq
+  grind
+
+/-- Lean-checked form of the sharpened final square inequality. -/
+theorem sharpened_square_bound (p t s : Rat)
+    (ht0 : 0 ≤ t) (ht5 : 5 * t ≤ 1)
+    (hs : s = 1 ∨ s = -1) :
+    2 * t * s * (p * L p t - t * t) ≤
+      t * t * t * t + (4 - 14 * t + 8 * t * t) *
+        (p - t) * (p - t) := by
+  let d : Rat := p - t
+  have ht14 : 0 ≤ 1 - 4 * t := by grind
+  have ht12 : 0 ≤ 1 - 2 * t := by grind
+  have hqcoef : 0 ≤ 2 * t * (1 - 4 * t) :=
+    Rat.mul_nonneg (Rat.mul_nonneg (by decide) ht0) ht14
+  have hlcoef : 0 ≤ 4 * t * t * (1 - 2 * t) :=
+    Rat.mul_nonneg (Rat.mul_nonneg (Rat.mul_nonneg (by decide) ht0) ht0) ht12
+  have hd2 : 0 ≤ d * d := rat_square_nonneg d
+  have hsle : s ≤ 1 := by rcases hs with h | h <;> grind
+  have hsd : s * d ≤ absR d := by
+    rcases hs with h | h
+    · subst s
+      exact le_absR d
+    · subst s
+      exact neg_le_absR d
+  have hquad :
+      2 * t * (1 - 4 * t) * s * d * d ≤
+        2 * t * (1 - 4 * t) * d * d := by
+    have hnonneg :
+        0 ≤ 2 * t * (1 - 4 * t) * (1 - s) * d * d := by
+      exact Rat.mul_nonneg
+        (Rat.mul_nonneg hqcoef (by grind))
+        hd2
+    grind
+  have hlin :
+      4 * t * t * (1 - 2 * t) * s * d ≤
+        4 * t * t * (1 - 2 * t) * absR d :=
+    Rat.mul_le_mul_of_nonneg_left hsd hlcoef
+  have hyoung := young_abs_bound t d ht0 ht5
+  have hfac := pL_factorization p t
+  have hcoeff := sharpened_square_coefficient t
+  change 2 * t * s * (p * L p t - t * t) ≤
+    t * t * t * t + (4 - 14 * t + 8 * t * t) * d * d
+  rw [hfac]
+  have hquadlin :
+      2 * t * s * ((1 - 4 * t) * d * d + 2 * t * (1 - 2 * t) * d) ≤
+      2 * t * (1 - 4 * t) * d * d +
+        4 * t * t * (1 - 2 * t) * absR d := by
+    grind
+  have hsum :
+      2 * t * (1 - 4 * t) * d * d +
+        4 * t * t * (1 - 2 * t) * absR d ≤
+      t * t * t * t +
+        (2 * t * (1 - 4 * t) + 4 * (1 - 2 * t) * (1 - 2 * t)) * d * d := by
+    have hyoung' := young_abs_bound t d ht0 ht5
+    grind
+  rw [← hcoeff]
+  exact le_trans hquadlin hsum
+
 /-- Exact factorization used to sharpen the final square estimate. -/
 theorem pL_factorization (p t : Rat) :
     p * L p t - t * t =
@@ -125,6 +213,9 @@ theorem terminal_contradiction (t eps A : Rat)
 
 #print axioms D_lower_bound
 #print axioms pL_factorization
+#print axioms rat_square_nonneg
+#print axioms young_abs_bound
+#print axioms sharpened_square_bound
 #print axioms sharpened_square_coefficient
 #print axioms D0_lower_bound
 #print axioms parityAux_nonneg
