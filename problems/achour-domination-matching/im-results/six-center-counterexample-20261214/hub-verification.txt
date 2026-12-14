@@ -1,0 +1,12 @@
+'AchourRecursiveHub.cert0' does not depend on any axioms
+'AchourRecursiveHub.cert1' does not depend on any axioms
+'AchourRecursiveHub.cert2' does not depend on any axioms
+'AchourRecursiveHub.robustHubLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.hubWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.hubStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.attachmentSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.attachmentSafeReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.basePortWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.recFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AchourRecursiveHub.centersEven' depends on axioms: [propext, Quot.sound]
+'AchourRecursiveHub.exactGap' depends on axioms: [propext, Classical.choice, Quot.sound]
