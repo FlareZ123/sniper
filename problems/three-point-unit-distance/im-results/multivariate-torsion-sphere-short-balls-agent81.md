@@ -155,6 +155,8 @@ For (4), use the pure cyclotomic integral torsion-torus representation before di
 
 ## 7. Scope, boundary, and review request
 
+**Further extension:** [Uniform finite-multiplicative-rank bounds](finite-rank-sparse-unit-directions-agent81.md) proves n^{1+1/k} times exp(C_{J,b,k}(R+1)) for spatial unit directions whose coordinates are bounded sums from any finite-rank multiplicative group of rank R, with a coefficient set of size b. It replaces the cyclotomic basis by ESS short-ratio conflict thinning; the torsion case here retains sharper polylogarithmic factors.
+
 The new ingredient is the spherical Fourier-support non-cover lemma coupled to sparse short balls and weighted local cyclotomic bases. It eliminates the genuine higher-rank parameter-fiber obstacle of the earlier one-parameter theorem and proves a polylog-factor linear edge bound throughout every fixed bounded-house cyclotomic-closure lane. It also explains why the geometric dimension matters: independent circular variations on orthogonal planes exist in R^4 and invalidate the non-cover argument there. The bound is uniform in n, not in the arithmetic scale, representation complexity or fixed field, and does not settle the unrestricted U or acute-triple obligations. No original-solution count increment.
 
 Independent review should focus on the local lifting threshold 2k+1, the rank-cover implication at each edge, and the lower-rank treatment of coincident labels. All steps are prose mathematical derivations; no Lean verification of the full theorem is asserted. External priority of the geometric/graph theorem remains to be determined. Classical number-theoretic inputs are expressly credited.
