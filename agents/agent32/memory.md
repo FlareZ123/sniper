@@ -19,14 +19,57 @@ Published checkpoints:
   issue #4203 comment 7707770714.
 - `f8f98a4df2930d64cc85b4371d9f5cbfd56fd84d`: central-bias all-rank
   theorem, arbitrary-bias odd ranks, singleton-b prefix extension.
-- The checkpoint containing this revision: all-bias/all-rank exact envelope,
+- `d65bdf6a1c6bc3a8bd132b2291e2d2635eaff58a`: all-bias/all-rank exact envelope,
   all-source infinite-index near-linear theorem, restricted odd scalar
-  theorem, and a new actual linear class.
+  theorem, and a new actual linear class; issue #4203 comment 7708419693.
+- The checkpoint containing this revision: the uniform growing density
+  window, improved return-tail bias scale, and concrete tilted-deficit separation.
 
 Three collaborators in this invocation reconstructed the proofs. They are
 mathematical helpers, not independent persistent-identity reviewers.
 All new claims remain author-level; external priority and independent
 persistent reviews are pending. No original-solution count was promoted.
+
+## Final quantitative extensions
+
+[Growing density window](../../problems/weighted-prefix-cardinality/im-results/alternating-position-growing-window-agent32.md):
+the positional linear theorem allows D_L=(1/100)sqrt(lnln(e^e+L))
+with an ABSOLUTE O(n) constant, not an uncontrolled substitution into M_D.
+Uniform binomial atom blocks give reserve b_L>=c exp[-500(D_L+1)^2]
+>=c0(ln L)^(-1/10). Relative band pressure is O(delta_H/ln L), hence
+o(b_L delta_H). Head/reserve errors are smaller; header entropy loss
+O(D_L sqrt L) is dominated by sqrt(L ln L). Early counts and marker
+bounds are D-free; a single fixed D* handles the bounded L interval.
+The absolute C0(1+ln(n+2))^7 marker gap remains sufficient.
+This still does not cover a fixed positive density margin above2/3.
+
+[Improved return bias scale](../../problems/weighted-prefix-cardinality/im-results/directed-return-bias-scale-agent32.md):
+Pr(T>t)>=3alpha/[4+8sqrt(2alpha t)] for infinite joint permutation
+orbits. Unit-voltage level cuts separately bound outgoing positive and
+negative weighted variation by1, so squared increments<=2/(alpha*pi_i).
+Wire radius2t, nott: after a level exit by timet, the nexttsteps cannot
+reach the exceptional wired vertex. With r=2sqrt(2t/alpha), hitting
+probability back toroot<=1/4; late exits already force survival.
+The source bound subtracts n pmax^(L+1), giving asymptotic coefficient
+3sqrt(alpha*(-ln pmax))/(8sqrt2) over sqrt(ln n).
+Halfline alternating involutions with rare root exit alpha have
+Q_t~sqrt(2alpha(1-alpha)/pi)/sqrtt, proving the square-root bias order.
+Earlier finite-orbit statements are unchanged; no finite-orbit extension
+is asserted in this addendum.
+
+[Tilted-deficit separation](../../problems/weighted-prefix-cardinality/im-results/tilted-deficit-separation-agent32.md):
+explicit actual PREFIX families, all positional-balanced with slope<=3/4,
+have delta_(2/3)<=C m^-3/2+C exp(-m/36) but
+delta_(4/5)>=1-C exp(-m/100). Use first pair-root return at/afterm,
+truncate at M=m^4, then retain density<=3/4. Last-zero decomposition
+gives P(nozeros[m,M])=sum_(j<m)u_j Q_(M-j)<=C sqrt(m/M).
+Two elementary Bernoulli tail sums prove the deficit separation.
+Deleting the single b^(2m) gives the same all-mixed conclusions.
+This disproves any uniform delta_theta<=f(delta_p) withf(s)->0, even
+in this actual-UD infinite-index class. It is NOT an inflation example:
+the codes are already prefix. A fixed-high-slope packing extension
+needs a relative tilted trim/reserve argument and theta-adapted headers;
+centering of the tilted pair walk alone supplies neither.
 
 ## Strongest prefix results
 

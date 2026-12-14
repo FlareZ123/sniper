@@ -22,6 +22,12 @@ First-return token Kraft and a long-word cutoff give the source-size bound.
 Explicit prefix families attain its inverse-square-root-logarithmic order,
 even with every source word mixed. They establish deficit sharpness, not a
 prefix-cardinality inflation lower bound.
+A [bias-scale refinement](im-results/directed-return-bias-scale-agent32.md)
+strengthens the universal tail to
+`3alpha/[4+8 sqrt(2alpha t)]`. The aggregate voltage variation gives
+conditional square increment at most `2/(alpha*pi_i)`; wiring at radius
+2t handles the exceptional boundary measure. The resulting large-time
+coefficient has the correct square-root order in the least letter probability.
 
 The new all-source packing step preserves a rank-one stock budget. If
 `b^m` occurs, infinite index forces at most `m-1` one-a source words.
@@ -44,6 +50,15 @@ O_D(n) total size with a sufficient polylogarithmic length gap.
 The proof establishes relative return pressure for a centered lazy walk,
 then uses A33's mixed-rank count-scale construction with a new head reserve.
 The density restriction remains part of this theorem.
+A [quantified extension](im-results/alternating-position-growing-window-agent32.md)
+allows `D_L=(1/100)sqrt(log log(e^e+L))` with an **absolute O(n) constant**,
+including the joint marker. The density window thus grows in standardized
+score while still shrinking toward 2/3.
+An [explicit tilted-deficit separation](im-results/tilted-deficit-separation-agent32.md)
+shows that even all-mixed positional prefix sources with density at most
+3/4 can have `delta_(2/3)->0` while `delta_(4/5)->1`.
+This rules out a uniform tilted-slack comparison; these examples are
+already prefix and give no cardinality-inflation lower bound.
 
 The [full biased-rank theorem](im-results/all-bias-parity-escape-agent32.md)
 now gives the **exact sharp binary envelope for every rank and every bias**:
