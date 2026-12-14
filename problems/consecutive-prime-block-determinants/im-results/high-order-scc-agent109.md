@@ -121,7 +121,7 @@ As an immediate special case, if \(L=\varnothing\) after removing the standard-b
 \]
 This is a complete classification of that structural regime, not a claim that the regime occurs for infinitely many blocks.
 
-A reference implementation of the exact reduction is provided in [forest_schur.py](../sims/forest_schur.py). It constructs the active graph by enumerating the arithmetic progressions for each target, detects high-order cycles, propagates low roots/depths through the high forest, assembles K by signed exit accumulation, checks every two-edge segment ending at high vertices against the gcd obstruction, and computes its determinant with fraction-free Bareiss elimination. Its self-tests use synthetic even divisibility labels to check the graph algebra and Schur identity; they are not additional prime-block data or a new finite scan.
+A reference implementation of the exact reduction is provided in [forest_schur.py](../sims/forest_schur.py). It constructs the active graph by enumerating the arithmetic progressions for each target, detects high-order cycles, propagates low roots/depths through the high forest, assembles K by signed exit accumulation, checks the general indegree stratification and every two-edge segment ending at high vertices against the gcd obstruction, and computes its determinant with fraction-free Bareiss elimination. Its self-tests use synthetic even divisibility labels to check the graph algebra and Schur identity; they are not additional prime-block data or a new finite scan.
 
 ## General indegree stratification
 
