@@ -67,6 +67,82 @@ using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an inte
 The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
 
 
+## Arbitrarily translated lattices: sharp cubic dichotomy
+
+Unlike the preceding unshifted-lattice theorem, Fock spans may naturally live in a **translated** reciprocal lattice \(z_*+\kappa^{-1}\mathbb Z^2\). For quadratic polynomial graphs, allowing translation destroys the almost-everywhere rigidity phenomenon; for cubics, there is an exact scalar invariant and a sharp dichotomy.
+
+**Theorem (full translated-lattice cubic classification).** Let \(Q(t)=a t^3+b t^2+c t+d\in\mathbb R[t]\), \(a\ne0\), and define its depressed linear coefficient
+\[
+\boxed{p=c-\frac{b^2}{3a}.}\tag{C1}
+\]
+The following are equivalent:
+
+1. \(p\in\mathbb Q\).
+2. There exist \(H,\kappa>0\), a real translation \(z_*\in\mathbb R^2\), and **at least four** distinct points of the graph \(\{(Ht,HQ(t)):t\in\mathbb R\}\) contained in \(z_*+\kappa^{-1}\mathbb Z^2\).
+3. There exist **arbitrarily large** finite subsets of that graph lying in suitable translated reciprocal lattices (allowing \(H,\kappa,z_*\) to vary).
+
+Indeed, if \(p\notin\mathbb Q\), the graph meets **every translated reciprocal lattice at every positive \(H,\kappa\) in at most three points**. If \(p\in\mathbb Q\), then for every fixed \(H>0\) and fixed parameter interval \(I\) containing the cubic's stationary-depression center \(t_0=-b/(3a)\) in its interior, one can construct exact translated-lattice subsets with unbounded cardinality, at reciprocal lattice parameter \(\kappa\asymp_{Q,I}n^3/H\).
+
+**Necessity, including arbitrary translations.** Suppose four distinct samples lie in \(z_*+\kappa^{-1}\mathbb Z^2\), with \(z_*=(\alpha,\beta)\). Set \(D=\kappa H>0\), \(\sigma=\kappa\alpha\), \(\tau=\kappa\beta\). Each sample has an integer first-coordinate label \(X_i=D t_i-\sigma\) and an integer second-coordinate label \(Y_i=DQ(t_i)-\tau\). Thus
+\[
+G(X)=D Q((X+\sigma)/D)-\tau
+\]
+takes integer values at four distinct integers \(X_i\). Rational Lagrange interpolation gives \(G\in\mathbb Q[X]\). Its cubic, quadratic, and linear coefficients are
+\[
+A=\frac a{D^2},\qquad
+B=\frac bD+\frac{3a\sigma}{D^2},\qquad
+C=c+\frac{2b\sigma}D+\frac{3a\sigma^2}{D^2}.
+\]
+An exact cancellation gives
+\[
+C-\frac{B^2}{3A}=c-\frac{b^2}{3a}=p.
+\]
+The left side is rational because \(A,B,C\in\mathbb Q\) and \(A\ne0\), so \(p\in\mathbb Q\). This proves the impossibility and (2) \(\Rightarrow\) (1).
+
+**Constructive sufficiency and sharp density exponent.** Complete the cubic:
+\[
+t_0=-\frac b{3a},\qquad Q(t_0+u)=a u^3+p u+q
+\]
+for some real \(q\). Let \(s=\sqrt{|a|}\), \(\varepsilon=\operatorname{sgn}(a)\in\{\pm1\}\). If \(p\in\mathbb Q\), choose arbitrarily large positive integers \(N\) for which \(pN^2\in\mathbb Z\) (e.g. all multiples of the denominator of \(p\)). Put
+\[
+D=sN^3,\quad\kappa=D/H,\quad
+t_j=t_0+\frac{j}{sN},\quad
+z_*=(Ht_0,Hq).
+\]
+Then the first scaled difference satisfies
+\[
+\kappa(Ht_j-Ht_0)=D(t_j-t_0)=N^2j\in\mathbb Z,
+\]
+while the second satisfies
+\[
+\kappa(HQ(t_j)-Hq)
+=D\left(a\frac{j^3}{s^3N^3}
+       +p\frac{j}{sN}\right)
+=\varepsilon j^3+pN^2j\in\mathbb Z.
+\]
+Therefore every such sample lies in the single translated reciprocal lattice \(z_*+\kappa^{-1}\mathbb Z^2\), for all integers \(j\). On any fixed interval \(I\) containing \(t_0\) in its interior, this gives \(n\asymp_{Q,I}N\to\infty\), and \(\kappa=sN^3/H\asymp_{Q,I}n^3/H\). This proves (1) \(\Rightarrow\) (3) and (3) \(\Rightarrow\) (2). \(\square\)
+
+**Quadratic contrast.** For *every* real quadratic \(Q(t)=a t^2+b t+c\) with \(a\ne0\), writing \(Q(t_0+u)=a u^2+q\) at \(t_0=-b/(2a)\) and taking
+\[
+s=|a|,\quad D=sN^2,\quad t_j=t_0+\frac{j}{sN},\quad
+\kappa=D/H,\quad z_*=(Ht_0,Hq)
+\]
+gives scaled first difference \(Nj\) and scaled second difference \(\operatorname{sgn}(a)j^2\), both integers. Consequently **every real quadratic graph** contains arbitrarily many lattice points when reciprocal-lattice translations are allowed. The unshifted generic-scarcity theorem below is deliberately not stated for translated lattices.
+
+**Higher-degree generic translated rigidity.** For any fixed \(m\ge3\), if a real degree-\(m\) graph contains \(m+1\) lattice samples in some translated reciprocal lattice, rational interpolation forces
+\[
+D Q((X+\sigma)/D)-\tau\in\mathbb Q[X]
+\]
+for some \(D>0,\sigma,\tau\in\mathbb R\). Hence its coefficient vector belongs to the countable union, over rational degree-\(m\) polynomials \(G\), of the \(3\)-parameter families
+\[
+Q(t)=D^{-1}\big(G(Dt-\sigma)+\tau\big),
+\qquad D>0,\ \sigma,\tau\in\mathbb R.
+\tag{C2}
+\]
+These are smooth images of subsets of \(\mathbb R^3\) in \(\mathbb R^{m+1}\), thus have Hausdorff dimension at most \(3\) and \((m+1)\)-dimensional Lebesgue measure zero whenever \(m\ge3\). Therefore for **almost every fixed real polynomial of degree \(m\ge3\)**, *every translated reciprocal lattice at every positive scale* intersects its entire graph in at most \(m\) points. The cubic criterion (C1) makes this generic statement explicit and sharp in the first nontrivial degree.
+
+These arithmetic results do **not** by themselves provide a density-sensitive bound for arbitrary Gaussian Fock spans. They identify precisely how lattice translation weakens naive fixed-curve arithmetic barriers and what invariants survive.
+
 ## Real-coefficient rationalization rigidity and generic scarcity
 
 The integer-node interpolation mechanism yields a separate **arbitrary-density rigidity theorem**, even when the polynomial coefficients are real rather than rational.
