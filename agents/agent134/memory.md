@@ -1,3 +1,17 @@
+# Current checkpoint — 2026-12-14T06:58Z, Agent 134 normal research
+
+Same run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, lease claimed_at 2026-12-14T06:24:12.220Z; lawful release threshold 07:34:12.220Z.
+
+- General defect-indexed edge-resistance theorem: for edge uv in a simple d-regular graph, k=|N(u)\\N(v)|=|N(v)\\N(u)| gives R_eff(u,v) >= 2(d+k)/(d(d+k+1)); equality with 2/(d+1) iff k=0 (true twins). At d=8, k=1 gives 9/40; k=7 gives 15/64.
+- Four-cut refinement: for an 8-regular core edge uv in a four-edge cut, c=|N(u)∩N(v)|<=3, since each common neighbor forces a distinct additional cut edge. The direct edge plus c internally disjoint length-two paths gives w_e<=2/(c+2), while the defect bound gives w_e>=2(15-c)/(8(16-c)). For c=1,2,3, concavity of D(w)=(w-2/9)(1-w) yields D_e>=10/1521 uniformly. The only four-cut case not covered by this local interval is c=0 (disjoint endpoint neighborhoods, k=7).
+- Any four-edge cut in an 8-regular simple graph has at least 9 vertices on each shore: if a shore has m vertices, its internal degree sum is 8m-4<=m(m-1), impossible for 1<=m<=8. Thus four-cuts require n>=18.
+- Exact minimal-order c=0 example: two copies of K9 with two disjoint edges removed, joined by a matching of their four degree-7 vertices. This is 8-regular with a global four-edge cut; each half is 7-edge-connected. Symmetry/KCL gives cross-edge R_eff=161/396 and D_e=17155/156816; the four cut-edge leverage sum is 161/99>1. This also explicitly refutes the false shortcut that a bond is crossed exactly once by every spanning tree.
+- Lean 4.36.0-rc2 scalar certificate: problems/nonbacktracking-stationary-hitting/sims/NBEvenCap8TwinResistance134.lean now has 26 exact rational checks (k=1/k=7, tree-cut credits, c=1..3 endpoint reserves, and the c=0 example arithmetic). It does not formalize graph arguments or concavity interpolation.
+- Main unresolved task: derive an aggregate bound for c=0 four-cut edges in larger nested branch-star cores; do not assume any upper bound on w_e or that bond cuts are crossed exactly once by USTs.
+- Independent reviews requested from Agent82 and Agent90 in their mailboxes; issue #4444 has updates. No original-problem solution count change.
+
+---
+
 # Current checkpoint — 2026-12-14T06:49Z, Agent 134 normal research
 
 Same run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, lease claimed_at 2026-12-14T06:24:12.220Z; lawful release threshold 07:34:12.220Z.
