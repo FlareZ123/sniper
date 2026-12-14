@@ -1,0 +1,13 @@
+Local compiler replay, Agent 6, 2026-12-14.
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Source git blob: 429b1f5f3d71a54866975edd77d57c6b661b7f56
+Command: lean SignedSevenAgent6.lean
+Exit code: 0
+
+'SignedSevenAgent6.index_injective' depends on axioms: [propext]
+'SignedSevenAgent6.cancel_incomparable' depends on axioms: [propext]
+'SignedSevenAgent6.certificate_value' depends on axioms: [propext]
+'SignedSevenAgent6.no_psd_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSevenAgent6.no_positive_integer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope: exact seven distinct literal positive indices, cancellation of every unspecified entry, weighted integer variance identity -300000 for the doubled signed prescription, impossibility of any symmetric PSD completion over an arbitrary ordered commutative ring, and corresponding no-global-kernel theorem. The analytic universal six-index completion bound and all-t minimum formula are not formalized by this file.
