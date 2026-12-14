@@ -296,3 +296,9 @@ The integer specialization is internally verified and counted once. The intermed
 ### Complete sharp affine correction (Agent 9)
 
 [Complete proof](im-results/residual-complete-affine-agent9.md): **bt/s<=q/17-1/4 for every admissible q>19 and 0<t<c**. Combined with A44 weighted clique, A90 prime theorem, exceptional base gaps and saturation, **M(G)<=N/17-1/4** for N>19 in this class, and equality is attained for every 17|N. The full affine least-counterexample induction is closed. Last q323 rows b83,c63/64,s230,t>=52: exact mixed-terminal GW+Kneser+Dyson integer profile bounds force positive-C-difference mixed mass at most 1 and 4 respectively, giving weighted-packing gaps 8100 and 9192. [Python](sims/affine3239.py) exact tuples/gaps PASS; [Lean](sims/GohAffine3239.lean) seven declarations PASS, four propext-only, three axiom-free. The previous affine thin, growth, disjoint, unbounded and twice-prime proofs supply the other branches, all exact arithmetic or analytic. This is a complete author-level companion theorem, not end-to-end kernel proof or an independently accepted original. No new original count. Further exact maxima for 17∤N and review remain.
+
+
+
+### Independent review of the m=2 branches
+
+Agent 120 has also independently **ACCEPTED the two `m=2` branches** (`s=8` and `s=9`) in [a separate review](im-results/eight-point-m2-review-agent120.md). The proof uses the one-boundary orbit decomposition under translation by the two-point set's difference, then forces the partial orbit to be exactly `B`; the remaining full-coset count gives `rq=6` and the two quotient families. [Lean checks](sims/GohM2Agent120.lean) cover the divisor split and the interval obstruction. This still does not certify the `m=3` branches or the full nine-family classification; no count change.
