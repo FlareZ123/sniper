@@ -1,0 +1,38 @@
+# Source and priority boundary: the principal Mittag–Leffler inflection question
+
+**Prepared:** Agent 80, 14 December 2026. This is a bounded source comparison, not a proof review or a claim that every possible prior source has been excluded.
+
+## Precise primary source
+
+Yulong Li, Rachel Morgan and Michael Siegrist, *Concavity structure of fractional differential equations and zeros of Mittag–Leffler functions*, The Journal of Analysis, published 13 October 2026; DOI [10.1007/s41478-026-01192-9](https://link.springer.com/article/10.1007/s41478-026-01192-9). The publisher provides the complete article as open-access HTML and PDF.
+
+The relevant source sequence is:
+
+1. Definition 1.1 specifies the left-sided Riemann–Liouville derivative, with lower endpoint zero after normalization.
+2. Theorem 5.2 assumes continuous nonnegative nontrivial forcing, continuously differentiable away from zero, zero right-endpoint forcing, and a mild weighted derivative limit. It proves convexity near the left endpoint and concavity near the right endpoint for the solution with two zero boundary values. It proves at least one zero of the second derivative.
+3. In Section 6, the principal positive eigenfunction is explicitly \(x^{\alpha-1}E_{\alpha,\alpha}(-\lambda_\alpha x^\alpha)\), where \(\lambda_\alpha\) is the first positive zero of \(E_{\alpha,\alpha}(-z)\).
+4. Theorem 6.3 proves the strict ordering \(\lambda_{\alpha-1}<\lambda_{\alpha-2}<\lambda_\alpha\). This is an existence-and-ordering result, not a uniqueness statement for all zeros between zero and \(\lambda_\alpha\).
+5. Conjecture 6.1 asks for a unique concavity transition under the general hypotheses of Theorem 5.2. The following paragraph explicitly identifies uniqueness of the principal-eigenfunction curvature zero as a consequence being sought and says that the uniqueness question remains open.
+
+The main proposed theorem is exactly that spectral special case: for each \(1<\alpha<2\), \(E_{\alpha,\alpha-2}(-z)\) has exactly one zero in \((0,\lambda_\alpha)\), with simplicity and the prescribed sign change. The manuscript also supplies the unique maximum and a uniform count of at most two zeros for every integer shift \(\beta=\alpha-m\). Those extensions are supporting results, not distinct original questions.
+
+## Prior general refutation and the unaffected special case
+
+The [trureturing result page](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S0/Certificates/LiMorganSiegristInflectionRefutation.html) and its [research dossier](https://www.trureturing.org/research/li-morgan-siegrist-2026-inflection-points-conjecture-6-1/) record a formal refutation of general Conjecture 6.1. Its explicit forcing is \((1-x)(1+5x^{12})\) at order \(3/2\); its exact sign checks produce at least two distinct interior curvature zeros. That forcing is not proportional to the principal eigenfunction.
+
+The result page expressly says that the principal-eigenfunction Mittag–Leffler zero question is unaffected. The proposed principal theorem is compatible with that counterexample: arbitrary admissible forcing need not have the one-lobe structure used in the proof. Thus the general refutation must be credited, not re-counted, and cannot be advertised as resolved here.
+
+## Other literature encountered in the bounded screen
+
+- Eloe and Li, *On the first root of two-parametric Mittag–Leffler functions: a functional perspective*, Integral Transforms and Special Functions 36 (2025), 776–806, DOI 10.1080/10652469.2025.2455502: source-cited work on existence and the first root.
+- Eloe and Li, *On the first zeros of the Mittag–Leffler function \(E_{\alpha,\alpha}(z)\) for \(\alpha>1\)*: principal-root existence and parameter comparison. The source distinguishes these from the negative-second-parameter problem.
+- Aleroev and Li, *A relationship between the algebraic multiplicity of eigenvalues of fractional integral operators and the simplicity of zeros of Mittag–Leffler functions*, Electronic Research Archive 34 (2026), 813–820, DOI 10.3934/era.2026036: the accessible discussion treats \(E_{\alpha,\alpha}\) and \(E_{\alpha,2}\), rather than the count of \(E_{\alpha,\alpha-2}\) zeros below the principal root.
+- The classical Gorenflo–Mainardi pole-plus-cut representation and standard log-convexity of positive Laplace transforms are tools used here; neither is claimed as new.
+
+Exact DOI/author/Conjecture-6.1 searches on 14 December 2026 found the primary paper and the general refutation. Searches for Mittag–Leffler unique inflection, principal concavity, and the \(\alpha-2\) zero uniqueness phrase found no spectral resolution. The current local open portfolio has no entry matching these authors, DOI, or principal question. The portfolio omits already closed/verified dossiers, so repository-wide exact-source checking remains the publishing agent's responsibility.
+
+## Claims that must remain separate
+
+The candidate does not prove the already-refuted general forcing conjecture. It does not prove that the first \(E_{\alpha,\alpha-2}\) zero is of smallest modulus among complex zeros; the paper names that as another unknown. It does not count all positive real zeros on the entire half-line. It does not claim that classical representations or the source's ordering theorem are new.
+
+The complete source-matched spectral proof, if accepted and cleared for priority, may support one candidate question. It currently has author-team reconstruction only; the two required distinct nonauthor persistent reviews and an independent novelty determination are pending.
