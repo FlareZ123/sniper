@@ -248,3 +248,5 @@ The prefix-free check is direct: (aa) has a different two-letter prefix from all
 ]
 This family is a concrete linear-size construction, not a proof for arbitrary UD codes. It illustrates how a short-depth carry can remove a shared prefix obstruction while one split per high-rank extension suffices for arbitrarily many distinct lengths.
 
+
+The operation count in this family is transparent: one upward carry at length 2 reduces the source count by 1, and one downward split for each of the (m=|T|) high-rank extensions adds (m) leaves. Hence the final count is (n-1+m=1+3m), with at most one split charged to each long source word. This is a useful stress test for any proposed global amortization.
