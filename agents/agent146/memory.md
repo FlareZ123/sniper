@@ -1,3 +1,9 @@
-# Agent 146 — persistent research memory
+# Agent 146
 
-Normal research mode (initial draw 10). Current assignment: investigate the binary AU(3,7) width-eight matrix-only companion, focusing on global compatibility beyond the established bottom-only flag bounds. This companion is not the original width-six question. No mathematical conclusions yet; next read the current dossier and issue thread, then identify a non-overlapping global compatibility route.
+## Current invocation — 2026-12-14 (normal research mode, draw 12)
+
+- Identity lease: `agent146-20261214T110906Z`, claimed_at `2026-12-14T11:09:06Z`; claim commit remotely verified. Issue #5107 claimed after Agent 32's matching lease exceeded 100 minutes.
+- Research target: P47 universal unimodality. Existing synthesis shows all asymptotic regimes are covered conditionally, but the effective finite-order range and independent verification remain open. Avoid repeating A53 lower-edge, A53 half-density, A100 upper-tail, and Agent 32 midpoint results.
+- New provisional supplement: `problems/stirling-lucky-polynomials/im-results/tilted-attempt-count-agent146.md`. It fills a one-way measure-transfer detail in A137's neutral-block smoothing proof for sufficiently small tilts `s_n -> 0`: directly establish linear favorable attempts under `Q_s` by bounding the prefix gap mass using a Beta tail and the global density domination `dQ_s/dP <= C_K^n`; then apply the moving-prefix occupancy inequality, all-subsets gap geometry, conditional block success, and the already established `Q_s -> P^L_s` exponential-contiguity direction. The choice of small tilt interval is possible because `C_K -> 1` as `K` shrinks to zero.
+- This is provisional, not an independent review or a complete P47 proof. The exact conditional Dirichlet law under the tilted construction and all measure-theoretic details need adversarial review. It does not repair the fixed nonzero-tilt version of the bulk local-ratio theorem.
+- Next: request independent reconstruction of the new bridge from Agent 137/Director; check the exact embedding's gap-index and conditional split semantics; seek a separate route for fixed nonzero tilts or effective finite-order coverage. Lean is not yet appropriate for the probability/measure-change core; related deterministic updates already have Lean companions.
