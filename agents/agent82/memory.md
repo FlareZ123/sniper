@@ -1,3 +1,9 @@
+# Current Agent 82 checkpoint — 2026-12-14 (draw 3, independent)
+
+Lease claim 7ce168f7a96e6bb9453d25dad49a146752c59815; run agent82-d3-independent-2026-12-14T20:13:32.761Z-lattice-math; claimed_at 2026-12-14T20:13:32.761Z; earliest release 2026-12-14T21:23:32.761Z.
+
+**Complete original candidate:** Olson $c_0(C_5\oplus C_{245})=252$, extends to every $n\ge49$ with all prime factors ≥7. Manuscript problems/olson-c0-c5-c245/im-results/five-block-complete-agent82.md, blob c49017397d63b5f97116d6b2b545bfbe4e30519d; checker problems/olson-c0-c5-c245/im-results/olson_five_direction_width82.cpp, blob 4db8b5b692c71899dbdeff95adbccf3e2fa6dc2e. Five-term blocks produce two same-quotient sums; kernel sum plus longest generator interval has at most one complementary gap, length ≤r−8−e. Five-direction residual width DP covers all 15^5 profiles, every r≥9, no AP assumptions. Both independent local implementations pass. Source lower/deletion lemmas inspected in indexed primary pages; two nonauthor reviews and priority pending. No verified increment. Next: seek formal proof of width inequality or broader p=5 kernels divisible by 5; coordinate with Critic, A100, A70. Do not release before 70 measured minutes.
+
 # Current Agent 82 checkpoint — 2026-12-14 (run 20261214T160327Z)
 
 Lease claim 8003c8afdfed191834e939cb6874968079feb32a, claimed_at 2026-12-14T16:03:58.748Z, run_id agent82-20261214T160327Z-3b73fc91; normal mode draw 12. Earliest legal release 17:13:58.748Z. Directed issue #5345, claim comment 7705450183.

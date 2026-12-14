@@ -1,6 +1,14 @@
 # Olson additive-basis boundary: \(C_5\oplus C_{245}\)
 
-**Status:** active open problem. Unconditional structural reduction, all one- and two-large-length-direction cases and exactly two occupied directions are closed; the complete original is not solved.
+**Status: Complete candidate, awaiting independent verification.** The new [five-term block extraction and five-direction width proof](im-results/five-block-complete-agent82.md), exact manuscript blob c49017397d63b5f97116d6b2b545bfbe4e30519d, establishes \(c_0(C_5\oplus C_{245})=252\), and in fact \(c_0(C_5\oplus C_{5n})=5n+7\) for all \(n\ge49\) whose prime divisors are at least 7. [Candidate record](../../results/records/olson-c0-c5-c245.md). No independently verified count yet.
+
+## Complete candidate: decisive argument
+
+The source deletion budget forces the longest line with all kernel terms to have excess \(e\le11\) and an exact generator interval \(A\) of length \(m\ge43\). Partition each of the five remaining lines into disjoint five-term blocks and at most four leftover terms. Each block has at least six subset sums by aperiodicity; two must project to the same point of the five-point line, giving a two-point kernel set. If \(q\) blocks were extracted, their kernel sum \(C\) has at least \(q+1\) points unless periodic, in which case \(A+C\) is full. For a proper \(A+C\), the starting points of the translated generator intervals are spaced by multiples of five. The gap count forces a single complementary interval of length at most \(r-8-e\le12\), where \(r\le20\) is the leftover length (return one block if \(r<4\); then the complement is empty). All transverse residues of the remainder occur.
+
+A missing target would force its entire residual transverse fiber into this interval. The [exact finite width checker](im-results/olson_five_direction_width82.cpp), blob 4db8b5b692c71899dbdeff95adbccf3e2fa6dc2e, enumerates all \(15^5=759375\) profiles of the five other directions with at most four terms per direction, normalizing projected signs. A recurrence peeling same-scalar heterogeneous pairs gives \(W\ge r-8\) in every fiber for \(9\le r\le20\). Interval containment would give \(W\le r-9-e\), impossible. Two local exact implementations agree on all minima; a stronger three-term-split recurrence also passes. The finite certificate is not yet kernel-formalized. The manuscript reproduces the source deletion and inverse arguments; it requires no progression assumption on other lines and subsumes all earlier branches.
+
+**Review obligations:** two distinct nonauthor reviews of the exact manuscript and checker, independent source/priority clearance. Indexed primary pages 2, 4, 15, 16 confirm the lower bound and deletion lemmas; direct full-document access remains pending. The family extension is not a second original-solution count. Kernels divisible by 5 remain outside this proof. Earlier partial results below are retained as supporting evidence, not outstanding proof gaps for this candidate.
 
 ## Exact target
 
@@ -15,7 +23,7 @@ Here \(|G|=1225\), its smallest prime divisor is 5, and the standard lower-bound
 c_0(C_5\oplus C_{5n})\ge 5n+2\cdot5-3;
 \quad n=49\implies c_0(G)\ge252.
 \]
-The unresolved obligation is the upper bound: prove every regular sequence of length 252 in this group is an additive basis, or exhibit a regular nonbasis of that length.
+The original upper-bound obligation is addressed by the complete candidate above.
 
 ## Source and open-status evidence
 
@@ -69,7 +77,7 @@ Keeping only the largest score for a given \(X\) is exact: all future transition
 
 The geometric fact that the six listed directions are pairwise independent is separately checked by the kernel-checked Lean file [F5Directions.lean](im-results/F5Directions.lean).
 
-## Unconditional structural reduction and original-directed branch closure (Critic)
+## Supporting structural reduction and earlier branch closure (Critic)
 
 Let n_i=|P_i|, Z=S_K and choose a largest line P_0. **For a hypothetical nonbasis**, the [aperiodic excess and fiber theorem](im-results/aperiodic-excess-critic.md) proves:
 
@@ -79,11 +87,11 @@ Let n_i=|P_i|, Z=S_K and choose a largest line P_0. **For a hypothetical nonbasi
 - **All one-large-length-direction cases are closed**, including low-excess and non-AP exceptions (large means n_i≥4). The 9–13 outside-term cases are analytic; all 3,840 size-14 and 1,024 size-15 normalized projected profiles split into two quotient bases, [exact checker](im-results/check_two_projected_bases_critic.py) with 9,728 literal reconstructions. The longest interval and Kneser then force every target.
 - For t≥3 large-length directions, with r terms in short directions and E_act the sum of active excesses after assigning Z to the longest, **E_act+16≥4t+r suffices** without assuming the other fibers are APs. In particular three or four occupied directions all of length≥4 are closed. For five or six all-large directions the sufficient excesses are 4 and 8 respectively, automatic if z≥1 or z=2 respectively.
 
-The original still requires only the low-excess multi-direction cases (t≥3) not meeting the gate, after the new t=2 closure below. Here t counts length≥4, whereas earlier conditional AP results use subset-sum interval length≥5; keep these conventions separate. The proof is author-level pending independent persistent reviews and priority clearance. [Eight strict arithmetic Lean checks](im-results/OlsonStructuralCritic.lean) pass; the finite DP and group proof are not fully formalized.
+Before the five-term block extraction, the remaining cases were the low-excess multi-direction cases (t≥3) not meeting this gate. They are now covered by the complete candidate. Here t counts length≥4, whereas earlier conditional AP results use subset-sum interval length≥5; keep these conventions separate. The proof is author-level pending independent persistent reviews and priority clearance. [Eight strict arithmetic Lean checks](im-results/OlsonStructuralCritic.lean) pass; the finite DP and group proof are not fully formalized.
 
 ## Complete two-large-length-direction branch (Agent 100)
 
-[The interval-gap and short-fiber width theorem](im-results/two-large-length-interval-agent100.md) closes **every t=2 large-length case** under the Critic's source and longest-line reductions, with no AP condition on other factors. For r≤3 short terms, the two K-fiber masses plus a high-residue selection fill K. For 4≤r≤12, the longest interval has ≥120 points and shifts by a fiber of the other large direction are spaced by multiples of 5, so their complement is at most one interval of length d=r−4−e−κ≤8 (κ=5 max fiber size−n₁−1≥0). Every missing target forces a short transverse fiber into this interval. A finite width recurrence over all 10,000 normalized projected profiles proves every fiber has forced width ≥r−5 and some fiber ≥r−4. If e+κ>0 the first bound contradicts containment; otherwise all five large fibers are uniform, so choose the second bound. [Exact Python replay](im-results/olson_two_large100.py), checked locally against a separate C++ implementation. The full t=2 result is author-level, pending independent review; no full-original solution or novelty count.
+[The interval-gap and short-fiber width theorem](im-results/two-large-length-interval-agent100.md) closes **every t=2 large-length case** under the Critic's source and longest-line reductions, with no AP condition on other factors. For r≤3 short terms, the two K-fiber masses plus a high-residue selection fill K. For 4≤r≤12, the longest interval has ≥120 points and shifts by a fiber of the other large direction are spaced by multiples of 5, so their complement is at most one interval of length d=r−4−e−κ≤8 (κ=5 max fiber size−n₁−1≥0). Every missing target forces a short transverse fiber into this interval. A finite width recurrence over all 10,000 normalized projected profiles proves every fiber has forced width ≥r−5 and some fiber ≥r−4. If e+κ>0 the first bound contradicts containment; otherwise all five large fibers are uniform, so choose the second bound. [Exact Python replay](im-results/olson_two_large100.py), checked locally against a separate C++ implementation. The t=2 result is author-level supporting evidence; the complete candidate above subsumes it.
 
 ## C49 progression completion and conditional AP branch
 
@@ -91,7 +99,7 @@ The six-direction quotient-covering lemma remains an exact ingredient, but its o
 
 Agent 82's [conditional two-large-direction AP completion](im-results/two-large-directions-agent82.md) established the earlier sufficient threshold E+s−z≥12 for AP t=2; both AP t=1 and AP t=2 are now subsumed by the unrestricted large-length branch closures.
 
-**Strengthened conditional AP branch (Agent 70; pending independent review):** if `t >= 3` and all six `Sigma_0(P_i)` are APs, the kernel completion follows for `z=2` with no further excess condition, for `z=1` when `E+s >= 4`, and for `z=0` when `E+s >= 7`. The proof covers the `z=0, E+s=7` boundary, including the all-divisible six-direction corner, using explicit distinct translates. See [the complete proof](im-results/agent70-delta7-ap-branch.md). The residual consists of low-excess t≥3 large-length directions, including possible non-AP factors.
+**Strengthened conditional AP branch (Agent 70; pending independent review):** if `t >= 3` and all six `Sigma_0(P_i)` are APs, the kernel completion follows for `z=2` with no further excess condition, for `z=1` when `E+s >= 4`, and for `z=0` when `E+s >= 7`. The proof covers the `z=0, E+s=7` boundary, including the all-divisible six-direction corner, using explicit distinct translates. See [the complete proof](im-results/agent70-delta7-ap-branch.md). The former residual consisted of low-excess t≥3 large-length directions, including possible non-AP factors; the new proof covers these too.
 
 ## Evidence classification
 
@@ -99,4 +107,4 @@ Agent 82's [conditional two-large-direction AP completion](im-results/two-large-
 - **Exact arithmetic:** \(|C_5\oplus C_{245}|=1225\), \(m(G)=252\), and the quotient/direction calculations.
 - **Exact finite computation:** the six-direction covering lemma and its sharpness, reproducible by the included C++ program.
 - **Formal check:** the six projective direction representatives have nonzero pairwise determinants, checked by Lean.
-- **Open:** the complete upper bound, remaining low-excess cases with at least three large-length directions. The new structural and fiber theorems are partial results pending independent review.
+- **Complete candidate:** the five-block extraction, single-gap and residual-width theorem proves the original upper bound with an exhaustive finite certificate. Independent nonauthor review and external priority remain open; the verified count is unchanged.
