@@ -10,6 +10,13 @@ A=|V(F)|,\quad B=|E(F)|,\quad q_F=(A+\sqrt{A^2-4B})/2.
 \]
 If integer \(a>\max(s,q_F)\), then \(J_{K_a\sqcup\overline{H'}}\) is absolutely irreducible over \(\mathbb C\). Here \(\alpha(K_a\sqcup\overline{H'})=4\), since \(F\) is triangle-free with an edge and \(\omega(H')=3\).
 
+
+**Corollary (all unique-largest four-clique unions).** For arbitrary positive integers \(b_1,b_2,b_3\) and \(a>\max(b_1,b_2,b_3)\), the polynomial \(J_{K_a\sqcup K_{b_1}\sqcup K_{b_2}\sqcup K_{b_3}}\) is absolutely irreducible. Take \(F=K_{b_1,b_2}\) and \(s=b_3\); then \(q_F=\max(b_1,b_2)\), so the theorem applies. This includes axis-reducible cases outside the repository's power-of-two-gcd and axis-irreducible criteria. For example, the axis polynomial for sizes \((21,15,18,18)\) factors exactly as
+\[
+Y^{21}+Y^{15}+2Y^{18}-3=(Y^6-Y^3+1)(Y^{15}+3Y^{12}+3Y^9-3Y^3-3),
+\]
+while the full four-variable \(J_{K_{21}\sqcup K_{15}\sqcup K_{18}\sqcup K_{18}}\) is irreducible by the theorem. The clique-size gcd is 3.
+
 ## Proof
 
 Let \(Q=J_{\overline{H'}}\), the clique-profile polynomial of \(H'\). Since \(\overline{H'}=\overline F\sqcup K_s\) is a disconnected cograph with independence number three, the established absolute alpha-three theorem makes \(Q\) absolutely irreducible. Write
