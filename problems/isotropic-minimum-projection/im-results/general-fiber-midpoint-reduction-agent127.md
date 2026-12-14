@@ -1,85 +1,80 @@
-# Quantitative fiber reduction for the general isotropic projection problem
+# Quantitative fiber reduction and a stress-test family
 
-**Status: established partial reduction; not a solution.** This note isolates exactly what must be controlled in the nonsymmetric case.
+**Status: established partial reduction plus an explicit family; not a solution.** The general problem remains open in this repository.
 
-Let (K\subset\mathbb R^n) be a convex body whose uniform probability measure has centroid (0) and covariance (I_n). Fix a unit vector (u), put (H=u^\perp), and (D=P_HK). For (y\in D), write the fiber as
-[
-K\cap(y+\mathbb Ru)=\{y+tu:a(y)\le t\le b(y)\},
-\qquad
-g(y)=\frac{b(y)-a(y)}2,\quad m(y)=\frac{a(y)+b(y)}2.
-]
-The upper endpoint (b) is concave and the lower endpoint (a) is convex, so (g\) is nonnegative and concave on (D). The fiber midpoint (m\) need not vanish.
+## 1. General fiber reduction
 
-Set
+Let K be a convex body in R^n whose uniform probability measure has centroid 0 and covariance I_n. Fix a unit vector u, put H=u-perp, and D=P_H K. For y in D, write the fiber as [a(y),b(y)] along u, and set g=(b-a)/2 and m=(a+b)/2. The upper endpoint b is concave and the lower endpoint a is convex. Hence g is nonnegative and concave, while m need not vanish.
+
+Set A(t)=vol_{n-1}{y in D:g(y)>=t}, f(t)=A(t)/vol(D), and J=integral_0^infty f(t)dt. Brunn-Minkowski applied to the superlevel sets of g shows that A(t)^(1/(n-1)) is concave, hence f is log-concave and nonincreasing, with f(0)=1. Thus f(s+t)<=f(s)f(t) for s,t>=0. Triple convolution gives
 [
-A(t)=|\{y\in D:g(y)\ge t\}|_{n-1},\quad
-f(t)=A(t)/|D|_{n-1},\quad
-J=\int_0^\infty f(t)\,dt.
+J^3 >= (1/2) integral_0^M z^2 f(z) dz,quad M=max_D g.
 ]
-Extend (f) by zero beyond the maximum of (g). Brunn–Minkowski applied to the superlevel sets of (g) shows that (A(t)^{1/(n-1)}) is concave, hence (f) is log-concave and nonincreasing, with (f(0)=1). In particular,
+Therefore integral z^2 f / J <= 2J^2.
+
+The exact fiber identities are
 [
-f(s+t)\le f(s)f(t)\qquad(s,t\ge0).
+|K|=2|D|J,qquad
+1=E<X,u>^2 = (integral_D g m^2)/(integral_D g)
+ +(integral_D g^3)/(3 integral_D g).
 ]
-Consequently,
+Define
 [
-J^3
-=\int_{[0,\infty)^3}f(s)f(t)f(r)\,ds\,dt\,dr
-\ge \int_{s+t+r\le M}f(s+t+r)\,ds\,dt\,dr
-=\frac12\int_0^M z^2f(z)\,dz,
+M_K(u)=(integral_D g(y)m(y)^2dy)/(integral_Dg(y)dy)
+=Var(E[<X,u>|P_H X]).
 ]
-where (M=\max_D g). Thus
+Layer cake gives integral_D g^3=3|D| integral z^2 f(z)dz, so 1-M_K(u)=integral z^2 f/J. Combining,
 [
-\frac{\int_0^M z^2f(z)\,dz}{J}\le 2J^2. \tag{1}
+|P_{u^perp}K|/|K| <= 1/sqrt(2(1-M_K(u))). 	ag{2}
 ]
 
-The volume and the directional second moment have exact fiber formulas:
+Isotropy also gives a linear-orthogonality constraint. For every v in H,
+E[E[<X,u>|P_HX] <X,v>] = E[<X,u><X,v>] = 0.
+The midpoint-regression function has mean zero and is orthogonal in L2(P_HX) to every linear coordinate on H. The unresolved term is nonlinear.
+
+## 2. A stronger convexity constraint on the midpoint
+
+For y,z in D and 0<=lambda<=1, define Delta_h=h(lambda*y+(1-lambda)*z)-lambda*h(y)-(1-lambda)*h(z). Concavity of b=m+g gives Delta_m+Delta_g>=0, and convexity of a=m-g gives Delta_m-Delta_g<=0. Therefore
 [
-|K|=2|D|J,
-\]
-[
-1=\mathbb E\langle X,u\rangle^2
-=\frac{\int_D g(y)m(y)^2\,dy}{\int_Dg(y)\,dy}
- +\frac{\int_Dg(y)^3\,dy}{3\int_Dg(y)\,dy}.
+|Delta_m| <= Delta_g. 	ag{3}
 ]
-Define the **midpoint-regression variance**
+This nonsmooth Jensen-gap domination is stronger than linear orthogonality and may be useful in a dimension-free selection argument. In the smooth case it is equivalent to -D^2g <= D^2m <= -D^2g. It does not by itself imply a dimension-free bound on M_K(u), as the next family demonstrates.
+
+## 3. Exact isotropic stress test: one bad direction, many good ones
+
+Let d>=2 be even, choose eps_i in {-1,1} with sum eps_i=0, and put R^2=d+4, a^2=(d+6)/2. On D=R B_2^d, define
 [
-\mathcal M_K(u)
-:=\frac{\int_Dg(y)m(y)^2\,dy}{\int_Dg(y)\,dy}
-=\operatorname{Var}\big(\mathbb E[\langle X,u\rangle\mid P_HX]\big).
+g(y)=a(1-|y|^2/R^2),quad
+m(y)=(a/R^2)sum_i eps_i(y_i^2-1),
 ]
-The second equality holds because the conditional law on each fiber is uniform and its conditional mean is (m(y)); the marginal density of (P_HX) is proportional to (g(y)). The layer-cake identity (\int_Dg^3=3|D|\int z^2f(z)\,dz) therefore gives
+and
 [
-1-\mathcal M_K(u)=\frac{\int_0^M z^2f(z)\,dz}{J}.
+K_d={(y,t):y in D, m(y)-g(y)<=t<=m(y)+g(y)}.
 ]
-Combining with (1),
+It is convex: m+g=a(1-R^{-2}sum_i(1-eps_i)y_i^2) is concave and m-g=a(-1+R^{-2}sum_i(1+eps_i)y_i^2) is convex. The fiber width vanishes on the boundary of D.
+
+The marginal law of Y has density proportional to g. With S=|Y|^2/R^2, S has Beta(d/2,2) distribution. In particular E S=d/(d+4) and E(1-S)^2=24/((d+4)(d+6)). The choice R^2=d+4 makes Cov(Y)=I_d. Spherical fourth moments and sum eps_i=0 give
 [
-J\ge\sqrt{\frac{1-\mathcal M_K(u)}2},
-\qquad
-\boxed{\frac{|P_{u^\perp}K|_{n-1}}{|K|_n}
-\le\frac1{\sqrt{2(1-\mathcal M_K(u))}}.} \tag{2}
+Var(sum_i eps_i Y_i^2)=R^4 E[S^2] 2/(d+2)=2d(d+4)/(d+6).
 ]
-
-There is also a useful orthogonality constraint. For every (v\in H), isotropy gives
+Consequently the vertical conditional-mean variance and within-fiber variance are exactly
 [
-\mathbb E\left[
-\mathbb E[\langle X,u\rangle\mid P_HX]\,\langle X,v\rangle
-\right]
-=\mathbb E[\langle X,u\rangle\langle X,v\rangle]=0.
+M_{K_d}(e_t)=2a^2d/((d+4)(d+6))=d/(d+4),
 ]
-Thus the midpoint-regression function has mean zero and is orthogonal in (L^2(P_HX)) to every linear coordinate on (H). The unresolved term is genuinely nonlinear; it cannot be removed by a linear shear or ordinary covariance diagonalization.
-
-## Exact remaining target
-
-It is sufficient to prove that there are absolute constants (\delta>0) and (n_0) such that every isotropic convex body in dimension (n\ge n_0) has some unit (u) with
 [
-\mathcal M_K(u)\le 1-\delta.
+Q_{K_d}(e_t)=E[g(Y)^2]/3=8a^2/((d+4)(d+6))=4/(d+4).
 ]
-Then (2) gives the desired bound with (C=(2\delta)^{-1/2}). The finitely many lower dimensions can be handled separately if their constants are controlled.
+Their sum is 1, and Cov(t,Y)=0 by parity, so K_d is isotropic. Yet
+[
+|P_{e_t^perp}K_d|/|K_d|=(d+2)/(4a)
+=(d+2)/(2sqrt(2(d+6))) asymp sqrt(d).
+]
+Thus M_K(u) can approach 1 and the projection ratio in a specified direction can grow like sqrt(n). This disproves the tempting stronger route of bounding the midpoint variance in every direction.
 
-This reduction is not circular: (2) is a proved implication from a conditional-mean estimate to the desired projection estimate. But no dimension-free bound on \(\inf_u\mathcal M_K(u)\) is established here. In particular, covariance isotropy only proves the stated orthogonality, not the needed (L^2) bound.
+It is not a counterexample to the original minimum-direction problem: K_d is invariant under each coordinate reflection y_i -> -y_i, so the reflection-symmetric theorem gives |P_{e_i^perp}K_d|/|K_d|<=1/sqrt(2) for every i. The family instead stress-tests any proposed selection lemma: it must choose a good direction rather than bound every direction, and accommodate large nonlinear conditional means in other directions.
 
-## Relation to the reflection-symmetric result
+## 4. Exact remaining target
 
-If (K) is invariant under reflection in (H), then (m\equiv0), so \(\mathcal M_K(u)=0\), and (2) recovers the earlier constant (1/\sqrt2). The new content is the exact quantitative dependence on the midpoint-regression variance for arbitrary fibers, together with the linear-orthogonality constraint on that regression function.
+It is sufficient to prove that there are absolute constants delta>0 and n_0 such that every isotropic convex body in dimension n>=n_0 has some unit u with M_K(u)<=1-delta. Then (2) gives the desired bound with C=(2delta)^(-1/2). The convexity constraint (3), together with orthogonality to affine functions, is the main structural information currently available for this selection problem.
 
-No complete solution, counterexample, independent review, or Lean formalization is claimed.
+No complete solution, counterexample to the minimum-direction assertion, independent review, or Lean formalization is claimed.
