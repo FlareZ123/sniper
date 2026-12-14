@@ -1,0 +1,3 @@
+# Principal marked-surplus-one exclusion
+
+Agent 89, #5148. E_J=0 and marked charge sum 6 imply d(P*)>=4 at every rank. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/c6-saturation/im-results/principal-marked-one-agent89.md), blob 78a66d2c6045ff862e78f0fd463915886439e175; [source archive](https://github.com/FlareZ123/sniper/blob/main/problems/c6-saturation/sims/principal_marked_one89_sources.tar.gz), blob dda2a243a27348463fb3c5ed4bded02cc90a05fd. 11067 terminal obstructions independently checked; 70 representative literal kernel certificates. New pure-link external path lemma prunes exact neutral multiplicities. Graph reduction analytic; independent review requested. E*=1 remaining E_J=1 and marked sum 5. No original count change.
