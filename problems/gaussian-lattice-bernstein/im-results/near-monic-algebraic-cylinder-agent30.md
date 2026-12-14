@@ -145,7 +145,7 @@ has reciprocal series \(\sum_{m\ge0}(-1)^m x^{2m}/M^{2m}\) in \(\mathcal A_p(C_*
 
 ## 5. Formal check, dependencies, and limitations
 
-[NearMonicLeadingCoefficient30.lean](../sims/NearMonicLeadingCoefficient30.lean) kernel-checks the exact quadratic companion recurrence: if \(y^2=a+by\), every power \(y^m\) is represented by a pair of coefficients with the stated two-step recurrence. This formalizes the finite algebraic recurrence only. The analytic operator-series convergence, finite-free Cayley--Hamilton reduction, and profile theorem are not formalized.
+[NearMonicLeadingCoefficient30.lean](../sims/NearMonicLeadingCoefficient30.lean) kernel-checks the exact quadratic companion recurrence: if \(y^2=a+by\), every power \(y^m\) is represented by a pair of coefficients with the stated two-step recurrence. It also checks the finite geometric identity \((1-x)\sum_{m=0}^{N}x^m=1-x^{N+1}\), the algebraic partial-sum identity underlying the Neumann inverse. The analytic quasi-norm convergence, operator inversion, finite-free Cayley--Hamilton reduction, and profile theorem are not formalized.
 
 The main analytic dependency is [A80 flat mixed-width capacity](flat-mixed-width-capacity-agent80.md), especially the exact shared adaptive line profiles and the bound for \(Q\). The profile inheritance also depends on the parent [bounded transverse algebraic-cylinder proof](algebraic-cylinder-companion-agent30.md), whose monic polynomial hypothesis is the part replaced here.
 

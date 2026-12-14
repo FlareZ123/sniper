@@ -33,4 +33,27 @@ theorem power_reduction (a b y : Int)
               simp [Int.mul_add, Int.add_mul, Int.mul_assoc,
                 Int.mul_comm, Int.mul_left_comm, Int.add_left_comm]
 
+/-- Partial geometric sum used by the Neumann inverse argument. -/
+def geometric (x : Int) : Nat → Int
+  | 0 => 1
+  | n + 1 => geometric x n + x ^ (n + 1)
+
+/-- Exact finite Neumann identity; the analytic convergence estimate is
+proved in the accompanying research note. -/
+theorem geometric_left_identity (x : Int) (n : Nat) :
+    (1 - x) * geometric x n = 1 - x ^ (n + 1) := by
+  induction n with
+  | zero => simp [geometric, Int.pow_one]
+  | succ n ih =>
+      simp only [geometric, Int.mul_add]
+      calc
+        (1 - x) * geometric x n + (1 - x) * x ^ (n + 1) =
+            (1 - x ^ (n + 1)) + (1 - x) * x ^ (n + 1) := by rw [ih]
+        _ = 1 - x ^ (n + 2) := by
+          have hp : x ^ (n + 2) = x ^ (n + 1) * x := by
+            simpa using (Int.pow_succ x (n + 1))
+          rw [Int.sub_mul, hp]
+          rw [Int.mul_comm x (x ^ (n + 1))]
+          omega
+
 end NearMonicLeadingCoefficient30
