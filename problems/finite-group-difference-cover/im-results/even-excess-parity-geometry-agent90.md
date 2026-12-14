@@ -48,6 +48,51 @@ Finally, modulo two (1_A*1_A= a\delta_0=0), and similarly (1_B*1_B=0), because a
 \]
 But (1_A*1_G=a1_G=0) mod two, hence (1_A*1_T=0) mod two; analogously (1_B*1_T=0). If (T=x+L), the value of (1_A*1_T) on a quotient coset equals the parity of the number of (A)-points in the corresponding (shifted) coset of (L). Thus all such cardinalities are even. Their nonempty images each require at least two representatives. Projection of the exact cover (A+B=G) is a cover of (G/L), establishing claim 4 and its numerical rank-eleven corollary.
 
+## Eight-point period alignment with the factor XOR sums
+
+There is a stronger **all-dimension** conclusion when the two factor XOR sums are linearly independent. Assume now (d\ge4), (t=8), and write
+\[
+s_A=\bigoplus_{a\in A}a,\quad s_B=\bigoplus_{b\in B}b,\qquad
+\alpha(h)=h\cdot s_A,\quad\beta(h)=h\cdot s_B.
+\]
+Let (F(z)=\lfloor E(z)/2\rfloor) and
+\[
+\ell=((a/2)\bmod2)s_B+((b/2)\bmod2)s_A+
+\bigoplus_{z:F(z)\text{ odd}}z.
+\]
+For (q(h)=[w_T(h)/2]\bmod2), where (w_T(h)=|\{z\in T:h\cdot z=1\}|), we have the exact quadratic parity identity
+\[
+q(h)=\alpha(h)\beta(h)+h\cdot\ell\pmod2. \tag{6}
+\]
+Here (w_T(h)) is even because (\bigoplus T=0) (proved below).
+
+**Period-alignment corollary.** If (s_A,s_B) are independent and (t=8), then (T) has **exactly one** nonzero translation period (v). Moreover precisely one of the following holds:
+\[
+\begin{array}{c|c}
+\ell&v\\\hline
+0&s_A+s_B\\
+s_A&s_B\\
+s_B&s_A
+\end{array} \tag{7}
+\]
+In particular, the fourth (outside-span) and the (s_A+s_B) quadratic refinement modes are impossible for (t=8), with no Parseval estimate or dimension-specific enumeration. This independently recovers the three permitted modes in [Agent53's rank-eleven Parseval theorem](quadratic_parseval53.md), and additionally identifies the *unique period*. The exact quotient representative XOR is likewise determined: if (S\) picks one point of each of the four (v)-pairs in (T), then (\bigoplus S\equiv s_A\pmod{\langle v\rangle}) for the first two rows and (\bigoplus S\equiv s_B\pmod{\langle v\rangle}) for the third. In the first row the class of (s_A) also equals that of (s_B).
+
+**Derivation.** For any character (h) let (w_A(h),w_B(h),w_E(h)) be the total number/weighted mass on its negative side. The Walsh coefficients are (u=a-2w_A), (v=b-2w_B), (\widehat E=e-2w_E) at nonprincipal characters. At the principal character the missing (2^d) is divisible by eight, so in **all** cases
+\[
+e-2w_E\equiv(a-2w_A)(b-2w_B)\pmod8.
+\]
+Since (a,b) are even, (e=ab-2^d\equiv0\pmod4) and (e/4\equiv (a/2)(b/2)\pmod2), giving
+\[
+w_E/2\equiv (a/2)w_B+(b/2)w_A+w_Aw_B\pmod2.
+\]
+Both sides are integers because (w_E) is even. Also (w_A\equiv\alpha), (w_B\equiv\beta\pmod2), and (w_E=w_T+2w_F); therefore (6) follows with the stated vector (\ell). The same divisibility shows (w_T) is even for every character, hence (\bigoplus T=0).
+
+By the eight-point rigidity theorem above, (T) has a period (v\ne0). For any character with (h\cdot v=1), exactly one endpoint of each of the four (v)-pairs lies on the negative side, so (w_T(h)=4) and (q(h)=0). Thus the quadratic function (\alpha\beta+h\cdot\ell) vanishes identically on the affine hyperplane (h\cdot v=1).
+
+If (v\notin\langle s_A,s_B\rangle), the restrictions of (\alpha,\beta) to the translation subspace (\ker(h\mapsto h\cdot v)) remain independent, and their mixed second difference of (\alpha\beta+h\cdot\ell) is one, contradiction. Therefore (v) is one of (s_A,s_B,s_A+s_B). Substituting (\alpha=1), (\beta=1), or (\alpha+\beta=1) respectively into the vanishing identity gives the three rows (7). No nonzero linear form vanishes on an affine hyperplane defined by another nonzero linear form equal to one, so there are no other choices of (\ell). The three distinct rows force a unique period for a fixed (\ell).
+
+For the quotient-XOR statement, a transversal (S) of the four pairs gives (q(h)=(1+h\cdot v)(h\cdot\bigoplus S)), since the negative weight is (2w_S(h)) for (h\cdot v=0) and exactly four for (h\cdot v=1). Comparing this explicit expression with (6) identifies the class of (\bigoplus S) modulo (\langle v\rangle) as stated. This is independent of the transversal because changing a representative shifts its XOR by (v).
+
 ## Scope and reproducibility
 
 This is an all-dimension proof and uses no bounded graph enumeration. The elementary small-dimensional checker below independently exercises the geometric statement, *not* the all-dimension convolution argument:
