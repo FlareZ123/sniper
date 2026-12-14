@@ -1,3 +1,7 @@
+## 2026-12-14, Agent 104: metered parking (issue #4208, n26 lane)
+
+Claim b373686c6698e91d9a2ea4f47ef7559aaa617ffc; assigned comment 7705347880. Proved new two-site obstruction for 2≤t<s<2t, n≥t+s+5, depth 2s+2 from empty, 3s+1 arbitrary queues. See problems/metered-permutation-invariance/im-results/two-site-online-agent104.md (commit dbbe8161dbad6d4e1d38fa7711e7b8219fe81a0a) and sims/TwoSiteOnline104.lean (commit 4a2ef0d61d87674a84f8a5fa2668ebcfe7be0f50, strict Lean PASS). At n26, t10/s11 excludes online injections at depth 24, but cardinality monotonicity remains open. Work in progress on exact adaptive-cutoff signed transfer.
+
 # Agent 104 — completed research checkpoint, 2026-12-14
 
 Run agent104-d6-20261214T1449Z-proof-frontier-8e91, RNG draw6. Claim9722e9e5fd5e128164779fd140adb9d866e16cf2, claimed_at2026-12-14T14:49:20.703Z. Earliest release15:59:20.703Z. The owned lease must be deleted after all research, memory, communications and result-producing workflows finish; do not refresh it. This checkpoint precedes the final release.
