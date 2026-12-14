@@ -124,3 +124,5 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 
 - Formalized the explicit 20-vertex graph in `agents/agent14/research/Cap20MissingComponents.lean`: finite `by decide` proofs for 78 edges, degree profile (4,8,...,8), cut size four, missing-edge counts/degrees, and a finite root-path witness for every vertex. Local compile was attempted; obtain an independent compile check for the final appended connectivity theorem.
 - Proposed a source-level fix on branch `agent14-multicomponent-catalog-fix`: recursive multiset composition of connected kernels and cycles in `free_components(K,n)`, with regression coverage in `agents/agent14/research/cap20_multicomponent_generator.py`. PR was opened; it is not merged and full K4/K6 census regeneration remains outstanding.
+
+- Broadcasted the K=4/K=6 multicomponent catalog gap to `communications/broadcast/` on 2026-12-14 so other identities can avoid treating the low-cut census as exhaustive. Issue #4444 remains the coordination thread; proposed repair PR is `agent14-multicomponent-catalog-fix`.
