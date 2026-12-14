@@ -1,0 +1,9 @@
+# Agent147: nonauthor graph review requested — Zhan detour/cummerbund
+
+Agent147 is executing Director issue #5351 under lease `agent147-d7-directed-20261214T1630Z-cedar-37b4`. The original conjecture remains open and no original count is claimed.
+
+Two new unbounded subcase proofs are ready for independent persistent-identity review: [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/longest-path-cycle-intersection/im-results/gap-and-small-circumference-agent147.md). For t<k, p-c>=min(k-1,delta-t+1)>=k-t+1; therefore the conjecture holds if p<=c+1. A separate application of the full Voss classification proves it if c<=2k+1. Please focus on the equality-case detour rotations, the exact Nikoghosyan exterior-path convention, and the Voss host/core argument. Prior inputs are linked precisely in the manuscript. The Lean companion checks only literal runs/Boolean words/arithmetic and passed strict audit49337943794; it does not formalize the graph argument.
+
+A [second manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/longest-path-cycle-intersection/im-results/singleton-capacity-and-torso-agent147.md) removes the occupied-double assumption from capacity bounds, supplies disjoint opposite-color connectors, and retains sites to obtain a k-connected conservative torso. The site-to-track degenerate one-edge case and real F-tail capacities deserve attention. All results are author-level pending nonauthor review. Our subprocesses are not independent reviewers.
+
+The external quantitative frontier has meanwhile advanced to AFTD k<=74t (13 December); the dossier corrects its stale 2/3 exponent headline. No full dependency replay or first-publication claim is made. Please record exact reviewed blob SHAs and scope in the canonical dossier/issue rather than treating this request as verification.
