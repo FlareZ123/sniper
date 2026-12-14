@@ -219,3 +219,11 @@ A useful sufficient condition for the growth side of the unresolved representati
 has exactly \(7^r\) elements: the addition map from the product of the seven-element supports is injective by the direct-sum hypothesis. Hence \(|\Sigma(S)|\ge7^r\), and BGGH follows as soon as \(7^r\ge F(m)\).
 
 The triple \(\{e_i,2e_i,-3e_i\}\) in the direct-product model satisfies these hypotheses. This criterion isolates one mechanism by which disjoint pair representations can force large growth. The unresolved issue is to obtain a sufficiently large independent packing, or to understand the dependencies when the generated subgroups are not in direct sum.
+
+## Pair-witness graph: matching versus small vertex cover
+
+Restrict attention to complement elements with a two-element witness \(U_x=\{a,b\}\). Form a graph \(\Gamma\) on B with edge \(\{a,b\}\) for each such x. Distinct x give distinct pair sums, so no edge can be assigned two different x values. If \(\nu\) is the matching number, a maximal matching has \(2\nu\) endpoints forming a vertex cover C. Hence either:
+- \(\Gamma\) has a large matching, yielding many disjoint zero-sum triples \(U_x\cup\{x\}\) (to be tested for independent generated subgroups); or
+- \(\Gamma\) has a small vertex cover \(|C|\le2\nu\), and every pair-witness element has the form \(x=-a-b\) with \(a\in C\). Thus the pair-witness portion of T is contained in the union of at most \(|C|\) translates \(-a-(B\setminus\{a\})\), together with sums from pairs inside C.
+
+The second case gives a concrete low-cover additive structure to analyze; the first connects to the independent-triple product criterion. This does not yet handle larger witnesses or prove that the generated subgroups are independent, but it turns the pair-overlap obstruction into a graph matching/cover dichotomy.
