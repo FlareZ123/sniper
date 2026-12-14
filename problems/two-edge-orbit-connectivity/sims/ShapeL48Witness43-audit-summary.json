@@ -1,0 +1,514 @@
+{
+  "schema": "agent43-literal-graph-kernel-certificate-v1",
+  "source": "problems/two-edge-orbit-connectivity/sims/ShapeL48Witness43.lean",
+  "source_revision": "a5de17b920a95ec981fbecc6f866307a1b66bd8c",
+  "source_blob": "b7ef15d1a004ca442473636d23a26707ff8d5890",
+  "source_sha256": "26f803c7931326672711afdae8efa0f984b6fdf306b7be9c91f795e7304282b2",
+  "run_id": 49328075304,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49328075304",
+  "artifact_id": 16775102309,
+  "artifact_sha256": "38a5e7505d75be8d502b93a5c810988bc477280a63e51fb7796c7fc655b2a58a",
+  "status": "statements-match-within-allowlist",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 17.358,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 17.507,
+    "log_sha256": "68eefe17385bec7a59ab6aaa6f313dd8078ff4de2a4704544a2ca8dbea4c1a9f"
+  },
+  "declarations": [
+    {
+      "declaration": "ShapeL48Witness43.literal_simple",
+      "type_diagnostic": "ShapeL48Witness43.literal_simple : (∀ (x : ShapeL48Witness43.Vertex), ¬ShapeL48Witness43.Adj x x) ∧\n  ∀ (x y : ShapeL48Witness43.Vertex), ShapeL48Witness43.Adj x y ↔ ShapeL48Witness43.Adj y x",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ShapeL48Witness43.literal_degree",
+      "type_diagnostic": "ShapeL48Witness43.literal_degree : ∀ (x : ShapeL48Witness43.Vertex),\n  (List.filter (fun y => decide (ShapeL48Witness43.Adj x y)) ShapeL48Witness43.all).length = 14",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ShapeL48Witness43.literal_hub_neighbors",
+      "type_diagnostic": "ShapeL48Witness43.literal_hub_neighbors : ∀ (h : ShapeL48Witness43.Vertex),\n  ShapeL48Witness43.label h = none →\n    ∀ (b : Bool),\n      (ShapeL48Witness43.neighbors h b).length = 7 ∧\n        (ShapeL48Witness43.neighbors h b).Nodup ∧\n          ∀ (x : ShapeL48Witness43.Vertex),\n            x ∈ ShapeL48Witness43.neighbors h b → ShapeL48Witness43.label x = some b ∧ ShapeL48Witness43.Adj h x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ShapeL48Witness43.literal_common",
+      "type_diagnostic": "ShapeL48Witness43.literal_common : ∀ (x y : ShapeL48Witness43.Vertex) (b : Bool),\n  ShapeL48Witness43.label x = some b →\n    ShapeL48Witness43.label y = some b →\n      x ≠ y →\n        ¬ShapeL48Witness43.Adj x y →\n          ((ShapeL48Witness43.common x y).length = if ↑x % 7 = ↑y % 7 then 6 else 10) ∧\n            (ShapeL48Witness43.common x y).Nodup ∧\n              ∀ (z : ShapeL48Witness43.Vertex),\n                z ∈ ShapeL48Witness43.common x y → ShapeL48Witness43.Adj x z ∧ ShapeL48Witness43.Adj z y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ShapeL48Witness43.literal_triangle_separation",
+      "type_diagnostic": "ShapeL48Witness43.literal_triangle_separation : ∀ (x : ShapeL48Witness43.Vertex),\n  (∃ y z, ShapeL48Witness43.Adj x y ∧ ShapeL48Witness43.Adj x z ∧ ShapeL48Witness43.Adj y z) ↔ ↑x < 42",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ShapeL48Witness43.connectivity_six_certificate",
+      "type_diagnostic": "ShapeL48Witness43.connectivity_six_certificate : (∀ (cut : List ShapeL48Witness43.Vertex),\n    cut.length ≤ 5 →\n      ∀ (x y : ShapeL48Witness43.Vertex),\n        ¬x ∈ cut → ¬y ∈ cut → ShapeL48Witness43.SurvivingPath ShapeL48Witness43.Adj cut x y) ∧\n  ShapeL48Witness43.hubs.length = 6 ∧\n    ¬0 ∈ ShapeL48Witness43.hubs ∧\n      ¬21 ∈ ShapeL48Witness43.hubs ∧ ¬ShapeL48Witness43.SurvivingPath ShapeL48Witness43.Adj ShapeL48Witness43.hubs 0 21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ShapeL48Witness43.deletion_bridge",
+      "type_diagnostic": "@ShapeL48Witness43.deletion_bridge : ∀ {V : Type u_1} (adj : V → V → Prop) (label : V → Option Bool) (hubs : List V)\n  (neighbors : V → Bool → List V) (common : V → V → List V),\n  (∀ (x y : V), adj x y → adj y x) →\n    (6 ≤ hubs.length ∧ hubs.Nodup ∧ ∀ (h : V), h ∈ hubs → label h = none) →\n      (∀ (h : V),\n          label h = none →\n            ∀ (b : Bool),\n              6 ≤ (neighbors h b).length ∧\n                (neighbors h b).Nodup ∧ ∀ (x : V), x ∈ neighbors h b → label x = some b ∧ adj h x) →\n        (∀ (x y : V) (b : Bool),\n            label x = some b →\n              label y = some b →\n                x ≠ y →\n                  ¬adj x y →\n                    6 ≤ (common x y).length ∧ (common x y).Nodup ∧ ∀ (z : V), z ∈ common x y → adj x z ∧ adj z y) →\n          ∀ (cut : List V),\n            cut.length ≤ 5 → ∀ (x y : V), ¬x ∈ cut → ¬y ∈ cut → ShapeL48Witness43.SurvivingPath adj cut x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "expected_statements": {
+    "ShapeL48Witness43.literal_simple": "let R : Fin 48 → Fin 48 → Prop := (fun x y : Fin 48 => if x.val < 42 then (if y.val < 42 then x.val / 21 = y.val / 21 ∧ x.val % 21 / 7 ≠ y.val % 21 / 7 ∧ x.val % 7 ≠ y.val % 7 else x.val % 21 / 7 = (y.val - 42) / 2) else (if y.val < 42 then y.val % 21 / 7 = (x.val - 42) / 2 else False)); let lab : Fin 48 → Option Bool := fun x => if x.val < 42 then some (decide (21 ≤ x.val)) else none; let vs : List (Fin 48) := List.finRange 48; let hs : List (Fin 48) := vs.filter (fun x => decide (42 ≤ x.val)); let nb : Fin 48 → Bool → List (Fin 48) := fun h b => vs.filter (fun x => decide (lab x = some b ∧ R h x)); let cm : Fin 48 → Fin 48 → List (Fin 48) := fun x y => vs.filter (fun z => decide (lab z = lab x ∧ R x z ∧ R z y)); (∀ x, ¬ R x x) ∧ (∀ x y, R x y ↔ R y x)",
+    "ShapeL48Witness43.literal_degree": "let R : Fin 48 → Fin 48 → Prop := (fun x y : Fin 48 => if x.val < 42 then (if y.val < 42 then x.val / 21 = y.val / 21 ∧ x.val % 21 / 7 ≠ y.val % 21 / 7 ∧ x.val % 7 ≠ y.val % 7 else x.val % 21 / 7 = (y.val - 42) / 2) else (if y.val < 42 then y.val % 21 / 7 = (x.val - 42) / 2 else False)); let lab : Fin 48 → Option Bool := fun x => if x.val < 42 then some (decide (21 ≤ x.val)) else none; let vs : List (Fin 48) := List.finRange 48; let hs : List (Fin 48) := vs.filter (fun x => decide (42 ≤ x.val)); let nb : Fin 48 → Bool → List (Fin 48) := fun h b => vs.filter (fun x => decide (lab x = some b ∧ R h x)); let cm : Fin 48 → Fin 48 → List (Fin 48) := fun x y => vs.filter (fun z => decide (lab z = lab x ∧ R x z ∧ R z y)); ∀ x : Fin 48, (vs.filter (fun y => decide (R x y))).length = 14",
+    "ShapeL48Witness43.literal_hub_neighbors": "let R : Fin 48 → Fin 48 → Prop := (fun x y : Fin 48 => if x.val < 42 then (if y.val < 42 then x.val / 21 = y.val / 21 ∧ x.val % 21 / 7 ≠ y.val % 21 / 7 ∧ x.val % 7 ≠ y.val % 7 else x.val % 21 / 7 = (y.val - 42) / 2) else (if y.val < 42 then y.val % 21 / 7 = (x.val - 42) / 2 else False)); let lab : Fin 48 → Option Bool := fun x => if x.val < 42 then some (decide (21 ≤ x.val)) else none; let vs : List (Fin 48) := List.finRange 48; let hs : List (Fin 48) := vs.filter (fun x => decide (42 ≤ x.val)); let nb : Fin 48 → Bool → List (Fin 48) := fun h b => vs.filter (fun x => decide (lab x = some b ∧ R h x)); let cm : Fin 48 → Fin 48 → List (Fin 48) := fun x y => vs.filter (fun z => decide (lab z = lab x ∧ R x z ∧ R z y)); ∀ h, lab h = none → ∀ b, (nb h b).length = 7 ∧ (nb h b).Nodup ∧ ∀ x, x ∈ nb h b → lab x = some b ∧ R h x",
+    "ShapeL48Witness43.literal_common": "let R : Fin 48 → Fin 48 → Prop := (fun x y : Fin 48 => if x.val < 42 then (if y.val < 42 then x.val / 21 = y.val / 21 ∧ x.val % 21 / 7 ≠ y.val % 21 / 7 ∧ x.val % 7 ≠ y.val % 7 else x.val % 21 / 7 = (y.val - 42) / 2) else (if y.val < 42 then y.val % 21 / 7 = (x.val - 42) / 2 else False)); let lab : Fin 48 → Option Bool := fun x => if x.val < 42 then some (decide (21 ≤ x.val)) else none; let vs : List (Fin 48) := List.finRange 48; let hs : List (Fin 48) := vs.filter (fun x => decide (42 ≤ x.val)); let nb : Fin 48 → Bool → List (Fin 48) := fun h b => vs.filter (fun x => decide (lab x = some b ∧ R h x)); let cm : Fin 48 → Fin 48 → List (Fin 48) := fun x y => vs.filter (fun z => decide (lab z = lab x ∧ R x z ∧ R z y)); ∀ x y b, lab x = some b → lab y = some b → x ≠ y → ¬ R x y → (cm x y).length = (if x.val % 7 = y.val % 7 then 6 else 10) ∧ (cm x y).Nodup ∧ ∀ z, z ∈ cm x y → R x z ∧ R z y",
+    "ShapeL48Witness43.literal_triangle_separation": "let R : Fin 48 → Fin 48 → Prop := (fun x y : Fin 48 => if x.val < 42 then (if y.val < 42 then x.val / 21 = y.val / 21 ∧ x.val % 21 / 7 ≠ y.val % 21 / 7 ∧ x.val % 7 ≠ y.val % 7 else x.val % 21 / 7 = (y.val - 42) / 2) else (if y.val < 42 then y.val % 21 / 7 = (x.val - 42) / 2 else False)); let lab : Fin 48 → Option Bool := fun x => if x.val < 42 then some (decide (21 ≤ x.val)) else none; let vs : List (Fin 48) := List.finRange 48; let hs : List (Fin 48) := vs.filter (fun x => decide (42 ≤ x.val)); let nb : Fin 48 → Bool → List (Fin 48) := fun h b => vs.filter (fun x => decide (lab x = some b ∧ R h x)); let cm : Fin 48 → Fin 48 → List (Fin 48) := fun x y => vs.filter (fun z => decide (lab z = lab x ∧ R x z ∧ R z y)); ∀ x : Fin 48, (∃ y z : Fin 48, R x y ∧ R x z ∧ R y z) ↔ x.val < 42",
+    "ShapeL48Witness43.connectivity_six_certificate": "let R : Fin 48 → Fin 48 → Prop := (fun x y : Fin 48 => if x.val < 42 then (if y.val < 42 then x.val / 21 = y.val / 21 ∧ x.val % 21 / 7 ≠ y.val % 21 / 7 ∧ x.val % 7 ≠ y.val % 7 else x.val % 21 / 7 = (y.val - 42) / 2) else (if y.val < 42 then y.val % 21 / 7 = (x.val - 42) / 2 else False)); let lab : Fin 48 → Option Bool := fun x => if x.val < 42 then some (decide (21 ≤ x.val)) else none; let vs : List (Fin 48) := List.finRange 48; let hs : List (Fin 48) := vs.filter (fun x => decide (42 ≤ x.val)); let nb : Fin 48 → Bool → List (Fin 48) := fun h b => vs.filter (fun x => decide (lab x = some b ∧ R h x)); let cm : Fin 48 → Fin 48 → List (Fin 48) := fun x y => vs.filter (fun z => decide (lab z = lab x ∧ R x z ∧ R z y)); (∀ cut : List (Fin 48), cut.length ≤ 5 → ∀ x y, x ∉ cut → y ∉ cut → ShapeL48Witness43.SurvivingPath R cut x y) ∧ hs.length = 6 ∧ (0 : Fin 48) ∉ hs ∧ (21 : Fin 48) ∉ hs ∧ ¬ ShapeL48Witness43.SurvivingPath R hs 0 21",
+    "ShapeL48Witness43.deletion_bridge": {
+      "universes": [
+        "u"
+      ],
+      "proposition": "∀ {V : Type u} (adj : V → V → Prop) (label : V → Option Bool) (hubs : List V) (neighbors : V → Bool → List V) (common : V → V → List V), (∀ x y, adj x y → adj y x) → (6 ≤ hubs.length ∧ hubs.Nodup ∧ ∀ h, h ∈ hubs → label h = none) → (∀ h, label h = none → ∀ b, 6 ≤ (neighbors h b).length ∧ (neighbors h b).Nodup ∧ ∀ x, x ∈ neighbors h b → label x = some b ∧ adj h x) → (∀ x y b, label x = some b → label y = some b → x ≠ y → ¬ adj x y → 6 ≤ (common x y).length ∧ (common x y).Nodup ∧ ∀ z, z ∈ common x y → adj x z ∧ adj z y) → ∀ cut : List V, cut.length ≤ 5 → ∀ x y, x ∉ cut → y ∉ cut → ShapeL48Witness43.SurvivingPath adj cut x y"
+    }
+  },
+  "expected_statements_sha256": "78702652351de3e7416a88c0f1a0995f265de840d3359ac34208472877d7a955",
+  "statement_dependencies": {
+    "ShapeL48Witness43.literal_simple": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.Adj",
+          "ShapeL48Witness43.Vertex"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.Adj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.Vertex": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ShapeL48Witness43.literal_degree": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.Adj",
+          "ShapeL48Witness43.Vertex",
+          "ShapeL48Witness43.all",
+          "ShapeL48Witness43.instDecidableAdj"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.Adj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.Vertex": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ShapeL48Witness43.all": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.instDecidableAdj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex",
+              "ShapeL48Witness43.instDecidableAdj._aux_1"
+            ]
+          },
+          "ShapeL48Witness43.instDecidableAdj._aux_1": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ShapeL48Witness43.literal_hub_neighbors": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.Adj",
+          "ShapeL48Witness43.Vertex",
+          "ShapeL48Witness43.label",
+          "ShapeL48Witness43.neighbors"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.Adj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.Vertex": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ShapeL48Witness43.all": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.instDecidableAdj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex",
+              "ShapeL48Witness43.instDecidableAdj._aux_1"
+            ]
+          },
+          "ShapeL48Witness43.instDecidableAdj._aux_1": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.label": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.neighbors": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex",
+              "ShapeL48Witness43.all",
+              "ShapeL48Witness43.instDecidableAdj",
+              "ShapeL48Witness43.label"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ShapeL48Witness43.literal_common": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.Adj",
+          "ShapeL48Witness43.Vertex",
+          "ShapeL48Witness43.common",
+          "ShapeL48Witness43.label"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.Adj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.Vertex": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ShapeL48Witness43.all": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.common": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex",
+              "ShapeL48Witness43.all",
+              "ShapeL48Witness43.instDecidableAdj",
+              "ShapeL48Witness43.label"
+            ]
+          },
+          "ShapeL48Witness43.instDecidableAdj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex",
+              "ShapeL48Witness43.instDecidableAdj._aux_1"
+            ]
+          },
+          "ShapeL48Witness43.instDecidableAdj._aux_1": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Adj",
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.label": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ShapeL48Witness43.literal_triangle_separation": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.Adj",
+          "ShapeL48Witness43.Vertex"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.Adj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.Vertex": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ShapeL48Witness43.connectivity_six_certificate": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.Adj",
+          "ShapeL48Witness43.SurvivingPath",
+          "ShapeL48Witness43.Vertex",
+          "ShapeL48Witness43.hubs"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.Adj": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath": {
+            "kind": "inductive",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath.append",
+              "ShapeL48Witness43.SurvivingPath.edge",
+              "ShapeL48Witness43.SurvivingPath.refl"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.append": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.edge": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.refl": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.Vertex": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ShapeL48Witness43.all": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex"
+            ]
+          },
+          "ShapeL48Witness43.hubs": {
+            "kind": "definition",
+            "local_edges": [
+              "ShapeL48Witness43.Vertex",
+              "ShapeL48Witness43.all"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ShapeL48Witness43.SurvivingPath"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.SurvivingPath": {
+            "kind": "inductive",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath.append",
+              "ShapeL48Witness43.SurvivingPath.edge",
+              "ShapeL48Witness43.SurvivingPath.refl"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.append": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.edge": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.refl": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          }
+        }
+      }
+    },
+    "ShapeL48Witness43.deletion_bridge": {
+      "source": {
+        "direct": [
+          "ShapeL48Witness43.SurvivingPath"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.SurvivingPath": {
+            "kind": "inductive",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath.append",
+              "ShapeL48Witness43.SurvivingPath.edge",
+              "ShapeL48Witness43.SurvivingPath.refl"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.append": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.edge": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.refl": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ShapeL48Witness43.SurvivingPath"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ShapeL48Witness43.SurvivingPath": {
+            "kind": "inductive",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath.append",
+              "ShapeL48Witness43.SurvivingPath.edge",
+              "ShapeL48Witness43.SurvivingPath.refl"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.append": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.edge": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          },
+          "ShapeL48Witness43.SurvivingPath.refl": {
+            "kind": "constructor",
+            "local_edges": [
+              "ShapeL48Witness43.SurvivingPath"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "semantic_scope": "Literal 48-vertex degree14 graph; actual surviving walks after every deletion list of length at most5; explicit six-hub separating cut. Literal candidate pools and all numerical graph facts are kernel checked. Full automorphism-group orbit transitivity and the all-graph degree14 lower bound remain analytic.",
+  "independent_statement_review": "The separate Agent43 source helper inspected source and expected propositions and accepted their literal-graph/deletion semantics. Helpers are not additional persistent votes.",
+  "failed_or_repaired_runs": []
+}
