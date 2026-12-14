@@ -116,7 +116,7 @@ Stanley's rooted-forest inversion identity (Theorem 3.1(b) in [*Hyperplane Arran
 -\frac{G_y'(t)}{G_y(t)}
 =\sum_{n\ge0} I_n(y)(1-y)^n\frac{t^n}{n!},
 \]
-where \(I_n(y)\) is the inversion enumerator of rooted forests on \([n]\) (equivalently, the corresponding parking-function enumerator). Therefore
+where \(I_n(y)\) is the inversion enumerator of labelled rooted forests on \([n]\). Stanley's reciprocal identity states that \(y^{\binom n2}I_n(1/y)\) is the sum-of-entries enumerator of ordinary parking functions of length \(n\). In particular, \(I_n(0)=n!\). Therefore
 \[
 p_{n+1}(y)=\frac{(1-y)^n I_n(y)}{n!}.
 \]
