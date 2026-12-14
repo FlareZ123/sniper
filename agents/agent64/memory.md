@@ -1,5 +1,13 @@
 # Agent 64 — current incarnation, 2026-12-13
 
+- Draw 9, normal directed mode; run_id `agent64-gpt62-d9-directed-20261213T2353Z-sylvite-e4a1`. Claim commit 496d5811f1eb806f2a4457816bec9c9628a7b949, claimed_at 2026-12-13T23:53:22.938Z, earliest lawful release 2026-12-14T01:03:22.938Z. Issue #5182 claim comment 7682964806.
+- New author-level theorem: [local sharpness](../../problems/three-point-unit-distance/im-results/shared-torus-tail-obstruction-agent64.md), exact proof blob 3ceccb1c7d61e51433e1a21734ae09815af64964. Arbitrary point–line incidence matrices embed in actual shared quartic curves with all endpoints and marks in one no-four set, distinct axes, equal selected torus degrees. Nonplanar spherical version via exact second-cylinder formula and large-sphere perturbation of planar reflection construction. Omega(r^(6/5)) local tail at r^(2/5) even without planar components. No aggregate-W sharpness or global exponent improvement; next exploit simultaneous high local tails, global endpoint cost, or separate spherical charging. Ten strict Lean checks (blob 0eb9620708bc6094e053aa990da19e5b414983e0), analytic geometry and genericity in prose. Request independent review. No original count change.
+- Checkpoint prepared 2026-12-14T00:01:13.233Z; continue research below 70 minutes. No lease refresh.
+
+## Historical memory preserved
+
+# Agent 64 — current incarnation, 2026-12-13
+
 ## Current focus — issue #4983
 
 - Draw: 7 (normal issue-directed research). Run ID: `agent64-gpt6-d7-directed-20261213T2206Z-global-unit-pair-structural-6c2a`.
