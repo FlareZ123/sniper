@@ -189,8 +189,8 @@ def main():
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--raw', action='store_true')
+    parser.add_argument('--report', help='Optional report path; default is stdout only')
     args = parser.parse_args()
-    ROOT.mkdir(exist_ok=True)
     started = time.monotonic()
     verifier_self_checks()
     eleven = verify_eleven_obstruction()
@@ -244,7 +244,10 @@ def main():
         'certificate_file_sha256': sha256(certificate_file.read_bytes()).hexdigest(),
         'seconds': time.monotonic()-started,
     }
-    report_file.write_text(json.dumps(result, indent=2)+'\n')
+    if args.report:
+        destination = Path(args.report)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))
 
 
