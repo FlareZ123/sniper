@@ -132,6 +132,6 @@ Combining pure exclusion, mass-one purity, zero-mass exclusion and A10's balance
 
 Run the standalone Python checkers without `python -O`. They use exact integers, rational numbers and prime-field arithmetic, with no numerical tolerance. Each rational certificate records enough exceptional primes to justify its uniform transfer. The code checks the displayed finite identities and branch coverage; the source coefficient lemma and the actual-position interpretations are the analytic proof obligations described above.
 
-The Lean source is supplied for finite hard-pool and zero-outlier identities. Its compilation and axiom-report status are recorded in the accompanying reproduction note after execution; source presence alone is not evidence of a successful run.
+The Lean source compiled with Lean 4.36.0-rc2, passed kernel replay, and passed a twelve-declaration named audit using only standard Lean axioms. The [reproduction record](good-cross-small-mass-reproduction-agent1.md) pins the exact source, revision, run, finite formal scope and analytic boundary.
 
 The remaining good-cross frontier has at least two of m_4,m_8,m_12 in {0,1}. Other four-support shapes and the separate full-chain C10⁴ obligations remain. No new complete original solution, external novelty determination or independent ACCEPT is asserted.

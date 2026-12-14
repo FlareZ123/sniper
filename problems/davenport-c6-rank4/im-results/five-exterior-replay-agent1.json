@@ -1,0 +1,350 @@
+{
+  "date_utc": "2026-12-14",
+  "status": "exact scalar-stage replay completed; the one intermediate survivor is excluded by the companion rigidity proof",
+  "source_sha256": {
+    "sims/five_exterior_rank_agent1.py": "6e0d0eb553fca6087dee03017ab9ed3734c312c57b1610f10754d16abe3aa20a",
+    "sims/five_exterior_coset_agent1.cpp": "c4eb433ba6f4f03e9dae18ed07492573933181bf6ca10ecbd8c4a45e5185f089"
+  },
+  "runs": [
+    {
+      "E": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 609,
+      "canonical": 230,
+      "survivors": [],
+      "profile_counts": {
+        "Q 9": 198,
+        "Q 10": 11,
+        "Q 11": 5,
+        "Q 13": 2,
+        "Q 14": 5,
+        "Q 15": 9
+      },
+      "input_sha256": "6820763cee2ad4f5ea710fb7bf740a56b559b36137cc18533a7627f7e1ba4f50",
+      "seconds": 0.257
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 1526,
+      "canonical": 1042,
+      "survivors": [],
+      "profile_counts": {
+        "Q 7": 48,
+        "Q 7 14": 994
+      },
+      "input_sha256": "f9ede9be08d9d045654d55a87e6516ccff9c95bb7cad535c0ec95fb6cac56194",
+      "seconds": 0.253
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        8,
+        12
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 1526,
+      "canonical": 1042,
+      "survivors": [],
+      "profile_counts": {
+        "Q 7": 77,
+        "Q 7 11": 965
+      },
+      "input_sha256": "beb3897e4a595127ea9aa7a6086b9e44bf8cdc639bd084f1e6e4299312fcf707",
+      "seconds": 0.347
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        8,
+        15
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 812,
+      "canonical": 402,
+      "survivors": [],
+      "profile_counts": {
+        "Q 7 9": 370,
+        "Q 7 10": 27,
+        "Q 7 11": 5
+      },
+      "input_sha256": "c1eac9a5c03bb7aa36346a0adf43aeabff6ac143202041e25b0827956b3948f8",
+      "seconds": 0.215
+    },
+    {
+      "E": [
+        4,
+        5,
+        8,
+        9,
+        12
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 1119,
+      "canonical": 909,
+      "survivors": [],
+      "profile_counts": {
+        "Q 6": 41,
+        "Q 6 10": 813,
+        "Q 10": 55
+      },
+      "input_sha256": "90ae2bc9a036eb1d049a1c3b8bba2bfaf9f4ff0a844eb9a86363142a5e96ca95",
+      "seconds": 0.3
+    },
+    {
+      "E": [
+        4,
+        5,
+        8,
+        9,
+        14
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 864,
+      "canonical": 527,
+      "survivors": [],
+      "profile_counts": {
+        "Q 6 7": 527
+      },
+      "input_sha256": "28a5e8be314a934ddb085d68f2991686beca5fc19ef708afaf11ce90a327e888",
+      "seconds": 0.204
+    },
+    {
+      "E": [
+        4,
+        5,
+        8,
+        10,
+        12
+      ],
+      "mass": 4,
+      "raw": 14280,
+      "symmetry_filtered": 1936,
+      "canonical": 1796,
+      "survivors": [],
+      "profile_counts": {
+        "Q 6 7": 1769,
+        "Q 6 9": 27
+      },
+      "input_sha256": "d99492ac52558cf63343ded7a5bfe03cf5b994721b9f7df8696f0a20c6e89956",
+      "seconds": 0.723
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 15673,
+      "canonical": 5926,
+      "survivors": [
+        [
+          [
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "profile_counts": {
+        "Q": 6,
+        "Q 9": 4957,
+        "Q 10": 332,
+        "Q 11": 181,
+        "Q 12": 8,
+        "Q 13": 106,
+        "Q 14": 125,
+        "Q 15": 210
+      },
+      "input_sha256": "59b4439e452486b4bda21a8ab710f8955ce9090b2dba768f904e3a072152189c",
+      "seconds": 37.673
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 43735,
+      "canonical": 29940,
+      "survivors": [],
+      "profile_counts": {
+        "Q 7": 1453,
+        "Q 7 14": 28482,
+        "Q 10": 5
+      },
+      "input_sha256": "658586cb0a18269dc0e0e501f182f9165912e273d0ed23f5482090e0b8c4fe50",
+      "seconds": 75.758
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        8,
+        12
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 43769,
+      "canonical": 29940,
+      "survivors": [],
+      "profile_counts": {
+        "Q 7": 2296,
+        "Q 7 11": 27640,
+        "Q 10": 2,
+        "Q 14": 2
+      },
+      "input_sha256": "f522acbde6f8ebb46988f18cef1eb54edefdbe62df0cd5dd83cf41562984fc9e",
+      "seconds": 140.054
+    },
+    {
+      "E": [
+        4,
+        5,
+        6,
+        8,
+        15
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 22007,
+      "canonical": 10884,
+      "survivors": [],
+      "profile_counts": {
+        "Q 7": 20,
+        "Q 7 9": 10285,
+        "Q 7 10": 511,
+        "Q 7 11": 68
+      },
+      "input_sha256": "3e44b45d7f7c77063fac5e4a59732363d7b7222d540dbed7feb31fd133808d71",
+      "seconds": 25.863
+    },
+    {
+      "E": [
+        4,
+        5,
+        8,
+        9,
+        12
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 31921,
+      "canonical": 27509,
+      "survivors": [],
+      "profile_counts": {
+        "Q 6": 1515,
+        "Q 6 10": 24042,
+        "Q 10": 1930,
+        "Q 13": 22
+      },
+      "input_sha256": "fa6846895ca811507ea14847eb93378375ce242317428516b8e14222bcc16bc8",
+      "seconds": 78.371
+    },
+    {
+      "E": [
+        4,
+        5,
+        8,
+        9,
+        14
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 23797,
+      "canonical": 15012,
+      "survivors": [],
+      "profile_counts": {
+        "Q 6": 4,
+        "Q 6 7": 15003,
+        "Q 10": 5
+      },
+      "input_sha256": "f92e01356d097208cfd2a4ba003ae6aabea050ce49fd73b5b94f4f195d431dcb",
+      "seconds": 16.469
+    },
+    {
+      "E": [
+        4,
+        5,
+        8,
+        10,
+        12
+      ],
+      "mass": 5,
+      "raw": 438284,
+      "symmetry_filtered": 58193,
+      "canonical": 54863,
+      "survivors": [],
+      "profile_counts": {
+        "Q 6": 19,
+        "Q 6 7": 53957,
+        "Q 6 9": 887
+      },
+      "input_sha256": "2a94b22b7cbd68395fb0938756cb69fc4f7d47babd8cb7aaf1523f6059935ecf",
+      "seconds": 39.769
+    }
+  ],
+  "totals": {
+    "mass4_canonical": 5948,
+    "mass4_survivors": 0,
+    "mass5_canonical": 174074,
+    "mass5_survivors": 1
+  },
+  "scope": "Exactly five exterior binary types; arbitrary initial H-components. This report is the scalar stage; five-exterior-rigidity-replay-agent1.json closes its sole intermediate survivor. No original Davenport count change.",
+  "tested_source_sha256": {
+    "sims/five_exterior_rank_agent1.py": "3c1b1bd7c636ec2bfe1218d5290928b2a30b52b4ee3f947750137275c3d41ff0",
+    "sims/five_exterior_coset_agent1.cpp": "c4eb433ba6f4f03e9dae18ed07492573933181bf6ca10ecbd8c4a45e5185f089"
+  },
+  "post_replay_edit": "Python module documentation updated to point to the completed rigidity proof; executable census code is unchanged."
+}

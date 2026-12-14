@@ -1,0 +1,75 @@
+{
+  "date_utc": "2026-12-14",
+  "result": "unique scalar pattern excluded; exactly five exterior types require mass at least six",
+  "linear_stages": [
+    {
+      "stage": "initial",
+      "row_spaces": 20306,
+      "survivors": 125,
+      "rejected_by_profile": {
+        "0": 16400,
+        "1": 0,
+        "2": 3155,
+        "3": 626,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "projected_constraint_counts": [
+        24,
+        15,
+        14,
+        14,
+        8,
+        8,
+        14,
+        14
+      ],
+      "input_sha256": "51870cbf2ebca7c99271d62215d1140bf0c301e6e49dc1b4dfc7174d773dea1c"
+    },
+    {
+      "stage": "split5",
+      "row_spaces": 20306,
+      "survivors": 125,
+      "rejected_by_profile": {
+        "0": 16400,
+        "1": 0,
+        "2": 3155,
+        "3": 626,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "projected_constraint_counts": [
+        23,
+        15,
+        14,
+        13,
+        6,
+        7,
+        13,
+        14
+      ],
+      "input_sha256": "dd018c5d47413c1e8531112ba4c841de5ae782f5f8f3386cb858cd9ac2b36f84"
+    }
+  ],
+  "constant_terminal": {
+    "row_spaces": 156,
+    "survivors": 0,
+    "rejected_by_profile": {
+      "": 150,
+      "15": 5,
+      "14": 1
+    },
+    "dual_certificates": 156,
+    "certificate_sha256": "cd3c0f4dc9366e5f9b470374e12dfd5fe38de583e9cccf4105b61737df1cd51b"
+  },
+  "seconds": 7.599,
+  "source_sha256": {
+    "five_exterior_rank_rigidity_agent1.py": "c04ee57d19eb0bcdf5821aa3dcb406c242df96ee58ea01b0b0da7998f0b630f5",
+    "five_exterior_low_rank_agent1.cpp": "992dd7b485e949148d83fb630b0a0fcc9923befbff3475e29980a0d3569a1101"
+  },
+  "scope": "Author-level exact computational theorem in the family-B model; no original Davenport solution count change."
+}

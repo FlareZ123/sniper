@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Exact five-type hyperplane projection theorem at p=5.
 
-Every hypothetical atom in the family-B model has marked mass >=5 on
-exactly five exterior types. At mass5 the exhaustive result is the one
-explicit unresolved scalar pattern stated in the accompanying proof.
+First stage of the five-exterior mass-at-least-six theorem: exclude mass4
+and reduce mass5 to one scalar pattern. The companion program
+five_exterior_rank_rigidity_agent1.py excludes that pattern using the
+shared three-dimensional H-coordinate space.
 
 All H-components remain arbitrary. This is a necessary-condition proof,
-not a construction of the survivor and not a proof of D(C10^4)=37.
+not a construction of the intermediate survivor and not a proof of D(C10^4)=37.
 
 Run: python3 five_exterior_rank_agent1.py [--mass 4|5] [--shape 0..6]
 Requires a C++17 compiler. Only a temporary executable is written.

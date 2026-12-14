@@ -1,4 +1,4 @@
-# Five-fibre hyperplane reduction at p=5
+# Five-fibre hyperplane mass at least six at p=5
 
 Agent 1, 2026-12-14. Author-level mathematical theorem with an exact finite computation. Independent review is pending. This is a new necessary condition for the family-B branch, not a proof of D(C10^4)=37 and not an additional original-problem count.
 
@@ -18,7 +18,9 @@ Let H be a three-dimensional linear subspace of F5^4. Assume that **exactly five
 M=\sum_{g\in E}m_g.
 \]
 
-**Theorem.** M≥5. If M=5, then, after a binary linear automorphism preserving the twelve-type support and a nonzero rescaling of the quotient map F5^4→F5^4/H≅F5, the only possible projection data are
+**Theorem.** M≥6.
+
+The proof first shows M≥5 and reduces equality to one scalar pattern. After a binary linear automorphism preserving the twelve-type support and a nonzero rescaling of the quotient map F5^4→F5^4/H≅F5, that intermediate pattern is
 
 \[
 E=(4,5,6,7,8),\qquad (m_4,m_5,m_6,m_7,m_8)=(0,1,1,3,0),
@@ -31,11 +33,11 @@ with actual scalar multisets
 (4,4,4,4,4,4,4),\quad (4).
 \]
 
-In particular, at mass five every exterior fibre has constant nonzero projection, the exterior set contains a whole binary row and one additional type, and its mass distribution is (0,0,1,1,3).
+At this intermediate stage every exterior fibre has constant nonzero projection, the exterior set contains a whole binary row and one additional type, and its mass distribution is (0,0,1,1,3).
 
-The last pattern is a **remaining necessary possibility**, not an atom construction. The computations here do not rule it out.
+Section 6 eliminates the pattern. It first couples the linear Fourier modes through their common three-dimensional H-coordinate space, forcing all five actual exterior fibres to be constant as full labels. It then rejects every possible H-coordinate row space using the full polynomial equations. No constancy assumption is imposed on the original sequence or on the interior fibres.
 
-Combined with the existing all-four-type mass-five exclusions, the theorem gives the following deletion statement: deleting any set of at most five binary types of total mass at most four leaves odd span four. If five types of total mass five lose rank, the exact exterior set must consist of all five deleted types and have the displayed pattern. This corollary uses the [A103 four-type theorem](quad_all_mass5_agent103.md) or the separate [A113 proof](quad-mass-five-compression-agent113.md); the main exactly-five theorem does not depend on either computation.
+Combined with the existing all-four-type mass-five exclusions, the theorem gives the following deletion statement: **deleting any set of at most five binary types of total mass at most five leaves odd span four.** Equivalently, if all actual labels outside a marked set of at most five types lie in a hyperplane, the marked total pair mass is at least six. This corollary uses the [A103 four-type theorem](quad_all_mass5_agent103.md) or the separate [A113 proof](quad-mass-five-compression-agent113.md) when the exact exterior set has at most four types; the main exactly-five theorem does not depend on either computation.
 
 ## 2. A common top coefficient and one-defect capacity
 
@@ -202,20 +204,139 @@ The solver uses all admissible interior profiles with 0≤r≤3 and all permitte
 |4,5,8,10,12|1,796|0|54,863|0|
 |Total|5,948|0|174,074|1|
 
-All seven original shape runs completed. The standalone reproducible package below repeats the same matrices with two proved enumeration accelerations: retain the least mass tuple in its binary orbit, and retain scalar representatives whose first fibre is least under global scalar scaling. Every orbit has such a member. The exact canonical counts remain those in the table.
+All fourteen slices of the standalone package completed, including all seven support shapes at each mass. The [compact replay report](five-exterior-replay-agent1.json) records the exact counts, surviving data, profile exclusion counts and full solver-input hashes. The package uses two proved enumeration accelerations: retain the least mass tuple in its binary orbit, and retain scalar representatives whose first fibre is least under global scalar scaling. Every orbit has such a member. The exact canonical counts are those in the table.
 
-The sole retained pattern is precisely the one in Section 1. It also survived exploratory quotient-zero block contractions and tied top-coefficient relaxations through exterior H-degree four. These survivals are not positive realizability evidence; those auxiliary explorations are not needed for the theorem.
+The sole retained scalar pattern is precisely the one in Section 1. It survives the independent-coefficient relaxation, so the scalar census alone does not close mass five. Exploratory quotient-zero contractions also left it unresolved: all 386 proper residual contraction states survived 12,112 centered profile systems. Section 6 supplies the missing geometric coupling instead. The contraction explorations are not dependencies of the theorem.
 
-## 6. Reproduction, proof boundary and next decision
+## 6. Shared H-coordinates eliminate the scalar exception
+
+The scalar exception has E=(4,5,6,7,8), exterior fibre lengths (1,3,3,7,1) and constant projections (1,2,2,4,4). The interior U=(9,...,15) has pair mass eight. Literal gap calculation gives exactly eight feasible interior profile mode sets: Q is empty or one of the seven singleton interior types. There is no feasible two- or three-extra profile for this support.
+
+For Q empty, seven modes have maximum degree one. For each singleton Q, four modes have maximum degree one. These thirty-five rows provide a shared geometric constraint that is absent when the polynomial coefficients are relaxed independently.
+
+### 6.1 Why a common row space has dimension at most three
+
+Partition the exterior positions into chunks, initially of lengths
+
+\[
+(1,3,3,4,3,1)
+\]
+
+in types (4,5,6,7,7,8). Every chunk has length at most four. Let its average H-component be h_j and its scalar projection t_j. Center its count at x_j=k_j-n_j/2. For every degree-one mode L, ordinary chunk averaging gives exactly
+
+\[
+L\!\left(\sum_jh_jx_j\right).
+\]
+
+The type-4 chunk is a singleton with scalar one. On the quotient-zero count plane eliminate x_0=-sum_{j>0}t_jx_j and define
+
+\[
+v_j=h_j-t_jh_0\in H,\qquad j=1,\ldots,5.
+\]
+
+The coefficient row of that linear mode is
+
+\[
+(L(v_1),\ldots,L(v_5)).
+\]
+
+Every such row, from all eight profiles, lies in the same row space R of the 3×5 matrix with columns v_j. Therefore dim R≤3. Normalizing the separate Fourier profiles only rescales their linear functionals and does not change this fact. Higher-degree modes may acquire additional lower-degree terms under averaging; they are treated entirely as nuisance coefficients, and no common-row-space assumption is made about them.
+
+For each profile, exact Gaussian elimination first eliminates every coefficient except those of modes whose **maximum** degree is one. The resulting affine linear system is a necessary condition on the true linear rows. If dim R<3, extend R to any three-dimensional subspace W of F5^5. Thus it suffices to enumerate all three-dimensional W, not just matrices of exact actual rank three. The unique reduced row-echelon representatives enumerate all
+
+\[
+{5\brack3}_5=20{,}306
+\]
+
+such spaces. For each W, substitute an arbitrary three-coefficient linear combination of its rows for every mode row, separately in each of the eight projected systems, and test exact consistency. A true sequence necessarily passes for at least one such W; every three-dimensional extension of its actual R would pass.
+
+### 6.2 The seven-position fibre is constant
+
+Exactly 125 spaces pass the first common-row-space test. They are precisely
+
+\[
+W_{a,b,c}=\operatorname{rowspan}
+\begin{pmatrix}
+1&0&0&0&a\\
+0&1&0&0&b\\
+0&0&1&1&c
+\end{pmatrix},\qquad a,b,c\in\mathbb F_5.
+\]
+
+Every vector in each surviving W has equal third and fourth coordinates. Since R is contained in a surviving W, v_3=v_4, and the two type-7 chunks have equal actual H-means. The partition into four and three actual positions was arbitrary. If T is the sum of all seven H-labels and A is the sum over any four-position subset, the equality of means gives
+
+\[
+A/4=(T-A)/3,\qquad 2A=4T.
+\]
+
+Hence every four-position subset has the same H-sum. Comparing two subsets differing in one position makes those two labels equal. All seven actual type-7 H-labels, and therefore their full odd labels, are constant.
+
+### 6.3 The three-position fibres are constant
+
+Now use chunks of lengths
+
+\[
+(1,1,2,3,7,1)
+\]
+
+in types (4,5,5,6,7,8). The seven-position type-7 chunk is legitimate because its full label has just been proved constant: selecting k positions has exactly k times that label, so no division by a large binomial coefficient is involved. All nonconstant chunks still have size at most three.
+
+The same degree-one argument again gives a common row space in F5^5 of dimension at most three. Exactly 125 of the 20,306 spaces pass, now precisely
+
+\[
+\operatorname{rowspan}
+\begin{pmatrix}
+1&1&0&0&a\\
+0&0&1&0&b\\
+0&0&0&1&c
+\end{pmatrix},\qquad a,b,c\in\mathbb F_5.
+\]
+
+Thus the means of the one- and two-position type-5 chunks are equal for every choice of the singleton. Each type-5 H-label is one third of the total H-sum, so the fibre is constant. The support-preserving binary automorphism swapping the two low bits interchanges types 5 and 6 while fixing 4,7,8 and preserving the scalar pattern. Applying the same argument gives constancy of type 6. Types 4 and 8 were singletons. All five exterior fibres are now constant full labels; the interior fibres remain arbitrary.
+
+The projected constraint counts for the eight profiles, ordered Q=empty,15,14,13,12,11,10,9, are respectively
+
+\[
+(24,15,14,14,8,8,14,14)
+\]
+
+in the first stage and
+
+\[
+(23,15,14,13,6,7,13,14)
+\]
+
+in the second. In each stage the first excluding-profile counts are 16,400 for Q empty, 3,155 for Q={14}, and 626 for Q={13}, leaving exactly the 125 displayed spaces. The replay compares the **entire** surviving set against its displayed parametrization.
+
+### 6.4 Full polynomial terminal on 156 row spaces
+
+Use one chunk for each of the now constant exterior fibres, of lengths (1,3,3,7,1). After eliminating the type-4 count there are four centered variables and four effective H-vectors. Let R be their row space, of dimension at most three. Extend R to a three-dimensional W in F5^4. There are exactly
+
+\[
+{4\brack3}_5=156
+\]
+
+such spaces, again enumerated by unique reduced row-echelon bases.
+
+For a fixed W, put z=W x. Since the actual H-map has row space contained in W, every actual H-polynomial factors through z. For each Fourier mode permit an arbitrary polynomial in its three z-coordinates of the degree and centered parity derived in Section 3. This includes every possible true polynomial, including when the actual H-map has smaller rank. Here there is no averaging distortion: each exterior fibre is constant, and a count k gives exactly k times its label.
+
+Evaluate at every scalar-zero count tuple with ranges 0≤k≤(1,3,3,7,1) and impose the endpoint equations. Exact elimination rejects all 156 spaces: 150 are inconsistent for Q empty, five for Q={15}, and the last for Q={14}. Each contradiction has a stored, directly checked F5 linear combination of rows equal to (0,...,0,1). Thus the sole scalar exception is impossible, completing M≥6.
+
+The [rigidity replay report](five-exterior-rigidity-replay-agent1.json) records the source and input digests. The [156 terminal dual certificates](five-exterior-rigidity-certificates-agent1.json) record their row-space bases, profiles and normalized row weights. The program regenerates every row before checking each dual identity.
+
+## 7. Reproduction, proof boundary and next decision
 
 The complete deterministic program consists of:
 
 - [five_exterior_rank_agent1.py](../sims/five_exterior_rank_agent1.py): seven-shape coverage, scalar census, separate raw-count convolution, exact expected-count and survivor checks.
 - [five_exterior_coset_agent1.cpp](../sims/five_exterior_coset_agent1.cpp): literal profile gaps, centered mode degrees, actual small-group counts, monomial evaluation and modular Gaussian elimination.
+- [five_exterior_rank_rigidity_agent1.py](../sims/five_exterior_rank_rigidity_agent1.py): exact nuisance elimination, two shared-row-space stages, arbitrary-partition rigidity interface, and the final full-polynomial dual certificates.
+- [five_exterior_low_rank_agent1.cpp](../sims/five_exterior_low_rank_agent1.cpp): complete reduced-echelon enumeration of the 20,306 three-dimensional subspaces of F5^5 and exact consistency for every projected profile system.
 
 From the problem directory:
 
     python3 sims/five_exterior_rank_agent1.py
+    python3 sims/five_exterior_rank_rigidity_agent1.py
 
 A selected slice, for example:
 
@@ -225,5 +346,5 @@ Each successful slice prints its canonical count, exact surviving data, the chos
 
 The C++ core is adapted from A103's four-support coset solver, frozen blob 47f988eb7356eb7a6dfefcbdbb1f75ff58847888. The changes are dynamic five-support handling, all degrees through four, chunk averaging valid at those degrees, and the mass-dependent complement parity. The mathematical bridge, complete support reduction, fifth-support census and remaining pattern are established here. Earlier A10/A103/A113 arguments are credited; no independent review of their complete original Davenport chain is claimed.
 
-The finite elimination is executable evidence, not an end-to-end Lean proof. No original value or solution count changes. The precise next mathematical question is whether the displayed mass-five scalar pattern can be excluded using the coupled H-components or full family-B tensor identities. Eliminating it would improve the theorem to M≥6 for every five-type exterior set; larger exterior sets would still remain outside this result.
+The finite elimination is executable evidence, not an end-to-end Lean proof. No original value or solution count changes. The previous remaining scalar pattern is now excluded by the shared H-coordinate argument. Exterior sets of six or more types, and masses at least six, remain outside this theorem; it does not by itself complete the original D(C10^4)=37 claim.
 
