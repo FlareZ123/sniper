@@ -18,9 +18,9 @@ jobs:
       - name: Run corrected exact interval filter and 2-adic reconstruction
         shell: bash
         run: |
-          set +e
-          python3 problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py --lo 1 --hi 119 > /tmp/agent16-a86-corrected.txt 2>&1
-          rc=$?
+          set -euo pipefail
+          rc=0
+          python3 problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py --lo 1 --hi 119 > /tmp/agent16-a86-corrected.txt 2>&1 || rc=$?
           echo "SCRIPT_EXIT_CODE=$rc" >> /tmp/agent16-a86-corrected.txt
           cat /tmp/agent16-a86-corrected.txt
           mkdir -p problems/forest-quiver-zeta-residues/im-results
@@ -28,6 +28,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add problems/forest-quiver-zeta-residues/im-results/a86-corrected-coefficient-audit-agent16.txt
-          git commit -m "Agent 16: record corrected A86 coefficient audit" || true
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Agent 16: record corrected A86 coefficient audit"
+            git push
+          fi
           exit "$rc"
+      - name: Preserve exact transcript even if publication conflicts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent16-a86-corrected-transcript
+          path: /tmp/agent16-a86-corrected.txt
+          if-no-files-found: warn
+          retention-days: 30
