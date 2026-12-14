@@ -44,9 +44,9 @@ match j.val with
         (1011,2),(1051,2),(1647,3),(1918,2)]
 | _ => [(51,3),(195,3),(240,3),(255,3),(583,2),(628,2),(721,2),(1918,3)]
 private def wantedIndex (j : Fin 5) : Fin 24 :=
-  Fin.ofNat 24 ((#[0,1,2,4,5] : Array Nat)[j.val]!)
+  match j.val with | 0 => 0 | 1 => 1 | 2 => 2 | 3 => 4 | _ => 5
 private def wantedValue (j : Fin 5) : F :=
-  Fin.ofNat 5 ((#[0,1,4,1,0] : Array Nat)[j.val]!)
+  match j.val with | 0 => 0 | 1 => 1 | 2 => 4 | 3 => 1 | _ => 0
 private def lhsWitness (j : Fin 5) (k : Fin 24) : F :=
   (ws j).foldl (fun s (m,w) => s + Fin.ofNat 5 w * row m k.val) 0
 private def rhsWitness (j : Fin 5) : F :=
@@ -68,3 +68,104 @@ theorem c4_witness_values31 :
 #print axioms c4_witness_masks31
 #print axioms c4_witness_rows31
 #print axioms c4_witness_values31
+
+private theorem commAddF : ∀ a b : F, a+b=b+a := by decide
+private theorem assocAddF : ∀ a b c : F, (a+b)+c=a+(b+c) := by decide
+private theorem fourAddF : ∀ a b c d : F,
+    (a+b)+(c+d)=(a+c)+(b+d) := by decide
+private theorem distRightF : ∀ a b c : F, (a+b)*c=a*c+b*c := by decide
+private theorem distLeftF : ∀ a b c : F, a*(b+c)=a*b+a*c := by decide
+
+private def dotL (l : List (Fin 24)) (a x : Fin 24 → F) : F :=
+   (l.map (fun k => a k * x k)).sum
+private def dot (a x : Fin 24 → F) : F := dotL (List.finRange 24) a x
+
+private theorem dotL_add (l : List (Fin 24)) (a b x : Fin 24 → F) :
+  dotL l (fun k => a k+b k) x = dotL l a x+dotL l b x := by
+  induction l with
+  | nil => simp [dotL, Fin.add_zero]
+  | cons i l ih =>
+    simp only [dotL, List.map_cons, List.sum_cons] at ih ⊢
+    rw [distRightF, ih]
+    exact fourAddF (a i*x i) (b i*x i)
+      ((l.map (fun k => a k*x k)).sum) ((l.map (fun k => b k*x k)).sum)
+
+private theorem dotL_smul (l : List (Fin 24)) (c : F) (a x : Fin 24 → F) :
+  dotL l (fun k => c*a k) x = c*dotL l a x := by
+  induction l with
+  | nil => simp [dotL, Fin.mul_zero]
+  | cons i l ih =>
+    simp only [dotL, List.map_cons, List.sum_cons] at ih ⊢
+    rw [Fin.mul_assoc, ih, distLeftF]
+
+private def weighted (w : List (Nat × Nat)) (k : Fin 24) : F :=
+  (w.map (fun (m,c) => Fin.ofNat 5 c * row m k.val)).sum
+
+private theorem weighted_dot (w : List (Nat × Nat)) (x : Fin 24 → F) :
+  dot (weighted w) x =
+  (w.map (fun (m,c) => Fin.ofNat 5 c * dot (fun k => row m k.val) x)).sum := by
+  induction w with
+  | nil => simp [weighted, dot, dotL, List.finRange, Fin.zero_mul, Fin.add_zero]
+  | cons p w ih =>
+    have hp : weighted (p::w) =
+      (fun k => Fin.ofNat 5 p.2 * row p.1 k.val + weighted w k) := by
+      funext k
+      simp [weighted, List.sum_cons]
+    rw [hp, dot, dotL_add, dotL_smul]
+    change (Fin.ofNat 5 p.2 * dot (fun k => row p.1 k.val) x + dot (weighted w) x) =
+      (Fin.ofNat 5 p.2 * dot (fun k => row p.1 k.val) x +
+       (w.map (fun (m,c) => Fin.ofNat 5 c * dot (fun k => row m k.val) x)).sum)
+    exact congrArg (fun z => Fin.ofNat 5 p.2 * dot (fun k => row p.1 k.val) x + z) ih
+
+theorem c4_witness_rows_sum31 :
+    ∀ j : Fin 5, ∀ k : Fin 24,
+      weighted (ws j) k = if k = wantedIndex j then 1 else 0 := by decide
+
+theorem c4_witness_rhs_sum31 :
+    ∀ j : Fin 5,
+      ((ws j).map (fun (m,c) => Fin.ofNat 5 c * rhs m)).sum = wantedValue j := by decide
+
+private theorem unit_dot (j : Fin 5) (x : Fin 24 → F) :
+  dot (fun k => if k = wantedIndex j then 1 else 0) x = x (wantedIndex j) := by
+  have cases : j=0 ∨ j=1 ∨ j=2 ∨ j=3 ∨ j=4 := by omega
+  rcases cases with h|h|h|h|h
+  all_goals subst j
+  all_goals simp only [show wantedIndex (0 : Fin 5) = 0 from by decide,
+      show wantedIndex (1 : Fin 5) = 1 from by decide,
+      show wantedIndex (2 : Fin 5) = 2 from by decide,
+      show wantedIndex (3 : Fin 5) = 4 from by decide,
+      show wantedIndex (4 : Fin 5) = 5 from by decide]
+  all_goals simp [dot, dotL, List.finRange,
+      Fin.zero_mul, Fin.one_mul, Fin.add_zero]
+
+-- Fully formal conditional implication for all 24 unknown coefficients.
+-- No exhaustive search over the coefficient space is needed.
+theorem c4_five_forced_coordinates31 (x : Fin 24 → F)
+    (h : ∀ m : Nat, maskXor m = 0 →
+      dot (fun k => row m k.val) x = rhs m) :
+    ∀ j : Fin 5, x (wantedIndex j) = wantedValue j := by
+  intro j
+  have hm : ∀ p : Nat × Nat, p ∈ ws j → maskXor p.1 = 0 := by
+    intro p hp
+    have hbool := (List.all_eq_true.mp (c4_witness_masks31 j)) p hp
+    simpa using hbool
+  have hmap :
+      (ws j).map (fun (m,c) => Fin.ofNat 5 c * dot (fun k => row m k.val) x) =
+      (ws j).map (fun (m,c) => Fin.ofNat 5 c * rhs m) := by
+    apply List.map_congr_left
+    intro p hp
+    simp only
+    rw [h p.1 (hm p hp)]
+  have heq : weighted (ws j) =
+       (fun k => if k = wantedIndex j then 1 else 0) := by
+    funext k
+    exact c4_witness_rows_sum31 j k
+  have hrhs : ((ws j).map (fun (m,c) => Fin.ofNat 5 c * rhs m)).sum = wantedValue j := by
+    exact c4_witness_rhs_sum31 j
+  calc
+    x (wantedIndex j) = dot (weighted (ws j)) x := by rw [heq]; exact (unit_dot j x).symm
+    _ = ((ws j).map (fun (m,c) => Fin.ofNat 5 c * dot (fun k => row m k.val) x)).sum := weighted_dot (ws j) x
+    _ = ((ws j).map (fun (m,c) => Fin.ofNat 5 c * rhs m)).sum := by rw [hmap]
+    _ = wantedValue j := hrhs
+
+#print axioms c4_five_forced_coordinates31
