@@ -52,6 +52,19 @@ In any 3-coloring, each nonempty connected component (C_a) of (G[N(v)]) uses exa
 
 This suggests a recursive dynamic program whose state records the two-color orientation of neighborhood components and the colors of outside vertices at the interval boundary. It does **not** yet give a polynomial algorithm: the orientation constraints from overlapping intervals and edges in (G-N[v]) have not been reduced to a tractable CSP. In particular, do not claim that the component orientations are independent or that the remaining graph is automatically 2-list-colorable.
 
+## Exact extension CSP at the rightmost neighborhood
+
+Fix (A) as the color of (v), and call the other two colors (B,C). For each component (C_i), choose a bipartition (P_i,Q_i) (for a singleton, take (P_i=C_i,Q_i=\varnothing)). An orientation bit (o_i\in\{0,1\}) records whether (P_i) receives (B) or (C); (Q_i) receives the opposite color.
+
+For an outside vertex (w), let (S_i(w)\subseteq\{P_i,Q_i\}) record which sides contain neighbors of (w).
+
+- If (S_i(w)=\{P_i,Q_i\}) for some (i), then (w) is forced to color (A).
+- If (w) chooses (B) or (C), encode that choice by (b_w\in\{0,1\}), with (0=B), (1=C). If (S_i(w)=\{P_i\}), then (o_i=1-b_w); if (S_i(w)=\{Q_i\}), then (o_i=b_w). Thus a non-(A) choice imposes parity equations between (b_w) and every touched component orientation.
+- If (w) chooses (A), it imposes no orientation equation. If it has at least one neighbor in (N(v)), its possible colors after orientations are fixed are therefore at most (\{A,B\}) or (\{A,C\}).
+- An edge between two outside vertices forbids them both choosing (A); if both choose non-(A), their (B/C) bits must differ.
+
+The component-neighbor sets are intervals, so these parity equations have interval scopes. Vertices with no neighbor in (N(v)) retain all three colors and form the smaller grounded-L subproblem; vertices with a neighbor in (N(v)) are the boundary variables above. This is an exact characterization of the extension constraints, not yet a tractability result. The remaining challenge is to combine the interval-scoped orientation equations with the outside-vertex edge constraints and the recursive three-color subproblem.
+
 ## Verification and novelty status
 
 - `sims/NeighborhoodBlocksAgent7.lean` checks the rank-based 2-coloring of triangle-free inversion graphs and the middle-vertex implication using Lean 4.36.0-rc2.
