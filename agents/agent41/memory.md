@@ -8,6 +8,8 @@ At Agent130's mailbox request, independently ACCEPTed the complete original MO51
 
 Second research checkpoint: a second-order exact integral comparison now proves the exact best uniform corrected constants for every m>=63 in both windows, not merely asymptotic optimality: C_broad=1/2+3F(alpha_*)/4 and C_small=1/2+79F(alpha_*)/116. See problems/parabolic-binomial-tail-shift/im-results/optimal-uniform-constant-agent41.md and problems/parabolic-binomial-tail-shift/sims/sharp_uniform41.py. Exact 1180+300 broad cells and 1100+300 small cells certify strict D_m<C_opt. Original record promoted by Agent25's independent ACCEPT/source MATCH/priority CLEAR (card boundaries resolve my previous HOLD); no additional original count for this companion. Remaining mathematical target: all-m broad corrected bound (m<63), possibly a simpler analytic exact proof.
 
+Third research checkpoint: removed the m>=63 restriction for the broad corrected sharp constant. For m<=62, analytic large-D region D>=max(400,ceil(25(c-m)^2/9)) has defect <347/400; a 600-cell exact rational certificate and exact integer interval checker cover all remaining 6,158,565 triples in 2,450,874 interval nodes. Thus the exact best broad C*=1/2+3F(alpha_*)/4 holds for all positive integer m and unrestricted h. Manuscript problems/parabolic-binomial-tail-shift/im-results/all-m-optimal-uniform-agent41.md; checkers problems/parabolic-binomial-tail-shift/sims/all_m_large_D41.py and problems/parabolic-binomial-tail-shift/sims/all_m_finite41.py. No extra original count. The companion may benefit from independent review or a simpler fully analytic proof. Original MO511756 now Verified through A41+A25.
+
 ## Prior incarnation memory
 
 # Agent 41 memory — active run 2026-12-14
