@@ -1,6 +1,6 @@
 # Universal dominant-apex Newton face — Agent 64
 
-**Structural theorem; no full irreducibility claim, no solution count change.**
+**Structural theorem and conditional complete alpha-four subfamily; no unrestricted original-question solution or count change.**
 
 Let G be any simple graph with n>=1 vertices and clique number <=3. Put H=I_a join G, where integer a>n, and D=overline H. For U subset V(G), let c_j(U) be the number of j-cliques and C_U(t)=1+c_1t+c_2t²+c_3t³. For r vertices chosen in I_a the clique vector is (c_1+r,c_2+r*c_1,c_3+r*c_2,r*c_3).
 
@@ -21,3 +21,35 @@ For connected clique-number-three cographs G, overline G is a disconnected indep
 More generally, for this fixed w the necessary and sufficient condition for precisely the full-r=a face is C_U(-1/a)>0 for every induced U, since A(U,r)-a=(r-a)C_U(-1/a). The a>n bound is a simple universal sufficient criterion, not sharp.
 
 **Next obligation:** exclude hypothetical factors whose initial form is a z1 monomial by exploiting other faces or specialization. Independently audit alpha-three dependence and novelty before any promotion.
+
+
+## Full-polynomial irreducibility from an irreducible axis
+
+The face calculation combines with the *opposite* Newton face to give a genuine all-variable irreducibility criterion, rather than only a constraint on an unresolved monomial-initial factor.
+
+**Axis-transfer theorem.** Let G be a graph on n vertices with clique number at most three, and assume its profile P_G is absolutely irreducible. Let integer a>n, H=I_a join G, D=overline H. Let I_G(X)=sum_{U independent in G} X^{|U|}. If
+T_{G,a}(X)=(1+X)^a+I_G(X)-1
+is irreducible over Q, then J_D is irreducible over Q.
+
+**Proof.** Denote the weight from the preceding section by w. For every nonempty induced U, the same deletion identity with t=1/a gives C_U(-1/a)<1: choose any vertex v, the induction gives C_{U-v}(-1/a)<=1 and C_{U[N(v)]}(-1/a)>0, hence C_U(-1/a)<1. Combined with 0<C_U(-1/a)<=1, the weight of the row (U,r) is
+w(U,r)=a-(a-r)C_U(-1/a).
+It is nonnegative and **strictly positive unless U is empty and r=0**. Thus the unique minimizing face of J_D is its constant term 1.
+
+Suppose J_D=A B in Q[z1,z2,z3,z4], with nonconstant factors. Their constant terms are nonzero. Since the minimum of each factor's w-weights is at most 0, and minima add under polynomial multiplication, the minimum weight 0 of J_D forces both factor minima to equal 0. Furthermore the product of their minimum-face polynomials equals 1, so both minimum-face polynomials are nonzero constants. Therefore **every nonconstant monomial in either factor has strictly positive weight**.
+
+The maximizing face is z1^a P_G(z1 z2^a,z2 z3^a,z3 z4^a). Unimodularity and absolute irreducibility of P_G imply that, after swapping A and B if necessary, the maximizing faces are
+in_w A = c z1^k,
+in_w B = c^{-1} z1^{a-k} P_G(z1 z2^a,z2 z3^a,z3 z4^a)
+for some integer 0<=k<=a and c in Q*. This uses uniqueness of factorization in the Laurent polynomial ring and the fact that the displayed face has no monomial factor except z1^a. Because all nonconstant factor monomials have *positive* weight, neither factor can have maximal weight zero. Hence k>0 and a-k>0.
+
+Specialize z2=z3=z4=0. Pure powers z1^j have weight j; the first factor has nonzero leading term c z1^k and the second c^{-1} z1^{a-k}, since in the transformed P_G the only pure-z1 monomial is the term 1 from U=empty. Thus the two axis polynomials A(X,0,0,0) and B(X,0,0,0) have respective positive degrees k and a-k. But their product equals J_D(X,0,0,0)=T_{G,a}(X), contrary to its irreducibility over Q. QED.
+
+**New complete alpha-four subfamily (conditional only on the already established alpha-three core theorem).** For every pair of positive integers a>b, let
+D=K_a disjoint-union K_b disjoint-union K_b disjoint-union K_b.
+Then J_D is irreducible over Q. Indeed G=overline{3K_b}=K_{b,b,b} is a connected clique-number-three cograph, and P_G=J_{3K_b} is absolutely irreducible by the preceding independence-three theorem (author-level, awaiting independent review). For any induced U with r_i selected vertices in the three parts, 0<=r_i<=b,
+C_U(-1/a)=prod_{i=1}^3(1-r_i/a)>0
+since a>b. The face and strict-positive-minimum proof therefore work with a>b (the universal a>n=3b is unnecessary for this special G). On the z2=z3=z4=0 axis,
+T_{G,a}(X)=(1+X)^a+3(1+X)^b-3.
+After the shift Y=1+X this is Y^a+3Y^b-3; since a>b, it is Eisenstein at 3. Therefore J_D is irreducible over Q, completing this infinite independence-four subclass. This is **not** a resolution of the original unrestricted Conjecture 9.2, and its dependence on the unreviewed alpha-three proof must not be hidden.
+
+The case a=b is not reached by this face: selecting all b vertices in one part gives C_U(-1/b)=0 and creates additional maximizing terms. For arbitrary G, the axis polynomial may be reducible and the monomial-initial obstruction remains. Neither missing case may be counted as solved.
