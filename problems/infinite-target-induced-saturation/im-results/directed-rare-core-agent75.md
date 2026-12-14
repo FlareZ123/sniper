@@ -15,13 +15,13 @@ Assume either:
 1. (R_0=\varnothing); or
 2. the poset of (\sim)-classes in (R_0), ordered by induced embeddability, is **directed** and has **no maximal element**.
 
-Then, for every pair of distinct vertices (x,y\in V(H)), toggling the pair (xy) in (H) leaves a graph that still contains an induced copy of (H). Consequently (H) has no essential pair and admits no single-pair induced-saturated host.
+Then, for every finite set (Delta) of pair toggles, the graph (H triangle Delta) still contains an induced copy of (H). Consequently (H) has no essential pair and admits no single-pair induced-saturated host. In fact, no finite pair-edit set can destroy all induced copies.
 
 There is **no countability assumption** on the set of rare types, on the number of components, or on (|H|). Components need not be locally finite.
 
 ## Proof
 
-Fix a pair toggle. At most two original components are touched; call their component copies the affected set (S). We construct an induced embedding of all of (H) into the toggled graph using only unedited target components. It is enough to assign each source component copy injectively to a distinct unedited target component into which it embeds. The union of these component embeddings is then induced, since distinct target components are anticomplete.
+Fix a finite edit set (Delta). Only finitely many original components meet its endpoints; call their component copies the affected set (S). We construct an induced embedding of all of (H) into the toggled graph using only unedited target components. It is enough to assign each source component copy injectively to a distinct unedited target component into which it embeds. The union of these component embeddings is then induced, since distinct target components are anticomplete.
 
 Split the affected copies into three classes.
 
