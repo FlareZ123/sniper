@@ -44,7 +44,7 @@ def encode : List Bool → Nat
   | b :: bs => truth b + 2 * encode bs
 
 def leafOptions (n t : Nat) : List Option :=
-  (List.range (n+1)).map (fun k => ((k : Int), ((n-k)*t+k*(2-t) : Nat)))
+  (List.range (n+1)).map (fun (k : Nat) => ((k : Int), (((n-k)*t+k*(2-t) : Nat) : Int)))
 def qOptions (a b : Nat) : List Option :=
   [(0,((a+b : Nat) : Int)),(1,((4-a+b : Nat) : Int)),
    (1,((7+a-b : Nat) : Int)),(2,((9-a-b : Nat) : Int))]
@@ -261,6 +261,7 @@ def Certified (r : List Bool) : Prop :=
 
 theorem root_certificate : ∀ a b c d e f g h i j : Bool,
     Certified [a,b,c,d,e,f,g,h,i,j] := by
+  unfold Certified
   decide
 
 theorem rounded_expansion (boundary size lam : Int)
@@ -318,11 +319,11 @@ theorem edge_append (s : Nat → Bool) (xs ys : List Edge) :
 
 theorem card_literal (s : Nat → Bool) : card s=(vertexCount s vertices : Int) := by
   simp [card,choices,vertices,blocks,rootSize,rootData,vertexCount,vertex_append,
-    totalSize,Int.ofNat_add,Int.add_assoc]
+    totalSize,Int.add_assoc]
 
 theorem boundary_literal (s : Nat → Bool) : boundary s=(edgeCost s graphEdges : Int) := by
   simp [boundary,choices,graphEdges,blocks,rootEdges,rootCost,rootData,edgeCost,edge_append,
-    totalCost,Int.ofNat_add,Int.add_assoc]
+    totalCost,Int.add_assoc]
 
 theorem all_cuts (s : Nat → Bool) (hsize : vertexCount s vertices ≤ 30) :
     3*vertexCount s vertices ≤ 2*edgeCost s graphEdges ∧
@@ -330,7 +331,7 @@ theorem all_cuts (s : Nat → Bool) (hsize : vertexCount s vertices ≤ 30) :
   have hi : card s ≤ 30 := by rw [card_literal]; omega
   have h := all_cut_profiles s hi
   rw [card_literal,boundary_literal] at h
-  simp only [rootMass,rootData,rb] at h
+  simp [rootMass,rootData,rb] at h
   omega
 
 theorem vertices_exact : ∀ v : Fin 60, vertices.count v.val = 1 := by decide
@@ -343,10 +344,27 @@ theorem literal_simple_graph :
     graphEdges.all (fun e => decide (e.1<60 ∧ e.2<60 ∧ e.1≠e.2))=true := by
   decide
 
+def starVertices : List (List Nat) := [[0, 1, 2, 3, 4, 5, 6, 7, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 56, 57, 58, 59],[8, 9, 10, 11, 12, 13, 14, 15, 32, 33, 34, 35, 44, 45, 46, 47, 48, 49, 50, 51, 56, 57, 58, 59],[16, 17, 18, 19, 20, 21, 22, 23, 36, 37, 38, 39, 44, 45, 46, 47, 52, 53, 54, 55, 56, 57, 58, 59],[24, 25, 26, 27, 28, 29, 30, 31, 40, 41, 42, 43, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]]
+def star (i : Nat) (v : Nat) : Bool := (starVertices.getD i []).contains v
+
+theorem stars_tight : ∀ i : Fin 4,
+    vertexCount (star i.val) vertices = 24 ∧
+    edgeCost (star i.val) graphEdges = 36 ∧
+    24*truth (star i.val 56)+12*truth (star i.val 57)=36 := by
+  decide
+
+theorem stars_cover : ∀ v : Fin 60,
+    (star 0 v.val || star 1 v.val || star 2 v.val || star 3 v.val) = true := by
+  decide
+
+theorem ratio_counts : 5*36 = 4*30*3/2 := by decide
+
 #print axioms root_certificate
 #print axioms choices_supported
 #print axioms all_cuts
 #print axioms vertices_exact
 #print axioms literal_simple_graph
+#print axioms stars_tight
+#print axioms stars_cover
 
 end CheegerLiteral17727
