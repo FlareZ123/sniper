@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Python integers; literal ordinary matrix products",
+  "scope": "finite verification of the displayed family, not a proof over all h or all factor pairs",
+  "members": [
+    {
+      "h": 1,
+      "full_order": 5,
+      "restricted_order": 4,
+      "first_degree": 2,
+      "second_degree": 2,
+      "checked_deletions": 5,
+      "errors_each_deletion": 4,
+      "errors_counted_across_deletions": 20
+    },
+    {
+      "h": 2,
+      "full_order": 9,
+      "restricted_order": 8,
+      "first_degree": 2,
+      "second_degree": 4,
+      "checked_deletions": 9,
+      "errors_each_deletion": 8,
+      "errors_counted_across_deletions": 72
+    },
+    {
+      "h": 3,
+      "full_order": 13,
+      "restricted_order": 12,
+      "first_degree": 2,
+      "second_degree": 6,
+      "checked_deletions": 13,
+      "errors_each_deletion": 12,
+      "errors_counted_across_deletions": 156
+    },
+    {
+      "h": 4,
+      "full_order": 17,
+      "restricted_order": 16,
+      "first_degree": 2,
+      "second_degree": 8,
+      "checked_deletions": 17,
+      "errors_each_deletion": 16,
+      "errors_counted_across_deletions": 272
+    },
+    {
+      "h": 5,
+      "full_order": 21,
+      "restricted_order": 20,
+      "first_degree": 2,
+      "second_degree": 10,
+      "checked_deletions": 21,
+      "errors_each_deletion": 20,
+      "errors_counted_across_deletions": 420
+    },
+    {
+      "h": 6,
+      "full_order": 25,
+      "restricted_order": 24,
+      "first_degree": 2,
+      "second_degree": 12,
+      "checked_deletions": 25,
+      "errors_each_deletion": 24,
+      "errors_counted_across_deletions": 600
+    },
+    {
+      "h": 7,
+      "full_order": 29,
+      "restricted_order": 28,
+      "first_degree": 2,
+      "second_degree": 14,
+      "checked_deletions": 29,
+      "errors_each_deletion": 28,
+      "errors_counted_across_deletions": 812
+    },
+    {
+      "h": 8,
+      "full_order": 33,
+      "restricted_order": 32,
+      "first_degree": 2,
+      "second_degree": 16,
+      "checked_deletions": 33,
+      "errors_each_deletion": 32,
+      "errors_counted_across_deletions": 1056
+    }
+  ],
+  "total_checked_deletions": 152
+}
