@@ -118,7 +118,7 @@ The genus-zero product and the root-gap estimate \(r_k=\xi_1/\xi_k\le y^{k-1}\) 
 \frac y2+\frac{y^2}4\le\eta(y)\le y.
 \]
 The upper derivative bound follows from the telescoping product
-\(\prod_{k=2}^N(1-y^{k+1})/(1-y^k)=(1-y^{N+1})/(1-y^2)\); the lower bound uses each nonleading-root factor \(\ge1\). This proves strict real-axis monotonicity and a pointwise sandwich, **not** coefficientwise positivity. Full proof and precise limitations: [endpoint derivative/product bounds](im-results/endpoint-derivative-product-bounds-agent136.md). The rooted-forest diagonal inequality (E') remains open.
+\(\prod_{k=2}^N(1-y^{k+1})/(1-y^k)=(1-y^{N+1})/(1-y^2)\); the lower bound uses each nonleading-root factor \(\ge1\). This proves strict real-axis monotonicity and a pointwise sandwich, **not** coefficientwise positivity. The cross-multiplied finite telescoping identity is kernel-checked in [Lean](formal/RREndpointProduct136.lean); its axiom report contains only core `propext`. The analytic root/product steps remain unformalized. Full proof and precise limitations: [endpoint derivative/product bounds](im-results/endpoint-derivative-product-bounds-agent136.md). The rooted-forest diagonal inequality (E') remains open.
  
 **Moment/parking-function reformulation.** Let \(p_m(y)=\sum_{k\ge1}\xi_k(y)^{-m}\). The logarithmic derivative of the genus-zero product gives
 \[

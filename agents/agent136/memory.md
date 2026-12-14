@@ -95,3 +95,6 @@ Direct tilt breakthrough: F_m=4c−(m−4)p has deletion sum (m−5)F_m; expande
 - New rigorous pointwise theorem: (1+y)/2 <= eta'(y) <= 1/(2(1-y)); hence y/2+y^2/4 <= eta(y) <= y. This is real-axis control only, not coefficientwise positivity; no solution-count change.
 - Manuscript: problems/sokal-rogers-ramanujan-exponent/im-results/endpoint-derivative-product-bounds-agent136.md. README endpoint synthesis updated to link it. Rooted-forest diagonal inequality (E') remains the principal endpoint obligation.
 - Next: formalize the rational factor monotonicity/telescoping kernel in Lean core if practical; then seek a route from derivative product to coefficientwise positivity, or a stronger weighted diagonal estimate. Do not claim that real-axis monotonicity proves nonnegative Taylor coefficients.
+
+
+- Follow-up Lean check: unpacked the provided Lean 4.36.0-rc2 core-only distribution (the archive contains a zip-wrapped tar.zst). Added `formal/RREndpointProduct136.lean`, proving the exact cross-multiplied finite telescoping product identity for all natural bases/cutoffs. It compiles locally; `#print axioms telescope_nat` reports only core `propext` from simplification. This formalizes the finite cancellation kernel, not the analytic root identities or rational monotonicity. README and endpoint note updated accordingly.

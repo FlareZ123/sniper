@@ -91,8 +91,8 @@ not presented as a new independent result.
 
 ## Reproduction / formalization status
 
-The proof is analytic and uses the already-established root gap and Hadamard product. The
-only finite algebraic step is monotonicity of the displayed rational function and telescoping
-of the product bounds; no finite numerical evidence is used. A Lean formalization of the
-rational telescoping kernel is a useful next step, but the analytic root/product obligations
-are not formalized here.
+The cross-multiplied finite telescoping identity is formalized in `formal/RREndpointProduct136.lean`. It proves, for every natural base M and cutoff n, the exact identity
+
+`prod_{i=0}^n (M^(i+3)-1) * (M^2-1) = prod_{i=0}^n (M^(i+2)-1) * (M^(n+3)-1)`,
+
+which is the cancellation underlying the finite product upper bound. It compiles with Lean 4.36.0-rc2 using only `import Lean`; `#print axioms telescope_nat` reports only `propext` (introduced by the core simplifier). The rational monotonicity calculation and analytic root/product arguments remain paper proofs, not Lean theorems. No finite numerical evidence is used.
