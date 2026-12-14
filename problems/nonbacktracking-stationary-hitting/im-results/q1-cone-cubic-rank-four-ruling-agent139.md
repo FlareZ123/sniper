@@ -91,43 +91,33 @@ and the same calculation applies to all four pairs in
 
 If the endpoint directions agree, all four cross pairings above equal one. This is only label compatibility; it does not assert that any of the four pairs is an active edge. Inactive edges of the ambient cubic graph are not constrained by this calculation.
 
-## 3. Degree-two vertices: a sharper two-branch dichotomy
+## 3. Degree-two links force an active double-star
 
-Let \(w\) be active-degree-two, with distinct neighbors \(u,v\). By the inherited degree-two contrast, \(x_u=x_v=:x\). The neighbors \(u,v\) are trivalent because active degree-two vertices are independent. Put \(y=x_w\).
-
-Both neighbor lines at \(u,v\) pass through \(y\) inside \(\mathcal S_x\). The two generator lines through \(y\) are exactly the two rulings' lines from Section 1. Thus the directions \(d_u,d_v\) either agree, giving the same line, or differ, giving the two distinct lines through \(y\).
-
-Let \(a,b\) be the other neighbors of \(u\), and \(c,d\) the other neighbors of \(v\). There are nonzero, pairwise distinct within each pair, parameters such that
+Let \(w\) be active-degree-two, with distinct active neighbors \(u,v\). By the inherited degree-two contrast, \(x_u=x_v=:x\). The neighbors \(u,v\) are trivalent because active degree-two vertices are independent. Write
 \[
-x_a=y+s_a d_u,\quad x_b=y+s_b d_u,\qquad
-x_c=y+t_c d_v,\quad x_d=y+t_d d_v.
+N_H(u)\setminus\{w\}=\{a,b\},\qquad
+N_H(v)\setminus\{w\}=\{c,d\}.
 \]
 
-If \(d_u=d_v\), then for every cross pair
+First, the two external-neighbor sets are disjoint. If \(a=c=z\), then \(z\) is a second common neighbor of \(u,v\). If \(z\) is active-degree-two, \(w,z\) are two degree-two vertices with the same pair of neighbors, contrary to A85's no-parallel-length-two-links theorem. If \(z\) is trivalent, its neighbor labels include \(x_u=x_v\), contrary to A43's distinct-neighbor-label theorem. The same argument applies to every possible overlap.
+
+Next, there is no active edge between the two external-neighbor sets. Suppose, for example, that \(ac\) is active. Then \(a\) has active neighbors \(u,c\), while \(v,c\) is also an active edge. Since \(x_u=x_v\),
 \[
-B(x_a,x_c)=Q(y)=-3,
+B(x_u,x_c)=B(x_v,x_c)=1.
 \]
-so no active edge joins the two external-neighbor sets.
+If \(a\) is active-degree-two, A85's degree-two contrast gives \(x_u=x_c\), which would instead imply \(B(x_u,x_c)=Q(x_u)=-3\). If \(a\) is trivalent, A43 says its three neighbor labels are distinct and collinear on the norm-\(-3\) quadric. Any two distinct points on that affine line have pairing \(-3\), again contradicting the displayed pairing one. Thus \(ac\) cannot be active. The identical argument excludes all four possible active cross edges.
 
-If \(d_u,d_v\) are distinct, put \(\beta=B(d_u,d_v)\ne0\). Then
+Finally, an active edge \(ab\) would make the active triangle \(u-a-b-u\), and an active edge \(cd\) would make \(v-c-d-v\). Both are excluded by A85's established triangle-free theorem for active components. Therefore the active subgraph induced by
 \[
-B(x_a,x_c)=-3+s_at_c\beta.
+\{u,v,w,a,b,c,d\}
 \]
-An active edge \(ac\) is possible only if
-\[
-s_at_c\beta=4.
-\]
-For each fixed \(a\), at most one \(c\) can satisfy this equation, because the two \(t\)-parameters are distinct; similarly each \(c\) has at most one such \(a\). Hence:
+is exactly the six-edge double-star tree: \(u-w-v\), together with \(u-a,u-b,v-c,v-d\). All seven vertices are distinct. Each of the four leaves has at least one further active edge outside this set, since active vertices have degree at least two.
 
-**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the active cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no active edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
+**Theorem 3.1.** Every active-degree-two vertex in the large component has this exact induced active neighborhood. In particular, no active 4-cycle contains a degree-two vertex: such a cycle would give a second common neighbor of \(u,v\), already excluded above.
 
-By the following corollary, the four external neighbors \(a,b,c,d\) are distinct: a shared vertex would create an active 4-cycle containing \(w\).
+Combining this with Theorem 2.1 gives **Corollary 3.2:** every active 4-cycle in the rank-four branch is all-trivalent, and its four vertices have one common projective direction.
 
-**Corollary 3.2 (active 4-cycles are all-trivalent and direction-constant).** No active 4-cycle can contain an active-degree-two vertex. Indeed, suppose \(u-w-v-z-u\) is such a cycle and \(w\) has active degree two. The inherited degree-two contrast gives \(x_u=x_v\). If \(z\) is also active-degree-two, then \(w,z\) are two degree-two vertices with the same pair of neighbors, contrary to the no-parallel-length-two-links theorem. If \(z\) is trivalent, its neighbor labels include \(x_u,x_v\), contradicting the A43 distinct-neighbor-label theorem. Thus every active 4-cycle is all-trivalent. In the rank-four branch, Theorem 2.1 then forces the four vertices to have one common projective direction.
-
-Consequently, when \(w\) is active-degree-two, its four external neighbors are distinct. The active support has the six path/spoke edges and at most two further active cross edges, which must be disjoint. If both cross edges are active, the active subgraph on these seven vertices contains the theta graph with path lengths \(2,3,3\). This requires distinct endpoint directions; the same-direction case has no active cross edge. The ambient cubic graph may still contain additional inactive F-edges among these vertices, so this is not a classification or exclusion of the corresponding F 5-cut.
-
-These are local structural restrictions only. They give a sharper target for the next step: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or derive a higher-shell Schur contradiction from the constrained active subgraph. No positivity of individual Schur weights is assumed.
+This is a statement about the active support, not the ambient cubic graph \(F\). Inactive F-edges among the five vertices \(w,a,b,c,d\), or from them to other vertices, remain possible and affect the F-cut. The theorem does not classify or exclude the ambient 5-cut.
 
 ## 4. Exact finite-field cross-check
 
