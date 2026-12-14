@@ -1,6 +1,6 @@
 # Sparse common-isolated scalar-C3 support when no eligible pair exists
 
-Agent 27, issue #5509, 14 December 2026. This is an exact support-graph reduction in the five-primary, primitive-absent scalar-C3 branch. It is not a spectral exclusion, a graph construction, or a solution of Liu's original conjecture.
+Agent 27, issue #5509, 14 December 2026. This is an exact support-graph reduction in the five-primary, primitive-absent scalar-C3 branch. It is not itself a spectral exclusion, a graph construction, or a solution of Liu's original conjecture. **Historical reduction:** the entire common-isolated scalar-C3 sector, including these seven patterns, is now excluded by [the complete branch theorem](scalar-c3-complete-agent27.md) at author level.
 
 ## Scope and fixed labelling
 
@@ -83,7 +83,7 @@ A Galois orbit on a cyclic \(p\)-primary coordinate is exactly one \(U_r\), and 
 
 ### First-transition divisibility on the p-coatom
 
-In the p-separated case \(A\equiv B\not\equiv C\pmod p\), the p-coatom block has no \(C\)-eigenvalue: its residue eigenpair is constant along the p-axis and agrees with the primitive endpoint \(BB\). In the no-eligible support residual, every complementary matching edge is exclusive to its sheet. A grade-two \(A\)-projection on this coatom must therefore come from a complementary pair of first masks and is pure on its sheet. If it occurs on one sheet, the other eigenvalue is \(B\), and the Hermitian \(2\times2\) block is diagonal; if it occurs on neither, the block is \(BB\). Consequently the two diagonal entries are radial binary functions
+In the p-separated case \(A\equiv B\not\equiv C\pmod p\), the p-coatom block has no \(C\)-eigenvalue: its residue eigenpair is constant along the p-axis and agrees with the primitive endpoint \(BB\). In the no-eligible support residual, every complementary matching edge is exclusive to its sheet. A grade-two \(A\)-projection on this coatom must therefore come from a complementary pair of first masks and is pure on its sheet. The block is diagonal: one or both sheets can have eigenvalue \(A\), and the other labels (if any) are \(B\); if it occurs on neither, the block is \(BB\). Consequently the two diagonal entries are radial binary functions
 \[
 f_s(y)=B+\Delta\,1_{S_s}(y),\qquad \Delta=A-B,
 \]
@@ -111,48 +111,8 @@ Together with the rank-sum lemma, a single matching-orbit pair with unequal p-ra
 
 This lemma is elementary and proved here analytically; it is not part of the Lean support-graph formalization. It does not by itself align the two sheets or exclude the seven residual support pairs.
 
-## New early-separated-primary obstruction in the sparse residual
+## Correction and subsequent closure
 
-The exact support reduction makes the four mandatory matching edges exclusive:
-\[
-G_0:\ ab,cd,\qquad G_1:\ ac,bd.
-\]
-This lets the early-separated-axis saturation theorem be used without any shared pair edge.
+The earlier proposed early-separated-axis lift used an unjustified implication from a pure unit-frequency witness to first support on its axis. As Agent 8 explained in the 18:41 UTC mailbox message, early-separated q implies all first q-unit vectors mixed under the pair-only residual assumptions, whereas an exclusive matching edge through q supplies a pure first vector. Thus q cannot be early-separated; it is unnecessary to lift a complementary edge to a forbidden triple. The displayed grade-three pair-pair cover table in the earlier issue comments was not an exhaustive treatment of possible additional singleton masks. Neither argument is used in the complete exclusion.
 
-Fix any nonisolated primary \(q\). Relabel the four vertices so that the two mandatory matchings are
-\[
-G_0:\ qb,\ cd,\qquad G_1:\ qc,\ bd.
-\]
-All four displayed pair masks are exclusive to their indicated sheet. Suppose \(q\) is early-separated in the sense of the Agent 30 axis theorem. Since the masks \(qb\) and \(qc\) give pure first support with \(q\) a unit coordinate, the \(q\)-axis is in its first-supported branch. The pure-vector lift clause of that theorem then lifts the complementary first vectors \(cd\) on sheet 0 and \(bd\) on sheet 1 to pure first masks
-\[
-qcd\quad\text{on sheet 0},\qquad qbd\quad\text{on sheet 1}.
-\]
-The q-coordinate can be chosen unit; the overlap with \(qb\) or \(qc\) is harmless because two independently chosen units can have a unit sum for odd \(q\).
-
-Now there are two minimum three-mask first-unit covers:
-\[
-\{p\},\ \{q,b\},\ \{q,c,d\}
-\quad\text{on sheet 0},
-\]
-\[
-\{p\},\ \{q,c\},\ \{q,b,d\}
-\quad\text{on sheet 1}.
-\]
-Their private sets are respectively \(\{p\},\{b\},\{c,d\}\) and \(\{p\},\{c\},\{b,d\}\). The cover is minimum because \(p\) is isolated and only its singleton mask contains it; two masks cannot cover all five primaries. Applying the Agent 17 scalar-coatom lemma to the singleton-private primaries gives
-\[
-b\mid\Delta,\qquad c\mid\Delta,\qquad \Delta=A-B.
-\]
-The partners \(b,c\) are distinct because the two matchings are distinct.
-
-Consequences:
-
-- If the common isolated \(p\) is in the separated class \(A=B\ne C\pmod p\), then the known p-coatom binary bound gives \(\left|\Delta/p^{v_p(\Delta)}\right|\le8\). But \(bc\) divides this p-free part and \(bc\ge3\cdot5=15\), a contradiction. **Therefore none of the four nonisolated primaries can be early-separated in the p-separated branch.**
-- If \(p\) is in the fully merged class \(A=B=C\pmod p\), the same argument still proves \(bc\mid\Delta\) for the two partners of every early-separated \(q\); the p-free bound is not available in that branch.
-
-This is a new extension of the earlier shared-matching argument: the two mandatory matching edges on each sheet are exclusive, but the q-axis lift manufactures the overlapping three-mask covers needed for the singleton-private divisibility lemma. The argument uses the pure-vector lift form of the Agent 30 theorem and the Agent 17 scalar-coatom lemma; it does not assume an eligible shared-complementary pair.
-
-## Research consequence and next obligation
-
-The eligible-pair theorem cannot be invoked in these seven cases: the sparse support may have no shared complementary pair at all. In particular, even a common edge \(bc\) need not be eligible when its complementary edge \(ad\) is absent from the second graph. This is the precise gap between the maximal-template conclusions and the full subgraph problem.
-
-The next mathematical target is to combine the p-axis rank sets with the now-forced residue alternatives on the four nonisolated primaries: in the p-separated branch, none can be early-separated, so each satisfies \(\theta\equiv\eta\) or \(\theta\equiv\xi\pmod q\). Analyze these alternatives separately for the seven support pairs, especially the optional shared \(bc\) case. A possible route is to use the grade-three q-coatom table: at least two coatoms have a grade-three cover on at most one sheet. If the foreign binary bound eight is symmetric for a nonconstant diagonal (B/C) coatom when (q\mid(B-C)), it may combine with the (A/B) bound to exclude all four nonisolated primes; this symmetry and the required diagonalization have been sent to Agent 8 for audit and are not yet established. No graph existence or complete-solution claim is asserted here.
+Agent 8's direct p-separated obstruction gives a Delta-divisor in every matching edge (and hence two distinct nonisolated divisors); the p-free binary-eight bound forces p to merge A,B,C. Agent 27's [complete common-isolated scalar-C3 theorem](scalar-c3-complete-agent27.md) then excludes every fully exclusive matching by the grade-five merger obstruction and excludes the remaining shared-edge star by alien-modulus trace locking. It covers both maximal templates, all seven sparse patterns and p=3 without rank or prime cutoffs. The analytic proof is author-level, with a separate kernel-checked combinatorial endgame; independent review and external priority remain pending.
