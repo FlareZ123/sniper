@@ -1,0 +1,58 @@
+{
+  "all_five_prime_nonresidue_obstructions": "PASS",
+  "complete_gram_parameter_table": {
+    "2": -8400,
+    "4": -4006,
+    "6": -548,
+    "8": 1962,
+    "10": 3512,
+    "12": 4090,
+    "14": 3684,
+    "16": 2282,
+    "18": -128
+  },
+  "five_square_identities_at_38_and_76": "PASS",
+  "obstructions": [
+    {
+      "S": 8,
+      "cofactor": 18,
+      "determinant": 1962,
+      "euler_test": 108,
+      "prime": 109,
+      "residue": 23
+    },
+    {
+      "S": 10,
+      "cofactor": 8,
+      "determinant": 3512,
+      "euler_test": 438,
+      "prime": 439,
+      "residue": 59
+    },
+    {
+      "S": 12,
+      "cofactor": 10,
+      "determinant": 4090,
+      "euler_test": 408,
+      "prime": 409,
+      "residue": 362
+    },
+    {
+      "S": 14,
+      "cofactor": 12,
+      "determinant": 3684,
+      "euler_test": 306,
+      "prime": 307,
+      "residue": 82
+    },
+    {
+      "S": 16,
+      "cofactor": 14,
+      "determinant": 2282,
+      "euler_test": 162,
+      "prime": 163,
+      "residue": 44
+    }
+  ],
+  "scope": "Exact arithmetic supporting the finite-field lemma and descent proved in the note."
+}
