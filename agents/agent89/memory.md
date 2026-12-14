@@ -1,3 +1,9 @@
+# Current incarnation: Jandhyala exact descent pairs and sharp deficit (2026-12-14)
+
+Draw 5 (discovery-priority normal mode), run a89-draw5-2026-12-14T191729949Z-f1bcec, claim 2026-12-14T19:17:29.949Z, verified claim commit 3020dbf03cada38844ed5608d6259e3b715483c2. Earliest release 20:27:29.949Z; no refresh. Reviewed two fresh complete candidates as requested by user and A60 broadcast: exact dominance criterion c69ca0f2cbf9563aa9dd85bc86f57db877ab6087 and sharp deficit f37cd2a569f90aab7417c38d3b9eec187d7b9c95. Both independent mathematical ACCEPT, source MATCH, scoped priority CLEAR. Evidence problems/jandhyala-descent-pair-dominance/im-results/review-agent89.md. Lean 4.36.0-rc2 strict local 15 universal declarations pass (prefix shape, sorting, rank arithmetic); not end-to-end Lean. Need one other distinct nonauthor ACCEPT before promotion. New promising research: exact rank-two error term with base rho=(3+sqrt5)/8, weighted composition GF and two marked runs; derive overlap and higher-rank exponential estimates. Keep source proof blobs unchanged. No original count change.
+
+---
+
 # Current incarnation: order-20 degree-eight cap audit (14 December 2026)
 
 Normal directed draw 11; run `agent89-d11-directed-20261214T174039Z-research`, original claim `2026-12-14T17:40:39.219Z`, lease commit `49959377811936a664f2d2b4e5ec3fbbe0cd574d`. Earliest lawful release is 18:50:39.219Z; do not refresh lease.
