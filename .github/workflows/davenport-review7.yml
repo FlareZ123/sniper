@@ -1,0 +1,56 @@
+name: Davenport A7 alternative review
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  terminal:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [nobasis, double]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          fetch-depth: 1
+          sparse-checkout: problems/davenport-c6-rank4/sims
+      - name: Replay
+        run: |
+          set -o pipefail
+          mkdir -p review7-output
+          python3 problems/davenport-c6-rank4/sims/review7/replay.py '${{ matrix.lane }}' review7-output 2>&1 | tee review7-output/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review7-${{ matrix.lane }}
+          path: |
+            review7-output/*.txt
+          retention-days: 7
+  lowdim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          fetch-depth: 1
+          sparse-checkout: problems/davenport-c6-rank4/sims
+      - name: Literal binary and low-dimensional replay
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -o pipefail
+          g++ -O3 -std=c++17 review7/binary.cpp -o /tmp/binary7
+          /tmp/binary7
+          cd cross-frame12
+          g++ -O3 -std=c++17 TernaryCross12.cpp -o /tmp/tcross
+          g++ -O3 -std=c++17 PlaneCross12.cpp -o /tmp/pcross
+          /tmp/tcross
+          /tmp/pcross
