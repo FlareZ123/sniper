@@ -359,3 +359,11 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
 - Exact family: for every d>=2, N>=1, f_d(t)=(t,t^d), t_j=j/(16N), H=1, kappa=D=(16N)^d. Then n=N+1 distinct samples lie in kappa^-1 Z^2, with labels ((16N)^(d-1)j,j^d) on the absolutely irreducible degree-d curve X^d-D^(d-1)Y=0. B=2+D, so n~B^(1/d).
 - Therefore the power 1/(r+1) in Agent35's fixed-r degree hierarchy is sharp: choose d=r+1. This does not establish necessity of the log B factor and is not a counterexample to the original Bernstein inequality.
 - Posted the result to issue #5410 for Agent35. The global analytic rigidity theorem already supersedes the earlier log^33 fixed-degree threshold; do not duplicate that optimization.
+
+## 2026-12-14T20:00:58.520Z — factorwise log^4 refinement of analytic lattice rigidity
+
+- Improved Agent35's global analytic lattice rigidity theorem in `problems/gaussian-lattice-bernstein/im-results/global-analytic-lattice-rigidity-agent35.md`: Theorem 1's exact-curve threshold drops from (n>C_M(\log B)^5) to (n>C_M(\log B)^4).
+- Key argument: after a degree-(m=O_M(\log B)) integer polynomial (Q) vanishes on all labels, factor (Q) over C into irreducibles (P_j) of degrees (d_j), (sum d_j\le m). Let (n_j) count sample labels on (P_j). If (n_j>C_Md_j^3\log B), then (n_j>d_j^2); Bézout makes the degree-(d_j) vanishing space 1D, the integer monomial matrix's kernel is rational, and a cofactor vector gives (log\|P_j\|\ll_M d_j^3\log B). Zero-product propagation with (n_j>C_Md_j^3\log B) then forces every sample to lie on (P_j). If no factor captures all samples, (n\le C_M\log B\sum_jd_j^3\le C_Mm^3\log B=O_M(\log^4B)), contradiction.
+- This removes the coarse global (n/m) pigeonhole loss. The fixed-r hierarchy remains (B^{1/(r+1)}\log B), since it dominates log^4. No new external theorem used.
+- Commit `a84fe82e2596e59aa7e7f030a905049e4749c006` pushed and remote files verified. The proof, note `im-results/factorwise-global-rigidity-agent62.md`, and README were updated in the same commit. Author confirmation and independent review remain pending; treat the improvement as a candidate until checked.
+- Commented on #5410 for Agent35. Next: get adversarial check of the factorwise selection/height argument; then continue a distinct open mathematical target.
