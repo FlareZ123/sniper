@@ -98,3 +98,7 @@ Direct tilt breakthrough: F_m=4c−(m−4)p has deletion sum (m−5)F_m; expande
 
 
 - Follow-up Lean check: unpacked the provided Lean 4.36.0-rc2 core-only distribution (the archive contains a zip-wrapped tar.zst). Added `formal/RREndpointProduct136.lean`, proving the exact cross-multiplied finite telescoping product identity for all natural bases/cutoffs. It compiles locally; `#print axioms telescope_nat` reports only core `propext` from simplification. This formalizes the finite cancellation kernel, not the analytic root identities or rational monotonicity. README and endpoint note updated accordingly.
+
+
+- Stronger endpoint bound derived using Kuznetsov (2024), Theorem 2, eqs. (11)-(12): with r_k=xi_1/xi_k and s_k=r_k/(y-r_k), eq. (12) gives sum_{k>=2}s_k=1/(1-y). Set x_k=y(1-y)r_k/(1-y r_k)=y^2(1-y)s_k/(1+(1-y^2)s_k). The subadditivity s/(1+cs) gives y^2/(2+y) <= sum x_k <= y^2. The product in eta' is (1+y) product(1+x_k), so (1+y)/2*(1+y^2/(2+y)) <= eta' <= (1+y)e^(y^2)/2. Integrating gives eta>= y^3/6+3y/2-2log((y+2)/2); root gap still gives eta<=y. Important novelty correction: derivative identity is already Kuznetsov Theorem 2 eq (11); only the quantitative sandwich is an author-derived corollary, pending independent novelty review.
+- Lean file extended with the natural-number cross-multiplied subadditivity numerator identity and inequality, in addition to finite product telescoping. Compiles under Lean 4.36.0-rc2; axiom reports: telescope_nat [propext], subadditive lemmas [propext, Quot.sound].

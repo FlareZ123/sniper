@@ -1,9 +1,8 @@
-import Lean
+import Std.Tactic
 
 /-!
-The finite algebraic telescoping identity used in the endpoint derivative-product bound.
-The real-analytic root and Hadamard-product arguments are documented separately; this
-file checks the exact cross-multiplied integer identity for every base and cutoff.
+Finite algebraic kernels for the endpoint derivative-product bounds.
+The real-analytic root and Hadamard-product arguments are documented separately.
 -/
 
 def prodRange (f : Nat → Nat) (n : Nat) : Nat := ((List.range n).map f).prod
@@ -36,3 +35,15 @@ theorem telescope_nat (M n : Nat) :
                 rw [ih]
         _ = prodRange (fun i => M^(i+2)-1) (n+1) * (M^(n+3)-1) * (M^(n+4)-1) := by
                 simp [Nat.mul_assoc]
+
+theorem subadditive_numerator (a b c : Nat) :
+    a*(1+c*b)*(1+c*(a+b)) + b*(1+c*a)*(1+c*(a+b)) =
+    (a+b)*(1+c*a)*(1+c*b) + a*b*c*(a*c+b*c+2) := by
+  simp [Nat.mul_add, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_two]
+  omega
+
+theorem subadditive_crossmul (a b c : Nat) :
+    (a+b)*(1+c*a)*(1+c*b) <=
+      a*(1+c*b)*(1+c*(a+b)) + b*(1+c*a)*(1+c*(a+b)) := by
+  rw [subadditive_numerator]
+  exact Nat.le_add_right _ _

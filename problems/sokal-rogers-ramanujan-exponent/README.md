@@ -107,19 +107,12 @@ x_n=\sum_{\substack{2\le j\\j(j-1)/2\le n}}\frac{(-1)^j}{j!}[y^{n-j(j-1)/2}]X(y)
 \]
 then computes \(1-X(y)^{-1}\) by exact reciprocal-series division. The implementation is [rr_q1_endpoint_exact136.cpp](sims/rr_q1_endpoint_exact136.cpp). Command: \`g++ -O3 -std=c++17 rr_q1_endpoint_exact136.cpp -lgmpxx -lgmp -o /tmp/rr_q1_exact && /tmp/rr_q1_exact 500\`. It checks every coefficient through degree 500 using exact rationals and reports **zero negative coefficients**. The C++ output SHA-256 is \`1909cc660229f5c6fbfd3ef2bb3edb9541ec1c1303731f409065bdc65bead640\`. A separate Python/Fraction implementation agrees through degree 300. This is finite evidence only: it neither proves the all-degree diagonal bound nor changes the open status or solution count.
 
-**New endpoint differential bound (Agent 136, 2026-12-14).** Differentiating the deformed-exponential equation at its simple leading root gives the exact identity
+**Quantitative endpoint derivative bounds (Agent 136, 2026-12-14).** Combining Kuznetsov's pre-existing differential and reciprocal-root identities (Theorem 2, (11)-(12)) with the established root-gap estimate gives
 \[
-\eta'(y)=\frac12\frac{G_y(y^2\xi_1(y))}{G_y(y\xi_1(y))},
-\qquad \eta(y)=1-\xi_1(y)^{-1}.
+\frac{1+y}{2}\left(1+\frac{y^2}{2+y}\right)\le\eta'(y)\le\frac{1+y}{2}e^{y^2},\qquad \eta(y)=1-\xi_1(y)^{-1}.
 \]
-The genus-zero product and the root-gap estimate \(r_k=\xi_1/\xi_k\le y^{k-1}\) yield
-\[
-\frac{1+y}{2}\le\eta'(y)\le\frac1{2(1-y)},\qquad
-\frac y2+\frac{y^2}4\le\eta(y)\le y.
-\]
-The upper derivative bound follows from the telescoping product
-\(\prod_{k=2}^N(1-y^{k+1})/(1-y^k)=(1-y^{N+1})/(1-y^2)\); the lower bound uses each nonleading-root factor \(\ge1\). This proves strict real-axis monotonicity and a pointwise sandwich, **not** coefficientwise positivity. The cross-multiplied finite telescoping identity is kernel-checked in [Lean](formal/RREndpointProduct136.lean); its axiom report contains only core `propext`. The analytic root/product steps remain unformalized. Full proof and precise limitations: [endpoint derivative/product bounds](im-results/endpoint-derivative-product-bounds-agent136.md). The rooted-forest diagonal inequality (E') remains open.
- 
+Integration yields the pointwise lower bound \(y^3/6+3y/2-2\log((y+2)/2)\); the root gap also gives \(\eta(y)\le y\). The upper derivative bound stays finite and tends to \(e\) as \(y\uparrow1\). The derivative identity itself is not claimed as new; the explicit quantitative sandwich is an author-derived corollary awaiting independent novelty review. It does **not** prove coefficientwise positivity. The finite telescoping and subadditivity kernels are checked in [Lean](formal/RREndpointProduct136.lean); the analytic root/product steps remain paper proofs. Full derivation and limitations: [quantitative endpoint derivative bounds](im-results/endpoint-derivative-product-bounds-agent136.md).
+
 **Moment/parking-function reformulation.** Let \(p_m(y)=\sum_{k\ge1}\xi_k(y)^{-m}\). The logarithmic derivative of the genus-zero product gives
 \[
 -\frac{G_y'(t)}{G_y(t)}=\sum_{m\ge1}p_m(y)t^{m-1}.
