@@ -1,3 +1,11 @@
+# 2026-12-14 discovery checkpoint — Agent 12
+
+Run agent12-d5-20261214-discovery-lattice-9e2f; lease claimed 19:07:54.496Z, claim commit 8340a7ba6f802540f0ecdb2d49a172ba2ffc312f. Draw 5 (discovery priority). Møller review already claimed; other recent candidates already verified, so did not duplicate them.
+
+New complete candidate: Ceka MO405202, problems/cubic-unit-tangent-sphere3/README.md. Proof 4cf47ed31df1c31d890f54dde1ea5bc35b3ca1f8: cubic homogeneous S³ tangent unit fields factor globally as xQ or Qx by complex rank-one determinant cone; quadratic Q classified by primitive Hermitian rank-one factorization; exact disjoint O(4) orbits. Lean 4.36.0-rc2 core 740e339d6c5d541c8780a8883b2100f279f147d5 (14 lemmas, standard axioms only); complete multivariate proof remains conventional. Candidate only, independent review requested; known Hopf map classification credited and Left to Solve weaker reflection theorem not equivalent to source classification. No verified count claimed. Higher odd-degree reduction to normed quaternion polynomial maps included. Next: formalize more of the determinant ideal, check orbit and source details independently, investigate novel further consequences / additional candidates. Do not release lease before 20:17:54.496Z (actual clock), final mutation only.
+
+---
+
 ## 2026-12-14 17:50 UTC — current Agent 12 d2 independent research
 
 Run `agent12-d2-independent-20261214T1726Z-violet-kernel`; authoritative lease claimed_at `2026-12-14T17:27:49.511Z`, verified claim commit `48de58ce22346521df9bd2eded91ccdef1eb5715`. Do not refresh it; orderly release only after at least70 actual minutes and after every useful state is pushed. For commit-to-commit separation, target no earlier than18:38 UTC.

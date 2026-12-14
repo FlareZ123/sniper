@@ -16,7 +16,7 @@ A paper proof now shows that the distance polynomial uniquely determines a five-
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 234 |
+| Complete candidates awaiting verification | 235 |
 | Internally verified solutions | 1395 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
