@@ -51,3 +51,25 @@ The crucial claims are not consequences of the stable-chain lemma alone. They mu
 - If the event pair count is (O(K_{max}K_{min})) rather than (O(K_{max})), or if a new intercept is free, recompute the exponent; the proposed two-power saving may disappear.
 
 Relevant starting points: `im-results/stable-mask-coupling-agent92.md`, `im-results/horizontal-slope-pivot-agent138.md`, and issue #5406. This is a proposed lemma for adversarial checking, not an established result.
+## A useful sufficient condition for the event relation
+
+The first-crossing relation can be stated without assuming the post-event slope ratio equals the pre-event one. Let the pre-event offsets and positive slopes be \(a_\pm,s_\pm\). If
+\[
+\frac{a_-}{s_-}=\frac{a_+}{s_+}+O(1),
+\]
+then the first crossing indices, which are the first integers near \(-a_\pm/s_\pm\), satisfy \(e_-=e_++O(1)\).
+
+After fixing the event rows, write the updated offsets and slopes as
+\[
+a'_\pm=a_\pm+\Delta a_\pm,\qquad
+s'_\pm=s_\pm+\Delta s_\pm.
+\]
+The actual suffix-coupling obligation is
+\[
+\frac{a'_-}{s'_-}=\frac{a'_+}{s'_+}+O(1),
+\]
+or equivalently \(a'_-=\lambda'a'_+ +O(s'_-)\) with the **new** ratio \(\lambda'=s'_-/s'_+\). The post-event ratio need not equal the pre-event ratio. Once this relation is proved, the two stable suffix cutoffs can use the same \(\lambda'\) in the monotone-floor count.
+
+Thus the missing geometric calculation is to show that the selected event rows preserve bounded distance between the normalized offsets \(a_\pm/s_\pm\). This can be checked directly from the exact row/offset recurrences; it is not implied by the stable-chain lemma alone.
+
+For the count, enumerate the \(O(K_{\min})\) slope breakpoints \(\lambda'\), then the \(O(K_{\max})\) event index on the larger side; the other event index has \(O(1)\) choices. For fixed \(\lambda'\) and event pair, the two larger-side suffix cutoffs have \(O(K_{\max}^2)\) choices and determine the smaller-side cutoffs to \(O(1)\) choices each. The total is \(O(K_{\max}^3K_{\min})\).
