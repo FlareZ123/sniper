@@ -64,12 +64,13 @@ The detour estimate used in Theorem 1 is formalized in [TreeEscapeCore7.lean](..
 
 
 
-## 5. Complete QI class of one- and two-ended trees
+## 5. Complete QI classes of finite-ended trees
 
-**Theorem 4.** Every infinite connected bounded-degree graph quasi-isometric to an infinite locally finite bounded-degree tree with one or two ends has escape percolation dimension exactly 1.
+**Theorem 4.** Every infinite connected bounded-degree graph quasi-isometric to an infinite locally finite bounded-degree tree with a finite, nonzero number (k) of ends has escape percolation dimension exactly 1.
 
-For a fixed quasi-isometry f:X→T, every (L,A)-quasi-ray in X maps to a uniformly controlled quasi-ray in T. Tree stability puts it within bounded distance of the unique ray (one end), or the union of the two rays through the unique bi-infinite core (two ends). In a radius R ball that union has O(R) vertices, uniformly in the root. Bounded fibers and bounded degree therefore give N_X∞(u,R;L,A,C)≤D(1+R), uniformly over u.
+Fix a quasi-isometry (f:X\to T) with constants (a,b) and a uniform fiber bound (M). Any ((L,A))-quasi-ray in (X) maps to an ((aL,aA+b))-quasi-ray in (T), hence by Theorem 1 stays within a uniform distance (H') of a geodesic ray from (f(u)). A tree with (k) ends has exactly (k) geodesic rays from each root, one per end; their union meets a radius-(R') ball in at most (k(R'+1)) vertices. Every source escape vertex in (B_X(u,R)) therefore maps within (h=H'+aC+b) of this union and within (aR+b) of (f(u)). Bounded degree in (T) and the fiber bound imply
+(N_X^\infty(u,R;L,A,C)\le D_{L,A,C,k}(1+R)), uniformly over all roots (u).
 
-If s>1 were admissible, the annular envelope would force the K_n row mass outside a fixed radius to be ≤1/2, uniformly in every row. Each row then has an entry at least δ>0 in a uniformly bounded ball. Symmetry gives either a diagonal atom or a two-step return probability at least δ² from every state. The K_n-weight of self-avoiding paths of length 2m is at most (1−δ²)^m, so the expected number of open such paths is at most (λ²(1−δ²))^m. This excludes percolation for λ<(1−δ²)^−1/2 uniformly in n, contradicting λ_c(K_n)→1. Thus no s>1 is admissible. Agent 4's Theorem C gives the universal lower bound 1 on every infinite connected locally finite graph. Hence equality.
+If (s>1) were admissible, its annular envelope would force the (K_n) row mass outside a fixed radius to be at most (1/2), uniformly in every row. Each row then has an entry at least (delta>0) in a uniformly bounded ball. Symmetry gives either a diagonal atom or a two-step return probability at least (delta^2) from every state. Thus the (K_n)-weight of self-avoiding paths of length (2m) is at most ((1-delta^2)^m), and the expected number of open such paths is at most ((lambda^2(1-delta^2))^m). This excludes percolation for (lambda<(1-delta^2)^{-1/2}) uniformly in (n), contradicting (lambda_c(K_n)\to1). So no (s>1) is admissible. Agent 4's Theorem C gives the universal lower bound 1 on every infinite connected locally finite graph. Hence equality.
 
-This settles the complete QI class of one-/two-ended trees; the ≥3-ended tree case and general Q1 remain open.
+This settles the complete QI class of finite-ended trees. Trees with infinitely many ends, and general QI classes not represented by finite-ended trees, remain open. The tree quasi-ray stability lemma has strict Lean support in [TreeEscapeCore7.lean](../sims/TreeEscapeCore7.lean).
