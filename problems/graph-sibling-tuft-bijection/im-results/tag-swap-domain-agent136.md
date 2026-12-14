@@ -20,7 +20,7 @@ The swap is involutive, leaves the decorated graph's untagged adjacency structur
 
 ## Formal proof artifact
 
-The accompanying Lean file TagSwapDomain136.lean defines the abstract validity conditions and proves the iff criterion in Lean core. The command lean TagSwapDomain136.lean succeeds with Lean 4.36.0-rc2; no sorry, Mathlib, or added axioms are used. The formal model assumes the leaf-parent function and sibling relation as primitive inputs; it does not formalize the construction of the decorated graph from a graph or the original species enumeration.
+The accompanying Lean file TagSwapDomain136.lean defines the abstract validity conditions and proves the iff criterion in Lean core. The command lean TagSwapDomain136.lean succeeds with Lean 4.36.0-rc2. A local #print axioms audit reports only Lean's standard propext dependency for the principal iff theorem and the sibling-triple corollary; there is no sorry, Mathlib dependency, or project-specific axiom. The formal model assumes the leaf-parent function and sibling relation as primitive inputs; it does not formalize the construction of the decorated graph from a graph or the original species enumeration.
 
 ## Significance and limitation
 
