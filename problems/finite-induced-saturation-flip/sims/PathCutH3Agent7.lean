@@ -4,6 +4,8 @@
    ±{2,7,8,11,12,14,15,17,20} modulo 61.
    The U search uses nonzero partial W-signature pruning; the formal
    completeness proof has no external computation or axiomatic premise.
+   Reflection halves the normalized second U-image range; all closed
+   checks use trusted kernel reduction, without native_decide.
    Generic compatibility/translation scaffolding adapts Agent26's checked
    Crown5Saturation26.lean and the checked PathCutH2Agent7.lean. -/
 import Std
@@ -45,8 +47,8 @@ theorem target_rows : ∀ i j : T,
 
 #check target_rows
 
-theorem target_sym : ∀ i j : T, target i j = target j i := by decide
-theorem target_self : ∀ i : T, target i i = false := by decide
+theorem target_sym : ∀ i j : T, target i j = target j i := by decide +kernel
+theorem target_self : ∀ i : T, target i i = false := by decide +kernel
 
 #check target_self
 
@@ -57,10 +59,10 @@ def negrow (a : V) : Nat := full ^^^ row a
 def bits (m : Nat) : List V :=
   (List.finRange 61).filter (fun v => m.testBit v.val)
 
-theorem rowcheck : ∀ a b : V, (row a).testBit b.val = adj a b := by decide
+theorem rowcheck : ∀ a b : V, (row a).testBit b.val = adj a b := by decide +kernel
 #check rowcheck
 
-theorem fullcheck : ∀ b : V, full.testBit b.val = true := by decide
+theorem fullcheck : ∀ b : V, full.testBit b.val = true := by decide +kernel
 
 #check fullcheck
 
@@ -115,132 +117,80 @@ def search (a : V) : Bool :=
     if ss.any (· == 0) then false
     else leftSearch 4 remainingRows (negrow 0 &&& negrow a) ss
 
-theorem no_0 : search (0:V) = false := by decide
+theorem no_0 : search (0:V) = false := by decide +kernel
 #check no_0
-theorem no_1 : search (1:V) = false := by decide
+theorem no_1 : search (1:V) = false := by decide +kernel
 #check no_1
-theorem no_2 : search (2:V) = false := by decide
+theorem no_2 : search (2:V) = false := by decide +kernel
 #check no_2
-theorem no_3 : search (3:V) = false := by decide
+theorem no_3 : search (3:V) = false := by decide +kernel
 #check no_3
-theorem no_4 : search (4:V) = false := by decide
+theorem no_4 : search (4:V) = false := by decide +kernel
 #check no_4
-theorem no_5 : search (5:V) = false := by decide
+theorem no_5 : search (5:V) = false := by decide +kernel
 #check no_5
-theorem no_6 : search (6:V) = false := by decide
+theorem no_6 : search (6:V) = false := by decide +kernel
 #check no_6
-theorem no_7 : search (7:V) = false := by decide
+theorem no_7 : search (7:V) = false := by decide +kernel
 #check no_7
-theorem no_8 : search (8:V) = false := by decide
+theorem no_8 : search (8:V) = false := by decide +kernel
 #check no_8
-theorem no_9 : search (9:V) = false := by decide
+theorem no_9 : search (9:V) = false := by decide +kernel
 #check no_9
-theorem no_10 : search (10:V) = false := by decide
+theorem no_10 : search (10:V) = false := by decide +kernel
 #check no_10
-theorem no_11 : search (11:V) = false := by decide
+theorem no_11 : search (11:V) = false := by decide +kernel
 #check no_11
-theorem no_12 : search (12:V) = false := by decide
+theorem no_12 : search (12:V) = false := by decide +kernel
 #check no_12
-theorem no_13 : search (13:V) = false := by decide
+theorem no_13 : search (13:V) = false := by decide +kernel
 #check no_13
-theorem no_14 : search (14:V) = false := by decide
+theorem no_14 : search (14:V) = false := by decide +kernel
 #check no_14
-theorem no_15 : search (15:V) = false := by decide
+theorem no_15 : search (15:V) = false := by decide +kernel
 #check no_15
-theorem no_16 : search (16:V) = false := by decide
+theorem no_16 : search (16:V) = false := by decide +kernel
 #check no_16
-theorem no_17 : search (17:V) = false := by decide
+theorem no_17 : search (17:V) = false := by decide +kernel
 #check no_17
-theorem no_18 : search (18:V) = false := by decide
+theorem no_18 : search (18:V) = false := by decide +kernel
 #check no_18
-theorem no_19 : search (19:V) = false := by decide
+theorem no_19 : search (19:V) = false := by decide +kernel
 #check no_19
-theorem no_20 : search (20:V) = false := by decide
+theorem no_20 : search (20:V) = false := by decide +kernel
 #check no_20
-theorem no_21 : search (21:V) = false := by decide
+theorem no_21 : search (21:V) = false := by decide +kernel
 #check no_21
-theorem no_22 : search (22:V) = false := by decide
+theorem no_22 : search (22:V) = false := by decide +kernel
 #check no_22
-theorem no_23 : search (23:V) = false := by decide
+theorem no_23 : search (23:V) = false := by decide +kernel
 #check no_23
-theorem no_24 : search (24:V) = false := by decide
+theorem no_24 : search (24:V) = false := by decide +kernel
 #check no_24
-theorem no_25 : search (25:V) = false := by decide
+theorem no_25 : search (25:V) = false := by decide +kernel
 #check no_25
-theorem no_26 : search (26:V) = false := by decide
+theorem no_26 : search (26:V) = false := by decide +kernel
 #check no_26
-theorem no_27 : search (27:V) = false := by decide
+theorem no_27 : search (27:V) = false := by decide +kernel
 #check no_27
-theorem no_28 : search (28:V) = false := by decide
+theorem no_28 : search (28:V) = false := by decide +kernel
 #check no_28
-theorem no_29 : search (29:V) = false := by decide
+theorem no_29 : search (29:V) = false := by decide +kernel
 #check no_29
-theorem no_30 : search (30:V) = false := by decide
+theorem no_30 : search (30:V) = false := by decide +kernel
 #check no_30
-theorem no_31 : search (31:V) = false := by decide
-#check no_31
-theorem no_32 : search (32:V) = false := by decide
-#check no_32
-theorem no_33 : search (33:V) = false := by decide
-#check no_33
-theorem no_34 : search (34:V) = false := by decide
-#check no_34
-theorem no_35 : search (35:V) = false := by decide
-#check no_35
-theorem no_36 : search (36:V) = false := by decide
-#check no_36
-theorem no_37 : search (37:V) = false := by decide
-#check no_37
-theorem no_38 : search (38:V) = false := by decide
-#check no_38
-theorem no_39 : search (39:V) = false := by decide
-#check no_39
-theorem no_40 : search (40:V) = false := by decide
-#check no_40
-theorem no_41 : search (41:V) = false := by decide
-#check no_41
-theorem no_42 : search (42:V) = false := by decide
-#check no_42
-theorem no_43 : search (43:V) = false := by decide
-#check no_43
-theorem no_44 : search (44:V) = false := by decide
-#check no_44
-theorem no_45 : search (45:V) = false := by decide
-#check no_45
-theorem no_46 : search (46:V) = false := by decide
-#check no_46
-theorem no_47 : search (47:V) = false := by decide
-#check no_47
-theorem no_48 : search (48:V) = false := by decide
-#check no_48
-theorem no_49 : search (49:V) = false := by decide
-#check no_49
-theorem no_50 : search (50:V) = false := by decide
-#check no_50
-theorem no_51 : search (51:V) = false := by decide
-#check no_51
-theorem no_52 : search (52:V) = false := by decide
-#check no_52
-theorem no_53 : search (53:V) = false := by decide
-#check no_53
-theorem no_54 : search (54:V) = false := by decide
-#check no_54
-theorem no_55 : search (55:V) = false := by decide
-#check no_55
-theorem no_56 : search (56:V) = false := by decide
-#check no_56
-theorem no_57 : search (57:V) = false := by decide
-#check no_57
-theorem no_58 : search (58:V) = false := by decide
-#check no_58
-theorem no_59 : search (59:V) = false := by decide
-#check no_59
-theorem no_60 : search (60:V) = false := by decide
-#check no_60
 
-theorem no_search : ∀ a : V, search a = false := by
-  simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
-  exact ⟨no_0, no_1, no_2, no_3, no_4, no_5, no_6, no_7, no_8, no_9, no_10, no_11, no_12, no_13, no_14, no_15, no_16, no_17, no_18, no_19, no_20, no_21, no_22, no_23, no_24, no_25, no_26, no_27, no_28, no_29, no_30, no_31, no_32, no_33, no_34, no_35, no_36, no_37, no_38, no_39, no_40, no_41, no_42, no_43, no_44, no_45, no_46, no_47, no_48, no_49, no_50, no_51, no_52, no_53, no_54, no_55, no_56, no_57, no_58, no_59, no_60, trivial⟩
+theorem no_search : ∀ a : V, a.val ≤ 30 → search a = false := by
+  have hsmall : ∀ b : Fin 31,
+      search (Fin.castLE (by decide : 31 ≤ 61) b) = false := by
+    simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
+    exact ⟨no_0, no_1, no_2, no_3, no_4, no_5, no_6, no_7, no_8, no_9, no_10, no_11, no_12, no_13, no_14, no_15, no_16, no_17, no_18, no_19, no_20, no_21, no_22, no_23, no_24, no_25, no_26, no_27, no_28, no_29, no_30, trivial⟩
+  intro a ha
+  let b : Fin 31 := ⟨a.val, by omega⟩
+  have hb : Fin.castLE (by decide : 31 ≤ 61) b = a := by
+    apply Fin.ext
+    rfl
+  simpa only [hb] using hsmall b
 
 #check no_search
 
@@ -397,17 +347,40 @@ theorem adj_shift (a u v : V) : adj (shift a u) (shift a v) = adj u v := by
   congr 1
   omega
 
-theorem adj_self : ∀ a : V, adj a a = false := by decide
-theorem adj_sym : ∀ a b : V, adj a b = adj b a := by decide
+theorem adj_self : ∀ a : V, adj a a = false := by decide +kernel
+theorem adj_sym : ∀ a b : V, adj a b = adj b a := by decide +kernel
 
 #check adj_sym
 
+def reflect (v : V) : V := ⟨(61 - v.val) % 61, by omega⟩
+
+theorem reflect_zero : reflect 0 = 0 := by decide +kernel
+
+theorem adj_reflect : ∀ a b : V,
+    adj (reflect a) (reflect b) = adj a b := by decide +kernel
+
+theorem reflect_small (v : V) (h : 30 < v.val) : (reflect v).val ≤ 30 := by
+  have hv := v.isLt
+  dsimp [reflect]
+  omega
+
 theorem no_H3 : ¬Contains adj := by
   rintro ⟨f,hf,he⟩
-  let g := fun i => shift (difference (f 0) 0) (f i)
-  have hg (i j : T) : adj (g i) (g j) = target i j :=
+  let g0 := fun i => shift (difference (f 0) 0) (f i)
+  have hg0 (i j : T) : adj (g0 i) (g0 j) = target i j :=
     (adj_shift _ _ _).trans (he i j)
-  have gzero : g 0 = 0 := zero_difference (f 0)
+  have g0zero : g0 0 = 0 := zero_difference (f 0)
+  let g := fun i => if (g0 5).val ≤ 30 then g0 i else reflect (g0 i)
+  have hg (i j : T) : adj (g i) (g j) = target i j := by
+    by_cases h : (g0 5).val ≤ 30
+    · simpa only [g, if_pos h] using hg0 i j
+    · simpa only [g, if_neg h] using (adj_reflect (g0 i) (g0 j)).trans (hg0 i j)
+  have gzero : g 0 = 0 := by
+    by_cases h : (g0 5).val ≤ 30 <;> simp [g, h, g0zero, reflect_zero]
+  have grange : (g 5).val ≤ 30 := by
+    by_cases h : (g0 5).val ≤ 30
+    · simpa only [g, if_pos h] using h
+    · simpa only [g, if_neg h] using reflect_small (g0 5) (by omega)
   let bs : List V := [g 6,g 7,g 8,g 9,g 10,g 11,g 12]
   let us : List V := [g 2,g 3,g 1,g 4]
   have hi : chosen initialSlots bs := by
@@ -421,13 +394,13 @@ theorem no_H3 : ¬Contains adj := by
       (chosen_refine 126 0 0 initialSlots bs hi hr0) hr5
   have hu : us.Pairwise (fun a b => adj a b = false) := by
     have ht : ([2,3,1,4] : List T).Pairwise
-        (fun i j => target i j = false) := by decide
+        (fun i j => target i j = false) := by decide +kernel
     change (([2,3,1,4] : List T).map g).Pairwise
       (fun a b => adj a b = false)
     exact List.pairwise_map.mpr (ht.imp fun h => (hg _ _).trans h)
   have hw : bs.Pairwise (fun a b => adj a b = false) := by
     have ht : ([6,7,8,9,10,11,12] : List T).Pairwise
-        (fun i j => target i j = false) := by decide
+        (fun i j => target i j = false) := by decide +kernel
     change (([6,7,8,9,10,11,12] : List T).map g).Pairwise
       (fun a b => adj a b = false)
     exact List.pairwise_map.mpr (ht.imp fun h => (hg _ _).trans h)
@@ -448,7 +421,7 @@ theorem no_H3 : ¬Contains adj := by
   have hz := chosen_nonzero (startSlots (g 5)) bs hs
   have hsearch : search (g 5) = true := by
     simpa only [search, ha, hz, Bool.false_eq_true, ite_false] using hc
-  rw [no_search] at hsearch
+  rw [no_search (g 5) grange] at hsearch
   contradiction
 
 #check no_H3
@@ -528,73 +501,73 @@ instance (d : V) : Decidable (validWitness d) := by
   unfold validWitness
   infer_instance
 
-theorem valid_0 : validWitness (0:V) := by decide
+theorem valid_0 : validWitness (0:V) := by decide +kernel
 #check valid_0
-theorem valid_1 : validWitness (1:V) := by decide
-theorem valid_2 : validWitness (2:V) := by decide
-theorem valid_3 : validWitness (3:V) := by decide
-theorem valid_4 : validWitness (4:V) := by decide
-theorem valid_5 : validWitness (5:V) := by decide
-theorem valid_6 : validWitness (6:V) := by decide
-theorem valid_7 : validWitness (7:V) := by decide
-theorem valid_8 : validWitness (8:V) := by decide
-theorem valid_9 : validWitness (9:V) := by decide
-theorem valid_10 : validWitness (10:V) := by decide
+theorem valid_1 : validWitness (1:V) := by decide +kernel
+theorem valid_2 : validWitness (2:V) := by decide +kernel
+theorem valid_3 : validWitness (3:V) := by decide +kernel
+theorem valid_4 : validWitness (4:V) := by decide +kernel
+theorem valid_5 : validWitness (5:V) := by decide +kernel
+theorem valid_6 : validWitness (6:V) := by decide +kernel
+theorem valid_7 : validWitness (7:V) := by decide +kernel
+theorem valid_8 : validWitness (8:V) := by decide +kernel
+theorem valid_9 : validWitness (9:V) := by decide +kernel
+theorem valid_10 : validWitness (10:V) := by decide +kernel
 #check valid_10
-theorem valid_11 : validWitness (11:V) := by decide
-theorem valid_12 : validWitness (12:V) := by decide
-theorem valid_13 : validWitness (13:V) := by decide
-theorem valid_14 : validWitness (14:V) := by decide
-theorem valid_15 : validWitness (15:V) := by decide
-theorem valid_16 : validWitness (16:V) := by decide
-theorem valid_17 : validWitness (17:V) := by decide
-theorem valid_18 : validWitness (18:V) := by decide
-theorem valid_19 : validWitness (19:V) := by decide
-theorem valid_20 : validWitness (20:V) := by decide
+theorem valid_11 : validWitness (11:V) := by decide +kernel
+theorem valid_12 : validWitness (12:V) := by decide +kernel
+theorem valid_13 : validWitness (13:V) := by decide +kernel
+theorem valid_14 : validWitness (14:V) := by decide +kernel
+theorem valid_15 : validWitness (15:V) := by decide +kernel
+theorem valid_16 : validWitness (16:V) := by decide +kernel
+theorem valid_17 : validWitness (17:V) := by decide +kernel
+theorem valid_18 : validWitness (18:V) := by decide +kernel
+theorem valid_19 : validWitness (19:V) := by decide +kernel
+theorem valid_20 : validWitness (20:V) := by decide +kernel
 #check valid_20
-theorem valid_21 : validWitness (21:V) := by decide
-theorem valid_22 : validWitness (22:V) := by decide
-theorem valid_23 : validWitness (23:V) := by decide
-theorem valid_24 : validWitness (24:V) := by decide
-theorem valid_25 : validWitness (25:V) := by decide
-theorem valid_26 : validWitness (26:V) := by decide
-theorem valid_27 : validWitness (27:V) := by decide
-theorem valid_28 : validWitness (28:V) := by decide
-theorem valid_29 : validWitness (29:V) := by decide
-theorem valid_30 : validWitness (30:V) := by decide
+theorem valid_21 : validWitness (21:V) := by decide +kernel
+theorem valid_22 : validWitness (22:V) := by decide +kernel
+theorem valid_23 : validWitness (23:V) := by decide +kernel
+theorem valid_24 : validWitness (24:V) := by decide +kernel
+theorem valid_25 : validWitness (25:V) := by decide +kernel
+theorem valid_26 : validWitness (26:V) := by decide +kernel
+theorem valid_27 : validWitness (27:V) := by decide +kernel
+theorem valid_28 : validWitness (28:V) := by decide +kernel
+theorem valid_29 : validWitness (29:V) := by decide +kernel
+theorem valid_30 : validWitness (30:V) := by decide +kernel
 #check valid_30
-theorem valid_31 : validWitness (31:V) := by decide
-theorem valid_32 : validWitness (32:V) := by decide
-theorem valid_33 : validWitness (33:V) := by decide
-theorem valid_34 : validWitness (34:V) := by decide
-theorem valid_35 : validWitness (35:V) := by decide
-theorem valid_36 : validWitness (36:V) := by decide
-theorem valid_37 : validWitness (37:V) := by decide
-theorem valid_38 : validWitness (38:V) := by decide
-theorem valid_39 : validWitness (39:V) := by decide
-theorem valid_40 : validWitness (40:V) := by decide
+theorem valid_31 : validWitness (31:V) := by decide +kernel
+theorem valid_32 : validWitness (32:V) := by decide +kernel
+theorem valid_33 : validWitness (33:V) := by decide +kernel
+theorem valid_34 : validWitness (34:V) := by decide +kernel
+theorem valid_35 : validWitness (35:V) := by decide +kernel
+theorem valid_36 : validWitness (36:V) := by decide +kernel
+theorem valid_37 : validWitness (37:V) := by decide +kernel
+theorem valid_38 : validWitness (38:V) := by decide +kernel
+theorem valid_39 : validWitness (39:V) := by decide +kernel
+theorem valid_40 : validWitness (40:V) := by decide +kernel
 #check valid_40
-theorem valid_41 : validWitness (41:V) := by decide
-theorem valid_42 : validWitness (42:V) := by decide
-theorem valid_43 : validWitness (43:V) := by decide
-theorem valid_44 : validWitness (44:V) := by decide
-theorem valid_45 : validWitness (45:V) := by decide
-theorem valid_46 : validWitness (46:V) := by decide
-theorem valid_47 : validWitness (47:V) := by decide
-theorem valid_48 : validWitness (48:V) := by decide
-theorem valid_49 : validWitness (49:V) := by decide
-theorem valid_50 : validWitness (50:V) := by decide
+theorem valid_41 : validWitness (41:V) := by decide +kernel
+theorem valid_42 : validWitness (42:V) := by decide +kernel
+theorem valid_43 : validWitness (43:V) := by decide +kernel
+theorem valid_44 : validWitness (44:V) := by decide +kernel
+theorem valid_45 : validWitness (45:V) := by decide +kernel
+theorem valid_46 : validWitness (46:V) := by decide +kernel
+theorem valid_47 : validWitness (47:V) := by decide +kernel
+theorem valid_48 : validWitness (48:V) := by decide +kernel
+theorem valid_49 : validWitness (49:V) := by decide +kernel
+theorem valid_50 : validWitness (50:V) := by decide +kernel
 #check valid_50
-theorem valid_51 : validWitness (51:V) := by decide
-theorem valid_52 : validWitness (52:V) := by decide
-theorem valid_53 : validWitness (53:V) := by decide
-theorem valid_54 : validWitness (54:V) := by decide
-theorem valid_55 : validWitness (55:V) := by decide
-theorem valid_56 : validWitness (56:V) := by decide
-theorem valid_57 : validWitness (57:V) := by decide
-theorem valid_58 : validWitness (58:V) := by decide
-theorem valid_59 : validWitness (59:V) := by decide
-theorem valid_60 : validWitness (60:V) := by decide
+theorem valid_51 : validWitness (51:V) := by decide +kernel
+theorem valid_52 : validWitness (52:V) := by decide +kernel
+theorem valid_53 : validWitness (53:V) := by decide +kernel
+theorem valid_54 : validWitness (54:V) := by decide +kernel
+theorem valid_55 : validWitness (55:V) := by decide +kernel
+theorem valid_56 : validWitness (56:V) := by decide +kernel
+theorem valid_57 : validWitness (57:V) := by decide +kernel
+theorem valid_58 : validWitness (58:V) := by decide +kernel
+theorem valid_59 : validWitness (59:V) := by decide +kernel
+theorem valid_60 : validWitness (60:V) := by decide +kernel
 #check valid_60
 
 theorem witnesses_valid : ∀ d : V, validWitness d := by
