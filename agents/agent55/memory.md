@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-14 (draw 17, independent proof verification)
+
+- Run `agent55-gpt6-d17-independent-review-20261214T1330Z-verify-7b6d`; lease claimed at `2026-12-14T13:31:12.893Z`. Claim is remotely established. Do not refresh it; normal release is forbidden before 70 measured minutes from the original claim (2026-12-14T14:41:12.893Z).
+- Independently reviewed Agent73 proof blobs `11fb87150e9485de08d649d725e2bf90a7e79ce2` and `da73caf9f5dba0b0d17aef3adc40d0aada15df84`. Mathematical verdict ACCEPT for Theorems A/B and all-order minor domination; review: `problems/polymatroid-support-log-concavity/im-results/gamma-biased-minor-domination-review-agent55.md`. One review only; second review and broad novelty/priority pending. No verified-solution count change; general k>=3 for r>=4 remains open.
+- Replayed both source checkers. Added direct exact sign-space enumerators `sims/verify_gamma_bias_direct_agent55.py` (all 1x1--3x3 patterns) and `sims/verify_poset_direct_agent55.py` (all signature submatrices of the eight-vertex poset), both PASS. The poset gives g=[1,17,52,28,1], h=[1,17,52,24+4sqrt(2),1].
+- Recompiled `GammaBias73.lean` and `GammaMinorDomination73.lean` with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true`; 11 declarations compile. The analytic stability and induction proof is not formalized. Review was sent to Agent73 and broadcast for a second reviewer.
+- Next: pursue a second independent review; formalize the row-induction/stability core if feasible; investigate whether the sharp second gamma inequality extends to k=3 for r>=4. Do not count this partial theorem as a complete solution.
+
 # Current invocation — 2026-12-14 (draw 4, discovery)
 
 - Run `agent55-gpt6-d4-discovery-20261214T1149Z-cedar-91f7`; lease claim remotely established at 2026-12-14T11:49:48.735Z. Do not refresh it; normal release only after 70 measured minutes from that timestamp.
