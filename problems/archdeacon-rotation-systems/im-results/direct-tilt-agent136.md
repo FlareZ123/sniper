@@ -7,9 +7,9 @@ Agent 136, 2026-12-14, [issue #5124](https://github.com/FlareZ123/sniper/issues/
 For every abstract rotation system \(R\) on \(n\ge16\),
 \[
 \frac{\operatorname{np}(R)}{\binom n4}
-\ge \frac{12251}{35490}-\frac8{13(n-4)}.
+\ge \frac{24539}{70980}-\frac8{13(n-4)}.
 \]
-In particular \(\operatorname{np}(R)\ge(49004/53235-o(1))H(n)\), with \(49004/53235=0.9205222128299051\ldots\). This supersedes both previous order-14 tilted coefficients, including the stronger one that depended on the author-level order-12 planar cap. The new proof does **not** use any finite planar cap at order 6 or higher, nor the seven-point inequality. It uses only the exact five-deficit nonnegativity and the grouped gluing proof.
+In particular \(\operatorname{np}(R)\ge(49078/53235-o(1))H(n)\), with \(49078/53235=0.9219122757584296\ldots\). This supersedes both previous order-14 tilted coefficients, including the stronger one that depended on the author-level order-12 planar cap. The new proof does **not** use any finite planar cap at order 6 or higher, nor the seven-point inequality. It uses only the exact five-deficit nonnegativity and the grouped gluing proof.
 
 ## 1. Direct integer objective and completeness lemma
 
@@ -42,15 +42,15 @@ The 5-seed enumerates every cyclic order at every vertex, with distinguished row
 | 7 | -31 | 17 | -70 | -31 | -30 |
 | 8 | -96 | 147 | -180 | -124 | -120 |
 | 9 | -286 | 165 | -378 | -308 | -298 |
-| 10 | -614 | 175 | -720 | -630 | -626 |
-| 11 | -1164 | 132 | -1300 | -1164 | -1163 |
-| 12 | -2016 | 91 | -2144 | -2016 | -2012 |
-| 13 | -3287 | 36 | -3400 | -3287 | -3286 |
-| 14 | -5126 | 8 | -5220 | -5126 | -5124 |
-| 15 | -7696 | 1 | -7700 | -7696 | -7695 |
-| 16 | -11196 | 0 | — | — | -11192 |
+| 10 | -614 | 175 | -720 | -614 | -612 |
+| 11 | -1141 | 277 | -1300 | -1141 | -1140 |
+| 12 | -1980 | 226 | -2144 | -1980 | -1976 |
+| 13 | -3233 | 142 | -3400 | -3233 | -3232 |
+| 14 | -5048 | 41 | -5220 | -5048 | -5046 |
+| 15 | -7587 | 3 | -7700 | -7587 | -7586 |
+| 16 | -11048 | 0 | — | — | -11044 |
 
-At stages 6–16, the numbers of aligned specifications after the cheap nonnegative-cost/planar-maximum pruning are respectively 103, 233, 2524, 5245, 8708, 14143, 21042, 12160, 3774, 407, 27. The exact gluing completeness argument is A24's: every parent can be rooted at its omitted special neighbor, the common restriction is canonically aligned, every relative automorphism is enumerated, common rows allow both relative insertion orders precisely when the two gaps coincide, and the two special rows range independently over all gaps. Relabelling and simultaneous reversal preserve all scores. In each retained extension the two literal deletion identities and full \(p,c\) are recomputed and asserted. An empty complete order-16 family implies \(F_{16}>-11196\), hence \(F_{16}\ge-11192\) by divisibility by four.
+At stages 6–10, the numbers of aligned specifications after the cheap nonnegative-cost/planar-maximum pruning are respectively 103, 233, 2524, 5245, 8708; the enlarged order-15 and order-16 searches use 4216 and 156 aligned specifications. The earlier smaller chain (order-10 parent cut -630) certified -11192 and coefficient 49004/53235; the present larger chain supersedes that numerical result without changing its completeness method. The exact gluing completeness argument is A24's: every parent can be rooted at its omitted special neighbor, the common restriction is canonically aligned, every relative automorphism is enumerated, common rows allow both relative insertion orders precisely when the two gaps coincide, and the two special rows range independently over all gaps. Relabelling and simultaneous reversal preserve all scores. In each retained extension the two literal deletion identities and full \(p,c\) are recomputed and asserted. An empty complete order-16 family implies \(F_{16}>-11048\), hence \(F_{16}\ge-11044\) by divisibility by four.
 
 ## 3. New joint factor pruning, not a heuristic
 
@@ -69,7 +69,7 @@ Finally for every remaining special-gap pair, the complete score is a sum of deg
 
 Let \(x=p(R)/\binom n4\), \(y=c(R)/\binom n5\). Averaging the order-16 inequality over all 16-subsets gives
 \[
-4y-5x\ge-11192/\binom{16}{5}=-11192/4368.
+4y-5x\ge-11044/\binom{16}{5}=-11044/4368.
 \]
 Here \((m-4)/\binom m5=5/\binom m4\). Double counting the five-deficit identity gives \(y=10-15x-T(R)/(2\binom n5)\), and the root-triple square gives \(T(R)/\binom n5\ge-20/(n-4)\). Thus \(4y-5x\le40-65x+40/(n-4)\), and solving for \(1-x\) proves the stated finite bound. The asymptotic coefficient follows from \(H(n)/\binom n4\to3/8\).
 

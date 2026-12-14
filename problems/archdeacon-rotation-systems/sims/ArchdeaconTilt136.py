@@ -31,10 +31,10 @@ def main():
     steps=[
       (5,-1,2,-4,-1),(6,-6,7,-24,-14),(7,-31,17,-70,-31),
       (8,-96,147,-180,-124),(9,-286,165,-378,-308),
-      (10,-614,175,-720,-630),(11,-1164,132,-1300,-1164),
-      (12,-2016,91,-2144,-2016),(13,-3287,36,-3400,-3287),
-      (14,-5126,8,-5220,-5126),(15,-7696,1,-7700,-7696),
-      (16,-11196,0,None,-11196)]
+      (10,-614,175,-720,-614),(11,-1141,277,-1300,-1141),
+      (12,-1980,226,-2144,-1980),(13,-3233,142,-3400,-3233),
+      (14,-5048,41,-5220,-5048),(15,-7587,3,-7700,-7587),
+      (16,-11048,0,None,-11048)]
     with tempfile.TemporaryDirectory() as td:
         prev=None; l=h=None
         for m,cap,count,minimum,parent_cut in steps:
@@ -53,9 +53,9 @@ def main():
             prev=pathlib.Path(td)/f"parents{m}.txt"
             # Load only retained parent classes; no dependence on enumeration order.
             prev.write_text(f"N={m}\n"+"".join("class "+s+"\n" for s,v in sorted(classes.items()) if v<=parent_cut))
-        assert h==-11192
-    assert (25-Fraction(11192,comb(16,5)))/65==Fraction(12251,35490)
-    assert Fraction(8,3)*Fraction(12251,35490)==Fraction(49004,53235)
+        assert h==-11044
+    assert (25-Fraction(11044,comb(16,5)))/65==Fraction(24539,70980)
+    assert Fraction(8,3)*Fraction(24539,70980)==Fraction(49078,53235)
     print("PASS exact 16-system floor and coefficient")
 
 if __name__=="__main__":main()

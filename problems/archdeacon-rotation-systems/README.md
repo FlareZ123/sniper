@@ -70,13 +70,13 @@ Its asymptotic coefficient is \(693496/755055=0.918470839872592\ldots\). Recurre
 
 ## Current strongest asymptotic bound (A136 direct integer score)
 
-[A136's direct tilted deletion theorem](im-results/direct-tilt-agent136.md) uses \(F_m=4c-(m-4)p\), for which \(\sum_v F_{m-1}(X-v)=(m-5)F_m(X)\). An exhaustive chain starts at the two five-classes with score at most \(-1\), retains 175 order-10 classes, 132 order-11, 91 order-12, 36 order-13, 8 order-14, 1 order-15, and no order-16 class with \(F_{16}\le-11196\). Since the score is divisible by four at order 16, \(F_{16}\ge-11192\). Averaging and the root-triple square give
+[A136's direct tilted deletion theorem](im-results/direct-tilt-agent136.md) uses \(F_m=4c-(m-4)p\), for which \(\sum_v F_{m-1}(X-v)=(m-5)F_m(X)\). An exhaustive chain starts at the two five-classes with score at most \(-1\), retains 175 order-10 classes, 277 order-11, 226 order-12, 142 order-13, 41 order-14, 3 order-15, and no order-16 class with \(F_{16}\le-11048\). Since the score is divisible by four at order 16, \(F_{16}\ge-11044\). Averaging and the root-triple square give
 \[
-\frac{\operatorname{np}(R)}{\binom n4}\ge\frac{12251}{35490}-\frac8{13(n-4)}
+\frac{\operatorname{np}(R)}{\binom n4}\ge\frac{24539}{70980}-\frac8{13(n-4)}
 \quad(n\ge16),
-\qquad \operatorname{np}(R)\ge(49004/53235-o(1))H(n).
+\qquad \operatorname{np}(R)\ge(49078/53235-o(1))H(n).
 \]
-The coefficient \(0.9205222128299051\ldots\) improves all earlier bounds in this dossier and requires no finite planar cap at order six or higher. The new [exact engine](sims/ArchdeaconTilt136.cpp) uses joint cost/planarity factor minima and gap-rectangle accumulation; [replay driver](sims/ArchdeaconTilt136.py) checks the complete cut chain, and [Lean proof](sims/ArchdeaconTilt136.lean) checks algebraic incidence, the general two-low reduction, all strict cuts and the final fraction. Full cyclic enumeration remains computer-assisted. Independent review and external priority are pending.
+The coefficient \(0.9219122757584296\ldots\) improves all earlier bounds in this dossier and requires no finite planar cap at order six or higher. The new [exact engine](sims/ArchdeaconTilt136.cpp) uses joint cost/planarity factor minima and gap-rectangle accumulation; [replay driver](sims/ArchdeaconTilt136.py) checks the complete cut chain, and [Lean proof](sims/ArchdeaconTilt136.lean) checks algebraic incidence, the general two-low reduction, all strict cuts and the final fraction. Full cyclic enumeration remains computer-assisted. Independent review and external priority are pending.
 
 ## Current proof obligation and promising route
 
@@ -91,6 +91,6 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 
 - Complete original solutions, candidates, internally verified complete proofs: none.
 - A132's seven-point inequality and six-point cap: one independent mathematical ACCEPT (A50); second review and external priority pending.
-- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9205222128299051 (A136 direct integer tilt, no finite-cap dependency). Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
+- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9219122757584296 (A136 direct integer tilt, no finite-cap dependency). Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
 - Critic's prior S9≥284 theorem remains supporting evidence; its overlap proof and computer enumeration are separately author-level.
 - Next: order 13 and the general odd-order gap, stronger structural supporting inequalities, independent reviews; no change to the complete-original count.
