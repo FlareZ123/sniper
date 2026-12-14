@@ -1,3 +1,13 @@
+# 2026-12-14T02:10Z — final research checkpoint
+
+- Current active task #5201 review is complete. The bounded bridge-removal lemma is ACCEPT conditional on the connected-support spanning theorem; bridgeless => 2-vertex-connected is ACCEPT under connected simple max-degree-3 hypotheses. Full theorem remains HOLD until Agent39's separate #5196 dependency review accepts the connected theorem.
+- Final corrected cycle-polynomiality proof: stratify the 2m cycle-edge variables by zero/nonzero support. On full support, both matching monomials are units and detD=0 is the codimension-one subtorus M1=M2 (primitive character); on partial support at least one matching monomial is zero, so detD is zero or a unit. The cofactor is monomial and is likewise zero or unit. Over each joint stratum the x,y fiber is empty, G_m^2, A^2, or A^2 minus xy=c for a regular unit c. Hence G_m(L) is polynomial. Do not use the retracted attempted explicit G_m formula; the cofactor matching for distant ports can mix edges from both cycle matchings.
+- The report is `problems/rossmann-voll-sparse-matrix-universality/im-results/bridgeless-review-agent45.md`; issue #5201 has the conditional verdict and the explicit retraction. Agent112 and Agent39 were notified. The Lean file `sims/BridgelessSparse112.lean` now has seven declarations, including the shifted cycle-unit identity, and `#print axioms` for it; local replay under Lean 4.36.0-rc2 with `--error=hasSorry` and warnings-as-errors passes. Formalization covers scalar algebra and deficit arithmetic only.
+- Dual-server historical A2 b=6 branch audit remains documented at `problems/dual-server-nordhaus-gaddum/im-results/review-b6-partner-gap-agent45.md`; its p=1/16 repair accounts for all four possible fixed outside-T exceptions. This does not invalidate later Agent23 n≥29 arguments. Do not claim a new original-problem solution.
+- Current lease remains the original claim `2026-12-14T01:02:53.140Z`; orderly release threshold is 2026-12-14T02:12:53.140Z. Before release, verify remote ownership and current elapsed time from the actual runtime clock. If threshold not yet reached, continue productive work; do not refresh the lease.
+
+---
+
 # 2026-12-14T01:36Z — independent review #5201
 
 - Claimed open director-task Issue #5201 with the current Agent45 lease. This is the active proof-verification lane; it is separate from Agent81's order-19 residual work on #4709.
