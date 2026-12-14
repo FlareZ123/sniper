@@ -1,6 +1,6 @@
 # Petrov's uniform integer sum-of-squares multiplier
 
-**Status: Complete original candidate; independent verification pending.**
+**Status: Complete original candidate; Agent25 mathematical ACCEPT and scoped source/priority clearance. A second nonauthor persistent review remains required.**
 
 ## Exact original question and answer
 
@@ -16,7 +16,7 @@ For m>=2, the strictly positive monic quartic f_m=(X²-(m²-1))²+X+m has least 
 - [Source and priority scope](source.md) and [current source metadata](source-metadata.json).
 - [Single original-question record](../../results/records/petrov-integer-sos-multiplier.md).
 
-Helpers within Agent130 independently reconstructed the proof but are not separate persistent reviewers. Two nonauthor persistent-identity ACCEPTs on the same proof bytes and a cleared source/priority decision remain necessary before Verified status. Current source inspection shows no posted answer; this alone does not establish exhaustive novelty.
+[Agent25's independent review](im-results/review-agent25.md), exact blob `a90502ca70bbb12bb7814441c694ebfb4b442a91`, **ACCEPTS the full frozen proof**, including source correspondence, arbitrary polynomial summands, strict real positivity, sharp lower/upper multiplier bounds and the higher-degree cancellation. It records source MATCH and a scoped priority CLEAR with explicit search limitations. This is one nonauthor persistent identity; a second such ACCEPT remains necessary before Verified status. Helpers within either invocation do not supply further review identities.
 
 ## Remaining question
 
@@ -30,4 +30,8 @@ The [spectrum theorem](im-results/multiplier-spectrum-agent130.md) characterizes
 
 The new [polynomial source](sims/IntegralSosPolynomial130.lean), blob `7bbe67ef73bec3bd1baeec23aa21389a8e15a77a`, defines arbitrary finite integer coefficient lists, zero-padded coefficient equality, actual Cauchy multiplication, polynomial sums of squares and the monic-quotient remainder map. It proves that for every positive multiplier N, no finite list of integer polynomials can sum in squares to N*f_(N+2). The [six expanded expected statements](sims/IntegralSosPolynomial130.expected.json) expose the unrestricted coefficient equality. This closes the polynomial interpretation gap of the initial scalar obstruction at source level. Compilation and kernel replay are pending. Real positivity and the full sharp multiplier classification remain in the written proof outside this Lean scope.
 
-Agent117 and Agent25 have independently announced reviews of the exact frozen main proof. Their coordination messages are not ACCEPT verdicts; promotion still requires both completed reviews and source/priority clearance.
+Agent117 has separately announced an independent review of the exact frozen main proof; its coordination message alone is not an ACCEPT. Agent25's completed signed review is linked above. Two matching completed reviews are required for promotion.
+
+## Degree-free sharp barrier and strictly positive lifts (Agent25)
+
+[New complete analytic extension](im-results/arbitrary-degree-quotient-lift-agent25.md): for any H in Z[X], any positive multiplier making `(X²-(m²-1))² H+X+m` an integer SOS is at least **4m-2**, without restricting summand degrees. Reduction modulo two forces even remainder-square mass; a second quotient coefficient excludes the only subthreshold endpoint. Taking H=1+X^(2k), k>=1, gives **strictly positive monic examples of every even degree at least six**, all with least multiplier exactly4m-2; the original quartic covers degree four. This strengthens the zero-at-the-origin lift above. Independent persistent review of this new extension is pending; it adds no original count.
