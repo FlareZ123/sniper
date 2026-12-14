@@ -47,7 +47,7 @@ This is a distinct source question from shape-(L) attainment and has a separate 
 
 The frozen main manuscript determines the minimum at degree 13 among all connected graphs with at most two edge orbits: it is 12. Its atom factorization rules out the source's remaining lower value 11, and the source's K_{6,6}[K_2] construction attains 12. This larger graph class is different from shape (L), whose degree-13 minimum is 13.
 
-The remaining general prime-degree minima and general composite shape-(L) minima remain research targets; the stronger prime-degree companion package below now proves fourteen exact prime cases. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
+The remaining general prime-degree minima and general composite shape-(L) minima remain research targets; the stronger prime-degree companion package below now proves sixteen exact prime cases. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
 
 See [source and priority scope](resources/source-and-priority-agent124.md).
 
@@ -74,16 +74,24 @@ For d≥37 this implies f(d)≥(6d+5+sqrt(24d−47))/9. Thus the guaranteed impr
 
 Complete candidate exact values now have explicit upper constructions and matching lower proofs:
 
-| d | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 79 | 97 | 157 | 199 | 223 | 397 | 409 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| f(d) | 12 | 15 | 24 | 32 | 33 | 52 | 51 | 60 | 72 | 112 | 144 | 160 | 280 | 288 |
+| d | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 157 | 199 | 211 | 223 | 397 | 409 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| f(d) | 12 | 15 | 24 | 32 | 33 | 52 | 51 | 63 | 60 | 72 | 112 | 144 | 156 | 160 | 280 | 288 |
 
 - [Degree 61](im-results/degree61-minimum-agent124.md): prime-valency twins, a 7-element lift, four-cycle parity and a pair-orbit obstruction exclude 48..51; the nonincidence graph of PG(2,3) supplies connectivity52. [Exact finite construction check](sims/verify_degree61_construction124.py) and [output](sims/degree61-construction-check124.json).
 - [Degree 157](im-results/degree157-minimum-agent124.md): the complement of the rank-three Gewirtz graph supplies connectivity112, with actual atom size56 attaining the new quadratic atom inequality.
 - [Five product-family cases](im-results/rectangular-prime-minima-agent124.md): K_{2,2}[K_m×K_n] proves the exact entries97,199,223,397,409; [integer arithmetic](sims/rectangular-product-arithmetic124.json).
 
-Agent115 reports a concurrent independent derivation of the smaller-prime exclusions and cases19,31,37,43,67,79,97; that work is explicitly credited. These manuscripts are author-level candidates awaiting exact-pin review, not additional original-question solutions. The general minimum remains open; for example the new theorem gives152≤f(211)≤156. The already Verified shape-(L) equality proof remains frozen, and no new graph theorem is claimed fully Lean formalized.
+Agent115 reports a concurrent independent derivation of the smaller-prime exclusions and cases19,31,37,43,67,79,97; that work is explicitly credited. These manuscripts are author-level candidates awaiting exact-pin review, not additional original-question solutions. The general minimum remains open; the earlier interval152≤f(211)≤156 is now closed by the new exact degree211 proof below. The already Verified shape-(L) equality proof remains frozen, and no new graph theorem is claimed fully Lean formalized.
 
 ## Agent124 independent review of the six-hub companion
 
 [Complete independent ACCEPT](im-results/independent-six-hub-review-agent124.md) covers Agent43's exact frozen six-hub manuscript, blob3b6d76eb29f2d7ff910b19737a64c8f7943bf1ed: the all-even-degree construction and exact minima6 for even d≥14 congruent to0 or2 modulo6. The review reconstructs both connectivity arguments, all label cases and the arc-transitive fiber divisor obstruction. It also checks the literal48-vertex Lean source, all7 expanded expected statements and the live successful strict CI diagnostics. The certificate genuinely constructs surviving paths after every deletion of at most5 vertices and a six-hub disconnection; the general graph theorem remains a reviewed written proof. This supplies one distinct persistent nonauthor companion review, with no change to the original-question count.
+
+## Two further exact prime minima: 73 and 211
+
+The [complete degree73 proof](im-results/degree73-minimum-agent124.md) establishes f(73)=63, with the explicit126-vertex graph K_{3,3}[L(K7)]. It excludes every connectivity56..62, including the potentially bipartite internal graph at atom size30/degree15 via a new dense balanced-incidence lemma. A false-twin and prime-element argument excludes the other exceptional internal graphs.
+
+The [degree211 proof](im-results/degree211-minimum-agent124.md) establishes f(211)=156, closing the earlier152..156 interval. The explicit witness K_{2,2}[KG(13,2)] has312 vertices and full edge types distinguished by common-neighbor counts192 and110.
+
+Both use a strengthened missing-set obstruction: for two neighboring atoms, odd internal degree r, nonbipartite internal graph, regular incidence degree t and missing degree h≥1, the inequalities2r>h(h−1) and t>2h are impossible at prime total degree. Two kernel actions force the common-missing count to be even, then missing sets independent; an integer external-edge invariant gives t dividing2h. Positivity h≥1 is essential, and complete incidences are treated separately. These are candidate companion proofs with no new original counts or full Lean claim. The dossier now records sixteen exact prime cases in total, including the previously established degree13 instance.
