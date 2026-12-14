@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "order": 72,
+  "least_denominator": "20711697897040605",
+  "full_continuant": 274365,
+  "prefix_continuant": 4222,
+  "gcd_lcd_prefix": 1,
+  "twice_lcd_mod_prefix": 3058,
+  "squared_norm": "11405151827998036/6903899299013535",
+  "support_vertices_reached": 144,
+  "one_entry_minimality": "2342376780835529/20711697897040605",
+  "scope": "Independent exact literal certificate replay; all-permutation bound follows from the verified nonnegative additive extension and unit margins."
+}
