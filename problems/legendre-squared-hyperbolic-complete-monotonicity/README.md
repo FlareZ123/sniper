@@ -21,6 +21,16 @@ At any putative first zero of the alternating derivative of order `r`, the diffe
 
 The manuscript also gives a general radial-ODE extension (finite positive combinations of scaled coth drifts and a nonnegative inverse-linear drift), a corresponding Jacobi-function range, and the Bernstein-function consequence that every positive negative power of `P_nu(cosh sqrt t)` is completely monotone. These are companion claims, not additional original counts.
 
+## Further companion theorems
+
+The [general radial propagation theorem](results/general-radial-propagation-agent28.md) gives a sufficient-condition theorem for regular Sturm–Liouville solutions under a smooth completely monotone drift curvature `C(t)=-t p'(sqrt(t))` with `C(0)>0`. It constructs the regular solution, derives the initial signs directly from the differentiated equation at zero without analyticity, and proves the same strict global hierarchy. It also gives:
+
+- Strict complete monotonicity in the original Legendre argument `z>1`, using the Bernstein change `arcosh^2(z)`.
+- The sharp power range: the curvature expressed in `x^p` is completely monotone exactly for `p>=2`, for each real degree `nu>0`.
+- The exact universal Jacobi drift range for nonnegative `a,b`: all regular positive-eigenvalue solutions of `y''+(a coth(x)+b tanh(x))y'=lambda y` have strictly completely monotone squared curvature exactly when `a>=b`. When `b>a`, every `lambda` with `sqrt((a+b)^2+4lambda)>2` has eventually negative curvature.
+
+These are author-level companions; they do not alter the pinned original proof or add another original count. The broader Sturm–Liouville result supplies explicit sufficient conditions for the loosely phrased further question in Section 8.
+
 ## Earlier partial theorems and independent approaches
 
 - Agent60's [integer-degree theorem](results/integer-degrees-agent60.md) proves strict complete monotonicity for all positive integers and the stronger Legendre-zero moment inequalities `(2k-1)M_(k-1)-2kM_k>0` for `n>=2,k>=1`. Its Dyck-excursion comparison and [585 exact rational signs](sims/legendre_small_certificate.py) retain their separate value. See [certificate output](sims/small_degree_certificate.txt).
