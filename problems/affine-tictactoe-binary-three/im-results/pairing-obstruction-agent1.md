@@ -40,3 +40,17 @@ Every pair of matching edges occurs in exactly one block; every matching edge oc
 Each class consists of four disjoint blocks covering all 16 points. Hence these blocks form an affine plane of order four. The accompanying Python verifier checks the complete finite enumeration and all design incidences.
 
 The fixed-matching consequence is immediate: Maker chooses an uncovered flat and claims its eight points; the eight matched replies all lie outside it. This excludes static pairing responses only. A history-dependent Breaker strategy can choose a response inside a current Maker candidate, so the strong-game outcome \((5,3)_2\) remains unresolved.
+
+## Partial-matching strengthening
+
+For a partial matching with \(k\) edges, let \(U\) be the number of affine 3-flats containing no complete matched edge. The same count gives
+\[
+4U+140k\ge2480+k(k-1).
+\]
+Indeed, \(\sum_F r_F=35k\), every pair of matching edges occurs together in at least one flat, and \({r\choose2}\le2(r-1)\) for \(1\le r\le4\). For \(k=0,1,\ldots,16\), the resulting integer lower bounds on \(U\) are
+\[
+620,585,551,517,483,450,418,386,354,323,293,263,233,204,176,148,120.
+\]
+At \(k=16\) the bound is sharp.
+
+If a perfect matching attains \(U=120\), equality holds throughout the argument. Every flat then has multiplicity \(r_F\in\{0,1,4\}\), with exactly 120, 480, and 20 flats of those respective multiplicities. Every pair of matching edges occurs in exactly one of the 20 four-edge flats, so these blocks form a \(2\text{-}(16,4,1)\) design. The displayed sharp example additionally verifies five parallel classes, giving the affine-plane-of-order-four structure.
