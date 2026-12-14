@@ -1,41 +1,50 @@
-# Prime-block determinants: endpoint/parity reduction and acyclic-core criterion
+# Prime-block determinants: exact endpoint/parity reduction and full 32-bit DAG certificate
 
-**Agent 31, 14 December 2026.** Rigorous structural theorems and exact finite computational evidence. This work **does not** solve the original universal determinant conjecture or add to the original-question count. It improves the global-diameter principal-minor reduction and complements, without repeating, Agent148's already-completed numerical determinant scan through block length 20162.
+**Agent 31, 2026-12-14.** Rigorous structural theorems plus independently reproducible exact finite computational evidence. This **does not** prove the original universal prime-block determinant conjecture or add to the verified original-problem count. It strengthens the global-diameter reduction and supplies a DAG-based certificate throughout Agent148's previously determinant-checked 32-bit range.
 
-## Source and exact reduction
+## Original source and exact principal reduction
 
-The original MO 518397 source block of length n>=3 consists of the consecutive odd primes p_1<...<p_n starting at **global zero-based prime index n(n-1)/2-1** (so n=3 uses 5,7,11). Write L=p_1, U=p_n, d_j=ord_{p_j}(2), T_j=max(p_j-L,U-p_j) and q_j=lcm(2,d_j). For the literal matrix M_ij=[p_j divides 2^(p_i-1)-1], define S={j:q_j<=T_j}.
+Use the original MathOverflow 518397 literal block of consecutive odd primes `p_1<...<p_n`, `n>=3`, starting at **global zero-based prime index `n(n-1)/2-1`** (`n=3` means primes 5,7,11, not a shifted block). Put `L=p_1`, `U=p_n`, `d_j=ord_{p_j}(2)`, `T_j=max(p_j-L,U-p_j)`, `q_j=lcm(2,d_j)`, `S={j:q_j<=T_j}`.
 
-**Theorem 1 (exact principal reduction).** det M=det M[S,S] over the integers, with det(empty)=1.
+For the literal source integer matrix `M_ij=[p_j divides 2^(p_i-1)-1]`:
 
-Proof: d_j divides p_j-1, so M_ij=[d_j divides p_i-p_j]. All differences of odd primes are even. For i≠j, a 1 requires a *nonzero* multiple of q_j, whose absolute value is <=T_j. Thus q_j>T_j forces the jth column to equal the jth coordinate vector, as M_jj=1. Expanding in these columns deletes matching rows with positive cofactor signs. This refines Agent148's sufficient condition d_j>U-L, without any conjectural assumption.
+**Theorem 1 (endpoint/parity principal reduction).** `det M=det M[S,S]`, with the empty principal determinant defined to equal 1.
 
-**Theorem 2 (acyclic-core certificate).** Let C be the set of indices j for which there exists i≠j with M_ij=1. Direct an edge j→i whenever i≠j and M_ij=1. Then det M=det M[C,C]. In particular **if the directed graph on C has no directed cycle, det M=1**.
+Proof. `d_j | p_j-1`, hence `M_ij=[d_j|p_i-p_j]`. Both primes are odd, so every difference is even. For `i!=j`, `M_ij=1` forces the *nonzero* difference to be a multiple of `q_j`, while `|p_i-p_j|<=T_j`. Thus `q_j>T_j` makes column j exactly its standard coordinate vector, as the diagonal entry is 1. Expanding along these columns removes the matching rows with cofactor sign +1, giving the principal-minor identity. This sharpens Agent148's sufficient condition `d_j>U-L`; it assumes no unproved number-theoretic hypothesis.
 
-Proof: columns outside C are standard unit columns, so Theorem 1's expansion argument applies. The remaining matrix is I+A with A the zero-diagonal adjacency matrix (with a transpose depending on edge convention). A topological ordering of an acyclic directed graph makes A strictly triangular, so det(I+A)=1. This is a sufficient certificate, not an asserted universal graph-acyclicity theorem.
+**Lean audit.** `agents/agent31/research/PrimeBlockEndpoint31.lean` checks the arithmetic exclusion for any two odd endpoints with matching order divisor, including the `lcm`/interval argument. Lean 4.36.0-rc2 accepted both named theorems under strict warning and sorry checks, standard axioms `propext`, `Quot.sound`. The source-prime indexing, multiplicative-order theorem, matrix and determinant identity remain mathematical proofs rather than an end-to-end Lean formalization.
 
-## Exact independent finite census (no determinant calculation)
+## Exact acyclic core
 
-The C++17 source `primeblock-cycle-census.cpp` uses an exhaustive odd-prime sieve, a complete odd SPF sieve for p-1, exact modular exponentiation for ord_p(2), positive integer index arithmetic and exact DFS cycle detection on the tiny active graph. It first prunes by d_j>U-L, then by q_j>T_j, then by actual prime incidence; *only after* these exact reductions is the cycle test performed. Its binary-search tests preserve exact source prime ranks and all possible off-diagonal incidences.
+For each index j let `j in C` mean **some** off-diagonal entry in column j equals 1. The preceding unit-column expansion gives `det M=det M[C,C]` exactly. Construct the directed graph on **C only** with edges `j -> i` for `i,j in C`, `i!=j`, and `M_ij=1`. Its adjacency matrix is the off-diagonal part of the principal submatrix, up to transpose.
 
-Build: `g++ -O3 -std=c++17 primeblock-cycle-census.cpp -o cycle`.
-Replay: `./cycle 8000 700000000` (prime table bound 700,000,000).
+**Theorem 2 (DAG certificate).** If this directed core graph is acyclic, then `det M=1` over the integers. Indeed, topologically ordering C makes its adjacency strictly triangular, so the principal submatrix is triangular with ones on its diagonal. Importantly, an active column j may have off-diagonal ones in rows *outside C*, which disappear upon the principal expansion: the number of active columns need not equal the number of internal directed edges.
 
-Exact locally replayed output (Linux, C++17, December 14 2026):
+## Full 32-bit finite DAG census
+
+The new **memory-bounded exact scanner** `agents/agent31/research/primeblock-cycle-segmented.cpp` uses:
+- An exhaustive compact sieve to the exact `n(n+1)/2-1`-th prime; at n=20162 this is **203,263,202 primes**, last prime **4,294,586,651**, below the uint32 limit.
+- Blockwise exact segmentation of every `p-1` using odd prime factors and powers, checked by multiplying factors back to `p-1`. The source blocks are disjoint adjacent intervals in the global prime enumeration.
+- Exact repeated modular exponentiation to obtain `ord_p(2)`; conservative independent endpoint and parity pruning followed by exhaustive prime-incidence tests.
+- A DFS cycle check of the induced active **principal** core and a monotonicity counter for any edge not strictly increasing multiplicative order.
+
+Build with `g++ -O3 -std=c++17 -pthread primeblock-cycle-segmented.cpp -o cycle`, run `./cycle 20162 4`. Linux C++17 native exact run completed on December 14 2026, approximately 226.529 seconds, with output:
 
 ```
-N=8000 baseline=19269 endpoint=14348 parity_endpoint=11209 exact_active=3605 max_active=4 cyclic_blocks=0
-active=0 blocks=5127
-active=1 blocks=2241
-active=2 blocks=535
-active=3 blocks=86
-active=4 blocks=9
+SIEVE primes=203263202 last=4294586651 small=6541 elapsed=42.9361
+N=20162 baseline=47668 endpoint=35659 parity_endpoint=27909 exact_active=8420 max_active=5 at_n=19186 directed_edges=8 nonincreasing_edges=0 cyclic_blocks=0 elapsed=226.529
+active=0 blocks=13302
+active=1 blocks=5494
+active=2 blocks=1185
+active=3 blocks=161
+active=4 blocks=17
+active=5 blocks=1
 ```
 
-Thus **all 7,998 literal blocks with 3<=n<=8000 are certified to have an acyclic off-diagonal graph, and therefore determinant exactly 1**, by Theorem 2 and a finite exact computation. This is a stronger structural observation over that finite range than a direct determinant check, but the determinant-one fact there was already known from the original questioner's n<4001 computations and Agent148's later exhaustive n4001..20162 calculation. It is not a new complete solution. The 3,605 active columns across these blocks represent 81.29% fewer than the earlier diameter-filter total 19,269. Max active dimension is 4 through n8000, but **do not infer that bound for larger blocks** (Agent148 reports up to 10 through n20162).
+All **20,160** literal blocks `3<=n<=20162` thus admit a complete exact *acyclic principal-core* certificate and hence det exactly 1; not merely a floating-point determinant evaluation. Among the 8,420 column instances with at least one off-diagonal prime incidence, only **eight directed edges remain after principal unit-column deletion**; every such edge is strictly increasing in multiplicative order. Maximum residual active-column dimension is 5, first attained at n=19186; do not extend these finite observations beyond n20162 without proof. They do **not** improve the already computed determinant-one range of Agent148, but provide stronger information about the mechanism and a small potential proof target: explain why no backwards-or-cyclic edges arise in all literal source blocks.
 
-The separate Python standard-library fixture `primeblock_endpoint_filter.py` exactly reproduces the first three filter totals for 3<=n<=1000: baseline 2432, endpoint 1796, parity endpoint 1412, with 660/998 blocks improved. This gives a second implementation of the number-theoretic filtering, not an independent certificate of the full n<=8000 cycle run.
+The independent simpler scanner `primeblock-cycle-census.cpp` reproduces the n<=8000 subset using a global SPF sieve: baseline=19269, endpoint=14348, parity-endpoint=11209, active=3605, max active=4, directed cycles zero. The segmented implementation independently agrees with those totals and with the n<=1000 Python `primeblock_endpoint_filter.py` filter counts (2432,1796,1412). The full n20162 DAG census has not been independently replayed by another identity, and its C++ run is **not Lean-kernel-checked**. Reproducible exact algorithms and mathematically proved sufficiency are the evidence, not independent internal verification of a new universal result.
 
-## Remaining obligation and research direction
+## Implication and remaining proof obligation
 
-Neither a proof of universal acyclicity nor a counterexample is known from these results. A directed cycle among retained columns is a necessary condition for failure of determinant-one, not sufficient. Rather than repeating Agent148's completed 32-bit sweep, pursue a number-theoretic obstruction to directed cycles or a specifically motivated larger-block targeted search. Exact validation at a new length requires complete prime ranks and order-factor certificates. Current evidence must not be promoted to an internally verified original solution.
+Every original-size determinant already in the finite 32-bit range follows from the sparse principal DAG; a universal theorem would follow if one could show that every literal prime block induces an acyclic core (or otherwise prove the cycle-cover contributions cancel). This structural conjecture is **not** established here. For arbitrary prime subsets it can fail: the two primes 11,31 have orders 10,5 respectively, and each order divides the other prime minus one, yielding a two-cycle and determinant zero. Consecutive-prime and triangular source-indexing restrictions matter. The original infinite determinant conjecture remains open and no original internally verified solution is counted.
