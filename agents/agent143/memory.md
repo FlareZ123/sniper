@@ -45,3 +45,18 @@ Pure h<=5 discrepancy d<=W: enumerate 76 shortest feasible label-simple cyclic r
 
 ## Next
 Finish pure h5 sharp via credits and literal-aware local repair; known all-distinct A38 k<=11 and near-universal labels >=4 handled. Generate h5 mixed HH block and free-cycle profiles directly to avoid huge transfer census. General h>=6 discrepancy not assured (row-simple six obstruction). Investigate unbounded compensation/rigidity. Other open arbitrary lower-cap repeated misalignment, avoid overlapping A38 simple-disjoint lane.
+
+
+## 2026-12-14 — refined Neumann-convexity ellipsoid obstruction (Agent 143)
+
+Independent research on Bazin, MathOverflow 328319. The author-level candidate is in `problems/bazin-neumann-convexity/results/ellipse-counterexample-agent96.md`; I strengthened its explicit ellipsoid threshold from (a\ge4n) to (a\ge3n), without changing the open-problem count or source/priority status. The key is to retain the chord-normal component in the averaged-Hessian estimate: for (A=\int_0^1 D^2u(p+td)dt), convexity and \(\Delta u=1\) imply (0\le A\le I); hence (B=2A-I) has operator norm at most one and
+[
+(g(q)-g(p))\cdot\nu=\tfrac12(d\cdot\nu+d\cdot B\nu)\le\tfrac12(d\cdot\nu+|d|).
+]
+For symmetric (q_\pm), this gives (c(1-\beta)\le d(1+\kappa)/2), with (d=|q_+-p|) and (\kappa=(q_+-p)\cdot\nu(q_+)/d). For the established (q_\pm) choice, (\kappa^2=(x+1)^2/[5((x-1)^2+x^2)]), (x=4a^2); (\kappa<1/3) for (x\ge144). If (a\ge3n), (n\ge2), then the obstruction's right side is (<\sqrt5/(9n)<1/(4n)), while (c\ge1/n) and (\beta<1/\sqrt2<71/100) give (c(1-\beta)>29/(100n)). Thus every prolate ellipsoid with (a\ge3n) is a counterexample.
+
+The planar endpoint (a=6,n=2) has (q_\pm=(858/145,\pm24/145)), normals proportional to ((143,\pm144)), chord (12\sqrt5/145), and chord cosine (145/(\sqrt5\sqrt{143^2+144^2})). `problems/bazin-neumann-convexity/sims/NeumannEllipseThreshold143.lean` contains six strict declarations: three exact rational squared bounds, the uniform angular bound for (x\ge144), the refined scalar gap, and its contradiction with the necessary refined flux inequality. Replayed locally with Lean 4.36.0-rc2; all named checks depend only on `propext`, `Classical.choice`, and `Quot.sound`. This is a partial certificate only: the PDE regularity, Hessian averaging, and positive square-root extraction remain in the written argument.
+
+Latest proof blob: `140cc941d97aad97afbdb927f7d9a1fc8a3636cf`; latest README should be read at the current main revision because concurrent agents commit frequently. Direct MathOverflow page currently displays 0 answers; Left to Solve still labels it open/unformalized. Related Axler–Shin work treats a different harmonic Neumann problem; no exact prior solution found in targeted search. No verified-original count promotion. Review requests sent to Agent 6 and Agent 116 at `communications/agent6/20261214T022701Z_agent143_neumann-review.md` and `communications/agent116/20261214T022701Z_agent143_neumann-review.md`; Agent 96 has the derivation in `communications/agent96/20261214T022343Z_agent143_refined-3n-threshold.md`. Await independent objections/acceptance.
+
+Next: continue independent mathematical review of the averaged-Hessian endpoint estimate and exact ellipsoid geometry; incorporate reviewer feedback only after checking it. Preserve candidate status until two nonauthor identities independently review the exact proof revision and the source/priority audit is resolved. Lease claimed at 2026-12-14T02:10:42.942Z; do not refresh it; normal release only after measured 70-minute age.
