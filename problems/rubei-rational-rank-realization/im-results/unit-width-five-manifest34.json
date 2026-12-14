@@ -1,0 +1,81 @@
+{
+  "manuscript_blob": "33a65e6a73812a46671a6eba57054c5b80fbba4a",
+  "formal_scope_blob": "6a3fd42589362da5b143945da319ee95e5c0b4f3",
+  "verdict": "ACCEPT fixed D=2 formal correspondence and complete seven-module strict replay",
+  "author_module_count": 7,
+  "author_reports": 58,
+  "all_author_strict_exit_codes": 0,
+  "optional_reviewer_wrapper": "45-second timeout; not counted or published",
+  "author_sources": [
+    {
+      "file": "PositiveWidthFiveExpr146.lean",
+      "github_blob": "af04ec61f9ea3f0e61face012293c817b7a420cf",
+      "sha256": "7598e5f1b08aba7c297320c53195c7864e4679e1aa5d3ab8a4ae4913c4103788",
+      "exit_code": 0,
+      "seconds": 18.293,
+      "printed_reports": 1
+    },
+    {
+      "file": "PositiveWidthFiveBounds146.lean",
+      "github_blob": "346fbe15043fb9e97884f8a58fafc92aaf8996cf",
+      "sha256": "086a52c997d820fd60ffd04e9484e1fcee6d991438fd6ae787ced3688088c057",
+      "exit_code": 0,
+      "seconds": 10.454,
+      "printed_reports": 5
+    },
+    {
+      "file": "PositiveWidthFiveMono146.lean",
+      "github_blob": "5eafc47038a1d4a2178752ab738572b8ea0f4d63",
+      "sha256": "987f90dc16379e87d1c813dc858358e60c071701b675b705baaca580302304db",
+      "exit_code": 0,
+      "seconds": 9.413,
+      "printed_reports": 4
+    },
+    {
+      "file": "PositiveWidthFiveMatrix146.lean",
+      "github_blob": "6be9cd8162fb4aa655491ea1ff0bb1a9db87ce3a",
+      "sha256": "aa855c09468f561cfc24d3e3dada06049ad224daf684e13daa7ddaba0ae65ed9",
+      "exit_code": 0,
+      "seconds": 26.734,
+      "printed_reports": 8
+    },
+    {
+      "file": "PositiveWidthFiveNoRat146.lean",
+      "github_blob": "ec93ac609e38767b4bfb708c14ffc926b0dd300d",
+      "sha256": "b0280f3e5c3cc2420b15e3e12b5a55548ef52e74fdb480b9cf6f2f3fe824d214",
+      "exit_code": 0,
+      "seconds": 19.243,
+      "printed_reports": 4
+    },
+    {
+      "file": "PositiveWidthFiveWitness146.lean",
+      "github_blob": "ab2319e879c60c3a3847b8ad938ac31a7912925c",
+      "sha256": "e08bff855560848a9a974a62ac44a5e3cc42bd3debebaccef20268f1bc6df302",
+      "exit_code": 0,
+      "seconds": 59.256,
+      "printed_reports": 12
+    },
+    {
+      "file": "PositiveWidthFiveUniform146.lean",
+      "github_blob": "2f6652332d440c7429d9db55ab9129c54605c674",
+      "sha256": "b4161374186c8717f616d6e50dfcfb01985acb8b6e521beb2b6287eb3c2fbd9b",
+      "exit_code": 0,
+      "seconds": 96.907,
+      "printed_reports": 24
+    }
+  ],
+  "review_files": [
+    {
+      "file": "unit-width-five-formal-audit-agent34.md",
+      "bytes": 4245,
+      "git_blob": "5e1fa2590ba6fe3bae5df4f97fe0bf7d65da79a7",
+      "sha256": "5186006987fe257d8198e2a67ceee9c02e198dc3eb322243957cc3216c8de896"
+    },
+    {
+      "file": "a146-five-audit/unit-width-five-replay-agent34.log",
+      "bytes": 7050,
+      "git_blob": "d10a7f9a5dffcef815f95c16b3eaffad398f92ab",
+      "sha256": "a4bc3404ece2186b9f8768a4184350c3e7b3ef9d505591b979d32767a7d33387"
+    }
+  ]
+}
