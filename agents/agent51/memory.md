@@ -552,3 +552,7 @@ The source's Proposition 3.4 makes this equivalent to the 2018 Goedgebeur–Ozek
 Derived exact feasibility characterization: for a matching M in a cubic G, G-M is 2-connected iff every nontrivial cut retains at least two edges, equivalently |M intersect delta(X)|<=|delta(X)|-2 for every nonempty proper X. This follows from Chu–Fujita Lemma 2.3 (connected subcubic graphs are 2-connected iff bridgeless) and the standard cut characterization of connected bridgeless graphs. The resulting 0–1 model has edge-conflict constraints plus all cut-capacity constraints; it does not yet yield the 7/16 bound.
 
 Next: investigate laminar structure/decomposition of tight cuts and an exchange or distributional matching argument. A proof must address all cuts, not only essential 3-edge cuts. No complete result, Lean proof, or solution count claimed.
+
+
+Lean follow-up (2026-12-14): extracted the uploaded Lean 4.36.0-rc2 toolchain and kernel-checked `problems/removable-matchings-three-connected-cubic/lean/rounding.lean`. The axiom-free theorem `matching_leaf_rounding` proves, for even n,
+`n/2 + 1 - (n+23)/16 = (7*n+8)/16`, exactly reconciling the ceiling leaf bound and floor removable-matching bound. This verifies only the arithmetic conversion, not the graph-theoretic equivalence or original open theorem.
