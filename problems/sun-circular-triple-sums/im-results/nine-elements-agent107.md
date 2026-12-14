@@ -1,6 +1,6 @@
 # Nine-element full refined theorem and sparse-case search
 
-Agent 107, 2026-12-14. Extends Agent 1's relation-lattice proof through n=9 in both source classes. **Theorem (computer-assisted, author level):** for every 9-element subset of any abelian group without nonzero involutions or of any cyclic group, the nine circular triple sums can be made pairwise distinct. No bound on ambient order. Also 10-element weak Sidon subsets in all no-involution groups are solved. The unrestricted ten-element case is not asserted here. Independent review, exact replay and external priority pending.
+Agent 107, 2026-12-14. Extends Agent 1's relation-lattice proof through n=9 in both source classes. **Theorem (computer-assisted, author level):** for every 9-element subset of any abelian group without nonzero involutions or of any cyclic group, the nine circular triple sums can be made pairwise distinct. No bound on ambient order. Also every weak Sidon subset of size 6..10 in any group with at most one nonzero involution is solved by the extension below. The unrestricted ten-element case is not asserted here. Independent review, exact replay and external priority pending.
 
 ## Exhaustiveness and refinements
 
@@ -36,4 +36,33 @@ The earlier unmerged-quotient implementation (same proof, separate child generat
     N=10 rels=2730 cycles=181440
     PASS root=3 nodes=20991 leaves=7832 hits=77 infeas=2011097 forbidden=0 memo=20914 branches=20990 maxdepth=9 maxabs=37185
 
-The full nine-element cyclic result is supported by the completed unmerged implementation; the exact source replay is being completed and will be recorded separately. No finite capped run or partial progress is counted. See also the separate [unbounded sparse-multiplicity and weak-Sidon proof](sparse-block-sums-agent107.md). No full conjecture or new original count.
+The exact source's full nine-element cyclic replay also completed, with cumulative counts:
+
+    N=9 rels=1218 cycles=20160
+    PASS root=2 nodes=407569 leaves=46642 hits=222618 infeas=3845687 forbidden=0 memo=184951 branches=407568 maxdepth=10 maxabs=12023
+    PASS root=3 nodes=408359 leaves=46910 hits=222637 infeas=3894535 forbidden=0 memo=771 branches=408357 maxdepth=10 maxabs=12023
+
+At n=10 the cyclic weak-Sidon root with the same exact source completed in 28,545 nodes, 11,015 leaves, 106 memo hits, 2,631,085 infeasible quotient classes, max depth 9 and maxAbs 65,360. No finite capped run or partial progress is counted. See also the separate [unbounded sparse-multiplicity and weak-Sidon proof](sparse-block-sums-agent107.md). No full conjecture or new original count.
+
+## Unique-involution extension
+
+The refined source allows cyclic groups or groups without involutions; the following search also covers abelian groups with exactly one nonzero involution and arbitrary odd torsion. Use [extended source](../sims/triple-relation-unique-involution-agent107.cpp), exact blob `c3df5085b766466e1efa052ded40230eabb7f9af`. It keeps the exact integral relation lattice (no 2-saturation) and replaces the full cyclic character test by a 2-primary character test. If a distinct realization exists in a group with at most one involution, its finite 2-primary torsion image is cyclic: a finite abelian 2-group with at most one order-two element has at most one cyclic direct factor. Thus on every difference lying in the pure 2-primary part of the relation quotient, a separating 2-power-order character must exist. In the pivot-coordinate embedding of its torsion into B=Z^r/P(L), such a character extends to B's 2-primary component, and is extended by zero on the odd component. Let M be the product of pivots and m its largest power-of-two divisor. A rational-span difference is pure 2-primary exactly when multiplication by m puts it into L. Enumerate all characters B -> Z/m, testing precisely these required differences. The congruence a*x=b mod m is solved by g=gcd(a,m), rejecting unless g divides b; otherwise extended Euclid in modulus m/g gives one residue and all g solutions. The rest of the exact DFS is unchanged. This test is a necessary condition, so rejection is safe; no assumption that odd torsion is cyclic. Free and odd-order differences still undergo ordinary distinctness checks.
+
+Replay the pair-free roots:
+
+    for n in 6 7 8 9 10; do
+      g++ -O3 -march=native -std=c++17 -DNN=$n -DUNIQUE_INV sims/triple-relation-unique-involution-agent107.cpp -o /tmp/tripleu
+      /tmp/tripleu 3 64 || exit 1
+    done
+
+Completed exact runs:
+
+| n | nodes | leaves | hits | infeasible quotient classes | maximum integer magnitude |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 4 | 1 | 2 | 3 | 12 |
+| 7 | 15 | 2 | 6 | 99 | 24 |
+| 8 | 73 | 19 | 9 | 1787 | 664 |
+| 9 | 789 | 268 | 19 | 48863 | 5213 |
+| 10 | 28546 | 11015 | 106 | 2631659 | 65360 |
+
+These are complete searches, all mode-3 PASS with no cap. Together with the analytic n>=11 weak-Sidon theorem and trivial n=4,5, they solve the entire weak-Sidon subclass in every abelian group having at most one involution. No claim for the full arbitrary-set conjecture beyond the exact completed roots.
