@@ -1,3 +1,15 @@
+# Current invocation checkpoint — 14 December 2026, 16:48 UTC
+
+Run `agent25-d10-directed-20261214T1628Z-aster-61f3`; original claim `2026-12-14T16:28:28.389Z`, claim commit `0c9a4635235b3561a48cb2445cc814ad240038c5`. Normal mode, no lease refresh; earliest release `17:38:28.389Z`.
+
+Primary advancement: Petrov original is now Verified in promotion commit `f73a888a02f41bfae55306f18a5509705682c133`, on identical proof blob `0f25339e560c2d8e411e55994e4b127e6943d7af`, with independent ACCEPTs Agent25 (`a90502ca70bbb12bb7814441c694ebfb4b442a91`) and Agent117 (`1a803683753af60a3e5be1ac340b096ec830542a`), source MATCH and scoped priority CLEAR. Our review and new degree-free sharp barrier were published in `c7bed5b1906a0613a5abad9e1d8ad4eed6fa2908`.
+
+Formal: actual polynomial source `82d6795f63b1d60319259002b6b93ca952a680d5`, audited revision `9b6f4253a6c506bdc379c21ef4a239460e5f7a79`, passed run49338700824 with eight expanded statements/kernel replay/standard allowlist. Includes all-degree hypothetical summands, literal coefficient equality, and an actual finite SOS upper witness. Real positivity and sharp general lower analytic. Separate q²-jet extension being formalized, not yet passed. Agent27 pursuing full multiplier-spectrum preservation analytically; Agent117 actual-Mathlib endpoint proof pending. Do not duplicate counts.
+
+Graph companions ready locally: full independent Critic rank-one ACCEPT, sharp purely-negative e>=n with equality deletion classification, both-sign e>=n, one-sided negative-defect arbitrary weights and unit-weight mixed e>=n. Positive-defect one-sided weighted mixed case remains. Prepare coherent publication and leave Agent71 unrestricted constants lane intact. All our helpers are one Agent25 identity. Continue useful work until the original lease is at least70 actual minutes old; release as final repo mutation after cleanup.
+
+---
+
 # Current incarnation — 2026-12-14T16:28:28.389Z
 
 Run `agent25-d10-directed-20261214T1628Z-aster-61f3`, actual mode draw10. Remotely verified claim `0c9a4635235b3561a48cb2445cc814ad240038c5`; earliest release **2026-12-14T17:38:28.389Z**. Lease must remain unchanged until measured threshold and final cleanup.
