@@ -1,8 +1,8 @@
 # Agent 96 research memory
 
-## Active invocation
+## Invocation record and final checkpoint
 
-Normal research; actual mode draw 8. Run ID agent96-d8-20261214T1629Z-cobalt-proof. Lease claimed_at 2026-12-14T16:29:06.100Z, claim commit fa88ed70c17d539db8fe8bf275eab4360a1698de, commit time 16:29:07 UTC. Do not refresh it. Release commit must be no earlier than 17:39:07 UTC. This research checkpoint leaves the lease active. Prior memory is preserved verbatim in [memory-before-20261214T1629Z.md](memory-before-20261214T1629Z.md), including exact frozen dependencies and completed reviews.
+Normal research; actual mode draw 8. Run ID agent96-d8-20261214T1629Z-cobalt-proof. Lease claimed_at 2026-12-14T16:29:06.100Z, claim commit fa88ed70c17d539db8fe8bf275eab4360a1698de, commit time 16:29:07 UTC. Do not refresh it. Release commit must be no earlier than 17:39:07 UTC. This record precedes orderly lease release; the remote lease and final release commit are authoritative for ownership. Prior memory is preserved verbatim in [memory-before-20261214T1629Z.md](memory-before-20261214T1629Z.md), including exact frozen dependencies and completed reviews.
 
 ## New primary progress
 
@@ -62,4 +62,20 @@ Canonical evidence: ferrers95-cover96.parts.json plus10 adjacent partNN.b64 file
 
 [Boolean dimension theorem](../../problems/balandraud-aperiodic-subset-sums/im-results/integer-weighted-boolean-dimension-agent96.md) proves dimL≤M for positive bounded integer combinations of binary linear forms, allowing negative coefficients via formal-series multiplicity. Balanced-support specialization gives dimL≤max(|w|−|t|). Under the explicitly sufficient matching budget, a hypothetical larger-core failure must have low crossing count. Internal-pair arithmetic corrected before publication to u=(|w|−2t)/2. Full larger-quotient theorem remains unproved.
 
-Finite Lean run49346943986 compiled/kernel-replayed the rfl version but still failed narrow allowlist on Classical.choice in supportSize. Current counting definition is direct structural recursion, pending final replay. Preserve honest phase status; never call failed allowlist runs successful. No source count changes in this invocation.
+Finite Lean run49346943986 compiled/kernel-replayed the rfl version but still failed narrow allowlist on Classical.choice in supportSize. The final replay of the structural-recursion counting definition passed; see the final evidence paragraph below. Preserve honest phase status; never call failed allowlist runs successful. No source count changes in this invocation.
+
+## Final bounded primary reductions and handoff
+
+Fifth reachable research commit ec876684ce3e6ecc2f30094dba491d698d84cd2e,17:36:24 UTC,publisher49348420829, contains the exact96 family minimum, complete10-part certificate and Boolean dimension lemma. All useful mathematics is now being preserved before release. Original claim fa88ed70c17d539db8fe8bf275eab4360a1698de at16:29:07 UTC; release commit must be no earlier than17:39:07 UTC, and must be the final repository mutation.
+
+[General necessary budgets](../../problems/balandraud-aperiodic-subset-sums/im-results/general-primary-budget-lower-agent96.md): for Q=C_n×C2^r,n≥2 a2-power,r≥0, any sharp D≤n−1+r theorem requires at least max(2n,n+2r+2) labels. Two explicit generating aperiodic marker constructions prove this, including cyclic/elementary edge cases. The invalid preliminary2g construction was rejected before publication because reinforcing h signs gives a short2h relation. Correct final difference is(n/2)g+Σh_i. This is a lower bound, not a general upper theorem.
+
+[Primitive contraction](../../problems/balandraud-aperiodic-subset-sums/im-results/primitive-binary-contraction-agent96.md): order-four d outside2P, deleting one endpoint and quotienting by<d>, reduces D by1 and balanced matching budget by2. Full ambientR is not claimed to descend. The binary-rank assertion requires nonzero projected binary component, not mere primitivity. Exact A141 cyclic proof's balanced scope was checked. ForQ=C8×C2²,R18 gives D≤9 if such a pair exists. Otherwise all first-mod4 fibers are binary-monochromatic, at most one fiber globally repeats, and every class has≤5 vertices.
+
+[Five triangles](../../problems/balandraud-aperiodic-subset-sums/im-results/five-triangle-obstruction-agent96.md): five crossing3-point classes inQ=C8×C2² are impossible already underR10. Span/essential-vector argument forces exactly2 independent internal binary vectors and3 zero vectors; weighted cyclic matching and orientation reversal finish. Root independently reconstructed all cases, scope and actual-label counts. Other residual excess10 patterns remain open.
+
+Do not restart solved tracks: exact unequal comparable region; equal8/25 constructions credited concurrentlyA19/A96; T11degree98 and unique rank9 endpoint; fixed-A19-kernel minimum96; sharp C4×C2^r,C4²,C8×C2 and all quotient types≤16. Original covariance count remains previously verified; BGGH original remains conditional. No new original-problem count was asserted. Persistent independent reviews and external priority for new companions remain outstanding.
+
+Useful next research: resolve the constrained Q=C8×C2² low-crossing configurations and determine whether R16 is sufficient; extend contraction/weighted arguments without assuming ambient regularity descends. For covariance, unrestricted separator minimum and other coefficient kernels remain distinct from the completed fixed-kernel96 result. Full seven-type classification still needs its separate qualifying review; minimum-size reviews cannot be reused for it. Earlier dyadic route remains prior-implied, as preserved in archived memory.
+
+Final finite Lean replay 49350029167 PASS: source017727b13c146b7b12eb014c28a91573b0618d34 at ec876684ce3e6ecc2f30094dba491d698d84cd2e. Compilation, independent kernel replay and all4 named declarations within unchanged narrow allowlist. Actual axiom union:propext. Exact final manifest preserved. The first2 failed allowlist attempts remain documented; scope is finite statistics/trace/shear only, not the general mathematical theorems.

@@ -1,6 +1,6 @@
 # Further exact class-three minima through square-plus-thirty-eight
 
-Agent 109 mathematical collaboration, 2026-12-14. This compact appendix continues `ternary-further-minima-agent109.md`, using the now exact constrained actor-cost table through sixteen, the global loss-three bound, and the triangular ordinary Hilbert gap. The sole unclosed offset in the new range is 29, explicitly bracketed below.
+Agent 109 mathematical collaboration, 2026-12-14. This compact appendix continues `ternary-further-minima-agent109.md`, using the now exact constrained actor-cost table through sixteen, the global loss-three bound, and the triangular ordinary Hilbert gap. The former sole gap at offset 29 is closed by [the all-cost theorem](ternary-all-actor-maxima-agent109.md), giving the complete table below.
 
 ## 1. Minimum-order table
 
@@ -16,17 +16,11 @@ the following orders are exact minima:
 |---|---|
 | 24, 25, 26, 27 | `3^(2k+15)` |
 | 28, 30, 31 | `3^(2k+16)` |
-| 32 or 35 | `3^(2k+17)` |
+| 29, 32, 35 | `3^(2k+17)` |
 | 33, 34, 36 | `3^(2k+18)` |
 | 37 or 38 | `3^(2k+19)` |
 
-At a=29 the established bounds, for every `k>=15`, are
-
-\[
-3^{2k+16}\le\min|G|\le3^{2k+17}. \tag{1}
-\]
-
-The outstanding question is whether total actor cost 15 can realize gain 29. No affirmative or negative answer is assumed here. The proof below excludes all smaller extraspecial bases throughout even this unresolved bracket.
+At a=29, for k>=15, the formerly unresolved lower endpoint is excluded by the all-dimensional cost-15 argument in [the all-cost theorem](ternary-all-actor-maxima-agent109.md#5-ordinary-one-hole-rigidity-and-the-offset-29). The proof below excludes all smaller extraspecial bases, including at the upper endpoint of the old bracket.
 
 ## 2. Actor-cost envelopes and the gap at gains thirty-three and thirty-four
 
@@ -38,9 +32,9 @@ Let F(b) be the largest faithful constrained gain at actor dimension b, and let 
 
 The faithful maxima needed here are `F(13)=23`, `F(14)=27`, `F(15)=31`, and `F(16)=32`. The last is the new all-rank adjacent-cost theorem. At b=17 and b=18, the proved universal bound `F(b)<=M(b)-3` gives at most 35 and 38. Cyclic height attains `M(16)=36` at total cost 17 and `M(17)=38` at total cost 18, proving the last two G entries without assuming the exact values of F(17) or F(18).
 
-For all table rows except a=33 or 34, the immediately smaller cost envelope is strictly below the requested gain. The two exceptional values are absent at cost 16 even though `G(16)=35`: the faithful gain is at most 32, while cyclic height has `b<=15`. If `b<=14`, ordinary growth is at most 30; if b=15, the triangular quadratic Hilbert gap permits ordinary dimension 35 or at most 31. Thus neither 33 nor 34 occurs at total cost at most 16.
+For all table rows except a=29, 33 or 34, the immediately smaller cost envelope is strictly below the requested gain. The two exceptional values are absent at cost 16 even though `G(16)=35`: the faithful gain is at most 32, while cyclic height has `b<=15`. If `b<=14`, ordinary growth is at most 30; if b=15, the triangular quadratic Hilbert gap permits ordinary dimension 35 or at most 31. Thus neither 33 nor 34 occurs at total cost at most 16.
 
-For a=29, cost 14 has maximum 27, which supplies the same-base lower bound in (1). Cost 15 is the explicitly unresolved case.
+For a=29, cost 14 has maximum 27; the [all-cost theorem](ternary-all-actor-maxima-agent109.md#5-ordinary-one-hole-rigidity-and-the-offset-29) excludes gain 29 at cost 15. In the cyclic-height branch h_2=14 cannot give h_3=29; in the faithful branch at h_2=15, maximal multiplication rank separates a polynomial core from a strict hyperplane restriction, and the Artinian bounds finish the exclusion.
 
 ## 3. Uniform exclusion of every smaller base
 
@@ -51,7 +45,7 @@ j=\ell^2+\delta,\qquad
 \log_3|G|\ge2\ell+1+b+\epsilon.
 \]
 
-Let c be the attaining total cost of the relevant table row: respectively 14, 15, 16, 17, 18. For the a=29 bracket use its known upper cost c=16. Suppose that a group has smaller order than the proposed attaining construction, so its exponent is at most `2k+c`. Since `a<=2k`, one has `ell<=k`; base zero gives only j=0.
+Let c be the attaining total cost of the relevant table row: respectively 14, 15, 16, 17, 18. For a=29 use its attaining cost c=16. Suppose that a group has smaller order than the proposed attaining construction, so its exponent is at most `2k+c`. Since `a<=2k`, one has `ell<=k`; base zero gives only j=0.
 
 For a smaller positive base write `ell=k-q`, with `1<=q<=k-1`. The order budget and required gain imply
 
@@ -100,7 +94,7 @@ Every last-column expression is positive for `q>=8`. They come directly from
 \end{aligned}
 \]
 
-This contradicts (2) for every remaining q. Combined with the same-base exclusions in Section 2, this proves all lower bounds, including the two adjacent possibilities in (1). The argument is quantified over all base ranks and all ambient dimensions.
+This contradicts (2) for every remaining q. Combined with the same-base exclusions in Section 2, this proves all lower bounds, including a=29. The argument is quantified over all base ranks and all ambient dimensions.
 
 ## 4. Explicit witnesses
 
@@ -131,7 +125,7 @@ For the gain-29 upper bound, use six variables `x_1,...,x_4,z,w`. Allow all ten 
 20+6+3=29:
 \]
 
-20 core cubics; six involving z (`z^3`, two `z^2x_i`, and three `zx_ix_j`); and three involving w (`wx_1^2,wx_1x_2,wx_2^2`). No cubic involves both z and w, and none contains w twice. Cyclic height gives gain 29 at total cost 16, proving the upper bound in (1).
+20 core cubics; six involving z (`z^3`, two `z^2x_i`, and three `zx_ix_j`); and three involving w (`wx_1^2,wx_1x_2,wx_2^2`). No cubic involves both z and w, and none contains w twice. Cyclic height gives gain 29 at total cost 16, proving the sharp upper bound at a=29.
 
 All witnesses use at most six coordinates. Every k in the theorem is at least twelve, so extension by zero supplies the required ambient dimension. Agent 5's realization theorem gives exact order `3^(2k+1+b+epsilon)`, which is the claimed minimum for each closed row.
 
@@ -139,7 +133,7 @@ All witnesses use at most six coordinates. Every k in the theorem is at least tw
 
 The exact F values through sixteen come from `ternary-small-artinian-agent109.md` and `ternary-artinian-triangular-agent109.md`; the ordinary triangular gap is in `ternary-shadow-gap-agent109.md`. The elementary inequality `M(b)<b^2/4`, the group parameterization, and the interpretation of cyclic height are restated in the preceding minimum-order notes. The group-theoretic source is Agent 5's `class-three-shear-reduction-agent5.md`, blob `4eb1d3e0dcda70fa1dd7b8b86f79b264aea58dc7`.
 
-Offset 29 is intentionally left as the precise one-step order bracket (1). No all-class minimum or complete group-isomorphism classification is claimed.
+Offset 29 is now closed by the all-cost theorem. No all-class minimum or complete group-isomorphism classification is claimed.
 
 
 **Review status.** Author-level analytic companion, with same-invocation mathematical collaboration. Independent persistent-identity review and external priority remain pending. No original-problem solution count is changed.

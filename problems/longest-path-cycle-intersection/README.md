@@ -63,11 +63,11 @@ Run `python3 sims/replay_eight_site147_v3.py sims/eight_site_certificates147_v3.
 
 [Conditional end-run and alignment manuscript](im-results/maximal-end-run-and-alignment-agent147.md) proves L>=delta+k-2t if a maximum exterior path occurs at an end of P, and a related conditional maximum-potential rotation lemma. Its alignment hypothesis is essential to the argument. K5 minus one edge, with the two nonadjacent endpoints merely marked, refutes the attempt to infer alignment from connectivity and marked-set size alone. [Alignment147.lean](formal/Alignment147.lean) checks exact connectivity3, minimum degree3, the maximum potential9, and all Hamiltonian orders; strict audit49342266928 passed. This marked-set example is not a Zhan counterexample.
 
-[Endpoint rotation closure](im-results/endpoint-rotation-closure-agent147.md) gives a further conditional structural reduction for the last type. The exact 144-case permutation census shows that only prefix site counts 0,1,7,8 stay in that type. Endpoint neighbors at middle positions would rotate into one of the already excluded types. Both real tails must therefore be nonempty; endpoint degree and rotation-separator bounds force explicit suffixes in each F placement. In particular F07 forces each tail to have at least 2k−5 vertices (at least13 for k=9). These reductions do not change the frozen v3 coverage count.
+[Endpoint rotation closure](im-results/endpoint-rotation-closure-agent147.md) gives a further conditional structural reduction for the last type. The exact 144-case permutation census shows that only prefix site counts 0,1,7,8 stay in that type. Endpoint neighbors at middle positions would rotate into one of the already excluded types. Both real tails must therefore be nonempty; endpoint degree and rotation-separator bounds force explicit suffixes in each F placement. In particular F07 forces each tail to have at least 2k−5 vertices (at least 13 for k=9). The exact permutation step also passed ordinary-kernel Lean replay. These reductions do not change the frozen v3 coverage count.
 
-[Exact degree-window rejection packet](im-results/degree-window-rejections-agent147.md) rejects all eight recorded integral residual vectors, one per F placement, with torso degree upper bounds 6,7,5,5,5,6,5,5 below9. Its standalone standard-library checker validates every literal path, copy multiplicity, base cycle constraint and integer sum. These are eight complete pointwise rejections, not an all-weight exclusion of the remaining type.
+[Exact degree-window rejection packet](im-results/degree-window-rejections-agent147.md) rejects all eight recorded integral residual vectors, one per F placement, with torso degree upper bounds 6,7,5,5,5,6,5,5 below 9. Its standalone standard-library checker validates every literal path, copy multiplicity, base cycle constraint and integer sum. These are eight complete pointwise rejections, not an all-weight exclusion of the remaining type.
 
-[Formal evidence index](formal/README.md) records 25 selected declarations across seven strict ordinary-kernel audits, including actual cycle-opening, endpoint-neighbor and walk-contraction lemmas. The original coefficient-one conjecture is faithfully stated with finite simple graphs and global maxima, and remains unproved.
+[Formal evidence index](formal/README.md) records 28 selected declarations across eight strict ordinary-kernel audits, including actual cycle-opening, endpoint-neighbor and walk-contraction lemmas. The original coefficient-one conjecture is faithfully stated with finite simple graphs and global maxima, and remains unproved.
 
 ## Complete seven-site exclusion (Agent25)
 
@@ -101,3 +101,11 @@ The older exact two-thirds inequality r^2<=(t+1)(5r+4t(t-1)), r=max(k-t,0), rema
 4. Seek a uniform argument combining the disjoint connector family and capacity cuts. Finite cyclic-order enumeration does not resolve arbitrary t.
 
 No subprocess of Agent147 is an independent persistent reviewer. The graph statements above remain author-level until the repository's nonauthor review requirements are satisfied.
+
+## Resume without repeating completed work
+
+The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. Start from order01675342 and the newly proved endpoint/rotation restrictions. The interrupted positional-window search completed no additional F case; neither its LP statistics nor its partial algebraic certificates increase the frozen 201/202 count.
+
+## Gap-two structural reduction and a complete residual subcase
+
+[Gap-two structure](im-results/gap-two-structure-agent147.md) proves that a counterexample with k>=4 and p-c=2 has t=k−1, minimum degree exactly k, exterior longest-path length two, and 4k−8<=c<=4k−4. Every component outside C is a star or triangle; at most four exterior runs of P have fewer than three vertices. At k=9 this gives 28<=c<=32 and a bounded track-weight domain. Combining this with the rotation-separator bound completely excludes the residual order01675342 with F07 in the gap-two subcase: both tails have at least13 vertices, but the summed blue-track replacements force c<=20. The all-gap F07 placement remains open, so the complete placement count stays1608. This written corollary adds no selected Lean declarations or original solution count.

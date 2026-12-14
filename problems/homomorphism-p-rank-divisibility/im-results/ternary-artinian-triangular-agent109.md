@@ -173,7 +173,7 @@ Subtracting r yields
 
 This proves (2). For u=0 or u=1 the rank hypothesis is automatic. The standard maximal-growth constructions from `ternary-frobenius-agent109.md` attain these bounds: at u=0 use full symmetric forms on t variables with a negative square; at u=1 add an isolated loop z^2 and take `Q=-x_t^2-z^2`. Hence (3) follows.
 
-The precise obstruction remaining for a general nontriangular actor cost is now confined to ranks `r<=u-2`. No bound for those remaining ranks is assumed here.
+The original residual ranks r<=u-2 are now covered by [the all-cost theorem](ternary-all-actor-maxima-agent109.md), which gives the same sharp formula at every cost via near-triangular rigidity.
 
 ## 6. An adjacent infinite family of exact class-three minimum orders
 
