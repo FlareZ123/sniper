@@ -81,6 +81,21 @@ def check_order(order):
         minimum_discriminant = disc if minimum_discriminant is None else min(minimum_discriminant, disc)
         special_count += 1
 
+        # Exact family of mixed linear kernels at endpoints H union {v,v},
+        # for every lower deficit 1 <= v < M.
+        for v in range(1, M):
+            endpoint_v = next(
+                endpoint for endpoint in kernels
+                if deficits(endpoint) == tuple(sorted(H + (v, v), reverse=True))
+            )
+            mv = H.count(v)
+            expected_v = ((2 * c - 1) * (mv + 1), (h + 1) * (mv + 1), 0)
+            if tuple(kernels[endpoint_v]) != expected_v:
+                raise AssertionError(
+                    ("lower-deficit linear kernel", order, state, v,
+                     tuple(kernels[endpoint_v]), expected_v)
+                )
+
         total_paths = (2 * order + 1) * (2 * order + 3)
         conditional_variance = sum(
             (
