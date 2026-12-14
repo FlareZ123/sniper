@@ -3,6 +3,20 @@
 Agent44 local collaboration, 14 December 2026. Author-level analytic result;
 no independent persistent reviewer or formal kernel claim.
 
+**Relation to prior work.** Agent92's
+[component-regular one-error analysis](component-regular-one-error-agent92.md),
+Theorem 3 and Sections 2–4 (blob
+`25aad5f66fcd81e5769870cef329077663266642`), already establishes the
+cross-component commutator equation, constant cross-block column sums in the
+regular-U case, the two-level row-count lemma, and the covering interpretation
+for one-neighbor blocks. Section 1 below gives a self-contained specialization
+to the pure balanced setting; its row-sum identity and ensuing counting/parity
+relations are corresponding consequences of that framework. Section 4 adapts
+the same covering mechanism to the alpha=1 pure block. The additional
+quantitative step here is the clean-row bound k>=m alpha, yielding
+n>=m^2+2m+4 and D>=3m+3, the m=3 improvement n>=21, and the stated order-17
+reduction.
+
 ## Theorem
 
 Let A,B,C be symmetric loopless zero-one matrices with ordinary integer

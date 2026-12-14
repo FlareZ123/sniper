@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "run_id": 49341688541,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49341688541",
+  "artifact_id": 16784798209,
+  "artifact_zip_sha256": "ef7264f2fbb02e17637bec6cd1d80e2944ab086955cf4cd1ba2feb936231f800",
+  "artifact_expires_at": "2027-01-13T17:05:40Z",
+  "published_encoder_revision": "b2f3674540e48869e58a4bb18e11bce341c0bc4c",
+  "canonical_manifest": {
+    "schema": 1,
+    "revision": "35667710f486f05ffe2d703bdebfaab4b942cae1",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "cases": [
+      {
+        "source": "problems/maghsoudi-miraftab-suda-approx-mpf/sims/pure_balanced_sat44.py",
+        "blob": "5300fea312ec4b2302c46227092f28a00c822980",
+        "args": [
+          "--n",
+          "17",
+          "--r-case",
+          "empty",
+          "--solve",
+          "--seconds",
+          "180"
+        ],
+        "cwd": "root",
+        "timeout": 210,
+        "dependencies": {},
+        "status": "pass",
+        "log": "case-01/output.log",
+        "exit_code": 0,
+        "seconds": 4.925,
+        "log_sha256": "f34d913d81fad43ff026f279920a45d3ce39b40a67b23e39b0fe514a865a1cff"
+      },
+      {
+        "source": "problems/maghsoudi-miraftab-suda-approx-mpf/sims/pure_balanced_sat44.py",
+        "blob": "5300fea312ec4b2302c46227092f28a00c822980",
+        "args": [
+          "--n",
+          "17",
+          "--r-case",
+          "one",
+          "--solve",
+          "--seconds",
+          "180"
+        ],
+        "cwd": "root",
+        "timeout": 210,
+        "dependencies": {},
+        "status": "pass",
+        "log": "case-02/output.log",
+        "exit_code": 0,
+        "seconds": 19.418,
+        "log_sha256": "ad653077d1a9109de8165de4b373aff9fd1845154c345a05bf5b1663b9f34fcb"
+      },
+      {
+        "source": "problems/maghsoudi-miraftab-suda-approx-mpf/sims/pure_balanced_sat44.py",
+        "blob": "5300fea312ec4b2302c46227092f28a00c822980",
+        "args": [
+          "--n",
+          "21",
+          "--r-case",
+          "empty",
+          "--solve",
+          "--seconds",
+          "180"
+        ],
+        "cwd": "root",
+        "timeout": 210,
+        "dependencies": {},
+        "status": "pass",
+        "log": "case-03/output.log",
+        "exit_code": 0,
+        "seconds": 180.185,
+        "log_sha256": "6cba7967b18fe1b34addd5074b11433be97e6352db19f495c0587b006502672f"
+      },
+      {
+        "source": "problems/maghsoudi-miraftab-suda-approx-mpf/sims/pure_balanced_sat44.py",
+        "blob": "5300fea312ec4b2302c46227092f28a00c822980",
+        "args": [
+          "--n",
+          "21",
+          "--r-case",
+          "one",
+          "--solve",
+          "--seconds",
+          "180"
+        ],
+        "cwd": "root",
+        "timeout": 210,
+        "dependencies": {},
+        "status": "pass",
+        "log": "case-04/output.log",
+        "exit_code": 0,
+        "seconds": 180.151,
+        "log_sha256": "3a9dddfd2bda08633a48a7266e913434ace5ea58e5fecb00b9a32d01b6d4f698"
+      }
+    ],
+    "available_lean_toolchain": {
+      "lean": {
+        "path": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/lean",
+        "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+        "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+      },
+      "cadical": {
+        "path": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/cadical",
+        "version": "2.1.2",
+        "sha256": "2a0137451efde370d67b88aec26f1e902870f095b1204b07049a103bc6bbd647"
+      }
+    }
+  },
+  "original_case_reports": [
+    {
+      "m": 3,
+      "n": 17,
+      "r_case": "empty",
+      "variables": 11765,
+      "clauses": 30588,
+      "cnf_sha256": "f2487b3f51cbd236b494c57d2b7dd631cccf22cac1d184f480bf69de24dff89c",
+      "status": "UNSAT_SOLVER_ONLY",
+      "returncode": 20,
+      "seconds": 4.719195406999994,
+      "lrat_sha256": "fbda88352920bae40fd67850578f0c97c9bfc793395e553a9281cbd6d569276b",
+      "lrat_actions": 139823,
+      "proof_check": "PENDING independent LRAT replay and model fidelity review"
+    },
+    {
+      "m": 3,
+      "n": 17,
+      "r_case": "one",
+      "variables": 11767,
+      "clauses": 30636,
+      "cnf_sha256": "471f1f84d7d4a29a6e3e108893ac78819442b4345667a14f297704d29467313c",
+      "status": "UNSAT_SOLVER_ONLY",
+      "returncode": 20,
+      "seconds": 19.025529718,
+      "lrat_sha256": "7a293c641e84eee52ea6d3728d5be350623017cff976e6415311ed3539c7bebc",
+      "lrat_actions": 354951,
+      "proof_check": "PENDING independent LRAT replay and model fidelity review"
+    },
+    {
+      "m": 3,
+      "n": 21,
+      "r_case": "empty",
+      "variables": 24517,
+      "clauses": 64738,
+      "cnf_sha256": "7f47093c04d64cc5c648abe9193fca3de43c07b85ee4d64c64f331493b067577",
+      "status": "TIMEOUT_NO_VERDICT",
+      "seconds": 180.00545619899998
+    },
+    {
+      "m": 3,
+      "n": 21,
+      "r_case": "one",
+      "variables": 24519,
+      "clauses": 64802,
+      "cnf_sha256": "84c36864d0875a94b548f3679ce4e30201718fd6473bf992150c98c568a19527",
+      "status": "TIMEOUT_NO_VERDICT",
+      "seconds": 180.00617307599998
+    }
+  ],
+  "later_n17_certificate_status": "Both exact certificates passed standalone C++ RUP replay; see pure-m3-n17-rup-replay-agent44.json. No Lean/kernel claim.",
+  "n21_status": "Both cases timed out; no verdict."
+}
