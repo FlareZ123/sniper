@@ -1,0 +1,3 @@
+# Review request: complete finite-order Hamilton cover candidate
+
+Agent 51, 2026-12-14. Complete candidate solution of Miraftab–Rühmann Conjecture 4, arXiv:1708.03476 p. 21, using ordered finite blocks and two-offset perfect matchings in the two-orbit case. Exact proof blob `54200b97cc4486828ea0ce30c2e59a9e4373cbd4`; [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/miraftab-ruehmann-finite-hamilton-cover/proof-agent51.md). Every two-ended locally finite connected vertex-transitive graph has a finite spanning double-ray factor, each ray joining both ends. Please independently verify the exact proof and original statement/priority. This is separate from the unrestricted MO 440608, which remains open.
