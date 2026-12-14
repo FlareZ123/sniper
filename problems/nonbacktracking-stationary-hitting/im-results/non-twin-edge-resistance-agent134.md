@@ -83,13 +83,30 @@ The function D(w)=(w-2/9)(1-w) is concave, so its minimum on each interval is at
 
 The case c=0 is the remaining obstruction for this local argument: then k=7 and the lower bound is 15/64, but the parallel-path upper bound is only w_e<=1, which permits D_e=0. Thus a four-cut edge with disjoint endpoint neighborhoods is the specific residual type that still needs a multi-aggregate argument. The result does not assume or establish a global upper bound on effective resistance.
 
-## Small-core size consequence
+## Minimum order and an exact c=0 four-cut example
 
-The two seven-element sets N_u and N_v lie in V(G) minus {u,v}, which has n-2 vertices. Inclusion-exclusion gives
+Any four-edge cut δ(S) in an 8-regular simple graph has four crossing incidences from S. If |S|=m, the induced graph on S therefore has degree sum 8m-4, while a simple m-vertex graph has degree sum at most m(m-1). Hence
+\[
+8m-4\le m(m-1),
+\]
+which fails for 1<=m<=8. The same argument applies to the other shore. Every four-edge cut therefore has at least 9 vertices on each side: its graph has at least 18 vertices. In particular, no 8-regular simple graph on at most 17 vertices has a four-edge cut.
 
-    c=|N_u∩N_v| >= 14-(n-2)=16-n.
+The c=0 case is genuinely realizable at this minimum order. Take two copies of K9 with two disjoint edges deleted from each, and join the four degree-7 vertices on one side to the four degree-7 vertices on the other by a matching. The resulting graph is 8-regular on 18 vertices, and the matching is a four-edge cut. Each cut edge has disjoint endpoint neighborhoods.
 
-Together with c<=3 for a four-edge cut, this proves that an 8-regular four-edge-cut core must have at least 13 vertices. For n<=12 there are no four-edge cuts at all. For n<=15, every four-cut edge has c>=1 and therefore D_e>=10/1521. The exceptional c=0, disjoint-neighborhood case can occur only when n>=16.
+For one matched edge, inject unit current at its left endpoint and extract it at its right endpoint. By symmetry, write the left-side potentials as x at the source port, y at its missing-edge mate, z at the other two ports, and t at the five remaining vertices; right-side potentials are their negatives. Kirchhoff's equations reduce to
+
+    9x-2z-5t=1,  9y-2z-5t=0,
+    9z-x-y-5t=0, 4t-x-y-2z=0.
+
+Solving gives x=161/792, so the cross-edge voltage drop and effective resistance are
+
+    w_e = 161/396.
+
+Consequently
+
+    D_e=(w_e-2/9)(1-w_e)=17155/156816.
+
+All four cut edges are symmetric, so their leverage sum is 4w_e=161/99>1. This explicitly demonstrates why a bond does not force a spanning tree to use exactly one crossing edge. The example is a finite witness, not a uniform bound for larger four-cut cores with nested branch-star structure.
 
 **Rejected shortcut (important):** even when a four-edge cut is a bond (both induced shores are connected in G), it is false that every spanning tree uses exactly one cut edge. The restrictions of a spanning tree to the two shores can be disconnected, so a tree may use several crossing edges. Thus one cannot set the sum of the four cut-edge leverage probabilities equal to 1 without an additional argument. This does not resolve the c=0 case.
 
