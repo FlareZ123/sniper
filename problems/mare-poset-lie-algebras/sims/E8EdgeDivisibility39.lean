@@ -58,3 +58,10 @@ theorem e8_scaled_edge_count_divisible_30 (r m : Nat)
 #print axioms e8_root_moments
 #print axioms e8_edge_count_divisible_30
 #print axioms e8_scaled_edge_count_divisible_30
+
+theorem e8_component_edge_count_bound (r c k m : Nat)
+    (hk : 248 * r <= k) (hc : c <= r) (hm : k - c <= m) :
+    247 * r <= m := by
+  omega
+
+#print axioms e8_component_edge_count_bound
