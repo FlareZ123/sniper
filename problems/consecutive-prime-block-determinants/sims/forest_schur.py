@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import deque
 
@@ -135,6 +136,29 @@ def reduce_block(primes: list[int], orders: list[int]) -> dict:
             if v in low_set:
                 k_matrix[low_pos[u]][low_pos[v]] += contribution
 
+    # Every segment z -> x -> y with x,y high has a gcd divisor of its
+    # same-half endpoint gap, and satisfies the exact lcm lower bound.
+    two_edge_constraints = []
+    for x in high:
+        parents = incoming[x]
+        if not parents:
+            continue
+        z = parents[0]  # z may be low or high
+        for y in outgoing[x]:
+            if y not in high_set:
+                continue
+            g = math.gcd(orders[x], orders[y])
+            gap = abs(primes[z] - primes[y])
+            if gap == 0 or gap % g:
+                raise AssertionError("two-edge gcd does not divide endpoint gap")
+            if not (width * width < 4 * g * (primes[x] - 1)):
+                raise AssertionError("two-edge gcd lower bound failed")
+            two_edge_constraints.append({
+                "source": z, "middle": x, "target": y,
+                "gcd": g, "endpoint_gap": gap,
+                "lower_bound_holds": True,
+            })
+
     determinant = bareiss_det(k_matrix)
     return {
         "status": "acyclic_high_forest",
@@ -146,6 +170,7 @@ def reduce_block(primes: list[int], orders: list[int]) -> dict:
         "K": k_matrix,
         "roots": {str(k): root[k] for k in high},
         "depths": {str(k): depth[k] for k in high},
+        "two_edge_constraints": two_edge_constraints,
     }
 
 
@@ -167,6 +192,16 @@ def self_test() -> None:
     result = reduce_block(p, h)
     assert result["status"] == "acyclic_high_forest"
     assert result["K"] == [[1, 0], [0, 1]]
+    assert result["determinant"] == full_active_det(p, h) == 1
+
+    # A low-rooted high tree of depth two has alternating exits that cancel.
+    p, h = [37, 49, 73], [36, 2, 24]
+    result = reduce_block(p, h)
+    assert result["status"] == "acyclic_high_forest"
+    assert result["two_edge_constraints"] == [{
+        "source": 1, "middle": 2, "target": 0,
+        "gcd": 12, "endpoint_gap": 12, "lower_bound_holds": True,
+    }]
     assert result["determinant"] == full_active_det(p, h) == 1
 
     # A high-only two-cycle forces determinant zero.
