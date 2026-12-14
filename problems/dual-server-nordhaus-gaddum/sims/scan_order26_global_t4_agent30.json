@@ -1,0 +1,22 @@
+{
+  "parameters": [
+    26,
+    7,
+    10,
+    4
+  ],
+  "remaining_exact_spectra": [
+    [
+      5,
+      2,
+      1
+    ],
+    [
+      6,
+      2,
+      1
+    ]
+  ],
+  "pair_threshold": 4,
+  "closure": "order26-global-t4-agent30.md"
+}

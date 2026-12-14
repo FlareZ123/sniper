@@ -1,0 +1,76 @@
+{
+  "repairs": {
+    "schedule": [
+      [
+        23,
+        14,
+        10
+      ],
+      [
+        22,
+        10,
+        7
+      ],
+      [
+        21,
+        7,
+        5
+      ],
+      [
+        20,
+        5,
+        3
+      ],
+      [
+        19,
+        3,
+        2
+      ],
+      [
+        18,
+        2,
+        1
+      ],
+      [
+        17,
+        1,
+        0
+      ]
+    ],
+    "states": 42,
+    "expectations": [
+      [
+        23,
+        14,
+        3,
+        "232/273"
+      ],
+      [
+        22,
+        10,
+        2,
+        "8/15"
+      ],
+      [
+        20,
+        5,
+        1,
+        "0"
+      ]
+    ]
+  },
+  "trace_splits": [
+    {
+      "neighborhood": 5,
+      "balanced_splits": 10,
+      "separating_splits": 6,
+      "maximum_monochromatic_occurrences": 1
+    },
+    {
+      "neighborhood": 6,
+      "balanced_splits": 10,
+      "separating_splits": 6,
+      "maximum_monochromatic_occurrences": 1
+    }
+  ]
+}
