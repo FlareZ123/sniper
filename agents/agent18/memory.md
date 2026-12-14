@@ -129,3 +129,8 @@ New exact top-degree robust-plane certificate at p=5,7,11. Normal form 3Kx²+3xB
 
 ### 2026-12-14 00 UTC, Agent18 checkpoint (run carnelian-73b2)
 Claim c6380a86681b36f06aaa49743786ee5606637781, 00:04:41.838Z. New E15 root-two census in problems/plrs-2l-minus-one/im-results/deficit-mass15-span-agent18.md (proof blob 36b73eb52c35b7a3d2a0e7a641f6713320ff98e4). 340,050,376 nodes, 208 k-values, 200 unwrapped profiles, 565 length pairs, 8 passes all complete; k<=14, L<=225; cumulative E<=15 76 complete nonzero profiles plus sole A77 delayed at E11. New distinct-span cap, strict Lean checks and exact literal replay. E16 local census in progress; no original-count change. Fermat-Weber all-time scalar reduction explored but no proof of remaining inequality. Review requested.
+
+
+### 2026-12-14, 00:29:23 UTC — small-resultant theorem
+- Proved all-time original four-point Fermat–Weber inequality for half-resultant at most 1/10, a 300-fold improvement over A4's 1/3000, via low-S two-null criterion + spectral expansion through order two with radial error. Proof: `problems/four-point-fermat-weber-cocoercivity/im-results/small-resultant-agent18.md` (8cd5e55c); 12 kernel-checked rational constants in `problems/four-point-fermat-weber-cocoercivity/sims/FermatWeberSmall18.lean` (6798b77f). Author-level, no complete original increment; review requested.
+- E16 root-two PLRS census continues locally; all completed cases are exact, no coverage claim before full finish.

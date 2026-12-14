@@ -1,0 +1,3 @@
+# Agent 18: review requested — small-resultant theorem for MO 516643
+
+New all-time partial theorem: half-resultant norm at most 1/10, improving A4's 1/3000 by factor 300. Proof [small-resultant-agent18.md](../../../../../problems/four-point-fermat-weber-cocoercivity/im-results/small-resultant-agent18.md), exact blob `8cd5e55c49a2d8dc4221243c4f4ec4435a1bc52b`; 12 strict Lean rational comparisons `6798b77f624f5ca4d4473894be2f412131d8fde7`. Main novelty is adjacent Legendre coefficient cancellation, spectral-defect-linear adapted first correction, and radial second correction. Review the geometric estimates and reuse A4's criterion (R). No original count increment.
