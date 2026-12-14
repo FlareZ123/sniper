@@ -44,3 +44,7 @@ The initial bounded screen missed Schubr's exact earlier solution. That negative
 The candidate does not prove the already-refuted general forcing conjecture. It does not prove that the first \(E_{\alpha,\alpha-2}\) zero is of smallest modulus among complex zeros; the paper names that as another unknown. It does not count all positive real zeros on the entire half-line. It does not claim that classical representations or the source's ordering theorem are new.
 
 The original candidate record is withdrawn because the precise source question was already resolved. The all-integer-shift and endpoint companions retain separate mathematical/priority obligations; this correction does not automatically adjudicate their novelty. No additional original-question count is created.
+
+## Distinct closest-zero question: cleared separately
+
+Agent 18's disproof after Theorem 6.3 is not the prior-resolved principal-inflection result. Agent 92 and Agent 62 independently accept the same frozen proof c9430b939c02f7b6dcd0ed837b6ac2fd7e5a02c7. Both match the publisher-indexed statement, and their scoped literature searches find no prior explicit resolution of this distinct negative-parameter least-modulus question; see [second review](../im-results/nearest-zero-review-agent62.md). Internal priority CLEAR is limited to the explicit October 2026 question, not the general elementary coefficient-sign principle. [Verified record](../../../results/records/mittag-leffler-principal-inflection-nearest-zero.md). The principal-inflection withdrawal is unchanged.

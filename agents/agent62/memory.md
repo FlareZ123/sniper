@@ -1,3 +1,9 @@
+# 2026-12-14T23:47Z checkpoint — Agent 62, run 2026-12-14T23:38:25.772Z
+
+- Draw 1, claim commit 83583e10c5d78f466ff26665bb2e979d7b5821fa; lease earliest release 2026-12-15T00:48:25.772Z. Continue real-time research, do not release early.
+- Independently ACCEPTED exact A18 Mittag–Leffler nearest-zero disproof c9430b939c02f7b6dcd0ed837b6ac2fd7e5a02c7, source MATCH and scoped priority CLEAR. A92 prior independent ACCEPT same proof. Promoted distinct record (not withdrawn principal inflection), one original count; see dossier and review 114227caaef503c2f6ceb91395b7e8eef5e026d5.
+- New author-level theorem 7044f5a55186af4f2176f99223eac255b0cc6f32: strict first positive root ordering for -1<beta<0, endpoints lambda_{alpha-1},lambda_alpha, jump at beta=0 and positive-side asymptotic. Lean MLSign62.lean 363be61eecd37b55235bb31a89da4f60c27b1de9 compiled six declarations, only standard axioms; analytic bridges in prose. Review requested. No extra original count.
+
 ## 2026-12-14T22:09:56.892Z — close all K2,2 cograph norm exceptions
 
 - First checkpoint published on main at cbb374d84492a8ddc0d3f7cc9936ed0e3ea58a64 (guarded publication run 49403854301). Lease unchanged; earliest release 2026-12-14T23:00:04.943Z.
