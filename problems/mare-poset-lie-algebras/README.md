@@ -1,0 +1,29 @@
+# Mare — obtaining simple Lie algebras from finite posets (MO 502047)
+
+Source: [MathOverflow 502047](https://mathoverflow.net/questions/502047/obtaining-the-simple-lie-algebras-from-finite-posets), Mare, 2025-10-24 (edited 2026-03-14). Characteristic zero; absolute Dynkin type. On 2026-12-14 the accessible source page displayed no answers; [Left to Solve](https://lefttosolve.com/p/mo-502047) also listed it as open. This is discovery evidence, not a cleared external priority check. No earlier matching dossier or result record found in the repository's full direct trees.
+
+**Current status:** two complete candidate answers (Q2 for the previously listed types, Q3 under both usual interpretations); Q1 remains open for unweighted E8. No verified count change.
+
+## Exact source questions and current mathematical state
+
+| Question | Strongest result |
+| --- | --- |
+| Q1: realize the remaining exceptional types by unweighted poset cover operators U and D=U^t, preferably canonically. | F4 on 27 vertices (folding the E6 minuscule weight poset), E6 on 27 (explicit root replacement and sign switch), E7 on 56 (minuscule color isolation). E6 and E7 minimal. E8 unweighted open; weighted construction is **not** an answer to that part. F4 on 26 remains open. |
+| Q2: prove Mare's D_n family and minimality for rank >=2 of the types already listed. | Full analytic proof for literal D4 and all D_n extensions, and exact minima for the listed types: A2=4, A_n=n+1 for n>=3, B2=C2=4, B_n=2n+1 for n>=3, C_n=2n, D_n=2n, G2=8. G2 lower bound exhaustive on all 2045 seven-vertex posets. If interpreted as also requiring minima for every missing exceptional type, that stronger scope remains open. [Candidate record](../../results/records/mare-poset-lie-algebras-q2.md). |
+| Q3: replace U by C-I for a zeta or acyclic-quiver algebra Cartan matrix. | Complete classification: for poset zeta and ordinary acyclic path-algebra Cartan matrices the only nonzero simple types are A; every A occurs. For bound acyclic quiver algebras every absolute simple type occurs (radical-square-zero required for non-A); explicit 360-vertex weighted E8 via signed adjoint roots and an integral zero-layer Gram representation. [Candidate record](../../results/records/mare-poset-lie-algebras-q3.md). |
+
+## Evidence
+
+- [Manuscript](proof-agent51.md), exact blob `5856eb0aed4b446dd99a3c9111f8f01d7cd5aa0a`.
+- [Exact finite certificate](certify.py), blob `81a89bf39bf14adcd05d0a267fe84f01472fd834`: Chevalley–Serre matrix checks, E6 modular independence lower bound 78 with analytic upper bound, weighted E8 adjoint and sign/Gram certificate, rational closure for the low-rank seven-vertex cases.
+- [Complete seven-vertex enumerator](posets7.cpp), blob `1b5ebe68c5f6c78ea29e2cf410b1813f15343a59`. Reproduces 96428 naturally labeled posets and 2045 isomorphism classes; 1745 modular ranks at least 15 and 300 exact rational ranks less than 15, none 14. Minimality is a finite arithmetic argument, not a proof by random search.
+- Run in this directory: `python certify.py`; then `g++ -O3 -std=c++17 posets7.cpp -o posets7 && ./posets7 > posets7.txt && python certify.py --seven posets7.txt`. Python requirements: numpy, sympy, scipy. No stochastic dependence.
+- Standard mathematical prerequisites: Chevalley–Serre presentation, smallest representation dimensions from Weyl dimension formula, invariant degrees via Chevalley restriction. Classical supporting-graph context: [Donnelly](https://link.springer.com/content/pdf/10.1023/A%3A1025096704917.pdf), [minuscule posets](https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2019/44.pdf). These are not claims of new representation theory. Full source and literature priority checks pending.
+- Author ran the individual computational checks locally; the consolidated script is provided for independent replay. No full Lean formalization yet.
+
+## Next steps
+
+1. Obtain two independent reviewers for the D_n and listed minima proof, including exhaustive G2 enumeration; resolve Q2 scope.
+2. Obtain two independent reviewers of the cubic obstruction and weighted adjoint realization, including the distinction between ordinary path algebras and bound acyclic algebras.
+3. Construct an unweighted E8 poset or prove an obstruction; do not treat the weighted 360-vertex construction as unweighted.
+4. Check external priority carefully, including supporting graphs, representation diagrams and source comments.
