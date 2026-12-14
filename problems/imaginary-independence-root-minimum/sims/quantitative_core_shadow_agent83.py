@@ -41,14 +41,14 @@ def get_cut(r: int, m: int, s: int, t: int, k: int, p: int, q: int) -> tuple[int
     return p, q, moment, denominator, low
 
 
-def order24_improvements() -> tuple[int, dict[int, int], dict[int, int], int]:
-    """Sweep all nontrivial clique-profile parameters for n=24, r>=10."""
+def order_n_improvements(n_vertices: int, r_min: int = 10) -> tuple[int, dict[int, int], dict[int, int], int]:
+    """Sweep all nontrivial clique-profile parameters for a fixed order."""
     total = 0
     by_r: dict[int, int] = {}
     by_p: dict[int, int] = {}
     max_gain = 0
-    for r in range(10, 24):
-        m = 24 - r
+    for r in range(r_min, n_vertices):
+        m = n_vertices - r
         for s in range(2, min(r, m) + 1):
             for t in range(1, s):
                 n = comb(s, t)
@@ -85,11 +85,15 @@ def main() -> None:
         assert (one, two) == expected, ((r, m, s, t, k, q), one, two)
         print((r, m, s, t, k, q), "L1=", one, "L2=", two)
 
-    total, by_r, by_p, max_gain = order24_improvements()
-    assert total == 246 and by_p == {2: 234, 3: 12} and max_gain == 1
-    print("full n=24, r=10..23 parameter sweep:", total, "improvements")
-    print("by r:", by_r)
-    print("by p:", by_p, "maximum multiplier gain:", max_gain)
+    expected = {23: (183, {2: 176, 3: 7}, 1), 24: (246, {2: 234, 3: 12}, 1),
+                25: (340, {2: 322, 3: 18}, 1), 26: (460, {2: 435, 3: 24, 4: 1}, 1),
+                27: (608, {2: 572, 3: 33, 4: 3}, 2)}
+    for order, (count, p_counts, gain) in expected.items():
+        total, by_r, by_p, max_gain = order_n_improvements(order)
+        assert (total, by_p, max_gain) == (count, p_counts, gain), (order, total, by_p, max_gain)
+        print(f"full n={order}, r=10..{order-1} parameter sweep:", total, "improvements")
+        print("by r:", by_r)
+        print("by p:", by_p, "maximum multiplier gain:", max_gain)
 
 
 if __name__ == "__main__":
