@@ -2,7 +2,7 @@
 
 **Status: open (finite extension, not a complete solution).** Source: [MathOverflow 518397](https://mathoverflow.net/questions/518397/a-determinant-conjecture-for-blocks-of-consecutive-primes), retrieved 2026-12-04 from the indexed question and discussion. No answer was visible in the retrieved snapshots. The source reports checks for n<4001; a separate indexed comment by Wojowu notes the gcd restriction on off-diagonal entries. The exact publication timestamp and full live page were not available from the web fetch.
 
-Let p_i be the ith prime, and for n≥3 let the block consist of primes with indices n(n−1)/2,...,n(n+1)/2−1 (the preceding block of length 2 is 2,3). On this ordered block, define M_ij=1 if p_j divides 2^(p_i−1)−1, and 0 otherwise. The question asks whether det M=1 for every n≥3.
+Let p_i be the prime with **zero-based** global index i (p_0=2, p_1=3). For n≥3, the literal source block of length n uses indices **n(n−1)/2−1 ≤ i < n(n+1)/2−1**. Thus the length-two starting block is (2,3), the length-three block is (5,7,11), and the length-four block is (13,17,19,23). The minus-one offset is essential: the shifted interval n(n−1)/2 ≤ i < n(n+1)/2 would specify a different conjecture. On this ordered block, define M_ij=1 if p_j divides 2^(p_i−1)−1, and 0 otherwise. The question asks whether det M=1 for every n≥3.
 
 ## Strongest current evidence
 
