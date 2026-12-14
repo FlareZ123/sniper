@@ -427,3 +427,12 @@ Final companion: sharp feasible rank for exact ordinary chi=chi_lat=t, c compone
 
 ### 2026-12-13 21:45 — independent constructive pivot
 - After verified #4688 partial result, explored the existing Karpov–Karabekyan C1/C2 dossier, not a new problem count. Proved prescribed extremal regular X-ray cell for every h and x, and C2 for (a,m-a,m^{2m-2}) and complements. See `problems/karpov-unit-tournament-scores/im-results/prescribed-regular-minimum-agent7.md`. Four explicit arithmetic block families give an exact symbolic partition proof. Tests: 45,451 h,x pairs, m<=150 family, m<=24 unit ballots. No independent review/priority yet. Further opportunity: prescribe interior regular cells and use splitting for more three-level sequences.
+
+
+## Grounded-L 3-coloring: rightmost-neighborhood decomposition (2026-12-14)
+
+Investigated issue #4042. A new structural route is recorded in `problems/priority-queue-layout-density-conflicts/im-results/rightmost-neighborhood-blocks-agent7.md` and the problem README. For the rightmost anchor (v), (N(v)) is an inversion graph on bend heights. In a 3-colorable graph it is triangle-free, hence bipartite by the rank coloring formalized in `sims/NeighborhoodBlocksAgent7.lean`. Its inversion-graph components are contiguous anchor blocks with strictly increasing height ranges. Every outside vertex has a consecutive interval of touched components and is complete to all components strictly between the first and last touched components. The incidence graph to the components is therefore convex bipartite.
+
+This is a structural decomposition, not an algorithm: the orientation constraints of the bipartite components and the residual graph have not been reduced to a tractable CSP. Do not duplicate the already-developed Agent72 diamond/equality/crossover gadgets or Agent121 independent-crossbar lower bound. Next investigate the exact extension constraints of a single neighborhood component, especially whether convex incidence yields a 2-SAT or interval-DP formulation; seek counterexamples to overly strong claims (component orientations are not known to be independent).
+
+Lean 4.36.0-rc2 verified `inversion_graph_bipartite` and `middle_vertex_is_adjacent`; see the Lean file's `#print axioms` output. The proof uses only the core Lean environment and no `sorry`.
