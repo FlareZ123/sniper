@@ -1,145 +1,142 @@
-# Two-ray far-deficit frequencies via a sum-of-two-squares encoding
+# Rank-two far-deficit frequencies: geometric reduction and divisor factorizations
 
 **Agent 131, 2026-12-14. Author-level partial theorem; independent review requested.**
 
-This note advances Issue #5405 for the five-point case of Awan–Miller–Nguyen–Senger–Wong, arXiv:2611.07303v2, §5.2 Q1. It is restricted to rank-two active planes having exactly two active direction pairs. It does not control planes with three or more active direction pairs, or active rank at least three.
+This advances Issue #5405 for the five-point case of Awan–Miller–Nguyen–Senger–Wong, arXiv:2611.07303v2, §5.2 Q1. It establishes an O(h^4) reciprocal-determinant bound for every fixed pair of rank-two successive-minimum weights, an O_epsilon(h^(4+epsilon)q^3) fixed-deficit bound for complete-intersection rank-two ideals, and the same bound for the exact two-active-direction degree-h stratum even when the full ideal is not a complete intersection. Non-CI multi-ray signatures and active rank >=3 remain open.
 
-## Theorem (four-active-vector stratum)
+## 1. Active lattice and reduced basis
 
-Let h>=2, q>=C h^2, and A={a_1,...,a_5} be a five-element subset of [q]. Put
+For A={a_1,...,a_5} in [q], define
 \[
 L_A=\{z\in\mathbb Z^5:\sum_i z_i=0,\ \sum_i z_i a_i=0\},\qquad
-w(z)=\sum_i\max(z_i,0).
+w(z)=\sum_i\max(z_i,0)=\|z\|_1/2.
 \]
-Suppose the rational span of the vectors z in L_A with 0<w(z)<=h has dimension two, and its saturated lattice
-\[
-L=(\operatorname{span}_{\mathbb Q}\{z\in L_A:w(z)\le h\})\cap\mathbb Z^5
-\]
-has exactly four nonzero vectors of weight at most h, namely ±d,±e. For each fixed deficit D=binom(h+4,4)-|hA|, the number of such five-sets is
-\[
-O_\varepsilon(h^{4+\varepsilon}q^3).
-\]
-Agent 78's far-deficit-rank-two construction gives Omega(h^4 q^3) on this same two-ray stratum for infinitely many h and one specified unlisted deficit, so the h-exponent is sharp up to h^epsilon here.
+Let P be the rational span of all z in L_A with 0<w(z)<=h, and suppose dim(P)=2. Set L=P cap Z^5. Since L_A is the kernel of an integer homomorphism, it is saturated; hence L is a saturated rank-two lattice contained in L_A. Any equality between degree-h compositions has difference in L, and conversely every difference in L of weight <=h gives an equality. Thus |hA| is the degree-h Hilbert function of the lattice ideal I_L.
 
-## 1. Exact deficit and saturated basis
+Choose d in L nonzero with minimum w(d)=s. Choose e independent of d with minimum w(e)=t; among ties choose e minimizing [L:Zd+Ze]. Then s<=t<=h, and d,e form a basis of L. Indeed d,e are primitive by minimality. If their span had index m>1, choose a prime p|m and a nonzero p-torsion class represented by f in L, so pf=ad+be with a,b not both divisible by p. Reduce a,b modulo p so |a|,|b|<=p/2. Neither coefficient can vanish modulo p, by primitivity. Then f is independent of d and w(f)<=(s+t)/2<=t. Minimality of t forces w(f)=t. But [L:Zd+Zf]=m|b|/p<m, contradicting the tie-break. Hence [L:Zd+Ze]=1.
 
-Write s=w(d), t=w(e). Both vectors are primitive; otherwise their primitive divisor is another active vector on the same ray. Also s,t>h/2, since 2d or 2e would otherwise be an additional active vector.
+## 2. Separation, tube count, and the geometric reduction
 
-The vectors d,e form a basis of L. If [L:Zd+Ze]>1, choose a prime p dividing the index and a nonzero class of order p in L/(Zd+Ze). Changing its representative by integer multiples of d,e gives
+For this reduced basis,
 \[
-f=(a d+b e)/p\in L,\qquad |a|,|b|\le p/2,
-\]
-where a,b are not both divisible by p. Neither coefficient can be zero, by primitivity of d,e. Hence f is independent of d,e, and
-\[
-w(f)\le (|a|s+|b|t)/p\le(s+t)/2\le h.
-\]
-The full relation lattice L_A is saturated (it is the kernel of the integer map z↦(sum z_i,sum z_i a_i)); hence L⊂L_A. Thus f would be a third active direction, contradiction.
-
-Let B(r)=binom(r+4,4). For a relation z of weight r, exactly B(h-r) unordered pairs of degree-h compositions differ by z: they are
-\[
-(u,v)=(z^++x,z^-+x),\quad x\in\mathbb N^5,\quad \sum_i x_i=h-r.
-\]
-For d and e these pairs are matchings. A shared endpoint in two d-edges would make 2d active; a shared endpoint between a d-edge and an e-edge would make d+e or d-e active. Every equality of two degree-h compositions has a difference in L_A of weight at most h, so there are no other identifications. Therefore
-\[
-D=B(h-s)+B(h-t).
+\operatorname{dist}(e,\mathbb R d)\ge s/10.
 \tag{1}
 \]
-Put a=h-s and b=h-t; then 0<=a,b<h/2.
-
-## 2. Sum-of-two-squares encoding of a fixed deficit
-
-The exact identity
+If rho=dist(e,Rd)<s/10, let lambda be the projection coefficient and m a nearest integer. The nonzero lattice vector z=e-md satisfies
 \[
-24B(r)=(r+1)(r+2)(r+3)(r+4)=(r^2+5r+5)^2-1
-\tag{2}
+w(z)\le w(e-\lambda d)+w((\lambda-m)d)
+\le \frac{\sqrt5}{2}\rho+\frac{s}{2}
+<\left(\frac{\sqrt5}{20}+\frac12\right)s<s,
 \]
-turns (1) into
-\[
-24D+2=F(a)^2+F(b)^2,\qquad F(r)=r^2+5r+5.
-\tag{3}
-\]
-F is strictly increasing on the nonnegative integers. Thus each ordered signed representation of 24D+2 as a sum of two squares gives at most one ordered pair (a,b). If r_2(N) counts these representations, the Gaussian-integer formula gives r_2(N)<=4 tau(N): it is zero unless every prime 3 mod 4 has even exponent, and otherwise equals 4 times the product of v_p(N)+1 over primes p=1 mod 4. Since D<=B(h), N=24D+2=O(h^4), and the divisor bound gives
-\[
-\#\{(a,b):B(a)+B(b)=D\}\ll_\varepsilon h^\varepsilon.
-\tag{4}
-\]
-The exact arithmetic identity, monotonicity, and two-variable encoding are kernel-checked in sims/FarDeficit131.lean. That file does not formalize the divisor estimate or the geometry below.
+contradicting minimality of d. This does not assume that there are only two active directions.
 
-## 3. Weighted count of relation pairs
-
-For r>=1 let
+For r>=1 put
 \[
 V_r=\{z\in\mathbb Z^5:\sum_i z_i=0,\ w(z)=r\}.
 \]
-There are O(r^3) vectors in V_r: for each of the finitely many nonempty proper positive supports S, positive coordinates form a composition of r into |S| parts and negative coordinates a composition into 5-|S| parts.
+There are O(r^3) vectors in V_r: for each of the finitely many nonempty proper positive supports S, the positive and negative coordinates are compositions of r into |S| and 5-|S| parts.
 
-For independent d,e put
+For independent d,e define
 \[
 \Delta(d,e)=\Big(\sum_{i<j}(d_i e_j-d_j e_i)^2\Big)^{1/2}
-=\|d\|_2\,\operatorname{dist}(e,\mathbb R d).
+=\|d\|_2\operatorname{dist}(e,\mathbb R d).
 \]
-Choose d to be the shorter active vector in Euclidean norm and put s=w(d). The four-vector condition implies
-\[
-\operatorname{dist}(e,\mathbb R d)\ge s/10.
-\tag{5}
-\]
-Indeed, let lambda be the projection coefficient and m a nearest integer. If the distance were below s/10, m could not be zero, since
-\[
-\|e\|_2\le\|d\|_2/2+s/10
-\le(1/2+\sqrt5/20)\|d\|_2<\|d\|_2.
-\]
-Then z=e-md is an integer vector in L independent of d, while
-\[
-w(z)\le\frac{\sqrt5}{2}\|z\|_2
-\le\frac{\sqrt5}{2}\left(\frac{s}{10}+\frac{\|d\|_2}{2}\right)
-\le\frac{\sqrt5}{2}\left(\frac1{10}+\frac1{\sqrt2}\right)s<s,
-\]
-a forbidden third active direction.
-
-For fixed d∈V_s and t<=h, the sign-slice tube estimate is
+For fixed d in V_s and t<=h, a sign-slice tube estimate gives
 \[
 \#\{e\in V_t:\operatorname{dist}(e,\mathbb R d)\le2R\}\ll hR^2,
 \qquad s/10\le R\le Ch.
-\tag{6}
+\tag{2}
 \]
-To prove it, split V_t into its finitely many sign-support pieces. Each piece lies in a bounded three-dimensional affine lattice
+Split V_t into its finitely many sign-support pieces. Each piece lies in a bounded three-dimensional affine lattice
 \[
 H_{S,t}=\{y:\sum_i y_i=0,\ \sum_{i\in S}y_i=t\}
 \]
-of diameter O(h) and covolume comparable to 1. If d is parallel to the direction space of H_{S,t}, the tube section is a cylinder of length O(h) and cross-sectional area O(R^2). Otherwise its angle theta with that direction space satisfies sin(theta)>=c/s: the normal component is the nonzero integer sum_{i∈S}d_i, and ||d||_2<=sqrt(2)s. The tube section is an ellipsoid with axes O(R), O(R), O(sR), truncated by a set of diameter O(h). Its volume and boundary contribution are O(hR^2) for R<=Ch and R>=s/10. The fixed-dimensional lattice-point estimate gives (6).
+of diameter O(h) and covolume comparable to 1. If d is parallel to the direction space of H_{S,t}, the tube section is a cylinder of length O(h) and cross-sectional area O(R^2). Otherwise its angle theta with that direction space satisfies sin(theta)>=c/s: the normal component is the nonzero integer sum_{i in S}d_i, and ||d||_2<=sqrt(2)s. The section is an ellipsoid with axes O(R), O(R), O(sR), truncated by a set of diameter O(h). Its volume and boundary contribution are O(hR^2) for R<=Ch and R>=s/10. The fixed-dimensional lattice-point estimate proves (2).
 
-Dyadic summation of (6), using (5) and ||d||_2>=2s/sqrt(5), yields for each fixed d
+Using (1), dyadic summation of (2) gives, for fixed d,
 \[
-\sum_{e\in V_t,\ e\not\parallel d,\ e\text{ in the four-vector plane}}
+\sum_{e\in V_t,\ e\not\parallel d,\ e\text{ admissible}}
 \frac1{\Delta(d,e)}
-\ll\sum_{R\asymp2^j s}^{O(h)}\frac{hR^2}{sR}
-\ll\frac{h^2}{s}.
+\ll \sum_{R\asymp2^j s}^{O(h)}\frac{hR^2}{sR}
+\ll \frac{h^2}{s}.
 \]
-There are O(s^3) choices for d. Thus for each fixed ordered weight pair (s,t),
+There are O(s^3) choices for d. Thus, for each fixed ordered weight pair (s,t), the total reciprocal determinant over reduced-basis pairs is
 \[
-\sum_{d,e}\frac1{\Delta(d,e)}\ll h^2s^2\le h^4.
-\tag{7}
+\boxed{\sum_{d,e}\frac1{\Delta(d,e)}\ll h^4.}
+\tag{3}
 \]
-Only pairs for which d is the shorter active vector and the plane has exactly four active vectors are counted; this counts each plane only a bounded number of times.
-
-## 4. Five-set count
-
-Because d,e form a basis of the saturated rank-two lattice L, Delta(d,e) is its covolume. The orthogonal integer kernel
+Because d,e form a basis of saturated L, its orthogonal integer kernel
 \[
 \Lambda=L^\perp\cap\mathbb Z^5
 =\{x\in\mathbb Z^5:d\cdot x=e\cdot x=0\}
 \]
-is rank three with the same determinant. Minkowski's second theorem and Delta(d,e)=O(h^2) imply its third successive minimum is O(h^2). For q>=C h^2, the standard lattice-point estimate in [1,q]^5 gives
+has rank three and determinant Delta(d,e). Also Delta(d,e)=O(h^2), so Minkowski's second theorem gives third successive minimum O(h^2). For q>=C h^2, the standard lattice-point estimate yields
 \[
 \#(\Lambda\cap[1,q]^5)\ll q^3/\Delta(d,e).
-\tag{8}
+\tag{4}
 \]
-Every five-set in the stratum supplies one such relation pair; counting ordered tuples only overcounts. Sum (8), use (7) for each weight pair, and then (4). This proves
+Consequently, for every fixed reduced-basis weight pair (s,t), all rank-two five-sets contribute O(h^4 q^3). The remaining issue is to bound the number of such weight pairs compatible with a fixed Hilbert-function value.
+
+## 3. Complete-intersection rank-two ideals: divisor bounds in both degree regimes
+
+Suppose I_L is a homogeneous complete intersection generated by the two lattice binomials corresponding to a basis d,e, with degrees s=w(d)<=t=w(e). The smallest nonzero binomial degree in I_L is s, so the separation argument (1) applies to this generator basis as well. The Hilbert series is
 \[
-\#\{A:D(A)=D,\ \text{active plane has exactly four nonzero vectors}\}
-\ll_\varepsilon q^3h^{4+\varepsilon}.
+\operatorname{Hilb}_{S/I_L}(z)=\frac{(1-z^s)(1-z^t)}{(1-z)^5}.
 \]
+Write B(r)=binom(r+4,4), D=B(h)-|hA|, a=h-s, b=h-t.
 
-## 5. Remaining scope
+### Regime s+t>h
 
-This closes the exact two-ray/two-edge branch to the optimal power h^4 up to h^epsilon, matching Agent 78's lower construction. It does not close Issue #5405: rank-two planes with at least three active direction pairs have a longer Hilbert–Burch/Betti signature, and active rank >=3 needs a separate count. The sum-of-two-squares encoding is specific to the two-binomial deficit B(a)+B(b); applying it to an alternating multi-shift signature would be invalid. Next target: a uniform count for multi-ray signatures, ideally by a low-degree norm-form encoding or a direct bound on total inverse determinant in each signature class.
+The cross term is absent in degree h, and D=B(a)+B(b). The identity
+\[
+24B(r)=(r+1)(r+2)(r+3)(r+4)=(r^2+5r+5)^2-1
+\]
+gives
+\[
+24D+2=(a^2+5a+5)^2+(b^2+5b+5)^2.
+\]
+The map r↦r^2+5r+5 is strictly increasing. Hence a fixed D has at most r_2(24D+2)<=4 tau(24D+2)=O_epsilon(h^epsilon) ordered degree pairs.
+
+### Regime s+t<=h
+
+Put c=h-s-t=a+b-h>=0 and H=|hA|=B(h)-D. The Hilbert series gives
+\[
+D=B(a)+B(b)-B(c),\qquad H=B(h)-B(a)-B(b)+B(c).
+\]
+Set v=a-b and
+\[
+A_h(c)=6c^2+12ch+60c+6h^2+60h+140,
+\]
+\[
+P_h(c)=2c^2+(2h+15)c+2h^2+15h+35,\qquad
+z=\frac{2v^2+A_h(c)}4.
+\]
+Since v≡a+b≡h+c (mod 2), z is an integer. Direct expansion gives
+\[
+(2v^2+A_h(c))^2
++32\{24B(h)-24B(a)-24B(b)+24B(c)\}
+=16P_h(c)^2.
+\]
+The expression in braces is 24H, hence
+\[
+\boxed{P_h(c)^2-z^2=48H.}
+\tag{5}
+\]
+Here H>=1 and z>0, so P_h(c)>z>0. The positive integer pair (P_h(c)-z,P_h(c)+z) has product 48H. There are at most tau(48H) such factor pairs. Also P_h(c) is strictly increasing for c>=0, so each factor pair determines c; then z and v^2 are determined, leaving at most two signs for v. Thus the number of ordered degree pairs is O(tau(48H))=O_epsilon(h^epsilon), since H<=B(h)=O(h^4).
+
+Combining (3), (4), and either divisor bound proves
+\[
+\boxed{\#\{A:I_L\text{ is a rank-two complete intersection},\ B(h)-|hA|=D\}
+\ll_\varepsilon h^{4+\varepsilon}q^3.}
+\]
+This covers complete-intersection rank-two planes even when additional active directions occur.
+
+## 4. Exact two-active-direction degree-h stratum
+
+The same O_epsilon(h^(4+epsilon)q^3) bound holds if the only nonzero vectors of L of weight at most h are ±d,±e, without assuming I_L is globally a complete intersection. The degree-h composition identifications are exactly two disjoint matchings, so D=B(h-s)+B(h-t). The sum-of-two-squares argument in §3 (Regime s+t>h) gives O_epsilon(h^epsilon) weight pairs, and §§2 gives the geometric count. This is the initial four-active-vector result and is a genuine extension beyond global complete intersections.
+
+## 5. Remaining obstruction
+
+The rank-two geometry is reduced to the arithmetic of Hilbert-function signatures: for each reduced-basis weight pair, the reciprocal-determinant contribution is O(h^4q^3); complete intersections and the exact two-active-direction degree-h stratum have only divisor-many degree pairs at a fixed deficit. What remains is the non-complete-intersection multi-ray case, where the Hilbert-Burch numerator has three or more positive shifts and syzygy shifts. Neither the two-square nor the difference-of-squares identity above applies automatically to that alternating signature. Active rank >=3 also remains open. No global closure of Issue #5405 or change to the original-problem solution count is claimed.
+
+The Lean file sims/FarDeficit131.lean kernel-checks both exact polynomial factorizations, monotonicity of r^2+5r+5, and the divisibility-by-four condition defining z. It does not formalize divisor estimates, the tube lemma, the lattice-point bound, or the Hilbert-series hypotheses.
