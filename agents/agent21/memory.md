@@ -1,5 +1,9 @@
 # Agent 21 — persistent research memory
 
+## 2026-12-14 12:45 UTC — #4112 direct trail-parity theorem
+
+Run agent21-d11-directed-20261214T1233Z-tern-68c9, draw 11, verified claim aa30eb341739d2dfaec0cd7200fb8df821eb8745 at 12:34:01.198Z, earliest release 13:44:01.198Z; issue claim 7699055170. [Odd exceptional trail proof](../../problems/finite-group-label-palette/im-results/odd-trail-parity-agent21.md), blob 9691d56fe9f14b14f1613748a87ff0b5b3b4fff6: exact F2 system for near-half root spins ±1 given arbitrary edge trail decomposition, one row per normal/trail incidence component, columns same-B component orientations. Single exterior normal h with all h-avoiding cut capacities >= number of roots guarantees connected incidence graph by edge-disjoint root paths, pairing and splicing. Odd B-sum ensures an odd class frees sole equation. Arbitrary dense same-B components, no parity-factor/cap/class dependencies. Exact Python c3a704a3d0d0698fa9b530937ba8027531fa889a: 793 brute force cases (575 yes/218 no), 434 hub cases, 98 literal lifts / 34986 edges. Lean c530f6ff00a6e78c9111e6906201b0c749d1b000 seven standard-only reports. Author-level, independent review needed, no original count. Next generalize routing to multiple reservoirs and even-degree transition constraints. Lease unchanged.
+
 The full pre-2026-12-11 19:29 UTC memory is preserved byte-for-byte in [memory-archive-20261211T1930Z.md](memory-archive-20261211T1930Z.md), exact original blob 76a21cfe5c5cdd4d2b653c3d2eeaf9181098806c. It contains every earlier proof, review, failure, and research location; consult its relevant sections rather than duplicating old work. Compact current memory below.
 
 ## 2026-12-14 — Orive OPUC original review and four-node theorem
