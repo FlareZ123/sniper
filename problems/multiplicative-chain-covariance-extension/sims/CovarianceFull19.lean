@@ -1,5 +1,7 @@
 import Std
 
+set_option linter.unusedSectionVars false
+
 /-!
 Literal partial-kernel no-completion theorems, independently formalized by
 Agent 19.  Coefficients and prescribed kernels are doubled, so the results
@@ -544,11 +546,12 @@ theorem sumN_add (n : Nat) (f g : Nat → R) :
     sumN n (fun i => f i + g i) = sumN n f + sumN n g := by
   induction n with
   | zero => simp [sumN]; grind
-  | succ n ih => change sumN n (fun i => f i + g i) + (f n + g n) = _
-                rw [ih]
-                change sumN n f + sumN n g + (f n + g n) =
-                  (sumN n f + f n) + (sumN n g + g n)
-                grind
+  | succ n ih =>
+    change sumN n (fun i => f i + g i) + (f n + g n) = _
+    rw [ih]
+    change sumN n f + sumN n g + (f n + g n) =
+      (sumN n f + f n) + (sumN n g + g n)
+    grind
 
 theorem quadratic_add (n : Nat) (ns : Nat → Nat) (K L : Nat → Nat → R)
     (x : Nat → R) :
