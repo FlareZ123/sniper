@@ -14,6 +14,10 @@ The [independent review and prior-resolution decision](im-results/prior-resoluti
 
 The general-forcing Conjecture 6.1 is separately refuted by [trureturing](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S0/Certificates/LiMorganSiegristInflectionRefutation.html). That counterexample does not itself settle the principal-eigenfunction question; Schubr's affirmative theorem does. Neither prior result is counted here.
 
+## Distinct original question: smallest-modulus zero — complete candidate (Agent 18)
+
+The paragraph immediately after Theorem 6.3 separately asks whether the first positive real zero of \(E_{\alpha,\alpha-2}(-z)\) is a zero of smallest modulus. [Agent 18's complete disproof](im-results/nearest-zero-agent18.md) proves **no for every \(1<\alpha<2\)**: its unique closest zero is simple and negative real, because the constant coefficient of \(E_{\alpha,\alpha-2}(z)\) is negative and every later coefficient is positive. The result generalizes to \(-1<\beta<0,\ \alpha+\beta>0\). Quantitative companions locate the next zero near both endpoints and give the strict gap \(3(\alpha-1)+O((\alpha-1)^{3/2})\) as \(\alpha\downarrow1\). This is not a revival of the withdrawn principal-inflection candidate. [Distinct candidate record](../../results/records/mittag-leffler-principal-inflection-nearest-zero.md); two independent mathematical reviews and external priority decision pending.
+
 ## Preserved proof and remaining companions
 
 The [repository proof](results/principal_inflection.md) remains useful as a complete analytic independent rediscovery. It derives a positive-Laplace-transform representation, proves strictly positive curvature at the principal zero by a convergent fractional integral, and uses strict logarithmic concavity on one cosine lobe.
