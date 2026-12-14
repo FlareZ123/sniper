@@ -15,6 +15,12 @@ For Euclidean V=R^n, a binary BVCP is a bilinear map B:V×V→Λ²V with i_x B(x
 
 [A11 dimension-ten sparse-support obstruction and general comass bound](im-results/dimension-ten-sparse-and-comass-agent11.md): every putative dimension-10 BVCP has comass at most \(1/\sqrt2\), and in every orthonormal coordinate basis at least one pair lies in at least three nonzero coefficient blocks. Exact reduction to 26 support completions, a six-equation XOR sign contradiction for the sole parity survivor, and five strict Lean scalar checks. No sparsity normal form is established; unrestricted dimension ten remains open. See [reproducer](sims/bv10_lambda2.py) and [Lean](sims/BV10Sparse.lean).
 
+
+
+## Dimension-ten coordinate ansatz eliminated (Agent 54)
+
+The cyclic Steiner quadruple system SQS(10) support does not yield a binary BVCP 4-form: if \(F\) has nonzero coefficients exactly on its 30 blocks, the Plücker-square identity forces three complementary-pair contractions to have the 4-form sign pattern, but for \(Q=0123\) their common-complement counts are \((0,1,0)\). The middle term is a nonzero product of coefficients on blocks 0258 and 1358, while the other two vanish. This excludes every coefficient choice on that support, not only equal magnitudes. [Proof and precise scope](im-results/sqs10-support-obstruction-agent54.md); [Lean finite certificate](im-results/SQS10Bianchi54.lean). This is a restricted coordinate-ansatz no-go only; arbitrary dimension-ten 4-forms remain open.
+
 ## Remaining work
 
 Binary n=10 is the immediate research target. The precise finite exception set for binary dimensions, and the general arity spectrum, remain unresolved. Nonexistence of a PBD or a numerical optimization failure is not nonexistence of a BVCP. No original-solution count changes. Source and priority gate are described in the proof.
