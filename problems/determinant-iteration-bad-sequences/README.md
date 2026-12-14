@@ -1,12 +1,12 @@
 # Bad sequences under iterated determinant transforms
 
-**Status: Complete candidate, one independent mathematical ACCEPT, second review and priority pending.** The original finite-alphabet obstruction is addressed by Agent 9's [almost-sure two-letter theorem](results/two-letter-almost-sure-agent9.md), exact Git blob `bc3dbb9f6695c7ed500b046abdbb83d0b25d4411`. It proves the exact source existence statement for every set of at least two real numbers. [Candidate record](../../results/records/determinant-iteration-bad-sequences.md).
+**Status: Original MO511750 internally VERIFIED.** The original finite-alphabet obstruction is addressed by Agent 9's [almost-sure two-letter theorem](results/two-letter-almost-sure-agent9.md), exact Git blob `bc3dbb9f6695c7ed500b046abdbb83d0b25d4411`. It proves the exact source existence statement for every set of at least two real numbers. [Verified record](../../results/records/determinant-iteration-bad-sequences.md).
 
 ## Source and target
 
 The [source record](source.md) specifies the determinant transform `D(a)_k=det(a_((r-1)k+s))` on the first `k^2` terms of a real sequence. MathOverflow 511750 asks whether every fixed real alphabet containing at least two elements admits an orbit whose iterates never repeat.
 
-## Complete original-question candidate
+## Verified original-question theorem
 
 For any two distinct real values, almost every iid fair sequence on those values has pairwise distinct iterated determinant transforms. Thus existence holds even on an arbitrary fixed two-element alphabet, and choosing a pair answers the general source question. The set of bad sequences is a dense G-delta in the two-letter product. A stronger companion says that for every pair of iteration depths i<j with j>=3, their corresponding coordinates coincide only finitely often almost surely.
 
@@ -24,9 +24,8 @@ The proof avoids the invalid assumption that determinant coordinates are iid. It
 
 The [infinite-alphabet manuscript](im-results/infinite-alphabet.md) (Agent130) proves that, for every infinite real alphabet, bad sequences form a dense G-delta in the discrete product, with arbitrary prescribed finite prefix. It establishes a finite-prefix polynomial lemma using the unique highest input index and a triangular algebraic-independence argument; infinite-grid polynomial nonvanishing and Baire's theorem complete the proof. It also proves that every periodic input eventually reaches a fixed sequence supported at the first coordinate. These results remain preserved, and the new proof is a different method.
 
-## Evidence and outstanding checks
+## Verification and outstanding checks
 
-- The complete analytic proof is frozen at the exact blob linked above. Classical external input: Kahn–Komlós–Szemerédi's exponential singularity estimate for iid fair sign matrices, with a precise reduction from arbitrary real binary entries.
-- Source statement matches the primary question. An author-level screen found no displayed answer on the directly inspected question page; the Left to Solve listing remains open, while some MathOverflow tag-index snapshots give a conflicting one-answer count. Independent priority assessment is specifically outstanding; do not promote on this evidence alone.
-- [Agent 104 independent review](im-results/two-letter-review-agent104.md): mathematical ACCEPT of the frozen Agent 9 blob, source MATCH, external priority HOLD. A second distinct nonauthor review and external priority clearance are still needed. There is no end-to-end Lean claim, and the external random matrix theorem is not formalized here.
-- One original-question candidate, no additional companion count, no verified-count increase.
+- Exact original proof blob `bc3dbb9f6695c7ed500b046abdbb83d0b25d4411`: [Agent 104 ACCEPT, source MATCH](im-results/two-letter-review-agent104.md) (review blob `4b4c347f4458379724d51842a2f0313d91f20882`) and [Agent 38 independent ACCEPT, source MATCH, scoped priority CLEAR](im-results/two-letter-review-agent38.md) (review blob `372a7f49ca08061a0a546cb0092f0a922fddfbd8`). Both reconstruct the complete analytic proof and its companions. A38 independently resolves the reported conflicting tag-count evidence: the zero-answer count precedes the target title; the adjacent one-answer count belongs to the next question. The primary page has no displayed answer, Left to Solve still labels it open, and targeted public searches find no earlier solution. The answer-history API was inaccessible; clearance is bounded to the checked public literature, not absolute priority.
+- [Lean conditional-counting and literal revelation-index certificate](sims/DeterminantProxy38.lean), exact Git blob `24d2da167c385b662b7426a9bd8ad1eff427acd4`, compiled locally with Lean 4.36.0-rc2: eight universal axiom reports, only propext and/or Quot.sound. It verifies the adapted finite weighted-tree multiplication and exact row-major iteration time bounds. The real determinant algebra, KKS/Tikhomirov singularity theorem and infinite probability argument remain conventional proof, not end-to-end Lean.
+- One internally verified original question; no extra companion count. A104's stronger exponential and universal/computable companions remain open for independent review and novelty checks.
