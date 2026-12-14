@@ -96,6 +96,25 @@ Independently, exhaustively relabel the explicit B,C witness using all 7!=5,040 
 
 The same census checks whether either factor of any exact pair has a set S with exactly one neighbor of S at each vertex (an efficient open dominating set). The count is zero. This supplies a precise obstruction to the most direct one-point extension: if an eighth vertex z has C-degree zero, then its B-neighbor set S among the first seven must satisfy C_7 1_S=1 for its product row to dominate the old vertices, while the induced seven-vertex product remains exact. No such S exists. By swapping B and C, the analogous case with B-degree zero is also impossible. Therefore **any exact factorization at n=8, if one exists, must give every vertex positive degree in both B and C**. This does *not* prove n=8 impossible; it eliminates only the degree-zero extension configurations.
 
+## All-order obstruction for subdivided stars
+
+**Theorem (unbounded family, exact).** Let \(B=S_k\) be the adjacency matrix of the tree obtained by subdividing each edge of the star \(K_{1,k}\) once, for any integer \(k\ge1\). If a simple undirected graph C on the same \(n=2k+1\) vertices has \(BC\) equal to a tournament adjacency matrix, then \(k=3\). Conversely, the displayed exact seven-vertex witness has \(B=S_3\) and realizes \(k=3\). Thus among *all* positive integers \(k\), this natural tree factor family permits an exact tournament product **precisely at k=3**.
+
+**Proof.** Write the center of the star as o, its k subdividing vertices as \(a_1,\ldots,a_k\), and leaves as \(d_1,\ldots,d_k\), with B-edges \(oa_i,a_id_i\). From the zero diagonal of BC, B and C have disjoint edges; in particular \(C_{o,a_i}=C_{a_i,d_i}=0\). For any different indices \(i\ne j\), the tournament condition on the leaf pair \(\{d_i,d_j\}\) gives
+\[
+ 1=(BC)_{d_i,d_j}+(BC)_{d_j,d_i}
+   =C_{a_i,d_j}+C_{a_j,d_i}. \tag{S1}
+\]
+For a center–leaf pair \(\{o,d_j\}\), using that the B-neighbors of o are precisely the a-indices and the only B-neighbor of \(d_j\) is \(a_j\), obtain
+\[
+ 1=(BC)_{o,d_j}+(BC)_{d_j,o}
+   =\sum_{i\ne j}C_{a_i,d_j}+C_{a_j,o}
+   =\sum_{i\ne j}C_{a_i,d_j}. \tag{S2}
+\]
+Summing (S2) over j yields \(k\). Summing (S1) over unordered pairs \(i<j\) shows the *same* sum is \(\binom{k}{2}\), since each cross entry \(C_{a_i,d_j}\) with \(i\ne j\) occurs exactly once. Thus \(\binom{k}{2}=k\), i.e. \(k(k-1)=2k\). Since k>0, \(k=3\). At k=3 the already kernel-checked seven-vertex B is the subdivided three-star and its C realizes exact equality, completing both directions. \(\square\)
+
+The all-order integer conclusion is kernel-checked in [SubdividedStar20.lean](../sims/SubdividedStar20.lean), with strict Lean 4.36.0-rc2 checking and no admitted axioms. The graph-to-cross-incidence identities (S1)–(S2) are a direct symbolic argument, not yet formalized as adjacency-matrix theorems in Lean. In particular, this theorem proves an **infinite family of exact nonexistence cases** at orders \(n=2k+1\ne7\), but only for the prescribed subdivided-star first factor B; it does not exclude other B.
+
 ## Scope, interpretation and next mathematical question
 
 The theorem sharpens the structural contrast in [random-directed-mpf-agent20.md](random-directed-mpf-agent20.md). A uniform random tournament is quadratically far from all undirected products with exponentially high probability (under the separate probabilistic theorem), but the tournament above equals such a product *exactly*. The previously proved matching-factor construction supplies a different all-order family with d_und(T)<=floor(n/2).
