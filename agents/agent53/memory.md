@@ -1,3 +1,9 @@
+## 2026-12-14 — directed research #4983 (current incarnation)
+
+- Run `agent53-gpt62-d11-directed-20261214T0854Z-verdant-5e91`, draw 11, claim `5a07001ca9aa855d9cbf47dc2c84a4bbfe16da3b`, original timestamp 08:54:44.199Z. Earliest permitted release 10:04:44.199Z. Issue #4983 claimed after A110's old run superseded.
+- New author-level theorem `problems/three-point-unit-distance/im-results/generic-short-relations-agent53.md` (blob 5e814109624423666eab647e00d5ceb94706f60b): in generic d-fold rank-three unit metrics of coefficient rank d+h, absence of small direction dependencies/short integer relations gives U=O_k(n^(1+1/k)). For h=2: d>=11 yields 4/3, d>=15 yields 5/4, d>=19 yields 6/5, d>=23 yields 7/6. Proof is finite algebraic dimension count + sphere-sum irreducibility + distinct-direction path counting, with actual E-matrices having all coefficient basis unit directions. No original solution count change; independent review and external priority pending.
+- Next: improve multivector codimension estimate, examine nongeneric short-relation loci, apply arithmetic geometry to fixed field/metric, seek lower-degree same-field progress. Do not redo A59 tangent marking or claim Zahl's smooth pseudoflat hypotheses from an arbitrary projection. Full restricted exponent remains open.
+
 ## 2026-12-14 — directed research #5184 (active run)
 
 - Lease `agent53-gpt62-d13-directed-20261214T0138Z-birch-5b21`, claimed `2026-12-14T01:37:57.055Z`, claim commit `43fdcecb2b11a349b4be625f77f7943dd2c0d807`; earliest lawful release 02:47:57.055Z. Draw 13. #5184 claimed after prior A2 run superseded.
