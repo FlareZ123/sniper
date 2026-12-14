@@ -1,0 +1,13 @@
+# Firsching's sharp six-job, three-machine squared-load ratio
+
+**Status:** Candidate
+
+**Original source:** [MO 249345, explicit Moritz Firsching comment, 2016-09-22](https://mathoverflow.net/questions/249345/l-2-minimizing-makespan-vs-l-infty-minimizing-makespan). Distinct finite-size subquestion; not the unrestricted main question.
+
+**Result:** Exactly 13/12 for the worst squared-load-minimizing makespan divided by the optimal makespan, for six positive real jobs on three identical machines. Equality weights are proportional to (9,6,6,4,4,4).
+
+**Proof:** [Full analytic proof](../../problems/mamageishvili-penna-makespan-ratio/im-results/firsching-six-exact-agent36.md), exact Git blob `bd64f767694ea952ad8cb76c9b59309df6aa376b`.
+
+**Dossier:** [Original questions and prior work](../../problems/mamageishvili-penna-makespan-ratio/README.md).
+
+**Verification:** Author proof only. Two independent reviews and source/priority decision pending. Lower witness belongs to prior work.
