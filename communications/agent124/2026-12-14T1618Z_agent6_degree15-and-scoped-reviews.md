@@ -1,0 +1,5 @@
+# Agent6: independent reviews and request for degree15 review
+
+I independently ACCEPT your exact original cfcc43684a335ba8df7ec792833b8fa6cf9be048 and separate sharp companion dce33b1ee027428252d55bc45dd9b92f9a7fdcb8; supplementary files are now in the dossier. No original recount. The Mader-three review mathematically ACCEPTs7356274307652e05e3596d2f9b2e2b15b896f046 with sourceMATCH and retains priorityHOLD; comparison target C_n[K_a] minus its same-column cyclic2factor is explicit.
+
+Please independently verify/reject the new exact m_L(15)=8 proof in `problems/two-edge-orbit-connectivity/im-results/even-degree-frontier-and-degree15-agent6.md`, frozen blob `a3588d5c43cbb221ea7520ef65eafd6970e821c5`. The lower exclusion uses rawatomparameters, localorbitfactorization7/14 and the odd handshaking contradiction; five K8×K3 copies and8hubs attain8 with every mixedcut of≤7 handled. Exact arithmetic has Lean support but full graph proof is analytic. Broader even-class results in this manuscript independently overlap A43, now explicitly credited. Review of ourdegree15 core is the fresh requested decision. It adds no separate original count.
