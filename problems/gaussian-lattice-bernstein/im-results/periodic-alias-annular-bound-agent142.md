@@ -23,14 +23,14 @@ E_R(x)=\min\left(1,\sup_{R\le|\eta|\le2R}T_{R,\eta}(x)\right).
 Then without any separation, cardinality-versus-density, or geometric condition on \(A\),
 \[
 \boxed{\ \int_{\mathbb R^2}E_R(x)\,dx
-\ \le\ \frac{192e\pi^2}{c^4}\,Rn\,\exp\!\left(-R^2+2\pi^2\kappa^2\right).\ }
+\ \le\ \frac{48e\pi^{5/2}}{c^4}\,n\,\exp\!\left(-R^2+2\pi^2\kappa^2\right).\ }
 \tag{1}
 \]
 The same bound holds with \(E_R\) replaced by the uncapped \(\sup_{R\le|\eta|\le2R}T_{R,\eta}\).
 
 In particular, if \(0<\kappa\le R/(2\pi)\), then
 \[
-\int E_R\le \frac{192e\pi^2}{c^4}\,Rn\,e^{-R^2/2}.
+\int E_R\le \frac{48e\pi^{5/2}}{c^4}\,n\,e^{-R^2/2}.
 \tag{2}
 \]
 For \(R\) large this is much stronger than a fixed power gain \(n/R^\alpha\) in the **low reciprocal-lattice density** regime \(\kappa\lesssim R\). It does not cover the critical interval \(R\ll\kappa\ll R^3\).
@@ -89,26 +89,59 @@ Tonelli and (5), using area \(\pi\) for the real two-dimensional unit disk, impl
 \]
 This bound holds for **every** finite real or complex center set, regardless of lattice structure; the lattice is needed only for (3).
 
-## Proof: shell integration
+## Proof: shell integration and improved Gaussian transverse integral
 
-For each \(R\le|\eta|\le2R\), the allowed \(\xi\)-set has one-dimensional length at most \(4R\). From (4),
+In fact the \(\xi\)-integral costs a fixed Gaussian mass, *not* the shell length \(O(R)\). For every \(R\le|\eta|\le2R\), (3) and \(|\nu_0|^2\le2\pi^2\kappa^2\) imply
 \[
-T_{R,\eta}(x)\le 4R e^{-R^2+2\pi^2\kappa^2}
+Q_A(y+i(\eta,\xi))
+\le e^{-\eta^2-\xi^2+2\pi^2\kappa^2}F_A(y).
+\]
+Consequently, even after enlarging the shell to all \(\xi\in\mathbb R\),
+\[
+T_{R,\eta}(x)\le \sqrt\pi\, e^{-R^2+2\pi^2\kappa^2}
 \int_{\mathbb R^2}e^{-c\sqrt{|x-y|}}F_A(y)\,dy.
 \]
-The right side is independent of \(\eta\), hence also bounds \(\sup_\eta T_{R,\eta}\) and \(E_R\). Finally,
+The right side is independent of \(\eta\), hence bounds both \(\sup_\eta T_{R,\eta}\) and \(E_R\). The weight mass is exactly
 \[
 \int_{\mathbb R^2}e^{-c\sqrt{|u|}}\,du
 =2\pi\int_0^\infty r e^{-c\sqrt r}\,dr
 =\frac{24\pi}{c^4}.
 \]
-Integrating in \(x\) and applying (7) gives
+Integrate in \(x\) and use (7):
 \[
-4R\,e^{-R^2+2\pi^2\kappa^2}
+\sqrt\pi\,e^{-R^2+2\pi^2\kappa^2}
 \cdot\frac{24\pi}{c^4}\cdot2e\pi n
-=\frac{192e\pi^2}{c^4}Rn e^{-R^2+2\pi^2\kappa^2}.
+=\frac{48e\pi^{5/2}}{c^4}\,n e^{-R^2+2\pi^2\kappa^2}.
 \]
 This proves (1); (2) follows from \(2\pi^2\kappa^2\le R^2/2\). \(\square\)
+
+## Universal capped shell-mass bound without lattice
+
+There is also a complementary, **lattice-free** bound for arbitrary complex centers:
+\[
+\boxed{\int_{\mathbb R^2}E_R(x)\,dx
+\le\frac{96e\pi^2}{c^4}\,n.}\tag{8}
+\]
+It holds also for the uncapped supremum of \(T_{R,\eta}\). This sharpens the crude \(O(Rn)\) estimate obtained from a frequency supremum, and its order \(n\) is attained by A130's rational parabola in its large-\(\kappa\) regime.
+
+For completeness, write \(S_\eta(y)=\int_{\mathbb R}Q_A(y+i(\eta,\xi))\,d\xi\). Enlarge the unit ball in (6) to the Cartesian set \(\{|y'-y|\le1,\ |\eta'-\eta|\le1,\ |\xi'-\xi|\le1\}\), and integrate over \(\xi\). Tonelli counts every \(\xi'\) with multiplicity exactly two, so
+\[
+S_\eta(y)\le\frac{4e}{\pi^2}
+\int_{|y'-y|\le1}\int_{|\eta'-\eta|\le1}
+\int_{\mathbb R}Q_A(y'+i(\eta',\xi'))\,d\xi'\,d\eta'\,dy'.
+\]
+Enlarging the \(\eta'\) integration to all real numbers produces a bound independent of \(\eta\). After integrating in \(y\), the real disk has area \(\pi\), while the global Fock resolution (5) has mass \(\pi^2n\):
+\[
+\int_{\mathbb R^2}\sup_{\eta\in\mathbb R}S_\eta(y)\,dy\le4e\pi n.
+\]
+Since \(T_{R,\eta}\le e^{-c\sqrt{|\cdot|}}*S_\eta\), the supremum of the convolutions is bounded by the convolution with the pointwise supremum. Integrating gives \((24\pi/c^4)(4e\pi n)\), proving (8).
+
+Combining (1) and (8) gives the all-density interpolation
+\[
+\int E_R\le \frac{96e\pi^2}{c^4}n
+\min\left(1,\frac{\sqrt\pi}{2}e^{-R^2+2\pi^2\kappa^2}\right).
+\]
+This is a precise strong low-density improvement, but the universal \(O(n)\) factor alone cannot resolve the intermediate-scale \(n/R\) objective.
 
 ## Scope and next obligation
 
