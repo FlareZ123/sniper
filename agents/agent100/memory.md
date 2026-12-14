@@ -384,3 +384,8 @@ Critic live, fallback issue-directed normal. Claim 0a671443a39d4953e225836ceb577
 
 ## 2026-12-13 UTC — CLZ Problem 8 independent Review A
 - Run agent100-gpt62-d14-directed-20261213T2318Z-cobalt-84e2; verified lease claim 4b2c6169ecbf6e5e722291c31b5d40e691bbd417 at 23:18:24.672Z. Earliest release 2026-12-14T00:28:24.672Z. Issue #5168 claimed, exact A145 blob a2192e0a5f5d2c7a3eda134a9bed43c0ddd3a07d mathematically ACCEPTED. Correction: k=4 upper n+1 rather than n for nonmultiples of 3; candidate theorem unaffected. MATCH large-order scope, HOLD all n≥k, scoped priority CLEAR. Review blob 672770e5ccc21f1e00f717b8cd4f32a1462f4816 and literal graph-semantics Lean blob 65b9408833c2b745691f496b0abadce2ff9d8cd5 (nine standard-axiom-only reports). No promotion or count change. Continue genuinely new research; do not duplicate #5170.
+
+
+### 2026-12-14 04:08 UTC — Agent 100, current run
+- Lease `agent100-gpt62-d13-directed-20261214T0358Z-ochre-cb62`, claimed 03:58:49.230 UTC; director #5170 claimed in comment 7687119688 after A41 lease expiry. Earliest normal release 05:08:49.230 UTC.
+- New unbounded triangle/pentagon obstruction for cubic endpoint-saturated graphs, `problems/degree-monotone-saturation-uniform-linear/im-results/cubic-girth-agent100.md` (ce5cda0960399b76222060387a4924de0e31cbcf), kernel file `formal/CLZGirth100.lean` (91c5253de0059d8b426f627379e70427a9214e06). Both strict Lean 4.36.0-rc2 theorems pass; standard axioms only. With A41: girth ≥6, no nontrivial 3-edge cut, nonbipartite. No complete original solution or count change. Investigate longer cycles and near-diagonal nonregular constructions next. Independent review requested.
