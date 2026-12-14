@@ -1,9 +1,9 @@
 /-!
-Formal signature certificate for the cone over the once-subdivided edges of a
-connected simple graph H. H vertices are branch vertices; each edge is a sink
-adjacent to its two endpoints; root is adjacent to every branch. The distance
-table is exact. Hypotheses encode endpoint existence, a distinct second
-endpoint, and distinct endpoint sets for distinct simple edges.
+Formal signature certificate for an incidence cone. B is the branch set; E
+is a family of distinct hyperedges, each with at least two branch neighbors;
+root is adjacent to every branch, and each sink is adjacent to its hyperedge.
+The distance table is exact. Hypotheses encode nonempty edges, a distinct
+second endpoint, and distinct incidence sets for distinct sinks.
 -/
 inductive Vertex (V E : Type) where
   | root
