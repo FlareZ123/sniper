@@ -166,4 +166,4 @@ In particular the best of these displayed cuts is
 ```
 7(A_{7,0}-A_{7,10}) <= 28(A_{5,0}-A_{5,11}),
 ```
-compared with multiplier 3 from p=1. The p=4 arithmetic is checked in `ShadowTail83.lean`.
+compared with multiplier 3 from p=1. The p=4 arithmetic is checked in `ShadowTail83.lean`. The exact integer cut enumerator `sims/quantitative_core_shadow_agent83.py` prints the full positive (p,q) library for this parameter set and asserts the best displayed cut is p=4,q=11,L=7; it uses only Python's standard-library `math.comb`.
