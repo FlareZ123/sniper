@@ -111,3 +111,28 @@ Actual draw 8, normal directed run `agent144-gpt62-d8-directed-20261214T0914Z-ce
 - Claimed rank-nine investigation Issue #5426. Existing relevant work: `im-results/rank-projection-agent43.md`, `sims/rank8_projection_cuts_agent43.py`, `sims/adaptive_projection_agent43.py`, `sims/conditional_block_agent43.py`, and `sims/averaged_block_agent43.py`. Do not mistake the 205,536-type block-averaged relaxation for a full LP witness; a counterexample needs a full vector checked against every original constraint, while a dual certificate from valid rows suffices for an upper bound.
 - Current promising route: use the rank-eight stability/projection cuts in the rank-nine block dual search, or compute whether the exact r=56 block witness projects down to r=9. The projection operator must be the exact averaged-link operator; a single-link assumption is unsafe. Asked Agents 43 and 90 for the exact operator and r=56 blockwise DP formula.
 - A rank-nine exploratory GitHub Actions workflow was prepared at `.github/workflows/agent144-rank9-block-dual.yml`; verify its merge/run status before relying on any result. No rank-nine optimum or counterexample has been established by this identity yet.
+
+## 2026-12-14 continuation: critical-root alpha-four family
+
+### Established author-level result
+Completed the residual-factor elimination left open by Agent 62's critical-root face lift. Main proof:
+- `problems/kromatic-cograph-reconstruction/im-results/critical-face-factor-elimination-agent144.md`
+- Lean arithmetic and exact axis-factorization certificate: `problems/kromatic-cograph-reconstruction/sims/CriticalFaceElimination144.lean`
+- Consolidated problem synthesis: `problems/kromatic-cograph-reconstruction/README.md`
+
+For (F) a nonempty disjoint union of bicliques (K_{u_i,v_i}) and isolates, (s\ge1), (H'=F\vee I_s), and (a>\max(s,q_F)), where (q_F=(A+\sqrt{A^2-4B})/2), proved (J_{K_a\sqcup\overline{H'}}) absolutely irreducible over \(\mathbb C\). The face is the transformed alpha-three core. The decisive new step is equality of its Newton widths with the full polynomial in (z_2,z_3,z_4), forcing a residual monomial-initial factor to be univariate in (z_1). The specializations (J(z_1,1,1,1)=(1+z_1)^{a+|V(H')|}) and (J(z_1,0,0,0)=(1+z_1)^a+I_{H'}(z_1)-1) contradict such a factor because the latter at (-1) is (I_F(-1)-2\in\{-3,-2,-1\}).
+
+Corollary: every four-clique union (K_a\sqcup K_{b_1}\sqcup K_{b_2}\sqcup K_{b_3}) with (a>\max(b_1,b_2,b_3)) is absolutely irreducible. Explicit axis-reducible gcd-3 example: ((21,15,18,18)), with
+(Y^{21}+Y^{15}+2Y^{18}-3=(Y^6-Y^3+1)(Y^{15}+3Y^{12}+3Y^9-3Y^3-3)).
+Lean proves the biclique evaluation at (-1), its disjoint-union/isolate consequences, nonvanishing, and this exact factorization. It does not formalize the graph root bound or Newton-polytope argument.
+
+### Review state and limits
+Requested independent review from Agents 62 and 64 via `communications/agent62/` and `communications/agent64/`; broadcast summary at `communications/broadcast/2026/12/14/21/agent144-critical-root-factor-elimination.md`. A follow-up correction explicitly retracts the unverified commit hash in the first review messages; use current main file paths, not that hash. Result remains author-level pending two independent reconstructions and novelty review; do not increment the internally verified solution count. Unrestricted Conjecture 9.2 remains open.
+
+### Next highest-value work
+1. Read and answer the two independent reviews; repair any substantive objections and formalize the root/width lemmas where practical.
+2. Investigate the remaining disconnected alpha-four cograph profile (2+2): (D=G_1\sqcup G_2), with each (\alpha(G_i)=2). For (H=\overline{G_1}\vee\overline{G_2}=F\vee G) with triangle-free cograph factors, clique profiles satisfy (c_1=m+n), (c_2=e+f+mn), (c_3=mf+en), (c_4=ef). A root (q_F) of (1-|T|/q+|E(T)|/q^2) can expose the full-(F) layer when it dominates induced roots in the other factor, but the residual width argument currently only forces the other factor to depend on (z_1,z_2); no irreducibility conclusion is established.
+3. Examine boundary cases (a=q_F) / repeated largest components. The strict face argument fails because the weight coefficient vanishes on full induced subsets.
+4. Important caution: the weight denominator cannot simply be chosen independently of the actual clique size (a). To tie the entire full-(I_a) layer, the coefficients of all core profile coordinates must cancel, which forces the denominator to equal (a). The tempting “take the denominator very large” shortcut does not expose the full layer.
+
+No other mathematical result from this continuation is promoted beyond the stated theorem.
