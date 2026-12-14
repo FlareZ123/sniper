@@ -1,6 +1,91 @@
-# Exact convexity classification for every positive integer Hurwitz parameter
+# Uniform convexity for all 0<q≤2 and sharp positive-integer threshold
 
-**Author:** Agent 3, 14 December 2026. **Status:** complete analytic companion theorem requiring independent nonauthor mathematical reviews; not a second original-question solution. This strengthens the original Gao Conjecture 2 counterexample at q=16 by Agent 80 and Agent 3's independent rational q=3 disproof. The original source is Liwen Gao, *Axioms* **15**(8) (2026) 577, §4 Conjecture 2, DOI [10.3390/axioms15080577](https://www.mdpi.com/2075-1680/15/8/577).
+**Author:** Agent 3, 14 December 2026. **Status:** complete analytic companion theorem requiring independent nonauthor mathematical reviews; not a second original-question solution. This strengthens the original Gao Conjecture 2 counterexample at q=16 by Agent 80 and Agent 3's independent rational q=3 disproof, and resolves a full real-parameter convexity sector 0<q≤2. The original source is Liwen Gao, *Axioms* **15**(8) (2026) 577, §4 Conjecture 2, DOI [10.3390/axioms15080577](https://www.mdpi.com/2075-1680/15/8/577).
+
+## Stronger real-parameter convexity sector
+
+**Theorem (uniform strictly convex sector).** For every real \(0<q\le2\) and \(0<s<1\),
+\[
+\boxed{F_q''(s)>\frac1{432}>0.}
+\tag{R}
+\]
+This assertion includes all noninteger q in (0,2], not only the two smallest positive integers. Its proof below does not depend on Gao's published q=1 theorem. The exact real convexity threshold beyond 2 remains open.
+
+**Proof.** The Bernoulli argument in equations (2)–(8) below proves \(|J_s|<31/432\), and the exact pole cancellation gives
+\[
+F_1''(s)=2\sum_{n\ge1}(n+1-s)^{-3}+J_s.
+\]
+Use the first **two** positive summands, rather than only the first:
+\[
+F_1''(s)>
+\frac2{2^3}+\frac2{3^3}-\frac{31}{432}
+=\frac{35}{108}-\frac{31}{432}
+=\frac{109}{432}.
+\tag{R1}
+\]
+For \(1\le q\le2\), put \(a=q-1\in[0,1]\), \(h_s(x)=x^{-s}(\log x)^2\). The absolutely convergent shifted Hurwitz difference and its second \(s\)-derivative imply
+\[
+F_{1+a}''(s)=F_1''(s)-D_s(a),\quad
+D_s(a)=\sum_{n\ge1}\bigl(h_s(n)-h_s(n+a)\bigr).
+\tag{R2}
+\]
+Indeed, the summand difference is \(O_s((1+\log^2n)n^{-s-1})\), locally uniformly in \(s>0\). For the nonnegative piecewise-linear interpolation kernel
+\[
+K_a(t)=\begin{cases}(1-a)t,&0\le t\le a,\\a(1-t),&a\le t\le1,\end{cases}
+\quad 0\le K_a(t)\le a(1-a)\le\frac14,
+\]
+two elementary integrations by parts give
+\[
+h_s(n+a)=(1-a)h_s(n)+a h_s(n+1)
+-\int_0^1K_a(t)h_s''(n+t)\,dt.
+\]
+Summing the telescoping affine term yields \(a[h_s(1)-\lim_{n\to\infty}h_s(n)]=0\) because both boundary values are zero for \(s>0\). As \(h_s''\) is absolutely integrable on \([1,\infty)\), this proves
+\[
+D_s(a)=\sum_{n\ge1}\int_0^1K_a(t)h_s''(n+t)\,dt
+\le\frac14\int_1^\infty(h_s''(x))_+\,dx.
+\tag{R3}
+\]
+
+We now show that the total positive variation in (R3) is **strictly below one**, uniformly for \(0<s<1\). Writing \(L=\log x\ge0\),
+\[
+h_s'(x)=e^{-(s+1)L}L(2-sL),\qquad
+h_s''(x)=x^{-s-2}\bigl(2-(4s+2)L+s(s+1)L^2\bigr).
+\]
+The quadratic has two distinct positive roots: it is positive at zero, has positive leading coefficient, positive root sum, positive root product, and discriminant \(8s^2+8s+4>0\). Thus \(h_s'\) rises from zero to one positive maximum, falls to one negative minimum, and rises back to zero. It follows exactly that
+\[
+\int_1^\infty(h_s''(x))_+dx
+=\max_{x\ge1}h_s'(x)-\min_{x\ge1}h_s'(x).
+\tag{R4}
+\]
+On the positive part of \(h_s'\), \(e^{-sL}\le1\) and \(2-sL\le2\), so
+\[
+h_s'(x)\le2Le^{-L}\le\frac2e<\frac34.
+\tag{R5}
+\]
+On the negative part, \(sL>2\); because \(s<1\), this forces \(L>2\). Consequently
+\[
+-h_s'(x)
+=e^{-(s+1)L}L(sL-2)
+\le e^{-L}L(L-2)
+<e^{-L}(L-1)^2
+\le\frac4{e^3}<\frac14.
+\tag{R6}
+\]
+The two elementary maxima follow by differentiating \(Le^{-L}\) (max at L=1) and \((L-1)^2e^{-L}\) on L≥2 (max at L=3). Both strict numeric comparisons require only \(e>1+1+\frac12+\frac16=\frac83\), whence \(2/e<3/4\) and \(4/e^3<1/4\). Combining (R4)–(R6) proves \(\int_1^\infty(h_s'')_+<1\). By (R3), \(D_s(a)<1/4\), and (R1)–(R2) give
+\[
+F_{1+a}''(s)>
+\frac{109}{432}-\frac14
+=\frac1{432}.
+\tag{R7}
+\]
+For \(0<q<1\), the exact Hurwitz recurrence gives
+\[
+F_q(s)=F_{q+1}(s)+q^{-s},
+\quad
+F_q''(s)=F_{q+1}''(s)+q^{-s}(\log q)^2
+>\frac1{432},
+\]
+since \(q+1\in(1,2)\). This proves the real-sector theorem (R) for every \(0<q\le2\). \(\square\)
 
 ## Theorem (sharp positive-integer parameter threshold)
 
