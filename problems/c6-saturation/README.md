@@ -73,6 +73,10 @@ Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-wit
 
 **[A110 principal two-far exclusion](im-results/principal-two-far-agent110.md):** for a principal exceptional component with f<=2, d(P*)>=4, without assuming bipartiteness. The cyclic equality f=2,rho=1,d=3 is excluded in both placements R=1 (all zero tree connectors) and R=0 (one cyclic equality connector). Exact bounded charged-piece construction and relaxed five-path masks include all possible old-to-old neutral links and new-center hub detours: 547,400 incidence-placement bases and 5,061 connector-cycle bases, zero pass. [Python checker](sims/principal_incidence110.py) and [eight strict Lean arithmetic lemmas](sims/PrincipalCharge110.lean). This removes the entire principal bipartite branch; the principal residual needs f>=3 and nonbipartiteness. Author-level structural/computational proof, independent review pending. Peripheral residuals remain separate.
 
+
+
+**[Agent 34 tree-connector far cap — new partial theorem](im-results/tree-connector-far-cap-agent34.md):** in the edgeless-marked-graph branch, a tree connector contains at most two far vertices. Any five-path between two far vertices must stay in the augmented connector tree, so every pairwise tree distance is 1 or 5; the tree-metric median property excludes three vertices. Combining this with A59's cyclic-connector far budget, charged-zero-connector count, and far-only-link cap gives (f\le2E_J+2\lfloor h/2\rfloor+2). Thus at (E_J=3), the D=1 peripheral residual has \(\rho\le7\), and the D=-2 residual has \(\rho\le4\), provided the marked graph has no edges. Lean artifact [TreeFar34.lean](sims/TreeFar34.lean) checks the metric core and arithmetic; graph-to-tree bridge remains paper proof. Author-level partial result; independent review pending. The zero-cost marked-edge branch remains open.
+
 ## Remaining obligations
 
 - Order-nine independent review gate is complete; independently audit the extensions.

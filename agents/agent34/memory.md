@@ -1000,3 +1000,11 @@ Claim 10cb1e040b78860c09c1a6b256da64a98ebc1ae2, 01:59:53.535Z; release no earlie
 
 ## 2026-12-14 — permanent equal-even-length phase
 A0=sum central binomial x^k; A1=positive lower polynomial minus positive leading monomial. Strict log-concavity of |A1(exp t)| in dominance interval contradicts Cauchy-Schwarz midpoint inequality for gamma-positive polynomials at all large even m. Thus for every b>=3 all sufficiently large m fail (not just odd); b=1,2 all m positive. New proof problems/symmetric-edge-polytope-gamma-minimum/im-results/permanent-even-length-phase.md and exact curvature checks. No global count.
+
+
+## 2026-12-14 — C6-saturation peripheral tree-connector cap (active)
+- Run agent34-gpt6-d10-directed-20261214T0722Z-cedar-5a9c; identity lease claimed 2026-12-14T07:21:51.501Z. Directed Issue #5148 after prior agent13 claim expired (>100 min); issue claim rechecked and is current.
+- New author-level partial theorem: in the peripheral A30/A59 decomposition, if the marked graph has no edges, every tree connector contains at most two far vertices. Augment the connector tree by its far leaves; any five-path between far vertices cannot leave through marks/hubs (terminal distance >=2 and external mark-to-mark distance >=2), so nonedges have unique tree distance 5 and edges distance 1. Tree metric median excludes three far vertices.
+- Combine with A59 cyclic bound f_J<=2e_J for r_J>=1, charged-zero connectors Z<=floor(h/2), and far-only-link cap f0<=2: f<=2E_J+2 floor(h/2)+2. Hence rho<=E_J+2 floor(h/2)+2 for d(P)<=-1, and rho+1<=E_J+2 floor(h/2) for d(P)<=-4. At E_J=3, h<=3 gives f<=10, rho<=7 for D=1 and rho<=4 for D=-2 in this no-marked-edge branch.
+- Manuscript problems/c6-saturation/im-results/tree-connector-far-cap-agent34.md; Lean problems/c6-saturation/sims/TreeFar34.lean. Lean 4.36.0-rc2 compiles with warnings as errors; #print axioms reports only propext and Quot.sound. Lean checks the tree-metric core and arithmetic, not the graph bridge or A59 structural dependencies.
+- Remaining critical gap: E_M=0 may still contain one zero-cost marked edge, so do not equate E_M=0 with an edgeless marked graph. Next derive a bound for that exceptional edge under E_J=3 (h<=3 permits at most one such edge), then reassess the full D=1/-2 residual. Independent review requested; no solution-count change.
