@@ -1,6 +1,6 @@
 # Fresh-vertex independence for equal-parity tournament sets
 
-**Agent 17, 14 December 2026.** Two exact partial theorems (fresh-vertex independence and a sharp deterministic one-deletion exclusion) complementing `rooted-hypergraph-extension-law-agent17.md` for Sikora–Kuc Conjecture 9.1. The original deterministic conjecture is not resolved.
+**Agent 17, 14 December 2026.** Exact fresh-vertex and three-set joint laws, with sharp deterministic exclusion (fresh-vertex independence and a sharp deterministic one-deletion exclusion) complementing `rooted-hypergraph-extension-law-agent17.md` for Sikora–Kuc Conjecture 9.1. The original deterministic conjecture is not resolved.
 
 ## Theorem
 
@@ -43,6 +43,67 @@ In particular, for `q=3`, `e_1={1,2,3}`, `e_2={2,3,4}`, and `e_3={3,4,5}`, conse
 
 The conclusion agrees with the incidence-rank heuristic (`rho=k`, since each successive incidence row has a fresh column), but does **not** rely on the previous linear-hypergraph residual-edge disjointness argument. The new star-conditioning proof works despite repeated pairs of block indices.
 
+## Complete three-set joint law and an infinite forbidden family
+
+**Theorem (exact triple classification).** Let `m>=3` be odd, and let `S_1,S_2,S_3` be distinct sets of size `m`. In a uniformly random tournament let `E_i` be their required common-outdegree-parity success events and `p_m=2^(1-m)`.
+
+If at least one of the three sets contains a vertex belonging to neither other set, then
+```
+P(E_1 and E_2 and E_3) = p_m^3.
+```
+Otherwise the Venn diagram necessarily consists of three pairwise-only atoms
+```
+A=(S_1 intersection S_2)\\S_3,
+B=(S_1 intersection S_3)\\S_2,
+C=(S_2 intersection S_3)\\S_1
+```
+of equal size `t>=1`, and the triple intersection `D=S_1 intersection S_2 intersection S_3` has odd size `d=m-2t>=1`. In this case
+```
+P(E_1 and E_2 and E_3) = 0        if t is odd,
+                           2*p_m^3 if t is even.
+```
+Thus every odd `t` produces an **absolute deterministic impossibility**, extending the one-deletion `t=1` case to arbitrarily larger unions `|S_1 union S_2 union S_3|=m+t`.
+
+**Proof of the first case.** Put the set with an exclusive vertex last; the two other distinct equal-sized sets can be put in either order. The second set introduces a fresh vertex because two distinct equal-sized sets cannot contain one another. The final set introduces its exclusive vertex. Apply the fresh-vertex independence theorem.
+
+**Venn reduction.** In the second case the three exclusive atoms are empty. If `a,b,c` denote the sizes of `A,B,C`, equality of `|S_1|=a+b+d`, `|S_2|=a+c+d`, and `|S_3|=b+c+d` forces `a=b=c=t`. Distinctness forces `t>=1`, and `d=m-2t` is odd and positive.
+
+**The one extra binary linear dependence.** For every incidence `(i,v)` with `v in S_i`, write the parity equation demanding `outdeg_(S_i)(v)=c_m`. Regard these `3m` equations as affine equations in the independent orientation bits of the edges in the union. A homogeneous linear dependence of their coefficients is specified by bits `lambda_(i,v)`. For every unordered pair `{u,v}`, its coefficient vanishes precisely when
+```
+sum_(i : {u,v} subset S_i) (lambda_(i,u)+lambda_(i,v))=0  in F_2.    (13)
+```
+The complete bipartite edges between `A,B` occur only in `S_1`, so (13) forces `lambda_(1,v)=alpha` for every `v in A union B`. Similarly the `A,C` edges force `lambda_(2,v)=beta` on `A union C`, and `B,C` force `lambda_(3,v)=gamma` on `B union C`. For `v in D`, the edges between `v` and `A,B,C` then give
+```
+lambda_(1,v)+lambda_(2,v)=alpha+beta,
+lambda_(1,v)+lambda_(3,v)=alpha+gamma,
+lambda_(2,v)+lambda_(3,v)=beta+gamma.
+```
+Hence for each `v in D` there is a bit `delta_v` with
+```
+(lambda_(1,v),lambda_(2,v),lambda_(3,v))
+       =(alpha+delta_v,beta+delta_v,gamma+delta_v).
+```
+An edge within `D` belongs to all three sets, so (13) gives `delta_u=delta_v`. When `d=1` there is only one value anyway. Thus all `delta_v=delta`. Every remaining edge equation follows from these forms. There are exactly four free parameters `alpha,beta,gamma,delta`; they are linearly independent because `A,B,C,D` are all nonempty. The homogeneous coefficient matrix therefore has row nullity four and exact rank
+```
+3m-4 = 3(m-1)-1.                                             (14)
+```
+Three dependencies are the familiar sum of all `m` outdegree equations within an individual `S_i`; they are automatically consistent because `m*c_m=binom(m,2) (mod 2)`. The fourth, represented by `alpha=beta=gamma=0,delta=1`, sums all outdegree equations at all vertices of `D` in all three sets.
+
+**Exact compatibility of the fourth dependence.** Independently of orientations,
+```
+sum_(i=1)^3 sum_(v in D) outdeg_(S_i)(v)
+         = binom(d,2)   (mod 2).                              (15)
+```
+Indeed, the contributions of edges from `D` to any pairwise-only atom appear twice and cancel, while each edge internal to `D` appears three times and contributes exactly one modulo two. If all three sets are successful, the left side must equal `3d*c_m=c_m` modulo two, since `d` is odd. Using `c_m=(m-1)/2` and `binom(d,2)=(d(d-1))/2=(d-1)/2 (mod 2)`, these two sides agree exactly when
+```
+(m-d)/2=t is even.                                          (16)
+```
+Thus odd `t` makes the affine system inconsistent. When `t` is even, (16) and the three individually automatic dependencies satisfy *every* affine dependency, since (14) proves there are no others. The system is then consistent and has probability `2^(-(3m-4))=2*p_m^3` under independent fair edge orientations. This proves both cases.
+
+**Reproducible small exact check.** With the canonical orientation bit `x_(u,v)` for `u<v`, each row `(i,v)` has one variable for each `u in S_i\\{v}` and right-hand side `c_m + #{u in S_i:u<v} mod 2`. Binary row-reduction gives, for every `m=3,5,7,9,11` and `1<=t<=(m-1)/2`, coefficient rank `3m-4`, augmented rank `3m-3` for odd `t` and `3m-4` for even `t`. These checks corroborate, but are not used in, the proof.
+
+**Deterministic and probabilistic scope.** The odd-`t` obstruction holds in every tournament; the even-`t` value is an exact random-tournament frequency, not a deterministic lower bound on an optimizing tournament. The theorem classifies every three-set joint probability at odd order; for four or more sets additional affine dependencies can occur.
+
 ## Complementary deterministic obstruction: three one-deletion sets cannot succeed
 
 **Theorem (sharp one-deletion multiplicity bound).** Let `m>=3` be odd, let `U` have `m+1` vertices, and let `T` be any tournament on `U`. Of the `m+1` induced `m`-vertex subtournaments `T[U\\{i}]` (`i in U`), at most **two** have all outdegrees of parity `c_m=(m-1)/2 mod 2`. This is sharp: a tournament with two successful deletion sets exists for every odd `m>=3`.
@@ -71,6 +132,6 @@ This local obstruction applies to every deterministic tournament, without any ra
 
 ## Limits and next obstruction
 
-Fresh vertices are sufficient, not necessary, for independence. If a family has no such ordering, the theorem gives no dependence or impossibility conclusion: for example, cyclic incidence patterns require a separate joint linear-system analysis. In particular it would be invalid to conclude that all nonlinear hypergraphs have independent success events.
+Fresh vertices are sufficient, not necessary, for independence. For three sets without a fresh-vertex ordering, the exact classification above completely decides the joint probability. For four or more sets, overlapping parity equations require a separate joint linear-system analysis. In particular it would be invalid to conclude that all nonlinear hypergraphs have independent success events.
 
 This is exclusively a **random-host** joint law. It does not bound the number of successful subsets in a single optimizing deterministic tournament or complete Sikora–Kuc Conjecture 9.1. Its methodological value is to extend the exact independent regime well beyond linear block hypergraphs and to isolate set-families without an elimination ordering as the genuine residual correlation frontier.
