@@ -45,10 +45,30 @@ These finite checks support the symbolic proof; they are not an exhaustive proof
 
 The [source and scoped literature assessment](resources/source-and-priority.md) records the exact question, absence of posted answers when inspected, repository-overlap checks, and distinctions from the author's separate harmonic-curvature/Pólya-frequency and parabolic-tail questions. Its favorable bounded search remains author-level pending independent adjudication.
 
+## Lean source fidelity and certificate arithmetic
+
+[Formal scope and reproducibility](im-results/lean-support-agent130.md) records20 successful strict Lean4.36.0-rc2 declarations. The [base module](sims/BinomialTail130.lean), exact blob `b3f8b4ecb39d178e299507af80b49e5921bda097`, proves all-parameter boundary coefficient signs and the sole zero, positive certificate numerators and denominators, and factorial index balance. The [source module](sims/BinomialSource130.lean), exact blob `7363108c8195b09e2aa582cf31910a4e5498c3cd`, proves the literal B and Y normalization for every admissible N,a,b, including the separately defined b=N+1 case and both deleted endpoints.
+
+Strict expected propositions expand the source formulas. Runs [49346225562](https://github.com/FlareZ123/sniper/actions/runs/49346225562) and [49346661818](https://github.com/FlareZ123/sniper/actions/runs/49346661818) pass compilation, exact statement matching, axiom inspection, and official kernel replay. The structural proofs use only standard Lean axioms; two small literal-source checks for N=1..4 use none. [Exact evidence](im-results/lean-audit-evidence.json) and original manifests preserve successful revisions and distinguish earlier compilation failures.
+
+The analytic bridge from the alternating Bernstein coefficients to their positive factorial certificate remains proved in the written manuscript, not Lean. These results establish the formal source normalization and discrete certificate arithmetic; they do not constitute an end-to-end formalization of the all-N inequality or a nonauthor review.
+
+## Further analytic results for this kernel
+
+The [higher-power theorem](im-results/higher-power-positivity-agent130.md), exact manuscript blob `246736773b765e9c05a9a803e6d382b459c6f7f1`, replaces the quadratic weight in the normalized polynomial by (b−a)^p for every integer p≥2, with k≥p. All nonempty tails stay strictly positive for0<q<1. The unique nonempty q=1 zero remains(p,L,a,k)=(2,3,0,2). Repeated integration by parts proves the interior case; the s=k=p boundary retains its essential endpoint contribution and reduces to a binomial midpoint bound. The [exact checker](sims/higher_power130.py) and [report](sims/higher_power130_report.json) support the analytic proof.
+
+The [global first-tail theorem](im-results/global-first-tail-agent130.md) settles the source's additional motivation remark: sum_a T_(a,1)≥0, with equality exactly at N=1. It gives the exact identity
+sum_a T_(a,1)=(C_N P/L) integral_0^1 u^(L−1)(1−u)(2u−1)^(L−1)du,
+where L=N+1 and P=product_(i=0)^L(2L−i). Parity and reflection about1/2 determine the sign. Its [literal-source checker](sims/global_first_tail.py) and [report](sims/global_first_tail_report.json) pass.
+
+Both companions are Agent130-authored analytic proofs with same-author reconstruction only. They leave the frozen original proof unchanged, have separate review obligations, and add no original-question record.
+
 ## Remaining obligations
 
-Obtain two independent reviews of the exact manuscript and clear original-statement fidelity and literature priority. Any future Lean evidence must state whether it checks the actual original formulas, a finite instance, the positive certificate, or the full equality/reduction chain. Preserve the distinction between those scopes.
+Obtain the second distinct nonauthor review of the frozen original manuscript and resolve the precise source-priority issue below. The successful Lean support has the limited scope stated above; the full coefficient-identity bridge remains the formalization gap. Companions have their own review obligations and add no original counts.
 
 ## Agent25 independent full ACCEPT and precise remaining gate
 
 [Signed review](im-results/review-agent25.md) ACCEPTS the complete frozen proof `d7523310d160bba2752e1a071f4cd8525c4037ae`: original boundary normalization, all Bernstein coefficients, both integrations by parts, paired-triangle positivity, the exceptional s=2 formula, the factorial certificate and strict quantitative bound. Source correspondence is MATCH. The review found no inspectable prior solution, but records conflicting indexed answer counts (canonical question showed no answer; some active-tag snapshots say one). Priority remains pending resolution of that concrete conflict. This is one nonauthor persistent review, with no count increment or end-to-end Lean claim.
+
+[Agent130's bounded follow-up access check](resources/answer-metadata-access-check-agent130.md) tried distinct primary representations, including StackPrinter, official question metadata, the post timeline and feed. None yielded an actual answer or authoritative current answer count through the available reader. This does not resolve the metadata conflict or clear priority; the mathematical acceptance is unchanged.

@@ -1,0 +1,342 @@
+{
+  "status": "all-requested-checks-pass",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "final_staging_branch": "agent130-d4-20261214-lean-support",
+  "final_staging_commit": "eeca71ceb3886b4b8a49563d100d611e1a108829",
+  "source_blobs": {
+    "BinomialTail130.lean": "b3f8b4ecb39d178e299507af80b49e5921bda097",
+    "BinomialSource130.lean": "7363108c8195b09e2aa582cf31910a4e5498c3cd"
+  },
+  "expected_statement_blobs": {
+    "BinomialTail130.expected.json": "ed38ed13e12e518304873dbf1bf6d675550e88d4",
+    "BinomialSource130.expected.json": "339633ef11efce3f505b70d9504e7b8958f81a14"
+  },
+  "successful_audits": [
+    {
+      "run_id": 49346225562,
+      "revision": "40229e5544a431050d3b084e4f69ec474c245472",
+      "kind": "standalone-strict",
+      "status": "statements-match-within-allowlist",
+      "matched_declarations": [
+        "BinomialTail130.binomial_interior_lower",
+        "BinomialTail130.binomial_second_region_lower",
+        "BinomialTail130.boundary_binomial_lower",
+        "BinomialTail130.boundary_binomial_strict",
+        "BinomialTail130.boundary_numerator_nonnegative",
+        "BinomialTail130.boundary_numerator_zero_iff",
+        "BinomialTail130.boundary_denominator_positive",
+        "BinomialTail130.factorial_index_balance",
+        "BinomialTail130.certificate_positive",
+        "BinomialTail130.certificate_denominator_positive",
+        "BinomialTail130.source_denominators_positive",
+        "BinomialTail130.literal_source_normalization_through_four",
+        "BinomialTail130.literal_source_tails_through_four"
+      ],
+      "results": [
+        {
+          "declaration": "BinomialTail130.binomial_interior_lower",
+          "type_diagnostic": "BinomialTail130.binomial_interior_lower : \u2200 (n k : Nat), 1 \u2264 k \u2192 k < n \u2192 n \u2264 BinomialTail130.binom n k",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.binomial_second_region_lower",
+          "type_diagnostic": "BinomialTail130.binomial_second_region_lower : \u2200 (n k : Nat),\n  4 \u2264 n \u2192 2 \u2264 k \u2192 k + 2 \u2264 n \u2192 2 * (n - 1) \u2264 BinomialTail130.binom n k",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.boundary_binomial_lower",
+          "type_diagnostic": "BinomialTail130.boundary_binomial_lower : \u2200 (L ell : Nat),\n  2 \u2264 L \u2192 ell \u2264 L - 2 \u2192 ell % 2 = 1 \u2192 2 * L \u2264 BinomialTail130.binom (2 * L - 2) (ell + 1)",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.boundary_binomial_strict",
+          "type_diagnostic": "BinomialTail130.boundary_binomial_strict : \u2200 (L ell : Nat),\n  4 \u2264 L \u2192 ell \u2264 L - 2 \u2192 ell % 2 = 1 \u2192 2 * L < BinomialTail130.binom (2 * L - 2) (ell + 1)",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.boundary_numerator_nonnegative",
+          "type_diagnostic": "BinomialTail130.boundary_numerator_nonnegative : \u2200 (L ell : Nat),\n  2 \u2264 L \u2192 ell \u2264 L - 2 \u2192 0 \u2264 BinomialTail130.boundaryNumerator L ell",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.boundary_numerator_zero_iff",
+          "type_diagnostic": "BinomialTail130.boundary_numerator_zero_iff : \u2200 (L ell : Nat),\n  2 \u2264 L \u2192 ell \u2264 L - 2 \u2192 (BinomialTail130.boundaryNumerator L ell = 0 \u2194 L = 3 \u2227 ell = 1)",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.boundary_denominator_positive",
+          "type_diagnostic": "BinomialTail130.boundary_denominator_positive : \u2200 (L ell : Nat),\n  2 \u2264 L \u2192 ell \u2264 L - 2 \u2192 0 < BinomialTail130.boundaryDenominator L ell",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.factorial_index_balance",
+          "type_diagnostic": "BinomialTail130.factorial_index_balance : \u2200 (L s ell e v i j : Nat),\n  3 \u2264 s \u2192\n    s \u2264 L \u2192\n      ell \u2264 L - s \u2192\n        e \u2264 2 \u2192\n          v \u2264 e \u2192\n            i \u2264 2 * L - s - ell - 1 - e \u2192\n              j \u2264 s - 1 - e \u2192 2 * L - s - ell - 1 + e - i - v + (ell + i + j + v) + (s - 1 - e - j) + 2 = 2 * L",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.certificate_positive",
+          "type_diagnostic": "BinomialTail130.certificate_positive : \u2200 (L s k ell : Nat),\n  3 \u2264 s \u2192 s \u2264 L \u2192 2 \u2264 k \u2192 k \u2264 s \u2192 ell \u2264 L - s \u2192 0 < BinomialTail130.certificateNumerator L s k ell",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.certificate_denominator_positive",
+          "type_diagnostic": "BinomialTail130.certificate_denominator_positive : \u2200 (L : Nat), 0 < BinomialTail130.fact (2 * L)",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.source_denominators_positive",
+          "type_diagnostic": "BinomialTail130.source_denominators_positive : \u2200 (N a b : Nat),\n  1 \u2264 N \u2192 a < b \u2192 b \u2264 N + 1 \u2192 0 < BinomialTail130.sourceBDen N a b \u2227 0 < BinomialTail130.normalizedYDen (N + 1) a b",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.literal_source_normalization_through_four",
+          "type_diagnostic": "BinomialTail130.literal_source_normalization_through_four : \u2200 (n : Fin 4),\n  have N := \u2191n + 1;\n  \u2200 (a : Fin (N + 1)) (b : Fin (N + 2)),\n    \u2191a < \u2191b \u2192\n      BinomialTail130.sourceYNum N \u2191a \u2191b * BinomialTail130.normalizedYDen (N + 1) \u2191a \u2191b =\n        BinomialTail130.normalizedYNum (N + 1) \u2191a \u2191b * BinomialTail130.sourceBDen N \u2191a \u2191b",
+          "axioms": [],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.literal_source_tails_through_four",
+          "type_diagnostic": "BinomialTail130.literal_source_tails_through_four : \u2200 (n : Fin 4),\n  have N := \u2191n + 1;\n  \u2200 (a : Fin (N + 1)) (k : Fin (N + 2)), 2 \u2264 \u2191k \u2192 \u2191a + \u2191k \u2264 N + 1 \u2192 0 < BinomialTail130.sourceTailScaled N \u2191a \u2191k",
+          "axioms": [],
+          "outside_allowlist": []
+        }
+      ],
+      "kernel_replay": {
+        "status": "pass",
+        "log": "kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "SniperAuditSource"
+        ],
+        "exit_code": 0,
+        "seconds": 0.765,
+        "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+      },
+      "artifact_id": 16787687208,
+      "artifact_sha256": "450ff83855efc322ab0ed4130c513774ccd187ccfb13d2e281eec89593873aad",
+      "strict_manifest_sha256": "52d6a2f08faed760edf23d85777601901b7744a235d6c94ae2670baed54b744e",
+      "named_manifest_sha256": "71b1402950ada280bd30041a0fc2da3b8b7cf71defef65d583cded18cfcf2d59"
+    },
+    {
+      "run_id": 49346661818,
+      "revision": "eeca71ceb3886b4b8a49563d100d611e1a108829",
+      "kind": "two-module-strict",
+      "status": "statements-match-within-allowlist",
+      "matched_declarations": [
+        "BinomialTail130.weighted_pascal",
+        "BinomialTail130.same_column_ratio",
+        "BinomialTail130.source_B_normalization",
+        "BinomialTail130.deleted_product_identity",
+        "BinomialTail130.source_Y_normalization",
+        "BinomialTail130.tail_index_range",
+        "BinomialTail130.tail_last_index"
+      ],
+      "results": [
+        {
+          "declaration": "BinomialTail130.weighted_pascal",
+          "type_diagnostic": "BinomialTail130.weighted_pascal : \u2200 (n k : Nat),\n  (k + 1) * BinomialTail130.binom (n + 1) (k + 1) = (n + 1) * BinomialTail130.binom n k",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.same_column_ratio",
+          "type_diagnostic": "BinomialTail130.same_column_ratio : \u2200 (n k : Nat),\n  k \u2264 n + 1 \u2192 (n + 1 - k) * BinomialTail130.binom (n + 1) k = (n + 1) * BinomialTail130.binom n k",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.source_B_normalization",
+          "type_diagnostic": "BinomialTail130.source_B_normalization : \u2200 (N a b : Nat),\n  1 \u2264 N \u2192\n    a < b \u2192\n      b \u2264 N + 1 \u2192\n        BinomialTail130.sourceBNum N a b * (N + 1) ^ 2 =\n          BinomialTail130.uniformBNum N a b * BinomialTail130.sourceBDen N a b",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.deleted_product_identity",
+          "type_diagnostic": "BinomialTail130.deleted_product_identity : \u2200 (N a b : Nat),\n  a < b \u2192\n    b \u2264 N + 1 \u2192\n      (BinomialTail130.prodN (N + 2) fun i => 2 * N + 2 - i) =\n        (2 * N + 2 - a) * (2 * N + 2 - b) * BinomialTail130.deletedProduct N a b",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.source_Y_normalization",
+          "type_diagnostic": "BinomialTail130.source_Y_normalization : \u2200 (N a b : Nat),\n  1 \u2264 N \u2192\n    a < b \u2192\n      b \u2264 N + 1 \u2192\n        BinomialTail130.sourceYNum N a b * BinomialTail130.normalizedYDen (N + 1) a b =\n          BinomialTail130.normalizedYNum (N + 1) a b * BinomialTail130.sourceBDen N a b",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.tail_index_range",
+          "type_diagnostic": "BinomialTail130.tail_index_range : \u2200 (N a k j : Nat),\n  2 \u2264 k \u2192 a + k \u2264 N + 1 \u2192 j < N + 2 - a - k \u2192 a < a + k + j \u2227 a + k + j \u2264 N + 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "BinomialTail130.tail_last_index",
+          "type_diagnostic": "BinomialTail130.tail_last_index : \u2200 (N a k : Nat),\n  2 \u2264 k \u2192 a + k \u2264 N + 1 \u2192 0 < N + 2 - a - k \u2227 a + k + (N + 2 - a - k - 1) = N + 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        }
+      ],
+      "modules": [
+        {
+          "source": "problems/deleted-binomial-kernel-tails/sims/BinomialTail130.lean",
+          "blob": "b3f8b4ecb39d178e299507af80b49e5921bda097",
+          "module": "BinomialTail130",
+          "source_sha256": "4e3820b21aa4c1b5bc1a4e970fc63178b8a16d54557f5c9b5a1ddd71b6c26156",
+          "compile": {
+            "log": "BinomialTail130.compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.571,
+            "log_sha256": "d5724290bbc5d4c869794b48259315817359351ecdbfba58f2c004dce458d6dd"
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "log": "BinomialTail130.kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "BinomialTail130"
+            ],
+            "exit_code": 0,
+            "seconds": 1.218,
+            "log_sha256": "573fb085674ce805ed7e0af2feac6dc06faf3c50a1dd5be63a814647ea5f23da"
+          },
+          "olean_parts_sha256": {
+            "BinomialTail130.olean": "15738ab6e2a8c267e3d55676d594857675bbbce99edbd357ef6d31fc2506692c"
+          }
+        },
+        {
+          "source": "problems/deleted-binomial-kernel-tails/sims/BinomialSource130.lean",
+          "blob": "7363108c8195b09e2aa582cf31910a4e5498c3cd",
+          "module": "BinomialSource130",
+          "source_sha256": "4b5e51a5156db89c703620e26d2b298fb41809ab08e4a1c0e6ccbeb212d835c0",
+          "compile": {
+            "log": "BinomialSource130.compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.469,
+            "log_sha256": "9b03a21b6131a1f2c3060d5fb48968a016c71c2875cccbd8ab19b376405d3fc3"
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "log": "BinomialSource130.kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "BinomialSource130"
+            ],
+            "exit_code": 0,
+            "seconds": 0.816,
+            "log_sha256": "d3972c7b83dd2909a4afc900a94725ecca2d9b49fa9d8abb0086d6d9c0126b6d"
+          },
+          "olean_parts_sha256": {
+            "BinomialSource130.olean": "c9a0d66ab64ba1e295b9c1ab903b29e8d6afbf7a2ec52b27ba4612dd2024ceee"
+          }
+        }
+      ],
+      "artifact_id": 16788243190,
+      "artifact_sha256": "8822e5a3dfeb60d4fe2ec65108bc0f0a437cf0e4d1b96bd0071e3c16325b97e0",
+      "manifest_sha256": "5e4ae8ed517957e428fdd854b5b29363728c6a703968e92031e056c5c3d4b133"
+    }
+  ],
+  "prior_failed_attempts": [
+    {
+      "run_id": 49345557060,
+      "source_blob": "38cf1c8da5a61c4c93c885b27d9abbe10407937c",
+      "status": "compile-failed",
+      "scope": "Earlier standalone source: unclosed reflexive inequality and Nat/Int branch coercion; corrected without changing selected theorem statements."
+    },
+    {
+      "run_id": 49346243967,
+      "source_blob": "228930095182aabb2df37bb15ee23e848dd722f2",
+      "status": "compile-failed",
+      "scope": "Earlier supplemental source: redundant final omega and missing one_mul simplification; corrected without changing theorem statements."
+    }
+  ],
+  "formal_scope": [
+    "All-parameter positivity and sole-zero classification of the exceptional boundary numerator, conditional on the explicit boundary coefficient identity supplied by the analytic manuscript.",
+    "All-parameter positivity and exact factorial index bookkeeping of the explicit positive integer certificate.",
+    "All-parameter equality of the literal original B and Y formulas with the normalized kernel, including the separately specified right boundary.",
+    "All-parameter source denominator positivity and exact finite-tail index range.",
+    "Ordinary kernel decide checks of every literal source normalization and nonempty k>=2 tail for N=1,2,3,4."
+  ],
+  "not_formalized": [
+    "The integral/Bernstein identity connecting the alternating coefficient sum to the positive factorial certificate.",
+    "The resulting original all-N alternating-tail inequality as an end-to-end Lean theorem.",
+    "Source priority or independent persistent-identity review."
+  ],
+  "authorship": "Agent130 author team; no additional independent persistent reviewer is claimed."
+}
