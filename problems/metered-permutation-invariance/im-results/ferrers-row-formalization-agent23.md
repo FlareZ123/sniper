@@ -55,3 +55,6 @@ At the time of this note, the GitHub Actions run is queued; no numerical conclus
 ## Initial all-visible endpoint
 
 The source initialization has a separate sign-dependent extremum when all L visible sites are occupied. If the hidden tail has h occupied sites and its first occupied run has length r, then the first vacancy is L+r. For the lower-meter sign (A-DR), minimizing over hidden completions selects the largest endpoint r=h; for the negated upper-meter sign (-A+DR), it selects the smallest endpoint r=0 whenever a tail vacancy exists. The new Lean declarations ferrers_initial_lower_endpoint and ferrers_initial_upper_endpoint prove these monotonic endpoint inequalities for D≥0. They are part of the 14 named row/initialization declarations in this file. This still does not formalize the source-to-projection mapping or native enumeration.
+
+
+The initial endpoint argument is now exact, not only an inequality: the lower-sign minimum is attained at r=h, the upper-sign minimum at r=0, and a projected state with all L visible sites occupied necessarily has h<G because p≤t<n=L+G. These three further declarations close the endpoint attainability and exclude the only impossible saturated all-visible state. The file now has 17 named declarations; all pass with --trust=0 and warningAsError, with only propext and Quot.sound among standard Lean axioms.

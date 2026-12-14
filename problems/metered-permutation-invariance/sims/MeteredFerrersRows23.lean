@@ -170,3 +170,26 @@ theorem ferrers_initial_upper_endpoint
 
 #print axioms ferrers_initial_lower_endpoint
 #print axioms ferrers_initial_upper_endpoint
+
+
+theorem ferrers_initial_lower_attains
+    (A D : Int) (L h : Nat) :
+    ∃ r : Nat, r ≤ h ∧
+      A - D * ((L + r : Nat) : Int) =
+        A - D * ((L + h : Nat) : Int) := by
+  exact ⟨h, Nat.le_refl _, rfl⟩
+
+theorem ferrers_initial_upper_attains
+    (A D : Int) (L h : Nat) :
+    ∃ r : Nat, r ≤ h ∧
+      -A + D * (L : Int) = -A + D * ((L + r : Nat) : Int) := by
+  exact ⟨0, Nat.zero_le _, by simp⟩
+
+theorem ferrers_all_visible_tail_unsaturated
+    (n t L G p h : Nat) (hn : n = L + G)
+    (hp : p ≤ t) (ht : t < n) (hpL : p = L + h) : h < G := by
+  omega
+
+#print axioms ferrers_initial_lower_attains
+#print axioms ferrers_initial_upper_attains
+#print axioms ferrers_all_visible_tail_unsaturated
