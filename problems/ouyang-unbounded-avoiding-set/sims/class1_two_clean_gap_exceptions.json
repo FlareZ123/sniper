@@ -1,0 +1,30 @@
+[
+  {
+    "first": 0,
+    "second": 0,
+    "start": 27,
+    "lengths": [
+      27,
+      27
+    ],
+    "forced_absent": [
+      83,
+      83
+    ],
+    "max_occupancy": 144
+  },
+  {
+    "first": 0,
+    "second": 0,
+    "start": 128,
+    "lengths": [
+      27,
+      27
+    ],
+    "forced_absent": [
+      83,
+      83
+    ],
+    "max_occupancy": 144
+  }
+]

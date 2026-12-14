@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "literal_star_clauses": 4650,
+  "clean_words": 21,
+  "minimum_forced_absence": 155,
+  "conclusion": "Class1 has no positive-surplus configuration in C155",
+  "packet_sha256": "02293ada13727abca19973c91b86033667cb0fb65081768913c6d21ec417a271",
+  "cases": [
+    {
+      "length": 27,
+      "forced_absent": 96,
+      "disjoint_residual_stars": 59,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 36,
+      "forced_absent": 119,
+      "disjoint_residual_stars": 36,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 36,
+      "forced_absent": 119,
+      "disjoint_residual_stars": 36,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 39,
+      "forced_absent": 128,
+      "disjoint_residual_stars": 27,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 45,
+      "forced_absent": 141,
+      "disjoint_residual_stars": 14,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 45,
+      "forced_absent": 144,
+      "disjoint_residual_stars": 11,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 45,
+      "forced_absent": 142,
+      "disjoint_residual_stars": 13,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 45,
+      "forced_absent": 141,
+      "disjoint_residual_stars": 14,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 48,
+      "forced_absent": 147,
+      "disjoint_residual_stars": 8,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 48,
+      "forced_absent": 148,
+      "disjoint_residual_stars": 7,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 48,
+      "forced_absent": 147,
+      "disjoint_residual_stars": 8,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 48,
+      "forced_absent": 148,
+      "disjoint_residual_stars": 7,
+      "total_absent_lower_bound": 155
+    },
+    {
+      "length": 51,
+      "forced_absent": 158,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 158
+    },
+    {
+      "length": 54,
+      "forced_absent": 160,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 160
+    },
+    {
+      "length": 54,
+      "forced_absent": 163,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 163
+    },
+    {
+      "length": 54,
+      "forced_absent": 163,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 163
+    },
+    {
+      "length": 54,
+      "forced_absent": 163,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 163
+    },
+    {
+      "length": 54,
+      "forced_absent": 160,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 160
+    },
+    {
+      "length": 54,
+      "forced_absent": 163,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 163
+    },
+    {
+      "length": 54,
+      "forced_absent": 160,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 160
+    },
+    {
+      "length": 54,
+      "forced_absent": 160,
+      "disjoint_residual_stars": 0,
+      "total_absent_lower_bound": 160
+    }
+  ]
+}

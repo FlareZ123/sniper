@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "bundle_sha256": "998875d6e3629acc3cc270cb1c4bb607de3c10cf532a46d1ae8ab7463d3bb773",
+  "decoded_bundle_sha256": "eba2cb57de0dd948d50249fa6ab050e51d6c767dc31da5166383612af9e6b2ee",
+  "legal_ten_site_words": 109536,
+  "tight_ten_site_words": 869,
+  "eligible_ten_site_words": 59485,
+  "compatible_low_slack_pairs": 537698,
+  "legal_thirteen_site_low_words": 537698,
+  "thirteen_site_edges": 34,
+  "threshold": 200000000,
+  "scale": 1,
+  "anchor_weight": 51000000,
+  "minimum_selected_integer_slack": 0,
+  "maximum_selected_integer_slack": 395885916,
+  "potential_ranges_including_default_zero": [
+    [
+      -23947762,
+      23947762
+    ],
+    [
+      -36934654,
+      36934654
+    ],
+    [
+      -11694035,
+      11694037
+    ]
+  ],
+  "global_R_upper": 196152904,
+  "unselected_B_lower": 200000001,
+  "uniform_factor_numerator": 1051,
+  "uniform_factor_denominator": 200,
+  "uniform_all_finite_abelian_groups": true,
+  "seconds": 11.727707147598267
+}

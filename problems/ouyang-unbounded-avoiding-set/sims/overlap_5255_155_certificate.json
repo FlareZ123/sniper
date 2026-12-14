@@ -1,0 +1,2645 @@
+{
+  "order": 155,
+  "classes": [
+    {
+      "class": 1,
+      "targets": [
+        0,
+        1,
+        3,
+        9,
+        56,
+        90
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3,
+          9
+        ],
+        [
+          56,
+          90,
+          3
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              56,
+              1
+            ],
+            [
+              90,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "rhs": [
+            [
+              9,
+              2
+            ],
+            [
+              56,
+              1
+            ],
+            [
+              90,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 9,
+          "b": 0,
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              90,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 90,
+          "b": 56,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "mass_five_tuple": [
+            1,
+            56,
+            0,
+            3,
+            9,
+            90
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            5,
+            1,
+            5
+          ],
+          "reserved_weights": [
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "43",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 3,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                6,
+                2,
+                6
+              ],
+              "N_lower_bound": "55",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                11,
+                3,
+                11
+              ],
+              "N_lower_bound": "98",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                16,
+                16,
+                4,
+                16
+              ],
+              "N_lower_bound": "141",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 3
+        },
+        {
+          "extra_root_chain_0139": true,
+          "lower_representations": [
+            1,
+            9,
+            5,
+            5,
+            1,
+            5
+          ],
+          "reserved_weights": [
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "51",
+          "coordinate_offsets": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "10",
+          "max_delta_at_155": 2,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                9,
+                6,
+                6,
+                2,
+                6
+              ],
+              "N_lower_bound": "61",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                18,
+                11,
+                11,
+                3,
+                11
+              ],
+              "N_lower_bound": "112",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 2
+        }
+      ],
+      "final_surplus_cap": 0
+    },
+    {
+      "class": 2,
+      "targets": [
+        0,
+        1,
+        3,
+        12,
+        50,
+        140
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          12,
+          3,
+          140
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              140,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              50,
+              1
+            ],
+            [
+              140,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 50,
+          "b": 12,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 140,
+          "b": 3,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              50,
+              2
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            140,
+            0,
+            12,
+            50,
+            3
+          ]
+        },
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            12,
+            0,
+            3,
+            140,
+            50
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            140,
+            50,
+            1,
+            3,
+            12
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            1,
+            5,
+            5
+          ],
+          "reserved_weights": [
+            "0",
+            "0",
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "43",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 3,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                2,
+                6,
+                6
+              ],
+              "N_lower_bound": "55",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                3,
+                11,
+                11
+              ],
+              "N_lower_bound": "98",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                16,
+                4,
+                16,
+                16
+              ],
+              "N_lower_bound": "141",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 3
+        }
+      ],
+      "final_surplus_cap": 3
+    },
+    {
+      "class": 3,
+      "targets": [
+        0,
+        1,
+        3,
+        14,
+        39,
+        113
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          14,
+          113,
+          1
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              39,
+              1
+            ],
+            [
+              113,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 113,
+          "b": 14,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              39,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            3,
+            0,
+            39,
+            113,
+            14
+          ]
+        },
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            113,
+            0,
+            3,
+            14,
+            39
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            113,
+            14,
+            3,
+            39,
+            1
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            1,
+            1,
+            1,
+            5
+          ],
+          "reserved_weights": [
+            "0",
+            "0",
+            "1"
+          ],
+          "coordinate_weights": [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "density_factor": "31",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "4",
+          "max_delta_at_155": 4,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                2,
+                2,
+                2,
+                6
+              ],
+              "N_lower_bound": "35",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                3,
+                3,
+                3,
+                11
+              ],
+              "N_lower_bound": "66",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                4,
+                4,
+                4,
+                16
+              ],
+              "N_lower_bound": "97",
+              "excluded": false
+            },
+            {
+              "delta": 4,
+              "lower_counts": [
+                5,
+                22,
+                5,
+                5,
+                5,
+                22
+              ],
+              "N_lower_bound": "130",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 4
+        }
+      ],
+      "final_surplus_cap": 4
+    },
+    {
+      "class": 4,
+      "targets": [
+        0,
+        1,
+        3,
+        26,
+        69,
+        76
+      ],
+      "three_step_witnesses": [
+        [
+          76,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          69,
+          3,
+          26
+        ],
+        [
+          1,
+          26,
+          76
+        ],
+        [
+          26,
+          69,
+          0
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 0,
+          "b": 76,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              69,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              76,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 69,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              76,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 26,
+          "b": 1,
+          "rhs": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              76,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 69,
+          "b": 26,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              76,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "mass_five_tuple": [
+            0,
+            69,
+            76,
+            3,
+            26,
+            1
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            1
+          ],
+          "reserved_weights": [
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "51",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 2,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                6,
+                6,
+                6,
+                6,
+                6,
+                2
+              ],
+              "N_lower_bound": "63",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                11,
+                11,
+                11,
+                11,
+                11,
+                3
+              ],
+              "N_lower_bound": "114",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 2
+        }
+      ],
+      "final_surplus_cap": 2
+    },
+    {
+      "class": 5,
+      "targets": [
+        0,
+        1,
+        3,
+        30,
+        104,
+        122
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          30,
+          3,
+          104
+        ],
+        [
+          122,
+          30,
+          1
+        ],
+        [
+          1,
+          104,
+          0
+        ],
+        [
+          104,
+          122,
+          3
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              122,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 30,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              104,
+              1
+            ],
+            [
+              122,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 30,
+          "b": 122,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              104,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 104,
+          "b": 1,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              122,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 122,
+          "b": 104,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            122,
+            104,
+            1,
+            3,
+            30
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "reserved_weights": [
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "51",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 2,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                6,
+                6,
+                6
+              ],
+              "N_lower_bound": "63",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "N_lower_bound": "114",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 2
+        }
+      ],
+      "final_surplus_cap": 2
+    },
+    {
+      "class": 6,
+      "targets": [
+        0,
+        1,
+        3,
+        33,
+        54,
+        98
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          33,
+          3,
+          98
+        ],
+        [
+          3,
+          54,
+          1
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              54,
+              1
+            ],
+            [
+              98,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 33,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              98,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 54,
+          "b": 3,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              98,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 98,
+          "b": 3,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              54,
+              2
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            54,
+            0,
+            33,
+            98,
+            3
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            1,
+            5,
+            5
+          ],
+          "reserved_weights": [
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "43",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 3,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                2,
+                6,
+                6
+              ],
+              "N_lower_bound": "55",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                3,
+                11,
+                11
+              ],
+              "N_lower_bound": "98",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                16,
+                4,
+                16,
+                16
+              ],
+              "N_lower_bound": "141",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 3
+        }
+      ],
+      "final_surplus_cap": 3
+    },
+    {
+      "class": 7,
+      "targets": [
+        0,
+        1,
+        3,
+        35,
+        47,
+        105
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          35,
+          105
+        ],
+        [
+          1,
+          105,
+          3
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              47,
+              1
+            ],
+            [
+              105,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "rhs": [
+            [
+              35,
+              2
+            ],
+            [
+              47,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 35,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              1
+            ],
+            [
+              47,
+              1
+            ],
+            [
+              105,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 105,
+          "b": 1,
+          "rhs": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            47,
+            0,
+            3,
+            105,
+            35
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            5,
+            1,
+            5
+          ],
+          "reserved_weights": [
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "43",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 3,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                6,
+                2,
+                6
+              ],
+              "N_lower_bound": "55",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                11,
+                3,
+                11
+              ],
+              "N_lower_bound": "98",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                16,
+                16,
+                4,
+                16
+              ],
+              "N_lower_bound": "141",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 3
+        }
+      ],
+      "final_surplus_cap": 3
+    },
+    {
+      "class": 8,
+      "targets": [
+        0,
+        1,
+        3,
+        44,
+        126,
+        133
+      ],
+      "three_step_witnesses": [
+        [
+          133,
+          0,
+          44
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          3,
+          44,
+          126
+        ],
+        [
+          44,
+          133,
+          1
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 0,
+          "b": 133,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              126,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              1
+            ],
+            [
+              44,
+              1
+            ],
+            [
+              133,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 44,
+          "rhs": [
+            [
+              126,
+              2
+            ],
+            [
+              133,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 44,
+          "b": 3,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              133,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 126,
+          "b": 1,
+          "rhs": [
+            [
+              3,
+              1
+            ],
+            [
+              44,
+              2
+            ],
+            [
+              133,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 133,
+          "b": 44,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              126,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "mass_five_tuple": [
+            1,
+            3,
+            0,
+            44,
+            126,
+            133
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "mass_five_tuple": [
+            0,
+            126,
+            44,
+            1,
+            3,
+            133
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "reserved_weights": [
+            "0",
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "59",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 2,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                6,
+                6,
+                6,
+                6,
+                6,
+                6
+              ],
+              "N_lower_bound": "71",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "N_lower_bound": "130",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 2
+        }
+      ],
+      "final_surplus_cap": 2
+    },
+    {
+      "class": 9,
+      "targets": [
+        0,
+        1,
+        3,
+        45,
+        119,
+        144
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          119,
+          45
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 0,
+          "b": 1,
+          "rhs": [
+            [
+              3,
+              1
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              119,
+              1
+            ],
+            [
+              144,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 45,
+          "b": 0,
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              144,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 119,
+          "b": 1,
+          "rhs": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              45,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "mass_five_tuple": [
+            1,
+            119,
+            0,
+            3,
+            45,
+            144
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            144,
+            1,
+            3,
+            119,
+            45
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            144,
+            119,
+            3,
+            45,
+            1
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "mass_five_tuple": [
+            0,
+            3,
+            1,
+            45,
+            119,
+            144
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            5,
+            3,
+            1,
+            5,
+            5,
+            1
+          ],
+          "reserved_weights": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "39",
+          "coordinate_offsets": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "10",
+          "max_delta_at_155": 3,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                6,
+                3,
+                2,
+                6,
+                6,
+                2
+              ],
+              "N_lower_bound": "49",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                11,
+                6,
+                3,
+                11,
+                11,
+                3
+              ],
+              "N_lower_bound": "88",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                16,
+                9,
+                4,
+                16,
+                16,
+                4
+              ],
+              "N_lower_bound": "127",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 3
+        }
+      ],
+      "final_surplus_cap": 3
+    },
+    {
+      "class": 10,
+      "targets": [
+        0,
+        1,
+        3,
+        57,
+        72,
+        95
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              2
+            ],
+            [
+              57,
+              1
+            ],
+            [
+              95,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "rhs": [
+            [
+              57,
+              1
+            ],
+            [
+              72,
+              1
+            ],
+            [
+              95,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 57,
+          "b": 0,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              72,
+              1
+            ],
+            [
+              95,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            3,
+            72,
+            0,
+            57,
+            95,
+            1
+          ]
+        },
+        {
+          "double_indices": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            72,
+            3,
+            57,
+            95,
+            0
+          ]
+        },
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            95,
+            0,
+            3,
+            57,
+            72
+          ]
+        },
+        {
+          "double_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "mass_five_tuple": [
+            1,
+            3,
+            95,
+            57,
+            72,
+            0
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            5,
+            1,
+            1
+          ],
+          "reserved_weights": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "35",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 4,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                6,
+                2,
+                2
+              ],
+              "N_lower_bound": "47",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                11,
+                3,
+                3
+              ],
+              "N_lower_bound": "82",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                16,
+                16,
+                4,
+                4
+              ],
+              "N_lower_bound": "117",
+              "excluded": false
+            },
+            {
+              "delta": 4,
+              "lower_counts": [
+                5,
+                22,
+                22,
+                22,
+                5,
+                5
+              ],
+              "N_lower_bound": "158",
+              "excluded": true
+            }
+          ],
+          "strong_factor_cap": 3
+        }
+      ],
+      "final_surplus_cap": 3
+    },
+    {
+      "class": 11,
+      "targets": [
+        0,
+        1,
+        3,
+        73,
+        99,
+        138
+      ],
+      "three_step_witnesses": [
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 1,
+          "b": 0,
+          "rhs": [
+            [
+              3,
+              1
+            ],
+            [
+              73,
+              1
+            ],
+            [
+              99,
+              1
+            ],
+            [
+              138,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "rhs": [
+            [
+              99,
+              2
+            ],
+            [
+              138,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 73,
+          "b": 99,
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 138,
+          "b": 0,
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              99,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            99,
+            0,
+            3,
+            138,
+            73
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            138,
+            1,
+            3,
+            99,
+            73
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            1,
+            5,
+            5,
+            5,
+            1,
+            5
+          ],
+          "reserved_weights": [
+            "0",
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "43",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 3,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                2,
+                6,
+                6,
+                6,
+                2,
+                6
+              ],
+              "N_lower_bound": "55",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                3,
+                11,
+                11,
+                11,
+                3,
+                11
+              ],
+              "N_lower_bound": "98",
+              "excluded": false
+            },
+            {
+              "delta": 3,
+              "lower_counts": [
+                4,
+                16,
+                16,
+                16,
+                4,
+                16
+              ],
+              "N_lower_bound": "141",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 3
+        }
+      ],
+      "final_surplus_cap": 3
+    },
+    {
+      "class": 12,
+      "targets": [
+        0,
+        1,
+        5,
+        75,
+        96,
+        132
+      ],
+      "three_step_witnesses": [
+        [
+          75,
+          0,
+          5
+        ]
+      ],
+      "sole_triple_witnesses": [
+        {
+          "a": 0,
+          "b": 75,
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              96,
+              1
+            ],
+            [
+              132,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 1,
+          "b": 75,
+          "rhs": [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              96,
+              1
+            ],
+            [
+              132,
+              1
+            ]
+          ]
+        },
+        {
+          "a": 5,
+          "b": 96,
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              132,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 75,
+          "b": 132,
+          "rhs": [
+            [
+              5,
+              2
+            ],
+            [
+              96,
+              2
+            ]
+          ]
+        },
+        {
+          "a": 132,
+          "b": 0,
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              75,
+              1
+            ]
+          ]
+        }
+      ],
+      "reserved_constraints": [
+        {
+          "double_indices": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            1,
+            96,
+            0,
+            5,
+            132,
+            75
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            75,
+            1,
+            96,
+            132,
+            5
+          ]
+        },
+        {
+          "double_indices": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "mass_five_tuple": [
+            0,
+            132,
+            5,
+            1,
+            96,
+            75
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "extra_root_chain_0139": false,
+          "lower_representations": [
+            5,
+            5,
+            5,
+            5,
+            1,
+            5
+          ],
+          "reserved_weights": [
+            "0",
+            "0",
+            "0"
+          ],
+          "coordinate_weights": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "density_factor": "51",
+          "coordinate_offsets": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "density_offset": "12",
+          "max_delta_at_155": 2,
+          "strong_factor_rows": [
+            {
+              "delta": 1,
+              "lower_counts": [
+                6,
+                6,
+                6,
+                6,
+                2,
+                6
+              ],
+              "N_lower_bound": "63",
+              "excluded": false
+            },
+            {
+              "delta": 2,
+              "lower_counts": [
+                11,
+                11,
+                11,
+                11,
+                3,
+                11
+              ],
+              "N_lower_bound": "114",
+              "excluded": false
+            }
+          ],
+          "strong_factor_cap": 2
+        }
+      ],
+      "final_surplus_cap": 2
+    }
+  ],
+  "factor_five_premise": "uniform strict sole-triple mass-four bound r_a>=5delta+1",
+  "positive_anchor_holes_source_blob": "3e0c4d3c12ade05fc4c7e6eb20e717afca712467",
+  "strong_factor": {
+    "numerator": 1051,
+    "denominator": 200
+  },
+  "class1_structural_cap": 0,
+  "class1_structural_premise": "complete clean-word residual-star packing exclusion"
+}

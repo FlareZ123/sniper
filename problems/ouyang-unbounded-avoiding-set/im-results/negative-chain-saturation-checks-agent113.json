@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "r": 1,
+      "extra": -1,
+      "states": 1,
+      "binary_transitions": 0,
+      "terminal_states": 0
+    },
+    {
+      "r": 2,
+      "extra": -1,
+      "states": 1,
+      "binary_transitions": 0,
+      "terminal_states": 0
+    },
+    {
+      "r": 2,
+      "extra": -2,
+      "states": 4,
+      "binary_transitions": 3,
+      "terminal_states": 0
+    },
+    {
+      "r": 2,
+      "extra": -3,
+      "states": 4,
+      "binary_transitions": 3,
+      "terminal_states": 0
+    },
+    {
+      "r": 2,
+      "extra": -4,
+      "states": 6,
+      "binary_transitions": 5,
+      "terminal_states": 0
+    },
+    {
+      "r": 2,
+      "extra": -5,
+      "states": 11,
+      "binary_transitions": 10,
+      "terminal_states": 0
+    },
+    {
+      "r": 2,
+      "extra": -7,
+      "states": 15,
+      "binary_transitions": 14,
+      "terminal_states": 0
+    }
+  ],
+  "total_states": 42,
+  "total_binary_transitions": 35,
+  "finite_word_exceptions": {
+    "r1": [
+      -2
+    ],
+    "r2": [
+      -6,
+      -8
+    ]
+  },
+  "certificate_sha256": "56c468b0faa55b3b19bf77bce99bcbe2537f226140278092f3d213e366ab015d"
+}

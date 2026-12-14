@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "independent_method": "run grammar + literal set neighborhood counts",
+  "clean_words": 21,
+  "single_survivors": 12,
+  "two_gap_placements": 10224,
+  "exclusions": {
+    "occupancy bound": 2,
+    "fixed star": 10222
+  },
+  "survivors": [],
+  "seconds": 0.313,
+  "conclusion": "class1 in C155 cannot have surplus2; every positive configuration has at least delta clean gaps"
+}

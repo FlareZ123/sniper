@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "clean_words": 21,
+  "matching_star_constraints": 4650,
+  "cases": [
+    {
+      "length": 27,
+      "forced_zero": 96,
+      "disjoint_stars": 59,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 36,
+      "forced_zero": 119,
+      "disjoint_stars": 36,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 36,
+      "forced_zero": 119,
+      "disjoint_stars": 36,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 39,
+      "forced_zero": 128,
+      "disjoint_stars": 27,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 45,
+      "forced_zero": 141,
+      "disjoint_stars": 14,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 45,
+      "forced_zero": 144,
+      "disjoint_stars": 11,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 45,
+      "forced_zero": 142,
+      "disjoint_stars": 13,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 45,
+      "forced_zero": 141,
+      "disjoint_stars": 14,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 48,
+      "forced_zero": 147,
+      "disjoint_stars": 8,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 48,
+      "forced_zero": 148,
+      "disjoint_stars": 7,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 48,
+      "forced_zero": 147,
+      "disjoint_stars": 8,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 48,
+      "forced_zero": 148,
+      "disjoint_stars": 7,
+      "total_zero_lower": 155,
+      "occupancy_upper": 155
+    },
+    {
+      "length": 51,
+      "forced_zero": 158,
+      "disjoint_stars": 0,
+      "total_zero_lower": 158,
+      "occupancy_upper": 152
+    },
+    {
+      "length": 54,
+      "forced_zero": 160,
+      "disjoint_stars": 0,
+      "total_zero_lower": 160,
+      "occupancy_upper": 150
+    },
+    {
+      "length": 54,
+      "forced_zero": 163,
+      "disjoint_stars": 0,
+      "total_zero_lower": 163,
+      "occupancy_upper": 147
+    },
+    {
+      "length": 54,
+      "forced_zero": 163,
+      "disjoint_stars": 0,
+      "total_zero_lower": 163,
+      "occupancy_upper": 147
+    },
+    {
+      "length": 54,
+      "forced_zero": 163,
+      "disjoint_stars": 0,
+      "total_zero_lower": 163,
+      "occupancy_upper": 147
+    },
+    {
+      "length": 54,
+      "forced_zero": 160,
+      "disjoint_stars": 0,
+      "total_zero_lower": 160,
+      "occupancy_upper": 150
+    },
+    {
+      "length": 54,
+      "forced_zero": 163,
+      "disjoint_stars": 0,
+      "total_zero_lower": 163,
+      "occupancy_upper": 147
+    },
+    {
+      "length": 54,
+      "forced_zero": 160,
+      "disjoint_stars": 0,
+      "total_zero_lower": 160,
+      "occupancy_upper": 150
+    },
+    {
+      "length": 54,
+      "forced_zero": 160,
+      "disjoint_stars": 0,
+      "total_zero_lower": 160,
+      "occupancy_upper": 150
+    }
+  ],
+  "max_occupancy_upper": 155,
+  "conclusion": "No positive-surplus matching configuration for S={0,1,3,9,56,90} in C155",
+  "certificate_sha256": "02293ada13727abca19973c91b86033667cb0fb65081768913c6d21ec417a271"
+}

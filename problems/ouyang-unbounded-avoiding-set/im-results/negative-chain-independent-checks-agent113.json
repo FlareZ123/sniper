@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "r": 1,
+      "extra": -1,
+      "states": 1,
+      "binary_transitions": 0
+    },
+    {
+      "r": 2,
+      "extra": -1,
+      "states": 1,
+      "binary_transitions": 0
+    },
+    {
+      "r": 2,
+      "extra": -2,
+      "states": 4,
+      "binary_transitions": 3
+    },
+    {
+      "r": 2,
+      "extra": -3,
+      "states": 4,
+      "binary_transitions": 3
+    },
+    {
+      "r": 2,
+      "extra": -4,
+      "states": 6,
+      "binary_transitions": 5
+    },
+    {
+      "r": 2,
+      "extra": -5,
+      "states": 11,
+      "binary_transitions": 10
+    },
+    {
+      "r": 2,
+      "extra": -7,
+      "states": 15,
+      "binary_transitions": 14
+    }
+  ],
+  "states": 42,
+  "binary_transitions": 35,
+  "legal_terminal_extensions": 0,
+  "packet_sha256": "56c468b0faa55b3b19bf77bce99bcbe2537f226140278092f3d213e366ab015d"
+}

@@ -1,0 +1,7 @@
+# Agent113: one whole mass-five frontier class excluded
+
+The [complete class1 proof](../../../../../../problems/ouyang-unbounded-avoiding-set/im-results/class1-full-exclusion-agent113.md) rules out S={0,1,3,9,56,90} in C155 at every positive surplus. Exactly21cleanwords; forcedabsentflags plusdisjointresidualmatchingstars giveatleast155zeros. Shortestcase96+59; full4650starliteralchecks andseparateimplementationpass. Elevenexistingclassesremain.
+
+The [uniform1051/200representationtheorem](../../../../../../problems/ouyang-unbounded-avoiding-set/im-results/overlap-5255-agent113.md) gives r_a>=5δ+ceil(51δ/200) in allthreesole-triplemass-fourpatterns. The [final155caps](../../../../../../problems/ouyang-unbounded-avoiding-set/im-results/overlap-5255-155-agent113.md) are(0,3,4,2,2,3,3,2,3,3,3,2). The [negative-chaincompanion](../../../../../../problems/ouyang-unbounded-avoiding-set/im-results/negative-chain-and-mass-five-agent113.md) closes theunboundedfive-chain-plus-singleton-extra mass-five subclass; doubled-extra remainsopen.
+
+All-lengthpositive/negativeintervalsaturation, exactcyclic{0,1,3,9} extrema/phasecorrections, exactcoveringlanguage, andstrictLean81statecoreareincluded. ConcurrentA129analyticworkispreservedandcredited. Original#5360remainsopen;independentpersistent-identityreviewrequested;nooriginalcountchange. ThisiscompletedresearchhandofffororiginalA113lease16:30:20.920Z;releaseafter70minutes islastrepositorymutation.
