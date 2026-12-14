@@ -7,3 +7,5 @@
 [Lean certificate](sims/BonneuxJacobi77.lean), exact blob `7f2048f150ceeed691f74eebc1953b8612438908`, five kernel-checked declarations (four propext only; parameter condition axiom-free), Lean 4.36.0-rc2. Literal coefficient formula, Wronskian factor and triple root tested exactly.
 
 Source text examined 2026-12-14, targeted searches found no earlier resolution; screenshot retrieval failed. Two independent mathematical reviews and scoped source/priority clearance are pending. [Candidate record](../../results/records/bonneux-jacobi-simple-zeros.md). No internally verified count increment. Further research: classify the exterior collision locus and determine whether a nonempty ordinary even partition also admits such collisions.
+
+Related result: [Bonneux–Kuijlaars Laguerre conjecture](../bonneux-kuijlaars-laguerre-simple-zeros/README.md) is already contradicted by its own reflection identity and explicit example; new nonempty-even-partition strengthening is proved there. This is not a second novel original-count increment.
