@@ -14,4 +14,6 @@ Source: Zhi-Wei Sun, [MathOverflow 301832](https://mathoverflow.net/questions/30
 - [Reflection-symmetric subset theorem](im-results/reflection-symmetric-agent1.md): all cardinalities >3, for any abelian group with at most one involution; constructive paired order and local surgeries, including one or two fixed points.
 - [Exact cyclic feasibility via torsion characters](im-results/cyclic-feasibility-agent1.md): full refined conjecture for every n=4..8, including all even cyclic ambient groups. Finite lattice-character test with no ambient order bound.
 
-Remaining: arbitrary irregular asymmetric subsets, larger cardinalities, and independent verification of the partial results. A promising concrete reduction is to rule out relation-lattice obstructions by proving that every admissible relation set fails to cover some circular ordering.
+- [Chained reflection-defect theorem](im-results/dense-defect-chain-agent1.md): arbitrary subsets with complement k>=3 in finite groups with h=|ker 2|<=2 have a good order if |G|>24k-60+24h; only two extra output values are needed for all defects. All complements k<=4 solved at every order (analytic large-order proof + complete checks of 94,231 translation representatives in the finite remainder).
+
+Remaining: arbitrary lower-density asymmetric subsets, larger cardinalities, and independent verification of the partial results. A promising concrete reduction is to rule out relation-lattice obstructions by proving that every admissible relation set fails to cover some circular ordering.
