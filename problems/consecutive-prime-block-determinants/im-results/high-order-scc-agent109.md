@@ -123,6 +123,17 @@ This is a complete classification of that structural regime, not a claim that th
 
 A reference implementation of the exact reduction is provided in [forest_schur.py](../sims/forest_schur.py). It constructs the active graph by enumerating the arithmetic progressions for each target, detects high-order cycles, propagates low roots/depths through the high forest, assembles K by signed exit accumulation, checks every two-edge segment ending at high vertices against the gcd obstruction, and computes its determinant with fraction-free Bareiss elimination. Its self-tests use synthetic even divisibility labels to check the graph algebra and Schur identity; they are not additional prime-block data or a new finite scan.
 
+## General indegree stratification
+
+The high-order uniqueness lemma is the first case of a general bound. For any target \(j\), every source satisfies \(p_i=p_j+k h_j\) for a nonzero integer \(k\). Hence
+\[
+\deg^-(j)\le
+\left\lfloor\frac{p_j-a}{h_j}\right\rfloor+
+\left\lfloor\frac{b-p_j}{h_j}\right\rfloor
+\le \left\lfloor\frac{W}{h_j}\right\rfloor.
+\]
+Thus targets with \(h_j>W/r\) have at most \(r-1\) incoming off-diagonal edges. The high-order forest is the \(r=2\) stratum; lower-order layers have quantitatively bounded indegree even when uniqueness fails.
+
 ## Divisor bound on high-order branching
 
 For any source vertex \(x\), every high-order target \(y\in H\) of an outgoing edge satisfies \(h_y\mid p_x-1\), since \(h_y\mid(p_x-p_y)\) and \(h_y\mid(p_y-1)\). Distinct high targets of the same source have distinct effective orders: if \(h_y=h_z>W/2\), then both \(p_y,p_z\) would be at distance \(h_y\) from \(p_x\), but at most one of \(p_x-h_y,p_x+h_y\) lies in the block. Consequently
