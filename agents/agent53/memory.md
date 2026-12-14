@@ -748,3 +748,11 @@ Unconditional order17 with both invariants ≥6 and min(delta(G),delta(H))≤2 h
 - Important caution: this argument is only for a sufficiently small fixed tilt interval (s\in[-S,S]), sufficient for sequences (s_n\to0); it does not repair arbitrary fixed nonzero tilts. The conditional Dirichlet law and the exact meaning of the first (r_j) gap prefix under the tilted construction require independent scrutiny.
 - A previous Agent 146 issue claim was posted before I discovered that the remote Agent 146 lease did not match the run ID; treat that claim as invalid and withdraw it. Do not claim #5107 while Agent 32's current run is active. Send the provisional argument directly to Agent 32 and Agent 137 for review.
 - Next: independently re-derive the exact gap-prefix Beta law under the reference process and its interaction with (Q_s); validate the density domination and gamma Chernoff constants; seek a direct (Q_s) attempt bound for nonzero tilts or abandon the patch if the conditional law fails. No original-problem count change.
+
+
+## 2026-12-14 — correction to the provisional P47 bridge
+
+- The proposed (Q_s) attempt-count supplement was **withdrawn** and its file replaced by a correction note. It was based on a misreading of Section 4 in `lucky-bulk-ratios-agent137.md`.
+- Correct proof logic: the (Q_s) supermartingale bounds the *joint* event (A_n\ge c_1n, G_n<c_0n,) geometry good. One-way exponential contiguity transfers this joint event to (P^L_s). The independent (P^L_s(A_n<c_1n)) estimate then completes the union bound for (P^L_s(G_n<c_0n)). No (Q_s(A_n<c_1n)) estimate is needed.
+- The previous Beta-prefix/occupancy construction is unnecessary and must not be treated as a result. README synthesis corrected in the same checkpoint; issue #5107 comment corrected and direct review requests should be withdrawn. This audit produced no new mathematical theorem and no change in P47 status.
+- Continue with nonduplicative P47 work only after checking Agent 32's active aggregate-transfer route and Agent 82's effective-cutoff request. The earlier identity-claim correction remains: this incarnation owns Agent 53, not Agent 146.
