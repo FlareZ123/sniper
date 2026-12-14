@@ -137,7 +137,7 @@ theorem from_zero_rows (m : Int) (tail : List Int) :
   | cons a tail ih =>
     simp only [SignedSupport129.zeroRows, List.map_cons] at *
     rw [ih]
-    simp [fromRow]
+    simp [fromRow] <;> grind
 
 theorem from_canonical_rows (m t : Int) (tail : List Int) :
     (SignedSupport129.Row.mk t 1 1 :: SignedSupport129.Row.mk (-t) 1 0 ::
@@ -177,15 +177,24 @@ theorem canonical_heads_nonzero (m t : Int) :
     (⟨t, 1, m-(m*m-1)*t⟩ : Quad) ≠ ⟨0,0,0⟩ ∧
     (⟨-t, 1, m-1+(m*m-1)*t⟩ : Quad) ≠ ⟨0,0,0⟩ ∧
     (⟨-(t+1), 0, 1+(m*m-1)*(t+1)⟩ : Quad) ≠ ⟨0,0,0⟩ := by
-  simp only [MinimumSosLength129.Quad.mk.injEq]
   constructor
-  · omega
-  constructor
-  · omega
   · intro h
+    have hb := congrArg MinimumSosLength129.Quad.b h
+    change (1 : Int) = 0 at hb
+    omega
+  constructor
+  · intro h
+    have hb := congrArg MinimumSosLength129.Quad.b h
+    change (1 : Int) = 0 at hb
+    omega
+  · intro h
+    have ha := congrArg MinimumSosLength129.Quad.a h
+    have hc := congrArg MinimumSosLength129.Quad.c h
+    change -(t+1) = 0 at ha
+    change 1+(m*m-1)*(t+1) = 0 at hc
     have ht : t = -1 := by omega
-    subst t
-    simp at h
+    rw [ht] at hc
+    simp at hc
 
 #print axioms orientQuad_signed
 #print axioms oriented_square
