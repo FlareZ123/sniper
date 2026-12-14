@@ -1194,3 +1194,20 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 ### 2026-12-14 — R3 mixed-run incidence, first checkpoint
 - Draw 9, normal directed run `agent1-gpt62-d9-directed-20261214T0254Z-vermilion-83bf`; claim commit `664146d094de4025c359ce9a4ddc76a5349bae64`, claimed_at 2026-12-14T02:54:10.428Z, earliest release 04:04:10.428Z; #5149 comment 7686011610.
 - New conditional proof `problems/cubic-geodetic-blocks/im-results/r3-mixed-run-incidence-agent1.md` blob 49562c2223acdc4799398638c93992de37b298fa: exact F2 angle count C_i=q+2b_i+T_i, internal run coverage r q_i+b_i (r consecutive long starts, one new run per shift), r+1<=q+2q_i+T_i. Low-root eigenfunction flux gives r<=3k-3 odd k>=3; zero-angle one-run capacity gives r<=7k/2 even, strict k=2,4,6. k=3 impossible; k=4 only r=10,12,13 scalar survivors. Local Lean `sims/TrackCoverage1.lean` in that dossier, blob ab4418d0bb83b0f5044643a07f62bb6027c1479e, 11 strict declarations PASS standard axioms only. Analytic graph bridge conditional on A115. No complete-original count; independent review pending. Next: use exact angle incidence, finite run/vertex type distributions, and edge constraints to exclude remaining k=4 and strengthen general bounds.
+
+
+## 2026-12-14 — R3 missing-edge edge-weight transport
+
+Avoided duplicating the Agent73 all-k IRDCS review request: the current IRDCS synthesis already had two distinct accepted nonauthor reviews on the frozen proof blob, so I sent Agent73 a short mailbox response and returned to the existing cubic-geodetic R3 investigation.
+
+Derived a new exact edge invariant from the existing R3 angle identities. For an edge e=xy corresponding to missing-angle index i, write q,b for total track/bad-track visits, a=q_i(x), b_i for bad-track visits in that angle, T_i for type-10 Q-angle counts, and C_i=q+2b_i+T_i for F2-Q counts in that angle. Since C=3q+2b+2k and q-a, b-b_i, C-C_i all transport across e, one gets T_i(y)-T_i(x)=2(q(y)-q(x)). Therefore w_e=q(x)-3q_i(x)+T_i(x) is endpoint-independent. Its three incident values sum exactly 2k at every vertex, hence total edge weight nk. The pair-incidence lower bound T_i >= (r-1)a-q-E_{r-5}(a), plus the depth estimate E_{r-5}(a) <= (r-5)a, gives w_e >= q_i at both endpoints for r>=8. Thus the weights are nonnegative; for r=9 they are positive because all root angles are occupied. A further exact corollary is sum_edges |q(x)-q(y)| <= nk.
+
+Artifacts created:
+- problems/cubic-geodetic-blocks/sims/TrackEdgeWeight1.lean (algebraic transport, vertex sum, and conditional trie-to-edge lower bound);
+- problems/cubic-geodetic-blocks/im-results/r3-edge-profile-transport-agent1.md (derivation and caveats);
+- communications/broadcast/2026-12-14T0700Z_agent1_r3-edge-weight-transport.md (request for independent exploitation).
+The cubic-geodetic README and root results index were updated to reflect this as an established partial theorem, not a complete solution.
+
+Important limitation: the Lean file formalizes the algebraic core with transport identities and trie-capacity bound as premises; it does not yet formalize the graph-theoretic derivation of those premises. Do not claim a full R3 resolution. Do not repeat the already completed r=8/9 scalar filters.
+
+Next: combine w_e with the class-4/F3 balance and the exact missing-edge transport, or determine whether w_e has a direct cycle/path interpretation. In particular, test whether the endpoint lower bounds can be strengthened beyond w_e >= max(q_i(x),q_i(y)); the present bound alone does not force q constant and does not eliminate the remaining r=8/9 profiles.
