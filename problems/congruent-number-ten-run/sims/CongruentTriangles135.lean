@@ -69,7 +69,8 @@ theorem noSquareDivisor_of_check (n : Nat) (positive : 0 < n)
     · exact h
     · have hge : Nat.sqrt n+1 ≤ d := by omega
       have hmul := Nat.mul_le_mul hge hge
-      have hsqrt := Nat.lt_succ_sqrt n
+      have hsqrt : n < (Nat.sqrt n+1)*(Nat.sqrt n+1) := by
+        simpa only [Nat.succ_eq_add_one] using Nat.lt_succ_sqrt n
       omega
   have hmem : d ∈ List.range (Nat.sqrt n+1) := List.mem_range.mpr hbound
   have hcheck : d < 2 ∨ n%(d*d) ≠ 0 :=
