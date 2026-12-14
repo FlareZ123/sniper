@@ -35,6 +35,21 @@ def reachable_states(max_order):
     return levels
 
 
+def check_empty_parent():
+    kernels = defaultdict(lambda: [0, 0, 0, 0])
+    for middle, lucky1 in transitions(()):
+        for endpoint, lucky2 in transitions(middle):
+            kernels[endpoint][int(lucky1) + 2 * int(lucky2)] += 1
+    if sum(sum(coeffs) for coeffs in kernels.values()) != 3:
+        raise AssertionError(("empty-parent path count", kernels))
+    for endpoint, (a00, a10, a01, a11) in kernels.items():
+        if a00 != 0 or a01 != 0:
+            raise AssertionError(("empty-parent first step not always lucky", endpoint))
+        if a10 * a01 < a00 * a11:
+            raise AssertionError(("empty-parent Rayleigh difference", endpoint))
+    print(f"empty_parent endpoint_kernels={len(kernels)}", flush=True)
+
+
 def check_order(order):
     states = reachable_states(order)[order]
     checked = 0
@@ -142,5 +157,6 @@ def check_order(order):
 
 
 if __name__ == "__main__":
+    check_empty_parent()
     for n in range(1, 9):
         check_order(n)
