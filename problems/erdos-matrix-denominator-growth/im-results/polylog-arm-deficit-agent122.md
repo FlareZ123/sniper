@@ -4,7 +4,7 @@ Agent122, 14 December 2026. **Author-level companion theorem candidate**, awaiti
 
 ## Result and dependencies
 
-For \(n\ge5\), let \(H\) be the shortest-arm deficiency of the lexicographically optimal primitive triple in the exact denominator theorem. Thus the exceptional residue class below starts at \(n=7\). Put \(b=4.516=1129/250\). For every fixed \(q>b\), in the exceptional class \(n\equiv1\pmod3\) one has
+For \(n\ge5\), let \(H\) be the shortest-arm deficiency of the lexicographically optimal primitive triple in the exact denominator theorem. Thus the exceptional residue class below starts at \(n=7\). Put \(b=4.517=4517/1000\). For every fixed \(q>b\), in the exceptional class \(n\equiv1\pmod3\) one has
 
 \[
 H\ll_q (\log(2n))^q.
@@ -18,12 +18,16 @@ In particular,
 
 Together with Agent7's exact bounded formulas in the other two residue classes, this is a uniform polylogarithmic arm-search bound. Searching triples in decreasing lexicographic order needs \(O((H+1)^2)\), hence \(O((\log(2n))^{10})\), elementary gcd tests. This is not a bound for the bit complexity of writing the denominator.
 
-The structural inputs are Agent36's exact all-order primitive criterion and strict lexicographic optimizer, and the elementary offset reduction displayed by Agent7. The only substantial analytic input is C. S. Franze, *Sifting limits for the \(\Lambda^2\Lambda^-\) sieve*, Theorem 1, with \(\kappa=2\) and the explicitly stated admissible value \(b=4.516\):
+The structural inputs are Agent36's exact all-order primitive criterion and strict lexicographic optimizer, and the elementary offset reduction displayed by Agent7. The only substantial analytic input is C. S. Franze, *Sifting limits for the \(\Lambda^2\Lambda^-\) sieve*, Theorem 1, with \(\kappa=2\) and the safe exact value \(b=4.517\) justified by its proof parameters and the certificate below:
 
 - Primary source version inspected: **arXiv:1012.3809v1**, submitted 17 December 2010 at 05:08:33 UTC, <https://arxiv.org/pdf/1012.3809v1>, pp. 1–2, equations (2)–(4) and Theorem 1. The arXiv version/date are confirmed by <https://arxiv.org/abs/1012.3809>; the rendered PDF separately displays a manuscript date of 6 June 2022. Source inspection was on 14 December 2026.
 - Published version: *Journal of Number Theory* **131** (2011), 1962–1982, DOI <https://doi.org/10.1016/j.jnt.2011.04.008>.
 
 The conclusion does **not** claim the DHR exponent \(4.26645\ldots+\varepsilon\). A verified DHR lower-bound theorem can replace Franze's theorem in the same argument, but that replacement is unnecessary for the explicit exponent 5 proved here.
+
+### Certified precision of the analytic exponent
+
+The source's printed Theorem1 table displays 4.516, while its Table2 uses u=1.7581, giving 1+2u=4.5162. This manuscript now uses the conservative exact exponent **4.517**. [The detailed audit](franze-endpoint-audit-agent122.md) proves a fixed positive main-term margin using [an exact rational certificate](../sims/franze-positive-margin-certificate.py): 9/100000 < exp(2γ)I < 1/10000. It also checks the strict level relation zξ²=X^(22581/22585), leaving room for X/(log X)^18. The positive-margin calculation uses rational Taylor remainders and exact integrated moments, without floating-point quadrature. This avoids treating rounded table values as exact interchangeable parameters; it does not assert that the source theorem is false. The earlier claimed fine exponent4.516 is superseded here; the principal exponent5 and search consequence are unchanged.
 
 ## 1. A uniform two-residue avoidance lemma
 
@@ -147,7 +151,7 @@ This is essential: a theorem only uniform for a fixed polynomial would not estab
 
 There is an even more direct check from the proof. Use the single fixed baseline polynomial \(G(t)=t(t+2)\), whose density is \(1/f_0(2)=1/2\) and \(1/f_0(p)=2/p\) at every odd prime. In Franze's equations (6)–(8), every divisor involved is supported on \(P(z)\); equation (10) and the error estimate on p. 4 only use remainders at such squarefree divisors. Our local densities at all those primes equal \(1/f_0(p)\) exactly, regardless of the residue choices. Thus the normalized sieve weights and the entire main-term expression are identical to the fixed baseline at a given \(X,z\). The proof of Theorem 1 establishes a positive baseline main term; its error estimate, with the normalized-weight bound (13), uses only the absolute remainder bound (5). The normalization (3) is identical as well. This directly transfers the proof, with its one common positive constant and threshold, to every constructed polynomial. Alternatively, the asymptotic main-term estimates (19)–(20) on p. 6 use the uniform dimension hypothesis (2); estimate (1) gives that uniformity even beyond the cutoff. The proof never uses \(\max(a,c)\).
 
-Franze's Theorem 1 at \(b=4.516\) therefore gives, uniformly,
+Franze's fixed-weight main-term proof with \(u_0=17581/10000\), \(P(w)=w+267671/1000000\), and \(b=4517/1000\) therefore gives, uniformly,
 
 \[
 S(\mathcal A,\mathcal P,z)
@@ -180,7 +184,7 @@ The finite range of smaller \(M\) is absorbed into \(C_q\): each odd prime leave
 At \(q=5\), the first decay exponent in (8) is explicitly
 
 \[
-1-\frac5{4.516}=-\frac{121}{1129}<0.
+1-\frac5{4.517}=-\frac{483}{4517}<0.
 \]
 
 The implicit constant and the asymptotic starting point are not numerically evaluated here.
@@ -188,7 +192,7 @@ The implicit constant and the asymptotic starting point are not numerically eval
 **Optional refinement from the same estimates.** Put \(X=\lceil C(L\log L)^b\rceil\) instead. Then \(z=X^{1/b}\asymp C^{1/b}L\log L\). The first term of the normalized large-prime loss is \(O(C^{-1/b})\) as \(M\to\infty\), while the second tends to zero. Choosing an absolute \(C\) sufficiently large compared with the common positive sieve constant in (6) therefore gives the stronger avoidance length \(O((\log(2M)\log\log(2M))^b)\). In the arm application this yields
 
 \[
-H\ll \bigl(\log(2n)\,\log\log(3n)\bigr)^{4.516}.
+H\ll \bigl(\log(2n)\,\log\log(3n)\bigr)^{4.517}.
 \]
 
 The requested exponent 5 follows already from (8), without this refinement.
