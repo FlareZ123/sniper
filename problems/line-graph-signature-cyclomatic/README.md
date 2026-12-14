@@ -68,6 +68,16 @@ s(L(G))-s(L(H))\le\left\lfloor\frac{c(G)+1-2s(L(H))}{2}\right\rfloor,
 \]
 for $H=\operatorname{core}_2(G)$, is algebraically equivalent to the main bound on this domain: $c(G)=c(H)$ and the right side is $\lfloor(c(G)+1)/2\rfloor-s(L(H))$. Do not count these as separate solutions. The integer-floor reduction is checked in Lean 4.36.0-rc2 at `sims/PendantBoundEquiv.lean`; this formalizes only the arithmetic equivalence, not the graph-theoretic conjecture.
 
+## Multiport singular response reduction
+
+A general response-matrix formula for a singular internal block with several ports is derived in the intermediate result. If $C$ is the singular block, $D$ its coupling to the ports, $N$ spans $\ker C$, $F=DN$, and $U$ spans $\ker F^T$, then
+\[
+\operatorname{In}\begin{pmatrix}C&D^T\\D&A\end{pmatrix}
+=\operatorname{In}(C)+(\operatorname{rank}F,0,\operatorname{rank}F)
++\operatorname{In}\!\left(U^T(A-DC^\dagger D^T)U\right).
+\]
+This is a standard singular Schur-complement specialization, not a novelty claim. It isolates the compatible port combinations and accounts for hyperbolic pairs from incompatible nullspace couplings. A seeded exact-rational test checked 500 small singular cases. The remaining research task is to apply the formula to concrete multi-port pendant blocks and control the resulting response matrix in the cyclomatic inequality. See im-results/multiport-singular-response.md and sims/verify_multiport_schur.py.
+
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
