@@ -311,10 +311,25 @@ theorem covariance_certificate_impossible (K : Point → Point → R)
   · exact hmoment
   · exact hmass
 
+-- Improved rational cubic certificate: degree39, mass<2^23,
+-- moment-4/5, and box side2^30. The same generic bridge suffices.
+theorem cubic_certificate_impossible (m : Nat)
+    (q w : Nat → R) (a b : Nat → Nat) (f : Nat → Nat → Nat → R) (M : R)
+    (hcoeff : ∀ i, i < m → -w i ≤ q i ∧ q i ≤ w i)
+    (hdegree : ∀ i, i < m → a i + b i ≤ 39)
+    (hbound : ∀ i, i < m → ∀ u v, -1 ≤ f i u v ∧ f i u v ≤ 1)
+    (hcancel : ∀ u v, sum m (fun i => q i * f i u v) = M)
+    (hpositive : ∀ u v, 0 ≤ sum m (fun i => q i * f i (u+a i) (v+b i)))
+    (hmoment : 5*M = -4) (hmass : sum m w ≤ 8388608) : False := by
+  have h := finite_box_transfer m 1073741824 39 q w a b f M
+    hcoeff hdegree hbound hcancel hpositive
+  grind
+
 #print axioms sum_shift_bound
 #print axioms box_shift_bound
 #print axioms finite_box_transfer
 #print axioms degree_four_certificate_impossible
 #print axioms kernel_entry_bound
 #print axioms covariance_certificate_impossible
+#print axioms cubic_certificate_impossible
 end FiniteBox19
