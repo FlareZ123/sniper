@@ -81,15 +81,11 @@ def check_order(order):
 
         for endpoint, (a0, a1, a2) in kernels.items():
             checked += 1
-            if a0 and a2 and endpoint != endpoint:
-                raise AssertionError("unreachable")
-            if a0 and a2:
-                if endpoint != mixed_extremes[0][0]:
-                    raise AssertionError(("extra quadratic endpoint", order, state, endpoint))
-            # If either extreme coefficient vanishes, the kernel is constant,
-            # linear, or q times a linear polynomial, hence real-rooted.
-            if not (a0 and a2) and a0 and a2:
-                raise AssertionError(("classification", order, state, endpoint))
+            # The unique endpoint with both extreme coefficients nonzero
+            # was identified above. Every other kernel is constant, linear,
+            # or q times a linear polynomial.
+            if a0 and a2 and endpoint != mixed_extremes[0][0]:
+                raise AssertionError(("extra quadratic endpoint", order, state, endpoint))
 
     print(
         f"order={order} states={len(states)} endpoint_kernels={checked} "
