@@ -73,8 +73,10 @@ More generally, this proves directly that every graph containing an induced K_(2
 
 An independent literal matrix diagnostic checked r=1,...,19: M1=0, R1=0, RM^T=I, M^TR=I+J, every row of R has weight two, and the exact edge/overlap counts all passed. The identities above are proved analytically for arbitrary r; the finite diagnostic is regression evidence only.
 
-## 7. Next decisive questions
+## 7. Next decisive questions (updated after A7's all-residue result)
 
-1. Extend the proved H_(4+3t) family to the remaining r>=5 congruent to0 or2 modulo3, or isolate an infinite subfamily with a genuinely host-independent obstruction. The H_2 construction already falsifies the assertion that every r>=2 is a negative example; it does not exclude an infinite negative subfamily.
-2. Can one prove a host-independent obstruction by combining the 2r^2 orthogonal edge-deletion patterns, rather than restricting to binary quadratic-form hosts?
-3. Determine whether the path-cut family is equivalent to a known bipartite permutation/crown-type family with an existing induced-saturation construction. Do not infer such an equivalence from the matrix form alone.
+All path-cut parameters r>=2 are now positive at author level, by [the all-residue theorem](path-cut-infinite-ternary-agent7.md) and the small circulants. The orthogonal-toggle obstruction above is therefore an obstruction to a method, not to finite saturation. The [marked branch-star theorem](marked-branch-star-saturation-agent7.md) also positively settles all fully marked radius-two trees with r>=2 branch sizes s_i=2 mod6 and at least one s_i>=8. Independent reviews and scoped priority remain pending for both infinite theorems.
+
+1. Extend positive constructions to other fully or partially marked tree cuts, including all-size-two branch stars and exceptional rectangle ports.
+2. Seek genuinely host-independent negative criteria for other targets. The path family cannot supply a negative subfamily.
+3. Investigate prior positive-saturation results for the nonpath families; do not infer them from matrix form or bipartite permutation recognition alone.
