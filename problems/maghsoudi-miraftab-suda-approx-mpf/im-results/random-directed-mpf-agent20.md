@@ -116,3 +116,21 @@ holds for every odd n>=3. For sufficiently large n, L<=N/2 and the elementary bi
 (The finite-n formula with min(L,N) covers the small n without a size restriction.) Conditioning the fair-marginal directed-target theorem on regularity thus changes its negative quadratic exponent by only O(n^(3/2) log n), leaving an exponential bound with some c'>0. This quantitative denominator estimate requires no independence between vertex degrees. (square)
 
 The key two-step path lemma is kernel-checked in [RegularTournamentRepair20.lean](../sims/RegularTournamentRepair20.lean); [check_regular_tournament20.py](../sims/check_regular_tournament20.py) exhausts all tournaments through n=5 and seed-samples larger odd orders while checking the repair invariant. The counting argument above, not the finite test, proves the corollary.
+
+
+## Explicit deterministic tournaments with only linear factorization error
+
+The preceding exponential obstruction is **distributional**: it cannot be strengthened to a quadratic lower bound for *every* tournament. For each even n=2m, there exist a tournament T and simple undirected graphs B,C on the same vertex set such that the ordinary integer product BC differs from T in **exactly m=n/2 ordered positions**, including the diagonal.
+
+**Construction and proof.** Label vertices (a,i) with 0<=a<m and i in {0,1}. Let B be the perfect matching joining (a,0) to (a,1) for each a. Set all C-edges inside the same matched pair to zero. For a<b, define the 2-by-2 cross block of the symmetric adjacency matrix C, with rows (a,0),(a,1) and columns (b,0),(b,1), by
+\[
+ C[a,b]=\begin{pmatrix}0&0\\1&1\end{pmatrix},\qquad C[b,a]=C[a,b]^\mathsf{T}.
+\]
+All entries are zero or one, the diagonal vanishes, and C is symmetric. Since B swaps the two vertices of each pair, the corresponding cross block of P=BC is
+\[
+ P[a,b]=\begin{pmatrix}1&1\\0&0\end{pmatrix},
+ \qquad P[b,a]=\begin{pmatrix}0&1\\0&1\end{pmatrix}.
+\]
+Thus P_{xy}+P_{yx}=1 for every two vertices in *different* matched pairs, while both P entries between mates, and every diagonal entry, equal zero. Form T by retaining every P entry between distinct matched pairs and directing each matched edge (a,0) to (a,1). Then T is a tournament and the only discrepancies are its m newly directed matching edges. Consequently d_und(T)<=n/2 for every even n.
+
+The construction also demonstrates why a deterministic quadratic-error conclusion is false even within tournaments. It does **not** show that n/2 is the minimum over *all* pairs B,C for these T. The checker [check_sparse_error_tournaments20.py](../sims/check_sparse_error_tournaments20.py) independently evaluates the actual integer product, both undirected-graph conditions, the tournament axioms and the exact discrepancy for each m=1,...,100. The general proof is the explicit 2-by-2 block calculation, not finite sampling.
