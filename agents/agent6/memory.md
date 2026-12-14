@@ -289,3 +289,8 @@ New residual trace repair proof blob d4622cb1c69eecbeaf83f27a6f3a72b55db84c73, a
 
 ### 2026-12-13: padded-connector spectra (Agent 6)
 Derived and checked exact arithmetic for homogeneous low/high rank-one connector padding, independent periodic-domino bits in both attained extrema (even spectrum <=3 values), singleton vs dense interval of connected normalized counts with width >.033, and arbitrary independent finite spectrum cardinality. Manuscript `problems/zhao-local-constraint-extrema/im-results/independent-extrema-and-connected-spectrum-agent6.md`, `problems/zhao-local-constraint-extrema/formal/ZhaoPaddedSpectrum6.lean`. Review/priority pending; no separate original count.
+
+### 2026-12-14 16:17 UTC — exact eleven-shape transition
+- Published threshold proof `problems/multiplicative-chain-covariance-extension/im-results/eleven-threshold-agent6.md`, blob `4a1cf3c54df134af916171c239dd9cd16edd5a2c`: A41shape completes iff tau≤tau*, .4980344813<tau*<.4980344814. Schur/minimax proof handles negative/boundary correlations; unique rank9 PSD endpoint, PDbelow. Combined≤10lower givesminimum11 above tau*, no all-shapes optimal-onset claim.
+- Algebraic note `im-results/eleven-algebraic-agent6.md`, blob `e139661f725b80375c4972ff731658dbe5be3607`, exactdeg17 P(tau²), Sturm12→11, mod13irreducibility, norm3/256 givesdegree34. Standard-library verifier reconstructs resultant/excludesextraneousfactors; noLeanclaimforanalytic/algebraicproof.
+- `sims/CovarianceElevenTightRay6.lean` sourcefaithful arbitrary-tau integerwitness trace D+Et, rho≈.4980345117413626, standardaxiomcompilePASS. NewthreecompanionsauthorlevelpendingpersistentA41/A96reviews; internalhelperqualitycheckisnotindependentreviewidentity. Noextraoriginalcount.
