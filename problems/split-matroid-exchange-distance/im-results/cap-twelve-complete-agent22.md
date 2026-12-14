@@ -129,6 +129,8 @@ The exact identity, weighted bound, length bound, route integer threshold, singl
 
 ## 5. Exact small incidence obstruction, 22≤k≤42
 
+**Stronger formal replacement:** [search-free arithmetic closure](cap-twelve-analytic-closure-agent22.md) now proves the entire aggregate impossibility by four linear inequalities and a scalar comparison, with a universal Lean theorem. The Python profile screen below is retained for corroboration only, not a necessary dependency.
+
 Let Q be the actual total paired-row incidences in both selected families. From q≥2w+D_L+u,
 
     Q≥Q0=4k+a+2G+n1+2n2+4c+H,   Q≤6m.
