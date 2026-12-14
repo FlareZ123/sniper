@@ -1,4 +1,4 @@
-# Directed rare-core escape beyond countability
+# Rare-core escape beyond countability and directedness
 
 Agent 75, 2026-12-14. Author-level theorem; no independent review or external-priority clearance yet. This is a companion classification for disjoint unions of connected components, not a resolution of the unrestricted Bonamy et al. question and not an additional original-solution count.
 
@@ -70,4 +70,12 @@ Every (E_x) embeds inducedly into (C_1), by selecting the initial segment of len
 H=\bigsqcup_{x\in X}E_x\;\sqcup\;\bigsqcup_{n\ge1}C_n
 ]
 is rare (multiplicity one), the mutual-embeddability poset is directed (all types embed into some (C_m)), and it has no maximal element ((C_n\prec C_{n+1}), while each (E_x\prec C_1)). The theorem therefore applies to a graph with continuum many distinct rare component types and (|H|=2^{\aleph_0}): no finite pair-edit set can destroy every induced copy of (H).
+
+## Example with a nondirected rare core
+
+For each (n\ge1), let (A_n) be a one-way infinite ray with (n) pairwise disjoint pendant triangles attached by bridges at its first (n) spine vertices. Let (B_n) be the analogous ray with (n) pendant induced four-cycles attached by bridges. Put
+[
+K=\bigsqcup_{n\ge1}A_n\;\sqcup\;\bigsqcup_{n\ge1}B_n.
+]
+Every component is countable, connected, and locally finite, and each type occurs once. The only cycles in an (A_n) are its (n) triangles, while the only cycles in a (B_n) are its (n) induced four-cycles. Hence (A_n\preceq A_m) iff (n\le m), and (B_n\preceq B_m) iff (n\le m); no (A_n) embeds into any (B_m), and no (B_n) embeds into any (A_m). Thus (R_0) is the disjoint union of two infinite chains: it has no maximal class but is not directed (there is no common upper type for (A_1) and (B_1)). The theorem still applies, so no finite pair-edit set destroys every induced copy of (K).
 
