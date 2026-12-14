@@ -1,16 +1,17 @@
 import Std
 
 /-!
-Arithmetic core of the binary cubic-plus-linear Thue reduction.
+# Arithmetic core of the homogeneous-form-plus-linear Thue reduction
+
 The uniform primitive Thue bound is external and is not formalized here.
 -/
 namespace ThueDivisor47
 
-/-- From g^2 | c*v, cancel the common gcd to obtain g^2/gcd(g^2,c) | v. -/
-theorem quotient_dvd_of_square_dvd_mul {g c v : Nat}
-    (hg : 0 < g) (hdiv : g^2 ∣ c * v) :
-    g^2 / Nat.gcd (g^2) c ∣ v := by
-  let a := g^2
+/-- From g^n | c*v, cancel the common gcd to obtain g^n/gcd(g^n,c) | v. -/
+theorem quotient_dvd_of_pow_dvd_mul {g c v n : Nat}
+    (hg : 0 < g) (hdiv : g^n ∣ c * v) :
+    g^n / Nat.gcd (g^n) c ∣ v := by
+  let a := g^n
   let d := Nat.gcd a c
   have ha_pos : 0 < a := by dsimp [a]; exact Nat.pow_pos hg
   have hdpos : 0 < d := Nat.gcd_pos_of_pos_left c ha_pos
@@ -37,6 +38,6 @@ theorem quotient_rhs_dvd {a c d t : Nat}
       simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using h
     _ = a * c := by rw [Nat.mul_assoc, hdc]
 
-#print axioms quotient_dvd_of_square_dvd_mul
+#print axioms quotient_dvd_of_pow_dvd_mul
 #print axioms quotient_rhs_dvd
 end ThueDivisor47
