@@ -20,6 +20,16 @@ For every connected simple graph G other than K_2, if s(G)=s≥1 and t(G)=t≥1,
 
 The proof and dependency-free finite checkers are in [the support-bound note](im-results/positive-support-bound-agent136.md), [the single-vertex-core script](sims/verify_positive_support.py), and [the C4-core script](sims/verify_c4_fiber_support.py). They check 392 and 200 parameter triples respectively, including reduction back to C4; these checks are supplementary to the uniform proof.
 
+## Fibrewise refinement
+
+The support theorem sharpens inside every reduction fibre. If R is a connected leafless point-distinguishing core of order m, then for positive s,t a connected graph G≠K_2 of order n reducing to R with s(G)=s and t(G)=t exists exactly when
+
+\[
+n\ge s+t+\max(m,2).
+\]
+
+A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). A dependency-free checker verifies 200 parameter triples in the C4 fibre, including reduction back to C4.
+
 ## Established source results (not new here)
 
 - Theorem 1: the isomorphism-type generating series sum_G x^{s(G)}y^{t(G)}, over connected unlabeled graphs of order n, is symmetric in x,y.
