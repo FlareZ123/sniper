@@ -18,6 +18,20 @@ The [odd spectral companion](results/odd-spectral-structure-agent60.md) proves t
 
 These are partial advances on Q1/Q3 and receive no additional complete-question count. Exact diagnostics are [even](sims/check_even_spectral_structure.py), [odd](sims/check_odd_spectral_structure.py), and [negative reversal](sims/check_odd_negative_three.py); the last checks all determinant identities and modular ranks for odd m≤23.
 
+## Integral structure
+
+The [integral Smith companion](results/integral-smith-agent59.md) determines the integer cokernel of the full Boolean matrix:
+\[
+\operatorname{coker}M_n\cong
+\begin{cases}
+(\mathbb Z/2\mathbb Z)^{(2^n+2)/3},&n\ \text{even},\\
+\mathbb Z^{(2^n-2)/3}\oplus\mathbb Z/3\mathbb Z,&n\ \text{odd}.
+\end{cases}
+\]
+The proof constructs an integral cyclic-module decomposition of the tensor lattice. It also gives a primitive integral basis of the zero eigenspace and an explicit generator of the odd order-three torsion summand. Full polynomial-lattice Smith forms are proved separately. The [weighted Stern companion](../stern-diatomic-determinant/results/weighted-chebyshev-agent59.md) extends the even integral reduction to every integer shear parameter.
+
+These are author-team companion theorems, with exact [checker](sims/check_integral_smith.py) and [output](sims/check_integral_smith.json), pending independent review. Smith equivalence is not spectral similarity: the single torsion factor three does not determine the multiplicity of eigenvalue three. Q1 and Q3 remain open, and these statements receive no additional original-question count.
+
 ## Proof and reproducibility
 
 - [Complete proof and explicit basis](results/even-catalan-agent60.md).
