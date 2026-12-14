@@ -6,6 +6,8 @@
 
 - [Private-cover transport](../../problems/q-polynomial-equitable-partitions/im-results/six-private-cover-transport-agent14.md): general mutually covered private sets classified (one-Z 105 with singleton5 or two-Z singleton Y); excludes two Z both double-private, hence common-support J=3 two-Z. All nine large-gap profiles require every min cover's three private sets to contain exactly one J, via safe pair and offdiagonal norm product; at least one sheet no two-J first mask. New structural restrictions independent of rank alignment.
 
+- [Joint coatom compatibility](../../problems/q-polynomial-equitable-partitions/im-results/six-large-gap-compatibility-agent14.md): seven of nine finite large-gap profiles excluded. Only Delta195,Gamma-30,Y13 or Delta210,Gamma-15,Y7, Z3,5; 3 double-private, 5 single; 3 BC->AB, 5 CC->AC or BC->AB. Exact integer first-digit and Fourier–Motzkin rational tests. Whole 3/5-free slab excludes D, any E pure on 5-owner. Next joint rank/slab and high-grade F support.
+
 
 ## 2026-12-14 — second checkpoint, independent research (active)
 
