@@ -8,7 +8,7 @@ all other summands, choose two unit components whose sum is the desired residual
 The residue-sum statement itself needs only p >= 3; the application uses primes.
 -/
 
-theorem two_units_sum_mod_odd (p t : Nat) (hp : 3 <= p) :
+theorem two_nonzero_sum_mod_ge_three (p t : Nat) (hp : 3 <= p) :
     ∃ u v k : Nat,
       1 <= u ∧ u < p ∧ 1 <= v ∧ v < p ∧
       u + v = t % p + k * p := by
@@ -24,4 +24,4 @@ theorem two_units_sum_mod_odd (p t : Nat) (hp : 3 <= p) :
       refine ⟨1, a - 1, 0, ?_, ?_, ?_, ?_, ?_⟩ <;>
         simp [a] at * <;> omega
 
-#print axioms two_units_sum_mod_odd
+#print axioms two_nonzero_sum_mod_ge_three
