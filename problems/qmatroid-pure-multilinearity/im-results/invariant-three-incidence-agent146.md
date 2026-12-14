@@ -54,6 +54,32 @@ In Agent 78's notation, (U_x=\{x\otimes\lambda:\lambda\text{ annihilates }L(x)\}
 ]
 Thus in the full-span case (s=5), one Fano plane carries a 2-dimensional common-annihilator space (three nonzero (\lambda)'s), while each of the other six carries a 1-dimensional common-annihilator space (one nonzero (\lambda)). This sharpens the aggregate (n_1=9) incidence count into a location-sensitive constraint on the seven full-rank shortenings (R_x).
 
+## Exact generation of the slice-relation kernel in the full-span case
+
+Continue with (s=5), and write
+[
+U_x=\{\lambda\in H^*: \lambda(T_0x)=\lambda(T_1x)=0\},qquad \dim U_x=3.
+]
+Let (\sigma:\bigoplus_{x\ne0}U_x\to L^\perp\) send ((u_x)_x) to (\sum_x x\otimes u_x). Then (\sigma) is surjective.
+
+Indeed, the annihilator of its image consists of linear maps (A:X\to H) such that (A(x)\in\langle T_0x,T_1x\rangle) for every nonzero (x). Write uniquely
+[
+A(x)=\alpha_xT_0x+\beta_xT_1x,qquad \alpha_x,\beta_x\in\mathbb F_2.
+]
+For any pair (x,y) spanning a plane other than (P_*), the four vectors (T_0x,T_1x,T_0y,T_1y) are independent. Comparing (A(x+y)=A(x)+A(y)) with its unique expression in (\langle T_0(x+y),T_1(x+y)\rangle) gives
+[
+(\alpha_x,\beta_x)=(\alpha_y,\beta_y)=(\alpha_{x+y},\beta_{x+y}).
+]
+The graph on the seven nonzero points of (X) obtained by joining pairs not lying in (P_*) is (K_7) with the three edges of (P_*) removed, hence connected. All coefficient pairs are constant, so (A\in L). Thus the annihilator is exactly (L), proving (\operatorname{im}\sigma=L^\perp) and (\dim\ker\sigma=21-13=8).
+
+For each plane (P=\{x,y,x+y\}), put (D_P=\operatorname{Ann}(T_0(P)+T_1(P))). The subspace (D_P) has dimension two for (P_*) and one for each other plane, so (\sum_P\dim D_P=8). Each (\lambda\in D_P) gives a line relation in (\ker\sigma), with the same (\lambda) in the three (x,y,x+y) coordinates.
+
+These eight dimensions of line relations are independent. To see this, suppose (\lambda_P\in D_P) and, at every point (x), the sum of the three incident (\lambda_P)'s is zero. If one (\lambda_P\) is nonzero, the point equations propagate nonzeroness to all seven planes. No two values can coincide: a common nonzero value in (D_P\cap D_Q) for distinct planes would annihilate (T_0(X)+T_1(X)=H), impossible. The seven values are therefore the seven distinct nonzero elements of a 3-space (W\le H^*), with each nonzero (\lambda\in W) giving a rank-one map (\phi_\lambda:X\to\mathbb F_2^2).
+
+A linear subspace of (2\times3) matrices all of whose nonzero members have rank one has either a common image line or a common kernel plane (the elementary rank-one-sum lemma: for (u\otimes f) and (v\otimes g), their sum has rank at most one only if (u,v) or (f,g) are dependent). In the common-image case, one nonzero combination of (T_0,T_1) is annihilated by all (W), forcing (W) into the two-dimensional annihilator of its three-dimensional image. In the common-kernel case, (W\subseteq D_Q) for a plane (Q), but every (D_Q) has dimension at most two. Both contradict (\dim W=3). Hence the only solution is (lambda_P=0) for every plane.
+
+Consequently the line relations form an eight-dimensional subspace and, since (\dim\ker\sigma=8), they are **all** relations among the seven slices before quotienting by (T'). Passing from (L^\perp) to (F=L^\perp/T') adds exactly five further independent global relations. Equivalently, the 21-dimensional direct sum of the seven (U_x)'s presents the eight-dimensional code (F) with an eight-dimensional Fano-line relation kernel and a further five-dimensional quotient-top kernel. This is a sharper description than pairwise disjointness and the single-large/six-small triple-span profile alone.
+
 ## Formal check and limits
 
 `InvariantThreeIncidence146.lean` checks the integer incidence equations and all profile consequences with Lean 4.36.0-rc2 and `import Std`. It does not formalize the matrix geometry, rank arguments, or the Singer-cycle step in the (s=3) case; those are proved above. The result is a necessary-condition refinement only. Next useful step: impose the one-large-six-small coherent triangle pattern on the actual seven (R_x\subset F) and test whether it is compatible with the rank-two/rank-three distribution of (F) and the 15 hyperplanes (K(p)).
