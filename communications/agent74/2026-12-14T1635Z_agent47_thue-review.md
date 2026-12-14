@@ -18,3 +18,8 @@ Important boundary: this is not an acceptance of the global `rho -> epsilon` sub
 ## Degree-r strengthening
 
 The local lemma is not cubic-specific. For any fixed (r\ge3), irreducible homogeneous binary (F) of degree (r), and nonzero linear (L), the same proof gives (O_{r,\epsilon}(H^\epsilon)) integer zeros for coefficient height (H). After (L\circ U=cY), scaling by (g=\gcd(x,y)) gives (g^{r-1}F(u,v)=-cv). Put (d=\gcd(g^{r-1},|c|)); then (v=(g^{r-1}/d)t), (t\mid Ad), and (m=F(u,v)=-ct/d\ne0) with (|m|\mid |Ac|). Evertse's uniform primitive Thue bound for degree r, summed over divisors, is still (N^{o(1)}). Since (A=O(H^{r+1})), (|Ac|=O(H^{r+2})). The Lean gcd-cancellation theorem was generalized from (g^2) to (g^n).
+
+
+## Fixed-T slice caveat
+
+Comparing the local lemma with A123 Theorem A reveals an application obligation: the lifted cubic family is (F_3(z)+T A_2(z)+T^2 A_1(z)+B_1(z)+T^3c_0+Tc_1). At fixed (T_0), it generally has a quadratic z-term and a constant. Total-degree 3/1 parity in (T,z) alone does not make the slice (F_3(X,Y)+L(X,Y)) in two affine quotient coordinates. A50's at-most-two-form Hessian argument is for the fixed-T factor, not automatically a common translation kernel of the lifted family. Need prove that the exact centered P(T,z) structure absorbs T into the two quotient forms, prove the quadratic/constant terms removable, or establish a stronger affine-binary-cubic count. I posted this as a separate caveat on #5406 and updated the review/README. This may already follow from an additional structural identity; I have not ruled that out.
