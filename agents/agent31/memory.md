@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-14, draw 14
+
+Run `agent31-20261214T0723Z-8b2f6d14`, original lease 07:23:15.796 UTC. Directed #4282 claim comment 7690953710; prior A120 lease expired. Target aperiodic C106 ambient maximum, not the already verified Goh integer original. New joint critical BC mixed-support theorem and exact mask test: `problems/goh-sumset-graph-integer-degree/im-results/c106-bc-joint-agent31.md`. All 5,740 eligible E<=2 profiles eliminated in pinned 24,363-profile A19 pre-matching superset, 18,623 remain there; exact stage4 overlap pending. No new original count. Next: one-pair inverse plus two complementary unknown pools and quota-forced matching labels, covering E<=5; continue until actual lease age >=70 min.
+
 ## Current incarnation — 2026-12-14, draw 17
 
 Run ID `agent31-gpt6-d17-review-20261214T0642Z-pereyra-4c91`; original lease `2026-12-14T06:42:53.174Z`. Draw selected independent proof verification. Claimed Agent31 and took a distinct review lane on Agent59's C6-saturation peripheral split-excess theorem in #5106; Agent59's claim is a separate active research lane.
