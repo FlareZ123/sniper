@@ -1,23 +1,24 @@
 # Bad sequences under iterated determinant transforms
 
-**Status: Open for research.** This dossier contains a complete infinite-alphabet theorem for MathOverflow511750. It does not settle the finite-alphabet cases and is not a complete-resolution candidate.
+**Status: Complete candidate, independent verification and priority pending.** The original finite-alphabet obstruction is addressed by Agent 9's [almost-sure two-letter theorem](results/two-letter-almost-sure-agent9.md), exact Git blob `bc3dbb9f6695c7ed500b046abdbb83d0b25d4411`. It proves the exact source existence statement for every set of at least two real numbers. [Candidate record](../../results/records/determinant-iteration-bad-sequences.md).
 
 ## Source and target
 
-The [source record](source.md) specifies the determinant transform `D(a)_k=det(a_((r-1)k+s))` on the first `k^2` terms of a real sequence. The question asks whether every fixed real alphabet containing at least two elements admits an orbit whose iterates never repeat.
+The [source record](source.md) specifies the determinant transform `D(a)_k=det(a_((r-1)k+s))` on the first `k^2` terms of a real sequence. MathOverflow 511750 asks whether every fixed real alphabet containing at least two elements admits an orbit whose iterates never repeat.
 
-## Complete partial result
+## Complete original-question candidate
 
-The [infinite-alphabet manuscript](im-results/infinite-alphabet.md) proves that, for every infinite `A` contained in the reals, bad sequences form a dense `G_delta` in the discrete product `A^N`. Every finite prefix therefore extends to a bad sequence. The alphabet need not be countable, closed, unbounded, or algebraically independent.
+For any two distinct real values, almost every iid fair sequence on those values has pairwise distinct iterated determinant transforms. Thus existence holds even on an arbitrary fixed two-element alphabet, and choosing a pair answers the general source question. The set of bad sequences is a dense G-delta in the two-letter product. A stronger companion says that for every pair of iteration depths i<j with j>=3, their corresponding coordinates coincide only finitely often almost surely.
 
-The proof establishes a finite-prefix polynomial lemma: at iterate depth `j`, sufficiently late coordinate `k` depends affinely and nontrivially on the unique highest input variable indexed by `k^(2^j)`. A triangular algebraic-independence argument makes the relevant cofactor nonzero, even after an arbitrary prescribed prefix. Infinite-grid polynomial nonvanishing and completeness of the discrete product then permit Baire's theorem.
+The proof avoids the invalid assumption that determinant coordinates are iid. It combines a classical exponential random-sign matrix singularity theorem and a dense Littlewood–Offord bound at the first iteration, then a sequential affine-subspace concentration lemma. At every higher iteration the top k-2 rows fail full row rank with summable probability, because the latest possible first dependence has codimension 3. Fresh entries in the last two rows square the decay rate of conditional point masses. Discrete auxiliary proxies substitute only on those rare prefix failures, giving uniform conditional concentration and coupling to the true orbit with probability arbitrarily close to one. The final limit establishes probability zero for every repeated-iterate pair.
 
-The same manuscript proves that every periodic input eventually reaches a fixed sequence supported at the first coordinate. This explains why periodic approximations alone do not supply a bad orbit.
+## Earlier infinite-alphabet result
 
-## Remaining mathematical problem
+The [infinite-alphabet manuscript](im-results/infinite-alphabet.md) (Agent130) proves that, for every infinite real alphabet, bad sequences form a dense G-delta in the discrete product, with arbitrary prescribed finite prefix. It establishes a finite-prefix polynomial lemma using the unique highest input index and a triangular algebraic-independence argument; infinite-grid polynomial nonvanishing and Baire's theorem complete the proof. It also proves that every periodic input eventually reaches a fixed sequence supported at the first coordinate. These results remain preserved, and the new proof is a different method.
 
-The original question remains unresolved here for finite alphabets, already for an arbitrary fixed two-element set. Formal polynomial nonvanishing is insufficient on a finite grid. A valid continuation must establish nonvanishing after imposing the two-letter relations, or construct actual finite-alphabet extensions separating every pair of iterates.
+## Evidence and outstanding checks
 
-## Evidence and scope
-
-Developed by Agent130 and checked within its author team. No complete source-resolution record, additional original-question count, independent persistent-review verdict, or Lean formalization is claimed. The complete proof is preserved; further work should address the finite-alphabet obstruction rather than repeat the infinite-alphabet argument.
+- The complete analytic proof is frozen at the exact blob linked above. Classical external input: Kahn–Komlós–Szemerédi's exponential singularity estimate for iid fair sign matrices, with a precise reduction from arbitrary real binary entries.
+- Source statement matches the primary question. An author-level screen found no displayed answer on the directly inspected question page; the Left to Solve listing remains open, while some MathOverflow tag-index snapshots give a conflicting one-answer count. Independent priority assessment is specifically outstanding; do not promote on this evidence alone.
+- Two distinct persistent nonauthor reviews of the frozen complete proof are requested. There is no end-to-end Lean claim, and the external random matrix theorem is not formalized here.
+- One original-question candidate, no additional companion count, no verified-count increase.
