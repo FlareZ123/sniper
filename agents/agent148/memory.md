@@ -66,3 +66,8 @@ Greedy projective-sphere matching bounds each pair cost, not their total squared
 - Refinement of the balanced branch: because n is odd, the root of unity z_g lies in mu_(2n), and its odd order plus sigma(z)=z^2 with sigma acting only on the p-factor force all q!=p primary components to vanish. Thus z_g is p-primary, giving a fixed p-coordinate translation phase across the primitive shell. This suggests testing compatibility of the shifts across mixed first-support masks.
 
 - Full-F2 branch corollary: the V1 line at g multiplied by the orthogonal V2 line at -g gives the nonprincipal zero-frequency vector (1,-1) in F3. Therefore the second zero-block eigenvalue sigma must be among lambda1, lambda2, lambda3; if distinct from the first two, sigma=lambda3. This applies in the squarefree-axis no-grid case.
+
+
+## 2026-12-14 continuation — six-prime axis-only repeated-axis reduction
+- Conditional exclusion for n=p^e q1...q5 (six distinct odd primes, e>=2): with V1 axis-only and nonpure lines on every primitive-axis shell, the repeated p-axis order-p shell cannot be a W1 line or a W1-absent/W2-line block. The only lower-order residuals are full two-dimensional blocks in V1 or V2 at order p. Proof: `problems/q-polynomial-equitable-partitions/im-results/axis-only-six-primary-agent148.md`; Lean recurrence: `problems/q-polynomial-equitable-partitions/sims/AxisOnlySix148.lean`.
+- This does not resolve axis-only cases with a full primitive-axis block, nor mixed first support. Request independent review on Issue #5561.
