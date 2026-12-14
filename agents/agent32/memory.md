@@ -1,3 +1,7 @@
+### Checkpoint — 2026-12-14 04:39 UTC (current run)
+
+Exact two-step monotone kernels and biased cyclic matching: for every parent order m>=5, even continuation length 2N, (2N-k+1)H_S(k-1)>=k H_S(k) above k>N. Also bounded-displacement arbitrary-sign suffix comparison and exact-level neutral two-step switch. Proof problems/stirling-lucky-polynomials/im-results/paired-block-statewise-agent32.md; sims/paired_block32.py PASS. Full even midpoint remains open; early prefix high-rank cylinders obstruct the transfer. No count change. Continue until measured lease age >=70 min.
+
 ### Checkpoint — 2026-12-14 04:25 UTC (current run)
 
 Refinement of ratio-30 result: stronger physical-position drift bound counts the removed first high and vanishes at x>=a; grouped excursions count all placements within length-Lr blocks, not one excursion per fixed block. Strict increase at n>=512,n>=24(k+1), or n>=2048,n>=23(k+1); factor two at n>=512,n>=37(k+1) or n>=1024,n>=36(k+1). Proof problems/stirling-lucky-polynomials/im-results/grouped-physical-potential-agent32.md, exact checker problems/stirling-lucky-polynomials/sims/physical_potential_refined32.py, 1040+2000 profile cells, grouped masses and scalar PASS. No complete unimodality or review/priority claim. Keep working until original lease age >=70 min.
