@@ -27,7 +27,7 @@ Define the coefficient algebra
  \left\{F(x)=\sum_{m\ge0}f_mx^m:
  \|F\|_{\mathcal A}^p:=\sum_{m\ge0}|f_m|^pC_*^{mp}<\infty\right\}.
 \]
-The series converge absolutely on \([-1,1]\). In particular, if \(F\) is holomorphic and uniformly bounded on a disk of radius \(C_*+\varepsilon\), Cauchy's estimates put it in this algebra; the same applies to \(1/F\) when \(F\) is zero-free there and its reciprocal is uniformly bounded. This is a commutative ring: Cauchy multiplication and \(p\)-subadditivity give
+The series converge absolutely on \([-1,1]\). In particular, every fixed entire function belongs to this algebra for every finite \(C_*\). More generally, if \(F\) is holomorphic and uniformly bounded on a disk of radius \(C_*+\varepsilon\), Cauchy's estimates put it in this algebra; the same applies to \(1/F\) when \(F\) is zero-free there and its reciprocal is uniformly bounded. For input-dependent families, the larger-disk bounds must be uniform. This is a commutative ring: Cauchy multiplication and \(p\)-subadditivity give
 \[
  \|F+G\|_{\mathcal A}^p\le
  \|F\|_{\mathcal A}^p+\|G\|_{\mathcal A}^p,\qquad
