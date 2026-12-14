@@ -91,7 +91,21 @@ A_1(T)+4A_2(T)
 -rac{(A_1(T)+2A_2(T))^2}{A_0(T)+A_1(T)+A_2(T)}
 ight].
 ]
-This follows by the law of total variance within each endpoint fiber. It is an exact formula. The finite diagnostic reports the worst state values; no all-order lower bound on V(H) is claimed here. Establishing a useful conditional variance/concentration bound across the random even-time skeletons is a concrete next step.
+This follows by the law of total variance within each endpoint fiber. It is an exact formula. The finite diagnostic reports the worst state values; no all-order lower bound on V(H) is claimed here.
+
+For an even-time skeleton `Sigma=(S_0,S_2,...,S_(2N))`, write `mu_r` and `v_r` for the conditional mean and variance of the r-th two-step luck count given its two endpoint states. Block independence gives
+[
+E[L\mid\Sigma]=\sum_{r=1}^N\mu_r,
+\qquad
+\operatorname{Var}(L\mid\Sigma)=\sum_{r=1}^N v_r.
+]
+Consequently,
+[
+\operatorname{Var}(L)
+=\operatorname{Var}\left(\sum_{r=1}^N\mu_r\right)
++E\left[\sum_{r=1}^N v_r\right].
+]
+The second term is the accumulated within-block smoothing; its expectation is a sum of the statewise quantities V(H) along the even-time Markov chain. The first term is the variance of the skeleton-dependent conditional mean and is where the global mixture can retain its non-real-rooted behavior. A useful next step is to quantify both terms along the random state process, rather than trying to infer global real-rootedness from conditional stability.
 
 ## 6. Formal and computational evidence
 
