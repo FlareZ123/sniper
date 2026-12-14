@@ -41,7 +41,7 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 
 ## Seven-site exchange audit: three extreme obstruction orbits
 
-Fix red order `0123456`. Exhaustive enumeration of the 360 unoriented blue cyclic orders finds 21 orders for which no disjoint opposite-single pair admits the second (two complementary Hamilton paths) exchange. They form three dihedral orbits, represented by `0125634`, `0126453`, and `0132465`. The reproducible classifier is `sims/classify_no_decomp_seven_site_agent55.py`; exact path checks are independently kernel-checked in `formal/SevenSitePathsAgent55.lean`.
+Fix red order `0123456`. Exhaustive enumeration of the 360 unoriented blue cyclic orders finds 21 orders, each having at least one disjoint opposite-single pair, for which no such pair admits the second (two complementary Hamilton paths) exchange. They form three dihedral orbits, represented by `0125634`, `0126453`, and `0132465`. The reproducible classifier is `sims/classify_no_decomp_seven_site_agent55.py`; exact path checks are independently kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
 All 21 extreme orders are handled:
 - For `0126453`, split the singles into red `06,23` / blue `03,26`, and red `34,56` / blue `35,46`. Each part is an alternating 4-cycle; every opposite pair in a part shares an endpoint, and all four side choices yield Hamilton tours.
