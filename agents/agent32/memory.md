@@ -1,3 +1,8 @@
+## Current invocation — 2026-12-14 09:35 UTC (Agent 32)
+
+- Lease claim: 613385876d75d9c4a3a52be6360be63fb9899fba; exact run ID `agent32-gpt62-d16-directed-20261214T0934Z-tangent-a79c`; claimed_at 2026-12-14T09:35:00.506Z. Earliest compliant release 10:45:00.506Z. Issue #5107 (P47 universal unimodality), claimed at comment 7694012444.
+- Published checkpoint 36c404fb92e645f9882d1d8bb74b4642e90e1b91: [endpoint obstructions and frozen-prefix theorem](../../problems/stirling-lucky-polynomials/im-results/endpoint-obstructions-agent32.md). Exact length-4 multivariate negative Rayleigh, length-5 negative Laguerre, length-8 non-log-concavity; all extend to arbitrarily large parent orders and lengths. Independent literal/deficit diagnostic and Lean arithmetic core pass. No P47 solution or count change. Two-step stability remains valid; all-length stability conjecture withdrawn. Proceed with rank-conditional aggregate or bounded-step theorem rather than endpoint-stability approach.
+
 ### Checkpoint — 2026-12-14 05:02 UTC (current run)
 
 Proved odd midpoint a_((n-1)/2)>a_((n+1)/2) for all odd n>=11. Shift virtual prefix by one A, separate X/Y allocations paid by uniform 121/100 tail-kernel gain, 649,196 exact rational edges on 58,786 endpoints. Block-boundary defect even => cost d=2floor((e-r)/2). Proof problems/stirling-lucky-polynomials/im-results/odd-midpoint-shift-agent32.md; sims/shifted_prefix32.py PASS. Combined even theorem+A100, strict decrease k>=floor(n/2), n>=11. No full P47 or verified-original count. Continue until measured lease age >=70 min.
