@@ -141,3 +141,35 @@ We claim a has no other modular private site except possibly when a>R−3. For a
 The remaining collisions in the other class in {0,2} number at most ceil((M−c)/3)<=M/3 (M is divisible by 3). Class 1 contributes at most one. Therefore J−E<=M/3+2. Combining with D(A)<=t−(M−1)/2 proves (W). For n=tq, the condition 3 not dividing p forces c>=1, so class 1 contributes zero and J−E<=M/3+1, giving the improved bound. Finally positive surplus is a positive integer; t<=n/q+1<=p/q+1 for arbitrary intervals, or p/q>=t for full periods. The displayed p lower bounds follow by rearranging. QED.
 
 This interval wrap obstruction is only a constant-factor lower bound within the canonical seed mechanism, not a general prime-field obstruction. A genuinely nonperiodic or noninterval construction is still necessary to improve the logarithmic lower constant; the preceding results isolate exactly why truncating the known seed cannot suffice.
+
+## 7. All-level wrap charge: improved leading constant q²/9
+
+The preceding wrap proof can be sharpened and its interval-length restriction weakened. Let d>=2, p>=2M with 3 not dividing p, and let A=U_d∩I for an arbitrary interval I=[L,R] of length n<=p. If the reduced A has positive matching surplus at S_d, then
+
+    p >= q^2/9 − (4d+1/2)q.                               (W+)
+
+This holds for arbitrary wrap collisions, with no restriction n>=2M. The leading constant is 1/9, compared with 1/18 in Section 6 and the sharp no-wrap threshold 1/6. The proof below actually bounds the exact optimal surplus by t−M/3+4d+1/2 whenever n>=M.
+
+First, if n<M, then n+M<2M<=p, so no neighborhood collisions are possible. Positive score would imply the lower bound on |A| in (B), which is >2M for every d>=2 (use M=3^(d−1)>=3(d−1)), contradicting |A|<=n. Assume n>=M henceforth. The proof of e_j>=m_j for each interval X_j uses only n>=M, since floor(n/3^(j+1))>=m_j. Thus D(A)<=t−(M−1)/2. As in Section 6, the exact modular score is D(A)+J−E. For c=p−n>=M there are no collisions and the new bound follows. Otherwise the left collision window [L−M,L−c−1] and right window [L+p−M,R] both have length l=M−c. They are disjoint, and the right window starts at least L+M since p>=2M.
+
+A useful elementary count: in any integer interval of length b, the number of U_d nonanchors divisible by 3 (first nonzero ternary digit 2 at some j>=1) is at most
+
+    b sum_(j=1)^(d−1) 3^(-j−1) + (d−1) <= b/6+(d−1).    (Q)
+
+Each j specifies exactly one residue class modulo 3^(j+1). The bound is valid for negative integers as well.
+
+**Right private collisions at all levels.** If the right collision site w=v+p lies in −U_d, its unique canonical A-neighbor a=w+s_j is in I, where s_j=3^j if w has first nonzero ternary digit 1 at level j, and s_j=0 for an anchor. The canonical right site ceases to be private modulo p. For every other positive label s, a−s belongs to U_d (first nonzero digit 2: subtracting a smaller shift creates such a digit, subtracting a larger shift preserves it; for an anchor every positive shift creates digit 2). It lies in I since a>=w>=L+M, so the alternative right site a−s has another A-neighbor at label 0. For a nonanchor, the alternative s=0 is nonprivate if j<d−1 and a+3^(j+1)<=R, since this next shift preserves the first nonzero digit 2. At most one a of level j lies in the last 3^(j+1) positions of I. For j=d−1, at most one such a lies in the right window of length l<=M<q. Anchors have no s=0 alternative. The map w↦a is injective by the canonical matching. Thus all but at most d right private collisions yield distinct lost A-points. Let J_R count these collisions.
+
+If p=1 mod 3, a left collision site v of residue 0 maps to right residue 1 (always in −U_d). A left collision site of residue 2 maps to right residue 0; if that w is not in −U_d then it is a U_d nonanchor divisible by 3. Count such right sites by (Q) with b=l. Left residue 1 contributes at most one collision. Consequently J−E<=l/6+(d−1)+1+d<=M/6+2d, giving an even stronger constant for this congruence.
+
+**Left private collisions when p=2 mod 3.** In this case v of residue 2 maps to right residue 1 and is already included in J_R. The only other substantial class has v of residue 0 and w of residue 2. If v lies in −U_d, then v is a canonical private site with neighbor a=v+3^j in I for some j>=1 (it cannot be an anchor because v<L). In particular L<=a<=L+M−1. Its canonical site is lost, and these left A-points are distinct from the right A-points above (the latter are >=L+M). We bound the number of left A-points that can be rescued by another private site.
+
+For s=0 the right site a has another A-neighbor a+3^(j+1) if j<d−1 and that site lies in I. At most one exception per j as above, including the highest level j=d−1, since the left A-points lie in an interval of length M. For positive s≠3^j, the site u=a−s is a U_d nonanchor. If u>=L, it lies in A and is not private. If s=1 and u<L, then a=L, at most one further exception. For s divisible by 3, u is a U_d nonanchor divisible by 3. If u<L and u+p<=R, then u+p>=L+M and has residue 2 modulo 3 (because p=2 mod 3), so u+p lies in A and gives a distinct A-neighbor at label 0. If instead u+p>R, then u∈[L−c,L−1], the gap of length c. A rescued A-point with a private site there can be charged to that u. These charges are injective because a modular private site serves just one A-point and the gap has length <p. By (Q) there are at most c/6+(d−1) possible gap charges. Including the exceptional s=0 and s=1 possibilities, at most c/6+2d left A-points are rescued. Let J_L count left private collisions of residue 0. We have E>=J_R+J_L−d−(c/6+2d).
+
+Collisions counted neither by J_R nor J_L have left residue 0 outside −U_d, hence are U_d nonanchors divisible by 3, or left residue 1 (at most one). By (Q) their number is at most l/6+(d−1)+1. Therefore
+
+    J−E <= l/6+d+d+c/6+2d = M/6+4d.
+
+This also covers the p=1 mod 3 case. Combining with D(A)<=t−(M−1)/2 proves the score bound. Positive integer surplus implies t>=M/3−4d+1/2. Since t<=p/q+1, rearrangement gives (W+). QED.
+
+The remaining genuinely open construction route within this particular seed is arbitrary sparse noninterval subsets with modular collisions (or p<2M, outside this large-modulus argument). Different seeds and nonmatching quotient constructions are not constrained by (W+).
