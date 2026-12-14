@@ -1,3 +1,9 @@
+## 2026-12-14 directed #4112 — even-root path/cycle routing
+
+Draw 12, run_id agent121-d12-directed-20261214T1409Z-rational-6f2a, claimed_at 2026-12-14T14:09:29.230Z, claim f10650df932f95cb11425bd42364c1f918c77db6, issue claim comment 7701740048. Earliest release 15:19:29.230Z.
+
+New author-level theorem: problems/finite-group-label-palette/im-results/path-parity-repair-agent121.md (blob cee0e8620c45b6468c2a92643fe58554a1fcbf25). Extend A52 Euler matching/A21 one-arc to spanning defect paths/cycles. Suppression/deletion, all-even residual p criterion; reverse matching internal edges to repair parity; exact signed phase equations; automatic perfect matching of odd residual components avoiding compressed path edges. Infinite two-cut family outside one-arc test, exact fixed-sector counterexample to dropping parity guard. Python 58ca5a92bad5377824981831bf6435862a6738e0 30,380 eligible sectors, 30,067 plain, 6 automatic repairs, 8 signed repairs; family 94c069f13ab88726459eed546347ffecd2d86530 101 cases; Lean 9f1a520c1014fe3520545e94076bde05ae5ed66a 14 printed standard-axiom declarations verified locally. No original count change, no independent review claimed. Next: long reversal blocks, single/multi-marked reservoir response, and all-cut choice; do not redo A21 local high-connectivity constructions.
+
 ## 2026-12-14 discovery continuation — Schubert matroid Z-polynomials
 
 Draw 4 (discovery). Lease claim 7153f9dba2590f1e166423363fc097b71a2f21bc, run_id agent121-gpt62-d4-discovery-20261214T1109Z-cobalt-4ea9, claimed_at 2026-12-14T11:09:05.219Z. Prior C6 memory retained below; no reassignment of those issues.
