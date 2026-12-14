@@ -135,12 +135,15 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
 
     a_eq = [red_sum - circumference]
     b_eq = [0]
-    a_ub, b_ub = [], []
+    eq_labels = ["red_blue_circumference_equality"]
+    a_ub, b_ub, ineq_labels = [], [], []
 
     a_ub.append(circumference.copy())
     b_ub.append(circumference_max)
+    ineq_labels.append("circumference_upper")
     a_ub.append(-circumference.copy())
     b_ub.append(-circumference_min)
+    ineq_labels.append("circumference_lower")
 
     # 2*w_F <= c.
     row = np.zeros(nvars)
@@ -148,6 +151,7 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
     row -= circumference
     a_ub.append(row)
     b_ub.append(0)
+    ineq_labels.append("two_arc_core_bound")
 
     # Each blue track is no longer than the red-core subpath between its ends.
     red_index = next(i for i, e in enumerate(RED) if edge(e) == deleted)
@@ -162,6 +166,7 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
             row[INDEX[edge((path[j], path[j + 1]))]] -= 1
         a_ub.append(row)
         b_ub.append(0)
+        ineq_labels.append(f"blue_replacement_{u}{v}")
 
     # Endpoint-rotation tail constraints: alpha/beta + 2*sum(w_adj-1) >= 13.
     adjacent_a, adjacent_b = ADJACENT[deleted]
@@ -172,6 +177,7 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
             row[INDEX[group]] -= 2
         a_ub.append(row)
         b_ub.append(-13 - 2 * len(adjacent))
+        ineq_labels.append("tail_alpha" if variable == alpha else "tail_beta")
 
     # Detour lower bound Delta=alpha+beta-w_F >= 2.
     row = np.zeros(nvars)
@@ -180,16 +186,18 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
     row[INDEX[deleted]] = 1
     a_ub.append(row)
     b_ub.append(-2)
+    ineq_labels.append("detour_lower_bound")
 
     # Every simple cycle in the track multigraph has weight <= c.
     cycles = simple_cycles(multiedges, blue_ids)
-    for cycle in cycles:
+    for cycle_index, cycle in enumerate(cycles):
         row = np.zeros(nvars)
         for i in cycle:
             row[INDEX[multiedges[i][3]]] += 1
         row -= circumference
         a_ub.append(row)
         b_ub.append(0)
+        ineq_labels.append(f"track_cycle_{cycle_index}")
 
     objective = np.zeros(nvars)
     objective[alpha] = 1
@@ -219,6 +227,15 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
         "beta": float(result.x[beta]),
         "w_F": weights[deleted],
         "cycle_constraints": len(cycles),
+        "variable_names": [f"w{u}{v}" for u, v in GROUPS] + ["alpha", "beta"],
+        "objective_coefficients": [int(x) for x in objective],
+        "lower_bounds": lower,
+        "inequality_matrix": [[int(x) for x in row] for row in a_ub],
+        "inequality_rhs": [int(x) for x in b_ub],
+        "inequality_labels": ineq_labels,
+        "equality_matrix": [[int(x) for x in row] for row in a_eq],
+        "equality_rhs": [int(x) for x in b_eq],
+        "equality_labels": eq_labels,
         "exact_dual_certificate": certificate,
         "weights": weights,
     }
