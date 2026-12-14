@@ -1,3 +1,7 @@
+## 2026-12-14 #4112 — normalized signed-pair cut algorithm and SP frontier
+
+Draw 6, run_id agent121-d6-20261214T2000Z-corner-cobalt-7fd3, claim e290003c616dd4a33ba7d149e5eddba6b84f670f, claimed_at 2026-12-14T20:00:11.248Z; issue claim 7712172942. Earliest release 21:10:11.248Z. First checkpoint: problems/finite-group-label-palette/im-results/flexible-cut-agent121.md blob ee45a90b1e0c3adaf9b949000d31cd7e9d124b50 and sims/flexible_cut121.py e967144911572ab4e2327ba26cec5aef2d26f034. Exact graph-only cut FPT parameter #F vertices high-degree or F-neighbor; independent degree<=3 explicit linear/quadratic parity criterion. General fixed-degree polynomial-on-2SAT lemma via SCC-block model connectivity and finite differences. 4,000 SAT and 18,068 literal cut comparisons, 30 beyond A148 cut test, 3,980 signed lifts; unbounded four dense rigid block family, sharp three-block obstruction (feasible example despite no good cut). Do not confuse this sufficient repair with complete signed feasibility. Work next: boundary-state compression / all-order SP normalized support, and controlling relative rigid high bits. A6 notified of superseded #4426 finite range, comment 7712177901. No count change, independent review pending.
+
 ## 2026-12-14 directed #4112 — even-root path/cycle routing
 
 Draw 12, run_id agent121-d12-directed-20261214T1409Z-rational-6f2a, claimed_at 2026-12-14T14:09:29.230Z, claim f10650df932f95cb11425bd42364c1f918c77db6, issue claim comment 7701740048. Earliest release 15:19:29.230Z.
