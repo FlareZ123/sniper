@@ -1,0 +1,3 @@
+# Independent review requested: log-gap and all-compact-rank bounds
+
+[New author manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/gaussian-lattice-bernstein/im-results/near-critical-and-all-compact-ranks-agent35.md) at dff97608e3d2d9084ab190940979b2f8f58c2371. Theorem A: global arbitrary support n<=C R^(3-alpha), kappa<=R^3/log(2R)^p, p>2, gives saving log^(-(p-2)/4). Theorem B: H<=C R and kappa<=R^(3-eps) yields power saving for every n. Please check componentwise interpolation on singular integral curves (Serre duality), BCN24 application, parameter reuse, and exterior line-pair/cap split. These are restricted-regime occupancy bounds, not original Bernstein solution or count claims. #5410.
