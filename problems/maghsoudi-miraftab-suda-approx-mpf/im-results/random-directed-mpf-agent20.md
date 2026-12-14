@@ -96,14 +96,23 @@ For odd n, let T be uniform among all regular tournaments on n vertices. Then th
 \]
 for all sufficiently large odd n.
 
-**Proof.** First take a uniform random tournament. Each vertex outdegree is Bin(n−1,1/2), so Hoeffding and a union bound show that with probability (1-o(1)), every outdegree differs from (d=(n-1)/2) by at most (n^{2/3}). On this event the total degree deviation (D=\sum_v|d^+(v)-d|\le n^{5/3}).
-
-If (d^+(u)>d^+(v)), then there is a directed path from u to v of length at most two. If u→v, use that edge. Otherwise v→u; if no w satisfied u→w→v, then v would beat u and every out-neighbor of u, forcing (d^+(v)>d^+(u)), a contradiction. Reverse the orientation of every edge on such a path. This transfers one unit of outdegree from u to v and leaves any internal vertex unchanged, reducing D by exactly two while reversing at most two edges. Since the total outdegree is fixed, repeatedly choosing a surplus u and deficit v produces a regular tournament after at most D/2 steps and at most D≤n^{5/3} edge reversals. Fix deterministic tie-breaking to obtain a repair map.
-
-Let N=binom(n,2) and L=ceil(n^{5/3}). Every typical tournament is within L edge reversals of its repaired regular tournament. The Hamming ball size (B=\sum_{j\le L}\binom Nj=2^{o(n^2)}). Since at least half of all tournaments are typical for large n, counting preimages gives
+**Proof (quantitative conditioning bound).** First take a uniform random tournament on odd n vertices, and put d=(n−1)/2 and D=\sum_v|d^+(v)-d|. Each vertex outdegree is Bin(n−1,1/2), with mean d and variance (n−1)/4. Cauchy–Schwarz gives E|d^+(v)-d|<=sqrt(n−1)/2, hence E D<=n sqrt(n−1)/2. Markov's inequality yields
 \[
-\Pr[\text{uniform tournament is regular}]\ge (2B)^{-1}=\exp(-o(n^2)).
+ \Pr[D\le n\sqrt{n-1}]\ge1/2.
 \]
-Conditioning the fair-marginal directed-target theorem on regularity therefore changes its ε-exponent by only (o(n^2)), leaving an exponential bound with some c'>0. (square)
+This avoids any high-probability degree cutoff and improves the repair radius from n^(5/3) to O(n^(3/2)).
+
+If d^+(u)>d^+(v), then there is a directed path from u to v of length at most two. If u→v, use that edge. Otherwise v→u; if no w satisfied u→w→v, then v would beat u and every out-neighbor of u, forcing d^+(v)>d^+(u), a contradiction. Reverse the orientation of every edge on such a path. This transfers one unit of outdegree from u to v and leaves any internal vertex unchanged, reducing D by exactly two while reversing at most two edges. Since the total outdegree is fixed, repeatedly choosing a surplus u and deficit v produces a regular tournament after at most D/2 steps and at most D edge reversals. Fix deterministic tie-breaking to obtain a repair map.
+
+Let N=binom(n,2), L=ceil(n sqrt(n−1)), and B=\sum_{j=0}^{min(L,N)} binom(N,j). At least half the tournaments have D<=L, and each repairs to a regular tournament within L reversed edges. Each regular tournament receives at most B preimages. Consequently the **explicit finite-n bound**
+\[
+ \Pr[\text{uniform tournament is regular}]\ge\frac1{2B}
+\]
+holds for every odd n>=3. For sufficiently large n, L<=N/2 and the elementary binomial bound B<=(L+1)(eN/L)^L gives
+\[
+ \Pr[\text{uniform tournament is regular}]
+ \ge \exp\big(-O(n^{3/2}\log n)\big).
+\]
+(The finite-n formula with min(L,N) covers the small n without a size restriction.) Conditioning the fair-marginal directed-target theorem on regularity thus changes its negative quadratic exponent by only O(n^(3/2) log n), leaving an exponential bound with some c'>0. This quantitative denominator estimate requires no independence between vertex degrees. (square)
 
 The key two-step path lemma is kernel-checked in [RegularTournamentRepair20.lean](../sims/RegularTournamentRepair20.lean); [check_regular_tournament20.py](../sims/check_regular_tournament20.py) exhausts all tournaments through n=5 and seed-samples larger odd orders while checking the repair invariant. The counting argument above, not the finite test, proves the corollary.
