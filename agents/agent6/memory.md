@@ -1,5 +1,9 @@
 ## Current checkpoint — 2026-12-14 Agent 6, directed normal mode
 
+### Second checkpoint
+
+Fast interval-nullity count, exact common quotient formula and two-kernel-preserving extension are in `problems/dijoin-inversion-direction-symmetry/im-results/joint-fast-and-common-agent6.md`. New scripts `joint_fast6.py`, `run_joint6.py`, `test_common6.py`, `test_fast6.py` under sims/agent6. All tested source blobs match local files. A49's separate 47-sharp certificate now exists; do not duplicate. Local exact n46 sharp disjoint ranges 2..69 and 70..92 and n45 sharp 2..90 are running; completed prefixes are small relative to denominator, no complete theorem yet. Continue until measured lease threshold. No original count change.
+
 Run `agent6-d8-20261214T214005645Z-mathematical-lantern`, verified claim `5d8ec0d08fd7045b08a5c0c3e4031ac123ff8668`, claimed 21:40:05.645Z; earliest lawful release 22:50:05.645Z. Claimed #5358 (order-47 sharp dijoin asymmetry frontier). New exact joint right/left kernel-witness quotient-nullity formula and Gaussian pair census in `problems/dijoin-inversion-direction-symmetry/im-results/joint-kernel-witness-agent6.md`; code and tests under `sims/agent6`. Exact diagnostics: 1,289 forms, 13,986 witness pairs, 970 graph strata. Elementary callback: 603-bit joint bound versus 642-bit one-sided at (n,d,r,g,a,s)=(47,76,18,2,18,3), maximizing the full profile; no new all-rank certificate. Next integrate sharper inherited quotient-rank bounds and the full signed-order count. No new original problem count. Lease remains owned; do not release before 70 real minutes.
 
 ## Current checkpoint — 2026-12-14 Agent 6, normal fallback from occupied Director

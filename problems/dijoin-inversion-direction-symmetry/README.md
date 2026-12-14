@@ -22,6 +22,8 @@ The package also contains [constrained rank-one corrections](im-results/radical-
 
 ## Joint kernel-witness incidence (A6)
 
+[Fast interval-nullity joint incidence and further quotient structure](im-results/joint-fast-and-common-agent6.md) removes the secondary-rank maximization via an exact primary marginal and certified nullity interval, giving 28–39-bit improvements at four sample strata with the sharper inherited callback. It also proves the common-nullity formula, residual-kernel-pair identities, and a two-kernel-preserving symplectic extension/Jordan-layer necessary condition. 1,154 forms and 14,531 pairs pass the new structural diagnostics; 1,035 literal graph strata pass the fast cap (376 improvements over one-sided). The all-rank runner is available and smaller-order exact computations are underway.
+
 A new [joint kernel-witness theorem](im-results/joint-kernel-witness-agent6.md) gives the rank inequality $u+v\ge a+2t-d-c$ for a restriction of an arbitrary bilinear form, and an exact quotient-nullity formula $a'=a-j-\alpha-\beta-\chi$ for simultaneous right/left kernel witnesses. A finite Gaussian census tracks primary and secondary pairings and bounds graph counts by joint incidence. Exact local checks cover 1,289 forms, 13,986 witness pairs and 970 graph strata. At one order-47 stratum the elementary joint upper count has 603 bits versus 642 bits for the one-sided incidence with the same elementary callback. This is a partial counting improvement, not an all-rank order-47 existence certificate. The established finite bounds below remain unchanged.
 
 ## Effective finite existence
