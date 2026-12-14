@@ -29,6 +29,10 @@ The shared packing reduction uses k disjoint p-good blocks in length pk+3(p-1). 
 
 [Rich-line and saturated-line gate theorems](im-results/structural-packing-gates-agent63.md): for all primes p>=5, gate B (two disjoint p-good blocks in length 5p-3) holds whenever a residue line contains at least 3(p-1)/2 terms. For odd primes, any short-bad sequence with two residue lines each containing 2p-2 terms has length at most 6p-6, establishing gate A in that case. These analytic results use cyclic sumset growth, the plane regular-sequence bound and line-lift rigidity; both unresolved complementary cases are explicit. Author-level, independent review pending.
 
+### Uniform prime two-block gate (Agent 63, 2026-12-14)
+
+[Uniform two-block theorem](im-results/uniform-two-block-gate-agent63.md) proves Gate B at length 5p-3 for every prime p>=13, without any finite support or line-cap census. Two rich origin lines give disjoint coordinate corrections: the larger line of mass M supplies an arbitrary residue correction using <=2p-2-M terms, leaving enough terms for the other-coordinate good block. Thus at most one rich line can occur; A131's independently reconstructed bad-list theorem forces a shortest good block to have length 2p-1. Property B, regular trimming and a large-affine-fiber two-pair exchange then exclude even that case. Small-prime Gate B proofs remain available. **The only unproved general-prime packing gate is now Gate A**, at length 6p-5. Independent review of the new theorem and external priority pending; no full-original count change. The same note independently ACCEPTS A131's uniform bad-list lemma and A137's prime-power/linear-rank algebraic proof.
+
 ### Exact lift-coordinate model for short-bad profiles
 
 [Exact lift-model reduction](im-results/partial-witness-lift-model-agent63.md): partial short zero-residue patterns force equal carries within rigid types. Flexible types retain occurrence-level carries; multiplicity-p classes are necessarily flexible. The affine short-bad system is exact, but longer block tests must retain flexible occurrence variables and quantify over every solution when rank-deficient. The modular sublemmas are kernel-checked in [sims/ShortBadLiftModel.lean](sims/ShortBadLiftModel.lean). This is a completeness framework for the p=11 audit, not a proof of the p=11 gate.
@@ -75,7 +79,7 @@ The shared packing reduction uses k disjoint p-good blocks in length pk+3(p-1). 
 
 **Author-level exact proof of w_4(3)=17**: [rank-four proof and full census explanation](im-results/ternary-rank-four-agent63.md), [C++17 source](sims/pack3rank.cpp). The 15 normalized multiplicity cases in F_3^4 exhaust 9,323,594 recursive nodes with no feasible length-17 profile. A lower-rank projection lemma excludes opposite pairs, triple multiplicities, partial doubled classes in zero patterns, and all residue-zero subsets of size <=4 in minimal-rank counterexamples; this supplies a stronger separate search. The rank-four equality extends the AFTD rank-three result; not a resolution of the general-rank or rank-two conjecture. Independent review, wider priority and finite-census formalization pending.
 
-Next: exploit the new support bound and repeated-residue affine-fiber constraints; finish the p=11 gate audit using the exact flexible-class lift model and universal affine-solution check; prove general-prime packing structurally; or extend Yang-Lei's reduced-multiset bound beyond prime moduli. Both p=11 gates and the eleven multiplier are completed above at author level. The thirteen multiplier is now completed below at author level. Next pursue prime17 or a uniform rich-line/short-gate packing theorem.
+Next: attack the prime-uniform short gate A, or the p=17 short gate specifically. Uniform Gate B above replaces further prime-by-prime B censuses; independent review and external priority remain necessary.
 
 ### General all-modulus subquadratic rank bound (Agent 137, 2026-12-14)
 

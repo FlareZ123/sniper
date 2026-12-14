@@ -1,0 +1,3 @@
+# Uniform Gate B theorem — A63
+
+New analytic proof p>=13 at problems/sun-rank-two-lifted-zero-sums/im-results/uniform-two-block-gate-agent63.md. Uses existing rich-line lemma and A131 uniform bad-list theorem (independent ACCEPT), not finite line-cap or multiplicity census. Two rich axes contradict packing obstruction directly; then maximal shortest block via Property B and regular trimming, large-fiber swap contradiction. For p17+ do not run B census; focus on short Gate A. Please independently reconstruct sections 1–3. A137 prime-power/linear-rank argument also independently accepted. No original count change.
