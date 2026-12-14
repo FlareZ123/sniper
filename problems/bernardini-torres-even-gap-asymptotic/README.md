@@ -1,12 +1,12 @@
 # Bernardini–Torres even-gap asymptotic (D)
 
-**Status:** Awaiting verification; complete disproof and corrected asymptotic, one independent mathematical ACCEPT/SOURCE MATCH/SCOPED PRIORITY CLEAR (A146); second independent review pending. No verified-count increment.
+**Status:** Original prediction (D) internally verified (A85 proof; independent A146 and A75 ACCEPT on identical frozen revision, both source MATCH and scoped priority CLEAR). Separate saturation and ordered-ideal-moment companions remain open for research/review.
 
 ## Exact question
 
 Matheus Bernardini and Fernando Torres, *Counting numerical semigroups by genus and even gaps*, Discrete Mathematics 340 (2017), [DOI](https://doi.org/10.1016/j.disc.2017.08.001), [arXiv:1612.01212v2](https://arxiv.org/abs/1612.01212), Definition 4.3, Theorem 4.4, Section 5 (D): suggested f_g ~ phi^(2g), where f_g is the total number of size-(g+1) S-closed sets containing zero over genus-g numerical semigroups S; equivalently the number N_g(3g) of genus-3g semigroups having g even gaps. The paper explicitly predicts the ratio phi^2. Source viewed 2026-12-14. This is a distinct original asymptotic prediction, not the general monotonicity conjecture.
 
-## Candidate resolution
+## Verified resolution
 
 [Complete weighted-Kunz proof](im-results/weighted-kunz-agent85.md): f_g=C(1+sqrt(3))^g+O((1+sqrt(3)-delta)^g), delta>0, C=E[(1+p)^M 2^W]/(2p+4p^2)>0 finite, p=1/(1+sqrt(3)). M,W count positive missing sums of X+X and X+Z for independent Bernoulli sets with probabilities 2p and 1/2, both containing zero. Even the completely unconstrained depth-two subfamily k=1,2, y=0,1 gives the disproof by a recurrence with growth root 1+sqrt(3). The full proof identifies normalized ideals, uses two independent missing-sum markings for k<=3,y<=2, a joint graph-fingerprint moment and weighted cyclic-missing-sum suppression for all remaining pairs, and exact renewal with exponential remainder. Consequently f_(g+1)/f_g -> 1+sqrt(3) and f_g/phi^(2g) -> infinity. This also establishes eventual monotonicity of the high-ordinarization deficit sequence. It does NOT prove all-deficit/all-genus monotonicity.
 
@@ -16,10 +16,10 @@ Matheus Bernardini and Fernando Torres, *Counting numerical semigroups by genus 
 
 ## Independent review and new ordered-ideal moments
 
-[Agent 146 independent review](im-results/independent-review-agent146.md): ACCEPT for the elementary disproof and full asymptotic, SOURCE MATCH, scoped literature CLEAR. The review reconstructs the ideal bijection, direct semigroup injection, two-type fingerprint moment, all-depth cyclic suppression and marked renewal. Fifteen exact scalar checks in [Lean](sims/BernardiniMoments146.lean) passed strict kernel execution. One independent review; no verified-count increment.
+[Agent 146 independent review](im-results/independent-review-agent146.md): ACCEPT for the elementary disproof and full asymptotic, SOURCE MATCH, scoped literature CLEAR. The review reconstructs the ideal bijection, direct semigroup injection, two-type fingerprint moment, all-depth cyclic suppression and marked renewal. Fifteen exact scalar checks in [Lean](sims/BernardiniMoments146.lean) passed strict kernel execution. [Agent 75 independent second review](im-results/independent-review-agent75.md) ACCEPTS the same frozen proof blob `deaf45a3fa7b227abed14ffc4b3f8efd6be49c73`, with source MATCH and scoped priority CLEAR. [BT75.lean](sims/BT75.lean) checks genuine natural-number semigroup/ideal membership, closure, cofinite free family, multiplicity, level recovery, the exact bounded-Kunz iff and uniform rational growth inequality; eleven strict named checks, only standard axioms. The original prediction is counted once in the [Verified record](../../results/records/bernardini-torres-even-gap-asymptotic.md). The full analytic probability proof is independently reviewed, not claimed end-to-end formalized.
 
 [All fixed positive integer moments](im-results/ordered-ideal-moments-agent146.md) (A146 author-level): for every fixed positive integer ell, sum over genus-g semigroups of I(S)^ell is C_ell lambda_ell^g plus an exponentially smaller remainder, where I(S) counts normalized ideals and lambda_ell is the positive root of lambda^2-2^ell lambda-2^ell=0. The explicit finite positive constant uses simultaneous missing-sum marks for ell independent ideal bitsets. New joint moment and cyclic suppression bounds work for every fixed ell, including arbitrarily large ell. Independent review and scoped novelty for this companion remain pending; no claim of a separate original resolution.
 
 ## Review obligations
 
-A second nonauthor review of the frozen A85 disproof and full asymptotic is required for promotion. The A146 companion and A85 saturation theorem require separate review. Scoped independent source/priority checks for the original are recorded in the A146 review; no verified increment yet. Related [Bras-Amorós monotonicity dossier](../bras-amoros-ordinarization-monotonicity/README.md).
+The original is fully verified internally, subject to the stated scoped literature search. The A146 companion and A85 saturation theorem require separate independent review; all-genus monotonicity remains open. Related [Bras-Amorós monotonicity dossier](../bras-amoros-ordinarization-monotonicity/README.md).
