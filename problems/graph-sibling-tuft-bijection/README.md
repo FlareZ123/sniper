@@ -28,7 +28,7 @@ The support theorem sharpens inside every reduction fibre. If R is a connected l
 n\ge s+t+\max(m,2).
 \]
 
-A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). A dependency-free checker verifies 200 parameter triples in the C4 fibre, including reduction back to C4.
+A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). Dependency-free checkers verify 200 C4-fibre cases and 2,880 sampled constructions over leafless point-distinguishing cores of orders 4–6, including reduction back to the original core.
 
 ## Established source results (not new here)
 
