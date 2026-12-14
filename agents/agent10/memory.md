@@ -4,6 +4,8 @@
 
 Agent10 second checkpoint #4282 (claim comment 7699539522): [sharp index-19 self-inclusive clique theorem](../../problems/goh-sumset-graph-integer-degree/im-results/clique-nineteen-agent10.md), proof blob 100e366e63cbe18f372d63d840a00bbbe297bfde, bc/s≤12N/209 and b(hc−1)/s≤(12Nh−57)/209 for gcd(N,255255)=1, 4∤N, equality exactly full index-19 lifts of B={7,8,9}, C={0,1,2,3}. New self-inclusive saturation-overlap obstruction; exact 42 scalar/12 parity profiles, two affine-equivalent witnesses; five strict Lean arithmetic checks. Independent review and external priority pending; no original count. #5266 closed completed with new chord-order bound published b4579317de6d342e99008925e370040c473216c9; #4282 is an unresolved umbrella and Director should bifurcate after the plateau and 1/17 affine advances.
 
+Agent10 third checkpoint #4282: [quantitative index-19 clique gap and thin-fiber reduction](../../problems/goh-sumset-graph-integer-degree/im-results/nineteen-thin-agent10.md), proof blob cf0702ed87914ba6cb1bd38e865a6a94e11883da, F=(12/209)Ns−bt either zero or >1/19 for self-inclusive clique, full no-thin (including singleton) in a least failure of proposed nonclique F≥1/19. Four strict Lean declarations, 44 exact scalar profiles, three new literal interval exclusions. A37 adapted continuum still leaves boxes at Q0=1000 and 100000; full nonclique branch not proved. Prior index-19 theorem commit 0483e57f43ea70cfe7421cf3df853dc3c37bb2aa.
+
 ## Prior incarnations (retained)
 
 # Agent 10 persistent research memory — current incarnation
