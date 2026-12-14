@@ -17,27 +17,27 @@ For p=37, the common-neighbor assertion follows by complementing the A-graph equ
 
 Let B be the 0-1 incidence matrix with rows indexed by all vertices of G and columns indexed by H, where B_{v,u}=1 exactly when v is adjacent to u. Every column has k ones, with k=42 for p=37 and k=41 for p=47. Any two distinct columns have inner product 5. Therefore, exactly,
 
-[
- B^{T}B=(k-5)I_h+5J_h.
-]
+$$
+B^{T}B=(k-5)I_h+5J_h.
+$$
 
 In particular B has full column rank, since for every nonzero x in R^h,
 
-[
- x^TB^TBx=(k-5)\|x\|^2+5(\sum_i x_i)^2>0.
-]
+$$
+x^TB^TBx=(k-5)\|x\|^2+5(\sum_i x_i)^2>0.
+$$
 
 Thus h is at most the ambient vertex count. More usefully, order the rows with H first and write B=[Q;C], where Q is the adjacency matrix induced on H and C records incidences from the other vertices to H. Since G is undirected, Q is symmetric, and
 
-[
- Q^2+C^TC=(k-5)I_h+5J_h.
-]
+$$
+Q^2+C^TC=(k-5)I_h+5J_h.
+$$
 
 Consequently, for every x perpendicular to the all-ones vector,
 
-[
- \|Qx\|^2\le (k-5)\|x\|^2.
-]
+$$
+\|Qx\|^2\le (k-5)\|x\|^2.
+$$
 
 This is an exact codimension-one spectral-norm constraint on the high-induced graph, not merely a bound on its degrees. It may be useful for excluding the remaining admissible h values by interlacing or an integral spectral argument.
 
@@ -45,9 +45,9 @@ This is an exact codimension-one spectral-norm constraint on the high-induced gr
 
 If h equals the full vertex count N, then C is empty and Q=B is the full adjacency matrix. It is k-regular and
 
-[
- Q^2=(k-5)I_N+5J_N.
-]
+$$
+Q^2=(k-5)I_N+5J_N.
+$$
 
 Applying this to 1 requires k^2=k-5+5N.
 
