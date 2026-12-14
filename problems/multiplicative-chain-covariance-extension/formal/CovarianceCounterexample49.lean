@@ -1101,9 +1101,17 @@ theorem twice_normalized (half : R) (hh : (2 : R) * half = 1) (q : Nat) :
 theorem twice_value_cast (q : Nat) :
     DivisibilityChain49.twiceValue (R := R) q =
       ((CovarianceObstruction49.twiceTwo q : Int) : R) := by
-  by_cases h1 : q = 1 <;> by_cases h46 : q = 4 ∨ q = 6 <;>
-    simp only [DivisibilityChain49.twiceValue, CovarianceObstruction49.twiceTwo,
-      h1, h46, ite_true, ite_false, Ring.intCast_ofNat]
+  by_cases h1 : q = 1
+  · simp only [DivisibilityChain49.twiceValue, CovarianceObstruction49.twiceTwo,
+      ite_eq_left h1]
+    exact (Ring.intCast_ofNat (α := R) 2).symm
+  · by_cases h46 : q = 4 ∨ q = 6
+    · simp only [DivisibilityChain49.twiceValue, CovarianceObstruction49.twiceTwo,
+        ite_eq_right h1, ite_eq_left h46]
+      exact (Ring.intCast_one (α := R)).symm
+    · simp only [DivisibilityChain49.twiceValue, CovarianceObstruction49.twiceTwo,
+        ite_eq_right h1, ite_eq_right h46]
+      exact (Ring.intCast_zero (α := R)).symm
 
 theorem list_sum_bridge {A : Type v} (xs : List A) (f : A → R) :
     CovarianceObstruction49.sumList (xs.map f) = DivisibilityChain49.sumOn xs f := by
