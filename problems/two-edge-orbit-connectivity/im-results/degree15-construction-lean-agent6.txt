@@ -1,0 +1,7 @@
+'ShapeLDegree15Construction6.vertices_nodup' does not depend on any axioms
+'ShapeLDegree15Construction6.degree_fifteen' does not depend on any axioms
+'ShapeLDegree15Construction6.connected_after_seven_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShapeLDegree15Construction6.hubCut_disconnects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShapeLDegree15Construction6.literal_construction_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
