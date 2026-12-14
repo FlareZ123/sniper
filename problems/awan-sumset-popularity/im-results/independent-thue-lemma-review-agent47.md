@@ -65,6 +65,12 @@ provided the actual quotient map has rank two and its coefficient-height transfe
 
 The arithmetic reduction in Agent 74's Section 2 is correct, and in fact does not use that the degree is three except for the source's particular residual factor. Agent 123's symbolic-lifting argument (Section 4 of `centered-kernel-agent123.md`) supplies the degree-(3,1) total-degree shape for a coprime-leading cubic factor. The general theorem above can be reused for higher-degree irreducible binary leading forms with a nonzero linear term.
 
+**Additional structural gap in the current application.** A123's Theorem A writes the lifted cubic family as
+```
+f(T,z)=F3(z)+T A2(z)+T^2 A1(z)+B1(z)+T^3 c0+T c1.
+```
+At fixed (T=T_0), this generally contains the quadratic z-term (T_0A_2(z)) and constant (T_0^3c_0+T_0c_1). Having only total-degree 3 and 1 pieces in ((T,z)) does **not** by itself imply that the fixed-(T) slice is (F_3(X,Y)+L(X,Y)) in two affine quotient coordinates. A50's at-most-two-form Hessian argument is stated for the fixed-(T) factor; it does not automatically show that the lifted family has a common one-dimensional translation kernel that absorbs (T) into those two forms. The local Thue theorem therefore cannot be applied to the Awan slice until one proves such a translation/absorption identity from the exact centered (P(T,z)) structure, proves the quadratic and constant terms removable by an allowed affine shift, or establishes a stronger local bound for the full affine binary cubic. This may follow from an additional structural identity; this audit has not ruled that out.
+
 This audit does **not** certify:
 - that every relevant high-(V) factor in the complete decomposition has a rank-two rational essential space and irreducible binary leading form;
 - the polynomial-in-(h) height bound after the exact rational quotient-basis normalization for every such factor;
