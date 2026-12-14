@@ -123,6 +123,14 @@ This is a complete classification of that structural regime, not a claim that th
 
 A reference implementation of the exact reduction is provided in [forest_schur.py](../sims/forest_schur.py). It constructs the active graph by enumerating the arithmetic progressions for each target, detects high-order cycles, propagates low roots/depths through the high forest, assembles K by signed exit accumulation, checks every two-edge segment ending at high vertices against the gcd obstruction, and computes its determinant with fraction-free Bareiss elimination. Its self-tests use synthetic even divisibility labels to check the graph algebra and Schur identity; they are not additional prime-block data or a new finite scan.
 
+## Divisor bound on high-order branching
+
+For any source vertex \(x\), every high-order target \(y\in H\) of an outgoing edge satisfies \(h_y\mid p_x-1\), since \(h_y\mid(p_x-p_y)\) and \(h_y\mid(p_y-1)\). Distinct high targets of the same source have distinct effective orders: if \(h_y=h_z>W/2\), then both \(p_y,p_z\) would be at distance \(h_y\) from \(p_x\), but at most one of \(p_x-h_y,p_x+h_y\) lies in the block. Consequently
+\[
+\deg^+_H(x)\le \#\{d\mid p_x-1: W/2<d\le W\}\le \tau(p_x-1).
+\]
+This is an exact local bound on branching in the high-order forest. It is not a uniform constant bound, but it reduces every branch count to a divisor-counting question for the source prime minus one.
+
 ## Exact two-edge arithmetic obstruction
 
 A two-edge segment \(z\to x\to y\) whose two targets \(x,y\) lie in \(H\) (the source \(z\) may be low or high) gives more than alternating sides. Since every high edge crosses the midpoint, \(z\) and \(y\) lie in the same half and
