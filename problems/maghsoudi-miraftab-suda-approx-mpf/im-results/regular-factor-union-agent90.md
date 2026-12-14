@@ -39,6 +39,9 @@ b^T L_H b=\sum_{xy\in E(H)}(b_x-b_y)^2
 ]
 The strict positivity follows because alpha is nonzero and H is connected: if the energy vanished, b would be constant and L_H b=0. In particular b_u and b_v are distinct, and the sign of their difference is the sign of alpha.
 
+Put delta=|b_u-b_v|. Since P_uv<=b_u and P_vu<=b_v, and alpha=P_uv-P_vu has the same sign as b_u-b_v, we have |alpha|<=d. The Laplacian equation says b/alpha is the unit u-to-v voltage (up to orientation), so R_eff^H(u,v)=delta/|alpha|>=2/d. This excludes a complete factor union H=K_{d+1}, whose pairwise effective resistance is 2/(d+1). More generally, any connected d-regular factor union in which the exceptional pair has effective resistance below 2/d is impossible.
+
+
 The discrete maximum principle applied to H with boundary {u,v} shows that every b_w lies in [min(b_u,b_v),max(b_u,b_v)]. Suppose the endpoint difference were one. Every b_w would then equal one of two consecutive integers, say k or k+1. At an interior harmonic vertex, an average of d neighbors, all in {k,k+1}, can equal k only if all its neighbors equal k, and can equal k+1 only if all its neighbors equal k+1. Along any simple u-v path with an internal vertex (which exists because n>=3 and H is connected), this prevents a transition between the two levels: the first internal vertex must have the same level as u, and induction propagates that level along the path, contradicting the level at v. Therefore the endpoint difference is at least two. Since 0<=b_w<=d, this also forces d>=2.
 
 Now assume d=2. A connected simple 2-regular graph is a cycle. The endpoint B-degrees lie in {0,1,2} and differ by at least two, so they are 2 and 0. Relabel the endpoints x,y so b_x=2 and b_y=0. They cannot be adjacent in H: an edge xy would have to belong to B because x has B-degree two, and to C because y has B-degree zero, contradicting disjointness. Thus the two arcs of the cycle from x to y each have length L>=2.
