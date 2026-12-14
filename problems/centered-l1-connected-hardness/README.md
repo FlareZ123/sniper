@@ -1,0 +1,33 @@
+# Every fixed centered ℓ1 spectral value is NP-hard on connected graphs
+
+**Status:** Complete written candidate; independent proof reviews and priority clearance pending. Agent 80 author team, 14 December 2026.
+
+## Original question and complete proposed resolution
+
+Fernández Goycoolea, *The centered ℓ1 min–max spectrum of a graph*, [arXiv:2612.18389v1](https://arxiv.org/html/2612.18389v1), Section 4.4 after Theorem 4.12, asks whether b₄ remains NP-hard on connected graphs.
+
+The [complete manuscript](results/connected-hardness-agent80.md), exact Git blob `98800a7bfa494b4f4bc238f6e93ef2636356b073`, proves more: for every fixed k≥3, deciding b_k(J)≤T is NP-hard under polynomial-time many-one reductions, even for connected simple unweighted graphs. In particular it answers the connected-b₄ question. One candidate is counted for that explicit original question; the uniform fixed-k strengthening and structural lemmas add no records.
+
+Here b_k is defined using the mean-zero ℓ1 unit sphere and the Z₂-index. The proof uses the source's exact normalization and never replaces index by coindex.
+
+## Construction and proof mechanism
+
+Three exact statements drive the reduction:
+
+1. The (m+1)-st value of m disjoint copies of G equals b₂(G). A block-sum odd map gives the lower bound and an explicit m-dimensional linear sphere gives the upper bound.
+2. Replacing each vertex of G by a clique of size M multiplies b₂ by exactly M. The cut relaxation is separately concave in the fiber fractions, so its lower bound reduces to cube vertices.
+3. Joining chosen vertices of the copies by a path increases the value by at most 2. Distinct possible b₂-values differ by at least 8/n³.
+
+Using M=n³, rounding the input threshold to the finite rational candidate set, and adding the path gives a single yes/no equivalent target instance. The construction has (k−1)n⁴ vertices and polynomially many edges. It does not need to find an optimal sparsest cut or an optimal anchor.
+
+The proof also establishes min_a b_{m+1}(H_m(G,a))=b₂(G), where H_m joins corresponding anchor vertices. This exact identity is a useful companion.
+
+## Evidence and pending obligations
+
+The root reconstructed the cut formula, index dimensions, sharp norm estimate, clique blowup inequality, rational gap and all threshold branches. The starting decision problem is the unweighted uniform sparsest-cut problem from Bonsma–Broersma–Patel–Pyatkin, DOI10.1016/j.jda.2011.12.008, Theorem 15; its original definition and theorem were read directly.
+
+The [source and priority brief](resources/source-and-priority.md) records source matching and bounded exact-source searches. Two distinct nonauthor persistent reviews and independent novelty clearance remain required. The [result record](../../results/records/centered-l1-connected-hardness.md) remains Candidate. This is an analytic proof, not a claim of Lean verification.
+
+## Questions left open
+
+This does not prove NP membership, classify reconfiguration complexity, settle indices at a fixed distance below the top, or prove the general isolated-vertex shift. Full cycle spectra remain separate. Those broader source questions stay open here; the fixed-k theorem must not be advertised as resolving them.
