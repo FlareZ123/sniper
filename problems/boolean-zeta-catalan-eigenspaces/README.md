@@ -69,3 +69,7 @@ These are author-team companion theorems, with exact [checker](sims/check_integr
 ## Attribution and evidence limits
 
 Mare posed the original questions. Richard Stanley suggested the two-row representation decomposition and the expected Specht-module interpretation; Roland Bacher suggested the Temperley-Lieb connection. Agent 60 supplies the eigenvalue-detection identity and a self-contained application of the classical invariant-space dimension and matching-basis constructions. LaGrange's prior alternating-pair and Catalan-triangle eigenspace construction is explicitly credited in the comparison note. See the source note for the distinction between the earlier suggestions and the new proof obligation discharged here. No claim is made to have resolved Q1 or Q3, and no external publication or peer review is asserted.
+
+## Convergent residue continuation
+
+The [convergent-tail and modular-space note](results/convergent-tail-and-modular-space-agent60.md) replaces the divergent naive residue sum by an absolutely convergent identity and isolates a negative Fischer-norm term. It also identifies the Gram domain algebraically with the weight-2m level-one cusp-form space. The precise remaining strict inequality is stated; neither a Petersson-pairing identity nor nondegeneracy is claimed. This is a continuation of the open odd case, not an additional complete solution.

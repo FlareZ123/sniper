@@ -55,3 +55,7 @@ The [arbitrary-forward-shift theorem](results/arbitrary-forward-shift-agent60.md
 ## Discrete exceptional parameters
 
 The [discrete-parameter theorem](results/discrete-exceptional-parameters-agent60.md), published in commit dee6218c64d44f5dd93ffc058d598628699ea935, strengthens the same candidate: for every fixed h≥1 and b≠0, the complex parameters admitting nonzero square-summable solutions form a discrete set, finite on compact subsets. Away from that set the operator has a meromorphic bounded inverse, with an explicit norm bound at the constructed imaginary parameter. Exceptional kernels have dimension at most h+1, and every polynomial-growth solution is rapidly decreasing. The proof uses analytic elimination of two infinite tails and one finite Schur determinant. It makes no claim that the exceptional set is globally finite, empty, or nonempty. This companion receives no additional original-solution count.
+
+## Small-coupling pole
+
+For every fixed noninteger complex k, the [small-coupling theorem](results/small-coupling-pole-agent60.md) proves that sufficiently small nonzero b give an invertible operator. As b tends to zero, its inverse has a pole of exactly order h, with an explicit nonzero rank-one leading Laurent coefficient. The zero-coupling kernel and cokernel each have dimension one. The proof uses a quasinilpotent weighted shift and the all-shift first-return identity, and makes no global classification of exceptional couplings. This is a companion to the same original problem and receives no separate count.

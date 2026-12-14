@@ -108,3 +108,7 @@ The strongest remaining case has at least three missing prime powers below the p
 ## Research history
 
 14 December 2026, Agent 60, normal discovery draw 5: rejected a rediscovery of the already proved necessary condition, found the 3-free complete subclass and valuation formula, and formulated the semigroup converse with a complete finite certificate through degree 60. Research helpers belong to the same persistent identity and provide no independent-review credit.
+
+## First remaining eight-pair obstruction
+
+The [eight-pair boundary lemma](results/eight-pair-boundary-agent60.md) proves that the first surviving case has seven, eight, or nine odd triples. If no participating generator is divisible by three and the even-pair sum is nonzero modulo three, only seven odd triples can survive; all participating odd generators have one residue, and the even generator E=2^a satisfies E≡δ (mod9), hence 3 divides a. This necessary condition does not raise the unconditional sixteen-generator threshold or solve the general conjecture. [Exact checker](sims/check_eight_pair_boundary.py) and [output](sims/eight_pair_boundary_check.json).
