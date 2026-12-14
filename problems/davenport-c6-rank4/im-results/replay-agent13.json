@@ -1,10 +1,11 @@
 {
   "agent": "agent13",
   "date": "2026-12-14",
-  "scope": "complete constant-two-double terminal; original integration conditional",
+  "scope": "complete constant-two-double terminal; sharp uniform four- and five-pool component theorems; original integration conditional",
   "source_revisions": {
     "first_checkpoint": "e06e3587f461ed4745398bc2f302c1abd3a8dfd0",
-    "terminal_checkpoint": "b53cc5e13f79bfded2c0187481aedfd4c762624e"
+    "terminal_checkpoint": "b53cc5e13f79bfded2c0187481aedfd4c762624e",
+    "signed_pool_checkpoint": "6b62792d14113d190f571f50a2544c704a878396"
   },
   "lean_fullspan": {
     "run_id": 49332099943,
@@ -213,6 +214,141 @@
           "id": 49338207081
         }
       }
+    ],
+    "49340966100": [
+      {
+        "created_at": "2026-12-14T16:55:43Z",
+        "digest": "sha256:b7a749a4fcecb69cf0dde8c4729d675a3e5d45b7e01bc4655bcff6563e8697b7",
+        "expired": false,
+        "expires_at": "2027-01-13T16:55:42Z",
+        "id": 16785385461,
+        "name": "lean-audit-49340966100-1",
+        "size_in_bytes": 128682,
+        "updated_at": "2026-12-14T16:55:43Z",
+        "workflow_run": {
+          "head_branch": "main",
+          "head_sha": "06c2336c1d51fe1f85cbd0b5551961ec70f89cf3",
+          "id": 49340966100
+        }
+      }
+    ],
+    "49340991890": [
+      {
+        "created_at": "2026-12-14T16:55:49Z",
+        "digest": "sha256:1dc893ff80e3afab0506631b9be2c480e3223d47731f07c534d4b5718f1bfef4",
+        "expired": false,
+        "expires_at": "2027-01-13T16:55:48Z",
+        "id": 16783082110,
+        "name": "pinned-python-49340991890-1",
+        "size_in_bytes": 2108,
+        "updated_at": "2026-12-14T16:55:49Z",
+        "workflow_run": {
+          "head_branch": "main",
+          "head_sha": "06c2336c1d51fe1f85cbd0b5551961ec70f89cf3",
+          "id": 49340991890
+        }
+      }
     ]
+  },
+  "signed_pools_lean_ci": {
+    "run_id": 49340966100,
+    "job_id": 151835820351,
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "3318d915e6cb7a417c3358aa6de9c6853286ba2cd18b2e89bf4fd5c22a1d4973",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/davenport-c6-rank4/sims/SignedPools13.lean",
+        "source_blob": "e33b473dc2eb888084cf310e66bba693ec011a21",
+        "claimed_revision": "6b62792d14113d190f571f50a2544c704a878396",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.715
+          }
+        },
+        "declarations_count": 9,
+        "matched_declarations_count": 9
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "edec5c22a1fdb338cd906f63f13846e5095b2a57d4e05a82763bb91bb16419fb",
+        "schema": 1,
+        "source": "problems/davenport-c6-rank4/sims/SignedPools13.lean",
+        "source_blob": "e33b473dc2eb888084cf310e66bba693ec011a21",
+        "claimed_revision": "6b62792d14113d190f571f50a2544c704a878396",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.415
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.421
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.214
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 9
+      }
+    ]
+  },
+  "five_pool_ci": {
+    "run_id": 49340991890,
+    "job_id": 151835903504,
+    "revision": "6b62792d14113d190f571f50a2544c704a878396",
+    "status": "pass",
+    "scope": "independent physical-count and binary/odd-sum check of all 159 p=5 witnesses; corroboration of analytic uniform proofs",
+    "cases": [
+      {
+        "source": "problems/davenport-c6-rank4/sims/replay_five_pool_agent13.py",
+        "blob": "ac4e364301a70d09134481f98f8dcb380ac80760",
+        "args": [],
+        "cwd": "source",
+        "timeout": 180,
+        "dependencies": {
+          "problems/davenport-c6-rank4/sims/five_pool_capacity_agent13.js": "ce8e29d75dc2afbf220ae4e9a0a6cda6effcdf6e"
+        }
+      }
+    ],
+    "counts_by_geometry": {
+      "I": 21,
+      "II": 21,
+      "III": 21,
+      "IV": 96
+    }
+  },
+  "lean_total_declarations": 37,
+  "lean_scope": "Scalar identities, literal finite profiles and arithmetic bridges only; not a formalization of the entire Davenport proof.",
+  "uniform_pool_results": {
+    "four_pool": {
+      "exact_zero_criterion": "min_positive_mass + min_negative_mass >= p-2",
+      "sharp_mass_bound": "3p-9",
+      "remaining_row_mass_at_least": "p+2",
+      "scope": "odd prime field; rank-three odd labels with mixed signed relation; projected binary rank-three circuit; individual masses <= p-3"
+    },
+    "five_pool": {
+      "sharp_mass_bounds": {
+        "I": "3p-8",
+        "II": "3p-8",
+        "III": "3p-8",
+        "IV": "3p-10"
+      },
+      "scope": "all odd integers p>=5; stated additive relations, common binary direction and individual masses <=p-3; upper bounds require no label-rank condition",
+      "sharp_constructions": "explicit in signed-four-pool-agent13.md",
+      "complete_analytic_proofs": true
+    }
   }
 }

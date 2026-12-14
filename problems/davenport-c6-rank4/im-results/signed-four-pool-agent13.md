@@ -105,14 +105,14 @@ No novelty claim is made for all-constant three-double exclusion: [A44's bridge-
 
 ## 4. Exact fifth-pool bounds at p=5
 
-The following appendix concerns only the four displayed geometries. In addition to constant A/B, assume the indicated aligned C duplicate is constant. The five pool masses are ordered \((N_a,N_{a'},N_b,N_{b'},N_c)\), each in \(\{0,1,2\}\). Integer labels encode vectors by \(x+5y+25z+125w\).
+The following appendix concerns only the four displayed geometries. Sections 5-7 prove the corresponding sharp bounds analytically for every odd prime p>=5; the finite replay here corroborates their p=5 specialization. In addition to constant A/B, assume the indicated aligned C duplicate is constant. The five pool masses are ordered \((N_a,N_{a'},N_b,N_{b'},N_c)\), each in \(\{0,1,2\}\). Integer labels encode vectors by \(x+5y+25z+125w\).
 
-| Case | Five odd labels \((a,a',b,b',c)\) | Binary types of C pool | Exact largest zero-free sum of five masses | One sharp mass profile |
-|---|---|---|---:|---|
-| I | \((1,5,25,31,30)\) | \(14,15\) | 7 | \((0,2,2,2,1)\) |
-| II | \((1,5,25,106,105)\) | \(14,15\) | 7 | \((0,1,2,2,2)\) |
-| III | \((1,5,25,46,105)\) | \(14,15\) | 7 | \((0,1,2,2,2)\) |
-| IV | \((1,5,25,46,26)\) | \(12,13\) | 5 | \((0,0,2,2,1)\) |
+| Case | Five labels at p=5 | C-pool binary types | Uniform sharp mass bound | p=5 value | Sharp p=5 profile |
+|---|---|---|---:|---:|---|
+| I | \((1,5,25,31,30)\) | \(14,15\) | \(3p-8\) | 7 | \((0,2,2,2,1)\) |
+| II | \((1,5,25,106,105)\) | \(14,15\) | \(3p-8\) | 7 | \((0,1,2,2,2)\) |
+| III | \((1,5,25,46,105)\) | \(14,15\) | \(3p-8\) | 7 | \((0,1,2,2,2)\) |
+| IV | \((1,5,25,46,26)\) | \(12,13\) | \(3p-10\) | 5 | \((0,0,2,2,1)\) |
 
 The A/B binary pairs, in the displayed order, are \((4,5),(6,7),(8,9),(10,11)\). A hypothetical minimal sequence therefore has five-pool pair mass at most the table's bound. Case IV gives the particularly restrictive bound 5.
 
@@ -255,10 +255,250 @@ The second expression lies strictly between \(-2p\) and \(2p\), so \(d_4=d_2\le2
 \]
 so it must be zero. Thus \(d_1=d_2=d_4=d_5=0\), and the last congruence gives \(d_3=0\). Only the empty subset is possible. This proves sharpness without enumeration.
 
-The case-IV part of the JavaScript replay is therefore corroboration of this analytic theorem; the case-I/II/III p=5 maxima retain their small finite certificate.
+The p=5 JavaScript replay is retained as corroboration. Sections 6 and 7 prove the other three sharp capacity bounds uniformly.
+
+## 6. Uniform sharp bound for the fifth-pool case I
+
+Let \(p\ge5\), \(q=p-3\). Take five constant double pools with common direction \(\delta\), odd labels satisfying
+\[
+y_1+y_5=y_4,\qquad y_2+y_3=y_5,
+\]
+and masses \((a,b,c,d,e)\), each between zero and \(q\). If the five actual pools are zero-sum-free, then
+\[
+\boxed{a+b+c+d+e\le3p-8.}
+\]
+No odd-label rank assumption is needed for this upper bound. The canonical case-I geometry attains it for every odd prime \(p\ge5\).
+
+### Two short necessary inequalities
+
+Interchange the second and third pools in the argument if needed, so \(b\le c\). The signed relation
+\(y_1+y_2+y_3-y_4=0\) and the constructive direction of Section 2 give
+\[
+\min(a,b)+d\le q. \tag{I1}
+\]
+That direction needs only the displayed relation, not uniqueness of the relation or a rank hypothesis.
+
+Also,
+\[
+b+c+e\le2q+1. \tag{I2}
+\]
+To see this directly, if \(b+e\ge q+2\), select divided even counts \(b+1,b+1,p-b-1\) from pools 2,3,5 respectively. Their odd sum is a multiple of \(p y_5\). The first two pools can each have binary sum \(\delta\), while \(p-b-1\le e\) allows binary sum zero in the fifth pool. This is a forbidden zero subset.
+
+If \(b+e=q+1\) and \(c>b\), use the same divided counts. The fifth pool is now full and contributes \(\delta\), but pool 3 has sufficient slack to use an even count from each of its binary fibers and contribute zero. Pool 2 contributes \(\delta\), again giving a zero subset. Consequently either \(b+e\le q\), or \(b+e=q+1\) and \(b=c\). In the first case \(b+c+e\le2q\); in the second it is \(q+1+b\le2q+1\). This proves (I2).
+
+### Explicit contradiction above the bound
+
+If \(a+d\le q\), (I2) immediately gives total mass at most \(3q+1=3p-8\).
+
+Otherwise \(a+d\ge q+1\), so (I1) forces \(b+d\le q\). Suppose, for contradiction, that the total mass is at least \(3q+2\). Since \(a,c\le q\),
+\[
+b+d+e\ge q+2.
+\]
+Define divided even selected counts
+\[
+(r_1,r_2,r_3,r_4,r_5)
+=\bigl(p-d-1,\ b+1,\ b+1,\ d+1,\ q+1-b-d\bigr).
+\]
+All five counts are positive. Their capacities are valid: \(r_1\le a+1\) follows from \(a+d\ge q+1\); \(r_3\le c+1\) follows from \(b\le c\); and
+\[
+1\le r_5\le e-1.
+\]
+Furthermore
+\[
+r_1+r_4=p,\qquad
+r_2+r_4+r_5=r_3+r_4+r_5=p.
+\]
+Using \(y_4=y_1+y_2+y_3\) and \(y_5=y_2+y_3\), the odd sum of \(2r_i\) selected copies per pool is therefore zero.
+
+Choose odd counts in both binary fibers of each of the first four pools. They contribute four copies of \(\delta\), hence binary sum zero. Because \(r_5\le e\), choose even counts in both fibers of the fifth pool, also giving binary sum zero. This constructs a nonempty actual zero subset, a contradiction.
+
+### Uniform sharpness
+
+Use the canonical labels
+\[
+y_1=e_1,\ y_2=e_2,\ y_3=e_3,\quad
+y_4=e_1+e_2+e_3,\quad y_5=e_2+e_3
+\]
+and binary pairs \((4,5),(6,7),(8,9),(10,11),(14,15)\).
+Set the masses to
+\[
+(a,b,c,d,e)=(0,q,q,q,1),
+\]
+of total \(3q+1\). As in Section 5, combining the odd coordinates with the binary projection shows that any zero subset's copy counts satisfy, modulo \(2p\),
+\[
+d_1+d_4=0,\quad d_2+d_4+d_5=0,\quad d_3+d_4+d_5=0.
+\]
+Here \(d_1\le2\), \(d_2,d_3,d_4\le2p-4\), and \(d_5\le4\). The first expression is nonnegative and less than \(2p\), so \(d_1=d_4=0\).
+
+If \(d_5=0\), the other two congruences force \(d_2=d_3=0\). Otherwise they force
+\[
+d_5=4,\qquad d_2=d_3=2p-4.
+\]
+This selects exactly the entirety of pools 2,3,5. Their three forced binary contributions sum to \(\delta\ne0\), so this is not a zero subset. Only the empty subset is possible. The construction is therefore zero-sum-free for every allocation of each aggregate mass between its two odd binary fibers.
+
+Thus case I, like case IV, has a sharp uniform analytic bound. Its p=5 finite replay is corroboration rather than a necessary proof input.
+
+## 7. Uniform sharp five-pool bounds in cases II and III
+
+Let p>=5 be an odd prime, q=p-3, and let five pools have binary pairs
+
+    (4,5), (6,7), (8,9), (10,11), (14,15).
+
+Both fibers in each pool have positive odd length and the same odd label. Write N_i for the sum of their pair masses, so pool i contains 2N_i+2 positions. Assume 0<=N_i<=q. In Case II the five labels are
+
+    e1, e2, e3, e1+e2-e3, e2-e3,
+
+and in Case III they are
+
+    e1, e2, e3, e1-e2+e3, e2-e3.
+
+**Theorem.** If the union of the five pools contains no nonempty zero-sum subset, then
+
+    N_1+N_2+N_3+N_4+N_5 <= 3p-8.
+
+The bound is attained in both cases by
+
+    (N_1,N_2,N_3,N_4,N_5)=(0,1,q,q,q).
+
+This is a theorem about the five pools alone. It uses no exterior fibers, whole-atom mass bound, compression rank, full singleton span, actual-label census, or field enumeration.
+
+### Selection rule and capacities
+
+Put
+
+    (A,B,C,D,E)=(N_1+1,N_2+1,N_3+1,N_4+1,N_5+1).
+
+Each capacity lies between 1 and p-2. Let delta=1 denote the common binary difference within every pool.
+
+From a pool of capacity A, select 2r positions. If 1<=r<=A-1, either binary sum 0 or delta is available; if r=0 only 0 is available; if r=A the whole pool is selected and its binary sum is delta. To see this for arbitrary original distributions, write the two fiber lengths as 2alpha+1,2beta+1 with alpha+beta=A-1. For binary sum 0 choose 2u,2v with u+v=r, u<=alpha,v<=beta, possible for 0<=r<=A-1. For binary sum delta choose 2u+1,2v+1 with u+v=r-1, possible for 1<=r<=A.
+
+Consequently any nonzero even-count selection whose odd sum vanishes gives a group zero unless every selected pool is taken in full and the number of selected pools is odd. If at least one pool is partial, use its two binary options to correct the total delta coefficient.
+
+We now prove Case II. Its two signed triangle relations are
+
+    v4=v1+v5,  v2=v3+v5.
+
+### Exact triangle restrictions
+
+The first relation allows even-count selections with half-counts
+
+    (r1,r4,r5)=(s,p-s,s).
+
+They fit when p-D<=s<=min(A,E). Any such selection is a zero unless all three pools are full. Thus zero-freeness requires
+
+    D+min(A,E)<=p-1,
+    or D+min(A,E)=p and A=E.                    (T1)
+
+The other signed triangle similarly gives
+
+    B+min(C,E)<=p-1,
+    or B+min(C,E)=p and C=E.                    (T2)
+
+These exact conditions include the exceptional all-full three-pool corners. In particular
+
+    A+D+E<=2p-2,  B+C+E<=2p-2.                 (2)
+
+Indeed the first alternative in each triangle bound gives at most 2p-3 after adding the larger of the two remaining capacities. In its exceptional alternative the sum is p plus the equal capacity, at most 2p-2.
+
+### A four-pool circuit separates two intervals
+
+There is also a four-pool selection with half-counts
+
+    (r1,r2,r3,r4,r5)=(p-s,p-s,s,s,0).
+
+It fits if min(A,B)+min(C,D)>=p. When it is an all-full corner, four pools are selected, so it is still a binary zero. Thus every zero-free five-pool system satisfies
+
+    min(A,B)+min(C,D)<=p-1.                    (3)
+
+Suppose for contradiction that
+
+    T=A+B+C+D+E>=3p-2.                         (4)
+
+By (2), A+D>=p and B+C>=p. Therefore the two integer intervals
+
+    I=[p-A,D],  J=[p-B,C]
+
+are nonempty. Equation (3) says exactly that they are disjoint. There are two possible orders.
+
+### First interval order: I lies above J
+
+Here p-A>C, so A+C<=p-1.
+
+Because A+D>=p, condition (T1) forces E<=A: if E>A, its minimum would be A, and neither alternative of(T1) could hold. Likewise B+C>=p and (T2) force E<=C. The two triangle conditions now give
+
+    D+E<=p,  B+E<=p.
+
+Hence
+
+    T=(A+C)+(B+D+E)<=p-1+2p-E<=3p-2.
+
+Together with (4), equality must hold throughout. In particular E=1 and B+E=D+E=p. This gives B=D=p-1, contradicting the capacity bound p-2. Thus this interval order is impossible under (4).
+
+### Second interval order: I lies below J
+
+Here D<p-B, so B+D<=p-1. Put
+
+    h=p-B-D>=1.
+
+If E<h, then B+D+E<=p-1 and A+C<=2p-4, giving T<=3p-5, contrary to (4).
+
+If E>=h, take the following explicit even-count selection:
+
+    (r1,r2,r3,r4,r5)=(p-D, B, p-B, D, h).      (5)
+
+It fits: A+D>=p gives r1<=A, B+C>=p gives r3<=C, and h<=E. All five half-counts are positive. Its three odd-coordinate sums are
+
+    r1+r4=p,
+    r2+r4+r5=p,
+    r3-r4-r5=0,
+
+so its odd sum vanishes. Unless every pool is full, the selection rule supplies binary sum zero, a contradiction.
+
+The sole exception would be the all-full five-pool corner, forcing
+
+    A=p-D, C=p-B, E=p-B-D.
+
+Then T=2p+E. The bounds A,C<=p-2 force D,B>=2, so E<=p-4 and T<=3p-4. This again contradicts (4).
+
+Both interval orders are impossible. Therefore T<=3p-3, equivalently sum N_i<=3p-8.
+
+### Case III is equivalent to Case II
+
+Swap the first and fourth pools. In the odd component, take the new basis
+
+    e1'=e1-e2+e3, e2'=e2, e3'=e3.
+
+The five labels, in the new order, become
+
+    e1', e2', e3', e1'+e2'-e3', e2'-e3',
+
+which is Case II. In the binary component use the invertible linear map fixing delta=1, fixing 6,8,14, and interchanging 4 and10. It exists because 4,6,8 are a basis modulo delta and 10=4+6+8, 14=6+8. It sends each entire binary pair to the pair required by the same pool permutation. This is an automorphism of the direct-product group, so zero-freeness and the total mass are preserved. The Case II theorem applies unchanged.
+
+### Sharpness for both cases
+
+Take N=(0,1,q,q,q), so the pool capacities are (1,2,p-2,p-2,p-2). Consider any actual subset, and let t_i be its number of positions from pool i. Then
+
+    0<=t_1<=2, 0<=t_2<=4,
+    0<=t_3,t_4,t_5<=2p-4.
+
+The binary quotient by delta is identified with the reductions modulo 2 of the three odd-coordinate signatures: send e1 to4, e2 to6 and e3 to8. Thus odd sum zero modulo p and quotient-binary sum zero imply that each corresponding integer coordinate sum is divisible by 2p.
+
+In either case the first coordinate is t_1+t_4. Its range is [0,2p-2], so it must be zero, giving t_1=t_4=0. The remaining conditions are
+
+    t_2+t_5=0 modulo 2p,  t_3-t_5=0 modulo 2p.
+
+The latter gives t_3=t_5 because both counts lie in [0,2p-4]. The former yields either all three counts zero, or
+
+    t_2=4, t_3=t_5=2p-4.
+
+That nonempty possibility takes pools 2,3,5 in full. Their binary sum is 3delta=delta, so it is not a group zero. Hence the five-pool union is zero-sum-free, for every positive odd distribution inside the five pools.
+
+Its mass is 1+3(p-3)=3p-8, establishing sharpness. All arguments above are analytic and valid uniformly in p; no finite field search or whole-atom assumption is used.
 
 ## Scope and dependencies
 
 The four-pool equivalence is analytic for every odd prime with the stated rank, binary-circuit and cap hypotheses. Its application to the family-B branch uses the existing good-profile identity from [A9](centered-cubic-and-profiles-agent9.md), the actual constancy of the eight A/B fibers, and the rank-three signed relation. It does not assume constancy of C.
 
-Section 5 additionally proves the case-IV bound analytically and sharply for every odd prime p>=5, without an odd-label rank assumption. The p=5 fifth-pool appendix assumes constancy of the additional indicated C duplicate, and only the four specific geometries in the table. It is not a classification of arbitrary fifth labels. Its bounds are sharp for the five-pool data alone, not claims that a displayed zero-free partial sequence extends to a minimal zero-sum sequence of length 38.
+Sections 5-7 prove all four fifth-pool bounds analytically and sharply for every odd prime p>=5. Their upper-bound arguments use the stated additive relations, common binary direction and individual mass caps, without an odd-label rank assumption. The p=5 fifth-pool appendix assumes constancy of the additional indicated C duplicate, and only the four specific geometries in the table. It is not a classification of arbitrary fifth labels. Its bounds are sharp for the five-pool data alone, not claims that a displayed zero-free partial sequence extends to a minimal zero-sum sequence of length 38.
+
+The upper-bound arguments in Sections 5-7 use only even selections. Arbitrary binary base types are therefore allowed if all five pairs share the same nonzero difference delta; the displayed specific types are needed only for the sharp constructions. Primality is also unnecessary in those five-pool arguments: the upper bounds and sharp constructions remain valid for every odd integer p>=5 with odd component (Z/pZ)^3. This extension concerns Sections 5-7, while Section 2's exact rank criterion retains its field hypotheses.
