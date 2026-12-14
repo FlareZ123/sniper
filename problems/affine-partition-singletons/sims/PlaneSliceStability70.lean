@@ -161,3 +161,31 @@ theorem affine_slice_extremal_reduction
 
 #print axioms affine_slice_extremal_reduction
 #print axioms zero_deficit_count_bound
+
+theorem sum_le_13_mul_length (xs : List Nat)
+    (ha : ∀ x, x ∈ xs → x ≤ 13) : xs.sum ≤ 13 * xs.length := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx : x ≤ 13 := ha x (by simp)
+    have htail : ∀ y, y ∈ xs → y ≤ 13 := by
+      intro y hy
+      exact ha y (by simp [hy])
+    have hs := ih htail
+    simp only [List.sum_cons, List.length_cons]
+    omega
+
+theorem no_14_plane_implies_transverse_ge_54
+    (a : Fin 17 → Nat) (T : Nat)
+    (ha : ∀ i, a i ≤ 13)
+    (htot : T + (List.ofFn a).sum = 275) :
+    54 ≤ T := by
+  have hsum := sum_le_13_mul_length (List.ofFn a) (by
+    intro x hx
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
+    exact ha i)
+  have hlen : (List.ofFn a).length = 17 := by simp
+  omega
+
+#print axioms no_14_plane_implies_transverse_ge_54
+
