@@ -95,3 +95,54 @@ theorem swap_valid_iff {V : Type u} (d : Decoration V) (h : Valid d) :
       exact False.elim (hconditions.1 v hv hnone')
 
 end Decoration
+
+
+namespace DecorationExamples
+
+open Decoration
+
+def pathDecoration : Decoration (Fin 3) where
+  tag := fun v => if v = 1 then .s 2 else .none
+  sibling := fun _ _ => False
+  leaf := fun v => v = 0 ∨ v = 2
+  parent := fun _ => 1
+  isolated := fun _ => False
+
+theorem pathDecoration_valid : Valid pathDecoration := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro v hv
+    exact False.elim hv
+  · intro u v huv
+    exact False.elim huv
+  · intro v hv hnone
+    simp [pathDecoration, Tag.isS]
+
+theorem path_swap_invalid : ¬ Valid (Swapped pathDecoration) := by
+  intro hs
+  have hcrit := (swap_valid_iff pathDecoration pathDecoration_valid).mp hs
+  have hleaf := hcrit.1 0 (by simp [pathDecoration])
+  exact hleaf (by simp [pathDecoration])
+
+def pairDecoration : Decoration (Fin 2) where
+  tag := fun _ => .t 2
+  sibling := fun u v => u ≠ v
+  leaf := fun _ => True
+  parent := fun _ => 0
+  isolated := fun _ => False
+
+theorem pairDecoration_valid : Valid pairDecoration := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro v hv
+    exact False.elim hv
+  · intro u v huv
+    exact Or.inl (by simp [pairDecoration, Tag.isT])
+  · intro v hv hnone
+    simp [pairDecoration] at hnone
+
+theorem pair_swap_invalid : ¬ Valid (Swapped pairDecoration) := by
+  intro hs
+  have hcrit := (swap_valid_iff pairDecoration pairDecoration_valid).mp hs
+  have hpair := hcrit.2 0 1 (by simp [pairDecoration])
+  simp [pairDecoration, Tag.isS] at hpair
+
+end DecorationExamples
