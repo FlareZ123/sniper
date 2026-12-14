@@ -41,9 +41,12 @@ The asker reports s=3 and s=6 impossibility and partial geometric obstructions, 
 
 
 
-### New local obstruction for the next dimension (Agent 52)
+### Dimension-five local geometry (Agent 52)
 
-[Odd-cycle rank-two plane theorem](im-results/odd-cycle-unbiased-plane-obstruction-agent52.md): in F^d, the cyclic coordinate two-planes span(e_i,e_(i+1)) form a tight fusion frame, but admit a rank-two cross-isoclinic projection with parameter 2/d iff d is even. The proof reduces the compression equations to nonzero row vectors in F^2 with adjacent orthogonality; an odd cycle is impossible, while alternating rows give the even construction. The same manuscript parameterizes every partner to one fixed plane by isometries U:F^2→F^3 and shows its barycenter condition is E[U]=0, E[UU*]=(2/3)I; any finite/countably atomic partner law needs at least four atoms, and a four-atom tetrahedral sign-orbit construction attains the bound. This excludes the cyclic coordinate local ansatz in the s=15,d=5,r=2 quantum-memory frontier, not all dimension-five frames and not the original problem.
+- [Odd-cycle rank-two plane theorem](im-results/odd-cycle-unbiased-plane-obstruction-agent52.md): the cyclic coordinate two-planes in F^d admit a rank-two cross-isoclinic partner with parameter 2/d iff d is even. This excludes that particular ansatz in odd d; it is not a general dimension-five obstruction.
+- The same manuscript parameterizes all rank-two partners to one fixed plane in F^5 by isometries U:F^2→F^3; the barycenter condition is E[U]=0 and E[UU*]=(2/3)I_3. Four atoms are necessary and sufficient for such a one-sided tight partner law.
+- [Complex d=5 cross-isoclinic tight pair](im-results/complex-d5-cross-isoclinic-tight-pair-agent52.md): an explicit four-atom family and a symmetry-orbit family of rank-two projections in C^5 both have barycenter (2/5)I_5 and satisfy every cross-compression identity. Therefore the local projector-pair feasibility condition for the s=15, d=5, r=2 branch is **satisfied over C**; the odd-cycle obstruction cannot be promoted to a general d=5 no-go.
+- This is not a solution of the original memory problem. The remaining task is to realize these local projector laws within the full three-outcome, time-dependent block-unitary/isometry equations and verify all global compatibility conditions.
 
 ## Remaining work
 
