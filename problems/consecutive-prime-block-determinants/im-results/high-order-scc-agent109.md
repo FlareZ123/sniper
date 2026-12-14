@@ -112,6 +112,25 @@ K_{uv}=\delta_{uv}+\mathbf 1_{u\to v}
 \]
 Each summand corresponds to exactly one low-to-low path with internal vertices in \(H\); uniqueness follows from the unique-parent property. Thus one can compute \(K\) by traversing the high-order forest once and accumulating signed exit edges at low-order vertices, rather than forming matrix powers or enumerating all paths. Multiple high vertices may exit to the same low vertex, so the sum can have magnitude greater than one; no cancellation or sign claim is implicit.
 
+## Exact two-edge arithmetic obstruction
+
+A two-edge path \(z\to x\to y\) inside the high-order forest gives more than alternating sides. Since every high edge crosses the midpoint, \(z\) and \(y\) lie in the same half and
+\[
+|p_z-p_y|=|h_x-h_y|.
+\]
+Both \(h_x\) and \(h_y\) divide \(p_x-1\): the first by definition, and the second because \(h_y\mid(p_x-p_y)\) and \(h_y\mid(p_y-1)\). Therefore, with \(g=\gcd(h_x,h_y)\),
+\[
+g\mid |p_z-p_y|,\qquad
+\operatorname{lcm}(h_x,h_y)\mid p_x-1.
+\]
+Using \(g\,\operatorname{lcm}(h_x,h_y)=h_xh_y\) and \(h_x,h_y>W/2\),
+\[
+\boxed{W^2<4g(p_x-1).}
+\]
+In particular the same-half prime gap \(|p_z-p_y|\) must have a divisor exceeding \(W^2/(4(p_x-1))\), hence exceeding \(W^2/(4(b-1))\). This is an exact necessary condition for every length-two path in the high forest, not a statistical heuristic. The underlying inequality for two divisors of one integer is kernel-checked as theorem gcd_large_of_common_divisors in [HighOrder109.lean](../sims/HighOrder109.lean), with only propext and Quot.sound. The prime-path identification of the gcd divisor with the endpoint gap is the short midpoint/divisibility argument above.
+
+This bound may help reject a proposed high-order parent/child configuration using the factorization of a single same-half prime gap. It does not by itself exclude all such paths: the lower bound is only of logarithmic scale for typical prime-block sizes, and no universal upper bound on prime-gap divisors is available here.
+
 ## Exact remaining frontier
 
 For each block, there are now two exhaustive branches:
