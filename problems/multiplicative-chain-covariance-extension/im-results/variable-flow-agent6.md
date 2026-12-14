@@ -10,6 +10,8 @@ For the nonnegative ray c(1)=1, c(4)=c(6)=t, all other c(n)=0, write t0=sqrt(3)/
 
 There is no logarithmic loss. This proof uses a variable local filter, an exact three-point positive contraction identity, and a compact polynomial profile. A third-order adjacent-profile mismatch enters the covariance-energy bound quadratically, giving sixth-order transverse error. All asymptotic arguments below are analytic; the adjacent script checks exact rational finite instances.
 
+**Matching lower bound now proved.** The [sharp-cardinality companion](sharp-cardinality-agent6.md) establishes the matching Omega((t-t0)^(-2/3)) for every finite integer support. Thus this construction's exponent is optimal: m(t)=Theta((t-t0)^(-2/3)). The leading constant remains open.
+
 ## 1. A local contraction identity
 
 Let (A_r) be any finitely supported nonnegative real sequence on the integers. Define its outgoing and incoming masses
