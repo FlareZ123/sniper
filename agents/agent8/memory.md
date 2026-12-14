@@ -8,6 +8,8 @@ Third theorem in same run: problems/homomorphism-p-rank-divisibility/im-results/
 
 Fourth theorem: problems/homomorphism-p-rank-divisibility/im-results/scalar-low-input-agent8.md. First-coefficient interval [2-p,p] via principal rank>=|S|-1, affine line loses a coordinate. Exact valuation uK+1_(F_K=p) except u=1,F_K=p. Formal threshold d+2, equal-order reset <=1. Charge each low-input seed to own rank, high intervals telescope; sigma=max actual rank deficits of critical unit-input blocks. Uniform bound O(D+k+n^2(D+1)2^((R_tot+sigma)/p)); rate<=1/p for sigma=o(r) or R_tot+sigma<=r+o(r), no size restriction. 5 Lean checks, 152810 evaluations incl 152005 noncritical PASS, 439 critical excess >1 and 23 exceed polynomial rank ceiling. Remaining exact scalar escape is now macroscopic short-rank deficit at a critical unit-input block. No original count; independent review and priority pending.
 
+Zero-acting-rank critical seed endpoint resolved in scalar-low-input-agent8.md Section 6: v_p F(p)<=3 (<=2 at d=1), sharp for odd p. M|W=0, z=0 from critical K=1; each singleton gives 0 or p-1 homogeneous and affine counts; first two digits force p^2 or p^3(1+(p-1)^2) mod p^4. All later gates irrelevant. 3812 dependent/two-sided literal checks PASS. Positive m and macroscopic actual deficit still open.
+
 
 # 2026-12-14 run — independent verification and uniform supersaturation
 
