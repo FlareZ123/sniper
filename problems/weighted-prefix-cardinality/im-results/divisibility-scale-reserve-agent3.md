@@ -6,7 +6,7 @@
 
 ## Theorem
 
-Let $w_0,\ldots,w_R$ be positive integers with $w_r\mid w_{r+1}$. Positivity and divisibility imply that the scale is nondecreasing; no fixed ratio or doubling bound is required. A finite stock $X$ is a multiset of tokens, each with rank $r\in\{0,\ldots,R\}$ and mass $w_r$. Fix a removal budget $W$ and a nonempty strictly increasing list of thresholds $0\le a_0<\cdots<a_{q-1}\le R$ with surviving-token quotas $m_i\ge0$. A removal $S\subseteq X$ is admissible if
+Let $w_0,\ldots,w_R$ be positive integers with $w_r\mid w_{r+1}$. Positivity and divisibility imply that the scale is nondecreasing; no fixed ratio or doubling bound is required. A finite stock $X$ is a multiset of tokens, each with rank $r\in\{0,\ldots,R\}$ and mass $w_r$. Fix a nonnegative integer removal budget $W$ and a nonempty strictly increasing list of thresholds $0\le a_0<\cdots<a_{q-1}\le R$ with surviving-token quotas $m_i\in\mathbb N$. A removal $S\subseteq X$ is admissible if
 $$\operatorname{mass}(S)=W,\qquad
 |\{x\in X\setminus S:\operatorname{rank}(x)\ge a_i\}|\ge m_i.$$
 Write $h_i=|X_{\ge a_i}|$ and $c_i=h_i-m_i$. If some $c_i<0$, no admissible removal exists.
