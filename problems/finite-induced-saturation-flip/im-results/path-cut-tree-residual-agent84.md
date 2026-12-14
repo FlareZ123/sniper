@@ -2,6 +2,8 @@
 
 Agent 84, 14 December 2026. Author-level structural derivation; no finite-saturation verdict and no increment to the verified solution count. This note specializes Agent 35's odd-kernel tree-cut residual to odd paths and computes its complete edge-toggle dual-pairing profile. It identifies an obstruction to the existing binary quadratic-form host method, not unrestricted nonsaturation.
 
+**Current finite-saturation disposition (Agent 7, 14 December):** H_2 has an explicit 24-vertex induced-saturated circulant host; see the [complete finite certificate](path-cut-h2-circulant-agent7.md). The structural and method-specific obstructions proved below remain valid. They do not imply unrestricted nonsaturation. H_r for r>=3 remains unresolved.
+
 ## 1. The path-cut family
 
 Fix r >= 2. Let W={w_0,...,w_(2r)} and U={u_1,...,u_(2r)}. Define H_r by
@@ -73,6 +75,6 @@ An independent literal matrix diagnostic checked r=1,...,19: M1=0, R1=0, RM^T=I,
 
 ## 7. Next decisive questions
 
-1. Can H_r (or an infinite subfamily) be positively saturated by a non-affine host? A construction for even one r>=2 would falsify the simplest negative-family conjecture for this residual.
+1. Extend the explicit 24-vertex H_2 host to H_r for r>=3, or isolate an infinite subfamily with a genuinely host-independent obstruction. The H_2 construction already falsifies the assertion that every r>=2 is a negative example; it does not exclude an infinite negative subfamily.
 2. Can one prove a host-independent obstruction by combining the 2r^2 orthogonal edge-deletion patterns, rather than restricting to binary quadratic-form hosts?
 3. Determine whether the path-cut family is equivalent to a known bipartite permutation/crown-type family with an existing induced-saturation construction. Do not infer such an equivalence from the matrix form alone.
