@@ -31,7 +31,7 @@ def coords(x):
             return mask
     raise AssertionError("not in affine span")
 C=[coords(x) for x in T]
-stabilizer=0; independent=0
+stabilizer=0; injective=0
 for Y in permutations(T,6):
     y0=Y[0]
     vec=[y^y0 for y in Y[1:]]
@@ -44,12 +44,16 @@ for Y in permutations(T,6):
         images.append(v)
     if len(set(images))!=12:
         continue
-    independent+=1
+    # Injectivity on T does not itself imply the affine basis images
+    # are independent; only a map preserving the full affinely spanning
+    # T is necessarily an affine automorphism. The stabilizer count
+    # uses set(images)==S, not the injectivity count.
+    injective+=1
     if set(images)==S:
         stabilizer+=1
-print({"source_basis":X,"independent_candidates":independent,
+print({"source_basis":X,"injective_candidate_maps":injective,
        "affine_stabilizer":stabilizer})
-assert stabilizer==384 and independent==375552
+assert stabilizer==384 and injective==375552
 GL=1
 for i in range(5):
     GL*=32-(1<<i)
