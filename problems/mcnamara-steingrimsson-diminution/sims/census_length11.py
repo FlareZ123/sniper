@@ -50,7 +50,10 @@ def run_multi(start,end):
     count=0
     for j in range(start,end):
         sizes=comps[j]
-        pools=[pool.setdefault(k,indecomp(k)) for k in sizes]
+        for k in sizes:
+            if k not in pool:
+                pool[k]=indecomp(k)
+        pools=[pool[k] for k in sizes]
         this_count=0
         for parts in itertools.product(*pools):
             if not run_top(direct(parts)):
@@ -66,7 +69,7 @@ def run_multi(start,end):
     return 0
 
 if __name__ == "__main__":
-    if len(sys.argv)==7 and sys.argv[1]=="two":
+    if len(sys.argv)==6 and sys.argv[1]=="two":
         sys.exit(run_two(*map(int,sys.argv[2:])))
     if len(sys.argv)==4 and sys.argv[1]=="multi":
         sys.exit(run_multi(*map(int,sys.argv[2:])))
