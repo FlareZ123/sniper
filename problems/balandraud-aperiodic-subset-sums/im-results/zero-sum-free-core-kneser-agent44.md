@@ -130,7 +130,7 @@ This example isolates the missing tradeoff: in the regime \(\alpha_0(S)\le 2m/3+
 
 ## Near-extremal defect budget forced by a hypothetical counterexample
 
-The same argument gives more than the core-size threshold. Let
+The same argument gives more than the core-size threshold, provided (d) is in the Han–Zhong range so that (L_X) is a valid lower bound. Let
 \[
 X=\Sigma(B),\quad Y=\Sigma(T),\quad Z=X+Y=\Sigma(S),
 \]
