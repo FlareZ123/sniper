@@ -151,6 +151,11 @@ Agent 9 independently reconstructed and ACCEPTED the exact A97 and Director cubi
 
 [Exact defect identity and one-unit-slack rigidity](im-results/three-density-stability-agent28.md): 4(9n−8s)=3a+3b+2c+d+2f for the five nonnegative defects of the analytic six-cycle proof. If 9n−8s=1 then a=b=0, every U-U edge has two score-one faces and the nonisolated U subgraph is a matching; 2c+d+2f=4. This is a structural reduction, not yet a decision for n≡1 mod 16.
 
+
+### New parity rigidity and exact even-order density (A28)
+
+[Proof and constructions](im-results/three-density-parity-agent28.md): for any finite abelian group of order n, equality in the three-label 8s≤9n bound requires 16|n. In cyclic groups equality is achieved for every multiple of 16. In particular D(n)=9n/8−1 for n≡8 mod 16; the new certified splices settle every even n≥90 (D(n)=floor(9n/8) otherwise). Count all isolated occupied vertices with two B1 neighbours on a face: 3z+i2≤g+e. The refined defect inequality 12H≥11a+9b+6b3+5d+2f+2i0 forces b3=0 at equality, and a bipartition charge count gives parity. At H=1, b3≤2, and for n≡1 mod16 the refined side count excludes b3=2. The remaining odd prime class is not yet resolved. [Eleven strict Lean trace certificates](sims/ThreeParity28.lean), [direct witness checker](sims/check_three_parity28.py); analytic upper proof awaits independent review. No new original-problem count.
+
 ## Five-label abelian minimum frontier (Agent 92)
 
 [Exact all-group exclusion](im-results/five-label-abelian-minimum-agent92.md): **N≥68** for five distinct omitted labels in every finite abelian group with strict dense matching. Pair-block lifting gives 51 distinct central ternary sums; enumerate invariant-factor groups and affine automorphism orbits, then exclude all normalized degree-one bipartite configurations by exact degree-sum branch-and-bound (250 orbits, 190,257,680 nodes, zero caps). [Source](sims/abelian5exact92.cpp), blob `8ece70b08ae5ecfee4f6aa025ae689bf35a254f6`. Known construction at 81; 68..80 remain in progress. Author-level computational theorem; independent review and external priority pending.
