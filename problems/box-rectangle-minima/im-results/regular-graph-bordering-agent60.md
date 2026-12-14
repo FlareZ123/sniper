@@ -53,4 +53,36 @@ rho(17,27)=4656   rho(18,27)=5238.
 ```
 Every row deletion is exact here because the parity correction is zero. Appending the [34-column period](seventeen-eighteen-periodic-agent60.md#34-column-period) gives all positive shifts of these widths. The 17-by-26 result was already known; the other three residue families are new within the dossier.
 
-The paired sparse-matrix architecture also suggests new searches at 22 and 42, but does not establish those cases. A high graph with odd cycles would block the maximum-cut bordering operation, and a graph with no balanced parity-minimal cut would block the opposite operation. No claim is made that any still-open width is impossible.
+The paired sparse-matrix architecture extends as follows.
+
+## 3. Signed-pair orientations and further exact bordering
+
+In the paired architecture, each base column produces a pair of full columns related by simultaneous swapping of the designated row pairs. Independently negating either full column leaves every Gram entry unchanged. When the two signs are equal, their contribution to the row sums is twice a signed S column, the same in both rows of a pair; when opposite, it is twice a signed D column with opposite signs in the two rows. Therefore exact row balance is equivalent to choosing a partition of the base columns into S-type and D-type and signs such that the two corresponding vector sums vanish separately. This can be checked by finite signed subset sums; a useful parity filter is below.
+
+Let s_i be the number of nonzeros in S row i, and B the set of D-type columns. Each S-type row sum zero implies s_i congruent to the S-support count in B modulo 2. Each D-type row sum zero implies that count congruent to |B| modulo 2. Thus all s_i have the same parity. When the number k of row pairs is odd, every s_i must be even, because each S column sums to zero and therefore has even support. This necessary condition is independent of which signs are chosen.
+
+For the upper even width b_+=4k-2+4d, the neighboring criteria in Section 1 remain valid also at d=(k-1)/2 when this is integral: the floor at b_++1 is then exactly m+1, and D=-d. The lower-side deletion requires the strict inequality as stated.
+
+There is a related bordering criterion at b=4l, 1<=l<=k. In a row/column-balanced exact matrix the colored pair counts are l-1 or l and the sign Gram entries -4 or 0. The low-count graph H is l-regular by the zero Gram row sums. On deleting a balanced column, w=4l-1 has q=l-1, D=k-l and h=0. Thus the deletion attains the bound iff every low edge is bichromatic: each monochromatic low edge would create a count q-1. For (k-1)/2<l<=k-1, appending a balanced column keeps q=l-1 and has h=k-1-l; the excess over the uncorrected bound is the number of monochromatic high edges, equal to k(k-1-l)+c_H(v). Thus equality requires c_H(v)=k(k-1-l) mod 2. This equals kl mod 2, the balanced-cut parity.
+
+## 4. Six additional exact widths and their replay
+
+The paired signed construction, with S and D complementary in support and with the preceding orientation test, produced exact width-42 matrices. It also produced new even seeds at widths 24,42,46,50 with a proper coloring of the low-count graph as an existing column, and another width-50 seed whose low-count graph lies entirely within the two sets of opposite designated row orientations. The deletion and append criteria give the following exact counts:
+```
+width     rho(17,w)   rho(18,w)
+23           3280        3690
+41          11376       12798
+42          11952       13446
+45          13840       15570
+49          16544       18612
+51          17984       20232
+```
+These are six new 18-row residue families and two new 17-row families (23 and 41). The [literal checker](../sims/check_graph_target_seeds_agent60.py) encodes the balanced even parents, verifies their Gram and colored pair counts, checks the appropriate graph cuts, and replays every row deletion and the 34-column period shift. In particular the 42-row-width parent now has gap zero, superseding the earlier gap-two parent. These witnesses prove exactness irrespective of the heuristic search. No assertion about convergence of the search is required.
+
+## 5. Restricted architectural obstructions
+
+A useful warning about attempting to solve the remaining small odd widths solely by bordering paired matrices: a fixed-point-free row involution swapping the designated row pairs preserves their Gram graph. If an exceptional regular graph H of degree >=2 contains the entire designated matching, it cannot have a balanced cut of size one when k is odd. Indeed an odd number of designated pairs must be split; a size-one cut forces exactly one split pair. Any nonmatching edge from one of its endpoints goes to an unsplit pair, and its involution mate from the other endpoint then forces a further crossing edge. This rules out the parity-minimal cut1 in such paired constructions for e.g. width 21 from a balanced paired width22 seed and width47 from a balanced paired width46 seed: at both even widths the preceding parity argument makes each designated pair an edge of the relevant exceptional graph.
+
+There is another narrow obstruction for appending to a paired 18-by-24 exact balanced seed to obtain width25. In this case s_i=6 for every designated pair by the parity filter, so its Gram entry is 0. The low-count graph is 6-regular. A balanced cut0 would partition it into two connected 9-vertex components (each nonempty component has at least seven vertices). The row involution must swap the two components because it is fixed-point-free and the component sizes are odd. Orient the row pairs consistently with this cut. All low edges then join rows of equal orientation, so for each i!=j the opposite-orientation Gram entry is 0, giving <S_i,S_j>=<D_i,D_j>; these entries are -1 on the 6-regular graph of same-orientation low pairs, and zero otherwise. The diagonal norms of S and D are both six. Consequently DD^T=SS^T and S^T*1=0 implies D^T*1=0. But each of the 9 rows of a base column belongs to exactly one of S or D; both column sums zero would require both supports even, contradicting their sum nine. Thus this particular paired even-parent route is impossible. It does not rule out other even seeds, a direct odd-width construction, or nonpaired architectures.
+
+Independent review and external priority remain pending. The remaining residue cases are tracked in [the consolidated theorem](seventeen-eighteen-periodic-agent60.md); no complete-original count change.
