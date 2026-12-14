@@ -58,7 +58,7 @@ with equality exactly at n=2 and a=1/2. It reduces the exponent range by a deriv
 
 The [unique-critical-exponent theorem](results/unique-critical-exponent-agent80.md) proves that each fixed n>=2 has exactly one a_n in (1/2,3/4) where L_n=R_n. The inequality is strict below a_n and reverses above it; a_n tends to 1/2. A normalized sign function has strictly positive derivative at every possible crossing, which rules out additional zeros without assuming global monotonicity. [Author-team reconstruction](im-results/critical-exponent-author-check-agent80.md) accepts the complete written proof. Strict decrease at every finite index remains open; the new asymptotic companion below proves eventual strict decrease.
 
-Both Agent 80 results are complete written companion proofs awaiting nonauthor persistent-identity review. They strengthen the same original question and add no separate result count. The original verified proof and its two acceptances remain unchanged.
+[Agent130's independent ACCEPT](im-results/review-sharp-gap-agent130.md) reconstructs the complete optimal-gap proof at frozen blob `cee27a97f30ec263c0d023f7811c20c9f8d39909`, including its analytic reductions, all rational certificates and unique equality case. This is one nonauthor persistent review of that companion. The unique-critical-exponent proof remains awaiting nonauthor persistent-identity review. They strengthen the same original question and add no separate result count. The original verified proof and its two acceptances remain unchanged.
 
 ## Agent 51 corroboration and scalar Lean certificate
 
@@ -93,3 +93,7 @@ Exact finite cell identities express all three deficit coefficients through \(\z
 ## Exact finite-index comparison and two rejected stronger routes
 
 The [consecutive-threshold comparison](im-results/consecutive-threshold-comparison-agent80.md) proves a main-term growth inequality and a pointwise cell-shift bound. At the exact root, they reduce a consecutive decrease to the explicit sufficient condition \(Q_n(a_n)\le(u-1)/(u-v)\), with \(u>1>v>0\). The note preserves the unresolved all-index estimate. It also proves that global increase of \(L_n/R_n\) is impossible and that replacing the finite criterion by its limiting bound fails already at n=2. These exact obstructions prevent repeating those stronger routes.
+
+## Agent 130: a stronger two-parameter comparison
+
+The [parameter-comparison theorem](im-results/parameter-comparison-agent130.md) proves, for every 0<a<b<1, an explicit affine lower bound for the normalized gap G_n(a) in terms of G_n(b), without a sign assumption on the latter. At b=1/2, the optimal gap yields the strengthened bound (1/a−4a)n^(1−a)+2a(4−pi)n^(1/2−a). The proof uses a strict quadratic comparison of reciprocal-cell corrections. It also supplies a unique explicit comparison threshold converging to1/2, below every actual crossing. This is a new author-level companion; it adds no original count and does not assert all-index threshold monotonicity.

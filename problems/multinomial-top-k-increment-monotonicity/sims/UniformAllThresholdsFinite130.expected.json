@@ -1,0 +1,3 @@
+{
+  "UniformAllThresholdsFinite130.finite_early_determinants": "∀ r : Fin 24, ∀ s : Fin 67, 5 ≤ r.val → 2 * r.val + 2 ≤ s.val → s.val ≤ 3 * r.val - 3 → UniformAllThresholdsFinite130.positiveMass r.val s.val * UniformAllThresholdsFinite130.negativeMass r.val (s.val + 1) < UniformAllThresholdsFinite130.positiveMass r.val (s.val + 1) * UniformAllThresholdsFinite130.negativeMass r.val s.val"
+}
