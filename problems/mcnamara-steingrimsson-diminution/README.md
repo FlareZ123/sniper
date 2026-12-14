@@ -81,11 +81,22 @@ is disconnected. This follows from the source's disconnected \((321,321\oplus321
 **Remaining frontier.** A counterexample to Q9.1, if one exists, must have both extreme indecomposable blocks of its upper permutation of length at least three. In particular all \((2,9)\) and \((9,2)\) two-block top families at length eleven are covered analytically, irrespective of any census.
 
 
-## Exact finite extension: balanced two-block tops of length eleven
+## Exact finite theorem: every decomposable upper permutation of length at most eleven
 
-**Computational result (not a universal proof).** Among all top permutations \(\tau=u\oplus v\) of length eleven with \(|u|=5\), \(|v|=6\), and both summands indecomposable, there is no counterexample to Question 9.1 for **any decomposable bottom** \(\sigma\le\tau\) with \(2\le |\sigma|\le8\). There are exactly 71 indecomposable length-five permutations and 461 indecomposable length-six permutations, hence **32,731** tops. Every possible distinct bottom pattern is generated exhaustively (not sampled), with all rank gaps from three to nine checked. Reversing and complementing an entire permutation exchanges the two top blocks and preserves containment, decomposability and interval connectivity; consequently the 6+5 family also passes.
+**Computational theorem (author-level exhaustive, independent audit pending).** The original diminution question has an affirmative answer for **every decomposable upper permutation of length at most eleven**, with every decomposable lower permutation and every rank difference at least three. The source paper reported the full test through length ten; the new increment is exhaustive length eleven.
 
-Reproduction: `python3 sims/balanced_diminution.py 5 6 0 71`. The implementation permits disjoint prefix-block chunks `[start,end)`; runs partitioned the first 71 indecomposable length-five blocks into contiguous chunks, and each chunk returned PASS. Earlier seeded random checks of 500 two-block tops at lengths eleven and twelve were likewise negative, but do **not** certify either complete size.
+The proof splits according to sizes of extreme indecomposable top blocks:
+
+| Upper-top family at length 11 | Number of distinct tops | Disposition |
+|---|---:|---|
+| First or last indecomposable block of length 1 or 2 | Not separately enumerated | Covered at every length by the analytic theorems above. |
+| Exactly two blocks, sizes 3+8, 4+7, 5+6 | 87,279 + 44,811 + 32,731 = 164,821 | Every eligible bottom and rank passes the finite checker. |
+| Reversed two-block sizes 8+3, 7+4, 6+5 | 164,821 | Reverse-complement symmetry exchanges the two blocks. |
+| Three or more blocks, both extreme lengths at least 3 | 53,455 across 57 size compositions | 56 composition classes checked directly; 7+1+3 is symmetric to checked 3+1+7. |
+
+These disjoint families exhaust the decomposable length-eleven tops. The indecomposable counts for lengths 1 through 8 are \(1,1,3,13,71,461,3447,29093\), so all counts follow from finite products. Of the 53,455 three-or-more-block tops, 43,114 were directly checked and the final 10,341 follow by symmetry. Thus the cases with both extreme blocks length at least three total **383,097**, covered by direct checks and symmetry.
+
+**Reproduction:** [balanced_diminution.py](sims/balanced_diminution.py) implements the exact incidence graph; [census_length11.py](sims/census_length11.py) drives all cases and supports chunking. Invoke it with arguments two 3 8 0 3; two 4 7 0 13; two 5 6 0 71; and multi 0 57, respectively. Split large ranges into contiguous chunks if needed. The Python approach was independently reimplemented in optimized local C++ for the full enumeration; several chunks were also replayed directly in Python. Distinct permutations, rather than occurrence multiplicities, are deduplicated after standardization. The claim is a reproducible finite exhaustive computation, **not** a formal proof of program correctness or an unrestricted solution.
 
 ### Why the graph algorithm is exact
 
@@ -93,6 +104,6 @@ For any finite graded interval \([\sigma,\tau]\) of rank \(r\ge3\), construct th
 
 Indeed, every open-interval element lies on a saturated chain from \(\sigma\) to \(\tau\), and therefore connects to a rank-one element and a corank-one element. Every edge in the bipartite graph is realized by a chain from the atom to the coatom within the open interval (the two endpoints may be adjacent when \(r=3\)). Conversely, every comparable pair of open-interval elements is bridged by an atom below the smaller element and a coatom above the larger, providing a path in the bipartite graph. Thus the connected components correspond exactly. The code creates distinct standardized patterns, checks genuine pattern containment at each edge, and tests both required smaller intervals independently.
 
-### Scope and proof obligations
+### Scope and remaining obligations
 
-This census strengthens the published length-ten finite evidence for a substantial, explicitly defined length-eleven family. It neither settles the full length-eleven range nor Question 9.1 in general. Next examine unequal block sizes 4+7, 3+8, 2+9 and tops with three or more blocks; then look for an analytic reduction from disconnected atom–coatom incidence to removable extreme blocks. Source priority and independent code audit remain open. No result is entered in the complete-solution scoreboard.
+The analytic theorem disposes of every top with an extreme block of size at most two, and the complete finite census extends the original paper's \(|\tau|\le10\) check to \(|\tau|\le11\). A hypothetical counterexample must therefore have upper length **at least twelve** and both extreme indecomposable blocks of length **at least three**. The unrestricted original remains open; a structural reduction for longer non-singleton extreme blocks is the main proof obligation. Independent reproduction, nonauthor mathematical reviews, and external novelty assessment are pending. No new complete original solution is counted.
