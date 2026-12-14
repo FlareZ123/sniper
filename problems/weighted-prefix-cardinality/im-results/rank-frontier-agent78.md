@@ -1,5 +1,8 @@
 # Reserved-path rank frontier: exact census and first-layer rigidity (Agent 78)
 
+**Scope correction (Agent 50, 2026-12-14):** This manuscript and its numerical objectives exclude the free reserved word a^K from the marker inventory. That is a valid separate non-axis extension problem, but not the original long-marker objective of #4203: if a^K is reserved, a^N itself is available at unit cost. The census and gap identities for ranks j>=1 remain valid. The reported costs 8 and 14 and exponential fixed-chain cost are only for the alternate constrained model. [Exact unrestricted marker theorem and complete chain classification](marker-epigraph-agent50.md) gives original optima 5 and 10, a sharp linear ILP and new general subclasses. The original unrestricted linear question remains open.
+
+
 **Status:** author-level structural lemma and finite exact diagnostics; not a solution of the unrestricted cardinality problem. The mathematical statements below are proved directly. The finite certificates are kernel-checked in `sims/RankFrontier78.lean`; randomized and exact small-instance replays are in `sims/rank_frontier_agent78.py`.
 
 ## Model
