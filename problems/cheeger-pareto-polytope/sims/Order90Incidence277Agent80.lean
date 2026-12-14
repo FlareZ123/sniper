@@ -59,3 +59,13 @@ theorem labeled_skeleton_count :
 
 #print axioms equality_skeleton_types
 #print axioms labeled_skeleton_count
+
+
+theorem degree_two_ports_zero (r0 r1 r2 : Nat)
+    (h0 : 2 * r0 >= r0 + r1 + r2)
+    (h1 : 2 * r1 >= r0 + r1 + r2)
+    (h2 : 2 * r2 >= r0 + r1 + r2) :
+    r0 + r1 + r2 = 0 := by
+  omega
+
+#print axioms degree_two_ports_zero
