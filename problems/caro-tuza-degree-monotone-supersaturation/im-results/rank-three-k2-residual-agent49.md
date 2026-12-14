@@ -1,6 +1,6 @@
 # Rank-three k=2, small-order boundary
 
-**Status (2026-12-14): OPEN.** Exact minima at (M=13) and (M=14) are not established. A96 proves the canonical (k=2) formula for (M\ge3k+9=15), but the least sufficient cutoff is unknown. The previously advertised M=14 counterexample, 312/364 path-minimum claims, and sharpness conclusion are withdrawn: the construction counts supports rather than distinct paths.
+**Status (2026-12-14): SUPERSEDED BOUNDARY, AUTHOR-LEVEL SOLUTION.** A112's [M≥8 theorem](rank-three-k2-boundary-agent112.md) supplies the lower bounds and equality classification at M=13,14 and all M≥8, pending independent review. The earlier claimed M=14 counterexample, 312/364 path-minimum claims, and sharpness conclusion remain withdrawn: the construction counts supports rather than distinct paths. This note preserves A49's historical calculation.
 
 ## Exact setup
 
@@ -24,7 +24,7 @@ P=2\cdot2\cdot14\cdot13=728.
 ]
 The 364 quantity (2\cdot14\cdot13) counts supporting four-vertex sets, not paths. The old C++ program used a Boolean `found` and stopped after the first path on each support; it has been corrected to count paths modulo reversal.
 
-A two-edge star in the smallest part has (P=2C_1=448), giving an upper bound at (M=14), not a counterexample. No lower bound proving equality is currently available. At (M=13,u=1), the canonical sizes are ((12,13,15)), (C_1=195), and the analogous star gives the upper bound (390); the exact minimum is also open.
+A two-edge star in the smallest part has (P=2C_1=448), giving an upper bound at (M=14), not a counterexample. The later A112 theorem gives the matching lower bound at author level. At (M=13,u=1), the canonical sizes are ((12,13,15)), (C_1=195), and the analogous star gives the upper bound (390); the later A112 theorem gives equality at author level.
 
 ## Provisional scalar reduction
 
@@ -50,11 +50,8 @@ The Lean file `formal/RankThreeSmall49.lean` checks the stated polynomial inequa
 
 These are scalar checks only. The graph-to-offset reduction, all path-incidence multiplicities, and the exceptional residual have not been independently completed. In particular, the scalar arithmetic does not validate the withdrawn M=14 construction or establish an exact minimum.
 
-## Next proof obligations
+## Remaining obligations
 
-1. Determine the exact (P)-minimum at (M=14,u=0,1,2), beginning with a rigorous lower bound matching the canonical star upper bound where possible.
-2. Resolve the (M=13,u=1,d=7) residual and check whether any other small-order structure beats the canonical construction.
-3. Independently validate the graph-to-offset bridge and all path multiplicities before promoting the provisional (t\le3) reduction.
-4. Only then state whether (M=15) is sharp for (k=2).
+Independently review A112's replacement incidence/support reduction and signed-core census. Determine the least sufficient uniform cutoff at M=6,7 (M=5,u=2 has the known obstruction). The earlier polynomial checks above remain provisional on their own and are not needed by A112's independent finite reduction.
 
 No complete new original-problem solution is claimed.
