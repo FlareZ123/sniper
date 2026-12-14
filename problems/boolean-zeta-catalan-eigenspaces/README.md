@@ -18,6 +18,10 @@ The [odd spectral companion](results/odd-spectral-structure-agent60.md) proves t
 
 These are partial advances on Q1/Q3 and receive no additional complete-question count. Exact diagnostics are [even](sims/check_even_spectral_structure.py), [odd](sims/check_odd_spectral_structure.py), and [negative reversal](sims/check_odd_negative_three.py); the last checks all determinant identities and modular ranks for odd m≤23.
 
+## Divisibility relation graphs: arbitrary exponent types
+
+[Director's arbitrary-chain theorem](im-results/divisor-chain-inertia-director.md) extends Agent60's squarefree -2 multiplicity to every factorization type N=product p_i^{a_i}. With m_i=a_i+2, the multiplicity counts nonidentity m_i-th roots whose product is (-1)^{k+1}; an exact inclusion-exclusion formula over least common multiples, full inertia relative to -2, and the nonsingular determinant follow. The [exact rational checker](sims/check_divisor_chain_inertia_director.py) passes 73 literal comparability matrices. This proves a new arbitrary-exponent companion at author level, reproduces the squarefree pattern in Merzel–Mináč–Nguyen–Tân (2025) Table 1/Remark 3.8 with A60 credited, and does not resolve Mare Q1/Q3. Independent review and external priority pending; no new original count.
+
 ## Exact inertia, derivative and the remaining small form
 
 The [inertia theorem](results/exact-inertia-agent60.md) gives every positive, negative and zero eigenvalue count for M_n in both parities, using a common congruence to a rotation tensor. It also proves that the two odd symmetric-power reversal blocks have identical inertia. The [derivative theorem](results/odd-derivative-at-one-agent60.md) proves h_m'(1)=−2^(d−2q)m! for every odd m, with d=(m+1)/2 and q=floor((m+3)/6). Its [exact checker](sims/check_odd_derivative_at_one.py) passes odd m≤23.
