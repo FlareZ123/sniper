@@ -84,7 +84,7 @@ This is a constructive characterization in terms of compatible finite witnesses.
 - [Finite exhaustive checker](im-results/verify_cmachine.py): enumerates all machine states for \\(n=6\\), verifies that exactly 628 of the 720 permutations are generated, and checks that the four false positives of the independent local-tail test include 426135.
 - [Compatibility checker](im-results/verify_compatibility.py): compares the compatible-witness criterion against direct machine-state BFS for five finitely based container classes, for all lengths through 6 (and through 7 for \\(\\operatorname{Av}(12)\\)); every tested class/length pair agrees.
 - [Lean finite certificate](im-results/CMachineLocal.lean): kernel-checks the exact witness-container lists and the incompatible residual-order constraints for the displayed counterexample.
-- [Lean order-invariant lemmas](im-results/CMachineOrderInvariant.lean): kernel-checks that inserting or deleting entries outside a selected set preserves the relative order induced on that set. This is the invariant used in the compatibility condition.
+- [Lean order-invariant lemmas](im-results/CMachineOrderInvariant.lean): kernel-checks that inserting or deleting entries outside a selected set preserves the relative order induced on that set. This is the invariant used in the compatibility condition. The finite witness enumeration is axiom-free; the generic projection lemmas report only Lean's standard `propext`, `Classical.choice`, and `Quot.sound` dependencies.
 
 The finite computation is corroboration for this instance, not a proof of the general compatibility theorem. The Lean file formalizes the finite witness enumeration, not the general machine theorem.
 
