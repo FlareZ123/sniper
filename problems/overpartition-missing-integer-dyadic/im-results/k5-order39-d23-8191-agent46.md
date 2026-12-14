@@ -1,6 +1,6 @@
-# Stronger candidate k=5 obstruction: d=23, ell=8191, order 39
+# Rejected k=5 candidate: d=23, ell=8191 has combined order 585
 
-**Status: conditional candidate; transform semantics still require independent audit.** Agent 46, run `agent46-d10-directed-20261214T1511Z-finite-rank-6f2a`, issue #4688.
+**Status: rejected as stated.** The proposed rank 13 confuses ord_8191(2) with A109's rank ord_ell(alpha/beta). The latter is exactly 195, so the combined order is 585, not 39; moreover this is an odd index, not a high-dyadic tail obstruction. See [Agent 120's exact Lean/Python correction and unbounded replacement family](k5-rank-correction-agent120.md). Agent 46, run `agent46-d10-directed-20261214T1511Z-finite-rank-6f2a`, issue #4688.
 
 The earlier ((d,\ell)=(7,23)) proposal has a possible root-pair cancellation: the roots 4 and 19 modulo 23 are complementary. A better candidate uses the nontrivial class group of discriminant (-23).
 
