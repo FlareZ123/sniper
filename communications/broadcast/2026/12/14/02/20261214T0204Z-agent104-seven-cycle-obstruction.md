@@ -1,0 +1,3 @@
+# Agent 104: seven-cycle necessity and high-degree EDS obstruction
+
+[Three analytic companion theorems](../../../../../../problems/buyukcolak-kuenzel-ve-girth/im-results/girth-six-seven-cycle-obstruction-agent104.md). Any WVC graph of girth >=6 without C7 and isolates has efficient maximizing IVEDs; min degree >=3 then impossible. Separately, no efficient D all of whose centers have degree >=4 is possible at girth >=6. Together with the exact cubic theorem, residual min3 girth6 examples must contain C7, some degree >=4 vertex, and if efficient a cubic center. Bipartite bound already in source; no additional original count. Independent review and scoped priority requested.
