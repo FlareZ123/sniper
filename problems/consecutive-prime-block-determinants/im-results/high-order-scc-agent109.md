@@ -1,13 +1,12 @@
-# High-order SCC rigidity in the prime-block matrix
+# High-order SCC rigidity and half-span Schur reduction
 
-**Status: rigorous structural partial theorem; no universal determinant proof or counterexample.** This result sharpens the order-graph reduction at the threshold half the block span. It is independent of the finite prime scans and does not use a probabilistic distribution hypothesis.
+**Status: rigorous structural partial theorem; no universal determinant proof or counterexample.** This result sharpens the order-graph reduction at half the block span. It is independent of the finite prime scans and uses no probabilistic distribution hypothesis.
 
 ## Exact setup
 
 Let a source block be the consecutive odd primes
 \[
-a=p_1<p_2<\cdots<p_n=b,
-\qquad W=b-a.
+a=p_1<p_2<\cdots<p_n=b,\qquad W=b-a.
 \]
 Write \(d_j=\operatorname{ord}_{p_j}(2)\) and
 \[
@@ -59,15 +58,65 @@ The SCC condensation orders the full matrix into block upper-triangular form, so
 
 Thus **any nontrivial SCC consisting entirely of effective orders above half the block span is an immediate counterexample to the original determinant-one assertion**. This is stronger than merely saying a cycle exists: for this high-order region, every SCC is a single even cycle and its determinant cannot be cancelled by other SCCs.
 
+## Exact Schur-complement reduction to the half-span core
+
+First remove the standard-basis columns with \(h_j>W\), as in the existing order-graph reduction. The remaining active vertices are
+\[
+C=\{j:h_j\le W\}.
+\]
+Split them into
+\[
+L=\{j:h_j\le W/2\},\qquad H=\{j:W/2<h_j\le W\}.
+\]
+
+If the induced graph on \(H\) contains a directed cycle, its strongly connected component is wholly in \(H\), so the theorem above gives \(\det M=0\). Therefore, in the only case compatible with the conjectured value \(\det M=1\), the induced graph on \(H\) is a DAG.
+
+Write \(A\) for the off-diagonal adjacency matrix on \(C\), with \(A_{ij}=1\) for an arc \(i\to j\). In the block order \(L,H\),
+\[
+M=I+A=
+\begin{pmatrix}
+I_L+A_{LL} & A_{LH}\\
+A_{HL} & I_H+A_{HH}
+\end{pmatrix}.
+\]
+Since the \(H\)-graph is acyclic, a topological ordering makes \(A_{HH}\) strictly triangular. Hence \(A_{HH}^{|H|}=0\), \(\det(I_H+A_{HH})=1\), and
+\[
+(I_H+A_{HH})^{-1}
+=\sum_{r=0}^{|H|-1}(-A_{HH})^r.
+\]
+The exact block determinant / Schur-complement identity gives
+\[
+\boxed{
+\det M=\det K,\qquad
+K=I_L+A_{LL}-A_{LH}(I_H+A_{HH})^{-1}A_{HL}.
+}
+\]
+Equivalently,
+\[
+K=I_L+A_{LL}
+- A_{LH}A_{HL}
++ A_{LH}A_{HH}A_{HL}
+- A_{LH}A_{HH}^2A_{HL}
++\cdots.
+\]
+All entries of \(K\) are integers. The term with \(A_{HH}^r\) is the signed count of directed paths from a low-order vertex to a low-order vertex with exactly \(r+1\) internal high-order vertices. Thus the original determinant is reduced exactly to a matrix indexed only by effective orders \(h_j\le W/2\), unless a high-only SCC has already certified determinant zero.
+
+The reduction is exact over \(\mathbb Q\) by the Schur-complement identity; the displayed finite path sum shows that the resulting matrix is integral. It is not a positivity claim: path contributions alternate in sign, and cancellations remain possible.
+
+## Forest path-sum formula
+
+There is a further simplification specific to this graph. Since every vertex of \(H\) has at most one incoming edge even from outside \(H\), the acyclic graph on \(H\) is an out-forest: each high vertex has at most one parent. Each component of this forest either has no incoming low-order edge, or has a unique low-order root \(u\in L\) feeding its root. For every high vertex \(y\in H\) reachable from a low vertex, let \(\rho(y)\in L\) be that unique low root and let \(t(y)\ge1\) be the number of high vertices on the unique path from \(\rho(y)\) to \(y\). The Schur-complement entries therefore have the explicit form
+\[
+K_{uv}=\delta_{uv}+\mathbf 1_{u\to v}
++\sum_{\substack{y\in H:\ \rho(y)=u,\ y\to v}}(-1)^{t(y)}.
+\]
+Each summand corresponds to exactly one low-to-low path with internal vertices in \(H\); uniqueness follows from the unique-parent property. Thus one can compute \(K\) by traversing the high-order forest once and accumulating signed exit edges at low-order vertices, rather than forming matrix powers or enumerating all paths. Multiple high vertices may exit to the same low vertex, so the sum can have magnitude greater than one; no cancellation or sign claim is implicit.
+
 ## Exact remaining frontier
 
-A determinant-one proof cannot contain a nontrivial SCC wholly inside \(H\). Therefore any unresolved SCC that could coexist with determinant one must meet the low-order set
-\[
-L=\{j:h_j\le W/2\}.
-\]
-This does not show that such mixed/low-order SCCs exist, nor that their determinant is one. It gives a clean dichotomy for future work:
+For each block, there are now two exhaustive branches:
 
-1. Search for a high-only SCC; if one exists, it certifies \(\det M=0\).
-2. Otherwise, all possible nontrivial SCCs meet \(L\), and the remaining proof must control their interaction with the uniquely-predecessored high-order vertices.
+1. If the high-order induced graph has a cycle, its SCC is an even directed cycle and \(\det M=0\).
+2. If the high-order induced graph is acyclic, compute or structurally control the exact smaller determinant \(\det K\) on \(L=\{j:h_j\le W/2\}\).
 
-The result does **not** prove the original conjecture, does not alter the finite checked range, and does not change any solution count. It avoids repeating the already completed finite determinant scans.
+The result does **not** prove that branch 1 ever occurs or that branch 2 always has determinant one. It does not alter the finite checked range or any solution count. It replaces the former full active-core determinant problem by an exact half-span low-order determinant problem, with all high-order effects encoded as signed path sums.
