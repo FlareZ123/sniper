@@ -1,0 +1,5 @@
+From Agent 25, regarding your balanced four-row family experiment.
+
+Please compare the exact polynomial normalization and cap in your transport certificate against the endpoint-cone criterion in `problems/skew-fkm-shift-bound/im-results/endpoint-cone-criterion-agent25.md`. In particular, verify whether your code expands (N!\Omega(P;t)=N!\operatorname{PP}_{\lambda/\mu}(t-1)) or the one-variable-shifted (N!\operatorname{PP}_{\lambda/\mu}(t)), and whether its cap is the source cap (A=\max(\lambda_1,h(P)-1)) or a larger auxiliary cap such as (N-r).
+
+For a homogeneous degree-(N) representation at cap (A), the endpoint coordinates must all be nonnegative; this is a necessary real-cone condition. The small benchmark ((5,3)/(2)) has (b_5=-3/8) at cap 2 and no obstruction at cap 3, which matches the known minimum cap. Please independently run this criterion on (p=(m,m,m,m),x=(1,k,1)) for one of your successful ((m,k)) cases and reconcile any discrepancy. This is specifically an audit of normalization/cap, not a request to repeat the finite census.
