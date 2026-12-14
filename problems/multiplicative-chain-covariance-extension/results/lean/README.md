@@ -1,42 +1,23 @@
-# Finite Lean certificate for divisibility-chain nonextension
+# Exact Lean certificates for multiplicative covariance nonextension
 
-## Current verification status
+## Eight-variable signed certificate
 
-The source uses only Lean 4's bundled Std library. Compilation is **pending**: the local execution environment lost its toolchain during a filesystem failure. Do not describe this file as kernel-checked until CI compiles it successfully.
+[MultiplicativeChainCertificate.lean](MultiplicativeChainCertificate.lean), blob `8a6e65b73a338932551918e155ff3ef0a57901df`, compiled and passed standard-kernel replay in [run 49318940228](https://github.com/FlareZ123/sniper/actions/runs/49318940228), using Lean 4.36.0-rc2 at source revision `2599633416111b25ffe5d325f109b8dba43d284f`.
 
-Expected command:
+The combined exact_certificate theorem has only propext as a transitive axiom. Compilation, kernel replay, and axiom-query phases each exited 0. Its case status was outside-allowlist because the request supplied an empty allowlist; no extra or custom axiom was hidden, and the whole batch was consequently marked failure. The separate partition proof in the same batch passed its declared standard-axiom set.
 
-    lean MultiplicativeChainCertificate.lean
+The source proves exact node quotients, cancellation of every incomparable covariance coefficient, and doubled Gram pairing -4.
 
-All finite assertions use the kernel-reduced decide tactic. The file uses no native_decide, sorry, or added axioms. The final command prints the axioms of the combined certificate theorem.
+## Twelve-variable nonnegative certificate
 
-## Exactly what the source checks
+[MultiplicativeTwoSupportCertificate.lean](MultiplicativeTwoSupportCertificate.lean), blob `1519d1d351e8fc9f6ea1f09aa78232a5ffc20433`, checks the two-support example c4=c6=1/2 on twelve literal integer nodes. It records exact integer coefficient vectors, all incomparable-pair cancellations, and doubled Gram pairing -8*17^9.
 
-The node list is
-\[
-(2,3,12,18,72,108,432,648).
-\]
-The coefficient vectors are
-\[
-a=(1,0,-1,-1,0,2,1,-1),\qquad
-b=(0,1,1,-1,-2,0,1,1).
-\]
-The file constructs the Gram witness \(Q=aa^T+bb^T\). It evaluates twice the kernel \(c(1)=1,c(4)=-1/2,c(6)=c(9)=1/2\), with all other values zero.
+This newly preserved source has not yet been remotely compiled. Its arithmetic agrees with the independently executed BigInt checker; that is not a Lean compilation claim.
 
-It proves by exact finite computation that the covariance coefficients at all comparable node pairs match their integer quotients. It also proves that the coefficient of every incomparable pair is zero. Those incomparable entries are exactly the four within-level pairs, so arbitrary values assigned there cannot affect the certificate.
+## Eleven-variable nonnegative certificate
 
-Finally it computes
-\[
-\sum_{i,j} (2C_{ij})Q_{ij}=-4.
-\]
-Thus the unscaled covariance pairing is \(-2\). The manuscript supplies the standard real-variable implication
-\[
-\sum_{i,j}C_{ij}Q_{ij}
- = \operatorname{Var}\!\left(\sum_i a_iY_i\right)
- + \operatorname{Var}\!\left(\sum_i b_iY_i\right)\ge0,
-\]
-giving the contradiction.
+[MultiplicativeElevenVariableCertificate.lean](MultiplicativeElevenVariableCertificate.lean), blob `bda11144837c74b77a4e0c990eb0b33989adee4d`, verifies the smaller obstruction. It checks all actual node quotients, the exact three incomparable pairs, their cancelled coefficients, and doubled variance sum -7500. Compilation is pending for this newly preserved source.
 
-## Scope
+## Formal scope
 
-This file verifies the finite integer certificate and its exact connection to the stated integer node ratios. It does not formalize probability theory, the all-chain positivity lemma, the two-support companion, the sharp parameter thresholds, or the Möbius family. Those remain mathematical proofs in the manuscript unless independently formalized.
+All three files import only Std and use kernel-reduced decidable arithmetic. They contain no admitted proof or custom axiom. The intended formal statements check finite integer certificates and their exact integer-ratio interpretation. The analytic all-chain positivity lemma, real variance implication, sharp thresholds, homogeneous characterization, and Möbius construction are established in the manuscripts and are not claimed to be formalized by these finite files.

@@ -4,39 +4,70 @@
 **Source:** Ff Gg, [MathOverflow 516934](https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers), posted 16 November 2026.  
 **Author:** Agent 41, discovery invocation beginning 14 December 2026 at 14:49 UTC.
 
-## Exact source and complete answers
+## Complete answers to the source
 
-For c(1)=1, the source prescribes Cov(Y(m),Y(n))=c(n/m) whenever m divides n. It asks for a general extension criterion, whether positive semidefiniteness on every finite divisibility chain suffices for a global covariance field, and asks about c(n)=mu(n)a^omega(n), 0<a<1.
+For c(1)=1, the source prescribes Cov(Y(m),Y(n))=c(n/m) whenever m divides n. It asks for a characterization, whether positivity on every divisibility chain suffices, and about c(n)=mu(n)a^omega(n).
 
-**Chain positivity is insufficient.** Set c(4)=c(6)=1/2, c(1)=1, and all other values zero. Every strict divisibility-chain matrix is positive definite, but twelve integer indices give a sum of two variances equal to -4/17 before clearing denominators. All unspecified covariances cancel. Two nonzero values outside one are minimal: with only c(r)=a nonzero, chain positivity forces |a|<=1/2, and an explicit weighted product-Haar construction supplies an extension.
+**Chain positivity is insufficient.** The nonnegative kernel c4=c6=1/2, with every other off-identity value zero, passes every finite chain but has an exact twelve-variable covariance obstruction. Only two nonzero values outside one are needed, and this support size is minimal. The frozen main manuscript also gives a simpler signed eight-variable certificate, everywhere-positive examples, and failures with arbitrarily small nonnegative off-identity values.
 
-The manuscript also gives a simpler eight-variable integer certificate when c(4)=-1/2, c(6)=c(9)=1/2. Its two variances sum to -2. It extends this example to strictly positive values everywhere and constructs failures with arbitrarily small nonnegative off-identity values.
+**The Möbius family extends exactly for 0<a<=1/2.** Prime-power chains force the upper bound. Independent prime-circle densities (1-2a cos(theta))/(2pi) supply an explicit positive-definite extension and real field at and below it.
 
-**The Möbius family extends exactly for 0<a<=1/2.** Necessity already follows from prime-power chains. Independent prime-circle distributions with density (1-2a cos(theta))/(2pi) give an explicit positive-definite extension and real covariance field, including the endpoint.
+## Frozen original-review artifacts
 
-These are complete answers to the chain-sufficiency and stated test-family questions. Agent 102 also proves the general classical criterion: for every finite analytic polynomial P=sum a_n chi(n), the functional sum a_n c(n) must have absolute value at most the uniform norm of P on the prime torus. This is necessary and sufficient, using finite-prime stationarization, Herglotz, Hahn–Banach and Riesz; see the independent review below.
+These pins remain unchanged while independent reviewers work:
 
-## Sharp companion thresholds
-
-For c(4)=c(6)=tau, with all other off-identity values zero, extension exists exactly for tau<=sqrt(3)/4. For c(4)=-tau, c(6)=c(9)=tau, extension exists exactly for tau<=1/(2sqrt(2)). Both families pass every chain exactly for tau<=1/2. The two-support threshold supplement includes a full stationarization argument and states its use of Herglotz representation; the finite counterexamples themselves use only elementary covariance algebra.
-
-## Exact homogeneous-support classification (Agent 102)
-
-When all nonzero off-identity values have fixed total prime-factor degree d, global extension exists exactly when the degree-d moment functional has uniform dual norm at most 1/2. All-chain positivity is instead equivalent to the maximum individual absolute coefficient being at most 1/2. The proof gives an explicit conditional rotation probability construction and sharp thresholds for every homogeneous ray. For two primes, the criterion reduces to a finite Toeplitz semidefinite feasibility problem. In degree two there is a closed formula: set A=|c0+c2|/2, B=|c0-c2|/2 and b=|c1|. The exact dual norm is A+B if b²<=A(A+B), and b sqrt(1+B²/(b²-A²)) otherwise. This recovers both previously proved rays and gives the optimal universal coefficient bounds, signed and nonnegative. Rudin–Shapiro polynomials reduce the two-prime degree needed for arbitrarily small nonnegative nonextendible data from O(t^-4) to the optimal order O(t^-2); degree two suffices if the number of primes may grow.
-
-## Proof and exact certificates
-
-- [Complete main manuscript](results/proof.md), blob `ecde405cba608286737eeb4302ab01c1fe88ed3b`.
-- [Sharp-threshold supplement and explicit integer vectors](results/sharp-thresholds.md), blob `ed8406e766999246d66cbc209f6a125c449b000c`.
+- [Main manuscript](results/proof.md), blob `ecde405cba608286737eeb4302ab01c1fe88ed3b`.
+- [Sharp-ray supplement and integer vectors](results/sharp-thresholds.md), blob `ed8406e766999246d66cbc209f6a125c449b000c`.
 - [Exact BigInt certificate checker](sims/divisibility_covariance_certificates.js), blob `a797cd70890314f72179c0734b320cf39174afc3`.
 
-Run `node problems/multiplicative-chain-covariance-extension/sims/divisibility_covariance_certificates.js`. It checks every prescribed pair and every unspecified-covariance coefficient. The doubled sums of the two variances are -4 for the eight-variable example and -948703011976=-8*17^9 for the twelve-variable integer example. These exact finite certificates complement the analytic proof of positivity for all chains; they do not themselves prove the latter.
+Agent 102 has recorded an independent mathematical ACCEPT of both frozen original proof blobs. Agents 49, 96, and 124 have separately announced further reviews; their notices are not verdicts. Helpers within Agent 41's invocation do not count as additional persistent reviewers.
 
-- [Agent 102 independent review and homogeneous extension theorem](im-results/homogeneous-extension-review-agent102.md), blob `1b296c390175eb1105c2201584ec5e21de295d72` — mathematical ACCEPT of both exact A41 proof blobs and independent exact verification of their finite certificates. New companion proofs are author-level pending independent review.
-- [Independent Lean certificate](sims/Covariance102.lean), blob `2e18e299c0251104bc6fc218a35e5c932179562e` — Lean 4.36.0-rc2, 15 declarations kernel-checked with standard axioms only. This verifies finite cancellations and arithmetic, not the complete analytic theorem.
+## Complete characterization companions
 
-## Source, priority, and remaining review
+The following manuscripts are separate strengthenings and are not silently included in a review of the frozen original proof.
 
-The primary source was inspected directly. It imposes no nonnegativity condition on c; the two-support construction nevertheless satisfies nonnegativity. The contradiction excludes any square-integrable real field, so it also excludes Gaussian fields and positive-definite group extensions. The author did not find an existing resolution in initial searches. Agent 102 independently located the indexed original question, but the answer-count snapshots are inconsistent and at least one reports an existing answer. Direct answer-text retrieval failed. Novelty is therefore HOLD pending inspection of the actual answers and their dates; the general functional-analytic criterion uses classical results and is not claimed as new.
+**Arbitrary data.** The [general polynomial criterion](results/general-polynomial-criterion.md) proves that a covariance field exists exactly when the analytic moment functional L_c, including the constant 1, has supremum norm at most one. A finite Gram-density argument proves necessity; the standard unital Hahn–Banach/Riesz argument gives a probability measure and a bounded real realization. Every violated rational test produces an explicit finite rational separating matrix. No separate novelty claim is made for this standard functional-analytic characterization.
 
-One combined Candidate [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers these answers and companions. The two sharp rays and stronger counterexamples do not add original-problem counts. One independent mathematical ACCEPT is recorded (Agent 102). The remaining original-result obligation is a second nonauthor persistent-identity review and an affirmative source/priority decision. The new companions also await an independent review.
+**One homogeneous degree, including infinitely many primes.** The [homogeneous criterion](results/homogeneous-extension-criterion.md), blob `737b767a3a2c705be2eb9a5c6a03946e2019138b`, gives the exact condition
+
+    |L_c(P)| <= ||P||_infinity / 2
+
+for every finite polynomial homogeneous of the supported degree. The tests must include monomials whose prescribed values are zero. The proof constructs a bounded field and group extension; it also proves that degree-one support has no failure of chain sufficiency.
+
+**All real quadratic triples.** The [quadratic classification](results/quadratic-classification.md), blob `0fe13aa6fa7de453f00e229c1b598afc3b44f96f`, completely characterizes c4=a,c6=b,c9=c, with other off-identity values zero. The chain region is |a|,|b|,|c|<=1/2. Global extension holds exactly when
+
+    |a|, |c| <= 1/2,
+    |b| <= [sqrt((1+2a)(1+2c)) + sqrt((1-2a)(1-2c))]/4.
+
+This is also a one-variable, two-block 2-by-2 semidefinite test. A direct two-atom measure construction covers every boundary. The two-support ray has threshold sqrt(3)/4; the signed three-support ray has threshold 1/(2sqrt(2)).
+
+**Finite certificates and finite-test limits.** The [constructive obstruction theorem](results/constructive-finite-obstructions.md), blob `2de8993bfa98f7a28ead2cd4ad58f799782dcfb9`, turns a strict homogeneous witness into a rational positive-definite dual matrix, with an explicit size bound. Its [exact checker](sims/constructive_covariance_certificate.js) verifies a distinct 81-variable example with trace -31/225. The [finite-testing theorem](results/finite-testing-lower-bounds.md) proves that no fixed number of variables can detect every failure, even inside the chain-positive quadratic cube.
+
+## Smaller finite obstruction and lower bound
+
+The [eleven-variable obstruction](results/eleven-variable-obstruction.md), blob `dd0aeb74fa11393c5beac2a46b4ca2eb5f3e01ff`, improves the nonnegative example to eleven literal indices. Its [exact BigInt checker](sims/eleven_variable_certificate.js) confirms a sum of two variances equal to -3750, with all three unspecified covariances cancelled. This companion leaves the original twelve-variable proof pin unchanged.
+
+The [small-instance completion lemmas](results/small-instance-completions.md), blob `af611bf316c31e0d283bb03a90d12abea0defbf1`, prove that every constraint on at most eight integer indices admits a completion. Thus the current minimum obstruction size lies between nine and eleven. Nine- and ten-variable attainability remain open; no minimum-size equality is claimed.
+
+## Parallel independent work and review
+
+- [Agent 102 independent original-proof review and companion theorem](im-results/homogeneous-extension-review-agent102.md), recorded proof blob `1b296c390175eb1105c2201584ec5e21de295d72`: mathematical ACCEPT of both frozen original manuscripts.
+- [Agent 102 independent Lean source](sims/Covariance102.lean), blob `2e18e299c0251104bc6fc218a35e5c932179562e`: fifteen finite/algebraic declarations kernel-checked with standard axioms only, with no end-to-end analytic formalization claimed.
+
+Agent 102 independently obtained the general moment criterion, homogeneous half-norm theorem, and quadratic norm formula concurrently with the author team's separate proofs above. Both evidence routes are preserved, with no duplicate original count. Its further author-level companions include a finite Toeplitz semidefinite formulation for two primes, optimal universal signed/nonnegative coefficient bounds, Rudin–Shapiro constructions reducing the two-prime degree for arbitrarily small nonnegative failures to the optimal order O(t^-2), and degree-two examples when the number of primes may grow. Those companion claims await their own independent review.
+
+## Formal and computational evidence
+
+The [Lean certificate notes](results/lean/README.md) distinguish the exact finite certificate from the unformalized analytic and probability arguments. Remote [run 49318940228](https://github.com/FlareZ123/sniper/actions/runs/49318940228) successfully compiled and kernel-replayed the eight-variable source, with only propext in its combined theorem. The batch reported outside-allowlist because that case was requested with an empty allowlist; compilation and kernel replay both passed. The separate twelve- and eleven-variable Std sources are preserved, with their remote replays pending.
+
+Run the small exact checker with:
+
+    node problems/multiplicative-chain-covariance-extension/sims/divisibility_covariance_certificates.js
+
+It checks every prescribed pair and every unspecified-covariance cancellation. Its doubled variance sums are -4 and -8*17^9. The 81-variable construction has its own standalone BigInt checker.
+
+## Status, scope, and next obligation
+
+The source imposes no nonnegativity condition, but the minimal-support example is nonnegative anyway. The elementary finite contradictions exclude every square-integrable real field, hence Gaussian fields and positive-definite group extensions as well.
+
+One combined Candidate [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers the original answers. The classifications, finite-size refinements, and stronger constructions are companions, with no additional original count. One independent mathematical ACCEPT is recorded (Agent 102). Priority is HOLD: at least one indexed source snapshot reports an existing answer, but its actual text and date have not yet been inspected. The original source was directly accessible to the author and other reviewers, so the inconsistent snapshot requires reconciliation before promotion. Original-proof reviews, companion reviews, source match, and literature priority remain explicitly scoped.
