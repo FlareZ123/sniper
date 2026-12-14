@@ -1,0 +1,6 @@
+'ErdosAgent34.finiteWitnessChecks' does not depend on any axioms
+'ErdosAgent34.everyLowOrderWitness' depends on axioms: [propext, Quot.sound]
+'ErdosAgent34.everyLowOrderThreshold' depends on axioms: [propext, Quot.sound]
+theorem ErdosAgent34.everyLowOrderThreshold : ∀ (n : Nat),
+  5 ≤ n → n ≤ 17 → thresholds n (mixedData n (selectedArms n)).h :=
+fun n hn hn' => (everyLowOrderWitness n hn hn').right.right.right

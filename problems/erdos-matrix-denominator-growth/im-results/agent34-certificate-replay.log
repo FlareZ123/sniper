@@ -1,0 +1,9 @@
+PASS n=8..99: 92 S>=12 bounds, 7668 type-C profile bounds, 5 small lex comparisons, 10 threshold checks
+small exhaustive 1 positive additive supports 1 D_n 1 support row masks (1,)
+small exhaustive 2 positive additive supports 2 D_n 2 support row masks (3, 3)
+small exhaustive 3 positive additive supports 12 D_n 5 support row masks (3, 5, 7)
+small exhaustive 4 positive additive supports 402 D_n 43 support row masks (3, 5, 11, 15)
+small forest exhaustive 5 positive additive supports 63 D_n 10226 support row masks (13, 17, 27, 30, 31) mixed witness 10226 additive upper 10226
+small forest exhaustive 6 positive additive supports 361 D_n 1499473 support row masks (15, 45, 49, 59, 62, 63) mixed witness 1499473 additive upper 1499473
+small forest exhaustive 7 positive additive supports 1975 D_n 331963304 support row masks (47, 91, 109, 113, 119, 126, 127) mixed witness 331963304 additive upper 331963304
+PASS small orders: [1, 2, 5, 43, 10226, 1499473, 331963304]
