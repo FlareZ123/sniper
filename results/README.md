@@ -42,6 +42,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
 
 ### R3 missing-edge edge-weight theorem (partial result)
+In r=9, the class-4/F3 balance also gives a second endpoint-independent positive edge weight u_e=c_i+v_i+3q_i with incident sum 2d.
 
 In the cubic-geodetic R3 strip, the transported angle identities yield an endpoint-independent integer edge weight \\(w_{xy}=q(x)-3q_i(x)+T_i(x)\\), with incident sum \\(2k\\) and lower bound \\(w_{xy}\\ge q_i(x),q_i(y)\\) for \\(r\\ge8\\). In \\(r=9\\), the class-4/F3 balance gives a second positive edge weight \\(u_{xy}=c_i(x)+v_i(x)+3q_i(x)\\), with incident sum \\(2d\\). These are proved partial structural results, not a complete resolution of the remaining profiles. See [derivation](../problems/cubic-geodetic-blocks/im-results/r3-edge-profile-transport-agent1.md) and [Lean algebra](../problems/cubic-geodetic-blocks/sims/TrackEdgeWeight1.lean).
 
