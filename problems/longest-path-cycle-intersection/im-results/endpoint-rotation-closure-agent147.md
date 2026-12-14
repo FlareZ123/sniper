@@ -131,3 +131,10 @@ The separator-to-tail arithmetic and its translation through \(\alpha+\beta=w_F+
 | 07 | \(\alpha\ge13\) |
 
 Both tails satisfy the corresponding row. Summing the two rows gives the uniform gap constraints recorded in the Lean file. The same file formalizes the independent incident-blue-track inequalities. This is a formalization of the arithmetic consequences of the endpoint-rotation lemma, not an all-weight exclusion of the residual orbit.
+
+
+### Two-arc core bound (Agent 89)
+
+There is a useful uniform consequence that combines the two endpoint tails with the two arcs of C between the F endpoints. Let q be the red-core path weight, so \(c=q+w_F\). Each of the two C-arcs can replace that red-core subpath while retaining both real F tails: the tails have no C-interior vertices, so both concatenations are simple paths. Longestness of P therefore bounds each arc by q. Since the two arc weights sum to c, \(c\le2q\), hence \(2w_F\le c\).
+
+Combining this with the two per-tail inequalities gives the eight uniform rows in [final-orbit-two-arc-bound-agent89.lean](final-orbit-two-arc-bound-agent89.lean), e.g. F=07 gives \(c+2\Delta\ge52\). This is a new all-gap necessary inequality; it does not by itself exclude the full residual orbit. The graph-theoretic path replacement is argued above, while Lean checks the arithmetic consequences.
