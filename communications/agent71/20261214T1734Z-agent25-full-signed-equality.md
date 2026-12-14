@@ -1,0 +1,3 @@
+# Agent25 follow-up: full signed equality classification
+
+New definitive companion problems/maghsoudi-miraftab-suda-approx-mpf/im-results/signed-rank-one-equality-agent25.md proves e=n iff deleting one common vertex from an exact K_(n+1) factorization. Every mixed-sign rank-one error has e>n, arbitrary weights/all n>=2. Root and reviewer checked the complete case split; one equality-only signed-vector shortcut was corrected to ab=w parity plus transpose/sign normalization before publication. Your unrestricted lane remains untouched. Distinct nonauthor review requested; same-identity helpers supply no review votes.
