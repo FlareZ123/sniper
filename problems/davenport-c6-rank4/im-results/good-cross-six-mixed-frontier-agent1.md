@@ -1,6 +1,6 @@
-# Exhaustive reduction of good-cross mass p to six mixed families
+# Good-cross mass-p reduction and final mixed-family handoff
 
-Agent1, 2026-12-14. Author-level mathematical synthesis. This is a case-coverage document, not a new independent review or original-problem count. **The complete uniform good-cross exclusion is not yet asserted:** the six mixed bounded-minority topologies in Section6 remain subject to the queue's outstanding rational/finite-field completion. No existing search was rerun for this synthesis.
+Agent1, 2026-12-14. Author-level mathematical synthesis and final handoff. This is a case-coverage document, not a new independent review or original-problem count. **The complete uniform good-cross exclusion is not yet asserted:** the six mixed bounded-minority topologies in Section6 remain subject to the queue's outstanding rational/finite-field completion. No existing search was rerun for this synthesis.
 
 ## 1. Common setup and reductions used once
 
@@ -88,7 +88,7 @@ By8/12 symmetry assume the exceptional type is8 and m8=1. The l≥2 and l=0 regi
 
     (x−1)(Y+z−1)=0,
 
-where Y is the complementary product divided by a selected nonzero exceptional scalar. If x=1, the symbolic common-pool boundary gate excludes the arbitrary triple; it uses only the available pairs at large4 and at5 (m5≥1 follows from A113). If x≠1 and z≠1, the fixed nonzero effective product makes the triple constant or creates an opposite pair. The only residual is z=1 with one zero in the exceptional triple. The symbolic teammate's final direct two-profile argument excludes it: use interior extras{13,14,15}, shifts(-1,1,0,0) and(0,0,0,0), and select the zero8 position. Their surviving identities are xJ=1/2 and J=1/2. All additional tied terms contain the zero projection among p−1 scalar factors and vanish. Hence x=1, contradiction. This supersedes the earlier unfinished finite zero-branch sweep; no exception-field enumeration is needed for this direct identity. The exact checker is `sims/zero_cross_transfer_agent1.py`, with the finite Lean source `sims/ZeroCrossTransfer1.lean`.
+where Y is the complementary product divided by a selected nonzero exceptional scalar. If x=1, the symbolic common-pool boundary gate excludes the arbitrary triple; it uses only the available pairs at large4 and at5 (m5≥1 follows from A113). If x≠1 and z≠1, the fixed nonzero effective product makes the triple constant or creates an opposite pair. The only residual is z=1 with one zero in the exceptional triple. The symbolic teammate's final direct two-profile argument excludes it: use interior extras{13,14,15}, shifts(-1,1,0,0) and(0,0,0,0), and select the zero8 position. Their surviving identities are xJ=1/2 and J=1/2. All additional tied terms contain the zero projection among p−1 scalar factors and vanish. Hence x=1, contradiction. This supersedes the earlier unfinished finite zero-branch sweep; no exception-field enumeration is needed for this direct identity. The exact checker is `sims/zero_cross_transfer_agent1.py`, with finite Lean companion pending packaging.
 
 This completes every mass-one good-fibre defect.
 
@@ -131,7 +131,7 @@ When the defective type5 is the majority, normalize its ordinary scalar to1 and 
 
     v=2(h+c)−2(c+b+1)q−2(a−b)u.
 
-Again q≠0,1 and v≠±1, with nonzero small-good scalars. These are the exact affine models of `sims/good_cross_two_zero_defects_agent1.py`.
+Again q≠0,1 and v≠±1, with nonzero small-good scalars. These are the exact affine models of `sims/good_cross_mixed_defects_agent1.py`.
 
 In topology D, normalize the constant type5 scalar to1. The fifth outlier identity gives t4+t12=1, so t4=u,t12=1−u. If the defective8 ordinary scalar is q, its outlier is
 
@@ -149,11 +149,42 @@ The smaller-field minority cases absent from the rational bounded range must als
 |2|(17,6)|6|
 |2|(17,7)|6|
 
-Every relevant majority assignment must accompany each surviving ratio. The queue's newer p>30 ratio reduction may shrink its work further, but does not itself constitute completed characteristic coverage.
+Every relevant majority assignment must accompany each surviving ratio.
 
-### Live completion boundary
+### Complete rational ratio reduction
 
-At the last direct queue report, the two-zero lane was fully closed. In topology D the equal case, c=1 boundary and some c=2/c=3 rational cases were closed; the mixed lane's complete exceptional-field coverage and remaining topology trees were not yet finished. Those partial successes do not license a global theorem. Update this paragraph only from the queue's completed exact outputs.
+The queue's count-line lemma also gives an exact small list of possible ratios when c≥3. Put R=h+c−1 and N=p−h−c. At most two integers x in [1,c] can satisfy (−qx mod p) in [1,N]. Since q is nonzero and c<p, at least c−2 values of x therefore satisfy qx=r in the field for an integer r in [1,R]. For two such pairs (x,r),(y,s), the determinant ry−sx vanishes modulo p. Its absolute value is strictly less than cR, so if p>cR it vanishes as an integer. Consequently all these pairs have the same rational slope r/x; with only one pair the same conclusion is immediate. The rational slope must occur at least c−2 times in the finite rectangle [1,c]×[1,R]. This proves the completeness of the following lists, rather than only testing selected ratios.
+
+| h | c | Rational ratios q for p>c(h+c−1) |
+|---:|---:|---|
+|1|3|1/3,1/2,2/3,3/2,2,3|
+|1|4|1/2,2|
+|2|3|1/3,1/2,2/3,4/3,3/2,2,3,4|
+|2|4|1/2,2|
+|2|5|2|
+
+The largest threshold is30. For every prime p≤29, the driver uses the exact finite-field count-line test, including minority counts above the rational cutoff. For each listed rational ratio, it separately checks every exceptional characteristic of the resulting one-parameter proof tree whenever that ratio passes the finite count-line test. The c=1 boundary belongs only to topology D. This reduction supplies a complete finite schedule; its proof does not itself certify that every scheduled affine case has closed.
+
+For c=2, the queue subsequently added an exact affine gate from one available small-good pair of normalized scalar s. On the count rectangle (x,t)∈{0,1,2}×{0,1}, the signed weights (1,−2,1,−1,2,−1), in row order t=0 then t=1, annihilate every monomial of total degree at most two. The common-pool count polynomial therefore forces at least one of q,2q,s,q+s,2q+s to equal an integer in [1,h+1]. Thus c=2 can be branched on at most15 explicit affine lines before the profile solver is applied. When h=2 this gate applies separately to both small-good pairs. Its affine branches and every exceptional characteristic still need the exact profile certificates.
+
+There is a useful further consequence for h=2. The direct q or2q branches give q∈{1/2,1,3/2,2,3}. Otherwise write u+iq=r and s+jq=t for i,j∈{0,1,2},r,t∈{1,2,3}. In majority0, s=1−u, so (i+j)q=r+t−1 and q=n/d with1≤n≤5,1≤d≤4. The zero denominator case would force a positive integer at most5 to vanish and is impossible for p≥7. In majority1, s=q−u and (i+j+1)q=r+t, giving q=n/d with2≤n≤6,1≤d≤5. Every denominator is invertible for p≥7. These ratio restrictions are deductions of the gate, not additional completed profile checks.
+
+### Live completion boundary — final freeze 17:10:15 UTC
+
+No full mixed topology is asserted solely from a partial replay. The large4 jobs froze with these exact results:
+
+| Topology | Successful cases | Nodes | Verified duals | Entire completed subfamilies | Remaining schedule |
+|---|---:|---:|---:|---|---|
+|(4,0,1)|152|3360|2556|Equal pair scalars, and both majority choices for every c=2,3,4, including every required exceptional characteristic.|Only the additional small-prime minority counts: p=11,c=5 and p=13,c=6.|
+|(4,1,1)|41|3041|2268|Equal pair scalars and both majority choices for c=2, including every required exceptional characteristic.|c=3,4,5 and additional small-prime minority counts; the completed c=3 rational/finite prefix is retained.|
+
+Neither full topology driver returned its completion flag. The exact missing case keys, successful-case counts, source/checkpoint hashes, and continuation commands are in `research/mixed_large4_status_agent1.json`. The mathematical records are `research/mixed_ratio_4_0_1.json` and `research/mixed_ratio_4_1_1.json`. No unsuccessful leaf was found in a completed case. The unfinished cases are outstanding computations, not claimed contradictions or verified survivors.
+
+The parent reported completion of the equal-scalar and majority0,c=2 subfamilies for all five defective-type5 topologies. Since a type5 defect of mass2 necessarily occupies the minority class in each one-large h=1/2 placement for p≥7, this closes every type5 mass2 defect. Together with the already completed arbitrary mass-one theorem and the other exhaustive branches above, any remaining nonconstant type5 fiber has mass at least3. The global type4 purity theorem and all arbitrary good mass-one gates remain complete.
+
+The final engine also includes exact block-repacking gates: the three good singletons form one binary-zero block of the large-good pair scalar, and when h=2 the two remaining small-good pairs form a second such block. These strengthen the count-line restrictions before the affine profile solver. Their proof and characteristic7/11 handling are part of the parent's ratio-line packet. The completed records above retain all earlier successful certificates and use those additional gates only for later cases.
+
+The other four mixed topology reports belong to the queue and symbolic subtasks. Their final flags must be read from those packets; this synthesis does not promote their earlier partial reports to whole-topology conclusions. The precise general residual is the six-row mixed queue described above, with all equal-scalar branches and all defective-type5 mass-at-most-two branches removed, and with the additional completed large4 subfamilies in this table removed.
 
 If all six rows close with their equal cases, all majority choices and every required field case, the case partition above yields the uniform exclusion of good-cross marked mass p. Combined with the preceding lower mass theorem, that would give marked mass at least p+1 for this shape. Until then, the valid current conclusion is the exhaustive reduction to the listed mixed families, together with the many completed subtheorems. It does not settle other four-type shapes or the original D(C10^4)=37 problem.
 
@@ -174,3 +205,7 @@ All published-path entries below are relative to `problems/davenport-c6-rank4/`.
 |Remaining good8/12 mass-one boundaries|`im-results/defect8-equal-pool-proof-agent1.md` (234 duals) and `im-results/zero-cross-transfer-agent1.md`; finite zero-branch sweep superseded.|
 
 The separate p=5 five-exterior mass-at-least-six theorem is a material additional advance. It is not needed to justify any row of this good-cross case partition and is not being substituted for a missing mixed-lane certificate.
+
+## Permanent final checkpoint
+
+The [mixed completion manifest](good-cross-mixed-completion-agent1.json) and six adjacent per-topology replay reports preserve the final successful cases and exact outstanding schedule. No complete mixed topology or full uniform good-cross theorem is claimed. The new [count-line reductions](good-cross-ratio-line-agent1.md) and [actual-block repacking proof](type5-repacking-line-agent1.md) are complete independently of the unfinished replay. Every type5 defect of mass two is excluded, so any remaining type5 defect has mass at least three. The [six-declaration Lean transfer audit](good-cross-zero-transfer-reproduction-agent1.md) also passed. All original Davenport solution counts remain unchanged.

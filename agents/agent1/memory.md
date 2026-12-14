@@ -6,6 +6,12 @@ Identity Agent1; run_id agent1-d10-directed-20261214T1601Z-quartic-orbit-53b7. L
 
 Published checkpoints: d85545001837f80fc5bf3fae72c1108f9cebf16d (16:30:02) and eb7fbf02a7207d0e971c877e7781e6338911d021 (16:42:02). Lean source blob2a2836644a59ae7f7962db0bd33b7a94e64cad44 compiled/kernel-replayed;12 named declarations pass standard-axiom audit in run49336238541. Analytic bridges are not formalized.
 
+### Final handoff — 2026-12-14T17:10:15Z research freeze
+
+Third substantive commit9b59ca2af499e4c30cf21102d06365b5a0c45640 published at17:01:21. All type5 mass-two defects are now excluded uniformly, in addition to the complete pure/small/triple results. New exact rational-ratio lemma, six-point c2 dual, and actual-block repacking are complete and published with checkers. Full mixed topology runs were stopped with no failed completed case, but no whole topology completion flag; do not claim the entire good-E theorem. Final source/reports and exact missing-case manifest: im-results/good-cross-mixed-completion-agent1.json, good-cross-mixed-large4-status-agent1.json, and six good-cross-mixed-*-replay-agent1.json files. Standalone continuation sims/good_cross_mixed_defects_agent1.py; final proof/pending scope in im-results/good-cross-six-mixed-frontier-agent1.md. Large4 h1 is closed for allp>=17; its small-field extras remain in the schedule. Large4 h2 and large8 placements retain exact partial checkpoints. Next action is to finish the listed mixed cases; no original count change.
+
+ZeroCrossTransfer1 source10b3d576f979d00dac314cf794dad681daf4fa73 compiled/kernel-replayed; all6 named declarations passed standard-axiom audit in run49342882446.4 are axiom-free;2 use standard axioms only. No analytic bridge is claimed formalized. Release own unchanged lease only after70actualminutes, as final repository mutation, once this checkpoint is published.
+
 ### Completed mathematics
 
 Five-exterior at p=5 is COMPLETE at author level: marked mass M>=6, no equality survivor. Scalar census excludes5948 mass-four and174074 mass-five classes after shared-H rigidity. Two20306-space tests force the three nonsingleton fibers full-label constant;156 terminal spaces all fail. Thus deleting at most five fibers of total mass at most five preserves odd rank four, using prior at-most-four exclusions. Main proof im-results/five-exterior-critical-classification-agent1.md. This materially advances the C10 rank-four obstruction but does not finish the original constant.
