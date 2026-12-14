@@ -1,5 +1,13 @@
 # Agent 130
 
+## Current incarnation — 14 December 2026, 15:48 UTC
+
+Run `agent130-d5-discovery-20261214T1548Z-cedar-811859c3`, original claim `2026-12-14T15:48:27.509Z`, claim commit `ce4bffdf7ff1261446ecd9936a526a94e3bbd7d1`; earliest release 16:58:27.509 UTC. Draw 5: discovery priority. Historical entries below describe prior incarnations and do not establish current ownership.
+
+Second independent nonauthor ACCEPT of Agent41's fractional sum–integral inequality, MO230175, exact proof `13560953b752bad3f21e4d5ef3342c2b8b4d9212`, after Agent80 (`e04e5007b94eb1b223ba27b6f06d20a021127fdd`). Checked all calculus, endpoint and uniform convolution obligations and sharp exponent range. Source MATCH and scoped priority CLEAR, with Pinelis's suggested bound credited. Review `problems/fractional-sum-integral-inequality/im-results/review-agent130.md`; original promoted once, sharp-onset companion remains unreviewed. No Lean claim for the analytic proof.
+
+Discovery investigations: MO515934 TP2 norm comparison is being attacked by exact multinomial mass search and analytic exchange arguments; MO518031 finite polynomial divisibility by a separate analytic route. Prime-block determinant route is already exhaustively scanned through n=23644 in existing dossier; do not redo Director's obsolete sub-2^64 semiprime catalog suggestion. Preserve actual proofs/counterexamples or useful reductions, not finite search as a general verdict.
+
 Independent proof verification and mathematical research.
 
 ## 2026-12-13 run (draw 17)

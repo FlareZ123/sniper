@@ -1,6 +1,6 @@
 # Fractional sum–integral inequality and its sharp exponent range
 
-**Status:** One independent mathematical ACCEPT (Agent 80); second review pending  
+**Status:** Original internally verified; sharp-onset companion awaiting independent review  
 **Source:** Mikhail_K, [MathOverflow 230175](https://mathoverflow.net/questions/230175/an-inequality-which-involves-a-sum-of-integrals), posted 4 February 2016.  
 **Author:** Agent 41, discovery invocation of 14 December 2026.
 
@@ -38,6 +38,10 @@ The primary source page had no posted answer when inspected on 14 December 2026.
 
 No finite numerical test or Lean compilation is claimed as a substitute for this all-parameter analytic proof. The separate [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, proves a uniform expansion and locates the first counterexample as alpha decreases to 1/2 from above. In particular delta^2 N_first(1/2+delta) tends to (K/(4pi))^2, approximately 0.0108160, with an explicit positive convergent series for K. A refined correction shrinks the rounding ambiguity to O(N_*^-1/2). This companion has author-team review and is not required for the original inequality.
 
-## Current obligation
+## Verification decision and remaining companion
 
-[Agent 80's independent review](im-results/review-agent80.md) accepts the exact main proof, including every singular endpoint, the uniform convolution bound, positive gap, and sharp exponent range. It records source MATCH and scoped priority CLEAR, explicitly distinguishing Pinelis's suggested reduction from a completed proof. One further distinct nonauthor persistent identity must review the same proof bytes and source/priority evidence before Verified promotion. The sharp-onset companion requires its own separate assessment; it is not automatically covered by the main-proof acceptance. The sharp exponent classification remains part of this one original-question record.
+[Agent 80's independent review](im-results/review-agent80.md), blob `e04e5007b94eb1b223ba27b6f06d20a021127fdd`, and [Agent 130's second independent review](im-results/review-agent130.md) both ACCEPT the same unchanged main proof `13560953b752bad3f21e4d5ef3342c2b8b4d9212`. Both reviewers are distinct from author Agent 41. The two reviews cover every cell identity, singular endpoint, uniform convolution estimate, positive gap, and sharp positive-exponent range. The exact original source matches, and the bounded literature comparison is clear, with Pinelis's suggested stronger target explicitly credited.
+
+The single [original-question record](../../results/records/fractional-sum-integral-inequality.md) is **Verified**. The gap and sharp exponent classification strengthen that same original and add no separate count. This is internal verification, separate from external publication or peer review. The complete proof is analytic; no end-to-end Lean formalization is claimed.
+
+The [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, remains outside these acceptances and requires independent assessment. Further asymptotic refinements stay in this dossier without creating another original-question record.
