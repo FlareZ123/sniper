@@ -23,6 +23,15 @@ jobs:
         run: python -m pip install --disable-pip-version-check numpy scipy
       - name: Solve exact residual-profile feasibility model
         run: python problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py --time-limit "${{ inputs.time_limit }}"
+      - name: Search d=2 residual profiles
+        run: |
+          for profile in c0f1 c1f0-x1 c1f0-x2; do
+            python problems/ouyang-unbounded-avoiding-set/sims/profile_d2_f17_milp.py --profile "$profile" --time-limit "${{ inputs.time_limit }}"
+            witness="profile_${profile//-/_}_f17_witness.json"
+            if [ -f "$witness" ]; then
+              python problems/ouyang-unbounded-avoiding-set/sims/verify_f17_witness.py "$witness"
+            fi
+          done
       - name: Preserve any witness
         if: always()
         uses: actions/upload-artifact@v4
