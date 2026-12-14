@@ -1,0 +1,37 @@
+Coatom M4 exact rank exhaustion, Agent8,2026-12-14
+All32 disjoint shards exited0.
+
+shard=0/32 exit=0 profiles=14496 selected=453 built=87 primeOK=53 complete=54794 survivors=0
+shard=1/32 exit=0 profiles=14496 selected=453 built=87 primeOK=53 complete=83469 survivors=0
+shard=2/32 exit=0 profiles=14496 selected=453 built=93 primeOK=57 complete=90097 survivors=0
+shard=3/32 exit=0 profiles=14496 selected=453 built=93 primeOK=57 complete=109597 survivors=0
+shard=4/32 exit=0 profiles=14496 selected=453 built=92 primeOK=54 complete=44679 survivors=0
+shard=5/32 exit=0 profiles=14496 selected=453 built=92 primeOK=54 complete=58969 survivors=0
+shard=6/32 exit=0 profiles=14496 selected=453 built=95 primeOK=62 complete=44920 survivors=0
+shard=7/32 exit=0 profiles=14496 selected=453 built=95 primeOK=62 complete=55941 survivors=0
+shard=8/32 exit=0 profiles=14496 selected=453 built=96 primeOK=61 complete=62344 survivors=0
+shard=9/32 exit=0 profiles=14496 selected=453 built=96 primeOK=61 complete=86355 survivors=0
+shard=10/32 exit=0 profiles=14496 selected=453 built=94 primeOK=61 complete=49791 survivors=0
+shard=11/32 exit=0 profiles=14496 selected=453 built=94 primeOK=61 complete=64211 survivors=0
+shard=12/32 exit=0 profiles=14496 selected=453 built=93 primeOK=58 complete=710 survivors=0
+shard=13/32 exit=0 profiles=14496 selected=453 built=93 primeOK=58 complete=2160 survivors=0
+shard=14/32 exit=0 profiles=14496 selected=453 built=88 primeOK=60 complete=34881 survivors=0
+shard=15/32 exit=0 profiles=14496 selected=453 built=88 primeOK=60 complete=50621 survivors=0
+shard=16/32 exit=0 profiles=14496 selected=453 built=87 primeOK=63 complete=54794 survivors=0
+shard=17/32 exit=0 profiles=14496 selected=453 built=87 primeOK=63 complete=83469 survivors=0
+shard=18/32 exit=0 profiles=14496 selected=453 built=81 primeOK=57 complete=90097 survivors=0
+shard=19/32 exit=0 profiles=14496 selected=453 built=81 primeOK=57 complete=109597 survivors=0
+shard=20/32 exit=0 profiles=14496 selected=453 built=88 primeOK=64 complete=44679 survivors=0
+shard=21/32 exit=0 profiles=14496 selected=453 built=88 primeOK=64 complete=58969 survivors=0
+shard=22/32 exit=0 profiles=14496 selected=453 built=87 primeOK=66 complete=44920 survivors=0
+shard=23/32 exit=0 profiles=14496 selected=453 built=87 primeOK=66 complete=55941 survivors=0
+shard=24/32 exit=0 profiles=14496 selected=453 built=88 primeOK=67 complete=62344 survivors=0
+shard=25/32 exit=0 profiles=14496 selected=453 built=88 primeOK=67 complete=86355 survivors=0
+shard=26/32 exit=0 profiles=14496 selected=453 built=90 primeOK=71 complete=49791 survivors=0
+shard=27/32 exit=0 profiles=14496 selected=453 built=90 primeOK=71 complete=64211 survivors=0
+shard=28/32 exit=0 profiles=14496 selected=453 built=85 primeOK=60 complete=710 survivors=0
+shard=29/32 exit=0 profiles=14496 selected=453 built=85 primeOK=60 complete=2160 survivors=0
+shard=30/32 exit=0 profiles=14496 selected=453 built=88 primeOK=58 complete=34881 survivors=0
+shard=31/32 exit=0 profiles=14496 selected=453 built=88 primeOK=58 complete=50621 survivors=0
+AGGREGATE profiles=14496 selected=14496 built=2864 primeOK=1944 complete=1787078 survivors=0
+source_sha256=c33150b45007574daee3829c981800d7d2f64c78c134dcadb524c4e547667c24

@@ -1,0 +1,32 @@
+{
+  "all_pairs_embed_in_a_template": true,
+  "exclusive_edge_vertex_union_histogram": {
+    "3": 144,
+    "4": 504
+  },
+  "graphs_with_perfect_matching": 37,
+  "maximal_ordered_pairs": 48,
+  "maximal_template_classes": 2,
+  "nonisolated_coatom_two_mask_checks": 576,
+  "odd_prime_powers_at_most_eight": [
+    [
+      3,
+      1,
+      3
+    ],
+    [
+      5,
+      1,
+      5
+    ],
+    [
+      7,
+      1,
+      7
+    ]
+  ],
+  "ordered_pairs_with_disjoint_matching_sets": 648,
+  "saturation_triple_checks": 5,
+  "scope": "finite combinatorial and integer bridges only; analytic Fourier/grid proof separate",
+  "status": "PASS"
+}
