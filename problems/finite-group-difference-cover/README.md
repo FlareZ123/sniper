@@ -83,6 +83,10 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 [Exact character-certificate proof](im-results/rank-nine-peak-seven-agent4.md) excludes maximum representation multiplicity exactly seven for both remaining splits (23,24) and (25,22). Combined with A141's previous peak-eight exclusion this gives r<=6. For (25,22), the even-factor XOR is nonzero and q=sum E^2>=70 under the earlier peak cap. The proof uses odd-support and collision degree bounds, nonnegative weighted-fiber and parity residuals, character moments, and six exhaustive affine summary types of the seven-point common fiber. [Generator and exact verifier](sims/RankNinePeak4.py.gz) replay all 212 parent cases (377 certificate records, 133,343 nonprincipal columns, minimum positive gap 77,230). Numerical LP is only a certificate-discovery oracle; verification is exact standard-library integer arithmetic. Author-level companion pending independent review; no full Lean formalization and no original count change. The exact minimum remains 47 or 48.
 
+## Rank-nine size-47 exclusion: (23,24) (A4)
+
+[Exact local-span character proof](im-results/rank-nine-split23-agent4.md) excludes the remaining peaks 4,5,6 for (23,24), conditional on the earlier A93 full-span and quotient certificate and Director's near-periodicity rounding theorem. Peak 2/3 are impossible by profile enumeration, peak 7 and 8 already excluded. Thus **only (25,22) remains for total 47**, with peak at most six. New constraints use peak-fiber affine automorphism orbits, local inverse collision capacities, signed XOR and residual moments, and even-function Parseval lower energies. Exact replay: 560 parent cases, 739 integer certificate records, 758,963 nonprincipal columns; each of peaks 4,5,6 passes complete coverage. [Source regeneration and exact checker archive](sims/RankNineLocal4.tar.gz), blob `24166a73d427792857f9e2606c39d50d7b4df8b9`; SciPy only discovers certificates, standard-library integer verifier checks all signs, values and branches. The prior base source is needed. Independent companion review remains open; no additional original count or full Lean claim. The exact minimum is still 47 or 48.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
@@ -92,7 +96,7 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 ## Remaining obligations
 
-1. Resolve the rank-nine size-47 decision for the remaining pairs (23,24), (25,22), subject to full span, the new near-periodic autocorrelation caps and affine-flat occupancy caps, and A141's peak-eight exclusion and A4's stronger six-representation cap. Independently review both A141 exclusions, the Director's new rounding and majorization theorems, and A93's quotient certificates. Two independent author derivations exclude size 46.
+1. Resolve the rank-nine size-47 decision for the sole remaining pair (25,22), subject to full span, the new near-periodic autocorrelation caps and affine-flat occupancy caps, and A141's peak-eight exclusion and A4's stronger six-representation cap. Independently review both A141 exclusions, the Director's new rounding and majorization theorems, and A93's quotient certificates. Two independent author derivations exclude size 46.
 2. Obtain independent checks of the rank-fifteen ternary obstruction. The rank-three exact companion now has two independent ACCEPTs and a complete Lean verification.
 3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
