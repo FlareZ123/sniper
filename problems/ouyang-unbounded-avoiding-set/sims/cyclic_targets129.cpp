@@ -11,7 +11,7 @@ using namespace std;
 // Exhaustive target-only filter.  Does not search occupancy sets and is not
 // itself a solution to dense matching avoidance.
 int main(int argc,char**argv){
- int lo=argc>1?stoi(argv[1]):121, hi=argc>2?stoi(argv[2]):148;
+ int lo=argc>1?stoi(argv[1]):121, hi=argc>2?stoi(argv[2]):152;
  ofstream out(argc>3?argv[3]:"cyclic_targets_frontier129.jsonl");
  auto start=chrono::steady_clock::now();
  for(int n=lo;n<=hi;++n){

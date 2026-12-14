@@ -601,5 +601,68 @@
       148
     ],
     "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 149,
+    "mods": [
+      149
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 150,
+    "mods": [
+      5,
+      30
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 14,
+    "assignments": 10745651,
+    "sidon": 4388400,
+    "passing": 0,
+    "candidate_file": "targets_5_30.jsonl"
+  },
+  {
+    "n": 150,
+    "mods": [
+      150
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 151,
+    "mods": [
+      151
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 152,
+    "mods": [
+      2,
+      2,
+      38
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 152,
+    "mods": [
+      2,
+      76
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 12,
+    "assignments": 9596008,
+    "sidon": 1975564,
+    "passing": 0,
+    "candidate_file": "targets_2_76.jsonl"
+  },
+  {
+    "n": 152,
+    "mods": [
+      152
+    ],
+    "analytic_reason": "cyclic-census-separate"
   }
 ]

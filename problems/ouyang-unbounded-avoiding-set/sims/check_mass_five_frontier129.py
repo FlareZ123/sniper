@@ -49,8 +49,8 @@ def check_target(row,mods):
 
 def main():
     manifest=json.loads((BASE/'abelian_census129'/'manifest.json').read_text())
-    expected={(n,tuple(mods)) for n in range(121,149) for mods in types(n)}
-    assert len(manifest)==len(expected)==64
+    expected={(n,tuple(mods)) for n in range(121,153) for mods in types(n)}
+    assert len(manifest)==len(expected)==71
     seen=set();residual_count=0;enumerated=0;assignments=0
     for row in manifest:
         n=row['n'];mods=tuple(row['mods']);key=(n,mods)
@@ -73,22 +73,26 @@ def main():
                     assert any(d);order3.append((i,j))
             assert order3
         residual_count+=len(data)
-    assert seen==expected and enumerated==17
-    assert assignments==235124762 and residual_count==2784
+    assert seen==expected and enumerated==19
+    assert assignments==255466421 and residual_count==2784
 
     cyclic=json.loads((BASE/'cyclic_census129.json').read_text())
-    assert [r['n'] for r in cyclic]==list(range(121,149))
+    assert [r['n'] for r in cyclic]==list(range(121,153))
     targets=rows(BASE/'cyclic_targets_frontier129.jsonl')
-    assert len(targets)==60
-    assert len({(r['n'],tuple(r['labels'])) for r in targets})==60
+    assert len(targets)==148
+    assert len({(r['n'],tuple(r['labels'])) for r in targets})==148
     for row in cyclic:
         data=[r for r in targets if r['n']==row['n']]
         assert len(data)==row['passing']
-        assert row['passing']=={140:20,145:14,146:2,147:4,148:20}.get(row['n'],0)
+        assert row['passing']=={140:20,145:14,146:2,147:4,148:20,149:8,152:80}.get(row['n'],0)
         for r in data:check_target(r,(r['n'],))
-    for n in (140,145,148):
+    for n in (140,145,148,149):
         orbit=json.loads((BASE/f'c{n}_affine_orbit129.json').read_text())
         assert {tuple(r['labels']) for r in targets if r['n']==n}=={tuple(r['labels']) for r in orbit['rows']}
+    orbit152=json.loads((BASE/'c152_affine_orbits129.json').read_text())
+    manifest152={tuple(r['labels']) for o in orbit152['orbits'] for r in o['rows']}
+    assert len(manifest152)==80
+    assert manifest152=={tuple(r['labels']) for r in targets if r['n']==152}
     # The order-146 target is excluded analytically. Check exact affine
     # coverage directly, without trusting a separate manifest.
     from math import gcd
@@ -108,11 +112,11 @@ def main():
         if n==147:
             assert any(3*(s[i]-s[j])%n==0 for i,j in itertools.combinations(range(6),2))
     assert len(maps146)==2
-    print(json.dumps({'status':'PASS','all_abelian_types_121_through_148':64,
+    print(json.dumps({'status':'PASS','all_abelian_types_121_through_152':71,
                      'noncyclic_types_enumerated':enumerated,'normalized_assignments':assignments,
                      'order144_residuals_all_have_order3_pair':residual_count,
-                     'cyclic_affine_manifest_coverage':{'140':20,'145':14,'148':20},
+                     'cyclic_affine_manifest_coverage':{'140':20,'145':14,'148':20,'149':8,'152':80},
                      'cyclic_146_affine_maps':maps146,
-                     'cyclic_147_order3_obstructions':4,'first_unexcluded_order':149},sort_keys=True))
+                     'cyclic_147_order3_obstructions':4,'first_unexcluded_order':153},sort_keys=True))
 
 if __name__=='__main__':main()

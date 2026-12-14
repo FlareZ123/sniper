@@ -166,5 +166,29 @@
     "assignments": 4417768,
     "sidon": 1177784,
     "passing": 20
+  },
+  {
+    "n": 149,
+    "assignments": 751823,
+    "sidon": 345712,
+    "passing": 8
+  },
+  {
+    "n": 150,
+    "assignments": 7675423,
+    "sidon": 3199112,
+    "passing": 0
+  },
+  {
+    "n": 151,
+    "assignments": 783508,
+    "sidon": 364598,
+    "passing": 0
+  },
+  {
+    "n": 152,
+    "assignments": 7996860,
+    "sidon": 2647540,
+    "passing": 80
   }
 ]

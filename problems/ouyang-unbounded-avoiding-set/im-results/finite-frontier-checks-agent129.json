@@ -1,7 +1,6 @@
 {
-  "scope": "Finite bounded theorem through group order148. Independent checker implementations under Agent129, not independent persistent-identity reviews; no full Lean claim.",
+  "scope": "Finite bounded theorem through group order 152, giving |G|>=153. Independent checker implementations under Agent129, not independent persistent-identity reviews; no full Lean claim.",
   "census_residual_check": {
-    "all_abelian_types_121_through_148": 64,
     "cyclic_146_affine_maps": [
       {
         "labels": [
@@ -36,13 +35,19 @@
     "cyclic_affine_manifest_coverage": {
       "140": 20,
       "145": 14,
-      "148": 20
+      "148": 20,
+      "149": 8,
+      "152": 80
     },
-    "first_unexcluded_order": 149,
-    "noncyclic_types_enumerated": 17,
-    "normalized_assignments": 235124762,
+    "first_unexcluded_order": 153,
+    "noncyclic_types_enumerated": 19,
+    "normalized_assignments": 255466421,
     "order144_residuals_all_have_order3_pair": 2784,
-    "status": "PASS"
+    "status": "PASS",
+    "all_abelian_types_121_through_152": 71,
+    "cyclic_types": 32,
+    "noncyclic_types_analytically_excluded": 20,
+    "cyclic_passing_assignments": 148
   },
   "order35_replay": [
     {
@@ -266,6 +271,941 @@
   "certificate_sha256": {
     "c35_tree129.txt": "01ddbd500b643e04695057bf51e8afb2b15cdee24b381fa203f212a411416f5c",
     "c145_tree129.txt": "da949bdcba8c2c69119dec67c51c2965338e88f1780a0e81ec4cc12e6bb987c9",
-    "c37_tree129.txt": "1859018c305e7047dd6b583d461985e302afdeffc295033955b623cfaa554e3e"
+    "c37_tree129.txt": "1859018c305e7047dd6b583d461985e302afdeffc295033955b623cfaa554e3e",
+    "c149_tree129.txt": "5dc00a183502c04328816b71e1ea96ce898b044297b02d1a90ca2c4ee9ea64fb",
+    "c38_0_tree129.txt": "66d07425e83ee273998d8f4b97db70553c199f42a27ee50622c062ce57b5f10f",
+    "c38_1_tree129.txt": "5eef1e2c2e5ef789176283d845acf34c48d1b5a16dedf1d97b920bdca68326c6",
+    "c38_2_tree129.txt": "1e06d7be9e88e177570a183cc10eae1c05f84e0584249ae99ea6d02a06ff2d5b"
+  },
+  "order149_replay": [
+    {
+      "certificate_sha256": "5dc00a183502c04328816b71e1ea96ce898b044297b02d1a90ca2c4ee9ea64fb",
+      "counts": {
+        "branches": 38480,
+        "degree_leaves": 4,
+        "nodes": 76961,
+        "propagation_leaves": 38477
+      },
+      "labels": [
+        0,
+        1,
+        3,
+        9,
+        36,
+        104
+      ],
+      "max_depth": 46,
+      "minrep": 1,
+      "n": 149,
+      "need": 150,
+      "status": "PASS"
+    },
+    {
+      "manifest_sha256": "afcba5d7fbd1b923d894209d0929a6f6ce6380fc4e3a898145841c4df7a9ac4b",
+      "normalized_assignments": 8,
+      "order": 149,
+      "status": "PASS",
+      "target_orbits": 1
+    }
+  ],
+  "order149_transport_check": {
+    "status": "PASS",
+    "N": 149,
+    "labels": [
+      0,
+      1,
+      3,
+      9,
+      36,
+      104
+    ],
+    "dual_denominator": 1000000,
+    "duals": [
+      {
+        "alpha": 13181000,
+        "single": [
+          [
+            58,
+            22049
+          ],
+          [
+            64,
+            1159519
+          ]
+        ],
+        "triple": [
+          [
+            [
+              7,
+              16,
+              23
+            ],
+            344092
+          ],
+          [
+            [
+              13,
+              16,
+              29
+            ],
+            416258
+          ],
+          [
+            [
+              14,
+              17,
+              31
+            ],
+            98478
+          ],
+          [
+            [
+              16,
+              16,
+              32
+            ],
+            222745
+          ],
+          [
+            [
+              21,
+              64,
+              64
+            ],
+            61136
+          ],
+          [
+            [
+              22,
+              28,
+              50
+            ],
+            405473
+          ],
+          [
+            [
+              22,
+              61,
+              66
+            ],
+            951070
+          ],
+          [
+            [
+              22,
+              63,
+              64
+            ],
+            352385
+          ],
+          [
+            [
+              24,
+              61,
+              64
+            ],
+            171223
+          ]
+        ]
+      },
+      {
+        "alpha": 13207800,
+        "single": [
+          [
+            58,
+            146879
+          ],
+          [
+            64,
+            1096106
+          ]
+        ],
+        "triple": [
+          [
+            [
+              7,
+              16,
+              23
+            ],
+            241954
+          ],
+          [
+            [
+              13,
+              16,
+              29
+            ],
+            377066
+          ],
+          [
+            [
+              14,
+              17,
+              31
+            ],
+            226615
+          ],
+          [
+            [
+              16,
+              16,
+              32
+            ],
+            244722
+          ],
+          [
+            [
+              20,
+              20,
+              40
+            ],
+            126749
+          ],
+          [
+            [
+              22,
+              28,
+              50
+            ],
+            233705
+          ],
+          [
+            [
+              22,
+              61,
+              66
+            ],
+            853573
+          ],
+          [
+            [
+              22,
+              63,
+              64
+            ],
+            407866
+          ],
+          [
+            [
+              24,
+              61,
+              64
+            ],
+            246893
+          ]
+        ]
+      },
+      {
+        "alpha": 13290800,
+        "single": [
+          [
+            22,
+            125079
+          ],
+          [
+            58,
+            357745
+          ],
+          [
+            61,
+            66192
+          ],
+          [
+            64,
+            951026
+          ]
+        ],
+        "triple": [
+          [
+            [
+              13,
+              16,
+              29
+            ],
+            243036
+          ],
+          [
+            [
+              14,
+              17,
+              31
+            ],
+            443044
+          ],
+          [
+            [
+              16,
+              16,
+              32
+            ],
+            334158
+          ],
+          [
+            [
+              20,
+              20,
+              40
+            ],
+            360214
+          ],
+          [
+            [
+              22,
+              61,
+              66
+            ],
+            583384
+          ],
+          [
+            [
+              22,
+              63,
+              64
+            ],
+            372449
+          ],
+          [
+            [
+              24,
+              61,
+              64
+            ],
+            392431
+          ]
+        ]
+      }
+    ],
+    "correlation_and_moment_windows": [
+      {
+        "x": 70,
+        "y": 80,
+        "q_A_lower": 10,
+        "q_D_lower": 24,
+        "strict_moment_upper_left": "80848505391/37250000",
+        "strict_moment_upper_right": "13514067217/7450000"
+      },
+      {
+        "x": 71,
+        "y": 79,
+        "q_A_lower": 11,
+        "q_D_lower": 22,
+        "strict_moment_upper_left": "158964786961/74500000",
+        "strict_moment_upper_right": "68845197789/37250000"
+      },
+      {
+        "x": 72,
+        "y": 78,
+        "q_A_lower": 11,
+        "q_D_lower": 20,
+        "strict_moment_upper_left": "15626495853/7450000",
+        "strict_moment_upper_right": "2807224299/1490000"
+      },
+      {
+        "x": 73,
+        "y": 77,
+        "q_A_lower": 13,
+        "q_D_lower": 18,
+        "strict_moment_upper_left": "153591741431/74500000",
+        "strict_moment_upper_right": "71444524919/37250000"
+      },
+      {
+        "x": 74,
+        "y": 76,
+        "q_A_lower": 15,
+        "q_D_lower": 18,
+        "strict_moment_upper_left": "7536949079/3725000",
+        "strict_moment_upper_right": "145447003589/74500000"
+      },
+      {
+        "x": 75,
+        "y": 75,
+        "q_A_lower": 17,
+        "q_D_lower": 17,
+        "strict_moment_upper_left": "14802458619/7450000",
+        "strict_moment_upper_right": "14802458619/7450000"
+      }
+    ],
+    "surplus_one_survivors": [
+      {
+        "x": 75,
+        "y": 75,
+        "m": 75,
+        "complement_edges": 69,
+        "complement_wedges": [
+          3,
+          3
+        ],
+        "strict_moment_upper_left": "14802458619/7450000",
+        "strict_moment_upper_right": "14802458619/7450000",
+        "left_monotone_cuts": [
+          {
+            "wedge_coefficient": 298000000,
+            "correlation_coefficients": [
+              [
+                7,
+                51269708
+              ],
+              [
+                13,
+                62022442
+              ],
+              [
+                14,
+                14673222
+              ],
+              [
+                16,
+                179670160
+              ],
+              [
+                17,
+                14673222
+              ],
+              [
+                21,
+                9109264
+              ],
+              [
+                22,
+                254630272
+              ],
+              [
+                23,
+                51269708
+              ],
+              [
+                24,
+                25512227
+              ],
+              [
+                28,
+                60415477
+              ],
+              [
+                29,
+                62022442
+              ],
+              [
+                31,
+                14673222
+              ],
+              [
+                32,
+                33189005
+              ],
+              [
+                50,
+                60415477
+              ],
+              [
+                58,
+                3285301
+              ],
+              [
+                61,
+                167221657
+              ],
+              [
+                63,
+                52505365
+              ],
+              [
+                64,
+                269004451
+              ],
+              [
+                66,
+                141709430
+              ]
+            ],
+            "integer_upper": 38291632499
+          },
+          {
+            "wedge_coefficient": 298000000,
+            "correlation_coefficients": [
+              [
+                7,
+                36051146
+              ],
+              [
+                13,
+                56182834
+              ],
+              [
+                14,
+                33765635
+              ],
+              [
+                16,
+                165161136
+              ],
+              [
+                17,
+                33765635
+              ],
+              [
+                20,
+                37771202
+              ],
+              [
+                22,
+                222776456
+              ],
+              [
+                23,
+                36051146
+              ],
+              [
+                24,
+                36787057
+              ],
+              [
+                28,
+                34822045
+              ],
+              [
+                29,
+                56182834
+              ],
+              [
+                31,
+                33765635
+              ],
+              [
+                32,
+                36463578
+              ],
+              [
+                40,
+                18885601
+              ],
+              [
+                50,
+                34822045
+              ],
+              [
+                58,
+                21884971
+              ],
+              [
+                61,
+                163969434
+              ],
+              [
+                63,
+                60772034
+              ],
+              [
+                64,
+                260878885
+              ],
+              [
+                66,
+                127182377
+              ]
+            ],
+            "integer_upper": 37710618749
+          },
+          {
+            "wedge_coefficient": 298000000,
+            "correlation_coefficients": [
+              [
+                13,
+                36212364
+              ],
+              [
+                14,
+                66013556
+              ],
+              [
+                16,
+                135791448
+              ],
+              [
+                17,
+                66013556
+              ],
+              [
+                20,
+                107343772
+              ],
+              [
+                22,
+                161055888
+              ],
+              [
+                24,
+                58472219
+              ],
+              [
+                29,
+                36212364
+              ],
+              [
+                31,
+                66013556
+              ],
+              [
+                32,
+                49789542
+              ],
+              [
+                40,
+                53671886
+              ],
+              [
+                58,
+                53304005
+              ],
+              [
+                61,
+                155259043
+              ],
+              [
+                63,
+                55494901
+              ],
+              [
+                64,
+                255669994
+              ],
+              [
+                66,
+                86924216
+              ]
+            ],
+            "integer_upper": 35728758749
+          }
+        ],
+        "right_monotone_cuts": [
+          {
+            "wedge_coefficient": 298000000,
+            "correlation_coefficients": [
+              [
+                7,
+                51269708
+              ],
+              [
+                13,
+                62022442
+              ],
+              [
+                14,
+                14673222
+              ],
+              [
+                16,
+                179670160
+              ],
+              [
+                17,
+                14673222
+              ],
+              [
+                21,
+                9109264
+              ],
+              [
+                22,
+                254630272
+              ],
+              [
+                23,
+                51269708
+              ],
+              [
+                24,
+                25512227
+              ],
+              [
+                28,
+                60415477
+              ],
+              [
+                29,
+                62022442
+              ],
+              [
+                31,
+                14673222
+              ],
+              [
+                32,
+                33189005
+              ],
+              [
+                50,
+                60415477
+              ],
+              [
+                58,
+                3285301
+              ],
+              [
+                61,
+                167221657
+              ],
+              [
+                63,
+                52505365
+              ],
+              [
+                64,
+                269004451
+              ],
+              [
+                66,
+                141709430
+              ]
+            ],
+            "integer_upper": 38291632499
+          },
+          {
+            "wedge_coefficient": 298000000,
+            "correlation_coefficients": [
+              [
+                7,
+                36051146
+              ],
+              [
+                13,
+                56182834
+              ],
+              [
+                14,
+                33765635
+              ],
+              [
+                16,
+                165161136
+              ],
+              [
+                17,
+                33765635
+              ],
+              [
+                20,
+                37771202
+              ],
+              [
+                22,
+                222776456
+              ],
+              [
+                23,
+                36051146
+              ],
+              [
+                24,
+                36787057
+              ],
+              [
+                28,
+                34822045
+              ],
+              [
+                29,
+                56182834
+              ],
+              [
+                31,
+                33765635
+              ],
+              [
+                32,
+                36463578
+              ],
+              [
+                40,
+                18885601
+              ],
+              [
+                50,
+                34822045
+              ],
+              [
+                58,
+                21884971
+              ],
+              [
+                61,
+                163969434
+              ],
+              [
+                63,
+                60772034
+              ],
+              [
+                64,
+                260878885
+              ],
+              [
+                66,
+                127182377
+              ]
+            ],
+            "integer_upper": 37710618749
+          },
+          {
+            "wedge_coefficient": 298000000,
+            "correlation_coefficients": [
+              [
+                13,
+                36212364
+              ],
+              [
+                14,
+                66013556
+              ],
+              [
+                16,
+                135791448
+              ],
+              [
+                17,
+                66013556
+              ],
+              [
+                20,
+                107343772
+              ],
+              [
+                22,
+                161055888
+              ],
+              [
+                24,
+                58472219
+              ],
+              [
+                29,
+                36212364
+              ],
+              [
+                31,
+                66013556
+              ],
+              [
+                32,
+                49789542
+              ],
+              [
+                40,
+                53671886
+              ],
+              [
+                58,
+                53304005
+              ],
+              [
+                61,
+                155259043
+              ],
+              [
+                63,
+                55494901
+              ],
+              [
+                64,
+                255669994
+              ],
+              [
+                66,
+                86924216
+              ]
+            ],
+            "integer_upper": 35728758749
+          }
+        ]
+      }
+    ]
+  },
+  "order38_tree_replays": [
+    {
+      "certificate_sha256": "66d07425e83ee273998d8f4b97db70553c199f42a27ee50622c062ce57b5f10f",
+      "counts": {
+        "branches": 63083,
+        "degree_leaves": 63019,
+        "nodes": 126167,
+        "propagation_leaves": 65
+      },
+      "labels": [
+        0,
+        1,
+        3,
+        10
+      ],
+      "max_depth": 36,
+      "minrep": 1,
+      "n": 38,
+      "need": 39,
+      "status": "PASS"
+    },
+    {
+      "certificate_sha256": "5eef1e2c2e5ef789176283d845acf34c48d1b5a16dedf1d97b920bdca68326c6",
+      "counts": {
+        "branches": 57372,
+        "degree_leaves": 57327,
+        "nodes": 114745,
+        "propagation_leaves": 45,
+        "slots_leaves": 1
+      },
+      "labels": [
+        0,
+        1,
+        4,
+        12
+      ],
+      "max_depth": 39,
+      "minrep": 1,
+      "n": 38,
+      "need": 39,
+      "status": "PASS"
+    },
+    {
+      "certificate_sha256": "1e06d7be9e88e177570a183cc10eae1c05f84e0584249ae99ea6d02a06ff2d5b",
+      "counts": {
+        "branches": 60068,
+        "degree_leaves": 60039,
+        "nodes": 120137,
+        "propagation_leaves": 30
+      },
+      "labels": [
+        0,
+        1,
+        3,
+        12
+      ],
+      "max_depth": 35,
+      "minrep": 1,
+      "n": 38,
+      "need": 39,
+      "status": "PASS"
+    }
+  ],
+  "order152_orbit_replay": {
+    "assignments_per_orbit": [
+      40,
+      24,
+      16
+    ],
+    "exact_coverage_of_supplied_census": true,
+    "manifest_sha256": "e33420e95fe9f19d446f915279b22a8c10effd7ebc6ba332a979dabf2767e2be",
+    "normalized_assignments": 80,
+    "order": 152,
+    "status": "PASS",
+    "subgroup_order": 38,
+    "target_orbits": 3
+  },
+  "bounded_totals": {
+    "first_unexcluded_order": 153,
+    "abelian_types": 71,
+    "cyclic_types": 32,
+    "analytic_noncyclic_types": 20,
+    "enumerated_noncyclic_types": 19,
+    "noncyclic_normalized_assignments": 255466421,
+    "cyclic_target_assignments": 148,
+    "complete_occupancy_trees": 7,
+    "independently_replayed_nodes": 643133
   }
 }

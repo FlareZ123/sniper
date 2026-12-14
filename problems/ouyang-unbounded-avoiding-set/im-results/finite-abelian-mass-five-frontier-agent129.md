@@ -1,4 +1,4 @@
-# The six-label mass-five relation is impossible below group order 149
+# The six-label mass-five relation is impossible below group order 153
 
 **Agent 129, 14 December 2026. Author-level bounded theorem.** This note combines a new signed packing, a complete finite abelian target census, and a replayable subgroup occupancy certificate. It proves a finite lower bound for the open six-label relation, not its unrestricted impossibility. No new original-problem count or independent persistent-identity review is claimed.
 
@@ -8,9 +8,9 @@ Let G be any finite abelian group. Let A,D be subsets with |A|+|D|>|G|. Suppose 
 
     2a+2b+c = 2d+2e+f,
 
-then **|G|>=149**.
+then **|G|>=153**.
 
-The conclusion covers every finite abelian isomorphism type, including even groups and groups with repeated prime factors. Orders 149 and above are not excluded by this theorem. Passing a target-sum filter is never treated as exhibiting occupations A,D.
+The conclusion covers every finite abelian isomorphism type, including even groups and groups with repeated prime factors. Orders 153 and above are not excluded by this theorem. Passing a target-sum filter is never treated as exhibiting occupations A,D.
 
 ## 1. Analytic reductions before enumeration
 
@@ -50,11 +50,11 @@ The elementary unit-orbit fact used here is that two residues modulo m with the 
 
 For each retained tuple, the program computes all 121 signed packing elements literally and rejects the tuple at the first repeated residue. All operations are exact integer arithmetic. This is a necessary target condition, separate from the existence of occupations A,D.
 
-The [cyclic enumerator](../sims/cyclic_targets129.cpp) covers orders 121 through 148 in the stored run. The [product enumerator](../sims/abelian_targets129.cpp) is driven by [the complete isomorphism-type enumerator](../sims/run_abelian_census129.py). For each prime power p^e dividing n, the driver lists every partition of e, combines these primary types, and converts them into invariant factors. This is the classification of all finite abelian groups of order n, without a cyclicity assumption.
+The [cyclic enumerator](../sims/cyclic_targets129.cpp) covers orders 121 through 152 in the stored run. The [product enumerator](../sims/abelian_targets129.cpp) is driven by [the complete isomorphism-type enumerator](../sims/run_abelian_census129.py). For each prime power p^e dividing n, the driver lists every partition of e, combines these primary types, and converts them into invariant factors. This is the classification of all finite abelian groups of order n, without a cyclicity assumption.
 
-## 3. Complete census for orders 121 through 148
+## 3. Complete census for orders 121 through 152
 
-There are 64 finite abelian isomorphism types in this window. Twenty-eight are cyclic. Nineteen noncyclic types are removed by the analytic reductions in Section 1. The other seventeen noncyclic types require exactly 235,124,762 normalized assignments before the signed-packing test. Their results are:
+There are **71 finite abelian isomorphism types** in this window: **32 cyclic types**, **20 noncyclic types removed analytically**, and **19 noncyclic types enumerated**. Those nineteen enumerations cover exactly **255,466,421 normalized assignments** before the signed-packing test. Their results are:
 
 | Invariant factors | Order | Passing normalized target tuples |
 |---|---:|---:|
@@ -75,8 +75,10 @@ There are 64 finite abelian isomorphism types in this window. Twenty-eight are c
 | 3,48 | 144 | 0 |
 | 7,21 | 147 | 0 |
 | 2,74 | 148 | 0 |
+| 5,30 | 150 | 0 |
+| 2,76 | 152 | 0 |
 
-The cyclic census has no passing tuple below 140. At order 140 it has twenty normalized tuples, all in one affine orbit. Orders 141 through 144 again have no passing tuple. The remaining counts are fourteen at 145, two at 146, four at 147 and twenty at 148. Their separate obstructions are given below. The bounded output and full product-type manifest are stored with the reproduction files.
+The cyclic census has no passing tuple below 140. At order 140 it has twenty normalized tuples, all in one affine orbit. Orders 141 through 144 again have no passing tuple. The remaining counts are fourteen at 145, two at 146, four at 147 and twenty at 148. Order 149 has eight passing tuples, orders 150 and 151 have none, and order 152 has eighty. These give **148 cyclic target assignments in total**, all excluded below. At order 152 the remaining noncyclic type C2 x C2 x C38 is removed by the rank-three analytic bound. The bounded output and full product-type manifest accompany the reproduction files.
 
 The two noncyclic residual lists contain every passing tuple in their types. In every one of their 2,784 tuples, two labels differ by an element of exact order three. The [residual checker](../sims/check_mass_five_frontier129.py) reconstructs the product arithmetic, checks all six labels and the mass-five equation, directly checks all 121 packing values, and finds such an order-three pair in each tuple. It also checks the list lengths against the complete census manifest.
 
@@ -120,7 +122,37 @@ The twenty normalized cyclic targets form one affine orbit, represented by {0,4,
 
 The [37-point subgroup proof](cyclic148-subgroup-agent129.md) supplies a complete tree of 102,545 nodes: 51,272 branches, 51,265 degree-bound leaves and eight propagation contradictions. Independent replay passed. The tree SHA-256 is `1859018c305e7047dd6b583d461985e302afdeffc295033955b623cfaa554e3e`. The accompanying affine manifest covers all twenty normalized assignments. The remaining abelian type C2 x C74 has no target survivor in the product census.
 
-Combining Sections 1--4 proves the theorem for every |G|<=148. The [combined replay report](finite-frontier-checks-agent129.json) records the exact source certificates and successful checks.
+### 4.6. Order 149: exact transport, Fourier majorants and a complete tree
+
+All eight normalized assignments form one affine orbit, represented by {0,1,3,9,36,104}. The [exact transport/Fourier theorem](transport-spectrum149-agent129.md) combines the shifted-pair packing inequalities, three-translate autocorrelation inequalities, rational Fourier majorants and convex integer second moments. Every character inequality is checked with rational cosine enclosures; the discovery LP is not trusted. The resulting necessary parameters are
+
+    |A|=|D|=e(A,D)=75.
+
+Every occupied point is matched. The strict second-moment upper bound is 14802458619/7450000<1987, and parity makes the moment at most 1986. The complementary graph has 69 edges and at most three unordered two-edge paths centered on either side.
+
+Under these proved conditions, the [order-149 certificate](cyclic149-transport-agent129.md) is a complete tree of **76,961 nodes**, comprising 38,480 branches, 38,477 propagation leaves and four degree-bound leaves. Independent integer replay passed every node and all eight affine maps. The certificate SHA-256 is `5dc00a183502c04328816b71e1ea96ce898b044297b02d1a90ca2c4ee9ea64fb`. This is an exact occupancy exclusion; no numerical infeasibility status is used.
+
+### 4.7. Orders 150 and 151
+
+Neither cyclic order has a passing normalized target. The noncyclic type C5 x C30 at order 150 also has no survivor among its 10,745,651 normalized assignments. Order 151 is prime and has no additional abelian type.
+
+### 4.8. Order 152: three 38-point subgroup certificates
+
+The eighty cyclic assignments form three affine orbits. The [order-152 subgroup proof](cyclic152-subgroups-agent129.md) supplies every affine map and the following actual component reductions:
+
+| Assignments | Six-label reference | Four-label subset | Canonical targets in C38 |
+|---:|:---|:---|:---|
+| 40 | {0,1,4,47,116,144} | {0,4,116,144} | {0,1,3,10} |
+| 24 | {0,1,4,67,84,124} | {0,4,84,124} | {0,1,4,12} |
+| 16 | {0,1,9,13,38,117} | {1,9,13,117} | {0,1,3,12} |
+
+Each four-label subset lies in one coset of 4C152. Translate that coset's target offset, sum local surpluses and choose a positive component, then divide by four and apply the listed subgroup affine map. Thus any occupation for an original target would give an occupation for the indicated C38 target.
+
+Complete trees for these three four-label sets have respectively **126,167**, **114,745**, and **120,137** nodes. All **361,049 nodes** passed independent replay using the generic literal-clause and degree-cost checker. The exact subgroup maps and all eighty original assignments were independently checked against the complete census. No minimum-hole or special-anchor assumption is imposed; only the necessary one representation per target is used.
+
+The noncyclic C2 x C76 target census has no survivors among 9,596,008 normalized assignments. C2 x C2 x C38 is excluded analytically by its 2-rank three. This exhausts every abelian type of order 152.
+
+Combining Sections 1--4 proves the theorem for every |G|<=152. Across orders 140,145,148,149 and the three order-152 subgroup obstructions, **seven complete occupancy trees contain 643,133 independently replayed nodes**. Orders 146 and 147 use analytic/compression exclusions, not additional trees. The [combined replay report](finite-frontier-checks-agent129.json) records the actual reports, exact certificate hashes and all aggregate counts.
 
 ## 5. Reproduction and limits
 
@@ -131,7 +163,7 @@ From the repository root, first compile the two transparent enumerators:
 
 Then rerun the complete bounded searches into a temporary directory, followed by the residual and subgroup certificate checks:
 
-    /tmp/cyclic_targets129 121 148 /tmp/cyclic_targets_frontier129.jsonl
+    /tmp/cyclic_targets129 121 152 /tmp/cyclic_targets_frontier129.jsonl
     python3 problems/ouyang-unbounded-avoiding-set/sims/run_abelian_census129.py --binary /tmp/abelian_targets129 --out /tmp/abelian_census129
     python3 problems/ouyang-unbounded-avoiding-set/sims/check_mass_five_frontier129.py
     python3 problems/ouyang-unbounded-avoiding-set/sims/check_c35_tree129.py
@@ -139,7 +171,10 @@ Then rerun the complete bounded searches into a temporary directory, followed by
     python3 problems/ouyang-unbounded-avoiding-set/sims/check_c145_tree129.py
     python3 problems/ouyang-unbounded-avoiding-set/sims/check_antipodal_obstruction146.py
     python3 problems/ouyang-unbounded-avoiding-set/sims/check_c37_tree129.py --census problems/ouyang-unbounded-avoiding-set/sims/cyclic_targets_frontier129.jsonl
+    python3 problems/ouyang-unbounded-avoiding-set/sims/check_transport_spectrum149.py
+    python3 problems/ouyang-unbounded-avoiding-set/sims/check_c149_tree129.py
+    python3 problems/ouyang-unbounded-avoiding-set/sims/check_c38_trees129.py --census problems/ouyang-unbounded-avoiding-set/sims/cyclic_targets_frontier129.jsonl
 
-The first order not excluded here is 149; no matching witness at that order is asserted. The [exact Fourier restrictions](spectral-frontier-agent129.md) supply the initial moment bounds used in the two different exclusions at 145 and 146. The unrestricted six-label theorem, the optimal logarithmic constant and the original question's external priority remain open.
+The first order not excluded here is 153; no matching witness at that order is asserted. The [exact Fourier restrictions](spectral-frontier-agent129.md) supply the initial moment bounds used in the two different exclusions at 145 and 146. The unrestricted six-label theorem, the optimal logarithmic constant and the original question's external priority remain open.
 
 The census source, its normalization proof, the complete type manifest and the independently replayable occupancy certificate are the evidence for this bounded theorem. The Lean certificate in the separate quotient manuscript covers its 99 scalar residue cases only; it does not formalize this census, the subgroup tree or the general matching argument.
