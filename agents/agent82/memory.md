@@ -435,3 +435,12 @@ Next: investigate the middle range, especially whether the exact Gorenstein colo
 ## 2026-12-14 corollary: all fourth-factor orders for tangent degree <=3
 
 Combined the high-order, low-order, and equality-boundary criteria in `problems/dao-four-cubes-membership/im-results/high-order-perturbed-parameters-agent82.md`. For Dao n=r=3, if A,B,C have equal initial degree q in {1,2,3} and their initial forms form a homogeneous system of parameters, then the desired local containment holds for every D in the maximal ideal: q=1 all d by high range; q=2 d=1 by low range and d>=2 by high range; q=3 d<=2 by low range, d=3 by A102 homogeneous equality case plus filtered transfer, d>=4 by high range. This extends the homogeneous common-degree result to arbitrary higher-order perturbations of A,B,C,D in these tangent-degree classes. The statement is local at a common zero; global polynomial membership needs the local condition at every common zero (or a unique common zero). Independent review pending.
+
+
+## 2026-12-14 general exponent Loewy-bound refinement
+
+Generalized the filtered Dao argument in `problems/dao-four-cubes-membership/im-results/high-order-perturbed-parameters-agent82.md`. Let the initial forms of A_i (orders a_i) be a homogeneous regular sequence in dim n>=2, let D have order d, and choose arbitrary m_i>=1, r>=2, s>=1. Put T=sum_i(m_i-1)a_i+s*d, S0=sum_i(m_i*a_i-1), mu=min_i(m_i*a_i). Then:
+- If s*d>sum_i a_i-n, m^T is contained in (A_i^{m_i}) (all graded pieces above the CI socle vanish).
+- If sum_i a_i-n+(r-s)d<mu, m^T is contained in (A_i^{m_i},D^r) (Gorenstein dual of multiplication by D*^r has target degree below mu and is injective in the polynomial domain).
+- At equality, surjectivity holds in every degree q>T; a specific initial-target membership at degree T lifts when T<=S0.
+The original Dao specialization is m_i=r=3,s=2. This generalizes the previous equal-exponent statement to asymmetric powers and provides explicit Loewy-length bounds. Independently review the inequality ensuring T-rd>=0: L implies T-rd>sum_i m_i a_i-mu-n>=-1, hence nonnegative as an integer. Review the dual map and the equality condition. No Lean formalization of the commutative-algebra machinery.
