@@ -141,6 +141,51 @@ Apply \(D_j(\widetilde Q)\). The resulting companion coefficients are bounded op
 
 This contains the polynomial monic theorem (\(A_j=1\)), the near-monic Neumann-series theorem above, and the root-separated non-monic polynomial criterion as special cases.
 
+## Coupled transverse coordinates: finite triangular analytic covers
+
+The coordinatewise relations above can be recovered from a more general triangular system in which the equation for \(b_j\) may depend polynomially on earlier transverse coordinates:
+\[
+ P_j(x,y_1,\ldots,y_j)
+ =y_j^{B_j}+\sum_{k<B_j}c_{jk}(x,y_1,\ldots,y_{j-1})y_j^k=0.
+\]
+Assume the coefficients \(c_{jk}\) are polynomials of fixed bounded degree in \(y_1,\ldots,y_{j-1}\), with coefficients in the analytic coefficient algebra
+\[
+ \mathcal A_p(C_*)=
+ \left\{\sum_{m\ge0}u_mx^m:
+ \|u\|_{\mathcal A}^p:=\sum_{m\ge0}|u_m|^pC_*^{mp}<\infty\right\},
+\]
+and their \(\mathcal A_p(C_*)\)-quasi-norms are uniformly bounded. This is a commutative ring: Cauchy multiplication and \(p\)-subadditivity give
+\[
+ \|uv\|_{\mathcal A}^p\le
+ \|u\|_{\mathcal A}^p\|v\|_{\mathcal A}^p.
+\]
+
+Let \(N=\prod_{j=1}^q B_j\). The quotient algebra
+\[
+ \mathcal M=\mathcal A_p(C_*)[y_1,\ldots,y_q]/(P_1,\ldots,P_q)
+\]
+is a free module of rank \(N\) over \(\mathcal A_p(C_*)\), with basis the standard monomials \(y^\alpha\), \(0\le\alpha_j<B_j\). This follows by adjoining the variables successively: each relation is monic in the newly adjoined variable, so each step is free of the prescribed rank over the preceding ring.
+
+For each \(j\), multiplication by \(y_j\) is an \(\mathcal A_p(C_*)\)-linear endomorphism of this finite free module. Its matrix entries are finite sums of finite products of the coefficients of the \(P_\ell\): reduce the finitely many products \(y_jy^\alpha\) using the triangular monic relations. The fixed degree and fixed \(B_j\) make the number of reductions uniformly bounded. The submultiplicative coefficient quasi-norm therefore bounds every matrix entry uniformly. Its characteristic polynomial
+\[
+ \chi_j(x,Y)=\det(YI-M_j)
+\]
+is monic of degree \(N\), and all its coefficients belong to \(\mathcal A_p(C_*)\) with uniform quasi-norm bounds, since a determinant is a finite sum of finite products.
+
+Cayley--Hamilton over the commutative coefficient ring gives \(\chi_j(M_j)=0\). Apply this endomorphism identity to \(1\in\mathcal M\): it says \(\chi_j(x,y_j)=0\) in \(\mathcal M\). Every actual center \((x_i,b_{i1},\ldots,b_{iq})\) satisfying the triangular system defines an evaluation homomorphism from \(\mathcal M\), so
+\[
+ \chi_j(x_i,b_{ij})=0.
+\]
+We have therefore derived, for every transverse coordinate separately, a monic degree-\(N\) relation with analytic longitudinal coefficients in exactly the class already handled above. Apply the analytic coefficient theorem coordinatewise. This yields the same exact profile and Hardy/fine-band conclusions, with constants now also depending on the fixed triangular degrees and coefficient bounds. No branch separation or branch labeling is needed.
+
+For example, the real support may include all branches of
+\[
+ b_1^2=e^x,\qquad b_2^2+b_1b_2-4=0.
+\]
+The first relation is analytic over \(x\); the second is monic in \(b_2\) but depends on \(b_1\). The finite-module argument produces a single monic analytic relation for \(b_2\) valid simultaneously on all four branches, without choosing a square-root branch. This illustrates why the coupled-system formulation is useful.
+
+This is an algebraic reduction of the coupled triangular system to the coordinatewise analytic theorem, not an additional analytic estimate. The essential analytic input remains the bounded functional calculus and the parent shared-profile proof.
+
 **A genuinely non-algebraic example.** In dimension two, take
 \[
  b_i=e^{x_i/2},\qquad x_i=a_i/(R+L).
