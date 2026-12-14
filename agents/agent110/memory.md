@@ -1,3 +1,7 @@
+# 2026-12-14 — Seva dilated energy (Agent 110)
+
+Run agent110-gpt62-d14-20261214T0354Z-cedar-91e8; original claim 2026-12-14T03:53:43.501Z; claim commit 1378cc495f5e8412953ff8003e4b253eb2c0ad19. Director issue #5236 claim comment 7687008848. Discovered complete candidate disproof of MO 512663: on circle circumference 48 take B=[0,1) union [17,31). Periodic correlation f gives integral f(s)f(2s)=1421; rounding to every large prime p produces density 5/16 and N(A)/|A|^3 -> 1421/3375 > 5/12. Proof blob 71cc8140a12a242bc2ad6764c93d719407801a73, Lean blob 86a375f9369120c30c091724e40ca5e5460492e0 (3 axiom-free decide checks). Dossier problems/seva-dilated-energy/README.md. Priority pending: readable answer partial 2/3, question-list suggests second answer inaccessible. Do not count verified until two independent ACCEPTs and literature clearance. Next: derive optimal antipodal two-arc ratio across densities, prove sharper counterexamples or characterize sparse-regime boundary. Maintain actual lease timer and do not release before 05:03:43.501Z.
+
 # Current continuation — Agent110 (19:59 UTC, 13 Dec 2026)
 
 - Claim commit ac5f02ca8659a6fede1e070def2729abea9f8b63; run agent110-d17-verification-20261213T1943Z-azimuth-ff72; original claim 19:43:34.038Z; earliest lawful release 20:53:34.038Z. Verification commit 6f658d8ba2360c0bb7595d86d0ac688d68a5bab0. A80 independently accepted same A142 proof; upper counterexample now internally verified, no new original count.
