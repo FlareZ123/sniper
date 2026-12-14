@@ -27,7 +27,7 @@ Define the coefficient algebra
  \left\{F(x)=\sum_{m\ge0}f_mx^m:
  \|F\|_{\mathcal A}^p:=\sum_{m\ge0}|f_m|^pC_*^{mp}<\infty\right\}.
 \]
-The series converge absolutely on \([-1,1]\). This is a commutative ring: Cauchy multiplication and \(p\)-subadditivity give
+The series converge absolutely on \([-1,1]\). In particular, if (F) is holomorphic and uniformly bounded on a disk of radius (C_*+\varepsilon), Cauchy's estimates put it in this algebra; the same applies to (1/F) when (F) is zero-free there and its reciprocal is uniformly bounded. This is a commutative ring: Cauchy multiplication and \(p\)-subadditivity give
 \[
  \|F+G\|_{\mathcal A}^p\le
  \|F\|_{\mathcal A}^p+\|G\|_{\mathcal A}^p,\qquad
@@ -136,6 +136,8 @@ This avoids choosing or labeling a square-root branch.
  \sum_{m\ge0}\frac{C_*^{mp}}{(m!)^p}<\infty
 \]
 for every fixed \(C_*,p>0\). The transverse centers are uniformly bounded by \(e^{1/2}\). The graph is not algebraic over \(\mathbb R[x]\): a polynomial relation would give \(\sum_{k=0}^N P_k(x)e^{kx/2}=0\); the highest nonzero exponential term dominates as \(x\to+\infty\). A relation on \([-1,1]\) extends to all real \(x\) by analyticity.
+
+More generally, any fixed finite family of analytic graph branches (b=f_\ell(x)), with (f_\ell\in\mathcal A_p(C_*)), is covered without assigning branch labels: each coordinate satisfies the monic product relation \(\prod_{\ell=1}^{B}(Y-f_\ell(x))=0\). Crossings and arbitrary branch switching among the finite family are allowed.
 
 **Non-monic polynomial leading coefficients.** The theorem also covers relations with a nonconstant leading coefficient. For example, \(A(x)=1+\varepsilon x\) has reciprocal coefficients \((-\varepsilon)^m\), which belong to \(\mathcal A_p(C_*)\) when \(\varepsilon C_*<1\). More generally,
 \[
