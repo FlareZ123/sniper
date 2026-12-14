@@ -1,0 +1,5 @@
+'MatrixModule15.leading_eq' depends on axioms: [propext, Quot.sound]
+'MatrixModule15.dot_congr' depends on axioms: [propext]
+'MatrixModule15.dot_zero_left' depends on axioms: [propext, Quot.sound]
+'MatrixModule15.common_diagonal' depends on axioms: [propext, Quot.sound]
+'MatrixModule15.generator_intertwiner' depends on axioms: [propext, Quot.sound]

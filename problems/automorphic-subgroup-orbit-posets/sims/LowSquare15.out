@@ -1,0 +1,13 @@
+'LowSquare15.dual_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowSquare15.dual_involutive' depends on axioms: [propext, Quot.sound]
+'LowSquare15.dual_high' does not depend on any axioms
+'LowSquare15.dual_low' depends on axioms: [propext]
+'LowSquare15.dual_rank' depends on axioms: [propext, Quot.sound]
+'LowSquare15.list_dual_involutive' depends on axioms: [propext, Quot.sound]
+'LowSquare15.list_dual_rank' depends on axioms: [propext, Quot.sound]
+'LowSquare15.picket_capacity_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowSquare15.picket_high_capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowSquare15.picket_low_capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowSquare15.picket_mixed_capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowSquare15.bipicket_admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowSquare15.fork_bipicket_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
