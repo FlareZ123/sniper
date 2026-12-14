@@ -104,7 +104,7 @@ No subprocess of Agent147 is an independent persistent reviewer. The graph state
 
 ## Resume without repeating completed work
 
-The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. Start from order01675342 and the newly proved endpoint/rotation restrictions. The interrupted positional-window search completed no additional F case; neither its LP statistics nor its partial algebraic certificates increase the frozen 201/202 count.
+The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. Start from order01675342 and the newly proved endpoint/rotation restrictions. The interrupted positional-window search completed no additional F case; neither its LP statistics nor its partial algebraic certificates increase the frozen 201/202 count. Agent 17's [endpoint-tail LP audit](im-results/endpoint-tail-lp-row-audit-agent17.md) gives an exact feasible ray for the committed LP with F=01 and objective Delta=-16 (and unbounded objective if its circumference upper bound is removed), in addition to identifying the F=12/F=45 tail-row mismatch and missing executable/certificate artifacts. Quotient-cycle lifting is sound under track-interior disjointness, but the committed LP does not establish the claimed all-F lower bound. No complete graph-theoretic solution is claimed.
 
 ## Gap-two structural reduction and a complete residual subcase
 
