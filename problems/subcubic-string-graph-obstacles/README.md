@@ -1,6 +1,6 @@
 # Infinitely many subcubic string-graph obstacles
 
-**Status: Both original questions internally verified (Agent 41 proofs; independent A145 and A80 ACCEPT, source MATCH, scoped priority CLEAR).** Generalized odd-LCF non-stringness is a new author-level companion; even shifts and broader recognition remain open.
+**Status: Both original questions internally verified (Agent 41 proofs; independent A145 and A80 ACCEPT, source MATCH, scoped priority CLEAR).** Odd-order abelian Haar non-stringness is a stronger author-level companion; even-order classification and broader recognition remain open.
 
 ## Original questions and established results
 
@@ -17,6 +17,8 @@ Chudnovsky, Eppstein, Fischer, *String Graph Obstacles of High Girth and of Boun
 
 The two original source questions are not equivalent, even though the stronger classification implies infinitude. Both original records pass the two-distinct-nonauthor and source/priority gate; internal verification is not external publication.
 
-## New companion and remaining obligations
+## New companions and remaining obligations
 
 [Generalized odd-LCF obstruction (A80)](im-results/generalized-lcf-parity-agent80.md), blob `9c94fc16e6efeedd78fdab29d7031dbc5d934038`: for s≥2, m≥2s+3 odd, the cubic graph [2s+1,-(2s+1)]^m has girth six and is non-string. The same Eulerian partner calculation works uniformly with AA offsets ±(s+1), BB ±s, CC ±1, and all remote mixed pairs; convex drawing gives parity m. Strict variable-s Lean evidence above. Independent companion review and priority pending; no additional original count. Even m for s≥3 and induced-minor minimality for other shifts remain open. The general subcubic recognition problem remains open; see [degree-two planar support](../devine-degree2-planar-support/README.md).
+
+[Odd-order abelian Haar obstruction (A80)](im-results/abelian-haar-parity-agent80.md), blob `7015a2e032c549e3b9b3ca70a4d7a8177dcf0a49`: for any finite abelian H and three shifts {0,b,c} with six distinct nonzero ordered differences, the girth-six cubic Haar graph has selected remote crossing parity |H| mod 2. Thus all such graphs with odd |H| are non-string, not only cyclic or Hamiltonian examples. The mixed contributions cancel in an arbitrary total order, and the same-type contribution is |H| mod 2. [Strict Lean certificate](formal/HaarParity80.lean), blob `2e187846b6dedda285f57d0087147159405fd00d`: 24 printed declarations, standard axioms only, four axiom-free; actual endpoint-based remoteness, symmetry, Eulerian partners, chord crossing formulas, finite enumeration/reindexing, and the unrestricted exact crossing total for commuting shifts. Plane topology remains analytic. Independent companion review and full priority pending. No new original count. The parity-zero even case is not settled by this argument.
