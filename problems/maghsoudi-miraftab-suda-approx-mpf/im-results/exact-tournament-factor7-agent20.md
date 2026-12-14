@@ -35,6 +35,35 @@ It has zero diagonal, and every off-diagonal symmetric pair sums to exactly one.
 
 The local theorem [ExactTournament7.lean](../sims/ExactTournament7.lean) checks both graph-adjacency conditions and all 49 entries of the literal seven-summand integer product using Lean 4.36.0-rc2 with --trust=0 and warnings-as-errors. It uses no admitted axioms. The explicit witness is independently checked in [exact_tournament_factor7_agent20.py](../sims/exact_tournament_factor7_agent20.py).
 
+## General spectral obstructions (all orders)
+
+**Lemma.** In any exact factorization \(BC=T\) of a tournament by simple undirected adjacency matrices on n vertices:
+
+1. Each of B and C has real nullity at most one.
+2. Every nonzero \(v\in\ker B\) satisfies \((\sum_i v_i)^2=\sum_i v_i^2\); likewise for C. In particular every nonzero nullvector has nonzero coordinate sum.
+3. If B is invertible, then
+   \[
+     \mathbf1^{\mathsf T}B^{-1}\mathbf1=\operatorname{tr}(B^{-1}),
+   \]
+   and similarly for C. For invertible **bipartite** B, its inverse has zero diagonal blocks and the condition becomes \(\mathbf1^{\mathsf T}B^{-1}\mathbf1=0\).
+
+**Proof.** From \(BC=T\), symmetry of B,C implies \(BC+CB=T+T^{\mathsf T}=J-I\). For any \(v\in\ker B\),
+\[
+ 0=v^{\mathsf T}(BC+CB)v
+  =v^{\mathsf T}(J-I)v=(\mathbf1^{\mathsf T}v)^2-v^{\mathsf T}v.
+\]
+If \(\dim\ker B\ge2\), the coordinate-sum linear functional has nonzero kernel inside \(\ker B\), contradicting that identity. The same applies to C.
+
+For invertible B, multiply the anticommutator identity on the left by \(B^{-1}\) and take traces. Cyclicity gives
+\[
+ 0=2\operatorname{tr}C
+ =\operatorname{tr}(B^{-1}J)-\operatorname{tr}(B^{-1})
+ =\mathbf1^{\mathsf T}B^{-1}\mathbf1-\operatorname{tr}(B^{-1}),
+\]
+since C is loopless. An invertible bipartite B has inverse supported in off-diagonal bipartite blocks, hence inverse trace zero. \(\square\)
+
+These identities apply to **every** order, regardless of integrality of subsequent C equations, and provide structural screening before exhaustive GF(2) elimination. The kernel identity also gives a second proof of the subdivided-star theorem below: for \(S_k\), a nonzero nullvector is +1 at its center, −1 at each leaf, and zero at each subdividing vertex; the required relation \((1-k)^2=k+1\) forces k=3 when k>0. The conditions are necessary, not sufficient, and no global nonexistence conclusion for n>=9 is inferred.
+
 ## Complete exclusion of orders 2 through 6
 
 Suppose BC=T is a tournament. Its diagonal satisfies
