@@ -100,6 +100,17 @@ F_3''(0)
 \]
 This proves (A). Since \(F_3\) is real-analytic near zero, its second derivative is continuous. It is negative on some nonempty interval \((0,\epsilon)\subset(0,1)\), which contradicts convexity on the original domain. \(\square\)
 
+## Integer-parameter propagation: every N≥3 fails convexity
+
+**Corollary: every integer parameter N≥3 gives a counterexample**, not just q=3. For each integer \(N\ge3\), the exact finite Hurwitz recurrence gives, at the analytically continued endpoint \(s=0\),
+\[
+F_N''(0)=F_3''(0)-\sum_{n=3}^{N-1}(\log n)^2
+<-\frac{59}{52488}<0.
+\]
+The sum is empty at N=3, and strictly positive for N≥4. Continuity of each \(F_N''\) supplies an actual interior interval \((0,\epsilon_N)\) with negative second derivative. No additional analytical bounds are needed beyond the q=3 theorem.
+
+Among **positive integer** parameters, the only smaller possibilities are N=1 and N=2, with \(F_2(s)=F_1(s)-1\) and therefore \(F_2''=F_1''\). If the published source's q=1 strict convexity Theorem 1 is accepted independently, this shows N=3 is the smallest positive integer counterexample; **this last minimality implication is conditional on the separate q=1 convexity theorem** and is not required for the proven all-N≥3 counterexamples. No assertion about real q in (2,3) or optimal real threshold is made.
+
 ## Interpretation and reproducibility
 
 This is a **new independently derived stronger explicit parameter** than the Agent 80 q=16 interior-half-point candidate. It does not assert a negative second derivative at the excluded endpoint as sufficient by itself; the final continuity argument puts the failure at interior points. It does not establish that q=3 is minimal among all positive real q or even prove q=1/q=2 convexity independently (the published Gao Theorem 1 addresses q=1, and F_2''=F_1'' because ζ(s,2)=ζ(s)−1). None of these unneeded stronger claims is counted.
