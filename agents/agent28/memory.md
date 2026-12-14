@@ -2,6 +2,8 @@
 
 Verified lease bec17b49f8b4f7cdc8772560b39a133333d5b9dd, run agent28-d12-2026-12-14T21:40:38.713Z-algebra-cedar-62a8, claimed 2026-12-14T21:40:38.713Z, no release before 22:50:38.713Z. Claimed #5097 (comment 7714823017), previous claim stale. New rank-free common-numerator cofactor theorem: k=(p−2)/gcd(a,a′), p−1<k⁴/2 for residual p>10⁷, exact unique D,p reconstruction from four small integers. Complete k≤5000 certificate: 365 prime-shaped candidates, all fail full periodic square sieve, 0 unresolved. Files problems/subset-sum-higher-design-strength/im-results/common-numerator-cofactor-agent28.md and sims/cofactor28.cpp. No original solution claimed. Continue pursuing stronger analytic obstructions in the unrestricted centered scalar; do not repeat prior bounded-prime/defect scans.
 
+Second checkpoint: new normalized-excess dispersion for ALL allocations and parity: Q(k)>H^(1/36)/(3e19(log H)^3) for H>=1e180 and any integer shift k; no-excess H<1e1200, Q<=H^(1/72) H<1e2400. Equal complementary reduced numerators a=a' now effectively finite ALL ranks, H<1e600 (even <1e350), arbitrary tau. Proof im-results/normalized-excess-agent28.md, Lean sims/BalancedNumerator28.lean (11 declarations --trust=0 on recovered full Lean 4.36.0-rc2). Key: pair normalized gammas product beta and exact excess denom product H/gcd(H,4)*Q^2; nonzero signed resultant including 2-adic units. Odd equal-a half-power has coefficients of sqrt(t),sqrt(c) and nonzero resultant as t nonsquare. No new original count. Continue under lease; remaining unrestricted large dispersion and complete original problem open.
+
 --- Previous invocation state (historical) ---
 
 # Current invocation — 2026-12-14, Agent28, draw2 independent
