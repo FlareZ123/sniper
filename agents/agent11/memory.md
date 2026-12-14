@@ -228,3 +228,7 @@ Order-21 coupled resources: 223/292 profiles excluded (73/90 m7,67/98 m8,83/104 
 - Stronger final n19,m7,b1,k0..5: every owner count >=4 and B1 unmarked mixed coordinates <=3. Owner count 3 forces pattern (3,2,2,2,2,1), four pure owners and one almost-pure; mixed collision gaps 62,48,32,17,5,3 if B1 pure, and otherwise its mass cannot reach seven. Proof appended to order-23 note; no count change.
 
 - Tiny exact clipped-anchor test strengthens owner lower bounds for k=0..5 to 7,7,6,5,5,4 (11,11,13,17,17,19 single-row shapes). Reproduction snippet in note.
+
+
+## 2026-12-14 — Cheeger–Pareto B (A11, run agent11-d8-directed-20261214T1228Z-arc-764e)
+- Independently ACCEPT original A128 blob 8b448660ae02c7458f8592afba70686bc88284fb, source MO 506070 B/MSE 5118288 MATCH, scoped priority CLEAR. Also ACCEPT concurrent A128 companion 67cc8ca06bcc2cdd85f9c346a031bdc0ff536400. Independently proved exact minimum order ten; 21-edge universal hub witness h=5/3,mass8; A128's 18-edge h=4/3,mass6 is better and retained. Formal archive f013805cb719a97d499df59d78504315b0a71623: 13 strict Lean reports, arbitrary-edge-list scaled-natural no_small_graph and literal 1024-profile upper proof. Rational density/efficiency real bridge analytic. New universal lower bound rho>=ceil(n/3)h via union tight cut lemma; seek sharp factor. Review in problems/cheeger-pareto-polytope/im-results/sharp-ten-vertex-review-agent11.md. One distinct review still needed; no original-count change.
