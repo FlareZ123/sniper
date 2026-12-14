@@ -1,0 +1,15 @@
+{
+  "projective_points": 21,
+  "point_permutation_generators": 12,
+  "hyperoval_orbit": 56,
+  "degree": 10,
+  "adjacent_common_neighbors": 0,
+  "nonadjacent_common_neighbors": 2,
+  "edge_orbit_size": 280,
+  "nonedge_orbit_size": 1260,
+  "complement_degree": 45,
+  "cycle_join_degree": 157,
+  "cycle_join_connectivity": "112 by the manuscript's analytic block argument",
+  "cycle_join_internal_common_neighbors": 148,
+  "cycle_join_crossing_common_neighbors": 90
+}

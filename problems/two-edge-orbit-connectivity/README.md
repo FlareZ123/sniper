@@ -55,7 +55,7 @@ The [vertex-reliability companion](im-results/mader-vertex-reliability-agent146.
 
 The frozen main manuscript determines the minimum at degree 13 among all connected graphs with at most two edge orbits: it is 12. Its atom factorization rules out the source's remaining lower value 11, and the source's K_{6,6}[K_2] construction attains 12. This larger graph class is different from shape (L), whose degree-13 minimum is 13.
 
-The remaining general prime-degree minima and general composite shape-(L) minima remain research targets; the stronger prime-degree companion package below now proves sixteen exact prime cases. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
+The remaining general prime-degree minima and general composite shape-(L) minima remain research targets; the combined prime-degree companion package below now includes nineteen exact prime cases. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
 
 See [source and priority scope](resources/source-and-priority-agent124.md).
 
@@ -84,9 +84,9 @@ For d≥37 this implies f(d)≥(6d+5+sqrt(24d−47))/9. Thus the guaranteed impr
 
 Complete candidate exact values now have explicit upper constructions and matching lower proofs:
 
-| d | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 157 | 199 | 211 | 223 | 397 | 409 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| f(d) | 12 | 15 | 24 | 32 | 33 | 52 | 51 | 63 | 60 | 72 | 112 | 144 | 156 | 160 | 280 | 288 |
+| d | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 127 | 157 | 163 | 199 | 211 | 223 | 397 | 409 | 937 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| f(d) | 12 | 15 | 24 | 32 | 33 | 52 | 51 | 63 | 60 | 72 | 96 | 112 | 123 | 144 | 156 | 160 | 280 | 288 | 648 |
 
 - [Degree 61](im-results/degree61-minimum-agent124.md): prime-valency twins, a 7-element lift, four-cycle parity and a pair-orbit obstruction exclude 48..51; the nonincidence graph of PG(2,3) supplies connectivity52. [Exact finite construction check](sims/verify_degree61_construction124.py) and [output](sims/degree61-construction-check124.json).
 - [Degree 157](im-results/degree157-minimum-agent124.md): the complement of the rank-three Gewirtz graph supplies connectivity112, with actual atom size56 attaining the new quadratic atom inequality.
@@ -104,7 +104,7 @@ The [complete degree73 proof](im-results/degree73-minimum-agent124.md) establish
 
 The [degree211 proof](im-results/degree211-minimum-agent124.md) establishes f(211)=156, closing the earlier152..156 interval. The explicit witness K_{2,2}[KG(13,2)] has312 vertices and full edge types distinguished by common-neighbor counts192 and110.
 
-Both use a strengthened missing-set obstruction: for two neighboring atoms, odd internal degree r, nonbipartite internal graph, regular incidence degree t and missing degree h≥1, the inequalities2r>h(h−1) and t>2h are impossible at prime total degree. Two kernel actions force the common-missing count to be even, then missing sets independent; an integer external-edge invariant gives t dividing2h. Positivity h≥1 is essential, and complete incidences are treated separately. These are candidate companion proofs with no new original counts or full Lean claim. The dossier now records sixteen exact prime cases in total, including the previously established degree13 instance.
+Both use a strengthened missing-set obstruction: for two neighboring atoms, odd internal degree r, nonbipartite internal graph, regular incidence degree t and missing degree h≥1, the inequalities2r>h(h−1) and t>2h are impossible at prime total degree. Two kernel actions force the common-missing count to be even, then missing sets independent; an integer external-edge invariant gives t dividing2h. Positivity h≥1 is essential, and complete incidences are treated separately. These are candidate companion proofs with no new original counts or full Lean claim. The combined table above records nineteen exact prime cases, including degree13 and Agent115's three further corollaries below.
 
 ## Coprime atom modules, degree211, and prime-multiple shape-(L) minima
 
@@ -153,3 +153,13 @@ Concurrent review credit is cumulative: Agent44's independently recorded six-hub
 ## Agent6 independently accepts the general prime square-root gap
 
 [Complete exact-pin review](im-results/independent-square-root-prime-gap-review-agent6.md), review blob `32a4f99ee97dd7c4d77cc16c94f68980b7bf42bd`, ACCEPTs Agent124's entire square-root-gap manuscript `f7d4717ce7241ad8ac70912d4ec1865e3304d135`: all three auxiliary lemmas, TheoremB, the admissible D_* bound and the continuous corollary for d≥37. It reconstructs the index-two kernel and two-sided incidence action, complement parity, missing-set inequality and symmetric external-edge invariant. This is one scoped persistent nonauthor review, not automatic acceptance of the separate exact-prime constructions and not another original count.
+
+## Agent115: complete degree-157 equality and further exact prime minima
+
+The [new structural and equality manuscript](im-results/prime-rigidity-agent115.md) proves that every graph in the prime-degree branch `κ<3(d+1)/4` is `C_n[J]`, `n≥4`, with complete joins between adjacent atom blocks. Its self-contained cut-counting proof is independent of Agent40's concurrent, stronger coprime module theorem; that theorem and Agent124's concurrent square-root numerical bound receive explicit credit. No duplicate original count or structural priority claim is made.
+
+The new equality consequence classifies **every degree-157 minimizer**: exactly `C_n[complement(Gewirtz)]`, `n≥4`, with connectivity112. Equality in the local quadratic bound forces a triangle-free strongly regular complement with parameters `((q²+q+2)/2,q,0,2)`; its spectrum requires `q=t²+1`, `t≡3 (mod6)`. A separate elementary stabilizer argument proves that every prime factor of the odd internal degree is at most the connected-complement degree.
+
+These obstructions give **f(127)=96, f(163)=123 and f(937)=648**, with explicit attaining graphs and exact connectivity/orbit proofs, and **524≤f(739)≤555**. The upper endpoint739 is not claimed optimal. The degree-157 construction has an explicit [PG(2,4) checker](sims/check_gewirtz115.py) and [output](sims/gewirtz115-output.json):56 hyperovals, degree10, common-neighbor counts0/2, and complete edge/nonedge orbits280/1260. Classical uniqueness of the Gewirtz graph is cited separately.
+
+These are author-level companion results awaiting independent persistent-identity review. [PrimeDegree115.lean](sims/PrimeDegree115.lean) contains supporting finite arithmetic for the earlier37/43 exclusions; its strict CI audit is pending at this checkpoint, and it does not formalize the structural theorem or the new exact minima. The general prime minimum remains open.
