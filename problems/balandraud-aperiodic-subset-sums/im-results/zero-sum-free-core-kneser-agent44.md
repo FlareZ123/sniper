@@ -174,3 +174,16 @@ T\subseteq-\Sigma^*(B).
 If S has no antipodal pair at all, then \(|U_x|\ge2\); without that stronger hypothesis, singleton representations correspond exactly to antipodal pairs and must not be silently excluded. Since the elements x of T are distinct, their represented subset sums are distinct, although the representing subsets \(U_x\) need not be unique.
 
 The defect-budget problem above therefore has an additional incidence constraint: the complement elements are selected negative subset sums of the same zero-sum-free core. This constraint is absent from a generic Kneser pair and is a concrete point where the Han–Zhong structure theorem may interact with the BGGH setting.
+
+The same obstruction persists for odd \(m\) without full symmetry. In \(\mathbf Z/p\mathbf Z\), take
+\[
+S=\{\pm1,\ldots,\pm k\}\cup\{k+1\},\qquad m=2k+1,
+\]
+with p prime and larger than the interval of all subset sums. Put \(K=k(k+1)/2\). The subset-sum support of the paired part is \([-K,K]\); adjoining \(k+1\) adds its translate \([k+1-K,k+1+K]\), so
+\[
+\Sigma(S)=[-K,k+1+K],\qquad
+|\Sigma(S)|=2K+k+2=(k+1)^2+1=F(2k+1).
+\]
+It is aperiodic because it is a proper interval in a prime cyclic group. The maximum zero-sum-free subset has size exactly \(k+1\): at most one element can be chosen from each antipodal pair, and the extra singleton, while \(\{1,\ldots,k,k+1\}\) is zero-sum-free when p is sufficiently large. Thus this is an asymmetric sharp example with \(\alpha_0(S)=k+1\sim m/2\).
+
+Accordingly, the low-core regime contains the known sharp examples for both parities, including an asymmetric one. Any attempt to close it must account for near-antipodal structure, not merely distinguish \(S=-S\) from \(S\ne-S\).
