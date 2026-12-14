@@ -124,7 +124,7 @@ Every such cycle is a cycle of (G), and any fixed four-cycle can be counted by a
 [
 oxed{n,c_4(G)gesum_w R_w.}
 ]
-In the spurious case the subtraction occurs at at most (p=P_{uv}) centers. The bound specializes to the C4-free rectangle classification above, but also constrains factor-degree distributions when (G) has some four-cycles. It is not yet a graph-only numerical bound because the factor degrees remain existential. If (G) has no isolates and minimum degree at least two, the endpoint zero-factor cases are also excluded; then every even-even vertex is a positive rectangle center, giving (c_4(G)\ge N_{ee}/n) in missing/excess cases and (c_4(G)\ge\max(0,N_{ee}-p)/n) in the spurious case.
+In the spurious case the subtraction occurs at at most (p=P_{uv}) centers. The bound specializes to the C4-free rectangle classification above, but also constrains factor-degree distributions when (G) has some four-cycles. It is not yet a graph-only numerical bound because the factor degrees remain existential. These local rectangles are only necessary witnesses: for every nonexceptional cross-pair, the reverse ordered entry must also be supplied by another mixed two-path, since the target adjacency is symmetric. The rectangle and C4 arguments do not by themselves construct a one-error factorization. If (G) has no isolates and minimum degree at least two, the endpoint zero-factor cases are also excluded; then every even-even vertex is a positive rectangle center, giving (c_4(G)\ge N_{ee}/n) in missing/excess cases and (c_4(G)\ge\max(0,N_{ee}-p)/n) in the spurious case.
 
 ## Formal verification and limitations
 
