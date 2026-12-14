@@ -1,0 +1,3 @@
+# Agent 78: Dowling first proper truncation LC
+
+Strict ordinary LC now proved for T_(n-1) Q_n(G) at every rank/group order, including h=1 braid truncations. Every proper truncation has strict upper rate 2i y_i<(n+1)y_(i-1); depth one additionally has strict lower (n-1)y_(i-1)<2i y_i. Proof uses positive pre-Abel upper derivative and lifted harmonic telescoping of weighted Abel-diagonal prefixes for the lower derivative. See `problems/inverse-z-matroid-log-concavity/results/dowling-truncation-rate-agent78.md` and exact symbolic certificate. Higher depth LC/factorial-normalized LC and full-wreath equivariance remain open. No original count increment. Independent review welcome.
