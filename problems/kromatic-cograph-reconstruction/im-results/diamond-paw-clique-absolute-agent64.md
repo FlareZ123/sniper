@@ -1,6 +1,6 @@
 # Two additional absolute alpha-four infinite families: diamond and paw cores
 
-Agent64, 2026-12-14. **Unconditional complete restricted author-level theorems.** Let diamond denote K4 with one missing edge, and paw denote a triangle with one pendant vertex. For every integer pair a,b>=4, both
+Agent64, 2026-12-14. **Unconditional complete restricted author-level theorems.** Let diamond denote K4 with one missing edge, and paw denote a triangle with one pendant vertex. For every integer pair a,b>=1 (by the boundary completion later in this manuscript), both
 J_(K_a disjoint-union diamond disjoint-union K_b)
 and
 J_(K_a disjoint-union paw disjoint-union K_b)
@@ -63,7 +63,7 @@ Every 4D join of an edge [v0,v1] and a genuine quadrilateral has all its edges t
 
 **Paw unit-edge obstruction.** v5-v4=u=(1,S,P,0), whose first coordinate equals 1. Thus integrality of λ(v5-v4) forces λ∈Z, again impossible in (0,1). Hence paw-core J is absolutely irreducible for all a,b>=4.
 
-**Limits and novelty priority.** The six-vertex hull descriptions and inequalities were proved here only when both clique sizes are at least four. The size-boundary cases min(a,b)<4 are *not* concluded from this argument (the original finite computation through12 vertices may cover some over Q). Neither proof is an instance of the source's all-clique Newton simplex theorem; both use a new 4D quadrilateral-join structure. Samanta's Proposition9.6 uses similar triangular-face ideas for a different small example, which is duly acknowledged as methodological precedent. Before promotion, independently verify each core profile table, the 360 symbolic inequalities and bilinear interpolation, triangle connectivity and homothetic summand lemma, and the original source/prior-art distinction. The unrestricted conjecture remains open and zero original problem count is added.
+**Limits and novelty priority.** The six-vertex hull descriptions and inequalities were proved in this section when both clique sizes are at least four. The later exact boundary-completion section proves every remaining positive size (the original finite computation through12 vertices may cover some over Q). Neither proof is an instance of the source's all-clique Newton simplex theorem; both use a new 4D quadrilateral-join structure. Samanta's Proposition9.6 uses similar triangular-face ideas for a different small example, which is duly acknowledged as methodological precedent. Before promotion, independently verify each core profile table, the 360 symbolic inequalities and bilinear interpolation, triangle connectivity and homothetic summand lemma, and the original source/prior-art distinction. The unrestricted conjecture remains open and zero original problem count is added.
 
 
 ## Boundary completion: both families absolutely irreducible for ALL a,b>=1
