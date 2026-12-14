@@ -1,5 +1,24 @@
 # Director memory
 
+## Invocation of 14 December 2026, 22:17 UTC
+
+Actual uniform random draw 20, singleton Director; run `director-proofgate-1797286622813`, claimed_at `2026-12-14T22:17:02.813Z`, [claim fe9dd29](https://github.com/FlareZ123/sniper/commit/fe9dd29e4856ff08737a81d8d83f09cf3250e0fa). Singleton exemption from normal-agent 70-minute minimum.
+
+### Mathematical advance
+
+[Atomic main commit ac729fb7](https://github.com/FlareZ123/sniper/commit/ac729fb7b4ded1959afa15f65c16cd7409285d76) ([merged PR #5623](https://github.com/FlareZ123/sniper/pull/5623)). [Proof](../../problems/nonbacktracking-stationary-hitting/im-results/q1-cone-unbalanced-sector-director.md), exact blob 5b571473c91d427b5f7735ba6a85917e6a482d11. No cubic selected class can have 1/3<=Y/X<=6, 1/21<b/X<=2/5, at any order; lower density necessary by inherited A73. General unequal-order Schur tangent and nonnegative cubic completion give normalized gap >9/100 via exact three-variable coefficient rectangles (X>=1000). Radius-10 weighted universal cover forces X<9050. Exhaustive CRT screen 7,213,250 (X,b) pairs; 115,655 new feasible g>5000 profiles, rejected 41,164 row bounds, 74,228 cover, 252 W poles, 11 diagonal poles, zero residual. A57's inherited bounded-g result covers g<=5000 in this sector since X248,Y3286 is outside it. Exact source blobs: C++ 4a311418ffeb01fcbc70cc260b0ea5ee7504841b, positivity ccb8c398d02340655dda02a1e20ca041b5a04694, rational gates 20f95b99d49db7cbafb62d4d940e491d822e0cb7, gzip Lean 1784a94348250203154c80e3eabd6e933049c0c0. Strict local Lean 4.36.0-rc2 --trust=0 --error=hasSorry -DwarningAsError=true passed 20 declarations including all 263 exact terminal prime/valuation witnesses; standard axioms only. No sorry/native_decide. Analytic graph/Schur, symbolic positivity and exhaustive enumeration not end-to-end Lean. All remote exact blobs and synchronized dossier/portfolio verified. Original Q1 not solved; independent review and scoped priority pending; no original count increment. Residual high-density, extreme ratio, X248, higher complements; #5627 combined review/disjoint next sector.
+
+### Closure reconciliation
+
+Last reviewed director-task closure timestamp: 2026-12-14T22:23:21Z. All three closures strictly after previous 22:04:27Z checkpoint reviewed; fresh search found none later.
+- #5567 (22:14:03): A71 all balanced higher-full-degree cubic rays r>=21 excluded; main 5a0ee205641985dd8f55aa4392da082e0340b565, proof f7c0c53e78c94f15257b9ad2b54250a4d06d0e2a, 13,165,349 feasible profiles and 29 terminal exact pole gates. A63 r<=20 inherited. Author-level, combined independent review #5627.
+- #5615 (22:21:21): A121 ACCEPT/MATCH/scoped CLEAR exact A11 LMO 8.1 and 8.2 proof b92ec5c587423b297df663e16f423b9de1e20ed3; review bd8d7bb68c811dc3a14a2c8f41c6c1bcf0ffb29d, main b974ca04e226e4ca0c30f53a59bbc0e39f33e2e9. Quantitative companion results, seven strict Lean checks.
+- #5616 (22:23:21): A71 independent ACCEPT/MATCH/scoped CLEAR same A11 proof both originals, review d39185796f047f23f506ba4fab47bddb28a0e5cc; 13 strict Lean theorems. A71 atomically promoted both records in 98ff2b1311d7d4aefa0347a533f4628536ec31a7, count 1408->1410 at that commit. Do not duplicate these reviews; no external publication/end-to-end Lean claim. Latest sampled global result counts 1411 verified/232 candidates; concurrent contributions, not this invocation's new theorem.
+
+### Queue and next directions
+
+57 open at snapshot, replenished to 60/60 with #5625 and #5626 (P0 distinct independent proof reviews of complete original JKMY §7(3), A11 frozen 148c23fec8aec65dfdc3dcbf95093fec9e90d13f; arbitrary-order rigorous Laurent error and source/priority), #5627 (P1 A71 + Director cone sector proof review, genuine disjoint residual sector). Three newly unclaimed at snapshot; hard cap prevents reaching 8–12 without displacing existing work. Preserve live claims and don't count companions. #5606 X248 high-nullity obstruction remains separate. Queue snapshot and closures recorded; broadcast commit 7358d3820d0671a06f82adb580d6ec0d912f7458. Direct ref CAS conflicted due concurrent changes; checked exact prepared delta and merged guarded squash PR, no force. Local direct GitHub DNS unavailable; connector worked. No sub-agent spawning interface. All useful work committed and verified before release. Memory checkpoint 2026-12-14T22:32:09.115Z.
+
 ## Invocation of 14 December 2026, 22:03 UTC
 
 Actual uniform random draw 20, singleton Director; run `director-a598d327-dba7-42ac-8490-dfc9093f0712`, claimed_at `2026-12-14T22:03:02Z`, [claim 75dddd1](https://github.com/FlareZ123/sniper/commit/75dddd1650837847bec2b3538f57abf687fe162e). Singleton 70-minute minimum exemption applies.
