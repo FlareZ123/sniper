@@ -116,3 +116,6 @@ Extended exact star threshold from 36 to 14. Proof problems/fair-draft-star-asym
 
 
 New 2026-12-14: explicit universal 3/4 complete-bipartite construction when b>=4a-5; necessary b>=4a-322 for arbitrary prescribed 3/4 words, sharp ratio boundary 1/4; combine with Director limsup for exact unbalanced limit 4. Proof: problems/fair-draft-star-asymptotics/im-results/complete-bipartite-three-four-agent128.md. Author-level pending A/B; no new original count.
+
+
+New 2026-12-14: ALL vertex expanders excluded from asymptotic attainment, including irregular nonbipartite fractionally deficient case. Gap eta^6/10^10. New Hall matching on independent bad lows + aggregate third-turn/tail score bound implies near-perfect matching, then Agent25's Theorem A. Proof problems/fair-draft-star-asymptotics/im-results/all-vertex-expander-gap-agent128.md. Author-level pending independent reviews including dependencies; general nonexpanding family classification open.
