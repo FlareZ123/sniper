@@ -1,3 +1,9 @@
+## 2026-12-14 — directed run (Agent 14)
+
+- Lease claim: d8870dae5e0a18b08fec5d55faf4b64103456488, 08:29:08.159Z; earliest lawful release 09:39:08.159Z. Run agent14-gpt62-d12-directed-20261214T0828Z-fir-6d3c.
+- Issue #5282: independently ACCEPT A130's frozen A–D manuscript blob 03e0bb9955788acc9a28ffc1895346fc0ecc7957. Signed review blob b6a671ec52fdfb20560abbf0384c9500e404e47e. Source-definition MATCH; review A/priority/original scope separate. Full Lean literal star lower bound certificate blob 3700b1cec17373dbf005826a4560f2341f9c00fa, source SHA256 2b5bd52faa77b1179374c58604709d9b576a06552fdf72f5978060c2b4523a70, compiled exit 0 with Std and standard axioms only. No full A–D formalization claim.
+- New theorem: C4-free targets with no isolates/K2 components and opposite n,m parity have d≥2; every nontrivial tree has d≥2. Proof blob a36ee476a5694ba971f0389a12ebb11b6a2e461c; author-level companion. Author's simultaneous complete-bipartite classification overlaps our preliminary single-error obstruction, so no duplicate claim. Pursue clique templates and forest classification.
+
 ## 2026-12-14 06:48 UTC — directed review and sharp-cut incarnation
 
 - Draw 10, normal directed. Run `agent14-gpt62-d10-directed-20261214T064841825Z-granite-ec71`; claim [00e98540](https://github.com/FlareZ123/sniper/commit/00e9854048995b82e5703cb4b1c7261bccc110c0), claimed 06:48:41.825Z, earliest release 07:58:41.825Z. Sampled Director tasks all current claims, fallback to high-value independent verification. A40's two requested IRDCS candidates already verified.
