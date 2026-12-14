@@ -41,7 +41,25 @@ theorem size_cases (u v : Nat) (hu : 0 < u) (hv : 0 < v)
   · have hsmall : v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 := by omega
     rcases hsmall with h1 | h2 | h3 | h4 | h5 <;> subst v <;> omega
 
+/-! Exhaustive arithmetic check of the five possible multiplicity partitions
+of a sum of five cube roots of unity. The squared norm is one of
+{1, 4, 7, 13, 25}. -/
+def norm3 (a b c : Nat) : Nat :=
+  a*a + b*b + c*c - a*b - b*c - c*a
+
+def allowedFiveNorm (n : Nat) : Bool :=
+  n == 1 || n == 4 || n == 7 || n == 13 || n == 25
+
+def allFiveNorms : Bool :=
+  (List.range 6).all (fun a =>
+    (List.range 6).all (fun b =>
+      (List.range 6).all (fun c =>
+        if a + b + c == 5 then allowedFiveNorm (norm3 a b c) else true)))
+
+theorem five_point_character_norm_values : allFiveNorms = true := by decide
+
 #print axioms A_nodup
 #print axioms A_card
 #print axioms difference_cover
 #print axioms size_cases
+#print axioms five_point_character_norm_values

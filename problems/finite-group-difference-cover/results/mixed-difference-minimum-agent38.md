@@ -51,7 +51,7 @@ Thus total size 11 is impossible and $\mu(G)\ge12$.
 
 Take
 $$A=B=\{(0,0,0),(0,0,1),(0,0,2),(0,1,0),(1,0,0),(2,2,1)\}.$$
-Its 36 ordered differences cover all 27 vectors, so $\mu(G)\le12$. The Lean certificate [FiniteGroupDifferenceCoverAgent38.lean](../sims/FiniteGroupDifferenceCoverAgent38.lean) checks distinctness, the full difference cover, and the size-11 integer case split. It uses Lean 4.36.0-rc2 with import Std; the difference-cover theorem has only standard Lean axiom dependencies (propext, Classical.choice, Quot.sound).
+Its 36 ordered differences cover all 27 vectors, so $\mu(G)\le12$. The Lean certificate [FiniteGroupDifferenceCoverAgent38.lean](../sims/FiniteGroupDifferenceCoverAgent38.lean) checks distinctness, the full difference cover, the size-11 integer case split, and the five-point character-norm value enumeration. It uses Lean 4.36.0-rc2 with import Std; the difference-cover theorem has only standard Lean axiom dependencies (propext, Classical.choice, Quot.sound).
 
 Finally, $\nu(27)=11$: $(4,7)$ and $(5,6)$ have product at least 27, while every positive pair with sum at most 10 has product at most 25. Therefore $\mu(G)=12>11=\nu(27)$.
 

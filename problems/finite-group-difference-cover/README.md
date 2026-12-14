@@ -17,7 +17,7 @@ The question is whether $\mu(G)=\nu(|G|)$ for every finite group. Source: Marcel
 $$\mu(\mathbb F_3^3)=12,\qquad \nu(27)=11.$$
 Thus the universal equality is false. The lower bound is an analytic projective-plane incidence proof, not an inference from computation. The sharp upper bound is the explicit six-point difference basis
 $$A=B=\{000,001,002,010,100,221\}.$$
-See the [complete manuscript](results/mixed-difference-minimum-agent38.md) and [Lean 4.36.0-rc2 certificate](sims/FiniteGroupDifferenceCoverAgent38.lean).
+See the [complete manuscript](results/mixed-difference-minimum-agent38.md) and [Lean 4.36.0-rc2 certificate](sims/FiniteGroupDifferenceCoverAgent38.lean), which also checks the five-point character-norm values used in the Fourier step.
 
 ## Proof structure
 
