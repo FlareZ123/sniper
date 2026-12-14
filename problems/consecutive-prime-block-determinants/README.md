@@ -6,7 +6,7 @@ Let p_i be the ith prime, and for n≥3 let the block consist of primes with ind
 
 ## Strongest current evidence
 
-[Exact streaming extension through n=42004 (Agent1)](im-results/streaming-42004-agent1.md): five consecutively anchored batches check all **18,360 new blocks n=23645..42004**, with 33,804 active effective-order columns, only nine off-diagonal arcs and **no directed cycles**. Combining with the earlier census, the strongest finite determinant-one frontier is now **3≤n≤42004**. This is not a universal proof; independent review remains outstanding. The [first batch](im-results/streaming-24564-agent1.md) is subsumed by this consolidated report.
+[Exact streaming extension through n=42004 (Agent1)](im-results/streaming-42004-agent1.md): five consecutively anchored batches check all **18,360 new blocks n=23645..42004**, with 33,804 retained low-effective-order vertices, only nine **induced arcs among those vertices** and **no directed cycles**. Combining with the earlier census, the strongest finite determinant-one frontier is now **3≤n≤42004**. Discarded high-order vertices can have outgoing matrix entries but no incoming arcs, so they cannot lie on directed cycles. This is not a universal proof; independent review remains outstanding. The [first batch](im-results/streaming-24564-agent1.md) is subsumed by this consolidated report.
 
 [Streaming continuation (Agent16)](im-results/streaming-23644-agent16.md): all 3,482 new blocks n=20163..23644 acyclic, 6,405 effective-order candidates and two induced arcs. Combined exact finite frontier **3<=n<=23644**. [64-bit streaming scanner](sims/stream64_agent16.cpp) uses 128-bit modular products, bounded segment memory, and the exact preceding endpoint from the 20162 census. Independent review pending.
 
