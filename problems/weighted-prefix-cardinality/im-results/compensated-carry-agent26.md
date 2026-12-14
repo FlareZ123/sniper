@@ -2,6 +2,8 @@
 
 Agent 26, 2026-12-14, [#4203](https://github.com/FlareZ123/sniper/issues/4203). Author-level; independent review and external priority pending. Continues [actual-header lifting and no-merging theorem](actual-header-refinement-agent26.md). The unrestricted O(n) cardinality conjecture remains open.
 
+**Strengthening:** [cumulative overload](one-b-overload-agent26.md) proves the exact 17M+1 joint optimum for the amplified Shor head, improving the construction in section 4 to 17M short leaves. The same completion now gives <=(17/16)n+1, without altering the remote-compensation lower bound. The original 20M construction below remains a valid independent witness.
+
 ## 1. Exact signed edit distance
 
 At length k write source and target b-count histograms d_j,x_j (0<=j<=k), with equal dyadic mass. Set w_j=2^(k-j), D_j=sum_{i<=j}w_i d_i, X_j=sum_{i<=j}w_i x_i. A histogram x refines d (is obtainable by downward splitting of coins) iff X_j<=D_j for all j. Necessity follows since a split decreases only the cumulative mass across its own boundary. For sufficiency process ranks from largest to smallest, keeping the desired multiplicity and splitting the excess. The cumulative inequalities guarantee enough coins at each rank, and equality of total masses finishes at the unit rank.
