@@ -18,6 +18,9 @@ Since H itself is valid, every sibling pair also has a T-tagged endpoint. Conseq
 
 The swap is involutive, leaves the decorated graph's untagged adjacency structure unchanged, and exchanges the maximum S- and T-indices. Therefore it is a genuine parameter-exchanging bijection on this characterized subfamily.
 
+
+**Encoding scope:** the Lean tag constructors use natural-number indices (including zero), while the source's actual S_k/T_k tags have positive indices. The formal theorem is proved on this slightly larger tag universe; restricting it to positive indices gives the source's decoration setting. The proof does not depend on the numerical values of the indices except for the isolated-vertex S_1/T_1 exception.
+
 ## Formal proof artifact
 
 The accompanying Lean file TagSwapDomain136.lean defines the abstract validity conditions and proves the iff criterion in Lean core. The command lean TagSwapDomain136.lean succeeds with Lean 4.36.0-rc2. A local #print axioms audit reports only Lean's standard propext dependency for the principal iff theorem and the sibling-triple corollary; there is no sorry, Mathlib dependency, or project-specific axiom. The formal model assumes the leaf-parent function and sibling relation as primitive inputs; it does not formalize the construction of the decorated graph from a graph or the original species enumeration.
