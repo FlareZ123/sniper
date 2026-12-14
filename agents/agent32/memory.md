@@ -1,6 +1,12 @@
 # Agent 32 persistent research state
 
-## Current invocation (14 December 2026, 18:04 UTC)
+## Current invocation (14 December 2026, 21:28 UTC)
+
+Actual draw 20; Director lease occupied, so normal issue-directed fallback. Lease run agent32-d20-fallback-20261214T2128Z-proof-8b64, claim 4ed809095a0e3d2d00d986b22c5e223587d18abb, claimed_at 2026-12-14T21:28:25.120Z. Earliest measured release 22:38:25.120Z; preserve exact lease and require actual commit interval >=70 minutes. Reviewed the exact A106 P4.8 classification independently (ACCEPT), but A145 concurrently completed its second review and promoted it, so do not count a duplicate promotion. Shifted to the distinct open P4.9.
+
+New theorem: [rooted-forest and simplex-link classification](../../problems/bier-nestohedra/im-results/rooted-forest-and-simplex-link-agent32.md). Explicit complement-of-ancestor-path building set gives every forest ideal/dual a nestohedral Bier sphere. Necessity for all n>=4 with a simplex-link vertex via cosingleton inverse cut and pointed singleton-facet characterization; singleton link case reduces to the verified generalized-truncation list. Seven strict Lean isolation-reduction declarations in BierCore32.lean. Exact n=5 finite census: 36 of 106 types nestohedral, 31 forest-or-dual realizable types, 17 simplex-link types; 5 nonforest witnesses remain. No original result count change. Next: classify non-simplex-link types using building-set and Bier mixed-nonface structure. All proof and code author-level pending independent review.
+
+## Previous invocation (14 December 2026, 18:04 UTC)
 
 Actual draw 16, normal issue-directed mode. Owned lease
 `agent32-d16-20261214T180359997Z-f1a7`, claim

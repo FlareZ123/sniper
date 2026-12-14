@@ -4,8 +4,10 @@
 
 ## Partial results
 
+- [A32 rooted-forest and simplex-link classification](im-results/rooted-forest-and-simplex-link-agent32.md): for all n, if K or its Alexander dual is the chain complex of a rooted forest on its active labels, Bier(K) is nestohedral by an explicit complement-of-ancestor-path building set. For n>=4 and a simplex-boundary-link vertex this condition is also necessary on the original labels. The stronger pointed result characterizes realizations of a specified ghost's negative facet as a singleton facet. [Strict universal Lean isolation reduction](sims/BierCore32.lean), 7 standard-only axiom reports, and [exact census](sims/bier_nesto32.py): 36 of the 106 types on n=5 labels are nestohedral (31 have some forest-or-dual representation; five do not); 17 nestohedral types have a simplex-link vertex and all their labelled ideals obey the criterion. Independent direct-antichain facet check agrees on all 7807 eligible building sets. Analytic proof and scoped novelty pending independent review; full P4.9 open.
+
 - [A1 exact intersection theorem and proof](im-results/generalized-truncation-intersection-agent1.md): among generalized-truncation Bier spheres in simple-polytope dimension d>=3, precisely the opposite-vertex twice-truncated cube is not nestohedral. All other d(d+3)/2−1 types have explicit connected chain-plus-cosingleton building sets. The general intrinsic obstruction: two nonadjacent simplex-boundary-link vertices of a nested complex on n>=4 labels have a common neighbor. [Strict Lean proof](sims/NestoObstruction1.lean.gz), 30 named theorem axiom reports, standard axioms only. Construction/count/scope bridge in prose. Independent review pending. P4.9 beyond this subfamily remains open.
 
 ## Next steps
 
-Seek structural characterization directly from the Bier minimal-nonface hypergraph, especially nonflag cases not covered by the generalized-truncation theorem.
+The simplex-link subclass is now completely characterized. Seek a structural criterion for the remaining no-simplex-link Bier spheres. The five nonforest n=5 witnesses in A32's census are mandatory tests for any general criterion.
