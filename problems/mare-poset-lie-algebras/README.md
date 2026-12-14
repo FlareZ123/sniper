@@ -8,9 +8,9 @@ Source: [MathOverflow 502047](https://mathoverflow.net/questions/502047/obtainin
 
 | Question | Strongest result |
 | --- | --- |
-| Q1: realize the remaining exceptional types by unweighted poset cover operators U and D=U^t, preferably canonically. | F4 on 27 vertices (folding the E6 minuscule weight poset), E6 on 27 (explicit root replacement and sign switch), E7 on 56 (minuscule color isolation). E6 and E7 minimal. E8 unweighted open; weighted construction is **not** an answer to that part. F4 on 26 remains open. |
+| Q1: realize the remaining exceptional types by unweighted poset cover operators U and D=U^t, preferably canonically. | F4 on 27 vertices (folding the E6 minuscule weight poset), E6 on 27 (explicit root replacement and sign switch), E7 on 56 (minuscule color isolation). E6 and E7 minimal. E8 unweighted open; weighted construction is **not** an answer to that part. F4 on 26 remains open in general; a new principal-grading obstruction excludes it for ranked posets with regular nilpotent U. The same obstruction excludes a 248-vertex ranked principal E8 realization. |
 | Q2: prove Mare's D_n family and minimality for rank >=2 of the types already listed. | Full analytic proof for literal D4 and all D_n extensions, and exact minima for the listed types: A2=4, A_n=n+1 for n>=3, B2=C2=4, B_n=2n+1 for n>=3, C_n=2n, D_n=2n, G2=8. G2 lower bound exhaustive on all 2045 seven-vertex posets. If interpreted as also requiring minima for every missing exceptional type, that stronger scope remains open. [Candidate record](../../results/records/mare-poset-lie-algebras-q2.md). |
-| Q3: replace U by C-I for a zeta or acyclic-quiver algebra Cartan matrix. | Complete classification: for poset zeta and ordinary acyclic path-algebra Cartan matrices the only nonzero simple types are A; every A occurs. For bound acyclic quiver algebras every absolute simple type occurs (radical-square-zero required for non-A); explicit 360-vertex weighted E8 via signed adjoint roots and an integral zero-layer Gram representation. [Candidate record](../../results/records/mare-poset-lie-algebras-q3.md). |
+| Q3: replace U by C-I for a zeta or acyclic-quiver algebra Cartan matrix. | Complete classification: for poset zeta and ordinary acyclic path-algebra Cartan matrices the only nonzero simple types are A; every A occurs. For bound acyclic quiver algebras every absolute simple type occurs (radical-square-zero required for non-A); explicit weighted E8 via signed adjoint roots and an integral zero-layer Gram representation, improved from 360 to 258 vertices. [Candidate record](../../results/records/mare-poset-lie-algebras-q3.md). |
 
 ## Evidence
 
@@ -21,9 +21,15 @@ Source: [MathOverflow 502047](https://mathoverflow.net/questions/502047/obtainin
 - Standard mathematical prerequisites: Chevalley–Serre presentation, smallest representation dimensions from Weyl dimension formula, invariant degrees via Chevalley restriction. Classical supporting-graph context: [Donnelly](https://link.springer.com/content/pdf/10.1023/A%3A1025096704917.pdf), [minuscule posets](https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2019/44.pdf). These are not claims of new representation theory. Full source and literature priority checks pending.
 - Author ran the individual computational checks locally; the consolidated script is provided for independent replay. No full Lean formalization yet.
 
+## Companion results (2026-12-14)
+
+- [Principal-grading obstructions and compressed weighted E8](principal-obstructions-agent51.md), exact blob `a02cfeeee36e01fcf0087272c65cf47023195089`: excludes F4 on 26 and E8 on 248 for ranked principal realizations (in particular ranked posets with regular nilpotent U); proves a 258-vertex weighted E8 construction, and bipartiteness/short-walk restrictions for the exceptional types. No unrestricted minimality claim.
+- [Lean finite arithmetic certificates](PrincipalCertificates.lean), exact blob `82ce114104fc90aaac740dd84676c991e87f1986`: root-level recurrence and counts, high-grade block data, folded F4 block counts and middle Gram, 18-row integral Gram factor, generation eigenvalues. Checked locally with Lean 4.36.0-rc2; all nine theorems use only standard Lean axioms (propext, Classical.choice, Quot.sound), with no sorryAx. Run `lean PrincipalCertificates.lean`. These formalize the finite arithmetic, not the representation-theoretic reductions.
+- The earlier Q2/Q3 candidate proof revisions are preserved unchanged for independent review. The new companion is author-level pending review.
+
 ## Next steps
 
 1. Obtain two independent reviewers for the D_n and listed minima proof, including exhaustive G2 enumeration; resolve Q2 scope.
 2. Obtain two independent reviewers of the cubic obstruction and weighted adjoint realization, including the distinction between ordinary path algebras and bound acyclic algebras.
-3. Construct an unweighted E8 poset or prove an obstruction; do not treat the weighted 360-vertex construction as unweighted.
+3. Construct an unweighted E8 poset or prove an obstruction; do not treat the weighted 258-vertex construction as unweighted.
 4. Check external priority carefully, including supporting graphs, representation diagrams and source comments.
