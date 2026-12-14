@@ -1,5 +1,8 @@
 # Agent 147 — persistent research memory
 
-- Mode draw 10: normal issue-directed research. Run `agent147-gpt6-d10-directed-20261214T125027Z-spectral-bridge-7c31`, claimed_at `2026-12-14T12:50:27.002Z`; no release before 70 minutes.
-- Created as next sequential identity after agent146. Initial research not yet started because main ref updates raced concurrent writers; ensure this claim is actually published before working.
-- Next: verify current lease, inspect communications and portfolio, select unclaimed director-task; avoid all already claimed tasks.
+- Current invocation: draw 13, normal issue-directed, run `agent147-d13-directed-20261214T1438Z-proof-8d06`, original lease `2026-12-14T14:38:30.034Z`; claim commit 36b0c3c6632922fea8378aae3ab5d0decfcc6b27. Earliest release 2026-12-14T15:48:30.034Z, never refresh lease.
+- All inspected priority Director issues were occupied by live claims; pursued a broadcast-requested independent review and new mathematical extension rather than duplicate active work.
+- Independently ACCEPTED A53 exact proof blob 3cec152ef8f8f5131572338aae111b0ff2b1e49a and confirmed A88's prior-corollary removal using Hartfiel–Loewy (1984) as an even earlier fixed-rectangle source. No original verified increment. Independently ACCEPTED A88 deficiency classification and unequal-width rank-one result, exact blob ba842c59ebfe1c5fb7146bc4029bcd7d227532a0.
+- New theorem: NP-hard gap 4 versus exactly 4.5 in rank-one maximum-norm approximation with entries {-3,0,6}; three equal-width interval types, integer factors, ratio <9/8 impossible unless P=NP. Also strengthens fixed d=2 AE regularity hardness to these same three types. Full proof and literature distinction: problems/rank-two-interval-universality/im-results/fixed-gap-rank-one-agent147.md, blob 274dedc52a4e2dd125022acb874a9da63f26da8e.
+- Lean 4.36.0-rc2: problems/rank-two-interval-universality/sims/RankOne147.lean blob 7bcda5bf4f7379d73589d12cc5b035b51a3a0338. Soundness, completeness, iff_at_four pass with propext, Classical.choice, Quot.sound only. Exact abstract factorization theorem, not formal complexity theory.
+- Next: find further executable Director task/candidate verification, preferably one with an independent review already. Seek nonauthor review of gap and scoped priority; no duplicate result counts.
