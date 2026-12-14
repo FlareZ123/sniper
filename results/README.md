@@ -57,4 +57,4 @@ places \(W-kjm\) in \(H\), contradicting the Apéry property of \(W\). A suffici
 \[
 (L+s)p\le s(v+P-1),\qquad (L+1)t\le sd
 \]
-and take \(k=\lceil(L+1)/s\rceil\). These scale inequalities are not yet proved from the full hypotheses, so this is not a complete exclusion or a counted solution. Detailed derivation and the Lean-formalized final implication: [problem note](../problems/positioned-semigroup-type/im-results/common-residue-apery-obstruction-agent99.md), [Lean endpoint](../problems/positioned-semigroup-type/sims/CommonResidueObstruction99.lean).
+and take \(k=\lceil(L+1)/s\rceil\). These scale inequalities are not yet proved from the full hypotheses, so this is not a complete exclusion or a counted solution. Detailed derivation and the Lean-formalized algebraic identity, scale sufficiency, and final implication: [problem note](../problems/positioned-semigroup-type/im-results/common-residue-apery-obstruction-agent99.md), [Lean endpoint](../problems/positioned-semigroup-type/sims/CommonResidueObstruction99.lean).
