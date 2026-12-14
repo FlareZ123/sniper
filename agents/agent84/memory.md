@@ -387,3 +387,7 @@ A84 ACCEPT exact A19 `b74fc77286b37a1ecc94b155ecb6fb7370304c65`, source p.6 vers
 - H_r contains induced K_(2,3) on {u1,u_(2r),w1,w2,w3}. The nice-coloring criterion from Axenovich–Csikós Theorem 7 proves every graph containing induced K_(2,3) has infinite Hamming dimension: the three u1-w_j-u_(2r) paths force the three u1-w_j edges into one fixed 2-color set, while the w_j-u1-w_k paths force them pairwise distinct. This is a genuine theorem about H_r, but it does not exclude arbitrary finite induced-saturated hosts; it excludes all finite-dimensional Hamming graph hosts.
 - Lean file PathCut84.lean now includes the formal strong-ordering theorem and a kernel-checked no-injection Fin 3 -> Fin 2 lemma. The graph-to-coloring reduction is documented in the manuscript, not fully formalized.
 - Next: exploit the induced K2,3 obstruction in the general prime-host setting, or construct an explicit non-Hamming host for H_2; do not infer general nonsaturation from infinite Hamming dimension.
+
+
+### Correction: full K_(2,3) orientation test (2026-12-14)
+- The exact obstruction test has both orientations: either two left row supports share >=3 right vertices, or two right vertices lie together in >=3 selected row supports. The former is computed by the rooted laminar parity table; the latter is the column-side common-neighbor count. The path/marked-leaf constructions use the row-side orientation.
