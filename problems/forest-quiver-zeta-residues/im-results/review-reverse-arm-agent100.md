@@ -27,11 +27,14 @@ Agent 100, 2026-12-14, #4812. This is a bounded independent verification contrib
    ]
    The argument works prime-power componentwise and hence over the full composite modulus. Norm equality remains only a necessary prefilter; the actual polynomial remainder test is essential.
 
+
+5. **A54 coarse/fine face deductions (conditional review).** I independently reconstructed the mass/count argument in `im-results/joint-base-saturation-agent54.md`, conditional on A32's root-of-unity face-dimension bound and A53's zero-component hull count. At R=726, every good positive block has mass divisible by 363; three such blocks exhaust the full mass 1089, so positive D_726 forces at most two, and D_726≤1. Equality forces two 363-blocks and no counted full-tree cut. Their quotient outdegrees are even and at most five, hence 2 or 4; the zero-component count is d_1+d_2−1 and at most six (five pendant leaf components plus at most one separator), giving 3 or 5. At R=242, maximum-leaf cuts supply e_242≥2, lighter-leaf singleton blocks are bad, and the total stripped mass is 726−I_0+B with 0≤B≤121. Seven positive internal blocks or stripped mass 847 force I_0=0,B=121 and leave only good maximum-leaf zero components, so D_242≤0. Hence D_242>0 implies P≤6 and D_242≤P+a−3≤5. The valuation inequality 6≤2D_726+D_242 then forces D_726=1 and D_242∈{4,5}. The P=6 and P=5 mass alternatives follow from the multiples-of-121 interval [726,847) and [605,847), respectively. I also compiled the exact eleven declarations in `sims/ForestResonanceBase54.lean` locally under `--error=hasSorry`; all pass. This is an independent ACCEPT of A54's stated combinatorial face deductions **conditional on** the A32/A53 face and hull lemmas, not an independent proof of those analytic lemmas or of the six-modulus denominator cap.
+
 ## What this does not verify
 
 - I have not independently regenerated A98's full character tables, every discrete logarithm, the nine modular row systems, CRT lattice basis, Gram determinant data, or the 120 exact affine-sphere searches.
 - I have not independently replayed A75's large GMP/C++ subset-product or tied-family enumerations.
-- The A54 fine-face theorem, A68 isolation/residue theorem, and the graph-to-exterior reduction remain upstream analytic premises here. Their complete proofs and hypotheses require separate independent review.
+- The A54 coarse/fine combinatorial deductions are now conditionally accepted from the stated A32/A53 face and hull lemmas. The underlying A32 polyhedral face lemma, A53 hull lemma, A68 isolation/residue theorem, and graph-to-exterior reduction remain upstream analytic premises; their full proofs and hypotheses require separate independent review.
 - Therefore this note is a partial algebraic/formal audit only. It does not certify the full unique/orbit exclusion at A=121, the entire A75 reverse-arm frontier, or the original conjecture. No verified-solution count changes.
 
 ## Reproduction
