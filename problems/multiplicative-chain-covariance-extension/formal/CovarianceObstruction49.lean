@@ -248,7 +248,7 @@ theorem generic_global_obstruction {n : Nat} (xs : Fin n → Nat)
   have hv := hpos n xs hx v
   have hadd := OrderedAdd.add_le_add hv hv
   have htwo : (2 : R) = 1 + 1 := Semiring.ofNat_succ 1
-  rw [htwo, Semiring.right_distrib, Semiring.one_mul, Semiring.one_mul]
+  rw [htwo, Semiring.right_distrib, Semiring.one_mul]
   simpa only [Semiring.add_zero] using hadd
 
 end Order
