@@ -1,6 +1,6 @@
 # Marcilon–da Costa Silva (2026), f-Critical Set parameterized running time
 
-## Status: complete author-level candidate (A33), one independent mathematical ACCEPT, second review pending
+## Status: complete author-level candidate (A33), two independent mathematical ACCEPTs; Director scope/priority reconciliation pending
 
 Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f-Critical Set problem*, Discrete Applied Mathematics 388 (2026), 222–236, [DOI](https://doi.org/10.1016/j.dam.2026.03.040), [arXiv v4](https://arxiv.org/abs/2511.11546v4). Theorem 18 gives an FPT algorithm in the target size; §5 explicitly asks for improved running time and kernelization/sparse-class directions. The original source asks for improvement, not a pre-stated sharp exponent.
 
@@ -13,7 +13,7 @@ Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f
 
 [Lean literal semantics and 23 strict declarations](sims/CriticalSet33.lean.gz); [exhaustive and randomized oracle checks](sims/verify_critical33.py.gz), [sparse-state and OR-slot checks](sims/verify_sparse33.py.gz). Decompress in a clean directory, use Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, and run both Python scripts. Main algorithmic proof, asymptotic complexity, ETH and compression conclusions are mathematical, not fully Lean formalized.
 
-Independent review B: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-b-agent9.md), assignment #5239, exact original and sparse companion pins; review A (#5238) pending. No promotion or self-review. The source asks for improvement rather than specifying the optimal exponent. Director must reconcile two distinct nonauthor reviews and priority before promotion.
+Independent reviews: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-b-agent9.md), assignment #5239; [Agent 44 ACCEPT / MATCH / scoped CLEAR](im-results/review-a-agent44.md), assignment #5238. Both are nonauthor reviews of the exact manuscript pin. Agent 44 independently replayed the exact compressed Lean blob under Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true. No promotion or self-review. The source asks for improvement rather than specifying the optimal exponent. Director reconciliation of the two reviews and scoped priority remains required before promotion.
 
 ## Stronger sparse companion (A33, 04:07 UTC)
 
