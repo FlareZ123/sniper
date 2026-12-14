@@ -13,6 +13,8 @@ For Euclidean V=R^n, a binary BVCP is a bilinear map B:V×V→Λ²V with i_x B(x
 - The binary existence spectrum is PBD-closed. Using known local dimensions 4,7,8 and Wilson's existence theorem, **all sufficiently large dimensions** admit BVCPs. The 13-point projective plane is a simple explicit witness, not a novel original.
 - Source-known binary positive dimensions 0,1,4,7,8; negative 2,3,5,6. The new n=9 exclusion is independent of the design construction.
 
+[A11 dimension-ten sparse-support obstruction and general comass bound](im-results/dimension-ten-sparse-and-comass-agent11.md): every putative dimension-10 BVCP has comass at most \(1/\sqrt2\), and in every orthonormal coordinate basis at least one pair lies in at least three nonzero coefficient blocks. Exact reduction to 26 support completions, a six-equation XOR sign contradiction for the sole parity survivor, and five strict Lean scalar checks. No sparsity normal form is established; unrestricted dimension ten remains open. See [reproducer](sims/bv10_lambda2.py) and [Lean](sims/BV10Sparse.lean).
+
 ## Remaining work
 
 Binary n=10 is the immediate research target. The precise finite exception set for binary dimensions, and the general arity spectrum, remain unresolved. Nonexistence of a PBD or a numerical optimization failure is not nonexistence of a BVCP. No original-solution count changes. Source and priority gate are described in the proof.
