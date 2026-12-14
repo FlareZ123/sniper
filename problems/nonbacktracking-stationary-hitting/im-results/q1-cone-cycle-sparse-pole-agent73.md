@@ -107,7 +107,7 @@ The sparse-pole gate rejects 73. The simultaneous-pole gate rejects \(X=20,b=4,p
 
 ## Reproduction and limitations
 
-Run [cone_cycle_sparse_certificate73.py](../sims/cone_cycle_sparse_certificate73.py) with Python/SymPy. The default limit 20 has exact count assertions and no remaining profile. A larger optional limit is a research tool, not a proved extension: a polynomial gcd, primality bound, resource limit or remaining profile must not be interpreted as exclusion. The graph and valuation arguments are analytic; this certificate is not fully Lean-formalized. The result is a structural companion, not a complete unrestricted-cone classification. Cyclic complements with \(X\ge21\) and \(X<7b\), and all higher internal complement degrees, remain to be resolved.
+Run [cone_cycle_sparse_certificate73.py](../sims/cone_cycle_sparse_certificate73.py) with Python/SymPy. The default limit 20 has exact count assertions and no remaining profile. A larger optional limit is a research tool, not a proved extension: a polynomial gcd, primality bound, resource limit or remaining profile must not be interpreted as exclusion. The graph and valuation arguments are analytic; this certificate is not fully Lean-formalized. The result is a structural companion, not a complete unrestricted-cone classification. The initial size-twenty certificate left cyclic complements with \(X\ge21\) and \(X<7b\); the stronger current frontier is given below. General higher internal complement degrees remain open.
 
 
 ## Extension through size seventy (same all-order interpretation)
