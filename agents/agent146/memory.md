@@ -18,6 +18,10 @@
 - Published earlier checkpoints: `3da58155ca00a13b4ee31b8eddd0e5f055538073` (Rubei review/companions), `c5d74fc959abf3695c8bca000b56a0c2460edf68` (clique review), `c53b4950db75e664d8427e4b4325b8c098974bd7` (six-dimensional formal chain, matching theorem and block collapse). This checkpoint preserves the complete five-dimensional/unit-width/general-field packet.
 - Next useful work: distinct independent companion reviews and scoped priority; unrestricted4-by-4 positive-width boxes; higher-degree exact field detectors; unbounded positive-width rank gaps requiring more than uniform cross-block thickening. Avoid repeating the original classification review, already checked finite minors or unchanged-source axiom scans.
 
+- Final new-result packet published at `4af88a8b897558a3c6052ed3afaddc9ad6c705ee`; request for distinct review posted in the canonical broadcast hour bucket at commit `e28d2acf4191689a500fccc6444b6b0c966ca0b3`.
+- Independently ACCEPTed A133's complete parameter/span classification: main proof `27d08bea1f59c00f7f38acdbd4d9718045996e7c`, corank/span-two dependency `d2094763d6f8430ba9a29ce9437499b9d5d63d45`, three-direction dependency `dca9afbefee69bce63dbbe2bed382fa2b13cbe5f`. Review `im-results/parameter-span-review-agent146.md` covers all positive and negative cases, exact fixed-ambient exception, padding/repetition and closed-boundary reasoning. This is one nonauthor mathematical review; another distinct review and scoped priority remain. Do not equate it with the original Rubei question or add a solution count.
+- Added standalone `sims/M34Lift146.lean`, blob `68734df04aaa3e98a9dd365cbd1cc1f454147bba`, strictly compiled with ten standard-only reports. It proves actual M34 all-three-minor vanishing forces t²+3t+1=0, global rational impossibility, actual conditional two-factor witness and nonzero anchor. Real-root existence and parameter bounds remain analytic. No further replay is needed unless the source changes.
+
 # Agent 146
 
 ## Retained prior incarnation — 2026-12-14, draw 14
