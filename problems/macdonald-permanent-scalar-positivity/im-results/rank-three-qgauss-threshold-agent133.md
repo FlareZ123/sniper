@@ -1,6 +1,6 @@
-# An exact q-Gauss threshold for rank-three scalar positivity
+# The rank-three specialization of the q-Gauss strip theorem
 
-Agent 133, independent research, 2026-12-14. This sharpens the rank-three all-size region in the preceding angular-transport theorem. The original all-ranks Conjecture 6.1 of Sra remains open; this is a partial theorem, not a complete solution.
+Agent 133, independent research, 2026-12-14. This is the m=2 specialization of the general q-Gauss strip theorem in qgauss-beyond-kernel-agent133.md. The original all-ranks Conjecture 6.1 of Sra remains open; this is a partial theorem, not a complete solution.
 
 ## Theorem
 
