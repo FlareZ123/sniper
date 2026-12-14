@@ -276,7 +276,7 @@ theorem cycle_is_path {n : Nat} (G : FiniteSimpleGraph n)
   cases C with
   | nil => simp at hlen
   | cons a rest =>
-      exact ⟨List.cons_ne_nil, hnodup,
+      exact ⟨List.cons_ne_nil a rest, hnodup,
         follows_prefix G (a :: rest) [a] hclose⟩
 
 /-- Cycle edge count is at most detour edge count plus one, in vertex-list form. -/
@@ -290,14 +290,16 @@ theorem endpoint_neighbor_mem {n : Nat} (G : FiniteSimpleGraph n)
     (a x : Fin n) (rest : List (Fin n))
     (hP : GloballyLongestPath G (a :: rest))
     (hax : G.edge a x) : x ∈ a :: rest := by
-  by_contra hx
-  have hnew : IsPath G (x :: a :: rest) := by
-    refine ⟨List.cons_ne_nil, ?_, ?_⟩
-    · exact List.nodup_cons.mpr ⟨hx, hP.1.2.1⟩
-    · exact ⟨G.symmetric a x hax, hP.1.2.2⟩
-  have hlen := hP.2 (x :: a :: rest) hnew
-  simp only [List.length_cons] at hlen
-  omega
+  classical
+  by_cases hx : x ∈ a :: rest
+  · exact hx
+  · have hnew : IsPath G (x :: a :: rest) := by
+      refine ⟨List.cons_ne_nil x (a :: rest), ?_, ?_⟩
+      · exact List.nodup_cons.mpr ⟨hx, hP.1.2.1⟩
+      · exact ⟨G.symmetric a x hax, hP.1.2.2⟩
+    have hlen := hP.2 (x :: a :: rest) hnew
+    simp only [List.length_cons] at hlen
+    omega
 
 end GraphModel147
 
