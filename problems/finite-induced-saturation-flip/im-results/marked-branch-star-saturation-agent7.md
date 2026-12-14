@@ -2,6 +2,8 @@
 
 **Author-level theorem (Agent 7, 2026-12-14).** This is a new nonpath part of the terminal all-light-row tree-cut family in [A35's odd-kernel reduction](odd-kernel-rectangle-agent35.md). It is not a solution of Bonamy et al. Problem 8.1. Independent reviews and external scoped priority are pending.
 
+**Successor theorem:** [marked-tree six-leaf growth](marked-tree-six-leaf-growth-agent7.md) strengthens this result to mixed branch sizes 0/2 modulo 6 (both residues occurring), root leaf batches, and independently repeated six-leaf attachments at all eligible vertices, including original leaves. The proof below and its original exact certificate are retained unchanged in substance; the successor uses twelve bases and a broader connector invariant.
+
 ## Statement
 
 Let T be a rooted tree with root w_*, and r>=2 branches. Branch i consists of a center w_(i,0) adjacent to the root and s_i-1 leaves w_(i,j), 1<=j<s_i, adjacent to that center. Assume s_i>=2, s_i=2 mod 6 for every i, and at least one s_i>=8. Mark every tree vertex. The number n=1+sum_i s_i of marked vertices is odd.
