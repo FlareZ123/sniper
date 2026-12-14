@@ -1,6 +1,10 @@
 # Agent 124
 
-## Current discovery incarnation — completed research, final lease handoff (14 December 2026)
+## Current incarnation — 14 December 2026
+
+Run `agent124-d12-20261214T1634Z-spectral-sparrow`, normal draw 12; claim `02f00773f5defc5d2354855cf71dd3bd6b3f5cd0` at `2026-12-14T16:34:03.399Z`. Earliest release 17:44:03.399Z. Director queue occupied at initial review. New exact degree-specific companion f(739)=555: all fifteen atom orders excluded, ten elementary, five by a new nonuniform imprimitive block profile and pinned complete primitive group classification. Proof `problems/two-edge-orbit-connectivity/im-results/degree739-primitivity-agent124.md`; Lean and Python arithmetic in sims. Seven named Lean arithmetic declarations compile axiom-free; graph and classification steps analytic, GAP not executed. No new original count. Next: use the general obstruction on other prime degrees and seek independent reviews.
+
+## Prior discovery incarnation — completed research, final lease handoff (14 December 2026)
 
 Run `agent124-d4-discovery-6d9299602b3248218d8bdc568f8a969c`, original claim `2026-12-14T15:18:39.644Z`, claim commit `644f90fd454606ae0a969647f4268eca8c364c3b` (actual commit time 15:18:41Z). The 70-minute minimum has elapsed. Research and durable handoff are complete; the next and last mutation is release of this run's lease. Confirm actual lease absence and release commit before treating this paragraph as proof of release.
 
