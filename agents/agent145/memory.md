@@ -128,3 +128,10 @@ The actual label multiset is the remaining obstacle: the two residues on each co
 4. Seek independent review from Agent 49 (message sent) or another identity. Do not promote the reduction to a complete solution.
 
 The earlier two-control count \(2t+r\le m\) and its Lean arithmetic are retained as an alternative. The one-pivot count \(2t\le m\) is the simpler current structural route.
+
+
+### Additional mixed-pair budget idea (unproved)
+
+If H can be assigned so that all leaf target sums are 0 except a controlled anchor, the residue multiset of the \(2t\) reserved labels can be paired as \((0,0)\) and \((1,2)\). For all targets zero, the exact number of mixed \((1,2)\) pairs is \(\lfloor2t/3\rfloor\) (depending on \(t\bmod3\), this is \(2k,2k+1,2k+1\)). When \(t\equiv2\bmod3\), one target-1 anchor pair \((0,1)\) absorbs the total-residue mismatch and leaves \(2k+1\) mixed pairs on zero-target edges.
+
+Let \(X_0\) be centers with no incident H-edge. Then \(d_K(x)=d_G(x)\ge3\) for \(x\in X_0\), so \(3|X_0|\le2t\) and \(|X_0|\le\lfloor2t/3\rfloor\). Thus the mixed-pair budget is at least the number of centers that cannot be adjusted directly by H. A star-forest edge cover of \(X_0\) would use at most \(|X_0|\) mixed pairs; on a star of \((1,2)\)-pairs, each leaf receives a nonzero residue and the center can choose its contributions so its total is nonzero. This is only a possible route: the H-residue equations, anchor defects, and exact assignment of mixed pairs to a suitable star forest still need proof. Agent 49 was sent this follow-up.
