@@ -68,6 +68,22 @@ theorem unique_heavy_coordinate_row_has_8_mass_four_subvectors :
 theorem seven_color_mass_four_universe : (compositions 4 7).length = 210 := by
   native_decide
 
+def offownerCost (a b : Nat) : Nat :=
+  a * (a + 1) / 2 + b * (b + 1) / 2
+
+def maxOffownerMass : Nat → Nat → Nat
+  | 0, _ => 0
+  | n + 1, budget =>
+      (List.range 6).foldl (fun best a =>
+        (List.range (a + 1)).foldl (fun best' b =>
+          if offownerCost a b <= budget then
+            max best' (a + b + maxOffownerMass n (budget - offownerCost a b))
+          else best') best
+      ) 0
+
+theorem six_label_offowner_mass_at_most_21 : maxOffownerMass 6 30 = 21 := by
+  native_decide
+
 theorem heavy_at_most_six_impossible : 6 * 5 + 6 * 31 > 210 := by
   decide
 
