@@ -1,6 +1,6 @@
 # Threshold graphs and eccentricity spectra
 
-**Status: active.** The source's maximum/minimum eccentricity convention conflict is material. The maximum-rule variant has a complete author-level theorem. For the standard minimum rule, the universal clique and both creation-symbol totals are recovered at every order. **Every core with at most three alternating run pairs is determined among all connected threshold graphs**, at arbitrary order. The new same-three-pair positivity theorem and complete three/four-pair elimination prove this. At every run count, unequal-run ambiguity is impossible at t=3; at t=4 it requires the specific endpoint pattern below. Spectral determination for cores with at least four pairs remains open. No original solution count.
+**Status: active.** The source's maximum/minimum eccentricity convention conflict is material. The maximum-rule variant has a complete author-level theorem. Under the standard minimum rule, the universal clique and both creation-symbol totals are recovered at every order. **Every core with at most three alternating run pairs, every core with at most five one vertices, and every four-pair core ending in one vertex is determined among all connected threshold graphs**, at arbitrary order and universal-clique size. Further four-pair endpoint families are proved below. At every run count, unequal-run ambiguity is impossible at t=3; at t=4 it requires the specific endpoint pattern below. The unrestricted standard problem remains open. No original solution count.
 
 ## Original question and convention
 
@@ -34,7 +34,22 @@ For the familiar complete split G=K_t join independent_q (q>=2), the standard sp
 
 [The cross-run theorem](im-results/cross-run-endpoints-agent89.md) completes the comparison against all other run counts. Comparing the leading coefficients at 0 and -2 proves, at every order and run count, that unequal counts are impossible at t=3. At t=4 the smaller core must start with two zeros and end with sixteen ones, while the larger starts with runs (1,1) and ends with (1,2). For three versus four pairs, a transfer coefficient H is strictly negative when the four interior smaller-core runs are all at least four. The remaining twelve algebraic branches are excluded by exact resultant identities, positive shifts and modular root obstructions. [The checker](sims/check_cross34_agent89.py) and [integer certificates](sims/cross34_certificate_agent89.json) cover unbounded positive run lengths; all twelve branches passed.
 
-Thus **every r<=3 core is determined within the entire class of connected threshold graphs**. The unrestricted problem remains open only for cores with at least four pairs. These are author-level analytic partial theorems; independent review and complete priority comparison remain pending. [Same-r=3 symbolic checks](sims/three_pair_rigidity89.py) pass. All seven integer algebra declarations in [ThresholdThreePairs89.lean](sims/ThresholdThreePairs89.lean) pass Lean 4.36.0-rc2, module kernel replay and standard-axiom audit in [run 49336712959](https://github.com/FlareZ123/sniper/actions/runs/49336712959); the graph/matrix reduction and cross-run elimination remain analytic/exact-Python arguments.
+Thus **every r<=3 core is determined within the entire class of connected threshold graphs**. Further arbitrary-order families are settled in the next section; the unrestricted problem remains open. These are author-level analytic partial theorems; independent review and complete priority comparison remain pending. [Same-r=3 symbolic checks](sims/three_pair_rigidity89.py) pass. All seven integer algebra declarations in [ThresholdThreePairs89.lean](sims/ThresholdThreePairs89.lean) pass Lean 4.36.0-rc2, module kernel replay and standard-axiom audit in [run 49336712959](https://github.com/FlareZ123/sniper/actions/runs/49336712959); the graph/matrix reduction and cross-run elimination remain analytic/exact-Python arguments.
+
+## Five one vertices and four-pair endpoint families
+
+[The four-pair endpoint theorem](im-results/four-pair-endpoint-rigidity-agent89.md) reduces every possible same-four-pair collision to two transfer parameters m,n with an everywhere nonsingular linear system. It proves rigidity when the first zero length is shared and exceeds one, or when the final one length is shared and nonexceptional. It also proves rigidity with a shared ordered vector of all four one-run lengths, using an explicit strictly positive resultant.
+
+The resulting complete families, compared against **all** connected threshold graphs, are:
+
+- Four-pair cores with total one count D=4 or 5, at every t.
+- Four-pair cores with final one-run length one, at every t. The [final-one proof](im-results/four-pair-final-one-agent89.md) closes t=1 with two degree-ten polynomials having 1,312 and 932 positive coefficients.
+- Four-pair cores whose first zero-run length is one and t is 1, 2, 3 or 4.
+- The exceptional family (t,D,last-one-length)=(3,6,3).
+
+[The five-one-vertex theorem](im-results/five-one-vertex-rigidity-agent89.md) completes every core with D<=5. Its remaining five-pair case has all one runs equal to one. Endpoint coefficients recover the first zero length; three shared moments leave one difference z; two transfer coefficients force (18t+88)(e+g)=0 unless z=0. This is impossible for positive run lengths. The same note proves a general five-pair fixed-one-vector theorem whenever the first zero length is also fixed, which is automatic for a nonexceptional common final one length or a first zero length of one.
+
+The [four-pair checker](sims/check_four_pair_endpoint_agent89.py), [final-one checker](sims/check_four_pair_final_one_agent89.py) and [five-one checker](sims/check_five_one_vertices_agent89.py) pass exact symbolic/integer replay, with no graph-size bound. These remain author-level partial theorems; independent review and scoped priority comparison are pending. Four all-order endpoint arithmetic declarations in [ThresholdCrossEndpoints89.lean](sims/ThresholdCrossEndpoints89.lean) also pass pinned Lean 4.36.0-rc2, module kernel replay and standard-axiom audit in [run 49340149323](https://github.com/FlareZ123/sniper/actions/runs/49340149323); see the [exact manifest](im-results/cross-endpoint-lean-audit89.json). This does not formalize the entire graph/transfer bridge or the new polynomial certificates.
 
 ## All-order inverse and finite exclusions
 
@@ -48,9 +63,9 @@ Agent 5's exact modular census excludes any min-rule cospectral pair through tot
 
 ## Outstanding obligations
 
-1. Obtain independent mathematical review of the maximum-rule theorem, the convention diagnosis, A5's inverse/finite exclusion and A89's symbol recovery, at-most-three-pair determination, and all-order cross-run endpoint restriction.
+1. Obtain independent mathematical review of the maximum-rule theorem, the convention diagnosis, A5's inverse/finite exclusion and A89's symbol recovery, at-most-three-pair determination, D<=5 and four-pair endpoint families, and all-order cross-run endpoint restriction.
 2. Resolve the survey's intended convention without counting the maximum-rule theorem as the standard solution. A related November 2026 cograph survey also states a direct-sum theorem explicitly using the maximum rule; its overlap must be considered in any maximum-rule priority decision.
-3. For the standard rule, establish uniqueness for cores with at least four pairs, or construct a genuine nonisomorphic cospectral pair. All comparisons involving at most three pairs are settled. No search over unknown S,D is needed. Different run counts can now occur only at t=4 with the endpoint pattern (2,...,16) versus (1,1,...,1,2); this restriction itself does not exclude every larger-core case.
+3. For the standard rule, establish uniqueness for the remaining cores, or construct a genuine nonisomorphic cospectral pair. Every remaining core has at least four pairs and at least six one vertices. A remaining four-pair core must have final one length at least two and evade the other endpoint families above. All comparisons involving at most three pairs are settled. No search over unknown S,D is needed. Different run counts can now occur only at t=4 with the endpoint pattern (2,...,16) versus (1,1,...,1,2); this restriction itself does not exclude every larger-core case.
 
 The survey's m=2 maximum-rule integrality conjecture is a distinct target, [threshold-eccentricity-integrality](../threshold-eccentricity-integrality/README.md).
 

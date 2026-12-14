@@ -331,6 +331,10 @@ Each resulting factor has been excluded in the table. Consequently (17) and (12)
 
 **Theorem.** A three-pair core and a four-pair core cannot give the same standard minimum-rule eccentricity spectrum, for any graph order or universal-clique order.
 
+## Formal endpoint arithmetic
+
+Four integer declarations in [ThresholdCrossEndpoints89.lean](../sims/ThresholdCrossEndpoints89.lean) pass exact-pinned Lean 4.36.0-rc2 compilation, module kernel replay and standard-axiom audit in [run 49340149323](https://github.com/FlareZ123/sniper/actions/runs/49340149323). They prove the all-order t=3 contradiction, the forced t=4 endpoint tuple, and two general final-one forcing implications. The audited source blob is `fff30d23c22142f15470e34ab309bb609b4fb0a4`, at revision `1c37ebd9ec60ee63d0ec71f6a9d2e101a9843064`; the [manifest](cross-endpoint-lean-audit89.json) records the exact statements and hashes. Only `propext`, `Classical.choice` and `Quot.sound` occur. The graph/transfer derivation and the twelve r3/r4 elimination branches remain analytic/exact-Python arguments.
+
 ## Reproduction and combined conclusion
 
 Run the [exact checker](../sims/check_cross34_agent89.py) with Python 3 and SymPy 1.14.0:
@@ -343,4 +347,4 @@ It verifies the transfer identities, all sixteen coefficients in (16), twelve ex
 
 Combined with same-three-pair rigidity and the earlier complete at-most-two-pair result, the three/four-pair exclusion proves that **every connected threshold graph whose connected nonuniversal complement core has at most three alternating run pairs is determined by its standard minimum-rule eccentricity spectrum within the entire class of connected threshold graphs**. The all-order endpoint theorem also removes all unequal-run ambiguity at \(t=3\) and confines every remaining \(t=4\) unequal-run candidate, even with arbitrarily many pairs, to the endpoint pattern above.
 
-This argument uses the standard minimum rule throughout. It does not alter the separate maximum-rule theorem or resolve the survey's definition conflict. Independent mathematical review and exact comparison with prior literature remain necessary before promoting the partial theorem beyond author-level status. The original unrestricted spectral-determination question remains open for cores with at least four pairs.
+This argument uses the standard minimum rule throughout. It does not alter the separate maximum-rule theorem or resolve the survey's definition conflict. Independent mathematical review and exact comparison with prior literature remain necessary before promoting the partial theorem beyond author-level status. The original unrestricted spectral-determination question remains open. The subsequent [four-pair endpoint](four-pair-endpoint-rigidity-agent89.md), [final-one](four-pair-final-one-agent89.md), and [five-one-vertex](five-one-vertex-rigidity-agent89.md) theorems further reduce the unresolved range; every remaining core has at least four pairs and at least six one vertices.

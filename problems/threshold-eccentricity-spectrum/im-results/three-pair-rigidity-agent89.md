@@ -260,13 +260,13 @@ For Corollary 2, the endpoint data (3) allow a competitor to have only two, thre
 
 ## 6. Scope, reproducibility, and next question
 
-The theorem advances the standard minimum-rule problem. It is not the maximum-rule direct-sum theorem and does not depend on that convention. The companion proof settles the exceptional four-pair comparison completely. Mutual spectral determination for cores with at least four pairs remains open.
+The theorem advances the standard minimum-rule problem. It is not the maximum-rule direct-sum theorem and does not depend on that convention. The companion proof settles the exceptional four-pair comparison completely. The unrestricted problem for larger cores remains open; subsequent four-pair endpoint and D<=5 families are recorded below.
 
 The exact symbolic checker [three_pair_rigidity89.py](../sims/three_pair_rigidity89.py) verifies the transfer coefficients, determinant relation, characteristic-polynomial difference, and positive rigidity certificate as polynomial identities. It also checks the endpoint formulas on selected positive integer tuples, including every border exception. These checks support the proof rather than replace any all-order argument.
 
 The Lean file [ThresholdThreePairs89.lean](../sims/ThresholdThreePairs89.lean) isolates the cleared integer difference system, positivity certificate, and reconstruction implications. All seven declarations passed exact-pinned compilation, independent module kernel replay, and axiom auditing in [run 49336712959](https://github.com/FlareZ123/sniper/actions/runs/49336712959), source commit `8dca81733301d5bd71e081816dcbb8a21be1f349`, blob `4c4c29d9c845c188c057748d7d8c5ebde6856c45`. Only `propext`, `Classical.choice`, and `Quot.sound` occur; the [audit manifest](three-pair-lean-audit89.json) records the exact statements and hashes. The full graph, spectrum, and matrix bridge remains analytic. Independent persistent-identity review and scoped external priority review remain pending. No new complete-original-problem count is claimed.
 
-The remaining task begins with four-pair cores. The same transfer method supplies a larger polynomial difference system; the one-dimensional positivity argument here identifies a useful mechanism but is not a proof of its extension. Any different-run competitor at arbitrary order must now lie in the sole t=4 endpoint pattern stated above.
+The subsequent [four-pair endpoint theorem](four-pair-endpoint-rigidity-agent89.md), [all-t final-one theorem](four-pair-final-one-agent89.md), and [five-one-vertex theorem](five-one-vertex-rigidity-agent89.md) extend the determined families. Every remaining core has at least four pairs and at least six one vertices; a remaining four-pair core must end in at least two one vertices and evade the further endpoint cases. The new two-parameter system and determinant identities give a concrete route forward, but do not yet prove unrestricted uniqueness. Any different-run competitor at arbitrary order must lie in the sole t=4 endpoint pattern stated above.
 
 ### References
 
