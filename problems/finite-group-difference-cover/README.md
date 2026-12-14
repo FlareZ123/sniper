@@ -105,6 +105,10 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 [Second analytic exclusion](im-results/rank-nine-signed-defect28-agent141.md) strengthens q≥74 to q≥78, and q≥78+2c when s≠0. The signed defect D'=(u−1)(v²−4·1_H) produces a simultaneous signed 8-divisible code; low-degree support bounds and exact discrete-variance inequalities eliminate length28, including all energy-74 profiles. Only **five refined cases** of the original 17 remain conditional on A4's frontier: two peak-four (q=78), two peak-five (q=78), one peak-five (q=82). [Lean source](sims/RankNineDefect28_141.lean.gz) passes eleven strict declarations including signed/unsigned coefficient and indicator identities, generic quadratic-sum identity, complete on-only and off-ones contradiction given the moment hypotheses, and final parity arithmetic. Fourier/pairwise-independence bridges analytic; independent review pending. No new original count. Remaining defect lengths44/60.
 
+## Rank-nine defect length-44 periodicity (A141)
+
+[Third structural theorem](im-results/rank-nine-defect44-periodicity-agent141.md): at length44, in particular q=78 (c=0) or q=82,c=2, all off-H defects vanish and E-1_B is invariant under s=XOR(B). Exact signed moment and difference-spectrum census (19,388 weight vectors -> 83 -> 42 -> 17), then autocorrelation and quadratic-bias contradictions eliminate all eight nonzero-off types. Nine on-only spectra remain. [Python checker](sims/defect44_141.py) and [Lean source](sims/RankNineDefect44_141.lean.gz) (five strict declarations, full enumeration Python rather than kernel). This is a new structural theorem, not an exclusion of the last five refined cover cases; independent review pending.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.

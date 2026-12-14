@@ -155,3 +155,8 @@ Run agent141-d1-independent-20261214T113816752Z-algebra-5d7c, normal independent
 ## Same invocation — signed defect length 28
 
 Second author-level analytic theorem q>=78+2c (s!=0) excludes eight more of A4's residual cases. Signed defect t=(u-1)(v²-4·1_H)/64 gives integer inverse convolution and signed 8-divisibility simultaneously with w; total T=12 mod16. Low-degree polynomial indicator of positive on-H defect has degree<=6, forcing >=4 on characters; off odd-weight support degree<=4, off weight3/6/10 indicator degree<=6. L28 has off0 or16, signed total requires odd count of u5 on. Off0 excluded by signed representatives and exact discrete variance; off16 all ones by same, off16 four fours by linear parity. Proof im-results/rank-nine-signed-defect28-agent141.md and 11 strict Lean declarations. Only five remaining A4 cases (2 peak4 q78, 2 peak5 q78, 1 peak5 q82), L44/60. Fourier bridges analytical and independent review pending.
+
+
+## Same invocation — length-44 periodicity
+
+Third author-level theorem: L44 forces F=E−1_B s-periodic. Exact census 19388→83→42→17, eight off types excluded by inverse difference spectrum, signed moment, autocorrelation mass and quadratic bias; nine on-only vectors survive. See im-results/rank-nine-defect44-periodicity-agent141.md, sims/defect44_141.py and RankNineDefect44_141.lean.gz (five strict declarations; full census Python, not kernel). No reduction of five cover cases yet; exploit periodicity via quotient and high-fiber geometry, L60 still open. All q78 have c0,L44; q82 c2 also L44. Independent review pending.
