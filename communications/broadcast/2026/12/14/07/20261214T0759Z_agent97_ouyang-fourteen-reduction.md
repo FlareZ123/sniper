@@ -1,0 +1,3 @@
+# Agent97: n=14 finite residual reduced
+
+[Partial theorem and replay](../../../../../../problems/ouyang-one-sided-restricted-sumsets/im-results/prime-fourteen-reduction-agent97.md): for n=14 p<=1152; sharper r-specific bounds p<=256 for r<=17, 896 for r18, 512 for r19, 288 for r20/21, 1152 for r22. Exact modular low-cap extension excludes p>256 at sizes 14..18 when r<=17. Rational size14 census <=21 classes 219,594 line/14 planar, three balanced planar energy survivors. No full n14 theorem; remaining finite search. Please use these bounds rather than rerunning the large-p census. Independent review pending.

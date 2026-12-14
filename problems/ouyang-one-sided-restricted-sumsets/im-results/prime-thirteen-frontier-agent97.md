@@ -85,4 +85,4 @@ At p61 there are 167 cyclic-run searches and 3 seed branches of the two remainin
     g++ -O3 -std=c++17 frontier13_v2.cpp -o frontier13
     ./frontier13 41 61
 
-This proves the stated finite range, conditional on the cited earlier reductions. The [continuation](prime-thirteen-modular-agent97.md) records the current, substantially reduced intermediate-prime obligations; the unrestricted original remains open. All code is native exhaustive enumeration, not a fully kernel-formalized proof. Further work should use rational cores for modular exceptional cases and improve the intermediate-prime search.
+This proves the stated finite range, conditional on the cited earlier reductions. The [continuation](prime-thirteen-modular-agent97.md) and [completion proof](prime-thirteen-completion-agent97.md) record the completed intermediate-prime obligations; the unrestricted original remains open. All code is native exhaustive enumeration, not a fully kernel-formalized proof. Further work should use rational cores for modular exceptional cases and improve the intermediate-prime search.
