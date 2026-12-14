@@ -19,6 +19,15 @@ theorem discriminant_ge_17 (h c : Nat) (hh : 2 <= h) (hc : 1 <= c) :
     omega
   omega
 
+/-- The exceptional Rayleigh difference is strictly positive in every
+    nonempty parent state. -/
+theorem rayleigh_special_strict (h c : Nat) (hh : 2 <= h) (hc : 1 <= c) :
+    c*(c+1) < h*(c+1)*c := by
+  have hlt : 1 < h := by omega
+  have hcpos : 0 < c*(c+1) := Nat.mul_pos (by omega) (by omega)
+  have hm := Nat.mul_lt_mul_of_pos_right hlt hcpos
+  simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
+
 /-- Rayleigh's two-variable stability inequality for the exceptional
     two-step endpoint kernel. -/
 theorem rayleigh_special_nonneg (h c : Nat) (hh : 1 <= h) :
@@ -28,5 +37,6 @@ theorem rayleigh_special_nonneg (h c : Nat) (hh : 1 <= h) :
 
 #print axioms discriminant_ge_17
 #print axioms rayleigh_special_nonneg
+#print axioms rayleigh_special_strict
 
 end TwoStepKernel32
