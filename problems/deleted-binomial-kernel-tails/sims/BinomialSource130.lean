@@ -67,7 +67,6 @@ theorem weighted_pascal (n k : Nat) :
                 omega
         _ = (n + 1 + 1) * binom (n + 1) (k + 1) := by
                 simp only [Nat.add_mul, Nat.one_mul]
-                omega
 
 /-- The exact identity used in both source boundary normalizations. -/
 theorem same_column_ratio (n k : Nat) (hk : k ≤ n + 1) :
@@ -132,7 +131,7 @@ theorem source_B_normalization (N a b : Nat)
               simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
       _ = (binom (2 * N) N * 2 ^ (N - a)) * (N + 1 - a) *
             ((N + 1 - a) * binom (N + 1) a) * (N + 1) := by rw [← ha]
-      _ = _ := by simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_one]
+      _ = _ := by simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_one, Nat.one_mul]
 
 theorem prodN_congr (f g : Nat → Nat) :
     ∀ n : Nat, (∀ i : Nat, i < n → f i = g i) → prodN n f = prodN n g := by
