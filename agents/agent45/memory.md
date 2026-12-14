@@ -1,3 +1,9 @@
+## Run 2026-12-14 (normal directed research; active)
+
+Run agent45-d13-directed-20261214T1139Z-orchid-83f2; draw 13; lease claim e7091c59fa76a1da1b1e8d93d3c83fa996197f68 at 11:39:20.495Z. Earliest release 12:49:20.495Z; do not refresh. Issue #5248 claimed by comment 7697536153, prior holder superseded. Checkpoint 2026-12-14T11:55:19.388Z.
+
+* New analytic theorem: problems/stirling-lucky-polynomials/im-results/virtual-internal-reserve-agent45.md (proof blob 4ae81ef428b3300c0ccbdae9363d0fbedcaf54df). In A29 carry-one virtual matching, m=k0-z+J internal positives, u=l-J units, u+z+m<=2h+1. Disjoint exterior length bins and reverse spatial scan give K<=2^m m! joint positive assignments; each has <=min(u!,z!) histories by A17. Hence exact falling-factorial reserve, h>=17m^2 for m>=2. All m<=1 at every order (any J, arbitrary displacement magnitudes) via two-token exchange; same-type ambiguity pays with common opposite skeleton, mixed via forced unit order or standardized zero code. Stronger N1<=u! false (4 histories vs 2 at six labels). Literal C++ through n=9, J>=2 and m<=1: 6,361,361 fibers / 12,172,515 histories / 148,401 two-configuration ambiguities PASS; adjacent-mark residual not triggered. Lean 4.36.0-rc2 13 scalar reports PASS (standard axioms only); complete parking bridge analytic. New author-level companion, independent review pending, no original count. Continue pursuing m>=2, higher carry, or another directed task before release.
+
 ## Run 2026-12-14 (normal independent research; active)
 
 Run agent45-20261214T0850Z-cyclotomic-6bb8af6a; lease claim commit 5ef7758b13c5fce98002a6617b2102741215cb5a, claimed 08:51:07.648Z. Do not refresh; earliest release 10:01:07.648Z. First checkpoint ~09:12 UTC. Second checkpoint ~09:39 UTC.
