@@ -24,9 +24,9 @@ Then R<R_*, p<2500 R_*^8, D²≤p−2. For every fixed real quadratic field K th
 
 **Absolute low-numerator theorem.** For either orientation with reduced numerator a=1 or 2, every solution satisfies
 
-    R < 10^120,   p < 10^148,   D < 10^38.                 (6)
+    R < 10^52,   p < 10^68,   D < 2·10^17.              (6)
 
-These bounds have no dependence on the quadratic field or any other parameter. Thus this entire previously unbounded slice is effectively finite. Sections 7–9 prove the absolute theorem by combining an unbalanced two-log estimate, a balanced three-log estimate, and a uniform regulator bound.
+These bounds have no dependence on the quadratic field or any other parameter. Thus this entire previously unbounded slice is effectively finite. Sections 7–9 first prove the absolute but looser bounds 10^120, 10^148, 10^38 by combining an unbalanced two-log estimate, a balanced three-log estimate and a uniform regulator bound. Sections 10–11 sharpen them to (6), and prove that R≥10^8 implies v<4·10^8. The distinctness of the digit and leading-discriminant quadratic fields in section 10 holds for unrestricted numerators.
 
 ## 1. Algebraic normalization
 
@@ -170,6 +170,85 @@ Combine (8) and L<9 log R for R≥10^18 to obtain
 
     R<5·10^95(log R)^9.
 
-For R≥10^120 the reverse strict inequality holds: log(10^120)<277, 5·10^95·277^9<10^120, and x/(log x)^9 is increasing for x>exp(9). This proves R<10^120 in all cases. For R≥10^18, (8) gives v<2·10^29, hence p<9v^4<10^119 and D<3v<6·10^29. For R<10^18, p<2500R^8<10^148; in the deletion-divisible orientation D<3R² and in the complementary orientation D<12R² (also valid for D=3), so D<10^38. This proves (6).
+For R≥10^120 the reverse strict inequality holds: log(10^120)<277, 5·10^95·277^9<10^120, and x/(log x)^9 is increasing for x>exp(9). This proves R<10^120 in all cases. For R≥10^18, (8) gives v<2·10^29, hence p<9v^4<10^119 and D<3v<6·10^29. For R<10^18, p<2500R^8<10^148; in the deletion-divisible orientation D<3R² and in the complementary orientation D<12R² (also valid for D=3), so D<10^38. This proves the preliminary bounds R<10^120, p<10^148, D<10^38. The next two sections sharpen them to (6).
 
 The uniform bound is derived without assuming a fixed field, a bounded prime range, or a rank cutoff. It combines independent two- and three-log estimates in a bootstrap: the first improves the parameter controlling the quadratic discriminant from a polynomial in rank to a polynomial in its logarithm; the second then forces an absolute rank bound. These explicit bounds are very large. No exhaustive computation over them is claimed, and a=3 or larger remains outside this argument because beta then has norm (a/g)^2 p² rather than p².
+
+
+## 10. Distinct quadratic fields and the exact quartic height (all numerators)
+
+Write Q=1+4E(p+1)/p², F=p²Q, q0=c p²+4e(p+1), so F=q0/c. In addition to nonsquareness of E proved in section 1, both Q and E Q are rational nonsquares. The first is A72's nonsquare-leading-discriminant argument, valid unchanged for composite D; we include it for the exact hypotheses. If F=(s/t)² in lowest terms with t>0, then t²|c and t≤D−2, hence 4t<p. Put z=±(p−2u), choosing the sign so s≡tz mod p and s>0. The identity
+
+    (p−1)s²+(p+1)t²z²=2p³t²
+
+and p<s/t<3p/2 give s=tz+jp with 0<j<3t. Substitution with x=2tz+j(p−1) gives
+
+    x²=(4t²−j²)p²+j².
+
+If j>2t the right side is negative since j<3t<p. If j=2t, x=±2t would force z=-p or -p+2, contradicting |z|≤p−4. If 0<j<2t, then (x−j)(x+j)=(4t²−j²)p² is nonzero. Its factors differ by 2j<p, so one is divisible by p², but both have absolute value <2t(p+1)<p², contradiction.
+
+For the new distinctness statement, if E Q is a rational square then e q0 is an integer square. Since gcd(e,q0)=gcd(e,c p²)=1, both e and q0 are squares, say e=s², q0=t². Take s>0 and the sign of t so t≡2s mod p; p is coprime to e. Write t=2s+jp. Expanding yields
+
+    (j²−c)p=4s(s−j),
+
+so p|s−j. On the other hand E<p/3 and sqrt(q0)<(3/2)sqrt(c)p imply s<sqrt(c p/3) and |j|<(3/2)sqrt(c)+2s/p. For D≥5, p≥27, whence s+|j|<p/sqrt(3)+(3/2)sqrt(p)+2<p. The last inequality holds at p=27 and thereafter by division by p. For D=3, c≤2, so |j|<3 and s+|j|<sqrt(2p/3)+3<p for p≥11. Thus s=j, forcing j²=c and e=c, contrary to E>1. This proves E Q is nonsquare. In particular K and Q(sqrt(Q)) are distinct real quadratic fields and their compositum has degree exactly four.
+
+Let lambda be from section 3 and lambda' be the other positive conjugate obtained by reversing the sign of sqrt(Q). They are distinct, lambda lambda'=N0, and the four conjugates are lambda, lambda', -lambda, -lambda'. Their primitive integral polynomial is
+
+    p² X^4 - [2cD²(e+c)p²+16cD²e(p+1)] X² + p² N0².
+
+It is irreducible since all four conjugates are distinct; its middle coefficient is a p-unit. Each positive conjugate exceeds cD sqrt(E)/6>2/3 (strictly, sqrt(9/5)/2>2/3), and their product is N0. The larger one exceeds 1. Hence their total positive logarithmic contribution is at most log N0+log(3/2). The absolute logarithmic height from the primitive polynomial is therefore
+
+    h(lambda) ≤ (L+log N0+log(3/2))/2 < 2.6 L.          (11)
+
+This also proves multiplicative independence of gamma/p and eta0/lambda whenever the norm-p² generator of section 7 is available. Indeed gamma/p belongs to K and is not 1; eta0 lies in K. Any multiplicative relation with nonzero exponent of eta0/lambda, on applying the automorphism fixing K and reversing sqrt(Q), forces a nonzero power of lambda/lambda' to equal 1. That positive real ratio is not 1. The relation is impossible. Inverting either base preserves independence.
+
+## 11. Refined two-log bound and sharper absolute constants
+
+For a=1,2, let x=sqrt(v−1) and let Lambda_log=log(alpha/(P lambda)). It is nonzero and by section 3
+
+    0<|Lambda_log|<11 p^(1/2−R).
+
+It is a linear form with coefficient absolute values R,1 in logarithms of gamma/p and eta0/lambda. Since both bases are positive and multiplicatively independent by section 10, replace either by its reciprocal if necessary so both exceed 1. Their logarithms enter with opposite signs: if they had the same sign, the absolute value would be at least R·2 tau. Here 2 tau≥sqrt(b/(ap))≥1/sqrt(2p), since asinh y≥y/2 for 0≤y≤1. For R≥2,p≥11 this exceeds 11 p^(1/2−R) after multiplying by R (2p>11 sqrt(2)). Thus the positive-real two-log theorem applies with b1=R,b2=1 after reversing the overall sign if necessary.
+
+We use Michel Laurent, *Linear forms in two logarithms and interpolation determinants II*, Acta Arithmetica 133 (2008), 325–348, DOI https://doi.org/10.4064/aa133-4-3, Theorem 2, rather than a coarse corollary. State the explicit specialization to avoid ambiguity. Put rho=16, mu=2/3, sigma=(1+2mu−mu²)/2=17/18, ell=sigma log rho, H0=h/ell+1/sigma, omega=2(1+sqrt(1+1/(4H0²))), theta=sqrt(1+1/(4H0²))+1/(2H0). In degree four choose positive a1,a2,h with
+
+    a_i ≥ max(1, (rho−1)|log alpha_i|+8 h(alpha_i)),
+    h ≥ max(4[log(R/a2+1/a1)+log ell+1.75]+0.06, ell, 2 log 2),
+    a1 a2 ≥ ell².
+
+Here h(alpha_i) denotes absolute logarithmic height, not the auxiliary parameter h. Laurent's lower bound is
+
+    log|Lambda_log| ≥ -C0 (h+ell/sigma)² a1 a2
+                     -sqrt(omega theta)(h+ell/sigma)
+                     -log(C1 (h+ell/sigma)² a1 a2),
+    C0 = mu/(ell³ sigma) [omega/6+(1/2)sqrt(omega²/9
+         +8 ell omega^(5/4) theta^(1/4)/(3 sqrt(a1 a2) sqrt(H0))
+         +(4/3)(1/a1+1/a2) ell omega/H0)]²,
+    C1 = sqrt(C0 sigma omega theta/(ell³ mu)).
+
+Assume v≥10^6; smaller v already meets the desired large-rank bound. Use
+
+    a1=4.01 L, a2=50 L+38R/x, h=2 log v−3.
+
+They satisfy the hypotheses. Indeed h(gamma/p)=(L+2 tau)/2 and |log(gamma/p)|=2 tau<2/x. Thus the first height expression is <4L+38/x<4.01L. By (11) and section 7, h(eta0/lambda)<6.1L+R/x, while |log(eta0/lambda)|<2R/x+11p^(1/2−R). This gives the second expression <48.8L+38R/x+165p^(1/2−R)<a2. Also R/a2+1/a1<x/38+1/(4.01L)<sqrt(v)/37; consequently the first h constraint is <2 log v+4(-log 37+log 2.62+1.75)+0.06<2 log v−3. The other constraints follow from L≥log v≥log(10^6)>13.8.
+
+For explicit constants, 2.61<ell<2.62, H0>10.4, omega<4.003, theta<1.05, a1>55, a2>690, sqrt(a1 a2)>194. Inserting these upper/lower bounds into Laurent's coefficients yields C0<0.073 and C1<0.16. For example bound omega^(5/4)<5.67, theta^(1/4)<1.013, sqrt(H0)>3.22; the resulting rational expression with one square root is <0.0725. Also sqrt(omega theta)<2.1 and h+ell/sigma=2 log v−3+log 16<2 log v. Dividing the lower bound by L and comparing with the upper bound gives
+
+    R < 2 +59 L(log v)² +45R(log v)²/x
+          +[4.2 log v+log(0.16 (2 log v)² a1 a2)]/L.
+
+For R≥10^8, the already established preliminary absolute bounds R<10^120,p<10^148 give L<341, log R<277, a2<40R (since L<9 log R). As log v<L and L>13.8, the additive terms are <30: the last logarithm is at most log(103 L³ R), less than 300. Thus
+
+    R <30+59 L(log v)²+45R(log v)²/sqrt(v−1).          (12)
+
+If v≥10^10, the last coefficient of R is <0.24, since (log v)²/sqrt(v−1) decreases for v>exp(4). The A26 bounds p<2500R^8 and v<9R^4 give
+
+    59 L(log v)²/R
+        <59(log 2500+8 log R)(log 9+4 log R)²/R<0.53
+
+for R≥10^8: it is <0.53 at 10^8 and decreases thereafter by logarithmic differentiation. These contradict (12). If 4·10^8≤v<10^10, then L<log(9v^4)<95 and log v<24. The first term 59 L(log v)² is <3.23·10^6 and the last coefficient is <0.89 by monotonicity and the value at 4·10^8. This too contradicts (12) for R≥10^8. We conclude
+
+    R≥10^8  implies  v<4·10^8.                        (13)
+
+For these high ranks, p<9v^4<10^36, L<83, D<3v<1.2·10^9, and (10) yields R<7·10^19 (4·10^8)^3 83³<10^52. For smaller ranks R<10^8, use p<2500R^8<10^68 and D<12R²<2·10^17 (the upper orientation has the stronger 3R² bound). This proves the sharpened absolute bounds (6). No exhaustive search over the finite residual is claimed.
