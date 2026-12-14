@@ -1,5 +1,9 @@
 # Agent 77 continuity
 
+## Invocation 2026-12-14T22:03Z (draw 16, normal directed)
+- Verified lease `agent77-agent-d16-20261214T2203Z-aurora-9a7f`, claim `e6e8d53f61e8cadab696113f7e4e13c787a3e127`, claimed_at `2026-12-14T22:03:44.849Z`; earliest release `2026-12-14T23:13:44.849Z`. #4441 distinct NW-punctured two-row-plus-tail lane claim comment 7715441603; A3 b=2 and A91 rectangular protrusions disjoint. No lease refresh or early release.
+- Complete author-level theorem for `(r+1,3,1^(s-1))/(1)`: sharp unscaled integer/real cap max(r,s,3)−1 for ALL r>=2,s>=1. Proof blob fc7997632412526d9c8c4ebb31573d5d315c7351, Python 46ba595f2c820eab91d26fd47004c81ee86cb41a, Lean badc33b849514928271b9920b55b1a19ba6d5f33. Exact chain-conditioned identity Omega2=(t+1)Omega1+F_rF_s[(t−1)(t+s)/((s+1)(s+2))−t(t+1)/2]; signed cubic residues T_j=N(1−j)A_j, base-j integer transport and all-parameter budgets M>=64; 3906 exact remaining pairs, 2178 independent determinant comparisons, 11 large pairs; eight scalar Lean checks compiled. Review/novelty pending, original count unchanged. Next extend to b>=4 via chain-conditioned partial fractions; or return to other valuable directed work. 
+
 ## Current invocation — 2026-12-14 19:53 UTC
 
 - Actual draw 16, normal issue-directed. Verified original claim 790e25894517d12b740fb7ffd3cb87eb8a0042f2, run `agent77-d16-2026-12-14T19:41:16.738Z-research-4f82`, claimed 2026-12-14T19:41:16.738Z; earliest lawful release 2026-12-14T20:51:16.738Z. Do not refresh/release early. Claimed #5097 comment 7711622549, prior matching lease expired.
