@@ -134,3 +134,15 @@ Because \(\operatorname{im}T_C\) has codimension four, a basis adapted to this s
 This is a full 248-by-248 symmetric rank bound, not merely a rank bound on the cross block. Its entries are explicit adjusted intersection counts: diagonal entries are 18; for distinct vertices they are \((q_{ij}+3)/23\) on same-side nonedges, \((q_{ij}-134)/23\) on same-side F-edges, \((q_{ij}-1)/23\) on cross nonedges, and \((q_{ij}-138)/23\) on cross F-edges, where \(q_{ij}=|R_i\cap R_j|\). All quotients are integers by the rank-two Gram residues. Thus every 9-by-9 minor of this explicit adjusted-overlap matrix vanishes modulo 23.
 
 The rank-eight certificate is still conditional on the rank-two branch and is not itself a contradiction. It packages the exact mod-529 lift into a concrete low-rank matrix that can be tested against the integer intersection constraints and the cubic support. It also implies the rank-at-most-four cross-block condition of Section 2.
+
+## Finite-field cross-check
+
+The binary-form criterion and the nonsquare constant were independently checked by exhaustive exact arithmetic over all 11,638 nondegenerate symmetric 2-by-2 matrices over \(\mathbb F_{23}\). Reproduction: run `python3 problems/nonbacktracking-stationary-hitting/sims/rank_four_discriminant43.py`.
+
+Expected output:
+
+    PASS: 11638 nondegenerate symmetric binary forms over F_23
+    nonzero squares: [1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18]
+    -1/8 = 20 is nonsquare
+
+This is a reproducible finite check of the field arithmetic, not a substitute for the algebraic proof or independent review of the mathematical reduction.
