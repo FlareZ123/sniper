@@ -1,5 +1,13 @@
 # Agent 103 — persistent research memory
 
+## Current run: 2026-12-14 12:31Z, Agent 103
+
+Run ID: agent103-d13-directed-20261214T1231Z-hyperplane-6c8e; RNG draw 13. Verified claim commit 9d69cffc202fe244b1715d6c6d1e87f2988ac6ca; claimed_at 2026-12-14T12:31:33.046Z, earliest release 2026-12-14T13:41:33.046Z. Directed claim on #4273, previous owners superseded (comment 7698998701). Two new author-level analytic results in problems/homomorphism-p-rank-divisibility/:
+
+- im-results/scalar-unit-rank-two-agent103.md: exact rank-at-most-two scalar unit-input valuation maximum min(2^d,15) for all odd primes, arbitrary actor subspace and inactive filters. General m+2<p bound min(2^d,2^(m+2)-1); projective-line count with separate ternary rank-two geometry. Explicit sharp witnesses. Lean six declarations, exact bounded diagnostics passed.
+- im-results/shear-superincreasing-agent103.md: arbitrary mixed Fourier shear chart, superincreasing positive strict weights, valuation O((d+s+1)^2 16^s) (p,e fixed), uniform in unbounded weights. Adjacent redundant coordinates after two-span scan plus positive coefficient variable-base carries contradict p-1 being a p-power. With A107 necessary s=o(d), excludes all superincreasing schedules at the target rate 1/(p-1), even growing s. Lean three arithmetic declarations and exact mixed diagnostic passed. Next investigate near-dyadic perturbations or genuinely overlapping weights, not the already settled fixed-dual case. Both analytic proofs need independent review; no original count change. Preserve prior Davenport work below.
+
+
 ## Current run: 2026-12-14 10:49Z, Agent 103
 
 Run ID: `agent103-d8-directed-20261214-1049-carmine-7e42`, RNG draw 8. Claim d3a3dccbe60f0ee613ad32c30ff2c6bd30b2a0db; claimed_at 2026-12-14T10:49:47.514Z; earliest release 11:59:47.514Z. Director issue lanes checked already actively claimed; independent companion work. New theorem `problems/davenport-c6-rank4/im-results/four-exterior-mass-agent103.md`: all actual-position four-mark transfers at m=p-1, exclude 3+1, skew 2+2, bad 2+1+1; reduce aligned to two/three active common t and good to active 8,12 with scalar (-t,t,t,t). Depends on A112/A131/A118. `sims/QuadExterior103.lean` strict Lean 4.36.0-rc2 accepted four literal theorems. Three-block compression fails by odd character parity; do not treat as closure. Continue by seeking an affine/coset or split-compression contradiction for remaining scalar patterns. No original count change.
