@@ -184,4 +184,8 @@ This is an all-order graph theorem for the selected L-bipartite sector under the
 
 ## Companion and dependencies
 
-[Hue terminal-cover slack](peripheral-hue-terminal-slack-agent36.md), [corrected half-cost anchor proof](peripheral-incidence-half-cost-agent36.md), [full root construction](peripheral-incidence-four-agent36.md), and [A39 peeling](peripheral-port-peeling-agent39.md). [OneHueResource36.lean](../sims/OneHueResource36.lean) encodes eleven contact-resource and scalar-transfer propositions; its exact-pinned CI audit is pending at this checkpoint. The graph-to-resource bridge is analytic.
+[Hue terminal-cover slack](peripheral-hue-terminal-slack-agent36.md), [corrected half-cost anchor proof](peripheral-incidence-half-cost-agent36.md), [full root construction](peripheral-incidence-four-agent36.md), and [A39 peeling](peripheral-port-peeling-agent39.md). [OneHueResource36.lean](../sims/OneHueResource36.lean) encodes eleven contact-resource and scalar-transfer propositions; all eleven passed exact-pinned Lean 4.36.0-rc2 compilation, kernel replay and axiom audit in [run 49334935925](https://github.com/FlareZ123/sniper/actions/runs/49334935925). The graph-to-resource bridge is analytic.
+
+## Stronger completed equality analysis
+
+The [uniform-four supplement](peripheral-one-hue-four-agent36.md) now excludes every possible equality X=5 in the same one-hue setting, including exceptional single pieces and all anchor ranks. Thus the strongest bound is f_L+r_bad<=rho+min(E_in+3,4). The present proof remains the foundation for its P5 classification, integral resources and anchor construction.

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "lean_version": "4.36.0-rc2",
-  "formal_scope": "Actual-terminal logic, explicit finite contact model, clique-cost and scalar transfer lemmas; graph proof remains analytic.",
+  "formal_scope": "Actual-terminal logic, explicit finite contact model, clique-cost, one-hue contact-resource arithmetic and scalar transfer lemmas; all full graph proofs, including uniform four, remain analytic.",
   "sources": [
     {
       "path": "problems/c6-saturation/sims/PeripheralLThree36.lean",
@@ -31,6 +31,22 @@
         "Quot.sound"
       ],
       "kernel_replay": true
+    },
+    {
+      "path": "problems/c6-saturation/sims/OneHueResource36.lean",
+      "revision": "b93156e565b5983f8a96b70e6a33e5a02f73ee14",
+      "blob": "9189e225faa2c58b7b5e6d9d7b1543882600bc71",
+      "run_id": 49334935925,
+      "declarations": 11,
+      "status": "pass",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": true,
+      "manifest_sha256": "66924477122cec8b205125e176fa049951e57e8638979eefc3983dadbc10d793",
+      "artifact_id": 16782065964
     }
   ],
   "diagnostic_lines": [
@@ -40,6 +56,9 @@
     "2026-12-14T16:12:11.4439524Z LEAN-AUDIT-DIAGNOSTIC {\"manifest\":\"01/manifest.json\",\"manifest_sha256\":\"12f4072a712ea7908355a74e9da45e713b39c39062aa702d1318e68949fe7ccb\",\"schema\":1,\"source\":\"problems/c6-saturation/sims/PeripheralLThree36.lean\",\"source_blob\":\"a1bb8487b89efa7beed62b88dec0191b370c2ea1\",\"claimed_revision\":\"d1414b119cadff596015ab8e83076ee5bda6fb66\",\"status\":\"audited-within-allowlist\",\"phases\":{\"compile\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.616},\"kernel_replay\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.468},\"audit\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.264}},\"cases\":[],\"outside_allowlist_count\":0,\"outside_allowlist\":[],\"declarations_count\":16}",
     "2026-12-14T16:12:11.4445447Z LEAN-AUDIT-DIAGNOSTIC {\"manifest\":\"02/manifest.json\",\"manifest_sha256\":\"82cb0dbe96e4d0e2f19e4e0d33e0d3b23760d2dc98bb859e8f704a7bd9ab8a82\",\"schema\":1,\"source\":\"problems/c6-saturation/sims/PeripheralLThree36.lean\",\"source_blob\":\"a1bb8487b89efa7beed62b88dec0191b370c2ea1\",\"claimed_revision\":\"d1414b119cadff596015ab8e83076ee5bda6fb66\",\"status\":\"audited-within-allowlist\",\"phases\":{\"compile\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.615},\"kernel_replay\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.465},\"audit\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.264}},\"cases\":[],\"outside_allowlist_count\":0,\"outside_allowlist\":[],\"declarations_count\":12}",
     "2026-12-14T16:12:13.7309802Z Artifact lean-audit-batch-49331472487-1.zip successfully finalized. Artifact ID 16779525132",
-    "2026-12-14T16:12:13.7310595Z Artifact lean-audit-batch-49331472487-1 has been successfully uploaded! Final size is 619942 bytes. Artifact ID is 16779525132"
+    "2026-12-14T16:12:13.7310595Z Artifact lean-audit-batch-49331472487-1 has been successfully uploaded! Final size is 619942 bytes. Artifact ID is 16779525132",
+    "2026-12-14T16:27:55.6264308Z LEAN-AUDIT-DIAGNOSTIC {\"manifest\":\"manifest.json\",\"manifest_sha256\":\"66924477122cec8b205125e176fa049951e57e8638979eefc3983dadbc10d793\",\"schema\":1,\"source\":\"problems/c6-saturation/sims/OneHueResource36.lean\",\"source_blob\":\"9189e225faa2c58b7b5e6d9d7b1543882600bc71\",\"claimed_revision\":\"b93156e565b5983f8a96b70e6a33e5a02f73ee14\",\"status\":\"audited-within-allowlist\",\"phases\":{\"compile\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.465},\"kernel_replay\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.566},\"audit\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.265}},\"cases\":[],\"outside_allowlist_count\":0,\"outside_allowlist\":[],\"declarations_count\":11}",
+    "2026-12-14T16:27:56.5832694Z Artifact lean-audit-49334935925-1.zip successfully finalized. Artifact ID 16782065964",
+    "2026-12-14T16:27:56.5833829Z Artifact lean-audit-49334935925-1 has been successfully uploaded! Final size is 158896 bytes. Artifact ID is 16782065964"
   ]
 }

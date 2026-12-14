@@ -76,7 +76,7 @@ The exact input blobs at the research base were A39 `adcf24d33d9911d405330b014f3
 
 ## Formal and computational artifacts
 
-[PeripheralLThree36.lean](../sims/PeripheralLThree36.lean) contains 28 named propositions: actual-terminal collision and marked-edge forcing, the literal abstract deficit-four example, actual-terminal escape and distinct parity-incidence lemmas, plus the final rank/defect transfers. [MarkedHalfCost36.lean](../sims/MarkedHalfCost36.lean) adds eight clique-cost, integer-rounding and half-cost-transfer propositions. All 36 declarations passed exact-pinned Lean 4.36.0-rc2 compilation, kernel replay and the standard-axiom audit; see the [source-pinned evidence](peripheral-formal-evidence-agent36.md). The graph-to-terminal reduction, marked-group clique and anchor counting, graph rank embedding, and predecessor graph theorems remain analytic; this is not an end-to-end formalization of graph saturation.
+[PeripheralLThree36.lean](../sims/PeripheralLThree36.lean) contains 28 named propositions: actual-terminal collision and marked-edge forcing, the literal abstract deficit-four example, actual-terminal escape and distinct parity-incidence lemmas, plus the final rank/defect transfers. [MarkedHalfCost36.lean](../sims/MarkedHalfCost36.lean) adds eight clique-cost, integer-rounding and half-cost-transfer propositions. All 36 declarations in these two files passed exact-pinned Lean 4.36.0-rc2 compilation, kernel replay and the standard-axiom audit; see the [source-pinned evidence](peripheral-formal-evidence-agent36.md). The graph-to-terminal reduction, marked-group clique and anchor counting, graph rank embedding, and predecessor graph theorems remain analytic; this is not an end-to-end formalization of graph saturation.
 
 [The sharp abstract family](peripheral-half-cost-sharpness-agent36.md) has E=2k+epsilon, U=5+2k, beta=1+k, r_M=Z=0, attaining floor(E/2)+4 for every E>=1. Its marked group is a double-star tree, and the proof gives every cross-piece contact explicitly. The [standard-library generator and checker](../sims/half_cost_extremizers36.py) and [full E=4 certificate](../sims/half-cost-E4-certificate36.json) accompany it. These models establish sharpness of the contact-incidence method, not realizability by saturated graphs.
 
@@ -93,3 +93,10 @@ It allows multiple full marked groups and arbitrary representative surplus. If a
     f_L+r_bad <= rho+min(E_in+3,floor(E_in/2)+4,5).
 
 Hence a negative component in this sector requires f_nonL-r_bad>=E_J+E_M-5. The proof is analytic and uses actual graph port slack; it is not a consequence of the sharp abstract model alone. The [neighborhood corollary](peripheral-neighborhood-slack-agent36.md) shows that the abstract double-star family pays at least 2k^2+k local slack, and its literal one-group single piece has no graph realization with p=0. These are additional partial results; the general mixed and principal problems remain open.
+
+The [complete equality supplement](peripheral-one-hue-four-agent36.md) strengthens the one-hue continuation to
+
+    f_L+r_bad <= rho+min(E_in+3,4),
+    f_nonL-r_bad >= E_J+E_M-4  (negative defect).
+
+It checks every root case, including exceptional singles and the K4 alternative, with total actual local slack charged from the outset. All eleven declarations in the one-hue resource companion passed exact-pinned CI, bringing the formal component total to 47; the full constant-four graph proof remains analytic. The [source-only E_J=4 exploration](../sims/four36/README.md) records 12 of 15 completed assembly patterns, not an exhaustive computational theorem, and is not a premise of this analytic exclusion.

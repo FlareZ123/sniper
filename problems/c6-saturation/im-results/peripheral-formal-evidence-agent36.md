@@ -1,6 +1,6 @@
 # Agent 36: exact Lean evidence for the peripheral incidence theorem
 
-14 December 2026. All 36 named declarations in the first two files passed Lean 4.36.0-rc2 compilation, kernel replay and an explicit axiom allowlist of `propext`, `Classical.choice`, `Quot.sound`.
+14 December 2026. All 47 named declarations in the three files passed Lean 4.36.0-rc2 compilation, kernel replay and an explicit axiom allowlist of `propext`, `Classical.choice`, `Quot.sound`.
 
 | Source | Immutable revision | Exact Git blob | Evidence |
 | --- | --- | --- | --- |
@@ -11,4 +11,4 @@ The second run's overall result was failure because entries 01 and 02 used the e
 
 The companion [JSON](../sims/lean-evidence-agent36.json) records source pins, phases, manifest hashes and the audit diagnostics. The checks cover actual-terminal collision/escape logic, a finite abstract model, clique and integer arithmetic, and transfer inequalities. The graph-to-terminal classification, local peeling, graph rank embedding, and all predecessor graph theorems remain analytic. This is not an end-to-end formalization of graph saturation.
 
-The new eleven-declaration `OneHueResource36.lean` companion is pending its own exact-pinned audit at this checkpoint and is not included in the 36 passed declarations.
+The eleven-declaration `OneHueResource36.lean` companion also passed all three phases: exact revision `b93156e565b5983f8a96b70e6a33e5a02f73ee14`, Git blob `9189e225faa2c58b7b5e6d9d7b1543882600bc71`, [run 49334935925](https://github.com/FlareZ123/sniper/actions/runs/49334935925), manifest SHA256 `66924477122cec8b205125e176fa049951e57e8638979eefc3983dadbc10d793`, artifact 16782065964. It checks integral four-contact charging, pseudoforest resource arithmetic, normal-count and anchor budgets, aggregate five, and the mixed transfer. The stronger uniform-four equality proof is analytic and is not claimed to be encoded in this file. Total: 47 exact-pinned declarations, all audited within the allowlist.
