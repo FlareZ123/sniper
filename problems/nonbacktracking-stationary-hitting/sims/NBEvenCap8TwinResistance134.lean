@@ -97,6 +97,44 @@ theorem d8_q_refined_upper_endpoint : d8Reserve (3 / 4) = 19 / 144 := by decide 
 theorem d8_q_refined_reserve_minimum :
     d8QRefinedReserve <= d8Reserve (3 / 4) := by decide +kernel
 
+
+def c0NineteenX : Rat := 1339 / 3266
+def c0NineteenY : Rat := 971 / 3266
+def c0NineteenZ : Rat := 1013 / 3266
+def c0NineteenT : Rat := 1084 / 3266
+def c0NineteenB : Rat := 374 / 3266
+def c0NineteenR : Rat := 322 / 3266
+def c0NineteenS : Rat := 535 / 6532
+def c0NineteenReserve : Rat := 10635113 / 96000804
+
+theorem c0_nineteen_kcl_source :
+    8 * c0NineteenX - 2 * c0NineteenZ - 5 * c0NineteenT = 1 := by decide +kernel
+theorem c0_nineteen_kcl_a0 :
+    8 * c0NineteenY - 2 * c0NineteenZ - 5 * c0NineteenT - c0NineteenR = 0 := by decide +kernel
+theorem c0_nineteen_kcl_p :
+    8 * c0NineteenZ - c0NineteenX - c0NineteenY - 5 * c0NineteenT - c0NineteenB = 0 := by decide +kernel
+theorem c0_nineteen_kcl_center :
+    4 * c0NineteenT - c0NineteenX - c0NineteenY - 2 * c0NineteenZ = 0 := by decide +kernel
+theorem c0_nineteen_kcl_b :
+    7 * c0NineteenB - 6 * c0NineteenS - c0NineteenZ = 0 := by decide +kernel
+theorem c0_nineteen_kcl_r :
+    8 * c0NineteenR - 6 * c0NineteenS - c0NineteenY = 0 := by decide +kernel
+theorem c0_nineteen_kcl_w :
+    4 * c0NineteenS - 2 * c0NineteenB - c0NineteenR = 0 := by decide +kernel
+theorem c0_nineteen_resistance :
+    c0NineteenX = 1339 / 3266 := by decide +kernel
+theorem c0_nineteen_reserve :
+    d8Reserve c0NineteenX = c0NineteenReserve := by decide +kernel
+
+#print axioms c0_nineteen_kcl_source
+#print axioms c0_nineteen_kcl_a0
+#print axioms c0_nineteen_kcl_p
+#print axioms c0_nineteen_kcl_center
+#print axioms c0_nineteen_kcl_b
+#print axioms c0_nineteen_kcl_r
+#print axioms c0_nineteen_kcl_w
+#print axioms c0_nineteen_resistance
+#print axioms c0_nineteen_reserve
 #print axioms d8_q_refined_resistance
 #print axioms d8_q_refined_gap
 #print axioms d8_q_refined_stronger
