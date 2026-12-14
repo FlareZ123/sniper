@@ -78,3 +78,12 @@ But the preceding paragraph fixes an arbitrary $i$ and proves that the fourth ve
 ## Exact §4 checks reproduced
 
 The standard-library script sims/audit_zhao_li_five_cycle.py ran successfully with exact integer/Fraction arithmetic. It verifies $\Sigma^2=5I$, $(I+\Sigma)(\Sigma-I)=4I$, consistency of all ten support sign patterns, that the sixteen vectors $(\Sigma-I)e_j$ and $(\Sigma-I)f_T$ give all odd-parity sign vectors up to global negation, and equality of all degree-2/degree-4 monomial moments with independent Rademacher signs. It also checks the matrix moment identity (4) by exhaustive enumeration for deterministic symmetric integer matrices of dimensions 1 through 6. The result is recorded in im-results/zhao-li-five-cycle-exact-check.md. This verifies the finite algebraic identities, not the geometric derivation of the icosahedral support classification or the full convex decomposition and spectral argument.
+
+## Small odd dimension $r=1$ should be made explicit
+
+The compression argument says the terminal section has positive odd dimension $r$, and the subsequent section proves $r\geq5$ impossible before concluding $r=3$. The case $r=1$ is not explicitly discussed in the extracted proof text. It appears immediately excluded by Lemma 1.2 and Proposition 1.3: at a vertex of $K(A)$ there would be exactly one saturated $A$ column, which is an original unit vector; all compressed $E_b$ blocks are saturated at vertices of $\widehat K=K([A,E])$. Apply the first inequality of Lemma 1.2 to the corresponding vertex for each independent column reorientation $E_b\mapsto\theta_bE_b$ (the cube sections are coordinate-isomorphic and $D([A,\theta E])=D([A,E])$). Since the $d$ free $A$ columns are unit, their deficit terms vanish, giving
+$$
+\left\|v+\sum_b\theta_bE_b\right\|^2<1
+\qquad\text{for every }\theta\in\{-1,1\}^j,
+$$
+where $v$ is the single saturated unit $A$ column. Averaging over independent $\theta_b$ gives $1+\sum_b\|E_b\|^2<1$, impossible. If $j=0$, the same inequality directly says $\|v\|^2<1$. This seems to repair the missing $r=1$ case, but the existence of the corresponding vertices under every column reorientation should be checked in the full proof.
