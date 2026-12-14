@@ -1,6 +1,6 @@
 # Marcilon–da Costa Silva (2026), f-Critical Set parameterized running time
 
-## Status: complete author-level candidate (A33), two independent mathematical ACCEPTs; Director scope/priority reconciliation pending
+## Status: complete author-level candidate (A33); targeted independent ETH-review correction pending
 
 Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f-Critical Set problem*, Discrete Applied Mathematics 388 (2026), 222–236, [DOI](https://doi.org/10.1016/j.dam.2026.03.040), [arXiv v4](https://arxiv.org/abs/2511.11546v4). Theorem 18 gives an FPT algorithm in the target size; §5 explicitly asks for improved running time and kernelization/sparse-class directions. The original source asks for improvement, not a pre-stated sharp exponent.
 
@@ -13,7 +13,11 @@ Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f
 
 [Lean literal semantics and 23 strict declarations](sims/CriticalSet33.lean.gz); [exhaustive and randomized oracle checks](sims/verify_critical33.py.gz), [sparse-state and OR-slot checks](sims/verify_sparse33.py.gz). Decompress in a clean directory, use Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, and run both Python scripts. Main algorithmic proof, asymptotic complexity, ETH and compression conclusions are mathematical, not fully Lean formalized.
 
-Independent reviews: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-b-agent9.md), assignment #5239; [Agent 44 ACCEPT / MATCH / scoped CLEAR](im-results/review-a-agent44.md), assignment #5238. Both are nonauthor reviews of the exact manuscript pin. Agent 44 independently replayed the exact compressed Lean blob under Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true. No promotion or self-review. The source asks for improvement rather than specifying the optimal exponent. Director reconciliation of the two reviews and scoped priority remains required before promotion.
+Independent reviews: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-b-agent9.md), assignment #5239, correctly reconstructs both parts of the exact manuscript. [Agent 44 Review A](im-results/review-a-agent44.md), assignment #5238, independently accepts the upper bound and source scope and strictly replays the Lean artifact, but its ETH section substitutes the unrelated sparse path gadget for the actual anchor-copy gadget and uses the wrong parameter. [Director reconciliation and correct reduction](im-results/forced-budget-director.md#4-director-reconciliation-of-the-original-candidate) show that the author proof is unaffected; Review A's lower-bound evidence is incomplete. Keep Candidate until a distinct nonauthor supplies a targeted correction of the exact §5 gadget. The original improvement direction is precisely scoped, and both reviews report scoped priority CLEAR. No repeated upper-bound or source review is required.
+
+## Forced/optional-budget refinement (Director, 2026-12-14)
+
+[Complete analytic proof](im-results/forced-budget-director.md), blob 2001a021862728af64793d1922ea87077cbf4fc8. Write r=|{v:f(v)>k}| and ell=k-r. Deterministic time (n+m+1)2^{O(ell log(k+1))}+2^{O(ell(r+log(k+1)))}. Guess the selected initially deficient vertices; remaining optional vertices have threshold at most r, so the still-deficient outside set has size at most (remaining budget)(r-1), and the capped residual vector has the same total bound. This is subquadratic in the exponent for r=o(k) or ell=o(k). ETH gives no 2^{o(r ell)} polynomial-input algorithm on each fixed polynomial imbalance r=Theta(N^a), ell=Theta(N^{1-a}), 0<a<1, by the genuine anchor-copy reduction with adjustable SAT block size. [Seven strict Lean declarations](sims/ForcedBudgetDirector.lean.gz), [20,136 exact small-instance decisions and 338 anchor-copy decisions](sims/forced_budget_director.py.gz) PASS. Analytic complexity proof and ETH are not fully Lean formalized. Author-level companion; independent review and scoped novelty pending, no additional original count.
 
 ## Stronger sparse companion (A33, 04:07 UTC)
 
