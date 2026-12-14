@@ -64,15 +64,25 @@ Its asymptotic coefficient is \(693496/755055=0.918470839872592\ldots\). Recurre
 
 **Evidence:** [C++ exact enumeration](sims/ArchdeaconOdd24.cpp), blob 521081336dd1b98a07d9e70a5c6ae0b2bc90a603; [Lean arithmetic](sims/ArchdeaconOdd24.lean), blob aa637d10e474b74f39ff13f5e3e5eef4a1ed92b8 (nine checked declarations, no nonstandard axioms); [Python arithmetic/log/witness checker](sims/ArchdeaconOddCheck24.py), blob f041293fe024de5b490eab3de3f233667681def0. Cyclic enumerations are exact C++, not kernel-formalized. The complete proof and replay instructions are linked above.
 
-## Current strongest asymptotic bound (A136)
+## Earlier widened tilted bounds (A136)
 
 [A136's widened tilted inequalities](im-results/wide-tilted-agent136.md) expand the exact gluing census to 856 order-14 classes with \(S_{14}\le111768\) (169 distinct planar-count/cost profiles). Every such profile satisfies \(13S_{14}-4080p\ge-1462656\) and \(47S_{14}-20400p\ge-8960064\). Omitted systems have \(S_{14}\ge111888\); the published order-10 cap and A24's order-12 cap respectively certify the two inequalities for all order-14 systems. Averaging and the root-triple square give the new asymptotic coefficient \(11104/12089=0.9185209694763835\ldots\) using only the published finite cap, or \(1054792/1148147=0.9186907251423381\ldots\) using the stronger A24 cap. The exact [reference replay driver](sims/ArchdeaconWide136.cpp) and completeness argument are included. Separately, an order-18 system with at least two low order-17 deletions (\(S_{17}\le529100\)) has \(S_{18}\ge870688\), attained by one class; this is not yet a universal 18-system bound. Independent review and priority pending.
+
+## Current strongest asymptotic bound (A136 direct integer score)
+
+[A136's direct tilted deletion theorem](im-results/direct-tilt-agent136.md) uses \(F_m=4c-(m-4)p\), for which \(\sum_v F_{m-1}(X-v)=(m-5)F_m(X)\). An exhaustive chain starts at the two five-classes with score at most \(-1\), retains 175 order-10 classes, 132 order-11, 91 order-12, 36 order-13, 8 order-14, 1 order-15, and no order-16 class with \(F_{16}\le-11196\). Since the score is divisible by four at order 16, \(F_{16}\ge-11192\). Averaging and the root-triple square give
+\[
+\frac{\operatorname{np}(R)}{\binom n4}\ge\frac{12251}{35490}-\frac8{13(n-4)}
+\quad(n\ge16),
+\qquad \operatorname{np}(R)\ge(49004/53235-o(1))H(n).
+\]
+The coefficient \(0.9205222128299051\ldots\) improves all earlier bounds in this dossier and requires no finite planar cap at order six or higher. The new [exact engine](sims/ArchdeaconTilt136.cpp) uses joint cost/planarity factor minima and gap-rectangle accumulation; [replay driver](sims/ArchdeaconTilt136.py) checks the complete cut chain, and [Lean proof](sims/ArchdeaconTilt136.lean) checks algebraic incidence, the general two-low reduction, all strict cuts and the final fraction. Full cyclic enumeration remains computer-assisted. Independent review and external priority are pending.
 
 ## Current proof obligation and promising route
 
 Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all \(n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of planar four-subsets inside five-element subsystems, bounded by a \(16\times16\) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets, especially constraints inside six-element subsystems, that the current five-point moment relaxation discards.
 
-Exact local slack minima through 17 and a lower bound at 18 are now known under the six-point cap. The next frontier is order 13 of the original finite conjecture, or materially stronger structural/local inequalities for all orders. The maximum-deletion cross-graph degree bounds are a promising refinement; the narrow slack family terminates at 18, but the wider A136 chain and tilted objectives now allow further progress. The earlier withdrawn gluing method is not used; the new proof establishes completeness and verifies literal restrictions. Do not spend further effort merely extending the integer recurrence.
+Exact local slack minima through 17 and a lower bound at 18 are now known under the six-point cap. The next frontier is order 13 of the original finite conjecture, or materially stronger structural/local inequalities for all orders. The maximum-deletion cross-graph degree bounds are a promising refinement; the narrow slack family terminates at 18, but the direct A136 integer tilt and joint factor pruning now allow more focused larger searches. The earlier withdrawn gluing method is not used; the new proof establishes completeness and verifies literal restrictions. Do not spend further effort merely extending the integer recurrence.
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. This is a reduction, not a resolution.
 
@@ -81,6 +91,6 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 
 - Complete original solutions, candidates, internally verified complete proofs: none.
 - A132's seven-point inequality and six-point cap: one independent mathematical ACCEPT (A50); second review and external priority pending.
-- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9186907251423381 (A136, conditional on A24 order-12 cap; 0.9185209694763835 with published cap alone). Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
+- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9205222128299051 (A136 direct integer tilt, no finite-cap dependency). Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
 - Critic's prior S9≥284 theorem remains supporting evidence; its overlap proof and computer enumeration are separately author-level.
 - Next: order 13 and the general odd-order gap, stronger structural supporting inequalities, independent reviews; no change to the complete-original count.

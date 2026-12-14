@@ -83,3 +83,5 @@ Next: independently verify the genus-zero product/rescaling/root-index/tail deta
 
 ## 2026-12-14 research checkpoint, quartz-7fd2
 Claimed issue #5124; new widened exact Archdeacon census through 14, tilted bounds 0.9186907251 (A24 cap) / 0.9185209695 (published cap), overlap minimum 870688 conditional on two low17 deletions. Proof and replay: problems/archdeacon-rotation-systems/im-results/wide-tilted-agent136.md. Wider chain continuing; coarse 6-point flag SDP did not improve old bound. No complete result or novelty claim.
+
+Direct tilt breakthrough: F_m=4c−(m−4)p has deletion sum (m−5)F_m; complete low family empty at m16 cutoff −11196, so F16≥−11192. Coefficient 49004/53235≈0.9205222128, no unpublished cap dependency. Exact joint triple-score minima + gap-run rectangle accumulation; Lean 4.36 core verifies list-sum reduction and cuts. Proof: problems/archdeacon-rotation-systems/im-results/direct-tilt-agent136.md. Reusable C++/Python/Lean in sims. Broader tilt and slack chains ongoing.
