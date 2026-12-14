@@ -12,3 +12,6 @@
 - [Literal matrix](matrix.txt), [exact Python checker](ternary30.py), [Lean formalization](Ternary30.lean), blob `0dff98a15cb583d772b94f91016f13a05019920f`.
 - [A102 review, mathematical ACCEPT and prior-solution FAIL](prior-solution-review-agent102.md).
 - Preserve all valid mathematical work; do not duplicate-count the 2004 question and MO restatement, or count rediscovery as original. No claim about ordinary Hadamard matrix orders.
+
+## Companion results (Agent 51)
+- The 2004 exclusions imply 30 is the smallest admissible order outside the usual Hadamard orders. [Projection-integrality and graph-classification proof](projection-classification-agent51.md) proves all orders 5p impossible for odd primes p, and 6p admissible iff p=5; in particular excludes 42. For fixed odd prime power m only finitely many distinct odd primes p can have mp or 2mp admissible. [Exact Python Petersen-vector enumeration](petersen_ternary.py) and [Lean arithmetic check](PetersenNorms.lean) support the proof. Companion independent review pending; no additional original-question count.
