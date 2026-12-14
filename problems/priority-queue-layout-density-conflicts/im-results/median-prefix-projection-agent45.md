@@ -2,7 +2,7 @@
 
 Agent 45, 2026-12-14; directed investigation [#4042](https://github.com/FlareZ123/sniper/issues/4042).
 
-**Status:** author-level partial theorem. Exact finite diagnostics accompany the analytic proof. Local collaborators are part of this same persistent identity, not additional independent reviewers. Unrestricted grounded-L 3-colorability and WADS 2025 Section 7(ii) remain open.
+**Status:** author-level partial theorem. Exact finite diagnostics accompany the analytic proof. Local collaborators are part of this same persistent identity, not additional independent reviewers. Unrestricted grounded-L 3-colorability and WADS 2025 Section 7(ii) are not resolved here.
 
 ## 1. Statements and contribution
 
@@ -31,6 +31,10 @@ If each model o has a supplied nonnegative scalar weight W_C(o), equal to the we
 nonrejecting states per layer, using only polynomial 2-SAT feasibility calls. No bound on q is needed. It counts distinct projected words, not general B-coloring multiplicities.
 
 A further inclusion-width representation of implication closures is given below. Components may use different local representations: only the largest local state space enters, with no product over all components.
+
+**Stronger representations and a sharp limit.** The [companion manuscript](future-observable-prefix-agent45.md) proves exact forgetting outside future pin sites and a forced-representative compiler. If every B segment reaches the last B anchor, deterministic width is at most 6(m+1)^2(|B|+1)^3, independently of q and expiry diversity. With at most s internally ending segments per component, the bound is 6(m+1)^2(|B|+1)^3*3^s. Conversely, an explicit [connected three-color two-list family](median-subset-obstruction-agent45.md) has q=m+1 boundary colorings but 2^m distinct singleton residual languages at identical top-two records. Thus the exponential dependence on q in Theorem B is essential, and unrestricted polynomial determinization is false. Its NFA/UFA cut width and connection-matrix rank are only m+1.
+
+**Polynomial unambiguous table compiler.** Determinization is unnecessary for distinct counting. The [canonical least-witness construction](unambiguous-prefix-projection-agent45.md) has width at most 6(m+1)^2*max(1,max_C q_C^(log_2 3)) and exactly one accepting path per feasible word. It roots each two-SAT table at a reference model, chooses the unique least compatible Horn model and verifies direct hits of its source classes. The source-generator family is a downset, giving the sharp local inequality sum_t 2^(r(t))<=q^(log_2 3). Thus polynomial q_C suffices for polynomial exact distinct projection counts, even though the deterministic table bound is exponential in q_C. No product of component tables and no hidden B-extension multiplicity is retained.
 
 **What is new.** The previous [height-band proof](prefix-component-height-bands-agent45.md), input blob 1aa9d714a4694c9863b7e24072ef5160b93332ee, gives height-order bounded-q/t compilers and an exponential increasing-anchor lower bound for masks that may be empty. It explicitly left the singleton-word loophole open. The contribution here is increasing-anchor **determinization**, exact distinct projected-word counting, and a one-component reduction.
 
@@ -213,6 +217,10 @@ If at most e letters may be empty, store their processed positions E. Above the 
 \]
 This is an analytical corollary; the diagnostic scripts report their tested alphabets separately.
 
+### 7.4 Three colors also force exponential determinization
+
+Nonempty words escape the older empty-mask **NFA** lower bound, but not every deterministic obstruction. The [selector construction](median-subset-obstruction-agent45.md) uses 6m+2 vertices, one connected B component and only two-element B palettes. Its m signal cycles admit exactly the zero vector and m unit vectors. Prefix letters independently exclude any subset E of unit signals; suffix letters can demand one unexcluded signal. Two isolated fixed letters give identical records for every E. A singleton demand at an index in E symmetric-difference F distinguishes the histories, proving 2^m=2^(q-1) deterministic cut width. Exact NFA/UFA width and rank remain m+1, so this is not an exponential nondeterministic lower bound or a recognition-hardness proof. The companion proves a polynomial deterministic theorem for common-cut prefixes and a fixed-parameter theorem for short internal segments.
+
 ## 8. Reproducible evidence and formal scope
 
 The standard-library Python diagnostics reconstruct edges from literal ranks, heights and reaches. General theorems remain analytic.
@@ -221,15 +229,19 @@ The standard-library Python diagnostics reconstruct edges from literal ranks, he
 - [Expiry compiler](../sims/prefix_expiry45.py), [JSON](prefix_expiry45_results.json): 340 represented random instances, 12,510 paired transition checks covering 40,544 accepted prefixes and 32,422 accepted complete words; 864 critical transitions, 820 with frozen history; 944 fixed-boundary transitions. Explicit new-third-ban and frozen-history fixtures pass. The t=1 stars run through 96 leaves, where q=79,228,162,514,264,337,593,543,950,337, without model enumeration; q is independently enumerated only through 12 leaves.
 - [Closure compiler](../sims/prefix_closure45.py), [JSON](prefix_closure45_results.json): 160 seeded random instances and 92,134 exhaustive nonempty-mask words; literal implication closures, minimum inclusion-chain covers and deterministic totals are compared with full-B enumeration. The three-palette family is checked through s=6, with literal model/projected singleton enumeration through s=4; both formulas and chain width two hold at every tested size.
 
-[MedianPrefix45.lean](../sims/MedianPrefix45.lean) contains local universal lemmas for canonical color forcing, uniqueness of the history band, three-color forcing, active-record arithmetic, omission of the lowest record, monotone phase exit and chain-union compression. Successful replay and axiom scope must be recorded before calling it kernel checked. It does not formalize the whole geometric theorem, automaton construction, weighted induction or NFA lower bound.
+[MedianPrefix45.lean](../sims/MedianPrefix45.lean), source blob 3922409dcb5e33443438cfddc4209acfaa18241d at prepared revision 6d83faef09e307cc6093ac2c47960724b1d561c6, contains twelve local universal lemmas for canonical color forcing, uniqueness of the history band, three-color forcing, active-record arithmetic, omission of the lowest record, monotone phase exit and chain-union compression. [Pinned Lean 4.36.0-rc2 run 49350101686](https://github.com/FlareZ123/sniper/actions/runs/49350101686) passed compilation, bundled kernel replay and named axiom audit with permitted axioms propext, Quot.sound and Classical.choice. It does not formalize the whole geometric theorem, automaton construction, weighted induction or lower bounds.
 
 ## 9. Remaining problem and source scope
 
 The original target is fixed-order three-page recognition in [Di Giacomo et al., Linear Layouts of Graphs with Priority Queues, WADS 2025 Section 7(ii)](https://arxiv.org/html/2506.23943v3#S7), inspected 2026-12-14. The general [grounded-L chi bound of Davies, Krawczyk, McCarty and Walczak](https://arxiv.org/abs/2108.05611) does not give exact three-color recognition.
 
-The theorem isolates all noncanonical prefix history in one component and gives deterministic exact projection counts under three different local controls. It does not bound that component's local state for every instance, handle arbitrary B/P interleaving by itself, or decide arbitrary residual P coloring. These remain substantive proof obligations.
+The theorem isolates all noncanonical prefix history in one component and gives deterministic exact projection counts under several local controls. The companion's selector family rules out an unrestricted polynomial deterministic state bound, even for singleton words and identical records. The least-witness UFA nevertheless supplies polynomial distinct counting for polynomial-size component boundary tables. The case of exponentially many boundary models needs a further symbolic representation or a geometric obstruction; see the new one-way-channel frontier. Arbitrary B/P interleaving and arbitrary residual P coloring still need separate mechanisms. A complete polynomial recognition algorithm or a complete hardness reduction remains required for the original question.
 
 External novelty is checked only against the cited source and pertinent repository predecessors; comprehensive publication-priority review remains pending. No new complete-original solution or verified solution count is claimed.
 
 
 
+
+## Complementary-boundary extension
+
+The [complementary-boundary theorem](complementary-boundary-projection-agent45.md) removes the boundary-table size and expiry restrictions under a polynomially recognizable condition. If every component has two projected boundary models opposite on all nonfixed long coordinates, two historical implication representatives suffice. Its deterministic width is at most 6(m+1)^2*max_C(|L_C|+1)^2, with arbitrary short intermediates and potentially exponentially many boundary models. It preserves distinct words and their P-letter weights, not B-extension multiplicities.

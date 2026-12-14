@@ -1,0 +1,178 @@
+{
+  "generic_least_witness_tables": {
+    "seed": 45522026,
+    "genuine_projected_2CNF_tables": 70,
+    "tables_with_hidden_witness_multiplicity": 57,
+    "literal_unit_words_checked": 27713,
+    "maximum_random_q": 48,
+    "maximum_random_W": 405,
+    "Boolean_cube_equalities": [
+      {
+        "dimension": 0,
+        "q": 1,
+        "source_marker_width_W": 1
+      },
+      {
+        "dimension": 1,
+        "q": 2,
+        "source_marker_width_W": 3
+      },
+      {
+        "dimension": 2,
+        "q": 4,
+        "source_marker_width_W": 9
+      },
+      {
+        "dimension": 3,
+        "q": 8,
+        "source_marker_width_W": 27
+      },
+      {
+        "dimension": 4,
+        "q": 16,
+        "source_marker_width_W": 81
+      },
+      {
+        "dimension": 5,
+        "q": 32,
+        "source_marker_width_W": 243
+      },
+      {
+        "dimension": 6,
+        "q": 64,
+        "source_marker_width_W": 729
+      },
+      {
+        "dimension": 7,
+        "q": 128,
+        "source_marker_width_W": 2187
+      },
+      {
+        "dimension": 8,
+        "q": 256,
+        "source_marker_width_W": 6561
+      }
+    ]
+  },
+  "median_composition": {
+    "seed": 45633026,
+    "represented_instances": 36,
+    "literal_nonempty_words_checked": 29106,
+    "exact_accepting_path_multiplicity_checks": 29106,
+    "instances_with_hidden_short_multiplicity": 18,
+    "transition_events": {
+      "historical_entries": 33,
+      "historical_exits": 98,
+      "forced_checks": 63,
+      "nonleast_exit_rejections": 35
+    }
+  },
+  "selector_DFA_UFA_separation": [
+    {
+      "m": 1,
+      "vertices": 8,
+      "q": 2,
+      "W": 3,
+      "DFA_fixed_record_width": 2,
+      "UFA_singleton_fixed_record_width": 3,
+      "UFA_mask_fixed_record_width": 3,
+      "max_singleton_width": 3,
+      "max_mask_width": 4,
+      "distinct_singleton_words": 3,
+      "distinct_mask_words": 5,
+      "literal_singleton_path_checks": 4
+    },
+    {
+      "m": 2,
+      "vertices": 14,
+      "q": 3,
+      "W": 5,
+      "DFA_fixed_record_width": 4,
+      "UFA_singleton_fixed_record_width": 4,
+      "UFA_mask_fixed_record_width": 4,
+      "max_singleton_width": 6,
+      "max_mask_width": 8,
+      "distinct_singleton_words": 8,
+      "distinct_mask_words": 21,
+      "literal_singleton_path_checks": 16
+    },
+    {
+      "m": 4,
+      "vertices": 26,
+      "q": 5,
+      "W": 9,
+      "DFA_fixed_record_width": 16,
+      "UFA_singleton_fixed_record_width": 6,
+      "UFA_mask_fixed_record_width": 6,
+      "max_singleton_width": 23,
+      "max_mask_width": 27,
+      "distinct_singleton_words": 48,
+      "distinct_mask_words": 297,
+      "literal_singleton_path_checks": 256
+    },
+    {
+      "m": 8,
+      "vertices": 50,
+      "q": 9,
+      "W": 17,
+      "DFA_fixed_record_width": 256,
+      "UFA_singleton_fixed_record_width": 10,
+      "UFA_mask_fixed_record_width": 10,
+      "max_singleton_width": 93,
+      "max_mask_width": 101,
+      "distinct_singleton_words": 1280,
+      "distinct_mask_words": 41553,
+      "literal_singleton_path_checks": 0
+    },
+    {
+      "m": 12,
+      "vertices": 74,
+      "q": 13,
+      "W": 25,
+      "DFA_fixed_record_width": 4096,
+      "UFA_singleton_fixed_record_width": 14,
+      "UFA_mask_fixed_record_width": 14,
+      "max_singleton_width": 211,
+      "max_mask_width": 223,
+      "distinct_singleton_words": 28672,
+      "distinct_mask_words": 4782969,
+      "literal_singleton_path_checks": 0
+    },
+    {
+      "m": 24,
+      "vertices": 146,
+      "q": 25,
+      "W": 49,
+      "DFA_fixed_record_width": 16777216,
+      "UFA_singleton_fixed_record_width": 26,
+      "UFA_mask_fixed_record_width": 26,
+      "max_singleton_width": 853,
+      "max_mask_width": 877,
+      "distinct_singleton_words": 218103808,
+      "distinct_mask_words": 4801302120177,
+      "literal_singleton_path_checks": 0
+    }
+  ],
+  "sequential_historical_components": {
+    "selector_component_parameters": [
+      2,
+      3,
+      4
+    ],
+    "vertices": 60,
+    "complete_component_table_product": 60,
+    "maximum_component_q": 5,
+    "maximum_component_W": 9,
+    "distinct_singleton_words": 7680,
+    "distinct_mask_words": 505197,
+    "maximum_singleton_width": 23,
+    "maximum_mask_width": 27,
+    "explicit_feasible_words_with_one_accepting_path": 96,
+    "transition_events": {
+      "historical_entries": 58,
+      "historical_exits": 30,
+      "nonleast_exit_rejections": 9
+    }
+  },
+  "scope": "Exact distinct B-extension words and one accepting path per feasible word; P-P constraints separate; no B multiplicities"
+}
