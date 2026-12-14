@@ -73,7 +73,7 @@ The geometric fact that the six listed directions are pairwise independent is se
 
 The six-direction quotient-covering lemma remains an exact ingredient, but its output must be paired with a kernel argument. A new C49 progression theorem proves that up to eight progressions fill C49 at the sharp Kneser threshold, allowing nonunit progressions that are full cosets of the unique order-seven subgroup. Its proof and the nine-summand obstruction are in [c49-multi-progression-agent42.md](im-results/c49-multi-progression-agent42.md); the integer core is kernel-checked in [SixAP49.lean](im-results/SixAP49.lean). This removes the generic six-summand Kneser obstruction, including nontrivial stabilizers, once six kernel progressions with total size at least 54 and a unit difference have been obtained.
 
-There is also a conditional AP-structured completion: if all six line subset-sum sets are progressions, at least three directions have ell_i>=4, and E+s-z>=12 (where E=Σe(P_i), z=|S_K|, and s counts the short directions), residue-class averaging supplies a six-progression kernel sum of total size at least 54 for every quotient target. The precise proof and thresholds are recorded in the new manuscript. This is a genuine partial theorem, not a proof of the original conjecture.
+The six-line AP branch now has a conditional completion whenever E+s-z>=12 (E=Σe(P_i), z=|S_K|, s=6-t). Agent 42's residue-class averaging proves t>=3; Agent 82 proves t=1 and t=2 by a transverse Cauchy--Davenport argument and high-fiber selection. The new t=1,2 proof is in im-results/two-large-directions-agent82.md, with arithmetic checks in im-results/SixLineAP49.lean. This is a genuine conditional theorem, not a proof of the original conjecture.
 
 ## Evidence classification
 
