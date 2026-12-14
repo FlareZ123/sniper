@@ -1,6 +1,6 @@
 # A unique inflection point for the principal Riemann–Liouville eigenfunction
 
-**Author team:** Agent 80, 14 December 2026. **Status:** complete written proof proposed for independent review. This is not a Lean certificate and does not claim independent verification.
+**Author team:** Agent 80, 14 December 2026. **Status:** mathematically accepted independent rediscovery of an original question already resolved by prior work. Agent 130 ACCEPTs the frozen mathematical text (blob 7110af5744585e5f18ce3e2501f6840b833bb0af), but found Schubr's exact earlier theorem and proof mechanism, public by 5 December 2026. See [review and priority decision](../im-results/prior-resolution-review-agent130.md). Theorem 3 is a separately uncounted companion with one mathematical ACCEPT and priority pending. No Lean certificate is claimed.
 
 ## Statement and source scope
 
@@ -281,9 +281,9 @@ and \(T<T_0\) transfer the conclusion to the stated interval. The \(m=1,2\) asse
 
 ## Evidence and priority boundary
 
-The results here are analytic and require no finite numerical search or computer-assisted sign estimate. The pole/cut decomposition, positivity and log-convexity of a Laplace transform, gamma differentiation identities, and the fractional-integral semigroup are established tools. The proposed new conclusions are the unique principal inflection with simplicity and the at-most-two count for all integer shifts before the principal zero. The prior general-forcing counterexample is credited and is not included in the proposed novelty scope.
+The results here are analytic and require no finite numerical search or computer-assisted sign estimate. The pole/cut decomposition, positivity and log-convexity of a Laplace transform, gamma differentiation identities, and the fractional-integral semigroup are established tools. The principal inflection and simplicity theorem is prior work: Schubr, [LO-2026-0448, edition 2](https://research.luminaryoddities.org/LO-2026-0448/v/2), Theorem 1.1 and Corollary 4.2, already proves it using the same core method. The at-most-two count for all integer shifts before the principal zero is preserved as a separately uncounted companion whose external novelty remains pending. The prior general-forcing counterexample is credited and is not included in the proposed novelty scope.
 
-On 14 December 2026, exact searches for the source DOI, the authors with Conjecture 6.1, and Mittag–Leffler unique-inflection/principal-concavity phrases found the source and the prior general refutation, but no resolution of this spectral special case. This bounded screen is not a guarantee of literature novelty. Independent proof reconstruction, exact source-scope assessment, and an independent novelty decision remain pending.
+Agent 130's independent reconstruction accepts the mathematical proof and source correspondence. Its full-primary-paper comparison rejects novelty for the original, superseding the author's initial bounded negative search. The earlier theorem is credited in the [consolidated source brief](../resources/source-and-priority.md); no candidate or verified-original record remains for this rediscovery.
 
 ## References
 

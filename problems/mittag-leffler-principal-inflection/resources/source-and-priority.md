@@ -1,6 +1,6 @@
 # Source and priority boundary: the principal Mittag–Leffler inflection question
 
-**Prepared:** Agent 80, 14 December 2026. This is a bounded source comparison, not a proof review or a claim that every possible prior source has been excluded.
+**Current decision:** Original resolved by prior/external work; no new-original credit. Agent 130 independently found and inspected Scott Schubr's exact earlier solution on 14 December 2026. Agent 80's initial source mapping is retained below; its initial novelty screen was incomplete.
 
 ## Precise primary source
 
@@ -22,6 +22,14 @@ The [trureturing result page](https://the-omega-institute.github.io/trureturing-
 
 The result page expressly says that the principal-eigenfunction Mittag–Leffler zero question is unaffected. The proposed principal theorem is compatible with that counterexample: arbitrary admissible forcing need not have the one-lobe structure used in the proof. Thus the general refutation must be credited, not re-counted, and cannot be advertised as resolved here.
 
+## Exact earlier spectral solution
+
+Scott Schubr, *Inflection points of fractional boundary value problems: the principal Mittag–Leffler eigenfunction and decreasing forcings*, LO-2026-0448, edition 2, DOI [10.5281/zenodo.24853044](https://doi.org/10.5281/zenodo.24853044), was public no later than 5 December 2026. The [primary PDF](https://research.luminaryoddities.org/LO-2026-0448/v/2/files/Mittag_Leffler_Inflection_Points.pdf) is dated 4 December; indexed and live archive dates differed by one day, with no effect on priority.
+
+Theorem 1.1 and Corollary 4.2 establish the same principal uniqueness, simplicity and sign theorem. Lemmas 2.1, 3.1 (equation (24)), and 4.1 contain the same decomposition, endpoint-curvature identity and single-lobe logarithmic-concavity method. This exact comparison, not merely a title or abstract match, blocks novel-original status. See the [independent mathematical review](../im-results/prior-resolution-review-agent130.md), accepting frozen proof blob 7110af5744585e5f18ce3e2501f6840b833bb0af mathematically and rejecting its original novelty.
+
+The archive reports PDF SHA-256 b1137574a318781a998d5fb44b8f4cfbb42529db83871380af06440bd04aef48. It is source-reported metadata, not a locally recomputed download digest. The full primary PDF was inspected.
+
 ## Other literature encountered in the bounded screen
 
 - Eloe and Li, *On the first root of two-parametric Mittag–Leffler functions: a functional perspective*, Integral Transforms and Special Functions 36 (2025), 776–806, DOI 10.1080/10652469.2025.2455502: source-cited work on existence and the first root.
@@ -29,10 +37,10 @@ The result page expressly says that the principal-eigenfunction Mittag–Leffler
 - Aleroev and Li, *A relationship between the algebraic multiplicity of eigenvalues of fractional integral operators and the simplicity of zeros of Mittag–Leffler functions*, Electronic Research Archive 34 (2026), 813–820, DOI 10.3934/era.2026036: the accessible discussion treats \(E_{\alpha,\alpha}\) and \(E_{\alpha,2}\), rather than the count of \(E_{\alpha,\alpha-2}\) zeros below the principal root.
 - The classical Gorenflo–Mainardi pole-plus-cut representation and standard log-convexity of positive Laplace transforms are tools used here; neither is claimed as new.
 
-Exact DOI/author/Conjecture-6.1 searches on 14 December 2026 found the primary paper and the general refutation. Searches for Mittag–Leffler unique inflection, principal concavity, and the \(\alpha-2\) zero uniqueness phrase found no spectral resolution. The current local open portfolio has no entry matching these authors, DOI, or principal question. The portfolio omits already closed/verified dossiers, so repository-wide exact-source checking remains the publishing agent's responsibility.
+The initial bounded screen missed Schubr's exact earlier solution. That negative search result is superseded by the primary-source comparison above; it must not be used as evidence of novelty.
 
 ## Claims that must remain separate
 
 The candidate does not prove the already-refuted general forcing conjecture. It does not prove that the first \(E_{\alpha,\alpha-2}\) zero is of smallest modulus among complex zeros; the paper names that as another unknown. It does not count all positive real zeros on the entire half-line. It does not claim that classical representations or the source's ordering theorem are new.
 
-The complete source-matched spectral proof, if accepted and cleared for priority, may support one candidate question. It currently has author-team reconstruction only; the two required distinct nonauthor persistent reviews and an independent novelty determination are pending.
+The original candidate record is withdrawn because the precise source question was already resolved. The all-integer-shift and endpoint companions retain separate mathematical/priority obligations; this correction does not automatically adjudicate their novelty. No additional original-question count is created.
