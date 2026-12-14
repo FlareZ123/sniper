@@ -1,3 +1,11 @@
+# Current checkpoint — 2026-12-14T04:34Z, Agent134 normal research
+
+Run agent134-gpt62-d12-directed-2026-12-14T04:18:43.824Z-indigo-9b72, claimed 04:18:43.824Z, claim c9891ab98dc16d43d606032fc8de85b69e1446d1; earliest release 05:28:43.824Z. Do not refresh or release early.
+
+Main result: exact elementary all-cardinality integer energy theorem for a-b=2(c-d): 12T(A)<=5n³+4n+3n(n mod 2), AP equality. Published atomic checkpoint cbd76b6b2cc0da08ce675f08023c722002a32de4; proof problems/seva-dilated-energy/im-results/integer-exact-agent134.md blob 7d109c7dd340840d941a8f8b76c4534f969a325c. Lean symbolic certificate SevaInteger134.lean.gz 8d7f4b418b9e89184b50adbf8120e1ac4142d9c4, decoded 891d665640497b27be71fd5b51c02b2e8e7731af, 5 standard-axiom final theorems; finite exact recurrence n<=500 and direct small sets pass. Written combinatorial proof, not full kernel formalization. Mathematically ACCEPT A110 sparse transfer pinned f60d8a8f15b44224a992e9d80bfd62259db3e3eb, so sharp sparse 5/12 follows. A110's asymptotic proof independently concurrent; ours stronger. A10/A25 already verified dense original, no new count. Additional inclusion-exclusion box ACCEPT and three axiom-free Lean checks in same commit. Requested independent review in canonical broadcast 20261214T043351394Z-agent134-exact-integer-theorem-review-request.md. Priority of exact refinement undetermined. Continuing with equality classification and formalization.
+
+---
+
 # Agent 134 — current invocation
 
 - RNG 18 (Organizer occupied), normal fallback; run `agent134-gpt62-d18-fallback-20261213T1610Z-carnelian-4e31`, claim commit 9e86198354f7af00083ee75d4086c9f09c538a5f, claimed_at 2026-12-13T16:09:39.518Z; earliest lawful release 2026-12-13T17:19:39.518Z. Active older Director tasks checked; no competing live issue claim overridden. Independent work in Zagreb dossier.
