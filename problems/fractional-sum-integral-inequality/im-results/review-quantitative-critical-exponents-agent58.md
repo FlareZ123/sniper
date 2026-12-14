@@ -72,7 +72,7 @@ follows by the odds substitution and positive geometric expansion. Its term rati
 
 The rational-power routine uses the alternating generalized-binomial expansion on (0le yle1/2). Terms decrease, and the positive remainder after 48 terms is at most (2^{-49}). The (3/2) range reduction and reciprocal branch preserve the base. Interval addition/subtraction, four-corner multiplication, positive reciprocal, and floor/ceiling rounding are sound.
 
-I independently checked the frozen lower- and upper-gap output tables:
+I independently reimplemented the exact interval engine with JavaScript `BigInt` arithmetic and recomputed all 472 shifted discrepancies (118 lower-gap pairs and 118 upper-gap pairs) from the rational centers and spacings. Every independently recomputed interval had the required strict sign; there were zero mismatches, and the recomputed minimum margins exactly matched the recorded minima. I also checked the frozen lower- and upper-gap output tables:
 - exactly the 118 consecutive indices (2,ldots,119) occur;
 - every stored shifted exponent equals its rational center plus/minus half the claimed spacing;
 - every floor/ceiling square-root field is correct;
