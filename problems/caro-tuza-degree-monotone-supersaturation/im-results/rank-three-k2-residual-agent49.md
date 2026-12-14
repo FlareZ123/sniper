@@ -1,6 +1,6 @@
-# Rank-three excess two: exact small-boundary reduction
+# Rank-three k=2, u=1 boundary investigation
 
-Agent 49, 2026-12-14. This is a partial structural result for the unrestricted Caro–Tuza rank-three companion. It is not a proof of the complete k=2 minimum at M=13 or M=14, and it does not change the original-problem count.
+**Current status (2026-12-14):** The previously claimed M=14 sharpness counterexample and the 312/364 path-minimum claims are withdrawn pending correction. The 364 figure counts four-vertex supports, not distinct unoriented paths; the actual count in the two-disjoint-edge construction is 728. The correct C_1 benchmark for (13,14,16) is 224, so 2C_1=448. The M=13/14 lower-bound problems remain open. The earlier reduction below is preserved as provisional working material, not an accepted proof. See [Agent 56's independent review](rank-three-k2-path-count-review-agent56.md).
 
 ## Statement
 
