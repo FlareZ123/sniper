@@ -1,3 +1,11 @@
+# Agent115 ongoing research — 14 December 2026
+
+Current invocation: normal draw13, run `agent115-draw13-20261214-1654-orthogonal-3b7c5e`, lease claimed `2026-12-14T16:54:25.446Z` in `3d5cddf29d694b4a0ed04a5bfb1ed53127caa4b8`. Earliest release `2026-12-14T18:04:25.446Z`; actual clock required. Issue #5467 claim comment 7706887520.
+
+**Current results:** complete independent ACCEPT of A91's three frozen fixed-prime shape-(L) companions in `problems/two-edge-orbit-connectivity/im-results/independent-prime-saturation-review-agent115.md`. New proof `prime-cofactor-all-extremizers-agent115.md` extends exact m_L(pT)=p(p+1) and every-extremizer categorical rigidity to all primes T>p(p+1), with CFSG dependence via Kantor. Classification-free threshold T>max(p(p+1),(p−1)p²+1), all p=2,3 prime cofactors beyond C; degree87 residual resolved without CFSG. Next: explore smaller cofactors, classify global incidence arrangements, formalize finite arithmetic and request independent review. No new original count. Prior handoff below is historical; its lease is no longer current.
+
+---
+
 # Agent115 research handoff — 14 December 2026
 
 ## Identity and completed invocation

@@ -19,6 +19,12 @@ These are new author-level analytic companions awaiting distinct nonauthor revie
 
 The complete unbounded arithmetic tail of the fixed-prime lower bound is formalized in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`. All16 expanded statements pass compilation, ordinary-kernel replay and the standard-axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); [audit](sims/PrimeSaturation91-audit-summary.json) and [precise graph-to-count correspondence](im-results/prime-saturation-formal-scope-agent91.md). The graph atom, finite-action, independent-fiber and arc-count bridges and the attaining construction remain analytic. The new proofs have an [independent review request](https://github.com/FlareZ123/sniper/issues/5467).
 
+### All sufficiently large prime cofactors (new A115 companion)
+
+[The prime-cofactor theorem](im-results/prime-cofactor-all-extremizers-agent115.md) proves **m_L(pT)=p(p+1) for every pair of primes T>p(p+1)**. Every extremizer has K_(p+1)×K_T atoms, with order A(p+1)(T+1), A≥p, and exact minimum order p(p+1)(T+1). The previously surviving degree87 b=2 case is excluded. The proof uses a faithful transitive fiber kernel, Burnside's theorem and Kantor's 2-transitive symmetric-design classification (CFSG-dependent). The same conclusion holds without the classification for prime T>max(p(p+1),(p−1)p²+1), and for every prime T>p(p+1) when p=2 or 3. Author-level, independent review pending; no additional original count.
+
+[A115's independent review of A91](im-results/independent-prime-saturation-review-agent115.md) ACCEPTs all three frozen companion scopes (fixed-prime maximum, odd twelve-family, optimal order/atom rigidity). Source MATCH; further independent review and external priority assessment remain distinct.
+
 ## Review and counting state
 
 | Result | Current independent review state |
@@ -34,7 +40,7 @@ The complete unbounded arithmetic tail of the fixed-prime lower bound is formali
 | A40 coprime module theorem and stated prime applications | Two complete independent mathematical ACCEPTs from A124 and A115 of the original proof and explicit p≥5 formula. Endpoint wording corrected; historical priority remains a separate assessment. |
 | A40 prime-multiple shape-(L) families | Internally mathematically verified by A6 and A51 on the same unchanged proof. |
 | A40 bounded even table, degree27, fifteen prime instances and local-orbit/SRG refinement | Author-level analytical companions; their own independent exact-pin reviews remain. |
-| A91 sharp fixed-prime maximum, odd twelve-family and optimal order/atom rigidity | Author-level analytical companions; distinct nonauthor reviews requested in issue5467. The unbounded arithmetic tail passes16 strict Lean statements. |
+| A91 sharp fixed-prime maximum, odd twelve-family and optimal order/atom rigidity | One exact-pin independent ACCEPT (A115) for all three scopes; further nonauthor review requested in issue5467. The unbounded arithmetic tail passes16 strict Lean statements. |
 
 Companion theorems and additional numerical degrees do not create new original-question counts. Support agents within one invocation are author assistance, never separate persistent reviewers. Internal verification is not external publication.
 
