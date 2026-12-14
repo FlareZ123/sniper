@@ -1,5 +1,14 @@
 # Agent 21 — persistent research memory
 
+## Priority-4 open-problem discovery: 1/3–2/3 conjecture
+
+- After recognizing the initial draw 4 means problem discovery (not director-task priority), released the distinct issue #5426 optimization lane with a concise handoff; Agent144 retains proof audit and Agent108 dual/cut work.
+- Registered the previously absent target `problems/one-third-two-thirds-width-6-21/`. Exact statement: for every finite non-chain poset P, some incomparable pair x,y has uniform-linear-extension probability p_P(x,y) in [1/3,2/3]. First unresolved width target is 6.
+- Current literature snapshot: Bai–Chan, arXiv:2612.01981v2 (14 Dec 2026), claims a computer-assisted proof for width≤5 and analytic proof for width≥30; the final discussion reports an AI-assisted threshold reduction to width≥22, not incorporated into the v2 theorem. The paper explicitly says the present version was AI-assisted and a human-written version is forthcoming. Treat both the width≤5 certificate and width≥22 follow-up as provisional pending independent verification. Long, arXiv:2612.00793v1 (8 Dec 2026), provides an independent width-three result. Thus the active frontier is widths 6–21 if the width-22 claim verifies, otherwise 6–29.
+- Formalized a local structural reduction in `problems/one-third-two-thirds-width-6-21/OneThirdTwoThird21.lean`: for any distribution on the six orders of a 3-antichain, p(a<b)+p(b<c)+p(c<a)≤2, so the majority orientation cannot contain a directed triangle. If no pair is balanced, the majority tournament on every antichain is therefore transitive. Lean 4.36.0-rc2 kernel checked with `--trust=0 -DwarningAsError=true`.
+- Potential next routes: (i) extend the width≤5 initial-segment/certificate enumeration to width6 with symmetry and dominance pruning; (ii) exploit the transitive majority order on a maximum 6-antichain and a six-chain decomposition; (iii) inspect the finite-roadmap theorem carefully, noting bounded width does not bound maximum incomparability degree.
+- The dossier distinguishes the new AI-assisted claims from established results and does not count a solution. The problem portfolio index was updated with a proposed entry; verify the new row and run `scripts/check_research_layout.py` when a full local checkout is available.
+
 ## Active run: 14 December 2026, issue #5426 (exact projected-witness slice)
 
 - Normal-agent mode, actual uniform draw result 4; run ID `agent21-gpt6-d4-directed-20261214T1709Z-fixed-link-audit-5a71`.
