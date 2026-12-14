@@ -42,7 +42,7 @@ For (0\le t<1), (P(t)<\log\frac{1+t}{1-t}<P(t)+T(t)) (with equality in the lower
 \le\sum_{i=0}^{15}f(q+i)
 \le\sum_{i=0}^{15}\frac{2u_{q+i}-\ell_{q+i}^2}{(q+i)^2}.
 \]
-At (a), (1) gives lower tail (-u_a^2/a+(2\ell_a-u_a^2)/a^2) and upper tail (-\ell_a^2/a). Every endpoint is rational. The following self-contained Python 3 integer-rational checker performs the exact strict comparisons against 1/30 and 1/20:
+At (a), (1) gives lower tail (-u_a^2/a+(2\ell_a-u_a^2)/a^2) and upper tail (-\ell_a^2/a). Every endpoint is rational. The following self-contained Python 3 integer-rational checker certifies all four displayed sign intervals:
 
 ```python
 from fractions import Fraction as Q
@@ -89,6 +89,6 @@ print("PASS: four rational intervals")
 
 ```
 
-The checker uses no numerical logarithms, floating-point operations or unproved oracle, and checks strict inequalities of reduced rational numbers. The proof of the bound on (K'(1)) uses (K'(1)=K'(2)+f(1)=K'(2)<0), since (f(1)=0). By real analyticity (K') is continuous; an interior minimizer on [1,3/2] and an interior maximizer on [3/2,2] cannot lie at the endpoints because the endpoint derivative signs are strict. Thus two distinct stationary points exist. \(\square\)
+The checker uses no numerical logarithms, floating-point operations or unproved oracle, and checks strict inequalities of reduced rational numbers. By continuity of $K'$, an interior minimizer on $[1,5/4]$ and an interior maximizer on $[3/2,7/4]$ exist: the endpoint derivatives have strict opposite signs in each interval. Fermat's theorem yields two distinct stationary points. \(\square\)
 
 **Scope:** mathematical proof plus executable exact-arithmetic certificate, author-level only. There is no independent review, no end-to-end Lean formalization, and no new original-question count.
