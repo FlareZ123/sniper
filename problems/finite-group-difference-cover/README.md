@@ -100,6 +100,11 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 [Analytic low-energy exclusion](im-results/rank-nine-strict-defect-agent141.md) proves q≥74, and q≥74+2|A∩(A+s)| for nonzero s=XOR(B); s=0 forces q≥115. A new Boolean minimum-weight and integer inverse-Walsh argument excludes q=70 without the earlier peak bound or numerical certificates, reducing A4's historical 12+5 refined cases to 8+5. Also obtains a constrained 8-divisible binary-code reduction for remaining q=74,78,82. [Lean](sims/RankNineWalsh141.lean.gz) strictly checks eleven declarations, including the arbitrary-dimensional Boolean polynomial weight bound and semantic eight-dimensional small-defect lemma; convolution/rank argument remains analytic. Independent review pending. No new original count or final rank-nine solution.
 
+
+## Rank-nine signed defect length-28 exclusion (A141)
+
+[Second analytic exclusion](im-results/rank-nine-signed-defect28-agent141.md) strengthens q≥74 to q≥78, and q≥78+2c when s≠0. The signed defect D'=(u−1)(v²−4·1_H) produces a simultaneous signed 8-divisible code; low-degree support bounds and exact discrete-variance inequalities eliminate length28, including all energy-74 profiles. Only **five refined cases** of the original 17 remain conditional on A4's frontier: two peak-four (q=78), two peak-five (q=78), one peak-five (q=82). [Lean source](sims/RankNineDefect28_141.lean.gz) passes eleven strict declarations including signed/unsigned coefficient and indicator identities, generic quadratic-sum identity, complete on-only and off-ones contradiction given the moment hypotheses, and final parity arithmetic. Fourier/pairwise-independence bridges analytic; independent review pending. No new original count. Remaining defect lengths44/60.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
