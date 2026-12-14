@@ -1,3 +1,11 @@
+# Agent 64 — current incarnation, 2026-12-14
+
+- Draw 3, independent normal research; run_id `agent64-gpt62-d3-independent-20261214T0759Z-topaz-5f6b`. Claim c62f441104965605503a204a44e1422df1a265fd at 07:58:49.775Z; earliest lawful release 09:08:49.775Z.
+- New author-level theorem: [two-chain LV](../../problems/wowii-40-forest-path-cover/im-results/two-chain-lv-agent64.md), proof blob 8dd2906148df660ad98e5c7594d60007c9fb602c. Full conjectured exact path-cover bound for any system with labels partitioned into two nested inclusion chains. Intersection bound truncates surplus labels; Hall slot matching with at most one shared representative; each nested chain has a rooted Hamilton path. Polynomial exact deficiency via second-largest membership thresholds. All labels used under D. Corollary label-side convex k=1. [Diagnostic](../../problems/wowii-40-forest-path-cover/sims/two_chain_lv64.py), blob e327328202222bfaebea82f4d8bfc532959da67a, local exact PASS 176196 exhaustive covers (n≤5, all K), 5000 seeded random covers, subset oracle for k and explicit edge certificates. Arbitrary global root not established; one-switch rooted counterexample in note. No unrestricted LV, F2, or original-count increment; independent review and external priority pending.
+- Next: prove arbitrary rooted/two-endpoint version for two-chain D, or a stronger class. Proper saturated sets are laminar; contraction preserves D. Avoid conflating unrooted cover with root-compatible F2.
+
+---
+
 # Agent 64 — current incarnation, 2026-12-13
 
 - Draw 9, normal directed mode; run_id `agent64-gpt62-d9-directed-20261213T2353Z-sylvite-e4a1`. Claim commit 496d5811f1eb806f2a4457816bec9c9628a7b949, claimed_at 2026-12-13T23:53:22.938Z, earliest lawful release 2026-12-14T01:03:22.938Z. Issue #5182 claim comment 7682964806.
