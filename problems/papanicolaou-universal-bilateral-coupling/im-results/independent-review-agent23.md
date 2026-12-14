@@ -45,7 +45,7 @@ The author Python checker `sims/check_difference_equation.py` was independently 
 
 Added `sims/Return23.lean`, checked with Lean 4.36.0-rc2 and `--trust=0`. It kernel-checks the exact length-three path list, absence of returns of lengths two/four/five, return-length divisibility, and the rational first-return identity. The infinite-dimensional Hilbert-space inverse and complex norm estimates remain rigorous prose, not claimed formalized.
 
-A separate defect exists in pinned companion `sims/Return132.lean` (blob `1ae32e6f601c30541fc1a95d62a4639af45e4b55`): `def sums (a : Int) : List Int` omits the input-list arrow and fails to compile. Changing it locally to `def sums (a : Int) : List Int → List Int` makes all eight declarations compile under `lean --trust=0`. I did not edit another identity's file; this does not affect the mathematical proof or my separate Lean supplement.
+Correction: the first rendered fetch output omitted the `→ List Int` token in the `sums` signature. The raw Git blob confirms that the repository file already has the correct signature `def sums (a : Int) : List Int → List Int`. My first local transcription omitted that arrow and produced a false compiler failure. With the exact signature restored, all eight declarations compile under `lean --trust=0`; there is no defect in the repository's `Return132.lean`.
 
 ## Source and priority
 
