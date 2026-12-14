@@ -1383,7 +1383,7 @@ theorem shifted_clean_unit_count (A D : Nat → Bool) (r M j n : Nat)
   have hlocal := UnitCount129.clean_unit_count
     (fun i => A (j + i)) (fun i => D (j + i)) r (n - j)
     (by omega) hms hcs hl hr
-  rw [← unitPrefix_eq_range] at hlocal
+  rw [← unitPrefix_eq_range (fun i => A (j + i)) (fun i => D (j + i)) (n - j)] at hlocal
   have hsum := unitPrefix_shift A D j (n - j)
   rw [he] at hsum
   omega
@@ -1429,13 +1429,13 @@ theorem representation_prefix_invariant (A D : Nat → Bool) (r M : Nat)
   | succ n ih =>
     intro hn
     have hi := ih (by omega)
-    have hW : (0 : Int) ≤ ((3 ^ r : Nat) : Int) := by omega
+    have hW : (0 : Int) ≤ ((3 ^ r : Nat) : Int) := Int.natCast_nonneg (3 ^ r)
     have hmonoNat := unitPrefix_mono A D (a := n) (b := n + 1) (by omega)
     have hmono : (unitPrefix A D n : Int) ≤ (unitPrefix A D (n + 1) : Int) := by
       omega
     cases hA : A n <;> cases hD : D n
     · have he : prefixSurplus A D (n + 1) = prefixSurplus A D n - 1 := by
-        simp [prefixSurplus, weight, hA, hD]
+        simp [prefixSurplus, weight, hA, hD] <;> omega
       left
       rw [he, Int.mul_sub, Int.mul_one]
       rcases hi with hs | ⟨j, hj, hjA, hjD, hcov, hs⟩
@@ -1506,7 +1506,7 @@ theorem representation_prefix_bound (A D : Nat → Bool) (r M n : Nat)
     ((3 ^ r : Nat) : Int) * (prefixSurplus A D n - 1) ≤
       (unitPrefix A D n : Int) := by
   have hi := representation_prefix_invariant A D r M hm n hn
-  have hW : (0 : Int) ≤ ((3 ^ r : Nat) : Int) := by omega
+  have hW : (0 : Int) ≤ ((3 ^ r : Nat) : Int) := Int.natCast_nonneg (3 ^ r)
   rw [Int.mul_sub, Int.mul_one]
   rcases hi with hs | ⟨j, hj, hjA, hjD, hcov, hs⟩
   · omega
@@ -1652,7 +1652,7 @@ theorem indicator_sum_eq_count {α : Type u} (xs : List α) (B : α → Bool) :
   | cons x xs ih =>
     simp only [List.map_cons, isum]
     rw [ih]
-    cases hB : B x <;> simp [hB]
+    cases hB : B x <;> simp [hB] <;> omega
 
 /-- The sharp all-chain first-label representation theorem in actual finite-list
 occupancy and representation counts, for arbitrary holes and arbitrary periods. -/
@@ -1682,5 +1682,105 @@ theorem unit_representation_global {α : Type u} (xs : List α) (T : α → α)
 #print axioms integer_window_limit
 #print axioms averaged_representation_window
 #print axioms unit_representation_global
+
+end ChainRepresentation129
+
+
+namespace ChainRepresentation129
+
+open ChainCleanGap129 ChainWindow129 ChainAverage129 ChainAction129
+
+universe u
+
+/-- Iterating a fixed translation block multiplies the integer offset. -/
+theorem step_iterate_mul {α : Type u} (T : α → α) (k n : Nat) (x : α) :
+    step (step T k) n x = step T (k * n) x := by
+  induction n generalizing x with
+  | zero => rfl
+  | succ n ih =>
+    change step (step T k) n (step T k x) = _
+    rw [ih]
+    symm
+    simpa only [Nat.mul_succ] using step_add T (k * n) k x
+
+/-- Retaining a consecutive tail of the ternary chain preserves its actual labels. -/
+theorem scaled_allowed_label (R j n w : Nat) (hbound : j + n ≤ R)
+    (hw : AllowedLabel n w) : AllowedLabel R (3 ^ j * w) := by
+  rcases hw with hw | ⟨i, hin, hwi⟩
+  · exact Or.inl (by simp [hw])
+  · refine Or.inr ⟨j + i, by omega, ?_⟩
+    rw [hwi]
+    exact (Nat.pow_add 3 j i).symm
+
+theorem retained_action_edge {α : Type u} (T : α → α) (A D : α → Bool)
+    (R j n : Nat) (hbound : j + n ≤ R) (a d : α)
+    (he : ActionEdge (step T (3 ^ j)) A D n a d) :
+    ActionEdge T A D R a d := by
+  rcases he with ⟨hA, hD, w, hw, he⟩
+  exact ⟨hA, hD, 3 ^ j * w, scaled_allowed_label R j n w hbound hw,
+    he.trans (step_iterate_mul T (3 ^ j) w d)⟩
+
+theorem retained_action_matching {α : Type u} (T : α → α) (A D : α → Bool)
+    (R j n : Nat) (hbound : j + n ≤ R) (hm : ActionMatching T A D R) :
+    ActionMatching (step T (3 ^ j)) A D n := by
+  constructor
+  · intro a d₁ d₂ he₁ he₂
+    exact hm.1 a d₁ d₂
+      (retained_action_edge T A D R j n hbound a d₁ he₁)
+      (retained_action_edge T A D R j n hbound a d₂ he₂)
+  · intro d a₁ a₂ he₁ he₂
+    exact hm.2 d a₁ a₂
+      (retained_action_edge T A D R j n hbound a₁ d he₁)
+      (retained_action_edge T A D R j n hbound a₂ d he₂)
+
+theorem retained_distinct_labels {α : Type u} (T : α → α)
+    (R j n : Nat) (hbound : j + n ≤ R) (hl : DistinctLabels T R) :
+    DistinctLabels (step T (3 ^ j)) n := by
+  intro x a b ha hb he
+  have hscaled : step T (3 ^ j * a) x = step T (3 ^ j * b) x := by
+    simpa only [step_iterate_mul] using he
+  have hab := hl x (3 ^ j * a) (3 ^ j * b)
+    (scaled_allowed_label R j n a hbound ha)
+    (scaled_allowed_label R j n b hbound hb) hscaled
+  exact Nat.mul_left_cancel (TernaryCover129.three_pow_positive j) hab
+
+theorem iterated_shift_perm {α : Type u} (xs : List α) (T : α → α)
+    (hshift : (xs.map T).Perm xs) (n : Nat) :
+    (xs.map (step T n)).Perm xs := by
+  induction n with
+  | zero => simpa [step] using List.Perm.refl xs
+  | succ n ih =>
+    have hp := (hshift.map (step T n)).trans ih
+    simpa only [List.map_map, Function.comp_def, step] using hp
+
+/-- Every representation inequality for the complete ternary chain, in the
+original physical graph and actual finite-list cardinalities. -/
+theorem all_label_representation_global {α : Type u} (xs : List α) (T : α → α)
+    (A D : α → Bool) (R j : Nat) (hshift : (xs.map T).Perm xs)
+    (hm : ActionMatching T A D R) (hl : DistinctLabels T R) (hj : j < R) :
+    ((3 ^ (R - 1 - j) : Nat) : Int) *
+      (((xs.filter A).length : Int) + ((xs.filter D).length : Int) - (xs.length : Int)) ≤
+      ((xs.filter (fun x => D x && A (step T (3 ^ j) x))).length : Int) := by
+  let n : Nat := R - j
+  have hn : 0 < n := by dsimp [n]; omega
+  have hbound : j + n ≤ R := by dsimp [n]; omega
+  have hmret := retained_action_matching T A D R j n hbound hm
+  have hlret := retained_distinct_labels T R j n hbound hl
+  have hperm := iterated_shift_perm xs T hshift (3 ^ j)
+  have he : n - 1 + 1 = n := by omega
+  have hm' : ActionMatching (step T (3 ^ j)) A D (n - 1 + 1) := by
+    simpa only [he] using hmret
+  have hl' : DistinctLabels (step T (3 ^ j)) (n - 1 + 1) := by
+    simpa only [he] using hlret
+  have h := unit_representation_global xs (step T (3 ^ j)) A D (n - 1)
+    hperm hm' hl'
+  have hexp : n - 1 = R - 1 - j := by dsimp [n]; omega
+  simpa only [hexp] using h
+
+#print axioms step_iterate_mul
+#print axioms retained_action_matching
+#print axioms retained_distinct_labels
+#print axioms iterated_shift_perm
+#print axioms all_label_representation_global
 
 end ChainRepresentation129
