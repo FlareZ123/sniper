@@ -60,4 +60,12 @@ assert kp_point(Q(7,4))[1]<-Q(1,40)
 assert kpp_interval(Q(1),Q(5,4),False)>Q(1,40)
 assert kpp_interval(Q(3,2),Q(2),True)<-Q(1,8)
 assert min(kp_interval_lower(Q(5,4)+Q(j,16),Q(5,4)+Q(j+1,16)) for j in range(4))>Q(1,100)
-print("PASS: exactly two stationary points on [1,2], min in (1,5/4), max in (3/2,7/4)")
+def kp_interval_upper(q0,q1):
+    n=32
+    s=sum((bounds(q0+i,q1+i)[1] for i in range(n)),Q(0))
+    a=q0+n;b=q1+n;l,_=log_bounds(a)
+    return s-l*l/b
+
+assert kp_interval_upper(Q(1,4),Q(1,2)) < -Q(7)
+assert max(kp_interval_upper(Q(1,2)+Q(j,8),Q(1,2)+Q(j+1,8)) for j in range(4)) < -Q(1,20)
+print("PASS: two critical points globally after analytic q<1/4 and q>=2 bounds")
