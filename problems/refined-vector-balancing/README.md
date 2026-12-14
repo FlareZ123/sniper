@@ -143,3 +143,8 @@ when $\|w_i\|_2\leq1$. If $\sum_{i\in I}x_i\geq1$, then $T=k-\sum x_i\leq k-1\le
 **Application to the exact LP stress tests above.** Their $d$ free coefficients are all $x_i=L^{-1}$. The exact values satisfy $L^2=90201/10201<9$ for $d=3$ and $L^2=159604/10201<16$ for $d=4$, hence $d/L>1$. Taking all $d$ free coordinates as $I$ gives $T=d(1-L^{-1})<d-1$. The correlated rounding expectation is therefore strictly below $d-1$, proving existence of a signing inside the desired ball in both stress-test families. This resolves those auxiliary examples without using their hand-picked signing; it does not constitute a new solution count because the original question is now externally claimed solved.
 
 **Formal evidence:** [DependentRoundingMoments100.lean](sims/DependentRoundingMoments100.lean) checks the universal diagonal and off-diagonal second-moment identities over integers, the probability-weight normalization/nonnegativity conditions, and the two exact rational cross-multiplications. It compiles with Lean 4.36.0-rc2 using only Lean core. It does not formalize the geometric reduction, inner-product-space expectation theorem, or the full external proof.
+
+
+## Reusable rounding lemma: sharpness of the deficit threshold
+
+For selected coordinates with deficits $t_i=1-x_i<1$, the moment constraints $\mathbb E h_i^2=t_i$ and $\mathbb E h_ih_j=0$ force flip events to be pairwise disjoint, hence $\sum_i t_i\leq4$. The one-flip distribution is therefore not merely convenient: it is the unique distribution with these exact moments. See [the proof](workplace/one-flip-uniqueness.md). This rules out extending the same exact-moment method to total deficit above four without changing the moment target.
