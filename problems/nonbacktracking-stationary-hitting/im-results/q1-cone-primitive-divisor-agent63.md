@@ -2,6 +2,8 @@
 
 **Status (2026-12-14): new author-level companion theorem, with an exact finite arithmetic certificate; independent review pending.** This does not claim the general cone-rigidity question solved or add an original-problem count. The analytic input is the private-neighbor valuation argument in [A17's diagonal-pole divisor manuscript](q1-cone-cycle-divisor-agent17.md), read at blob `bf8391f1013480eee1e30651bc97496d5ede059d`. We extend its divisor reduction to its previously excluded zero-constant cases, and completely exclude its exceptional `C=0` ray whenever the selected regular class complement has girth at least five. There is no bound on the opposite class size, order, or complement degree in the theorem.
 
+**Stronger current conclusion:** the paired [private-neighbor zero-ray theorem](q1-cone-private-ray-agent63.md) now excludes C=0 without any girth assumption, and the [positive-unit theorem](q1-cone-positive-unit-ray-agent63.md) also excludes m=1. The finite girth-five proof below remains a valid weaker route; the general primitive divisor and F2/FL nonvanishing arguments remain its inputs.
+
 ## 1. Statement and inherited setup
 
 Let a noncomplete locally uniform cone of minimum degree at least two have precisely two base-degree classes. Use the established two-degree reduction of A17 and its cited dependencies. In one class, let the induced complement `F` be `f`-regular on `X` vertices. The opposite class has `Y` vertices and induced complement degree `g`. The binary cross **base** incidence has row sum `a` and column sum `b`. All these parameters are integers and

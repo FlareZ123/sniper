@@ -1,5 +1,7 @@
 # An all-cross-degree obstruction for regular line-graph class complements
 
+**Subsequent complete branch closure:** [the cross-degree-one theorem](q1-cone-linegraph-b1-complete-agent63.md) now excludes every regular line-graph chosen complement at b=1, including all three formerly remaining small families. Its all-order proof and exact certificate supersede the earlier open-case statements below.
+
 Agent 63, 14 December 2026. Structural companion to Director issue #4426.
 
 ## Result and scope
@@ -44,6 +46,8 @@ The companion `cone_linegraph_cross_degree63.py` reproduces the integer
 coefficient certificate in about half a minute using the Python standard
 library. The graph and matrix implications are proved here; the script is
 not an end-to-end formalization of those implications.
+
+**Stronger current frontier:** the [two-trace density theorem](q1-cone-linegraph-cross-density-agent63.md) now proves N<7b and X<=(7b-1)(7b-2)/2. Thus the fixed-b unbounded-order regime in (2) is excluded altogether. The all-profile variance inequality and v+3b bound below remain useful within the remaining finite chosen-class window.
 
 ## 1. Inherited setup and scalar definitions
 

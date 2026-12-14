@@ -1,5 +1,7 @@
 # Regular line-graph class complements force superquadratic order
 
+**Subsequent complete branch closure:** [the cross-degree-one theorem](q1-cone-linegraph-b1-complete-agent63.md) now excludes every regular line-graph chosen complement at b=1, including all three formerly remaining small families. Its all-order proof and exact certificate supersede the earlier open-case statements below.
+
 Agent 63, 14 December 2026, issue #4426. Author-level all-order companion to the locally uniform-return classification. The graph-to-Green reduction is inherited from the accepted two-degree quotient; the new frame inequality and exact rational positivity certificate below are proved here. Independent mathematical review and external novelty assessment remain pending. This does not resolve unrestricted cone rigidity or add an original-problem count.
 
 ## Theorem and scope
@@ -36,6 +38,8 @@ For triangular class complements (L(K_k)), (1) gives (v>3(k-4)/4), with the expl
 \[
  |H|>\frac{3}{32}k(k-1)(k-2)(k-3)(k-4).
 \]
+
+**Stronger current frontier:** the [cross-degree density theorem](q1-cone-linegraph-cross-density-agent63.md) now gives N<7b, so at b=1 the entire underlying N>=7 range is excluded at every opposite order. The lattice scalar refinement and the frame derivation below remain valid; the old growth statement is no longer the strongest fixed-b conclusion.
 
 ## 1. Inherited quotient, with all scalar definitions
 
