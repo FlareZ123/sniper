@@ -34,11 +34,13 @@ The common endpoint pairs are `01, 23, 56`. Partition the singles into:
 
 Again, each part is an alternating 4-cycle, all four side choices give Hamilton tours, and every opposite pair within a part shares an endpoint. The same occupied-track argument reduces to the first exchange.
 
-## Remaining extreme orbit B1
+## Orbit B1: parallel-track equality forces the six-cycle contradiction
 
 The common endpoint pairs are `01, 12, 34, 56`; the red singles are `06, 23, 45`, and the blue singles are `04, 25, 36`. The six singles form the alternating cycle `0-6-3-2-5-4-0`. They cannot be split into smaller independently switchable degree-preserving parts: the six selection bits must all be equal. This incidence-balance rigidity is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`. The absence of the two-path exchange for all three disjoint opposite pairs is kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
-A weight estimate does not yet eliminate B1. Let A be the sum of the four red parallel-track weights. Switching each parallel pair separately shows its red and blue copies have equal weights. Thus each Hamilton cycle has weight `c = A + S`, where S is the sum of the three singles on either side. The alternating six-cycle has weight `2S`, so maximality gives `2S <= c`, i.e. `A >= c/2`. If the singles part has occupied tracks on both sides, then S >= 4, hence A <= c-4. Together these imply only `c >= 8`, which is compatible with k=8 and c>=9. In particular, the four parallel tracks are not necessarily unit edges; treating them as unit would be an invalid shortcut. B1 remains an unresolved seven-site configuration.
+Each common endpoint pair is a part containing two parallel tracks. Switching just that part in either direction gives another tour. Since both original tours have weight c and no tour has weight greater than c, the two parallel tracks in each pair must have equal weight. If either is occupied, both are occupied and the shared-endpoint exchange applies. Thus in a counterexample all four parallel pairs must be unoccupied, so each of their eight tracks has weight 1.
+
+Now the red and blue singles each have total weight `c-4`. Their alternating six-cycle has weight `2(c-4)`, so maximality gives `2(c-4) <= c`, hence `c <= 8`. But a k-connected graph has a cycle of length at least k+1, so for k=8 we have `c >= 9`, contradiction. This eliminates B1 without assuming that parallel tracks are unit before the occupied-track argument. The finite arithmetic implication is kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
 ## Current conclusion and remaining gap
 
