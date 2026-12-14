@@ -26,5 +26,21 @@ Combining with the separator bounds yields
 
 The Lean companion `sims/ResidualConnectivity95.lean` kernel-checks the residual-connectivity and separator-cardinality implication from its abstract deletion definition (standard Lean axioms only). It does not formalize the parallel-copy separation lemma or Menger's theorem; those applications are proved graph-theoretically above.
 
+## Heavy-support cardinality: at least three groups
+
+Let `H` be the set of groups whose common weight exceeds one. In the two colored tours, each color has `s=t-d` singleton groups and the sum of their weights is `c-D`. Therefore the sum of singleton excesses in either color is exactly
+
+\[
+\sum_{e\in R}(w_e-1)=\sum_{f\in B}(w_f-1)=c-D-s\ge r>0.
+\]
+
+So at least one red singleton group and at least one blue singleton group are heavy. They are distinct, because a singleton group occurs in only one tour. The group graph on the `t` sites contains the red tour as a Hamilton cycle, hence is 2-vertex-connected. Any two edges of a 2-vertex-connected graph lie on a common simple cycle: subdivide both edges (subdivision preserves 2-connectivity), then use vertex-Menger to obtain two internally vertex-disjoint paths between the new subdivision vertices; their union is the required cycle. If `H` had exactly two groups, that cycle would contain all of `H`, contradicting the heavy-covering-cycle obstruction proved in Agent147's [singleton-capacity and torso manuscript](singleton-capacity-and-torso-agent147.md), Section 5. Thus
+
+\[
+\boxed{|H|\ge 3.}
+\]
+
+This also shows that the artificial `F` correction cannot conceal all red singleton excess: regardless of whether `F` is a singleton, the red *weight excess* is at least `r`, even though the number of red singleton interior vertices can exceed that excess by `p-c+1`. The result is a structural prefilter for exact weighted-track searches; it does not solve the original conjecture.
+
 **Scope and next obligation.** This is conditional on an occupied double group; the all-unit-double branch remains open. In the occupied branch, exploit the `r` pairwise disjoint chain connectors jointly with the connector inequalities, rather than only their cardinality. A promising first step is to compress the connectors by their endpoint singleton groups and compare multiplicities with the available track-interior capacities `w_e-1`.
 
