@@ -113,8 +113,8 @@ int main(int argc, char** argv) {
           yp[k + 4] = modpow(y, k, p);
           zp[k + 4] = modpow(z, k, p);
         }
-        int smallpow[5][3] = {};
-        for (int b = -2; b <= 2; ++b)
+        int smallpow[6][3] = {}; // e_i ranges from -2 through 3 after complementing a marked coordinate
+        for (int b = -2; b <= 3; ++b)
           for (int k = 0; k <= 2; ++k) smallpow[b + 2][k] = modpow(b, k, p);
 
         for (int i = 0; i < 86; ++i) {

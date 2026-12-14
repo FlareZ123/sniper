@@ -26,6 +26,7 @@ def profiles_from_data():
             profiles.add((int(v), tuple(map(int, shift)), q))
     profiles = sorted(profiles)
     assert len(profiles) == 86, len(profiles)
+    assert all(-2 <= value <= 2 for _, shift, _ in profiles for value in shift)
     h = 2166136261
     for v, shift, q in profiles:
         for value in (v, *shift, *q):
