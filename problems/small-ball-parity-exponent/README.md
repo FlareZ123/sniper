@@ -13,6 +13,15 @@ p_d(n)=\inf_{v_1,\ldots,v_n\in S^{d-1}}
 $$
 Determine the exponential decay rate of $p_d(n)$ as $n\to\infty$ through the parity class $n\not\equiv d\pmod2$. In particular, decide whether there exists a fixed $d\geq3$ and $c_d<2^{-1/2}$ with $p_d(n)\leq c_d^n$ for infinitely many admissible $n$, or whether the exponent $1/2$ is optimal in every fixed dimension.
 
+## Exact exponential-rate formulation
+
+For each fixed \(d\), define the upper exponential rate
+\[
+\alpha_d:=\limsup_{\substack{n\to\infty\\ n\not\equiv d\ (\mathrm{mod}\ 2)}}
+-\frac1n\log_2 p_d(n).
+\]
+The proved bounds imply \(1/2\leq\alpha_d\leq1\). The first alternative in the question is exactly \(\alpha_d>1/2\) for some fixed \(d\): if \(p_d(n)\leq c^n\) for infinitely many admissible \(n\) and \(c<2^{-1/2}\), then \(\alpha_d\geq-\log_2 c>1/2\), and the converse follows by choosing \(c\) strictly between \(2^{-\alpha_d}\) and \(2^{-1/2}\). Thus the exponent-optimal alternative is \(\alpha_d=1/2\) for every fixed \(d\). This limsup formulation does not assert that the full sequence has a limit.
+
 ## Known evidence
 
 - Zhao–Li Theorem 1.1 proves that the set counted above is nonempty for every admissible configuration, so the antipodal pair of a good signing gives the elementary lower bound $p_d(n)\geq2^{1-n}$.
@@ -48,7 +57,7 @@ Potential directions:
 3. Search for a fixed-dimensional construction using higher-dimensional simplex blocks and determine whether unavoidable cross-block cancellations force at least $2^{n/2-O_d(1)}$ good signings.
 4. Compare with sharp planar reverse Littlewood–Offord results, while keeping the $d\geq3$ target separate.
 
-**Working conjecture (unproved):** For every fixed $d\geq3$, $p_d(n)=2^{-n/2+O_d(1)}$ along the admissible parity class. The main question is whether the exponent $1/2$ is a universal lower-bound exponent or whether a genuinely higher-dimensional construction beats it.
+**Working conjecture (unproved):** $\alpha_d=1/2$ for every fixed $d\geq3$. The stronger two-sided estimate $p_d(n)=2^{-n/2+O_d(1)}$ would imply this but is not equivalent to the stated limsup question and is not asserted as the main conjecture.
 
 ## Classification
 
