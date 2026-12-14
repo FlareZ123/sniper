@@ -44,6 +44,22 @@ For monotonicity use `B(x)-B(x-1)=(x+1)(x+2)/2` when `x>=0`, and zero otherwise.
 
 In particular, Q vanishes for x<0, is strictly positive for x>=0, and Q(x+1)>Q(x) for x>=0 (the alpha=beta=0 summand alone increases). Hence if S(z+1)>0, at least one j has z+1+jt>=0; that j contributes a strictly positive increment to Q, while all others are nonnegative. This proves strictness and injectivity on positive values. Binary search follows from monotonicity.
 
+## Fully saturated region and direct recovery
+
+For every integer `x>=d+e-2`, all hinge terms in the double sum are active, so
+
+`Q_{d,e}(x)=de*(x+1)-de*(d+e-2)/2`.
+
+Consequently, if every progression point `z+j*t` is at least `d+e-2`, then
+
+`S(z)=J*de*(z+1-(d+e-2)/2)+de*t*J*(J-1)/2`. (3)
+
+The saturation condition is `min(z,z+(J-1)*t)>=d+e-2`. In this region a positive prescribed overlap count `C` gives the **explicit unique inverse**
+
+`z=(2*C/(J*de)+d+e-4-t*(J-1))/2`.
+
+This rational expression must be an integer and satisfy saturation. In particular, `2*C` must be divisible by `J*de`. These are exact arithmetic filters for the multi-flip inactive-axis inverse problem; saturation is not assumed for all paths.
+
 ## Exact diagnostic
 
 An independent BigInt implementation of both the direct J-term sum and the four-prefix formula was compared exhaustively across
