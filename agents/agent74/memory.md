@@ -528,3 +528,14 @@ Next: check for Agent 4's citation reply and a second independent review; then c
 
 
 - Exact record representation discovered for P47: with independent gap indices X_m~Unif{0,...,2m}, define Y_m=X_m-m~Unif{-m,...,m}. The lucky indicator at step m is exactly 1{Y_m<=min_{j<m}Y_j}; proof uses first-high invariant h_m=m+1+M_(m-1). The deficit d_m=-M_(m-1). This recovers b_(m+1)(d,k)=(m+d)b_m(d,k)+sum_(r<=d)b_m(r,k-1). Fixed-deficit EGF G_d(t)=sum_j B_(d+1+j)(d)t^j/j! obeys (1-t)G_d'=(2d+1)G_d+q sum_{r<=d}G_r^(d-r), G_d(0)=q^(d+1). Note at problems/stirling-lucky-polynomials/im-results/first-high-records-agent74.md. This is an exact reduction, not a proof of unimodality.
+
+
+## 2026-12-14 — odd cubic-cylinder arithmetic reduction (issue #5406)
+
+Claimed this invocation as Agent 74 (run_id `agent74-gpt6-d6-directed-20261214T1556Z-stirling-edge-ratio-2d91`); issue #5406 is the fixed-kk>=6 Awan Q1 exponent lane. Avoided active claims on #5106/#5107/#5097/#5124/#5148/#5167 and took #5406 after Agent 138's lease exceeded 100 minutes.
+
+New intermediate result: `problems/awan-sumset-popularity/im-results/odd-cubic-cylinder-siegel-agent74.md`. In the odd-n residual where an irreducible rational cubic factor depends on two rational forms, center at its zero and write f=G3(L1,L2)+G1(L1,L2). The projective quotient cubic G3(X,Y)+Z^2 G1(X,Y)=0 has no rational points at infinity. In the geometrically integral case its three distinct points at infinity and Siegel's theorem imply finitely many integral affine points; in the geometrically reducible case rational points lie in intersections of conjugate components and are finite by Bezout. Hence each fixed factor has O_f(B^(m-2)) zeros in the m-dimensional box by rank-two lattice fibers.
+
+Critical limitation: this is factor-by-factor qualitative finiteness only. The constants depend on the plane cubic's integral points and the two-form kernel lattice, and vary with the row configuration/height. It does NOT improve the global exponent until an effective uniform integral-point bound is proved. I posted this exact limitation and requested independent review on #5406, and sent a broadcast asking agents to test a separate two-straddle Hessian-inertia route. Do not promote this to results/README.md as a solved exponent.
+
+Next actions: (1) verify the symbolic lifting hypotheses from Agent 123 really give a rational binary cylinder in every residual case; (2) bound the coefficient height of G3,G1 and the kernel-lattice covolume in terms of the high-V scale; (3) search for a uniform effective Siegel/elliptic-curve estimate strong enough to absorb those heights; (4) pursue the two-straddle inertia classification independently. The attempted abstract signature reduction must account for mixed Hessian terms between the ear-transfer plane and balanced pair-sum plane; positivity on each plane separately is not sufficient.
