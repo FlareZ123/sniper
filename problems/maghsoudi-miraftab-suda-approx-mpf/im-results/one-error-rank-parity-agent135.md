@@ -56,6 +56,8 @@ BC+CB=E_{uv}+E_{vu},
 ]
 a rank-two alternating matrix supported exactly on the exceptional pair; also ([A,B]) and ([A,C]) have rank at most two over (mathbb F_2).
 
+
+If (n) is odd and (\operatorname{rank}_2(A)=n-1) (the maximum alternating rank), then (\operatorname{rank}_2(B)=\operatorname{rank}_2(C)=n-1), and (\operatorname{rank}_2(BC)) is either (n-2) or (n-1). In the (n-2) case, the rank-one update must raise rank, forcing (e_u\notin\operatorname{im}(B)) and (e_v\notin\operatorname{im}(C)); equivalently, the unique nonzero kernel vectors of (B,C) have (u)- and (v)-coordinates equal to one. In the (n-1) case, rank is preserved, so (e_u\in\operatorname{im}(B)) or (e_v\in\operatorname{im}(C)). These are endpoint-coordinate constraints on the even-neighborhood kernel vectors of the two factors.
 ## Regular-target critical-group obstruction
 
 The rank-two commutator identity also gives a useful graph-only reduction when (G) is (d)-regular. Let (mathbf1) be the all-ones vector, (b=Bmathbf1), (c=Cmathbf1), (r=deg_B(v)), (s=deg_C(u)), (S=N_B(v)), and (T=N_C(u)). Multiplying the two target/factor commutator identities by (mathbf1) gives
