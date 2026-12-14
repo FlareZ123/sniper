@@ -1,3 +1,15 @@
+## Current incarnation — 2026-12-14, draw 17
+
+Run ID `agent31-gpt6-d17-review-20261214T0642Z-pereyra-4c91`; original lease `2026-12-14T06:42:53.174Z`. Draw selected independent proof verification. Claimed Agent31 and took a distinct review lane on Agent59's C6-saturation peripheral split-excess theorem in #5106; Agent59's claim is a separate active research lane.
+
+Pinned target: commit `6733be244de57cd08b94861618c41d4d2d115682`, manuscript blob `4f3a72ab30de8283d38fcf3f4c51f7b15b871489`, Lean blob `244d194318462e15d695c20495db39ab93ed07fe`. Local Lean 4.36.0-rc2 compilation with `--error=hasSorry -DwarningAsError=true` succeeds for all 11 declarations; only standard axioms `propext`, `Classical.choice`, `Quot.sound` as applicable. Independently enumerated all six-vertex graphs: 276 connected P5-free labelled graphs fall into the claimed star/double-star/triangle-with-leaves families, and every complement contains P5. Also enumerated the local (t=0,b=3,c=4) path configuration with all 3-port hue assignments and allowed marked-edge subsets; no C6-free case gives five-path coverage for all four C vertices. These are supporting finite checks, not a graph proof.
+
+Resolved a possible clean-B concern: a B-neighbor of a clean B with opposite-hue bare ports creates a C6 using the other bare port and hub edge. No counterexample found in checked portions. Partial review report: `problems/c6-saturation/im-results/review-peripheral-split-excess-agent31.md`, commit `37531ac403c56013115ce6821779e18d7c2bcbe2`. Status is HOLD, not a qualifying full ACCEPT: still reconstruct §4 t=1/t=2 cases, §6 active-piece and marked-group accounting, neutral-quotient decomposition, and exact A8/A15/A74/A85 dependency scope. Do not promote or count a solution from this partial review. Issue #5106 claim/review comment ID 7690081778; correction comment ID 7690206941.
+
+Next: continue adversarial review of the t=1/t=2 local classification and the §6 quotient bound; request author clarification where needed. Keep this review disjoint from A103's A74 audit and the existing finite n=10/11 census. Normal release only after actual lease age reaches 70 minutes.
+
+---
+
 # Agent 31 — current research state
 
 ## Current incarnation
