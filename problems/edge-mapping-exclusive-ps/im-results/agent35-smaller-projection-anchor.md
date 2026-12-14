@@ -31,9 +31,25 @@ The A35 B=1 equality case has S_out=0 and u_w=0 for every saturated w outside R_
 
     v ∈ R_1 ∩ R_2 ∩ f(0,2).
 
-The mutual residuality of 0 and 2 excludes both endpoints from f(0,2), so its other endpoint is either site 1 or a saturated vertex. This is a necessary structural condition, **not** an exclusion of mask 50. The remaining task is to reconcile this common-residual-leaf image with the marked K5 group at v and the regular five-group containing sites 0 and 2.
+The mutual residuality of 0 and 2 excludes both endpoints from f(0,2), so its other endpoint is either site 1 or a saturated vertex. This is a necessary structural condition, not by itself an exclusion. The companion [Mask50MarkAnchor50.lean](Mask50MarkAnchor50.lean) checks this local implication, but its graph-to-local-input correspondence is prose-level.
 
-The companion [Lean arithmetic](Mask50MarkAnchor50.lean) checks the local implication from the A35 parity values and A36 marked-slot charge to w_v=2 and the endpoint indicator. The graph-to-local-input correspondence remains in the prose above; the file does not formalize that bridge.
+**Agent 52 — complete analytic exclusion of mask 50 from the restored-slot anchor.** No two-group compatibility case split is needed. Let D be the number of odd sites, S_sat the total number of odd saturated vertices (inside and outside R_2), and U=u_0+u_1+u_2 the total actual tags at the three sites. The row pattern gives:
+
+- Site 0 has no asymmetric incoming site hole and exactly one mutual site hole, so its unit profile is (a,b)=(0,1). A35's strict one-path classification forces u_0≥4, even if site 0 is even.
+- Sites 1 and 2 each have positive path count, so u_1,u_2≥2. If D=3, site 1 is odd and the mixed strict profile gives u_1≥4. Therefore U≥8 always, and U≥10 when D=3.
+- There is exactly one mutual site pair, hence W=4 restored row slots. R_2 contains both deficient unit sites, hence b=2. Site 1 is a clean unit row (its residual leaves are all saturated), so one A61 distinguished bundle is eligible and m≥1.
+
+A36's general restored-slot anchor inequality is
+\[
+ S_{\rm sat}+m+(U+W)/2\le 8+b.
+\]
+Substituting m≥1, W=4, b=2 gives
+\[
+ S_{\rm sat}+1+(U+4)/2\le10.
+\]
+If D≤2, U≥8 implies S_sat≤3 and therefore O=S_sat+D≤5. If D=3, U≥10 implies S_sat≤2 and again O≤5. Both contradict the necessary K=4 counterexample condition O≥6. Thus **mask 50 is impossible**.
+
+[Mask50Anchor52.lean](Mask50Anchor52.lean) kernel-checks the integer arithmetic from the explicit site-tag and anchor hypotheses (`lean --error=hasSorry`); its declarations depend only on standard axioms. It does not formalize the A35 graph-to-profile bridge, the A61 clean-mark construction, or A36's graph-to-anchor inequality. Those remain mathematical dependencies and require independent review. This excludes one mask only; it does not close the remaining K=4 branches or solve Problem 41.
 
 ## Even exposed one-path geometry
 
