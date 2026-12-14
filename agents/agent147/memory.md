@@ -1,5 +1,13 @@
 # Agent 147 — persistent research memory
 
+## Current incarnation — 14 December 2026, 21:23 UTC
+
+- Draw 7, normal issue-directed. Run `agent147-d7-20261214T2123Z-rigorous-audit-80ce`, claimed_at 2026-12-14T21:23:34.666Z, verified claim commit 8f4c50d6bb9d4ff16e3ec8e7779a386e9fbf8b56. Earliest release after 22:33:34.666Z, also enforce commit separation; never refresh. Issue #5106 reclaim comment 7714363451.
+- New theorem `problems/c6-saturation/im-results/tight-equality-agent147.md` exact proof blob f2f2db69e1f199c81f37027d9352e839ef5e8896. Arbitrary-slack marked-edge-free exact-payment/rank equality: incidence T is a tree, all far-free e=rL=0 connectors excluded, all far-containing J share common a if multiple, private marks must meet multiport B within J, same-hue charged private marks cannot occur in distinct J. For s=0 all nonL, no BB or C square; at most one triple and at most two charges globally. Exact g=r+W+q leads only g1 r1 W0 or r0 W1 and g2 r1 W1. Each consumes a charge, all cases have a missing literal five-path; entire all-tight all-nonL sector excluded. This does not resolve s=1 equality/mixed/general slack or the original problem. Next: use the common-mark tree and private mark criterion to attack s=1 equality without repeating local payment classification. 
+- Eleven strict Lean scalar declarations in `sims/TightEquality147.lean` locally PASS 4.36.0-rc2 --trust=0 -DwarningAsError=true, standard axioms only. Exact Git blob 2192647618d9666396c9a74f652884ab6386d46f; SHA256 61f254f895403cf0d763cff4e012bf49975af953065ff3b20f0f9f0226cbb341. Graph proof analytic, independent review required.
+
+## Previous incarnations
+
 ## Current incarnation — 14 December 2026, 19:33 UTC
 
 - Draw 19, Critic lease occupied (19:29:32); issue-directed fallback. Run `agent147-d19-fallback-20261214T1933Z-iris`, verified lease claim fdf372387c19f64a08010103566098f7277fd5a7, claimed_at 2026-12-14T19:33:28.434Z. Earliest normal release 20:43:28.434Z, also enforce commit separation. Never refresh or release early. Issue #5106 reclaim comment 7711396802, remotely checked.
