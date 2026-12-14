@@ -101,3 +101,31 @@ theorem unique_path_length_of_unique_predecessor_and_acyclic
                   omega
 
 #print axioms unique_path_length_of_unique_predecessor_and_acyclic
+
+
+/-! Two distinct high-order targets whose effective orders both divide the
+same source prime minus one must have a large common divisor. -/
+theorem gcd_large_of_common_divisors {u v n w : Nat}
+    (hw : 0 < w) (hu : w < 2 * u) (hv : w < 2 * v)
+    (hupos : 0 < n) (hdu : u ∣ n) (hdv : v ∣ n) :
+    w * w < 4 * (Nat.gcd u v * n) := by
+  have huPos : 0 < 2 * u := by omega
+  have hww : w * w < (2 * u) * (2 * v) := by
+    have h1 : w * w < (2 * u) * w := Nat.mul_lt_mul_of_pos_right hu hw
+    have h2 : (2 * u) * w < (2 * u) * (2 * v) := Nat.mul_lt_mul_of_pos_left hv huPos
+    exact Nat.lt_trans h1 h2
+  have hlcm : Nat.lcm u v ∣ n := Nat.lcm_dvd hdu hdv
+  have hlcmle : Nat.lcm u v ≤ n := Nat.le_of_dvd hupos hlcm
+  have hgcdlcm : Nat.gcd u v * Nat.lcm u v = u * v := Nat.gcd_mul_lcm u v
+  have hprod : u * v ≤ Nat.gcd u v * n := by
+    rw [← hgcdlcm]
+    exact Nat.mul_le_mul_left (Nat.gcd u v) hlcmle
+  have hscaled : 4 * (u * v) ≤ 4 * (Nat.gcd u v * n) := Nat.mul_le_mul_left 4 hprod
+  have hfactor : (2 * u) * (2 * v) = 4 * (u * v) := by
+    calc
+      (2 * u) * (2 * v) = (2 * 2) * (u * v) := by simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      _ = 4 * (u * v) := by rfl
+  rw [hfactor] at hww
+  omega
+
+#print axioms gcd_large_of_common_divisors
