@@ -280,6 +280,25 @@ Since $\operatorname{rank}S^{\mathbb Q}\le2$, equation (13) has rank at most thr
 
 ## 7. Verification scope
 
-The executable companion is positive_width6.py; its exact output is positive_width6_report.json. It checks the base polynomial identity, strict placement of $5/8$ between the squared rational anchor endpoints, all twenty signed coefficient enclosures with lower bound greater than $1/20$, and the fifteen broad-entry enclosures. Its calculations use only integer and rational arithmetic.
+### Exact arithmetic and independent checks
 
-The proof above supplies the matrix-rank reduction, coordinatewise affine telescoping, explicit witnesses, uniqueness, and irrationality argument. Separate Lean files must state precisely which parts they formalize: a finite arithmetic check alone is not an end-to-end Lean formalization of this theorem. The final parameter choice throughout this note and its checker is $\varepsilon=1/1000$.
+The executable companion is positive_width6.py; its exact output is positive_width6_report.json. It checks the base polynomial identity, strict placement of $5/8$ between the squared rational anchor endpoints, all twenty signed coefficient enclosures with lower bound greater than $1/20$, the fifteen broad-entry enclosures, positivity of all thirty-six literal interval widths, and membership and exact Gaussian rank three of the rational witness. Its calculations use only integer and rational arithmetic.
+
+The independent checker additionally verifies all thirty-six entries of the literal $\mathbb Q(\sqrt{10})$ witness, all 400 distinct $3\times3$ minors, a nonzero $2\times2$ minor, all 225 distinct $4\times4$ minors of the rational witness, and its nonzero $3\times3$ minor
+\[
+\det M^{\mathbb Q}[\{0,1,5\},\{0,1,2\}]=1/281925.
+\]
+
+### Lean formalization
+
+The formal development uses Lean 4.36.0-rc2 with its core libraries and no Mathlib dependency.
+
+* **PositiveWidthNoRat146.lean** proves no_rational_rank_two_completion for every actual $6\times6$ rational matrix satisfying all thirty-six literal interval bounds and the vanishing of every $3\times3$ minor. The interval evaluation, one-sided monotonicity, coordinate telescoping, matrix-to-cycle reduction, and rational quadratic obstruction are proved in the imported modules. Monotonicity and the cycle equation are not assumed as extra hypotheses.
+* **PositiveWidthWitness146.lean** proves rationalWitness_in_box, an explicit three-row factorization, vanishing of every $4\times4$ minor over all eight Fin6 indices, and the nonzero $3\times3$ minor $1/281925$. The theorem rational_minimum_rank_three combines this existence result with universal exclusion of rational rank at most two.
+* The same witness module proves positive_root_exact_rank_two_exists over an arbitrary ordered field. Given only an element $s$ with $s^2=10$ and $0<s$, Lean derives $79/25<s<317/100$, proves that the literal radical matrix (12) lies in the field interpretation of every interval, establishes its explicit two-row factorization and all vanishing $3\times3$ minors, and proves its $2\times2$ anchor is nonzero. The theorem fieldBox_rat_agrees checks all thirty-six interval endpoints against the rational box used by the nonexistence theorem.
+
+The printed theorem axioms are only Lean's standard propext, Classical.choice, and Quot.sound. There are no admitted proof steps or native-evaluation axioms in these certificates.
+
+The formal real-side theorem is conditional on a positive square root of ten in an ordered field; the core-only development does not construct the real numbers or formalize existence of their square-root operation. Applying it to the ordinary real number $\sqrt{10}$ is the sole remaining analytic interpretation. The matrix algebra, interval membership, and rank witnesses are proved in Lean. Equivalence of the explicitly stated minor/factorization conditions with usual matrix rank over a field has its standard mathematical meaning; no separate Mathlib matrix-rank API is used.
+
+The final parameter choice throughout the statement, checker, and formal modules is $\varepsilon=1/1000$.

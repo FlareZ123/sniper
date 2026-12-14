@@ -1,0 +1,64 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Flags: --trust=0 -DwarningAsError=true; clean source-only rebuild
+
+PositiveWidthExpr146.lean
+Git blob: 0df11cc6f3c910576a1b7aba71e05e04facef245
+Exit: 0
+'PositiveWidth6.G_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PositiveWidthBounds146.lean
+Git blob: 43550604fa100b0183dbcd1d5ad1befc23baf7ad
+Exit: 0
+'PositiveWidth6.mulBounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.enclose_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.derivative_interval_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.derivative_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.derivative_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PositiveWidthMono146.lean
+Git blob: 03d4cebd8f25d265e081b5f93acddef21e89b6bf
+Exit: 0
+'PositiveWidth6.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.affine_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_lower_from_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PositiveWidthMatrix146.lean
+Git blob: 78723592dd665238d1fe46ca192de71f51504d59
+Exit: 0
+'PositiveWidth6.all_intervals_positive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.matrix_environment_in_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.schur_minor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.schur_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rank_two_cycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_matrix_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PositiveWidthNoRat146.lean
+Git blob: 318f464b4c5d20264f81c1655fad3c107653eb13
+Exit: 0
+'PositiveWidth6.no_rational_five_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rational_G_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.no_rational_rank_two_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.factor_two_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.no_rational_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PositiveWidthWitness146.lean
+Git blob: 526bcfc2ba399e4585ab48ddcc1d368796deb120
+Exit: 0
+'PositiveWidth6.rationalWitness_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rationalWitness_three_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.three_factor_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rationalWitness_all_four_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rationalWitness_three_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rational_exact_rank_three_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rational_minimum_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.fieldBox_rat_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_scaled_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_all_three_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.ordered_field_exact_rank_two_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.positive_sqrt_ten_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.positive_root_exact_rank_two_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

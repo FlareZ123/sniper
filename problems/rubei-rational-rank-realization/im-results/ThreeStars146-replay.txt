@@ -1,0 +1,8 @@
+'ThreeStars146.det2_rank_one_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.det3_rank_one_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.cube_average_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.boolean_cube_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.boolean_vertices_determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.rational_affine_edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.affine_coordinate_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStars146.rational_edge_root' depends on axioms: [propext, Classical.choice, Quot.sound]
