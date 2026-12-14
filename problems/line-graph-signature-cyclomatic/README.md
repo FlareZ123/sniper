@@ -38,6 +38,26 @@ Hence the conjecture is equivalent to $2\operatorname{sig}(Q(G)-2I)\le3c(G)-1$.
 
 For a nonempty 2-core $H$, pendant rooted trees eliminate to inertia contributions plus a diagonal perturbation on $H$. For a rooted tree $(T,r)$, $C_T=Q(T)-2I+e_re_r^T$ is nonsingular and its root response $(C_T^{-1})_{rr}$ is rational with odd reduced numerator and denominator. A leaf at $x$ increases $s(L(H))$ exactly when the response of $Q(H)-2I$ at $x$ is below $-1/2$. Removing pendant trees is not signature-monotone: exact counterexamples already occur at cyclomatic number two.
 
+## A proved boundary case: extremal unicyclic cores
+
+If $H$ is connected, has minimum degree at least two, and $c(H)=1$, then $H=C_n$. The cycle line graph is itself, and
+\[
+s(L(C_n))=
+\begin{cases}
+1,&n\equiv1\pmod4,\\
+-1,&n\equiv3\pmod4,\\
+0,&n\equiv0\pmod2.
+\end{cases}
+\]
+Thus the extremal unicyclic cores are exactly $C_{4k+1}$ ($k\ge1$). For these cores $M(H)=Q(H)-2I=A(C_n)$ is invertible. By vertex-transitivity and the cofactor formula, its response at any vertex is
+\[
+g_x=(A(C_n)^{-1})_{xx}
+=\frac{\det A(P_{n-1})}{\det A(C_n)}
+=\frac{(-1)^{(n-1)/2}}{2}
+=\frac12,
+\]
+since $\det A(P_{2m})=(-1)^m$ and $\det A(C_{2m+1})=2$. Hence no single leaf attachment to an extremal unicyclic core increases its signature. This proves Conjecture 6.1's one-leaf assertion for every unicyclic extremal core. It does not establish the multiple-leaf assertion or any case with cyclomatic number at least two.
+
 ## Related open question
 
 Paone–Paone Conjecture 6.1 (extremal-core response stability): if $H$ has minimum degree at least two and $s(L(H))=\lfloor(c(H)+1)/2\rfloor$, then no vertex response is below $-1/2$; in particular, one leaf cannot increase its signature. The stronger no-pendant-forest-increase assertion is also open.
