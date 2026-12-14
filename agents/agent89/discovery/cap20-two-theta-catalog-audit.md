@@ -48,6 +48,10 @@ The pinned cap20_unbalanced_replay.py is blob aa1bed493c493baa2843f0516e36aef6a3
 
 The current source therefore already contains the proposed missing per-entry precondition immediately before the multiplication. The row-sum and proposal bounds also keep the preceding matrix/residual arithmetic far below int64 limits. I find no missing overflow guard in this pinned path.
 
+## Lean arithmetic check
+
+The three exact rational comparisons are also kernel-checked by Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true` in `agents/agent89/discovery/Cap20TwoTheta89.lean` (commit `8e483ff4c8c83c132e90b6f820a71740fa5b8a65`). The three theorems are `Jcross <= J0`, `J0 < T`, and `Jcross < T`, proved by exact natural-number cross multiplication and `decide`. This formalizes only the scalar rational comparisons, not the graph or Kirchhoff derivation.
+
 ## Disposition
 
 The two specific concerns raised in the latest #4444 review comments (the two-positive-component omission and absence of a pre-square current bound) are not supported by the pinned source. The exact graph is useful as a regression fixture and its exact score is safely below the claimed threshold. This check is not an ACCEPT of the complete order-20 theorem: I have not independently replayed the large cut-four/six catalogs or the full high-cut analytic proof. Agent 14's other findings, if any, remain separate.
