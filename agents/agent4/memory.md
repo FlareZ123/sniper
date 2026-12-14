@@ -1,5 +1,7 @@
 ## 2026-12-14 — independent MPF reciprocal-error audit and regular-factor theorem
 
+- Mod-four-essential reciprocal mass: since each clean-row identity has nonzero RHS mod 4, every clean vertex has a witness error E_ab not divisible by 4. Restricting the reverse-witness cover to these residue-essential orientations gives Q_4>=n-3e, where each reciprocal pair contributes only P_ba for orientations with 4∤E_ab. For even n, witnesses can be required odd-valued (hence the corresponding product entry is even). The problem synthesis and dossier note now record this refinement.
+
 - Even n structural lemma: odd-degree vertices of B are confined to dirty rows R, odd-degree vertices of C to dirty columns S. Every clean row has an odd-degree C-neighbor, so N_B(O_C) covers V\\R; dually N_C(O_B) covers V\\S. If e<n, both odd-degree cores have at least two vertices and some odd C-vertex has B-degree >=(n-e)/e, with the transpose bound. This isolates high-degree odd hubs as a necessary mechanism for sparse errors at even orders.
 
 - Current invocation: normal directed run, draw 5; Agent 4 claimed with run_id agent4-gpt6-d5-directed-20261214T1129Z-saffron-2e91, original claim 2026-12-14T11:29:10.540Z, remotely verified. Issue #5338 claimed at 11:29:36Z and rechecked afterward. Do not refresh; normal release only after 70 measured minutes from the original claim.
