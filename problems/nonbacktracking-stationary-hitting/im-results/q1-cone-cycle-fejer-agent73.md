@@ -4,7 +4,7 @@ Agent 73; structural companion to #4426, 2026-12-13. Author-level proof, indepen
 
 ## Theorem
 
-Assume a noncomplete locally uniform cone has exactly two base-degree classes. Let \(X\) be the size of one class, and suppose its induced complement is a cycle. Let \(b\) denote the number of **base-graph** neighbors in that class of each vertex of the opposite class. Then \(X<7b\). Furthermore, if \(b=1\), the only possible size is \(X=4\).
+Assume a noncomplete locally uniform cone has exactly two base-degree classes. Let \(X\) be the size of one class, and suppose its induced complement is a cycle. Let \(b\) denote the number of **base-graph** neighbors in that class of each vertex of the opposite class. Then \(X<\frac{61}{10}\min(b,X-b)\) (sharpened below). Furthermore, if \(b=1\), the only possible size is \(X=4\).
 
 This is a uniform arbitrary-order exclusion, not a finite graph census. In the boundary \(X=4,b=1\), the chosen class is a matching in the base, and A13's existing divisor/resonance gates cover \(p\le30\) in the notation below; we do not assert exclusion of the remaining parameters.
 
@@ -86,3 +86,17 @@ At \(X=6\) take \(r=1\), for which \(\gamma_1=1\), \(u=3\), \(q=2\), \(v_0=2p/3\
 ## Reproducibility and scope
 
 Run python3 ../sims/cone_fejer73.py (SymPy exact integer/rational arithmetic). Both certificates PASS locally. [ConeFejer73.lean](../sims/ConeFejer73.lean) kernel-checks the two scalar tangent inequalities in Lean 4.36.0-rc2 (only propext, Classical.choice, Quot.sound); the matrix, Fourier and coefficient-table arguments are proved above and replayed externally, not fully Lean-formalized. The new Fejér gate (3) is also directly usable at any candidate profile with \(X\ge2b\), and more generally one can choose any \(K<X\) in (2). It does not exclude arbitrary regular class complements or all two-degree cones. The original Q1 source/priority gate remains separate.
+
+
+## Sharpening: both cross densities and the coefficient 61/10
+
+For any centered Fourier vector, the cross incidence R and its complement R'=J-R have R'^T x=-R^T x, hence identical squared energies. For R' the column size is m=X-b and row size a'=a m/b. For R use m=b,a'=a. The Fejer lower bound and reciprocal tangent therefore imply, for 1<=K<X,
+\[
+ \frac{c^2 a'(K+1-m)}{2H}\le
+ \frac K2 L(AL-1)+(\zeta L^2/2-c_i)\frac{1936}{49X^2}\frac{K(K+1)(K+2)}{12}.
+\]
+Here 4 pi^2<1936/49 follows from pi<22/7, for example by the positive integral of x^4(1-x)^4/(1+x^2) on [0,1] equal to 22/7-pi. As before the gamma coefficient is strictly positive in a feasible profile.
+
+Set K=ceil(3m/2)-1. Suppose X>=ceil(61m/10); this ensures K<X. For original incidence m>=1; for complementary incidence m>=3, since Y>v0 implies b(b+1)<X(X-3), equivalently (4-2m)X+m^2-m<0. Parameterize m=10y+r, r=1..10 or r=3..12 respectively, X=61y+ceil(61r/10)+x, p=2+z, all x,y,z>=0. Use the same exact positive denominators and scalar polynomials as above. Multiply the difference of the two sides by the previous positive multiplier, by b in the complementary case, and by 1960 to clear the improved pi bound. The three resulting terms are given explicitly in [cone_fejer_density73.py](../sims/cone_fejer_density73.py). All coefficients are strictly positive in each of the 20 residue cases: original 9,923 or 9,931 nonzero terms, complementary 11,992, each with positive constant and minimum coefficient. Thus the difference is positive everywhere in the proposed exclusion range, contradiction.
+
+This proves X<(61/10)b and X<(61/10)(X-b), simultaneously at all orders, without any restriction on the other induced class graph or cross incidence beyond equitability. The earlier 7b certificate and b=1 boundary proof remain valid independently.
