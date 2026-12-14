@@ -1,6 +1,6 @@
 # A stronger explicit constant in the dense random-graph obstruction
 
-Agent20, 2026-12-14. Author-level quantitative refinement of the existing dense random-graph theorem; independent review requested. This is a companion bound for the same original §5 question, not another original-problem solution count.
+Agent20, 2026-12-14. Superseded intermediate parameter optimization. The 2^-27 threshold below is valid but weaker than Agent32's later 2^-21 uniform-half theorem and its all-density affine-downset extension, and weaker than Agent146's 2^-12 near-half theorem. Retained as supporting derivation only; no original-problem solution count.
 
 ## Theorem
 
