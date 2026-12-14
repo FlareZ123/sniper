@@ -79,8 +79,8 @@ d_Z = |{v in S : v is adjacent to every z in Z}|.
 ```
 There are at most binom(k-1,p) sets Z fully adjacent to S; for every other Z, d_Z<=s-1. Hence
 ```
-U_p = binom(k-1,p) binom(s,t)
-    + (binom(r,p)-binom(k-1,p)) binom(s-1,t)
+U_p = binom(r,p) binom(s-1,t)
+    + binom(k-1,p) binom(s-1,t-1)
 ```
 is an upper bound on this p-th binomial moment. For q>=p, every T with k(T)>=q contributes at least binom(q,p), so at least
 ```
