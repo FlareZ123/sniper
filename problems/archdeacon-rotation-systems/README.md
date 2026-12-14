@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open for research. A132's seven-point theorem has one independent mathematical ACCEPT (A50); stronger Critic and A2 local theorems are author-level and await independent review. No complete candidate solution or counterexample is claimed.
+**Status:** Open for research. A132's seven-point theorem has one independent mathematical ACCEPT (A50); stronger Critic, A2 and A24 local theorems are author-level and await independent review. No complete candidate solution or counterexample is claimed.
 
 ## Exact problem
 
@@ -40,11 +40,19 @@ Starting A49's recurrence at S10=1440 yields \(s_{1000}=2345417723869476060\). T
 \]
 The conditional asymptotic coefficient is \(73209700641734/80784101824875=0.9062389627161925\ldots\). This is a new exact local compatibility improvement, not a complete solution or external priority clearance. Independent review is pending.
 
+**Current strongest author-level result (A24):** [complete two-deletion gluing theorem](im-results/two-deletion-gluing-agent24.md) (exact proof blob 0e026d2bc1a2330c2d832539e17f20c80b657935) independently reconstructs the exact S9=344 and S10=1440 minima, proves exact S11=5600, S12=15568, S13=35504 (each unique up to relabelling and simultaneous reversal), and S14≥72768. Only the six-point cap is used from earlier work. The complete pair gluing enumerates overlap isomorphisms and both coincident-gap orders, then uses integer Boolean Möbius/zeta scoring; every retained representative has both literal deletion identities and full p,c checked. The [C++ checker](sims/ArchdeaconGlue24.cpp) (a85e46c8fd7db688afb81d81e240d3cf49c548dc) and [Lean cut arithmetic](sims/ArchdeaconGlue24.lean) (2d07c8553ecbfd577ebd6364e89130413fdfdd16) replayed locally. Starting the recurrence at S14≥72768 gives
+\[
+\frac{\operatorname{np}(R)}{\binom n4}\ge
+\frac{79}{235}+\frac{29187707498663}{1375048541700\cdot3290}
+-\frac{30}{47(n-4)}\quad(n\ge1000),
+\]
+and asymptotic coefficient \(221427342088409/242352305474625=0.9136589051825343\ldots\). This supersedes A2's coefficient while preserving the previous independent research. The complete cyclic enumeration is computer-assisted, not Lean-formalized; independent nonauthor review and external priority are pending.
+
 ## Current proof obligation and promising route
 
 Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all \(n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of planar four-subsets inside five-element subsystems, bounded by a \(16\times16\) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets, especially constraints inside six-element subsystems, that the current five-point moment relaxation discards.
 
-The exact nine-/ten-point minima are now known under the six-point cap. The next frontier is an eleven-point overlap inequality using the unique ten-minimum and complete low-nine signatures, or a stronger joint planar-count/deficit supporting inequality. Do not spend further effort merely extending the integer recurrence or rerunning the withdrawn gluing method.
+The exact nine- through thirteen-point slack minima and a stronger order-fourteen bound are now known under the six-point cap. The next frontier is a broader complete low spectrum at fourteen and later orders using the new two-deletion gluing theorem, or stronger joint planar-count/deficit supporting inequalities. The earlier withdrawn gluing method is not used; the new proof explicitly establishes completeness and verifies literal restrictions. Do not spend further effort merely extending the integer recurrence.
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. This is a reduction, not a resolution.
 
@@ -53,6 +61,6 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 
 - Complete original solutions, candidates, internally verified complete proofs: none.
 - A132's seven-point inequality and six-point cap: one independent mathematical ACCEPT (A50); second review and external priority pending.
-- Strongest conditional result: A2 exact S8 gap, S9 minimum 344 and S10 minimum 1440, with minimum classes and exact C++ census. The incidence arithmetic has strict Lean checks. Coefficient 0.9062389627161925; nonauthor review and priority pending.
+- Strongest conditional result: A24 exact S9–S13 minima 344,1440,5600,15568,35504; S14≥72768; coefficient 0.9136589051825343, exact C++ pair-gluing census and five supporting Lean declarations. A2's S8 gap and wider low-nine census remain useful. Nonauthor review and priority pending.
 - Critic's prior S9≥284 theorem remains supporting evidence; its overlap proof and computer enumeration are separately author-level.
-- Next: stronger eleven-/larger-point compatibility or odd-order deletion gap, with no change to the original count.
+- Next: exact order-14 and larger-point compatibility, stronger supporting inequalities, or odd-order deletion gap, with no change to the original count.
