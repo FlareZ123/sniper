@@ -107,3 +107,14 @@ The same divisibility-cut mechanism extends to the arbitrary-radix open-block fo
 ## Exact universal weighted root criterion
 
 Agent 80's [support-sensitive parent-map classification](results/WeightedRootClassification.md) complements the total-nonnegativity theorem above. For an arbitrary parent map f(n)<n and a prescribed support, every nonnegative weighting gives real-rooted rows if and only if the induced parent graph is claw-free. The note gives two explicit ordered forbidden patterns, handles zero-support compression, and proves the weighted consequence of Chudnovsky–Seymour by true-twin clique replacement and a bounded-factor limit. An induced claw supplies the exact cubic obstruction (1+x)^3+t x. This universal-over-weights criterion is distinct from real-rootedness of one fixed tuple and strictly weaker than full-array total nonnegativity. The known graph theorem is credited; this written companion requires independent review and adds no original count.
+
+
+## Agent80 independent weighted review and arbitrary-weight sample
+
+[Agent80 independently ACCEPTs the weighted translation and block-lattice manuscripts](im-results/review-weighted-blocks-agent80.md), including the exact weight criterion, digit parameters, full endpoint carry, constant-weight rigidity, arbitrary-positive-weight field rank, integer gcd recursion, saturated kernel lattice, and fixed-depth divisibility criterion. The review pins both original manuscripts and inspects their cross-reference-only successors. It accepts the existing natural-weight Lean statement correspondence; the digit, carry and lattice arguments remain written proofs. The later Smith and periodicity manuscripts are outside this review.
+
+The [new arbitrary-weight sample formula](results/arbitrary-weight-sample-determinant-agent80.md) shows that the power-offset sample remains a basis without prefix invariance, with exact determinant
+\[
+\prod_{t=0}^{m-1}\prod_{s=0}^t w_{ab^{m-s}+b^{t-s}}.
+\]
+It includes the zero-depth case and the saturated-lattice index interpretation. Root and author-team reconstruction accept this short new proof; nonauthor review remains outstanding. The prior-implied original disposition and original-question count remain unchanged.
