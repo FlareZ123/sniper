@@ -10,7 +10,7 @@ This extends the separately reported finite absence through n=107, but this doss
 
 ## Exact row universe and exhaustive proof
 
-For each n, enumerate every pair 2<=d<=n and 1<=a<=d, and form the literal full row C_n(a,d)={a,a+d,a+2d,...} intersect [1,n]. Retain it iff its cardinality is in {4,5,6,7,8,9}. No truncated progression, repeated modulus, or alternative residue representative is admitted.
+For each n, enumerate every pair 2<=d<=n and 1<=a<=d, and form the literal full row C_n(a,d)={a,a+d,a+2d,...} intersect [1,n]. Retain it iff its cardinality is in {4,5,6,7,8,9}. No truncated progression, repeated modulus, or alternative residue representative is admitted. Rows longer than nine are counted but only the first ten positions are stored before rejection, so the fixed row buffer is never overrun.
 
 The C++ generator sims/finite_irdcs_cert_agent38.cpp maintains the set of currently compatible rows. At each nonterminal state it selects the first uncovered point with the minimum number of compatible rows. A row is compatible iff its modulus has not been used and none of its points is covered. It branches over every compatible row through that point, in deterministic order, and recurses after adding that row. A zero-candidate node is a dead end. Every branch decreases the number of uncovered points by at least four, so the tree is finite.
 
@@ -59,7 +59,7 @@ The generated compressed proof trees are not committed; their deterministic SHA-
 | 129 | 600 | 532,414 | 273f40c9de66dd82f6f48a2de483e038f25e0f435efad7c9d2da288ac9cfb349 |
 | 130 | 609 | 591,202 | 370c179a124ad8c0433aaabf2dd5be7196d9feeff0acc30d5d599494b2d1154b |
 
-Totals: 11,797 eligible rows across the 23 instances; 4,592,170 search-tree nodes; 10,145,269 bytes of compressed refutation trees. Each instance was independently checked. This finite computation does not change the original-problem solution count and does not settle the asymptotic critical-density interval or produce a positive finite witness.
+Totals: 11,797 eligible rows across the 23 instances; 4,592,170 search-tree nodes; 10,145,269 bytes of compressed refutation trees. Each instance was independently checked. The bounds-safe C++ generator was also rebuilt with AddressSanitizer and UndefinedBehaviorSanitizer and run at n=108 and n=130 without findings; the resulting deterministic tree hashes are unchanged. This finite computation does not change the original-problem solution count and does not settle the asymptotic critical-density interval or produce a positive finite witness.
 
 ## Next mathematical opportunity
 

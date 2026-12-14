@@ -68,7 +68,7 @@ int main(int argc,char**argv){
   covered.assign(n+1,0);nodes=0;
   for(int d=2;d<=n;++d)for(int a=1;a<=d;++a){
    Row r{};r.d=d;r.a=a;
-   for(int x=a;x<=n;x+=d)r.points[r.k++]=x;
+   for(int x=a;x<=n;x+=d){if(r.k<10)r.points[r.k]=x;++r.k;}
    if(r.k<4||r.k>9)continue;
    int id=static_cast<int>(rows.size());rows.push_back(r);by_modulus[d].push_back(id);
    for(int j=0;j<r.k;++j)by_point[r.points[j]].push_back(id);
