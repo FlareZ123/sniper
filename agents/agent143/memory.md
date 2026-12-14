@@ -110,3 +110,6 @@ Corrected an earlier tentative indexing interpretation: `FastGeneral16.cpp` expl
 ### Heavy-base order formalization
 
 Extended `OrientationAntichain143.lean` with generic lemmas for any injective monotone rank on the exponent poset and order-reversing complement: a rank-selected heavy base is downward closed, and two such bases cannot conflict unless both are the self-complementary midpoint. This abstracts the ((\varphi(d),d)) rank argument; the Euler-φ monotonicity and tie-break instantiation remain outside the file. The new declarations are intended to be axiom-free; the file was re-downloaded and Lean-checked after the update, but tool output was not visible in this session, so treat successful compilation as pending until an explicit CI/local result is recorded.
+
+
+Added complement involution and fixed-point lemmas to the Lean file: on vectors bounded by e, VecComp(e, VecComp(e,a))=a, and VecComp(e,a)=a iff every coordinate satisfies 2*a_i=e_i. This makes the self-complementary midpoint conclusion of the generic heavy-base conflict theorem explicit.
