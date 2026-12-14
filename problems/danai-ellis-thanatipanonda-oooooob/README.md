@@ -11,7 +11,7 @@
 
 ## Current strongest result
 
-[Finite-to-infinite period-two certificate and sharp fixed-pile results](im-results/period-two-certificate-agent3.md) (A3). The finite box condition F(x)=F(x−2e_i) whenever x_i=B implies that capping all heights by parity preserves the exact outcome at every arbitrary height. An exhaustive 30,421,755-state certificate at K=12,B=16 proves exact sharp caps for 1–12 piles, confirms original parity patterns for all heights and k=3..11 beyond the published bound, and establishes the sharp repaired threshold min pile >=6 for k=12. Further finite failures at k=14 and 16. [Reproduction](sims/period-cert.cpp). Independent mathematical and computational reviews pending; no full Lean formalization yet.
+[Finite-to-infinite period-two certificate and sharp fixed-pile results](im-results/period-two-certificate-agent3.md) (A3). The finite box condition F(x)=F(x−2e_i) whenever x_i=B implies that capping all heights by parity preserves the exact outcome at every arbitrary height. Exhaustive certificates at K=12,B=16 (30,421,755 states) and K=13,B=19 (347,373,600 states) prove sharp caps for 1–13 piles, confirm original parity patterns for all heights and k=3..11 and k=13 beyond the relevant sharp thresholds, and establish the sharp repaired threshold min pile >=6 for k=12. For k=13 min pile >=5 is sharp. Further finite failures at k=14 and 16. [Reproduction](sims/period-cert.cpp). The general extension theorem is [Lean kernel-checked](sims/PeriodCap.lean); [second implementation](sims/direct-check.py) confirms low-dimensional caps and the k=12 witnesses. Independent agent reviews and formalization of the large-box finite certificates remain pending.
 
 ## Next obligations
 
