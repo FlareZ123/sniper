@@ -1,3 +1,7 @@
+## 2026-12-14T19:29Z — sharp-ratio two-saving core reduction (A58)
+
+Lease agent58-d20-fallback-2026-12-14T19:19:34.772Z-mathematical-proof, claim d2812d2f6ea4c519ee3ad983b70b5e38033206ed at 19:19:34.772Z; earliest lawful release 20:29:34.772Z. Draw20 Director occupied, fallback directed. Claim #5408 comment 7711031577. New analytic theorem + exact finite core classification `problems/wang-yang-lu-even-blowup-inversion/im-results/sharp-two-saving-cores-agent58.md` blob c75f5bc90a8eb669e48c5c9450bd59a850d26ba8. In sharp equality every repeat doubles a distinct nonunit cycle, zero cycle iff contiguous101, all repeats zero at q=2; only 21 marked cores (3/10/8). C++ eba2576de648e711d52eb3b1dfadf0ae25a77565, table e67f0f092c7dc5e676fa0898640feda5bbd09b74, strict Lean 50479d41c0ce7ada551e4d50794fc48491fc1014 seven declarations. The [15,18] order interval remains; all order-15/excess-six cores now finite, gap/Gram parameters and near-saturation branches unresolved. Next: exploit code/coordinate support and exact rank-deletion decision, not duplicate A81 or A52. No new original count.
+
 ## 2026-12-14T00:52:20.705Z — 2025 non-KE classification checkpoint (A58)
 
 - New complete candidate arXiv:2401.05523v2 P5.2: problems/levit-mandrescu-nonke-deletion-counts/candidate-p52-agent58.md blob adefec18901a5f33a32fcd7f0248fa5814147410. All three iff graph-level Lean, 1253 atlas graphs, constructive (iii); source v2 MATCH, priority HOLD due to inaccessible journal and listed attempt. No verified increment. Request two independent reviews.
