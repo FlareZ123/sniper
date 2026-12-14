@@ -81,3 +81,38 @@ The only normalized kernel is v=e_0-e_j. Hence n divides k-lambda_j by squarefre
 For the additional spatial conclusion, let the Fourier inverse be normalized so that the inverse of F_0=delta_0 is the constant 1/n. At a spatial point x with some nonzero coordinate for every active Pi-type, the Fourier inverse of every class-sum of F_i vanishes whenever that class belongs to a prime on which x is nonzero (independence of that frequency coordinate). The selected primes give all distinct full partitions, since Q is determined by type and role. Consequently the vector of inverse transforms at x belongs to ker A and its principal component is 1/n. By uniqueness it equals v/n. The Fourier trace is sum lambda_i F_i, whose inverse is the within-layer digit sum C. Therefore C(x)=(k-lambda_j)/n=1, as asserted.
 
 This provides a new arithmetic and spatial reduction of the open squarefree d4 unequal-first-support frontier. The next task is to exploit the surviving universal merger, notably the fact that opposite binary within-layer digits are forced on all spatial masks meeting every type. Independent reconstruction of the analytic bridge and independent novelty review are still required.
+
+
+## 7. Exact axis-role restrictions in the surviving support-two kernel
+
+Now specialize to the remaining normalized kernel
+\[
+v=e_0-e_j,\qquad j\ne\sigma.
+\]
+For each prime p, let Q_p be the proper partition of labels 0,...,4 by their residues modulo p. The kernel equation says 0 and j lie in the same Q_p-class. A present axis has the unordered pair (1,2) matching the zero-block pair (0,sigma); an absent axis has (2,3) matching (0,sigma), together with the absent-role restrictions already stated in Section 1.
+
+I exhaustively enumerated the 52 canonical restricted-growth strings for partitions of five labels. The new [Lean enumeration](../sims/PrincipalMergerPartitions8.lean) lists every admissible partition for each of the six possible (sigma,j,axis-role) combinations. All twelve list equalities kernel-check with `decide`; the partition count has no axiom dependencies, and the list equalities report only Lean's standard `propext`, with no `sorryAx`. The finite enumeration is a check of the residue/axis combinatorics, not of the analytic Fourier bridge that supplies Q_p.
+
+Write a~b in the table for equality of lambda_a and lambda_b modulo the prime p in the indicated axis role. The baseline 0~j is imposed in every row.
+
+| sigma | j | Present axis P forces | Absent axis A forces |
+|---:|---:|---|---|
+| 1 | 2 | no additional equality | 1~3 |
+| 1 | 3 | 2~3 | 1~2 |
+| 1 | 4 | 2~4 | 2~4 or 3~4 |
+| 2 | 1 | no additional equality | 1~2 and 2~3 |
+| 2 | 3 | 1~3 | 1~2 |
+| 2 | 4 | 1~4 | 1~2 and 3~4 |
+
+For example, when sigma=1 and j=3, a present axis must have 0~2; together with 0~3 this gives 2~3. An absent axis must have 0~3 and 1~2. When sigma=2 and j=4, every absent axis forces both 1~2 and 3~4. The special (sigma,j)=(1,4) absent role has two possibilities: either 2 joins the 0,4 class, or 3 does; the code preserves this disjunction rather than assuming a uniform orientation.
+
+Since n is squarefree, the product of all primes in any fixed role subset divides each corresponding nonzero eigenvalue gap. In particular:
+
+- For (sigma,j)=(1,2), every absent prime divides theta-xi.
+- For (1,3), every present prime divides eta-xi and every absent prime divides theta-eta.
+- For (1,4), every present prime divides eta-zeta; an absent prime either divides eta-zeta or divides xi-zeta.
+- For (2,1), every absent prime divides both theta-eta and eta-xi.
+- For (2,3), every present prime divides theta-xi and every absent prime divides theta-eta.
+- For (2,4), every present prime divides theta-zeta, while every absent prime divides both theta-eta and xi-zeta.
+
+The strict nonprincipal gap |lambda_a-lambda_b|<n therefore shows that, when j is 3 or 4, not all prime axes can be present: the present-axis congruence would otherwise make n divide a nonzero nonprincipal gap. In the (1,4) case, at least one absent prime must realize the xi~zeta alternative; otherwise all prime factors would divide eta-zeta. These are new necessary conditions on the universal merger branch, not a contradiction in that branch. No complete solution or original-conjecture count is claimed.
