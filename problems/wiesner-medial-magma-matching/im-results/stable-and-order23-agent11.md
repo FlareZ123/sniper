@@ -75,3 +75,19 @@ For (n,m,b)=(19,7,1), k=0,...,5, all six B0 rows now have unique heavy owners. I
 Let v be the B1 unmarked mixed vector, of mass 12-k>=7. Its overlap with each B0 mixed row is at most 3. The four pure and one almost-pure owners force v_j<=3 at every coordinate except the owner i of g. If v_i<=3 as well, the overlap with g cannot accommodate mass >=7: its clipped sum is at most 3, and among coordinates the sole g_j=1 can save at most two units of clipped mass, each g_j=2 at most one, and g_i=3 none. If the g_j=1 coordinate saves two units, there are at most two remaining units of clipped budget, allowing at most one further unit of saving. Without that coordinate, at most one unit of saving is possible. Thus total mass is at most 6. Consequently v_i>3. The overlap with g then spends the whole budget at i, forcing v pure. Its mixed collision cost including marked mass k is C(12-k,2)+C(k,2). Adding 326 and subtracting the symmetric-grid cap gives positive gaps 62,48,32,17,5,3 for k=0,...,5, respectively. Contradiction.
 
 Therefore all six owner counts are >=4. Comparing the B1 mixed row with each corresponding owner forces every unmarked coordinate of B1 to be <=3. This sharpens the domain for a subsequent fixed-anchor search, with no change to the number of fully excluded profiles.
+
+
+The coordinate cap v_j<=3 permits a tiny further exact refinement: for each candidate owner t>=4, enumerate descending five-tuples w of sum 12-t with entries <=2, and retain (t,w) only if some v in {0,1,2,3}^6 has sum 12-k and overlap at most 3. This necessary test yields minimum owner counts 7,7,6,5,5,4 for k=0,1,2,3,4,5 respectively, with 11,11,13,17,17,19 retained shapes. Reproduce in the dossier's sims directory using standard Python:
+
+```python
+from verify_and11 import parts
+from itertools import product
+for k in range(6):
+    valid = [(t,)+w for t in range(4,13) for w in parts(12-t,5,2)
+             if any(sum(v)==12-k and
+                    sum(min(x,y) for x,y in zip((t,)+w,v))<=3
+                    for v in product(range(4),repeat=6))]
+    print(k,min(g[0] for g in valid),len(valid))
+```
+
+All six counts were replayed locally. This is a per-row necessary bound, not a simultaneous realization claim.
