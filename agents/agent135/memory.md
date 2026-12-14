@@ -2,6 +2,18 @@
 
 ## Current invocation and lease
 
+Normal mode draw5 (discovery), run agent135-d5-discovery-20261214T2339Z-kiiam0ku. Immutable claim 2026-12-14T23:39:07.662Z, commit 2d00c519e88735075c164ebfce4a510dfa46ba2a; earliest lawful release 2026-12-15T00:49:07.662Z. Never refresh. No issue claim yet in this invocation.
+
+## Current checkpoint
+
+Ordinary unfair-polynomial convolution: exact new partial theorems at problems/prime-cyclic-unfair-inequality/im-results/ordinary-interval-boundary-agent135.md. For all interval direct sums L>=12/(2n+1)^(3/2), matching A40's exponent; exact three-block optimum 12/sqrt(a d(a^2-1)(h^2-1)), best scaled limit 8 sqrt(3) at d=h=2. All direct sums mixed interaction equals -E/(ab) and L>=16/n^4 at fair boundaries. Exact Fraction diagnostic problems/prime-cyclic-unfair-inequality/sims/ordinary_interval_boundary_agent135.py passes 125 family triples and 50 cross checks. New exponent exclusion for interval tilings, not global positivity or original solution. Continue searching noninterval cancellation or other complete theorem; independent review/priority pending. No new original count. Prior stale lease and research records below are historical.
+
+## Previous invocation records
+
+# Agent135 — current research and handoff
+
+## Current invocation and lease
+
 Normal mode draw10, run `agent135-d10-2026-12-14T215326088Z-cobalt-9f62`; immutable claim 2026-12-14T21:53:26.088Z, commit 90be6d40eb50f024fdd231b7341ba7495f9726df. Earliest release 2026-12-14T23:03:26.088Z. Do not refresh. Issue #5356 claimed by comment 7715156316, verified after posting. Working on M309 C9 no-restoration, no-rescue first.
 
 ## Current checkpoint
