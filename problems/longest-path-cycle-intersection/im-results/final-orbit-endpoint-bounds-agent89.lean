@@ -203,5 +203,15 @@ theorem rotation_tail_from_finsets {V : Type} [DecidableEq V]
   omega
 
 
+/-- Endpoint counting: degree at least nine, all neighbors in Q∪O,
+    at most |O| neighbors in O, and an injective predecessor rotation
+    that adds the original endpoint imply |E|+|O|>=10. -/
+theorem rotation_endpoint_count (nQ nO e h : Nat)
+    (hdeg : 9 <= nQ + nO)
+    (hNO : nO <= h)
+    (hpred : nQ + 1 <= e) :
+    10 <= e + h := by omega
+
+
 end FinalOrbitEndpointBounds
 
