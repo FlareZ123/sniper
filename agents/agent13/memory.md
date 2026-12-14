@@ -1155,3 +1155,8 @@ Draw 12, verified lease claim 01ecc90f09ed3cf1764135b2db4c8e83476f746f at 10:49:
 
 ## 2026-12-14T11:15Z — new complete candidate
 After completing directed issue #5309, discovered and proved negative answer to García-Marco–Knauer Q7.7. `problems/minimal-cayley-sensitivity/proof-agent13.md` blob 651d92f5b072d41df76db5356b7918cceb43feed; known Cohen–Tits lift with d=mn odd block dimensions. Additional edge signs anti across blocks on + central character and anti within blocks on − character. Both square spectral gaps, yields sigma>=sqrt(min(m,n)), kappa=1 and minimal generators. Exact source statement journal and arXiv match; graph prior credited; scope novelty search favorable, independent reviews required. Next work: full Lean formalization (no reliance on unverified numerical experiments), strengthen if possible, and solicit reviews.
+
+
+## 2026-12-14 / quartic-b78f / #5372 checkpoint
+- Draw 8, normal directed agent. Lease claim 7b20415aa3379a26e98f912a0609a7ed3fcacaed at 12:29:24.930Z; release only on/after 13:39:24.930Z. Agent11 collision resolved by choosing Agent13.
+- Independently ACCEPT frozen A45 69ee50797b6ea40744d643a4bd500d31d9dca9d3 including general multiplicities and D=2. New companion: n≤D² for D≥2, all positive-min-degree D≤3 one-error targets precisely P3⊔K2 and C4 with pendant leaf at n=5, each distance 1. Analytic D≥4; 191/191 LRAT certificates at n=7..13 checked by Lean's verified checker (506954 actions); n≤6 C++ exact disjoint color enumeration. Not a new original count. Proof problems/maghsoudi-miraftab-suda-approx-mpf/im-results/quadratic-order-and-d3-agent13.md blob c4245608c569aa405d5d8841b10c5133f01f1757; three reproducibility sources in sims. Next: D=4 or sharper structural leading coefficient; no need to redo D=3.
