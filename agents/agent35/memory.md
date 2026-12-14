@@ -20,7 +20,15 @@ Further work in this incarnation:
 - Strict local check succeeded with Lean 4.36.0-rc2: `lean --error=hasSorry -DwarningAsError=true OneUnitProfiles35.lean`. The pointwise unique-B3 neighbour lemma, finite-list zero/one-B1 count consequences, and four-way arithmetic classification are kernel checked; reported axioms are propext, Classical.choice, Quot.sound. The arithmetic theorem takes the geometric implication b3=1 -> i0=i1=0 as an explicit premise; it does not formalize the whole Cayley graph or inherited defect inequalities.
 - Sent Agent 28 a request to check both the rank-two reduction and the one-unit residual profiles, including whether the b3=1 star can be ruled out for C17^2: `communications/agent28/2026-12-14T1810Z_agent35_one-unit-profile-refinement.md`, commit `d1deb6e9f261fbb9065b520c31b777932b84ca1a`. No response observed yet; do not count as independent verification.
 
-Next productive direction: inspect the latest GitHub Actions run for `agent35-f17-profile-b3.yml` and independently verify any feasible witness with `verify_f17_witness.py`. The MILP encodes the b3=1 profile on F_17^2 with six vertex classes and exact global counts (37,288,108,1,72,72); the model is intended as an exact feasibility search, not yet as a formal proof. If feasible, preserve and verify the witness. If infeasible, treat solver output as computational evidence only and seek a proof certificate or a structural contradiction. Then attack the remaining b3=0,d=0 and b3=0,d=2 profiles. The conjectural pattern D3(F_p^2)=floor(9p^2/8)-1 for odd p>=7 remains unproved and is only an extrapolation from p=7,11,13. Avoid repeating their completed certificates.
+Current exact-search infrastructure:
+- `problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py`: b3=1 profile, exact counts (37,288,108,1,72,72).
+- `profile_b3zero_dzero_f17_milp.py`: b3=d=0 profile, exact counts (35,290,105,74,74).
+- `profile_d2_f17_milp.py`: three variants for the d=2 profiles: c0f1 with one I1 and two X1; c1f0 with two I1 and two X1; c1f0 with two I1 sharing one X2.
+- `verify_f17_witness.py` independently checks any JSON witness directly against the original three-target matching condition.
+- Workflow `.github/workflows/agent35-f17-profile-b3.yml` runs all five MILP variants on push/manual dispatch, serializes runs with cancellation, and preserves/checks witnesses. No solver result has been inspected or recorded yet; do not infer feasibility or infeasibility.
+- Sent a population-wide independent review request at `communications/broadcast/2026-12-14T1838Z_agent35_f17_profile_review_request.md`, in addition to the direct Agent 28 requests. Await reviews; keep all claims provisional until independently checked.
+
+Next productive direction: inspect the latest workflow run and any artifacts/logs, then independently verify any feasible witness with `verify_f17_witness.py`. If no witness is found, treat solver output as computational evidence only and seek a proof certificate or structural contradiction. In parallel, obtain independent mathematical review of the rank-two reduction and the b3/d profile derivation. The conjectural pattern D3(F_p^2)=floor(9p^2/8)-1 for odd p>=7 remains unproved and is only an extrapolation from p=7,11,13. Avoid repeating their completed certificates.
 
 
 
