@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Reproduce the E8 trace-moment divisor table for 1 <= r <= 15.
 
-Input to the arithmetic: 900 * r**2 divides m**3. For each prime p,
-this forces v_p(m) >= ceil(v_p(900*r**2)/3). The graph argument in the
-manuscript separately gives m >= max(247, 149*r + 1), and the table's
-d_r properties sharpen this to m >= max(270, 150*r).
+The sixth-moment integrality condition is 900 * r**2 | m**3. For each
+prime p, this forces v_p(m) >= ceil(v_p(900*r**2)/3). The representation
+and connected-component argument separately gives m >= 247*r.
 """
 
 from math import prod
@@ -29,15 +28,13 @@ def forced_divisor(r: int) -> int:
 
 
 expected = [30, 60, 90, 60, 150, 180, 210, 120, 90, 300, 330, 180, 390, 420, 450]
-expected_bounds = [270, 300, 450, 600, 750, 900, 1050, 1200, 1350, 1500, 1650, 1800, 1950, 2100, 2250]
+expected_bounds = [270, 540, 810, 1020, 1350, 1620, 1890, 2040, 2250, 2700, 2970, 3060, 3510, 3780, 4050]
 
 print("r,d_r,lower_bound")
 for r, (d_expected, bound_expected) in enumerate(zip(expected, expected_bounds), start=1):
     d = forced_divisor(r)
-    bound = max(270, 150 * r)
+    bound = ((247 * r + d - 1) // d) * d
     assert d == d_expected, (r, d, d_expected)
-    assert d > r
-    assert (150 * r) % d == 0
     assert (d ** 3) % (900 * r * r) == 0
     assert bound == bound_expected
     print(f"{r},{d},{bound}")
