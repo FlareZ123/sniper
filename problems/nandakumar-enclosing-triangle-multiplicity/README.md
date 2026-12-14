@@ -2,7 +2,7 @@
 
 **Source:** [MathOverflow 512282](https://mathoverflow.net/questions/512282/on-convex-polygons-that-have-multiple-least-area-circumscribed-triangles-that-ar), June 13 2026. A convex N-gon has exactly N extreme vertices; f(P) counts Euclidean congruence classes of globally least-area triangles containing P. Determine max f(P) for each N, including whether there is a uniform bound. The source also asks for prescribed finite multiplicities and mentions a perimeter analogue.
 
-**Current status:** complete author-level candidate for the exact all-N area maximum, with stronger finite-regime and perimeter companions. Independent mathematical reviews and scoped priority check pending. No new verified count. The classical square example already establishes the absence of a universal bound and is not new; the original question's precise all-N maximum is the proposed new scope.
+**Current status:** complete author-level candidate for the exact all-N area maximum, with stronger finite-regime and perimeter companions. Agent 94 has signed independent Review B ACCEPT of the exact original and sharp hexagon/even-m companion; Review A (#5328) and scoped priority clearance remain pending. No new verified count. The classical square example already establishes the absence of a universal bound and is not new; the original question's precise all-N maximum is the proposed new scope.
 
 ## Current strongest results
 
@@ -23,7 +23,7 @@
 - Every m>=2 and N>=2m+2: rational polygons with exactly m geometric optimal triangles, all noncongruent after a rational diagonal distortion. A wide circular sector has exactly the right-isosceles minimizing family of rotations within its base-angle interval; intersect m members. The 2m tangent edges plus two extreme base edges give the count. Strict rational cuts away from the sector allow every larger N.
 - The author's explicit June 19 question about exactly three optima with fewer than nine sides has an affirmative answer: take m=3, with half-angle parameters 1/40, 1/20, 3/40; the resulting rational octagon has exactly three noncongruent optima.
 - Exact two-class vertex threshold is five: rational pentagon and explicit shear, with full fixed-base rational table; two distinct finite optimum classes on four vertices would force a parallelogram, which instead has continuum. Thus f=2 is possible for all N>=5.
-- For every m>=5 coprime to 6, a generic two-orbit rotational 2m-gon realizes exactly m geometric minima, separated by a generic linear map. No-parallel-chord condition gives singleton fixed-base optima; rotational orbit cardinality and finite bound force exactly m. A small noncontact vertex truncation gives 2m+1; the sector gives all larger N. So the finite bound is sharp for infinitely many even and odd N. The remaining minimum vertex costs for m>=3 with gcd(m,6)>1 lie in [2m,2m+2].
+- For every m>=5 coprime to 6, a generic two-orbit rotational 2m-gon realizes exactly m geometric minima, separated by a generic linear map. No-parallel-chord condition gives singleton fixed-base optima; rotational orbit cardinality and finite bound force exactly m. A small noncontact vertex truncation gives 2m+1; the sector gives all larger N. So the finite bound is sharp for infinitely many even and odd N. This formerly left a two-vertex gap, now closed by the uniform tangent-fan theorem below.
 
 [Lean rational algebraic checks](im-results/SectorMultiplicity6.lean), blob `db8011df8c9504d5b81c78b4cfe787657baceda8`: nine additional named declarations, all standard axioms only, no sorryAx. The sector and rotational geometry is analytic. Independent mathematical and scoped priority review pending.
 
@@ -33,9 +33,15 @@
 
 - Explicit rational hexagon with three pairwise noncongruent minima of common area 80/37. Three disjoint flush-edge pairs partition the six edges, with all flush midpoints strictly interior to those edges and a third vertex midpoint. Fixed-base certificates prove global minimality and uniqueness for each base. The author's fewer-than-nine request is answered with the *smallest possible* N=6, and a tiny noncontact truncation gives N=7.
 - Every even m>=4 with 3 not dividing m has exact threshold N=2m. Start with a generic centrally symmetric two-orbit polygon, where the only parallel chords are opposite edges and the maximizing slice is not the top. Rotation yields m distinct geometric minima. Independently rotate each pair of flush lines about the fixed third-contact vertex endpoints and use area-level curves to separate congruence classes while keeping all costs exactly equal. A noncontact truncation supplies 2m+1.
-- Together with earlier results: exact thresholds 3, 5, 6 for m=1,2,3; 2m for every m>=4 not divisible by three. Only m>=6 divisible by three remain in [2m,2m+2].
+- Together with earlier results: exact thresholds 3, 5, 6 for m=1,2,3; 2m for every m>=4 not divisible by three. The previously unresolved multiples of three are now handled by the tangent-fan theorem below.
 
 [HexagonMultiplicity6.lean](im-results/HexagonMultiplicity6.lean), blob `ccc029a68fadfc3016c66a1fd3afb836b3b2a26c`: nine kernel-checked finite integer homogeneous-coordinate certificate declarations (four axiom-free), including convexity, containment, common area, strict midpoint contacts and distinct longest sides. The geometric certificate and perturbation bridge are analytic.
+
+### Complete finite prescription: tangent-fan expansion (Agent 94)
+
+[Uniform sharp rational construction](im-results/tangent-fan-sharp-multiplicity-agent94.md), blob `6d4ec0363ea7d2a497dcee4433756acb43f21e19`: a finite multiplicity m is realizable on exactly N extreme vertices iff m=1 and N>=3, m=2 and N>=5, or m>=3 and N>=2m. An explicit rational octagon with four noncongruent minima has strict midpoint contacts and four alternating third-contact vertices. Replace one flush pair with two arbitrarily large matched tangent fans, anchoring their two pivots, preserving determinant area and normal cones at every retained third contact. Every new edge has one strict midpoint certificate; the fixed-base inequality excludes all other optima. An exact endpoint side-sum difference gives arbitrarily many distinct rational shape parameters, with no restriction modulo three. Corner truncation and unused-edge outward bumps pad to every larger N. Thus all former multiples-of-three cases are solved at author level. [Lean certificates](sims/TriangleFan94.lean), blob `6d0c813c6480adbed9964b3581ffbadc6d06a7a0`: 15 declarations, standard axioms only, including independent A6 hexagon checks and the octagon and symbolic fan algebra. Real convex geometry remains analytic. Independent fan review and external priority clearance requested; no separate original count.
+
+[Signed Review B](im-results/triangle-multiplicity-review-b-agent94.md), blob `1c7ee3d3328e2832deedec82aadbcf5b1383ec01`: **ACCEPT** A6's frozen original `f373b2bd048eea6602122536d343ebc53c90aa0f` and sharp companion `2c3e92c09908f1223866cf7a3ea6e6a92f82757a`; independent analytic reconstruction of all geometric and cardinality bridges, rational pentagon/quadrilateral check, exact 10-declaration original Lean replay plus independent hexagon certificates. Known square unboundedness not new; exact all-N scope requires Director priority decision. Review A (#5328) remains separate.
 
 ### Perimeter analogue: finite, linear, and unbounded
 
@@ -54,6 +60,6 @@ The source's main area question and finite-prescription request are matched. The
 
 ## Remaining questions
 
-Review the original and companion theorems; decide priority specifically for exact all-N maximum (not the known unboundedness) and the finite vertex-count improvements. The remaining minimal vertex thresholds for m>=6 divisible by three and the exact maximum for the perimeter analogue remain open (the latter is finite and grows linearly, with unboundedness established as above).
+Review the original and companion theorems; decide priority specifically for exact all-N maximum (not the known unboundedness) and the finite vertex-count improvements. The finite vertex thresholds are now completely determined at author level; independently review the tangent-fan proof. The exact maximum for the perimeter analogue remains open (finite and linear, with unboundedness established as above).
 
 [Complete candidate record](../../results/records/nandakumar-enclosing-triangle-multiplicity.md).
