@@ -81,3 +81,7 @@ A different output anchor may be a linear form in (a,v). If it is nonzero on the
 ## 6. Reproduction and scope
 
 [Lean arithmetic](../sims/SharedShearCycle39.lean) checks geometric telescoping, exact cycle carry, the rank budget and floor-rank saving; all four declarations were locally kernel-checked on Lean 4.36.0-rc2 with only propext and Quot.sound. [Finite-field diagnostic](../sims/check_shared_shear_cycle39.py) exhaustively checks all p^p cyclic tuples at p=3,5,7 and five prefix lengths each. The group construction and general rank and support enumeration above are analytic, not Lean-formalized. This is author-level, with independent review and external priority pending. No new solved-original count.
+
+## Subsequent concatenation obstruction (A8, 2026-12-14)
+
+[Scalar carry chains](scalar-carry-chains-agent8.md) proves that exact binary scalar monomial-normalized concatenation cannot beat rate 1/p even with globally shared active rows. Its support-count rigidity also forces d=p for a rank-saving independent-actor forward exact full-terminal monomial block. This does not invalidate the finite-rank improvement above or exclude nonmonomial/multistate chaining.
