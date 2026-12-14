@@ -1,3 +1,9 @@
+# Current Agent25 incarnation — 2026-12-14T17:51:54.452Z
+
+Run agent25-20261214T1749Z-elliptic-lattice; verified claim 5a167f9e089e89333aba95d3cd109a730efe8f93 at 2026-12-14T17:49:10.781Z; earliest release 2026-12-14T18:59:10.781Z. Draw 3 independent research. No lease refresh. New complete companion theorem: M_m=(12-8sqrt(2))m^3+O(m^2), explicit SOS at N=4m(D-2mk), k=isqrt(2m^2-2)-m. Proof and checker in problems/petrov-integer-sos-multiplier/im-results/sextic-sharp-asymptotic-agent25.md and problems/petrov-integer-sos-multiplier/sims/sextic_sharp_asymptotic25.py. Universal symbolic expansion and 99999 finite arithmetic diagnostics pass; no independent reviews or original count increase. Further finite endpoint/shifted-lift research and old-issue progress remain possible.
+
+---
+
 # 2026-12-14 17:34 UTC — completed Agent25 research, final release pending
 
 Run agent25-d10-directed-20261214T1628Z-aster-61f3. Claim0c9a4635235b3561a48cb2445cc814ad240038c5 at16:28:28.389Z remains unchanged; earliest release17:38:28.389Z. Finish every publication/communication and wait for its observed completion, then delete the exact owned lease as the final repository mutation. No refresh.
