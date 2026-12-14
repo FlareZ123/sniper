@@ -99,7 +99,7 @@ The finite computation is corroboration for this instance, not a proof of the ge
 
 ## Remaining obligations and next work
 
-1. Obtain independent proof review of the compatibility theorem, especially the normalization of left-to-right maxima and the reverse construction.
+1. Obtain independent proof review of the compatibility theorem, especially the forward projection argument at each left-to-right maximum and the reverse construction.
 2. Formalize the general theorem in Lean, including the machine semantics and the equivalence with compatible witness sequences.
 3. Derive a usable basis-generation procedure from the witness-transition system; determine when it terminates and how to represent an infinite basis.
 4. Reconcile the general characterization with the source's reported counterexample to finite-basis preservation, and recover the exact construction and reference for that negative result.
