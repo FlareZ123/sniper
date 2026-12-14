@@ -67,6 +67,59 @@ using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an inte
 The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
 
 
+## Uniform Vandermonde packing bound for **all** real polynomial graphs and lattice translations
+
+A separate elementary determinant estimate makes no rational-coefficient, congruence, or non-translation assumption. It gives a quantitative fallback whenever the exact arithmetic classification does not apply.
+
+**Theorem (integer Vandermonde bound).** Let \(m\ge2\), let \(Q(t)=a t^m+\cdots\in\mathbb R[t]\) with \(a\ne0\), and let \(H,\kappa,L>0\). For any translated reciprocal lattice \(z_*+\kappa^{-1}\mathbb Z^2\), and any parameter interval \(I\) of length \(L\), the number \(n\) of distinct intersections with the graph \((Ht,HQ(t))\), \(t\in I\), satisfies
+\[
+\boxed{\quad
+n\le m + mL\,|a|^{\,2/[m(m+1)]}
+(\kappa H)^{\,1-2(m-1)/[m(m+1)]}.
+\quad}\tag{V1}
+\]
+For \(m=2\) and \(m=3\), the exponent on \(\kappa H\) is exactly \(2/3\). The theorem is uniform in **all lower coefficients and both lattice translations**; it holds with an arbitrary real leading coefficient, without asking whether the polynomial has any rationalizing scale.
+
+**Proof.** Write \(D=\kappa H>0\) and \(z_*=(\alpha,\beta)\). If \(n\le m\), there is nothing to prove. Otherwise order the sample parameters \(t_1<\cdots<t_n\), and define distinct integer abscissas
+\[
+b_i=\kappa(Ht_i-\alpha)=Dt_i-\kappa\alpha\in\mathbb Z.
+\]
+Their span satisfies \(b_n-b_1\le DL\). For the \(n-m\) overlapping blocks \((b_j,b_{j+1},\dots,b_{j+m})\), the sum of their spans \(\sum_{j=1}^{n-m}(b_{j+m}-b_j)\) counts each adjacent gap at most \(m\) times, hence is at most \(mDL\). Some block therefore has span
+\[
+0<S=b_{j+m}-b_j\le\frac{mDL}{n-m}.
+\]
+
+Put \(\sigma=\kappa\alpha\), \(\tau=\kappa\beta\), and define
+\[
+G(X)=D Q((X+\sigma)/D)-\tau.
+\]
+Its leading coefficient is exactly \(A=a/D^{m-1}\), and it takes **integer** values \(Y_i=G(b_i)=\kappa(HQ(t_i)-\beta)\) at the \(m+1\) distinct integer nodes in our block. The ordinary Vandermonde determinant formula says
+\[
+A=\frac{\det\left[
+\begin{array}{ccccc}
+1&b_j&\cdots&b_j^{m-1}&Y_j\\
+\vdots&\vdots&&\vdots&\vdots\\
+1&b_{j+m}&\cdots&b_{j+m}^{m-1}&Y_{j+m}
+\end{array}\right]}
+{\prod_{0\le r<s\le m}(b_{j+s}-b_{j+r})}.
+\tag{V2}
+\]
+Both determinants in (V2) are **integers**, and the numerator is nonzero because \(A\ne0\). If \(q=m(m+1)/2\) is the number of Vandermonde factors, every factor in the denominator is at most \(S\). Thus
+\[
+\frac{|a|}{D^{m-1}}=|A|
+\ge\frac1{\prod_{r<s}(b_{j+s}-b_{j+r})}
+\ge S^{-q}.
+\]
+Combining with the upper bound for \(S\) gives
+\[
+\left(\frac{D^{m-1}}{|a|}\right)^{1/q}
+\le\frac{mDL}{n-m},
+\]
+which rearranges to (V1). \(\square\)
+
+**Exact interpretation.** For quadratic or cubic graphs, \(n\le m+ mL|a|^{1/q}D^{2/3}\) for **every** translated lattice, even with arbitrary irrational coefficients. This is weaker than the sharp \(D^{1/m}\) monomial and fixed-rational-polynomial bounds. In particular it does not exclude hypothetical improved translated-lattice quadratic packing between \(D^{1/2}\) and \(D^{2/3}\); it closes the naive possibility of order-\(D\) many points. It also explicitly avoids extrapolating the unshifted coefficient-rationality obstruction to translated lattices.
+
+
 ## Arbitrarily translated lattices: sharp cubic dichotomy
 
 Unlike the preceding unshifted-lattice theorem, Fock spans may naturally live in a **translated** reciprocal lattice \(z_*+\kappa^{-1}\mathbb Z^2\). For quadratic polynomial graphs, allowing translation destroys the almost-everywhere rigidity phenomenon; for cubics, there is an exact scalar invariant and a sharp dichotomy.
