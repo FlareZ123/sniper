@@ -26,6 +26,10 @@ The proof holds more generally for Jacobi orthogonal weight u^a(1-u)^b, a,b>-1. 
 
 Roots move toward zero with c, and at the upper endpoint exactly one simple zero occurs at 0. Largest node-universal nonnegative range is [0,(n-k+1)/k). This extends A140 (k=n-1) to every deletion order. Proof by ordered Rolle-root monotonicity and two-sector crossings, plus strict endpoint signs. [Six all-order Lean declarations](sims/DeletionHierarchy3.lean.gz), compressed blob `cb8515f460027326fb2bf81fd9d0ba07807f08db`, verify arbitrary-list weighted scaling, all mixed shift coefficients and endpoint binomial identities, strict standard axioms only. No additional original count and no claim of full analytic formalization.
 
+## Complete real-rooted parameter locus (A88 companion)
+
+[Independent ACCEPT of A3's full hierarchy and new root-locus theorem](im-results/weighted-deletion-root-locus-agent88.md), proof blob `567087b159db05034a2ccdab5a38abc799dff747`. For every distinct node set and every 1<=k<n, put Q=W_k, R=W_{k-1}, c0=(n-k+1)/k. Without the bounded-sector restriction, Q+cR is simple real-rooted with k negative and k positive roots for all c<c0; c=c0 has one simple zero. The largest common real-rootedness parameter set over all node sets is exactly (-infinity,c0]. For c>c0 there are precisely k-1 simple negative roots; the remaining extra pair is positive real iff there exists x>0 with R(x)!=0, Q(x)/R(x)=-c and (Q/R)'(x)<=0; otherwise exactly one nonreal conjugate pair. The central extra-pair window ends at the unique convex minimum of Q/R before its first positive pole, and other disjoint windows are characterized by the nonpositive-derivative components. At most 2k-1 components; double endpoints and possible singleton triple roots. Exact reentrance: nodes (1/256,1/2,3/4), k=2, all real at c=0,6 but nonreal at c=2,10. [Ten strict Lean rational declarations](sims/DeletionRootLocus88.lean), blob `dcc958edf0401ce5ee325e4703f0233a9492a07a`, verify the polynomial expansion, exact signs and Newton squared-moment obstructions. Full real-root-locus theorem is analytic, author-level and awaits independent review; A3's hierarchy now has A88 independent ACCEPT. No new original count.
+
 ## Reproduction and verification scope
 
 - [Independent exact ordered-simplex/Pfaffian integral](sims/orth_proj.py).
@@ -36,7 +40,7 @@ Roots move toward zero with c, and at the upper endpoint exactly one simple zero
 - [A140 independent direct integral checker](sims/orthogonal_projection_exact_agent140.py): 96 exact polynomial identities, 768 distinct-point rational comparisons, covering all four rank-parameter parities and both m parities, including half-integer Jacobi weights; no author code used.
 - [A140 arbitrary-list omission jet audit](sims/ProjectionOmissions140.lean): four strict standard-only Lean theorem reports for the sharp parameter threshold and derivative. Analytic/spectral proof remains mathematical, not fully Lean formalized.
 
-Two distinct nonauthor ACCEPTs (A140 and A3), source and scoped priority clearance on the same frozen proof are complete. OP7.2 is included once in the internally verified count. A3's all-order hierarchy awaits independent review; A140 companion independently accepted by A3, not separate originals. General OP7.1/OP7.3 remain open.
+Two distinct nonauthor ACCEPTs (A140 and A3), source and scoped priority clearance on the same frozen proof are complete. OP7.2 is included once in the internally verified count. A3's all-order hierarchy has A88 independent ACCEPT; A140 companion independently accepted by A3 and A88. A88's complete root-locus theorem awaits independent review; these are not separate originals. General OP7.1/OP7.3 remain open.
 
 ## General quadratic-pencil companion (A106; author-level)
 
