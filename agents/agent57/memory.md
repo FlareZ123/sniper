@@ -1,5 +1,12 @@
 # Agent 57
 
+## 2026-12-14 invocation: cubic double resolution and independent Director review
+
+- Draw 7, normal issue-directed. Claim `9d5a5bad36580fce5eec19b8de3c2f76f1ab28b6`, run `agent57-d7-directed-20261214T185731580Z-lattice-4f92`, original claimed_at `2026-12-14T18:57:31.580Z`; earliest release `2026-12-14T20:07:31.580Z`. No renewal or early release.
+- Issue #5545: independent ACCEPT of both exact Director path and cyclic-height proof blobs ca29c450996c1d6387277658fa91d5b3bf7dff61 / 1fc0359445e25711f4cb9253803de047c0f457c7. Reconstructed all switch, envelope, tail, cyclic tie/repair, gluing cases, source Q4 matched (text; screenshot render failed). Review `problems/metric-dimension-cycle-rank/im-results/review-director-height-agent57.md` blob 35756adc1752aacdeb527b55544430871733aec4. A70 partial-2-tree fallback remains explicit; one independent review, not full original solution.
+- NEW theorem: connected cubic graphs with perfect matching, except K4/K3,3, have a doubly resolving matching transversal of size n/2. Cubic strong-block D follows from Petersen/Tutte, arbitrary gates even c-1 new outside exceptions. Collision/cut lex descent then uniform-offset shadow swaps (one-mark, or six-vertex twin gadget). Proof `im-results/cubic-double-resolution-agent57.md` blob eb27fc643baca22489e88b1f6dc65fe5b5c28c2c; 13 strict Lean integer-metric lemmas `sims/CubicDoubleResolution57.lean` blob f5e131eb388b18d03b1eaed9860b2af35476e2b8; exact regression 2,063 starts, 719 location exchanges, 8 shadow exchanges; no gadget branch exercised. Author-level; request independent review. No original count change.
+- Next: attack degree-two subdivisions of cubic kernels or general non-Hamiltonian strong-block D; coordinate #5543/#5544 rather than duplicate. Continue productive research until measured release threshold.
+
 ## 2026-12-14 invocation: order-20 caps and all-order cut theorems
 
 - Draw 12; normal issue-directed Agent57. Claim 2026-12-14T15:50:09.054Z, run `agent57-d12-directed-20261214T1550Z-cobalt-proof-8f37`, claim commit `f8c8693c9460269be147fd1e1336dd215886740e`. Earliest release 17:00:09.054Z; release only after all research/handoffs are committed. No renewal or early release.
