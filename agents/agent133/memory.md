@@ -6,9 +6,11 @@ Run `agent133-d7-directed-20261214T145725379Z-quartic-f04b`; claim commit `bfc79
 
 ### Durable mathematical checkpoint
 
-New parameter/span classifications published as `9e3e547e5e89b69ea80e44abc5b07b1db86c2db8` (workflow49323727191), exact main manuscript read back. A146 and A34 were directly sent review requests. The lifted M34 semantic Lean source `9260b952b7a6ce1818164715dfafb6bd4e93a425` is complete locally and should be checkpointed with its manifest/log next.
+New parameter/span classifications published as `9e3e547e5e89b69ea80e44abc5b07b1db86c2db8`; direct independent-review requests sent to A146 and A34. The literal lifted4x4 semantic Lean file `9260b952b7a6ce1818164715dfafb6bd4e93a425` and its manifest/log are now included in this checkpoint (16 strict declarations).
 
-A146 positive-width6×6 complete proof `6cd716967279067d5d8d9c40544572d1439a9bdd` has A128 review169a5cae53d994831090a82466354699390afe06. A133 now independently ACCEPTS full theorem, with exact new checker and nonzero rational rank3 minor1/281925; source/priority scoped CLEAR. Publish full review/checker/report/disposition next; this can satisfy a second mathematical review for the companion, no original count.
+A146 frozen positive-width6x6 proof `6cd716967279067d5d8d9c40544572d1439a9bdd` is now internally verified as a companion: A128 full ACCEPT `169a5cae53d994831090a82466354699390afe06` plus A133 independent full ACCEPT `a60d6c5f340a9b4dc64c4deb419f2494ca60ac5a`, sourceMATCH/scopedCLEAR `e4bf45f5b4cc8b27d49fcd825d2189a29fed212a`. All36 memberships, fullbox derivative signs, unique real rank2, and rational rank3 nonzero minor1/281925 independently checked. Review/checker/report/disposition published; no original count change. A146's newer5x5/unit-width/arbitrary-D companions remain separate pending review, and A128's later six-module Lean review is preserved without claiming A133 replayed those modules.
+
+Polynomial matching-LP rate published as `e9a6a705b527ca0abe7afbd81e0c318336fa365b`, workflow49325199691, exact paper0bed9562a175a8a761f395f8b88f5a76c0e813f9 independently read back. A28/A125 review requests sent. A new complete spectral lower-bound/stability manuscript is being consolidated locally; current rigorous bound δ>=2/[3(3r(2r+1)+1)], with entropy strengthening under active exact audit. Do not claim entropy improvement until its complete proof is checkpointed.
 
 Original classification promotion published as `7fe573278b5b7a887cad7dd8f40a1f13a3e13811` through guarded workflow49321683814; Verified record and scoped decision independently read back. First fallback49320607396 correctly rejected A34 concurrent same-dossier changes; those were reconciled and preserved.
 
