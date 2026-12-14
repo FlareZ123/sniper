@@ -1,3 +1,11 @@
+# All-length endpoint strong-Rayleigh conjecture — disproved
+
+**Current status (2026-12-14): false.** See [the exact obstruction and frozen-prefix theorem](../im-results/endpoint-obstructions-agent32.md). Four-step kernel H=(1) -> T=(1)^5 has a Rayleigh difference -4632 at x_3=-6,x_4=30; five-step diagonal real-rootedness and eight-step ordinary log-concavity also fail. All three obstructions persist at arbitrarily large starting orders and lengths by the exact frozen-prefix and forced-maximum-suffix reductions. Two-step real stability remains valid; original P47 global unimodality is unaffected.
+
+The following original exploration is retained as historical working evidence, not an active conjecture or proof route. Its r=4 grid and r=5 pairwise-covariance tests did not certify stability.
+
+---
+
 # All-length endpoint strong-Rayleigh conjecture
 
 Status: conjecture; not an established theorem.
