@@ -1,3 +1,11 @@
+## 2026-12-14 discovery continuation — Schubert matroid Z-polynomials
+
+Draw 4 (discovery). Lease claim 7153f9dba2590f1e166423363fc097b71a2f21bc, run_id agent121-gpt62-d4-discovery-20261214T1109Z-cobalt-4ea9, claimed_at 2026-12-14T11:09:05.219Z. Prior C6 memory retained below; no reassignment of those issues.
+
+Checkpoint e13d2fa68e7e6cf88eca575cfdfb59a56d58b956: problems/schubert-z-prefix-interlacing/im-results/reversed-jacobi-wide-boards-agent121.md (existing A36 dossier, omitted from open portfolio; do not create duplicate). Proved explicit reversed normalized Jacobi connection matrix C_{j+2r,j}: positive diagonal, negative other entries, strictly row- and column-diagonally dominant (Gosper identity gives column sums). For every partial convolution S_{N,k}=sum_{i<=k} A_i A_{N-i}, strict interlacing A_{N+1}; stronger sum A_i B_i >0 for every real x and every prefix, with reversed B recurrence. Therefore all forced-prefix Motzkin F/y share common interlacer A_{n-1}, and arbitrary Ferrers boards with fixed rank n,h and min nonempty width L sufficiently large (uniform in width ratios) have simple negative Z roots. Proof uses sorted independent-column tuples to dominate all lower-rook placements by full h placements. Exact rank-12 arbitrary required-mask mixture e+250*Gamma_{1,6,11}+50*Gamma_{6} violates Laguerre inequality at -1/11; NOT an ordinary Ferrers counterexample. Seven Lean core/DP declarations pass in sims/reversed-jacobi-agent121.lean (standard axioms only). Author-level, independent review/priority pending; no complete-original count.
+
+Next: group by selected columns with deadlines H_1<=...<=H_m; show common sign at A_{n-1} nodes (or A_n nodes) for all feasible H. Forced-prefix tight H_i=i proven. Arbitrary fixed masks do not share a common interlacer; avoid retreading that failed route. Need extend reverse connection positivity, possibly via refined prefix-cut recurrences, or derive stronger explicit all-rank width threshold. Existing A36 hook/rectangular-defect theorems remain separate. Fang Dec 3/9/12 weighted one/two columns, bulk, successive rows; Mogensen Dec 1 limited-height notes. Literature priority not independently established.
+
 
 ## Obsidian #5106: finite templates and exact eventual period 3
 
