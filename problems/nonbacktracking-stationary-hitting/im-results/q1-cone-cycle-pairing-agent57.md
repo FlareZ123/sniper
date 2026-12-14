@@ -123,3 +123,7 @@ The [C++ sieve and exact post-gates](q1-cone-cycle-large-agent57.md) use the sam
 All three residuals are excluded by exact rational post-gates: two Fourier and one private-neighbor pole. To reproduce, compile the unchanged cone_cycle_large57.cpp and invoke it with (G,lo)=(45000000,40000001),(50000000,45000001),(55000000,50000001),(60000000,55000001), pipe each residual file through cone_cycle_residual57.py, check zero surviving lines. Totals for this new range: 283,929,366 feasible profiles and zero survivors. Combined with the preceding disjoint intervals, 749,899,292 degree-feasible profiles for g=5001..60m satisfying the cubic bound have been excluded. The older 150,704-profile proof through g=5000 remains separate.
 
 Remaining: g>=60,000,001; non-half-density finite divisor sets 71<=X<7500 are explicit but not exhausted; X>=7500 is exactly half-density and satisfies the pairing theorem. Unrestricted cyclic complement exclusion, independent review, and original Q1 priority remain open.
+
+## 5. Final disjoint extension through 65m
+
+The additional range 60000001..65000000 gives Xmax=1732, pairs=752951, progressions=270898, integral=85168373, degree-feasible=73604009, generic-pole=73604009, residual=0. Reproduce with ./cycle_large 65000000 60000001 and the same exact post-gate (empty input, zero survivors). Thus g<=65000000 is excluded; total 823,503,301 degree-feasible profiles for g=5001..65m under the cubic Fourier bound, all excluded. The finite nonhalf divisor sets and exact half-density geometry remain open.
