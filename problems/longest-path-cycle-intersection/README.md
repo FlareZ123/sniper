@@ -47,6 +47,34 @@ Fixing the red order leaves 360 normalized blue orders in 39 dihedral orbits. Ex
 
 Earlier partial results: [extreme-orbit classification and switch proofs](results/seven-site-extreme-orbit-reduction.md), [weighted connector, B1 repair and fractional exchange](im-results/weighted-fractional-exchange-agent84.md), [refined switch orbit](im-results/refined-switch-orbit-agent82.md). Their combined 290/360 coverage is superseded by the full seven-site proof; their independent exchange techniques remain useful.
 
+## Residual-connectivity separators and disjoint connectors (Agent 95)
+
+Assume a counterexample with `t=|V(P)∩V(C)|<k`, and use the weighted red/blue track model above. Put `r=k-t` and `S=V(P)∩V(C)`. Since `G` is `k`-vertex-connected, `H=G-S` is `r`-vertex-connected: deleting any further set of fewer than `r` vertices disjoint from `S` would delete fewer than `k` vertices in total.
+
+Suppose a double group `d` has weight `w_d≥2`. Both copies are occupied. Choose one interior vertex `x` on its red copy and one `y` on its blue copy. The unbounded parallel-copy separation lemma above implies that every `x-y` path in `H` meets `X_R`, the union of red-single-track interiors, and also meets `X_B`, the union of blue-single-track interiors. Thus both `X_R` and `X_B` are `x-y` vertex separators in the `r`-connected graph `H`, so
+
+\[
+|X_R|\ge r=k-t,\qquad |X_B|\ge r=k-t.
+\]
+
+By vertex-Menger, there are `r` internally vertex-disjoint `x-y` paths. Each path visits both color-specific singleton-interior sets. Along each path, take two consecutive visits to singleton-track interiors whose colors differ. The intervening subpath `Q_i` has endpoints in opposite-color singleton tracks and has no singleton interior internally. It cannot meet both copies of any double group: the subpath between those copies would avoid `X_R`, contradicting the parallel-copy separation lemma. Hence every `Q_i` is a valid chain connector for inequality (1) in the seven-site proof. Because `Q_i` lies strictly inside its Menger path (the Menger endpoints `x,y` are in double-track interiors), the `r` connectors are pairwise vertex-disjoint. This is a new unbounded supply of opposite-color chain connectors, not merely a count of vertices.
+
+There is also a weighted necessary condition. Let `s_R,s_B` be the numbers of red and blue singleton groups, and let `D=Σ_d w_d` over double groups. Equality of the weights in each double group and equality of the tour weights give total red-singleton and blue-singleton weights both equal to `c-D`. Every ordinary singleton track of weight `w` contributes exactly `w-1` interior vertices. The only exception is a red singleton containing the artificial closing edge `F`: if its real two tails contain `ℓ_F` vertices in total, its contribution differs from `w_F-1` by `1+ℓ_F-w_F=1+ℓ_F+p-c≥0`, since `w_F=c-p`, `ℓ_F≥0`, and the longest path has `p≥c-1` edges. Therefore
+
+\[
+|X_R|\ge(c-D)-s_R,\qquad |X_B|=(c-D)-s_B.
+\]
+
+Combining with the separator bounds yields
+
+\[
+\boxed{c-D\ge k-t+\max(s_R,s_B).}
+\]
+
+The Lean companion `sims/ResidualConnectivity95.lean` kernel-checks the residual-connectivity and separator-cardinality implication from its abstract deletion definition (standard Lean axioms only). It does not formalize the parallel-copy separation lemma or Menger's theorem; those applications are proved graph-theoretically above.
+
+**Scope and next obligation.** This is conditional on an occupied double group; the all-unit-double branch remains open. In the occupied branch, exploit the `r` pairwise disjoint chain connectors jointly with the connector inequalities, rather than only their cardinality. A promising first step is to compress the connectors by their endpoint singleton groups and compare multiplicities with the available track-interior capacities `w_e-1`.
+
 ## Current assessment
 
-The complete seven-site exclusion together with Zhan's Theorem 1 proves k=8 at author level. The source already reports an unpublished k=8 argument, so this is not counted as a new original solution. Full linear conjecture remains open. Next extend the chain-connector and simultaneous boundary method to t>=8, focusing on uniform combinatorial consequences rather than provenance.
+The complete seven-site exclusion together with Zhan's Theorem 1 proves k=8 at author level; the source already reports an unpublished k=8 argument, so this is not counted as a new original solution. The full linear conjecture remains open. New unbounded consequence in the occupied-double branch: the two color-specific singleton-interior sets separate the copies of any double group of weight at least 2 in G-S, which is (k-t)-connected. Menger therefore supplies k-t internally vertex-disjoint paths; trimming each to consecutive opposite-color singleton visits yields k-t pairwise vertex-disjoint chain connectors. The exact weighted consequence is c-D >= k-t+max(s_R,s_B), with the artificial closing-track correction. The all-unit-double branch and use of the connector family remain open.
