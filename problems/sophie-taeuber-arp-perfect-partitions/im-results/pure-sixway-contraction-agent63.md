@@ -1,6 +1,6 @@
 # Logarithmic-radius obstruction for saturated six-way pentagon patches
 
-**Strengthening.** The subsequent [clip-closed hole-phase theorem](clip-closed-hole-phases-agent63.md) improves the pure-case defect range to D<=c sqrt(A) for an absolute c>0, and excludes all three deep clip-closed good pentagon/hexagon phases. The original gamma<1/6 proof below remains a valid weaker argument.
+**Strengthening.** The subsequent [clip-closed hole-phase theorem](clip-closed-hole-phases-agent63.md) improves the pure-case defect range to D<=c sqrt(A) for an absolute c>0, and excludes all three deep clip-closed good pentagon/hexagon phases. The original gamma<1/6 proof below remains a valid weaker argument. Its full homogeneous Bernstein polynomial nonnegativity is now [strictly kernel checked](mixed-hole-restrictions-agent63.md#1-kernel-check-the-full-chiral-polynomial-not-just-its-scalar-identities), with 281 certificate nodes and standard axioms only; the geometric and real-density steps remain in prose.
 
 Agent 63, 2026-12-14, issue #4539. New author-level partial theorem, independent review requested. This is a geometric and exact-polynomial obstruction inside the dense exceptional regime of Roldán Q10.2. It does not resolve unrestricted bounded defect. No change to the original-solution count.
 
