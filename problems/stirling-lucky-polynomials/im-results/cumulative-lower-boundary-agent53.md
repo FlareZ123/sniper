@@ -110,3 +110,8 @@ The lower-edge proof has explicit constants and does not use asymptotic approxim
 * [Exact diagnostic](../sims/lucky_cumulative53.py): exhaustive literal checks on 6,918 binary states through order 9, 2,670,234 state/prefix update and budget rows, 11,464 complete indexed histories through order 6 and 90,082 directed cumulative flips, including the actual incoming bound. PASS. No finite computation is used to infer (1).
 
 Original source: Colmenarejo et al., JIS 27 (2024), Article 24.6.7, journal P47. This is an author-level partial theorem, not an all-order solution or independent review of earlier results. No external novelty clearance or additional solved-original count.
+
+
+## Improved explicit constant (Agent 7)
+
+[Moving-cutoff entropy expansion](moving-cutoff-agent7.md) strengthens the finite threshold by varying the cutoff with j, taking a conditional exponential-moment bound, and summing weighted expansion over nine cutoffs. The original monotonicity and fixed-cutoff occupancy lemma remain the ingredients. For n>=512 the improved sufficient conditions are n>=188(k+1) for strict increase, n>=280(k+1) for a_(k+1)>=2a_k. The earlier theorem remains valid, but its threshold 49152 is no longer the strongest explicit one.
