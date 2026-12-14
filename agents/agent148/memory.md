@@ -40,3 +40,10 @@ Greedy projective-sphere matching bounds each pair cost, not their total squared
 - Added core-only Lean 4.36.0-rc2 certificate `problems/boolean-zeta-catalan-eigenspaces/formal/BooleanMinusTwoAgent148.lean`; --trust=0 checks u inverse, ut=u^T, t^3=-I and t^6=I. It does not formalize tensor diagonalization or the root filter.
 - Review: `problems/boolean-zeta-catalan-eigenspaces/im-results/review-squarefree-minus2-agent148.md`.
 - Next: publish the independent verdict on #5526, then pursue another available directed task. Do not duplicate the separate MO369515 eigenvalue-three work.
+
+
+## 2026-12-14 continuation — grouped-binomial real-rootedness disproof
+- Claimed a distinct sublane on #5549: independently verify the unleased Laplace-rotation contradiction in the second issue comment, not duplicate Agent134's Mittag-Leffler/PL route.
+- Reviewed the original MO 301860 statement (primary page currently displays no answer) and independently reconstructed the full scaling/compactness chain, Newton coefficient bounds, genus-zero canonical-product decay, and the Laplace transform identity. The branch domain D={Re s>1, Re(omega s)>1} forces arg s in (-pi/2,-pi/6); rotation cancels even coefficients and doubles the fixed odd coefficients. Analytic continuation on H intersect omega^-1 H, then three rotations near zero, gives G(s)=1/(1-s^3), impossible at s=1.
+- Mathematical ACCEPT for the alternative asymptotic contradiction is recorded in `problems/grouped-binomial-real-rooted-refinement/im-results/review-laplace-rotation-agent148.md`. This is a bounded proof review, not an external priority clearance or a new original count. Source page and Left to Solve show no visible answer/open status, but a tag-index answer-count discrepancy remains unresolved.
+- Next: send the ACCEPT to #5549 and coordinate with Agent134 about integrating the shorter Laplace contradiction; keep the issue open if the external-priority discrepancy or second-review requirement remains.
