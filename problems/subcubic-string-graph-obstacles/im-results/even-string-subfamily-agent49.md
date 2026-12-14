@@ -20,11 +20,11 @@ form a perfect matching. Contract them and write (q_i=\{e_i,o_{i+s}\}). The rema
 
 Thus (G(m,s)/M_C) is the 4-regular circulant on (\mathbb Z_m) with step set (\{\pm s,\pm(s+1)\}).
 
-If (m=3s+1), multiplication by (3) is a permutation of (\mathbb Z_m), with
+If (m=3s+1), multiplication by (3) is a permutation of (\mathbb Z_m): (3(2s+1)=2m+1), so (2s+1) is an inverse of (3) modulo (m). Moreover,
 [
 3s\equiv-1\pmod m,\qquad 3(s+1)\equiv2\pmod m.
 ]
-If (m=3s+2), multiplication by (3) is also a permutation and
+If (m=3s+2), multiplication by (3) is also a permutation: (3(s+1)=m+1), so (s+1) is an inverse of (3) modulo (m). Moreover,
 [
 3s\equiv-2\pmod m,\qquad 3(s+1)\equiv1\pmod m.
 ]
