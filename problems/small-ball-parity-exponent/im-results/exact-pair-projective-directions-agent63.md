@@ -1,73 +1,96 @@
-# Central-binomial multiplicity for projective direction classes
+# Central-binomial multiplicity and reduction to simple projective configurations
 
-**Status:** Established partial theorem; the unrestricted high-dimensional exponent problem remains open.
+**Status:** Established partial theorem and structural reduction; the unrestricted high-dimensional exponent problem remains open.
 
-## Theorem
+## Setup and notation
 
-Let \(d\geq 3\), let \(n\not\equiv d\pmod 2\), and let \(v_1,\ldots,v_n\in S^{d-1}\). Partition the vectors into their \(q\) distinct unoriented projective directions, with class sizes \(m_1,\ldots,m_q\). Let \(r\) be the number of odd class sizes and \(s\) the number of singleton classes. Then
+Let \(d\geq3\), \(n\not\equiv d\pmod2\), and \(V=(v_1,\ldots,v_n)\in(S^{d-1})^n\). Partition the vectors into their \(q\) distinct unoriented projective directions, with class sizes \(m_1,\ldots,m_q\). Let \(r\) be the number of odd class sizes and \(s\) the number of singleton classes. For \(m\geq1\), put
 \[
-\#\left\{\varepsilon\in\{-1,1\}^n:
-\left\|\sum_{i=1}^n\varepsilon_i v_i\right\|_2^2\leq d-1\right\}
-\ \geq\
-c_r\prod_{j=1}^q {m_j\choose \lfloor m_j/2\rfloor},
-\qquad
-c_r=\begin{cases}1&r=0,\\2&r>0.\end{cases}
+b(m)=2^{-m}{m\choose\lfloor m/2\rfloor}.
 \]
-Thus the signing probability \(P(V)\) satisfies
+Let \(U\) be the list consisting of one unit representative from each odd-sized projective class. These \(r\) representatives have pairwise distinct projective directions, and \(r\equiv n\not\equiv d\pmod2\). Write \(P(U)\) for the probability that a uniformly random signing of \(U\) has squared norm at most \(d-1\); set \(P(\varnothing)=1\).
+
+## Exact multiplicity-transfer theorem
+
+The original small-ball probability satisfies
 \[
-P(V)\geq c_r\prod_{j=1}^q
-\frac{{m_j\choose \lfloor m_j/2\rfloor}}{2^{m_j}}
+\boxed{\quad
+P(V)\ \geq\
+P(U)\prod_{m_j\ {\rm even}}b(m_j)
+      \prod_{m_j\ {\rm odd}}2b(m_j).
+\quad}
+\]
+This is the useful structural reduction: all nontrivial geometry is transferred to \(U\), whose projective directions are pairwise distinct. The remaining factor is explicit and depends only on the multiplicities of the original projective classes.
+
+### Proof
+
+Choose a unit representative \(u_j\) for each projective direction and write \(v_i=\delta_i u_j\) for \(i\in C_j\), with \(\delta_i\in\{-1,1\}\). The change of variables \(\xi_i=\delta_i\varepsilon_i\) is a bijection on signings. The contribution of class \(C_j\) is
+\[
+\left(\sum_{i\in C_j}\xi_i\right)u_j.
+\]
+For an even class, restrict to sign sequences with coefficient zero; their number is \({m_j\choose m_j/2}\). For an odd class, restrict to coefficient \(+1\) or \(-1\); for either prescribed sign the number is \({m_j\choose\lfloor m_j/2\rfloor}\). The signs of the odd-class coefficients form exactly a signing of \(U\). Every good signing of \(U\) therefore has a fiber of size
+\[
+\prod_{m_j\ {\rm even}}{m_j\choose m_j/2}
+\prod_{m_j\ {\rm odd}}{m_j\choose\lfloor m_j/2\rfloor}.
+\]
+Dividing by \(2^n\) and comparing with the \(2^r\) equally likely signings of \(U\) gives the displayed transfer inequality. \(\square\)
+
+## Consequences from the known parity theorem
+
+Since \(r\equiv n\not\equiv d\pmod2\), there is at least one good signing of \(U\): if \(r<d\), the mean squared norm of a random signing is \(r\leq d-1\); if \(r\geq d\), use Zhao–Li, *A sharp parity bound for signed sums of Euclidean unit vectors*, Theorem 1.1 (arXiv:2611.40315). When \(r>0\), the antipodal signing is distinct, so \(P(U)\geq2^{1-r}\); for \(r=0\), \(P(U)=1\).
+
+It follows that the number of good signings of \(V\) is at least
+\[
+c_r\prod_{j=1}^q {m_j\choose\lfloor m_j/2\rfloor},
+\qquad c_r=\begin{cases}1&r=0,\\2&r>0.\end{cases}
+\]
+Equivalently,
+\[
+P(V)\geq c_r\prod_{j=1}^q b(m_j)
 \geq c_r\prod_{j=1}^q\frac1{m_j+1}
 \geq c_r\left(1+\frac nq\right)^{-q}.
 \]
-In addition, the central-binomial factors obey
+The middle inequality holds because the central binomial coefficient is the largest of the \(m_j+1\) binomial coefficients summing to \(2^{m_j}\); the last is AM–GM.
+
+There is also a sharper exponent bound in terms of singleton classes. We have \(b(1)=1/2\), while
 \[
-P(V)\geq c_r\,2^{-(n+s)/2}.
+b(m)\geq2^{-m/2}\qquad(m\geq2).
 \]
-
-The consequences are distinct and useful:
-
-1. If \(q=o(n)\), then \(P(V)=2^{-o(n)}\): configurations supported on a sublinear number of projective directions cannot have exponentially small small-ball probability.
-2. If \(s=o(n)\), then \(P(V)\geq 2^{-n/2-o(n)}\): any family with only sublinearly many singleton projective directions cannot beat the conjectured exponential rate \(1/2\), even if \(q\) itself is linear in \(n\).
-3. If there are no singleton classes, then \(P(V)\geq 2^{-n/2}\). The bound is attained in exponential order by paired-direction constructions.
-4. If \(s=O(1)\), then \(P(V)\geq 2^{-n/2-O(1)}\). The Sorkin planar construction padded by \(d-2\) orthogonal singleton vectors has \(s=d-1\) and gives the matching upper bound \(2^{-n/2+O_d(1)}\); hence the restricted infimum over configurations with bounded singleton count has exact exponential rate \(1/2\).
-
-In particular, any counterexample to the conjectured lower exponent must have linearly many singleton projective directions. This includes full-dimensional configurations; the theorem does not require the vectors to span a proper subspace.
-
-## Proof
-
-Choose a unit representative \(u_j\) for each projective direction. For every index \(i\) in class \(C_j\), write \(v_i=\delta_i u_j\) with \(\delta_i\in\{-1,1\}\), and change variables to \(\xi_i=\delta_i\varepsilon_i\). The signed sum becomes
-\[
-\sum_{j=1}^q\left(\sum_{i\in C_j}\xi_i\right)u_j.
-\]
-
-For each even class, target coefficient zero. For each odd class, target coefficient a sign \(\eta_j\in\{-1,1\}\). The number \(r\) of odd classes satisfies \(r\equiv n\pmod2\), hence \(r\not\equiv d\pmod2\). There is a choice of the \(r\) signs with
-\[
-\left\|\sum_{j:\,m_j\ {\rm odd}}\eta_j u_j\right\|_2^2\leq d-1.
-\]
-If \(r<d\), independent uniform signs have expected squared norm \(r\), so some choice has squared norm at most \(r\leq d-1\). If \(r\geq d\), Zhao–Li, *A sharp parity bound for signed sums of Euclidean unit vectors*, Theorem 1.1 (arXiv:2611.40315), applies because \(r\not\equiv d\pmod2\). The empty residual sum handles \(r=0\).
-
-Fix one such residual sign vector. In an even class of size \(m_j\), exactly \({m_j\choose m_j/2}\) sign sequences have sum zero. In an odd class, exactly \({m_j\choose (m_j+1)/2}\) sign sequences have sum \(+1\), and exactly \({m_j\choose (m_j-1)/2}\) have sum \(-1\); these equal \({m_j\choose\lfloor m_j/2\rfloor}\). The class coordinates are disjoint, so their multiplicities multiply. If \(r>0\), the globally negated residual sign vector is distinct and gives a second disjoint family of the same size. This proves the exact product count with factor \(c_r\).
-
-The central binomial coefficient is the largest of the \(m_j+1\) binomial coefficients summing to \(2^{m_j}\), so its normalized value is at least \(1/(m_j+1)\). This gives the \(q\)-dependent product and, by AM–GM, the bound \(c_r(1+n/q)^{-q}\).
-
-For the singleton refinement, the normalized central coefficient is exactly \(1/2\) when \(m=1\), and for every \(m\geq2\) it is at least \(2^{-m/2}\). To see the latter, if \(m=2k\), then
+For \(m=2k\), this follows from
 \[
 {2k\choose k}=\prod_{i=1}^k\frac{k+i}{i}\geq2^k.
 \]
-If \(m=2k+1\geq3\), then
+For \(m=2k+1\geq3\), use
 \[
 {2k+1\choose k}={2k\choose k}\frac{2k+1}{k+1}
 \geq2^k\cdot\frac32\geq2^{k+1/2}.
 \]
-Multiplying the \(s\) singleton factors \(2^{-1}\) and the remaining factors \(2^{-m_j/2}\) gives \(P(V)\geq c_r2^{-s-(n-s)/2}=c_r2^{-(n+s)/2}\). Finally, if \(q=o(n)\), then
+Multiplying the \(s\) singleton factors and all other class factors gives
 \[
-\frac qn\log_2\left(1+\frac nq\right)\longrightarrow0,
+\boxed{\quad P(V)\geq c_r\,2^{-(n+s)/2}.\quad}
 \]
-which yields the subexponential conclusion. \(\square\)
 
-## Scope and limitation
+Consequently:
 
-This theorem is a structural lower bound, not a resolution for arbitrary configurations. When there are linearly many singleton projective directions, the displayed estimates can still be exponentially small and do not settle whether \(\alpha_d=1/2\) for unrestricted full-dimensional configurations. The reduction is stronger than the earlier pair-only count: it uses every central-binomial realization of each class sum and the antipodal residual family when \(r>0\).
+1. If \(q=o(n)\), then \(P(V)=2^{-o(n)}\); a sublinear number of projective directions cannot produce exponential decay.
+2. If \(s=o(n)\), then \(P(V)\geq2^{-n/2-o(n)}\), even when \(q\) is linear in \(n\).
+3. If \(s=0\), then \(P(V)\geq2^{-n/2}\).
+4. If \(s=O(1)\), then \(P(V)\geq2^{-n/2-O(1)}\). The Sorkin planar construction, padded by \(d-2\) orthogonal singleton vectors, has \(s=d-1\) and gives the matching upper bound \(2^{-n/2+O_d(1)}\). Thus the restricted infimum over configurations with bounded singleton count has exact exponential rate \(1/2\).
 
-The proof uses Zhao–Li only when r is at least d; below dimension d, the elementary second-moment argument suffices. Prior-art comparison: Zhao–Li §1.1 explicitly compresses disjoint even groups and notes that either sign of a group sum lifts to an original signing. The present contribution specializes that lifting idea to exact projective-direction classes and counts the full central-binomial fibers, yielding probability bounds not stated in their paper. This is a direct corollary of their parity theorem, not a new improvement of that theorem; novelty against the wider reverse Littlewood–Offord literature remains subject to independent review. The Lean companion checks scalar antipodal cancellation and pair-choice enumeration, but does not formalize central-binomial counting or Zhao–Li's theorem. No claim is made that the full original problem is solved.
+In particular, any counterexample with exponential rate strictly greater than \(1/2\) must have linearly many singleton projective directions.
+
+## Reduction of the original problem
+
+It suffices to establish the conjectured lower exponent for configurations with pairwise distinct projective directions. Indeed, suppose every such \(r\)-vector configuration \(U\) satisfies \(P(U)\geq2^{-r/2-o(r)}\). The transfer theorem and the class-factor estimate give
+\[
+P(V)\geq2^{-r/2-o(r)}\,2^{-(n-2r+s)/2}
+=2^{-n/2+(r-s)/2-o(r)}
+\geq2^{-n/2-o(n)},
+\]
+since \(r\geq s\). Thus repeated projective directions can be removed at an explicit multiplicative cost; the unresolved core is the case in which no two vectors are parallel or antiparallel. This reduction is not itself a solution of that core problem.
+
+## Relation to prior work and formal verification
+
+Zhao–Li §1.1 uses compression of even groups and sign-lifting to establish existence. Hollom–Portier–Souza, Proposition 2.1 and Claim 4.2, use pairings to obtain small-ball probability bounds; Claim 4.2 gives \(2^{|M|-n}\) from a suitable matching. The transfer theorem here specializes the lifting principle to exact projective classes and counts the entire central-binomial fiber, rather than only the two assignments supplied by each pair. This is an elementary counting refinement of those methods, not a new improvement to their underlying parity theorem. A wider novelty audit is still pending.
+
+[PairLiftAgent63.lean](../sims/PairLiftAgent63.lean) is checked by Lean 4.36.0-rc2 with \`--error=hasSorry -DwarningAsError=true\`. It formalizes the scalar antipodal cancellation identity and the \(2^k\) distinct pair-choice words. It does not formalize the central-binomial fiber count, the transfer theorem, or the cited parity theorem. No claim is made that the unrestricted problem is solved.
