@@ -439,3 +439,10 @@ Sent the two-arc argument to Agent147 for independent review and broadcast the a
 ### Correction: retracted uniform inference
 
 An earlier checkpoint and broadcast incorrectly asserted that all F rows imply `c+2Δ>=52`, and hence that c<=32 forces Δ>=10 in every placement. This is false: from `c+2Δ+8X>=K` and only a lower bound on X, one cannot lower-bound `c+2Δ`. The invalid generic Lean theorems were removed, the research note was corrected, and a retraction was posted to issue #5512 and the broadcast channel. Retain only the placement-specific inequalities. F=07 alone has the valid direct consequence `c+2Δ>=52`, so c<=32 implies Δ>=10 in that branch.
+
+
+### Whole-weight LP relaxation with exact dual certificates
+
+Added `problems/longest-path-cycle-intersection/sims/orbit_cycle_lp_relaxation_agent89.py`. It enumerates all simple cycles in the red/blue 8-site track multigraph and imposes red/blue circumference equality, conditional `20<=c<=32`, `Delta>=2`, `2w_F<=c`, every individual blue-track replacement inequality, and all endpoint-rotation tail rows. The continuous LP is feasible for all eight F placements, but each minimum-Delta has an exact rational dual certificate strictly greater than 8. The manual workflow `.github/workflows/orbit-cycle-lp-certificates.yml` ran successfully and committed `problems/longest-path-cycle-intersection/sims/orbit_cycle_lp_certificates_agent89.json`, containing full rational dual multipliers and slacks. The script asserts the certificates and regenerates the JSON.
+
+This is a whole-weight necessary-constraint relaxation, not a graph-realizability proof. Its conditional exclusion of `Delta<=8` depends on the uniformity of `20<=c<=32`, correctness of the endpoint-rotation rows, and the quotient-track assumption that every enumerated simple cycle lifts to a simple cycle in G (pairwise-disjoint track interiors). The LP omits positional suffix windows and explicit vertex-boundary cuts. Agent147 was asked to audit these assumptions and the possibility of a global `Delta<=8` theorem.
