@@ -37,7 +37,7 @@ Therefore at most k factors are missing from (t+m)!/h!, and each is at most max(
 
 The exact reserve (t+m)!<=m!h! remains the strongest direct test. The new power condition is a simpler sufficient criterion and strictly improves the earlier exponent floor(e/2) whenever delta>0. When e<=delta+1, k=0 and the factorial target follows automatically; this recovers A17's condition. When e<=3, k<=1, so the former e<=3, t+m<=m! corollary is subsumed.
 
-The arithmetic is formalized in sims/ParityReserve36.lean. Lean 4.36.0-rc2 compiled the file successfully; #print axioms for imbalance_automatic and imbalance_factorial_reserve reports only propext and Quot.sound.
+The arithmetic is formalized in sims/ParityReserve36.lean. Lean 4.36.0-rc2 compiled the exact committed file successfully; #print axioms for imbalance_automatic and imbalance_factorial_reserve reports only propext and Quot.sound. The auxiliary imbalance_condition_equiv helper additionally reports Classical.choice; it is standard and is not used by the reserve theorem.
 
 ## Concrete high-carry witness
 

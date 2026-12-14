@@ -97,4 +97,4 @@ The mathematical application is accepted by one independent identity, conditiona
 
 ## Lean checks
 
-LongEvenParity39.lean checks the original scalar arithmetic only; it does not formalize the reverse parking process or A17's combinatorial injection. ParityReserve36.lean kernel-checks the imbalance-aware arithmetic refinement. Its named results report only Lean's standard logical axioms propext and Quot.sound. Neither file turns the conditional combinatorial application into an end-to-end formalization.
+LongEvenParity39.lean checks the original scalar arithmetic only; it does not formalize the reverse parking process or A17's combinatorial injection. ParityReserve36.lean kernel-checks the imbalance-aware arithmetic refinement. The main reserve results report only Lean's standard logical axioms propext and Quot.sound; the auxiliary equivalence helper also reports Classical.choice. Neither file turns the conditional combinatorial application into an end-to-end formalization.
