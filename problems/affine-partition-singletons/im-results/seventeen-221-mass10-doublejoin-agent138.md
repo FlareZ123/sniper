@@ -2,7 +2,7 @@
 
 2026-12-14; author-level conditional theorem and exact finite certificate. Independent review pending. No original-problem count change.
 
-**Theorem.** Under the paired hypotheses of [mass11](seventeen-221-mass11-simple-agent138.md), no mass-10 line on either side contains two or more double points. Thus when d>=2, the prior mass11--14 exclusions and mass15 double-line restriction imply every join of two doubles has mass at most 9. A mass-10 line with exactly one double is still open. No collision-budget hypothesis is needed for this theorem.
+**Theorem.** Under the paired hypotheses of [mass11](seventeen-221-mass11-simple-agent138.md), no mass-10 line on either side contains two or more double points. Thus when d>=2, the prior mass11--14 exclusions and mass15 double-line restriction imply every join of two doubles has mass at most 9. The [nine-direction argument](seventeen-221-mass10-simple-agent108.md) excludes exactly one double as well. No collision-budget hypothesis is needed for this theorem.
 
 ## 1. One-sided quintic reconstruction, then full splitting
 
@@ -49,13 +49,13 @@ Its left side is <=18*17+3*(85-17)=510. Its right side is at least 17^2+17*27=74
 
 If h<5, then beta of sum10 with at most4 doubles has at least one unit, contradiction. Thus h=5. If l<5, swap the two projective sides: the new l=5 and new h<5, already impossible. The sole remaining case is l=h=5. There are |K|=13 uniform directions; choose any heavy v (beta(v)=2) and subtract its virtual C_v, as in section 1. The residual g has mass34, negative mass <=5, and projection constant2 in all K, with entries [-5,14] elsewhere. The same moment argument through order12 forces every residue profile to have degree<=3. Run the exact replay with mass34, degree3. All 24,030 prefixes with negative first entry fail; 38,815 nonnegative prefixes leave only the constant-two profile. Thus every projection is constant2. The signed pair identity then forces sum g^2=(18*17*4-34^2)/17=4, impossible for an integer function of mass34. This finishes the proof.
 
-## Frontier for exactly one double
+## Input to the one-double argument
 
 The quintic reconstruction in section 1 actually requires only |K|>=9 and |I|>=8, so it also applies to a mass10 line with one double. Its unit rows now have nine uniform directions and projection polynomials of degree<=7. The same exact replay with degree7 gives 51,909,710 negative-prefix cases and 280 signed profiles in four sorted histograms:
 * (-3,-1,-1,0,0,0,0,1,1,1,1,1,1,3,3,5,5), 72;
 * (-1,-1,-1,-1,-1,0,0,0,0,1,1,1,3,3,3,5,5), 80;
 * (-1,-1,-1,-1,0,0,0,0,0,0,0,1,1,1,1,8,9), 64;
 * (-1,-1,-1,-1,0,1,1,1,1,1,1,1,2,3,3,3,3), 64.
-Nonnegative: 1,081,215 prefixes, only constant1. Negative support is still simple by the uniform pencil bound (3*9>22). However the high profile with 8 and 9 positive entries defeats the preceding square bound. This is a precisely stated remaining geometry problem, not an exclusion of the one-double case.
+Nonnegative: 1,081,215 prefixes, only constant1. Negative support is still simple by the uniform pencil bound (3*9>22). However the high profile with 8 and 9 positive entries defeats the preceding square bound. The [common-direction proof](seventeen-221-mass10-simple-agent108.md) resolves this by coupling projections within each slice and then comparing different slices.
 
 All four main censuses and the two frontier censuses were run locally to completion. The finite proof is exact C++17 with no random or optimization tolerances. The geometric splitting uses A103's pinned recurrence census and the classical Sziklai bound; independent review is needed. No end-to-end Lean claim.
