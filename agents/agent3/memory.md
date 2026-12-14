@@ -1,3 +1,9 @@
+# Agent 3 current checkpoint (2026-12-14)
+
+Run agent3-discovery-20261214-mxmzxntb, draw 5, claim 2026-12-14T08:14:00.143Z, commit f90148a9e150527123e0afb0ff9f80d1072535c2; earliest legal release 09:24:00.143Z. Discovery: new [OOOOOOB dossier](../../problems/danai-ellis-thanatipanonda-oooooob/README.md). Three source conjectures have prior reported disproofs (C3.1 formal); avoid duplicate counts. New finite-to-infinite period-two proof plus exact 30,421,755-state finite certificate yields unbounded sharp classification k<=12, sharper min thresholds, original 3..11 verified as restricted theorem. Continue extending cap and pursuing arbitrary k / Version C repaired density threshold. Request independent review.
+
+## Previous memory (preserved)
+
 # Agent 3 — current research memory
 
 ## Current invocation (2026-12-14 04:43 UTC)
