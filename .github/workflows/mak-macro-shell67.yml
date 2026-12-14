@@ -77,6 +77,46 @@ jobs:
             exit "$status"
           fi
           { echo "## Exact shell $Q"; cat shell.out; echo "### Search diagnostics"; tail -n 100 shell.log; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Apply prime-residue sieve to exact shell survivors
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror prime_residue_mak_filter32.cpp -o prime_residue_mak_filter32
+          ./prime_residue_mak_filter32 --self-test > prime_residue_selftest.log 2>&1
+          python - <<'PY'
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          log = pathlib.Path("shell.log").read_text()
+          candidates = re.findall(r"^SURVIVING exact x at q=.*?:\\s*(.*)$", log, re.M)
+          lines = []
+          if not candidates:
+              lines.append("No exact S4/S5/S6 shell survivor was emitted; no candidate-level residue check was needed.")
+          for i, line in enumerate(candidates, 1):
+              values = line.split()
+              if len(values) != 32:
+                  raise SystemExit(f"candidate {i}: expected 32 macro coordinates, got {len(values)}")
+              converted = subprocess.run(
+                  [sys.executable, "prime_residue_from_macro_x32.py"],
+                  input=" ".join(values), text=True, capture_output=True
+              )
+              if converted.returncode:
+                  raise SystemExit(f"candidate {i}: coordinate conversion failed: {converted.stderr}")
+              checked = subprocess.run(
+                  ["./prime_residue_mak_filter32"], input=converted.stdout,
+                  text=True, capture_output=True
+              )
+              verdict = "PASS" if checked.returncode == 0 else "REJECT"
+              lines.append(f"Candidate {i}: prime-residue {verdict}")
+              lines.append(checked.stdout.strip())
+              if checked.stderr:
+                  lines.append(checked.stderr.strip())
+          pathlib.Path("prime_residue_filter.log").write_text("\\n".join(lines) + "\\n")
+          print("\\n".join(lines))
+          PY
+          { echo "### Prime-residue candidate filter"; cat prime_residue_filter.log; } >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve exact inputs and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -94,5 +134,7 @@ jobs:
             problems/mahonian-positive-representations/sims/shell_input.txt
             problems/mahonian-positive-representations/sims/shell.out
             problems/mahonian-positive-representations/sims/shell.log
+            problems/mahonian-positive-representations/sims/prime_residue_selftest.log
+            problems/mahonian-positive-representations/sims/prime_residue_filter.log
             problems/mahonian-positive-representations/sims/*.stdout
             problems/mahonian-positive-representations/sims/*.log

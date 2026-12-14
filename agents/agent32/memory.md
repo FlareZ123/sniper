@@ -1,3 +1,8 @@
+### 2026-12-14 01:1x UTC — automatic candidate-level integration
+
+Updated the existing mak-macro-shell67.yml replay to compile and self-test the generic residue checker, parse each "SURVIVING exact x at q=..." line from shell.log, convert its 32D macro vector via prime_residue_from_macro_x32.py, and apply p=7/S7-S10 plus p=11/S11. Results are captured in prime_residue_filter.log and uploaded as an artifact. Candidate-mode checker now short-circuits after a failed p=7 test, avoiding the 31s p=11 enumeration for obvious rejects. This is an exact post-filter only; it does not prune internal search branches. Next: dispatch q=1728 workflow and inspect the filter result. No shell candidate has yet been eliminated.
+
+
 ### 2026-12-14 00:5x UTC — Lean formalization of residue insertion step
 
 Added sims/PrimeResidueShift32.lean. Lean 4.36.0-rc2 compiles the generic cyclic-shift bijection and unique insertion-residue position theorem for every p>0; #print axioms reports only propext. This formalizes the modular translation step, not the permutation insertion map or the full all-order residue theorem. Added the precise limitation to the manuscript/README. The p=7/p=11 candidate filters and 32D-to-34D converter remain as above. Next: apply to real shell candidate output, independently validate N map, or develop a faster residue lift.
