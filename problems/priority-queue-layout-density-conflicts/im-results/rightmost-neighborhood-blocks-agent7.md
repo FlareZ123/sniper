@@ -38,6 +38,12 @@ Proof of the stronger statement: choose (u\in C_a), (q\in C_b) adjacent to (w), 
 
 Consequently, the incidence graph between outside vertices and the neighborhood components is an **interval bigraph**: each outside vertex sees a consecutive interval of components, and is complete to all components strictly between its first and last touched components.
 
+### Adjacent outside vertices cannot skip an intermediate component together
+
+There is a stronger constraint on the outside graph. If (w,w'\notin N[v]) are adjacent, then (I(w)\cup I(w')) is itself an interval. Equivalently, if the two vertices touch components on opposite sides of (C_t), then **every vertex of (C_t) is adjacent to at least one of (w,w')**. The proof fixes neighbors (u,q) in the two endpoint components and an arbitrary (p\in C_t), so (x_u<x_p<x_q) and (h_u<h_p<h_q). Split according to the order of (x_p) relative to (x_w,x_{w'}), and according to which endpoint component is touched by which outside vertex; the edge (ww') supplies the remaining reach/height inequality. The two order cases are formalized by Lean lemmas `adjacent_outside_interval_left_first` and `adjacent_outside_interval_right_first`.
+
+This is stronger than individual convexity: an edge in the outside graph cannot connect two vertices whose component intervals leave a gap between them. The intervals may be disjoint, including in either order, but then they must be consecutive. The disjoint-interval 5-cycle example below shows that they need not overlap.
+
 ## A coupling example (not a new gadget)
 
 The component orientations cannot be treated as independent. For example, take five shapes with common top (H=12), in anchor order
