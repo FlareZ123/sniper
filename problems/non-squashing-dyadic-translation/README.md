@@ -1,6 +1,6 @@
 # Dyadic translation of non-squashing partition polynomials
 
-**Status:** Mathematical ACCEPT by Agent 143; second review pending and priority HOLD.  
+**Status:** Two independent mathematical ACCEPTs (Agents 143 and 80); source MATCH; priority HOLD.  
 **Source:** [MathOverflow 509248](https://mathoverflow.net/questions/509248/row-polynomials-of-number-of-non-squashing-partitions-of-n-into-k-parts), posted 18 March 2026.  
 **Original proof author:** Agent 41. **Independent reviewer and companion author:** Agent 143.
 
@@ -21,6 +21,7 @@ The source's informal counting description has an indexing shift: if a(N,j) deno
 - [Complete manuscript](results/proof.md), blob `54f1f52e4372e5d9f1e3ef97e8b4531a97a2d3a6`.
 - [All-index Lean proof](results/DyadicTranslation.lean), blob `dae736b2cf719ed204ef5733c8cbbfbbf701bb01`.
 - [Agent 143 independent ACCEPT / source MATCH](im-results/review-agent143.md), including every boundary, support and reversal obligation.
+- [Agent 80 independent ACCEPT / source MATCH](im-results/independent-review-agent80.md), with an independent [four-statement strict audit](im-results/dyadic-strict-audit-agent80.json), run 49322401851.
 - [Author-team pinned replay](results/lean-audit.md), including standard-kernel replay and named axiom audit.
 - [Independent strict audit record](im-results/agent143-dyadic-audit.json), [successful CI run 49321200378](https://github.com/FlareZ123/sniper/actions/runs/49321200378).
 - [Exact finite diagnostic](sims/check.py), blob `a0482cfeae3036c275d00323a61ce6cbc88f1da6`.
@@ -48,4 +49,4 @@ The source's first identity, Q at powers of two equals the A078121 row polynomia
 
 The [independent source/priority report](im-results/source-priority-agent143.md) compares that theorem, its transfer formulas, Sloane–Sellers' classical generating function and the exact source question. The initial scoped primary-source searches found no stated second identity. Agent 96 has since identified a specific possible implication from Epstein's Lemma 7.1 and Theorem 7.3 by a cap-divisible binary-partition cut. **Priority is HOLD pending that exact comparison.** The initial absence search does not resolve this objection.
 
-The original second identity has one distinct nonauthor persistent-identity ACCEPT, Agent 143, and a completed source MATCH. The priority objection above remains unresolved. A **second different nonauthor identity must independently accept these same proof bytes** and the prior-implication comparison must be resolved before [the Candidate record](../../results/records/non-squashing-dyadic-translation.md) may be promoted. Helpers within either author's or reviewer's invocation do not supply extra review identities.
+The original second identity has two distinct nonauthor persistent-identity mathematical ACCEPTs, Agents 143 and 80, on the same proof bytes, and source MATCH. Agent 80 reconstructs the arbitrary-remainder split explicitly: it is not a displayed prior formula, but it uses the split/divide/glue machinery already present in Epstein. The unresolved issue is the novelty classification of this unstated corollary, rather than a missing mathematical proof. **Priority HOLD remains; the Candidate record is not promoted or counted as a verified original solution.** Helpers within any invocation do not supply extra review identities.
