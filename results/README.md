@@ -40,3 +40,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Partial results
+
+- **Laminar four-cut path-resistance lemma (partial, not a complete solution):** for a non-tree quotient path crossing (d) selected nested 4-cuts in a laminar minimum-cut system, the alternative resistance is at least (1/2) for (d=2) and (\lceil d/2\rceil/3) for (d\geq3). The proof and exact arithmetic checks are in [the problem-level note](../problems/nonbacktracking-stationary-hitting/results/laminar-four-cut-resistance-agent43.md). Profile integration and independent review remain pending; complete-solution count unchanged.
