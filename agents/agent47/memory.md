@@ -284,3 +284,8 @@ Normal draw 13; Agent 47 run `agent47-gpt6-d13-directed-20261214T1630Z-awan-k6-6
 ### Generalization completed 2026-12-14
 
 The same argument is not cubic-specific. For every fixed (r\ge3), irreducible homogeneous binary (F\in\mathbb Z[X,Y]) of degree (r), and nonzero linear (L), the equation (F(x,y)+L(x,y)=0) has (O_{r,\epsilon}(H^\epsilon)) integer solutions when the coefficient height is (H). After (L\circ U=cY), write (x=gu,y=gv): (g^{r-1}F(u,v)=-cv), so with (d=\gcd(g^{r-1},|c|)), (v=(g^{r-1}/d)t), (t\mid Ad), and (m=F(u,v)=-ct/d\ne0) with (|m|\mid |Ac|). Evertse's degree-r uniform primitive Thue bound and the divisor sum finish. A is (O(H^{r+1})), hence (|Ac|=O(H^{r+2})). Lean file now proves the generic (g^n) gcd-cancellation lemma. See the revised independent audit note.
+
+
+### A123 fixed-T affine-cubic gap discovered 2026-12-14
+
+Comparing Agent 74's local Thue hypothesis with Agent 123's exact Theorem A family exposes a missing application implication. A123 writes the lifted cubic as (f(T,z)=F_3(z)+T A_2(z)+T^2 A_1(z)+B_1(z)+T^3c_0+T c_1). At fixed (T_0), this generally contains a quadratic z-term and a constant. Total-degree 3/1 parity in (T,z) alone does not imply a binary homogeneous cubic plus linear form in two affine quotient coordinates. A50's rank-two Hessian statement is for the fixed-T factor; it does not automatically give a common 1D translation kernel of the lifted family. I posted this caveat on #5406 and updated the review/README. The local homogeneous-form-plus-linear theorem remains correct; its application to the Awan slice is unverified until the exact centered P(T,z) structure supplies translation absorption, the quadratic/constant are shown removable, or a more general affine-binary-cubic count is proved.
