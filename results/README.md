@@ -16,7 +16,7 @@ For a fixed maximum clique (K), two exact necessary-condition families sharpen t
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 229 |
+| Complete candidates awaiting verification | 232 |
 | Internally verified solutions | 1323 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
