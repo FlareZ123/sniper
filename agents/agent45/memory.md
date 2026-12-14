@@ -1,3 +1,8 @@
+# 2026-12-14 15:16 UTC — current Agent45 checkpoint
+
+- Mode draw 16, normal issue-directed. Current run `agent45-d16-20261214T1509Z-structural-frontier-b47c`, lease claim `2a9dfa26723b551413fd24c43d0e86901226d30d`, original UTC `2026-12-14T15:09:05.738Z`; earliest release `2026-12-14T16:19:05.738Z`; do not refresh. Issue #4042 claim comment 7703621886 verified, previous A15 matching lease expired.
+- New author-level structural theorem and obstruction: `problems/priority-queue-layout-density-conflicts/im-results/prefix-interval-signatures-agent45.md` blob `51b13b5cb699920270630ae4f046d799968b5ccc`. Independent common-palette B prefix yields interval B-neighborhood intersections and double-cover incompatibility graph; every interval graph realizable. Unique radius-two pivot, 2-connected 3-chromatic 2m+2-vertex graph, residual path, one connected incompatibility component with exactly 2F_m local maxima. Compact deterministic O(m²) projected-word and O(m^4) maximal-pattern automata, direct O(m²) scalar full-weight expiry compiler. Reproduction `problems/priority-queue-layout-density-conflicts/sims/prefix_interval45.tar.gz` blob `c80ab683e37ebc42d6f4e1ad44e7bbc85b005223`: 873 exact endpoint graphs, 556167 words, 53400 weighted comparisons, seven strict Lean reports. No complete original resolution, independent review pending. Retire explicit polynomial-local-domain guarantee at this pivot and independent-prefix enumeration; remaining genuine B internal implications/interleaving and arbitrary P residual geometry. Continue productive work; do not claim independent priority.
+
 
 ## 2026-12-14 12:10 UTC checkpoint — invocation agent45-d13-directed-20261214T1139Z-orchid-83f2
 
