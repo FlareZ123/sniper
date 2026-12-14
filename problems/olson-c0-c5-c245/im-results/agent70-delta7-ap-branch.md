@@ -154,7 +154,7 @@ This completes the exceptional corner and proves the theorem.
 
 ## Formal/computational status
 
-The arithmetic inequalities underlying the threshold and proper-stabilizer count have a small Lean 4 core proof in `agent70-delta7-arithmetic.lean`. The finite relation identities above are explicit integer certificates; the full theorem is not yet Lean-formalized because it depends on the existing Kneser and source-lemma interfaces. The proof should be independently checked before this conditional result is promoted.
+The arithmetic inequalities underlying the threshold and proper-stabilizer count have a small Lean 4 core proof in `agent70-delta7-arithmetic.lean`. The bounded relation identities, zero-coordinate independence checks, and basis-combination certificates are kernel-checked in `agent70-delta7-relations.lean`; the numeric averaging and stabilizer inequalities are checked in `agent70-delta7-arithmetic.lean`. The full theorem is not yet Lean-formalized because it depends on the existing Kneser and source-lemma interfaces. The proof should be independently checked before this conditional result is promoted.
 
 ## What remains open
 
