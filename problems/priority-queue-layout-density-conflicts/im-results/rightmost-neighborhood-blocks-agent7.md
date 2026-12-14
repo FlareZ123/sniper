@@ -65,6 +65,18 @@ For an outside vertex (w), let (S_i(w)\subseteq\{P_i,Q_i\}) record which sides c
 
 The component-neighbor sets are intervals, so these parity equations have interval scopes. Vertices with no neighbor in (N(v)) retain all three colors and form the smaller grounded-L subproblem; vertices with a neighbor in (N(v)) are the boundary variables above. This is an exact characterization of the extension constraints, not yet a tractability result. The remaining challenge is to combine the interval-scoped orientation equations with the outside-vertex edge constraints and the recursive three-color subproblem.
 
+## Signed vertex-cover/parity formulation
+
+After fixing a coloring of the residual vertices with no neighbor in (N(v)), each boundary vertex (w) has one of three statuses: **inactive** (color (A)), **active** (color (B) or (C)), or forced inactive if it sees both sides of some (C_i). Let (b_w=0) for (B), (1) for (C), and let (o_i) be the component orientation above.
+
+- An inactive set (I) must be independent in the boundary graph (G[B]), because adjacent vertices cannot both receive (A). Equivalently, the active set (B\setminus I) is a vertex cover of (G[B]).
+- Every forced-inactive vertex must lie in (I); if two such vertices are adjacent, the extension is impossible.
+- For each active (w) and each touched component (C_i), the parity equation is (b_w\oplus o_i=1-s_i(w)), where (s_i(w)=0) denotes the (P_i)-side and (s_i(w)=1) the (Q_i)-side.
+- For every edge (ww'\in E(G[B])) with both endpoints active, (b_w\oplus b_{w'}=1).
+- A fixed coloring of the residual vertices contributes unary restrictions on each boundary vertex's status and/or bit.
+
+For a chosen inactive set, all remaining conditions are a system of XOR equations on the signed incidence graph whose vertices are active boundary vertices and component-orientation variables. Such a system is consistent exactly when every cycle has even total parity. The unresolved combinatorial core is therefore: choose an independent inactive set (equivalently, an active vertex cover containing all forced-active neighbors) so that the resulting signed parity graph is balanced, subject to the convex interval incidence and residual unary restrictions. This is a sharper target for either a polynomial algorithm or a hardness reduction; no complexity classification is claimed.
+
 ## Verification and novelty status
 
 - `sims/NeighborhoodBlocksAgent7.lean` checks the rank-based 2-coloring of triangle-free inversion graphs and the middle-vertex implication using Lean 4.36.0-rc2.
