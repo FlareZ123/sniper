@@ -107,10 +107,61 @@ theorem extract_prefix_multiple (w : Nat → Nat)
         · simp [rankMass, hpicked]
           omega
 
+/-- Count of entries in a descending-rank list at least threshold a. -/
+def tailCount (a : Nat) (rs : List Nat) : Nat :=
+  (rs.filter (fun r => decide (a ≤ r))).length
+
+/-- The first d entries of a descending-rank list contain exactly the
+    smaller of d and the full tail count for any rank threshold. -/
+theorem take_tail_count (a d : Nat) (rs : List Nat)
+    (hs : List.Pairwise (fun x y => y ≤ x) rs) :
+    tailCount a (rs.take d) = min d (tailCount a rs) := by
+  induction rs generalizing d with
+  | nil => simp [tailCount]
+  | cons r rs ih =>
+      rcases List.pairwise_cons.mp hs with ⟨hhead, htail⟩
+      by_cases h : a ≤ r
+      · cases d with
+        | zero => simp [tailCount]
+        | succ d =>
+            have hi := ih d htail
+            simp [tailCount, h, hi, Nat.min_def]
+            omega
+      · have hnone : tailCount a rs = 0 := by
+          unfold tailCount
+          apply List.length_eq_zero.mpr
+          apply List.filter_eq_nil.mpr
+          intro x hx
+          have hxle : x ≤ r := hhead x hx
+          have hxnot : ¬ a ≤ x := by omega
+          simp [hxnot]
+        cases d with
+        | zero => simp [tailCount]
+        | succ d =>
+            have hi := ih d htail
+            have htakeZero : tailCount a (rs.take d) = 0 := by
+              simpa [hnone] using hi
+            simp [tailCount, h, htakeZero]
+
+/-- If a lower unit does not divide the upper one, ceiling division leaves
+    a positive remainder strictly smaller than the lower unit. -/
+theorem nondivisible_ceiling_gap (a b : Nat) (ha : 0 < a)
+    (hnot : ¬ a ∣ b) :
+    0 < (b / a + 1) * a - b ∧ (b / a + 1) * a - b < a := by
+  have hmodne : b % a ≠ 0 := by
+    intro hzero
+    exact hnot (Nat.dvd_iff_mod_eq_zero.mpr hzero)
+  have hmodpos : 0 < b % a := by omega
+  have hmodlt : b % a < a := Nat.mod_lt b ha
+  have hdecomp : b = a * (b / a) + b % a := by omega
+  constructor <;> omega
+
 #print axioms scale_divides
 #print axioms scale_monotone
 #print axioms top_d_covers_cap_violation
 #print axioms top_refund_remainder_multiple
 #print axioms extract_prefix_multiple
+#print axioms take_tail_count
+#print axioms nondivisible_ceiling_gap
 
 end Agent3DivisibilityReserve
