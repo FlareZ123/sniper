@@ -65,6 +65,50 @@ theorem age_mask_rotation_unique (M a b : Nat) (hb : b ≤ 1)
   · rw [h, Nat.mul_add_mod]
     simp [Nat.mod_eq_of_lt hb2]
 
+
+/- Exact linear identity for the signed score, using T 1 = n - R. -/
+theorem sub_sub_same (x y z : Int) : x - y - (x - z) = z - y := by
+  apply (Int.sub_eq_iff_eq_add').2
+  calc
+    x - y = (x - z + z) - y := by rw [Int.sub_add_cancel]
+    _ = (x - z) + (z - y) := by rw [Int.add_sub_assoc]
+
+theorem signed_score_identity (n A D a b aNext : Int)
+    (hnext : aNext = n * a - b) :
+    A * a - D * b = D * aNext - (D * n - A) * a := by
+  rw [hnext, Int.mul_sub, Int.sub_mul]
+  rw [← Int.mul_assoc]
+  exact (sub_sub_same (D * n * a) (D * b) (A * a)).symm
+
+/- Positive lower and upper signed scores imply strict cross-multiplied
+   adjacent-meter ratio ordering. -/
+theorem signed_ratio_cross
+    (D c x10 x10n x11 x11n : Int)
+    (hD : 0 < D) (hx10 : 0 < x10) (hx11 : 0 < x11)
+    (h10 : 0 < D * x10n - c * x10)
+    (h11 : D * x11n - c * x11 < 0) :
+    x11n * x10 < x10n * x11 := by
+  have h10' : c * x10 < D * x10n := Int.lt_of_sub_pos h10
+  have h11neg : 0 < c * x11 - D * x11n := by
+    have hn : 0 < -(D * x11n - c * x11) := Int.neg_pos.mpr h11
+    simpa [Int.neg_sub] using hn
+  have h11' : D * x11n < c * x11 := Int.lt_of_sub_pos h11neg
+  have hlo := Int.mul_lt_mul_of_pos_right h10' hx11
+  have hhi := Int.mul_lt_mul_of_pos_right h11' hx10
+  have hDcmp : D * (x11n * x10) < D * (x10n * x11) := by
+    calc
+      D * (x11n * x10) = (D * x11n) * x10 := by rw [← Int.mul_assoc]
+      _ < (c * x11) * x10 := hhi
+      _ = c * (x11 * x10) := by rw [Int.mul_assoc]
+      _ = c * (x10 * x11) := by rw [Int.mul_comm x11 x10]
+      _ = (c * x10) * x11 := by rw [Int.mul_assoc]
+      _ < (D * x10n) * x11 := hlo
+      _ = D * (x10n * x11) := by rw [Int.mul_assoc]
+  exact (Int.mul_lt_mul_left hD).mp hDcmp
+
+#print axioms signed_score_identity
+#print axioms signed_ratio_cross
+
 #print axioms tail_run_lower_bound
 #print axioms tail_run_attains_min
 #print axioms unsaturated_tail_minimum_exact
