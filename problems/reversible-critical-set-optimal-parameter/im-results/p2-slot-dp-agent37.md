@@ -36,6 +36,20 @@ For each perfect hash, use DP states (used-color mask, covered-Z mask, capped F-
 
 There are at most 2^ell color masks, 2^ell Z-masks, (s+1)^r F-vectors and 2^C<=2^s slot masks. The p=2 frontier search has at most ell inclusions and ell exclusions, hence 2^{O(ell)} blocks per root. With |D|<=2ell and deterministic perfect hashing, this gives 2^{O(ell)}(ell+1)^r poly(n+m). This matches the asymptotic p=2 specialization of Agent 28's bound but improves the residual-demand state count from a generic 4^s vector count to 2^s. It is an exact algorithmic refinement, not a new original solution or stronger asymptotic parameter bound.
 
+## General-a slot-mask refinement via b-matching
+
+The slot idea extends beyond p=2. Assume r>=1 and put a=min(r,p). For every feasible completion Y⊆W, each selected y∈Y has at most f(y)-1<=a-1 neighbors outside S, hence at most a-1 neighbors in D'. Therefore, with c_v=f(v)-d_{B0}(v),
+
+\[
+C=\sum_{v\in D'}c_v\le e(Y,D')\le |Y|(a-1)\le s(a-1).
+\]
+
+Reject if any c_v>s or C>s(a-1), and create C labelled slots (v,j). For a candidate block B and a slot mask M, let m_v be the number of M-slots belonging to v. Local feasibility is a bipartite b-matching test on B∩W and D': source-to-y capacity a-1, y-to-v capacity 1 when yv is an edge, and v-to-sink capacity m_v. A maximum flow of value |M| assigns every requested slot to a distinct incident edge, while using each selected y at most a-1 times and never using the same yv edge twice. This is polynomial for each block/mask.
+
+Use the same color, Z and capped-F coordinates as before, replacing the D'-demand vector by the covered-slot mask. Completeness follows by choosing c_v distinct selected W-neighbors for each v; each selected W vertex is used on at most a-1 such edges, so these edges form the required b-matching and can be partitioned among the true selected components. Soundness follows by choosing one covering block for each slot and restricting that block's flow to its chosen slots; deleting flow units preserves capacity feasibility. Color-disjoint blocks use disjoint selected W vertices, so the local flows combine without collisions. All other proof obligations are unchanged.
+
+There are at most 2^C<=2^{s(a-1)} slot masks, compared with at most 4^{s(a-1)} reachable capped D'-vectors in the original encoding. This halves the exponent constant for this state factor, while preserving the same asymptotic bound. For p=2, a<=2 and the b-matching reduces to ordinary matching; the Lean injectivity lemma formalizes the resulting no-collision property. The r=0 branch has W=empty and is handled directly; a=1 gives C=0. This general-a flow formulation is a derived exact-DP refinement, not a stronger asymptotic parameter bound, and has not yet received independent review or Lean formalization.
+
 ## Reproducible finite diagnostics
 
 `sims/check_p2_slots37.py` is a standard-library-only reproduction program. It checks the p=1 component DP against the literal one-step criterion on 11,884 random p=1 instances (including 1,362 feasible sets); checks the p=2 structural slot inequalities on 10,530 feasible sets drawn from 30,000 random instances; compares the explicit block/slot DP against brute force on another 2,500 random p=2 instances; and exhaustively checks 7,503 p=2 instances on all simple graphs of order at most four, including 3,939 p=1 instances. All checks passed with seed 370214. The finite block oracle uses identity colors and is not evidence for the large-instance perfect-hash implementation or an asymptotic complexity bound.
