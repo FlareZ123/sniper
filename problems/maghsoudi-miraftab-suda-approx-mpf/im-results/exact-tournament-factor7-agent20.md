@@ -220,6 +220,37 @@ The checker was replayed against the same n8 mask catalogue to reproduce the **i
 
 The search is a **complete finite computational proof**, conditional only on correct execution of the published finite integer algorithms and graph atlas; it is **not a Lean-kernel-checked universal finite exclusion**. In the exact zero-error tournament factor problem, therefore, **the only orders \(1\le n\le10\) admitting such a factorization are n=1 (trivial) and n=7 (the previously Lean-checked example)**. The existence question for n>=11 is not settled by these tests.
 
+## Order-eleven tree-factor exclusion: four Lean-checked dual certificates
+
+**Theorem.** No eleven-vertex tournament T has an exact factorization \(T=BC\) in which B or C is the adjacency matrix of a tree. More generally, neither factor can be a forest: the all-order forest theorem above already forces such a forest to be a spanning tree when n=11. This is a complete **restricted-factor theorem**, not an impossibility proof for arbitrary eleven-vertex factors.
+
+**Reduction to four graphs.** The exhaustive generator [check_tree11_duals20.py](../sims/check_tree11_duals20.py) uses the complete NetworkX catalogue of all **235 unlabelled eleven-vertex trees**, and forms each literal integer adjacency matrix B. An exact factor requires B to have real nullity at most one, from the all-order kernel identity. Because an odd-order tree is bipartite, its adjacency spectrum has symmetric positive and negative eigenvalues and thus nullity at least one; hence its nullity must be exactly one. For a nonzero exact-rational nullvector v the same identity additionally demands
+\[
+  \left(\sum_{i=1}^{11}v_i\right)^2=\sum_{i=1}^{11}v_i^2. \tag{K}
+\]
+Exact SymPy rational linear algebra on the 235 complete isomorphism representatives gives **exactly four** trees satisfying both conditions, with catalogue indices 57, 140, 147, and 162 (zero based). All others fail a necessary analytic identity before any second factor is considered.
+
+**Short exact contradictions for all four survivors.** Encode the undirected graph B by its 55 upper-triangular edges in row-major order. For each of the four survivors, the following dual bitmask selects a set S of off-diagonal anticommutator equations, indexed by the same upper-triangular edge convention:
+
+| Tree catalogue index | Decimal B edge mask | Decimal dual equation mask | Number of selected equations |
+|---|---:|---:|---:|
+| 57 | 4544281692341777 | 17601065822376 | 13 |
+| 140 | 738888994264609 | 2427722968601765 | 15 |
+| 147 | 4538801179858593 | 1168777422848 | 7 |
+| 162 | 18055080440239377 | 1407413894816256 | 11 |
+
+All four selected equation sets have **odd** cardinality. For every candidate binary undirected C whose edge set avoids B, the literal GF(2) sum of their left-hand sides
+\[
+ \bigoplus_{\{i,j\}\in S}
+  \left(\sum_{k\ne i,j}
+       B_{ik} C_{kj}+ B_{jk} C_{ki}\right)
+\]
+is **identically zero**, because each available C-edge variable appears an even number of times in the sum. But each original anticommutator equation must equal 1, so the parity of the selected right-hand sides is \(|S|\equiv1\pmod2\). Thus every survivor yields the impossible equality 0=1 in GF(2). This conclusion applies a fortiori to integer-exact tournament products.
+
+The complete [Tree11Dual20.lean](../sims/Tree11Dual20.lean) encodes the **literal coefficient row for every unordered vertex pair**, the B-edges prohibited for C, the exact selected-row XOR, and the odd selection parity. All four dual-cancellation theorems pass Lean 4.36.0-rc2 with \`--trust=0 -DwarningAsError=true\`, using \`by decide\`, no admitted axioms. The finite **235-tree completeness and four-survivor filter** are performed by the separately reproducible Python/NetworkX/SymPy checker, not by Lean. Accordingly, the combined proof is a rigorous finite catalogue plus four kernel-certified arithmetic contradictions, with a precise separation between its analytic reduction, exhaustive catalogue, and formal certificate.
+
+In any hypothetical exact tournament factorization on eleven vertices, **both factors therefore contain at least one cycle and have no isolated vertices** (the latter also follows by deleting an isolated vertex and using the complete n=10 exclusion). Each factor also has an even number of edges by the mixed-triangle involution, and consequently has at least **12 edges**. No exact order-eleven factorization is claimed either way; the unrestricted n=11 existence decision remains open within this dossier.
+
 ## Full seven-vertex classification and extension obstruction
 
 A second exact finite census, [exact_tournament7_census20.cpp](../sims/exact_tournament7_census20.cpp), enumerates all \(2^{21}=2,097,152\) labelled B graphs at n=7, solves their full residual linear systems over GF(2), enumerates **every** binary C candidate in the resulting affine solution spaces, and tests the unreduced **integer** pair equations (*). It obtains:
