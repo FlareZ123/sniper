@@ -39,11 +39,18 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 - Search for a reduction to the two-detour / two-cummerbund conjectures, but preserve the distinction between the three intersection problems.
 - Formalize finite exchange configurations and their exhaustive combinatorics in Lean where useful; do not confuse a finite configuration certificate with the graph-theoretic Menger and maximality bridges.
 
-## Seven-site obstruction to the ordinary exchange partition
+## Seven-site exchange audit: three extreme obstruction orbits
 
-A seven-site pattern shows that the small-site proof's *ordinary* partition (each doubled edge as a separate part, all singles in one part) does not supply the disjoint-track exchange. Take red order `0123456` and blue order `0125634`. The doubled edges are `01, 12, 34, 56`; the disjoint opposite-single pairs are `(06,25)`, `(23,04)`, `(45,36)`. For each pair, one required Hamilton path in each endpoint pairing is impossible. The complete path counts are in `im-results/ordinary-partition-obstruction-agent55.md`; a Python checker is at `sims/ordinary_partition_obstruction_agent55.py`, and the six impossible-path claims plus three no-decomposition statements are kernel-checked in `formal/SevenSitePathsAgent55.lean` (Lean core, only `propext`).
+Fix red order `0123456`. Exhaustive enumeration of the 360 unoriented blue cyclic orders finds 21 orders for which no disjoint opposite-single pair admits the second (two complementary Hamilton paths) exchange. They form three dihedral orbits, represented by `0125634`, `0126453`, and `0132465`. The reproducible classifier is `sims/classify_no_decomp_seven_site_agent55.py`; exact path checks are independently kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
-The six singles form one alternating 6-cycle. A subset can be switched independently while preserving degree two at every site only if its red and blue incidences balance at every site; the six edge-selection bits are therefore all equal. The only balanced subsets are empty and full, kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean` (only `propext` and `Quot.sound` axioms). Hence no finer degree-preserving switch partition can split the singles. This rules out the ordinary independently-switchable partition scheme for this pattern, not the graph conjecture or other possible exchange mechanisms.
+All three extreme orbits can be eliminated:
+- For `0125634`, the six singles form an alternating 6-cycle of weight `2c-8`, because there are four common unit edges in each of the red and blue cycles. Since every cycle in the augmented graph has weight at most c, `c<=8`. But a k-connected graph has a cycle of length at least k+1, so for k=8 this is impossible.
+- For `0126453`, the singles split into two independently switchable alternating 4-cycles: red `06,23` / blue `03,26`, and red `34,56` / blue `35,46`. Every opposite pair within each part shares a site.
+- For `0132465`, the corresponding parts are red `06,45` / blue `05,46`, and red `12,34` / blue `13,24`; again every opposite pair within each part shares a site.
+
+For the latter two, all four choices of one side from each part yield Hamilton cycles. The standard occupied-track argument then guarantees a part with occupied tracks on both sides, so the shared-site exchange applies. The alternating-switch rigidity for the first orbit is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`; the impossible Hamilton paths and three no-decomposition cases are checked in `formal/SevenSitePathsAgent55.lean`.
+
+This is a genuine extension of the small-site exchange analysis, but not a proof of k=8. Another 112 orders have at least one disjoint pair for which the two-path exchange works and at least one pair for which it does not; the shortest connector may select a failing pair. Those mixed cases remain unresolved and require a partition/minimal-connector argument.
 
 ## Current assessment
 
