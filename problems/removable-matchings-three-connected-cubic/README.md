@@ -1,0 +1,80 @@
+# Chu–Fujita Problem 5.1 — removable matchings in 3-connected cubic graphs
+
+**Status:** Open for research. No proof or counterexample is claimed here.
+
+## Exact original question
+
+Chu and Fujita, *Removable matchings in cubic graphs*, arXiv:2612.16664v1, submitted 10 December 2026, Problem 5.1:
+
+> Does every 3-connected cubic graph of order n >= 10 have a removable matching of size floor(7n/16 + 1/2)?
+
+A matching M is removable when G-M is 2-connected. The source assumes finite, simple, undirected graphs.
+
+- [Original arXiv paper](https://arxiv.org/abs/2612.16664), especially Proposition 3.4 and Problem 5.1.
+- [PDF, Problem 5.1 and Problem 5.2](https://arxiv.cnoctave.top/pdf/2612.16664#page=13).
+- [Earlier source of the spanning-tree conjecture](https://tgt.ynu.ac.jp/ozeki/2018GOVW.pdf), Conjecture 3.4, pp. 5–8.
+
+## Equivalent spanning-tree formulation
+
+For a connected cubic graph G of order n and an edge f, let ell_f be the minimum number of leaves in a spanning tree containing f. Chu–Fujita Proposition 3.4 proves that, if f lies on no Hamilton cycle, the largest removable matching avoiding f has size
+
+```
+n/2 + 1 - ell_f.
+```
+
+If f lies on a Hamilton cycle, the largest such matching has size n/2. Thus Problem 5.1 is equivalent to the Goedgebeur–Ozeki–Van Cleemput–Wiener conjecture
+
+```
+ml(G) <= ceil(n/16 + 1/2)
+```
+
+for every 3-connected cubic graph G, where ml(G) is the minimum number of leaves in a spanning tree. For even n, the arithmetic conversion is
+`n/2 + 1 - ceil(n/16 + 1/2) = floor(7n/16 + 1/2)`.
+
+## Established context and open-status evidence
+
+1. Chu–Fujita prove that every k-connected cubic graph, k in {1,2}, has a k-removable matching of size at least floor((n+2)/3) avoiding any prescribed edge (Theorem 1.1). This is a general baseline, not the stronger 3-connected target.
+2. Their Proposition 3.4 gives the exact correspondence with prescribed-edge spanning trees above.
+3. Goedgebeur, Ozeki, Van Cleemput, and Wiener (2018) state the 3-connected cubic spanning-tree bound as Conjecture 3.4. They give a sharpness family: for n=16k+8 (k>=2), there are 3-connected cubic graphs with ml(G)=k+1=ceil(n/16+1/2).
+4. The 2018 paper reports exhaustive generation and checks: all 3-connected cubic graphs through order 32 satisfy the conjecture; all non-traceable examples in that range have exactly three leaves in a minimum-leaf spanning tree. The smallest non-traceable 3-connected cubic graph has order 28. These are literature-reported computations, not a new computation here.
+5. The same paper proves only ml(G)<=13n/85 for all 2-connected cubic graphs, weaker asymptotically than the 3-connected conjecture.
+6. Chu–Fujita explicitly restate the removable-matching version as Problem 5.1 and leave it open. Their adjacent Problem 5.2 asks only for an asymptotic improvement over n/3 and is implied by Problem 5.1 if the latter holds.
+
+No complete solution count is claimed.
+
+## Exact cut formulation (derived reduction)
+
+For a matching M in a cubic graph G, H=G-M has minimum degree at least two. Chu–Fujita Lemma 2.3 proves that a connected loopless subcubic graph of order at least three is 2-connected iff it is bridgeless. A graph is connected and bridgeless iff every nontrivial edge cut has at least two edges. Hence
+
+```
+M is removable
+iff |M intersect delta_G(X)| <= |delta_G(X)| - 2
+   for every nonempty proper X subset V(G).
+```
+
+This gives an exact 0–1 optimization model:
+
+- x_e in {0,1} for each edge;
+- x_e+x_f<=1 for every pair of incident edges e,f;
+- sum_{e in delta(X)} x_e <= |delta(X)|-2 for every nonempty proper vertex set X;
+- maximize sum_e x_e.
+
+For 3-connected cubic G, every nontrivial edge cut has size at least three, so the right-hand sides are nonnegative. The cut system captures both failure modes: a zero residual cut disconnects G-M, while a one-edge residual cut makes a bridge. This is a precise reformulation, not a proof of the required objective bound.
+
+## Research direction
+
+The main obstruction is not finding a large matching; it is finding one whose complement satisfies every cut constraint simultaneously. Investigate the structure of tight edge cuts in 3-connected cubic graphs and whether the cut system admits a laminar reduction or a decomposition/dynamic-programming argument with a 7/16 objective guarantee.
+
+Immediate tasks:
+- derive a useful structural decomposition of the tight-cut family, retaining exact matching compatibility at interfaces;
+- test exchange arguments on 3-edge cuts and larger cuts, not only individual matching augmentations;
+- seek a weighted/distributional matching theorem whose support consists entirely of removable matchings;
+- keep finite computations separate from a universal proof.
+
+## Status classification
+
+- Original question: open in the cited source.
+- Exact formulation and equivalence: established in the cited paper.
+- Cut-constraint model: elementary derivation from Lemma 2.3; no novelty claim.
+- Complete proof/disproof: none.
+- Lean formalization: not yet attempted.
