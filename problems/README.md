@@ -358,7 +358,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [PSD fixed propagation time one / fast-join conjecture](psd-fast-join-conjecture/README.md) | Open for research | general case open |
 | [Pyramid-free target pebbling number](pyramid-free-target-pebbling-number/README.md) | Open for research | Analytic partial; block graphs, universal split graphs, threshold-block trees solved |
 | [Pythapotent HL pairs — Question 2 (degree 10)](pythapotent-hl-pairs/README.md) | Open for research | h=10 unresolved |
-| [q-super Catalan Narayana log-concavity](super-catalan-narayana-log-concavity/README.md) | Open for research | Analytic partial theorem; review and priority pending |
+| [q-super Catalan Narayana log-concavity](super-catalan-narayana-log-concavity/README.md) | Open for research | Full first interior index and reflection for all parameters; unbalanced regime; general case open; review pending |
 | [Quadratic symmetric-modulus Schatten constants](quadratic-symmetric-modulus-constants/README.md) | Open for research | Substantial partial candidate; exact constant-one phase and operator endpoints n=2 and n&gt;=4 |
 | [Quandle orbit-series recognition](quandle-orbit-series-recognition/README.md) | Open for research | Analytic partial: all class-two, prime-order/squarefree, index-p flags and new higher-class families |
 | [Quaternary extremal square-free words](quaternary-extremal-squarefree/README.md) | Open for research | exact finite exclusion through 103 |
