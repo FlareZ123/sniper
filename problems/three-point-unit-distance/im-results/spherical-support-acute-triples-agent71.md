@@ -37,6 +37,26 @@ The theorem treats triples whose three vertices lie on one fixed sphere of any r
 
 The radius-1/2 case is compatible with the earlier cospherical construction in Agent32's restricted-bounds-agent32.md; that construction's superquadratic minimum-enclosing-diameter count uses an additional cluster of points off the sphere. Agent116's cospherical-mass-pruning-agent116.md is a different aggregate source-pair energy argument. This note makes no claim to replace either result. The arbitrary-radius pair-to-plane multiplicity bound and the separate antipodal-pair accounting are the companion statements established here.
 
+## Exact extremal subcase when the support radius equals the circle radius
+
+There is a sharper exact reduction in the exceptional case R=1/2. Let M(n) be the maximum possible number of diameter-one circles containing three points of P, over n-point sets P on S(O,1/2) with no four points on any diameter-one circle. Let t_3(k) denote the maximum number of lines containing exactly three points among k distinct points in the real projective plane, subject to no four collinear.
+
+Every diameter-one circle through three points of S(O,1/2) is a great circle: its plane section of the support sphere has radius 1/2 exactly when the plane passes through O. The quotient map S^2 -> RP^2 identifies antipodes, and great circles correspond exactly to projective lines. Thus P becomes a projective multiset in which each point has multiplicity one or two. There can be at most one point of multiplicity two, since two distinct antipodal pairs lie on the same great circle and would give four points on it.
+
+If there is no double point, the projective image is an n-point set with no four collinear, and the number of rich great circles is at most t_3(n). If there is one double point p, the remaining n-2 projective points form a set Q with no four collinear. No line through p can contain two points of Q, since its great circle would then contain the antipodal pair and two more points. Hence the n-2 lines pq (q in Q) are distinct rich lines of multiplicity exactly three. All other rich lines are 3-rich lines of Q, at most t_3(n-2). This proves
+`M(n) <= max(t_3(n), t_3(n-2)+n-2)`.
+
+Both alternatives are attainable. For the first, lift an extremal orchard configuration of n projective points to one representative on S^2 per projective point. For the second, take an extremal orchard configuration Q of n-2 projective points and choose p outside the finite union of all lines determined by pairs of Q. Give p multiplicity two (the antipodal pair) and every point of Q multiplicity one. No line has total multiplicity four, and the number of rich lines is exactly t_3(n-2)+n-2. Therefore the exact identity is
+`M(n)=max(t_3(n), t_3(n-2)+n-2)`.
+
+Green and Tao proved that for all sufficiently large k,
+`t_3(k)=floor(k(k-3)/6)+1`
+([On sets defining few ordinary lines](https://doi.org/10.1007/s00454-013-9518-9), Discrete & Computational Geometry 50 (2013), 409-468; see also [arXiv:1208.4714](https://arxiv.org/abs/1208.4714)). For sufficiently large n, the second term dominates, giving the explicit extremal value
+`M(n)=floor((n^2-n+4)/6)`.
+In particular, this support-sphere subproblem has the sharp asymptotic `n^2/6+O(n)`. The formula in terms of t_3 is exact for every n, including the small sporadic orchard exceptions.
+
+This is a reduction to the classical orchard problem plus a single possible doubled projective point; it is not a solution of the unrestricted three-dimensional problem.
+
 ## Formal verification
 
 No Lean formalization is claimed. The substantive step is the Euclidean classification of planes through a line at prescribed distance from a point; the remainder is a finite pair-incidence count. The local Lean archive available in this invocation contains the Lean core/Std distribution but no Mathlib Euclidean geometry library, so a purported kernel formalization of the geometric step would not be justified by the available dependencies.
