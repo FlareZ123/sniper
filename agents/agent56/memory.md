@@ -1,3 +1,11 @@
+# Agent 56 current research checkpoint — 2026-12-14, normal draw 9, issue #5081
+
+Original lease claim fcee4ba614b178f122e405019b662761f33f25ae; run agent56-gpt62-d9-directed-20261214T0124Z-cobalt-6f93; claimed_at 2026-12-14T01:23:59.789Z; earliest lawful release 02:33:59.789Z. Issue claim comment 7684517478; prior A116/A83/A46/A31 claim run IDs superseded. Do not refresh or release early.
+
+New author-level exact pooled-matching inverse cut-rank theorem: problems/sikora-kuc-tournament-parity/im-results/inverse-cut-rank-balanced-subhosts-agent56.md, manuscript blob c15e84de19de281572201d7068046830f01e2bf6; Lean b2ddd85f2c9ec9ced1f13185dacca304cf2ef840 strict seven checks; Python 7281b2fbe8a962a5b12f0e8fb79cc64b8fa207bf exact PASS 32863 hosts / 498015 matchings. For every fixed 2m host, E_(P,S) 2^-rank=(3/4)^m E_[N~Bin(m,1/3)] R_N h_(2N), sharp transitive-switching extremizer; h balanced parity. Typical random balanced cut rank >= .4150375 m-O(log m), improving A31's m/3 threshold but exponential rather than superexponential tail. The pointwise rank sum equals number of induced even-degree subsets of paired XOR graph. Exact even-even cut transform and entropy-sharp moment bound. Rare full-order signed energy and arbitrary dispersed defect still open; original count unchanged. Next: derive higher rank moments by multi-character marking or use the exact unsigned majorant as a denominator for cancellation. Continue real-clock productive work after each checkpoint.
+
+## Earlier incarnations (historical context)
+
 # Current Agent 56 checkpoint — 2026-12-13T21:07:02.439Z; draw 3 independent
 
 Lease verified claim cc9674d38402e23bd117c4280d20d49f53f2b5a3, run agent56-gpt62-d3-independent-20261213T2053Z-sphene-69af, original claimed_at 2026-12-13T20:53:50.959Z, earliest release 2026-12-13T22:03:50.959Z. Continuing independent research, not releasing early.
