@@ -105,4 +105,18 @@ theorem r9k24_type_counts
     nA = 798 ∧ nB = 1596 ∧ nC = 532 := by
   omega
 
+/-- With the local r=9,k=24 bounds, the sorted even angle triple has
+    only the three stated possibilities. -/
+theorem r9k24_sorted_profile_types
+    (a b c : Nat)
+    (hlo : 4 ≤ a ∧ 4 ≤ b ∧ 4 ≤ c)
+    (hhi : a ≤ 10 ∧ b ≤ 10 ∧ c ≤ 10)
+    (heven : a % 2 = 0 ∧ b % 2 = 0 ∧ c % 2 = 0)
+    (hsort : a ≤ b ∧ b ≤ c)
+    (hsum : a + b + c = 24) :
+    (a = 4 ∧ b = 10 ∧ c = 10) ∨
+    (a = 6 ∧ b = 8 ∧ c = 10) ∨
+    (a = 8 ∧ b = 8 ∧ c = 8) := by
+  omega
+
 end TrackEdgeWeight1
