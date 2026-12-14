@@ -31,9 +31,9 @@ def build(L):
                 edges.add(tuple(sorted((vertex(row, i, a), vertex(row, i + 1, b)))))
 
     # One cross-edge at the first end; a three-edge crossbar at the last end.
-    edges.add(tuple(sorted((vertex(0, 0, 0), vertex(1, 0, 0))))
+    edges.add(tuple(sorted((vertex(0, 0, 0), vertex(1, 0, 0)))))
     for a, b in zip((3, 4, 5), (3, 4, 5)):
-        edges.add(tuple(sorted((vertex(0, L - 1, a), vertex(1, L - 1, b))))
+        edges.add(tuple(sorted((vertex(0, L - 1, a), vertex(1, L - 1, b)))))
     return edges, vertex
 
 
