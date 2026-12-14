@@ -1,0 +1,66 @@
+'CliqueReciprocityDirector.reverse_error_identity' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.clean_degree_even' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.parity_nonzero' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.reverse_error_witness' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.pair_count_bound' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.absolute_count_bound' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.missing_count_bound' depends on axioms: [propext, Quot.sound]
+'CliqueReciprocityDirector.missing_defect' depends on axioms: [propext, Quot.sound]
+'CliqueCover128.global_reverse_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCover128.reverse_sum' depends on axioms: [propext, Quot.sound]
+'CliqueCover128.clean_diagonal_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCover128.absolute_error_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCover128.bounded_multiplicity_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCover128.no_reciprocal_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.core_incidence_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.core_incidence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.core_incidence_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.core_weight_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.large_branch_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.small_branch_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.short_branch_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.total_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueCore128.structural_branch_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSupport128.row_degree_defect' depends on axioms: [propext, Quot.sound]
+'CliqueSupport128.clean_B_degrees_equal' depends on axioms: [propext, Quot.sound]
+'CliqueSupport128.row_support_dominates' depends on axioms: [propext, Quot.sound]
+'CliqueSupport128.domination_product_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSupport128.defect_row_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSupport128.defect_support_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSupport128.high_B_core_support_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSupport128.degree_defect_sum' depends on axioms: [propext, Quot.sound]
+'CliqueSupport128.defect_set_neighbor' depends on axioms: [propext, Quot.sound]
+'CliqueSupport128.defect_set_dominates' depends on axioms: [propext, Quot.sound]
+'CliqueSupport128.clean_internal_degree_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.sandwich_reassociate' depends on axioms: [propext, Quot.sound]
+'CliqueBlock128.target_sandwich' depends on axioms: [propext, Quot.sound]
+'CliqueBlock128.clean_error_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.block_sandwich_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.border_square_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.block_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.total_C_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.total_degree_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.partition_internal_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.dirty_vertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.full_degree_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueBlock128.full_total_degree_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliqueBipartiteObstruction128.pure_bipartite_has_error_incident_to_side {V : Type} [DecidableEq V] (us ts : List V)
+  (B C : V → V → Int) (u a : V) (nd : (us ++ ts).Nodup) (hu : u ∈ us) (ha : a ∈ ts) (symB : ∀ (i j : V), B i j = B j i)
+  (symC : ∀ (i j : V), C i j = C j i) (diagC : ∀ (i : V), C i i = 0)
+  (zeroUU : ∀ (i : V), i ∈ us → ∀ (j : V), j ∈ us → B i j = 0)
+  (zeroTT : ∀ (i : V), i ∈ ts → ∀ (j : V), j ∈ ts → B i j = 0) :
+  ∃ i,
+    i ∈ us ∧
+      ∃ j,
+        j ∈ us ++ ts ∧
+          (CliqueReciprocityDirector.err (us ++ ts) B C i j ≠ 0 ∨ CliqueReciprocityDirector.err (us ++ ts) B C j i ≠ 0)
+'CliqueBipartiteObstruction128.row_constant_target_forces_zero' depends on axioms: [propext, Quot.sound]
+'CliqueBipartiteObstruction128.pure_bipartite_factor_impossible' depends on axioms: [propext, Quot.sound]
+'CliqueBipartiteObstruction128.pure_bipartite_has_error_incident_to_side' depends on axioms: [propext, Quot.sound]
+CliqueBipartiteObstruction128.clean_independent_side_forces_core_edge {V : Type} [DecidableEq V] (us ts : List V)
+  (B C : V → V → Int) (u a : V) (nd : (us ++ ts).Nodup) (hu : u ∈ us) (ha : a ∈ ts) (symB : ∀ (i j : V), B i j = B j i)
+  (symC : ∀ (i j : V), C i j = C j i) (diagB : ∀ (i : V), B i i = 0) (diagC : ∀ (i : V), C i i = 0)
+  (zeroUU : ∀ (i : V), i ∈ us → ∀ (j : V), j ∈ us → B i j = 0)
+  (clean : ∀ (i : V), i ∈ us → CliqueSupport128.CleanAt (us ++ ts) B C i) :
+  ∃ i, i ∈ ts ∧ ∃ j, j ∈ ts ∧ i ≠ j ∧ B i j ≠ 0
+'CliqueBipartiteObstruction128.clean_independent_side_forces_core_edge' depends on axioms: [propext, Quot.sound]

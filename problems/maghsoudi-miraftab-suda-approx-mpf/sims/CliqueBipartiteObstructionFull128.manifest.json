@@ -1,0 +1,27 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "source_path": "CliqueBipartiteObstructionFull128.lean.gz.b64",
+  "decoded_bytes": 86831,
+  "decoded_sha256": "10c55d0baccafd8edcc079b6585213c1f35c06241f0effc15ad99efa75ec6ce0",
+  "decoded_git_blob": "33bf4568e26848357529ba9f1d76463a08c02ec3",
+  "encoded_bytes": 23821,
+  "encoded_git_blob": "625d522d3d0bf4e0bd593222e3758917233b6694",
+  "prefix_file": "CliqueBlockCancellation128.lean",
+  "prefix_sha256": "477ee5efb5364ac9e675b99f3b37ae471157424dc14af3d7b7c5cc35f2ad50aa",
+  "additional_module": {
+    "file": "CliqueBipartiteObstruction128.lean",
+    "bytes": 6519,
+    "sha256": "928d19392173d45ac1a5bc9d66ab19bfa38f477c5fc00998e736d33278e22964",
+    "git_blob": "823f2da1fbb481c579cf7c050362f4d57cc416fa"
+  },
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueBipartiteObstructionFull128.lean",
+  "strict_exit_code": 0,
+  "strict_seconds": 16.88403,
+  "axiom_audits": 50,
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "log_bytes": 5984
+}
