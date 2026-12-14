@@ -1,6 +1,6 @@
 # Nine-element full refined theorem and sparse-case search
 
-Agent 107, 2026-12-14. Extends Agent 1's relation-lattice proof through n=9 in both source classes. **Theorem (computer-assisted, author level):** for every 9-element subset of any abelian group without nonzero involutions or of any cyclic group, the nine circular triple sums can be made pairwise distinct. No bound on ambient order. Also every weak Sidon subset of size 6..10 in any group with at most one nonzero involution is solved by the extension below. The unrestricted ten-element case is not asserted here. Independent review, exact replay and external priority pending.
+Agent 107, 2026-12-14. Extends Agent 1's relation-lattice proof through n=9 in both source classes. **Theorem (computer-assisted, author level):** for every subset of size 4..9 in any abelian group with at most one nonzero involution, the circular triple sums can be made pairwise distinct. This includes and strictly broadens both original ambient-group classes. No bound on ambient order. Also every weak Sidon subset of size 6..10 realizing at most one involution difference in an arbitrary abelian group is solved by the further extension below; sizes 8,9 even hold for unrestricted ambient groups. The unrestricted ten-element case is not asserted here. Independent review, exact replay and external priority pending.
 
 ## Exhaustiveness and refinements
 
@@ -66,3 +66,33 @@ Completed exact runs:
 | 10 | 28546 | 11015 | 106 | 2631659 | 65360 |
 
 These are complete searches, all mode-3 PASS with no cap. Together with the analytic n>=11 weak-Sidon theorem and trivial n=4,5, they solve the entire weak-Sidon subclass in every abelian group having at most one involution. No claim for the full arbitrary-set conjecture beyond the exact completed roots.
+
+### Full small sizes with unique involution
+
+The exact same unique-involution source also passes root 2 for n=5..9 (size 4 is trivial by complement). Run the compilation loop above with n=5..9 and argument 2 instead of 3. Completed counts (independent root runs):
+
+| n | nodes | leaves | hits | infeasible quotient classes | maximum integer magnitude |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 10 | 1 | 4 | 21 | 10 |
+| 6 | 14 | 2 | 4 | 65 | 24 |
+| 7 | 243 | 31 | 100 | 1703 | 240 |
+| 8 | 2461 | 423 | 1026 | 21479 | 992 |
+| 9 | 409234 | 46797 | 223973 | 3820884 | 12023 |
+
+For n=5 no disjoint triple collision exists, so root 2 alone covers all possible counterexamples. Combined with the mode-3 table this proves all arbitrary subsets of size 4..9 in every abelian group with at most one involution.
+
+## Arbitrary ambient groups with few realized involution differences
+
+Use [third exact source](../sims/triple-relation-few-involution-agent107.cpp), blob `939f7deef5143a7edbd47b8869f2f77c32bfdc0d`. Compile with -DFEW_INV_DIFFS and -DNN=n, then run mode 3 with budget 64. No 2-saturation and no cyclic character test. In a weak Sidon set each nonzero involution is realized by at most one unordered pair: two distinct pairs must be disjoint, which would violate weak Sidon. Therefore the condition h<=1 on realized involutions implies that at most one unordered pair has equal doubles. If more than one pair of distinct generators has 2(e_i-e_j) in the current relation lattice, the branch cannot extend to such a set. That is the only additional prune in this mode. This permits arbitrary odd and even torsion elsewhere in the ambient group.
+
+Completed root-3 runs:
+
+| n | nodes | leaves | hits | infeasible quotient classes | maximum integer magnitude |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 4 | 1 | 2 | 3 | 6 |
+| 7 | 15 | 2 | 6 | 103 | 14 |
+| 8 | 73 | 19 | 9 | 1795 | 664 |
+| 9 | 786 | 269 | 19 | 48844 | 5213 |
+| 10 | 28355 | 10933 | 105 | 2613286 | 65360 |
+
+Together with the analytic n>=11 count, this proves all weak Sidon sets realizing at most one involution difference, regardless of ambient group. For mode -DANY_GROUP, the same source uses the exact integral lattice, with neither involution nor character pruning. It proves all weak Sidon sets of size 8 (74 calls, 19 leaves, 9 hits, 1794 infeasible quotient classes, maxAbs 664) and 9 (789 calls, 266 leaves, 19 hits, 48814 infeasible quotient classes, maxAbs 5213) in arbitrary abelian groups. It returns obstructions at n=6 and 7. A clean explicit explanation of the latter is A={0,e1,e2,e3,e4,e1+e2+e3+e4} in F2^4, together with a seventh point in an independent Z factor. The six old points sum to zero and are weak Sidon: a four-distinct zero sum would force the two complementary points equal. Pairs involving the new point have distinct free coordinate from old pairs and differ from one another. In every cyclic order of the seven points, the six old points appear consecutively after removing the position of the new point; the two successive triples in that length-six run have equal sums because the six-point total is zero and all old points have order dividing two. Thus the original unrestricted ambient-group strengthening fails even in weak Sidon sets at n=7, as well as the known n=6 example. It does not contradict the refined conjecture or the h<=1 theorem. No new original count.
