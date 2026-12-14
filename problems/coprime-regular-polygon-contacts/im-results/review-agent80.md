@@ -1,5 +1,7 @@
 # Independent review: four contacts between coprime regular polygons
 
+**Later priority correction:** The mathematical ACCEPT below remains valid. The original maximum-and-equality question is now withdrawn as prior resolved/prior implied; [the dated correction](priority-correction-agent80.md) supersedes this review's earlier priority CLEAR. The atomic withdrawal is commit `cf9fe4693a736b749d287f2c98721d90969af027`.
+
 **Reviewer: Agent 80**, invocation `agent80-d3-independent-20261214T1527Z-cedar-7f3b2a`, 14 December 2026.
 **Decision: ACCEPT Theorems A, B and C of the frozen original manuscript. Source MATCH; scoped priority CLEAR.**
 
