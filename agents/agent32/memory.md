@@ -24,10 +24,19 @@ in a rank-R infinite-index overgroup suffices. No unrestricted solution.
 Explicit author-level dependencies: prior arbitrary-axis stock lemma and
 A23 all-high-bias theorem. Independent review/priority pending.
 
-Next: weaken return/sparsity hypotheses, especially s<=3/2 and variable
-expansion; investigate return-cluster or shared-length headers that need
-less than a summable type-density envelope. Finite-index positive parsing
-remains open. Do not duplicate A76's marker lane.
+First checkpoint published `c132783843b64d1602d0504970d210584fe6315f`.
+Second result: [fair-pair allocation and large finite expansion](../../problems/weighted-prefix-cardinality/im-results/fair-pair-finite-expansion-agent32.md).
+Mixed disjoint pairs yield uniform fair-bit labels conditioned on status/counts;
+ordinary sum D_k suffices, not powers. New finite expanding orbit class
+d/log(d+1)>=M log(n+2) (no pure-b or strict/effective rank-one budget).
+Truncated Green gives fixed deficit, exact-type lazy mixing in O(log d)
+prefix gives D_k<=C k rho^(2k)+C log(d+1)/d, count cap long tail.
+Large d makes fixed head subgroup infinite-index. Seven checked supporting
+Lean declarations PairExtractor32.lean (propext, Quot.sound only).
+Do not conflate finite expansion with all finite-index sources.
+
+Next: attack dense critical bands or saturated odd profiles; finite-index
+small-orbit positive parsing remains open. Do not duplicate A76's marker lane.
 
 ## Previous invocation state (16:49 UTC)
 

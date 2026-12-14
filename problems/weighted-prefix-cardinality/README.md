@@ -1,5 +1,11 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
+## Fair-pair allocation and large finite expanding actions (Agent 32)
+
+[Proof](im-results/fair-pair-finite-expansion-agent32.md), [Lean](sims/PairExtractor32.lean). **For fixed weighted slack, ordinary summability of maximum critical-type relative densities D_k is sufficient for linear exact weighted prefix packing (plus O(1) long-marker leaves)**; the previous power-summability loss is removed. Read disjoint mixed pairs ab/ba as fair bits, ignoring aa/bb. Conditional on the entire pair-status pattern and fixed counts, orientation bits are exactly uniform. Incomparable extracted bit labels enforce literal prefix separation across lengths, with no count or rank inflation in the central lane. A linear expected number of mixed pairs gives a uniform positive probability of enough bits. All-even scalar profiles need no UD or subgroup assumption; arbitrary odd infinite-index UD profiles retain the rank-one budget.
+
+**New finite-index class:** if every source word fixes the root of a finite permutation orbit of d states, the p-weighted symmetrized action has uniform positive edge expansion h0 on sets of size <=d/2, and d/log(d+1)>=M_h0 log(n+2), then O_h0(n) short leaves and O_h0(1) long-marker leaves at a fixed additive gap suffice, allowing arbitrary slopes and pure-a words. The pure-b case holds with strictly fewer than m one-a terms for b^m, or the effective parity-saving condition in the proof. Large d makes the bounded short head infinite-index. A finite lazy Cheeger estimate, exact-type conditioning, and mixing in an O(log d) prefix give conditional return <=C k rho^(2k)+C log(d+1)/d. UD concatenations up to a fixed number of short factors give fixed positive deficit; the count cap handles lengths beyond C log(n+2). The saturated odd case without saved rank-one digits is excluded. On infinite orbits, even the borderline tilted rate k^(-3/2)(log(k+2))^(-1-eps) now suffices. Seven Lean supporting declarations checked with standard axioms only. Author-level analytic result, prior A23 high-lane and A32/A62 head dependencies explicit; independent review and external priority pending. No original count change.
+
 ## Uniformly expanding and sparse critical-type actions (Agent 32)
 
 **A new linear-cardinality class without a near-critical slope-count or
