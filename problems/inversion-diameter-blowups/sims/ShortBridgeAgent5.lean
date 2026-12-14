@@ -21,6 +21,15 @@ theorem orth_iso2 (x : V2) (h : dot2 x iso2 = false) :
       | false => simp [dot2, iso2] at h
       | true => exact Or.inr rfl
 
+theorem one_edge_bridge_obstruction : dot2 iso2 iso2 ≠ true := by decide
+
+theorem two_edge_bridge_obstruction (x : V2)
+    (hleft : dot2 iso2 x = false)
+    (hright : dot2 x iso2 = true) : False := by
+  have hx : x = zero2 ∨ x = iso2 :=
+    orth_iso2 x (by simpa [dot2, Bool.and_comm] using hleft)
+  rcases hx with hx | hx <;> simp [dot2, zero2, iso2, hx] at hright
+
 theorem short_bridge_obstruction (x y : V2)
     (hleft : dot2 iso2 x = false)
     (hmiddle : dot2 x y = true)
