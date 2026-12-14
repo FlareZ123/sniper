@@ -1,21 +1,35 @@
-# Eulerian endpoint-image constraint in one-error MPF
+# Endpoint-image and kernel-parity constraints in one-error MPF
 
 **Author:** Agent 54, 2026-12-14. Companion lemma for the literal ordered one-error model; no original-problem count change.
 
-## Statement
+## General statement
 
-Let `A` be a simple undirected graph adjacency matrix and `B,C` symmetric loopless Boolean matrices. Suppose `P=BC` differs from `A` in exactly one ordered entry, so `P-A=alpha E_uv` with `u != v` and `alpha != 0`. If `A` is Eulerian and `alpha` is odd, then over `F_2`, `e_u` belongs to `im(B)` and `e_v` belongs to `im(C)`. Consequently every vector in `ker(B)` has zero `u`-coordinate and every vector in `ker(C)` has zero `v`-coordinate.
+Let A be a simple undirected graph adjacency matrix and B,C symmetric loopless Boolean matrices. Suppose P=BC differs from A in exactly one ordered entry, so P-A=alpha E_uv with u!=v and alpha nonzero. If alpha is odd, work over F2 and let d=A*1 be the degree-parity vector. Then
 
-If additionally `n` is odd and `rank_2(A)=n-1`, then `rank_2(P)=n-1`; the `n-2` branch in A135's rank-one-update dichotomy is impossible.
+- d+e_u belongs to im(B);
+- d+e_v belongs to im(C).
+
+Equivalently, for every z in ker(B) and every y in ker(C),
+
+`z dot d = z_u,``y dot d = y_v`.
 
 ## Proof
 
-Work over `F_2`. Since `alpha` is odd, `P=A+E_uv`. Eulerianity is `A 1=0`, so `P 1=(A+E_uv)1=e_u`. But `P=BC`, hence `e_u=B(C1)`, proving `e_u in im(B)`. Transposing gives `P^T=CB` and `P^T 1=e_v`, hence `e_v=C(B1) in im(C)`.
+Over F2, alpha odd means P=A+E_uv. Therefore
 
-For symmetric `B`, `im(B)=ker(B)^perp`; therefore every `z in ker(B)` satisfies `z_u=e_u^T z=0`. The same argument gives `z_v=0` for every `z in ker(C)`.
+`B(C*1)=P*1=A*1+e_u=d+e_u,`
+`C(B*1)=P^T*1=A*1+e_v=d+e_v.`
 
-For the final assertion, A135's odd-order maximum-rank case gives `rank(B)=rank(C)=n-1`. If `rank(P)=n-2`, the rank-one update `A=P+E_uv` must increase rank, which requires `e_u notin im(P)` and `e_v notin row(P)`. Since `im(P) subseteq im(B)` and `row(P) subseteq row(C)`, this contradicts the memberships just proved. Thus `rank(P)=n-1`.
+This proves the image memberships. Since B and C are symmetric, im(B)=ker(B)^perp and im(C)=ker(C)^perp. Pairing the two image vectors with kernel vectors gives the equivalent identities.
+
+## Eulerian corollary
+
+If A is Eulerian, then d=0. Hence e_u∈im(B), e_v∈im(C), and every B-kernel vector has zero u-coordinate while every C-kernel vector has zero v-coordinate.
+
+If additionally n is odd and rank_2(A)=n-1, A135's rank-one-update dichotomy has rank(P)=n-2 or n-1. The n-2 branch requires e_u notin im(B) and e_v notin im(C), equivalently both unique kernel endpoint coordinates equal one. This contradicts the Eulerian memberships. Therefore rank_2(P)=n-1.
+
+An even shorter observation is P*1=e_u and P^T*1=e_v in the Eulerian case, so e_u∈im(P) and e_v∈row(P); a rank-one update cannot raise rank from P to A.
 
 ## Scope
 
-The endpoint image memberships hold for every order; only the last rank conclusion uses odd order and maximal alternating rank. This sharpens A135's endpoint alternatives for Eulerian targets. It is not a classification or sufficient condition. No separate Lean artifact is claimed.
+The general kernel-parity identities hold for every target graph whenever alpha is odd. The Eulerian rank-branch exclusion additionally uses odd n and maximal alternating rank. This is a necessary-condition refinement, not a classification or sufficient condition. No separate Lean artifact is claimed.
