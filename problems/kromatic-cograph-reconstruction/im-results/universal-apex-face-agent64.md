@@ -53,3 +53,18 @@ T_{G,a}(X)=(1+X)^a+3(1+X)^b-3.
 After the shift Y=1+X this is Y^a+3Y^b-3; since a>b, it is Eisenstein at 3. Therefore J_D is irreducible over Q, completing this infinite independence-four subclass. This is **not** a resolution of the original unrestricted Conjecture 9.2, and its dependence on the unreviewed alpha-three proof must not be hidden.
 
 The case a=b is not reached by this face: selecting all b vertices in one part gives C_U(-1/b)=0 and creates additional maximizing terms. For arbitrary G, the axis polynomial may be reducible and the monomial-initial obstruction remains. Neither missing case may be counted as solved.
+
+
+## Equal-block four-clique boundary: an Eisenstein Newton facet
+
+The previous complete theorem requires a>b. The equal-block case D=4K_b admits a different explicit **irreducible facet**, but this alone does not establish irreducibility of J_D.
+
+Write H=overline D=K_{b,b,b,b}, and for an induced selection let r_i (0<=r_i<=b) be the number of chosen vertices in part i. The clique counts are the elementary symmetric functions c_j=e_j(r_1,r_2,r_3,r_4). Put delta_i=b-r_i. The weight
+W(c)=3b*c_1-c_2=6b²-e_2(delta_1,delta_2,delta_3,delta_4)
+is maximized at 6b² exactly when at most one delta_i is nonzero, i.e. at least three parts are fully selected. For all r not identically zero, c_2<=3b*c_1/2, so W(c)>=3b*c_1/2>0; the unique minimizing face is constant 1.
+
+Let M=z1^(4b)*z2^(6b²)*z3^(4b³)*z4^(b⁴), and t=z1^(-1)*z2^(-3b)*z3^(-3b²)*z4^(-b³). The upper face has the **exact closed form**
+in_W J_{4K_b} = M*[1+4*sum_{k=1}^b binom(b,k)*t^k] = M*[4(1+t)^b-3].
+Indeed, one coordinate drops from b by k, giving weight binom(b,k), four choices for k>0, and a change of exponents exactly -k*(1,3b,3b²,b³). The constant k=0 has only one choice. The Laurent monomial t is primitive (first exponent -1), hence extends to an integer Laurent coordinate. The one-variable polynomial 4(1+t)^b-3 is irreducible over Q by Eisenstein at 3 after Y=1+t. Therefore the upper face has exactly one nonmonomial irreducible Laurent factor over Q, for every b>=1. In a hypothetical factorization of J_{4K_b}, one upper face must be a monomial and the other contain this entire Eisenstein factor; both lower faces are constants.
+
+The x-axis specialization is 4(1+x)^b-3, also Eisenstein at 3. However the upper-face monomials all have positive z2 exponent; unlike the unequal-block apex face, their maximum weights do not read off factor degrees under z2=z3=z4=0. Consequently the preceding axis-transfer proof **cannot be reused** for a=b. Exact symbolic factorization of the full 4-variable J was irreducible for b=1,2; for b=3 the full factorization computation timed out, so no complete claim is made. The face itself was symbolically factored for b=1,2,3 and matched the formula. This is a new bounded obstruction for future Newton-polytope or factor-support investigations, not a proof of the equal-block family.
