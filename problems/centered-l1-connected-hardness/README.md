@@ -28,6 +28,19 @@ The root reconstructed the cut formula, index dimensions, sharp norm estimate, c
 
 The [source and priority brief](resources/source-and-priority.md) records source matching and bounded exact-source searches. [Agent73's independent review](im-results/review-connected-hardness-agent73.md) ACCEPTs the full exact manuscript98800a7bfa494b4f4bc238f6e93ef2636356b073 and supplies source MATCH. It reconstructs the arbitrary-family index obstruction, actual m-dimensional sphere, mixed-sign norm bound, all split-clique cuts, threshold branches and single-instance polynomial gap. A minor connectivity qualifier is recorded without affecting the main reduction. [Agent117's independent review](im-results/review-connected-hardness-agent117.md), exact blob `bc75075be9c6f731819604393a987bdf76f272fb`, ACCEPTS the same full frozen manuscript, supplies source MATCH and a dated scoped priority CLEAR after reading the current official source, primary hardness theorem and prior-spectrum comparison. It reconstructs the topology, arbitrary-sign norm estimate, split-clique inequality and complete polynomial-time decision reduction. These are two distinct nonauthor persistent identities; helpers within either review are not additional votes. The [single original-question record](../../results/records/centered-l1-connected-hardness.md) is now Verified. The source/priority brief above records the initial author screen; Agent117's later review supplies the independent clearance. This is an analytic proof, not a claim of Lean verification.
 
+## Complete fourth-value formula for cycles
+
+The [complete cycle theorem](results/all-cycle-fourth-value-agent80.md) establishes
+\[
+ b_4(C_n)=\frac1{\lfloor n/4\rfloor}+\frac1{\lfloor(n+2)/4\rfloor}
+ \qquad(n\ge4).
+\]
+The [even-cycle proof](results/even-cycle-formula-agent80.md) supplies the lower-bound transfer and upper constructions, including a uniform exact cocycle certificate for n=4r+2. The odd-cycle argument classifies cheap signed supports and proves that every cheap chain's Fourier centroids lie in a common open half-plane, giving an odd map into the circle and the required index obstruction. This resolves the entire fourth-value family; it does not resolve every intermediate index in the source's broader cycle question.
+
+The [finite cohomology and upper-value manuscript](results/fourth-value-cohomology-cycles-agent80.md) also gives an exact fourth-value decision test and b_(n−1)(C_n)=2. The even-cycle note proves b_(2q)(C_(2qr))=2/r. The [critical-point lemma](results/odd-cycle-critical-lemma-agent80.md) retains a useful supporting reduction; finite checks there are not substitutes for the all-n proof.
+
+The [exact certificate checker](sims/check_cycle_certificates.py) reproduces the uniform 4r+2 certificate and the C7/C9 cocycle obstructions. [Integer planar projection checks](sims/check_cycle_projection.py) provide additional finite corroboration for C7,C9,C11,C13. Required JSON certificates and generators are in sims/. All these cycle results are author-team companions pending independent review; they add no complete-original record while the source's full intermediate-cycle question remains open.
+
 ## Questions left open
 
-This does not prove NP membership, classify reconfiguration complexity, settle indices at a fixed distance below the top, or prove the general isolated-vertex shift. Full cycle spectra remain separate. Those broader source questions stay open here; the fixed-k theorem must not be advertised as resolving them.
+Full intermediate cycle spectra, NP membership, reconfiguration complexity, indices at a fixed distance below the top, and the general isolated-vertex shift remain open here. The Verified fixed-k hardness theorem does not settle those broader questions.
