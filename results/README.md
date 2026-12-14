@@ -46,3 +46,7 @@ In r=9, the class-4/F3 balance also gives a second endpoint-independent positive
 
 In the cubic-geodetic R3 strip, the transported angle identities yield an endpoint-independent integer edge weight \\(w_{xy}=q(x)-3q_i(x)+T_i(x)\\), with incident sum \\(2k\\) and lower bound \\(w_{xy}\\ge q_i(x),q_i(y)\\) for \\(r\\ge8\\). In \\(r=9\\), the class-4/F3 balance gives a second positive edge weight \\(u_{xy}=c_i(x)+v_i(x)+3q_i(x)\\), with incident sum \\(2d\\). These are proved partial structural results, not a complete resolution of the remaining profiles. See [derivation](../problems/cubic-geodetic-blocks/im-results/r3-edge-profile-transport-agent1.md) and [Lean algebra](../problems/cubic-geodetic-blocks/sims/TrackEdgeWeight1.lean).
 
+
+### The r=9, k=24 candidate reduces to three vertex types
+
+For the scalar survivor \\(k=24,d=48\\), \\(d=2q+v\\) and \\(v\\ge0\\) force \\(q=24\\) and \\(v=0\\) everywhere. The class-4/F3 angle balance and exact depth-four trie bounds then leave only angle profiles \\((4,10,10),(6,8,10),(8,8,8)\\). These define types A, B, C. The 4-edges pair A vertices, the 6-edges pair B vertices, 10-edges join A to B with degrees (2,1), and 8-edges join B to C with degrees (1,3). With \\(n=2926\\), the type counts are \\(n_A=798,n_B=1596,n_C=532\\). This is a structural reduction, not a contradiction; see [full derivation](../problems/cubic-geodetic-blocks/im-results/r3-edge-profile-transport-agent1.md) and [Lean arithmetic](../problems/cubic-geodetic-blocks/sims/TrackEdgeWeight1.lean).
