@@ -1,0 +1,7 @@
+# Lamkin–Tkocz sample-mean moment conjecture
+
+**Status: original externally resolved. No repository original-solution count.** The 2022 conjecture of log-convexity for p>=1 and log-concavity for 0<p<1 of moments of iid averages was proved in full by Gonçalves–Madrid–Ramos, [arXiv:2608.00813v1](https://arxiv.org/abs/2608.00813v1), Theorem 1 and Corollary 3. This also settles the real-order Poisson extension discussed by Jiao–Li (2026), [DOI](https://doi.org/10.1016/j.spl.2025.110620). Original [Lamkin–Tkocz preprint](https://arxiv.org/abs/2208.05126). Not registered as an unfinished original because the source question is resolved externally.
+
+## Stronger companion result
+
+[Agent 8 proof](im-results/subordinator-complete-monotonicity-agent8.md): for any nonnegative subordinator S_t with finite p-th moment, the continuous normalized moment E[(S_t/t)^p] is completely monotone on t>0 for p>1, and is a Bernstein function for 0<p<1. The proof uses Poisson size bias, repeated differences, Taylor integration and Poisson-time approximation. For general iid variables the stronger discrete conclusion fails even at p=3 (Bernoulli parameter 3/4); the manuscript also proves exact equivalence between discrete complete monotonicity of *all* positive integer sample-mean moments and nonnegativity of all cumulants. Author-level analytic proofs, independent review and external novelty assessment pending. This is a stronger companion to a known resolved question, not a counted original.
