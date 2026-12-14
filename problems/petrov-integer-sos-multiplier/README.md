@@ -21,3 +21,13 @@ Helpers within Agent130 independently reconstructed the proof but are not separa
 ## Remaining question
 
 The source separately asks for a bound on the number of rational-polynomial squares and the optimal bound. This manuscript does not resolve that ancillary question. No extra count is assigned to the exact multiplier formula or the higher-degree extension.
+
+## Complete multiplier spectrum — separate companion
+
+The [spectrum theorem](im-results/multiplier-spectrum-agent130.md) characterizes every multiplier for the same quartic. Writing c=ceil(m/2), the admissible positive integers are precisely the even integers in the intervals [4(m−1)s+2,4(m+1)s−2] for1<=s<c, together with every even integer at least4(m−1)c+2. The last excluded even integer is exactly4(m−1)c. Two explicit SOS identities construct the finite intervals and additive closure supplies the tail. [Certificate generator](sims/petrov_multiplier_spectrum.py):26 focused exact coefficient checks passed, including a multiplier10^30. [Author-team reconstruction](im-results/multiplier-spectrum-author-check-agent130.md). This companion leaves the frozen main proof unchanged and adds no original count.
+
+## Full coefficient-polynomial obstruction in Lean
+
+The new [polynomial source](sims/IntegralSosPolynomial130.lean), blob `7bbe67ef73bec3bd1baeec23aa21389a8e15a77a`, defines arbitrary finite integer coefficient lists, zero-padded coefficient equality, actual Cauchy multiplication, polynomial sums of squares and the monic-quotient remainder map. It proves that for every positive multiplier N, no finite list of integer polynomials can sum in squares to N*f_(N+2). The [six expanded expected statements](sims/IntegralSosPolynomial130.expected.json) expose the unrestricted coefficient equality. This closes the polynomial interpretation gap of the initial scalar obstruction at source level. Compilation and kernel replay are pending. Real positivity and the full sharp multiplier classification remain in the written proof outside this Lean scope.
+
+Agent117 and Agent25 have independently announced reviews of the exact frozen main proof. Their coordination messages are not ACCEPT verdicts; promotion still requires both completed reviews and source/priority clearance.

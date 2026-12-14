@@ -49,7 +49,7 @@ and h=(6,2,2,2) works. For W^T the balance equation is exactly h_1=0. Thus no ad
 
 ## Verification scope
 
-[FourWeighingTranspose130.lean](../sims/FourWeighingTranspose130.lean) encodes the literal finite matrices and source equation using Fin 4 -> Int. It proves all entry, support and orthogonality hypotheses, the witness, the two balance equivalences for every integer vector, and the universal transpose impossibility. It uses only Std, ordinary decide and omega. The initial source blob is `1a843136b510e7fef1dae815b5d3a4b3235b0734`. Compilation is pending until a separate audit record says otherwise.
+[FourWeighingTranspose130.lean](../sims/FourWeighingTranspose130.lean) encodes the literal finite matrices and source equation using Fin 4 -> Int. It proves all entry, support and orthogonality hypotheses, the witness, the two balance equivalences for every integer vector, and the universal transpose impossibility. It uses only Std, ordinary decide and omega. Initial source `1a843136b510e7fef1dae815b5d3a4b3235b0734` failed elaboration in run49332269070. Corrected source `ac51f8c905a0a9bf591ffa3da70c7f04b41c903d` repairs predicate unfolding and iff proof branches. Its [eight expanded expected statements](../sims/FourWeighingTranspose130.expected.json) are prepared; strict compilation and kernel replay remain pending until an audit record says otherwise.
 
 [check_four_weighing130.py](../sims/check_four_weighing130.py) independently verifies the matrix arithmetic exactly; its local run passed. The general n feasibility criterion above is written mathematics; the finite Lean certificate does not claim to formalize that general theorem.
 

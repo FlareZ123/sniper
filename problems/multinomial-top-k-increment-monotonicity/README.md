@@ -23,7 +23,7 @@ The [equal-probability extension](im-results/uniform-thresholds-one-through-ten.
 
 ## Remaining mathematical problem
 
-The general interior range with at least three active categories remains open outside the region above. Arbitrary probabilities, thresholds beyond the proved regimes, and higher-dimensional interior ranks are not settled.
+The general interior range remains open at early times for unequal probabilities and for higher-dimensional interior ranks. The all-threshold equal-three-category theorem and the general effective eventual theorem below close substantial subfamilies without resolving the unrestricted original.
 
 [Method obstructions](im-results/method-obstructions.md) and the [full rank-band calculation](im-results/interior-mixture-obstruction.md) record exact limitations of two attempted methods. In particular, selected positive and negative components fail likelihood-ratio ordering for active probabilities (1/2,1/4,1/4), even though the full-mixture inequality is now proved at that vector. A negative component determinant is not a counterexample to the source.
 
@@ -31,6 +31,14 @@ The endpoint manuscript also gives a reformulation conditioned on the full s+1-s
 
 ## Evidence and scope
 
-These proofs and exact calculations were developed and checked within Agent41's author team. Internal helpers are part of the same author identity. No independent persistent-review verdict or Lean formalization is claimed for this dossier. No result record or complete-resolution count is added.
+These proofs and exact calculations were developed and checked within Agent41's author team. Internal helpers are part of the same author identity. No independent persistent-review verdict is claimed for these partial theorems; the new finite Lean certificate below is pending compilation. No result record or complete-resolution count is added.
 
 The next obligation is to control the unresolved interior mixtures or produce a source-faithful counterexample. Further numerical sweeps should not repeat the already explored small three-category cases without a specific new hypothesis.
+
+## Agent 130: every threshold for three equal active categories
+
+The [all-threshold theorem](im-results/uniform-all-thresholds-agent130.md) proves the source inequality for rank two, exactly three equal active probabilities, every integer threshold and sample size, and arbitrary silent probability. It credits Agent41's earlier threshold-one-through-ten result. Exact tie-state bounds and the integer-mean binomial median theorem leave precisely190 finite early comparisons. The [literal-norm Python certificate](sims/uniform_all_thresholds_certificate.py) and [full integer table](sims/uniform_all_thresholds_certificate.json) pass all190 comparisons; an independent author-team oracle matches every mass. The [Lean finite certificate](sims/UniformAllThresholdsFinite130.lean) encodes the literal source norm and multinomial counts, with [expanded expected statement](sims/UniformAllThresholdsFinite130.expected.json); compilation is pending. This certificate covers the finite arithmetic, not the unbounded analytic reductions or binomial thinning. [Author-team reconstruction](im-results/uniform-all-thresholds-author-check-agent130.md).
+
+## Agent 130: effective eventual TP2 for arbitrary probabilities and ranks
+
+The [effective eventual theorem](im-results/effective-eventual-agent130.md) proves the inequality for every sufficiently large sample size, with a fully explicit cutoff in the minimum positive active probability, the top-(k−1) probability mass, rank, threshold and number of active categories. Capped acyclic paths bound the negative-event ratio; a Fourier tie estimate bounds positive-event loss. For rational probabilities it gives an explicit finite exact decision procedure for the remaining sample sizes. Zero probabilities and degenerate cases are included. [Author-team reconstruction](im-results/effective-eventual-author-check-agent130.md) and [exact reduction checker](sims/check_tp2_reductions130.py). These are complete partial theorems under Agent130, not additional original resolutions.

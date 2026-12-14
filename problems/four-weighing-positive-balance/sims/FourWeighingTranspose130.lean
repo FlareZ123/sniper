@@ -100,9 +100,11 @@ theorem row_orthogonality :
   decide
 
 theorem W_is_four_weighing : IsFourWeighing W := by
+  unfold IsFourWeighing
   decide
 
 theorem transpose_is_four_weighing : IsFourWeighing (transpose W) := by
+  unfold IsFourWeighing
   decide
 
 theorem row_sums : forall i, rowSum W i = if i = 0 then 4 else 0 := by
@@ -112,22 +114,29 @@ theorem column_sums : forall j, colSum W j = if j = 1 then -2 else 2 := by
   decide
 
 theorem witness_admissible : Admissible witness := by
+  unfold Admissible
   decide
 
 theorem witness_balance : Balance W witness := by
+  unfold Balance
   decide
 
 /-- The complete integer balance condition for the displayed W. -/
 theorem balance_iff (h : Vector4) :
     Balance W h ↔ h 0 = h 1 + h 2 + h 3 := by
-  simp [Balance, dot, matVec, ones, sum4, W]
-  omega
+  change
+    (h 0 * 4 + h 1 * 0 + h 2 * 0 + h 3 * 0 =
+      2 * (h 0 * 1 + h 1 * 1 + h 2 * 1 + h 3 * 1)) ↔
+    h 0 = h 1 + h 2 + h 3
+  constructor <;> intro hbalance <;> omega
 
 /-- Index 1 is the second coordinate, using Lean's zero-based Fin indexing. -/
 theorem transpose_balance_iff (h : Vector4) :
     Balance (transpose W) h ↔ h 1 = 0 := by
-  simp [Balance, dot, matVec, ones, sum4, transpose, W]
-  omega
+  change
+    (h 0 * 2 + h 1 * (-2) + h 2 * 2 + h 3 * 2 =
+      2 * (h 0 * 1 + h 1 * 1 + h 2 * 1 + h 3 * 1)) ↔ h 1 = 0
+  constructor <;> intro hbalance <;> omega
 
 /-- Every admissible integer vector fails for the transpose. -/
 theorem no_admissible_transpose_balance (h : Vector4)
