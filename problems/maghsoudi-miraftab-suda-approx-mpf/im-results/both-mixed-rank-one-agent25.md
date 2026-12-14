@@ -6,8 +6,8 @@ companion to the Critic's symmetric rank-one result, not a new original count.
 
 ## Theorem
 
-Let B,C be symmetric zero-diagonal Boolean n-by-n matrices, n>=2 and
-n not congruent to 1 modulo 4. Their product is ordinary integer matrix
+Let B,C be symmetric zero-diagonal Boolean n-by-n matrices, n>=2.
+Their product is ordinary integer matrix
 multiplication. Set E=BC-(J-I), and suppose E has rank one. Suppose further
 that in a rank-one factorization E=f g^T, **both f and g take both positive
 and negative values**. Then the number e of ordered nonzero entries of E
@@ -64,15 +64,15 @@ and CB to g and comparing the coefficients of the independent vectors
     alpha = lr+bk,       beta = ks+al,
     ab = w-1-kl.                                         (3)
 
-The residue condition and r,s even show that kl is nonzero.
-
 There is a useful parity strengthening. For arbitrary i,
 
     sum_j B_ij P_ij = r+2k f_i+a f_i^2
 
 counts twice the C-edges inside N_B(i). Taking f_i=+/-1 shows a is even;
-similarly b is even. By (3), w is even and therefore kl is odd. Hence k,l
-are odd, and (2) makes n even. Summing the degree formulas in (1), the
+similarly b is even. By (3), w is even and therefore kl is odd and nonzero.
+Hence k,l are odd, and (2) makes n even. This establishes the required
+nonzero defect directly; no restriction on n modulo four is needed.
+Summing the degree formulas in (1), the
 handshake lemma makes k alpha and l beta even; thus alpha,beta, and hence
 p,q, are even. In particular e=pq is divisible by four.
 
@@ -186,3 +186,7 @@ all negative coordinates of g equal to -1, and arbitrary positive integer
 coordinates. The purely negative rectangle is covered by the separate
 Agent25 pure-negative theorem. A full classification of this one-sided
 mixed regime is not asserted here.
+
+## Subsequent completion
+
+The one-sided mixed regime described above is now completely resolved, with arbitrary positive weights and every order n>=2, in [the consolidated weighted theorem](all-weighted-one-sided-rank-one-agent25.md). The earlier scope descriptions identify this manuscript's own subcase, not an outstanding signed gap.
