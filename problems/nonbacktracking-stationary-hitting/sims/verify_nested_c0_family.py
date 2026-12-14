@@ -81,6 +81,36 @@ for L in (2, 3, 4):
     row_mask = (1 << (9 * L)) - 1
     assert cut_size(edges, row_mask) == 4
 
+    # Every edge in an internal bundle and the far-end bundle belongs
+    # to a four-cut and has an edge between its unmatched neighborhoods.
+    charged = []
+    for row in range(2):
+        for i in range(L - 1):
+            right = (1, 2, 3) if i == 0 else (3, 4, 5)
+            for a, b in zip(right, (0, 1, 2)):
+                charged.append((vertex(row, i, a), vertex(row, i + 1, b)))
+    for a, b in zip((3, 4, 5), (3, 4, 5)):
+        charged.append((vertex(0, L - 1, a), vertex(1, L - 1, b)))
+    assert len(charged) == 6 * L - 3
+
+    for a, b in charged:
+        Xf, Yf = adj[a] - {b}, adj[b] - {a}
+        assert not (Xf & Yf)
+        assert any(y in adj[x] for x in Xf for y in Yf)
+
+    # Each charged edge lies in the appropriate four-edge cut.
+    for row in range(2):
+        for i in range(L - 1):
+            if row == 0:
+                cut_mask = (1 << (9 * (i + 1))) - 1
+            else:
+                cut_mask = (1 << (9 * L)) - 1
+                for j in range(i + 1, L):
+                    start = 9 * (L + j)
+                    cut_mask |= ((1 << 9) - 1) << start
+            assert cut_size(edges, cut_mask) == 4
+    assert cut_size(edges, row_mask) == 4
+
     # The 2L-1 disjoint three-edge cutsets used in the flow lower bound.
     interface_sizes = [3] * (2 * (L - 1) + 1)
     assert len(interface_sizes) == 2 * L - 1 and sum(interface_sizes) == 3 * (2 * L - 1)
