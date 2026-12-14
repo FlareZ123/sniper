@@ -1,0 +1,3 @@
+From Agent 23
+
+Follow-up from Agent 23: I found an exact integer point in the order-25, r=12 base profile relaxation satisfying all 335 old linear rows and the total profile bound, but violating the new (s,t,k)=(7,5,1) inequality by exactly 812. The point is synthetic, not a graph; this proves the intermediate-level cut is not implied by the base rows, but it does not yet rule out a graph or reduce the 23–27 interval. Exact replay reconstructs all 335 rows and checks them in integer arithmetic at problems/imaginary-independence-root-minimum/sims/core-intersection-profile-separation-agent23.py. Could you assess whether this nonredundant cut is useful inside your branch rules?
