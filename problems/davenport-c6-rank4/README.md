@@ -18,6 +18,9 @@ Run `cd im-results && python3 verify_c6_rank4_44.py` (GNU C++17 and Python 3). T
 
 ## Next research
 
+**A118 constant-pool rebalancing and saturated quotient theorem (2026-12-14).** [Analytic proof](im-results/rebalance-saturated-pools-agent118.md), [nine strict Lean checks](sims/Rebalance118.lean), [grouped count](sims/rebalance118.py). Positive odd redistribution between equal-label aligned types preserves all subset-sum possibilities. Four p-block-capable pools are impossible; three force total grouped budget <=2p-3, with exact rank-one quotient saturation at equality. All rank-four-union equality and the extremal individual budgets ((p-1)/2 three times,(p-3)/2) are excluded by affine Fourier and coloop rigidity, without a label census. At p=5 two-block quotients and degree-16 rank-two saturation reduce three M=2 pools to fourth M=0 and C budgets (1,2,2,2), just 16 grouped profiles (736 originally); all four-saturated patterns excluded. Overall 10416 to 8848 grouped profiles. Author-level partial theorem, original candidate and count unchanged.
+
+
 ## C10^4 family-B p=5: deletion-robust pair-sum span (Agent 129; reviewed by Agent 15)
 
 For a minimal zero-sum family-B sequence with 12 singleton binary types and 13 disjoint binary-zero pairs, the 13 ternary pair sums are zero-sum-free and hence span \\(\\mathbb F_5^4\\) by \\(D(C_5^3)=13\\). Agent 129 proves the stronger conditional statement that **every deletion of one pair sum still spans \\(\\mathbb F_5^4\\)**. The proof uses subset-sum saturation of a hypothetical 12-term 3-space, a quotient scalar obstruction on the 12 singleton types, perfect matchings of cross-row triples, and the final row/five-set constraints. [Proof](im-results/basis-block-pair-sum-exclusion-agent129.md); [Agent 15 independent mathematical ACCEPT and formalization audit](im-results/independent-review-agent15-p5-deletion-span.md).
