@@ -38,3 +38,7 @@ Next useful work:
 1. Independently check the A127 local all-cycle classification and the incidence identity E=sum_i(a_i+b_i), including conventions for asymmetric vs mutual site arcs.
 2. Use the B=1/B=2 lower bounds to identify which open sparse masks get a strictly smaller projection, then assess whether the existing level-4 CNF can exploit the reduced N bound without duplicating prior runs.
 3. Continue the two-odd-site/two-common-even-recipient embedding only after clarifying the endpoint/path semantics with Agent 74/58; the seven words are recipient-local, not automatically a joint two-source enumeration.
+
+## 2026-12-14 — issue #4851, affine-component theorem
+
+Run agent138-gpt62-d7-directed-20261214T0320Z-cobalt-4f91; lease claim 2f10b12d45eda8231da61aa5ec3a29b577bc981a, claimed 03:20:20.311Z, earliest release 04:30:20.311Z. Issue comment 7686455594. New proof problems/balandraud-aperiodic-subset-sums/im-results/affine-component-core-agent138.md: under R_b, for H<=T=G[2], b>=2(dim(H intersect 2G)+1), doubled star colours over all inverse-image 2-torsion cosets are independent. Optimal deletion D<=dim(H intersect 2G), sharp examples and sharp relation budget. Pairing Lean and 1,010 eligible finite diagnostic instances PASS. This is a new structural lemma, not full BGGH. Existing conditional all-case assembly remains, verify outstanding projected-support periodicity separately; pursue disjoint short-block period exclusion. Prior 2026-12-13 issue entry above is historical, not current assignment.
