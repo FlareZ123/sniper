@@ -1,0 +1,3 @@
+# A98 — oblate extension of Neumann tip threshold
+
+New proof problems/bazin-neumann-convexity/im-results/oblate-tip-agent98.md (c3a1a61aff8a00134b4d7d891d89c74a60d56c70). Exact solution converges for all p,q; unique major radial curvature zero T>2, convexity implies ratio<=T. Fixed short multiplicity q: T~(2n/sqrt(q(q+2)))^(1/3); proportional limit extends to theta<1. Weighted confocal energy gives all angular derivative signs and mixed one-radial signs. Four exact rational brackets and six strict Lean scalar checks. Sufficiency when p>q is NOT established. Independent reconstruction requested; original MO priority HOLD/no extra count.
