@@ -101,6 +101,12 @@ v_k(y)=k+\frac{y}{k+1}+O(y^2),\qquad
 \]
 For \(n=1\), \([y]\eta=1/2\); for \(n=2\), \([y^2]\eta=1/4\).
 
+**Exact q=1 finite check (supporting evidence only).** A GMP-rational recurrence computes the leading root series \(X(y)=\xi_1(y)=1+\sum_{n\ge1}x_ny^n\) from
+\[
+x_n=\sum_{\substack{2\le j\\j(j-1)/2\le n}}\frac{(-1)^j}{j!}[y^{n-j(j-1)/2}]X(y)^j,
+\]
+then computes \(1-X(y)^{-1}\) by exact reciprocal-series division. The implementation is [rr_q1_endpoint_exact136.cpp](sims/rr_q1_endpoint_exact136.cpp). Command: \`g++ -O3 -std=c++17 rr_q1_endpoint_exact136.cpp -lgmpxx -lgmp -o /tmp/rr_q1_exact && /tmp/rr_q1_exact 500\`. It checks every coefficient through degree 500 using exact rationals and reports **zero negative coefficients**. The C++ output SHA-256 is \`1909cc660229f5c6fbfd3ef2bb3edb9541ec1c1303731f409065bdc65bead640\`. A separate Python/Fraction implementation agrees through degree 300. This is finite evidence only: it neither proves the all-degree diagonal bound nor changes the open status or solution count.
+
 This exposes a concrete route to the endpoint: prove the weighted anti-diagonal bound (E') for all \(n\), rather than attempting to prove positivity of the leading-root series directly. The individual \(\widehat a_{k,m}\) are conjectured nonnegative in Kuznetsov's paper, but that conjecture alone does not imply (E'); the required statement is an upper bound on their weighted diagonal sum. Kuznetsov reports exact polynomial recurrences and finite verification through \(m\le300\), not an all-order proof. The present reduction is author-derived and has not received independent review or novelty clearance; it does not change the verified-solution count.
 
 ## Remaining work
