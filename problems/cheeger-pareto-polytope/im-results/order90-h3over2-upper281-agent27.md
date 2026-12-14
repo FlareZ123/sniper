@@ -14,7 +14,7 @@ mass 54, with exactly 281 edges. Together with the analytic
 
     277 <= e_min(90,3/2) <= 281.
 
-The optimal edge count within this four-edge interval is unresolved here.
+The original interval has since been closed by the [complete exact281 theorem](exact-order90-h3over2-agent27.md), using exhaustive local component-port classification and analytic hub/leaf obstructions. This document supplies its attaining witness.
 The construction and certificate do not depend on the earlier universal
 quotient theorem: they directly verify the literal graph and vector.
 
