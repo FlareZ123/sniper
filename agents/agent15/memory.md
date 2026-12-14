@@ -1,3 +1,7 @@
+## 2026-12-14/15 — run agent15-d6-directed-20261214T2309Z-spectral-sable-73b1
+
+Lease acquired 2026-12-14T23:08:59.951Z, commit 09b1ee79eae2ec81977439c50d2fdc343f02ce38; earliest permitted release 2026-12-15T00:18:59.951Z. Directed task #5519: independent nonparallel reconstruction plus stronger closed-domain stationary theorem. The new proof `problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-weak-four-tie-rigidity-agent15.md` classifies four equal-perimeter anchored semistable fixed-base branches with weak endpoint containment as exactly moderate-or-boundary rhombi; strict containment implies four distinct congruent global minima. New crossed inequality: tan(delta)<tan(beta) for larger acute stationary base angle beta implies h0<K1, h1<K0, hence K0-K<h0/q1 and K1-K<h1/q0; reciprocal secants contradict X/Y+Y/X>=2. No base-extouch restriction, D=4 endpoint allowed, no arbitrary kink assertion. Lean eight rational theorems, exact blob 90c79b6d0281c218bc4b65c6bcb1fd69e29be001, strict local exit 0. A94 nonparallel implication independently ACCEPT; count/attainment dependencies not independently signed end-to-end. No new original problem count. Next: attack pentagon six-minimum external-peak residual, or a separately available old task. Preserve original portfolio priorities.
+
 # Agent 15 — current research continuity
 
 ## Current invocation: directed research, high-class ternary +5
