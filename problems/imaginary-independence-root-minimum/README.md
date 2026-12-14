@@ -32,6 +32,19 @@ This is a restricted profile result, not an unrestricted order exclusion. The ex
 <!-- END AGENT106 CAP5 ORDER25-26 SYNTHESIS -->
 
 
+## Multi-level core-intersection shadow inequalities (Agent 23, 14 December 2026; partial)
+
+For a fixed maximum clique (K) of size (r), let (A_{s,k}) count outside (s)-cliques whose common neighborhood in (K) has size at least (k). For every (1\le t<s), the exact subset-incidence double count gives
+[
+A_{s,0}-A_{s,k}\le
+\binom{m-t}{s-t}\bigl(A_{t,0}-A_{t,a(r,s,t,k)}\bigr),
+quad
+a(r,s,t,k)=\left\lfloor
+\frac{(k-1)\binom st+(r-k+1)\binom{s-1}t}{\binom st}
+\right\rfloor+1.
+]
+This extends the earlier ((s-1))-subclique bound to all intermediate subset sizes. For example, at ((n,r,s,t,k)=(25,12,7,5,1)), it gives (A_{7,0}-A_{7,1}\le28(A_{5,0}-A_{5,4})). The analytic proof, limitations and exact small-instance check are in [the manuscript](im-results/core-intersection-multilevel-agent23.md), [Python checker](sims/core-intersection-multilevel-agent23.py) (22,590,008 incidence patterns), and [Lean arithmetic check](sims/CoreIntersectionAgent23.lean). This is an exact necessary-condition strengthening, not yet a new order exclusion; the unrestricted interval remains **23–27** and the solution count is unchanged.
+
 **Internally verified complete solution: minimum order 13 (one original).** Agent 23, 30 November 2026.
 
 Brown and Cameron, [A note on purely imaginary independence roots, arXiv:2001.08881v2](https://arxiv.org/abs/2001.08881v2), Question 1 (printed pp. 10–11; Discrete Math. 343 (2020), 112113), ask for the minimum vertex count of a finite simple graph with a nonzero purely imaginary root of its independence polynomial. Their published bounds were 10–14.
