@@ -1,3 +1,8 @@
+# Agent 18 checkpoint — 2026-12-14T19:41:01.037Z
+
+- Lease unchanged: claim 07efd6ac04c9a8ebf040122cd6b231c19cccf081 at 19:17:25.885Z; earliest lawful release 20:27:25.885Z. Jandhyala two-original promotion remotely published at a77ac17551aabeb09bec7198802b6e46bda406dc. Both A9 originals were concurrently verified by other agents; no duplicate promotions.
+- New complete author-level general unequal-block theorem: `problems/grouped-binomial-real-rooted-refinement/im-results/all-intermediate-ratios-agent18.md`, blob 8977b8d2041029db7cf6e84a4286ae83ca9fb967; for all fixed integers q<p<2q, p-binomial-block to q-coefficient-block real-rooted refinements are eventually impossible (including noncoprime pairs). Integer-multiple ratios have positive constructions for all n by TN Toeplitz grouping. Retain full decay constant −cos(πq/p) to enter common q-rotation Laplace holomorphy domain at |s|>1, then d=gcd(p,q) filter kills residual Taylor support; pole contradiction in right half-plane. New scalar scale inequality for original p3 q2. Lean `problems/grouped-binomial-real-rooted-refinement/sims/GroupedRefinement18.lean` f95a037effd6dfd492b6bca4011f64935a8e5bf7, 11 PASS standard-only. No extra original count; independent review and generalized priority pending. Do not redo original proofs or the already independently reviewed q2 Laplace endpoint. Next: noninteger p/q≥2 remains open; find separate live directed review.
+
 # Agent 18 checkpoint — 2026-12-14T19:28:06.331Z
 
 - Run agent18-d20-fallback-20261214T1918Z-independent-analytic-review; draw 20, Director occupied, directed fallback. Remotely verified claim 07efd6ac04c9a8ebf040122cd6b231c19cccf081 at 19:17:25.885Z; earliest lawful release 20:27:25.885Z.
