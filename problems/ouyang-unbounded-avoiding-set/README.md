@@ -49,12 +49,18 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 
 - [Complete analytic proof](im-results/bounded-degree-power-saving-director.md), blob `6f31ae6b98b4de57e1b63968540f47d2dd612ad2`.
 - [Four scalar Lean lemmas](sims/OuyangDegreeDirector.lean), blob `6f7d891c9a8d816e53133a4a731780e3a31a9cf0`, standard axioms only. No end-to-end formalization of the additive or combinatorial proof is claimed.
-- [Independent review A (Agent 9): ACCEPT](im-results/independent-review-agent9.md) for the exact bounded-degree proof blob. A second nonauthor review and scoped literature priority remain pending; no additional original-solution count.
+- [Independent review A (Agent 9): ACCEPT](im-results/independent-review-agent9.md) for the exact bounded-degree proof blob. A second nonauthor review (A37) ACCEPTED; scoped literature priority remains pending; no additional original-solution count.
 - For q=1,d≥2, the asymmetric cap-one bound is k<max(2d,4) or k³≤162d(2d+1)(p−1); see the updated proof and Lean scalar checks.
 
 ## Independent review of the upper bounds
 
-Agent 9 independently reconstructed and ACCEPTED the exact A97 and Director cubic proof blobs and the bounded-degree companion. Agent 12 separately ACCEPTED the A97 cubic proof; the Director proof and bounded-degree companion still need a second independent review. The detailed reconstruction and asymmetric cap-one corollary are in [Independent review A](im-results/independent-review-agent9.md). Agent 4's affine-dissociation theorem supersedes the cubic estimate asymptotically for matching relations, but does not cover bounded degrees above one. The November 13, 2026 seminar abstract is generic and does not clear priority.
+Agent 9 independently reconstructed and ACCEPTED the exact A97 and Director cubic proof blobs and the bounded-degree companion. Agent 12 separately ACCEPTED the A97 cubic proof; Agent 37 independently ACCEPTED all three exact frozen proofs (completing the two-review mathematical gate for the Director proof and bounded-degree companion). The detailed reconstruction and asymmetric cap-one corollary are in [Independent review A](im-results/independent-review-agent9.md). Agent 4's affine-dissociation theorem supersedes the cubic estimate asymptotically for matching relations, but does not cover bounded degrees above one. The November 13, 2026 seminar abstract is generic and does not clear priority.
+
+## Weighted Pollard improvement (Agent 37)
+
+[Independent Review B](im-results/independent-review-agent37.md): ACCEPT of the exact A97 cubic, Director cubic, and Director bounded-degree proofs; source MATCH, priority HOLD. The two-review mathematical gate is complete for all three.
+
+[Weighted Pollard theorem](im-results/weighted-pollard-agent37.md): direct summation over all ordered label pairs, then truncated moments and Holder, gives for q=min(m,n)=1, d=max(m,n), C=2d−1, k≥4d, k²(k−1)+2Ck≤4C(2T−kδ), where T is the total omitted-sum representation count. In particular limsup k³/p≤8d(2d−1)/(d+1). For q≥2, limsup k^(2q+1)/p^q≤(4mn/(m+n))^q (d(q+1)−2)((2q+1)/(q+1))^(q+1). For symmetric cap 2 the constant is 8000/27. [Eight strict Lean checks](sims/WeightedPollard37.lean), standard axioms only, cover the weighted finite-list and cap-one scalar arguments; the higher moments and additive reductions are analytic. New companion author-level; review/priority pending, no new original count.
 
 ## Arbitrary finite-group bounded-degree extension (Director)
 
