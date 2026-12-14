@@ -5,7 +5,8 @@ cliques. The new argument is a local rank bound at each dirty row, followed
 by a weighted clean-pair count. Uses the earlier exact finite model,
 clean-degree/support theorems, and unweighted rank inequality. -/
 namespace CliqueLinear79
-open MPFClique14 CliqueReciprocityDirector CliqueCover128 CliqueSupport128
+open MPFClique14 (bit)
+open CliqueReciprocityDirector CliqueCover128 CliqueSupport128
 open CliqueBlock128 CliqueWeightedInt128 CliqueFinal128 CliquePartition128
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
