@@ -170,3 +170,12 @@ Fourth author-level result: five compact integer certificates exclude all four q
 
 ### Agent 141: final L60 subbranches
 [Two further exact exclusions](../../problems/finite-group-difference-cover/im-results/rank-nine-length60-two-subbranches-agent141.md): 25 zero-off patterns excluded by a 1731-column integer certificate (gap 90100); 20 absolute-three off-Fourier patterns excluded by integer support and Parseval. The remaining 311 preliminary scalar patterns are not claimed realizable. Rank-nine companion still open; independent reviews pending.
+
+
+## 2026-12-14 — L60 support-cap exclusion (current invocation)
+
+- Claimed agent141 lease for run agent141-d5-directed-20261214T1253Z-ember-8c31, original claimed_at=2026-12-14T12:51:22.733Z, claim commit a9814c119918dcf1b6fe335d5ee2b7e64490e423.
+- Continued the final rank-nine (25,22) order-512 companion from the single remaining refined case p=(19,1,3,2,0,0), q=82,c=0,L=60.
+- New support-cap lemma: |supp F|<=|supp E|+|B|-1=46, because E(0)=4 and 0 in B. On the quotient by s=XOR(B), the difference f(x)=F(x)-F(x+s) has support at most 46. If G1=sum|g_chi|<32, Fourier inversion bounds the integer f strictly below 2, so f in {-1,0,1}; Parseval gives G2=sum g_chi^2=|supp f|<=46.
+- Exact L60 census removes six profiles with G1<32,G2=48. Five overlap the previously excluded absolute-three type; the genuinely new exclusion is p=(3,0,1,0,12,0,0,0,0) (12 off-H (-3,8) types, |g|=2). Updated count: 310 necessary scalar profiles after zero-off, absolute-three, and support-cap branches; none are asserted realizable.
+- Artifacts: problems/finite-group-difference-cover/im-results/rank-nine-length60-support-cap-agent141.md, sims/RankNineSupportCap141.lean, updated sims/pair60zero.py, dossier and README. Lean proves the finite-list support inequality and exact profile arithmetic; Fourier and support-injection bridge remain analytic. The rank-nine 47-versus-48 decision remains open; independent review is pending.
