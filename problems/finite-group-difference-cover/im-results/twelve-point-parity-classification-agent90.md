@@ -87,6 +87,39 @@ def check(T):
 ```
 Apply this to each line of the normalized 1,157-record witness stream.
 
+## Exact Fourier-determined difference spectrum (analytic consequence)
+
+The complete finite classification above has an **analytic** sharpening in its aperiodic branch. Let (T) be any aperiodic admissible twelve-set, work in its affine five-dimensional span, and write its balanced quadratic parity function as
+\[
+q_T(h)=(h\cdot u)(h\cdot v)+h\cdot\ell,
+\qquad u,v,\ell\text{ linearly independent}.
+\]
+Set (\delta=\ell+u+v\), a nonzero vector. Then for **every** nonzero displacement (w) in the five-dimensional span,
+\[
+P_T(w)=
+\begin{cases}
+0,&w=\delta,\\
+4,&w\in\{\ell,\ell+u,\ell+v\},\\
+2,&\text{every other }w\ne0.
+\end{cases}\tag{8}
+\]
+In particular, (\delta) is the **unique missing pair difference**, the three fourfold pair differences are exactly the other points of the affine two-flat (\ell+\langle u,v\rangle), and all other 27 nonzero differences occur exactly twice. The affine subspace and missing direction are intrinsic to T; although the coordinates u,v,ell depend on the chosen symplectic basis of the quadratic form, formula (8) does not.
+
+**Proof.** Write (W(h)=\sum_{x\in T}(-1)^{h\cdot x}=12-2w_T(h)). Since (q_T(h)=w_T(h)/2\pmod2), for the 16 characters with q=0 one has (W(h)\equiv4\pmod8), hence (|W(h)|\ge4), whereas for q=1 it is divisible by eight. The function (q=(h\cdot u)(h\cdot v)+h\cdot\ell) is balanced because ell is independent from u,v, so there are exactly 16 characters of each q type. The principal character satisfies W(0)=12 and q(0)=0. Parseval now **saturates the sharp lower bound**
+\[
+\sum_h W(h)^2=32\cdot12=384
+=12^2+15\cdot4^2.
+\]
+Therefore (W(h)^2=16\) at the other 15 q=0 characters and (W(h)=0) at all q=1 characters. For w≠0, Fourier inversion for the autocorrelation gives
+\[
+2P_T(w)=\frac1{32}\Bigl(144+
+16\sum_{h\ne0:q(h)=0}(-1)^{h\cdot w}\Bigr)
+=4+\frac12\sum_{h:q(h)=0}(-1)^{h\cdot w}.
+\]
+The last sum is one half the Walsh transform of (h\mapsto(-1)^{q(h)}) at w. Summing first over the three independent character coordinates (h\cdot u,h\cdot v,h\cdot\ell) gives that this Walsh transform vanishes unless (w\in\ell+\langle u,v\rangle); on the four listed directions its values are respectively (+16,+16,+16,-16), with the negative sign at (\ell+u+v). Thus the last displayed identity gives exactly (8). This proof uses only the established rank-five/mode4 condition and Parseval, **not** the enumerated pair spectrum.
+
+For actual rank-eleven covers with independent factor XORs, substitute (u=s_A), (v=s_B) and their quadratic residual ell. Their odd-excess T therefore has no pair at difference (\ell+s_A+s_B). This exact missing-direction identity is an additional grounded geometric constraint for a prospective rank-eleven certificate, not an impossibility claim.
+
 ## Application to actual rank-eleven covers
 
 For even-cardinality additive factors A,B, let (T\) be the odd-excess support as in [the parity theorem](even-excess-parity-geometry-agent90.md). Its difference multiplicities are always even. If (|T|=12), the theorem above applies to the **literal** support, without assuming periodicity or connectivity of A/B.
