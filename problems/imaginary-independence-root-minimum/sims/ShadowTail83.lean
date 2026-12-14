@@ -17,7 +17,10 @@ theorem order24_r16_second : 8 - 141 / 36 = 5 := by decide
 theorem order24_r17_first : 7 - 35 / 11 = 4 := by decide
 theorem order24_r17_second : 7 - 154 / 55 = 5 := by decide
 
+theorem order24_zykov_count : 4 * 2^3 + 5 * 2^4 = 112 := by decide
 theorem order24_zykov_factor : 1287 - 112 = 1175 := by decide
+theorem order25_combined_cut_separation : 3 * 1624 > 27 * 29 := by decide
+theorem order25_old_cut_separation : 1624 > 28 * 29 := by decide
 
 #print axioms high_count_le_div
 #print axioms low_count_ge_tail
