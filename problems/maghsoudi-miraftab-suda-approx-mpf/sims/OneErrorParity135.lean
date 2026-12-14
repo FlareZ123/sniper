@@ -58,6 +58,14 @@ theorem even_degree_sum_parity (xs : List (Nat × Nat))
   have h := degree_parity_identity xs
   omega
 
+/-- A rank-one perturbation cannot increase an even alternating rank
+past an even upper bound on both factor ranks. -/
+theorem even_rank_dominance (rA rB rC rP : Nat)
+    (hA : rA % 2 = 0) (hB : rB % 2 = 0) (hC : rC % 2 = 0)
+    (hP : rP ≤ min rB rC) (hPerturb : rA ≤ rP + 1) :
+    rA ≤ min rB rC := by
+  omega
+
 theorem missing_error_parity (n m ee total : Nat)
     (hTotal : total + 1 = 2 * m)
     (hParity : (total + n) % 2 = ee % 2) :
