@@ -1,6 +1,10 @@
 import Std
 import Init.Grind.Ordered.Ring
 
+-- The two literal 64-term expansions need a larger deterministic elaboration
+-- budget than Lean's default; this does not change the proof or kernel checks.
+set_option maxHeartbeats 2000000
+
 /-!
 A finite, generic ordered-ring obstruction to the multiplicative-covariance
 completion in MathOverflow 516934.
