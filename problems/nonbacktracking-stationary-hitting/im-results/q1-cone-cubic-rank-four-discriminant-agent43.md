@@ -109,3 +109,28 @@ Its integer representatives are \((|R_i\cap R_j|-1)/23\) for cross nonedges and 
 q_{ij}-q_{ij'}-q_{i'j}+q_{i'j'}-137(f_{ij}-f_{ij'}-f_{i'j}+f_{i'j'})=0\pmod{529}.
 \]
 This does not exclude the rank-two alternative, but reduces it to a balanced bipartite component with two-dimensional kernel on each side and a rank-at-most-four cross second-digit overlap matrix. The fiber rectangles are a concrete target for combining the congruence with cubic degree and overlap bounds.
+
+## 3. A whole-component rank-eight second-digit certificate
+
+The balanced rank-two branch gives a stronger symmetric constraint than the cross-block bound alone. Since the component is bipartite, both side-indicator vectors \(\mathbf1_A,\mathbf1_B\) lie in \(\ker T_C\). Every vector in \(\operatorname{im}T_C=(\ker T_C)^\perp\) therefore has coordinate sum zero on each side. Choose integer lifts with both side sums exactly zero.
+
+Let \(Q_C^*\) be the integer block-constant lift
+\[
+Q_C^*=\begin{pmatrix}-3J_A&J_{A,B}\\J_{B,A}&-3J_B\end{pmatrix}.
+\]
+It agrees with \(Q_C\) modulo 23, and \(u^TQ_C^*v=0\) exactly for any two such side-sum-zero vectors \(u,v\). The exact Schur congruence has \(\Lambda/\beta\equiv a-411=808\pmod{529}\), so put
+\[
+G_C=R_CR_C^T-137A_F[C,C]-808I,
+\qquad Z_C=(G_C-Q_C^*)/23\pmod{23}.
+\]
+The quotient is entrywise integral: using \(Q_C\equiv R_CR_C^T-3I+A_F[C,C]\) and \(137\equiv-1\), \(808\equiv3\pmod{23}\), one has \(G_C\equiv Q_C^*\pmod{23}\). For \(u,v\in\operatorname{im}T_C\), the polarized exact lift gives \(u^TG_Cv=0\pmod{529}\); subtracting the exact zero \(u^TQ_C^*v\) and dividing by 23 yields
+\[
+u^TZ_Cv=0\pmod{23}.
+\]
+Because \(\operatorname{im}T_C\) has codimension four, a basis adapted to this subspace puts \(Z_C\) in block form \(\begin{pmatrix}A&B\\B^T&0\end{pmatrix}\), with \(A\) of size 4-by-4. Hence
+\[
+\boxed{\operatorname{rank}_{\mathbb F_{23}}Z_C\le8.}
+\]
+This is a full 248-by-248 symmetric rank bound, not merely a rank bound on the cross block. Its entries are explicit adjusted intersection counts: diagonal entries are 18; for distinct vertices they are \((q_{ij}+3)/23\) on same-side nonedges, \((q_{ij}-134)/23\) on same-side F-edges, \((q_{ij}-1)/23\) on cross nonedges, and \((q_{ij}-138)/23\) on cross F-edges, where \(q_{ij}=|R_i\cap R_j|\). All quotients are integers by the rank-two Gram residues. Thus every 9-by-9 minor of this explicit adjusted-overlap matrix vanishes modulo 23.
+
+The rank-eight certificate is still conditional on the rank-two branch and is not itself a contradiction. It packages the exact mod-529 lift into a concrete low-rank matrix that can be tested against the integer intersection constraints and the cubic support. It also implies the rank-at-most-four cross-block condition of Section 2.
