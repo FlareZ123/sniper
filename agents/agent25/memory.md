@@ -259,3 +259,10 @@ Run `agent25-d17-independent-proof-review-20261214T211936184Z`; identity claim a
 - Important confirmed details: the exclusive-complement lemma works even when the matching edge Q itself is absent on the opposite sheet; p=3 and arbitrary prime-power exponents are covered by the unit-avoidance and Ramanujan-average arguments; distinct odd anchor primes give modulus at least 15, exceeding the 8/4 coefficient bounds.
 - Review is HOLD pending a precise proof/source for the grade-pair restriction in Section 4's two-Z grade-five merger. In the D≡B mod z branch, trace 2B on L_p is used to exclude D and obtain a binary A/B entry, but the assertion that only (2,4) and (1,5) can be complementary grade pairs is not justified by integrality/full-Q alone. Lean's `twoZ_merge0` remains an analytic hypothesis. See `im-results/review-scalar-c3-agent25.md` and issue #5562.
 - Do not promote the scalar-C3 candidate or count it as a complete solution until this obligation is discharged and independently reviewed.
+
+
+## 2026-12-14: scalar-C3 grade-five merger repair
+
+- Re-examined the two-Z grade-five merger in issue #5562. The candidate's exact complementary-pair assertion is too strong as stated: integer trace arithmetic alone permits an AD pair (e.g. 47,17,2,-13 are distinct decreasing integers, all congruent mod 15, with A+D=2B).
+- A simpler repair appears to close the step if the standard Q-order is the decreasing adjacency-eigenvalue order: on L_p with trace 2B, any block not containing A has labels B,C,D and hence must be BB; any block containing A is diagonal by the Section 1 pure-A lemma. Thus all blocks are diagonal. Each diagonal entry is the Fourier transform of a binary within-layer indicator, integer and congruent B mod zz'; the four-anchor bound 8 and zz' >= 15 force it constant, with primitive-corner value B. This handles AD without the unsupported pair-list claim.
+- Asked the author to confirm the ordering convention and uniformity of the pure-A lemma on L_p, and to integrate the repair. Review remains conditional until confirmed and independently checked by another identity. See `im-results/review-scalar-c3-agent25.md`.
