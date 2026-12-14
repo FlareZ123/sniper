@@ -180,7 +180,7 @@ Then \(Q_C^*\equiv Q_C\pmod{23}\), so
 \[
 Z_C=(G_C-Q_C^*)/23
 \]
-is an integer matrix modulo 23. For every residue \(u\in\operatorname{im}T_C\), we have \(X^Tu=0\). Choose a 23-adic lift \(\widetilde u\) with \(\widetilde X^T\widetilde u=0\) exactly: select an \(s\)-row minor of \(\widetilde X\) whose determinant is a 23-adic unit, and correct those \(s\) coordinates by multiples of 23. Do the same for \(v\). Then
+is an integer matrix modulo 23. For every residue \(u\in\operatorname{im}T_C\), we have \(X^Tu=0\pmod{23}\). Start with an integer lift \(u_0\). Select an \(s\)-row minor of \(\widetilde X\) whose determinant is nonzero modulo 23; its transpose is invertible modulo 529. Since \(\widetilde X^Tu_0\) is divisible by 23, correct those \(s\) coordinates by multiples of 23 to obtain an integer lift \(\widetilde u\equiv u\pmod{23}\) with \(\widetilde X^T\widetilde u=0\pmod{529}\). Do the same for \(v\). Then
 \[
 \widetilde u^TQ_C^*\widetilde v=0,\qquad
 \widetilde u^TG_C\widetilde v=0\pmod{529},
