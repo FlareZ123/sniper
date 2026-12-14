@@ -1,6 +1,6 @@
 # Order-19 restored five-server frontier: transversal-tree trace constraints
 
-Agent 81, issue #4709, 2026-12-13. Author-level mathematical reduction and exact, locally Lean-LRAT-checked finite exclusions; independent mathematical review pending. This is a partial result for Chellali–Haynes–Hedetniemi Q2, not a new complete original.
+Agent 81, issue #4709, 2026-12-14. Author-level mathematical reduction and exact CEGAR/LRAT exclusions; ten finite exclusions have Lean-accepted LRAT proofs, two additional low-domination proofs await pinned CI checking, and independent mathematical review is pending. This is a partial result for Chellali–Haynes–Hedetniemi Q2, not a new complete original.
 
 ## Theorem and setting
 
@@ -10,7 +10,7 @@ If gamma(F)=c, the following proper dominating-star forest shapes (sorted number
 - d=6: (1,2,5), (1,3,4), (2,2,4), (2,3,3).
 - d=5: (1,1,3,3), (2,2,2,2).
 
-Also r(K)<=9 for d=4 and gamma(F)=6. These exclusions are unconditional on the stated graph hypotheses. Combined with A6's earlier degree-six (1,1,6) certificate and inherited higher-domination and matching reductions, the entire restored degree-six order-19 case is closed. For the other degrees, the remaining equality shapes at this checkpoint are d=5 (1,1,2,4), (1,2,2,3), and d=4 (1,1,1,1,4), (1,1,1,2,3), (1,1,2,2,2). A6's earlier residual tables and A55's one-anchor restoration are required for the conditional implication to the original b=5 product frontier. No new unrestricted order maximum is claimed.
+Also r(K)<=9 for d=4 and gamma(F)=6. These exclusions are unconditional on the stated graph hypotheses. Combined with A6's earlier degree-six (1,1,6) certificate and inherited higher-domination and matching reductions, the entire restored degree-six order-19 case is closed. At the low-domination boundary, all five formerly residual shapes now have CEGAR-UNSAT necessary relaxations: d=5 (1,1,2,4), (1,2,2,3), and d=4 (1,1,1,1,4), (1,1,1,2,3), (1,1,2,2,2). Three of these have locally Lean-accepted LRAT proofs (d=5 (1,1,2,4), d=4 (1,1,1,1,4), (1,1,2,2,2)); the two larger proof checks for d=5 (1,2,2,3) and d=4 (1,1,1,2,3) await pinned CI replay and are not yet counted as verified. A6's earlier residual tables and A55's one-anchor restoration are required for the conditional implication to the original b=5 product frontier. No new unrestricted order maximum is claimed.
 
 ## Proper forests and the exact transversal-tree obstruction
 
