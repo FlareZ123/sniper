@@ -121,7 +121,7 @@ This proves n≤2e+1 in all cases and n≤2e when k≥2. The parameter k is exac
 
 ## Scope
 
-The theorem permits all error signs and magnitudes, arbitrary core factors, any number of unused core labels, and any number of vertices that index both error rows and columns. Its remaining restriction is that there are no isolated vertices in B[U,U]. The general clean-degree-two case, where isolated clean vertices create a forest of two-label attachments, remains open at this coefficient.
+The theorem permits all error signs and magnitudes, arbitrary core factors, any number of unused core labels, and any number of vertices that index both error rows and columns. Its remaining restriction is that there are no isolated vertices in B[U,U]. The full clean-degree-two class in the odd nonfactorizable residue is now settled at this coefficient by [the unified half-linear theorem](clique-clean-degree-two-half-agent71.md), including arbitrary isolated clean vertices. The even unit-defect cases remain outside that proof.
 
 There is a direct quantitative extension. If B[U,U] has at least one matching edge and ell isolated vertices, define H using only the matched clean vertices. Every argument above still applies to that matched subset; the isolated vertices simply add ell to (5). Consequently
 

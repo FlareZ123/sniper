@@ -38,3 +38,7 @@ The local compression budget therefore sharpens to
     L_C/s ≤ e + a(1−1/s).
 
 These retained-degree improvements are rigorous, but they alone do not lower the asymptotic unrestricted coefficient below five when r,s can grow.
+
+## Updated frontier after the degree-two closure
+
+The full odd-order clean-degree-two class now satisfies n≤2e+1; see [the complete proof](clique-clean-degree-two-half-agent71.md). It covers arbitrary isolated clean vertices and branching, using at most two central error-support components and a retained-capacity charge. Thus a family at n≡3 mod4 beating the half coefficient would require both clean degrees at least four. The unrestricted five bound and the directed reductions above remain relevant there. In even order, the degree-two unit-defect cases |n−1−2s|=1 are still outside the new argument.

@@ -1,0 +1,221 @@
+{
+  "status": "PASS",
+  "families": [
+    {
+      "seed": "exact_cycle",
+      "cases": [
+        {
+          "iteration": 0,
+          "n": 5,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        },
+        {
+          "iteration": 1,
+          "n": 9,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        },
+        {
+          "iteration": 2,
+          "n": 13,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        },
+        {
+          "iteration": 3,
+          "n": 17,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        },
+        {
+          "iteration": 4,
+          "n": 21,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        },
+        {
+          "iteration": 5,
+          "n": 25,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        },
+        {
+          "iteration": 6,
+          "n": 29,
+          "ordered_errors": 0,
+          "degree_exceptions": 0,
+          "discrepancy_rank": 0
+        }
+      ]
+    },
+    {
+      "seed": "six_vertex_rank_one",
+      "cases": [
+        {
+          "iteration": 0,
+          "n": 6,
+          "ordered_errors": 4,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        },
+        {
+          "iteration": 1,
+          "n": 10,
+          "ordered_errors": 8,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        },
+        {
+          "iteration": 2,
+          "n": 14,
+          "ordered_errors": 12,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        },
+        {
+          "iteration": 3,
+          "n": 18,
+          "ordered_errors": 16,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        },
+        {
+          "iteration": 4,
+          "n": 22,
+          "ordered_errors": 20,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        },
+        {
+          "iteration": 5,
+          "n": 26,
+          "ordered_errors": 24,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        },
+        {
+          "iteration": 6,
+          "n": 30,
+          "ordered_errors": 28,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "seven_vertex_rank_two",
+      "cases": [
+        {
+          "iteration": 0,
+          "n": 7,
+          "ordered_errors": 5,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        },
+        {
+          "iteration": 1,
+          "n": 11,
+          "ordered_errors": 9,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        },
+        {
+          "iteration": 2,
+          "n": 15,
+          "ordered_errors": 13,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        },
+        {
+          "iteration": 3,
+          "n": 19,
+          "ordered_errors": 17,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        },
+        {
+          "iteration": 4,
+          "n": 23,
+          "ordered_errors": 21,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        },
+        {
+          "iteration": 5,
+          "n": 27,
+          "ordered_errors": 25,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        },
+        {
+          "iteration": 6,
+          "n": 31,
+          "ordered_errors": 29,
+          "degree_exceptions": 2,
+          "discrepancy_rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "cycle_triangle_bouquet",
+      "cases": [
+        {
+          "iteration": 0,
+          "n": 7,
+          "ordered_errors": 7,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        },
+        {
+          "iteration": 1,
+          "n": 11,
+          "ordered_errors": 9,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        },
+        {
+          "iteration": 2,
+          "n": 15,
+          "ordered_errors": 11,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        },
+        {
+          "iteration": 3,
+          "n": 19,
+          "ordered_errors": 13,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        },
+        {
+          "iteration": 4,
+          "n": 23,
+          "ordered_errors": 15,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        },
+        {
+          "iteration": 5,
+          "n": 27,
+          "ordered_errors": 17,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        },
+        {
+          "iteration": 6,
+          "n": 31,
+          "ordered_errors": 19,
+          "degree_exceptions": 1,
+          "discrepancy_rank": 3
+        }
+      ]
+    }
+  ]
+}
