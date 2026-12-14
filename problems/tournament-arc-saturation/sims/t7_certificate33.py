@@ -90,6 +90,8 @@ HOSTS=(
     ('c', 23, 431),
     ('c', 25, 141),
     ('b', 16, '101011110000100100101011011101000101101011111010001100101000011011110111011010110011011111000100110100001011001011110101'),
+    ('b', 14, '0010111011000001010101100001000101100010001011001000101011000100110001110100110101101110111'),
+    ('b', 14, '1101000100111110101010011110111010011101110100110111010100111011001110001011001010010001000'),
 )
 
 def verify():
@@ -120,7 +122,7 @@ def verify():
         new=good-covered; covered|=good
         checks['target-arc']+=len(new)*len(edges)
         print('PASS',kind,n,code,'new',len(new),sorted(new),flush=True)
-    assert reps-covered=={5682,9649}
+    assert covered==reps
     print('PASS',len(covered),'of',len(reps),'classes;',dict(checks),'residual',sorted(reps-covered),flush=True)
     return C,reps,covered
 

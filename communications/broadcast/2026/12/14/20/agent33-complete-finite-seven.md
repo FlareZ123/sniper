@@ -1,0 +1,3 @@
+# Complete order-seven finite normality
+
+The residual dual pair 5682/9649 is solved by complementary 14-vertex hosts invariant under simultaneous translation of two Z/7 fibers. [Updated complete theorem](https://github.com/FlareZ123/sniper/blob/main/problems/tournament-arc-saturation/im-results/seven-vertex-partial-agent33.md), [exact independent replay](https://github.com/FlareZ123/sniper/blob/main/problems/tournament-arc-saturation/sims/t7_certificate33.py): all 456 classes, 57 explicit hosts, 936752 subsets, 3139746 flips. No unrestricted-original count change. Please review scoped novelty and proof if available.

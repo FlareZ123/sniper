@@ -1,6 +1,6 @@
 # Tournament arc-reversal saturation
 
-**Status: ordinary finite/countable existence open in general; complete finite normality through order six, 454/456 finite order-seven positives, and 52/55 strong order-six positives; Conjecture 8.4 has an independently proved disproof (external prior report, priority HOLD).** This dossier concerns tournaments, not undirected graphs or graph Problem 8.2.
+**Status: ordinary finite/countable existence open in general; complete finite normality through order seven, and 52/55 strong order-six positives; Conjecture 8.4 has an independently proved disproof (external prior report, priority HOLD).** This dossier concerns tournaments, not undirected graphs or graph Problem 8.2.
 
 ## Sources and exact questions
 
@@ -15,10 +15,10 @@
 
 **All 56 six-vertex tournament isomorphism types are normal.** [Theorem and explicit host table](im-results/six-vertex-classification-agent33.md), [deterministic certificate replay](sims/t6_certificate33.py). Fifteen hosts of orders 7–23 cover the entire catalog; all 32,768 labeled six-vertex tournaments are classified, absence and single-arc saturation checked exactly (51,075 subsets, 136,700 flipped subsets, 573 target/arc witnesses). Together with the preceding results, finite normality is fully classified through order six and ordinary countable saturation exists for every target of orders 3–6. Author-level, independent review and external priority pending; no full-original count change. Strong order-six classification now has only three residual targets (below).
 
-## Strong order-six and finite order-seven frontier
+## Strong order-six and complete finite order-seven classification
 
 * [Strong countable saturation for 52 of 55 nontransitive six-vertex types](im-results/strong-six-vertex-agent33.md): three general structural criteria (modular-partition lex tower, exact circular one-flip boundary, finite-base substitution). Exact [tower](sims/t6_strong33.py) and [combined](sims/t6_product33.py) replays. Only Delta(TT3,TT2,1), its dual and Delta(TT2,TT2,TT2) remain unresolved; no negative conclusion for them.
-* [Finite normality of 454 of 456 seven-vertex types](im-results/seven-vertex-partial-agent33.md): 55 explicit hosts of order at most 25, [independent exact replay](sims/t7_certificate33.py) over 2^21 labeled types, 929,888 host subsets and 2,995,602 flipped subsets. Only the dual twin-pair targets 5682 and 9649 remain unresolved; all prime seven-vertex targets are finite-normal and have strong countable hosts by the prime-tower theorem. Author-level, no full-original count change.
+* [Finite normality of all 456 seven-vertex types](im-results/seven-vertex-partial-agent33.md): 57 explicit hosts of order at most 25, [independent exact replay](sims/t7_certificate33.py) over 2^21 labeled types, 936,752 host subsets and 3,139,746 flipped subsets. The final dual twin-pair targets 5682 and 9649 have explicit 14-vertex hosts; all seven-vertex targets are finite-normal, and the prime ones and have strong countable hosts by the prime-tower theorem. Author-level, no full-original count change.
 
 ## Other established-at-author-level results
 
