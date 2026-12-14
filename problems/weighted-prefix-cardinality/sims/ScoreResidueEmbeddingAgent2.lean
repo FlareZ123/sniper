@@ -84,3 +84,9 @@ theorem binaryScore_formula (xs : List Bool) :
   | cons x xs ih =>
       cases x <;>
         simp [binaryScore, countA, wordLength, ih, Int.ofNat_add]
+
+theorem liftedScore_formula (xs : List Bool) :
+    tokenScore (liftScoreWord xs) =
+      (3 : Int) * Int.ofNat (countA xs) -
+        2 * Int.ofNat (wordLength xs) := by
+  rw [liftScoreWord_preserves_score, binaryScore_formula]
