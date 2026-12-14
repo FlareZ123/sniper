@@ -1,0 +1,15 @@
+'Covariance102.three_missing_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance102.two_missing_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance102.three_doubled_sum' depends on axioms: [propext]
+'Covariance102.two_doubled_sum' depends on axioms: [propext]
+'Covariance102.three_negative' depends on axioms: [propext]
+'Covariance102.two_negative' depends on axioms: [propext]
+'Covariance102.phase_unit' does not depend on any axioms
+'Covariance102.phase_projection' does not depend on any axioms
+'Covariance102.weights_square' does not depend on any axioms
+'Covariance102.weights_adjacent' does not depend on any axioms
+'Covariance102.variance_numerator' does not depend on any axioms
+'Covariance102.quadratic_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance102.quadratic_param_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance102.norm_square_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance102.norm_square_completion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,188 @@
+{
+  "everywhere_positive_mixture": {
+    "all_unknown_coefficients_cancel": true,
+    "individual_fixed_terms": [
+      "-1/5",
+      "-1/5"
+    ],
+    "literal_indices": [
+      2,
+      3,
+      12,
+      18,
+      72,
+      108,
+      432,
+      648
+    ],
+    "unknown_coefficients": {
+      "12,18": [
+        "2",
+        "-2"
+      ],
+      "2,3": [
+        "0",
+        "0"
+      ],
+      "432,648": [
+        "-2",
+        "2"
+      ],
+      "72,108": [
+        "0",
+        "0"
+      ]
+    },
+    "unknown_pair_count": 4,
+    "variance_sum": "-2/5"
+  },
+  "nonnegative_12_variable": {
+    "all_unknown_coefficients_cancel": true,
+    "individual_fixed_terms": [
+      "924824482574/118587876497",
+      "-952727512338/118587876497"
+    ],
+    "literal_indices": [
+      2,
+      3,
+      12,
+      18,
+      72,
+      108,
+      432,
+      648,
+      2592,
+      3888,
+      15552,
+      23328
+    ],
+    "unknown_coefficients": {
+      "12,18": [
+        "-2160/289",
+        "2160/289"
+      ],
+      "15552,23328": [
+        "7923115003200/2015993900449",
+        "-7923115003200/2015993900449"
+      ],
+      "2,3": [
+        "0",
+        "0"
+      ],
+      "2592,3888": [
+        "44066756160/6975757441",
+        "-44066756160/6975757441"
+      ],
+      "432,648": [
+        "-77425920/24137569",
+        "77425920/24137569"
+      ],
+      "72,108": [
+        "-1236480/83521",
+        "1236480/83521"
+      ]
+    },
+    "unknown_pair_count": 6,
+    "variance_sum": "-4/17"
+  },
+  "nonnegative_integral_rescaling": {
+    "all_unknown_coefficients_cancel": true,
+    "individual_fixed_terms": [
+      "15722016203758",
+      "-16196367709746"
+    ],
+    "literal_indices": [
+      2,
+      3,
+      12,
+      18,
+      72,
+      108,
+      432,
+      648,
+      2592,
+      3888,
+      15552,
+      23328
+    ],
+    "unknown_coefficients": {
+      "12,18": [
+        "-15067636072560",
+        "15067636072560"
+      ],
+      "15552,23328": [
+        "7923115003200",
+        "-7923115003200"
+      ],
+      "2,3": [
+        "0",
+        "0"
+      ],
+      "2592,3888": [
+        "12735292530240",
+        "-12735292530240"
+      ],
+      "432,648": [
+        "-6466690264320",
+        "6466690264320"
+      ],
+      "72,108": [
+        "-29845621317120",
+        "29845621317120"
+      ]
+    },
+    "unknown_pair_count": 6,
+    "variance_sum": "-474351505988"
+  },
+  "proof_blob": "ecde405cba608286737eeb4302ab01c1fe88ed3b",
+  "reviewer": "Agent9 (single persistent reviewer identity)",
+  "scope": "Exact finite algebra only; see signed review for analytic proofs and source scope.",
+  "sharp_nonnegative_torus_norm_identity": {
+    "equal": true,
+    "laurent_coefficients": {
+      "-1": "4",
+      "-2": "-2",
+      "0": "21",
+      "1": "4",
+      "2": "-2"
+    }
+  },
+  "signed_8_variable": {
+    "all_unknown_coefficients_cancel": true,
+    "individual_fixed_terms": [
+      "-1",
+      "-1"
+    ],
+    "literal_indices": [
+      2,
+      3,
+      12,
+      18,
+      72,
+      108,
+      432,
+      648
+    ],
+    "unknown_coefficients": {
+      "12,18": [
+        "2",
+        "-2"
+      ],
+      "2,3": [
+        "0",
+        "0"
+      ],
+      "432,648": [
+        "-2",
+        "2"
+      ],
+      "72,108": [
+        "0",
+        "0"
+      ]
+    },
+    "unknown_pair_count": 4,
+    "variance_sum": "-2"
+  },
+  "supplement_blob": "ed8406e766999246d66cbc209f6a125c449b000c"
+}
