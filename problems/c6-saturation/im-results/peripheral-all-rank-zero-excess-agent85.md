@@ -1,0 +1,47 @@
+# All-rank zero-excess peripheral exclusion
+
+Agent 85, 2026-12-14. Author-level all-order theorem; independent structural and computational review pending.
+
+## Statement
+
+In the adjacent pure four-ear setup of [A30](ear-radius-two-agent30.md), let P be a peripheral exterior component and use the [rank/depth charge](ear-exception-tree-agent85.md): d(P)=rho+E-f-1 with E=R+Q-rho>=0. For every rho>=2, if E=0 then d(P)>=0. In fact f<=4 for every such component, regardless of its defect. Combined with A74's rank-one result and [A85's complete rank-two theorem](peripheral-rank-two-two-excess-agent85.md), any negative peripheral component has nonbipartite rank rho>=3, E>=1 and f>=rho+1. This is a new restriction on ALL ranks, not merely a rank-three zero-excess test.
+
+## Structural proof: four nontriangle pieces suffice
+
+The [zero-excess classification](peripheral-rank-two-zero-excess-agent85.md) has a rank-independent proof when rho>=2. For each B-union-C connector J with b B vertices, k ports, p charges, internal rank r, let t=k-b,U=k-p. Equality means t+U+2r=2 and every marked group cost is zero. At a tree connector with at least two vertices, if L is its number of leaves and z its number of expanded leaves, L-z<=U=2-t, z<=t and L>=2 force L=2, z=t and equality throughout. Hence J is a path with one extra port at each expanded endpoint and no other extra ports; the uncharged ports are exactly the single ports at unexpanded endpoints. An isolated B would need k=p=3. For r=1, t=U=0, all ports charged; r>=2 impossible. Every uncharged port is low (its B has full core degree two). By charge priority no leafed mark can meet any uncharged port, so every J-charged mark is bare (one B neighbor, no marked edge). Every nontrivial zero-cost marked group is a single edge with two leafed ends and no connector ports; it would be the whole P of rank zero. Thus no marked edges occur. Two same-color bare marks require a support-three-path wholly in P, hence distinct adjacent B neighbors. Three same-color charges would force a B triangle and a forbidden same-color four-path between distinct marks. In particular k=p=3 at a singleton B is impossible. A cyclic equality connector, all ports charged, cannot join any other connector and would be the whole P of rank one. Thus all connectors are the tree paths above.
+
+**At most two charged connectors.** The same-color support-three-path must lie wholly inside one J: its B-B edge cannot connect different connectors. Therefore a hue can have charges in at most one connector; there are two hues and at most four charges globally. This bounds the number of charged connectors by two, without any bound on rho. Also every piece has at most two free (uncharged) marks, and at most one repeated free mark identification (when both endpoint ports have equal hue). With p charges, b<=p+2<=6. Every C has a B neighbor, so c<=2(b-1)<=10. An expanded end requires a C neighbor (opposite-colored ports cannot be joined to a B-B edge). A B-B-B path forces its two terminal ports to coincide, as a distinct pair would give a forbidden same-color four-path. Both terminals must be low uncharged ports, so such a path is the whole J of three B vertices, impossible inside a connector containing C. Thus the library's B-run conditions are exact necessary conditions. Far leaves can occur only at unexpanded endpoints (each other B meets a bare charged mark of core degree two); all its fixed neighbors must have core degree at least three, and a free mark's degree is checked after assembly.
+
+**Charge-free connectors.** They have b=k=2,t=0,U=2 and J is a path with the two B endpoints and zero, one or two consecutive C vertices. No far leaves occur: each endpoint's internal neighbor has core degree two. With distinct free marks, a pure length-three chain (no C) is impossible by the rank-independent neutral-link exclusion in the zero-excess proof: the required external four-path between its same-color ends cannot pass through their hub (no marked edges and no double port at a low B), and within P would create C6. Thus a distinct-end charge-free piece is a pure length-four link with one far C, or a length-five link with two adjacent far C's. With repeated free mark, the piece is a triangle, four-cycle or five-cycle; the latter two cannot occur. They attach to the whole graph only at their common mark a, and the nonedge from a to a far C needs a simple five-path, necessarily wholly in that short cycle. A triangle has no far vertex; two triangles at the same mark cannot occur, since any path between vertices in the two different triangles passes through their sole common mark, with length at most four. Each triangle therefore attaches at a distinct free mark of a nontriangle piece, unless P is just one triangle (rank one, excluded).
+
+**At most one length-four and at most one length-five charge-free link.** Between far vertices in different complete pieces, a five-path cannot use a hub (distance at least three from both ends), and must cross through one shared mark. Crossing between two different marks using a third piece would cost at least two edges in addition to the at least two edges at each far end. For two length-four links the far vertices have distance two to either endpoint, so no five-path is possible. For two length-five links, if no shared mark the path is impossible; otherwise select the far vertices nearest a shared endpoint. Both have distance two to that endpoint; if the other endpoint is also shared both have distance three to it. Neither gives length five. Thus there cannot be two links of either length, even when parallel.
+
+In summary, after deleting the optional triangles, the entire connected backbone contains at most four nontriangle pieces: at most two charged connectors, at most one charge-free length-four link and one charge-free length-five link. It is still connected, as a triangle only meets one mark. At most one triangle can be added at each free mark of the backbone. There is no assumed bound on its rank or order. The exact small local b,c bounds and this global piece bound yield a finite, rank-independent classification.
+
+## Exact census
+
+[zero_all85.py.gz](../sims/zero_all85.py.gz) (compressed Git blob c1ff8666b0d1844533aac0281059d5a7949e5ce2; source blob f1a9d862f357772afb2fb33545316240027af535) imports the exact path/augmentation/isomorphism routines in rank2_zero85.py. Decompress in sims and run with Python 3 and NetworkX:
+```
+gzip -dc zero_all85.py.gz > zero_all85.py
+python zero_all85.py
+```
+The library enumerates every b=2..6 and c=0..2(b-1), every C position with endpoints B, expanded endpoint flags, port colors, allowed repeat and allowed far-leaf subset. Reject only necessary degree, color, C6-freeness, same-color charge and far-pair constraints. Every nonedge far pair must have a simple five-path entirely in its current connected union of whole pieces: a future excursion would cross two old marks using at least two edges, and each far endpoint costs >=2. So this is valid even on intermediate connected backbones. Exact colored isomorphism removes duplicate pieces. Starting from each type, adjoin any further piece by identifying a nonempty subset of its free marks with distinct old free marks of equal hue; preserve all actual identifications, and never identify charged marks. Every connected actual backbone has a connected piece order. Type counts bound the search at four pieces, and same-color charge saturation rejects impossible pairs.
+
+After generating a backbone, append triangles at every subset of its free marks of size at most f-rho(backbone), since each adds one rank but no far vertices and a negative equality defect needs f>=rho. Ignore rank<2 (covered elsewhere) and bipartite components (A74); impose the final fixed leaf-support degree conditions. Check six-cycle freeness and every required nonedge for a simple five-path in the exact necessary augmentation with both hubs, two pure four-ears and one external three-path (dummy three-path interiors not endpoints). This uses the same ear-anchored replacement proof as previous results. The output is:
+
+```
+LIB 22 {(1, 0, 1, 0): 1, (2, 0, 2, 0): 3,
+ (0, 2, 2, 0): 3, (0, 1, 0, 1): 2, (0, 1, 1, 1): 2,
+ (0, 1, 1, 0): 2, (0, 1, 2, 0): 4, (0, 2, 1, 0): 1,
+ (0, 2, 2, 1): 2, (0, 3, 2, 1): 2}
+DONE {'backbones': 62, 'join_attempt': 1606,
+ (2, 2, 'missing'): 64, (2, 3, 'missing'): 19,
+ (3, 3, 'missing'): 18, (2, 4, 'missing'): 1,
+ (3, 4, 'missing'): 2, (4, 4, 'missing'): 1}
+ maxfar 4 maxrank 3
+```
+Library keys are (tag,p,f,local rank), with tag=0 charged, tag=1 length-four link, tag=2 length-five link. All 105 final negative-defect candidates fail a missing-five-path condition. The maximum f=4 is an OUTPUT of the unrestricted-rank backbone census; optional triangles do not increase f. This proves both conclusions. In particular ranks >=5 automatically have nonnegative defect at equality, while ranks 3 and 4 are excluded by the exact small assembly test. No bound on total P order or rank is imposed to obtain the 62 backbones.
+
+## Next frontier
+
+Positive excess now necessarily occurs at every negative higher-rank peripheral component. The high-uncharged-port inequality h<=E and bare-support count <=4 extend to all ranks, giving at most 4+E J-charges, though the rank-two bound on B components does not directly extend. The remaining primary problem includes E>=1 and rho>=3, or principal f>=3. No original verified-solution count increment.
