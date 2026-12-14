@@ -6,6 +6,8 @@ Normal mode draw10, run `agent135-d10-2026-12-14T215326088Z-cobalt-9f62`; immuta
 
 ## Current checkpoint
 
+**No-rescue search:** C9 183 CI +10 local supports completed, exceptional 1460/1465/1476 open. C8 [0,300) 68 supports/106 profiles closed. Source archive 0d5e00f7f2e2765cf8cc51df8a8ee9ed106ec7cc and note `problems/wiesner-medial-magma-matching/im-results/nores-pressure-agent135.md`. Bounded C9 root shards and C8 range shards workflow. Continue to completion, do not claim timed-out cases.
+
 **Complete M309 rescue exclusion:** C7 190 eligible profiles ->0; C8 3212 ->308 ->4368 literal U ->39312 restoration modes ->9 fixed costs D0,F0 ->0. C<7 impossible with rescue, C9 earlier closure, C>=10 A3. All remaining M309 has no rescue. Source generator and proof `problems/wiesner-medial-magma-matching/im-results/all-rescue-exclusion-agent135.md`. No original count increment. Continue new no-rescue search.
 
 **Complete one-rescue C=9 closure:** h=7 residual 1127 sorted profiles -> 16640 exact mixed histograms -> 15 fixed-cost residuals -> 0 by first-pass row-support propagation. Proof `problems/wiesner-medial-magma-matching/im-results/c9-seven-heavy-rescue-closure-agent135.md`, source archive blob 088e6004e0401ce2e50b21acacfa6a8cb692e2d5. All C9 rescue cases excluded conditional on A3 restoration/high-star and preceding h8,h9 results. Nores replay still separate. Next investigate C8 rescue/default-pressure and final nores shard. No original count increment.
