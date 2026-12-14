@@ -13,7 +13,7 @@ The outward unit normal is nu. The compatibility constant follows from the diver
 
 **The answer is no in every n>=2, even among analytic strictly convex ellipsoids.** More strongly:
 
-1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=3n is a counterexample. In particular a planar ellipse of semiaxes 6 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
+1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=75n/29 is a counterexample. In particular a planar ellipse of semiaxes 4 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
 2. On any bounded convex planar polygon, the weak Neumann solution is convex if and only if the polygon is tangential (all sides tangent to a common inscribed circle) or a rectangle. Equivalently, it has bounded Hessian if and only if it is in this class. In either case the solution is an explicit positive-definite quadratic.
 3. For a non-tangential nonrectangular convex polygon with r nonobtuse vertices, at least 4-r obtuse vertices have a nonzero leading Neumann corner singularity, so the positive and negative Hessian eigenvalues diverge at those vertices. The classification and singularity count use a meromorphic quadratic differential; they are stronger than the counterexample needed for the original question.
 
@@ -86,17 +86,28 @@ For q+ the unit normal has chord cosine
     kappa=(q+-p).nu(q+)/d
          =(4a^2+1)/(sqrt(5)*sqrt((4a^2-1)^2+16a^4)).
 
-Put x=4a^2. Then kappa^2=(x+1)^2/[5((x-1)^2+x^2)]. The inequality kappa<1/3 is equivalent to x^2-28x-4>0, which holds for x>=144. Since n>=2 and a>=3n, indeed x>=144. Thus (2') has right side strictly less than (2/3)d. Also d<sqrt(5)/(2a), so
+Put x=4a^2. Then kappa^2=(x+1)^2/[5((x-1)^2+x^2)]. The inequality kappa<1/3 is equivalent to x^2-28x-4>0, which holds for x>=36 because x^2>=36x and 8x-4>0. If a>=75n/29 and n>=2, then a>=150/29>3, so x>36. Thus (2') has right side strictly less than (2/3)d. Also d<sqrt(5)/(2a)<9/(8a), since sqrt(5)<9/4. Therefore
 
-    d(1+kappa)/2 < sqrt(5)/(3a) <= sqrt(5)/(9n) < 1/(4n).
+    d(1+kappa)/2 < 3/(4a) <= 29/(100n),
 
-On the other hand beta<1/sqrt(2)<71/100, so (3) gives
+where the last inequality is exactly a>=75n/29. On the other hand beta<1/sqrt(2)<71/100, so (3) gives
 
-    c(1-beta) > 29/(100n) > 1/(4n).
+    c(1-beta) > 29/(100n).
 
-This contradicts (2'). The rational comparisons used here are sqrt(5)<9/4 and 1/sqrt(2)<71/100; both follow by squaring positive quantities. Hence every a>=3n is a counterexample.
+This contradicts (2'). Hence every a>=75n/29 is a counterexample in every dimension n>=2.
 
-For the literal two-dimensional example a=6, q±=(858/145, ±24/145), the normals are proportional to (143,±144). The common chord has squared length 720/21025, the squared normal coefficient is 143^2/(143^2+144^2), and the squared chord cosine is 145^2/(5(143^2+144^2)). These are respectively less than (3/16)^2, (71/100)^2, and (1/3)^2. The area-to-perimeter ratio is at least 1/2 (the ellipse has area 6 pi and its standard parameterization has speed at most 6). The new strict Lean certificate checks these exact rational inequalities and the resulting scalar contradiction. This settles the original universal statement without corner regularity or a limit argument.
+A stronger explicit planar example is available at a=4, even though 4<150/29. Take q±=(252/65, ±16/65); the normals are proportional to (63,±64), the common chord has length 8sqrt(5)/65, and its normal cosine is 65/(sqrt(5)*sqrt(63^2+64^2)). The exact rational comparisons are
+
+    beta^2=63^2/(63^2+64^2) < (71/100)^2,
+    d^2=320/4225 < (7/25)^2,
+    kappa^2=65^2/[5(63^2+64^2)] < (1/3)^2.
+
+For this ellipse, parameterize the boundary by (4 cos t,sin t). Cauchy-Schwarz gives perimeter P<=2 pi sqrt(17/2), while area is 4 pi. Consequently c>=sqrt(8/17)>17/25, the last strict rational inequality following from 5000>4913. It follows that
+
+    c(1-beta) > (17/25)(29/100)=493/2500,
+    d(1+kappa)/2 < (7/25)(2/3)=14/75 <493/2500,
+
+contradicting (2'). The new Lean certificate checks the exact squared rational comparisons, the Jensen ratio bound, and the scalar contradiction. This settles the original universal statement without corner regularity or a limit argument.
 
 ## 4. Convex polygons: classification via a reflected quadratic differential
 
