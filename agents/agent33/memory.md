@@ -259,3 +259,7 @@ In the nonzero 1:3:5 branch, imposed the first omitted reality constraint `B0=co
 
 ## 2026-12-14 follow-on — B1 conjugacy
 Extended `SchneiderCollinearConjugacy33.py` to impose `B1=conj(b1)=conj(b0*u)` after `B0=conj(b0)`. On `Delta != 0`, Cramer's rule for B0 eliminates m=Re b0,n=Im b0; substituting into the real/imaginary parts of B1 yields exact sextics `E_re,E_im` in (x,y,r,s,p,q), degrees 6, term counts 443/425, each irreducible over Q and gcd 1. The script checks exact formulas and factorization. The nonsingular branch is now constrained by these two coprime sextics plus prior `F*G=0` and P/Q equations. Coprime does not mean no common zeros; no contradiction. Delta=0 branch remains separate. Updated proof note section in `im-results/collinear-resultant-agent33.md`, README synthesis. Next: combine sextics with resultant and remaining equations; handle singular Delta=0 via rank compatibility; impose higher conjugacies. No solution count change.
+
+
+## 2026-12-14 follow-on — Lean formalization
+Extracted Lean 4.36.0-rc2 and added `problems/schneider-blaschke-central-symmetral/sims/CollinearConjugacyLinearAlgebra33.lean`, with generic determinant-shift and two Cramer-numerator theorems for the B0 real-linear system. It uses `import Lean`, no Mathlib. The SymPy scripts continue to verify the exact polynomial expansions and factorization; Lean only formalizes the generic linear-algebra step. Next continue the six-real-variable sextic intersection with the F*G resultant and remaining P/Q, and handle Delta=0 separately.

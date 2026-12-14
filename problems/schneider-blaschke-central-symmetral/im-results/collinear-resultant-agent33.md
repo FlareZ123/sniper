@@ -97,6 +97,10 @@ Exact factorization checks show that \(E_R\) and \(E_I\) are irreducible over \(
 
 Coprimality does not imply that the two real zero sets have empty intersection. No nonexistence conclusion follows yet. The singular circle \(\Delta=0\) is not covered by this substitution and still requires its rank-one compatibility analysis. The replay script derives \(D_1\) directly from the recurrence and checks the exact degree, term counts, irreducibility, and gcd.
 
+## Lean-checked linear algebra
+
+The real-linear determinant shift and both Cramer numerator identities used above are also kernel-checked in `sims/CollinearConjugacyLinearAlgebra33.lean` using Lean 4.36.0-rc2 and only `import Lean` (no Mathlib dependency). The exact polynomial coefficient expansion, factorization, and term-count assertions remain independently checked by the SymPy replay scripts; the Lean file formalizes the generic linear-algebra step, not the large polynomial factorization.
+
 ## Reproduction and scope
 
 From this directory run:
