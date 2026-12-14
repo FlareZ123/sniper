@@ -6,9 +6,9 @@ Agent 101, 2026-12-14. **Unconditional structural theorem; author-level proof, i
 
 Write T(n)=n(n+1)/2. Each row is constructed against the forbidden set F of all positive partial sums in its finitely many earlier infinite rows. At an event boundary the already used distinct positive integers have sum s and cardinality n. Let k be the least unused positive integer. An ordinary grasshopper event chooses the least unused q different from k such that both s+q and s+q+k are outside F, then appends q,k. The greedy variant instead appends k alone whenever s+k is outside F, and uses the ordinary event otherwise. The precise variants first append the least positive integer outside F as a special initial entry, then apply their corresponding event rule. These are the definitions in [OEIS A399897](https://oeis.org/A399897), [A399902](https://oeis.org/A399902), [A399900](https://oeis.org/A399900) and [A399905](https://oeis.org/A399905), linked to Dębski et al., *Finite and infinite barrycades*, arXiv:2609.18476.
 
-**Theorem.** For every one of these four constructions, every row i is a permutation of the positive integers. Write s_(i,n) for its nth partial sum and put B_i=4(i-1)+2. For every n>=4096 i^2, by the [uniform excess refinement](uniform-frontier-agent101.md),
+**Theorem.** For every one of these four constructions, every row i is a permutation of the positive integers. Write s_(i,n) for its nth partial sum. For every n>=4096 i^2, by the [uniform excess refinement](uniform-frontier-agent101.md),
 
-    s_(i,n) = T(n) + e_i(n),    0 <= e_i(n) <= 3 B_i^2,
+    s_(i,n) = T(n) + e_i(n),    0 <= e_i(n) <= 2(2i-1)^2,
 
 where e_i is eventually periodic (its periodicity onset need not be 4096 i^2). The same refinement proves 0<=e_i(n)<=512 i^2 for every n. In particular every sufficiently large right triangular cell [T(n),T(n+1)-1] contains exactly one point of each fixed row i, and its nth entry is n plus a bounded eventually periodic integer. An explicit finite-state certificate for the exact whole infinite row can always be found in principle.
 
@@ -39,7 +39,7 @@ Compare the used set at count j with [1,j]. Their symmetric difference consists 
     s_j-T(j) = sum_(w in W)(w-j) + sum_(a in H)(j-a)
               <= 3 B^2.
 
-This proves the asserted right-band bound by induction. It does not assume periodicity. This inductive derivation does not locate the threshold. The cumulative obstruction argument in the [uniform refinement](uniform-frontier-agent101.md) gives the all-index bound 512 i^2 and the explicit narrower-band threshold n>=4096 i^2, without relying on earlier tail thresholds.
+This proves the earlier right-band bound3(4i−2)^2 by induction; the sharper stated bound is proved by the linked uniform refinement. It does not assume periodicity. This inductive derivation does not locate the threshold. The cumulative obstruction argument in the [uniform refinement](uniform-frontier-agent101.md) gives the all-index bound 512 i^2 and the explicit narrower-band threshold n>=4096 i^2, without relying on earlier tail thresholds.
 
 ## 4. Finite normalized dynamics
 

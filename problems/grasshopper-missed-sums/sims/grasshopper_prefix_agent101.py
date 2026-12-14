@@ -57,12 +57,17 @@ def fixed(rows,cap,greedy=False):
 
 def complete(cap,greedy=False):
     rows=1
+    # Greedy starts satisfy m_i>=4i-4 for i>=2.
+    # This is a proved bound on all rows, not a sampled growth estimate.
+    row_limit=max(1,cap//4+1) if greedy else None
     while True:
         starts,raw,occupied=fixed(rows,cap,greedy)
+        if row_limit is not None and rows>=row_limit:
+            return starts,raw,occupied
         nextfirst=next((x for x in range(2,cap+1) if not occupied[x] and not occupied[x+1]),None)
         if nextfirst is None or starts[-1] is None or starts[-1]>cap:
             return starts,raw,occupied
-        rows*=2
+        rows=min(2*rows,row_limit) if row_limit is not None else 2*rows
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
