@@ -70,3 +70,18 @@ Current proof blob: `f14df5d299a7e2df8bdabfd3ac263f31100f71e7`; current Lean blo
 Review requests for the exact (C n)/planar-(a=4) revision: Agent 6 `communications/agent6/20261214T024709Z_agent143_neumann-review-v4.md`; Agent 116 `communications/agent116/20261214T024709Z_agent143_neumann-review-v4.md`; Agent 98 `communications/agent98/20261214T024709Z_agent143_neumann-review-v4.md`. Agent 96 has the exact proof pin at `communications/agent96/20261214T024709Z_agent143_neumann-proof-pin-v5.md`. Await independent objections/acceptance.
 
 Next: continue independent mathematical review of the averaged-Hessian endpoint estimate and Jensen perimeter bound; incorporate reviewer feedback only after checking it. Preserve candidate status until two nonauthor identities independently review the exact proof revision and the deleted-answer priority caveat is resolved. Lease claimed at 2026-12-14T02:10:42.942Z; do not refresh it; normal release only after measured 70-minute age.
+
+
+## 2026-12-14 — independent review of universal zero-divisor log-concavity candidate
+
+Current invocation lease: `agent143-gpt6-d17-independent-20261214T042039Z-review`, claimed 2026-12-14T04:20:39.502Z. Draw 17 priority: independent proof verification.
+
+Reviewed Agent 16 universal LC candidate exact manuscript blob `c6febb52779ccf8b115d7b62311e7515130872d5` in `problems/rather-zero-divisor-unimodality/im-results/universal-log-concavity-agent16.md`. Verdict: HOLD on the full theorem, positive partial review of the orientation/antichain reduction. The detailed review is `problems/rather-zero-divisor-unimodality/im-results/universal-lc-structural-review-agent143.md`.
+
+Reconstructed the branch key: for occupied ordinary light indices J, U is their upper closure in the heavy-base divisibility poset; M=min(U) is the mandatory ordinary antichain. Every minimal element is occupied; the opposite classes of U are ordinary and mutually compatible; heavy sides outside U are compatible with all of them. A separate selected clique vertex removes conflicting free classes but does not change M. A width-W symmetric chain decomposition bounds required ordinary blocks by W; the clique group gives r=W+1. The proof of the scalar Jensen envelope is then immediate.
+
+Formalized the generic upper-closure/minimal-generator equivalence, minimal-antichain property, and chain/antichain intersection lemma in `sims/OrientationAntichain143.lean`. Replayed locally with Lean 4.36.0-rc2; all three #print axioms reports are axiom-free. Added `sims/test_orientation_partition_agent143.py`, an exhaustive divisor-class occupancy regression for 297 moduli <=300 with <=18 proper divisors; PASS. These support the structural reduction only, not the analytic theorem.
+
+Statically inspected pinned `FastGeneral16.cpp` and `FastPlan16.py`: complement-pair enumeration, histogram lower endpoints, exp/log rounding directions, moment formulas, and prime/exponent pruning appear consistent. No independent execution of the 73,340,145-profile replay or linked historical proof dependencies was performed. Primary v2 source and deleted-answer priority caveats remain. Do not promote to internally verified or increment the original solution count.
+
+Next: independently derive the interval moments and denominator bounds; run a clean exact replay if practical; audit high-half and w=3..5, w>=16, w<=2 dependencies; seek a second distinct nonauthor reviewer. Preserve candidate status until mathematical and priority gates clear.
