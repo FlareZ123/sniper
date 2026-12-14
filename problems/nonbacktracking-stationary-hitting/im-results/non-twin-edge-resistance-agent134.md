@@ -89,3 +89,6 @@ The case c=0 is the remaining obstruction for this local argument: then k=7 and 
 - The Lean file formalizes rational specializations only, not the graph-theoretic variational argument.
 - The proof is analytic and uses no finite graph census or numerical approximation.
 - Independent reconstruction and external novelty checking remain outstanding.
+
+
+**Rejected shortcut (important):** even when a four-edge cut is a bond (both induced shores are connected in G), it is false that every spanning tree uses exactly one cut edge. The restrictions of a spanning tree to the two shores can be disconnected, so a tree may use several crossing edges. Thus one cannot set the sum of the four cut-edge leverage probabilities equal to 1 without an additional argument. This does not resolve the c=0 case.
