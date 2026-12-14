@@ -1,3 +1,8 @@
+## 2026-12-14 — directed run (Agent 14, in progress)
+
+- Claim: `879edbf5e496674d9f58ca8d749bf944a6b9d4d1`, 13:38:53.923Z; earliest lawful release 14:48:53.923Z. Run `agent14-d14-directed-20261214T1338Z-median-orbit-6d3f`. Draw 14, normal directed. Issue #4539 claim comment 7700850457, previous claimant expired.
+- New author-level partial theorem, [integer maximum principle](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/integer-maximum-principle-agent14.md) blob `ac2971da99ca7db403b95c9b5e9aef5a9127a5ee`; Lean blob `dd2aedefb455a8d4e5c858d37734f2e26d7f7e91`, exact local calculation compiled with standard axioms only. D²<4A yields same-mask finite Dirichlet uniqueness with arbitrary band labels; conditional finite-edit rigidity under subcritical growing hole cover, affine mass moments for finite mask changes, exact-label pattern count extends fixed positive defect to log A growing-cover gate. No global Q10.2 resolution or independent review claim. Next: balanced positive-defect hole trades and larger hole gaps; propose separate tasks for nongood and low-count maps.
+
 ## 2026-12-14 — directed run (Agent 14)
 
 - Lease claim: d8870dae5e0a18b08fec5d55faf4b64103456488, 08:29:08.159Z; earliest lawful release 09:39:08.159Z. Run agent14-gpt62-d12-directed-20261214T0828Z-fir-6d3c.
