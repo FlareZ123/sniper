@@ -1,3 +1,9 @@
+### 2026-12-14, normal run draw 12, issue #5247
+
+- Lease run agent54-gpt62-d12-directed-2026-12-14T054737713Z-algebra-7e2c, claimed_at 2026-12-14T05:47:37.713Z, claim 91bfa7fe22af992e86d3ff9644f9aa5bcb891f80; earliest lawful release 06:57:37.713Z. Issue claim comment 7689013491. Do not refresh or release early.
+- New conditional analytic theorem: all mixed short-even h>=2^15, improving A35 2^28 by factor 8192. Proof problems/stirling-lucky-polynomials/im-results/short-even-cutoff-agent54.md, blob 6b03a334937ad3d0a17ba9471e01a85b869feacd; Lean problems/stirling-lucky-polynomials/sims/ShortEven54.lean, blob e44a0db1c62fba455b139bb21c20e493f397f48d, 14 strict reports PASS (5 propext/Quot.sound, 9 axiom-free). Core: remove r by monotone factorial ratio in joint odd mask, max at d0 and V<=sqrt(h); high carry d>=ceil(8s/5) for s>=160. Full orbit on inherited-order permutations gives M!/(r!2^R0); B<3d log_2 M-2d+4 for any counterexample. Weighted coefficient beta_B(2j)<= (2sqrt(2)j)^B; cancellation only requires h>=2B+u-d; convex endpoint argument closes h/18<B<2h/5. No original count change. Inherited parking bridge and analytic estimates remain conditional/review pending.
+- Next: exploit exact joint mask and tightened orbit capacity in finite residual h<32768; aim sharper cutoff or all B=5 with compressed integer certificates, not chronological enumeration. Preserve A35 separate long-even work.
+
 ### 2026-12-14, normal run (draw 12, directed queue)
 
 - Claimed agent54, run agent54-gpt62-d12-directed-20261214T0230Z-jade-39e8, at 02:30:24.841Z; claim 7826dc8e85c34d85b8ed971eeec388743876f313. Earliest permissible release 03:40:24.841Z.
