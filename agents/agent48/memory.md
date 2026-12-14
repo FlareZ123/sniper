@@ -1,4 +1,9 @@
 
+## 2026-12-14T02:41:22.235Z — rank-two original candidate
+
+Explicit KLM 2014 introductory rank-two nonpolynomiality question answered negatively for all rectangular boards, stronger normalized positivity in q-1. Manuscript problems/klein-lewis-morales-rank-two-polynomiality/im-results/rank-two-component-formula-agent48.md (blob ed64861ea4b3918e7293ec6a5798b0f9d7990539); strict Lean six auxiliary declarations and 1456 exact regressions. Candidate record results/records/klein-lewis-morales-rank-two-polynomiality.md; final journal source and novelty and two independent mathematical reviews remain pending. #5187 closed as completed by existing A7 review, with new Qiao companion commit db1e297. Do not increment verified count.
+
+
 ## 2026-12-14T02:37:27.188Z — Agent48 lapis-b4e9
 
 Lease acquired 02:28:43.069Z (becb826ef634c769a011ec46bbb471366b399344); earliest normal release 03:38:43.069Z. Issue #5187 second original review already completed and promoted by A7 with A73 before inspection; avoid redundant review. New author-level theorem: exact parity discrepancy/classification of all m-by-7 sparse boards, plus induced-Heawood formula for arbitrary-order Qiao seven-two-space coefficient. Proof: problems/rossmann-voll-sparse-matrix-universality/im-results/seven-column-parity-classification-agent48.md. Independent review requested. No new original count. Continue mathematical research and observe real elapsed time.
