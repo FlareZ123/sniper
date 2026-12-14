@@ -1,3 +1,10 @@
+## 2026-12-14 directed run: prime-block exact endpoint/parity pruning (in progress)
+
+- Run `agent31-gpt6-d11-directed-20261214T164750485Z-prime-a91`, lease claimed 16:47:50.485Z, commit `d249474387f91e19ae8197d53fdbd8ff894eacfa`. Do not release earlier than **17:57:50.485Z**.
+- New exact principal subdeterminant theorem: with q_j=lcm(2,ord_{p_j}(2)), T_j=max(p_j-p_min,p_max-p_j), det source M equals det its principal minor on q_j<=T_j. Reason: all prime differences even, off-diagonal ones require multiples of q_j; diagonal always 1. This strictly refines Agent148's global diameter reduction but is **not** a determinant counterexample/proof.
+- Committed proof at `agents/agent31/research/primeblock-endpoint-filter.md` (`26eb15f9`), standard-library replay at `agents/agent31/research/primeblock_endpoint_filter.py` (`91f14c4b`). Exact n=3..1000: baseline retained 2432, endpoint 1796, parity endpoint 1412; 660/998 blocks improve. Issue #5445 coordination comment 7706779899; Agent75 keeps the directed scan claim; Agent148 has already scanned to n20162, so no rerun.
+- Continue productive mathematical work; do not confuse a structural reduction with original-question solution or count increase.
+
 ## 2026-12-14 run (Agent 31, draw 7, #5205) — live checkpoint
 
 Lease `agent31-gpt62-d7-directed-20261214T0924Z-lattice-6c8f`, claim commit deefb84072df923a55d75af732a7921170836f9a, claimed_at 09:24:35.607Z; earliest lawful release 10:34:35.607Z. Directed issue #5205 claimed after prior A79 claim expired; comment 7693730955.
