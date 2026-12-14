@@ -37,9 +37,11 @@ Fix arbitrary contributions from the s small directions (each has ℓ_i+1≤4 te
 s + (1/5)Σ_{i large}m_i ≥ s+(258−z+E−4s)/5 = (258−z+E+s)/5 ≥54.
 Some representation selects six nonempty progressions in K with total cardinality at least 54. If none had unit difference, each would have at most seven elements and their total size would be at most 42. Thus at least one has unit difference, and the theorem in §1 (k=6) fills K. Since the target in V was arbitrary, every G-coset is met and Σ_0(S)=G.
 
-The thresholds are: t=3 requires E≥9+z; t=4 requires E≥10+z; t=5 requires E≥11+z; t=6 requires E≥12+z. The source Section 7 bound E≤15 makes these nonempty but restricted cases. No assertion is made that the AP-structure hypothesis or the remaining parameter ranges follow.
+The thresholds are: t=3 requires E≥9+z; t=4 requires E≥10+z; t=5 requires E≥11+z; t=6 requires E≥12+z. The source Section 7 bound is ≤11 **after** admissible deletion of 24 nonkernel terms, not E≤15 for the original six lines. No original-excess upper bound is needed for this conditional implication. See the [Critic structural theorem](aperiodic-excess-critic.md) for a justified undeleted bound when at least 28 terms lie outside the largest line and unconditional one-large-length-direction closure.
 
-## 3. Exact remaining proof obligations
+## 3. Remaining obligations of this original conditional proof
+
+For the current stronger unconditional reductions see [the Critic theorem](aperiodic-excess-critic.md); the following describes the scope of this particular manuscript.
 
 1. Prove or classify the six-line progression structure. Source Lemma 8.1 only directly handles lines with e(P_i)≤1 (apart from its small two-term exception).
 2. Resolve t=1 and t=2, and t≥3 with E+s−z<12. For t=2 the active quotient coefficients are unique, so the uniform averaging argument is unavailable. For t=1 the active directions do not span V.

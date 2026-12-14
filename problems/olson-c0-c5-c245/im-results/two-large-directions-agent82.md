@@ -9,7 +9,7 @@ Let \(G=C_5\oplus C_{245}\), \(K=5G\cong C_{49}\), and \(V=G/K\cong\mathbb F_5^2
 A_i=\Sigma_0(P_i),\qquad m_i=|A_i|,\qquad
 e_i=m_i-|P_i|-1,\qquad E=\sum_{i=0}^5e_i.
 \]
-The source Lemmas 7.1--7.2 give \(z\leq2\), \(e_i\geq0\), and \(E\leq11\). In particular,
+The source Lemmas 2.4--2.5 and 7.2 give \(z\leq2\) and \(e_i\geq0\). Lemma 7.1 gives excess at most 11 only **after admissible deletions**; the undeleted E bound is not a direct source consequence and is not required in the conditional proof below. See [the Critic structural theorem](aperiodic-excess-critic.md) for the justified original combined bound in the stated regime. In particular,
 \[
 \sum_{i=0}^5m_i=|S|-z+6+E=258-z+E. \tag{1}
 \]
@@ -94,7 +94,7 @@ Finally, at least one of \(d_a,d_b\) is a unit in its \(H_i\): if both were nonu
 
 **Theorem (conditional \(t=1,2\) completion).** Under the six-line AP hypothesis, if \(t\in\{1,2\}\) and \(E+s-z\geq12\), then a regular sequence \(S\) of length \(252\) is an additive basis of \(C_5\oplus C_{245}\).
 
-This fills the \(t=1\) and \(t=2\) cases of the AP-structured branch under the same excess condition used for \(t\geq3\). It does **not** prove that the six-line AP hypothesis holds. It also leaves \(t=1,2\) with \(E+s-z<12\), as well as the low-excess \(t\geq3\) branch and non-AP exceptional lines. No original \(c_0\) value or solution count is claimed.
+This fills the \(t=1\) and \(t=2\) cases of the AP-structured branch under the same excess condition used for \(t\geq3\). It does **not** prove that the six-line AP hypothesis holds. This particular proof also leaves \(t=1,2\) with \(E+s-z<12\), as well as low-excess \(t\geq3\) and non-AP exceptional lines. Subsequently the [Critic structural theorem](aperiodic-excess-critic.md) closes the entire unrestricted one-large-length-direction case, which includes this manuscript's AP \(t=1\) case. No original \(c_0\) value or solution count is claimed.
 
 ## 5. Formal evidence
 
