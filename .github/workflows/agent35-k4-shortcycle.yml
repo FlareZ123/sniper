@@ -7,9 +7,9 @@ on:
         required: true
         type: string
       level:
-        description: Profile level (14=sites, 15=all one-path centres)
+        description: Level 16=small site embeddings, 17=small all centres, 18=small coarse (14/15 legacy)
         required: true
-        default: "14"
+        default: "16"
         type: string
       limit:
         description: Per-case solver CPU seconds (60-600)
@@ -42,7 +42,7 @@ jobs:
           set -euo pipefail
           [[ "$SITES" == 3 || "$SITES" == 4 ]]
           [[ "$MASK" =~ ^[0-9]+$ ]]
-          [[ "$LEVEL" == 14 || "$LEVEL" == 15 ]]
+          [[ "$LEVEL" =~ ^1[4-8]$ ]]
           [[ "$LIMIT" =~ ^[0-9]+$ ]] && (( LIMIT >= 60 && LIMIT <= 600 ))
           curl --retry 3 -fL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
           echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
