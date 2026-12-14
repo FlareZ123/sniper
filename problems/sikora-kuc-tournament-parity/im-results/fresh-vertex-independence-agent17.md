@@ -160,6 +160,32 @@ At `m=5`, the correction is
 `-20 binom(n,6)+105 binom(n,7)`.
 These are exact integer coefficients, not asymptotic expansions. QED.
 
+### Exact third central moment and asymptotic signed skewness
+
+The factorial-moment theorem immediately gives the exact third central moment
+```
+E[(X_m-Np)^3]
+  = N*p*(1-p)*(1-2p) + 6*p^3*sum_t (-1)^t C_t(n,m).           (17)
+```
+This follows by substituting `X^3=(X)_3+3(X)_2+X` and `X^2=(X)_2+X` into the definition of the third central moment; the independent-binomial contribution is `Np(1-p)(1-2p)`.
+
+More surprisingly, the correction is generally of higher polynomial order than the independent-binomial term. Fix `m=2k+1>=3` and let `n` tend to infinity. The `t=k` summand, whose common intersection is a **single vertex**, has
+```
+6*C_k(n,m) = n^(m+k)/(k!)^3 + O_m(n^(m+k-1)).
+```
+All smaller `t` give at most `O_m(n^(m+k-1))`. The usual binomial third central moment is `O_m(n^m)`, and `m<=m+k-1` for `k>=1`. Hence
+```
+E[(X_m-Np)^3]
+ = (-1)^k * p^3/(k!)^3 * n^(m+k) + O_m(n^(m+k-1)).          (18)
+```
+Together with the exact variance `Np(1-p)` and `N=n^m/m!+O_m(n^(m-1))`, this yields the **signed skewness asymptotic**
+```
+E[(X_m-Np)^3] / Var(X_m)^(3/2)
+  = (-1)^k A_m*n^(-1/2) + O_m(n^(-3/2)),                    (19)
+A_m = (p/(1-p))^(3/2) * (m!)^(3/2)/(k!)^3 > 0.
+```
+The leading sign alternates with `m mod 4`, whereas an independent binomial count of `N` successes would have skewness of order `n^(-m/2)`. For `m=3` and `m=5`, the leading constants are respectively `-2 sqrt(2)` and `+2 sqrt(2)`. This is a new exact consequence of the triple overlap law; it is **not** a central-limit theorem or a deterministic extremal bound.
+
 ## Complementary deterministic obstruction: three one-deletion sets cannot succeed
 
 **Theorem (sharp one-deletion multiplicity bound).** Let `m>=3` be odd, let `U` have `m+1` vertices, and let `T` be any tournament on `U`. Of the `m+1` induced `m`-vertex subtournaments `T[U\\{i}]` (`i in U`), at most **two** have all outdegrees of parity `c_m=(m-1)/2 mod 2`. This is sharp: a tournament with two successful deletion sets exists for every odd `m>=3`.
