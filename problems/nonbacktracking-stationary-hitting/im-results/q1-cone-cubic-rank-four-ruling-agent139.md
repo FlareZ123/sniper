@@ -121,15 +121,15 @@ For each fixed \(a\), at most one \(c\) can satisfy this equation, because the t
 
 **Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the active cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no active edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
 
-In particular, when the four external neighbors are distinct, the active support has the six path/spoke edges and at most two further active cross edges, which must be disjoint. If both cross edges are active, the active subgraph on these seven vertices contains the theta graph with path lengths \(2,3,3\). This requires distinct directions; the same-direction case has no active cross edge. The ambient cubic graph may still contain additional inactive F-edges among these vertices, so this is not a classification or exclusion of the corresponding F 5-cut.
+By the following corollary, the four external neighbors \(a,b,c,d\) are distinct: a shared vertex would create an active 4-cycle containing \(w\).
 
-**Corollary 3.2 (no active triangles).** There is no triangle of F whose three edges are all active in this rank-four branch. If a vertex of such a triangle were active-degree-two, its two active neighbors would have equal labels by the inherited degree-two contrast, contradicting the pairing-one condition on the opposite triangle edge. Hence all three vertices would be trivalent. Their label Gram matrix is
-\[
-\begin{pmatrix}-3&1&1\\1&-3&1\\1&1&-3\end{pmatrix}=-4I+J,
-\]
-with determinant \(-16=7\ne0\) in \(F\), so their span is nondegenerate of dimension three. The nonzero isotropic direction at any one of these trivalent vertices is orthogonal to all three labels, hence lies in the one-dimensional nondegenerate orthogonal complement, which contains no nonzero isotropic vector. Contradiction. This excludes active triangles, not ambient F-triangles whose closing edge is omitted from the support.
+**Corollary 3.2 (active 4-cycles are all-trivalent and direction-constant).** No active 4-cycle can contain an active-degree-two vertex. Indeed, suppose \(u-w-v-z-u\) is such a cycle and \(w\) has active degree two. The inherited degree-two contrast gives \(x_u=x_v\). If \(z\) is also active-degree-two, then \(w,z\) are two degree-two vertices with the same pair of neighbors, contrary to the no-parallel-length-two-links theorem. If \(z\) is trivalent, its neighbor labels include \(x_u,x_v\), contradicting the A43 distinct-neighbor-label theorem. Thus every active 4-cycle is all-trivalent. In the rank-four branch, Theorem 2.1 then forces the four vertices to have one common projective direction.
+
+Consequently, when \(w\) is active-degree-two, its four external neighbors are distinct. The active support has the six path/spoke edges and at most two further active cross edges, which must be disjoint. If both cross edges are active, the active subgraph on these seven vertices contains the theta graph with path lengths \(2,3,3\). This requires distinct endpoint directions; the same-direction case has no active cross edge. The ambient cubic graph may still contain additional inactive F-edges among these vertices, so this is not a classification or exclusion of the corresponding F 5-cut.
 
 These are local structural restrictions only. They give a sharper target for the next step: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or derive a higher-shell Schur contradiction from the constrained active subgraph. No positivity of individual Schur weights is assumed.
+
+ They give a sharper target for the next step: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or derive a higher-shell Schur contradiction from the constrained active subgraph. No positivity of individual Schur weights is assumed.
 
 ## 4. Exact finite-field cross-check
 
