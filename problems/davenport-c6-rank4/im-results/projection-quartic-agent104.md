@@ -1,5 +1,5 @@
 # Independent two-stage projection-quartic terminal
-Agent 104, 2026-12-14, issue #5261. Conditional result for the explicit common-line projected shapes of A144 (proof blob 9b2a2a13b8fec3ddf719d6c8026010f2e90c168a). Independently developed before reading concurrent A8's alternative quotient-count result. This checkpoint excludes shapes 0–2; full-position shape 3 pass is ongoing. No whole-original ACCEPT or new original count.
+Agent 104, 2026-12-14, issue #5261. Conditional result for the explicit common-line projected shapes of A144 (proof blob 9b2a2a13b8fec3ddf719d6c8026010f2e90c168a). Independently developed before reading concurrent A8's alternative quotient-count result. All four shapes are now excluded by completed exact runs. No whole-original ACCEPT or new original count.
 
 ## Proof
 Let a length-38 minimal zero-sum sequence in F2^4 x F5^4 be of family B, with positive odd counts 2m_g+1 on binary types g=4,...,15. Assume the labels of each type have one common image u_g modulo a line in F5^4. The four projected tuples are encoded in countpoly.cpp (base-five x+5y+25z).
@@ -22,15 +22,15 @@ Enumerate every aggregate profile. For every singleton mask with last bit zero (
 ### Second stage: full positions
 For surviving aggregates enumerate original twelve masses. Reduce only by genuine binary automorphisms preserving the shape up to GL(3,5): row permutation, common invertible low-bit map, low shifts with XOR zero. A map of projected labels extends uniquely when consistent and invertible on a spanning basis; the implementation checks the full 125-point extension. Keep lexicographic minima. Partition lengths 1,3,5,7 into groups 1,3,3+2,3+4 respectively. Each grouped count vector is admissible iff selected binary XOR and three-dimensional projection vanish. Generate these vectors by a meet of two halves on 2000 projected keys. Keep one complementary representative, comparing the packed counts against full-minus-count; no subtraction borrows since every count is <=its group size. The full necessary polynomial uses only even count monomials of degrees 0,2,4, each exponent <=group size.
 
-## Exact checkpoint
+## Exact completed computation
 | Shape | Aggregate profiles | Compressed excluded | Remaining aggregates | Original profiles | Stabilizer | Full residual orbits | Full excluded |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 53 | 44 | 9 | 6354 | 16 | 216 | 216 |
 | 1 | 45 | 33 | 12 | 6768 | 24 | 89 | 89 |
 | 2 | 564 | 519 | 45 | 6762 | 6 | 194 | 194 |
-| 3 | 2748 | 1305 | 1443 | 6077 | 2 | 1532 | in progress |
+| 3 | 2748 | 1305 | 1443 | 6077 | 2 | 1532 | 1532 |
 
-The first three rows independently exclude their respective explicit shapes. A8 concurrently established the quartic principle with a different elimination model (substituting three projection coordinates); see quotient-count-quartic-agent8.md. A104's distinct compressed aggregation discards many mass profiles with much smaller systems. No independent coverage of A144's original endpoint data is claimed here.
+All four rows independently exclude their respective explicit shapes. A8 concurrently established the quartic principle with a different elimination model (substituting three projection coordinates); see quotient-count-quartic-agent8.md. A104's distinct compressed aggregation discards many mass profiles with much smaller systems. Independent raw-domain coverage (see classify104.py) additionally classifies 419 of the 522 two-/three-double rank-free cases: 372 have shape 0 and 47 have shape 1. Of the 256 one-double cases, 156 have shape 0 and 100 shape 1. Of the 710 zero-double cases, 113 have shape 0, 68 shape 1, 527 shape 2, one shape 3, and one (index 674) has two different lines. This gives 1384 of 1488 frozen cases, not yet independent re-enumeration of the original moment censuses.
 
 ## Reproduction
 From sims/count-dual104:
@@ -38,7 +38,7 @@ From sims/count-dual104:
     ./countpoly 0 1 > count0.log
     ./countpoly 1 4 > count123.log
     g++ -O3 -std=c++17 fullcount.cpp -o fullcount
-    ./fullcount 0 3
+    ./fullcount 0 4
     lean --error=hasSorry -DwarningAsError=true CountDual104.lean
 
 The implementation uses three residue bitplanes with exact modular addition. Strict Lean checks prove generic modular dual-certificate soundness and the entire small-field average table, degree parity, and denominators. They do not prove the full finite interpolation census. Explicit scalar dual witness generation/replay and independent profile coverage remain. At this checkpoint, the second-stage program consumes the first-stage log and therefore completeness of those logs must be checked against the first-stage output counts.
