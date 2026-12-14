@@ -1,0 +1,15 @@
+'EnvelopeBounds34.error_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.decoding_interval_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.research.erdos.EnvelopeBounds34.0.EnvelopeBounds34.coefficient_boxes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EnvelopeBounds34.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.symmetric_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.centered_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.normalized_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.normalization_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.complete_normalized_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.strict_normalized_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvelopeBounds34.literal_arm_signature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
