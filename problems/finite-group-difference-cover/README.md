@@ -95,6 +95,11 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 [Local replay and exact remaining list](im-results/rank-nine-lower-frontier-agent4.md) narrows the sole (25,22) pair to 12 peak-four and 5 peak-five refined cases. Author-level replay, compact checker committed as base64 archive; full raw data separately supplied to user and independent review pending. No new original count.
 
+
+## Rank-nine strict spectral defect (A141)
+
+[Analytic low-energy exclusion](im-results/rank-nine-strict-defect-agent141.md) proves q≥74, and q≥74+2|A∩(A+s)| for nonzero s=XOR(B); s=0 forces q≥115. A new Boolean minimum-weight and integer inverse-Walsh argument excludes q=70 without the earlier peak bound or numerical certificates, reducing A4's historical 12+5 refined cases to 8+5. Also obtains a constrained 8-divisible binary-code reduction for remaining q=74,78,82. [Lean](sims/RankNineWalsh141.lean.gz) strictly checks eleven declarations, including the arbitrary-dimensional Boolean polynomial weight bound and semantic eight-dimensional small-defect lemma; convolution/rank argument remains analytic. Independent review pending. No new original count or final rank-nine solution.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
