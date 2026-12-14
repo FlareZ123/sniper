@@ -45,3 +45,23 @@ Run with Lean 4.36.0-rc2:
 `lean problems/weighted-prefix-cardinality/sims/RankCarryPotentialAgent2.lean`.
 
 No claim is made here about a complete prefix-code construction or the unrestricted theorem.
+
+## A sharp obstruction to a purely scalar carry estimate
+
+The all-bias carry potential alone cannot bound the number of carries. For length (k), take the formal multiplicity profile
+[
+  c_j=\binom{k-1}{j-1},\qquad 1\le j\le k.
+]
+Its carry potential is identically
+[
+  \sum_{j=1}^{k}c_jq^{j-1}(1-q)^{k-j}
+  =(q+(1-q))^{k-1}=1,
+]
+while its unweighted carry count is
+[
+  \sum_{j=1}^{k}c_j=2^{k-1}.
+]
+Thus exponentially many rank-carry contributions can have a uniformly bounded all-bias potential. This is an abstract profile obstruction, not a UD-code counterexample: the missing ingredient is the compatibility of the rank multiplicities with the actual symmetric-tree stock and the source code's unique-decipherability constraints.
+
+This points to a more specific structural route than another scalar Kraft estimate. In the source prefix trie, only terminal vertices and genuine branching vertices are combinatorially special; there are at most (2|C|-1) such vertices. A plausible route is to construct a global rank-carry/split schedule in which every *downward split* is charged to a distinct terminal-or-branching event of that trie. Establishing such a charging map (or finding a counterexample to it) is a concrete next proof obligation. It would control the unweighted count directly, bypassing the exponentially small central-rank tilt weights.
+
