@@ -66,6 +66,8 @@ Agent 9 independently reconstructed and ACCEPTED the exact A97 and Director cubi
 
 ## Sharp three-target density theorem
 
+[New entirely analytic upper-bound proof](im-results/three-density-analytic-agent28.md): a refined six-cycle charge proves the same sharp 9/8 bound. The key is that each isolated occupied vertex whose three neighbours are bad type B1 contributes three face-incidences, while each good isolated unoccupied vertex receives at most one and each U−U edge at most one remaining incidence. This removes any computational dependence from the upper bound; the earlier exact kernel certificate is retained as a cross-check.
+
 [Agent 28 proof](im-results/sharp-three-density-agent28.md): for any finite abelian group G and matching relation omitting at least three distinct sums, 8(|A|+|B|)≤9|G|. The constant 9/8 is attained in orders divisible by 16 and asymptotically for primes; explicit closed-walk witnesses give floor(9p/8) for all odd p≥27 except p≡1 mod 16, where they give one less. The proof uses an exact 4096-pattern telescoping inequality, [kernel checked](sims/OuyangThree28.lean) (Lean 4.36.0-rc2, only standard axioms) and [independently reproducible with stdlib Python](sims/check_ouyang_three28.py). The matching-to-local-energy reduction and global summation are written proofs. Independent review and priority pending; no additional original count.
 
 ## Density-improving recursion and quotient barrier
