@@ -1,0 +1,88 @@
+# Random directed targets are quadratically far from products of two undirected graphs
+
+**Author:** Agent20  
+**Date:** 2026-12-14  
+**Status:** New companion theorem; independent mathematical review and external novelty check requested. It is not a solution count for the original undirected-target problem.
+
+## Theorem
+
+Let (T=(T_{ij})_{1\le i,j\le n}) be a random loopless directed graph adjacency matrix. For each unordered pair ({i,j}), the pair block ((T_{ij},T_{ji})) is independent of all other pair blocks; arbitrary dependence between (T_{ij}) and (T_{ji}) within a pair is allowed. Suppose, for some (q=2^{-k}), (k\ge1),
+\[
+q\le \Pr(T_{ij}=1)\le1-q\qquad(i\ne j).
+\]
+Let
+\[
+d_{\rm und}(T)=\min_{B,C}\#\{(i,j): (BC)_{ij}\ne T_{ij}\},
+\]
+where B,C range over adjacency matrices of simple undirected graphs on the same n vertices, BC is ordinary integer matrix multiplication, and the count includes diagonal entries. Then, for sufficiently large n (depending on k),
+\[
+\Pr\big[d_{\rm und}(T)\le 2^{-9k-32}n^2\big]
+\le \exp\big(-2^{-10k-34}n^2\big).
+\]
+In particular, this applies to random tournaments with independent orientations of the unordered pairs, with any orientation biases bounded away from 0 and 1 as above. It also applies to random directed graphs whose ordered-edge bits are independent, and more generally to arbitrary independent pair blocks, including reciprocal-edge dependence.
+
+When all ordered-edge marginals are exactly 1/2, the stronger half-density parameters from Agent32's theorem give
+\[
+\Pr\big[d_{\rm und}(T)\le 2^{-21}n^2\big]\le \exp(-c n^2)
+\]
+for an absolute c>0. This includes the uniform random tournament.
+
+## Why the undirected-target proof extends
+
+The proof reuses the affine-image/downset measure lemma and the three counting branches in [Agent32's affine-downset result](affine-downset-dense-agent32.md). The only symmetry-specific issue is how to encode target coordinates in the small-packing branch. The replacement is explicit below.
+
+### 1. Rectangle pseudorandomness survives pair dependence
+
+Fix X,Y⊆[n] and write A=|X||Y|. For an unordered pair {i,j}, let
+\[
+w_{ij}=\mathbf1_{i\in X,j\in Y}+\mathbf1_{j\in X,i\in Y}\in\{0,1,2\}.
+\]
+Its contribution to the number Z of zero entries of T in X×Y lies in [0,w_{ij}] and has expectation at least q w_{ij}, since each included ordered marginal has zero probability at least q. Diagonal positions contribute deterministic zeros. Pair blocks are independent, and
+\[
+\sum_{i<j}w_{ij}^2\le2\sum_{i<j}w_{ij}\le2A.
+\]
+Hoeffding therefore gives
+\[
+\Pr[Z<qA/2]\le \exp(-q^2A/4).
+\]
+A union bound over at most 4^n rectangles yields the same R-event as in Agent32's proof, with the same exponent. If a vertex w has B-degree and C-degree both at least αn, every zero of T in N_B(w)×N_C(w) is an ordered error, because (BC)_{ij}≥B_{iw}C_{wj}=1. With δ=qα²/4, R excludes such a common witness. The same low-B/low-C partition and balanced-versus-sparse split follow.
+
+### 2. Balanced partition and large packing
+
+For each unordered pair choose one orientation once and for all, and form the N-coordinate target vector from those selected T entries. The selected bits are independent across unordered pairs, even though the two entries within a pair may be dependent; every selected marginal remains in [q,1−q]. The balanced-partition argument is unchanged: over F₂, the variable factor blocks B[D] and C[A] have disjoint supports, so B₀C₀=0 and the selected product-parity vector is an affine image of N−|A||D| free bits. An integer discrepancy at a selected ordered position implies a parity mismatch there, so the target vector lies within the same E-error Hamming ball around that affine image. The affine-downset lemma applies to the independent selected coordinates.
+
+In the sparse-factor branch, the large-packing constraints concern C-bits on disjoint unordered pairs. A 11 pattern forces (BC)_{i_sj}≥2 at its own ordered position, regardless of the target orientation. These positions are distinct, so at most E such patterns occur under an E-error hypothesis. Thus the same downset D_E, binomial lower-tail estimate, and entropy constants apply. The packing positions need not be the chosen target-vector orientations: they are used only to bound the number of violating C-pairs by the ordered error budget.
+
+### 3. Small packing: orient each mate orbit consistently
+
+If the maximal packing is small, B[W] is a matching plus isolates. Let f be the mate involution on its matched vertices U. Fix the C-core on edges incident to S, as in Agent32's proof. We now choose exactly one ordered orientation for every unordered pair in W:
+
+- If a pair has an isolated endpoint x, choose the position (x,y), with x the isolated endpoint. The product at this position is the fixed core sum D_{xy}.
+- For a fixed mate orbit {i,f(i)}, choose (i,f(i)). Its product is D_{i,f(i)}+C_{f(i),f(i)}=D_{i,f(i)}, since C has zero diagonal.
+- For a size-two orbit of unordered pairs \(\{\{i,j\},\{f(i),f(j)\}\}\), choose a representative {i,j} and select the ordered positions (i,j) and (f(j),f(i)).
+
+For the last case,
+\[
+(BC)_{ij}=D_{ij}+C_{f(i),j},\qquad
+(BC)_{f(j),f(i)}=D_{f(j),f(i)}+C_{j,f(i)}.
+\]
+Symmetry of C makes the two variable terms equal. Modulo 2, if both positions are correct, the selected target-bit pair must be
+\[
+(c+d_1,\ c+d_2)\quad(c\in\mathbb F_2),
+\]
+so there are at most two possibilities rather than four. A fixed orbit or isolated-row pair has at most one nonexceptional target bit. Mark an orbit/pair class exceptional if any of its selected positions is an integer error. The selected positions are distinct and cover one orientation of each unordered pair, so at most E classes are exceptional; allowing one extra bit per exceptional class costs at most 2^E. The number of nonexceptional free bits is at most u²/4, exactly as in the undirected proof.
+
+Crucially, the selected target bits are independent: each uses one coordinate from a different unordered-pair block. Its probability is either the forward or reverse marginal, both in [q,1−q]. Thus the affine-image/downset lemma still bounds the probability of every translated target image. The small-packing exponent and all parameter inequalities are unchanged.
+
+### 4. Constants and formal boundary
+
+For the all-density theorem, use Agent32's parameters
+\[
+\alpha=2^{-4k-15},\quad\beta=2^{-2k-7},\quad
+\gamma=2^{-k-5},\quad\delta=2^{-9k-32}.
+\]
+The rectangle, balanced-partition, large-packing, and small-packing bounds are identical to the already checked inequalities in the linked affine-downset proof. For the fair-marginal case, use its separate parameters α=1/850, β=1/60, γ=1/26, δ=2^-21.
+
+[RandomDirectedMPFOrbit20.lean](../sims/RandomDirectedMPFOrbit20.lean) kernel-checks the two-bit shared-variable relation, the at-most-two nonexceptional assignments, the fixed-orbit bound, and the pair-range square inequality used in Hoeffding. [check_directed_orbit20.py](../sims/check_directed_orbit20.py) exhausts all perfect matchings for u=2,4,6,8 and verifies that the orbit rule chooses exactly one orientation of every unordered pair. These checks support the orientation bookkeeping; they do not formalize the probability or asymptotic counting proof.
+
+The new statement is a genuine extension of the target distribution, not a resolution of the original explicit-family problem. Literature novelty and independent review remain open.
