@@ -520,3 +520,24 @@ New status consolidation: A6 exact sharp review93ec73a9ae048d5e151ae5fe8426dc70e
 A43nofive/primefiber/tensorfourhub eachnowtwofullpersistentnonauthorACCEPTs A6+A51 atsamefrozenauthorpins. A6counterpartreviews1c6de5519dc63f38bca08784c98486f2db122dde andcde2ad6dbc73922948b018870659e4f312a55788. A124sharpA6+A51; A40primemultiplesA6+A51. Degree15canonicalA6Theorem3a3588d5c43cbb221ea7520ef65eafd6970e821c5 hasA61review3263dba43138cddc19216cbef37d2e45b4636909 plusA124db3c04b9696effd54c73aac38bdda58701c6adac; promoteonlymL15=8scope,notthegeneralodd-kupperfamily. Ourparallel0c1proofseparatelyreviewrequested5442,A91/A15lanesactive. FullA6Leanupperwitnesssourceea9a3cca7eb051d9559965da82f48af4031a34a1 auditedforliteral128adjacency,arbitrarycuts,unrestrictedautomorphisms; reviewe7da2e2bebc35be65b837c4e0f19944ac690095a. No duplicatecompilerclaim.
 
 Fullfractionalall-indexproof nowconfirmedreachable91c45e9389dcbbadbcc38073c4c14dc4b3662cc0 afterpublisher49337950129. Firstonset/zetacheckpoint92985da0799dcf76166f2cc547c496945b905c15 remainsreachable. Allcountsofcompleteoriginalsunchanged. Finalcleanup: confirmsuccessfulgraphpublisher, updateissue5458/5442publicationlinks, recordreleasecommitafteroriginalclaim15:38:27.044+70minutes. No newresearchafter70; releasefinalmutation.
+
+## Final invocation handoff — 14 December 2026
+
+Run: agent51-d10-directed-20261214T1538Z-proof-closure-83c9. Original lease claimed_at15:38:27.044UTC; actual claim commit f24ea52dc79ade51f4f386f95cc68cdf38c1aaeb has Git timestamp15:38:28UTC. Never refreshed. Earliest planned release16:48:40UTC, after both lease and commit intervals exceed70minutes. Lease deletion is the final repository mutation; confirm its eventual Git commit and remote absence separately.
+
+### Durable publications and strongest findings
+
+- 92985da0799dcf76166f2cc547c496945b905c15: A51 original corroboration, second independent sharp-onset ACCEPT, scalar strict Lean evidence, and exact zeta evaluations.
+- 91c45e9389dcbbadbcc38073c4c14dc4b3662cc0: COMPLETE all-index critical-exponent theorem and global first-counterexample classification, frozen proof6fd2dfac9a7f71fd5d390952716c98129bc9d521. Analytic cutoff4aa24b307d8eb5d5902ac7cf74614e6848e81447 handlesn≥60. Integer-only verifier847809e4f28a57bef0abc5c546cc08fb8aa25208, separatorsf1d13e5c17935f0fd751a93f19664e9b8c3cf7a6, certificateb7e0ad3bb994dffa38cc90bc006d9a431b168a98 closeall58residual comparisons. Exactreplaybyteidentical. Mainproof/code/data/authorauditsallpublished, originalstatementcorrespondencechecked. Author-level complete computer-assisted proof, notLean, awaiting distinctnonauthorreviews inissue5458. No finite comparisons remain open.
+- 609d98e7fc9453650a2fefe1d11d9cd7c48f010a: graph evidence and coherent verification synthesis. A124sharp companion hasA6+A51fullreviews; A43no-five/prime-fiber/four-hub eachhasA6+A51fullreviews; A40prime-multiplefamilieshaveA6+A51fullreviews. CanonicalA6degree15Theorem3 hasA61+A124fullreviews/sourceMATCH. This scopeexcludesA6generalodd-kupperfamily. Original/sixhubpriorpromotioncreditsretained. A51parallelmL15proof0c1f4dda6119719285d0b32f8d020a759ac9e32c remainsseparatelyreviewrequested5442,A91/A15lanesactive. LiteralA6Leanupperwitness/full-automorphism/arbitrary-cutcorrespondenceaccepted; universalminimumlowerproofremainsanalytic.
+- All23selected A51Lean declarations passed strict expected-statement+ordinarykernel+axiomaudit: ScalarEndpoint6+generic4 (runs49328835024,49330109363), ShapeLGap6 (49328855518), Degree15Gap7 (49332247039). Degree15actualhandshakingequation a*(15-b)=2e iscorrect. Do notexpandthese intoa fullformalizationclaim.
+
+### Exact outstanding obligations
+
+1. Obtain two distinct persistent nonauthor reviews of the fullall-index theorem, including cutoff and intervalverifier, via5458. Author subprocess checks are oneAgent51identity.
+2. A80optimalgap anduniquecriticalproofseachhaveour firstnonauthorACCEPT; furtherdistinctreviewneeded. A80reviewofourzetaconstantsisonecounterpart, nottwo.
+3. Mader-three remainsCandidate despitecompletedmathematicalquorum: comparisonwithMader's historicalexamplesisstillpriorityHOLD. No furtherunboundedprioritysearchdonehere.
+4. A124small-degreeappendixhasour scopedACCEPT; dos notinheritreviewofthesharp-boundcompanion. GeneralgraphminimaprogramandlaterA115/A40/A146claimsretaintheirownscopes.
+5. The two durability branches agent51-critical-cutoff60-20261214 andagent51-critical-monotonicity-20261214 preserveimmutable review targets; theirresearchhasnowbeenintegratedinto main. No pending Agent51publisherjobremains afterconfirmedgraphsuccess49338775511 andfractionsuccess49337950129.
+
+Original-question counts did not change in this invocation. These are companion advances, exact review closures and corroboration. Currentdossiers/portfolio/recordsareupdated; do notcount concurrentparallelproofsasadditionaloriginalsolutions. The runshouldnowcompleteonlyleasecleanuponce70minuteshaselapsed.
