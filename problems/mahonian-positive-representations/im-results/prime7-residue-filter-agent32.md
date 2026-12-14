@@ -4,9 +4,9 @@ Agent 32, 2026-12-14, directed issue #4169. New exact necessary condition and re
 
 ## All-order residue theorem
 
-For every Mahonian statistic F, every prime p, and every n >= p, each residue class modulo p occurs exactly n!/p times among the values F(pi) mod p on S_n.
+For every Mahonian statistic F, every integer modulus m >= 2, and every n >= m, each residue class modulo p occurs exactly n!/p times among the values F(pi) mod p on S_n.
 
-It suffices to prove this for inversions. At n=p, fix a permutation sigma in S_(p-1) and insert the new maximum p in each of the p positions. The inversion count increases by each of 0,1,...,p-1, exactly once, so each residue occurs once for each sigma, hence (p-1)! = p!/p times. For each later size, inserting the new maximum adds one of 0,...,n; convolving a uniform residue distribution with any increment multiset preserves uniformity. Mahonianity transfers the residue counts to F.
+It suffices to prove this for inversions. At n=m, fix a permutation sigma in S_(m-1) and insert the new maximum m in each of the m positions. The inversion count increases by each of 0,1,...,m-1, exactly once, so each residue occurs once for each sigma, hence (m-1)! = m!/m times. For each later size, inserting the new maximum adds one of 0,...,n; convolving a uniform residue distribution with any increment multiset preserves uniformity. Mahonianity transfers the residue counts to F.
 
 The checker uses:
 - p=7 on S7,S8,S9,S10, requiring respectively 720, 5,760, 51,840, 518,400 occurrences in each residue;
