@@ -29,7 +29,7 @@ Then every such cover satisfies the exact finite inequalities
 \boxed{\,9A+4H\ge n-I_n\,}.                                   \tag{2}
 \]
 
-Consequences include:
+Consequences of these elementary capacities include:
 
 - For every \(n\ge310\), at least one four-hit row has modulus strictly greater than \(n/4\).
 - Along any sequence of covers with lengths tending to infinity,
@@ -67,6 +67,19 @@ Consequences include:
    >\frac{947211}{376880}.
   \]
 
+
+The [degree-18 restricted-capacity theorem](nine-hit-small-modulus-density-agent104.md)
+now gives stronger bounds for the extreme moduli:
+\[
+M>2.63m,\qquad M>0.263n,\qquad M-m>0.163n
+\qquad(n\ge10000).
+\]
+The corresponding asymptotic lower bounds are \(2.63\), \(0.263\), and
+\(0.163\), respectively.
+The elementary results below retain their independent proofs, their earlier
+finite threshold for \(M>5m/2\), and their exact interpretation through
+unused modulus slots and interior capacity deficits.
+
 There is also a uniform finite version of (3):
 \[
 4H\ge\frac{13n-4717}{840}.                                    \tag{6}
@@ -77,10 +90,10 @@ For example, (1) forces \(H\ge5\) at \(n=1000\), \(H\ge9\) at \(n=2000\), and \(
 
 | Length | If the small-modulus nine-hit count is | Then the upper-band four-hit count is |
 |---:|---:|---:|
-| \(2000\) | \(A=3\) | \(H\ge52\) |
-| \(10000\) | \(A=14\) | \(H\ge258\) |
+| \(2000\) | \(A=4\) | \(H\ge50\) |
+| \(10000\) | \(A=16\) | \(H\ge254\) |
 
-These are necessary conditional bounds, not assertions that covers with those parameters exist.
+The [localized PWL theorem](localized-nine-density-agent104.md) forces \(A\ge4\) at length 2000 and \(A\ge16\) at length 10000. The table gives the necessary H count if the corresponding minimum A count is attained. It does not assert that covers with those parameters exist.
 
 ## 2. Literal row capacities
 
@@ -211,31 +224,67 @@ then (4) forces
 \]
 the full asymptotic capacity of the A modulus window. More generally, an excess of at most \(\varepsilon\) above the lower high-four-hit point density permits a deficit of at most \(\varepsilon/9+o(1)\) from full A-window occupancy.
 
-Conversely, couple (4) to the [degree-18 small-modulus density theorem](nine-hit-small-modulus-density-agent104.md). Its lower-density endpoint is
+The joint constraint also gives a tradeoff that is independent of any
+particular lower-density certificate:
 \[
-\rho=
-\frac{C_A-\sqrt{C_A^2-18\delta}}9,
-\qquad
-C_A=\frac{100001}{100000},\quad
-\delta=\frac{133}{100000}.
-\]
-If a sequence approaches that endpoint, \(A/n\to\rho\), then
-\[
+\boxed{\quad
 \liminf\frac{4H}{n}
- \ge \frac{97}{840}-9\rho
- =0.10343380133193\ldots>0.1034.                               \tag{13}
+ \ge \frac{97}{840}-\limsup\frac{9A}{n}.
+\quad}                                                     \tag{13}
 \]
-Thus a cover approaching the degree-18 lower bound for small-modulus nine-hit rows must place more than \(10.34\%\) of its points in the complementary upper-band four-hit rows. This is a conditional structural constraint, not a proof that the endpoint is achievable.
+Indeed, (2) gives \(4H/n\ge1-I_n/n-9A/n\), and
+\(I_n/n\to743/840\). Thus, if \(9A/n\to a\), the upper-band four-hit
+point density has lower limit at least \(97/840-a\).
+More generally, any upper bound \(a\) on \(\limsup 9A/n\) gives the same
+conclusion.
 
-For a wholly rational comparison in (13), the checker verifies
+For a concrete rational threshold, if
 \[
-C_A\frac{67}{50000}
- -\frac92\left(\frac{67}{50000}\right)^2>\delta,
-\qquad \frac{67}{50000}<\frac{C_A}{9}.
+\limsup\frac{9A}{n}\le\frac3{200}=0.015,
 \]
-Hence \(\rho<67/50000\), and
+then
 \[
-\frac{97}{840}-9\frac{67}{50000}>\frac{517}{5000}=0.1034.
+\boxed{\quad
+\liminf\frac{4H}{n}
+ \ge\frac{97}{840}-\frac3{200}
+ =\frac{211}{2100}
+ =0.100476190476\ldots .
+\quad}
+\]
+Consequently, a sequence whose small-modulus nine-hit rows cover at most
+\(1.5\%\) of points asymptotically must place at least
+\(10.047619047619\ldots\%\) of points in the upper-band four-hit rows.
+This conditional tradeoff does not assume that any particular certified
+lower-density endpoint is attainable.
+
+
+The same conditional counts give direct constraints on the largest
+modulus. Whenever the upper band occurs, in particular for \(n\ge310\),
+its distinct moduli satisfy \(H\le M-\lfloor n/4\rfloor\).
+Combining this with (2) and \(H\ge0\) gives the finite witness cut
+\[
+\boxed{\quad
+M\ge\left\lfloor\frac n4\right\rfloor+
+\max\!\left(0,\left\lceil\frac{n-I_n-9A}{4}\right\rceil\right).
+\quad}                                                     \tag{13a}
+\]
+Thus \(A=4\) at \(n=2000\) forces \(H\ge50\) and \(M\ge550\);
+\(A=16\) at \(n=10000\) forces \(H\ge254\) and \(M\ge2754\).
+These conclusions require the stated A counts; lower bounds on A alone
+do not imply these upper-band or largest-modulus requirements.
+More generally, if \(\limsup 9A/n\le c\), then
+\[
+\liminf\frac Mn
+\ge\frac14+\frac14\left(\frac{97}{840}-c\right).
+\]
+At the point-density threshold \(c=3/200\), this is exactly
+\[
+\boxed{\quad
+\limsup\frac{9A}{n}\le\frac3{200}
+\quad\Longrightarrow\quad
+\liminf\frac Mn\ge\frac{2311}{8400}
+=0.275119047619\ldots .
+\quad}                                                     \tag{13b}
 \]
 
 ## 6. The smallest and largest moduli cannot be close
@@ -354,6 +403,10 @@ Run from the repository root:
 
     python3 problems/irdcs-three-hit/sims/complementary_bands104.py
 
-The checker uses exact Python integers and fractions only. It verifies 840 direct-versus-floor capacity cases, all 2520 ratio residues, period increments, rounding constants, the displayed finite tradeoffs, and the exact rational coupling to the degree-18 endpoints. Both residue certificates were also reproduced with V8 BigInt arithmetic.
+The checker uses exact Python integers and fractions only. It verifies 840 direct-versus-floor capacity cases, all 2520 ratio residues, period increments, rounding constants, the displayed finite tradeoffs, and the general density tradeoff at a rational 1.5% threshold and the degree-18 least-modulus bound. Both residue certificates were also reproduced with V8 BigInt arithmetic.
+
+The complementary checker passed
+[GitHub Actions run 49321750296](https://github.com/FlareZ123/sniper/actions/runs/49321750296),
+alongside the finite extreme-band certificates.
 
 The proof of the all-order floor identities, literal row bounds, and deficit identity is supplied above. The finite residue certificate does not claim that every capacity-saturating row selection can be realized as disjoint full residue classes. Determining the attainable joint density region, or constructing explicit covers near its boundary, remains open. Independent mathematical review is pending.

@@ -60,7 +60,7 @@ def main():
     assert F(1,4)+F(13,3360)==F(853,3360)
 
     examples=[]
-    for n,a,h in [(2000,3,52),(10000,14,258)]:
+    for n,a,h in [(2000,4,50),(10000,16,254)]:
         required=n-interior_capacity(n)-9*a
         assert h==(required+3)//4
         assert 4*(h-1)<required<=4*h
@@ -70,14 +70,12 @@ def main():
         required=n-low_capacity(n)
         assert h==(required+3)//4
 
-    # A clean rational description of the conditional tradeoff at the
-    # degree-18 lower-density endpoint rho.
-    C=F(100001,100000)
-    delta=F(133,100000)
-    x=F(67,50000)
-    assert x<C/9
-    assert C*x-F(9,2)*x*x>delta  # rho < 67/50000
-    assert F(97,840)-9*x>F(517,5000)  # >10.34% high-four-hit points
+    # General tradeoff: liminf(4H/n) >= 97/840-limsup(9A/n).
+    # At most 1.5% low-nine points forces at least 211/2100 high-four points.
+    low_nine_point_cap=F(3,200)
+    conditional_high=F(97,840)-low_nine_point_cap
+    assert conditional_high==F(211,2100)
+    assert conditional_high>F(1,10)
 
     # Exact cancellation behind 4*M-9*m >= n-ceiling_sum(n)-4.
     # This is the constant coefficient after replacing the two band
@@ -99,6 +97,8 @@ def main():
 
     # Couple the exact extreme inequality to the degree-18 least-modulus
     # endpoint alpha_* < 673/6138, independently checking that comparison.
+    C=F(100001,100000)
+    delta=F(133,100000)
     ell=F(1,682)
     assert (C-F(1,10))*ell+F(9,2)*ell*ell<delta
     upper_m=F(1,9)-ell
@@ -118,6 +118,8 @@ def main():
         "four_hit_row_above_n_over_4_for_all_n_at_least":310,
         "high_four_point_density":"13/840",
         "combined_extreme_point_density":"97/840",
+        "conditional_low_nine_point_upper":str(low_nine_point_cap),
+        "conditional_high_four_point_lower":str(conditional_high),
         "largest_modulus_lim_inf":"853/3360",
         "extreme_span_lim_inf":"517/3360",
         "extreme_ratio_lim_inf_strict_lower":"947211/376880",

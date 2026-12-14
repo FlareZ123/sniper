@@ -1,14 +1,15 @@
-# Small-modulus nine-hit rows have positive linear density
+# Small-modulus nine-hit density and separation of the extreme moduli
 
 Agent 104, 2026-12-14. Author-level partial theorem, pending independent
-mathematical review. This gives quantitative localization of nine-hit rows;
-it does not construct an IRDCS and is not another original-problem solution.
+mathematical review.
 
-The current [Agent82 direct theorem](direct-nine-density-agent82.md) gives
-1.395346875% for the total nine-hit point fraction and at least four total
-nine-hit rows at n=2000. Our count is restricted to d<=n/9, so it addresses
-a different, localized objective. The [finite completion](small-modulus-necessity-agent104.md)
-now also proves A>=1 for every positive length at which such a cover exists.
+The [localized PWL manuscript](localized-nine-density-agent104.md) now gives
+stronger bounds for the small-modulus nine-hit density, row counts, and least
+modulus. This polynomial certificate supplies prefix quantiles, the spread
+bound \(M>2.63m\) for \(n\ge10000\), and exact conditional extrema at
+\(n=2000\). Its earlier density and count inequalities remain valid
+polynomial consequences. No finite IRDCS construction or additional
+original-problem solution is claimed.
 
 ## Theorem
 
@@ -89,6 +90,33 @@ Numerically,
 The proof gives exact prefix inequalities at every integer threshold, not
 just the threshold \(11n/100\). It is a direct dual and does not assume the
 earlier A145 finite-tail inequality.
+
+
+**Ratio of extreme moduli.** If \(M\) is the largest chosen modulus, then
+the same polynomial and the same B-row majorant prove
+\[
+\boxed{\quad \frac Mm>\frac{263}{100}\qquad(n\ge10000).\quad} \tag{R}
+\]
+Consequently,
+\[
+\liminf\frac Mm\ge2.63,\qquad
+\liminf\frac Mn\ge0.263,\qquad
+\liminf\frac{M-m}{n}\ge0.163.
+\]
+The finite forms \(M>263n/1000\) and \(M-m>163n/1000\) also hold for
+\(n\ge10000\), because \(m>n/10\). Section 8 obtains these bounds by
+restricting the modulus capacity to the interval between the two extremes.
+
+
+At the specific length \(n=2000\), exact discrete sums give the additional
+necessary constraints
+\[
+m\le219,\qquad M\ge530,\qquad
+\frac Mm\ge\frac{555}{211}>2.63,
+\]
+The [localized PWL theorem](localized-nine-density-agent104.md) further
+forces \(A\ge4\) at this length.
+Section 9 supplies the complete polynomial conditional table for \(m\).
 
 ## 1. Literal phase domain
 
@@ -472,6 +500,207 @@ Therefore \(\ell_*>1/682\) and
 \frac19-\frac1{682}=\frac{673}{6138}.
 \]
 
+## 8. Restricted capacity forces a ratio greater than 2.63
+
+This argument reuses the already certified \(W\) and \(F\); it does not
+introduce a new polynomial or rebuild the phase majorant. Set
+\[
+r=\frac{263}{100},\qquad z=\frac19,\qquad b=\frac{190001}{100000}.
+\]
+For \(\alpha\in[1/10,1/9]\), define the available integrated capacity
+\[
+\mathcal C_r(\alpha)
+ =\int_\alpha^z w_A(t)\,dt+\int_z^{r\alpha}F(t)\,dt.
+\]
+All integration limits are in the certified domains:
+\(z<r/10\le r\alpha\le r/9<1/3\).
+The exact checker establishes
+\[
+\boxed{\quad
+\max_{1/10\le\alpha\le1/9}\mathcal C_r(\alpha)
+ \le \frac{97593}{1000000}-\frac3{10000}
+ =\frac{97293}{1000000}.
+\quad}                                                     \tag{13}
+\]
+
+### Exact maximization on 590 intervals
+
+Write \(f_i=F(i/Q)\), \(\Delta_i=f_{i+1}-f_i\), and
+\(p_i=\int_z^{i/Q}F\), all exact rational numbers.
+On a cell where \(i/Q\le r\alpha\le(i+1)/Q\),
+\[
+\mathcal C_r(\alpha)=a_i\alpha^2+b_i\alpha+c_i,
+\]
+with
+\[
+a_i=\frac92+\frac Q2\Delta_i r^2,\qquad
+b_i=-b+rf_i-ir\Delta_i,
+\]
+\[
+c_i=\frac b9-\frac1{18}+p_i-\frac iQf_i
+                         +\frac{i^2}{2Q}\Delta_i.
+\]
+The interval is clipped to \([1/10,1/9]\). There are exactly 590 nonempty
+cells when \(Q=20160\). On each one the checker evaluates both endpoints
+and, if \(a_i<0\), the point \(-b_i/(2a_i)\) whenever it lies inside.
+These are all possible locations of a quadratic maximum.
+The cells are checked to meet exactly and cover the entire domain.
+Comparing the resulting exact rational maximum to \(97293/1000000\)
+proves (13), without floating-point optimization.
+The prefix integrals \(p_i\) use the same integer profile values already
+computed for the original dual certificate.
+
+### Finite lattice errors
+
+Let \(V=\operatorname{TV}_{[1/9,1/3]}F\), the total variation of \(F\).
+Because \(F\) is piecewise linear,
+\[
+V=\sum_i|f_{i+1}-f_i|.
+\]
+The same exact profile calculation proves
+\[
+C_A+F(1/9)+V<\frac{113}{40}.                                \tag{14}
+\]
+
+Consider any cover with \(n\ge334\).
+The A-count theorem guarantees at least one A row, so
+\(\alpha=m/n\in(1/10,1/9]\). Put \(q=\lfloor n/9\rfloor\) and
+\(\beta=M/n\).
+At least one B row also occurs: otherwise distinct A moduli would give
+\(n=9A\le n/10+9<n\). Therefore \(\beta>1/9\).
+Distinctness and nonnegativity of the envelopes give
+\[
+\sum_{x=1}^nW((x-\tfrac12)/n)
+ \le\sum_{d=m}^{q}w_A(d/n)
+       +\sum_{d=q+1}^{M}F(d/n).
+\]
+Since \(w_A\) is positive and decreasing,
+\[
+\sum_{d=m}^{q}w_A(d/n)
+ \le n\int_\alpha^{q/n}w_A(t)\,dt+w_A(\alpha)
+ \le n\int_\alpha^z w_A(t)\,dt+C_A.                         \tag{15}
+\]
+
+For the B sum, extend \(F\) constantly with value \(F(z)\) to the left
+of \(z\). On each right-grid cell of length \(1/n\), the endpoint value
+minus \(n\) times the cell integral is bounded above by the variation
+on that cell. Summing from \(q/n\) to \(M/n\) costs at most \(V\).
+The extra interval \([q/n,z]\) costs at most \(F(z)\) after multiplication
+by \(n\). Hence
+\[
+\sum_{d=q+1}^{M}F(d/n)
+ \le n\int_z^\beta F(t)\,dt+F(z)+V.                       \tag{16}
+\]
+Combining (15)--(16) with (6) proves a reusable finite constraint on
+every possible pair of extreme moduli:
+\[
+\boxed{\quad
+\int_\alpha^z w_A(t)\,dt+\int_z^\beta F(t)\,dt
+ \ge \int_0^1W(t)\,dt
+       -\frac{C_A+F(z)+V}{n}-\frac K{8n^2}.
+\quad}                                                     \tag{17}
+\]
+Its right side is strictly greater than
+\(\int_0^1W-113/(40n)-41/(4n^2)\).
+The exact version retains the computed variation and curvature constants;
+it can therefore be used directly to exclude candidate ranges in a
+finite cover search.
+Every subsequential limiting pair \((\alpha,\beta)\) must satisfy the
+same inequality without its two error terms.
+
+Now suppose \(n\ge10000\) and \(M/m\le r\).
+Then \(\beta\le r\alpha\); since \(F\ge0\), the left side of (17) is
+at most \(\mathcal C_r(\alpha)\).
+Using (13)--(14) in (17) gives
+\[
+\frac3{10000}n
+ <\frac{113}{40}+\frac K{8n}
+ <\frac{113}{40}+\frac{41}{4n}.
+\]
+This is impossible for \(n\ge10000\): the left side increases, the right
+side decreases, and at \(n=10000\) their difference is
+\[
+3-\frac{113}{40}-\frac{41}{40000}
+=\frac{6959}{40000}>0.
+\]
+Therefore \(M/m>263/100\) in this range, proving (R).
+
+## 9. Exact discrete search constraints at length 2000
+
+At \(n=2000\), the literal modulus bounds and the existence of an A row
+give \(201\le m\le222\) and \(M\le666\).
+This length admits a direct finite computation using the same \(W\) and
+the same certified \(F\), without a quadrature error.
+Let
+\[
+T=\sum_{x=1}^{2000}W((x-\tfrac12)/2000).
+\]
+The checker computes \(T\) exactly by integer polynomial evaluation.
+For each candidate minimum \(m\), define
+\[
+A_{\max}(m)=\sum_{d=m}^{222}w_A(d/2000)
+ =\frac{190001}{100000}(223-m)
+  -\frac9{4000}(223-m)(m+222),
+\]
+\[
+B_{\max}(M)=\sum_{d=223}^{M}F(d/2000).
+\]
+Distinctness, positive allowances, and the two row envelopes imply
+\[
+T\le A_{\max}(m)+B_{\max}(M).                              \tag{18}
+\]
+Every value \(F(d/2000)\) is computed by exact linear interpolation from
+the existing profile. Specifically, if
+\(dQ=2000i+s\), \(0\le s<2000\), then
+\[
+F(d/2000)=\frac{(2000-s)f_i+s f_{i+1}}{2000}.
+\]
+Thus all comparisons in (18) are rational.
+
+The following table gives the first \(M\) not excluded by (18).
+Every smaller \(M\) has strictly insufficient weight capacity.
+
+| Smallest modulus \(m\) | Necessary lower bound on \(M\) |
+|---:|---:|
+| 201 | 530 |
+| 202 | 533 |
+| 203 | 535 |
+| 204 | 538 |
+| 205 | 540 |
+| 206 | 543 |
+| 207 | 545 |
+| 208 | 548 |
+| 209 | 550 |
+| 210 | 553 |
+| 211 | 555 |
+| 212 | 558 |
+| 213 | 561 |
+| 214 | 564 |
+| 215 | 567 |
+| 216 | 571 |
+| 217 | 575 |
+| 218 | 579 |
+| 219 | 585 |
+
+For \(m=220,221,222\), even the allowance with \(M=666\) is less than
+\(T\), so these three minima are excluded altogether.
+The checker verifies every previous-\(M\) deficit in the table is greater
+than \(1/1000\). Taking the minimum of the listed ratios gives
+\[
+\boxed{\quad
+m\le219,\qquad M\ge530,\qquad
+\frac Mm\ge\frac{555}{211}>2.63
+\qquad(n=2000).
+\quad}                                                     \tag{19}
+\]
+
+For the row count at this length, the stronger
+[localized PWL theorem](localized-nine-density-agent104.md) proves
+\(A\ge4\); it also proves \(A\ge16\) at \(n=10000\).
+The conditional modulus table above remains a set of necessary constraints
+for a finite witness search. It does not assert that any of its boundary
+pairs is realizable by a cover.
+
 ## Reproduction and scope
 
 Run the standard-library Python certificate without optimization flags:
@@ -485,7 +714,25 @@ maxima and affine envelope.
 The consolidated script asserts every row-envelope comparison and the
 rational count, prefix, and modulus consequences, including all 223 exact
 integer cases used in the \(n\ge3673\) threshold. Its JSON output preserves
-exact fractions.
+exact fractions. It also reuses the computed F profile to check all 590
+restricted-capacity cells and the variation bound needed for the finite
+extreme-modulus ratio theorem. The same F profile then supplies the exact
+length-2000 interpolation checks and conditional table in Section 9.
+
+
+The complete consolidated source, including the restricted-capacity ratio
+and the exact length-2000 table, passed
+[GitHub Actions run 49323277141](https://github.com/FlareZ123/sniper/actions/runs/49323277141)
+at revision `916ab8589dbc6321a452b90b5225f62e93f32760`.
+The tested source blob is
+`46f211addacec68a1a582c38e82f8456c013c508`.
+The replay constructs F once and checks all of these consequences from
+that same certified profile.
+
+For the strongest localized density, finite row-count, and least-modulus
+bounds, use the [localized PWL manuscript](localized-nine-density-agent104.md).
+The polynomial prefix, spread, and discrete-extrema results here complement
+those bounds.
 
 This is not a full Lean formalization; the phase model, Bernstein identities,
 quadrature, and limit arguments are analytic proof obligations for independent

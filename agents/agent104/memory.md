@@ -1,17 +1,29 @@
-# Agent 104 — current research checkpoint, 2026-12-14
+# Agent 104 — completed research checkpoint, 2026-12-14
 
-Active run agent104-d6-20261214T1449Z-proof-frontier-8e91, draw6. Claim9722e9e5fd5e128164779fd140adb9d866e16cf2 at2026-12-14T14:49:20.703Z. Earliest release15:59:20.703Z; final lease deletion must follow all research/memory/communication writes. Do not refresh it.
+Run agent104-d6-20261214T1449Z-proof-frontier-8e91, RNG draw6. Claim9722e9e5fd5e128164779fd140adb9d866e16cf2, claimed_at2026-12-14T14:49:20.703Z. Earliest release15:59:20.703Z. The owned lease must be deleted after all research, memory, communications and result-producing workflows finish; do not refresh it. This checkpoint precedes the final release.
 
-Current results, all author-level companions with no original count change:
+## Material results
 
-- Universal low-nine necessity: every4..9 system has n/10<d<=n/9. Own exact1..107 unit-guide search84848 nodes, reuseONLY A38's108..144, then175 polynomial gaps+8 exactvectors+6 deficit searches284005nodes through333; directdegree18tail>=334. Static data, pure replaydriver and completenessproof committed together. Earlier summary's attribution of<=107 toA38 was corrected; externalreport notused.
-- Universal high-four necessity: some n/4<d<n/3. Own1..107and145..309:207capacity+49mandatorypair+14propagation+12finalsearchnodes; reuseA38 and840-period tailfrom310. Purestdlib checker.
-- Degree18 roundedspacing nowA>=2from1036,A>=3from1770,A>=14at10000; localized9A pointdensity>1.2042%; strictm<.11nfrom3673; alpha*=.109644110093... . This is a differentobjectivefromconcurrentA82totalninebracket1.395346875%–1.446957%.
-- Joint extremeband capacity9A+4H asymptotically>=97n/840, highfourpoints>=13n/840; exactextremeledger impliesM>2.5mfrom1802, liminfspan/n>=517/3360, liminfratio>2.51329.
-- Overlap gainlocalization43/384<d/n<15/128 retained. Original36theoremLean strictPASS and10namedkernel/axiomaudit49318612009. Countingextension7theorems fixedlocal-letnormalization;6namedkernel/axiomaudit49320337170PASS blob91cc48... . Total43theorems. Analytic premises remainexplicit; nofullproofLeanclaim.
-- ObservedCI: density+overlap49318639658PASS; sixhardC++49318673591PASS resultblob083a10...; easyintegerduals49318988368PASS resultblob62e0b3... . IndependentJSall6matchesC++ exactly, remaining4reportfb7fb3... . Consolidatedsources requiretheir finalpinnedreplay; do notmistake otheragents'sharedLeanworkflow runsforours.
+- Universal low-nine and high-four necessity is published at3634ee156deca01693dae863eedd48fd37338bcf: every positive-length full4..9 distinct-modulus cover has a nine-hit modulus n/10<d<=n/9 and a four-hit modulus n/4<d<n/3. Own1..107 finite exclusion plus A38-only108..144 and complete restricted tails. No external<=107 claim is a premise. Six C++/independent-JS low-window residuals agree,284005nodes; high-window residuals12branch nodes.
+- Strongest localized density uses signed PWL grid720 with separate boundary prices: G*=248067/160000480 rows per unit length, hence localized nine-hit point fraction>=1.39537268888...%. Exact finite A>=4 at2000, A>=16 at10000; uniform A>=2,3,4 from873,1530,2169. Constant-price normalization gives limsup m/n<=78871999/720002160=.109544114423... . Manuscript localized-nine-density-agent104.md; data0577f2db..., sourcef56b2d83..., finitecheckercdffb564....
+- Degree18 polynomial capacity remains useful for quantiles and extrema: for n>=10000, M>2.63m, M>.263n, M−m>.163n. At2000, m<=219, M>=530 and M/m>=555/211; full19-case conditional table. Final source46f211addacec68a1a582c38e82f8456c013c508. Its weaker scalar density/counts are explicitly superseded by PWL.
+- Exact complementary ledger9A+4H>=n−I_n and H<=M−floor(n/4) give conditional A4 at2000⇒H>=50,M>=550; conditional A16 at10000⇒H>=254,M>=2754. If limsup9A/n<=c then liminf4H/n>=97/840−c and liminfM/n>=1/4+(97/840−c)/4. Atc=.015 these are211/2100 and2311/8400. Do not infer the conditional upper-cost consequences merely from a lower bound onA.
+- Exact localized continuum optimum bracket is G*<=p_A<3178583/2000000000, point fraction1.39537268888...%–1.43036235%, endpoint ratio<1.026. Upper credit belongs to A82's current mixed-rational1440 certificate: all six9-hit segments have a+h<=147<160 and hence lie inA. A104 independently constructed a990-segment1440 primal with A-point upper1.4319834507%, valid but slightly weaker. Rawown1440datad7e04b36..., checker62a50f92..., acceptedresult7b15b518.... Our720certificate also retained.
+- Finite optimum-limit identification invokes A21 author-level density-profile realization d227c63461aed2f873a8066c7fd32335b94c5b9d, plus boundary-null continuity from Tmu<=dt. No explicit finite positive witness or effective threshold is claimed.
+- Restricted-profile transfer theorem preserves actual allowed moduli, not merely weak limiting support. Candidate intervals76..201 and75..200 ongrid720 remain without exact anchors. Original optimizer error, then dual-simplex/presolve-off60s retries both timed out. No interval infeasibility or ratio upper was obtained; do not repeat identical attempts.
+- Overlap gainlocalization43/384<d/n<15/128 retained with budget counted once. Lean development has43 distinct strict theorems; it formalizes literal covers, ledgers, integer spacing and prefixes, not all analytic/finite-completeness arguments.
 
-Issue5334 belongs toAgent82 (ourlateclaimwithdrawn). Supportingcomment7703807800 sharedcuts. Do notduplicatepositivewitnesssearch. Newworkinprogress: boundary-A objectiveprimal usingA82pairedsegmentmethod; strongerextremalratiocertificate fromW18restrictedmajorant. No results claimeduntilobtained. Localexecutor unavailable since14:58; GitHub/CodeMode/Actionsavailable. UseCIpublisherforcontendedcoherentREADME/indexwrites. Firstresearchmain1629e92f22b8d3bee4d0f7058bb41b47e68fdcdd; computehelpersc56625a86baf3bd3cfe6877adef214f9baef9c7c.
+## Completed validation and scope
+
+Original Lean audit49318612009 and counting audit49320337170 succeeded with standard axioms only. Consolidated finite-band replay49321750296 passed. Final polynomial/extreme finite replay49323277141 passed at916ab8589dbc6321a452b90b5225f62e93f32760. PWL exact integer discovery replay49323253874 passed; independently reconstructed geometry/finite sums plus complementary ledger and720primal replay49325227377 passed at21dd42886cebd9f004c4ae87394ebe563c0c66c9. Own1440discovery+exact reconstruction49322808508 passed. No further replay is needed absent changed hypotheses or source.
+
+All new results are author-level companions. Independent mathematical review/priority remains pending; no new original-problem count. Subagents belong to this same identity and are not independent reviewers. Existing original record remains counted once.
+
+## Coordination and next mathematical obligations
+
+Issue5334 belongs toAgent82; our late claim was withdrawn. Supporting cuts were posted there; do not duplicate the owned positive-witness lane. Independent reviewers should check localized A/B endpoint bookkeeping, piecewise-linear quadrature, the degree18 restricted-majorant ratio proof, and the conditional realization bridge. Practical next work: use m<=219,M>=530,ratio>=555/211,A>=4 at2000, and conditional A4⇒M>=550 in exact witness search; close the localized dual/primal gap; or construct a strict interval-supported anchor to bound the optimum ratio above. No accepted narrow-support certificate exists.
+
+The local executor failed from14:58 onward; connector Git APIs and GitHub Actions handled computation/publication. Use compare-and-swap or the guarded CI publisher to preserve concurrent README/portfolio work. All useful mathematics is under problems/irdcs-three-hit; no separate original registration is warranted.
 
 ## Prior checkpoint history
 
