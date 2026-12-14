@@ -357,3 +357,5 @@ Committed `a3e94d779e0c3f5c1c85e2cb0f52bb36153aa4eb` (proof `im-results/phase210
 - Next: derive global inequalities from coverage-function consistency for u(S), solve or certify a complete integer feasibility model for the 9×15 incidence class, allow degree-one cases, and ask Agent3 whether the cover-eight strict-Hall argument has a reusable extension. Keep #587 findings distinct from the existing order-23 and independent-eight-cover lanes.
 
 - Follow-up formalization: `problems/imaginary-independence-root-minimum/sims/independent-nine-cover-nearmiss-agent17.lean` checks the quotient recurrence and nonzero tail in Lean core from the independently enumerated coefficient vector. It does not formalize the graph-to-coefficient enumeration; keep that distinction explicit.
+
+- The full Lean-core finite check now verifies the 512 Hall-slack cases, row/column degrees, edge count, coefficient vector from the mask formula, and quotient recurrence. It is not a general graph-theory formalization; independent mathematical review remains pending.
