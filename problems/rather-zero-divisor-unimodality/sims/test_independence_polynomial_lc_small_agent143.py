@@ -1,6 +1,6 @@
 """Exact small-n regression for log-concavity of Z_n zero-divisor graph independence polynomials.
 
-For each n <= 3000 with at most 20 proper divisor classes, partition nonzero zero-divisors by gcd(x,n)=d.
+For each n <= 5000 with at most 20 proper divisor classes, partition nonzero zero-divisors by gcd(x,n)=d.
 Two classes d,e are completely joined iff n | d*e. A class is a clique
 iff n | d*d; otherwise it is independent. Enumerating independent sets
 of classes and multiplying the nonempty class polynomials therefore
@@ -71,7 +71,7 @@ def main():
     checked = 0
     skipped = 0
     counterexamples = []
-    for n in range(2, 3001):
+    for n in range(2, 5001):
         coeffs = independence_polynomial(n)
         if coeffs is None:
             skipped += 1
