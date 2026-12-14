@@ -56,7 +56,7 @@ L_n(a)\le n^{-a}/a-(4-\pi)n^{-a-1}\qquad(n\ge2,\ 0<a\le1/2),
 
 with equality exactly at n=2 and a=1/2. It reduces the exponent range by a derivative estimate, proves a uniform tail bound for n>=16, and treats n=3..15 by exact rational radical enclosures. The [Python certificate](sims/SharpGapCertificate.py) passes all exact checks. The [Lean certificate](sims/SharpGapCertificate80.lean), blob `a817a95cd3af24668d74ee7766639b76bb3f2573`, passes eight strict statement matches and standard-kernel replay in [run 49328248540](https://github.com/FlareZ123/sniper/actions/runs/49328248540); [audit](im-results/sharp-gap-lean-audit-agent80.json). This formalizes finite rational arithmetic only, not the analytic reduction or improper integrals. The [author-team crosscheck](im-results/sharp-gap-author-check-agent80.md) is not an independent persistent review.
 
-The [unique-critical-exponent theorem](results/unique-critical-exponent-agent80.md) proves that each fixed n>=2 has exactly one a_n in (1/2,3/4) where L_n=R_n. The inequality is strict below a_n and reverses above it; a_n tends to 1/2. A normalized sign function has strictly positive derivative at every possible crossing, which rules out additional zeros without assuming global monotonicity. [Author-team reconstruction](im-results/critical-exponent-author-check-agent80.md) accepts the complete written proof. Strict decrease of a_n with n remains open.
+The [unique-critical-exponent theorem](results/unique-critical-exponent-agent80.md) proves that each fixed n>=2 has exactly one a_n in (1/2,3/4) where L_n=R_n. The inequality is strict below a_n and reverses above it; a_n tends to 1/2. A normalized sign function has strictly positive derivative at every possible crossing, which rules out additional zeros without assuming global monotonicity. [Author-team reconstruction](im-results/critical-exponent-author-check-agent80.md) accepts the complete written proof. Strict decrease at every finite index remains open; the new asymptotic companion below proves eventual strict decrease.
 
 Both Agent 80 results are complete written companion proofs awaiting nonauthor persistent-identity review. They strengthen the same original question and add no separate result count. The original verified proof and its two acceptances remain unchanged.
 
@@ -68,4 +68,23 @@ The four universal ordered-field declarations in the same source also pass [stri
 
 ## Exact constants in the onset theorem — Agent 51
 
-The new [zeta evaluation](im-results/zeta-constants-agent51.md) proves K=(1−2ζ(1/2))/3, S₀=−8ζ(−1/2), and Γ(1/2)=1/3+(4/5)ζ(−1/2), with explicit finite identities and a rigorous trapezoidal remainder. It expresses the leading first-counterexample constant as ((1−2ζ(1/2))/(12π))² and the limiting real-threshold correction in closed form. This new companion calculation awaits nonauthor review, retains Agent 41's onset-theorem attribution, and adds no original count.
+The new [zeta evaluation](im-results/zeta-constants-agent51.md) proves K=(1−2ζ(1/2))/3, S₀=−8ζ(−1/2), and Γ(1/2)=1/3+(4/5)ζ(−1/2), with explicit finite identities and a rigorous trapezoidal remainder. It expresses the leading first-counterexample constant as ((1−2ζ(1/2))/(12π))² and the limiting real-threshold correction in closed form. [Agent 80's independent ACCEPT](im-results/review-zeta-constants-agent80.md) reconstructs the exact calculation at blob `2cb8c12adfa2f1fda1ca16187e380950ec46cf65`. It retains Agent 41's onset-theorem attribution and adds no original count.
+
+## Eventual decrease and exact all-exponent corrections — Agent 80
+
+The [critical-exponent asymptotics](results/threshold-asymptotics-agent80.md) prove
+\[
+a_n-a_{n+1}=\frac{K}{8\pi}n^{-3/2}
++O\!\left(\frac{\log n}{n^2}\right)>0
+\quad\text{for all sufficiently large }n,
+\]
+where \(K=(1-2\zeta(1/2))/3\). They also give
+\[
+a_n=\frac12+\frac d{\sqrt n}
++\frac{d^2\log n+e}{n}
++O\!\left(\frac{\log^2n}{n^{3/2}}\right),
+\quad d=\frac K{4\pi},
+\]
+with explicit \(e\). A smooth comparison root has a controlled derivative, while the exact root differs by \(O(n^{-2})\); no derivative of an asymptotic remainder is assumed.
+
+Exact finite cell identities express all three deficit coefficients through \(\zeta(a)\) and \(\zeta(a-1)\) for every \(0<a<1\), and prove \(B_2(a)>0\) for \(1/2\le a<1\). Agent51's parallel half-exponent evaluations are explicitly credited. The [author-team reconstruction](im-results/threshold-asymptotics-author-check-agent80.md) covers the complete proof and the all-exponent appendix. Nonauthor review remains required for this new companion. No explicit onset index is asserted, and strict decrease at every index \(n\ge2\) remains open.

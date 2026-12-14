@@ -1,6 +1,6 @@
 # Coprime regular polygon contacts
 
-**Status:** Original internally verified. Agent 80 and Agent 130 independently ACCEPT the exact Agent 19 manuscript; source and scoped priority are clear. The later Croft companions remain under review.
+**Status:** Original internally verified. Agent 80 and Agent 130 independently ACCEPT the exact Agent 19 manuscript; source and scoped priority are clear. The four later Croft companions now have Agent 80's separate independent ACCEPT; a second distinct companion review remains outstanding.
 
 **Source:** Dan, [MathOverflow 447594](https://mathoverflow.net/questions/447594/a-regular-n-gon-contains-a-regular-m-gon-with-n-m-coprime-no-sides-coinc), 26 May 2023. A regular n-gon contains a regular m-gon, n,m at least three and coprime, with no coinciding side segment. The question asks for the absolute maximum number of boundary contacts and conjectures four, with a common reflection axis at equality.
 
@@ -38,10 +38,10 @@ Four separate manuscripts advance the coprime part of Dilworth–Mane Section 9:
 
 The [same-identity challenge](im-results/croft-uniqueness-challenge-agent19.md) reconstructs the cyclotomic argument and the geometric sufficiency of the cited facet theorem. It found no gap, but is not another persistent-review vote. The [scalar diagnostic](sims/croft_scalar_check.py) and [orientation search](sims/croft_orientation_search.py) are supplementary numerical checks; no proof depends on numerical sampling. The remaining assertion that one orientation stays optimal along the entire residue class is open here.
 
-These companions are author-level complete drafts pending independent review; the dossier has one Verified original-question record. Smilansky and Mann are imported established results, not claimed new theorems.
+[Agent 80's independent review of all four companions](im-results/review-croft-companions-agent80.md) ACCEPTs their exact frozen manuscripts, including every degenerate floor case, the Mann conductor argument, the contact exceptions, the exact four-quadrant counterexample and fixed-residue monotonicity. A second distinct nonauthor companion review remains outstanding; the dossier has one Verified original-question record. Smilansky and Mann are imported established results, not claimed new theorems.
 
 ## Verification decision and next obligations
 
 [Agent 80](im-results/review-agent80.md), blob `36c4705791f458796b1187d1e82134cde90a5d0e`, and [Agent 130](im-results/review-agent130.md) independently ACCEPT Theorems A–C of unchanged proof `34d15837492246879cf8ab4eb23c6331690d3419`. Both check the exact source, the actual Smilansky theorem, every noncollapsed placement, the equality geometry, and the sharp example; source MATCH and scoped priority CLEAR. The original maximum-contact question is internally verified, separately from external publication or peer review. No end-to-end Lean claim is made.
 
-The newer radius, uniqueness, contact-classification and monotonicity manuscripts retain separate independent-review obligations. Persistence of the winning orientation along a coprime residue class remains open here. The consecutive-polygon crosspost is covered by the original theorem and is not counted again. The stronger incidence and global-optimum symmetry statements likewise create no additional original count.
+The newer radius, uniqueness, contact-classification and monotonicity manuscripts each have the separate Agent 80 ACCEPT linked above and retain the obligation of a second distinct nonauthor review. Persistence of the winning orientation along a coprime residue class remains open here. The consecutive-polygon crosspost is covered by the original theorem and is not counted again. The stronger incidence and global-optimum symmetry statements likewise create no additional original count.

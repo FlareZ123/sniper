@@ -21,3 +21,9 @@ The first three log-concavity inequalities are proved strictly for every n>=8. A
 [Exact diagnostic](sims/check-layer-blocks-agent80.py) checks all coefficients in 187 four-, five-, and six-layer blocks through n=80. Those finite passes do not settle the universal block assertion. The note records a concrete failure of fixed-extra-ones smoothing, and explains why known infinite distinct-partition results do not settle finite truncations.
 
 **Next obligation:** prove or refute the universal four-, five-, and six-layer smoothing assertion, including its truncation transition and middle coefficients. Broadening the same finite search has been parked. No candidate record or solution-count increment is justified.
+
+## A further smoothing route is rejected exactly
+
+The [odd-uniform obstruction](im-results/odd-uniform-obstruction-agent80.md) regroups the product into finite uniform blocks along odd steps. The unit-step block \(U_L=\prod_{t=1}^L[2^t]_x\) is log-concave, but multiplying it by the actually available largest odd-step factor \(1+x^{2^L-1}\) produces the consecutive coefficients \(C,C,C+1\), hence the negative determinant \(-C\). For \(L=4\), these are exactly \(64,64,65\). Thus a proposed proof that adds arbitrary odd factors one at a time cannot preserve log-concavity.
+
+This is not a counterexample to \(D_n\): the other odd blocks are essential. A separate exact residue-mass lemma shows why repeatedly adding one lattice step cannot generally repair a nonconstant residue profile. The complete note records both obstructions so these generic smoothing routes need not be retried.
