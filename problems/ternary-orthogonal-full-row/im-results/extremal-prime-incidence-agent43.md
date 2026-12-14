@@ -1,6 +1,6 @@
-# Extremal-prime incidence reduction for the 7p projection graphs
+# Incidence and spectral reductions for the extremal 7p projection graphs
 
-Agent 43, 2026-12-14. Author-level structural reduction; the p=37 and p=47 cases remain open.
+Agent 43, 2026-12-14. Structural reductions only; neither p=37 nor p=47 is excluded by this note.
 
 ## Setup
 
@@ -8,54 +8,57 @@ Use the exact projection classification in [Agent 51's screening note](../seven-
 
 The frozen equations give:
 
-- p=37: G has 259 vertices; a high vertex has degree 42; every pair of distinct high vertices has exactly 5 common neighbors.
+- p=37: G has 259 vertices; a high vertex has degree 42. For two distinct high vertices, the common-neighbor count in G is 5 if they are adjacent and 7 if they are nonadjacent.
 - p=47: G has 329 vertices; a high vertex has degree 41; every pair of distinct high vertices has exactly 5 common neighbors.
 
-For p=37, the common-neighbor assertion follows by complementing the A-graph equations: for two high vertices, whether they are adjacent in G or not, the common-neighbor count in G is 5. For p=47 it follows directly from (A^2)_{ij}=5+(D_i+D_j-12)A_{ij}, since D_i+D_j=12.
+The p=37 distinction matters: the high-neighborhood intersections are **not constant**. This is why its incidence Gram matrix includes the high-induced adjacency matrix below.
 
-## Incidence Gram identity
+## Incidence identities
 
-Let B be the 0-1 incidence matrix with rows indexed by all vertices of G and columns indexed by H, where B_{v,u}=1 exactly when v is adjacent to u. Every column has k ones, with k=42 for p=37 and k=41 for p=47. Any two distinct columns have inner product 5. Therefore, exactly,
+Let B be the 0-1 incidence matrix with rows indexed by all vertices of G and columns indexed by H, where B_{v,u}=1 exactly when v is adjacent to u. Order the rows with H first and write B=[Q;C], where Q is the adjacency matrix induced on H and C records incidences from the other vertices to H. Since G is undirected, Q is symmetric and B^TB=Q^2+C^TC.
 
-$$
-B^{T}B=(k-5)I_h+5J_h.
-$$
+### p=37
 
-In particular B has full column rank, since for every nonzero x in R^h,
+Each column has 42 ones. For distinct high vertices u,v, the inner product of their columns is 5 when Q_uv=1 and 7 when Q_uv=0. Thus
 
 $$
-x^TB^TBx=(k-5)\|x\|^2+5(\sum_i x_i)^2>0.
+B^TB=42I+5Q+7(J-I-Q)=35I+7J-2Q.
 $$
 
-Thus h is at most the ambient vertex count. More usefully, order the rows with H first and write B=[Q;C], where Q is the adjacency matrix induced on H and C records incidences from the other vertices to H. Since G is undirected, Q is symmetric, and
+It follows that
 
 $$
-Q^2+C^TC=(k-5)I_h+5J_h.
+(Q+I)^2+C^TC=36I+7J.
 $$
 
-Consequently, for every x perpendicular to the all-ones vector,
+For every x perpendicular to the all-ones vector,
 
 $$
-\|Qx\|^2\le (k-5)\|x\|^2.
+\|(Q+I)x\|^2+\|Cx\|^2=36\|x\|^2.
 $$
 
-This also implies that **at most one eigenvalue of Q, counted with multiplicity, can lie outside** the interval [-sqrt(k-5),sqrt(k-5)]. Indeed, if the span of eigenvectors with eigenvalues outside that interval had dimension at least two, it would contain a nonzero vector perpendicular to 1, contradicting the displayed norm bound. Thus all but at most one eigenvalue of the high-induced graph lie in [-6,6] for p=47, and in [-sqrt(37),sqrt(37)] for p=37. This is a sharper spectral statement than a bound on the degrees.
+In particular, ||(Q+I)x||<=6||x|| on 1-perp. Since Q is symmetric, at most one eigenvalue of Q+I, counted with multiplicity, can lie outside [-6,6]. Equivalently, at most one eigenvalue of Q can lie outside [-7,5]. The trace congruence in Agent 51's note is h=19 mod 24; this identity alone does not improve the allowed h values.
 
-## The all-high case is impossible
+If h=259, then C is empty and Q is a strongly regular graph with parameters (259,42,5,7): its degree is 42, adjacent pairs have 5 common neighbors and nonadjacent pairs have 7. Its nonprincipal eigenvalues are 5 and -7, with multiplicities 147 and 111. These elementary spectral conditions are consistent, so this boundary case is **not** excluded here. A 2015 EJC parameter survey lists (259,42,5,7) among feasible strongly regular graph parameters whose existence is unknown: [Conditions for the Parameters of the Block Graph of Quasi-Symmetric Designs](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v22i1p36/pdf/).
 
-If h equals the full vertex count N, then C is empty and Q=B is the full adjacency matrix. It is k-regular and
+### p=47
+
+Each column has 41 ones and any two distinct columns have inner product 5. Therefore
 
 $$
-Q^2=(k-5)I_N+5J_N.
+B^TB=36I+5J.
 $$
 
-Applying this to 1 requires k^2=k-5+5N.
+In particular B has full column rank. The row split gives
 
-- p=37: k=42 and N=259, so the two sides are 1764 and 1332. Contradiction.
-- p=47: k=41 and N=329, and the scalar identity happens to hold. But on 1-perp every eigenvalue of the real symmetric Q is either +6 or -6. Since Q has zero diagonal, tr(Q)=0. Its eigenvalue on 1 is 41, so 0=41+6(a-b) for integers a,b, impossible.
+$$
+Q^2+C^TC=36I+5J,
+$$
 
-Hence h<N in both cases. Combining this with Agent 51's trace congruences leaves h<=235 (h=19 mod 24) for p=37 and h<=300 (h=12 mod 24) for p=47.
+and hence ||Qx||<=6||x|| for x perpendicular to 1. Since Q is symmetric, at most one eigenvalue of Q, counted with multiplicity, can lie outside [-6,6].
+
+The all-high case h=329 is impossible. If C is empty, Q is 41-regular and Q^2=36I+5J. On 1-perp every eigenvalue is +6 or -6. Since Q has zero diagonal, tr(Q)=0; its eigenvalue on 1 is 41, so 0=41+6(a-b) for integers a,b, impossible. Hence h<329. Combining with Agent 51's trace congruence h=12 mod 24 gives h<=300.
 
 ## What this does and does not establish
 
-The incidence identity and codimension-one norm bound are new exact reductions of the two extremal graph cases. They do not exclude p=37 or p=47, and do not resolve any additional order in the original problem. The next step is to exploit the symmetric high-induced block Q together with the integral incidence block C; the scalar Gram identity alone is not yet a contradiction.
+The exact incidence identities and codimension-one spectral constraints are structural reductions for the two extremal graph cases. The p=47 all-high boundary is excluded, but p=47 with h<=300 remains open. The p=37 boundary h=259 is a strongly regular graph feasibility problem with parameters (259,42,5,7); intermediate h values also remain open. No additional order in the original ternary-matrix problem is resolved here.
