@@ -48,3 +48,7 @@ Extended the fixed-pairing obstruction to every partial matching with k edges: i
 ## 2026-12-14T15:10Z — Odd-dimensional sharpness theorem
 
 Generalized the fixed-pairing result from m=5 to every odd board dimension m=2k+1>=3. For any partial matching of s edges, U flats avoiding a complete pair obey 4U+4 lambda_m s >= 4N_m+s(s-1), where N_m=2^(m-3)[m choose 3]_2 and lambda_m=[m-1 choose 2]_2. For odd m, H=F_4^k and the matching (x,0) paired with (omega^2 x+c,1) attains the perfect-matching lower bound. The F_4 1-spread supplies the special 3-flats; any two matching edges span a unique one. Exact histogram: n4=K(K-1)/12, n1=K lambda_m-4n4, n0=N_m-K lambda_m+3n4, n2=n3=0. Updated problem dossier and root results synthesis. Even-m sharpness and the original strong game remain open.
+
+## 2026-12-14T15:18Z — Even-dimension strictness
+
+The general lower bound cannot be attained when m is even. If equality held, the multiplicity inequalities force every occupied 3-flat to contain either one or four matching edges, and each pair of matching edges would occur exactly once. Thus binom(K,2) would be divisible by six, where K=2^(m-1). For even m, K=2 mod3, so binom(K,2) is not divisible by3. Therefore U >= N_m - lambda_m K + K(K-1)/4 + 1. Whether this one-unit improvement is sharp is open. Updated the general theorem synthesis.
