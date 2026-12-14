@@ -55,6 +55,32 @@ The remaining orientations have their proposed shared edge absent from \(G_0\). 
 
 The Lean file sims/ScalarC3NoEligibleSupport27.lean encodes the six edges by Boolean membership tests and proves the equivalence between “no eligible pair” and the sparse residual condition by case-splitting all \(2^6=64\) Boolean assignments (template type and five optional-edge bits). It also proves the common-edge corollaries above. It compiles under Lean 4.36.0-rc2 using only Std. The main characterization is axiom-free; the two derived common-edge corollaries use only Lean's standard propositional extensionality axiom. There are no sorry/admitted declarations. The Lean result checks the finite support reduction only; it does not formalize the analytic Fourier/slab inputs or assert that any of the seven support pairs is realized by a graph.
 
+## Rank-sum lemma for the next p-coatom analysis
+
+The two disjoint pair masks in a matching also give an exact description of which \(p\)-axis ranks their product can reach. Let \(p\) be odd, let \(C=\mathbb Z/p^e\mathbb Z\), and put
+\[
+U_r=\{x\in C:\operatorname{ord}(x)=p^r\}\quad(0\le r<e),
+\]
+with \(U_0=\{0\}\). If \(H_r\) denotes the unique subgroup of order \(p^r\), then
+\[
+U_r+U_s=
+\begin{cases}
+U_{\max(r,s)},&r\ne s,\\
+H_r,&r=s\ge1,\\
+\{0\},&r=s=0.
+\end{cases}
+\]
+
+Proof: if \(r>s\), write \(x=p^{e-r}u\), \(y=p^{e-s}v\), with \(u,v\) units. Then
+\[
+x+y=p^{e-r}\bigl(u+p^{r-s}v\bigr)
+\]
+has exact order \(p^r\). Conversely, for any \(z\in U_r\), choose any \(y\in U_s\); then \(z-y\in U_r\), so every element of \(U_r\) is attained. The case \(s>r\) is symmetric. If \(r=s\ge1\), identify \(H_r\) with \(\mathbb Z/p^r\mathbb Z\). For any target \(t\), choose \(u=1\) unless \(t\equiv1\pmod p\), in which case choose \(u=2\). Since \(p\) is odd, both \(u\) and \(t-u\) are units modulo \(p\), hence are generators of \(H_r\); their sum is \(t\). The zero-rank case is immediate.
+
+A Galois orbit on a cyclic \(p\)-primary coordinate is exactly one \(U_r\), and the CRT factors of the two independently chosen first orbits can be varied independently. For complementary pair masks \(Q,R\), every other primary coordinate in their sum is a unit (one summand is a unit and the other is nonunit); the \(p\)-coordinate ranges over \(U_r+U_s\). Therefore one pair of first-orbit witnesses contributes to the p-coatom grade-two \(A\)-support either a single shell \(U_{\max(r,s)}\) when the two p-ranks differ, or the whole initial subgroup \(H_r\) when they agree at positive rank. With several first orbits, the sheet's support is the union of these contributions. This explains exactly how two sheets can have unaligned pure \(A\)-occurrence ranks without treating the rank sets as arbitrary.
+
+This lemma is elementary and proved here analytically; it is not part of the Lean support-graph formalization. It does not by itself align the two sheets or exclude the seven residual support pairs.
+
 ## Research consequence and next obligation
 
 The eligible-pair theorem cannot be invoked in these seven cases: the sparse support may have no shared complementary pair at all. In particular, even a common edge \(bc\) need not be eligible when its complementary edge \(ad\) is absent from the second graph. This is the precise gap between the maximal-template conclusions and the full subgraph problem.
