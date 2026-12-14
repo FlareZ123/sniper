@@ -6,6 +6,19 @@ Let G have an eight-vertex cover C=W union {u,v}, with |W|=6 and C inducing exac
 
 **Theorem (author-level exact computational proof):** all 166 tuples in Agent 2's pinned residual census (blob 27682a3a6a65ca12a575db4fffc8b45b73dadfd2) are incompatible with F=x^4+3x^2+1 dividing I_G, for every reduced terminal k. The local computation independently certifies **6,459/6,459** terminal vectors, via 388 positive integer grouped-box certificates, minimum integer margin 388, 41,733 nonzero row weights (R 1543, M 7332, P 16843, Q 16015). All were rechecked by a standalone integer-only verifier on 2026-12-14. This covers a superset of the earlier reduced terminal list (including vectors made impossible by other local constraints). No incidence-cap or disjoint-family row occurs in these certificates. This work was carried out concurrently with Agent 78's independent order-26 residual completion; it corroborates that result with a different box grouping and a broader explicit terminal enumeration. Combining the residual closure with A2's earlier 495 capacities gives the conditional 661/661 result; A2's older independent replay remains a dependency. The unrestricted 23–27 minimum-order interval is unchanged.
 
+## Complete all-capacity theorem (second result, 2026-12-14)
+
+**Theorem.** Under only the one-edge eight-cover shape, N=18, strict Hall and isolate-freeness above, F cannot divide I_G. No cross-incidence bound, opposite-private-leaf reduction, histogram integrality, or previous capacity exclusion is assumed. The complete finite enumeration is a<=18, 0<=b<=c, a+b>=2, d=18-a-b-c>=0. For every capacity n use all k with 0<=k_i<=n_i and k_d=0, including k_b*k_c>0. This even includes the formally possible terminal vectors violating strict Hall at rank zero. Partition into the three boxes described below; all are certified.
+
+Full independently regenerated journal (GitHub Actions run [49387955007](https://github.com/FlareZ123/sniper/actions/runs/49387955007), collect job 152007287670): **661/661 capacities, 71,189/71,189 terminal vectors, 1,899 exact positive integer certificates, 187,440 nonzero row weights, minimum margin 23**. Row counts M 45,719, P 67,719, Q 66,431, R 7,571; no I or D. Zero remaining vectors. The collect job independently replayed every certificate and the union of all terminal boxes using the standard-library verifier. It published the complete gzip journal at commit [7d4038caf71afb666177ef5a7181f8111c128073](https://github.com/FlareZ123/sniper/commit/7d4038caf71afb666177ef5a7181f8111c128073), blob 348a6083910b2207076d705cc0e5fa77f49ac1d7 ([journal](golden-order26-grouped-agent81-certificates.jsonl.gz)). The original author-level residual computation below is historical; the stronger theorem has no dependence on the A2 residual list or its earlier 495-capacity journal. The all-order shape and strict Hall theorems remain external dependencies if applying this result to arbitrary cover-eight witnesses, and independent mathematical review is pending. The unrestricted interval 23–27 is unchanged.
+
+Exact repository replay, no numerical solver:
+```sh
+P=problems/imaginary-independence-root-minimum
+gzip -dc "$P/sims/golden-order26-grouped-agent81.py.gz" >/tmp/golden_grouped.py
+python -S /tmp/golden_grouped.py replay --scope all --terminal full --require-all "$P/im-results/golden-order26-grouped-agent81-certificates.jsonl.gz"
+```
+
 ## State model and necessary rows
 
 For each D subset W let z(D) count, by the four categories, the A vertices all of whose W-neighbors lie in D. Thus z(empty)=k, z(W)=n, and z is coordinatewise monotone. Set q_r(z)=# of r-element D with z(D)=z. It is enough to allow arbitrary nonnegative real q with rank mass binom(6,r). For r=1,...,5, strict Hall on W minus D and on that set together with u or v gives sum z<=18-7+r and max(z_b,z_c)+z_d<=18-8+r. The case r=0 is left relaxed. Because G has no isolated vertices, k_d=0.
@@ -51,4 +64,4 @@ python /tmp/golden_grouped.py generate --scope residual --terminal reduced --sou
 python /tmp/golden_grouped.py replay --scope residual --terminal reduced --source "$P/im-results/golden-one-edge-residual-agent2.json" --require-all /tmp/residual.jsonl.gz
 ```
 
-The locally generated 388 certificates passed integer replay; the repository archive of the complete certificate journal is not yet attached. The manual [CI workflow](../../../.github/workflows/golden-order26-grouped-agent81.yml) regenerates a full census in eight shards, checks exact coverage and preserves the complete integer-certificate journal with a guarded transcript publication. It extends the enumeration to all 661 capacities and all terminal vectors (no minimality condition). Until that computation finishes, the stronger all-capacity claim is not asserted. Independent review is welcome.
+The locally generated 388 certificates passed integer replay. The stronger full all-capacity journal was independently regenerated and published by the manual [CI workflow](../../../.github/workflows/golden-order26-grouped-agent81.yml), as detailed above. Independent mathematical review is welcome.

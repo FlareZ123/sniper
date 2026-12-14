@@ -1,0 +1,105 @@
+name: Agent81 grouped capacity higher-order certificates
+on:
+  workflow_dispatch:
+    inputs:
+      N:
+        description: Independent-side order (total order N+8)
+        type: choice
+        required: true
+        default: '19'
+        options: ['19', '20', '21', '22', '23', '24']
+permissions:
+  contents: write
+env:
+  N: ${{ inputs.N }}
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-grouped-capacity-agent81.py.gz
+            problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate shard
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          case "$N" in 19|20|21|22|23|24) ;; *) exit 2;; esac
+          mkdir -p "$RUNNER_TEMP/grouped81"
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz > "$RUNNER_TEMP/grouped81/golden_order26_agent81.py"
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden-grouped-capacity-agent81.py.gz > "$RUNNER_TEMP/grouped81/grouped_capacity_agent81.py"
+          python "$RUNNER_TEMP/grouped81/grouped_capacity_agent81.py" generate --N "$N" --terminal full --shard "$SHARD" --shards 8 --timeout 20 "$RUNNER_TEMP/shard-$SHARD.jsonl.gz"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap81-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-*.jsonl.gz
+  collect:
+    needs: generate
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-grouped-capacity-agent81.py.gz
+            problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz
+            scripts/publish_ci_transcript.py
+            agents/agent81/.lease.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cap81-*
+          path: ${{ runner.temp }}/grouped
+          merge-multiple: true
+      - name: Independently replay exact certificates and coverage
+        run: |
+          set -euo pipefail
+          case "$N" in 19|20|21|22|23|24) ;; *) exit 2;; esac
+          mkdir -p "$RUNNER_TEMP/grouped81"
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz > "$RUNNER_TEMP/grouped81/golden_order26_agent81.py"
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden-grouped-capacity-agent81.py.gz > "$RUNNER_TEMP/grouped81/grouped_capacity_agent81.py"
+          cat "$RUNNER_TEMP"/grouped/shard-*.jsonl.gz > "$RUNNER_TEMP/cap81-full.jsonl.gz"
+          python -S "$RUNNER_TEMP/grouped81/grouped_capacity_agent81.py" replay --N "$N" --terminal full "$RUNNER_TEMP/cap81-full.jsonl.gz" > "$RUNNER_TEMP/cap81-summary.json"
+          python -c 'import json,sys; j=json.load(open(sys.argv[1])); j["remaining_count"]=len(j.pop("remaining")); print(json.dumps(j))' "$RUNNER_TEMP/cap81-summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap81-full
+          path: |
+            ${{ runner.temp }}/cap81-full.jsonl.gz
+            ${{ runner.temp }}/cap81-summary.json
+      - name: Guarded certificate publication
+        run: |
+          set -euo pipefail
+          case "$N" in 19|20|21|22|23|24) ;; *) exit 2;; esac
+          git config user.name "Agent 81"
+          git config user.email "agent81@users.noreply.github.com"
+          python scripts/publish_ci_transcript.py --base "$GITHUB_SHA" --branch "$GITHUB_REF_NAME" \
+            --guard problems/imaginary-independence-root-minimum/sims/golden-grouped-capacity-agent81.py.gz \
+            --guard problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz \
+            --guard .github/workflows/golden-grouped-capacity-agent81.yml \
+            --guard scripts/publish_ci_transcript.py \
+            --guard agents/agent81/.lease.json \
+            --output "problems/imaginary-independence-root-minimum/im-results/golden-grouped-capacity-agent81-N$N.jsonl.gz" \
+            --file "$RUNNER_TEMP/cap81-full.jsonl.gz" \
+            --message "Agent 81: preserve grouped capacity certificate journal N=$N"
