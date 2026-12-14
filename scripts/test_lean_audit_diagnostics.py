@@ -15,10 +15,10 @@ def write_manifest(path, record):
     (path / "manifest.json").write_text(json.dumps(record), encoding="utf-8")
 
 
-def capture(root, batch=False):
+def capture(root, batch=False, module=False):
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
-        report(root, batch)
+        report(root, batch, module)
     raw = output.getvalue()
     assert "##[" not in raw and "::" not in raw
     return [json.loads(line.split(" ", 1)[1]) for line in raw.splitlines()]
@@ -207,6 +207,86 @@ class DiagnosticsTests(unittest.TestCase):
         secret.write_text("never print", encoding="utf-8")
         (self.root / "compile.log").symlink_to(secret)
         self.assertEqual(len(capture(self.root)), 1)
+
+
+    def module_manifest(self, status, **changes):
+        record = dict(schema="sniper-lean-module-audit-v1", status=status,
+                      revision="a" * 40, target_module="Final",
+                      modules=[dict(module=name, source=f"problems/p/sims/{name}.lean",
+                                    blob=ch * 40, compile=None, kernel_replay=None)
+                               for name, ch in (("Base", "b"), ("Final", "c"))])
+        record.update(changes)
+        return record
+
+    def test_module_compile_failure_ignores_passing_and_unrun_logs(self):
+        record = self.module_manifest("compile-failed")
+        record["modules"][0]["compile"] = {"status": "pass"}
+        record["modules"][1]["compile"] = {"status": "fail", "exit_code": 1}
+        write_manifest(self.root, record)
+        (self.root / "Base.compile.log").write_text("passing noise")
+        (self.root / "Final.compile.log").write_text(json.dumps(
+            {"severity": "error", "pos": {"line": 7}, "data": "::error:: proof failed"}))
+        (self.root / "audit.log").write_text("unrun noise")
+        summary, base, final, log = capture(self.root, module=True)
+        self.assertEqual(summary["revision"], "a" * 40)
+        self.assertEqual(base["compile"]["status"], "pass")
+        self.assertEqual(final["blob"], "c" * 40)
+        self.assertEqual(final["kernel_replay"]["status"], "not-run")
+        self.assertEqual(log["log"], "Final.compile.log")
+        self.assertEqual(log["error_scan"]["errors"][0]["pos"]["line"], 7)
+        self.assertEqual(log["error_scan"]["errors"][0]["data"], "::error:: proof failed")
+
+    def test_module_kernel_and_unparsed_statement_failure(self):
+        record = self.module_manifest("kernel-replay-failed-or-input-changed")
+        for item in record["modules"]:
+            item["compile"] = {"status": "pass"}
+        record["modules"][0]["kernel_replay"] = {"status": "fail"}
+        write_manifest(self.root, record)
+        (self.root / "Base.kernel.log").write_text("kernel error")
+        self.assertEqual(capture(self.root, module=True)[-1]["log"], "Base.kernel.log")
+        for item in record["modules"]:
+            item["kernel_replay"] = {"status": "pass"}
+        record.update(status="statement-check-unparsed", audit={"status": "pass"},
+                      statement_check={"status": "pass"})
+        write_manifest(self.root, record)
+        (self.root / "statement-check.log").write_text("unexpected statement markers")
+        self.assertEqual(capture(self.root, module=True)[-1]["log"], "statement-check.log")
+
+    def test_module_success_and_inventory_keep_status_without_log_dump(self):
+        record = self.module_manifest("statements-match-outside-allowlist",
+                                      results=[{"declaration": "X.bad", "outside_allowlist": ["X.extra"]}],
+                                      declarations=["X.bad"], matched_declarations=["X.bad"])
+        for item in record["modules"]:
+            item.update(compile={"status": "pass"}, kernel_replay={"status": "pass"})
+        record.update(audit={"status": "pass"}, statement_check={"status": "pass"})
+        write_manifest(self.root, record)
+        (self.root / "audit.log").write_text("full log belongs to artifact")
+        summary, _, _ = capture(self.root, module=True)
+        self.assertEqual(summary["outside_allowlist_count"], 1)
+        self.assertEqual(summary["matched_declarations_count"], 1)
+        record.update(status="inventoried-not-statement-checked",
+                      inventory_request={"module": "Final", "offset": 0, "limit": 16},
+                      inventory_page={"total": 40, "offset": 0, "limit": 16, "next_offset": 16})
+        write_manifest(self.root, record)
+        summary, _, _ = capture(self.root, module=True)
+        self.assertEqual(summary["inventory_page"]["next_offset"], 16)
+
+    def test_module_diagnostic_rejects_bad_names_and_symlinks(self):
+        self.assertEqual(capture(self.root, module=True)[0]["preview_status"],
+                         "missing-or-nonordinary")
+        record = self.module_manifest("compile-failed")
+        record["modules"][1]["module"] = "../secret"
+        write_manifest(self.root, record)
+        self.assertEqual(capture(self.root, module=True)[0]["preview_status"], "unavailable")
+        record["modules"][1]["module"] = "Final"
+        record["modules"][1]["compile"] = {"status": "fail", "log": "../secret"}
+        write_manifest(self.root, record)
+        secret = self.root.parent / "secret"
+        secret.write_text("must not be printed")
+        (self.root / "Final.compile.log").symlink_to(secret)
+        summary, _, _, missing = capture(self.root, module=True)
+        self.assertEqual(missing["preview_status"], "missing-or-nonordinary")
+        self.assertNotIn("must not be printed", str(missing))
 
 
 if __name__ == "__main__":
