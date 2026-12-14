@@ -52,4 +52,6 @@ The only possible B3 vertex has exactly three isolated occupied neighbours. The 
 
 This sharply narrows the b3=1 branch but does not show it is impossible. The b3=0 branches are also not excluded. In particular, for |G|=17^2=289, any hypothetical occupancy 325 has n=289 and falls into these four profiles; this is a concrete finite structural target for further work.
 
-No Lean formalization or independent review is claimed. The derivation depends only on the exact identities and inequalities explicitly cited above.
+## Lean scope
+
+`../sims/OneUnitProfiles35.lean` was checked locally with Lean 4.36.0-rc2 using `lean --error=hasSorry -DwarningAsError=true`. It kernel-checks (i) the pointwise fact that three distinct neighbours, each B1 or B3, contain at least two B1 neighbours when B3 is globally unique; (ii) the induced zero counts of isolated vertices with zero or one B1 neighbours for a finite list of such neighbourhoods; and (iii) the four-way arithmetic residual-profile classification from the displayed defect identities, with the geometric implication `b3=1 -> i0=i1=0` explicit as a premise. The five theorem axiom reports are exactly `propext`, `Classical.choice`, and `Quot.sound`. The formalization does not encode the ambient Cayley graph, the derivation of the inherited defect inequalities, or the global matching problem; those remain analytic premises. Independent review is pending.
