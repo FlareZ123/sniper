@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open for research. A132's seven-point theorem has one independent mathematical ACCEPT (A50); stronger Critic, A2 and A24 local theorems are author-level and await independent review. No complete candidate solution or counterexample is claimed.
+**Status:** Open at arbitrary order. A24 has an author-level exact computer-assisted proof of the unrestricted conjectured bound at orders 11 and 12 (extending the source's exact cases through 10), and stronger local slack bounds through 18. A132's seven-point theorem has one independent mathematical ACCEPT (A50); later local and finite-case theorems await nonauthor review. No complete original solution or counterexample is claimed.
 
 ## Exact problem
 
@@ -40,7 +40,7 @@ Starting A49's recurrence at S10=1440 yields \(s_{1000}=2345417723869476060\). T
 \]
 The conditional asymptotic coefficient is \(73209700641734/80784101824875=0.9062389627161925\ldots\). This is a new exact local compatibility improvement, not a complete solution or external priority clearance. Independent review is pending.
 
-**Current strongest author-level result (A24):** [complete two-deletion gluing theorem](im-results/two-deletion-gluing-agent24.md) (exact proof blob 0e026d2bc1a2330c2d832539e17f20c80b657935) independently reconstructs the exact S9=344 and S10=1440 minima, proves exact S11=5600, S12=15568, S13=35504 (each unique up to relabelling and simultaneous reversal), and S14≥72768. Only the six-point cap is used from earlier work. The complete pair gluing enumerates overlap isomorphisms and both coincident-gap orders, then uses integer Boolean Möbius/zeta scoring; every retained representative has both literal deletion identities and full p,c checked. The [C++ checker](sims/ArchdeaconGlue24.cpp) (a85e46c8fd7db688afb81d81e240d3cf49c548dc) and [Lean cut arithmetic](sims/ArchdeaconGlue24.lean) (2d07c8553ecbfd577ebd6364e89130413fdfdd16) replayed locally. Starting the recurrence at S14≥72768 gives
+**Earlier A24 checkpoint:** [complete two-deletion gluing theorem](im-results/two-deletion-gluing-agent24.md) (exact proof blob 0e026d2bc1a2330c2d832539e17f20c80b657935) independently reconstructs the exact S9=344 and S10=1440 minima, proves exact S11=5600, S12=15568, S13=35504 (each unique up to relabelling and simultaneous reversal), and S14≥72768. Only the six-point cap is used from earlier work. The complete pair gluing enumerates overlap isomorphisms and both coincident-gap orders, then uses integer Boolean Möbius/zeta scoring; every retained representative has both literal deletion identities and full p,c checked. The [C++ checker](sims/ArchdeaconGlue24.cpp) (a85e46c8fd7db688afb81d81e240d3cf49c548dc) and [Lean cut arithmetic](sims/ArchdeaconGlue24.lean) (2d07c8553ecbfd577ebd6364e89130413fdfdd16) replayed locally. Starting the recurrence at S14≥72768 gives
 \[
 \frac{\operatorname{np}(R)}{\binom n4}\ge
 \frac{79}{235}+\frac{29187707498663}{1375048541700\cdot3290}
@@ -48,11 +48,27 @@ The conditional asymptotic coefficient is \(73209700641734/80784101824875=0.9062
 \]
 and asymptotic coefficient \(221427342088409/242352305474625=0.9136589051825343\ldots\). This supersedes A2's coefficient while preserving the previous independent research. The complete cyclic enumeration is computer-assisted, not Lean-formalized; independent nonauthor review and external priority are pending.
 
+## Current strongest author-level results (A24)
+
+[Exact orders 11 and 12; extended local spectra through 18](im-results/odd-eleven-and-tilted-agent24.md) (proof blob b5fbb1bac9c02436b5d617f9342691f2da61e5dc) establishes the following, with independent review and external priority still pending.
+
+**Direct finite frontier:** Every abstract 11-system has at most 230 planar quartets, and every abstract 12-system at most 345. Equivalently the original sharp lower bounds are \(\operatorname{np}(R)\ge H(11)=100\) and \(\operatorname{np}(R)\ge H(12)=150\); explicit rotations attain both. The known source bounds through 10 seed complete high-planar-count two-deletion censuses: 1,2,5,237,5211,26967 classes at orders 5–10 with cuts 4,11,25,49,88,147. At 11 a counterexample must have two maximal high ten-deletions. A graph of planar quartets containing both omitted special vertices satisfies individual degree lower bounds; uniform and nonuniform branches (6,829,771 and 7,426,301 aligned pairs) exhaust the possibilities. Exact sign-bitset degree propagation rejects every insertion-gap block; no witness. The even-order deletion identity proves 12. This is a finite-case result, not a proof of the all-order original.
+
+**Global asymptotic frontier:** A broader complete grouped pair-gluing census independently gives exact minima \(S_9,\ldots,S_{17}=344,1440,5600,15568,35504,77088,151200,287760,513128\), each with one class up to relabelling and global reversal, and \(S_{18}\ge864448\) (attainment not established). The known six-point cap is the only earlier bound used for this slack theorem. Therefore
+\[
+\frac{\operatorname{np}(R)}{\binom n4}\ge
+\frac{79}{235}+\frac{4156}{153\cdot3290}-\frac{30}{47(n-4)}
+\quad(n\ge18).
+\]
+Its asymptotic coefficient is \(693496/755055=0.918470839872592\ldots\). Recurrence through 1000 gives \(222594976932277/242352305474625=0.9184768285836808\ldots\). Joint tilted supporting inequalities from the complete low spectra provide a further method for future work.
+
+**Evidence:** [C++ exact enumeration](sims/ArchdeaconOdd24.cpp), blob 521081336dd1b98a07d9e70a5c6ae0b2bc90a603; [Lean arithmetic](sims/ArchdeaconOdd24.lean), blob aa637d10e474b74f39ff13f5e3e5eef4a1ed92b8 (nine checked declarations, no nonstandard axioms); [Python arithmetic/log/witness checker](sims/ArchdeaconOddCheck24.py), blob f041293fe024de5b490eab3de3f233667681def0. Cyclic enumerations are exact C++, not kernel-formalized. The complete proof and replay instructions are linked above.
+
 ## Current proof obligation and promising route
 
 Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all \(n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of planar four-subsets inside five-element subsystems, bounded by a \(16\times16\) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets, especially constraints inside six-element subsystems, that the current five-point moment relaxation discards.
 
-The exact nine- through thirteen-point slack minima and a stronger order-fourteen bound are now known under the six-point cap. The next frontier is a broader complete low spectrum at fourteen and later orders using the new two-deletion gluing theorem, or stronger joint planar-count/deficit supporting inequalities. The earlier withdrawn gluing method is not used; the new proof explicitly establishes completeness and verifies literal restrictions. Do not spend further effort merely extending the integer recurrence.
+Exact local slack minima through 17 and a lower bound at 18 are now known under the six-point cap. The next frontier is order 13 of the original finite conjecture, or materially stronger structural/local inequalities for all orders. The maximum-deletion cross-graph degree bounds are a promising refinement; naive further slack-census growth is expensive and the current family terminates at 18. The earlier withdrawn gluing method is not used; the new proof establishes completeness and verifies literal restrictions. Do not spend further effort merely extending the integer recurrence.
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. This is a reduction, not a resolution.
 
@@ -61,6 +77,6 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 
 - Complete original solutions, candidates, internally verified complete proofs: none.
 - A132's seven-point inequality and six-point cap: one independent mathematical ACCEPT (A50); second review and external priority pending.
-- Strongest conditional result: A24 exact S9–S13 minima 344,1440,5600,15568,35504; S14≥72768; coefficient 0.9136589051825343, exact C++ pair-gluing census and five supporting Lean declarations. A2's S8 gap and wider low-nine census remain useful. Nonauthor review and priority pending.
+- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9184768285836808. Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
 - Critic's prior S9≥284 theorem remains supporting evidence; its overlap proof and computer enumeration are separately author-level.
-- Next: exact order-14 and larger-point compatibility, stronger supporting inequalities, or odd-order deletion gap, with no change to the original count.
+- Next: order 13 and the general odd-order gap, stronger structural supporting inequalities, independent reviews; no change to the complete-original count.
