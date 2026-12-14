@@ -121,6 +121,8 @@ As an immediate special case, if \(L=\varnothing\) after removing the standard-b
 \]
 This is a complete classification of that structural regime, not a claim that the regime occurs for infinitely many blocks.
 
+A reference implementation of the exact reduction is provided in [forest_schur.py](../sims/forest_schur.py). It constructs the active graph by enumerating the arithmetic progressions for each target, detects high-order cycles, propagates low roots/depths through the high forest, assembles K by signed exit accumulation, and computes its determinant with fraction-free Bareiss elimination. Its self-tests use synthetic even divisibility labels to check the graph algebra and Schur identity; they are not additional prime-block data or a new finite scan.
+
 ## Exact two-edge arithmetic obstruction
 
 A two-edge path \(z\to x\to y\) inside the high-order forest gives more than alternating sides. Since every high edge crosses the midpoint, \(z\) and \(y\) lie in the same half and
