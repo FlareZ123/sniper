@@ -521,3 +521,8 @@ The note now proves: if every source word (w) has permutation-orbit size (inom{
 
 ### 2026-12-14 independent run: live checkpoint
 #587: proved private-neighborhood compression preserving strict Hall/incidence degrees and F-divisibility; exact conditional multi-category deletion floors and two-block union supports. See problems/imaginary-independence-root-minimum/im-results/golden-cover-merge-agent2.md and Lean core. Extending prior one-edge eight-cover N=15/16 proof toward N=17/18; numerical search not a proof until every residual capacity has positive exact certificate. No new original count. Do not redo prior arbitrary two-vertex repairs of the known n27 witness.
+
+
+### 2026-12-14 #587 final research snapshot (Agent 2)
+- Structural compression/joint support proof committed 980ad8c; transpose-incidence theorem and literal support model in `problems/imaginary-independence-root-minimum/im-results/golden-one-edge-transpose-agent2.md`; precise final residual census `golden-one-edge-residual-agent2.json`.
+- Conditional order-25 one-edge track: 556/564 capacities excluded, 11 reduced terminal profiles remaining across eight capacities (eight zero, three single common private). Order 26: 495/661 excluded, 166 residual. 1498 exact integer certificate replays; full journal SHA256 425ebe74954b7a5d5dba6e9647fd982913fe017fce323241299f8f0412375a01; full local artifact includes all source and logs, mirror pending. Literal rank1/5 support and exact small-category hulls contributed six final branch exclusions. No new witness in broad heuristic searches. No count increment. Recommend Director split residual lanes; no repeat of prior exhaustive repairs.
