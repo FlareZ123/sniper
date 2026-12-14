@@ -48,7 +48,7 @@ def analytic_reason(n,mods):
     return None
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--lo',type=int,default=121);p.add_argument('--hi',type=int,default=152)
+    p=argparse.ArgumentParser();p.add_argument('--lo',type=int,default=121);p.add_argument('--hi',type=int,default=154)
     p.add_argument('--binary',type=Path,default=Path(__file__).with_name('abelian_targets129'))
     p.add_argument('--out',type=Path,default=Path(__file__).with_name('abelian_census129'))
     args=p.parse_args();args.out.mkdir(parents=True,exist_ok=True)

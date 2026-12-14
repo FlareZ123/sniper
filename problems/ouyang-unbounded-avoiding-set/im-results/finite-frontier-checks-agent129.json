@@ -1,6 +1,7 @@
 {
-  "scope": "Finite bounded theorem through group order 152, giving |G|>=153. Independent checker implementations under Agent129, not independent persistent-identity reviews; no full Lean claim.",
+  "scope": "Finite bounded theorem through group order154, giving |G|>=155. Independent checker implementations under Agent129, not independent persistent-identity reviews; no full Lean claim.",
   "census_residual_check": {
+    "all_abelian_types_121_through_154": 74,
     "cyclic_146_affine_maps": [
       {
         "labels": [
@@ -37,17 +38,106 @@
       "145": 14,
       "148": 20,
       "149": 8,
-      "152": 80
+      "152": 80,
+      "153": 34,
+      "154": 152
     },
-    "first_unexcluded_order": 153,
-    "noncyclic_types_enumerated": 19,
-    "normalized_assignments": 255466421,
+    "cyclic_residual_target_count": 334,
+    "first_unexcluded_order": 155,
+    "newer_affine_checks": {
+      "153": {
+        "exact_census_coverage": true,
+        "manifest_sha256": "5544bf1f8cb7481145e6bbc8369af3fb903924f8f78ce57fd25085b8736542a4",
+        "normalized_assignments": 34,
+        "orbit_sizes": [
+          20,
+          14
+        ],
+        "order": 153,
+        "references": [
+          [
+            0,
+            1,
+            3,
+            9,
+            37,
+            107
+          ],
+          [
+            0,
+            1,
+            3,
+            72,
+            98,
+            136
+          ]
+        ],
+        "status": "PASS",
+        "target_orbits": 2
+      },
+      "154": {
+        "exact_census_coverage": true,
+        "manifest_sha256": "5af0db6df9c3d9ef37c29b9b228e81297d194dae98e81a3f3efa3b770f06de08",
+        "normalized_assignments": 152,
+        "orbit_sizes": [
+          4,
+          60,
+          8,
+          60,
+          20
+        ],
+        "order": 154,
+        "references": [
+          [
+            0,
+            1,
+            3,
+            14,
+            41,
+            61
+          ],
+          [
+            0,
+            1,
+            3,
+            44,
+            125,
+            132
+          ],
+          [
+            0,
+            1,
+            3,
+            53,
+            64,
+            87
+          ],
+          [
+            0,
+            1,
+            5,
+            22,
+            59,
+            66
+          ],
+          [
+            0,
+            1,
+            14,
+            23,
+            42,
+            67
+          ]
+        ],
+        "status": "PASS",
+        "target_orbits": 5
+      }
+    },
+    "noncyclic_types_enumerated": 20,
+    "normalized_assignments": 261178480,
     "order144_residuals_all_have_order3_pair": 2784,
-    "status": "PASS",
-    "all_abelian_types_121_through_152": 71,
-    "cyclic_types": 32,
-    "noncyclic_types_analytically_excluded": 20,
-    "cyclic_passing_assignments": 148
+    "order153_noncyclic_opposite_order3_obstructions": 36,
+    "status": "PASS"
   },
   "order35_replay": [
     {
@@ -275,7 +365,9 @@
     "c149_tree129.txt": "5dc00a183502c04328816b71e1ea96ce898b044297b02d1a90ca2c4ee9ea64fb",
     "c38_0_tree129.txt": "66d07425e83ee273998d8f4b97db70553c199f42a27ee50622c062ce57b5f10f",
     "c38_1_tree129.txt": "5eef1e2c2e5ef789176283d845acf34c48d1b5a16dedf1d97b920bdca68326c6",
-    "c38_2_tree129.txt": "1e06d7be9e88e177570a183cc10eae1c05f84e0584249ae99ea6d02a06ff2d5b"
+    "c38_2_tree129.txt": "1e06d7be9e88e177570a183cc10eae1c05f84e0584249ae99ea6d02a06ff2d5b",
+    "C153_class1": "09a192fb0e2d6d1a0a1d41a54dcac263b8631866031fb91ce785924ae6b01bd1",
+    "C153_class2": "514a49e627d94ec3bc29c406283fd14c8103d15f08f8cfcab1f643fabd1ed104"
   },
   "order149_replay": [
     {
@@ -1198,14 +1290,311 @@
     "target_orbits": 3
   },
   "bounded_totals": {
-    "first_unexcluded_order": 153,
-    "abelian_types": 71,
-    "cyclic_types": 32,
-    "analytic_noncyclic_types": 20,
-    "enumerated_noncyclic_types": 19,
-    "noncyclic_normalized_assignments": 255466421,
-    "cyclic_target_assignments": 148,
-    "complete_occupancy_trees": 7,
-    "independently_replayed_nodes": 643133
+    "all_abelian_types_121_through_154": 74,
+    "cyclic_types": 34,
+    "noncyclic_types_removed_analytically": 20,
+    "noncyclic_types_enumerated": 20,
+    "normalized_noncyclic_assignments": 261178480,
+    "noncyclic_residual_targets": 2820,
+    "cyclic_residual_targets": 334,
+    "all_residual_targets": 3154,
+    "occupancy_tree_nodes": 653491,
+    "first_unexcluded_order": 155
+  },
+  "order153_tree_replays": [
+    {
+      "certificate_sha256": "09a192fb0e2d6d1a0a1d41a54dcac263b8631866031fb91ce785924ae6b01bd1",
+      "counts": {
+        "branches": 5169,
+        "nodes": 10339,
+        "propagation_leaves": 5170
+      },
+      "edges": 77,
+      "labels": [
+        0,
+        1,
+        3,
+        9,
+        37,
+        107
+      ],
+      "max_depth": 32,
+      "minrep": 1,
+      "n": 153,
+      "need": 154,
+      "path_caps": [
+        2,
+        2
+      ],
+      "side_sizes": [
+        77,
+        77
+      ],
+      "status": "PASS"
+    },
+    {
+      "certificate_sha256": "514a49e627d94ec3bc29c406283fd14c8103d15f08f8cfcab1f643fabd1ed104",
+      "counts": {
+        "branches": 9,
+        "nodes": 19,
+        "propagation_leaves": 10
+      },
+      "edges": 77,
+      "labels": [
+        0,
+        1,
+        3,
+        72,
+        98,
+        136
+      ],
+      "max_depth": 6,
+      "minrep": 1,
+      "n": 153,
+      "need": 154,
+      "path_caps": [
+        0,
+        0
+      ],
+      "side_sizes": [
+        77,
+        77
+      ],
+      "status": "PASS"
+    }
+  ],
+  "order153_orbit_replay": {
+    "manifest_sha256": "5544bf1f8cb7481145e6bbc8369af3fb903924f8f78ce57fd25085b8736542a4",
+    "normalized_assignments": 34,
+    "orbit_sizes": [
+      20,
+      14
+    ],
+    "order": 153,
+    "status": "PASS",
+    "target_orbits": 2
+  },
+  "order153_blocks_check": {
+    "status": "PASS",
+    "N": 153,
+    "classes": [
+      {
+        "class": 1,
+        "labels": [
+          0,
+          1,
+          3,
+          9,
+          37,
+          107
+        ],
+        "spectral_cap": "4343/1000",
+        "initial_parameter_count": 47,
+        "certificate_file": "blocks153_class1_certificate.json",
+        "single_terms": 4,
+        "triangle_terms": 2,
+        "finite_translate_terms": 27,
+        "surplus_one_survivors": [
+          {
+            "x": 77,
+            "y": 77,
+            "m": 77,
+            "complement_edges": 71,
+            "complement_wedges": [
+              2,
+              2
+            ],
+            "strict_moment_upper_left": "31174049759039/15300000000",
+            "strict_moment_upper_right": "31174049759039/15300000000"
+          }
+        ]
+      },
+      {
+        "class": 2,
+        "labels": [
+          0,
+          1,
+          3,
+          72,
+          98,
+          136
+        ],
+        "spectral_cap": "4339/1000",
+        "initial_parameter_count": 46,
+        "certificate_file": "blocks153_class2_certificate.json",
+        "single_terms": 3,
+        "triangle_terms": 5,
+        "finite_translate_terms": 24,
+        "surplus_one_survivors": [
+          {
+            "x": 77,
+            "y": 77,
+            "m": 77,
+            "complement_edges": 71,
+            "complement_wedges": [
+              0,
+              0
+            ],
+            "strict_moment_upper_left": "38876572280173/19125000000",
+            "strict_moment_upper_right": "38876572280173/19125000000"
+          }
+        ]
+      }
+    ]
+  },
+  "order154_affine_replay": {
+    "exact_census_coverage": true,
+    "manifest_sha256": "5af0db6df9c3d9ef37c29b9b228e81297d194dae98e81a3f3efa3b770f06de08",
+    "normalized_assignments": 152,
+    "orbit_sizes": [
+      4,
+      60,
+      8,
+      60,
+      20
+    ],
+    "order": 154,
+    "references": [
+      [
+        0,
+        1,
+        3,
+        14,
+        41,
+        61
+      ],
+      [
+        0,
+        1,
+        3,
+        44,
+        125,
+        132
+      ],
+      [
+        0,
+        1,
+        3,
+        53,
+        64,
+        87
+      ],
+      [
+        0,
+        1,
+        5,
+        22,
+        59,
+        66
+      ],
+      [
+        0,
+        1,
+        14,
+        23,
+        42,
+        67
+      ]
+    ],
+    "status": "PASS",
+    "target_orbits": 5
+  },
+  "order154_antipodal_blocks_check": {
+    "status": "PASS",
+    "N": 154,
+    "classes": [
+      {
+        "class": 1,
+        "labels": [
+          0,
+          1,
+          3,
+          14,
+          41,
+          61
+        ],
+        "spectral_cap": "2113/500",
+        "initial_parameter_count": 15,
+        "conditional_branches_excluded": 30,
+        "minimum_moment_contradiction_margin": "42164043583/7700000000",
+        "certificate_file": "blocks154_class1_certificate.json",
+        "finite_translate_terms": 0,
+        "conclusion": "Neither side can have seventeen full antipodal fibers"
+      },
+      {
+        "class": 2,
+        "labels": [
+          0,
+          1,
+          3,
+          44,
+          125,
+          132
+        ],
+        "spectral_cap": "4201/1000",
+        "initial_parameter_count": 10,
+        "conditional_branches_excluded": 20,
+        "minimum_moment_contradiction_margin": "7414291681/500000000",
+        "certificate_file": "blocks154_class2_certificate.json",
+        "finite_translate_terms": 42,
+        "conclusion": "Neither side can have seventeen full antipodal fibers"
+      },
+      {
+        "class": 3,
+        "labels": [
+          0,
+          1,
+          3,
+          53,
+          64,
+          87
+        ],
+        "spectral_cap": "2111/500",
+        "initial_parameter_count": 15,
+        "conditional_branches_excluded": 30,
+        "minimum_moment_contradiction_margin": "11379950759/500000000",
+        "certificate_file": "blocks154_class3_certificate.json",
+        "finite_translate_terms": 0,
+        "conclusion": "Neither side can have seventeen full antipodal fibers"
+      },
+      {
+        "class": 4,
+        "labels": [
+          0,
+          1,
+          5,
+          22,
+          59,
+          66
+        ],
+        "spectral_cap": "4201/1000",
+        "initial_parameter_count": 10,
+        "conditional_branches_excluded": 20,
+        "minimum_moment_contradiction_margin": "24735720919/2000000000",
+        "certificate_file": "blocks154_class4_certificate.json",
+        "finite_translate_terms": 20,
+        "conclusion": "Neither side can have seventeen full antipodal fibers"
+      },
+      {
+        "class": 5,
+        "labels": [
+          0,
+          1,
+          14,
+          23,
+          42,
+          67
+        ],
+        "spectral_cap": "4201/1000",
+        "initial_parameter_count": 10,
+        "conditional_branches_excluded": 20,
+        "minimum_moment_contradiction_margin": "4177124939/400000000",
+        "certificate_file": "blocks154_class5_certificate.json",
+        "finite_translate_terms": 14,
+        "conclusion": "Neither side can have seventeen full antipodal fibers"
+      }
+    ],
+    "general_antipodal_theorem_requires_full_fibers": 17,
+    "conclusion": "No positive-surplus matching for any of the five targets"
   }
 }

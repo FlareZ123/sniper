@@ -49,9 +49,9 @@ def check_target(row,mods):
 
 def main():
     manifest=json.loads((BASE/'abelian_census129'/'manifest.json').read_text())
-    expected={(n,tuple(mods)) for n in range(121,153) for mods in types(n)}
-    assert len(manifest)==len(expected)==71
-    seen=set();residual_count=0;enumerated=0;assignments=0
+    expected={(n,tuple(mods)) for n in range(121,155) for mods in types(n)}
+    assert len(manifest)==len(expected)==74
+    seen=set();residual_count=0;opposite153=0;enumerated=0;assignments=0
     for row in manifest:
         n=row['n'];mods=tuple(row['mods']);key=(n,mods)
         assert key in expected and key not in seen;seen.add(key)
@@ -59,7 +59,7 @@ def main():
         if reason is not None:continue
         enumerated+=1;assignments+=row['assignments']
         if row['passing']==0:continue
-        assert mods in ((12,12),(4,36)) and n==144
+        assert (n==144 and mods in ((12,12),(4,36))) or (n==153 and mods==(3,51))
         data=rows(BASE/'abelian_census129'/row['candidate_file'])
         assert len(data)==row['passing']
         assert len({tuple(r['labels']) for r in data})==len(data)
@@ -72,19 +72,22 @@ def main():
                 if all(3*d[k]%m==0 for k,m in enumerate(mods)):
                     assert any(d);order3.append((i,j))
             assert order3
-        residual_count+=len(data)
-    assert seen==expected and enumerated==19
-    assert assignments==255466421 and residual_count==2784
+            if n==153:
+                assert any(i<3<=j for i,j in order3)
+                opposite153+=1
+        if n==144:residual_count+=len(data)
+    assert seen==expected and enumerated==20
+    assert assignments==261178480 and residual_count==2784 and opposite153==36
 
     cyclic=json.loads((BASE/'cyclic_census129.json').read_text())
-    assert [r['n'] for r in cyclic]==list(range(121,153))
+    assert [r['n'] for r in cyclic]==list(range(121,155))
     targets=rows(BASE/'cyclic_targets_frontier129.jsonl')
-    assert len(targets)==148
-    assert len({(r['n'],tuple(r['labels'])) for r in targets})==148
+    assert len(targets)==334
+    assert len({(r['n'],tuple(r['labels'])) for r in targets})==334
     for row in cyclic:
         data=[r for r in targets if r['n']==row['n']]
         assert len(data)==row['passing']
-        assert row['passing']=={140:20,145:14,146:2,147:4,148:20,149:8,152:80}.get(row['n'],0)
+        assert row['passing']=={140:20,145:14,146:2,147:4,148:20,149:8,152:80,153:34,154:152}.get(row['n'],0)
         for r in data:check_target(r,(r['n'],))
     for n in (140,145,148,149):
         orbit=json.loads((BASE/f'c{n}_affine_orbit129.json').read_text())
@@ -93,6 +96,12 @@ def main():
     manifest152={tuple(r['labels']) for o in orbit152['orbits'] for r in o['rows']}
     assert len(manifest152)==80
     assert manifest152=={tuple(r['labels']) for r in targets if r['n']==152}
+    from check_affine_census129 import check as check_affine_census
+    newer_affine={}
+    for n,count,orbits in [(153,34,2),(154,152,5)]:
+        report=check_affine_census(BASE/f'c{n}_affine_orbits129.json',BASE/'cyclic_targets_frontier129.jsonl')
+        assert report['normalized_assignments']==count and report['target_orbits']==orbits
+        newer_affine[str(n)]=report
     # The order-146 target is excluded analytically. Check exact affine
     # coverage directly, without trusting a separate manifest.
     from math import gcd
@@ -112,11 +121,12 @@ def main():
         if n==147:
             assert any(3*(s[i]-s[j])%n==0 for i,j in itertools.combinations(range(6),2))
     assert len(maps146)==2
-    print(json.dumps({'status':'PASS','all_abelian_types_121_through_152':71,
+    print(json.dumps({'status':'PASS','all_abelian_types_121_through_154':74,
                      'noncyclic_types_enumerated':enumerated,'normalized_assignments':assignments,
                      'order144_residuals_all_have_order3_pair':residual_count,
-                     'cyclic_affine_manifest_coverage':{'140':20,'145':14,'148':20,'149':8,'152':80},
+                     'cyclic_affine_manifest_coverage':{'140':20,'145':14,'148':20,'149':8,'152':80,'153':34,'154':152},
                      'cyclic_146_affine_maps':maps146,
-                     'cyclic_147_order3_obstructions':4,'first_unexcluded_order':153},sort_keys=True))
+                     'cyclic_147_order3_obstructions':4,'order153_noncyclic_opposite_order3_obstructions':opposite153,
+                     'newer_affine_checks':newer_affine,'cyclic_residual_target_count':334,'first_unexcluded_order':155},sort_keys=True))
 
 if __name__=='__main__':main()

@@ -10,6 +10,7 @@
     "assignments": 1181109,
     "sidon": 442860,
     "passing": 0,
+    "elapsed_seconds": 0.0661275,
     "candidate_file": "targets_11_11.jsonl"
   },
   {
@@ -68,6 +69,7 @@
     "assignments": 2178598,
     "sidon": 819100,
     "passing": 0,
+    "elapsed_seconds": 0.134198,
     "candidate_file": "targets_5_25.jsonl"
   },
   {
@@ -214,6 +216,7 @@
     "assignments": 9382768,
     "sidon": 1816976,
     "passing": 0,
+    "elapsed_seconds": 0.372689,
     "candidate_file": "targets_2_64.jsonl"
   },
   {
@@ -236,6 +239,7 @@
     "assignments": 16888704,
     "sidon": 2866336,
     "passing": 0,
+    "elapsed_seconds": 0.631028,
     "candidate_file": "targets_4_32.jsonl"
   },
   {
@@ -249,6 +253,7 @@
     "assignments": 20642368,
     "sidon": 3824576,
     "passing": 0,
+    "elapsed_seconds": 0.783802,
     "candidate_file": "targets_8_16.jsonl"
   },
   {
@@ -290,6 +295,7 @@
     "assignments": 6194923,
     "sidon": 1561644,
     "passing": 0,
+    "elapsed_seconds": 0.267313,
     "candidate_file": "targets_2_66.jsonl"
   },
   {
@@ -325,6 +331,7 @@
     "assignments": 8303165,
     "sidon": 4533276,
     "passing": 0,
+    "elapsed_seconds": 0.514929,
     "candidate_file": "targets_3_3_15.jsonl"
   },
   {
@@ -338,6 +345,7 @@
     "assignments": 6089261,
     "sidon": 2925126,
     "passing": 0,
+    "elapsed_seconds": 0.378541,
     "candidate_file": "targets_3_45.jsonl"
   },
   {
@@ -367,6 +375,7 @@
     "assignments": 6797192,
     "sidon": 1188280,
     "passing": 0,
+    "elapsed_seconds": 0.303378,
     "candidate_file": "targets_2_68.jsonl"
   },
   {
@@ -408,6 +417,7 @@
     "assignments": 7437409,
     "sidon": 1987650,
     "passing": 0,
+    "elapsed_seconds": 0.45705,
     "candidate_file": "targets_2_70.jsonl"
   },
   {
@@ -443,16 +453,6 @@
     "mods": [
       2,
       2,
-      6,
-      6
-    ],
-    "analytic_reason": "high-rank-collision-bound"
-  },
-  {
-    "n": 144,
-    "mods": [
-      2,
-      2,
       2,
       18
     ],
@@ -462,10 +462,11 @@
     "n": 144,
     "mods": [
       2,
+      2,
       6,
-      12
+      6
     ],
-    "analytic_reason": "rank3-collision-160"
+    "analytic_reason": "high-rank-collision-bound"
   },
   {
     "n": 144,
@@ -479,15 +480,11 @@
   {
     "n": 144,
     "mods": [
+      2,
       6,
-      24
+      12
     ],
-    "analytic_reason": null,
-    "normalized_roots": 44,
-    "assignments": 29760397,
-    "sidon": 8075120,
-    "passing": 0,
-    "candidate_file": "targets_6_24.jsonl"
+    "analytic_reason": "rank3-collision-160"
   },
   {
     "n": 144,
@@ -500,33 +497,8 @@
     "assignments": 21644063,
     "sidon": 5561240,
     "passing": 0,
+    "elapsed_seconds": 1.01432,
     "candidate_file": "targets_2_72.jsonl"
-  },
-  {
-    "n": 144,
-    "mods": [
-      12,
-      12
-    ],
-    "analytic_reason": null,
-    "normalized_roots": 60,
-    "assignments": 40581573,
-    "sidon": 10117872,
-    "passing": 1728,
-    "candidate_file": "targets_12_12.jsonl"
-  },
-  {
-    "n": 144,
-    "mods": [
-      4,
-      36
-    ],
-    "analytic_reason": null,
-    "normalized_roots": 44,
-    "assignments": 29759879,
-    "sidon": 6618024,
-    "passing": 1056,
-    "candidate_file": "targets_4_36.jsonl"
   },
   {
     "n": 144,
@@ -539,7 +511,50 @@
     "assignments": 20291241,
     "sidon": 7895680,
     "passing": 0,
+    "elapsed_seconds": 1.57143,
     "candidate_file": "targets_3_48.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      4,
+      36
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 44,
+    "assignments": 29759879,
+    "sidon": 6618024,
+    "passing": 1056,
+    "elapsed_seconds": 1.39317,
+    "candidate_file": "targets_4_36.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      6,
+      24
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 44,
+    "assignments": 29760397,
+    "sidon": 8075120,
+    "passing": 0,
+    "elapsed_seconds": 1.63025,
+    "candidate_file": "targets_6_24.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      12,
+      12
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 60,
+    "assignments": 40581573,
+    "sidon": 10117872,
+    "passing": 1728,
+    "elapsed_seconds": 2.30732,
+    "candidate_file": "targets_12_12.jsonl"
   },
   {
     "n": 144,
@@ -573,6 +588,7 @@
     "assignments": 5046888,
     "sidon": 2366406,
     "passing": 0,
+    "elapsed_seconds": 0.628738,
     "candidate_file": "targets_7_21.jsonl"
   },
   {
@@ -593,6 +609,7 @@
     "assignments": 2945224,
     "sidon": 859272,
     "passing": 0,
+    "elapsed_seconds": 0.387235,
     "candidate_file": "targets_2_74.jsonl"
   },
   {
@@ -620,6 +637,7 @@
     "assignments": 10745651,
     "sidon": 4388400,
     "passing": 0,
+    "elapsed_seconds": 1.52932,
     "candidate_file": "targets_5_30.jsonl"
   },
   {
@@ -656,12 +674,41 @@
     "assignments": 9596008,
     "sidon": 1975564,
     "passing": 0,
+    "elapsed_seconds": 2.0183,
     "candidate_file": "targets_2_76.jsonl"
   },
   {
     "n": 152,
     "mods": [
       152
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 153,
+    "mods": [
+      3,
+      51
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 7,
+    "assignments": 5712059,
+    "sidon": 3111918,
+    "passing": 36,
+    "elapsed_seconds": 1.05996,
+    "candidate_file": "targets_3_51.jsonl"
+  },
+  {
+    "n": 153,
+    "mods": [
+      153
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 154,
+    "mods": [
+      154
     ],
     "analytic_reason": "cyclic-census-separate"
   }
