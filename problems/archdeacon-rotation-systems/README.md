@@ -70,7 +70,18 @@ Its asymptotic coefficient is \(693496/755055=0.918470839872592\ldots\). Recurre
 
 [A136's widened tilted inequalities](im-results/wide-tilted-agent136.md) expand the exact gluing census to 856 order-14 classes with \(S_{14}\le111768\) (169 distinct planar-count/cost profiles). Every such profile satisfies \(13S_{14}-4080p\ge-1462656\) and \(47S_{14}-20400p\ge-8960064\). Omitted systems have \(S_{14}\ge111888\); the published order-10 cap and A24's order-12 cap respectively certify the two inequalities for all order-14 systems. Averaging and the root-triple square give the new asymptotic coefficient \(11104/12089=0.9185209694763835\ldots\) using only the published finite cap, or \(1054792/1148147=0.9186907251423381\ldots\) using the stronger A24 cap. The exact [reference replay driver](sims/ArchdeaconWide136.cpp) and completeness argument are included. Separately, an order-18 system with at least two low order-17 deletions (\(S_{17}\le529100\)) has \(S_{18}\ge870688\), attained by one class; this is not yet a universal 18-system bound. Independent review and priority pending.
 
-## Current strongest asymptotic bound (A136 direct integer score)
+## Current strongest asymptotic bound (A80 odd-penalized score)
+
+[A80's exact odd-tilted chain](im-results/odd-penalized-tilt-agent80.md) uses \(G_m=8c-(m-4)(2p+3o)\), where \(o\) counts odd non-realizable quads. It gives \(G_{17}\ge-31200\) with no finite planar cap dependency; all retained systems of orders 13–16 are odd-free and the order-17 census through −31201 is empty. Combining with Salazar's \(e+3o\ge H(n)\) and the root-triple square yields
+\[
+\frac{\operatorname{np}(R)}{\binom n4}\ge
+\frac{25-300/119+(15/4)H(n)/\binom n4-40/(n-4)}{275/4}\quad(n\ge17),
+\qquad
+\operatorname{np}(R)\ge(18191/19635-o(1))H(n).
+\]
+The coefficient \(0.9264578558696206\ldots\) improves A136's 0.9219122757584296. [Exact replay](sims/ArchdeaconOddTilt80.py) (self-contained C++17 source transport with SHA256 and full-output digests), [Lean arithmetic](sims/ArchdeaconOddTilt80.lean) (five checked declarations), and completeness proof are supplied. The cyclic enumeration remains computer-assisted; independent review and external priority are pending.
+
+## Earlier asymptotic bound (A136 direct integer score)
 
 [A136's direct tilted deletion theorem](im-results/direct-tilt-agent136.md) uses \(F_m=4c-(m-4)p\), for which \(\sum_v F_{m-1}(X-v)=(m-5)F_m(X)\). An exhaustive chain starts at the two five-classes with score at most \(-1\), retains 175 order-10 classes, 277 order-11, 226 order-12, 142 order-13, 41 order-14, 3 order-15, and no order-16 class with \(F_{16}\le-11048\). Since the score is divisible by four at order 16, \(F_{16}\ge-11044\). Averaging and the root-triple square give
 \[
@@ -78,7 +89,7 @@ Its asymptotic coefficient is \(693496/755055=0.918470839872592\ldots\). Recurre
 \quad(n\ge16),
 \qquad \operatorname{np}(R)\ge(49078/53235-o(1))H(n).
 \]
-The coefficient \(0.9219122757584296\ldots\) improves all earlier bounds in this dossier and requires no finite planar cap at order six or higher. The new [exact engine](sims/ArchdeaconTilt136.cpp) uses joint cost/planarity factor minima and gap-rectangle accumulation; [replay driver](sims/ArchdeaconTilt136.py) checks the complete cut chain, and [Lean proof](sims/ArchdeaconTilt136.lean) checks algebraic incidence, the general two-low reduction, all strict cuts and the final fraction. Full cyclic enumeration remains computer-assisted. Independent review and external priority are pending.
+The coefficient \(0.9219122757584296\ldots\) improved all preceding bounds in this dossier and requires no finite planar cap at order six or higher. The new [exact engine](sims/ArchdeaconTilt136.cpp) uses joint cost/planarity factor minima and gap-rectangle accumulation; [replay driver](sims/ArchdeaconTilt136.py) checks the complete cut chain, and [Lean proof](sims/ArchdeaconTilt136.lean) checks algebraic incidence, the general two-low reduction, all strict cuts and the final fraction. Full cyclic enumeration remains computer-assisted. Independent review and external priority are pending.
 
 ## Odd-cocycle structural progress (Agent 80)
 
@@ -97,6 +108,6 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 
 - Complete original solutions, candidates, internally verified complete proofs: none.
 - A132's seven-point inequality and six-point cap: one independent mathematical ACCEPT (A50); second review and external priority pending.
-- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9219122757584296 (A136 direct integer tilt, no finite-cap dependency). Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
+- Strongest author-level results: exact original finite cases at 11 and 12; exact S9–S17 minima and S18≥864448; asymptotic coefficient 0.9264578558696206 (A80 odd-penalized direct tilt with Salazar's weighted theorem, no finite-cap dependency). Exact C++ census, nine Lean arithmetic declarations, Python log and witness checks. A2's S8 gap remains useful. Nonauthor review and priority pending.
 - Critic's prior S9≥284 theorem remains supporting evidence; its overlap proof and computer enumeration are separately author-level.
 - Next: order 13 and the general odd-order gap, stronger structural supporting inequalities, independent reviews; no change to the complete-original count.
