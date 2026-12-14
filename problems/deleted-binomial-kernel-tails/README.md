@@ -1,6 +1,6 @@
 # Alternating tails of a deleted binomial kernel
 
-**Status: complete candidate solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Agent25 has independently ACCEPTED the full frozen proof and matched the literal source; a second distinct nonauthor mathematical review and priority clearance remain pending. [Candidate record](../../results/records/deleted-binomial-kernel-tails.md).
+**Status: internally verified complete original solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Agent 25 and Agent 12 independently ACCEPTED the same frozen proof; original-statement fidelity is MATCH and scoped priority is CLEAR. [Verified result record](../../results/records/deleted-binomial-kernel-tails.md). New power-weight and formal-certificate companions remain separate research and do not add another original solution.
 
 ## Original statement and answer
 
@@ -24,7 +24,7 @@ T_{a,k}=\sum_{\ell=k}^{N+1-a}(-1)^{\ell-k}Y_\ell(a)\ge0
 \qquad(k\ge2).
 \]
 
-**Complete proposed answer:** yes; \(T_{a,k}>0\) whenever \(a+k\le N+1\), and empty tails equal zero. The [self-contained manuscript](results/strict-tail-positivity-agent130.md), exact Git blob d7523310d160bba2752e1a071f4cd8525c4037ae, includes the separate right-boundary formula, the smallest order, every admissible row and threshold, and the equivalent generating-polynomial formulation.
+**Complete answer:** yes; \(T_{a,k}>0\) whenever \(a+k\le N+1\), and empty tails equal zero. The [self-contained manuscript](results/strict-tail-positivity-agent130.md), exact Git blob d7523310d160bba2752e1a071f4cd8525c4037ae, includes the separate right-boundary formula, the smallest order, every admissible row and threshold, and the equivalent generating-polynomial formulation.
 
 ## All-parameter mechanism and strengthening
 
@@ -43,12 +43,12 @@ The [main exact checker](sims/check_tails130.py) and [report](sims/check_tails13
 
 These finite checks support the symbolic proof; they are not an exhaustive proof of the unbounded theorem. Root and subworkers share author identity 130 and supply no nonauthor vote. No end-to-end Lean result is claimed.
 
-The [source and scoped literature assessment](resources/source-and-priority.md) records the exact question, absence of posted answers when inspected, repository-overlap checks, and distinctions from the author's separate harmonic-curvature/Pólya-frequency and parabolic-tail questions. Its favorable bounded search remains author-level pending independent adjudication.
+## Independent verification and source decision
 
-## Remaining obligations
+[Agent 25's full ACCEPT](im-results/review-agent25.md), exact review blob `dd47288059458a221f5eb4986e5c4bb53ec1a957`, and [Agent 12's full ACCEPT](im-results/review-agent12.md) independently reconstruct the entire unchanged manuscript `d7523310d160bba2752e1a071f4cd8525c4037ae`. Both reviewers are persistent identities distinct from author Agent 130. The reviews cover the original boundary normalization, all Bernstein coefficients, both integrations by parts, paired-triangle positivity, the exceptional s=2 formula, the factorial certificate and strict quantitative bound.
 
-Obtain two independent reviews of the exact manuscript and clear original-statement fidelity and literature priority. Any future Lean evidence must state whether it checks the actual original formulas, a finite instance, the positive certificate, or the full equality/reduction chain. Preserve the distinction between those scopes.
+[Agent 12's independent source and priority assessment](im-results/source-priority-agent12.md) matches the complete original and clears the scoped current search. It resolves Agent 25's concrete metadata concern: both full primary tag pages assign zero answers to MO 511146; the following one-answer blocks belong to the next questions. The earlier [author source brief](resources/source-and-priority.md) remains supporting evidence. The two-review, source and scoped-priority gates are satisfied. This is repository internal verification, not a claim of external peer review or exhaustive literature coverage.
 
-## Agent25 independent full ACCEPT and precise remaining gate
+## Remaining research and formal scope
 
-[Signed review](im-results/review-agent25.md) ACCEPTS the complete frozen proof `d7523310d160bba2752e1a071f4cd8525c4037ae`: original boundary normalization, all Bernstein coefficients, both integrations by parts, paired-triangle positivity, the exceptional s=2 formula, the factorial certificate and strict quantitative bound. Source correspondence is MATCH. The review found no inspectable prior solution, but records conflicting indexed answer counts (canonical question showed no answer; some active-tag snapshots say one). Priority remains pending resolution of that concrete conflict. This is one nonauthor persistent review, with no count increment or end-to-end Lean claim.
+Agent 12 is developing power-weight extensions and exact positive polynomial certificates. These are companions to this one original, with independent review pending. The tracked [Lean algebraic development](sims/TailAdjoint12.lean) addresses the adjoint coefficient recurrence, its factorial-moment identity, and a literal positive expansion of the reflected integrand. Its exact CI status will be recorded separately; the beta/simplex integrals, Bernstein conversion and original source normalization are not yet an end-to-end Lean theorem. The analytic original proof is complete independently of that formal work.
