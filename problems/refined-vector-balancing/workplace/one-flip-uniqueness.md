@@ -28,3 +28,18 @@ Conversely, if $\sum_i t_i\leq4$, the distribution that flips no coordinate with
 This explains why the five-coordinate application works: if $|I|\leq5$ and $\sum_I x_i\geq1$, then $T=\sum_I(1-x_i)\leq4$. It also rules out extending the same exact-moment method to a set with total deficit $T>4$ without changing the target moments or allowing a nonzero off-diagonal matrix.
 
 **Status:** proved elementary lemma; not a new solution of the original vector-balancing problem.
+
+
+## Gram-aware extension beyond total deficit four (open route)
+
+For a general distribution on flip events $A_i$, the same marginal calculation gives $p_i=\mathbb P(A_i)=t_i/4$ whenever $t_i<1$, while
+$$
+\mathbb E[h_ih_j]=4\mathbb P(A_i\cap A_j).
+$$
+Thus the expected squared vector error is
+$$
+\mathbb E\left\|\sum_i h_iw_i\right\|^2
+=\sum_i t_i\|w_i\|^2
++8\sum_{i<j}\mathbb P(A_i\cap A_j)\langle w_i,w_j\rangle.
+$$
+The exact diagonal covariance target forces disjoint flips and $T\leq4$. But if co-flips are allowed only on pairs with nonpositive Gram entries, their cross terms do not worsen the bound. A possible extension is therefore to construct a distribution over flip sets whose co-occurrence graph is supported on the nonpositive-inner-product graph of the free columns, with prescribed marginals $t_i/4$. This becomes a fractional packing/graphical probability problem. No general construction is known here; the observation is a research direction, not a lemma for arbitrary vectors.
