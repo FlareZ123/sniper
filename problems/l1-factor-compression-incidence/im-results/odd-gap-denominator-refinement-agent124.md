@@ -151,7 +151,7 @@ The new epsilon is positive and less than t^3<=1/125<7/25<=D0<=D(p), so denomina
 
 ## Lean check and scope
 
-The file sims/OddGapRefinement124.lean checks the exact D>=D0 and D0>=7/25 bounds, auxiliary polynomial positivity, the cross-multiplied D/K bounds for r=5 and odd r>=7, their scaled beta D<=6K forms, and the terminal strict-margin arithmetic with Lean 4.36.0-rc2 and --trust=0. The final square estimate (6) is given as an explicit completed-square derivation here; the Lean file does not formalize the full scalar pivot summation or A110's matrix-to-scalar reduction.
+The file sims/OddGapRefinement124.lean checks the exact D>=D0 and D0>=7/25 bounds, auxiliary polynomial positivity, the cross-multiplied D/K bounds for r=5 and odd r>=7, their scaled beta D<=6K forms, and the terminal strict-margin arithmetic with Lean 4.36.0-rc2 and --trust=0. The Lean file also checks the exact pL-t^2 factorization and the coefficient identity in (6). The sign/Young step establishing the inequality (6), the full scalar pivot summation, and A110's matrix-to-scalar reduction remain paper proofs, not Lean theorems.
 
 ## Status
 
