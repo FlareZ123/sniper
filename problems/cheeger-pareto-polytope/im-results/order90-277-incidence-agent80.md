@@ -147,3 +147,23 @@ exact top-t component test but requires only the port totals.
 
 This family is a necessary cut test, not yet an exclusion. The Python and
 Lean incidence certificates above do not formalize this cut family.
+
+
+### Triple-complement corollary
+
+Take C=P_i\D with |D|=3 and t=3. For the two selected matching-Q
+neighbors j,k, let l be the third neighbor and set
+R=r_{ij}(D)+r_{ik}(D). The six component-to-C incidences sum to 18-R,
+so the top three contain at least ceil((18-R)/2) edges into C. The
+45-vertex inequality above simplifies to
+[
+c_i(D)\ge r_{il}(D)+
+\begin{cases}
+5,&R\text{ even},\\
+6,&R\text{ odd}.
+\end{cases}
+]
+This is a compact necessary test on every three-vertex subset D of a
+22-edge P cell with three matching-Q neighbors. It may be more convenient
+than enumerating the six individual components; it is still only an
+averaged consequence, and no global exclusion is asserted.
