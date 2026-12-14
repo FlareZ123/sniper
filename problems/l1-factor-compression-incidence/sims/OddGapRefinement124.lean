@@ -8,6 +8,26 @@ def D (p t : Rat) : Rat := 2 * (1 - t) * (1 - t) - (1 - p) * (1 - 2 * p)
 def K (p t : Rat) : Rat := (4 * t - 1) * p + 4 * t * t - 8 * t + 2
 def parityAux (t : Rat) : Rat := 1 - 8 * t + 14 * t * t - 8 * t * t * t
 
+def D0 (t : Rat) : Rat := 1 - 4 * t + 2 * t * t
+
+/-- Exact lower bound D(p)>=D0 on the normalized pivot interval. -/
+theorem D_lower_bound (p t : Rat) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    D0 t ≤ D p t := by
+  have h3 : 0 ≤ 3 - 2 * p := by grind
+  have hprod : 0 ≤ p * (3 - 2 * p) := Rat.mul_nonneg hp0 h3
+  have hid : D p t - D0 t = p * (3 - 2 * p) := by grind [D, D0]
+  grind
+
+/-- Uniform D0 lower bound for all odd widths r>=5. -/
+theorem D0_lower_bound (t : Rat) (ht0 : 0 ≤ t) (ht5 : 5 * t ≤ 1) :
+    (7/25 : Rat) ≤ D0 t := by
+  have h1 : 0 ≤ 1/5 - t := by grind
+  have h2 : 0 ≤ 9/5 - t := by grind
+  have hprod : 0 ≤ 2 * (1/5 - t) * (9/5 - t) :=
+    Rat.mul_nonneg (Rat.mul_nonneg (by decide) h1) h2
+  have hid : D0 t - 7/25 = 2 * (1/5 - t) * (9/5 - t) := by grind [D0]
+  grind
+
 /-- A positive auxiliary polynomial on the odd-width range r>=7. -/
 theorem parityAux_nonneg (t : Rat) (ht0 : 0 ≤ t) (ht7 : 7 * t ≤ 1) :
     0 ≤ parityAux t := by
