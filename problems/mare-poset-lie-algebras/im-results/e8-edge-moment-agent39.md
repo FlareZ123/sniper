@@ -85,6 +85,34 @@ so \(900\mid m^3\). Since \(900=2^2\cdot3^2\cdot5^2\), this forces \(2\mid m\), 
 
 Step 1 gave \(m\ge247\). The least multiple of 30 at least 247 is 270. This proves the theorem. \(\square\)
 
+### Multiplicity-sensitive refinement
+
+The same sixth-moment divisibility gives more than \(30\mid m\). Write \(v_p(N)\) for the exponent of a prime \(p\) in \(N\), and define
+\[
+d_r=\prod_p p^{\lceil v_p(900r^2)/3\rceil}.
+\]
+Then \(d_r\mid m\). Since \(r\le\lfloor3874/248\rfloor=15\), the possible values are:
+
+| Adjoint multiplicity \(r\) | Forced divisor \(d_r\) of \(m\) | Least possible \(m\ge247\) |
+|---:|---:|---:|
+| 1 | 30 | 270 |
+| 2 | 60 | 300 |
+| 3 | 90 | 270 |
+| 4 | 60 | 300 |
+| 5 | 150 | 300 |
+| 6 | 180 | 360 |
+| 7 | 210 | 420 |
+| 8 | 120 | 360 |
+| 9 | 90 | 270 |
+| 10 | 300 | 300 |
+| 11 | 330 | 330 |
+| 12 | 180 | 360 |
+| 13 | 390 | 390 |
+| 14 | 420 | 420 |
+| 15 | 450 | 450 |
+
+This is a necessary arithmetic screen, not an existence result. In particular, if a candidate has a known adjoint multiplicity, the table can sharpen the edge-count target substantially.
+
 ## Significance and limits
 
 The previous principal-grading obstruction excluded a 248-vertex realization only under ranked/principal hypotheses. This theorem applies to every poset with at most 3,874 elements, including non-ranked posets and representations with multiple adjoint summands and trivial summands. It does not rule out a realization with 270 or more cover relations, and it does not constrain representations of dimension at least 3,875 beyond the general representation-theoretic lower bound.
