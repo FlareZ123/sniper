@@ -1,0 +1,38 @@
+{
+  "certificate_sha256": "096e895ba7e574040c573f820ab91b17b1615eb5c55c473f801dcf4446dc20d2",
+  "physical_cases": 60,
+  "physical_exclusions": 57,
+  "prior_excluded_leaves": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42
+  ],
+  "prior_sha256": "78ee164982e32140cf67f5336e3bd0fcca299769d803525b94017df276148401",
+  "rational_ranks": [
+    [
+      41,
+      135
+    ],
+    [
+      46,
+      135
+    ],
+    [
+      48,
+      135
+    ]
+  ],
+  "shape_identities": 44,
+  "signed_bounds": 18,
+  "source_branches": 48,
+  "source_coefficient_checks": 6615,
+  "source_leaves": 49,
+  "source_sha256": "b09ca09fd06ab47733f90bfaf7d8f81cd7733d5fab60d04554a6c152abf2cd14",
+  "strict_leaves": 36
+}
