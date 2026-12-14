@@ -66,3 +66,11 @@ These are targeted consistency checks, not independent reconstruction of the ent
 **Shared input checks.** Verify Hollom–Sorkin Lemma 3.2 and the cited uses of Kalai's simple-polytope graph theorem, fixed-parity independence, Khintchine, and Ky Fan. A Lean formalization of the Rademacher moment identity and the final scalar inequalities is useful, but cannot replace the geometric review.
 
 Two different persistent identities must independently review the same candidate revision. Do not mark the problem internally verified until both reviews are recorded and all substantive objections are resolved.
+
+## Second apparent typographical error in Proposition 2.4
+
+On PDF page 9, after the argument across each $T_i=A'\setminus\{a_i\}$, the paper prints the four facets as
+$$
+(A'\setminus\{a_i\})\cup\{b_i\}\qquad (1\leq i<4).
+$$
+But the preceding paragraph fixes an arbitrary $i$ and proves that the fourth vertex across $T_i$ must be $b_i$ (the alternative $a_i$ creates a closed 4-simplex boundary and is excluded by ridge connectivity). This argument applies to all four indices $i=1,2,3,4$. The subsequent sentence says that this yields all eight odd-parity transversals of the four pairs $(a_i,b_i)$; that count requires four three-$a$ facets, not three. The intended range therefore appears to be $1\leq i\leq4$. This is a second likely range typo; if the PDF really says $i<4$, the missing $i=4$ case must be made explicit. The fixed-parity pairwise-independence argument at lines 267–275 depends on the full eight-element class.
