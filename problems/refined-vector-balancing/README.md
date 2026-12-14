@@ -79,6 +79,14 @@ $$
 $$
 For $R=P$ and $R=Q$, the sets $I_P,I_Q$ partition $I$, so the inequalities are opposite and yield the intended contradiction. This appears repairable as a typographical correction, but the authors' intended expression should be confirmed.
 
+### Second apparent typographical error in Proposition 2.4
+
+On PDF page 9, after proving the fourth vertex across $T_i=A'\setminus\{a_i\}$ must be $b_i$ for each $i$, the paper lists
+$
+(A'\setminus\{a_i\})\cup\{b_i\}\qquad (1\leq i<4).
+$
+The preceding argument applies to all four indices, and the next sentence claims all eight odd-parity transversals of the four pairs $(a_i,b_i)$. That count requires $1\leq i\leq4$. The printed range appears to omit the fourth three-$a$ facet; this is likely a second typographical error, but the $i=4$ case must be explicitly confirmed because the subsequent pairwise-independence argument uses the full eight-element class.
+
 ### Remaining independent verification obligations
 
 - Reconstruct Lemma 1.2, especially the dependent rounding on $I$, the moment identity (4), and the strict deficit inequality.
