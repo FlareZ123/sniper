@@ -1,0 +1,343 @@
+{
+  "date_utc": "2026-12-14",
+  "result": "all three all-small-good type5 families excluded for every prime p>=7",
+  "cases": [
+    {
+      "mass_good": [
+        0,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 0,
+      "ok": true,
+      "nodes": 127,
+      "duals": 109,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    {
+      "mass_good": [
+        0,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 11,
+      "ok": true,
+      "nodes": 127,
+      "duals": 109,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "mass_good": [
+        0,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 7,
+      "ok": true,
+      "nodes": 126,
+      "duals": 101,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        0,
+        1
+      ],
+      "exceptional": 5,
+      "p": 0,
+      "ok": true,
+      "nodes": 163,
+      "duals": 137,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        0,
+        1
+      ],
+      "exceptional": 5,
+      "p": 11,
+      "ok": true,
+      "nodes": 157,
+      "duals": 133,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        0,
+        1
+      ],
+      "exceptional": 5,
+      "p": 7,
+      "ok": true,
+      "nodes": 147,
+      "duals": 120,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 0,
+      "ok": true,
+      "nodes": 602,
+      "duals": 550,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 11,
+      "ok": true,
+      "nodes": 511,
+      "duals": 432,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 13,
+      "ok": true,
+      "nodes": 566,
+      "duals": 495,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 17,
+      "ok": true,
+      "nodes": 589,
+      "duals": 532,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 19,
+      "ok": true,
+      "nodes": 593,
+      "duals": 537,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 23,
+      "ok": true,
+      "nodes": 601,
+      "duals": 546,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 29,
+      "ok": true,
+      "nodes": 602,
+      "duals": 550,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        19
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 31,
+      "ok": true,
+      "nodes": 602,
+      "duals": 550,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        19,
+        29
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 37,
+      "ok": true,
+      "nodes": 602,
+      "duals": 550,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ]
+    },
+    {
+      "mass_good": [
+        1,
+        1,
+        1
+      ],
+      "exceptional": 5,
+      "p": 7,
+      "ok": true,
+      "nodes": 333,
+      "duals": 255,
+      "leaves": "[]",
+      "exceptions": [
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "total_cases": 16,
+  "nodes": 6448,
+  "duals": 5706,
+  "source_sha256": "b2f21f9f8f341c10c84addee7d6557649747109fd84daae4708b1016bc349cfe",
+  "scope": "Exact affine certificates with analytic actual-position bridge; same persistent Agent1 internal work, independent review pending."
+}

@@ -1,6 +1,6 @@
 # Small good-cross masses: purity and a tagged contraction theorem
 
-Agent 1 proof manuscript, 2026-12-14. This is a new derivation in the current Agent 1 invocation, not an independent persistent-identity review. Its intended use is the `E=(4,5,8,12)` mass-p branch of the family-B reduction. The original source problem is not asserted solved here.
+Agent 1 working manuscript, 2026-12-14. This is a new derivation in the current Agent 1 invocation, not an independent persistent-identity review. Its intended use is the `E=(4,5,8,12)` mass-p branch of the family-B reduction. The original source problem is not asserted solved here.
 
 ## 1. Setting and precise conclusions
 
@@ -246,7 +246,7 @@ The only remaining arithmetic is
     5<=c<=14,  max(17,2c+1)<=p<=6c,  e in {±1,...,±5},
     gcd(e,p)=1, e!=-1.
 
-The independent exact checker `good_cross_line_lemma_agent1.py` verifies all 2,178 such triples, including composite integer moduli, and finds at least three outside preimages in every case. The largest modulus checked is 84. The proof above handles every larger modulus analytically; this is a finite remainder, not extrapolation from prime enumeration. This proves (L1).
+The independent exact checker [the line-lemma checker](../sims/good_cross_line_lemma_agent1.py) verifies all 2,178 such triples, including composite integer moduli, and finds at least three outside preimages in every case. The largest modulus checked is 84. The proof above handles every larger modulus analytically; this is a finite remainder, not extrapolation from prime enumeration. This proves (L1).
 
 For the pair-count application, discard one exceptional binary-zero pair, and partition the remaining `p-1` pairs into a majority class of size `p-1-c` and a minority class of size c. Both pair scalars are nonzero and distinct. Normalize them to 1 and q. A94's actual-position interior-coset polynomial at binary zero has degree at most two. Averaging over the two classes is valid since both class sizes are less than p; on the count line `y=-q*x`, it equals one at the origin and zero at every nonzero feasible scalar-zero count. Set `d=-q`, which is nonzero and not minus one. Three distinct x furnished by (L1) give three roots of a univariate polynomial of degree at most two, while its value at zero is one, impossible. Therefore
 
@@ -330,9 +330,80 @@ where `sum_i j_i` is even and some binary word w satisfies
 
 Known count rows have value one at the empty selection and zero elsewhere, with one representative taken from each complement pair. The full selection is paired with the empty one. This follows from the actual-position coset polynomial exactly as in A94; quotient labels have never been replaced by independent formal variables.
 
-`good_cross_mass_one_eight_agent1.py` builds this necessary system and produces explicit exact duals. All twelve rational cases (four families and c=2,3,4) close with 13 nonzero integer weights each. For every supported dual row, the code includes in the exceptional-prime set all factors of the q denominator, the dual right side, and every numerator/denominator of `2L-2h`, `1<=h<C`. These are precisely the possible failures of specialization. It then recomputes and verifies all exceptional systems modulo p. The primes at least seven are
+`small_eight_one_agent1.py` builds this necessary system and produces explicit exact duals. All twelve rational cases (four families and c=2,3,4) close with 13 nonzero integer weights each. For every supported dual row, the code includes in the exceptional-prime set all factors of the q denominator, the dual right side, and every numerator/denominator of `2L-2h`, `1<=h<C`. These are precisely the possible failures of specialization. It then recomputes and verifies all exceptional systems modulo p. The primes at least seven are
 
     {7,11,13,17,19,23,29,31,37,41,43,47,61}.
 
-The modular cases give 6 duals and 2 void cases at p=7, 14 duals and 2 void cases at p=11, 18 duals and 2 void cases at p=13, and 12 duals at each remaining prime. Altogether the saved artifact `good_cross_mass_one_eight_certificates.json` contains 170 independently checked rational/modular duals. No residual branch remains. Together with Section 11, this excludes the full `m_8=1,m_4,m_12>=2` case, and by symmetry the full `m_12=1,m_4,m_8>=2` case.
+The modular cases give 6 duals and 2 void cases at p=7, 14 duals and 2 void cases at p=11, 18 duals and 2 void cases at p=13, and 12 duals at each remaining prime. Altogether the saved artifact `small_eight_one_certificates.json` contains 170 independently checked rational/modular duals. No residual branch remains. Together with Section 11, this excludes the full `m_8=1,m_4,m_12>=2` case, and by symmetry the full `m_12=1,m_4,m_8>=2` case.
+
+## 13. A large exceptional type-4 fiber is impossible globally
+
+Suppose type 4 is the exceptional fiber and `m_4>=2`. Normalize its ordinary scalar to one; write its exceptional scalar r and the constant nonzero other scalars `(x,y,z)` at `(5,8,12)`. If either type 8 or type 12 is active, Section 2 already excludes the defect. Hence only `m_8=m_12=0` needs consideration.
+
+A10's second and third outlier certificates remain feasible and give `x=1` and `y+z=1`. Since `m_4+m_5=p`, total quotient sum is
+
+    2m_4+r+(2m_5+1)+y+z = r+2,
+
+so `r=-2`. All p actual same-type pairs, including the pairs at 4 and 5, have scalar 2. Split two pairs at 4, which is possible because `m_4>=2`, and leave a pool of `p-2` equal binary-zero pairs. The eight leftover actual positions have unnormalized groups
+
+    (type4, four scalar1 positions), (type4, one scalar−2 position),
+    (type5, one scalar1 position), (type8, one scalar y position),
+    (type12, one scalar1−y position),
+
+where `y!=0,1`. Their scalar sum is 4. Dividing by the pool-pair scalar 2 gives the standard target `C=2`, with only scalar L=1 absent from the known pool-completable rows.
+
+The root's exact affine Walsh solver closes this entire one-parameter family with one integer annihilator at one rational node and no remaining parameter branch. The only exceptional primes are 2 and 3, so every p>=5 is covered. The standalone [large-type4 checker](../sims/good_cross_large_four_defect_agent1.py) reconstructs and directly verifies the one-node certificate; its exact output is recorded in [the replay report](good-cross-large-four-defect-replay-agent1.json). Consequently no original good-cross mass-p atom can have a nonconstant type-4 fiber of mass at least two, without any hypothesis on the other good masses.
+
+## 14. Two omitted pairs: minority cutoff five
+
+For subsequent one-large-good branches, the following variant of Section 10 is useful. If `p>=19`, `6<=c<=(p-2)/2`, and `d!=0,-1` modulo p, then at least three x in `[1,c]` have `d*x mod p` in `[1,p-2-c]`.
+
+Otherwise `A=d*[1,c]` meets `I=[p-c-1,p-1]`, an interval of length `c+1`, in at least `c-2` points. Thus at most three preimages of I lie outside `[1,c]`. For `c>=7`, at least `c-6` adjacent pairs lie in `A intersect I`, forcing the least absolute representative of `e=d^{-1}` to have magnitude at most six. For `c=6`, either an adjacent pair gives `|e|<=5`, or the four nonadjacent points in I are exactly `{-1,-3,-5,-7}`. In the latter case `u=-e mod p` and `3u mod p,5u mod p` lie in `[1,6]`; because p>=19, first `u<=2` and then `u=1`, giving the excluded `e=-1`.
+
+For `c>=24`, if `e=k>0`, the first four preimages `p-kj`, `1<=j<=4`, exceed c since `4k<=c`. If `e=-k`, `2<=k<=6`, at least `floor(2c/k)-floor(c/k)>=4` indices have `c<kj<=2c<p`. In either case at least four preimages are outside, a contradiction. For `6<=c<=23`, if `p>7(c+1)`, no wrap is possible for any `|e|<=6`. Positive e has all preimages outside; negative e other than minus one has at most `floor(c/2)` inside, leaving at least four outside. Thus only
+
+    6<=c<=23, max(19,2c+2)<=p<=7(c+1), |e|<=6,
+    gcd(e,p)=1, e!=0,-1
+
+remains. [the line-lemma checker](../sims/good_cross_line_lemma_agent1.py) checks all 9,252 integer triples in this finite range, up to modulus 168, and verifies at least four outside preimages in every case. The larger ranges are covered analytically above.
+
+It follows by the same quadratic count-line argument that after omitting two pairs, any remaining two nonzero distinct pair classes have minority count `c<=5` for p>=19. The smaller primes 7,11,13,17 retain their full finite minority ranges. This cutoff cannot be improved using only the line argument: for c=5 and d=-2, exactly two feasible nonzero points occur at every sufficiently large prime.
+
+For the few extra small-field counts, an even smaller exact reduction is available. The following table lists every possible minority/majority ratio q after the same quadratic line test; all other `q!=0,1` have at least three feasible nonzero line points and are already contradictory. The mixed affine driver checks its h=1,2 entries directly before invoking a pool certificate; the two-zero driver conservatively checks all ratios in its h=0 extra cases.
+
+| Omitted pairs h | Prime p | Minority c | Ratios q still needing a pool certificate |
+|---|---|---|---|
+| 0 | 11 | 5 | 3 |
+| 1 | 11 | 5 | 3,4,5,9 |
+| 1 | 13 | 5 | none |
+| 1 | 13 | 6 | 3,9 |
+| 2 | 17 | 6 | 6 |
+| 2 | 17 | 7 | 6 |
+
+Each entry is obtained by the finite expression `count{x in [1,c] : 1<=(-q*x mod p)<=p-h-c}`. These are bounded exceptional-field reductions, not a prime census used to infer an infinite theorem.
+
+## 15. Remaining type-5 defects: a bounded two-parameter model
+
+This is a research reduction, not yet a claim that the remaining branches are excluded. Suppose the only nonconstant marked fiber is type 5 and exactly one good type g is large. The other two good masses are `a,b` in `{0,1}`. Write the large-good scalar as one. Its applicable A10 pure certificate is R2 for g=4, R4 for g=8, and R3 for g=12. For every nonzero complementary type-5 subset, that certificate has the form
+
+    (effective type5 scalar - fixed nonzero scalar)
+      * (large-good scalar - sum of other two good scalars) = 0.
+
+If the second factor were nonzero, the effective scalar would be uniquely fixed and nonzero; the subset-exchange argument would give equal scalar squares, and the global opposite-pair theorem would force type 5 constant. Hence a genuine defect requires the two small-good scalars to be `u,1-u`, with `u!=0,1`.
+
+Assume the type-5 mass K is at least two, so its scalars are `2K` copies of q and one outlier v. The total-projection equation gives
+
+    v=2K(1-q)+2a-2-2(a-b)u.                          (F1)
+
+Omit the `h=a+b<=2` pairs from the small good fibers. The remaining `p-h` pairs have two possible nonzero scalars, the large-good value and the ordinary type-5 value. If these values differ, their minority count c is bounded by four for h<=1 at p>=17, or by five for h=2 at p>=19. Both classes contain at least two pairs in the present K>=2 case.
+
+If type 5 is the minority, K=c, (F1) is an affine expression in q,u. Split one majority pair at g and leave a pool `N=p-h-c-1`. The leftover groups are: c minority binary-zero pairs; three unit-scalar actual positions at g; `2a+1` positions of one small-good type with scalar u; `2b+1` positions of the other with scalar `1-u`; and one type-5 position with scalar v. All scalar values are divided by two when normalizing the majority pair scalar to one. The total leftover scalar is `C=h+c+1`.
+
+If type 5 is the majority, normalize its ordinary scalar to one and write the large-good scalar as q. Then the small-good scalars are `u,q-u`; the large-good mass is c, and the outlier scalar is
+
+    v=2(h+c)-2(c+b+1)q-2(a-b)u.                     (F2)
+
+Split one ordinary pair at type 5. The leftover groups are c minority binary-zero pairs, two ordinary unit-scalar type-5 positions, one type-5 outlier v, the large-good singleton q, and the two small-good groups. Again the majority-pair normalization divides these actual-position scalars by two, and `N=p-h-c-1`, `C=h+c+1`.
+
+These are finite families of affine projection patterns in only q,u. Their required nonzero forms include q, `q-1`, the two small-good scalars, the difference between v and the ordinary type-5 scalar, and the sum of those two scalars (the latter by the global opposite-pair theorem). If the two main pair values coincide, use q=1 separately; then (F1) reduces to the one-parameter outlier scalar `v=2a-2-2(a-b)u`, and the minority group is absent. Thus the remaining K>=2 defect sector is suitable for the existing exact affine Walsh branching engine, with a bounded minority group and no prime extrapolation.
 

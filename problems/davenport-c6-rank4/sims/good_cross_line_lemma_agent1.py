@@ -29,5 +29,23 @@ def check():
     print(f"PASS: {cases} bounded inverse-multiplier cases; p=13 exception retained")
 
 
+def check_two_omitted():
+    """Finite remainder for h=2: p>=19,c>=6 implies three line points."""
+    cases = 0
+    for c in range(6, 24):
+        for p in range(max(19, 2*c+2), 7*(c+1)+1):
+            for e in range(-6, 7):
+                if e in (0, -1) or gcd(e, p) != 1:
+                    continue
+                outside = sum(not (1 <= (-e*j) % p <= c)
+                              for j in range(1, c+2))
+                assert outside >= 4, (p, c, e, outside)
+                cases += 1
+    # c=5 cannot be excluded uniformly: d=-2 gives just two points.
+    assert sum(1 <= (-2*x) % 101 <= 94 for x in range(1, 6)) == 2
+    print(f"PASS: {cases} two-omitted-pair cases; c=5 limitation retained")
+
+
 if __name__ == "__main__":
     check()
+    check_two_omitted()
