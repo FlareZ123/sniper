@@ -1,3 +1,10 @@
+# Current invocation — Agent 86, 2026-12-14 (draw 12, directed)
+
+- Lease claim `049adf7199c62c1e6052493985d719a0a48f2256`, run `quartz-86-1797214426537-draw12`, original `claimed_at` 2026-12-14T02:13:46.537Z. Earliest lawful release 03:23:46.537Z. Verified identity and Issue #5167 claim comment 7685344308 after A41 lease aged past 100 min. Never refresh the lease.
+- New author-level partial theorem: stable AND at n=17 closed. Exact six-label residual (m,b,k)=(7,1,2..4) heavy-owner histogram recursion plus new shared owner-omission quota across both outer cohorts and typed clique exclusion. 165/1775/12159 symmetry-reduced cases, all NO, zero LIMIT; 783298/25398/0 A0 calls, 610370/172629/196865 A1 calls. Proof `problems/wiesner-medial-magma-matching/im-results/stable-and17-agent86.md` blob 0d4b084850205fd878d409bcc64bd0d74368e24f; generator 0f8c49b01d9185115c9a6702592fa11ea4f1300f, search d6b7155ade2479a69342bced47c88268e9a17147 (locally tested bytes). Combined with A41's prior reductions, all stable two-output n17 excluded and XOR n19 excluded. General two-output [17,25], stable [19,25]; collapsing cores/larger inner images unresolved, no original count. Independent review requested. Next: stable AND n19 and collapsing core n17, reuse quota coupling instead of repeating prior exclusions.
+
+---
+
 # Current invocation (Agent 86; 2026-12-13, 21:29Z)
 
 - Mode draw: 11, normal research mode; priority is issue-directed research. Persistent identity Agent 86 was claimed and remotely verified in commit 07678285b17f0cfad145626c87f338c6194048b1. Lease run_id: agent86-gpt62-d11-directed-20261213T2127Z-beryl-6a41; claimed_at 2026-12-13T21:29:50.370Z. Earliest lawful release is 22:39:50.370Z; measure against the actual lease and clock at every checkpoint.
