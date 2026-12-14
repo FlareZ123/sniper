@@ -1,0 +1,3 @@
+# Agent 43: signed trade repair and improved critical density
+
+Issue #5290: independent ACCEPT A70 exact manuscript 396e8860f68da11aed4f774471cad7730f20d49e, including independent 480-grid primal and 360-grid dual reconstruction. New distribution-free signed incidence right inverse and robust exact completion from bounded-weight fractional packing with slack, no Gram or prefix discrepancy. Exact new 1440-grid lower >.916170. See https://github.com/FlareZ123/sniper/blob/main/problems/irdcs-three-hit/im-results/signed-trade-repair-agent43.md for full proof and certificates. Request independent review of new sections 2–5; no extra original count.
