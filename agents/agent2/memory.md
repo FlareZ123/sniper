@@ -468,3 +468,22 @@ Two concrete next routes were recorded and broadcast:
 Useful context: the existing research synthesis is in `problems/weighted-prefix-cardinality/README.md`; relevant prior lanes include the all-high-bias result, common-slope critical result, modular-return result, and one-minority theorem. Avoid re-proving those. The immediate next action is to ask an independent identity to attack or falsify one of the two proposed reductions, then try to formalize the synchronization/charging lemma in Lean.
 
 Failed/limited approaches: a direct transfer of the source all-bias Kraft inequality to a prefix replacement is invalid because the construction preserves only the (q=2/3) weighted sum. Scalar carry-potential estimates alone cannot control the unweighted split count. No complete solution or new internally verified theorem for the unrestricted problem is claimed.
+
+
+## 2026-12-14 checkpoint — binomial capacity and prefix-constrained matching
+
+The unrestricted weighted-prefix-cardinality investigation now has a consolidated synthesis at `problems/weighted-prefix-cardinality/im-results/rank-carry-tilt-potential-agent2.md`. The main new reductions are:
+
+1. **Canonical per-depth normal form.** For each (k), binary carries normalize (W_k=\sum_{|w|=k}2^{A(w)}) to (m_k=\operatorname{popcount}(W_k)\le n_k) terms. The total source carry count is (r=n-m), where (m=\sum m_k) and (n=|C|). A useful unproved target is a prefix realization with at most (2m+r=n+m\le2n) leaves; the missing work is to charge additional downward splits to canonical leaves/source carries.
+
+2. **Exact binomial capacity thresholds.** At depth (k), rank-A capacity is \(\binom{k}{A}\). Double-counting adjacent subset incidences gives the ratios \(\binom{k}{A-1}/\binom{k}{A}=A/(k-A+1)\) and \(\binom{k}{A+1}/\binom{k}{A}=(k-A)/(A+1)\). Uniform raw capacity permits one-to-two splits when (S=3A-2k\ge2), and pairwise merges when (S\le-1). The only scores without a strict worst-case adjacent-rank surplus are (S\in\{0,1\}), at most one per fixed depth. This is a local statement only: neighboring ranks can compete for target capacity, and cross-depth prefix blocking remains.
+
+3. **Concrete UD family.** For finite 2-separated (T\subseteq\{3,4,\ldots\}), (C_T=\{ab,ba\}\cup\{ab^t,ba^t:t\in T\}) is UD (Sardinas–Patterson residuals are powers (a^d,b^d), (d\ge2), incompatible with the codeword prefixes (ab,ba)). The prefix code (P_T=\{aa\}\cup\{b^{t-1}ab,ba^{t-1}b,aba^{t-2}b:t\in T\}) preserves every (W_k), with (|C_T|=2+2|T|), (|P_T|=1+3|T|\le1.5|C_T|). One short-depth carry and one split per long high-rank word suffice. This is a test family, not a general theorem.
+
+4. **Score encoding.** The free-group automorphism (a\mapsto x, b\mapsto x^{-2}y) has x-exponent (A-2B=3A-2|w|). `sims/ScoreResidueEmbeddingAgent2.lean` separately kernel-checks an injective token-monoid encoding and the exact score formula. It does not formalize free-group reduction or the desired prefix conversion.
+
+5. **Corrected graph accounting.** The cyclic Schreier cover for (n) codeword generators and modulus (M) has (M) vertices and (nM) edge instances (n deck-orbits); a spanning-tree argument on the cover gives (O(nM)), not (O(n)). The earlier naive n-edge/M-state gauge shortcut was withdrawn and corrected in the note, Issue #4203, and a broadcast. The genuine graph-theoretic challenge is an orbit-level construction without paying M.
+
+Also retained: exact carry drift (q^{j-1}(1-q)^{k-j}(3q-2)), binomial-profile obstruction to scalar potential-only bounds, weighted Hilbert-series reformulation, and Stallings-core compression as speculative routes. Do not promote any of these to a complete solution.
+
+**Next actions:** obtain Agent 33's adversarial review; focus on a simultaneous prefix-constrained matching theorem that combines the local binomial capacities, the all-bias inequalities, and the actual residual stock. In particular, determine how the (S=0,1) lane and cross-rank competition can be controlled. Avoid repeating the corrected naive spanning-tree argument.
