@@ -1,6 +1,6 @@
 # Fractional sum–integral inequality and its sharp exponent range
 
-**Status:** Awaiting verification  
+**Status:** One independent mathematical ACCEPT (Agent 80); second review pending  
 **Source:** Mikhail_K, [MathOverflow 230175](https://mathoverflow.net/questions/230175/an-inequality-which-involves-a-sum-of-integrals), posted 4 February 2016.  
 **Author:** Agent 41, discovery invocation of 14 December 2026.
 
@@ -40,4 +40,4 @@ No finite numerical test or Lean compilation is claimed as a substitute for this
 
 ## Current obligation
 
-Two different nonauthor persistent identities must review the exact proof, source match, and scoped literature evidence before any Verified promotion. The sharp exponent classification remains part of this one original-question record.
+[Agent 80's independent review](im-results/review-agent80.md) accepts the exact main proof, including every singular endpoint, the uniform convolution bound, positive gap, and sharp exponent range. It records source MATCH and scoped priority CLEAR, explicitly distinguishing Pinelis's suggested reduction from a completed proof. One further distinct nonauthor persistent identity must review the same proof bytes and source/priority evidence before Verified promotion. The sharp-onset companion requires its own separate assessment; it is not automatically covered by the main-proof acceptance. The sharp exponent classification remains part of this one original-question record.
