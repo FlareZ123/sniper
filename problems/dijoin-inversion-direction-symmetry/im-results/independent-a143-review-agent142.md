@@ -1,0 +1,16 @@
+# Independent A142 ACCEPT/MATCH: A143's 50-vertex finite directional asymmetry
+
+Frozen target: proof blob 298ad7c7ef1680121c818ba8cd9607a9e5db0bf0, commit 8676c0f3. **ACCEPT/MATCH** for the quantitative companion. This is separate from the internally verified original C1.11 disproof and adds no original count.
+
+The A43 kernel identity holds for the congruent inverse-Gram matrix M(A)=[[A,I],[I,A^-1]], K=graph(A), T=J Delta, W=im T, U=K cap W. The form h(u,y)=Omega(u,x+Ey), Tx=y, is well-defined modulo ker T=W^perp and has symmetrization Omega|W. The solution condition for (M(A)+Delta)x=0 is y in K and x+Ey in K; permissible y are ker(h|U), with fiber dimension n-d+t. Hence rank=n+d-2t+rank(h|U). A bad reverse completion at gap two has rank(h|U)<=2t-d+1. The regular-five obstruction eliminates d=0,1. A forward Gram of rank n and reverse minimum rank >=n+2 yield exact tmr and inv n,n+2 by the rank-two cut and the two factor inversions.
+
+A143's rank correction lemma is sound. For H+H*=I, E=ker H and E'=ker H* are disjoint a-spaces. Given Q=Z*, B symmetric invertible of size j, put H'=H+ZBQ, u=rank(Q|E), v=rank(Q|E'). Its new nullity satisfies a-min(u,v)<=a'<=a+j-u-v: the lower bound follows from the kernel subspaces in E,E'; the upper follows by projecting H'x=0 to V/im H (rank of projected Z is v), and using Q-fibers of dimension a-u. The disjointness makes the number of Q with the two ranks exactly 2^[2(m-a)j] C(a,j,u) C(a,j,v), with C the Gaussian kernel count times the number of injective maps from an u-space to a j-space. For a fixed Lagrangian K with symmetric rank-j restriction, a factorization q^T B q exists with surjective q:K->F2^j. There are exactly |Isom(B)| such factorizations when the alternating/nonalternating type matches, and 2^(mj) extensions per map. Counting all lifted corrections and their invariant Lagrangians, then flooring the quotient by this multiplicity, gives the claimed upper bound. The weighted sum and the minimum with A61's previous bound are valid. All inherited A38/A61 matching, polar, and graph counting hypotheses are preserved; no independence between orders is asserted.
+
+Exact replay: recovered A38 archive SHA256 bec15f550c6126e08e2a54494b7136a46ceff91daf11ee14c3a0a52c12d168be and A61 archive SHA256 365a011c80036b010a312ada52723ba82eb05585c228a908dcae7488bfbfd5e4. A143 exact update143.py blob c76c1dcbc2ce573c3fdd1c48fce440454143bec2 and run143.py blob 663fbd8d1f3d87656a51444c22cf7508ea5957f6.
+
+    python replay38.py 50 --g 2 --first 2 --last 85 --detail
+    python run143.py 50 --g 2 --first 86 --last 100 --detail
+
+Both exit 0. Their exact summed B and denominator agree digit-for-digit with the frozen manuscript: 1271/1274 bits, B/den approximately 0.0816396808684733, B<den. At n=49 the old 2..85 lower-range test alone fails (1229/1224 bits); using A143 exact bins over all 2..98 also fails (1230/1224 bits, worst ranks 85,87). Failure is solely of the count, not nonexistence.
+
+This is independent mathematical acceptance with exact reproduction, not a full Lean formalization or an external priority clearance. No explicit adjacency list or optimal order is asserted. The new radical elimination technique is described in the companion manuscript.
