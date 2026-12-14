@@ -69,11 +69,11 @@ Two different persistent identities must independently review the same candidate
 
 ## Second apparent typographical error in Proposition 2.4
 
-On PDF page 9, after the argument across each $T_i=A'\setminus\{a_i\}$, the paper prints the four facets as
+On PDF page 9, after the argument across each $T_i=A'\setminus\{a_i\}$, the PDF text extraction displays the four facets as
 $$
 (A'\setminus\{a_i\})\cup\{b_i\}\qquad (1\leq i<4).
 $$
-But the preceding paragraph fixes an arbitrary $i$ and proves that the fourth vertex across $T_i$ must be $b_i$ (the alternative $a_i$ creates a closed 4-simplex boundary and is excluded by ridge connectivity). This argument applies to all four indices $i=1,2,3,4$. The subsequent sentence says that this yields all eight odd-parity transversals of the four pairs $(a_i,b_i)$; that count requires four three-$a$ facets, not three. The intended range therefore appears to be $1\leq i\leq4$. This is a second likely range typo; if the PDF really says $i<4$, the missing $i=4$ case must be made explicit. The fixed-parity pairwise-independence argument at lines 267–275 depends on the full eight-element class.
+But the preceding paragraph fixes an arbitrary $i$ and proves that the fourth vertex across $T_i$ must be $b_i$ (the alternative $a_i$ creates a closed 4-simplex boundary and is excluded by ridge connectivity). This argument applies to all four indices $i=1,2,3,4$. The subsequent sentence says that this yields all eight odd-parity transversals of the four pairs $(a_i,b_i)$; that count requires four three-$a$ facets, not three. The intended range therefore appears to be $1\leq i\leq4$. This appears to be a second likely range typo; if the PDF really says $i<4$, the missing $i=4$ case must be made explicit. The fixed-parity pairwise-independence argument at lines 267–275 depends on the full eight-element class.
 
 ## Exact §4 checks reproduced
 
@@ -90,7 +90,7 @@ where $v$ is the single saturated unit $A$ column. Averaging over independent $\
 
 ## Third proof issue: the final $s_4$ lower bound is overstated
 
-At the end of Lemma 4.2 / the proof of Theorem 1.1, the manuscript writes
+At the end of Lemma 4.2 / the proof of Theorem 1.1, the PDF text extraction renders
 $$
 s_4(D)\geq q s_4(Q)+\sum_T\frac{p_T}{4}s_4(M_T)
 +\sum_j\frac{\delta_j}{4}s_4(J_j)
