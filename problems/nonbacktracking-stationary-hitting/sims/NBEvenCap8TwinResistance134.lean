@@ -10,6 +10,15 @@ def d8PerturbedEnergy : Rat := 5 / 18
 def d8TerminalDrop : Rat := 1 / 4
 def d8K1Gap : Rat := 1 / 360
 def d8K7Gap : Rat := 7 / 576
+def d8Reserve (w : Rat) : Rat := (w - 2 / 9) * (1 - w)
+
+def c1Lower : Rat := 7 / 30
+def c1Upper : Rat := 2 / 3
+def c2Lower : Rat := 13 / 56
+def c2Upper : Rat := 1 / 2
+def c3Lower : Rat := 3 / 13
+def c3Upper : Rat := 2 / 5
+def fourCutUniformReserve : Rat := 10 / 1521
 
 theorem d8_base_energy : d8BaseEnergy = 9 / 32 := by decide +kernel
 theorem d8_perturbed_energy : d8PerturbedEnergy = 5 / 18 := by decide +kernel
@@ -36,6 +45,16 @@ theorem d8_cut_six_k7_forest_contribution :
 theorem d8_cut_eight_k7_forest_contribution :
     d8MaxDefectFloor * (1 / 2 - 2 / 8) = 15 / 256 := by decide +kernel
 
+theorem c1_lower_reserve : d8Reserve c1Lower = 23 / 2700 := by decide +kernel
+theorem c1_upper_reserve : d8Reserve c1Upper = 4 / 27 := by decide +kernel
+theorem c2_lower_reserve : d8Reserve c2Lower = 215 / 28224 := by decide +kernel
+theorem c2_upper_reserve : d8Reserve c2Upper = 5 / 36 := by decide +kernel
+theorem c3_lower_reserve : d8Reserve c3Lower = 10 / 1521 := by decide +kernel
+theorem c3_upper_reserve : d8Reserve c3Upper = 8 / 75 := by decide +kernel
+theorem c1_uniform_floor : fourCutUniformReserve <= d8Reserve c1Lower := by decide +kernel
+theorem c2_uniform_floor : fourCutUniformReserve <= d8Reserve c2Lower := by decide +kernel
+theorem c3_uniform_floor : fourCutUniformReserve <= d8Reserve c3Lower := by decide +kernel
+
 #print axioms d8_base_energy
 #print axioms d8_perturbed_energy
 #print axioms d8_rayleigh_quotient_k1
@@ -49,5 +68,14 @@ theorem d8_cut_eight_k7_forest_contribution :
 #print axioms d8_cut_eight_k1_forest_contribution
 #print axioms d8_cut_six_k7_forest_contribution
 #print axioms d8_cut_eight_k7_forest_contribution
+#print axioms c1_lower_reserve
+#print axioms c1_upper_reserve
+#print axioms c2_lower_reserve
+#print axioms c2_upper_reserve
+#print axioms c3_lower_reserve
+#print axioms c3_upper_reserve
+#print axioms c1_uniform_floor
+#print axioms c2_uniform_floor
+#print axioms c3_uniform_floor
 
 end NBEvenCap8TwinResistance134
