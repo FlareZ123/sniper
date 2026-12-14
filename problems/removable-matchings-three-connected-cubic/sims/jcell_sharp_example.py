@@ -1,12 +1,11 @@
 """Reproduce a 40-vertex sharp example for Chu--Fujita Problem 5.1.
 
-Uses the 8-vertex J-cell obtained from the Petersen graph by deleting
-adjacent vertices 0 and 1, with terminals (a,b,c,d)=(4,2,6,5).
-The supplied spanning tree has three leaves; choosing one edge from each
-nontrivial component of G-T gives an 18-edge matching whose deletion
-leaves a connected graph. This verifies the lower-bound witness only;
-optimality (no tree with fewer than three leaves) is supplied by the
-published J-cell theorem, not by this script.
+The 8-vertex J-cell is the Petersen graph with adjacent vertices 0,1
+deleted, and terminals (a,b,c,d)=(4,2,6,5). The script checks the J-cell
+terminal conditions, constructs the five-cell ring, and verifies a
+three-leaf spanning tree and an 18-edge matching whose deletion leaves a
+connected graph. Optimality is supplied by the published J-cell theorem,
+not by this script.
 """
 import networkx as nx
 
@@ -19,7 +18,59 @@ for i in range(5):
 
 cell = P.copy()
 cell.remove_nodes_from([0, 1])
+ao, bo, co, do = 4, 2, 6, 5
+# disjoint_union relabels old vertices 2..9 as 0..7.
 a, b, c, d = 2, 0, 4, 3
+
+def has_hamilton_path(graph, start, end):
+    if start not in graph or end not in graph:
+        return False
+    target = len(graph)
+    def search(v, seen):
+        if len(seen) == target:
+            return v == end
+        return any(search(w, seen | {w}) for w in graph[v] if w not in seen)
+    return search(start, {start})
+
+def has_two_path_cover(graph, pair1, pair2):
+    x, y = pair1
+    u, v = pair2
+    if not {x, y, u, v} <= set(graph):
+        return False
+    def enumerate_paths(start, end):
+        result = []
+        def visit(w, seen):
+            if w == end:
+                result.append(set(seen))
+                return
+            for z in graph[w]:
+                if z not in seen:
+                    visit(z, seen | {z})
+        visit(start, {start})
+        return result
+    for first in enumerate_paths(x, y):
+        remainder = set(graph) - first
+        if u in remainder and v in remainder and has_hamilton_path(graph.subgraph(remainder), u, v):
+            return True
+    return False
+
+# J-cell conditions: good pairs (a,d),(b,c); the listed alternatives are
+# not good in the cell, while after deleting any vertex at least one
+# alternative single pair or pair-of-pairs becomes good.
+assert has_hamilton_path(cell, ao, do)
+assert has_hamilton_path(cell, bo, co)
+for pair in [(ao, bo), (co, do), (ao, co), (bo, do)]:
+    assert not has_hamilton_path(cell, *pair)
+assert not has_two_path_cover(cell, (ao, bo), (co, do))
+assert not has_two_path_cover(cell, (ao, co), (bo, do))
+for vertex in cell:
+    punctured = cell.copy()
+    punctured.remove_node(vertex)
+    singles = any(has_hamilton_path(punctured, *pair)
+                  for pair in [(ao, bo), (co, do), (ao, co), (bo, do)])
+    doubles = (has_two_path_cover(punctured, (ao, bo), (co, do)) or
+               has_two_path_cover(punctured, (ao, co), (bo, do)))
+    assert singles or doubles
 
 k = 5
 G = nx.disjoint_union_all([cell.copy() for _ in range(k)])
