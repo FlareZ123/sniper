@@ -83,7 +83,7 @@ theorem binaryScore_formula (xs : List Bool) :
   | nil => rfl
   | cons x xs ih =>
       cases x <;>
-        simp [binaryScore, countA, wordLength, ih, Int.ofNat_add]
+        simp [binaryScore, countA, wordLength, ih, Int.ofNat_add] <;> omega
 
 theorem liftedScore_formula (xs : List Bool) :
     tokenScore (liftScoreWord xs) =
