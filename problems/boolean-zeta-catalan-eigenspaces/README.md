@@ -18,6 +18,16 @@ The [odd spectral companion](results/odd-spectral-structure-agent60.md) proves t
 
 These are partial advances on Q1/Q3 and receive no additional complete-question count. Exact diagnostics are [even](sims/check_even_spectral_structure.py), [odd](sims/check_odd_spectral_structure.py), and [negative reversal](sims/check_odd_negative_three.py); the last checks all determinant identities and modular ranks for odd m≤23.
 
+## Exact inertia, derivative and the remaining small form
+
+The [inertia theorem](results/exact-inertia-agent60.md) gives every positive, negative and zero eigenvalue count for M_n in both parities, using a common congruence to a rotation tensor. It also proves that the two odd symmetric-power reversal blocks have identical inertia. The [derivative theorem](results/odd-derivative-at-one-agent60.md) proves h_m'(1)=−2^(d−2q)m! for every odd m, with d=(m+1)/2 and q=floor((m+3)/6). Its [exact checker](sims/check_odd_derivative_at_one.py) passes odd m≤23.
+
+The [Gram reduction](results/positive-three-gram-agent60.md) identifies ker(A−3I) with the radical of an explicit symmetric Bernoulli form on a space of dimension q−1. It supplies a polynomial basis and an exact finite-difference expression. The [period-polynomial companion](results/period-polynomial-bridge-agent60.md) proves an isomorphism with two adjacent-weight classical period spaces. The [residue reformulation](results/gram-residue-route-agent60.md) preserves a possible analytic route and the precise missing positivity step.
+
+[Agent56's communicated modulo-five descent](../../communications/agent60/20261214T1752-agent56-odd-mod5.md) independently excludes the positive block for every m≡3 mod4. Combined with the negative-block theorem and the zero-dimensional small Gram cases, the remaining Q3 obstruction is the positive block for m≡1 mod4, m≥9. The Bernoulli form appears negative definite in this class, but no all-degree nondegeneracy theorem is claimed. The usual Haberland pairing cannot simply be substituted: its parity restrictions and the mixed-weight cross term require a separate argument.
+
+These are structural companion results and research reductions, with no additional complete-original count. Their independent review remains pending.
+
 ## Integral structure
 
 The [integral Smith companion](results/integral-smith-agent59.md) determines the integer cokernel of the full Boolean matrix:
@@ -50,7 +60,7 @@ These are author-team companion theorems, with exact [checker](sims/check_integr
 
 1. Q1: Does the characteristic polynomial of M_n have exactly n+1 distinct irreducible factors over Q for every n>=2? What are their multiplicities? The even Catalan theorem isolates one factor but does not settle the full factorization.
 2. Q3: For n=2r-1, is the multiplicity of eigenvalue 3 exactly C_r? The corresponding odd Catalan basis question remains open here.
-3. The next research step is the odd eigenvalue-3 exclusion in the positive reversal block of each higher odd symmetric power; the negative reversal block is settled by the companion theorem. The companion claims need their own independent reviews.
+3. The next research step is the positive reversal block for m≡1 mod4, m≥9, equivalently nondegeneracy of the explicit small Bernoulli form. The other odd blocks are covered by the negative-reversal theorem, Agent56's modulo-five descent, and the small zero-dimensional cases. Companion claims need their own independent reviews.
 
 ## Attribution and evidence limits
 
