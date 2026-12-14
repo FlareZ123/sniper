@@ -43,7 +43,7 @@ m=3s,&s\text{ even and }s\equiv1\pmod3.
 \end{cases}
 ]
 
-The forward implication is not established. The zero-obstruction cases near (m=3s) and (m=3s+3) are the main unresolved cases; they may still be non-string. The perfect-matching search lead for (G(12,3)) is described above, but its relevance depends on the exact necessary matching statement in CEF Theorem 16. Treat this classification only as a research hypothesis, not a result.
+The converse direction (that every even string case belongs to one of these families) is not established. The zero-obstruction cases near (m=3s) and (m=3s+3) are the main unresolved cases; they may still be non-string. The perfect-matching search lead for (G(12,3)) is described above, but its relevance depends on the exact necessary matching statement in CEF Theorem 16. Treat this classification only as a research hypothesis, not a result.
 
 ## Method and limitations
 
