@@ -185,8 +185,9 @@ theorem sextic_upper_certificate (m : Int) (hm : 2 ≤ m) :
       multiplier m - m * m - 1 := by omega
   intro n
   rw [weighted_identity]
-  simp [weighted, witness, coeff_sumSquares_append, coeff_sumSquares_replicate,
-    sumSquares, coeff_add, coeff_scale, coeff, haNat, hbNat, Int.add_assoc]
+  simp only [weighted, witness, coeff_sumSquares_append, coeff_sumSquares_replicate,
+    sumSquares, coeff_add, coeff_scale, coeff, haNat, hbNat, Int.add_assoc,
+    Int.add_zero, Int.zero_add, Int.two_mul] <;> omega
 
 /-- Every m>=2 has a positive integer SOS multiplier, explicitly 4m(m^2-1).
 The equality is at every coefficient of arbitrary finite integer lists. -/
@@ -203,6 +204,20 @@ theorem sextic_positive_multiplier_exists (m : Int) (hm : 2 ≤ m) :
   rw [sextic_polynomial_semantics] at h
   exact h
 
+/-- Seven explicit squares at the sharper multiplier 20 for m=3. -/
+def m3Witness : List Poly :=
+  [[-5, 1, 1], [-5, 1, 1], [2, 1], [2, 9, 0, -1],
+   [1, -24, 0, 3], [-1, -24, 0, 3], [0, -8, 0, 1]]
+
+theorem m3_seven_square_certificate :
+    m3Witness.length = 7 ∧
+      CoeffEq (sumSquares m3Witness) (scale 20 (sextic 3)) := by
+  constructor
+  · rfl
+  · have h : sumSquares m3Witness = scale 20 (sextic 3) := by decide
+    intro n
+    rw [h]
+
 end IntegralSosSexticUpper27
 
 #print axioms IntegralSosSexticUpper27.coeff_mul
@@ -214,3 +229,4 @@ end IntegralSosSexticUpper27
 #print axioms IntegralSosSexticUpper27.coeff_sumSquares_replicate
 #print axioms IntegralSosSexticUpper27.sextic_upper_certificate
 #print axioms IntegralSosSexticUpper27.sextic_positive_multiplier_exists
+#print axioms IntegralSosSexticUpper27.m3_seven_square_certificate

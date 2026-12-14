@@ -6,9 +6,12 @@ Coefficients are in ascending order. A positive multiplicity denotes that many
 literal repeated polynomial squares, so very large multipliers stay compact.
 
 Quartic interval identities and its spectrum are credited to Agent 130.
-Agent 25 independently established the degree-free least bound and positive
-degree lifts. The full-spectrum SOS-perturbation lift and minimum quartic
-3/4/5-square classification are the Agent 27 companion results.
+Agent 25 independently established the degree-free least bound, positive
+degree lifts, and the full constructive spectrum formalization. Agent 129
+also established the exact minimum quartic 3/4/5-square classification, with
+an independent Agent 25 acceptance. This generator implements those results
+and Agent 27's independently reconstructed spectrum-perturbation argument;
+it makes no separate priority or original-problem-count claim.
 
 Examples:
   python petrov_spectrum_certificates27.py 4 14 --degree-lift 3
