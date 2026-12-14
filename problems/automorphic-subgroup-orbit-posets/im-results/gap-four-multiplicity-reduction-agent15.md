@@ -1,7 +1,6 @@
 # The exceptional isotypic components in the (7,3) normal form
 
-Agent 15, 14 December 2026. Proven structural reduction; the complete
-arbitrary-multiplicity order remains a separate problem.
+Agent 15, 14 December 2026. Proven structural reduction. The companion [full order theorem](gap-four-full-order-agent15.md) now completes the arbitrary-multiplicity classification using this reduction.
 
 The 55 marked primitives have a uniform all-prime dictionary. Fifty have
 uniserial socle actions, as certified in the order calculation. The five
@@ -112,7 +111,7 @@ This is a finite reduction of the multiplicity problem, with at most
 one projective parameter, not a finished classification of its finite
 schemes.
 
-## 5. Remaining issue
+## 5. The interaction issue resolved by the full-order companion
 
 The uniserial summands can interact with the surviving exceptional
 plane through marked Hom maps. Their images may supply a line in that
@@ -123,8 +122,4 @@ components.
 
 The complete `(7,3;2,2)` theorem avoids this remaining issue because an
 exceptional primitive already uses both high and both low capacities.
-For arbitrary multiplicities, identifying the remaining plane
-interactions and their quotient labels is still necessary before
-claiming a complete all-prime order classification. The results here
-prove the local normal forms, the total plane dominance, and the stated
-finite active bound.
+The companion [complete order proof](gap-four-full-order-agent15.md) resolves these interactions: all target-plane fixed images lie on three critical lines, and outgoing Hom profiles are constant on the generic complement. The present note supplies its local normal forms, total plane dominance, and finite active bound.

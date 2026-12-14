@@ -84,8 +84,13 @@ def run():
             units=[contains(basis,piv,[int(k==i*2+j) for k in range(n*2)]) for i in tc for j in range(2)]
             forward=DOMINANCE.index(source_name)<DOMINANCE.index(target_name)
             assert all(units)==forward
+            plane_basis,plane_piv=integral_rref([[v[i*2+j] for i in tc for j in range(2)] for v in basis],4)
+            expected_plane=([[int(i==j) for j in range(4)] for i in range(4)] if forward else
+                            [[1,0,0,1]] if source_name==target_name else [])
+            assert plane_basis==expected_plane
             cross.append(dict(source=source_name,target=target_name,source_plane=sc,target_plane=tc,
                               full_plane_matrix_units=all(units),coordinate_units=units,
+                              plane_projection_basis=plane_basis,
                               basis=basis,pivots=piv,hom_pivot_valuations=vals))
     out=dict(dominance=DOMINANCE,local=local,cross=cross,
              universal_kernel_systems=len(local)+len(cross),

@@ -1,0 +1,13 @@
+'Gap3TopPoset15.node_count' does not depend on any axioms
+'Gap3TopPoset15.relation_reflexive' depends on axioms: [propext]
+'Gap3TopPoset15.relation_antisymmetric' depends on axioms: [propext]
+'Gap3TopPoset15.relation_transitive' depends on axioms: [propext]
+'Gap3TopPoset15.incomparability_exact' depends on axioms: [propext]
+'Gap3TopPoset15.pair_count' depends on axioms: [propext]
+'Gap3TopPoset15.triple_count' depends on axioms: [propext]
+'Gap3TopPoset15.no_four_pairwise_incomparable' depends on axioms: [propext]
+'Gap3TopPoset15.exact_antichain_enumeration' depends on axioms: [propext]
+'Gap3TopPoset15.antichain_count' does not depend on any axioms
+'Gap3TopPoset15.rules_cover_all_antichains' does not depend on any axioms
+'Gap3TopPoset15.node_group_partition' does not depend on any axioms
+'Gap3TopPoset15.node_group_types' depends on axioms: [propext]

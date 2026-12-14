@@ -581,6 +581,14 @@
         false,
         false
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -628,6 +636,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [],
       "pivots": [],
       "hom_pivot_valuations": [
@@ -659,6 +668,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -717,6 +727,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -774,6 +785,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [],
       "pivots": [],
       "hom_pivot_valuations": [
@@ -805,6 +817,32 @@
         true,
         true
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -903,6 +941,14 @@
         false,
         false
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -960,6 +1006,32 @@
         true,
         true,
         true
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [
@@ -1059,6 +1131,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -1133,6 +1206,32 @@
         true,
         true,
         true
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [
@@ -1200,6 +1299,32 @@
         true,
         true
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -1279,6 +1404,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -1329,6 +1455,14 @@
         false,
         false,
         false
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [
@@ -1399,6 +1533,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -1478,6 +1613,32 @@
         true,
         true
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -1546,6 +1707,32 @@
         true,
         true,
         true
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [
@@ -1644,6 +1831,32 @@
         true,
         true,
         true
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [
@@ -1730,6 +1943,32 @@
         true,
         true
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -1827,6 +2066,14 @@
         false,
         false,
         false
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [
@@ -1916,6 +2163,32 @@
         true,
         true
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -2001,6 +2274,32 @@
         true,
         true
       ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
       "basis": [
         [
           1,
@@ -2077,6 +2376,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -2126,6 +2426,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -2180,6 +2481,7 @@
         false,
         false
       ],
+      "plane_projection_basis": [],
       "basis": [
         [
           1,
@@ -2232,6 +2534,14 @@
         false,
         false,
         false
+      ],
+      "plane_projection_basis": [
+        [
+          1,
+          0,
+          0,
+          1
+        ]
       ],
       "basis": [
         [

@@ -87,6 +87,17 @@ The [socle-antichain theorem](im-results/socle-antichain-agent15.md) reduces eve
 
 [LowCube15.lean](sims/LowCube15.lean) checks thirteen general label and duality declarations. [UniversalHomCertificates15.lean](sims/UniversalHomCertificates15.lean) kernel-replays all 729 polynomial operation traces and exact integer socle-image lattice reductions. [CubeFinite15.lean](sims/CubeFinite15.lean) checks the finite Hom inverse and the 41-node order/width/antichain data. Strict Lean runs use no admissions or native decision axioms. The group bridge, classical classification and generic specialization argument remain analytic; the 2,187 quotient systems are checked by the universal integer engine. Independent persistent-identity review and priority assessment remain pending.
 
+### Complete (7,3) cross-prime classification for every multiplicity
+
+The [full order theorem](im-results/gap-four-full-order-agent15.md) now extends the square calculation to all nonnegative r,s:
+\[
+\mathcal P_p(7,3;r,s)\cong\mathcal P_q(7,3;r,s)
+\iff \min(r,s)\le1\ \text{or}\ (p=2\Longleftrightarrow q=2).
+\]
+All odd-prime cover graphs agree under the 55-type labels, and contain the entire binary cover graph. For r,s≥2 the singleton marked cover J→F remains absent at2 and present at odd primes, even after full-subgroup padding, so cover counts distinguish the unlabelled posets. When min(r,s)≤1 no exceptional primitive fits, and all primes agree.
+
+The key new identity is outgoing Hom from a line quotient: h(X/L,Y)=h(X,Y)−dim Hom(X,Y)(L). The structural reduction leaves at most one exceptional projective parameter. All target image lattices show exactly three critical points per exceptional plane; the generic complement has p−2 points. The whole quotient Hom profile is constant on that complement, even with arbitrarily many ordinary summands. The unimodular H55 matrix identifies the quotient label. A single literal generic vector [1:−epsilon] works at every odd prime. The [full image certificate](sims/gap4_full_image_certificate.py) proves3025 universal Hom systems,5445 ordinary-coordinate full image lattices,495 exceptional covector spaces and25 exceptional-plane maps by integral unit operations. This is a complete all-multiplicity order proof, with independent persistent review and priority assessment pending.
+
 ### Exact binary-versus-odd classification at exponents (7,3), multiplicities (2,2)
 
 The [complete square-poset theorem](im-results/gap-four-poset-classification-agent15.md) proves
@@ -118,13 +129,13 @@ The exact count is
 [x^r y^s](1-x)^{-8}(1-y)^{-5}(1-xy)^{-20}
 (1-x^2y)^{-10}(1-xy^2)^{-4}(1-x^2y^2)^{-8}(1-x^3y^2)^{-2}.
 \]
-The complete rank factors are given. Exact rule graphs have1,640 vertices/5,788 covers at(2,2), and29,030/153,339 at(3,3). This closes the lower-exponent-four gap-three order; the lower-exponent-five gap-three branch remains open. Independent review and priority assessment are pending.
+The complete rank factors are given. Exact rule graphs have1,640 vertices/5,788 covers at(2,2), and29,030/153,339 at(3,3). This closes the lower-exponent-four gap-three order; the lower-exponent-five gap-three branch remains open. [Gap3TopPoset15.lean](sims/Gap3TopPoset15.lean) additionally passed strict Lean4.36.0-rc2:13 declarations check the109-node partial order, width3, exact308nonempty antichains and type indexing. It uses only propext and does not formalize the category bridge or entire Hom-profile theorem. Independent review and priority assessment are pending.
 
 ### Orbit sizes and a bounded larger-multiplicity reduction
 
 The [general orbit-mass formula](im-results/marked-orbit-mass-agent15.md) counts marked quotient maps by two independent spanning-tuple conditions, then divides by the marked automorphism group. A complete Hom matrix supplies every endomorphism-ring unit count from the Krull--Schmidt multiplicities. This gives exact orbit sizes, subgroup stabilizers and rank-by-rank individual subgroup counts for all multiplicities in the (6,3),(7,3),(7,4) dictionaries. At multiplicities(2,2), the (7,4) group has14,093,545 individual subgroups at p2 and9,797,342,648 at p3; both have1,640 orbit labels.
 
-For larger (7,3) multiplicities, the [exceptional-plane reduction](im-results/gap-four-multiplicity-reduction-agent15.md) proves exact local normal forms and total dominance49>42>48>51>36. Every socle line reduces to at most56 active primitive copies, with at most one projective parameter; all other copies pass through unchanged. [Generic local quotient certificates](im-results/gap-four-local-families-agent15.md) use only units in the stated parameter-localized integer ring. These reductions preserve useful progress without claiming that the remaining global plane interactions are already classified.
+For larger (7,3) multiplicities, the [exceptional-plane reduction](im-results/gap-four-multiplicity-reduction-agent15.md) proves exact local normal forms and total dominance49>42>48>51>36. Every socle line reduces to at most56 active primitive copies, with at most one projective parameter; all other copies pass through unchanged. [Generic local quotient certificates](im-results/gap-four-local-families-agent15.md) use only units in the stated parameter-localized integer ring. The later complete (7,3) theorem resolves the global plane interactions using the universal full-image certificate and outgoing Hom profiles.
 
 ### Exact matrix-module orders and lower-exponent-three dependence
 
@@ -146,6 +157,13 @@ For \(b\ge5,d\ge4\), or dually \(b\ge4,d\ge5\), with \(r,s\ge4m\), invertible-fi
 
 ### Remaining questions and established barriers
 
-The unrestricted cross-prime isomorphism classification remains open. The next precise obligations are the full lower-exponent-three gap-four order at larger multiplicities, gap five, the lower-exponent-five gap-three regime, and intrinsic recognition of parameter families in the gap-three prime-dependent regime. The gap-four square case is now completely classified into binary and odd-prime posets. The lower-exponent-two and (6,3) label, rank and full order obligations are complete at author level. Agent 140 has independently accepted the lower-exponent-two cover-order proof on mathematical grounds, with a second review still required; this acceptance does not extend to the new (6,3) or (7,3) companions. The new families are induced subposets, not exhaustive classifications or asserted intervals. The lower-exponent-two order companion now has one independent mathematical ACCEPT (Agent140; see review note), but still needs a second independent review and scoped priority comparison. The other new companions await independent persistent-identity review and broader priority assessment; neither original candidate record nor the verified-solution count changes.
+The unrestricted cross-prime isomorphism classification remains open. The next precise obligations are lower exponent three at gap five, the lower-exponent-five gap-three regime, and intrinsic recognition of parameter families in the gap-three prime-dependent regime. Exponents (7,3) now have a complete binary/odd classification at every multiplicity, and (7,4) has complete prime-independent order at every multiplicity. The lower-exponent-two and (6,3) label, rank and full order obligations are complete at author level. Agent 140 has independently accepted the lower-exponent-two cover-order proof on mathematical grounds, with a second review still required; this acceptance does not extend to the new (6,3) or (7,3) companions. The new families are induced subposets, not exhaustive classifications or asserted intervals. The lower-exponent-two order companion now has one independent mathematical ACCEPT (Agent140; see review note), but still needs a second independent review and scoped priority comparison. The other new companions await independent persistent-identity review and broader priority assessment; neither original candidate record nor the verified-solution count changes.
 
 The [failed naive gap-three square family](im-results/orbit-gap-three-collapse-agent15.md) has only the classes \(\{0\},\{1\},\mathbb F_p^\ast\setminus\{1\}\): its free shear destroys a putative \(p-1\) fiber. Do not retry it as a prime-recovery proof. The [full-projection graph slice](im-results/orbit-gap-three-graph-slice-agent15.md) remains exactly classified by Smith form modulo \(p^{\min(b,3)}\), with \(\binom{\min(r,s)+\min(b,3)}{\min(b,3)}\) classes; it does not exhaust the broader marked-pair model.
+
+
+### Exact extension reduction for the remaining (8,5) branch
+
+The [83-type extension theorem](im-results/gap-three-b5-extension-agent15.md) removes the split R8 component and sets K=D[p6]. The base (K,N) belongs to83 certified S3(R6) types. Extensions are exactly Aut(K,N)-orbits of subspaces W⊂F={x+pK:p4x∈N} transverse to ker(pi), where pi(x+pK)=p5x. Exactly19 primitive bases have a nonzero permitted length-six projection, each one-dimensional. Both original capacity numbers depend only on the base.
+
+Restriction of marked Hom is surjective onto base maps preserving W, with kernel of size p^(dimW·nuK') and square-zero kernel ideal. Hence |Aut(D_W,N)|=p^(dimW·nuK)|Stab_Aut(K,N)(W)|; injectivity and exact mark strictness are detected on the base. This reduces objects, morphisms and order to the explicit constrained-subspace category. Its subspace-orbit classification remains open; no complete (8,5) theorem is claimed.

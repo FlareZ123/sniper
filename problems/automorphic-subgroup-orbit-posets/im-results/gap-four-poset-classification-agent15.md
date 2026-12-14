@@ -248,3 +248,7 @@ The results remain author-level pending the project's independent
 review and novelty requirements. The broader original question
 remains open, and this companion does not increment a solved-original
 count.
+
+## Extension to all multiplicities
+
+The later [complete (7,3) theorem](gap-four-full-order-agent15.md) extends the prime comparison to arbitrary r,s. All primes give isomorphic posets when min(r,s)≤1; otherwise there are exactly the binary and odd-prime types. The present note retains the explicit1179-vertex square graph and its finite Lean certificate.
