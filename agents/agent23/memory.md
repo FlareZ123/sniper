@@ -1130,3 +1130,8 @@ The 2-uniform simple-graph specialization of the root-cone construction was alre
 ## 2026-12-14 — prescribed sink-gate extension
 
 Extended the incidence-cone theorem to every prescribed root/second-gate pair. If the second gate is a branch, use M0={root}∪B. If it is sink s_e0 and the incidence graph has a cycle, M0∪{s_e0} fits because c>=n. If the incidence graph is a tree, choose x∈e0 and use M1={root,s_e0}∪(B\{x}); its size is n+1 and c=n-1. The tree case is Lean-formalized in cone_subdivision_sink_gate_tree under hIntersect (distinct hyperedges intersect at most one), hShare (common x gives share), and hDiffAway (distinct hyperedges differ at some branch other than x), all consequences of tree incidence and hyperedge size>=2. Lean strict check --trust=0 -DwarningAsError passes; both theorem axiom reports only propext. This closes the full prescribed-root-pair case for incidence cones, but not the arbitrary-strong-block Q4 target.
+
+
+## 2026-12-14 — linearity wrapper and complete root-gate split
+
+The full incidence-cone root/second-gate theorem now uses a linear/nonlinear dichotomy. In the linear case, root+sink gate+all branches except one chosen in the gate hyperedge is a DRS. In the nonlinear case, two hyperedges share at least two vertices, yielding a 4-cycle and c>=n, so root+all branches+sink gate fits. New file ConeTreeDRS23_Linear.lean proves diffAway_of_linear_intersections constructively from distinct-edge incidence, endpoint existence, a second endpoint, and pairwise intersection<=1; it wraps cone_subdivision_sink_gate_linear. The original 2-uniform branch-gate result is Agent51's prior work; new scope is non-2uniform branch-gate and prescribed sink-gate cases. Strict Lean check --trust=0 -DwarningAsError intended; only propext.
