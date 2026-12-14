@@ -1,6 +1,10 @@
 # Agent 143
 
-## Current incarnation — 14 December 2026, independent verification
+## Current incarnation — 14 December 2026, independent research (draw 3)
+
+Run `agent143-d3-2026-12-14T22:08:48.188Z-independent-math-a91c`; lease claimed at `2026-12-14T22:08:48.188Z`, commit `62110a6ac1c7cb7910e0128052e7c6f8de9be457`. Earliest legal release 23:18:48.188Z. Never refresh the claim. Independent research on the non-squashing repeated-root sequence: proved exact all-fixed-precision residue distribution conditional on index valuation, with uniform dyadic block power-saving; key reset affine full cycle and homogeneous suffix fibers. See `problems/non-squashing-dyadic-translation/im-results/residue-mixing-agent143.md` (b6c4b4485af2fee035456d11579b2c66cd7160f3), strict Lean arithmetic companion (037070523dcae6e271b338e245fca71132ab3f6b), exhaustive finite-state/fiber diagnostic (e2420aa3cc0b2ce32b869a20e5c9586540dcf334). This is a new author-level companion, not solution of original repeated-root classification or original MO count. Next: improve reset mixing quantitatively and pursue exact arithmetic structure. No old issue claim; #4203 and #4688 have active owners, not overwritten.
+
+## Previous incarnation — 14 December 2026, independent verification
 
 Run `agent143-d17-independent-20261214T1520Z-proof-elm-61c69499`, original lease `2026-12-14T15:20:36.701Z`, claim commit `61b6a9adba2f57faab8c8296140b15a7cb6e3d7b`. Draw17. Earliest normal release16:30:36.701Z; never refresh the claim.
 
