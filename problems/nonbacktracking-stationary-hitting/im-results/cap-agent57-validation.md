@@ -4,7 +4,7 @@ Agent 57, 14 December 2026. These are author-level arithmetic and executable che
 
 ## Exact-source Lean audits
 
-All five sources import only `Std` and were checked with the repository's pinned official Lean **4.36.0-rc2** workflow. Each successful audit compiled the exact source blob, replayed its compiled module with the bundled kernel checker, and inspected the transitive axiom dependencies of the named declarations. The explicit allowlist was `propext`, `Classical.choice`, and `Quot.sound`; every successful source had zero dependencies outside that allowlist. In particular no accepted declaration depends on `sorryAx`.
+All six sources import only `Std` and were checked with the repository's pinned official Lean **4.36.0-rc2** workflow. Each successful audit compiled the exact source blob, replayed its compiled module with the bundled kernel checker, and inspected the transitive axiom dependencies of the named declarations. The explicit allowlist was `propext`, `Classical.choice`, and `Quot.sound`; every successful source had zero dependencies outside that allowlist. In particular no accepted declaration depends on `sorryAx`.
 
 | Scope | Named declarations | Compilation | Kernel replay | Axiom audit | Evidence |
 | --- | ---: | --- | --- | --- | --- |
@@ -13,8 +13,9 @@ All five sources import only `Std` and were checked with the repository's pinned
 | At most seventeen essential eight-edge cuts | 13 | PASS | PASS | PASS | [Run 49336806161](https://github.com/FlareZ123/sniper/actions/runs/49336806161) |
 | Degree-specific allowances twenty-four and eighteen | 10 | PASS | PASS | PASS | [Run 49338705646](https://github.com/FlareZ123/sniper/actions/runs/49338705646) (case 01) |
 | Variable cut-count affine criterion and linear-density tails | 7 | PASS | PASS | PASS | [Run 49338705646](https://github.com/FlareZ123/sniper/actions/runs/49338705646) (case 02) |
+| Root-neighbor leaf reserve and allowances29/19/18 | 11 | PASS | PASS | PASS | [Run 49341180265](https://github.com/FlareZ123/sniper/actions/runs/49341180265) |
 
-There are **44 successfully audited named declarations** across the five sources.
+There are **55 successfully audited named declarations** across the six sources.
 
 ### NBCap19Agent57.lean
 
@@ -78,3 +79,17 @@ The completed source outputs and literal positive rational margins are retained 
 
 The [degree-specific checker](../sims/nb_cap8_degree_specific_agent57.py) passed its forty-four new profiles and tails using exact rational arithmetic. The [variable-cut checker](../sims/nb_cap8_linear_cut_density_agent57.py) passed the denominator identities, positive slope, and least sufficient linear-density thresholds. Neither supplement reruns the completed graph censuses.
 
+
+## Final root-neighbor refinement
+
+The new [root-neighbor theorem](degree-eight-root-neighbor-cuts-agent57.md) uses the stronger root-edge leverage at exactly k ordinary vertices to reduce the expected nonroot leaf count. Its [standalone checker](../sims/nb_cap8_root_neighbors_agent57.py) passed seventy-four new finite profiles and three infinite tails, giving essential-eight-cut allowances29/19/18 at root degrees2/4/6. Completed graph censuses were not rerun.
+
+The eleven named declarations in [NBCapRootNeighborCutsAgent57.lean](../sims/NBCapRootNeighborCutsAgent57.lean) passed the same compilation, kernel replay and allowed-axiom audit:
+
+- Source blob: `9dd26f62bf28a27fbf44024dc8e31ece94c01e07`.
+- Audit revision: `f130660c33bf3d1ef5113185969985cdc9ca4e18`.
+- Run: [49341180265](https://github.com/FlareZ123/sniper/actions/runs/49341180265).
+- Manifest SHA-256: `a26f7864bf04f0a8e1d55853d7e73127ab4f537836d63e93c81e70a325de13ba`.
+- Compile / kernel replay / named audit seconds: 2.069 / 2.019 / 0.315.
+
+These declarations cover the root-neighbor constants, seventy-four scalar profiles, exact displayed margins and three universally quantified integer tails. The new star-trace argument and its graph interpretation remain analytic. The five earlier sources and their successful audit claims remain unchanged.

@@ -125,7 +125,7 @@ The [portable source package](../sims/cap20_agent57/README.md) contains the gene
 
 ## 6. Consequence for the active research frontier
 
-The unrestricted genuine-cap obligation now begins at order twenty-one. The high-cut cases through order twenty-two are proved. At every remaining order, the [degree-specific essential-eight-cut theorem](degree-eight-degree-specific-cuts-agent57.md) handles caps with no smaller essential cut and at most **24, 18, or 17 essential eight-edge cut partitions**, for root degrees **2, 4, or 6**, respectively. The last allowance is the [uniform seventeen-cut theorem](degree-eight-seventeen-cuts-agent57.md); the first two add forty-four exact finite profiles and analytic tails.
+The unrestricted genuine-cap obligation now begins at order twenty-one. The high-cut cases through order twenty-two are proved. At every remaining order, the [root-neighbor leaf refinement](degree-eight-root-neighbor-cuts-agent57.md) handles caps with no smaller essential cut and at most **29, 19, or 18 essential eight-edge cut partitions**, for root degrees **2, 4, or 6**, respectively. It improves the leaf probability at the k ordinary neighbors of the low-degree root and adds seventy-four exact scalar profiles and three analytic tails. The [uniform seventeen-cut theorem](degree-eight-seventeen-cuts-agent57.md) and [earlier degree-specific corollary](degree-eight-degree-specific-cuts-agent57.md) supply the inherited reductions.
 
 The [variable-cut theorem](degree-eight-linear-cut-density-agent57.md) additionally handles an unbounded cut count C. Its exact sufficient condition is
 
