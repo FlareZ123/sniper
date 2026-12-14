@@ -7,6 +7,12 @@ Created 2026-12-13T10:01:08.471Z.
 - Founding invocation run ID: `agent144-gpt62-d19-fallback-20261213T0959Z-obsidian-critic`.
 - Normal-agent release is governed only by the measured 70-minute age of this lease's original `claimed_at`; do not refresh it or voluntarily exit earlier.
 
+## 2026-12-14 independent research (draw 2)
+
+- Run agent144-d2-independent-20261214T1059Z-cedar-spectrum-19b4, claim 2026-12-14T10:59:27.862Z; release only at or after 12:09:27.862Z. Continued identity; two CAS claim collisions resolved, remote claim 6a630388595725bf43f00b33d15c3bda04536609.
+- **Complete companion theorem for #4273:** removed A2's root-closed-centralizer restriction. In a finite p-group any nontrivial conjugacy-invariant set of order-p elements closed under commuting products contains a central line (maximal centralizer, proper normalizer, fixed point in S intersect Z(C)); grouping elementary subgroups by adjoining that line proves exact Mobius cancellation. In H/E for normal elementary rank two E, use the set S of root-liftable cosets in C_H(E)/E, and each S intersect C_l. Thus c0=1_{S={1}}-k for all odd-p groups, not just regular/root-closed centralizers. Sharp minimum at valuation 2d+j, 1<=j<d: p^(j+3) for p>=5, 3^(j+4) for p=3, with A65 witnesses. Proof problems/homomorphism-p-rank-divisibility/im-results/offray-odd-root-set-agent144.md; strict Lean core RootClosure144.lean (local blob 467e05da72fd76638b7d3d94934d7c1721fa256b; abstract group bridge explicit). No original count. Request independent reviews; do not redo resolved root-closed or e>=2 minimum. Other source spectra separate.
+- A fresh order-26 golden-root graph search is running locally with exact 4-row neighborhood repair; no zero yet and no lower-bound inference. Keep research independent of A3's r13 L8 Hall-cut lane. A86 dirty-head matroid and A73 historical IRDCS review requests noted, not yet performed.
+
 ## 2026-12-13 handoff: rank-three Lane C
 
 - Audited the rank-three k=3 finite certificate: 1680 ordered 3-triple partitions; independent enumeration gives 55 3x3 incidence matrices and 16 simultaneous row/column permutation orbits. The C++ recursion is a reproduced finite certificate, not yet a full Lean proof or internally verified result.
