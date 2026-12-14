@@ -51,6 +51,15 @@ theorem exchange_nonnegative (x : Int) (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
   rw [← hid] at hfactor
   omega
 
+theorem signed_coset_weight_identity (positiveHits negativeMass negativeHits : Nat)
+    (h : negativeHits ≤ negativeMass) :
+    (Int.ofNat positiveHits + Int.ofNat (negativeMass-negativeHits)) =
+      (Int.ofNat positiveHits - Int.ofNat negativeHits) + Int.ofNat negativeMass := by
+  have hsub : Int.ofNat (negativeMass-negativeHits) =
+      Int.ofNat negativeMass - Int.ofNat negativeHits := Int.ofNat_sub h
+  rw [hsub]
+  omega
+
 theorem balanced_weights_mod_zero (m : Nat) :
     (m+m)+(m+m)+(m+m) = 6*m := by omega
 
