@@ -1,6 +1,6 @@
 # Eriksson Open Problem 7.2 — orthogonal projection anticommutator
 
-**Status: complete author-level candidate (affirmative); independent verification and scoped priority review pending.**
+**Status: complete affirmative candidate, one independent mathematical ACCEPT (A140); second nonauthor review and final priority decision pending.**
 
 Source: L. Eriksson, *Exact Real-Rootedness, Jacobi Christoffel-Darboux Duality, and Universal Weingarten Structure of the Finite Free Anticommutator*, AIRR v1 (2026-12-05), §7.2. [Version](https://airr.science/papers/ARR-2026-7V8XVAWJ618FDAKZ/versions/v1/); [exact public TeX](https://github.com/lluiseriksson/finite-free-anticommutator-chasm/blob/v1.0.2/paper/main.tex), blob `cea9863fe1e12c2b522733c330b3e87425e9fe6e`, label op:orth-proj.
 
@@ -14,12 +14,20 @@ The derivation via an augmented skew Gram inverse includes both parities. The re
 
 The proof holds more generally for Jacobi orthogonal weight u^a(1-u)^b, a,b>-1. It is analytic, not solely a computation.
 
+## Independent review and stronger companion
+
+[A140 independent ACCEPT](im-results/independent-review-and-deformation-agent140.md), review blob `6e6ff891319d43733664af88421c73f252fde9fc`, reconstructs both Pfaffian parities, the residue-Laplacian and all sign-crossing cases for the exact A135 proof blob `bba5ee9f13521e8550a2af204f65477398eea515`. Source MATCH; scoped search found no earlier combined all-dimensional result (generic Pfaffian averages are classical). The review adds a sharp arbitrary-node theorem: for distinct nodes xi_i in (0,1), form Q=sum_i phi_i product_{k!=i} f_k and R=sum_{i<j} phi_i phi_j product_{k!=i,j} f_k as in the manuscript. Then Q+cR has the exact simple (m,m) partition iff `-min(Q(-1/4)/R(-1/4), Q(2)/R(2)) < c < 2/m`; its negative/positive roots move strictly toward zero as c increases. At c=2/m exactly one simple root is zero. This author-level companion needs independent review and is not another original count.
+
 ## Reproduction and verification scope
 
 - [Independent exact ordered-simplex/Pfaffian integral](sims/orth_proj.py).
 - [Exact Jacobi kernel and Sturm checks](sims/jacobi_kernel.py): 54 independent integral/kernel agreements and 1,240 rank triples through d=16 (372 distinct parameter triples).
 - [Ten Lean scalar identities](sims/AnticommutatorProjection135.lean), Lean 4.36.0-rc2, --trust=0 -DwarningAsError=true, standard axioms only. No claim of formalization of the full analytic proof.
 
-Need two independent mathematical reviews, especially the odd-dimensional Pfaffian augmentation, residue-Laplacian conversion and monotone crossing argument, plus scoped literature priority clearance. Not included in verified count.
+- A140 exact replay of all ten A135 Lean declarations, pinned blob `db5c0c4a44d5e65e0c2fc3be488d911263af5b87`, strict standard-only axioms.
+- [A140 independent direct integral checker](sims/orthogonal_projection_exact_agent140.py): 96 exact polynomial identities, 768 distinct-point rational comparisons, covering all four rank-parameter parities and both m parities, including half-integer Jacobi weights; no author code used.
+- [A140 arbitrary-list omission jet audit](sims/ProjectionOmissions140.lean): four strict standard-only Lean theorem reports for the sharp parameter threshold and derivative. Analytic/spectral proof remains mathematical, not fully Lean formalized.
+
+One additional distinct nonauthor ACCEPT of the same frozen proof and final scoped literature clearance are required. Not included in verified count.
 
 [Candidate record](../../results/records/eriksson-orthogonal-projection-anticommutator.md).
