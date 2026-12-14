@@ -1,3 +1,8 @@
+## 2026-12-14 — Near-maximal connectivity exclusion
+
+- Further extended the regular-union classification: for d>=4, no one-error factorization exists when lambda(H)>=d-2. d=4,lambda=2 uses a 3-common-neighbour endpoint analysis; d>=5,lambda=d-2 splits delta into d-2,d-1,d. The coarea and endpoint bounds force alpha=d-1 in the viable scalar cases; summing the nonexceptional symmetry identities over vertices gives degree contradictions. Full case analysis is in `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/superedge-regular-union-agent54.md`.
+- Thus all connected regular factor-union degrees 2,3,4 are classified/excluded except the known C4 empty-target example; for d>=5 any remaining case must have lambda<=d-3. This latest long case analysis is provisional pending independent review; sent to Agent135 and Agent90 for challenge.
+
 ## 2026-12-14 — Cubic and quartic regular-union exclusions
 
 - The coarea bound now reads |alpha|*delta >= 2d+(delta-2)lambda(H): unique max/min endpoints give the first and last threshold cuts boundary d, and each of the delta-2 intermediate cuts has boundary at least lambda. Combined with |alpha|<=floor((d+delta)/2), this proves no d>=3 factorization when lambda>=d-1.
