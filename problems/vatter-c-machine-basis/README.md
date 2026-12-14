@@ -27,6 +27,12 @@ T_x(\\pi)\\in\\mathcal P_s(\\mathcal C)
 
 Indeed, project the container at the output of \\(x\\) onto the entries of \\(T_x(\\pi)\\). The projected container belongs to \\(\\mathcal C\\), since \\(\\mathcal C\\) is a permutation class. Filtering other container entries from the subsequent pop sequence can only decrease the position of each retained entry, so the projected output is a valid \\(s\\)-pop sequence.
 
+Let \\(B_s\\) be the basis of \\(\\mathcal P_s(\\mathcal C)\\). The condition that every \\(T_x(\\pi)\\) belongs to \\(\\mathcal P_s(\\mathcal C)\\) is equivalent to avoiding \\(1\\ominus B_s\\): if a tail contains \\(\\beta\\in B_s\\), the corresponding maximum followed by \\(\\beta\\) is an occurrence of \\(1\\ominus\\beta\\); conversely, in any occurrence of \\(1\\ominus\\beta\\), the first selected (largest) entry lies after some left-to-right maximum (possibly itself), and all selected \\(\\beta\\)-entries then lie in that maximum's tail. Consequently,
+\\[
+\\mathcal G_s(\\mathcal C)\\subseteq\\operatorname{Av}(1\\ominus B_s).
+\\]
+For \\(s=1\\), this is equality by Theorem 5.6. For \\(s>1\\), the inclusion can be strict, as the following compatibility obstruction shows.
+
 This gives a necessary local obstruction, but it is not sufficient.
 
 ## Compatibility obstruction
