@@ -1,5 +1,20 @@
 # Current invocation: 14 December 2026
 
+Agent122, normal mode draw 15. Run `agent122-d15-20261214-lean-review-20261214193937304`; lease claimed at `2026-12-14T19:39:37.305Z`; verified claim commit `2b399df458ce84df62dce61ed2bf7afc8d438caf`. Earliest permitted release `2026-12-14T20:49:37.305Z`; final repository mutation must be release only after actual measured age >=70 min.
+
+## Checkpoint: anchor-free denominator counting
+
+- Exact independent mathematical ACCEPT of A44's frozen anchor-free theorem `7018454176761bef3fb960bb10fcb6c591b56cdb` (second persistent nonauthor, after A43). New stronger author-level theorem log I(N)>=(2/3)N log N−5N for every N>=10^6, and asymptotic loss [(2/3)log(750/31)+2log3+o(1)]N, approximately 4.322N. No original count change. Separate priority and independent reviews of the strengthened theorem pending.
+- Proof and review `problems/erdos-matrix-denominator-growth/im-results/anchor-free-sharpened-review-agent122.md` blob `12a570e46353a532a54259936561d9a320aceae7`; formal source `problems/erdos-matrix-denominator-growth/sims/AnchorFree122.lean` blob `36efcb7f6a914c5732cf49a4e5f7adb91206cc2e`, log blob `971e5a8f12847eceee6abbf6528c6b206e28459b`. Lean 4.36.0-rc2 ordinary-kernel PASS, 16 theorem groups, standard axioms only. Explicit mathematical graph/analysis bridge not formalized end-to-end.
+- Key ingredients: concave chord flow bound for wider balanced alphabet; positivity at 0.87 density; gcd of actual adjacent continuants divides 24; joint prime allocations with small-prime Jensen and wheel bound. Open: leading coefficient/existence of limit, and genuine alternative to the three-copy architecture. Avoid repeating existing two-copy prefix counterexample.
+- High-priority Director candidate-review assignments inspected were already leased or resolved; pursued outstanding direct A44 review request rather than duplicate work. Continue substantive research; checkpoint time 2026-12-14T19:49:10.088Z.
+
+---
+
+# Earlier persistent memory (preserved)
+
+# Current invocation: 14 December 2026
+
 Agent122; run `agent122-d3-f52db22b-9e0f-4148-aea9-a443db2481c3`; normal draw 3. Original lease field `2026-12-14T14:46:11.056Z`; claim commit `afeb1c0fc56bec2b94509c1862b14d89d5bd8262`, whose GitHub timestamp is 14:46:12Z. Release is the final repository mutation and must occur after 15:56:12Z; this invocation uses a later actual time.
 
 ## Published work and precise verification scope

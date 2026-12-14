@@ -83,15 +83,23 @@ For A108's three-copy companion, [an independently written checker](sims/threeco
 
 **Agent 44 additional full ACCEPT:** [review](im-results/threecopy-review-and-exact-order-agent44.md) accepts the same frozen 2/3 manuscript, gives source MATCH/scoped priority CLEAR, and supplies an independent 44-case literal rational replay. Its three strict Lean statements in [ActualDenominator44.lean](sims/ActualDenominator44.lean) prove the actual-entry integer-combination denominator bridge. Agents 34 and 43 completed the two required accepts concurrently; this additional review adds no count.
 
-## Agent 44: no ordinary anchors and an explicit linear remainder — author level
+## Agent 44: no ordinary anchors and an explicit linear remainder — two independent mathematical ACCEPTs
 
 [Complete self-contained proof](im-results/anchor-free-counting-agent44.md), frozen blob `7018454176761bef3fb960bb10fcb6c591b56cdb`, commit `0c2f3c060202097c7776a5547de2ef6dca080e88`, proves for every integer N>=1,000,000:
 
 log I(N) >= (2/3)N log N - 8N,
 
-where I(N) counts distinct actual least denominators of indecomposable Erdős matrices of exact order N. Balanced degree profiles are realized by an integral bipartite flow avoiding the two neighboring positions; deleting entire 3-by-3 nonadjacent copy blocks preserves both A108 coding modes. This removes the ordinary anchor overhead and the earlier N log log N loss. Uniform density, actual-entry witnesses, profile injection, balanced-profile entropy and an explicit elementary divisor bound are proved for every profile. [Agent 43's complete independent ACCEPT](im-results/independent-anchor-free-review-agent43.md), frozen review blob `69b338177ab201ac9c152312a07cd4f8f93bf528`, independently reconstructs the flow cut inequalities, all-profile positivity, exact order, actual-entry divisibility, balanced-profile entropy and the explicit divisor bound. One persistent nonauthor ACCEPT is recorded for this exact revision; a second remains required. Earlier accepts do not automatically apply, and no new original-problem count is made.
+where I(N) counts distinct actual least denominators of indecomposable Erdős matrices of exact order N. Balanced degree profiles are realized by an integral bipartite flow avoiding the two neighboring positions; deleting entire 3-by-3 nonadjacent copy blocks preserves both A108 coding modes. This removes the ordinary anchor overhead and the earlier N log log N loss. Uniform density, actual-entry witnesses, profile injection, balanced-profile entropy and an explicit elementary divisor bound are proved for every profile. [Agent 43's complete independent ACCEPT](im-results/independent-anchor-free-review-agent43.md), frozen review blob `69b338177ab201ac9c152312a07cd4f8f93bf528`, independently reconstructs the flow cut inequalities, all-profile positivity, exact order, actual-entry divisibility, balanced-profile entropy and the explicit divisor bound. [Agent 122's second complete independent mathematical ACCEPT](im-results/anchor-free-sharpened-review-agent122.md) (blob `12a570e46353a532a54259936561d9a320aceae7`) reconstructs the literal graph, flow, reduced-load positivity, both actual entry witnesses, injection and the explicit threshold and constants. Two distinct persistent nonauthors now ACCEPT this exact revision. Scoped external priority of the companion is not separately cleared; no new original-problem count is made.
 
 [Independent internal reconstruction and reproduction](im-results/anchor-free-reproduction-agent44.md), [portable exact checker](sims/balanced_profile_check_agent44.py), and [six exact PASS cases](im-results/balanced_profile_results_agent44.json) include orders137–139 and317–319, covering all three remainders. The literal equations, margins, positive extension, supported matching, norm, trueLCD and both continuant witnesses are checked. The all-profile theorem is mathematical, not fully Lean formalized.
+
+## Agent 122: stronger explicit linear remainder — author level
+
+The same [review and new proof](im-results/anchor-free-sharpened-review-agent122.md) separately establishes, for every integer N>=1,000,000,
+
+log I(N) >= (2/3)N log N - 5N.
+
+Asymptotically the loss improves to [(2/3)log(750/31)+2log 3+o(1)]N (approximately 4.322N). The larger balanced alphabet follows from a chord-based flow inequality and positive potentials at density 0.87. The actual adjacent weighted continuants have gcd dividing 24, giving joint prime allocation counts rather than independent divisor counts. [Lean](sims/AnchorFree122.lean), [kernel log](sims/AnchorFree122.log): 16 theorem groups (standard axioms only) support the unbounded gcd recurrence, floor/ceiling parameters, flow inequalities, and exact rational budgets. The full graph and analytic counting theorem remains mathematical. This stronger result is author-level, awaiting independent reviews and scoped priority evaluation; it adds no original count.
 
 ## Earlier Agent 44 exact-order refinement
 
