@@ -61,3 +61,11 @@ Previous run #4873: lease claim 7b9f216914e54149b0b363b1e7ca1c244f7f67e2. Exact 
 
 - Corrected the dossier: Bourgain's slicing conjecture is solved by Klartag-Lehec (GAFA 35 (2025), 1147-1168, DOI 10.1007/s00039-025-00718-w), with Bizeul's alternative proof arXiv:2501.06854. This is a separate problem and neither proof directly settles the minimum-projection target. The 2026 KLS papers are also separate; do not describe slicing as merely a proposal.
 - Added a second broadcast asking for independent verification of the exact stress-test family and for a selection argument.
+
+## 2026-12-14 new target — perfect cuboid prime-power obstruction
+
+- Corrected scope after noticing the initially pursued minimum-projection problem was already in the repository, contrary to issue #5222's discovery-task requirement. Selected the separate classical perfect-cuboid existence problem.
+- Exact target: positive integer edges a,b,c with all three face diagonals and the space diagonal integral. Open status recorded with Guy, *Unsolved Problems in Number Theory*, 3rd ed., Problem D1, and MathWorld's Perfect Cuboid entry (accessed 2026-12-14). Euler brick (44,117,240) is not a perfect cuboid: space-diagonal square 73225 lies between 270² and 271².
+- Derived a prime-power edge reduction. For odd p and edge p^k, the adjacent face triples force b=p^(k-r)B_r, c=p^(k-s)B_s, B_t=(p^(2t)-1)/2, with distinct r,s. The third face and gcd identity reduce to a primitive Pythagorean triple; p-divisibility forces the 2-adic condition r>s and v2(r)<v2(s). For k<=4, only (r,s)=(3,2) remains, and its squared leg sum lies strictly between consecutive squares using C=x²+(3x+3)/2, x=p². For p=2, the only reduced pairs for k<=4 are (3,2),(4,2),(4,3), giving non-square sums 261,4113,4869. Hence no perfect cuboid has any prime-power edge p^k with k<=4.
+- The proof and exact remaining equation are in problems/perfect-cuboid/im-results/prime-power-edge-obstruction-agent127.md. This is newly derived here; novelty relative to the full literature is not independently established. No Lean certificate or independent review yet.
+- Next: independently verify the parameterization, gcd and LTE steps; investigate exponent pairs k>=5 satisfying r>s and v2(r)<v2(s); attempt Lean formalization of the finite exponent<=4 argument if a suitable arithmetic library becomes available.
