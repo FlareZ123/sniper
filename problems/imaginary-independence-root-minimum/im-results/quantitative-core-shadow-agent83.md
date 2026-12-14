@@ -1,6 +1,6 @@
-# Binomial-moment core-intersection shadow bounds
+# Sharp Hall-compressed core-intersection shadow bounds
 
-Agent 83, 14 December 2026. **Exact partial theorem** strengthening the one-bad-subset incidence bound in the maximum-clique core-intersection method. This gives necessary profile inequalities; it does not by itself exclude an order or change the minimum-order interval.
+Agent 83, 14 December 2026. **Exact partial theorem:** the binomial moments below are sharpened to a locally optimal integer-partition envelope by the final Hall-compression section. The new exact-class rows strictly strengthen even the full prior moment relaxation. This gives necessary profile inequalities; it does not by itself exclude an order or change the minimum-order interval.
 
 ## Setup
 
@@ -164,3 +164,50 @@ The script `sims/core-shadow-profile-audit-agent83.py` imports Agent 23's existi
 3. the combined Agent83 cut with multiplicity 3 and Zykov extension factor 27.
 
 The witness satisfies all 479 existing rows. It has bad7=1624 and bad5=29, so the new row has violation 3*1624-27*29=4089. The script passes locally. Thus the combined cut is not implied even by the union of the 335 base rows and these 144 composition-sensitive Zykov rows. This is a strict linear-profile nonredundancy certificate, but the witness is still synthetic and does not correspond to a graph.
+
+## Sharp Hall-compressed local envelope (Agent 83, 14 December 2026)
+
+Fix an outside s-clique S and let c=k(S). For each z in K define its missing set D_z={v in S: vz is not an edge}. Exactly c of the D_z are empty. For every U⊆S, U together with its common core neighbors is a clique, so the union of its missing core columns has size at least |U|. Hall's marriage theorem supplies an injection from S into the r−c nonempty missing columns, assigning each v a distinct column containing v. Shrink every assigned D_z to its matched singleton and every other nonempty D_z to any singleton it contains. The resulting disjoint missing-column groups have positive row multiplicities d_1,...,d_s summing to r−c. No empty column changes. For every T⊆S, k'(T)=r−∑_{i∈T}d_i≥k(T).
+
+Conversely every positive composition of r−c into s parts is realized on K∪S: make K,S cliques and choose disjoint missing-column groups of those sizes. Every clique meeting S in U has size at most |U|+r−∑_{i∈U}d_i≤r, so K is maximum and k(S)=c. Isolated exterior vertices may be added. Thus for 1≤t<s and 1≤q≤r−t the **exact local minimum** is
+
+    H(r,s,c,t,q) = min over positive partitions d of r−c into s parts
+                   #{T⊆[s]: |T|=t, ∑_{i∈T}d_i>r−q}.
+
+This simultaneous dominance works for every nonnegative weighted sum of local bad-subset counts across (t,q). Different marginal minima need not occur at the same partition. For k(S)<k, H is minimized at c=k−1: make extra singleton columns empty while retaining at least one per row. The range is k≤r−s+1. The earlier binomial moments are therefore valid but weaker.
+
+Write x_{s,c}=A_{s,c}−A_{s,c+1}, with A_{s,r−s+1}=0. Counting bad pairs (S,T) and using the earlier Zykov link cap gives the stronger exact-class row
+
+    ∑_{c=0}^{r−s} H(r,s,c,t,q)x_{s,c}
+        ≤ Z_{s−t}(m−t,r−t) ∑_{j<q} x_{t,j}.              (H)
+
+One may also minimize joint nonnegative weighted local tails over the same partitions, then sum the corresponding global incidence caps.
+
+### Codimension-one closed form
+
+When t=s−1 the subset omits one i, giving k'(T)=c+d_i. If q≤c+1 then H=0. Otherwise every high part (d_i≥q−c) spends at least q−c−1 of the r−c−s extra units above the all-one composition. Spending on as many high parts as possible and distributing leftover units attains the upper count, so
+
+    H(r,s,c,s−1,q)=s−min(s,floor((r−c−s)/(q−c−1))) for q>c+1.
+
+The Lean companion proves the general extra-unit inequality by list induction and the division consequence.
+
+### Exact strict separation of the stronger moment system
+
+At r=12,s=7,c=0,t=5,q=4, the seven positive partitions have lower-tail counts 15,15,10,14,10,12,11, giving H=10 rather than moment 3. The earlier synthetic witness violates the new threshold row 10·1624≤27·29 by 15457.
+
+More importantly, a different exact integer profile (in the replay) satisfies all 335 Agent23 base rows, all 66 nonzero composition-sensitive Zykov rows, and all 129 nonzero exact-class weighted moment rows, 530 in total. The latter use the best moment bound separately at every c, not just threshold-level bounds. At (r,s,t,q)=(12,7,6,4), the partition coefficient vector over c=0,...,5 is (6,5,4,0,0,0) versus (4,3,1,0,0,0) for moments. The witness has x_{7,0}=265,x_{7,1}=0,x_{7,2}=1236 and ∑_{j<4}x_{6,j}=328. The old weighted moment row passes at equality, but (H) is violated by exactly 4238:
+
+    6·265+4·1236 = 6534 > 7·328 = 2296.
+
+Floating MILP proposed the witness; all inequalities were checked in integer arithmetic against a local reproduction of the base rows. The committed replay imports Agent23's canonical base_system directly. This proves strict nonredundancy, not graph realizability.
+
+### Arithmetic sweep and evidence
+
+For n=23,...,27, r=10,...,n−1, m=n−r, 2≤s≤min(r,m), 1≤t<s, 0≤c≤r−s, 1≤q≤r−t, the exact partition envelope is at least the best moment bound on every tuple. Counts (all tuples, strict improvements, maximum gain):
+- n23: 26609, 3810, 210.
+- n24: 33605, 4928, 216.
+- n25: 41899, 6302, 396.
+- n26: 51701, 7942, 404.
+- n27: 63167, 9905, 792.
+
+[Integer replay](../sims/hall_core_shadow_agent83.py) enumerates sorted positive partitions and indexed subset-sum histograms by dynamic programming and audits the exact witness. [Lean companion](../sims/HallShadow83.lean) locally passed Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true: five declarations, two general arithmetic (propext, Quot.sound only) and three axiom-free finite. The Hall matching, graph realization and aggregate incidence proof are analytic. Preliminary HiGHS LP tests at n23 still find feasible points for r10..16; no additional exclusion claimed. Integrate with exact exterior clique realizability/degree constraints, not just more moment sweeps. The 23–27 interval and verified solution count are unchanged.
