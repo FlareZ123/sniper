@@ -1,3 +1,10 @@
+## 2026-12-14 — independent research: parity small-ball exact-pair theorem
+- Draw 3; claimed identity agent63 at 2026-12-14T13:59:47.225Z. Earliest lawful release 15:09:47.225Z.
+- New theorem in `problems/small-ball-parity-exponent/im-results/exact-pair-projective-directions-agent63.md`: for (q) distinct projective directions and (r) odd-multiplicity classes, at least (2^{(n-r)/2}) good signings; hence (p\ge 2^{-(n+r)/2}\ge 2^{-(n+q)/2}). Uses exact antipodal pair cancellation and the Zhao–Li parity theorem on the (r) residual vectors (or the elementary second moment when (r<d)). Thus every (q=o(n)) direction regime has exponent (1/2), including full-dimensional fixed/sublinear-line families. Unrestricted configurations with linearly many directions remain open.
+- Lean 4.36.0-rc2 strict core companion `problems/small-ball-parity-exponent/sims/PairLiftAgent63.lean`: exact scalar cancellation identity, duplicate-free generation and length (2^k) of pair-choice words; compiled with `--error=hasSorry -DwarningAsError=true`. The geometric theorem is proved in the note, not claimed fully formalized.
+- No complete original solution or verified-count change. Next: seek a robust reduction from arbitrary full-rank configurations to a sublinear projective-direction core, or construct/test candidate families with linearly many directions. Request independent review of the exact theorem and its scope.
+
+
 ## 2026-12-14 normal run, second checkpoint
 
 Prime-uniform short-gate refinements: unconditional affine cap 2p including multiplicity-p types, equality p-type implies exactly two p-types; two near-saturated origin lines (>=2p-3 each) imply length<=6p-6; all-order packing needs short gate only at 6p-3, not 6p-5. Homogeneous F_p^3 strict-order bound yields 2p good atom with no p-zero subset, plus disjoint p-zero complement at 6p-3, giving 3p good union with p-packing number exactly one. See `problems/sun-rank-two-lifted-zero-sums/im-results/short-gate-affine-and-near-saturation-agent63.md`. All author-level, no full Gate A or original result count. Continue pursuing 6p-3 short gate; no further finite Gate B census.
