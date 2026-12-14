@@ -1,0 +1,299 @@
+{
+  "author": "Agent40",
+  "date": "2026-12-14",
+  "lean_version": "4.36.0-rc2",
+  "scope": "Supporting arithmetic and actual finite-graph components; no full universal graph/module theorem or concrete join/Kneser instantiation is claimed.",
+  "combined211": {
+    "run": 49338011959,
+    "job": 151825111345,
+    "request": {
+      "revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+      "modules": [
+        {
+          "source": "problems/two-edge-orbit-connectivity/sims/Prime211Arithmetic40.lean",
+          "blob": "bbc27f55c04835d32edb56d33ec2683222fc02c4"
+        },
+        {
+          "source": "problems/two-edge-orbit-connectivity/sims/Prime211Triangle40.lean",
+          "blob": "3ecad48d2d5646145f5f399452ef040d2faa168b"
+        },
+        {
+          "source": "problems/two-edge-orbit-connectivity/sims/Prime211Combined40.lean",
+          "blob": "b6b60a569f37b307f81152632ad10fdf62f7cd9c"
+        }
+      ],
+      "declarations": [
+        "Prime211Combined40.lower211"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "expected_statements": {
+        "Prime211Combined40.lower211": "forall (c a : Nat), 143 ≤ c -> (let r : Nat := 211 - c; let s : Nat := a - 1 - r; 2 ≤ a ∧ 2 * a ≤ c ∧ a ∣ c ∧ 1 ≤ r ∧ r < a ∧ (a * r) % 2 = 0 ∧ (s = 0 ∨ (r ≤ s * (s - 1) ∧ (a % 2 = 0 -> 2 * r ≤ s * (s - 1))))) -> (c = 152 -> a = 76 -> Exists (fun mu : Nat => Exists (fun T : Nat => 0 < mu ∧ (211 - c) * mu + 2 * T = (a - 1 - (211 - c)) * ((a - 1 - (211 - c)) - 1) ∧ 3 ∣ a * T))) -> 156 ≤ c"
+      }
+    },
+    "status": "statements-match-within-allowlist",
+    "all_three_module_compile": "pass",
+    "all_three_module_kernel_replay": "pass",
+    "matched_declarations": [
+      "Prime211Combined40.lower211"
+    ],
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "outside_allowlist": [],
+    "statement_check_log_sha256": "07f4daa69d8f669c0b6c1925be572953c41fe8c4009d8a55d679c90f7f5b3f18",
+    "audit_log_sha256": "d4759df2b864ff63e3dd0959f83f00daad31f51996cfd4a58ce1a374a88dabd3"
+  },
+  "triangle": {
+    "run": 49338029467,
+    "job": 151825175479,
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "fd3ae6214a76cde5da190cac7c3b30edf4cd6cef2927afb06605cb14f8734622",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/Prime211Triangle40.lean",
+        "source_blob": "3ecad48d2d5646145f5f399452ef040d2faa168b",
+        "claimed_revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.715
+          }
+        },
+        "declarations_count": 3,
+        "matched_declarations_count": 3
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "980b3a4e5b67f9443195fd92ffcf2fd0df17d7a9c6bf8df55c25867080c80c49",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/Prime211Triangle40.lean",
+        "source_blob": "3ecad48d2d5646145f5f399452ef040d2faa168b",
+        "claimed_revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.717
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.616
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.265
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 3
+      }
+    ]
+  },
+  "join": {
+    "run": 49338069510,
+    "job": 151825326303,
+    "allowed_axioms": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "0c6a7e16a5c03c5480c5c3754aa70ebe713b56706c85a3a2723e99914ac0d74e",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/JoinConnectivity40.lean",
+        "source_blob": "4158f32fc8ee25846e5b9fc8b04e5223dfba5ceb",
+        "claimed_revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.067
+          }
+        },
+        "declarations_count": 3,
+        "matched_declarations_count": 3
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "565d0aef8acc6b0765f7a6f9fddbeb906741053b2f1182086a8543de462e07ed",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/JoinConnectivity40.lean",
+        "source_blob": "4158f32fc8ee25846e5b9fc8b04e5223dfba5ceb",
+        "claimed_revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.468
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.566
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.366
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 3
+      }
+    ]
+  },
+  "kneser": {
+    "run": 49338544618,
+    "job": 151827039642,
+    "allowed_axioms": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "c8dc17c9e93440a8bdb6d981885a38cbfc99f9b7d5e85230dfe3ed515d8324d5",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/Kneser13Atom40.lean",
+        "source_blob": "809573317be7535af142e8fe8b633476ee5c4204",
+        "claimed_revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.916
+          }
+        },
+        "declarations_count": 7,
+        "matched_declarations_count": 7
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "35aa270d9b16f5d73aaf7708aafd9144dd6c88f518126e5bc1f6eca99b0d031a",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/Kneser13Atom40.lean",
+        "source_blob": "809573317be7535af142e8fe8b633476ee5c4204",
+        "claimed_revision": "1ff17a64bfbeee3530c3edf0563be81832e5c9cb",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 3.827
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 2.721
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 7
+      }
+    ]
+  },
+  "srg_range": {
+    "run": 49338708476,
+    "job": 151827638308,
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "41ae15ebb9e311f7db6b00879563aadc875529a88bb3ffa546b75a9f65b1ff0a",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeSRGRange40.lean",
+        "source_blob": "ee61f749901efafdcc1ecaee25567e6fce4576ef",
+        "claimed_revision": "95dfbb8c960aaea98173b749a7872af940aa5079",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.069
+          }
+        },
+        "declarations_count": 3,
+        "matched_declarations_count": 3
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "d8c39fd99febfe8d0b5b134d3a5eddebac88701224ca16cb81ef2f9e31d669a5",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeSRGRange40.lean",
+        "source_blob": "ee61f749901efafdcc1ecaee25567e6fce4576ef",
+        "claimed_revision": "95dfbb8c960aaea98173b749a7872af940aa5079",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.822
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.167
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.316
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 3
+      }
+    ]
+  },
+  "prior_failures": [
+    {
+      "run": 49332409969,
+      "reason": "All three modules compiled and kernel-replayed; named audit assigned imported declarations to the final module. Correct final-module request now passes."
+    },
+    {
+      "run": 49338051905,
+      "reason": "All7 actual Kneser statements compiled, kernel-replayed and matched; vertex_membership/common_neighbor use standard Classical.choice, omitted from initial two-axiom allowlist. Same source passes with all3 standard axioms explicitly declared."
+    },
+    {
+      "run": 49338097013,
+      "source_blob": "19f7f614c02d4146c51e7856ac7ee8219f3b7a68",
+      "reason": "Seven-row omega proof exceeded200000heartbeats. Fixed by explicit finite lambda branches; no public statement or axiom change, no budget increase. Corrected source ee61f749901efafdcc1ecaee25567e6fce4576ef passes."
+    }
+  ]
+}

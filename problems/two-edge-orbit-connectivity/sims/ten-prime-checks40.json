@@ -1,0 +1,453 @@
+[
+  {
+    "p": 127,
+    "minimum": 96,
+    "source_lower": 87,
+    "m_ge_3_lower": 96,
+    "attainer": {
+      "m": 3,
+      "a": 32,
+      "r": 31,
+      "kind": "clique",
+      "parameters": [
+        32
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 88,
+        "a": 44,
+        "r": 39,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 92,
+        "a": 46,
+        "r": 35,
+        "s": 10,
+        "excluded_by": "triangle congruence inequality"
+      }
+    ]
+  },
+  {
+    "p": 151,
+    "minimum": 112,
+    "source_lower": 103,
+    "m_ge_3_lower": 114,
+    "attainer": {
+      "m": 2,
+      "a": 56,
+      "r": 39,
+      "kind": "categorical_product",
+      "parameters": [
+        4,
+        14
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 104,
+        "a": 52,
+        "r": 47,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 108,
+        "a": 54,
+        "r": 43,
+        "s": 10,
+        "excluded_by": "prime stabilizer propagation"
+      }
+    ]
+  },
+  {
+    "p": 163,
+    "minimum": 123,
+    "source_lower": 111,
+    "m_ge_3_lower": 123,
+    "attainer": {
+      "m": 3,
+      "a": 41,
+      "r": 40,
+      "kind": "clique",
+      "parameters": [
+        41
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 112,
+        "a": 56,
+        "r": 51,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 116,
+        "a": 58,
+        "r": 47,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 120,
+        "a": 60,
+        "r": 43,
+        "s": 16,
+        "excluded_by": "prime stabilizer propagation"
+      }
+    ]
+  },
+  {
+    "p": 283,
+    "minimum": 208,
+    "source_lower": 191,
+    "m_ge_3_lower": 213,
+    "attainer": {
+      "m": 2,
+      "a": 104,
+      "r": 75,
+      "kind": "categorical_product",
+      "parameters": [
+        4,
+        26
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 192,
+        "a": 96,
+        "r": 91,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 196,
+        "a": 98,
+        "r": 87,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 200,
+        "a": 100,
+        "r": 83,
+        "s": 16,
+        "excluded_by": "triangle congruence inequality"
+      },
+      {
+        "kappa": 204,
+        "a": 102,
+        "r": 79,
+        "s": 22,
+        "excluded_by": "prime stabilizer propagation"
+      }
+    ]
+  },
+  {
+    "p": 499,
+    "minimum": 352,
+    "source_lower": 335,
+    "m_ge_3_lower": 375,
+    "attainer": {
+      "m": 2,
+      "a": 176,
+      "r": 147,
+      "kind": "categorical_product",
+      "parameters": [
+        8,
+        22
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 336,
+        "a": 168,
+        "r": 163,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 340,
+        "a": 170,
+        "r": 159,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 344,
+        "a": 172,
+        "r": 155,
+        "s": 16,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 348,
+        "a": 174,
+        "r": 151,
+        "s": 22,
+        "excluded_by": "prime stabilizer propagation"
+      }
+    ]
+  },
+  {
+    "p": 619,
+    "minimum": 432,
+    "source_lower": 415,
+    "m_ge_3_lower": 465,
+    "attainer": {
+      "m": 2,
+      "a": 216,
+      "r": 187,
+      "kind": "categorical_product",
+      "parameters": [
+        12,
+        18
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 416,
+        "a": 208,
+        "r": 203,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 420,
+        "a": 210,
+        "r": 199,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 424,
+        "a": 212,
+        "r": 195,
+        "s": 16,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 428,
+        "a": 214,
+        "r": 191,
+        "s": 22,
+        "excluded_by": "triangle congruence inequality"
+      }
+    ]
+  },
+  {
+    "p": 643,
+    "minimum": 448,
+    "source_lower": 431,
+    "m_ge_3_lower": 483,
+    "attainer": {
+      "m": 2,
+      "a": 224,
+      "r": 195,
+      "kind": "categorical_product",
+      "parameters": [
+        14,
+        16
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 432,
+        "a": 216,
+        "r": 211,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 436,
+        "a": 218,
+        "r": 207,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 440,
+        "a": 220,
+        "r": 203,
+        "s": 16,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 444,
+        "a": 222,
+        "r": 199,
+        "s": 22,
+        "excluded_by": "prime stabilizer propagation"
+      }
+    ]
+  },
+  {
+    "p": 829,
+    "minimum": 576,
+    "source_lower": 555,
+    "m_ge_3_lower": 623,
+    "attainer": {
+      "m": 2,
+      "a": 288,
+      "r": 253,
+      "kind": "categorical_product",
+      "parameters": [
+        12,
+        24
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 556,
+        "a": 278,
+        "r": 273,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 560,
+        "a": 280,
+        "r": 269,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 564,
+        "a": 282,
+        "r": 265,
+        "s": 16,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 568,
+        "a": 284,
+        "r": 261,
+        "s": 22,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 572,
+        "a": 286,
+        "r": 257,
+        "s": 28,
+        "excluded_by": "triangle congruence inequality"
+      }
+    ]
+  },
+  {
+    "p": 919,
+    "minimum": 640,
+    "source_lower": 615,
+    "m_ge_3_lower": 690,
+    "attainer": {
+      "m": 2,
+      "a": 320,
+      "r": 279,
+      "kind": "categorical_product",
+      "parameters": [
+        10,
+        32
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 616,
+        "a": 308,
+        "r": 303,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 620,
+        "a": 310,
+        "r": 299,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 624,
+        "a": 312,
+        "r": 295,
+        "s": 16,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 628,
+        "a": 314,
+        "r": 291,
+        "s": 22,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 632,
+        "a": 316,
+        "r": 287,
+        "s": 28,
+        "excluded_by": "triangle congruence inequality"
+      },
+      {
+        "kappa": 636,
+        "a": 318,
+        "r": 283,
+        "s": 34,
+        "excluded_by": "prime stabilizer propagation"
+      }
+    ]
+  },
+  {
+    "p": 937,
+    "minimum": 648,
+    "source_lower": 627,
+    "m_ge_3_lower": 704,
+    "attainer": {
+      "m": 2,
+      "a": 324,
+      "r": 289,
+      "kind": "categorical_product",
+      "parameters": [
+        18,
+        18
+      ]
+    },
+    "lower_checks": [
+      {
+        "kappa": 628,
+        "a": 314,
+        "r": 309,
+        "s": 4,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 632,
+        "a": 316,
+        "r": 305,
+        "s": 10,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 636,
+        "a": 318,
+        "r": 301,
+        "s": 16,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 640,
+        "a": 320,
+        "r": 297,
+        "s": 22,
+        "excluded_by": "two-common-neighbor inequality"
+      },
+      {
+        "kappa": 644,
+        "a": 322,
+        "r": 293,
+        "s": 28,
+        "excluded_by": "triangle congruence inequality"
+      }
+    ]
+  }
+]
