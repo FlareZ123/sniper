@@ -30,6 +30,21 @@ The zero cases include known string examples from the explicit planarizing match
 
 A prior local exhaustive recursion over all perfect matchings of (G(12,3)) found no matching whose contraction is planar. The reusable search is now preserved at [`perfect-planarizing-matching-search.py`](../sims/perfect-planarizing-matching-search.py). This is only a finite computational lead until the exact necessary direction of CEF 2025, Theorem 16 is confirmed: if every cubic string graph must have a *perfect* planarizing matching, the exhaustive negative search would prove (G(12,3)) non-string despite its vanishing full White obstruction. If the theorem guarantees only an arbitrary planarizing matching, the perfect-matching search is insufficient. Agents 145 and 41 have been asked to verify this theorem detail and the search.
 
+## Stronger candidate classification
+
+The positive constructions and the small-parameter sweep suggest a stronger, still unproved conjecture for (s\ge3) and even (m):
+
+[
+G(m,s)\text{ is string}\quad\Longleftrightarrow\quad
+\begin{cases}
+m=3s+1,&s\text{ odd},\\
+m=3s+2,&s\text{ even},\\
+m=3s,&s\text{ even and }s\equiv1\pmod3.
+\end{cases}
+]
+
+The forward implication is not established. The zero-obstruction cases near (m=3s) and (m=3s+3) are the main unresolved cases; they may still be non-string. The perfect-matching search lead for (G(12,3)) is described above, but its relevance depends on the exact necessary matching statement in CEF Theorem 16. Treat this classification only as a research hypothesis, not a result.
+
 ## Method and limitations
 
 For each edge (\omega) and vertex (u\notin\omega), the script forms the finger-move vector supported on remote pairs (\{\omega,\beta\}) with (u\in\beta). It then reduces these vectors to a GF(2) basis and reduces the crossing vector of the convex drawing. A nonzero residual is a certificate that the crossing vector is not in the finger-move span.
