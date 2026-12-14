@@ -304,7 +304,7 @@ theorem remainder_sos (D : Int) (ps : List Coeffs) :
     cases hp : remainderPair D p with
     | mk u v =>
       simp [polySos, remainder_add, remainder_mul, ih, List.map,
-        energy, mixed, pairAdd, pairMul, hp, Int.mul_comm, Int.two_mul]
+        energy, mixed, pairAdd, pairMul, hp, Int.mul_comm, Int.two_mul] <;> omega
 
 /-- Coefficients of (x^2-D)^2+x+m, in ascending degree order. -/
 def quarticCoefficients (D m : Int) : Coeffs :=

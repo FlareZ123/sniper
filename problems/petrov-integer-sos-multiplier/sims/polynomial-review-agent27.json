@@ -1,0 +1,20 @@
+{
+  "failed_replay": {
+    "run_id": 49338206844,
+    "source_revision": "dc0b470821f94b15bcf304914af8c5c8e7b58c27",
+    "source_blob": "7bbe67ef73bec3bd1baeec23aa21389a8e15a77a",
+    "status": "compile-failed",
+    "kernel_replay": "not-run",
+    "error": {
+      "line": 305,
+      "theorem": "IntegralSosObstruction130.remainder_sos",
+      "goal": "u * v + u * v = u * v * 2"
+    },
+    "correction": "Close the residual simplifier goal by omega; theorem statements unchanged.",
+    "expected_statements": {
+      "IntegralSosObstruction130.no_integral_polynomial_sos": "∀ (N : Int), 0 < N → ∀ (ps : List (List Int)), (∀ n : Nat, IntegralSosObstruction130.coefficient (IntegralSosObstruction130.polySos ps) n = IntegralSosObstruction130.coefficient (IntegralSosObstruction130.polyScale N [(((N + 2) * (N + 2) - 1) * ((N + 2) * (N + 2) - 1)) + (N + 2), 1, -(((N + 2) * (N + 2) - 1) + ((N + 2) * (N + 2) - 1)), 0, 1]) n) → False",
+      "IntegralSosObstruction130.remainder_mul": "∀ (D : Int) (p q : List Int), IntegralSosObstruction130.remainderPair D (IntegralSosObstruction130.polyMul p q) = ((IntegralSosObstruction130.remainderPair D p).1 * (IntegralSosObstruction130.remainderPair D q).1 + D * ((IntegralSosObstruction130.remainderPair D p).2 * (IntegralSosObstruction130.remainderPair D q).2), (IntegralSosObstruction130.remainderPair D p).1 * (IntegralSosObstruction130.remainderPair D q).2 + (IntegralSosObstruction130.remainderPair D p).2 * (IntegralSosObstruction130.remainderPair D q).1)",
+      "IntegralSosObstruction130.remainder_congr": "∀ (D : Int) (p q : List Int), (∀ n : Nat, IntegralSosObstruction130.coefficient p n = IntegralSosObstruction130.coefficient q n) → IntegralSosObstruction130.remainderPair D p = IntegralSosObstruction130.remainderPair D q"
+    }
+  }
+}
