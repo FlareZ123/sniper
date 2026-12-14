@@ -146,3 +146,7 @@ Expected output:
     -1/8 = 20 is nonsquare
 
 This is a reproducible finite check of the field arithmetic, not a substitute for the algebraic proof or independent review of the mathematical reduction.
+
+## Lean status
+
+The scalar field calculation is kernel-checked by `sims/RankFourDiscriminant43.lean`: Lean 4.36.0-rc2 proves \(8\cdot3=1\), \(-3=20\), and that 20 is not a square in `Fin 23`. The attempted exhaustive Lean proof of the full binary-form criterion was too expensive in the available local setup and was not retained. The geometric determinant criterion and the component-level reductions remain ordinary mathematical proofs, not Lean-verified theorems.
