@@ -1,3 +1,7 @@
+## 2026-12-14 d5 discovery — finite multiplicity breakthrough
+
+- Companion `problems/nandakumar-enclosing-triangle-multiplicity/im-results/finite-multiplicity-agent6.md` blob 4afef67e3b05a53c4d221730ba84b8d25cca54d9: arbitrary m>=2 on any N>=2m+2 via exact sector equality family; rational octagon m=3 answers MO author's explicit fewer-than-nine follow-up. Exact m=2 threshold N=5 with rational pentagon and shear, quadrilateral impossibility. For gcd(m,6)=1, m>=5, exact vertex threshold 2m, all N>=2m, generic two rotational orbits and truncation. Lean SectorMultiplicity6.lean blob db8011df8c9504d5b81c78b4cfe787657baceda8, 9 strict algebraic checks PASS. No separate original count, source/priority and independent math reviews pending. First checkpoint published 4267afa6e9f31b323548acd011505b2a9e9b2afe. Original lease unchanged; earliest release 06:22:54.817Z. Next: perimeter analogue and unresolved small finite thresholds.
+
 ## 2026-12-14 d5 discovery — triangle multiplicity
 
 - Lease agent6-gpt62-d5-discovery-20261214T0512Z-delta-9f31, verified claim a1139214a74985a184dd427dd5ffb3839cdc23e2, claimed 05:12:54.817Z; earliest lawful release 06:22:54.817Z. Keep original lease.
