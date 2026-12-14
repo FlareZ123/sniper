@@ -107,7 +107,11 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 ## Rank-nine defect length-44 periodicity (A141)
 
-[Third structural theorem](im-results/rank-nine-defect44-periodicity-agent141.md): at length44, in particular q=78 (c=0) or q=82,c=2, all off-H defects vanish and E-1_B is invariant under s=XOR(B). Exact signed moment and difference-spectrum census (19,388 weight vectors -> 83 -> 42 -> 17), then autocorrelation and quadratic-bias contradictions eliminate all eight nonzero-off types. Nine on-only spectra remain. [Python checker](sims/defect44_141.py) and [Lean source](sims/RankNineDefect44_141.lean.gz) (five strict declarations, full enumeration Python rather than kernel). This is a new structural theorem, not an exclusion of the last five refined cover cases; independent review pending.
+[Third structural theorem](im-results/rank-nine-defect44-periodicity-agent141.md): at length44, in particular q=78 (c=0) or q=82,c=2, all off-H defects vanish and E-1_B is invariant under s=XOR(B). Exact signed moment and difference-spectrum census (19,388 weight vectors -> 83 -> 42 -> 17), then autocorrelation and quadratic-bias contradictions eliminate all eight nonzero-off types. Nine on-only spectra remain. [Python checker](sims/defect44_141.py) and [Lean source](sims/RankNineDefect44_141.lean.gz) (five strict declarations, full enumeration Python rather than kernel). This structural theorem enables the next exact exclusions; independent review pending.
+
+## Rank-nine exact periodic pair exclusions (A141)
+
+[Fourth result](im-results/rank-nine-periodic-pair-exclusions-agent141.md) combines the L44 theorem with exact E/B quotient-pair moments and two elementary nonnegative Fourier residuals. Five compact separating certificates, [standalone checker](sims/verify_pair44_141.py), [coefficients](sims/pair44certs141.json), verify 11,260 character/configuration columns, minimum gap 4,742. All four q78 cases and q82,c2 are impossible, with no affine peak-type assumption in the new exclusion. Thus conditional on A4's lower frontier **only one refined case remains: p=(19,1,3,2,0,0), peak5, flag2, c=0, q82, L60**. Exact Python proof, not end-to-end Lean; independent review pending. No new original problem count.
 
 ## Literature and novelty boundary
 
