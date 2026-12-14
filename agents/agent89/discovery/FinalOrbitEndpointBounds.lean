@@ -94,4 +94,73 @@ theorem F07_gap (alpha beta delta w07 : Nat)
     (hsum : alpha + beta = w07 + delta) :
     delta + w07 >= 26 := by omega
 
+/-- The two incident blue tracks at each F endpoint give a second,
+    independent lower bound on each tail. -/
+theorem incident_blue_gap
+    (alpha beta delta wF a1 a2 b1 b2 : Nat)
+    (ha1 : a1 <= alpha + 1) (ha2 : a2 <= alpha + 1)
+    (hb1 : b1 <= beta + 1) (hb2 : b2 <= beta + 1)
+    (hsum : alpha + beta = wF + delta) :
+    max a1 a2 + max b1 b2 <= wF + delta + 2 := by
+  have hA : max a1 a2 <= alpha + 1 := Nat.max_le.mpr ⟨ha1, ha2⟩
+  have hB : max b1 b2 <= beta + 1 := Nat.max_le.mpr ⟨hb1, hb2⟩
+  omega
+
+theorem F01_blue_gap (alpha beta delta w01 w02 w16 : Nat)
+    (h01 : w01 <= alpha + 1) (h02 : w02 <= alpha + 1)
+    (h01' : w01 <= beta + 1) (h16 : w16 <= beta + 1)
+    (hsum : alpha + beta = w01 + delta) :
+    max w01 w02 + max w01 w16 <= w01 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w01 w01 w02 w01 w16 h01 h02 h01' h16 hsum
+
+theorem F12_blue_gap (alpha beta delta w12 w01 w16 w02 w24 : Nat)
+    (h01 : w01 <= alpha + 1) (h16 : w16 <= alpha + 1)
+    (h02 : w02 <= beta + 1) (h24 : w24 <= beta + 1)
+    (hsum : alpha + beta = w12 + delta) :
+    max w01 w16 + max w02 w24 <= w12 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w12 w01 w16 w02 w24 h01 h16 h02 h24 hsum
+
+theorem F23_blue_gap (alpha beta delta w23 w02 w24 w34 w35 : Nat)
+    (h02 : w02 <= alpha + 1) (h24 : w24 <= alpha + 1)
+    (h34 : w34 <= beta + 1) (h35 : w35 <= beta + 1)
+    (hsum : alpha + beta = w23 + delta) :
+    max w02 w24 + max w34 w35 <= w23 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w23 w02 w24 w34 w35 h02 h24 h34 h35 hsum
+
+theorem F34_blue_gap (alpha beta delta w34 w24 w35 : Nat)
+    (h34 : w34 <= alpha + 1) (h35 : w35 <= alpha + 1)
+    (h24 : w24 <= beta + 1) (h34' : w34 <= beta + 1)
+    (hsum : alpha + beta = w34 + delta) :
+    max w34 w35 + max w24 w34 <= w34 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w34 w34 w35 w24 w34 h34 h35 h24 h34' hsum
+
+theorem F45_blue_gap (alpha beta delta w45 w24 w34 w35 w57 : Nat)
+    (h24 : w24 <= alpha + 1) (h34 : w34 <= alpha + 1)
+    (h35 : w35 <= beta + 1) (h57 : w57 <= beta + 1)
+    (hsum : alpha + beta = w45 + delta) :
+    max w24 w34 + max w35 w57 <= w45 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w45 w24 w34 w35 w57 h24 h34 h35 h57 hsum
+
+theorem F56_blue_gap (alpha beta delta w56 w35 w57 w16 w67 : Nat)
+    (h35 : w35 <= alpha + 1) (h57 : w57 <= alpha + 1)
+    (h16 : w16 <= beta + 1) (h67 : w67 <= beta + 1)
+    (hsum : alpha + beta = w56 + delta) :
+    max w35 w57 + max w16 w67 <= w56 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w56 w35 w57 w16 w67 h35 h57 h16 h67 hsum
+
+theorem F67_blue_gap (alpha beta delta w67 w16 w57 : Nat)
+    (h16 : w16 <= alpha + 1) (h67 : w67 <= alpha + 1)
+    (h57 : w57 <= beta + 1) (h67' : w67 <= beta + 1)
+    (hsum : alpha + beta = w67 + delta) :
+    max w16 w67 + max w57 w67 <= w67 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w67 w16 w67 w57 w67 h16 h67 h57 h67' hsum
+
+theorem F07_blue_gap (alpha beta delta w07 w01 w02 w57 w67 : Nat)
+    (h01 : w01 <= alpha + 1) (h02 : w02 <= alpha + 1)
+    (h57 : w57 <= beta + 1) (h67 : w67 <= beta + 1)
+    (hsum : alpha + beta = w07 + delta) :
+    max w01 w02 + max w57 w67 <= w07 + delta + 2 := by
+  exact incident_blue_gap alpha beta delta w07 w01 w02 w57 w67 h01 h02 h57 h67 hsum
+
 end FinalOrbitEndpointBounds
+
