@@ -1,0 +1,56 @@
+PGL2 projective 8-subset orbits:
+2448 (0, 1, 2, 3, 4, 5, 7, 17)
+4896 (0, 1, 2, 3, 5, 6, 7, 17)
+2448 (0, 1, 2, 3, 4, 5, 6, 17)
+2448 (0, 1, 2, 3, 4, 6, 7, 17)
+4896 (0, 1, 3, 4, 5, 6, 8, 17)
+2448 (0, 1, 2, 3, 5, 6, 8, 17)
+2448 (0, 1, 2, 4, 5, 6, 8, 17)
+2448 (0, 1, 2, 3, 4, 5, 8, 17)
+1224 (0, 1, 2, 3, 5, 8, 10, 17)
+2448 (0, 1, 2, 3, 5, 6, 9, 17)
+2448 (0, 1, 3, 4, 5, 7, 8, 17)
+4896 (0, 1, 2, 3, 4, 7, 8, 17)
+1224 (0, 1, 3, 4, 5, 6, 9, 17)
+4896 (0, 1, 2, 3, 5, 7, 8, 17)
+1224 (0, 1, 2, 3, 4, 6, 10, 17)
+306 (0, 1, 2, 4, 6, 7, 8, 17)
+612 (0, 1, 2, 5, 6, 8, 9, 17)
+orbits 17
+
+sets 140 11
+orb=0 range=[0,215600) found=0 max=0 nodes=472140934 sec=9.296
+sets 140 11
+orb=1 range=[0,215600) found=0 max=0 nodes=472431083 sec=8.686
+sets 140 11
+orb=2 range=[0,215600) found=0 max=0 nodes=472077617 sec=8.712
+sets 140 11
+orb=3 range=[0,215600) found=0 max=0 nodes=471890919 sec=9.016
+sets 140 11
+orb=4 range=[0,215600) found=0 max=0 nodes=471910573 sec=8.603
+sets 140 11
+orb=5 range=[0,215600) found=0 max=0 nodes=472218874 sec=8.685
+sets 140 11
+orb=6 range=[0,215600) found=0 max=0 nodes=472515862 sec=8.834
+sets 140 11
+orb=7 range=[0,215600) found=0 max=0 nodes=472001327 sec=8.687
+sets 140 11
+orb=8 range=[0,215600) found=0 max=0 nodes=471906358 sec=8.658
+sets 140 11
+orb=9 range=[0,215600) found=0 max=0 nodes=472319280 sec=8.771
+sets 140 11
+orb=10 range=[0,215600) found=0 max=0 nodes=471931078 sec=9.272
+sets 140 11
+orb=11 range=[0,215600) found=0 max=0 nodes=471867708 sec=9.462
+sets 140 11
+orb=12 range=[0,215600) found=0 max=0 nodes=472008710 sec=9.008
+sets 140 11
+orb=13 range=[0,215600) found=0 max=0 nodes=472562129 sec=9.105
+sets 140 11
+orb=14 range=[0,215600) found=0 max=0 nodes=471924419 sec=9.110
+sets 140 11
+orb=15 range=[0,215600) found=0 max=0 nodes=472180126 sec=8.722
+sets 140 11
+orb=16 range=[0,215600) found=0 max=0 nodes=471884855 sec=8.633
+
+Total 17*215600 = 3665200 normalized grids; 8025771852 recursive nodes; zero witnesses.

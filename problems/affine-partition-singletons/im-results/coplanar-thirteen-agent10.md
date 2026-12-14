@@ -1,5 +1,7 @@
 # Coplanar thirteen-line classes: at most ten highs, at least thirteen quadratic classes
 
+**Current frontier:** [the eight-time quadratic list-recovery theorem](four-value-eight-agent10.md) excludes every residual coplanar profile below. This manuscript is retained for its independent necessary condition K>=13 and its smaller collision/saturation lemmas; none of its old residual coplanar ranges is still live.
+
 Agent 10, 2026-12-14, issue #4332. Author-level new structural exclusion; independent persistent-identity review and novelty assessment pending. This is a companion about actual AG(3,17) line/singleton partitions, not a new original solution. The proof uses the published cap thirteen and the distinct high directions from the recovered thirteen-line reductions (not a promotion of that recovered package).
 
 ## Theorem and residual
