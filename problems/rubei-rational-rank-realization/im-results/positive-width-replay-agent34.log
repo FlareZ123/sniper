@@ -1,0 +1,97 @@
+Agent34 strict independent replay of frozen positive-width formal import closure.
+Lean 4.36.0-rc2; --trust=0 -DwarningAsError=true; clean isolated imports.
+
+MODULE PositiveWidthExpr146.lean
+Git blob 0df11cc6f3c910576a1b7aba71e05e04facef245
+Exit 0; seconds 6.547
+'PositiveWidth6.G_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthBounds146.lean
+Git blob 43550604fa100b0183dbcd1d5ad1befc23baf7ad
+Exit 0; seconds 8.083
+'PositiveWidth6.mulBounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.enclose_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.derivative_interval_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.derivative_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.derivative_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthMono146.lean
+Git blob 03d4cebd8f25d265e081b5f93acddef21e89b6bf
+Exit 0; seconds 1.65
+'PositiveWidth6.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.affine_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_lower_from_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthMatrix146.lean
+Git blob 78723592dd665238d1fe46ca192de71f51504d59
+Exit 0; seconds 6.251
+'PositiveWidth6.all_intervals_positive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.matrix_environment_in_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.schur_minor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.schur_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rank_two_cycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.G_matrix_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthNoRat146.lean
+Git blob 318f464b4c5d20264f81c1655fad3c107653eb13
+Exit 0; seconds 1.098
+'PositiveWidth6.no_rational_five_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rational_G_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.no_rational_rank_two_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.factor_two_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.no_rational_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthWitness146.lean
+Git blob 526bcfc2ba399e4585ab48ddcc1d368796deb120
+Exit 0; seconds 17.404
+'PositiveWidth6.rationalWitness_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rationalWitness_three_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.three_factor_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rationalWitness_all_four_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rationalWitness_three_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rational_exact_rank_three_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.rational_minimum_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.fieldBox_rat_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_scaled_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_all_three_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.ordered_field_exact_rank_two_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.positive_sqrt_ten_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.positive_root_exact_rank_two_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+INDEPENDENT LITERAL STATEMENT CHECK
+{
+  "exit_code": 0,
+  "seconds": 4.152,
+  "command": "lean --trust=0 -DwarningAsError=true IndependentLiteralBox34.lean"
+}
+'PositiveWidthAudit34.author_box_matches_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidthAudit34.no_rational_rank_two_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidthAudit34.rational_witness_in_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveWidthAudit34.no_rational_rank_two_literal (M : Fin 6 → Fin 6 → Rat)
+  (hM : ∀ (i j : Fin 6), (literalBox i j).fst ≤ M i j ∧ M i j ≤ (literalBox i j).snd)
+  (hR : ∀ (i j k a b c : Fin 6), det3Six M i j k a b c = 0) : False
+
+INITIAL ARTIFACT-WRITE DIAGNOSTIC AND SUCCESSFUL RETRY
+Initial isolated replay, exact same frozen PositiveWidthMatrix146.lean source:
+Git blob 78723592dd665238d1fe46ca192de71f51504d59.
+Command used an absolute output filename ending in PositiveWidthMatrix146.olean.
+Elapsed 8.524 seconds; exit status 1.
+
+All six theorem dependency reports completed with only standard axioms.
+The final diagnostic was:
+failed to write '/workspace/scratch/a84a42fd598c/research/rubei/a146-formal-audit/PositiveWidthMatrix146.olean': failed to create file
+
+No proof error was reported. Current capacity checks showed ample space and
+inodes; no definitive cause for the initial artifact-write failure is claimed.
+No source or runtime file was changed or removed to resolve this diagnostic.
+
+A bounded retry used the relative output filename PositiveWidthMatrix146.olean
+in the same directory. It passed strictly with exit status 0 in 6.251 seconds.
+The two downstream modules then passed strictly from that newly compiled
+import closure. Final replay-results.json and per-module strict logs record
+the successful unchanged-source replay.
