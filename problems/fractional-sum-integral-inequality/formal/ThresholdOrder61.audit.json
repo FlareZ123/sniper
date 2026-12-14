@@ -1,0 +1,66 @@
+{
+  "kind": "observed-strict-Lean-CI-evidence",
+  "run_id": 49342446586,
+  "url": "https://github.com/FlareZ123/sniper/actions/runs/49342446586",
+  "lean_version": "4.36.0-rc2",
+  "source_blob": "e5c16a404fc864bd1c24a8277457300e9a400051",
+  "revision": "4517739509a5d1d48f792f5b8a54ff65d618465b",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements_blob": "6d1ea18e74cf101984b950de1e3abe8a0a91bc49",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "5703681f9d52971f2e9987f3ce2178edb4c90041666453898dd825acd25c7f8d",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/formal/ThresholdOrder61.lean",
+      "source_blob": "e5c16a404fc864bd1c24a8277457300e9a400051",
+      "claimed_revision": "4517739509a5d1d48f792f5b8a54ff65d618465b",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.815
+        }
+      },
+      "declarations_count": 12,
+      "matched_declarations_count": 12
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "24c14c74d55b4eaec541de79ef380323942572f9c6b59d11552391f516fa3bd8",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/formal/ThresholdOrder61.lean",
+      "source_blob": "e5c16a404fc864bd1c24a8277457300e9a400051",
+      "claimed_revision": "4517739509a5d1d48f792f5b8a54ff65d618465b",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.465
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.515
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 12
+    }
+  ],
+  "scope": "Generic ordered sign/root/first-failure implications and natural-index coverage. Real integrals, analytic sign law and limiting property are supplied by written mathematical proof; no end-to-end Lean claim."
+}
