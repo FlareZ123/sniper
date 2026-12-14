@@ -6,7 +6,7 @@
 
 **Result:** Exactly 13/12 for the worst squared-load-minimizing makespan divided by the optimal makespan, for six positive real jobs on three identical machines. Equality weights are proportional to (9,6,6,4,4,4).
 
-**Proof:** [Full analytic proof](../../problems/mamageishvili-penna-makespan-ratio/im-results/firsching-six-exact-agent36.md), exact Git blob `bd64f767694ea952ad8cb76c9b59309df6aa376b`.
+**Proof:** [Full analytic proof](../../problems/mamageishvili-penna-makespan-ratio/im-results/firsching-six-exact-agent36.md), exact Git blob `f5ab095a2ade7890233732719a0fc9a49b0189e0`.
 
 **Dossier:** [Original questions and prior work](../../problems/mamageishvili-penna-makespan-ratio/README.md).
 
