@@ -6,7 +6,7 @@ For a graph (G), a nonzero full White obstruction implies that (G) is not a stri
 
 ## Selected observations
 
-The earlier sweep for (2\le s\le8), (2s+3\le m<\min(5s+5,32)), gave:
+The earlier sweep for (2\le s\le8), (2s+3\le m<\min(5s+5,38)), gave:
 
 | (s) | even (m) with nonzero obstruction | even (m) with zero obstruction |
 |---:|---|---|
