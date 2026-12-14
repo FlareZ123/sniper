@@ -4,45 +4,53 @@ import Lean
 namespace NeumannEllipseThreshold143
 
 /-
-The existing three-normal argument for the prolate ellipsoid is valid for
-all a >= 4*n. This file isolates the sharper planar endpoint a=8 (n=2).
-For p=(8,0) and q±=(2040/257, ±32/257), the positive normal coefficient
-is 255/sqrt(255^2+256^2), and the common chord length is 16*sqrt(5)/257.
-The following rational inequalities are the exact squared comparisons used
-to bound these two positive quantities by 71/100 and 7/50 respectively.
+For the planar prolate ellipse with semiaxes 6 and 1, use p=(6,0) and
+q±=(858/145, ±24/145). The unit outward normal at q+ is proportional to
+(143,144). The chord d=q+-p has length 12*sqrt(5)/145 and makes cosine
+145/(sqrt(5)*sqrt(143^2+144^2)) with that normal. The exact squared
+comparisons below support rational upper bounds for beta, |d| and cos.
 -/
 
-theorem ellipse8_beta_squared_bound :
-    (255:Rat)^2 / ((255:Rat)^2 + (256:Rat)^2) < ((71:Rat)/100)^2 := by
+theorem ellipse6_beta_squared_bound :
+    (143:Rat)^2 / ((143:Rat)^2 + (144:Rat)^2) < ((71:Rat)/100)^2 := by
   grind
 
-theorem ellipse8_displacement_squared_bound :
-    (16:Rat)^2 * 5 / (257:Rat)^2 < ((7:Rat)/50)^2 := by
+theorem ellipse6_displacement_squared_bound :
+    (12:Rat)^2 * 5 / (145:Rat)^2 < ((3:Rat)/16)^2 := by
   grind
 
-/-- The rational scalar gap used by the three-normal obstruction. -/
-theorem ellipse8_numeric_gap (c beta d : Rat)
+theorem ellipse6_chord_cosine_squared_bound :
+    (145:Rat)^2 / (5 * ((143:Rat)^2 + (144:Rat)^2)) < ((1:Rat)/3)^2 := by
+  grind
+
+/-- The sharper chord estimate leaves a strict rational scalar gap. -/
+theorem ellipse6_refined_numeric_gap (c beta d cosine : Rat)
     (hc : (1:Rat)/2 <= c) (hb : beta < (71:Rat)/100)
-    (hd : d < (7:Rat)/50) : d < c*(1-beta) := by
+    (hd : d < (3:Rat)/16) (hcos : cosine < (1:Rat)/3)
+    (hcos0 : 0 <= cosine) :
+    d*(1+cosine)/2 < c*(1-beta) := by
   have hbeta : (29:Rat)/100 < 1-beta := by grind
   have hmul := Rat.mul_lt_mul_of_pos_left hbeta (show (0:Rat) < c by grind)
   have hnonneg : (0:Rat) <= (29:Rat)/100 := by grind
   have hlow := Rat.mul_le_mul_of_nonneg_right hc hnonneg
-  have hgap : (7:Rat)/50 < (29:Rat)/200 := by grind
+  have hfactor : 0 < (1:Rat)+cosine := by grind
+  have hmul2 := Rat.mul_lt_mul_of_pos_right hd hfactor
+  have hmul3 := Rat.mul_lt_mul_of_pos_left hmul2 (show (0:Rat) < (1:Rat)/2 by grind)
   grind
 
-/-- The necessary three-normal flux inequality is incompatible with the
-    exact rational endpoint bounds above. -/
-theorem ellipse8_three_normal_contradiction (c beta d : Rat)
+/-- Contradiction with the necessary refined three-normal flux inequality. -/
+theorem ellipse6_refined_three_normal_contradiction (c beta d cosine : Rat)
     (hc : (1:Rat)/2 <= c) (hb : beta < (71:Rat)/100)
-    (hd : d < (7:Rat)/50)
-    (hnecessary : c*(1-beta) <= d) : False := by
-  have hgap := ellipse8_numeric_gap c beta d hc hb hd
+    (hd : d < (3:Rat)/16) (hcos : cosine < (1:Rat)/3)
+    (hcos0 : 0 <= cosine)
+    (hnecessary : c*(1-beta) <= d*(1+cosine)/2) : False := by
+  have hgap := ellipse6_refined_numeric_gap c beta d cosine hc hb hd hcos hcos0
   grind
 
-#print axioms ellipse8_beta_squared_bound
-#print axioms ellipse8_displacement_squared_bound
-#print axioms ellipse8_numeric_gap
-#print axioms ellipse8_three_normal_contradiction
+#print axioms ellipse6_beta_squared_bound
+#print axioms ellipse6_displacement_squared_bound
+#print axioms ellipse6_chord_cosine_squared_bound
+#print axioms ellipse6_refined_numeric_gap
+#print axioms ellipse6_refined_three_normal_contradiction
 
 end NeumannEllipseThreshold143
