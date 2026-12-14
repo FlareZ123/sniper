@@ -49,7 +49,28 @@ end{aligned}
 ]
 The coefficients are positive, so both real roots are negative. Every other kernel has A_0=0 or A_2=0; with nonnegative coefficients it is a constant, linear polynomial, or q times a linear polynomial, and is also real-rooted with nonpositive zeros. QED.
 
-## 3. Even-time skeleton decomposition
+## 3. A family of mixed linear kernels and a variance bound
+
+For every deficit v with 1<=v<M, let m_v be its multiplicity in H. There is a second explicit endpoint family:
+[
+K_{H,H\cup\{v,v\}}(q)
+=(m_v+1)\bigl((2c-1)+(h+1)q\bigr).
+]
+Indeed, BB reaches this endpoint either by an active B at M followed by a B at v (c(m_v+1) choices), or by a B at v followed by an active B at M ((c-1)(m_v+1) choices; zero when c=1). AB contributes h(m_v+1) choices, and BA contributes m_v+1 choices; AA is impossible because its inserted deficits are at least M. This accounts for all four sign patterns.
+
+Write Q=2m+1, D=Q-h-c (the number of inactive B gap choices), B=h(c+1)+c, and C=c(c+1). The displayed linear kernels have conditional Bernoulli parameter (h+1)/(h+2c). Combining their conditional variances with the special quadratic endpoint gives the explicit lower bound
+[
+V(H)\ge
+\frac{1}{Q(Q+2)}
+\left(
+\frac{D(h+1)(2c-1)}{h+2c}
++
+\frac{B(C+1)+4C}{1+B+C}
+\right).
+]
+All other endpoint fibers contribute nonnegative conditional variance. This is a statewise bound; it can decay with m and is not claimed to give a uniform positive constant.
+
+## 4. Even-time skeleton decomposition
 
 Fix an even-time state skeleton `S_0,S_2,...,S_(2N)`. Conditional on this skeleton, the gap choices in the N two-step blocks are independent, and its contribution to T_(2N)(q) is
 [
@@ -61,7 +82,7 @@ Thus the full luck distribution is an exact mixture of Poisson-binomial block di
 
 The mixture over different even-time skeletons need not be real-rooted. The known n=15 non-real-rootedness of T_15(q) is an explicit warning against promoting this conditional statement to a global one.
 
-## 4. Exact conditional block variance
+## 5. Exact conditional block variance
 
 For a fixed parent state H, let Q=(2m+1)(2m+3), and let (A_0(T),A_1(T),A_2(T)) be the kernel coefficients for endpoint T. Under uniformly chosen two-gap histories, the conditional variance remaining after observing the endpoint is
 [
@@ -72,11 +93,11 @@ A_1(T)+4A_2(T)
 ]
 This follows by the law of total variance within each endpoint fiber. It is an exact formula. The finite diagnostic reports the worst state values; no all-order lower bound on V(H) is claimed here. Establishing a useful conditional variance/concentration bound across the random even-time skeletons is a concrete next step.
 
-## 5. Formal and computational evidence
+## 6. Formal and computational evidence
 
 - [Lean certificate](sims/TwoStepKernel32.lean) kernel-checks the uniform discriminant inequality `17+4c(c+1) <= (h(c+1)+c)^2` under h>=2,c>=1. The proof uses only Std arithmetic and `omega`; its axiom report is included.
 - [Exact state-kernel diagnostic](sims/two_step_kernel_check32.py) enumerates all reachable parent states through order 8 and every two-step gap pair. It checks the unique common AA/BB endpoint, its exact coefficient formula, uniqueness of the AA path, and the discriminant lower bound. This is corroboration, not a substitute for the all-order classification proof.
 
-## 6. What this does and does not solve
+## 7. What this does and does not solve
 
 The theorem establishes that **every fixed two-step endpoint kernel is real-rooted**, and therefore every fixed even-time skeleton contributes a real-rooted polynomial. It does not show that the sum over skeletons is real-rooted, log-concave, or unimodal. The main remaining obstruction is the mixing distribution over even-time state skeletons. A promising direction is to prove that their conditional means/variances have a sufficiently regular ordered distribution, or that the family of block kernels has a stronger compatibility property than individual real-rootedness.
