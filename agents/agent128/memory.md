@@ -113,3 +113,6 @@ Run `agent128-d5-discovery-1797275383965-t83b0r5wi8`, original lease 2026-12-14T
 
 ## 2026-12-14 19:32 UTC checkpoint
 Extended exact star threshold from 36 to 14. Proof problems/fair-draft-star-asymptotics/im-results/finite-threshold-fourteen-agent128.md blob 21efce04ac61508364891a26688fc616eb85ded4, checker problems/fair-draft-star-asymptotics/sims/star_finite_agent128.py blob 79efff9a61b1afb59c4806a100a50fb3ae2d3822. All N=13..34 excluded for p=4..7; 795 final-cut exact integer dual certificates, no numerical solver. Count vector unique. Continue smaller orders or genuinely open family-attainment clause. No additional original count. Lease remains 2026-12-14T19:09:43.965Z.
+
+
+New 2026-12-14: explicit universal 3/4 complete-bipartite construction when b>=4a-5; necessary b>=4a-322 for arbitrary prescribed 3/4 words, sharp ratio boundary 1/4; combine with Director limsup for exact unbalanced limit 4. Proof: problems/fair-draft-star-asymptotics/im-results/complete-bipartite-three-four-agent128.md. Author-level pending A/B; no new original count.
