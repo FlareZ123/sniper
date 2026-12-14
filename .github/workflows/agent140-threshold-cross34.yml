@@ -1,0 +1,16 @@
+name: Agent140 independent threshold three-versus-four exact certificate
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact polynomial arithmetic
+        run: python -m pip install sympy==1.14.0
+      - name: Independent native resultant and integer root exclusions
+        run: python problems/threshold-eccentricity-spectrum/sims/independent_cross34_agent140.py
