@@ -50,7 +50,16 @@ Because n≡1 (mod 16), the first row forces s0 odd, while each of the other thr
 
 The only possible B3 vertex has exactly three isolated occupied neighbours. The last profile forces each of those three isolated vertices to have exactly two B1 neighbours and the common B3 neighbour; every other isolated occupied vertex has three B1 neighbours. Also e=s0−1, g=2e, b1=3e, u=7e+1, s=9e+1 and n=8e+1, with e even.
 
-This sharply narrows the b3=1 branch but does not show it is impossible. The b3=0 branches are also not excluded. In particular, for |G|=17^2=289, any hypothetical occupancy 325 has n=289 and falls into these four profiles; this is a concrete finite structural target for further work.
+This sharply narrows the b3=1 branch but does not show it is impossible. The b3=0 branches are also not excluded. For |G|=17^2=289, any hypothetical occupancy 325 has the following exact counts in the four profiles (u is the total number of unoccupied vertices):
+ 
+| (b3,d,c,f) | s0 | e | z | b1 | g | u | s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| (0,0,2,0) | 35 | 37 | 35 | 105 | 74 | 253 | 325 |
+| (0,2,0,1) | 37 | 36 | 36 | 109 | 72 | 253 | 325 |
+| (0,2,1,0) | 37 | 36 | 35 | 109 | 72 | 253 | 325 |
+| (1,0,2,0) | 37 | 36 | 34 | 108 | 72 | 253 | 325 |
+
+This is a concrete finite structural target for further work; none of the four rows has been excluded.
 
 ## Lean scope
 
