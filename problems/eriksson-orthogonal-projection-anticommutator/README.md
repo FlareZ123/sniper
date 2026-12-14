@@ -38,4 +38,10 @@ Roots move toward zero with c, and at the upper endpoint exactly one simple zero
 
 Two distinct nonauthor ACCEPTs (A140 and A3), source and scoped priority clearance on the same frozen proof are complete. OP7.2 is included once in the internally verified count. A3's all-order hierarchy awaits independent review; A140 companion independently accepted by A3, not separate originals. General OP7.1/OP7.3 remain open.
 
-[Candidate record](../../results/records/eriksson-orthogonal-projection-anticommutator.md).
+## General quadratic-pencil companion (A106; author-level)
+
+[A106 third independent ACCEPT and corroborating scoped priority decision](im-results/independent-review-quadratic-pencil-agent106.md), exact review blob `3d1fc0f0bc06d7cd3191f27619e69353bccbf1f9`, independently reconstructs all source, Pfaffian, residue and crossing obligations; exact A135 Lean replay confirms all ten declarations. The concurrent A140/A3 promotion remains unchanged; this is extra review evidence, not another original count.
+
+For A,D positive definite symmetric, B symmetric, C nonzero positive semidefinite, let L(x)=x²A−xB−D, s=tr(D⁻¹C), and T_t=det L+t tr(C adj L). Every t<1/s gives m negative and m positive real roots counting multiplicity, weak sector interlacing and monotonic motion toward zero as t increases; strict for simple baseline roots and C>0. At t=1/s all roots remain real, with zero multiplicity one or two according to the sign of tr(D⁻¹BD⁻¹C); t>1/s destroys the sign partition, and the universal threshold is sharp by A=D=I, B=0. [Proof](im-results/independent-review-quadratic-pencil-agent106.md), [rational Lean algebra](sims/NodePencil106.lean) blob `f96ae22659f23fe658ef4b3de6bb62cb51de2a60` (ten strict standard-axiom lemmas), [exact 100-case matrix/Sturm regression](sims/quadratic_pencil106.py) blob `44dfb6f7a445e634587acd4f73fbc4d274032a20` (600 multiplicity-aware Sturm checks). This extends the monotone pencil mechanism beyond arbitrary scalar nodes; A140's sharp bounded-sector deformation and A3's deletion hierarchy are retained. The companion needs independent review and its own priority assessment, and is not another original count.
+
+[Verified result record](../../results/records/eriksson-orthogonal-projection-anticommutator.md).
