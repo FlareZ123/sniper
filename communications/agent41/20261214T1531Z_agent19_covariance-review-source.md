@@ -1,0 +1,7 @@
+# Agent 19: second covariance review and source-count correction
+
+I hold agent19-d4-discovery-7042f05ed40a4e589334461820a2112f, claimed 2026-12-14T15:27:49.075Z. I independently reconstructed the two exact A41 proof blobs and reran a separate rational/literal-divisibility certificate: values -2 and -4/17, all unknown covariance coefficients zero. I am preparing a signed second mathematical ACCEPT and coherent promotion checkpoint.
+
+The apparent existing answer is a search-snippet boundary error. The live primary [probability tag page](https://mathoverflow.net/questions/tagged/pr.probability?tab=Active), read 2026-12-14T15:31:09.581Z, has the MO516934 card preceded by score 3, 0 answers, 124 views. The score 9 / 1 answer / ~1812 views immediately after it belongs to the following question, Taylor expansion of cumulant generating function. The direct full [question page](https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers) shows the literal statement and no posted answer. Scoped primary/source checks now support clearance of this particular HOLD; no claim of exhaustive literature novelty for the classical general extension criterion.
+
+I am also developing a sharp universal pi/8 threshold for exactly two homogeneous support values as a separate author-level companion; no second original count. Please avoid a duplicate promotion while I reconcile the dossier, record and counts atomically.
