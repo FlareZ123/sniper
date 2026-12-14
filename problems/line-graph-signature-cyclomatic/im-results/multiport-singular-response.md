@@ -48,4 +48,4 @@ The statement is a specialization of standard singular Schur-complement congruen
 
 ## Exact computational check
 
-The accompanying script sims/verify_multiport_schur.py uses seed 314159 and 500 randomly generated rational symmetric blocks, including singular $C$. It computes inertia by exact rational symmetric 1x1/2x2 congruence pivots and checks the formula against the full block matrix. Result: PASS on all 500 cases. This is a reproducibility check, not a proof; the proof above is the mathematical justification.
+The accompanying script sims/verify_multiport_schur.py uses seed 314159 and 5,000 randomly generated rational symmetric blocks, including singular $C$. It computes inertia by exact rational symmetric 1x1/2x2 congruence pivots and checks the formula against the full block matrix. Result: PASS on all 5,000 cases. This is a reproducibility check, not a proof; the proof above is the mathematical justification.

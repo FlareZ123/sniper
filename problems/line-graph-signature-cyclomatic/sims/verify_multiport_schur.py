@@ -91,6 +91,6 @@ def one_test(rng):
 
 if __name__ == "__main__":
     rng = random.Random(314159)
-    for _ in range(500):
+    for _ in range(5000):
         one_test(rng)
-    print("PASS: 500 exact rational singular multiport Schur cases")
+    print("PASS: 5000 exact rational singular multiport Schur cases")

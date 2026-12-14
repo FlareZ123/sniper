@@ -76,7 +76,7 @@ A general response-matrix formula for a singular internal block with several por
 =\operatorname{In}(C)+(\operatorname{rank}F,-\operatorname{rank}F,\operatorname{rank}F)
 +\operatorname{In}\!\left(U^T(A-DC^\dagger D^T)U\right).
 \]
-This is a standard singular Schur-complement specialization, not a novelty claim. It isolates the compatible port combinations and accounts for hyperbolic pairs from incompatible nullspace couplings. A seeded exact-rational test checked 500 small singular cases. The remaining research task is to apply the formula to concrete multi-port pendant blocks and control the resulting response matrix in the cyclomatic inequality. See im-results/multiport-singular-response.md and sims/verify_multiport_schur.py.
+This is a standard singular Schur-complement specialization, not a novelty claim. It isolates the compatible port combinations and accounts for hyperbolic pairs from incompatible nullspace couplings. A seeded exact-rational test checked 5,000 small singular cases. The remaining research task is to apply the formula to concrete multi-port pendant blocks and control the resulting response matrix in the cyclomatic inequality. See im-results/multiport-singular-response.md and sims/verify_multiport_schur.py.
 
 ## Research route
 
