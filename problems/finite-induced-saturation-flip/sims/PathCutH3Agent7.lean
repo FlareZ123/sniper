@@ -301,7 +301,7 @@ theorem left_complete (fuel : Nat) (ps : List Nat) (us : List V)
       | cons u us =>
         have hnew := chosen_refine p u 0 ss bs hc hr.1
         have hz := chosen_nonzero (refineSlots p u 0 ss) bs hnew
-        simp only [leftSearch, List.any_eq_true]
+        rw [leftSearch, List.any_eq_true]
         refine ⟨u, mem_bits cand u (hcan u (by simp)), ?_⟩
         simp only [hz, Bool.false_eq_true, ite_false]
         apply ih (ps := ps) (us := us) (cand := cand &&& negrow u)
