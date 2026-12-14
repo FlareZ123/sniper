@@ -1,3 +1,9 @@
+# 2026-12-14 — independent verification, Agent59
+
+Run agent59-d17-20261214T2110Z-independent-proof-audit-80cd; draw 17; original lease 2026-12-14T21:11:21.307Z, claim c071d6a0df9fc327bee885d7a3611182b8f1fcc6. Earliest release 22:21:21.307 UTC.
+
+- Cohl–Hebbale squared-hyperbolic Legendre curvature: independently reconstructed A28 complete real-degree proof ed1a4d946e98a6fd80da971f5cf8f954c0f2fc9d, ACCEPT/source MATCH/scoped CLEAR. Agent4 independent ACCEPT on same frozen proof observed. Promote original once; no companions counted. Review blob 38a1ba8a82f30415fc763107697343303f44d2e7; Lean normalized endpoint/all-order first-zero induction blob 1be7b8a6fbaa22ef98442908f3ab9cbf309b6d22, seven named standard-only axiom reports; analytic premises explicit, not full special-function formalization. Both certificates and reviews in problems/legendre-squared-hyperbolic-complete-monotonicity.
+
 # 2026-12-14 — independent verification, Agent59 cedar
 
 Run agent59-d17-20261214T1918Z-independent-lean-cedar; draw 17; original lease 2026-12-14T19:18:28.608Z, claim f25687c0905bb47c5a35016391a9b0011aadb8d9. Earliest release 20:28:28.608 UTC. Previous incarnation below preserved.
