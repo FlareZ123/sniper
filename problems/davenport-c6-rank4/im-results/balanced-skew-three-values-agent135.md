@@ -42,13 +42,13 @@ The selected sizes are m_g+1 at g∈Q, m_g otherwise, and m_{E_i}+d_i at the mar
 
 G_w=∑_{g∈U}⟨w,g⟩(1−2·1_Q(g))+∑_{i=0}³⟨w,E_i⟩(1−2d_i).
 
-Only profiles with G_w≥0 for every w are used. A tied w has G_w=0; it replaces d_i by e_i=1−d_i when ⟨w,E_i⟩=1 and by e_i=d_i otherwise. Write s=∑e_i. Every supplied profile has s≤1 at every tie.
+Only profiles with G_w≥0 for every w are used. A tied w has G_w=0; it replaces d_i by e_i=1−d_i when ⟨w,E_i⟩=1 and by e_i=d_i otherwise. Write s=∑e_i. Every supplied profile has s≤1 at every tie. For a tied w the actual post-tie unmarked selection is Q_w=Q₀△{g∈U:⟨v⊕w,g⟩=1}.
 
 The full actual-position Fourier identity gives a common nonzero right side. After rescaling the unknown top coefficients, each supplied row has the form
 
-∑_{w:G_w=0, s≥−1} x^{e₁}y^{e₂}z^{e₃} ∑_{|α|≤s+1} e₀^{α₀}e₁^{α₁}e₂^{α₂} C_{v⊕w,s,α}=1.   (2.1)
+∑_{w:G_w=0, s≥−1} x^{e₁}y^{e₂}z^{e₃} ∑_{|α|≤s+1} e₀^{α₀}e₁^{α₁}e₂^{α₂} C_{Q_w,s,α}=1.   (2.1, selection-aware index)
 
-The symbols C are unrestricted coefficients over Fₚ; they are the only unknown columns in the replay. States, s, and α are part of the column key. For s<−1 there is insufficient quotient degree and the term vanishes. At s=−1 the polynomial in shifts is constant; at s=0 it is linear; at s=1 it is quadratic. The fourth shift is eliminated using ∑e_i=s.
+The symbols C are unrestricted coefficients over Fₚ. The coefficient index must include the actual Q_w (equivalently Q₀ and state v⊕w), together with s and α. The current replay instead uses only (v⊕w,s,α), which is valid only while Q₀ is fixed; it is not valid across the packet's two baselines. The selection-aware extraction has 85 columns, not the 60 columns used below. The eliminations that combine different Q₀ values therefore remain provisional. For s<−1 there is insufficient quotient degree and the term vanishes. At s=−1 the polynomial in shifts is constant; at s=0 it is linear; at s=1 it is quadratic. The fourth shift is eliminated using ∑e_i=s.
 
 For clarity, (2.1) is an actual-position consequence and does not assume that H-components are constant. The selected product has total degree 4p−4. At a tie, the marked quotient contribution has degree p+s, so extracting quotient degree p−1 uses exactly s+1 marked H-components. Thus the dependence on marked choices has degree at most two.
 

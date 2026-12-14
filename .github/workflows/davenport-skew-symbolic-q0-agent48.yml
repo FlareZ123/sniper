@@ -1,0 +1,21 @@
+name: Davenport skew four-distinct selection-aware symbolic reduction
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  symbolic-reduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild exact selection-aware Laurent matrix and eliminate monomial pivots
+        run: python3 problems/davenport-c6-rank4/sims/symbolic_skew_four_distinct_q0_agent48.py
+      - name: Preserve exact residual matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: skew-four-distinct-agent48-q0-symbolic-residual
+          path: problems/davenport-c6-rank4/im-results/skew-four-distinct-agent48-q0-symbolic.json
