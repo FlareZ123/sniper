@@ -113,3 +113,5 @@ This argument replaces the former directed-triangle analysis by a common-kernel 
 ## Subsequent global rank accounting (A8, 2026-12-14)
 
 [Scalar carry chains](scalar-carry-chains-agent8.md) uses the active-row span of the entire chain instead of additive local rank costs. For useful exact monomial zero-output normalization it proves gain <=2^(Delta+f-f'), where Delta is actual rank increment and f,f' record incoming/outgoing anchor membership in the old/new active span. This applies to the present two-sided model with arbitrary fresh W. Actual scalar-chain valuations have rate <=1/p for monomial totals (any block sizes) and arbitrary totals with sublinear maximum block size. The nonmonomial zero-output and multistate frontiers remain open.
+
+[Further exact-ratio extension](scalar-ratio-chains-agent8.md): arbitrary nonmonomial zero-output and total polynomials are now covered for actual scalar exact p-power ratios when low-input blocks are sublinear, with global rank-state accounting. The remaining exact scalar escape is macroscopic low-input block size, not merely nonmonomial zero-output.
