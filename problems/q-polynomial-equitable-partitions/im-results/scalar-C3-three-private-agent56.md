@@ -23,11 +23,14 @@ This is exactly the residue pattern to which the normalized-coatom argument of [
 
 For precision, the shifted A129 argument is as follows. On L_r only A,B occur; their nonconstant trace digits are divisible by 15. The adjacent Ramanujan-row identity and digit bound 16 force A-B=epsilon*15*R, where R=r^h and h>=1. On L_3 and L_5 the scalar cyclotomic normalization lemma (divide H(z)-BI by Phi_(p^e) before reducing modulo p) gives constant normalized unordered eigenvalue-pair residues at every lower p-rank. The individual binary digit bound 8 excludes the diagonal immediate-lower pairs AC and AA; the normalized lemma excludes BB at both p=3 and p=5; the trace bound excludes AB at p=3 and allows AB at p=5 only if R<=10, hence R=7 (the only prime power of a prime r>5 below 11), so r=7 and h=1. Writing C-B=epsilon*15*S, the 3-coatom scaled trace digits give |S|<=6. At L_3 the normalized residues of A,B,C after division by 3 are proportional to R,0,S. The first lower pair is BC or CC, while A occurs at a later rank; the normalized lemma forces R=S mod 3 and S!=0 mod 3. If R=S mod 5, the recurrence below gives m_s congruent to m_(s+1) modulo 5 for every s>=2 (3 is invertible modulo 5). Starting from m_(e+1)=0 and using |m_s|<=3 forces m_s=0 for all s>=2, so no later A occurrence is possible. Thus R!=S mod 5. At L_5, the normalized lemma now excludes BC and CC as the immediate lower pair; it must be AB. Since C occurs below, its normalized residue must be R or 0 mod 5, and R!=S forces S=0 mod 5. With |S|<=6, S!=0 and R=7 mod 3, this gives S=-5.
 
-The 3-primary trace recurrence is
+Let e be the 3-primary exponent, b_j the radial trace at 3-rank j, and a_i the corresponding spatial partial trace digits. Set
 
-    t_s-t_(s-1)=3^(s-1)*(m_s-m_(s+1)), |m_s|<=3,
+    t_s = epsilon*(b_(e-s)-2B)/15,
+    m_s = epsilon*a_s/5.
 
-where e is the 3-primary exponent and the terminal condition is m_(e+1)=0. At L_3 the first lower pair cannot be CC, since it would give t_1=2S=-10 while |m_1-m_2|<=6; hence it is BC and t_1=-5. Every later pair is AB or BC, so t_s is 7 or -5, and AB must occur. Every nonzero later step is therefore +/-12. For s>=3 the right side is divisible by 9, so no such step can occur; the required transition from -5 to 7 is at s=2. The tail recurrence gives m_3=0, and the s=2 equation is 12=3*m_2, so m_2=4, contradicting |m_2|<=3. Every step in A129 depends only on adjacent grade positions, so the index shift is valid for C3. No first-mask singleton condition beyond the three selected private coatoms is used in this residual argument.
+The 3-coatom congruence makes each m_s an integer; the four-anchor bound gives |m_s|<=3. We have t_0=0 and the terminal condition m_(e+1)=0, and the adjacent Ramanujan-row identity becomes
+
+    t_s-t_(s-1)=3^(s-1)*(m_s-m_(s+1)). At L_3 the first lower pair cannot be CC, since it would give t_1=2S=-10 while |m_1-m_2|<=6; hence it is BC and t_1=-5. Every later pair is AB or BC, so t_s is 7 or -5, and AB must occur. Every nonzero later step is therefore +/-12. For s>=3 the right side is divisible by 9, so no such step can occur; the required transition from -5 to 7 is at s=2. The tail recurrence gives m_3=0, and the s=2 equation is 12=3*m_2, so m_2=4, contradicting |m_2|<=3. Every step in A129 depends only on adjacent grade positions, so the index shift is valid for C3. No first-mask singleton condition beyond the three selected private coatoms is used in this residual argument.
 
 This excludes the only possible exceptional residue pattern and proves the theorem.
 
