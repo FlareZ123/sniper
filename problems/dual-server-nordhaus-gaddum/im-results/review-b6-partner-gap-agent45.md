@@ -23,32 +23,32 @@ That conclusion does not cover high vertices of degree at least (D+1=17) whose t
 
 ## Concrete repair candidate
 
-Keep the two vertices of (S) opposite, color (T\setminus S) independently fairly, and additionally color every vertex outside (T) independently red/blue with probability (p=1/20) each (white otherwise). Select all of (T), the at most two vertices of (E), the two references, the at most two trace-one exceptions, and every remaining deficient white vertex.
+Keep the two vertices of (S) opposite, color (T\\setminus S) independently fairly, and additionally color every vertex outside (T) independently red/blue with probability (p=1/16) each (white otherwise). Select all of (T), the at most two vertices of (E), the two references, the at most two trace-one exceptions, and every remaining deficient white vertex.
 
-The trace-one exceptions are at most two: the pair property forces a one-vertex trace to lie in (S); for each (s\in S), two distinct vertices with trace \(\{s\}\) would give disjoint pairs ((u,w),(v,w')) with common-neighborhood union \(\{s\}\), impossible when (b\ge6). Thus there are at most six fixed exceptions including (E,u,v).
+The trace-one exceptions are at most two: the pair property forces a one-vertex trace to lie in (S); for each (s\\in S), two distinct vertices with trace ({s}) would give disjoint pairs ((u,w),(v,w')) with common-neighborhood union ({s}), impossible when (b\\ge6). Thus there are at most six fixed exceptions including (E,u,v).
 
 For every nonexceptional vertex outside (T):
 - a low vertex with trace size two has trace (S) and is already served;
 - a trace of size at least three fails from (T) alone with probability at most (1/4), because (S) is oppositely colored and the other trace vertices are fair;
-- a high vertex with trace size two has at least (D+1-2=15) neighbors outside (T). Its two (T)-neighbors fail to show both colors with probability at most (1/2); if that happens, the outside random coloring supplies the missing color except with probability at most ((19/20)^{15}). Hence its total failure probability is at most
-  \[
-  \tfrac12(19/20)^{15}\le\tfrac14.
-  \]
+- a high vertex with trace size two has at least (D+1-2=15) outside-(T) neighbors. At most four of these can be fixed outside-(T) exceptions (the two vertices of (E) and the two trace-one exceptions); (u,v) are not adjacent to a vertex outside (T). If it is adjacent to both vertices of (E), color those two oppositely and it is already served. If it is adjacent to at most one, it has at least 14 random outside-(T) neighbors. In the worst case, at most one fixed exception neighbor shares its (T)-trace color, so at least 14 random vertices remain; a still more conservative bound allowing all four fixed exceptions is 11 random neighbors. Therefore its failure probability is at most
+  [
+  	frac12(15/16)^{11}le	frac14.
+  ]
 A trace of size zero is excluded by the pair property, and trace size one was placed among the at most two exceptions.
 
 Consequently the expected total number selected is bounded by
-\[
-a\le Fn+(1-F)|T|+6,\qquad
-F=2p+(1-2p)/4=13/40.
-\]
-Since (|T|\le L+D-2=25),
-\[
-a\le \frac{13}{40}n+\frac{27}{40}\,25+6.
-\]
-For (b=6) and every (n\ge161), this implies
-\[
-6a\le \frac{39}{20}n+\frac{549}{4}<3(n-1).
-\]
+[
+ale Fn+(1-F)|T|+6,qquad
+F=2p+(1-2p)/4=11/32.
+]
+Since (|T|le L+D-2=25),
+[
+ale rac{11}{32}n+rac{21}{32},25+6.
+]
+For (b=6) and every (nge161), this implies
+[
+6ale rac{33}{16}n+rac{2151}{16}<3(n-1).
+]
 The strict scalar inequalities are checked by `sims/Agent45B6PartnerRepair.lean` using Lean 4.36.0-rc2 / Std. The Lean file proves only the exact arithmetic, not the graph-theoretic case split.
 
 This repair appears sufficient to close the missing high-trace-two case without weakening the advertised n≥161 threshold, provided the author confirms the stated conditional coloring/repair argument. It should be integrated into the original b=6 proof and independently checked before any ACCEPT. The remainder of the A2 manuscript, exact finite certificate, and original-source priority still require their own gates.
