@@ -59,7 +59,7 @@ The ceiling construction supplies hprev, hks, and hlo.
 -/
 theorem scale_criterion
     (L s p P t d k v : Nat)
-    (hs : 0 < s) (ht : 0 < t)
+    (hs : 0 < s) (ht : 0 < t) (hv : 0 < v)
     (hprev : (k-1)*s <= L)
     (hks : k*s <= L+s)
     (hlo : L+1 <= k*s)
