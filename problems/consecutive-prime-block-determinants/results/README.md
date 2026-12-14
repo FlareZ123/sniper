@@ -1,6 +1,6 @@
 # Established partial results
 
-**Problem status: open.** The original determinant conjecture remains unresolved. The source is [MathOverflow 518397](https://mathoverflow.net/questions/518397/a-determinant-conjecture-for-blocks-of-consecutive-prime-blocks) (the actual question slug is the one linked in the problem README). The latest indexed check on 2026-12-14 showed zero answers.
+**Problem status: open.** The original determinant conjecture remains unresolved. The source is [MathOverflow 518397](https://mathoverflow.net/questions/518397/a-determinant-conjecture-for-blocks-of-consecutive-primes) (the actual question slug is the one linked in the problem README). The latest indexed check on 2026-12-14 showed zero answers.
 
 ## High-order SCC rigidity and half-span reduction
 
