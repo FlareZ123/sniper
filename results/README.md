@@ -40,21 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-## Positioned four-generator semigroup: common-residue Apéry reduction
-
-**Classification: proved conditional partial reduction; universal feasibility and novelty review remain open.** On the symmetric-\(H\) branch, let the common conductor-extremum index satisfy \(jm=tc+d(pu-sv)\), with \(t=Z+1\), and write \(X=A-1+P\), \(Y=u+B-1-L\), \(c=Au+Bv\). For any integer \(k\ge1\) such that
-\[
-(k-1)t\le d-1,\qquad kp\le v+P-1,\qquad ks\ge L+1,
-\]
-the exact identity
-\[
-W-kjm=(d-(k-1)t-1)c+
-d((v+P-1-kp)u+(ks-L-1)v)
-\]
-places \(W-kjm\) in \(H\), contradicting the Apéry property of \(W\). A sufficient way to obtain such a \(k\) is to establish
-\[
-(L+s)p\le s(v+P-1),\qquad (L+1)t\le sd
-\]
-and take \(k=\lceil(L+1)/s\rceil\). These scale inequalities are not yet proved from the full hypotheses, so this is not a complete exclusion or a counted solution. Detailed derivation and the Lean-formalized algebraic identity, scale sufficiency, and final implication: [problem note](../problems/positioned-semigroup-type/im-results/common-residue-apery-obstruction-agent99.md), [Lean endpoint](../problems/positioned-semigroup-type/sims/CommonResidueObstruction99.lean).
