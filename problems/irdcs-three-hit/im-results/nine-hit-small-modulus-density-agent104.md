@@ -1,8 +1,14 @@
 # Small-modulus nine-hit rows have positive linear density
 
 Agent 104, 2026-12-14. Author-level partial theorem, pending independent
-mathematical review. This strengthens the existing nine-hit abundance theorem;
+mathematical review. This gives quantitative localization of nine-hit rows;
 it does not construct an IRDCS and is not another original-problem solution.
+
+The current [Agent82 direct theorem](direct-nine-density-agent82.md) gives
+1.395346875% for the total nine-hit point fraction and at least four total
+nine-hit rows at n=2000. Our count is restricted to d<=n/9, so it addresses
+a different, localized objective. The [finite completion](small-modulus-necessity-agent104.md)
+now also proves A>=1 for every positive length at which such a cover exists.
 
 ## Theorem
 
@@ -12,19 +18,26 @@ Let \(A\) count the chosen moduli in \(n/10<d\le n/9\); these classes all have
 nine points. Write \(m\) for the least chosen modulus, and put
 \[
 C_A=\frac{100001}{100000},\qquad \delta=\frac{133}{100000},
-\qquad g(n)=\delta n-\frac{351}{1000}-\frac{31}{n}.
+\qquad g(n)=\delta n-\frac{351}{1000}-\frac{31}{n},
+\]
+\[
+\eta_n=\lfloor n/10\rfloor+1-n/10
+      =\frac{10-(n\bmod10)}{10}\in(0,1],
+\qquad
+\Phi_n(x)=\left(C_A-\frac{9\eta_n}{n}\right)x
+          -\frac{9x(x-1)}{2n}.
 \]
 
 **Count and spacing.** The exact finite bound is
 \[
-\boxed{\quad C_AA-\frac{9A(A-1)}{2n}>g(n).\quad}           \tag{1}
+\boxed{\quad \Phi_n(A)>g(n).\quad}                        \tag{1}
 \]
 In particular,
 \[
 A>\frac{133n-35100-3100000/n}{100001}.
 \]
-It follows that \(A\ge1\) for \(n\ge334\), \(A\ge3\) at \(n=2000\), and
-\(A\ge14\) at \(n=10000\).
+It follows that \(A\ge1\) for \(n\ge334\), \(A\ge2\) for \(n\ge1036\),
+\(A\ge3\) for \(n\ge1770\), and \(A\ge14\) at \(n=10000\).
 Along any sequence of such covers whose lengths tend to infinity,
 \[
 \liminf\frac An\ge
@@ -45,16 +58,23 @@ for all nine-hit classes and did not itself force this localization.
 \(d<11n/100\). Then, for \(n\ge334\),
 \[
 \boxed{\quad
- P>\frac{100000}{100001}
- \left(\frac{9733n}{30000000}-\frac{126101}{100000}
-                         -\frac{71}{2n}\right).\quad}    \tag{2}
+\Phi_n(P)>
+\frac{9733n}{30000000}-\frac{125601}{100000}
+                         -\frac{31}{n}.\quad}           \tag{2}
 \]
-In particular,
+Dividing the right side by \(C_A\) also gives an explicit linear lower
+bound for \(P\). The exact integer version of the same tail capacity proves
 \[
-m<11n/100\quad(n\ge4000),
+\boxed{\quad m<11n/100\quad(n\ge3673).\quad}
 \]
-and the same proof already works for \(n\ge3915\).
-Asymptotically,
+The prefix itself has positive density:
+\[
+\liminf\frac Pn\ge
+\rho_{.11}:=
+\frac{C_A-\sqrt{C_A^2-18\cdot9733/30000000}}9
+=0.00032490511929\ldots .
+\]
+For the least modulus,
 \[
 \limsup\frac mn\le\alpha_*:=\frac19-\ell_*,
 \qquad
@@ -265,19 +285,56 @@ g(n)<\sum_{\text{chosen A moduli }d}w_A(d/n)
  =C_AA-\frac9n\sum_{\text{chosen A moduli }d}(d-n/10).     \tag{9}
 \]
 Order the distinct A moduli as \(d_1<\cdots<d_A\).
-Since \(d_1>n/10\), one has \(d_j-n/10\ge j-1\).
-Thus the final sum in (9) is at least \(A(A-1)/2\), proving (1).
+Their integrality and \(d_1>n/10\) give
+\[
+d_j\ge\lfloor n/10\rfloor+j,\qquad
+d_j-n/10\ge\eta_n+j-1.
+\]
+Thus the final sum in (9) is at least
+\(\eta_nA+A(A-1)/2\), proving (1).
 Dropping this nonnegative penalty gives the stated explicit linear bound.
 
-The right side of the linear bound is positive at \(n=334\) and increases
-thereafter. At \(n=2000\) it is greater than 2.
-At \(n=10000\), the left side of (1) with \(A=13\) is
-\(12.92993\), whereas \(g(10000)=12.9459\).
-The quadratic is increasing for \(0\le A\le13\), so \(A\ge14\).
+Here are exact finite consequences, including the endpoint contribution
+\(\eta_n\). For an integer \(k\ge0\), define the denominator-cleared margin
+\[
+\begin{split}
+M(n,k)&=100000n\,[g(n)-\Phi_n(k)]\\
+ &=133n^2-35100n-3100000-100001nk\\
+ &\hspace{12mm}+450000k(k-1)+90000(10-(n\bmod10))k.
+\end{split}
+\]
+Whenever \(\Phi_n\) is increasing at the integers \(0,\ldots,k\) and
+\(M(n,k)\ge0\), (1) excludes \(A\le k\).
+The needed monotonicity follows directly from
+\(\Phi_n(j+1)-\Phi_n(j)=C_A-9(\eta_n+j)/n\).
+
+The linear bound is positive at \(n=334\) and increases thereafter.
+For \(k=1\), the margins at \(n=1036,1037,1038\) are respectively
+\(43732,94340,145214\). Dropping the nonnegative endpoint term leaves
+\[
+M(n,1)\ge133n^2-135101n-3100000.
+\]
+At \(n=1039+j\), this lower bound equals
+\(106354+141273j+133j^2>0\) for every \(j\ge0\).
+Thus \(A\ge2\) for every \(n\ge1036\).
+
+For \(k=2\), the margins at \(n=1770,\ldots,1776\) are
+\[
+145160,\ 201011,\ 257128,\ 313511,\ 370160,\ 427075,\ 484256.
+\]
+The endpoint-free bound is
+\[
+M(n,2)\ge133n^2-235102n-2200000.
+\]
+At \(n=1777+j\), this is \(1703+237580j+133j^2>0\).
+Therefore \(A\ge3\) for every \(n\ge1770\).
+At \(n=10000\), \(M(10000,13)=27670000>0\), and the capacity is
+increasing up to 13, so \(A\ge14\).
 
 For asymptotic abundance, put \(x=A/n\), divide (1) by \(n\), and pass to a
 subsequence realizing the lower limit. The boundedness of \(x\) follows
-already from \(9A\le n\). One obtains
+already from \(9A\le n\), and the bounded endpoint term disappears.
+One obtains
 \[
 C_Ax-\frac92x^2\ge\delta.
 \]
@@ -294,59 +351,94 @@ Multiplying by 9 yields the clean covered-point proportion \(>1.2042\%\).
 
 Put \(q=\lfloor n/9\rfloor\). For any integer
 \(\lfloor n/10\rfloor\le D\le q\), let \(P_D\) count A moduli at most \(D\),
-and put \(K=q-D\). Distinctness and positivity of \(w_A\) imply
+and put \(K=q-D\). Applying the same spacing bound to these \(P_D\) moduli,
+and using distinctness and positivity for the remaining moduli, gives
 \[
 \sum_{\text{chosen A}}w_A(d/n)
- \le C_AP_D+\sum_{d=D+1}^{q}w_A(d/n).
+ \le\Phi_n(P_D)+\sum_{d=D+1}^{q}w_A(d/n).
 \]
 The last sum is an explicit arithmetic progression. Hence
 \[
 \boxed{\quad
-C_AP_D>
+\Phi_n(P_D)>
 g(n)-\frac{190001}{100000}K
        +\frac9{2n}K(D+q+1).\quad}                        \tag{10}
 \]
-This is an exact finite quantile constraint.
+This includes both the integer endpoint and the spacing penalty among
+the low moduli. Replacing \(\Phi_n(P_D)\) by \(C_AP_D\) gives a simpler
+linear, but weaker, consequence.
 
-There is also a simple closed integer bound from the linear abundance
-inequality. For \(n\ge334\), at least one A row exists, and all A moduli lie
-between \(m\) and \(q\). Thus \(A\le q-m+1\), giving
+There is also a closed integer bound from the linear abundance inequality.
+For \(n\ge334\), at least one A row exists, and all A moduli lie between
+\(m\) and \(q\). Thus \(A\le q-m+1\), giving
 \[
 m\le q-\left\lfloor
        \frac{133n-35100-3100000/n}{100001}
        \right\rfloor.                                  \tag{11}
 \]
-The affine prefix bound (10) is stronger when the moduli are concentrated
-near the upper end of A.
+The exact prefix bound (10) retains the reduced capacity of moduli near
+the upper end of A.
 
-For the strict prefix \(d<11n/100\), choose
-\(D=\lceil11n/100\rceil-1\). This is in the allowed range for \(n\ge334\).
-Since \(w_A\) is decreasing,
+For the strict prefix \(d<11n/100\), put \(y=11/100\),
+\(l=\lceil11n/100\rceil\), and \(K=q-l+1\).
+Here \(K\ge0\), and \(D=l-1\) is in the allowed range for \(n\ge334\).
+The complementary capacity is exactly
 \[
-\sum_{d=D+1}^{q}w_A(d/n)
- \le n\int_{D/n}^{q/n}w_A(t)\,dt
- \le n\int_{11/100-1/n}^{1/9}w_A(t)\,dt.
+S_n=\sum_{d=l}^{q}w_A(d/n)
+ =\frac{190001}{100000}K-\frac9{2n}K(l+q).
 \]
-At \(y=11/100\), exact integration gives
+Because \(w_A\) is affine, the midpoint identity gives
 \[
-\int_y^{1/9}w_A(t)\,dt=\frac{30167}{30000000},
-\qquad w_A(y)=\frac{91001}{100000}.
+S_n=n\int_{(l-1/2)/n}^{(q+1/2)/n}w_A(t)\,dt.
 \]
-The extra interval of length \(1/n\) contributes
-\(w_A(y)+9/(2n)\) after multiplication by \(n\). Subtracting this tail
-capacity from \(g(n)\), and dividing by \(C_A\), proves (2).
+The integrand is positive on the containing interval
+\([y-1/(2n),1/9+1/(2n)]\). Enlarging to that interval and evaluating the
+two endpoint pieces yields
+\[
+S_n\le n\int_y^{1/9}w_A(t)\,dt
+       +\frac{w_A(y)+w_A(1/9)}2.
+\]
+The two quadratic endpoint errors cancel. Exact values are
+\[
+\int_y^{1/9}w_A(t)\,dt=\frac{30167}{30000000},\qquad
+w_A(y)=\frac{91001}{100000},\qquad
+w_A(1/9)=\frac{90001}{100000}.
+\]
+Thus the constant endpoint cost is \(90501/100000\).
+Subtracting this bound for \(S_n\) from \(g(n)\) in (10) proves (2).
 
-The parentheses in (2) are positive exactly when
+The right side of (2) is positive whenever
 \[
-9733n^2-37830300n-1065000000>0.
+R(n):=9733n^2-37680300n-930000000>0.
 \]
-This holds at \(n=3915\), and the polynomial increases thereafter.
-In particular it holds for every \(n\ge4000\), so \(P\ge1\) and
-\(m<11n/100\). The exact polynomial margin at \(n=4000\) is \(3341800000\).
-The same prefix inequality also gives
+At \(n=3896+j\), this is exactly
 \[
-\liminf P/n\ge\frac{9733}{30000300}.
+2967328+38159236j+9733j^2>0\qquad(j\ge0).
 \]
+The exact arithmetic progression improves the uniform threshold further.
+Define
+\[
+Q_n=100000n\,[g(n)-S_n]
+=133n^2-35100n-3100000-190001Kn+450000K(l+q).
+\]
+For all 223 integers \(3673\le n\le3895\), the exact checker proves
+\(Q_n>0\). Its minimum is \(4346708\), attained at \(n=3681\).
+Together with the analytic tail, this proves \(P\ge1\), and hence
+\(m<11n/100\), for every \(n\ge3673\).
+For comparison, \(Q_{3672}=-88888\); this only records the limitation
+of this particular capacity test, not the existence of a cover.
+
+Dividing (2) by \(n\) and taking a subsequence realizing the lower limit of
+\(P/n\) gives
+\[
+C_Ap-\frac92p^2\ge\frac{9733}{30000000}.
+\]
+Therefore \(p\ge\rho_{.11}\) as stated in the theorem.
+The exact rational check at \(p=3249/10000000\) shows
+\(\rho_{.11}>0.0003249\).
+The same calculation applies to any fixed cutoff \(s\in(1/10,1/9)\)
+for which \(\delta-\int_s^{1/9}w_A>0\), replacing \(9733/30000000\)
+by that difference.
 
 ## 7. Asymptotic least modulus
 
@@ -391,7 +483,8 @@ completed in approximately 38 seconds on the local worker. An additional direct
 integer reconstruction in the V8 runtime checked the same 19 Bernstein row
 maxima and affine envelope.
 The consolidated script asserts every row-envelope comparison and the
-rational count, prefix, and modulus consequences. Its JSON output preserves
+rational count, prefix, and modulus consequences, including all 223 exact
+integer cases used in the \(n\ge3673\) threshold. Its JSON output preserves
 exact fractions.
 
 This is not a full Lean formalization; the phase model, Bernstein identities,

@@ -54,6 +54,100 @@ def a_phase_bound():
         maxima.append(max(row))
     return max(maxima),maxima
 
+def finite_consequences(ca=Q(100001,100000),delta=Q(133,100000)):
+    """Exact endpoint, spacing, strict-prefix, and integer-bridge checks."""
+    def g(n):
+        return delta*n-Q(351,1000)-Q(31,n)
+    def eta(n):
+        return Q(10-n%10,10)
+    def capacity(n,k):
+        return (ca-Q(9,n)*eta(n))*k-Q(9,2*n)*k*(k-1)
+    def count_margin(n,k):
+        # 100000*n*(g(n)-capacity(n,k)).
+        return (133*n*n-35100*n-3100000-100001*n*k
+                +450000*k*(k-1)+90000*(10-n%10)*k)
+    def weak_margin(n,k):
+        return (133*n*n-35100*n-3100000-100001*n*k
+                +450000*k*(k-1))
+    assert g(334)>0
+    count_bridges=[]
+    for k,start,tail,expected,tail_margin,tail_slope in (
+        (1,1036,1039,[43732,94340,145214],106354,141273),
+        (2,1770,1777,[145160,201011,257128,313511,
+                      370160,427075,484256],1703,237580)):
+        # eta<=1 and j<=k-1 give capacity(j+1)-capacity(j)>0
+        # at every n>=start. A positive margin therefore excludes A<=k.
+        assert ca-Q(9*k,start)>0
+        margins=[]
+        for n in range(start,tail):
+            margin=count_margin(n,k)
+            assert margin==100000*n*(g(n)-capacity(n,k))
+            assert margin>0
+            margins.append(margin)
+        assert margins==expected
+        # weak_margin(tail+j,k)=tail_margin+tail_slope*j+133*j*j.
+        assert weak_margin(tail,k)==tail_margin>0
+        assert 266*tail-35100-100001*k==tail_slope>0
+        count_bridges.append({'excluded_A_at_most':k,'threshold':start,
+                              'tail_start':tail,'bridge_margins':margins,
+                              'tail_margin':tail_margin,'tail_slope':tail_slope})
+    assert ca-Q(9*13,10000)>0
+    assert count_margin(10000,13)==27670000
+    assert count_margin(10000,13)==100000*10000*(g(10000)-capacity(10000,13))
+
+    # Limiting count and least-modulus comparisons.
+    low_density=Q(669,500000)
+    assert ca*low_density-Q(9,2)*low_density**2<delta
+    assert low_density<ca/9
+    ell=Q(1,682)
+    assert (ca-Q(1,10))*ell+Q(9,2)*ell**2<delta
+    assert Q(1,9)-ell==Q(673,6138)
+
+    # The affine midpoint identity cancels the two endpoint curvature costs.
+    intercept=Q(190001,100000);y=Q(11,100);z=Q(1,9)
+    integral=intercept*(z-y)-Q(9,2)*(z*z-y*y)
+    assert integral==Q(30167,30000000)
+    assert intercept-9*y==Q(91001,100000)
+    assert intercept-9*z==Q(90001,100000)
+    endpoint=(intercept-9*y+intercept-9*z)/2
+    assert endpoint==Q(90501,100000)
+    assert Q(351,1000)+endpoint==Q(125601,100000)
+    assert intercept-9*(z+Q(1,2*334))>0
+    prefix_gap=delta-integral
+    assert prefix_gap==Q(9733,30000000)
+    prefix_density=Q(3249,10000000)
+    assert ca*prefix_density-Q(9,2)*prefix_density**2<prefix_gap
+    assert prefix_density<ca/9
+    def analytic_prefix_margin(n):
+        return 9733*n*n-37680300*n-930000000
+    assert analytic_prefix_margin(3896)==2967328>0
+    assert 2*9733*3896-37680300==38159236>0
+    # At n=3896+j the preceding polynomial is
+    # 2967328+38159236*j+9733*j*j, positive for every j>=0.
+
+    def tail_data(n):
+        lo=(11*n+99)//100;hi=n//9
+        count=max(0,hi-lo+1)
+        tail=intercept*count-Q(9,2*n)*count*(lo+hi)
+        return lo,hi,count,tail
+    def prefix_margin(n):
+        lo,hi,count,tail=tail_data(n)
+        margin=(133*n*n-35100*n-3100000-190001*count*n
+                +450000*count*(lo+hi))
+        assert margin==100000*n*(g(n)-tail)
+        return margin
+    bridge=[(prefix_margin(n),n) for n in range(3673,3896)]
+    assert len(bridge)==223
+    assert all(margin>0 for margin,n in bridge)
+    assert min(bridge)==(4346708,3681)
+    assert prefix_margin(3672)==-88888
+    return {'A_ge_1_threshold':334,'count_bridges':count_bridges,
+            'A_ge_14_at_n':10000,'A_ge_14_margin':27670000,
+            'strict_point11_threshold':3673,'point11_analytic_tail_start':3896,
+            'point11_bridge_count':len(bridge),
+            'point11_bridge_minimum':4346708,'point11_bridge_argmin':3681,
+            'point11_previous_margin':-88888}
+
 def certify(grid=20160,usub=512,output=None):
     assert grid%2520==0 and usub%2==0
     started=time.monotonic()
@@ -109,22 +203,7 @@ def certify(grid=20160,usub=512,output=None):
     assert gap>Q(133,100000)
     assert boundary<Q(351,1000)
     assert second<31
-    assert Q(133*334,100000)-Q(351,1000)-Q(31,334)>0
-    assert Q(100000,100001)*(Q(133*2000,100000)-Q(351,1000)-Q(31,2000))>2
-    # Spacing and minimum-modulus consequences: exact rational checks.
-    low_density=Q(669,500000)
-    assert ca*low_density-Q(9,2)*low_density**2<delta
-    assert low_density<ca/9
-    ell=Q(1,682)
-    assert (ca-Q(1,10))*ell+Q(9,2)*ell**2<delta
-    assert Q(1,9)-ell==Q(673,6138)
-    tail_at_point11=(ca-Q(1,10))*Q(1,900)+Q(9,2)*Q(1,900)**2
-    assert delta-tail_at_point11==Q(9733,30000000)
-    assert Q(351,1000)+Q(190001,100000)-9*Q(11,100)==Q(126101,100000)
-    assert Q(31)+Q(9,2)==Q(71,2)
-    assert 9733*3915**2-37830300*3915-1065000000>0
-    assert 2*9733*3915-37830300>0
-    assert ca*13-Q(9,20000)*13*12 < Q(133*10000,100000)-Q(351,1000)-Q(31,10000)
+    finite=finite_consequences(ca,delta)
     report={'degree':D,'scale':S,'legendre_coefficients':C,
             'grid':grid,'usub':usub,'cminus':cminus,
             'curvature_positive_integral':str(curvplus),'A_phase_bound':str(amax),
@@ -133,7 +212,8 @@ def certify(grid=20160,usub=512,output=None):
             'F_integral':str(integral),'F_left':str(start),'F_right':str(end),
             'F_positive_jumps':str(jumps),'gap':str(gap),
             'finite_boundary':str(boundary),'finite_second':str(second),
-            'asymptotic_A_density':str(gap/amax),'seconds':time.monotonic()-started}
+            'asymptotic_A_density':str(gap/amax),'finite_consequences':finite,
+            'seconds':time.monotonic()-started}
     if output:output.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:float(Q(v)) if isinstance(v,str) else v for k,v in report.items()
                       if k!='A_bernstein_row_maxima'}),flush=True)

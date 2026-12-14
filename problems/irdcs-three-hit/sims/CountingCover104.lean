@@ -435,16 +435,6 @@ theorem A_energy_spacing {n : Nat} {rs : List Row} (h : IsSystem n rs) :
   simp only [Int.mul_assoc, Int.mul_sub, Int.mul_add] at hh' ⊢
   omega
 
-#print axioms exact_weight_sum
-#print axioms modulus_budget
-#print axioms overlap_ledger
-#print axioms nine_hit_modulus_band
-#print axioms nine_hit_overlap_ledger
-#print axioms A_moduli_spacing
-#print axioms A_energy_spacing
-#print axioms B_moduli_capacity
-#print axioms B_moduli_capacity_linear
-#print axioms localized_A_ledger
 
 end OverlapCover104
 
@@ -466,7 +456,7 @@ theorem isum_filter_partition {α : Type} (xs : List α)
   | nil => simp
   | cons x xs ih =>
     cases hp : p x <;>
-      simp [hp, ih, Int.add_assoc, Int.add_left_comm, Int.add_comm]
+      simp [hp, ih, Int.add_assoc, Int.add_left_comm]
 
 /-- Every A-row has nine literal points, and the rows partition the interval. -/
 theorem A_point_capacity {n : Nat} {rs : List Row} (h : IsSystem n rs) :
@@ -480,10 +470,10 @@ theorem A_point_capacity {n : Nat} {rs : List Row} (h : IsSystem n rs) :
       intro r _
       rw [rowWeight, isum_const, Int.one_mul]
       cases ha : isA n r with
-      | false => simp [ha]
+      | false => simp
       | true =>
         have hk := (of_decide_eq_true ha).1
-        simp [ha, hk])
+        simp [hk])
   rw [isum_ite_const, he] at hh
   omega
 
@@ -559,7 +549,12 @@ theorem A_prefix_budget {n : Nat} {rs : List Row} (h : IsSystem n rs)
   have hout : isum ar (fun r => v r.d) ≤
       c * ((ar.filter p).length : Int) +
       isum (List.range' (D + 1) (n / 9 - D)) v := by
-    omega
+    calc
+      isum ar (fun r => v r.d) =
+          isum (ar.filter p) (fun r => v r.d) + isum tr (fun r => v r.d) := hs
+      _ ≤ c * ((ar.filter p).length : Int) +
+          isum (List.range' (D + 1) (n / 9 - D)) v :=
+        Int.add_le_add hprefix htail
   simpa only [ar, p] using hout
 
 /-- A strict lower bound on total A-capacity forces a count in every prefix. -/
@@ -613,11 +608,5 @@ theorem affine_A_spacing_ledger {n : Nat} {rs : List Row} (h : IsSystem n rs)
   dsimp only
   omega
 
-#print axioms A_point_capacity
-#print axioms A_minimum_capacity
-#print axioms A_minimum_bound
-#print axioms A_prefix_budget
-#print axioms A_prefix_forced_count
-#print axioms affine_A_spacing_ledger
 
 end OverlapCover104
