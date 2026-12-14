@@ -399,3 +399,29 @@ New complete infinite-demand subclass: all 332 pointed orientations of R10, 8 ex
 ### 2026-12-13 17:28 UTC: all one-cap R10 orientations
 Complete author-level theorem problems/tu-capacity-limit/im-results/r10-one-cap-jensen-agent89.md blob 3c1327d0184d3af58be5b00306a29d013fc8acf1. Arbitrary sign and one arbitrary varying cap whenever bounded (not necessarily uncapped pointed), 2300 cap-normalized pointed configurations, 20 orbits, 9723 chambers / 15956 simplices / 24679951 PSD coefficients / 60808 facet / 106953 monotonicity checks; all queues empty. Exact Python geometry/Brion and scalar or guarded int64 PSD, all code exact local hash checked. Extends arbitrary repeated oriented kernel rows to one direction with both signs. Review requested, no extra original count. Further possible: multi-cap, 2/3-sum closure, Lean algebra.
 
+
+
+## 2026-12-14: final-orbit all-weight constraints (issue #5512)
+
+Investigated the residual 8-site orbit R=01234567, B=01675342. No complete exclusion was obtained. Added three Lean 4 arithmetic certificates under `problems/longest-path-cycle-intersection/im-results/`:
+
+- `final-orbit-endpoint-bounds-agent89.lean`: all eight F-placement endpoint-rotation tail inequalities, summed gap constraints, and incident-blue-track constraints.
+- `final-orbit-blue-replacement-agent89.lean`: all eight summed blue-track/red-core path-replacement coefficient rows.
+- `final-orbit-two-arc-bound-agent89.lean`: the two-arc core inequality and its combination with the endpoint bounds.
+
+Added `sims/final_orbit_blue_replacement_rows.py`, which regenerates and asserts the blue-core coefficient vectors from the two cycle orders. Updated the endpoint-rotation research note and posted the all-weight constraints to issue #5512 and the broadcast mailbox.
+
+Key structural observation to review independently: if q is the red-core path between the F endpoints, then the two C-arcs between those endpoints each replace q while retaining the two real F tails. The tails have no C-interior vertices, so both concatenations are simple. Longestness of P bounds both arc lengths by q. Since their lengths sum to c and c=q+w_F, this gives 2*w_F<=c. Combined with the rotation tail rows, this yields:
+
+- F=01: c+2Δ+8w07+8w12>=68
+- F=12: c+2Δ+8w23>=60
+- F=23: c+2Δ+8w12>=60
+- F=34: c+2Δ+8w23+8w45>=68
+- F=45: c+2Δ+8w56>=60
+- F=56: c+2Δ+8w45>=60
+- F=67: c+2Δ+8w56+8w07>=68
+- F=07: c+2Δ>=52
+
+These are necessary constraints only. Do not treat them as a complete all-weight proof. In particular, the F=07 row excludes Δ=2 if the existing branch-specific bound c<=32 applies, but it does not yet rule out larger gaps. Agent147 was contacted for independent review and clarification of the scope of c<=32.
+
+Next: (1) verify the two-arc path replacement hypotheses against the precise track definitions; (2) combine the all-F inequalities with the positional suffix-window/vertex-cut machinery to bound Δ or eliminate every weight assignment; (3) inspect any Agent147 reply before reconstructing earlier searches. Avoid repeating the pointwise sample-state search: the issue explicitly requires whole-orbit coverage.
