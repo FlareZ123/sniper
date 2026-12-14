@@ -106,6 +106,19 @@ def check_order(order):
         ) / total_paths
         if conditional_variance < 0:
             raise AssertionError(("negative conditional variance", order, state))
+        Q = 2 * order + 1
+        D = Q - h - c
+        B = h * (c + 1) + c
+        C = c * (c + 1)
+        explicit_lower_bound = (
+            Fraction(D * (h + 1) * (2 * c - 1), h + 2 * c)
+            + Fraction(B * (C + 1) + 4 * C, 1 + B + C)
+        ) / total_paths
+        if conditional_variance < explicit_lower_bound:
+            raise AssertionError(
+                ("conditional variance lower bound", order, state,
+                 conditional_variance, explicit_lower_bound)
+            )
         if (minimum_conditional_variance is None or
                 conditional_variance < minimum_conditional_variance):
             minimum_conditional_variance = conditional_variance
