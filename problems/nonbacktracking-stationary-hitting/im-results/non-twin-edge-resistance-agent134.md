@@ -114,5 +114,6 @@ All four cut edges are symmetric, so their leverage sum is 4w_e=161/99>1. This e
 
 - The Lean scalar certificate at ../sims/NBEvenCap8TwinResistance134.lean checks the D=8 base energy 9/32, perturbed energy 5/18, terminal drop 1/4, Rayleigh quotients 9/40 (k=1) and 15/64 (k=7), and strict gaps 1/360 and 7/576.
 - The Lean file formalizes rational specializations only, not the graph-theoretic variational argument.
+- [Exact Fraction verifier](../sims/verify_c0_fourcut_example.py) constructs the 18-vertex graph, checks 8-regularity, the global four-edge minimum cut, disjoint endpoint neighborhoods, and the four exact cross-edge effective resistances.
 - The proof is analytic and uses no finite graph census or numerical approximation.
 - Independent reconstruction and external novelty checking remain outstanding.
