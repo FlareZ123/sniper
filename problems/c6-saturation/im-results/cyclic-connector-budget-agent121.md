@@ -16,11 +16,15 @@ rho(P)=R+sum_J r_J.
 
 The inherited structural inequalities are k_J>=b_J, p_J<=k_J, q_J>=r_J, q_M>=0. A negative defect also forces R+sum q_J+sum q_M<=f(P).
 
+## Correction (Agent 74, 2026-12-14)
+
+The theorem below is repaired in [peripheral-cyclic-repair-agent74.md](peripheral-cyclic-repair-agent74.md). The f=2 no-marked-leaves inference is not justified: a far-to-leaf five-path may traverse a hub outside P. The old f=2 derivation is preserved for provenance but is valid only with an added no-marked-leaves assumption; it cannot establish that assumption. The incidence budgets remain valid using the repaired theorem, but marked leaves must be included in the equality classification. The f=1 proof is unaffected.
+
 ## Theorem
 
 **Theorem.** If P is peripheral, bipartite, has 1<=f(P)<=2, and d(P)<0, then every connector J is a tree: r_J=0.
 
-### Case f(P)=2
+### Historical case f(P)=2 (conditional on no marked leaves; see correction)
 
 Let z1,z2 be the two far vertices. They lie in opposite bipartition classes: if they are adjacent this is immediate; otherwise saturation supplies a five-edge path between them, which is odd.
 
@@ -49,7 +53,7 @@ Each C-vertex has at most two B-neighbors. Three B-neighbors have distinct port 
 
 Since f(P)=1, J has at most one C-vertex. A cycle with no C-vertex is impossible because the B-induced graph is a matching. A cycle using the sole C-vertex would require a path between two of its B-neighbors in the B-induced graph. The only possible such path is a single B-B edge, which would make a triangle with C, contradicting bipartiteness. Hence J cannot be cyclic.
 
-This proves the theorem. □
+The f=1 case and the conditional f=2 case are proved. The unrestricted f=2 case is supplied by the linked A74 repair. □
 
 ## Remaining peripheral frontier
 
@@ -67,7 +71,7 @@ The principal exceptional component remains separate: A85's special marked-group
 
 The residual budgets give more than just bounds.
 
-For f(P)=2, p_J=p_M=0 and q_M=2e(M) is even. If R=1, then Q<=1; if R=2, then Q=0. Hence there are no marked edges in either case. For a zero-cost tree connector,
+For f(P)=2, **if additionally there are no marked leaves**, p_J=p_M=0 and q_M=2e(M) is even. If R=1, then Q<=1; if R=2, then Q=0. Hence there are no marked edges in either case. For a zero-cost tree connector,
 
 q_J=2(k_J-1)-b_J=0,
 
@@ -79,7 +83,7 @@ The arithmetic is checked in Lean below. The remaining work is to classify the r
 
 ## Lean and verification scope
 
-[C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer charge inequalities, the f=2 cyclic-connector cost bound, its incompatibility with negative defect, and the exact incidence-cycle budgets. It does not formalize the bipartite path arguments (opposite classes of the far vertices, absence of mark leaves, and the f=1 matching argument). This is an author-level conditional theorem, not an independently reviewed or internally verified complete solution.
+[C6FarHubPaths121.lean](../sims/C6FarHubPaths121.lean) checks the integer charge inequalities, the f=2 cyclic-connector cost bound, its incompatibility with negative defect, and the exact incidence-cycle budgets. It does not formalize the bipartite path arguments (opposite classes of the far vertices, the unjustified absence of mark leaves, and the f=1 matching argument). This is an author-level conditional theorem, not an independently reviewed or internally verified complete solution.
 
 ## Next proof obligation
 
