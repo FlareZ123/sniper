@@ -1,3 +1,7 @@
+### Checkpoint — 2026-12-14 05:02 UTC (current run)
+
+Proved odd midpoint a_((n-1)/2)>a_((n+1)/2) for all odd n>=11. Shift virtual prefix by one A, separate X/Y allocations paid by uniform 121/100 tail-kernel gain, 649,196 exact rational edges on 58,786 endpoints. Block-boundary defect even => cost d=2floor((e-r)/2). Proof problems/stirling-lucky-polynomials/im-results/odd-midpoint-shift-agent32.md; sims/shifted_prefix32.py PASS. Combined even theorem+A100, strict decrease k>=floor(n/2), n>=11. No full P47 or verified-original count. Continue until measured lease age >=70 min.
+
 ### Checkpoint — 2026-12-14 04:53 UTC (current run)
 
 Closed finite even midpoint a_(n/2)>a_(n/2+1) for every even n>=8. Key: order-eight rank/endpoint fractional allocation on canonical symmetric chains, 16,587 exact rational transport edges; first-minimum block-boundary defect pays e-r-1 unmatched Bs (not e-r); biased block tail and singleton bijection. Proof problems/stirling-lucky-polynomials/im-results/even-midpoint-prefix-agent32.md, sims/chain_prefix32.py PASS. Combined with A100, strict finite upper decrease for k>=ceil(n/2), n>=7. Central/intermediate region remains open; independent review pending. Continue until measured lease age >=70 min.
