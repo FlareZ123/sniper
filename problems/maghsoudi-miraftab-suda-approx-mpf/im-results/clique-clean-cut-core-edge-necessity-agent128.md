@@ -143,3 +143,29 @@ Finally n = m+t ≤ 2t−1. For the actual dirty set, t ≤ 2e because every err
 ### Verification boundary for the two statements
 
 The earlier core-edge-necessity obstruction now has a strict Lean certificate in `CliqueBipartiteObstruction128.lean`, endpoint `pure_bipartite_has_error_incident_to_side`. Its proof applies to symmetric integral factors, derives an actual incident error, and uses only `propext` and `Quot.sound` in its axiom audit. The size estimate (7)–(8) in this section has been analytically checked within Agent128; this note does not claim that the earlier certificate already formalizes this additional rank argument. Exact standalone pins for any subsequently supplied certificate belong in its separate verification report.
+
+## Generalized corollary: isolated vertices of the induced clean factor
+
+The size argument also applies when only some clean vertices are isolated in the induced factor. Assume T is nonempty and let
+
+\[
+Z_B=\{u\in U:B_{uv}=0\text{ for every }v\in U\}.
+\]
+
+Then
+
+\[
+\boxed{|Z_B|\le |T|-1.}
+\]
+
+For the actual dirty set this gives |Z_B| ≤ 2e−1. The same assertion holds for Z_C, defined with C in place of B.
+
+To prove it, put z = |Z_B|, R = B[Z_B,T], and S = C[Z_B,T]. The condition B[Z_B,U] = 0 removes every intermediate vertex in U from the relevant product entries. Correctness of the clean rows therefore gives exactly
+
+\[
+RS^\top=J_z-I_z,\qquad RC_T=J_{z,t}.
+\]
+
+If z ≥ 2, the preceding rank argument applies verbatim and yields z ≤ t−1. If z = 1, the second equation forces nonzero C_T, whose zero diagonal requires t ≥ 2. If z = 0, the conclusion follows from t ≥ 1. Thus edges of B among the remaining clean vertices do not affect this size obstruction. Taking Z_B = U recovers the earlier independent-clean-side bound.
+
+This generalized size corollary has the same analytic verification status as the preceding rank proof. It does not broaden the hypotheses of the separately formalized core-edge-necessity theorem.
