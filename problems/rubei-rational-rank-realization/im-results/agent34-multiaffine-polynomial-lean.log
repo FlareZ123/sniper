@@ -1,0 +1,20 @@
+Command: env LEAN_PATH=/workspace/scratch/a84a42fd598c/research/rubei lean-runtime/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true research/rubei/Agent34MultiaffinePolynomial.lean
+Exit status: 0
+'Agent34MultiaffinePolynomial.zero_dimensional_eval' does not depend on any axioms
+'Agent34MultiaffinePolynomial.multiaffine_linear_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34MultiaffinePolynomial.eval_multiaffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34MultiaffinePolynomial.eval_map_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34MultiaffinePolynomial.embedding_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34MultiaffinePolynomial.rational_polynomial_zeros_dense_in_boxes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Agent34MultiaffinePolynomial.zero_dimensional_rational_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Agent34MultiaffinePolynomial.rational_polynomial_zeros_dense_in_boxes {K : Type} [Lean.Grind.Field K] [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (e : Agent34Multiaffine.RationalEmbedding K)
+  (hdense : Agent34Multiaffine.DenseRationals e) (n : Nat) (p : Agent34MultiaffinePolynomial.CoeffTree n)
+  (x : Agent34Multiaffine.Point K n) (hz : Agent34MultiaffinePolynomial.eval e.map n p x = 0)
+  (lo hi : Agent34Multiaffine.Point K n) (hx : Agent34Multiaffine.StrictBox n lo hi x) :
+  ∃ q,
+    Agent34Multiaffine.StrictBox n lo hi (Agent34Multiaffine.mapPoint e.map n q) ∧
+      Agent34MultiaffinePolynomial.evalRat n p q = 0 ∧
+        Agent34MultiaffinePolynomial.eval e.map n p (Agent34Multiaffine.mapPoint e.map n q) = 0
