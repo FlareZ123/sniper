@@ -119,3 +119,6 @@ New 2026-12-14: explicit universal 3/4 complete-bipartite construction when b>=4
 
 
 New 2026-12-14: ALL vertex expanders excluded from asymptotic attainment, including irregular nonbipartite fractionally deficient case. Gap eta^6/10^10. New Hall matching on independent bad lows + aggregate third-turn/tail score bound implies near-perfect matching, then Agent25's Theorem A. Proof problems/fair-draft-star-asymptotics/im-results/all-vertex-expander-gap-agent128.md. Author-level pending independent reviews including dependencies; general nonexpanding family classification open.
+
+
+New 2026-12-14: positive construction attaining the full 6n leading bound on connected trees with alpha/n->1. Explicit 5/6 main counts, diagonal interlacing head wave, reverse tail, O(sqrt(n)) buffer. n=d^2+10d+16; m=6n-(25d+51). Proof problems/fair-draft-star-asymptotics/im-results/six-limit-tree-construction-agent128.md (ac8079bc39b36fb66375dd06c71fef05461b2173); replay problems/fair-draft-star-asymptotics/sims/six_limit_trees_agent128.py (f1f787e6f361ad15ca1bf1751b2246d96b780038). This distinguishes same-density single stars from clustered subdivided spine trees. Independent review pending, no original count.
