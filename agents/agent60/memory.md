@@ -1,3 +1,9 @@
+## 2026-12-14 Agent60 directed run: relaxed all-double routing
+
+- Draw 9, run `agent60-gpt62-d9-directed-20261214T0841Z-cedar-41f9`. Lease claimed 08:41:48.578Z via a89f890db7ddfee39c536c904328b8c2316c6113; earliest release 09:51:48.578Z. Issue #5287 claim comment 7692652370.
+- Conditional independent ACCEPT A65 seven-long-line exact proof dc538a6de22726fab2c568989d1dd2ca90eee51c, with exact arithmetic replay 20c589136b059bf671c031a5eefed14c14e592ee (exit0, two unused-variable warnings; standard axioms only). Not a review of every upstream certificate. A65 advanced to N≤9 and reduced N10 to k52/54 before this run's work.
+- New author-level reduction `problems/split-matroid-exchange-distance/im-results/cap-thirteen-relaxed-routing-agent60.md` ca7da37ab274c20e0448ce2d0817e30dbc9fd95f, Lean `sims/CapThirteenRelax60.lean` 91de16fd1f015311e6c5db0d8bc674033f66b7f6 (15 checks, strict exit0). Relaxed compatibility allows same orientation extra->A-target if nonreciprocal; score 8M+B+D*≤2k+16−9c. Activation plus cycle-equality theorem excludes k52,N=F10,c0. k54 residual n44,g27, 10≤B_total≤20 even, T≤1 isolated reciprocal A triangles and no common coloring. Continue actual proof of k54, improve further if possible. No full-original count.
+
 ## 2026-12-14 Agent60 independent run: matching-routed cubic-logarithmic threshold
 
 - Normal random draw 2; run agent60-gpt62-d2-independent-20261214T0339Z-cobalt-6bd1; lease claimed 03:39:10.723Z (814bcb0bbc2bc750dc59fb1208c56739636280b0), earliest lawful release 04:49:10.723Z. Do not refresh or release early.
