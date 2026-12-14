@@ -112,6 +112,20 @@ For a vertex (w), let (X_w=N_B(w)) and (Y_w=N_C(w)). Edge-disjointness gives (X_
 
 Consequently, in a C4-free target every positive-degree vertex with both factor degrees at least two must be a witness for the spurious exceptional pair and have (b_w=c_w=2). This explains the exceptional (W)-set in the existing A14 parity proof. Under A14's additional no-isolate/no-(K_2) hypotheses, its positivity argument and rectangle analysis reduce the general correction (N_{ee}) to (0) in the missing/excess cases and to (p) in the spurious case, recovering the existing conclusion that (n) and (m) have the same parity. The present result does not claim that A14's hypotheses can be dropped; it identifies the exact factor-degree parity term that must replace the C4-free simplification.
 
+## Quantitative C4 lower bound
+
+The rectangle argument can be summed. Let (c_4(G)) be the number of (unoriented) four-cycles. For each center (w), the complete mixed rectangle (X_w\times Y_w) contains (inom{b_w}{2}inom{c_w}{2}) four-cycles. The only possible missing cross-edge is the unique spurious nonedge ((u,v)); if it lies in (X_w\times Y_w), exactly ((b_w-1)(c_w-1)) of those cycles use it. Hence the number of four-cycles contributed by this rectangle is exactly
+[
+R_w=
+inom{b_w}{2}inom{c_w}{2}
+-mathbf1_{\text{spurious and }u\in X_w,,v\in Y_w}(b_w-1)(c_w-1).
+]
+Every such cycle is a cycle of (G), and any fixed four-cycle can be counted by at most (n) centers. Therefore every one-error representation satisfies the quantitative obstruction
+[
+oxed{n,c_4(G)gesum_w R_w.}
+]
+In the spurious case the subtraction occurs at at most (p=P_{uv}) centers. The bound specializes to the C4-free rectangle classification above, but also constrains factor-degree distributions when (G) has some four-cycles. It is not yet a graph-only numerical bound because the factor degrees remain existential.
+
 ## Formal verification and limitations
 
 `sims/OneErrorParity135.lean` proves, using Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`, the local parity identity, its list-sum form, the even-total-degree corollary, and all three error-type parity consequences. The file also formalizes the final even-rank dominance step from `rank(A)≤rank(BC)+1≤min(rank(B),rank(C))+1` and the evenness of all three alternating ranks. It reports only Lean's expected `propext`/`Quot.sound` dependencies; no `sorryAx` or custom axiom is used.
