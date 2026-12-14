@@ -492,3 +492,8 @@ Also retained: exact carry drift (q^{j-1}(1-q)^{k-j}(3q-2)), binomial-profile ob
 ### Additional route: descending-length permutation matching
 
 The consolidated note now includes a greedy large-orbit lemma. Process source words by decreasing length. A previously placed longer output forbids at most its single length-k prefix; same-length outputs forbid only themselves. For a rank-A class with multiplicity (c_A), if (inom{k}{A}>N_{\ge k}+c_A-1) (where (N_{\ge k}) counts already placed outputs), all source words in that class can be assigned distinct Parikh-preserving permutations. Hence any class with orbit size (>(C+1)n) is automatically handled under a provisional (Cn) output budget. The remaining proof is concentrated on small permutation orbits (inom{k}{A}=O(n)); away from extreme slopes these force (k=O(\log n)), while extreme slopes may be handled by one-minority/dual methods. This is a sufficient greedy lemma, not yet a full linear construction.
+
+
+### Rigorous large-orbit special case
+
+The note now proves: if every source word (w) has permutation-orbit size (inom{|w|}{A(w)}\ge n=|C|), then a prefix code with exactly n words and the same full Parikh multiset exists, even without UD. Greedy proof: process in decreasing length; each already placed longer word forbids at most its one length-k prefix, and same-length outputs forbid only themselves. At most n−1 candidates are forbidden, so an orbit of size at least n always has a free permutation. This isolates the unresolved work to small permutation orbits.
