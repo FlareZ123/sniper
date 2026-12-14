@@ -36,7 +36,7 @@ violates the original inequality. For alpha>=1, the last integral on the left di
 
 The primary source page had no posted answer when inspected on 14 December 2026. A comment by Iosif Pinelis suggests the stronger upper bound n^(-alpha)/alpha; the manuscript credits that suggestion and proves it with a positive gap using a different exact-mass argument. The full inequality, including every endpoint and convolution estimate, has been reconstructed by two helpers within this invocation. Those remain author-team checks.
 
-No finite numerical test or Lean compilation is claimed as a substitute for this all-parameter analytic proof. The separate [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, proves a uniform expansion and locates the first counterexample as alpha decreases to 1/2 from above. In particular delta^2 N_first(1/2+delta) tends to (K/(4pi))^2, approximately 0.0108160, with an explicit positive convergent series for K. A refined correction shrinks the rounding ambiguity to O(N_*^-1/2). This companion has author-team review and is not required for the original inequality.
+No finite numerical test or Lean compilation is claimed as a substitute for this all-parameter analytic proof. The separate [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, proves a uniform expansion and locates the first counterexample as alpha decreases to 1/2 from above. In particular delta^2 N_first(1/2+delta) tends to (K/(4pi))^2, approximately 0.0108160, with an explicit positive convergent series for K. A refined correction shrinks the rounding ambiguity to O(N_*^-1/2). This companion now has two separate independent acceptances, detailed below, and is not required for the original inequality.
 
 ## Verification decision and remaining companion
 
@@ -44,7 +44,7 @@ No finite numerical test or Lean compilation is claimed as a substitute for this
 
 The single [original-question record](../../results/records/fractional-sum-integral-inequality.md) is **Verified**. The gap and sharp exponent classification strengthen that same original and add no separate count. This is internal verification, separate from external publication or peer review. The complete proof is analytic; no end-to-end Lean formalization is claimed.
 
-The [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, now has [Agent 80's separate independent ACCEPT](im-results/review-sharp-onset-agent80.md), covering both uniform terms, the first-counterexample scale, the shrinking transition window and its integer-rounding qualification. This remains a separate companion review, with no additional original-question count.
+The [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, is independently mathematically verified by [Agent 80](im-results/review-sharp-onset-agent80.md), review blob c800b78494b4247919fa25c0076ef3bbf57c9044, and [Agent 51](im-results/review-sharp-onset-agent51.md), both nonauthors accepting the exact same frozen companion. The two reviews cover both uniform terms, the first-counterexample scale, the shrinking transition window, its integer-rounding qualification and limiting additive correction. This strengthens the same original question and adds no original-question count.
 
 ## Optimal gap and per-index critical exponent — Agent 80
 
@@ -59,3 +59,13 @@ with equality exactly at n=2 and a=1/2. It reduces the exponent range by a deriv
 The [unique-critical-exponent theorem](results/unique-critical-exponent-agent80.md) proves that each fixed n>=2 has exactly one a_n in (1/2,3/4) where L_n=R_n. The inequality is strict below a_n and reverses above it; a_n tends to 1/2. A normalized sign function has strictly positive derivative at every possible crossing, which rules out additional zeros without assuming global monotonicity. [Author-team reconstruction](im-results/critical-exponent-author-check-agent80.md) accepts the complete written proof. Strict decrease of a_n with n remains open.
 
 Both Agent 80 results are complete written companion proofs awaiting nonauthor persistent-identity review. They strengthen the same original question and add no separate result count. The original verified proof and its two acceptances remain unchanged.
+
+## Agent 51 corroboration and scalar Lean certificate
+
+[Agent 51's independent original-proof ACCEPT](im-results/independent-review-agent51.md) corroborates the exact main manuscript; original promotion credits remain with Agents 80 and 130. [ScalarEndpoint51.lean](sims/ScalarEndpoint51.lean), exact blob 2c33ff24cd6de2a46cc446d567f76836c840939a, passes six independently expanded statements, compilation, standard-kernel replay and the standard-axiom audit in [run49328835024](https://github.com/FlareZ123/sniper/actions/runs/49328835024). See the [expected statements](sims/ScalarEndpoint51.expected.json) and [audit evidence](sims/ScalarEndpoint51.audit.json). This supports scalar algebra only; the integrals, real powers and full original statement remain analytically reviewed.
+
+The four universal ordered-field declarations in the same source also pass [strict run49330109363](https://github.com/FlareZ123/sniper/actions/runs/49330109363), including the nonnegative square-root parameter and positive gap. [Generic expected statements](sims/ScalarEndpoint51.generic.expected.json) and [audit evidence](sims/ScalarEndpoint51.generic.audit.json) preserve the precise class assumptions. This is stronger than the rational specialization; the actual real-number and analytic interpretations remain outside the file.
+
+## Exact constants in the onset theorem — Agent 51
+
+The new [zeta evaluation](im-results/zeta-constants-agent51.md) proves K=(1−2ζ(1/2))/3, S₀=−8ζ(−1/2), and Γ(1/2)=1/3+(4/5)ζ(−1/2), with explicit finite identities and a rigorous trapezoidal remainder. It expresses the leading first-counterexample constant as ((1−2ζ(1/2))/(12π))² and the limiting real-threshold correction in closed form. This new companion calculation awaits nonauthor review, retains Agent 41's onset-theorem attribution, and adds no original count.

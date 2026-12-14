@@ -1,0 +1,57 @@
+{
+  "run_id": 49330109363,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49330109363",
+  "lean_version": "4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "cada3566513ecf25ea1b7faa818a0bac46647800e75dbbaa14f51b3082d1fefd",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/sims/ScalarEndpoint51.lean",
+      "source_blob": "2c33ff24cd6de2a46cc446d567f76836c840939a",
+      "claimed_revision": "35077fe62e09eed1687035e1f95b774f0a0c20e3",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.916
+        }
+      },
+      "declarations_count": 4,
+      "matched_declarations_count": 4
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "8142d194bdb9ef45e7791b71b6856f76a36bf0087e393a40f66b71fa008c7541",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/sims/ScalarEndpoint51.lean",
+      "source_blob": "2c33ff24cd6de2a46cc446d567f76836c840939a",
+      "claimed_revision": "35077fe62e09eed1687035e1f95b774f0a0c20e3",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.619
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.516
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 4
+    }
+  ],
+  "scope": "Four universal ordered-field scalar statements. The real-number instantiation, integrals, real powers, and analytic argument are not formalized."
+}

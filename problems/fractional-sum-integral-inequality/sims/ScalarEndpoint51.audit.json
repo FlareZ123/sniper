@@ -1,0 +1,57 @@
+{
+  "run_id": 49328835024,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49328835024",
+  "lean_version": "4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "fa50da3862a0c2de815f65751e63926576bfa40902bc689b8efae3787a81c052",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/sims/ScalarEndpoint51.lean",
+      "source_blob": "2c33ff24cd6de2a46cc446d567f76836c840939a",
+      "claimed_revision": "35077fe62e09eed1687035e1f95b774f0a0c20e3",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.016
+        }
+      },
+      "declarations_count": 6,
+      "matched_declarations_count": 6
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "537b961a9bc316270a05c1d8e5a5f2246e926c8117c71ab4adcf0747e22d368d",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/sims/ScalarEndpoint51.lean",
+      "source_blob": "2c33ff24cd6de2a46cc446d567f76836c840939a",
+      "claimed_revision": "35077fe62e09eed1687035e1f95b774f0a0c20e3",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.615
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.566
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 6
+    }
+  ],
+  "scope": "Scalar field lemma and six expanded rational/constant statements; no integral or real-power formalization."
+}

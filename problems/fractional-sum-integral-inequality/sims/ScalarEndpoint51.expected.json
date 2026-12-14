@@ -1,0 +1,9 @@
+{
+  "ScalarEndpoint51.scalar_lower_bound_rat": "∀ (a c : Rat), 0 < a → a ≤ (1 : Rat) / 2 → c ≤ (34 : Rat) / 9 → (1 : Rat) / 18 ≤ (1 - a) / a - c * a ^ (2 : Nat)",
+  "ScalarEndpoint51.square_gap": "(17 : Nat) ^ 2 = 2 * 12 ^ 2 + 1",
+  "ScalarEndpoint51.sqrt_upper_squared": "(2 : Rat) < ((17 : Rat) / 12) ^ (2 : Nat)",
+  "ScalarEndpoint51.coefficient_endpoint": "((8 : Rat) / 3) * ((17 : Rat) / 12) = (34 : Rat) / 9",
+  "ScalarEndpoint51.endpoint_margin": "(1 - (1 : Rat) / 2) / ((1 : Rat) / 2) - ((34 : Rat) / 9) * ((1 : Rat) / 2) ^ (2 : Nat) = (1 : Rat) / 18",
+  "ScalarEndpoint51.margin_positive": "(0 : Rat) < (1 : Rat) / 18"
+}
+
