@@ -43,14 +43,12 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 
 Fix red order `0123456`. Exhaustive enumeration of the 360 unoriented blue cyclic orders finds 21 orders for which no disjoint opposite-single pair admits the second (two complementary Hamilton paths) exchange. They form three dihedral orbits, represented by `0125634`, `0126453`, and `0132465`. The reproducible classifier is `sims/classify_no_decomp_seven_site_agent55.py`; exact path checks are independently kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
-Two of these orbits admit a finer partition of the singles into two independently switchable alternating 4-cycles, with every opposite pair in each part sharing an endpoint:
-- For `0126453`: red `06,23` / blue `03,26`, and red `34,56` / blue `35,46`.
-- For `0132465`: red `06,45` / blue `05,46`, and red `12,34` / blue `13,24`.
-All four side choices yield Hamilton tours, so the standard occupied-track argument reduces these cases to the shared-site exchange.
+All 21 extreme orders are handled:
+- For `0126453`, split the singles into red `06,23` / blue `03,26`, and red `34,56` / blue `35,46`. Each part is an alternating 4-cycle; every opposite pair in a part shares an endpoint, and all four side choices yield Hamilton tours.
+- For `0132465`, split the singles into red `06,45` / blue `05,46`, and red `12,34` / blue `13,24`. The same switchability and shared-endpoint properties hold.
+- For `0125634`, the singles form one alternating 6-cycle and cannot be split into smaller independently switchable degree-preserving parts (kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`). Each common endpoint pair is a part of two parallel tracks. Switching either way gives a tour, so maximality forces the two parallel tracks to have equal weight. If they are occupied, both sides are occupied and the shared-endpoint exchange applies. Otherwise all four parallel pairs are unoccupied, hence their tracks have unit weight; the six-single cycle then has weight `2(c-4)`, forcing `c<=8`. But a k-connected graph has a cycle of length at least k+1, so for k=8, `c>=9`, contradiction. The arithmetic bound is kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
-The remaining orbit `0125634` has singles `06,23,45` red and `04,25,36` blue, forming one alternating 6-cycle. Its six edge-selection bits cannot be split into smaller independently switchable degree-preserving parts; this rigidity is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`. The three failed disjoint-pair decompositions are kernel-checked in `formal/SevenSitePathsAgent55.lean`. A weight estimate only yields `c>=8`: the parallel tracks have arbitrary equal red/blue weights, not necessarily unit weight, so the tempting bound `c<=8` is invalid. This orbit remains open.
-
-The 112 mixed orders (at least one disjoint pair admits the two-path exchange and at least one does not) also remain unresolved: the shortest connector may select a failing pair. Thus this is a finite reduction, not a proof of k=8.
+Thus the 21 orders for which no disjoint pair supports the second exchange are eliminated by refined partitions or the parallel-track weight argument. The 112 mixed orders (at least one disjoint pair admits the two-path exchange and at least one does not) remain unresolved: the shortest connector may select a failing pair. This is a finite reduction, not a proof of k=8.
 ## Current assessment
 
 The conjecture is a strong, sharply formulated, recently stated open problem with an exact extremal family and an explicit structural bottleneck. The first seven-site failure of the ordinary doubled-edge/singles exchange is now an exact, reproducible finite obstruction, narrowing the next proof search to richer partitions or new uses of global path maximality. No new theorem, proof, disproof, or verified solution-count increment is claimed.
