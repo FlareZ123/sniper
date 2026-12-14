@@ -142,3 +142,6 @@ Downloaded and executed the committed n<=5000 exact class-polynomial regression 
 
 
 An additional exploratory exact-polynomial run covered every n<=1000 with up to 30 proper divisor classes (including the high-divisor-count cases skipped by the committed m<=20 script); it completed without a log-concavity counterexample. This was an exploratory extension, not a separately committed test.
+
+
+A further exploratory exact enumeration covered n<=10000 with at most 20 proper nontrivial-divisor classes; no log-concavity counterexample surfaced. Kept the committed regression capped at n<=5000 to avoid making the routine test unnecessarily expensive.
