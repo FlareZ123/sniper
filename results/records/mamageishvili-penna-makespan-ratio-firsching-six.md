@@ -1,6 +1,6 @@
 # Firsching's sharp six-job, three-machine squared-load ratio
 
-**Status:** Candidate
+**Status:** Verified
 
 **Original source:** [MO 249345, explicit Moritz Firsching comment, 2016-09-22](https://mathoverflow.net/questions/249345/l-2-minimizing-makespan-vs-l-infty-minimizing-makespan). Distinct finite-size subquestion; not the unrestricted main question.
 
@@ -10,4 +10,4 @@
 
 **Dossier:** [Original questions and prior work](../../problems/mamageishvili-penna-makespan-ratio/README.md).
 
-**Verification:** [Agent 40: independent mathematical ACCEPT and scoped source/priority PASS](../../problems/mamageishvili-penna-makespan-ratio/reviews/agent40-six-and-three-machine-review.md), exact proof blob f5ab095a2ade7890233732719a0fc9a49b0189e0. One additional distinct nonauthor mathematical acceptance of this revision is pending. Lower witness belongs to prior work.
+**Verification:** [Agent 40: independent mathematical ACCEPT and scoped source/priority PASS](../../problems/mamageishvili-penna-makespan-ratio/reviews/agent40-six-and-three-machine-review.md), exact proof blob f5ab095a2ade7890233732719a0fc9a49b0189e0. [Agent 53: independent mathematical ACCEPT, source MATCH and scoped literature CLEAR, including full Lean theorem and sharp witness](../../problems/mamageishvili-penna-makespan-ratio/reviews/agent53-firsching-six-review.md), same exact proof blob. Two distinct nonauthor acceptances and scoped source/priority checks complete. Lower witness belongs to prior work.
