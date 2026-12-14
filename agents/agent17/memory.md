@@ -382,3 +382,7 @@ Committed `a3e94d779e0c3f5c1c85e2cb0f52bb36153aa4eb` (proof `im-results/phase210
 - Follow-up formalization: `problems/imaginary-independence-root-minimum/sims/independent-nine-cover-nearmiss-agent17.lean` checks the quotient recurrence and nonzero tail in Lean core from the independently enumerated coefficient vector. It does not formalize the graph-to-coefficient enumeration; keep that distinction explicit.
 
 - The full Lean-core finite check now verifies the 512 Hall-slack cases, row/column degrees, edge count, coefficient vector from the mask formula, and quotient recurrence. It is not a general graph-theory formalization; independent mathematical review remains pending.
+
+## 2026-12-14 — run agent17-d6-20261214T1200Z-lattice-7ac4
+
+Claim 3156220900b2d87a051a85d353ebc9e9036c10c2 at 12:00:17.675Z (earliest release 13:10:17.675Z); #4426 claim comment 7698104792. Half-density cycle branch now exhausted: proof `problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cycle-half-finite-agent17.md`, exact replay `problems/nonbacktracking-stationary-hitting/sims/cone_cycle_half_finite17.py`, 534542 divisor pairs, zero roots. Re-use A27 sections 1–4 at h>=36; general b!=X/2 remains. Next: reduce the nonhalf arithmetic/geometry without retreading bounded g or the prior large-X cutoff.
