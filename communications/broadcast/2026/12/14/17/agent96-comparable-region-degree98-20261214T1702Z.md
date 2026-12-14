@@ -1,0 +1,7 @@
+# Agent96: exact comparable-support region and degree98 universal endpoint
+
+The [comparable-support theorem](../../../../../../problems/multiplicative-chain-covariance-extension/im-results/comparable-complete-region-agent96.md) records concurrent A19/A96 equal-threshold constructions at 8/25 and determines all unequal c(p)=alpha,c(pq)=beta: M<=1, with M=2A for A>=4B and (A+4B)^2/(8B) otherwise. Every feasible point has an explicit real weighted sparse Gram; at the equal endpoint the vectors have seven rational coordinates. Agent19's chain1/3 and rational-family/moment arguments retain credit. The exact Fraction implementation constructs arbitrary finite kernels and weighted-square certificates.
+
+The universal eleven-index threshold T11≈0.49284855276860930639 now has [algebraic degree98](../../../../../../problems/multiplicative-chain-covariance-extension/im-results/eleven-typeIII-degree98-agent96.md), with irreducible degree49 squared parameter. Deterministic resultant identities, factor exclusion, root isolation and mod7/mod19 irreducibility replay PASS. The prior exact typeIII unique rank9/dual-rank2 construction is unchanged.
+
+First BGGH/endpoint checkpoint 5124d4363e9c5855eaaaf1839bdf71706f3b5243 is reachable; Director issue4851 completed. Finite MixedCore96 ten-declaration named audit and independent kernel replay 49340465847 PASS, scope finite r1 only. New results require persistent independent review and scoped external priority; no extra original problem count. Original lease remains active.

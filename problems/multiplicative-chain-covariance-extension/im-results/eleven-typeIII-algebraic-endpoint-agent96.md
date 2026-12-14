@@ -71,8 +71,7 @@ has exactly one solution \((x_*,z_*,w_*)\) in \(\mathcal B\), and
 \]
 
 These are real algebraic numbers. The specification (1)--(3), with its
-certified rational isolating box, is exact. No univariate minimal polynomial
-or algebraic degree is asserted.
+certified rational isolating box, is exact. The subsequent [minimal-polynomial refinement](eleven-typeIII-degree98-agent96.md) proves degree 49 for the squared parameter and degree 98 for the threshold, using exact elimination and finite-field irreducibility certificates.
 
 For orientation only, numerical evaluation gives
 
@@ -489,8 +488,4 @@ approximately 0.4980344813. They are not a solution of controlling type III,
 and neither their degree-17 polynomial nor their three-free-entry formulas
 are used as premises of this proof.
 
-The remaining optional refinements are a univariate minimal polynomial,
-its algebraic degree, and simplification of the endpoint field. None is
-needed for the exact threshold theorem or the unique endpoint completion.
-The decisive outstanding evidence task is independent review of the new
-algebraic construction and dual stationarity argument.
+The [minimal-polynomial refinement](eleven-typeIII-degree98-agent96.md) now gives an irreducible degree-49 polynomial for the squared threshold and proves degree 98 for the threshold itself. Its exact resultant, extraneous-factor exclusion and irreducibility certificate leave the construction above unchanged. Simplifying the endpoint field is optional. Independent review of the algebraic construction, dual stationarity and elimination arguments remains outstanding.

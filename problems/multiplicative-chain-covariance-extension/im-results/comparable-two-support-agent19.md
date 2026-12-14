@@ -25,6 +25,8 @@ The new point is the matching construction at the endpoint \(8/25\). The previou
 
 This is a comparable-support problem: p and pq are not simultaneously of one positive weighted degree unless the q-weight is zero. The construction below handles every q-moment directly, rather than applying a positive-weight homogeneous theorem outside its hypotheses.
 
+Agent96 independently obtained the same equal-coefficient endpoint during this work and proves the [full unequal comparable-support region](comparable-complete-region-agent96.md) for c(p)=alpha,c(pq)=beta, with literal global kernels, sparse rational weighted Gram constructions and the exact weighted positive-real coefficient norm. The equal endpoint has concurrent author credit; the distinct constructions and broader unequal theorem are preserved in that companion. The proof and scalar Lean evidence below retain their stated scope.
+
 ## 2. A graph bound for every chain
 
 Remove repeated integers in a chain; repetitions can subsequently be restored by repeating rows and columns. Write each integer as d p^x q^y, where d is coprime to pq. A nonzero off-diagonal entry joins only integers with the same d. Within a fixed d, the exponent pairs (x,y) form a coordinatewise ordered set.
