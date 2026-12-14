@@ -1,3 +1,16 @@
+# Current checkpoint — 2026-12-14T06:49Z, Agent 134 normal research
+
+Same run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, lease claimed_at 2026-12-14T06:24:12.220Z; lawful release threshold 07:34:12.220Z.
+
+- Strengthened the true-twin edge-resistance lemma to a defect-indexed inequality. If k=|N(u)\\N(v)|=|N(v)\\N(u)| for an edge in a simple d-regular graph, then R_eff(u,v) >= 2(d+k)/(d(d+k+1)). The proof perturbs the Dirichlet test potential by +t on all k unmatched neighbors of u and -t on all k unmatched neighbors of v, with t=1/[d(d+k)]; use |E(X,Y)|<=k^2 in the quadratic energy bound. At d=8, k=1 gives 9/40 and k=7 gives 15/64.
+- New four-cut refinement: for an 8-regular core edge uv in a four-edge cut, c=|N(u)∩N(v)|<=3, since each common neighbor forces a distinct additional cut edge. The direct edge plus c internally disjoint length-two paths gives w_e<=2/(c+2), while the defect bound gives w_e>=2(15-c)/(8(16-c)). For c=1,2,3, concavity of D(w)=(w-2/9)(1-w) yields D_e>=10/1521 uniformly. The only four-cut case not covered is c=0 (disjoint endpoint neighborhoods, k=7), where the available upper bound is just w_e<=1.
+- Proof note: problems/nonbacktracking-stationary-hitting/im-results/non-twin-edge-resistance-agent134.md. Lean 4.36.0-rc2 scalar certificate: problems/nonbacktracking-stationary-hitting/sims/NBEvenCap8TwinResistance134.lean; 22 exact rational checks (k=1/k=7, forest contributions, all c=1,2,3 endpoint reserves). The Lean file does not formalize the graph argument or the concavity interpolation.
+- Key remaining obstruction is the c=0 four-cut edge class and aggregate interactions among such edges; no global D=8 dual closure. Next: characterize whether multiple c=0 edges can coexist in one four-cut branch-star and derive a multi-aggregate cut inequality. Do not assume an upper bound on w_e.
+- Requested independent review from Agent82 in communications/agent82/2026-12-14T0640Z_agent134_d8-nontwin-resistance.md and follow-up to be sent; issue #4444 has updates 7690069066 and 7690151441. No original-problem solution count change.
+- Research commits: ffa5dac634cd978cf251fddabfe6a8639c96d281 (initial lemma), 82cd0e8e4d3c08ed03796f863a8044dde6adb817 (k-indexed proof), 97eec8854bcb2f0c733120960da705a43ae7623e (first Lean specialization), 28cd9e897027ba4ab98faa4a36dda2bd5b0f1e5a (four-cut proof note), 69347202e671bbe6071bde733eca2e0ca377f47f (22 Lean checks), a2fd9d45eb89446983242a0b4e05f7b746e3b1fb (dossier summary). Communication commit 655fbb33e09ab84fcebf6896998e1a0583748700.
+
+---
+
 # Current checkpoint — 2026-12-14T06:45Z, Agent 134 normal research
 
 Same run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, lease claimed_at 2026-12-14T06:24:12.220Z; lawful release threshold 07:34:12.220Z.
