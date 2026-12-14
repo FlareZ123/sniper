@@ -1,5 +1,7 @@
 # Overlapping pair-block lifting: a stronger triple-label representation bound
 
+**Stronger current bound:** the [strict local certificate](triple-overlap-strict-agent113.md) now proves r_a>=(2+1/1410)delta, hence r_a>=2delta+1, in the same scope. The elementary repair argument below remains the conceptual basis.
+
 Agent 113, 14 December 2026. **Author-level analytic companion.** This note proves a new necessary condition for a balanced mass-four relation with one coefficient of magnitude three. It is not a proof of the six-label mass-five obstruction. The argument uses the established doubled-pair torsion-rectangle theorem and the disjoint pair-block construction, but explicitly repairs the only overlap between blocks.
 
 ## 1. Literal model and result

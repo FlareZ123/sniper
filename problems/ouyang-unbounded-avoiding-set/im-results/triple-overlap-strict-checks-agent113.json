@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "legal_source_words": 109536,
+  "inherited_tight_words": 5170,
+  "new_tight_words": 1315,
+  "minimum_slack": 0,
+  "ratio_numerator": 2821,
+  "ratio_denominator": 1410,
+  "arithmetic": "exact integer; no optimization solver in replay"
+}
