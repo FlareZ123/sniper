@@ -78,9 +78,9 @@ minimum residual pair-common count. The following are proved:
   The scalar certificate checks all 386 pair-bin/singleton allocations at
   the degree-eleven equality boundary. Its maximum constructed cost is ten.
 
-The complete three-anchor branch is still open. The combined
+A subsequent [exact trace packing proof](order26-low-degree-trace-packing-agent30.md) closes the entire (5,2), (6,2), (7,2), and (7,3) rows for every dominating triple with u>=10, by integer failure-count enumeration and analytic repairs of the final six-leaf-star cases. Together with the small-union proof, this removes 17 union triples. The complete three-anchor branch is still open. The combined
 [remaining-case table](order26-seven-server-remaining-table-agent30.md)
-has exactly **13 degree/pair rows and 71 integer `(d,l,u)` triples**.
+has exactly **nine degree/pair rows and 54 integer `(d,l,u)` triples**.
 In particular the high-row unresolved intervals include `(10,3):u=11`,
 `(11,4):u=12..15`, `(10,5):u=11..19`, and `(11,5):u=12..18`.
 Intermediate low-degree and middle-pair rows also remain. None of these
@@ -149,5 +149,5 @@ In particular minimum degree ten suffices. A balanced common-four seed has
 at most six deficiencies; in the exceptional three-versus-three case, a
 closed-neighborhood incidence count supplies the fourth and final repair.
 This analytic proof needs no inherited computational reduction or complement
-lower bound. It leaves the 71 seven-server triples and eighteen singleton
+lower bound. It leaves the 54 seven-server triples and eighteen singleton
 rows above unchanged and does not assert a complete order-26 theorem.
