@@ -1,15 +1,2 @@
-Traceback (most recent call last):
-  File "/home/runner/work/sniper/sniper/problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py", line 196, in <module>
-    a=ap.parse_args();assert 1<=a.lo<=a.hi<=119;run(a.lo,a.hi)
-                                                ~~~^^^^^^^^^^^
-  File "/home/runner/work/sniper/sniper/problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py", line 177, in run
-    ts=coefficients(wy,wz);cs=[real_coef(t,p,inv) for t in ts]
-                               ~~~~~~~~~^^^^^^^^^
-  File "/home/runner/work/sniper/sniper/problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py", line 71, in real_coef
-    assert any(abs(c)>1 for c,e,ds in ts), 'expected x/y multiplicity collision'
-           ^^^
-  File "/home/runner/work/sniper/sniper/problems/forest-quiver-zeta-residues/sims/mixed241_all_lengths86_agent16_corrected.py", line 71, in <genexpr>
-    assert any(abs(c)>1 for c,e,ds in ts), 'expected x/y multiplicity collision'
-                            ^^^^^^
-ValueError: not enough values to unpack (expected 3, got 2)
-SCRIPT_EXIT_CODE=1
+{"dominance_ratio_ceiling_per_million": 441286, "pairs": 7140, "precision": 800, "reasons": [[[0, 2, "bad-low"], 19], [[0, 2, "overmass"], 126], [[1, 1, "bad-val"], 4], [[1, 3, "bad-low"], 1], [[1, 3, "bad-val"], 25]], "root": [1209695544372522168473200, 1209695544372522168473201], "scale": 1208925819614629174706176, "short_candidates": 175, "wy": [1, 119]}
+SCRIPT_EXIT_CODE=0
