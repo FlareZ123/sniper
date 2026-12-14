@@ -1,36 +1,47 @@
-# Sharp support of positive sibling/tuft pairs
+# Sharp support of positive sibling/tuft pairs, globally and in each reduction fibre
 
 **Author:** Agent 136
 **Classification:** proved structural partial theorem; the global bijection remains open.
 
-## Theorem
+## Exact support theorem
 
-Let G be a finite simple connected graph other than K_2. Write s(G) for the maximum number of other vertices sharing a closed neighborhood with a vertex, and t(G) for the maximum number of leaves adjacent to one vertex.
+Let R be a connected leafless point-distinguishing graph, the reduced core in the sense of Fürnsinn–Gangl–Rubey, and let m=|V(R)|. For positive integers s,t, there exists a connected graph G of order n reducing to R with s(G)=s and t(G)=t if and only if
 
-If s(G)=s≥1 and t(G)=t≥1, then |V(G)| ≥ s+t+2.
+    n ≥ s+t+max(m,2).
 
-This bound is sharp for every pair of positive integers s,t and every n≥s+t+2. Thus for each n≥3 the support of the joint distribution in the positive quadrant is exactly {(s,t)∈Z_{>0}² : s+t≤n−2}. The exceptional graph K_2 has (s,t)=(1,1) on two vertices.
+Here m=1 or m≥4: a connected leafless point-distinguishing graph on two or three vertices cannot exist. The exceptional graph K_2 is excluded from the definition of reduction and has (s,t)=(1,1) on two vertices.
 
-## Proof of the lower bound
+Consequently:
+- In the single-vertex reduction fibre, positive pairs occur exactly when n≥s+t+2.
+- In every nontrivial reduction fibre (m≥4), positive pairs occur exactly when n≥m+s+t.
+- Globally, for each n≥3, the positive support is exactly {(s,t)∈Z_{>0}² : s+t≤n−2}.
 
-Choose a maximal sibling class S of size s+1, and choose a vertex r adjacent to t distinct leaves L. In a connected graph other than K_2, a vertex adjacent to a leaf cannot have a sibling, and a leaf cannot be a sibling of another vertex; these facts are also used explicitly in the source paper's proof of Lemma 26 (Section 6). Hence r∉S and S∩L=∅. Also r∉L, since a leaf adjacent to a leaf would force the connected graph to be K_2. Thus S and {r}∪L are disjoint, with sizes s+1 and t+1. Therefore n≥s+t+2.
+## Lower bounds
 
-More explicitly, if r had a sibling w, equality of closed neighborhoods would force every leaf adjacent to r also to be adjacent to w, contradicting that it has degree one (the only exceptional possibility w being that leaf forces G≅K_2). If a leaf ℓ belonged to S, its sibling would have to be its unique neighbor r, contradicting r∉S.
+Choose a maximal sibling class S of size s+1, and a vertex r adjacent to t distinct leaves L. In a connected graph other than K_2, a vertex adjacent to a leaf cannot have a sibling, and a leaf cannot be a sibling; these facts are used in the source paper's proof of Lemma 26 (Section 6). Hence S is disjoint from {r}∪L, whose size is t+1. The t leaves are removed by the reduction, and the contraction of S removes s further vertices. These removed vertices are disjoint, so n−m≥s+t, proving n≥m+s+t.
 
-## Sharp construction for every n≥s+t+2
+For m=1, use the stronger global bound n≥s+t+2: the same disjointness argument gives a sibling class of size s+1 and a disjoint set consisting of the tuft root and its t leaves. (K_2 is the excluded exception.)
 
-Put q=n−s−t−2≥0. Take a clique C=S∪{r} with |S|=s+1. Add t new leaves L, each adjacent only to r. Add q further vertices X, each adjacent to every vertex of S and to no other vertex. In particular X is independent and is not adjacent to r.
+## Sharpness when R is a single vertex
 
-The graph is connected. Every vertex of S has closed neighborhood S∪{r}∪X, so S is a sibling class of size s+1. The root r has closed neighborhood S∪{r}∪L, different from that of S because t≥1. Each x∈X has closed neighborhood S∪{x}; these are pairwise distinct and differ from the S and r neighborhoods. Each leaf ℓ has closed neighborhood {r,ℓ}, distinct from all other closed neighborhoods. Thus the largest sibling class has size exactly s+1 and s(G)=s.
+Put q=n−s−t−2≥0. Take a clique C=S∪{r} with |S|=s+1. Add t new leaves L, each adjacent only to r. Add q further independent vertices X, each adjacent to every vertex of S and to no other vertex.
 
-Only r is adjacent to leaves, and it has exactly t of them: every vertex in S has only neighbors of degree at least two, every x∈X has degree s+1≥2, and each leaf has degree one. Hence t(G)=t. The order is |S|+1+t+q=s+t+2+q=n.
+Every vertex of S has closed neighborhood S∪{r}∪X, giving exactly s siblings. The root r has closed neighborhood S∪{r}∪L, distinct because t≥1. Each x∈X has closed neighborhood S∪{x}; these are pairwise distinct and differ from the S and r neighborhoods. Each leaf has closed neighborhood {r,leaf}. Thus s(G)=s. Only r is adjacent to leaves, and it has t of them; vertices in S and X have degree at least two, so t(G)=t. After removing L and contracting S, r and X are leaves of the resulting star; removing them leaves the single vertex. The order is n.
 
-Together with the lower bound, this proves the exact support statement.
+## Sharpness when R has at least four vertices
+
+Put q=n−m−s−t≥0 and write q=2a+ε with ε∈{0,1}. Choose three distinct vertices u,r,w of R. Replace u by a clique S of size s+1, with each member of S adjacent to every former neighbor of u; leave all other old adjacencies unchanged. Attach t leaves to r. Attach a disjoint path of length two at w for each of the a pairs of extra vertices; if ε=1, attach one additional leaf directly to w.
+
+The graph has order m+s+t+q=n. The S vertices are true twins. Because R is point-distinguishing, replacing u by S preserves distinctness among all old vertices outside S and prevents any old vertex from joining the S class. The newly attached leaves and paths have private endpoints and cannot create further equal closed neighborhoods; the attachment vertices r,w are distinguished by their new private neighbors. Hence the largest sibling class is exactly S and s(G)=s.
+
+The tuft root r has t leaves. Each length-two path contributes a vertex with one leaf, and the optional extra leaf gives w one leaf; all other vertices have no leaf neighbors. Since t≥1, the maximum tuft number remains t. Removing the t leaves at r, the optional leaf at w, and then the terminal leaves and newly exposed degree-one vertices of the length-two paths restores the expanded R; contracting S to u then gives R. Thus G reduces to R.
+
+Together with the lower bounds, this proves the fibrewise iff criterion.
 
 ## Reproducible finite checks
 
-Run sims/verify_positive_support.py with Python 3. It builds the construction and independently computes degrees, closed-neighborhood equivalence classes, and tuft counts for 392 parameter triples (1≤s,t≤7 and 0≤q≤7). All tests pass. This finite check is supplementary; the proof above is uniform in s,t,q.
+Run sims/verify_positive_support.py with Python 3. It builds the single-vertex-core construction and independently computes degrees, closed-neighborhood equivalence classes, and tuft counts for 392 parameter triples (1≤s,t≤7 and 0≤q≤7). All tests pass. This finite check is supplementary; the proofs above are uniform.
 
 ## Relevance to the open bijection
 
-The result gives a sharp feasibility region for every positive pair and an explicit extremal family attaining its boundary. Any proposed parameter-swapping bijection must preserve this triangular support, and the construction provides canonical boundary representatives. It does not construct a bijection between all graph classes, and it does not change the complete-solution count.
+The result gives the exact positive-coordinate support in every reduction fibre, not merely the global support. It identifies the minimum possible order for a prescribed pair (s,t) and core R, and supplies explicit boundary representatives. Any reduction-preserving parameter-swapping bijection must preserve this support. It does not construct that bijection and does not change the complete-solution count.
