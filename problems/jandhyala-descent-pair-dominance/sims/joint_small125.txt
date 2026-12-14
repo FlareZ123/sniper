@@ -1,0 +1,11 @@
+3 patterns 4 h 1 diag 1 joint_winners 2 both_nonalt 2
+4 patterns 8 h 1 diag 1 joint_winners 18 both_nonalt 10
+5 patterns 16 h 2 diag 2 joint_winners 18 both_nonalt 10
+6 patterns 32 h 5 diag 4 joint_winners 8 both_nonalt 0
+7 patterns 64 h 12 diag 12 joint_winners 18 both_nonalt 2
+8 patterns 128 h 42 nonalt_diag_max 30 alt_cross_winners 4 PASS
+9 patterns 256 h 136 nonalt_diag_max 111 alt_cross_winners 8 PASS
+10 patterns 512 h 582 nonalt_diag_max 400 alt_cross_winners 4 PASS
+11 patterns 1024 h 2402 nonalt_diag_max 1808 alt_cross_winners 8 PASS
+12 patterns 2048 h 12110 nonalt_diag_max 8203 alt_cross_winners 4 PASS
+13 patterns 4096 h 60510 nonalt_diag_max 42768 alt_cross_winners 8 PASS
