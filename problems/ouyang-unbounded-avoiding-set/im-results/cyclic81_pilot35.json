@@ -1,0 +1,33 @@
+{
+  "targets": [
+    0,
+    1,
+    6,
+    37,
+    53
+  ],
+  "group": [
+    81
+  ],
+  "total_occupancy": 83,
+  "minrep": 3,
+  "dfs": {
+    "node_cap": 10000000,
+    "result": "UNKNOWN",
+    "nodes": 10000001,
+    "seconds": 256.283,
+    "exit_code": 3,
+    "stdout": "81 0 1 6 37 53 result=UNKNOWN nodes=10000001 secs=256.283\n",
+    "source": "noncyclic81_surplus35.cpp",
+    "source_sha256": "eb600f74416a0b30f6bf6b8f234a6393fb7b048fde5738391ffedc0ee4dc73f0"
+  },
+  "cnf": {
+    "variables": 2731,
+    "clauses": 29151,
+    "conflict_cap": 200000,
+    "result": "UNKNOWN",
+    "conflicts": 200000,
+    "seconds": 16.9415,
+    "scope": "No complete proof or witness; not an exclusion."
+  }
+}

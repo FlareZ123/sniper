@@ -1,0 +1,4 @@
+COUNT W=58 P=23 words=810
+COUNT W=58 P=24 words=9504
+COUNT W=58 P=25 words=65394
+RESULT UNSAT roots_completed=64 nodes=1607618 cap=10000000 words_checked=75708 fourth_label_tests=3861108 max_four_score=52 max_label=9 max_mask=239060939124608 seconds=1.09048

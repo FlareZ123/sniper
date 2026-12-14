@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./review_director_minimum35",
+    "19",
+    "26",
+    "1000000"
+  ],
+  "exit_code": 0,
+  "stdout": "19 0 1 3 8 result=UNSAT nodes=59 secs=0.000100912\n21 0 1 3 9 result=UNSAT nodes=97 secs=0.000113841\n21 0 1 4 16 result=UNSAT nodes=123 secs=0.000129525\n22 0 1 3 8 result=UNSAT nodes=153 secs=0.000293771\n23 0 1 3 8 result=UNSAT nodes=293 secs=0.000730589\n23 0 1 3 10 result=UNSAT nodes=293 secs=0.00297171\n24 0 1 3 18 result=UNSAT nodes=393 secs=0.000742597\n24 0 1 4 10 result=UNSAT nodes=353 secs=0.00055846\n24 0 1 4 19 result=UNSAT nodes=305 secs=0.000545781\n25 0 1 3 8 result=UNSAT nodes=811 secs=0.00106692\n25 0 1 3 9 result=UNSAT nodes=683 secs=0.000831821\n25 0 1 3 10 result=UNSAT nodes=717 secs=0.00102912\n25 0 1 3 18 result=UNSAT nodes=725 secs=0.00131955\n26 0 1 3 8 result=UNSAT nodes=901 secs=0.00245563\n26 0 1 3 9 result=UNSAT nodes=795 secs=0.00144988\n26 0 1 3 10 result=UNSAT nodes=679 secs=0.000875486\n26 0 1 3 18 result=UNSAT nodes=857 secs=0.00134213\n26 0 1 3 19 result=UNSAT nodes=1029 secs=0.00189161\n",
+  "stderr": "SUMMARY n=19 delta=1 tested=1 order3_excluded=0 nodes=59 unknown=0\nSUMMARY n=20 delta=1 tested=0 order3_excluded=0 nodes=0 unknown=0\nSUMMARY n=21 delta=1 tested=2 order3_excluded=2 nodes=220 unknown=0\nSUMMARY n=22 delta=1 tested=1 order3_excluded=0 nodes=153 unknown=0\nSUMMARY n=23 delta=1 tested=2 order3_excluded=0 nodes=586 unknown=0\nSUMMARY n=24 delta=1 tested=3 order3_excluded=4 nodes=1051 unknown=0\nSUMMARY n=25 delta=1 tested=4 order3_excluded=0 nodes=2936 unknown=0\nSUMMARY n=26 delta=1 tested=5 order3_excluded=0 nodes=4261 unknown=0\nTOTAL tested=18 nodes=9266 unknown=0\n",
+  "source_sha256": "3df02c2710a6ca2dfe1146c58d1ffc2fc631d14f69a9c7724866cd4abf756e01"
+}

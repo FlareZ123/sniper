@@ -1,0 +1,991 @@
+{
+  "aggregate_sha256": "526fc8ac39daba490d83fc5a0fd712b7399a913b4a7e1a355007bb410848a1f4",
+  "all_k_normalized_lower_factor": [
+    5041,
+    5103
+  ],
+  "analytic_case_ids": [
+    883,
+    1216
+  ],
+  "counts": {
+    "analytic_exclusions": 2,
+    "capped": 85,
+    "nodes": 4211303515,
+    "remaining": 83,
+    "remaining66": 35,
+    "remaining71": 48,
+    "total": 1229,
+    "unsat": 1144
+  },
+  "coverage": {
+    "middle_exclusions": 947,
+    "order3_exclusions": 253,
+    "orders": [
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      70,
+      71
+    ],
+    "verified": true
+  },
+  "head": "2890ad7f5875e22fa4cd5e4d1680ddd39b3b5333",
+  "prefix": {
+    "cases": 998,
+    "nodes": 156760633,
+    "order3_exclusions": 184,
+    "orders": [
+      27,
+      53
+    ],
+    "receipt_sha256": "772ae7bca28a1916b7c84c7d589cc02723e6a5172a3c1ee441a4a982be648d40"
+  },
+  "remaining": [
+    {
+      "id": 820,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        11
+      ]
+    },
+    {
+      "id": 821,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        13
+      ]
+    },
+    {
+      "id": 822,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        14
+      ]
+    },
+    {
+      "id": 823,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        15
+      ]
+    },
+    {
+      "id": 837,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        49
+      ]
+    },
+    {
+      "id": 838,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        50
+      ]
+    },
+    {
+      "id": 839,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        51
+      ]
+    },
+    {
+      "id": 840,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        52
+      ]
+    },
+    {
+      "id": 841,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        53
+      ]
+    },
+    {
+      "id": 842,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        54
+      ]
+    },
+    {
+      "id": 843,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        55
+      ]
+    },
+    {
+      "id": 844,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        56
+      ]
+    },
+    {
+      "id": 845,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        4,
+        57
+      ]
+    },
+    {
+      "id": 846,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        5,
+        12
+      ]
+    },
+    {
+      "id": 863,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        5,
+        50
+      ]
+    },
+    {
+      "id": 864,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        5,
+        52
+      ]
+    },
+    {
+      "id": 865,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        5,
+        54
+      ]
+    },
+    {
+      "id": 866,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        5,
+        55
+      ]
+    },
+    {
+      "id": 867,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        5,
+        60
+      ]
+    },
+    {
+      "id": 868,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        6,
+        15
+      ]
+    },
+    {
+      "id": 880,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        6,
+        51
+      ]
+    },
+    {
+      "id": 881,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        6,
+        58
+      ]
+    },
+    {
+      "id": 882,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        6,
+        59
+      ]
+    },
+    {
+      "id": 884,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        7,
+        16
+      ]
+    },
+    {
+      "id": 891,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        7,
+        57
+      ]
+    },
+    {
+      "id": 892,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        7,
+        58
+      ]
+    },
+    {
+      "id": 893,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        8,
+        11
+      ]
+    },
+    {
+      "id": 900,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        8,
+        56
+      ]
+    },
+    {
+      "id": 901,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        9,
+        12
+      ]
+    },
+    {
+      "id": 902,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        9,
+        15
+      ]
+    },
+    {
+      "id": 921,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        11,
+        15
+      ]
+    },
+    {
+      "id": 935,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        12,
+        15
+      ]
+    },
+    {
+      "id": 936,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        12,
+        16
+      ]
+    },
+    {
+      "id": 939,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        1,
+        15,
+        18
+      ]
+    },
+    {
+      "id": 956,
+      "order": 66,
+      "surplus": 6,
+      "targets": [
+        0,
+        2,
+        11,
+        14
+      ]
+    },
+    {
+      "id": 1152,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        11
+      ]
+    },
+    {
+      "id": 1153,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        13
+      ]
+    },
+    {
+      "id": 1154,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        14
+      ]
+    },
+    {
+      "id": 1155,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        15
+      ]
+    },
+    {
+      "id": 1156,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        16
+      ]
+    },
+    {
+      "id": 1157,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        17
+      ]
+    },
+    {
+      "id": 1158,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        19
+      ]
+    },
+    {
+      "id": 1159,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        20
+      ]
+    },
+    {
+      "id": 1160,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        21
+      ]
+    },
+    {
+      "id": 1161,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        22
+      ]
+    },
+    {
+      "id": 1162,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        23
+      ]
+    },
+    {
+      "id": 1170,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        42
+      ]
+    },
+    {
+      "id": 1171,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        43
+      ]
+    },
+    {
+      "id": 1172,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        44
+      ]
+    },
+    {
+      "id": 1173,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        45
+      ]
+    },
+    {
+      "id": 1174,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        46
+      ]
+    },
+    {
+      "id": 1176,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        51
+      ]
+    },
+    {
+      "id": 1177,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        52
+      ]
+    },
+    {
+      "id": 1178,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        53
+      ]
+    },
+    {
+      "id": 1179,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        54
+      ]
+    },
+    {
+      "id": 1180,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        56
+      ]
+    },
+    {
+      "id": 1181,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        57
+      ]
+    },
+    {
+      "id": 1182,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        58
+      ]
+    },
+    {
+      "id": 1183,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        60
+      ]
+    },
+    {
+      "id": 1184,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        61
+      ]
+    },
+    {
+      "id": 1185,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        4,
+        62
+      ]
+    },
+    {
+      "id": 1186,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        12
+      ]
+    },
+    {
+      "id": 1187,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        14
+      ]
+    },
+    {
+      "id": 1188,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        16
+      ]
+    },
+    {
+      "id": 1189,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        21
+      ]
+    },
+    {
+      "id": 1190,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        23
+      ]
+    },
+    {
+      "id": 1199,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        50
+      ]
+    },
+    {
+      "id": 1200,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        55
+      ]
+    },
+    {
+      "id": 1201,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        58
+      ]
+    },
+    {
+      "id": 1202,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        59
+      ]
+    },
+    {
+      "id": 1203,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        5,
+        65
+      ]
+    },
+    {
+      "id": 1204,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        6,
+        14
+      ]
+    },
+    {
+      "id": 1205,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        6,
+        17
+      ]
+    },
+    {
+      "id": 1206,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        6,
+        22
+      ]
+    },
+    {
+      "id": 1213,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        6,
+        51
+      ]
+    },
+    {
+      "id": 1214,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        6,
+        56
+      ]
+    },
+    {
+      "id": 1215,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        6,
+        63
+      ]
+    },
+    {
+      "id": 1217,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        7,
+        17
+      ]
+    },
+    {
+      "id": 1218,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        7,
+        22
+      ]
+    },
+    {
+      "id": 1221,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        7,
+        56
+      ]
+    },
+    {
+      "id": 1222,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        7,
+        63
+      ]
+    },
+    {
+      "id": 1223,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        8,
+        20
+      ]
+    },
+    {
+      "id": 1226,
+      "order": 71,
+      "surplus": 7,
+      "targets": [
+        0,
+        1,
+        16,
+        22
+      ]
+    }
+  ],
+  "rho4_options": [
+    [
+      5041,
+      7
+    ],
+    [
+      726,
+      1
+    ],
+    [
+      729,
+      1
+    ]
+  ],
+  "run": 49347386365,
+  "schema": "agent35-four-target-completed-frontier-v1",
+  "source_pins": {
+    "four_ratio35_54_pilot.log": "8225101adcb461a66aa6e7ce0dd292e5f9a9416399bd6ea57db0fc50e2313f66",
+    "four_ratio35_remaining_cases.json": "83e2f33c124a0e196fee19d19987e82cdb34af284991d779dc20a3d212993489",
+    "four_ratio35_remaining_cases.tsv": "7f8e45822f04d18289a880e711f8e4b2560b7e3ad1dfa3bbeee1e025ee31dfe2",
+    "four_ratio_edge35.cpp": "6a8f20faf113e9631d85935f93c8680826df90900e7b93505c7239f28aacb11e"
+  }
+}

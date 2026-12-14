@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "total_pairs_checked": 13480,
+  "witnesses": [
+    {
+      "counts_by_target": {
+        "0": 21,
+        "1": 26,
+        "11": 15
+      },
+      "edges": 62,
+      "left_size": 67,
+      "maximum_left_degree": 1,
+      "maximum_right_degree": 1,
+      "occupancy": 135,
+      "order": 121,
+      "pairs_checked": 4556,
+      "right_size": 68,
+      "side": 11,
+      "witness_sha256": "33896197ca317035b4ee1fdaa673d2805bc962919af306b989bbc47c80bbfbdb"
+    },
+    {
+      "counts_by_target": {
+        "0": 26,
+        "1": 28,
+        "13": 31
+      },
+      "edges": 85,
+      "left_size": 97,
+      "maximum_left_degree": 1,
+      "maximum_right_degree": 1,
+      "occupancy": 189,
+      "order": 169,
+      "pairs_checked": 8924,
+      "right_size": 92,
+      "side": 13,
+      "witness_sha256": "e0fb8c32ab518743e262d64b8ba1602f7c2fc6e21e221f0e0d30b03d58fe66a8"
+    }
+  ]
+}

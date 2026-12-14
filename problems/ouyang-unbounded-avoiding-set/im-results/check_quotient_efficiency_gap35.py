@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Literal checks for the analytic order-ten and first-three-ratios note."""
+"""Literal checks for the exact sub-two quotient spectrum and its cyclic families."""
 import json
 
 
@@ -93,9 +93,31 @@ def main():
                       "minimal_anchor":h})
         if k != 7:
             n, A, D, S, h = refine(n, A, D, S, h)
+    n, A, D, S, h = 4, {0, 1}, {1, 2, 3}, [0, 1], 0
+    fourth = []
+    for k in range(2, 8):
+        delta, edges = matching(n, A, D, S)
+        assert len(S) == k and delta == 1
+        assert n*n == 16 * 9 ** (k-2)
+        fourth.append({"targets":k, "order":n, "surplus":delta,
+                       "ratio":n*n,
+                       "representations":{s:len(e) for s,e in edges.items()},
+                       "minimal_anchor":h})
+        if k != 7:
+            n, A, D, S, h = refine(n, A, D, S, h)
+    c17A = {0, 2, 5, 6, 8, 9, 13, 14, 15, 16}
+    c17D = {0, 1, 3, 4, 7, 9, 10, 11}
+    c17delta, c17edges = matching(17, c17A, c17D, [0, 1, 3])
+    assert c17delta == 1
+    assert 121*121 > 2*81*81
     print(json.dumps({"status": "PASS", "order_ten_direction_pairs": directions,
                       "sharp_second_ratio_families": rows,
-                      "sharp_third_ratio_families":third}, indent=2))
+                      "sharp_third_ratio_families":third,
+                      "sharp_fourth_ratio_families":fourth,
+                      "c17_lower_witness":{
+                          "A":sorted(c17A), "D":sorted(c17D),
+                          "targets":[0,1,3], "surplus":c17delta,
+                          "complete_edges":c17edges}}, indent=2))
 
 
 if __name__ == "__main__":

@@ -185,5 +185,158 @@
       },
       "minimal_anchor": 641
     }
-  ]
+  ],
+  "sharp_fourth_ratio_families": [
+    {
+      "targets": 2,
+      "order": 4,
+      "surplus": 1,
+      "ratio": 16,
+      "representations": {
+        "0": 1,
+        "1": 1
+      },
+      "minimal_anchor": 0
+    },
+    {
+      "targets": 3,
+      "order": 12,
+      "surplus": 1,
+      "ratio": 144,
+      "representations": {
+        "0": 1,
+        "1": 3,
+        "4": 1
+      },
+      "minimal_anchor": 4
+    },
+    {
+      "targets": 4,
+      "order": 36,
+      "surplus": 1,
+      "ratio": 1296,
+      "representations": {
+        "0": 3,
+        "1": 9,
+        "4": 1,
+        "16": 1
+      },
+      "minimal_anchor": 16
+    },
+    {
+      "targets": 5,
+      "order": 108,
+      "surplus": 1,
+      "ratio": 11664,
+      "representations": {
+        "0": 9,
+        "1": 27,
+        "4": 3,
+        "16": 1,
+        "52": 1
+      },
+      "minimal_anchor": 52
+    },
+    {
+      "targets": 6,
+      "order": 324,
+      "surplus": 1,
+      "ratio": 104976,
+      "representations": {
+        "0": 27,
+        "1": 81,
+        "4": 9,
+        "16": 3,
+        "52": 1,
+        "160": 1
+      },
+      "minimal_anchor": 160
+    },
+    {
+      "targets": 7,
+      "order": 972,
+      "surplus": 1,
+      "ratio": 944784,
+      "representations": {
+        "0": 81,
+        "1": 243,
+        "4": 27,
+        "16": 9,
+        "52": 3,
+        "160": 1,
+        "484": 1
+      },
+      "minimal_anchor": 484
+    }
+  ],
+  "c17_lower_witness": {
+    "A": [
+      0,
+      2,
+      5,
+      6,
+      8,
+      9,
+      13,
+      14,
+      15,
+      16
+    ],
+    "D": [
+      0,
+      1,
+      3,
+      4,
+      7,
+      9,
+      10,
+      11
+    ],
+    "targets": [
+      0,
+      1,
+      3
+    ],
+    "surplus": 1,
+    "complete_edges": {
+      "0": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "1": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "3": [
+        [
+          6,
+          3
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ]
+      ]
+    }
+  }
 }

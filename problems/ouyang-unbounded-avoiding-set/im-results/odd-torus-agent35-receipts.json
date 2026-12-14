@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_file": "check-odd-torus-agent35.cpp",
+  "source_git_blob": "90eda5e30256755068e3b747a84574c3ad5e5278",
+  "source_sha256": "515d23c893d3594462366daaa037bfce6fa59fae979b1211c1d74080ac15803e",
+  "arithmetic": "exact integers",
+  "local_inequalities": 4096,
+  "base9_witnesses": 2,
+  "runs": [
+    {
+      "side": 9,
+      "cap": 100000000,
+      "exit_code": 0,
+      "result": "UNSAT",
+      "stdout": "LOCAL inequalities=4096 status=PASS\nBASE9 witnesses=2 cross_pairs=50 occupancy_each=10 status=PASS\nGEN width=9 complete=1 nodes=863097 states=16047 edges=29534 seconds=0.0345847\nSCC components=15161 maximum=835 cyclic_states=898 retained_edges=1293\nDP UNSAT transitions=16200 seconds=0.0551652\n"
+    },
+    {
+      "side": 11,
+      "cap": 100000000,
+      "exit_code": 0,
+      "result": "UNSAT",
+      "stdout": "LOCAL inequalities=4096 status=PASS\nBASE9 witnesses=2 cross_pairs=50 occupancy_each=10 status=PASS\nGEN width=11 complete=1 nodes=7331839 states=112478 edges=241947 seconds=0.398054\nSCC components=107902 maximum=4577 cyclic_states=4577 retained_edges=7678\nDP UNSAT transitions=102080 seconds=0.488382\n"
+    },
+    {
+      "side": 13,
+      "cap": 100000000,
+      "exit_code": 0,
+      "result": "UNSAT",
+      "stdout": "LOCAL inequalities=4096 status=PASS\nBASE9 witnesses=2 cross_pairs=50 occupancy_each=10 status=PASS\nGEN width=13 complete=1 nodes=59630297 states=757565 edges=1874069 seconds=6.48562\nSCC components=741549 maximum=16017 cyclic_states=16017 retained_edges=25493\nDP UNSAT transitions=379886 seconds=7.4602\n"
+    }
+  ]
+}
