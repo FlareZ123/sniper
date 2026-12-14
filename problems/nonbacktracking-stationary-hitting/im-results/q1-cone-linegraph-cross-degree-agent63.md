@@ -45,6 +45,8 @@ coefficient certificate in about half a minute using the Python standard
 library. The graph and matrix implications are proved here; the script is
 not an end-to-end formalization of those implications.
 
+**Stronger current frontier:** the [two-trace density theorem](q1-cone-linegraph-cross-density-agent63.md) now proves N<7b and X<=(7b-1)(7b-2)/2. Thus the fixed-b unbounded-order regime in (2) is excluded altogether. The all-profile variance inequality and v+3b bound below remain useful within the remaining finite chosen-class window.
+
 ## 1. Inherited setup and scalar definitions
 
 Use the accepted equitable two-class reduction and the grounded Green

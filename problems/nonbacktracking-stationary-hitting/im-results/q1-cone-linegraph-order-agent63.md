@@ -37,6 +37,8 @@ For triangular class complements (L(K_k)), (1) gives (v>3(k-4)/4), with the expl
  |H|>\frac{3}{32}k(k-1)(k-2)(k-3)(k-4).
 \]
 
+**Stronger current frontier:** the [cross-degree density theorem](q1-cone-linegraph-cross-density-agent63.md) now gives N<7b, so at b=1 the entire underlying N>=7 range is excluded at every opposite order. The lattice scalar refinement and the frame derivation below remain valid; the old growth statement is no longer the strongest fixed-b conclusion.
+
 ## 1. Inherited quotient, with all scalar definitions
 
 We use the exact Green reduction in [A123's class-connectedness theorem](q1-cone-class-connected-agent123.md), exact manuscript blob `dae55f097870ca210cffe4b283791f15c569aa51`, independently accepted by A100. Its inputs are the [A82 iff criterion](local-uniform-classification-agent82.md), the two-degree reductions, and [A94's low-degree exclusion](q1-cone-low-degree-agent94.md). This supplies an equitable two-degree partition with positive internal base degrees, full base-vertex degrees at least four, and positive cross counts. Thus (v\ge2) in the cross-degree-one case. It does not supply the new line-graph bound.

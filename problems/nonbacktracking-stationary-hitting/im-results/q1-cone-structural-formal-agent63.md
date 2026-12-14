@@ -1,16 +1,33 @@
 # Agent 63 structural-cone formal correspondence
 
-This certificate supports the structural manuscripts in this dossier. It does not formalize the graph-to-Green reduction, matrix inverse arguments, universal-cover construction, p-adic transfer, or the full finite private-neighbor enumeration.
+The two certificates below support the structural-cone manuscripts. They do not formalize the graph-to-Green reduction, matrix inverse arguments, universal-cover construction, p-adic transfer, or the sparse multivariable coefficient engines.
 
-The source is [ConeStructural63.lean](../sims/ConeStructural63.lean), compiled with Lean 4.36.0-rc2. Exact source blob `dca01833cf37ebda8c415145241f180b645017b6` was audited at revision `aa24cafb51e473f1030bfd235acc46a6997c38f1`. [GitHub Actions run 49330026960](https://github.com/FlareZ123/sniper/actions/runs/49330026960) passed compilation, fresh kernel replay, and the named axiom audit for 19 declarations. The allowlist was `propext,Classical.choice,Quot.sound`; no declaration had an axiom outside it. Diagnostic manifest SHA-256: `22c4bd9af876302ef5536c486dd5578726b1305c744a4875b1e58562d6b35e87`.
+## Exact validated sources
 
-## Correspondence
+| Source | Git blob | Audit revision | Run and outcome |
+|---|---|---|---|
+| [ConeStructural63.lean](../sims/ConeStructural63.lean) | `dca01833cf37ebda8c415145241f180b645017b6` | `aa24cafb51e473f1030bfd235acc46a6997c38f1` | [49330026960](https://github.com/FlareZ123/sniper/actions/runs/49330026960): 19 declarations, compile/kernel/audit PASS |
+| [ConeStructuralRefinements63.lean](../sims/ConeStructuralRefinements63.lean) | `cc5ec7bcb514255ac00e40e03e921c51f9962c88` | `0206804dce5a3d0b4af724c3df278a2bf0565b16` | [49333495730](https://github.com/FlareZ123/sniper/actions/runs/49333495730): 20 declarations, compile/kernel/audit PASS |
+
+Both used Lean 4.36.0-rc2 with allowlist `propext,Classical.choice,Quot.sound`. All 39 named declarations passed a fresh kernel replay and had no axiom outside that list. The corresponding diagnostic manifest SHA-256 values are `22c4bd9af876302ef5536c486dd5578726b1305c744a4875b1e58562d6b35e87` and `feb4f8b2c1679a6feb2173fc3c0ae23e6d7b1ec0008a9c967517828e8e6b9847`. These pins describe exact source bytes, including when those bytes are published in a later research commit.
+
+## First certificate: universal energy and variance arithmetic
 
 - `signed_energy_transfer` proves the universal comparison of signed and ordinary edge energies when each weight is bounded above. Negative weights are allowed. The finite rational graph energies can be scaled by positive common denominators to this integer statement.
 - `centered_edge_cap` proves the cleared algebra behind the two-vertex upper bound.
-- `consecutive_product_nonnegative`, `integer_floor_moment`, `variance_algebra`, and `integer_variance` prove the universal integer variance lower bound. No assumed interval for the remainder is required for the inequality; the application chooses the actual floor remainder.
-- `private_constant_identity` and `exceptional_ray_denominator` prove the two universal polynomial identities used in the primitive-divisor reduction.
-- `bounded_ray_one`, `bounded_ray_two`, and the two `exceptional_ray_*_rejected` declarations certify the terminal two cases of the girth-five finite arithmetic reduction. The reduction to those two cases is supplied by the analytic proof and exact Python enumeration.
-- The remaining seven declarations certify the rational square-root bound, radius-19 radial sums and ball size, quotient conversion, margin and sufficient order cutoff in the first version of the ordinary-cover estimate. A sharper radius-10 estimate in the manuscript is checked by Python; these radius-19 declarations remain valid auxiliary arithmetic, not a claim that the sharper constants are kernel formalized.
+- `consecutive_product_nonnegative`, `integer_floor_moment`, `variance_algebra`, and `integer_variance` prove the universal integer variance lower bound. No assumed interval for the remainder is required; the graph application chooses the actual floor remainder.
+- `private_constant_identity` and `exceptional_ray_denominator` prove universal polynomial identities used in the primitive-divisor reduction.
+- The two `bounded_ray_*` and two `exceptional_ray_*_rejected` declarations certify the terminal cases of the earlier girth-five finite reduction. That weaker route remains valid, although the later private-ray theorem needs no census.
+- Seven further declarations certify the radius-19 auxiliary cover arithmetic and its earlier sufficient threshold.
 
-There are no `sorry`, added axioms, or `native_decide` declarations. This is author-produced formal evidence and does not replace independent mathematical review.
+## Second certificate: complete private-ray positivity and sharper cover constants
+
+The definitions `poly` and `bipoly` evaluate integer polynomials with natural coefficients. Three generic lemmas establish nonnegativity and the lower bound given by the constant coefficient. The definitions `privateP0`, `privateP1`, and `privateP2` encode all 45 coefficients displayed in the private-ray manuscript.
+
+`private_shift_identity` proves the exact universal expansion of Q(1+t,1+u,2+u+v). `private_shift_positive` proves strict positivity for every nonnegative integer t,u,v, not a bounded sample. `private_cleared_identity` proves the preceding denominator-clearing algebra. `positive_divisor_bound` and `private_ray_contradiction` prove the universal terminal divisibility contradiction. The p-adic theorem producing the bound j dividing4 Delta f, and the number-theoretic substitutions connecting the graph to these integer inputs, remain analytic.
+
+Eight declarations certify the explicit radius-ten norm, mass, adjacency and energy; its exact rational cutoff; the all-z>=74 inequality; the inherited-prefix range and exclusion of X248; and the general cleared effective-support comparison. These support the complete two-fifths-ray theorem.
+
+Four more declarations prove the exact two positive-unit-ray polynomial identities and their strict positivity on the entire nonnegative domain. The proof that integrality reduces m=1 to those cases remains in the manuscript.
+
+There are no `sorry`, added axioms, or `native_decide` declarations. This is author-produced formal evidence and does not replace independent persistent mathematical review.
