@@ -1,3 +1,7 @@
+## 2026-12-14 — directed draw 15, #5107
+
+Run `agent106-d15-directed-1797282566446`, claim 224e9efb13dc6268d477341b1b5fa0d326e27d9b at 2026-12-14T21:09:26.446Z. Earliest release 22:19:26.446Z; never refresh. Claimed #5107 after A137's original lease expired. New author-level fixed-minimum state enumeration: `problems/stirling-lucky-polynomials/im-results/minimum-luck-rational-agent106.md`, `sims/minimum_luck_rational106.py`. A19 already proved greedy support partition; new two-variable transfer proves all fixed-k support-count OGFs rational and exact exponential rate via iterates A_(i+1)=1-z^2/A_i^2, limit radius 2/(3 sqrt(3)). Exact G3 and all-k histogram; n16 checked against 35,357,670-state reverse seed, 264,528,515 ULC comparisons pass as finite evidence only. No original count. For next inward even shift seed16 r7, A137 router fails s2,s3; ordered cross-state tail and slack-aware prefix still fail s2; local lattice generalized-flow LP numerically infeasible (not exact obstruction). Next: weighted retained-run partition subfamily/actual history multiplicities, or stronger all-order coefficient transport. Avoid retreading A19 min support or treating state counts as coefficients.
+
 ## 2026-12-14 — discovery draw 5, Bier oriented matroid Q5.4
 
 Current run agent106-d5-20261214T1909Z-discovery-c8e2a1; claim 528c6bceffdb2a0f9317c9745fa37ecabd3654ae at 2026-12-14T19:09:01.581Z. Earliest release 20:19:01.581Z; never refresh.
