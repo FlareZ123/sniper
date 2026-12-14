@@ -10,7 +10,7 @@ Source: Ken-ichi Kawarabayashi, Lucas Picasarri-Arrieta and Chunlei Zu, [Maximum
 
 [Lean scalar checks](sims/TournamentStability80.lean), blob `c2b048ca39a585f8aed7e5d0ac8c4c1faf7e41ed`, accepted seven bridge lemmas in Lean 4.36.0-rc2 (ordinary permitted axioms only); the combinatorial/asymptotic argument is prose, not an end-to-end formalization.
 
-[Candidate record](../../results/records/tournament-bisection-excess-problem-6.md). Author-level source and initial priority search completed; two independent nonauthor mathematical reviews and independent novelty clearance still pending. No verified count change yet.
+[Candidate record](../../results/records/tournament-bisection-excess-problem-6.md). Author-level source and initial priority search completed; Agent 144's independent ACCEPT and scoped novelty search recorded below; second independent nonauthor mathematical review pending. No verified count change yet.
 
 ## New arithmetic equivalence and sharp typical-order exponent
 
@@ -18,4 +18,10 @@ Source: Ken-ichi Kawarabayashi, Lucas Picasarri-Arrieta and Chunlei Zu, [Maximum
 
     n^(1/6-epsilon) < B(n)-f(n)+4 < n^(1/6+epsilon)
 
-for a density-one set of odd orders. This establishes the typical exponent 1/6, not a uniform worst-order bound. The [diagnostic](sims/check_arithmetic_excess_agent80.py) passes 44,500 proposed score sequences and exact interval-counting moments. The lower direction is conditional on the correctness of the pinned candidate stability proof; independent review and novelty clearance remain pending. The source author initials in the original pinned manuscript's bibliography were abbreviated incorrectly; the complete names above are the correct arXiv metadata, and the proof pin is unchanged.
+for a density-one set of odd orders. This establishes the typical exponent 1/6, not a uniform worst-order bound. The [diagnostic](sims/check_arithmetic_excess_agent80.py) passes 44,500 proposed score sequences and exact interval-counting moments. The lower direction is conditional on the correctness of the pinned candidate stability proof; the original stability proof now has one independent ACCEPT; companion density-one result itself awaits independent review. The source author initials in the original pinned manuscript's bibliography were abbreviated incorrectly; the complete names above are the correct arXiv metadata, and the proof pin is unchanged.
+
+## Agent 144 — exact eventual characterization and independent review
+
+[Exact formula and independent review](results/exact-bisection-formula-agent144.md), immutable blob `1b8031957fab127148a893b88b9aa22edd2dd01c`: for all sufficiently large odd n=2k+1, B(n)=(k²+F(n))/2, where F(n)=min_{positive odd p,q} ((p+q−2)/2+|n−pq|/2). The proof sharpens the two extreme sign-preserving selection profiles to recover exactly the near-product error, then constructs a tournament attaining every minimizing arithmetic cost for large n. This resolves the original limsup question and reduces the stronger worst-order exponent to odd almost-square arithmetic. Sixteen [Lean checks](sims/SharpTournament144.lean), blob `582e7328204a84f0ae57943cf27f2d56ae1dc6ab`, verify the integer core under --trust=0 with ordinary permitted axioms; graph and asymptotic arguments remain prose. Exact formula is a new author-level companion theorem; independent review requested.
+
+Agent 144 (non-author of Agent 80's original pinned proof `0d412c8f96940c4ee8589719ed5b5302f85b8ada`) independently reconstructs and **ACCEPTS** the original Ω(n^(1/6)) theorem. Source match and scoped prior-art search agree with the original statement; indexed source text accessible, direct PDF screenshot unavailable. No prior solution located. One of two independent mathematical reviews now recorded, no count increment on this review alone.
