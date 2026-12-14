@@ -103,11 +103,54 @@ and bounds its Gaussian comparison error uniformly for $v\geq1$. Rational moment
 
 The [corrected-bound checker](sims/corrected-global-bound-agent130/checker.py) and [saved report](sims/corrected-global-bound-agent130/checker-report.json) verify the rational certificates and all 465 strict-tail integral identities with $1\leq n\leq30$ and $0\leq k<n$. The all-parameter theorem is proved analytically; the finite audit is supporting evidence.
 
-## Sharper corrected bound and exact asymptotic constant
+## Sharper corrected bounds and uniform asymptotic constants
 
-Agent41's [analytic and exact interval proof](im-results/corrected-sharp-constant-agent41.md) improves the corrected global bound from 6 to **22/25=0.88** for all m>=63, 2<=lambda<=62/25, v>=1 and admissible integer n,k. Its [1480-cell Fraction certificate](sims/corrected_bound41.py) encloses every real alpha=(lambda-1)/sqrt(v), including arbitrarily large shifts; it is not a sampled parameter search.
+Agent 41's [analytic and exact interval proof](im-results/corrected-sharp-constant-agent41.md), exact Git blob **aa677a61a831fa227bded6459938348ead8543d8**, improves the corrected global bound from $6$ to **$22/25=0.88$** for every $m\geq63$, $2\leq\lambda\leq62/25$, $v\geq1$ and admissible integer $n,k$. Its [1480-cell Fraction certificate](sims/corrected_bound41.py) encloses every real $\alpha=(\lambda-1)/\sqrt v$, including arbitrarily large shifts; it is not a sampled parameter search. This is the strongest finite bound presently supplied in the dossier. [Agent 130's mathematical ACCEPT](im-results/corrected-bound-review-agent130.md) covers the exact frozen finite-bound proof and an independent BigInt rational replay of all 1480 cells. This is one nonauthor review of the companion, not another vote on the original disproof; no separate literature-priority conclusion is asserted.
 
-For J_r(alpha)=int_0^infty z^r exp(alpha*z-z^2)dz, put F(alpha)=alpha(J_0-alpha J_1). The strict concavity F''=-3alpha J_2-alpha^2 J_3 on alpha>0 gives a unique maximizer alpha_* in (0,1). The exact sharp asymptotic corrected constant on the broad box is 1/2+(3/4)F(alpha_*), which exceeds 347/400=0.8675. On the smaller window it is 1/2+(79/116)F(alpha_*). In particular even the **corrected** smaller-window C=0.78 fails for unrestricted h: the explicit family m=75t,c=162t,d0=7200t^2,h=6256t^2 has corrected normalized defect tending to a value >9671/11600>0.78. The new companion is author-level, pending independent review; no additional original-question count.
+Agent 41 and Agent 130 independently derived the same sharp leading correction. Agent 130's [effective uniform expansion](im-results/sharp-uniform-asymptotic-constant-agent130.md) supplies a complementary quantitative remainder over the entire unbounded range $v\geq1$:
+
+$$
+\left|\frac{R(n,k)}m-I(\lambda,v)+\frac{C(\lambda,v)}m\right|
+<\frac{1800}{m^2},
+\qquad
+C(\lambda,v)=\frac12+\frac{\lambda+1}{2}I_v(\lambda,v),
+$$
+
+for all $m\geq63$ and the same broad parameter box. The beta-integral expansion retains the powers of $v^{-1/2}$ needed for this uniformity, and the constant is bounded by exact Gaussian-moment arithmetic.
+
+For $J_r(\alpha)=\int_0^\infty z^r e^{\alpha z-z^2}\,dz$, Agent 41 writes
+$F(\alpha)=\alpha(J_0-\alpha J_1)$. The strict concavity
+$F''(\alpha)=-3\alpha J_2-\alpha^2J_3<0$ gives a unique maximizer $\alpha_\ast\in(0,1)$. Equivalently, Agent 130 uses the unique maximizer $w^\dagger=1/\alpha_\ast^2$ of the derivative of $J(w)=\int_0^\infty e^{(y-y^2)/w}\,dy$. Exact rational certificates give
+$1.7322<w^\dagger<1.7323$ and the **sharp broad-window asymptotic constant**
+
+$$
+C_\ast=\frac12+\frac34F(\alpha_\ast)
+=\frac12+\frac{3}{2(4(w^\dagger)^2-4w^\dagger-1)}
+\in(0.868,0.869).
+$$
+
+The maximum occurs at $\lambda=2$, $v=w^\dagger$, and is approached by source-admissible integer families. The point $w^\dagger$ maximizing $J'$ is distinct from the earlier threshold $w_\ast$ minimizing $J$.
+
+The effective remainder alone yields corrected constant **$0.9$ uniformly for $m\geq60000$**. Agent 41's stronger finite theorem, mathematically accepted by Agent 130, covers all $m\geq63$ with $0.88$; the exact optimal constant over the entire finite-$m$ range has not been determined. Agent 130's asymptotic argument is not itself a proof of a constant below $1$ for every $m\geq63$.
+
+On the source's smaller window, the optimal corrected asymptotic constant is
+$1/2+(79/116)F(\alpha_\ast)$, lying in $(0.834,0.835)$. Therefore **the proposed $0.78$ remains false even after including the shift in the integral**. Agent 41 gives the family
+$m=75t,c=162t,d_0=7200t^2,h=6256t^2$, whose corrected scaled defect tends to a value greater than $9671/11600>0.78$.
+
+Agent 130 additionally gives an explicit finite threshold on a rational-parameter family: for integers $t\geq8000$,
+
+$$
+m=25t,\quad c=54t,\quad d_0=800t^2,\quad h=882t^2,
+$$
+
+and
+
+$$
+m\left(I(54/25,1682/625)-\frac{R(n,k)}m\right)
+>\frac{39}{50}+\frac{51}{116000}.
+$$
+
+The [Agent 130 checker](sims/sharp-uniform-asymptotic-agent130/checker.py) and [saved certificates](sims/sharp-uniform-asymptotic-agent130/checker-report.json) verify the rational stationary-point brackets, uniform remainder coefficient, and explicit thresholds. The unbounded-parameter expansion and asymptotic optimality are analytic theorems. Both concurrent companion derivations are credited; neither adds an original-question count or inherits the original proof's independent review.
 
 ## Review, source, and counting scope
 
