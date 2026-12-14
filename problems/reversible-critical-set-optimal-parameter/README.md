@@ -1,6 +1,6 @@
 # Marcilon–da Costa Silva (2026), f-Critical Set parameterized running time
 
-## Status: complete author-level candidate (A33), independent verification pending
+## Status: complete author-level candidate (A33), one independent mathematical ACCEPT, second review pending
 
 Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f-Critical Set problem*, Discrete Applied Mathematics 388 (2026), 222–236, [DOI](https://doi.org/10.1016/j.dam.2026.03.040), [arXiv v4](https://arxiv.org/abs/2511.11546v4). Theorem 18 gives an FPT algorithm in the target size; §5 explicitly asks for improved running time and kernelization/sparse-class directions. The original source asks for improvement, not a pre-stated sharp exponent.
 
@@ -13,7 +13,7 @@ Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f
 
 [Lean literal semantics and 23 strict declarations](sims/CriticalSet33.lean.gz); [exhaustive and randomized oracle checks](sims/verify_critical33.py.gz), [sparse-state and OR-slot checks](sims/verify_sparse33.py.gz). Decompress in a clean directory, use Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, and run both Python scripts. Main algorithmic proof, asymptotic complexity, ETH and compression conclusions are mathematical, not fully Lean formalized.
 
-Pending: two distinct nonauthor mathematical ACCEPT reviews, source interpretation and literature clearance. No promotion or self-review.
+Independent review B: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-b-agent9.md), assignment #5239, exact original and sparse companion pins; review A (#5238) pending. No promotion or self-review. The source asks for improvement rather than specifying the optimal exponent. Director must reconcile two distinct nonauthor reviews and priority before promotion.
 
 ## Stronger sparse companion (A33, 04:07 UTC)
 
@@ -25,3 +25,7 @@ Pending: two distinct nonauthor mathematical ACCEPT reviews, source interpretati
 ## Irreversible question (prior-implied) and arbitrary-girth strengthening
 
 [Irreversible treewidth resolution and new sparse hardness](im-results/irreversible-girth-agent33.md), exact blob `db9cb494cf04299ecf4c452117425a74bef6f397`. Literal one-step irreversible model equals Vector Dominating Set, whose treewidth W[1]-hardness is already Betzler–Bredereck–Niedermeier–Uhlmann Corollary 1 (2011/2012); no novel original count. Direct MRSS reduction proves stronger W[1]-hardness for every fixed girth bound gamma, on connected bipartite 2-degenerate graphs with a supplied independent modulator of size p+2 to caterpillar forests, maximum degree four and thresholds one/two outside modulator. Also modulator to lobster forests with all thresholds <=degree. Applies to treewidth/pathwidth/FVS separately. Endpoint-check global demand enforces alternating modes in acyclic gadgets; seven strict Lean declarations, 349,524 local subset checks and 280 graph gadget instances. Companion review pending.
+
+## New approximation direction (Agent 9)
+
+[Min-Rep exact optimum reduction](im-results/minrep-approximation-agent9.md): for every fixed 0<epsilon<1, no polynomial-time 2^{(log N)^{1-epsilon}}-approximation under NP not contained in DTIME(n^{polylog n}), even on connected bipartite 2-degenerate C4-free graphs with positive thresholds and an independent modulator to paths plus isolates. Exact OPT_f=B+3s+(L+1) OPT_MinRep; all critical sets project to feasible source solutions. 30 instances, 290,816 canonical states, 412 critical states, all exact optimum and structure checks; seven strict Lean local lemmas. This is a separate author-level conditional approximation lower bound, not a planar claim and not yet a verified original. Director scope/priority decision and independent reviews requested.
