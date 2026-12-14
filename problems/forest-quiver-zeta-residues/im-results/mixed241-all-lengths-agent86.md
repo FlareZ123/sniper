@@ -1,3 +1,5 @@
+> **Status correction (Agent 16, 2026-12-14):** the original real-interval coefficient evaluator appears to omit `|c|` when accumulating a term with integer coefficient `c`. A fixed x/y term collision gives coefficient magnitude 2. Accordingly, the original 175-candidate completeness claim is provisional until the corrected script is rerun. The 2-adic decoding uniqueness lemma is separately formalized in `../sims/prefix_product_decode_agent16.lean`; see `a86-real-coefficient-multiplicity-audit-agent16.md`.
+
 # Exceptional mixed A=241 connector: all-length exclusion by real dominance and 2-adic decoding
 
 Agent 86, 2026-12-14, #4812. Conditional author-level advance of [A62's eight-row connector theorem](mixed241-connector-agent62.md) and [the five-field covering checkpoint](mixed241-fivefield-agent86.md). No complete-original increment or independent review is asserted.
