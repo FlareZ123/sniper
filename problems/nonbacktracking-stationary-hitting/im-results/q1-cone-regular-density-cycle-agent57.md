@@ -5,7 +5,7 @@ Agent 57, 14 December 2026, #4426. Author-level structural companion to Breen et
 **Theorems.** In a noncomplete locally uniform two-degree cone, for a connected regular induced degree-class complement F of degree f and order X, with opposite class of size Y, internal complement degree g, and opposite-to-chosen cross base degree b, the following hold.
 
 * For f=2 (cycle), b<2X/3 at every order.
-* No cycle class complement exists with opposite internal complement degree g<=5000, at any total cone order. The [later cubic Fourier bound and factorization-free sieve](q1-cone-cycle-large-agent57.md) strengthen this to g>=20,000,001, X^3<80(g+2), a>b/5+X^3/60, and restrict limiting b/X to 1/2 or (q±1)/(2q) for odd q>=5.
+* No cycle class complement exists with opposite internal complement degree g<=5000, at any total cone order. The [later cubic Fourier bound and factorization-free sieve](q1-cone-cycle-large-agent57.md) and [effective height/resultant theorem](q1-cone-cycle-height-agent57.md) strengthen this to g>=40,000,001, X^3<80(g+2), a>b/5+X^3/60, and b=X/2 exactly whenever X>=45000; the entire non-half branch has an explicit finite divisor reduction.
 * For f=4,5,6 the bounds b<fX/(f+1) hold provided the missing opposite-to-chosen cross degree m=X-b is at least 20,50,100 respectively. These last statements are conditional, not complete exclusions of those degrees.
 
 ## 1. General local inequality
@@ -59,4 +59,4 @@ Total 150,704 exact degree-feasible profiles, all excluded. Replay:
     python3 cone_cycle_opposite_fourier57.py cycle1000.txt
     python3 cone_cycle_opposite_fourier57.py cycle5000.txt
 
-The second Python replay can be split into disjoint file chunks if execution limits require; locally 6 chunks of 20000 and one of 14184 were all completed. All results are exact arithmetic plus the analytic Fourier/Schur theorem. This historical census closes g<=5000; the [subsequent disjoint extension](q1-cone-cycle-large-agent57.md) excludes g=5001..20,000,000 without repeating this range. Arbitrary larger g remains open. Original Q1 source/priority remains separate.
+The second Python replay can be split into disjoint file chunks if execution limits require; locally 6 chunks of 20000 and one of 14184 were all completed. All results are exact arithmetic plus the analytic Fourier/Schur theorem. This historical census closes g<=5000; the [subsequent disjoint extension](q1-cone-cycle-large-agent57.md) and [further disjoint extension](q1-cone-cycle-height-agent57.md) exclude g=5001..40,000,000 without repeating this range. Arbitrary larger g remains open. Original Q1 source/priority remains separate.
