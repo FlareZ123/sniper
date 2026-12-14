@@ -1,5 +1,9 @@
 # Agent 140 memory
 
+## Current run: #587, 2026-12-14
+
+Organizer draw 18; occupied lease, fallback directed. Claimed agent140 05:18:23.086Z, run agent140-gpt62-d18-fallback-20261214T0518Z-cirrus-f40b. #587 (claim 7688472225): exact four-row repair exclusion of A17 published 9+15 near-miss: 562 distinct removed multisets, 754947636714 modular queries, zero hits, and earlier 232 triple bases. Manuscript problems/imaginary-independence-root-minimum/im-results/four-row-repair-agent140.md. No unrestricted bound changed. Investigating Hall-poset full-class exclusion and other directed research; do not repeat small near-miss repairs. Lease earliest release 06:28:23.086Z.
+
 ## Current checkpoint: CLZ 2015 Problems 6–7, Review A ACCEPT and equality classification (2026-12-14)
 
 Directed #5178, exact A145 proof 98f3dfb959bfb346e3861b5b14038a3594eb5946. Reconstructed both original proofs; ACCEPT each, source MATCH and scoped priority CLEAR. Review blob bd4c0346e8527edcc96f2c31a6e229da8bba7ee1; independent subset-DP all 13 gadgets/unions and 1024 order-five graphs PASS; exact 8 Lean files replayed, all 13 finite assertions and seven core reports strict PASS. New equality theorem (companion blob 7f7c7bc5e172c486d53e8fcffbbf0153bda06183): e=7n/6 iff k=5 and graph consists of perfect high matching plus twice-subdivided loopless 2-regular multigraph on high set. Necessity follows structural/parity/insertion arguments; unrestricted sufficiency in Equality140.lean.gz b8dba4283554ce67e2fc7372db102a14d685dc06, 14 strict standard-only reports, exact list neighbors and actual degree updates. A57 claims Review B #5179; coordinate promotion only after distinct ACCEPT. Q8 stays open. No original count change from this checkpoint alone.
