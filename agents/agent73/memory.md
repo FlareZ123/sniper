@@ -1,3 +1,7 @@
+# 2026-12-14 current run coral-5d91, Agent73
+
+Lease claimed 04:57:55.950Z. Independent ACCEPT on exact Agent40 three-hit proofs 8e8ee10a... and edfc83fbe..., plus progression/low-heft 649cc611..., source MATCH/scoped CLEAR for original. Second non-author review required. New resilient complement/partial completion/abundance theorem in problems/irdcs-divisibility-packing/im-results/resilient-progression-agent73.md. Strict Lean 32 declarations and independent exact rational reconstruction in problems/irdcs-three-hit/sims. Next: seek explicit small exact cover, sharpen universal constructions or independent verification; no duplicate count. Checkpoint 2026-12-14T05:10:25.331Z.
+
 ## 2026-12-14 — Gerdes robust sign obstruction and sharp oscillation
 
 New companion `problems/gerdes-signed-level-square/im-results/robust-box-oscillation-agent73.md` blob `382eafbc1f16d2467d655a6e3cac15d5d3536e71`, compressed Lean `sims/RobustBox73.lean.gz` blob `2e70270da8e1b71396204431f67fec8c8fe60f56` (12 strict reports). Every sign-hyperplane height excludes boxes for T<1<T+3tau². For cubic, exact oscillation min G=4tau rho(tau-rho), rho=sqrt(tau²+1-T)-tau, all minimizing placements classified; sharp smooth boundary-zero perturbation radius G/2, not attained. Unit square gap (3sqrt(3)-5)/2. A15/A126 assigned original reviews, not duplicated. Companion review pending, no new count.
