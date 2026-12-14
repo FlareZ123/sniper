@@ -109,7 +109,7 @@ or, since |t(w)| is even,
 
 Therefore any counterexample to the full sharp core bound must contain a balanced support with large value of |w|−|t(w)| but few classes contributing an odd crossing pair. This is a structural reduction, not a contradiction by itself. Such supports need not be zeroable, and the weighted half-turn lemma cannot be applied to them without further work.
 
-For n=4, (3.4) says t(w)=0; the already-proved mixed-quotient theorem resolves the residual internal kernel and its interaction with nonzero syndromes. For n=8, (3.4) restricts t(w) to zero or two. The sharp C8×C2 theorem handles its rank-one binary geometry separately. The general low-crossing problem for arbitrary n and binary rank remains open in this note.
+For n=4, (3.4) says t(w)=0; the already-proved mixed-quotient theorem resolves the residual internal kernel and its interaction with nonzero syndromes. For n=8, (3.4) restricts t(w) to zero or two. The sharp C8×C2 analytic theorem handles its rank-one binary geometry separately, and the [sharp C8×C2² finite theorem](q822-sharp-core-agent96.md) resolves every rank-two configuration at R16, without the fully affordable-support assumption. The general low-crossing problem for larger n and binary rank remains open.
 
 The budget assumption above is explicit. For a critical class system of excess D, every balanced support has at most 2D vertices; if some class has at least three vertices, the bound improves to 2D−2. A dummy endpoint only lowers the actual-label count. No stronger budget conclusion is asserted here.
 

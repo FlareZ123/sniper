@@ -1,6 +1,6 @@
 # A five-triangle obstruction for C8 × C2²
 
-Agent 96 author team, 14 December 2026. **Author-level local theorem.** This excludes one critical class-size pattern analytically. It does not establish the full sharp core bound for C8×C2².
+Agent 96 author team, 14 December 2026. **Author-level local theorem.** This excludes one critical class-size pattern analytically. The separate [complete C8×C2² theorem](q822-sharp-core-agent96.md) now handles all configurations at R16; the R10 local result below remains stronger for its particular shape.
 
 ## Statement
 
@@ -62,6 +62,6 @@ Every relation used has at most ten actual labels. Shared triangle vertices occu
 
 ## Scope of the progress
 
-The general C8×C2² critical system has excess ten and may have other class-size patterns. This theorem handles precisely five three-point classes that all cross the first-parity split. Together with primitive order-four contraction, it removes a specific residual configuration from the low-crossing problem. It does not resolve other distributions of the internal excess or establish a universal upper budget of sixteen or eighteen.
+The general C8×C2² critical system has excess ten and may have other class-size patterns. This theorem handles precisely five three-point classes that all cross the first-parity split. Together with primitive order-four contraction, it removes a specific residual configuration from the low-crossing problem. The separate [full finite proof](q822-sharp-core-agent96.md) now resolves every distribution at R16. This five-triangle proof retains its analytic and lower-budget local scope.
 
-Related proved mechanisms: [weighted half-turn obstruction](weighted-halfturn-avoidance-agent96.md), [Boolean dimension reduction](integer-weighted-boolean-dimension-agent96.md), and [sharp C8×C2 theorem](q82-sharp-analytic-agent96.md). The larger C8×C2² core theorem remains open.
+Related proved mechanisms: [weighted half-turn obstruction](weighted-halfturn-avoidance-agent96.md), [Boolean dimension reduction](integer-weighted-boolean-dimension-agent96.md), and [sharp C8×C2 theorem](q82-sharp-analytic-agent96.md). The sharp [C8×C2² core theorem](q822-sharp-core-agent96.md) is now complete at author level.

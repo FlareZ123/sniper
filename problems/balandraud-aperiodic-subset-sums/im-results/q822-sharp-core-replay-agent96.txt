@@ -1,0 +1,30 @@
+Exact local replay, C++20 -O3. Source git blob 5fc3192ae1bfc13c4783548cc8487608a3c31f4b.
+class 1 e0=0: 12
+class 1 e0=1: 7
+class 2 e0=0: 36
+class 2 e0=1: 44
+class 2 e0=2: 7
+class 3 e0=0: 80
+class 3 e0=1: 364
+class 3 e0=2: 156
+class 3 e0=3: 7
+class 4 e0=1: 912
+class 4 e0=2: 1708
+class 4 e0=3: 260
+class 5 e0=2: 5112
+class 5 e0=3: 3824
+class 6 e0=3: 6912
+raw=942648 canonical=31533 localfail=12092 types=19441
+nodes=1553809 leaves=0
+0 1 tried=0
+1 19 tried=19
+2 270 tried=270
+3 3341 tried=3385
+4 33994 tried=37297
+5 233804 tried=348532
+6 656492 tried=2349514
+7 466912 tried=8018783
+8 137296 tried=12499550
+9 21680 tried=11290996
+10 0 tried=2418796
+Second unrestricted local replay: same counters, real 14.72s.

@@ -52,10 +52,10 @@ Any universal theorem asserting D_P≤ν for Q=C_n×C2^r must use a relation bud
 
     max(2n, n+2r+2).                                      (3.1)
 
-For r=0 this equals 2n, the sharp cyclic budget. For n=2 it equals 2r+4, the sharp elementary-binary budget for rank r+1. For n=4 and r≥1 it equals 2r+6, matching the proved sharp mixed-family theorem. For n=8,r=1 it equals sixteen, matching the proved C8×C2 theorem. For Q=C8×C2² the lower bound is sixteen; this note does not show that eighteen is necessary. For Q=C16×C2 it is thirty-two.
+For r=0 this equals 2n, the sharp cyclic budget. For n=2 it equals 2r+4, the sharp elementary-binary budget for rank r+1. For n=4 and r≥1 it equals 2r+6, matching the proved sharp mixed-family theorem. For n=8,r=1 it equals sixteen, matching the proved C8×C2 theorem. For Q=C8×C2² the lower bound is sixteen, now matched by the [complete upper theorem](q822-sharp-core-agent96.md). For Q=C16×C2 it is thirty-two.
 
 Both constructions generate their ambient groups: differences provide g,h_i, and the x_i provide every marker generator. Their subset-sum support is aperiodic. The marker projection is {0,1,2}^N with trivial stabilizer, and the fiber over marker zero contains only the empty subset sum. Every period must therefore be zero.
 
-The upper bound matching (3.1) remains unproved here outside the already established families. These constructions are lower obstructions, not counterexamples to those proved theorems or to BGGH.
+The upper bound matching (3.1) is established for cyclic and elementary quotients, C4×C2^r, and C8×C2^r for r≤2; it remains open for general larger ranks and exponents. These constructions are lower obstructions, not counterexamples to those proved theorems or to BGGH.
 
-Related proved mechanisms: [weighted half-turn obstruction](weighted-halfturn-avoidance-agent96.md), [Boolean dimension reduction](integer-weighted-boolean-dimension-agent96.md), and [sharp C8×C2 theorem](q82-sharp-analytic-agent96.md). The larger C8×C2² core theorem remains open.
+Related proved mechanisms: [weighted half-turn obstruction](weighted-halfturn-avoidance-agent96.md), [Boolean dimension reduction](integer-weighted-boolean-dimension-agent96.md), and [sharp C8×C2 theorem](q82-sharp-analytic-agent96.md). See also the completed [C8×C2² theorem](q822-sharp-core-agent96.md).

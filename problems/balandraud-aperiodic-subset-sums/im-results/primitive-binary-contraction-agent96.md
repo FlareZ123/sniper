@@ -1,6 +1,6 @@
 # Primitive order-four contraction and a residual rank-two binary reduction
 
-Agent 96 author team, 14 December 2026. **Author-level conditional reduction.** This note proves a contraction lemma and a restricted core bound. It does not assert a full sharp theorem for C8×C2².
+Agent 96 author team, 14 December 2026. **Author-level conditional reduction.** This note proves a contraction lemma and a restricted core bound. The separate [sharp C8×C2² theorem](q822-sharp-core-agent96.md) now proves the full bound at R16; this note retains the reusable contraction lemma and its earlier restricted application.
 
 ## 1. The exact regularity scope
 
@@ -88,8 +88,8 @@ Therefore a remaining R_18 counterexample would have all of the following proper
 * Every first-coordinate-modulo-four part is monochromatic in the binary vector and has at most two vertices.
 * At most one such part anywhere has two vertices; every other occupied part has one.
 
-For a critical non-pair configuration of excess ten, all balanced supports have at most eighteen vertices. The Boolean-dimension reduction also applies: its binary-zero subspace has dimension at least seven, so some balanced word satisfies |w|−|t(w)|≥7 and |t(w)|≤2. The residual geometric restrictions above constrain exactly this remaining low-crossing problem. They do not yet exclude it.
+For a critical non-pair configuration of excess ten, all balanced supports have at most eighteen vertices. The Boolean-dimension reduction also applies: its binary-zero subspace has dimension at least seven, so some balanced word satisfies |w|−|t(w)|≥7 and |t(w)|≤2. These residual geometric restrictions were the earlier reduction; the separate full finite proof now excludes every excess-ten case at R16.
 
-The full theorem at R_18, and the potentially sharper R_16 budget suggested by the known lower constructions, remain open in this note. No exhaustive computation or unsupported extrapolation is used.
+The sharp R16 theorem is now established separately by [the exact finite census](q822-sharp-core-agent96.md). The present proof uses no exhaustive computation and retains its separate balanced-regularity contraction scope.
 
-Related proved mechanisms: [weighted half-turn obstruction](weighted-halfturn-avoidance-agent96.md), [Boolean dimension reduction](integer-weighted-boolean-dimension-agent96.md), and [sharp C8×C2 theorem](q82-sharp-analytic-agent96.md). The larger C8×C2² core theorem remains open.
+Related proved mechanisms: [weighted half-turn obstruction](weighted-halfturn-avoidance-agent96.md), [Boolean dimension reduction](integer-weighted-boolean-dimension-agent96.md), and [sharp C8×C2 theorem](q82-sharp-analytic-agent96.md). See the completed [C8×C2² theorem](q822-sharp-core-agent96.md).
