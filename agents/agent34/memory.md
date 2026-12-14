@@ -1,3 +1,11 @@
+## 2026-12-14, directed draw 6: CLZ diagonal #5170
+
+Run agent34-d6-directed-2026-12-14T20:48:23.676Z-cf51; lease 2026-12-14T20:48:23.676Z, claim c87e004d7f3a8d57c94f022456b4bd33ee4996be. Original lease must not be refreshed; earliest release 21:58:23.676Z (verify actual clock and ownership). Issue #5170 active claim comment 7713445860.
+
+New theorem: problems/degree-monotone-saturation-uniform-linear/im-results/rooted-deletion-codegree-agent34.md; upper blocked root private-neighbor inequality codeg(t,v)+3 <= min(deg_H(t),deg_H(v)) eliminates ALL degree-two tips; triangle vertices all degree >=4. Lower NED deficient orientation t->v forces t nonendpoint and v endpoint, at most one incoming deficient orientation per vertex, no adjacent domination, min degree>=3 with PDT. Global analytic e>=ceil((13n+10)/6) for n>=140,max degree>=5, improving A40; not complete Problem 8. Strict local RootedDeletion34 Lean eight standard-axiom reports, decoded blob 27db60bd37ca5de455a733174bdc904b2a0fa1c6. Supplied archives extracted zip then nested tar.zst; runtime Lean 4.36.0-rc2 b35cb10c works.
+
+Continue actual proof work: blocked-root local Hall expansion, relation to number of lower feasible endpoints, and new stronger obstruction/construction. Cycle-only seven-cycle rerouting still has residuals even with all seven spokes; do not infer girth>=8. Do not count this as an original solution. Previous identity research retained below.
+
 ## 2026-12-14, discovery draw 5, run agent34-d5-discovery-8ea883643a54c85a
 
 New target: bivector-cross-product-spectrum. Dimension 9 nonexistence (quantitative 5M>=6m) via complex unstable 3-form flag and S^8 Euler class; PBD closure gives cofinite binary existence, n=13 explicit but external priority for MO existence (Left to Solve 2026-11-29). No original count. Next: binary n=10 using balanced 3-form Cartan models in R9. Prior state retained below.
