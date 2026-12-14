@@ -43,7 +43,7 @@ theorem length60_profiles_have_g1_lt_32_and_g2_eq_48 :
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 theorem length60_profiles_excluded_by_support_bound :
-    ∀ p ∈ length60Profiles, profileG2 p ≤ 46 → False := by
+    ∀ p ∈ length60Profiles, profileG2 p ≤ 43 → False := by
   intro p hp hsmall
   have h := length60_profiles_have_g1_lt_32_and_g2_eq_48 p hp
   omega
