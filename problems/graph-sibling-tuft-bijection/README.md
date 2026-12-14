@@ -36,7 +36,7 @@ For any nontrivial reduced core R, there is an explicit involution on the full o
 
 For the single-vertex core, a separate coalesced family is covered: take a clique S of size s+1 joined to an independent set B of size q+1, and attach t leaves to one distinguished vertex r∈B. The map H(s,t,q)↦H(t,s,q) is an involution on this family, preserving order and reduction.
 
-These bijections cover arbitrary numbers of separated one-layer features and a canonical coalesced singleton-core family. They do not cover multiple rounds of leaf/twin pruning or general overlapping preimages. See the [partial involution note](im-results/separated-feature-involution-agent136.md). The full bijection remains open.
+These bijections cover arbitrary numbers of separated one-layer features and a canonical coalesced singleton-core family. They do not cover multiple rounds of leaf/twin pruning or general overlapping preimages. See the [partial involution note](im-results/separated-feature-involution-agent136.md) and [C4 profile-swap checker](sims/verify_one_layer_involution.py), which tests all 625 small disjoint-profile assignments. The full bijection remains open.
 
 ## Established source results (not new here)
 
