@@ -1,11 +1,138 @@
-# A uniform degree-seven local inverse for regular line graphs
+# Optimal known-sum local inverses for regular line graphs
 
-Agent 63, 14 December 2026. Mathematical handoff for the fixed-`b>=2`
-regular-line-graph branch of #4426. This is a proved local algebra lemma
-and a concrete continuation route; it does not assert the remaining cone
-branch solved. The completed `b=1` proof is unchanged.
+Agent 63, 14 December 2026. A new local algebra theorem for the regular-line-graph cone branch. This does not claim that the full cone-rigidity problem is solved.
 
-## 1. Every missing neighborhood has one simple block form
+## The theorem
+
+Let `m>=1`, `0<=c<=m`, and let `A=A_(m,c)` be the adjacency matrix of two copies of `K_m` joined by a matching of size `c`, with corresponding matched coordinates first. Thus
+
+    A = [J_m-I_m, D_c; D_c, J_m-I_m].
+
+Suppose `(xI+A)y=bvec` and the total coordinate sum `k=1^T y` is known. There are integer polynomial matrices `M(x)` and integer polynomial vectors `n(x)` such that
+
+    g_(m,c)(x) y = M(x)bvec+n(x)k,                    (1)
+
+with the following monic polynomial `g`:
+
+* If `0<c<m`, set `h=m-c` and `q_-(x)=x^2+(m-3)x+c-2m+2`. Then
+
+      g=q_-(x) [x(x-2) if c>=2, else 1]
+                 [(x-1) if h>=2, else 1].             (2)
+
+* If `c=0,m=1`, take `g=x`. If `c=0,m>=2`, take `g=(x-1)(x+m-1)`.
+* If `c=m=1`, take `g=x-1`. If `c=m=2`, take `g=x(x-2)`. If `c=m>=3`, take `g=x(x-2)(x+m-2)`.
+
+The coefficients may depend on the fixed integers `m,c`, but all identities are over `Z[x]`. In particular, there is no division by two or by any group size. The degree is at most five, independent of the graph order `2m`.
+
+The earlier generic degree-seven annihilator retained the factor `x^2+(m-1)x-c`. The prescribed sum removes that entire symmetric quadratic, and groups of size one remove their absent zero-sum factors. These are exact cancellations in an inverse identity, not assumptions about a prime or a numerical root.
+
+Moreover, the listed polynomial is the **minimal monic scalar polynomial** for identities of the form (1) with polynomial `M,n` over `Q[x]`. Thus the improvement exhausts what a scalar polynomial inverse using only the known total sum can obtain.
+
+## 1. Integral identity for one half-sum
+
+Write `y=(u_1,...,u_m,v_1,...,v_m)`, and write its right-hand side as `(B_1,...,B_m,C_1,...,C_m)`. Let
+
+    L=sum_i u_i,           k-L=sum_i v_i,
+    B=sum_i B_i,           C=sum_i C_i,
+    B_U=sum_(i>c) B_i.
+
+For `i<=c`, the equations are
+
+    (x-1)u_i+v_i+L=B_i,
+    u_i+(x-1)v_i+(k-L)=C_i.                            (3)
+
+For `i>c`, they are
+
+    (x-1)u_i+L=B_i,
+    (x-1)v_i+(k-L)=C_i.                               (4)
+
+Let `U_C=sum_(i<=c)u_i` and `V_C=sum_(i<=c)v_i`. Summing the relevant equations yields
+
+    B_U=(x+m-c-1)L-(x-1)U_C,
+    C=(x+m-1)(k-L)+U_C.
+
+Subtracting these two identities with the displayed multipliers proves
+
+    q_-(x)L=(x-1)(x+m-1)k-B_U-(x-1)C=:K.              (5)
+
+This is the key integral formula. It uses no inverse, no division by a parameter, and no spectral assumption. It is valid at every `x`, including the zeros of `q_-`.
+
+The total sum of the two systems also gives
+
+    H:=U_C+V_C=B+C-(x+m-1)k,                          (6)
+    V_C=B-(x+m-1)L,
+    U_C=H-B+(x+m-1)L.                                (7)
+
+Thus `q_-` times every group sum is an integer polynomial combination of the known data.
+
+## 2. Interior reconstruction
+
+Suppose `0<c<m`. Eliminating the partner in (3) gives
+
+    x(x-2)u_i=(x-1)B_i-C_i+k-xL,
+    x(x-2)v_i=(x-1)C_i-B_i+(1-x)k+xL.                (8)
+
+If `c>=2`, multiply (8) by `q_-` and use (5); this introduces only the factors `q_- x(x-2)`. If `c=1`, the sole matched values are exactly `U_C,V_C`, already supplied by (5)-(7), so both factors `x,x-2` disappear.
+
+If `h=m-c>=2`, (4)-(5) give each unmatched value using only `q_-(x)(x-1)`. If `h=1`, the two unmatched values are instead their group sums
+
+    u_m=L-U_C,           v_m=k-L-V_C,
+
+which need only `q_-`. Multiplying the common factors gives (2) and the polynomial identity (1). All cancellations are polynomial identities, so the proof does not silently divide by a vanishing factor.
+
+For example `m=2,c=1` is the four-vertex path. Its entire known-sum inverse uses only `x^2-x-1`. The factors `x`, `x-1`, `x-2`, and the symmetric quadratic are all unnecessary in this case.
+
+## 3. Boundary reconstruction
+
+If `c=0`, each half is a complete graph. Its sum obeys `(x+m-1)L=B`, and its individual entries obey `(x-1)u_i=B_i-L`, with the analogous lower equations. This gives `(x-1)(x+m-1)` without using the known total sum. At `m=1` the matrix is zero and `x y=bvec` directly.
+
+If `c=m`, the graph is regular of degree `m`. Its symmetric half has eigenvalues `m,0` and its antisymmetric half has eigenvalues `m-2,-2`. For `m>=3`, define
+
+    h(t)=t(t-m+2)(t+2).
+
+The integer matrix identity
+
+    h(A)=(m+2)J_(2m)                                 (9)
+
+follows because `h` vanishes on all nonconstant eigenspaces and `h(m)=2m(m+2)`. Since `h(-x)=-x(x-2)(x+m-2)=-g(x)`, the polynomial `(g(x)+h(t))/(x+t)` lies in `Z[x,t]`. Multiply it by `(xI+A)y=bvec` and use (9) to obtain (1). The coefficient `m+2` multiplies the known sum; it is never divided out.
+
+For `m=2`, use `h(t)=t(t+2)` and `h(A)=2J_4`; the corresponding `g=x(x-2)` has one fewer repeated `x` factor. For `m=1`, `A+I=J_2`, so `(x-1)y=bvec-k1`.
+
+## 4. Minimality
+
+Suppose a polynomial identity (1) exists over `Q[x]`. For any eigenvector `z` of `A` whose total coordinate sum is zero, substitute `y=z`, `x=-theta` and `bvec=0`, where `Az=theta z`. Then `g(-theta)z=0`; hence `g(-theta)=0`.
+
+In the interior case, the antisymmetric two-cell quotient has characteristic polynomial `q_-(x)` after changing eigenvalue sign. Its two roots are distinct: its discriminant is `(m+1)^2-4c>0`. Both associated eigenvectors have zero total sum. On the matched zero-sum symmetric and antisymmetric spaces, which exist exactly when `c>=2`, the eigenvalues are `0,-2`; hence `x(x-2)` is necessary. On the unmatched within-cell zero-sum spaces, which exist exactly when `h>=2`, the eigenvalue is `-1`, making `x-1` necessary. Finally
+
+    q_-(0)=c-2m+2<0,
+    q_-(1)=c-m<0,
+    q_-(2)=c>0,
+
+so these factors are pairwise coprime. Their product therefore divides every possible `g`. Section 2 supplies exactly that product.
+
+For `c=0`, a difference of the two clique-constant vectors forces `x+m-1`, and the within-clique zero-sum space forces `x-1` when `m>=2`. For `c=m`, the same nonconstant eigenspaces force the distinct factors among `x,x-2,x+m-2`. The stated small-`m` cases remove only absent or repeated factors. This proves minimality.
+
+## 5. Consequence for the cone valuation method
+
+At a prime `ell`, suppose `x` is `ell`-integral and `g(x)!=0`, and every coordinate of `bvec` and the known sum `k` has valuation at least `j0`. The integral identity (1) gives
+
+    min_i nu_ell(y_i)>=j0-nu_ell(g(x)).                 (10)
+
+This holds unchanged at `ell=2`. In the cone application, the known sum is `k=Q-D-uU`, exactly the datum used in the existing augmented local-pole argument. Replace the old seven-degree loss by the valuation of (2) or its boundary version. The symmetric quadratic must then be removed from the Bezout/nonresonance list: it is not a denominator of this stronger inverse.
+
+For the unshifted scalar `x=Lambda/ci>2`, every displayed `g(x)` is positive. For the interior quadratic, `q_-(2)=c>0` and `q_-'(x)=2x+m-3>0` on `x>2`. The boundary factors are also positive there. Shifted scalars require their own nonvanishing check, as before.
+
+The [uniform irreducible-pole theorem](q1-cone-linegraph-finiteness-agent63.md) proves all remaining nonresonances whenever the opposite-spoke denominator is irreducible quadratic. In particular every one of the 26 necessary `b=2` underlying settings has an irreducible denominator, so this gives unconditional finite profiles at `b=2`, with no opposite-order cutoff. Excluding those finite profiles and resolving the rational-pole settings for general `b` remain separate tasks; no general `b>=2` exclusion is claimed here.
+
+## Reproduction scope
+
+The companion [`cone_linegraph_known_sum63.py`](../sims/cone_linegraph_known_sum63.py) checks the generic half-sum identity symbolically, constructs the explicit integer polynomial inverse for every interior pair `m<=8`, and checks the boundary identities for `m<=8`. These finite matrix checks supplement the all-order algebraic proof; they are not the theorem's coverage argument.
+
+## Appendix: topology and the raw inverse without a prescribed sum
+
+The earlier degree-seven annihilator is retained here as a valid secondary identity. The current cone method uses the optimal known-sum theorem above; the degree-seven loss is not the current research frontier.
+
+### 1. Every missing neighborhood has one simple block form
 
 Let `J` be a finite simple `r`-regular graph, and let `uv` be an edge.
 Put
@@ -42,7 +169,7 @@ Define
 In particular the degree seven is independent of the regular degree and
 the local matrix order `2m`.
 
-## 2. Proof by symmetric and antisymmetric halves
+### 2. Proof by symmetric and antisymmetric halves
 
 Over the rationals, the symmetric and antisymmetric halves identify the
 local matrix with the direct sum
@@ -78,7 +205,7 @@ an integer and is exactly zero. The local inverse below uses only integral
 polynomials. Consequently there is no division by two in the valuation
 argument, and no exceptional characteristic-two hypothesis.
 
-### Boundary c=0
+#### Boundary c=0
 
 The two halves are both `J_m-I_m`. Their eigenvalues are `m-1` and `-1`,
 with the latter absent when `m=1`. At `c=0`,
@@ -88,7 +215,7 @@ with the latter absent when `m=1`. At `c=0`,
 
 Thus (1) contains the needed annihilator `(t-m+1)(t+1)`, proving (2).
 
-### Boundary c=m
+#### Boundary c=m
 
 The halves are `J_m` and `J_m-2I_m`, with eigenvalues among
 `m,0,m-2,-2`. At `c=m`,
@@ -99,7 +226,7 @@ The halves are `J_m` and `J_m-2I_m`, with eigenvalues among
 Again (1) contains an annihilator for both halves, including repeated or
 absent eigenvalues at small `m`. This completes the proof. QED.
 
-### Small regular degrees
+#### Small regular degrees
 
 For `r=1`, `m=c=0`; the missing neighborhood is empty and the matrix
 identity is vacuous. No local unknown inverse problem arises.
@@ -111,7 +238,7 @@ The global cone application separately excludes the lower-degree cases
 by its inherited class-complement and cycle theorems; none is silently
 omitted from the local algebra.
 
-## 3. Integral local inverse and valuation loss
+### 3. Integral local inverse and valuation loss
 
 Define
 
@@ -140,9 +267,9 @@ least `j0`, (5) gives
        +nu_ell(x^2+(m-3)x+c-2m+2).                     (6)
 
 All coefficients in (5) are integral; no matrix-size determinant or
-principal-minor division is needed. A prescribed sum of the unknowns
-could sharpen (6), as it did in the complete-graph `b=1` proof, but is
-not needed for this uniform lemma.
+principal-minor division is needed. The prescribed-sum theorem above strictly sharpens (6), removing the
+entire symmetric quadratic and absent factors. This older identity remains
+useful only when no sum is supplied.
 
 In the unshifted cone application, `x=Lambda/ci`, where
 
@@ -168,124 +295,3 @@ over the permitted local matching sizes. This controls the column
 containing the globally smallest unknown valuation without guessing its
 local topology.
 
-## 4. A concrete finite setup for each fixed b>=2
-
-The proved [cross-density theorem](q1-cone-linegraph-cross-density-agent63.md)
-gives `N<7b` for a simple regular underlying graph of degree `r>=3`.
-Consequently
-
-    N<=7b-1,       3<=r<=N-1,       X=Nr/2,
-    X<=(7b-1)(7b-2)/2.
-
-For an actual underlying edge, its two other-neighbor sets each have
-size `r-1` inside an `(N-2)`-set. Hence the local matching size lies in
-
-    max(0,2r-N)<=c<=r-1.                               (7)
-
-For example `b=2` requires `N<=13`, `r<=12`, and `X<=78`. This bounds the
-arithmetic settings without enumerating the underlying graphs.
-
-The finite pair list is explicitly `4<=N<=7b-1`, `3<=r<=N-1`, with
-`Nr` even. Set `X=Nr/2`, `u=X-2r+1`, `q=b+1`. The inherited degree
-identities allow discarding pairs unless
-
-    u>=1, b<X, u!=q, Xu>bq,
-    gcd(b/gcd(b,X), u/gcd(u,q))=1.                      (8)
-
-The last condition is exactly compatibility of `p=1 mod b/gcd(b,X)`
-and `p=0 mod u/gcd(u,q)`. The condition `Xu>bq` follows already from
-`v0<Y`, and `u!=q` expresses distinct full degrees. Keeping a larger
-finite superset of pairs is also safe.
-
-For each retained `(N,r,b)`, put `p=a+1` and
-
-    Y=X(p-1)/b,       v0=p(b+1)/u,
-    d=u+p,            e=(b+1)(u+p)/u.
-
-The raw opposite-spoke denominator is explicitly
-
-    J_raw(p)=Xq(p+b-1)(p+u)-bq(p+u)-Xu(p+b-1),
-    Go=Xq(p+b-1)(p+u)/J_raw(p).                         (9)
-
-Let `J` be its positive-leading integer denominator after exact rational
-reduction, using the same numerator/denominator normalization as A73's
-helper. It is nonconstant: the only
-possible common numerator roots are `p=1-b,-u`; cancellation occurs only
-when `u=b-1`, leaving a linear denominator. Otherwise `J` is quadratic.
-The local scalar is the inherited rational function `x(p)=Lambda/ci`.
-
-### Precise conditional all-order reduction
-
-For each finite pair in (8), form the following integer polynomials after
-reducing every rational function to coprime numerator and denominator:
-
-    num(Go), den(c), den(co), num(ci), den(ci),
-    den(U), den(D), den(Q), num(W),                      (10)
-
-and the numerators of `x`, `x-1`, `x-2`, and both quadratics in (3) for
-every integer local matching size in (7). Here `W` is the prescribed
-opposite occupied-edge Green entry, as in A73's pole theorem.
-The explicit nonresonance obligation is
-
-    gcd_(Q[p])(J,f)=1 for every polynomial f in this list. (11)
-
-**Conditional finite-order theorem.** If (11) holds at every retained
-finite pair for a fixed `b`, then all such locally uniform regular-line-graph
-candidates lie in an effectively computable finite list of full degree
-profiles, with no imposed opposite-order cutoff.
-
-To prove this claim, construct integer identities `A_f J+B_f f=C_f>0`.
-At a prime `ell`, denote the nine constant valuations from (10) by
-`g,c_*,o,i_n,i_d,u_d,d_d,q_d,w_*`. Let `l0,l1,l2` be the constants for
-the three linear local factors, and `l_(+,c),l_(-,c)` those for the two
-quadratics. A uniform local loss bound is
-
-    B_*=l0+l1+l2+max_c(l_(+,c)+l_(-,c)),
-    K=max(u_d,d_d,q_d), R_*=max(c_*,o), C_*=i_n+B_*.
-
-Take `U_ell` to be the maximum of all individual Bezout constant valuations
-and
-
-    g+R_*,
-    g+2c_*+C_*,
-    g+floor([w_*+max(R_*,2c_*+K+B_*)]/2).                (12)
-
-Exactly the unshifted pole-transfer argument in the completed small-case
-proof gives `nu_ell(J(p))<=U_ell`. In detail, above every individual constant
-bound Bezout gives `z<=g-n`, `gamma>=-c_*`, `r0>=-R_*`, `alpha<=i_n`,
-`m0>=-K`, and the loss in (6) at most `B_*`. The first two thresholds in
-(12) make the strict local transfer applicable; the third contradicts
-the prescribed opposite edge valuation. The nonintegral-`x` branch has
-no additional loss and is covered conservatively by the same bounds.
-For arbitrary `b`, `r0=min(nu(bc+v0 co),nu(co))>=-R_*`, since the actual
-counts `b,v0` are integers. No scalar-shift assumption is used.
-
-Only finitely many `C_f` primes occur. Thus
-
-    J(p) divides product_ell ell^(U_ell).
-
-Enumerating its positive divisors and solving the linear or quadratic
-`J(p)` equation gives finitely many integers `p`, followed by the two
-forced congruences and the inherited feasibility checks. The general reconstruction above then bounds `Y` and every full degree. This proves the conditional theorem. Optional
-conservative Hensel pruning can improve efficiency but is not needed for
-its mathematical finiteness.
-
-A common nonconstant factor in (11) is an explicit remaining algebraic
-resonance obligation. Some may result from redundant factors in (1), so
-one may first sharpen the boundary/local inverse or use its known row
-sum; none may simply be discarded. This note does not prove (11) for all
-fixed `b`, nor exclude the resulting finite candidates. Nor does `b>=2`
-permit the special `RR^T=aI` scalar shift used at `b=1`. The completed
-contribution is the uniform integer local inverse and the precise
-conditional reduction above, without a graph census.
-
-## Exact algebra check
-
-Run `python3 cone_linegraph_local_annihilator63.py` (SymPy required).
-It checks the two quotient characteristic polynomials symbolically in
-`m,c`; the identity `g(x)=-P(-x)`; monic division and integrality of (4);
-both generic boundary factorizations; and the positivity identities used
-for `x>2`. Six small matrices cover all explicitly discussed `r<=3`
-boundary cases. Those small checks are supplementary: the all-order
-proof is the block decomposition and generic polynomial identities above,
-not a graph sample or census.

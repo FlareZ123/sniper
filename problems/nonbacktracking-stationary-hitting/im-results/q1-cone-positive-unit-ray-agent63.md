@@ -120,9 +120,9 @@ f(f-2-r)<=sum_v i_v<=r floor(f/2),
 
 which proves (6). A simpler consequence is `X>=ceil((8f-1)/3)`. These order bounds apply whether or not the graph has triangles or quadrilaterals; they use only regularity and the stated private-neighbor property.
 
-## Precise unresolved frontier: the negative unit ray
+## Negative-unit successor theorem and remaining frontier
 
-The adjacent case `m=-1` is **not resolved here**. A future attack can start from the following complete scalar reduction, without repeating the zero and positive-unit rays.
+The adjacent case `m=-1` is now governed by the [negative-unit successor theorem](q1-cone-negative-unit-ray-agent63.md): at every regular degree it forces `b<f^2+f^(5/2)`, with no private-neighbor assumption; with private neighbors it is completely excluded for `f<=12`, at every opposite order. The remaining private-neighbor branch has `f>=13` and only finitely many `b` at each fixed degree. The scalar reduction below remains useful for that precise frontier, without repeating the completed zero and positive-unit rays.
 
 ```
 X=b+f-1, u=b-2, q=b+1,
@@ -150,4 +150,4 @@ v0=e0(t-g0), g=Y-1-v0.
 
 These follow from `b s=X(d+1)` and the coprime degree ratio `d:e=d0:e0`. The remaining positive-degree, distinct-degree, graph parity, and simple-graph bounds must still be imposed. Conversely these formulas reconstruct the scalar reciprocity identities when those bounds hold.
 
-Here `C<0`, whereas `F2,FL` are nonzero, so the exact fixed-parameter primitive divisor reduction applies. The common-factor identity `s=Bn,e=An`, which drives the `m=0` proof, is replaced by the inhomogeneous equation `b1*n-d0*t=1`; the zero-ray cancellation cannot simply be reused. No all-order exclusion of this remaining ray is asserted. More distant values of `m`, class complements without private neighbors, and unrestricted cone rigidity also remain open, and the original-problem count is unchanged.
+Here `C<0`, whereas `F2,FL` are nonzero, so the exact fixed-parameter primitive divisor reduction applies. The common-factor identity `s=Bn,e=An`, which drives the `m=0` proof, is replaced by the inhomogeneous equation `b1*n-d0*t=1`; the zero-ray cancellation cannot simply be reused. The successor's exact divisor and real-margin proof closes every private-neighbor profile through degree twelve; no all-degree exclusion of the negative-unit ray is asserted. More distant values of `m`, higher-degree negative-unit profiles, class complements without private neighbors, and unrestricted cone rigidity remain open. The original-problem count is unchanged.
