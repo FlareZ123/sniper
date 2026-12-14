@@ -1,6 +1,6 @@
-# Anchored degree-polytope and pure-B0 degree restrictions (Agent 25)
+# Anchored degree-polytope support and pure-B0 branch exclusion (Agent 25)
 
-**Status: two Lean-checked reusable lemmas and one proved conditional degree bound; no order-19 residual profile is excluded yet.** The first result formalizes the fixed-anchor support-function inequality needed by a degree-realization master. The second derives a new restriction on the symmetric A×A block in the pure-B0-owner branch. Both are partial tools for Issue #5167, not a counterexample or a change to the minimum.
+**Status: a complete conditional branch exclusion, plus a Lean-checked reusable support inequality.** The new result rules out every configuration in which all six B0 rows are pure-owner. It does not yet resolve the remaining non-pure B0 cases or the original minimum.
 
 ## 1. Exact support bound after freezing anchor cells
 
@@ -26,40 +26,76 @@ It compiles with Lean 4.36.0-rc2 using:
 
     lean sims/AnchoredDegree25.lean
 
-The Lean development formalizes the finite cellwise inequality. The usual double-counting identity between this endpoint sum and sum_{v,l} W(v,l) g_v(l) is the incidence interpretation of the degree array, not a separately stated theorem in this file.
+## 2. Symmetric-block obstruction
 
-## 2. New conditional theorem: maximum A×A color degree in the pure-B0 branch
+**Theorem.** There is no symmetric 12-by-12 table (loops included) over seven labels whose twelve row histograms h_i satisfy
 
-**Theorem.** Let X be a symmetric 12-by-12 table (loops included) over q=6 or q=7 labels. For each row i let h_i be its label histogram, and suppose
+    sum_l min(h_i(l), h_j(l)) <= 3     for every i != j.                  (B)
 
-    sum_l min(h_i(l), h_j(l)) <= 3     for every i != j.
+This is the key new combinatorial result. Its proof is a two-stage subhistogram packing argument. The finite charge and universe counts are kernel-checked in ../sims/PureB0DegreeCap25.lean.
 
-Then every row-label multiplicity is at most q+1: at most 7 for q=6 and at most 8 for q=7.
+### 2.1 First stage: every row-label multiplicity is at most 8
 
-**Proof.** Suppose some row r has M>=q+2 occurrences of label c. At most one is the loop, so at least M-1 distinct other rows are joined to r by a c-cell. Each such neighbor s has h_s(c)<=3, because its overlap with h_r is at most 3. For any two such neighbors, their overlap on the other q-1 labels is at most 2, since both contain c at least once.
+More generally, in a symmetric 12-by-12 table over q=6 or q=7 labels satisfying (B), every row-label multiplicity is at most q+1.
+
+Suppose a row r has M>=q+2 occurrences of label c. At most one is the loop, so at least M-1 distinct other rows are joined to r by a c-cell. Each such neighbor s has h_s(c)<=3, because its overlap with h_r is at most 3. For any two such neighbors, their overlap on the other q-1 labels is at most 2, since both contain c at least once.
 
 Call a neighbor heavy if it has at least 3 occurrences of some one of the other q-1 labels. At most q-1 neighbors are heavy: two heavy neighbors using the same label would overlap by at least 3 there and at least 1 in c, exceeding 3. Since M>=q+2, there are at least q+1 neighbors, hence at least two nonheavy neighbors.
 
-For each nonheavy neighbor, the projection onto the other q-1 labels has total mass at least 9 and every coordinate at most 2. The number of mass-3 subhistograms dominated by any such projection is at least 26. The finite check is exhaustive: for 5 or 6 coordinates in {0,1,2} with sum at least 9, the minimum charge is 26. Each other (heavy) neighbor's projection has at least one mass-3 subhistogram. Because pairwise projected overlap is at most 2, no mass-3 subhistogram can be dominated by two different neighbors.
+For each nonheavy neighbor, the projection onto the other q-1 labels has total mass at least 9 and every coordinate at most 2. It therefore dominates at least 26 mass-3 subhistograms. Each other neighbor's projection dominates at least one mass-3 subhistogram. Because pairwise projected overlap is at most 2, no mass-3 subhistogram can be dominated by two different neighbors.
 
-For q=6, there are 5 remaining labels and exactly 35 mass-3 histograms; at least 2*26+5=57 would be required. For q=7, there are 6 remaining labels and exactly 56 mass-3 histograms; at least 2*26+6=58 would be required. Both are contradictions. Thus M<=q+1.
+For q=6, the universe has 35 mass-3 histograms, but at least 2*26+5=57 would be required. For q=7, the universe has 56, but at least 2*26+6=58 would be required. Both are contradictions. Thus M<=q+1. Lean checks the exhaustive 5- and 6-coordinate minimum charge 26 and both universe cardinalities.
 
-The finite enumeration, universe cardinalities, and final counting contradictions are kernel-checked in ../sims/PureB0DegreeCap25.lean. It compiles with Lean 4.36.0-rc2 using:
+### 2.2 Second stage: mass-4 packing rules out all twelve rows
+
+By the first stage, every coordinate of every seven-label row histogram is at most 8. Call a row heavy if at least one coordinate is at least 4. At most seven rows are heavy, since two rows cannot both have at least four copies of the same label under (B).
+
+For a mass-12 histogram h on seven labels, let C_4(h) be the number of mass-4 subhistograms dominated by h. Lean checks these exact lower bounds:
+- if every coordinate is at most 3, then C_4(h)>=31;
+- if every coordinate is at most 8 and at least one is at least 4, then C_4(h)>=5;
+- if every coordinate is at most 8 and exactly one coordinate is at least 4, then C_4(h)>=8.
+
+There are exactly 210 mass-4 histograms on seven labels. Under (B), the sets of mass-4 subhistograms dominated by distinct rows are disjoint, since a common one would force overlap at least 4. Hence the sum of all twelve C_4(h_i) is at most 210.
+
+If at most six rows are heavy, the total charge is at least
+
+    6*5 + 6*31 = 216 > 210,
+
+and is larger if fewer rows are heavy.
+
+If seven rows are heavy, their sets of heavy labels are seven disjoint nonempty subsets of a seven-label palette. Each row therefore has exactly one coordinate at least 4. The stronger charge bound gives
+
+    7*8 + 5*31 = 211 > 210.
+
+Both cases contradict the available universe of 210 mass-4 histograms. This proves the theorem.
+
+The Lean file ../sims/PureB0DegreeCap25.lean checks the finite minima 26, 31, 5, and 8; the universe sizes 35, 56, and 210; and the final strict counting inequalities. It compiles with Lean 4.36.0-rc2 using:
 
     lean sims/PureB0DegreeCap25.lean
 
-## 3. Application to Issue #5167: pure-B0-owner branch
+The table-level argument above is stated explicitly so the formal finite enumeration is not mistaken for a proof of the whole combinatorial reduction.
 
-In the special branch where all six B0 rows are pure-owner, every A row receives exactly one occurrence of each of the six unmarked labels from its six B0 inputs. Write x_i for the residual A×A row histogram. For any two A rows i,j, their full histograms overlap by at least 6 + overlap(x_i,x_j): the common six-label baseline and the residual overlap add coordinatewise. Since the full overlap cap is 9, the residual A×A histograms have pairwise overlap at most 3.
+## 3. Application: the pure-B0-owner branch is impossible
 
-The A×A table is symmetric on 12 elements and has output palette size 7, so the theorem above applies: in this branch, no A×A row may contain 9 or more copies of any one label. When k=0, all 12 A rows are type A0 and the A×A output palette is only the six unmarked labels; the q=6 case sharpens the cap to 7.
+Assume all six B0 rows are pure-owner. Thus, for each of the six unmarked labels, its owner B0 element outputs that label against every A element. Consequently every A row receives the same baseline vector b: exactly one occurrence of each of the six unmarked labels from its six B0 inputs.
 
-There is one further refinement for A0 rows when k=1. An A0 row has no marked A×A outputs, while an A1 row has exactly K=k+1=2 marked A×A outputs. If an A0 row had M>=8 copies of an unmarked label, at least 7 neighboring A rows would contain that label. Among those neighbors, the marked label cannot be heavy (its count is at most 2), so at most the five other unmarked labels can account for heavy neighbors. At least two neighbors are therefore nonheavy; the six-coordinate mass-3 packing requires 2*26+5=57 distinct vectors, exceeding the universe of 56. Thus in the pure-B0 branch every A0 row has maximum unmarked multiplicity at most 7 for k=0 or k=1, and at most 8 for k=2,...,5. All A1 rows have the general cap 8.
+Let x_i be the histogram of the twelve A×A cells in A row i. The full A-row histogram has the form b+x_i+z_i, where z_i is the one additional output from the remaining B1 input. Coordinatewise,
 
-These are genuine new necessary restrictions on the pure-B0 branch, but they do not yet rule out that branch or any of the six residual k profiles. The general non-pure B0 case remains open: there the six B0 outputs need not give a common one-of-each-label baseline, so the pairwise residual overlap cap 3 cannot be assumed.
+    min(b_l+x_i(l)+z_i(l), b_l+x_j(l)+z_j(l))
+      >= b_l + min(x_i(l),x_j(l)).
 
-## 4. Next research step
+Summing over labels, the full overlap of A rows i,j is at least 6 plus the overlap of x_i,x_j. The original full-row overlap cap is 9, so
 
-Use the pure-B0 caps to remove A×A row shapes with a coordinate at least 9 from that branch's degree-realization master, and the A0 cap 7 for k=0,1. For non-pure B0 anchors, retain the exact B0-to-A row pattern and compute the pair-specific residual overlap budget rather than subtracting a uniform baseline. Then generate integer support weights on the remaining free cells and verify each proposed gap by exact arithmetic.
+    sum_l min(x_i(l),x_j(l)) <= 3.
 
-No LP output is trusted as a proof. A solver may propose weights, but the final check must recompute every endpoint score, every free-cell maximum over the literal palette, and the total gap. The original issue remains open; no solution-count or minimum claim changes.
+The A×A block is symmetric, has twelve rows and output palette B of size seven, and its row histograms x_i all have mass twelve. It therefore satisfies the hypotheses of the symmetric-block obstruction, which is impossible.
+
+**Conclusion: the all-six-pure-owner B0 branch is eliminated for every residual k profile.** This is a genuine branch exclusion, not merely a row-domain cap. The conclusion does not depend on the A0/A1 split or on k.
+
+## 4. Remaining work
+
+The unresolved cases are precisely those in which at least one B0 row has a non-owner output. There the common one-of-each-six-label baseline is absent, so the preceding uniform residual-overlap bound cannot be asserted.
+
+The next step is to retain the exact six B0-to-A row patterns and derive pair-specific baseline overlaps. For A-row pair (i,j), if b_ij is the overlap already forced by the B0 columns, the residual A×A overlap is at most 9-b_ij. Use these pair-specific caps in a fixed-anchor degree-realization master and apply the exact support inequality (A) to its free cells. Search for a certificate that excludes a non-pure branch or one of the remaining k profiles.
+
+No LP output is trusted as a proof. A solver may propose weights, but the final check must recompute every endpoint score, every free-cell maximum over the literal output palette, and the total gap. The original minimum is still unresolved; no complete solution is claimed.
