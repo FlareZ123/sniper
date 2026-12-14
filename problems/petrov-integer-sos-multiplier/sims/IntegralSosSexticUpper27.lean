@@ -187,7 +187,7 @@ theorem sextic_upper_certificate (m : Int) (hm : 2 ≤ m) :
   rw [weighted_identity]
   simp only [weighted, witness, coeff_sumSquares_append, coeff_sumSquares_replicate,
     sumSquares, coeff_add, coeff_scale, coeff, haNat, hbNat, Int.add_assoc,
-    Int.add_zero, Int.zero_add, Int.two_mul] <;> omega
+    Int.add_zero, Int.zero_add] <;> omega
 
 /-- Every m>=2 has a positive integer SOS multiplier, explicitly 4m(m^2-1).
 The equality is at every coefficient of arbitrary finite integer lists. -/
@@ -218,6 +218,109 @@ theorem m3_seven_square_certificate :
     intro n
     rw [h]
 
+/-! ## Optimized parametric family: the sharp cubic asymptotic upper barrier -/
+
+def paramA (m c : Int) : Int := 2 * m * m - 4 * c * m - 2 * c * c - 3
+def paramK (m c : Int) : Int := m * m - 4 * c * c - 2
+def paramN (m c : Int) : Int := 4 * c * (1 + c * m) + 2 * paramA m c * m
+def paramFirst (m c : Int) : Poly := [-2 * c, -(m * m), 0, 1]
+def paramSecond (m c : Int) : Poly := [c * m - D m, c, 1]
+
+def paramWeighted (m c : Int) : Poly :=
+  add (mul (paramFirst m c) (paramFirst m c))
+    (add (scale 2 (mul (paramSecond m c) (paramSecond m c)))
+      (add (scale (paramA m c) (mul [m, 1] [m, 1]))
+        (add (scale (paramK m c) (mul [1] [1]))
+          (scale (paramN m c - 1) (mul (P m) (P m))))))
+
+theorem parametric_weighted_identity (m c : Int) :
+    scale (paramN m c) (sextic m) = paramWeighted m c := by
+  simp [paramWeighted, paramFirst, paramSecond, paramA, paramK, paramN,
+    sextic, D, P, mul, add, scale, shift] <;> grind
+
+theorem parametric_multiplier_formula (m c : Int) :
+    paramN m c = 4 * m * m * m - 8 * c * m * m - 6 * m + 4 * c := by
+  simp [paramN, paramA] <;> grind
+
+/-- The square-root choice's upper-square inequality already forces 2c<=m. -/
+theorem parametric_range (m c : Int) (hm : 2 ≤ m) (hc : 0 ≤ c)
+    (hq : (m + c) * (m + c) ≤ 2 * m * m - 2) :
+    2 * c ≤ m := by
+  by_contra hn
+  have hmc : m + 1 ≤ 2 * c := by omega
+  have hp := Int.mul_le_mul_of_nonneg_left hmc (show 0 ≤ m by omega)
+  have hcc : 0 ≤ c * c := Int.mul_nonneg hc hc
+  have heq : (m + c) * (m + c) = m * m + 2 * m * c + c * c := by grind
+  have heq2 : m * (m + 1) = m * m + m := by grind
+  have heq3 : m * (2 * c) = 2 * m * c := by grind
+  rw [heq] at hq
+  rw [heq2, heq3] at hp
+  simp only [Int.mul_assoc] at hq hp
+  omega
+
+theorem parametric_weights (m c : Int) (hm : 2 ≤ m) (hc : 0 ≤ c)
+    (hq : (m + c) * (m + c) ≤ 2 * m * m - 2) :
+    1 ≤ paramA m c ∧ 0 ≤ paramK m c ∧
+      2 * m ≤ paramN m c ∧ 0 ≤ paramN m c - 1 := by
+  have hr := parametric_range m c hm hc hq
+  let gap := 2 * m * m - 2 - (m + c) * (m + c)
+  have hg : 0 ≤ gap := by dsimp [gap]; omega
+  have hAeq : paramA m c = 2 * gap + 1 := by dsimp [paramA, gap]; grind
+  have hKeq : paramK m c = gap + c * (2 * m - 3 * c) := by
+    dsimp [paramK, gap]
+    grind
+  have hA : 1 ≤ paramA m c := by rw [hAeq]; omega
+  have hprod := Int.mul_nonneg hc (show 0 ≤ 2 * m - 3 * c by omega)
+  have hK : 0 ≤ paramK m c := by rw [hKeq]; omega
+  have hcm : 0 ≤ c * m := Int.mul_nonneg hc (by omega)
+  have hp : 0 ≤ 4 * c * (1 + c * m) :=
+    Int.mul_nonneg (by omega) (by omega)
+  have hAm := Int.mul_le_mul_of_nonneg_left hA (show 0 ≤ 2 * m by omega)
+  have hNeq : paramN m c = 4 * c * (1 + c * m) + (2 * m) * paramA m c := by
+    dsimp [paramN]
+    grind
+  have hN : 2 * m ≤ paramN m c := by
+    rw [hNeq]
+    simp only [Int.mul_one] at hAm
+    omega
+  exact ⟨hA, hK, hN, by omega⟩
+
+def paramWitness (m c : Int) : List Poly :=
+  [paramFirst m c] ++ List.replicate 2 (paramSecond m c) ++
+    List.replicate (paramA m c).toNat [m, 1] ++
+      List.replicate (paramK m c).toNat [1] ++
+        List.replicate (paramN m c - 1).toNat (P m)
+
+theorem parametric_certificate (m c : Int) (hm : 2 ≤ m) (hc : 0 ≤ c)
+    (hq : (m + c) * (m + c) ≤ 2 * m * m - 2) :
+    CoeffEq (sumSquares (paramWitness m c)) (scale (paramN m c) (sextic m)) := by
+  obtain ⟨hA, hK, hN, hN1⟩ := parametric_weights m c hm hc hq
+  have haNat : ((paramA m c).toNat : Int) = paramA m c := by omega
+  have hkNat : ((paramK m c).toNat : Int) = paramK m c := by omega
+  have hnNat : ((paramN m c - 1).toNat : Int) = paramN m c - 1 := by omega
+  intro n
+  rw [parametric_weighted_identity]
+  simp only [paramWeighted, paramWitness, coeff_sumSquares_append,
+    coeff_sumSquares_replicate, sumSquares, coeff_add, coeff_scale, coeff,
+    haNat, hkNat, hnNat, Int.add_assoc, Int.add_zero, Int.zero_add] <;> omega
+
+/-- The actual finite integer-polynomial SOS for every admissible integer c.
+Choosing c=floor(sqrt(2m^2-2))-m is justified in the analytic companion;
+its upper-square and nonnegativity conditions are exactly the hypotheses here. -/
+theorem parametric_positive_multiplier_exists (m c : Int) (hm : 2 ≤ m) (hc : 0 ≤ c)
+    (hq : (m + c) * (m + c) ≤ 2 * m * m - 2) :
+    ∃ N : Int, 0 < N ∧
+      N = 4 * m * m * m - 8 * c * m * m - 6 * m + 4 * c ∧
+        ∃ ps : List Poly, CoeffEq (sumSquares ps)
+          (scale N (add
+            (mul (mul [0, 1] [-(m * m - 1), 0, 1])
+                 (mul [0, 1] [-(m * m - 1), 0, 1])) [m, 1])) := by
+  obtain ⟨hA, hK, hN, hN1⟩ := parametric_weights m c hm hc hq
+  refine ⟨paramN m c, by omega, parametric_multiplier_formula m c, paramWitness m c, ?_⟩
+  have h := parametric_certificate m c hm hc hq
+  rw [sextic_polynomial_semantics] at h
+  exact h
+
 end IntegralSosSexticUpper27
 
 #print axioms IntegralSosSexticUpper27.coeff_mul
@@ -230,3 +333,9 @@ end IntegralSosSexticUpper27
 #print axioms IntegralSosSexticUpper27.sextic_upper_certificate
 #print axioms IntegralSosSexticUpper27.sextic_positive_multiplier_exists
 #print axioms IntegralSosSexticUpper27.m3_seven_square_certificate
+#print axioms IntegralSosSexticUpper27.parametric_weighted_identity
+#print axioms IntegralSosSexticUpper27.parametric_multiplier_formula
+#print axioms IntegralSosSexticUpper27.parametric_range
+#print axioms IntegralSosSexticUpper27.parametric_weights
+#print axioms IntegralSosSexticUpper27.parametric_certificate
+#print axioms IntegralSosSexticUpper27.parametric_positive_multiplier_exists
