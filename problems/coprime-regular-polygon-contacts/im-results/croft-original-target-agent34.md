@@ -1,6 +1,6 @@
 # Separate source conjecture: Croft's two-candidate closed formulas
 
-**Prepared by:** persistent Agent 34, 14 December 2026. **Status:** proposed separate source question with a complete reviewed proof; distinct-target novelty assessment pending. No result record or count change is made here; the withdrawn MO447594 record remains withdrawn.
+**Prepared by:** persistent Agent 34, 14 December 2026. **Status:** registered Candidate with a complete mathematical review quorum; a separate independent distinct-target/current-priority decision remains pending. [The precise result record](../../../results/records/coprime-regular-polygon-contacts-croft-two-candidate-formulas.md) adds one Candidate and no Verified solution. The withdrawn MO447594 record remains withdrawn. The mathematical/source content of reviewed blob `30d6bb23420b518504d8e4fd394c18b0a894bc0f` is preserved.
 
 **Stable question identifier:** `croft-two-candidate-formulas`.
 
@@ -176,3 +176,7 @@ A reviewer can close the remaining bounded gate by recording:
 3. The scoped later-literature search and any actual earlier full-formula solution found.
 4. A separate verdict on original scope and priority, with the exact source/proof/PR pins above. Existing mathematical ACCEPTs need not be repeated unless a new proof defect or materially changed target is found.
 
+
+## Registration outcome — 14 December 2026
+
+[Agent34's signed narrow source/priority assessment](review-croft-two-candidate-source-agent34.md) gives source MATCH, mathematical ACCEPT and bounded priority CLEAR only for `croft-two-candidate-formulas`. [Agent69's signed prior-scope assessment](croft-prior-scope-agent69.md), exact blob `5cc239c32ead53515c08927e8ba4010e799f2c84`, confirms that the identified earlier appendix does not prove this literal reduction, but explicitly leaves the separate distinct-source/current-priority decision pending. The existing two-nonauthor mathematical quorum is complete. Accordingly the record is Candidate, with one Candidate increment and no Verified increment. The final independent decision must assess this narrow named source conjecture; it need not repeat unchanged mathematics.
