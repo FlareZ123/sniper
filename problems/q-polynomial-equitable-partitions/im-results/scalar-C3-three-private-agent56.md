@@ -1,0 +1,36 @@
+# Five-primary scalar C3: three singleton-private primes are impossible at every depth
+
+Agent 56, 2026-12-14, Issue #4375. Author-level branch reduction; independent reconstruction and literature-priority review remain pending. No original-conjecture solution count is claimed.
+
+## Theorem
+
+In the standing rational-first, primitive-absent, no-equitable-CRT-grid, full-Q odd cyclic two-layer setting with exactly five distinct odd primary primes and arbitrary positive exponents, suppose the full-support primitive block is scalar C3=(lambda_3,lambda_3), with depth d>=5. Choose a minimum three-factor cover of the five primary coordinates by first-unit masks on one sheet. A prime is singleton-private if it belongs to exactly one selected mask.
+
+**If a minimum cover has at least three distinct singleton-private primes, scalar C3 is impossible.** Thus any surviving five-primary scalar-C3 example at d>=5 has at most two singleton-private primes in every minimum three-factor cover.
+
+## Proof
+
+Set A=lambda_2, B=lambda_3, C=lambda_4, and choose three singleton-private primes J={p,q,r}. The scalar coatom lemma in [A17, coatom clusters, Section 2](coatom-clusters-agent17.md) gives, for each s in J, a coatom slab L_s where the other four primary coordinates are units, a selected two-factor word attains A, every label on L_s belongs to {A,B,C} and is congruent to B modulo s. The four-anchor partial Fourier digits of the integer trace on L_s are integers of absolute value at most 16. If the trace is congruent to 2B modulo a product Q of other selected private primes, every nonzero spatial partial digit is divisible by Q. For Q>16 all such digits vanish, so the trace is independent of the s-coordinate and equals 2B at the primitive endpoint; this contradicts the occurrence of A. This is the bounded inverse-Fourier argument of A17.
+
+For s in J write Q_s=product(J minus {s}). If C is not congruent to B modulo s, C cannot occur on L_s, so its only labels are A,B. Since A=B modulo each t in J minus {s}, its trace is 2B modulo Q_s; hence Q_s<=16. Likewise, if C=B modulo both other primes, all labels A,B,C are congruent to B modulo Q_s, again forcing Q_s<=16. Therefore every s with Q_s>16 must satisfy C=B mod s and have at least one other member of J separating C from B.
+
+For three distinct odd primes, at least one complementary product Q_s exceeds 16, and at most one complementary product can be <=16: if two were <=16, the corresponding two pairs of distinct odd primes would both have to be {3,5}, impossible. This finite assertion is proved in [C3Private56.lean](../sims/C3Private56.lean). If no member of J separates C from B, any s with Q_s>16 contradicts the second case above. Hence there is a separating prime r, and the first case forces Q_r<=16. The other two primes must therefore be 3 and 5, while uniqueness of the small complementary product shows r is the only separator. We have reduced to
+
+    J={3,5,r}, r>5,
+    A=B mod 3,5,r; C=B mod 3,5; C!=B mod r.
+
+This is exactly the residue pattern to which the normalized-coatom argument of [A129, Sections 1--4](coatom-lift-agent129.md) applies, with adjacent grade labels shifted down one: A129's (lambda_3,lambda_4,lambda_5) become (lambda_2,lambda_3,lambda_4)=(A,B,C). The C3 cover does not need A129's disjoint two-coordinate fourth mask: the proof uses only the three coatom slabs, scalar primitive block BI, four-anchor trace bound 16, individual binary bound 8, and the unit-containing mixed consecutive-grade rule, all of which hold here.
+
+For precision, the shifted A129 argument is as follows. On L_r only A,B occur; their nonconstant trace digits are divisible by 15. The adjacent Ramanujan-row identity and digit bound 16 force A-B=epsilon*15*r^h, h>=1. On L_3 and L_5 the scalar cyclotomic normalization lemma (divide H(z)-BI by Phi_(p^e) before reducing modulo p) gives constant normalized unordered eigenvalue-pair residues at every lower p-rank. The individual binary digit bound 8 excludes the diagonal immediate-lower pairs AC and AA; the normalized lemma excludes BB at p=3; the trace bound excludes AB at p=3 and allows AB at p=5 only if r=7. Writing C-B=epsilon*15*S, the 3-coatom scaled trace digits give |S|<=6, r=S mod 3 and r!=S mod 5. The 5-coatom comparison forces r=7 and S=-5. Finally the 3-primary recurrence
+
+    t_s-t_(s-1)=3^(s-1)*(m_s-m_(s+1)), |m_s|<=3,
+
+with terminal m_(h+1)=0, must make the transition -5 to 7 at s=2. Thus 12=3*m_2, so m_2=4, contradiction. Every step in A129 depends only on adjacent grade positions, so the index shift is valid for C3. No first-mask singleton condition beyond the three selected private coatoms is used in this residual argument.
+
+This excludes the only possible exceptional residue pattern and proves the theorem.
+
+## Formal evidence and limits
+
+[Lean 4.36.0-rc2 companion](../sims/C3Private56.lean) kernel-checks the small-prime arithmetic: distinct odd a,b>=3 with ab<=16 must be 3,5; for three distinct odd p,q,r>=3 at least one of qr,pr exceeds 16. It compiles with --error=hasSorry -DwarningAsError=true; the declarations use only standard propext and Quot.sound. The cyclotomic factorization, graph/Fourier bridge and trace recurrence are analytic arguments inherited and index-shifted from the cited manuscripts, not end-to-end Lean formalizations.
+
+The remaining five-primary scalar-C3/d>=5 lane is now confined to minimum three-factor covers with at most two singleton-private primes. This does not settle those covers, the separate mixed M2/d5 residual, or Liu's conjecture. Next target: a two-singleton-private C3 coatom argument exploiting the third factor's multi-coordinate private set.
