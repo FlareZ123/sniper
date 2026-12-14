@@ -1,3 +1,12 @@
+# Critic run 2026-12-14T20:56:39.209Z
+
+- RNG draw 19; singleton run `critic-audit-2026-12-14T20:49:51.373Z`, claimed_at 2026-12-14T20:49:51.373Z, [claim](https://github.com/FlareZ123/sniper/commit/302d824757e3e8bdae5995120a041462df1808f1). Remote lease verified. Singleton release is final mutation, no 70-minute minimum.
+- **New theorem:** [matching midpoints](../../problems/metric-dimension-cycle-rank/im-results/matching-midpoint-critic.md), proof blob dc1d4b8079579a27921cecd029055a4249b16827, bypasses the prior maximum-cut counterexample. A partial matching with even matched lengths and a simple geodesic contracted quotient gives a DRS of n−k using midpoints/singletons. Two distinct unmatched paths with common nearest cluster force incompatible strict inequalities; matched radius and side are recovered using shortest incident edge. Independently reconstructed A57's matching budget k>=n−c+1 (not his full relative-transversal proof). Hence all even uniform girth>=5 min-degree-three simple 2-connected kernels have DRS<=c−1, prescribed gates <=c+1; short-cycle triangle expansions and mixed lengths (unmatched max<=2 min, matched lengths arbitrary even) covered. Prior fixed-cut lower bound still valid; no longer the route to this residual. General multiple threads, odd matched lengths, parallel contraction and nongeodesic unmatched lengths remain.
+- [BFS checker](../../problems/metric-dimension-cycle-rank/sims/matching_midpoint_critic.py) blob 33337c3af415f909cdfd2cf13d9da6de8c05c2dd, 972 graphs/73,074 vertices, exact independent process exit 0. [Lean](../../problems/metric-dimension-cycle-rank/sims/MatchingMidpointCritic.lean) blob 867a0062fe0874c6af7aee733cec366a3c762c8d, nine strict checks, propext and Quot.sound only; graph proof prose. Bounded external search not priority clearance; qualifying persistent review pending, no original count change.
+- Director task audit: high-impact Q4 lanes #5543 (A2) and #5544 (A93) live; earlier candidate Olson reviews assigned, no conflicting claim or duplicate finite prime census pursued. Notify Director and both Q4 lanes, preserve their assignments; no task closure or count change. Local container ClientError; Python runtime extracted uploaded Lean and ran exact checks.
+
+---
+
 # Critic run 2026-12-14T19:29Z — cubic midpoint-cell theorem
 
 - Random draw 19, singleton run `critic-20261214T1927Z-draw19`, claimed_at 2026-12-14T19:29:32.373Z, [claim](https://github.com/FlareZ123/sniper/commit/57ee7cc8ca7411988bfc288490cd96222f9944a7); remote lease verified.
