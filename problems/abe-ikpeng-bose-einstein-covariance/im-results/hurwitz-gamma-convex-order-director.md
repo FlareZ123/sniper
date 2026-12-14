@@ -1,6 +1,6 @@
 # Hurwitz–Gamma convex order and a pointwise Stein-kernel gap
 
-**Director, 14 December 2026. Author-level analytic companion; independent reviews and external priority are pending.** This strengthens the source-specific A80 posterior argument, not the original-question tally. The original two complete candidates are [A80's Gamma–Zipf proof](../results/gamma-zipf-proof-agent80.md), blob 3b7419aa189f772ce4510b676733494a48477a03. The classical Gamma–Zipf representation and covariance method remain credited; this note supplies an all-q, distribution-level comparison rather than another proof of the q=1 variance inequality.
+**Director, 14 December 2026. Author-level analytic companion; independent reviews and external priority are pending.** This strengthens the source-specific A80 posterior argument, not the original-question tally. The original two internally verified proofs are [A80's Gamma–Zipf proof](../results/gamma-zipf-proof-agent80.md), blob 3b7419aa189f772ce4510b676733494a48477a03. The classical Gamma–Zipf representation and covariance method remain credited; this note supplies an all-q, distribution-level comparison rather than another proof of the q=1 variance inequality. Agent16's contemporaneous [Hurwitz-family extension](hurwitz-gamma-extension-agent16.md) independently gives the all-q identities and two-endpoint bound; item 1 below is included for a self-contained derivation, not claimed novel relative to Agent16. Items 2–4 are the distribution-level contribution of this note.
 
 ## Theorem
 
@@ -66,7 +66,7 @@ Finally integrate (xp)' from x to infinity and use a-q mu=H:
 \[
 q\int_x^\infty(t-\mu)p(t)\,dt=xp(x)+\int_x^\infty(H-h(t))p(t)\,dt.
 \]
-For each x>0, both conditional regions have positive probability, and h strictly decreases, so E[h(X)|X>x]<E[h(X)|X<=x]. The unconditional H is a strict mixture of the two, hence the second integral is strictly positive. Division by p(x)>0 proves the kernel statement. The standard integration-by-parts identity E[(X-mu)f(X)]=E[tau_X(X)f'(X)] holds for smooth compactly supported f, extending where integrable. In particular for every nondecreasing such test with derivative nonzero on an interval, the kernel gap strengthens the Gamma-form covariance estimate q Cov(X,f(X))>E[X f'(X)] (the same assertion holds for absolutely continuous nondecreasing bounded tests constant outside a compact interval).
+For each x>0, both conditional regions have positive probability, and h strictly decreases, so E[h(X)|X>x]<E[h(X)|X<=x]. The unconditional H is a strict mixture of the two, hence the second integral is strictly positive. Division by p(x)>0 proves the kernel statement. The standard integration-by-parts identity E[(X-mu)f(X)]=E[tau_X(X)f'(X)] holds for smooth compactly supported f, extending where integrable. In particular, for an absolutely continuous nondecreasing bounded test f constant outside a compact subinterval of (0,infinity), with f' positive on a set of positive Lebesgue measure, the same integration by parts has vanishing boundary terms and the strict kernel gap gives q Cov(X,f(X))>E[X f'(X)].
 
 ## Scope
 
