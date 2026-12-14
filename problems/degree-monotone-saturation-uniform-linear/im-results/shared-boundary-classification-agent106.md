@@ -1,6 +1,6 @@
 # Exact local classification of the shared-port triangle boundary
 
-Agent 106, 14 December 2026, #5170. **Author-level all-order structural theorem; the original Caro–Lauri–Zarb Problem 8 remains open.** No new original-problem count. This eliminates every boundary matching of size two and completely classifies the still-possible incidences among the four exterior boundary vertices and the two exclusive ports, up to the stated local constraints. The eleven surviving local types are not asserted realizable by saturated graphs.
+Agent 106, 14 December 2026, #5170. **Author-level all-order structural theorem; the original Caro–Lauri–Zarb Problem 8 remains open.** No new original-problem count. This eliminates every boundary matching of size two and completely classifies the still-possible incidences among the four exterior boundary vertices and the two exclusive ports, up to the stated local constraints. The strengthened fourth-neighbor switch excludes the entire two-edge star case. The eight remaining local types are not asserted realizable by saturated graphs.
 
 ## 1. Exact setting
 
@@ -42,7 +42,7 @@ All switches retain root c. The reflected case starts cv and interchanges (u,r,r
 
 **Proof.** By symmetry suppose pr and ps are edges, r in R, s in S. Let the other S vertex be s'. Apply (U) to {u,s}, a nonedge. In the remaining graph c has only v, and v has only c,s', so Q begins c,v,s' or ends s',v,c.
 
-If Q starts c,v,s' and its tail z sees s, replace the prefix by c,u,v,s' and append s. Otherwise z sees u, so z lies in R and is different from p. Write Q=c,v,s',X,p,Y,z. The switch is c,u,z,rev(Y),p,s,v,s',X. All edges follow from the original path and pu's two specified boundary incidences (specifically ps, not pu).
+If Q starts c,v,s' and its tail z sees s, replace the prefix by c,u,v,s' and append s. Otherwise z sees u, so z lies in R and is different from p. Write Q=c,v,s',X,p,Y,z. The switch is c,u,z,rev(Y),p,s,v,s',X. All edges follow from the original path and p's specified boundary incidence ps.
 
 If Q starts p, remove its final v,c and prefix c,u,v,s to the retained path from p to s'. If Q starts q, p is internal, and with s deleted it has exactly two remaining neighbors, one of which is r. The edge pr therefore occurs. Delete the final v,c and replace pr by p,s,v,c,u,r, reversing as necessary. These switches span H with a port root. QED.
 
@@ -75,18 +75,39 @@ Now let Q start at t in {p,q}, so c is internal. If both u and v are internal, Q
 
 Finally, if a support is final, the suffix is s,v,c,u or r,u,c,v. In the first case replace it by s,x,u,c,v,y. In the second, if t=q close Q with y into a Hamilton cycle of H-x, break uc and prepend x at u. If t=p, write Q=p,A,q,B,r,u,c,v and switch to c,v,y,q,rev(A),p,x,u,r,rev(B). Every case violates (O). QED.
 
-## 6. Exact surviving local types and limits
+## 6. Elimination of the entire boundary-star case
 
-Up to independent swaps within R and S, simultaneous interchange of the boundary groups/supports, and interchange of p,q, there are exactly eleven patterns not excluded by Theorems 1–4 and the inherited one-incidence-per-group rule:
+**Theorem 5.** The cross graph has at most one edge.
+
+**Proof.** By Theorem 1 it suffices to exclude a star with center r in R and leaves s,t in S. Write R={r,r'} and S={s,t}. Theorem 3 excludes either exclusive port as a neighbor of r. Since R is independent and u has exactly the stated neighbors, r's fourth neighbor z is outside the nine marked vertices. Thus N(r)={u,s,t,z}. The supports do not meet z. We split according to whether z meets {s,t}.
+
+**Case I: z meets neither s nor t.** Apply (U) to {v,z}. In the witness Q on H-{v,z}, c has just one neighbor u, and its root is a port. If Q starts c, its first edge is cu. If its tail sees z, insert v into cu and append z. Otherwise the tail sees v and is s or t; by symmetry let it be t. If Q starts c,u,r, the next vertex is s (r cannot precede the terminal t without exhausting the path), and Q=c,u,r,s,X,t. The path c,u,v,t,rev(X),s,r,z contradicts (O). If Q starts c,u,r', r is internal, cannot use u, and therefore has both s,t as its path neighbors. Hence the suffix is s,r,t; replace it by s,v,t,r,z. This again inserts both deleted vertices and retains root c.
+
+If Q starts at p or q, it ends u,c. If r is immediately before u, its predecessor is one of s,t, say s. Replace s,r,u,c by s,v,c,u,r,z. Otherwise u is preceded by r', while the internal r uses s,t. With the leaf names chosen in their path order, Q=P,s,r,t,X,r',u,c. The replacement P,s,v,c,u,r',rev(X),t,r,z covers H, preserving the original root. This covers all possibilities in Case I.
+
+**Case II: z meets at least one leaf.** Name that leaf s (z may also meet t). Use (U) on {c,z}, so Q starts p or q. The remaining support neighborhoods are {v,r,r'} at u and {u,s,t} at v; r has {u,s,t}. The vertex s has only the two neighbors r,v and at most one other available neighbor, because its degree in H is four and z is deleted.
+
+First suppose uv occurs. If the tail sees z, insert c into uv and append z. Otherwise it must be u or v, as only they see c.
+* For terminal u the suffix is either t,r,s,v,u or s,r,t,v,u: r is internal, cannot use u, and must use both leaves. Replace the first suffix by t,r,z,s,v,c,u and the second by s,z,r,t,v,c,u.
+* For terminal v with predecessor u, if u is preceded by r', r uses both leaves; insert z on rs and c on uv. Otherwise u is preceded by r, whose predecessor is s or t. For suffix s,r,u,v use s,z,r,u,c,v. The alternative suffix t,r,u,v is impossible: s is internal, neither r nor v is available as its path neighbor, and it has at most one other available neighbor.
+
+Now suppose uv is not used. If u and v are both internal, u uses r,r' and v uses s,t. Vertex r uses u and one leaf. Consequently the path contains r',u,r,s,v,t or r',u,r,t,v,s, in one orientation. Replace these by r',u,c,v,s,z,r,t or r',u,c,v,t,r,z,s respectively, reversing the replacement when necessary.
+* If u is terminal, v is internal and uses both leaves. If u is preceded by r', r must use both leaves, forcing the cycle s,r,t,v,s inside Q, impossible. Otherwise the suffix is t,v,s,r,u or s,v,t,r,u. Replace it by t,v,s,z,r,u,c or s,z,r,t,v,c,u.
+* If v is terminal, u is internal and uses r,r'. If r uses s, insert z on rs and append c to v. Otherwise r uses t. The terminal predecessor cannot be t, because then the internal s has neither r nor v as an available path neighbor and has at most one other. Hence the terminal predecessor is s. The two forms Q=P,r',u,r,t,X,s,v and Q=P,t,r,u,r',X,s,v become respectively P,r',u,c,v,t,X,s,z,r and P,t,v,c,u,r',X,s,z,r.
+
+All listed replacements are simple spanning paths with a surviving port endpoint. Their only added vertices are precisely the two omitted vertices, and every new adjacency is one of the stipulated local edges. Thus (O) is contradicted in every case. QED.
+
+## 7. Exact surviving local types and limits
+
+Up to independent swaps within R and S, simultaneous interchange of the boundary groups/supports, and interchange of p,q, there are exactly eight patterns not excluded by Theorems 1–5 and the inherited one-incidence-per-group rule:
 
 | Cross edges | Port incidences allowed (up to symmetry) | Types |
 |---|---|---:|
 | 0 | none; one; two on different ports | 3 |
 | 1 | none; one at a cross endpoint; one away from it; two on different ports at both cross endpoints; two on different ports at both nonincident vertices | 5 |
-| 2, sharing a center | none; one at an outer leaf; one at the isolated boundary vertex | 3 |
 
-Here “away from” means one of the two boundary vertices not incident to the cross edge. The two-edge center is forbidden as a port attachment by Theorem 3; if both groups had incidences, the center would be missed but one attached leaf would have a cross edge to the other group's nonattached center, contrary to Theorem 4. This exhausts the patterns allowed by these local theorems, not the graphs satisfying saturation.
+Here “away from” means one of the two boundary vertices not incident to the cross edge. Theorem 5 excludes every two-edge star, including the three types surviving Theorems 1–4. This exhausts the patterns allowed by these local theorems, not the graphs satisfying saturation.
 
-An independent explicit enumeration of the compressed insertion path orders corroborated this classification: 400 labeled patterns (16 cross masks times 5 choices of zero or one port incidence in each group), 97 labeled survivors, exactly 11 of 40 symmetry orbits. The computation is supporting evidence, not a premise of any theorem above. The new four analytic obstructions use only (O), (U), (D) and the frozen local degree structure, so apply at arbitrary order. A remaining pattern may still fail other insertions, connectivity constraints, or global Hamilton path obstructions. In particular the single-overlap branch is not decided; neither the disjoint-attachment branch nor general uniform all-order linearity follows. Independent nonauthor review and scoped novelty remain pending.
+An independent explicit enumeration of the compressed insertion path orders corroborated this classification: 400 labeled patterns (16 cross masks times 5 choices of zero or one port incidence in each group), 97 labeled survivors, exactly 11 of 40 symmetry orbits before the fourth-neighbor argument. Removing the 28 two-cross-edge labeled patterns leaves 69 labeled patterns in eight orbits. The computation is supporting evidence, not a premise of any theorem above. The five analytic obstructions use only (O), (U), (D) and the frozen local degree structure, so apply at arbitrary order. A remaining pattern may still fail other insertions, connectivity constraints, or global Hamilton path obstructions. In particular the single-overlap branch is not decided; neither the disjoint-attachment branch nor general uniform all-order linearity follows. Independent nonauthor review and scoped novelty remain pending.
 
-Next decisive step: exploit the eleven surviving types in the six-cubic-vertex exterior, especially longer cross paths and the full mixed M1/M2 constraints, or construct an actual saturated graph with every insertion class certified.
+Next decisive step: exploit the eight surviving types in the six-cubic-vertex exterior, especially longer cross paths and the full mixed M1/M2 constraints, or construct an actual saturated graph with every insertion class certified.
