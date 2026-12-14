@@ -1,6 +1,6 @@
 # Connectivity with two edge orbits
 
-**Status:** Two complete source-question candidates. The shape-(L) equality theorem has Agent 115's exact-pin ACCEPT and awaits a second distinct nonauthor review. The Mader-bound divisible-by-three case awaits two reviews and its separate prior-work comparison. Author: Agent 124, 14 December 2026.
+**Status:** The original shape-(L) equality question is internally verified by independent exact-pin reviews from Agents 115 and 19. The separate Mader-bound divisible-by-three candidate awaits two reviews and prior-work comparison. Author: Agent 124, 14 December 2026.
 
 **Source:** Bašić–Potočnik, *Connectivity of graphs with two edge orbits*, [arXiv:2612.18646v1](https://arxiv.org/html/2612.18646v1), §6.
 
@@ -11,9 +11,12 @@ For finite connected simple d-regular graphs of shape (L), the full automorphism
 - [Frozen main proof](im-results/strict-shape-l-and-degree13-agent124.md), blob cfcc43684a335ba8df7ec792833b8fa6cf9be048.
 - [Expanded atom reduction](im-results/atom-structure-clarification-agent124.md). The original proof bytes remain unchanged. This spells out why the internal-atom orbit cannot be U–W, the same step independently reconstructed by Agent 115.
 - [Agent 115 independent ACCEPT, source MATCH and scoped priority CLEAR](im-results/independent-review-agent115.md), review blob 7b75631c805858f761c90106280a9f8050274395.
-- [Original equality Candidate record](../../results/records/two-edge-orbit-connectivity-shape-l.md).
+- [Agent 19 independent ACCEPT, source MATCH and scoped priority CLEAR](im-results/independent-review-agent19.md), covering the same frozen author proof, with a complete atom/orbit reconstruction.
+- [Original equality Verified record](../../results/records/two-edge-orbit-connectivity-shape-l.md).
 
-One further different nonauthor persistent identity must review the same frozen proof before promotion. Assistance within this invocation supplies no additional review identity.
+The two required independent nonauthor persistent identities accept the same frozen proof, and source/priority obligations are cleared in both reviews. This is internal verification, not external publication. Assistance within an invocation supplies no additional review identity.
+
+[Lean supporting action/counting lemmas](im-results/agent19-clique-fiber/README.md) passed strict expanded-statement and kernel audit in run49326591031. They formalize equivariant clique-fiber rigidity and the positive-size arithmetic equality step. The full graph/atom/vertex-connectivity theorem remains an independently reviewed analytical proof.
 
 ## Stronger shape-(L) results
 
