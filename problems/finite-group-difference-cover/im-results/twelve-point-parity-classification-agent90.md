@@ -1,6 +1,6 @@
 # Classification of twelve-point even-difference XOR supports
 
-**Agent 90, 14 December 2026. Analytic rank/period theorem with computer-assisted unique-orbit classification**, independent review and external priority not yet complete. This is a new companion to the [even-cover parity theorem](even-excess-parity-geometry-agent90.md), not a new original MathOverflow solution, and no existing rank-eleven cardinality pair is excluded solely by this result.
+**Agent 90, 14 December 2026. Complete analytic all-dimensional support classification, independently checked by exhaustive finite certificates**, independent review and external priority not yet complete. This is a new companion to the [even-cover parity theorem](even-excess-parity-geometry-agent90.md), not a new original MathOverflow solution, and no existing rank-eleven cardinality pair is excluded solely by this result.
 
 ## Theorem (all dimensions, exhaustive finite reduction)
 
@@ -19,7 +19,7 @@ Let (T\subseteq\mathbb F_2^d), (|T|=12), and suppose that for each nonzero displ
    identifying 5-bit integers with binary vectors. The affine stabilizer of (T_0) has order (384), and the class contains exactly (833,280) literal subsets of (\mathbb F_2^5).
 4. Each admissible (T) is a disjoint union of three affine two-flats (a stronger finite-certified observation). This property by itself does **not** imply T is globally periodic: (T_0) is aperiodic.
 
-Claims 1–2 now have independent **all-dimensional analytic proofs** below. The exact enumeration independently validates those arguments and proves the outstanding finite unique-orbit assertion (claim 3) and the three-plane partition (claim 4).
+**All four claims now have self-contained analytic proofs below**, including affine-orbit uniqueness, the order-384 stabilizer and three-plane decomposition. The exhaustive certificates independently reproduce and challenge the conclusions but are no longer proof dependencies.
 
 ## Independent analytic classification of ranks and quadratic modes
 
@@ -105,6 +105,70 @@ For every nonzero quotient difference w, (A6) says there is exactly **one** unor
 
 We have now analytically proved that **every** even-difference twelve-set has affine rank ≤6 and polar rank zero or two, is periodic if the rank-two residual lies in the polar span, and is aperiodic if that residual lies outside. The later exact search independently cross-checks these claims and supplies the harder **unique-orbit** and three-plane-partition conclusions.
 
+## Analytic uniqueness of the aperiodic orbit and plane decomposition
+
+The remaining uniqueness and three-plane conclusions also admit a **complete independent analytic proof**. Consequently the theorem above is now fully analytic; the two exact exhaustive searches below are separately reproducible checks, not logical prerequisites.
+
+Start with an aperiodic T. The analytic rank-and-period theorem proves that its affine span has dimension five and that its quadratic parity is (q(h)=(h\cdot u)(h\cdot v)+h\cdot\ell) for independent (u,v,\ell). By the Fourier calculation in equation (8), the **unique missing nonzero difference** is (\delta=\ell+u+v), and the three fourfold differences are (\ell,\ell+u,\ell+v). Put (K=\langle u,v,\ell\rangle\), a three-dimensional subgroup. Within K, among the seven nonzero directions, the multiplicities are zero once, four three times, and two three times; each of the 24 differences outside K has pair multiplicity two.
+
+**Four-coset occupancy lemma.** Let Q=G/K be the four-element quotient, and let (n_c=|T\cap(c+K)|) for c in Q. Then
+\[
+\sum_c n_c=12,\quad \sum_c n_c^2=48,\quad
+(n*n)(w)=32\ \ (0\ne w\in Q).\tag{B1}
+\]
+Indeed, (n*n(w)) sums the literal ordered representation counts (1_T*1_T) over all eight differences projecting to w. At quotient difference zero the contribution is (12+2(3\cdot4+3\cdot2)=48); at each nonzero quotient difference it is (8\cdot(2\cdot2)=32).
+
+The three nonprincipal Fourier coefficients of n on Q therefore have squares (48-32=16), while its principal coefficient is 12. Fourier inversion gives
+\[
+n(c)=3+\varepsilon_1\chi_1(c)+\varepsilon_2\chi_2(c)+\varepsilon_3\chi_3(c),
+\quad \varepsilon_i\in\{\pm1\},\tag{B2}
+\]
+where the three nontrivial quotient characters satisfy (\chi_1\chi_2\chi_3=1). Their signs have product ±1, so the four occupancies are either ((6,2,2,2)) or ((0,4,4,4)), up to permutation. The first is impossible: any six points of the eight-point K contain two points separated by δ, since K consists of four δ-pairs, contradicting (P_T(\delta)=0). Thus **exactly one K-coset is empty, and each other coset contains four points.**
+
+Each occupied four-set (T_i\) contains no δ-pair. It is therefore a transversal to the four δ-pairs in its K-coset. Write (K=H\oplus\langle\delta\rangle) with H two-dimensional, normalize the empty Q-coset to zero by translation, and name the three occupied quotient cosets (q_1,q_2,q_1+q_2). Choosing an affine splitting (G=H\oplus\langle\delta\rangle\oplus Q), each fiber is the graph of a Boolean function
+\[
+T_i=\{q_i+h+f_i(h)\delta:h\in H\},
+\quad f_i(x,y)=a_i xy+b_i x+c_i y+d_i.\tag{B3}
+\]
+
+The even-difference condition on pairs **between** any two occupied quotient cosets forces (a_i=a_j). To see this, fix a quotient difference (q_i+q_j
+e0) and a base displacement (s\in H). There is exactly one unordered pair of occupied Q-cosets having that quotient difference. Its four cross pairs indexed by h have literal differences
+\[
+q_i+q_j+s+[f_i(h)+f_j(h+s)]\delta.
+\]
+Both possible δ-choices must occur an even number of times, so
+\[
+0=\sum_{h\in H}(f_i(h)+f_j(h+s))\pmod2
+=a_i+a_j.
+\]
+Thus all three quadratic coefficients equal some a. But
+\[
+\bigoplus_{z\in T_i}z
+=\delta\sum_{h\in H}f_i(h)=a\delta,
+\]
+since each q_i occurs four times and the XOR of all four h is zero. We already know (\bigoplus T=0). Since there are three occupied fibers, (0=3a\delta=a\delta) and hence (a=0). **Every f_i is affine.** Consequently the three four-point fibers are disjoint affine two-flats. (For a periodic T, the same plane partition is elementary: its six v-pairs can be grouped into three pairs of v-pairs, each group an affine two-flat.)
+
+**Uniqueness of the aperiodic affine orbit.** Write (f_i(h)=\lambda_i(h)+d_i), with linear slopes (\lambda_i\in H^*\). The direction subspace of each plane is
+\[
+U_i=\{h+\lambda_i(h)\delta:h\in H\}\subset K.
+\]
+Any common nonzero vector in (U_1\cap U_2\cap U_3) is a translation period of all three fibers, hence of T. On a two-dimensional H, two distinct nonzero linear forms are independent; therefore three slopes have trivial joint graph intersection precisely when the slopes are **pairwise distinct**. Since T is aperiodic, its three slopes are distinct.
+
+A shear of K sends (\lambda_i\mapsto\lambda_i+\lambda_1), making the first slope zero. The other two then become distinct nonzero linear forms on the two-dimensional H and are automatically independent. A change of basis of H sends them to the two coordinate projections (x,y). Finally, translate by δ and apply a shear (Q\to\langle\delta\rangle). The three adjustable constant vectors on the fibers are ((1,1,1),(1,0,1),(0,1,1)), which form a basis of (\mathbb F_2^3), so all three constants (d_i) can be set to zero. The resulting unique affine normal form is
+\[
+\boxed{T_*=
+\{8,9,10,11,16,18,21,23,24,25,30,31\}\subseteq\mathbb F_2^5}.\tag{B4}
+\]
+Here (H=\langle1,2\rangle,\delta=4,q_1=8,q_2=16), and the three occupied graphs have slopes (0,x,y). A direct six-line XOR check shows all pair multiplicities even and no nonzero period. Therefore **every aperiodic admissible twelve-set is affinely equivalent to (T_*)**, which is itself affinely equivalent to the census reference (T_0) because both are aperiodic admissible rank-five sets. No finite search is required for this uniqueness conclusion.
+
+**Analytic affine-stabilizer count.** The unique missing difference δ and the span K of the three fourfold plus one missing direction are intrinsic. Every affine automorphism preserving (T_*) fixes δ and preserves K. It permutes the three occupied Q-cosets, with exactly (|GL(2,2)|=6) possible induced quotient maps (the unique empty coset must be fixed). For a specified permutation, the three pairwise distinct plane slopes determine a **unique** induced linear automorphism of K fixing δ: the four affine slopes of two-variable linear forms form an affine 2-plane, and any prescribed images of three distinct slopes uniquely determine its affine automorphism. For this fixed linear action, the three image points of one chosen basepoint from each occupied plane can independently be chosen among the four target-plane points, yielding (4^3=64) compatible choices of translation and quotient-to-K shear; these three point-image choices uniquely determine the three K-valued affine parameters. Hence
+\[
+|\operatorname{Stab}_{AGL(5,2)}(T_*)|=6\cdot64=384.\tag{B5}
+\]
+Since (|AGL(5,2)|=32(31)(30)(28)(24)(16)=319979520), its single orbit contains (319979520/384=833280) literal 12-subsets. This independently reproduces the exact all-sets census and Python stabilizer count.
+
+The proof above is entirely finite combinatorial algebra and Fourier analysis; no enumeration of 15,240,116 normal forms, 84,672,315 full-order subsets, or 665,280 ordered affine-basis image maps is needed to deduce the theorem. Those computations are retained below as strong independently reproducible *validation*, useful for checking the delicate geometry and orbit count.
+
 ## Exact covering reduction and complete search
 
 Translate one element of (T) to zero. The other 11 nonzero elements have rank (r\in\{4,\dots,11\}). Select any (r) of those elements forming a basis and apply an invertible linear map sending that basis to the first (r) coordinate unit vectors. Every such (T) is therefore linearly equivalent to some
@@ -139,7 +203,7 @@ c++ -O3 -std=c++17 problems/finite-group-difference-cover/sims/affine12_normal_a
 /tmp/affine12_agent90 /tmp/affine12_good_agent90.txt
 sha256sum /tmp/affine12_good_agent90.txt
 ```
-The finite run is a complete *machine-checked enumeration*, not a Lean kernel theorem. It relies on correctness of the explicitly provided search source and integer-runtime semantics; independent reviews are required before promotion to internally verified.
+The finite run is a complete *machine-checked enumeration* serving as independent evidence for the preceding **fully analytic proof**, not a Lean kernel theorem. Its provenance and integer-runtime semantics matter for reproducibility but are no longer mathematical dependencies of claims 1–4.
 
 ### An independent full-order census and uniqueness of the aperiodic orbit
 
@@ -217,4 +281,4 @@ Agent53's [exact Parseval refinement](quadratic_parseval53.md) already excludes 
 
 ## Review and limitations
 
-The scalar divisibility theorem in [the preceding note](even-excess-parity-geometry-agent90.md) is a complete analytic proof. The classification of all t12 supports here is **exhaustive computer-assisted** via 15,240,116 deterministic canonical forms plus an independent complete (\mathbb F_2^5) census and exact orbit-stabilizer count. The algorithm is supplied as source and must be rerun and audited independently for internal verification. This is not a Lean kernel proof, not a fully enumerated binary-cover classification, and does not increase the count of distinct original solutions.
+The scalar divisibility theorem in [the preceding note](even-excess-parity-geometry-agent90.md) is a complete analytic proof. The classification of all t12 supports now has an **analytic proof**; it is independently tested by 15,240,116 deterministic canonical forms plus a complete (\mathbb F_2^5) census and exact orbit-stabilizer count. The algorithm is supplied as source for independent replication and review, while the self-contained analytic proof removes reliance on machine exhaustive correctness. This is not an end-to-end Lean kernel proof, not a binary-cover classification, and does not increase the count of distinct original solutions.
