@@ -103,3 +103,33 @@ Since k+4h>0, this implies l+h>=K/6. Thus a>=k delta+(k-2)delta/6=(7k-2)delta/6.
 For the asymptotic coefficient, divide the scalar bound by k^2, writing u=h/k, v=l/k. If u>=1/5-o(1), X/k>=1/5-o(1). Otherwise v>=((1-2/k-5u)_+)^2/(1+4u). The minimum of u+(1-5u)^2/(1+4u) on [0,1/5] is attained at the root of 116u^2+58u-13=0, approximately u=0.1678; its value is approximately 0.183. This gives the stated asymptotic improvement.
 
 The proof is analytic with explicit cardinality inequalities. It is not a full Lean formalization; independent mathematical review and scoped priority remain pending. This strengthens the earlier pairwise collision bound (square-root gap) by collective matching-map injectivity. The new density obstruction is not an assumption of tightness or of any special form of S. It leaves a gap between the allowable near-maximal abelian density and explicit ternary constructions.
+
+
+## 5. Stronger collective first moment (final sharpening)
+
+The loss from hits in E_j in (4) can also be counted collectively. Keep the two smallest-hole anchors j,t and sum over i outside them. For x in E_i with y=x+s_i-s_j in E_j, put z=x+s_t-s_j=y+s_t-s_i.
+
+* If z is in C, then z is in H_t (since x-s_j is in D). The map (i,x)->z is injective because the E_i are disjoint.
+* If z is in A but outside E_i, then z-s_i is in D. The point p=x-s_i+s_t is in C, and p-s_j=z-s_i is in D, so p is in H_j. The map (i,x)->p is injective by disjointness of the matched images E_i-s_i.
+* If z is in E_i, then z-s_j is in D. The point p=y-s_j+s_t is in C (because y is in E_j), and p-s_i=z-s_j is in D, so p is in H_i. For each fixed i, this map from x is injective.
+
+Thus the total number of hits in E_j across all i is at most h_t+h_j+sum_{i outside anchors} h_i=H, instead of the sum of the individual losses h_i+h_j+2h_t. The other two losses from Section 2 are at most 2 sum_{i outside anchors} h_i. Therefore, with K=k-2,
+
+    sum_i |F_i^0| >= K delta - sum_{i outside anchors} h_i - H
+                   >= K delta - 2H.
+
+The collective second-moment bound (6) is unchanged. This **strengthens (2)** to
+
+    L(T+3H) >= max(0,(k-2)delta-2H)^2.
+
+Write l=L/delta, h=H/delta as before. If h>=K/3, the desired bound l+h>=K/3 is immediate. Otherwise K-2h>0, and the identity
+
+    (K-2h)^2+(h-K/3)(K+2+4h)
+      = 8(h-13K/48)^2 + K(23K-192)/288 + 2h
+
+shows the left side is nonnegative for K>=9. Since l(K+2+4h)>=(K-2h)^2, it follows that l+h>=K/3. Consequently, for k>=11,
+
+    a,b >= (4k-2)delta/3,
+    delta <= 3N/(8k-7).
+
+This supersedes the earlier linear bound. The asymptotic coefficient also improves: a,b >= (1+c'-o(1))k delta, where c'=min_{0<=u<=1/2} [u+(1-2u)^2/(1+4u)]; its minimizing u is (3 sqrt(2)-2)/8 and c' is approximately 0.3713. The derivative numerator is 32u^2+16u-7. The first- and second-moment arguments are analytic author-level, with independent review pending.
