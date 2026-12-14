@@ -44,7 +44,7 @@ ADJACENT = {
 
 
 def simple_cycles(multiedges, blue_ids):
-    """Enumerate connected 2-regular edge subsets, including parallel 2-cycles."""
+    """Enumerate connected 2-regular subsets, omitting ambiguous common-pair 2-cycles."""
     result = []
     m = len(multiedges)
     for mask in range(1, 1 << m):
@@ -71,6 +71,12 @@ def simple_cycles(multiedges, blue_ids):
                     seen.add(v)
                     stack.append(v)
         if len(seen) == len(vertices):
+            if len(ids) == 2:
+                e1, e2 = (multiedges[i] for i in ids)
+                if e1[3] == e2[3] and e1[2] != e2[2]:
+                    # A common red/blue pair may be one shared edge, not two tracks.
+                    # This 2-cycle is unnecessary for the Delta>=9 dual bound.
+                    continue
             result.append(ids)
     return result
 
