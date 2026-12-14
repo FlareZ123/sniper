@@ -1,0 +1,15 @@
+Command: /workspace/scratch/a84a42fd598c/lean-runtime/lean-4.36.0-rc2-linux/bin/lean -o WeightedContinuantWord34.olean WeightedContinuantWord34.lean
+Working directory: /workspace/scratch/a84a42fd598c/research/erdos
+Lean version: 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+Elapsed seconds: 3.373980
+
+'WeightedContinuantWord34.pair_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedContinuantWord34.terminalPair_append' depends on axioms: [propext]
+'WeightedContinuantWord34.terminalPair_singleton' depends on axioms: [propext]
+'WeightedContinuantWord34.terminalPair_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedContinuantWord34.terminalPair_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedContinuantWord34.terminalPair_injective (coeffs xs ys : List Nat) (hxlen : xs.length = coeffs.length)
+  (hylen : ys.length = coeffs.length) (hb : ∀ (b : Nat), b ∈ coeffs → 1 ≤ b ∧ b ≤ 4) (hx : ∀ (w : Nat), w ∈ xs → 10 ≤ w)
+  (hy : ∀ (w : Nat), w ∈ ys → 10 ≤ w)
+  (he : WeightedContinuantWord34.terminalPair coeffs xs = WeightedContinuantWord34.terminalPair coeffs ys) : xs = ys
