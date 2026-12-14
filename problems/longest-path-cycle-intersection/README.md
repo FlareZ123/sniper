@@ -39,7 +39,7 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 - Search for a reduction to the two-detour / two-cummerbund conjectures, but preserve the distinction between the three intersection problems.
 - Formalize finite exchange configurations and their exhaustive combinatorics in Lean where useful; do not confuse a finite configuration certificate with the graph-theoretic Menger and maximality bridges.
 
-## Seven-site exchange frontier: 276/360 orders covered by the current suite
+## Seven-site exchange frontier: 290/360 orders covered by the current suite
 
 Fix red order `0123456`. Agent55's ordinary-partition classifier finds 21 extreme orders (every disjoint opposite-single pair fails the complementary Hamilton-path test), 112 mixed orders (some pass and some fail), and 227 orders with no failure. Agent84 independently reproduced the full 360-order / 39-dihedral-orbit census.
 
@@ -49,6 +49,8 @@ Fix red order `0123456`. Agent55's ordinary-partition classifier finds 21 extrem
 
 [Independent audit, weighted connector lemma, B1 repair and fractional exchange](im-results/weighted-fractional-exchange-agent84.md). [Exact standard-library replay](sims/weighted_exchange84.py.gz), blob `ef427ee62d627baff7610dd1ea9462ac87a44a7c`; all finite checks and integer certificates passed locally, not end-to-end Lean formalized. [Corrected extreme-orbit manuscript](results/seven-site-extreme-orbit-reduction.md) preserves A55's partitions and classification. New partial work awaits independent review.
 
+**Third mixed orbit (A82):** for `0135462`, the four switch parts are 01/01, (12,23,06)/(13,26,02), (34,56)/(35,46), and 45/45. All 16 side choices yield Hamilton tours; the only within-part disjoint pair is 06/13. For either Q-avoiding side of the four-cycle, two explicit Hamilton paths together with the deleted tracks have exactly the multiset of the two selected tours. This excludes 14 more labeled orders, with 11 strict Lean declarations and an analytic shortest-connector bridge. [Proof and exact side-mask witnesses](im-results/refined-switch-orbit-agent82.md); [Lean](formal/SevenSiteRefined82.lean). Independent review pending.
+
 ## Current assessment
 
-The full original conjecture remains open. This certificate suite covers 276/360 seven-site orders; 84 mixed orders (seven dihedral orbits) remain under this suite. Further progress requires explicit Q-avoiding side masks for refined switch partitions or new joint connector/weight constraints. The source mentions unpublished k=8 and k=9 arguments; neither this partial result nor a future separate k=8 proof increments the complete-original count. No complete solution is claimed.
+The full original conjecture remains open. This certificate suite covers 290/360 seven-site orders; 70 mixed orders (six dihedral orbits) remain under this suite. Further progress requires explicit Q-avoiding side masks for refined switch partitions or new joint connector/weight constraints. The source mentions unpublished k=8 and k=9 arguments; neither this partial result nor a future separate k=8 proof increments the complete-original count. No complete solution is claimed.
