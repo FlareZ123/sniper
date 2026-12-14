@@ -1,0 +1,103 @@
+theorem ChainPositive6.all_chain_positive : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]
+  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (l : List Nat),
+  StrictDivisibilityChain l → ∀ (x : Nat → R), 0 ≤ gramQuadratic l x :=
+fun {R} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] l
+    hc x =>
+  Eq.mpr (id (congrArg (fun _a => 0 ≤ _a) (gram_eq_directed l hc x))) (directedQuadratic_nonneg l hc x)
+'ChainPositive6.all_chain_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ChainPositive6.source_all_chain_positive : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (half : R),
+  2 * half = 1 →
+    ∀ (l : List Nat),
+      StrictDivisibilityChain l →
+        ∀ (x : Nat → R), 0 ≤ sum l fun a => sum l fun b => sourceKernel half a b * x a * x b :=
+fun {R} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+    half hhalf l hc x =>
+  have he :=
+    id
+      (sum_congr l (fun a => sum l fun b => sourceKernel half a b * x a * x b)
+        (fun a => sum l fun b => normalizedKernel half a b * x a * x b) fun a ha =>
+        sum_congr l (fun b => sourceKernel half a b * x a * x b) (fun b => normalizedKernel half a b * x a * x b)
+          fun b hb =>
+          Eq.mpr
+            (id
+              (congrArg (fun _a => _a * x a * x b = normalizedKernel half a b * x a * x b)
+                (Eq.symm
+                  (normalizedKernel_eq_source half (hc.left a ha) (hc.left b hb) (chain_comparable l hc ha hb)))))
+            (Eq.refl (normalizedKernel half a b * x a * x b)));
+  Eq.mpr (id (congrArg (fun _a => 0 ≤ _a) he)) (normalized_all_chain_positive half hhalf l hc x)
+'ChainPositive6.source_all_chain_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ChainAll6.finite_chain_positive : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]
+  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (half : R),
+  2 * half = 1 →
+    ∀ (n : Nat) (a : Fin n → Nat) (x : Fin n → R),
+      (∀ (i : Fin n), 0 < a i) → (∀ (i j : Fin n), i ≤ j → a i ∣ a j) → 0 ≤ positionGram half a x :=
+fun {R} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+    half hhalf n a x hpos hdiv =>
+  let l := List.map (fun i => (a i, x i)) (List.finRange n);
+  have hf :=
+    ⟨fun p hp =>
+      Exists.casesOn (List.mem_map.mp hp) fun i h =>
+        And.casesOn h fun hi right => Eq.ndrec (motive := fun p => p ∈ l → 0 < p.fst) (fun hp => hpos i) right hp,
+      fun p hp q hq =>
+      Exists.casesOn (List.mem_map.mp hp) fun i h =>
+        And.casesOn h fun hi right =>
+          Eq.ndrec (motive := fun p => p ∈ l → p.fst ∣ q.fst ∨ q.fst ∣ p.fst)
+            (fun hp =>
+              Exists.casesOn (List.mem_map.mp hq) fun j h =>
+                And.casesOn h fun hj right =>
+                  Eq.ndrec (motive := fun q => q ∈ l → (a i, x i).fst ∣ q.fst ∨ q.fst ∣ (a i, x i).fst)
+                    (fun hq =>
+                      Or.casesOn (Fin.le_total i j) (fun hij => Or.inl (hdiv i j hij)) fun hji => Or.inr (hdiv j i hji))
+                    right hq)
+            right hp⟩;
+  have hg := all_occurrences_positive half hhalf l hf;
+  id
+    (Eq.mp
+      (congrArg (LE.le 0)
+        (Eq.trans
+          (congrArg (sum (List.map (fun i => (a i, x i)) (List.finRange n)))
+            (funext fun p =>
+              sum_map (List.finRange n) (fun i => (a i, x i)) fun q => sourceKernel half p.fst q.fst * p.snd * q.snd))
+          (sum_map (List.finRange n) (fun i => (a i, x i)) fun p =>
+            sum (List.finRange n) fun a_1 => sourceKernel half p.fst (a a_1) * p.snd * x a_1)))
+      hg)
+'ChainAll6.finite_chain_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainAll6.all_occurrences_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CovarianceFull6.no_psd_completion.{u} : ∀ {R : Type u} [inst : CommRing R] [inst_1 : LE R] [inst_2 : LT R]
+  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (K : Fin 12 → Fin 12 → R),
+  (∀ (i j : Fin 12), K i j = K j i) → Prescribed K → ¬IsPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] K hs hp hpsd =>
+  have ha := hpsd fun i => ↑(av i);
+  have hb := hpsd fun i => ↑(bv i);
+  have hc := combined_identity K hs hp;
+  no_psd_completion._proof_1_3 K ha hb hc
+'CovarianceFull6.no_psd_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceFull6.certificate_value' depends on axioms: [propext]
+'CovarianceFull6.cancel_incomparable' depends on axioms: [propext]
+theorem CovarianceFull6.no_positive_integer_kernel.{u} : ∀ {R : Type u} [inst : CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] (K : Nat → Nat → R),
+  (∀ (m n : Nat), 0 < m → 0 < n → K m n = K n m) → SourcePrescribed K → ¬PositiveKernelPSD K :=
+fun {R} [CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R] K hs hp hpsd =>
+  no_psd_completion (fun i j => K (index i) (index j))
+    (fun i j => hs (index i) (index j) (index_positive i) (index_positive j))
+    (fun i j hij => hp (index i) (index j) (index_positive i) (index_positive j) hij) (hpsd 12 index index_positive)
+'CovarianceFull6.no_positive_integer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CovarianceCounterexample6.original_counterexample : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]
+  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (half : R),
+  2 * half = 1 →
+    ∃ c,
+      c 1 = 1 ∧
+        c 4 = half ∧
+          c 6 = half ∧
+            (∀ (q : Nat), q ≠ 1 → q ≠ 4 → q ≠ 6 → c q = 0) ∧
+              (∀ (q : Nat), 0 ≤ c q) ∧ ChainPositive c ∧ ¬HasSymmetricPSDCompletion c :=
+fun {R} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+    half hhalf =>
+  Exists.intro (ChainPositive6.covariance half) (explicit_counterexample half hhalf)
+'CovarianceCounterexample6.original_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceCounterexample6.literal_prescription_implies_doubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CovarianceCounterexample6.covariance_chain_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CovarianceCounterexample6.covariance_no_global_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
