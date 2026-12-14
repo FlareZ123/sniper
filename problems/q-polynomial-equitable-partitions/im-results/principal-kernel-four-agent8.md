@@ -144,6 +144,17 @@ m_j\ge q-1.
 \]
 The scalar arithmetic implication is checked in [Lean](../sims/UniversalMergerMultiplicity8.lean); the zero-off-diagonal orthogonality argument is the standard rank statement for a diagonal Gram matrix. There is also a divisibility refinement: for a type T, every class-sum function F_C(g)=sum_{i in C}F_i(g) is invariant under each frequency coordinate p in T. Summing over the product frequency group therefore gives N_T | m_C, where m_C=sum_{i in C}m_i. Since every class contains at least one eigenvalue of positive multiplicity, m_C>0 and hence m_C≥N_T. The finite-sum factorization behind this divisibility is checked in [Lean](../sims/TypeDivisibility8.lean); the Fourier-invariance premise is the Section 6 kernel calculation. These per-type class-sum congruences have not yet been exhausted against the finite role table.
 
+A particularly strong special case is a four-class type T. Because 0 and j are merged, its four classes must be exactly {0,j} and the three remaining singleton grades. The class-sum divisibility then gives
+\[
+N_T\mid(m_j+1),\qquad N_T\mid m_i\quad(i\ne0,j).
+\]
+Thus m_j≥N_T-1 and all three other nonprincipal multiplicities are at least N_T, improving q to N_T in the spectral-energy bound:
+\[
+N_T\sum_{i=1}^4\lambda_i^2\le n^2.
+\]
+The finite role table permits four classes only in the (sigma,j)=(1,2) and (2,1) present-axis cases, so those branches receive this stronger restriction.
+
+
 There are four nonprincipal eigenvalues. Their total multiplicity is 2n-1, so
 \[
 4q-1\le (q-1)+3q\le 2n-1,
