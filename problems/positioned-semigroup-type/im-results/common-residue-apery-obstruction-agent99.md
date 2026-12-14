@@ -106,7 +106,7 @@ p\ge\left\lceil\frac{v+P}{k_0}\right\rceil
 \quad\text{or}\quad
 t\ge\left\lceil\frac{d}{k_0-1}\right\rceil.
 \]
-The second alternative is impossible for \(k_0=1\) or \(2\) under \(t\le d-2\); the common-index bounds usually give \(k_0\ge2\).
+The second alternative is impossible for \(k_0=1\) or \(2\) under \(t\le d-2\); indeed (k_0ge2) because (sle L).
 
 ## What remains
 
