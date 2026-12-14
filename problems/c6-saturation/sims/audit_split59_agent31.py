@@ -156,7 +156,7 @@ def audit_t0_b3_c4_configuration():
             if all(v in g[u] or has_path(g, u, v, 5)
                    for u, v in combinations(cs, 2)):
                 survivors.append((hues, subset, edges))
-    assert checked == 28
+    assert checked == 48
     assert not survivors
     return checked, len(survivors)
 
