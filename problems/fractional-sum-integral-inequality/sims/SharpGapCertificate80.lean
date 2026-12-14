@@ -10,8 +10,9 @@ This file does NOT formalize differentiation, integration, or the analytic
 reduction of the original inequality to these arithmetic statements.
 
 All arithmetic uses Lean's standard reduced rational type Rat.  All closed
-arithmetic proofs use `decide`, so their proof terms are checked by the
-ordinary Lean kernel.  No native_decide, custom axioms, or admitted proofs.
+arithmetic proofs use `decide +kernel`, so their decision procedures are
+reduced and checked by the ordinary Lean kernel.  Kernel reduction unfolds
+the standard Rat arithmetic definitions marked irreducible to the elaborator.  No native_decide, custom axioms, or admitted proofs.
 -/
 
 set_option maxRecDepth 20000
@@ -51,7 +52,7 @@ theorem square_enclosures_fin : ∀ k : Fin 17,
     0 ≤ lo k.val ∧ lo k.val ≤ hi k.val ∧
     lo k.val ^ (2 : Nat) ≤ (k.val : Rat) ∧
     (k.val : Rat) ≤ hi k.val ^ (2 : Nat) := by
-  decide
+  decide +kernel
 
 theorem square_enclosures (k : Nat) (hk : k ≤ 16) :
     0 ≤ lo k ∧ lo k ≤ hi k ∧
@@ -90,7 +91,7 @@ def finiteTarget (n : Nat) : Rat :=
 theorem input_positivity :
     (∀ m : Fin 15, 0 < cDenominator (m.val + 1)) ∧
     (∀ k : Fin 15, 0 < integralUpper (k.val + 1)) := by
-  decide
+  decide +kernel
 
 /-- Every one of the thirteen finite bounds used by the analytic proof. -/
 theorem finite_upper_bounds (n : Nat) (hn : 3 ≤ n) (hn' : n ≤ 15) :
@@ -100,12 +101,12 @@ theorem finite_upper_bounds (n : Nat) (hn : 3 ≤ n) (hn' : n ≤ 15) :
     omega
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl
-  all_goals decide
+  all_goals decide +kernel
 
 theorem small_endpoint_lower_bounds :
     (11 / 10 : Rat) < 6 - 2 * hi 6 ∧
     (107 / 100 : Rat) < 8 - 4 * hi 3 := by
-  decide
+  decide +kernel
 
 def coefficientTailUpper : Rat := (13 / 300 : Rat) / lo 5
 
@@ -117,7 +118,7 @@ theorem coefficient_tail_constants :
     (649 / 20000 + 129 / 10000 + 33 / 5000 + 97 / 5000 : Rat) =
       1427 / 20000 ∧
     (1427 / 20000 : Rat) < 1 / 14 := by
-  decide
+  decide +kernel
 
 def largePieceOne : Rat := cUpper 1 / 6 * (8 / 7) * hi 8 / lo 7
 def largePieceTwo : Rat := (1 / 84) * (16 / 7) * hi 16 / lo 7
@@ -132,7 +133,7 @@ theorem large_endpoint_constants :
     (3 / 100 + 103 / 2500 + 49 / 2000 + 221 / 5000 : Rat) =
       1399 / 10000 ∧
     (1399 / 10000 : Rat) < 7 / 50 := by
-  decide
+  decide +kernel
 
 def atanLower (x : Rat) : Rat :=
   x - x ^ (3 : Nat) / 3 + x ^ (5 : Nat) / 5 - x ^ (7 : Nat) / 7
@@ -142,12 +143,12 @@ def piLower : Rat := 4 * (atanLower (1 / 2) + atanLower (1 / 3))
 /-- The rational expression is checked; its analytic relation to pi is not. -/
 theorem pi_rational_bound :
     piLower = (1538665 / 489888 : Rat) ∧ (157 / 50 : Rat) < piLower := by
-  decide
+  decide +kernel
 
 theorem auxiliary_constants :
     (2 : Rat) < (3 / 2 : Rat) ^ (2 : Nat) ∧
     (3 / 2 - (32 / 75) * (3 / 2) : Rat) = 43 / 50 ∧
     (5 / 2 : Rat) < 1 + 1 + 1 / 2 + 1 / 6 := by
-  decide
+  decide +kernel
 
 end SharpGapCertificate80
