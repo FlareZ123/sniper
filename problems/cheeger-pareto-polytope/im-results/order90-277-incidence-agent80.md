@@ -185,9 +185,11 @@ c_i(D)=6-2e_P(D)≤4, contradicting the triple-complement corollary
 there are at least three of them. This narrows the possible internal
 structure of the all-22 and one-22 cases without yet excluding either.
 
-The same Lean file now also proves `degree_two_ports_zero` from the
-three nonnegativity inequalities `2*r_j ≥ r_0+r_1+r_2`; this is the
-arithmetic core of the degree-two port-vanishing consequence above.
+The same Lean file also proves `local_port_sum_bound`, namely
+`r_0+r_1+r_2+6≤3d` from the three local nonnegativity inequalities
+`d+2r_j≥r_0+r_1+r_2+2`, and proves `degree_two_ports_zero` as its
+zero-degree-excess specialization. These formalize the arithmetic core
+of the local port restrictions above.
 
 
 ### Singleton-complement 45-cut bound
