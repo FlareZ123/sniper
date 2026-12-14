@@ -47,6 +47,42 @@ $$
 $$
 for admissible $n\geq d-1$. The gap is exponential and the problem is distinct from merely proving existence of one good signing.
 
+## Conditional multiplicity lemma (new, rigorous)
+
+The following gives the conjectured exponential lower bound for a concrete near-antipodal regime. It does not cover arbitrary full-dimensional configurations.
+
+**Lemma.** Let (v_1,ldots,v_n) be unit vectors in (mathbb R^d). Suppose (k) disjoint pairs of indices ((a_j,b_j)) are selected, leaving (m=n-2k) unpaired vectors (u_1,ldots,u_m). For each pair choose (	au_jin{-1,1}) and put
+[
+w_j=v_{a_j}+	au_jv_{b_j},qquad delta_j=|w_j|_2.
+]
+If
+[
+sqrt m+sum_{j=1}^kdelta_jleqsqrt{d-1},
+]
+then at least (2^k) distinct signings of the original (n) vectors have squared sum norm at most (d-1). Consequently the signing probability is at least (2^{-k-m}).
+
+**Proof.** For the unpaired unit vectors, independent uniform signs (eta_i) satisfy
+[
+mathbb Eleft|sum_{i=1}^meta_i u_iight|_2^2
+=sum_i|u_i|_2^2+
+sum_{i
+e ell}mathbb E(eta_ieta_ell)langle u_i,u_ellangle
+=m.
+]
+Thus some choice of the unpaired signs has sum (U) with (|U|_2leqsqrt m) (the empty sum is zero when (m=0)). Fix this choice. For every independent ((sigma_1,ldots,sigma_k)in{-1,1}^k), assign
+[
+arepsilon_{a_j}=sigma_j,qquad
+arepsilon_{b_j}=	au_jsigma_j.
+]
+The full signed sum is (U+sum_jsigma_jw_j), so the triangle inequality gives
+[
+left|U+sum_jsigma_jw_jight|_2
+leqsqrt m+sum_jdelta_jleqsqrt{d-1}.
+]
+Different (sigma)-tuples give different original signings because the (a_j)-coordinates recover them. There are (2^k) such tuples. Dividing by (2^n=2^{2k+m}) proves the probability bound. (square)
+
+This isolates a sufficient matching criterion: a configuration with a bounded number (m) of leftovers and total chosen pair-sum length at most (sqrt{d-1}-sqrt m) already has probability (geq 2^{-n/2-m/2}). In particular, exact antipodal pairs with (mleq d-1) give the expected exponent (1/2). The unresolved difficulty is to obtain a comparable multiplicity bound when no such low-total-cost matching exists; the projective-sphere greedy matching in the initial attempt only bounds each (delta_j), not their sum.
+
 ## Initial investigation and proof obligations
 
 A natural first attempt is to pair vectors with $|\langle v_i,v_j\rangle|\geq1/2$. For each pair, one of the two relative-sign branches has shorter sum $w=v_i\pm v_j$ with $\|w\|\leq1$. For fixed $d$, projective-sphere packing gives a constant $M_d$ such that a greedy pairing can leave at most $M_d$ unpaired vectors. However, applying a one-signing existence theorem to the compressed short vectors does **not** give a $2^{n/2}$ count: a fixed signing of the compressed list corresponds to only one original short-branch signing, not all $2^{n/2}$ assignments. A counting theorem for the compressed vectors or a way to exploit the long branches is still needed. This route is currently blocked, not a proof.
