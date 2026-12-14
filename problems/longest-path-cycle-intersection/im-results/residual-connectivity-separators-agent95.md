@@ -24,7 +24,7 @@ Combining with the separator bounds yields
 \boxed{c-D\ge k-t+\max(s_R,s_B).}
 \]
 
-The Lean companion `sims/ResidualConnectivity95.lean` kernel-checks the residual-connectivity and separator-cardinality implication from its abstract deletion definition (standard Lean axioms only). It does not formalize the parallel-copy separation lemma or Menger's theorem; those applications are proved graph-theoretically above.
+The Lean companion `sims/ResidualConnectivity95.lean` kernel-checks the residual-connectivity and separator-cardinality implication, as well as the exact arithmetic lemma that equal-length red and blue singleton classes with common excess at least `r>0` each contain a weight-`>1` group. The new declarations report only Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms. The file does not formalize the parallel-copy separation lemma, the heavy-covering-cycle obstruction, or Menger's theorem; those graph-theoretic steps are proved in prose above.
 
 ## Heavy-support cardinality: at least three groups
 
