@@ -7,7 +7,7 @@
 
 Let B,C be symmetric n-by-n matrices with entries in {0,1} and zero diagonal. Multiplication is ordinary integer matrix multiplication. A *tournament adjacency matrix* T satisfies T_ii=0 and T_ij+T_ji=1 for every i<j.
 
-**Theorem.** For every integer 2<=n<=6, there are no B,C whose product BC is a tournament adjacency matrix. For n=7 there exist such B,C. Thus **seven is the least nontrivial order** for exact tournament factorization by two simple undirected adjacency matrices. The one-vertex empty tournament factors trivially and is excluded explicitly.
+**Theorem.** For every integer 2<=n<=6 and for n=8, there are no B,C whose product BC is a tournament adjacency matrix. For n=7 there exist such B,C. Thus **seven is the least nontrivial order** for exact tournament factorization by two simple undirected adjacency matrices. The one-vertex empty tournament factors trivially and is excluded explicitly.
 
 ## Explicit seven-vertex witness
 
@@ -62,6 +62,24 @@ The complete checker enumerates **all** \(2^{\binom n2}\) labelled undirected B 
 
 All five full ranges are replayed by the dependency-free Python script [exact_tournament_factor7_agent20.py](../sims/exact_tournament_factor7_agent20.py). A separate C++ exhaustive GF(2) implementation and an independently written Python linear elimination checker agreed locally on zero consistent B in each range. These computations are finite exact certificates under the displayed reduction; they are **not** Lean-kernel-checked universal finite exclusions. The Lean source establishes the n=7 positive direction, while the written reduction plus replayable integer program establishes the n<=6 negative direction.
 
+## Complete exact-order-eight exclusion
+
+The same necessary GF(2) linear equations (*) and exact integer test were exhaustively applied to n=8, where there are \(2^{28}=268,435,456\) possible labelled first-factor graphs B. A reproducible, range-bounded C++ checker is [exact_tournament8_range20.cpp](../sims/exact_tournament8_range20.cpp), taking a zero-based half-open interval of B masks as its two numeric arguments. The mathematical reduction is identical to n<=6: edge-disjointness follows from the diagonal, the complete off-diagonal anticommutator conditions are linear in the free C-edges for fixed B, Gaussian elimination lists **all** mod-two C solutions, and every binary solution is checked against the *unreduced integer sums*, not merely parity.
+
+The full interval [0,268435456) was partitioned into **67 disjoint, contiguous half-open ranges**; the first was [0,5000000), the next ranges have width 4,000,000 until the final [265000000,268435456). Each bounded run terminated normally with zero integer-exact solutions. The interval boundaries were re-sorted and checked programmatically for full coverage, no overlap and no gap. Aggregated exact statistics are:
+
+| n=8 exhaustive census | Total |
+|---|---:|
+| Labelled B graphs examined | **268,435,456** |
+| B graphs with consistent GF(2) residual system | **958,440** |
+| Binary C candidates tested by exact integer arithmetic | **1,290,240** |
+| Maximum GF(2) free-variable dimension encountered | **4** |
+| Exact integer tournament products | **0** |
+
+The audited canonical compact range-ledger checksum (SHA-256 of the UTF-8 67-row normalized range/count listing) is `19ffea17fb458b0a6c3b64e4d55fcd1c87bcf6b95b2f7b129f7d82842c953653`. A single complete reproducibility run can equivalently compile the source with a standard C++17 compiler and execute it with start=0, end=268435456, which must report 958440 consistent B graphs, 1290240 integer C candidates, and zero exact products. Splitting into disjoint mask intervals changes neither candidate generation nor checking. A separately formulated binary MILP returned infeasible for n=8, but the theorem does **not** rely on that solver status.
+
+This is a finite exhaustive impossibility proof via explicit exact arithmetic and exhaustive enumeration, with the original full integer statement preserved. The negative n=8 theorem is not presently kernel-checked by Lean; only the positive n=7 witness is. Consequently, among nonempty orders n<=8, exact factorization occurs at n=1 and n=7 only. The existence question for n>=9 is unresolved here.
+
 ## Full seven-vertex classification and extension obstruction
 
 A second exact finite census, [exact_tournament7_census20.cpp](../sims/exact_tournament7_census20.cpp), enumerates all \(2^{21}=2,097,152\) labelled B graphs at n=7, solves their full residual linear systems over GF(2), enumerates **every** binary C candidate in the resulting affine solution spaces, and tests the unreduced **integer** pair equations (*). It obtains:
@@ -82,4 +100,4 @@ The same census checks whether either factor of any exact pair has a set S with 
 
 The theorem sharpens the structural contrast in [random-directed-mpf-agent20.md](random-directed-mpf-agent20.md). A uniform random tournament is quadratically far from all undirected products with exponentially high probability (under the separate probabilistic theorem), but the tournament above equals such a product *exactly*. The previously proved matching-factor construction supplies a different all-order family with d_und(T)<=floor(n/2).
 
-The useful next questions are to determine which n>7 admit exact factorizations, seek infinite constructions or obstructions, and classify the corresponding tournament automorphisms. The current finite theorem does not determine the n=8 case or any asymptotic existence statement. External priority status for this particular factorization question has not been established.
+The useful next questions are to determine which n>7 admit exact factorizations, seek infinite constructions or obstructions, and classify the corresponding tournament automorphisms. The current finite theorem excludes n=8 but does not determine any n>=9 case or any asymptotic existence statement. External priority status for this particular factorization question has not been established.
