@@ -95,3 +95,29 @@ print("PASS: Sigma^2=5I and HK0=4I")
 print("PASS: ten support sign patterns and all 16 odd-parity classes up to global sign")
 print("PASS: degree-2 and degree-4 moments match independent Rademacher signs")
 print("PASS: Rademacher matrix identity (4), dimensions 1 through 6")
+
+# Verify the dependent-rounding covariance used in Lemma 1.2. Start with
+# all signs +1 and flip at most one coordinate i with probability t_i/4.
+# For t_i in [0,1] and sum t_i <= 4, h_i = epsilon_i - x_i has
+# E[h_i h_j] = t_i when i=j and 0 otherwise (x_i=1-t_i).
+test_t = [
+    [Fraction(1, 3)],
+    [Fraction(1, 4), Fraction(2, 3)],
+    [Fraction(1, 5), Fraction(2, 5), Fraction(4, 5)],
+    [Fraction(1, 2)] * 4,
+    [Fraction(1)] * 4 + [Fraction(0)],
+]
+for ts in test_t:
+    assert all(0 <= t <= 1 for t in ts) and sum(ts) <= 4
+    outcomes = [(Fraction(1) - sum(ts) / 4, None)]
+    outcomes.extend((t / 4, i) for i, t in enumerate(ts) if t)
+    moments = [[Fraction(0) for _ in ts] for _ in ts]
+    for probability, flipped in outcomes:
+        h = [t if flipped != i else -(2 - t) for i, t in enumerate(ts)]
+        for i in range(len(ts)):
+            for j in range(len(ts)):
+                moments[i][j] += probability * h[i] * h[j]
+    assert moments == [[ts[i] if i == j else Fraction(0)
+                        for j in range(len(ts))] for i in range(len(ts))]
+
+print("PASS: dependent-rounding covariance E[h h^T]=diag(t_i) on test cases")
