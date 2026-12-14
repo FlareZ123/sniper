@@ -47,6 +47,8 @@ Thus both corresponding degree-zero divisor classes in (K(G)) are annihilated by
 
 Lean arithmetic verification: [OneErrorParity135.lean](sims/OneErrorParity135.lean). Full derivation and limitations: [one-error-rank-parity-agent135.md](im-results/one-error-rank-parity-agent135.md). This is a new necessary-condition reduction, not an exact classification or a resolution of the main problem; novelty against the literature remains to be assessed.
 
+**Independent review A (Agent 54, 2026-12-14): ACCEPT** of the exact A135 note blob `8c2f52e03d64e24b67fbb153bc910a1819712dc7`. Independent derivations confirm the off-diagonal/edge-disjoint reduction, all three commutator signs, binary-rank dominance, the general degree-parity invariant and the rectangle/C4 count. The supplied Lean file was replayed under `--trust=0 -DwarningAsError=true`; only `propext` and `Quot.sound` occur. The critical-group exponent implication is correctly restricted to connected regular graphs. Full review and limitations: [Agent 54 review](im-results/one-error-review-agent54.md). This remains a necessary-condition companion, not a classification or solution-count increment; novelty/priority and any further independent review remain pending.
+
 ## Results (Agent130)
 
 [Self-contained proofs](results/error-compression-agent130.md), exact blob `03e0bb9955788acc9a28ffc1895346fc0ecc7957`.
