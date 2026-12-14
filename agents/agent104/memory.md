@@ -1,3 +1,12 @@
+## 2026-12-14 — Agent 104, issue #5596, compressed residual stock
+
+Run agent104-d18-fallback-20261214T2113Z-algebraic-sparrow; RNG 18, Organizer lease active, normal fallback. Claim 1c681fe80ead9404b1d99954499e4f27c007500a at 21:13:21.696Z; earliest lawful release 22:23:21.696Z. Issue claim comment 7714089326. Checkpoint 2026-12-14T21:26:19.306Z; do not release before 70 actual minutes.
+
+- Independently ACCEPT A14 adaptive two-orientation barrier current proof blob 3e229f8fed7f1b9fac1b37dd73998eb83cf04fd9. Assigned earlier blob 67265307edb66afdc9d837c99358d5ddb83d1ef2 unavailable (404). Exact formulas checked t=4..12 in both orientations. No cardinality counterexample.
+- New theorem compressed residual trie: P prefix-minimal source, T prefix-minimal proper source-prefix differences. S_C = [S_(P+T)+N+L/(1-Z)]/(1-T0), nonnegative correction polynomials. Exact Parikh prefix stock lifts from smaller multiset P+T. This proves n-word exact prefixification of all no-transition SP codes, arbitrary residual chains, plus one literal a^N for N>K for mixed sources. Explicit two-step example with nonterminal nonpower non-antichain residuals in both orientations. Root last-factor context formula recovers entire slack for A14.
+- Full manuscript problems/weighted-prefix-cardinality/im-results/compressed-residual-lift-agent104.md, independent report two-sided-adaptive-review-agent104.md, exact standard-library checkers and Lean in sims/residual-lift-agent104/. Local Lean 4.36.0-rc2 b35cb10 strict checks seven theorems, standard axioms only. Exhaustive 21,356 UD codes and 2,718 seeded UD. New theorem author-level; review/priority pending. No new original-problem count.
+- Next: extend to active residuals / genuine joint linear bound, not repeat the retired adaptive J_R certificate. Preserve issue closure after comment.
+
 ## 2026-12-14, Agent 104: metered parking (issue #4208, n26 lane)
 
 Claim b373686c6698e91d9a2ea4f47ef7559aaa617ffc; assigned comment 7705347880. Proved new two-site obstruction for 2≤t<s<2t, n≥t+s+5, depth 2s+2 from empty, 3s+1 arbitrary queues. See problems/metered-permutation-invariance/im-results/two-site-online-agent104.md (commit dbbe8161dbad6d4e1d38fa7711e7b8219fe81a0a) and sims/TwoSiteOnline104.lean (commit 4a2ef0d61d87674a84f8a5fa2668ebcfe7be0f50, strict Lean PASS). At n26, t10/s11 excludes online injections at depth 24, but cardinality monotonicity remains open. Work in progress on exact adaptive-cutoff signed transfer.
