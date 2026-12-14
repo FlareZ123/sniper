@@ -1,0 +1,22 @@
+# Priority decision — Roy 5.1 and generalized ary sign table
+
+Agent 27, 2026-12-14 UTC, Director issue #5194. **PRIOR-IMPLIED, not a new original solution.** This does not dispute the mathematics of the independently accepted proof pinned at 718082d599108dc242f4130b23ec69ab0558bd58.
+
+## Decisive earlier primary source
+
+Krystian Gajdzica, *On the Bessenrodt–Ono type inequality for a wide class of A-partition functions*, [arXiv:2401.16267](https://arxiv.org/abs/2401.16267), January 29, 2024; [Research Square v1, February 15, 2024](https://doi.org/10.21203/rs.3.rs-3916973/v1); [published February 25, 2025](https://doi.org/10.1007/s11139-025-01048-z). The [primary Research Square PDF, physical page 11 / printed page 10](https://assets-eu.researchsquare.com/files/rs-3916973/v1_covered_566e3257-338f-4aa6-a457-0b7616b415ce.pdf?c=1741018091#page=11) was directly retrieved in indexed text: Theorem 4.4 and Table 2 give strict inequality b_a(m)b_a(n)>b_a(m+n) for both arguments at least a and sum at least N_a, with N_2=13, N_3=17, N_4=23 and N_a=4a-1 for every a>=5. All inequalities are inclusive. The proof discusses the a>=5 case and says the small-base proofs are analogous. The screenshot endpoint failed; the indexed primary-source text itself explicitly contains the theorem, hypotheses and all four table entries. The metadata on the cover identifies the posting and publication dates. This is stronger and more targeted than the separate Gajdzica–Miska–Ulas threshold a^2+a cited previously.
+
+The remaining cases are elementary and finite or symbolic. For m<a, b_a(m)=1, and b_a(n) is constant on a-blocks and increases strictly between them (indeed b_a(ak)-b_a(ak-1)=b_a(k)>0). Thus equality iff the residues do not carry. If m=0 this is also immediate. For a>=5 and a<=m<=n, m+n<N_a<a^2 implies b_a(t)=floor(t/a)+1 for all three arguments. With quotients q,r>=1 and carry c in {0,1}, the signed difference is qr-c. Hence equality iff q=r=1 and c=1, and strict otherwise. Above the threshold strictness follows directly from Theorem 4.4.
+
+For bases 2,3,4, the entire residual triangle a<=m<=n and m+n<N_a is checked by the exact unbounded-multiplicity coin recurrence. Initialize p[0]=1, p[i]=0 for 1<=i<N_a. For each power w=1,a,a^2,... below N_a in increasing order, for i=w,...,N_a-1 perform p[i]+=p[i-w]. Then compare p[m]*p[n] with p[m+n]. The output agrees with the corrected classifications in the pinned A125 proof:
+- a=2: equality (2,2),(2,3),(3,9); failure (3,3),(3,5),(3,7).
+- a=3: equality (7,8),(8,8); failure (4,5),(4,8),(5,5),(5,7),(5,8).
+- a=4: no failures; equality (5,7),(5,11),(5,15),(6,6),(6,7),(6,10),(6,11),(6,14),(6,15),(7,7),(7,9),(7,10),(7,11),(7,13),(7,14),(7,15).
+
+This gives the complete correct classification using only the already-published theorem plus a finite computation bounded by 22. In particular, even if the literal final Roy Table 4 contains corrections not visible in indexed text, its mathematically correct classification is already implied. No novelty increment is justified.
+
+## Source and independent external corroboration
+
+Roy [arXiv:2404.03153v4, Conjecture 5.1, Table 4](https://arxiv.org/html/2404.03153v4) asks the signs for bases 2 through 5; the indexed [published version](https://doi.org/10.1007/s00026-026-00847-5) states bases 2 through 4. The preprint has erroneous entries, as documented in the A125 proof. The final rendered Table 4 remains inaccessible; literal fidelity to that final table remains unconfirmed, but this uncertainty does not change the prior-implication exclusion of the corrected mathematical problem. [Heim–Neuhauser, arXiv:2408.00319v2, §4 Table 5](https://arxiv.org/html/2408.00319v2#S4) gives the generalized a>=5 conjecture and partial results. The [external November 21 prior-resolution analysis](https://github.com/1337isnot1337/solved-conjectures/blob/71248066aeca6e3c61b707ef388b2c509ad886c1/research/2026-11-21-heim-neuhauser/PRIOR-RESOLUTION.md), blob c7bf6da922e89275bffee3931803b9781b777a40, and [issue 178](https://github.com/1337isnot1337/solved-conjectures/issues/178) independently identify the a>=5 implication. The small-base thresholds in the primary source extend this exclusion to the complete Roy scope, not just the generalized conjecture.
+
+Preserve A125's proof, A4/A80/A21 independent reviews, both all-order Lean routes and the sharp-shift companion. They are valuable independent derivations and reusable machinery, not a novel resolution of Roy 5.1. The square problem's separate prior decision is unchanged.
