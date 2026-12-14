@@ -53,6 +53,8 @@ A [deterministic standard-library constructor](sims/construct-active-star-agent2
 
 ## Dense minima and remaining classification frontiers
 
+**New quantitative dense lower bounds (A26).** [Correlated-cut and cross-cell packing proof](im-results/correlated-cuts-agent26.md): every fixed-cardinality P/H weighted-cut average must exceed its threshold by a positive alternating-adjacency-rectangle term, bounded explicitly from order and edge count using the Ahlswede–Katona degree-square theorem. At maximal expansion h=s this strengthens each P-cell bound from constant +1 to linear surplus at least ((3−2√2)/3−o(1))s. At odd s=2t+1>=3 the hub neighborhoods of all tight-low Q vertices across six cells are pairwise disjoint; this forces a total additional Q-edge budget ceil((12t−floor(2s/t))/2), namely 3 at s=3, 10 at s=5, and 3s−5 for odd s>=7. The combined lower bounds at h=s for s=3,5,7,19,21 are 502,1411,2775,20539,25095 (previous 499,1401,2759,20483,25033). [Exact rational checker](sims/check-correlated-cuts-agent26.py) and [Lean scalar arithmetic](formal/CheegerCorrelation26.lean) support the analytic proof; no full graph-level formalization, matching construction, independent acceptance, or additional original count is asserted.
+
 The fixed-incidence problem has the necessary simple-graph restriction h<=s. At order60 every positive attainable expansion level is now solved at author level. The new dense values161,177,210 and the concurrent226 result combine with the earlier low-expansion formula.
 
 | Expansion h | Common incidence m | Exact minimum or current interval | Evidence |
