@@ -146,3 +146,14 @@ theorem pair_swap_invalid : ¬ Valid (Swapped pairDecoration) := by
   simp [pairDecoration, Tag.isS] at hpair
 
 end DecorationExamples
+
+
+namespace Tag
+
+theorem no_three_pairwise_opposite (a b c : Tag)
+    (habT : isT a ∨ isT b) (habS : isS a ∨ isS b)
+    (hacT : isT a ∨ isT c) (hacS : isS a ∨ isS c)
+    (hbcT : isT b ∨ isT c) (hbcS : isS b ∨ isS c) : False := by
+  cases a <;> cases b <;> cases c <;> simp [isS, isT] at *
+
+end Tag
