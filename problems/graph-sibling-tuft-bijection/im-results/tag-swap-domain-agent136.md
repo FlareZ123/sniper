@@ -29,3 +29,12 @@ This result sharpens the source's observation that tag exchange is not generally
 ## Next step
 
 Study the smallest invalid-after-swap configurations and the local trades in Section 10, Figures 11–12, of the source. Seek a surgery that transports an untagged leaf obstruction to a different decorated graph while preserving the reduced core and balancing the S/T maxima.
+
+## Minimal witnesses for the two independent obstructions
+
+Both failure modes occur in tiny valid decorations, and are formalized in the same Lean file.
+
+- **Untagged-leaf obstruction:** take the three-vertex path as decorated core, tag its middle vertex S_2, and leave its two endpoints untagged. It is valid: each untagged leaf is adjacent to the S_2 vertex, and there are no sibling pairs. Swapping the tag to T_2 makes the decoration invalid.
+- **Sibling-pair obstruction:** take the two-vertex graph K_2 as decorated core and tag both vertices T_2. The vertices are siblings, so the decoration is valid; it has no untagged leaves. Swapping both tags to S_2 violates the sibling condition.
+
+The Lean development also proves that three tags cannot satisfy both pairwise requirements simultaneously: for each pair, one endpoint must be S-tagged and one T-tagged. This formally certifies the two-tag obstruction behind the claim that a swap-stable sibling class has size at most two.
