@@ -40,6 +40,17 @@ An independent set either contains no vertex of (H), contributing ((1+x)^D), or 
 ]
 The cases are disjoint and exhaustive, proving the formula.
 
+Using \(\varphi(p^q)=(p-1)p^{q-1}\), the exponents simplify to
+\[
+L_r=p^{a-1}-p^{a-r},\qquad
+D=p^{a-1}-p^{a-s-1},
+\]
+so equivalently
+\[
+I_{p^a}(x)=(1+x)^{p^{a-1}-p^{a-s-1}}
++(p-1)x\sum_{r=1}^{m}p^{r-1}(1+x)^{p^{a-1}-p^{a-r}}.
+\]
+
 For even (a=2m), (L_m=D), so the midpoint clique class can be joined to every low vertex and the independence number is (D+1). For odd (a=2m+1), (L_m=D-|C_m|), and every high choice excludes at least (C_m), so its size is at most (D-|C_m|+1\le D); the all-low set gives independence number (D).
 
 ## Exact computational cross-check
