@@ -1,0 +1,9 @@
+schema (1, ()) weight 7 monomials 8 rank 5
+schema (2, ()) weight 5 monomials 21 rank 15
+schema (0, ((1, ()),)) weight 6 monomials 30 rank 12
+schema (1, ((1, ()), (2, ()))) weight 4 monomials 92 rank 92
+schema (0, ((0, ((1, ()),)),)) weight 6 monomials 60 rank 16
+schema (1, ((0, ((1, ()),)), (2, ()))) weight 4 monomials 98 rank 98
+schema (1, ((0, ((0, ((1, ()),)),)),)) weight 5 monomials 68 rank 32
+schema (0, ((1, ((1, ()), (2, ()))), (0, ((1, ()),)))) weight 4 monomials 108 rank 108
+dominance pairs 39361 exact tree shift evaluations 3880 independent sparse basis vectors 378 PASS

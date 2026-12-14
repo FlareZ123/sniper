@@ -1,0 +1,8 @@
+'NestedDominance122.weight_mono' depends on axioms: [propext, Quot.sound]
+'NestedDominance122.forest_mono' depends on axioms: [propext, Quot.sound]
+'NestedDominance122.weight_eq_iff' depends on axioms: [propext, Quot.sound]
+'NestedDominance122.forest_eq_iff' depends on axioms: [propext, Quot.sound]
+'NestedDominance122.lower_append' depends on axioms: [propext]
+'NestedDominance122.upper_append' depends on axioms: [propext]
+'NestedDominance122.strict_of_not_exact' depends on axioms: [propext, Quot.sound]
+'NestedDominance122.common_shift_product' depends on axioms: [propext, Quot.sound]
