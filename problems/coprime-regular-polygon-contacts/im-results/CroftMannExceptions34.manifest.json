@@ -1,0 +1,28 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/CroftMannExceptions34.lean",
+  "source_sha256": "21204e9cbc04a5aebb44cc90f8bdca08edde10ab9a75eb1114964640e6f330e4",
+  "source_git_blob_sha1": "49fd5d6808bcc4ca209fcc02202ef8a526b65f3e",
+  "source_bytes": 3181,
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "/workspace/scratch/4ca85c739a73/formal_work/CroftMannExceptions34.olean",
+    "/workspace/scratch/4ca85c739a73/formal_work/CroftMannExceptions34.lean"
+  ],
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/4ca85c739a73/formal_work"
+  },
+  "checked_at": "2026-12-14T16:36:52.683487+00:00",
+  "exit_code": 0,
+  "log_sha256": "a66cb3be3dd9f44889879c2edd2f9f2755566a211378e3a8bc14687837b5dfa0",
+  "olean_sha256": "aef82d261a1a0f8d318e2a7b061e9ac58607260116819814a922b6040aad7fd6",
+  "printed_axiom_reports": 5,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "Ordinary Lean elaboration/kernel checking with explicit transitive axiom reports. No native_decide, additional axioms, sorry, or separate leanchecker replay."
+}

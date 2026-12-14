@@ -1,0 +1,57 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/CommonAxis34.lean",
+  "source_sha256": "3a29cd962e04ae5b280eca3a69f7c0caa27a630f08d7db4c89d7e41e8e05757d",
+  "source_git_blob_sha1": "2bc91ad8e3c8666b158ae4ccab0ea5adc7874396",
+  "source_bytes": 12942,
+  "dependencies": {
+    "ContactTransfer34": {
+      "source_git_blob_sha1": "4aab4ac79e73e5117dbcd4bff7c8208d52e56886",
+      "source_sha256": "1b3e4ef5e78bc8f71ebeaca245aaa74278fe0f97b904d9208d783118456e9b30",
+      "olean_sha256": "f1eb5f0a83fc0c14f12ba95cbe8c04f72bef1b4f4e6a9627867fe9bfbefe0430"
+    },
+    "CircleIncidence34": {
+      "source_git_blob_sha1": "2afa5d2ee85ee4cedc2320aa96f8352701e72886",
+      "source_sha256": "d9bea3567a7830aeba692ed5dc6968d72d1e917f77fbb4b88576cb00694304e0",
+      "olean_sha256": "b45d6191e8a7109c085198d2ec9e7accdad4600bab2eeb0e90397277b1388f0f"
+    },
+    "PolygonContainment34": {
+      "source_git_blob_sha1": "f18cd8422738f201bbae7478dfa816fd3117dc7b",
+      "source_sha256": "f74ca2142d7e7f461d178a11e063f0dd4044d4519fe0d33a13cf4f071a4a9a29",
+      "olean_sha256": "1e7e434c5c0e29cd8dd0a03025c69ff5331053492ea5512fdbe4f0180c79fa97"
+    }
+  },
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "/workspace/scratch/4ca85c739a73/formal_work/CommonAxis34.olean",
+    "/workspace/scratch/4ca85c739a73/formal_work/CommonAxis34.lean"
+  ],
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/4ca85c739a73/formal_work"
+  },
+  "checked_at": "2026-12-14T16:40:54.479907+00:00",
+  "exit_code": 0,
+  "log_sha256": "6016792856a8e91a25aba541c7232b61b3ec3de714cc007009c06a9df468c7cf",
+  "olean_sha256": "d959ec9fb135f0325fa98b7a67bf7604f2a975b9be07ebf461b89dd04372b657",
+  "printed_axiom_reports": 15,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_scope": "Ordinary Lean elaboration/kernel checking with exact local dependencies and explicit transitive axiom reports. No separate leanchecker replay or independently written strict statement audit.",
+  "actual_definitions": {
+    "reflection": "T_a(z)=2(a dot z)a-z",
+    "multiplier_axis": "gamma=a*conj(b)=(a_x*b_x+a_y*b_y,a_y*b_x-a_x*b_y)",
+    "four_coordinate_map": "(c,w) -> (T_a(c),T_gamma(w))",
+    "contacts": "Four explicit supportRow affine equations, with explicit vertex/normal/bound data"
+  },
+  "main_conclusion": "Explicit reflection closure of four contact rows plus uniqueness forces the actual placement fixed, and the actual planar similarity intertwines T_b and T_a for every input point.",
+  "external_obligations": [
+    "Reflection invariance of the actual regular vertex/support sets and selected contact rows",
+    "Uniqueness of the chosen four-contact linear system",
+    "Smilansky lattice-axis classification and its geometric application"
+  ]
+}

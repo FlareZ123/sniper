@@ -1,0 +1,56 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/CroftOuterCutoff34.lean",
+  "source_sha256": "d8236d9df009b8f9fd46f20c3dafdf7c93f9d6b107c62bef90d9c1ccce2ee83b",
+  "source_git_blob_sha1": "279dfaca1d205055cfdc5870c58c55b2d5866c44",
+  "source_bytes": 5374,
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "/workspace/scratch/4ca85c739a73/formal_work/CroftOuterCutoff34.olean",
+    "/workspace/scratch/4ca85c739a73/formal_work/CroftOuterCutoff34.lean"
+  ],
+  "checked_at": "2026-12-14T16:44:58.350803+00:00",
+  "exit_code": 0,
+  "log_sha256": "fcbd9a8a4cb0a7cf1225b5ed357dbebcffe50d6ad3fec3fd0d6cb7047228727e",
+  "olean_sha256": "55a808e23a17df1c7cdffebd4b035956cb8c922a2f8b88f50eb8cec348d38d07",
+  "printed_axiom_reports": 10,
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "axiom_free_reports": 2,
+  "verification_scope": "Unbounded natural-number arithmetic via monotonicity and omega, plus two exact sharpness witnesses. Ordinary Lean elaboration/kernel checking and transitive axiom reports; no bounded search, native_decide, additional axioms, or sorry.",
+  "strong_cutoff": {
+    "hypotheses": [
+      "K >= 503",
+      "h >= 1",
+      "40*K*h < 99*j",
+      "n+h=K*j"
+    ],
+    "derived": [
+      "j >= 203*h+1",
+      "n >= 102611"
+    ],
+    "contrapositive": "K odd and n <= 102610 under the ratio/equality hypotheses imply K <= 501"
+  },
+  "weaker_cutoff": {
+    "hypotheses": [
+      "K >= 503",
+      "h >= 1",
+      "K*h < 3*j",
+      "n+h=K*j"
+    ],
+    "derived": [
+      "j >= 167*h+1",
+      "n >= 84503"
+    ]
+  },
+  "external_obligations": [
+    "Analytic bound rho_K < 99/(40K) in the applicable K range (or the weaker 3/K bound)",
+    "Reduction of a genuine persistence failure to these arithmetic hypotheses",
+    "Correctness and scope of the separate K <= 501 certificate"
+  ],
+  "sharpness_scope": "The two endpoint witnesses meet only the displayed arithmetic hypotheses; they are not geometric persistence counterexamples."
+}

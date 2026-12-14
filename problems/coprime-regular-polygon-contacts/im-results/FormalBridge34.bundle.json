@@ -1,0 +1,328 @@
+{
+  "assembled_on": "2026-12-14",
+  "identity": "Agent 34; local collaborators share this persistent identity",
+  "scope": "Eight ordinary Lean elaboration/kernel-checked supporting modules, not an end-to-end formal proof of the regular-polygon theorem or persistence.",
+  "lean_version": "4.36.0-rc2",
+  "lean_release_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "lean_binary_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "module_count": 8,
+  "printed_axiom_reports": 83,
+  "log_axiom_report_count": 83,
+  "axiom_report_interpretation": "Printed transitive dependency reports for specified declarations; not a count of independent reviewers, original-question solutions, or separate kernel implementations.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sources": [
+    {
+      "module": "ContactTransfer34",
+      "source": "../sims/ContactTransfer34.lean",
+      "source_git_blob_sha1": "4aab4ac79e73e5117dbcd4bff7c8208d52e56886",
+      "source_sha256": "1b3e4ef5e78bc8f71ebeaca245aaa74278fe0f97b904d9208d783118456e9b30",
+      "source_bytes": 14200,
+      "manifest": "ContactTransfer34.manifest.json",
+      "manifest_sha256": "059978db1c44c320ea753ef4af2910d3572fa3f97e129df9fa1254b3f0a9d5e9",
+      "log": "ContactTransfer34.log",
+      "log_sha256": "f715857f6b567314034aca8dde3e71f8e27edd20a90ab4dcaa766f1c6b6d2f2c",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 11,
+      "log_axiom_report_count": 11,
+      "checked_at": "2026-12-14T16:16:21.332478+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "ContactTransfer34",
+          "exit_code": 0,
+          "sha256": "1b3e4ef5e78bc8f71ebeaca245aaa74278fe0f97b904d9208d783118456e9b30",
+          "axiom_reports": 11
+        }
+      }
+    },
+    {
+      "module": "CircleIncidence34",
+      "source": "../sims/CircleIncidence34.lean",
+      "source_git_blob_sha1": "2afa5d2ee85ee4cedc2320aa96f8352701e72886",
+      "source_sha256": "d9bea3567a7830aeba692ed5dc6968d72d1e917f77fbb4b88576cb00694304e0",
+      "source_bytes": 8681,
+      "manifest": "CircleIncidence34.manifest.json",
+      "manifest_sha256": "2783e5859a6c1f1197602678c96eef8cd771ea3bcf9a460f5f94b3b22a9849e9",
+      "log": "CircleIncidence34.log",
+      "log_sha256": "4b078d407a8f162af8dff4e0ddb00b2aa8fda4b098abde7047d02f73b8265758",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 13,
+      "log_axiom_report_count": 13,
+      "checked_at": "2026-12-14T16:18:54.842244+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "CircleIncidence34",
+          "exit_code": 0,
+          "sha256": "d9bea3567a7830aeba692ed5dc6968d72d1e917f77fbb4b88576cb00694304e0",
+          "axiom_reports": 13
+        }
+      }
+    },
+    {
+      "module": "PolygonContainment34",
+      "source": "../sims/PolygonContainment34.lean",
+      "source_git_blob_sha1": "f18cd8422738f201bbae7478dfa816fd3117dc7b",
+      "source_sha256": "f74ca2142d7e7f461d178a11e063f0dd4044d4519fe0d33a13cf4f071a4a9a29",
+      "source_bytes": 10030,
+      "manifest": "PolygonContainment34.manifest.json",
+      "manifest_sha256": "23d87c584608d951ded03b7c074088ca0ddf44483894b633168bd967cedc8735",
+      "log": "PolygonContainment34.log",
+      "log_sha256": "79eaab4dd986cb7601a762362f01ad90f7a4d6772a84a0b615f94693f6a10313",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 10,
+      "log_axiom_report_count": 10,
+      "checked_at": "2026-12-14T16:24:23.361837+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "PolygonContainment34",
+          "exit_code": 0,
+          "sha256": "f74ca2142d7e7f461d178a11e063f0dd4044d4519fe0d33a13cf4f071a4a9a29",
+          "axiom_reports": 10
+        }
+      }
+    },
+    {
+      "module": "CommonAxis34",
+      "source": "../sims/CommonAxis34.lean",
+      "source_git_blob_sha1": "2bc91ad8e3c8666b158ae4ccab0ea5adc7874396",
+      "source_sha256": "3a29cd962e04ae5b280eca3a69f7c0caa27a630f08d7db4c89d7e41e8e05757d",
+      "source_bytes": 12942,
+      "manifest": "CommonAxis34.manifest.json",
+      "manifest_sha256": "a5b927a2a7a47f7ac63fe8a355c53f2f2f6aa5b1ea6d1637e26ca703494c04e0",
+      "log": "CommonAxis34.log",
+      "log_sha256": "6016792856a8e91a25aba541c7232b61b3ec3de714cc007009c06a9df468c7cf",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 15,
+      "log_axiom_report_count": 15,
+      "checked_at": "2026-12-14T16:40:54.479907+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "CommonAxis34",
+          "exit_code": 0,
+          "sha256": "3a29cd962e04ae5b280eca3a69f7c0caa27a630f08d7db4c89d7e41e8e05757d",
+          "axiom_reports": 15
+        }
+      }
+    },
+    {
+      "module": "CroftMannExceptions34",
+      "source": "../sims/CroftMannExceptions34.lean",
+      "source_git_blob_sha1": "49fd5d6808bcc4ca209fcc02202ef8a526b65f3e",
+      "source_sha256": "21204e9cbc04a5aebb44cc90f8bdca08edde10ab9a75eb1114964640e6f330e4",
+      "source_bytes": 3181,
+      "manifest": "CroftMannExceptions34.manifest.json",
+      "manifest_sha256": "abfc5958d9d7111d7531ccb53cb27d01f162fb6035ad0e515eb164cd890cf855",
+      "log": "CroftMannExceptions34.log",
+      "log_sha256": "a66cb3be3dd9f44889879c2edd2f9f2755566a211378e3a8bc14687837b5dfa0",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 5,
+      "log_axiom_report_count": 5,
+      "checked_at": "2026-12-14T16:36:52.683487+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "CroftMannExceptions34",
+          "exit_code": 0,
+          "sha256": "21204e9cbc04a5aebb44cc90f8bdca08edde10ab9a75eb1114964640e6f330e4",
+          "axiom_reports": 5
+        }
+      }
+    },
+    {
+      "module": "CroftCyclotomicBezout34",
+      "source": "../sims/CroftCyclotomicBezout34.lean",
+      "source_git_blob_sha1": "cb5cb85c84653e5815db9299177ccd549f8775fe",
+      "source_sha256": "4dcca8443ca1eb30a6f7cfe14ecdc66a2f37292df23ad3db80decde64632801b",
+      "source_bytes": 8517,
+      "manifest": "CroftCyclotomicBezout34.manifest.json",
+      "manifest_sha256": "51cb4c722c951fd5f2eab913ce90efa21a26463960765e3bce1f1cc06548cdc0",
+      "log": "CroftCyclotomicBezout34.log",
+      "log_sha256": "5768a5687bf3594f8e6deafeab99b9d1ac9ac8fb54f192be4b65228383fa0f20",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 18,
+      "log_axiom_report_count": 18,
+      "checked_at": "2026-12-14T16:36:54.200487+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "CroftCyclotomicBezout34",
+          "exit_code": 0,
+          "sha256": "4dcca8443ca1eb30a6f7cfe14ecdc66a2f37292df23ad3db80decde64632801b",
+          "axiom_reports": 18
+        }
+      }
+    },
+    {
+      "module": "CroftFiniteNonvanishing34",
+      "source": "../sims/CroftFiniteNonvanishing34.lean",
+      "source_git_blob_sha1": "0e34af6063fa754befd36fc22e2e3da9804d23ef",
+      "source_sha256": "2b62fdde70ea093e25ae8969492647d74dd5681ccf97f6f6df15a1d244f65c05",
+      "source_bytes": 2069,
+      "manifest": "CroftFiniteNonvanishing34.manifest.json",
+      "manifest_sha256": "190654d1c995902b4f0a6491738d3423161a3475b5f3a828b4d631fda0429044",
+      "log": "CroftFiniteNonvanishing34.log",
+      "log_sha256": "a9a0d50e360b40f47e4a54caea77d57e0ee7d18994bae5509065b4cd89000187",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 1,
+      "log_axiom_report_count": 1,
+      "checked_at": "2026-12-14T16:36:54.906957+00:00",
+      "root_replay": {
+        "evidence_kind": "persisted replay summary",
+        "record": {
+          "module": "CroftFiniteNonvanishing34",
+          "exit_code": 0,
+          "sha256": "2b62fdde70ea093e25ae8969492647d74dd5681ccf97f6f6df15a1d244f65c05",
+          "axiom_reports": 1
+        }
+      }
+    },
+    {
+      "module": "CroftOuterCutoff34",
+      "source": "../sims/CroftOuterCutoff34.lean",
+      "source_git_blob_sha1": "279dfaca1d205055cfdc5870c58c55b2d5866c44",
+      "source_sha256": "d8236d9df009b8f9fd46f20c3dafdf7c93f9d6b107c62bef90d9c1ccce2ee83b",
+      "source_bytes": 5374,
+      "manifest": "CroftOuterCutoff34.manifest.json",
+      "manifest_sha256": "28dce82b28847218e06768770b82fb79d1fea00f5f00ff41f636edb54a610506",
+      "log": "CroftOuterCutoff34.log",
+      "log_sha256": "fcbd9a8a4cb0a7cf1225b5ed357dbebcffe50d6ad3fec3fd0d6cb7047228727e",
+      "original_exit_code": 0,
+      "printed_axiom_reports": 10,
+      "log_axiom_report_count": 10,
+      "checked_at": "2026-12-14T16:44:58.350803+00:00",
+      "root_replay": {
+        "evidence_kind": "parent-reported direct tool output; no separately persisted root replay log",
+        "exit_code": 0,
+        "axiom_reports": 10,
+        "reported_run_window_utc": "2026-12-14 16:49-16:50",
+        "source_sha256": "d8236d9df009b8f9fd46f20c3dafdf7c93f9d6b107c62bef90d9c1ccce2ee83b",
+        "confirmation": "Parent /root explicitly confirmed this replay and requested no rerun."
+      }
+    }
+  ],
+  "root_replay_summary_records": [
+    {
+      "record_name": "formal_root_replay.json",
+      "sha256": "f14e6093aedb4ac97193590c8238fd1a6cdab8c1623154ecf3dec829fab98c9e",
+      "rows": [
+        {
+          "module": "ContactTransfer34",
+          "exit_code": 0,
+          "sha256": "1b3e4ef5e78bc8f71ebeaca245aaa74278fe0f97b904d9208d783118456e9b30",
+          "axiom_reports": 11
+        },
+        {
+          "module": "CircleIncidence34",
+          "exit_code": 0,
+          "sha256": "d9bea3567a7830aeba692ed5dc6968d72d1e917f77fbb4b88576cb00694304e0",
+          "axiom_reports": 13
+        },
+        {
+          "module": "PolygonContainment34",
+          "exit_code": 0,
+          "sha256": "f74ca2142d7e7f461d178a11e063f0dd4044d4519fe0d33a13cf4f071a4a9a29",
+          "axiom_reports": 10
+        }
+      ]
+    },
+    {
+      "record_name": "formal_root_replay_more.json",
+      "sha256": "c8131a8bbba6072398e8fd64b1031b9cf3803e4a6acc2f005d5b3ea20ca6d8ca",
+      "rows": [
+        {
+          "module": "CroftMannExceptions34",
+          "exit_code": 0,
+          "sha256": "21204e9cbc04a5aebb44cc90f8bdca08edde10ab9a75eb1114964640e6f330e4",
+          "axiom_reports": 5
+        },
+        {
+          "module": "CroftCyclotomicBezout34",
+          "exit_code": 0,
+          "sha256": "4dcca8443ca1eb30a6f7cfe14ecdc66a2f37292df23ad3db80decde64632801b",
+          "axiom_reports": 18
+        },
+        {
+          "module": "CroftFiniteNonvanishing34",
+          "exit_code": 0,
+          "sha256": "2b62fdde70ea093e25ae8969492647d74dd5681ccf97f6f6df15a1d244f65c05",
+          "axiom_reports": 1
+        },
+        {
+          "module": "CommonAxis34",
+          "exit_code": 0,
+          "sha256": "3a29cd962e04ae5b280eca3a69f7c0caa27a630f08d7db4c89d7e41e8e05757d",
+          "axiom_reports": 15
+        }
+      ]
+    }
+  ],
+  "root_replay_scope": "Same invocation, same persistent Agent 34 identity. Seven source summaries persisted; eighth replay explicitly reported by parent from direct tool output. No compilation or proof rerun was performed while assembling this manifest.",
+  "auxiliary_files": [
+    {
+      "file": "croft_bezout_generate34.py",
+      "bytes": 8854,
+      "sha256": "15a486f4e5ab0d64ffe504bb08c17ab90e261e19499bba479a7a024a5c1ecea5"
+    },
+    {
+      "file": "croft_bezout_generate34.log",
+      "bytes": 208,
+      "sha256": "8ffbeea4d96ab3a34a610cdc93983b4b664a53586398dadd940e4d818c92c3fe"
+    },
+    {
+      "file": "CroftCyclotomicBezout34.coefficients.json",
+      "bytes": 2916,
+      "sha256": "1d3a5b354b0cbddaf5b2bc73f2b59a83eeeea378947148c7ddcaa9f4b56fa422"
+    },
+    {
+      "file": "CroftFiniteNonvanishing34.bundle.json",
+      "bytes": 1809,
+      "sha256": "4d15968c23d0b5d06fbc87819e58c006ee716bd74aed7cb957e842d8ffb303db"
+    }
+  ],
+  "contact_count_convention": "ContactTransfer34.contactCount and its PolygonContainment34 specialization count vertex labels with at least one active side, not vertex-side incidence pairs. Distinct image vertices additionally require distinct input vertices and a noncollapsed placement.",
+  "externally_required_geometric_inputs": [
+    "Concrete real/trigonometric regular-polygon instances and halfplane representation",
+    "Boundary-contact interpretation under the no-common-segment condition",
+    "Positive finite polytope vertex decomposition and polar duality",
+    "Lattice-fiber counts and Smilansky facet theorem",
+    "Reflection closure of selected contact rows, uniqueness of the four-contact system, and lattice-axis classification"
+  ],
+  "externally_required_orientation_inputs": [
+    "Mann theorem and minimal-subrelation argument giving n dividing 60",
+    "Trigonometric gap to orientationPolynomial translation",
+    "Exact order of exp(i*j*pi/n)",
+    "Analytic rho_K bound and persistence-failure arithmetic reduction",
+    "Correctness and scope of the separate K<=501 interval certificate",
+    "Remaining analytic and continued-fraction/persistence arguments"
+  ],
+  "closed_finite_stages": [
+    "Eligible tuples are exactly the four displayed tuples after proved unbounded-to-bounded reduction",
+    "Four explicit integer polynomial Bezout identities and characteristic-zero root exclusions",
+    "Exact-order 40/60/120 elements are zeros of the displayed cyclotomic polynomials, without an imported irreducibility premise",
+    "Combined nonvanishing for every eligible tuple and element of exact order 2*n/gcd(j,2*n)"
+  ],
+  "strong_cutoff": {
+    "hypotheses": [
+      "K>=503",
+      "h>=1",
+      "40*K*h<99*j",
+      "n+h=K*j"
+    ],
+    "conclusions": [
+      "j>=203*h+1",
+      "n>=102611"
+    ],
+    "contrapositive": "K odd and n<=102610 under the ratio/equality hypotheses imply K<=501",
+    "scope": "Unbounded natural-number arithmetic only; endpoint witness is not a persistence counterexample."
+  },
+  "separate_leanchecker_replay": false,
+  "compiled_objects_are_publishable_deliverables": false
+}

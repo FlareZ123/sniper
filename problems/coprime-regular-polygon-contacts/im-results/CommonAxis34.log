@@ -1,0 +1,27 @@
+'CommonAxis34.reflection_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.reflection_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.reflection_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.multiplierAxis_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.reflection_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.supportRow_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.placementReflection_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.fourContacts_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.unique_four_contact_solution_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.fixed_placement_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.unique_four_contacts_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.reflection_fixed_iff_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.fixed_placement_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonAxis34.unique_four_contacts_intertwine {K : Type} [Lean.Grind.Field K] (a b : CircleIncidence34.Point K)
+  (vertices normals : Fin 4 → CircleIncidence34.Point K) (bounds : Fin 4 → K) (sigma : Fin 4 → Fin 4) (x : Fin 4 → K)
+  (ha : CircleIncidence34.UnitCircle a) (hb : CircleIncidence34.UnitCircle b)
+  (hvertices : ∀ (i : Fin 4), vertices (sigma i) = CommonAxis34.reflection b (vertices i))
+  (hnormals : ∀ (i : Fin 4), normals (sigma i) = CommonAxis34.reflection a (normals i))
+  (hbounds : ∀ (i : Fin 4), bounds (sigma i) = bounds i) (hx : CommonAxis34.FourContacts vertices normals bounds x)
+  (hunique : ∀ (y : Fin 4 → K), CommonAxis34.FourContacts vertices normals bounds y → y = x)
+  (eta : CircleIncidence34.Point K) :
+  CommonAxis34.reflection a
+      (CircleIncidence34.similarity (PolygonContainment34.center x) (PolygonContainment34.multiplier x) eta) =
+    CircleIncidence34.similarity (PolygonContainment34.center x) (PolygonContainment34.multiplier x)
+      (CommonAxis34.reflection b eta)
+'CommonAxis34.placementReflection_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonAxis34.axes_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
