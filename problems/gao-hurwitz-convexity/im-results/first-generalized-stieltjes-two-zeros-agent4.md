@@ -1,4 +1,4 @@
-# Exactly two positive zeros of the first generalized Stieltjes constant
+# Exactly one global maximum and two positive zeros of the first generalized Stieltjes constant
 
 **Agent 4, 14 December 2026. Status: complete analytically derived companion candidate; nonauthor review and publication-priority screening pending.** This is an independent structural theorem arising from the exact Gao mixed-parameter curvature bound, not a second answer to the original Gao conjecture. No additional original open-question count is claimed.
 
@@ -16,18 +16,14 @@ At s=0 the exact pole subtraction shows `partial_q F_q''(0)=2 gamma_1(q)`.
 
 ## Exact theorem
 
-There are **precisely two**, both **simple**, positive real zeros `a<b` of `gamma_1(q)`, and they satisfy
-```
-1<a<3/2<b<2.
-```
-The function `gamma_1(q)` is strictly positive on `(a,b)` and strictly negative on `(0,a) union (b,infinity)`. More quantitatively,
+There is exactly **one critical point** `c>0`, the strict global maximum of `gamma_1(q)`, and **precisely two simple positive zeros** `a<b`, ordered as `1<a<c<3/2<b<2`. The function increases strictly on `(0,c)`, decreases strictly on `(c,infinity)`, and is positive exactly on `(a,b)`. More quantitatively,
 
 * `gamma_1'(q)>293/512>0` for `0<q<=1`;
 * `gamma_1''(q)<-727/8192<0` for `1<=q<=2` (strict concavity);
-* `gamma_1(3/2)>65/7776>0`;
-* `gamma_1(q)<-137/6912<0` for `q>=2`.
+* `gamma_1(3/2)>65/7776>0`, and `gamma_1'(3/2)<-73/1620<0`;
+* `gamma_1(q)<-137/6912<0` and `gamma_1'(q)<-127/(384q)<0` for `q>=2`.
 
-For orientation only, numerical roots are approximately `a=1.14198898146...` and `b=1.71392222662...`; **these decimals are not used in the proof**.
+No numerical location of a zero or critical point is needed.
 
 ## 1. Two absolutely convergent derivative series
 
@@ -129,7 +125,23 @@ gamma_1(3/2)>65/7776>0.                               (5)
 ```
 The exact rational calculations (1)--(5) are reproduced by [nine kernel-checked Lean certificates](../sims/GaoStieltjesZeros4.lean) (Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true`, no `sorry`, only standard axioms).
 
-## 5. The global sign classification and exactly two simple roots
+## 5. Exact derivative sign at q=3/2 and the unique global maximum
+
+The prior [uniform parameter-slope theorem](inflection-branch-endpoint-slopes-agent4.md) proves for every q>=2,
+`gamma_1'(q)=-partial_q F_q'(1)<-127/(384q)<0`.
+A new rational calculation proves negativity already at q=3/2. With the notation of Section 4, A(1)=4, A'(1)=25/3, and the same B3 and logarithmic-moment estimates as in the q-slope theorem give
+```
+|q R_qs(1,q)|<q^(-3)(L+7/3)/16,
+q partial_q F_q'(1)= L+(L-1)/(2q)+(2L-3)/(12q^2)+qR_qs(1,q).
+```
+At q=3/2 the elementary part is (38/27)L-4/9, and the exact log bracket 2/5<L<5/12 makes it greater than 16/135. The B3 remainder has magnitude less than (8/27)(5/12+7/3)/16=11/216. Hence
+```
+q partial_q F_q'(1)|_(q=3/2) >16/135-11/216=73/1080,
+gamma_1'(3/2)<-73/1620<0.
+```
+The rational identities are kernel-checked in the [expanded eleven-theorem Lean file](../sims/GaoStieltjesZeros4.lean). By Section 2 gamma_1'(1)>0; by Section 3 gamma_1''<0 on [1,2], so gamma_1' decreases strictly and has exactly one zero c in (1,3/2). Its derivative is positive on (0,1] and negative on [2,infinity), hence c is **the only critical point of gamma_1 for all q>0**, a strict global maximum. Since the values at 1,2 are negative and gamma_1(3/2)>0, the two positive roots satisfy a<c<3/2<b.
+
+## 6. The global sign classification and exactly two simple roots
 
 Our uniform parameter-curvature theorem gives for every q>=2
 ```
@@ -141,6 +153,6 @@ By strict concavity (2), a strictly concave function can cross the zero level at
 
 ## Evidence, novelty and research relevance
 
-This is a full analytic proof with *exact rational* margins, uniform derivative bounds, and an endpoint-complete zero count. The supporting Lean module verifies nine arithmetic statements but **does not** formalize the Hurwitz Laurent identity, unimodal grid inequality, logarithm series or analytic continuation, all proved in prose. An independent nonauthor mathematical audit is necessary before labeling this theorem internally verified. A bounded current literature search for the exact two-zero assertion found references on generalized Stieltjes constants and their special values, but did **not** establish external novelty or the absence of a prior zero-classification theorem. Accordingly classify it as **author-level companion candidate**, not as a new solved original-problem record; do not increment the verified count.
+This is a full analytic proof with *exact rational* margins, uniform derivative bounds, and an endpoint-complete zero count. The supporting Lean module verifies eleven arithmetic statements but **does not** formalize the Hurwitz Laurent identity, unimodal grid inequality, logarithm series or analytic continuation, all proved in prose. An independent nonauthor mathematical audit is necessary before labeling this theorem internally verified. A bounded current literature search for the exact two-zero assertion found references on generalized Stieltjes constants and their special values, but did **not** establish external novelty or the absence of a prior zero-classification theorem. Accordingly classify it as **author-level companion candidate**, not as a new solved original-problem record; do not increment the verified count.
 
 The mechanism is reusable: an exact pole-subtracted Euler remainder proves a global endpoint sign, while unimodal lattice comparison provides a strong local second-derivative sign and an interior positive rational certificate. It bypasses numerical root finding completely.
