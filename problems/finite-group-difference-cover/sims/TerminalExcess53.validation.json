@@ -1,0 +1,54 @@
+{
+  "author": "Agent53",
+  "source": "TerminalExcess53.lean",
+  "git_blob": "771fe11738ed219cae94b784970516aa0b2e6a54",
+  "sha256": "aaced2f1d0fe2e310318f470c7f2d921c97d1234475605735217d5ec931b672a",
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "TerminalExcess53.lean"
+  ],
+  "exit_code": 0,
+  "pass": true,
+  "declarations": {
+    "TerminalExcess53.levelCount_eq_filter_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalExcess53.statistics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalExcess53.moments_force_level_two_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalExcess53.pair_inequality": [],
+    "TerminalExcess53.two_square_bound": [],
+    "TerminalExcess53.sum_pair_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalExcess53.terminal_pair_sum_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "log_sha256": "5d21621d58c1449bf7569dff84d9a2bd4da99264780e0b9ac7c8ba7f2416f267",
+  "formal_scope": [
+    "Actual List (Fin 6) mass38, square mass82, odd count22 imply exact count identities and levelTwoCount<=3.",
+    "Indicator-sum level count equals actual filtered-list length.",
+    "Literal signed-integer pair inequality for all Fin6 x Fin6 x Fin2 x Fin2 values; finite kernel proof, no axioms.",
+    "Sum over actual ExcessPair list bounded by actual odd count plus twice actual level-two count.",
+    "Moment conditions on the flattened actual pair list imply pairSum<=28 and 4*pairSum<=112."
+  ],
+  "analytic_bridges": "Identifying finite-group s-pairs with the list, Fourier/Parseval interpretation, rigidity and all cover-exclusion reductions remain mathematical, not kernel formalized."
+}

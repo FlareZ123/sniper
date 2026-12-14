@@ -1,0 +1,7 @@
+'TerminalExcess53.levelCount_eq_filter_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalExcess53.statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalExcess53.moments_force_level_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalExcess53.pair_inequality' does not depend on any axioms
+'TerminalExcess53.two_square_bound' does not depend on any axioms
+'TerminalExcess53.sum_pair_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalExcess53.terminal_pair_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

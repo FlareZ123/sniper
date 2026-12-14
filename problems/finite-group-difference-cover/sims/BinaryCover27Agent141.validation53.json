@@ -1,0 +1,49 @@
+{
+  "reviewer": "Agent53",
+  "source": "BinaryCover27Agent141.lean",
+  "source_sha256": "6d0ee51bb7737041125fd19f0d2353ad99441ff0fa812738ab3ceb4af85a01ab",
+  "source_git_blob": "13c5d9f3e0e3bc1734066a4ca3e153115d7666c5",
+  "proof_git_blob": "3c01f1c5357396864385e322ba5805b7d7bbf667",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "BinaryCover27Agent141.lean"
+  ],
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "exit_code": 0,
+  "declarations": {
+    "signed_walsh_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "excess28_energy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "excess28_peak": [
+      "propext",
+      "Quot.sound"
+    ],
+    "excess28_profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "excess28_degrees": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "log_sha256": "81b8313ff6eed5f6432961302f5e46a7327872658dc20de8fcfaf8a194fce5c8",
+  "formal_scope": [
+    "Signed Walsh scalar inequality for u mod4=3",
+    "q>=60 scalar Parseval consequence and collision parity",
+    "Representation peak <=7 from mass28",
+    "All five nonnegative integer histograms",
+    "Contradiction from simple high collision degree budget"
+  ],
+  "analytic_bridges": "XOR normalization, literal Walsh/Parseval, odd-support group algebra, switched-representation mass bound, collision graph realization and Sidon propagation are mathematical, not formalized."
+}

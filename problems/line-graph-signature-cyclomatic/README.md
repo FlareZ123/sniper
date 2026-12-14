@@ -66,7 +66,7 @@ Their Conjecture 6.2,
 \[
 s(L(G))-s(L(H))\le\left\lfloor\frac{c(G)+1-2s(L(H))}{2}\right\rfloor,
 \]
-for $H=\operatorname{core}_2(G)$, is algebraically equivalent to the main bound on this domain: $c(G)=c(H)$ and the right side is $\lfloor(c(G)+1)/2\rfloor-s(L(H))$. Do not count these as separate solutions.
+for $H=\operatorname{core}_2(G)$, is algebraically equivalent to the main bound on this domain: $c(G)=c(H)$ and the right side is $\lfloor(c(G)+1)/2\rfloor-s(L(H))$. Do not count these as separate solutions. The integer-floor reduction is checked in Lean 4.36.0-rc2 at `sims/PendantBoundEquiv.lean`; this formalizes only the arithmetic equivalence, not the graph-theoretic conjecture.
 
 ## Research route
 
