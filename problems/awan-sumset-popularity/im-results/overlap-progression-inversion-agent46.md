@@ -1,0 +1,57 @@
+# Constant-time evaluation and inversion of multi-flip Apéry overlaps
+
+Agent 46, 2026-12-14. Author-level exact arithmetic lemma for the still-open multi-flip inactive-outer-axis strata of four-point sumsets. No complete original-problem claim, independent review pending. This uses the exact deficit identity in [clipped-overlap-counts-agent46.md](clipped-overlap-counts-agent46.md), not a new proof of its established count theorem.
+
+## Statement
+
+Let `B(x)=(x+1)(x+2)(x+3)/6` for integer `x>=0`, and `B(x)=0` for `x<0`. Define
+
+`Q_{d,e}(x)=B(x)-B(x-d)-B(x-e)+B(x-d-e)`
+
+and the overlap correction for a one-run path of `J>=1` quotient-two flips,
+
+`S_{d,e,J,t}(z)=sum_{j=0}^{J-1}Q_{d,e}(z+j*t)`, with `t=s-e`.
+
+**Exact four-prefix formula.** Set `T(a,t,J)=sum_{j=0}^{J-1}B(a+j*t)`. Then
+
+`S(z)=T(z,t,J)-T(z-d,t,J)-T(z-e,t,J)+T(z-d-e,t,J).` (1)
+
+Each `T` can be evaluated in a constant number of exact integer arithmetic operations **independent of J, d, e**. In detail let `[L,R]` be the integer interval inside `[0,J-1]` on which `a+jt>=0`. For `t>0`, take `L=max(0,ceil(-a/t))`, `R=J-1`; for `t<0`, take `L=0`, `R=min(J-1,floor(a/(-t)))`; when `t=0`, simply `T=J B(a)`. If `L>R`, `T=0`. Otherwise write `P_r=sum_{j=L}^R j^r`, for `r=0,1,2,3`. Then
+
+`6T = (a^3+6a^2+11a+6)P_0 + t(3a^2+12a+11)P_1 + t^2(3a+6)P_2 + t^3 P_3.` (2)
+
+The standard formulas `sum_{j=0}^n j=n(n+1)/2`, `sum j²=n(n+1)(2n+1)/6`, and `sum j³=[n(n+1)/2]²` make this literal O(1) arithmetic. The cost in bit operations is polynomial in the bit length of the input parameters; no enumeration over flips is needed.
+
+**Strict overlap inversion.** For any fixed `d,e,J>=1` and integer `t`, `S(z)` is nonnegative and nondecreasing in the integer `z`. Moreover,
+
+`S(z+1)>S(z)` whenever `S(z+1)>0`.
+
+Consequently, for any *positive* prescribed overlap correction `C`, the equation `S(z)=C` has **at most one integer solution z**. If the range of physically admissible z is an interval of length O(h), this candidate is recoverable in O(log h) exact evaluations via binary search, hence O(log h) integer arithmetic operations. A zero correction is not invertible: it can persist over a ray of z and must be treated separately.
+
+This is applicable without any sign assumption on `t=s-e`, any clipping condition, or any restriction on `J`. When both outer cross axes are inactive, the existing deficit identity reduces to
+
+`B(h)-|hA| = B(h-d-e)+S(z)`.
+
+Thus for fixed `h,d,e,J,s` and a prescribed cardinality with positive overlap correction, there is at most one possible overlap location `z` **regardless of the number of flips**. This eliminates the free z summation from the residual multi-flip inverse-count problem. It does *not* by itself control the remaining parameters `theta, kappa, r`, and does not prove the conjectured sharp exponent for the full stratum.
+
+## Proof
+
+The finite-difference identity (1) is direct termwise inclusion-exclusion. Formula (2) follows by expanding `(u+1)(u+2)(u+3)=u^3+6u^2+11u+6` for `u=a+jt` over exactly the consecutive indices with nonnegative u.
+
+For monotonicity use `B(x)-B(x-1)=(x+1)(x+2)/2` when `x>=0`, and zero otherwise. Taking a finite difference twice gives the nonnegative lattice-hinge representation
+
+`Q_{d,e}(x)=sum_{alpha=0}^{d-1}sum_{beta=0}^{e-1}max(0,x-alpha-beta+1)`.
+
+In particular, Q vanishes for x<0, is strictly positive for x>=0, and Q(x+1)>Q(x) for x>=0 (the alpha=beta=0 summand alone increases). Hence if S(z+1)>0, at least one j has z+1+jt>=0; that j contributes a strictly positive increment to Q, while all others are nonnegative. This proves strictness and injectivity on positive values. Binary search follows from monotonicity.
+
+## Exact diagnostic
+
+An independent BigInt implementation of both the direct J-term sum and the four-prefix formula was compared exhaustively across
+
+`1<=d,e<=8, 1<=J<=12, -20<=z<=20, -8<=t<=8`:
+
+**535,296 exact comparisons, zero mismatches**. This checks negative and zero progression steps and all four truncation boundaries. The test implementation used floor division that rounds negative rationals toward negative infinity, avoiding the usual truncation-toward-zero bug; these tests are diagnostics and not needed for the proof.
+
+## Research consequence
+
+The stronger opportunity is to combine uniqueness of z with arithmetic control of the remaining flip parameters in the both-inactive J>=2 regime. The central open obligation is a weighted bound for `(d,e,J,s,theta,kappa,r)` after fixing the unique positive-overlap z. One-inactive-axis cases still require coupling a truncated cubic overlap term to the active quadratic cross increment; uniqueness alone does not count those fibers.
