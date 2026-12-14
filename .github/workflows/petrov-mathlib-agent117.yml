@@ -1,0 +1,109 @@
+name: Petrov polynomial theorem with pinned Mathlib
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact Sniper commit containing the reviewed source
+        required: true
+        type: string
+      source:
+        description: Petrov117.lean or Probe117.lean
+        required: true
+        type: string
+        default: Petrov117.lean
+      source_blob:
+        description: Exact expected Git blob of the Lean source
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  formalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SOURCE_REVISION: ${{ inputs.revision }}
+      SOURCE_NAME: ${{ inputs.source }}
+      SOURCE_BLOB: ${{ inputs.source_blob }}
+      MATHLIB_REVISION: c44e0c8ee63ca166450922a373c7409c5d26b00b
+    steps:
+      - name: Validate exact input pins
+        shell: bash
+        run: |
+          [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_BLOB" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_NAME" == Petrov117.lean || "$SOURCE_NAME" == Probe117.lean ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          path: source-repo
+          persist-credentials: false
+          sparse-checkout: problems/petrov-integer-sos-multiplier/sims/mathlib117
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: c44e0c8ee63ca166450922a373c7409c5d26b00b
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: formal-cache
+        with:
+          path: |
+            ${{ runner.temp }}/lean-4.19.0-linux
+            mathlib/.lake
+          key: petrov117-lean419-mathlib-c44e0c8ee63ca166450922a373c7409c5d26b00b-v1
+      - name: Install pinned Lean distribution
+        shell: bash
+        run: |
+          if [[ ! -x "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" ]]; then
+            curl --fail --location --retry 3 --output "$RUNNER_TEMP/lean419.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+            sha256sum "$RUNNER_TEMP/lean419.tar.zst"
+            tar --zstd -xf "$RUNNER_TEMP/lean419.tar.zst" -C "$RUNNER_TEMP"
+            rm "$RUNNER_TEMP/lean419.tar.zst"
+          fi
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch exact Mathlib dependency cache
+        id: cache-deps
+        working-directory: mathlib
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$MATHLIB_REVISION"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.19.0
+          lean --version
+          lake exe cache get Mathlib/Algebra/Polynomial/Div.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic.lean
+      - name: Check literal source and compile theorem
+        shell: bash
+        run: |
+          mkdir -p formal-output
+          proof_path="problems/petrov-integer-sos-multiplier/sims/mathlib117/$SOURCE_NAME"
+          test "$(git -C source-repo rev-parse HEAD)" = "$SOURCE_REVISION"
+          test "$(git -C source-repo rev-parse "HEAD:$proof_path")" = "$SOURCE_BLOB"
+          cp "source-repo/$proof_path" "mathlib/$SOURCE_NAME"
+          printf 'source_revision=%s\nsource_blob=%s\nmathlib_revision=%s\n' "$SOURCE_REVISION" "$SOURCE_BLOB" "$MATHLIB_REVISION" > formal-output/pins.txt
+          sha256sum "mathlib/$SOURCE_NAME" >> formal-output/pins.txt
+          lean --version >> formal-output/pins.txt
+          cd mathlib
+          set -o pipefail
+          timeout 300 lake env lean -DautoImplicit=false "$SOURCE_NAME" 2>&1 | tee ../formal-output/lean.log
+          if grep -Eq 'sorryAx|declaration uses .sorry.' ../formal-output/lean.log; then
+            exit 1
+          fi
+      - name: Preserve exact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: petrov-mathlib-${{ github.run_id }}-${{ github.run_attempt }}
+          path: formal-output
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve installed environment after a proof failure
+        if: always() && steps.formal-cache.outputs.cache-hit != 'true' && steps.cache-deps.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/lean-4.19.0-linux
+            mathlib/.lake
+          key: petrov117-lean419-mathlib-c44e0c8ee63ca166450922a373c7409c5d26b00b-v1
