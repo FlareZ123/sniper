@@ -78,6 +78,14 @@ A general response-matrix formula for a singular internal block with several por
 \]
 This is a standard singular Schur-complement specialization, not a novelty claim. It isolates the compatible port combinations and accounts for hyperbolic pairs from incompatible nullspace couplings. A seeded exact-rational test checked 5,000 small singular cases. The remaining research task is to apply the formula to concrete multi-port pendant blocks and control the resulting response matrix in the cyclomatic inequality. See im-results/multiport-singular-response.md and sims/verify_multiport_schur.py.
 
+## Length-four ear operation
+
+An exact graph-specific update law is proved in the intermediate result. If $G$ is obtained from connected $H$ by adding a path $u-a-b-c-v$ with three new internal vertices, then $c(G)=c(H)+1$. For $M_H=Q(H)-2I$ and $U$ spanning $\{z:z_u=z_v\}$,
+\[
+\operatorname{In}(Q(G)-2I)=(2,0,2)+\operatorname{In}\!\left(U^T(M_H+E_u+E_v)U\right).
+\]
+Thus the operation reduces to a codimension-one compression plus a positive rank-one update. It is not monotone in general and does not prove the conjecture; it isolates an explicit two-port response condition for extremal hosts. Proof and 5,000-case exact-rational check: im-results/path-four-ear-response.md and sims/verify_path4_ear.py.
+
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
