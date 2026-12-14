@@ -1,0 +1,7 @@
+Chebyshev moments: 1681 exact rational identities passed
+p,t: 0.2 0.001 relative discrepancy: 2.7636e-76
+p,t: 0.2 0.1 relative discrepancy: 4.1454e-76
+p,t: 0.5 1.0 relative discrepancy: 0.0
+p,t: 1 2.0 relative discrepancy: 0.0
+p,t: 2.5 0.7 relative discrepancy: 1.3818e-76
+p,t: 4 1.7 relative discrepancy: 0.0
