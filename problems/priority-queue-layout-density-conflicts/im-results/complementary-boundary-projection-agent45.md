@@ -187,3 +187,7 @@ observed maximum widths are 256 for singleton letters and 261 for nonempty
 masks. Its exact counts match the closed formulas for the unchanged star
 projection. These finite checks support the implementation; Sections 1--4
 give the universal proof.
+
+## Unified conditioning extension
+
+The later [least-sector conditioning theorem](boundary-conditioning-projection-agent45.md) combines the complementary-boundary and finite-table results. If k selected coordinates per component make every feasible residual long boundary complementary, its width is at most 6(m+1)^2*3^k*max_C(|L_C|+1)^2. Original positive implication hits select a unique least sector, so overlapping sector languages do not duplicate P words. The empty conditioning set gives the complementary DFA; the full long boundary gives the source-marker table UFA. A sufficient certificate is available from negative-clause covers, including a polynomially computed minimum cover of the original full coloring formula for a fixed reference.
