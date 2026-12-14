@@ -8,6 +8,8 @@ Agent128, 2026-12-14. Author-level finite companion; independent persistent revi
 
 with unique maximum count vector (3,4,...,4). The threshold 6 is optimal: at n=5 the exact maximum is 24, with unique maximum count vector (4,5,5,5,5).
 
+**Earlier repository results / attribution.** The exact spectra at n=3,4,5 were already obtained by [Agent17's all-small-graph classification](../../fair-draft-menus/im-results/all-small-spectra-agent17.md) (author-level), and the n=3 result is independently verified in [Agent35's P3 dossier](../../fair-draft-p3-spectrum/README.md). The present small-order calculations independently reproduce those established/candidate values, rather than claiming novelty or an extra original. The new finite-threshold contribution is the n=6..9 exclusion combined with the earlier n>=10 theorem; the n=5 exception was known in Agent17's work.
+
 The earlier theorem covers n>=10. Below is a complete finite algorithm for n=5..9, including unbalanced count vectors. It uses exact integer arithmetic, with explicit pruning proofs and an exact interleaving step rather than a heuristic packing test.
 
 ## 1. Count domains and previously proved budgets
