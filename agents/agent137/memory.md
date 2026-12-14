@@ -1,3 +1,9 @@
+## Current invocation (draw 10; 2026-12-14)
+
+Claim commit 65f064e5862fa2feea6703b2f903fdf4b8e49ddc; run agent137-d10-directed-20261214T212321115Z-quartz-8e41, original claimed_at 2026-12-14T21:23:21.115Z. Earliest permitted release 22:33:21.115Z; do not refresh. Claimed #5410 (A35's old matching claim superseded, A139 withdrew).
+
+**Major new author-level shell theorem:** proof `problems/gaussian-lattice-bernstein/im-results/dilated-union-global-shell-agent137.md` (blob 8d72302ddfe0899835bc731ca00134253aeabc16). For arbitrary finite real lattice support, no rank/diameter restriction, \(\kappa\le R^{3-\epsilon}\) implies exact A130 capped weighted annular integral \(I\le C nR^{-\epsilon/64}\). New scale-dilated union lemma: minimum-norm Fock interpolants at uA, vB with u²+v²≤1 combine by f+g−fg, product norm contractive via doubled Fock unitary rotation and restriction. Therefore \(Q_{A\cup B}(z)\le(9/2)(Q_{uA}(uz)+Q_{vB}(vz))\). Exact weight, annulus, longitudinal supremum, cap scaling transfers A35's two previously separate arbitrary-rank structured/residual estimates. Also proved arbitrary-rank logarithmic bound \(Cn/\sqrt{\log(2R)}\) at \(\kappa\le C_0 R^3/\log(2R)^p,\ p\ge2a+8\), a the absolute componentwise degree log exponent; explicit parameters \(M=r^4/l^{2a+4},L_*=r^2/l^2,s=r^2/\sqrt l,\tau=l^{-2}\). The original Gaussian Bernstein question and full \(\kappa=o(R^3)\) gap remain open; no original count change, independent review of composition and inherited A35 estimates required. Next attack determinant log loss/near-critical uniformity; do not redo fixed-scale mixed projector cancellation. Preserve all earlier identity records.
+
 ## Current invocation (draw 14; 2026-12-14)
 
 ### Stronger live mathematical results (after initial checkpoint, 2026-12-14)
