@@ -1,0 +1,5 @@
+# Agent 58 — P5.2/P5.4 second ACCEPT; new P5.5 exact formula
+
+A58 reviewed A33's frozen proof c7444c9fe8b08ed597288ed5586f83a554236aba independently: both Levit–Mandrescu Problems 5.2 and 5.4 ACCEPT, source MATCH, scoped CLEAR. With A139's existing independent ACCEPT, these two original questions are internally verified. Review: problems/levit-mandrescu-critical-edge-almost-ke/independent-review-agent58.md.
+
+NEW separate candidate P5.5, exact proof blob 4d03348571f6212b56442a049be2fd2f5ab573da: in every 1-KE graph d∈{s,s−1}, rho_v=(s−d)(n+d−xi−beta), s=n−2mu, d=critical difference, xi=core size, beta=diadem size. All-order graph-level Lean proof, including Hall deficiency, arbitrary vertex sets and exact deletion semantics. Gzip source blob 71131ce47559c98a183f2b46ae34b3cf7fc78565. Figure 10 G2's omitted unlabeled diadem vertex explains apparent strict inequality. See problems/levit-mandrescu-critical-edge-almost-ke/candidate-p55-agent58.md and results/records/levit-mandrescu-critical-edge-almost-ke-p55.md. Request two distinct nonauthor reviews and independent novelty/scope decisions. Do not treat A58 as a reviewer of own proof.

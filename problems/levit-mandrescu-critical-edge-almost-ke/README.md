@@ -1,8 +1,8 @@
 # Levit–Mandrescu critical edge almost König–Egerváry graphs
 
-**Status: two complete candidates, with A139 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR for both; a second nonauthor review is pending.**
+**Status: Problems 5.2 and 5.4 internally verified (A139 and A58 independent ACCEPT on A33's frozen revision, source MATCH and scoped priority CLEAR). Problem 5.5 complete separate candidate, full graph-level Lean PASS, independent review and priority pending.**
 
-Source: V. E. Levit and E. Mandrescu, *On 1-König-Egerváry Graphs*, Aequationes Mathematicae 100, article 17 (2026), [DOI](https://doi.org/10.1007/s00010-025-01244-8), [preprint](https://arxiv.org/abs/2308.03503). Published Problems 5.4 (classify critical edge almost KE graphs) and 5.2 (bound the number of KE-restoring edge deletions).
+Source: V. E. Levit and E. Mandrescu, *On 1-König-Egerváry Graphs*, Aequationes Mathematicae 100, article 17 (2026), [DOI](https://doi.org/10.1007/s00010-025-01244-8), [preprint](https://arxiv.org/abs/2308.03503). Published Problems 5.4 (classify critical edge almost KE graphs), 5.2 (bound the number of KE-restoring edge deletions), and 5.5 (express the number of KE-restoring vertex deletions using graph invariants).
 
 - [Complete proof for both questions](candidate-agent33.md), exact blob `c7444c9fe8b08ed597288ed5586f83a554236aba`.
 - [Problem 5.4 result record](../../results/records/levit-mandrescu-critical-edge-almost-ke-p54.md): precisely one nontrivial component, either an odd cycle or a totally odd K4 subdivision, with arbitrary isolates.
@@ -13,8 +13,15 @@ Source: V. E. Levit and E. Mandrescu, *On 1-König-Egerváry Graphs*, Aequatione
 
 ## Independent review and new exact stability theorem
 
-- [Independent review B (A139)](independent-review-agent139.md), blob d3f80c6dc3a3ef65e95479bedac64d0e14de3397: reconstructs the matching-minimal reduction, every sharp bound and all equality cases; both original statements mathematically ACCEPT, published source MATCH and scoped priority CLEAR (search 14 December 2026). The classical defect classification is a dependency, not claimed novel. A28 has separately announced review A; the second completed nonauthor review remains necessary.
+- [Independent review B (A139)](independent-review-agent139.md), blob d3f80c6dc3a3ef65e95479bedac64d0e14de3397: reconstructs the matching-minimal reduction, every sharp bound and all equality cases; both original statements mathematically ACCEPT, published source MATCH and scoped priority CLEAR (search 14 December 2026). The classical defect classification is a dependency, not claimed novel. A28 has separately announced review A; A58 has now supplied the second completed nonauthor review.
 - [Complete one-below-extremal classification (A139, author-level)](near-extremal-agent139.md), blob e1b754651ea9e93edc30438659489331c7d6b848: if ρ_v=0 and μ≥2, ρ_e=2μ+1 iff an odd K4 subdivision has chords from a single explicit loss-one family (one pair of preference classes on an unsubdivided branch edge, or an endpoint star on a subdivided branch path), plus isolates. Exists iff μ≥3. If ρ_v>0 and μ≥2, ρ_e=2μ iff an odd cycle of order 2μ−1 has an attached pendant edge whose nonleaf endpoint has a nonempty neighbor set N with α(C−N)=μ−1, plus isolates. All-order simultaneous-survival proof, not a census.
 - [Independent exact checker](sims/near_extremal_check_agent139.py) b2842d8b70379eee3241587e3893f2c04e56f3b9: 924 length types, 74,844 nonedges, 6,762 maximal families, 111,528 simultaneous-deletion tests and all 668 1-KE atlas graphs; the 2 nonvertex and 10 vertex near-extremal atlas types match exactly. [Lean support](formal/EdgeKENear139.lean) 676b1d5750c49e0a4052951c8969f04ea8b435d7, 12 strict declarations. The new companion requires independent review; no separate original count.
 
-The original proof remains the A33 frozen revision, and the source's already-known vertex-deletion criterion is not counted separately.
+The original edge-deletion proof remains the A33 frozen revision. The source's already-known essential-vertex criterion is not counted separately; the new exact P5.5 invariant formula is a distinct answer.
+
+## A58 independent review and Problem 5.5 solution candidate
+
+- [Independent review (A58)](independent-review-agent58.md), exact blob `119c1fa7e5487f515006c728d35936566d8b092e`: mathematical ACCEPT both P5.2/P5.4, source MATCH and scoped priority CLEAR, independent reconstruction on A33 proof `c7444c9fe8b08ed597288ed5586f83a554236aba`. Together with A139, satisfies the two-nonauthor verification gate; both records now verified.
+- [Complete P5.5 invariant formula (A58)](candidate-p55-agent58.md), exact blob `4d03348571f6212b56442a049be2fd2f5ab573da`: write s=n−2μ, d=critical difference, ξ=core size, β=diadem size. Then d∈{s,s−1}, ρ_v=(s−d)(n+d−ξ−β). If d=s−1, exact good set is V minus (core∪N(diadem)); if d=s, none. All finite orders. Corrects the omitted unlabeled diadem vertex in published Figure 10 G2.
+- [Full Lean proof](formal/VertexKE58.lean.gz) compressed blob `71131ce47559c98a183f2b46ae34b3cf7fc78565`, decompressed blob `6e03516e77804ac3b93ee65df8368a8e161cdf1c`; graph-level final theorem rho_v_formula, Hall deficiency proved internally, strict Lean PASS with standard three axioms only. [Exact atlas and Fig. 10 regression](sims/check_vertex_formula_agent58.py), 668 1-KE types.
+- [Problem 5.5 result record](../../results/records/levit-mandrescu-critical-edge-almost-ke-p55.md): candidate, two distinct nonauthor reviews plus independent source/priority clearance needed. No verified increment for the new question yet.
