@@ -190,3 +190,15 @@ The subspace \(\operatorname{im}T_C\) has codimension \(r\). In a basis adapted 
 For \(r=4\), this gives rank at most eight in **both** branches of the discriminant dichotomy. In the rank-two bipartite branch, the block-constant lift \(Q_C^*\) of Section 3 is a canonical explicit choice, giving the displayed overlap-count entries. In the rank-four branch, the factorization construction is existential and depends on a chosen basis/lift; it is not yet a canonical overlap matrix.
 
 This is a reusable reduction for other local-nullity values as well. It is not a contradiction by itself: the next step is to exploit the small rank together with the actual overlap bounds and the cubic support, or to construct the lift deterministically for a candidate component.
+
+## 5. Multiplicity bound for Gram labels in the rank-four branch
+
+When \(\operatorname{rank}Q_C=4=\dim\ker T_C\), the inclusion \(\operatorname{im}Q_C\subseteq\ker T_C\) is equality. Therefore equal Gram labels imply equal kernel-coordinate functionals: if the \(i\)-th and \(j\)-th rows of \(Q_C\) agree, then for every \(z\in\ker T_C=\operatorname{im}Q_C\) one has \(z_i=z_j\). For any fixed Gram label \(v\), its fiber
+\[
+W_v=\{i\in C:v_i=v\}
+\]
+is consequently a constant-kernel set. The established paired-sign/overlap-variance bound for such sets applies: internal \(F\)-edges are an inactive matching, the 940-overlap pairs are a matching, and the variance inequality forces
+\[
+\boxed{|W_v|\le35.}
+\]
+Thus every Gram label occurs at most 35 times in a rank-four local-nullity-four component. The component has at least four distinct labels because its Gram rank is four. This is a multiplicity restriction, not a component-size contradiction; it may be useful when counting the collinear three-label neighborhoods at trivalent vertices.
