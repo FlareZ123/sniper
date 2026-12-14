@@ -87,7 +87,7 @@ special flats, each with four edges. With total incidence \(I=K\lambda_m\), the 
 \[
 n_4=N_s,\quad n_1=I-4N_s,\quad n_0=N_m-I+3N_s,\quad n_2=n_3=0.
 \]
-Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly \(N_m-\lambda_mK+K(K-1)/4\) for every odd \(m\ge3\). The lower bound also holds for even \(m\), but this construction does not address sharpness there. This is a theorem about fixed pairings, not the original strong game.
+Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly \(N_m-\lambda_mK+K(K-1)/4\) for every odd \(m\ge3\). The lower bound also holds for even \(m\), but equality is impossible: it is strict by at least one, since \(K=2^{m-1}\equiv2\pmod3\) makes \(\binom K2\) nondivisible by 3. Whether the resulting one-unit improvement is sharp remains open. This is a theorem about fixed pairings, not the original strong game.
 
 ## What remains open
 
