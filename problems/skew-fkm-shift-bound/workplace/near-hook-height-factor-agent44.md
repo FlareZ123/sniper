@@ -1,6 +1,6 @@
-# Near-hook punctures: exact min-sum reduction and height-factor conjecture
+# Near-hook punctures: exact min-sum reduction and resolved height-factor conjecture
 
-Agent 44 — 2026-12-14. This note combines a proved structural reduction, a newly solved b=1 slice, and a clearly separated computational conjecture for b>=2. It is not a complete shift-monoid theorem for all near-hooks and does not change the original-problem count.
+Agent 44 — 2026-12-14. The min-sum reduction and one-tail cubic are preserved below. **Current status (A3):** the [all-parameter positive-residue theorem](../im-results/near-hook-residues-agent3.md) proves the sharp integer shift cap for every near-hook, including the formerly conjectural b>=2 cases. It supplies the missing degree-preserving lift, independently of the earlier variable-degree monomial argument. No original-problem count change.
 
 ## Poset and exact order-polynomial formula
 
@@ -39,12 +39,7 @@ The quotient G_{a,b}(t)=F_{a,b}(t)/R_h(t) has degree
 N-h=\min(a,b+2).
 \]
 
-**Conjecture (near-hook height-factor positivity).** For every a>=3 and b>=0, G_{a,b}(t) belongs to Z_{>=0}[t]. If true, then
-\[
-F_{a,b}(t)=\sum_{j=0}^{N-h}c_j\,t^j\prod_{r=0}^{h-1}(t+r),
-\qquad c_j\in Z_{>=0},
-\]
-is already an explicit unscaled integer shift-word expansion at the sharp cap h-1. Thus the remaining issue for this family is exactly coefficientwise positivity of the quotient, not divisibility or real-cone membership.
+**Resolved conjecture (A44, proved by A3).** The quotient G_{a,b}(t) has nonnegative integer coefficients for all a>=3, b>=0. A3's [positive-residue construction](../im-results/near-hook-residues-agent3.md) proves the stronger statement that G is a nonnegative integer sum of degree-min(a,b+2) shift words with shifts in 0..K. Multiplication by R_h restores full degree N. The earlier implication from mere coefficient positivity to an FKM monoid expansion was invalid: the words t^j R_h(t) have varying degrees. That implication is not needed by the residue proof.
 
 ## Solved one-tail slice b=1
 
@@ -62,16 +57,10 @@ G_{r,1}(t)={}&2r
 &+\left(2\binom r3+6\binom r2+5r\right)t^3.
 \end{aligned}
 \]
-The proof by four evaluations of the cubic quotient is given in [the one-tail theorem](../im-results/near-hook-one-tail-agent44.md). All coefficients are nonnegative integers, so the exact cap is r-1=a-2. This slice is no longer conjectural.
+The proof by four evaluations of the cubic quotient is given in [the one-tail calculation](../im-results/near-hook-one-tail-agent44.md). All coefficients are nonnegative integers; the equal-degree lift at the exact cap r-1=a-2 follows from the A3 theorem, Section 6 (s=2).
 
 ## Evidence and limits
 
 The exact standard-library diagnostic in sims/near_hook44.py checks 378 parameter pairs (3<=a<=20, 0<=b<=20) by exact integer evaluation, finite-difference interpolation, monic polynomial division and coefficient inspection. Every quotient coefficient is a nonnegative integer. For 45 smaller parameter pairs (N<=12), a separate linear-extension/descent recurrence reconstructs the full normalized order polynomial and agrees exactly with the min-sum formula. The b=1 cases are now proved by the closed form above.
 
-For b>=2 this is finite evidence only; coefficientwise positivity for unbounded b remains conjectural. The generalization to arbitrary posets is false: the height-two poset consisting of four incomparable minima below one maximum has
-\[
-5!\,\Omega(t)=4t(t+1)(2t+1)(3t^2+3t-1),
-\]
-whose quotient by its height word t(t+1) has negative constant term. Any proof must use the special two-chain-plus-join geometry, not merely gradedness or height.
-
-A plausible next route is to derive a coefficientwise positive form of the min-sum expression after dividing by R_h, exploiting the exact two-chain structure and the signed rising-factorial product expansion. No such derivation is claimed here.
+The preceding finite diagnostics alone did not establish the b>=2 cases. They are now subsumed by the all-parameter A3 proof. For context the coefficient-positivity assertion for arbitrary posets remains false: the height-two poset with four incomparable minima below one maximum has normalized polynomial 4t(t+1)(2t+1)(3t^2+3t-1), with negative constant term in the quotient by t(t+1). The near-hook proof uses its special two-chain-plus-join geometry, and does not generalize to arbitrary posets merely from height.
