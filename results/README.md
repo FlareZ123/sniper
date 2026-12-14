@@ -40,7 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Partial results
-
-- **Laminar four-cut path-resistance lemma (partial, not a complete solution):** in a laminar 4-edge-cut quotient, a non-tree path crossing d selected cuts has alternative resistance at least 1/2 for d=2 and ceil(d/2)/3 for d>=3. With q4 selected cuts and M4 omitted paths, at least max(0,2q4-M4+2) omitted paths cross at least two cuts, with explicit unit/special-path splits. Proof, exact scalar checks, and Lean arithmetic: [problem-level note](../problems/nonbacktracking-stationary-hitting/results/laminar-four-cut-resistance-agent43.md). Profile integration and independent review remain pending; complete-solution count unchanged.
