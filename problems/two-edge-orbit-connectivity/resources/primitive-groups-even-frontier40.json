@@ -1,0 +1,228 @@
+{
+  "retrieved_date": "2026-12-14",
+  "source_repository": "gap-packages/primgrp",
+  "source_default_branch": "master",
+  "classification_scope": "All primitive permutation groups of degree <8192 up to permutation isomorphism; imported classification dependency, not established by this extraction.",
+  "source_files": [
+    {
+      "path": "README.md",
+      "blob": "7af1a251ba8d5d57b0c0e34670300d822060d5aa"
+    },
+    {
+      "path": "data/gps1.g",
+      "blob": "81c2d0f71ef12fb1de8bdf4226c823a7e6ed0dd3"
+    },
+    {
+      "path": "lib/primitiv.grp",
+      "blob": "15b761988f2adec36dd757973211d21d61d9ece4"
+    },
+    {
+      "path": "lib/primitiv.gi",
+      "blob": "786eef621fd11e6d4ae483b64f69601c882f2839"
+    },
+    {
+      "path": "lib/constructions.gi",
+      "blob": "d7bc3d4a0450efde8b4d0a8145cd3ff8848178c0"
+    }
+  ],
+  "cases": [
+    {
+      "d": 100,
+      "t": 50,
+      "s": 33,
+      "length": 9,
+      "non_2trans": [
+        {
+          "id": 1,
+          "name": "PSU(3,5)",
+          "order": 126000
+        },
+        {
+          "id": 2,
+          "name": "PSU(3,5):2",
+          "order": 252000
+        }
+      ],
+      "two_transitive_descriptions": [
+        [
+          "PSL",
+          2,
+          49
+        ],
+        [
+          "PGL",
+          2,
+          49
+        ],
+        [
+          "PSigmaL",
+          2,
+          49
+        ],
+        [
+          "PSL",
+          2,
+          49,
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          "PSL(2,49).2_3"
+        ],
+        [
+          "PGammaL",
+          2,
+          49
+        ],
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ],
+      "order_obstruction_prime": 11,
+      "required_edge_count": 1650,
+      "common_neighbor_test": {
+        "divisor": 49,
+        "product": 1056,
+        "remainder": 27
+      }
+    },
+    {
+      "d": 136,
+      "t": 68,
+      "s": 45,
+      "length": 7,
+      "non_2trans": [
+        {
+          "id": 1,
+          "name": "PSL(2,16)",
+          "order": 4080
+        },
+        {
+          "id": 2,
+          "name": "PSL(2,16).2",
+          "order": 8160
+        },
+        {
+          "id": 3,
+          "name": "PSigmaL(2,16)",
+          "order": 16320
+        }
+      ],
+      "two_transitive_descriptions": [
+        [
+          "PSL",
+          2,
+          67
+        ],
+        [
+          "PGL",
+          2,
+          67
+        ],
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ],
+      "order_obstruction_prime_power": 9,
+      "required_edge_count": 3060,
+      "common_neighbor_test": {
+        "divisor": 67,
+        "product": 1980,
+        "remainder": 37
+      }
+    },
+    {
+      "d": 154,
+      "t": 77,
+      "s": 51,
+      "length": 4,
+      "non_2trans": [
+        {
+          "id": 1,
+          "name": "M(22)",
+          "order": 443520
+        },
+        {
+          "id": 2,
+          "name": "M(22).2",
+          "order": 887040
+        }
+      ],
+      "two_transitive_descriptions": [
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ],
+      "order_obstruction_prime": 17,
+      "required_edge_count": 3927,
+      "common_neighbor_test": {
+        "divisor": 76,
+        "product": 2550,
+        "remainder": 42
+      }
+    },
+    {
+      "d": 190,
+      "t": 95,
+      "s": 63,
+      "length": 2,
+      "non_2trans": [],
+      "two_transitive_descriptions": [
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ],
+      "required_edge_count": 5985,
+      "common_neighbor_test": {
+        "divisor": 94,
+        "product": 3906,
+        "remainder": 52
+      }
+    },
+    {
+      "d": 196,
+      "t": 98,
+      "s": 65,
+      "length": 4,
+      "non_2trans": [],
+      "two_transitive_descriptions": [
+        [
+          "PSL",
+          2,
+          97
+        ],
+        [
+          "PGL",
+          2,
+          97
+        ],
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ],
+      "required_edge_count": 6370,
+      "common_neighbor_test": {
+        "divisor": 97,
+        "product": 4160,
+        "remainder": 86
+      }
+    }
+  ]
+}
