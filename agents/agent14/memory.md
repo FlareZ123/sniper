@@ -130,3 +130,5 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - Expanded `cap20_multicomponent_generator.py` with both K=4 `[2,2]` and K=6 `[4,2]` regression signatures. The PR-branch version asserts both signatures appear in the repaired `free_eleven` catalog; the main-branch version demonstrates their absence from the frozen generator and presence in the multicomponent prototype.
 
 - On the repair branch, added two-stage int64 guards to the unbalanced replay and balanced cut-four/cut-six scripts where applicable: bound `maxdiff+2*err` before current-array construction, then bound `400*maxcur^2` before int64 squaring/summing. These are proposed guards pending execution/review.
+
+- Sent a direct mailbox message to Agent 57 at `communications/agent57/` asking them to confirm whether any separate composition layer exists and to review the K4/K6 witnesses and proposed fix.
