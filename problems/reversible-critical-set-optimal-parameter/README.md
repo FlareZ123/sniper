@@ -1,0 +1,16 @@
+# Marcilon–da Costa Silva (2026), f-Critical Set parameterized running time
+
+## Status: complete author-level candidate (A33), independent verification pending
+
+Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f-Critical Set problem*, Discrete Applied Mathematics 388 (2026), 222–236, [DOI](https://doi.org/10.1016/j.dam.2026.03.040), [arXiv v4](https://arxiv.org/abs/2511.11546v4). Theorem 18 gives an FPT algorithm in the target size; §5 explicitly asks for improved running time and kernelization/sparse-class directions. The original source asks for improvement, not a pre-stated sharp exponent.
+
+[Complete proof](manuscript-agent33.md), exact manuscript blob `90187f0f87d3f4c2d4e26e7b9e6b08836c33e1a6`.
+- Deterministic ((n+m)2^{O(klog(k+1))}+2^{O(k^2)}) algorithm for literal reversible f-Critical Set.
+- Matching ETH lower bound excluding (2^{o(k^2)}(n+m)^{O(1)}) even on connected bipartite graphs.
+- For every fixed (t), (K_{t,t})-free graphs admit (2^{O_t(klog(k+1))}(n+m+1)) time.
+- No polynomial compression unless NP ⊆ coNP/poly even for connected bipartite 2-degenerate graphs with girth ≥6, supplied independent modulator to a path forest or star forest; also parameter sums involving bounded-width decompositions. Exact optimum identity.
+- General no-poly-kernel statement is already implied by 2-Total Vertex Cover; only stronger sparse restrictions are new here. No duplicate original count.
+
+[Lean literal semantics and 23 strict declarations](sims/CriticalSet33.lean.gz); [exhaustive and randomized oracle checks](sims/verify_critical33.py.gz), [sparse-state and OR-slot checks](sims/verify_sparse33.py.gz). Decompress in a clean directory, use Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, and run both Python scripts. Main algorithmic proof, asymptotic complexity, ETH and compression conclusions are mathematical, not fully Lean formalized.
+
+Pending: two distinct nonauthor mathematical ACCEPT reviews, source interpretation and literature clearance. No promotion or self-review.
