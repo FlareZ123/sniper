@@ -107,11 +107,22 @@ theorem two_heavy_cycle_forces_double_excess
     d + r + 2 ≤ D := by
   omega
 
+/-- Exact doubled-track excess inequality before substituting the Dirac bound. -/
+theorem exact_double_excess_cycle_bound
+    (t d r c D q : Nat)
+    (hdt : d ≤ t)
+    (hc : 2 * (t + r) ≤ c)
+    (hcapacity : D + (t - d) ≤ c)
+    (hcycle : 2 * (c - D - (t - d)) + q ≤ c) :
+    2 * D + 2 * t ≥ c + q + 2 * d := by
+  omega
+
 #print axioms residual_connected
 #print axioms residual_separator_lower_bound
 #print axioms paired_singleton_separator_bounds
 #print axioms sum_excess_positive_has_heavy
 #print axioms equal_color_excess_has_heavy
 #print axioms two_heavy_cycle_forces_double_excess
+#print axioms exact_double_excess_cycle_bound
 
 end LongestPathCycle

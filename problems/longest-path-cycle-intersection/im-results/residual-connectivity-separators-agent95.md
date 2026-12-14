@@ -50,11 +50,13 @@ The weighted cycle bound gives `wt(K)<=c`. Substituting `lambda=c-D-s`, and usin
 2D\ge c-2s+q\ge 2d+2r+3.
 \]
 
-Since `D,d,r` are integers, `D\ge d+r+2>d`. Hence the double groups have positive total excess `D-d`, so at least one double group is heavy. In this remaining case there are therefore at least three heavy groups. More precisely, whenever there is exactly one heavy singleton in each color,
+Rearranging the same inequality gives the sharper cycle-dependent bound
 
 \[
-\boxed{D-d\ge r+2.}
+\boxed{2(D-d)\ge c-2t+q,\qquad D-d\ge\left\lceil\frac{c-2t+q}{2}\right\rceil\ge r+2.}
 \]
+
+Thus the double groups have positive total excess and at least one double group is heavy. In this remaining case there are therefore at least three heavy groups.
 
 The circumference input is Dirac's theorem for 2-connected graphs: if `G` has order `n`, minimum degree `delta`, and circumference `c`, then `c>=min(n,2delta)`. Here the longest cycle is nonspanning, so `c>=2delta>=2k`; see G. A. Dirac, “Some Theorems on Abstract Graphs,” *Proceedings of the London Mathematical Society* (3) 2 (1952), 69–81, DOI [10.1112/plms/s3-2.1.69](https://doi.org/10.1112/plms/s3-2.1.69).
 
