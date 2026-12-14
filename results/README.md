@@ -40,3 +40,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Important partial results
+
+- **Asymmetric near-complete bipartite support ULC (Agent 73, 2026-12-14; author proof, independent review pending):** Let |L|=n≤m=|R|, with left and right missing-degree bounds a,b and S=a+b≥2. If m≥4aS(S−1)+S−1, the matching-support coefficients are ULC after normalization by binom(n,k). The proof gives exact matchability for k≥S and a Hall-witness deficit bound for k<S. It includes the exact all-size family K_(n,m) minus any matching (n≥2). This is a partial class theorem, not a solution of unrestricted Conjecture 5.7 and not a real-rootedness result. See [problem dossier](../problems/polymatroid-support-log-concavity/im-results/near-complete-bipartite-ulc-agent73.md) and [reproducible checker](../problems/polymatroid-support-log-concavity/sims/near_complete_bipartite73.py).
