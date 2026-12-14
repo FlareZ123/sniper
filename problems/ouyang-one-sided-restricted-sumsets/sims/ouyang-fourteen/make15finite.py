@@ -1,0 +1,20 @@
+from pathlib import Path
+s=Path('wide14e.cpp').read_text()
+s=s.replace('#include <numeric>','#include <numeric>\n#include <sstream>\n#include <map>')
+s=s.replace('N=14,MAXP=897,MAXR=21','N=15,MAXP=897,MAXR=23')
+s=s.replace('vector<Case> cases[MAXR+1];int Rmax;','vector<Case> cases[MAXR+1];int Rmax;\nmap<array<int,3>,int> histmin;int minRepeat[MAXR+2],suffixRepeat[MAXR+2];')
+s=s.replace('Rmax=0;for(auto&v:cases)v.clear();','Rmax=0;for(auto&v:cases)v.clear();fill(minRepeat,minRepeat+MAXR+2,99);')
+s=s.replace('  if(p>256 && (r<=17 || (r==19&&p>512) || (r>=20&&p>288)))continue;', '  auto hi=histmin.find({p,r,m});if(hi==histmin.end())continue;assert(hi->second>=8);')
+s=s.replace('cases[r].push_back({m,c,x,r,loA,loX,K,noF,F,za,zx});Rmax=max(Rmax,r);','cases[r].push_back({m,c,x,r,loA,loX,K,noF,F,za,zx});Rmax=max(Rmax,r);minRepeat[r]=min(minRepeat[r],hi->second);')
+s=s.replace(' cerr<<"p="<<p<<" Rmax="', ' suffixRepeat[MAXR+1]=99;for(int j=MAXR;j>=0;j--)suffixRepeat[j]=min(suffixRepeat[j+1],minRepeat[j]);\n cerr<<"p="<<p<<" Rmax="')
+s=s.replace('int weightedUpper(int r,','int dualCost(int w){int z=0;for(int t=1;t<=w;t++)z=max(z,w+2-t-2*w/t);return z;}\nint weightedUpper(int r,')
+s=s.replace('ua[i]=max(0,max(0,2*q.m-p)-LA);ux[i]=max(0,(gw[i]-3)/2);','ua[i]=max(dualCost(gw[i]),max(0,2*q.m-p)-LA);ux[i]=dualCost(gw[i]);')
+s=s.replace('int requiredRepeat(int r){return r>=21?12:r>=20?10:r>=17?8:7;}','int requiredRepeat(int r){return suffixRepeat[r];}')
+s=s.replace('if(dc[1]<requiredRepeat(r))return;', 'if(dc[1]<minRepeat[r])return;')
+# Complete histogram CSV must be supplied, with one or more rows per tested prime.
+s=s.replace('assert(argc>=3);int lo=atoi(argv[1]),hi=atoi(argv[2]);ifstream in("cos896.txt");','assert(argc>=4);int lo=atoi(argv[1]),hi=atoi(argv[2]);ifstream hh(argv[3]);assert(hh);set<int> covered;string l;while(getline(hh,l)){replace(l.begin(),l.end(),\',\',\' \');istringstream ss(l);int pp,rr,mm,mw;long long t,e,mom,bu,co;if(!(ss>>pp>>rr>>mm>>t>>e>>mom>>bu>>co>>mw))continue;covered.insert(pp);if(co&&rr<=MAXR)histmin[{pp,rr,mm}]=mw;}ifstream in("cos896.txt");')
+s=s.replace('if(prime(p)&&p>=89&&p<MAXP){prep();','if(prime(p)&&p>=47&&p<MAXP){assert(covered.count(p));prep();')
+s=s.replace('fill(have,have+p,false);fill(dc,dc+p,0);r=0;assert(p>=89);assert(addpoint(0,0,false)&&addpoint(1,1,false));seedpairs(1,0);','// w>=8>floor(15/2) forces a triple in the maximal direction.')
+# A line comment would comment out the closing brace in the original minified line.
+s=s.replace('// w>=8>floor(15/2) forces a triple in the maximal direction.', '/* w>=8>floor(15/2) forces a triple in the maximal direction. */')
+Path('wide15.cpp').write_text(s)

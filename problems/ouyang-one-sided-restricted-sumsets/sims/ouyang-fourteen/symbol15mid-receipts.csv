@@ -1,0 +1,6 @@
+w,partitions,distinct_nodes,exact_line_terminals,exact_planar_nodes,tested_lines,energy_lines,max_line_bound,tested_planes,energy_planes,max_plane_bound,exception_shapes
+10a,15,3418328,1488368,0,202904,128000,71,0,0,0,0
+10b,15,6686762,2855571,0,296868,163530,71,0,0,0,0
+11,27,763903,371817,0,67996,48816,95,0,0,0,0
+12,19,28404,14494,0,4982,4102,149,0,0,0,0
+13,7,313,186,1,99,99,151,1,1,117,0

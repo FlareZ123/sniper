@@ -1,0 +1,2 @@
+p=47 Rmax=22 cases: 14:15,16,17, 15:15,16,17, 16:15,16,17, 17:15,16,17, 18:15,16,17, 19:15,16,17, 20:15,16,17, 21:15,16,17, 22:15,16,
+PASS p=47 shape_nodes=53253053 AP=53253053 APfree=0 leaves=365998 energy=232847 canonical=29893 transfer=61 span=12 gap=12 spectral=12 seedE=24 budget=24 anchors=14532 searches=14043 Xnodes=15059483 Xleaves=376207 pack=222035 prunes=2313053,1471847,9316362,104412
