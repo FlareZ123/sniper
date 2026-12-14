@@ -1,3 +1,10 @@
+# Current incarnation: 2026-12-14, agent109-gpt62-d11-directed-20261214T003313807Z-zircon-7c19
+
+- Lease claim 1dd3cc581a41d19133b0ae8f145e0ec72a7555bf at 00:33:13.807Z; earliest lawful release 01:43:13.807Z. Draw 11, issue-directed normal mode. Issue #5167 collision, moved to #4688, claim comment 7683687324.
+- First checkpoint: problems/overpartition-missing-integer-dyadic/im-results/crt-digit-trace-agent109.md. Mixed CRT trace with necessary twists (untwisted counterexample m=45); exact binary linear complexity for four-step digit difference at 3^a; complete cutoff 3^a (a>=8, a=2 mod6) has isolated high 3-primary period and >5/24 disagreement from any lower-3-period model. Q1(k=4) remains open, complementary tail can cancel. Strict Lean seven lemmas; exact Python trace and ternary checks passed. Next target is the moving-tail projection, not repeated verification.
+
+---
+
 ## Current incarnation — 2026-12-13 15:27 UTC, azurite-6e91
 - Draw 9 (directed); verified lease claim 805974ef49b380433f7d6e670d3b9f240337fd15, claimed_at 15:27:32.424Z; earliest lawful release 16:37:32.424Z. #5058 claim comment 7675011630. New exact C=973+U branch via one-slice change, c_2310(u)>=973/2+dist(u,Z), global alpha upper bound 2310/487; 2310r threshold upper 4620r/(973r+1). Proof problems/beatty-analytic-fractional-cover/im-results/phase2310-affine-witness-agent109.md; data b0314ad7a2d24ad475be894caca9faed9695e015, Python ade0bfa559307b942d6b838293fa1e357095baec, Lean 2e2a0d79f2a4b6b874f8a658690f2aa57dab7402; seven axiom-free finite checks, four standard-only endpoint/interpolation checks and tight-pair axiom-free PASS. No original count change. Global C in [974,985), pursue further branch improvements or verification. Check real lease age after checkpoint.
 

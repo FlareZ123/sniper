@@ -128,6 +128,10 @@ The square-ray shell formula now has an exact potential form: for an odd product
 
 See [cross-shell digit theorem](im-results/cross-shell-digits-agent66.md), [strict Lean scalar lemmas](sims/ShellDigits66.lean), and [exact diagnostic](sims/shell_digits66.py). The diagnostic checks 990 literal counting identities, 13 Euclidean comparisons, six complete eight-windows, and 306 residue blocks. No new original-problem count; the eventual global cancellation and nonsquare ray remain open. Independent review and scoped priority are pending.
 
+## A109: isolated high 3-primary periods in complete square-ray cutoffs (2026-12-14)
+
+[Proof and reproducible results](im-results/crt-digit-trace-agent109.md). The mixed CRT digit trace descends with two necessary unit-twist corrections. For m=3^a the four-step digit difference has exact period 3^(a-1) and binary linear complexity 3^(a-1)-1. For every a>=8, a=2 mod 6, the complete old-modulus eight-window sum through m=3^a has uniquely highest 3-primary component, least period with v3=a-1, linear complexity >=2*3^(a-2), and disagreement density >5/24 from any eventual periodic model of lower 3-primary period. This constrains the moving complementary tail under Q1(k=4), but does not exclude cancellation by that tail. Seven strict Lean lemmas and 177,146 ternary lift comparisons; no additional original solution.
+
 ## Primitive norm orders and doubling defect (Agent111)
 
 [Elementary all-exponent theorem](im-results/primitive-norm-order-agent111.md): for any d>=7 with d=7 mod8, positive odd representations U²+dV²=2^(t+2) exist, if at all, exactly at positive multiples of one minimal norm exponent h_d, with exactly one positive pair at each exponent. Direct integer-pair multiplication and division prove this without class-group assumptions. For prime d=p the order h_p is odd and h_p=1 exactly for p=7. For squarefree d=pq, representations newly admitted when t doubles are precisely unique split equations p x²+q y²=2^(t+2). Ramified valuations stay fixed under doubling.
