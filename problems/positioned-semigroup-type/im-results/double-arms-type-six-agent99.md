@@ -95,7 +95,7 @@ For the first case let q3=f1−s b, 1≤s≤b2−1, with w3=x a+z' c in L_b, x,z
 
     (r+x)a = (y+s)b+(z−z')c.
 
-The coefficient y+s is positive and less than β. If z≤z', this expresses the smaller multiple (y+s)b using a,c, contradicting criticality of β. Otherwise both coefficients on the right are positive, with y+s<β and z−z'<γ. A nonzero multiple of a in this box must have coefficients exactly (b1,c1): if it lay in L_a it would be the nonzero representative of residue zero, impossible; in the excluded corner subtract (b1,c1), obtaining a point in L_a still of residue zero, hence (0,0). Thus
+The coefficient y+s is positive and less than β. If z≤z', this expresses the smaller multiple (y+s)b using a,c, contradicting criticality of β. Otherwise both coefficients on the right are positive, with y+s<β and z−z'<γ. A nonzero multiple of a in this box must have coefficients k(b1,c1): repeatedly subtract (b1,c1) while both coordinates are at least b1,c1 respectively. The remainder is in L_a and still has residue zero, hence is (0,0). Here 0<r+x<2α (r<α and x<α), so kα=r+x forces k=1. The coefficients are therefore exactly (b1,c1). Thus
 
     y+s=b1, z−z'=c1, r+x=α.
 
