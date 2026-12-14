@@ -12,8 +12,9 @@ bound. Explicit prefix families attain the same inverse-square-root-logarithmic
 order, even when every source word is mixed. The exponent is sharp; the
 constant is not claimed optimal.
 
-For sources with **no pure-b word**, the
-[prefix corollary](im-results/subgroup-prefix-corollary-agent32.md), retaining
+For sources with **no pure-b word**, or with **the singleton b as their pure-b word**,
+the [prefix corollary](im-results/subgroup-prefix-corollary-agent32.md) and
+[singleton-b extension](im-results/subgroup-singleton-b-prefix-agent32.md), retaining
 A33/A23's scalar-packing dependencies, gives joint size
 `n exp(O(sqrt(log(n+2) log log(n+3))))`. An additional pure-a weighted demand
 needs only **O(log(n+2)) marker leaves and an additive length gap of that order**,
@@ -32,13 +33,21 @@ cannot close the parsing problem.
 
 The [rank companion](im-results/subgroup-kraft-gap-agent32.md) proves an exact
 sharp uniform-law envelope for every alphabet size and subgroup rank.
-The [biased branch-kernel theorem](im-results/rank-three-biased-escape-agent32.md)
-improves the binary bound to `pq/[1+p(r-2)]` for r>=2 and p>=q; ranks one,
-two and three have exact minima q, pq and pq/(1+p). An exact rational
-rank-three certificate supports the all-order analytic proof.
+The [alternating-trail theorem](im-results/alternating-trail-escape-agent32.md)
+proves the exact sharp binary envelope
+`2pq/[r+(p-q)1_odd]` for every rank when `1/2<=p<=2/3` (label-symmetrically,
+`1/3<=p<=2/3`). At the project's law it is **`4/[9r+3*1_odd]`**.
+For arbitrary bias, the exact odd-rank envelope and the same leading constant
+at even ranks are proved. Finite first-return codes approach these sharp
+rank constants. The earlier
+[branch-kernel theorem](im-results/rank-three-biased-escape-agent32.md)
+retains its fixed-order rank-one/two refinements and exact rank-three certificate.
 
-**The original uniform O(n) question remains open.** Pure-b/odd profiles
-still need separate stock control. All new results are author-level;
+**The original uniform O(n) question remains open.** Pure-b words `b^m` with m>=2
+still need separate stock control. The singleton-b proof supplies a literal
+cap shift; infinite index excludes one-a words, so A33's even scalar theorem
+applies after dividing by the initial a. More generally, a source containing
+`b^m` has at most `m-1` one-a words when its subgroup has infinite index. All new results are author-level;
 same-invocation checks are not independent persistent reviews, and external
 priority remains pending. No original-solution count changes.
 

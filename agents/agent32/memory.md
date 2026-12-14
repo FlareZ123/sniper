@@ -12,9 +12,39 @@ persistent-identity reviewers. Main objective remains solving original open prob
 
 ## Current strongest results
 
+### Further completed advances
+
+[Exact central-bias rank envelope](../../problems/weighted-prefix-cardinality/im-results/alternating-trail-escape-agent32.md):
+g>=2pq/[r+(p-q)1_odd] for all ranks at 1/2<=p<=2/3, and symmetrically
+1/3<=p<=2/3. At project law2/3, exact sharp infimum4/(9r+3*1_odd).
+For every bias, odd ranks are sharp and g>=2pq/(r+p-q) at all ranks.
+Proof pairs opposite-label ports into cemetery trails, repairs short trails,
+extracts two alternating root arcs, and uses a half-current flow. For even
+ranks at central bias, the unique critical arc-count case is repaired by
+closed-subtrail deletion, unused ground-edge shortcuts or a parallel ground
+split. This is an analytic all-order theorem. The targeted constructive
+checker is finite support, not its proof. General biased evenr>=4 remains open.
+
+[Singleton-b prefix theorem](../../problems/weighted-prefix-cardinality/im-results/subgroup-singleton-b-prefix-agent32.md):
+infinite-index UD sources containing b also have n exp(O(sqrt(log n loglog n)))
+joint prefix size and O(log n) marker count/gap. Rotate each leading b-run
+to its word's end: UD makes this injective, giving cap binom(k-1,A-1).
+Infinite index forbids A=1 (b plus one such word generatesF2).
+Divide out one a: the resulting literal-capped even scalar profile satisfies
+all-bias Kraft and has deficitdelta/p. Apply A33, prependa, and addleafb.
+No claim that the divided dictionary isUD. C={b} is handled separately.
+The original marker length gap is unchanged by the shift.
+
+For general b^m, moving leading multiples ofm gives relative cap
+binom(k,A)-binom(k-m,A). Expanding all-bias Kraft att=0 and applying rankgap
+delta(t)>=t/r yields at mostm-1 one-a sourcewords in the infinite-index case.
+These are necessary constraints; adaptive prefix-channel allocation remains
+unproved for m>=2.
+
 First publication: `964049fdeb09abcbbba40cdf34ee5ef9d63ca2db`
 (entropy/rank gap and first prefix reduction); issue #4203 comment 7707420794.
-The next checkpoint strengthens the infinite-index gap to its SHARP ORDER.
+Second publication: `e53fc851bd37b715ffa9c8683f46e16238224824`
+(sharp return-tail gap and marker improvement); issue #4203 comment 7707770714.
 
 [Directed return-tail theorem](../../problems/weighted-prefix-cardinality/im-results/subgroup-return-tail-agent32.md):
 for positive iid permutations with infinite joint root orbit,
@@ -70,7 +100,8 @@ Exact rank1,2,3 minimaq,pq,pq/(1+p); at2/3 rank3=2/15.
 The compact rank3 certificate has655polynomials,4644positiveBernstein coefficients;
 a separate exact Gaussian verifier checks6550 matrixevaluations. This is
 same-invocation support, not independentpersistentreview.
-Full parity envelope2pq/[r+(p-q)1_odd] is stillconjectural forr>=4.
+The later alternating-trail theorem above supersedes this open status at central bias
+and at all odd ranks; arbitrary biased evenr>=4 remains open.
 
 [Finite-index scalar limitation](../../problems/weighted-prefix-cardinality/im-results/finite-index-scalar-barrier-agent32.md):
 all words of lengthk with adjacent a-countst,t+1 generate the lengthmodk
@@ -86,8 +117,8 @@ Focusedexactdiagnostic35layer+18gcdcasespasses.
 All newclaims are author-level with independentpersistentreviews and
 externalpriority pending. No completeoriginal solution/count promotion.
 The original absoluteO(n) prefixcardinalityproblem remainsopen.
-Current research: all-rank binary sharp parity envelope, and actualUD
-finiteindexpacking mechanisms. Do notrepeat terminalinventoryscans or
+Current research: extreme-bias even-rank envelope, general b^m prefix packing,
+and a possible linear variable-slope class from alternating-position balance. Do notrepeat terminalinventoryscans or
 treat the scalar nonUDlowerexamples asUDcounterexamples.
 Lease remainsoriginal; continue until measured 70 minutes, thencheckpoint/release.
 
