@@ -42,6 +42,6 @@ There are at most 2^ell color masks, 2^ell Z-masks, (s+1)^r F-vectors and 2^C<=2
 
 ## Formal check and limits
 
-`sims/ThresholdOneComponent37.lean` checks path propagation, the p=1 component-union consequence, threshold-one/threshold-two boundary arithmetic, and the K3 counterexample. It compiles with Lean 4.36.0-rc2 under `--error=hasSorry -DwarningAsError=true`. This is not a formalization of the full DP, block enumerator, perfect-hash family or ETH reductions.
+`sims/ThresholdOneComponent37.lean` checks path propagation, the p=1 component-union consequence, threshold-one/threshold-two boundary arithmetic, the K3 counterexample, and a dependent-Sigma injectivity theorem showing that per-demand distinct representatives are globally disjoint when each selected vertex has at most one deficient neighbor. It compiles with Lean 4.36.0-rc2 under `--error=hasSorry -DwarningAsError=true`. This is not a formalization of the full DP, block enumerator, perfect-hash family or ETH reductions.
 
 The reviewed endpoint manuscript remains author-level pending its second independent review and external novelty clearance. The p=2 slot DP is new author-level work and needs independent scrutiny. No original solution count changes.
