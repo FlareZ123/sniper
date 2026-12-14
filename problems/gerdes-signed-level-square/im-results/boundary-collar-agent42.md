@@ -115,4 +115,71 @@ Strict local run PASS: all 14 exported axiom reports contain only propext, Class
 
 The previous weaker obstruction certificates [FitSharp42.lean](../sims/FitSharp42.lean), [CollarThreshold42.lean](../sims/CollarThreshold42.lean), [GerdesSharp42.lean](../sims/GerdesSharp42.lean), and [GerdesSideInterval42.lean](../sims/GerdesSideInterval42.lean) remain valid but superseded for the threshold. [GerdesCollar42.lean](../sims/GerdesCollar42.lean) supports the separate positive-hill geometry; the moving-domain Brouwer-degree argument in section 1 remains analytic. This exact theorem is a companion, not a new original count. Independent review and external priority are pending.
 
+## 3. Exact threshold for arbitrary orthogonal boxes (all dimensions, unequal lengths)
+
+Let \(n\ge1\), let \(t_1,\ldots,t_n>0\) be the prescribed half-lengths, \(T=\sum_i t_i^2\), \(\tau=\min_i t_i\), and \(G=1-T\). Use the same height \(H_\epsilon(z)=z_1(1-\|z\|^2)^2+\epsilon(1-\|z\|^2)\), with \(\epsilon>0\). A fitting placement means all \(2^n\) vertices in the closed unit ball. A level placement has equal height at every vertex.
+
+**Theorem.** If \(T>1\), no fitting placement exists. If \(T=1\), a centered box is inscribed and level at every orientation. If \(T<1\), put
+\[
+ R=\sqrt{\tau^2+G}-\tau,\qquad
+ E=\max\{0,4\tau R(\tau-R)\}.
+\]
+A fitting level box exists **if and only if** \(\epsilon\ge E\). In the strict large-box regime \(0<G<3\tau^2\), every solution has one side direction parallel to the laboratory first axis and center \(w e_1\) for \(w>0\). For any chosen axial half-length \(t=t_i\), set \(R_t=\sqrt{t^2+G}-t\). The axial branch exists iff \(\epsilon\ge E_t=4tR_t(t-R_t)\), and its center is unique. At equality the common height is zero and the outward face is on the sphere; at strict inequality every vertex is interior. Transverse orthonormal directions are unrestricted. In particular the shortest half-length is optimal. The classification of orientation and uniqueness is asserted only in the strict large-box regime; existence for all other fitting half-lengths is exact.
+
+### Proof of rigidity in the large-box regime
+
+Write the center in box coordinates as \(x=(x_i)\) and the laboratory first unit vector in the same coordinates as \(a=(a_i)\), with \(\sum a_i^2=1\). Introduce
+\[
+q=\sum x_i^2,\quad D=G-q,\quad W=\sum a_ix_i,\quad b_i=t_ix_i,\quad v_i=t_ia_i,\quad B=\sum b_i^2,\quad V=\sum b_iv_i,\quad P=D^2+4B.
+\]
+At vertex \(\sigma\in\{-1,1\}^n\), the actual squared-norm gap and first coordinate are \(g=D-2\sum b_i\sigma_i\) and \(L=W+\sum v_i\sigma_i\). Thus the height is \(Lg^2+\epsilon g\). Fitting is precisely \(D\ge2\sum|b_i|\), hence \(D^2\ge4B\ge4\tau^2q\). If \(G<3\tau^2\), then \(q<\tau^2\): otherwise \(G=q+D\ge q+2\tau\sqrt q\ge3\tau^2\). Also \(D>0\) (if zero then all \(x_i=0\) and \(G=0\)) and \(D>2q\) (strict when \(q>0\) by \(D\ge2\tau\sqrt q\); when \(q=0\) by \(G>0\)).
+
+Equal heights force each nonconstant Walsh coefficient to vanish. Expanding degree at most three in the signs, and cancelling positive \(t_i\), yields for distinct indices
+\[
+ a_i(P-8b_i^2)=x_i K,\qquad K=2\epsilon+4DW-8V,
+\]
+\[
+ 2W x_ix_j=D(a_ix_j+a_jx_i),\qquad
+ a_ix_jx_k+a_jx_ix_k+a_kx_ix_j=0.
+\]
+Indeed \(g^2=P-4D\sum b_i\sigma_i+8\sum_{i<j}b_ib_j\sigma_i\sigma_j\). The degree-one coefficient is \(v_iP-4DWb_i+8b_i(V-v_ib_i)-2\epsilon b_i\), the degree-two coefficient is \(8Wb_ib_j-4D(v_ib_j+v_jb_i)\), and the degree-three coefficient is \(8(v_ib_jb_k+v_jb_ib_k+v_kb_ib_j)\). Walsh orthogonality extracts these identities also when some numerical coordinates coincide.
+
+If three center coordinates \(x_i,x_j,x_k\) are nonzero, the pair equations imply all three ratios \(a_i/x_i,a_j/x_j,a_k/x_k\) are equal to \(W/D\); the triple equation forces their sum to be zero. Therefore \(W=0\), these three \(a\)'s vanish, and the pair equation with any one of these nonzero \(x\)'s forces every other \(a_\ell=0\), a contradiction. Empty center support is impossible because the first equations then give \(G^2a_i=0\) for every \(i\).
+
+Suppose precisely two center coordinates \(x,y\ne0\) remain, with projections \(a,b\) and squared half-lengths \(s,u\). The pair equation forces all other projections to vanish. Here \(W=ax+by,\ q=x^2+y^2,\ B=sx^2+uy^2\). Cross-multiplying the first equations and using the pair equation gives a homogeneous linear system for \(ay,bx\):
+\[
+ (P-8sx^2)(ay)-(P-8uy^2)(bx)=0,\qquad
+ (D-2x^2)(ay)+(D-2y^2)(bx)=0.
+\]
+Its determinant is
+\[
+ 2[D^2(D-q)-4(x^2-y^2)(sx^2-uy^2)]
+ \ \ge\ 2D^2(D-2q)>0,
+\]
+where \((x^2-y^2)(sx^2-uy^2)\le qB\) and \(D^2\ge4B\). Thus \(ay=bx=0\), contradicting \(\sum a_i^2=1\). Exactly one center coordinate is nonzero, and the pair equations make every transverse projection zero. The surviving projection is \(\pm1\), so the center is \(W e_1\).
+
+Write \(w=W\) and \(t\) for its axial half-length. The first equation reduces to
+\[
+ F_{G,t}(w)=2\epsilon w,\qquad
+ F_{G,t}(w)=G^2+(4t^2-6G)w^2+5w^4.
+\]
+The left hand side equals \((D-2q)^2+4q(t^2-q)>0\); since \(\epsilon>0\), \(w>0\). Fitting gives \(w^2+2tw\le G\), equivalently \(w\le R_t\). Conversely choose one side parallel to \(e_1\) and center \(we_1\); the two types of vertex have gaps \(G-w^2\mp2tw\) and first coordinates \(w\pm t\). Their height difference is \(2t[F_{G,t}(w)-2\epsilon w]\). Thus this scalar equation plus \(0<w\le R_t\) is sufficient, for every transverse orientation.
+
+### Sharp threshold, uniqueness and all remaining regimes
+
+For fixed \(t>0\) with \(G>0\), put \(r=R_t>0\). The function \(f(w)=F_{G,t}(w)/(2w)\), \(0<w\le r\), is continuous, tends to \(+\infty\) as \(w\downarrow0\), and \(f(r)=4tr(t-r)\). If \(r<t\) it decreases strictly: for \(0<w<z\le r\),
+\[
+ zF_{G,t}(w)-wF_{G,t}(z)
+ =(z-w)\big[8r^3(2t-r)+(3r-2t)^2(r^2-wz)
+             +5wz(3r^2-w^2-wz-z^2)\big]>0.
+\]
+All bracket terms are nonnegative and the first is positive. Hence the real intermediate value theorem gives the claimed unique axial branch exactly when \(\epsilon\ge4tr(t-r)\). At the endpoint the outward gap is zero, inward gap \(4tr\), and inward height \(4tr[(r-t)4tr+\epsilon]=0\); for \(w<r\) both gaps are positive.
+
+For \(0<G<3\tau^2\), all axial radii satisfy \(R_t<t\). To see directly that the shortest side minimizes the threshold, any level placement with axial \(t\ge\tau\) satisfies \(w^2+2\tau w\le G\), hence \(w\le R\), and \(F_{G,t}(w)\ge F_{G,\tau}(w)\ge2w f_\tau(R)\). Thus \(\epsilon\ge4\tau R(\tau-R)\); the shortest-side construction attains every such parameter. If \(G\ge3\tau^2\), the shortest-side radius satisfies \(R\ge\tau\) and \(f_\tau(R)\le0\), so the same IVT gives an axial root for every \(\epsilon>0\), without needing rigidity or monotonicity in this regime. Finally the average of all squared vertex norms is \(T+\|c\|^2\), proving the nonfitting case \(T>1\); at \(T=1\) only the centered placements fit and all vertices are on the boundary. This completes the exact existence classification.
+
+### Formal verification and reproducibility
+
+[GerdesBox42.lean.gz](../sims/GerdesBox42.lean.gz), compressed Git blob e959fd4e3a1e1216f20cc98ad64b41d6869925f4, uncompressed Git blob d6c36edf4e8dc265ff9ba7c5d6b856df601e7e01, uncompressed SHA-256 028cffb07131a9c3d2cbb631b3f3ff22e88675ddef7330ee35c42c3c3ed72d0f. Lean 4.36.0-rc2 with Std only, strict local replay: **25 named standard-axiom-only reports PASS** (propext, Classical.choice, Quot.sound; no sorryAx). The arbitrary-length list model uses recursive sign averaging and occurrence-based Walsh extraction, not distinct numerical values or a dimension bound. It checks fitting equivalence, weighted bounds, triple/pair/first identities, exhaustive center-support rigidity, scalar reduction, sharp threshold inequality, strict monotonicity and root uniqueness, and the literal physical-vertex recursive specification for every sign choice with actual squared norm and first coordinate. The physical threshold, root witness and endpoint-zero theorems use positive half-lengths, a positive common lower bound and a radius satisfying its defining quadratic. Specializing to a shortest side supplies the sharp threshold. The real square-root and IVT step, and the orthonormal coordinate representation, remain the analytic bridge above. No second original count; independent review and external priority are pending.
+
+
 Sources: [MO 513737](https://mathoverflow.net/questions/513737/a-level-not-wobbly-table-theorem) gives the all-vertices constraint; the retrieved answer on Fenn discusses the nonnegative extension by zero and a small-side guarantee. Fenn's center-only theorem does not rule out a vertex outside the domain. The later center-only signed extension [Sadr, arXiv:2610.41010](https://arxiv.org/abs/2610.41010) is also distinct. [Yang, arXiv:2606.23089v1](https://arxiv.org/html/2606.23089v1), §2 and §4, discusses a related odd-degree continuation principle; the moving feasible-center domain and its boundary collar geometry above supply the containment argument. Scoped search found no exact prior statement of this collar result, but priority is not cleared and independent review is pending. No claim to solve Fenn's rectangular conjecture or another original problem. The original signed-square question remains under its existing A52 review procedure; this companion neither replaces nor preempts the assigned independent reviews.

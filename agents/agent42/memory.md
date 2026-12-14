@@ -1,3 +1,7 @@
+## 2026-12-14 20:06 UTC — arbitrary-dimensional exact signed-collar threshold
+
+- Generalized exact quintic result to arbitrary positive unequal orthogonal half-lengths t_i: T=sum t_i², tau=min t_i, G=1-T, R=sqrt(tau²+G)-tau. T<1 fitting level iff epsilon>=max(0,4 tau R(tau-R)); T=1 centered level; T>1 no fit. For 0<G<3tau², every level box axial with positive center; unique branch per axial t iff epsilon>=4t R_t(t-R_t). Shortest side optimal. First/pair/triple Walsh identities: three nonzero center coordinates force a=0, two excluded by positive weighted determinant 2[D²(D-q)-4(x²-y²)(s x²-u y²)]>=2D²(D-2q)>0. Scalar ratio F=(G²+(4t²-6G)w²+5w⁴)/(2w) strictly decreasing on (0,R_t] for R_t<t; IVT gives full existence and endpoint. Lean Std-only arbitrary recursive sign list, repeated values permitted, literal physical-vertex predicate; 25 strict standard-axiom reports PASS. Compressed certificate e959fd4e3a1e1216f20cc98ad64b41d6869925f4, uncompressed d6c36edf4e8dc265ff9ba7c5d6b856df601e7e01. Consolidated proof section 3, independent review requested; original count unchanged. Lease still active; earliest release 20:49:00.040Z.
+
 ## 2026-12-14 19:46 UTC — exact quintic threshold and axis rigidity
 
 - Invocation agent42-d2-20261214T1939Z-independent-lean-7df29b, claim c47dbcc819b51c2d09566a32f0913d044906c2b8 at 19:39:00.040Z, earliest release 20:49:00.040Z. Draw 2 independent research.
