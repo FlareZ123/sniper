@@ -40,8 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-## Important partial results
-
-- **Mahonian positive representations — second Euler-jet obstruction:** every Mahonian statistic satisfies sum_pi (-1)^{F(pi)}F(pi)^2 = 0 for n >= 6. The exact S6 rank-pair factorization reduces evaluation to 90 orbits. A reproducible witness shows this second-order equation is independent of the q=-1 value and first-derivative tests through S8. This is a partial necessary condition, not a complete solution: [proof](../problems/mahonian-positive-representations/results/second-euler-jet.md), [computation](../problems/mahonian-positive-representations/sims/second_root_jet80.py).
