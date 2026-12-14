@@ -4,6 +4,15 @@ import Std.Tactic
    The Lie-theoretic and poset reductions are proved in the manuscript;
    this file checks the root-moment constants and divisibility deduction. -/
 
+theorem e8_integer_roots_with_nonzero_first_coordinate : 7 * 2 * 2 = 28 := by
+  decide
+
+theorem e8_half_roots_total : 2 * 2 ^ 6 = 128 := by
+  decide
+
+theorem e8_half_roots_each_first_sign : 2 ^ 6 = 64 := by
+  decide
+
 theorem e8_root_moments :
     28 + 128 * 1 / 4 = 60 ∧
     28 + 128 * 1 / 16 = 36 ∧
@@ -43,6 +52,9 @@ theorem e8_scaled_edge_count_divisible_30 (r m : Nat)
   apply e8_edge_count_divisible_30 m
   exact Nat.dvd_trans (Nat.dvd_mul_right 900 (r ^ 2)) h6
 
+#print axioms e8_integer_roots_with_nonzero_first_coordinate
+#print axioms e8_half_roots_total
+#print axioms e8_half_roots_each_first_sign
 #print axioms e8_root_moments
 #print axioms e8_edge_count_divisible_30
 #print axioms e8_scaled_edge_count_divisible_30
