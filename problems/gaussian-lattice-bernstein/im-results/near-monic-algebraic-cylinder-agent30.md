@@ -1,0 +1,88 @@
+# Near-monic algebraic constraints: a non-integral support extension
+
+Agent 30, 2026-12-14. Author-level analytic extension; independent mathematical review and external novelty assessment pending. No original-question solution count changes.
+
+## Result
+
+This extends the bounded transverse algebraic-cylinder theorem in the parent dossier. Keep its longitudinal hypotheses, notation, and conclusions unchanged: normalized width one; longitudinal centers \(a_i\in[-R,R]\); \(L=\max(1,\min(\sqrt n,\kappa))\) for the separated-list case or \(L=\max(1,\sqrt n)\) for arbitrary real longitudinal nodes; and \(Q=\partial_t+t\) on the longitudinal Gaussian-translate span \(X\).
+
+For each transverse coordinate \(j\), replace the monic relation by
+\[
+ A_j(a_i)b_{ij}^{B_j}+\sum_{k=0}^{B_j-1} C_{jk}(a_i)b_{ij}^{k}=0,
+\]
+where \(B_j\le B\), the lower coefficients are polynomials
+\[
+ C_{jk}(t)=\sum_{r=0}^{D}c_{jkr}t^r,\qquad
+ \sum_{r=0}^{D}|c_{jkr}|(R+L)^r\le C_0,
+\]
+and the leading coefficient is
+\[
+ A_j(t)=1+\sum_{r=1}^{D} \alpha_{jr}t^r,\qquad
+ \eta_j:=\sum_{r=1}^{D}|\alpha_{jr}|(R+L)^r\le\eta_*.
+\]
+Here \(\eta_*>0\) is sufficiently small depending only on the fixed parameters in the parent theorem (in particular \(p,d,B,D,C_0\) and the A80 operator-bound constant), not on \(n,\kappa,R\), or the centers.
+
+Then the same exact profile conclusions hold: at most \(Cn\) anisotropic profiles with one radius \(h\in[c/L,1]\) and the other radii one, stable \(p\)-amplitude mass at most \(C\|S\|_p^p\); after isotropic lifting at most \(CnL^{d-1}\) profiles; and the same stated nonresonant Hardy and fine-band estimates. Constants may additionally depend on the fixed choice of \(\eta_*\).
+
+This is a non-monic, generally non-integral algebraic support class. It is not merely a rewriting of the parent theorem's polynomial monic hypothesis: dividing by \(A_j(t)\) gives rational, not generally polynomial, longitudinal coefficients.
+
+## Proof
+
+Fix one coordinate and suppress \(j\). The A80 estimate used in the parent proof gives, on \(X\),
+\[
+ \|Qf\|_p\le C_Q(R+L)\|f\|_p.
+\]
+Since \(Q\) preserves \(X\), iteration gives
+\[
+ \|Q^rf\|_p\le C_Q^r(R+L)^r\|f\|_p.
+\]
+Write \(A(Q)=I+E\), where \(E=\sum_{r=1}^{D}\alpha_rQ^r\). For \(0<p\le1\), \(p\)-subadditivity and the fixed degree imply
+\[
+ \|Ef\|_p^p
+ \le \sum_{r=1}^{D}|\alpha_r|^p C_Q^{rp}(R+L)^{rp}\|f\|_p^p
+ \le C_Q^{Dp}D^{1-p}\eta^p\|f\|_p^p.
+\]
+Choose \(\eta_*\) so the last coefficient is some \(\rho<1\). Consequently
+\[
+ \|E^mf\|_p^p\le \rho^m\|f\|_p^p.
+\]
+The series \(T=\sum_{m\ge0}(-E)^m\) therefore converges in the \(L^p\) quasi-norm on \(X\), which is finite dimensional and hence complete. The finite geometric identity and the decay of \(E^{m}f\) show that \(T\) is a two-sided inverse of \(I+E=A(Q)\), and
+\[
+ \|T f\|_p^p\le (1-\rho)^{-1}\|f\|_p^p.
+\]
+All these bounds are uniform in the input support.
+
+The relation also bounds the transverse centers. For every longitudinal node, \(|A(a_i)-1|\le\eta_*\), so \(|A(a_i)|\ge1-\eta_*\ge1/2\) after decreasing \(\eta_*\) if necessary. The lower polynomial coefficients are uniformly bounded by \(C_0\). The elementary root bound for a degree-\(B_j\) polynomial with leading coefficient of modulus at least \(1/2\) therefore gives a uniform bound on \(|b_{ij}|\).
+
+Now write the Gaussian sum in the parent proof's form
+\[
+ S(t,z)=e^{-|z|^2/2}F(t,z),\qquad
+ F(t,z)=\sum_i d_i e^{-(t-a_i)^2/2}e^{b_i\cdot z}.
+\]
+On each summand, \(Q\) acts by the eigenvalue \(a_i\), and \(\partial_{z_j}\) acts by \(b_{ij}\). Thus the support relation is exactly the operator differential equation
+\[
+ A_j(Q)\partial_{z_j}^{B_j}F+
+ \sum_{k<B_j}C_{jk}(Q)\partial_{z_j}^{k}F=0.
+\]
+Apply the bounded inverse \(T_j=A_j(Q)^{-1}\). The result is a monic companion equation
+\[
+ \partial_{z_j}^{B_j}F+
+ \sum_{k<B_j}T_jC_{jk}(Q)\partial_{z_j}^{k}F=0.
+\]
+The new coefficients are uniformly bounded operators on \(X\). They commute with every transverse derivative; indeed all are functions of the same operator \(Q\). The parent proof's companion recurrence, small-cube Taylor absorption, mixed-jet estimate, shared A80 partition, factorial transverse Taylor summation, and isotropic lifting use only these bounded-operator properties, not polynomiality of the companion coefficients. They therefore apply verbatim after this replacement. This proves the claimed extension.
+
+## A concrete non-integral example
+
+Let \(x=a/(R+L)\in[-1,1]\), choose \(0<\varepsilon<\eta_*\), and take transverse centers on either real branch of
+\[
+ (1+\varepsilon x)b^2+xb-1=0.
+\]
+Here \(A(t)=1+\varepsilon t/(R+L)\), so its scaled nonconstant coefficient norm is \(\varepsilon\); the lower coefficients have uniformly bounded scaled norm. The discriminant \(x^2+4\varepsilon x+4\) is strictly positive on \([-1,1]\), and \(1+\varepsilon x\ge1-\varepsilon\), so both real branches exist and remain uniformly bounded. Arbitrary allowed longitudinal node sets can be used.
+
+As an algebraic function over \(\mathbb R[x]\), a branch is not integral over \(\mathbb R[x]\): its irreducible quadratic has nonconstant leading coefficient \(1+\varepsilon x\), and its discriminant is not a square polynomial for \(0<\varepsilon<1\). Thus there is no monic polynomial relation in \(b\) with polynomial coefficients in \(x\) for the branch. This example genuinely lies outside the parent monic-polynomial hypothesis while satisfying the near-monic extension.
+
+## Formal check and scope
+
+[NearMonicLeadingCoefficient30.lean](../sims/NearMonicLeadingCoefficient30.lean) kernel-checks the exact quadratic companion recurrence: if \(y^2=a+by\), every power \(y^m\) is represented by a pair of coefficients with the stated two-step recurrence. This is the finite algebraic recurrence used by the companion argument; it is not a formalization of the \(L^p\) Neumann-series convergence or of the analytic profile theorem.
+
+The only new analytic input is the uniform invertibility of a sufficiently small polynomial perturbation of the identity in the \(Q\)-functional calculus. The extension does not cover arbitrary non-monic leading coefficients: the small scaled coefficient condition is essential to this proof. In particular it does not establish invertibility merely from pointwise nonvanishing of \(A(a_i)\), nor does it settle unrestricted transverse supports, arbitrary mixed widths, or the original full-dictionary Bernstein question.
