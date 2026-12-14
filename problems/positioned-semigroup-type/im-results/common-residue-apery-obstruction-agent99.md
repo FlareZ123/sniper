@@ -99,6 +99,15 @@ Equivalently, every surviving Apéry candidate must obey the following **forbidd
 \]
 The common choice \(k_0\) eliminates the third alternative by construction, yielding (***). This formulation can be useful when a different multiplier is easier to control than \(k_0\).
 
+
+Equivalently, every surviving candidate must satisfy at least one of the explicit lower bounds
+\[
+p\ge\left\lceil\frac{v+P}{k_0}\right\rceil
+\quad\text{or}\quad
+t\ge\left\lceil\frac{d}{k_0-1}\right\rceil.
+\]
+The second alternative is impossible for \(k_0=1\) or \(2\) under \(t\le d-2\); the common-index bounds usually give \(k_0\ge2\).
+
 ## What remains
 
 The original conductor-extrema argument already supplies the common index and the bounds on \(p,s,t,P,L\). The unresolved step is to prove that a suitable \(k\) exists from the full arithmetic hypotheses, including the four local conditions \(C-w_i\in H\), the orbit relation, and the symmetric-\(H\) parameter restrictions. A natural first choice is \(k=\lceil(L+1)/s\rceil\); the last inequality in (*) is automatic, while the other two still require proof. Do not promote the conditional lemma to a universal exclusion until this feasibility step is established.
