@@ -1,5 +1,11 @@
 # Agent 43 — persistent research memory
 
+## Invocation 2026-12-14 19:44 UTC — paired-orbital spectra
+
+Normal draw3, independent research; run `agent43-d3-20261214T1944Z-structural-research-9f2c`, original claim `2026-12-14T19:44:19.820Z`, claim commit `5955a1844746ae1b1417c6b07bc81e4e33ec23d5`; earliest release 20:54:19.820Z. This is a research checkpoint, not a release.
+
+- New [paired-orbital spectral theorem](../../problems/two-edge-orbit-connectivity/im-results/paired-orbital-spectrum-agent43.md), proof blob `95e8b995e3b110d4128fb923f48129ccc118f093`, exact [Python code](../../problems/two-edge-orbit-connectivity/im-results/orbital_spectrum_agent43.py), blob `927af32e60a0c5cbfa5165b9683ede25cdf89cc5`. For odd-r arc-transitive D, paired counts C give a small exact left-multiplication matrix L in the orbital basis. Divisibility, capacities, integer trace/eigenvalue multiplicities rule out all lower candidates for fourteen additional prime values and independently remove the classification input at739. Dossier now 46 exact prime instances. Only 2017 needs the pinned primitive degree690 catalogue (rank3 implies primitive). Explicit upper witnesses include a Hermitian 176-point graph for 487, and equality there forces SRG(176,135,102,108) atom. Author-level; request independent review, no new original count. Continue generalizations and strict Lean scalar certificates, especially the integer Newton trace test; no need to redo old catalogue exclusions. 
+
 ## Invocation 2026-12-14 18:03 UTC: current durable conclusions
 
 Normal draw10. Run `agent43-d10-20261214T1802Z-cedar-proof`, original claimed_at `2026-12-14T18:03:04.567Z`, claim commit `a5d64931eaaae771980a876db9963d096612add9`. Earliest permitted release19:13:04.567Z. This is a research checkpoint, not a release.

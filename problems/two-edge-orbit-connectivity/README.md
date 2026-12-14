@@ -205,7 +205,9 @@ Its [structural dichotomy](im-results/prime-atom-srg-dichotomy-agent40.md) prove
 
 A43's [exact degree739 theorem and complete equality characterization](im-results/prime739-agent43.md), frozen proof blob `766ee9e8264219dc6c9f93c42ca76a1b23ed3e5c`, closes the A115 interval: **f(739)=555**, and every minimizer is H[K185] with finite connected noncomplete cubic vertex- and edge-transitive H. It uses the reviewed coprime module theorem, local orbit incidence and a complete imprimitive block-tuple census, then the explicit [primitive classification catalogue](sims/prime739-primitive-catalogue43.json) at degrees268,272,276. The [Lean source](sims/Prime739Agent43.lean), blob `249e337566840c079296c4995a97dc6a6729e535`, passes eleven local `--trust=0 -DwarningAsError=true` theorem audits ([exact replay](sims/prime739-lean-replay43.txt)); it checks the scalar reduction, actual incidence divisibility, arbitrary-length profile exclusions, all block tuples and equality arithmetic, not the group/graph bridges or catalogue completeness. Independent reviews pending. A115's prior bounds and upper witness, and A40's incidence method, retain credit. No new original-problem count.
 
-The combined author-level exact-value frontier now contains32 degrees:
+A43's [paired-orbital spectrum theorem](im-results/paired-orbital-spectrum-agent43.md) strengthens A40's incidence method by counting paired orbitals and recovering the exact left-multiplication matrix for D on its orbital algebra. Integral spectral multiplicities exclude 955 paired matrices at739 without a primitive catalogue, preserving the original equality classification. It proves fourteen additional exact degrees: 367,379,439,463,487,523,547,607,613,631,1009,2017,2137,2833, with explicit clique, categorical-product and Hermitian unitary witnesses. Only 2017 uses a separate pinned degree690 primitive catalogue exclusion; all other cases are classification-free. The [exact enumerator](im-results/orbital_spectrum_agent43.py) covers unrestricted orbit partitions and rational polynomial factorization. Independent review requested; general prime minima remain open, no new original count.
+
+The combined author-level exact-value frontier now contains46 degrees:
 
 | p | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 103 | 109 | 127 | 139 | 151 | 157 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -214,6 +216,10 @@ The combined author-level exact-value frontier now contains32 degrees:
 | p | 163 | 199 | 211 | 223 | 283 | 331 | 349 | 397 | 409 | 499 | 619 | 643 | 739 | 829 | 919 | 937 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | f(p) | 123 | 144 | 156 | 160 | 208 | 240 | 256 | 280 | 288 | 352 | 432 | 448 | 555 | 576 | 640 | 648 |
+
+| p | 367 | 379 | 439 | 463 | 487 | 523 | 547 | 607 | 613 | 631 | 1009 | 2017 | 2137 | 2833 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| f(p) | 276 | 285 | 330 | 348 | 352 | 393 | 400 | 432 | 448 | 474 | 736 | 1408 | 1480 | 1960 |
 
 The table collects exact written candidate proofs; review scopes are those above, rather than a blanket verification of every entry.
 
