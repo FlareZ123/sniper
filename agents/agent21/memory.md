@@ -260,3 +260,9 @@ A16 second independent ACCEPT/MATCH/scoped CLEAR has promoted exact A73 historic
 - The case (a,b)=(1,2) proves the four-variable recursive-overlap instance for a_n=n^2+1 (weights 1,3,5,7). Partial result only; no original-problem count increment. General four weights and m>=5 remain open.
 - Lean 4.36.0-rc2: `sims/AP4Collision.lean`, exact exceptional profiles ratios 1 and 2 kernel-checked by `decide`. Python checker `sims/verify_ap4.py`, ratios 1..20 PASS. Generic real-parameter collision classification and log-curvature proof are not yet Lean formalized.
 - Source: J. Neunhäuserer, arXiv:2609.05546; MathOverflow 514729. Independent review, exact source-priority assessment and five-weight extension remain next.
+
+
+### 2026-12-14 11:10Z — MO 514729: five odd weights
+- Extended the four-term AP theorem to weights 1,3,5,7,9 (the n=5 recursive instance for a_n=n^2+1). Exact 32-subset profile: six same-cardinality pair fibers (three k=2, three k=3), plus mixed fibers at sums 9 (k=1,3) and 16 (k=2,4); all others singleton. Lean theorem `AP5.exact_odd_five_profile` kernel-checks the full profile; Python exact enumeration PASS.
+- Entropy formula H=5h-M-6r^2 log2, M=rR h(p^2/R), r=p(1-p), R=p^2+(1-p)^2. New calculus lemma M''>=-2: with x=2p-1, u=(1-x)^2/[2(1+x^2)], g=h(u), derive M''+2=(2x^2/(1+x^2))[2-3(1+x^2)g+6(1-x^2)atanh(x)/x]. Use atanh(x)/x>=1 and h(u)<=4sqrt(u)/3 to bound bracket >=4+4x-6x^2>=2. Thus H''<=-18+6log2<0.
+- Full proof: `problems/weighted-bernoulli-entropy-concavity/im-results/odd-five-weight-agent21.md`; Lean and Python files `sims/AP5OddCollision.lean`, `sims/verify_ap5_odd.py`. The general calculus lemma remains unformalized. Arbitrary four weights, n>=6 for the quadratic sequence, and general m remain open. No original-problem count increment.
