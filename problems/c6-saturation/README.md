@@ -48,6 +48,9 @@ The original independent n=9–12 results remain:
 
 Reproduction: [new C++ enumeration](sims/C6TreeAugment8.cpp), [literal upper-witness checker](sims/verify_small_witnesses8.py), [original self-contained generator](sims/exhaustive_n9_m11.py), [original NetworkX replay](sims/independent_networkx_n9_m11.py), [original Lean arithmetic](sims/C6SatN9Arithmetic.lean). Full exact ledger is in the new proof.
 
+
+**[A110 principal two-far exclusion](im-results/principal-two-far-agent110.md):** for a principal exceptional component with f<=2, d(P*)>=4, without assuming bipartiteness. The cyclic equality f=2,rho=1,d=3 is excluded in both placements R=1 (all zero tree connectors) and R=0 (one cyclic equality connector). Exact bounded charged-piece construction and relaxed five-path masks include all possible old-to-old neutral links and new-center hub detours: 547,400 incidence-placement bases and 5,061 connector-cycle bases, zero pass. [Python checker](sims/principal_incidence110.py) and [eight strict Lean arithmetic lemmas](sims/PrincipalCharge110.lean). This removes the entire principal bipartite branch; the principal residual needs f>=3 and nonbipartiteness. Author-level structural/computational proof, independent review pending. Peripheral residuals remain separate.
+
 ## Remaining obligations
 
 - Order-nine independent review gate is complete; independently audit the extensions.
