@@ -90,3 +90,68 @@ if(strict!==36||equal!==13||checks!==6615||knownCuts.length!==23)
 console.log(JSON.stringify({status:"PASS",treeLeaves:49,strictLeaves:36,
   equalityLeaves:13,coefficientChecks:checks,variables:vars.length,
   knownAdmissibleCuts:knownCuts.length}));
+
+
+/* The thirteen non-strict leaves require Agent57's exact additional duals.
+ * An equality leaf has 5M=2N; original positive rows and positive residual
+ * coefficients vanish, so dual equalities are legitimate over arbitrary reals.
+ */
+const dualFile=new URL("./cheeger-equality-duals-agent57.json",import.meta.url);
+const duals=JSON.parse(fs.readFileSync(dualFile,"utf8"));
+const survivors=[];
+for(let id=0;id<49;id++)
+  if(5*certs[id].bound===4*certs[id].den)survivors.push(id);
+let dualCerts=0,dualChecks=0,empty=0,divisible=0;
+for(const [id,type,left,right] of duals){
+  const c=certs[id],path=paths[id];
+  if(!survivors.includes(id))throw Error("Non-equality dual at leaf "+id);
+  if(c.terms.some(t=>t.weight===0))throw Error("Zero-weight original row at leaf "+id);
+  if(type==="empty")empty++;else if(type==="divisible")divisible++;
+  else throw Error("Unknown dual objective");
+  const residual=vars.map(v=>{
+    const lhs=2*c.den*M(v)-c.bound*N(v);
+    let rhs=-2*c.z.reduce((s,z,i)=>s+z*tightRow(i,v),0);
+    for(const t of c.terms)rhs+=t.weight*row(t.kind,t.cut,v);
+    return lhs-rhs;
+  });
+  for(const [which,dual] of [left,right].entries()){
+    if(!dual)continue;
+    dualCerts++;
+    const [D,A,E]=dual;
+    if(!(D>0))throw Error("Nonpositive dual denominator at "+id);
+    for(const [kind,cut,weight] of A){
+      if(!(weight>0&&kind>=0&&kind<3&&cut>0&&cut<FULL&&
+         (known(cut)||path.some(p=>(p&cut)===cut))))
+        throw Error("Unjustified dual row at leaf "+id+" cut "+cut);
+    }
+    for(const [j] of E)
+      if(!(j>=0&&j<=c.terms.length+4))
+        throw Error("Dual references nonexistent equality at leaf "+id);
+    for(let k=0;k<vars.length;k++){
+      if(residual[k]!==0)continue;
+      const v=vars[k];
+      const sizeOne=Number(v.type==="size"&&v.a===1);
+      const H=type==="empty"?-N(v):
+          which===0?15*sizeOne-2*N(v):2*N(v)-15*sizeOne;
+      let rhs=0;
+      for(const [kind,cut,weight] of A)rhs+=weight*row(kind,cut,v);
+      for(const [j,weight] of E){
+        if(j<4)rhs+=weight*tightRow(j,v);
+        else if(j===c.terms.length+4)rhs+=weight*(5*M(v)-2*N(v));
+        else{
+          const tm=c.terms[j-4];
+          rhs+=weight*row(tm.kind,tm.cut,v);
+        }
+      }
+      if(D*H<rhs)throw Error("Incorrect dual at leaf "+id+
+        " direction "+which+" coordinate "+k);
+      dualChecks++;
+    }
+  }
+}
+if(dualCerts!==17||dualChecks!==938||survivors.length!==13||
+   empty!==9||divisible!==4)
+  throw Error("Exact dual census mismatch");
+console.log(JSON.stringify({status:"PASS",additionalDuals:dualCerts,
+  additionalChecks:dualChecks,emptyEliminations:empty,
+  divisibleSurvivors:divisible,survivingLeaves:[41,44,46,48]}));
