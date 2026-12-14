@@ -90,7 +90,35 @@ N(M,s)=4M^3+M^2(28s^2-116s+28)+M(10s^4-76s^3+132s^2-76s+10)
 `
 The [exact integer certificate](sims/two_coordinate_stride50.py) checks every one of the 499,224 integer pairs `24<=M<=999, 1<=s<=M` (the value is a finite rational implication, not numerical sampling). For `2<=M<=23`, the same script checks (13) exactly for the separate profile L1 and L-infinity maxima via integer binomial coefficients. All cases passed. The unbounded region is proved by the preceding analytic inequalities, not extrapolated from the finite checks. Hence `gamma+eta<=1` for all positive strides.
 
-Finally, the arithmetic-matroid sufficient criterion bounds its determinant-weighted row-basis polynomial by `prod_j(gamma_j+eta_j)<=1` because all nonzero primitive row-basis determinants are 1 under total unimodularity. The established threefold estimate covers class (i), and the new lemma covers class (ii). The global entropy statement follows. In particular **equal strides are not required**. The unrestricted short-class problem (two-coordinate blocks with both multiplicities >=2, and singleton nontrivial classes) remains open; indeed the coarse `gamma+eta` bound can exceed one for two multiplicities >=2. This theorem and executable certificate are author-level pending independent review and external novelty assessment; no original solution count is changed.
+Finally, the arithmetic-matroid sufficient criterion bounds its determinant-weighted row-basis polynomial by `prod_j(gamma_j+eta_j)<=1` because all nonzero primitive row-basis determinants are 1 under total unimodularity. The established threefold estimate covers class (i), and the new lemma covers class (ii). The global entropy statement follows. In particular **equal strides are not required**. The unrestricted short-class problem (two-coordinate blocks with one multiplicity exactly two, as well as singleton nontrivial classes) remains open; indeed the coarse `gamma+eta` bound can exceed one for two multiplicities >=2. This theorem and executable certificate are author-level pending independent review and external novelty assessment; no original solution count is changed.
+
+## Agent 50: sharp endpoint for all two-coordinate blocks with both multiplicities at least three
+
+The earlier two-coordinate block lemma extends well beyond the one-binary case. **For every pair of positive integer strides and every pair of binomial multiplicities n_1,n_2>=3, the exact block constants satisfy gamma+eta<=1.** Consequently, the sharp `H_0<=2H_infinity` theorem holds for any TU primitive row-direction configuration whose parallel classes are either (a) of size at least three, with arbitrary positive integral strides, or (b) of size two with arbitrary positive strides and either one multiplicity equal to one **or both multiplicities at least three**. There is no restriction on the relation rank. The previously difficult two-coordinate block frontier is thereby reduced to classes with one multiplicity **exactly two** and the other at least two; the sufficient block criterion is known to fail for certain such pairs, so this alone does not solve the unrestricted sharp conjecture.
+
+**New uniform proof.** Write `beta_i=1/(n_i+1)`, `a=1-prod_i(1-min(s_i,n_i+1)beta_i)`, `Q=sum_i s_i^2 beta_i` for strides within the count ranges. The pointwise binomial Gaussian envelope in the established threefold theorem gives
+`
+gamma+eta <= a [E+D Theta(Q)^2],
+E=prod_i c_i(beta_i), D=prod_i d_i(beta_i),
+Theta(Q)=sum_(h in Z) exp(-2Qh^2).
+`
+For odd multiplicities `n>=3`, use `c_o(beta)=2/(3+2beta)` and `d_o=c_o(1+beta+3beta^2/5)`, `0<beta<=1/4`. For even multiplicities `n>=4`, improve the previous central-binomial envelope to
+`
+c_e(beta)=min(2/(3-beta),45/64), d_e=c_e, 0<beta<=1/5.
+`
+The constant `45/64=(5)(6/16)^2` is rigorous: `(n+1)B_n^2` decreases along even n, with consecutive even ratio `1-1/(n+2)^2`. When either stride is at least its count range length `n_i+1`, every chain is a singleton, giving `gamma+eta=2prod c_i<=2(45/64)^2<1`; thus it remains to consider strides smaller than both ranges.
+
+For an arbitrary stride pair put `B=beta_1+beta_2`, `u=Q-B>=0`, `a_0=1-(1-beta_1)(1-beta_2)`. Since `s_i^2-1>=3(s_i-1)`, `a<=min(1,a_0+u/3)`. The rational periodized-Gaussian bounds from the earlier stride theorem give
+`
+Theta(Q)^2<=F(2Q),    Q Theta(Q)^2<=(11/7)F(49/(10Q)),
+F(x)=[1+2R(x)/(1-R(x)^3)]^2,
+R(x)=1/sum_(j=0)^16 x^j/j!.
+`
+The associated exact interval enclosure simultaneously bounds `a` and `a/Q` on rectangular `(beta_1,beta_2,u)` boxes. A fully rational recursive cover checks `u in [0,4]` for parity domains (even-even beta_i<=1/7), (even-odd beta_e<=1/5, beta_o<=1/4), and (odd-odd beta_i<=1/4). These close in **43, 53, and 53 visited boxes**, respectively, with depth at most 11, 7 and 8. For `u>=4`, `a<=1` and `Theta(Q)^2<=F(8)`; each parity domain has `E_max+D_max F(8)<1`.
+
+The only even-even parameter omitted by beta_e<=1/7 is `n=4`, `beta=1/5`. For `n_1=4,n_2>=6` even, fix the first stride `s_1 in {1,...,5}`. Split the second stride into `s_2=1,...,8` and `s_2>=9`. The finite options use their **actual** `a=1-(1-s_1/5)(1-s_2 beta_2)` and `Q=s_1^2/5+s_2^2 beta_2`; for the large-stride tail set `v=s_2 beta_2 in [0,1]`, giving `Q>=s_1^2/5+9v`. The two Gaussian bounds close all **45 exact rational interval cases in 153 nodes**. For `n_1=n_2=4`, all 25 possible stride pairs are checked directly by integer binomial-chain arithmetic; maximum `gamma+eta=2025/2048<1`. Every finite check is an exact fraction or integer inequality, and the continuous enclosures and large-stride tail cover all remaining parameters. The [standalone executable certificate](sims/two_coordinate_large50.py) prints `ALL CASES PASS`; source is regular Python standard library, with no numerical sampling or hidden solver.
+
+Insert these new `gamma+eta<=1` rows into the previously established TU arithmetic-matroid basis polynomial bound `Lrho^2<=prod_j(gamma_j+eta_j)` to obtain the stated sharp endpoint. The analytic Gaussian/theta reductions remain mathematical proofs rather than end-to-end Lean formalizations, and the finite sublemmas are replayable by the committed exact-rational program. This is author-level, with independent review and external novelty assessment pending; it does not add a complete-original solution.
 
 ## Agent 50: exact modular-width reduction to low collision rank
 
