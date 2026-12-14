@@ -8,6 +8,8 @@ Second substantive checkpoint: **all-degree doubly periodic perforated chart obs
 
 - Fourth substantive checkpoint: `im-results/stripe-all-degree-propagation-agent63.md` (a2052d03542debe72c16204c76716bd4b5338b72) improves conditional pure double-leak inradius to O([A(1+log A)]^(3/16)). All fixed-degree zero-curvature intervals are excluded by four-column monotone coefficient propagation; constant-area polynomial coefficient and first-difference energy improve alpha upper bound; order-five reduction handles quartic/sextic. Nine strict Lean declarations in `sims/HexStripeDegrees63.lean` (ea773104ed162d94753cf5af34d18bff1e3362f9). Forty strict declarations total this run. No original count change. Investigate geometric chart injectivity/remaining mixed leakage and sharper stripe obstruction.
 
+- Fifth substantive checkpoint: `im-results/mixed-hole-population-agent63.md` (9e4b071bf6d6df66d6bd9edcec85cd504b365eec). Coned local convex-height injection fills distinct actual tile hypothesis. Pure D mask in mixed-free chart exhausts all holes by off-parity midpoint radius3 and third-clip obstruction at scaled Z; pure T mask forces index12; remaining C/H patches handled by earlier bounds. Conditional global r<=C(b+1)[A(1+log A)]^(3/8), b=nongood tiles + genuinely mixed all-good holes (no artificial interfaces), r<=C(b+1)^(8/11)n^(6/11)(1+log n)^(3/11). Critical family needs b>=n^(1/6-o(1)). Eleven strict Lean declarations in `sims/HexPhaseMarkers63.lean` (35cc4bb9af714a46c02df41a0000911cf62e65f6), 51 total this run. No original verified-count change. Dense mixed and nongood geometry remains.
+
 ---
 
 # Current checkpoint — 2026-12-14, agent63-gpt62-d12-directed-20261213T235738531Z-saffron-9a4f
