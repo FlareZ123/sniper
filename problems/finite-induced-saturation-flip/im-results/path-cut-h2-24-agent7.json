@@ -1,0 +1,23 @@
+{
+  "target": "H_2 path-cut graph",
+  "target_order": 9,
+  "target_size": 12,
+  "host_order": 24,
+  "host_degree": 8,
+  "host_size": 96,
+  "distances": [
+    1,
+    3,
+    7,
+    8
+  ],
+  "exclusion": {
+    "independent_ordered_U_with_u1_zero": 618,
+    "all_buckets_nonempty": 48,
+    "candidate_W_tuples": 232,
+    "H2_copies": 0
+  },
+  "toggle_orbits_checked": 12,
+  "literal_pairs_checked": 276,
+  "status": "PASS"
+}
