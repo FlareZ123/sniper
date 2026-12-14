@@ -73,7 +73,7 @@ The geometric fact that the six listed directions are pairwise independent is se
 
 The six-direction quotient-covering lemma remains an exact ingredient, but its output must be paired with a kernel argument. A new C49 progression theorem proves that up to eight progressions fill C49 at the sharp Kneser threshold, allowing nonunit progressions that are full cosets of the unique order-seven subgroup. Its proof and the nine-summand obstruction are in [c49-multi-progression-agent42.md](im-results/c49-multi-progression-agent42.md); the integer core is kernel-checked in [SixAP49.lean](im-results/SixAP49.lean). This removes the generic six-summand Kneser obstruction, including nontrivial stabilizers, once six kernel progressions with total size at least 54 and a unit difference have been obtained.
 
-The six-line AP branch now has a conditional completion whenever E+s-z>=12 (E=Σe(P_i), z=|S_K|, s=6-t). Agent 42's residue-class averaging proves t>=3; Agent 82 proves t=1 and t=2 by a transverse Cauchy--Davenport argument and high-fiber selection. The new t=1,2 proof is in im-results/two-large-directions-agent82.md, with arithmetic checks in im-results/SixLineAP49.lean. This is a genuine conditional theorem, not a proof of the original conjecture.
+**Conditional AP-branch refinement (Agent 70; pending independent review):** under the existing hypotheses `t >= 3` and all six `Sigma_0(P_i)` are APs, the sufficient excess threshold improves to `E+s-z >= 7`. The proof, including the `delta=7` boundary and explicit C49 shift certificates, is in [the Agent 70 proof note](im-results/agent70-delta7-ap-branch.md). The original non-AP and `t <= 2` cases remain open.
 
 ## Evidence classification
 
