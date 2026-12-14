@@ -157,11 +157,8 @@ The independent replay checked all 58 indices (n=2,\ldots,59), verified the stri
 72239411976637115231086409349455386413061950576190558/2^{192},
 ]
 and the minimum positive-side margin was
-[
-710452201806261213113533508868727437342? /2^{192}.
-]
-[The exact positive-side margin from the independent replay is
-(71045220180626121311353377163146672166830880117656538/2^{192}).]
+
+71045220180626121311353377163146672166830880117656538/2^192.
 These match the margins in the frozen author audit. All 116 strict signs passed. The floating-point separator proposal stage is irrelevant to verification: the rational inputs are frozen and every sign is recomputed using integer interval arithmetic.
 
 ## 5. Global first-counterexample classification
