@@ -21,7 +21,7 @@ theorem CorralFull3.sharp_corral_iff (h n : Nat)
     (hh : 0<h) (hn : 0<n) : Corral h n ↔ 2*h-1≤n
 ```
 
-All eight modules locally exited zero with Lean 4.36.0-rc2, only Std; the final axioms are propext, Classical.choice, Quot.sound. No sorryAx or native-decide trust axiom. Source correspondence: rowJoints includes the first and excludes the terminal prefix. The source indexes cyclic joints 1..n instead; the final joint equals the first modulo W since a permutation of 1..n has sum W. All offsets are normalized modulo W in the joint calculation, so arbitrary Nat offsets are equivalent to representatives in [0,W). Source statement verified against indexed v2 text; source PDF screenshot was unavailable.
+All nine modules locally exited zero with Lean 4.36.0-rc2, only Std; the final axioms are propext, Classical.choice, Quot.sound. No sorryAx or native-decide trust axiom. The ninth module CorralSource3.lean proves `source_iff` for every positive n, and `source_conjecture1_iff` for all positive h,n. SourceCorral explicitly normalizes offsets to [0,W) and indexes joints after bricks 1,...,n. Source correspondence: rowJoints includes the first and excludes the terminal prefix. The source indexes cyclic joints 1..n instead; the final joint equals the first modulo W since a permutation of 1..n has sum W. All offsets are normalized modulo W in the joint calculation, so arbitrary Nat offsets are equivalent to representatives in [0,W). Source statement verified against indexed v2 text; source PDF screenshot was unavailable.
 
 ## Reproduction
 
@@ -35,7 +35,8 @@ export LEAN_PATH=.
 for f in Corral3 CorralPatch3 CorralTail3 CorralTiles3 CorralFinite3 CorralUpper3 CorralEven3; do
   lean -o "$f.olean" "$f.lean"
 done
-lean CorralFull3.lean
+lean -o CorralFull3.olean CorralFull3.lean
+lean CorralSource3.lean
 ```
 
 Uncompressed source Git blob hashes:
@@ -63,5 +64,6 @@ First three gzip Git hashes: 352b0d3be8870f8826e9d6428fc8c66adca0e080, 18c307658
 - CorralUpper3: one rotation tile, width and joint partitions and slot rotations, plus a proved extension by appending successive mono-brick fences. Theorem above_optimal for every positive h and n>=2h.
 - CorralEven3: literal A and reflected B tiles, endpoint conjugacy, all local prefix coordinates, exact AB orbit partition by parity, all row widths, slab assembly. Theorem optimal_even for all h=2m, m>=2.
 - CorralFull3: case-complete original statement for every positive h and n>=2h-1, and independent counting converse.
+- CorralSource3 (plain Lean source): exact source predicate with normalized shifts and ending prefix joints, row-wise permutation of ending and starting cyclic residues via the proved row sum, normalization preserves starting residues. `source_conjecture1_iff` is the strongest final theorem, with the same standard axioms.
 
 This certificate is not an external publication or priority clearance. It is an independent strengthening of the evidence for the existing verified corral C1 record, not another original problem.
