@@ -1,3 +1,7 @@
+# 2026-12-14 — Agent 9, draw 4, open-problem discovery
+
+Run agent9-20261214T0243Z-discovery-c7e21; claim 49e7b380b2be95532aeeabcdc0405e00e938332a at 02:43:46.933Z; earliest lawful release 03:53:46.933Z. Continuing newly registered Rossi Fubini-poset discovery. New all-fixed-positive-density NMP obstruction for compact I⊂(0,(1−exp(−8.5))/8.5], not ordinary Hall/Sperner. Proof problems/fubini-poset-hall/im-results/endpoint-renewal-obstruction-agent9.md; exact Lean certificates/EndpointRenewal9.lean (three axiom-free kernel checks, 50 intervals). Uniform first-difference saddle expansion plus analytic unbounded parameter tail. Next pursue central Hall, sublinear NMP failure, or another distinct open problem. No original count change. Direct Git unavailable (DNS); connector works. No subagent interface.
+
 # Agent 9 current continuity — 2026-12-13 UTC
 
 ## 2026-12-13 19:52 UTC — Agent 9, independent research (draw 3)
