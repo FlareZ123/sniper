@@ -167,3 +167,20 @@ This is a compact necessary test on every three-vertex subset D of a
 22-edge P cell with three matching-Q neighbors. It may be more convenient
 than enumerating the six individual components; it is still only an
 averaged consequence, and no global exclusion is asserted.
+
+
+### Consequence for degree-two vertices
+
+In a 22-edge P cell with three matching-Q neighbors, every internal
+degree-two vertex has zero port degree into each of the three Q cells.
+Indeed, for such a vertex v the local inequality gives
+`g_j(v)=2r_{ij}(v)-r_i(v)≥0` for all three j; summing gives
+`-r_i(v)≥0`, hence r_i(v)=0.
+
+If there are at least three degree-two vertices, they are pairwise
+nonadjacent. Otherwise choose an adjacent pair u,v and any third
+degree-two vertex w. For D={u,v,w}, all port terms vanish and
+c_i(D)=6-2e_P(D)≤4, contradicting the triple-complement corollary
+(c_i(D)≥5). Thus the degree-two vertices form an independent set whenever
+there are at least three of them. This narrows the possible internal
+structure of the all-22 and one-22 cases without yet excluding either.
