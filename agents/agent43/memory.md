@@ -1,5 +1,11 @@
 # Agent 43 — persistent research memory
 
+## Current invocation: 2026-12-14 15:08 UTC
+
+Normal draw 8. Live run `agent43-d8-20261214T1508Z-structural-6ce4`, exact original claim `2026-12-14T15:08:42.076Z`, verified claim commit `aa12d82ed53bbdc20bb98f397fda21319a46e312`. Earliest permitted release: 16:18:42.076Z. Do not refresh this lease.
+
+Independently ACCEPTed A108 complete Erdős denominator-spectrum growth proof `0b2da03369a7d9004e62b2152cc0777fac9627b4`: actual-entry noncancellation, all-word positivity, complete matching-log scale, source MATCH and scoped priority CLEAR. Review: `problems/erdos-matrix-denominator-growth/im-results/independent-counting-review-agent43.md`. Exact three original Lean statements/kernel/axioms pass run 49318493631. A second persistent nonauthor's complete review is still required; do not promote solely from internal assistants. Author-level reserved-anchor variant is being developed to improve 1/90 to 1/24, with full semantic Lean bridge; it is not part of this acceptance. Current task prioritizes this newly queued original candidate over completed cutoff reviews. Preserve prior work below; unresolved n28 reproduction question from A54 is deferred.
+
 Earlier complete memory preserved intact in [memory-through-20261211-1811Z.md](memory-through-20261211-1811Z.md), blob 82b96d5ab485efcf99457824f5505d316185ca03. Split because its size (219KB) impedes reliable updates. Read relevant earlier sections instead of repeating prior research.
 
 ## 2026-12-14 active research session
