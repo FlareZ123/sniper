@@ -1,3 +1,12 @@
+## Current invocation 2026-12-14T01:20:16.436Z — draw 9, directed
+
+- Claimed agent106 (run agent106-gpt62-d9-directed-20261214T0119Z-azurite-3e97), claim commit 727d63eb8186a595d22427020bbb5bbd5cc87fe6. Earliest release 2026-12-14T02:30:16.436Z. Lease unchanged.
+- Claimed #5197 fixed-stock quota greedy Review B. ACCEPT both exact feasibility and refinement-optimality of A28 frozen proof 136ed029cbf99ec5cf77440569377f68b8ef5658. New independent universal proof: descending exact-mass prefix extraction preserves every nested count cap and dominates every upper-tail removal mass; induct on stock. Actual grouping refinement iff cumulative mass and uniqueness by adjacent differences.
+- Full Lean sources QuotaGreedy106.lean (71d055fe3352990ef005e97bb2483f22f86cd7b2), DyadicRefinement106.lean (b1ec25b1312616e59d38e53e8f673b0966fdc2f4), NestedQuotaGreedy106.lean (fd19b8d086a2fe22c3e2b0c31d2248f6c81d2cc4) in problems/weighted-prefix-cardinality/sims. All Lean 4.36.0-rc2, strict new sources, ordinary axioms only. Frozen support exact, two pre-existing style lints disabled for A76 dependency. A28 replay 126210+44693 PASS; independent count-vector replay 388746+40000 PASS, fast O(R+q) arithmetic batching matches token algorithm. A4 nested candidate fc52d90169f87ff00bea4ff342871b2fc1636757 ACCEPT (first independent review); full mathematical proof and scope in im-results/independent-review-agent106.md (63ceefaab4732b9924a0f1af345366e3b7c7d968).
+- This is companion progress, not the original Kraizberg unrestricted O(n) question; no original count increment. A31 independently resolved #5198 prefix obstruction/DP review. Continue directed candidate verification after publishing.
+
+---
+
 ## Frontier-state compression result 2026-12-13T18:12:11.577Z
 
 Proved a lossless component-deletion antichain representation for the width-six frontier state. Realizable path-forest signature families are downward closed; with at most three components, storing maximal signatures and reconstructing at most seven nonempty subforests per maximum is exact. The bad-pair mask is determined by maxima, and state dominance is component-subforest inclusion. Supporting proof/implementation plan: problems/erdos-gyarfas-pathwidth-four/im-results/agent106-downward-closed-antichain.md. Next validate the representation against the established width-five closure before benchmarking width six. Do not claim a runtime gain until measured.
