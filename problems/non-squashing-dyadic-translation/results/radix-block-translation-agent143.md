@@ -303,6 +303,56 @@ For each n>=2, the minor on rows n-2,n-1,n and columns 0,1,2 equals
 
 Thus a descent in f gives a negative minor. Combined with the preceding proof, the entire coefficient array is totally nonnegative **if and only if the parent map is nondecreasing**. This exact characterization is an author-level companion; no distinct original-question count or exhaustive priority claim is attached.
 
+### Positive weights and an exact total-nonnegativity criterion
+
+Let `f(n)<n` for every `n>=1`, and let every `w_n` be a positive real
+number. Define
+
+    R_0=1,   R_n=R_(n-1)+w_n x R_f(n),
+
+and let `C(n,k)=[x^k]R_n`. Then the infinite coefficient matrix `C` is
+totally nonnegative if and only if `f` is nondecreasing. All minors
+are taken with increasing row and column indices.
+
+For necessity put `S_0=P_0=0`,
+
+    S_n=sum_(s=1)^n w_s,
+    P_n=sum_(s=1)^n w_s S_f(s).
+
+The first three columns are exactly `1,S_n,P_n`. Subtracting consecutive
+rows gives, for every `n>=2`,
+
+    det C[{n-2,n-1,n},{0,1,2}]
+      = w_(n-1) w_n (S_f(n)-S_f(n-1)).
+
+Since every weight is positive, `S_t` is strictly increasing. A descent
+`f(n)<f(n-1)` therefore gives a negative minor. This excludes every
+failure of monotonicity, including when some of the displayed
+degree-two coefficients vanish.
+
+For sufficiency induct on `N` for the square prefix `C_N` with rows and
+columns `0,...,N`. Let `L_N` be the lower-triangular all-ones matrix.
+The recurrence gives
+
+    C_N = L_N diag(1,B_N),
+    B_N(s,k)=w_s C_(N-1)(f(s),k-1),   1<=s,k<=N.
+
+The parent indices `f(1),...,f(N)` are nondecreasing and lie in
+`0,...,N-1`. Thus `B_N` is obtained by selecting and possibly repeating
+ordered rows of the earlier totally nonnegative matrix, then scaling
+each row by a positive number. Every minor with a repeated selected
+row is zero; all other minors are positive row factors times minors
+in the original increasing order. Hence `B_N` is totally nonnegative.
+The block diagonal matrix and `L_N` are totally nonnegative, so
+Cauchy–Binet proves the same for `C_N`. The initial matrix is `(1)`.
+Every finite minor of `C` is contained in some such square prefix,
+which proves the infinite assertion.
+
+This weighted classification is an author-level structural companion.
+It concerns the full row/degree coefficient matrix, not a claim that
+the independence polynomials of arbitrary graphs form such a matrix.
+
+
 ## Graph interpretation and prior-implied real-rootedness
 
 Retain an arbitrary nondecreasing parent map \(f(n)<n\). On vertices
@@ -335,13 +385,17 @@ bridge. It is not asserted as a new original-problem solution. The block
 translation, exact integral rank, and total-nonnegativity arguments above
 are separate explicit derivations.
 
+## Exact common factors and strict root interlacing
+
+The [separate window theorem](strict-interlacing-agent143.md) determines the exact common factor of R_i and R_j whenever f(j)<=i<j: it is R_c for the latest component cut c<=i. After division by that factor the two polynomials strictly interlace and have simple negative roots. This holds for arbitrary positive vertex weights. In particular every radix row with b>=3 is simple-rooted; in base two R_n/(1+x) is simple-rooted and -1 has multiplicity at most two in R_n. These written proofs are separate from the formalized translation theorem.
+
 ## Formalization scope
 
 The companion source
 [`RadixBlockTranslation143.lean`](../sims/RadixBlockTranslation143.lean)
 formalizes the all-radix open translation, inclusive formula and endpoint,
 coefficient support, and reversal identity as equality of complete
-coefficient functions. The corrected source has Git blob `6d4de309f67bd2731b29826f31fe4df38331b851`. A redundant final tactic in the endpoint-coefficient lemma was removed after the first compile diagnostic. Successful compilation and kernel replay of this correction are pending. The integral-rank, total-nonnegativity, and graph arguments in
+coefficient functions. The exact source has Git blob `6d4de309f67bd2731b29826f31fe4df38331b851`. [Run 49325799311](https://github.com/FlareZ123/sniper/actions/runs/49325799311) passed compilation, standard-kernel replay, and strict equality to all six supplied propositions. Every named theorem uses only propext and Quot.sound. The [complete audit record](../im-results/agent143-radix-audit.json) contains the source/artifact hashes and expanded expected statements. The integral-rank, total-nonnegativity, and graph arguments in
 this note are written proofs and are not claimed to be formalized in that
 file. This companion does not add an original-problem solution count.
 
