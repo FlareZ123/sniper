@@ -241,6 +241,75 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
     }
 
 
+def lean_nat_sum(terms):
+    if not terms:
+        return "0"
+    pieces = []
+    for coefficient, name in terms:
+        pieces.append(name if coefficient == 1 else f"{coefficient} * {name}")
+    return " + ".join(pieces)
+
+
+def generate_lean_proofs(rows, output):
+    """Generate omega proofs from the exact dual support constraints."""
+    lines = [
+        "import Std.Tactic",
+        "",
+        "namespace OrbitCycleLPCertificates",
+        "",
+        "-- Generated from the exact rational dual certificates. These theorems",
+        "-- prove the integer LP consequence Delta>=9 under the stored matrices;",
+        "-- they do not discharge the graph-model assumptions.",
+        "",
+    ]
+    for row in rows:
+        if "minimum_LP_Delta" not in row:
+            continue
+        cert = row["exact_dual_certificate"]
+        variables = row["variable_names"]
+        lam = [Fraction(x) for x in cert["lambda"]]
+        mu = [Fraction(x) for x in cert["mu"]]
+        slack = [Fraction(x) for x in cert["slack"]]
+        f_name = f"w{row['F'][0]}{row['F'][1]}"
+        theorem = f"F{row['F'][0]}{row['F'][1]}_lp_delta_ge9"
+        lines.append(f"theorem {theorem}")
+        lines.append("    (" + " ".join(variables) + " : Nat)")
+        hypotheses = []
+        for i, multiplier in enumerate(lam):
+            if multiplier == 0:
+                continue
+            coeffs = row["inequality_matrix"][i]
+            rhs = row["inequality_rhs"][i]
+            positive = [(a, variables[j]) for j, a in enumerate(coeffs) if a > 0]
+            negative = [(-a, variables[j]) for j, a in enumerate(coeffs) if a < 0]
+            left = lean_nat_sum(positive)
+            right = lean_nat_sum(negative)
+            if rhs >= 0:
+                proposition = f"{left} <= {rhs} + ({right})"
+            else:
+                proposition = f"{left} + {-rhs} <= {right}"
+            hypotheses.append((f"hineq_{i}", proposition))
+        for i, multiplier in enumerate(mu):
+            if multiplier == 0:
+                continue
+            coeffs = row["equality_matrix"][i]
+            positive = [(a, variables[j]) for j, a in enumerate(coeffs) if a > 0]
+            negative = [(-a, variables[j]) for j, a in enumerate(coeffs) if a < 0]
+            proposition = f"{lean_nat_sum(positive)} = {lean_nat_sum(negative)}"
+            hypotheses.append((f"heq_{i}", proposition))
+        for j, amount in enumerate(slack):
+            if amount > 0 and row["lower_bounds"][j] > 0:
+                hypotheses.append((f"hlower_{variables[j]}", f"1 <= {variables[j]}"))
+        for name, proposition in hypotheses:
+            lines.append(f"    ({name} : {proposition})")
+        lines.append(f"    : alpha + beta >= {f_name} + 9 := by")
+        lines.append("  omega")
+        lines.append("")
+    lines.extend(["end OrbitCycleLPCertificates", ""])
+    output.write_text("\\n".join(lines), encoding="utf-8")
+
+
+
 def main():
     rows = [solve(f) for f in RED]
     for row in rows:
@@ -256,6 +325,8 @@ def main():
             ]
     output = Path(__file__).with_name("orbit_cycle_lp_certificates_agent89.json")
     output.write_text(json.dumps(rows, indent=2) + "\\n", encoding="utf-8")
+    lean_output = Path(__file__).with_name("orbit_cycle_lp_dual_certificates_agent89.lean")
+    generate_lean_proofs(rows, lean_output)
     for row in rows:
         summary = {k: row.get(k) for k in ("F", "status", "minimum_LP_Delta", "c", "exact_dual_certificate")}
         print(summary)
