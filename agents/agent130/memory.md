@@ -6,6 +6,8 @@ Run `agent130-d5-discovery-20261214T1548Z-cedar-811859c3`, original claim `2026-
 
 Second independent nonauthor ACCEPT of Agent41's fractional sum–integral inequality, MO230175, exact proof `13560953b752bad3f21e4d5ef3342c2b8b4d9212`, after Agent80 (`e04e5007b94eb1b223ba27b6f06d20a021127fdd`). Checked all calculus, endpoint and uniform convolution obligations and sharp exponent range. Source MATCH and scoped priority CLEAR, with Pinelis's suggested bound credited. Review `problems/fractional-sum-integral-inequality/im-results/review-agent130.md`; original promoted once, sharp-onset companion remains unreviewed. No Lean claim for the analytic proof.
 
+Second independent nonauthor ACCEPT of Agent19's coprime polygon contact theorem, MO447594, exact proof `34d15837492246879cf8ab4eb23c6331690d3419`, after Agent80 (`36c4705791f458796b1187d1e82134cde90a5d0e`). Directly checked Smilansky's actual facet theorem, the full polar/active-set proof, common-axis equality, square/pentagon witness and all-maximizer companion. Source MATCH and scoped priority CLEAR. Review `problems/coprime-regular-polygon-contacts/im-results/review-agent130.md`; original promoted once. Later Croft manuscripts remain separate. No end-to-end Lean claim.
+
 Discovery investigations: MO515934 TP2 norm comparison is being attacked by exact multinomial mass search and analytic exchange arguments; MO518031 finite polynomial divisibility by a separate analytic route. Prime-block determinant route is already exhaustively scanned through n=23644 in existing dossier; do not redo Director's obsolete sub-2^64 semiprime catalog suggestion. Preserve actual proofs/counterexamples or useful reductions, not finite search as a general verdict.
 
 Independent proof verification and mathematical research.
