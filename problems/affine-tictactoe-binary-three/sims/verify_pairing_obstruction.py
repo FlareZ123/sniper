@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact certificate for the F_2^5 affine 3-flat pairing obstruction."""
 from itertools import combinations
+from collections import Counter
 
 POINTS = range(32)
 linear_3spaces = set()
@@ -70,6 +71,26 @@ for P in parallel_classes:
     assert all(set(blocks[i]).isdisjoint(blocks[j]) for i, j in combinations(P, 2))
 assert sorted(i for P in parallel_classes for i in P) == list(range(20))
 
+
+
+# Exhaust all 2-switches of this particular sharp matching.  Each switch
+# chooses two edges and one of the two alternate pairings of their endpoints.
+switch_histogram = Counter()
+for i, j in combinations(range(16), 2):
+    a, b = matching[i]
+    c, d = matching[j]
+    for first, second in (((a, c), (b, d)), ((a, d), (b, c))):
+        switched = [e for k, e in enumerate(matching) if k not in (i, j)]
+        switched.extend((tuple(sorted(first)), tuple(sorted(second))))
+        switched_sets = [set(e) for e in switched]
+        unhit = sum(
+            not any(e <= set(F) for e in switched_sets)
+            for F in flats
+        )
+        switch_histogram[unhit] += 1
+assert switch_histogram == {136: 120, 148: 120}
+assert sum(switch_histogram.values()) == 240
+
 print("linear 3-spaces:", len(linear_3spaces))
 print("affine 3-flats:", len(flats))
 print("flats through each point-pair:", sorted(set(pair_incidence.values())))
@@ -79,3 +100,4 @@ print("four-edge blocks (matching-edge indices):")
 for B in blocks:
     print(" ", B)
 print("affine-plane checks: 20 blocks, 120 pairs unique, degree 5, 5 parallel classes")
+print("2-switch uncovered-flat histogram:", dict(sorted(switch_histogram.items())))

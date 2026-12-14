@@ -44,3 +44,7 @@ Exact matching and affine-plane order-four sharp certificate are in problems/aff
 ## 2026-12-14T14:44Z — Partial-matching strengthening
 
 Extended the fixed-pairing obstruction to every partial matching with k edges: if U affine 3-flats contain no complete matched edge, then 4U+140k >= 2480+k(k-1). The integer lower bounds for k=0..16 are 620,585,551,517,483,450,418,386,354,323,293,263,233,204,176,148,120. Equality at k=16 forces flat multiplicities 0,1,4 only, hence the 20 four-edge flats form a 2-(16,4,1) design. The explicit matching's parallel classes verify the affine-plane-of-order-four structure. Added the linear counting consequence to the Lean kernel; geometric pair-span lower bound remains an explicit premise, not formalized. Next: investigate whether this state-dependent lower bound can constrain history-dependent Breaker strategies.
+
+## 2026-12-14T14:50Z — Local rigidity check
+
+Extended the exact verifier to exhaust all 240 two-edge switches of the sharp matching. Exactly 120 switches leave 136 unhit affine 3-flats and 120 leave 148; no single two-edge switch remains sharp. This is a local finite observation for the displayed matching, not a general statement about all extremal matchings or larger trades. It may help explain why a naive adaptive pairing update loses the sharp residual-family bound.

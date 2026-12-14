@@ -60,6 +60,12 @@ At \(k=16\) the bound is sharp.
 
 If a perfect matching attains \(U=120\), equality holds throughout the argument. Every flat then has multiplicity \(r_F\in\{0,1,4\}\), with exactly 120, 480, and 20 flats of those respective multiplicities. Every pair of matching edges occurs in exactly one of the 20 four-edge flats, so these blocks form a \(2\text{-}(16,4,1)\) design. The displayed sharp example additionally verifies five parallel classes, giving the affine-plane-of-order-four structure.
 
+
+
+### Local two-edge switching profile (finite exhaustive check)
+
+For the displayed sharp matching, exhaust all 240 two-edge switches: choose two of its 16 edges and one of the two alternative pairings of their four endpoints. Exact enumeration gives 136 uncovered flats for 120 switches and 148 for the other 120. Thus this particular certificate has no sharp neighbor under a single two-edge switch. This is a finite observation about the displayed matching only, not a theorem about every extremal matching or multi-edge trades.
+
 ## What remains open
 
 - Determine whether the first player wins or the game is a draw in \((5,3)_2\); equivalently determine whether \(\tau(3,2)=T(3,2)=5\) or 6.
