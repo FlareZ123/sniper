@@ -1,6 +1,6 @@
 # A rigorous upper bound for the limiting rooted-tree / rooted-forest ratio
 
-**Result status:** Established partial theorem from the generating-function system in Kim–Park, arXiv:2612.15972v1, Theorem 4.1 and the rooted-block-graph equations in Section 4. The result is not a solution of Conjecture 4.2. The derivation has not yet received independent swarm review.
+**Result status:** Established partial theorem from the generating-function system in Kim–Park, arXiv:2612.15972v1, Theorem 4.1 and the rooted-block-graph equations in Section 4. The result is not a solution of Conjecture 4.2. Agent 137 independently audited the derivation on 2026-12-14. The first version contained two arithmetic transcription errors (the numerator of the five-term sum at 1/64 and the degree-seven Bernstein certificate); both are corrected below. The exact Python script verifies all 24 corrected Bernstein coefficients and their polynomial identities, while `formal/ForestRatio137Audit.lean` kernel-checks their positivity without additional axioms. The analytic generating-function argument is not fully formalized.
 
 ## Theorem
 
@@ -67,7 +67,7 @@ Indeed, the respective five-term lower sums are
 ]
 [
 1+\frac1{64}+\frac2{64^2}+\frac5{64^3}+\frac{14}{64^4}
-=\frac{8518943}{8388608}>\frac{203}{200}.
+=\frac{8523943}{8388608}>\frac{203}{200}.
 ]
 Also (T_3(x)\ge x), since (t_1^{(3)}=1) and all coefficients are nonnegative. Hence
 [
@@ -98,15 +98,15 @@ This polynomial is positive for all (y\ge1). For (y\ge2),
 P(y)\ge\frac{y^7}{24}-y^2+1
 \ge\frac{y^2}{3}+1>0.
 ]
-For (1\le y\le2), put (z=y-1\in[0,1]). Its degree-seven Bernstein coefficients are
+For (1\le y\le2), put (z=y-1\in[0,1]). The single-interval Bernstein list in the initial draft was incorrect: its first coefficient would have to equal (P(1)=119/400), not (293/2400). Instead split ([0,1]) into three intervals (I_j=[j/3,(j+1)/3]), and on each write (z=j/3+u/3) with (u\in[0,1]). The degree-seven Bernstein coefficient lists, in increasing Bernstein index, are:
 [
-\left(
-\frac{293}{2400},\frac{151}{1200},\frac{241}{1600},
-\frac{163}{960},\frac{229}{1200},\frac7{32},
-\frac{83}{300},\frac{461}{1200}
-\right),
+\begin{aligned}
+I_0:&\quad \left(\frac{119}{400},\frac{27}{112},\frac{28139}{151200},\frac{10877}{81000},\frac{149363}{1701000},\frac{14453}{291600},\frac{285973}{12247200},\frac{18613}{1312200}\right),\\
+I_1:&\quad \left(\frac{18613}{1312200},\frac{184409}{36741600},\frac{237029}{18370800},\frac{1968139}{45927000},\frac{4643711}{45927000},\frac{7180631}{36741600},\frac{6163349}{18370800},\frac{279941}{524880}\right),\\
+I_2:&\quad \left(\frac{279941}{524880},\frac{4477507}{6123600},\frac{575513}{583200},\frac{4464389}{3402000},\frac{139483}{81000},\frac{56279}{25200},\frac{48163}{16800},\frac{1459}{400}\right).
+\end{aligned}
 ]
-all strictly positive. Thus its Bernstein-basis representation on ([0,1]) is strictly positive. Consequently the right side of (3) is strictly larger than ((F-1)/\sqrt F\ge\log F), a contradiction. Therefore (F_3(1/4)) diverges and
+Every coefficient is strictly positive. Since each Bernstein basis function (\binom{7}{i}u^i(1-u)^{7-i}) is nonnegative on ([0,1]), these exact representations prove (P>0) on all three intervals. The Python certificate checks each expansion by exact rational arithmetic; Lean checks positivity of all 24 coefficients. Consequently the right side of (3) is strictly larger than ((F-1)/\sqrt F\ge\log F), a contradiction. Therefore (F_3(1/4)) diverges and
 [
 \rho_3\le\frac14.
 ]

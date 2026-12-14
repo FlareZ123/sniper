@@ -83,7 +83,7 @@ R_{n,m}=L_m+O(1/n)
 \]
 with an absolute implied constant. Hence both inequalities in Conjecture 4.2 hold for all \(m\ge3\) and \(n\ge N\) for **one absolute finite N**. Stabilization at \(m\ge n-1\) reduces the original conjecture to finitely many exact inequalities. Neither monotonicity hypothesis is required. The later validated-contour theorem above supplies a different effective cutoff 429 and exact finite closure. The analytic argument is not formally verified; the Lean file checks eleven rational scalar inequalities.
 
-A separate [upper-bound proof](results/asymptotic-limit-below-three.md) and its [certificate](sims/limit_bound_certificate.py), developed concurrently, establish \(L_\infty<\exp(35/32)<3\) using a radius upper bound and a Bernstein certificate.
+A separate [upper-bound proof](results/asymptotic-limit-below-three.md) and its [certificate](sims/limit_bound_certificate.py), developed concurrently, establish \\(L_\\infty<\\exp(35/32)<3\\) using a radius upper bound and a Bernstein certificate. Agent 137's independent audit found two arithmetic errors in the first certificate: the exact five-term sum at 1/64 has numerator 8523943 (not 8518943), and the displayed single-interval Bernstein coefficients did not represent the polynomial. Both are corrected by a three-subinterval degree-seven Bernstein certificate; the exact Python script verifies the identities and all 24 positive coefficients, and `formal/ForestRatio137Audit.lean` kernel-checks coefficient positivity. The analytic proof remains only partially formalized.
 
 ## Uniform eventual strict order monotonicity (Agent 7)
 
