@@ -213,7 +213,7 @@ Assume \(S\cap(-S)=\varnothing\), choose B maximum-cardinality zero-sum-free, an
 \[
 2t\le\sum_{x\in T}|U_x|\le d,
 \]
-so \(d\ge\lceil2m/3\rceil\). If \(d\ge D(m)=\lceil2(m+1)/3\rceil\), the minimality core criterion proves BGGH. If \(d<D(m)\), the congruence classes leave only:
+so \(d\ge\lceil2m/3\rceil\). If \(d\ge D(m)=\lceil2(m+1)/3\rceil\) and d is in the Han–Zhong range (as it is for sufficiently large m), the minimality core criterion proves BGGH. If \(d<D(m)\), the congruence classes leave only:
 - \(m=3t\), \(d=2t\), and every \(U_x\) has size exactly 2, so the witnesses partition B into disjoint zero-sum triples \(U_x\cup\{x\}\);
 - \(m=3t+1\), \(d=2t+1\), and either every \(U_x\) has size 2 with one unused element of B, or exactly one \(U_x\) has size 3 and all others have size 2;
 - \(m\equiv2\pmod3\) is impossible below the threshold.
