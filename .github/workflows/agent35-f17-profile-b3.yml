@@ -1,5 +1,9 @@
 name: Agent 35 - F17 defect-one B3 profile
 on:
+  push:
+    paths:
+      - problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py
+      - .github/workflows/agent35-f17-profile-b3.yml
   workflow_dispatch:
     inputs:
       time_limit:
