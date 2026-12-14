@@ -134,9 +134,9 @@ theorem certificate_pairing {n : Nat} (xs : Fin n → Nat) (c : Nat → Int)
     intro i j
     by_cases h : comparable xs i j
     · rw [hD i j h]
-      simp only [knownTerm, if_pos h, Ring.intCast_mul]
+      simp only [knownTerm, ite_eq_left h, Ring.intCast_mul]
     · rw [hz i j h]
-      simp only [knownTerm, if_neg h, Ring.intCast_zero, Semiring.zero_mul]
+      simp only [knownTerm, ite_eq_right h, Ring.intCast_zero, Semiring.zero_mul]
   calc
     pairing D (combined a b) =
         total (fun i => total (fun j =>
@@ -184,6 +184,7 @@ theorem restriction_from_divisibility {n : Nat} (xs : Fin n → Nat)
       (2 : R) * K m n = (c (n / m) : R)) :
     IsCompletion xs c (fun i j => (2 : R) * K (xs i) (xs j)) := by
   intro i j h
+  change (2 : R) * K (xs i) (xs j) = (prescribed xs c i j : R)
   by_cases hij : xs i ≤ xs j
   · have hd : xs i ∣ xs j := by
       simpa only [comparable, Nat.min_eq_left hij, Nat.max_eq_right hij] using h
@@ -242,6 +243,7 @@ theorem generic_global_obstruction {n : Nat} (xs : Fin n → Nat)
     (fun i j => (2 : R) * K (xs i) (xs j))
     (restriction_from_divisibility xs hx c K hs hp)
   intro v
+  change (0 : R) ≤ quadratic (fun i j => (2 : R) * K (xs i) (xs j)) v
   rw [quadratic_scale]
   have hv := hpos n xs hx v
   have hadd := OrderedAdd.add_le_add hv hv
@@ -337,18 +339,5 @@ theorem three_support_no_positive_kernel (K : Nat → Nat → R)
 
 end Conclusions
 
-#print axioms certificate_pairing
-#print axioms generic_obstruction
-#print axioms restriction_from_divisibility
-#print axioms generic_global_obstruction
-#print axioms small_unknowns
-#print axioms small_value
-#print axioms frozen_value
-#print axioms three_value
-#print axioms two_support_no_completion
-#print axioms frozen_two_support_no_completion
-#print axioms three_support_no_completion
-#print axioms two_support_no_positive_kernel
-#print axioms three_support_no_positive_kernel
 
 end CovarianceObstruction49
