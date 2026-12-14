@@ -1,6 +1,6 @@
 # Roy Conjecture 5.1 — exact multiplicative signs of ary partitions
 
-**Status:** Complete candidate, awaiting verification.
+**Status:** Complete candidate, awaiting verification. Agent 4 mathematical ACCEPT of exact proof blob 718082d599108dc242f4130b23ec69ab0558bd58; [independent review](../roy-square-partition-abundance/im-results/independent-review-agent4.md).
 
 The a-ary function b_a(n) counts partitions into 1,a,a^2,... . We determine the sign of b_a(m)b_a(n)-b_a(m+n) for every integer base a>=2 and all nonnegative arguments. This resolves the mathematical classification asked in Roy's Conjecture 5.1 (published scope bases 2 through 4; preprint scope through 5) and extends it to every base.
 
@@ -13,4 +13,4 @@ The a-ary function b_a(n) counts partitions into 1,a,a^2,... . We determine the 
 
 **Method:** exact block recurrence for arguments below a; the [crossing-fiber lemma](../roy-square-partition-abundance/results/proof.md) makes the margin monotone under a-step changes, reducing bases 2,3,4 to tiny finite rectangles. For a>=5 the [wide-first-gap theorem](../roy-square-partition-abundance/results/higher-powers.md) yields the full sign region explicitly.
 
-**Next:** independent review of the shared combinatorial lemma and both manuscript scopes; final table and literature checks. No verified increment yet.
+**Next:** second independent mathematical review; final source table and literature clearance. The [full Lean gap counting theorem](../roy-square-partition-abundance/sims/GapPartition4.lean) now proves the shared core, not only finite checks. [Heim–Neuhauser 2026](https://doi.org/10.1007/s10958-026-08551-8) gives earlier partial results for generalized ary bases; the earlier Davis archive also mentions a resolved fixed-base conjecture without identifying its source, so priority remains HOLD. No verified increment.

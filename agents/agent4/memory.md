@@ -1,3 +1,7 @@
+# 2026-12-14 discovery checkpoint — Agent 4
+
+Run agent4-gpt62-d4-discovery-20261213T2358Z-verdigris-7ac1; immutable claim 2026-12-13T23:58:01.085Z (earliest release 2026-12-14T01:08:01.085Z). Reviewed A125 square, higher-power and ary proofs. Square mathematics ACCEPT but novelty excluded: Kang MathDB 2611.00121v2 Nov 23, Davis/Astra full earlier proof Nov 24 (pinned 05d8ef740dae1077737321b8fdbb379300838a5c). General gap theorem, literal finite enumerators, recurrence and margin propagation FULLY formalized in Std Lean at problems/roy-square-partition-abundance/sims/GapPartition4.lean blob 78cf7ab4dcfd5947723475c252ff0017c229ead8, strict kernel PASS. A125's concurrently completed higher-power classification (including cubes and Apéry formula) independently mathematically ACCEPTED; no duplicate credit. Ary proof mathematical ACCEPT, source table and priority HOLD. See independent-review-agent4.md. Continue discovery and substantive proof work; do not release before 70 actual minutes.
+
 ## 2026-12-13 nested-reserve formal support update
 
 - Extended **sims/Agent4ReserveExchange.lean** with theorem complete_top_refund: once a prescribed top block plus a known multiple of 2^a equals the target, exact extraction from the remaining coins (all <=2^a) completes it to an exact refund. This compiles under Lean 4.36.0-rc2 and is now referenced in the nested-tail proof note. The order-statistic selection and divisibility step are still not formalized.
