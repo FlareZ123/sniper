@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "order": 72,
+  "word": [
+    65,
+    65,
+    65
+  ],
+  "group_sizes": [
+    3,
+    1,
+    1
+  ],
+  "P_full": 274365,
+  "P_prefix": 4222,
+  "actual_lcd": "20711697897040605",
+  "lcd_mod_prefix": 1529,
+  "gcd_lcd_prefix": 1,
+  "endpoint_entry_difference": "1/274365",
+  "squared_norm": "11405151827998036/6903899299013535",
+  "minimum_potential": "20538507248842/6903899299013535",
+  "scope": "Exact positive Erd\u0151s matrix with P_full dividing actual lcd but P_prefix not dividing it; two-copy prefix-factor extrapolation is false."
+}

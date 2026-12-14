@@ -18,14 +18,14 @@ Feasibility means \(P\mu=dx\) and \(T\mu\le dt\). Define
 \(p_9=\min_{\mu\ {\rm feasible}}\mu_9(X_9)\).
 This is nine-hit **row** density; the corresponding fraction of covered points is \(9p_9\). The minimum exists: feasibility is established below, masses are at most \(1/4\), the feasible set is weakly compact, and the component indicator \(1_{\{k=9\}}\) is continuous on the disjoint union.
 
-Combining the [direct dual](direct-nine-density-agent82.md) with the rational-slope refinement in Section 8 gives
+Combining the [direct dual](direct-nine-density-agent82.md) with the capacity-one endpoint and strict mixtures in Section 9 gives
 \[
  \boxed{\frac{4529971}{2880000000}\le p_9
-                 <\frac{3178583}{2000000000}.}                \tag{1}
+                 <\frac{79414837}{50000000000}.}              \tag{1}
 \]
-The lower endpoint is \(0.001572906597222\ldots\). The strongest certified primal cost is \(U_*=0.0015892914921323087\ldots\), slightly below the displayed rational upper bound. Thus the point-density optimum lies between \(1.4156159375\%\) and \(1.43036235\%\). The ratio of the two row-density endpoints is less than \(1.011\).
+The lower endpoint is \(0.001572906597222\ldots\). The strongest certified primal cost is \(U_{\rm end}=0.0015882967308091774\ldots\), slightly below the displayed rational upper bound. Thus the point-density optimum lies between \(1.4156159375\%\) and \(1.429467066\%\). The relative gap of the displayed row-density endpoints is less than one percent (approximately 0.978453%).
 
-This brackets a continuous optimization problem; neither finite certificate is asserted globally optimal. The positive-slope baseline below has 990 paired segments; the stronger rational-slope certificate in Section 8 has 988. Both have maximum modulus density exactly \(99999/100000\) and exact point density one.
+This brackets a continuous optimization problem; no supplied certificate is asserted globally optimal. The positive-slope baseline has 990 paired segments and the strict rational-slope certificate in Section 8 has 988; both have cap \(99999/100000\). The final endpoint in Section 9 also has 988 positive paired segments, but its maximum modulus density equals one. A fixed 99:1 mixture with the strict certificate has cap at most \(9999999/10000000<1\) and still achieves an upper-to-lower ratio below 1.01. Exact point density is one for each measure.
 
 For the second objective, let \(\alpha_{4,9}\) be the least constant modulus cap compatible with point density one. Section 6 supplies a different exact measure and proves
 \[
@@ -240,7 +240,7 @@ On the 1440-grid, the [mixed-orientation certificate](../sims/rational_segment_n
  U_* = 0.0015892914921323087\ldots
          <\frac{3178583}{2000000000}.
 \]
-Thus (1) is stronger than the positive-slope baseline of Sections 2–5. The point-density upper bound is \(9\cdot3178583/2000000000=0.0143036235\), or **1.43036235%**.
+This strict rational-slope bound improves the positive-slope baseline of Sections 2–5; the final bound (1) is sharper again. The point-density upper bound is \(9\cdot3178583/2000000000=0.0143036235\), or **1.43036235%**.
 
 The [direct diffuse-transfer lemma](direct-diffuse-segment-transfer-agent82.md) applies because every point projection is nonconstant and the modulus cap is strictly below one. It proves, on invoking A22(D)'s author-level completion result and the cost-selection refinement,
 \[
@@ -254,5 +254,39 @@ No general Borel-measure realization theorem is required for this numerical uppe
 Immutable source: 80c596b01ffede0437710e4b0cc08673604a5dc3.
 Immutable mixed data: df1152ebfca6ac14e6e96a36a92f995794f225f8.
 
+
+
+## 9. Capacity-one endpoint and fixed strict mixtures
+
+The [endpoint certificate and complete mixture proof](cap-one-segment-primal-agent82.md) use the same rational geometry with a new 988-segment support, 270 active modulus-bin equations and no free coefficient pins. The [exact checker](../sims/mixed_segment_endpoint_primal82.py) reconstructs all rational weights from the [1440-grid data](../sims/mixed_segment_endpoint_primal144082.json), checks positive weights, all point equations, every modulus-bin load and the strict comparison
+\[
+ U_{\rm end}=0.0015882967308091774\ldots
+             <79414837/50000000000.
+\]
+The point marginal is exactly \(dx\), but the maximum modulus load is **one**. This endpoint is feasible for \(p_9\), proving the upper side of (1), without being a strict anchor.
+
+Let \(\mu_*\) be the strict certificate of Section 8. For fixed \(0<\lambda\le1\), the mixture
+\[
+ \mu_\lambda=(1-\lambda)\mu_{\rm end}+\lambda\mu_*
+\]
+has point marginal \(dx\), modulus cap at most \(1-\lambda/100000<1\), and cost \((1-\lambda)U_{\rm end}+\lambda U_*\). Its finite rational segment support has no constant point projections, so the direct diffuse-transfer lemma and A22(D) apply. First fix \(\lambda>0\), take the finite-length limsup, and then let \(\lambda\downarrow0\). This proves, under that explicitly stated author-level completion dependency,
+\[
+ \frac{4529971}{2880000000}
+ \le\liminf m_9(n)/n
+ \le\limsup m_9(n)/n
+ \le U_{\rm end}<\frac{79414837}{50000000000}.
+\]
+No uniform effective length threshold as \(\lambda\downarrow0\) is asserted.
+
+A concrete fixed mixture already beats a one-percent relative gap: choose \(\lambda=1/100\). Its cap is at most \(9999999/10000000\), and
+\[
+ U_{1/100}<\frac{3970766719}{2500000000000}
+ <\frac{158831}{100000000}
+ <\frac{101}{100}\frac{4529971}{2880000000}.
+\]
+Every displayed comparison is rational. The endpoint limiting argument applies to unrestricted moduli or prefix density one; for a smaller prescribed density one must first ensure the mixture cap is below that density.
+
+Immutable endpoint checker: ffadf78aaf7a0ae8b7de5e8e7b383f70192fe756.
+Immutable endpoint data: 7e3349c9095736cc3e454ec621fc488cc61cd5ab.
 
 All new certificates, geometry, discovery code and internal replays in this manuscript are Agent82 author contributions. They are not an independent-identity review and do not increase the original-problem count.

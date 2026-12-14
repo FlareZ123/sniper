@@ -175,8 +175,8 @@ theorem sumR_single {α : Type} [DecidableEq α] (is : List α) (hn : is.Nodup)
     have hi := ih ht
     by_cases hji : j = i
     · subst j
-      simp [sumR, hi, hj]
-    · simp [sumR, hji, hi, Ne.symm hji]
+      simp [sumR, hi, hj] <;> grind
+    · simp [sumR, hji, hi, Ne.symm hji] <;> grind
 
 def quadratic {n : Nat} (C : Fin n → Fin n → R) (v : Fin n → R) : R :=
   pairSum (fun i j => v i * v j * C i j)
@@ -434,7 +434,8 @@ theorem signedTable_range {n : Nat} (indices : Fin n → Nat) (profile : Nat →
     (i j : Fin n) : signedTable indices profile i j = 0 ∨
       signedTable indices profile i j = 1 ∨ signedTable indices profile i j = -1 := by
   by_cases hij : i = j
-  · simp only [signedTable, if_pos hij]; exact Or.inl rfl
+  · left
+    simp only [signedTable, if_pos hij]
   · simp only [signedTable, if_neg hij]
     by_cases hd : indices i ∣ indices j
     · simp only [doubledTable, if_pos hd]
@@ -442,8 +443,8 @@ theorem signedTable_range {n : Nat} (indices : Fin n → Nat) (profile : Nat →
     · by_cases hd' : indices j ∣ indices i
       · simp only [doubledTable, if_neg hd, if_pos hd']
         exact hr _ (quotient_ne_one indices hi j i (Ne.symm hij) hd')
-      · simp only [doubledTable, if_neg hd, if_neg hd']
-        exact Or.inl rfl
+      · left
+        simp only [doubledTable, if_neg hd, if_neg hd']
 
 theorem signedTable_supported {n : Nat} (indices : Fin n → Nat) (profile : Nat → Int)
     (S : Nat → Prop) (hi : ∀ i j, indices i = indices j → i = j)
@@ -535,10 +536,12 @@ theorem signedTable_cube {n : Nat} (indices : Fin n → Nat) (profile : Nat → 
     (i j : Fin n) :
     (signedTable indices profile i j : R) * (signedTable indices profile i j : R) *
       (signedTable indices profile i j : R) = (signedTable indices profile i j : R) := by
-  rcases signedTable_range indices profile hi hr i j with he | he | he <;>
-    rw [he] <;>
-    simp only [Lean.Grind.Ring.intCast_zero, Lean.Grind.Ring.intCast_ofNat,
-      Lean.Grind.Ring.intCast_neg] <;> grind
+  have hZ : signedTable indices profile i j * signedTable indices profile i j *
+      signedTable indices profile i j = signedTable indices profile i j := by
+    rcases signedTable_range indices profile hi hr i j with he | he | he <;>
+      rw [he] <;> decide
+  have hR := congrArg (fun z : Int => (z : R)) hZ
+  simpa only [Lean.Grind.Ring.intCast_mul] using hR
 
 theorem diagonal_plus_signedTable {n : Nat} (indices : Fin n → Nat) (profile : Nat → Int)
     (hpos : ∀ i, 0 < indices i)
@@ -552,7 +555,7 @@ theorem diagonal_plus_signedTable {n : Nat} (indices : Fin n → Nat) (profile :
     have h := hm i i (Nat.dvd_refl (indices i))
     rw [Nat.div_self (hpos i), hdiag] at h
     simp only [signedTable, if_pos rfl, Lean.Grind.Ring.intCast_zero]
-    simp only [Lean.Grind.Ring.intCast_ofNat] at h
+    try simp only [Lean.Grind.Ring.intCast_ofNat] at h
     grind
   · simp only [signedTable, if_neg hij]
     by_cases hd : indices i ∣ indices j
@@ -647,6 +650,208 @@ theorem three_support_all_strict_chains {n : Nat} (indices : Fin n → Nat)
 
 end ChainOrdered
 
+/-! Pullback positivity closes repeated indices without adding hypotheses. -/
+
+def fiberSum {n m : Nat} (g : Fin n → Fin m) (v : Fin n → R) (a : Fin m) : R :=
+  sumR (List.finRange n) (fun i => if g i = a then v i else 0)
+
+theorem sum_by_fibers {n m : Nat} (g : Fin n → Fin m) (v : Fin n → R)
+    (h : Fin m → R) :
+    sumR (List.finRange m) (fun a => fiberSum g v a * h a) =
+      sumR (List.finRange n) (fun i => v i * h (g i)) := by
+  calc
+    _ = sumR (List.finRange m) (fun a => sumR (List.finRange n)
+          (fun i => (if g i = a then v i else 0) * h a)) := by
+      apply sumR_congr
+      intro a
+      exact (sumR_mul_right _ (h a) _).symm
+    _ = sumR (List.finRange n) (fun i => sumR (List.finRange m)
+          (fun a => (if g i = a then v i else 0) * h a)) := sumR_swap _ _ _
+    _ = _ := by
+      apply sumR_congr
+      intro i
+      calc
+        _ = sumR (List.finRange m) (fun a => if a = g i then v i * h (g i) else 0) := by
+          apply sumR_congr
+          intro a
+          by_cases he : a = g i
+          · subst a; simp only [if_pos rfl]
+          · simp only [if_neg he, if_neg (Ne.symm he)]; grind
+        _ = _ := by
+          rw [sumR_single _ (finRange_nodup m)]
+          simp only [List.mem_finRange, if_pos]
+
+theorem pullback_quadratic {n m : Nat} (D : Fin m → Fin m → R)
+    (g : Fin n → Fin m) (v : Fin n → R) :
+    quadratic D (fiberSum g v) = quadratic (fun i j => D (g i) (g j)) v := by
+  calc
+    _ = sumR (List.finRange m) (fun a => fiberSum g v a *
+          sumR (List.finRange m) (fun b => fiberSum g v b * D a b)) := by
+      apply sumR_congr
+      intro a
+      rw [← sumR_mul]
+      apply sumR_congr
+      intro b
+      grind
+    _ = sumR (List.finRange n) (fun i => v i *
+          sumR (List.finRange m) (fun b => fiberSum g v b * D (g i) b)) :=
+      sum_by_fibers g v _
+    _ = sumR (List.finRange n) (fun i => v i *
+          sumR (List.finRange n) (fun j => v j * D (g i) (g j))) := by
+      apply sumR_congr
+      intro i
+      rw [sum_by_fibers]
+    _ = _ := by
+      apply sumR_congr
+      intro i
+      rw [← sumR_mul]
+      apply sumR_congr
+      intro j
+      grind
+
+theorem psd_of_pullback {n m : Nat} [LE R] (D : Fin m → Fin m → R)
+    (hD : PositiveSemidefinite D) (C : Fin n → Fin n → R) (g : Fin n → Fin m)
+    (hm : ∀ i j, C i j = D (g i) (g j)) : PositiveSemidefinite C := by
+  intro v
+  have he : quadratic C v = quadratic (fun i j => D (g i) (g j)) v := by
+    apply pairSum_congr
+    intro i j
+    rw [hm i j]
+  rw [he, ← pullback_quadratic D g v]
+  exact hD (fiberSum g v)
+
+def dedup : List Nat → List Nat
+  | [] => []
+  | x :: xs => if x ∈ dedup xs then dedup xs else x :: dedup xs
+
+theorem mem_dedup (x : Nat) (xs : List Nat) : x ∈ dedup xs ↔ x ∈ xs := by
+  induction xs generalizing x with
+  | nil => simp [dedup]
+  | cons y xs ih =>
+    by_cases hy : y ∈ dedup xs
+    · have hy' := (ih y).mp hy
+      simp only [dedup, if_pos hy, ih x, List.mem_cons]
+      grind
+    · simp only [dedup, if_neg hy, List.mem_cons, ih x]
+
+theorem dedup_nodup (xs : List Nat) : (dedup xs).Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    by_cases hx : x ∈ dedup xs
+    · simp only [dedup, if_pos hx]; exact ih
+    · simp only [dedup, if_neg hx]
+      exact List.nodup_cons.mpr ⟨hx, ih⟩
+
+theorem finite_image_factorization {n : Nat} (indices : Fin n → Nat) :
+    ∃ (m : Nat) (values : Fin m → Nat) (r : Fin m → Fin n) (g : Fin n → Fin m),
+      (∀ a, indices (r a) = values a) ∧
+      (∀ i, values (g i) = indices i) ∧
+      (∀ a b, values a = values b → a = b) := by
+  classical
+  let xs := (List.finRange n).map indices
+  let ys := dedup xs
+  let values : Fin ys.length → Nat := ys.get
+  have hrep : ∀ a : Fin ys.length, ∃ i : Fin n, indices i = values a := by
+    intro a
+    have hmem : values a ∈ ys := List.get_mem ys a
+    have hx : values a ∈ xs := (mem_dedup (values a) xs).mp hmem
+    obtain ⟨i, _, he⟩ := List.mem_map.mp hx
+    exact ⟨i, he⟩
+  let r : Fin ys.length → Fin n := fun a => Classical.choose (hrep a)
+  have hr : ∀ a, indices (r a) = values a := fun a => Classical.choose_spec (hrep a)
+  have hcover : ∀ i : Fin n, ∃ a : Fin ys.length, values a = indices i := by
+    intro i
+    have hx : indices i ∈ xs := List.mem_map_of_mem (List.mem_finRange i)
+    have hy : indices i ∈ ys := (mem_dedup (indices i) xs).mpr hx
+    exact List.mem_iff_get.mp hy
+  let g : Fin n → Fin ys.length := fun i => Classical.choose (hcover i)
+  have hg : ∀ i, values (g i) = indices i := fun i => Classical.choose_spec (hcover i)
+  refine ⟨ys.length, values, r, g, hr, hg, ?_⟩
+  intro a b he
+  apply Fin.ext
+  exact (List.nodup_iff_eq_of_getElem_eq.mp (dedup_nodup xs))
+    a.val b.val a.isLt b.isLt he
+
+section AllChainsOrdered
+
+variable [LE R] [LT R] [Std.IsLinearOrder R]
+  [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+
+theorem matching_entry_equal {n : Nat} (indices : Fin n → Nat) (profile : Nat → Int)
+    (hchain : ∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i)
+    (C : Fin n → Fin n → R) (hs : ∀ i j, C i j = C j i)
+    (hm : MatchesDivisibility indices profile C)
+    (i j k l : Fin n) (hi : indices i = indices k) (hj : indices j = indices l) :
+    C i j = C k l := by
+  rcases hchain i j with hd | hd
+  · have hd' : indices k ∣ indices l := by rw [← hi, ← hj]; exact hd
+    have h₁ := hm i j hd
+    have h₂ := hm k l hd'
+    rw [hi, hj] at h₁
+    grind
+  · have hd' : indices l ∣ indices k := by rw [← hi, ← hj]; exact hd
+    have h₁ := hm j i hd
+    have h₂ := hm l k hd'
+    rw [hs j i] at h₁
+    rw [hs l k] at h₂
+    rw [hi, hj] at h₁
+    grind
+
+theorem antichain_all_chains_psd {n : Nat} (indices : Fin n → Nat) (profile : Nat → Int)
+    (S : Nat → Prop) (hS : DivisibilityAntichain S)
+    (hpos : ∀ i, 0 < indices i)
+    (hchain : ∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i)
+    (hdiag : profile 1 = 2)
+    (hr : ∀ q, q ≠ 1 → profile q = 0 ∨ profile q = 1 ∨ profile q = -1)
+    (hp : ∀ q, q ≠ 1 → profile q ≠ 0 → S q)
+    (C : Fin n → Fin n → R) (hs : ∀ i j, C i j = C j i)
+    (hm : MatchesDivisibility indices profile C) : PositiveSemidefinite C := by
+  obtain ⟨m, values, r, g, hr', hg, hinj⟩ := finite_image_factorization indices
+  let D : Fin m → Fin m → R := fun a b => C (r a) (r b)
+  have hvaluespos : ∀ a, 0 < values a := by
+    intro a
+    rw [← hr' a]
+    exact hpos (r a)
+  have hvalueschain : ∀ a b, values a ∣ values b ∨ values b ∣ values a := by
+    intro a b
+    rw [← hr' a, ← hr' b]
+    exact hchain (r a) (r b)
+  have hDsym : ∀ a b, D a b = D b a := fun a b => hs (r a) (r b)
+  have hDmatch : MatchesDivisibility values profile D := by
+    intro a b hd
+    have hd' : indices (r a) ∣ indices (r b) := by rw [hr' a, hr' b]; exact hd
+    have h := hm (r a) (r b) hd'
+    simpa only [hr' a, hr' b] using h
+  have hDpsd := antichain_chain_psd values profile S hS hvaluespos hinj
+    hvalueschain hdiag hr hp D hDsym hDmatch
+  apply psd_of_pullback D hDpsd C g
+  intro i j
+  have hi : indices (r (g i)) = indices i := (hr' (g i)).trans (hg i)
+  have hj : indices (r (g j)) = indices j := (hr' (g j)).trans (hg j)
+  exact matching_entry_equal indices profile hchain C hs hm
+    i j (r (g i)) (r (g j)) hi.symm hj.symm
+
+theorem two_support_all_chains {n : Nat} (indices : Fin n → Nat)
+    (hpos : ∀ i, 0 < indices i)
+    (hchain : ∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i)
+    (C : Fin n → Fin n → R) (hs : ∀ i j, C i j = C j i)
+    (hm : MatchesDivisibility indices twoSupportProfile C) : PositiveSemidefinite C :=
+  antichain_all_chains_psd indices twoSupportProfile (fun q => q = 4 ∨ q = 6)
+    twoSupport_antichain hpos hchain (by decide)
+    twoSupport_profile_range twoSupport_profile_support C hs hm
+
+theorem three_support_all_chains {n : Nat} (indices : Fin n → Nat)
+    (hpos : ∀ i, 0 < indices i)
+    (hchain : ∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i)
+    (C : Fin n → Fin n → R) (hs : ∀ i j, C i j = C j i)
+    (hm : MatchesDivisibility indices threeSupportProfile C) : PositiveSemidefinite C :=
+  antichain_all_chains_psd indices threeSupportProfile (fun q => q = 4 ∨ q = 6 ∨ q = 9)
+    threeSupport_antichain hpos hchain (by decide)
+    threeSupport_profile_range threeSupport_profile_support C hs hm
+
+end AllChainsOrdered
+
 #print axioms signed_matrix_sos
 #print axioms degree_two_matrix_psd
 #print axioms no_three_neighbors
@@ -654,5 +859,10 @@ end ChainOrdered
 #print axioms antichain_chain_psd
 #print axioms two_support_all_strict_chains
 #print axioms three_support_all_strict_chains
+#print axioms pullback_quadratic
+#print axioms finite_image_factorization
+#print axioms antichain_all_chains_psd
+#print axioms two_support_all_chains
+#print axioms three_support_all_chains
 
 end ChainCovariance96

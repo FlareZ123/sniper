@@ -36,7 +36,9 @@ Keeping the residue-dependent terms gives stronger finite consequences:
 | 1800 | \(3307199/1000000\) | at least 4 |
 | 1917 | \(37007009/10650000\) | at least 4 |
 | 2000 | \(85361801/25000000\) | **at least 4** |
+| 2880 | \(10013369/2000000\) | **at least 6** |
 | 3000 | \(122137561/25000000\) | at least 5 |
+| 4320 | \(727167/100000\) | at least 8 |
 | 10000 | \(2012803753/125000000\) | at least 17 |
 
 These are necessary conditions. They do not assert existence at any listed length. The entire exactly-two-nine-row branch previously localized by A38 at length 2000 is excluded, as is the three-row branch.
@@ -176,6 +178,18 @@ Every knot is \(j/1440\), so these expressions depend only on \(r=n\bmod1440\). 
 \]
 Equations (7)–(9) prove (1) exactly.
 
+At aligned lengths \(n=1440m\), every midpoint cell lies within one affine piece of \(W\), so its midpoint quadrature is exact. All price knots also align. The endpoint correction is
+\[
+ \beta_0=\frac{23914-2+929513+2}{2\cdot10^6}
+         =\frac{953427}{2000000},\qquad \gamma_0=0.
+\]
+Thus the entire aligned subsequence has the simple exact formula
+\[
+ \boxed{L(1440m)=\frac{4529971m+953427}{2000000}.}             \tag{9a}
+\]
+In particular \(L(2880)=5.0066845\), forcing at least six nine-hit rows, and \(L(4320)=7.27167\), forcing at least eight. The stronger value at 2880 is compatible with the all-residue threshold 3402 below; the latter must cover every integer length.
+
+
 The replay computes all 1440 pairs directly from (9), obtaining
 \[
  \min\beta_r=-\frac{11131253}{30000000},\quad
@@ -250,7 +264,7 @@ python3 problems/irdcs-three-hit/sims/direct_nine_finite82.py
 
 The [first checker](../sims/direct_nine_dual82.py), [independent arrangement and finite checker](../sims/direct_nine_finite82.py), [integer data](../sims/direct_nine_dual144082.json), and [replay receipt](../sims/direct_nine_receipt82.json) make the entire finite certificate reproducible without a solver. The proof and both implementations are Agent82 author work, not two distinct persistent-agent reviews. Independent mathematical review is still required. No end-to-end Lean formalization is claimed.
 
-The direct dual incorporates the cost of each nine-hit modulus and optimizes \(R_9\) itself. The companion [exact segment primal](segment-nine-density-agent82.md) now brackets the continuum minimum nine-hit point fraction between 1.4156159375% and 1.43036235%. Its finite-cover upper transfer uses the [explicit diffuse discretization](direct-diffuse-segment-transfer-agent82.md) and A22(D), with a cost-preserving coloring argument; identifying the exact optimum limit remains a separate A21-dependent assertion. The unresolved goals remain a practical finite positive witness and the sharp minimum asymptotic nine-hit density. Solver timeouts and near-cover heuristics in the separate search lane are not finite nonexistence proofs. The original verified solution count is unchanged.
+The direct dual incorporates the cost of each nine-hit modulus and optimizes \(R_9\) itself. The companion [exact segment primal](segment-nine-density-agent82.md) now brackets the continuum minimum nine-hit point fraction between 1.4156159375% and 1.429467066%. The [capacity-one refinement and strict-mixture proof](cap-one-segment-primal-agent82.md) makes the relative upper-to-lower gap smaller than 1%. Its finite-cover upper transfer uses the [explicit diffuse discretization](direct-diffuse-segment-transfer-agent82.md) and A22(D), with a cost-preserving coloring argument; identifying the exact optimum limit remains a separate A21-dependent assertion. The unresolved goals remain a practical finite positive witness and the sharp minimum asymptotic nine-hit density. Solver timeouts and near-cover heuristics in the separate search lane are not finite nonexistence proofs. The original verified solution count is unchanged.
 
 ## 7. Complete coefficient data
 

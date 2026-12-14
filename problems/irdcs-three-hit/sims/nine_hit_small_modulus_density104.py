@@ -148,6 +148,130 @@ def finite_consequences(ca=Q(100001,100000),delta=Q(133,100000)):
             'point11_bridge_minimum':4346708,'point11_bridge_argmin':3681,
             'point11_previous_margin':-88888}
 
+def restricted_ratio_certificate(fs,den,grid,ca,curvplus):
+    """Reuse the already certified F profile; maximize capacity exactly."""
+    ratio=Q(263,100)
+    low=Q(1,10);high=Q(1,9)
+    intercept=Q(190001,100000)
+    assert ratio*low>high and ratio*high<Q(1,3)
+    # prefix[j]/(2*grid*den) is integral_{1/9}^{(grid/9+j)/grid} F.
+    prefix=[0]
+    for j in range(len(fs)-1):
+        prefix.append(prefix[-1]+fs[j]+fs[j+1])
+    constant=intercept*high-Q(9,2)*high*high
+    last=low;segments=0;vertices=0;winner=None
+    for j in range(len(fs)-1):
+        i=grid//9+j
+        left=max(low,Q(i,grid)/ratio)
+        right=min(high,Q(i+1,grid)/ratio)
+        if left>=right:
+            continue
+        assert left==last
+        last=right;segments+=1
+        f0=Q(fs[j],den)
+        change=Q(fs[j+1]-fs[j],den)
+        # integral_alpha^{1/9} w_A + integral_{1/9}^{ratio*alpha} F
+        # = qa*alpha^2+qb*alpha+qc throughout this grid cell.
+        qa=Q(9,2)+Q(grid,2)*change*ratio*ratio
+        qb=-intercept+ratio*f0-ratio*i*change
+        qc=(constant+Q(prefix[j],2*grid*den)-Q(i,grid)*f0
+            +Q(i*i,2*grid)*change)
+        candidates=[(left,'left'),(right,'right')]
+        if qa<0:
+            critical=-qb/(2*qa)
+            if left<critical<right:
+                candidates.append((critical,'vertex'))
+                vertices+=1
+        for alpha,kind in candidates:
+            capacity=(qa*alpha+qb)*alpha+qc
+            if winner is None or capacity>winner[0]:
+                winner=(capacity,alpha,i,kind)
+    assert last==high and winner is not None
+    if grid==20160:
+        assert segments==590
+    capacity,alpha,cell,kind=winner
+    gap=Q(C[0],S)-capacity
+    assert gap>=Q(3,10000)
+
+    # A decreasing affine lattice sum costs at most ca beyond its integral.
+    # B right-grid cells cost at most F(1/9)+total_variation(F).
+    variation=Q(sum(abs(fs[j+1]-fs[j]) for j in range(len(fs)-1)),den)
+    rounding=ca+Q(fs[0],den)+variation
+    assert rounding<Q(113,40)
+    assert curvplus<82
+    # For n>=10000 the left term increases and the last term decreases.
+    assert Q(3,10000)*10000-Q(113,40)-Q(41,4*10000)==Q(6959,40000)>0
+    return {'ratio':str(ratio),'alpha_domain':['1/10','1/9'],
+            'alpha_cells':segments,'interior_critical_points':vertices,
+            'maximum_capacity':str(capacity),'maximizing_alpha':str(alpha),
+            'maximizing_cell':cell,'maximizing_location':kind,
+            'uniform_integral_gap':str(gap),'gap_lower_bound':'3/10000',
+            'F_total_variation':str(variation),'finite_rounding':str(rounding),
+            'finite_rounding_upper':'113/40',
+            'strict_ratio_for_all_n_at_least':10000}
+
+def finite_length_2000_certificate(fs,den,grid):
+    """Literal lattice cuts at n=2000, using the same certified F profile."""
+    n=2000;q=n//9;first=n//10+1;last=(n-1)//3
+    total=Q(sum(evalnum(2*x-1,2*n) for x in range(1,n+1)),
+            S*(2*n)**D)
+    # F(d/n) has common denominator n*den after exact interpolation.
+    prefix=[0]
+    for d in range(q+1,last+1):
+        i,remainder=divmod(d*grid,n)
+        j=i-grid//9
+        assert 0<=j<len(fs)-1
+        numerator=(n-remainder)*fs[j]+remainder*fs[j+1]
+        assert numerator>=0
+        prefix.append(prefix[-1]+numerator)
+    tails=[Q(value,n*den) for value in prefix]
+    intercept=Q(190001,100000)
+    def allowance(m,count=None):
+        k=q-m+1 if count is None else count
+        assert 0<=k<=q-m+1
+        return intercept*k-Q(9,2*n)*k*(2*m+k-1)
+    def first_capacity_admissible(aweight):
+        for j,tail in enumerate(tails):
+            if aweight+tail>=total:
+                return q+j
+        return None
+
+    expected=[530,533,535,538,540,543,545,548,550,553,
+              555,558,561,564,567,571,575,579,585]
+    rows=[];excluded=[];previous_margins=[]
+    for m in range(first,q+1):
+        aweight=allowance(m)
+        minimum=first_capacity_admissible(aweight)
+        if minimum is None:
+            assert aweight+tails[-1]<total
+            excluded.append(m)
+            continue
+        assert minimum>q
+        previous=total-aweight-tails[minimum-q-1]
+        assert previous>0
+        previous_margins.append(previous)
+        rows.append({'m':m,'M_at_least':minimum})
+    assert [row['m'] for row in rows]==list(range(201,220))
+    assert [row['M_at_least'] for row in rows]==expected
+    assert excluded==[220,221,222]
+    assert min(previous_margins)>Q(1,1000)
+    assert min(row['M_at_least'] for row in rows)==530
+    assert min(Q(row['M_at_least'],row['m']) for row in rows)==Q(555,211)
+    assert Q(555,211)>Q(263,100)
+
+    # At most three A rows have maximal weight at moduli 201,202,203.
+    a3=allowance(first,3)
+    assert a3==Q(297303,100000)
+    minimum_a3=first_capacity_admissible(a3)
+    assert minimum_a3==593
+    assert total-a3-tails[592-q]>Q(1,50)
+    return {'n':n,'literal_W_sum':str(total),'smallest_modulus_at_most':219,
+            'largest_modulus_at_least':530,'ratio_lower_bound':'555/211',
+            'A_at_most_3_forces_M_at_least':593,
+            'conditional_modulus_table':rows,
+            'excluded_smallest_moduli':excluded,
+            'minimum_previous_M_deficit':str(min(previous_margins))}
+
 def certify(grid=20160,usub=512,output=None):
     assert grid%2520==0 and usub%2==0
     started=time.monotonic()
@@ -204,6 +328,8 @@ def certify(grid=20160,usub=512,output=None):
     assert boundary<Q(351,1000)
     assert second<31
     finite=finite_consequences(ca,delta)
+    ratio_report=restricted_ratio_certificate(fs,den,grid,ca,curvplus)
+    finite2000=finite_length_2000_certificate(fs,den,grid)
     report={'degree':D,'scale':S,'legendre_coefficients':C,
             'grid':grid,'usub':usub,'cminus':cminus,
             'curvature_positive_integral':str(curvplus),'A_phase_bound':str(amax),
@@ -213,6 +339,8 @@ def certify(grid=20160,usub=512,output=None):
             'F_positive_jumps':str(jumps),'gap':str(gap),
             'finite_boundary':str(boundary),'finite_second':str(second),
             'asymptotic_A_density':str(gap/amax),'finite_consequences':finite,
+            'restricted_ratio_certificate':ratio_report,
+            'length_2000_certificate':finite2000,
             'seconds':time.monotonic()-started}
     if output:output.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:float(Q(v)) if isinstance(v,str) else v for k,v in report.items()

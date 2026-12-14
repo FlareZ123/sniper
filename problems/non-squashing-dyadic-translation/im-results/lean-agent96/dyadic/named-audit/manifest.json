@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "problems/non-squashing-dyadic-translation/results/DyadicTranslation.lean",
+  "source_blob": "dae736b2cf719ed204ef5733c8cbbfbbf701bb01",
+  "source_sha256": "24df5ac6a4bb8334e282f7f4353323df5131ac7a5193514a4161dee30cfa6ffc",
+  "claimed_revision": "94b7423320a392ee74fabe91c381003bf5c21cdd",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "9d3b1b99cb9e0cdd168f169d43c24a60912e1f88bb2561559d48dfd4c922aa31",
+  "declarations": [
+    "NonSquashing.dyadic_translation",
+    "NonSquashing.coefficient_support",
+    "NonSquashing.dyadic_translation_open",
+    "NonSquashing.reversed_row_translation"
+  ],
+  "allowed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.974,
+    "log_sha256": "ac7812b1ab4eac1546bc64c3a946d775f2e9721955c961b82bd0edfa3ef04978"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.618,
+    "log_sha256": "ca9ac449c44357452d4e0da7c10cfd2b1323cfcda8081aa6a6d807def8810ab3"
+  },
+  "results": [
+    {
+      "declaration": "NonSquashing.dyadic_translation",
+      "type_diagnostic": "NonSquashing.dyadic_translation : ∀ (m r : Nat), r ≤ 2 ^ m → NonSquashing.row (2 ^ m + r) = NonSquashing.translate m r",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "NonSquashing.coefficient_support",
+      "type_diagnostic": "NonSquashing.coefficient_support : ∀ (k n : Nat), n < 2 ^ k → NonSquashing.row n (k + 1) = 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "NonSquashing.dyadic_translation_open",
+      "type_diagnostic": "NonSquashing.dyadic_translation_open : ∀ (m r : Nat),\n  r < 2 ^ m →\n    NonSquashing.row (2 ^ m + r) =\n      NonSquashing.psum (m + 1) fun k =>\n        NonSquashing.scale (NonSquashing.row r k) (NonSquashing.shifts k (NonSquashing.row (2 ^ (m - k))))",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "NonSquashing.reversed_row_translation",
+      "type_diagnostic": "NonSquashing.reversed_row_translation : ∀ (m r : Nat),\n  r < 2 ^ m →\n    NonSquashing.reverse (m + 1) (NonSquashing.row (2 ^ m + r)) =\n      NonSquashing.psum (m + 1) fun k =>\n        NonSquashing.scale (NonSquashing.row r k) (NonSquashing.reverse (m - k + 1) (NonSquashing.row (2 ^ (m - k))))",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.875,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "1918a17e9b0ff6dd5cb8be289707fcc33f6d51766843c179c70014cdb3afe368"
+  },
+  "olean_sha256": "1918a17e9b0ff6dd5cb8be289707fcc33f6d51766843c179c70014cdb3afe368"
+}

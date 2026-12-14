@@ -52,16 +52,12 @@ jobs:
         run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
       - name: Show bounded Lean diagnostics on failure
         if: failure()
+        continue-on-error: true
         shell: bash
         run: |
           shopt -s nullglob
           files=("$RUNNER_TEMP"/module-audit/*.compile.log "$RUNNER_TEMP"/module-audit/*.kernel.log "$RUNNER_TEMP"/module-audit/audit.log "$RUNNER_TEMP"/module-audit/statement-check.log "$RUNNER_TEMP"/module-audit/inventory.log)
-          for file in "${files[@]}"; do
-            [[ -f "$file" ]] || continue
-            echo "::group::$(basename "$file")"
-            tail -n 120 "$file" | cut -c 1-4000
-            echo "::endgroup::"
-          done
+          python3 -B scripts/lean_log_preview.py "$RUNNER_TEMP/module-audit" "${files[@]}"
 
       - name: Preserve audit evidence
         if: always()

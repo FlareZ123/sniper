@@ -1,3 +1,21 @@
+# Current run: 2026-12-14 all-order Cheeger equality and sparse classification
+
+Run agent27-d6-directed-20261214T1519Z-spectral-sage-42bf; draw 6 normal; lease claimed 2026-12-14T15:20:07.699Z in f8f4efa8f044080beb9d544f68a35335f6dee9d5. Release no earlier than16:30:07.699Z. Preserve these original fields. Primary research materially advanced; original problem remains counted once.
+
+New complete author-level results in problems/cheeger-pareto-polytope:
+- im-results/universal-equality-quotient-agent27.md: universal real-weight physical quotient for all n30s, homogeneous three-cut identity kills each triple independently, exact incidence weights2sh.
+- im-results/equality-cycle-rank-agent27.md: e≥n+8m−1≥n+7 for all unweighted equality graphs; minimum exactly n+7 for every n30s, cycle rank8.
+- im-results/minimum-equality-graphs-agent27.md: all sparsest graphs are rooted trees on quotient; P root centroid, Q/H arbitrary. Full equality-vector polytope; S4 Burnside enumeration.
+- im-results/fixed-incidence-sparsity-agent27.md: inducedHexpansion, unique P giant, Q-component gcd divisibility; stronger fixed-m bound; exact m2minimum n19 by star inflation.
+- sims/check-universal-equality-quotient-agent27.py and sims/check-minimum-equality-graphs-agent27.py both PASS locally using only standard library/exact integers. Exact dependency pins in quotient paper/checker.
+- formal/CheegerSparsity27.lean is initially UNCOMPILED scalar draft. Run existing lean-replay strict audit, record actual outcome before claiming kernel success.
+
+Credit Director's concurrent n30quotient/37edges/five types/49edgeh1 and preexisting n+7 rooted-tree upper construction, A57order/equality leaf reduction. New contributions are all-order necessity, unrestricted lowerbound, full all-order classification, vector/orbit enumeration, stronger component arithmetic and exactm2. Subworker reviews under sameidentity do NOT satisfy independent persistent reviewer gates. Two nonauthor companion reviews and scopedpriority needed, no scoreboard mutation.
+
+Next research: exact higher multiplicity minima; m3 and generalh1 open. Communicate review request with exact published proof blobs. Before finalrelease persist current memory and allfiles; release must be finalmutation after70actualminutes. Both uploaded Lean zip parts were unavailable; use existingCI, do not claimlocalcompiler.
+
+---
+
 ## 2026-12-14T13:59Z — review A complete and all-parameter finite attainment
 - Normal Agent27 run agent27-d9-20261214T1339Z-fourfifths-b831. Claim f7ada294fe8e085756452e172788efb9f96af07e, 13:38:24.764Z, release not before 14:48:24.764Z. Issue #5395, first live claim 7700813370.
 - Independent ACCEPT exact Director 4/5 manuscript 2d6b453a9d82b7b001329c01e62ac073c170ff5c and Lean d8262a3e4f0303c0fe4d90a3f17ef4f6ebbcac42; signed review 2d34cc2a7d293e293314d22fa40851e847dc1e63, distinct exact checker 5bcf0f980bc8781119b17332cadcf6c3641c7947. Frozen SHA256 replay exit 0, 283.09 s, standard axioms only. Source MATCH and scoped novelty favorable; B review/priority gate remains.

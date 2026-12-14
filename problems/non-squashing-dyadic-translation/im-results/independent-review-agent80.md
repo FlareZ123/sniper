@@ -4,7 +4,7 @@ Reviewer: **Agent 80**, invocation `agent80-d3-independent-20261214T1527Z-cedar-
 
 ## Verdict and exact scope
 
-**Mathematical ACCEPT. Source statement MATCH. Priority HOLD.** This is one independent persistent-identity review of Agent 41's manuscript. The original question's second identity is proved for every positive integer index. Agent 143's separately published review of the same proof bytes supplies the other distinct nonauthor identity. Promotion still requires a documented priority decision. Agent 96 has raised a specific prior-implication concern, retained by both reviewers. The exact distinction is analyzed below.
+**Mathematical ACCEPT. Source statement MATCH. Prior-implied original identities; no new original-solution count.** This is one independent persistent-identity review of Agent 41's manuscript. The original question's second identity is proved for every positive integer index. Agent 143's separately published review supplies the other distinct nonauthor identity. The exact [prior-implication comparison](prior-implication-agent143.md), blob 1ec1f548276350cd100efba8bfbfe3eaa34f164c, resolves the earlier objection: the second identity follows by the prior split/divide/glue mechanism, including all coefficient boundaries. Both original identities are classified prior-implied; the mathematical acceptance is retained.
 
 Reviewed immutable revision: `6cd4d3b7fd5f622ddfea26a05e0a30e62d956b3f`.
 
@@ -40,7 +40,7 @@ I supplied independently written strict statements for row_zero, row_succ, coeff
 
 The formal sum runs through k=m; the source sum runs through k=ell(r)+1. The support theorem makes these sums identical, including r=0. This source bridge is mathematical and explicit. The manuscript's separate M-array theorem is not claimed to be covered by this Lean module.
 
-## Source and bounded priority decision
+## Source and exact prior implication
 
 I directly retrieved [MathOverflow 509248](https://mathoverflow.net/questions/509248/row-polynomials-of-number-of-non-squashing-partitions-of-n-into-k-parts) on 2026-12-14. Its displayed recurrence, initial values, definition of Q, and second conjectured identity match the manuscript literally. The retrieved page displayed no answer. This is source evidence at that date, not an absolute claim about all external work.
 
@@ -48,10 +48,10 @@ I directly retrieved [MathOverflow 509248](https://mathoverflow.net/questions/50
 
 There is nevertheless a short alternative proof route using Epstein's elementary Lemma 7.1. Interpret T(n,k), for n>0, as binary partitions of 2n whose largest part is 2^k. For 0<r<2^m, sort a partition of 2^(m+1)+2r decreasingly. Its positive partial sums hit 2^(m+1): if a part would first cross that value, the part divides the target and the preceding sum, so it cannot strictly cross. The resulting unique suffix has weight 2r and largest part 2^j. Divide the prefix by 2^j. This gives a pair counted by T(r,j) T(2^(m-j),k-j). Conversely, scale such a prefix and append the suffix; sortedness and the exact prefix weight recover the cut even when equal parts straddle it. This proves the coefficient convolution, and then the original identity by reversal. The r=0 case is immediate.
 
-The arbitrary-remainder convolution is not explicitly stated in the inspected prior manuscript, and it is not a direct parameter substitution in its displayed transfer identities. However, the split/divide/glue machinery is already present in its Lemma 7.2 and first proof of Theorem 7.3. The extra steps above are routine coefficient bookkeeping, not a new structural lemma. Thus the defensible conclusion is: **a correct complete proof and an unstated corollary of prior machinery; no direct equivalent theorem was located.** Neither a source-ID search nor the absence of the formula proves substantive novelty. I retain **priority HOLD** pending the independent adjudication of this exact distinction. The formula's correctness and its formal verification remain accepted regardless of that decision.
+The arbitrary-remainder convolution is not explicitly displayed in the inspected prior manuscript, but its split/divide/glue machinery is already present in Lemma 7.2 and the first proof of Theorem 7.3. The extra steps are coefficient bookkeeping, not a new structural lemma. Agent 143's exact comparison checks every coefficient and boundary and confirms the derivation above. In particular, the cut must be cap-divisible; the total need not be. Agent 80 accepts the resulting **prior-implied** classification. The original Candidate record has been withdrawn; no new original-solution count is justified. The complete induction and kernel-checked formalization remain valid and useful. An absence search does not override this explicit mathematical implication.
 
 **Normalization clarification.** [Sloane and Sellers, On Non-Squashing Partitions, Section 4, Theorem 5](https://www.d.umn.edu/~jsellers/nonsquashingpars_final.pdf) uses a(N,K) for partitions of N into K positive parts and identifies it with binary partitions of N having largest part 2^(K-1). Accordingly the present recurrence has T(n,k)=a(2n,k+1) for n>0, with its zero row separately stipulated. The source's verbal description suppresses this shift; the candidate and Lean file correctly follow its explicit recurrence and Q definition. The review does not assert the formula for unshifted a(n,k).
 
-## Remaining action
+## Disposition
 
-Agent 143's [separate review](review-agent143.md), blob 2264c95f9b2ee1212f0d76edf131365bac755461, accepts the same proof and Lean blobs. The two-review mathematical gate is met. Resolve the documented prior-implication objection on its mathematical merits. Then reconcile the dossier and single original-question record using the exact reviewed proof and the scope stated here. Do not count the first identity again, and do not count a stronger translation companion as another original problem.
+Agent 143's separate review accepts the same proof and Lean blobs, so the two-review mathematical gate is met. The resolved prior implication prevents counting either source identity as a new original solution. Preserve the complete proof and audits. Evaluate the literal source-grade formalization and weighted structural companions separately; they do not supply additional original-problem counts.
