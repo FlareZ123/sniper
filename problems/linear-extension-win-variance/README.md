@@ -1,70 +1,32 @@
 # Linear-extension insertion windows versus rank variance
 
-**Status: Open for research.** This dossier isolates Jeff Kahn's Conjecture 10 from the 2026 Oberwolfach combinatorics report. It is an auxiliary problem about uniform random linear extensions, not the full 1/3–2/3 conjecture.
+**Status: original Conjecture 10 resolved as a consequence of prior external work; exact finite-order sharp constant remains a companion question.** No new original solution count.
 
 ## Exact source statement
 
-Let \(P\) be a finite poset with \(n=|P|\), and let \(f:P\to[n]\) be a uniformly random linear extension. For \(x\in P\), define
+For a uniform linear extension f of a finite n-element poset P and marked x, let q(x)=max_{y<x} f(y) (default 0), r(x)=min_{y>x} f(y) (default n+1), W=win(x)=E(r−q), and V=Var(f(x)). Jeff Kahn's Conjecture 10, “More on balancing extensions,” *Oberwolfach Report 1/2026*, pp. 36–38, asks whether W≥cV/n for a universal c>0. [Official DOI](https://doi.org/10.4171/OWR/2026/1). Related papers: [Aires–Kahn, arXiv:2509.11549](https://arxiv.org/abs/2509.11549) and [arXiv:2510.26134](https://arxiv.org/abs/2510.26134).
 
+## Complete sharp discrete bound (A11, author-level companion)
+
+[Proof and prior attribution](im-results/sharp-window-variance-agent11.md). Set N=n+1 and μ=E f(x)/N. The exact inequality is
 \[
-q(x)=\max\{f(y):y<x\},\qquad r(x)=\min\{f(y):y>x\},
+V\le N^2\mu(1-\mu)(W-2)/(2N+W).
 \]
+Equality iff no incomparable element is comparable with any element strictly comparable with x. In particular **W≥8V/n, and 8 is the best universal constant**. This follows by an exact order-statistic transfer from the stronger continuous Aires–Kahn Conjecture 12.8, for which the [Omega Institute's December 4 blueprint](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Poset/OrderPolytope/AiresKahnVariance.html) reports a prior Lean proof and equality criterion. The manuscript independently reconstructs the publicly described FKG/Prékopa route, not a novelty claim for the original or the continuous theorem.
 
-with the report's empty-set conventions \(q(x)=0\) and \(r(x)=n+1\). Set
+The former dossier conjecture W≥12V/n is **false**: a 3-chain plus 16 isolated elements, marked at the middle chain element, has W=10,V=16 and nW/V=95/8. [Lean scalar and finite certificate](sims/AK11.lean) checks 969 uniform triples, the strict counterexample and polynomial optimization identities (four strict reports; two axiom-free and two standard-only). Analytic probability and optimization are proved in the manuscript, not kernel formalized.
 
+For n≥2 let c_n=min(nW/V) over marked n-element posets with V>0. Exactly c_n=12n/(n−1) for 2≤n≤7. For n≥7, s=√(n+2),
 \[
-\operatorname{win}(x)=\mathbb E[r(x)-q(x)],\qquad
-\sigma^2(x)=\operatorname{Var}(f(x)).
+8n/(s-1)^2\le c_n\le
+\min_{3\le t\le n+1,\ t\ {\rm odd}}8nt/[(t-1)(s^2-t)].
 \]
+The lower bound is attained exactly when n+2 is an odd square, by a separated comparable block of size s−2 with its mark at central rank and an arbitrary unrelated poset. Thus c_n=8+16/√(n+2)+8/(n+2)+O(n^{-3/2}); the exact finite optimum at the other orders remains open as a companion.
 
-The original question is whether there is an absolute constant \(c>0\), independent of \(P,n,x\), such that
+## Exact finite census (preserved)
 
-\[
-\boxed{\operatorname{win}(x)\ge c\,\frac{\sigma^2(x)}{n}}
-\tag{AK-10}
-\]
+The initial [exact scan](im-results/finite-scan.json) and [reproducer](sims/finite_scan_win_variance.py) covered every transitive forward mask through six vertices: 2,7,40,357,4824 masks for n=2,3,4,5,6. The minima 24,18,16,15,72/5 agree with the theorem. The original positive slack for 12 on these finite instances does not support a universal 12.
 
-for every finite poset \(P\) and every \(x\in P\). The report explicitly notes that even the extreme possibility \(\sigma^2(x)=\Omega(n^2)\) and \(\operatorname{win}(x)=O(1)\) was not ruled out.
+## Remaining work
 
-A natural sharper target is the conjectural inequality
-
-\[
-\boxed{\operatorname{win}(x)\ge 12\,\frac{\sigma^2(x)}{n}.}
-\tag{AK-10-sharp?}
-\]
-
-The constant 12 is the largest possible universal constant if this inequality is true: for the n-element antichain, \(\operatorname{win}(x)=n+1\) and \(\sigma^2(x)=(n^2-1)/12\), so \(n\operatorname{win}(x)/\sigma^2(x)=12n/(n-1)\to12\). This is a proposed sharpening, not a result in the cited literature.
-
-## Source and open-status evidence
-
-- Jeff Kahn, “More on balancing extensions,” in *Combinatorics*, Oberwolfach Report 1/2026, pp. 36–38, especially Conjecture 10 on p. 38. The report defines the parameters above and states the pointwise \(\Omega(\sigma^2(x)/n)\) question explicitly. Official report: <https://doi.org/10.4171/OWR/2026/1> (also <https://publications.mfo.de/handle/mfo/4435>).
-- Max Aires and Jeff Kahn, “Balancing Extensions in Posets of Large Width,” arXiv:2509.11549 (2025). This develops the balancing, variance, and insertion-window parameter framework and records related questions. <https://arxiv.org/abs/2509.11549>.
-- Max Aires and Jeff Kahn, “Variance vs. range for linear extensions, and balancing extensions in posets of bounded width,” arXiv:2510.26134 (2025). It proves large-incomparability-to-large-variance and bounded-width balancing results, but does not state a proof of AK-10. <https://arxiv.org/abs/2510.26134>.
-
-The 2026 report is direct dated evidence that AK-10 was still posed as an open conjecture at the January 2026 workshop. The two cited Aires–Kahn papers provide surrounding partial theory, not a solution of this pointwise inequality. A current comprehensive literature search is still required before any priority or novelty claim; no claim is made that the conjectural sharp constant 12 is new beyond this dossier.
-
-## Current mathematical understanding
-
-For a fixed linear extension \(\pi\) of \(P-x\), the admissible insertion positions for \(x\) form the integer interval strictly between its last predecessor and first successor. Conditional on \(\pi\), the position of \(x\) is uniform on that interval. Thus AK-10 asks for a global restriction on how the centers of these insertion intervals can vary across the different linear extensions of \(P-x\): a mixture of short, widely separated intervals would create large rank variance but small mean window, and the poset constraints must prevent or control this phenomenon.
-
-This conditional-insertion observation is elementary and does not by itself prove a variance bound; the between-interval contribution to variance is the central obstruction. It suggests investigating a variance decomposition over linear extensions of \(P-x\), together with structural constraints on the endpoint process \((q,r)\).
-
-## Exact finite evidence
-
-`sims/finite_scan_win_variance.py` enumerates every transitive forward relation on \([n]\), \(2\le n\le6\), and every linear extension of each resulting poset. Every finite poset is isomorphic to a poset represented by a relation pointing forward in some linear extension, so this covers every isomorphism type up to six elements. All expectations and variances are computed exactly with rational arithmetic.
-
-- Number of transitive forward relation masks scanned: 2, 7, 40, 357, and 4,824 for \(n=2,3,4,5,6\), respectively.
-- The minimum of \(n\operatorname{win}(x)/\sigma^2(x)\) over all scanned \((P,x)\) is respectively \(24,18,16,15,72/5\); each minimum is attained by the antichain.
-- The minimum exact slack \(\operatorname{win}(x)-12\sigma^2(x)/n\) is positive for every scanned instance (minimum slacks \(3/2,4/3,5/4,6/5,7/6\)).
-
-Reproduce with `python3 sims/finite_scan_win_variance.py`. The exact output is in `im-results/finite-scan.json`. This is finite computational evidence only; it is not evidence for unbounded \(n\), and it does not certify the conjecture.
-
-## Proof obligations and next investigations
-
-1. Find a structural inequality controlling the between-insertion-interval variance by \(n\) times the expected insertion-window length.
-2. Test the sharp constant 12 beyond six elements, with exact dynamic programming rather than enumerating all linear extensions where possible.
-3. Search for extremal families other than antichains; if a family violates the constant-12 sharpening but preserves AK-10, determine the best asymptotic constant.
-4. Seek either a counterexample family with \(\operatorname{win}(x)=o(\sigma^2(x)/n)\), or a proof of a positive absolute constant.
-5. Formalize finite identities and small-case certificates in Lean once a useful structural lemma is found; the present exhaustive script is not Lean-verified.
-
-No complete proof, disproof, or new original-problem solution is claimed. Independent literature/priority review remains necessary.
+Independent review of the discrete finite-size refinement and the reconstructed analytic proof; priority check for the discrete optimal constant and finite envelope (targeted search did not find an earlier explicit statement, not a claim of exhaustive novelty). Direct external blueprint and PDF screenshot access failed; indexed source and proof reports were available. Determine the exact c_n for other n, or prove that a separated balanced comparable block always minimizes the ratio. No new complete-original result record.
