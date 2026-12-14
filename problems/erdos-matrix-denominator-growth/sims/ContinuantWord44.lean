@@ -37,7 +37,8 @@ theorem reversePair_bounds (w : List Int) :
   induction w with
   | nil =>
       intro _
-      grind
+      simp only [reversePair]
+      omega
   | cons a w ih =>
       intro hw
       have ha : 2 ≤ a := hw a (by simp)
@@ -291,5 +292,114 @@ theorem wordPair_common_denominator (w : List Int) (L : Int)
 #print axioms tridiagonal_endpoint_nonzero
 #print axioms tridiagonal_entry_divides
 #print axioms wordPair_common_denominator
+
+end ContinuantWord44
+
+
+namespace ContinuantWord44
+
+/-! Exact bridge between the sequence and chronological word definitions. -/
+
+def prefixWord (w : Nat → Int) : Nat → List Int
+  | 0 => []
+  | n + 1 => prefixWord w n ++ [w n]
+
+theorem prefixWord_length (w : Nat → Int) (n : Nat) :
+    (prefixWord w n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [prefixWord, ih]
+
+theorem wordPair_prefix (w : Nat → Int) (m : Nat) :
+    wordPair (prefixWord w (m + 1)) =
+      (continuant w (m + 1), continuant w m) := by
+  induction m with
+  | zero =>
+      change wordPair ([] ++ [w 0]) = (w 0, 1)
+      rw [wordPair_append, wordPair_nil]
+      simp
+  | succ m ih =>
+      change wordPair (prefixWord w (m + 1) ++ [w (m + 1)]) =
+        (w (m + 1) * continuant w (m + 1) - continuant w m,
+          continuant w (m + 1))
+      rw [wordPair_append, ih]
+
+theorem prefixWord_digits (w : Nat → Int) :
+    ∀ n : Nat, (∀ i : Nat, i < n → 2 ≤ w i) → Digits (prefixWord w n) := by
+  intro n
+  induction n with
+  | zero =>
+      intro _ a ha
+      simp [prefixWord] at ha
+  | succ n ih =>
+      intro hw
+      have ht := ih (fun i hi => hw i (by omega))
+      intro a ha
+      change a ∈ prefixWord w n ++ [w n] at ha
+      rcases List.mem_append.mp ha with h | h
+      · exact ht a h
+      · have he : a = w n := by simpa using h
+        subst a
+        exact hw n (by omega)
+
+theorem continuant_pair_bezout (w : Nat → Int) (m : Nat) :
+    ∃ a b : Int, a * continuant w (m + 1) + b * continuant w m = 1 := by
+  obtain ⟨a, b, hab⟩ := wordPair_bezout (prefixWord w (m + 1))
+  rw [wordPair_prefix] at hab
+  exact ⟨a, b, hab⟩
+
+theorem continuant_prefix_injective (w v : Nat → Int) (m : Nat)
+    (hw : ∀ i : Nat, i < m + 1 → 2 ≤ w i)
+    (hv : ∀ i : Nat, i < m + 1 → 2 ≤ v i)
+    (hnew : continuant w (m + 1) = continuant v (m + 1))
+    (hold : continuant w m = continuant v m) :
+    prefixWord w (m + 1) = prefixWord v (m + 1) := by
+  apply wordPair_injective (prefixWord w (m + 1)) (prefixWord v (m + 1))
+    (prefixWord_digits w (m + 1) hw) (prefixWord_digits v (m + 1) hv)
+  rw [wordPair_prefix, wordPair_prefix, hnew, hold]
+
+theorem continuant_common_denominator (w : Nat → Int) (m : Nat) (d L : Int)
+    (hp : d * continuant w (m + 1) ∣ L)
+    (hq : d * continuant w m ∣ L) :
+    d * continuant w (m + 1) * continuant w m ∣ L :=
+  common_factor_product d (continuant w (m + 1)) (continuant w m) L
+    (continuant_pair_bezout w m) hp hq
+
+/-! A generic source covers the original 1/3 and the pendant-gadget 1/2. -/
+
+theorem alternating_eq_or_neg (c : Rat) (m : Nat) :
+    alternating c m = c ∨ alternating c m = -c := by
+  induction m with
+  | zero => exact Or.inl rfl
+  | succ m ih =>
+      simp only [alternating]
+      grind
+
+theorem tridiagonal_source_entry_divides
+    (w : Nat → Int) (x : Nat → Rat) (m : Nat) (c : Rat) (d : Int)
+    (hsource : (d : Rat) * c = 1)
+    (hfirst : (w 0 : Rat) * x 0 + x 1 = c)
+    (hrows : ∀ i : Nat, i < m → x i + (w (i + 1) : Rat) * x (i + 1) + x (i + 2) = 0)
+    (hboundary : x (m + 1) = 0)
+    (L a b : Int) (y z : Rat)
+    (hy : (L : Rat) * y = (a : Rat))
+    (hz : (L : Rat) * z = (b : Rat))
+    (hentry : x m = y - z) : d * continuant w (m + 1) ∣ L := by
+  have he := tridiagonal_endpoint w x c m hfirst hrows hboundary
+  rw [hentry] at he
+  have hu : ((d * continuant w (m + 1) : Int) : Rat) * (y - z) = 1 ∨
+      ((d * continuant w (m + 1) : Int) : Rat) * (y - z) = -1 := by
+    rcases alternating_eq_or_neg c m with hp | hn
+    · left
+      rw [Rat.intCast_mul, Rat.mul_assoc, he, hp, hsource]
+    · right
+      rw [Rat.intCast_mul, Rat.mul_assoc, he, hn, Rat.mul_neg, hsource]
+  exact clears_signed_difference_divides (d * continuant w (m + 1)) L a b y z hy hz hu
+
+#print axioms wordPair_prefix
+#print axioms continuant_pair_bezout
+#print axioms continuant_prefix_injective
+#print axioms continuant_common_denominator
+#print axioms tridiagonal_source_entry_divides
 
 end ContinuantWord44
