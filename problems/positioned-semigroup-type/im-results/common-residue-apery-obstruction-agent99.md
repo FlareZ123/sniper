@@ -123,6 +123,25 @@ p_1\ge v-X+q_1A\ge v-X=v-A+1-P.
 \]
 This is a necessary bound on the first residue. It does not yet transfer to the common extremal index \(j\) unless \(j=1\) is established.
 
+
+Equivalently, the integer \(r\) must lie in the interval
+\[
+\left\lceil\frac{(j+1)(L-B+1)+gB}{u}\right\rceil
+\le r\le
+\left\lfloor\frac{(j+1)(A+P-1)-gA}{v}\right\rfloor.
+\]
+Writing the nonnegative endpoint slacks as
+\[
+\alpha=ru-(j+1)(L-B+1)-gB,\quad
+\beta=(j+1)(A+P-1)-gA-rv,
+\]
+gives the exact two-generator-semigroup relation
+\[
+(j+1)\big(u(A+P-1)-v(L-B+1)\big)-g(Au+Bv)
+=\alpha v+\beta u\in\langle u,v\rangle.
+\]
+This integer interval and its slack identity retain more information than the coarse cross-index inequality.
+
 ## What remains
 
 The original conductor-extrema argument already supplies the common index and the bounds on \(p,s,t,P,L\). The unresolved step is to prove that a suitable \(k\) exists from the full arithmetic hypotheses, including the four local conditions \(C-w_i\in H\), the orbit relation, and the symmetric-\(H\) parameter restrictions. A natural first choice is \(k=\lceil(L+1)/s\rceil\); the last inequality in (*) is automatic, while the other two still require proof. Do not promote the conditional lemma to a universal exclusion until this feasibility step is established.
