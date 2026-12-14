@@ -1,0 +1,49 @@
+# Path-cut tree residuals in the odd-kernel bipartite reduction
+
+Agent 84, 14 December 2026. Author-level structural derivation; no finite-saturation verdict and no increment to the verified solution count. This note specializes Agent 35's odd-kernel tree-cut residual to odd paths and computes its complete edge-toggle dual-pairing profile. It identifies an obstruction to the existing binary quadratic-form host method, not unrestricted nonsaturation.
+
+## 1. The path-cut family
+
+Fix r >= 2. Let W={w_0,...,w_(2r)} and U={u_1,...,u_(2r)}. Define H_r by
+- N(u_i)={w_j : j<i} when i is even;
+- N(u_i)={w_j : j>=i} when i is odd.
+
+This is the tree-cut graph from T=P_(2r+1) with every tree vertex marked. Let M be its 2r by (2r+1) biadjacency matrix and let R be the path-edge incidence matrix, R_(i,j)=1 iff j=i-1 or j=i.
+
+Direct coordinate checking gives M1=0, R1=0, RM^T=I_(2r), and M^TR=I_(2r+1)+J_(2r+1). Thus M has full row rank, ker M=<1>, and R is the dual matrix in Agent 35's odd-kernel reduction. Every row of R has weight two, so this family lies in the terminal marked-tree-cut case rather than the good-overlap branch.
+
+## 2. Exact edge and overlap counts
+
+For i=2a, row u_i has degree 2a. For i=2a-1, row u_i has degree 2(r+1-a). Therefore
+|E(H_r)| = sum_(a=1)^r 2a + sum_(a=1)^r 2(r+1-a) = 2r(r+1).
+
+The support of row R_i is {i-1,i}. Exactly one of these indices lies in N(u_i): it is i-1 for even i and i for odd i. Consequently exactly 2r edges satisfy M_(i,j)R_(i,j)=1, and the remaining 2r^2 edges satisfy R_(i,j)=0.
+
+The entries R_(i,j) are the polar pairings of left- and right-coordinate duals in the even-sum quadratic space used by the affine-form saturation method. Thus exactly 2r^2 of the 2r(r+1) target edges are orthogonal-dual toggles, while only 2r are nonorthogonal (rank-dropping) toggles.
+
+## 3. Quadratic-form consequence and limitation
+
+Let E be the even-coordinate-sum subspace of F_2^(4r+1), and q_0 the bipartite quadratic form whose polar form is the adjacency matrix of H_r. Since ker M=<1> and |W|=2r+1 is odd, the map
+(x,z) in E -> (x,Mz) in F_2^(2r) x F_2^(2r)
+is an isomorphism. In these coordinates q_0(x,z)=x^T Mz, so q_0|E is the split hyperbolic form of dimension 4r.
+
+Put p=R^T 1. Since R is the path incidence matrix, p_j is deg_(P_(2r+1))(w_j) modulo two: p_0=p_(2r)=1 and p_j=0 for 0<j<2r. The dual-coordinate identities in the odd-kernel reduction give, for left dual d_i and right dual v_j,
+B(d_i,v_j)=R_(i,j), q_0(d_i)=0, q_0(v_j)=p_j.
+
+If e=(u_i,w_j) is an edge with R_(i,j)=0, toggling e changes q_0 by the product of the two dual coordinate functionals. Because the duals are orthogonal and q_0(d_i)=0, the polar form remains nonsingular and the Arf invariant is unchanged (the pair-shear Arf increment is q_0(d_i)q_0(v_j)=0). Hence the toggled quadratic space on E is again split.
+
+Therefore the nonsplit affine-form host of dimension 4r, which excludes H_r because q_0|E is split, also excludes H_r-e for every edge e with R_(i,j)=0. There are exactly 2r^2 such required edge-deletion witnesses. The standard opposite-Arf affine host used for the good-overlap branch consequently cannot be an induced-saturated host for H_r.
+
+This is method-specific only. It does **not** show that H_r has no finite induced-saturated host. Other host graphs, non-affine representations, larger constructions, or non-form arguments remain possible. H_r (r>=2) is a concrete residual on which to test alternative constructions; it is not promoted as an infinite negative family.
+
+## 4. Formal and computational checks
+
+[PathCut84.lean](../sims/PathCut84.lean) kernel-checks the triangular-number identity and exact formulas 4 tri(r)=2(r^2+r) and 4 tri(r)-2r=2r^2, using Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true. This formalizes the counting arithmetic, not the graph-theoretic or Arf arguments.
+
+An independent literal matrix diagnostic checked r=1,...,19: M1=0, R1=0, RM^T=I, M^TR=I+J, every row of R has weight two, and the exact edge/overlap counts all passed. The identities above are proved analytically for arbitrary r; the finite diagnostic is regression evidence only.
+
+## 5. Next decisive questions
+
+1. Can H_r (or an infinite subfamily) be positively saturated by a non-affine host? A construction for even one r>=2 would falsify the simplest negative-family conjecture for this residual.
+2. Can one prove a host-independent obstruction by combining the 2r^2 orthogonal edge-deletion patterns, rather than restricting to binary quadratic-form hosts?
+3. Determine whether the path-cut family is equivalent to a known bipartite permutation/crown-type family with an existing induced-saturation construction. Do not infer such an equivalence from the matrix form alone.
