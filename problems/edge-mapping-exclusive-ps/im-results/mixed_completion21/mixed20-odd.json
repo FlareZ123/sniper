@@ -1,0 +1,53 @@
+{
+  "N": 11,
+  "check": {
+    "ignored_deletion_records": 0,
+    "input_clauses": 32058,
+    "rup_additions": 46094,
+    "used_hints": 2146263,
+    "variables": 97049,
+    "verified": true
+  },
+  "core_clauses": 32058,
+  "core_cnf_sha256": "7b70953f56ec2161b018aef1ee3690c1a06b0029fe8884a03ad1211a9fac1bfd",
+  "full_clauses": 510016,
+  "full_cnf_sha256": "db5961b5ee20ac55d88c649409f999db177c7c113f7044bca6b11b716487ea0d",
+  "full_variables": 97049,
+  "generation": "PySAT CaDiCaL195; drat-trim positive-hint core extraction; original-clause subset and injective ID renaming only",
+  "id": "mixed20-odd",
+  "indices_gzip_sha256": "42aa94d09d7e93a78eda70764bc5cea568ecff2ecde1f031645f77238831e3c5",
+  "indices_sha256": "1ebfbe7a21d3d886b56d19968df007b53c061b4574ab51f4c6b00ccdc70b929a",
+  "lrat_gzip_bytes": 4372836,
+  "lrat_gzip_parts": [
+    {
+      "bytes": 1048576,
+      "filename": "mixed20-odd.lrat.gz.part000",
+      "sha256": "4e75571cc6b1c7c11deb1d3b3d8061547e69643034c30212eb295f7181cfc352"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed20-odd.lrat.gz.part001",
+      "sha256": "bd13be69317c48a943bb7c063a6489441998af4b0e0aac0eef307e1fcc14bba2"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed20-odd.lrat.gz.part002",
+      "sha256": "1981bc7899515e874fddc19d3c87cbe5e132941d1b4594ed183db69d9550c8c6"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed20-odd.lrat.gz.part003",
+      "sha256": "c3ab4a98b294e740180349a66e53766e37f32d6e1832e17968ae2cdcb7ea1835"
+    },
+    {
+      "bytes": 178532,
+      "filename": "mixed20-odd.lrat.gz.part004",
+      "sha256": "de3520a0ef7b5fdcfeea53ca58a766943e1492f80ef082f4b8c25b02da3dc8fe"
+    }
+  ],
+  "lrat_gzip_sha256": "c794be499a39edcdaca46df234d651891aeadd2173bf96d09ec044a5d22ab5e0",
+  "lrat_sha256": "d8d03315d72d7bfbc3dedb97cdad4a63978541a433bdfc3fb600458d3312efa8",
+  "mask": 20,
+  "ordinary": true,
+  "q": 1
+}

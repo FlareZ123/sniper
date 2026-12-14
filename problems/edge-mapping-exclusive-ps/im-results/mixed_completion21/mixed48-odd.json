@@ -1,0 +1,103 @@
+{
+  "N": 11,
+  "check": {
+    "ignored_deletion_records": 0,
+    "input_clauses": 50234,
+    "rup_additions": 100736,
+    "used_hints": 7779010,
+    "variables": 99802,
+    "verified": true
+  },
+  "core_clauses": 50234,
+  "core_cnf_sha256": "ed35164d239674935353c958485ffefcbab3aa603e41a10a2aec5f794d122248",
+  "full_clauses": 523942,
+  "full_cnf_sha256": "f58a07856a4d764cd39a8934529e1d646c92c3b05a0541418f46480cfab1f1a5",
+  "full_variables": 99802,
+  "generation": "PySAT CaDiCaL195; drat-trim positive-hint core extraction; original-clause subset and injective ID renaming only",
+  "id": "mixed48-odd",
+  "indices_gzip_sha256": "f63f428c238f164a6100ee3f07f27aae9276fd23aa9819997b99a77cba8d0e52",
+  "indices_sha256": "b0f9fbfe4897093e9d01fd1404a479a8503bf49fd742a5e2bb8ab75c61f72cc5",
+  "lrat_gzip_bytes": 15680468,
+  "lrat_gzip_parts": [
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part000",
+      "sha256": "74c809b3b7e87bb4c0969b03ede0b4cec33eed156a21d2902aed539eb0d10e4c"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part001",
+      "sha256": "f1cef0026d649d584b9be4f9c7cfbcfbb20afb313055ffb98f119b0e3379f556"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part002",
+      "sha256": "5abf3a792ea3a6ff81ab1d794720285e4d88c96749504187cee9766a72b272a7"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part003",
+      "sha256": "6a413d2d32143c2441abe73794afd0639cbe19270222c3787059d8a4dffa7afd"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part004",
+      "sha256": "6945e55cdde7202a5ac32119902020c8a2824d97cd60541c793872d4f9274cd8"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part005",
+      "sha256": "a70358c8b0df0e09476a5a7386d312ed0e5f645aaf8a313c5b67678a8dc3834d"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part006",
+      "sha256": "4e66fee06ee58e92995c83363d097292718785c9cc3c8fe79986f24539483077"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part007",
+      "sha256": "ca4f29c6957c7ffd64a95ca8b0a537def43e5ae879dc187f39300dfbfbed5a37"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part008",
+      "sha256": "290a1e8cc1edd715276d93d46886d3fd10dcadfb29d82fbae7e6d52c5677ba77"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part009",
+      "sha256": "755b400e17809a6bd764e394d9465dd22da978cc5a25f732016d576675400472"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part010",
+      "sha256": "fdc2147ae78d4e4771a312e661b5ac11e7459a5886e6e000fd7d4ad82c953706"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part011",
+      "sha256": "bac62bddc40354985fd595856a0e32ee7fb34643bafc2f209786bb3a5c95d63c"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part012",
+      "sha256": "376e620c2941b1c3ee442c19236a14a582e282329b9f6bc4a679d88f80a3fbd5"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed48-odd.lrat.gz.part013",
+      "sha256": "eda2ae48371d4d539933feda7e8ebeee0482e26e839f47443738f03c7fe41c0d"
+    },
+    {
+      "bytes": 1000404,
+      "filename": "mixed48-odd.lrat.gz.part014",
+      "sha256": "d064d00d6a6429e338cf0033ffedce10fbc48cd69e2f724a6a9e3d1871474bd4"
+    }
+  ],
+  "lrat_gzip_sha256": "c7901f849f280d5791062f0cd6060e44e4a0d137612c0dc58600c95f946075e8",
+  "lrat_sha256": "8fa750f1faf60dd0e46a5f7a27b8ab666e4ce99866f5bf2b5fba2a328d7ba1ad",
+  "mask": 48,
+  "ordinary": true,
+  "q": 1
+}

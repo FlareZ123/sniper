@@ -1,0 +1,26 @@
+{
+  "N": 10,
+  "check": {
+    "ignored_deletion_records": 0,
+    "input_clauses": 9658,
+    "rup_additions": 1969,
+    "used_hints": 107699,
+    "variables": 64397,
+    "verified": true
+  },
+  "core_clauses": 9658,
+  "core_cnf_sha256": "880a308dfc1422f02f1804f41d1839f276d8303996a6a17ca77943271a12e7b0",
+  "full_clauses": 332505,
+  "full_cnf_sha256": "302f8505de2a2e7c92088e31a62023ba21230ea582ba05c861acb340bc681f55",
+  "full_variables": 64397,
+  "generation": "PySAT CaDiCaL195; drat-trim positive-hint core extraction; original-clause subset and injective ID renaming only",
+  "id": "mixed49-even",
+  "indices_gzip_sha256": "155a0cb2fc60ef11dd5cc2a2dd9b2afc6e59c0342bdc1b5a8035849f0833a078",
+  "indices_sha256": "761f46f4b478e38ed34b01690afb38586615c730b94d8bd89330fc33537b7d05",
+  "lrat_gzip_bytes": 184258,
+  "lrat_gzip_sha256": "88be68bca43e531d0db81ea33e7125f5b71df2a586d1a17eac7d749ac49a106b",
+  "lrat_sha256": "244e2e419ee642a6cc7f8ecfbc96e75d8bce7e5856de33368eed3f681cfe30f9",
+  "mask": 49,
+  "ordinary": false,
+  "q": 0
+}

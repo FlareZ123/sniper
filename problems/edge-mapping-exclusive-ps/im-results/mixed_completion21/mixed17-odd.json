@@ -1,0 +1,75 @@
+{
+  "N": 11,
+  "check": {
+    "ignored_deletion_records": 0,
+    "input_clauses": 58354,
+    "rup_additions": 108322,
+    "used_hints": 4592402,
+    "variables": 97829,
+    "verified": true
+  },
+  "core_clauses": 58354,
+  "core_cnf_sha256": "51388d33d1785278fa82c6865208ccdf1f532a6475f722dc1cc03c55a7634253",
+  "full_clauses": 516436,
+  "full_cnf_sha256": "660a6c2b9490a7a7f59ec9218551eb3feabfa366bb93d54da55858c40e349147",
+  "full_variables": 97829,
+  "generation": "CaDiCaL 2.1.2 native positive-hint LRAT; backwards empty-clause ancestry; original-clause subset and injective ID renaming only",
+  "id": "mixed17-odd",
+  "indices_gzip_sha256": "9c92a50a48c40e44e0e3c42aa1e5589006a112e076165fd3fd18561e47b61ab1",
+  "indices_sha256": "428d393f7db0aac4efc66d23be692fb7155bfe01c66067e7ffbbc19168d2e893",
+  "lrat_gzip_bytes": 9166631,
+  "lrat_gzip_parts": [
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part000",
+      "sha256": "a0a58ba51b1e01f6401b5d47bb69d7eddf01c0154b719c5f50a25565269fa6cb"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part001",
+      "sha256": "064511c2f7b1f1b0e13703ad75b5d0b1f83dac8f074d1f56078d49a01656be18"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part002",
+      "sha256": "0839360d7d9f1ad161f5de1b2909ef5e2c527d6b17ca00239fb2e1745e219418"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part003",
+      "sha256": "211a297d933d69424e782fcfa64c8db64ae6b3a5a7ac608cc3c5ff7476614a80"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part004",
+      "sha256": "76d32c7040cf9bacee5dae82f8ee0822502b6a3d7b1c5ffcb09977858c6210f9"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part005",
+      "sha256": "fae8a6d20a90fe5fab10c27e59edef3718a7b6671e7040ae617c87289481a855"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part006",
+      "sha256": "3b9a301007e210e92863e8de299659cdb62a556947c8c74dbc8a32e5679e8520"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed17-odd.lrat.gz.part007",
+      "sha256": "f8aa81a7e6dfffe2273da8cd14420ed8c95308a23e1fe1d9a428352944a886b4"
+    },
+    {
+      "bytes": 778023,
+      "filename": "mixed17-odd.lrat.gz.part008",
+      "sha256": "86f04676a445d62edb3c3004297b03ccce1d2b3fd03e15b6b34506a43a061bd9"
+    }
+  ],
+  "lrat_gzip_sha256": "8a21413ec517759d3b460b5a615e85be716c97f0506a1b629695ad585142f925",
+  "lrat_sha256": "67f6ae11db2ef49ca77d55dc7be1bd8390d191899fd09da5f91ebcffe64d1856",
+  "mask": 17,
+  "native_lrat_sha256": "4e16bf025804e8211542c7aaec1376a7a210253c5ec26f358523778fe4019b35",
+  "ordinary": true,
+  "producer_commit": "3ff42f04384489916f017acd6d5e7cbfa7257be7",
+  "q": 1
+}
