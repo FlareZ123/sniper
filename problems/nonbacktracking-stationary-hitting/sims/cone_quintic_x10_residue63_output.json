@@ -1,0 +1,35 @@
+{
+  "prime": 71,
+  "x_residue": 9,
+  "local_active_types": [
+    21,
+    59,
+    220,
+    223
+  ],
+  "active_labeled_neighborhoods": 192,
+  "completion_count": 2880,
+  "rank_tests": 144,
+  "counts": {
+    "21": {
+      "graphs": 540,
+      "nonempty_active_core": 24,
+      "rank_tests": 24
+    },
+    "59": {
+      "graphs": 480,
+      "nonempty_active_core": 0,
+      "rank_tests": 0
+    },
+    "220": {
+      "graphs": 1860,
+      "nonempty_active_core": 120,
+      "rank_tests": 120
+    },
+    "223": {
+      "graphs": 0,
+      "reason": "outside edge count would exceed six"
+    }
+  },
+  "nonzero_residue_completions": []
+}

@@ -1,0 +1,742 @@
+{
+  "all_pass": true,
+  "global_zero_tail": {
+    "f": 5,
+    "m": 0,
+    "bmin": 36,
+    "gmin": 2,
+    "certificates": {
+      "positivity": {
+        "terms": 640,
+        "minimum": 1,
+        "constant": 24884297963873276057520336812010372462954126164310014781928929116160000000,
+        "degrees": [
+          39,
+          15
+        ],
+        "sha256": "82b985903844aa23f718c39ad83a25eac8b753e252da56f6c8ba12dc92ecd0bf",
+        "a_degree": 15
+      },
+      "row_contradiction": {
+        "terms": 714,
+        "minimum": 5,
+        "constant": 6262718085069950906249890872939019940448747602570846204414423668408320000000,
+        "degrees": [
+          41,
+          16
+        ],
+        "sha256": "ef1a3637110d2682cfc6041574111a506576f683b500b018ac46df3554ed13cf",
+        "a_degree": 16
+      }
+    }
+  },
+  "fixed_b_tails": [
+    {
+      "f": 5,
+      "m": 0,
+      "b": 25,
+      "gmin": 13,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 4350980883609944064000000000000000000000000000000000000,
+          "constant": 27201261410559897580920321565164378844932096000000000000000000000000000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "4b9c6ae9715b5979f7c3afca49608d128bcd25f3b4415cecb4a5b345ea5a7efe",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 16,
+          "minimum": 56228060649728507904000000000000000000000000000000000000000,
+          "constant": 10572185562962996366090134574339278061844480000000000000000000000000000000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "893ea7221b6855ad679dcfc9b402afbe309166a3574e189d966805bae5cf6a38",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": 0,
+        "b": 25,
+        "X": 30,
+        "u": 24,
+        "q": 26,
+        "D0": 70,
+        "M": 14,
+        "g_coefficient": 24,
+        "constant": 50,
+        "compatible": true,
+        "g_residue": 2,
+        "g_period": 7
+      },
+      "below_cutoff_profiles": [
+        {
+          "m": 0,
+          "X": 30,
+          "f": 5,
+          "b": 25,
+          "a": 35,
+          "p": 36,
+          "Y": 42,
+          "g": 2,
+          "d": 60,
+          "e": 65,
+          "s": 72
+        },
+        {
+          "m": 0,
+          "X": 30,
+          "f": 5,
+          "b": 25,
+          "a": 95,
+          "p": 96,
+          "Y": 114,
+          "g": 9,
+          "d": 120,
+          "e": 130,
+          "s": 144
+        }
+      ]
+    },
+    {
+      "f": 5,
+      "m": 0,
+      "b": 27,
+      "gmin": 8,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 86228828284412544211545748033456696891336908734271062016,
+          "constant": 3983373796633317267071909395397271338970189711032376008696155443560448000,
+          "degrees": [
+            15
+          ],
+          "sha256": "13a25a84989035792d1319e7b2c5781229b57297fd34cfaabb4accbce18fbf9d",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 17,
+          "minimum": 20818102828665314245358902025220259678051339394416870686720,
+          "constant": 1680793537888501109822249062269390429353725170685190763543402875619115008000,
+          "degrees": [
+            16
+          ],
+          "sha256": "e63bf9de1176a504a93cdf449731db80c11712daeb57eae306ac3b448e089d31",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": 0,
+        "b": 27,
+        "X": 32,
+        "u": 26,
+        "q": 28,
+        "D0": 76,
+        "M": 76,
+        "g_coefficient": 26,
+        "constant": 54,
+        "compatible": true,
+        "g_residue": 33,
+        "g_period": 38
+      },
+      "below_cutoff_profiles": []
+    },
+    {
+      "f": 5,
+      "m": 0,
+      "b": 29,
+      "gmin": 6,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 1380826533041182350430780614786759950566090906030571520000,
+          "constant": 5142133138676231636061487841505653953823321278195784692754779471872000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "05a833689afcc5953dc3edcb684a82667143e0e65cfa7538afc1e8679c94aae4",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 17,
+          "minimum": 721712001269524641825154667995213200829210180218645381120000,
+          "constant": 7231385819287859892125424722072498959514376865408545409537640485827379200000,
+          "degrees": [
+            16
+          ],
+          "sha256": "9a72330becd0b4f369c46863e37f8a7dc6e46ff0c225b65964679745fdbbfa1d",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": 0,
+        "b": 29,
+        "X": 34,
+        "u": 28,
+        "q": 30,
+        "D0": 82,
+        "M": 82,
+        "g_coefficient": 28,
+        "constant": 58,
+        "compatible": true,
+        "g_residue": 36,
+        "g_period": 41
+      },
+      "below_cutoff_profiles": []
+    },
+    {
+      "f": 5,
+      "m": 0,
+      "b": 31,
+      "gmin": 5,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 18382976774136086264791683331077520723279872000000000000000,
+          "constant": 16332052452486565561183745839999708454083230211951918174961664000000000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "a9198b884b29aff81cf526a63b32070690492c4becdf35a0cd3019b7c22c5f72",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 17,
+          "minimum": 15510636653177322785917982810596658110267392000000000000000000,
+          "constant": 59060597763142294955684366609686429383992627569114594368049643520000000000000,
+          "degrees": [
+            16
+          ],
+          "sha256": "dc9b066d5547e0879f2eb3a21974839aa5131312e39a43f96f49d9183f89248c",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": 0,
+        "b": 31,
+        "X": 36,
+        "u": 30,
+        "q": 32,
+        "D0": 88,
+        "M": 88,
+        "g_coefficient": 30,
+        "constant": 62,
+        "compatible": true,
+        "g_residue": 39,
+        "g_period": 44
+      },
+      "below_cutoff_profiles": []
+    },
+    {
+      "f": 5,
+      "m": 0,
+      "b": 33,
+      "gmin": 4,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 208220155982357822198759546706291187829595244083984432365568,
+          "constant": 37863421962712376607067723113089997150107153235902853824942780857712640000,
+          "degrees": [
+            15
+          ],
+          "sha256": "ecbac10a047015f756fa99316deff3124b4bd9f637808910cf90558ffa1bc8a1",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 17,
+          "minimum": 250844046736393423448858559796755501573535917578823598520401920,
+          "constant": 186299084085888924577890527970906393917315454034309454880692354853334155264000,
+          "degrees": [
+            16
+          ],
+          "sha256": "19c2fdca3c8959b2b68352c65e17c31b906351e6cfe9a97e2c4619b5706e74c8",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": 0,
+        "b": 33,
+        "X": 38,
+        "u": 32,
+        "q": 34,
+        "D0": 94,
+        "M": 94,
+        "g_coefficient": 32,
+        "constant": 66,
+        "compatible": true,
+        "g_residue": 42,
+        "g_period": 47
+      },
+      "below_cutoff_profiles": []
+    },
+    {
+      "f": 5,
+      "m": 0,
+      "b": 35,
+      "gmin": 3,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 2045137130468681638062314492434444035686400000000000000000000,
+          "constant": 62976076444563412866345575626588732449301800795557068800000000000000000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "855f41d4f351a432910deb56571c0b743ad9228727ce5f338625b6464c64e703",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 17,
+          "minimum": 3283581281696938852222271601741968479518720000000000000000000000,
+          "constant": 306964722664472478712505378755737175550152181288974417920000000000000000000000,
+          "degrees": [
+            16
+          ],
+          "sha256": "f1c58e0a0a2351add5f104ca3d7dc06a6e6ac05055336eaccee45cda218f1d99",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": 0,
+        "b": 35,
+        "X": 40,
+        "u": 34,
+        "q": 36,
+        "D0": 100,
+        "M": 20,
+        "g_coefficient": 34,
+        "constant": 70,
+        "compatible": true,
+        "g_residue": 5,
+        "g_period": 10
+      },
+      "below_cutoff_profiles": []
+    },
+    {
+      "f": 5,
+      "m": -1,
+      "b": 20,
+      "gmin": 5,
+      "certificates": {
+        "positivity": {
+          "terms": 16,
+          "minimum": 285292039002344937750053948353413120000000000000000,
+          "constant": 6664767659183616226604662818100398302523978342375358464000000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "33c59cc9daf3be52cc043ea8838c1fe45d2b5298006f828737f150c8f5a7ffe9",
+          "a_degree": 15
+        },
+        "row_contradiction": {
+          "terms": 16,
+          "minimum": 340394158535369274298350082378243768320000000000000000,
+          "constant": 261185506243975338751289983744548549105687823229638410240000000000,
+          "degrees": [
+            15
+          ],
+          "sha256": "2a13ca8cdd532883d281bc76904e91d506d6a1446e173b8053477df2b1bd73c2",
+          "a_degree": 16
+        }
+      },
+      "congruence": {
+        "m": -1,
+        "b": 20,
+        "X": 24,
+        "u": 18,
+        "q": 21,
+        "D0": 12,
+        "M": 3,
+        "g_coefficient": 18,
+        "constant": 39,
+        "compatible": true,
+        "g_residue": 0,
+        "g_period": 1
+      },
+      "below_cutoff_profiles": [
+        {
+          "m": -1,
+          "X": 24,
+          "f": 5,
+          "b": 20,
+          "a": 125,
+          "p": 126,
+          "Y": 150,
+          "g": 2,
+          "d": 144,
+          "e": 168,
+          "s": 174
+        },
+        {
+          "m": -1,
+          "X": 24,
+          "f": 5,
+          "b": 20,
+          "a": 155,
+          "p": 156,
+          "Y": 186,
+          "g": 3,
+          "d": 174,
+          "e": 203,
+          "s": 210
+        },
+        {
+          "m": -1,
+          "X": 24,
+          "f": 5,
+          "b": 20,
+          "a": 185,
+          "p": 186,
+          "Y": 222,
+          "g": 4,
+          "d": 204,
+          "e": 238,
+          "s": 246
+        }
+      ]
+    }
+  ],
+  "boundary_profiles": [
+    {
+      "m": 0,
+      "X": 30,
+      "f": 5,
+      "b": 25,
+      "a": 35,
+      "p": 36,
+      "Y": 42,
+      "g": 2,
+      "d": 60,
+      "e": 65,
+      "s": 72
+    },
+    {
+      "m": 0,
+      "X": 30,
+      "f": 5,
+      "b": 25,
+      "a": 95,
+      "p": 96,
+      "Y": 114,
+      "g": 9,
+      "d": 120,
+      "e": 130,
+      "s": 144
+    },
+    {
+      "m": -1,
+      "X": 24,
+      "f": 5,
+      "b": 20,
+      "a": 125,
+      "p": 126,
+      "Y": 150,
+      "g": 2,
+      "d": 144,
+      "e": 168,
+      "s": 174
+    },
+    {
+      "m": -1,
+      "X": 24,
+      "f": 5,
+      "b": 20,
+      "a": 155,
+      "p": 156,
+      "Y": 186,
+      "g": 3,
+      "d": 174,
+      "e": 203,
+      "s": 210
+    },
+    {
+      "m": -1,
+      "X": 24,
+      "f": 5,
+      "b": 20,
+      "a": 185,
+      "p": 186,
+      "Y": 222,
+      "g": 4,
+      "d": 204,
+      "e": 238,
+      "s": 246
+    }
+  ],
+  "empty_ray": {
+    "m": -1,
+    "b": 16,
+    "X": 20,
+    "u": 14,
+    "q": 17,
+    "D0": 8,
+    "M": 2,
+    "g_coefficient": 14,
+    "constant": 31,
+    "compatible": false
+  },
+  "unbounded_families": [
+    {
+      "m": 0,
+      "b": 3,
+      "X": 8,
+      "u": 2,
+      "q": 4,
+      "D0": 4,
+      "M": 4,
+      "g_coefficient": 2,
+      "constant": 6,
+      "compatible": true,
+      "g_residue": 1,
+      "g_period": 2
+    },
+    {
+      "m": 0,
+      "b": 5,
+      "X": 10,
+      "u": 4,
+      "q": 6,
+      "D0": 10,
+      "M": 2,
+      "g_coefficient": 4,
+      "constant": 10,
+      "compatible": true,
+      "g_residue": 0,
+      "g_period": 1
+    },
+    {
+      "m": 0,
+      "b": 7,
+      "X": 12,
+      "u": 6,
+      "q": 8,
+      "D0": 16,
+      "M": 16,
+      "g_coefficient": 6,
+      "constant": 14,
+      "compatible": true,
+      "g_residue": 3,
+      "g_period": 8
+    },
+    {
+      "m": 0,
+      "b": 9,
+      "X": 14,
+      "u": 8,
+      "q": 10,
+      "D0": 22,
+      "M": 22,
+      "g_coefficient": 8,
+      "constant": 18,
+      "compatible": true,
+      "g_residue": 6,
+      "g_period": 11
+    },
+    {
+      "m": 0,
+      "b": 11,
+      "X": 16,
+      "u": 10,
+      "q": 12,
+      "D0": 28,
+      "M": 28,
+      "g_coefficient": 10,
+      "constant": 22,
+      "compatible": true,
+      "g_residue": 9,
+      "g_period": 14
+    },
+    {
+      "m": 0,
+      "b": 13,
+      "X": 18,
+      "u": 12,
+      "q": 14,
+      "D0": 34,
+      "M": 34,
+      "g_coefficient": 12,
+      "constant": 26,
+      "compatible": true,
+      "g_residue": 12,
+      "g_period": 17
+    },
+    {
+      "m": 0,
+      "b": 15,
+      "X": 20,
+      "u": 14,
+      "q": 16,
+      "D0": 40,
+      "M": 8,
+      "g_coefficient": 14,
+      "constant": 30,
+      "compatible": true,
+      "g_residue": 3,
+      "g_period": 4
+    },
+    {
+      "m": 0,
+      "b": 17,
+      "X": 22,
+      "u": 16,
+      "q": 18,
+      "D0": 46,
+      "M": 46,
+      "g_coefficient": 16,
+      "constant": 34,
+      "compatible": true,
+      "g_residue": 18,
+      "g_period": 23
+    },
+    {
+      "m": 0,
+      "b": 19,
+      "X": 24,
+      "u": 18,
+      "q": 20,
+      "D0": 52,
+      "M": 52,
+      "g_coefficient": 18,
+      "constant": 38,
+      "compatible": true,
+      "g_residue": 21,
+      "g_period": 26
+    },
+    {
+      "m": 0,
+      "b": 21,
+      "X": 26,
+      "u": 20,
+      "q": 22,
+      "D0": 58,
+      "M": 58,
+      "g_coefficient": 20,
+      "constant": 42,
+      "compatible": true,
+      "g_residue": 24,
+      "g_period": 29
+    },
+    {
+      "m": 0,
+      "b": 23,
+      "X": 28,
+      "u": 22,
+      "q": 24,
+      "D0": 64,
+      "M": 64,
+      "g_coefficient": 22,
+      "constant": 46,
+      "compatible": true,
+      "g_residue": 27,
+      "g_period": 32
+    },
+    {
+      "m": -1,
+      "b": 10,
+      "X": 14,
+      "u": 8,
+      "q": 11,
+      "D0": 2,
+      "M": 1,
+      "g_coefficient": 8,
+      "constant": 19,
+      "compatible": true,
+      "g_residue": 0,
+      "g_period": 1
+    },
+    {
+      "m": -1,
+      "b": 12,
+      "X": 16,
+      "u": 10,
+      "q": 13,
+      "D0": 4,
+      "M": 1,
+      "g_coefficient": 10,
+      "constant": 23,
+      "compatible": true,
+      "g_residue": 0,
+      "g_period": 1
+    },
+    {
+      "m": -1,
+      "b": 14,
+      "X": 18,
+      "u": 12,
+      "q": 15,
+      "D0": 6,
+      "M": 3,
+      "g_coefficient": 12,
+      "constant": 27,
+      "compatible": true,
+      "g_residue": 0,
+      "g_period": 1
+    },
+    {
+      "m": -1,
+      "b": 18,
+      "X": 22,
+      "u": 16,
+      "q": 19,
+      "D0": 10,
+      "M": 5,
+      "g_coefficient": 16,
+      "constant": 35,
+      "compatible": true,
+      "g_residue": 0,
+      "g_period": 5
+    },
+    {
+      "m": 1,
+      "b": 2,
+      "X": 8,
+      "u": 2,
+      "q": 3,
+      "D0": 10,
+      "M": 5,
+      "g_coefficient": 2,
+      "constant": 5,
+      "compatible": true,
+      "g_residue": 0,
+      "g_period": 5
+    },
+    {
+      "m": 1,
+      "b": 6,
+      "X": 12,
+      "u": 6,
+      "q": 7,
+      "D0": 30,
+      "M": 5,
+      "g_coefficient": 6,
+      "constant": 13,
+      "compatible": true,
+      "g_residue": 2,
+      "g_period": 5
+    }
+  ],
+  "unbounded_family_count": 17,
+  "leading_coefficient_checks": [
+    {
+      "h": -1,
+      "m": 1,
+      "G_sign_threshold_b": 30
+    },
+    {
+      "h": 0,
+      "m": 0,
+      "G_sign_threshold_b": 25
+    },
+    {
+      "h": 1,
+      "m": -1,
+      "G_sign_threshold_b": 20
+    }
+  ],
+  "boundary_gate_dependency": "cone_quintic_fixed63.py",
+  "source_sha256": "05a76258422909587774a48f0c29f9746eb340b9bbfed15dcbcc64c6af81a427"
+}

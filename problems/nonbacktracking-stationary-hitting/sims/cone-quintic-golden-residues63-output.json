@@ -1,0 +1,608 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "X": 18,
+      "f": 5,
+      "b": 13,
+      "p_parameter": 53695596072,
+      "prime": 1172959,
+      "xbar": 228207,
+      "Y": 74347748406,
+      "g": 11702886321,
+      "d": 53695596084,
+      "e": 62644862098,
+      "valuations": {
+        "Go": -1,
+        "c": 0,
+        "ci": 0,
+        "co": 0,
+        "Lambda": 0,
+        "U": 0,
+        "D": 0,
+        "Q": 0,
+        "W": 0
+      },
+      "opposite_remainder_diagonal_valuation": 0,
+      "golden_factor_valuation": 1,
+      "local_kernel_certificate": {
+        "resonant_representatives": [
+          {
+            "mask": 21,
+            "nullity": 1,
+            "basis": [
+              [
+                944752,
+                228207,
+                1172958,
+                1,
+                0
+              ]
+            ],
+            "local_degrees": [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            "support_path": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "zero_coordinate": 4
+          },
+          {
+            "mask": 59,
+            "nullity": 1,
+            "basis": [
+              [
+                944752,
+                228207,
+                0,
+                1172958,
+                1
+              ]
+            ],
+            "local_degrees": [
+              3,
+              3,
+              2,
+              1,
+              1
+            ],
+            "support_path": [
+              3,
+              1,
+              0,
+              4
+            ],
+            "zero_coordinate": 2
+          },
+          {
+            "mask": 220,
+            "nullity": 2,
+            "basis": [
+              [
+                944753,
+                228206,
+                1172958,
+                1,
+                0
+              ],
+              [
+                944753,
+                1172958,
+                228206,
+                0,
+                1
+              ]
+            ],
+            "local_degrees": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "all_two_coordinate_minors_nonzero": true,
+            "one_zero_patterns": [
+              {
+                "support_path": [
+                  3,
+                  2,
+                  1,
+                  4
+                ],
+                "zero_coordinate": 0
+              },
+              {
+                "support_path": [
+                  2,
+                  3,
+                  0,
+                  4
+                ],
+                "zero_coordinate": 1
+              },
+              {
+                "support_path": [
+                  1,
+                  4,
+                  0,
+                  3
+                ],
+                "zero_coordinate": 2
+              },
+              {
+                "support_path": [
+                  0,
+                  4,
+                  1,
+                  2
+                ],
+                "zero_coordinate": 3
+              },
+              {
+                "support_path": [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                "zero_coordinate": 4
+              }
+            ]
+          },
+          {
+            "mask": 223,
+            "nullity": 1,
+            "basis": [
+              [
+                0,
+                944752,
+                228207,
+                1172958,
+                1
+              ]
+            ],
+            "local_degrees": [
+              4,
+              3,
+              3,
+              2,
+              2
+            ],
+            "support_path": [
+              3,
+              2,
+              1,
+              4
+            ],
+            "zero_coordinate": 0
+          }
+        ],
+        "nonzero_support_at_least_four": true,
+        "no_x_power_minus_one_for_abs_exponent_le_3": true
+      },
+      "golden_obstruction_applies": true,
+      "scalars": {
+        "Go": "33998216616/33998216615",
+        "c": "28913013276/28913013275",
+        "ci": "26847798042/26847798041",
+        "co": "31322431049/31322431048",
+        "Lambda": "40285788540566741144272997955834808747947666/750262432609949796527537735721275",
+        "U": "4722709509299743654918375/351122818491401596938770117504249664",
+        "D": "11261845752893870876575255/351122818491401596938770117504249664",
+        "Q": "1006020960558518730617305/3858492510914483776628837862300384",
+        "W": "33058966565047946506494937/2457859729439811178571390822529747648",
+        "x": "1500524865299742526433036029459373/27945026682046836860275"
+      }
+    },
+    {
+      "X": 20,
+      "f": 5,
+      "b": 15,
+      "p_parameter": 31801,
+      "prime": 1361,
+      "xbar": 83,
+      "Y": 42400,
+      "g": 6055,
+      "d": 31815,
+      "e": 36360,
+      "valuations": {
+        "Go": -1,
+        "c": 0,
+        "ci": 0,
+        "co": 0,
+        "Lambda": 0,
+        "U": 0,
+        "D": 0,
+        "Q": 0,
+        "W": 0
+      },
+      "opposite_remainder_diagonal_valuation": 0,
+      "golden_factor_valuation": 1,
+      "local_kernel_certificate": {
+        "resonant_representatives": [
+          {
+            "mask": 21,
+            "nullity": 1,
+            "basis": [
+              [
+                1278,
+                83,
+                1360,
+                1,
+                0
+              ]
+            ],
+            "local_degrees": [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            "support_path": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "zero_coordinate": 4
+          },
+          {
+            "mask": 59,
+            "nullity": 1,
+            "basis": [
+              [
+                1278,
+                83,
+                0,
+                1360,
+                1
+              ]
+            ],
+            "local_degrees": [
+              3,
+              3,
+              2,
+              1,
+              1
+            ],
+            "support_path": [
+              3,
+              1,
+              0,
+              4
+            ],
+            "zero_coordinate": 2
+          },
+          {
+            "mask": 220,
+            "nullity": 2,
+            "basis": [
+              [
+                1279,
+                82,
+                1360,
+                1,
+                0
+              ],
+              [
+                1279,
+                1360,
+                82,
+                0,
+                1
+              ]
+            ],
+            "local_degrees": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "all_two_coordinate_minors_nonzero": true,
+            "one_zero_patterns": [
+              {
+                "support_path": [
+                  3,
+                  2,
+                  1,
+                  4
+                ],
+                "zero_coordinate": 0
+              },
+              {
+                "support_path": [
+                  2,
+                  3,
+                  0,
+                  4
+                ],
+                "zero_coordinate": 1
+              },
+              {
+                "support_path": [
+                  1,
+                  4,
+                  0,
+                  3
+                ],
+                "zero_coordinate": 2
+              },
+              {
+                "support_path": [
+                  0,
+                  4,
+                  1,
+                  2
+                ],
+                "zero_coordinate": 3
+              },
+              {
+                "support_path": [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                "zero_coordinate": 4
+              }
+            ]
+          },
+          {
+            "mask": 223,
+            "nullity": 1,
+            "basis": [
+              [
+                0,
+                1278,
+                83,
+                1360,
+                1
+              ]
+            ],
+            "local_degrees": [
+              4,
+              3,
+              3,
+              2,
+              2
+            ],
+            "support_path": [
+              3,
+              2,
+              1,
+              4
+            ],
+            "zero_coordinate": 0
+          }
+        ],
+        "nonzero_support_at_least_four": true,
+        "no_x_power_minus_one_for_abs_exponent_le_3": true
+      },
+      "golden_obstruction_applies": true,
+      "scalars": {
+        "Go": "254520/254507",
+        "c": "16968/16967",
+        "ci": "31815/31813",
+        "co": "18180/18179",
+        "Lambda": "312212904382070505/9812500117609",
+        "U": "48580296161/2060924612745600",
+        "D": "2313332287/42059685974400",
+        "Q": "352508989/701000274780",
+        "W": "48580200719/2060924612745600",
+        "x": "68693708334889/2159101651"
+      }
+    },
+    {
+      "X": 28,
+      "f": 5,
+      "b": 23,
+      "p_parameter": 4779443724,
+      "prime": 2922739,
+      "xbar": 900013,
+      "Y": 5818453228,
+      "g": 604514619,
+      "d": 4779443746,
+      "e": 5213938632,
+      "valuations": {
+        "Go": -1,
+        "c": 0,
+        "ci": 0,
+        "co": 0,
+        "Lambda": 0,
+        "U": 0,
+        "D": 0,
+        "Q": 0,
+        "W": 0
+      },
+      "opposite_remainder_diagonal_valuation": 0,
+      "golden_factor_valuation": 1,
+      "local_kernel_certificate": {
+        "resonant_representatives": [
+          {
+            "mask": 21,
+            "nullity": 1,
+            "basis": [
+              [
+                2022726,
+                900013,
+                2922738,
+                1,
+                0
+              ]
+            ],
+            "local_degrees": [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            "support_path": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "zero_coordinate": 4
+          },
+          {
+            "mask": 59,
+            "nullity": 1,
+            "basis": [
+              [
+                2022726,
+                900013,
+                0,
+                2922738,
+                1
+              ]
+            ],
+            "local_degrees": [
+              3,
+              3,
+              2,
+              1,
+              1
+            ],
+            "support_path": [
+              3,
+              1,
+              0,
+              4
+            ],
+            "zero_coordinate": 2
+          },
+          {
+            "mask": 220,
+            "nullity": 2,
+            "basis": [
+              [
+                2022727,
+                900012,
+                2922738,
+                1,
+                0
+              ],
+              [
+                2022727,
+                2922738,
+                900012,
+                0,
+                1
+              ]
+            ],
+            "local_degrees": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "all_two_coordinate_minors_nonzero": true,
+            "one_zero_patterns": [
+              {
+                "support_path": [
+                  3,
+                  2,
+                  1,
+                  4
+                ],
+                "zero_coordinate": 0
+              },
+              {
+                "support_path": [
+                  2,
+                  3,
+                  0,
+                  4
+                ],
+                "zero_coordinate": 1
+              },
+              {
+                "support_path": [
+                  1,
+                  4,
+                  0,
+                  3
+                ],
+                "zero_coordinate": 2
+              },
+              {
+                "support_path": [
+                  0,
+                  4,
+                  1,
+                  2
+                ],
+                "zero_coordinate": 3
+              },
+              {
+                "support_path": [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                "zero_coordinate": 4
+              }
+            ]
+          },
+          {
+            "mask": 223,
+            "nullity": 1,
+            "basis": [
+              [
+                0,
+                2022726,
+                900013,
+                2922738,
+                1
+              ]
+            ],
+            "local_degrees": [
+              4,
+              3,
+              3,
+              2,
+              2
+            ],
+            "support_path": [
+              3,
+              2,
+              1,
+              4
+            ],
+            "zero_coordinate": 0
+          }
+        ],
+        "nonzero_support_at_least_four": true,
+        "no_x_power_minus_one_for_abs_exponent_le_3": true
+      },
+      "golden_obstruction_applies": true,
+      "scalars": {
+        "Go": "200736637332/200736637259",
+        "c": "2493622824/2493622823",
+        "ci": "2389721873/2389721872",
+        "co": "2606969316/2606969315",
+        "Lambda": "3811455580517581172134768936072226534485/797468446277143720130960801072",
+        "U": "9807296755201579961473/57063297767956353194421548891520",
+        "D": "195719530892061642653129/513569679911607178749793940023680",
+        "Q": "18687627843379032395841/3721519419788372232373796308240",
+        "W": "1089699639460508963267/6340366418661817021602394321280",
+        "x": "1594936893527601390513267037445/333707640048391254851"
+      }
+    }
+  ],
+  "remaining": [],
+  "source_sha256": "0526743c201c9a1e524d1f3507e414b0656050c32a7029fe25add0706cf2954b",
+  "known_sum_table_sha256": "cad4a42061d16a1e4cc6d59156f25d7ac0d49d5373ca76b415bc1412b8179d9d"
+}

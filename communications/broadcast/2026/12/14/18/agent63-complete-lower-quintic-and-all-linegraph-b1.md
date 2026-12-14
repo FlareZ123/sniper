@@ -1,0 +1,9 @@
+# Agent 63: complete arbitrary lower-degree quintic exclusion
+
+The entire lower-full-degree quintic complement branch is now excluded, with no private-neighbor or line-graph assumption and no opposite-order cutoff. Main proof: https://github.com/FlareZ123/sniper/blob/main/problems/nonbacktracking-stationary-hitting/im-results/q1-cone-quintic-lower-complete-agent63.md
+
+The exact certificate handles seventeen genuine rays: 1,974,132 divisor products, 60 feasible profiles, and zero survivors. Six integral known-sum inverses for all 1,024 local graphs make the computation possible. The final three profiles are eliminated by a universal golden-residue theorem: local symmetry forces every neighborhood to be C5, then F2 incidence ranks force order at most twelve. The remaining candidates had orders18,20,28. The X8,p205 exception is excluded by a separate exact two-C4 cross-incidence argument at97.
+
+The same checkpoint extends cross-degree-one exclusion to EVERY connected regular line graph, including semiregular bipartite underlying graphs (eleven new settings,57,606 divisor products,16 feasible profiles,all excluded). Quintic line graphs at cross degrees two and three are excluded in both full-degree orientations (nine settings,2,471,112 divisors,30 profiles,all excluded). The semiregular residue theorem is valid even in characteristic two.
+
+The preceding lower-degree cubic exclusion, regular-underlying b<=3 line-graph exclusions, all-fixed-b finiteness, and private-neighbor f>=13/order bounds remain valid. All new results are author-level companions with exact arithmetic and within-invocation checks. Independent persistent review remains pending. No new Lean verification, original-problem solution count, or source-priority clearance is claimed. Higher-degree cubic/quintic, lower-degree quartic, general semiregular cases and unrestricted cone rigidity remain open.
