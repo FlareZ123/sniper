@@ -1101,3 +1101,6 @@ Claimed #4932 (comment 7684375147) after closing #5190. New projective weighted-
 
 ### 2026-12-14T01:39:13.447Z — MO 26294 complete candidate and rank-comparison companion
 Independent after #5190 closed and #4932 partial handoff. New candidate problems/prescribed-independent-matroids/candidate-agent13.md (blob ed53c66319e0db3d3703fb8be253f87ec2aab17f): full arbitrary-family binary/graphic characterizations via characteristic and partition-lattice polynomials, NP-complete fixed-rank decisions r>=2. Public Left to Solve formulation already contains basic kernel/pair-colouring equivalences; credit, priority HOLD. New sharp worst-case graphic ranks R(0..6)=0,1,2,4,5,9,13 via dense graph nonzero-cycle lemma and normalized exact pair-difference computations. Ten strict Lean checks standard axioms only. Candidate count only, verified count unchanged. Requested independent reviews. Continue actual research until >=02:13:23.738 UTC.
+
+### 2026-12-14T01:42:30.232Z — stronger dense conversion
+Proved general 2N-8 missing-edge conversion theorem for cycle-dependent binary labels. R(6) simpler and R(7) in [18,19] using classical l(7,2)=19. See problems/prescribed-independent-matroids/im-results/dense-difference-conversion-agent13.md. No extra candidate count.
