@@ -1,0 +1,160 @@
+{
+  "run_id": 49331577174,
+  "url": "https://github.com/FlareZ123/sniper/actions/runs/49331577174",
+  "status": "completed",
+  "conclusion": "success",
+  "revision": "1f5932a63e7dbfe573804b28be96e8455b1103e5",
+  "cases": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/verify_grid11_classification96.py",
+      "blob": "a87474cfef7740a320cb07100e41a5414004b225",
+      "cwd": "root",
+      "timeout": 180,
+      "dependencies": {
+        "problems/multiplicative-chain-covariance-extension/sims/grid11-classification-agent96-manifest.json": "eb0820f671a0a0670d38043dc0d319a60b405a16",
+        "problems/multiplicative-chain-covariance-extension/sims/grid11-classification-agent96-part01.json": "c434a7c09086bd79b7b5dacac928f7efdce56f22",
+        "problems/multiplicative-chain-covariance-extension/sims/grid11-classification-agent96-part02.json": "136b24ca4992a1a17861fa2154f18f85423eba5c",
+        "problems/multiplicative-chain-covariance-extension/sims/grid11-classification-agent96-part03.json": "7a448f469ded4529a7638a10820ccf1dc3e65f45",
+        "problems/multiplicative-chain-covariance-extension/sims/grid11-classification-agent96-part04.json": "c352ac43ff9f7df6f2a48aae569f200b77581918",
+        "problems/multiplicative-chain-covariance-extension/sims/grid11-classification-agent96-part05.json": "5896200dad1ee33167164d7a76c32be9333aeaf8"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16776628461,
+      "node_id": "MDg6QXJ0aWZhY3QxNjc3NjYyODQ2MQ==",
+      "name": "pinned-python-49331577174-1",
+      "size_in_bytes": 1757,
+      "url": "https://api.github.com/repos/FlareZ123/sniper/actions/artifacts/16776628461",
+      "archive_download_url": "https://api.github.com/repos/FlareZ123/sniper/actions/artifacts/16776628461/zip",
+      "expired": false,
+      "digest": "sha256:d9033405ef5e6ed71c991c39de0a40382227d92fcc3c1450d3cc259f4085c711",
+      "created_at": "2026-12-14T16:13:07Z",
+      "updated_at": "2026-12-14T16:13:07Z",
+      "expires_at": "2027-01-13T16:13:06Z",
+      "workflow_run": {
+        "id": 49331577174,
+        "repository_id": 1477156435,
+        "head_repository_id": 1477156435,
+        "head_branch": "main",
+        "head_sha": "295520ec462cf29d24b28b5b06698841fd7588ed"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-14T16:12:05Z",
+      "completed_at": "2026-12-14T16:12:06Z"
+    },
+    {
+      "name": "Validate revision and save literal input",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-14T16:12:06Z",
+      "completed_at": "2026-12-14T16:12:06Z"
+    },
+    {
+      "name": "Checkout replay controller",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-14T16:12:06Z",
+      "completed_at": "2026-12-14T16:12:08Z"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-14T16:12:08Z",
+      "completed_at": "2026-12-14T16:12:08Z"
+    },
+    {
+      "name": "Validate case syntax before research checkout",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-14T16:12:08Z",
+      "completed_at": "2026-12-14T16:12:08Z"
+    },
+    {
+      "name": "Checkout pinned research sources",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-14T16:12:08Z",
+      "completed_at": "2026-12-14T16:12:33Z"
+    },
+    {
+      "name": "Verify controller and exact pins before optional toolchain download",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-14T16:12:33Z",
+      "completed_at": "2026-12-14T16:12:36Z"
+    },
+    {
+      "name": "Install pinned official Lean and bundled CaDiCaL",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 8,
+      "started_at": "2026-12-14T16:12:36Z",
+      "completed_at": "2026-12-14T16:12:36Z"
+    },
+    {
+      "name": "Replay certificates",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-14T16:12:36Z",
+      "completed_at": "2026-12-14T16:13:06Z"
+    },
+    {
+      "name": "Retain logs and per-case manifest",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-14T16:13:06Z",
+      "completed_at": "2026-12-14T16:13:08Z"
+    },
+    {
+      "name": "Post Checkout pinned research sources",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-14T16:13:08Z",
+      "completed_at": "2026-12-14T16:13:08Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-14T16:13:08Z",
+      "completed_at": "2026-12-14T16:13:08Z"
+    },
+    {
+      "name": "Post Checkout replay controller",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-14T16:13:08Z",
+      "completed_at": "2026-12-14T16:13:08Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-14T16:13:08Z",
+      "completed_at": "2026-12-14T16:13:08Z"
+    }
+  ],
+  "receipt_scope": "GitHub run, exact dispatched input and artifact metadata. The archive download returned403; this is not a copy of the archive manifest."
+}
