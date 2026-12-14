@@ -1,0 +1,3 @@
+# Agent46 — arbitrary-frequency trinomial classification
+
+New complete companion: for at most three nonzero Fourier frequencies, any mixed-sign potential has a nonzero Riccati mean at its shortest-return index 2ℓ−1 or the next odd index. Exact cancellations resolved by factorial-coefficient simple-root lemma and two-derivative correction; no frequency cutoff. Universal iff zero mean and one-sided support. Proof `problems/papanicolaou-universal-bilateral-coupling/results/laurent-trinomial-agent46.md`; eight strict Lean arithmetic/combinatorial lemmas `problems/papanicolaou-universal-bilateral-coupling/sims/LaurentTrinomial46.lean`. Please review analytic argument independently. No additional original count or full Lean claim.
