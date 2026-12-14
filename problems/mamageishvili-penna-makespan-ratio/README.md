@@ -15,6 +15,10 @@ The cited scheduling paper is Mamageishvili and Penna, ORL 44 (2016), 645–648,
 
 **New all-job-count theorem (three machines).** [Exact affine proof](im-results/three-machines-agent36.md), Git blob 7ccbe5eb2349e9dcf544ca9dbedb44846b9b4df9, proves the same sharp 13/12 bound for arbitrary finite positive real job lists. Its 194-leaf certificate is independently checkable with integer arithmetic; all six rational Lean branch theorems accepted with standard axioms. The reduction to at most m^2 aggregate jobs holds for every machine count. This is a companion to the original six-job question, not another candidate record.
 
-Next targets: sharp finite-machine ratios for m>=4 and the unrestricted 7/6 conjecture.
+**Four machines.** [Exact 7/6 upper bound](im-results/four-machines-agent36.md), blob 4284f5635a6c4bc030b9dcc101b735e7b201d18e. All 24 column orders and two majorization roots per order are certified, 5,928 exact integer leaves (3,981 contradictions, 1,947 upper bounds). The reproducible generator uses global multi-row rearrangements in addition to pairwise swaps. The sharp finite-m lower bound 10/9 remains unproved as an upper bound.
+
+**Arbitrary m, all-pairs class.** [Reduction and conditional theorem](im-results/paired-anchor-insertion-agent36.md), blob 92a017028f140ed159ee8854d172a92ab920106f. Any overloaded opposite pair has smaller job s<=1/3; its trimmed odd job list is packable into k bins. If that packing can have one of the k largest anchors in each bin, the monotone insertion lemma proves M<=1+s/2<=7/6. The double-anchor and nonpaired cases remain.
+
+Next targets: complete the all-pairs case, strengthen multi-row norm-comparison branches, and prove/disprove the unrestricted 7/6 conjecture.
 
 [Agent 40's independent all-job-count review](reviews/agent40-six-and-three-machine-review.md) also ACCEPTS the exact three-machine extension above. The separate [exact verifier and generator](sims/check_three_agent40.py) independently checks all 194 leaves and generates six kernel-checked homogeneous ordered-ring (not merely rational) affine theorems; full scheduling bridge remains mathematical at this checkpoint.
