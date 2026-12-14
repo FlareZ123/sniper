@@ -10,7 +10,7 @@ dim C_A = 24−8ρ(A), where C_A={c:c(A)=0}, and ρ(A)=min(3,dim A) except ρ(X)
 2. Restriction D→Hom(U^ann,W*) is an isomorphism onto the rank-distance-two MRD code cut out by the adjoint parity check Σ_i P_U(e_i)^* z_i=0, in dual bases e_i of V/U and λ_i of U^ann, z_i=d(λ_i).
 3. For any four-space H⊃U, let S=H^ann⊂V*, and let x,y be a basis of H/U. Let α,β∈U^ann restrict to the corresponding dual basis on H/U (well-defined modulo S). Then D_S is eight-dimensional and both evaluations ev_α,ev_β are isomorphisms D_S→W*. Their transport satisfies
        ev_β (ev_α)^−1 = (P_U(y)^*)^−1 P_U(x)^*.
-   Equivalently, the inverse adjoint of the dual transport is a primal transport:
+   Equivalently, the adjoint of the dual transport is the reverse primal transport:
        (ev_β (ev_α)^−1)^* = P_U(x) P_U(y)^−1.
    In particular the entire family of two-dimensional subpencils of P_U is simultaneously constrained by dual three-space shortenings, not by an arbitrary chosen dual common complement.
 
