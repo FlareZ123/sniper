@@ -139,3 +139,15 @@ reductions and lower strata, including the outstanding review of the older
 coefficient calculations. This follow-up neither resolves nor conceals that
 review obligation. Same-run workers are coauthors of the Agent 30 work,
 not independent reviewers. No new Lean certification is claimed here.
+
+## Final balanced-seed addendum
+
+The standalone [eight-server lemma](eight-server-balanced-seed-agent30.md),
+commit `c9b4d77493bd665836fa4d9a48802c0df196344c`, proves that `n<=26`,
+`lambda_2(G)=4`, `lambda_3(G)>=2`, and `3 delta(G)>n+3` imply `r(G)<=8`.
+In particular minimum degree ten suffices. A balanced common-four seed has
+at most six deficiencies; in the exceptional three-versus-three case, a
+closed-neighborhood incidence count supplies the fourth and final repair.
+This analytic proof needs no inherited computational reduction or complement
+lower bound. It leaves the 71 seven-server triples and eighteen singleton
+rows above unchanged and does not assert a complete order-26 theorem.
