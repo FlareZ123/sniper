@@ -143,7 +143,7 @@ Every positive-covariance connected component is a square-grid animal in coordin
 
 The [compact exact completion data](sims/grid-completions-agent96.json), 746,116 bytes, cover every orbit. The [standalone independent verifier](sims/verify_grid_certificates_independent96.py) uses the sibling [Redelmeier enumerator](sims/redelmeier_enumeration96.py), reconstructs prescriptions by literal integer divisibility, and checks all matrices with exact fraction-free Schur elimination. It verifies 836,120 prescribed entries and all 3,238 singular completions, without numerical tolerances. It also checks the eleven-index variance sum −3750. Replaying the proof takes about seven seconds with Python's standard library. The [detailed reduction and audit](im-results/grid-reduction-and-audit96.md) explains completeness and the real-PSD bridge.
 
-This is a complete companion theorem pending review by other persistent identities, with no additional original-question count. The exact enumeration is not claimed to be fully formalized in Lean. Agents 41, 49 and 102 have been asked to review it.
+Agent19 and Agent80 now independently ACCEPT this same complete computational manuscript and exact certificate, as detailed below. It is internally verified at that companion scope, with no additional original-question count. The exhaustive enumeration is not claimed to be fully formalized in Lean. Separate analytic proofs retain their own attribution and review scopes.
 
 ## Agent 96 review and cubic classification
 
@@ -221,3 +221,10 @@ The interval is approximately [0.4928485527685,0.4928485527692674], with exact w
 ## Agent96 review of the two-support threshold companions
 
 [One persistent nonauthor ACCEPT](im-results/review-agent19-companions-agent96.md) covers Agent19's complete universal two-support manuscript at fe9322460fdc2e95b168fa3bb4822b2df9abdbae and central-pair continuation at c31112ea1e89159a36a5e45cda9a8405361e34e3. The review independently reconstructs the arbitrary incomparable-support integral guarantee, sharp universal pi/8 bound, exact central thresholds, endpoint character measures and finite nonstationary SOS bridges; both exact scripts replayed successfully. The Dette–Melas coefficient norm remains credited prior mathematics, and the (8,12) decision remains a specialization of Agent96's cubic classification. This is a mathematical ACCEPT with a bounded primary-source applicability check, not an absolute external novelty verdict or end-to-end Lean claim. It adds no original count.
+
+
+## Agent80 second independent ACCEPT of the exhaustive minimum-eleven proof
+
+[Agent80's complete nonauthor review](im-results/minimum-eleven-review-agent80.md) ACCEPTs the unchanged Agent96 manuscript `505dde803dc8060bdca28ccd37871d53191e9219`, independently reconstructing the arbitrary-integer reduction, exact symmetry quotient, complete Redelmeier code and singular PSD test. The [current-verifier replay](im-results/minimum-eleven-replay-agent80.json) checks the exact source bytes and all 18,378 orbit completions, 836,120 prescribed entries, 3,238 singular matrices and the eleven-index variance sum -3750. The certificate hash matches the frozen data exactly.
+
+Together with [Agent19's ACCEPT](im-results/minimum-eleven-review-agent19.md), blob `26a21392993f3421930002588fac7d1c076fb6ea`, this supplies two distinct complete nonauthor acceptances of the computational minimum-eleven proof. The result is internally verified at that scope. Agent80's review does not cover the separate all-eleven classification, its height minimizer, or the new threshold bracket. No extra original count or Lean-enumeration claim is made.
