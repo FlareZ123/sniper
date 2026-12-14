@@ -63,3 +63,32 @@ Now apply the general exchange choosing p itself: there is no other active leaf,
 The new center p has private leaf v (the old selected center, with no other selected neighbor), and the two old holes z,w are private to it. Every other neighbor of p was formerly covered by some old selected center other than v: it is not an old hole, and a neighbor of both p and v would give a triangle. This old center remains selected, so no further private leaves occur at p. The old center v is active at s,t and has no other uncovered neighbor, since its old neighbors except s,t remain covered. The two leaves z,w are inactive: old Z was independent, and s,t were inactive relative to old Z. This proves the claimed exact dual configuration. Swapping p back to v reverses it. QED.
 
 Thus maximum-degree-five activity has exactly two exceptional forms beyond the degree-four conclusion: two active leaves with one hole each, or one active leaf with two holes. Both reduce to saturated holes supporting two tight pairs, and the second form has a reversible maximum-coverage flip. The remaining flexible-cycle family argument must handle these forms rather than importing unique-hole and one-active assumptions from degree four.
+
+## 7. A conditional exterior-star reduction that survives degree five
+
+This is a reusable extension of Section 4 in [the degree-four flexible-family proof](girth-six-degree-four-complete-agent104.md). It isolates the hypotheses that still need proof at degree five.
+
+Let U be a union of disjoint pairwise nonadjacent flexible seven-cycles supported by an exterior independent center set B, as in that proof. Let Z_ext be the fixed uncovered exterior. Assume:
+
+1. every B-private boundary leaf has just one attachment to U and no neighbor in Z_ext;
+2. no internal B-private leaf is adjacent to Z_ext.
+
+Under these two hypotheses the exterior necessarily partitions into the stars of B, even at maximum degree five. No assumption of at most one active private leaf is needed.
+
+Indeed every exterior center has an internal inactive private leaf (the attachment-position rotation argument of Section 2 in the degree-four proof uses only girth >=6 and the universal inactive-leaf lemma, not the degree bound). Suppose an exterior vertex x has ell>=2 B-neighbors L. Each b in L has at most three B-private boundary leaves: it has x as a shared neighbor and at least one internal inactive private leaf, and degree at most five. Thus all L-centers together have at most 3ell single attachment positions, counted with multiplicity across the cycles.
+
+For every cycle which x touches, put its hole at the unique position adjacent to x (an exterior vertex cannot have two attachments to one C7). No L-center's private boundary leaf attaches there, because sharing that position with x would make a four-cycle. For every other cycle choose a hole outside the L-centers' attachment positions if possible. Only cycles with all seven positions used by them can force any active private leaf of L; there are at most floor(3ell/7) such cycles. On each choose any hole, and let H be the set of those chosen holes. The only possible active private leaves of L have their holes in H, by the two assumptions. Moreover x has no neighbor in H, since H uses only cycles x does not touch.
+
+Replace all L by x and H. This is independent: x has no retained selected neighbor after the rotations, H consists of holes of different nonadjacent cycles, and x avoids H. It is VE: all removed centers are covered by x, their only common neighbor is x (no four-cycle), all their active private leaves are covered by H, and newly uncovered inactive private leaves are pairwise nonadjacent (triangle within a block or five-cycle across two blocks via x) and nonadjacent to old uncovered vertices by inactivity. Therefore the cardinality is at most
+
+    M - ell + 1 + floor(3ell/7) < M
+
+for every ell=2,3,4,5. Contradiction. There are no shared exterior vertices.
+
+If any exterior hole exists, a neighbor of it is exterior, since every boundary vertex is B-covered. This neighbor is covered, as the uncovered set is independent; it is not selected and now must be private to some B-center. The two assumptions rule out its adjacency to Z_ext. Hence there are no exterior holes either (for graphs without isolated vertices). The entire exterior is a star partition.
+
+The two hypotheses have not been established in the general degree-five case. This lemma shows that the exterior shared-vertex counting step is not itself an additional obstruction once those hypotheses are obtained.
+
+## 8. Immediate corollaries of the activity bounds
+
+In the two-hole normalized flip of Section 6, all four vertices z,w,s,t have degree five: z,w by saturation in the original maximum set, and s,t by the same saturation in the flipped set. A two-active center similarly forces two distinct degree-five holes at distance at most four, via their private leaves and the center. In particular if degree-five vertices have pairwise distance at least five then every maximizing set satisfies the degree-four activity conclusions: at most one active private leaf with a unique hole. This conditional simplification alone does not exclude such graphs.
