@@ -62,3 +62,5 @@ Greedy projective-sphere matching bounds each pair cost, not their total squared
 - This does not exclude either branch. Next: seek a multi-prime interaction between the period-p marginal alternatives and the A85 energy bound, or a stronger multiplicity consequence from several full-F2 primitive shells. Do not duplicate the active axis-free deficient-axis or tensor-slab lanes on #5561.
 
 - Squarefree corollary: if e=1, period-p invariance is constancy on the whole p-factor; since |R|=|S|, the marginal difference is zero. A100's inversion/sheet-swap quotient then gives the equitable grid. Thus in a no-grid graph a squarefree axis with a nonpure first line must have full F2 on its nonzero shell.
+
+- Refinement of the balanced branch: because n is odd, the root of unity z_g lies in mu_(2n), and its odd order plus sigma(z)=z^2 with sigma acting only on the p-factor force all q!=p primary components to vanish. Thus z_g is p-primary, giving a fixed p-coordinate translation phase across the primitive shell. This suggests testing compatibility of the shifts across mixed first-support masks.
