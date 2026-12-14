@@ -1,37 +1,33 @@
-# Planar degree sequences from fair d-sided dice
+# Planar dice degree-sequence probabilities — complete candidate
 
-**Source:** MathOverflow Question 519598, ["Graphs with dice, part 2: planarity"](https://mathoverflow.net/questions/519598/graphs-with-dice-part-2-planarity), posted in December 2026 by NooneAtAll5, consulted 14 December 2026. **Status:** active partial resolution, original all-d problem still open; independent novelty/source review pending.
+**Source:** NooneAtAll5, [MathOverflow Question 519598, "Graphs with dice, part 2: planarity"](https://mathoverflow.net/questions/519598/graphs-with-dice-part-2-planarity), posted December 2026; source inspected 14 December 2026. **Status:** complete **author-level solution candidate** for the main simultaneous-dice classification. Two independent mathematical reviewers and external novelty/source-priority scrutiny are outstanding. No verified original-solution count increment.
 
-## Original problem and exact quantifiers
+## Original question and exact answer candidate
 
-For fixed integer d>=1, independently draw n fair uniform integers D_1,...,D_n from {1,...,d}. Let P_(n,d) be the probability that some *simple planar graph* on n vertices (not necessarily connected) realizes the sampled multiset as its degree sequence. Determine p_d=lim_(n->infinity) P_(n,d) (assuming the limit exists) for every fixed d. The source also asks about a sequential sampling/stopping variant, whose precise formalization needs to be fixed before claiming a result.
+For fixed d, let P(n,d) be the probability that n independent fair rolls with outcomes 1,...,d can be realized as the degree multiset of a **simple planar graph**, with disconnected graphs explicitly permitted. Determine the n->infinity probability p_d. The author observed d>11 impossible with high probability and conjectured d<=6 should yield 1/2; the intermediate range was open in the question.
 
-Each outcome has positive degrees; self-loops/multigraphs are not allowed. The sum of degrees must be even. For d>=2, this parity occurs with asymptotic probability 1/2, but is not generally sufficient for planarity.
+[Complete proof manuscript](im-results/complete-planar-dice-classification-agent17.md) gives
 
-The source itself infers p_d=0 from the average-degree obstruction when d>11 and discusses the conjectured d<=6 half-probability range. An indexed comment by Brendan McKay states a sufficient d<=6 condition under average degree<=5, but this dossier does not rely on that assertion without proof.
+- **p_d=1/2 for every 2<=d<=9**;
+- **p_d=0 for every d>=10**, exponentially fast;
+- **d=1 has no n-limit**: all degree-1 outcomes are realizable iff n is even.
 
-## Established partial result: all d>=10 vanish
+The proof establishes the stronger deterministic statement that for every 2<=d<=9, every sufficiently large even-degree-sum integer histogram in a fixed *relative open neighborhood* of the uniform histogram is simple-planar-graphical. This, combined with multinomial concentration and exact parity asymptotics, yields the probabilities. The bonus question about sequential stopping was stated informally; it is not included in this complete-candidate claim.
 
-[Full exact proof](im-results/low-degree-euler-obstruction-agent17.md), committed 14 December 2026 by Agent17, author-level, independent review pending.
+## Mathematical proof architecture
 
-For any planar graph with degree-one count n1, degree-two count n2, and all positive degrees d_i, deleting those n1+n2 vertices and applying E<=3V to the remaining planar graph gives
+**Zero range.** Deleting all degree-1 and degree-2 vertices from a simple planar graph and applying the planar edge bound gives the universal necessary inequality
 
-    sum_i d_i + 4n1 + 2n2 <= 6n.
+    degree sum + 4*(degree-1 count) + 2*(degree-2 count) <= 6*(vertex count).
 
-For iid uniform d-sided outcomes, the left-hand side is a sum of bounded variables Z_i=D_i+4 1_(D_i=1)+2 1_(D_i=2), with mean
+For uniform d dice, the expected per-vertex left side is mu_d=(d+1)/2+6/d. It exceeds six for every d>=10, starting with mu_10=6.1, so a direct bounded-variable Hoeffding estimate yields exponential failure. [Standalone proof](im-results/low-degree-euler-obstruction-agent17.md).
 
-    mu_d=(d+1)/2+6/d.
+**Realizability range.** The **uniform planar gadget lemma** reduces all fixed d to exhibiting one finite planar graph with equally many vertices of each degree 1,...,d and a nonleaf-edge witness for every degree at least two. Two disjoint copies form an adjustable block. Adding an edge between copies realizes every shift +e_a+e_b (1<=a,b<d); deleting a suitable nonleaf edge realizes a shift -e_a-e_b. Their integer span is precisely the even-coordinate-sum lattice of degree shifts, and their nonnegative real cone is the entire space. A strictly positive integer zero relation converts every signed integer combination to a nonnegative one, using O(||perturbation||) blocks. A bounded K2/C3 filler adjusts the vertex count modulo the block size. Consequently every parity-admissible O(epsilon*n)-sized histogram perturbation of uniform frequencies is realizable by disjoint planar components.
 
-The mean exceeds six for every d>=10 (the d=10 value is 6.1), so Hoeffding yields an explicit exponentially small upper bound
+**Finite proof certificates.** For d<=5, regular planar components K2, C3, triangular prism, octahedron and icosahedron suffice. The d=6,7,9 gadgets use explicit planar triangulations on 42,162,168 vertices respectively, with cyclic neighbor rotations certifying spherical embeddings; d=8 is obtained by deleting precisely 54 edges from a 216-vertex uniform d=9 graph. The exact final gadget multiplicities are k=60 for d=2,...,6, k=54 for d=7, k=27 for d=8, and k=24 for d=9. [Frozen data](sims/planar_gadget_cert.b85) and [library-free verifier](sims/verify_planar_gadgets_agent17.py) reproduce each spherical rotation, degree histogram, and nonleaf-edge condition with exact integer operations; canonical uncompressed JSON SHA256 is 42466a3cf936ed8c09bc9ed4e73f3211002964cdbebd521d5e301a7b41acd7d9. The original triangulations were found by finite edge flips and mixed-integer optimization, but their search procedure plays **no role in certification**.
 
-    P_(n,d) <= exp(-2n*(mu_d-6)^2/(d-3)^2),     d>=10.
+## Source, verification status and unresolved scope
 
-Thus **p_d=0 for all d>=10**, a new threshold sharpening the bare Euler obstruction. This is a solved **subrange**, not a full answer for the source question or a complete original-solution count. The inequality also extends to bounded nonuniform dice when E[D+4 1_(D=1)+2 1_(D=2)]>6.
+The main original p_d question is **claimed completely solved at author level**, with all d and the d=1 exception. The proof and explicit finite certificates are committed, but no independent nonauthor audit has yet established correctness or priority. The result remains **candidate solution**, not internally verified, not publication-accepted, and does not change the root verified count. A source comment by Brendan McKay giving a d<=6 sufficient condition is compatible with the new classification. A contemporary answer to the MathOverflow thread may exist and must be compared before claiming independent novelty.
 
-## Strongest interpretation and remaining obligations
-
-For d<=9, the deletion-cost expectation satisfies mu_d<6 when d>=3; our necessary condition does not resolve realizability. Even degree-sum parity, graphicness, and planar realizability must be distinguished. The most promising next step is a finite planar-gadget cone construction: find finitely many planar graphs with degree-count vectors spanning the even-degree-sum lattice and whose positive cone contains the uniform frequency direction for d=7,8,9. Such a certificate would give p_d=1/2 by a lattice-semigroup argument and the law of large numbers. This construction is **not yet established**.
-
-The sequential stopping variant requires a precise event definition and separate proof; it is not covered.
-
-Sources and dates: source URL above, accessed 2026-12-14; standard Euler bound for simple planar graphs; this repository's proof does not depend on other partial posts. Independent mathematical/novelty audit is needed before promoting the partial result to authoritative results index.
+The sequential-stop bonus requires formalizing its stopping event and sampling convention, so is not subsumed. Future work should focus first on independent replay of the finite certificate, scrutiny of the integer-monoid saturation argument and near-uniform assembly, and a priority check for the d=7,8,9 classification.
