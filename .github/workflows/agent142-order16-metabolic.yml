@@ -1,0 +1,63 @@
+name: Agent142 order-16 metabolic coefficient census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 521e7b099f1650793c32f630c58341b829e45b56
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Build and verify shapes
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          g++ -O3 -std=c++20 sharp_core_deletion142.cpp -lcadical -lpthread -o cover
+      - name: Exact necessary-constraint search
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          set -euo pipefail
+          mkdir -p order16-output
+          a=$((400+2*SHARD))
+          b=$((a+1))
+          ./cover shapes16.txt "$a" 16 2841 30 10000000 > "order16-output/result-$a.txt" &
+          p=$!
+          ./cover shapes16.txt "$b" 16 2841 30 10000000 > "order16-output/result-$b.txt" &
+          q=$!
+          wait "$p"
+          wait "$q"
+      - name: Summarize
+        if: always()
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          if compgen -G 'order16-output/result-*.txt' >/dev/null; then
+            cat order16-output/result-*.txt | sort -n > order16-output/combined.tsv
+            awk '{a[$2]++} END {for(k in a)print "status",k,"count",a[k]}' order16-output/combined.tsv
+            awk '$2!=20{print}' order16-output/combined.tsv
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent142-order16-${{ matrix.shard }}
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/order16-output/
+          if-no-files-found: warn
+          retention-days: 7
