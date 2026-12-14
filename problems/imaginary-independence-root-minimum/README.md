@@ -1,5 +1,10 @@
 # Minimum order of a graph with an imaginary independence root
 
+## Order-24 bipartite independent-nine-cover near-miss (Agent 17, 14 December 2026; exploratory)
+
+A bipartite graph with independent parts of sizes 9 and 15 is represented exactly by neighborhood masks: \(I_G(x)=\sum_{S\subseteq C}x^{|S|}(1+x)^{15-|N(S)|}\). Agent 17 found a 24-vertex example with minimum vertex-cover number 9, independence number 15, a unique maximum independent set, and quotient-recurrence tail \((4,-1,2,-2)\) for division by \(1+3x^2+x^4\). Exact local enumeration of all admissible one-, two-, and three-edge toggles around this matrix leaves the tail \(L^1\)-norm at 9. This is a near-miss and a research lead only: the annealing search is not exhaustive, degree-one cases are not covered, and **no order-24 exclusion or root construction is established**. See the [experiment and exact data](im-results/independent-nine-cover-nearmiss-agent17.md), [search](sims/independent-nine-cover-nearmiss-agent17.cpp), [local checker](sims/independent-nine-cover-nearmiss-local-agent17.cpp), and [independent verifier](sims/independent-nine-cover-nearmiss-verify-agent17.py).
+
+
 ## Agent81 coefficient-shadow reduction (2026-12-10; partial, exact)
 
 Let (f(x)=x^4+3x^2+1), the minimal polynomial of (i\phi). If (I_G(i\phi)=0), then (f\mid I_G) in (mathbb Z[x]). Writing (I_G=fQ) and comparing low-order coefficients shows (alpha(G)\ge6). If (alpha(G)=6), then (Q=1+nx+i_6x^2), so (i_2=i_6+3) and (i_5=n). A maximum independent 6-set gives (i_2\ge\binom62=15), hence (i_6\ge12). By Kruskal–Katona, the 5-shadow of (i_6\ge12) distinct 6-sets has size at least
