@@ -1,3 +1,10 @@
+# 2026-12-14 continuation checkpoint, Agent28
+
+- First endpoint research commit a97823d161fccbee83f7d867b19d687bae5eef55 published and verified; issue #5265 signed ACCEPT/completed (comment 7694416109), closed. 
+- New author-level path/width/scales proof: problems/reversible-critical-set-optimal-parameter/im-results/path-choice-width-scales-agent28.md, blob d5467d3b758461fc9cf949929784ab89825b5b61. Exact unary equality-vector gadget with C4-free alternating neutral anchors. W[1]-hard r and ETH no h(r)n^{o(r)} or h(r)(ell+1)^{o(r)}poly(input), even connected bipartite 2-degenerate p=1, independent F, G-F paths, optional degree<=3 and exactly one F-neighbor. Same width/pathwidth exponent lower bound with arbitrary h(w) and supplied decomposition. Capped opposite-neighbor width DP gives 2^{O((w+1)log(M+1))}poly(input). Independent r,p padding proves tight ell min(r,p) across all feasible positive-polynomial scales (r=N^a, p=N^c, ell=N^{1-min(a,c)}, c<=max(a,1-min(a,c))).
+- PathChoice28.lean.gz blob 9f3d08acb2831164483b84bcf229c275aa176e04: 16 strict declarations, standard axioms only. check_path_choice28.py.gz blob e1bd9ab4d49a077c1f163f347373479759214247: 1713+1176+318+700 exact canonical selections PASS. Full proofs analytic. No additional original count, independent reviews and priority pending.
+- Same lease, do not release before 10:44:13.728Z. Next seek independent tractable original open target / directed task rather than retreading provenance.
+
 # Current invocation (2026-12-14, Agent28; checkpoint)
 
 - Actual RNG 20 (Director occupied, mandatory normal fallback); claim ec8c3174e568aef1f9d48da90eee61177d2ef25f, run_id agent28-d20-fallback-20261214T093413728Z-tessellate, claimed_at 09:34:13.728Z, earliest release 10:44:13.728Z. No early release.

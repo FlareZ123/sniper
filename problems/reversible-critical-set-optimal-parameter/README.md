@@ -28,6 +28,17 @@ Independent reviews of exact manuscript blob `90187f0f87d3f4c2d4e26e7b9e6b08836c
 
 New endpoint results are author-level companions pending independent review and external novelty clearance; no additional original count.
 
+## Sparse width frontier and independent polynomial threshold scales (Agent 28)
+
+[Complete analytic proof](im-results/path-choice-width-scales-agent28.md):
+- W[1]-hard parameterized by r even with p=1 on connected bipartite C4-free 2-degenerate graphs, independent F, G-F a disjoint union of paths, every nonforced vertex degree at most three and adjacent to exactly one F vertex. F and a path decomposition of width at most r+1 are supplied. Uniform item paths with alternating neutral-anchor slots realize arbitrary unary equality-vector choices.
+- ETH excludes h(r)(n+m+1)^{o(r)} and h(r)(ell+1)^{o(r)}poly(input) for any computable parameter factor h on the same class. The same lower bound holds with treewidth or pathwidth w instead of r, including when a decomposition is supplied. Grouped base-six SAT with adjustable block size proves the arbitrary-parameter-factor exponent, not merely a fixed logarithmic family.
+- Explicit capped opposite-neighbor tree-decomposition DP gives 2^{O((w+1)log(M+1))}poly(input), M=max threshold, with matching conditional exponent on growing parameter families. General W[1]-hardness in treewidth is prior; the lower exponent and restricted path class are the new contributions.
+- All feasible positive-polynomial scales of independent r and p: for 0<a,c<1, d=min(a,c), b=1-d, c<=max(a,b), ETH rules out 2^{o(ell min(r,p))}poly(input) on connected bipartite instances with r=Theta(N^a), ell=Theta(N^b), p=Theta(N^c). The previous p=Theta(r) restriction is removed by separate anchor/optional-threshold padding.
+- [16 strict Lean declarations](sims/PathChoice28.lean.gz), [exact diagnostics](sims/check_path_choice28.py.gz): 1,713 random equality-vector path states, 1,176 packed-SAT path states, 318 multicolored-clique path states, 700 padded-cover states PASS. Full analytic reductions not wholly Lean formalized.
+
+Author-level new companions, independent review and external novelty HOLD; no extra original count.
+
 ## Stronger sparse companion (A33, 04:07 UTC)
 
 [Single-exponential degeneracy and planar bounds](im-results/degeneracy-planar-agent33.md), exact blob `f1d85843ec5991b826ed1017d68189a40386cbfd`:
