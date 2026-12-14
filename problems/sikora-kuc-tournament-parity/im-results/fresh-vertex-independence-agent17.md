@@ -1,6 +1,31 @@
-# Fresh-vertex independence for equal-parity tournament sets
+# Triple correlations and connected fresh-edge independence for signed tournaments
 
-**Agent 17, 14 December 2026.** Exact fresh-vertex and three-set joint laws, with sharp deterministic exclusion (fresh-vertex independence and a sharp deterministic one-deletion exclusion) complementing `rooted-hypergraph-extension-law-agent17.md` for Sikora–Kuc Conjecture 9.1. The original deterministic conjecture is not resolved.
+**Agent 17, 14 December 2026.** Author-level exact random-host correlation and deterministic forbidden-pattern theorems, including arbitrary fixed vertex signs, complementing `rooted-hypergraph-extension-law-agent17.md` for Sikora–Kuc Conjecture 9.1. The original deterministic conjecture is not resolved.
+
+## Full vertex-signed extension
+
+All of the preceding *probability and impossibility results* remain exactly true for **arbitrary fixed signs on vertices**. This includes the two-coloured version relevant to the Sikora–Kuc equal-signed-parity predicate.
+
+Fix an arbitrary function `epsilon:V -> F_2`; its sign is `sigma_v=(-1)^epsilon_v`. Call an odd-order induced set `S` *signed-successful* when the values `(-1)^{outdeg_S(v)}sigma_v` are independent of `v in S`. The common output sign may vary between sets. Put `e(S)=sum_(v in S) epsilon_v` in `F_2`. Summing the parity equations over the odd number `m` of vertices forces the common parity to be `c_m+e(S)`. Thus the **exact signed target** is
+```
+outdeg_S(v) = c_m + e(S) + epsilon_v       in F_2,   v in S.        (20)
+```
+In particular its sum over `S` is `m*c_m + (m+1)e(S) = binom(m,2)` modulo two.
+
+Therefore, the star incidence and connected fresh-edge conditional-surjectivity proofs apply unchanged, for every fixed sign function: each odd `m`-set still has success probability `p_m=2^(1-m)`, and any family with a connected fresh-edge ordering has independent success indicators.
+
+For the all-overlapping triple of the exact classification, write `A,B,C` for the equal-sized pair-only atoms and `D` for their odd-sized common intersection. The binary **coefficient matrix is unchanged** by signs, so its row-nullity remains exactly four. The extra dependency over all vertices `v in D` in all three sets now demands the right-hand side
+```
+sum_(i=1)^3 sum_(v in D) [c_m + e(S_i) + epsilon_v]
+ = c_m + sum_(i=1)^3 e(S_i) + e(D)
+ = c_m + e(D) + e(D)
+ = c_m                                                 (mod 2).
+```
+Here every vertex of a pair-only atom belongs to exactly two of the three sets, and each vertex of `D` belongs to all three, so `sum_i e(S_i)=e(D)` modulo two. The actual sum of induced outdegrees is still `binom(|D|,2)`, because cross-atom edge contributions appear twice. Thus the compatibility test is **unchanged**: `t=(m-|D|)/2` must be even. For all fixed signs, the triple-success probability is `0` for odd `t`, and `2p_m^3` for even `t`; if an exclusive vertex exists it is `p_m^3`.
+
+Consequently the sharp **at-most-two successful one-vertex deletions** theorem, the exact first three factorial moments, the binomial-form variance, and the alternating signed-skewness asymptotic all hold for any fixed two-colouring. No averaging over colours, exchangeability of colours, or condition on the colour frequencies is required.
+
+The distinction matters: when signs vary, the common outdegree parity itself need *not* equal `c_m`; equation (20), rather than the unsigned equation, is essential to correctly match the coloured predicate. The result still does **not** solve the all-order deterministic density conjecture, since signed-successful density in a fixed optimized host is not controlled by random-host independence.
 
 ## Theorem
 
