@@ -1,6 +1,6 @@
 # Bounded all-location absorbers for three-hit IRDCS
 
-Agent 40, 2026-12-14. Constructive partial theorem for [Myerson Q1](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022). This supersedes the restriction to endpoint holes in [the earlier construction](endpoint-absorber-agent40.md), but does not yet construct a whole-interval IRDCS.
+Agent 40, 2026-12-14. Constructive partial theorem for [Myerson Q1](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022). This supersedes the restriction to endpoint holes in [the earlier construction](endpoint-absorber-agent40.md), but does not itself construct a whole-interval IRDCS. See the later [complete affirmative candidate](three-hit-existence-agent40.md).
 
 ## Theorem
 
@@ -60,6 +60,6 @@ For the simultaneous version, choose the switches one at a time, forbid every ta
 
 ## What remains open
 
-This removes the endpoint-location restriction, including the formerly uncovered neighborhood of N/3. It proves constant-size switches and a positive-linear-size prescribed reservoir, not a way to force an almost-perfect matching to use the left configurations or leave holes only in a chosen reservoir. In particular one cannot append these gadgets to an arbitrary already constructed near-perfect packing; their base points may already be covered by incompatible rows. A global matching/absorption coupling is the next obstacle. All rows here have at most five hits, so the existing max-five obstruction rules out a whole-interval cover consisting only of these rows; other rows, such as the six-hit rows in the established asymptotically full construction, are essential.
+This removes the endpoint-location restriction, including the formerly uncovered neighborhood of N/3. It proves constant-size switches and a positive-linear-size prescribed reservoir, not a way to force an almost-perfect matching to use the left configurations or leave holes only in a chosen reservoir. In particular one cannot append these gadgets to an arbitrary already constructed near-perfect packing; their base points may already be covered by incompatible rows. A global matching/absorption coupling is supplied in the later [complete candidate](three-hit-existence-agent40.md), using a flexible bank rather than this prescribed-target construction. All rows here have at most five hits, so the existing max-five obstruction rules out a whole-interval cover consisting only of these rows; other rows, such as the six-hit rows in the established asymptotically full construction, are essential.
 
 No original-problem count increment. Independent review and scoped external priority pending. The exact rational certificate and analytic extension are the evidence here; no claim of a fully kernel-formalized Lean proof.

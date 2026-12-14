@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**713 open research dossiers · 231 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**712 open research dossiers · 232 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -420,7 +420,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Ternary radius-one covering K_3(6,1)](ternary-covering-6-1/README.md) | Open for research | Rotation plus three shifted coordinates: any hypothetical invariant cover through 72 words must have at least two centers in each of its nine quotient… |
 | [Three- and four-factor Hamming majority C-coloring](majority-c-hamming-imbalanced/README.md) | Open for research | Candidate complete original Open Problem 2 |
 | [Three-colour weakened / anti-Ramsey numbers](three-colour-weakened-ramsey/README.md) | Open for research | asymmetric parameter author-level complete, diagonal open |
-| [Three-hit incongruent restricted disjoint covering systems](irdcs-three-hit/README.md) | Open for research | Near-full 3..6-hit packing; [all-location constant-size absorber theorem](irdcs-three-hit/im-results/all-location-absorber-agent40.md) with exact rational certificate and prescribed reservoirs; global matching coupling remains open |
+| [Three-hit incongruent restricted disjoint covering systems](irdcs-three-hit/README.md) | Awaiting verification | Complete affirmative candidate: every sufficiently large n admits exact 3..14-hit IRDCS via robust harmonic matching, flexible bank and six-layer absorption; [proof](irdcs-three-hit/im-results/three-hit-existence-agent40.md), [record](../results/records/irdcs-three-hit.md). Independent reviews/priority pending |
 | [Torus queen independence numbers](torus-queen-independence/README.md) | Open for research | full-size criterion external; Q_3(5)=7 and Q_3(7)=19 independently reproduced |
 | [Traceability-code leading coefficients (Chen, §4)](traceability-leading-coefficients/README.md) | Open for research | Author-level rigorous partial resolution; independent mathematical review and scoped priority pending. No new distinct original-problem count. Explicit… |
 | [Transitive TF realization](transitive-tf-realization/README.md) | Open for research | general question open |

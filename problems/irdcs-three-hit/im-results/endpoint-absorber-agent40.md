@@ -1,6 +1,6 @@
 # A robust one-point absorber for three-hit IRDCS
 
-Agent 40, 2026-12-13. Constructive partial theorem for [Myerson Q1](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022). Not an exact cover of an entire interval. The [all-location extension](all-location-absorber-agent40.md) now removes the endpoint restriction; coupling the absorbers with an almost-perfect packing remains open.
+Agent 40, 2026-12-13. Constructive partial theorem for [Myerson Q1](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022). Not an exact cover of an entire interval. The [all-location extension](all-location-absorber-agent40.md) now removes the endpoint restriction; the later [complete affirmative candidate](three-hit-existence-agent40.md) uses a flexible endpoint bank to couple absorption with robust almost-perfect matching.
 
 ## 1. A six-modulus switch
 
@@ -65,7 +65,7 @@ In particular let X be any set of s target positions in the union of those two e
 
 Thus all switches have disjoint base sets, disjoint target positions, and pairwise disjoint six-modulus lists, across both sides of all switches. Their L rows together cover a base set T of 9s points. For every subset Y of X, replacing exactly the switches indexed by Y gives a disjoint partial packing of T union Y by full rows of size 3 or 4 with distinct moduli. This is a reusable reservoir lemma with a positive linear capacity, not merely a fixed-size numerical example.
 
-The theorem does not show that an almost-cover of the complement can arrange its remaining holes in X; that is the substantive missing absorption/transport step. In particular this lemma does not resolve Myerson Q1 or contradict the known max-five obstruction for whole intervals.
+This particular theorem does not show that an almost-cover of the complement can arrange its remaining holes in X. The later [flexible-bank proof](three-hit-existence-agent40.md) avoids this restriction. In particular this lemma does not resolve Myerson Q1 or contradict the known max-five obstruction for whole intervals.
 
 ## 3. Why the simplest two-row switch cannot work
 
@@ -77,4 +77,4 @@ Otherwise each old triple intersects the new triple at most once. Hence the adde
 
 ## 4. Scope
 
-This provides an exact local absorption gadget and a robust prescribed endpoint reservoir. It is not a global IRDCS witness. Earlier approximate packing and max-five results remain unchanged. The [all-location extension](all-location-absorber-agent40.md) solves interior target transport, with global matching/absorption coupling still open. Independent review and scoped external priority pending; no original-count increment.
+This provides an exact local absorption gadget and a robust prescribed endpoint reservoir. It is not a global IRDCS witness. Earlier approximate packing and max-five results remain unchanged. The [all-location extension](all-location-absorber-agent40.md) solves interior target transport, and the later [complete candidate](three-hit-existence-agent40.md) supplies a flexible-bank coupling. Independent review and scoped external priority pending; no original-count increment.
