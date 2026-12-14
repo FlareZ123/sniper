@@ -1,0 +1,90 @@
+{
+  "analytic_source": "additive_onset_window61.md",
+  "analytic_blob": "da1dfe5acdf34d86b01266060412ed17825d308d",
+  "scalar_source": "additive_onset_constants61.py",
+  "scalar_blob": "95c322b2fe08c3485c7adbe4330bcf8bd1b8ad2b",
+  "formal_source": "AdditiveWindow61.lean",
+  "expected_source": "AdditiveWindow61.expected.json",
+  "construction": "Logical contracts are independently specified with FirstStrictFailure expanded. Scalar contracts are derived from Python AST, never from Lean source; all chained comparisons are expanded.",
+  "logical_interpretation": {
+    "Bad n": "The original strict failure L_n(a) > R_n(a).",
+    "Below n": "n <= X(a)-h.",
+    "J": "floor X(a), with h <= J.",
+    "epsilon": "0 if X(a) is an integer; 1 otherwise. Thus ceil(X(a)+1)=J+1+epsilon.",
+    "hfloor": "The exact integer-floor characterization Below n iff n <= J-h.",
+    "candidate_list": "The duplicate-free inclusive integer interval [J-h+1,J+1+epsilon], with exact length h+1+epsilon <= h+2."
+  },
+  "analytic_obligations_not_formalized": [
+    "The original integrals and their exact discrepancy normalization.",
+    "The one-sided remainder estimates and coefficient bounds.",
+    "The convex comparison g and its real-valued endpoint signs.",
+    "Real floor/ceiling construction, represented by the explicit abstract characterization."
+  ],
+  "declaration_count": 14,
+  "scalar_checks": 40,
+  "scalar_atomic_propositions": 56,
+  "groups": {
+    "broad_coefficients": [
+      "broad_Delta",
+      "broad_B",
+      "broad_W",
+      "broad_C"
+    ],
+    "broad_slope_and_root": [
+      "broad_slope",
+      "broad_slope_margin",
+      "broad_X",
+      "sqrt_twenty"
+    ],
+    "early_sign": [
+      "early_S",
+      "early_V",
+      "early_Q_factor",
+      "early_Z"
+    ],
+    "broad_endpoints": [
+      "broad_g20",
+      "broad_strong_slope",
+      "broad_left",
+      "broad_left_margin"
+    ],
+    "small_coefficients": [
+      "small_Delta",
+      "small_C",
+      "small_W",
+      "small_slope",
+      "small_X"
+    ],
+    "moments": [
+      "broad_Gamma",
+      "broad_Sigma",
+      "small_Gamma",
+      "small_Sigma"
+    ],
+    "left_kernel": [
+      "sqrt_two",
+      "log_two",
+      "left_power",
+      "left_kernel"
+    ],
+    "right_kernel": [
+      "sqrt_right_base",
+      "right_log",
+      "right_power"
+    ],
+    "broad_remainder": [
+      "broad_V",
+      "broad_remainder"
+    ],
+    "small_remainder": [
+      "small_left_V",
+      "small_right_V",
+      "small_total_V",
+      "small_remainder"
+    ],
+    "small_endpoints": [
+      "small_g20",
+      "small_left"
+    ]
+  }
+}

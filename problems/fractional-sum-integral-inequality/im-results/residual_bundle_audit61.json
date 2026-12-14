@@ -1,0 +1,193 @@
+{
+  "schema": "agent61-observed-residual-bundle-audit-v1",
+  "repository": "FlareZ123/sniper",
+  "run_id": 49344722557,
+  "job_id": 151849322827,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49344722557",
+  "revision": "c96d4f04d921d2a714073b9882f5699daf8b4035",
+  "workflow": ".github/workflows/lean-module-audit.yml",
+  "conclusion": "success",
+  "completed_by": "2026-12-14T17:26:36Z",
+  "observation_source": "GitHub Actions MCP single-job bounded logs (tail180), plus GitHub run metadata",
+  "lean_version": "4.36.0-rc2",
+  "declarations": [
+    "ResidualCertificate61.all_rows",
+    "ResidualCertificate61.residual_indices",
+    "ResidualCertificate61.parameters"
+  ],
+  "axioms_by_declaration": {
+    "ResidualCertificate61.all_rows": [],
+    "ResidualCertificate61.residual_indices": [],
+    "ResidualCertificate61.parameters": []
+  },
+  "kernel_checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "expected_json_blob": "767bf8d0cf2f64621cb8e45002d748efef58f786",
+  "artifact": {
+    "id": 16789280847,
+    "url": "https://github.com/FlareZ123/sniper/actions/runs/49344722557/artifacts/16789280847",
+    "sha256": "48623287fdd6f27ac4da927610526f011fa0176291b6351f07a4d71fad4407c1",
+    "bytes": 288344
+  },
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "38213469ab6dffb30d14df68cf9b3652a94568ccc68a99d1d20123873b4b9de7",
+      "schema": "sniper-lean-module-audit-v1",
+      "revision": "c96d4f04d921d2a714073b9882f5699daf8b4035",
+      "request_sha256": "4e35f89d331036fe08da250da0678c02c9a1f1bfbecc973355c8a7080ec4c024",
+      "target_module": "ResidualAll61",
+      "status": "statements-match-within-allowlist",
+      "statement_scope": "all",
+      "module_count": 8,
+      "phases": {
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.565
+        },
+        "inventory": {
+          "status": "not-run"
+        },
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.067
+        }
+      },
+      "declarations_count": 3,
+      "matched_declarations_count": 3,
+      "named_only_declarations_count": 0,
+      "outside_allowlist_count": 0,
+      "outside_allowlist": []
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualArithmetic61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualArithmetic61.lean",
+      "blob": "30d9c1002c0d32842cda64d3bb9236e01fb7139c",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.415
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.315
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualRowsA61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualRowsA61.lean",
+      "blob": "2b0a05bd11e463e81df036114a8efdbd16d49d7f",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 14.455
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 13.745
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualRowsB61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualRowsB61.lean",
+      "blob": "9a06762324260bb096586f635b6bd99851b11a77",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 36.415
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 34.904
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualRowsC61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualRowsC61.lean",
+      "blob": "a12ceab05373640502d5bf04695069f78bdcd091",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 57.833
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 57.37
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualRowsD61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualRowsD61.lean",
+      "blob": "0b335c375761f6aafce7011b9396c0f1456f6187",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 80.335
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 79.934
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualRowsE61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualRowsE61.lean",
+      "blob": "933a24313628ad3bc164c001b08c837d2f878ca6",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 100.038
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 97.651
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualRowsF61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualRowsF61.lean",
+      "blob": "1968faf3557372ddb1eb510d785c5f6f49e13cc0",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 95.428
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 92.741
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "ResidualAll61",
+      "source": "problems/fractional-sum-integral-inequality/sims/residual_modules/ResidualAll61.lean",
+      "blob": "60fe3479512f08e119bc6996d4b2e70d6521fde8",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.264
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.315
+      }
+    }
+  ],
+  "scope": "Exact integer interval program for all58 original separator comparisons n=2..59, including coverage and48/48 parameters. All8 custom modules individually compiled and replayed in ordinary leanchecker with trusted standard imports. Three independent expanded statements matched. The analytic implication from intervals to the actual integrals and the infinite tail remain separate proofs; the236 lower-gap and236 upper-gap shifted signs are not replayed by this bundle."
+}
