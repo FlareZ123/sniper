@@ -30,14 +30,13 @@ n\ge s+t+\max(m,2).
 
 A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). The [C4-fibre checker](sims/verify_c4_fiber_support.py) verifies 200 cases, and the [sampled general-fibre checker](sims/verify_general_fiber_support.py) verifies 2,880 constructions over cores of orders 4–6, including reduction back to the original core.
 
-## Explicit partial involutions on single-feature families
+## Explicit partial involutions on structured families
 
-Two structured subfamilies now have explicit parameter-exchanging involutions.
+For any nontrivial reduced core R, there is an explicit involution on the full one-layer family: assign each core vertex either a true-twin expansion of size a(v)+1, a tuft of b(v) leaves, or no decoration, with the two positive supports disjoint. Replace vertices by clique clusters, join clusters along the edges of R, and attach the specified leaves. The map swaps the two profiles a,b pointwise. It preserves order and R, and exchanges s(G)=max a(v) with t(G)=max b(v). The feature profiles are recoverable from the unique reduction, sibling classes, and tuft roots, so the map is well-defined on unlabeled graph classes.
 
-- **Separated features:** over a nontrivial reduced core R, expand one core vertex u into a true-twin clique of size s+1 and attach t leaves to a distinct core vertex r, with no other leaves or nontrivial sibling classes. Swapping the roles of u and r gives an involution on unlabeled graph classes, preserving R and order while exchanging s,t.
-- **Coalesced features:** over the single-vertex core, take a clique S of size s+1 joined to an independent set B of size q+1, and attach t leaves to one distinguished vertex r∈B. The map H(s,t,q)↦H(t,s,q) is an involution on this family, preserving order and reduction.
+For the single-vertex core, a separate coalesced family is covered: take a clique S of size s+1 joined to an independent set B of size q+1, and attach t leaves to one distinguished vertex r∈B. The map H(s,t,q)↦H(t,s,q) is an involution on this family, preserving order and reduction.
 
-In both cases the unique sibling class and tuft root recover the construction data intrinsically. These bijections do not cover multiple sibling classes, multiple tuft roots, or general interactions among several leaf/twin decorations. See the [single-feature involution note](im-results/separated-feature-involution-agent136.md). The full bijection remains open.
+These bijections cover arbitrary numbers of separated one-layer features and a canonical coalesced singleton-core family. They do not cover multiple rounds of leaf/twin pruning or general overlapping preimages. See the [partial involution note](im-results/separated-feature-involution-agent136.md). The full bijection remains open.
 
 ## Established source results (not new here)
 
