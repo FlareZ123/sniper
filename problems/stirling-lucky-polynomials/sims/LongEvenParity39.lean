@@ -37,6 +37,12 @@ theorem halfCap_ge_min (t r0 r1 e : Nat) (he : e ≤ 1) :
   unfold halfCap
   omega
 
+/-- For every terminal carry, at most floor(e/2) factorial positions are lost. -/
+theorem halfCap_ge_min_floor (t r0 r1 e : Nat) :
+    t + min r0 r1 ≤ halfCap t r0 r1 e + e / 2 := by
+  unfold halfCap
+  omega
+
 /-- For e <= 3, the half-capacity is at worst one below t + min(r0,r1). -/
 theorem halfCap_ge_min_sub_one (t r0 r1 e : Nat) (he : e ≤ 3) :
     t + min r0 r1 ≤ halfCap t r0 r1 e + 1 := by

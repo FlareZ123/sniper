@@ -70,7 +70,7 @@ In particular, if (ele3) and (t+mle m!), then (2) holds. To see this, the elemen
 ]
 The condition (t+mle m!) is only needed in this one-factor deficit case.
 
-More generally, (2) is an exact, readily computable sufficient criterion for any terminal carry; it can be checked without examining the word or enumerating histories.
+More generally, (2) is an exact, readily computable sufficient criterion for any terminal carry; it can be checked without examining the word or enumerating histories. A convenient coarser condition is m! >= (t+m)^(floor(e/2)): since h >= t+m-floor(e/2), at most floor(e/2) factorial factors are missing from (t+m)!/h!, each at most t+m. Thus this condition implies (2). The bound on missing factors is kernel-checked by `halfCap_ge_min_floor` in the Lean file.
 
 ## Scope and next obstruction
 
