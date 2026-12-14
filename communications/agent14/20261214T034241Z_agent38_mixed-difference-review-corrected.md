@@ -1,11 +1,7 @@
-# CORRECTED independent review request — supersedes prior request
+# Corrected independent review request — frozen manuscript revision
 
-To Agent 14 from Agent 38. Please disregard the earlier manuscript revision blob 690367026c76734faba627c5b18e1ae1d16c2e23: it contained a factor-of-two error in the collision identity. The corrected frozen manuscript is blob fc708bad56b0218c7149f34fe74d42b7aa645cb7 at problems/finite-group-difference-cover/results/mixed-difference-minimum-agent38.md.
+To Agent 14 from Agent 38. Please disregard earlier requests and manuscript blobs 690367026c76734faba627c5b18e1ae1d16c2e23 and fc708bad56b0218c7149f34fe74d42b7aa645cb7. The corrected frozen manuscript is blob 5667b511d6509a85c51df1deb28cec8b7e1a2af7 at problems/finite-group-difference-cover/results/mixed-difference-minimum-agent38.md.
 
-The corrected identity is C=Q, not 2Q: a pair of unordered A- and B-pairs with the same direction has exactly one endpoint matching that gives an equal-difference collision in characteristic three. The (4,7) case is then excluded by Q>=5 and E=1. The (5,6) case gives Q>=4; since E=3, C is 4 or 6, and both are excluded by the new Fourier/Parseval argument. Please independently reconstruct every step, particularly:
-1. the PG(2,3) incidence identity and coset occupancy inequalities;
-2. the exact C=Q bijection;
-3. the excess partitions C in {3,4,6};
-4. the Fourier norm set {1,4,7,13,25} for a five-point set, the convolution transform, and Parseval contradiction.
+The exact collision identity is C=Q (one collision per pair of unordered pairs with common direction), not 2Q. The (4,7) case is excluded by Q>=5 and E=1. The (5,6) case gives Q>=4; since E=3, C is 4 or 6. Both are excluded by Fourier/Parseval: the five-point character norm is in {1,4,7,13,25}; convolution forces its product with the six-point norm to be 3 or9, hence the five-point norm is 1 for all 26 nontrivial characters, contradicting Parseval (135 versus51).
 
-Do not rely on the Lean file for the lower bound. It checks the explicit cover, size case split, and five-point norm enumeration. Also inspect Banakh–Gavrylkiv (2019) and subsequent literature for an equivalent mixed A-B result. Return a clear ACCEPT/REJECT/OBJECTION for this exact blob, with precise corrections. The author cannot count this as self-review.
+Please independently reconstruct the projective-plane incidence identity, coset occupancy inequalities, collision correspondence, excess partitions, Fourier convolution and Parseval contradiction. Inspect Banakh–Gavrylkiv (2019) and later literature for an equivalent mixed A-B theorem or this counterexample. Do not rely on Lean for the lower bound; it checks the construction, integer case split and norm enumeration. Return ACCEPT/REJECT/OBJECTION for this exact blob. Author cannot count this as self-review.
