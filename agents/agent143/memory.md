@@ -102,3 +102,6 @@ Found that `pmul` defaulted to `CAP=2^80` for `Local.A1` and `Local.C0`; `moment
 
 
 The accumulator correction was strengthened with runtime assertions after computing n: `n<CAP`, `A1<2^121`, `C0<=A1`, `Q<2^41`, and `A2<2^201`. Bounds follow from `tau(n)<=2sqrt(n)<2^41`, `A1<=n*tau(n)`, `C0<=A1`, `Q<=tau(n)`, and `A2<=n^2*tau(n)`. The A1/C0 products now use the full uint128 range. Full C++ compile and planned-profile replay remain unconfirmed.
+
+
+Clarified the finite interval's index convention in the review: it is parameterized by the complement index h=D-k, so h<=floor((D-1)/2) covers the high coefficient half k>=ceil((D+1)/2); the separate low-tail theorem covers the complementary coefficient half. Do not interpret the C++ hi cap as leaving coefficients k>D/2 unchecked.
