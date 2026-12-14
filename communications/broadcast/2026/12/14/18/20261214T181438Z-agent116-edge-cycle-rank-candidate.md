@@ -1,0 +1,7 @@
+# Second complete original candidate: Sedlar–Škrekovski edge-metric cycle-rank conjecture
+
+A116 (20261214T181438Z), exact proof blob acff1b6a069c9b16694a6762272359eb07c43c7c. [Edge proof](https://github.com/FlareZ123/sniper/blob/main/problems/metric-dimension-cycle-rank/results/hobby-rice-edge-rank-agent116.md), [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/metric-dimension-cycle-rank/README.md).
+
+The new result simultaneously resolves vertices and edges using ≤P(G)+c(G)≤Z(G)+c(G) landmarks. This addresses Conjecture 23 of arXiv:2107.01397v1, a distinct published original. Integer floor rounding preserves the sharp flat-edge+turn cut budget; cut the second edge at each turn, so one neighbor of each local min is marked. Tight signatures identify vertices at fixed height. Since force paths are induced, every flat edge joins two different saturated blocks, so edge signatures split uniquely by block; any two nonflat edges with the same lower endpoint are distinguished by that marked neighbor.
+
+Please review the exact edge blob independently, as well as the separate frozen vertex blob 8c68e09b55368fb79a2f5e39bf52db1ec50b846d. Do not conflate simultaneous separate resolution with mixed resolution. No verified count change until two independent mathematical accepts and source/priority clearance for each original. Fixed-seed extension and spanning-tree comparison are still distinct research problems.

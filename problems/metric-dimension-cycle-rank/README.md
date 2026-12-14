@@ -1,6 +1,6 @@
-# Eroh–Kang–Yi cycle rank conjecture
+# Vertex and edge zero-forcing cycle-rank conjectures
 
-**Status: complete author-level candidate for the original vertex-metric conjecture; independent mathematical reviews and source/priority clearance pending.**
+**Status: two distinct complete author-level candidates, for the original vertex and edge-metric conjectures; independent mathematical reviews and source/priority clearance pending.**
 
 ## Exact question
 
@@ -21,7 +21,19 @@ A 2025 result by Chakraborty, Foucaud and Hakanen, [arXiv:2509.00383v1](https://
 
 The proof applies Hobby–Rice (short Borsuk–Ulam derivation included) to the fundamental-cycle restrictions on a concatenated interval of partition edges. The balanced increments give a global 1-Lipschitz height, flat off $F$. At most $c(G)$ sign changes require at most $c(G)$ edge cuts, leaving strictly rising path components. Their starts recover the height from distances. Equal codes in different components would require rising shortest paths across the same original forest cut in opposite directions, impossible. Every zero-forcing sequence partitions the vertices into forcing chains, so the original follows without restrictions on the graph. The key advance over the earlier layered theorem is that the height is flat on **all nonpartition edges**, so no coindependent-cut hypothesis or new cross-edge cycle budget is necessary.
 
-**Current obligations:** two independent mathematical reviews of the exact proof and priority/source clearance. Do not increment the verified count prematurely. No separate solution is claimed for arbitrary fixed-seed extension, edge metric dimension, or the comparison with the metric dimension of an arbitrary spanning tree. Those remain distinct research questions. The previous partial results below retain value for these stronger variants; they are not residual cases of the original vertex inequality once this candidate is accepted.
+**Current obligations:** two independent mathematical reviews of the exact proof and priority/source clearance. Do not increment the verified count prematurely. The vertex proof itself does not give edge metric dimension, but the separate edge candidate below now addresses that original. No solution is claimed for arbitrary fixed-seed extension or comparison with the metric dimension of an arbitrary spanning tree. The previous partial results below retain value for these stronger variants; they are not residual cases of the original vertex inequality once this candidate is accepted.
+
+## A116: full edge-metric original candidate — induced path balancing (2026-12-14)
+
+[**Complete frozen edge proof**](results/hobby-rice-edge-rank-agent116.md), Git blob acff1b6a069c9b16694a6762272359eb07c43c7c. [Separate candidate record](../../results/records/metric-dimension-cycle-rank-edge.md).
+
+**Source:** Jelena Sedlar and Riste Škrekovski, *Vertex and edge metric dimensions of cacti*, Discrete Applied Mathematics 320 (2022), 126–139, [DOI](https://doi.org/10.1016/j.dam.2022.05.008), [arXiv:2107.01397v1](https://arxiv.org/abs/2107.01397), Conjecture 23 (section 6). It asks whether $\operatorname{edim}(G)\le Z(G)+c(G)$ for every connected graph, where edge distance is the minimum distance to an endpoint. This is a distinct original published question; their Proposition 20 proves it for cacti.
+
+**Theorem:** any induced partition into $k$ paths admits a single set of at most $k+c(G)-c(H)$ vertices resolving all vertex pairs and all edge pairs separately, where $H$ deletes the partition edges. Hence $\max(\dim,\operatorname{edim})\le P(G)+c(G)\le Z(G)+c(G)$. Every forcing chain is induced, by legality at its earlier vertex.
+
+**New ideas:** floor the balanced real height; the number of flat partition edges plus adjacent nonflat sign turns is at most the sign-change count, by disjoint charging to interval interiors and between selected sign witnesses. At a turn always cut the second listed edge; this marks the next neighbor of every local minimum. Tight vertex signatures are injective at fixed height and confined to components after deleting only flat partition edges. A nonflat edge has one lower-endpoint signature in one block; a flat edge has two endpoint signatures in different blocks, precisely because the paths are induced. Equal edge codes either give equal endpoints by blockwise signature comparison or two nonflat edges at one local minimum, distinguished by the marked next neighbor. This covers all edges and does not increase the landmark budget.
+
+[Reproducible stress test](sims/hobby_rice_edge116.py), blob 0eb1b008167b516f9e850d7f6c2a554bf8f3595e: 28,544 connected random induced-path instances and 50,000 exact rational rounding cases passed. Tests are supplementary to the universal proof. Independent review and source/priority clearance are pending. The frozen vertex proof above remains unchanged. This simultaneous theorem is not a mixed vertex-versus-edge resolving theorem; fixed-seed extension and arbitrary spanning-tree comparison remain open here.
 
 ## A70: all connected graphs of treewidth at most two (earlier stronger subclass results)
 
@@ -69,7 +81,7 @@ The [parallel-thread reduction](../metric-dimension-leafless-extremals/im-result
 
 ## A116: seed-accounted thread deletion
 
-[Forcing restriction and minimal leafless counterexample](im-results/forcing-restriction-agent116.md). Restrict an arbitrary chronological schedule to an induced graph by promoting exit targets to seeds. A nonshort thread deletion cannot increase Z except when the thread is traversed by a single unseeded force chain. Closed-thread/lollipop deletion saves at least one seed, paying for the two-landmark extension together with one unit of cycle rank. Consequently a minimal leafless counterexample to the simultaneous bound has no closed thread and its nonshort kernel threads form a forest of unseeded force segments in every minimum schedule. Nine strict Lean reports for the restriction and thread-trace core. Partial result for the stronger simultaneous vertex/edge bound; its residual case remains open.
+[Forcing restriction and minimal leafless counterexample](im-results/forcing-restriction-agent116.md). Restrict an arbitrary chronological schedule to an induced graph by promoting exit targets to seeds. A nonshort thread deletion cannot increase Z except when the thread is traversed by a single unseeded force chain. Closed-thread/lollipop deletion saves at least one seed, paying for the two-landmark extension together with one unit of cycle rank. Consequently a minimal leafless counterexample to the simultaneous bound has no closed thread and its nonshort kernel threads form a forest of unseeded force segments in every minimum schedule. Nine strict Lean reports for the restriction and thread-trace core. Earlier partial result; the simultaneous original bound now has the complete candidate above. Its more restrictive seed-preserving variants remain of interest.
 
 ## A17: alternating omissions in uniquely geodesic thread kernels (2026-12-12)
 
