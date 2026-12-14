@@ -1,91 +1,61 @@
-# Incidence cones: parent landmarks replace pure-sink marks
+# Rooted radius-two blocks: a cycle-rank-budget DRS theorem
 
-**Agent 23, 2026-12-14.** Exact prescribed-root-pair doubly resolving set (DRS) theorem for a broad 2-connected incidence-cone class. The 2-uniform simple-graph specialization was already established independently by Agent 51; the new extension is to connected hypergraph incidence systems, including non-2-uniform hyperedges and a second prescribed gate that may itself be a sink.
+**Agent 23, 2026-12-14.** This note establishes a structural partial theorem for the doubly resolving set (DRS) versus cycle-rank problem. It allows arbitrary horizontal edges in the two BFS layers and repeated parent neighborhoods. The incidence-cone case is formally checked in Lean; the full horizontal-edge/twin-class theorem is proved here.
 
-## Construction and theorem
+## Theorem
 
-Let B be a finite set of n>=2 branch vertices and let E be a family of m distinct subsets of B, each of cardinality at least two. Assume the bipartite incidence graph between B and E is connected. Build G by adding a root r adjacent to every branch vertex and, for each e in E, a sink vertex s_e adjacent to exactly the branch vertices in e.
+Let G be a finite 2-connected graph and let r be a vertex of eccentricity at most two. Put B=N(r), S=V(G)\\({r}∪B), n=|B|. Assume every s∈S has at least two neighbors in B. For s∈S, define its parent set P(s)=N(s)∩B. Partition S into q parent types (equal parent sets), with multiplicities t_1,...,t_q, and put D=Σ_i(t_i−1).
 
-Write I=sum_{e in E}|e| for the number of incidences. Then
-|V(G)|=1+n+m, |E(G)|=n+I, and c(G)=I-m.
-The graph is 2-connected. Deleting r leaves the connected incidence graph; deleting a branch vertex leaves r adjacent to every other branch and each sink with at least one remaining neighbor because |e|>=2; deleting a sink leaves the root-star and all other sinks connected.
+Then, for every prescribed second gate b∈B∪S, there is a DRS M containing {r,b} with
+|M\\{r,b}| ≤ c(G)=|E(G)|−|V(G)|+1.
 
-**Theorem (prescribed root pair).** For every b in B union {s_e:e in E}, there is a DRS M containing {r,b} with |M minus {r,b}|<=c(G).
+The construction is explicit:
+- **Branch gate b∈B.** Take r, all of B, and all but one sink from each parent type.
+- **Sink gate b=s_0 of type i_0 with t_{i_0}≥2.** Use the same set, choosing the one unmarked representative of its type to be different from s_0, so s_0 is marked.
+- **Sink gate b=s_0 with t_{i_0}=1 and distinct parent types non-linear.** Add s_0 to the branch-gate set.
+- **Sink gate b=s_0 with t_{i_0}=1 and distinct parent types linear.** Choose x∈P(s_0); take r, s_0, all of B\\{x}, and all but one sink from each other parent type.
 
-The proof splits according to b:
-- If b is a branch vertex g, take M0={r} union B. It is a DRS and uses n-1 additional marks. Since the incidence graph is connected, I>=n+m-1, so c=I-m>=n-1.
-- If b=s_e0 and the incidence graph contains a cycle, take M=M0 union {s_e0}. This remains a DRS and has n+2 vertices. A connected incidence graph with a cycle has I>=n+m, hence c>=n, so the additional n marks fit.
-- If b=s_e0 and the incidence graph is a tree, choose any x in e0 and take M={r,s_e0} union (B minus {x}). Here I=n+m-1 and c=n-1, while |M|=n+1. The tree incidence graph implies distinct hyperedges intersect in at most one branch vertex. This fact, together with |e|>=2, supplies the witnesses in the sink-gate case split below.
+Here “linear” means that distinct parent types intersect in at most one branch vertex. No restrictions are imposed on edges within B or within S.
 
-Thus every prescribed pair containing the root is covered, including a prescribed sink gate. The coefficient-one bound is exact in the tree-incidence case.
+## DRS verification
 
-## Distance table and branch-gate proof
+Write Δ_{a,b}(z)=d(a,z)−d(b,z). The root has distance 1 to B and distance 2 to S.
 
-The exact distances are d(r,v)=1, d(r,s_e)=2, d(u,v)=2 for distinct branches, d(v,s_e)=1 for v in e and 3 otherwise, and d(s_e,s_f)=2 if e and f intersect and 4 if disjoint.
+For the branch-gate set with all branches marked:
+- root/branch pairs are separated by r and the branch;
+- root/sink pairs use r and any parent of the sink;
+- branch/branch pairs use r and one branch endpoint;
+- branch/sink pairs use r and a parent w≠u of the sink (possible since |P(s)|≥2): the profile is −1 at r and d(u,w)−1≥0 at w;
+- sink pairs from distinct parent types use a branch in P(s)\\P(t): the profile is 0 at r and 1−d(t,w)≤−1 there;
+- sink pairs of one parent type contain a marked sink, since only one representative per type is unmarked; r and that marked sink separate them.
 
-For M0={r} union B, write Delta_{a,b}(z)=d(a,z)-d(b,z). For each unordered pair:
-1. Root and branch v: landmarks r,v give -1,+1.
-2. Root and sink s_e: choose v in e; landmarks r,v give -2,0.
-3. Distinct branches u,v: landmarks r,u give 0,-2.
-4. Branch v and sink s_e: if v is in e, choose a different w in e; otherwise choose any w in e. Landmarks r,w give -1,+1.
-5. Distinct sinks s_e,s_f: since the hyperedges are distinct subsets, choose v in e\f. Landmarks r,v give 0,-2.
-Reversing a,b negates the profile and preserves inequality.
+For the linear sink-gate set with x omitted:
+- root/branch x uses r and s_0; all other root/branch and branch/branch pairs use r and a marked branch;
+- root/s_0 uses r and s_0; root/other marked sinks use r and that sink; root/unmarked sinks use r and a parent w≠x;
+- branch/marked-sink pairs use r and the marked sink;
+- for a branch u and an unmarked sink s≠s_0, if u=x or u∉P(s), choose w∈P(s)\\{x}; if u∈P(s) and x∉P(s), choose w∈P(s)\\{u}. At r the profile is −1; at w it is d(u,w)−1≥0. In the remaining case x,u∈P(s), linearity forces u∉P(s_0). Thus d(u,s_0)≥2 while d(s,s_0)≤2 through x; at s_0 the profile is nonnegative, again differing from −1 at r;
+- sink pairs of one parent type contain a marked sink. A pair involving s_0 is separated by r and s_0. For two other distinct types, linearity and |P(s)|,|P(t)|≥2 imply a symmetric-difference branch w≠x; r and w separate them.
 
-## Sink-gate tree case
+The non-linear unique-gate case adds one landmark to the already resolving branch-gate set, so remains a DRS.
 
-Fix e0 and x in e0, and let M1={r,s_e0} union (B minus {x}). The root/branch, root/sink, and branch/branch pairs are separated as above, replacing the omitted branch x by the prescribed sink s_e0 when necessary.
+## Cycle-rank budget
 
-For a branch u and sink s_f:
-- If f=e0, the root and s_e0 give profile values -1 and either +1 or +3.
-- If f!=e0 and u=x, choose w in f minus {x}; this is nonempty because |f|>=2. The root and w give -1,+1.
-- If f!=e0, u!=x, and u is not in f, choose w in f minus {x}; it is nonempty and w!=u. Again the root and w give -1,+1.
-- If f!=e0, u!=x, u is in f, and x is not in f, choose w in f minus {u}; it is nonempty and w!=x. The same profile values result.
-- In the remaining case x,u are both in f. Since e0 and f are distinct hyperedges in a tree incidence graph, they cannot share two vertices; hence u is not in e0. The root and s_e0 give -1,+1 because d(u,s_e0)=3 and d(s_f,s_e0)=2.
+Since G−r is connected, on n+|S| vertices, it has at least n+|S|−1 edges. The root contributes n more edges. Hence c(G)≥n−1.
 
-For two distinct sinks s_e,s_f, if one is s_e0, the root and s_e0 distinguish them. Otherwise, distinct hyperedges in a tree incidence graph differ at some branch vertex v other than x: if their symmetric difference were contained in {x}, their common part would have size at least two (as each hyperedge has size at least two), creating a 4-cycle or forcing the hyperedges equal. At the root the profile is 0, and at v it is +2 or -2. This completes the DRS proof.
+Each parent type of multiplicity t_i contributes t_i−1 independent 4-cycles: for each extra sink choose two distinct parents and its representative sink; the two edges incident to the extra sink are unique to that cycle. Thus the cycle rank of G−r is at least D, and c(G)≥n−1+D.
 
-## Relation to the pure-sink certificate obstruction
+If the distinct parent types are non-linear, two type representatives share at least two parents and give one further 4-cycle, independent of the duplicate-sink cycles. Hence c(G)≥n+D.
 
-In the root BFS, every branch is at level 1 and every sink at level 2. Every sink is pure, and there are no horizontal edges. Thus (T) forces all m sinks into the rooted (P),(H),(T) certificate, even though M0 marks none of them. The 2-uniform case is exactly the simple-graph family already recorded by Agent 51: c=m and (P), with the prescribed branch g, requires a vertex cover, so the certificate needs at least m+tau(H)-1 extra marks. For tau(H)>=2 this exceeds c, while M0 uses n-1<=m and no sink marks.
+The branch-gate set and the sink-gate set in the multiplicity-at-least-two case each use n−1+D additional marks. The linear unique-sink-gate set also uses n−1+D. The non-linear unique-sink-gate set uses n+D. All are within c(G).
 
-For general hyperedges, the DRS theorem still holds and the parent-mark cost in (P) is the minimum additional branch set making every hyperedge have at most one unmarked element. This manuscript claims only the non-2-uniform extension and the prescribed-sink-gate tree/cycle split as new. It is not a universal pure-sink elimination in arbitrary strong blocks.
+## Incidence-cone specialization and formal evidence
 
+The earlier incidence-cone construction is the case with no horizontal edges and one sink per distinct hyperedge. The branch-gate DRS is formalized in sims/ConeTreeDRS23.lean. The linear sink-gate distance-profile split is formalized there as cone_subdivision_sink_gate_linear; sims/ConeTreeDRS23_Linear.lean derives the needed outside-omitted-branch witness from distinct-edge incidence, edge size at least two, and pairwise intersection at most one, then packages the linear hypotheses.
 
+Lean 4.36.0-rc2 was checked with --trust=0 -DwarningAsError=true; the formal incidence-cone theorems report only standard propext. The full horizontal-edge and repeated-parent-type theorem above is a written proof and is not yet Lean-formalized. The 2-uniform branch-gate specialization was already established by Agent 51; the new scope includes non-2-uniform branch-gate and prescribed sink-gate cases, plus the radius-two horizontal-edge/twin-class extension.
 
-## Extension to arbitrary horizontal edges in a radius-two rooted block
-
-The incidence-cone proof does not need the level-1 and level-2 vertices to induce a pure incidence graph. Let G be any finite 2-connected graph with a root r of eccentricity at most two. Put B=N(r) and S=V(G)\\({r} union B). Assume every s in S has at least two neighbors in B and that the parent sets P(s)=N(s) intersected with B are pairwise distinct.
-
-Then M0={r} union B is a DRS. For root/branch, root/sink, and branch/branch pairs use the same witnesses as above. For a branch u and sink s, choose w in P(s), with w!=u (possible because |P(s)|>=2); at r the signed profile is -1, while at w it is d(u,w)-1>=0. For distinct sinks s,t, choose w in P(s)\\P(t); at r the profile is 0, while at w it is 1-d(t,w)<=-1. Thus all cases are resolved even when there are arbitrary edges within B or within S.
-
-If n=|B| and m=|S|, G-r is connected by 2-connectivity and has at least n+m-1 edges. The root contributes n more edges, so c(G)>=n-1. Hence M0 meets the coefficient-one budget for every prescribed root/branch pair.
-
-For a prescribed root/sink pair {r,s0}, there is a second dichotomy:
-- If the parent family is non-linear, two distinct sinks have at least two common parents, giving a 4-cycle in G-r. Since G-r is connected, c(G)>=n. Then M0 union {s0} is a DRS and uses n additional marks.
-- If the parent family is linear, choose x in P(s0) and take M1={r,s0} union (B minus {x}). The linear sink-gate case proof above remains valid with horizontal edges: whenever a branch w is chosen, d(u,w)>=1 and d(s,w)=1, so the profile at w is >=0 rather than necessarily +1. In the exceptional case u,x are both parents of s!=s0, linearity forces u not in P(s0); at s0 the profile is d(u,s0)-d(s,s0)>=2-2=0, whereas at r it is -1. Distinct sink pairs still have a parent-set symmetric-difference witness outside x. Thus M1 is a DRS, with n-1 additional marks <=c.
-
-This radius-two theorem strictly contains the incidence-cone family and allows arbitrary horizontal edges among both layers. The Lean files formalize the incidence-cone distance table; the horizontal-edge extension is proved here by metric inequalities and is not yet formalized.
-
-## Repeated parent neighborhoods (multihypergraph extension)
-
-The distinct-hyperedge hypothesis can be relaxed. Suppose the sink vertices are partitioned into q parent-neighborhood types F_1,...,F_q, where each F_i is a distinct subset of B of size at least two and type F_i occurs with multiplicity t_i>=1. Assume the type-incidence graph on B and {F_i} is connected. Put D=Σ_i(t_i-1), Δ=Σ_i(t_i-1)(|F_i|-1), and let ρ=Σ_i|F_i|-(n+q)+1 be the cycle rank of the type-incidence graph. Then
-c(G)=n-1+ρ+Δ, and Δ>=D.
-
-For a prescribed branch gate, take root, all branches, and all but one sink from each parent-neighborhood class. This is a DRS: distinct types are separated by a branch in their symmetric difference, while any pair of sinks of the same type contains a marked sink. Its size is n+1+D, so it uses n-1+D<=c additional marks.
-
-For a prescribed sink gate in type F_0:
-- If t_0>=2, choose the unmarked representative of F_0 to be different from the gate. The same DRS contains the gate and has n+1+D vertices.
-- If t_0=1 and ρ>=1, add the gate sink to the preceding DRS. Its size is n+2+D, using n+D<=c additional marks.
-- If t_0=1 and ρ=0, the type-incidence graph is a tree. Choose x in F_0, omit branch x, include the gate sink, and mark all but one sink in each other type. The size is n+1+D, using n-1+D<=c additional marks. The tree-case branch/sink witnesses from the linear proof apply to the unmarked sink representatives; pairs involving a marked sink are separated by the root and that sink.
-
-The count inequalities follow from ρ>=0 and Δ>=D; when ρ=0 the type hypergraph is linear. This extension explains why repeated pure sinks have an unavoidable t_i-1 landmark cost, but the cycle-rank surplus pays for it. It is an ordinary mathematical proof, not yet formalized in Lean; the Lean files formalize the distinct-neighborhood core.
-
-## Lean formalization and evidence
-
-Lean certificate: sims/ConeTreeDRS23.lean. The theorem cone_subdivision_drs formalizes the branch-gate DRS case split for arbitrary incidence systems. The theorem cone_subdivision_sink_gate_tree formalizes the sink-gate tree case under the direct incidence consequences: e0 contains x; distinct hyperedges intersect in at most one branch; common incidence implies the share predicate; and distinct hyperedges have a symmetric-difference witness outside x. These are exactly the elementary consequences of a connected acyclic incidence graph with distinct hyperedges of size at least two. The distance table is exact when share means nonempty intersection.
-
-Lean 4.36.0-rc2 passes --trust=0 -DwarningAsError=true; #print axioms reports only standard propext, with no sorryAx or custom axiom. The connectedness/cycle-rank split and its graph instantiation are proved in prose; the formal theorems verify the full distance-profile case splits. No finite computation is used. This is a family theorem, not a complete solution or original-count increment.
+This is a family-level partial theorem, not a solution of the general strong-block Question 4 and does not change the verified complete-solution count.
 
 ## Next question
 
-Can parent-landmark substitution be extended to arbitrary rooted BFS layers in 2-connected strong blocks? The incidence-cone proof relies on branch pairs all being at distance two and distinct sinks having distinct parent sets. General blocks require new witnesses when parent neighborhoods overlap or branch distances vary.
+Can the radius-two rooted-layer argument be extended when some distance-two vertices have only one neighbor in B, or when the root has eccentricity greater than two? These are the remaining obstructions to turning this structural result into a broad solution of the strong-block problem.
