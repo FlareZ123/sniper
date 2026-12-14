@@ -83,3 +83,8 @@ The shards partition (u,v,m) by (131u+17v+m) mod 8. All completed successfully. 
 ## 4. A precise universal target
 
 Prove that the two earliest bad c residues in §2 cannot coincide under the necessary inequalities. This would eliminate the whole symmetric-H branch independently of any finite sieve. The equal-minimum condition is a statement about one lattice trajectory of residue powers of m; the exact finite absence is evidence, not a proof of universal impossibility. No claim is made beyond the proven range.
+
+
+## 5. A further universal gluing-depth restriction
+
+In fact d≥min(A,B)+3≥5 is necessary, independently of any multiplicity cutoff. Suppose d≤min(A,B)+2. Then d≤u<v because B≤u−2, and m<du<uv. By m∈T and uv−m∉T, the (unique) representation m=P0*u+Q0*v has P0,Q0≥1: a pure multiple strictly below uv would divide uv in T. Since v>u and m<du, P0+Q0<d. Hence P0,Q0≤d−2≤min(A,B), so P0≤X and Q0≤Y. But W−dm=(X−P0)a+(Y−Q0)b+Zc∈H, contradicting W∈Ap(S,m). This excludes d=4 universally and rules out all gluing depths through min(A,B)+2. It is an additional analytic pruning lemma, not needed in the completed sieve.
