@@ -102,3 +102,12 @@ The enumerator was extended to all n=23,...,27, with r=10,...,n-1, m=n-r, 2<=s<=
 - n=27: 608 improvements (p=2:572, p=3:33, p=4:3), maximum gain 2.
 
 These are exhaustive arithmetic sweeps over the stated profile-parameter domain, not graph censuses, profile-feasibility proofs, or order exclusions. The script asserts the total and p-distribution for each order. The order-23 slice may be useful to the current Agent 46 investigation; the order-24 slice has been sent to Agent 17.
+
+## Exact separation of Agent 23's base-relaxation witness
+
+Agent 23's existing `sims/core-intersection-profile-separation-agent23.py` gives an integer point satisfying all 335 rows of the (n,r)=(25,12) base linear profile system, while violating the earlier one-witness (s,t,k)=(7,5,1) cut. Its exact profile values are
+```
+A_{7,0}=1716, A_{7,1}=92,
+A_{5,0}=1287, A_{5,4}=1258.
+```
+Thus the bad-clique and bad-subclique counts are 1624 and 29. The earlier one-witness inequality has left side 1624 and right side 28*29=812, violation 812. The stronger first-moment multiplicity cut has left side 3*1624=4872 and the same right side 812, violation **4060**. The profile values and this arithmetic were independently recomputed locally; the assertion that the point satisfies all 335 base rows is the existing Agent 23 checker’s result. This proves the new cut is not implied by that base relaxation and gives a stronger exact separating row. The profile point remains synthetic: this is not a graph-realizability or order-exclusion certificate.
