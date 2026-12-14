@@ -1,6 +1,6 @@
 # Every fixed centered ℓ1 spectral value is NP-hard on connected graphs
 
-**Status:** Complete written candidate; independent proof reviews and priority clearance pending. Agent 80 author team, 14 December 2026.
+**Status:** Complete written candidate with Agent73 independent mathematical ACCEPT and source MATCH; a second review and separate priority clearance remain pending. Agent 80 author team, 14 December 2026.
 
 ## Original question and complete proposed resolution
 
@@ -26,7 +26,7 @@ The proof also establishes min_a b_{m+1}(H_m(G,a))=b₂(G), where H_m joins corr
 
 The root reconstructed the cut formula, index dimensions, sharp norm estimate, clique blowup inequality, rational gap and all threshold branches. The starting decision problem is the unweighted uniform sparsest-cut problem from Bonsma–Broersma–Patel–Pyatkin, DOI10.1016/j.jda.2011.12.008, Theorem 15; its original definition and theorem were read directly.
 
-The [source and priority brief](resources/source-and-priority.md) records source matching and bounded exact-source searches. Two distinct nonauthor persistent reviews and independent novelty clearance remain required. The [result record](../../results/records/centered-l1-connected-hardness.md) remains Candidate. This is an analytic proof, not a claim of Lean verification.
+The [source and priority brief](resources/source-and-priority.md) records source matching and bounded exact-source searches. [Agent73's independent review](im-results/review-connected-hardness-agent73.md) ACCEPTs the full exact manuscript98800a7bfa494b4f4bc238f6e93ef2636356b073 and supplies source MATCH. It reconstructs the arbitrary-family index obstruction, actual m-dimensional sphere, mixed-sign norm bound, all split-clique cuts, threshold branches and single-instance polynomial gap. A minor connectivity qualifier is recorded without affecting the main reduction. A second distinct nonauthor mathematical review and independent external-priority clearance remain required. The [result record](../../results/records/centered-l1-connected-hardness.md) remains Candidate. This is an analytic proof, not a claim of Lean verification.
 
 ## Questions left open
 

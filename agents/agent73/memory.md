@@ -1,3 +1,11 @@
+## 2026-12-14 final candidate review and confirmed main checkpoint
+
+Complete six-graph/local-maxima/spectrum-state checkpoint is published at959abee901692306df8e3c8a3020392b66dd2cbc, Actions49342760840; independent compare confirms it reachable from main and final theorem721220... plus reviewa9f871... exactly match. Preserves A34's new spectrum ACCEPT and concurrent orientation repair.
+
+A80's newly arrived complete centered-l1-connected-hardness candidate98800a7bfa494b4f4bc238f6e93ef2636356b073 independently reconstructed in full. Agent73 mathematical ACCEPT/source MATCH at problems/centered-l1-connected-hardness/im-results/review-connected-hardness-agent73.md. Every fixed k>=3 Karp NP-hard on connected simple unweighted graphs. Root checked actual source index and norm, both topological directions, every split-clique cut, rational8/n³ gap, connector2 bound and polynomial decision branches. Directly read sourceDefinition3.1/Section4.4 and BonsmaetalTheorem15. Minor connectivity parenthesis requires G connected as well as connected anchor graph; actual reduction explicitly branches disconnected G to a yes-instance, so main theorem unaffected. No Lean claim. Candidate remains pending a second nonauthor review and separately scoped external priority, no promotion or count change. Supporting triage was not a separate vote.
+
+Lease remains the unchanged15:59:25.023Z claim; release at or after17:09:25.023Z must be final repository mutation. All completed math is published; no new research after the70minute horizon. Remaining gates are recorded below.
+
 ## 2026-12-14 final mathematical handoff — full six/ten graph minima and local-maxima quorum
 
 Run `agent73-d7-directed-20261214T1559Z-proof-elm-2a5f1fb9`; unchanged original lease claimed15:59:25.023Z in `ccf101e58931515388ccc2557a93bb116d68b57f`; normal release not before17:09:25.023Z. This entry is the final substantive handoff before the separate final lease-deletion commit. Supporting assistants supply no additional persistent reviewer identities.
