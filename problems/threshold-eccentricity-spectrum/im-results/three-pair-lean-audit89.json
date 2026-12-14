@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "source": "problems/threshold-eccentricity-spectrum/sims/ThresholdThreePairs89.lean",
+  "source_blob": "4c4c29d9c845c188c057748d7d8c5ebde6856c45",
+  "source_sha256": "84a40a0b3203691c513ffa72f255e30b34409507bb816f7e64169139b62decb0",
+  "claimed_revision": "8dca81733301d5bd71e081816dcbb8a21be1f349",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "6d5013098627b75a6fcd430f8a8f16bfbbe6339d3d0677ccb73e4410f1047bf0",
+  "declarations": [
+    "ThresholdThreePairs89.determinant_coefficient",
+    "ThresholdThreePairs89.linear_difference",
+    "ThresholdThreePairs89.positive_coefficient",
+    "ThresholdThreePairs89.positive_certificate",
+    "ThresholdThreePairs89.product_unique",
+    "ThresholdThreePairs89.endpoint_recovery",
+    "ThresholdThreePairs89.middle_recovery"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.218,
+    "log_sha256": "3329b8ea5653d290c1349e80d54b8ac7ab424561d0d7d78fed40a992d2b43aa4"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.415,
+    "log_sha256": "5e98f4b7e04480429f545d739965b1e7f239a6385fe588c35ecd3f7353979ec0"
+  },
+  "results": [
+    {
+      "declaration": "ThresholdThreePairs89.determinant_coefficient",
+      "type_diagnostic": "ThresholdThreePairs89.determinant_coefficient : ∀ (a b c d e f : Int),\n  a * b * c * d + a * b * c * f + a * b * e * f + a * d * e * f + c * d * e * f -\n            (b + d + f) * (a * b * c + a * b * e + a * d * e + c * d * e) +\n          b * c * d * e +\n        ((a + c + e) * (b + d + f) - (b * c + (b + d) * e)) * (b * c + (b + d) * e) -\n      (a + c + e) * ((b + d + f) * (b * c + (b + d) * e) - (b * b * c + (b + d) * (b + d) * e)) =\n    0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ThresholdThreePairs89.linear_difference",
+      "type_diagnostic": "ThresholdThreePairs89.linear_difference : ∀ (A C U V W L D t : Int),\n  0 < t →\n    4 * A + t * C = 0 →\n      A - D * C + L = 0 →\n        2 * t * (t + 2) * C - 32 * V - 8 * t * L = 0 →\n          4 * t * (t + 2) * C + (16 * t - 32) * V - 64 * U - 16 * t * W - 16 * t * L = 0 →\n            (t - 2) * U - t * W = 0 →\n              (4 * D + t) * C = 4 * L ∧\n                U = V ∧ 2 * (4 * D + t) * V = -t * (2 * D - 1) * L ∧ 2 * (4 * D + t) * W = -(t - 2) * (2 * D - 1) * L",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ThresholdThreePairs89.positive_coefficient",
+      "type_diagnostic": "ThresholdThreePairs89.positive_coefficient : ∀ (a D t : Int),\n  1 ≤ a → 1 ≤ D → 1 ≤ t → 0 < 2 * (4 * D + t) * a + (t - 2) * (2 * D - 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ThresholdThreePairs89.positive_certificate",
+      "type_diagnostic": "ThresholdThreePairs89.positive_certificate : ∀ (a ap ell ellp v vp z t h : Int),\n  z * (vp - v) = -t * h * (ellp - ell) →\n    z * (ap * ellp - a * ell) = -(t - 2) * h * (ellp - ell) →\n      (ap - 1) * vp = (a - 1) * v → (ellp - ell) * ((z * a + (t - 2) * h) * vp + (a - 1) * t * h * ellp) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ThresholdThreePairs89.product_unique",
+      "type_diagnostic": "ThresholdThreePairs89.product_unique : ∀ (a ap ell ellp v vp D t : Int),\n  1 ≤ a →\n    1 ≤ D →\n      1 ≤ t →\n        0 < ellp →\n          0 < vp →\n            2 * (4 * D + t) * (vp - v) = -t * (2 * D - 1) * (ellp - ell) →\n              2 * (4 * D + t) * (ap * ellp - a * ell) = -(t - 2) * (2 * D - 1) * (ellp - ell) →\n                (ap - 1) * vp = (a - 1) * v → ellp = ell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ThresholdThreePairs89.endpoint_recovery",
+      "type_diagnostic": "ThresholdThreePairs89.endpoint_recovery : ∀ (ell a ap f fp : Int),\n  0 < ell → a * ell = ap * ell → f * ell = fp * ell → a = ap ∧ f = fp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ThresholdThreePairs89.middle_recovery",
+      "type_diagnostic": "ThresholdThreePairs89.middle_recovery : ∀ (ell b bp c cp d dp e ep f a C M S D : Int),\n  0 < ell →\n    0 < d →\n      b * (C - a * M) = ell →\n        bp * (C - a * M) = ell →\n          b + d + f = D →\n            bp + dp + f = D →\n              a + c + e = S →\n                a + cp + ep = S →\n                  b * c + (b + d) * e = M → bp * cp + (bp + dp) * ep = M → b = bp ∧ c = cp ∧ d = dp ∧ e = ep",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 1.067,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "79cc07e3adae18087a199f556ef911150ac66cb8fb9f849824c994063950be91"
+  },
+  "olean_sha256": "79cc07e3adae18087a199f556ef911150ac66cb8fb9f849824c994063950be91"
+}

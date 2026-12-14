@@ -1,0 +1,1373 @@
+{
+  "version": 1,
+  "description": "Exact resultant certificates excluding exceptional three/four-pair threshold eccentricity mates",
+  "cases": [
+    {
+      "fixed": "b",
+      "value": 1,
+      "eliminate": [
+        "c",
+        "e"
+      ],
+      "remaining": "d",
+      "constant": -5040,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            1
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            14
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              15
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            15
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              16
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            11,
+            300,
+            100
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              11,
+              322,
+              411
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            162368,
+            11231208,
+            288727900,
+            3238051650,
+            12678818625,
+            -9239315625
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              162368,
+              12043048,
+              335276412,
+              4173246278,
+              20066842297,
+              6977676126
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "b",
+      "value": 2,
+      "eliminate": [
+        "c",
+        "e"
+      ],
+      "remaining": "d",
+      "constant": -64512,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            2
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            14
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              15
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            16
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              17
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            37,
+            628,
+            961
+          ],
+          "multiplicity": 2,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              37,
+              702,
+              1626
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            514448,
+            54887852,
+            2429306024,
+            57033221375,
+            747310541570,
+            5144068142078,
+            13980835203927,
+            -5390959560336
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              514448,
+              58488988,
+              2769436544,
+              70021074955,
+              1000852250030,
+              7753326276466,
+              26751515456661,
+              14540772256938
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "b",
+      "value": 3,
+      "eliminate": [
+        "c",
+        "e"
+      ],
+      "remaining": "d",
+      "constant": -52907904,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            3
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            14
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              15
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            17
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              18
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            95,
+            1666,
+            4332
+          ],
+          "multiplicity": 2,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              95,
+              1856,
+              6093
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            308880,
+            34046976,
+            1555242112,
+            37663987020,
+            509466595315,
+            3638438059365,
+            10555688804887,
+            -1632283957851
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              308880,
+              36209136,
+              1766010448,
+              45961713020,
+              676366714835,
+              5408891379670,
+              19519603312218,
+              13110563086704
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "d",
+      "value": 1,
+      "eliminate": [
+        "c",
+        "e"
+      ],
+      "remaining": "b",
+      "constant": 1632960,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            1
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            947,
+            -810
+          ],
+          "multiplicity": 2,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              947,
+              137
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            15
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              16
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            16,
+            4768,
+            148936,
+            -33428320,
+            -270820775,
+            35736417750,
+            509398010625,
+            -4314027375000,
+            -71240821312500
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 17,
+            "residues": [
+              15,
+              1,
+              10,
+              14,
+              10,
+              11,
+              4,
+              4,
+              14,
+              11,
+              14,
+              5,
+              5,
+              16,
+              3,
+              9,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "d",
+      "value": 2,
+      "eliminate": [
+        "c",
+        "e"
+      ],
+      "remaining": "b",
+      "constant": 32256,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            2
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            16
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              17
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1489,
+            -109,
+            -1008
+          ],
+          "multiplicity": 2,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1489,
+              2869,
+              372
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            32,
+            9184,
+            273312,
+            -56068384,
+            -597848534,
+            60656631882,
+            871104185559,
+            -11759299078518,
+            -206231398719444,
+            -350325715743864
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 17,
+            "residues": [
+              5,
+              8,
+              9,
+              13,
+              11,
+              8,
+              10,
+              9,
+              5,
+              6,
+              6,
+              4,
+              7,
+              14,
+              2,
+              14,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "d",
+      "value": 3,
+      "eliminate": [
+        "c",
+        "e"
+      ],
+      "remaining": "b",
+      "constant": 272051136,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            3
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            17
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              18
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            445,
+            324,
+            -612
+          ],
+          "multiplicity": 2,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              445,
+              1214,
+              157
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            80,
+            22624,
+            694280,
+            -122529152,
+            -1597667827,
+            136139767690,
+            1945164616383,
+            -38472015353850,
+            -707664275951724,
+            -1913318294227704
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 19,
+            "residues": [
+              6,
+              1,
+              12,
+              7,
+              16,
+              17,
+              15,
+              5,
+              16,
+              4,
+              12,
+              8,
+              5,
+              14,
+              15,
+              1,
+              16,
+              8,
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "c",
+      "value": 1,
+      "eliminate": [
+        "b",
+        "e"
+      ],
+      "remaining": "d",
+      "constant": 330301440,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            -3
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "earlier-case",
+            "fixed": "d",
+            "value": 3
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            127,
+            165
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              127,
+              292
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            14
+          ],
+          "multiplicity": 12,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              15
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            499488,
+            48192496,
+            1940019664,
+            41503408280,
+            486257875674,
+            2605358454567,
+            -2122526566652,
+            -78799296701497,
+            -81823515566140,
+            1026427183559010,
+            -1179567809234100,
+            27340026714000
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 17,
+            "residues": [
+              7,
+              15,
+              7,
+              7,
+              6,
+              4,
+              9,
+              12,
+              15,
+              13,
+              1,
+              11,
+              8,
+              5,
+              1,
+              12,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "c",
+      "value": 2,
+      "eliminate": [
+        "b",
+        "e"
+      ],
+      "remaining": "d",
+      "constant": 114281072640,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            14
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              15
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            2,
+            13,
+            -21
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 5,
+            "residues": [
+              4,
+              4,
+              3,
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            39,
+            611,
+            385
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              39,
+              689,
+              1035
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            6435072,
+            795957120,
+            42979479264,
+            1324249464784,
+            25495954365976,
+            314664711626220,
+            2434165550371644,
+            10688824978736012,
+            17468748043146714,
+            -38750900971285231,
+            -123909394750511565,
+            173669082234414690,
+            -49621373606504700,
+            290884898304000
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 17,
+            "residues": [
+              9,
+              7,
+              15,
+              5,
+              12,
+              8,
+              6,
+              16,
+              12,
+              3,
+              16,
+              10,
+              3,
+              6,
+              3,
+              16,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "c",
+      "value": 3,
+      "eliminate": [
+        "b",
+        "e"
+      ],
+      "remaining": "d",
+      "constant": 151662868624834560,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            14
+          ],
+          "multiplicity": 3,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              15
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            3,
+            15,
+            -14
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              3,
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            107,
+            1723,
+            770
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              107,
+              1937,
+              2600
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            26569728,
+            3277580400,
+            176124398928,
+            5387320612512,
+            102738685724944,
+            1255142927201589,
+            9671759245667901,
+            43853686097151892,
+            94618542767998027,
+            784696509552279,
+            -261388451092257210,
+            147230612594128210,
+            -18405183372275700,
+            48102060006000
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              26569728,
+              3622986864,
+              217527802512,
+              7548608249328,
+              167038798834624,
+              2452937649650181,
+              24118736311856325,
+              156545833258242091,
+              645522286140141724,
+              1572190454490578783,
+              1983115379357485599,
+              1213966030980946565,
+              309968261560016800,
+              17777213172059500
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "e",
+      "value": 1,
+      "eliminate": [
+        "b",
+        "c"
+      ],
+      "remaining": "d",
+      "constant": 40003224572008857600,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            -3
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "earlier-case",
+            "fixed": "d",
+            "value": 3
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            -1
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "earlier-case",
+            "fixed": "d",
+            "value": 1
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            161,
+            -906,
+            660
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 13,
+            "residues": [
+              10,
+              6,
+              12,
+              2,
+              2,
+              12,
+              6,
+              10,
+              11,
+              9,
+              4,
+              9,
+              11
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1515429864,
+            -235048280292,
+            -2710359638322,
+            23533201608509,
+            -49516185977064,
+            29722386416580,
+            -709588479600
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 47,
+            "residues": [
+              22,
+              9,
+              18,
+              19,
+              3,
+              15,
+              43,
+              45,
+              20,
+              29,
+              25,
+              9,
+              42,
+              19,
+              4,
+              45,
+              33,
+              28,
+              18,
+              4,
+              35,
+              5,
+              11,
+              3,
+              42,
+              38,
+              2,
+              13,
+              41,
+              2,
+              45,
+              37,
+              32,
+              32,
+              27,
+              32,
+              27,
+              35,
+              9,
+              45,
+              28,
+              27,
+              29,
+              46,
+              31,
+              26,
+              25
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "e",
+      "value": 2,
+      "eliminate": [
+        "b",
+        "c"
+      ],
+      "remaining": "d",
+      "constant": -8921854771200,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            -1
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "earlier-case",
+            "fixed": "d",
+            "value": 1
+          }
+        },
+        {
+          "coefficients": [
+            5,
+            -6
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "linear-nonpositive-or-nonintegral",
+            "root": "6/5"
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            5353,
+            -13748,
+            4620
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 13,
+            "residues": [
+              5,
+              8,
+              5,
+              9,
+              7,
+              12,
+              11,
+              4,
+              4,
+              11,
+              12,
+              7,
+              9
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            6195965019972,
+            -809270386692156,
+            78669705633531977,
+            1336235926725506852,
+            -3485492744363431516,
+            2425404280331735136,
+            -448798164658683840,
+            2661596819481600
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 19,
+            "residues": [
+              10,
+              7,
+              13,
+              12,
+              2,
+              12,
+              5,
+              8,
+              12,
+              2,
+              2,
+              1,
+              6,
+              12,
+              2,
+              14,
+              8,
+              7,
+              17
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixed": "e",
+      "value": 3,
+      "eliminate": [
+        "b",
+        "c"
+      ],
+      "remaining": "d",
+      "constant": -329191365547170201600,
+      "factors": [
+        {
+          "coefficients": [
+            1,
+            -1
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "earlier-case",
+            "fixed": "d",
+            "value": 1
+          }
+        },
+        {
+          "coefficients": [
+            10,
+            -7
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              10,
+              3
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            1,
+            0
+          ],
+          "multiplicity": 4,
+          "exclusion": {
+            "kind": "positive-shift",
+            "shift_coefficients": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            4233,
+            -7198,
+            1540
+          ],
+          "multiplicity": 6,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 13,
+            "residues": [
+              6,
+              5,
+              7,
+              12,
+              7,
+              5,
+              6,
+              10,
+              4,
+              1,
+              1,
+              4,
+              10
+            ]
+          }
+        },
+        {
+          "coefficients": [
+            35782032668,
+            -5222799736612,
+            443477778384287,
+            8234805365357782,
+            -11640787331353967,
+            4275597267972142,
+            -393201368059500,
+            1035267433200
+          ],
+          "multiplicity": 1,
+          "exclusion": {
+            "kind": "no-root-modulo",
+            "modulus": 31,
+            "residues": [
+              19,
+              9,
+              18,
+              7,
+              1,
+              22,
+              30,
+              21,
+              28,
+              19,
+              27,
+              10,
+              24,
+              21,
+              10,
+              17,
+              24,
+              5,
+              22,
+              3,
+              2,
+              5,
+              20,
+              11,
+              11,
+              5,
+              11,
+              12,
+              12,
+              24,
+              15
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

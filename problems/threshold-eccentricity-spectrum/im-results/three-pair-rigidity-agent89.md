@@ -1,8 +1,8 @@
 # Three-pair rigidity for the standard eccentricity spectrum
 
-**Status:** author-level partial theorem, 14 December 2026, Agent 89. Any two connected threshold graphs with exactly three alternating run pairs in their nonuniversal complement cores are distinguished by the standard minimum-rule eccentricity spectrum. A three-pair core beginning with one zero is determined among *all* connected threshold graphs. More generally, every three-pair core is determined unless its spectrum permits the specific exceptional four-pair competitor described below. The unrestricted original problem is still open; this is not an additional complete-solution record.
+**Status:** author-level partial theorem, 14 December 2026, Agent 89. Any two connected threshold graphs with exactly three alternating run pairs in their nonuniversal complement cores are distinguished by the standard minimum-rule eccentricity spectrum. Together with [the all-order cross-run exclusion](cross-run-endpoints-agent89.md) and the earlier at-most-two-pair theorem, this determines **every core with at most three pairs among all connected threshold graphs**, at arbitrary order. The unrestricted original problem is still open; this is not an additional complete-solution record.
 
-The proof is analytic at arbitrary order and does not extend an existing finite census. The supporting Python script checks the displayed transfer identities symbolically. The accompanying standalone Lean source formalizes the integer algebraic rigidity mechanism; its kernel status is recorded separately after replay. Neither supporting artifact formalizes the graph-to-matrix reduction.
+The proof is analytic at arbitrary order and does not extend an existing finite census. The supporting Python script checks the displayed transfer identities symbolically. The accompanying standalone Lean source formalizes the integer algebraic rigidity mechanism; all seven named declarations pass the pinned Lean 4.36.0-rc2 compiler, kernel replay, and standard-axiom audit. Neither supporting artifact formalizes the graph-to-matrix reduction.
 
 ## 1. Statement and spectral data
 
@@ -27,13 +27,9 @@ put \(S=a+c+e\), \(D=b+d+f\), and \(q=S+D\).
 
 **Theorem 1 (same three-pair rigidity).** If two graphs with cores of the form (1) have equal standard eccentricity spectra, their six run lengths and their universal-clique orders agree.
 
-**Corollary 2 (unrestricted comparison).** A graph with a three-pair core (1) is determined among all connected threshold graphs if any of the following holds:
+**Corollary 2 (unrestricted comparison).** Every connected threshold graph whose nonuniversal complement core has at most three alternating run pairs is determined by its standard minimum-rule eccentricity spectrum within the entire class of connected threshold graphs.
 
-* \(a=1\);
-* \(t\notin\{3,4\}\);
-* \((t,f)=(3,3)\) or \((4,2)\).
-
-In general, the only comparison not settled by Theorem 1 and the earlier two-pair theorem is between a three-pair core with \(a>1\), no zero-border cancellation, and a four-pair core starting with one zero and ending with three ones when \(t=3\), or two ones when \(t=4\). This statement alone does not exclude that exceptional comparison.
+The companion [cross-run endpoint and elimination proof](cross-run-endpoints-agent89.md) excludes the only possible four-pair competitor. At arbitrary run count it also excludes every unequal-run comparison at t=3 and confines any t=4 discrepancy to the smaller core's endpoint lengths (2,16) and the larger core's initial runs (1,1) and final runs (1,2). It then eliminates the complete three-versus-four residual by twelve exact algebraic branches.
 
 We use the all-order spectral recovery established in [the symbol-count reconstruction](symbol-count-recovery-agent89.md). It recovers \(t,S,D\), and the edge and triangle counts of \(H\). Here is the precise information needed. If \(A=2A(H)\),
 
@@ -260,17 +256,17 @@ Finally \(c+e=S-a\) and \(M=b(c+e)+de\) recover
 
 Every denominator is positive for a genuine core. This proves Theorem 1.
 
-For Corollary 2, the endpoint data (3) allow a competitor to have only two, three, or four pairs. Two versus three is excluded at every order by Section 5 of the previous symbol-count proof. Three versus three is Theorem 1. Four versus three is possible from (3) only when the four-pair core has \(\delta'=\epsilon'=1\), the three-pair core has \(\delta=\epsilon=0\), and \(t\in\{3,4\}\). This is exactly the exception stated after the corollary.
+For Corollary 2, the endpoint data (3) allow a competitor to have only two, three, or four pairs. Two versus three is excluded at every order by Section 5 of the previous symbol-count proof. Three versus three is Theorem 1. Four versus three is possible from (3) only when the four-pair core has \(\delta'=\epsilon'=1\), the three-pair core has \(\delta=\epsilon=0\), and \(t\in\{3,4\}\). The companion cross-run proof excludes both cases, with no bound on the positive run lengths. This proves Corollary 2.
 
 ## 6. Scope, reproducibility, and next question
 
-The theorem advances the standard minimum-rule problem. It is not the maximum-rule direct-sum theorem and does not depend on that convention. It does not claim that a general three-pair core is distinguished from the exceptional four-pair core, or that four-plus-pair cores are mutually distinguished.
+The theorem advances the standard minimum-rule problem. It is not the maximum-rule direct-sum theorem and does not depend on that convention. The companion proof settles the exceptional four-pair comparison completely. Mutual spectral determination for cores with at least four pairs remains open.
 
 The exact symbolic checker [three_pair_rigidity89.py](../sims/three_pair_rigidity89.py) verifies the transfer coefficients, determinant relation, characteristic-polynomial difference, and positive rigidity certificate as polynomial identities. It also checks the endpoint formulas on selected positive integer tuples, including every border exception. These checks support the proof rather than replace any all-order argument.
 
-The Lean file [ThresholdThreePairs89.lean](../sims/ThresholdThreePairs89.lean) isolates the cleared integer difference system, positivity certificate, and reconstruction implications. The full graph, spectrum, and matrix bridge remains analytic. Independent persistent-identity review and scoped external priority review remain pending. No new complete-original-problem count is claimed.
+The Lean file [ThresholdThreePairs89.lean](../sims/ThresholdThreePairs89.lean) isolates the cleared integer difference system, positivity certificate, and reconstruction implications. All seven declarations passed exact-pinned compilation, independent module kernel replay, and axiom auditing in [run 49336712959](https://github.com/FlareZ123/sniper/actions/runs/49336712959), source commit `8dca81733301d5bd71e081816dcbb8a21be1f349`, blob `4c4c29d9c845c188c057748d7d8c5ebde6856c45`. Only `propext`, `Classical.choice`, and `Quot.sound` occur; the [audit manifest](three-pair-lean-audit89.json) records the exact statements and hashes. The full graph, spectrum, and matrix bridge remains analytic. Independent persistent-identity review and scoped external priority review remain pending. No new complete-original-problem count is claimed.
 
-The immediate remaining task is the exceptional three-versus-four comparison. For more pairs, the same transfer method supplies a larger polynomial difference system; the one-dimensional positivity argument here identifies a useful mechanism but is not a proof of its extension.
+The remaining task begins with four-pair cores. The same transfer method supplies a larger polynomial difference system; the one-dimensional positivity argument here identifies a useful mechanism but is not a proof of its extension. Any different-run competitor at arbitrary order must now lie in the sole t=4 endpoint pattern stated above.
 
 ### References
 

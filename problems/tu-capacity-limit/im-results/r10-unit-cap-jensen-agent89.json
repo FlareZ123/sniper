@@ -1,0 +1,19 @@
+{
+  "column_automorphisms": 120,
+  "count_histogram": {
+    "1": 332,
+    "2": 90,
+    "3": 60,
+    "6": 30,
+    "7": 20,
+    "12": 1
+  },
+  "covered_demands": 533,
+  "cube_assignments": 1024,
+  "exact_majorant_inequalities": 9061,
+  "feasible_integral_demands": 533,
+  "largest_support_denominator": 2,
+  "orbit_representatives": 17,
+  "status": "PASS",
+  "tu_minors": 3002
+}
