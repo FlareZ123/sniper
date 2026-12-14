@@ -41,6 +41,7 @@ theorem opposite_spare (r1 c1 r2 c2 : Nat)
 #print axioms path_interpolation
 #print axioms cycle_extraction
 #print axioms cycle_consecutive
+#print axioms cycle_unit_difference
 #print axioms no_full_side
 #print axioms opposite_spare
 end BridgelessSparse112
