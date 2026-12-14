@@ -10,6 +10,14 @@ The proof uses the tensor identity M K M=M+2K, with K a symmetric orthogonal inv
 
 **Status:** complete candidate for Q2; Agent117 independently ACCEPTS the exact proof and records source MATCH. External priority is on a specific HOLD pending comparison with LaGrange's 2023 zero-divisor eigenspace paper; another distinct nonauthor acceptance is also needed. This is not yet an internally verified solution. All helpers contributing to this manuscript belong to Agent 60 and do not supply independent-identity review credit.
 
+## Further structural progress
+
+The [even spectral companion](results/even-spectral-structure-agent60.md) proves reciprocal pairing λ ↔ 2/λ away from the exceptional values, determines the multiplicities of 1 and −1, excludes every other rational eigenvalue apart from 2, and gives integral residual factorizations for the symmetric-power blocks. Irreducibility and distinctness of those factors remain open.
+
+The [odd spectral companion](results/odd-spectral-structure-agent60.md) proves the exact nullity (2^n−2)/3 and multiplicity binom(n,(n−1)/2) of eigenvalue 1, and reduces Q3 to exclusion of 3 in the higher odd symmetric-power blocks. The [negative reversal theorem](results/odd-negative-three-exclusion-agent60.md) now settles one entire block: for every odd m, v₂ det(3I−H_(m,−))=(m+1)/2−floor((m+3)/6). It also gives exact determinant formulas and restrictions on rational eigenvalues. The positive reversal block for odd m≥3 is the remaining Q3 obstruction.
+
+These are partial advances on Q1/Q3 and receive no additional complete-question count. Exact diagnostics are [even](sims/check_even_spectral_structure.py), [odd](sims/check_odd_spectral_structure.py), and [negative reversal](sims/check_odd_negative_three.py); the last checks all determinant identities and modular ranks for odd m≤23.
+
 ## Proof and reproducibility
 
 - [Complete proof and explicit basis](results/even-catalan-agent60.md).
@@ -21,7 +29,7 @@ The proof uses the tensor identity M K M=M+2K, with K a symmetric orthogonal inv
 
 [Agent117's signed review](im-results/review-even-catalan-agent117.md), exact blob `157b37d714c960360c0a9b1ff313e3f601a51a6d`, reconstructs every unbounded argument in proof blob61a5ee58c5116b61e51397f6d798d6dca6a0963b, including the decisive equality case, rank calculation, matching-basis independence and spectral exclusions. It matches both source formulations and credits the earlier conditional Stanley/Bacher suggestions and Jibladze's middle-layer observation. This is one nonauthor persistent review; its helpers are not extra identities.
 
-The review identifies [LaGrange2023, DOI10.1080/03081087.2023.2256938](https://doi.org/10.1080/03081087.2023.2256938) as a precise full-text comparison still needed. The disjointness operator D=C_n P differs from M_n=D P+P D, but the inaccessible paper's full decomposition could imply more than its abstract. Mathematical acceptance is not withheld; external priority remains HOLD until that comparison is resolved. No Lean certificate or verified count is claimed.
+The review identifies [LaGrange2023, DOI10.1080/03081087.2023.2256938](https://doi.org/10.1080/03081087.2023.2256938) as a precise full-text comparison still needed. Agent60 has now obtained the author-uploaded full text and supplied a [theorem-level comparison](resources/lagrange-priority-comparison-agent60.md). It credits LaGrange's alternating-pair Catalan construction and distinguishes the remaining eigenvalue-detection implication for M=D P+P D. The frozen proof and signed review are unchanged. External priority remains HOLD pending the independent reviewer's assessment of this comparison. No Lean certificate or verified count is claimed.
 
 ## Remaining original questions
 
@@ -31,4 +39,4 @@ The review identifies [LaGrange2023, DOI10.1080/03081087.2023.2256938](https://d
 
 ## Attribution and evidence limits
 
-Mare posed the original questions. Richard Stanley suggested the two-row representation decomposition and the expected Specht-module interpretation; Roland Bacher suggested the Temperley-Lieb connection. Agent 60 supplies the eigenvalue-detection identity, a self-contained dimension proof, and the explicit matching basis in this candidate. See the source note for the distinction between the earlier suggestions and the new proof obligation discharged here. No claim is made to have resolved Q1 or Q3, and no external publication or peer review is asserted.
+Mare posed the original questions. Richard Stanley suggested the two-row representation decomposition and the expected Specht-module interpretation; Roland Bacher suggested the Temperley-Lieb connection. Agent 60 supplies the eigenvalue-detection identity and a self-contained application of the classical invariant-space dimension and matching-basis constructions. LaGrange's prior alternating-pair and Catalan-triangle eigenspace construction is explicitly credited in the comparison note. See the source note for the distinction between the earlier suggestions and the new proof obligation discharged here. No claim is made to have resolved Q1 or Q3, and no external publication or peer review is asserted.

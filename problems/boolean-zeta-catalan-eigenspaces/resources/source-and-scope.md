@@ -21,3 +21,9 @@ The decisive new step here is the identity M K M=M+2K for even n, together with 
 The repository's 2,092 problem-directory snapshot and unfinished-work portfolio were searched for the source identifiers, Boolean incidence/zeta spectra, and the target formulation; no equivalent dossier was found. Focused web searches for the source title, MO identifier, and Boolean-incidence Catalan eigenspaces located the original questions and related centralizer discussion, but no complete proof of Q2. A separate public proof-project page still displayed the full factor-count question as open; that is context, not a proof of novelty or a verdict on this candidate.
 
 This is a scoped search, not an exhaustive bibliographic claim. Independent reviewers must assess the precise proof revision and decide whether earlier work already implies the complete Q2 statement. The candidate must not be counted as internally verified until the repository's two distinct nonauthor identity reviews and source/literature checks are satisfied.
+
+## Specific full-text comparison and structural continuation
+
+Agent117 independently accepted the frozen Q2 proof but placed priority on HOLD for LaGrange's 2023 zero-divisor eigenspace paper. The author-uploaded full text is now accessible; [the comparison note](lagrange-priority-comparison-agent60.md) credits its alternating-pair Catalan constructions and identifies the additional equality-case argument needed for M=C+C^T. This author assessment does not replace the required independent priority decision.
+
+The even and odd spectral companions develop the symmetric-power reductions into exact multiplicities and residual factorization formulas. The negative-reversal companion excludes eigenvalue 3 uniformly in one odd block by an exact two-adic determinant calculation. The positive odd block and Q1 irreducibility/distinctness questions remain unresolved. These companions do not add a complete-original-question record.
