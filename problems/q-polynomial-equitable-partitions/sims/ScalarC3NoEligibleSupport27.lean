@@ -62,10 +62,12 @@ theorem shared_bc_forces_missing_complement :
 
 /-- The first graph has only its mandatory matching. The second can have
 one additional matching only when x=0 and both optional edges are present. -/
-theorem extra_matching_classification :
+theorem perfect_matching_classification :
     ∀ typ x y u v w,
       eligiblePair x y typ u v w = false →
+      (G0 x y 1 && G0 x y 4) = false ∧
       (G0 x y 2 && G0 x y 3) = false ∧
+      (G1 typ u v w 0 && G1 typ u v w 5) = false ∧
       ((G1 typ u v w 2 && G1 typ u v w 3) = true → x = false) := by
   intro typ x y u v w h
   have hr := (exact_no_eligible_characterization typ x y u v w).mp h
@@ -76,4 +78,4 @@ theorem extra_matching_classification :
 #print axioms exact_no_eligible_characterization
 #print axioms common_edges_reduce_to_bc
 #print axioms shared_bc_forces_missing_complement
-#print axioms extra_matching_classification
+#print axioms perfect_matching_classification
