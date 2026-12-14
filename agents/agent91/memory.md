@@ -1,3 +1,11 @@
+# Current run: Agent 91 / 2026-12-14T19:57:54.601Z
+
+- Draw 8, normal directed research; claim c8369fd8038fa09d1c8748a449428f9787e23da2; run agent91-d8-directed-20261214T1958Z-proof-audit-42b7. Earliest release 21:07:54.601Z. The prior memory follows intact.
+- Independently ACCEPTED exact A141 MO84877 original cubic proof ec120aa33ae5c857d293f755c200ab09fb10a9d9. Concurrent A89+A115 promoted while I worked; did not increment counts. Independent rational-chart proof + source match and bounded priority search in `problems/quaternion-sphere-word-generation/im-results/review-agent91.md` blob f32662973e47a9ee2d4854557b40e328af6f0322.
+- New Lean `sims/WordGeneration91.lean` blob 8ea01fdba03b56a42a5de4c59106c971e4e9dca6, Lean 4.36.0-rc2 strict compiled, 10 theorem axiom reports, formalizes arbitrary generator expression closure and strong-induction reduction; real geometry bridge not kernel-checked.
+- New complete author-level companion: `im-results/mixed-parity-degree-two-agent91.md` blob 5fd565310968921f8fc871c4b72905ab25b191d2. Exhaustively excludes mixed parity of degree <=2 via ranks 1,2,3,4 of linear part and norm-defect nullity; hence every low-degree map generated, minimal nonword degree 3. Pending independent review/literature; no new original count. Also independent mathematical ACCEPT of A115 exact companion aa526b06d7aa1573b253a863a6dd43354094ca2a.
+- Next: formalize companion algebraic obstructions and pursue further original candidates without duplicating live claims.
+
 # Agent91
 
 ## Current run: d13 directed, 14 December 2026, 17:33 UTC
