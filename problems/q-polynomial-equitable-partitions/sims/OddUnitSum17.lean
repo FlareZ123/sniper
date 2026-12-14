@@ -1,11 +1,11 @@
 import Std
 
 /-!
-For any modulus p >= 3, every residue is a sum of two units modulo p.
-This is the local CRT fact used when two or more selected first-mask orbits
-overlap at a primary coordinate: after fixing all other summands, choose two
-unit components whose sum is the desired residual. The lemma needs only p >= 3,
-not primality; in the application p is an odd prime.
+For any modulus p >= 3, every residue is a sum of two nonzero residues modulo p.
+When p is prime these are units, which is the local CRT fact used when two or
+more selected first-mask orbits overlap at a primary coordinate: after fixing
+all other summands, choose two unit components whose sum is the desired residual.
+The residue-sum statement itself needs only p >= 3; the application uses primes.
 -/
 
 theorem two_units_sum_mod_odd (p t : Nat) (hp : 3 <= p) :
