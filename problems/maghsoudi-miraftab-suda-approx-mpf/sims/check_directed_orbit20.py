@@ -11,17 +11,26 @@ def matchings(vertices):
         for m in matchings(rest):
             yield {**m, a:b, b:a}
 
-def check(u):
-    V = tuple(range(u))
+def check(u, z):
+    U = tuple(range(u))
+    Z = tuple(range(u, u+z))
+    V = U + Z
     pairs = {frozenset(p) for p in combinations(V, 2)}
     count = 0
-    for f in matchings(list(V)):
+    for f in matchings(list(U)):
         seen = set()
         selected = []
         for P in sorted(pairs, key=lambda x: tuple(sorted(x))):
             if P in seen:
                 continue
             i,j = sorted(P)
+            if i in Z or j in Z:
+                # Isolated-row orientation; if both isolated, use lower label.
+                x = i if i in Z else j
+                y = j if x == i else i
+                selected.append((x,y))
+                seen.add(P)
+                continue
             Q = frozenset((f[i], f[j]))
             if Q == P:
                 selected.append((i, f[i]))
@@ -38,4 +47,5 @@ def check(u):
     return count
 
 for u in (2,4,6,8):
-    print(f"u={u}: PASS {check(u)} perfect matchings; each unordered pair receives exactly one selected orientation")
+    for z in (0,1,2,3):
+        print(f"matched={u}, isolated={z}: PASS {check(u,z)} perfect matchings; every unordered pair gets one target orientation")
