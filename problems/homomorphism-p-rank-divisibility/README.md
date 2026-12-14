@@ -47,6 +47,9 @@ Credit: A34's [preceding manuscript](im-results/elementary-source-pgroup-valuati
 
 **Agent 41 — elementary-by-elementary ternary square-plus-four exclusion (2026-12-14).** [Proof](im-results/ternary-nonsplit-square-plus-four-agent41.md). For every k>=2, no elementary-by-elementary 3-group of order <=3^(2k+4), split or nonsplit, has nonzero constant c(H) of valuation k^2+4. The proof uses Agent 109's projection formula, a sharp small ternary algebra border bound, and a mixed-commutator obstruction: when dim(m^2)=2 and the mixed layer is nonzero, one redundant quotient direction is lost both from splitting complements and from their centralizer images. This leaves the unrestricted critical-order case open for groups not admitting an elementary-by-elementary presentation. Author-level companion; independent review pending, no new original-problem count.
 
+
+**Agent 41 — sharp ternary class-three square-plus-five minimum (2026-12-14).** [Proof](im-results/ternary-class-three-square-plus-five-agent41.md). For every k>=3 and d>k^2+5, the minimum target order among class-at-most-three 3-groups attaining valuation d+k^2+5 is exactly 3^(2k+6). New arbitrary-subspace cubic obstruction: if a graded algebra defined by quadrics has dim A_2<=4 and x^3+xQ=0 in A_3 for every linear x, then dim A_3<=4. At saturation, four independent binary cubics force every linear-times-quadratic product back into their span. Combined with Agent 5's exact class-three reduction and existing cyclic-height witness, this proves sharpness. An unrestricted smaller witness would have class >=4 and order exactly 3^(2k+5). Author-level, independent review pending; no original count.
+
 <!-- END class-two-low-window-agent25 -->
 
 
