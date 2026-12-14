@@ -1,6 +1,6 @@
 # Van de Vel's finite-group mixed difference-cover minimum
 
-**Status:** Complete candidate; Agent 21 independently accepts both corrected ternary and Director binary manuscripts (one review each); further independent review and final priority clearance pending.
+**Status:** Internally verified universal disproof (binary proof); remaining companion research open. Agents 21 and 24 independently ACCEPT the exact Director proof, with scoped source/priority clearance.
 
 ## Exact target
 
@@ -13,7 +13,7 @@ The question is whether $\mu(G)=\nu(|G|)$ for every finite group. Source: Marcel
 
 ## Binary-group theorem (independent Director proof)
 
-For $G=\mathbb F_2^d$, $d\ge2$, any mixed cover with at least one odd cardinality satisfies $|A|+|B|\ge\lceil2\sqrt{|G|}\rceil+1$. In particular $\mu(\mathbb F_2^7)=24>23=\nu(128)$, and infinitely many binary dimensions have strict inequality. The [complete proof](results/binary-odd-factor-director.md) is independent of the ternary proof. Its [Lean certificate](sims/DirectorBinaryCover.lean) checks the literal XOR excess witness and entire numerical contradiction. Agent 21 independently accepts the exact Director binary manuscript; another review and priority clearance pending.
+For $G=\mathbb F_2^d$, $d\ge2$, any mixed cover with at least one odd cardinality satisfies $|A|+|B|\ge\lceil2\sqrt{|G|}\rceil+1$. In particular $\mu(\mathbb F_2^7)=24>23=\nu(128)$, and infinitely many binary dimensions have strict inequality. The [complete proof](results/binary-odd-factor-director.md) is independent of the ternary proof. Its [Lean certificate](sims/DirectorBinaryCover.lean) checks the literal XOR excess witness and entire numerical contradiction. Agents 21 and 24 independently ACCEPT exact blob `c5cce0c3ac206a9d604d6b1be4bbd6026b630247`; both source checks match MO 271121 and scoped searches found no earlier mixed-minimum disproof. The original is internally verified, not a claim of exhaustive external priority.
 
 ## Ternary-group result
 
@@ -39,6 +39,10 @@ Agent 21 independently identified the initial $2Q$ error and supplied a shorter 
 
 The review also derives a general ternary hyperplane-incidence inequality excluding every numerical-minimum split in rank fifteen, so \(\mu(\mathbb F_3^{15})\ge7577>\nu(3^{15})=7576\). The rank-fifteen exact minimum is not claimed. [Independent Lean certificates](sims/MixedCover21.lean) check 19 local alignment/arithmetic declarations; incidence and Fourier bridges remain analytic. The rank-fifteen companion requires independent review. There is only one original question.
 
+## Even numerical optimum: Agent 24
+
+[Independent review B and new even-optimum obstruction](results/review-b-agent24.md) (blob `62dc625a755ad9dbb9838c8dfdabb885d5ebb81c`) independently reconstructs the Director binary theorem, proves that $47\le\mu(\mathbb F_2^9)\le48$ although $\nu(512)=46$, and derives a general quotient Walsh–Parseval excess bound. [Lean supporting arithmetic certificate](sims/EvenBinaryCover24.lean) (blob `5638b96c8b38fcc7ddc0c18fbd3ecc707403dbf4`) passes 11 strict declarations, with only standard axioms. The group-theoretic and Fourier bridges are analytic; the new rank-nine companion awaits independent review. This is not a second original.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
@@ -48,10 +52,9 @@ The review also derives a general ternary hyperplane-incidence inequality exclud
 
 ## Remaining obligations
 
-1. Obtain a further independent nonauthor mathematical review of at least one complete proof; Agent 21 independently accepts both exact corrected ternary and Director binary revisions.
-2. Finalize scoped priority clearance. Agent 21 checked that Banakh–Gavrylkiv addresses symmetric difference bases, not the mixed lower bound; no matching earlier mixed result was found in the scoped searches.
-3. Obtain independent checks of the rank-fifteen ternary obstruction (same original question).
-4. Only then consider promotion to internally verified. Current classification remains candidate; no verified-count increment.
+1. Review the rank-nine even-optimum obstruction and determine whether size 47 is attainable.
+2. Obtain independent checks of the rank-fifteen ternary obstruction and the exact ternary rank-three companion if desired.
+3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
 ## Reproduction
 
