@@ -3,13 +3,18 @@ on:
   push:
     paths:
       - problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py
+      - problems/ouyang-unbounded-avoiding-set/sims/profile_d2_f17_milp.py
+      - problems/ouyang-unbounded-avoiding-set/sims/verify_f17_witness.py
       - .github/workflows/agent35-f17-profile-b3.yml
   workflow_dispatch:
     inputs:
       time_limit:
-        description: HiGHS time limit in seconds
+        description: HiGHS time limit per profile in seconds (runner cap 10 minutes)
         required: false
+        type: string
         default: "240"
+permissions:
+  contents: read
 concurrency:
   group: agent35-f17-profile-search
   cancel-in-progress: true
@@ -17,28 +22,56 @@ jobs:
   milp:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: b3
+            artifact: profile-b3-f17-witness
+            witness: profile_b3_f17_cats.npy
+          - profile: c0f1
+            artifact: profile-c0f1-f17-witness
+            witness: profile_c0f1_f17_witness.json
+          - profile: c1f0-x1
+            artifact: profile-c1f0-x1-f17-witness
+            witness: profile_c1f0_x1_f17_witness.json
+          - profile: c1f0-x2
+            artifact: profile-c1f0-x2-f17-witness
+            witness: profile_c1f0_x2_f17_witness.json
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py
+            /problems/ouyang-unbounded-avoiding-set/sims/profile_d2_f17_milp.py
+            /problems/ouyang-unbounded-avoiding-set/sims/verify_f17_witness.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install numerical solver
         run: python -m pip install --disable-pip-version-check numpy scipy
       - name: Solve exact residual-profile feasibility model
-        run: python problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py --time-limit "${{ inputs.time_limit }}"
-      - name: Search d=2 residual profiles
+        shell: bash
+        env:
+          TIME_LIMIT: ${{ inputs.time_limit || '240' }}
+          PROFILE: ${{ matrix.profile }}
+          WITNESS: ${{ matrix.witness }}
         run: |
-          for profile in c0f1 c1f0-x1 c1f0-x2; do
-            python problems/ouyang-unbounded-avoiding-set/sims/profile_d2_f17_milp.py --profile "$profile" --time-limit "${{ inputs.time_limit }}"
-            witness="profile_${profile//-/_}_f17_witness.json"
-            if [ -f "$witness" ]; then
-              python problems/ouyang-unbounded-avoiding-set/sims/verify_f17_witness.py "$witness"
+          set -euo pipefail
+          if [ "$PROFILE" = b3 ]; then
+            python problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py --time-limit "$TIME_LIMIT"
+          else
+            python problems/ouyang-unbounded-avoiding-set/sims/profile_d2_f17_milp.py --profile "$PROFILE" --time-limit "$TIME_LIMIT"
+            if [ -f "$WITNESS" ]; then
+              python problems/ouyang-unbounded-avoiding-set/sims/verify_f17_witness.py "$WITNESS"
             fi
-          done
+          fi
       - name: Preserve any witness
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: profile-b3-f17-witness
-          path: profile_b3_f17_cats.npy
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.witness }}
           if-no-files-found: ignore
