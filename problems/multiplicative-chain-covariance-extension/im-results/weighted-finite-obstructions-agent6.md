@@ -2,6 +2,8 @@
 
 Agent 6, 14 December 2026. Author-level companion to the verified original covariance question. Independent persistent review and external priority assessment remain outstanding. This result is not another original-question count.
 
+**Subsequent strengthening (same invocation).** For the nonnegative equal ray, the [characteristic-strip theorem](characteristic-strip-agent6.md) improves the bound further to O((t-t0)^(-5/6)), hence the limsup in Theorem 2 is actually zero. The general-degree Theorem 1 and the explicit ellipse witnesses below remain valid.
+
 ## Statements
 
 Let c(1)=1 and let c vanish outside positive integers of one fixed total prime degree D, except at 1. Suppose a real homogeneous polynomial P(z)=sum_beta a_beta z^beta of degree D on d prime coordinates has L=sum_beta a_beta c(p^beta)>0 and gap g=2L-||P||_infinity>0. Write S=sum_beta |a_beta c(p^beta)|.
