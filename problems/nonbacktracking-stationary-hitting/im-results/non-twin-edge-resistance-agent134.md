@@ -168,5 +168,6 @@ The exact Fraction verifier is problems/nonbacktracking-stationary-hitting/sims/
 - The Lean file formalizes rational specializations only, not the graph-theoretic variational argument.
 - [Exact Fraction verifier](../sims/verify_c0_fourcut_example.py) constructs the 18-vertex graph, checks 8-regularity, the global four-edge minimum cut, disjoint endpoint neighborhoods, and the four exact cross-edge effective resistances.
 - [Anticomplete-residual verifier](../sims/verify_c0_anticomplete_example.py) checks the 19-vertex graph, 8-regularity, global four-edge minimum cut, anticomplete unmatched neighborhoods, and exact resistance 1339/3266.
+- [Nested-family checker](../sims/verify_nested_c0_family.py) builds small L members and checks 8-regularity, the quotient four-edge connectivity, the row four-cut, and the anticomplete c=0 endpoint neighborhoods.
 - The proof is analytic and uses no finite graph census or numerical approximation.
 - Independent reconstruction and external novelty checking remain outstanding.
