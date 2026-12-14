@@ -38,7 +38,16 @@ theorem bggH_K_lower (m : Nat) (hm : 4 ≤ m) :
   rw [Nat.le_div_iff_mul_le (by decide : 0 < 4)]
   exact hmul
 
+theorem bggH_target_threshold_from_square (m d : Nat)
+    (hm : 4 ≤ m) (hd : 1 ≤ d) (hdm : d ≤ m)
+    (hroot : 2*bggHK m - 2*m - 1 ≤ (d-1)*(d-1)) :
+    bggHK m ≤ d*d/2 + (m-d) + 1 := by
+  have hk := bggH_K_lower m hm
+  have hq : 2*m+1 ≤ 2*bggHK m := by omega
+  exact target_threshold_from_square m (bggHK m) d hd hdm hq hroot
+
 #print axioms target_threshold_from_square
+#print axioms bggH_target_threshold_from_square
 #print axioms bggH_K_lower
 
 end BGGHZeroSumFreeCore
