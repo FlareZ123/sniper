@@ -28,18 +28,20 @@ ratio6 = sum(
 )
 assert ratio6 == F(14, 3)
 
-# Relative error bounds after division by r^2/K^4, using K >= 2(1+r).
-e6 = F(14, 3) * F(1, 4)
-e9 = F(7, 3) * F(1, 16)
-etail = F(8192, 27) * F(1, 7) * F(1, 128)
-total = e6 + e9 + etail
-assert (e6, e9, etail, total) == (
-    F(7, 6), F(7, 48), F(64, 189), F(4993, 3024)
-)
-assert total < 2
+# Sharpened cutoff K >= (9/5)(1+r): exact rational dominance margin.
+leading = F(19683, 9593)
+e6 = F(350, 243)
+e9 = F(4375, 19683)
+etail = F(40000000, 129140163)
+zmax = F(4000, 59049)
+assert leading > e6 + e9 + etail
+assert zmax < F(1, 2)
 
 print("primitive return counts:", len(p3), len(p6), len(p9))
 print("length-six signed reciprocal sum:", signed_reciprocal_sum)
 print("length-six telescoping sum:", ratio6)
+print("leading coefficient lower bound:", leading)
 print("relative error bounds:", e6, e9, etail)
-print("total:", total, "< 2")
+print("strict dominance margin:", leading - e6 - e9 - etail)
+print("geometric ratio upper bound:", zmax)
+print("PASS: K >= 9/5 (1+|b|) suffices for nonvanishing.")
