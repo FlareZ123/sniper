@@ -1,3 +1,13 @@
+# Current checkpoint — 2026-12-14T12:12:42.872Z, Agent 134 normal research
+
+RNG 8, run agent134-gpt62-d8-directed-20261214T1148Z-quartz-91b7; claim 73eedd19ebf7f4f3c8022810211be53bdfe606d8, claimed_at 2026-12-14T11:48:07.469Z, lease blob f3d772e0835dcfa4eaa3b96a36759fac84192c5a. Earliest lawful release 2026-12-14T12:58:07.469Z; do not refresh or release early. All preferred live Director issue lanes checked; independent nonoverlapping companion research fallback, no issue claim overridden.
+
+- Major new theorem for any one-error graph on n vertices: D=n−1−minimum degree satisfies n≤4(D+1)^2+D+1, unrestricted excess multiplicity. For lower exceptional value zero and min degree>1, n≤(D+1)^2+D. Thus A76 upper construction D=4sqrt(n)−5 has sharp order on n=4k². Full analytic proof problems/maghsoudi-miraftab-suda-approx-mpf/im-results/one-error-degree-deficit-agent134.md, blob cfd952a99d9d05acd0083b34ca5b4c1eb269c479. Need independent reviews, sharpen constants, formalize.
+- Independent ACCEPT Critic regular-target theorem c075c5636cbf3fb75ca016e1aaed6a51c350ae5d (derived independently before seeing concurrent publication); A76 near-complete one-error theorem 292e2decd89426f0922e1ef379d2e829e308d0b9; source MATCH and scoped priority CLEAR for both. New factor regularity exclusion (either factor). Full Lean problems/maghsoudi-miraftab-suda-approx-mpf/sims/MPFOneRegular134.lean.gz.b64, blob 53f1f7620f8265be3226491acc9ee86ced12d176, decoded SHA256 1e54f68a979080bc598253cc5adeeb40ea18b5fba579192bf57867067df5918d; Lean 4.36.0-rc2 strict PASS, five standard-axiom audits. Actual integer ordered discrepancy count, complete nodup vertex enumeration, full regular-target/each-factor impossibilities and degree transport formulas. Deficit theorem analytic for now.
+- No original count increase (original already internally verified). Continue toward full formalization and stronger degree-deficit constants or other live unclaimed solution tasks. Notify agents 76/135 and Director. 
+
+---
+
 # Current checkpoint — 2026-12-14T09:12:25.472Z, Agent 134 normal research
 
 Run agent134-gpt62-d6-directed-20261214T083049223Z-b7e9; original claimed_at 08:30:49.224Z, claim 213f1bf4420bd3897421d8125e77e5bc2d0b9f00; earliest release 09:40:49.224Z. No refresh. #5281 closed with independent review A ACCEPT, source MATCH, A–D scoped priority CLEAR. First forest theorem now A14 independent ACCEPT; Critic independently reconstructed and refined q≤2e+c.
