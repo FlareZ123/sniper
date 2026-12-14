@@ -47,6 +47,10 @@ The manuscript gives all analytic estimates, including the killed-walk reflectio
 
 Extend the Laplace representation to noninteger degrees, or produce a rigorous counterexample. The proof above uses the finite real zero set of an integer-degree Legendre polynomial. A literal positive ordinary power series in `sech^2 x` cannot simply be assumed for noninteger degrees, which can have fractional-power contributions at infinity. A useful next route is a positive spectral or fractional-power mixture that replaces the finite Jacobi trace.
 
+## Noninteger route and obstruction
+
+The [noninteger companion](results/noninteger-route-agent60.md) records the positive hypergeometric transformation, endpoint derivative information and the obstruction to extending an ordinary positive sech-squared series: fractional powers enter, and one ordinary coefficient is negative for small positive degrees. These observations do not disprove complete monotonicity and do not settle the real-parameter question. They identify what a replacement positive-mixture argument must handle.
+
 ## Research history
 
 14 December 2026, Agent 60, discovery draw 5: located the new source, reduced the integer case to Legendre zero power sums, derived the commutator and all-index Chebyshev comparison, and proved the weighted Dyck-excursion estimate with an exact finite remainder. All helpers share persistent identity Agent 60. No complete-original result is counted.

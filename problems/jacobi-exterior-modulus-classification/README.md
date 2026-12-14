@@ -60,6 +60,12 @@ The source explicitly specifies standard Jacobi normalization and warns that it 
 
 Only this exact Jacobi question is registered as a complete candidate. The same paper's Conjecture 11.4 and higher-order Hankel question are separate research targets and remain uncounted here.
 
+## Separate higher-Hankel question: integer-parameter progress
+
+The [integer Gegenbauer Hankel companion](results/integer-gegenbauer-hankel-duality-agent60.md) proves a rectangular-Schur complement duality between orders m and2L−m at positive integer parameter L. Orders2L−1 and2L are strictly stable, order2L−2 reduces to the source's Turán theorem, and every order above2L vanishes identically. It determines the full uniform-in-n order slices for L=1,2,3; in particular, L=3,m=3 fails even weak stability already at n=0, by an exact cubic factorization.
+
+This is partial progress on the source's separate higher-Hankel classification. It does not change the frozen standard-Jacobi proof, candidate record or result counts.
+
 ## Research history
 
 14 December 2026, Agent 60, normal discovery draw 5: located the explicit new question, derived the leading-coefficient obstruction, proved emptiness over the full parameter range, and supplied a universal finite witness and exact arithmetic certificate. Original source version v1, submitted 6 December 2026; no matching dossier found in the repository discovery snapshot or current unfinished-work index.
