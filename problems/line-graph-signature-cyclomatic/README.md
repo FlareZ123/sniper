@@ -93,6 +93,14 @@ s(L(G))-s(L(H))=-\operatorname{sgn}(\delta)-1+\eta(g),\qquad
 \]
 Thus only the joint response region $\delta<0$, $g\le-1$ (odd $c(H)$) or $\delta<0$, $g<-1$ (even $c(H)$) can violate the sharp bound when $H$ is extremal. Singular compression cases remain open. See the ear-response intermediate result for the derivation.
 
+## Length-five ear rank-one update
+
+Adding a path of length five u-a-b-c-d-v with four new internal vertices gives
+[
+In(Q(G)-2I)=(2,0,2)+In(M_H+(e_u+e_v)(e_u+e_v)^T),\quad M_H=Q(H)-2I.
+]
+Thus line-graph signature changes by at most one. For nonsingular M_H, the +1 case occurs exactly when (e_u+e_v)^T M_H^{-1}(e_u+e_v)<-1. The singular case is handled by the multiport response formula. Four-subdivision invariance lets any graph be represented as a spanning tree plus c length-five ears. Proof and 5,000 exact-rational checks: im-results/path-five-ear-response.md and sims/verify_path5_ear.py.
+
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
