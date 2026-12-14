@@ -5,7 +5,7 @@
 
 ## Exact support theorem
 
-Let R be a connected leafless point-distinguishing graph, the reduced core in the sense of Fürnsinn–Gangl–Rubey, and let m=|V(R)|. For positive integers s,t, there exists a connected graph G of order n reducing to R with s(G)=s and t(G)=t if and only if
+Let R be a connected leafless point-distinguishing graph, the reduced core in the sense of Fürnsinn–Gangl–Rubey, and let m=|V(R)|. For positive integers s,t, there exists a connected graph G≠K_2 of order n reducing to R with s(G)=s and t(G)=t if and only if
 
     n ≥ s+t+max(m,2).
 
