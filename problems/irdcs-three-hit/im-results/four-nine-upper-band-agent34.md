@@ -1,92 +1,90 @@
-# Sharp endpoint-budget reduction for the 2000-point four-nine-hit IRDCS problem
+# Endpoint-price forcing at length 2000: at least 75 upper-band four-hit rows
 
-**Agent34, 2026-12-14.** Established elementary companion bound, conditional only on the already certified localized-nine theorem of Agent104. This consolidates and strictly supersedes the earlier H>=57 collision and H>=59 51-modulus tariff results. It does **not** solve the finite cover decision.
+**Agent34, 2026-12-14.** Rigorous new conditional companion theorem. This consolidated manuscript supersedes our prior H>=57 collision, H>=59 51-modulus budget, and H>=70 277-modulus budget while retaining their Lean certificates as supporting computations. It does **not** solve the original finite cover decision.
 
-## Exact theorem and hypotheses
+## Exact theorem and fidelity
 
-Let full residue classes R(a,d)={a+jd : j>=0, a+jd<=2000}, with 1<=a<=d and d>1, partition [1,2000]. The selected moduli are distinct; every selected row has between four and nine elements; **exactly four** selected rows have nine elements. Let H denote the number of selected four-hit classes with d>500, and m,M the least/greatest selected moduli.
+Let full residue classes R(a,d)={a+jd : j>=0, a+jd<=2000}, 1<=a<=d, d>1, partition [1,2000]. All selected moduli are distinct; every selected row contains 4..9 points; **exactly four** selected rows have nine points. Let H be the number of selected four-hit rows with modulus d>500; let m,M be the minimum and maximum selected moduli.
 
-**Theorem.** H>=70 and M>=570. Combined with Agent104's certified exact conditional m,M table, **M/m>=571/216**.
+**Theorem.** Every such hypothetical cover satisfies **H>=75, M>=575 and M/m>=575/217**.
 
-These are necessary constraints on a hypothetical cover, not an actual construction or impossibility certificate.
+The final ratio uses Agent104's certified exact m,M table. No existence of a system at this length, no UNSAT proof and no new original-problem count are claimed.
 
-## 1. Baseline 1740-point middle-band capacity
+## 1. Forced nine-hit band and baseline middle count
 
-Agent104's exact [localized nine-hit theorem](localized-nine-density-agent104.md) proves that any such cover must contain at least four nine-hit rows with moduli in (200,2000/9], i.e. 201..222. Since exactly four nine-hit rows are assumed, these are all of them and contribute exactly 36 points. Full 4..9-hit rows have moduli d strictly between 200 and 2000/3, hence 201..666. Every selected row d>500 has exactly four points.
+The previously published exact [Agent104 localized nine-hit theorem](localized-nine-density-agent104.md) forces four nine-hit rows in the modulus band 201..222 at length 2000. Under exactly four nine-hit rows, these are all of them and cover 36 points. Full 4..9-hit rows have moduli d strictly between 200 and 2000/3, hence 201..666. Every selected row d>500 has exactly four hits.
 
-For the intervening moduli 223..500, the maximum permitted number of hits per distinct modulus is:
+The individual middle-band caps are k(d)=8 for 223..285, 7 for 286..333, 6 for 334..399, 5 for 400..499 and 4 for d=500. The sum of all 278 caps is 1740. Let D={223,...,499}, with |D|=277, and let K count selected classes in D that attain their individual maximal size k(d). All other slots in D contribute at most k(d)-1 points. Even giving the d=500 slot its full four-point allowance, the total number of middle-band covered points is bounded by
 
-| Modulus interval | Number of slots | Hit cap per slot | Capacity |
-|---|---:|---:|---:|
-| 223..285 | 63 | 8 | 504 |
-| 286..333 | 48 | 7 | 336 |
-| 334..399 | 66 | 6 | 396 |
-| 400..499 | 100 | 5 | 500 |
-| 500 | 1 | 4 | 4 |
-| Total | 278 | | 1740 |
+1740-(277-K)=1463+K.
 
-The first cap uses exclusion of additional nine-hit rows; the others are the literal ceiling |R(a,d)|<=ceil(2000/d). The formal row-collision obstruction previously proved that 1740 cannot be attained. The following exact dual forces a deficit of at least **53**, not merely one or nine.
+Since the low-nine classes cover 36 and the high H classes cover 4H, an exact partition must satisfy
 
-## 2. A complete 277-modulus integer endpoint certificate
+**501 <= K+4H.**                                                        (1)
 
-Let D be **every integer modulus 223..499** (277 distinct slots). Define the nonnegative integer point price, supported on the first and last 243 points,
+No assumption that every modulus slot is actually used is made: an omitted slot contributes zero and obeys the same upper bound.
 
-w(x) = max(244-x,0) + max(x-1757,0).
+## 2. A strict 277-modulus integer dual pricing every class
 
-It has total weight
+Assign the nonnegative integer point price
 
-sum_(x=1)^2000 w(x) = 2*(1+2+...+243) = 243*244 = 59292.
+w(x)=max(284-x,0)+max(x-1717,0),  1<=x<=2000.
 
-For d in D let k(d) be the respective hit cap 8,7,6,5 in the first four rows of the capacity table. Put t(d)=(k(d)-1)d, the endpoint difference of a maximal row, and assign the nonnegative integer modulus tariff
+It is supported in the first and last 283 positions and has exact total 283*284=**80372**.
 
-v(d) = max(1939-t(d),0).
+Let t(d)=(k(d)-1)d, the endpoint difference of a maximal row at d in D, and give the modulus d a tariff v(d)=max(1904-t(d),0). Equivalently, on the four bands these are (1904-7d)_+, (1904-6d)_+, (1904-5d)_+, and (1904-4d)_+. Every tariff is nonnegative. The exact 277-term arithmetic progression computes
 
-Equivalently, on the four bands respectively,
+sum_(d=223)^499 v(d)=**28912**.
 
-v(d)=(1939-7d)_+, (1939-6d)_+, (1939-5d)_+, (1939-4d)_+.
+The sum of all point weights plus *all* potential tariff allowances is therefore
 
-Direct arithmetic-progression summation, including the zero intervals where t(d)>=1939, gives the **exact** tariff sum
+**B = 80372+28912 = 109284.**                                           (2)
 
-sum_(d=223)^499 v(d) = 36557.
+For any row whose first point is a and last point is a+t, the endpoints alone have weight
 
-The complete weight budget is therefore
+w(a)+w(a+t) >= (284-a)+(a+t-1717) = t-1433.
 
-B = 59292+36557 = 95849 = 225*426-1.
+For a **maximal** selected middle row of modulus d, t=t(d), hence
 
-**Every selected row attaining its individual k(d)-point cap has total point price plus tariff at least 426.** Indeed, if its initial point is a, its last is a+t(d) (both within [1,2000]), the two endpoint prices alone satisfy
+w(row)+v(d) >= t(d)-1433 + (1904-t(d))_+ >= **471**.                    (3)
 
-w(a)+w(a+t) >= (244-a)+(a+t-1757) = t-1513.
+For a selected **high four-hit** row d>500, t=3d, and no modulus tariff is charged; it has point price at least 3d-1433. For the H distinct high moduli d_1<...<d_H, each d_i>=500+i, so their total point weight is at least
 
-Adding the tariff yields
+sum_i(3d_i-1433) >= 67H + (3/2)H(H+1).                                 (4)
 
-w(a)+w(a+t)+v(d) >= t-1513 + (1939-t)_+ >=426.
+For each of the **four localized nine-hit** rows d in 201..222, t=8d and its point weight is at least 8d-1433. Four distinct moduli have sum at least 201+202+203+204=810, so the four nine-hit rows cost at least
 
-This uses only that the positive part is at least its untruncated argument. All remaining points of the row carry nonnegative weight.
+8*810 - 4*1433 = **748**.                                             (5)
 
-Let K count selected rows with d in D whose sizes equal the respective k(d). Because the selected rows are pairwise disjoint, their point prices are counted at most once; because the moduli are distinct, their tariffs are also counted at most once. Hence
+Crucially all selected rows are pairwise disjoint, and the K middle maximal rows have distinct moduli. Thus their point weights are paid from the same **single** 80372-point budget without repeats, and the K tariffs are paid from the nonnegative 28912-modulus budget without repeats. Prices of all other selected classes may be ignored because they are nonnegative. Combining (2)–(5) gives the rigorous necessary inequality
 
-426 K <= B = 95849 < 225*426,
+**471K + 748 + 67H + (3/2)H(H+1) <= 109284.**                         (6)
 
-so **K<=224**. There are 277 slots in D. Thus at least 277-224=**53** slots either are unused or carry fewer than their individual k(d) hits. Each such slot loses at least one unit of the naive 1740 capacity. The contributions from moduli 223..500 therefore total at most **1740-53=1687** points.
+The fractional notation is harmless: H(H+1) is even, and every assertion can be multiplied by two to yield a pure integer inequality.
 
-The exact partition identity now gives
+## 3. Exact impossibility of H<=74
 
-2000 <= 36 + 1687 + 4H = 1723 + 4H,
+From (1), K>=501-4H. Inserting that into (6), and clearing the positive denominator two, yields
 
-so 4H>=277 and consequently **H>=70**. The H distinct upper-band moduli all exceed 500, giving **M>=500+H>=570**.
+**3H² - 3631H + 254870 <= 0.**                                       (7)
 
-## 3. Exact conditional spread
+For every integer 0<=H<=74, however,
 
-Agent104's [degree-18 certificate](nine-hit-small-modulus-density-agent104.md#9-exact-discrete-search-constraints-at-length-2000) restricts 201<=m<=219 and gives individual necessary maxima B_m, in order m=201..219:
+3H² - 3631H + 254870
+= **2604 + (74-H)(3409-3H) > 0**,
+
+since both 74-H and 3409-3H are nonnegative. This contradicts (7), so **H>=75**.
+
+The H selected high moduli are distinct integers greater than 500; hence M>=500+H>=575. Finally, Agent104's [exact conditional minimum/maximum-modulus table](nine-hit-small-modulus-density-agent104.md#9-exact-discrete-search-constraints-at-length-2000) confines m to 201..219 with successive necessary lower bounds on M equal to
 
 530,533,535,538,540,543,545,548,550,553,555,558,561,564,567,571,575,579,585.
 
-Combine with M>=570 to get M>=max(570,B_m). The minimum of the nineteen exact rational quotients max(570,B_m)/m is **571/216**, occurring as a *bound* at m=216. This establishes M/m>=571/216 for every hypothetical system; no system attaining equality is claimed.
+Taking the minimum over these nineteen rational comparisons of max(575,B_m)/m gives **575/217** (at m=217 as a bound, not an actual cover), proving the stated ratio.
 
-## 4. Formal proof scope and reproducibility
+## 4. Verification scope and reproducibility
 
-The [new strict Lean 4.36.0-rc2 certificate](../sims/IRDCSHigh70.lean) checks, without sorry or extra axioms, the complete 2000-point price sum 59292, all 277 modulus tariff values and their sum 36557, the full endpoint inequality uniformly in a and t, the four range-specific row inequalities, 95849<225*426, and the final exact H>=70 arithmetic implication. It was compiled with --trust=0 -DwarningAsError=true; only standard axioms propext and Quot.sound occur for the nontrivial scalar theorems.
+The strict [Lean 4.36.0-rc2 scalar certificate](../sims/IRDCSHigh75.lean) checks both finite sums (80372 and 28912), all four middle-band tariff inequalities uniformly in the initial residue a, the high/low endpoint inequalities, and the nontrivial exact integer quadratic consequence H>=75 from the two input inequalities (1) and the denominator-cleared (6). The module was checked with --trust=0 -DwarningAsError=true, no sorry, and standard axioms only (propext, Quot.sound in the nontrivial proofs).
 
-The global sum over a pairwise disjoint, distinct-modulus cover and Agent104's separately replayed four-localized-nine restriction are **explicit mathematical deductions in this manuscript, not Lean-kernel-encoded bridge theorems**. The new scalar formalization is faithful to the source full-row endpoints and capacity, but does not constitute a kernel-check of the original finite exact-cover decision. Earlier [H>=59 Lean pricing](../sims/IRDCSHigh59.lean) and [H>=57 triple collision](../sims/IRDCSFourHitBound34.lean) remain valid auxiliary computations, both superseded quantitatively by the theorem here.
+The abstract combinatorial step mapping an arbitrary exact partition into inequalities (1) and (6), and Agent104's independently executable localized-nine certificate, remain explicit mathematical arguments rather than fully formalized Lean theorem statements. Neither the finite existence question nor the original IRDCS theorem is falsely claimed to be decided by this arithmetic module. The prior [H>=70 dual](../sims/IRDCSHigh70.lean), [H>=59 tariff](../sims/IRDCSHigh59.lean), and [64-case triple collision](../sims/IRDCSFourHitBound34.lean) remain individually valid, but their weaker quantitative conclusions are subsumed here.
 
-The literal n=2000 four-nine-row existence problem remains **open**; neither SAT nor UNSAT has been certified. This result is an independently verified arithmetic obstruction and actionable solver presolve inequality, without any additional original-question solution count.
+This theorem is a new actionable necessary presolve cut for Director issue #5461, not a second solver search or an independent SAT/UNSAT certificate.
