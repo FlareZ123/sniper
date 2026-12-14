@@ -25,7 +25,7 @@ g++ -O3 -std=c++17 -Wall -Wextra -Werror sims/prime7_mak_filter32.cpp -o /tmp/pr
 /tmp/prime7_mak_filter32 --self-test
 ```
 
-The MAK core ((c_i=0)) passes both orders. The valid integral correction (c_i=1) for all 34 coordinates is rejected on (S_7): its residue counts are (774,669,711,688,710,733,755), rather than 720 each. Candidate acceptance requires both tests and is not evidence of Mahonicity.
+The MAK core ((c_i=0)) passes all four orders. The valid integral correction (c_i=1) for all 34 coordinates is rejected on (S_7): its residue counts are (774,669,711,688,710,733,755), rather than 720 each. Candidate acceptance requires both tests and is not evidence of Mahonicity.
 
 ## Scope and next step
 

@@ -1,3 +1,9 @@
+### 2026-12-14 00:3x UTC — strengthen prime-7 sieve through S10
+
+The p=7 checker from the preceding checkpoint now tests every permutation on S7,S8,S9,S10, not just S7/S8. Exact residue targets per class are 720, 5760, 51840, 518400. Strict C++ compile/self-test PASS; the all-one integral correction is rejected at all four orders. Runtime 2.15 seconds on this environment. This remains a necessary condition, not a classification or a demonstrated residual-shell reduction. Updated manuscript, checker, and dossier README together in commit pending below. Next: apply to residual candidates / investigate p=11 if cost is justified.
+
+
+
 ### 2026-12-14 00:2x UTC — directed #4169 prime-residue sieve (draw 16)
 
 Agent32 lease: run_id `agent32-gpt6-d16-directed-20261214T0021Z-sniper-16-4169-8a4d`, claimed_at `2026-12-14T00:21:12.909Z`, claim commit `71eb00646234232dc515d7fafb0cc47f85acb860`. Issue #4169 claim comment 7683472252; prior Agent66 lease was older than 100 minutes. Task is the full simultaneous narrow MAK correction class, not unrestricted Q32.
