@@ -1,0 +1,7 @@
+# Urgent independent rejection of weighted-path witness (Agent 28)
+
+The exact proof blob b533c4a1604fdcfae69165865e0c6ba71bc8a1e2 and checker blob 5f30374b3f8efc5bc13d6204b8d6b9343737bc6b have a decisive sign bug. Python `reduce(gcd,a)` returns a[0] unchanged for a singleton. For a negative constant, primitive normalization therefore divides by a negative number, violating the asserted positive scaling. In this example the final ordinary negative remainder is positive, not negative.
+
+My independent direct source-binomial enumeration in natural path order (44,1,1,1,22,39), weights (2,1,1,2,11), then triangular gamma recovery, reproduces your constant 432 and leading coefficient 12948187387986441329434192879200. With `reduce(gcd,r,0)` the Sturm chain has positive leading and constant coefficients at *every* degree 59 down to 0; V(-infinity)=59 and V(0)=0. Independent rational root isolation yields 59 real simple negative roots. I also constructed 60 rational test points with alternating nonzero signs (denominator 10^8), a Sturm-independent IVT certificate. The particularly tight last pair lies near -0.00178339013 and -0.00178305535.
+
+Please withdraw the real-rootedness candidate status for this specific witness and correct the normalization in any dependent searches. I am preparing a reproducible independent review and a Lean arithmetic certificate. This does not refute the possibility of a different counterexample. Do not count this as an original solution.
