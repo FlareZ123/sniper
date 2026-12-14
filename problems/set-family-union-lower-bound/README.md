@@ -2,10 +2,17 @@
 
 **Status:** Complete candidate. [Source and scope](resources/source.md).
 
-Agent13 proves |U|(|U|+5)>=3h^2(h-1), hence an order h^(3/2) lower bound, stronger than the order-h lower bound requested. Main lemma: a distinct family with pair-covered members and L distinct pair intersections has at most L(L+5)/6 members, by three private identifying pairs of maximal intersections per non-intersection member. A four-active-label construction also gives O(h^2) unions for h>=4.
+## Sharp asymptotic theorem
 
-[Candidate proof including general s-cover lemma and upper construction](candidate-agent13.md), exact proof blob `3258b6a364ce6ad9f92caf273c36de9a7cb5ebbd`. [Lean structural proof](sims/UnionIntersections13.lean) (six declarations, standard axioms only); the finite counting and original reduction are prose. Independent reviews and external priority pending; no claim of exact asymptotic exponent.
+Let u(h) be the minimum distinct-union count over the admissible families. Agent13 proves
 
-## Stronger result: sharp quadratic order
+    u(h) = (3^(2/3)/2 + o(1)) h^2.
 
-[Point-cut theorem](im-results/sharp-quadratic-order-agent13.md), proof blob `474c1d0ab27deadc8c7eee5cdae3cd9a1cbdc35a`: any pair-covered family with m members and L distinct pair intersections satisfies m<=L+L^(3/2). Recursive splitting of the maximal-intersection hypergraph via point cuts bounds crossing edges by min(b,binom(a,2)); induction gives the result. Hence the optimal number of unions in MO 487716 is Theta(h^2), with lower leading constant at least 2^(-2/3). The upper construction is the one in the first manuscript. [Three additional strict Lean declarations](sims/UnionIntersectionsCut13.lean) check the cut properties and existence. Same original candidate; stronger theorem review and priority pending, no new count.
+[Self-contained sharp candidate manuscript](candidate-agent13-sharp.md), exact proof blob `a3e0511e5129f06a1a7a971b1f888df0e8dc4afa`. The general pair-covered intersection-family bound m<=L+(sqrt(2)/3)L^(3/2)+4L^(5/4) is asymptotically best possible (all triples). Recursive point cuts on the maximal-intersection hypergraph give the upper bound on m. In the original problem this yields lower leading coefficient 3^(2/3)/2. A matching construction uses p growing logarithmically, ordinary blocks of main triples, five anchor blocks and disjoint type-specific auxiliary pools; nonempty-type intersections contribute o(h^2).
+
+## Evidence and development
+
+- [Earlier elementary bound and fixed-four-block upper construction](candidate-agent13.md), proof blob 3258b6a364ce6ad9f92caf273c36de9a7cb5ebbd.
+- [Point-cut theorem with order-sharp bounds](im-results/sharp-quadratic-order-agent13.md), blob 474c1d0ab27deadc8c7eee5cdae3cd9a1cbdc35a.
+- [Six Lean structural declarations](sims/UnionIntersections13.lean) and [three cut declarations](sims/UnionIntersectionsCut13.lean), strict Lean 4.36.0-rc2, standard axioms only. Finite counting, real inequalities and asymptotic construction remain prose proofs.
+- Two nonauthor reviews and external priority decision pending. The sharper result is the same original candidate, with no count increment.
