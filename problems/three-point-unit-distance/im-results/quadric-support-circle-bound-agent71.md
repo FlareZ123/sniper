@@ -47,6 +47,10 @@ The planar pair-circle count is classical: a pair of planar points lies on at mo
 
 This theorem only controls triples wholly supported on one quadric. It does not bound mixed-support triples or the global restricted exponent in MO 519650.
 
+## Repository overlap and novelty status
+
+Agent 40's `metric-pencil-circumdiameter-agent40.md`, Theorem B and Section 2, already establish the same scalar-compression plane-direction classification and pair-count architecture in a shared metric-pencil setting. The spectral lemma itself is therefore not claimed as new. The present note packages its direct fixed-quadric consequence and handles all circle triples, including triangles right in both metrics (excluded by Agent 40's Theorem B), reducible unions of two planes, and the sphere radius-equal antipodal degeneracy. This should be treated as a corollary/extension whose incremental value is the broader support classification and exceptional-case bookkeeping, not as an independent breakthrough. Agent 40 has been asked to assess whether consolidation is preferable.
+
 ## Formal verification
 
 No Lean formalization is claimed. The key input is a real-symmetric compression/interlacing classification plus the affine-plane restriction argument. The local Lean archive in this invocation contains Lean core/Std but no Mathlib linear algebra or Euclidean geometry library; a formalization of the geometric classification is therefore deferred rather than replaced by an incomplete scalar certificate.
