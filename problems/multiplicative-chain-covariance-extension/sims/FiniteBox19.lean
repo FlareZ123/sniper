@@ -233,8 +233,88 @@ theorem degree_four_certificate_impossible (m : Nat)
     hcoeff hdegree hbound hcancel hpositive
   grind
 
+
+/-! A faithful finite-covariance model: K is symmetric, has unit diagonal, and
+all of its finite quadratic forms are nonnegative. It need not be stationary.
+Only two-point PSD tests are needed for the uniform covariance bound below. -/
+abbrev Point := Nat × Nat
+
+def PositiveSemidefinite (K : Point → Point → R) : Prop :=
+  ∀ (n : Nat) (p : Nat → Point) (v : Nat → R),
+    0 ≤ sum n (fun i => sum n (fun j => v i * v j * K (p i) (p j)))
+
+theorem kernel_entry_bound (K : Point → Point → R)
+    (hpsd : PositiveSemidefinite K)
+    (hsym : ∀ x y, K x y = K y x)
+    (hdiag : ∀ x, K x x = 1) (x y : Point) :
+    -1 ≤ K x y ∧ K x y ≤ 1 := by
+  have hp := hpsd 2 (fun i => if i=0 then x else y) (fun _ => (1:R))
+  have hm := hpsd 2 (fun i => if i=0 then x else y) (fun i => if i=0 then (1:R) else -1)
+  simp only [sum] at hp hm
+  have hxy := hsym x y
+  have hx := hdiag x
+  have hy := hdiag y
+  grind
+
+def shiftPoint (u v : Nat) (p : Point) : Point := (u+p.1,v+p.2)
+def meetPoint (a b : Point) : Point := (min a.1 b.1,min a.2 b.2)
+def reducePoint (a b : Point) : Point :=
+  (a.1-min a.1 b.1,a.2-min a.2 b.2)
+
+def rawPair (K : Point → Point → R) (a b : Point) (u v : Nat) : R :=
+  K (shiftPoint u v a) (shiftPoint u v b)
+
+def canonicalPair (K : Point → Point → R) (a b : Point) (u v : Nat) : R :=
+  K (shiftPoint u v (reducePoint a b)) (shiftPoint u v (reducePoint b a))
+
+theorem shift_min_cancel (u a b : Nat) :
+    u + min a b + (a-min a b) = u+a := by omega
+
+theorem rawPair_canonical_shift (K : Point → Point → R) (a b : Point) (u v : Nat) :
+    rawPair K a b u v =
+      canonicalPair K a b (u+(meetPoint a b).1) (v+(meetPoint a b).2) := by
+  simp only [rawPair, canonicalPair, shiftPoint, reducePoint, meetPoint]
+  rw [shift_min_cancel, shift_min_cancel]
+  rw [Nat.min_comm a.1 b.1, Nat.min_comm a.2 b.2]
+  rw [shift_min_cancel, shift_min_cancel]
+
+/-! This packages the bridge directly for a nonstationary covariance kernel.
+The two certificate hypotheses still to be instantiated for a particular SOS
+are `hcancel` (Laurent coefficient cancellation) and `hpositive` (the original
+sum is a nonnegative weighted sum of PSD quadratic forms). The manuscript
+proves both for its explicit 46 factors; no claim is made that these two
+instantiations have been formalized in this file. -/
+theorem covariance_certificate_impossible (K : Point → Point → R)
+    (hpsd : PositiveSemidefinite K)
+    (hsym : ∀ x y, K x y = K y x) (hdiag : ∀ x, K x x = 1)
+    (m : Nat) (q w : Nat → R) (a b : Nat → Point) (M : R)
+    (hcoeff : ∀ i, i < m → -w i ≤ q i ∧ q i ≤ w i)
+    (hdegree : ∀ i, i < m → (a i).1+(a i).2 ≤ 60)
+    (hcancel : ∀ u v, sum m (fun i => q i * canonicalPair K (a i) (b i) u v) = M)
+    (hpositive : ∀ u v, 0 ≤ sum m (fun i => q i * rawPair K (a i) (b i) u v))
+    (hmoment : 49*M = -8) (hmass : sum m w ≤ 16777216) : False := by
+  apply degree_four_certificate_impossible m q w
+    (fun i => (meetPoint (a i) (b i)).1)
+    (fun i => (meetPoint (a i) (b i)).2)
+    (fun i => canonicalPair K (a i) (b i)) M hcoeff
+  · intro i hi
+    have hd := hdegree i hi
+    simp only [meetPoint]
+    omega
+  · intro i hi u v
+    exact kernel_entry_bound K hpsd hsym hdiag _ _
+  · exact hcancel
+  · intro u v
+    have hp := hpositive u v
+    simp only [rawPair_canonical_shift] at hp
+    exact hp
+  · exact hmoment
+  · exact hmass
+
 #print axioms sum_shift_bound
 #print axioms box_shift_bound
 #print axioms finite_box_transfer
 #print axioms degree_four_certificate_impossible
+#print axioms kernel_entry_bound
+#print axioms covariance_certificate_impossible
 end FiniteBox19
