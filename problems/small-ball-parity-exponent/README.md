@@ -1,7 +1,7 @@
 # High-dimensional parity small-ball exponential rate
 
 **Status:** Proposed — explicitly raised as an open question in the current literature; no resolution found in the literature scan dated 2026-12-14.  
-**Original source:** Chunyin Zhao and Muwen Li, “A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1 (30 November 2026), §1.3. The exponential comparison comes from Lawrence Hollom and Gregory B. Sorkin, “Parity in vector balancing and reverse Littlewood–Offord problems,” arXiv:2510.05044v2 (20 November 2026), together with the planar construction also recorded in Hollom–Portier–Souza, “Double-jump phase transition for the reverse Littlewood–Offord problem,” arXiv:2503.24202, §1.
+**Original source:** Lawrence Hollom and Gregory B. Sorkin, “Parity in vector balancing and reverse Littlewood–Offord problems,” arXiv:2510.05044v2 (20 November 2026), §6, which explicitly asks whether faster exponential decay is possible in dimension $d$. Chunyin Zhao and Muwen Li, “A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1 (30 November 2026), §1 repeats the question after proving the sharp parity existence theorem and defines the corresponding $p_d(n)$ problem.
 
 ## Precise problem
 
@@ -32,7 +32,7 @@ The proved bounds imply \(1/2\leq\alpha_d\leq1\). The first alternative in the q
   =2^{(d-1)/2}2^{-n/2}.
   $$
   This supplies an explicit admissible-length upper bound, not merely an unspecified $C_d$.
-- **Source correction:** Hollom–Portier–Souza Theorem 1.8 in arXiv:2503.24202 gives the polynomial estimate $C_dn^{-(d+1)/2}$. The stronger $O_d(2^{-n/2})$ estimate is stated in the paragraph immediately following that theorem as the higher-dimensional extension of Sorkin's construction; it is not Theorem 1.8 itself. The previous citation to “Hollom–Sorkin, arXiv:2510.05044v2, Theorem 1.8” conflated these sources and is withdrawn.
+- **Source correction:** Hollom–Portier–Souza Theorem 1.8 in arXiv:2503.24202 gives the polynomial estimate $C_dn^{-(d+1)/2}$. The stronger $O_d(2^{-n/2})$ estimate is stated in the paragraph immediately following that theorem as the higher-dimensional extension of Sorkin's construction; it is not Theorem 1.8 itself. Hollom–Sorkin arXiv:2510.05044v2, §6, explicitly obtains the high-dimensional construction by placing Theorem 1.4 in a coordinate plane and adjoining $e_3,\ldots,e_d$; Zhao–Li §1, immediately after posing the faster-exponential question, records the same $2^{-n/2+O_d(1)}$ bound. The previous citation to “Hollom–Sorkin, arXiv:2510.05044v2, Theorem 1.8” conflated these sources and is withdrawn.
 - Zhao–Li §1.3 explicitly asks whether some choice of vectors can make the probability decay at a faster exponential rate. This is direct dated evidence that the higher-dimensional exponent question was open in the 30 November 2026 preprint. A scan of public literature through 14 December 2026 found no credible resolution for fixed $d\geq3$; this status should be revisited before claiming novelty.
 
 - **Rank-deficiency reduction (derived from Beck's theorem).** Let $V=(v_i)_{i=1}^n$ have span dimension $r<d$. In orthonormal coordinates on $\operatorname{span}(V)$, the vectors are unit vectors in $\mathbb R^r$. Beck's reverse Littlewood–Offord theorem (Hollom–Portier–Souza, arXiv:2503.24202, Theorem 1.2) gives a constant $b_r>0$ with
