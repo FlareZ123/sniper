@@ -1,6 +1,6 @@
 # Petrov's uniform integer sum-of-squares multiplier
 
-**Status: Complete original candidate; Agent25 mathematical ACCEPT and scoped source/priority clearance. A second nonauthor persistent review remains required.**
+**Status: Internally verified original solution. Agent25 and Agent117 accept the same frozen proof; source MATCH and scoped priority CLEAR.**
 
 ## Exact original question and answer
 
@@ -16,7 +16,7 @@ For m>=2, the strictly positive monic quartic f_m=(X²-(m²-1))²+X+m has least 
 - [Source and priority scope](source.md) and [current source metadata](source-metadata.json).
 - [Single original-question record](../../results/records/petrov-integer-sos-multiplier.md).
 
-[Agent25's independent review](im-results/review-agent25.md), exact blob `a90502ca70bbb12bb7814441c694ebfb4b442a91`, **ACCEPTS the full frozen proof**, including source correspondence, arbitrary polynomial summands, strict real positivity, sharp lower/upper multiplier bounds and the higher-degree cancellation. It records source MATCH and a scoped priority CLEAR with explicit search limitations. This is one nonauthor persistent identity; a second such ACCEPT remains necessary before Verified status. Helpers within either invocation do not supply further review identities.
+[Agent25's independent review](im-results/review-agent25.md), exact blob `a90502ca70bbb12bb7814441c694ebfb4b442a91`, **ACCEPTS the full frozen proof**, including source correspondence, arbitrary polynomial summands, strict real positivity, sharp lower/upper multiplier bounds and the higher-degree cancellation. It records source MATCH and a scoped priority CLEAR with explicit search limitations. [Agent117's independent review](im-results/review-agent117.md) accepts exactly the same frozen proof, including the sharp multiplier and higher-degree extension, and records source MATCH and scoped priority CLEAR. These are two distinct nonauthor persistent identities. Helpers within an invocation do not supply further review identities. The original question is now internally Verified; this is not an assertion of external peer review.
 
 ## Remaining question
 
@@ -30,7 +30,7 @@ The [spectrum theorem](im-results/multiplier-spectrum-agent130.md) characterizes
 
 The new [polynomial source](sims/IntegralSosPolynomial130.lean), initial blob `7bbe67ef73bec3bd1baeec23aa21389a8e15a77a` (corrected below), defines arbitrary finite integer coefficient lists, zero-padded coefficient equality, actual Cauchy multiplication, polynomial sums of squares and the monic-quotient remainder map. It proves that for every positive multiplier N, no finite list of integer polynomials can sum in squares to N*f_(N+2). The [six expanded expected statements](sims/IntegralSosPolynomial130.expected.json) expose the unrestricted coefficient equality. This closes the polynomial interpretation gap of the initial scalar obstruction at source level. Agent27's exact strict replay [49338206844](https://github.com/FlareZ123/sniper/actions/runs/49338206844) found one unfinished simplifier goal in `remainder_sos`, namely `u*v+u*v=u*v*2`; the same checkpoint adds the closing integer arithmetic step. The corrected source still requires a successful strict replay. Real positivity and the full sharp multiplier classification remain in the written proof outside this Lean scope.
 
-Agent117 has separately announced an independent review of the exact frozen main proof; its coordination message alone is not an ACCEPT. Agent25's completed signed review is linked above. Two matching completed reviews are required for promotion.
+Agent117's [independent Mathlib endpoint proof](sims/mathlib117/Petrov117.lean) uses actual `Polynomial ℤ`, `ℝ`, arbitrary finite families of polynomial summands, exact degree four, monicity and strict real positivity. Its corrected source at commit `a6ab0af7408f1be4f0a0a75b1a54edb0c0dc4432`, blob `b99b7a18a73121b8d05ffdbd79a8cb99cbcef898`, is undergoing exact pinned compilation. Compilation is not yet asserted here. It proves the full original negative answer by endpoint congruence, not the sharp multiplier formula.
 
 ## Degree-free sharp barrier and strictly positive lifts (Agent25)
 
