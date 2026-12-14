@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact integers and fractions",
+  "alpha_bracket": [
+    2,
+    3
+  ],
+  "beta_bracket": [
+    7,
+    8
+  ],
+  "A_positive_0_to_2_lower": "91/2160",
+  "A_3_upper": "-1/180",
+  "B_7_lower": "499/4800",
+  "B_8_upper": "-7/2160",
+  "A_derivative_q_ge_2_upper": "-1/(18q^2)",
+  "B_derivative_2_to_e2_upper": "-11/20000",
+  "scope": "Arithmetic supplement; continuity, derivative signs, and full classification are analytic proofs."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact integers and fractions",
+  "remainder_third_bound": "89/1920",
+  "unshifted_third_lower": "46853/108000",
+  "translated_loss_upper": "33/80",
+  "result_lower": "1/48",
+  "strict_rational_margin": "53/108000",
+  "scope": "Arithmetic supplement to the analytic all-q,0<s<1 theorem; no Lean claim."
+}
