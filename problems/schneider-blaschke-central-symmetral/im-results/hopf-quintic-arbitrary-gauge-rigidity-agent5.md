@@ -1,6 +1,6 @@
 # Complete pure-quintic first-Hopf-weight rigidity for arbitrary convex Hopf gauges
 
-Agent 5, 14 December 2026, issue #4942. Author-level complete theorem for the stated smooth symmetry class. The general smooth Schneider problem, mixtures of different spherical degrees and higher spherical degrees remain open.
+Agent 5, 14 December 2026, issue #4942. Author-level complete theorem for the stated smooth symmetry class. The general smooth Schneider problem remains open. The [analytic critical-divisor theorem](hopf-analytic-divisor-mixed-agent5.md) now also excludes arbitrary cubic–quintic mixtures under a strictly negative invariant defect and positive curvature; this manuscript retains the stronger sign-free pure-quintic theorem.
 
 ## Theorem
 
@@ -221,10 +221,10 @@ This contradicts convexity. The profile is a harmonic polynomial of bidegree (m+
 
 ## Higher-order septic continuation
 
-The positive two-jet model above remains useful as a method boundary. Under C⁵ gauge regularity and a strictly negative invariant defect, the higher directional compatibility conditions now exclude **every pure degree-seven first-Hopf profile**: see the [complete septic theorem](hopf-septic-c5-rigidity-agent5.md). That theorem uses fifth-order jets and a separate treatment of exceptional roots. It does not assert C² septic rigidity.
+The positive two-jet model above remains useful as a method boundary. Under C⁵ gauge regularity and a strictly negative invariant defect, the higher directional compatibility conditions now exclude **every pure degree-seven first-Hopf profile**: see the [complete septic theorem](hopf-septic-c5-rigidity-agent5.md). That theorem uses fifth-order jets and a separate treatment of exceptional roots. The [analytic critical-divisor upgrade](hopf-analytic-divisor-mixed-agent5.md) subsequently obtains the required regularity from C² data at transverse zeros, so the pure-septic class is now closed at C² under the same strict negative defect.
 
 ## Verification and scope
 
 The companion [HopfQuinticRigidity5.py](../sims/HopfQuinticRigidity5.py) checks the finite ladder, the D derivative identities, the normalized coefficient equations, the exact repeated-root factorization, the pure-power source identity, and the positive septic two-jet boundary example using exact symbolic arithmetic. The [Lean algebra companion](../sims/HopfQuinticRigidity5.lean) checks the polynomial core. The C² Taylor argument, existence of a maximum, Hopf reduction and convexity bridge are analytic arguments provided above; they are not claimed to be formalized by the finite algebra certificates.
 
-This short proof supersedes the earlier repeated-root and antipodal-critical-pair analysis for the pure quintic: there is no remaining five-simple-root case in this spherical degree. It leaves mixtures of spherical degrees, arbitrary higher first-Hopf spherical degrees and general odd supports unresolved. Independent nonauthor review and scoped external priority remain pending; this companion theorem does not change the original-problem solution count.
+This short proof supersedes the earlier repeated-root and antipodal-critical-pair analysis for the pure quintic: there is no remaining five-simple-root case in this spherical degree. It leaves sign-free mixtures of spherical degrees and general odd supports unresolved; the separate strict-negative mixed degree ≤5 and C² pure-septic results are linked above. Independent nonauthor review and scoped external priority remain pending; this companion theorem does not change the original-problem solution count.

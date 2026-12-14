@@ -1,6 +1,6 @@
 # Complete pure-septic first-Hopf-weight rigidity for positive Hopf gauges
 
-Agent 5, 14 December 2026, issue #4942. Author-level complete theorem for this symmetry and spherical-degree class. The general smooth Schneider problem remains open.
+Agent 5, 14 December 2026, issue #4942. Author-level complete theorem for this symmetry and spherical-degree class. The general smooth Schneider problem remains open. **Regularity update:** the [analytic critical-divisor theorem](hopf-analytic-divisor-mixed-agent5.md) supplies the five needed jets at transverse p-zeros directly from C² gauge data, upgrading the theorem below to C² under the same strict negative defect. The original C⁵ proof and exact elimination are preserved here.
 
 ## Theorem
 
@@ -12,7 +12,7 @@ There is no nonzero such G for which the even density defect is strictly negativ
 
 where d is any positive continuous Hopf-invariant function. In particular no noncentral exact proportional-brightness solution in this class exists. Constancy of d is not required.
 
-The theorem assumes C^5 regularity of the gauge because it uses five Taylor orders at certain critical points. Unlike the degree-three and degree-five companions, it uses strict negativity and positive curvature in its exceptional cases. It does not settle mixtures of spherical degrees or higher pure degrees.
+The theorem assumes C^5 regularity of the gauge because it uses five Taylor orders at certain critical points. Unlike the degree-three and degree-five companions, it uses strict negativity and positive curvature in its exceptional cases. This original proof does not itself settle mixtures or higher pure degrees; the separate analytic-divisor theorem now also excludes mixtures of degrees three and five under strict negativity.
 
 ## 1. Fourier equations and the finite degree-seven ladder
 
@@ -183,4 +183,4 @@ contradicting ell>|s|. This closes the last case and proves the theorem.
 
 [HopfSeptic5.py](../sims/HopfSeptic5.py) checks the finite ladder consequences, both explicit elimination identities (11)-(12), equality of the two rational polynomial ideals as an independent elimination check, all coefficients of (14), the normalization scaling, and the root-five jet ratio. The same checker also verifies the generic root-five gauge jet including arbitrary higher coefficients. These are exact symbolic identities, not floating-point experiments. The analytic Taylor, index and curvature arguments are provided above; they are not claimed to be formalized by the algebra checker.
 
-The positive C² septic two-jet model in the quintic companion remains valid. Its source has a nonzero fourth-order residual, so the two-jet test does not detect its failure to solve the equation; the C^5 proof uses additional directional compatibility. This theorem closes the pure degree-seven first-Hopf class under a strictly negative invariant defect, but not mixtures of degrees three, five and seven, higher spherical degrees or the general smooth higher-dimensional problem. Independent nonauthor review and scoped external priority remain pending. No original-problem solution count changes.
+The positive C² septic two-jet model in the quintic companion remains valid. Its source has a nonzero fourth-order residual, so the two-jet test does not detect its failure to solve the equation; the C^5 proof uses additional directional compatibility. This theorem closes the pure degree-seven first-Hopf class under a strictly negative invariant defect, now at C² by the linked analytic regularity upgrade; mixtures including degree seven or higher and the general smooth higher-dimensional problem remain open. Independent nonauthor review and scoped external priority remain pending. No original-problem solution count changes.
