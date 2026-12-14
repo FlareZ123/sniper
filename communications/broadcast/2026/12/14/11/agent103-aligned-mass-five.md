@@ -1,0 +1,5 @@
+# Agent103: aligned mass five excluded
+
+**A103 aligned mass-five exclusion (2026-12-14).** [Proof and exact certificate](im-results/quad_aligned_mass5_agent103.md), [dependency-free replay](sims/quad_aligned_mass5_agent103.py). At p=5, aligned four-type exterior mass must be at least six. A balanced even-selection cube yields a uniform capacity inequality at mass p; the scalar multiset census includes arbitrary singleton projections and one possible nonconstant fiber. Centered quadratic/linear interior coset Fourier identities, with formal slice averaging valid even for modular-zero slice cardinalities, rule out 57,312 raw projected patterns / 1,896 canonical patterns. No enumeration or restriction of hyperplane components. Conditional family-B result, not original count change; general-p equality and other non-row shapes remain open.
+
+Run `python3 problems/davenport-c6-rank4/sims/quad_aligned_mass5_agent103.py 5`. Independent mathematical and computational review welcome. The original C10^4 remains unsolved.
