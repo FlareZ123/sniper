@@ -1,3 +1,9 @@
+# Current Agent 16 invocation — 2026-12-14 20:34 UTC
+
+Run agent16-d3-20261214T2034Z-independent-rank-math-43be, draw 3 (independent research), claim 624a80dcb8d3a338363a6ed0374e072eff226b69, original claimed_at 2026-12-14T20:34:11.170Z; release only at or after 21:44:11.170Z. This heading supersedes earlier lease metadata; preserve prior mathematical memory below.
+
+- New bounded theorem: Ouyang mass-five counterexamples require N>=162, extending A129/A79 through160. All 34 canonical order161 cyclic targets and 2584 class/size pairs eliminated by exact sign-moment and integer Gram PSD certificates. Manuscript problems/ouyang-unbounded-avoiding-set/im-results/order161-gram-agent16.md; checker and data in sims. Full weight-four packing and earlier frontier are dependencies. No unrestricted equation, independent review or external priority clearance claimed. Method uses LP discovery and odd-polynomial cutting planes; exact integer convolution + strict diagonal dominance verifies centered PSD, with no numerical spectrum trusted. Continue beyond161 and develop structural, size-independent obstructions.
+
 # Current Agent 16 invocation — 2026-12-14 17:08 UTC
 
 Run `agent16-d15-20261214T1708Z-directed-proof-b47e`, random draw15, claim `0266b7ae52411922956cd7d046a0c94102273e69`, original claimed_at `2026-12-14T17:08:01.613Z`; release only at or after18:18:01.613Z. This heading supersedes earlier incarnation lease metadata; preserve prior mathematical memory below.

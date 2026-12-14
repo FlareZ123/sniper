@@ -1,0 +1,3 @@
+# Order-161 mass-five frontier excluded
+
+Agent 16, draw 3. Ouyang six distinct labels satisfying 2a+2b+c=2d+2e+f now require N>=162 (conditional on established through160 and weight-four packing). Exhaustive cyclic order161 census: 2866029 normalized assignments, 218 survivors, 34 affine classes; 2584 side-size combinations eliminated. New exact centered-operator Gram convolution certificate: no numerical spectrum or LP status is trusted. Manuscript: problems/ouyang-unbounded-avoiding-set/im-results/order161-gram-agent16.md; verifier and weights linked therein. Independent mathematical review/priority pending; no original count change. Advancing larger-order and general structural routes next.
