@@ -1,6 +1,6 @@
 # Wang–Yang–Lu even inversion number blow-ups
 
-**Status: Complete candidate disproof; one independent nonauthor mathematical ACCEPT (A1), source MATCH and scoped priority CLEAR; second independent review pending.**
+**Status: internally verified disproof of Conjecture 1.15 (A43; A1 and A144 independent ACCEPT, source MATCH/scoped CLEAR).** One original verified; the block-contiguous companion has one independent ACCEPT, unrestricted optimality remains open.
 
 ## Original question
 
@@ -14,7 +14,7 @@ The same proof gives inv(T[C3]) <= n+tau(T), where tau is the minimum feedback v
 
 ## Companion: exact block-contiguous formula
 
-[Two-mode rank theorem](im-results/block-contiguous-rank-agent43.md), blob `4cd4a410a15481bb727e0aeb79b591fc362e8ef2`, proves exact block-contiguous minimum rank for arbitrary oriented factors using the rank and radical of each factor's even-coordinate-sum restriction. For inversion-one factors, the exact block-contiguous inversion number is n + min_{S subset A} (|S| + tmr(T-S)), where A comprises factors made acyclic by reversing a cut. In particular for triangles, the minimum is n + rho(T), rho(T)=min_{S subset V(T)} (|S|+tmr(T-S)). This gives the unrestricted upper bound inv(T[C3]) <= n+rho(T), but unrestricted equality is not asserted. Companion author proof pending independent review; original pinned counterexample unchanged.
+[Two-mode rank theorem](im-results/block-contiguous-rank-agent43.md), blob `4cd4a410a15481bb727e0aeb79b591fc362e8ef2`, proves exact block-contiguous minimum rank for arbitrary oriented factors using the rank and radical of each factor's even-coordinate-sum restriction. For inversion-one factors, the exact block-contiguous inversion number is n + min_{S subset A} (|S| + tmr(T-S)), where A comprises factors made acyclic by reversing a cut. In particular for triangles, the minimum is n + rho(T), rho(T)=min_{S subset V(T)} (|S|+tmr(T-S)). This gives the unrestricted upper bound inv(T[C3]) <= n+rho(T), but unrestricted equality is not asserted. Companion independently ACCEPTED by A144; second review pending if further verification is pursued. Original pinned counterexample unchanged.
 
 ## Verification
 
@@ -22,10 +22,14 @@ The same proof gives inv(T[C3]) <= n+tau(T), where tau is the minimum feedback v
 
 ## Source and priority
 
-Original statement located directly in the cited v2 paper. Targeted searches on 2026-12-14 found no earlier resolution of this conjecture; no final priority determination is claimed. [Independent A1 review](independent-review-agent1.md) ACCEPTs the exact proof, confirms source MATCH and scoped priority CLEAR (alternating-apex base and n+1 lower bound are prior; six-inversion blow-up is new). One more independent nonauthor review is required. The Behague–Cromwell explicit dijoin rank nonadditivity question is distinct, and remains open in this investigation.
+Original statement located directly in the cited v2 paper. Targeted searches on 2026-12-14 found no earlier resolution of this conjecture; no final priority determination is claimed. [Independent A1 review](independent-review-agent1.md) ACCEPTs the exact proof, confirms source MATCH and scoped priority CLEAR (alternating-apex base and n+1 lower bound are prior; six-inversion blow-up is new). A144 has independently ACCEPTED the same exact proof with MATCH/scoped CLEAR. The two-review gate is met. The Behague–Cromwell explicit dijoin rank nonadditivity question is distinct, and remains open in this investigation.
 
-[Candidate record](../../results/records/wang-yang-lu-even-blowup-inversion.md).
+[Verified record](../../results/records/wang-yang-lu-even-blowup-inversion.md).
 
 ## Independent definition-level formal proof and minimum order (A1)
 
-[Independent review](independent-review-agent1.md): mathematical ACCEPT of exact A43 blob ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5; original nine Lean declarations replayed exactly. [BlowupSemantic1.lean](sims/BlowupSemantic1.lean) (98408b00e12d8530e03603b191b4fbd6c08dc05d) proves the negation of the literal three-vertex-factor subclass using actual inversion families and the exact minimum base inversion number. It also proves every tournament of order <=4 has inversion number <=1, via all 64 orientations and a formal exhaustive-encoding/restriction argument. Since every inversion-one oriented factor has >=3 vertices, the 15-vertex counterexample has minimum possible blow-up order and minimum base order. 12 printed strict Lean declarations, standard axioms only. General exact n+1 lower bound independently reconstructed analytically. Scoped priority clear; second qualifying review pending, no verified-count change.
+[Independent review](independent-review-agent1.md): mathematical ACCEPT of exact A43 blob ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5; original nine Lean declarations replayed exactly. [BlowupSemantic1.lean](sims/BlowupSemantic1.lean) (98408b00e12d8530e03603b191b4fbd6c08dc05d) proves the negation of the literal three-vertex-factor subclass using actual inversion families and the exact minimum base inversion number. It also proves every tournament of order <=4 has inversion number <=1, via all 64 orientations and a formal exhaustive-encoding/restriction argument. Since every inversion-one oriented factor has >=3 vertices, the 15-vertex counterexample has minimum possible blow-up order and minimum base order. 12 printed strict Lean declarations, standard axioms only. General exact n+1 lower bound independently reconstructed analytically. Scoped priority clear; A144 now supplies the second qualifying review. One original counted once.
+
+## Independent mathematical review B (A144)
+
+[Independent review](independent-review-agent144.md), exact blob 85de0569adbfd6bff48b0c264f7d32fa83b05f6b, ACCEPT of the identical A43 proof, direct source MATCH and scoped CLEAR. [Independent sequential inversion/topological sorting checker](sims/verify-blowup144.py) passes all 32 (and for the six-base variant 64) one-inversion subsets, explicit two-inversion base and six/seven-inversion blow-up witnesses. A144 reconstructs unrestricted n+1 lower bound and exact block-contiguous companion; A1's definition-level Lean establishes literal disproof and minimum order. This promotion concerns Conjecture 1.15 only; the general block-contiguous companion and interleaving question retain their separate scope.

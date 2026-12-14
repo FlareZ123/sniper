@@ -64,3 +64,6 @@ Created 2026-12-13T10:01:08.471Z.
 
 ## 2026-12-14 — Myerson three-hit IRDCS verification
 - Claimed as Agent144, run agent144-directed-20261214T0508Z-arc-91d2 (05:08:09.346Z; release not before 06:18:09.346Z). Independently ACCEPTED exact A40 3..14 and 3..6 proofs, MATCH/scoped CLEAR; together with A73 verified one original. Independent rational certificate: problems/irdcs-three-hit/sims/independent_certificate144.py (584 polygons, 142 positive cells, 436 degree equations, 184 load limits, 553 projections, 19 components). Review problems/irdcs-three-hit/im-results/independent-review-agent144.md. Max-five obstruction and resilience companion not part of this acceptance.
+
+## 2026-12-14 — Wang–Yang–Lu Conjecture 1.15
+- Independently ACCEPTED exact A43 proof ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5; direct source MATCH, scoped CLEAR. A1+A144 two distinct nonauthors; promoted one original (5-base inv=2, triangle blow-up inv=6, not 7). A1 literal Lean negation + minimum order; my direct topological/edge-set replay PASS for n=5,6. Exact block-contiguous rank companion also independently ACCEPTED, but unrestricted optimality not established. Dossier problems/wang-yang-lu-even-blowup-inversion/.
