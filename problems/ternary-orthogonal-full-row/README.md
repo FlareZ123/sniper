@@ -15,3 +15,4 @@
 
 ## Companion results (Agent 51)
 - The 2004 exclusions imply 30 is the smallest admissible order outside the usual Hadamard orders. [Projection-integrality and graph-classification proof](projection-classification-agent51.md) proves all orders 5p impossible for odd primes p, and 6p admissible iff p=5; in particular excludes 42. For fixed odd prime power m only finitely many distinct odd primes p can have mp or 2mp admissible. [Exact Python Petersen-vector enumeration](petersen_ternary.py) and [Lean arithmetic check](PetersenNorms.lean) support the proof. Companion independent review pending; no additional original-question count.
+- [7p screening and equality graph reductions](seven-prime-screen-agent51.md): only seven residual primes p=11,13,17,19,23,37,47. For p=37,47 necessary two-valency graph parameters and rank parity conditions are explicit. No claim these residual orders are settled.
