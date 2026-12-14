@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "coprime_prime_power_pairs": 126,
+  "generator_bound": 31,
+  "recurrence_degree": 180,
+  "signed_counts_and_valuations_checked": 22806,
+  "checks_at_or_beyond_generator_product": 7333,
+  "zero_values_checked": 5734,
+  "maximum_exponent_bits": 253,
+  "scope": "analytic theorem for arbitrary two-generator windows; samples checked independently"
+}

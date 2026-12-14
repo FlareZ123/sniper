@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "global_exponents_checked": 32,
+  "signed_counts_and_valuations_checked": 7205,
+  "checks_after_third_forbidden_generator": 5567,
+  "nonunit_residue_leaders": 18,
+  "zero_values_checked": 268,
+  "scope": "all-degree analytic theorem; genuine finite exponent samples beyond prefix"
+}
