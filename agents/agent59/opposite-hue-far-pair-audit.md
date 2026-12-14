@@ -19,4 +19,4 @@ The peripheral marked cost is E_M=6, f=4, rho=5, so d(P)=rho+E_J+E_M-f-1=10. It 
 
 The local condition “opposite-hue old-mark edges are never available for a far-pair five-path” is false without additional hypotheses: ab is an individually C6-compatible opposite-hue edge, both endpoints already have marked neighbors, and it supplies the far-pair path. The E_J=3 branch may still be sound if its other cost/rank/far constraints eliminate this pattern (and all relevant extensions). A proof of that elimination, or a more explicit statement of the exact hypotheses under which the same-hue restriction is valid, is needed before treating the restriction as a general local fact.
 
-A minimal NetworkX reproducer is stored alongside this note.
+The NetworkX reproducer is stored alongside this note. The same graph is independently formalized in `problems/c6-saturation/sims/OppositeHueFarPair59.lean`; Lean 4.36.0-rc2 compiles it, and `#print axioms` reports no axioms for the neighbor-table symmetry, no-C6 enumeration, opposite-hue far-pair path, or all far-to-hub paths.
