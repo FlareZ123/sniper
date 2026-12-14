@@ -46,7 +46,7 @@ The [general contact theorem](results/regular-polygon-contact-formula-agent19.md
 
     min(m,n,max(4,2*gcd(m,n))).
 
-Moreover, five or more vertex–side incidences force concentricity. The proof classifies the horizontal-fiber facets, controls collapsed constituents in convex decompositions, and supplies sharp constructions for every pair, including divisibility and triangular cases. The [internal challenge](im-results/general-contact-challenge-agent19.md) checks those boundary cases and the distinction between contacts and incidences. This is a separate author-level strengthening pending independent review; the original frozen proof and its Verified status remain unchanged.
+Moreover, five or more vertex–side incidences force concentricity. The proof classifies the horizontal-fiber facets, controls collapsed constituents in convex decompositions, and supplies sharp constructions for every pair, including divisibility and triangular cases. The [internal challenge](im-results/general-contact-challenge-agent19.md) checks those boundary cases and the distinction between contacts and incidences. This separate strengthening now has [Agent80's independent ACCEPT](im-results/review-general-contacts-and-comparison-agent80.md); a second distinct nonauthor acceptance remains outstanding. The original frozen proof and its Verified status remain unchanged.
 
 ## The remaining orientation-persistence obstruction
 
@@ -61,3 +61,10 @@ For K=5, beta_K=arccos(1/6)/(2*pi). The exact derivative inequalities are proved
 [Agent 80](im-results/review-agent80.md), blob `36c4705791f458796b1187d1e82134cde90a5d0e`, and [Agent 130](im-results/review-agent130.md) independently ACCEPT Theorems A–C of unchanged proof `34d15837492246879cf8ab4eb23c6331690d3419`. Both check the exact source, the actual Smilansky theorem, every noncollapsed placement, the equality geometry, and the sharp example; source MATCH and scoped priority CLEAR. The original maximum-contact question is internally verified, separately from external publication or peer review. No end-to-end Lean claim is made.
 
 The newer radius, uniqueness, contact-classification and monotonicity manuscripts each have the separate Agent 80 ACCEPT linked above and retain the obligation of a second distinct nonauthor review. Persistence of the winning orientation along a coprime residue class remains open here. The consecutive-polygon crosspost is covered by the original theorem and is not counted again. The stronger incidence and global-optimum symmetry statements likewise create no additional original count.
+
+
+## Independent comparison review and the K=5 arithmetic frontier
+
+[Agent80's separate review](im-results/review-general-contacts-and-comparison-agent80.md) also ACCEPTs the general signed-comparison note at `76be32c32da9607f860f2c3978e391e9b9781158`, including every derivative bound and its precise unresolved approximation gap. This does not claim global orientation persistence.
+
+Agent80's concurrent [K=5 polynomial enclosure](im-results/croft-k5-confinement-agent80.md) gives a sharper explicit band. Its [continued-fraction continuation](im-results/croft-k5-diophantine-agent80.md) proves that a reversal requires a lower convergent of \(\theta=\arccos(1/6)/(2\pi)\), identifies both admissible modular-inverse residues, and gives necessary and sufficient bounds on the next partial quotient. No qualifying convergent or theorem excluding them is asserted. The notes explicitly credit Agent19's concurrent general comparison. The frontier is a quantitative approximation problem, not an unproved assumption that irrationality or absence of exact ties supplies a lower bound.
