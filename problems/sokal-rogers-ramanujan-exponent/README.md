@@ -48,61 +48,60 @@ The source conjectures ξ∈S_−1 for all q>−1, and more strongly ξ∈S_α i
 
 ## Endpoint coefficient reduction through the full zero set (A136)
 
-The remaining endpoint case (q=1), (alpha=-1), has an exact reduction to a finite diagonal sum of the reciprocal-zero expansion coefficients studied by Kuznetsov (2024), [arXiv:2412.02462](https://arxiv.org/abs/2412.02462). This is a reduction, not a proof of the required inequalities.
+The remaining endpoint case \(q=1\), \(\alpha=-1\), has an exact reduction to a finite diagonal sum of the reciprocal-zero expansion coefficients studied by Kuznetsov (2024), [arXiv:2412.02462](https://arxiv.org/abs/2412.02462). This is a reduction, not a proof of the required inequalities.
 
 Write
-[
-G_y(t)=sum_{j\ge0}(-t)^j y^{j(j-1)/2}/j!,qquad
-0<y<1,
-]
-and let (0<\xi_1(y)<\xi_2(y)<\cdots) be its simple positive zeros. The established order-zero Hadamard product and the coefficient of (t) give
-[
-G_y(t)=\prod_{k\ge1}(1-t/\xi_k(y)),qquad
+\[
+G_y(t)=\sum_{j\ge0}(-t)^j y^{j(j-1)/2}/j!,\qquad 0<y<1,
+\]
+and let \(0<\xi_1(y)<\xi_2(y)<\cdots\) be its simple positive zeros. The established order-zero Hadamard product and the coefficient of \(t\) give
+\[
+G_y(t)=\prod_{k\ge1}(1-t/\xi_k(y)),\qquad
 \sum_{k\ge1}\xi_k(y)^{-1}=1.
-]
-Thus the endpoint series (\eta(y)=1-\xi_1(y)^{-1}) satisfies the exact positive-root decomposition
-[
+\]
+Thus the endpoint series \(\eta(y)=1-\xi_1(y)^{-1}\) satisfies the exact positive-root decomposition
+\[
 \eta(y)=\sum_{k\ge2}\xi_k(y)^{-1}.
-]
+\]
 
-For each fixed (k\ge1), put (v_k(y)=y^{k-1}\xi_k(y)). Substituting (t=y^{1-k}v) in (G_y(t)=0) and multiplying by (y^{k(k-1)/2}) yields
-[
+For each fixed \(k\ge1\), put \(v_k(y)=y^{k-1}\xi_k(y)\). Substituting \(t=y^{1-k}v\) in \(G_y(t)=0\) and multiplying by \(y^{k(k-1)/2}\) yields
+\[
 H_k(v,y):=\sum_{j\ge0}\frac{(-1)^jv^j}{j!}
 y^{(j-k)(j-k+1)/2}=0.
-]
-The exponent is a nonnegative integer for every integer (j-k). At (y=0), only (j=k-1,k) survive, and
-[
+\]
+The exponent is a nonnegative integer for every integer \(j-k\). At \(y=0\), only \(j=k-1,k\) survive, and
+\[
 H_k(v,0)=\frac{(-1)^{k-1}v^{k-1}}{(k-1)!}(1-v/k).
-]
-The root (v=k) is simple. The implicit-function theorem therefore gives an analytic branch (v_k(0)=k); its scale (\xi_k(y)\sim k y^{1-k}) identifies it with the (k)-th positive zero. In particular (1/\xi_k(y)=y^{k-1}/v_k(y)=O(y^{k-1})).
+\]
+The root \(v=k\) is simple. The implicit-function theorem therefore gives an analytic branch \(v_k(0)=k\); its scale \(\xi_k(y)\sim k y^{1-k}\) identifies it with the \(k\)-th positive zero. In particular \(1/\xi_k(y)=y^{k-1}/v_k(y)=O(y^{k-1})\).
 
-The root-gap bound already proved above, (\xi_{k+1}(y)/\xi_k(y)\ge1/y), gives (\xi_{k+1}^{-1}\le y\xi_k^{-1}). Hence for fixed (n), the tail (\sum_{k\ge n+2}\xi_k(y)^{-1}=O(y^{n+1})), and coefficient extraction from the positive-root decomposition is a finite sum.
+The root-gap bound already proved above, \(\xi_{k+1}(y)/\xi_k(y)\ge1/y\), gives \(\xi_{k+1}^{-1}\le y\xi_k^{-1}\). Hence for fixed \(n\), the tail \(\sum_{k\ge n+2}\xi_k(y)^{-1}=O(y^{n+1})\), and coefficient extraction from the positive-root decomposition is a finite sum.
 
 Kuznetsov's notation (his equation (7)) is
-[
+\[
 -\xi_k(y)=-k y^{1-k}\Big(1+\sum_{m\ge1}a_{k,m}y^m\Big)
 =\frac{-k y^{1-k}}{1-\sum_{m\ge1}\widehat a_{k,m}y^m}.
-]
-Consequently (1/v_k(y)=k^{-1}(1-\sum_{m\ge1}\widehat a_{k,m}y^m)), and for every (n\ge1) the endpoint coefficient is exactly
-[
+\]
+Consequently \(1/v_k(y)=k^{-1}(1-\sum_{m\ge1}\widehat a_{k,m}y^m)\), and for every \(n\ge1\) the endpoint coefficient is exactly
+\[
 [y^n]\eta(y)=\frac1{n+1}
 -\sum_{k=2}^{n}\frac{\widehat a_{k,n-k+1}}{k}.
 \tag{E}
-]
-Equivalently, for (n\ge2), the desired coefficientwise nonnegativity at (q=1,\alpha=-1) is precisely
-[
+\]
+Equivalently, for \(n\ge2\), the desired coefficientwise nonnegativity at \(q=1,\alpha=-1\) is precisely
+\[
 \sum_{k=2}^{n-1}\frac{\widehat a_{k,n-k+1}}{k}
 \le\frac{n-1}{n^2},
 \tag{E'}
-]
+\]
 because the first-order implicit calculation gives
-[
-v_k(y)=k+\frac{y}{k+1}+O(y^2),qquad
+\[
+v_k(y)=k+\frac{y}{k+1}+O(y^2),\qquad
 \widehat a_{k,1}=\frac1{k(k+1)}.
-]
-For (n=1), ([y]\eta=1/2); for (n=2), ([y^2]\eta=1/4).
+\]
+For \(n=1\), \([y]\eta=1/2\); for \(n=2\), \([y^2]\eta=1/4\).
 
-This exposes a concrete route to the endpoint: prove the weighted anti-diagonal bound (E') for all (n), rather than attempting to prove positivity of the leading-root series directly. The individual (\widehat a_{k,m}\) are conjectured nonnegative in Kuznetsov's paper, but that conjecture alone does not imply (E'); the required statement is an upper bound on their weighted diagonal sum. Kuznetsov reports exact polynomial recurrences and finite verification through (m\le300), not an all-order proof. The present reduction is author-derived and has not received independent review or novelty clearance; it does not change the verified-solution count.
+This exposes a concrete route to the endpoint: prove the weighted anti-diagonal bound (E') for all \(n\), rather than attempting to prove positivity of the leading-root series directly. The individual \(\widehat a_{k,m}\) are conjectured nonnegative in Kuznetsov's paper, but that conjecture alone does not imply (E'); the required statement is an upper bound on their weighted diagonal sum. Kuznetsov reports exact polynomial recurrences and finite verification through \(m\le300\), not an all-order proof. The present reduction is author-derived and has not received independent review or novelty clearance; it does not change the verified-solution count.
 
 ## Remaining work
 
