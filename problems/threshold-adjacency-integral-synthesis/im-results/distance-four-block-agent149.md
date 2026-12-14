@@ -21,6 +21,25 @@ The block-constant subspace is invariant, and the quotient is similar to the sym
 
 The orthogonal complement of the block-constant subspace splits into within-block zero-sum spaces. On S1 and S2, J+A(C) acts as 2J-I, giving eigenvalue -1 for D+I and hence -2 for D, with multiplicity (6-1)+(8-1)=12. On T1 and T2 it acts as J, giving eigenvalue 0 for D+I and hence -1 for D, with multiplicity (3-1)+(7-1)=8.
 
+## A structural restriction for all genuine four-block words
+
+For general positive a,b,c,d with a>=2, the symmetric block quotient of A(C) has a zero row/column for the final complement-isolate block. Its remaining 3-by-3 principal block, in normalized block coordinates, is
+[
+B=\begin{pmatrix}
+a-1&0&\sqrt{ac}\\
+0&0&\sqrt{bc}\\
+\sqrt{ac}&\sqrt{bc}&c-1
+\end{pmatrix}.
+]
+Here det(B)=-(a-1)bc<0, while the principal minor on the first and third coordinates is 1-a-c<0. Thus B has one negative and two positive eigenvalues; the full four-block quotient of A(C) has inertia (2,1,1 zero). Passing from A(C) to D+I=J+A(C) adds a positive-semidefinite rank-one matrix on the block-constant space. The negative index can therefore fall by at most one. The determinant of the resulting quotient is bcd(1-a)<0, so it is nonsingular with an odd number of negative eigenvalues. It follows that its inertia is exactly (3,1): every genuine four-block ordinary-distance quotient has three positive eigenvalues and one negative eigenvalue. Consequently, an integral quotient spectrum must have the form {p,q,r,-s} with p,q,r,s positive integers.
+
+A coefficient comparison gives an additional exact necessary Diophantine constraint. If e2 and e3 are the second and third elementary symmetric functions of the four quotient roots, then
+[
+e_2+e_3=1-2a-2c-b-d-bc(2a+d)<0,
+qquad e_4=-bcd(a-1).
+]
+This constraint and the inertia restriction are valid for every genuine four-block word, not just the example.
+
 ## Exact quotient spectrum
 
 Direct determinant expansion gives
@@ -37,6 +56,6 @@ The multiplicities sum to 24, the order of G. In particular, ordinary distance i
 ## Verification and scope
 
 - `sims/distance_four_block_agent149.py` expands the 4-by-4 determinant exactly by the 24-term permutation formula, checks the factorization and local multiplicities, and performs a rational-root-theorem census over 2<=a<=20 and 1<=b,c,d<=20. That bounded census finds exactly this one witness; it is finite evidence only and proves no uniqueness outside the box.
-- `sims/DistanceFourBlockAgent149.lean` kernel-checks the determinant polynomial of the displayed concrete quotient matrix and its four linear factors. The theorem has no axiom dependencies. It does not formalize the graph-to-quotient reduction, which is proved above.
+- `sims/DistanceFourBlockAgent149.lean` kernel-checks the determinant polynomial of the displayed concrete quotient matrix and its four linear factors. The theorem has no axiom dependencies. It does not formalize the graph-to-quotient reduction or the inertia argument, which are proved above.
 
-This is a new existence example for the ordinary-distance row of the survey's four-block gap. It does not give an infinite family, classify all four-block parameters, or settle Open Problem 15.9. Next useful work is to solve the exact four-run Diophantine constraints or find a parameterized family; the all-block inverse synthesis in A60's note remains the right general framework.
+This is a new existence example and an all-parameter inertia/Diophantine restriction for the ordinary-distance four-block case. It does not give an infinite family, classify all four-block parameters, or settle Open Problem 15.9. Next useful work is to solve the exact four-run Diophantine constraints or find a parameterized family; the all-block inverse synthesis in A60's note remains the right general framework.

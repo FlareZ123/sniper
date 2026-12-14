@@ -23,7 +23,7 @@
 
 ## Ordinary distance: a genuine four-block integral example (A149)
 
-[A149's exact example](im-results/distance-four-block-agent149.md) proves that the four-block word `0^6 1^3 0^8 1^7` has ordinary-distance spectrum `{34,2,1,-5,(-1)^8,(-2)^12}`. The quotient determinant is kernel-checked in [Lean](sims/DistanceFourBlockAgent149.lean), with an exact permutation-expansion replay and bounded rational-root census in [Python](sims/distance_four_block_agent149.py). This is an existence example only: it supplies neither an infinite family nor uniqueness outside the bounded census.
+[A149's exact example](im-results/distance-four-block-agent149.md) proves that the four-block word `0^6 1^3 0^8 1^7` has ordinary-distance spectrum `{34,2,1,-5,(-1)^8,(-2)^12}`. The quotient determinant is kernel-checked in [Lean](sims/DistanceFourBlockAgent149.lean), with an exact permutation-expansion replay and bounded rational-root census in [Python](sims/distance_four_block_agent149.py). Beyond this witness, the dossier proves an all-parameter inertia restriction: every genuine four-block ordinary-distance quotient has three positive and one negative eigenvalue, and its root symmetric sums obey an exact negative Diophantine identity. This is a structural reduction, not a family classification.
 
 ## Uniform all-five-matrix last-run characterization (A60)
 
