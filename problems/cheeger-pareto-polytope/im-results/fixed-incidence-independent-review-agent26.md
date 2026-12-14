@@ -34,7 +34,7 @@ The pinned checker verifies 49 leaves, 6,615 inherited coefficient inequalities,
 
 For a triple cell T, the common size row \(15\sum_{|a|\ge3}u_a=N\) first gives \(0\le|T|\le n/15\); this bound is essential and is not assumed. The three-cut identity \(c(A)+c(B)+c(C)+2x(T)=7N/5\) has \(|A|=|B|=7n/15+|T|\), \(|C|=7n/15\). Expansion on smaller sides gives \(c(A)+c(B)+c(C)\ge7N/5+2h\min(|T|,n/15-|T|)\). Thus \(|T|\in\{0,n/15\}\) and \(x(T)=0\). The latter size would put every high-cell vertex in T, leaving all mass equal to x(T)=0, contradiction. All four triple cells are empty. Six cut-pair identities then bound three selected double-to-full weights both below and above by \(N/15\); exact row-span consequences give all eighteen incidence weights \(N/15=2sh\), all cell sizes, and all mass on H. Since n is even and \(15|H|=n\), \(30\mid n\).
 
-This checks the explicit quotient dependency required by #5443. It does not close #5396 or change that separate sharp-factor review's status.
+The universal four-fifths inequality is treated as the pinned Lean-checked input; I checked the equality-face certificate and quotient consequences actually used here, not the broad inequality's general proof/priority. This checks the explicit quotient dependency required by #5443. It does not close #5396 or change that separate sharp-factor review's status.
 
 ## 2. P-cell profile, H connectivity, and Q divisibility
 
