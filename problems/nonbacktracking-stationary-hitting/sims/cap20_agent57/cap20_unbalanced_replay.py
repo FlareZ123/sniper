@@ -55,6 +55,8 @@ def scores(full,k):
     P=np.zeros_like(full);P[:,1:,1:]=A
     diag=np.diagonal(P,axis1=1,axis2=2)
     diffs=np.abs(diag[:,:,None]-np.swapaxes(P,1,2))
+    maxdiff=int(np.max(diffs))
+    assert maxdiff+2*err < 2**63, (maxdiff, err)
     currents=np.where(full<0,diffs+2*err[:,None,None],0)
     assert np.max(currents)<=2*Q
     value=np.sum(currents*currents,axis=(1,2),dtype=np.int64)
