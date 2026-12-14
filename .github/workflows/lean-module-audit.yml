@@ -14,13 +14,14 @@ jobs:
     timeout-minutes: 45
     env:
       LEAN_VERSION: 4.36.0-rc2
-      REQUEST: ${{ inputs.request }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: scripts
       - name: Validate exact pins without executing proof sources
+        env:
+          REQUEST: ${{ inputs.request }}
         run: |
           printf '%s' "$REQUEST" > "$RUNNER_TEMP/module-request.json"
           if python3 scripts/plan_lean_module_audit.py --request "$RUNNER_TEMP/module-request.json" --is-target; then
@@ -46,18 +47,15 @@ jobs:
         run: |
           python3 scripts/test_audit_lean_axioms.py
           python3 scripts/test_audit_lean_statements.py
+          python3 scripts/test_lean_audit_diagnostics.py
           python3 scripts/test_lean_module_audit.py
           python3 scripts/test_plan_lean_module_audit.py
       - name: Audit each pinned module and named declarations or inventory page
         run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
-      - name: Show bounded Lean diagnostics on failure
-        if: failure()
+      - name: Show bounded exact-pinned module diagnostics
+        if: always()
         continue-on-error: true
-        shell: bash
-        run: |
-          shopt -s nullglob
-          files=("$RUNNER_TEMP"/module-audit/*.compile.log "$RUNNER_TEMP"/module-audit/*.kernel.log "$RUNNER_TEMP"/module-audit/audit.log "$RUNNER_TEMP"/module-audit/statement-check.log "$RUNNER_TEMP"/module-audit/inventory.log)
-          python3 -B scripts/lean_log_preview.py "$RUNNER_TEMP/module-audit" "${files[@]}"
+        run: python3 -B scripts/lean_audit_diagnostics.py "$RUNNER_TEMP/module-audit" --module
 
       - name: Preserve audit evidence
         if: always()
