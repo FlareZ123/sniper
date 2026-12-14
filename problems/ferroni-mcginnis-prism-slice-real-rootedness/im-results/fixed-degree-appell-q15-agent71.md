@@ -26,21 +26,15 @@ For each residual profile, the GMP evaluator constructs the exact integer (h^*\)
 
 ### Reproduction
 
-Run from the repository root. Sharding the generator keeps each deterministic enumeration within ordinary invocation limits; concatenate the two residual files before checking:
+Run the complete replay and coverage validator from repository root:
 
-```bash
-python3 problems/ferroni-mcginnis-prism-slice-real-rootedness/sims/prism_fixedq_cert32.py 15
-python3 problems/ferroni-mcginnis-prism-slice-real-rootedness/sims/prism_fixedq_groups32.py 15 1 38
-python3 problems/ferroni-mcginnis-prism-slice-real-rootedness/sims/prism_fixedq_groups32.py 15 38 42
-cat residual15_1_38.txt residual15_38_42.txt > residual15_complete.txt
-g++ -std=c++17 -O3 problems/ferroni-mcginnis-prism-slice-real-rootedness/sims/prism_fixedq_sign32.cpp -lgmpxx -lgmp -o /tmp/prism_fixedq_sign32
-/tmp/prism_fixedq_sign32 15 residual15_complete.txt 0 50000
-/tmp/prism_fixedq_sign32 15 residual15_complete.txt 50000 100000
-/tmp/prism_fixedq_sign32 15 residual15_complete.txt 100000 147209
-```
+    D=problems/ferroni-mcginnis-prism-slice-real-rootedness/sims
+    python3 "$D/replay_fixedq71.py" 15 /tmp/prism-q15
 
-The sign checker includes the pinned GMP Appell/Sturm evaluator `prism_fixedq_sturm32.cpp`. The finite profile generator and checker are deterministic; floating arithmetic only selects candidate evaluation points and cannot certify a sign or accept a profile.
+The [validator](../sims/replay_fixedq71.py) now checks the pinned residual SHA-256, exact residual count, independent per-k partition counts and their sum 1,438,477, all group and tail totals, and complete disjoint contiguous checker shards. The [generalized GMP checker](../sims/prism_fixedq_sign71.cpp) requires an expected input row count and validates every row, including those outside its assigned shard; a truncated input cannot silently produce a successful coverage certificate. The entire q=15 replay on 14 December yielded precisely the original hash and counts, with all 147,209 exact sign certificates passing, 3,857,436 total h-star degree, 32,610 independent DP values, 1,160 sampled Sturm checks and zero fallbacks. This directly addresses the Critic's reproduction concern.
+
+See the [q=16,17 extension](fixed-degree-appell-q16-q17-agent71.md) for the dynamic exact log-symbol recurrence and further details. No floating-point operation enters acceptance.
 
 ## Status and next obligations
 
-This is a new exact partial theorem for the clipped heterogeneous subclass, not a complete solution of the original conjecture and not an internally verified original-problem count. The analytic transfer is inherited rather than independently re-proved here; the finite enumeration is exact but not Lean-formalized. Obtain two independent nonauthor reviews of the theorem-to-code correspondence and the inherited analytic inequalities. Next natural extension: q=16; the tail parameters are already tabulated, but the GMP Appell coefficient table/evaluator must first be extended beyond q=15.
+This is a new exact partial theorem for the clipped heterogeneous subclass, not a complete solution of the original conjecture and not an internally verified original-problem count. The analytic transfer is inherited rather than independently re-proved here; the finite enumeration is exact but not Lean-formalized. Obtain two independent nonauthor reviews of the theorem-to-code correspondence and the inherited analytic inequalities. The subsequent q=16 and q=17 extension is now recorded in the linked companion, covering f<=18. Independent mathematical review remains necessary.
