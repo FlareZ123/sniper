@@ -104,3 +104,40 @@ With the completion-spectrum identity E binom(D,r)=binom(m,r) E_nu q_r this beco
 Unlike the previous graph-code leading-order layer bound, the finite agreement extremum and its equality cases are exact over all sampled tournaments in this range. The odd-r extremum is transitive, the even-r extremum carousel. The direct inverse additionally controls *nearly* saturated agreement counts: if E X_j(A,g)>=(1-eta)B in a random pooled host (with any target, possibly host-dependent), the elementary bound X_j<=B+4b implies that, with probability at least 1-sqrt(eta+4j/n), X_j>=(1-sqrt(eta+4j/n))B, by applying Markov to its deficit from B+4b. Whenever sqrt(eta+4j/n)+4j/n<=10^-3, the exact ordered-decoder conclusion applies to all these hosts, with delta<=2n[sqrt(eta+4j/n)+4j/n]/j+1.
 
 This is a deterministic inverse to the near-sharp collision count. It does NOT show that a divergent optimizing sequence must saturate the count, nor does it bound the large-r part of E 2^D. The central open problem still requires that step or a different rare-completion/full-order-energy argument. No original-solution count. External priority and independent review remain pending; proofs in prose, not kernel-certified end-to-end.
+
+## 6. Success-conditioned support-hitting obstruction and mixed-layer exclusion
+
+This is an additional exact consequence that does not assume near-saturation, optimizing weights, or the sparse inverse. It explains a strong incompatibility of the odd-half-size exterior layer with actual successful near-full hosts.
+
+Let T be an n-vertex tournament, B a successful m-subset with odd m=n-l and m>2j. Its common incoming parity is c_m=(m-1)/2 mod 2. Let g be any fixed exterior target whose restriction to B is a constant t DIFFERENT from j mod 2. Then EVERY exterior support S counted by X_j(A,g) intersects D=V minus B.
+
+Proof: if S were contained in B, every vertex y of the odd nonempty set B minus S would have incoming parity c_m+t there, because exactly the incoming parity g_y=t is removed. But the common required parity on that set is c_(m-2j)=c_m+j. This is a contradiction. In particular with g=0 and j odd, S must hit the omitted set of EVERY successful m-subset. More generally, if m>2j but g is not constant on B, the necessary parity identity for an exterior support S contained in B is sum_{y in B minus S}g_y=j mod 2, by summing the induced degree equations.
+
+There are two quantitative consequences. In the following, F_l(T) denotes the number of successful m-subsets of T, and b=j binom(n,j)/n=binom(n-1,j-1).
+
+**(i) Suppression by a single success.** Whenever such a successful B exists,
+
+    X_j(A,g) <= 2l binom(n-2,j-1)+2 sum_{a<j} binom(n-1,a).        (19)
+
+In fact choose the two disjoint information sets of C of size n-1 used in Section 2. At most the second term in (19) actual words are unbalanced (one of the two projections has weight below j). Every balanced word has exactly j slots selected in each information set and no leftover slot selected. Since its actual support meets D, at least one of the at most 2l slots belonging to D is selected in one of the two information sets. Injectivity of projection onto that information set bounds the number for each specified slot by binom(n-2,j-1). A union bound proves (19); no independence of the two projections is assumed. When j<=n/4, the lower binomial sum is at most 2b by its geometric downward ratio, so
+
+    X_j(A,g) <= (2l+4)b.
+
+For l=0 the parity obstruction itself gives exactly zero. In particular for fixed l and odd j, on ANY host containing a successful m-subset, the normalized exterior-zero layer X_j(A,0)/binom(n,j) is O_l,j(1/n), not merely separated from one by a constant.
+
+**(ii) The mixed-layer dichotomy.** For g=0 and odd j, if X_j(A,0)>0, fix one exterior support S. Every successful m-subset's deletion set meets S. Therefore
+
+    F_l(T) <= 2j M_(l-1)(n-1),                                     (20)
+
+where M is the maximum successful deletion count in the indicated smaller host (if l=0, X_j=0 whenever F_0>0). Indeed for each v in S, the number of deletions containing v is at most M_(l-1)(n-1), and the union of those 2j stars covers all deletions. More generally (20) holds with any collection of successful subsets on which g is constant with the incompatible value. Equivalently, if the deletion family has hitting number >2j, no such exterior support exists. In particular 2j+1 pairwise disjoint successful deletions imply this conclusion.
+
+For l=2h even, whenever the exact odd-margin (2h-1) count of the [near-full theorem](near-full-parity-extremizers-agent10.md) applies at n-1 (including h=1 by the universal two-deletion bound), (20) is the explicit dichotomy
+
+    X_j(A,0)>0  =>  F_(2h)(T) <= 4j binom(n-h-1,h-1)
+                              = (4 j h/n) L(n,n-2h).
+
+Here L is the exact carousel maximum; the final equality uses L=n/(n-h) binom(n-h,h). Thus if n is in the square-root range and jh=o(n), any constant-fraction near-maximal even deletion layer eliminates the ENTIRE odd-half-size exterior-zero layer. This is stronger than merely knowing the two exact extremizers are different; it holds with no proximity or structural assumptions on T.
+
+**(iii) Consequence for the Palm law of actual successful samples.** Draw a successful m-sample from any kernel's actual conditional law and add l independent fresh iid labels, with their ordinary arcs; forget the marked ordering if desired. Conditional on the full pooled host, choose a uniform independent 2j-subset of its n vertices. For odd j and m>2j, its probability of zero exterior parity is at most the right side of (19) divided by binom(n,2j). In particular this is O_l,j(n^(-j-1)) for fixed l,j, one power of n smaller than the sharp unconditioned exterior-layer probability of order n^(-j). This is an exact success-conditioned collision suppression, including stochastic kernels through their realized pooled tournaments.
+
+The independence of the chosen support in (iii) is essential. The union of two actual completion blocks is selected dependently on the marked first successful sample and the proposals, so (iii) cannot simply be substituted into the anchored agreement bound to gain another factor n^-1 in E_nu q_j. The support-hitting and mixed-layer facts do narrow what the sharp unconditioned agreement moments can describe: for odd j their near-extremal pooled hosts do not carry even one successful near-full sample, and high successful even-deletion layers and nonzero odd exterior layers are mutually exclusive. Turning this obstruction into a bound for the full dependent completion spectrum remains open.
