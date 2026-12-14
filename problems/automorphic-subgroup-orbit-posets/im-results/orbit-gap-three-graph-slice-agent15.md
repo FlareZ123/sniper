@@ -1,87 +1,78 @@
-# Gap-three graph slice: exact orbit classification
+# Gap-three full-projection graph family: Smith-normal-form classification
 
-**Status:** complete classification of an Aut(G)-invariant family of graph subgroups; not yet a classification of all of AutCl(G).
+**Status:** exact classification of the automorphism orbits represented by full-projection graph subgroups; not a classification of all of AutCl(G).
 
-Let p be prime, b>=2, R_n=Z/p^n Z, and
+Let p be prime, b>=1, R_n=Z/p^n Z, and
 \[
 G=X\oplus Y,\qquad X=R_{b+3}^{\,r},\quad Y=R_b^{\,s}.
 \]
-Identify p^3X with R_b^r by x |-> p^3x. For each matrix F in p Mat_{s x r}(R_b), define the graph subgroup
+Identify p^3X with R_b^r by x |-> p^3x. For each F in Mat_{s x r}(R_b), define
 \[
 H_F=\{(p^3x,Fx):x\in R_b^r\}\le G.
 \]
-Every H_F has order p^{br} and type (b^r).
+Every H_F has order p^{br} and type (b^r). Put m=min(r,s) and ell=min(b,3).
 
 ## Theorem
 
-The family S={H_F:F in p Mat_{s x r}(R_b)} is invariant under Aut(G). Its Aut(G)-orbits are classified as follows.
+For any F,F' in Mat_{s x r}(R_b), the graph subgroups H_F and H_{F'} are Aut(G)-equivalent if and only if their reductions modulo p^ell have the same Smith normal form over R_ell.
 
-- If b=2, the orbit invariant is k=rank(A), where F=pA and A is over F_p. There are m+1 orbits, where m=min(r,s).
-- If b>=3, write F=pA+p^2B modulo p^3, with A,B over F_p. The complete orbit invariant is the pair (k,t), where
-  \[
-  k=\operatorname{rank}(A),\qquad
-  t=\operatorname{rank}(\bar B:\ker A\longrightarrow\operatorname{coker} A).
-  \]
-  Here \bar B is induced by B after restricting to ker(A) and quotienting by im(A). There are
-  \[
-  \sum_{k=0}^{m}(m-k+1)=\frac{(m+1)(m+2)}2
-  \]
-  orbits.
-
-All these orbit counts are independent of p. Since all H_F have the same order, distinct classes in this family are pairwise incomparable in AutCl(G). Consequently
+Consequently, the number of distinct Aut(G)-orbits represented by these graph subgroups is
 \[
-\operatorname{width}(\operatorname{AutCl}(G))\ge
-\begin{cases}
-m+1,&b=2,\\
-(m+1)(m+2)/2,&b\ge3.
-\end{cases}
+\binom{m+\ell}{\ell}.
 \]
+All representatives have the same order, so these orbit classes form an antichain in AutCl(G). In particular,
+\[
+\operatorname{width}(\operatorname{AutCl}(G))\ge \binom{\min(r,s)+\min(b,3)}{\min(b,3)}.
+\]
+The bound and the graph-orbit count are independent of p.
 
 ## Proof
 
-An endomorphism of G has block form
+Every endomorphism of G has block form
 \[
 \phi(x,y)=(Ux+p^3Vy,\;Wx+Dy),
 \]
-where U and D are square blocks over the corresponding cyclic rings, W is arbitrary, and V is arbitrary over R_b. It is an automorphism exactly when U mod p and D mod p are invertible. Applying it to a graph gives
-\[
-\phi(H_F)=H_{F'},\qquad
-F'=(p^3W+DF)(U+VF)^{-1}.
-\]
-Because F is divisible by p, U+VF is invertible, and F' is again divisible by p. This proves that S is Aut(G)-invariant.
+where U and D are square blocks over their respective cyclic rings, and V,W are arbitrary compatible blocks. It is an automorphism exactly when U mod p and D mod p are invertible.
 
-For b=2, write F=pA. Modulo p^2 the transformation law reduces to
+Applying phi to a graph gives
 \[
-A'=D_0 A U_0^{-1},
+\phi(H_F)=H_{\widehat F},\qquad
+\widehat F=(p^3W+DF)(U+VF)^{-1},
 \]
-so rank(A) is invariant and complete under ordinary left-right matrix equivalence.
+provided the image is again a full-projection graph. If phi(H_F)=H_{F'}, then the high projection of the image is p^3(U+VF)R_b^r=p^3R_b^r. Since p^3:R_b^r->p^3X is an isomorphism, Q=U+VF is surjective, hence invertible over R_b. Therefore
+\[
+F'\equiv D F Q^{-1}\pmod {p^\ell},
+\]
+because p^3W vanishes modulo p^ell. Thus F and F' have the same Smith normal form over R_ell.
 
-Now suppose b>=3. Terms of F divisible by p^3 can be removed using W, so write F=pA+p^2B modulo p^3. Write
+Conversely, suppose F and F' have the same Smith normal form modulo p^ell. Then there are invertible matrices D_0,Q_0 over R_ell such that
 \[
-U=U_0+pU_1,\qquad D=D_0+pD_1,\qquad V=V_0
+F'\equiv D_0FQ_0^{-1}\pmod {p^\ell}.
 \]
-to the required precision. Expanding the inverse modulo p^2 gives
+Lift D_0,Q_0 to invertible matrices D,Q over R_b. If b<3, then ell=b and the congruence is equality in R_b, so choose W=0. If b>=3, the difference F'-DFQ^{-1} is divisible by p^3; choose W=(F'-DFQ^{-1})/p^3. The block lower-triangular automorphism
 \[
-A'=D_0AU_0^{-1},
+\phi(x,y)=(Qx,\;Wx+Dy)
 \]
-\[
-B'=D_0BU_0^{-1}
-+D_1AU_0^{-1}
--D_0AU_0^{-1}U_1U_0^{-1}
--D_0AU_0^{-1}V_0AU_0^{-1}.
-\]
-The last three terms vanish after restricting to ker(A') and passing to coker(A'). Thus the induced map \bar B:ker(A)->coker(A) changes only by invertible maps on its source and target. Both k and t are invariants.
+then sends H_F exactly to H_{F'}. This proves the equivalence criterion.
 
-For completeness, reduce A by left-right equivalence to
+Over R_ell, a rectangular matrix has Smith diagonal entries p^{e_1},...,p^{e_m}, where
 \[
-J=\begin{pmatrix}I_k&0\\0&0\end{pmatrix}.
+0\le e_1\le\cdots\le e_m\le\ell,
 \]
-Partition B into four blocks conforming to J. The arbitrary first p-adic digits D_1 and U_1 add terms of the form XJ and JY to B. These allow the top k rows and first k columns of B to be cleared. The remaining bottom-right block is precisely the matrix of \bar B. The stabilizer of J acts on this block by independent invertible row and column operations, so it is classified exactly by its rank t. This also proves sufficiency: two pairs (A,B) with the same (k,t) are related by an automorphism of G. The possible t are 0,...,min(r-k,s-k)=m-k, giving the stated count.
+and e_i=ell denotes a zero entry. The number of such nondecreasing sequences is the number of multisets of size m from ell+1 choices, namely binom(m+ell,ell). This proves the orbit count.
 
-Finally, every H_F has order p^{br}. If [H_F] <= [H_{F'}], an automorphism sends H_F into H_{F'}; equality of finite orders forces equality of the image with H_{F'}, hence the two orbit classes coincide. The distinct classes therefore form an antichain, proving the width bound. QED.
+Finally, all H_F have order p^{br}. If one orbit class represented by H_F lies below another represented by H_F', an automorphism maps H_F into H_F'; equal finite orders force equality, so the classes coincide. The distinct classes therefore form an antichain. QED.
+
+## Divisible-by-p subfamily
+
+The subfamily with F divisible by p is Aut(G)-invariant. Its Smith exponents satisfy e_i>=1, so its orbit count is
+\[
+\binom{m+\ell-1}{\ell-1}.
+\]
+For b=2 this is m+1; for b>=3 it is (m+1)(m+2)/2. This recovers the two-layer rank classification: for b>=3, the invariants are rank(A) and the rank of the map ker(A)->coker(A) induced by B when F=pA+p^2B mod p^3.
 
 ## Scope and next obligation
 
-This classifies only graph subgroups with full high projection p^3X and graph map divisible by p. It does not show that this slice is order-theoretically definable, does not determine the full width, and does not settle whether the entire gap-three orbit poset depends on p. The next step is to incorporate pure low subgroups and non-full high projections, then determine whether the resulting filtered matrix data still has a finite field-independent normal form.
+The full graph family need not itself be invariant under every automorphism when F mod p is nonzero; the theorem classifies equivalence between graph representatives, which is sufficient to count the distinct orbit classes they represent. The divisible-by-p subfamily is invariant. Neither result classifies subgroups with non-full high projection or nontrivial intersection with the low direct summand. The next step is to incorporate those cases and determine whether the whole gap-three orbit poset has a field-independent normal form.
 
-A small exact congruence-solver check for r=s=2, p=2,3 confirms pairwise inequivalence of the canonical representatives; the proof above is symbolic and does not depend on those computations. No Lean formalization is claimed for the matrix normal-form argument.
+A small exact congruence-solver check for r=s=2, b=2,3 and p=2,3 agrees with the Smith-normal-form counts. The proof is symbolic and does not depend on these computations. No Lean formalization is claimed for the block-matrix argument.
