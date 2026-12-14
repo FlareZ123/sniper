@@ -24,71 +24,63 @@ The proved bounds imply \(1/2\leq\alpha_d\leq1\). The first alternative in the q
 
 ## Known evidence
 
-- Zhao–Li Theorem 1.1 proves that the set counted above is nonempty for every admissible configuration, so the antipodal pair of a good signing gives the elementary lower bound $p_d(n)\geq2^{1-n}$.
-- The planar Sorkin construction gives, for odd $m$, a planar unit-vector family with exactly $2^{-(m-1)/2}$ of its signings in the closed unit disk (Hollom–Sorkin, arXiv:2510.05044; the construction is also discussed in Hollom–Portier–Souza, arXiv:2503.24202, §1).
-- **Exact orthogonal-padding consequence.** Given admissible $n$ and fixed $d\geq3$, put $m=n-d+2$. Then $m$ is odd. For $n\geq d-1$, take the planar $m$-vector Sorkin family in $\mathbb R^2$ and append $d-2$ mutually orthogonal unit vectors $e_3,\ldots,e_d$. For every signing, the squared norm is the planar squared norm plus exactly $d-2$. Therefore the resulting signing is counted at radius $\sqrt{d-1}$ exactly when its planar part has norm at most $1$, and
-  $$
-  p_d(n)\leq 2^{-(m-1)/2}=2^{-(n-d+1)/2}
-  =2^{(d-1)/2}2^{-n/2}.
-  $$
-  This supplies an explicit admissible-length upper bound, not merely an unspecified $C_d$.
-- **Source correction:** Hollom–Portier–Souza Theorem 1.8 in arXiv:2503.24202 gives the polynomial estimate $C_dn^{-(d+1)/2}$. The stronger $O_d(2^{-n/2})$ estimate is stated in the paragraph immediately following that theorem as the higher-dimensional extension of Sorkin's construction; it is not Theorem 1.8 itself. Hollom–Sorkin arXiv:2510.05044v2, §6, explicitly obtains the high-dimensional construction by placing Theorem 1.4 in a coordinate plane and adjoining $e_3,\ldots,e_d$; Zhao–Li §1, immediately after posing the faster-exponential question, records the same $2^{-n/2+O_d(1)}$ bound. The previous citation to “Hollom–Sorkin, arXiv:2510.05044v2, Theorem 1.8” conflated these sources and is withdrawn.
-- Zhao–Li §1.3 explicitly asks whether some choice of vectors can make the probability decay at a faster exponential rate. This is direct dated evidence that the higher-dimensional exponent question was open in the 30 November 2026 preprint. A scan of public literature through 14 December 2026 found no credible resolution for fixed $d\geq3$; this status should be revisited before claiming novelty.
-
-- **Rank-deficiency reduction (derived from Beck's theorem).** Let $V=(v_i)_{i=1}^n$ have span dimension $r<d$. In orthonormal coordinates on $\operatorname{span}(V)$, the vectors are unit vectors in $\mathbb R^r$. Beck's reverse Littlewood–Offord theorem (Hollom–Portier–Souza, arXiv:2503.24202, Theorem 1.2) gives a constant $b_r>0$ with
-  $
+- Zhao–Li Theorem 1.1 proves that the set counted above is nonempty for every admissible configuration, so the antipodal pair of a good signing gives the elementary lower bound \(p_d(n)\geq2^{1-n}\).
+- **Exact planar result (new literature, 8 December 2026).** Mulong Li, *The exact planar reverse Littlewood–Offord probability at radius one*, arXiv:2612.00796v1, Theorem 1.1, proves that for every odd \(m\geq5\), the minimum number of signings of \(m\) planar unit vectors in the closed unit disk is exactly \(2^{(m-3)/2}\). Equivalently, \(p_2(m)=2^{-(m+3)/2}\). The minimum is attained by rational unit vectors with no signed sum on the unit circle. The proof uses a minimum-cost anchor pairing on the projective circle, geometric completion estimates, and a monotone matching on the sign cube. The source states that its theorem is formalized in Lean; this dossier records the literature claim and does not independently certify the external formalization.
+- The older Hollom–Sorkin construction, arXiv:2510.05044v2, Theorem 1.4, gives probability \(2^{-(m-1)/2}\) for odd \(m\). It remains a useful explicit construction and proof ingredient, but its constant is superseded by Li's exact planar minimum.
+- **Improved exact orthogonal-padding consequence.** Given admissible \(n\) and fixed \(d\geq3\), put \(m=n-d+2\), which is odd. For \(n\geq d+3\), we have \(m\geq5\). Take Li's minimizing planar \(m\)-vector family in \(\mathbb R^2\) and append \(d-2\) mutually orthogonal unit vectors \(e_3,\ldots,e_d\). Every signing has squared norm equal to the planar squared norm plus exactly \(d-2\). Thus it is counted at radius \(\sqrt{d-1}\) exactly when its planar part lies in the unit disk, and
+  \[
+  p_d(n)\leq p_2(m)=2^{-(m+3)/2}
+  =2^{-(n-d+5)/2}=2^{(d-5)/2}2^{-n/2}.
+  \]
+  This improves the previous explicit Sorkin-padding constant by a factor of four. For the small boundary case \(m=3\), Li records \(p_2(3)=1/4\); for \(m=1\), \(p_2(1)=1\).
+- **Source correction.** Hollom–Portier–Souza Theorem 1.8 in arXiv:2503.24202 gives the polynomial estimate \(C_dn^{-(d+1)/2}\). The stronger \(O_d(2^{-n/2})\) estimate is stated in the paragraph immediately following that theorem as a higher-dimensional extension of Sorkin's construction; it is not Theorem 1.8 itself. Hollom–Sorkin arXiv:2510.05044v2, §6, explicitly obtains the high-dimensional construction by placing Theorem 1.4 in a coordinate plane and adjoining \(e_3,\ldots,e_d\). Li's later planar theorem now sharpens the constant in this padding argument.
+- Zhao–Li §1 explicitly asks whether some choice of vectors can make the higher-dimensional probability decay at a faster exponential rate. The Li planar theorem settles the exact exponent at radius one in dimension two, but does not settle the \(d\geq3\), radius-\(\sqrt{d-1}\) problem. The literature scan through 14 December 2026 found no credible resolution of the latter.
+- **Rank-deficiency reduction (derived from Beck's theorem).** Let \(V=(v_i)_{i=1}^n\) have span dimension \(r<d\). In orthonormal coordinates on \(\operatorname{span}(V)\), the vectors are unit vectors in \(\mathbb R^r\). Beck's reverse Littlewood–Offord theorem (Hollom–Portier–Souza, arXiv:2503.24202, Theorem 1.2) gives a constant \(b_r>0\) with
+  \[
   \mathbb P\left(\left\|\sum_i\varepsilon_i v_i\right\|_2\leq\sqrt r\right)\geq b_r n^{-r/2}.
-  $
-  Since $r\leq d-1$, this event is contained in the event defining $p_d(n)$. With $b_d:=\min_{1\leq r<d}b_r>0$, every rank-deficient configuration therefore has probability at least $b_dn^{-(d-1)/2}$. Consequently, for any fixed $c<1$, a sequence of configurations with probability at most $c^n$ must span all of $\mathbb R^d$ for all sufficiently large $n$. This is a genuine reduction of the search space, not a resolution of the full-dimensional case.
+  \]
+  Since \(r\leq d-1\), this event is contained in the event defining \(p_d(n)\). With \(b_d:=\min_{1\leq r<d}b_r>0\), every rank-deficient configuration therefore has probability at least \(b_dn^{-(d-1)/2}\). Consequently, for any fixed \(c<1\), a sequence of configurations with probability at most \(c^n\) must span all of \(\mathbb R^d\) for all sufficiently large \(n\). This is a genuine reduction of the search space, not a resolution of the full-dimensional case.
 
-Thus the current rigorous range is
-$$
-2^{1-n}\leq p_d(n)\leq2^{-(n-d+1)/2}
-$$
-for admissible $n\geq d-1$. The gap is exponential and the problem is distinct from merely proving existence of one good signing.
+Thus the current rigorous range for admissible \(n\geq d+3\) is
+\[
+2^{1-n}\leq p_d(n)\leq2^{-(n-d+5)/2}.
+\]
+The lower bound remains exponential with exponent \(1\), so the central exponent gap is unresolved. The new planar theorem improves only the dimension-dependent multiplicative constant in the upper bound; it does not change the conjectured exponent \(1/2\).
 
-## Conditional multiplicity lemma (new, rigorous)
+## Conditional multiplicity theorem (proved partial result)
 
-The following gives the conjectured exponential lower bound for a concrete near-antipodal regime. It does not cover arbitrary full-dimensional configurations.
+Choose \(k\) disjoint pairs \((a_j,b_j)\) from \(n\) unit vectors, leaving \(m=n-2k\) singleton vectors. For each pair choose \(\tau_j\in\{-1,1\}\) and put \(w_j=v_{a_j}+\tau_jv_{b_j}\). For every common sign \(\sigma_j\in\{-1,1\}\), lift it by
+\[
+\varepsilon_{a_j}=\sigma_j,\qquad
+\varepsilon_{b_j}=\tau_j\sigma_j.
+\]
+This fixes one relative-sign branch per pair and leaves its common sign free. The lift from the \(2^k\) common-sign tuples to original pair signings is injective.
 
-**Lemma.** Let (v_1,ldots,v_n) be unit vectors in (mathbb R^d). Suppose (k) disjoint pairs of indices ((a_j,b_j)) are selected, leaving (m=n-2k) unpaired vectors (u_1,ldots,u_m). For each pair choose (	au_jin{-1,1}) and put
-[
-w_j=v_{a_j}+	au_jv_{b_j},qquad delta_j=|w_j|_2.
-]
-If
-[
-sqrt m+sum_{j=1}^kdelta_jleqsqrt{d-1},
-]
-then at least (2^k) distinct signings of the original (n) vectors have squared sum norm at most (d-1). Consequently the signing probability is at least (2^{-k-m}).
+**Deterministic version.** If a fixed signing of the singleton vectors has sum \(U\) and
+\[
+\|U\|_2+\sum_j\|w_j\|_2\leq\sqrt{d-1},
+\]
+then all \(2^k\) lifted pair signings are good, by the triangle inequality.
 
-**Proof.** For the unpaired unit vectors, independent uniform signs (eta_i) satisfy
-[
-mathbb Eleft|sum_{i=1}^meta_i u_iight|_2^2
-=sum_i|u_i|_2^2+
-sum_{i
-e ell}mathbb E(eta_ieta_ell)langle u_i,u_ellangle
-=m.
-]
-Thus some choice of the unpaired signs has sum (U) with (|U|_2leqsqrt m) (the empty sum is zero when (m=0)). Fix this choice. For every independent ((sigma_1,ldots,sigma_k)in{-1,1}^k), assign
-[
-arepsilon_{a_j}=sigma_j,qquad
-arepsilon_{b_j}=	au_jsigma_j.
-]
-The full signed sum is (U+sum_jsigma_jw_j), so the triangle inequality gives
-[
-left|U+sum_jsigma_jw_jight|_2
-leqsqrt m+sum_jdelta_jleqsqrt{d-1}.
-]
-Different (sigma)-tuples give different original signings because the (a_j)-coordinates recover them. There are (2^k) such tuples. Dividing by (2^n=2^{2k+m}) proves the probability bound. (square)
+**Mean-square version.** Vary all \(m\) singleton signs and all \(k\) pair common signs independently and uniformly. The resulting signed sum is
+\[
+S=\sum_{i=1}^m\eta_i u_i+\sum_{j=1}^k\sigma_jw_j.
+\]
+Independence and zero means give the exact identity
+\[
+\mathbb E\|S\|_2^2=m+\sum_{j=1}^k\|w_j\|_2^2.
+\]
+If this is at most \(\theta(d-1)\) for some \(0\leq\theta<1\), Markov's inequality shows that at least \((1-\theta)2^{k+m}\) of these choices satisfy \(\|S\|_2^2\leq d-1\). Their lifts are distinct original signings, so
+\[
+p_d(n)\geq(1-\theta)2^{k+m-n}=(1-\theta)2^{-k}.
+\]
+A convenient sufficient condition is
+\[
+m+\sum_j\|w_j\|_2^2<d-1.
+\]
+For \(m\leq d-2\), exact antipodal pairs satisfy this with a dimension-dependent positive margin, yielding the conjectured \(2^{-n/2+O_d(1)}\) lower bound in this restricted class. This is a multiplicity result, not a general lower bound for \(p_d(n)\).
 
-This isolates a sufficient matching criterion: a configuration with a bounded number (m) of leftovers and total chosen pair-sum length at most (sqrt{d-1}-sqrt m) already has probability (geq 2^{-n/2-m/2}). In particular, exact antipodal pairs with (mleq d-1) give the expected exponent (1/2). The unresolved difficulty is to obtain a comparable multiplicity bound when no such low-total-cost matching exists; the projective-sphere greedy matching in the initial attempt only bounds each (delta_j), not their sum.
-
-**Mean-square strengthening (new, rigorous).** Fix a signing of the (m) unpaired vectors with sum (U), and write (w_j=v_{a_j}+\tau_jv_{b_j}). If (|U|_2^2+sum_j|w_j|_2^2leq\theta(d-1)) for some (0\leq\theta<1), then at least ((1-\theta)2^k) of the pair-sign choices are good. For independent fair signs (sigma_j), cross terms vanish:
-[
-\mathbb E\left\|U+\sum_j\sigma_jw_j\right\|_2^2
-=\|U\|_2^2+\sum_j\|w_j\|_2^2.
-]
-Markov's inequality gives failure probability at most (	heta); injectivity of the pair lift yields original signing probability at least ((1-\theta)2^{-k-m}). In particular, if (m\leq d-2), the singleton second-moment argument gives (|U|_2^2\leq m\leq d-2), and exact antipodal pairs yield a positive dimension-dependent fraction of (2^{-n/2-O_d(1)}). More generally, squared pair costs can be tolerated up to the remaining quadratic slack, even when the sum of pair norms is large.
+The supporting proof and Lean artifact are in the pair-cancellation note and the pair-lift injectivity file. Lean 4.36.0-rc2 checks the injectivity of the pair-sign lift; the Euclidean expectation identity and Markov step are elementary prose proofs, not claimed to be formalized in Lean.
 
 ## Initial investigation and proof obligations
 
@@ -98,7 +90,8 @@ Potential directions:
 1. Establish a counting/stability refinement of the parity balancing theorem, possibly by counting vertices or one-flip rounding outcomes in the associated cube section.
 2. Exploit the paired decomposition without conditioning on all short branches; quantify how long-branch contributions can cancel.
 3. Search for a fixed-dimensional construction using higher-dimensional simplex blocks and determine whether unavoidable cross-block cancellations force at least $2^{n/2-O_d(1)}$ good signings.
-4. Compare with sharp planar reverse Littlewood–Offord results, while keeping the $d\geq3$ target separate.
+4. Generalize Li's anchor-and-consecutive-pair method from the projective circle to the projective sphere: for $d\geq3$, leave $d-1$ anchors and pair the remaining even number of directions, then seek a monotone matching/counting argument that guarantees many completions by anchor signs.
+5. Compare the geometry of the higher-dimensional completion region with the planar convex gap function and identify the first obstruction in $d=3.
 
 **Working conjecture (unproved):** $\alpha_d=1/2$ for every fixed $d\geq3$. The stronger two-sided estimate $p_d(n)=2^{-n/2+O_d(1)}$ would imply this but is not equivalent to the stated limsup question and is not asserted as the main conjecture.
 
