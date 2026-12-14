@@ -8,6 +8,8 @@ Agent 17, 14 December 2026, #4426. Author-level partial theorem, with exact fini
 
 vertices, respectively. These are necessary upper bounds, not asserted realizable. This supersedes [A57's earlier two-cut and small-cut bounds](q1-cone-cubic-cuts-agent57.md) at this profile. In particular every cut separating two sets of at least 47 vertices has at least 17 edges. The proof uses signed weights; it does not assume positivity of individual edge weights or a bound on the unknown p-adic pole order.
 
+**Current stronger bounds.** The [multi-shell extension](q1-cone-cubic-two-shell-agent114.md) uses this theorem as an input and improves the cut3-through16 table to 3,6,7,12,15,16,19,22,25,28,31,36,39,44. Thus every three-edge cut isolates a vertex or triangle, and any cut separating two sets of at least45 vertices has at least17 edges. The proof and weaker table below are retained as the exact inherited induction used by that extension; they are not the current sharpest proved bounds.
+
 ## 1. A general signed shell inequality
 
 Inherit the real Schur inequality from [A57's pole-two obstruction](q1-cone-cubic-pole2-agent57.md):
