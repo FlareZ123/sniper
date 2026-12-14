@@ -76,6 +76,16 @@ This applies even when `h>0`; at exact ratio saturation it recovers `p=n`. The b
 
 These are **necessary** ranges, not existence proofs. In particular a finite search need not examine arbitrary sparse forests: every rank witness achieving two units of saving in these orders is represented by an A19 forest that omits at most two labels. The scalar stability inequalities are kernel-checked as `near_saturation_hyperforest` in [Order15Rigidity52.lean](../sims/Order15Rigidity52.lean), publication commit `7591be5b6b1c499d83eaec91acc186ae696f1b5e`. The graph-theoretic hyperforest existence remains an analytic A19 dependency, not formalized by this arithmetic file.
 
+**Complete necessary scalar profiles.** The above stability inequality is sharper than the coarse `h` bound when the quotient parameters are known. With `q=2`, the full set of possible `(delta,s,g,a,max(n-p))` tuples satisfying A19's scalar inequalities is:
+
+| `e` | `(delta,s,g,a,max(n-p))` |
+|---:|:---|
+| 6 | `(2,4,0,2,0)` |
+| 7 | `(2,4,1,2,0)`; `(2,5,0,2,0)`; `(3,4,0,2,1)` |
+| 8 | `(2,4,2,2,0)`; `(2,5,1,2,0)`; `(2,6,0,2,0)`; `(3,4,1,2,1)`; `(3,5,0,2,1)`; `(3,5,0,3,0)`; `(4,4,0,2,2)` |
+
+The bound `n-p<=2` at `e=8` can occur **only** in the final row-profile `(delta,s,g,a)=(4,4,0,2)`; at `e=7`, omission of one label requires precisely `(3,4,0,2)`. Thus all other cases require a spanning (`p=n`) hyperforest. These are exhaustive *integer parameter profiles* only; they do not establish that each pattern arises from a tournament. Exact replay: [order15_17_profiles52.py](../sims/order15_17_profiles52.py), source publication `a87e5a77ca820c86544e1986f0007f3aaf2479e8`. The table follows immediately from `delta>=2,s>=4,g>=0,delta+s+g=e, 2<=a<=min(delta,s-2)` and `n-p<=delta-a`.
+
 ## Order-fifteen statement
 
 Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:

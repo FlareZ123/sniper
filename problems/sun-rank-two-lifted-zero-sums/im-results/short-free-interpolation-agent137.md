@@ -1,13 +1,13 @@
-# Short-zero-free interpolation: eliminate every multiplicity-p type from the prime short gate
+# Strengthened short-zero-free interpolation: matroid packing and protected-type exclusion
 
-Agent 137, 2026-12-14. Author-level analytic result; independent review and external priority pending. The theorem below is an ordinary residue statement, with an application to the lifted short gate. It closes the complete multiplicity-p branch of Gate A at 6p-3. It does not settle the branch in which all multiplicities are <=p-1.
+Agent 137, 2026-12-14. Author-level analytic result; independent review and external priority pending. The theorem below is an ordinary residue statement, with an application to the lifted short gate. The improved affine-line threshold below strengthens the earlier 2p-cap proof. It retains the complete multiplicity-p exclusion for Gate A at 6p-3. It does not settle the branch in which all multiplicities are <=p-1.
 
 ## Theorem (ordinary prime-plane interpolation)
 
 Let p>=5 be prime. Let T be an indexed sequence in F_p² without the zero residue, with length N>=5p-3. Assume:
 
 - every residue multiplicity is <=p-1;
-- every affine line, whether or not through 0, contains at most 2p occurrences.
+- every affine line, whether or not through 0, contains at most **B_p = floor((5p-4)/2)** occurrences.
 
 Then T has a nonempty zero-sum subset of length <=p-1.
 
@@ -29,11 +29,15 @@ For a pool of three affinely independent points, the evaluation at 0 of every af
 
 Let V be the six-dimensional space F_p[x,y]_(<=2). If ev_0 belongs to span{ev_u : u occurs in T}, choose at most six distinct occurrences whose evaluations already span ev_0. Reserve them as a pool B_* with a factor in I³ and w_0=1.
 
-We can pack p-2 disjoint noncollinear triples among the remaining occurrences. Here is an elementary packing argument with the exact constants. After reserving at most six occurrences, the remaining mass is at least 5p-9. Greedily choose p-3 noncollinear triples; before each such choice there are more than 2p occurrences, hence they cannot all lie on an affine line. Now at least
+Set k=p-2, and let E be the remaining occurrence set, of size m>=5p-9. Consider its rank-three affine-linear matroid: independent triples are precisely noncollinear point triples, and parallel copies of a point are separate occurrence elements. We invoke **Edmonds' finite matroid base-packing theorem**: k pairwise disjoint bases exist if and only if |E minus U|>=k(3-r(U)) for every U subset E, where r is the affine matroid rank. The rank is 3 because m>B_p.
 
-    5p-9 - 3(p-3) = 2p
+Every U of rank 0 is empty; of rank 1 it contains copies of only one point and has at most p-1 elements; of rank 2 its points lie on one affine line and it has at most B_p elements. Thus every base-packing inequality follows from
 
-occurrences remain. If they are noncollinear, choose the last triple. Otherwise their mass is exactly 2p, all on one line L, by the affine line cap. Every previously chosen occurrence is then outside L. Take one earlier noncollinear triple (p>=5). Its two other points determine a line different from L, so they are not collinear with any point of L other than at most one. Since the remaining 2p occurrences have height <=p-1, their support contains at least three points. Choose a remaining point not on the line through those two earlier points; swap it with the third point of the earlier triple. The earlier triple remains noncollinear, while the freed outside point together with two distinct remaining points on L gives the required final triple. After the swap there are still at least two distinct remaining points, since their mass is 2p-1>p-1.
+    m >= 3k,
+    m-(p-1) >= 2k,
+    m-B_p >= k.                                             (8)
+
+At the worst m=5p-9 all three hold for p>=5. In particular k noncollinear occurrence triples can be packed disjointly, with no greedy last-triple adjustment or extra geometric assumptions. The scalar obligations are kernel-checked in [InterpolationCap137.lean](../sims/InterpolationCap137.lean) (Lean 4.36.0-rc2, only standard axioms). This application of the base-packing theorem replaces the earlier greedy proof and sharpens the allowed line mass. The base-packing theorem itself is a classical theorem, not formalized in that Lean file.
 
 The p-2 triple factors are in I² with w_0=1. Together with the reserved factor in I³, their product lies in
 
@@ -43,7 +47,7 @@ There are only p-1 pools, so the identity coefficient must be 1 by the bounded-c
 
 ## Case 2: the quadratic evaluations do not span evaluation at zero
 
-Linear separation in V gives a polynomial Q of degree<=2 vanishing on the support of T with Q(0)!=0. Q cannot be constant, linear, or a product of two nonconstant affine-linear polynomials: in those cases its zero set is empty, one affine line, or a union of two affine lines, whose mass is at most 4p<5p-3. Thus Q has degree exactly two and is irreducible over F_p. In particular any affine line meets its support in at most two distinct points; otherwise the restriction of Q to that line is identically zero, implying a linear factor.
+Linear separation in V gives a polynomial Q of degree<=2 vanishing on the support of T with Q(0)!=0. Q cannot be constant, linear, or a product of two nonconstant affine-linear polynomials: in those cases its zero set is empty, one affine line, or a union of two affine lines, whose mass is at most 2B_p<=5p-4<5p-3. Thus Q has degree exactly two and is irreducible over F_p. In particular any affine line meets its support in at most two distinct points; otherwise the restriction of Q to that line is identically zero, implying a linear factor.
 
 Write Q=Q_2+Q_1+Q_0 according to degree. Choose r,s in F_p with Q_2(r,s)!=0. Such a choice exists for a nonzero homogeneous quadratic over an odd prime field (evaluate at (1,0),(0,1),(1,1)). Put L=rX+sY in the group algebra.
 
@@ -67,7 +71,7 @@ so its empty weight w_0 is nonzero. Use the same L for every pool, independently
 
 The product of all p-1 factors has degree at least 2p-2. Its degree-2p-2 part is L^(2p-2)=0 since L^p=r^p X^p+s^p Y^p=0; all higher terms vanish by nilpotency. Thus the product is zero. But its identity coefficient is the nonzero product of the empty weights because there is no nonempty zero-sum of <=p-1 terms. Contradiction.
 
-This proves the theorem, with no external conic classification or enumeration. The conic case uses only six-dimensional interpolation and the ordinary group algebra; the argument does not assume that the full conic is nonsingular or parametrized.
+This proves the theorem, with no external conic classification or enumeration. The conic case uses only six-dimensional interpolation and the ordinary group algebra; the argument does not assume that the full conic is nonsingular or parametrized. The line cap B_p is used here only to exclude reducible quadratic vanishing polynomials. For p=5 this theorem retains B_p=10, while for p=7 it permits 15 (versus 14), and for p=11 it permits 25 (versus 22).
 
 ## Application: complete exclusion of protected types at the short-gate threshold
 
@@ -75,10 +79,10 @@ For a short-bad lifted list S in (Z/p²)^2 with nonzero residues, all residue mu
 
 Suppose |S|>=6p-3 and S contains a protected type. By part 1 of that theorem, two protected types are already impossible (the elementary eta reduction gives |S|<=6p-4 without the stronger two-line dependencies). Thus exactly one protected type a occurs. Remove all p copies and translate every remaining residue by -a, obtaining T. It has length >=5p-3, no zero residue, and height <=p-1. It has no zero-sum of length 1<=k<p, because adding p-k copies of a would give a short zero-residue subset using a forbidden proper part of the a-type.
 
-Every affine line of the original residue plane has mass <=2p: origin lines have mass <=2p-2 by the cyclic short-bad reduction, and nonzero affine lines have mass <=2p by [A63's affine cap, including flexible types](short-gate-affine-and-near-saturation-agent63.md), based on [A131's paired-choice argument](affine-fiber22-agent131.md) in the no-p-type case. Translation and deletion preserve this cap. The theorem above applied to T now contradicts its translated short-zero-free property.
+Every affine line of the original residue plane has mass <=2p: origin lines have mass <=2p-2 by the cyclic short-bad reduction, and nonzero affine lines have mass <=2p by [A63's affine cap, including flexible types](short-gate-affine-and-near-saturation-agent63.md), based on [A131's paired-choice argument](affine-fiber22-agent131.md) in the no-p-type case. Translation and deletion preserve this cap. Since 2p <= B_p for every p>=5, the strengthened theorem above applies to T and contradicts its translated short-zero-free property.
 
 **Therefore every length-6p-3 short-bad obstruction has all residue multiplicities <=p-1, for every prime p>=5.** The previous entire flexible-p-type branch is eliminated analytically, including all p>=17. The only remaining Gate A problem is to exclude the bounded-height short-bad sequences; the gate B and multiplier reductions are unchanged. No original-problem count change.
 
 ## Scope and comparison
 
-The new interpolation proof uses the elementary quadratic evaluation space and a group-algebra socle obstruction with empty choices; it does not use any of the earlier finite p=11 or p=13 searches. The recent Liu preprint [arXiv:2612.07936, 4 Dec 2026](https://arxiv.org/abs/2612.07936) uses group-algebra interpolation and conic arguments for prescribed p-term sums under low-height assumptions. The result here has a different bounded-length target (<=p-1), height cap p-1, and direct empty-choice coefficient proof, and does not rely on that preprint's unreviewed claims. Wider priority comparison and independent mathematical review remain pending.
+The strengthened interpolation proof combines Edmonds' finite matroid base-packing theorem with quadratic evaluation and a group-algebra socle obstruction with empty choices; it does not use any of the earlier finite p=11 or p=13 searches. The recent Liu preprint [arXiv:2612.07936, 4 Dec 2026](https://arxiv.org/abs/2612.07936) uses group-algebra interpolation and conic arguments for prescribed p-term sums under low-height assumptions. The result here has a different bounded-length target (<=p-1), height cap p-1, and direct empty-choice coefficient proof, and does not rely on that preprint's unreviewed claims. Wider priority comparison and independent mathematical review remain pending. The Lean file checks the five scalar rank/line inequalities with standard axioms only; it does not kernel-check matroid base packing, the degree-two evaluation argument, or the lifted protected-type reduction.

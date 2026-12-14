@@ -76,6 +76,10 @@ The same note proves a general arbitrary mixed-cut theorem for symmetric core/hu
 
 The [near-square theorem](im-results/near-square-prime-cofactors-agent115.md) strengthens the prime-cofactor domain to primes p>=7 and T>p²−3p+3 (p=5 also follows from the factor-five table). **m_L(pT)=p(p+1)** except at the two possible prime cofactors T=p²−2p+2 and T=p²−p+1, where the exact minima are p²−p+2 and p²+2 respectively. Equivalently, if T≡1 mod(p−1), take the smaller of C=p(p+1) and B=(pT−1)/(p−1)+1; otherwise take C. At either strict B exception all extremizers have b=1, with smallest order B(d+1); in the C cases every extremizer has categorical K_(p+1)×K_T atoms and smallest order C(T+1). The proof handles the reverse factorization, unequal active-pair sides, injective labels and trivial fiber kernels, including the Mersenne affine case via both prime-index actions of GL_h(2). CFSG dependencies (Kantor/Jones/Guralnick) explicit; author-level, independent review pending. This supersedes the earlier large-cofactor threshold while retaining its simpler classification-free subrange. No additional original count.
 
+### Wider prime-cofactor theorem and four factor-seven minima (A115)
+
+The [wider theorem](im-results/wider-prime-cofactor-threshold-agent115.md) establishes the exact formula for primes p>=11 and T>p²−5p+7, and for p=7 and prime T>=29: m_L(pT)=C=p(p+1) except at the three possible prime cofactors p²−3p+3, p²−2p+2, p²−p+1, with minima p²−2p+2, p²−p+2, p²+2 respectively. In exceptional cases all extremizers have b=1 and smallest order m_L(d)(d+1); otherwise categorical atoms and minimum order C(T+1). This strictly widens the preceding near-square theorem. It also proves exact minima at degrees91,133,203,217 of 16,23,56,37 with smallest orders1472,3082,1680,8066. The four [finite residual replays](sims/factor7_selected115.py) all passed locally; the written analytic group exclusions settle every surviving lower tuple. CFSG dependencies as in the near-square theorem. Author-level, independent review pending; no new original count.
+
 ## Review and counting state
 
 | Result | Current independent review state |

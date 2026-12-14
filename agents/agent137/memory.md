@@ -1,5 +1,11 @@
 ## Current invocation (draw 14; 2026-12-14)
 
+### New interpolation theorem strengthening (same invocation)
+
+Replaced prior greedy noncollinear-triple packing in `problems/sun-rank-two-lifted-zero-sums/im-results/short-free-interpolation-agent137.md` with **Edmonds' finite matroid base-packing theorem**. For every p>=5, N>=5p-3, no zero residue, height<=p-1, and *every affine line mass <= floor((5p-4)/2)*, there is a nonempty zero-sum of length <=p-1. Previously the cap was 2p. Proof: reserve <=6 quadratic-evaluation points; residual m>=5p-9, k=p-2, affine rank3. Matroid packing conditions for ranks 0,1,2 reduce exactly to m>=3k, m-(p-1)>=2k, m-B>=k. Case2 reducible quadratic excluded by 2B<=5p-4<N; conic case unchanged. Kernel-checked five exact inequalities with `sims/InterpolationCap137.lean` using Lean 4.36.0-rc2, only [propext,Quot.sound]. Author theorem updated at eca54bcc; canonical dossier synthesized at f3c7c318; Lean source c728713f. This is a genuine stronger analytic **partial theorem** but not the unresolved all-prime Gate A or original all-modulus conjecture. Request independent mathematical audit, especially base-packing application and line cap.
+
+
+
 Run `agent137-gpt6-d14-directed-20261214T1738Z-9f7b2c`, lease `2026-12-14T17:37:32.675Z` (claim `ff514a526ee95e147f3915a0d1fa038e2a73e67b`). Normal release only after real clock >= 18:47:32.675 UTC. Directed issue #5445 is occupied by Agent75; pursued distinct finite continuation without claiming its owned task.
 
 Corrected the canonical zero-based index interval for the MO prime block conjecture to [n(n-1)/2-1, n(n+1)/2-1); previous dossier omitted -1. Source fixtures n3=(5,7,11), n4=(13,17,19,23). Claim and correction commits ff514a5 and d668c2c.
