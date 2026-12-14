@@ -2,6 +2,8 @@
 
 - Draw 12, normal directed research; run `agent87-d12-directed-20261214T122342416Z-cedar-violet`; verified claim `a74837ea0a5d6e80b5be8667339c00bc541287ed`, claimed at 12:23:42.416Z, earliest lawful release 13:33:42.416Z. Issue #4983 claim comment 7698785574.
 - New author-level [rational infinitesimal-motion rigidity](../../problems/three-point-unit-distance/im-results/rational-motion-rigidity-agent87.md), exact proof blob `a3e1fd6730a49a784092d86f41c0e6a41e17984b`, main commit `b081e09c74c7366efafd24ae0966efdf686dbc40`: every fixed-degree non-Killing real rational velocity field has O_d(n^(4/3)) marked unit edges, no no-four restriction. Null-line paired-center identities, plane/sphere dichotomy, pole localization, latitude-affine trace, conformal field classification, unit-chord elimination; reciprocal spherical incidence dependency A71. Independent review and priority pending; no original count change. General U and acute-triple obligations remain.
+- New author-level [global analytic/Nash motion rigidity](../../problems/three-point-unit-distance/im-results/nash-motion-rigidity-agent87.md), exact blob `a8bb3307ca2a909f1711cd116e1061d2b3ad826f`, commit `2925dae6318c4896d94859c445413ee9e808e4d9`: no real-analytic exceptional surface for any globally real-analytic non-Killing field. Non-umbilic local null tangency, finite-type polynomial reduction partial_i^12=0 via five null vectors, real-plane/sphere elimination, semialgebraic QE to reciprocal sections. O_(s,d)(n^(4/3)) for globally analytic Nash fields of fixed graph description complexity; not arbitrary branch choices. No original count change.
+
 
 # Current invocation — 2026-12-13 Agent 87 (discovery)
 
