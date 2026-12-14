@@ -113,3 +113,15 @@ q s_4(Q)+4(1-q)
 \end{aligned}
 $$
 using $0\leq q<1$. Since each $\delta_j>0$ and $s_4(J_j)>4$, the convex-combination bound is strictly larger than this positive quantity. This gives the required contradiction. The proof should replace the claimed $>4$ by this $>0$ argument. This is a genuine algebraic error in the displayed chain, but it appears locally repairable without changing the theorem or the main construction.
+
+## Independent reconstruction of the block eigenvalue estimates
+
+For $M_T$, the leading block is $4I-2u_Tu_T^\mathsf T$ with $\|u_T\|^2=6$, and the trailing block is $4I$. Its eigenvalues are $-8$ once and $4$ otherwise, so $s_4(M_T)=4$.
+
+For $J_j$, put $\rho_j=\|X_j\|/\delta_j$. The paper's Khintchine estimate gives $\delta_j>\sqrt2\|X_j\|$, hence $0\leq\rho_j<1/\sqrt2$. On the plane spanned by $X_j$ and the distinguished trailing coordinate, $J_j+2I$ has matrix
+$$
+\begin{pmatrix}8&8\rho_j\\8\rho_j&4\end{pmatrix},
+$$
+with eigenvalues $6\pm2\sqrt{1+16\rho_j^2}$. The smaller eigenvalue of $J_j$ is therefore $4-2\sqrt{1+16\rho_j^2}>-2$; the larger is at least $4$. On the orthogonal complement $J_j=2I$. Thus its four smallest eigenvalues are the smaller plane eigenvalue and three copies of $2$, giving $s_4(J_j)>4$.
+
+For $Q$, the eigenvalues are $q(1-\sqrt5)$ (three times), $q(1+\sqrt5)$ (three times), $8q-4$ once, and $4q$ on the remaining trailing coordinates. Positivity of $Q+6(1-q)I$ gives $q\leq6/(5+\sqrt5)<4/(7-\sqrt5)$; together with $q<1$, this places $8q-4$ among the four smallest eigenvalues. Hence $s_4(Q)=(11-3\sqrt5)q-4$. The correction to the final chain is exactly the positivity argument in the previous section.
