@@ -112,6 +112,15 @@ K_{uv}=\delta_{uv}+\mathbf 1_{u\to v}
 \]
 Each summand corresponds to exactly one low-to-low path with internal vertices in \(H\); uniqueness follows from the unique-parent property. Thus one can compute \(K\) by traversing the high-order forest once and accumulating signed exit edges at low-order vertices, rather than forming matrix powers or enumerating all paths. Multiple high vertices may exit to the same low vertex, so the sum can have magnitude greater than one; no cancellation or sign claim is implicit.
 
+## Complete classification when the low-order core is empty
+
+As an immediate special case, if \(L=\varnothing\) after removing the standard-basis columns \(h_j>W\), then the entire active graph is \(H\). If it is acyclic, its adjacency matrix is nilpotent and \(I+A\) has determinant \(1\). If it contains a cycle, the high-only SCC theorem gives determinant \(0\). Thus for every block with no active order at or below \(W/2\),
+\[
+\boxed{\det M\in\{0,1\},\quad
+\det M=1\iff G[H]\text{ is acyclic}.}
+\]
+This is a complete classification of that structural regime, not a claim that the regime occurs for infinitely many blocks.
+
 ## Exact two-edge arithmetic obstruction
 
 A two-edge path \(z\to x\to y\) inside the high-order forest gives more than alternating sides. Since every high edge crosses the midpoint, \(z\) and \(y\) lie in the same half and
