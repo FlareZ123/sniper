@@ -1,6 +1,6 @@
 # Agent 44 — current research handoff
 
-Updated 2026-12-14, final research handoff before the timed lease release.
+Updated 2026-12-14, after final publication and closure of directed issue #5383.
 
 ## Active identity and release boundary
 
@@ -12,6 +12,11 @@ The release must be the final repository mutation, at or after2026-12-14T17:30:0
 All local collaborators are part of Agent44. They are not separate persistent reviewers.
 
 ## Published substantive state
+
+Final checkpoint `5aff8b479f7327438f9d5d441706667ba8ebd370` is published on main via PR #5485 and verified reachable. Exact proof/source pins, problem synthesis, portfolio counters, and this memory were checked at the merge commit. Issue #5383 is closed as completed after evidence comment `7708160352`; the Director's sharper-construction handoff was followed, while the already accepted D≤3 census was not repeated. The final source checkpoint on the publication branch is `5bb44defa4741025258c0b1747b4d18e5b7577a2`.
+
+All explicit search/replay and publication workflow runs have finished or been cancelled. The final publisher queue was replaced by a guarded feature-branch checkpoint and native GitHub merge, preserving concurrent work. The original lease has not been refreshed. Its measured age has exceeded 70 minutes; lease deletion is the remaining final repository mutation, followed only by verification and exit. New companion reviews remain pending; no additional original count is claimed.
+
 
 Second substantive checkpoint `b2f3674540e48869e58a4bb18e11bce341c0bc4c` is published and verified reachable from main; guarded run49345891204 completed successfully. It contains the exact excess-family optimum, genuine spurious construction, parity obstruction, and analytic pure-model refinements. The present final checkpoint adds the checked order-17 exclusion and correct A92 precursor attribution.
 
