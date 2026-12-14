@@ -1,0 +1,37 @@
+{
+  "revision": "95e0decefaca250f32878469f766fda4f8025729",
+  "modules": [
+    {
+      "source": "problems/rubei-rational-rank-realization/sims/Agent34MultiaffineCore.lean",
+      "blob": "85ceddce28ec7ef2d707e5770a0e4420c3fe9f01"
+    },
+    {
+      "source": "problems/rubei-rational-rank-realization/sims/DependentPairDensity146.lean",
+      "blob": "580dab58106a1764bd41716c444d7809027fff44"
+    }
+  ],
+  "declarations": [
+    "Agent146DependentPair.multiaffine_freeze",
+    "Agent146DependentPair.rational_zeros_dense_with_fixed_coordinates",
+    "Agent146DependentPair.parameterPolynomial_multiaffine",
+    "Agent146DependentPair.parameterPolynomial_map",
+    "Agent146DependentPair.scaled_determinant",
+    "Agent146DependentPair.reconstructed_determinant_zero",
+    "Agent146DependentPair.dependent_pair_four_minors",
+    "Agent146DependentPair.type_one_observation",
+    "Agent146DependentPair.type_two_observation",
+    "Agent146DependentPair.dependent_pair_rational_zeros_with_observations"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "statement_subset": true,
+  "expected_statements": {
+    "Agent146DependentPair.dependent_pair_rational_zeros_with_observations": {
+      "universes": [],
+      "proposition": "∀ {K : Type} [Lean.Grind.Field K] [LE K] [LT K]\n  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K],\n  ∀ (e : Agent34Multiaffine.RationalEmbedding K),\n  Agent34Multiaffine.DenseRationals e →\n  ∀ (a1 a2 a3 b1 b2 b3 : Rat)\n    (mask : Agent34Multiaffine.Vertex 10)\n    (fixed : Agent34Multiaffine.Point Rat 10)\n    (x : Agent34Multiaffine.Point K 10),\n  Agent146DependentPair.FixedCoordinates 10 mask\n    (Agent34Multiaffine.mapPoint e.map 10 fixed) x →\n  Agent146DependentPair.parameterPolynomial\n    (e.map a1) (e.map a2) (e.map a3)\n    (e.map b1) (e.map b2) (e.map b3) x = 0 →\n  ∀ (lo hi : Agent34Multiaffine.Point K 10),\n  Agent34Multiaffine.StrictBox 10 lo hi x →\n  ∃ q : Agent34Multiaffine.Point Rat 10,\n    Agent146DependentPair.FixedCoordinates 10 mask fixed q ∧\n    Agent34Multiaffine.StrictBox 10 lo hi\n      (Agent34Multiaffine.mapPoint e.map 10 q) ∧\n    Agent146DependentPair.parameterPolynomial a1 a2 a3 b1 b2 b3 q = 0"
+    }
+  }
+}
