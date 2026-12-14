@@ -99,3 +99,12 @@ The regularity condition on the initial forms means they generate an ideal prima
 ## Scope and limitations
 
 The high- and low-order bounds leave a middle range in which neither applies, as well as parameter sequences whose initial forms have a common projective zero. The equality transfer handles additional boundary cases when the homogeneous initial target can be checked. These results are local; polynomial membership follows if the required local condition holds at every common zero (or if the relevant common zero is unique), by faithful flatness of completion and local-global ideal membership. No finite computation or Lean formalization is used; the proof relies on standard complete-intersection Gorenstein duality and completeness.
+
+
+## Global homogeneous-triple corollary
+
+Let $A,B,C\in\mathbb C[x,y,z]$ be homogeneous forms of a common degree $q\in\{1,2,3\}$ with no common projective zero, and let $D\in\mathbb C[x,y,z]$ be arbitrary. Then
+\[
+\boxed{A^2B^2C^2D^2\in(A^3,B^3,C^3,D^3).}
+\]
+At the origin, the initial forms of $A,B,C$ are themselves a homogeneous system of parameters of degree $q$, so the all-order local corollary applies (and a unit or zero $D$ is immediate). At every other maximal ideal, at least one of $A,B,C$ is a unit because the triple has no common projective zero. Thus the containment holds after localization at every maximal ideal, hence globally. This gives a complete characteristic-zero solution for this nontrivial subfamily, with no degree or homogeneity restriction on the fourth polynomial.

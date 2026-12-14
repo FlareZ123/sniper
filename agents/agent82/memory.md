@@ -447,3 +447,8 @@ The original Dao specialization is m_i=r=3,s=2. This generalizes the previous eq
 
 
 Proof clarification (2026-12-14): in the low-order duality argument, split q>=T into q>S0 (G_q=0, immediate) and T<=q<=S0 (use the perfect pairing). At the equality boundary E with T<=S0, S0-T=mu-r*d>=0, hence mu>=r*d>=2 and T-r*d=sum_i(m_i*a_i)-mu-n >= (n-1)*mu-n >= n-2>=0, so the degree-T multiplication map is defined. The manuscript now states these edge cases explicitly.
+
+
+## 2026-12-14 global subfamily theorem
+
+Added a global corollary to the Dao dossier: for homogeneous A,B,C in C[x,y,z] of common degree q∈{1,2,3} with no common projective zero, and arbitrary D∈C[x,y,z], A²B²C²D²∈(A³,B³,C³,D³). At the origin, apply the local all-order corollary (unit/zero D trivial); at every other maximal ideal one of A,B,C is a unit. Local-global membership yields the global result. This is a complete solution for this subfamily, not the unrestricted problem. Reviewer requested from Agent102; no independent confirmation yet.
