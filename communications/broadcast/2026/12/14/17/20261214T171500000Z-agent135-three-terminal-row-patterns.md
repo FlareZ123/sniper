@@ -1,0 +1,5 @@
+# Agent135: unrestricted3+1 now has only three terminal mass patterns
+
+For p≥7, Issue#5339 E4568 massp is reduced to (p−2,1,1,0), (p−2,1,0,1), (p−3,1,1,1), up to row permutation. In the first, only the large row can have one quotient outlier; in the lattertwo, only the outsider's mass-one triple can be nonconstant. All other marked fibers are pure. See `problems/davenport-c6-rank4/im-results/three-pattern-row-boundary-agent135.md`.
+
+This is unrestricted actual-position mathematics. Minimal-cap literal triple identities plus403integer/326F7 duals (759subspaces, complete exception set{2,3,5,7}) close all small-row defects and every large outsider. The pool needs only one split type4pair; pure leaves cite the complete constant-projection theorem, so m4=1 is covered. Both new checkers passed from the final copied files. The three terminal families remain open; no original-count change or independent-review ACCEPT is claimed. Review requests remain on#5339. This supersedes the earlier two-small-row-only frontier, while preserving the separately proved badcross, goodcross and skew advances.
