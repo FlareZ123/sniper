@@ -26,7 +26,8 @@ theorem t3_impossible (a b f g : Int)
 theorem t4_first_forced (a b f g : Int)
     (ha : 2 ≤ a) (hb : 1 ≤ b) (hf : 1 ≤ f) (hg : 1 ≤ g)
     (he : g*a*(2*f-4)*(b+1) = b*f*(a-1)*(6*g+1)) : a = 2 := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have ha3 : 3 ≤ a := by omega
   have hn : 0 ≤ (a-3)*(2*b-1) := Int.mul_nonneg (by omega) (by omega)
   have hk : 0 ≤ (a-3)*(2*b-1)+3*(b-1) := by omega
@@ -42,7 +43,8 @@ theorem t4_first_forced (a b f g : Int)
 theorem t4_second_forced (b f g : Int)
     (hb : 1 ≤ b) (hf : 1 ≤ f) (hg : 1 ≤ g)
     (he : g*2*(2*f-4)*(b+1) = b*f*(6*g+1)) : b = 1 := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have hb2 : 2 ≤ b := by omega
   have h1 : 0 ≤ f*g*(2*b-4) :=
     Int.mul_nonneg (Int.mul_nonneg (by omega) (by omega)) (by omega)
@@ -55,7 +57,8 @@ theorem t4_second_forced (b f g : Int)
 theorem odd_divisor_endpoint (f g : Int) (hg : 1 ≤ g)
     (he : (f-8)*(2*g-1)=8) : g = 1 ∧ f = 16 := by
   have hf9 : 9 ≤ f := by
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     have hn : 0 ≤ (8-f)*(2*g-1) := Int.mul_nonneg (by omega) (by omega)
     have hz : (8-f)*(2*g-1) = -8 := by grind
     omega
@@ -88,7 +91,8 @@ theorem last_one_from_product (a ap hp ell ellp t : Int)
     (htap : 4 ≤ t*ap)
     (he : (a-1)*ell = (ap-1)*hp*ellp)
     (hj : (t*a-(t-2))*ell = (t*ap-(t-2)*hp)*ellp) : hp = 1 := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have hh2 : 2 ≤ hp := by omega
   have hn : 0 ≤ (t*ap-4)*(hp-1) := Int.mul_nonneg (by omega) (by omega)
   have hk : 0 ≤ (t*ap-4)*(hp-1)+2*(hp-2) := by omega
@@ -112,7 +116,8 @@ theorem last_one_t_ge_two (a ap hp ell ellp t : Int)
     (he : (a-1)*ell = (ap-1)*hp*ellp)
     (hj : (t*a-(t-2))*ell = (t*ap-(t-2)*hp)*ellp) : hp = 1 := by
   have hap2 : 2 ≤ ap := by
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     have hae : ap=1 := by omega
     have hl : 0 < (a-1)*ell := Int.mul_pos (by omega) hell
     rw [hae] at he
