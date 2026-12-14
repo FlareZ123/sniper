@@ -73,6 +73,10 @@ For the forward direction, normalize a run so that each left-to-right maximum is
 
 For the reverse direction, construct the first witness container by inserting its entries in increasing input order at their final positions; every intermediate container is a subpattern of \\(\\tau_1\\) and hence legal. Pop \\(A_1\\), insert the newly read entries into the positions prescribed by \\(\\tau_2\\), and continue. The compatibility condition preserves the old residual order, while heredity of \\(\\mathcal C\\) makes every intermediate insertion legal. Finally pop \\(T_k\\). This produces exactly \\(\\pi\\).
 
+For \\(s=1\\), each \\(\\tau_i\\) is forced to be exactly \\(T_i\\) in output order, so the residual-order condition is automatic; the criterion reduces to \\(T_i\\in\\mathcal C\\) for every left-to-right maximum, recovering Theorem 5.6. For \\(s>1\\), a tail can have several witness container orders, and the compatibility relation between those choices is essential.
+
+For a fixed \\(\\pi\\), the witnesses form a finite layered directed graph: layer \\(i\\) contains the admissible \\(\\tau_i\\), and an edge records the residual-order restriction. Membership in the generated class is equivalent to existence of a path from the first to the last layer. This yields a structural dynamic-programming membership test and an effective way to enumerate minimal non-generated permutations by length whenever membership in \\(\\mathcal C\\) is decidable; it does not imply the resulting basis is finite.
+
 This is a constructive characterization in terms of compatible finite witnesses. It does not yet give a closed-form description or an effective finite/infinite basis for arbitrary \\(\\mathcal C,s\\).
 
 ## Reproducible verification
