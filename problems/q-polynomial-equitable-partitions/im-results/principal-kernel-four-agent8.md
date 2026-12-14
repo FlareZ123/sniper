@@ -10,7 +10,7 @@ Let the two cyclic layers have odd squarefree size n, let the first eigenvalue b
 
 Here k=lambda_0 is the valency, sigma is 1 or 2, and the zero Fourier block has pair (k,lambda_sigma). Moreover, writing C=R+S for the sum of the two binary within-layer adjacency digits, C(x)=1 at every spatial x whose nonzero coordinates meet every active nonprincipal residue type. This is stronger than the primitive-spatial assertion alone: x may vanish at any number of actual primes of a repeated type, provided it still meets that type.
 
-This theorem excludes the entire four- and five-label nontrivial principal-multiplicity-kernel branch at arbitrary squarefree prime count, without assuming common first-sheet support. It leaves the universal principal merger branch, so it neither asserts a full d4 exclusion nor a solved-original count.
+This theorem excludes the entire four- and five-label nontrivial principal-multiplicity-kernel branch at arbitrary squarefree prime count, without assuming common first-sheet support. Sections 9–10 further exclude exactly two active types, all families whose type pairs have full combined class rank, and both high merger grades j=3,4. Thus the remaining universal principal merger necessarily has j=3-sigma, at least three active types, and a rank-deficient type pair. This still neither asserts a full d4 exclusion nor a solved-original count.
 
 ## 1. Established inputs and notation
 
@@ -176,3 +176,46 @@ q\big((k-n)^2+(k-2t)^2\big)\le n^2,
 \qquad q\ge3.
 \]
 If none of the four nonprincipal eigenvalues is zero, the inequality is strict: the total multiplicity 2n-1 exceeds the lower-bound sum 4q-1, and every excess occurrence contributes positive squared eigenvalue. If equality holds, at least one nonprincipal eigenvalue must be zero, and all excess multiplicity must be concentrated on zero. This isolates a specific degenerate equality case rather than claiming a contradiction.
+
+## 9. Two-type exclusion and rank-interaction obstruction
+
+The surviving support-two branch is impossible when there are exactly two active residue types. More generally, some pair of active types must have a stacked nonprincipal class-indicator matrix of rank less than four.
+
+Collapse the principal multiplicity into the universal merger: put \(G_j=F_0+F_j\), \(G_i=F_i\) for the other three nonprincipal grades, and write \(G=(G_1,\ldots,G_4)\). These are nonnegative integer vectors of coordinate sum two at every frequency. For a type T, each sum of G over a class of its nonprincipal partition is invariant under the whole T-frequency coordinate: the full partition includes 0 in precisely the class of j, and each actual prime switch preserves its class count. The trace is
+\[
+L(y)=\sum_{i=1}^4\lambda_i G_i(y)+n\,1_{y=0}.
+\]
+It is radial in every type coordinate by the existing trace-transport theorem.
+
+For types T,U whose stacked class matrix has rank four, hold all other coordinates fixed and take any rectangular difference of G in the T,U coordinates. Every T-class sum annihilates it by T-invariance, and every U-class sum by U-invariance. Injectivity gives zero. If there are exactly two types their stacked matrix has rank four by Section 2; the same reasoning works for any number of types if every pair has rank four.
+
+In that situation every mixed rectangular difference vanishes. Telescoping along coordinates gives an integer additive decomposition \(G_i(y)=c_i'+\sum_T a_{i,T}(y_T)\). Subtract the minimum from each single-coordinate function, absorbing it into the constant, to get \(G_i(y)=c_i+\sum_T b_{i,T}(y_T)\), where each b is nonnegative integral and has minimum zero. The minima for a fixed i can be attained simultaneously because the coordinates are independent, so c_i is nonnegative. From the constant total sum two, the sum over i of b_{i,T}(u) is a constant integer r_T, and \(\sum_i c_i+\sum_T r_T=2\).
+
+At least two types must influence G: if none do, the nonprincipal trace is constant on every unit slab; if only T does, on its own unit slab the trace depends only on the nonzero T-coordinate, and radiality makes it constant. Both contradict the proved unit-slab trace nonconstancy. Therefore exactly two types have r_T=1, all others have r_T=0, and every c_i=0. Each of the two active coordinate functions is one-hot, so G is the sum of two labels U(u), V(v). On a nonzero T-only frequency, L is \(\lambda_{U(u)}+\lambda_{V(0)}\); radiality and distinct eigenvalues force U(u) to be one fixed label for all u nonzero. Likewise V(v) is constant for all nonzero v. The two actual representative prime-axis pairs exhibit all four possible labels U(0), U(nonzero), V(0), V(nonzero). Each actual axis pair is 12 or 23, never 4. Thus grade 4 never occurs anywhere, contradicting d=4.
+
+Consequently any remaining example has **at least three distinct types, and some rank-deficient pair of types**. This is a purely analytic consequence, not dependent on the finite census below. More generally, form the graph on types joining T,U exactly when their stacked matrix has rank below four. The same rectangular-difference/telescoping argument separates G additively over the connected components (take a fixed base point and change coordinates one at a time; the change of a coordinate cannot depend on coordinates in other components). Normalizing minima componentwise shows that at most two components can contribute nonconstant multiplicity functions. This component budget does not assert that every type within a component supplies an independent slot.
+
+## 10. The universal merger cannot belong to grades three or four
+
+We exclude all four high-grade cases (sigma,j)=(1,3),(2,3),(1,4),(2,4), at arbitrary odd squarefree prime count, by an exact small representative-cube census. Hence the only remaining possibility is **j=3-sigma**, the other one of the first two grades. At least one present axis is known. When j is 3 or 4 at least one absent axis is necessary: if all axes were present, cancel sigma in the matching residue pair \((j,\sigma)\) versus (1,2) at every prime, forcing \(n\mid\lambda_j-\lambda_{3-\sigma}\), contrary to the strict nonprincipal gap.
+
+The standalone [PrincipalMergerHighGrades8.js](../sims/PrincipalMergerHighGrades8.js) enumerates the 14 proper partitions of four nonprincipal grades as restricted-growth strings. For each sigma,j it attaches every permitted P/A role by comparing class multisets of the collapsed origin pair (j,sigma) to the P pair (1,2) or A pair (2,3), and imposing the absent restrictions of Section 1. It enumerates each subset of distinct types and a single admissible role per type; rejects all-present/all-absent, rank below four (Section 2), and a greatest active partition (Section 1). The integer row elimination uses at most four undivided elimination stages on 0/1 input, so it is exact in JavaScript safe integer arithmetic.
+
+Choose one actual representative prime per active type. The exact actual unordered grade pair at each nonzero representative mask is one of the ten sorted pairs on grades 1,...,4. The census uses only these necessary rules:
+
+1. The collapsed origin is (j,sigma) for residue matching only. Each singleton axis has its actual P or A pair. Every nonzero mask meeting an A type with minimum grade one has pair 12, by mixed-firstness. The all-type representative mask is nonfirst, since it meets an absent type and first incidence would expand it to a primitive first mask by Corollary E of the first-fibre note.
+2. Every toggle preserves the class multiset of its type; a strict refining toggle with an active coarser anchor preserves the exact unordered pair by Theorem F of the same note. This only uses different types, never assumes arbitrary same-type orientation or state compression.
+3. At a separated present representative axis a mixed first vector gives a two-way bound of one on each of the sorted minimum and maximum grades under its toggle. At any other present axis the full W2 supplies a vector with both projections nonzero; an absent axis has its mixed W2 vector. Such a vector gives the corresponding two-way bound of two. For both bounds, multiplication by a vector with both projections nonzero is an injective diagonal map on the two-coordinate frequency block; it carries W_l into W_(l+b) at the summed frequency. Apply this to a first nonzero vector and to a full plane, in both directions. No grade bound is imposed against the artificial collapsed origin.
+4. For each representative p some p-containing mask must have a different p-class multiset from its p-axis. Otherwise trace radiality in the actual type groups makes the trace constant modulo p on the entire actual p-unit slab, impossible. This is a necessary weaker test than complete trace arithmetic.
+5. Every absent type must be reachable from the present types by successive first masks meeting an absent type. Indeed if the unreachable types are a nonempty absent-only cut, actual first-support hypergraph connectivity gives a first mask crossing the corresponding cut of actual primes. It meets an absent type, so Corollary E transfers its firstness to the chosen representative mask. This contradicts termination of the reachability closure. No assumption that present-only first incidence is radial or that all grades occur on the representative cube is made.
+
+The recursion visits masks in increasing cardinality. For each it tries all ten pairs and checks every already assigned lower neighbor; the last two global tests are applied at full assignments. There is no timeout, numerical-prime cutoff, solver, shortest-word assumption, or orientation constraint. The complete finite output by (sigma,j) is:
+
+| sigma | j | Role families before rank/greatest filters | Eligible families | Recursion visits | Surviving assignments |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 3 | 161 | 141 | 37883 | 0 |
+| 2 | 3 | 161 | 141 | 26353 | 0 |
+| 1 | 4 | 29 | 19 | 37 | 0 |
+| 2 | 4 | 15 | 12 | 20 | 0 |
+
+All 313 eligible families are exhausted. Reproduce with Node 16 or newer: node PrincipalMergerHighGrades8.js. The source was executed directly in the JavaScript tool runtime; the exact census is also retained as [JSON](principal-merger-high-grades-agent8.json). No Lean kernel check or independent identity review has yet been obtained for this new calculation. The mathematical bridge is explicit above. The other-of-first-two merger with at least three residue types remains open; this is a substantial partial theorem, not a complete solution of Liu's original conjecture.
