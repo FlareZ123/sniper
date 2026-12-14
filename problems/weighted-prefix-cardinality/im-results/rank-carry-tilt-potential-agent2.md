@@ -103,3 +103,5 @@ Thus the residue graph described above is naturally the Schreier graph of the cy
 
 This gives a precise algebraic formulation of the proposed extension. The unresolved issue remains substantial: state-dependent conjugation must be implemented in the symmetric lift while preserving the original per-length weighted profile and yielding a prefix code. The free-group embedding and graph cohomology alone do not prove that step.
 
+
+The score encoding is also checked independently in `problems/weighted-prefix-cardinality/sims/ScoreResidueEmbeddingAgent2.lean`: a binary (a)-letter maps to one (+1) token, and a binary (b)-letter maps to a (-2) token followed by a delimiter. The resulting token-word morphism is injective and its additive token score is exactly (S(w)). This is a monoid-level formalization of the score encoding; it does not formalize free-group reduction or the missing prefix-construction lemma.
