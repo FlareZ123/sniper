@@ -206,3 +206,16 @@ A useful sufficient condition for the growth side of the unresolved representati
 has exactly \(7^r\) elements: the addition map from the product of the seven-element supports is injective by the direct-sum hypothesis. Hence \(|\Sigma(S)|\ge7^r\), and BGGH follows as soon as \(7^r\ge F(m)\).
 
 The triple \(\{e_i,2e_i,-3e_i\}\) in the direct-product model satisfies these hypotheses. This criterion isolates one mechanism by which disjoint pair representations can force large growth. The unresolved issue is to obtain a sufficiently large independent packing, or to understand the dependencies when the generated subgroups are not in direct sum.
+
+## Disjoint-witness reduction in the no-antipodal case
+
+Assume \(S\cap(-S)=\varnothing\), choose B maximum-cardinality zero-sum-free, and fix witnesses \(U_x\subseteq B\) with \(x=-\sigma(U_x)\) for \(x\in T\). Then every \(|U_x|\ge2\). Suppose these witnesses are pairwise disjoint. Writing \(t=|T|=m-d\), we have
+\[
+2t\le\sum_{x\in T}|U_x|\le d,
+\]
+so \(d\ge\lceil2m/3\rceil\). If \(d\ge D(m)=\lceil2(m+1)/3\rceil\), the minimality core criterion proves BGGH. If \(d<D(m)\), the congruence classes leave only:
+- \(m=3t\), \(d=2t\), and every \(U_x\) has size exactly 2, so the witnesses partition B into disjoint zero-sum triples \(U_x\cup\{x\}\);
+- \(m=3t+1\), \(d=2t+1\), and either every \(U_x\) has size 2 with one unused element of B, or exactly one \(U_x\) has size 3 and all others have size 2;
+- \(m\equiv2\pmod3\) is impossible below the threshold.
+
+Thus the pairwise-disjoint case reduces to a family of disjoint zero-sum triples, with at most one extra core element or one four-element zero-sum block. If the generated subgroups of these blocks form an internal direct sum, the independent-triple criterion gives exponential support (and a four-element zero-sum block with no antipodal pair has at least nine subset sums: the four singletons, their four distinct negatives from triple sums, and zero). The only remaining obstruction in this disjoint-witness regime is dependence among the block subgroups. The genuinely harder general case is overlapping witnesses.
