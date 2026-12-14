@@ -11,11 +11,11 @@ Fix a nonnegative deletion margin r. For an n-vertex tournament T, suppose m=n-r
 
 with the second term zero when r=0.
 
-**Theorem A (exact finite extremum).** For every fixed r, and more generally for j>=2 when r=2j and n>=10^6 j^2, or r=2j+1 and n-1>=10^6 j^3, for hosts of the required parity,
+**Theorem A (exact finite extremum).** For every fixed r, and more generally for j>=2 when r=2j and n>=10^6 j^2, or r=2j+1 and n-1>=10^6 j^2, for hosts of the required parity,
 
     max_T F_r(T)=L(n,n-r).
 
-For r>=2, the extremizers for sufficiently large n are precisely, up to isomorphism, the odd carousel when n is odd and a one-vertex deletion of the next odd carousel when n is even. For r=0 and r=1 the upper bounds 1 and 2 hold at every admissible n, without such uniqueness. The explicit uniform growing-margin proof is Section 9; it permits even r of order sqrt(n) and odd r of order n^(1/3) with small absolute coefficients, not arbitrarily large r.
+For r>=2, the extremizers for sufficiently large n are precisely, up to isomorphism, the odd carousel when n is odd and a one-vertex deletion of the next odd carousel when n is even. For r=0 and r=1 the upper bounds 1 and 2 hold at every admissible n, without such uniqueness. The explicit uniform growing-margin proof is Section 9; it permits both parities of r of order sqrt(n) with a small absolute coefficient, not arbitrarily large r.
 
 The key statement is a rooted strengthening:
 
@@ -194,9 +194,9 @@ Adding proves F<=2 binom(n-j-1,j)=L(n,n-2j-1). Equality forces both T-u and T-v 
 For a concrete low-margin range, r=3 has the claimed exact maximum and equality for every even n>=64. Here the pair codegree B<=2, the vertex degree D<=n-1, and the heavy threshold 2rB<=12. If at most one heavy vertex, a maximal matching cover has at most six vertices and yields F<=n-1+5*12=n+59 if a heavy vertex exists, or <=72 otherwise. Both are below 2n-4 at n>=64. Thus the two-star case and rooted j=1 bound apply. For r=4 at odd n>=65, double count by (3) using this r=3 result to get n(n-3)/2. Equality forces all one-vertex deletions to be even carousel deletions. Their outdegrees are (n-1)/2 or (n-3)/2, so every vertex of T (which has both an in- and an out-neighbor, as follows from those deletion degrees) has outdegree (n-1)/2. A regular extension of a given even carousel deletion is unique by the degree argument just used, giving the odd carousel.
 
 
-## 9. Sharper uniform range: square-root even margins and cubic-root odd margins
+## 9. Sharper uniform range: square-root margins of both parities
 
-The following new information-set inverse eliminates the loss in the original fourth-power threshold (prior manuscript blob 4e24dddfe24ebd90ed0784f7c749c3f8a62a4fb6). It proves (1) with equality characterization for every j>=2 and odd N>=10^6 j^2. The odd-margin conclusion then holds for j>=2 and even n with n-1>=10^6 j^3. Thus the even-margin range reaches order sqrt(N). The argument is deterministic and does not rely on an asymptotic stability assumption.
+The following new information-set inverse eliminates the loss in the original fourth-power threshold (prior manuscript blob 4e24dddfe24ebd90ed0784f7c749c3f8a62a4fb6). It proves (1) with equality characterization for every j>=2 and odd N>=10^6 j^2. The new entropic two-star lemma in Section 9d gives the same threshold for odd margins: j>=2 and even n with n-1>=10^6 j^2. Both parities reach order sqrt(n). The argument is deterministic and does not rely on an asymptotic stability assumption.
 
 ### 9a. The two disjoint information sets and sparse-layer swaps
 
@@ -320,17 +320,63 @@ This contradicts F>=binom(N-j,j). For delta=1, Section 6 excludes isolated verti
 
 So the only possible host meeting or exceeding the marked threshold is the carousel (delta=0), for which equality was calculated in Section 7. This completes the exact square-root-margin theorem, including uniqueness.
 
-### 9d. Uniform odd margins
 
-Let j>=2, even n with n-1>=10^6 j^3, and consider a maximizing family at margin 2j+1. Put B0=binom(n,j), b0=jB0/n. From the lower example it has size >=2binom(n-j-1,j)>=2[B0-(j+1)b0]. The one-star alternative of (4), using (12), is at most
+### 9d. Entropic two-star cover: the square-root threshold also for odd margins
 
-    (1+8j/n)B0+(4j+2)^2(2+8j/n)b0
-       <= (1+8j/n+75j^3/n)B0.
+The loss of a factor j in the elementary two-star alternative (4) can be removed by exploiting both information-set projections, not just codegrees. We prove the following sharper alternative. For even n, j>=2 and n>=10^6 j^2, put B0=binom(n,j), b0=jB0/n, D=M_(2j)(n-1), and theta=10^5 j^2/n. Then every successful odd deletion family at margin 2j+1 either is covered by two vertices or satisfies
 
-Here (4j+2)^2<=25j^2 for j>=2. This is strictly below the lower example at the stated n. Therefore the exact two-star cover holds, and (1) with the stronger square-root threshold applies in each odd vertex-deletion host. Section 8 gives the exact maximum and unique extremizer. The remaining loss for odd margins is precisely the two-star-cover threshold, not the even-margin code inverse.
+    F_(2j+1)(T) <= D + theta B0.                                   (18)
+
+In particular (18) improves the error term of (4) from order j^3 B0/n to order j^2 B0/n uniformly in this range. We use only elementary entropy and the graph-code information sets.
+
+First, the maximum pair codegree is at most B_pair=M_(2j-1)(n-2)<=4b0 by the odd layer bound (12) and the downward binomial ratios. Define a vertex to be heavy when its degree exceeds 20j^2 B0/n. This threshold is at least 2(2j+1)B_pair, since (4j+2)4<=20j for j>=2. Thus the greedy argument of Section 3 applies: there are at most two heavy vertices, and if there are two, their pair covers every deletion. Suppose there is at most one. Remove the entire star of the heavy vertex if it exists. If (18) fails, the remaining family has size >theta B0, and every original vertex occurs in at most 20j^2 B0/n of its sets.
+
+Represent the deletions by their weight-(2j+1) words in the graph-code affine coset K for odd x (Section 9a). Each successful word has at most one selected slot of each original vertex, by the weight identity (7). Choose two disjoint information sets I,J of dimension d=n-1, leaving two slots unused. Remove all words projecting to weight <=j-1 on either information set; by injectivity there are at most 2 sum_(a<j) binom(d,a)<=4b0 of these. Since 4b0<=2j^2 B0/n, more than theta B0/2 words remain. Each remaining word has one projection of weight exactly j and both projections of weight at most j+1 (their combined weight is at most 2j+1). Take the larger of the two classes obtained by assigning a word to one side on which its weight is j. This gives a subfamily S of size at least theta B0/4, still injectively projected onto each side.
+
+Choose a uniformly random word of S, and write p_a for the inclusion probability of each slot a. Every p_a is at most the inclusion probability of its original vertex, hence
+
+    0<=p_a<= [20j^2 B0/n]/[theta B0/4] =0.0008 <= tau=0.001.        (19)
+
+Let H(x)=-x log x-(1-x) log(1-x), with continuous endpoint conventions, be binary entropy in natural logarithms. Let p=(j+1)/d<=2j/n and L=log(n/j)>14. On either information side, the projection is uniform on |S| distinct vectors, so its joint entropy is log|S|. Subadditivity gives sum H(p_a)>=log|S|. Also sum p_a<=j+1 on that side. For the Bernoulli relative entropy
+
+    D(x||p)=x log(x/p)+(1-x)log((1-x)/(1-p)),
+
+these imply
+
+    sum_(a on one side) D(p_a||p)
+      <= d H(p)-log|S|
+      <= L+log(n+1)+log(4/theta)
+      <=5L.                                                       (20)
+
+For the middle bound, d H((j+1)/d)<=n H((j+1)/n) by monotonicity in the ambient size at fixed count. The difference n H((j+1)/n)-n H(j/n) is at most L by differentiation. The elementary binomial entropy bound log binom(n,j)>=n H(j/n)-log(n+1) follows because j is a mode of Bin(n,j/n), whose maximum mass is at least 1/(n+1). Finally n>=j^2 gives log(n+1)<=2L+log 2, and 4/theta=4n/(10^5 j^2)<=n/j. These prove (20) without any asymptotic entropy approximation.
+
+We convert (20) into an intersection estimate. For x>=0,
+
+    D(x||p)>=x log(x/p)-x+p,
+
+using (1-x)log((1-x)/(1-p))>=p-x. Thus for x>e_math^2 p (where e_math is the exponential base), D(x||p)>=x log(x/p)/2. The function x/log(x/p) is increasing for x>e_math p. Since tau/p>=tau n/(2j), we have log(tau/p)>=L-log(2000)>=L/3 in our range. For marginals above e_math^2 p, (19)-(20) therefore yield
+
+    sum_high p_a^2 <= [2tau/log(tau/p)] sum D(p_a||p) <=30tau.
+
+For the other marginals, sum_low p_a^2<=e_math^2 p sum p_a <=24j^2/n, since e_math^2<8, p<=2j/n, and j+1<=1.5j. On each information side we have proved
+
+    sum p_a^2 <=30tau+24j^2/n.
+
+The two leftover slots contribute at most 2tau^2. The probability P_v that the original vertex v is in the random deletion is the sum of its two slot marginals (the successful word never uses both slots). Consequently
+
+    sum_v P_v^2 <= 2 sum_all_slots p_a^2
+       <=120tau+96j^2/n+4tau^2 < 1/3.                              (21)
+
+Three independent uniformly random deletions from S now have a positive probability to be pairwise disjoint: by a union bound the probability that any of the three pairs intersects is at most 3 sum_v P_v^2<1. This contradicts the exact odd-deletion obstruction of Section 2. The proof of (18) is complete.
+
+Now let n be even with n-1>=10^6 j^2, and take a maximizing tournament at margin 2j+1. The lower example has at least
+
+    2binom(n-j-1,j)>=2[B0-(j+1)b0]>=(2-3j^2/n)B0
+
+successful deletions. The even layer bound gives D<=(1+8j/n)B0. The noncover alternative (18) is strictly smaller than the lower example because theta<=0.1 and j^2/n<=10^-6. Thus the exact two-star cover exists. Apply (1), now valid with the same square-root threshold in each odd host T-u and T-v, and use the exact cancellation in Section 8. This proves the claimed odd-margin maximum and unique extremizer throughout n-1>=10^6 j^2. Both margin parities now reach order sqrt(n), with no cubic or fourth-power loss.
 
 ## 10. Scope and research consequences
 
-The proof yields an exact rooted coefficient inequality and exact near-full maximum for **all fixed margins and explicit growing-margin ranges j<=sqrt(N/10^6) (even margins) or j<=(N/10^6)^(1/3) (odd margins)**, including growing odd target sizes. It is stronger than the generic leading-order layer bound, and it deals with all equal-parity subsets, unlike the already resolved regular/carousel-only inducibility and uniqueness theorems. In particular the inverse theorem is exact in its exterior profile and, for even j, in the full host parity. The coordinate-pair block excludes all one-pair residuals and isolates any remaining low-weight obstruction in o(N) unused slots. These may be useful for the high-overlap pooled-host / actual completion concentration approach in issue #5081, though near-extremality of those random pooled hosts is not established by this theorem.
+The proof yields an exact rooted coefficient inequality and exact near-full maximum for **all fixed margins and an explicit square-root growing-margin range j<=sqrt(N/10^6) for both parities**, including growing odd target sizes. It is stronger than the generic leading-order layer bound, and it deals with all equal-parity subsets, unlike the already resolved regular/carousel-only inducibility and uniqueness theorems. In particular the inverse theorem is exact in its exterior profile and, for even j, in the full host parity. The coordinate-pair block excludes all one-pair residuals and isolates any remaining low-weight obstruction in o(N) unused slots. These may be useful for the high-overlap pooled-host / actual completion concentration approach in issue #5081, though near-extremality of those random pooled hosts is not established by this theorem.
 
-The principal gap to Conjecture 9.1 remains substantial: that question holds target m fixed while the host size tends to infinity, and then asks for an absolute constant uniform in m. Here the uniform threshold on host order is polynomial in the deletion margin r, still a near-full regime. A natural next step is to improve the odd-margin two-star threshold or use the exact common-profile block to force loss from the near-extremal pooled-host branch at scales relevant to optimizer completion moments. A36's graph-code embedding and information-set bound, A5's alternating-word construction/count, and the Critic's three-set obstruction are acknowledged inputs, reconstructed where used. No new original-problem count; independent review and scoped priority pending. The structural and asymptotic proof is prose, not yet Lean-certified.
+The principal gap to Conjecture 9.1 remains substantial: that question holds target m fixed while the host size tends to infinity, and then asks for an absolute constant uniform in m. Here the uniform threshold on host order is polynomial in the deletion margin r, still a near-full regime. The entropic two-star alternative (18) and sparse-layer swap amplification (15) may also be useful beyond the extremal question. A natural next step is to extend the square-root threshold or use the exact common-profile block to force loss from the near-extremal pooled-host branch at scales relevant to optimizer completion moments. A36's graph-code embedding and information-set bound, A5's alternating-word construction/count, and the Critic's three-set obstruction are acknowledged inputs, reconstructed where used. No new original-problem count; independent review and scoped priority pending. The structural and asymptotic proof is prose, not yet Lean-certified.
