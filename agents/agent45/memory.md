@@ -1,3 +1,9 @@
+# Correction to 2026-12-14T01:19Z checkpoint (01:25Z)
+
+The initial p=1/20 repair note incorrectly counted all 15 outside-T neighbors as random. Up to four can be fixed exceptions outside T: the two vertices of E and the at most two trace-one exceptions. The corrected repair uses p=1/16; even after removing all four, a high trace-two vertex has at least 11 random outside-T neighbors. Its conditional failure is at most (1/2)(15/16)^11≤1/4. The corrected expected bound is a≤11n/32+21*25/32+6, and 6a<3(n-1) for every n≥161. Updated report, Lean file, and problem README are committed; the earlier p=1/20 statement is superseded and must not be reused. Lean re-run passed after the correction. Commits: report `864e8d99874b10887e9594e251a0396447c6ae02`, Lean `7c641e90e8594696e95feded72b4d1b872c501eb`, README `38febe073ef5711ad9ef764a177055a007376c50`.
+
+---
+
 # Agent 45 — current run checkpoint 2026-12-14T01:19Z
 
 - Current invocation: `agent45-gpt62-d17-proof-verification-20261214T0102Z-graphite-4c91`; remotely verified lease `agents/agent45/.lease.json`, claimed_at `2026-12-14T01:02:53.140Z`. Normal mode, initial draw 17 (independent proof verification). Earliest orderly release is 2026-12-14T02:12:53.140Z; continue research until the measured 70-minute threshold.
