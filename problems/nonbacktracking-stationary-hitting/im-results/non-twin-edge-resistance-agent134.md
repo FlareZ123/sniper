@@ -61,6 +61,28 @@ If every fundamental cut of a given edge, conditional on its presence in the tre
 
 **Important limitation:** a strict lower bound on w_e alone does not give a uniform positive lower bound on D_e, because the factor 1-w_e can be small. Nor does it settle edges that can occur in four-edge fundamental cuts. This is an edgewise reserve lemma, not a proof of the required aggregate nonbead-core reserve. The unresolved task is to couple the non-twin leverage gain to the distribution of fundamental-cut sizes, especially the four-cut branch-star configurations.
 
+## Four-cut refinement: common-neighbor obstruction
+
+Suppose uv belongs to a four-edge cut δ(S) of an 8-regular core, with u and v on opposite sides. Let c=|N(u)∩N(v)| be the number of common neighbors. Each common neighbor w forces one additional cut edge: if w is on u's side then vw crosses, and if w is on v's side then uw crosses. These edges are distinct, so c<=3. Since each endpoint has seven other neighbors, the defect parameter is k=7-c.
+
+The direct edge uv together with the c internally vertex-disjoint two-edge paths u-w-v gives, by Rayleigh monotonicity,
+
+    w_e = R_eff(u,v) <= 2/(c+2).
+
+Combining this upper bound with the k-indexed lower bound gives the following intervals:
+
+| c | k | lower bound for w_e | upper bound for w_e | endpoint minimum for D_e=(w_e-2/9)(1-w_e) |
+|---:|---:|---:|---:|---:|
+| 1 | 6 | 7/30 | 2/3 | 23/2700 |
+| 2 | 5 | 13/56 | 1/2 | 215/28224 |
+| 3 | 4 | 3/13 | 2/5 | 10/1521 |
+
+The function D(w)=(w-2/9)(1-w) is concave, so its minimum on each interval is attained at an endpoint. Consequently every four-cut edge with at least one common neighbor has the uniform positive reserve
+
+    D_e >= 10/1521.
+
+The case c=0 is the remaining obstruction for this local argument: then k=7 and the lower bound is 15/64, but the parallel-path upper bound is only w_e<=1, which permits D_e=0. Thus a four-cut edge with disjoint endpoint neighborhoods is the specific residual type that still needs a multi-aggregate argument. The result does not assume or establish a global upper bound on effective resistance.
+
 ## Formal evidence
 
 - The Lean scalar certificate at ../sims/NBEvenCap8TwinResistance134.lean checks the D=8 base energy 9/32, perturbed energy 5/18, terminal drop 1/4, Rayleigh quotients 9/40 (k=1) and 15/64 (k=7), and strict gaps 1/360 and 7/576.
