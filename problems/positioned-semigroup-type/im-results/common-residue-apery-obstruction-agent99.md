@@ -114,12 +114,12 @@ The second alternative is impossible for \(k_0=1\) or \(2\) under \(t\le d-2\); 
 Let \(m=t_1c+d(p_1u-s_1v)\) be the normalized \(j=1\) residue, and assume \(s_1>0\) (so \(m\notin H\)). Put \(q=\lfloor(Z+t_1)/d\rfloor\). Then
 \[
 C-w_Q
-=(Z+t_1-qd)c+
-d\big((X+p_1-qA)u-(s_1+1+qB)v\big).
+=(Z+t_1-q_1d)c+
+d\big((X+p_1-q_1A)u-(s_1+1+q_1B)v\big).
 \]
 Since \(C-w_Q\in H\), the displayed two-generator term must belong to \(T=\langle u,v\rangle\). Its \(v\)-coefficient is strictly negative, so its \(u\)-coefficient is at least \(v\). Therefore
 \[
-p_1\ge v-X+qA\ge v-X=v-A+1-P.
+p_1\ge v-X+q_1A\ge v-X=v-A+1-P.
 \]
 This is a necessary bound on the first residue. It does not yet transfer to the common extremal index \(j\) unless \(j=1\) is established.
 
