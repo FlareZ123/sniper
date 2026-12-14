@@ -113,19 +113,14 @@ int main(int argc, char** argv) {
           yp[k + 4] = modpow(y, k, p);
           zp[k + 4] = modpow(z, k, p);
         }
-        int smallpow[6][3] = {}; // e_i ranges from -2 through 3 after complementing a marked coordinate
-        for (int b = -2; b <= 3; ++b)
-          for (int k = 0; k <= 2; ++k) smallpow[b + 2][k] = modpow(b, k, p);
-
         for (int i = 0; i < 86; ++i) {
           for (const auto& t : rows[i].ties) {
             const int e0 = t.e[0], e1 = t.e[1], e2 = t.e[2], e3 = t.e[3];
             uint32_t f = static_cast<long long>(xp[e1 + 4]) * yp[e2 + 4] % p * zp[e3 + 4] % p;
             for (const auto& a : t.alphas) {
-              uint32_t c = f;
-              c = static_cast<long long>(c) * smallpow[e0 + 2][a.a0] % p;
-              c = static_cast<long long>(c) * smallpow[e1 + 2][a.a1] % p;
-              c = static_cast<long long>(c) * smallpow[e2 + 2][a.a2] % p;
+              uint32_t c = static_cast<long long>(f) * modpow(e0, a.a0, p) % p;
+              c = static_cast<long long>(c) * modpow(e1, a.a1, p) % p;
+              c = static_cast<long long>(c) * modpow(e2, a.a2, p) % p;
               M[i][a.col] = (M[i][a.col] + c) % p;
             }
           }
