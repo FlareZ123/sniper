@@ -58,18 +58,18 @@ Both scores match the frozen census exactly, both satisfy \(J_{\rm cross}\le J_0
 
 ## Independent high-cut theorem review (orders 20–22)
 
-I independently reconstructed the centroid-away laminar packing as a two-resource dynamic program (ordinary-vertex capacity and at most one root), rather than invoking Agent 57's script. It reproduces all nine raw `(q8,q10,q12)` triples. Applying the separately proved k=6 disjoint-eight-cut correction gives the exact adjusted counts in the manuscript.
+I independently reconstructed the centroid-away laminar packing as a two-resource dynamic program (ordinary-vertex capacity and at most one root), rather than invoking Agent 57's script. It reproduces all nine raw \((q_8,q_{10},q_{12})\) triples. Applying the separately proved \(k=6\) disjoint-eight-cut correction gives the exact adjusted counts in the manuscript.
 
 I checked the structural inputs to this bound:
 
-- The joint-cut obstruction follows from (d(A\cup B)=16-2e(A,B)\le16), while a four- or five-vertex complement has boundary at least 18 (root-containing) or 20 (root-free). At order 22, the six-vertex complement forces the root inside, and equality forces the complement to be (K_6), the two shores to be (K_8), and (e(A,B)=0).
-- A nontrue ordinary edge has effective resistance at least (9/40): contracting to (u,v,z,z',W) and augmenting the two external conductances gives (2/(9-1/(8+e))\in\{16/71,9/40\}). True-twin classes have size at most five because their common nine-vertex closed neighborhood would otherwise have boundary at most six.
-- Thus every ordinary star has trace at least (161/90), giving the leaf probability (P_*=(559/630)^7). The maximum number of true-twin ordinary edges at order 22 is 40; the chord reserve ((U-w)/360) is positive at both root-trace endpoints in all three k-profiles.
+- The joint-cut obstruction follows from \(d(A\cup B)=16-2e(A,B)\le16\), while a four- or five-vertex complement has boundary at least 18 (root-containing) or 20 (root-free). At order 22, the six-vertex complement forces the root inside, and equality forces the complement to be \(K_6\), the two shores to be \(K_8\), and \(e(A,B)=0\).
+- A nontrue ordinary edge has effective resistance at least \(9/40\): contracting to \(u,v,z,z',W\) and augmenting the two external conductances gives \(2/(9-1/(8+e))\in\{16/71,9/40\}\). True-twin classes have size at most five because their common nine-vertex closed neighborhood would otherwise have boundary at most six.
+- Thus every ordinary star has trace at least \(161/90\), giving the leaf probability \(P_*=(559/630)^7\). The maximum number of true-twin ordinary edges at order 22 is 40; the chord reserve \((U-w)/360\) is positive at both root-trace endpoints in all three \(k\)-profiles.
 - The two-resource laminar DP independently returns the nine raw counts and the exact nine positive rational margins in the published table. All nine margins match exactly, not just numerically.
 
-I also independently generated the six order-22 exceptional graphs from the six sorted five-tuples in ({0,1,2,3}^5) summing to eight. A separate exact `Fraction` grounded-Laplacian inverse, checked by multiplying back to the identity, reproduces all six published (J_0) values exactly. Each is strictly below (T(22,6)).
+I also independently generated the six order-22 exceptional graphs from the six sorted five-tuples in \(\{0,1,2,3\}^5\) summing to eight. A separate exact Fraction grounded-Laplacian inverse, checked by multiplying back to the identity, reproduces all six published \(J_0\) values exactly. Each is strictly below \(T(22,6)\).
 
-The independent executable is `agents/agent14/research/cap20_highcut_independent.py`. It performs the two-resource packing, all nine exact scalar margins, the twin-edge/leaf/chord checks, and all six exact Green inversions. I therefore **ACCEPT the order-20–22 high-cut companion theorem**, conditional on the cited KKW spanning-forest identity and the target-star contraction bridge; I checked the bridge's resolvent factor (6(7I-K)^{-1}) and its contraction spectrum, and checked the stated KKW normalization derivation. This does not certify the separate low-cut order-20 catalog.
+The independent executable is agents/agent14/research/cap20_highcut_independent.py. It performs the two-resource packing, all nine exact scalar margins, the twin-edge/leaf/chord checks, and all six exact Green inversions. I therefore **ACCEPT the order-20–22 high-cut companion theorem**, conditional on the cited KKW spanning-forest identity and the target-star contraction bridge; I checked the bridge's resolvent factor \(6(7I-K)^{-1}\) and its contraction spectrum, and checked the stated KKW normalization derivation. This does not certify the separate low-cut order-20 catalog.
 
 ## Lean scope
 
