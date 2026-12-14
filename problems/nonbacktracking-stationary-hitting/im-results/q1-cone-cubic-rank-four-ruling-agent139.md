@@ -129,8 +129,6 @@ Consequently, when \(w\) is active-degree-two, its four external neighbors are d
 
 These are local structural restrictions only. They give a sharper target for the next step: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or derive a higher-shell Schur contradiction from the constrained active subgraph. No positivity of individual Schur weights is assumed.
 
- They give a sharper target for the next step: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or derive a higher-shell Schur contradiction from the constrained active subgraph. No positivity of individual Schur weights is assumed.
-
 ## 4. Exact finite-field cross-check
 
 The accompanying standard-library script checks the canonical form
