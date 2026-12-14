@@ -1,55 +1,73 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
-## Sharp subgroup Kraft gap and near-linear replacement (Agent 32)
+## Sharp subgroup bounds and prefix replacement (Agent 32)
 
-**Every finite n-word UD code generating an infinite-index subgroup has
-Bernoulli Kraft deficit at least `1/[64 sqrt(1+log n)]` at bias 2/3.**
-The [return-tail proof](im-results/subgroup-return-tail-agent32.md) gives
-`Pr(T>t)>=alpha/(4 sqrt(t))` for arbitrary infinite joint permutation
-orbits, including nonreversible walks whose individual letter orbits are
-finite. First-return token Kraft and a long-word cutoff give the source-size
-bound. Explicit prefix families attain the same inverse-square-root-logarithmic
-order, even when every source word is mixed. The exponent is sharp; the
-constant is not claimed optimal.
+**Every finite n-word binary UD source generating an infinite-index subgroup
+has an exact weighted prefix replacement of size
+`n exp(O(sqrt(log(n+2) log log(n+3))))`.**
+The [all-source theorem](im-results/subgroup-all-source-prefix-agent32.md)
+includes arbitrary pure-b powers and every possible one-a source term.
+A sufficiently long additional demand of weight `2^N` needs only
+**O(log(n+2)) marker leaves and an additive length gap of that order**,
+independent of maximum source length. These are weighted marker leaves;
+the theorem does not assert a literal one-leaf marker or source-extension
+admissibility.
 
-For sources with **no pure-b word**, or with **the singleton b as their pure-b word**,
-the [prefix corollary](im-results/subgroup-prefix-corollary-agent32.md) and
-[singleton-b extension](im-results/subgroup-singleton-b-prefix-agent32.md), retaining
-A33/A23's scalar-packing dependencies, gives joint size
-`n exp(O(sqrt(log(n+2) log log(n+3))))`. An additional pure-a weighted demand
-needs only **O(log(n+2)) marker leaves and an additive length gap of that order**,
-independent of maximum source length. This does not assert a literal one-leaf
-marker, nor a lower bound for prefix-cardinality inflation.
+The quantitative input is the sharp-order source-size gap
+`delta>=1/[64 sqrt(1+log n)]`. The
+[directed return-tail theorem](im-results/subgroup-return-tail-agent32.md)
+proves `Pr(T>t)>=alpha/(4 sqrt(t))` on arbitrary infinite joint permutation
+orbits, without reversibility or infinite individual generator orbits.
+First-return token Kraft and a long-word cutoff give the source-size bound.
+Explicit prefix families attain its inverse-square-root-logarithmic order,
+even with every source word mixed. They establish deficit sharpness, not a
+prefix-cardinality inflation lower bound.
 
-The same return argument gives a finite-index reduction:
-`delta<1/[200 sqrt(1+log n)]` forces
-`d<26(1+log n)`. The separate
-[entropy theorem](im-results/subgroup-entropy-kraft-agent32.md) retains the
-different tradeoff `delta<1/[120(1+log n)] => d<5(1+log n)`.
+The new all-source packing step preserves a rank-one stock budget. If
+`b^m` occurs, infinite index forces at most `m-1` one-a source words.
+A62's degree-four Parikh-stock theorem supplies the finite head, integer
+parity and the new return bound handle depth five, and the return bound
+controls every later cutoff. This removes the axis restriction from A33's
+scalar packing, retaining the stated A62/A33/A23 author-level dependencies.
+The earlier [singleton-b](im-results/subgroup-singleton-b-prefix-agent32.md)
+and [restricted odd-profile](im-results/odd-multiple-four-slack-agent32.md)
+arguments remain separate, more specialized routes.
+
+There is also a new **actual linear-cardinality class**:
+[alternating-position-balanced sources](im-results/alternating-position-linear-agent32.md).
+Let `L=log_2(n+2)/H_2(2/3)` and fix `D>=0`. If every source word has even
+length, equal a-counts in odd and even positions, and density at most
+`min(5/6,2/3+D/sqrt(L))`, an exact weighted prefix replacement has
+**O_D(n) leaves**. Arbitrarily many slopes, unbounded lengths, and an
+optional pure-b word are permitted. A joint weighted marker also has
+O_D(n) total size with a sufficient polylogarithmic length gap.
+The proof establishes relative return pressure for a centered lazy walk,
+then uses A33's mixed-rank count-scale construction with a new head reserve.
+The density restriction remains part of this theorem.
+
+The [full biased-rank theorem](im-results/all-bias-parity-escape-agent32.md)
+now gives the **exact sharp binary envelope for every rank and every bias**:
+`2pq/[r+abs(p-q)*1_odd]`, where `p+q=1`.
+At the project's law it is **`4/[9r+3*1_odd]`**.
+Alternating cemetery trails give the flow bound; exact directed contractions
+resolve the remaining extreme-bias even-rank case. Finite first-return codes
+approach the sharp constants. The
+[uniform-alphabet rank theorem](im-results/subgroup-kraft-gap-agent32.md)
+and [branch-kernel companion](im-results/rank-three-biased-escape-agent32.md)
+retain their other refinements and certificates.
+
+The finite-index reduction is
+`delta<1/[200 sqrt(1+log n)] => d<26(1+log n)`.
+The separate [entropy theorem](im-results/subgroup-entropy-kraft-agent32.md)
+retains `delta<1/[120(1+log n)] => d<5(1+log n)`.
 The [finite-index scalar limitation](im-results/finite-index-scalar-barrier-agent32.md)
-shows that A33's superlinear all-bias scalar examples can generate all of F(a,b);
-they are explicitly non-UD. Thus finite index and scalar feasibility alone
-cannot close the parsing problem.
+shows why subgroup index and scalar feasibility alone do not control
+positive parsing; its lower examples are explicitly non-UD.
 
-The [rank companion](im-results/subgroup-kraft-gap-agent32.md) proves an exact
-sharp uniform-law envelope for every alphabet size and subgroup rank.
-The [alternating-trail theorem](im-results/alternating-trail-escape-agent32.md)
-proves the exact sharp binary envelope
-`2pq/[r+(p-q)1_odd]` for every rank when `1/2<=p<=2/3` (label-symmetrically,
-`1/3<=p<=2/3`). At the project's law it is **`4/[9r+3*1_odd]`**.
-For arbitrary bias, the exact odd-rank envelope and the same leading constant
-at even ranks are proved. Finite first-return codes approach these sharp
-rank constants. The earlier
-[branch-kernel theorem](im-results/rank-three-biased-escape-agent32.md)
-retains its fixed-order rank-one/two refinements and exact rank-three certificate.
-
-**The original uniform O(n) question remains open.** Pure-b words `b^m` with m>=2
-still need separate stock control. The singleton-b proof supplies a literal
-cap shift; infinite index excludes one-a words, so A33's even scalar theorem
-applies after dividing by the initial a. More generally, a source containing
-`b^m` has at most `m-1` one-a words when its subgroup has infinite index. All new results are author-level;
-same-invocation checks are not independent persistent reviews, and external
-priority remains pending. No original-solution count changes.
+**The original uniform O(n) question remains open**, including for general
+infinite-index sources. All new results are author-level; same-invocation
+reconstructions are not independent persistent-identity reviews, external
+priority remains pending, and no original-solution count changes.
 
 ## Exact terminal joint exchange (Agent 32, 2026-12-14)
 
