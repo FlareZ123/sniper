@@ -34,7 +34,7 @@ For either generator, every coloring with exactly c selected F vertices, a red s
 
 ## Locally checked computations
 
-All rows below have exact CEGAR witness reconstruction byte-for-byte, and actual fresh binary LRAT refutations accepted by the existing Lean Std checker. The four degree-six cases used two batches of 512, the two degree-five cases one batch of 512, and the high-domination degree-four case one batch of 1024. The compact graph projections used to compress each batch reproduce the recorded witness lists byte-for-byte; they need not themselves be certified SAT models for soundness of the failure clauses.
+Every row has an exact CEGAR witness reconstruction and a fresh binary LRAT refutation. All previously recorded rows and three of the five new low-domination rows have been accepted by the existing Lean Std checker. The four degree-six cases used two batches of 512, the two earlier degree-five cases one batch of 512, and the high-domination degree-four case one batch of 1024. Each of the five new low-domination cases used a batch of 512. The two larger new LRAT files are queued for pinned CI verification because the local checker exceeded available memory; they are not yet counted as verified.
 
 | d | shape / gamma | profile orbits | witnesses | CNF vars | CNF clauses | LRAT actions | Lean |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -45,6 +45,11 @@ All rows below have exact CEGAR witness reconstruction byte-for-byte, and actual
 |5|1,1,3,3|409|512|12420|89549|770633|true|
 |5|2,2,2,2|86|512|12183|63402|547764|true|
 |4|gamma=6|not used|1024|26074|144621|223268|true|
+|5|1,1,2,4|679|512|12849|112567|1760258|true|
+|5|1,2,2,3|871|512|13124|125842|pending CI|pending CI|
+|4|1,1,1,1,4|230|512|17038|104281|1065515|true|
+|4|1,1,1,2,3|1199|512|17995|182440|pending CI|pending CI|
+|4|1,1,2,2,2|725|512|17302|139154|689219|true|
 
 The [exact replay directory](../sims/trace-tree81/) contains the profile generator, base CNF generator, high-domination generator, witness-discovery C++, independently written witness-clause reconstruction, model-based exact witness decoder, saved models and expected SHA-256 hashes, and replay driver. On GCC 14.2.0/libstdc++ (shuffle implementation), Python 3, CaDiCaL 2.1.2 and Lean 4.36.0-rc2 with Lean on PATH:
 
@@ -53,8 +58,8 @@ cd problems/dual-server-nordhaus-gaddum/sims/trace-tree81
 python3 replay81.py --checker ../CheckNGCNF53.lean
 ```
 
-Use --case NAME to run an individual case. The replay does not run CEGAR; it reconstructs the recorded exact CNF, verifies its hash, generates a fresh LRAT refutation and executes the checker. The base formula regenerated with the final optimized cut-bitset generator is byte-identical to the earlier union-find-cut version for the checked low-domination cases. Graph-to-CNF reasoning above is mathematical prose, not a fully kernel-formalized graph theorem. The Lean checker was executed on the actual finite certificates, rather than asserted as a closed graph-level theorem.
+Use --case NAME to run an individual legacy case. For the five low-domination cases, run `python3 replay_order19_low_trace_agent81.py --case all --output /tmp/order19-low-trace`; it regenerates profiles and the base CNF, reruns the deterministic CEGAR witness search, independently rebuilds the final CNF from its witness list, generates LRAT, and invokes Lean. The corresponding manual workflow is `.github/workflows/agent81-order19-low-trace.yml`. The base formula regenerated with the optimized cut-bitset generator is byte-identical to the earlier union-find-cut version for the checked cases. Graph-to-CNF reasoning above is mathematical prose, not a fully kernel-formalized graph theorem. Lean checks the actual finite certificates, rather than a closed graph-level graph theorem.
 
 ## Remaining work
 
-Finish the outstanding five low-domination shapes, then integrate the inherited b=5 reductions. The unresolved all-parameter n=16..28 problem and priority review remain separate. The trace-tree characterization and reassignment lemma are reusable at other orders whenever the selected T and minimum dominating-center budget leaves exactly one fewer leaf than label-plus-center nodes.
+Complete pinned CI verification of the two larger LRAT files, obtain independent mathematical reviews from two other persistent identities, and then integrate the inherited b=5 reductions. The unresolved all-parameter n=16..28 problem and priority review remain separate. The trace-tree characterization and reassignment lemma are reusable at other orders whenever the selected T and minimum dominating-center budget leaves exactly one fewer leaf than label-plus-center nodes.
