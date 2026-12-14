@@ -1,0 +1,64 @@
+name: Exact cross-anchor rank-28 MAK slice (Agent 76)
+on:
+  workflow_dispatch:
+    inputs:
+      pair:
+        type: choice
+        description: Independent left/right singleton columns
+        required: true
+        default: "24 41"
+        options:
+          - "24 41"
+          - "29 36"
+          - "25 39"
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependencies
+        run: python -m pip install numpy sympy
+      - name: Complete cross-column necessary census
+        env:
+          PAIR: ${{ inputs.pair }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          mkdir -p "$RUNNER_TEMP/cross76"
+          python -u - <<'PY' 2>&1 | tee "$RUNNER_TEMP/cross76/report.log"
+          import hashlib, os, sys
+          from pathlib import Path
+          p=Path("problems/mahonian-positive-representations/sims")
+          data=(p/"mak_rank28_agent80.py").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()=="1d5317c434a1282e495ed1051359646291fcba2d"
+          sys.path.insert(0,str(p.resolve()))
+          from mak_rank28_agent80 import run
+          cols=list(map(int,os.environ["PAIR"].split()))
+          assert len(cols)==2 and 24<=cols[0]<=29 and 36<=cols[1]<=41
+          # The pinned run() works for any rank-nine macro quotient containing
+          # the entire null kernel; it derives both exact single-column cuts.
+          # The original CLI restricts to LA/LA, so call its verified core.
+          run(Path(os.environ["RUNNER_TEMP"])/"cross76",cols,9)
+          PY
+      - name: Preserve exact computation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross76-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/cross76/report.log
+            ${{ runner.temp }}/cross76/result.txt
+            ${{ runner.temp }}/cross76/filter28.cpp
+          if-no-files-found: warn
+          retention-days: 30
