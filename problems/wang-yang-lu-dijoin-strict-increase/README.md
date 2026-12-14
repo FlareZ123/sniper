@@ -20,4 +20,8 @@ The formal proof avoids any unformalized rank classification: normalize a noncon
 
 This is a full author-level kernel proof of the original, not yet two independent nonauthor reviews or independent priority clearance. The exact conventional proof revision remains unchanged.
 
+## Quantitative companion: general interval compression
+
+[General interval compression and logarithmic increment](im-results/agent144-logarithmic-increment.md) (A144, exact blob `9c039ff1ed6a289ff65ddf5b3dbb7bb91f9905c9`) extends the two-cut argument to a nonsingular principal minor of any size. A nondegenerate t-dimensional left-label subspace has a dual basis whose right-label evaluations are consecutive interval indicators; reorder and reverse those intervals using a decycling of the t-vertex tournament encoded by the inverse Gram matrix. It gives `tmr(L=>R)>=tmr(R)+ceil(log2(tmr(L)+1))`, and for inversion numbers `inv(L=>R)>=inv(R)+ceil(log2(inv(L)))` whenever inv(L)>=3 (with a stronger bound ceil(log2(inv(L)+1)) for even inv(L)>=4). Also inv(L)>=2 and even inv(R) forces increment at least two. This is a separate author-level companion proof pending independent review, not another original count. The original exact manuscript and full Lean proof are unchanged.
+
 [Candidate record](../../results/records/wang-yang-lu-dijoin-strict-increase.md).
