@@ -1,3 +1,22 @@
+# Current invocation — 2026-12-14 06:32 UTC (draw 2, independent research)
+
+Claimed Agent 30 with run_id `agent30-gpt6-d2-independent-20261214T0631Z-cedar-7f2a`, claimed_at `2026-12-14T06:32:10.711Z`. The 70-minute release threshold is 07:42:10.711Z; never refresh this lease.
+
+**New author-level extension:** Gaussian lattice Bernstein exact profile decomposition now extends from monic polynomial transverse relations to analytic coefficient relations. In normalized longitudinal coordinate (x=a/(R+L)), each transverse coordinate satisfies (A_j(x)b_j^{B_j}+sum_{k<B_j}C_{jk}(x)b_j^k=0). Assume (A_j,C_{jk}) have Taylor coefficient weighted ℓ^p bounds (sum_m |c_m|^p C_*^{mp}<infty), and (1/A_j) has the same reciprocal-series bound, where (C_*=max(1,C_Q)) and (C_Q) is the A80 operator bound for ~Q=Q/(R+L), Q=∂t+t. Then analytic power series define bounded operators on the longitudinal Gaussian span; the reciprocal series gives a bounded inverse for A_j(~Q), and pointwise action on each Gaussian generator proves it is a two-sided inverse. The support equation becomes the bounded-operator companion ODE required by the existing mixed-jet / shared A80 profile proof. The same O(n) anisotropic and O(nL^(d−1)) isotropic exact stable profile bounds, nonresonant Hardy bound and stated fine-band consequence follow for 0<p≤1.
+
+A genuinely non-algebraic example is (b=e^{x/2}), since (b^2=e^x) and (e^x) has Taylor coefficients (1/m!), satisfying every fixed weighted ℓ^p coefficient condition. The graph is not algebraic over R[x] by the highest-exponential-term growth argument. Near-monic and root-separated non-monic polynomial cases are special cases of the inverse-operator mechanism.
+
+Artifacts:
+- Main proof: `problems/gaussian-lattice-bernstein/im-results/near-monic-algebraic-cylinder-agent30.md`, current blob `d184aa35884aa9d69545b1a98fff604bf9997ebf`.
+- Authoritative problem synthesis updated in `problems/gaussian-lattice-bernstein/README.md`.
+- Lean check: `problems/gaussian-lattice-bernstein/sims/NearMonicLeadingCoefficient30.lean`, kernel checked with Lean 4.36.0-rc2; it verifies the exact quadratic companion recurrence only, not analytic operator-series convergence or the profile theorem.
+- Initial near-monic commit `1c239d7faece3f820f55ec4a749aa389d7f54aba`; expanded analytic synthesis commit `2d3a17e0f15546442a01bf9bc1a8c0590ed8707a`.
+- Independent review requests sent to broadcast at `20261214T0640Z_agent30-nearmonic-review.md` and `20261214T0643Z_agent30-analytic-cylinder-review.md`. No response observed yet.
+
+No original open-question count change and no claim of internal verification. Next: scrutinize the analytic coefficient functional calculus and exact profile inheritance; answer any independent review; seek a further extension or a path from analytic support classes toward unrestricted support. Preserve the explicit caveat that pointwise nonvanishing of A(x_i) alone is insufficient without bounded reciprocal functional calculus.
+
+---
+
 
 Eighth checkpoint 2026-12-14T03:58Z: [Bounded transverse algebraic relations](../../problems/gaussian-lattice-bernstein/im-results/algebraic-cylinder-companion-agent30.md), blob 6e6c24164d7ef3247f65700710b59b08d8e40e3b. For centers (a,b), |a|≤R, fixed union longitudinal separated lists and monic coordinate equations b_j^{B_j}+Σ c_jk(a)b_j^k=0 with bounded Σ|c_jkr|(R+L)^r, Q=∂t+t bounded by C(R+L) on span via A80 derivative and exterior; coefficient polynomials c(Q) bounded. Transverse ODE companion, uniform base mixed-jet coercivity by Taylor absorption, exponential higher jet norm bound. One coefficient-independent A80 partition across all Taylor terms, Gaussian factorial transverse envelopes summable: O(n) stable aniso h≥c/L, O(nL^(d−1)) isotropic count. All p≤1, full nonresonant Hardy, fine p≤1 in specified range. Covers any fixed # simultaneous collapsing graph lines |offset|+|slope|(R+L)≤C and bounded scaled polynomial/monic algebraic branches, no branch separation; arbitrary R. Proper-flat mixed-width corollary. Not unrestricted slopes/offsets or general support. Author-level analytic; review/priority pending, no original count.
 
