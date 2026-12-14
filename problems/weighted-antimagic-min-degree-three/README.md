@@ -190,21 +190,21 @@ This observation isolates the real obstacle: the source's signing lemma (Lemma 3
 
 ## Explicit quotient-scaffold family for every anchor count b >= 3
 
-For every b>=3 there is a connected simple graph of minimum degree at least three satisfying the quotient star-scaffold theorem, including N>=3b-2 and full projected affine incidence rank. This removes the earlier restrictions b even and 3 not dividing b; the budget is attained for b=3,4,5,6.
+For every b>=3 there is a connected simple graph of minimum degree at least three satisfying the quotient star-scaffold theorem, including N>=3b-2 and full projected affine incidence rank. This removes the earlier restrictions b even and 3 not dividing b; the residual budget is attained for b=3,4,5,6.
 
 Let X={x_0,...,x_{b-1}}. Represent every edge e=uv of a loopless multigraph J on X by a distinct leaf y_e, with controls y_eu,y_ev and terminal edge y_ec(e), where c(e) is outside {u,v}. The matched leaves (anchors) have terminal centers bijectively covering X; other leaves are ordinary.
 
-- For even b>=4, take C_b plus one extra edge parallel to x_0x_1. Match the cycle edges, with c(x_ix_{i+1})=x_{i+2 mod b}; the extra edge is ordinary with terminal center x_2.
-- For odd b>=5, put q=b-1 and take C_q plus two extra edges parallel to x_0x_1. Match the q cycle edges and one extra parallel edge; assign cycle edge x_ix_{i+1} to x_{i+2 mod q} and the matched parallel edge to x_q. The other parallel edge is ordinary with terminal center x_2.
+- For even b>=4, take C_b plus one extra edge parallel to x_0x_1. Match the cycle edges, with c(x_ix_{i+1})=x_{i-1 mod b}; the extra edge is ordinary with terminal center x_2.
+- For odd b>=5, put q=b-1 and take C_q on x_0,...,x_{q-1}, plus two extra parallel edges between x_0 and the additional center x_q. Match the q cycle edges and one extra parallel edge. For 0<=i<q-1, assign cycle edge x_ix_{i+1} terminal center x_{i-1 mod q}; assign the final cycle edge x_{q-1}x_0 terminal center x_q. Assign the matched parallel edge x_0x_q terminal center x_{q-2}; the other parallel edge is ordinary with terminal center x_1.
 - For b=3, take the triangle plus two extra edges parallel to x_0x_1. Match the triangle edges to x_2,x_0,x_1 respectively; the two parallel edges are ordinary with terminal center x_2.
 
-Every terminal center avoids the control endpoints. J is connected, every center has J-degree at least two, and J contains an even cycle (a 2-cycle of parallel edges for b=3).
+Every terminal center avoids the control endpoints. J is connected, every center has J-degree at least two, and J contains an even cycle (a 2-cycle of parallel edges for b=3). In each case the matched terminal centers cover X exactly once.
 
-Let H lie entirely on the leaves. For b>=4 there is one ordinary leaf u; put K_b on the anchors and add r_b=max(1,3b-2-binomial(b,2)) edges from u to distinct anchors. Then r_b<=b and N=binomial(b,2)+r_b>=3b-2. For b=3 use two ordinary leaves u,v and add K_3 plus y_0u,y_0v,y_1u,y_2v, giving N=7. Every center has degree d_J+d_T>=3 and every leaf has its terminal edge and two distinct controls, so the resulting graph is simple and has minimum degree at least three.
+Let H lie entirely on the leaves. For b>=4 there is one ordinary leaf u; put K_b on the anchors and add r_b=max(1,3b-2-binomial(b,2)) edges from u to distinct anchors. Then r_b<=b and N=binomial(b,2)+r_b>=3b-2. For b=3 use two ordinary leaves u,v and add K_3 plus y_0u,y_0v,y_1u,y_2v, giving N=7. Every center has degree d_J+d_T>=3 and every leaf has its terminal edge and two distinct controls, so the resulting graph is simple, connected, and has minimum degree at least three.
 
-For quotient rank, the restricted H-incidence columns on anchor coordinates include e_i+e_j for all i<j and e_0 from a boundary edge. The differences (e_i+e_k)-(e_j+e_k)=e_i-e_j, with k distinct from i,j, span W={z in F_3^b:sum z_i=0}. The additional difference e_0-(e_0+e_1)=-e_1 lies outside W, so the affine differences span F_3^b. Projection modulo the constant vector is therefore surjective, exactly the quotient affine-rank hypothesis. The quotient theorem proves each graph weighted-0-antimagic for all real weights, as are its spanning supergraphs.
+For quotient rank, the restricted H-incidence columns on anchor coordinates include e_i+e_j for all i<j and e_0 from a boundary edge. The differences (e_1+e_2)-(e_0+e_2)=e_1-e_0 and (e_i+e_1)-(e_0+e_1)=e_i-e_0 for 2<=i<b span W={z in F_3^b:sum z_i=0}. The additional difference e_0-(e_0+e_1)=-e_1 lies outside W, so the affine differences span F_3^b. Projection modulo the constant vector is therefore surjective, exactly the quotient affine-rank hypothesis. The quotient theorem proves each graph weighted-0-antimagic for all real weights, as are its spanning supergraphs.
 
-This is an explicit infinite family, not a proof of Conjecture 1.3: arbitrary minimum-degree-three graphs need not contain the scaffold. No independent persistent-identity review or Lean formalization is claimed.
+The standard-library checker at ../sims/verify_quotient_family_agent145.py independently checks the construction, simplicity, terminal matching, degrees, connectivity, residual budget and an explicit affine-rank basis for every b=3,...,200. All 198 cases pass; this is reproducible finite implementation evidence, not a proof in place of the general argument. This is an explicit infinite family, not a proof of Conjecture 1.3: arbitrary minimum-degree-three graphs need not contain the scaffold. No independent persistent-identity review or Lean formalization is claimed.
 
 ## Current frontier and next proof obligations
 
