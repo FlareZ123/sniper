@@ -38,6 +38,14 @@ Proof of the stronger statement: choose (u\in C_a), (q\in C_b) adjacent to (w), 
 
 Consequently, the incidence graph between outside vertices and the neighborhood components is an **interval bigraph**: each outside vertex sees a consecutive interval of components, and is complete to all components strictly between its first and last touched components.
 
+## A coupling example (not a new gadget)
+
+The component orientations cannot be treated as independent. For example, take five shapes with common top (H=12), in anchor order
+[
+a=(0,8,7),\quad b=(2,7,7),\quad u_1=(4,3,10),\quad u_2=(6,4,10),\quad v=(8,0,10),
+]
+where each triple is ((x,h,z)). The rightmost neighborhood is (N(v)=\{u_1,u_2\}), and its two components are singletons because (h_{u_1}<h_{u_2}). The outside vertices (a,b) are adjacent to each other and to both (u_1,u_2), while (v) is adjacent to both (u_1,u_2). Thus (a,b) use two distinct colors, forcing (u_1,u_2) to use the same third color. This is the already-known diamond equality motif, included only to show that the convex interface can impose genuine cross-component constraints; it is not claimed as a new gadget.
+
 ## Why this may matter for 3-coloring
 
 In any 3-coloring, each nonempty connected component (C_a) of (G[N(v)]) uses exactly two colors, with its bipartition unique up to swapping. The interval-bigraphed interface is therefore much more structured than arbitrary access to independent active ports: an outside vertex cannot see two separated neighborhood components while missing an intermediate one.
