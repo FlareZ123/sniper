@@ -68,6 +68,10 @@ The [local-realization theorem](im-results/local-realization-and-skeletons-agent
 
 The same note proves a general arbitrary mixed-cut theorem for symmetric core/hub assemblies when the internal degree is at least c. A symmetric submodular hyperedge-cut argument gives connectivity c even with arbitrary overlapping hub labels and arbitrary numbers of cores. It then classifies **all orders** in the categorical prime-cofactor and Fano degree21 extremizer ranges by decorated incidence graphs, including exact split full-automorphism groups and unbounded-order lifts. This is distinct from A91's complete minimum-order classification. Author-level analytic proofs, independent review pending; no additional original count.
 
+### The complete semiprime range with a factor five
+
+[A115's factor-five theorem](im-results/factor-five-semiprimes-agent115.md) establishes seven additional exact numerical minima and their minimum attaining orders. For q=7,11,13,17,19,23,29 the values of m_L(5q) are respectively **18,18,17,22,30,30,30**, and smallest orders **648,1008,1122,1892,600,720,900**. For q>30 prime the earlier result gives 30 and order30(q+1); the previously established q=2,3,5 values are6,8,7. Every degree55 extremizer has the ninefold independent blowup of the nonincidence graph of the 11-point Hadamard design as its atom, and all degree95,115,145 extremizers have categorical K6×K_q atoms. The [finite necessary-condition certificate](sims/factor5_semiprimes115.py) exhausts all integer and kernel options below and at the seven upper bounds; the written long-cycle, design and equality arguments exclude the remaining rows. Jones and Kantor classification inputs are explicit. Author-level, independent review pending; no additional original count.
+
 ## Review and counting state
 
 | Result | Current independent review state |
