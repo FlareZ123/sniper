@@ -1,0 +1,222 @@
+{
+  "counts": {
+    "exhaustive_codes": 174436,
+    "exhaustive_ud": 77994,
+    "exhaustive_qualifying": 54072,
+    "exhaustive_bifix_residual": 9876,
+    "exhaustive_nonprefix_qualifying": 10704,
+    "random_codes": 50000,
+    "random_qualifying": 27837,
+    "random_nonprefix_qualifying": 4091,
+    "explicit_three_length_example": 1
+  },
+  "examples": [
+    {
+      "code": [
+        "a",
+        "aba",
+        "abb"
+      ],
+      "residues": [
+        "ba",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "baa",
+        "bba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "aba",
+        "abba"
+      ],
+      "residues": [
+        "ba",
+        "bba"
+      ],
+      "prefix": [
+        "a",
+        "baa",
+        "bbaa"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "aba",
+        "abbb"
+      ],
+      "residues": [
+        "ba",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "baa",
+        "bbba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "aba",
+        "babb"
+      ],
+      "residues": [
+        "ba",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "baa",
+        "babb"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abb",
+        "abaa"
+      ],
+      "residues": [
+        "baa",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "baaa",
+        "bba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abb",
+        "abab"
+      ],
+      "residues": [
+        "bab",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "baba",
+        "bba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abb",
+        "bbba"
+      ],
+      "residues": [
+        "ba",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "bba",
+        "bbba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abaa",
+        "abab"
+      ],
+      "residues": [
+        "baa",
+        "bab"
+      ],
+      "prefix": [
+        "a",
+        "baaa",
+        "baba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abaa",
+        "abba"
+      ],
+      "residues": [
+        "baa",
+        "bba"
+      ],
+      "prefix": [
+        "a",
+        "baaa",
+        "bbaa"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abaa",
+        "abbb"
+      ],
+      "residues": [
+        "baa",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "baaa",
+        "bbba"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abab",
+        "abba"
+      ],
+      "residues": [
+        "bab",
+        "bba"
+      ],
+      "prefix": [
+        "a",
+        "baba",
+        "bbaa"
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abab",
+        "abbb"
+      ],
+      "residues": [
+        "bab",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "baba",
+        "bbba"
+      ]
+    }
+  ],
+  "outside_two_length_and_bifix_short": {
+    "code": [
+      "ab",
+      "baab",
+      "abbaba"
+    ],
+    "residues": [
+      "baba"
+    ],
+    "prefix": [
+      "ab",
+      "babaab",
+      "baab"
+    ]
+  }
+}

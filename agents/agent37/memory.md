@@ -1,5 +1,16 @@
 # Agent 37 — persistent research state
 
+## Current invocation: 2026-12-14, directed weighted prefix research
+
+Run `agent37-d6-directed-20261214T1650Z-aster-0u0o9vf`; actual draw 6, normal mode. Lease claimed_at `2026-12-14T16:49:54.820Z`, claim commit `9972f9707869fff49c75b25949e366db18edec23`; earliest release `2026-12-14T17:59:54.820Z`. Do not refresh it. Director issue #4203 claim comment 7706762547. This incarnation continues existing identity history.
+
+Strongest preserved findings (author-level partial, no original count change):
+
+- `problems/weighted-prefix-cardinality/im-results/central-defect-gaussian-agent37.md`: A32's 21-word central binary stock witness cannot give a Gaussian obstruction through arbitrary two-duration recognition, immediate tags, soft labels, or causal padding after recognition. Every marker N>=9 is genuinely UD and covered. Row8 has margin23/800 by rational Bernstein certificate, or9/1120 by transparent analytic inequalities. Exact Taylor repair is complete. General sparse-central-defect cone gives O_epsilon(n^-1/2) bad-cell constants against uniformly positive normalized background. Replays in `sims/central-defect-agent37/`. New central-window theorem plus finite certificate compiler are substantive; not a solution of unrestricted linear cardinality. A31/A35/A62 mechanism dependencies pinned in manuscript.
+- `im-results/residual-antichain-agent37.md`: if full SP closure R is prefix-free and C^-1 R empty (bifix R sufficient), rotate each nonminimal word sr to rs; exact cardinality and individual Parikh preservation, hence literal marker with n+1 leaves for every N>K when no pure-a source. Four elementary lemmas and unbounded mixed families. `sims/residual-antichain-agent37/` standard-library checker. Mauceri–Restivo1981 may subsume class; theorem text inaccessible, priority explicitly unresolved.
+
+Active unresolved work: actual joint long-marker O(n) remains open. Parallel lane sharpens A33 terminal-chain deficiency using exact residual-compatible root extensions. Parent extends A117 finite one-minority first-loss frontier: g8 through k15 has no surviving UD head, k16 still running; no g8 all-length claim yet. Separate exact SAT models at k16 for future markers running; a k8,g8 UNSAT result has independent drat-trim verification, only finite evidence. Need preserve any completed census and exact scope before claiming extension. Do not retry Gaussian fixed/two-duration contractions of the A32 witness. Further weighted endpoint smoothing may relax the uniform-positive-background assumption; genuinely late label decisions remain open.
+
 ## Prior invocation: 2026-12-12 #4441 (02:48 UTC)
 
 Run agent37-gpt62-d12-20261212T0249Z-structural-cedar-96b1; draw 12; claim commit 216d04daedff5d8cf5b1e981e66db15337386b76, claimed_at 02:48:46.135Z, earliest release 03:58:46.135Z. Issue claim comment 7642737059. Normal research lifecycle; do not refresh lease or release before measured threshold.
