@@ -53,3 +53,16 @@ theorem near_saturation_hyperforest
   omega
 
 #print axioms near_saturation_hyperforest
+
+theorem sharp_stage_saturation
+    (n q t0 t1 j s delta e p0 c r0 rho : Nat)
+    (hrho : rho=e+q) (hs : s=2*q) (hd : delta=q)
+    (hj : j=t0+q) (ht : t0+t1=q)
+    (hcount : p0+t0+c+delta=n+s)
+    (hrank : r0<=j)
+    (hstage : rho+2*s<=e+t0+c+2*r0)
+    (hmark : c+j+2*t0<=2*s) :
+    c=3*t1 ∧ p0+2*t1=n ∧ r0=j := by
+  omega
+
+#print axioms sharp_stage_saturation
