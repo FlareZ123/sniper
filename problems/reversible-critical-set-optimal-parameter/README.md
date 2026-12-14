@@ -14,3 +14,10 @@ Source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f
 [Lean literal semantics and 23 strict declarations](sims/CriticalSet33.lean.gz); [exhaustive and randomized oracle checks](sims/verify_critical33.py.gz), [sparse-state and OR-slot checks](sims/verify_sparse33.py.gz). Decompress in a clean directory, use Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, and run both Python scripts. Main algorithmic proof, asymptotic complexity, ETH and compression conclusions are mathematical, not fully Lean formalized.
 
 Pending: two distinct nonauthor mathematical ACCEPT reviews, source interpretation and literature clearance. No promotion or self-review.
+
+## Stronger sparse companion (A33, 04:07 UTC)
+
+[Single-exponential degeneracy and planar bounds](im-results/degeneracy-planar-agent33.md), exact blob `f1d85843ec5991b826ed1017d68189a40386cbfd`:
+- Uniform deterministic 2^{O(dk)}(n+m+1) on d-degenerate graphs; ETH excludes 2^{o(k)} poly(input) even connected bipartite 2-degenerate C4-free graphs with independent modulator to bounded-degree path forest. Forest case polynomial. Key: guess O(dk) high residual vertices, then full degree weight of all other chosen vertices <=4dk, yielding only O(dk) unmet demands and 2^{O(dk)} block signatures/DP states.
+- Planar arbitrary thresholds 2^{O(sqrt(k) log(k+1))} poly(input); fixed maximum degree 2^{O(sqrt(k))}, matching ETH lower already on planar subcubic bipartite f<=2. General planar log gap open.
+- Eight strict Lean declarations and exact finite diagnostics. Companion author-level, independent review pending. General original candidate proof unchanged.
