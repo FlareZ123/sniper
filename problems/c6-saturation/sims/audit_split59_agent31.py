@@ -119,43 +119,51 @@ def audit_six_vertex_marked_graph_lemma():
 def audit_t0_b3_c4_configuration():
     """Enumerate the closed local model B-C-C-B-C-C-B.
 
-    Three B vertices have one mark port each. For every hue assignment, add
+    Three B vertices have one mark port each. Enumerate all five partitions
+    of those ports into actual marks, all hue assignments to the marks, and
     every subset of permitted same-hue marked edges. Check C6-freeness and
-    five-path coverage of every missing pair among the four C vertices.
+    five-path coverage of every missing pair among the four C vertices and
+    every mark-to-C pair.
     """
     import itertools
 
-    vertices = ("x", "y", "p", "q", "r", "a", "b", "c",
-                "u", "c1", "c2", "w", "c3", "c4", "v")
-    fixed = [
-        ("x", "y"), ("x", "p"), ("p", "q"), ("q", "r"), ("r", "y"),
-        ("a", "u"), ("b", "w"), ("c", "v"),
+    fixed_connector = [
         ("u", "c1"), ("c1", "c2"), ("c2", "w"),
         ("w", "c3"), ("c3", "c4"), ("c4", "v"),
     ]
     checked = 0
     survivors = []
-    for hues in itertools.product(("X", "Y"), repeat=3):
-        hub_edges = [(("x" if h == "X" else "y"), m)
-                     for h, m in zip(hues, ("a", "b", "c"))]
-        allowed = [(m, n) for i, m in enumerate(("a", "b", "c"))
-                   for j, n in enumerate(("a", "b", "c")) if j > i
-                   and hues[i] == hues[j]]
-        for subset in range(1 << len(allowed)):
-            edges = fixed + hub_edges + [
-                e for i, e in enumerate(allowed) if (subset >> i) & 1
-            ]
-            g = {v: set() for v in vertices}
-            for u, v in edges:
-                g[u].add(v)
-                g[v].add(u)
-            checked += 1
-            if has_c6(g):
-                continue
-            cs = ("c1", "c2", "c3", "c4")
-            if all(v in g[u] or has_path(g, u, v, 5)
-                   for u, v in combinations(cs, 2)):
-                survivors.append((hues, subset, edges))
+    partitions = ((0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (0, 1, 2))
+    for partition in partitions:
+        num_marks = max(partition) + 1
+        marks = tuple(f"m{i}" for i in range(num_marks))
+        port_edges = [("u", marks[partition[0]]),
+                      ("w", marks[partition[1]]),
+                      ("v", marks[partition[2]])]
+        for hues in itertools.product(("X", "Y"), repeat=num_marks):
+            hub_edges = [(("x" if h == "X" else "y"), m)
+                         for h, m in zip(hues, marks)]
+            allowed = [(marks[i], marks[j]) for i in range(num_marks)
+                       for j in range(i + 1, num_marks) if hues[i] == hues[j]]
+            for subset in range(1 << len(allowed)):
+                edges = [("x", "y"), ("x", "p"), ("p", "q"),
+                         ("q", "r"), ("r", "y")] + fixed_connector + port_edges + hub_edges + [
+                    e for i, e in enumerate(allowed) if (subset >> i) & 1
+                ]
+                vertices = {z for edge in edges for z in edge}
+                g = {z: set() for z in vertices}
+                for u, v in edges:
+                    g[u].add(v)
+                    g[v].add(u)
+                checked += 1
+                if has_c6(g):
+                    continue
+                cs = ("c1", "c2", "c3", "c4")
+                mark_c_pairs = [(m, c) for m in marks for c in cs]
+                pairs_to_check = list(combinations(cs, 2)) + mark_c_pairs
+                if all(v in g[u] or has_path(g, u, v, 5)
+                       for u, v in pairs_to_check):
+                    survivors.append((partition, hues, subset, edges))
     assert checked == 48
     assert not survivors
     return checked, len(survivors)
