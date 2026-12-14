@@ -110,7 +110,7 @@ For the last inequality, \(e<3\) and
 \[
 3(3/5)^{16}<1/1000
 \]
-suffice; the latter rational inequality is checked in the Lean artifact below. Since \(\|F(t)\|\ge1\), normalization does not increase the distance. Thus
+suffice; the latter rational inequality is checked in [the Lean certificate](../sims/PolynomialCurveThreshold12.lean). Since \(\|F(t)\|\ge1\), normalization does not increase the distance. Thus
 \[
 \|(I-P_A)k_{z(t)}\|<1/100
 \quad\text{for all }|t|\le1/2.
@@ -205,7 +205,54 @@ As \(R<|\eta|<2R\), it follows that \(E_R(x)\ge\min(1,\tau_c)\) for every \(x\in
 \]
 This proves the theorem.
 
-## 6. Interpretation and remaining gap
+## 6. Extension to every rational polynomial curve of fixed degree
+
+The monomial is only a convenient exact representative. Let \(P\in\mathbb Q[t]\) have degree \(m\ge2\). The real polynomial \((u,v)\mapsto\operatorname{Im}P'(u+iv)\) is not identically zero: otherwise the nonconstant holomorphic polynomial \(P'\) would take only real values on an open set. Hence choose \(t_0\) in the upper half of \(\{|t|<1/2\}\) with
+\[
+a:=\operatorname{Im}t_0>0,\qquad \operatorname{Im}P'(t_0)\ne0.
+\]
+Choose a positive rational \(\lambda\) sufficiently small that \(Q=\lambda P\) satisfies
+\[
+\sup_{|\zeta|=1}|Q(\zeta)|\le1,\qquad
+|\operatorname{Im}Q(t_0)|<a/4.
+\]
+This is possible because \(P\) is fixed and \(\lambda\) can be arbitrarily small. Let \(D\) be a positive integer such that \(DQ\in\mathbb Z[t]\), and let \(q_m\ne0\) be the leading coefficient of \(Q\).
+
+Use the same \(n=16H^2\) and \(t_j=j/(16n)\), but now take
+\[
+a_j=(Ht_j,HQ(t_j)),\qquad
+\kappa=D16^mn^m/H=D16^{2m}H^{2m-1}.
+\]
+For the first coordinate, \(\kappa Ht_j=D16^{m-1}n^{m-1}j\) is integral. For the second,
+\[
+\kappa H Q(t_j)=D16^mn^m Q(j/(16n))\in\mathbb Z,
+\]
+because \(DQ\) has integer coefficients and each monomial of degree at most \(m\) clears the denominator. The points are distinct by their first coordinates.
+
+Replace \(t^m\) by \(Q(t)\) in the entire function \(F\). The contour bound remains \(\|F(\zeta)\|\le e^{H^2}\), so the same \(1/100\) Lagrange remainder holds. The real map
+\[
+x(t)=(H\operatorname{Re}t,H\operatorname{Re}Q(t))
+\]
+has Jacobian \(-H^2\operatorname{Im}Q'(t)\), which is nonzero at \(t_0\). On a sufficiently small fixed rectangle around \(t_0\), this Jacobian has constant sign and is bounded away from zero. By also shrinking the rectangle, we have \(0.9a<\operatorname{Im}t<1.1a\) and \(|\operatorname{Im}Q(t)|<0.3a\). With \(R=3Ha/4\), the longitudinal frequency and full frequency vector both remain strictly in the annulus \([R,2R]\), with margins proportional to \(H\). The spatial-box and coherent-overlap argument of §5 therefore gives
+\[
+\int_{\mathbb R^2}E_R(x)\,dx\ge c_{P,c}H^2\asymp_{P,c}n.
+\]
+
+The \(m\)-th forward difference of the second-coordinate sequence is
+\[
+\Delta^m(HQ(t_j))\big|_{j=0}
+=\frac{Hq_m m!}{(16n)^m}\ne0.
+\]
+If the same sample values lie in \((\kappa')^{-1}\mathbb Z\), then this difference is a nonzero element of \((\kappa')^{-1}\mathbb Z\), so
+\[
+\kappa'\ge\frac{(16n)^m}{H|q_m|m!}
+=\frac{\kappa}{D|q_m|m!}.
+\]
+Here \(D|q_m|\) is the absolute value of the nonzero integer leading coefficient of \(DQ\). Thus the exponent \(2m-1\) is forced, up to a polynomial-dependent constant, for every equally spaced rational polynomial curve of degree \(m\). Degree one has \(\operatorname{Im}P'=0\), hence zero Jacobian and no two-dimensional occupancy region. Consequently degree two is the least-degree nondegenerate polynomial-curve obstruction, and its lattice transition is \(R^3\).
+
+This extension still does not address non-polynomial analytic curves or arbitrary finite supports. The Fraction checker remains an exact regression check for the monomial subfamily; the general rational-polynomial argument is analytic/algebraic prose, not formalized in Lean.
+
+## 7. Interpretation and remaining gap
 
 For each fixed degree \(m\), this gives a rational polynomial-curve obstruction at
 \[
