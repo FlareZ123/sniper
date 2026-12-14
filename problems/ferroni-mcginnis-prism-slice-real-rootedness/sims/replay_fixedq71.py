@@ -25,6 +25,12 @@ CASES={
   17:(47,42,1839,749980,3766192,375117,8602,67506,
       '032513738c63c31a4da5d1ca0c12239b39dae49bf6903732d53758dfaf75637e',
       11141071,93145,2954,375117,0),
+  18:(50,45,1869,749968,6547101,587794,10158,76342,
+      '81594466ff1b4220f32247a3359b16726f6630de7c70131bb77c70a1ca83235d',
+      18411017,153932,4629,587794,0),
+  19:(53,48,1907,749891,11196486,887152,11855,89507,
+      '8bbb400b9818db7547e68ecd9c0ffea3009d6d2d78dad80f38a88bec0e712783',
+      29362234,244441,6986,887152,0),
 }
 
 def check(ok,msg):
@@ -101,9 +107,11 @@ def run(cmd,log,w):
 def replay(q,w):
     k0,split,*_=CASES[q];res=CASES[q][5]
     src=Path(__file__).resolve().parent
-    run([sys.executable,str(src/'prism_fixedq_cert32.py'),str(q)],w/f'tail{q}.log',w)
+    tail_module='prism_appell_sharp71' if q>=20 else 'prism_fixedq_cert32'
+    tail_code=f'import sys;sys.path.insert(0,{str(src)!r});from {tail_module} import tail;assert tail({q},{k0})'
+    run([sys.executable,'-c',tail_code],w/f'tail{q}.log',w)
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
-        jobs=[pool.submit(run,[sys.executable,str(src/'prism_fixedq_groups32.py'),str(q),str(a),str(b)],w/f'groups{q}_{a}_{b}.log',w) for a,b in [(1,split),(split,k0)]]
+        jobs=[pool.submit(run,[sys.executable,'-c',f'import sys;sys.path.insert(0,{str(src)!r});from prism_fixedq_groups32 import run;run({q},{k0},{a},{b})'],w/f'groups{q}_{a}_{b}.log',w) for a,b in [(1,split),(split,k0)]]
         for job in jobs:job.result()
     with (w/f'residual{q}_complete.txt').open('wb') as out:
         for a,b in [(1,split),(split,k0)]:out.write((w/f'residual{q}_{a}_{b}.txt').read_bytes())
