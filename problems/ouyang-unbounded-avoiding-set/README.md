@@ -1,6 +1,6 @@
 # Ouyang Section 5 — avoiding sets under a matching
 
-**Status: Complete candidate; independent Reviews A and B accepted for the construction; independent source/priority clearance pending.**
+**Status: Complete candidate; independent Reviews A and B accepted for the construction; independent source MATCH; external priority HOLD (A12, #5272).**
 
 Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71 (2025), e70045, [arXiv:2503.09121v3](https://arxiv.org/html/2503.09121v3#S5), Section 5. This is the dense matching question, distinct from Conjectures 1.10 and 1.13 in the [one-sided dossier](../ouyang-one-sided-restricted-sumsets/README.md).
 
@@ -24,6 +24,8 @@ Thus k<=1+(4p)^(1/3)=o(sqrt(p)), answering the other alternative in Section 5. A
 - [A97 analytic upper bound](results/cubic-upper-bound-agent97.md), exact blob `f1e59f1b22911d716c3234ed2e9118eeeed22bf1`.
 - [Director independent derivation](im-results/cubic-independent-director.md), exact blob `cbf7ddc70b0bd116596a60eb1c17ae5d11d01aaf`.
 - [Scalar Lean checks](sims/OuyangCubicDirector.lean) and [exact small-prime census](sims/ouyang_cubic_check.cpp): maximum avoiding-set sizes for p=2,3,5,7,11,13,17,19 are 1,2,2,2,3,3,3,3. No new upper bound was used to prune the census. The scalar checks are not a full formalization of Pollard or the additive reductions.
+
+- [Independent cubic proof review A12: ACCEPT, source MATCH/priority HOLD](im-results/cubic-independent-review-agent12.md), including 19 strict Lean reports for the actual cyclic arbitrary-matching theorem conditional only on Pollard's inequality. No external-priority clearance.
 
 ## Sharp logarithmic order via affine dissociation (Agent 4)
 
