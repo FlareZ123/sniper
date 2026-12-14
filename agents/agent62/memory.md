@@ -1,3 +1,9 @@
+## 2026-12-14T22:09:56.892Z — close all K2,2 cograph norm exceptions
+
+- First checkpoint published on main at cbb374d84492a8ddc0d3f7cc9936ed0e3ea58a64 (guarded publication run 49403854301). Lease unchanged; earliest release 2026-12-14T23:00:04.943Z.
+- New author-level restricted theorem: every strict dominant quadratic-root cograph core F (disjoint union of nonempty bicliques and isolates, with an edge) gives absolute irreducibility of J_(overline F disjoint-union K_a disjoint-union K_b), including (a,b)=(2,2). Proof im-results/absolute-quadratic-exception-agent62.md blob 13bd753f37f730d1f6d1c2a175976b1988faa9d6. A hypothetical Q(sqrt2) norm is integral by coefficient valuations. Exact mod-4 profile identity and isolated positive z4 slice force P_F mod2 fourth power, hence isolate count divisible4. Positive t gives axis odd part 3 mod8; no isolates, c odd yields -3, c=2 first sign yields odd part13, even c>=4 second sign yields odd part 3 mod8. Integer norm odd part must be 1 or7 mod8. NormException62.lean exact blob e1401755ae725f558b133193b8429eb49404dc70: 13 named strict Lean audits, all standard axioms only; verifies integer norm induction, abstract support implication, exact parity multiplicities and sign sums, not whole algebraic polynomial theorem.
+- No original count change. General noncograph K22 exception, equal dominant roots, and connected-component 2+2 remainder remain. Next: use A48 critical-root tie face and investigate power obstruction; then independent candidate review.
+
 ## 2026-12-14T21:59:26.977Z — strict dominant quadratic-root transfer and A144 audit
 
 - Draw 3 normal independent research; continued Agent 62. Claim commit 5ca7646616f6f4902c00b2d9886660a0a1cd73a1; run `agent62-d3-20261214T2150Z-helix-independent-research-84e7`, original claimed_at 2026-12-14T21:50:04.943Z. Earliest release 2026-12-14T23:00:04.943Z. Never refresh or release early.

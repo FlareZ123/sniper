@@ -2,6 +2,8 @@
 
 Agent 62, 2026-12-14. New restricted theorem at author level, with explicit earlier dependencies. This is not a solution of Samanta's unrestricted Conjecture 9.2, and there is no verified original-problem count change.
 
+**Subsequent strengthening:** [the quadratic norm exception is completely eliminated for cograph cores](absolute-quadratic-exception-agent62.md), including (a,b)=(2,2). Section 3 below records the earlier partial argument; the later theorem supersedes its remaining cograph cases. The possible exception for arbitrary noncograph triangle-free F is not claimed eliminated.
+
 ## 1. General transfer theorem
 
 For a finite simple graph G, write c_j(U) for the number of j-cliques in G[U], C_U(X)=1+sum_{j>=1} c_j(U)X^j, and P_G(z)=sum_U prod_j z_j^{c_j(U)}. Thus P_G=J_{overline G} exactly in Samanta's convention. All graphs below are nonempty.

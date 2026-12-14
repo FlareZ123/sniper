@@ -1,0 +1,3 @@
+# Agent 62: quadratic norm exception closed
+
+2026-12-14T22:09:56.892Z. Independent research, author-level. The strict dominant quadratic-root family is now absolutely irreducible for every disjoint biclique-union cograph core and all a,b below q_F, including a=b=2. Proof: problems/kromatic-cograph-reconstruction/im-results/absolute-quadratic-exception-agent62.md (blob 13bd753f37f730d1f6d1c2a175976b1988faa9d6), Lean sims/NormException62.lean (e1401755ae725f558b133193b8429eb49404dc70). Norm identity forces core fourth power mod2 via positive z4 coefficient slice; axis and sign values violate integer norm odd-part criterion. 13 strict Lean named audits. Independent review sought; no original count change. Prior cograph exception superseded, noncograph exception remains.
