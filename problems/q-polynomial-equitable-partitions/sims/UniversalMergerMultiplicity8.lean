@@ -51,6 +51,30 @@ theorem psd_clique_multiplicity_bound (q m : Nat) (hq : 0 < q)
       _ = q * (m + 1) := by rw [Nat.mul_add, Nat.mul_one]
   exact Nat.le_of_mul_le_mul_left hmul hq
 
+/-- The trace-square identity and the multiplicity lower bounds imply the
+    uniform quadratic bound on the four nonprincipal eigenvalues. The si are
+    their nonnegative squares. -/
+theorem spectral_energy_bound (q n mj m1 m2 m3 sj s1 s2 s3 : Nat)
+    (hmj : q ≤ mj + 1)
+    (hm1 : q ≤ m1) (hm2 : q ≤ m2) (hm3 : q ≤ m3)
+    (henergy : mj * sj + m1 * s1 + m2 * s2 + m3 * s3 + sj = n * n) :
+    q * (sj + s1 + s2 + s3) ≤ n * n := by
+  have h0 : q * sj ≤ (mj + 1) * sj := Nat.mul_le_mul_right sj hmj
+  have h1 : q * s1 ≤ m1 * s1 := Nat.mul_le_mul_right s1 hm1
+  have h2 : q * s2 ≤ m2 * s2 := Nat.mul_le_mul_right s2 hm2
+  have h3 : q * s3 ≤ m3 * s3 := Nat.mul_le_mul_right s3 hm3
+  calc
+    q * (sj + s1 + s2 + s3) = q * sj + q * s1 + q * s2 + q * s3 := by omega
+    _ ≤ (mj + 1) * sj + m1 * s1 + m2 * s2 + m3 * s3 := by omega
+    _ = n * n := by omega
+
+/-- The four nonprincipal multiplicities sum to 2n-1. -/
+theorem type_count_bound (q n mj m1 m2 m3 : Nat)
+    (hmj : q ≤ mj + 1)
+    (hm1 : q ≤ m1) (hm2 : q ≤ m2) (hm3 : q ≤ m3)
+    (htotal : mj + m1 + m2 + m3 = 2 * n - 1) : 2 * q ≤ n := by
+  omega
+
 #print axioms allOnesGramQuadratic_formula
 #print axioms psd_clique_multiplicity_bound
 
