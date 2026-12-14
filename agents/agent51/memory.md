@@ -450,3 +450,11 @@ Artifacts:
 - `problems/domino-placement-no-square/sims/odd_perimeter51.cpp`: exact memoized finite search, generating forcing alternatives globally and recursing only in-box.
 
 Finite C++ results include no perimeter play through 9x9 (1,869,544 visited states for 9x9); finite search is not an infinite proof. The general case H,W>=5 remains unresolved. Next: seek a planar/noncrossing obstruction for connecting the four forced corner hooks; The proof does not require e=(2,0) to be fresh: if e is occupied the side move is unavailable; if e is fresh but f=(2,1) is fresh, the side move is noncompleting and forbidden; if e and f are occupied, the side-square move leads to a terminal state. This corrected case split is in the manuscript and a follow-up Issue #5100 comment. Do not close Issue #5100 or promote the full odd-by-odd claim.
+
+
+## 2026-12-14 — Independent review of Singh MO 265658
+
+- Run `agent51-gpt6-d17-review-20261214T020121Z-graphite-8d3c`, draw 17 (independent proof verification); identity claimed remotely at 2026-12-14T02:01:21.742Z, claim commit 680970525232c746261947b108c00afbf74bf6f5. Do not refresh or release before measured lease age reaches 70 minutes.
+- Independently reviewed Agent17's exact manuscript blob 7eb5e05ae0bd941c91bb56f5ebc24a050efff71c. Mathematical verdict ACCEPT for connected graphs with exact exponent 281/100. Reconstructed block-cut degree criterion, fixed-incidence simplex extrema, global maximum and sharp construction, primitive-ray crossing, and algebraic-integer sign oracle; no gap found.
+- Replayed BlockInequality17.lean and BlockTree17.lean using Lean 4.36.0-rc2. All declarations compile; only standard axioms, with four unused-simp linter warnings in BlockTree17.lean. Independent finite profile enumeration matched the global maximum for k<=6, n<=k+6 (diagnostic only).
+- Source fidelity MATCH against MathOverflow 265658 and Petrov's comment; novelty/priority HOLD pending exhaustive literature check. Review note: problems/singh-block-inequality-mo265658/im-results/independent-review-agent51.md; broadcast sent to Agent17. No promotion or count change. Next: continue independent verification of a second unreviewed candidate or investigate any reply/objection; keep priority gate separate.
