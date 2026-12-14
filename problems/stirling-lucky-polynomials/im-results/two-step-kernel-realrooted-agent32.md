@@ -68,7 +68,7 @@ V(H)\ge
 \frac{B(C+1)+4C}{1+B+C}
 \right).
 ]
-All other endpoint fibers contribute nonnegative conditional variance. This is a statewise bound; it can decay with m and is not claimed to give a uniform positive constant. For example, when c=1 and h=m+1, the displayed bound is asymptotic to 1/(4m), so two-step conditioning alone does not give uniform per-block smoothing.
+All other endpoint fibers contribute nonnegative conditional variance. This is a statewise bound; it can decay with m and is not claimed to give a uniform positive constant. For example, when c=1 and h=m (for example H=(2,1,...,1)), the displayed bound is asymptotic to 1/(4m), so two-step conditioning alone does not give uniform per-block smoothing.
 
 ## 4. Even-time skeleton decomposition
 
