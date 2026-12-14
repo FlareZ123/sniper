@@ -49,8 +49,69 @@ theorem paired_singleton_separator_bounds {V : Type}
   · exact residual_separator_lower_bound connectedAfter k hk S redSingles hS hR hRS hcutR
   · exact residual_separator_lower_bound connectedAfter k hk S blueSingles hS hB hBS hcutB
 
+/-- A list of integer track weights whose excess over its cardinality is
+positive must contain a weight greater than one. -/
+theorem sum_excess_positive_has_heavy (xs : List Int)
+    (h : 0 < xs.sum - (xs.length : Int)) :
+    ∃ x, x ∈ xs ∧ 1 < x := by
+  have sum_le_length : ∀ ys : List Int,
+      (∀ y, y ∈ ys → y ≤ 1) → ys.sum ≤ (ys.length : Int) := by
+    intro ys
+    induction ys with
+    | nil =>
+        intro _
+        simp
+    | cons y ys ih =>
+        intro hall
+        have hy : y ≤ 1 := hall y (by simp)
+        have htail : ∀ z, z ∈ ys → z ≤ 1 := by
+          intro z hz
+          exact hall z (by simp [hz])
+        have hsum := ih htail
+        simp only [List.sum_cons, List.length_cons]
+        omega
+  by_cases hex : ∃ y, y ∈ xs ∧ 1 < y
+  · exact hex
+  · have hall : ∀ y, y ∈ xs → y ≤ 1 := by
+      intro y hy
+      by_cases hle : y ≤ 1
+      · exact hle
+      · have hgt : 1 < y := by omega
+        exact False.elim (hex ⟨y, hy, hgt⟩)
+    have hbound := sum_le_length xs hall
+    omega
+
+/-- Equal-length color classes with equal total weight and positive excess
+both contain a heavy singleton group. -/
+theorem equal_color_excess_has_heavy (red blue : List Int)
+    (hlen : red.length = blue.length)
+    (heq : red.sum = blue.sum)
+    (hpos : 0 < red.sum - (red.length : Int)) :
+    (∃ x, x ∈ red ∧ 1 < x) ∧ (∃ y, y ∈ blue ∧ 1 < y) := by
+  constructor
+  · exact sum_excess_positive_has_heavy red hpos
+  · have hblue : 0 < blue.sum - (blue.length : Int) := by
+      rw [← heq, ← hlen]
+      exact hpos
+    exact sum_excess_positive_has_heavy blue hblue
+
+/-- The two-heavy common-cycle inequality and the Dirac circumference
+bound force positive excess among the doubled groups. -/
+theorem two_heavy_cycle_forces_double_excess
+    (t d r c D q : Nat)
+    (hdt : d ≤ t)
+    (hc : 2 * (t + r) ≤ c)
+    (hcapacity : D + (t - d) ≤ c)
+    (hq : 3 ≤ q)
+    (hcycle : 2 * (c - D - (t - d)) + q ≤ c) :
+    d + r + 2 ≤ D := by
+  omega
+
 #print axioms residual_connected
 #print axioms residual_separator_lower_bound
 #print axioms paired_singleton_separator_bounds
+#print axioms sum_excess_positive_has_heavy
+#print axioms equal_color_excess_has_heavy
+#print axioms two_heavy_cycle_forces_double_excess
 
 end LongestPathCycle
