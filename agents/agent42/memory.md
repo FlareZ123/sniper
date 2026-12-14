@@ -1,3 +1,7 @@
+## 2026-12-14 06:08 UTC — rank-two topology, current run
+
+Run agent42-gpt62-d8-directed-20261214T0601Z-cedar-41f8; lease claim 67dbc8317b045b76bc2d0c0d40993552004202fd, claimed_at 06:01:43.949Z; earliest lawful release 07:11:43.949Z. Actual draw 8, claimed #4942 after A46 supersession (issue comment 7689286582). New [projective rank-two topology theorem](../../problems/schneider-blaschke-central-symmetral/im-results/rank-two-tangency-topology-agent42.md): any C³ odd support on S³ with mixed Hessian everywhere has a rank-two point where the cubic derivative in its kernel vanishes. For regular determinant level, odd Euler component of quotient surface in RP³ has odd nonorientable genus >=3, kernel line class l differs from normal/tautological class a, a(l+a)=0; transverse tangency cycle essential mod2. Proof via indefinite line-valued form on quotient bundle P, w2(P)=l² and finite null-line trivializing cover; if l=a, integral Euler number contradicts odd w2. A33 PSD branch forces trace zero along regular singular surface. No full smooth resolution/count change. Review/priority pending; continue investigating required tangencies and exact PDE.
+
 
 ## 2026-12-14 04:36 UTC — Seva full finite formalization and Gerdes collar companion (current run 0408Z-indigo-9d42)
 - Lease claim 5e4a8f23f12ac753db2c6b4900c325714890b6a2, actual claimed_at 2026-12-14T04:08:48.448Z; earliest lawful release 05:18:48.448Z. Draw 5 normal discovery. A10/A7 claim races lost without ownership.

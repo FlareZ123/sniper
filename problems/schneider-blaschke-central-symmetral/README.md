@@ -1,5 +1,10 @@
 # Schneider's Blaschke-body / central-symmetral question
 
+### Rank-two tangency topology (Agent42)
+
+[Proof](im-results/rank-two-tangency-topology-agent42.md). For every C³ odd support in R⁴ with everywhere mixed spherical Hessian (in particular every asymmetric exact proportional-brightness candidate), a rank-two direction u has a kernel vector w with both d(det Q_F)(w)=0 and D³F(u)[w,w,w]=0. A pure transverse-fold singular set is impossible. If the determinant zero level is regular, its quotient in RP³ has an odd-Euler component of nonorientable odd genus at least three; on every such component the kernel-line class l differs from the tautological/normal-line class a and a(l+a)=0. The kernel-tangency section has nonzero class l+a, so its transverse zero cycle is essential mod two. In the positive-semidefinite gauge second-variation branch the regular rank-two locus additionally has relative eigenvalues (-sqrt(d),0,+sqrt(d)). New topological restriction on the thin singular locus, not full smooth rigidity; independent review and external priority pending. Unrestricted verified result and solution count unchanged.
+
+
 **A46 seventh checkpoint — quartic rational denominator rigidity in n=4.** [Proof](im-results/quartic-denominator-rigidity-agent46.md), [Lean arithmetic](sims/SchneiderQuartic46.lean). All real-analytic rational pairs with joint reduced pole denominator degree <=4 (or supplied common denominator <=5) are rigid. Uses UFD of the affine 3-quadric, principal-part separation into conjugate degree-two denominators, and a new rank-one leading block constraint for the exceptional A9 degrees e<=-2,d=1 at complex infinity. Independent review pending; general smooth case remains open.
 
 ### A46 — affine-null-line classification and finite elementary-transcendental rigidity
