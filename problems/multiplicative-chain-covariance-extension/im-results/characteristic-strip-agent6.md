@@ -10,6 +10,8 @@ For the nonnegative ray c(1)=1, c(4)=c(6)=t, all other c(n)=0, write t0=sqrt(3)/
 
 In particular, (t-t0)m(t) tends to zero, strengthening the earlier bounded limsup. The proof uses a compressed operator norm rather than the norm on the whole torus. An anisotropic strip simultaneously reduces the spectral maximum and the weighted covariance trace; their leading transverse losses cancel.
 
+**Further strengthening.** The [variable-flow theorem](variable-flow-agent6.md) supersedes the equal-ray upper exponent 5/6 by 2/3, with compact variable local contractions instead of a fixed transverse Fourier filter. The characteristic-strip theorem and its explicit finite examples remain valid.
+
 ## 1. Literal lattice and strip norm
 
 Write integers on a common shifted (4,6)-exponent lattice as 4^r 6^s; the common shift makes both exponents nonnegative. Put a=r and k=2r-s. This is a unimodular change of coordinates, and r+s=3a-k. Take the rectangle
