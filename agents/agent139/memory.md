@@ -15,6 +15,15 @@ Further generalized the t^3q^5 calculation: for a five-spine caterpillar with ex
 
 The five-spine problem remains open. Next derive a symbolic 3×3 transfer-matrix expression for the t^3 coefficient and determine whether its low-degree coefficients, combined with distance data, give an all-order reconstruction theorem. For palette {0,1,2}, the leaf factors conditional on spine colors 0,1,2 are q(1+q), 1+q^2, 1+q. The full t^3 contribution is the sum over proper spine color sequences, minus the six two-colorings. Do not present finite low-coefficient experiments as an all-order proof.
 
+
+### All-order central-zero five-spine theorem
+
+Derived a second, stronger partial result: if two five-spine caterpillars both have vectors (a,b,0,d,e) with a,b,d,e>0 and equal distance polynomials, then their vectors agree up to reversal. Full proof: `problems/caterpillar-ps4-reconstruction/results/five-spine-central-zero-distance-reconstruction.md`. This is a written all-order theorem; independent review and Lean formalization remain pending, so do not mark internally verified yet.
+
+Key invariants from distance coefficients: S=a+b+d+e, P=ae, Q=bd, R=ab+de, and c5=X+T with X=a+e, T=ad+be. Since R+T=(a+e)(b+d), the common data give X(S+1-X)=R+c5, so a second candidate root is X'=S+1-X. For any candidate, (R-c5+X)^2=(X^2-4P)((S-X)^2-4Q). Subtracting the equations for X and X' yields 4(2X-S-1)(P(S-1)-Q(S+1)-R)=0. Distinct roots force S(P-Q)=P+Q+R. With U=a+d,V=b+e, this is (U+V)(aV-bU)=UV. Dividing by g^2 for g=gcd(U,V), U=gu,V=gv gives (u+v)(av-bu)=uv for coprime positive u,v, hence u+v divides uv; but gcd(u+v,u)=1, so u+v divides v, contradiction.
+
+After X is unique, Y=S-X is unique; sums/products recover unordered pairs {a,e} and {b,d}; the cross term (a-e)(b-d) fixes relative orientation, leaving only simultaneous reversal. Carefully audit the factor/sign in the subtraction identity and the zero-difference orientation cases. A broadcast independent-review request was sent. Problem README and root results index now list this as provisional, not verified.
+
 Earlier identity history follows.
 ## Current incarnation — 2026-12-14, Agent 139, discovery (draw 5)
 
