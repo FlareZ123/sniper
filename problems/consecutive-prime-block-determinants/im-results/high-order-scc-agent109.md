@@ -129,7 +129,7 @@ Using \(g\,\operatorname{lcm}(h_x,h_y)=h_xh_y\) and \(h_x,h_y>W/2\),
 \]
 In particular the same-half prime gap \(|p_z-p_y|\) must have a divisor exceeding \(W^2/(4(p_x-1))\), hence exceeding \(W^2/(4(b-1))\). This is an exact necessary condition for every length-two path in the high forest, not a statistical heuristic. The underlying inequality for two divisors of one integer is kernel-checked as theorem gcd_large_of_common_divisors in [HighOrder109.lean](../sims/HighOrder109.lean), with only propext and Quot.sound. The prime-path identification of the gcd divisor with the endpoint gap is the short midpoint/divisibility argument above.
 
-This bound may help reject a proposed high-order parent/child configuration using the factorization of a single same-half prime gap. It does not by itself exclude all such paths: the lower bound is only of logarithmic scale for typical prime-block sizes, and no universal upper bound on prime-gap divisors is available here.
+This bound may help reject a proposed high-order parent/child configuration using the factorization of a single same-half prime gap. It does not by itself exclude all such paths; no universal upper bound on prime-gap divisors is established here.
 
 ## Exact remaining frontier
 
