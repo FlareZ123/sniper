@@ -84,7 +84,7 @@ Therefore no connected 4-regular factor union supports a one-error factorization
 
 ## Corollary: no factorization when lambda >= d-2 for d >= 4
 
-The preceding results extend one more edge-connectivity level. The case d=4 was handled above. Let d>=5 and suppose lambda=d-2. The main inequality and endpoint bound restrict delta to d-2,d-1,d:
+The preceding results extend one more edge-connectivity level. The case d=4 was handled above. Let d>=5 and suppose lambda=d-2. The main inequality and endpoint bound restrict delta to d-2,d-1,d: if delta<=d-3, then coarea gives |alpha|>=d-2+4/delta>d-2 while the endpoint bound gives |alpha|<=d-2.
 
 - delta=d-2: for d=5, coarea gives 3*|alpha|>=13 while the endpoint bound gives |alpha|<=4, impossible. For d>=6, the bounds force |alpha|=d-1. Equality in the endpoint bound forces b_high=d-1 and b_low=1. Put S=N_B(high)=N_C(low), so |S|=d-1. The high endpoint has a unique C-neighbour x and the low endpoint a unique B-neighbour y; x!=y because P_low,high=0. For s outside the endpoints, symmetry gives
   `P_{s,high}=B_{s,x}=P_{high,s}=sum_{w in S}C_{w,s}`
