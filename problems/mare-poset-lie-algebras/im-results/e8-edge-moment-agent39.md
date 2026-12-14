@@ -30,11 +30,11 @@ The cover graph need not be connected. Each connected component spans a subspace
 
 ### 2. Two trace identities specific to E8
 
-For \(x\in\mathfrak e_8(\mathbb C)\), set \(q(x)=\operatorname{tr}(\operatorname{ad}(x)^2)\). The trace polynomials \(\operatorname{tr}(\operatorname{ad}(x)^4)\) and \(\operatorname{tr}(\operatorname{ad}(x)^6)\) are homogeneous adjoint-invariant polynomials of degrees 4 and 6. The basic invariant degrees of \(E_8\) are
+For \(x\in\mathfrak e_8(\mathbb C)\), set \(q(x)=\operatorname{tr}(\operatorname{ad}(x)^2)\). The trace polynomials \(\operatorname{tr}(\operatorname{ad}(x)^4)\) and \(\operatorname{tr}(\operatorname{ad}(x)^6)\) are homogeneous adjoint-invariant polynomials of degrees 4 and 6. By the Chevalley restriction theorem, the adjoint-invariant polynomial ring has the same basic degrees as the Weyl-group invariant ring. These basic invariant degrees of \(E_8\) are
 \[
 2,8,12,14,18,20,24,30.
 \]
-Consequently the invariant spaces in degrees 4 and 6 are respectively spanned by \(q^2\) and \(q^3\). There are constants \(c_4,c_6\) such that
+Since \(q\) is a nonzero degree-2 invariant (as the explicit value \(q(h)=60\) below confirms), the invariant spaces in degrees 4 and 6 are respectively spanned by \(q^2\) and \(q^3\). There are constants \(c_4,c_6\) such that
 \[
 \operatorname{tr}(\operatorname{ad}(x)^4)=c_4q(x)^2,\qquad
 \operatorname{tr}(\operatorname{ad}(x)^6)=c_6q(x)^3.
