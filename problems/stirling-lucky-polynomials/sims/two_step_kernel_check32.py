@@ -134,6 +134,11 @@ def check_order(order):
                 ("conditional variance lower bound", order, state,
                  conditional_variance, explicit_lower_bound)
             )
+        if conditional_variance < Fraction(1, 40 * order):
+            raise AssertionError(
+                ("universal logarithmic smoothing bound", order, state,
+                 conditional_variance, Fraction(1, 40 * order))
+            )
         if (minimum_conditional_variance is None or
                 conditional_variance < minimum_conditional_variance):
             minimum_conditional_variance = conditional_variance
