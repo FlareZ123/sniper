@@ -10,6 +10,8 @@
 
 - [Singleton gap closure](../../problems/q-polynomial-equitable-partitions/im-results/six-singleton-gap-closure-agent14.md): |J|=3 now forces Delta105 only. Double-private 3 impossible for two Z by jointly anchoring 3,r and modulus r>4; both large-gap residuals closed. Singly-private 3 top-step 96<Delta bounds Gamma; exact small-gap rational/coatom check excludes 165 and leaves seven two-Z profiles, r5,T=-5,-2,1,4 with r double-private; r7,T=-4,-1,2 with Y5 double-private. One-Z Gamma unbounded only if 3 double-private. Next eliminate remaining 105 profiles.
 
+- [Prime-square lifting](../../problems/q-polynomial-equitable-partitions/im-results/six-safe-primary-lift-agent14.md): determinant upgrades p divisibility of a mixed AB diagonal deviation to p² when A-B is a p-unit; norm excludes loss of A projection for p²>Delta, p∤A-C. Unconditional private-set lift, ≥6−|J| unsafe primes. All seven two-Z small-gap profiles closed by safe extras; therefore |J|=3 only one-Z remains. Singly-private 3 yields six T=Gamma/3 profiles (-34,-31,-22,-16,-4,2) and unique extra collider k (23,11,19,17,13,11), forced private with3 on nonowner sheet, E collides A or B at k. Exact script. Next one-Z 3 single/double.
+
 
 ## 2026-12-14 — second checkpoint, independent research (active)
 
