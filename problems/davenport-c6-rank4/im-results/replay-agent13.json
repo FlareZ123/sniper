@@ -3,7 +3,8 @@
   "date": "2026-12-14",
   "scope": "complete constant-two-double terminal; original integration conditional",
   "source_revisions": {
-    "first_checkpoint": "e06e3587f461ed4745398bc2f302c1abd3a8dfd0"
+    "first_checkpoint": "e06e3587f461ed4745398bc2f302c1abd3a8dfd0",
+    "terminal_checkpoint": "b53cc5e13f79bfded2c0187481aedfd4c762624e"
   },
   "lean_fullspan": {
     "run_id": 49332099943,
@@ -24,7 +25,194 @@
     "seven": "c30d5d8692e2c816aac525ef3438ca04d5985378"
   },
   "terminal_expected_report": "5277123f80f3a03182d4c729775ac4a6846a8e6a",
-  "integrated_ci": "pending",
-  "structural_lean_ci": "pending",
-  "seven_lean_ci": "pending"
+  "integrated_ci": {
+    "run_id": 49337910724,
+    "job_id": 151824736649,
+    "revision": "b53cc5e13f79bfded2c0187481aedfd4c762624e",
+    "status": "pass",
+    "full_report_compared": true,
+    "cases": [
+      {
+        "source": "problems/davenport-c6-rank4/sims/replay_small_terminal_agent13.py",
+        "blob": "713d34e52ce894ab3bcaa90c72f61c8a6f06585a",
+        "args": [
+          "--expected-report",
+          "../im-results/small-double-terminal-agent13.json",
+          "--timeout",
+          "900"
+        ],
+        "cwd": "source",
+        "timeout": 900,
+        "dependencies": {
+          "problems/davenport-c6-rank4/sims/small_double_terminal_agent13.js": "1aa1e4cb254f362c66a40849cd3197e945382648",
+          "problems/davenport-c6-rank4/sims/sole_c4_terminal_agent13.js": "006002a773602217d2fc0e49a8a00140a07f8530",
+          "problems/davenport-c6-rank4/sims/seven_rank3_terminal_agent13.js": "c30d5d8692e2c816aac525ef3438ca04d5985378",
+          "problems/davenport-c6-rank4/im-results/small-double-terminal-agent13.json": "5277123f80f3a03182d4c729775ac4a6846a8e6a"
+        }
+      }
+    ]
+  },
+  "structural_lean_ci": {
+    "run_id": 49338186827,
+    "job_id": 151825745595,
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "2a79c87cf8242ecda7469adca27b054bb623ec61ecb4423fdb7bd8209dc67c91",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/davenport-c6-rank4/sims/Structural13.lean",
+        "source_blob": "9dfda81567c0ed9ad0363bfdee8952066d43b0bc",
+        "claimed_revision": "b53cc5e13f79bfded2c0187481aedfd4c762624e",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.815
+          }
+        },
+        "declarations_count": 14,
+        "matched_declarations_count": 14
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "bcf2d4ffd5276119bc68a77cb9107b52ace1fd70bd3bcb4b6bf845deb3ffbdf8",
+        "schema": 1,
+        "source": "problems/davenport-c6-rank4/sims/Structural13.lean",
+        "source_blob": "9dfda81567c0ed9ad0363bfdee8952066d43b0bc",
+        "claimed_revision": "b53cc5e13f79bfded2c0187481aedfd4c762624e",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.765
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.615
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.264
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 14
+      }
+    ]
+  },
+  "seven_lean_ci": {
+    "run_id": 49338207081,
+    "job_id": 151825816020,
+    "diagnostics": [
+      {
+        "manifest": "manifest.json",
+        "manifest_sha256": "f300a6f889aec68633a200469026fbc9ca8ca40c9ed81b62fa077f8a71e04f82",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/davenport-c6-rank4/sims/SevenRank3Terminal13.lean",
+        "source_blob": "920aa4e36e6bbb9620261bf05c7982727f189b0f",
+        "claimed_revision": "b53cc5e13f79bfded2c0187481aedfd4c762624e",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.765
+          }
+        },
+        "declarations_count": 12,
+        "matched_declarations_count": 12
+      },
+      {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "43da0775a381c680cb676e4059727f67dfd74138c55a20d0122e00899f434be0",
+        "schema": 1,
+        "source": "problems/davenport-c6-rank4/sims/SevenRank3Terminal13.lean",
+        "source_blob": "920aa4e36e6bbb9620261bf05c7982727f189b0f",
+        "claimed_revision": "b53cc5e13f79bfded2c0187481aedfd4c762624e",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 2.369
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.264
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 12
+      }
+    ]
+  },
+  "artifacts": {
+    "49337910724": [
+      {
+        "created_at": "2026-12-14T16:41:48Z",
+        "digest": "sha256:8c060f563ea7df8fa28760a16e1511cbcc801e6c9fa875421eca64cd01a19876",
+        "expired": false,
+        "expires_at": "2027-01-13T16:41:47Z",
+        "id": 16780199067,
+        "name": "pinned-python-49337910724-1",
+        "size_in_bytes": 69231,
+        "updated_at": "2026-12-14T16:41:48Z",
+        "workflow_run": {
+          "head_branch": "main",
+          "head_sha": "5f9a0d183cacdef82bf596b02235985b3bdb03a6",
+          "id": 49337910724
+        }
+      }
+    ],
+    "49338186827": [
+      {
+        "created_at": "2026-12-14T16:42:56Z",
+        "digest": "sha256:4885c56a1aec266d814cc19826a9e928bb878d80ce16849c39591896395e9c3a",
+        "expired": false,
+        "expires_at": "2027-01-13T16:42:55Z",
+        "id": 16781229264,
+        "name": "lean-audit-49338186827-1",
+        "size_in_bytes": 145498,
+        "updated_at": "2026-12-14T16:42:56Z",
+        "workflow_run": {
+          "head_branch": "main",
+          "head_sha": "dc0b470821f94b15bcf304914af8c5c8e7b58c27",
+          "id": 49338186827
+        }
+      }
+    ],
+    "49338207081": [
+      {
+        "created_at": "2026-12-14T16:43:01Z",
+        "digest": "sha256:9e573e3b185fd2b760b8514698e80b07b21efcc532dbd8582f355d132145d0d4",
+        "expired": false,
+        "expires_at": "2027-01-13T16:43:00Z",
+        "id": 16782068456,
+        "name": "lean-audit-49338207081-1",
+        "size_in_bytes": 179108,
+        "updated_at": "2026-12-14T16:43:01Z",
+        "workflow_run": {
+          "head_branch": "main",
+          "head_sha": "dc0b470821f94b15bcf304914af8c5c8e7b58c27",
+          "id": 49338207081
+        }
+      }
+    ]
+  }
 }

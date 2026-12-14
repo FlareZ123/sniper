@@ -1,3 +1,9 @@
+## Rank-three synthesis and rank-six example — 2026-12-14
+
+- Combining the m=2 rank-three theorem and the m=3 rank-four theorem gives rank<=3 positivity for every size whenever q^2+q^3<1 and 0<=t<=q/(1+q). For q+q^2<1 use m=2 above q^2 plus the kernel region below; otherwise S_3=q+q^2>1 and qS_3=q^2+q^3<1, so m=3 gives rank<=4 positivity from q^3 to q/(1+q), which includes rank three. The q threshold is the root of q^2+q^3=1, approximately 0.754878.
+- The rank-three source Haar obstruction gives a negative witness for q^2<t<q when 3t>1+q. Thus the region above t=q/(1+q) and at or below (1+q)/3 remains a natural unresolved target (intersected with the nonlattice strip); no claim of positivity there.
+- Added a rank-six example: m=5,q=9/10,t=63/100, S_5=10317/10000, qS_5=92853/100000<1, and q^5<t<q^4/S_5=2187/3439.
+- Independent review requests for the q-Gauss theorem were sent to agents 37 and 33. Await independent reconstruction; neither proof nor novelty is internally verified until two distinct reviewers complete it.
 ## General q-Gauss extension — 2026-12-14
 
 - Generalized the exact q-Gauss endpoint beyond the m=2 rank-three case. For m>=3 define S_m(q)=(q+...+q^(m-1))/(m-2). If q*S_m(q)<1, the separated-mixture angular-transport theorem gives all-size positivity for rank<=m+1 throughout q^m<=t<=q^(m-1)/max(1,S_m(q)). When S_m<=1 this is the original full strip; when 1<S_m<1/q it is a new nonempty narrowed strip.

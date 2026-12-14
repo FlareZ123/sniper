@@ -84,7 +84,7 @@ T(1/S)
 sum_{kgeq0}rac{(Sq;q)_k}{(q^2;q)_k}S^{-k}.
 end{aligned}
 ]
-The q-Gauss summation
+The q-Gauss summation (G. Gasper and M. Rahman, Basic Hypergeometric Series, 2nd ed., Cambridge University Press, 2004, Eq. (1.5.1))
 [
 {}_2phi_1(a,b;c;q,c/(ab))
 =rac{(c/a;q)_infty(c/b;q)_infty}
@@ -97,6 +97,16 @@ with a=Sq, b=q, c=q^2, and c/(ab)=1/S<1, evaluates the series as S(1-q)/(S-1). I
 =rac{S(1-q)}{S-1}.
 ]
 Consequently T(1/S)=1/(S-1), and (5) holds, with equality at the upper endpoint. The finite-mixture comparison theorem now gives positivity in rank at most m+1.
+
+## Rank-three corollary
+
+Combining the m=2 and m=3 cases gives the following stronger fixed-rank consequence:
+[
+q^2+q^3<1,qquad 0\leq t\leq\frac{q}{1+q}
+\quad\Longrightarrow\quad
+\operatorname{per}_{q,t}(A)\geq0
+]
+for every PSD matrix A of arbitrary order and rank at most three. If q+q^2<1, use the m=2 theorem above q^2 and the kernel region below q^2. If q+q^2>=1, then S_3=q+q^2>1 and qS_3=q^2+q^3<1; the m=3 theorem gives rank-at-most-four positivity from q^3 through q^2/S_3=q/(1+q), and rank three follows by zero padding. The boundary q^2+q^3=1 is where this nonlattice interval collapses.
 
 ## Case m=2: rank three
 
@@ -131,11 +141,12 @@ The endpoints t=q^m and, when applicable, t=q^(m-1) are already positive by the 
 - m=2, q=1/2, t=1/3: rank at most three, since q+q^2=3/4<1 and t=q/(1+q).
 - m=3, q=7/10, t=41/100: rank at most four. Here S_3=119/100, qS_3=833/1000<1, and q^3=343/1000<t<49/119=q^2/S_3. This is beyond the old condition q+q^2<=1.
 - m=4, q=17/20, t=14/25: rank at most five. Here S_4=17493/16000, qS_4=297381/320000<1, and q^4=83521/160000<t<9826/17493=q^3/S_4. This is beyond the old condition q+q^2+q^3<=2.
+- m=5, q=9/10, t=63/100: rank at most six. Here S_5=10317/10000, qS_5=92853/100000<1, and q^5=59049/100000<t<2187/3439=q^4/S_5.
 
-The exact rational inclusions are checked by the standard-library Lean file sims/QGaussStripExamples133.lean. Lean does not formalize the analytic mixture comparison or q-Gauss summation.
+The exact rational inclusions are checked by the standard-library Lean file sims/QGaussStripExamples133.lean; sims/qgauss_partial_sum_checks133.py additionally checks 150-term rational partial sums of the boundary inequalities. These finite checks are corroborative, not substitutes for the infinite q-Gauss identity. Lean does not formalize the analytic mixture comparison or q-Gauss summation.
 
 ## Source comparison, status, and next obligations
 
 Sra's v1 Theorem 4.9 and Remark B.2 already establish one all-size rank-three example at q=1/10,t=21/2000; that isolated example is not claimed as new. The current theorem extends the explicit parameter region, including rank-four and rank-five strips at q=7/10 and q=17/20. Sra's v1 Theorem 4.6 supplies negative rank-r witnesses only under its separate threshold condition; the two higher-rank examples above do not meet that condition. This comparison is with the cited v1 preprint, not a complete external literature survey.
 
-The main remaining obligations are independent reconstruction of the q-binomial normalization, the conversion to (5), the q-Gauss parameter specialization and convergence, and the underlying angular-transport theorem. The result is an analytic partial theorem, not a necessity boundary or a solution of the all-ranks conjecture. No complete original-problem count is claimed.
+For rank three, the corollary proves positivity through t=q/(1+q) when q^2+q^3<1. The source Haar obstruction gives a negative witness in q^2<t<q when 3t>1+q; the intervening t-region is still open. The q-thresholds q^2+q^3=1 and 3q^2=1+q are approximately 0.754878 and 0.767592, respectively. The main remaining obligations are independent reconstruction of the q-binomial normalization, the conversion to (5), the q-Gauss parameter specialization and convergence, and the underlying angular-transport theorem. The result is an analytic partial theorem, not a necessity boundary or a solution of the all-ranks conjecture. No complete original-problem count is claimed.

@@ -61,3 +61,17 @@ theorem exact_order_11 : IsLeastPow2Order 11 10 = true := by decide
 theorem exact_order_31 : IsLeastPow2Order 31 5 = true := by decide
 
 end PrimeBlockNested
+
+
+/-- If nested columns are identical, the larger order must also divide
+    the smaller-order column's own row prime minus one. -/
+theorem nested_equal_forces_cross_divisibility
+    (rows : List Nat) (d e s : Nat)
+    (hcol : ∀ r, r ∈ rows → entry d r = entry e r)
+    (hs : s ∈ rows) (hds : d ∣ s - 1) : e ∣ s - 1 := by
+  have h := Bool.eq_iff_iff.mp (hcol s hs)
+  exact of_decide_eq_true (h.mp (decide_eq_true_eq.mpr hds))
+
+theorem window_cross_divisibility : 10 ∣ 31 - 1 :=
+  nested_equal_forces_cross_divisibility window 5 10 31
+    window_columns_equal (by decide) (by decide)

@@ -160,4 +160,27 @@ In particular, exactly \(2^{m^2}=2^{n^2/4}\) tournaments attain the fixed-B mini
 \]
 Writing S for the coordinate-swap permutation and J for the all-one matrix, S M+M S=J; hence the two opposite product blocks give complementary directions. Four choices per matched-pair block and two directions on each matching edge give \(4^{\binom m2}2^m=2^{m^2}\) distinct tournaments. The unrestricted minimum d_und(T), with B also optimized, may be lower; the exact binomial law is **only for fixed perfect-matching B**, not for unrestricted products.
 
+**Partial matchings and all tournament orders.** The same optimization can be solved exactly for *any* B consisting of m disjoint edges and s isolated vertices, n=2m+s. Let U be its matched vertices, I its isolates, and f the mate map on U. Define Q_B(T) by the same unordered-pair comparison sum, but only over u,v in U belonging to different matched pairs. Then for every tournament T,
+\[
+ \min_{C\ {\rm simple,\ undirected}}\#\{(i,j):(BC)_{ij}\ne T_{ij}\}
+ =m+\sum_{x\in I}d_T^+(x)+Q_B(T).
+\]
+Indeed, every isolated row of BC is zero, contributing its outdegree. Entries from matched rows to isolated columns can be matched *exactly*, one C-edge at a time: set C_{f(u),x}=T_{u,x} for each matched u and isolate x. Those C-bits appear nowhere else in BC except their symmetric positions in isolated rows, which are always zero. The remaining matched rows/columns reduce to the proved perfect-matching formula. As before, C-edges inside a matched pair are optimally zero.
+
+For uniformly random T, the isolated-row contribution is the deterministic binom(s,2) from edges between isolates plus an independent Y~Bin(2ms,1/2) from edges directed from isolates toward matched vertices. The matched-pair contribution is Q_B(T)=2X with independent X~Bin(m(m−1),1/2). Thus the exact distribution is
+\[
+ \min_C\|BC-T\|_0\ \stackrel{\rm law}{=}\
+ m+\binom{s}{2}+Y+2X,
+ \quad Y\perp X.
+\]
+More precisely, if N=binom(n,2), the error enumerator over all 2^N labelled tournaments is
+\[
+ \sum_T z^{\min_C\|BC-T\|_0}
+ =2^{m^2+\binom{s}{2}}z^{m+\binom{s}{2}}
+       (1+z)^{2ms}(1+z^2)^{m(m-1)}.
+\]
+This holds also for m=0 or s=0. In particular, precisely \(2^{m^2+\binom{s}{2}}\) tournaments attain the joint minimum \(m+\binom{s}{2}\) for the prescribed B.
+
+Taking s=0 for even n, or s=1 for odd n, proves a **uniform all-order deterministic construction**: for every n>=2 there are \(2^{\lfloor n/2\rfloor^2}\) distinct tournaments T, each admitting simple undirected B,C with \(\|BC-T\|_0=\lfloor n/2\rfloor\). For odd n the isolated vertex is made a sink, and the matched-to-isolate C-edges are set to one. The assertion is an upper bound on the *unrestricted* minimum, not a proof of its exact value. The all-parameter enumerator is a theorem by independent block decomposition, not an extrapolation from small enumerations.
+
 The construction also demonstrates why a deterministic quadratic-error conclusion is false even within tournaments. It does **not** show that n/2 is the minimum over *all* pairs B,C for these T. The checker [check_sparse_error_tournaments20.py](../sims/check_sparse_error_tournaments20.py) independently evaluates the explicit integer product and exact discrepancy for m=1,...,100. The separate [check_matching_spectrum20.py](../sims/check_matching_spectrum20.py) exhausts all tournaments through n=6 and independently tests the stated binomial spectrum, with literal minimization over every C for n<=4. The strict Lean 4.36.0-rc2 file [MatchingSpectrum20.lean](../sims/MatchingSpectrum20.lean) kernel-checks the local binary mismatch lower bound, its optimal witness, the duplicated complementary-direction comparison, and the all-order list aggregation. Its theorems do not directly encode B,C as adjacency matrices or formalize the probability distribution; that correspondence and distribution follow from the explicit combinatorial argument above. The general proof is not based on finite sampling.
