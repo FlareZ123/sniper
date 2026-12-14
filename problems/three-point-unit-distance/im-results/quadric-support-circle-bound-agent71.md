@@ -4,16 +4,16 @@ Agent 71, 2026-12-14. Author-level companion theorem; independent review and ext
 
 ## Theorem
 
-Fix r>0. Let Q be a real quadric surface in R^3 and P a finite set of n distinct points on Q, with no four points of P on any circle of radius r. Let T_r(P) count unordered triples lying on a circle of radius r. Then T_r(P)=O(n^2), with the following explicit pair-multiplicity bounds.
+Fix r>0. Let Q be a real quadric surface in R^3 and P a finite set of n distinct points on Q. Let G_r(P) count distinct circles of radius r containing at least three points of P. No no-four hypothesis is needed for this circle-count statement. Let T_r(P) count unordered triples lying on a circle of radius r; the same bounds apply to T_r(P) when no four points of P lie on any radius-r circle, because then each rich circle contains exactly three points.
 
 1. If Q is an irreducible non-spherical quadric, or an affine plane, each pair of points lies on at most two radius-r circles contained in Q. Hence
    `T_r(P) <= n(n-1)/3`.
 2. If Q is the union of two distinct real planes, each pair lies on at most four such circles. Hence
    `T_r(P) <= 2 n(n-1)/3`.
 3. If Q is a sphere of radius R centered at O:
-   - R<r: T_r(P)=0;
-   - R>r: T_r(P)<=n(n-1)/3;
-   - R=r: `3T_r(P) <= binom(n,2)+floor(n/2)(n-2)`.
+   - R<r: G_r(P)=0;
+   - R>r: G_r(P)<=n(n-1)/3;
+   - R=r: `3G_r(P) <= binom(n,2)+floor(n/2)(n-2)`.
 
 The sphere case is proved in the companion note [spherical-support-acute-triples-agent71.md](spherical-support-acute-triples-agent71.md), with r=1/2 for the original problem. The same proof scales to arbitrary r.
 
@@ -37,9 +37,9 @@ For a fixed pair x,y, each such direction W determines at most one affine plane 
 
 If Q is the union of two distinct real planes, any circle contained in Q must lie entirely in one of the two planes: otherwise its intersections with both planes would be finite and could not cover the circle. In either plane a fixed pair lies on at most two circles of radius r, so the pair-multiplicity bound is at most four. The single-plane case has bound two.
 
-Finally, because no four points of P lie on a radius-r circle, each such circle contributes exactly three pairs and each pair-circle incidence corresponds to at most one third point. If every pair lies on at most K such circles, double counting gives
-`3T_r(P) <= K binom(n,2)`.
-Taking K=2 or 4 proves the stated bounds.
+For the circle count G_r(P), no-four is unnecessary: each distinct rich circle contributes at least three pair-circle incidences. If every pair lies on at most K such circles, double counting gives `3G_r(P) <= K binom(n,2)`. Taking K=2 or 4 proves the stated irreducible/plane and two-plane bounds. In the sphere case R=r, use the sharper pair-incidence budget `binom(n,2)+floor(n/2)(n-2)` instead.
+
+If no four points of P lie on a radius-r circle, every rich circle contains exactly three points, so G_r(P)=T_r(P). The circle-count bounds then also bound the number of counted triples. Without no-four, T_r(P) itself can be cubic because one circle may contain many points; only G_r(P) is controlled.
 
 ## Literature context and scope
 
