@@ -64,3 +64,5 @@ Greedy projective-sphere matching bounds each pair cost, not their total squared
 - Squarefree corollary: if e=1, period-p invariance is constancy on the whole p-factor; since |R|=|S|, the marginal difference is zero. A100's inversion/sheet-swap quotient then gives the equitable grid. Thus in a no-grid graph a squarefree axis with a nonpure first line must have full F2 on its nonzero shell.
 
 - Refinement of the balanced branch: because n is odd, the root of unity z_g lies in mu_(2n), and its odd order plus sigma(z)=z^2 with sigma acting only on the p-factor force all q!=p primary components to vanish. Thus z_g is p-primary, giving a fixed p-coordinate translation phase across the primitive shell. This suggests testing compatibility of the shifts across mixed first-support masks.
+
+- Full-F2 branch corollary: the V1 line at g multiplied by the orthogonal V2 line at -g gives the nonprincipal zero-frequency vector (1,-1) in F3. Therefore the second zero-block eigenvalue sigma must be among lambda1, lambda2, lambda3; if distinct from the first two, sigma=lambda3. This applies in the squarefree-axis no-grid case.

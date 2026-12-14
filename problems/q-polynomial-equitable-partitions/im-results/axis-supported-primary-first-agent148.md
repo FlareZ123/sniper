@@ -32,3 +32,7 @@ This reduction targets the primary-axis-first-support branch left outside the ax
 ## Squarefree-axis corollary
 
 If e=1, the order-p subgroup is the whole p-primary factor. In the balanced-diagonal alternative, D_p is therefore constant on Z/pZ. Its total sum is |R|-|S|=0 because the two within-sheet degrees agree in a regular two-orbit graph, so D_p is identically zero. Thus the two within-sheet projected counts agree at every p-axis frequency, including zero. The inversion-plus-sheet-swap quotient construction in A100, section 1, then gives the nontrivial equitable grid with singleton cross-intersections. Consequently, in a no-grid graph, a squarefree primary axis supporting a nonpure first line must lie in the full-second-grade alternative: F2 is full at every nonzero frequency on that axis, and m2 >= p-1.
+
+## Zero-block capture in the full-second-grade branch
+
+If F2 is full at a primitive frequency g and at -g, then V2 has a line at -g orthogonal to the V1 line (1, conjugate(z_g)). Its normalized vector is (1,-1/z_g). Multiplying it pointwise by the V1 vector (1,z_g) at g gives the zero-frequency vector (1,-1), which is the nonprincipal eigenvector of the zero Fourier block. This product lies in F3. Hence the nonprincipal zero-block eigenvalue sigma belongs to {lambda_1,lambda_2,lambda_3}; if it is distinct from lambda_1 and lambda_2, it must equal lambda_3. In particular this applies in the no-grid squarefree-axis case, where the preceding corollary forces F2 full on the primitive shell.
