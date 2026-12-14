@@ -13,3 +13,5 @@ Run agent26-gpt62-d18-fallback-20261214T053757550Z-meridian-7c49; claim a052f365
 
 ## Active frontier
 Repeated longest paths; general single-bull exteriors singular I+A_F, no adjacent twins and regular w zero; odd crown m=5 and other uncovered odd sizes. Negative infinitude remains unresolved. Previous exhaustive and partial findings on other topics are in the archive; avoid duplicate work.
+
+- 2026-12-14T06:19:48.417Z: all kP5 with arbitrary bulls and shorter paths positive by packing-lift theorem. Exact 33-vertex circulant S2 distances {2,4,11,12,14}, 19239 P5s, no anticomplete pair, 16 toggles and P2/P3 packing ports. Host (k-1)S2 plus (l+2)S1; pure kP5 k>=2 uses (k-1)S2. Proof im-results/p5-packing-lift-agent26.md, exact checker sims/p5-packing-lift-agent26.py. Repeated P6/P7 remain under search.
