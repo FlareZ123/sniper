@@ -1,0 +1,8 @@
+{
+  "PrimeAtom40.coprime_of_prime_sum": "forall (p r e : Nat), (2 ≤ p ∧ forall (c : Nat), c ∣ p -> c = 1 ∨ c = p) -> 0 < r -> 0 < e -> p = r + e -> Nat.gcd r e = 1",
+  "PrimeAtom40.primitive_incidence_dichotomy": "forall (r e ell z : Nat), 0 < e -> Nat.gcd r e = 1 -> r * ell = e * z -> ell ≤ e -> (ell = 0 ∧ z = 0) ∨ (ell = e ∧ z = r)",
+  "PrimeAtom40.prime_half_arc_dichotomy": "forall (p r q ell z : Nat), (2 ≤ p ∧ forall (c : Nat), c ∣ p -> c = 1 ∨ c = p) -> 0 < r -> 0 < q -> p = r + 2 * q -> r * ell = q * z -> ell ≤ q -> (ell = 0 ∧ z = 0) ∨ (ell = q ∧ z = r)",
+  "PrimeAtom40.half_external_internal_odd": "forall (p r q : Nat), (2 ≤ p ∧ forall (c : Nat), c ∣ p -> c = 1 ∨ c = p) -> 2 < p -> p = r + 2 * q -> r % 2 = 1",
+  "PrimeAtom40.half_arc_intersection_alternatives": "forall (r q alpha beta gamma za zb zg : Nat), Nat.gcd r q = 1 -> r * alpha = q * za -> r * beta = q * zb -> r * gamma = q * zg -> alpha ≤ q -> beta ≤ q -> gamma ≤ q -> (alpha = 0 ∧ beta = 0 ∧ gamma = 0) ∨ alpha = q ∨ beta = q ∨ gamma = q",
+  "PrimeAtom40.independent_slices_force_large_boundary": "forall (p c a r e : Nat), 2 * a ≤ c -> 2 * e ≤ c -> r < a -> p = r + e -> p + 1 ≤ c"
+}

@@ -1,0 +1,14 @@
+{
+  "vertices": 312,
+  "degree": 211,
+  "edges": 32916,
+  "verified_automorphism_generators": 11,
+  "vertex_orbit_size": 312,
+  "internal_edge_orbit_size": 8580,
+  "external_edge_orbit_size": 24336,
+  "internal_common_neighbor_counts": {"192": 8580},
+  "external_common_neighbor_counts": {"110": 24336},
+  "displayed_cut_size": 156,
+  "components_after_displayed_cut": [78, 78],
+  "scope": "Literal finite witness; arbitrary-cut lower proof is analytic"
+}

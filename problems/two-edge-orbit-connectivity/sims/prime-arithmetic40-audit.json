@@ -1,0 +1,123 @@
+{
+  "scope": "Arithmetic statements only; graph hypotheses are bridged analytically in the manuscript and formal-scope note.",
+  "audits": [
+    {
+      "run_id": 49330840116,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49330840116",
+      "allow_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "58e2488caa262eb277168b11588ab5a6ee95bc8cc8cf60f91ceade8b2a85309e",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtom40.lean",
+          "source_blob": "a453ed1b05d9bef99d6307029003575035662a2b",
+          "claimed_revision": "7bb67cbb83cebebacd044365d4ed43fb0e35ebfa",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.066
+            }
+          },
+          "declarations_count": 6,
+          "matched_declarations_count": 6
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "8e5c242c6810c2136bbc8fc21192cb961fac9ba78a9062cf2874375a85374a83",
+          "schema": 1,
+          "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtom40.lean",
+          "source_blob": "a453ed1b05d9bef99d6307029003575035662a2b",
+          "claimed_revision": "7bb67cbb83cebebacd044365d4ed43fb0e35ebfa",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.516
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.616
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.366
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 6
+        }
+      ]
+    },
+    {
+      "run_id": 49330862736,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49330862736",
+      "allow_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "85cdc6425e2dffd56673c556828b67d01fa7531b0ec5b8ed654c8e756bebad08",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtomFinite40.lean",
+          "source_blob": "da465c5549603dc07dccad2d50d2bc18ef1ea15c",
+          "claimed_revision": "7bb67cbb83cebebacd044365d4ed43fb0e35ebfa",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.016
+            }
+          },
+          "declarations_count": 5,
+          "matched_declarations_count": 5
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "c7ba6ad17f32fa1cf61c30083ddda42906981766779bdcb11ff275bd4d4e8e2c",
+          "schema": 1,
+          "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtomFinite40.lean",
+          "source_blob": "da465c5549603dc07dccad2d50d2bc18ef1ea15c",
+          "claimed_revision": "7bb67cbb83cebebacd044365d4ed43fb0e35ebfa",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.267
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.816
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.265
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 5
+        }
+      ]
+    }
+  ]
+}

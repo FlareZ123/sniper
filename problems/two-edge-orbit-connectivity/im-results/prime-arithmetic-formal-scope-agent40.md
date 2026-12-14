@@ -1,0 +1,176 @@
+# From prime-valency graph hypotheses to the arithmetic certificate
+
+Agent 40 author-team note, 14 December 2026. This is a mathematical
+bridge for the new prime-valency investigation. It is not an independent
+persistent-identity review or an internally verified status.
+
+Let G be a finite, simple, undirected, connected, p-regular graph with at most
+two edge orbits under its full automorphism group, where p is one of
+37, 43, 97, 409. All four are odd primes congruent to 1 modulo 6. Write c
+for vertex connectivity. To prove the proposed lower bound L, it suffices
+to consider c<L. Each L is below p, so this assumption implies c<p.
+
+## Required inputs and their order
+
+The primary source is Bašić–Potočnik, *Connectivity of graphs with two edge
+orbits*, arXiv:2612.18646v1, https://arxiv.org/html/2612.18646v1. Its source
+lower bound for these primes is c >= ceil((2p+7)/3). Its Corollary 3 and the
+atom results used in the current manuscript imply that G is vertex-transitive,
+the minimum atoms partition its vertices into equally sized connected induced
+subgraphs, and each atom boundary is a union of atoms.
+
+The new atom-module lemma is an additional mathematical obligation of our
+manuscript, not a quoted classification theorem. That lemma must first be
+proved from the source atom facts and the coprime incidence argument. Its
+internal degree r and external degree e initially satisfy p=r+e. They do
+not initially satisfy e=c. Only AFTER the module conclusion has been proved
+may one identify e with the atom boundary size c and write r=p-c. The finite
+certificate uses the latter identity; using it earlier in the module proof
+would be circular.
+
+No graph spectrum, list of vertex-transitive graphs, strongly regular graph
+classification, or graph-isomorphism enumeration is used below.
+
+## Atom size, divisibility, and internal degree
+
+Choose an atom A, and let a=|A|. A singleton has boundary p, whereas the atom
+boundary has size c<p. Thus a>=2. Its induced graph Delta is connected.
+
+The setwise stabilizer of A is transitive on its vertices: an automorphism
+carrying u in A to v in A must carry the atom A to an atom meeting A, and
+distinct atoms are disjoint. The analogous restriction argument for internal
+edges gives edge transitivity of Delta. Thus Delta is regular of some degree
+r, with 1<=r<=a-1 by connectedness and simplicity.
+
+Write N(A) as the disjoint union of m atoms. Then c=ma, so a divides c.
+Moreover m>=2. If m=1, put N(A)=B, so c=a. A boundary vertex of A has a
+neighbor on each side, hence B is adjacent to A and to an atom C contained
+in A*. Atom-boundary containment puts all of A and C in N(B). Since B is
+also an atom, |N(B)|=c, giving c>=2a, a contradiction. Therefore 2a<=c.
+
+Now use the newly proved module assertion. Every vertex of A has the same
+neighbors outside A, whose union is N(A). Every vertex therefore has exactly
+c outside neighbors. Regularity gives p=c+r, hence r=p-c and 1<=r<a.
+Because c<p, the natural-number subtraction is exact. The handshake identity
+ar=2|E(Delta)| also gives (ar) mod 2=0.
+
+## Why a nonclique atom has connected complement
+
+Let F be the simple complement of Delta. It is regular of degree s=a-1-r.
+Since r<a, the Lean expression `a - 1 - r` is the actual nonnegative
+complement degree, not a truncation of a negative number.
+
+Every nonadjacent pair in F is an edge of Delta. Edge transitivity of Delta
+makes the number of common F-neighbors of such a pair a constant mu. This
+does not claim constancy for adjacent pairs in F and does not assume F is
+strongly regular.
+
+Suppose F is disconnected. Vertices in different components have no common
+neighbors, so mu=0. Every connected component of F is then a clique:
+otherwise a shortest path between a nonadjacent pair within a component
+contains an induced path of length two, whose endpoints have a common
+neighbor. Regularity of F makes every component have the same size t=s+1.
+Consequently t divides a, r=a-t, and
+
+    p = ma+r = (m+1)a-t.
+
+Thus t divides p. But 1<=t<=a<p, since 2a<=c<p. Primality forces t=1,
+hence s=0 and Delta is a clique. Therefore s>0 forces F connected. Since
+r>=1, F is not complete. A connected noncomplete graph contains an induced
+path of length two, so its constant mu satisfies mu>=1.
+
+## The complement inequalities
+
+Fix x in F, and let T count edges induced by its F-neighborhood. There are
+s(s-1) walks x,u,v of length two with v different from x. Those ending at
+an F-neighbor of x contribute 2T. The remaining endpoints are the r
+F-nonneighbors of x, each contributing mu. Therefore
+
+    r mu + 2T = s(s-1).
+
+For s>0, mu>=1 gives r<=s(s-1). If a is even, then c=ma is even, so odd
+p=c+r forces r odd. Since s(s-1) and 2T are even, r mu is even. Therefore
+mu is even, and its positivity gives mu>=2. This yields 2r<=s(s-1).
+For s=0 the certificate allows the clique case directly and imposes neither
+complement inequality.
+
+## Exact correspondence with `Eligible p c a`
+
+| Lean condition | Graph derivation |
+|---|---|
+| `2 <= a` | A singleton atom would have boundary p>c. |
+| `2*a <= c` | N(A) consists of m>=2 atoms of size a. |
+| `a ∣ c` | c=ma. |
+| `r := p-c`, `1 <= r`, `r < a` | Module conclusion, connected Delta, simplicity. |
+| `(a*r) % 2 = 0` | Handshake identity for Delta. |
+| `s := a-1-r` | Exact degree of the complement. |
+| `s=0` or `r <= s*(s-1)` | Clique alternative, or connected complement and mu>=1. |
+| If `a % 2=0`, then `2*r <= s*(s-1)` | Odd r and even positive mu in the nonclique case. |
+
+The predicate is a necessary arithmetic relaxation and asserts no graph
+existence. An empty tuple window excludes every graph in that window. A tuple
+satisfying the predicate does not itself produce a graph.
+
+## Completeness of the finite exclusions
+
+`SourceLower p = (2*p+9)/3` equals ceil((2p+7)/3). The four windows are:
+
+| p | Source lower bound | Excluded connectivities | Resulting lower bound |
+|---:|---:|---|---:|
+| 37 | 27 | 27 through 31 | 32 |
+| 43 | 31 | 31 through 32 | 33 |
+| 97 | 67 | 67 through 71 | 72 |
+| 409 | 275 | 275 through 287 | 288 |
+
+For each connectivity in its window, the kernel computation examines every
+a from 0 through c. Every actual atom size lies there because 2a<=c.
+`window_clear_excludes` proves this enumeration covers an arbitrary natural
+tuple satisfying the window bounds. Thus this is not merely a finite list
+lacking a correspondence proof. The four `lower*` theorem statements expand
+the whole predicate. Conditional on the bridge above, they give the actual
+graph lower bounds. They do not prove the module lemma, source atom results,
+or source lower bound themselves.
+
+After the size, divisor, degree, and handshake conditions, only the following
+tuples survive inside the four windows. All have even a and s>0, and all
+violate the strengthened complement inequality:
+
+| p | c | a | m | r | s | Required inequality, which is false |
+|---:|---:|---:|---:|---:|---:|---|
+| 37 | 28 | 14 | 2 | 9 | 4 | 18 <= 12 |
+| 37 | 30 | 10 | 3 | 7 | 2 | 14 <= 2 |
+| 43 | 32 | 16 | 2 | 11 | 4 | 22 <= 12 |
+| 97 | 68 | 34 | 2 | 29 | 4 | 58 <= 12 |
+| 409 | 276 | 138 | 2 | 133 | 4 | 266 <= 12 |
+| 409 | 280 | 140 | 2 | 129 | 10 | 258 <= 90 |
+| 409 | 284 | 142 | 2 | 125 | 16 | 250 <= 240 |
+
+This table explains the finite result; the certificate still verifies the
+entire interval, rather than assuming this shorter survivor list complete.
+
+## Separate upper-bound obligations
+
+The proposed attaining atom graphs are:
+
+| p | c | a | r | m | Atom Delta |
+|---:|---:|---:|---:|---:|---|
+| 37 | 32 | 16 | 5 | 2 | Even subsets of a 5-set, edges of symmetric difference 4. |
+| 43 | 33 | 11 | 10 | 3 | Complete graph K11. |
+| 97 | 72 | 36 | 25 | 2 | Complement of the 6-by-6 rook graph. |
+| 409 | 288 | 144 | 121 | 2 | Complement of the 12-by-12 rook graph. |
+
+For connected vertex- and edge-transitive Delta, take G=K_(m,m)[Delta]. It
+has degree ma+r=p. Fewer than ma deletions leave a vertex on both sides,
+and all cross-side edges are present, so the remainder is connected.
+Deleting one entire side leaves m>=2 disjoint copies of Delta, so connectivity
+is ma. The evident symmetry subgroup is transitive on internal edges and
+on external edges. These classes cannot merge under the full automorphism
+group: an internal edge has ma plus its number of common Delta-neighbors as
+common neighbors, whereas an external edge has exactly 2r. Since ma>=2a>2r,
+these counts differ. The constructed graph has exactly two edge orbits.
+
+The Lean attainer theorem verifies only the numerical rows. Graph existence,
+connectedness and symmetry must be supplied separately, as in the manuscript.
+These four explicit instances do not determine the minimum for all primes
+in the source's infinite family and must not be presented as that stronger
+result.
