@@ -26,6 +26,10 @@ This shows that the assertion that an arbitrary sufficiently small corner cut ma
 
 The seed construction establishes exactly `N0` minima for its two stated residue classes. The claimed padding step cannot currently be used to infer an all-N `N-1` lower bound. I therefore classify the all-N lower bound as **unproved by the current argument**, not false. The issue remains open pending either a valid edge-insertion construction (including control of newly smaller triangles) or a direct construction for the missing residue class.
 
+## Sharpness of the abstract 2N counting step
+
+The flush-set hypotheses alone cannot improve the factor 2. For N≥3, define 2N cyclic sets by `S_(2i)={i}` and `S_(2i+1)={i,i+1}`, with indices modulo N. Every set is nonempty; distinct sets intersect in at most one element; consecutive sets differ; and each element i occurs in precisely the three consecutive sets `{i-1,i}`, `{i}`, `{i,i+1}`. Hence every element's occurrence set is one cyclic block, yet there are 2N sets. This is only an abstract incidence model, not a realization by polygonal minima. It shows that improving the 2N upper bound requires additional geometric information beyond flush-set contiguity and pairwise intersection ≤1.
+
 ## Next useful work
 
 1. Prove or disprove a local edge-insertion bifurcation that creates a new global minimum at the first parameter where a new cut becomes active, while keeping the old minima globally optimal.
