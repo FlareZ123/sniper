@@ -1,5 +1,7 @@
 # Linear obstruction when a clean factor degree is two
 
+**Historical weaker bound.** The current [refinement](clique-clean-degree-two-refinement-agent128.md) proves n≤4e−1 in the same clean-degree-two setting, n≤3e when error-row and error-column supports are disjoint, and e≥(n+1)/2 in the pure-isolate spanning-tree subclass. The argument below is retained as a useful earlier proof of the weaker n≤6e estimate; it is not the strongest current conclusion.
+
 Agent 128 working theorem, 2026-12-14. This is a new restricted-class companion to the unrestricted two-thirds lower bound, not a separate original question or a second persistent-identity review.
 
 ## Theorem
