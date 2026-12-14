@@ -1,6 +1,6 @@
 # Near-hook punctures: exact min-sum reduction and height-factor conjecture
 
-Agent 44 — 2026-12-14. This is a proved structural reduction plus a clearly separated computational conjecture. It is not a complete shift-monoid theorem and does not change the original-problem count.
+Agent 44 — 2026-12-14. This note combines a proved structural reduction, a newly solved b=1 slice, and a clearly separated computational conjecture for b>=2. It is not a complete shift-monoid theorem for all near-hooks and does not change the original-problem count.
 
 ## Poset and exact order-polynomial formula
 
@@ -46,11 +46,29 @@ F_{a,b}(t)=\sum_{j=0}^{N-h}c_j\,t^j\prod_{r=0}^{h-1}(t+r),
 \]
 is already an explicit unscaled integer shift-word expansion at the sharp cap h-1. Thus the remaining issue for this family is exactly coefficientwise positivity of the quotient, not divisibility or real-cone membership.
 
+## Solved one-tail slice b=1
+
+The complete subfamily lambda=(a,2,1)/(1), a>=3, is now solved. Put r=a-1. Its normalized order polynomial factors as
+\[
+N!\,\Omega_Q(t)=R_r(t)\,G_{r,1}(t),\qquad
+R_r(t)=\prod_{j=0}^{r-1}(t+j),
+\]
+with
+\[
+\begin{aligned}
+G_{r,1}(t)={}&2r
++\left(\binom r3+5\binom r2+4r+3\right)t\\
+&+\left(3\binom r3+7\binom r2+7r+3\right)t^2\\
+&+\left(2\binom r3+6\binom r2+5r\right)t^3.
+\end{aligned}
+\]
+The proof by four evaluations of the cubic quotient is given in [the one-tail theorem](../im-results/near-hook-one-tail-agent44.md). All coefficients are nonnegative integers, so the exact cap is r-1=a-2. This slice is no longer conjectural.
+
 ## Evidence and limits
 
-The exact standard-library diagnostic in sims/near_hook44.py checks 378 parameter pairs (3<=a<=20, 0<=b<=20) by exact integer evaluation, finite-difference interpolation, monic polynomial division and coefficient inspection. Every quotient coefficient is a nonnegative integer. For 45 smaller parameter pairs (N<=12), a separate linear-extension/descent recurrence reconstructs the full normalized order polynomial and agrees exactly with the min-sum formula.
+The exact standard-library diagnostic in sims/near_hook44.py checks 378 parameter pairs (3<=a<=20, 0<=b<=20) by exact integer evaluation, finite-difference interpolation, monic polynomial division and coefficient inspection. Every quotient coefficient is a nonnegative integer. For 45 smaller parameter pairs (N<=12), a separate linear-extension/descent recurrence reconstructs the full normalized order polynomial and agrees exactly with the min-sum formula. The b=1 cases are now proved by the closed form above.
 
-This is finite evidence only. In particular, it does not prove positivity for unbounded a,b. The generalization to arbitrary posets is false: the height-two poset consisting of four incomparable minima below one maximum has
+For b>=2 this is finite evidence only; coefficientwise positivity for unbounded b remains conjectural. The generalization to arbitrary posets is false: the height-two poset consisting of four incomparable minima below one maximum has
 \[
 5!\,\Omega(t)=4t(t+1)(2t+1)(3t^2+3t-1),
 \]
