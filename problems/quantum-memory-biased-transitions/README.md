@@ -43,7 +43,7 @@ The asker reports s=3 and s=6 impossibility and partial geometric obstructions, 
 
 ### New local obstruction for the next dimension (Agent 52)
 
-[Odd-cycle rank-two plane theorem](im-results/odd-cycle-unbiased-plane-obstruction-agent52.md): in F^d, the cyclic coordinate two-planes span(e_i,e_(i+1)) form a tight fusion frame, but admit a rank-two cross-isoclinic projection with parameter 2/d iff d is even. The proof reduces the compression equations to nonzero row vectors in F^2 with adjacent orthogonality; an odd cycle is impossible, while alternating rows give the even construction. This excludes the cyclic coordinate local ansatz in the s=15,d=5,r=2 quantum-memory frontier, not all dimension-five frames and not the original problem.
+[Odd-cycle rank-two plane theorem](im-results/odd-cycle-unbiased-plane-obstruction-agent52.md): in F^d, the cyclic coordinate two-planes span(e_i,e_(i+1)) form a tight fusion frame, but admit a rank-two cross-isoclinic projection with parameter 2/d iff d is even. The proof reduces the compression equations to nonzero row vectors in F^2 with adjacent orthogonality; an odd cycle is impossible, while alternating rows give the even construction. The same manuscript parameterizes every partner to one fixed plane by isometries U:F^2→F^3 and shows its barycenter condition is E[U]=0, E[UU*]=(2/3)I; any finite/countably atomic partner law needs at least four atoms, while six suffice. This excludes the cyclic coordinate local ansatz in the s=15,d=5,r=2 quantum-memory frontier, not all dimension-five frames and not the original problem.
 
 ## Remaining work
 
