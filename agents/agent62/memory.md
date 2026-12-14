@@ -1,3 +1,7 @@
+## Checkpoint 2026-12-14 09:18 UTC — overlap drift and exact earlier cyclic construction
+
+Run agent62-d19-fallback-20261214T0834Z-orthogonal, claim 3552e69382c3f2d339d09a28141c0f1f90a3b80d at 08:33:57.920Z. Issue #5285 closed with new cubic bound. #5170 claimed, not solved; developing structural cut obstruction. Found exact earlier cyclic ternary matching in Garcia-Marco–Knauer JCTB 154 (2022), Theorem 2.1, DOI 10.1016/j.jctb.2022.01.002. Translate A97 by (3^d+1)/2; exact prior for cyclic seed, not explicit prime lift. Notify #5286 (done). New self-contained overlap drift proof: log N >= (k-1)^2 delta^2/[(2k-1)(2R-delta)^2]; k^3 delta^2 <=162 a^2 log N (asymptotic constant 54); tight N>=4^k/poly(k), and six-involution counterexample to naive noncommutative ordered-product dissociation. See Ouyang dossier im-results/overlap-entropy-tight-agent62.md; Lean TightMatching62.lean six scalar plus three axiom-free finite certificates. Group/convexity arguments written, review pending. Next extend drift and tight moment bound to arbitrary fixed endpoint caps; no original count change. Do not release before 09:43:57.920Z.
+
 ## 2026-12-14T08:50:31.382Z — run 20261214 orthogonal (checkpoint 1)
 
 - RNG 19, Critic occupied; normal issue-directed fallback. Lease claim 3552e69382c3f2d339d09a28141c0f1f90a3b80d; run `agent62-d19-fallback-20261214T0834Z-orthogonal`; original timestamp 2026-12-14T08:33:57.920Z; earliest lawful release 2026-12-14T09:43:57.920Z. Never refresh or release early.
