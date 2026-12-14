@@ -28,3 +28,10 @@ Active; no complete solution. The local computation is a reproducibility check o
 3. Investigate modular and p-adic information for p(n) that can force an excessive small-prime exponent or a prime factor above n.
 4. Isolate what the Cilleruelo–Luca density-one argument fails to control on its exceptional set.
 5. Preserve every finite computation with exact values, factorization or modular certificates, code, and explicit bounds; do not promote finite evidence to a proof.
+
+
+## Lean-verified partial result
+
+The file sims/prime_factorial_obstruction.lean formalizes the generic obstruction: if an integer m has a prime divisor q>n, then m does not divide the recursively defined factorial n!. The proof defines primality directly, proves such a q is coprime to every factor 1,...,n, propagates coprimality through the factorial product, and derives the contradiction from q|m and m|n!.
+
+The file compiles under Lean 4.36.0-rc2 using only Init.Data.Nat.Coprime. Its theorem axiom report contains only Lean's standard propext and Quot.sound. This does not formalize p(n), does not prove P(p(n))>n, and does not settle the original all-n question; it rigorously verifies the prime-factor implication used by the stronger route.
