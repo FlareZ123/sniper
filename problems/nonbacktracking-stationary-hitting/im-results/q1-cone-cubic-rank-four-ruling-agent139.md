@@ -119,7 +119,22 @@ Combining this with Theorem 2.1 gives **Corollary 3.2:** every active 4-cycle in
 
 This is a statement about the active support, not the ambient cubic graph \(F\). Inactive F-edges among the five vertices \(w,a,b,c,d\), or from them to other vertices, remain possible and affect the F-cut. The theorem does not classify or exclude the ambient 5-cut.
 
-## 4. Exact finite-field cross-check
+## 4. Ambient cubic cut profile of the double-star
+
+Let \(S=\{u,v,w,a,b,c,d\}\) be the seven-vertex set above and \(T=\{w,a,b,c,d\}\). The vertices \(u,v\) are saturated by their three active edges inside \(S\). The vertex \(w\) has exactly one omitted F-incidence. Each of \(a,b,c,d\) has one active edge to \(u\) or \(v\), and at least one further active edge outside \(S\); hence each has at most one omitted F-incidence. Every F-edge internal to \(S\) beyond the six active tree edges must therefore lie inside \(T\), and these omitted edges form a matching \(M\) on five vertices. In particular \(|M|\le2\).
+
+Writing \(r=|M|\), the induced F-edge count and boundary are exactly
+\[
+|E_F(S)|=6+r,\qquad
+|\partial_F S|=3|S|-2|E_F(S)|=9-2r\in\{5,7,9\}.
+\]
+Thus a degree-two link can support a five-edge cut with a seven-vertex side only in the extremal case \(r=2\), when the two omitted internal F-edges form a matching in \(T\). This side attains the existing two-shell bound \(T_5=7\); it is not excluded by that bound.
+
+In this five-cut case, the first shell \(B=N_F(S)\setminus S\) has five distinct vertices and is independent. If an outside vertex had two neighbors in \(S\), adjoining it would give a four-edge cut with a side of size eight, contradicting \(T_4=6\); three neighbors would contradict 3-edge-connectivity. If two vertices of \(B\) were adjacent, adjoining both would preserve the five-edge cut while increasing the side to nine, contradicting \(T_5=7\). Finally, at least four of the five S-B boundary edges are active: each of the four leaves \(a,b,c,d\) has at least one active edge leaving \(S\), and their outside endpoints are distinct. The possible fifth boundary edge is the omitted incidence at \(w\), or an additional active edge from a leaf.
+
+Consequently, the unresolved extremal shell is more structured than an arbitrary terminal five-cut: it has a seven-vertex active double-star, two omitted internal edges forming a matching on \(T\), five independent first-shell vertices, and at least four active edges into that first shell. This is the precise extra input for a refined three-/four-shell Schur test. It still does not by itself exclude the five-cut.
+
+## 5. Exact finite-field cross-check
 
 The accompanying standard-library script checks the canonical form
 \[
