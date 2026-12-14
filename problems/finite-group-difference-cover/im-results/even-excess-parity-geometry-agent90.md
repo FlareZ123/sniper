@@ -93,6 +93,28 @@ If (v\notin\langle s_A,s_B\rangle), the restrictions of (\alpha,\beta) to the tr
 
 For the quotient-XOR statement, a transversal (S) of the four pairs gives (q(h)=(1+h\cdot v)(h\cdot\bigoplus S)), since the negative weight is (2w_S(h)) for (h\cdot v=0) and exactly four for (h\cdot v=1). Comparing this explicit expression with (6) identifies the class of (\bigoplus S) modulo (\langle v\rangle) as stated. This is independent of the transversal because changing a representative shifts its XOR by (v).
 
+## Sharp limit of eight-point rigidity
+
+The period conclusion **cannot** extend to arbitrary twelve-point subsets from even-difference parity alone. In `F₂⁵`, the set of five-bit integers
+
+`T₁₂ = {2,3,6,7,13,15,17,19,24,27,29,30}`
+
+has affine rank five, no nonzero translation period, and even (P_{T_{12}}(w)) at every nonzero (w). Its 66 unordered pairs distribute into 27 directions of multiplicity two, three directions of multiplicity four, and one unused nonzero direction ((27\cdot2+3\cdot4=66)). Exact reproducible certificate:
+
+```python
+from itertools import combinations
+T = {2,3,6,7,13,15,17,19,24,27,29,30}
+counts = {d:sum((x ^ y)==d for x,y in combinations(sorted(T),2))
+          for d in range(1,32)}
+assert all(k%2==0 for k in counts.values())
+assert list(counts.values()).count(0)==1
+assert list(counts.values()).count(2)==27
+assert list(counts.values()).count(4)==3
+assert not any({x^d for x in T}==T for d in range(1,32))
+```
+
+This refutes only the speculative stronger statement that all even-difference sets are periodic. It does *not* exhibit an actual binary factor cover with this odd-excess support.
+
 ## Scope and reproducibility
 
 This is an all-dimension proof and uses no bounded graph enumeration. The elementary small-dimensional checker below independently exercises the geometric statement, *not* the all-dimension convolution argument:
