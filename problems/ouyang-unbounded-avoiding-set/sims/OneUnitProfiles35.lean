@@ -163,3 +163,40 @@ end OneUnitProfiles35
 #print axioms OneUnitProfiles35.zeroB1Count_eq_zero
 #print axioms OneUnitProfiles35.oneB1Count_eq_zero
 #print axioms OneUnitProfiles35.residual_profiles
+
+namespace OneUnitProfiles35
+
+/-- Global count and parity in the b3=0,d=0 residual profile. -/
+theorem profile_b3_zero_d_zero (e z s0 b1 g u s n : Nat)
+    (hz : z = s0) (hc : 2+z=e) (hd : b1=3*s0)
+    (ha : g=2*e) (hb : u=2*e+g+b1)
+    (hdeg : 2*e+2*s+s0=3*u) (hdef : 8*s+1=9*n)
+    (hmod : n%16=1) : n=8*s0+9 ∧ s0%2=1 := by omega
+
+/-- Global count and parity in the b3=0,d=2,c=0 residual profile. -/
+theorem profile_b3_zero_d_two_c_zero (e z s0 b1 g u s n : Nat)
+    (hz : z+1=s0) (hc : z=e) (hd : 2+b1=3*s0)
+    (ha : g=2*e) (hb : u=2*e+g+b1)
+    (hdeg : 2*e+2*s+s0=3*u) (hdef : 8*s+1=9*n)
+    (hmod : n%16=1) : n=8*e+1 ∧ e%2=0 := by omega
+
+/-- Global count and parity in the b3=0,d=2,c=1 residual profile. -/
+theorem profile_b3_zero_d_two_c_one (e z s0 b1 g u s n : Nat)
+    (hz : z+2=s0) (hc : 1+z=e) (hd : 2+b1=3*s0)
+    (ha : g=2*e) (hb : u=2*e+g+b1)
+    (hdeg : 2*e+2*s+s0=3*u) (hdef : 8*s+1=9*n)
+    (hmod : n%16=1) : n=8*e+1 ∧ e%2=0 := by omega
+
+/-- Global count and parity in the b3=1,d=0 residual profile. -/
+theorem profile_b3_one_d_zero (e z s0 b1 g u s n : Nat)
+    (hz : z+3=s0) (hc : 2+z=e) (hd : b1+3=3*s0)
+    (ha : g=2*e) (hb : u=2*e+g+b1+1)
+    (hdeg : 2*e+2*s+s0=3*u) (hdef : 8*s+1=9*n)
+    (hmod : n%16=1) : n=8*e+1 ∧ e%2=0 := by omega
+
+end OneUnitProfiles35
+
+#print axioms OneUnitProfiles35.profile_b3_zero_d_zero
+#print axioms OneUnitProfiles35.profile_b3_zero_d_two_c_zero
+#print axioms OneUnitProfiles35.profile_b3_zero_d_two_c_one
+#print axioms OneUnitProfiles35.profile_b3_one_d_zero
