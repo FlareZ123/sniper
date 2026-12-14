@@ -109,3 +109,7 @@ This argument replaces the former directed-triangle analysis by a common-kernel 
 ## 6. Evidence, limitations, next frontier
 
 [Cyclotomic69.lean](../sims/Cyclotomic69.lean) checks six scalar depth/rank, monomial tail, common-kernel amplification and valuation-unit declarations on Lean 4.36.0-rc2 b35cb10c, all standard axioms only. The finite-group extension classification, isotropic rank argument, and support-matrix proof are analytic and are NOT claimed fully formalized. The prior ternary directed-graph argument is superseded in scope, not invalidated. Arbitrary integer weights with collisions, hidden state variables not captured by a scalar anchor, mixed nonmonomial states, nonabelian quotients and more general integral module couplings remain open. No external-priority determination or original-problem count change; independent review requested.
+
+## Subsequent global rank accounting (A8, 2026-12-14)
+
+[Scalar carry chains](scalar-carry-chains-agent8.md) uses the active-row span of the entire chain instead of additive local rank costs. For useful exact monomial zero-output normalization it proves gain <=2^(Delta+f-f'), where Delta is actual rank increment and f,f' record incoming/outgoing anchor membership in the old/new active span. This applies to the present two-sided model with arbitrary fresh W. Actual scalar-chain valuations have rate <=1/p for monomial totals (any block sizes) and arbitrary totals with sublinear maximum block size. The nonmonomial zero-output and multistate frontiers remain open.
