@@ -14,6 +14,18 @@ In particular its sum over `S` is `m*c_m + (m+1)e(S) = binom(m,2)` modulo two.
 
 Therefore, the star incidence and connected fresh-edge conditional-surjectivity proofs apply unchanged, for every fixed sign function: each odd `m`-set still has success probability `p_m=2^(1-m)`, and any family with a connected fresh-edge ordering has independent success indicators.
 
+### Exact global switching equivalence
+
+For an arbitrary fixed vertex-sign function `epsilon_v in F_2`, obtain `T^epsilon` from tournament `T` by reversing exactly the edges whose endpoints have different signs. This operation is an involutive bijection on tournaments. For every odd `m`-set `S` and `v in S`,
+```
+outdeg_(T^epsilon[S])(v)
+ = outdeg_(T[S])(v) + sum_(u in S\\{v})(epsilon_u+epsilon_v)
+ = outdeg_(T[S])(v) + e(S) + epsilon_v      (mod 2).
+```
+The second equality uses odd `m-2`. Thus the signed success equation (20) is **equivalent** to ordinary unsigned success `outdeg_(T^epsilon[S])(v)=c_m` for every `v in S`.
+
+This holds **simultaneously for all odd subsets at all odd orders**. Therefore the full signed-success indicator vector of `T` is exactly the unsigned-success indicator vector of `T^epsilon`. In particular all joint probabilities for *arbitrary families* in random tournaments are the same in signed and unsigned settings (switching preserves the uniform law), and every deterministic counting extremum based solely on these indicators is identical. This is a genuine deterministic reduction, not a random-host heuristic. The direct signed triple-dependency check below is an independent algebraic confirmation. This result concerns this specific parity-sign predicate, not arbitrary coloured tournament predicates.
+
 For the all-overlapping triple of the exact classification, write `A,B,C` for the equal-sized pair-only atoms and `D` for their odd-sized common intersection. The binary **coefficient matrix is unchanged** by signs, so its row-nullity remains exactly four. The extra dependency over all vertices `v in D` in all three sets now demands the right-hand side
 ```
 sum_(i=1)^3 sum_(v in D) [c_m + e(S_i) + epsilon_v]
