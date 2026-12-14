@@ -42,7 +42,12 @@ The mixed-neighborhood bicliques \(K_{N_B(w),N_C(w)}\), one for each center \(w\
 \]
 which proves (3).
 
-Finally, if \(d_C(v)=0\), then row \(v\) of \(CB\) is zero. Equation (1) gives \((BC)_{vu}=1\) for every \(u\ne v\), so \(T_{vu}=1\): \(v\) is a universal source. If \(d_B(v)=0\), row \(v\) of \(BC\) is zero, so (1) gives \((CB)_{vu}=1\), equivalently \(T_{uv}=1\) for every \(u\ne v\): \(v\) is a universal sink. Thus if \(T\) has neither, no vertex is isolated in either factor. Every vertex then has positive degree in both factors, and the degree-two obstruction shows \(\delta(U)\ge3\), proving (4). \(\square\)
+Finally, if \(d_C(v)=0\), then row \(v\) of \(CB\) is zero. Equation (1) gives \((BC)_{vu}=1\) for every \(u\ne v\), so \(T_{vu}=1\): \(v\) is a universal source. If \(d_B(v)=0\), row \(v\) of \(BC\) is zero, so (1) gives \((CB)_{vu}=1\), equivalently \(T_{uv}=1\) for every \(u\ne v\): \(v\) is a universal sink.
+
+The converse also holds. Suppose \(v\) is a universal source. Then row \(v\) of \(CB=T^{\mathsf T}\) is zero. For every \(k\) with \(C_{vk}=1\), nonnegativity of the entries in \((CB)_{vu}=\sum_k C_{vk}B_{ku}=0\) for all \(u\) forces row \(k\) of \(B\) to be zero. The already-established nullity bound \(\dim\ker B\le1\) therefore implies \(d_C(v)\le1\). If \(d_C(v)=1\), say its unique neighbor is \(k\), then row \(k\) of \(B\) is zero, so row \(k\) of \(T=BC\) is zero: \(k\) is a universal sink. A tournament of order at least two cannot have both a universal source and a universal sink, so this is impossible. Hence \(d_C(v)=0\). By the symmetric argument, a universal sink \(v\) forces \(d_B(v)=0\). Thus universal sources are exactly the vertices isolated in \(C\), and universal sinks are exactly the vertices isolated in \(B\).
+
+Consequently, deleting a universal source or sink from \(T\) deletes an isolated vertex from one factor and leaves an exact factorization of the induced tournament on \(n-1\) vertices. If \(T\) has neither a universal source nor a universal sink, no vertex is isolated in either factor. Every vertex then has positive degree in both factors, and the degree-two obstruction shows \(\delta(U)\ge3\), proving (4). In particular, because order \(10\) is already excluded by the exact finite census, any hypothetical order-\(11\) exact factorization has no universal source or sink and must satisfy \(\delta(U)\ge3\) and \(|E(U)|\ge17\). \(\square\).
+
 
 ## Formalization boundary and consequences
 
