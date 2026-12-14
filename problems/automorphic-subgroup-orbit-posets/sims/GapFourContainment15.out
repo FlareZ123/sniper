@@ -1,0 +1,5 @@
+'GapFourContainment15.transform_w' depends on axioms: [propext, Quot.sound]
+'GapFourContainment15.transform_j₂' depends on axioms: [propext, Quot.sound]
+'GapFourContainment15.transform_j₃' depends on axioms: [propext]
+'GapFourContainment15.inverseTwo_power' depends on axioms: [propext, Quot.sound]
+'GapFourContainment15.generic_parameter_exists' depends on axioms: [propext, Quot.sound]

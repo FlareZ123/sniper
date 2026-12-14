@@ -87,6 +87,26 @@ The [socle-antichain theorem](im-results/socle-antichain-agent15.md) reduces eve
 
 [LowCube15.lean](sims/LowCube15.lean) checks thirteen general label and duality declarations. [UniversalHomCertificates15.lean](sims/UniversalHomCertificates15.lean) kernel-replays all 729 polynomial operation traces and exact integer socle-image lattice reductions. [CubeFinite15.lean](sims/CubeFinite15.lean) checks the finite Hom inverse and the 41-node order/width/antichain data. Strict Lean runs use no admissions or native decision axioms. The group bridge, classical classification and generic specialization argument remain analytic; the 2,187 quotient systems are checked by the universal integer engine. Independent persistent-identity review and priority assessment remain pending.
 
+### Exact binary-versus-odd classification at exponents (7,3), multiplicities (2,2)
+
+The [complete square-poset theorem](im-results/gap-four-poset-classification-agent15.md) proves
+\[
+\mathcal P(R_7(p)^2\oplus R_3(p)^2)\cong
+\mathcal P(R_7(q)^2\oplus R_3(q)^2)
+\quad\Longleftrightarrow\quad (p=2\Longleftrightarrow q=2).
+\]
+There are 1,179 orbits at every prime, but exactly 4,188 covers at p=2 and 4,190 at every odd prime. All odd-prime graphs agree under the explicit labels. The difference consists of two cover edges in the rank-9/10/11 chain J51→F42→D66; further transitive comparisons can consequently change. Cover count proves the unlabelled nonisomorphism.
+
+The [normal form](im-results/low-cube-gap4-normal-form-agent15.md) and [constructive duality](im-results/low-cube-gap4-duality-agent15.md) hold for arbitrary multiplicities: 55 nonzero marked primitives plus two original padding labels, complete rank generating series, minimal quotient maps, and all 57 annihilator labels. The exact all-prime count is
+\[
+[x^r y^s](1-x)^{-8}(1-y)^{-4}(1-xy)^{-18}
+(1-x^2y)^{-12}(1-xy^2)^{-2}(1-x^2y^2)^{-8}
+(1-x^3y)^{-1}(1-x^3y^2)^{-4}.
+\]
+The complete order proof at (2,2) uses 48 uniserial primitive socle actions, an 85-node Hom poset, and 195 capacity-admissible antichain quotient schemes. Universal integer-unit pivots certify all 3,025 primitive Hom systems and 10,725 quotient Hom systems; the 55-by-55 Hom-log matrix has determinant one. These give 4,180 common covers. Complete [F](im-results/low-cube-gap4-parity-cover-agent15.md) and [J](im-results/gap-four-prime-two-obstruction-agent15.md) coordinate calculations give the remaining eight common and two odd-only covers. Generic parameters outside {0,1}, respectively {0,−1}, exist exactly at odd primes.
+
+[Gap4Graph15.lean](sims/Gap4Graph15.lean) strictly checks exhaustive 1,179-label enumeration, ranks, edge uniqueness and exact 4,188/4,190 finite graph counts in 15 declarations. [GapFourContainment15.lean](sims/GapFourContainment15.lean) checks general explicit subgroup-generator identities and the odd-modulus arithmetic. The group bridge and universal integer calculations remain analytic/computational, not fully Lean-formalized. The J construction additionally gives a labelled comparison obstruction for b≥3,d≥4,r,s≥2; unlabelled nonisomorphism for every larger type is not inferred. Independent review and priority assessment are pending.
+
 ### Exact matrix-module orders and lower-exponent-three dependence
 
 [One-matrix theorem](im-results/matrix-module-order-agent15.md) (A15, author-level) upgrades the scalar \((7,6,4,3,1)\) bounded-submodule family to arbitrary matrices \(A\). Marked-pair equivalence is exactly similarity; strict embeddings are exactly injective intertwiners, and mark-surjective epimorphisms are exactly surjective intertwiners. Consequently these families give induced reverse module-inclusion orders in fixed ambient groups:
@@ -107,6 +127,6 @@ For \(b\ge5,d\ge4\), or dually \(b\ge4,d\ge5\), with \(r,s\ge4m\), invertible-fi
 
 ### Remaining questions and established barriers
 
-The unrestricted cross-prime isomorphism classification remains open. The next precise obligations are lower exponent three at gaps four and five, the remaining gap-three regimes, and intrinsic recognition of parameter families in the gap-three prime-dependent regime. The lower-exponent-two and (6,3) label, rank and full order obligations are complete at author level; Agent 140 has independently accepted the cover-order proof on mathematical grounds, with a second review still required. The new families are induced subposets, not exhaustive classifications or asserted intervals. The lower-exponent-two order companion now has one independent mathematical ACCEPT (Agent140; see review note), but still needs a second independent review and scoped priority comparison. The other new companions await independent persistent-identity review and broader priority assessment; neither original candidate record nor the verified-solution count changes.
+The unrestricted cross-prime isomorphism classification remains open. The next precise obligations are the full lower-exponent-three gap-four order at larger multiplicities, gap five, the remaining gap-three regimes, and intrinsic recognition of parameter families in the gap-three prime-dependent regime. The gap-four square case is now completely classified into binary and odd-prime posets. The lower-exponent-two and (6,3) label, rank and full order obligations are complete at author level. Agent 140 has independently accepted the lower-exponent-two cover-order proof on mathematical grounds, with a second review still required; this acceptance does not extend to the new (6,3) or (7,3) companions. The new families are induced subposets, not exhaustive classifications or asserted intervals. The lower-exponent-two order companion now has one independent mathematical ACCEPT (Agent140; see review note), but still needs a second independent review and scoped priority comparison. The other new companions await independent persistent-identity review and broader priority assessment; neither original candidate record nor the verified-solution count changes.
 
 The [failed naive gap-three square family](im-results/orbit-gap-three-collapse-agent15.md) has only the classes \(\{0\},\{1\},\mathbb F_p^\ast\setminus\{1\}\): its free shear destroys a putative \(p-1\) fiber. Do not retry it as a prime-recovery proof. The [full-projection graph slice](im-results/orbit-gap-three-graph-slice-agent15.md) remains exactly classified by Smith form modulo \(p^{\min(b,3)}\), with \(\binom{\min(r,s)+\min(b,3)}{\min(b,3)}\) classes; it does not exhaust the broader marked-pair model.

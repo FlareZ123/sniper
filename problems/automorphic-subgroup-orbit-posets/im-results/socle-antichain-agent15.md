@@ -267,3 +267,43 @@ decomposition of the quotient for each antichain uniformly. Neither
 part is implied merely by agreement at several small primes. The
 reduction above is an all-prime proof that there are no additional
 unbounded-multiplicity configurations to consider.
+
+## 9. Extension from the full triangular algebra to a uniserial action
+
+The theorem remains valid when hypothesis (1) is replaced by the weaker
+condition that the invariant subspaces of `V_i` under `R_i=End(X_i)`
+are exactly the complete flag (4), and that `R_i` is local with residue
+field `k`. This extension is used for exponents `(7,3)`; it does not
+assert that every local socle algebra there is the full algebra (1).
+
+Write `J_i` for the radical. If `u` has last nonzero coordinate `a`,
+then `R_i u=F_(i,a)`: its generated submodule is a flag segment and
+contains `u`. Moreover `J_i F_(i,a)=F_(i,a-1)`. Nakayama gives a
+proper submodule, and the semisimple quotient of a nonzero uniserial
+module has length one. Thus an endomorphism taking `u` to the chosen
+basis vector `v_(i,a)` must be a unit; a radical element could only
+take it into `F_(i,a-1)`.
+
+In `X_i^m`, choose a component of greatest flag height, normalize it
+to `v_(i,a)` by such a unit, and move it to the first copy. Every
+other component lies in `F_(i,a)=R_i v_(i,a)`. An off-diagonal
+transvection from the first copy clears it. Consequently the whole
+isotypic vector normalizes to one coordinate in one copy. This
+replaces the full upper-block argument in Section 4. Hom images are
+still invariant subspaces and hence flag segments; Sections 3, 5,
+and 6 then apply verbatim, proving existence and uniqueness of the
+antichain normal form under the weaker hypothesis.
+
+Here is an integral certificate for that hypothesis. Suppose all
+socle matrices are upper triangular with common diagonal, and for
+each adjacent pair `(a-1,a)` some matrix with zero diagonal has
+coefficient `+1` or `-1` at that entry. Apply that matrix to a vector
+whose last nonzero coordinate is `a`: the result has last nonzero
+coordinate `a-1`. Induction produces the whole preceding flag in
+any invariant subspace containing the vector. Subtracting the earlier
+coordinates then produces the `a`th basis vector. This proves that
+the only invariant subspaces are the complete flag, at every prime.
+It does not require the existence of a single regular nilpotent
+linear combination, which can fail as a proposed argument over small
+fields. The `(7,3)` square certificate records an integer unit
+witness for every adjacent pair of each of its 48 flag primitives.
