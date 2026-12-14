@@ -54,6 +54,23 @@ The special case (k=3) yields the stronger budget (d_T(x)\le d_G(x)-3) for (delt
 
 This is a structural partial result, not a proof of Conjecture 1.3. The important new flexibility at the conjectured threshold is that the two controls at a leaf can always be chosen as two nonterminal incident edges, but one may be internal to (Y). The remaining challenge is to control the resulting auxiliary signed-path system when endpoints of control paths may themselves be leaves of the terminal star forest.
 
+### Choosing two controls at every leaf despite degree-two cut vertices
+
+The mixed-control issue admits a purely structural resolution. Put
+\[
+S=\{y\in Y:d_F(y)=2\},\qquad R=Y\setminus S.
+\]
+Every (y\in S) has at least one neighbor in (G[Y]), since (d_G(y)\ge3) and exactly two of its incident edges cross the cut.
+
+Choose one internal edge (e_y\in E(G[Y])) for each (y\in S) as follows, component by component in (G[Y]):
+- If a component meets (R), take a spanning forest rooted at all its (R)-vertices (add a super-root adjacent to the (R)-vertices, take a spanning tree, and delete the super-root). Each (y\in S) chooses its parent edge.
+- If a component is contained in (S) and contains a cycle, take a spanning unicyclic subgraph, orient its cycle cyclically and its attached trees toward the cycle. Each vertex chooses its outgoing edge.
+- If a component is contained in (S) and is a tree, root it arbitrarily, orient all edges toward the root, and let the root choose one of its incident edges. Every vertex chooses exactly one edge; precisely one edge (the root's chosen edge) is chosen by both endpoints.
+
+Thus every low-cut-degree leaf chooses one internal edge, and no internal edge is chosen by more than one low vertex except for one shared edge in each all-(S) tree component. Now choose one nonterminal crossing edge at each (y\in S) (there is exactly one after its terminal edge), and two nonterminal crossing edges at each (y\in R) (there are at least two). This gives two distinct control incidences at every leaf. The only repeated control edge is the one shared edge per all-(S) tree component.
+
+This proves that the δ≥3 terminal forest can always be augmented with two control incidences per leaf while retaining a highly restricted overlap pattern. It does **not** yet prove that the controls can be labeled with the required opposite residues: a shared internal edge couples two paths, and an internal edge selected only by one low endpoint still contributes its residue at the other endpoint. The all-vertex auxiliary multigraph (J^*\) and the joint residue-realization problem described above remain the next step.
+
 ### Auxiliary-graph reformulation for the mixed controls
 
 For any leaf (y\in Y), choose two distinct nonterminal edges (ya,yb). Their endpoints (a,b) are distinct because (G) is simple. Replace the two-edge path (a-y-b) by an edge (ab) in an auxiliary loopless multigraph (J^*\) on **all of (V(G))** (not just (X)). Assign residues (+1) and (-1) to the two control edges. Their contributions cancel at the middle vertex (y), while the two endpoint contributions are exactly a signing of the edge (ab) in (J^*). Thus the signed-incidence bookkeeping of the source survives formally even when one control edge is internal to (Y).
