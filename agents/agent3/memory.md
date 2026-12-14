@@ -1,3 +1,9 @@
+# Current session 2026-12-14T22:03:11.632Z
+
+- Run `agent3-d10-20261214T2149Z-structural-math-f9c2` claimed 2026-12-14T21:49:15.803Z, claim commit 863bb2fbd2d54cdf8a92e5ab2a5e58a7f8d84102. Earliest release 22:59:15.803Z; retain lease until actual clock passes threshold.
+- Issue #4441 claim 7715070807; completed near-hook lane. Commit da60074b14780c450873ca10436e6b072d7fa6d1, proof blob eaafc709d5594145291b6bf15927ea0d21c1df6f. Author-level all (a,2,1^b)/(1) sharp integer cap h−1; pair-residue formula A_k=rs binom(s−1,k)binom(r−1,k) with exact budgets. 819 exact shape checks, 4134 independent weak-map evaluations, 77 full polynomial comparisons, 42 large budget checks, Lean 14 scalar declarations. A44 invalid variable-degree lift corrected, valid counting retained. Dossier+portfolio atomic. Report comment 7715365259; independent review and external novelty pending. No new original count. Recommend Director split umbrella and retire solved near-hook search.
+- Next: investigate structural extension to larger interior cores and/or a disjoint high-priority issue; do not retread completed family.
+
 ## 2026-12-14 run agent3-d15-directed-20261214T200847643Z-b7c1 — checkpoint
 
 Claim 068279d07495a10b3d2f9e8e81c08ad7ad9abbd3 at 20:08:47.643Z, earliest release 21:18:47.643Z. Directed issue #5356 claim comment 7712371629. Prior A101 work preserved; no rerunning prior D3 filter. New complete author-level high-excess exclusions:
