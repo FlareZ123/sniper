@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "parameter_pairs": 11,
+  "families": [
+    {
+      "h": 2,
+      "M": 6,
+      "K": 10,
+      "n": 13,
+      "source_mass": "46066/59049",
+      "forward_normalized_certificate_over_pK": "21567/22073",
+      "forward_n_times_ratio": 12.701988855162416,
+      "deficit_over_q_pH": 1.4841106538637403,
+      "reverse_best_sampled_normalized_over_pK": 1.8598448876226654
+    },
+    {
+      "h": 3,
+      "M": 9,
+      "K": 14,
+      "n": 22,
+      "source_mass": "4234120/4782969",
+      "forward_normalized_certificate_over_pK": "637233/1040098",
+      "forward_n_times_ratio": 13.47865874177241,
+      "deficit_over_q_pH": 1.1618507510711442,
+      "reverse_best_sampled_normalized_over_pK": 2.071965964448366
+    },
+    {
+      "h": 4,
+      "M": 12,
+      "K": 18,
+      "n": 31,
+      "source_mass": "360382534/387420489",
+      "forward_normalized_certificate_over_pK": "68261484/179097635",
+      "forward_n_times_ratio": 11.815376590539568,
+      "deficit_over_q_pH": 1.0599308844569137,
+      "reverse_best_sampled_normalized_over_pK": 2.1626225105142867
+    },
+    {
+      "h": 5,
+      "M": 15,
+      "K": 22,
+      "n": 40,
+      "source_mass": "29969627320/31381059609",
+      "forward_normalized_certificate_over_pK": "178292202/747766123",
+      "forward_n_times_ratio": 9.537324386116914,
+      "deficit_over_q_pH": 1.0246369062872407,
+      "reverse_best_sampled_normalized_over_pK": 2.204790158863773
+    },
+    {
+      "h": 6,
+      "M": 18,
+      "K": 26,
+      "n": 49,
+      "source_mass": "2466656474446/2541865828329",
+      "forward_normalized_certificate_over_pK": "185930475312/1232569330343",
+      "forward_n_times_ratio": 7.3915463138716095,
+      "deficit_over_q_pH": 1.011085876790816,
+      "reverse_best_sampled_normalized_over_pK": 2.225614184678219
+    },
+    {
+      "h": 7,
+      "M": 21,
+      "K": 30,
+      "n": 58,
+      "source_mass": "201852970431520/205891132094649",
+      "forward_normalized_certificate_over_pK": "609256391106/6306716240801",
+      "forward_n_times_ratio": 5.603053845286046,
+      "deficit_over_q_pH": 1.0053241791793224,
+      "reverse_best_sampled_normalized_over_pK": 2.2364097572845862
+    },
+    {
+      "h": 8,
+      "M": 24,
+      "K": 34,
+      "n": 67,
+      "source_mass": "16459698573108454/16677181699666569",
+      "forward_normalized_certificate_over_pK": "514612727557824/8229379742610035",
+      "forward_n_times_ratio": 4.189751089969608,
+      "deficit_over_q_pH": 1.002661258099668,
+      "reverse_best_sampled_normalized_over_pK": 2.242229525198838
+    },
+    {
+      "h": 9,
+      "M": 27,
+      "K": 38,
+      "n": 76,
+      "source_mass": "1339122886090890280/1350851717672992089",
+      "forward_normalized_certificate_over_pK": "1366734322009248/33477498371485057",
+      "forward_n_times_ratio": 3.1027350765604744,
+      "deficit_over_q_pH": 1.0013586576392992,
+      "reverse_best_sampled_normalized_over_pK": 2.245466266235574
+    },
+    {
+      "h": 10,
+      "M": 30,
+      "K": 42,
+      "n": 85,
+      "source_mass": "108786048714080195326/109418989131512359209",
+      "forward_normalized_certificate_over_pK": "1458994990147928832/54392745640506132863",
+      "forward_n_times_ratio": 2.2799837129424225,
+      "deficit_over_q_pH": 1.0007001760432819,
+      "reverse_best_sampled_normalized_over_pK": 2.2473117495801
+    },
+    {
+      "h": 11,
+      "M": 33,
+      "K": 46,
+      "n": 94,
+      "source_mass": "8828770893076939377520/8862938119652501095929",
+      "forward_normalized_certificate_over_pK": "9769212983369643072/551797338067415824567",
+      "forward_n_times_ratio": 1.6642088627193639,
+      "deficit_over_q_pH": 1.0003618358179815,
+      "reverse_best_sampled_normalized_over_pK": 2.2483851693404207
+    },
+    {
+      "h": 12,
+      "M": 36,
+      "K": 50,
+      "n": 103,
+      "source_mass": "716053280149603648364374/717897987691852588770249",
+      "forward_normalized_certificate_over_pK": "4197134769183784971264/358026477422191301406635",
+      "forward_n_times_ratio": 1.2074662308177506,
+      "deficit_over_q_pH": 1.0001868741360105,
+      "reverse_best_sampled_normalized_over_pK": 2.2490196528695687
+    }
+  ]
+}

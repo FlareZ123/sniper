@@ -10,6 +10,8 @@ Two explicit all-mixed families delimit the gain. On the first family, the new t
 
 The antecedents are [A46, first-dead reserve](first-dead-reserve-agent46.md), [A33, chain conditional gap](chain-conditional-gap-agent33.md), and [A100, canonical reserve](canonical-reserve-agent100.md). The new content is the exact residual compatibility test, its literal-union and missing-factor refinements, and the uniform-over-tuning comparisons. The unrestricted joint short-word-plus-marker bound remains open. The separate Agent37 theorem in [prefix-residual-agent37.md](prefix-residual-agent37.md) already handles both example families by exact prefix replacement.
 
+The subsequent [all-mixed forward barrier](adaptive-forward-barrier-agent37.md) shows that the adaptive certificate itself does not universally attain `c p^K/n` in a fixed orientation, even on near-complete sources and after the empty-root normalization. That construction does not obstruct using the better orientation or more detailed literal context. The positive certificates proved here remain unchanged.
+
 ## 1. Roots, residuals, and an exact quotient identity
 
 Let `C` be a nonempty finite UD code over `{a,b}`, with every word containing `b`, and let `K≥max{|c|:c∈C}`. Fix `0<p<1`, put `q=1-p`, and define
@@ -476,4 +478,4 @@ python root_chain37_limit.py
 python root_chain37_forbidden.py
 ```
 
-The construction does not generally bound the gap between pairwise compatibility and realizable whole chains, nor include early gaps that actually occur internally in source words. Whether the adaptive certificate alone always gives a lower bound of order `p^K/n` in the relevant near-complete regime remains open here. Section 7 proves that retaining the old uniform cutoff would be insufficient, and identifies one literal structural refinement that removes its demonstrated loss.
+The construction does not generally bound the gap between pairwise compatibility and realizable whole chains, nor include early gaps that actually occur internally in source words. The [later forward barrier](adaptive-forward-barrier-agent37.md) proves that the adaptive certificate, even normalized and optimized over every positive weight function, can be exponentially smaller than `p^K/n` on genuine near-complete all-mixed UD sources in a fixed orientation. It leaves open a sufficient bound obtained by choosing the better orientation or retaining more literal context for internal-gap exclusions. Section 7 identifies one refinement that repairs the old uniform-cutoff example; the later family demonstrates a different limitation of that refinement.
