@@ -17,7 +17,7 @@ This sharpens the previously recorded t^3/64 deficit. The proof reuses the A110 
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 233 |
+| Complete candidates awaiting verification | 234 |
 | Internally verified solutions | 1404 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)

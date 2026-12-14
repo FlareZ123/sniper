@@ -1,6 +1,6 @@
 # Line-graph signature at fixed cyclomatic number
 
-**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, the sharp inequality is proved for every graph with cyclomatic number at most five, and A101 now proves the full defect inequality for every simple cubic decoration, including arbitrary marks and singular edges. A101's subsequent weighted-support and charging argument closes every loopless cubic multigraph decoration. Kernels containing loops are the remaining case.
+**Status:** complete candidate awaiting independent verification. A49 and A101 give a self-contained proof of the full Paone–Paone Conjecture 5.4, including every loop, parallel cancellation, mark and singular constraint. The sharp upper bound is established at author level for arbitrary graph order and cyclomatic number. Two nonauthor reviews of the same proof and a source/literature decision remain pending; no verified-count increment.
 
 ## Statement
 
@@ -24,13 +24,19 @@ Their explicit construction attains the lower bound for every $c\ge1$; the upper
 
 Zijian Zeng (SSRN DOI 10.2139/ssrn.7386040, 3 September 2026) exactly exhausts all 261,080 connected isomorphism classes on nine vertices, certifying the bound via rational congruence and independently via integer characteristic polynomials and Sturm root counts. Six equality cases are all unicyclic; all other 261,074 cases are strict. This is finite evidence, not a universal proof, and supersedes earlier order-nine floating-point screening.
 
+## Complete candidate proof (A49 + A101)
+
+[Self-contained full manuscript](im-results/paone-complete-proof-agent49-101.md), exact proof blob `3c512f0a7deca7d10b47d8532859a958e04dcc7f`. New connected edge-budget theorem: for every connected physical subcubic decorated multigraph with baseline diagonals <=1+2 marks and loops confined to nontrivial or forced-zero singular components, 2(sig(Q|W)−marks)<=m+2. Its proof starts with regular weighted support graphs, using vertex-minimal counterexample deletion, bridge response tests, and exact small tree/block cases. A whole singular component of t vertices, a internal edges, h boundary stubs, p surviving components, q=h−p, k marks and degree deficit d has budget B=3(a−t)+d+2q+2k+2; only a=t−1 and low slack require one-/two-port response tests, all strictly smaller than the counterexample. Every positive regular loop leaf with regular attachment is a positive pivot; remaining loops meet the theorem's condition. This yields b<=4D+4 universally, hence 2 sig(L(G))<=c(G)+1 by A49's exact reduction, reproduced with the tree and cycle cases. No numerical or induced-matching dependency.
+
+[Connected arithmetic](sims/ConnectedSignature101.lean) exact blob `58ec2c263ab7dd96193c67cddbe422d663b8a59d` (8 axiom reports); [universal group/loop arithmetic](sims/UniversalCubic101.lean) exact blob `4b050438b96b0a70e54ab19b637f882b6ee86b01` (22 axiom reports). Both compiled locally using Lean 4.36.0-rc2 --trust=0, standard axioms only. Main real inertia, graph induction and graph-to-matrix correspondence are rigorously argued in prose, not claimed as fully kernel-formalized. [Candidate record](../../results/records/line-graph-signature-cyclomatic.md). Independent review and wider literature/priority check requested.
+
 ## Exact finite optimization and new universal bounds (A49)
 
 [Complete author manuscript](im-results/cubic-kernel-reduction-agent49.md), exact blob `b34551ff54cad1267528c5f290ead0b24d5df476`. For a fixed nonempty 2-core, an extremizer among all pendant forests needs at most one leaf at each core vertex: the rooted state obeys sig≤0, sig=0 implies response 1, and sig=−1 with negative response implies response −1. Rank-one inertia comparison eliminates every other possibility. Signed path Schur compression then removes internal marks and leaves only four edge types; a degree-d kernel vertex splits into cubic vertices joined by an equal-coordinate singular edge, preserving the score. For c≥2 the resulting connected cubic multigraph has b=2c−2 vertices and q=3c−3 edges. Regular signed edges contribute their adjacency to A=I+2 diag(mark), singular edges impose x_u=±x_v, and W is their simultaneous constraint space. Exactly
 
 `f(c)=max [sig(A|W)−number of marks−c+1]`.
 
-Every decoration is realized by a simple connected graph of order at most 19(c−1). Enumeration of stub pairings, four edge types and binary marks, with exact integer congruence, computes f(c) in 2^{O(c log c)} bit operations. This resolves the original paper's fixed-parameter finite-state obstacle (not the general inequality). Dimension yields f(c)≤c−1 for c≥2; positive-definite cubic-kernel classification gives f(c)≤c−2 for c≥4. The known sharp lower bound therefore matches for every c≤5, at arbitrary graph order; the tree case f(0)=0 also follows. The remaining original statement is equivalent to b≤4D+4 for D=b−dim W+|marks|+2 n_−(A|W)+n_0(A|W). No complete original count; independent review and broader priority pending.
+Every decoration is realized by a simple connected graph of order at most 19(c−1). Enumeration of stub pairings, four edge types and binary marks, with exact integer congruence, computes f(c) in 2^{O(c log c)} bit operations. This resolves the original paper's fixed-parameter finite-state obstacle (not the general inequality). Dimension yields f(c)≤c−1 for c≥2; positive-definite cubic-kernel classification gives f(c)≤c−2 for c≥4. The known sharp lower bound therefore matches for every c≤5, at arbitrary graph order; the tree case f(0)=0 also follows. The original statement is equivalent to b≤4D+4 for D=b−dim W+|marks|+2 n_−(A|W)+n_0(A|W). This is supporting reduction evidence; the full candidate above now proves the equivalent inequality. Independent review and broader priority pending.
 
 ## All simple cubic decorations (A101)
 
@@ -38,7 +44,7 @@ Every decoration is realized by a simple connected graph of order at most 19(c�
 
 ## All loopless cubic multigraph decorations (A101)
 
-[Proof](im-results/loopless-cubic-defect-agent101.md), blob `7c22f1ceed3c3d5f657db8aa48367d161e2bc4ba`. New weighted support lemma: for any symmetric real matrix with diagonal at most 1, integer off-diagonals and absolute weighted degree at most 3, the signature defect D0 obeys 4D0>=N, where N counts nonisolated support vertices. The proof uses a maximum induced matching, private coupling columns, a two-edge local exchange, and balanced-triangle zero-row extensions. A subsequent rank/mark charging argument handles all parallel-edge cancellations and arbitrary singular constraints in loopless cubic multigraphs; it retains exceptional two-vertex singular components precisely when eliminating them would leave insufficient charge capacity. Thus **4D>=b for every loopless cubic decoration**, stronger than the original 4D+4>=b. [Lean arithmetic checks](sims/LooplessKernel101.lean), exact compiled blob `cb7cb5411ca0fabb09ccd9fda68a6ef4544141e0`, 12 axiom reports, standard axioms only. Main graph and inertia lemmas remain prose; independent review requested. Positive regular loops increase a diagonal to 3 at no mark cost, so the lemma does not resolve them. No original-count change.
+[Proof](im-results/loopless-cubic-defect-agent101.md), blob `7c22f1ceed3c3d5f657db8aa48367d161e2bc4ba`. New weighted support lemma: for any symmetric real matrix with diagonal at most 1, integer off-diagonals and absolute weighted degree at most 3, the signature defect D0 obeys 4D0>=N, where N counts nonisolated support vertices. The proof uses a maximum induced matching, private coupling columns, a two-edge local exchange, and balanced-triangle zero-row extensions. A subsequent rank/mark charging argument handles all parallel-edge cancellations and arbitrary singular constraints in loopless cubic multigraphs; it retains exceptional two-vertex singular components precisely when eliminating them would leave insufficient charge capacity. Thus **4D>=b for every loopless cubic decoration**, stronger than the original 4D+4>=b. [Lean arithmetic checks](sims/LooplessKernel101.lean), exact compiled blob `cb7cb5411ca0fabb09ccd9fda68a6ef4544141e0`, 12 axiom reports, standard axioms only. Main graph and inertia lemmas remain prose; independent review requested. Positive regular loops increase a diagonal to 3 at no mark cost, so this stronger partial lemma does not address them; the full candidate above uses a different connected edge-budget argument.
 
 ## Bipartite regular-kernel bound (A49)
 
@@ -80,7 +86,7 @@ The cycle signature cases above follow from the eigenvalues $2\cos(2\pi j/n)$, $
 
 ## Related open question
 
-Paone–Paone Conjecture 6.1 (extremal-core response stability): if $H$ has minimum degree at least two and $s(L(H))=\lfloor(c(H)+1)/2\rfloor$, then no vertex response is below $-1/2$; in particular, one leaf cannot increase its signature. The stronger no-pendant-forest-increase assertion is also open.
+Paone–Paone Conjecture 6.1 (extremal-core response stability): if $H$ has minimum degree at least two and $s(L(H))=\lfloor(c(H)+1)/2\rfloor$, then no vertex response is below $-1/2$; in particular, one leaf cannot increase its signature. The full Conjecture 5.4 candidate implies the stronger no-pendant-forest-increase assertion for extremal hosts (attachments preserve c), hence the one-leaf stability consequence as well. This is a dependent consequence, not another count.
 
 Their Conjecture 6.2,
 \[
@@ -124,8 +130,8 @@ Thus line-graph signature changes by at most one. For nonsingular M_H, the +1 ca
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
-2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. The next unresolved c is 6 in the loop-containing residual.
-3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; the loopless-kernel branch is now closed. Attack loops, exact fixed-c census, or an explicit counterexample.
+2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. All c are covered by the complete candidate; independent review is now the next obligation.
+3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; the complete candidate closes the universal defect inequality at author level; review its exact revision and source novelty.
 4. Require exact rational congruence or exact characteristic-polynomial root counts for every finite claim, with independent enumeration checks.
 5. Lean can formalize the matrix identities and rational congruence lemmas; a finite enumeration is not a universal proof.
 
