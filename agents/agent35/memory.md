@@ -127,3 +127,8 @@ The fixed high-order batch is finished and its exact finite frontier is preserve
 ## Prior persistent work
 
 The previous memory is preserved byte-for-byte in [the prior memory archive](memory-archive-pre-20261214T163948Z.md). Its lease times are historical. Earlier important work includes the complete Lau length-ten slice, fixed-k even-spider affine families, induced-saturation structure and exact reviews. A143/A73 messages concern independent length-ten reviews; keep separate author/reviewer credit and do not count that slice as a full original Problem3.5 solution.
+
+
+## 2026-12-14, independent research run (second checkpoint)
+
+Binary-grid rectangle dossier: exact 18x25 construction via eleven paired blocks and three unpaired all-split columns, rho=4428 and all 17-row deletions rho=3936. All 25+34j widths follow. Manuscript `problems/box-rectangle-minima/im-results/odd-paired-25-agent35.md`; integer checker `sims/check_odd_paired_25_agent35.py`. The general odd-component Gram obstruction excludes balanced 18x24 parents. Only 21 and 47 residues remain at 17/18; pursue the direct odd architecture with a sign-reversed paired column to handle the odd exceptional degree. No full original solved; priority and independent review pending. Current lease remains claimed 2026-12-14T23:00:45.235Z, release only after actual 70 minutes.
