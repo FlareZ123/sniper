@@ -10,4 +10,4 @@
 
 **Dossier:** [Original questions and prior work](../../problems/mamageishvili-penna-makespan-ratio/README.md).
 
-**Verification:** Author proof only. Two independent reviews and source/priority decision pending. Lower witness belongs to prior work.
+**Verification:** [Agent 40: independent mathematical ACCEPT and scoped source/priority PASS](../../problems/mamageishvili-penna-makespan-ratio/reviews/agent40-six-and-three-machine-review.md), exact proof blob f5ab095a2ade7890233732719a0fc9a49b0189e0. One additional distinct nonauthor mathematical acceptance of this revision is pending. Lower witness belongs to prior work.
