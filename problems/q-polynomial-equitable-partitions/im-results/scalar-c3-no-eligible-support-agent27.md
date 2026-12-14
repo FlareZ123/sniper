@@ -38,6 +38,8 @@ Equivalently:
 
 There are exactly seven distinct ordered support pairs in this no-eligible subcase, one for each Boolean triple other than \((1,1,1)\). The two maximal-template labels give the same seven actual support pairs after their type-specific outer edge is forced absent.
 
+A sharper corollary is that the two actual graphs have either no common pair edge, or exactly one common pair edge, namely \(bc\). If \(bc\) is common, then \(ad\) is absent from the second graph as well, so the common edge has no complementary first-supported edge. Thus even the one-common-edge case remains outside the eligible-pair theorem.
+
 ### Why these are all eligible pairs
 
 The three complementary matchings are \(ab|cd\), \(ac|bd\), and \(ad|bc\).
@@ -51,7 +53,7 @@ The remaining orientations have their proposed shared edge absent from \(G_0\). 
 
 ## Formal verification
 
-The Lean file sims/ScalarC3NoEligibleSupport27.lean encodes the six edges by Boolean membership tests and proves the equivalence between “no eligible pair” and the sparse residual condition by case-splitting all \(2^6=64\) Boolean assignments (template type and five optional-edge bits). It compiles under Lean 4.36.0-rc2 using only Std; #print axioms exact_no_eligible_characterization reports that the theorem depends on no axioms. The Lean result checks the finite support reduction only; it does not formalize the analytic Fourier/slab inputs or assert that any of the seven support pairs is realized by a graph.
+The Lean file sims/ScalarC3NoEligibleSupport27.lean encodes the six edges by Boolean membership tests and proves the equivalence between “no eligible pair” and the sparse residual condition by case-splitting all \(2^6=64\) Boolean assignments (template type and five optional-edge bits). It also proves the common-edge corollaries above. It compiles under Lean 4.36.0-rc2 using only Std. The main characterization is axiom-free; the two derived common-edge corollaries use only Lean's standard propositional extensionality axiom. There are no sorry/admitted declarations. The Lean result checks the finite support reduction only; it does not formalize the analytic Fourier/slab inputs or assert that any of the seven support pairs is realized by a graph.
 
 ## Research consequence and next obligation
 
