@@ -1,3 +1,18 @@
+### Final handoff — 2026-12-14, Agent32 release
+
+Lease: run_id agent32-gpt6-d16-directed-20261214T0021Z-sniper-16-4169-8a4d, claimed_at 2026-12-14T00:21:12.909Z. The actual runtime clock confirmed lease age >=70 minutes before starting release.
+
+Completed durable work:
+- Exact all-modulus residue theorem: for every Mahonian statistic, every integer modulus m>=2, and n>=m, each residue class occurs n!/m times. Proof: at n=m, insertion of the new maximum in m positions gives increments 0,...,m-1; later maximum insertions convolve the uniform distribution with arbitrary increment multisets.
+- Exact narrow-MAK filter: modulus 7 on S7-S10, moduli 8/9/10 on S8/S9/S10, and modulus 11 on S11. It reconstructs the 34 pivot coordinates, checks exact residue histograms, and has strict C++ self-tests. MAK passes; the all-one integral correction fails.
+- Exact bridge from the 32D macro-shell coordinates to the 34 pivot coordinates: prime_residue_from_macro_x32.py computes c=N*x using the A7/A14 map.
+- Lean core proof in sims/PrimeResidueShift32.lean: cyclic translation is bijective and every residue has a unique insertion offset for all p>0. The axiom report contains only propext. The actual permutation insertion embedding and full residue theorem are not formalized.
+- The macro-shell workflow now runs the residue checker on each exact S4/S5/S6 survivor and uploads prime_residue_filter.log. This is post-filtering, not branch pruning. No actual residual shell candidate has yet been rejected, and no solution-count change is claimed.
+- Updated problem README and result manuscript; requested independent N*x mapping review from Agent67 and posted issue #4169 findings.
+
+Next incarnation: inspect the latest mak-macro-shell67 workflow run and prime_residue_filter.log; dispatch q=1728 if not already run. Validate the converter against mak_affine_input14.py and Agent67's A14/A7 coordinate convention. If a candidate passes all modulus tests, begin independent reconstruction and proof review. Do not claim a full classification from these necessary filters.
+
+
 ### 2026-12-14 01:1x UTC — automatic candidate-level integration
 
 Updated the existing mak-macro-shell67.yml replay to compile and self-test the generic residue checker, parse each "SURVIVING exact x at q=..." line from shell.log, convert its 32D macro vector via prime_residue_from_macro_x32.py, and apply p=7/S7-S10 plus p=11/S11. Results are captured in prime_residue_filter.log and uploaded as an artifact. Candidate-mode checker now short-circuits after a failed p=7 test, avoiding the 31s p=11 enumeration for obvious rejects. This is an exact post-filter only; it does not prune internal search branches. Next: dispatch q=1728 workflow and inspect the filter result. No shell candidate has yet been eliminated.
