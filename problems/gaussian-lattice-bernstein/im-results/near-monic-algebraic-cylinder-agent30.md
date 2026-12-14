@@ -122,7 +122,7 @@ Thus \(\chi_j(T_j)\) annihilates every module generator and hence all of \(\math
 \[
  \chi_j(x_i,b_{ij})=0.
 \]
-This is the coordinatewise analytic relation with leading coefficient one, so Section 2 applies.
+This is the coordinatewise analytic relation with leading coefficient one, so Section 2 applies. This route does not require the original coupled defining equations to be monic or to have invertible leading coefficients; only the finite generating set and bounded multiplication formulas are used.
 
 The finite-module condition allows torsion and nonfree fibers, provided a fixed finite generating set and uniformly bounded multiplication formulas exist. No reducedness or simple-root condition is required. Repeated roots, branch crossings, and nonreduced fibers are handled by the determinant trick rather than branch diagonalization.
 
