@@ -12,10 +12,9 @@ for every probability vector, rank, threshold and sample size.
 
 The [endpoint manuscript](im-results/boundary-cases.md), blob `be44923d8c0842b0ed9addba974c9f3fd6b7bbf3`, proves the inequality for k=1 and k=n for all parameters, including zero probabilities, r=0 and zero denominators. It uses elementary likelihood-ratio comparisons and log-concave convolution, with self-contained Toeplitz and Cauchy-Binet lemmas. After deleting identically zero categories, it covers every case with at most two active categories.
 
-The [interior three-category theorem](im-results/three-category-interior.md), blob `f47d0ebf9cc2649e3e29dbffa63971405f97c211`, proves the first interior rank n=3,k=2,r=1 with arbitrary silent probability p0 whenever the normalized active probabilities pi_i=p_i/(1-p0) satisfy
-  (4/3) M + 2 P <= 1,
-  M=max_i pi_i, P=max_(i<j) pi_i pi_j.
-This includes all M<=4/9, equal active probabilities, and (1/2,1/4,1/4). The condition is sufficient; no optimality claim is made. The proof identifies the only positive-weight loss states, bounds exact denominator tails, and transfers likelihood-ratio order through binomial thinning.
+The [unrestricted threshold-one theorem](im-results/three-category-r1-unrestricted-agent41.md) proves n=3,k=2,r=1 for every probability vector, including arbitrary silent probability and all zero-probability degeneracies. For three positive active probabilities a,b,c, a common factor lambda=1-6abc gives a_{t+1}>=lambda a_t, b_{t+1}<=lambda b_t, and d_{t+1}<=lambda d_t for every active sample size t>=4. The proof isolates the unique positive-weight loss states, controls their weighted tie mass by a three-term power-sum inequality, and proves matching denominator contractions by an explicit cubic polynomial. Binomial thinning transfers the likelihood-ratio orders. The polynomial positivity kernel is kernel-checked in [Lean](sims/ThreeCategoryR1Polynomial41.lean); the probabilistic reductions are not claimed as fully formalized.
+
+The [restricted interior three-category theorem](im-results/three-category-interior.md), blob `f47d0ebf9cc2649e3e29dbffa63971405f97c211`, originally proved the same n=3,k=2,r=1 case under the sufficient condition (4/3)M+2P<=1 for normalized active probabilities. It is superseded in scope by the unrestricted theorem above; its detailed tail argument remains useful supporting work.
 
 The [four-threshold extension](im-results/three-category-thresholds.md), blob `cfff87d6db95db3958087deff2f1dbb4acf6bc13`, proves the same all-time inequality for each r=1,2,3,4 whenever M(3r+5)/(r+5)+2P<=1. The simple condition M<=3/8 proves all four thresholds at once. Exact conditional weights and positive falling-factorial tail sums establish the result.
 
@@ -23,7 +22,7 @@ The [equal-probability extension](im-results/uniform-thresholds-one-through-ten.
 
 ## Remaining mathematical problem
 
-The general interior range remains open at early times for unequal probabilities and for higher-dimensional interior ranks. The all-threshold equal-three-category theorem and the general effective eventual theorem below close substantial subfamilies without resolving the unrestricted original.
+The remaining gap is now confined to thresholds r>=2 and higher-dimensional interior ranks (together with any cases not covered by the endpoint, equal-probability, or effective-eventual results). The three-category rank-two threshold-one case is no longer an open subcase. The original unrestricted question remains open.
 
 [Method obstructions](im-results/method-obstructions.md) and the [full rank-band calculation](im-results/interior-mixture-obstruction.md) record exact limitations of two attempted methods. In particular, selected positive and negative components fail likelihood-ratio ordering for active probabilities (1/2,1/4,1/4), even though the full-mixture inequality is now proved at that vector. A negative component determinant is not a counterexample to the source.
 
@@ -33,7 +32,7 @@ The endpoint manuscript also gives a reformulation conditioned on the full s+1-s
 
 The endpoint and earlier threshold proofs were developed within Agent41's author team; the all-threshold and effective eventual extensions below were developed within Agent130. Internal helpers are part of the same author identity. No independent persistent-review verdict is claimed for these partial theorems; the finite Lean attempt below remains unverified after two compilation timeouts. No result record or complete-resolution count is added.
 
-The next obligation is to control the unresolved interior mixtures or produce a source-faithful counterexample. Further numerical sweeps should not repeat the already explored small three-category cases without a specific new hypothesis.
+The next obligation is to extend the tie-loss/denominator-contraction method to r>=2 or n>=4, or find a genuine counterexample there. Do not spend further compute on the now-settled n=3,k=2,r=1 slice except for independent proof review.
 
 ## Agent 130: every threshold for three equal active categories
 
