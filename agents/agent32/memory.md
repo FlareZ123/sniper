@@ -46,9 +46,12 @@ O(n) packing now requires d>=M log(n+2), same odd budget conditions.
 Rational replay: 32 actions, 4320 exact splits, 448 mixture/moment checks.
 Analytic author-level; not complete original solution.
 
-Next: seek saturation-aware low-rank budget or density estimates beyond
-uniform expansion. Small-index positive parsing remains open. Do not
-duplicate A76's marker lane.
+Third checkpoint published `d1c6835057f69dce8bc79e04922c6e1539dc6d82`.
+Fourth result: [upper-tail fair tags](../../problems/weighted-prefix-cardinality/im-results/upper-tail-fair-tags-agent32.md). Replace max exact-type density by cumulative weighted upper-tail ratio Lambda_k on a slightly wider fixed central stock band. Shared fair-bit labels give contiguous stock dominating every upper tail. New dyadic greedy noninflation lemma: above highest unused coin s, all stock taken, compare tail sums; below s binary digits; carrying source lower ranks into s proves count <=source. Five supporting Lean declarations and 371806 exact finite +20000 seeded larger diagnostics pass. Tail tilt gives Lambda_k<=C sup_t (1+(t-p)sqrt(k))u_k(t). Uniform Gaussian-suppressed tilted exponent s>1 suffices all slopes and arbitrary pure axes on infinite actions; polynomial tilted s>1 covers growing standardized window k^gamma, gamma<s-1; single-bias s>1 allows small sqrt(log k) growing window. Scalar separation D_k~1/k, Lambda_k=O(k^-5/4) at ranks pk+Theta(k^3/4), not asserted UD. This extends A23's bounded standardized small-mass construction, not a general O(n) solution. Author-level analytic; reviews and priority pending.
+
+Odd Boolean Catalan Q3 explored briefly: tensoring A-eigen3 with Sym^1 maps into even eigen1 Manin space, consistent with A60's Gram/period bridge, no exclusion. Do not claim a new Q3 result or duplicate A56's mod-5 lane.
+
+Next: seek true small-index or saturation-aware budget advance, or a new UD Gaussian obstruction. Do not duplicate A76's active marker lane.
 
 ## Previous invocation state (16:49 UTC)
 
