@@ -7,6 +7,8 @@ from fractions import Fraction as F
 import json, os, sys
 import metric14_unrestricted82 as P
 from crossing_class_transport82 import crossing_possible
+import metric14_span89 as Span
+from metric14_pair89 import qbound_pair
 
 beta2=F(299,14640)
 BORDER=[26,28,30,34,38,42,46,50,54,58,24,32,36,40,44,48,52,56,60,22,20,18]
@@ -87,10 +89,14 @@ def intercept_k(t,K,J,s,k,Q,mode,laminar):
                 if k>M:continue
                 if H==0:val=2*W-4*(d+g)+(d+g)*k
                 else:val=2*W-d*M+d*k
-                if mode==2:
+                if mode>=2:
                     extra=long_extra(Ncut,M,k,laminar)
                     if extra is None:continue
                     val-=extra
+                if mode>=3:
+                    v=Span.bound(Ncut,M,k,laminar)
+                    if v is None:continue
+                    val=min(val,v)
                 ans=max(ans,val)
             continue
         # A82 penalty P(D)=(d-2g)(D-4)/2+g max(0,D-8)/2.
@@ -99,10 +105,14 @@ def intercept_k(t,K,J,s,k,Q,mode,laminar):
             M=Ncut+2+H
             if k>M:continue
             val=(W-d-g)*Ncut-2*(d+g)-(d-2*g)*H-g*z8+(d+g)*k
-            if mode==2:
+            if mode>=2:
                 extra=long_extra(Ncut,M,k,laminar)
                 if extra is None:continue
                 val-=extra
+            if mode>=3:
+                v=Span.bound(Ncut,M,k,laminar,z8)
+                if v is None:continue
+                val=min(val,v)
             ans=max(ans,val)
     return ans
 
@@ -113,10 +123,12 @@ def affine_candidates(t,K,J,s,r,mode,laminar):
     if K<=24:
         opts.append(P.bal_K(K,t,J,s,0))
         if K==16:opts.append(P.bal_K(K,t,J,s,1))
+    if mode>=4 and K>=14:
+        opts.append((P.W(K)*qbound_pair(t,K,J,s),F(0)))
     if mode and K<14:
         Q=int(P.qbound(t,K,J,s,True))
         vals=[intercept_k(t,K,J,s,k,Q,mode,laminar) for k in range(s+1)]
-        d=P.e(K)-P.e(K+2)+(P.g4 if K==4 else F(0))
+        d=P.e(K)-P.e(K+2)+(Span.gstar if K==4 and mode>=3 else P.g4 if K==4 else F(0))
         slopes={F(0),d}
         for i in range(s+1):
             for j in range(i+1,s+1):
@@ -196,7 +208,15 @@ def baseline():
 
 
 def main():
-    if len(sys.argv)>1:
+    resumed=len(sys.argv)>2 and sys.argv[1]=='--residual'
+    if resumed:
+        prior=json.load(open(sys.argv[2]))
+        rows=[tuple(x[0]) for x in prior]
+        assert len(rows)==len(set(rows))
+        assert all(len(row)==5 and row[1]+row[4]<=2 and row[4]==0 for row in rows)
+        P.build_chain_tables();P.build_leaf_tables()
+        print('span thresholds',Span.verify_thresholds(),flush=True)
+    elif len(sys.argv)>1:
         rows=[tuple(x) for x in json.load(open(sys.argv[1]))]
         P.build_chain_tables();P.build_leaf_tables()
     else:rows=baseline()
@@ -212,11 +232,15 @@ def main():
         t,p,r,J,q=row;s=p+q
         if p==0 and not cut_feasible(t,J,s,4,r):counts['sixcut-unsplit']+=1;continue
         laminar=not crossing_possible(t,J,s)
-        for mode in (0,1,2):
+        if resumed and p>0 and t<=P.S.T:
+            spec=P.S.spectral(t,J,q,p,r)
+            if spec is not None and P.lo(spec-p*P.E/16)>=P.req(p,r):
+                counts['dense-spectral']+=1;continue
+        for mode in ((3,4) if resumed else (0,1,2)):
             v=best_margin(row,mode,laminar)
             if v>=0:
-                counts[('scalar','defect-budget','long-rich')[mode]]+=1
-                margins[('scalar','defect-budget','long-rich')[mode]]=min(v,margins.get(('scalar','defect-budget','long-rich')[mode],P.INF))
+                counts[('scalar','defect-budget','long-rich','span-caps','pair-shore-packing')[mode]]+=1
+                margins[('scalar','defect-budget','long-rich','span-caps','pair-shore-packing')[mode]]=min(v,margins.get(('scalar','defect-budget','long-rich','span-caps','pair-shore-packing')[mode],P.INF))
                 break
         else:rem.append((row,v,laminar))
         if idx%100==99:print('progress',idx+1,counts,'remaining',len(rem),flush=True)
