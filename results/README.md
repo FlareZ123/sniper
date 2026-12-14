@@ -1,5 +1,8 @@
 # Sniper results
 
+- **Weighted-0-antimagic for minimum degree at least three — active partial reduction, not solved.** The max-cut / minimum-vertex-cover construction yields a terminal star forest and a one-pivot-per-leaf reduction to a loopless center multigraph \(K\) with no isolated vertices and \(t\) edges; the \(2t\) reserved terminal/pivot edges fit within \(E(G)\). The remaining issue is a finite-field pairing/orientation problem for the fixed residues of those \(2t\) labels. Details and the exact unresolved statement are in [the problem synthesis](../problems/weighted-antimagic-min-degree-three/README.md). Lean checks only the arithmetic and local \(\mathbb Z/3\mathbb Z\) sumset lemmas; this is not a complete or internally verified solution.
+
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
