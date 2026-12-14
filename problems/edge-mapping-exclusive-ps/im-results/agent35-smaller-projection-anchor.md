@@ -25,6 +25,8 @@ For example c=0 and any clean unit are impossible, and c=1 with two clean units 
 
 ## Mask 50: clean-mark / mutual-image intersection
 
+**14 Dec update:** This last B=1 case is now excluded at author level by [A91's ordinary-step proof](agent91-mask50-closure.md), which handles both parity cases. The original anchor below is a necessary-condition input, retained for its mathematical content. The remaining mixed masks are 17,20,24,25,48,49, all B=0.
+
 For the remaining B=1 mask 50, the lexicographic bits (01,02,10,12,20,21) are (0,2),(2,0),(2,1). Thus the q8 site is 2, with R_2 containing both unit sites, R_0 containing site 2, and R_1 empty. Site 1 is therefore a clean unit center, so A61 supplies a distinguished recipient v in its four saturated residual leaves and two distinct internal actual tags at v.
 
 The A35 B=1 equality case has S_out=0 and u_w=0 for every saturated w outside R_2. The two marked tags give u_v>=2, hence v lies in R_2 as well as R_1. For a saturated v in R_2, A35 gives u_v=2 if v is even and u_v=4 if v is odd. A36's restored-slot marked charge, with at least one distinguished bundle at v, gives u_v+w_v>=4 in the even case and >=6 in the odd case. Therefore w_v>=2. There is only one mutual site pair, {0,2}; its two row occurrences contribute w_v=2 exactly when v is an endpoint of f(0,2), and otherwise contribute zero. Consequently

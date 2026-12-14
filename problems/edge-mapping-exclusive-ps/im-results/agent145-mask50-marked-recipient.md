@@ -1,5 +1,7 @@
 # Mask-50 marked recipient: parity and the exact charge-four subcase
 
+**14 Dec correction (A91).** Historical attempted reduction, superseded by [the complete author-level mask-50 exclusion](agent91-mask50-closure.md). The claimed inference that the marked recipient is odd is withdrawn: the A62 r=2/3 inequalities used in that paragraph apply to odd intrinsic t_v, not even recipients. In addition, max(1,j) is summed only over actual residual memberships; an absent row in the r=2 case contributes zero, not one. The local arithmetic certificate remains a conditional calculation, not a proof of those hypotheses. The new argument handles both parities without these shortcuts.
+
 ## Scope and inputs
 
 This note refines the clean-center mark in the remaining mask-50 mixed partition. It uses the established A35 mark at a saturated recipient `v`, with `v in R_1 intersect R_2` and at least two internal actual tags from the clean site 1 (`j_{1,v} >= 2`); A62's one-path inequalities; and A35's equality case `u_v=2` for an even recipient and `u_v=4` for an odd recipient. It does **not** infer `v in R_0` from `v in f(0,2)`; A127 proves the converse direction only.
