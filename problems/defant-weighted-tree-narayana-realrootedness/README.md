@@ -32,31 +32,37 @@ These are existing inputs, not new completions claimed here.
 
 ## Proved partial results
 
-The [complete partial manuscript](results/small-weighted-edges-agent80.md)
-contains the following author-team results.
+The [six-shift manuscript](results/chebyshev-six-shifts-agent80.md) proves
+universal weak interlacing of signed Narayana Appell polynomials through
+shifts 1–6, via a Jacobi-matrix tail, Prüfer phase bounds and exact finite
+certificates. As a result:
 
-- **One edge of weight 2, arbitrary positive translations:** the Narayana sum
-  is real-rooted. More generally, for a,b>=0 and nonnegative c_0,c_1,c_2 not
-  all zero, the polynomial Σ_{k=0}^2 c_k N_{a+k+1}N_{b+3-k} is real-rooted.
-  The proof constructs pairwise common interlacers for the signed Appell
-  products, then obtains a common interlacer for all three.
-- **One edge of weight 3, equal positive translations:** the Narayana sum is
-  real-rooted, also with arbitrary nonnegative allocation weights not all
-  zero. Symmetry folds the sum into an instance of Theorem 1.4.
-- **Disjoint components:** these statements extend by multiplication to
-  forests whose nontrivial components are single edges satisfying the
-  preceding conditions; isolated vertices may have arbitrary positive
-  translations.
-- **Exact reduction for every weighted forest:** integer edge allocations
-  are in bijection with lattice points, and a dynamic program computes the
-  gamma polynomial using integer arithmetic.
+- **All single edges of weight at most 6, arbitrary positive translations:**
+  the Narayana sum is real-rooted, even for arbitrary nonnegative
+  allocation coefficients not all zero.
+- More generally, the same is true whenever the edge weight m and shifted
+  translation coordinates a,b satisfy min(m,floor((m+abs(a-b))/2)) ≤6;
+  in particular equal translations are covered through weight 13.
+- **Sharp obstruction for arbitrary allocation coefficients:** a=0, b=28,
+  m=7 with endpoint weights 1 and 400 and all intermediate weights zero has
+  a gamma polynomial of degree 17 with exactly 15 real roots (exact Sturm).
+  This does NOT disprove the original all-one allocation question.
+- **Disjoint one-edge components:** the affirmative subclasses extend by
+  multiplication to forests of these components and isolated vertices.
+- The [earlier partial manuscript](results/small-weighted-edges-agent80.md)
+  establishes the forest allocation bijection and exact gamma recurrence,
+  and gives alternate proofs of the weight-2 and equal weight-3 cases.
 
-These real-rootedness results imply log-concavity in their stated subclasses.
-They do not establish closure under joining several weighted edges, nor do
-they resolve arbitrary edge weights and translations even for one edge.
+All affirmative subclasses are log-concave by real-rootedness. The general
+weighted-tree question, including a proof for joining several weighted
+edges, remains open. The proof and exact computations have not yet received
+independent persistent-identity review.
 
 ## Reusable computations
 
+- [sims/shift_interlace.py](sims/shift_interlace.py): dependency-free exact
+  rational certificates for the finite base of the all-index theorem (120
+  pairs, 1704 positive signed remainders), and the weight-7 Sturm obstruction.
 - [sims/weighted_tree_search.py](sims/weighted_tree_search.py): the exact
   `gamma_tree(edges,d)` routine, with d_v=a_v-1; exact Newton-inequality
   obstructions; optional numerical screening followed by exact real-root
@@ -80,8 +86,9 @@ checks are not proofs of the general assertion.
 
 ## Remaining question and review status
 
-A general proof needs a valid closure or common-interlacing argument for
-partially summed rooted-subtree messages, or a certified counterexample.
+A general proof must use the actual uniform allocation structure, or find
+another closure property of rooted-subtree messages. The arbitrary-coefficient
+extension is false already at weight 7.
 The weighted edge polynomial h_m(u,v)=Σ_{k=0}^m u^k v^{m-k} is not real-stable
 for m>=2, so the unit-edge stability proof cannot simply be repeated.
 

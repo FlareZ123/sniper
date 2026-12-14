@@ -33,17 +33,20 @@ target of this dossier.
 
 ## Exact preserved contribution
 
-The manuscript `results/small-weighted-edges-agent80.md` proves
-real-rootedness for a single edge of weight 2 with arbitrary positive
-translations and nonnegative allocation weights, and for a single edge of
-weight 3 with equal translations and nonnegative allocation weights. It also
-proves the weighted-forest allocation bijection and gives an exact gamma
-recurrence. The implementation and exact obstruction routines are preserved
-in `sims/weighted_tree_search.py` and `sims/hermite_check.py`.
+The [six-shift manuscript](../results/chebyshev-six-shifts-agent80.md)
+proves universal Appell interlacing for shifts 1–6. Consequently single-edge
+Narayana sums with arbitrary nonnegative allocation coefficients are
+real-rooted when the folded index span is at most 6; this includes all
+weights up to 6 and equal translations through weight 13. The exact
+weight-7 endpoint mixture (1,400) at shifted translations (0,28)
+has 15 of 17 real gamma roots, ruling out universal arbitrary-coefficient
+interlacing beyond this range. That counterexample is not to the source
+question. The prior weight-2 and equal weight-3 theorems are subsumed.
+The earlier manuscript supplies the forest allocation bijection and gamma
+recurrence. Exact finite certificates use ../sims/shift_interlace.py.
 
-The full weighted-tree question remains unresolved here. In particular,
-pairwise interlacing for a single edge has not been promoted to a theorem
-about successive subtree sums. No certified counterexample was obtained.
+The full original weighted-tree question remains unresolved. No certified
+counterexample to the all-one allocation question has been obtained.
 
 ## Priority and counting boundary
 
