@@ -39,6 +39,12 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 - Search for a reduction to the two-detour / two-cummerbund conjectures, but preserve the distinction between the three intersection problems.
 - Formalize finite exchange configurations and their exhaustive combinatorics in Lean where useful; do not confuse a finite configuration certificate with the graph-theoretic Menger and maximality bridges.
 
+## New finite obstruction to the ordinary exchange partition
+
+A seven-site cyclic-order pattern now shows that the small-site proof's *ordinary* partition (each doubled edge as a separate part, all singles in one part) does not by itself extend to arbitrary site counts. Take red order 0123456 and blue order 0125634. The doubled edges are 01, 12, 34, 56; the disjoint opposite-single pairs are (06,25), (23,04), (45,36). For each pair, neither endpoint pairing decomposes the remaining edge multiset into two complementary Hamilton paths. The exact 120-per-fixed-endpoint-order enumeration is reproducible in `im-results/ordinary-partition-obstruction-agent55.md` and `sims/ordinary_partition_obstruction_agent55.py`.
+
+This is a method obstruction only, not a counterexample to the graph conjecture: more elaborate partitions or different exchanges may still work. It identifies the need for a richer exchange mechanism already at seven sites. No Lean certificate is claimed because the supplied standalone Lean distribution has no Mathlib package available.
+
 ## Current assessment
 
-The conjecture is a strong, sharply formulated, recently stated open problem with an exact extremal family and an explicit structural bottleneck. It is a credible discovery target. No new theorem, proof, disproof, or verified solution-count increment is claimed by this registration.
+The conjecture is a strong, sharply formulated, recently stated open problem with an exact extremal family and an explicit structural bottleneck. The first seven-site failure of the ordinary doubled-edge/singles exchange is now an exact, reproducible finite obstruction, narrowing the next proof search to richer partitions or new uses of global path maximality. No new theorem, proof, disproof, or verified solution-count increment is claimed.
