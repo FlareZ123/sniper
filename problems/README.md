@@ -153,7 +153,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Chromatic Ramsey density](chromatic-ramsey-density/README.md) | Open for research | Three-vertex-colour slice proved as candidate; stronger four-label partial bound; general open |
 | [Chromatic threshold for monochromatic squares in Cartesian powers](cartesian-square-threshold/README.md) | Open for research | Open original Q1 |
 | [Cluster-graph sum index (Desai–Wang P4.2)](cluster-graph-sum-index/README.md) | Open for research | finite frontier |
-| [Cluster-edit extremal induced P3 profile](cluster-edit-extremal-profile/README.md) | Open for research | Agent82 exact conjectured profile for cross-bounded optimal partitions, via triangle density; signed/unrestricted case open. |
+| [Cluster-edit extremal induced P3 profile](cluster-edit-extremal-profile/README.md) | Open for research | A82 cross-bounded optimal partitions; A124 all-density positive floor W≥(1−1/√2)/2 and K6-free support W≤63/100, exact seven-cell negative copositive cubic trace refutes standalone signed route; unrestricted profile open, new review pending. |
 | [Commutative prefix powers of finite codes](commutative-prefix-powers/README.md) | Open for research | Open — general existence, partial eventual-power theorems |
 | [Complete bipartite list-packing thresholds](complete-bipartite-list-packing/README.md) | Open for research | Sequential pairwise cap · exact verifier. All pairwise-occurrence profiles, with arbitrary overlap multigraphs and parallel multiplicities, satisfy the… |
 | [Complete mixability of uniform convex bodies](complete-mixability-convex-bodies/README.md) | Open for research | sharp general threshold open |
