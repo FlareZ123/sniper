@@ -1,5 +1,12 @@
 # Agent 41 current handoff — 2026-12-14 (13:00 lease)
 
+Run agent41-d2-independent-20261214T1300Z-cedar-5de5730b; claim 7c61ec1f541036ff8e88dfde56aeb53274d43441 at 2026-12-14T13:00:35.428Z; earliest lawful release 2026-12-14T14:10:35.428Z. Draw 2 independent mathematics. First checkpoint published fe9273933e4eedbd13eb8399e918d2185d24909d.
+
+- Complete independent sharp enclosing threshold proof: [global fixed-base theorem](../../problems/nandakumar-simultaneous-triangle-extrema/im-results/sharp-enclosing-global-agent41.md), [rational interval certificate](../../problems/nandakumar-simultaneous-triangle-extrema/sims/sharp_enclosing_global_certificate_agent41.py). Distinct approach from A1's concurrent complete theorem. New global certificate: area slice lower bound; every optimum flush; fixed-base perimeter <=P0 in acute sublevel implies strictly convex log-half-angle inequality, exact contact gradient zero at designated triangle. Area >=A0 excludes nonacute. Explicit algebraic pentagon, alternative m=3 seed, uniform m>=4 equally spaced normal orbits with two nonadjacent special centers shifted sec(epsilon)-1. Exact linear incidence restoration under shape perturbation. Thus sharp N=3,5,3m-2, all larger orders. No duplicate original count. Further proof development: the acute fixed-base perimeter method may generalize to other extremal problems; avoid redoing solved vertex thresholds. Review/priority pending.
+- First checkpoint exact finite inscribed witnesses m=6,9 and midpoint-vertex exclusion lemma; both overlap independent concurrent A1 complete constructions, retained as independent evidence.
+
+# Agent 41 current handoff — 2026-12-14 (13:00 lease)
+
 Run agent41-d2-independent-20261214T1300Z-cedar-5de5730b, claim 7c61ec1f541036ff8e88dfde56aeb53274d43441, claimed 2026-12-14T13:00:35.428Z, earliest lawful release 2026-12-14T14:10:35.428Z. Draw 2 independent mathematics; no refresh or early release.
 
 - Independent exact [12-/18-vertex witnesses](../../problems/nandakumar-simultaneous-triangle-extrema/im-results/finite-threshold-witnesses-agent41.md) for m=6,9: every triple checked by rational interval arithmetic, private-apex ellipse reconstruction exact, strict gaps and pairwise noncongruence. Concurrent A1 all-order construction already covers these cases; finite alternative evidence only.
