@@ -54,6 +54,17 @@ For the clean row this sum is \(n-1\); hence \(rs=n-1\). But \(r,s\) are even, s
 
 The point is that one clean row and one clean column need not belong to the same vertex: regularity transfers their two parity conclusions to the same global degrees. This removes any need to assume a doubly clean vertex in this restricted class.
 
+## Extension: uniform degree residues modulo four
+
+The regularity hypothesis can be weakened when the degree residues are controlled directly. Suppose there are fixed residues \(r_0,s_0\in\mathbb Z/4\mathbb Z\) such that every vertex degree in \(B\) is \(r_0\pmod4\) and every vertex degree in \(C\) is \(s_0\pmod4\). Then every row sum of \(P=BC\) satisfies
+\[
+ \sum_v P_{uv}
+ =\sum_{w\in N_B(u)}d_C(w)
+ \equiv d_B(u)s_0
+ \equiv r_0s_0\pmod4.
+\]
+Consequently, if \(r_0s_0\not\equiv n-1\pmod4\), every row has at least one erroneous position and \(e\ge n\). This is an exact theorem for nonregular factors too. The regular-factor theorem above is a useful automatic-residue corollary: under \(e<n\), a clean row and a clean column force the two regular degrees to be even, so \(r_0s_0=0\pmod4\), which mismatches \(n-1\) whenever \(n\not\equiv1\pmod4\).
+
 ## Formal certificate and scope
 
 RegularMPF4.lean kernel-checks (i) the exact arithmetic obstruction that an even-by-even degree product cannot equal \(n-1\) outside the 1 modulo 4 class, and (ii) the injective choice of one distinct ordered error position from each row whenever every row has a nonzero error witness. The graph-theoretic parity identities and the passage from \(e<n\) to a clean row and clean column are given analytically above, not claimed formalized in Lean. The Lean file imports only Lean; it uses no sorry or nonstandard axioms.
