@@ -116,11 +116,12 @@ def main():
 
     assert generated_counts == [1, 2, 6, 24, 116, 628]
     assert local_counts == [1, 2, 6, 24, 116, 632]
+    gen5 = machine_outputs(5)
+    gen6 = machine_outputs(6)
     compatibility_only = sorted(
         p for p in permutations(range(1, 7))
-        if p in set(permutations(range(1, 7)))  # keep the comprehension explicit
-        and p not in machine_outputs(6)
-        and all(q in machine_outputs(5) for q in one_point_deletions(p))
+        if p not in gen6
+        and all(q in gen5 for q in one_point_deletions(p))
         and not any(contains(p, q) for q in local_forbidden)
     )
     expected_extra = [
