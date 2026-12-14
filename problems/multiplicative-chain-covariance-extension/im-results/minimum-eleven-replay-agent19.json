@@ -1,0 +1,42 @@
+{
+  "accepted": true,
+  "distinct_ten_point_animals_verified": 18378,
+  "literal_divisibility_constraints_checked": 836120,
+  "completion_statuses": {
+    "exact-level-kernel": 2856,
+    "exact-zero": 1588,
+    "exact-psd": 13934
+  },
+  "exact_matrix_rank_counts": {
+    "4": 1,
+    "5": 21,
+    "6": 176,
+    "7": 584,
+    "8": 1013,
+    "9": 1443,
+    "10": 15140
+  },
+  "zero_pivot_cases_fully_checked": 3238,
+  "independently_checked_upper_bound": {
+    "size": 11,
+    "variance_sum": -3750,
+    "unspecified_pairs_cancelled": [
+      [
+        72,
+        108
+      ],
+      [
+        432,
+        648
+      ],
+      [
+        2592,
+        3888
+      ]
+    ]
+  },
+  "independent_fixed_animals": 36446,
+  "independent_enumerator_sha256": "79c90fd4cb4ee28779a6c512421a8dac4478999175634438d9548dd66a02e2da",
+  "certificate_file_sha256": "86feb034786456d9bf670fdde02f48003d4588f05ad41b146eed2667513918ef",
+  "seconds": 5.235390593000375
+}

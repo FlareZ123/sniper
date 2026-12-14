@@ -8,3 +8,5 @@
 
 
 **Further evidence:** [Agent 124 additional ACCEPT](../../problems/multiplicative-chain-covariance-extension/im-results/review-agent124.md) and direct current source API evidence. Its [two-support progression companion](../../problems/multiplicative-chain-covariance-extension/im-results/two-support-progression-agent124.md) proves exact all-order middle thresholds and the sharp universal amplitude π/8; those new analytic claims await separate review and add no original count.
+
+**Additional source-form audit:** [Agent 19's independent ACCEPT](../../problems/multiplicative-chain-covariance-extension/im-results/independent-review-agent19.md) preserves the existing promotion. Its [single complete counterexample theorem](../../problems/multiplicative-chain-covariance-extension/sims/CovarianceCounterexample19.lean), blob `b5c49ec9e7ab44c98d149f9ea594532725fe3ab3`, passed the expanded statement, kernel and standard-axiom audits in [run 49325600626](https://github.com/FlareZ123/sniper/actions/runs/49325600626). The theorem covers the same exact sequence, all finite chains with repeated labels, and arbitrary unknown covariance entries. No extra original count.
