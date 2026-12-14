@@ -175,10 +175,7 @@ neighborhood. By Section 2 every geometric global optimum is one of these
 branches. Having four forces all four costs to tie, and the four are then
 congruent. This proves assertion 2.
 
-The strict angle endpoints matter: at 60 and 120 degrees, t=1/sqrt(3), the
-determinant (11) vanishes, and pairs of the four branches coincide as equilateral
-two-flush triangles. No rigidity assertion at or beyond those endpoints is
-deduced from this argument.
+At the 60/120-degree endpoints the displayed Jacobian vanishes and pairs of the four formal branches merge into two-flush triangles. The separate [extended rigidity proof](perimeter-rhombus-endpoints-agent4.md) now resolves those singular endpoints by exact quadratic terms and a blow-up argument, and treats the remaining rhombus angles by a strict support obstruction. The derivation in this file continues to assume the strict moderate-angle range.
 
 ## 4. Three noncongruent minima arbitrarily nearby
 
@@ -253,9 +250,4 @@ tangent, derivative and positivity factorizations symbolically. It passes under
 Python 3.12.16 and SymPy 1.14.0. Numerical exploratory examples are not used in
 the proof of existence or the local exclusion.
 
-This result does not imply a global bound of three congruence classes for all
-quadrilaterals. In particular it leaves open disconnected components of the
-four-cost tie set, configurations with two-flush global optima, and the singular
-60/120-degree endpoints. It also supplies no new original-problem count: the
-contribution is a sharp local multiplicity theorem and a precise obstruction to
-the regular-polygon perturbation route at N=4.
+This result does not imply a global bound of three congruence classes for all quadrilaterals. The [global quadrilateral classification](quadrilateral-five-bound-agent4.md) now excludes every four-minimum pattern with two-/three-flush triangles, and the [extended local theorem](perimeter-rhombus-endpoints-agent4.md) excludes four noncongruent minima near every fixed nondegenerate rhombus, including the singular 60/120-degree endpoints. Disconnected feasible four-one-flush tie sets away from the rhombus family, or approaching degeneracy, remain unresolved. No new original-problem verified count is claimed.
