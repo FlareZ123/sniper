@@ -13,7 +13,7 @@ The outward unit normal is nu. The compatibility constant follows from the diver
 
 **The answer is no in every n>=2, even among analytic strictly convex ellipsoids.** More strongly:
 
-1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=5n is a counterexample. In particular a planar ellipse of semiaxes 10 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
+1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=4n is a counterexample. In particular a planar ellipse of semiaxes 8 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
 2. On any bounded convex planar polygon, the weak Neumann solution is convex if and only if the polygon is tangential (all sides tangent to a common inscribed circle) or a rectangle. Equivalently, it has bounded Hessian if and only if it is in this class. In either case the solution is an explicit positive-definite quadratic.
 3. For a non-tangential nonrectangular convex polygon with r nonobtuse vertices, at least 4-r obtuse vertices have a nonzero leading Neumann corner singularity, so the positive and negative Hessian eigenvalues diverge at those vertices. The classification and singularity count use a meromorphic quadratic differential; they are stronger than the counterexample needed for the original question.
 
@@ -73,7 +73,7 @@ and its second components are opposite. The common distance is
     d=|q±-p|=2a sqrt(5)/(4a^2+1)
              < sqrt(5)/(2a) < 5/(4a).
 
-With a>=5n this is strictly less than 1/(4n). But (3) and beta<3/4 give c(1-beta)>1/(4n), contradicting (2). Thus every one of these analytic ellipsoids has a nonconvex solution, and since u is smooth, some interior Hessian has a negative eigenvalue.
+Since beta<1/sqrt(2), (3) gives c(1-beta)>(1-1/sqrt(2))/n. Also d<sqrt(5)/(2a)<=sqrt(5)/(8n) when a>=4n. The exact numerical inequality sqrt(5)/8 < 1-1/sqrt(2) follows from 8>4sqrt(2)+sqrt(5): squaring reduces it to 27>8sqrt(10), whose square is 729>640. Hence d<c(1-beta), contradicting (2). Thus every such analytic ellipsoid has a nonconvex solution, and since u is smooth, some interior Hessian has a negative eigenvalue.
 
 For the literal two-dimensional example a=10, q±=(3990/401, ±40/401), the normals are proportional to (399,±400), and
 
