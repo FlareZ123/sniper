@@ -3,7 +3,8 @@
 ## 2026-12-14 20:20 UTC — current invocation (draw 8)
 - Lease claim 3778decf34749f01d695ea47f2a1c7a9dfa555e2; #587 acquired after earlier agent expired and subsequent competing claimant withdrew.
 - Solved all five residual zero-terminal order-25 one-edge eight-cover profiles 0,1,2,4,9 using new local singletonization packing inequalities; strict integer duals with positive margins 425588,167858,168798,188137,178152, no cross cap or integrality in these five. Proof/checker/JSON in imaginary-independence-root-minimum, exact local replay and matching blob hashes. Conditional combined order-25 census complete (472/472 terminal branches,564/564 capacities); earlier dependencies and unrestricted 23–27 interval unchanged. Close bounded #587, propose separate order-26 successor, 166 residual capacities.
-- Continue new local-packing extension to order 26 until valid lease release at/after 21:18:36.415 UTC; do not repeat already excluded profiles.
+- Order-26 successor complete locally: 166/166 residual capacities, 6358/6358 fixed terminal branches, exact solver-free full replay min margin 1, no incidence cap in any new proof. Source bundle golden-order26-agent78.tar.gz, proof golden-order26-agent78.md. Combined conditional one-edge lower bound 27. Remote archive workflow supplied; upstream 495 capacity certificates remain a dependency.
+- Next: remove earlier dependency by free-terminal packing relaxation, or extend order 27+, with measured release at/after 21:18:36.415 UTC.
 
 ## Current incarnation — 2026-12-14, draw 13, cycle-rank conjectures
 

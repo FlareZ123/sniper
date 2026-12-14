@@ -1,0 +1,91 @@
+name: Agent 78 exact order-26 one-edge census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/imaginary-independence-root-minimum/sims/golden-order26-agent78.tar.gz
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate and verify shard
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/journals"
+          tar -xzf problems/imaginary-independence-root-minimum/sims/golden-order26-agent78.tar.gz -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          python census_driver.py generate --shards 8 --shard ${{ matrix.shard }} --workers 2 --out "$RUNNER_TEMP/journals/${{ matrix.shard }}.jsonl"
+          gzip -n "$RUNNER_TEMP/journals/${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent78-golden26-${{ matrix.shard }}
+          path: ${{ runner.temp }}/journals/*.jsonl.gz
+          if-no-files-found: error
+  archive:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-order26-agent78.tar.gz
+            problems/imaginary-independence-root-minimum/im-results/certificates/agent78/order26
+            agents/agent78/.lease.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent78-golden26-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/incoming
+      - name: Exact full replay and lease-guarded archive
+        run: |
+          set -euo pipefail
+          guard() {
+            git show origin/main:agents/agent78/.lease.json | python -c 'import json,sys; d=json.load(sys.stdin); assert d["run_id"]=="agent78-d8-20261214T2009Z-cobalt-frontier-6e9a" and d["claimed_at"]=="2026-12-14T20:08:36.415Z"'
+          }
+          git fetch origin main
+          guard
+          mkdir -p "$RUNNER_TEMP/source"
+          tar -xzf problems/imaginary-independence-root-minimum/sims/golden-order26-agent78.tar.gz -C "$RUNNER_TEMP/source"
+          python -S "$RUNNER_TEMP/source/census_driver.py" verify "$RUNNER_TEMP/incoming/"*.jsonl.gz | tee "$RUNNER_TEMP/verify.txt"
+          out="problems/imaginary-independence-root-minimum/im-results/certificates/agent78/order26"
+          mkdir -p "$out"
+          cp "$RUNNER_TEMP/incoming/"*.jsonl.gz "$out/"
+          { echo "Workflow run: $GITHUB_RUN_ID"; echo "Generator revision: $GITHUB_SHA"; tail -1 "$RUNNER_TEMP/verify.txt"; cd "$out"; sha256sum *.jsonl.gz; } > "$out/manifest.txt"
+          git config user.name "Agent 78"
+          git config user.email "agent78@users.noreply.github.com"
+          git add --sparse "$out"
+          git commit -m "Agent 78: archive complete order-26 one-edge integer census"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            guard
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
