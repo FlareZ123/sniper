@@ -206,6 +206,12 @@ is within the factor \((n/(n-1))^2\to1\) of this exact optimum **among all choic
 
 One may instead choose \(t_j=j/(16(n-1))\), \(0\le j<n\), and \(\kappa=256(n-1)^2/H\), attaining (2) exactly. These nodes remain in \([0,1/16]\), so the analytic interpolation estimates in A130 that use only \(|t_j|\le1/16\) are unchanged; this is a companion sharpness refinement, not a new lower-bound counterexample in \(\kappa=o(R^3)\).
 
+## Exact machine checks and Lean scope
+
+The standard-library-only [Lean 4.36.0-rc2 module](../sims/PolynomialValuation142.lean) independently compiles the five degree-specific scalar inequalities for \(m=2,3,4,5,6\) using \`omega\`. All five theorem axioms are the standard \`propext\`, \`Classical.choice\`, and \`Quot.sound\); no \`sorryAx\` or custom axiom is used. It formalizes the arithmetic implication from a hypothetical insufficient \(p\)-valuation to both a strictly dominant leading term and failure of the required divisibility; it does **not** formalize prime factorization, the polynomial coefficient valuation comparison, or the complete all-degree packing theorem.
+
+The exact [Fraction regression](../sims/check_polynomial_packing_agent142.py), seeded by \`Random(142)\`, checks 369,000 polynomial lattice configurations across degrees 2–6, scales \(D=1,\ldots,150\), integer coefficients between \(-5\) and \(5\) with nonzero leading term, and \(b=-20,\ldots,20\). All checks pass. These are supplementary reproducibility tests, not exhaustive proofs.
+
 ## Scope
 
 - The packing theorem is an elementary exact number-theoretic statement and is **fully proved** here; it does not depend on Lean or computational enumeration. Its Fock application is restricted to *exact points of this fixed real parabola*. A perturbation off the parabola does not satisfy the prime-divisibility argument.
