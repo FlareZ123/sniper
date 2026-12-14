@@ -277,3 +277,8 @@ Added and locally compiled `problems/stirling-lucky-polynomials/formal/Primitive
 ### Reproducible excursion verifier
 
 Preserved the independent primitive-path/permutation brute-force check through ell=8 and the separate ternary-state DP through ell=13 as `problems/stirling-lucky-polynomials/sims/verify_excursions_agent38.mjs`, reading `sims/excursions126.csv` and using only Node.js built-ins. Linked it from the review report and problem README. The in-session independent computation already matched all 13 rows; the script preserves the procedure for future replay.
+
+
+### Cumulative profile preservation in Lean
+
+Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a nondecreasing cumulative profile, each next-prefix increment is at most one, the zero prefix remains zero, and the total prefix at/after the insertion increases by one. The suffix induction now explicitly generalizes both profiles. The file's central result remains the common-suffix monotonicity after moving a B gap to an earlier A gap. Local Lean compile was run after the extension; the report explains the scope boundary (the combinatorial binary-word derivation of the update and weighted double count remain outside Lean).
