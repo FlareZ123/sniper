@@ -1,0 +1,22 @@
+{
+  "compatible_vectors": 160000,
+  "elapsed_seconds": 0.261266,
+  "max_gap": 19,
+  "max_nodes": 56,
+  "nodes": 977799,
+  "pair_sum_span": 16,
+  "raw_vectors": 480000,
+  "record_bytes": 15,
+  "status": "PASS",
+  "stream_format": "For each compatible vector in base-then-gap lexicographic order: t offset bytes, then 2t pair-label bytes, all unsigned.",
+  "t": 5,
+  "witness_stream_bytes": 2400000,
+  "witness_stream_sha256": "482aa25bbec4f6ceeac09e18c01d830f40880c989562c0f96ee143e6c1518a87",
+  "worst": [
+    0,
+    2,
+    2,
+    2,
+    2
+  ]
+}

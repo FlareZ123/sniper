@@ -1,0 +1,50 @@
+{
+  "additional_all_base_literal_assignments": 16038,
+  "cut_two_forest_obstruction": {
+    "counts": [
+      6,
+      30,
+      0
+    ],
+    "crossing_capacity": 4,
+    "edges": 36,
+    "partition_nonroot_parts": 5,
+    "quotas": [
+      4,
+      20,
+      0
+    ],
+    "residues": [
+      24,
+      24,
+      24
+    ],
+    "vertices": 21
+  },
+  "deterministic_assignment_sha256": "0d9949ec4906d6fd008eb7038f363a4a4e575a711fc209430e2a34fdbeb55a0e",
+  "fixtures": [
+    {
+      "edges": 10,
+      "name": "odd-wheel-5",
+      "rooted_forests": 121,
+      "vertices": 6
+    },
+    {
+      "edges": 14,
+      "name": "odd-wheel-7",
+      "rooted_forests": 841,
+      "vertices": 8
+    },
+    {
+      "edges": 10,
+      "name": "two-odd-cycles",
+      "rooted_forests": 128,
+      "vertices": 6
+    }
+  ],
+  "k4_all_base_literal_assignments": 6561,
+  "k4_all_color_capacity_cases": 15633,
+  "k4_compatible_target_colorings": 243,
+  "scope": "finite literal checks; unbounded theorem uses matroid intersection",
+  "status": "PASS"
+}
