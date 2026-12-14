@@ -143,3 +143,23 @@ The remaining output-size question can be stated as an amortized budget problem.
 ]
 It would suffice to charge each extra leaf either to one canonical leaf or to one of the (r) source carries. More generally, any bound ( |P|\le m+O(m+r)) proves the desired linear theorem. This formulation does not assume the stronger and generally unjustified claim that the source's all-bias slack transfers to the canonical profile; it isolates the exact combinatorial quantity a construction must control.
 
+
+## Binomial orbit capacity explains the critical slope
+
+At a fixed depth (k), there are exactly (inom{k}{A}) binary words of rank (A). Adjacent-rank capacities satisfy
+[
+  \frac{\binom{k}{A-1}}{\binom{k}{A}}
+    =\frac{A}{k-A+1},\qquad
+  \frac{\binom{k}{A+1}}{\binom{k}{A}}
+    =\frac{k-A}{A+1}.
+]
+A downward split of one rank-(A) source leaf into two rank-((A-1)) leaves is capacity-neutral when
+[
+  \binom{k}{A-1}\approx2\binom{k}{A},
+]
+i.e. (A/k\approx2/3). Above this slope, the lower-rank class has more than enough raw orbit capacity for the two outputs; below it, the capacity is insufficient. Dually, merging two rank-(A) leaves into one rank-((A+1)) leaf is capacity-neutral at the same slope and is capacity-favorable below it.
+
+This is the combinatorial counterpart of the exact tilt factor (3q-2): the critical Bernoulli odds (q/(1-q)=2) coincide with the adjacent binomial-capacity ratio. It explains why upward carries are naturally suited to the low-(A) side and downward splits to the high-(A) side.
+
+The unresolved difficulty is global prefix compatibility. Raw rank capacities at a single depth do not account for permutations already blocked by shorter output words. A promising formulation is a **prefix-constrained matching problem**: assign each source weight to one or two adjacent-rank orbits, with the binomial capacity inequalities as local Hall bounds, while using UD to control cross-depth prefix obstructions. This gives a concrete bridge between the local rank-carry identity and the source prefix trie.
+
