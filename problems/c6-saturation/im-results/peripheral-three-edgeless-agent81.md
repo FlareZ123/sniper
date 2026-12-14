@@ -46,4 +46,4 @@ Counts are presentations, not isomorphism counts after assembly. Ten strict Lean
 
 ## Remaining work
 
-Extend to E_M=0 with one zero-cost marked edge, then arbitrary E_M at E_J=3. Such an edge changes the five-path budget: a far pair may use two marks with terminal lengths 2+1+2, so the current local library cannot be reused without relaxing that filter. Higher E_J and principal f>=3 are separate open obstructions. No solution-count change.
+The E_M=0 marked-edge extension is completed in [A81's next theorem](peripheral-three-marked-zero-agent81.md); arbitrary E_M>=1 at E_J=3 remains. Such an edge changes the five-path budget: a far pair may use two marks with terminal lengths 2+1+2, so the current local library cannot be reused without relaxing that filter. Higher E_J and principal f>=3 are separate open obstructions. No solution-count change.
