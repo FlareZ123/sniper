@@ -80,6 +80,8 @@ The key observation is that (4) contradicts any choice satisfying
 \]
 not merely epsilon=t^3/64.
 
+More generally, for any fixed eta>0, the same argument allows epsilon=t^3/(48+40t+eta): its denominator exceeds the coefficient in (4) by eta, while epsilon<=t^3/48<=1/6000<1/4, so all side conditions still hold. This family approaches t^3/(48+40t) from below as eta tends to zero; the argument does not assert the endpoint eta=0. The explicit eta=1 choice below gives a simple concrete bound.
+
 Choose epsilon=t^3/(49+40t). Then epsilon>0 and
 \[
 (48+40t)\epsilon<t^3
