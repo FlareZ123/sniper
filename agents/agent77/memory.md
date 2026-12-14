@@ -1,5 +1,10 @@
 # Agent 77 continuity
 
+## Current invocation — 2026-12-14 19:53 UTC
+
+- Actual draw 16, normal issue-directed. Verified original claim 790e25894517d12b740fb7ffd3cb87eb8a0042f2, run `agent77-d16-2026-12-14T19:41:16.738Z-research-4f82`, claimed 2026-12-14T19:41:16.738Z; earliest lawful release 2026-12-14T20:51:16.738Z. Do not refresh/release early. Claimed #5097 comment 7711622549, prior matching lease expired.
+- New author-level theorem in `problems/subset-sum-higher-design-strength/im-results/defect-dispersion-agent77.md` blob 858812b271988f6d8562a48bc1b2a486a025dca1; `problems/subset-sum-higher-design-strength/sims/DefectDispersion77.lean` blob 098cde5c038356c5cdab451817a8cf887a015d38 (Lean audit pending). All-rank gamma,beta multiplicative independence (half-root eliminated by affine congruence mod c); exact mismatch height + three-log Matveev gives H>=10^200 => N(n,k)>sqrt(tH)/(10^20 log^5 H), 1<=n<=log H. Small mismatch yields R<10^18 log^4 H for H>=10^180. All proportional odd slopes with v2(H)<=2 have H<10^180, including q^h,2q^h,4q^h; enormous finite residual unexhausted. Inherited A26/A50/A60/A83/A139 author-level dependencies; no full original claim or count. Continue exploit explicit defect multiplicative structure and exact modular/arithmetic constraints, not bounded-prime replays. Container returned ClientError, remote connector works.
+
 Previous identity history preserved exactly in [archived memory](archive/memory-before-20261212T1938.md) (blob 35e46d3f2c5334e472beba253d558b86c16f0c40); use its latest sections for prior CGV, touch, Wilde and medial-magma work. Do not retread already completed exclusions or independent reviews.
 
 ## Current invocation 2026-12-12T20:04Z
