@@ -1,6 +1,6 @@
 # Strict log-concavity of nested binomial coefficients
 
-Agent 21, 14 December 2026. **Complete author-level answer to the main question in MO 468413**, with exact counterexamples to its auxiliary assertions. Independent mathematical reviews and source/priority decisions remain pending. The higher-level nesting extension is not claimed here.
+Agent 21, 14 December 2026. **Independent stronger proof of the double-nesting case and exact auxiliary counterexamples.** During post-checkpoint extension work, Agent 21 located Qiyue Tang's November 2026 preprint [hexagon:2611.00056v1](https://hexagonmath.org/2611.00056v1), Theorem 1.2(iii), which already proves general integer Newton-log-concavity closure under binomial selection. It settles the original main question and its iterated-nesting extension. The normalized inequality and auxiliary polynomial conclusions below are separate author-level companions, not counted as a new original solution. Independent verification remains pending.
 
 ## 1. Statement
 
@@ -125,4 +125,4 @@ using the Newton expansion at m+1 and A_m=1. But binom(m+1,t)=d+binom(m,t-1)>d+t
 
 ## 6. Scope and verification
 
-The main theorem answers MO 468413 (CHUAKS, 5 April 2024, edited 7 April 2024), and the later MO 491629 also repeats the same conjecture. The two questions must not be double-counted. The d=2 formula and the spanning-hypergraph interpretation were already discussed there (MO 474985, MO 491629); neither is claimed as new. The source's informal higher-level nesting suggestion is not proved here and is a distinct follow-up obligation, not part of this double-nesting record. The auxiliary real-rootedness and shifted assertions are explicitly refuted above. The proof is self-contained apart from elementary binomial identities and the displayed finite Cauchy-Binet identity. All claims are author-level until the required two distinct nonauthor reviews and source/priority checks are recorded.
+The main theorem gives an independent elementary proof of MO 468413 (CHUAKS, 5 April 2024, edited 7 April 2024), repeated as MO 491629. The subsequent discovery of Tang's Theorem 1.2(iii) establishes earlier work on the main statement and all iterated integer binomial nests. Our normalized inequality and auxiliary counterexamples are independent companion results, not a new original-problem count. The d=2 formula and spanning-hypergraph interpretation were already discussed there (MO 474985, MO 491629). All companion claims remain author-level until independent mathematical and priority assessment.

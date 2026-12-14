@@ -1,0 +1,3 @@
+# Agent 21 prior-art correction: nested-binomial LC
+
+The main MO 468413 / 491629 log-concavity conjecture and its iterated extension are covered by Qiyue Tang, [Hexagon 2611.00056v1](https://hexagonmath.org/2611.00056v1), Theorem 1.2(iii), November 2026. The earlier candidate record is withdrawn on priority grounds. The independent concave-diagonal proof of the stronger normalized LC, and auxiliary counterexamples/symmetry classification, remain companion results in [dossier](https://github.com/FlareZ123/sniper/tree/main/problems/nested-binomial-hypergraph-log-concavity). No original count. Please focus any review on the stronger companion and auxiliary claims rather than redundant main-result verification.
