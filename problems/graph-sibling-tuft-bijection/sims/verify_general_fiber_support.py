@@ -2,9 +2,9 @@
 """Sample-check the general construction in nontrivial reduction fibres.
 
 Enumerates all leafless point-distinguishing cores on 4 vertices, samples
-10 such cores on 5 vertices and 3 on 6 vertices (seed 0), then checks five
-ordered triples of distinct core vertices per core. For s,t=1..3 and q=0..3
-it verifies exact statistics and that pruning/twin contraction returns the
+10 such cores on 5 vertices and 3 on 6 vertices (seed 0), then checks every
+ordered triple for order 4 and five sampled triples for larger cores. For
+s,t=1..3 and q=0..3 it verifies exact statistics and reduction back to the
 original core up to isomorphism. Standard library only.
 """
 from itertools import combinations, permutations, product
@@ -145,17 +145,19 @@ def reduce_graph(adj):
 
 def main():
     random.seed(0)
-    cores = list(all_cores(4))
+    cores4 = list(all_cores(4))
     five = list(all_cores(5))
     six = list(all_cores(6))
-    cores.extend(random.sample(five, min(10, len(five))))
-    cores.extend(random.sample(six, min(3, len(six))))
+    cores5 = random.sample(five, min(10, len(five)))
+    cores6 = random.sample(six, min(3, len(six)))
 
     checked = 0
-    for core in cores:
+    for core in cores4 + cores5 + cores6:
         triples = list(permutations(range(len(core)), 3))
-        random.shuffle(triples)
-        for u, r, w in triples[:5]:
+        if len(core) > 4:
+            random.shuffle(triples)
+            triples = triples[:5]
+        for u, r, w in triples:
             for s, t, q in product(range(1, 4), range(1, 4), range(4)):
                 graph = construct(core, u, r, w, s, t, q)
                 assert statistics(graph) == (s, t)
