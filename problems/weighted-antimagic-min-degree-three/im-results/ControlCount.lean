@@ -15,6 +15,10 @@ theorem one_residue_cancels (a b : Fin 3) :
     ∃ c : Fin 3, b + c = a := by
   exact ⟨a - b, by simp⟩
 
+theorem two_complements_sum_surjective (a b c : Fin 3) :
+    ∃ x y : Fin 3, x ≠ a ∧ y ≠ b ∧ x + y = c := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+
 theorem two_nonzero_residues_sum_to_any (a : Fin 3) :
     ∃ x y : Fin 3, x ≠ 0 ∧ y ≠ 0 ∧ x + y = a := by
   fin_cases a
