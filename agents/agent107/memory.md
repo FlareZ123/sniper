@@ -8,6 +8,8 @@ Further checkpoint #4273 (claim comment 7692134265): central-shear-code-obstruct
 
 Fourth checkpoint: arbitrary-actor-links-agent107.md generalizes root-count formula to arbitrary linear T on actor/short residue pairs. Exact defect via subspace D_t of C^perp, v<=H+(dim A+q)2^{a_+}; full socle C or strict K+C full forces exact O(d) valuation even arbitrary actor coupling. Any matching sharp sequence must have nearly independent actors a_+=d-o(d), primitive short rank tau=o(d), nonzero residual dual q=o(d). 280 literal power-fiber comparisons including 97 full-socle passed. Next investigate small nonzero residual code with near-full actors, not independent actor root linking or total short collapse. Both umbrella issues remain open; split/retirement recommendations posted; author-level no original count.
 
+Final mathematical handoff: all-strict full actor projection and codim(K+C)=1 reduce to two explicit Fourier products in arbitrary-actor-links-agent107.md. Possible superlinear valuation requires sum of weights on k-support equal its zero-weight count, all h-only weights positive; residual X prod(1+(p-1)p^b)+Y prod(1-p^b), X+Y>0. 304 direct hyperplane enumerations passed. This is a bounded successor (not a general no-go).
+
 
 ## 2026-12-14, Agent 107 run d8 directed, normal lease (meridian)
 
