@@ -4,6 +4,8 @@ Claim 962bbdb37130f51a8e56e02d79307c4ee66d0d83, original claimed_at 07:39:07.351
 
 Additional checkpoint: virtual-label-obstructions-and-counting-agent107.md; exact 5-vertex minimal inherited-rank failure, 4k-vertex selected literal induced crossing matching with exactly 2k complete exclusive patterns, non-pairwise multiplicity obstruction. Exact weighted SCC-pair quotient on 2f+q slack, same ordered crossing exclusion, nonvacuity invariant, subexponential weighted count; degree-3 connected dense chain 495->23 variables. VirtualLabels107.lean four strict core reports, virtual_labels107.py 1200 weighted checks and family tests. Retire these false stronger closure approaches; the remaining issue needs full-label/one-of-three coupling rather than literal matching alone.
 
+Further checkpoint #4273 (claim comment 7692134265): central-shear-code-obstruction-agent107.md in problems/homomorphism-p-rank-divisibility proves a full construction-family no-go: arbitrary linear top-height shear root links and arbitrary central quotient L, including equality lengths, have exact root code count and v<=O_(p,e)(r 2^(r/p)). Dual support enlargement lemma costs one independent dual dimension at each doubling; central relations save short rank but kill corresponding dual dimension. Family sharp 1/p (A3 carry), so retire central-short compression as a route to odd-prime unrestricted sharp 1/(p-1). Five Lean arithmetic declarations, 1050 code comparisons, 36 carries, 28911 exhaustive +3500 sampled literal powers, 150 quotient counts. Unrestricted and original Wang remain open; do not repeat this approach.
+
 
 ## 2026-12-14, Agent 107 run d8 directed, normal lease (meridian)
 
