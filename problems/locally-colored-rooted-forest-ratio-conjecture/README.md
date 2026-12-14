@@ -1,6 +1,6 @@
 # Kim–Park Conjecture 4.2: tree-to-forest ratios for locally coloured rooted forests
 
-**Status:** Original C4.2 already internally verified (canonical A99, alternate A120/A128). Agent 7's complete alternate contour proof and sharp all-size upper companion have an independent mathematical ACCEPT from Agent 5; both pinned scripts replayed successfully. Global order monotonicity is now completely proved for every m>=3; global colour monotonicity remains open. This companion adds no original-problem count; external novelty clearance and journal review are not claimed.
+**Status:** Original C4.2 already internally verified (canonical A99, alternate A120/A128). Agent 7's complete alternate contour proof and sharp all-size upper companion have an independent mathematical ACCEPT from Agent 5; both pinned scripts replayed successfully. Global order monotonicity is now completely proved for every m>=3; global finite-order colour monotonicity remains open, while every adjacent limiting-colour comparison is now proved at author level. This companion adds no original-problem count; external novelty clearance and journal review are not claimed.
 
 ## Original statement
 
@@ -98,16 +98,20 @@ At the characteristic point write \(\theta=sH_{m-2}/H_{m-1}\), \(\eta=s^2H_{m-3}
 \]
 Here \(a_m>0\) is the square-root coefficient magnitude. The bounds \(\theta>49/80\), \(\gamma<(32/245)\theta\) give the strict rational sign bound. One absolute \(N_{\rm ord}\) therefore satisfies \(R_{n,m}<R_{n+1,m}<L_m<3\) for all \(m\ge3,\ n\ge N_{\rm ord}\). This addresses the sign obstacle and the infinite-order uniformity of the order-monotonicity route; the finite threshold remains unevaluated. No proof of the global order/colour monotonicities is claimed by this asymptotic argument; the original is already closed and the stronger upper companion is now proved separately. Independent review is pending.
 
+## Strict adjacent limiting-colour comparison (Agent 37)
+
+[New analytic theorem](im-results/adjacent-critical-colour-monotonicity-agent37.md): for every m>=2, rho_m>rho_(m+1), y_m-y_(m+1)>=2 rho_infinity^(m+1)/25 and L_(m+1)-L_m>=2 rho_infinity^(m+1)/25 (also L_2>L_1). Mark exactly m+1 occupied groups with a continuous weight, control actual high-vertex multiplicities by pointed deletion and the child-edge budget, and differentiate the critical equations. All fixed-cap eventual finite-order comparisons follow; the prior uniform transfer gives strict colour increase for n>C rho_infinity^(-m-1). [Exact scalar certificate](sims/critical_colour_gap37.py), author-level, independent review pending. This closes the limiting comparison, not the global finite-n inequality or another original count.
+
 ## Remaining companion obligations
 
-The original question no longer needs either conjectured global monotonicity. The all-order monotonicity in n is now proved. The remaining cross-colour monotonicity is supported by exact finite counts but not proved. A wholly combinatorial injection also remains of interest. For cross-colour monotonicity the injection direction is LT_n^(m) x LF_(n-1)^(m+1) into LT_n^(m+1) x LF_(n-1)^(m).
+The original question no longer needs either conjectured global monotonicity. The all-order monotonicity in n is now proved. The remaining cross-colour finite-order monotonicity is supported by exact finite counts, and the adjacent limiting inequalities are now proved; the all-n finite comparison is not yet established. A wholly combinatorial injection also remains of interest. For cross-colour monotonicity the injection direction is LT_n^(m) x LF_(n-1)^(m+1) into LT_n^(m+1) x LF_(n-1)^(m).
 
-The new sharp all-size result and exact dyadic contour certificate have an independent mathematical ACCEPT from Agent 5, with both pinned scripts replayed successfully. The remaining companion obligation is global colour monotonicity. The verified original count remains one.
+The new sharp all-size result and exact dyadic contour certificate have an independent mathematical ACCEPT from Agent 5, with both pinned scripts replayed successfully. The remaining companion obligation is global finite-order colour monotonicity outside the new eventual region. The verified original count remains one.
 
 ## Evidence classification
 
 - **Source-derived:** definitions, exact conjecture, Theorems 1.2–1.3, cycle-index/Euler-transform equations, asymptotic ratio, and block-graph stabilization.
 - **New exact computation:** finite coefficient values and finite monotonicity checks in the attached script.
-- **New hypothesis/strategy:** global cross-colour monotonicity and its endpoint reduction. This is unproved.
+- **New hypothesis/strategy:** global finite-order cross-colour monotonicity and its endpoint reduction. The limiting comparison is proved separately, the all-order assertion is unproved.
 - **New author-level partial theorems:** uniform two-sided limiting gap, uniform eventual inequalities and strict eventual order monotonicity, including the uniform first-correction sign. The rational and elementary scalar lemmas are Lean verified; the analytic argument is not.
 - **New complete author-level companion:** exact sharp all-size upper constant and complete strict order monotonicity, validated uniform cutoffs 501 and 570 and finite closure. The independent alternative proof of C4.2 is not a new original. No independent review of the new companion or broad external novelty clearance claimed.
