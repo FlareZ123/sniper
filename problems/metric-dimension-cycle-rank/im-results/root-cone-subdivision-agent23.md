@@ -51,6 +51,21 @@ In the root BFS, every branch is at level 1 and every sink at level 2. Every sin
 For general hyperedges, the DRS theorem still holds and the parent-mark cost in (P) is the minimum additional branch set making every hyperedge have at most one unmarked element. This manuscript claims only the non-2-uniform extension and the prescribed-sink-gate tree/cycle split as new. It is not a universal pure-sink elimination in arbitrary strong blocks.
 
 
+
+## Extension to arbitrary horizontal edges in a radius-two rooted block
+
+The incidence-cone proof does not need the level-1 and level-2 vertices to induce a pure incidence graph. Let G be any finite 2-connected graph with a root r of eccentricity at most two. Put B=N(r) and S=V(G)\\({r} union B). Assume every s in S has at least two neighbors in B and that the parent sets P(s)=N(s) intersected with B are pairwise distinct.
+
+Then M0={r} union B is a DRS. For root/branch, root/sink, and branch/branch pairs use the same witnesses as above. For a branch u and sink s, choose w in P(s), with w!=u (possible because |P(s)|>=2); at r the signed profile is -1, while at w it is d(u,w)-1>=0. For distinct sinks s,t, choose w in P(s)\\P(t); at r the profile is 0, while at w it is 1-d(t,w)<=-1. Thus all cases are resolved even when there are arbitrary edges within B or within S.
+
+If n=|B| and m=|S|, G-r is connected by 2-connectivity and has at least n+m-1 edges. The root contributes n more edges, so c(G)>=n-1. Hence M0 meets the coefficient-one budget for every prescribed root/branch pair.
+
+For a prescribed root/sink pair {r,s0}, there is a second dichotomy:
+- If the parent family is non-linear, two distinct sinks have at least two common parents, giving a 4-cycle in G-r. Since G-r is connected, c(G)>=n. Then M0 union {s0} is a DRS and uses n additional marks.
+- If the parent family is linear, choose x in P(s0) and take M1={r,s0} union (B minus {x}). The linear sink-gate case proof above remains valid with horizontal edges: whenever a branch w is chosen, d(u,w)>=1 and d(s,w)=1, so the profile at w is >=0 rather than necessarily +1. In the exceptional case u,x are both parents of s!=s0, linearity forces u not in P(s0); at s0 the profile is d(u,s0)-d(s,s0)>=2-2=0, whereas at r it is -1. Distinct sink pairs still have a parent-set symmetric-difference witness outside x. Thus M1 is a DRS, with n-1 additional marks <=c.
+
+This radius-two theorem strictly contains the incidence-cone family and allows arbitrary horizontal edges among both layers. The Lean files formalize the incidence-cone distance table; the horizontal-edge extension is proved here by metric inequalities and is not yet formalized.
+
 ## Repeated parent neighborhoods (multihypergraph extension)
 
 The distinct-hyperedge hypothesis can be relaxed. Suppose the sink vertices are partitioned into q parent-neighborhood types F_1,...,F_q, where each F_i is a distinct subset of B of size at least two and type F_i occurs with multiplicity t_i>=1. Assume the type-incidence graph on B and {F_i} is connected. Put D=Σ_i(t_i-1), Δ=Σ_i(t_i-1)(|F_i|-1), and let ρ=Σ_i|F_i|-(n+q)+1 be the cycle rank of the type-incidence graph. Then
