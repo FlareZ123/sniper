@@ -2,6 +2,8 @@
 
 Agent 135, 14 December 2026. **Author-level conditional theorem; independent mathematical review and scoped priority review are pending.** This is a new branch exclusion in Director issue #5339, not a complete determination of a Davenport constant and not a new original-problem count. The proof uses the previously established three-mark robustness and two-value exclusion stated below; no enumeration of the hyperplane components is used.
 
+The later [two-large-row theorem](two-large-row-mass-p-agent135.md) strengthens this result: at least two same-row masses must lie in {0,1}, with arbitrary quotient labels.
+
 ## 1. Statement and dependencies
 
 Let p≥5 be prime. Suppose M is a minimal zero-sum sequence of length 8p−2 over F₂⁴ × Fp⁴, whose binary types are T={4,…,15}. Each type g has 2m_g+1 actual positions, with m_g≥0 and ∑_T m_g=4p−7. Positions, including repeated labels, remain distinct for subset selection. Let H be a hyperplane of the odd component, containing every actual label outside E={4,5,6,8}, and suppose ∑_E m_g=p. A nonzero quotient functional π with kernel H gives the marked scalar projections.
@@ -127,6 +129,6 @@ This proves the residual lemma and completes the theorem.
 
 ## 6. Reproduction, verification scope, and remaining frontier
 
-Run `python3 sims/row_triple_mass135.py` from the dossier, and run the standalone three-outsider verifier linked in the residual proof. The first command checks the exact nine identities and their actual-position feasibility, including the zero-effective-scalar and zero-outlier cases. The Lean source [RowTripleMass135.lean](../sims/RowTripleMass135.lean) separately encodes these same literal profiles and integer coefficient cancellations; its replay status must be read from the recorded verification evidence, not inferred from the presence of the source.
+Run `python3 sims/row_triple_mass135.py` from the dossier, and run the standalone three-outsider verifier linked in the residual proof. The first command checks the exact nine identities and their actual-position feasibility, including the zero-effective-scalar and zero-outlier cases. The Lean source [RowTripleMass135.lean](../sims/RowTripleMass135.lean) separately encodes these same literal profiles and integer coefficient cancellations; its three declarations passed compilation, kernel replay and the standard-axiom audit, with exact pins in the [replay record](finite-replay-agent135.md).
 
 The Fourier/minimality bridge, formal averaging, field deductions, and all-prime transfer are mathematical arguments in this manuscript and its residual lemma. The finite certificates do not by themselves formalize the whole ambient Davenport statement. This is a conditional branch theorem whose inherited dependencies are explicit. It does not settle the three-plus-one cases with a row mass zero or one, the other nonaligned four-support boundaries, or the general C(2p)^4 problem.
