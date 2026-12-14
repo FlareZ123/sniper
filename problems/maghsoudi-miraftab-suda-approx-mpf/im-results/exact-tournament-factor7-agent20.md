@@ -90,6 +90,37 @@ Bipartiteness supplies a diagonal signature \(S\) with entries ±1 such that \(S
 
 This excludes an **infinite two-parameter family of factor candidates** with no finite search. The proof does not claim that every possible factor is bipartite or regular; the seven-vertex exact witness uses nonregular bipartite trees. It also excludes every cycle \(C_n\) directly (n even cycles are 2-regular bipartite; odd cycles are nonbipartite but have an odd number of edges in a connected factor component, contradicting the mixed-triangle involution).
 
+## Mixed-biclique partition and irreducibility (all orders)
+
+**Theorem.** For any exact tournament factorization \(BC=T\), define for each vertex w its two disjoint colored neighborhoods \(X_w=N_B(w)\), \(Y_w=N_C(w)\). Then:
+
+1. The \(\binom n2\) edges of \(K_n\) are partitioned **exactly once** into the complete bipartite graphs \(K_{X_w,Y_w}\), with w omitted from both shores.
+2. **At least n−1** of these n bicliques are nonempty. Equivalently, **at most one vertex** has degree zero in either factor.
+3. If a factor B or C has an isolated vertex v, deleting v from both factors gives an exact tournament factorization at order n−1. In particular any *minimal nontrivial order* exact factorization has no isolated factor vertex. Since the explicit finite census proves n=8,9,10 impossible, any hypothetical order-eleven exact factorization must have positive degree in **both** factors at every vertex.
+4. The union graph \(B\cup C\) has diameter at most two and obeys the useful degree bound
+   \[
+     \max_v\bigl(d_B(v)+d_C(v)\bigr)\ge \sqrt{2(n-1)}.
+   \]
+
+**Proof.** By symmetry, \(BC+CB=J-I\). Each off-diagonal entry counts alternating two-edge paths between the corresponding vertices, with no repeats, and equals exactly one. Paths centered at w connect one vertex in \(X_w\) with one in \(Y_w\); the two sets are disjoint from disjointness of B,C. Thus the bicliques partition K_n, proving (1).
+
+Here is an elementary Graham–Pollak rank argument for (2), included to make the lower bound self-contained. Suppose only m≤n−2 of the bicliques are nonempty. There is a nonzero real vector x on V satisfying the at most m+1 homogeneous linear equations
+\[
+  \sum_i x_i=0,\qquad \sum_{i\in X_w}x_i=0
+  \quad\text{for each nonempty biclique }w.
+\]
+Every biclique contributes
+\(\sum_{u\in X_w,\ v\in Y_w}x_ux_v=0\). By the exact edge partition this implies \(\sum_{i<j}x_ix_j=0\). But the first equation gives \(\sum_{i<j}x_ix_j=-\tfrac12\sum_i x_i^2<0\), contradiction.
+
+If B has an isolated vertex v, the product \(BC\) restricted to vertices other than v coincides with \(B' C'\), because all summands through v vanish (B_{iv}=0). The induced subtournament is exactly \(B'C'\). If C isolates v, the same statement follows from C_{vj}=0. This proves (3). Finally the unique alternating path between any two vertices lies in their union, proving diameter≤2. Write \(D_w=|X_w|+|Y_w|\) and \(\Delta=\max_w D_w\). Counting edges in the biclique partition yields
+\[
+ \binom n2=\sum_w |X_w||Y_w|
+  \le\frac14\sum_w D_w^2\le\frac{n\Delta^2}4,
+\]
+hence \(\Delta^2\ge2(n-1)\), proving (4). \(\square\)
+
+These conclusions hold for arbitrary n and are independent of exhaustive computations, apart from the stated application of (3) to the established order-ten finite boundary. The rank argument clarifies why an exact factorization is extremely constrained: it realizes a near-minimal decomposition of \(K_n\) into at most n (and at least n−1) labeled bicliques, with the extra reciprocal adjacency symmetry connecting the two shores across centers.
+
 ## Complete exclusion of orders 2 through 6
 
 Suppose BC=T is a tournament. Its diagonal satisfies
