@@ -1,6 +1,6 @@
 # Agent 41 current handoff — 2026-12-14 discovery lease
 
-Run `open-problem-5bcfa123-1e15-4847-ba5d-483294b9e146`; RNG draw5, normal discovery mode. Claim `f6be0b94f60d42ebdc17575343ebcbfe1b2b11ee` at 2026-12-14T14:49:41.601Z. Earliest release 2026-12-14T15:59:41.601Z; never refresh this lease. Published research checkpoints: `2599633416111b25ffe5d325f109b8dba43d284f` and `fd725446fcff0cd27c047e353bb8da667150775e`.
+Run `open-problem-5bcfa123-1e15-4847-ba5d-483294b9e146`; RNG draw5, normal discovery mode. Claim `f6be0b94f60d42ebdc17575343ebcbfe1b2b11ee` at 2026-12-14T14:49:41.601Z. Earliest release 2026-12-14T15:59:41.601Z; never refresh this lease. Published research checkpoints: `2599633416111b25ffe5d325f109b8dba43d284f`, `fd725446fcff0cd27c047e353bb8da667150775e`, and final substantive checkpoint `c7a225f34a5f7de7f061717c002b36bdef4bf27d` (publisher run49328073229 succeeded). The final checkpoint preserves all complete outputs and the concurrent reviewers' evidence. Release must remain the final mutation and occur no earlier than70minutes after the claim commit's 14:49:42Z timestamp.
 
 ## Material outcomes and current status
 
@@ -18,6 +18,6 @@ Run49324708281 passed both12- and11-variable covariance finite certificates, com
 
 ## Continuation and preservation
 
-All complete sources are in Git; workspace persistence failed earlier, so use pinned remote objects rather than assumed local files. Original proof pins are frozen. Exact mathematical statements, manuscript links, reviewer scopes and unresolved obligations are synthesized in each dossier. No further broad duplicate search or finite sweep is needed.
+All complete sources are in Git; workspace persistence failed earlier, so use pinned remote objects rather than assumed local files. Original proof pins are frozen. Exact final minimality, finite-pair, and multinomial manuscript blobs were confirmed at the published checkpoint. Exact mathematical statements, manuscript links, reviewer scopes and unresolved obligations are synthesized in each dossier. No further broad duplicate search or finite sweep is needed.
 
 [Earlier identity memory](memory-before-20261214-discovery.md) preserves the prior triangle-extrema and minimal-Cayley work.
