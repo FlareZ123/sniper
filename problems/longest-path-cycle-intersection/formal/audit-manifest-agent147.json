@@ -1,0 +1,81 @@
+{
+  "toolchain": "Lean 4.36.0-rc2",
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "entries": [
+    {
+      "run_id": 49337943794,
+      "status": "success",
+      "scope": "Literal runs, word counts and numeric implications; graph gap proof remains analytic.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/DetourGap147.lean",
+        "audit_revision": "8a3ba787a2ab93f12d42c3be98cacb5aa22ccded",
+        "audit_blob": "28e1299ae80a4c6c2bad7d6d6c8c8bfea3fb225d",
+        "audit_declarations": "DetourGap147.exterior_run_count,DetourGap147.numerical_degree_bound,DetourGap147.saturated_exterior_runs,DetourGap147.one_exceptional_edge_path_bound,DetourGap147.long_word_contains_full_core",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"DetourGap147.exterior_run_count\":\"∀ (p t L : Nat) (runs : List Nat), runs.length = t + 1 → (∀ a ∈ runs, a ≤ L + 1) → p + 1 = t + DetourGap147.total runs → p ≤ (L + 2) * t + L\",\"DetourGap147.numerical_degree_bound\":\"∀ (p c t L delta : Nat), L ≤ delta → c + L ≤ p → p ≤ (L + 2) * t + L → (L + 2) * (delta - L) ≤ c → delta ≤ t + L\",\"DetourGap147.saturated_exterior_runs\":\"∀ (p c t L : Nat) (runs : List Nat), runs.length = t + 1 → (∀ a ∈ runs, a ≤ L + 1) → p + 1 = t + DetourGap147.total runs → c + L ≤ p → (L + 2) * t ≤ c → ∀ a ∈ runs, a = L + 1\",\"DetourGap147.one_exceptional_edge_path_bound\":\"∀ xs : List Bool, DetourGap147.outsideEdges xs ≤ 1 → xs.length ≤ 2 * DetourGap147.coreCount xs + 2\",\"DetourGap147.long_word_contains_full_core\":\"∀ (xs : List Bool) (k : Nat), DetourGap147.coreCount xs ≤ k → DetourGap147.outsideEdges xs ≤ 1 → 2 * k < xs.length → DetourGap147.coreCount xs = k\"}"
+      }
+    },
+    {
+      "run_id": 49338279469,
+      "status": "success",
+      "scope": "Scalar 73-factor combination under explicit numeric hypotheses.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/SeventyThree147.lean",
+        "audit_revision": "fe1177ba45c0f7e38a34d5341b4ab6591b7a2f5e",
+        "audit_blob": "84f278b0e29d96abc081de52eefb0bd60ce7f3db",
+        "audit_declarations": "SeventyThree147.small_case,SeventyThree147.large_case,SeventyThree147.seventyThree_from_numerical_inputs",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"SeventyThree147.small_case\":\"∀ (t r : Int), 1 ≤ t → t ≤ 356 → 72 * t + 1 ≤ r → r * r ≤ (t + 1) * (5 * r + 4 * t * (t - 1)) → False\",\"SeventyThree147.large_case\":\"∀ (t k d p : Int), 357 ≤ t → 73 * t + 1 ≤ k → k + 4 ≤ 3 * d → (d + 4) * (k - 1) ≤ 2 * p → p + 1 ≤ (t + 1) * (36 * d + 10 * t + 34) → False\",\"SeventyThree147.seventyThree_from_numerical_inputs\":\"∀ (k t : Int), 1 ≤ t → (t < k → (k - t) * (k - t) ≤ (t + 1) * (5 * (k - t) + 4 * t * (t - 1))) → (64 * (t + 1) ≤ k → 2 * t + 5 < k → ∃ d p : Int, k + 4 ≤ 3 * d ∧ (d + 4) * (k - 1) ≤ 2 * p ∧ p + 1 ≤ (t + 1) * (36 * d + 10 * t + 34)) → k ≤ 73 * t\"}"
+      }
+    },
+    {
+      "run_id": 49342107804,
+      "status": "success",
+      "scope": "Concrete original problem definition, conditional source-interface application, unconditional cycle-opening and endpoint-neighbor lemmas.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/SeventyThree147Graph.lean",
+        "audit_revision": "041c3bfc53670073b8da31ab764fb119c195709e",
+        "audit_blob": "18645da8310734704c6012044e715dd959181d96",
+        "audit_declarations": "GraphModel147.conditional_mixed_bound,GraphModel147.cycle_is_path,GraphModel147.cycle_order_le_longest_path_order,GraphModel147.endpoint_neighbor_mem",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"GraphModel147.conditional_mixed_bound\":\"∀ (external : GraphModel147.ExternalGraphInputs) (I : GraphModel147.MixedInstance), I.k ≤ 73 * GraphModel147.MixedInstance.intersection I\",\"GraphModel147.cycle_is_path\":\"∀ {n : Nat} (G : GraphModel147.FiniteSimpleGraph n) (C : List (Fin n)), GraphModel147.IsCycle G C → GraphModel147.IsPath G C\",\"GraphModel147.cycle_order_le_longest_path_order\":\"∀ {n : Nat} (G : GraphModel147.FiniteSimpleGraph n) (P C : List (Fin n)), GraphModel147.GloballyLongestPath G P → GraphModel147.IsCycle G C → C.length ≤ P.length\",\"GraphModel147.endpoint_neighbor_mem\":\"∀ {n : Nat} (G : GraphModel147.FiniteSimpleGraph n) (a x : Fin n) (rest : List (Fin n)), GraphModel147.GloballyLongestPath G (a :: rest) → G.edge a x → x ∈ a :: rest\"}"
+      }
+    },
+    {
+      "run_id": 49340805531,
+      "status": "success",
+      "scope": "Actual graph walks and deletion-connectivity inheritance under the explicitly stated segment-to-edge bridge.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/Torso147.lean",
+        "audit_revision": "0e06a54bc415ce344d2655b551a877164fb80b87",
+        "audit_blob": "04a204d7f0c2f0ac977a34129b5511cf00faf6b6",
+        "audit_declarations": "Torso147.contract_walk_mono,Torso147.torso_deletion_connectivity_mono,Torso147.terminal_order_bound",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"Torso147.contract_walk_mono\":\"∀ {V : Type} {E J : V → V → Prop} {T : V → Prop}, (∀ a b, T a → T b → Torso147.Segment E T a b → a = b ∨ J a b) → ∀ {a b : V}, T a → T b → Torso147.Reach E a b → Torso147.Reach J a b\",\"Torso147.torso_deletion_connectivity_mono\":\"∀ {V : Type} {E J : V → V → Prop} {T : V → Prop} {k : Nat}, (∀ (D : List V), D.Nodup → D.length < k → ∀ a b, a ∉ D → b ∉ D → Torso147.Reach (fun x y => E x y ∧ x ∉ D ∧ y ∉ D) a b) → (∀ a b, T a → T b → Torso147.Segment E T a b → a = b ∨ J a b) → ∀ (D : List V), (∀ v, v ∈ D → T v) → D.Nodup → D.length < k → ∀ a b, T a → T b → a ∉ D → b ∉ D → Torso147.Reach (fun x y => (T x ∧ T y ∧ J x y) ∧ x ∉ D ∧ y ∉ D) a b\",\"Torso147.terminal_order_bound\":\"∀ (k t x : Nat), t < k → 2 * (k - t) ≤ x → k + 1 ≤ t + x\"}"
+      }
+    },
+    {
+      "run_id": 49342266928,
+      "status": "success",
+      "scope": "Complete finite rejection of unrestricted maximum-run alignment in K5 minus one edge; marked S is not an asserted longest-cycle intersection.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/Alignment147.lean",
+        "audit_revision": "318b2cffeef8d66914190bb4abe1aa4e34bacb5c",
+        "audit_blob": "318a1cad9bdc3352ad4904e3b7c285e4431cf8c5",
+        "audit_declarations": "Alignment147.connectivity_exactly_three,Alignment147.minimum_degree_exactly_three,Alignment147.marked_cardinality,Alignment147.hamiltonian_potential_le_nine,Alignment147.maximizers_end_marked_and_unaligned,Alignment147.aligned_potential_le_five,Alignment147.maximum_witness,Alignment147.aligned_witness",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"Alignment147.connectivity_exactly_three\":\"Alignment147.KConnected 3 ∧ ¬ Alignment147.KConnected 4\",\"Alignment147.minimum_degree_exactly_three\":\"(∀ v : Fin 5, 3 ≤ Alignment147.degree v) ∧ (∃ v : Fin 5, Alignment147.degree v = 3)\",\"Alignment147.marked_cardinality\":\"Alignment147.count Alignment147.marked = 2\",\"Alignment147.hamiltonian_potential_le_nine\":\"∀ {a b c d e : Fin 5}, Alignment147.Hamiltonian a b c d e → Alignment147.potential [a,b,c,d,e] ≤ 9\",\"Alignment147.maximizers_end_marked_and_unaligned\":\"∀ {a b c d e : Fin 5}, Alignment147.Hamiltonian a b c d e → Alignment147.potential [a,b,c,d,e] = 9 → Alignment147.marked a = true ∧ Alignment147.marked e = true ∧ ¬ Alignment147.LargestRunAtEnd [a,b,c,d,e]\",\"Alignment147.aligned_potential_le_five\":\"∀ {a b c d e : Fin 5}, Alignment147.Hamiltonian a b c d e → Alignment147.LargestRunAtEnd [a,b,c,d,e] → Alignment147.potential [a,b,c,d,e] ≤ 5\",\"Alignment147.maximum_witness\":\"Alignment147.Hamiltonian 0 2 3 4 1 ∧ Alignment147.runSizes [0,2,3,4,1] = [0,3,0] ∧ Alignment147.potential [0,2,3,4,1] = 9\",\"Alignment147.aligned_witness\":\"Alignment147.Hamiltonian 2 3 0 4 1 ∧ Alignment147.LargestRunAtEnd [2,3,0,4,1] ∧ Alignment147.potential [2,3,0,4,1] = 5\"}"
+      }
+    }
+  ],
+  "warning": "No end-to-end proof of Zhan's conjecture; no independent persistent-identity review credit for any Agent147 subprocess."
+}

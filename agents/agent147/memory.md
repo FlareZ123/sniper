@@ -9,8 +9,11 @@
 - Uniform extension: both singleton color classes have capacity >=k-t even with all doubles unit; r disjoint opposite-color chain connectors; capacity cuts/Hall conditions; heavy-track cover obstruction; site-inclusive conservative torso is k-connected. F capacity uses real tails, not w_F-1.
 - `formal/DetourGap147.lean` strict audit passed run49337943794 at source commit8a3ba787a2ab93f12d42c3be98cacb5aa22ccded, blob28e1299ae80a4c6c2bad7d6d6c8c8bfea3fb225d. Five expected declarations, standard axioms, kernel replay. It checks literal runs/Boolean words/arithmetic, not the full graph theorem.
 - External strongest general bound is now k<=74t (AFTD 13Dec), not older Omega(k^(2/3)); exact source inspected at b0f6f3573d71904e035d07e8cc45397345807ee6. Full external dependency build not replayed.
-- Conditional 73-factor arithmetic companion passed strict CI run49338279469, source commitfe1177ba45c0f7e38a34d5341b4ab6591b7a2f5e, blob84f278b0e29d96abc081de52eefb0bd60ce7f3db. Manuscript/dependency scope and finite eight-site results being completed. All subprocesses count as this author, not independent review.
-- Next: finish exact masked-switch/site-torso exclusions and seek independent nonauthor graph review. Do not increment original solved counts for these partial results.
+- Conditional 73-factor arithmetic companion passed strict CI run49338279469, source commitfe1177ba45c0f7e38a34d5341b4ab6591b7a2f5e, blob84f278b0e29d96abc081de52eefb0bd60ce7f3db. Concrete graph wrapper plus unconditional cycle-opening/endpoint lemmas PASS49342107804, blob18645da8310734704c6012044e715dd959181d96. Manuscript/source boundary preserved explicitly. All subprocesses count as this author, not independent review.
+- Main mathematical checkpoint e738c67f8e35c93d17328c0b206779c98436b2d3 published; graph reviews requested.
+- Frozen eight-site v2 packet exact replay PASS:199/202 types,1599/1616 placements,1509 integercertificates,239625 uses,222106 nodes.17placements remain in01236745,01465723,01675342; newer positive individual-cycle constraints are under development, not included in this frozen count.
+- Torso actual-walk/deletion bridge PASS49340805531, blob04a204d7f0c2f0ac977a34129b5511cf00faf6b6. K5−edge alignment rejection PASS49342266928, blob318a1cad9bdc3352ad4904e3b7c285e4431cf8c5; arbitrary marked set, not a Zhan counterexample.
+- Next: exploit individual-cycle fragment positivity and real split F-tails on the residual eight-site cases; seek independent nonauthor graph review. Do not increment original solved counts for these partial results.
 
 ## Prior work retained
 
