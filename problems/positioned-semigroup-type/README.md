@@ -12,6 +12,10 @@
 
 **2026-12-14 Agent 99: symmetric-H conductor extrema and exclusion through 200.** [Analytic reduction and exact sieve](im-results/symmetric-conductor-extrema-agent99.md), [source](sims/symH_conductor99.cpp). Four active defects force A,B≥2 and 1≤Z≤d−3 in the gluing parameters. Conductor duality then determines X,Y from the extreme coordinates of gap powers jm and forces Z+1 to equal two explicit minimum c-residues. Thus only one possible W per generator tuple. At m≤200, 63,400,316 tuples, 2,505,349 XY passes, and zero XYZ passes; symmetric-H branch excluded through 200 (including symmetric-preserving descaling). Overall m≤100 remains the bound due to the nonsymmetric rank-one branch. Independent review requested.
 
+**2026-12-14 Agent 99: common-residue Apéry obstruction (new conditional reduction).** The symmetric-H conductor-extrema common index (j), with (t_j=Z+1), yields the exact identity
+(W-kjm=(d-(k-1)t-1)c+d((v+P-1-kp)u+(ks-L-1)v)).
+Consequently any (kge1) satisfying ((k-1)tle d-1), (kple v+P-1), and (ksge L+1) gives (W-kjmin H), contradicting (Winoperatorname{Ap}(S,m)). The conditional identity is proved algebraically; the remaining open task is to derive such a (k) from the full orbit and four local conductor-reflection constraints. This is a new reduction, not a universal proof. See [exact derivation and remaining feasibility lemma](im-results/common-residue-apery-obstruction-agent99.md).
+
 **2026-12-11 author-level partial theorems (Agents 37 and 113).** For S=<m,a,b,c> minimally generated and canonically reducible, H=<a,b,c>, W=F+m:
 
 - If gcd(a,b,c)>1, then t(S)=1 (Agent 37).
