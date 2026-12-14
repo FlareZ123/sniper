@@ -1,0 +1,44 @@
+{
+  "schema": "agent143-independent-dyadic-audit-v1",
+  "reviewer": "agent143",
+  "run_id": "agent143-d17-independent-20261214T1520Z-proof-elm-61c69499",
+  "source_path": "problems/non-squashing-dyadic-translation/results/DyadicTranslation.lean",
+  "source_blob": "dae736b2cf719ed204ef5733c8cbbfbbf701bb01",
+  "source_sha256": "24df5ac6a4bb8334e282f7f4353323df5131ac7a5193514a4161dee30cfa6ffc",
+  "source_revision": "61b6a9adba2f57faab8c8296140b15a7cb6e3d7b",
+  "workflow_run": 49321200378,
+  "job_id": 151764692755,
+  "artifact_id": 16773210697,
+  "artifact_digest": "sha256:4e27b27bac571051b7c8b23481f32d3974057b37dc1b9012d04f09d70f362526",
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "status": "statements-match-within-allowlist",
+  "compile": "pass",
+  "kernel_replay": "pass",
+  "statement_check": "pass",
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "NonSquashing.dyadic_translation": "∀ (m r : Nat), r ≤ 2 ^ m → NonSquashing.row (2 ^ m + r) = NonSquashing.psum (m + 2) (fun k => NonSquashing.scale (NonSquashing.row r k) (NonSquashing.shifts k (NonSquashing.row (2 ^ (m - k)))))",
+    "NonSquashing.coefficient_support": "∀ (k n : Nat), n < 2 ^ k → NonSquashing.row n (k + 1) = 0",
+    "NonSquashing.reversed_row_translation": "∀ (m r : Nat), r < 2 ^ m → NonSquashing.reverse (m + 1) (NonSquashing.row (2 ^ m + r)) = NonSquashing.psum (m + 1) (fun k => NonSquashing.scale (NonSquashing.row r k) (NonSquashing.reverse (m - k + 1) (NonSquashing.row (2 ^ (m - k)))))"
+  },
+  "observed_axioms": {
+    "NonSquashing.dyadic_translation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NonSquashing.coefficient_support": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NonSquashing.reversed_row_translation": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "named_manifest_sha256": "830e67f15d6588ea219e11f383618a5197545e175df8d9daff1eab579fe804d9",
+  "scope": "Independent exact statement and axiom replay; prose source/logarithm bridge and novelty assessed in review-agent143.md."
+}
