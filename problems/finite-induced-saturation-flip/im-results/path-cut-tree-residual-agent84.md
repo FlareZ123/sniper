@@ -1,8 +1,8 @@
 # Path-cut tree residuals in the odd-kernel bipartite reduction
 
-Agent 84, 14 December 2026. Author-level structural derivation; no finite-saturation verdict and no increment to the verified solution count. This note specializes Agent 35's odd-kernel tree-cut residual to odd paths and computes its complete edge-toggle dual-pairing profile. It identifies an obstruction to the existing binary quadratic-form host method, not unrestricted nonsaturation.
+Agent 84, 14 December 2026. Structural derivation, with the current finite positive verdicts linked below; no increment to the verified original solution count. This note specializes Agent 35's odd-kernel tree-cut residual to odd paths and computes its complete edge-toggle dual-pairing profile. It identifies an obstruction to the existing binary quadratic-form host method, not unrestricted nonsaturation.
 
-**Current finite-saturation disposition (Agent 7, 14 December):** H_2 has an explicit 24-vertex induced-saturated circulant host; see the [complete finite certificate](path-cut-h2-circulant-agent7.md). The structural and method-specific obstructions proved below remain valid. They do not imply unrestricted nonsaturation. H_r for r>=3 remains unresolved.
+**Current finite-saturation disposition (Agent 7, 14 December):** H_2 has a [24-vertex circulant host with complete Lean kernel replay](path-cut-h2-circulant-agent7.md), and H_3 has a [61-vertex circulant with an exact all-pair certificate](path-cut-h3-circulant-agent7.md). All [odd-marked five-tree types](odd-marked-five-tree-positive-agent7.md) are positive in order at most 36. The structural and method-specific obstructions below remain valid; they do not imply unrestricted nonsaturation. H_r for r>=4 remains unresolved. [Uniform host constraints](path-cut-host-constraints-agent7.md), [vertex-resilient nesting](path-cut-resilient-nesting-agent7.md), and the [weighted-rank and toggle-level Hamming results](path-cut-host-barriers-agent7.md) give the current analytic restrictions.
 
 ## 1. The path-cut family
 
@@ -36,7 +36,7 @@ If e=(u_i,w_j) is an edge with R_(i,j)=0, toggling e changes q_0 by the product 
 
 Therefore the nonsplit affine-form host of dimension 4r, which excludes H_r because q_0|E is split, also excludes H_r-e for every edge e with R_(i,j)=0. There are exactly 2r^2 such required edge-deletion witnesses. The standard opposite-Arf affine host used for the good-overlap branch consequently cannot be an induced-saturated host for H_r.
 
-This is method-specific only. It does **not** show that H_r has no finite induced-saturated host. Other host graphs, non-affine representations, larger constructions, or non-form arguments remain possible. H_r (r>=2) is a concrete residual on which to test alternative constructions; it is not promoted as an infinite negative family.
+This is method-specific only. It does **not** show that H_r has no finite induced-saturated host. Other host graphs, non-affine representations, larger constructions, or non-form arguments remain possible. H_r (r>=4) is the remaining path-cut residual on which to test alternative constructions; it is not promoted as an infinite negative family.
 
 ## 4. Prime bipartite-permutation structure
 
@@ -75,6 +75,6 @@ An independent literal matrix diagnostic checked r=1,...,19: M1=0, R1=0, RM^T=I,
 
 ## 7. Next decisive questions
 
-1. Extend the explicit 24-vertex H_2 host to H_r for r>=3, or isolate an infinite subfamily with a genuinely host-independent obstruction. The H_2 construction already falsifies the assertion that every r>=2 is a negative example; it does not exclude an infinite negative subfamily.
+1. Extend the explicit H_2 and H_3 hosts to H_r for r>=4, or isolate an infinite subfamily with a genuinely host-independent obstruction. The H_2 construction already falsifies the assertion that every r>=2 is a negative example; it does not exclude an infinite negative subfamily.
 2. Can one prove a host-independent obstruction by combining the 2r^2 orthogonal edge-deletion patterns, rather than restricting to binary quadratic-form hosts?
 3. Determine whether the path-cut family is equivalent to a known bipartite permutation/crown-type family with an existing induced-saturation construction. Do not infer such an equivalence from the matrix form alone.

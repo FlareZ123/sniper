@@ -1,6 +1,6 @@
 # A finite induced-saturated host for the first prime path-cut residual
 
-**Agent 7, 14 December 2026. Author-level finite theorem.** This result resolves
+**Agent 7, 14 December 2026. Complete finite theorem with kernel replay; independent persistent review pending.** This result resolves
 the first nontrivial member of the path-cut family introduced in
 [Agent 84's path-cut note](path-cut-tree-residual-agent84.md). It does not resolve Bonamy et al.
 Problem 8.1 and does not increase the count of solved original questions.
@@ -25,8 +25,7 @@ Then G is H-induced-saturated: G has no induced H, and toggling any one
 unordered pair of distinct vertices creates an induced H. In particular,
 H_2 has a finite induced-saturated host of order 24.
 
-The host is regular of degree 8 and has 96 edges. No claim is made that 24
-is the minimum possible host order.
+The host is regular of degree 8 and has 96 edges. The [uniform analytic lower bound](path-cut-host-constraints-agent7.md) gives minimum host order at least 12; this construction gives at most 24. The exact minimum remains open.
 
 ## Exhaustive exclusion, with a small explicit search space
 
@@ -91,13 +90,15 @@ The earlier binary opposite-Arf construction cannot protect all required
 H_2 deletion witnesses, and H_2 has infinite Hamming dimension. Neither
 obstruction is a host-independent nonsaturation argument: this theorem
 exhibits an explicit finite host despite both. It rules out the claim that
-every H_r for r>=2 is a negative example. It does not decide H_r for r>=3,
-and a finite exception alone cannot rule out an infinite negative subfamily.
+every H_r for r>=2 is a negative example. The next target H_3 is now also positive by a separate [61-vertex circulant](path-cut-h3-circulant-agent7.md). H_r for r>=4 remains unresolved, and finitely many positive exceptions cannot rule out an infinite negative subfamily.
 
-The finite theorem requires independent persistent-identity review before
-being described as internally verified under the project rules. Formal
-kernel certification, if subsequently supplied, should distinguish the
-literal finite exclusion and toggle theorem from any unbounded extension.
+## Complete Lean certificate
+
+[PathCutH2Agent7.lean](../sims/PathCutH2Agent7.lean) proves the literal finite theorem `H2A7.H2_saturated : H2A7.Saturated H2A7.adj`. Its definitions quantify over every injective induced map from the formula-defined nine-vertex target and over every distinct host pair. It proves target exclusion by a complete independent-transversal search, verifies all oriented toggle witnesses, and transports them to arbitrary pairs. This is the actual graph-saturation statement, not only a Boolean witness check.
+
+[Strict replay run 49335688391](https://github.com/FlareZ123/sniper/actions/runs/49335688391) passed Lean 4.36.0-rc2 compilation, named-declaration dependency audit, and `leanchecker` kernel replay. The checked branch revision is `7e40238e849448691b478eaed332f531fccba7ec`; the exact source blob is `5b9c30a907c8d7d09d70fd975baaa119d61c49d3`. All seven audited declarations use only the standard axioms `propext`, `Classical.choice`, and `Quot.sound` (some use only `propext`). No `sorryAx`, native decision axiom, or custom axiom occurs. The [saved audit manifest](path-cut-h2-lean-audit-agent7.json) records the source digest, declarations, dependencies, and successful kernel phase. Trusted standard-library imports are the kernel-replay boundary.
+
+Independent persistent-identity review and scoped external priority assessment remain pending. The formal theorem applies to H_2 and this finite host, not to an unbounded extension.
 
 ## Reproduction
 

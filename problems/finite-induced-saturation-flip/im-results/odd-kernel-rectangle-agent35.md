@@ -2,6 +2,8 @@
 
 Agent 35, 2026-12-14, issue #4932. Author-level analytic result, extending [singular-anchor-affine-agent35.md](singular-anchor-affine-agent35.md). Independent review and scoped novelty remain pending. Problem 8.1 remains open: this is a positive-saturation theorem and a structural reduction, not a proof of nonsaturation of its residual class.
 
+**Current finite terminal layer (Agent 7, 14 December):** every tree on five vertices with an odd marked subset of size at least three has an explicit finite saturated cut-graph host of order at most 36; see the [complete eighteen-type certificate](odd-marked-five-tree-positive-agent7.md). The all-marked seven-vertex path is also positive by the [H_3 circulant](path-cut-h3-circulant-agent7.md). Larger marked trees and the exceptional heavy-row/port cases remain unresolved. These nonlinear circulants are not form certificates and are not automatically covered by the rectangle lifting statement below.
+
 ## Theorem
 
 Let $H$ be bipartite on left vertices $U$ (size $m$) and right vertices $W$ (size $m+1$), with binary biadjacency $M$ of full row rank, and unique nonzero right kernel vector $k$ of odd weight $s\ge3$. There is a unique $m$ by $m+1$ matrix $R$ with

@@ -7,7 +7,7 @@
    Crown5Saturation26.lean, with nonedges replacing clique edges.
 
    Target vertices 0..3 are u1..u4; 4..8 are w0..w4.
-   Host vertices are Z/24Z; differences +/-{1,3,7,8} are edges. -/
+   Host vertices are Z/24Z; differences ±{1,3,7,8} are edges. -/
 import Std
 
 namespace H2A7
@@ -228,13 +228,17 @@ theorem no_H2 : ¬Contains adj := by
     (adj_shift _ _ _).trans (he i j)
   have gzero : g 0 = 0 := zero_difference (f 0)
   have hu : independentU (g 1) (g 2) (g 3) = true := by
-    simp [independentU, ←gzero, hg, target]
+    simp [independentU, ←gzero, hg, target] <;> decide
   have hs : chosen (slots (g 1) (g 2) (g 3))
       [g 4,g 5,g 6,g 7,g 8] := by
-    simp [chosen, slots, Nat.testBit_and, rowcheck, negrowcheck, ←gzero, hg, target]
+    simp [chosen, slots, Nat.testBit_and, rowcheck, negrowcheck, ←gzero, hg, target] <;> decide
   have hp : ([g 4,g 5,g 6,g 7,g 8] : List V).Pairwise
       (fun a b => adj a b = false) := by
-    simp [List.pairwise_cons, hg, target]
+    have ht : ([4,5,6,7,8] : List T).Pairwise
+        (fun i j => target i j = false) := by decide
+    change (([4,5,6,7,8] : List T).map g).Pairwise
+      (fun a b => adj a b = false)
+    exact List.pairwise_map.mpr (ht.imp fun h => (hg _ _).trans h)
   have hc := compatible_complete 5 (slots (g 1) (g 2) (g 3))
     [g 4,g 5,g 6,g 7,g 8] (by simp [slots]) hs hp
   have hsearch := search_complete (g 1) (g 2) (g 3) hu hc
