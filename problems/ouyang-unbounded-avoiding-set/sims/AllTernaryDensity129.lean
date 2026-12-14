@@ -419,8 +419,11 @@ theorem prefixSurplus_eq_counts (A D : Nat → Bool) (n : Nat) :
   induction n with
   | zero => simp [prefixSurplus, countTrue]
   | succ n ih =>
+    change prefixSurplus A D n + weight (A n) (D n) =
+      (countTrue A (n + 1) : Int) + (countTrue D (n + 1) : Int) - ((n + 1 : Nat) : Int)
+    rw [ih]
     cases hA : A n <;> cases hD : D n <;>
-      simp [prefixSurplus, countTrue, weight, hA, hD, ih] <;> omega
+      simp [countTrue, weight, hA, hD] <;> omega
 
 /-- A positive prefix score retains an actual last center and its hole-free suffix.
 A second center in that suffix would contradict the universal clean-gap theorem. -/
@@ -442,19 +445,15 @@ theorem window_prefix_invariant (A D : Nat → Bool) (r : Nat)
     cases hA : A n <;> cases hD : D n
     · rcases hi with hs | ⟨hs, j, hj, hjA, hjD, hcov⟩
       · left
-        simp only [prefixSurplus, weight, hA, hD]
-        omega
+        simp [prefixSurplus, weight, hA, hD] <;> omega
       · left
-        simp only [prefixSurplus, weight, hA, hD]
-        omega
+        simp [prefixSurplus, weight, hA, hD] <;> omega
     · rcases hi with hs | ⟨hs, j, hj, hjA, hjD, hcov⟩
       · left
-        simp only [prefixSurplus, weight, hA, hD]
-        omega
+        simp [prefixSurplus, weight, hA, hD] <;> omega
       · right
         refine ⟨?_, j, by omega, hjA, hjD, ?_⟩
-        · simp only [prefixSurplus, weight, hA, hD]
-          omega
+        · simp [prefixSurplus, weight, hA, hD] <;> omega
         · intro k hjk hkn
           by_cases hkn0 : k < n
           · exact hcov k hjk hkn0
@@ -463,12 +462,10 @@ theorem window_prefix_invariant (A D : Nat → Bool) (r : Nat)
             exact Or.inr hD
     · rcases hi with hs | ⟨hs, j, hj, hjA, hjD, hcov⟩
       · left
-        simp only [prefixSurplus, weight, hA, hD]
-        omega
+        simp [prefixSurplus, weight, hA, hD] <;> omega
       · right
         refine ⟨?_, j, by omega, hjA, hjD, ?_⟩
-        · simp only [prefixSurplus, weight, hA, hD]
-          omega
+        · simp [prefixSurplus, weight, hA, hD] <;> omega
         · intro k hjk hkn
           by_cases hkn0 : k < n
           · exact hcov k hjk hkn0
@@ -478,8 +475,7 @@ theorem window_prefix_invariant (A D : Nat → Bool) (r : Nat)
     · rcases hi with hs | ⟨hs, j, hj, hjA, hjD, hcov⟩
       · right
         refine ⟨?_, n, by omega, hA, hD, ?_⟩
-        · simp only [prefixSurplus, weight, hA, hD]
-          omega
+        · simp [prefixSurplus, weight, hA, hD] <;> omega
         · intro k hnk hkn
           have hk : k = n := by omega
           subst k
@@ -775,8 +771,10 @@ theorem surplus_eq_occupancy {α : Type} (xs : List α) (A D : α → Bool) :
   induction xs with
   | nil => rfl
   | cons x xs ih =>
+    simp only [List.map_cons, isum]
+    rw [ih]
     cases hA : A x <;> cases hD : D x <;>
-      simp [isum, weight, hA, hD, ih] <;> omega
+      simp [weight, hA, hD] <;> omega
 
 /-- The final density statement in literal finite-list occupancy cardinalities. -/
 theorem density_occupancy {α : Type} (xs : List α) (T : α → α)
