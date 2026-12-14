@@ -11,7 +11,8 @@ margins, and conversion of cumulative growth into coefficient growth.
 The parking model, primitive-return probability bounds, moment/entropy
 estimates, logarithm estimates and their monotonicity remain analytic in the
 manuscript.  No universal unimodality or complete parking theorem is claimed
-by this file.  Ordinary `decide` checks the finite rational calculations.
+by this file.  `decide +kernel` checks the finite rational calculations by
+trusted kernel reduction, unfolding the irreducible rational operations.
 -/
 
 namespace PrimitiveReturnThresholds120
@@ -54,23 +55,23 @@ def endpointMargin1 : Rat := drift1 * 54236 - constant1 - 8 * (347 / 500)
 def endpointMargin2 : Rat := drift2 * 187233 - constant2 - 9 * (347 / 500)
 
 theorem drift_row1 : drift1 = 1 / 1750 ∧ 0 < drift1 := by
-  decide
+  decide +kernel
 
 theorem drift_row2 : drift2 = 57 / 69500 ∧ 0 < drift2 := by
-  decide
+  decide +kernel
 
 theorem constants_at_least_half : (1 / 2 : Rat) ≤ constant1 ∧
     (1 / 2 : Rat) ≤ constant2 := by
-  decide
+  decide +kernel
 
 theorem endpoints_below_powers : 54236 < 2 ^ 16 ∧ 187233 < 2 ^ 18 := by
   decide
 
 theorem endpoint_margin_row1 : endpointMargin1 = 2247 / 125 ∧ 0 < endpointMargin1 := by
-  decide
+  decide +kernel
 
 theorem endpoint_margin_row2 : endpointMargin2 = 69899 / 500 ∧ 0 < endpointMargin2 := by
-  decide
+  decide +kernel
 
 /-- Exact conversion for nonnegative integer cumulative coefficients. -/
 theorem coefficient_difference_growth (F Fnext a : Nat)
