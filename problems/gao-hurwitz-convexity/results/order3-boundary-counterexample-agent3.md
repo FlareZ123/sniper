@@ -109,7 +109,7 @@ F_N''(0)=F_3''(0)-\sum_{n=3}^{N-1}(\log n)^2
 \]
 The sum is empty at N=3, and strictly positive for N≥4. Continuity of each \(F_N''\) supplies an actual interior interval \((0,\epsilon_N)\) with negative second derivative. No additional analytical bounds are needed beyond the q=3 theorem.
 
-Among **positive integer** parameters, the only smaller possibilities are N=1 and N=2, with \(F_2(s)=F_1(s)-1\) and therefore \(F_2''=F_1''\). If the published source's q=1 strict convexity Theorem 1 is accepted independently, this shows N=3 is the smallest positive integer counterexample; **this last minimality implication is conditional on the separate q=1 convexity theorem** and is not required for the proven all-N≥3 counterexamples. No assertion about real q in (2,3) or optimal real threshold is made.
+Among **positive integer** parameters, the only smaller possibilities are N=1 and N=2, with \(F_2(s)=F_1(s)-1\) and therefore \(F_2''=F_1''\). The [independent self-contained Bernoulli B3 argument](integer-parameter-convexity-agent3.md) now establishes **F_1''(s)=F_2''(s)>77/432 for every 0<s<1**, without relying on the published q=1 theorem. Therefore **N=3 is unconditionally the smallest positive integer parameter at which convexity fails**, and the exact classification is strict convexity iff N=1 or N=2. This stronger companion remains an Agent 3-authored theorem awaiting independent nonauthor reviews. No assertion about real q in (2,3) or optimal real threshold is made.
 
 ## Interpretation and reproducibility
 
