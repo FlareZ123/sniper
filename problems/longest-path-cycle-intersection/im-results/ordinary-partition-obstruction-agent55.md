@@ -35,6 +35,12 @@ Thus none of the three disjoint opposite-single pairs admits the required comple
 
 ## Mathematical meaning and limits
 
-This is the first explicit seven-site pattern found here where the *ordinary* partition (doubled pairs plus one singles part) does not supply the disjoint-track exchange. It explains why simply extending the small-site table by applying the same partition is insufficient. It does **not** show that Zhan's conjecture fails, nor that all possible multi-part exchange partitions fail: the small-site proof already uses more elaborate partitions in exceptional six-site orders. A general proof must find a richer partition or a different exchange.
+This is the first explicit seven-site pattern found here where the *ordinary* partition (doubled pairs plus one singles part) does not supply the disjoint-track exchange. It explains why simply extending the small-site table by applying the same partition is insufficient. It does **not** show that Zhan's conjecture fails, nor that all possible exchange mechanisms fail.
 
-No Lean certificate is claimed. The supplied Lean 4.36.0-rc2 runtime has no Mathlib package/search path (`import Mathlib` fails), so the transparent exhaustive checker is retained as computational evidence rather than misreported as kernel-checked mathematics.
+There is also a structural rigidity statement. The six singles form the alternating cycle
+[
+0\xrightarrow{R}6\xrightarrow{B}3\xrightarrow{R}2\xrightarrow{B}5\xrightarrow{R}4\xrightarrow{B}0.
+]
+A subset of these singles can be switched independently only if its red and blue incidences balance at every site. Since the alternating graph is one connected cycle, the six edge-selection bits must all be equal: the only balanced subsets are empty and full. This is kernel-checked in `formal/AlternatingSwitchAgent55.lean` by exhaustive evaluation of all 64 subsets; `#print axioms` reports only `propext` and `Quot.sound`. Thus the singles cannot be split into smaller independent switch-parts by any degree-preserving partition of this kind. Combined with the path-pair enumeration above, this rules out the entire ordinary independently-switchable partition scheme for this pattern.
+
+The supplied Lean runtime has no Mathlib package/search path (`import Mathlib` fails), but the local core-Lean finite certificate does not require Mathlib. The Hamilton-path decomposition check remains a separate transparent Python exhaustive checker, not a Lean theorem.
