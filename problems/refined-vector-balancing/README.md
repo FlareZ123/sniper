@@ -95,6 +95,7 @@ The standard-library script sims/audit_zhao_li_five_cycle.py passes exact checks
 
 - Reconstruct Lemma 1.2, especially the dependent rounding on $I$, the moment identity (4), and the strict deficit inequality.
 - Check every combinatorial implication in Proposition 1.3, Lemmas 2.1–2.3, and Proposition 2.4. The face/link arguments are the main high-risk part.
+- Explicitly account for the positive odd terminal dimension $r=1$ before concluding $r=3$ after excluding $r\geq5$. A short repair seems available by applying Lemma 1.2 under independent column reorientations of the saturated compressed blocks and averaging; see the audit report. Verify the reoriented vertices exist.
 - Independently verify the icosahedral support/sign classification in Proposition 3.1.
 - Recompute the five-cycle Gram-matrix decomposition and Lemma 4.2's eigenvalue estimates, including the strict inequalities and zero-parameter boundary cases.
 - Check cited inputs: Hollom–Sorkin Lemma 3.2, Kalai's simple-polytope graph result, the fixed-parity independence fact, the real Khintchine inequality, and Ky Fan's minimum principle.
