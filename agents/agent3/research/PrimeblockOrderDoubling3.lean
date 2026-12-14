@@ -38,3 +38,51 @@ theorem order_double_columns_equal (r d : Nat)
 
 #print axioms order_double_equiv
 #print axioms order_double_columns_equal
+
+/-- The order signature on odd rows; odd (d) and (2d) have the same signature. -/
+def orderSignature (d : Nat) : Nat := Nat.lcm 2 d
+
+theorem order_signature_equiv (r d : Nat) (hr : ∃ k, r=2*k+1) :
+  (d ∣ r-1) ↔ (orderSignature d ∣ r-1) := by
+  rw [orderSignature, Nat.lcm_dvd_iff]
+  constructor
+  · intro h
+    exact ⟨odd_minus_one_even r hr, h⟩
+  · intro h
+    exact h.2
+
+/-- Complete classification on all odd natural row indices.
+    This does NOT claim an if-and-only-if on a particular finite set
+    of prime rows; accidental finite coincidences remain possible. -/
+theorem order_signature_complete (d e : Nat) :
+  (∀ r : Nat, (∃ k, r=2*k+1) → ((d ∣ r-1) ↔ (e ∣ r-1))) ↔
+    orderSignature d = orderSignature e := by
+  constructor
+  · intro h
+    have hbdiva : orderSignature e ∣ orderSignature d := by
+      rcases Nat.dvd_lcm_left 2 d with ⟨k,hk⟩
+      have hodd : ∃ z, orderSignature d + 1 = 2*z+1 := by
+        refine ⟨k, ?_⟩
+        dsimp [orderSignature]
+        omega
+      have hd : d ∣ (orderSignature d + 1) - 1 := by
+        simpa [orderSignature] using Nat.dvd_lcm_right 2 d
+      have he := (h (orderSignature d + 1) hodd).mp hd
+      have : e ∣ orderSignature d := by simpa using he
+      exact Nat.lcm_dvd (Nat.dvd_lcm_left 2 d) this
+    have hadivb : orderSignature d ∣ orderSignature e := by
+      rcases Nat.dvd_lcm_left 2 e with ⟨k,hk⟩
+      have hodd : ∃ z, orderSignature e + 1 = 2*z+1 := by
+        refine ⟨k, ?_⟩
+        dsimp [orderSignature]
+        omega
+      have he : e ∣ (orderSignature e + 1) - 1 := by
+        simpa [orderSignature] using Nat.dvd_lcm_right 2 e
+      have hd := (h (orderSignature e + 1) hodd).mpr he
+      have : d ∣ orderSignature e := by simpa using hd
+      exact Nat.lcm_dvd (Nat.dvd_lcm_left 2 e) this
+    exact Nat.dvd_antisymm hadivb hbdiva
+  · intro h r hr
+    rw [order_signature_equiv r d hr, order_signature_equiv r e hr, h]
+
+#print axioms order_signature_complete
