@@ -41,8 +41,8 @@ provided U.n=H. This follows by averaging the coordinates of the two opposite co
 
 If a is the actual polygon base length, the exact strict endpoint-containment test and the necessary base extouch test are respectively
     a+2|eta|<B,
-    2|eta-k/(2T)|<=a.                          (3)
-For the second, the incircle tangent distances from the left/right triangle base endpoints are r/u,r/v with r=m/T. Their difference is -k/T, so the stationary contact on the base is eta-k/(2T) from its midpoint. Its inclusion in the polygon edge is the necessary one-sided rotational condition in A4's contact lemma. These tests are distinct from global optimality.
+    2|eta+k/(2T)|<=a.                          (3)
+For the second, the **opposite-excircle** contact distances from the left/right triangle base endpoints are r/v,r/u with r=m/T. Their difference is k/T, so the stationary contact on the base is eta+k/(2T) from its midpoint. The one-sided support rotation derivative about coordinate z is z/u-(B-z)/v, confirming this sign. Its inclusion in the polygon edge is the necessary one-sided rotational condition. These tests are distinct from global optimality. **Agent 94 correction:** the original frozen blob e9ccfb03612ce3701e1923794859158d36a8eb63 used the incircle sign; see [corrected contact and moderate-angle theorem](four-tie-moderate-angle-agent94.md). The cubic and mean-height equations are unchanged.
 
 At fixed delta, H decreases strictly throughout the admissible b interval. An explicit elasticity formula is
     -b H_b/H = [4mB+(2-B)Q]/[(2-B)(4m-Q)] > 0.  (4)
