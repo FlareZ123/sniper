@@ -15,7 +15,7 @@ theorem qsum_congr {α : Type} (as : List α) (f g : α → Rat)
 theorem qsum_add {α : Type} (as : List α) (f g : α → Rat) :
     qsum as (fun a => f a + g a) = qsum as f + qsum as g := by
   induction as with
-  | nil => simp [qsum]
+  | nil => simp only [qsum]; decide
   | cons a as ih => simp only [qsum, ih]; grind
 
 theorem qsum_mul_left {α : Type} (as : List α) (c : Rat) (f : α → Rat) :
@@ -27,7 +27,7 @@ theorem qsum_mul_left {α : Type} (as : List α) (c : Rat) (f : α → Rat) :
 theorem qsum_zero {α : Type} (as : List α) : qsum as (fun _ => 0) = 0 := by
   induction as with
   | nil => rfl
-  | cons a as ih => simp [qsum, ih]
+  | cons a as ih => simp only [qsum, ih, Rat.zero_add]
 
 theorem qsum_swap {α β : Type} (as : List α) (bs : List β)
     (f : α → β → Rat) :
@@ -56,7 +56,7 @@ theorem qsum_perm {α : Type} {as bs : List α} (h : as.Perm bs)
 theorem qsum_le {α : Type} (as : List α) (f g : α → Rat)
     (h : ∀ a, f a ≤ g a) : qsum as f ≤ qsum as g := by
   induction as with
-  | nil => exact Rat.le_refl _
+  | nil => exact Rat.le_refl
   | cons a as ih =>
     simp only [qsum]
     have ha := h a
@@ -95,7 +95,7 @@ theorem additive_energy (n : Nat) (E : Fin n → Fin n → Rat)
   have he (i j : Fin n) :
       E i j * E i j = u i * E i j + v j * E i j := by
     by_cases hz : E i j = 0
-    · simp [hz]
+    · simp only [hz, Rat.mul_zero, Rat.zero_add]
     · have h := hs i j hz
       grind
   unfold normSq
@@ -114,7 +114,7 @@ theorem additive_energy (n : Nat) (E : Fin n → Fin n → Rat)
           qsum (indices n) (fun j => u i * E i j + v j * E i j) =
           u i + qsum (indices n) (fun j => v j * E i j) := by
         rw [qsum_add, qsum_mul_left, hr]
-        simp
+        grind
       rw [qsum_congr _ _ _ hrow, qsum_add]
     _ = qsum (indices n) u + qsum (indices n) v := by
       rw [qsum_swap]
@@ -122,7 +122,7 @@ theorem additive_energy (n : Nat) (E : Fin n → Fin n → Rat)
       apply qsum_congr
       intro j
       rw [qsum_mul_left, hc]
-      simp
+      grind
 
 theorem permutation_potential_sum (n : Nat) (u v : Fin n → Rat)
     (σ : Fin n → Fin n) (hp : IsPermutation n σ) :
@@ -144,7 +144,8 @@ theorem additive_erdos (n : Nat) (E : Fin n → Fin n → Rat)
   have hn : ∀ i j, 0 ≤ E i j := by
     intro i j
     by_cases hz : E i j = 0
-    · simp [hz]
+    · rw [hz]
+      exact Rat.le_refl
     · rw [hs i j hz]
       exact hp i j
   have henergy := additive_energy n E u v hr hc hs
@@ -154,6 +155,7 @@ theorem additive_erdos (n : Nat) (E : Fin n → Fin n → Rat)
     · rw [hz]
       exact hp i j
     · rw [hs i j hz]
+      exact Rat.le_refl
   refine ⟨⟨hn, hr, hc⟩, ?_, ?_⟩
   · intro σ hσ
     unfold diagonal
