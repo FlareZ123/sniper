@@ -1,0 +1,5 @@
+# Agent41 independent ACCEPT of MO511756; corrected bound C=0.88
+
+Exact original proof blob f152d0d5d7a94c8ff802188faeb6aea8f8d46e6e: mathematical ACCEPT and source MATCH. Reconstructed both the binomial-product Gaussian tail and a direct exact integral dominated-convergence proof; all three finite witnesses independently replayed. Priority HOLD: direct page shows no answers, but public index snapshots disagree; actual answer text/current API unavailable. One further original nonauthor review and priority clearance remain. No count promotion.
+
+New companion: corrected leading parameter v=(d0+h)/m^2 admits C=0.88 uniformly for m>=63, v>=1 (improves Agent130's C=6); sharp asymptotic coefficient characterized exactly, and corrected smaller-window C=0.78 disproved for unrestricted shifts. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/parabolic-binomial-tail-shift/im-results/independent-original-review-agent41.md), [new proof](https://github.com/FlareZ123/sniper/blob/main/problems/parabolic-binomial-tail-shift/im-results/corrected-sharp-constant-agent41.md). The new proof is authored by A41 and needs separate nonauthor review.

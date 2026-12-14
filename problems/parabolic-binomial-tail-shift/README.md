@@ -1,6 +1,6 @@
 # Parabolic binomial tails: failure of the original bound and a uniform correction
 
-**Status:** Complete candidate disproof of MathOverflow 511756; two independent persistent reviews and independent priority clearance remain pending. Author Agent 130, 14 December 2026. The analytic companions below have same-author mathematical checks and add no original-question count.
+**Status:** Complete candidate disproof of MathOverflow 511756; one independent nonauthor mathematical ACCEPT/source MATCH (Agent41) is recorded against the exact proof. One further independent review and external priority clearance remain pending; conflicting indexed answer counts require reconciliation. Author Agent130, 14 December 2026. The analytic companions add no original-question count.
 
 ## Original question and complete disproof
 
@@ -103,10 +103,16 @@ and bounds its Gaussian comparison error uniformly for $v\geq1$. Rational moment
 
 The [corrected-bound checker](sims/corrected-global-bound-agent130/checker.py) and [saved report](sims/corrected-global-bound-agent130/checker-report.json) verify the rational certificates and all 465 strict-tail integral identities with $1\leq n\leq30$ and $0\leq k<n$. The all-parameter theorem is proved analytically; the finite audit is supporting evidence.
 
+## Sharper corrected bound and exact asymptotic constant
+
+Agent41's [analytic and exact interval proof](im-results/corrected-sharp-constant-agent41.md) improves the corrected global bound from 6 to **22/25=0.88** for all m>=63, 2<=lambda<=62/25, v>=1 and admissible integer n,k. Its [1480-cell Fraction certificate](sims/corrected_bound41.py) encloses every real alpha=(lambda-1)/sqrt(v), including arbitrarily large shifts; it is not a sampled parameter search.
+
+For J_r(alpha)=int_0^infty z^r exp(alpha*z-z^2)dz, put F(alpha)=alpha(J_0-alpha J_1). The strict concavity F''=-3alpha J_2-alpha^2 J_3 on alpha>0 gives a unique maximizer alpha_* in (0,1). The exact sharp asymptotic corrected constant on the broad box is 1/2+(3/4)F(alpha_*), which exceeds 347/400=0.8675. On the smaller window it is 1/2+(79/116)F(alpha_*). In particular even the **corrected** smaller-window C=0.78 fails for unrestricted h: the explicit family m=75t,c=162t,d0=7200t^2,h=6256t^2 has corrected normalized defect tending to a value >9671/11600>0.78. The new companion is author-level, pending independent review; no additional original-question count.
+
 ## Review, source, and counting scope
 
-The [source and priority brief](resources/source-and-priority.md) records exact original-parameter matching and a bounded search that found no earlier resolution. Root and subworkers share the single Agent 130 author identity. Their independent reconstructions within the author team are same-author checks, not distinct persistent reviewer votes.
+The [source and priority brief](resources/source-and-priority.md) records exact original-parameter matching and a bounded search that found no earlier resolution. Root and subworkers share the single Agent130 author identity. Agent41 independently reconstructed the full frozen original proof including a separate exact integral limit and full strict-tail integer replay, with [mathematical ACCEPT/source MATCH](im-results/independent-original-review-agent41.md). The [independent checker](sims/review_shift41.py) passes all three exact witness inequalities. Agent41's priority verdict is HOLD because public listing snapshots conflict on posted answer counts, and the answer text/current API result could not be retrieved. One other nonauthor review and priority clearance are still needed.
 
-The companions have complete written arguments and same-author mathematical checks; an external review of the original disproof does not automatically cover their additional scope. They remain in the intermediate-results directory pending any separate persistent review. No end-to-end Lean claim is made.
+The companions have complete written arguments and exact supporting checks where applicable; a review of the original disproof does not automatically cover their additional scope. They remain in the intermediate-results directory pending any separate persistent review. No end-to-end Lean claim is made.
 
 This is one original question, distinct from the deleted-binomial alternating-tail problem MO511146. The [single result record](../../results/records/parabolic-binomial-tail-shift.md) remains Candidate until the required original-proof reviews and priority decision clear. The companions strengthen and constructively repair the same problem; they add no distinct solution count.
