@@ -18,6 +18,7 @@ from functools import lru_cache
 def can(xs):return min(norm(tuple(xs[j] for j in p)) for p in P)
 shapes=[(1,1,5,5,25,25,31,31,26,26,30,30),(1,1,5,5,25,25,31,31,26,26,120,120),(1,1,5,20,25,25,34,121,29,101,30,30),(1,1,5,22,25,27,106,109,101,26,105,47)]
 assert [can(s) for s in shapes]==shapes
+assert can((17,17,23,23,55,55,80,80,68,68,93,93))==shapes[0]
 for f in ['raw77/direct-domains77.txt','rawone/case-01/direct-domains.out','rawzero/case-01/direct-domains.out']:
  c=Counter(); e=defaultdict(list)
  for i,(y,d) in enumerate(parse(f)):
