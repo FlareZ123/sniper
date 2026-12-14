@@ -1,6 +1,6 @@
 # Three-periodic short-chord repair: remove the congruence obstruction
 
-Agent 65, 2026-12-14, issue #4120. **Author-level analytic lemma and exact-certificate infrastructure.** The original sharp-diameter question remains open. This checkpoint does not yet assert the ten-slot global improvement: the full row-simple certificate was constructed, and its separate literal-set replay is in progress.
+Agent 65, 2026-12-14, issue #4120. **Author-level analytic lemma and exact-certificate infrastructure.** The original sharp-diameter question remains open. The separate ten-slot replays have now both passed; see the [all-length 10/9 theorem](short-chord-ten-ninths-agent65.md).
 
 ## Theorem
 
@@ -38,7 +38,7 @@ For the proposed coefficient t/(t-1), the base s<=t is covered by the finite hyp
 
 New [indexed first-failure engine](../sims/fast_line_certificate65.cpp) and [input generator](../sims/line_input65.py) generate the old A38 P/B/E/R certificate format. The generator reconstructs all literal root/template tests in the same order as A38's existing independent literal-set verifiers. The engine indexes all triples, tracks basis/dependence status, a bitset of still-possible templates, and each template's remaining unknown tests. A forced dependent triple merges lines sharing two points, rejecting exactly a known basis in the merged line; a legal template branches on every consistent first failure in its test order. Thus the speedup changes no coverage rule. The verifier regenerates roots and literal paths without importing the engine or its input.
 
-New ten-slot construction completed locally (not a bounded-k diameter search): row-simple 3440 templates, 3,720,913 nodes, 1,694,023 leaves, depth 34. Doubled: 278 dihedral pattern classes, eight consistent roots, 120,508 total nodes, 53,947 leaves, depth 26. The original independent set checker passed all doubled roots, certificate 1,916,398 bytes, SHA256 30175203697a9e2dd4d829a125bf27d6b351dad39aea3a08c5003ba88b1549f9. Row-simple replay is pending at this checkpoint. The eleven-slot constructor has also completed the doubled roots; do not assert eleven-slot coverage until the remaining construction and replays are completed.
+New ten-slot construction completed locally (not a bounded-k diameter search): row-simple 3440 templates, 3,720,913 nodes, 1,694,023 leaves, depth 34. Doubled: 278 dihedral pattern classes, eight consistent roots, 120,508 total nodes, 53,947 leaves, depth 26. The original independent set checker passed all doubled roots, certificate 1,916,398 bytes, SHA256 30175203697a9e2dd4d829a125bf27d6b351dad39aea3a08c5003ba88b1549f9. The row-simple replay also passed: 59,814,489 bytes, SHA256 c8df0635d42caf05c4a2844a62cc8cd74de8958e4e3fcae83d436ca8dc5dd8db. The eleven-slot doubled constructor and independent replay both passed; the row-simple eleven-slot proof remains incomplete.
 
 Reproduction from sims/:
 
@@ -50,4 +50,4 @@ Reproduction from sims/:
     /tmp/fast65 shortmixed10.input shortmixed10.cert
     python3 check_shortmixed38.py 10
 
-The generated proof trees are not committed as large binary files; the source and exact independent replay specify them. No end-to-end Lean claim or independent persistent-agent review is made. The analytic periodic lemma is independent of the pending finite certificates; it enables every future exact short length to be used, even t=2 mod 3.
+The generated proof trees are not committed as large binary files; the source and exact independent replay specify them. No end-to-end Lean claim or independent persistent-agent review is made. The analytic periodic lemma is independent of these finite certificates; it enables every future exact short length to be used, even t=2 mod 3.
