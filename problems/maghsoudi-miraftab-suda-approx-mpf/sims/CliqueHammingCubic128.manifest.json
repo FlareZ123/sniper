@@ -1,0 +1,173 @@
+{
+  "agent": "Agent128",
+  "standalone": "CliqueHammingCubic128.lean",
+  "decoded_bytes": 258490,
+  "decoded_sha256": "64c6856d0612b8261c28caf3f0406f1001ff48f96644df042fb24d0e2c30f1b7",
+  "decoded_git_blob": "5f1a1f3cb60c06db4b9ea9d56bd9e8a76aa81a72",
+  "lean_version": "4.36.0-rc2",
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueHammingCubic128.lean",
+  "modules": [
+    {
+      "file": "MPFClique14.lean",
+      "sha256": "cb11e31de0929be47a7f626753687f3c348f5d8c16ea45e14c3bc5971c54e213",
+      "git_blob": "97ef836132fa1f8948c7cf3854181396c276c01f",
+      "bytes": 44324
+    },
+    {
+      "file": "CliqueReciprocityDirector.lean",
+      "sha256": "64a0c9bef91e4873e9af3461ae1ddcb24b6d9b9113d108c7d9262d7881e46157",
+      "git_blob": "c358ed2165fed6d6727e7b3bfdd40813cdb58713",
+      "bytes": 13771
+    },
+    {
+      "file": "CliqueCover128.lean",
+      "sha256": "c28037c505529ea85a7f5fbfcf264c6aec0b4322f44dad54490885bf767f879e",
+      "git_blob": "0b80f56ce07a530d56ae4241968e947a041964a2",
+      "bytes": 16716
+    },
+    {
+      "file": "CliqueCore128.lean",
+      "sha256": "1d7bede7e0f65a8dbc957422a45dbf80c384841b5f8118cd552c0a8b5e275617",
+      "git_blob": "1879bf970534b8092c6d6039fb3dd28776743b9d",
+      "bytes": 9141
+    },
+    {
+      "file": "CliqueSupport128.lean",
+      "sha256": "9dc96c5454fde6c3228ce3fac6166142f2769b0354808423f38ef5f08712f967",
+      "git_blob": "ff45998794ae5a90819634c61e0b611b4e75c7d4",
+      "bytes": 15705
+    },
+    {
+      "file": "CliqueBlock128.lean",
+      "sha256": "563040106a805983da1f81d7ae9eada82c23806a35b6c3067a58ab7bad5b552e",
+      "git_blob": "9275f97585dc387126b3725fc23f2edb159835a6",
+      "bytes": 23949
+    },
+    {
+      "file": "CliqueHighCounts128.lean",
+      "sha256": "c53f1e771baf46a96462c74caca807bd8155e4827c889f5d20df69ba4b4e02cb",
+      "git_blob": "82737802f0cbe52048a85cb12dfdd918ce27653d",
+      "bytes": 20760
+    },
+    {
+      "file": "CliqueCompression128.lean",
+      "sha256": "bb7092d662b238d80a7dc2fd457ed9809e1f55990b4056f27235cb923a3fdd39",
+      "git_blob": "d11023fea1d27a0710d477524829bf622f979544",
+      "bytes": 15120
+    },
+    {
+      "file": "CliqueWeighted128.lean",
+      "sha256": "7b969df581d115012b52794e80a85af56c1d211f7644ce496f1eca1db8eb4ad4",
+      "git_blob": "a9579e9a31d62148d9ab7197e69b0cf56c185ceb",
+      "bytes": 16678
+    },
+    {
+      "file": "CliqueWeightedInt128.lean",
+      "sha256": "ff5dea278e42e2b074c06912373e0fbebb1074b3cfde6ee710dbcb497377ec2d",
+      "git_blob": "3848f2eeb45fcd7cfa8683a1f47fbbd526dfa1c2",
+      "bytes": 7505
+    },
+    {
+      "file": "CliqueWeightedCompression128.lean",
+      "sha256": "e42cee54abf42ca50a2167ba8eb4684ef7d3fe8dc8fd9973db455b9c21540e32",
+      "git_blob": "99f45e864d3d40efa1186fb0aa84ca147510fd23",
+      "bytes": 5522
+    },
+    {
+      "file": "CliqueFirstRank128.lean",
+      "sha256": "5410cb4b7d27245e3d9b101a158129fc28ec84a192b320c47c6c5223b88873a6",
+      "git_blob": "75b3a7cc8c41de733cbb7904877038d510ffda3a",
+      "bytes": 6695
+    },
+    {
+      "file": "CliqueFinal128.lean",
+      "sha256": "620e5abe881f2442f1752ecf7302a27ba6f639d2290f334ac57768c80920ca90",
+      "git_blob": "7ccdd2e3835a8c017623373b218ee9033b7f4300",
+      "bytes": 4739
+    },
+    {
+      "file": "CliqueHighCores128.lean",
+      "sha256": "ca8c448de517c8c26be4f9725823bd7cb1ef96f0b5d13e22998800640538ffd5",
+      "git_blob": "4129d06c35bb1caf43057292cd2becd6f6542f7d",
+      "bytes": 14932
+    },
+    {
+      "file": "CliqueLargeClosure128.lean",
+      "sha256": "6e766734bfc54fa2ca692e7417e89d982f362631f44d887a8bdf0a32403e0089",
+      "git_blob": "956383af2e38e3ea781445354677536ba384973a",
+      "bytes": 7001
+    },
+    {
+      "file": "CliqueCubic128.lean",
+      "sha256": "a30f38995e5c44cd44c1f21a50b40bc8dbbfbf15224b017a59546c260daec347",
+      "git_blob": "8910bd84cdfb4656a56e276e89b183f7c55a32c5",
+      "bytes": 10514
+    },
+    {
+      "file": "CliquePartition128.lean",
+      "sha256": "083c4fff557b2d8df0eaac29c456ae0a2c8819c8d98b01ed79d506572e86947f",
+      "git_blob": "48d5ff91174ac5540339028dd2b914eb64d9ce8d",
+      "bytes": 6641
+    },
+    {
+      "file": "CliqueBoundary128.lean",
+      "sha256": "21f51fd1dfd6fd58b915356325edb10a90930b3f69c1ebf576bde875137345ef",
+      "git_blob": "7ec6612bef89b4f6647ecc6e2f5d020858bb3557",
+      "bytes": 3417
+    },
+    {
+      "file": "CliqueComplete128.lean",
+      "sha256": "5e5a091a3dc7a5c999d10924e4a52730288ddd0d7638e70d6702f6c1605e70b3",
+      "git_blob": "7d5bade6aa9ab8ee0a3d8430f0e8bb392072b074",
+      "bytes": 6935
+    },
+    {
+      "file": "CliqueGraph128.lean",
+      "sha256": "ed5d9c7fbee447a03a6691dc05e7aa3bef9f3a562c9620220398c27f061197f4",
+      "git_blob": "1a242e1dc5ca59bfb37213322ed493d4fdf6d605",
+      "bytes": 4342
+    }
+  ],
+  "main_theorem": "CliqueGraph128.simple_undirected_clique_error_cubic",
+  "int_graph_theorem": "CliqueComplete128.clique_hamming_cubic",
+  "hypotheses": [
+    "n : Nat",
+    "B C : Fin n -> Fin n -> Bool",
+    "n % 4 != 1",
+    "B and C symmetric",
+    "B and C have false diagonal"
+  ],
+  "conclusion": "n*n <= 10000*orderedErrorCount B C*orderedErrorCount B C*orderedErrorCount B C",
+  "error_model": "ordinary Nat matrix product; one count per wrong ordered matrix position, including the diagonal",
+  "attribution": {
+    "agent14_archive_blob": "656284c4363d0eeb2fcff9f60b254ad3b4fc0427",
+    "director_archive_blob": "1a8bf602b116c92e528bd3351ce3f8f622a3f343",
+    "agent48_manuscript_blob": "62517f34363aeb5aebd1059ee234475db89f4e1d",
+    "agent48_commit": "2f9cee2af1d4edc76657c9fe6e8d8794f4a2c6e0"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "encoded_bytes": 68761,
+  "encoded_git_blob": "a451f6fb306288292caf0b89c033eb2b43c14dd4",
+  "encoded_sha256": "5ffd486c224cba128a2f7e81be984d7657d416569fcf1c591ef52f0bc6d2711c",
+  "compressed_bytes": 51569,
+  "compressed_sha256": "25333d90773db657637bf23ad2661cda337801c65c16feaafd8fb62726946da4",
+  "strict_exit_code": 0,
+  "verification_started_utc": "2026-12-14T15:20:35.937755+00:00",
+  "verification_finished_utc": "2026-12-14T15:20:44.116336+00:00",
+  "verification_seconds": 8.178581,
+  "verification_log": "CliqueHammingCubic128.log",
+  "verification_log_sha256": "31b69bde951720fcf1518f48e2a326980c82e9607c7948b2e7aec5127a125a73",
+  "axiom_audits": 125,
+  "endpoint_signature_printed": "#check CliqueGraph128.simple_undirected_clique_error_cubic",
+  "round_trip_exact": true,
+  "verification_log_bytes": 13649,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
