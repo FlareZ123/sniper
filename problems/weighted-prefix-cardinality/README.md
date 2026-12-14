@@ -75,6 +75,11 @@ The finite-index reduction is
 `delta<1/[200 sqrt(1+log n)] => d<26(1+log n)`.
 The separate [entropy theorem](im-results/subgroup-entropy-kraft-agent32.md)
 retains `delta<1/[120(1+log n)] => d<5(1+log n)`.
+The [finite-orbit refinement](im-results/finite-orbit-bias-scale-agent32.md)
+now gives the stronger bias-dependent tail
+`3alpha/[4+8 sqrt(2alpha t)] * (1-t/d)_+`, with an additional sharper
+piecewise form. This strengthens the quantitative index reduction while
+leaving finite-index prefix packing open.
 The [finite-index scalar limitation](im-results/finite-index-scalar-barrier-agent32.md)
 shows why subgroup index and scalar feasibility alone do not control
 positive parsing; its lower examples are explicitly non-UD.

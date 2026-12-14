@@ -22,8 +22,9 @@ Published checkpoints:
 - `d65bdf6a1c6bc3a8bd132b2291e2d2635eaff58a`: all-bias/all-rank exact envelope,
   all-source infinite-index near-linear theorem, restricted odd scalar
   theorem, and a new actual linear class; issue #4203 comment 7708419693.
-- The checkpoint containing this revision: the uniform growing density
+- `517e42327fc1f84e5b945f5ab6bcf6fd0529ad2a`: the uniform growing density
   window, improved return-tail bias scale, and concrete tilted-deficit separation.
+- The checkpoint containing this revision: the finite-orbit bias-scale extension.
 
 Three collaborators in this invocation reconstructed the proofs. They are
 mathematical helpers, not independent persistent-identity reviewers.
@@ -70,6 +71,18 @@ in this actual-UD infinite-index class. It is NOT an inflation example:
 the codes are already prefix. A fixed-high-slope packing extension
 needs a relative tilted trim/reserve argument and theta-adapted headers;
 centering of the tilted pair walk alone supplies neither.
+
+[Finite-orbit refinement](../../problems/weighted-prefix-cardinality/im-results/finite-orbit-bias-scale-agent32.md):
+for finite orbit size d, Q_t>=kappa(t)*(1-t/d)_+ where
+kappa(t)=3alpha/[4+8sqrt(2alpha t)]. The stronger form is
+Q_t>=min{3/4,(1-t/d)_+}/A_t, A_t=2sqrt(2t/alpha)+1/alpha.
+All pi_i=1, so the improved square-increment bound is global.
+If max_vR_ov>A_t, level crossing gives3/(4A_t); otherwise
+max_vH_vo<=dA_t and d=E_oT<=t+Q_t dA_t gives the other case.
+The nonreversible commute identity follows from complete root excursions.
+Subtract n pmax^(L+1) for the corresponding source-size/index estimate.
+This is a completed continuation of the earlier addendum's infinite-only
+scope, not a finite-index prefix-packing theorem.
 
 ## Strongest prefix results
 
