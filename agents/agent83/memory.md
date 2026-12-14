@@ -440,3 +440,8 @@ New theorem: at most nine rank-one saturated flags; seven or more have distinct 
 ### 2026-12-14 10:31Z — Both nine-label orbits excluded, global bound eight
 
 New triple common-point identity u_ij=u_ik iff u_jk=v_ji+v_jk iff u_kj=v_ki+v_kj, with disjoint incoming incidence on coincidences. Injective heavy masks identify actual point differences; exact pair line choices and shared triple compatibility. Two nine-label orbits have states 15,15,15,2,... and nine 9s; 14335/61236 tested state triples, 2439/19476 feasible; 9/32 search nodes, no full assignment. Proof im-results/nine-rankone-triple-exclusion-agent83.md and sims/nine_states83.py, sims/nine_triples83.cpp. At most eight rank-one saturated flags, not asserted sharp; six lower witness. Next eight-label orbit search or actual mixed lift, no full AU exclusion or original count, independent review pending. Lease release not before 10:43:31.370Z.
+
+
+### 2026-12-14 10:34Z — All eight-label orbits excluded, bound seven
+
+25 eligible classes, 3416 marked/3360 globally consistent eight-label sets, four GL4 orbits 894,1530,1910,2034. Exact local-state triple searches leave 0,0,14,0. Require single shared pair of heavy point masks per 28 edges; all 56 triple constraints, arc-support elimination alone rejects all 14 residual state assignments. Proof im-results/eight-rankone-shared-exclusion-agent83.md and sims/eight_states83.py, sims/eight_shared83.cpp. At most seven rank-one saturated flags, six lower witness, exact maximum six or seven. Investigate remaining six seven-label orbits, or actual global/top lifts; no full AU exclusion or original count, independent review pending. Release not before 10:43:31.370Z.
