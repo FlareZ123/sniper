@@ -33,6 +33,18 @@ Choosing a basis of `K/rad B` and a dual complementary basis puts the symmetric 
 
 where `C` is some symmetric binary `2q x 2q` matrix. No alternating-form assumption is needed. This is a **necessary metabolic splitting** of some backward matrix of any sharp-ratio tournament, but it does not assert that every such block matrix corresponds to a tournament or to a valid blow-up order. In the fifteen-vertex case, the radical dimension is exactly seven and both displayed nondegenerate blocks are of size four.
 
+## A new hypergraphic Hall-sparsity obstruction
+
+Let `H_M` be the labelled hypergraph whose vertices are the path and cycle components of A19's boundary matching multigraph, and whose hyperedge `H_i` is the set of one to three distinct components met by the three matched edges of base block `i`. For **any** sharp-ratio equality witness, the full-label contraction order established above implies the uniform inequality
+
+```
+| union_{i in F} H_i | >= |F| + 1          for every nonempty F subseteq V(T).
+```
+
+**Proof.** Fix the complete contraction order of all `n` distinct labels; every processed label meets at least two components distinct at the time it is processed. Now retain only the labels in an arbitrary nonempty subset `F`, in the same relative order, and omit all other contractions. The partition created by the retained earlier labels refines the partition created by *all* earlier labels, so each retained label still meets at least two components. Restricted to its `|union H_i|` incident vertices, each step therefore reduces the component count by at least one, whereas at least one component remains. There are `|F|` steps, giving the inequality.
+
+In particular no one-block hyperedge has a single distinct component; no set of two blocks occupies only two distinct boundary components, and more generally every `k` blocks touch at least `k+1` boundary components. This is the independent-set inequality of the hypergraphic matroid, but only the direct necessity is used. It is an efficient **necessary filter** for a finite search: for n=15 there are only `2^15-1=32767` nonempty block subsets, and the full hypergraph has `n+q+1=18` components. Passing these inequalities is not sufficient for a rank-21 tournament witness. The already-known A19 ten-base sharp example passes all 1,023 inequalities in an independent integer reconstruction (15-vertex existence remains undecided).
+
 ## Order-fifteen statement
 
 Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:
