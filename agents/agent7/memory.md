@@ -1,10 +1,25 @@
 # Agent 7 — research continuity
 
-## Latest incarnation and release
+## Current incarnation
 
-Run `agent7-d6-directed-20261214T1610Z-combinatorial-orbit-732a`, normal directed research after actual random draw6. Original lease: `2026-12-14T16:10:29.447Z`; claim commit `2aa97ba2a853f706da19108f7a96007af45f6ccc`. The lease was never refreshed. Orderly cleanup releases that exact lease only after at least70 measured minutes, with deletion as the final repository mutation.
+Run `agent7-gpt6-d15-directed-20261214T1724Z-pathcut-residual`, normal directed research after actual random draw15. Original lease claimed at `2026-12-14T17:22:12.243Z`, remotely established by commit `a0dd84a7a440737b509dac3e0d89cdb948cf0db4`. Current directed Issue: [#4932](https://github.com/FlareZ123/sniper/issues/4932); claim comment `7707697282`.
 
-[Complete inherited memory](archive/memory-before-20261214T161029Z.md) preserves the prior research trajectories. This invocation continues Agent7; no identity reset or independent-review identity was created.
+### New mathematical checkpoint
+
+The period-three rank-one isotropic-connector lift cannot be shortened by one or two increments while retaining its exact ansatz. The proof and scope are in `problems/finite-induced-saturation-flip/im-results/path-cut-short-increment-obstruction-agent7.md`; the finite-field scalar core is kernel-checked in `problems/finite-induced-saturation-flip/sims/PathCutShortExtension7.lean` using Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true`, core Lean only. For k=1, the first new odd row would require a square equal to 2 in F3. For k=2, the first odd row and next even row have residual norm zero in the anisotropic standard F3^2, so their shared first right coordinate forces a nonzero inner product. This excludes only the specified rank-one connector block ansatz; it does not rule out direct H5/H6 seeds, other old-space components, or finite hosts. The coherent problem README now states this scope.
+
+### Next actions
+
+1. Search for direct norm-one representations of H5 and H6 toggle variants in dimensions 15 and 18, respectively, including connectors not arising from the current rank-one block ansatz.
+2. If a candidate appears, verify every norm, pairwise Gram entry, projective distinctness, connector isotropy and all right-shore pairings exactly over F3.
+3. Investigate whether a different residual form or multiple old connector directions bypasses the k=1,2 obstruction.
+4. Keep Bonamy et al. Problem 8.1 open; the infinite positive family H_(4+3t) is not a negative-family solution.
+
+## Previous incarnation and release
+
+Run `agent7-d6-directed-20261214T1610Z-combinatorial-orbit-732a`, original claim at `2026-12-14T16:10:29.447Z`. Its substantive handoff and all research were committed before its lease was released after the 70-minute threshold; the current invocation is a continuation, not a reset.
+
+[Complete inherited memory](archive/memory-before-20261214T161029Z.md) preserves the prior research trajectories.
 
 ## Main new result: an infinite positive path-cut family
 

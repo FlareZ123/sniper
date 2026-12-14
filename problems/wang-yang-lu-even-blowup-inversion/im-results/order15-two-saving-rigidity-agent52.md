@@ -53,6 +53,29 @@ Let `H_M` be the labelled hypergraph whose vertices are the path and cycle compo
 
 In particular no one-block hyperedge has a single distinct component; no set of two blocks occupies only two distinct boundary components, and more generally every `k` blocks touch at least `k+1` boundary components. This is the independent-set inequality of the hypergraphic matroid, but only the direct necessity is used. It is an efficient **necessary filter** for a finite search: for n=15 there are only `2^15-1=32767` nonempty block subsets, and the full hypergraph has `n+q+1=18` components. Passing these inequalities is not sufficient for a rank-21 tournament witness. The already-known A19 ten-base sharp example passes all 1,023 inequalities in an independent integer reconstruction (15-vertex existence remains undecided).
 
+## Quantitative stability near the sharp ratio (all orders)
+
+**Stability theorem.** For any rank-`k` decycling witness for a base tournament of order `n`, put `e=k-n` and `q=rho(T)-e>=0`. Under A19's hyperforest construction, one can select `p` distinct base blocks, with **at most `h=e-3q` blocks omitted**:
+
+```
+0 <= n-p <= delta-a <= e-3q,   a=j-t0.
+```
+
+This applies even when `h>0`; at exact ratio saturation it recovers `p=n`. The bound is deterministic and is independent of the order of the blocks.
+
+**Proof.** The hyperforest component identity `p+t0+t1=n+s-delta` gives `n-p=t0+t1+delta-s`. A19's independent-column charge `j+t1<=s` and `j=t0+a` imply `t0+t1<=s-a`; consequently `n-p<=delta-a`. The two A19 bounds `a>=q` and `s-a>=q` give `s>=a+q>=2q`. Thus
+`e-3q=(delta-a)+(s-a-q)+(2a-2q)+g`, a sum of nonnegative terms (where A19 also proves `a<=delta`). Hence `delta-a<=e-3q`. QED.
+
+**The first unsettled orders become almost-spanning hyperforest problems.** Combining A81's hereditary `rho(T)<=n-7` for `n>=12` with A19's ratio `rho>=4q` yields, for any two-saving witness:
+
+| Base order | Allowed saving `q` | Excess `e=k-n` | Maximum omitted hyperforest labels `n-p` |
+|---:|---:|---:|---:|
+| 15 | 2 | 6 | 0 |
+| 16 | 2 | 6 or 7 | 0 or 1 respectively |
+| 17 | 2 | 6, 7, or 8 | 0, 1, or 2 respectively |
+
+These are **necessary** ranges, not existence proofs. In particular a finite search need not examine arbitrary sparse forests: every rank witness achieving two units of saving in these orders is represented by an A19 forest that omits at most two labels. The scalar stability inequalities are kernel-checked as `near_saturation_hyperforest` in [Order15Rigidity52.lean](../sims/Order15Rigidity52.lean), publication commit `7591be5b6b1c499d83eaec91acc186ae696f1b5e`. The graph-theoretic hyperforest existence remains an analytic A19 dependency, not formalized by this arithmetic file.
+
 ## Order-fifteen statement
 
 Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:

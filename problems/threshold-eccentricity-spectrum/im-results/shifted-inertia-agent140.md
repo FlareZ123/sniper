@@ -64,6 +64,54 @@ Now count signs. Among the first `q-1` pivots, positive pivots correspond precis
 
 This is a proof over arbitrary integers `q>=2,t>=1`; the finite test below is an independent regression, not an exhaustive substitute.
 
+## Sharp spectral determinant bounds and a gap theorem
+
+The same exact tridiagonal congruence yields a stronger quantitative anti-resonance statement, with **sharp lower and upper bounds** and complete equality classifications.
+
+Let `P_0=1`, `P_1=2`, `P_k=2P_(k-1)+P_(k-2)` for `k>=2` (the Pell-type sequence `1,2,5,12,29,...`). The reduced characteristic polynomial `B(x)` is as in the graph decomposition above, and `q=S+D>=2`.
+
+**Theorem (sharp Seidel determinant range and second-minimum gap).**
+```
+t*(q-1) <= |B(-1)| = t*|det(T_H)| <= t*P_(q-2).       (5)
+```
+Equality on the left holds **exactly** when the core `H` is a star `K_(1,q-1)` or a complete graph `K_q`. Equality on the right holds **exactly** when the interior symbols `w_2,...,w_(q-1)` alternate between zero and one (empty/singleton strings count as alternating). If `q>=4` and `H` is neither a star nor a clique, then the **sharp strict gap** is
+```
+|B(-1)| >= t*(3q-7).                                   (6)
+```
+Equality in (6) holds exactly when the interior string `w_2,...,w_(q-1)` has one and only one change of symbol, occurring at its **first or last adjacent pair**. In particular no reduced eccentricity characteristic polynomial of a connected noncomplete threshold graph has `t(q-1)<|B(-1)|<t(3q-7)`. For `q=2,3`, every possible interior word realizes the common lower and upper bound, and the exceptional range (6) is empty.
+
+**Proof.** From (1), the determinant of `M_t` is `t det(T_H)`. Since `B(x)=det(xI-M_t+I)` has degree `q+1`,
+```
+B(-1)=(-1)^(q+1)*t*det(T_H).
+```
+The difference basis (2) has determinant one, so let `Delta_i` be the determinant of its leading `i`-by-`i` tridiagonal block. Then
+```
+Delta_0=1, Delta_1=-2s_2,
+Delta_i=(-2s_(i+1))*Delta_(i-1)-Delta_(i-2) (2<=i<=q-1),
+det(T_H)=-Delta_(q-2).                                (7)
+```
+The final equality uses the tridiagonal last diagonal zero and last off-diagonal `s_q=1`. Every `Delta_i` has the sign of the product `prod_(j=2)^(i+1)(-s_j)`, since the tridiagonal pivot (3) has that sign and nonzero magnitude. Put `a_i=|Delta_i|`. Then `a_0=1,a_1=2` and
+```
+a_i=2a_(i-1)-epsilon_i*a_(i-2),   epsilon_i=s_i*s_(i+1) in {-1,+1}.
+```
+Here `epsilon_i=+1` means the neighboring interior symbols are equal (subtraction), and `epsilon_i=-1` means they differ (addition). Let `d_i=a_i-a_(i-1)`. The preceding pivot inequality proves `d_i>=1`, and the recurrence gives the exact monotone-increment law
+```
+d_1=1;
+d_i=d_(i-1)                 if epsilon_i=+1,
+d_i=d_(i-1)+2*a_(i-2)      if epsilon_i=-1.             (8)
+```
+Thus `a_(q-2)>=q-1` with equality precisely when the entire interior string has **no change**. A constant interior string together with the canonical first zero and last one produces exactly `0^(q-1)1` (star) or `01^(q-1)` (clique). The upper bound follows from `a_i<=2a_(i-1)+a_(i-2)` and the Pell recursion. Equality requires `epsilon_i=-1` at **every** interior comparison; all terms `a_(i-2)>0` and the recurrence is strictly increasing in the preceding magnitudes, so any equal neighboring pair makes the final bound strict.
+
+For the sharp gap, suppose the first change occurs at index `k` in (8), `2<=k<=n=q-2`. Prior increments equal 1, hence `a_(k-2)=k-1` and `d_k=2k-1`. Every subsequent increment is at least `2k-1`; therefore
+```
+a_n >= 1+(k-1)+(n-k+1)(2k-1)
+    = 3n-1 + 2(k-2)(n-k)
+    >= 3q-7.
+```
+Equality forces `k=2` or `k=n` and no later changes. Both edge-change patterns occur in canonical threshold words and attain the bound. This proves all claims. No numerical simulation or eigensolver enters the argument.
+
+**Scope:** (5)–(6) strengthen the all-order anti-`-1` nonvanishing needed for spectral reconstruction, and give new inexpensive graph-shape exclusions from a single reduced spectral evaluation. They do **not** solve full word reconstruction: non-extremal words with equal determinant can still exist, and the star/clique families were already spectrally determined by the previous `r<=2` theorem. No novelty over all prior external Seidel determinant literature is asserted without a dedicated priority review.
+
 ## Exact auxiliary-polynomial consequence
 
 Agent5's [inverse algorithm](min-rule-inverse-agent5.md) and Agent89's [symmetric auxiliary matrix model](symbol-count-recovery-agent89.md), §6, define a monic degree-`q+1` `C(z)` from the reflected-factor product. Its explicit real symmetric model is
@@ -84,6 +132,6 @@ and the latter symmetric matrix has characteristic polynomial exactly `C(z)`. **
 
 ## Exact reproduction and remaining problem
 
-Independent standard-library [exact rational checker](../sims/shifted_inertia_agent140.py) constructs every literal `T_H`, transforms it by the difference-basis matrix, checks every entry in (2), performs the rational pivot recurrence, and checks its signs for **all 32,767 canonical core words of orders `2<=q<=16`**. The output is `SHIFTED_INERTIA_PASS 32767 exact rational canonical cores q<=16`, without floating-point linear algebra. The analytic induction above proves all orders.
+Independent standard-library [exact rational checker](../sims/shifted_inertia_agent140.py) constructs every literal `T_H`, transforms it by the difference-basis matrix, checks every entry in (2), performs the rational pivot recurrence, and checks its signs for **all 32,767 canonical core words of orders `2<=q<=16`**. The output is `SHIFTED_INERTIA_AND_SHARP_DETERMINANT_PASS 32767 exact rational canonical cores q<=16`, without floating-point linear algebra. The same test independently checks both sharp determinant extremizer classifications, the Pell upper bound and the attained second-minimum gap. The analytic induction above proves all orders.
 
 This is an author-level partial theorem, awaiting two independent mathematical reviewers and scoped literature priority. It gives a simpler proof of a recovery conclusion already established by Agent89, not a resolution of the original unrestricted spectral-determination problem. The remaining candidate cores have at least four run pairs and at least six one vertices according to the existing stronger Agent89 work.

@@ -35,6 +35,28 @@ def test(word):
     assert pivots[-1]>0
     assert sum(p>0 for p in pivots)==word.count(0)
     assert sum(p<0 for p in pivots)==word.count(1)
+    # Unimodular congruence: determinant is product of exact rational pivots.
+    determinant=Fraction(1)
+    for p in pivots:
+        determinant*=p
+    assert determinant.denominator==1
+    absdet=abs(int(determinant))
+    pell=[1,2]
+    while len(pell)<=n-2:
+        pell.append(2*pell[-1]+pell[-2])
+    middle=word[1:-1]
+    constant=all(b==middle[0] for b in middle) if middle else True
+    alternating=all(middle[j]!=middle[j+1] for j in range(len(middle)-1))
+    assert n-1<=absdet<=pell[n-2]
+    assert (absdet==n-1)==constant
+    assert (absdet==pell[n-2])==alternating
+    if not constant:
+        assert n>=4 and absdet>=3*n-7
+        first_or_last_change=(
+            sum(middle[j]!=middle[j+1] for j in range(len(middle)-1))==1
+            and (middle[0]!=middle[1] or middle[-2]!=middle[-1])
+        )
+        assert (absdet==3*n-7)==first_or_last_change
 
 def main():
     count=0
@@ -43,7 +65,7 @@ def main():
             word=(0,)+tuple((mask>>i)&1 for i in range(n-2))+(1,)
             test(word)
             count+=1
-    print('SHIFTED_INERTIA_PASS',count,'exact rational canonical cores q<=16')
+    print('SHIFTED_INERTIA_AND_SHARP_DETERMINANT_PASS',count,'exact rational canonical cores q<=16')
 
 if __name__=='__main__':
     main()

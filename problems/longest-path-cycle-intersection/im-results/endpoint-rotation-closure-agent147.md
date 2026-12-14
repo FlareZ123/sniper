@@ -109,3 +109,7 @@ For `F=07` and `k>=9`, every suffix with deleted prefix `j<=12` is nonempty. Sin
 ## Dependency and replay links
 
 The eleven required orbit exclusions are contained in the [v3 refinement](eight-site-fragment-refinement-agent147.md), together with the retained [v2 proof](eight-site-partial-agent147.md) and their exact integer certificate packets. Run [rotation_orbit147.py](../sims/rotation_orbit147.py) to regenerate all 144 permutation cases. The written rotation argument supplies the graph bridge; the finite program alone is not a graph theorem.
+
+## Lean permutation verification
+
+[RotationOrbit147.lean](../formal/RotationOrbit147.lean) implements the blue permutation, arbitrary oriented red start, prefix reversal and dihedral equivalence by relative labels. It independently proves that all computed labels form a permutation, then proves the exact four-prefix characterization and middle-prefix exclusion using ordinary `decide`. All three independently specified expected statements, the standard-axiom audit and ordinary-kernel replay passed in [run49347454677](https://github.com/FlareZ123/sniper/actions/runs/49347454677), source commit888889b8a7f0de493f20d80ff33f33bad465e024, blob6f983dea92aa330d78a0775c3534dfb69c6e3e7b. This formalizes the permutation step. The actual graph rotation, neighborhood and separator proofs above and the target-orbit graph exclusions retain their separately stated scope.

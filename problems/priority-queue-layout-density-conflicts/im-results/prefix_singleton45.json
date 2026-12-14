@@ -1,0 +1,277 @@
+{
+  "status": "PASS",
+  "seed": 450012,
+  "scope": "finite exact diagnostics; analytic geometry/automaton/lower-bound proofs are separate",
+  "compiler": "three colors; nonempty masks; median-band deterministic state; exact scalar B multiplicity",
+  "singleton_random": {
+    "words": 19823,
+    "accepted": 7843,
+    "weighted_total": 285752,
+    "prefix_invariants": 53269,
+    "zero_weight_accepted": 3447,
+    "instances": 240,
+    "instances_with_height_ties": 228,
+    "instances_with_zero_weights": 224,
+    "instances_with_mixed_components": 162,
+    "maximum_boundary_table": 8,
+    "maximum_reachable_width": 28
+  },
+  "nonempty_mask_random": {
+    "words": 19610,
+    "accepted": 5219,
+    "weighted_total": 1213483,
+    "prefix_invariants": 23159,
+    "zero_weight_accepted": 2570,
+    "instances": 100,
+    "instances_with_height_ties": 86,
+    "instances_with_zero_weights": 92,
+    "instances_with_mixed_components": 70,
+    "maximum_boundary_table": 6,
+    "maximum_reachable_width": 18
+  },
+  "structured_fixtures": [
+    {
+      "words": 81,
+      "accepted": 72,
+      "weighted_total": 1224,
+      "prefix_invariants": 315,
+      "zero_weight_accepted": 0,
+      "name": "one-history-tie0-zero0",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 27,
+      "letter_mode": "singletons",
+      "contains_height_tie": false,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 2401,
+      "accepted": 1029,
+      "weighted_total": 14994,
+      "prefix_invariants": 6174,
+      "zero_weight_accepted": 0,
+      "name": "one-history-tie0-zero0",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 40,
+      "letter_mode": "nonempty masks",
+      "contains_height_tie": false,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 81,
+      "accepted": 72,
+      "weighted_total": 648,
+      "prefix_invariants": 315,
+      "zero_weight_accepted": 36,
+      "name": "one-history-tie0-zero1",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 27,
+      "letter_mode": "singletons",
+      "contains_height_tie": false,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 2401,
+      "accepted": 1029,
+      "weighted_total": 7938,
+      "prefix_invariants": 6174,
+      "zero_weight_accepted": 588,
+      "name": "one-history-tie0-zero1",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 40,
+      "letter_mode": "nonempty masks",
+      "contains_height_tie": false,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 81,
+      "accepted": 72,
+      "weighted_total": 1224,
+      "prefix_invariants": 315,
+      "zero_weight_accepted": 0,
+      "name": "one-history-tie1-zero0",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 27,
+      "letter_mode": "singletons",
+      "contains_height_tie": true,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 2401,
+      "accepted": 1029,
+      "weighted_total": 14994,
+      "prefix_invariants": 6174,
+      "zero_weight_accepted": 0,
+      "name": "one-history-tie1-zero0",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 40,
+      "letter_mode": "nonempty masks",
+      "contains_height_tie": true,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 81,
+      "accepted": 72,
+      "weighted_total": 648,
+      "prefix_invariants": 315,
+      "zero_weight_accepted": 36,
+      "name": "one-history-tie1-zero1",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 27,
+      "letter_mode": "singletons",
+      "contains_height_tie": true,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 2401,
+      "accepted": 1029,
+      "weighted_total": 7938,
+      "prefix_invariants": 6174,
+      "zero_weight_accepted": 588,
+      "name": "one-history-tie1-zero1",
+      "max_boundary_models": 3,
+      "components": 1,
+      "peak_reachable_width": 40,
+      "letter_mode": "nonempty masks",
+      "contains_height_tie": true,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 729,
+      "accepted": 189,
+      "weighted_total": 0,
+      "prefix_invariants": 2358,
+      "zero_weight_accepted": 189,
+      "name": "exponential-boundary-star",
+      "max_boundary_models": 256,
+      "components": 1,
+      "peak_reachable_width": 25,
+      "letter_mode": "singletons",
+      "contains_height_tie": true,
+      "has_zero_input_weight": true,
+      "mixed_component": true
+    },
+    {
+      "words": 3,
+      "accepted": 0,
+      "weighted_total": 0,
+      "prefix_invariants": 0,
+      "zero_weight_accepted": 0,
+      "name": "uncolorable-B-triangle",
+      "max_boundary_models": 0,
+      "components": 1,
+      "peak_reachable_width": 0,
+      "letter_mode": "singletons",
+      "contains_height_tie": false,
+      "has_zero_input_weight": false,
+      "mixed_component": false
+    }
+  ],
+  "same_maxima_counterexample": {
+    "prefix_states": [
+      {
+        "top": [
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "historical_mask": 7
+      },
+      {
+        "top": [
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "historical_mask": 2
+      }
+    ],
+    "suffix_color": 0,
+    "accepted": [
+      true,
+      false
+    ]
+  },
+  "four_color_singleton_obstruction": [
+    {
+      "m": 1,
+      "vertices": 4,
+      "queries": 4,
+      "accepted_restricted_words": 3,
+      "weighted_B_extensions": 5,
+      "fooling_set_size": 2,
+      "distinct_fooling_pairs_checked": 1
+    },
+    {
+      "m": 2,
+      "vertices": 8,
+      "queries": 16,
+      "accepted_restricted_words": 9,
+      "weighted_B_extensions": 25,
+      "fooling_set_size": 4,
+      "distinct_fooling_pairs_checked": 6
+    },
+    {
+      "m": 3,
+      "vertices": 12,
+      "queries": 64,
+      "accepted_restricted_words": 27,
+      "weighted_B_extensions": 125,
+      "fooling_set_size": 8,
+      "distinct_fooling_pairs_checked": 28
+    },
+    {
+      "m": 4,
+      "vertices": 16,
+      "queries": 256,
+      "accepted_restricted_words": 81,
+      "weighted_B_extensions": 625,
+      "fooling_set_size": 16,
+      "distinct_fooling_pairs_checked": 120
+    },
+    {
+      "m": 5,
+      "vertices": 20,
+      "queries": 1024,
+      "accepted_restricted_words": 243,
+      "weighted_B_extensions": 3125,
+      "fooling_set_size": 32,
+      "distinct_fooling_pairs_checked": 496
+    },
+    {
+      "m": 6,
+      "vertices": 24,
+      "queries": 4096,
+      "accepted_restricted_words": 729,
+      "weighted_B_extensions": 15625,
+      "fooling_set_size": 64,
+      "distinct_fooling_pairs_checked": 2016
+    }
+  ],
+  "four_color_query_total": 5460,
+  "all_exact_word_checks": 55553
+}

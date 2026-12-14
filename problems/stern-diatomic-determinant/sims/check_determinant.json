@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Python integers; no external dependencies",
+  "r_min": 0,
+  "r_max": 32,
+  "matrix_count": 33,
+  "translation_entry_checks": 12529,
+  "inverse_entry_checks": 12529,
+  "determinant_checks": 33,
+  "mod_two_rank_checks": 33,
+  "sign_pattern_r_1_through_12": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "examples": [
+    {
+      "r": 0,
+      "determinant": "2",
+      "smith_ones": 0,
+      "smith_twos": 1
+    },
+    {
+      "r": 1,
+      "determinant": "2",
+      "smith_ones": 1,
+      "smith_twos": 1
+    },
+    {
+      "r": 2,
+      "determinant": "-2",
+      "smith_ones": 2,
+      "smith_twos": 1
+    },
+    {
+      "r": 3,
+      "determinant": "4",
+      "smith_ones": 2,
+      "smith_twos": 2
+    },
+    {
+      "r": 4,
+      "determinant": "-4",
+      "smith_ones": 3,
+      "smith_twos": 2
+    },
+    {
+      "r": 5,
+      "determinant": "-4",
+      "smith_ones": 4,
+      "smith_twos": 2
+    },
+    {
+      "r": 6,
+      "determinant": "-8",
+      "smith_ones": 4,
+      "smith_twos": 3
+    },
+    {
+      "r": 7,
+      "determinant": "-8",
+      "smith_ones": 5,
+      "smith_twos": 3
+    },
+    {
+      "r": 8,
+      "determinant": "8",
+      "smith_ones": 6,
+      "smith_twos": 3
+    },
+    {
+      "r": 9,
+      "determinant": "-16",
+      "smith_ones": 6,
+      "smith_twos": 4
+    },
+    {
+      "r": 10,
+      "determinant": "16",
+      "smith_ones": 7,
+      "smith_twos": 4
+    },
+    {
+      "r": 11,
+      "determinant": "16",
+      "smith_ones": 8,
+      "smith_twos": 4
+    },
+    {
+      "r": 12,
+      "determinant": "32",
+      "smith_ones": 8,
+      "smith_twos": 5
+    },
+    {
+      "r": 32,
+      "determinant": "2048",
+      "smith_ones": 22,
+      "smith_twos": 11
+    }
+  ],
+  "scope": "Finite diagnostics only; manuscript proves every r analytically."
+}
