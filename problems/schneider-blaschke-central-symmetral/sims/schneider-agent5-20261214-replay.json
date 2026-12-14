@@ -1,0 +1,112 @@
+{
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "results": [
+    {
+      "path": "analysis_subcritical/SpectralOverlap5.lean",
+      "blob": "4fda0f341c65c1af65d749b9a6ecd1eb5263b688",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/analysis_subcritical/SpectralOverlap5.lean"
+      ],
+      "stdout": "'SpectralOverlap5.small_upper_eigenvalue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.square_completion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.determinant_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.cubic_margin_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.literal_determinant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.determinant_threshold_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/HopfFiber5.lean",
+      "blob": "8fd7d956b082e838c3da9a42b1be852dfa9d39a2",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/symmetry/HopfFiber5.lean"
+      ],
+      "stdout": "'HopfFiber5.schurDet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.jacobianGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.complexCoefficientReal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.complexCoefficientImag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.mixedCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.positiveCount' depends on axioms: [propext, Quot.sound]\n'HopfFiber5.transverseCount' depends on axioms: [propext, Quot.sound]\n'HopfFiber5.atLeastThree' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfMoment5.lean",
+      "blob": "b604d1072c9ae9d35c30c14e4880912033ca6554",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/research/HopfMoment5.lean"
+      ],
+      "stdout": "'HopfMoment5.sigmaTwo_re' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.sigmaTwo_im' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.moment_average' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.moment_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.c0_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.polynomial_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.weight_three_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.weight_three_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.variance_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfAllWeight5.lean",
+      "blob": "63476688e7b2b1c9c8042e31a382f4914ab36d11",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/research/HopfAllWeight5.lean"
+      ],
+      "stdout": "'HopfAllWeight5.shifted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.lower_coefficient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.negative_half_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.lower_coefficient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.negative_half_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.nonnegative_half_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.shifted_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.pi_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "analysis_subcritical/spectral_overlap_agent5.py",
+      "blob": "e413f871f9becce18496d787bdcaefd3506fefd7",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/analysis_subcritical/spectral_overlap_agent5.py"
+      ],
+      "stdout": "PASS: eleven exact multivariate polynomial identities.\nGeometric compact-gradient and spectral-overlap proof remains analytic.\n",
+      "stderr": ""
+    },
+    {
+      "path": "analysis_subcritical/a6_elliptic_barrier_check.py",
+      "blob": "232178d35ffdbf5ad12050704fc353c00b760093",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/analysis_subcritical/a6_elliptic_barrier_check.py"
+      ],
+      "stdout": "PASS: exact obstruction, all four spectral bounds, robust margins,\n      independent-scaling identities, and nonorthogonal congruence.\nnegative quadratic form: -123580665219311/455645250000000000\nrobust extreme-eigenvalue sum bound: -120375/8\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/SchneiderHopfFiber5.py",
+      "blob": "15b3ee8666d943f3f59ace9391c3cd8873e06419",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/symmetry/SchneiderHopfFiber5.py"
+      ],
+      "stdout": "PASS 12 exact algebraic checks\n - Schur gauge\n - curvature shear\n - gauge determinant\n - weight-two equation\n - mixed zero-weight equation\n - real-part polarization\n - zero-fiber gap\n - zero-fiber Jacobian\n - weight-three orientation example\n - positive zero companion\n - commutator sign\n - second-derivative compatibility\n",
+      "stderr": ""
+    },
+    {
+      "path": "geometric/SchneiderHopfCircle5.py",
+      "blob": "cba1e2fd6dc07b6e001cc255dd64318c661f5840",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/geometric/SchneiderHopfCircle5.py"
+      ],
+      "stdout": "t=0: determinant factor cos(theta)*(4*x**2 - 3); d=5\nt=2: determinant factor cos(theta)*(4*x**2 + 5); d=13\nt=-1: determinant factor cos(theta)*(4*(x - 1)*(x + 1)); d=4\nt=1: determinant factor cos(theta)*(4*x**2); d=4\nPASS cubic conversion, complex discriminant, determinant, four strict-negative fiber jets\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfMoment5.py",
+      "blob": "4448e77e0ae24c294b3b8db41428292f5c0023e1",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/research/HopfMoment5.py"
+      ],
+      "stdout": "PASS: universal complex curvature identity, all-weight rationalization,\n      polynomial positivity certificate, and variance sign check.\nPASS: independent exact audit of all parent weight-three identities.\n",
+      "stderr": ""
+    }
+  ]
+}
