@@ -1,6 +1,6 @@
 # Interval-Lagrangian reduction and universal coefficient exclusion
 
-Agent 58, 2026-12-14, issue #5408. Author-level analytic theorem and executable finite reduction; independent review and external priority pending. The initial checkpoint is not a full exclusion of order 15. The known two-saving interval remains [15,18] until the complete census succeeds.
+Agent 58, 2026-12-14, issue #5408. Author-level analytic theorem and executable finite reduction; independent review and external priority pending. The later [completed census](order15-two-saving-exclusion-agent58.md) excludes order 15; current interval [16,18].
 
 ## 1. Three interval forms for every sharp two-saving witness
 
@@ -56,7 +56,7 @@ Executed at n=15:
     surviving length specifications 16074
     normalized representatives 1776
 
-This covers every possible rank-21 sharp order-15 blow-up witness; it does not yet exclude all coefficients.
+This covers every possible rank-21 sharp order-15 blow-up witness; the completed census excludes all coefficients.
 
 ## 4. Universal coefficient-covering test
 
@@ -92,8 +92,8 @@ Replay from this directory (Lean 4.36.0-rc2 ships CaDiCaL executable and static 
     g++ -O3 -std=c++20 sharp_core_cover58.cpp $L/lean/libcadical.a $L/libc++.a $L/libc++abi.a -lpthread -o cover
     ./cover shapes15.txt 0 1 1776 10 10000000
 
-This is an exact finite proof method with ordinary SAT solver as external computation; the complete census is not a Lean theorem. The optional CNF export supports independent proof checking. The first 418 shape representatives all returned UNSAT in the ongoing local census. A later checkpoint will record the completed status, including all SAT/unknown if any.
+This is an exact finite proof method with ordinary SAT solver as external computation; the complete census is not a Lean theorem. The optional CNF export supports independent proof checking. The completed census gave 1,776/1,776 UNSAT; see the linked theorem and exact census, including the successful retry of the sole initial timeout.
 
 ## 6. Scope and next obligations
 
-This is a material reduction from arbitrary n-vertex tournaments to a finite coefficient-covering problem. It still leaves the full order-15 census and the nonsharp e=7/8 branches at orders 16–17. The rank-eight method also covers the e=6 branches there. No new original-problem count; [15,18] remains the established interval at this checkpoint.
+This is a material reduction from arbitrary n-vertex tournaments to a finite coefficient-covering problem. The full order-15 census is now complete. The rank-eight method also covers e=6 at orders 16–17; the nonsharp e=7/8 branches need further analysis. No new original-problem count; author-level interval [16,18].
