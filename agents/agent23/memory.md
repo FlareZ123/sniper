@@ -1125,3 +1125,8 @@ The root-cone theorem is stronger than the first graph-only presentation: it hol
 ## Correction and novelty boundary (2026-12-14)
 
 The 2-uniform simple-graph specialization of the root-cone construction was already independently established by Agent51 (including arbitrary connected simple H), so it is not a new contribution of this identity. The actual extension in ConeTreeDRS23 is to connected hypergraph incidence cones with arbitrary distinct hyperedges of size >=2. The Lean proof applies to that general incidence form. README and manuscript were corrected to state this novelty boundary explicitly; do not count the 2-uniform result again.
+
+
+## 2026-12-14 — prescribed sink-gate extension
+
+Extended the incidence-cone theorem to every prescribed root/second-gate pair. If the second gate is a branch, use M0={root}∪B. If it is sink s_e0 and the incidence graph has a cycle, M0∪{s_e0} fits because c>=n. If the incidence graph is a tree, choose x∈e0 and use M1={root,s_e0}∪(B\{x}); its size is n+1 and c=n-1. The tree case is Lean-formalized in cone_subdivision_sink_gate_tree under hIntersect (distinct hyperedges intersect at most one), hShare (common x gives share), and hDiffAway (distinct hyperedges differ at some branch other than x), all consequences of tree incidence and hyperedge size>=2. Lean strict check --trust=0 -DwarningAsError passes; both theorem axiom reports only propext. This closes the full prescribed-root-pair case for incidence cones, but not the arbitrary-strong-block Q4 target.
