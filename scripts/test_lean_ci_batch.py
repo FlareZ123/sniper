@@ -163,6 +163,55 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_batch(self.raw())
 
+    def test_same_source_disjoint_groups_preserve_exact_scopes(self):
+        # A request of 24 named declarations exceeds a single audit's cap.
+        # Historical bytes and per-group allowlists/strict statement inputs
+        # must remain separate, even though the source pins are identical.
+        self.requests = [dict(self.requests[0], declarations=[f"Proof.t{i}" for i in range(16)],
+                              allowed_axioms=["propext"]),
+                         dict(self.requests[0], declarations=[f"Proof.t{i}" for i in range(16, 24)],
+                              expected_statements={f"Proof.t{i}": "True" for i in range(16, 24)})]
+        parsed = parse_batch(self.raw())
+        self.assertEqual([len(x["declarations"]) for x in parsed], [16, 8])
+        manifest = self.prepare()
+        for i in ("01", "02"):
+            self.assertEqual((self.prepared / i / "source.lean").read_bytes(), self.data[0])
+        self.assertEqual(manifest["entries"][0]["request"]["allowed_axioms"], ["propext"])
+        self.assertEqual(manifest["entries"][1]["request"]["allowed_axioms"], [])
+        self.assertEqual(json.loads((self.prepared / "02" / "expected-statements.json").read_bytes()),
+                         self.requests[1]["expected_statements"])
+        def fake_run(prepared, out, **kw):
+            out.mkdir()
+            (out / "manifest.json").write_text("{}")
+            self.assertTrue(kw["kernel_replay"])
+            return 2 if prepared.name == "01" else 0
+        with patch("lean_ci_batch.run", side_effect=fake_run) as mock:
+            self.assertEqual(run_batch(self.prepared, self.out), 1)
+            self.assertEqual(mock.call_count, 2)
+        report = json.loads((self.out / "manifest.json").read_bytes())
+        self.assertEqual([x["status"] for x in report["results"]], ["outside-allowlist", "pass"])
+        self.assertEqual([len(x["request"]["declarations"]) for x in report["results"]], [16, 8])
+
+    def test_same_source_groups_reject_conflicting_pins_and_overlaps(self):
+        first = self.requests[0]
+        self.requests = [first, dict(first, declarations=["b"], blob="0" * 40)]
+        with self.assertRaisesRegex(ValueError, "conflicting blob pins"):
+            self.prepare()
+        self.assertFalse(self.prepared.exists())
+        self.requests = [first, dict(first, declarations=["b"]), dict(first, declarations=["a", "c"])]
+        with self.assertRaisesRegex(ValueError, "overlapping declaration groups.*a"):
+            self.prepare()
+        self.assertFalse(self.prepared.exists())
+
+    def test_same_path_different_revisions_remain_independent(self):
+        first = self.requests[0]
+        live = git(self.repo, "rev-parse", "HEAD").decode().strip()
+        data = (self.repo / first["source"]).read_bytes()
+        self.requests = [first, dict(first, revision=live, blob=blob_sha(data))]
+        self.prepare()
+        self.assertEqual((self.prepared / "01" / "source.lean").read_bytes(), self.data[0])
+        self.assertEqual((self.prepared / "02" / "source.lean").read_bytes(), data)
+
     def test_batch_input_bounds_and_strict_kernel(self):
         raw = self.raw()
         self.assertEqual(len(parse_batch(raw)), 2)

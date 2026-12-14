@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional bounded batch of independent, exact-pinned Lean CI audits."""
+"""Optional bounded batch of exact-pinned Lean CI audits, including disjoint same-source groups."""
 import argparse
 import json
 from pathlib import Path
@@ -31,7 +31,7 @@ def parse_batch(raw):
     entries = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     if not isinstance(entries, list) or not 2 <= len(entries) <= 4:
         raise ValueError("batch requires 2-4 independent pinned requests")
-    selected, seen = [], set()
+    selected, seen = [], {}
     for entry in entries:
         if not isinstance(entry, dict) or not REQUIRED <= set(entry) <= REQUIRED | OPTIONAL:
             raise ValueError("invalid batch request fields")
@@ -39,10 +39,22 @@ def parse_batch(raw):
         if (not isinstance(source, str) or len(source) > 1024 or not (SOURCE_PATH.fullmatch(source) or gzip_source(source))
                 or not all(isinstance(s, str) and SHA.fullmatch(s) for s in (revision, blob))):
             raise ValueError("every request needs an exact problem-local .lean or .lean.gz path, commit and blob")
-        if (source, revision) in seen:
-            raise ValueError("combine declarations for duplicate source/revision requests")
-        seen.add((source, revision))
         declarations = name_list(entry["declarations"], True)
+        # Multiple bounded groups may audit the same exact historical source.
+        # Reject inconsistent pins and overlapping names rather than merging
+        # scopes or silently repeating checks under another allowlist.
+        key = (source, revision)
+        if key in seen:
+            prior_blob, prior_names = seen[key]
+            if prior_blob != blob:
+                raise ValueError("same source/revision has conflicting blob pins")
+            overlap = prior_names.intersection(declarations)
+            if overlap:
+                raise ValueError("overlapping declaration groups for same source/revision: "
+                                 + ", ".join(sorted(overlap)))
+            prior_names.update(declarations)
+        else:
+            seen[key] = (blob, set(declarations))
         allowed = name_list(entry.get("allowed_axioms", []), False)
         kernel = entry.get("kernel_replay", True)
         if type(kernel) is not bool:
