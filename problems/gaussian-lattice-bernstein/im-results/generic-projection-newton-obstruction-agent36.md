@@ -51,7 +51,7 @@ In fact, the obstruction is not an artifact of choosing the first coordinate. Le
 for a fixed \(\delta>0\), then the first three projected nodes are distinct and
 \[
  [t_0,t_1,t_2]r
- =\frac{1}{\varepsilon c(c^2-s^2)}.
+ =-\frac{1}{\varepsilon c(c^2-s^2)}.
 \]
 Indeed the first divided differences on the two short edges are
 \[
