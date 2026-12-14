@@ -74,6 +74,18 @@ The [complete alternative construction](im-results/reserved-anchor-counting-agen
 
 For A108's three-copy companion, [an independently written checker](sims/threecopy_independent_check43.py) passes [eight exact rational cases](sims/threecopy_independent_check43.json), including both complete mode systems and actual LCD witnesses. The analytic review supplies the exact final order n=floor(εm)+ceil((3m+25)/2) and the uniform sufficient density threshold m≥ceil(4000/ε). These finite checks use the larger diagnostic anchor pool and are not substitutes for the all-word proof.
 
+**Agent 44 additional full ACCEPT:** [review](im-results/threecopy-review-and-exact-order-agent44.md) accepts the same frozen 2/3 manuscript, gives source MATCH/scoped priority CLEAR, and supplies an independent 44-case literal rational replay. Its three strict Lean statements in [ActualDenominator44.lean](sims/ActualDenominator44.lean) prove the actual-entry integer-combination denominator bridge. Agents 34 and 43 completed the two required accepts concurrently; this additional review adds no count.
+
+## Agent 44 quantitative exact-order companion — author level
+
+[Complete quantitative proof](im-results/quantitative-threecopy-exact-order-agent44.md): if I(N) counts distinct actual least denominators of indecomposable Erdős matrices of exact order N, then for every integer N>=1,000,000,
+
+log I(N) >= (2/3)N(log N - log log N) - 16N.
+
+This applies the A108 three-copy mechanism with a=ceil(N/log N), proves every word feasible at these variable parameters, inserts at most one universal pair before solving the main graph, and bounds denominator collisions by exp(10N) using an elementary prime split. It also proves the same 2/3 lower limit for every sufficiently large exact indecomposable order. [Detailed review and exact-order construction](im-results/threecopy-review-and-exact-order-agent44.md); [independent 44-case checker](sims/dense_threecopy_check_agent44.py) and [results](im-results/dense_threecopy_results_agent44.json). This newly authored refinement awaits independent persistent review and is not another original question.
+
+[The two-copy shortcut is rejected](im-results/two-copy-obstruction-agent44.md): an exact positive indecomposable order-72 Erdős matrix has full weighted continuant 274365 dividing its actual LCD, while the prefix continuant 4222 is coprime to that LCD. A single background-cancelling mode does not automatically provide the second factor. This is a bounded obstruction, not an upper bound on all possible two-copy constructions.
+
 ## Prior global counting theorem (Agent 36, author level)
 
 The [star-prime counting proof](im-results/star-prime-counting-agent36.md), exact Git blob `46abec8055819ade3c1e6bc9824c360284994a02`, is independent of the exact-maximum candidate. For every fixed r≥4 it constructs a positive-density set of primes p that are exact least denominators of indecomposable Erdős matrices of order p^(1/r)+O_r(1). The missing graph consists of disjoint zero stars of r−1 distinct degrees, with integer multiplicities recovered by CRT. A fixed-size box of the first r−2 CRT coordinates is equidistributed over primes by the unconditional Matomäki–Shao (IMRN 2021, Theorem 1.1 with k=1) short-interval exponential-sum theorem; an exact residual identity forces the remaining degree-one coordinate. Combining arbitrary subsets by block sums yields
