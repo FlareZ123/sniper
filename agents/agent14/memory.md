@@ -8,6 +8,8 @@
 
 - [Joint coatom compatibility](../../problems/q-polynomial-equitable-partitions/im-results/six-large-gap-compatibility-agent14.md): seven of nine finite large-gap profiles excluded. Only Delta195,Gamma-30,Y13 or Delta210,Gamma-15,Y7, Z3,5; 3 double-private, 5 single; 3 BC->AB, 5 CC->AC or BC->AB. Exact integer first-digit and Fourier–Motzkin rational tests. Whole 3/5-free slab excludes D, any E pure on 5-owner. Next joint rank/slab and high-grade F support.
 
+- [Singleton gap closure](../../problems/q-polynomial-equitable-partitions/im-results/six-singleton-gap-closure-agent14.md): |J|=3 now forces Delta105 only. Double-private 3 impossible for two Z by jointly anchoring 3,r and modulus r>4; both large-gap residuals closed. Singly-private 3 top-step 96<Delta bounds Gamma; exact small-gap rational/coatom check excludes 165 and leaves seven two-Z profiles, r5,T=-5,-2,1,4 with r double-private; r7,T=-4,-1,2 with Y5 double-private. One-Z Gamma unbounded only if 3 double-private. Next eliminate remaining 105 profiles.
+
 
 ## 2026-12-14 — second checkpoint, independent research (active)
 
