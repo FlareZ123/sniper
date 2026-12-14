@@ -46,6 +46,19 @@ Substitution of either A or B gives (0,10,14,13,9,7,2).
 
 All five spine vertices have degree at least two, while every attached leaf has degree one. Hence the spine is the unique induced path on the non-leaf vertices. An isomorphism must preserve or reverse the spine. The two vectors are neither equal nor reversals, so the caterpillars are non-isomorphic.
 
+## A general coefficient formula when exactly four spine positions bear leaves
+
+Suppose exactly one spine position r has zero leaves, and the other four positions have positive leaf counts. Let M be the set of positive positions whose leaf count is at least two. Write P_5 for the spine path on positions {0,1,2,3,4}. For each vertex cover S of P_5 with r not in S and M contained in S, form the four-vertex cover of the caterpillar by selecting the spine vertex at every position in S and the unique leaf at every positive position outside S.
+
+Every four-vertex cover arises uniquely this way: a group with at least two leaves forces its spine vertex, while a one-leaf group allows either its spine vertex or its leaf. The induced graph on the selected cover is P_5[S] together with isolated selected leaves. Define sigma(S) to be 4 if P_5[S] has no edges, and otherwise the number of vertices of S incident to every edge of P_5[S]. Then
+
+[
+[t^3q^5]X_T(1,q,q^2,q^3;t)
+=sum_{substack{S	ext{ vertex cover of }P_5\r\notin S, M\subseteq S}}sigma(S).
+]
+
+The complete list of spine-path vertex covers and their sigma values is kernel-checked in FiveSpinePair.lean. In particular, this coefficient depends only on the zero-leaf position r and on which of the four positive leaf counts are at least two; the magnitudes of counts above one do not affect it.
+
 ## Exact coefficient of t^3q^5
 
 Use colors 0,1,2,3, with color j contributing q^j. The coefficient in question counts proper colorings that use exactly three colors and whose color-index sum over all eleven vertices is five.
