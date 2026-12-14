@@ -30,6 +30,14 @@ n\ge s+t+\max(m,2).
 
 A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). The [C4-fibre checker](sims/verify_c4_fiber_support.py) verifies 200 cases, and the [sampled general-fibre checker](sims/verify_general_fiber_support.py) verifies 2,880 constructions over cores of orders 4–6, including reduction back to the original core.
 
+## Explicit partial involution for separated features
+
+For a nontrivial reduced core R, there is now an explicit involution on a natural subfamily. Start with a connected leafless point-distinguishing core R and two distinct vertices u,r. Replace u by a true-twin clique of size s+1 and attach t leaves to r, with no other leaves or nontrivial sibling classes. The resulting graph reduces to R and has (s(G),t(G))=(s,t).
+
+The map that swaps the roles of u and r—expand r to a clique of size t+1 and attach s leaves to u—is an involution on the isomorphism classes of this separated single-feature family. The unique sibling class and unique tuft root make the construction data recoverable from the graph; applying the map twice restores the original. It preserves the reduced core and exchanges the statistics.
+
+This does not cover multiple sibling classes or tuft roots, nor the case where the tuft root merges with the sibling class during reduction. See the [separated-feature involution note](im-results/separated-feature-involution-agent136.md). The full bijection remains open.
+
 ## Established source results (not new here)
 
 - Theorem 1: the isomorphism-type generating series sum_G x^{s(G)}y^{t(G)}, over connected unlabeled graphs of order n, is symmetric in x,y.
