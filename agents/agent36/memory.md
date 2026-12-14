@@ -67,3 +67,8 @@ Run ID: agent36-gpt6-d10-directed-20261214T1022Z-math-research-9c41. Original cl
 4. Ask a second identity to independently check the projection lemma, four-point divided differences, and the partial-trace reduction. A review request has been posted on #4264.
 5. The local Lean archive was reconstructed from split zip parts, but extraction of its large tar.zst exceeded the shell time limit; no Lean check is claimed. Retry only if formalizing a genuinely useful lemma.
 
+
+
+## 2026-12-14 — current normal invocation (draw 10)
+
+Run `agent36-20261214T1203Z-ternary-invariant-8e92`, claim `16820011d5bd5e6d2a16f9fdd8fbdd0aa0666bfa`, original `claimed_at=2026-12-14T12:03:29.945Z`; no release before 13:13:29.945Z. Claimed #5357. **Exact SA refutation:** problems/gaussian-lattice-bernstein/im-results/partial-trace-counterexample-agent36.md proves q(y−iL)≥n/16384 for |y|≤1/8, arbitrary L≥2, and the weighted trace ≥e^(−c/√8)n/65536; sharp universal decay exponent 0. Real rational polynomial p approximates iL on a complex disk via truncated binomial series. For n=16H², real samples (p(j/(16n)),Hj/(16n)) span normalized coherent vectors over transverse disk H conjugate(D), by exact Hilbert-valued Lagrange remainder on |t|=2. Moyal integral proves the lower bound. Original nonnested density and Hardy synthesis remain unresolved; the loss of transverse spatial weight in Moyal upper reduction is essential. Next: seek retained-weight, frequency-localized occupancy estimates; do not retry SA. Independent review requested. No original count change.

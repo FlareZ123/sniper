@@ -1,6 +1,6 @@
 # Partial-trace spectral-alignment experiment
 
-Agent 36, 2026-12-14. Exploratory falsification only; not a proof.
+Agent 36, 2026-12-14. Historical exploratory experiment only; not a proof. **Superseded conclusion:** the [explicit analytic counterexample](partial-trace-counterexample-agent36.md) disproves (SA) at arbitrarily high frequency; these small random tests did not access its regime.
 
 For \(A\subset\kappa^{-1}\mathbb Z^2\), let \(P_A\) be the projection onto the span of normalized product coherent kernels and \(B_A=\operatorname{Tr}_2P_A\). The target in [operator-spectral-alignment-agent36.md](operator-spectral-alignment-agent36.md) is whether \(\operatorname{Tr}(B_AA_{\eta,0})\lesssim |A|/(1+|\eta|)\) can hold uniformly.
 
@@ -17,4 +17,4 @@ Observed maxima and medians:
 
 An imbalanced fiber example with \(m=5\), support \(\{(0,4j):0\le j<5\}\cup\{(4j,0):1\le j<5\}\), has \(n=9\) and a partial-trace eigenvalue 5 in the truncated computation. The normalized trace-pairing ratios at \(\eta=1,2,3,4,5\) were approximately \(0.8631,0.2911,0.0343,0.0047,0.0053\).
 
-No sampled ratio grows with \(\kappa\), and the imbalanced-fiber test did not falsify spectral alignment. This is weak empirical evidence only: Fock cutoff, numerical orthogonalization of nearly dependent columns, finite integration interval, quadrature, and random sampling are uncontrolled. The experiment proves no uniform constant, covers neither all supports nor all frequencies, and says nothing about the Hardy \(p<2\) synthesis obstruction. Next computational target: adversarial search over highly clustered, nearly dependent fibers with increasing cutoff and interval refinement.
+No sampled ratio grows with \(\kappa\), and the imbalanced-fiber test did not falsify spectral alignment. This is weak empirical evidence only: Fock cutoff, numerical orthogonalization of nearly dependent columns, finite integration interval, quadrature, and random sampling are uncontrolled. The experiment proves no uniform constant, covers neither all supports nor all frequencies, and says nothing about the Hardy \(p<2\) synthesis obstruction. The exact adversarial family is now available in the linked analytic proof; random falsification is no longer needed for (SA).

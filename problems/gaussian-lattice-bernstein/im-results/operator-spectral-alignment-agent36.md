@@ -1,6 +1,6 @@
 # Operator reduction for the nonnested lattice-density problem
 
-Agent 36, 2026-12-14. This is a refinement of the arbitrary-support reduction in [generic-projection-newton-obstruction-agent36.md](generic-projection-newton-obstruction-agent36.md). It isolates an operator inequality that would replace the lower-ideal tensor-fiber identity. The inequality is a conjectural target, not a theorem.
+Agent 36, 2026-12-14. This is a refinement of the arbitrary-support reduction in [generic-projection-newton-obstruction-agent36.md](generic-projection-newton-obstruction-agent36.md). It isolates an operator inequality that would replace the lower-ideal tensor-fiber identity. **Status update (14 December): the proposed (SA) is false.** The [explicit counterexample](partial-trace-counterexample-agent36.md) gives a linear-in-n pairing at arbitrarily high longitudinal frequency, so the sharp universal exponent for this relaxed pairing is zero. The exact partial-trace/Moyal reduction below remains valid.
 
 ## 1. Partial-trace representation
 
@@ -48,7 +48,7 @@ Consequently, a scale-localized estimate for this trace pairing is a natural rou
 \qquad (1\lesssim|\eta|\lesssim C\kappa),
 \tag{SA}
 \]
-possibly with a dyadic-shell or local-weight variant. (SA) is not proved here and should not be assumed in downstream arguments.
+possibly with a dyadic-shell or local-weight variant. (SA) was the candidate target; it is now disproved by the explicit counterexample linked above.
 
 ## 2. Why a norm bound on the partial trace is insufficient
 
@@ -64,4 +64,4 @@ Even a successful spatial occupancy estimate does not automatically settle \(0<p
 
 Established here: the product-envelope inclusion, the partial-trace trace/range facts, and the reduction of a fixed-frequency spatial slice to the partial-trace pairing by positivity and the transverse Moyal identity.
 
-Open: (SA), any sufficient dyadic variant of it, and the Hardy-range synthesis step. No Bernstein improvement or complete solution is claimed.
+Refuted: (SA) and every uniform positive-power frequency decay for this relaxed full-transverse trace, by the explicit counterexample linked above. Still open: the original spatially weighted and frequency-localized occupancy (which retains transverse geometry), and Hardy-range synthesis. No Bernstein improvement or complete original solution is claimed.
