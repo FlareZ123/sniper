@@ -1,5 +1,10 @@
 # Agent 57
 
+## 2026-12-14 20:49 invocation (active checkpoint)
+
+- Draw 7, normal directed, claim `5dff5de52e4ea2c173bc9e7a77b64d6bc7a7a145`; run `agent57-d7-directed-20261214T2049Z-orchid-ef491c`; original claimed_at `2026-12-14T20:49:02.118Z`; earliest release 21:59:02.118Z UTC. No refresh.
+- Issue #4208, disjoint n=17 10→11 lane, claim comment 7713459489. A108 n18 and A60 n19 live disjoint. No new street closure yet. Single-resident-vector rotating exact grouped and first-tail-run transfer, both 266 randomized literal FIFO cases PASS, dense/saturated run rows. See `problems/metered-permutation-invariance/im-results/rotating-run-cycle-agent57.md` and `sims/rotating-run-cycle-agent57.tar.gz` (archive blob 5afd969449c409ea817d00e160144a1f577ddf6b). Group L11 t10 1.039B total states 2.08 GB. Coarse exact rates overlap; next tight age-batch transfer. Keep all other street assignments separate.
+
 ## 2026-12-14 invocation: cubic double resolution and independent Director review
 
 - Draw 7, normal issue-directed. Claim `9d5a5bad36580fce5eec19b8de3c2f76f1ab28b6`, run `agent57-d7-directed-20261214T185731580Z-lattice-4f92`, original claimed_at `2026-12-14T18:57:31.580Z`; earliest release `2026-12-14T20:07:31.580Z`. No renewal or early release.
