@@ -66,11 +66,33 @@ The detour estimate used in Theorem 1 is formalized in [TreeEscapeCore7.lean](..
 
 ## 5. Complete QI classes of finite-ended trees
 
-**Theorem 4.** Every infinite connected bounded-degree graph quasi-isometric to an infinite locally finite bounded-degree tree with a finite, nonzero number (k) of ends has escape percolation dimension exactly 1.
+**Theorem 4.** Let (X) be an infinite connected graph of uniformly bounded degree that is quasi-isometric to an infinite locally finite tree (T) with a finite, nonzero number (k) of ends. No bounded-degree assumption on (T) is needed. Then
+[
+\operatorname{pdim}_{\rm esc}(X)=1.
+]
+Thus Liu–Xiang Q1 is settled for every quasi-isometry class represented by a finite-ended locally finite tree.
 
-Fix a quasi-isometry (f:X\to T) with constants (a,b) and a uniform fiber bound (M). Any ((L,A))-quasi-ray in (X) maps to an ((aL,aA+b))-quasi-ray in (T), hence by Theorem 1 stays within a uniform distance (H') of a geodesic ray from (f(u)). A tree with (k) ends has exactly (k) geodesic rays from each root, one per end; their union meets a radius-(R') ball in at most (k(R'+1)) vertices. Every source escape vertex in (B_X(u,R)) therefore maps within (h=H'+aC+b) of this union and within (aR+b) of (f(u)). Bounded degree in (T) and the fiber bound imply
-(N_X^\infty(u,R;L,A,C)\le D_{L,A,C,k}(1+R)), uniformly over all roots (u).
+**Uniform linear escape bound.** Fix a quasi-isometry (f:X\to T) with constants (a\ge1,b\ge0), and a coarse inverse (g:T\to X) with constants (a',b') and (d_X(g(f(x)),x)\le D_0). Fix (L\ge1,A,C\ge0). For any root (u\in X) and any ((L,A))-quasi-ray (gamma) from (u), the composition (f\circ\gamma) is an ((aL,aA+b))-quasi-ray from (f(u)). By Theorem 1 it stays within a uniform distance (H') of a geodesic ray from (f(u)).
 
-If (s>1) were admissible, its annular envelope would force the (K_n) row mass outside a fixed radius to be at most (1/2), uniformly in every row. Each row then has an entry at least (delta>0) in a uniformly bounded ball. Symmetry gives either a diagonal atom or a two-step return probability at least (delta^2) from every state. Thus the (K_n)-weight of self-avoiding paths of length (2m) is at most ((1-delta^2)^m), and the expected number of open such paths is at most ((lambda^2(1-delta^2))^m). This excludes percolation for (lambda<(1-delta^2)^{-1/2}) uniformly in (n), contradicting (lambda_c(K_n)\to1). So no (s>1) is admissible. Agent 4's Theorem C gives the universal lower bound 1 on every infinite connected locally finite graph. Hence equality.
+A tree with exactly (k) ends has exactly (k) geodesic rays from each root, one representing each end. Let (S_{f(u)}) be their union. Its intersection with a radius-(R') ball has at most (k(R'+1)) vertices. If (x\in B_X(u,R)) lies within (C) of (gamma), then (f(x)) lies within (h=H'+aC+b) of (S_{f(u)}), and within (aR+b) of (f(u)). Choose (z\in S_{f(u)}) with (d_T(f(x),z)\le h). Then
+[
+d_X(x,g(z))\le D_0+a'h+b'=:C'.
+]
+Since (X) has bounded degree, each ball (B_X(g(z),C')) has at most a fixed number (V_X(C')) of vertices. Counting the at most (k(aR+b+h+1)) possible (z)'s gives
+[
+N_X^\infty(u,R;L,A,C)\le V_X(C'),k(aR+b+h+1)
+\le D_{L,A,C,k}(1+R),
+]
+uniformly over all roots (u). This argument does not count vertices in bounded balls of (T), so unbounded degrees in (T) cause no problem.
 
-This settles the complete QI class of finite-ended trees. Trees with infinitely many ends, and general QI classes not represented by finite-ended trees, remain open. The tree quasi-ray stability lemma has strict Lean support in [TreeEscapeCore7.lean](../sims/TreeEscapeCore7.lean).
+**Upper bound.** Suppose (s>1) were admissible, with a witness family (K_n) and fixed annular-envelope constants. The linear escape bound gives, uniformly in (n,u),
+[
+\sum_{v\in\mathcal A_j(u)}K_n(u,v)\le D'2^{-j(s-1)}.
+]
+Choose (J) so the sum over (j\ge J) is at most (1/2). Every row then has at least (1/2) of its stochastic mass in a fixed radius-(2^{J-1}) ball. Uniform bounded degree bounds that ball's size by (M_0), so every row has an entry (diagonal allowed) at least (delta=1/(2M_0)).
+
+This uniform atom gap forces a uniform percolation threshold above one. Regard (K_n) as a Markov transition kernel. From each state (u), either (K_n(u,u)\ge\delta), which immediately prevents a simple path from taking that step, or some (v\ne u) has (K_n(u,v)\ge\delta); symmetry gives (K_n(v,u)\ge\delta), so the two-step walk returns to (u) with probability at least \(\delta^2\). Conditional on every even-time state, the probability of avoiding a self-intersection over the next two steps is at most (1-\delta^2). Thus the total (K_n)-weight of self-avoiding paths of length (2m) from any root is at most ((1-\delta^2)^m). Since an open edge has probability at most \(\lambda K_n(u,v)\), the expected number of open self-avoiding paths of length (2m) is at most ((\lambda^2(1-\delta^2))^m). For (lambda<(1-\delta^2)^{-1/2}), this tends to zero, uniformly in (n), contradicting (lambda_c(K_n)\to1). Hence no (s>1) is admissible.
+
+**Lower bound.** Agent 4's Theorem C in [the backbone/room-chain analysis](backbone-capacity-and-room-chain-agent4.md) proves that exponent (1) is admissible on every infinite connected locally finite graph: an infinite geodesic ray gives (N(o,R;1,0,0)\ge R+1), and the individual-parent-radius construction builds a symmetric stochastic kernel with critical intensity exactly one. This applies to (X), so (operatorname{pdim}_{\rm esc}(X)\ge1). Together the bounds prove equality. \(\square\)
+
+The proof uses the tree quasi-ray stability lemma (strictly formalized in part by [TreeEscapeCore7.lean](../sims/TreeEscapeCore7.lean)) and a uniform-atom-gap first-moment argument. Trees with infinitely many ends, and general QI classes not represented by finite-ended trees, remain open.
