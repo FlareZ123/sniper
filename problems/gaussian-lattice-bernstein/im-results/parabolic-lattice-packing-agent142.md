@@ -154,7 +154,7 @@ So the monomial all-real theorem (M1) is genuinely stronger than the **rational-
 
 ## Rational polynomial corollary for rational \(\kappa H\)
 
-The preceding integer-coefficient theorem and its rational-scale extension (G3) cover **every fixed rational polynomial** whenever \(D=\kappa H>0\) is rational. If \(Q\in\mathbb Q[t]\) has degree \(m\ge2\), select any positive integer \(C\) clearing its denominators and write \(P=CQ\in\mathbb Z[t]\), with integer leading coefficient \(a\ne0\). For any lattice point \((Ht,HQ(t))\), setting \(b=Dt\in\mathbb Z\) gives \(D Q(b/D)\in\mathbb Z\), hence \(D P(b/D)=C D Q(b/D)\in\mathbb Z\). The necessary divisibility and packing bound (G1) therefore apply unchanged:
+The preceding integer-coefficient theorem and its rational-scale extension (G3) cover **every fixed rational polynomial** whenever \(D=\kappa H>0\) is rational. If \(Q\in\mathbb Q[t]\) has degree \(m\ge2\), select any positive integer \(C\) clearing its denominators and write \(P=CQ\in\mathbb Z[t]\), with integer leading coefficient \(a\ne0\). For any lattice point \((Ht,HQ(t))\), setting \(b=Dt\in\mathbb Z\) gives \(D Q(b/D)\in\mathbb Z\), hence \(D P(b/D)=C D Q(b/D)\in\mathbb Z\). The necessary rational-scale divisor and packing bound (G3) therefore apply:
 \[
 \boxed{\quad\#\{(Ht,HQ(t)):t\in I\}\cap\kappa^{-1}\mathbb Z^2
 \le1+L|a|(\kappa H)^{1/m},\quad
