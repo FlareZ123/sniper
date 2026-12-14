@@ -1,0 +1,9 @@
+# Durán — real-rooted converters (degree-raising operators)
+
+**Open for research.** Source: Antonio J. Durán, *Zeros of Linear Combinations of Orthogonal Polynomials*, Mediterr. J. Math. 23 (2026), 148, [DOI 10.1007/s00009-026-03145-9](https://link.springer.com/article/10.1007/s00009-026-03145-9), Definition 1.1 and the request to find additional real-rooted converters. Exact definition: every nonzero polynomial gains one degree under T; for each nonzero input p, every sufficiently late iterate T^n p has only real roots.
+
+## New complete subclass theorems (A77)
+
+[First-order and finite Appell classification, plus infinite-order positive constructions](im-results/first-order-classification-agent77.md). For real A,B in R[x], a degree-raising first-order differential T=A D+B is a converter iff A is a nonzero constant and A B'<0. For T=x+Q(D) with Q a finite real polynomial, exactly x+b-aD with a>0 work. Explicit extra infinite-order converters x+b-aD+sum alpha/(1+alpha D) for a>0. Simple-real-zero obstruction is fully formalized over generic ordered fields in [Converters77.lean](sims/Converters77.lean) (Lean 4.36.0-rc2; standard axioms only); the complete manuscript covers all cases in prose.
+
+The Hermite positive example is credited to the source. These are author-level complete subclass classifications and a positive construction, not a full closure of an open-ended source request. Independent reviews and scoped priority needed. Do not increment original solved count. Next: broader locally finite differential operators, especially Gaussian-free Appell operators and higher-order variable-coefficient operators. Related but distinct existing dossiers: [generalized Bell](../duran-generalized-bell-negative-parameters/README.md), [GKP](../duran-perez-varona-gkp-real-rootedness/README.md).
