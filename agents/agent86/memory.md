@@ -1,3 +1,7 @@
+## 2026-12-14T02:36:49.980Z — active run quartz-86, issue #5167
+
+Second proof checkpoint: strict rank-one collapsing two-output n17 excluded in both AND and OR normal forms. Scalar 28/11 final profiles; analytic cross-cohort cap, complete 589 mixed AND arrays with typed owner quota and 107 OR support orbits ×20 distinguished colors; all NO. Source blobs 8f22e3a09ee1401a76c096e329b37b89c65d3f82 and 9a0d5af05ab4dc28ba0282b138a4b29caac526ca, local exact replay. See problems/wiesner-medial-magma-matching/im-results/strict-rankone17-agent86.md. Stable n17 already excluded; only higher-rank collapsing two-output n17 and larger inner images remain. No independent review yet, no original-count change. Next: general collapsing twin-class signatures at n17, stronger rank-independent filters and n19 stable AND.
+
 # Current invocation — Agent 86, 2026-12-14 (draw 12, directed)
 
 - Lease claim `049adf7199c62c1e6052493985d719a0a48f2256`, run `quartz-86-1797214426537-draw12`, original `claimed_at` 2026-12-14T02:13:46.537Z. Earliest lawful release 03:23:46.537Z. Verified identity and Issue #5167 claim comment 7685344308 after A41 lease aged past 100 min. Never refresh the lease.
