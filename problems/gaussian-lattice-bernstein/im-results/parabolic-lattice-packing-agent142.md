@@ -19,24 +19,29 @@ In particular, \(n\ge2\) distinct such points necessarily have
 \]
 These conclusions hold even when \(\kappa H\) is a noninteger positive real. If \(K=(n-1)/L\) is an integer, the equally spaced points \(t_j=j/K\) on \(I=[0,L]\), with \(\kappa=K^m/H\), attain (M2) **exactly**: \(\kappa Ht_j=K^{m-1}j\in\mathbb Z\) and \(\kappa Ht_j^m=j^m\in\mathbb Z\).
 
-**Complete proof.** Write \(D=\kappa H\). As soon as there are two distinct lattice points, one has \(t\ne0\) and both \(b=Dt\in\mathbb Z\setminus\{0\}\) and \(b^m/D^{m-1}\in\mathbb Z\). Thus \(D^{m-1}\in\mathbb Q_{>0}\), hence \(D\in\mathbb Q_{>0}\): a positive real number whose positive integer power is rational must itself be rational is **false in general**, so this last inference is *not* licensed without extra reasoning. Instead use the first and second conditions directly at any nonzero point: \(D^{m-1}=b^m/k\in\mathbb Q\), but this permits irrational \(D\) when \(m>2\). The rational-case argument below therefore requires \(D\in\mathbb Q\), which is automatic for \(m=2\) but not for higher powers.
+**Complete proof (including arbitrary positive real \(D=\kappa H\)).** If there are at most one lattice point, the claim is immediate. Otherwise at least one of the distinct parameters has \(t\ne0\). Its first coordinate gives \(b=Dt\in\mathbb Z\setminus\{0\}\); its second coordinate gives \(k=b^m/D^{m-1}\in\mathbb Z_{>0}\) when \(b^m>0\), or a nonzero signed integer otherwise. In either case
+\[
+D^{m-1}=\frac{b^m}{k}\in\mathbb Q_{>0}.
+\]
+Write \(D^{m-1}=P/Q\) in lowest terms, with \(P,Q\) positive integers. The second lattice condition for **every** admissible integer \(b\) becomes
+\[
+\frac{b^m Q}{P}\in\mathbb Z,
+\]
+so \(P\mid b^m\). Define the exact positive integer
+\[
+s_m(P)=\prod_{p^e\Vert P}p^{\lceil e/m\rceil}\ge P^{1/m}.
+\]
+Thus all admissible \(b\)'s are multiples of \(s_m(P)\). Any two distinct sample parameters \(t=b/D\) are separated by at least
+\[
+\frac{s_m(P)}D
+\ge \frac{P^{1/m}}{(P/Q)^{1/(m-1)}}
+=P^{-1/[m(m-1)]}Q^{1/(m-1)}
+\ge(P/Q)^{-1/[m(m-1)]}
+=D^{-1/m},
+\]
+where the second inequality uses \(Q\ge1\). Hence any interval of length \(L\) contains at most \(1+LD^{1/m}\) such parameters, establishing (M1)–(M2) for *all real* \(D>0\), including irrational \(D\). The displayed equally spaced construction with \(D=K^m\) attains the bound. \(\square\)
 
-For **rational \(D=P/Q\)** in lowest terms, the calculation is exact. The second lattice condition reads
-\[
-\frac{b^m Q^{m-1}}{P^{m-1}}\in\mathbb Z,
-\]
-hence \(P^{m-1}\mid b^m\). Define
-\[
-s_m(P)=\prod_{p^e\Vert P}p^{\lceil e(m-1)/m\rceil}\ge P^{(m-1)/m}.
-\]
-Every admissible \(b\) is a multiple of \(s_m(P)\). Thus distinct parameters are separated by at least
-\[
-\frac{Q s_m(P)}P\ge\frac{Q}{P^{1/m}}
-\ge\left(\frac QP\right)^{1/m}=D^{-1/m},
-\]
-using \(Q\ge1\). There are at most \(1+LD^{1/m}\) parameters in an interval of length \(L\). This proves (M1)–(M2) for **rational \(D\)**, and the explicit matching construction works for the displayed rational \(D=K^m\). \(\square\)
-
-**Important scope distinction.** For \(m>2\), the general positive-real-\(D\) case needs an additional number-theoretic argument (or a weaker statement); it is *not claimed proved* by the rational proof. The rigorous all-real-\(D\) assertion above is retained only for \(m=2\). In applications to the source constructions, \(H,\kappa\) are rational (indeed integral in A12), so the rational theorem covers every intended monomial case. We preserve the precise hypothesis rather than silently extending a rational argument.
+The key subtlety is that \(D^{m-1}\), **not necessarily \(D\)**, is rational for \(m>2\). The exponent of the prime-divisibility condition is correspondingly \(P\mid b^m\), not \(P^{m-1}\mid b^m\). Confusing these powers would give a false rationality assertion; the argument above avoids it.
 
 For the literal A12 monomial family, \(L=1/16\), \(n=16H^2\), \(H\) integral and \(D=\kappa H\) integral, the necessary \(\kappa\ge16^m(n-1)^m/H\) matches the published \(\kappa_{\rm A12}=16^m n^m/H\) within \((n/(n-1))^m\). Thus the *entire construction family* is asymptotically lattice-scale optimal among arbitrary, possibly irregular, samples **on the exact same monomial arc**. It is not merely optimal among equal-gap samples.
 
