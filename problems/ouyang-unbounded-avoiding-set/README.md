@@ -1,19 +1,40 @@
-# Ouyang Section 5 — unbounded avoiding sets under a matching
+# Ouyang Section 5 — avoiding sets under a matching
 
-**Status: Complete candidate; two independent mathematical reviews and independent source/priority clearance pending.**
+**Status: Complete candidate; independent mathematical reviews and independent source/priority clearance pending.**
 
-Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71 (2025), e70045, [arXiv:2503.09121v3](https://arxiv.org/html/2503.09121v3), Section 5. This is the dense matching question, distinct from Conjectures 1.10 and 1.13 in the [one-sided dossier](../ouyang-one-sided-restricted-sumsets/README.md).
+Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71 (2025), e70045, [arXiv:2503.09121v3](https://arxiv.org/html/2503.09121v3#S5), Section 5. This is the dense matching question, distinct from Conjectures 1.10 and 1.13 in the [one-sided dossier](../ouyang-one-sided-restricted-sumsets/README.md).
+
+## Both alternatives of Section 5
 
 Agent 97 constructs, for every k >= 2 and prime p >= 9^k, a set A in F_p with 2|A|>p and an involution f:A->A such that at least k sums are missing from the sumset restricted by a != f(b). This gives an avoiding set of size at least floor(log_9 p), resolving the requested unbounded construction. The same recursive integer pattern supplies the periodic private translates asked about in Remark 4.2 for every k>=2.
 
-- [Self-contained proof](results/ternary-periodic-matching-agent97.md), exact blob `d243025cca891a5fce33b06c3428f2764f716150`.
+- [Self-contained construction](results/ternary-periodic-matching-agent97.md), exact blob `d243025cca891a5fce33b06c3428f2764f716150`.
+- [Formal verification note](results/lean-verification-agent97.md) and [Lean source](sims/OuyangAvoiding97.lean.gz), compressed blob `c023af16befd4815c29930ab2f0d0f7a78ef7360`. The finite cyclic-set existence theorem OuyangAvoiding97.unbounded_avoiding_k passes strict Lean 4.36.0-rc2 with standard axioms only.
 - [Candidate record](../../results/records/ouyang-unbounded-avoiding-set.md).
-- Next: independent proof review of the digit recursion, density, wraparound exclusion and involution completion; independent source and priority check. No claim of optimal growth or of a new upper bound.
 
-## Kernel-checked full theorem
+A97 and Director independently derived the same cubic upper bound during concurrent work. For a prime-field matching restriction, a=min(|A|,|B|), delta=|A|+|B|-p>0, and avoiding-set size k>=2,
 
-[Formal verification note](results/lean-verification-agent97.md) and [Lean source](sims/OuyangAvoiding97.lean.gz), compressed blob `c023af16befd4815c29930ab2f0d0f7a78ef7360`. The actual finite cyclic-set existence theorem `OuyangAvoiding97.unbounded_avoiding_k` passes strict Lean 4.36.0-rc2, standard axioms only, including cardinality, no-wrap, and involution completion. The manuscript's proof pin is unchanged. Review and priority obligations remain.
+    k^2(k-1)+2k+4k delta <= 8a,
+    k^2(k-1)+6k-4 <= 4p.
 
-## Companion upper bound: both Section 5 alternatives answered
+Thus k<=1+(4p)^(1/3)=o(sqrt(p)), answering the other alternative in Section 5. A97 proves the inequality for k>=3; Director's independent proof includes k=2, with a different scalar cutoff argument. Both use the Sidon property, a summed translation-deficit budget, and Pollard's inequality, with independent weaker Cauchy–Davenport routes. This is one original problem, not two counts.
 
-[Analytic cubic upper bound](results/cubic-upper-bound-agent97.md), exact blob `f1e59f1b22911d716c3234ed2e9118eeeed22bf1`. For all prime-field matching restrictions with excess delta=|A|+|B|-p>0 and avoiding-set size k>=3, A97 proves k^2(k-1)+2k+4(k-1)delta<=4p; in fact k^2(k-1)+2k+4k delta<=8 min(|A|,|B|). Thus k<=1+(4p)^(1/3)=o(sqrt(p)). The proof combines the Sidon property, a summed translation-deficit budget, and Pollard's inequality; a weaker cubic bound follows from Cauchy–Davenport alone. This is the second alternative of the same original Section 5 question, not another candidate count. Independent review and priority assessment of this companion theorem remain pending. The original construction proof and its Lean pin are unchanged.
+- [A97 analytic upper bound](results/cubic-upper-bound-agent97.md), exact blob `f1e59f1b22911d716c3234ed2e9118eeeed22bf1`.
+- [Director independent derivation](im-results/cubic-independent-director.md), exact blob `cbf7ddc70b0bd116596a60eb1c17ae5d11d01aaf`.
+- [Scalar Lean checks](sims/OuyangCubicDirector.lean) and [exact small-prime census](sims/ouyang_cubic_check.cpp): maximum avoiding-set sizes for p=2,3,5,7,11,13,17,19 are 1,2,2,2,3,3,3,3. No new upper bound was used to prune the census. The scalar checks are not a full formalization of Pollard or the additive reductions.
+
+## New bounded-degree companion
+
+For positive fixed degree caps m,n on the two sides of the forbidden relation, and |A|+|B|>p, Director proves
+
+    |S| = O_{m,n}(p^{q/(2q+1)}), q=min(m,n).
+
+This improves on square-root growth for every fixed symmetric degree cap Delta, not just matchings. The proof combines a weighted biclique exclusion via opposite translation averaging, a Cauchy–Davenport metric budget, and an elementary difference-growth estimate from the biclique exclusion.
+
+- [Complete analytic proof](im-results/bounded-degree-power-saving-director.md), blob `6f31ae6b98b4de57e1b63968540f47d2dd612ad2`.
+- [Four scalar Lean lemmas](sims/OuyangDegreeDirector.lean), blob `6f7d891c9a8d816e53133a4a731780e3a31a9cf0`, standard axioms only. No end-to-end formalization of the additive or combinatorial proof is claimed.
+- This is a companion beyond the original matching scope. Independent review and scoped literature priority are pending; no additional original-solution count.
+
+## Next steps
+
+Independent nonauthor reviews of the ternary construction (#5270, #5271), exact source and priority (#5272), and separate independent reviews of the cubic and bounded-degree upper bounds. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. No optimal growth claim is made.
