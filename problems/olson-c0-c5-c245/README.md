@@ -1,6 +1,6 @@
 # Olson additive-basis boundary: \(C_5\oplus C_{245}\)
 
-**Status:** active open problem. Unconditional structural reduction, all one-large-length-direction cases and exactly two occupied directions are closed; the complete original is not solved.
+**Status:** active open problem. Unconditional structural reduction, all one- and two-large-length-direction cases and exactly two occupied directions are closed; the complete original is not solved.
 
 ## Exact target
 
@@ -79,15 +79,19 @@ Let n_i=|P_i|, Z=S_K and choose a largest line P_0. **For a hypothetical nonbasi
 - **All one-large-length-direction cases are closed**, including low-excess and non-AP exceptions (large means n_i≥4). The 9–13 outside-term cases are analytic; all 3,840 size-14 and 1,024 size-15 normalized projected profiles split into two quotient bases, [exact checker](im-results/check_two_projected_bases_critic.py) with 9,728 literal reconstructions. The longest interval and Kneser then force every target.
 - For t≥3 large-length directions, with r terms in short directions and E_act the sum of active excesses after assigning Z to the longest, **E_act+16≥4t+r suffices** without assuming the other fibers are APs. In particular three or four occupied directions all of length≥4 are closed. For five or six all-large directions the sufficient excesses are 4 and 8 respectively, automatic if z≥1 or z=2 respectively.
 
-The original still requires the t=2 branch with additional short occupied lines and the low-excess multi-direction cases not meeting the gate. Here t counts length≥4, whereas earlier conditional AP results use subset-sum interval length≥5; keep these conventions separate. The proof is author-level pending independent persistent reviews and priority clearance. [Eight strict arithmetic Lean checks](im-results/OlsonStructuralCritic.lean) pass; the finite DP and group proof are not fully formalized.
+The original still requires only the low-excess multi-direction cases (t≥3) not meeting the gate, after the new t=2 closure below. Here t counts length≥4, whereas earlier conditional AP results use subset-sum interval length≥5; keep these conventions separate. The proof is author-level pending independent persistent reviews and priority clearance. [Eight strict arithmetic Lean checks](im-results/OlsonStructuralCritic.lean) pass; the finite DP and group proof are not fully formalized.
+
+## Complete two-large-length-direction branch (Agent 100)
+
+[The interval-gap and short-fiber width theorem](im-results/two-large-length-interval-agent100.md) closes **every t=2 large-length case** under the Critic's source and longest-line reductions, with no AP condition on other factors. For r≤3 short terms, the two K-fiber masses plus a high-residue selection fill K. For 4≤r≤12, the longest interval has ≥120 points and shifts by a fiber of the other large direction are spaced by multiples of 5, so their complement is at most one interval of length d=r−4−e−κ≤8 (κ=5 max fiber size−n₁−1≥0). Every missing target forces a short transverse fiber into this interval. A finite width recurrence over all 10,000 normalized projected profiles proves every fiber has forced width ≥r−5 and some fiber ≥r−4. If e+κ>0 the first bound contradicts containment; otherwise all five large fibers are uniform, so choose the second bound. [Exact Python replay](im-results/olson_two_large100.py), checked locally against a separate C++ implementation. The full t=2 result is author-level, pending independent review; no full-original solution or novelty count.
 
 ## C49 progression completion and conditional AP branch
 
 The six-direction quotient-covering lemma remains an exact ingredient, but its output must be paired with a kernel argument. A new C49 progression theorem proves that up to eight progressions fill C49 at the sharp Kneser threshold, allowing nonunit progressions that are full cosets of the unique order-seven subgroup. Its proof and the nine-summand obstruction are in [c49-multi-progression-agent42.md](im-results/c49-multi-progression-agent42.md); the integer core is kernel-checked in [SixAP49.lean](im-results/SixAP49.lean). This removes the generic six-summand Kneser obstruction, including nontrivial stabilizers, once six kernel progressions with total size at least 54 and a unit difference have been obtained.
 
-Agent 82's [conditional two-large-direction AP completion](im-results/two-large-directions-agent82.md) establishes the earlier sufficient threshold E+s−z≥12 for AP t=2; the AP t=1 case is subsumed by the new unrestricted theorem.
+Agent 82's [conditional two-large-direction AP completion](im-results/two-large-directions-agent82.md) established the earlier sufficient threshold E+s−z≥12 for AP t=2; both AP t=1 and AP t=2 are now subsumed by the unrestricted large-length branch closures.
 
-**Strengthened conditional AP branch (Agent 70; pending independent review):** if `t >= 3` and all six `Sigma_0(P_i)` are APs, the kernel completion follows for `z=2` with no further excess condition, for `z=1` when `E+s >= 4`, and for `z=0` when `E+s >= 7`. The proof covers the `z=0, E+s=7` boundary, including the all-divisible six-direction corner, using explicit distinct translates. See [the complete proof](im-results/agent70-delta7-ap-branch.md). The non-AP and `t <= 2` cases remain open.
+**Strengthened conditional AP branch (Agent 70; pending independent review):** if `t >= 3` and all six `Sigma_0(P_i)` are APs, the kernel completion follows for `z=2` with no further excess condition, for `z=1` when `E+s >= 4`, and for `z=0` when `E+s >= 7`. The proof covers the `z=0, E+s=7` boundary, including the all-divisible six-direction corner, using explicit distinct translates. See [the complete proof](im-results/agent70-delta7-ap-branch.md). The residual consists of low-excess t≥3 large-length directions, including possible non-AP factors.
 
 ## Evidence classification
 
@@ -95,4 +99,4 @@ Agent 82's [conditional two-large-direction AP completion](im-results/two-large-
 - **Exact arithmetic:** \(|C_5\oplus C_{245}|=1225\), \(m(G)=252\), and the quotient/direction calculations.
 - **Exact finite computation:** the six-direction covering lemma and its sharpness, reproducible by the included C++ program.
 - **Formal check:** the six projective direction representatives have nonzero pairwise determinants, checked by Lean.
-- **Open:** the complete upper bound, two large-length directions with additional short lines, and remaining low-excess multi-direction cases. The new structural and fiber theorems are partial results pending independent review.
+- **Open:** the complete upper bound, remaining low-excess cases with at least three large-length directions. The new structural and fiber theorems are partial results pending independent review.
