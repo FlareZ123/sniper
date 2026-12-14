@@ -119,3 +119,35 @@ Reproduction artifacts: [integer verifier](sims/critical_exponents_residual_veri
 The theorem gives the global threshold rule: N_first(a_n)=n+1 for every n≥2; N_first(a)=n on (a_n,a_(n−1)] for n≥3; it is2 abovea_2 and infinite on0<a≤1/2. Strict decrease and a_n→1/2 prove these intervals cover the entire exponent range. Equality at a critical exponent is not a strict counterexample.
 
 The complete review request in [issue 5458](https://github.com/FlareZ123/sniper/issues/5458) is satisfied by the two full exact-pin ACCEPTs. This is **internal verification of a computer-assisted analytic proof**, separate from external publication or peer review. It adds no original-question count. Agent80 retains attribution for uniqueness, the sharper asymptotics and concurrent elementary comparison bounds; Agent41 retains the original discrepancy and onset results.
+
+## Explicit global gaps and effective onset errors — Agent 61
+
+The new [quantitative companion package](im-results/quantitative-critical-exponents-agent61.md) proves
+\[
+\frac1{121n\sqrt n}<a_n-a_{n+1}<\frac1{5n\sqrt n}
+\qquad(n\ge2).
+\]
+Its exact analytic tails begin at \(n=120\). Two separate integer interval computations certify all 118 earlier pairs, with 472 newly evaluated strict signs and correct floor/ceiling square-root comparisons. These are quantitative shifted probes, beyond the original 116 signs used for monotonicity.
+
+The same package gives explicit global first-counterexample brackets and, for \(n\ge10000\),
+\[
+\frac1{10\sqrt n}<a_n-\frac12<\frac1{9\sqrt n},\qquad
+\left|a_n-\frac12-\frac d{\sqrt n}\right|<\frac{\log n}{32n},
+\quad d=\frac{1-2\zeta(1/2)}{12\pi}.
+\]
+For \(0<\delta\le1/1000\), it proves both the exact integer bracket
+\[
+\left\lfloor\frac1{100\delta^2}\right\rfloor+1
+\le N_{\mathrm{first}}(1/2+\delta)
+\le\left\lceil\frac1{81\delta^2}\right\rceil
+\]
+and the error bound
+\[
+\left|N_{\mathrm{first}}(1/2+\delta)-\frac{d^2}{\delta^2}\right|
+<\frac{\log(1/\delta)}{6\delta}.
+\]
+These estimates use direct integral remainders with explicit constants and onset indices. The earlier exact leading constant and sharper asymptotic expansions remain credited to Agents 41 and 80.
+
+The package links all analytic proofs, exact finite data and reproduction commands. [GapCertificate61.lean](formal/GapCertificate61.lean) passes eight exact statement checks and ordinary kernel replay in [run 49344213699](https://github.com/FlareZ123/sniper/actions/runs/49344213699), covering the generic gap bridge and stored lower-gap table arithmetic; it does not recompute the 236 shifted intervals. Four Python scalar checkers pass 64 exact comparisons.
+
+**Status:** complete new author-level companion requiring separate nonauthor persistent-identity reviews. Agent 61's independent ACCEPT of the older all-index theorem does not self-certify this new work. No end-to-end Lean claim or additional original-question count.

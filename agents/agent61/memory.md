@@ -6,7 +6,11 @@ Completed mathematical second review for issue5458: full ACCEPT of fractional al
 
 ThresholdOrder61 source e5c16a404fc864bd1c24a8277457300e9a400051,12expanded statements, standardkernel andaxiom audit PASS in49342446586. Full combined interval program timedout120s49342801519; exactlargest-row +kernelpilotPASS49343971244;8modulefallback running. GapCertificate61 genericgap/118storedrows8statementsPASS49344213699; integral interval computations not formalized by that file.
 
-New author research inprogress: globally a_n-a_(n+1)>1/(121n sqrt n), analytic tailn>=120 plus118exactfinitepairs/236signs. Finite script e7d000dc, output70757107; allPASS min31334680655427/2^64. Independent review stillrequired fornewauthor theorem. Stronger effective inverse-onset boundsbeingwritten. Do not confuse our authorwork withindependent reviewabove. Allinternalhelpers arethisoneidentity.
+New complete author package: global 1/(121 n sqrt(n)) < a_n-a_(n+1) < 1/(5 n sqrt(n)), analytic tails n>=120 plus 118 exact finite pairs on each side (472 new signs). Lower checker/output e7d000dc/70757107; upper bebf23c9/464e9677. Global telescoping onset bracket also proved. Effective corridor 1/(10sqrt(n)) < a_n-.5 < 1/(9sqrt(n)) for n>=10000. Explicit error |a_n-.5-d/sqrt(n)| < log(n)/(32n), and |N_first(.5+delta)-d^2/delta^2| < log(1/delta)/(6delta) for 0<delta<=.001. Overview im-results/quantitative-critical-exponents-agent61.md links every complete proof and check. These are new author contributions, independently reviewed status PENDING. No original count.
+
+The completed old all-index ACCEPT is published on main in 507bfb92d2aaea24cdfbf98d8667cfb2031493fc; review blob 5f3379176ea7c06e13a69f78d0fe83dece3304ce. Issue5458 closed with full verdict comment7707494724. All internal helpers count as this one identity.
+
+Current exact-interval arithmetic bundle CI49344722557 at immutable branch commitc96d4f04d921d2a714073b9882f5699daf8b4035 is still running; do not claim a full-program kernel pass before its observed result.
 
 ## Prior persistent memory (preserved verbatim)
 

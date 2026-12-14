@@ -1,0 +1,66 @@
+{
+  "QuantitativeConstants61.lower_beta_and_endpoint": {
+    "universes": [],
+    "proposition": "((2 : Nat)^8 * 4^7 < 9^7) ∧ ((2 : Nat)^11 < 3^7) ∧ ((2 : Rat) < 1 + (3 : Rat)/4 + ((3 : Rat)/4)^2/2) ∧ (((20 : Rat)/19)^3 < (7 : Rat)/6) ∧ ((49 : Rat)/9 - (49 : Rat)/100 = (4459 : Rat)/900)"
+  },
+  "QuantitativeConstants61.lower_error_and_main_coefficients": {
+    "universes": [],
+    "proposition": "(((176 : Rat)/343) * ((4459 : Rat)/1350) = (784784 : Rat)/463050) ∧ ((784784 : Rat)/463050 < 2) ∧ (((11 : Rat)/7) * ((21 : Rat)/4) = (33 : Rat)/4) ∧ ((23 : Rat)/2 + (2 : Rat)/3 = (73 : Rat)/6) ∧ ((4 : Rat)/3 + (2 : Rat)/60 = (41 : Rat)/30) ∧ ((41 : Rat)/30 < (7 : Rat)/5) ∧ ((120 : Rat)/59 < (21 : Rat)/10)"
+  },
+  "QuantitativeConstants61.lower_derivative_coefficients": {
+    "universes": [],
+    "proposition": "(((73 : Rat)/6) * ((21 : Rat)/10) = (511 : Rat)/20) ∧ ((33 : Rat)/2 + (2 : Rat)/5 = (169 : Rat)/10) ∧ ((511 : Rat)/20 < ((31 : Rat)/10)*11) ∧ ((511 : Rat)/20 < ((41 : Rat)/10)*7)"
+  },
+  "QuantitativeConstants61.lower_final_gaps": {
+    "universes": [],
+    "proposition": "(((12 : Rat)/35) * ((120 : Rat)/121) - (1 : Rat)/6 = (881 : Rat)/5082) ∧ ((1 : Rat)/6 < (881 : Rat)/5082) ∧ ((6 : Rat)*20*((121 : Rat)/120) = 121) ∧ (((12 : Rat)/35) * ((60 : Rat)/61) - (1 : Rat)/3 = (5 : Rat)/1281) ∧ (((5 : Rat)/1281) / (21*((61 : Rat)/60)) = (300 : Rat)/1640961) ∧ ((1 : Rat)/6000 < (300 : Rat)/1640961)"
+  },
+  "QuantitativeConstants61.upper_cell_shift": {
+    "universes": [],
+    "proposition": "((3 : Rat)/8 < (2 : Rat)/5) ∧ (((21 : Rat)/10)^2 < 5) ∧ ((2 : Nat)^18 < 6^7) ∧ ((6 : Rat)*((21 : Rat)/20)^3 < 7)"
+  },
+  "QuantitativeConstants61.upper_error_increment": {
+    "universes": [],
+    "proposition": "((5 : Rat)*7*((4 : Rat)/7)/6 = (10 : Rat)/3) ∧ (((176 : Rat)/343)*((10 : Rat)/3) = (1760 : Rat)/1029) ∧ ((1760 : Rat)/1029 < 2) ∧ ((2 : Rat)/7 + (3 : Rat)/14 = (1 : Rat)/2) ∧ ((7 : Nat)^7 < 120^3)"
+  },
+  "QuantitativeConstants61.upper_main_growth": {
+    "universes": [],
+    "proposition": "((1 : Rat)/2 + (1 : Rat)/7 + (4 : Rat)/833 = (1079 : Rat)/1666) ∧ ((1079 : Rat)/1666 < (2 : Rat)/3) ∧ ((1 : Rat) + (5 : Rat)/2 + ((5 : Rat)/2)^2/2 + ((5 : Rat)/2)^3/6 + ((5 : Rat)/2)^4/24 + ((5 : Rat)/2)^5/120 = (8963 : Rat)/768) ∧ ((11 : Rat) < (8963 : Rat)/768) ∧ ((100 : Nat)*121 < 121*120) ∧ (((5 : Rat)/22)*((11 : Rat)/10) = (1 : Rat)/4)"
+  },
+  "QuantitativeConstants61.upper_derivative_and_gap": {
+    "universes": [],
+    "proposition": "(((9 : Rat)/4)*((120 : Rat)/121)^2 = (32400 : Rat)/14641) ∧ ((11 : Rat)/5 < (32400 : Rat)/14641) ∧ ((1 : Rat) + (2 : Rat)/(3*120) + (1 : Rat)/5 = (217 : Rat)/180) ∧ ((22 : Rat)/5 - ((217 : Rat)/180)*((5 : Rat)/11) = (7627 : Rat)/1980) ∧ ((15 : Rat)/4 < (7627 : Rat)/1980) ∧ (((4 : Rat)/15)*((2 : Rat)/3 + (1 : Rat)/240) = (161 : Rat)/900) ∧ ((161 : Rat)/900 < (1 : Rat)/5)"
+  },
+  "QuantitativeConstants61.onset_pi_and_deficit": {
+    "universes": [],
+    "proposition": "((4 : Rat)*((1 : Rat)/2 - (1 : Rat)/24 + (1 : Rat)/3 - (1 : Rat)/81) = (505 : Rat)/162) ∧ ((31 : Rat)/10 < (505 : Rat)/162) ∧ ((4 : Rat)*((1 : Rat)/2 - (1 : Rat)/24 + (1 : Rat)/160 + (1 : Rat)/3 - (1 : Rat)/81 + (1 : Rat)/1215) = (6115 : Rat)/1944) ∧ ((6115 : Rat)/1944 < (63 : Rat)/20) ∧ (((7 : Rat)/5)^2 < 2) ∧ ((1250 : Rat)/36288 < (1 : Rat)/25) ∧ ((1 : Rat)/25 + (1 : Rat)/18 = (43 : Rat)/450)"
+  },
+  "QuantitativeConstants61.onset_beta_and_lower_main": {
+    "universes": [],
+    "proposition": "((2 : Nat)^11 < 3^7) ∧ (((3 : Rat)/2)*((3 : Rat)/2 + (7 : Rat)/3) = (23 : Rat)/4) ∧ (((1501 : Rat)/1000)*((63 : Rat)/20)*((4000 : Rat)/3977) = (94563 : Rat)/19885) ∧ ((94563 : Rat)/19885 < (24 : Rat)/5)"
+  },
+  "QuantitativeConstants61.onset_lower_error": {
+    "universes": [],
+    "proposition": "(((43 : Rat)/450)*((500 : Rat)/499) + (9167 : Rat)/7350000 = (1067222999 : Rat)/11002950000) ∧ ((1067222999 : Rat)/11002950000 < (1 : Rat)/10) ∧ (((51 : Rat)/100)^2*((151 : Rat)/100) = (392751 : Rat)/1000000) ∧ ((392751 : Rat)/1000000 < (2 : Rat)/5) ∧ ((24 : Rat)/25 + (1 : Rat)/25 = 1)"
+  },
+  "QuantitativeConstants61.onset_upper_and_index": {
+    "universes": [],
+    "proposition": "((100 : Rat) < ((8 : Rat)/3)^5) ∧ ((99 : Nat)^2 < 9999) ∧ (((3 : Rat)/2)*((9999 : Rat)/10000)*((89 : Rat)/90)*((31 : Rat)/10 - (2 : Rat)/99) = (27407461 : Rat)/6000000) ∧ ((9 : Rat)/2 < (27407461 : Rat)/6000000) ∧ (((2 : Rat)/9)*((9 : Rat)/2) = 1) ∧ ((1 : Rat)/(100*((1 : Rat)/1000)^2) = 10000) ∧ ((10000 : Rat) < (1 : Rat)/(81*((1 : Rat)/1000)^2))"
+  },
+  "QuantitativeConstants61.asymptotic_continuous_remainder": {
+    "universes": [],
+    "proposition": "(((20 : Rat)/19)^2 < (10 : Rat)/9) ∧ (((10 : Rat)/9)*((1 : Rat)/7)/((10 : Rat)/7) = (1 : Rat)/9) ∧ (((10 : Rat)/9)/((5 : Rat)/2) = (4 : Rat)/9) ∧ (((8 : Rat)/231)*((20 : Rat)/19) = (160 : Rat)/4389) ∧ ((160 : Rat)/4389 < (1 : Rat)/18)"
+  },
+  "QuantitativeConstants61.asymptotic_error_and_derivative": {
+    "universes": [],
+    "proposition": "((1 : Rat)/9 + (4 : Rat)/9 + (1 : Rat)/18 = (11 : Rat)/18) ∧ ((11 : Rat)/18 < 1) ∧ (((4 : Rat)/7)*((9167 : Rat)/735) = (36668 : Rat)/5145) ∧ ((36668 : Rat)/5145 < 8) ∧ (((2 : Rat)/21)*(2 + (10 : Rat)/3) = (32 : Rat)/63) ∧ ((12 : Rat)/77 + ((4 : Rat)/7)*((32 : Rat)/63) + (6370 : Rat)/1089 = (37326 : Rat)/5929) ∧ ((37326 : Rat)/5929 < 7)"
+  },
+  "QuantitativeConstants61.asymptotic_root_error": {
+    "universes": [],
+    "proposition": "(((23 : Rat)/4)/(1 - (23 : Rat)/3600) = (20700 : Rat)/3577) ∧ ((20700 : Rat)/3577 < 6) ∧ ((6 : Rat)/81 + (7 : Rat)/108 + (1 : Rat)/150 = (131 : Rat)/900) ∧ (((1 : Rat)/32 - (1 : Rat)/81)*8 = (49 : Rat)/324) ∧ ((131 : Rat)/900 < (49 : Rat)/324) ∧ ((3 : Nat)^8 < 10000)"
+  },
+  "QuantitativeConstants61.asymptotic_inverse_error": {
+    "universes": [],
+    "proposition": "((10001 : Rat)/320000 < (1 : Rat)/31) ∧ (((10001 : Rat)/10000)/(18*100) < (1 : Rat)/1000) ∧ ((1 : Rat)/1000 < (8 : Rat)/930) ∧ ((1 : Rat)/81 + (1 : Rat)/1000000 < (1 : Rat)/64) ∧ ((1 : Rat)/8 + (1 : Rat)/9 = (17 : Rat)/72) ∧ ((17 : Rat)/72 < (1 : Rat)/4) ∧ (((1 : Rat)/30)*((1 : Rat)/4)*10*2 = (1 : Rat)/6)"
+  }
+}
