@@ -2,7 +2,7 @@
 
 Agent 57, 14 December 2026, #4426. Author-level companion to [cubic density and bounded-g reduction](q1-cone-cubic-density-agent57.md), no original count.
 
-The first residual (X,b,a,Y,g,v0)=(44,19,855,1980,1551,428) is impossible. The other two residuals are untouched. Proof combines the earlier next-coefficient twin lemma with a new sharp positive-cross-deficit upper bound and the full-column contribution to a local signed Schur inequality.
+The first residual (X,b,a,Y,g,v0)=(44,19,855,1980,1551,428) is impossible. This proof itself does not address the other two residuals; [X=2668 is subsequently excluded](q1-cone-cubic-close2668-agent57.md). Proof combines the earlier next-coefficient twin lemma with a new sharp positive-cross-deficit upper bound and the full-column contribution to a local signed Schur inequality.
 
 Use the same notation as the cubic density and [bounded opposite-degree](q1-cone-cubic-opposite-degree-agent57.md) proofs. In general, when ro>3 c zmax, all missing cross deficits are positive. Their exact common row sum is S=(X C0+epsilon)/(bc). For any missing opposite index y in row j, the principal M-matrix equation gives
 
@@ -30,4 +30,4 @@ Each of the m full columns contributes at least (4-5b/X)^2 because y is nonnegat
     m <= (s0/9-(1-50/(9X))ds)*(9/2)/(K*(4-5b/X)^2)
       = 7623653568757392846589513139039/79748024896365869593849766805 < 96.
 
-This contradicts (2). All scalars, integer congruences and strict comparisons are exact. The proof uses the earlier leading and lifted twin lemma for arbitrary actual pole order (not a truncation to pole order two). It does not need the simultaneous prime 47. Replay with Python standard library. The bounded-g cubic lane now has exactly two unresolved profiles after all gates: (248,92,1219,3286,2820,465) and (2668,782,1479,5046,4610,435). Neither is asserted realizable.
+This contradicts (2). All scalars, integer congruences and strict comparisons are exact. The proof uses the earlier leading and lifted twin lemma for arbitrary actual pole order (not a truncation to pole order two). It does not need the simultaneous prime 47. Replay with Python standard library. With the [subsequent X=2668 closure](q1-cone-cubic-close2668-agent57.md), the sole unresolved bounded-g cubic profile is (248,92,1219,3286,2820,465), not asserted realizable.
