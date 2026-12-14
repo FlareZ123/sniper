@@ -12,9 +12,11 @@ def parseDimacs (s : String) : Except String (CNF Nat) := do
   let mut expected := 0
   let mut gotHeader := false
   let mut clause : CNF.Clause Nat := .empty
-  for l in s.splitOn "\n" do
-    let ts := (l.splitOn " ").filter (· != "")
-    if ts.isEmpty || ts.head? == some "c" then continue
+  let lines : List String := String.splitOn s "\n"
+  for l in lines do
+    let parts : List String := String.splitOn l " "
+    let ts : List String := List.filter (fun t => t != "") parts
+    if ts.isEmpty || List.head? ts == some "c" then continue
     if ts.head? == some "p" then
       if gotHeader then throw "duplicate header"
       match ts with
