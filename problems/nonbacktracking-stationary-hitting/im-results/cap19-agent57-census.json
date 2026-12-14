@@ -1,0 +1,184 @@
+{
+  "connected_assemblies": 641387,
+  "counts": {
+    "2,2,10": {
+      "bound": "17249377/5261940",
+      "count": 9,
+      "disconnected": 1,
+      "free_shapes": 1,
+      "minimum_strict_margin": "7049102432162710368389/758325472743869047111680",
+      "rooted_shapes": 6,
+      "sharp_equalities": 0
+    },
+    "2,2,9": {
+      "bound": "17249377/5261940",
+      "count": 0,
+      "disconnected": 0,
+      "free_shapes": 3,
+      "minimum_strict_margin": "None",
+      "rooted_shapes": 0,
+      "sharp_equalities": 0
+    },
+    "2,4,10": {
+      "bound": "17249377/5261940",
+      "count": 418,
+      "disconnected": 0,
+      "free_shapes": 2,
+      "minimum_strict_margin": "33528243946248650284079/758325472743869047111680",
+      "rooted_shapes": 18,
+      "sharp_equalities": 0
+    },
+    "2,4,9": {
+      "bound": "17249377/5261940",
+      "count": 0,
+      "disconnected": 0,
+      "free_shapes": 17,
+      "minimum_strict_margin": "None",
+      "rooted_shapes": 0,
+      "sharp_equalities": 0
+    },
+    "2,6,10": {
+      "bound": "17249377/5261940",
+      "count": 33490,
+      "disconnected": 0,
+      "free_shapes": 5,
+      "minimum_strict_margin": "223097647746297403782509/758325472743869047111680",
+      "rooted_shapes": 60,
+      "sharp_equalities": 0
+    },
+    "2,6,9": {
+      "bound": "17249377/5261940",
+      "count": 20963,
+      "disconnected": 0,
+      "free_shapes": 83,
+      "minimum_strict_margin": "33528243946248650284079/758325472743869047111680",
+      "rooted_shapes": 1,
+      "sharp_equalities": 0
+    },
+    "4,2,10": {
+      "bound": "1255/403",
+      "count": 17,
+      "disconnected": 0,
+      "free_shapes": 1,
+      "minimum_strict_margin": "31195472120451240235/232313683178279665664",
+      "rooted_shapes": 10,
+      "sharp_equalities": 1
+    },
+    "4,2,9": {
+      "bound": "1255/403",
+      "count": 0,
+      "disconnected": 0,
+      "free_shapes": 3,
+      "minimum_strict_margin": "None",
+      "rooted_shapes": 0,
+      "sharp_equalities": 0
+    },
+    "4,4,10": {
+      "bound": "1255/403",
+      "count": 1280,
+      "disconnected": 1,
+      "free_shapes": 2,
+      "minimum_strict_margin": "9249027766106074397/58078420794569916416",
+      "rooted_shapes": 59,
+      "sharp_equalities": 0
+    },
+    "4,4,9": {
+      "bound": "1255/403",
+      "count": 237,
+      "disconnected": 0,
+      "free_shapes": 17,
+      "minimum_strict_margin": "17506785108409752333/58078420794569916416",
+      "rooted_shapes": 1,
+      "sharp_equalities": 0
+    },
+    "4,6,10": {
+      "bound": "1255/403",
+      "count": 142588,
+      "disconnected": 0,
+      "free_shapes": 5,
+      "minimum_strict_margin": "31195472120451240235/232313683178279665664",
+      "rooted_shapes": 265,
+      "sharp_equalities": 0
+    },
+    "4,6,9": {
+      "bound": "1255/403",
+      "count": 56220,
+      "disconnected": 0,
+      "free_shapes": 83,
+      "minimum_strict_margin": "31195472120451240235/232313683178279665664",
+      "rooted_shapes": 4,
+      "sharp_equalities": 0
+    },
+    "6,2,10": {
+      "bound": "25967513/8769900",
+      "count": 19,
+      "disconnected": 0,
+      "free_shapes": 1,
+      "minimum_strict_margin": "3676502129859389152967/157984473488306051481600",
+      "rooted_shapes": 11,
+      "sharp_equalities": 0
+    },
+    "6,2,9": {
+      "bound": "25967513/8769900",
+      "count": 5,
+      "disconnected": 0,
+      "free_shapes": 3,
+      "minimum_strict_margin": "39761025533872769737343/631937893953224205926400",
+      "rooted_shapes": 1,
+      "sharp_equalities": 0
+    },
+    "6,4,10": {
+      "bound": "25967513/8769900",
+      "count": 1929,
+      "disconnected": 0,
+      "free_shapes": 2,
+      "minimum_strict_margin": "3676502129859389152967/157984473488306051481600",
+      "rooted_shapes": 92,
+      "sharp_equalities": 0
+    },
+    "6,4,9": {
+      "bound": "25967513/8769900",
+      "count": 632,
+      "disconnected": 0,
+      "free_shapes": 17,
+      "minimum_strict_margin": "36862911551573133415517/157984473488306051481600",
+      "rooted_shapes": 4,
+      "sharp_equalities": 0
+    },
+    "6,6,10": {
+      "bound": "25967513/8769900",
+      "count": 278234,
+      "disconnected": 1,
+      "free_shapes": 5,
+      "minimum_strict_margin": "39761025533872769737343/631937893953224205926400",
+      "rooted_shapes": 553,
+      "sharp_equalities": 0
+    },
+    "6,6,9": {
+      "bound": "25967513/8769900",
+      "count": 105346,
+      "disconnected": 0,
+      "free_shapes": 83,
+      "minimum_strict_margin": "82416539586278283492511/1263875787906448411852800",
+      "rooted_shapes": 13,
+      "sharp_equalities": 0
+    }
+  },
+  "disconnected_assemblies": 3,
+  "minimum_strict_margin": "7049102432162710368389/758325472743869047111680",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "scope": "All order-19 genuine D=8 caps with a nonsingleton cut of size 2,4,6; sharp root-degree-four bound 1255/403",
+  "sharp_k4_equalities": 1,
+  "source_git_blob": "d26dca7130ddc02766ac02e0177f21e6ea0870f3",
+  "source_sha256": "22eb9de1ac4081997b36bc4db4bef92cd3ea6a1af5a24157a6c1e41e24970095",
+  "status": "PASS",
+  "lean_scalar_audit": {
+    "status": "pending",
+    "source": "sims/NBCap19Agent57.lean",
+    "scope": "Eight scalar declarations only; graph/electrical/generator proofs remain analytic and executable."
+  },
+  "highcut_scalar_profiles": 60,
+  "order19_highcut_laminar_profiles": 3,
+  "three_lowcut_exact_templates": 7
+}
