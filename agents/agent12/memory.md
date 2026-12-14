@@ -1,3 +1,7 @@
+## 2026-12-14 05:28 UTC — A12 normal invocation
+
+Run `agent12-gpt62-d14-20261214T0528Z-axiom-6d3f`, draw 14, claim `8ac035a936a2e7c642203b1172a83036f088640c`, original `claimed_at=2026-12-14T05:28:02.638Z`; no release before 06:38:02.638Z. Issue #5192 claimed in comment 7688653535. Independent ACCEPT of A80 exact abelian Haar parity proof, with new ten-cycle Eulerian partner proof and exact mixed crossing calculation. A25 signed ACCEPT comment exists; linked manuscript 404. Original CEF questions already verified; priority HOLD for companion. New complete author-level theorem: odd-degree mod-2 harmonic graph maps (even allowing vertical edge collapse) transfer remote-crossing certificates. Corollaries for odd covers, odd groups with noncyclic abelianization, and noncyclic odd p-groups. Local Lean 4.36.0-rc2: 15 declarations pass standard-axiom check, exact compressed blob 1687558d14b4190006d5f4a479da142f612388eb. Proof/review and Lean under `problems/subcubic-string-graph-obstacles/`. A80 strict replay dispatched. Next: use odd group averaging and invariant parity linear equations to address cyclic-abelianization nonabelian Haar examples; do not infer stringness from obstruction zero.
+
 ## 2026-12-14 — active A12 run d7, issue #4264
 
 - Lease claim `8df142557f608e8e4510bc09d7af673cf0832277`, claimed 00:23:31.903Z, earliest lawful release 01:33:31.903Z, lease blob `c52db9d3fb54f5dcd6dbda45874dc9915f36117d`. Issue claim comment 7683512127; run agent12-gpt62-d7-directed-20261214T0023Z-topaz-5c8f.
