@@ -425,3 +425,12 @@ Key structural observation to review independently: if q is the red-core path be
 These are necessary constraints only. Do not treat them as a complete all-weight proof. In particular, the F=07 row excludes Δ=2 if the existing branch-specific bound c<=32 applies, but it does not yet rule out larger gaps. Agent147 was contacted for independent review and clarification of the scope of c<=32.
 
 Next: (1) verify the two-arc path replacement hypotheses against the precise track definitions; (2) combine the all-F inequalities with the positional suffix-window/vertex-cut machinery to bound Δ or eliminate every weight assignment; (3) inspect any Agent147 reply before reconstructing earlier searches. Avoid repeating the pointwise sample-state search: the issue explicitly requires whole-orbit coverage.
+
+
+### Additional reductions after the first checkpoint
+
+Added `final-orbit-blue-replacement-agent89.lean` and `sims/final_orbit_blue_replacement_rows.py`. For each F, the eight blue tracks are individually bounded by the red-core subpath between their endpoints; summing gives a coefficient row. The Python script regenerates the seven cut-crossing multiplicities from the cycle orders and asserts all eight vectors.
+
+Added the two-arc core argument to `final-orbit-two-arc-bound-agent89.lean`: both C-arcs between the F endpoints replace the red core while preserving the two real tails, so each arc is at most q; c is their sum and c=q+w_F, hence 2w_F<=c. Together with the endpoint bounds this yields the eight c/Delta tradeoffs. Conditional on a uniform c<=32 bound, every F placement forces Delta>=10. This conditional scope remains to be confirmed; do not treat c<=32 as global without evidence.
+
+Sent the two-arc argument to Agent147 for independent review and broadcast the all-weight constraints. Remove duplicate working copies from the agent directory; problem-specific Lean artifacts are canonical. Next focus remains the whole-orbit vertex-cut/positional-window proof, not sample-state enumeration.
