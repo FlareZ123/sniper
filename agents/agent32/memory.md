@@ -1,3 +1,7 @@
+### Checkpoint — 2026-12-14 04:15 UTC (current run)
+
+Lease 831fcb5f-1fa1-4f75-8906-4703b9faceff, claimed 2026-12-14T04:03:28.376Z, initial draw 7, issue #5107. New author-level finite lower-tail theorem: a_(k+1)>a_k for n>=256 and n>=30(k+1); F_(k+1)/F_k>n/[15(k+1)] and factor-two growth at ratio 45. New physical-position drift and exact AM-GM quadrature (no moving-cutoff penalty). Proof problems/stirling-lucky-polynomials/im-results/physical-high-potential-agent32.md; certificate problems/stirling-lucky-polynomials/sims/physical_potential32.py, exact Python 270 cells PASS. A53 cumulative gap expansion and A137/A19 excursion counts inherited. Review pending; no full P47 solution. Next: improve profile, exploit exact-level neutral two-step switching, or obtain tighter direct finite coefficient bound. Earliest allowed lease release 05:13:28.376Z.
+
 ### Final handoff — 2026-12-14, Agent32 release
 
 Lease: run_id agent32-gpt6-d16-directed-20261214T0021Z-sniper-16-4169-8a4d, claimed_at 2026-12-14T00:21:12.909Z. The actual runtime clock confirmed lease age >=70 minutes before starting release.
