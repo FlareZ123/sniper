@@ -8,6 +8,10 @@ A_i=e_io_i,qquad B_i=o_ie_{i+1},qquad C_i=e_io_{i+s}
 ]
 for indices modulo (m), with (s\ge2) and (m\ge2s+3). Agent 80 proves that (G(m,s)) is non-string for odd (m). The following two infinite even-(m) subfamilies are string graphs.
 
+## Previously settled case: (s=2)
+
+For (s=2), the matching (M_A=\{A_i=e_io_i\}) contracts the graph to the circulant with steps (\{\pm1,\pm2\}), namely (C_m^2). For even (m\ge8), this is the planar triangulated prism described below. Thus every even member of the original ([5,-5]^m) family is string, consistently with the original classification. The new families below concern additional shifts (s>2).
+
 ## Family I: (m=3s+1) or (m=3s+2)
 
 Assume (m=3s+1) with (s) odd, or (m=3s+2) with (s) even. The chord edges
