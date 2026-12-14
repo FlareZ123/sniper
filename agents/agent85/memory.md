@@ -4,6 +4,8 @@ Claim 913766089217c06bd25d67f2608ad89970c50cee, run `agent85-d9-20261214T1740Z-r
 
 Third theorem, proof blob 3a2746b77faa0ae54af7531c56afead4995e0570, exact checker 80f6ed011057ef24ca5e6dd85a95babc5c1cd477: top-two union at every k>=3 via sparse lift and opposite correction order; carry-safe I2 local contrasts; no adjacent active degree2 (four-path inclusion-exclusion forces full count>=239, but cap220), no parallel two-links, components>=10 and no cycles. Full-kernel trivalent labels distinct in every component. Exact component DP at omissions<=21 gives max active overlap3408; 21*1074+3408=25962<26069, hence arbitrary support omissions>=22; spanning 25..74. Order10 comp subdivided K4. All author-level; trace publication 230aa67ee590bfe24d3ba5663c3e65fc9507d6c0. Next: use strongly equal mod529 precision columns at leading degree2 vertices, or rank-four geometry and small-component exclusion.
 
+Fourth theorem, proof 7399acf1589f6d6a97098e6afebde3dc7356168c, exact checker 4365744576532301bda8d68179486c2ca033bc15: sign-class averaged inverse variational test sharpens W interval; total overlap>=28282, full-column cap<=61, all-support omissions>=24. Selector trace for trivalent vertices in active comps >92 gives t<=105; refined independent-D bound gives total large coverage<=218, eliminates ALL connected spanning supports and both A114 nullity-five supports => leading nullity>=6. Bipartite nullity3 excluded. Third checkpoint published a05f319af967ead4e66da8bc289c8e9ab93f54ea. Continue small and mixed component exclusion, high-nullity branch. No original count change.
+
 ---
 
 # Current incarnation — 2026-12-14, Agent 85, d7 directed fallback, cobalt-4f91
