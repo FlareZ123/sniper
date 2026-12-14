@@ -121,8 +121,8 @@ R_b=\begin{pmatrix}-1/2&-\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix};
 S_c=\begin{pmatrix}0&1&0\\1&0&0\\0&0&-1\end{pmatrix},\quad
 R_c=\begin{pmatrix}1/2&-\sqrt3/2\\-\sqrt3/2&-1/2\end{pmatrix}.
 \]
-The block unitaries \(H_S=\operatorname{diag}(R_S,S)\) therefore
-permute the four projections \(Q_i\). Define
+On the four labels, these generators act respectively by
+\((0\ 1)(2\ 3)\), \((1\ 2\ 3)\), and \((0\ 3)\); these generate \(S_4\), and the top-block action is the quotient \(S_4\to S_4/V_4\cong S_3\). The block unitaries \(H_S=\operatorname{diag}(R_S,S)\) therefore form a 24-element group and permute the four projections \(Q_i\). Define
 \[
 \mathcal X=\{H_SX_0H_S^*:S\in\mathcal S\}
 \]
@@ -131,12 +131,13 @@ if any, are retained with their induced weights). Every member of
 \(\mathcal X\) is still cross-isoclinic to every \(Q_i\).
 
 The group average \(\overline X=24^{-1}\sum_SH_SX_0H_S^*\)
-commutes with the representation. On the \(\mathbb C^2\) block the
-generators \(R_b,R_c\) give the irreducible two-dimensional dihedral
-representation; on \(\mathbb C^3\), the sign subgroup \(G_i\) and
-the coordinate 3-cycle make the natural representation irreducible.
-These representations are inequivalent, so the commutant is precisely
-\(\mathbb C I_2\oplus\mathbb C I_3\); in particular
+commutes with the representation. Its commutant can be checked directly:
+commuting with the sign subgroup \(G_i\) forces the lower-right block
+to be diagonal and kills the off-diagonal \(3\times2\) block; commuting
+with the coordinate 3-cycle makes the lower-right block scalar. On the
+top block, commuting with the 120-degree rotation \(R_b\) and the
+reflection \(R_c\) forces a scalar matrix. Thus the commutant is precisely
+\(\mathbb C I_2\oplus\mathbb C I_3\), and
 \(\overline X=\alpha I_2\oplus\beta I_3\).
 By (3), \(2\alpha=4/5\); since \(\operatorname{tr}\overline X=2\),
 \(3\beta=6/5\). Hence
