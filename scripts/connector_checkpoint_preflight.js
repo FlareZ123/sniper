@@ -380,7 +380,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     }
     return layoutTrees.get(s);
   }
-  // A compact portfolio now fits in bounded Contents transport. Avoid
+  // The compact portfolio currently fits in the one-MiB Contents transport. Avoid
   // requiring a second pasted helper just to catch obvious table syntax.
   // Never rely on a partial directory listing or read an oversize body.
   async function portfolioTree(s){
@@ -397,9 +397,9 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     require(path==="problems/README.md"&&sha(revision),"Expected exact portfolio path and revision");
     const dir=(await portfolioTree((await commit(revision)).tree.sha)).get("problems");
     require(dir?.type==="tree","Missing pinned problems directory");
-    const entry=(await portfolioTree(dir.sha)).get("README.md"),limit=512*1024;
+    const entry=(await portfolioTree(dir.sha)).get("README.md"),limit=1024*1024;
     require(entry?.type==="blob"&&["100644","100755"].includes(entry.mode)&&Number.isSafeInteger(entry.size)&&entry.size>0,"Portfolio is not an ordinary nonempty tracked blob");
-    require(entry.size<=limit,"Portfolio exceeds bounded 512 KiB transport; paste canonicalIndexSnapshot for hash-verified large reads");
+    require(entry.size<=limit,"Portfolio exceeds bounded 1 MiB transport; paste canonicalIndexSnapshot for hash-verified large reads");
     if(!portfolioBodies.has(entry.sha)){
       require(portfolioContentReads<3,"Portfolio content-read budget exceeded");
       portfolioContentReads++;
@@ -914,9 +914,27 @@ async function testCheckpointPreflight(){
   const truncatedPortfolio=await checkpointPreflight(currentArgs,client);
   req(truncatedPortfolio.metadataChecksPassed&&truncatedPortfolio.portfolioSyntax.status==="unavailable"&&truncatedPortfolio.portfolioSyntax.reason.includes("byte length"),"truncated pinned Contents text is unavailable, not pass");
   badPortfolioTransport=false;
-  setPortfolio(2,11,37,compactValid,512*1024+1);fallbackReads=0;
+  // Exercise actual UTF-8 tables beyond the old 512 KiB bound. Late-row
+  // corruption must still be detected, not silently reported unavailable.
+  const largeFixture=compactValid.replace("**1 open research dossiers","**421 open research dossiers")+
+    Array.from({length:420},(_,i)=>"| [Fixture "+i+"](fixture-"+i+"/README.md) | Open for research | "+("é".repeat(680))+" d\\|M |\n").join("");
+  const largeBytes=gitTextBlobIdentity(largeFixture).size;
+  req(largeBytes>512*1024&&largeBytes<1024*1024,"real large UTF-8 compact fixture within one-MiB budget");
+  const largeBad=largeFixture.replace(/d\\\|M \|\n$/,"d|M |\n");
+  setPortfolio(1,10,36,largeFixture);setPortfolio(2,11,37,largeFixture.replace("Candidate","Verified"));setPortfolio(3,12,38,largeBad);fallbackReads=0;
+  const largeLive=await checkpointPreflight(currentArgs,client);
+  req(largeLive.portfolioSyntax.status==="pass"&&largeLive.portfolioSyntax.preparedRead.hashVerified===true&&
+      largeLive.livePortfolioSyntax.status==="defects"&&largeLive.livePortfolioSyntax.defects[0].label==="fixture-419/README.md"&&fallbackReads===2,
+      "large pinned live-only syntax failure detected beyond former cap");
+  setPortfolio(2,11,37,largeBad);setPortfolio(3,12,38,largeFixture);fallbackReads=0;
+  const largePreparedBad=await checkpointPreflight(currentArgs,client);
+  req(!largePreparedBad.dispatchInputs&&largePreparedBad.portfolioSyntax.status==="new-defects"&&
+      largePreparedBad.portfolioSyntax.defects[0].label==="fixture-419/README.md"&&fallbackReads===2,
+      "large newly malformed prepared row rejected; parent hash checked");
+  setPortfolio(1,10,36,compactValid);setPortfolio(3,12,38,compactValid);
+  setPortfolio(2,11,37,compactValid,1024*1024+1);fallbackReads=0;
   const largePortfolio=await checkpointPreflight(currentArgs,client);
-  req(largePortfolio.portfolioSyntax.status==="unavailable"&&largePortfolio.portfolioSyntax.reason.includes("512 KiB")&&fallbackReads===1,"oversized prepared body not downloaded; live check remains separate");
+  req(largePortfolio.portfolioSyntax.status==="unavailable"&&largePortfolio.portfolioSyntax.reason.includes("1 MiB")&&fallbackReads===1,"oversized prepared body not downloaded; live check remains separate");
   setPortfolio(2,11,37,compactValid);fallbackReads=0;
   const cachedPortfolio=await checkpointPreflight(currentArgs,client);
   req(cachedPortfolio.portfolioSyntax.status==="pass"&&cachedPortfolio.livePortfolioSyntax.status==="pass"&&fallbackReads===1,"same pinned blob read once");
