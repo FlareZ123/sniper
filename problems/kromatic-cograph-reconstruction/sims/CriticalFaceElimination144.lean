@@ -61,8 +61,14 @@ theorem join_independence_minus_one (isolates : Nat) (fValue : Int)
   have hbase : 1 + (-1 : Int) = 0 := by omega
   rw [hbase, Int.zero_pow hIso0]
   omega
+theorem axis_reducible_example (Y : Int) :
+    (Y^6 - Y^3 + 1) * (Y^15 + 3*Y^12 + 3*Y^9 - 3*Y^3 - 3) =
+      Y^21 + Y^15 + 2*Y^18 - 3 := by
+  ring
+
 #print axioms biclique_independence_minus_one
 #print axioms biclique_product_minus_one
 #print axioms forest_independence_minus_two_ne_zero
 #print axioms join_independence_minus_one
+#print axioms axis_reducible_example
 end CriticalFaceElimination144
