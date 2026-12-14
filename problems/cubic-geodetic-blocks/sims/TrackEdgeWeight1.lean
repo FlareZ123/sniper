@@ -102,7 +102,7 @@ theorem r9k24_type_counts
     (hAB : 2*nA = nB)
     (hBC : nB = 3*nC)
     (hTotal : nA + nB + nC = n) :
-    nA = 798 /\ nB = 1596 /\ nC = 532 := by
+    nA = 798 ∧ nB = 1596 ∧ nC = 532 := by
   omega
 
 end TrackEdgeWeight1
