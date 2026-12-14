@@ -5,8 +5,9 @@ All-parameter algebraic core of the deleted-binomial-tail proof.
 
 This file proves two independent universal statements.
 
-* The coefficients of the repeated beta-weight adjoint are nonnegative,
-  with exact finite support, throughout k >= degree, s >= degree + 1.
+* The coefficients of the repeated beta-weight adjoint have exact finite
+  support and, for k >= 1 and s >= degree + 1, are all nonnegative if
+  and only if degree + 1 <= 2*k.
 * Every reflected monomial pair, after the simplex substitution
   t=x, u=x+y, 1-u=z, has an explicit polynomial expression built ONLY
   from natural constants, addition and multiplication.  Its equality to
@@ -496,7 +497,7 @@ theorem reflected_pair_homogeneous (even : Bool) (n e d : Nat) :
     cases even with
     | false => exact zero_homogeneous _
     | true =>
-        simpa only [Nat.mul_one, Nat.zero_add] using homogeneous_mul
+        simpa [Nat.mul_one, Nat.zero_add] using homogeneous_mul
           (homogeneous_num 2)
           (homogeneous_mul (ppow_homogeneous X 1 x_homogeneous n)
             (ppow_homogeneous Z 1 z_homogeneous d))
@@ -712,7 +713,10 @@ theorem backward_zero_degree (e : Nat) (a : Int) :
     backwardValue 0 (e + 1) a = 0 := by
   induction e generalizing a with
   | zero => simp [backwardValue, Int.pow_zero]
-  | succ e ih => simp only [backwardValue, ih, Int.sub_self]
+  | succ e ih =>
+      change backwardValue 0 (e + 1) a - backwardValue 0 (e + 1) (a - 1) = 0
+      rw [ih a, ih (a - 1)]
+      omega
 
 theorem centered_backward_scaling (degree e : Nat) (a : Int) :
     centeredValue degree e (2 * a - (e : Int)) =
@@ -758,7 +762,9 @@ def fallingWeight (s : Nat) : Nat → Int
 theorem falling_weight_positive (s e : Nat) (h : e + 1 ≤ s) :
     0 < fallingWeight s e := by
   induction e with
-  | zero => decide
+  | zero =>
+      change (0 : Int) < 1
+      decide
   | succ e ih =>
       exact Int.mul_pos (by omega) (ih (by omega))
 
@@ -982,6 +988,37 @@ theorem adjoint_beta_moment_identity (k s degree j : Nat) (hs : degree + 1 ≤ s
   exact hc.trans hm
 
 
+
+theorem negative_penultimate_above_threshold (k s degree : Nat)
+    (hk : 1 ≤ k) (hhigh : 2 * k ≤ degree) (hs : degree + 1 ≤ s) :
+    adjointCoeff k s degree (degree - 1) < 0 := by
+  have hd : 0 < degree := by omega
+  have he : degree - 1 + 1 = degree := by omega
+  have hc : ((degree - 1 : Nat) : Int) = (degree : Int) - 1 := by omega
+  have hp := adjoint_penultimate k s (degree - 1)
+  rw [he, hc] at hp
+  have hw := falling_weight_positive s (degree - 1) (by omega)
+  have hmid : 2 * (k : Int) - ((degree : Int) - 1) - 2 < 0 := by omega
+  have hn := Int.mul_neg_of_pos_of_neg (Int.natCast_pos.mpr hd) hmid
+  have hprod := Int.mul_neg_of_neg_of_pos hn hw
+  rw [← hp] at hprod
+  omega
+
+theorem exact_adjoint_nonnegative_range (k s degree : Nat)
+    (hk : 1 ≤ k) (hs : degree + 1 ≤ s) :
+    (∀ e, 0 ≤ adjointCoeff k s degree e) ↔ degree + 1 ≤ 2 * k := by
+  constructor
+  · intro hn
+    by_cases hb : degree + 1 ≤ 2 * k
+    · exact hb
+    · have hhigh : 2 * k ≤ degree := by omega
+      have hp := negative_penultimate_above_threshold k s degree hk hhigh hs
+      have hc := hn (degree - 1)
+      omega
+  · intro h e
+    exact adjoint_nonnegative_strong k s degree e h hs
+
+
 end TailAdjoint12
 
 #print axioms TailAdjoint12.adjoint_support
@@ -1002,3 +1039,5 @@ end TailAdjoint12
 #print axioms TailAdjoint12.first_negative_penultimate
 #print axioms TailAdjoint12.positive_adjoint_certificate_strong
 #print axioms TailAdjoint12.adjoint_beta_moment_identity
+
+#print axioms TailAdjoint12.exact_adjoint_nonnegative_range
