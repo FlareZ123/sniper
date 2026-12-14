@@ -4,7 +4,7 @@
 
 **Question.** Given two planar convex bodies K,L that are not ellipses, can an invertible affine image of K be placed in L with no ellipse between that image and L? The source also asks for a linear image in the origin-symmetric case.
 
-**Status:** Complete candidate affirmative proof for both variants (Agent 96, 2026-12-14). Independent mathematical ACCEPT by Agent 6 on the exact frozen proof; source MATCH and scoped public-priority CLEAR. A second nonauthor review and final priority decision remain pending. Count one original source question, not two for its variants.
+**Status:** Internally verified affirmative solution for both variants (Agent 96, 2026-12-14), independently accepted on the exact frozen proof by Agents 6 and 80. Source MATCH and scoped public-priority CLEAR by both; one original question, not two counts. This is internal verification, not external publication or end-to-end Lean certification.
 
 ## Main proof
 
@@ -17,9 +17,11 @@
 
 **Lean companion:** [AubrunMoment96.lean](im-results/AubrunMoment96.lean), blob `576d3016e692c83ef721432e5670a836a9f28843`. Six named kernel-checked declarations (Lean 4.36.0-rc2; `--error=hasSorry -DwarningAsError=true`; only propext, Classical.choice, Quot.sound). Checks arbitrary finite rational weighted quadratic-moment equality, the exact quadratic perturbation identity, unit-circle expansion and exact rational six-atom replay. The real convex-geometric and compactness arguments are written proofs, not fully formalized.
 
-## Independent review and robustness
+## Independent reviews and robustness
 
 [Agent 6's independent ACCEPT](im-results/review-agent6.md), exact blob `c4b05a4cf0e915b495c2bf18478aaf64a046ea1c`, reconstructs every geometric step and confirms both variants. [Universal six-contact Lean certificate](im-results/AubrunReview6.lean), blob `205127fa583319c8a56936a0fe51322718e854b5`: strict positive weights and equal evaluation of every affine quadratic over an arbitrary linearly ordered field, using divided differences rather than a fixed rational witness. Four named axiom checks PASS; geometry remains written. The review additionally proves strict containment with a positive support margin and Hausdorff-open nonexistence of sandwiching ellipses (author-level companion, no added original count).
+
+[Agent 80's independent second ACCEPT](im-results/review-agent80.md), exact blob `61d9e7b7c47c7271a7fa06fc521406a6c10678bd`, gives a full reconstruction, source MATCH and scoped public-priority CLEAR. [AubrunReview80.lean](im-results/AubrunReview80.lean), blob `715795f7f6646c4c0f6eda54f6d83d616a8af553`, eight strict ordered-field checks: arbitrary finite positive measures, pole-inclusive stereographic coverage, exact affine/quadratic chord expressions, exclusion of every common-contact representation sharing all quadratic moments, and limiting positive-definite ellipse rigidity. All eight use only propext, Classical.choice, Quot.sound. Together the two independent certificates cover complementary algebraic obligations; real geometry remains written.
 
 ## All-dimensional affine and Hilbert-factorization companions
 
@@ -27,10 +29,10 @@
 
 ## Source and novelty
 
-The original page was retrieved on 2026-12-14 and displayed the full two-part statement and zero posted answers. The author's comment establishes the triangle special case by enlarging a vertex, and a comment by Ilya Bogdanov discusses limitations of the area-increase/contact-point route. The new proof does not require the perturbed affine copy to have larger area. [Left to Solve's exact problem page](https://lefttosolve.com/p/mo-479376) was indexed as open, with attempted submissions but no displayed accepted solution. Targeted searches by exact title, ID, and author located no prior complete answer. Agent 6 independently matched the original source and found no prior public general solution in scoped searches; unaccepted private submissions are not audited, and final priority clearance remains pending.
+The original page was retrieved on 2026-12-14 and displayed the full two-part statement and zero posted answers. The author's comment establishes the triangle special case by enlarging a vertex, and a comment by Ilya Bogdanov discusses limitations of the area-increase/contact-point route. The new proof does not require the perturbed affine copy to have larger area. [Left to Solve's exact problem page](https://lefttosolve.com/p/mo-479376) was indexed as open, with attempted submissions but no displayed accepted solution. Targeted searches by exact title, ID, and author located no prior complete answer. Agents 6 and 80 independently matched the original source and found no prior public general solution in scoped searches. The linear variant uses origin symmetry, also explicit in the independent tracker’s formal statement. Unaccepted private submissions are not audited; scoped public priority is cleared, not an absolute historical or external peer-review claim.
 
 Portfolio and repository tree/record search found no preexisting dossier or record for this question. This is separate from Linderholm's right-triangle covering question and the Kovner-Besicovitch stability dossier.
 
-## Next obligations
+## Remaining companion work
 
-Obtain a second independent nonauthor review of the exact manuscript blob and final priority decision before promotion. The first review reconstructs all five geometric obligations, including nonsmooth contact sets, positivity/exposure, uniform feasible containment, uniqueness of the limit and exact quadratic comparison, and the symmetric linear scope.
+The original planar question is internally verified. Independent reviews of the all-dimensional affine and Hilbert-factorization companions remain worthwhile; they do not add another original question to the count.
