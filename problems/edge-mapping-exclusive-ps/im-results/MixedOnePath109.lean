@@ -44,9 +44,26 @@ theorem sinkCapacity (ordinaryToSink ordinaryElsewhere : Nat)
     (hzero : ordinaryElsewhere = 0) (htwo : ordinaryToSink ≤ 2) : False := by
   omega
 
+/-- The anchor counts all supported saturated vertices outside the q8 row,
+    not merely odd ones. B=0 supplies all 32 actual tags. -/
+theorem outsideAnchor (c q d S U V Nout : Nat)
+    (hc : c ≤ 2) (hU : 6 + 2*d ≤ U)
+    (hV : 2*(8-c) + 2*Nout + 2*S ≤ V)
+    (htotal : U+V = 32) (hO : S+d+q ≥ 6) : Nout+1 ≤ c+q := by
+  omega
+
+/-- An incoming asymmetric site edge into q8 forces at least 1+c
+    supported saturated vertices outside that row, which violates the
+    unmarked anchor for either c=0 or c=1. -/
+theorem noIncomingQ8 (c q Nout : Nat) (hq : q ≤ 1)
+    (hbudget : Nout+1 ≤ c+q) (hforced : 1+c ≤ Nout) : False := by
+  omega
+
 #print axioms oneGroup
 #print axioms forcedBC
 #print axioms twoInternalRedImpossible
 #print axioms tightAnchorForcesOddUnit
 #print axioms sinkCapacity
+#print axioms outsideAnchor
+#print axioms noIncomingQ8
 end MixedOnePath109

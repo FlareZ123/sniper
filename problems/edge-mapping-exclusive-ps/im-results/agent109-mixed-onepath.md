@@ -1,6 +1,6 @@
-# Nonclean unit-site one-path obstruction and recipient parity (A109)
+# Nonclean unit-site geometry and complete incoming-q8 exclusions (A109)
 
-2026-12-14, issue [#4873](https://github.com/FlareZ123/sniper/issues/4873). **Author-level structural advance** for the mixed (1,1,2), q=(4,4,8) partition, not a complete mask exclusion or a solution of Problem 41.
+2026-12-14, issue [#4873](https://github.com/FlareZ123/sniper/issues/4873). **Author-level structural advance and complete mixed mask24/25 exclusions** for the mixed (1,1,2), q=(4,4,8) partition, not a solution of Problem 41. The short global proof in section 4 supersedes the earlier mask25 parity-only result, and is independent of the local path refinements in sections 1–3.
 
 ## 1. Scope and local geometry
 
@@ -34,10 +34,26 @@ At a, h,b are in G_a(d); at b, h is in G_b(d) but a is not, so f(ab) misses h. T
 
 This proves a local exclusion with no global order bound. It covers the unit-to-unit ineligible edge 0->1 in directed cycle mask 25. For mask 49 the analogous conclusion u_1>=4 is simpler: site 1 also belongs to the q8 row, whose positive internal indegree supplies a distinct actual tag, so at least two unit tags plus at least one q8 tag force even u_1>=4.
 
-## 4. Consequence for the non-tight mixed masks
+## 4. Stronger complete exclusions: no incoming residual incidence into q8
 
-Let q be the odd indicator of site 2, d_i the odd indicator of unit i, S_out odd saturated outside R_2, c=number of site leaves in R_2, m the selected clean/eligible unit marks. Use A35's B=0 anchor c+q>=1+m+S_out. Its equality forces U=u_0+u_1+u_2=6+2(d_0+d_1), O=6 and S_out=0.
+**Theorem (A109).** In the mixed (1,1,2), q=(4,4,8) partition with B=0, any counterexample to K>=O has no site i for which 2 belongs to R_i. In particular canonical mixed masks **24 and 25 are both impossible**, for either parity of q8. This sharper argument supersedes the earlier mask25 even-q8 restriction; it does not depend on Lemmas 1–3.
 
-For mask25 (arcs 0->1,1->2,2->0) c=1. If q=0, m=0 and equality holds. Neither unit is eligible near-clean: its sole deficient residual leaf is good, so the ineligibility is internal indegree at least two. Theorem 3 gives u_1>=4. For mask49 (arcs 0->1,2->0,2->1) c=2, site1 clean. If q=0 then m=1 and equality holds, and unit0 is ineligible. The distinct q8 tag argument again gives u_1>=4. In either mask equality forces u_1=2+2d_1, so **site 1 is odd whenever q8 is even**. All site minima are attained in these even-q8 branches. Corollary 2a additionally excludes a sink-type ineligible unit row at any unit site with u=2.
+Proof. Let c=|R_2 intersect {0,1}|, q the odd indicator of t_2, d the number of odd units, S the number of odd saturated vertices, U the sum of actual tags at the three sites, and N_out the number of saturated recipients outside R_2 with positive actual tag count. All 8-c saturated leaves of R_2 have positive internal indegree by the q8 residual graph bound (A35/A58), and all residual sources are good because B=0. Thus those 8-c vertices have at least two actual tags. Every other supported saturated vertex has at least two by evenness, and every odd saturated vertex has at least four by A35's no-light-odd theorem in the remaining mixed masks. Summing gives
 
-The new constraints do not yet close mask25 or49; q8-odd branches and the possible two-path odd unit1 remain. They do remove the whole q8-even / unit1-even branch without a projected SAT search. [MixedOnePath109.lean](MixedOnePath109.lean) checks the finite parity/group count, triangle parity, inward-capacity and anchor arithmetic in strict Lean 4.36.0-rc2; graph bridges are the prose proofs here and use the explicitly linked author-level lemmas. Independent graph review pending. No new original-problem count.
+    32-U >= 2(8-c)+2 N_out+2 S.
+
+The site minima from A35 give U>=6+2d. Since O=S+d+q>=6 for a K=4 counterexample (O and K have the same parity), the two inequalities imply
+
+    N_out + 1 <= c+q.                         (4)
+
+Unlike a charge tracking only odd outside recipients, (4) retains every even recipient with positive actual tags; equivalently it is the A35 reduced-projection bound with the compulsory q8 residual leaves subtracted.
+
+Now suppose 2 belongs to R_i for some unit i. Since B=0, i is nonresidual at 2; f(i2) consists of two distinct other leaves in the regular five-group of i at 2. In particular both targets lie outside R_2. Both are actual tag recipients from the good residual source (i,2). There are only two other sites and one of them is i, an excluded edge endpoint. Hence if c=0, at least one of the two targets is saturated, and if c=1, the other site belongs to R_2 and both targets must be saturated. The case c=2 is impossible for an incoming asymmetric incidence. In all cases N_out>=1+c. Together with (4) this implies q>=2, contradicting q in {0,1}.
+
+Mask24 has arcs 1->2,2->0 and mask25 adds 0->1; both contain the forbidden incoming incidence 1->2. Therefore both masks are completely excluded, independently of any one-path enumeration, colour-flow refinement, host-order assumption, or additional external-slot bound. Combined with A35/A91's preceding exclusions, only mixed masks 17,20,48,49 remain on the previously documented frontier. A91 has announced work on 17/20 separately; this note does not claim their closure.
+
+## 5. Residual consequence for mask 49
+
+For mask49 (arcs 0->1,2->0,2->1), c=2 and unit1 is clean. Let m count the selected clean/eligible unit marks, and S_out the number of odd saturated vertices outside R_2. A35's B=0 marked anchor is c+q>=1+m+S_out. If q=0, m=1 and equality holds, so unit0 is ineligible (its unique deficient leaf is good, and has internal indegree at least two). The two unit0 tags at site1 plus the distinct q8 internal tag force even u_1>=4. Equality forces U=6+2(d_0+d_1), O=6 and S_out=0, where d_i is the odd indicator of unit i. Thus **site1 is odd whenever q8 is even**. All site minima are attained in this branch. Corollary 2a also excludes a sink-type ineligible unit row at any nonclean unit with u=2. Mask49 remains open.
+
+[MixedOnePath109.lean](MixedOnePath109.lean) checks seven scalar/logical declarations in strict Lean 4.36.0-rc2, including the strengthened outside-anchor and no-incoming contradiction; graph bridges are the prose proofs here and use the explicitly linked author-level lemmas. Independent graph review pending. No new original-problem count; the full K=4 theorem and Problem 41 remain open.
