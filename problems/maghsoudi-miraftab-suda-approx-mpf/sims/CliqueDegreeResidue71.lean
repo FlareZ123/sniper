@@ -365,7 +365,7 @@ theorem cast_error_count (xs : List V) (B C : V → V → Int) :
 theorem isum_nonneg (xs : List V) (f : V → Int)
     (h : ∀ u ∈ xs, 0 ≤ f u) : 0 ≤ isum xs f := by
   induction xs with
-  | nil => rfl
+  | nil => simp [isum]
   | cons a xs ih =>
     have ha := h a (by simp)
     have ht := ih (fun u hu => h u (by simp [hu]))
@@ -391,7 +391,7 @@ theorem isum_pos_of_mem (xs : List V) (f : V → Int) (a : V)
 theorem isum_ge_length (xs : List V) (f : V → Int)
     (h : ∀ u ∈ xs, 1 ≤ f u) : (xs.length : Int) ≤ isum xs f := by
   induction xs with
-  | nil => rfl
+  | nil => simp [isum]
   | cons a xs ih =>
     have ha := h a (by simp)
     have ht := ih (fun u hu => h u (by simp [hu]))
@@ -492,19 +492,23 @@ theorem uniform_degree_residue_error_lower_bound
   · obtain ⟨u,hu,hrow⟩ := hc
     apply all_columns_bad_count
     intro v hv
-    by_contra hb
+    apply Classical.byContradiction
+    intro hb
     have hcol : ∀ w ∈ xs, prod xs B C w v = target w v := by
       intro w hw
-      by_contra hne
+      apply Classical.byContradiction
+      intro hne
       exact hb ⟨w,hw,hne⟩
     exact no_correct_row_and_column xs B C r nd hn symB symC diagB diagC res u v hu hv hrow hcol
   · apply all_rows_bad_count
     intro u hu
-    by_contra hb
+    apply Classical.byContradiction
+    intro hb
     apply hc
     refine ⟨u,hu,?_⟩
     intro w hw
-    by_contra hne
+    apply Classical.byContradiction
+    intro hne
     exact hb ⟨w,hw,hne⟩
 
 theorem one_regular_factor_error_lower_bound
