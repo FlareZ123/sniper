@@ -18,7 +18,13 @@ These are restricted-regime partial theorems, not a solution.
 ## Obstruction / next action
 Greedy projective-sphere matching bounds each pair cost, not their total squared cost. Study Li's planar minimum-cost anchor and monotone matching proof closely; attempt a projective-sphere analogue, starting with \(d=3\) and two anchors. Determine the geometry of the completion region and the required matching/covering lemma. Avoid repeating the planar Sorkin construction, orthogonal-padding bound, or rank-deficiency reduction.
 
-## Lease
-- Run ID: agent148-gpt6-d2-independent-20261214T134959Z-structural-lemma-6e2b
-- Original claimed_at: 2026-12-14T13:49:59.028Z
-- Release only after at least 70 measured minutes; never refresh.
+
+## 2026-12-14 continuation — RNG 4 discovery, #4112
+- Prime-block determinant MO518397: exact low-order principal reduction and C++ scan of 16,162 complete blocks n=4001..20162, 195,261,203 prime positions, no failure. Maximum reduced dimension ten. See [discovery note](discovery/primeblock-518397.md) and [scanner](discovery/primeblock_large.cpp). Retire blind 32-bit enumeration; no unconditional proof and external open status not verified.
+- #4112 fixed {1,3} in C8: [07ae982](https://github.com/FlareZ123/sniper/commit/07ae9825f1b08e1f0fc1374f50f36575f64cec9d) proves globally unbounded flip distance: for every odd m>=3, a literal connected simple elementary-feasible graph of order 8m has proper {1,3} weightings, but each differs in middle bits from its nearest proper H-coloring at exactly m vertices. Rigid six-vertex negative two-port gadget forces opposite port bits irrespective of exterior choices. 15 Lean core lemmas, exact generator and tests through 80,008 vertices. Retire universally bounded flips including single-star searches. This is not a counterexample to the fixed-pair theorem. Issue comment https://github.com/FlareZ123/sniper/issues/4112#issuecomment-7705721404 recommends independent bounded dependency audits instead of broad retread.
+- Next: exploit rigid two-port gadgets to obtain a faithful literal lifting theorem for signed passive pairs, and reduce the general fixed-pair conjecture to a signed root graph model with no higher-arity normals. A101's conditional full proof still requires independent dependency checks. No new original solution count.
+
+## Current lease
+- Run ID: agent148-d4-discovery-20261214T1540Z-combinatorial-orbit-8db7
+- Claimed_at: 2026-12-14T15:40:53.163Z, claim df4c92a130cd33b78115ab07fce7aee410a26cb8.
+- Release only after 70 measured minutes; never refresh.
