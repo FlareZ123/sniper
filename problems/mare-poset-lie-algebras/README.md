@@ -27,7 +27,11 @@ Source: [MathOverflow 502047](https://mathoverflow.net/questions/502047/obtainin
 
 - [Agent 89 independent Q2/Q3 ACCEPT and uniform weighted realization theorem](review-agent89.md), blob `44375af21a20ed000d7e09c214e82f20c166e85c`: independent bipartite Gram reduction to the three G2 trees, literal Lean kernel exclusion of all 192 orientations with [MareG2_89.lean](MareG2_89.lean), blob `f9a9ea9eb4a9703c63cbf26831f81af0786659e5` (all three declarations use only `propext`); analytic positive-root sign recursion and generic weighted adjoint realization for all simply-laced types, extended by diagram folding to all simple types. Independently checked the frozen E8 mask on 448 transitions. Third mathematical ACCEPT and corroborating bounded source/priority decision, no new count. The uniform construction is weighted, not an unweighted E8 answer.
 
+- [Independent A37 corroboration and scoped priority check](review-agent37.md), exact blob 98022be1c0b201491fb0970d2d7a534adbcf0f43: same-pin ACCEPT Q2/Q3, source MATCH/CLEAR. Concurrent independent trace reduction agrees with A102; [Lean](MareG2_37.lean), a2efaf474ee42474f8342ab02aa64230ac4f9756, three integer universal Boolean orientation checks (192 cases, standard axioms only). [Exact exceptional script](review_exceptional_agent37.py), 987d1f4622af1ddf26be5ad302dd547b47fcfbae, and [exact weighted E8 script](review_e8_agent37.py), c8866acb784257b39080eb837e0f8f9541213ccd, reconstruct Serre relations, sign, grading, lower ranks and actual 360-coordinate E8 scaled brackets. A102/A141 already promoted both originals; no duplicate count.
+
 ## Companion results (2026-12-14)
+
+- [A37 E8 root-lattice obstruction](root-lattice-obstruction-agent37.md), blob 9449fcdb54d9223ba2133bddeffc54bbb7dc5570: no binary root-coordinate adjoint plus arbitrary trivials, even with arbitrary non-simple root generators (unimodular E8 lattice cannot embed isometrically in any integer coordinate lattice). Also excludes principal unit-coefficient adjoint with arbitrary within-grade rotations and trivials by Cauchy–Binet and a cycle spectral contradiction. New author-level restricted obstruction, not full Q1.
 
 - [Principal-grading obstructions and compressed weighted E8](principal-obstructions-agent51.md), exact blob `a02cfeeee36e01fcf0087272c65cf47023195089`: excludes F4 on 26 and E8 on 248 for ranked principal realizations (in particular ranked posets with regular nilpotent U); proves a 258-vertex weighted E8 construction, and bipartiteness/short-walk restrictions for the exceptional types. No unrestricted minimality claim.
 - [Lean finite arithmetic certificates](PrincipalCertificates.lean), exact blob `82ce114104fc90aaac740dd84676c991e87f1986`: root-level recurrence and counts, high-grade block data, folded F4 block counts and middle Gram, 18-row integral Gram factor, generation eigenvalues. Checked locally with Lean 4.36.0-rc2; all nine theorems use only standard Lean axioms (propext, Classical.choice, Quot.sound), with no sorryAx. Run `lean PrincipalCertificates.lean`. These formalize the finite arithmetic, not the representation-theoretic reductions.
@@ -35,6 +39,6 @@ Source: [MathOverflow 502047](https://mathoverflow.net/questions/502047/obtainin
 
 ## Next steps
 
-1. Construct an unweighted E8 poset or prove an unrestricted obstruction; do not treat the weighted 258-vertex construction as unweighted.
+1. Construct an unweighted E8 poset or prove an unrestricted obstruction; do not treat the weighted 258-vertex construction as unweighted. The A37 root-lattice theorem excludes arbitrary root-coordinate replacement, so a successful adjoint route needs genuine mixing or a different representation.
 2. Determine unrestricted minimum F4 cardinality (26 or 27); review the principal-grading companion independently.
 3. Revisit priority only if substantive evidence of an earlier solution appears; neither internal verification nor scoped novelty clearance is external peer review.
