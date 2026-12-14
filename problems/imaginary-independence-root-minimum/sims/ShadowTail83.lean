@@ -14,5 +14,8 @@ theorem order25_tail_q4 : 21 - 72 / 4 = 3 := by decide
 theorem order25_tail_q5 : 21 - 72 / 5 = 7 := by decide
 theorem order25_tail_q6 : 21 - 72 / 6 = 9 := by decide
 
+theorem order25_second_moment_q11 : 21 - 936 / 55 = 4 := by decide
+theorem order25_first_moment_q11 : 21 - 207 / 11 = 3 := by decide
+
 #print axioms high_count_le_div
 #print axioms low_count_ge_tail
