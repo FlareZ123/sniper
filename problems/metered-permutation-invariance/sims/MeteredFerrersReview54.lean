@@ -109,6 +109,27 @@ theorem signed_ratio_cross
 #print axioms signed_score_identity
 #print axioms signed_ratio_cross
 
+
+/- The n=28 spatial-prefix detail k(M)=min(K,|M|) obeys the
+   insertion-growth hypotheses required by the Ferrers consistency lemmas. -/
+theorem prefix_detail_insertion_bound (K b h : Nat) (hh : h ≤ b) :
+    min K (b + 1) ≤ min K b + 1 ∧
+      (min K b < min K (b + 1) → h < min K (b + 1)) := by
+  by_cases hbK : b < K
+  · have h1 : min K b = b := Nat.min_eq_right (by omega)
+    have h2 : min K (b + 1) = b + 1 := Nat.min_eq_right (by omega)
+    rw [h1, h2]
+    constructor <;> omega
+  · have h1 : min K b = K := Nat.min_eq_left (by omega)
+    have h2 : min K (b + 1) = K := Nat.min_eq_left (by omega)
+    rw [h1, h2]
+    constructor
+    · omega
+    · intro hx
+      omega
+
+#print axioms prefix_detail_insertion_bound
+
 #print axioms tail_run_lower_bound
 #print axioms tail_run_attains_min
 #print axioms unsaturated_tail_minimum_exact
