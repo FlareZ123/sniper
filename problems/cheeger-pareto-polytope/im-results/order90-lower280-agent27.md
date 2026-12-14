@@ -77,3 +77,5 @@ It remains e=4, all P21. Then |E|=273+X+h0, X>=6.
 * X=7 under |E|<=280 forces H9. At least two P21 have demand3, all their incident Q4; the only possible remaining deviation is the edge joining the other two P, which must be Q5. If disconnected it has component sizes2+4; if connected it has size6. Both are excluded by hub rigidity.
 
 Thus **280<=e_min(90,3/2)<=281**. Any graph at280 must have four P21 of K_(2,10)+root-edge form, six Q4 of components2+4 with the port patterns in section1, and H10. This is a complete lower proof at author level (finite exhaustive local component relaxation plus analytic global/hub argument), but not a proof of attainment at280 or an exclusion of that last H10 case. The [281 witness](order90-h3over2-upper281-agent27.md) remains valid.
+
+**Subsequent resolution:** the [exact281 theorem](exact-order90-h3over2-agent27.md) excludes the final H10 skeleton by exhaustive hub-port classification and analytic leaf-based deficient cuts. Thus the interval in this historical lower-bound proof is now closed.
