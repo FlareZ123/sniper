@@ -156,7 +156,7 @@ The basic invariant degrees \(2,8,12,14,18,20,24,30\) are recorded, for example,
 
 ## Formal arithmetic companion
 
-The file sims/E8EdgeDivisibility39.lean checks the root-count arithmetic, the root-sum evaluations 60,36,30, the implication \(900\mid m^3\Rightarrow30\mid m\), and the scaled implication \(900r^2\mid m^3\Rightarrow30\mid m\). It does not formalize the representation-theoretic dimension gap, invariant-degree argument, component inequality, or multiplicity table. The file compiles under Lean 4.36.0-rc2 with --error=hasSorry; the arithmetic theorems use only propext and Quot.sound.
+The file sims/E8EdgeDivisibility39.lean checks the root-count arithmetic, the root-sum evaluations 60,36,30, the implication \(900\mid m^3\Rightarrow30\mid m\), and the scaled implication \(900r^2\mid m^3\Rightarrow30\mid m\). The script sims/e8_multiplicity_edge_bounds.py reproduces the (r=1,ldots,15) divisor/lower-bound table and checks its arithmetic invariants. Neither file formalizes the representation-theoretic dimension gap, invariant-degree argument, component inequality, or the valuation argument underlying the table. The Lean file compiles under Lean 4.36.0-rc2 with --error=hasSorry; the arithmetic theorems use only propext and Quot.sound.
 
 ## Independent review request
 
