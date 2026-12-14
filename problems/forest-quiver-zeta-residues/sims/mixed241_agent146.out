@@ -1,0 +1,1 @@
+{"counts": [[[0, 1, "over"], 24], [[0, 2, "large-short"], 1392], [[0, 2, "low"], 935], [[0, 2, "mass"], 6], [[0, 2, "over"], 7149], [[0, 3, "large-short"], 170646], [[1, 3, "small-sum"], 216], [[1, 3, "sum-infeasible"], 3], [[1, 3, "z-low"], 88], ["pairs", 7140]], "total_candidates": 180459, "worst": [441286, [1, 119]]}
