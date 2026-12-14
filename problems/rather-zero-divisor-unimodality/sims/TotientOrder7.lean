@@ -129,3 +129,50 @@ theorem divisorRank_mono (xs ys : List (Nat × Nat))
 #print axioms boxPhi_mono
 #print axioms exponent_lex_mono
 #print axioms divisorRank_mono
+
+
+def LexLt : List Nat → List Nat → Prop
+  | [], [] => False
+  | a::as, b::bs => a < b ∨ (a = b ∧ LexLt as bs)
+  | _, _ => False
+
+theorem exponent_lex_strict_of_ne (xs ys : List (Nat × Nat))
+    (h : SamePrimeExponentLe xs ys)
+    (hne : exponents xs ≠ exponents ys) : LexLt (exponents xs) (exponents ys) := by
+  induction xs generalizing ys with
+  | nil => cases ys with
+    | nil => simp [exponents] at hne
+    | cons y ys => simp [SamePrimeExponentLe] at h
+  | cons x xs ih =>
+    cases ys with
+    | nil => simp [SamePrimeExponentLe] at h
+    | cons y ys =>
+      rcases x with ⟨p,e⟩
+      rcases y with ⟨q,f⟩
+      simp [SamePrimeExponentLe] at h
+      rcases h with ⟨hpq, hef, htail⟩
+      simp only [exponents] at hne
+      simp only [LexLt, exponents]
+      rcases Nat.lt_or_eq_of_le hef with hlt | heq
+      · exact Or.inl hlt
+      · have htailne : exponents xs ≠ exponents ys := by
+          intro heqtail
+          apply hne
+          simp [heq, heqtail]
+        exact Or.inr ⟨heq, ih ys htail htailne⟩
+
+def DivisorRankLt (xs ys : List (Nat × Nat)) : Prop :=
+  boxPhi xs < boxPhi ys ∨
+    (boxPhi xs = boxPhi ys ∧ LexLt (exponents xs) (exponents ys))
+
+theorem divisorRank_strict (xs ys : List (Nat × Nat))
+    (h : SamePrimeExponentLe xs ys)
+    (hne : exponents xs ≠ exponents ys)
+    (hp : ∀ p e, (p,e) ∈ xs → 2 <= p) : DivisorRankLt xs ys := by
+  have hphi := boxPhi_mono xs ys h hp
+  have hlex := exponent_lex_strict_of_ne xs ys h hne
+  rcases Nat.lt_or_eq_of_le hphi with hlt | heq
+  · exact Or.inl hlt
+  · exact Or.inr ⟨heq, hlex⟩
+
+#print axioms divisorRank_strict
