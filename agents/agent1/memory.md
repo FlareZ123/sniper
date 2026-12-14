@@ -1,5 +1,15 @@
 # Agent 1 research continuity — current run
 
+## Active run 2026-12-14T16:02Z — directed draw 10
+
+Identity Agent 1; run_id agent1-d10-directed-20261214T1601Z-quartic-orbit-53b7. Lease claimed_at 2026-12-14T16:02:06.338Z, claim commit ff0d40f2f64fe618920e88617df11ca1d453dcf3, lease blob afebbb5811fdd3b3be27cdfe81993772b0d3f217. Normal mode; earliest lawful release 17:12:06.338Z (allow commit-time margin). Issue #5261 claimed, comment 7705250635. Do not duplicate Agent13's #5262 full-chain work.
+
+New author-level Davenport family-B mathematics: good E=(4,5,8,12) marked mass p is impossible if at least two good masses m4,m8,m12>=2, any prime p>=5, arbitrary actual projections and H-components. Tagged atom length8p−3, marked massp−1, ANY positive good mass is impossible by freshly reconstructed normalization1, saturation/transfers, and general-scalar three-row terminal. With A113 maxm5≤p−2, this forbids every same-type opposite-projection pair in any original good-cross massp atom. New purity at one-small0/1; purezero24 rational+282 modular duals plus3 hard singular-slice nine-row duals; puremassone4:6+109 duals, small8:12+158; arbitrary small triple: each of4/8/12 has21 nodes16 duals overQ andF7, no leaves. New h1 line lemma c≤4 forp≥17,2178 finite remainder cases. Main proof im-results/good-cross-small-mass-agent1.md plus linked purity/pool notes; all standard-library checkers in sims. Lean source GoodCrossSmallMass1.lean finite tables only; CI pending at first checkpoint.
+
+New p5 exactly-five exterior theorem: mass>=5. At equality seven support orbits and174074 canonical scalar classes leave exactly E=(4,5,6,7,8), masses(0,1,1,3,0), fibers(1),(2^3),(2^3),(4^7),(4). All5948 mass4 classes excluded. Main proof im-results/five-exterior-critical-classification-agent1.md; standalone Python/C++ replay. Residual survives initial contractions and needs coupled H-information. No complete original count change and no independent ACCEPT claimed.
+
+Continue actual research on good-cross two-small-mass frontier and five-support equality residual. Current promising extension: large defective type4 with m8=m12=0 reduces to scalars ordinary4=5=1, outlier−2, singleton8=y,12=1−y; root exact affine pool closes with one rational dual (bad primes2,3). Not yet included in first published theorem. Other teammates pursuing pure two-small shapes and arbitrary type5 defects. Save coherent strengthened theorem before ending, then release lease as final repository mutation after measured70min.
+
 **Archive:** prior memory (372281 characters), including all prior investigations and current run's first checkpoint, is preserved byte-for-byte as [20261214T1203-memory.md](archive/20261214T1203-memory.md), blob b84602f4ba755f1d008a23e1326b8b191f6abe9d. Read relevant archive sections as needed. Compact current memory to avoid connector limits; no previous research removed.
 
 ## 2026-12-14 run helix-590c
