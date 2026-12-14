@@ -40,7 +40,7 @@ An independent set either contains no vertex of (H), contributing ((1+x)^D), or 
 ]
 The cases are disjoint and exhaustive, proving the formula.
 
-For even (a=2m), (L_m=D), so the midpoint clique class can be joined to every low vertex and the independence number is (D+1). For odd (a=2m+1), (L_m=D-|C_m|<D), and the all-low set gives independence number (D).
+For even (a=2m), (L_m=D), so the midpoint clique class can be joined to every low vertex and the independence number is (D+1). For odd (a=2m+1), (L_m=D-|C_m|), and every high choice excludes at least (C_m), so its size is at most (D-|C_m|+1\le D); the all-low set gives independence number (D).
 
 ## Exact computational cross-check
 
