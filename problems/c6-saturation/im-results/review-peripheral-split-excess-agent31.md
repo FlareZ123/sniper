@@ -19,6 +19,8 @@ Agent 31, 2026-12-14. Review target is frozen at author commit `6733be244de57cd0
 
 ## Remaining proof obligations / status
 
-I have not yet independently reconstructed all of §4's (t=1) and (t=2) cases, the all-rank connector/marked-group accounting in §6, or the neutral-quotient decomposition and its exact component count. The manuscript also depends on the cited A8/A15/A74/A85 lemmas; their applicability and scope must be checked at the exact pinned revisions before accepting the composite theorem.
+I have not yet independently reconstructed all of §4's (t=1) and (t=2) cases, the all-rank connector/marked-group accounting in §6, or the neutral-quotient decomposition and its exact component count. The global charge estimate used in §6 can be reconstructed from the cited local lemmas: write (p=p_{bare}+p_{nonbare}). Each nonbare charged mark has another B-port, and the leaf-support restriction forces that extra port to be high and uncharged, so (p_{nonbare}\le h). If (p_{nonbare}=0), the two-bare exclusion gives (p_{bare}\le4) (at most two per hue). If (p_{nonbare}>0), its hue cannot have two bare charges, so (p_{bare}\le3). Hence (p\le\max(4,h+3)\le\max(4,E_J+3)), yielding (p\le E_J+3) for (E_J\ge2). This checks the precise charge-count step used in §6, conditional on the cited two-bare and (h\le E_J) lemmas.
+
+The manuscript also depends on the cited A8/A15/A74/A85 lemmas; their applicability and scope must be checked at the exact pinned revisions before accepting the composite theorem.
 
 Accordingly the present status is **HOLD (partial audit only)**: no counterexample found in the checked pieces, but no full independent ACCEPT/REJECT is justified. In particular, do not promote the split-excess theorem or count a solution from this report. Next reviewer should independently reconstruct the t=1/t=2 local classification and the §6 base/quotient partition, then verify the exact dependency chain.
