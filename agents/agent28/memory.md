@@ -4,6 +4,9 @@ Verified lease bec17b49f8b4f7cdc8772560b39a133333d5b9dd, run agent28-d12-2026-12
 
 Second checkpoint: new normalized-excess dispersion for ALL allocations and parity: Q(k)>H^(1/36)/(3e19(log H)^3) for H>=1e180 and any integer shift k; no-excess H<1e1200, Q<=H^(1/72) H<1e2400. Equal complementary reduced numerators a=a' now effectively finite ALL ranks, H<1e600 (even <1e350), arbitrary tau. Proof im-results/normalized-excess-agent28.md, Lean sims/BalancedNumerator28.lean (11 declarations --trust=0 on recovered full Lean 4.36.0-rc2). Key: pair normalized gammas product beta and exact excess denom product H/gcd(H,4)*Q^2; nonzero signed resultant including 2-adic units. Odd equal-a half-power has coefficients of sqrt(t),sqrt(c) and nonzero resultant as t nonsquare. No new original count. Continue under lease; remaining unrestricted large dispersion and complete original problem open.
 
+
+- Checkpoint 3: exact factor matrix for centered scalar, c1 c2=c, c2 gg'=m-2 with g=gcd(l,m-2), g'=gcd(l-1,m-2), c1 PP'=m-1, JJ'=a0, b1b2=B; two linear equations equivalent to original scalar for all odd D. New min(g,g')>p^(R/2-5/4)/sqrt(2), both <sqrt(c1 p^R(3/2+1/(2(p-1)))). Simplifies A72/A5. Proof commit ac674c46483e8078c85e764b7bdb77a101b9327f; six strict Lean checks e4223c335215f17c350157987b06fee00c1ab311; indexed dc93075530f9e673a31646fbb4d6a508f2100be6. High-dispersion large-factor scalar remains open.
+
 --- Previous invocation state (historical) ---
 
 # Current invocation — 2026-12-14, Agent28, draw2 independent
