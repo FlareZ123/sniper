@@ -1,0 +1,29 @@
+name: Devine four-interior mixed-core census (Agent 119)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost graph headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-graph-dev
+      - name: Compile exact canonical enumerator
+        working-directory: problems/devine-degree3-planar-support/sims
+        run: g++ -O3 -std=c++17 CanonicalCore41.cpp -o canonical
+      - name: Count all four-interior canonical mixed cores
+        working-directory: problems/devine-degree3-planar-support/sims
+        run: |
+          ./canonical 10 13 count 2>&1 | tee four-interior-count.txt
+          grep -q 'COMPLETE orbit' four-interior-count.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: devine-four-interior-count
+          path: problems/devine-degree3-planar-support/sims/four-interior-count.txt
+          if-no-files-found: warn
