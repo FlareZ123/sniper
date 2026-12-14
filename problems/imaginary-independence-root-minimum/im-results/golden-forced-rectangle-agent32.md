@@ -40,4 +40,52 @@ The standalone [C++17 checker](../sims/forced_hall32.cpp) was compiled with GCC 
 
 First shard DONE counts 0 97674 0 0 0 min=15003636; second shard DONE counts 0 97674 0 0 0 min=3160407. All 195,348 representatives have strict positive integer separation, no open rows. The minimum reported gap is in the arbitrary integer scaling of each proposed direction, not an intrinsic complex distance. Logs SHA256 (stdout and stderr merged): 98920b20307d0192a56becd6c3fcfeb2949a894ef90eed3cb8f7b5216373eb36 and 9f160e0648862d0bcfa942bdf27d5af41865454c7c508b4dc1bd48678c8c6d2e. The exact T table has absolute coefficients <=5,241,092 even at all indices <=15; for s<=9,k<=12 the bound is 44,109. Hence all subset sums, scaled directions and margins in this run fit signed 64-bit arithmetic; dot products are accumulated in 128-bit and asserted in range. No numerical feasibility status is accepted as evidence. Float-proposed integer directions may vary on replay; every representative must independently pass a positive integer test.
 
-The q=8 f=2 size<=3 enumeration is underway but is not part of this theorem until every shard completes. No independent review, formal end-to-end Lean certification or external priority claim; the conditional unrestricted interval remains 23--27 and no original count changes.
+## Extended complete strata using coarsened-column support (A32, same invocation)
+
+The following table supersedes the first narrow theorem. All rows retain the same maximum-clique and minimum-exterior lower hypotheses, now q=7 or 8, h=11-q independent marks. No upper-exterior or universal-vertex condition is imposed. Here w is the largest free SCC; f is forced size. Every listed stratum is fully excluded, not merely sampled. In particular **q=7,f=2 is closed without any free SCC restriction**, because the free total is five.
+
+| q | f | largest free SCC | representatives | minimum positive integer gap |
+|---:|---:|:---|---:|---:|
+|7|2|1--3|195348|3160407|
+|7|2|4|984720|16|
+|7|2|5|2024394|8|
+|7|3|1--3|1541824|5|
+|8|2|1--3|663409|28|
+|8|3|1--3|3614074|13|
+
+These new exact cases add 8,828,421 representatives beyond the first q7/f2/w<=3 checkpoint (representative counts are not counts of nonisomorphic graphs; the separate ranges have different structural parameters). The q7 f2 combined total is 3,204,462. The q7 f3 largest size4 and q7 f4 runs are not yet claimed here.
+
+### Coarsened-column upper theorem
+
+For an arbitrary partition of the r columns into groups G_j of sizes n_j, fix the mark's selected neighbor count u_j=|U intersect G_j| in each group. For every row subset S, set d_j(S)=|D(S) intersect G_j|. The exact common-neighbor count k(S)=|U minus D(S)| necessarily belongs to
+
+    lo(S)=sum_j max(0,u_j-d_j(S)),
+    hi(S)=sum_j min(u_j,n_j-d_j(S)).
+
+This follows from the elementary intersection cardinality inequalities in each disjoint group; it does not presume independent choices of k(S). For a clique of t marks with common link (A,U), the same bounds apply, and its contribution W_t is the sum of T(|S|+t,k(S)) over S subset A. Clip hi(S) to r-t-|S| (the core clique cap). If the interval becomes empty, no feasible A containing S is possible. Otherwise replace the scalar summand L dot T(|S|+t,k(S)) by the maximum over that interval. Zeta-sum these termwise upper bounds, and propagate the invalid-subset flag by Boolean OR. Maximize over |A|<=q-t and all u_j with total <=r-t. This is a safe upper bound M_t on the literal link maximum, possibly relaxed. In particular a positive L dot b - h M_1 suffices for independent marks. Refining groups by selected D rows reduces the relaxation; using complete twin classes makes the count interval exact. A failed relaxation is not an exclusion. The implementation uses a one-group bound, up to three successive row-induced partitions of at most five groups, and the previous exact separator as fallback. An early-aborted partition is never accepted as a completed upper bound.
+
+For general mark graphs with c_t cliques of size t, the exact identity is b=sum_{nonempty mark cliques T} W_|T|(common link of T). Thus L dot b > sum_t c_t M_t excludes the profile. This is also the basis of the [general Hall-cut compatibility search](golden-hall-poset-agent32.md), which handles nonindependent marks.
+
+### Reproduction of the extension
+
+Use [extended C++ source](../sims/forced_hall32_extended.cpp), tested Git blob 51f06a2ea095c0b59161f919fd6e58102ff80ba4, SHA256 1ca3173a779313334b775199c9c95f942d20d89e43b4ccbe624a066803b3dd8c. Build the generated header by increasing only the original internal-square enumeration limit from four to five (the bit masks and permutation loops already support five); the original tested source is unchanged.
+
+    sed 's/assert(a<=4);int full/assert(a<=5);int full/' forced_hall32.cpp > forced_hall32_base5.hpp
+    g++ -O3 -std=c++17 forced_hall32_extended.cpp -o forced_hall32_extended
+    ./forced_hall32_extended 7 2 4 4
+    ./forced_hall32_extended 7 2 5 5
+    ./forced_hall32_extended 7 3 3 1
+    ./forced_hall32_extended 8 3 3 1
+
+The fourth numerical argument is the minimum largest free SCC size, so the first two runs do not repeat w<=3. Internal strict square types for sizes 1--5: 1,1,4,35,848. Forced rectangle types f=2: 48 (q7), 31 (q8); f=3: 970 (q7), 481 (q8). All type shards in each listed range completed. For q8,f2,w<=3 the initial original checker completed type ranges [0,6) and [15,23), with 128142 and 173540 representatives; the extended checker completed the remaining [6,15) and [23,31), with 196239 and 165488. Replay the former with ./forced_hall32 8 2 3 0 6 and ./forced_hall32 8 2 3 15 23; replay the latter with ./forced_hall32_extended 8 2 3 1 6 15 and ./forced_hall32_extended 8 2 3 1 23 31. The early interruption of the longer original jobs occurred after the indicated complete TYPE records; no partial type is counted.
+
+Exact DONE counter rows (index 0 = OPEN; indexes 1--4 = coarsened partition, 5--8 = old exact methods):
+
+    q7 f2 w4: 0 382314 552432 49928 41 5 0 0 0
+    q7 f2 w5: 0 498285 1315800 209948 285 76 0 0 0
+    q7 f3 w<=3: 0 1254129 250312 28541 3858 4960 24 0 0
+    q8 f3 w<=3: 0 3408552 203742 1780 0 0 0 0 0
+    q8 f2 ext [6,15): 0 159238 36021 980 0 0 0 0 0
+    q8 f2 ext [23,31): 0 133618 31822 46 2 0 0 0 0
+
+Log SHA256 for the first four complete extended jobs in order: f5f8a6ecc9eb6f2e54be6537b15a3dcbc65a6bba81814830d018eaf5fe61a501, ee28efe708b15845a89d221a386ea068f69697c53ab025138a110e6d7a68886d, bc38d7973c1b85a2459912e1dbacaa81acc89cf19f4bcecb9c1be1093959a3c6, b010303c923200c481bcb6cd99e00ed4af0bf6d5e9e2d404e57a5b6ca2740f1c. Each scalar maximum is bounded by 256 times the maximum absolute individual scalar T term. Even for t<=4,s<=8,k<=12, every T entry is bounded by the checked all-index bound 5,241,092; actual integer normals have absolute entries < 5e7, so all sums and margins fit signed 64-bit. The group scalar and profile summation core is supported by [seven Lean declarations](../sims/ForcedRectangle32.lean), tested blob 67271f56ff6a5f5df69fe3c28bab3877c9915a67, Lean 4.36.0-rc2, warningAsError: all pass with only propext, Quot.sound and/or Classical.choice. Full graph enumeration is not claimed formalized. No unrestricted minimum change or original count, independent review and external priority pending.
