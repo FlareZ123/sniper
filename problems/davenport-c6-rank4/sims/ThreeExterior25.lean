@@ -69,6 +69,19 @@ theorem two_active_third_singleton_outside
   unfold minusCapacity plusCapacity at hcap
   omega
 
+theorem three_cyclic_saturation
+    (p m1 m2 m3 M1 M2 M3 : Int)
+    (hm1 : 1 <= m1) (hm2 : 1 <= m2) (hm3 : 1 <= m3)
+    (hM1 : M1 <= 2*m1+1) (hM2 : M2 <= 2*m2+1) (hM3 : M3 <= 2*m3+1)
+    (h1 : p-1 <= minusCapacity m1 M1 + minusCapacity m2 M2 + plusCapacity m3 M3)
+    (h2 : p-1 <= minusCapacity m1 M1 + minusCapacity m3 M3 + plusCapacity m2 M2)
+    (h3 : p-1 <= minusCapacity m2 M2 + minusCapacity m3 M3 + plusCapacity m1 M1)
+    (hS : m1+m2+m3 = p) :
+    M1 = 2*m1+1 ∧ M2 = 2*m2+1 ∧ M3 = 2*m3+1 := by
+  unfold minusCapacity plusCapacity at *
+  omega
+
+#print axioms three_cyclic_saturation
 #print axioms three_exterior_minimum_orbit
 #print axioms exact_equality_characters
 #print axioms marked_avoid_equality
