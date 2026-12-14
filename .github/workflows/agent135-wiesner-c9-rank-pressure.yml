@@ -1,0 +1,94 @@
+name: Agent135 C9 rank-pressure no-rescue census
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit to replay
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          fetch-depth: 1
+      - name: Replay exact source and census
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd problems/wiesner-medial-magma-matching
+          mkdir -p "$RUNNER_TEMP/c9"
+          python3 sims/census309_agent9.py > "$RUNNER_TEMP/c9/census.txt"
+          gzip -dc sims/c9_exact_rank_agent135.cpp.gz > "$RUNNER_TEMP/c9/c9.cpp"
+          cd "$RUNNER_TEMP/c9"
+          echo '96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81  census.txt' | sha256sum -c
+          echo '6dc2c65ce98fa61aeaaf28bfcf36bb43918887dc30ff4ae7cbc07438757cb7a6  c9.cpp' | sha256sum -c
+          g++ -std=c++17 -O3 c9.cpp -o c9exact
+          read -r start end count < <(python3 - "$SHARD" <<'PY'
+          import sys
+          ids=[]
+          for i,line in enumerate(open("census.txt")):
+              s=list(map(int,line.split()))
+              L=[sum(b!=z and bool(x>>z&1) for b,x in enumerate(s)) for z in range(8)]
+              if sum(v*(v-1)//2 for v in L)==9: ids.append(i)
+          assert len(ids)==196
+          k=int(sys.argv[1]); a=len(ids)*k//16; b=len(ids)*(k+1)//16
+          print(ids[a],ids[b-1]+1,b-a)
+          PY
+          )
+          ./c9exact "$start" "$end" 0 < census.txt > "shard-${SHARD}.txt" 2> "shard-${SHARD}.log"
+          cat "shard-${SHARD}.log"
+          python3 - "$start" "$end" "$count" "$SHARD" <<'PY'
+          import sys
+          start,end,count,k=map(int,sys.argv[1:])
+          expected=[]
+          for i,line in enumerate(open("census.txt")):
+              if not start<=i<end: continue
+              s=list(map(int,line.split()))
+              L=[sum(b!=z and bool(x>>z&1) for b,x in enumerate(s)) for z in range(8)]
+              if sum(v*(v-1)//2 for v in L)==9: expected.append(i)
+          a=[list(map(int,l.split())) for l in open(f"shard-{k}.txt")]
+          assert len(a)==count and [r[0] for r in a]==expected
+          assert all(len(r)==15 and r[1]==-1 and r[12]==0 for r in a)
+          assert open(f"shard-{k}.log").read().strip()==f"FINISHED {start} {end} 0 {count}"
+          print("PASS",k,count)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank-pressure-${{ matrix.shard }}
+          path: ${{ runner.temp }}/c9/shard-*
+          if-no-files-found: warn
+  aggregate:
+    needs: scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank-pressure-*
+          merge-multiple: true
+          path: ledgers
+      - name: Verify completed disjoint coverage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          rows=[]
+          for k in range(16):
+              rows += [list(map(int,l.split())) for l in Path(f"ledgers/shard-{k}.txt").read_text().splitlines()]
+          assert len(rows)==len(set(r[0] for r in rows))==196
+          assert all(len(r)==15 and r[1]==-1 and r[12]==0 for r in rows)
+          print("All 196 no-rescue supports completed; zero exact witnesses.")
+          print("Totals:",[sum(r[j] for r in rows) for j in range(2,15)])
+          PY
