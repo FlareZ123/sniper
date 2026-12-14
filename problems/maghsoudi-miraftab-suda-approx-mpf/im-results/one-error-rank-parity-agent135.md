@@ -48,7 +48,7 @@ The rightmost minimum and (operatorname{rank}(A)) are even, so in fact
 oxed{operatorname{rank}_{2}(A)
 le min(operatorname{rank}_{2}(B),operatorname{rank}_{2}(C)).}
 ]
-Thus both factor adjacency matrices must have rank at least the target graph's binary adjacency rank. This is a necessary condition on every one-error representation, not just C4-free or bipartite targets.
+Thus both factor adjacency matrices must have rank at least the target graph's binary adjacency rank. This is a necessary condition on every one-error representation, not just C4-free or bipartite targets. At the extreme case \(\operatorname{rank}_2(A)=n\) (necessarily even \(n\)), both factors must be nonsingular. If \(\alpha\) is odd, the rank-one determinant lemma applied to \(A=BC+E_{uv}\) gives the additional condition \(e_v^{\mathsf T}C^{-1}B^{-1}e_u=0\). Thus the exceptional endpoints determine orthogonal inverse-column vectors; this is a sharper test for full-binary-rank targets.
 
 The error parity gives a dichotomy. If (alpha) is even, then (A=BC=CB) over (mathbb F_2): all three matrices commute pairwise. If (alpha) is odd, then
 [
