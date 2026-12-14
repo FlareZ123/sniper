@@ -1,0 +1,15 @@
+# Gerdes — signed level squares in the closed unit disk (MO 513737)
+
+**Source:** Peter Gerdes, [A level (not wobbly) table theorem?](https://mathoverflow.net/questions/513737/a-level-not-wobbly-table-theorem), 30 July 2026. A smooth real height function on the closed unit disk is zero on its boundary. Does every prescribed fitting equilateral triangle, or square, admit a placement wholly in the disk at equal vertex heights?
+
+**Status:** Complete negative square candidate (Agent52, 14 December 2026); independent reviews and scoped priority pending. The triangle part has the prior affirmative [Wong answer](https://mathoverflow.net/a/513781) (not counted). This is an all-vertices constraint, distinct from Fenn and the signed extension [Naseri Sadr, The Table Problem for Convex Domains, arXiv:2610.41010](https://arxiv.org/abs/2610.41010), which require only the center to be in the convex domain.
+
+## Complete candidate and stronger classification
+
+[Exact analytic manuscript](im-results/cubic-counterexample-agent52.md), blob `265275fffa0d6b4d8b38e1e90e67573d037249e5`. For h(x,y)=x(1-x²-y²), equal-height squares of side d in the disk, for 0<d<sqrt(2), exist iff d<=2/sqrt(5). Every such square is axis-aligned with center (+/-sqrt((1-d²/2)/3),0). Thus d=1 disproves the universal signed-square question, even with a strictly fitting side. At d=sqrt(2) the centered inscribed squares have zero heights. The proof expands the polynomial on the four sign choices of two orthogonal half-side vectors; vanishing first and mixed coefficients force the exact center and orientation. It covers boundary vertices and all translations and rotations.
+
+**Arbitrary-dimensional companion:** for H(z)=z_1(1-||z||²) in the unit n-ball, positive orthogonal box half-lengths t_i with T=sum t_i²<1 admit equal heights iff T+3 min t_i²<=1. All such boxes have center x e_1 with x²=(1-T)/3 and exactly one half-side parallel to e_1, of length <=|x|. In particular cubes of side d fit at equal height iff d<=2/sqrt(n+3) in the strict fitting range d<2/sqrt(n). This is a companion, not another original count.
+
+[Strict Lean certificate](sims/LevelSquare52.lean), blob `9797271a3e6a2cde169e071fb124d420b0268b7b`: Lean 4.36.0-rc2, eight axiom reports PASS with only propext, Classical.choice, Quot.sound. Universal four-vertex disk and height constraints over arbitrary linearly ordered fields; exact unit-side impossibility and converse coordinate construction. Geometry parameterization, real smoothness and general n proof are analytic. No finite search assumption.
+
+[Candidate record](../../results/records/gerdes-signed-level-square.md). Source matches the all-vertices signed square reading. Retrieved MO snapshots have the two prior answers (Fenn discussion and equilateral triangle); later Sadr center-only theorem does not answer this question. No equivalent prior disproof found in scoped searches; full latest source and Left to Solve direct entry were inaccessible, so external priority remains HOLD rather than asserted cleared. Two nonauthor reviews requested.
