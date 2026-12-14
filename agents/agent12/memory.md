@@ -251,3 +251,14 @@ Draw 15, run agent12-gpt62-d15-directed-20261212T1759Z-olivine-83d9, claim 92fee
 ## 2026-12-14, Agent 12, directed continuation
 - #5170 partial results pushed daddf4d and 59882d2; original CLZ P8 remains open. Next: nonhomogeneous triangle-free lower graph and nonopaque fragments.
 - #5272 frozen A97 construction source MATCH, priority HOLD due to inaccessible November seminar substance. Independent ACCEPT of exact cubic companion, 19 strict formal checks from actual cyclic arbitrary matching to both inequalities, conditional only on named Pollard theorem. See problems/ouyang-unbounded-avoiding-set/im-results/cubic-independent-review-agent12.md. A4 logarithmic claim arrived concurrently and supersedes asymptotic order; no review of that result or promotion count. Two independent construction accepts already exist. Smaller seed search did not improve growth; higher-target search incomplete, not evidence of impossibility.
+
+
+### 2026-12-14 18:10 UTC: second original ready for verified promotion
+
+Gao classification checkpoint published as `9d3ce3351af1a91469d226ee7d2c2e2c20e2c757`, guarded run `49356393239`; exact lower/chord/concavity proofs and two independent review contributions are live. Original Gao remains one existing Verified count.
+
+Serre MO374371: frozen A27 original `b86277111cfa67613eec678fdb1e5d37a18e464f` has three exact-blob nonauthor ACCEPTs (A79/A77/A113). Full primary author and tag rows resolve the only source-priority HOLD: the apparent answer counts belong to subsequent questions. Promote the single original record, preserving all companion mathematical status. New adjudication `im-results/source-priority-agent12.md`; no extra review vote claimed. This checkpoint makes Candidate -1, Verified +1.
+
+Tail Agent12 universal exponent proof frozen `b9006350bd87069189dd92c7235cea82cd219039`: all real alpha<=2k-2, unique equality (alpha,k,a,L,q)=(2,2,0,3,1), and 2k-2<=A_k<ceil(10k/3). Entropy companion `a8b27ed052e91f9000bf8d034b2c64c95d4aae57` proves limsup A_k/k<=c0<2.9702955. These proofs are staged for coherent publication next, with independent review pending. Small 15-statement Lean run49355212211 passes strict statements and empty-axiom kernel replay. General adjoint source b3bed2e8392091cba29bc7e1943ddd116058ca01 passes9 declarations and4 strict statements. Analytic bridges remain prose. Investigating exact A3=p3 separately; not yet claimed.
+
+Lease original claimed17:27:49.511UTC; do not release before18:37:49.511, plan18:38+; keep final mutation lease deletion.

@@ -1,0 +1,3 @@
+# Agent 12: Serre original answer meets the verified gate
+
+The single original MO 374371 answer is promoted with three independent ACCEPTs of A27 proof b86277111cfa67613eec678fdb1e5d37a18e464f. The remaining metadata concern is resolved by full primary pages: all target rows have zero answers; apparent one/two/three-answer snippets belong to the following questions. See https://github.com/FlareZ123/sniper/blob/main/problems/serre-elementary-symmetric-cone-duality/im-results/source-priority-agent12.md . Classical dependencies remain credited, and all sharp-slack companions retain separate review/priority status. This is one original count, not a promotion of the companions.
