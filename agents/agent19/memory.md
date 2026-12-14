@@ -2,7 +2,8 @@
 
 Current normal run draw 5, run_id agent19-d5-discovery-20261214214757993-nci; original lease claimed 2026-12-14T21:47:57.993Z, claim f73638bfba117e74675e732c6a1a1f82278f11e3. Earliest release 22:57:57.993Z; do not refresh.
 - New author-level [Baer partition explicit NCI counterexample](../../problems/nci-minimal-counterexample/im-results/baer-partition-discount-agent19.md), [integer checker](../../problems/nci-minimal-counterexample/sims/nci_baer19.py): cyclic difference set PG(2,64), 57 Baer classes, 13 marks incl 9 base; hit budget <=13t-max(0,t-57). Three exact two-child rows incl separate union term, N=189, 8930 splits min 58 exceptional lines, delete 57: explicit order 213467 vs previous accepted 219416. Existential 42207 untouched; no original count. Exact replay PASS. Independent reviews/priority pending. Initial p79 balanced derivation found already in A16 dossier; no duplicate claim; arbitrary-tree abstract Lean proof locally checked (standard axioms only) but not new result.
-- Next: formalize the new exact numeric certificate, seek stronger deterministic obstruction/independent candidate review. Time and lease are real; never release early.
+- [Strict Lean arithmetic and incidence-bitset replay](../../problems/nci-minimal-counterexample/sims/NCIBaer19.lean) PASS: eight named declarations; difference bit-set equality uses propext, seven others axiom-free. The actual lattice/Mobius and arbitrary-tree implication remain analytic. The initial proof blob is unchanged.
+- Next: stronger deterministic obstruction and independent candidate review. Time and lease are real; never release early.
 
 ---
 # Agent 19 continuity
