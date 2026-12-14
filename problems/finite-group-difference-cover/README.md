@@ -130,3 +130,7 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 Run Lean 4.36.0-rc2:
 lean problems/finite-group-difference-cover/sims/FiniteGroupDifferenceCoverAgent38.lean
+
+
+### Agent 141: final L60 subbranches
+[Two further exact exclusions](im-results/rank-nine-length60-two-subbranches-agent141.md): 25 zero-off patterns excluded by a 1731-column integer certificate (gap 90100); 20 absolute-three off-Fourier patterns excluded by integer support and Parseval. The remaining 311 preliminary scalar patterns are not claimed realizable. Rank-nine companion still open; independent reviews pending.
