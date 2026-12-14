@@ -140,7 +140,58 @@ These are exactly the mixed moments of independent standard normals. All mixed m
 
 In fact the exact cross covariance is **zero for every finite n** whenever `m_i != m_j`, not only asymptotically: cut monomials from distinct sizes have different numbers of nonisolated supporting vertices, so no Walsh character occurs in both expansions. Exact covariance zero alone would not imply independence at finite n; the joint Gaussian limit supplies the stronger asymptotic conclusion.
 
-## 5. Signed colours and scope
+## 5. Slowly growing odd orders
+
+The Gaussian limit survives a limited but explicit growth of `m` with `n`.
+
+**Growing-order theorem.** Let `m=m(n)>=3` be odd, `n>=m`, and suppose
+```
+m * log(m+1) = o(log n).
+```
+Then the same standardized count `Z_(n,m)` converges in law to `Normal(0,1)`. The conclusion is uniform over arbitrary deterministic vertex-sign assignments, by switching.
+
+**Uniform moment bounds.** For each fixed integer `r>=1`, there is a constant `C_r` independent of `m,n` such that, when `m<=n/(2r)`,
+```
+|E[Z_(n,m)^r]| <= n^(-1/2)*exp(C_r*m*log(m+1))           (r odd),
+|E[Z_(n,m)^r]-(r-1)!!|
+       <= C_r*m^2/n + n^(-1)*exp(C_r*m*log(m+1))        (r even).
+                                                               (21)
+```
+The constants in the exponent are not optimized.
+
+**Proof.** Write `L=rm`, `v_*=floor(L/2)` and `M=2^(m-1)-1`. Every contributing `r`-tuple of cut characters has union size at most `v_*`. For any specified union vertex set of size `v`, the number of ordered tuples of `r` supported `m`-sets and their nontrivial cuts is at most
+```
+[binom(v,m)*2^m]^r <= (v^m*2^m)^r <= (rm)^(rm)*2^(rm).
+```
+There are at most `n^v` assignments of `v` vertices to the ambient set. Summing over `1<=v<=v_*`, and using `n>=2`, bounds the total absolute contribution from all configurations with union size at most `v_*-a` (`a=0` or `1`) by
+```
+2*r*m * p_m^r * n^(v_*-a) * (rm)^(rm)*2^(rm).          (22)
+```
+This deliberately overcounts vertex sets, labelled abstract overlaps and sign choices; it is an absolute upper bound and needs no cancellations.
+
+For `m<=n/(2r)`, the elementary product formula gives `N=binom(n,m)>=(n/m)^m`. Also `1-p_m>=3/4`. Therefore the normalizing denominator `[N*p_m*(1-p_m)]^(r/2)` is at least `[(n/m)^m p_m/2]^(r/2)`. Dividing (22) by that quantity and using `p_m=2^(1-m)` yields
+```
+absolute normalized bound
+ <= n^(v_*-a-rm/2) * exp(C_r*m*log(m+1))             (23)
+```
+for a constant depending only on `r`. One can choose any sufficiently large linear-in-`r` constant, for example `C_r=10r^2` for `m>=3`; the bound follows by taking logarithms of the explicit factors `2rm (rm)^(rm) 2^(rm) m^(rm/2) p_m^(r/2) 2^(r/2)`.
+
+For odd `r`, all terms have `v<=v_*=(rm-1)/2`; set `a=0` in (23), giving the first inequality of (21). For even `r=2s`, the equality lemma determines the `v=sm` terms as
+```
+(2s-1)!! * p_m^(2s) * M^s * prod_(j=0)^(s-1) binom(n-j*m,m).
+```
+The relative difference of the product from `N^s` is bounded by `O_r(m^2/n)`: indeed, the ratio of each factor to `N` is
+```
+prod_(u=0)^(m-1) (n-j*m-u)/(n-u)
+ = prod_(u=0)^(m-1) [1-j*m/(n-u)],
+```
+and, for `j<=s-1` and `m<=n/(2r)`, every denominator is at least `n-m>=n/2`. The inequality `1-prod(1-x_u)<=sum x_u` for `0<=x_u<=1` gives a deficit at most `2jm^2/n` per factor, and at most `O_r(m^2/n)` for the whole product. All smaller-union terms obey (23) with `a=1`, proving the second bound of (21).
+
+Under `m log(m+1)=o(log n)`, both exponential error terms tend to zero for every fixed `r`, and `m^2/n->0`. Thus all normalized moments converge to Gaussian moments. Tightness follows from unit variance, and Gaussian moment determinacy again yields convergence in distribution. QED.
+
+The growth condition is **sufficient**, not claimed optimal. In particular no asymptotic statement is made here when `m` is a positive fraction of `log n` or larger. The explicit estimate concerns each fixed moment order and is not a uniform-in-all-moments Berry–Esseen inequality.
+
+## 6. Signed colours and scope
 
 With fixed vertex sign bits `epsilon_v`, reverse the ambient tournament edges exactly when their endpoints have different signs. For every odd subset `S`, its switched outdegree parity at `v` is its original outdegree parity plus `sum_(u in S) epsilon_u + epsilon_v`. Thus requiring the products `(-1)^outdeg_S(v) (-1)^epsilon_v` to be constant over `v in S` is exactly the same as requiring all outdegrees in the switched tournament to have parity `c_m`. The switch is a measure-preserving involution on uniformly random tournaments. Hence all laws above, including the **finite-n exact variance** and the Gaussian limit, are identical for arbitrary fixed two-colour assignments.
 
