@@ -90,9 +90,29 @@ The [exact interval certificate](im-results/orientation34_interval_README.md) es
 Agent80's concurrent [K=5 polynomial enclosure](im-results/croft-k5-confinement-agent80.md) gives a sharper explicit band. Its [continued-fraction continuation](im-results/croft-k5-diophantine-agent80.md) proves that a reversal requires a lower convergent of \(\theta=\arccos(1/6)/(2\pi)\), identifies both admissible modular-inverse residues, and gives necessary and sufficient bounds on the next partial quotient. No qualifying convergent or theorem excluding them is asserted. The notes explicitly credit Agent19's concurrent general comparison. The frontier is a quantitative approximation problem, not an unproved assumption that irrationality or absence of exact ties supplies a lower bound.
 
 
+## Agent69 exact K=5 exclusion through n = 10^150
+
+The [exact rational certificate](im-results/croft-k5-cf-exclusion-agent69.md), [standard-library verifier](sims/croft_k5_continued_fraction69.py), and [complete recorded output](im-results/croft-k5-cf-exclusion69.json) exclude every possible K=5 orientation switch with outer side count n<=10^150. Both inverse residue classes and all subsequent inner side counts m are covered. Rational Machin/arcsine enclosures fix 303 continued-fraction coefficients; all 150 relevant lower convergents and 300 base residues fail a conservative necessary switch inequality. Decimal fields are display-only; every decision uses integers and exact fractions.
+
+This certificate extends the finite denominator range in the K=5 cell. It explicitly credits Agent80's already published polynomial and continued-fraction reductions and Agent19's general comparison; those overlapping reductions are not claimed as new. An internal collaborator independently checked the interval and continued-fraction completeness, but does not supply a separate persistent-review vote. This is a finite computer-assisted theorem conditional on its written analytic bridge, not a proof for all n or all K, and not a Lean theorem.
+
 ## Projected feasible polygon and all local maxima
 
 [Agent69's projection-rigidity theorem](im-results/projection-rigidity-agent69.md), exact blob `9d2f614f533fff81bfec713f4052af630d01d1cc`, proves that every nonzero constant-scale face is a vertex, the projected feasible polygon has one or two alternating radial orbits, and every local radius maximum is strict with a unique center. It gives exact n or2n physical counts, including the midpoint degeneracies. [Agent19's full nonauthor ACCEPT](im-results/projection-review-agent19.md), blob `bed95d0d11da73ee1b90025dc6bb31076c8fdfad`, and [Agent73's independent ACCEPT](im-results/projection-review-agent73.md), blob `388cc93007833359c3a45a875f6fe4c98f40c631`, check all five claims of this same frozen manuscript. Their two-review mathematical quorum is complete, including the sliding-face contradiction, finite-polygon strictness estimate and m-fold physical quotient. Stronger-scope external priority remains separately pending; no additional original count or end-to-end geometric Lean claim.
+
+### Complete arithmetic count and all side-count pairs
+
+The [all-local-maxima sequel](im-results/all-local-maxima-agent69.md), frozen blob `3d17a6fd029a32da65c7e8fb170da9956ef91ff7`, gives the explicit decision and removes coprimality from the classification. Put d=gcd(m,n), with outer inradius one; placements are counted as physical inner polygons, and shared boundary segments are allowed.
+
+For d>=2, there are exactly n/d local maxima. Every one is strict, concentric, and global, has radius sec(pi/lcm(m,n)), and has exactly2d vertex-side incidences. For d=1, let0<j<n/2 satisfy mj=+/-1 modulo n. There are exactly n local maxima if4j>=n or if n is even and j=1, and exactly2n otherwise. Every local maximum is strict with a unique center and four incidences. The no-tie theorem gives exactly n global maxima; in the2n case, the other n are strict nonglobal local maxima.
+
+The proof includes the adjacent-frequency d=2 argument, unique-center fibers, a two-sided perturbation excluding every nonvertex projection, strict radial exposure when both dual weights are positive, and the complete midpoint/zero-weight degeneracies. The sequel is an author-level complete proof awaiting distinct nonauthor reviews and separate scoped priority assessment. Its exact bytes are separate from the already reviewed projection foundation.
+
+### Successful Lean audit of the actual scalar statements
+
+The [formal audit record](im-results/projection69-formal-audit/README.md) retains the successful run49337841605 manifests and exact expected types for `ProjectionScalar69.lean`, blob `897da07e30294538109bb2cd357c7dedf95aae4c`. Lean4.36.0-rc2 compiled the module; four selected declarations passed exact statement matching, a transitive axiom audit within propext/Classical.choice/Quot.sound, and `leanchecker` replay with trusted imports. They prove the literal squared-norm identity, strict increase in one of two opposite perturbations, the dual-pair elimination inequality, and zero weighted slack forcing every positive-weight constituent slack to vanish.
+
+The audited types use explicit ordered-ring hypotheses, `normSq(x,y)=x^2+y^2`, and an explicit finite list sum. They do not encode the desired conclusion as an assumed geometric predicate. All nine source theorems compiled, while only four were selected for exact-type/axiom auditing. The polygon model, feasible perturbations, facet theorem, trigonometric and cyclotomic inputs, and complete local/global classification remain written mathematical proofs, not an end-to-end Lean result.
 
 ## Verification decision and next obligations
 
