@@ -64,3 +64,71 @@ Every 4D join of an edge [v0,v1] and a genuine quadrilateral has all its edges t
 **Paw unit-edge obstruction.** v5-v4=u=(1,S,P,0), whose first coordinate equals 1. Thus integrality of λ(v5-v4) forces λ∈Z, again impossible in (0,1). Hence paw-core J is absolutely irreducible for all a,b>=4.
 
 **Limits and novelty priority.** The six-vertex hull descriptions and inequalities were proved here only when both clique sizes are at least four. The size-boundary cases min(a,b)<4 are *not* concluded from this argument (the original finite computation through12 vertices may cover some over Q). Neither proof is an instance of the source's all-clique Newton simplex theorem; both use a new 4D quadrilateral-join structure. Samanta's Proposition9.6 uses similar triangular-face ideas for a different small example, which is duly acknowledged as methodological precedent. Before promotion, independently verify each core profile table, the 360 symbolic inequalities and bilinear interpolation, triangle connectivity and homothetic summand lemma, and the original source/prior-art distinction. The unrestricted conjecture remains open and zero original problem count is added.
+
+
+## Boundary completion: both families absolutely irreducible for ALL a,b>=1
+
+**Final strengthened restricted theorem.** For **every** pair of positive integers a,b>=1, each of
+J_(K_a disjoint-union diamond disjoint-union K_b)
+and J_(K_a disjoint-union paw disjoint-union K_b)
+is **absolutely irreducible over C**. The a,b>=4 geometric proof above is one component; the following exact all-parameter boundary proof completes the remaining cases. The unrestricted Samanta Conjecture9.2 is still open; this is a complete solution of two unbounded restricted families, pending two independent nonauthor reviews and external priority confirmation.
+
+Assume a<=b by exchanging the two clique components. Recall the coordinate basis [v1,v2,u,v] with determinant b(ab)³ and transformed coordinates (X0,X1,U,V). The literal source exponent of any selected (r,s,m,e) has the inverse coordinates displayed above, which are bilinear in r,s. Throughout the boundary argument, all profiles and their multiplicities are the seven diamond or eight paw source rows in the first table.
+
+### Exact seven-vertex hull for a∈{1,2,3}, every b>=4
+
+For each of the six cases (core type and fixed a), the seven Newton vertices in the transformed coordinates are listed below. Number the entries 0,...,6 in the written order. These tuples are **independent of b**:
+
+**Diamond, a=1:**
+(0,0,0,0),(1,0,0,0),(-2,3,0,0),(0,1,2,1),(-2,3,1,0),(0,1,3,0),(0,1,4,1).
+
+**Diamond, a=2:**
+(0,0,0,0),(1,0,0,0),(-1/2,3/2,0,0),(-3/4,7/4,1/2,0),(0,1,2,1),(0,1,3,0),(0,1,4,1).
+
+**Diamond, a=3:**
+(0,0,0,0),(1,0,0,0),(0,1,0,0),(-2/9,11/9,1/3,0),(0,1,2,1),(0,1,3,0),(0,1,4,1).
+
+**Paw, a=1:**
+(0,0,0,0),(1,0,0,0),(-2,3,0,0),(-1,2,2,0),(0,1,3,0),(0,1,3,2),(0,1,4,2).
+
+**Paw, a=2:**
+(0,0,0,0),(1,0,0,0),(-1/2,3/2,0,0),(-1/2,3/2,1,0),(0,1,3,0),(0,1,3,2),(0,1,4,2).
+
+**Paw, a=3:**
+(0,0,0,0),(1,0,0,0),(0,1,0,0),(-1/9,10/9,2/3,0),(0,1,3,0),(0,1,3,2),(0,1,4,2).
+
+Each of these seven vectors is a literal support exponent, arising from an endpoint rectangle choice r∈{0,a}, s∈{0,b} and one of the source core profiles: their exact source correspondence is independently asserted by the symbolic certificate. The convex hull of each list is full-dimensional with the facet counts below, and contains *every* source exponent. To see the latter, enumerate all supporting facet hyperplanes through four affinely independent vertices of each normalized list and orient each so all seven vertex gaps are nonnegative. For fixed (m,e), every facet gap is bilinear in r,s; it is enough to check its values at the four corners (0,0),(a,0),(0,b),(a,b). Substitute b=4+t with t>=0. Every such rational gap reduces to a quotient of polynomials in t having nonnegative rational coefficients, with strictly positive denominator constant. Thus every gap is >=0 **for every integer b>=4**, not just sampled b. The exact [DiamondPawBoundary64.py](../sims/DiamondPawBoundary64.py) constructs every facet from rational matrix nullspaces, checks the complete inequalities, and independently derives face incidence from exact facet intersections.
+
+| Regime | Facets | Edges | Triangular 2-faces | Exact universal inequalities |
+|---|---:|---:|---:|---:|
+| diamond a=1 | 7 | 16 | 14 | 196 |
+| diamond a=2 | 8 | 17 | 17 | 224 |
+| diamond a=3 | 8 | 17 | 17 | 224 |
+| paw a=1 | 8 | 17 | 17 | 256 |
+| paw a=2 | 7 | 16 | 14 | 224 |
+| paw a=3 | 8 | 17 | 17 | 256 |
+
+In every case the 16 or 17 edges belong to triangular faces and form a **single connected component** under sharing a triangle. Thus the same triangle-edge Minkowski lemma applies and forces all Newton summands to be homothetic. There are, for each core and a=1,2,3, literal hull vertices originating from selecting (r,s,m,e)=(0,b,3,0) and (0,b,4,e_full), with respective **first original exponent coordinates b+3 and b+4**, plus vertex (0,b,0,0) of first exponent b. Their first-coordinate gcd equals gcd(b,b+3,b+4)=1. Consequently a nontrivial homothety λ with all factor vertices in the integer exponent lattice would force λ∈Z, contradicting 0<λ<1. Hence both families are **absolutely irreducible for every fixed a=1,2,3 and every b>=4**.
+
+### The twelve remaining small pairs 1<=a<=b<=3
+
+There are exactly six sorted pairs (1,1),(1,2),(1,3),(2,2),(2,3),(3,3) for each core, hence twelve graphs. Their eight-vertex Newton hulls and entire source support are established by [DiamondPawFinite64.py](../sims/DiamondPawFinite64.py), a fully exact rational certificate. For each (core,a,b) it lists every proposed vertex in original exponent coordinates, checks it appears in the literal source support, enumerates all rank-3 globally supporting hyperplanes through four proposed vertices, checks that **every** source exponent satisfies all supporting inequalities, enumerates every edge and triangular 2-face by facet intersections, and checks triangle connectivity. The exact exhaustive data are:
+
+| core | a,b | Distinct source exponent profiles | Facets | Edges | Triangular 2-faces |
+|---|---|---:|---:|---:|---:|
+| diamond | 1,1 | 17 | 10 | 21 | 21 |
+| diamond | 1,2 | 26 | 10 | 21 | 21 |
+| diamond | 1,3 | 33 | 10 | 21 | 21 |
+| diamond | 2,2 | 31 | 12 | 22 | 25 |
+| diamond | 2,3 | 42 | 12 | 22 | 25 |
+| diamond | 3,3 | 46 | 12 | 22 | 25 |
+| paw | 1,1 | 18 | 11 | 21 | 22 |
+| paw | 1,2 | 27 | 12 | 22 | 25 |
+| paw | 1,3 | 35 | 12 | 22 | 25 |
+| paw | 2,2 | 32 | 10 | 21 | 21 |
+| paw | 2,3 | 44 | 10 | 21 | 21 |
+| paw | 3,3 | 49 | 12 | 22 | 25 |
+
+All twelve hulls have one triangular-edge connected component. In each case the **gcd of the first exponent coordinates of its eight vertices equals 1**, as checked directly by the exact vertex list in the program. Since the origin is a Newton vertex with coefficient1 and the original source polynomial has J(0,z2,z3,z4)=1, every hypothetical factor Newton polytope would be λ times the original with zero translation, and integrality of all its first exponent coordinates forces λ∈Z, impossible for two nonconstant factors. Thus all twelve exceptional graphs are absolutely irreducible.
+
+Combining the all-parameter a,b>=4 joins, the exact a∈{1,2,3}, b>=4 seven-vertex families, and the twelve small pairs covers **all positive a,b**, completely, without any alpha-three prerequisite or finite-field factorization oracle. The symbolic checks use rational algebra only and are fully reproducible; an independent mathematical audit and external novelty review are still necessary. The source unrestricted Conjecture9.2 is **not** proved, and the original verified-solution count remains unchanged. This supersedes the earlier small-size uncertainty in the opening of this manuscript.
