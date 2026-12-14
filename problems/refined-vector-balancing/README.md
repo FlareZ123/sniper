@@ -3,11 +3,11 @@
 **Status:** Proposed — original open question; no solution claimed.  
 **Original source:** L. Hollom, J. Portier, and V. H. Souza, “Double-jump phase transition for the reverse Littlewood–Offord problem,” *Journal of the London Mathematical Society* 113 (2026), no. 5, e70539, DOI [10.1112/jlms.70539](https://doi.org/10.1112/jlms.70539). First published 14 May 2026. Open-access published version: [Wiley](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70539); preprint [arXiv:2503.24202](https://arxiv.org/abs/2503.24202).  
 **Exact source location:** Question 1.9 (“Refined vector balancing”), repeated in §7, lines/pages around 26 of the published paper.  
-**Open-status evidence (accessed 2026-12-14):** The published article explicitly says the question “remains open” and specifies that it remains unsolved for every dimension (d>3). This is a dated author-stated open status, not a claim that no later result exists; the current literature check found no later resolution.
+**Open-status evidence (accessed 2026-12-14):** The published article explicitly says the question “remains open” and specifies that it remains unsolved for every dimension (d≥3). This is a dated author-stated open status, not a claim that no later result exists; the current literature check found no later resolution.
 
 ## Original question
 
-For every integer (d>3), every positive integer (n) with (n\not\equiv d\pmod 2), and every sequence of unit vectors
+For every integer (d≥3), every positive integer (n) with (n\not\equiv d\pmod 2), and every sequence of unit vectors
 [
 v_1,\ldots,v_n\in\mathbb R^d,\qquad \|v_i\|_2=1,
 ]
@@ -15,12 +15,12 @@ does there exist a signing (\eta_1,\ldots,\eta_n\in\{-1,1\}) such that
 [
 \left\|\sum_{i=1}^n\eta_i v_i\right\|_2\leq\sqrt{d-1}\,?
 ]
-The original question is posed for all (d\geq1); the authors state it is unresolved for every (d>3). This dossier focuses on that unresolved range. The inequality is non-strict.
+The original question is posed for all (d\geq1); the authors state it is unresolved for every (d≥3). This dossier focuses on that unresolved range. The inequality is non-strict.
 
 ## Literature and established context
 
 - In dimension two with odd (n), the radius-one assertion is Swanepoel’s vector-balancing theorem (cited by Hollom–Portier–Souza as Theorem 1.5); it is exactly the (d=2), parity-mismatched case.
-- Hollom–Portier–Souza explain that a positive answer would imply their critical reverse Littlewood–Offord radius (r_c^*(d)=\sqrt{d-1}). Their published paper gives only the bracket (\sqrt{d-1}\leq r_c^*(d)\leq\sqrt d\) in general and explicitly leaves the balancing question open for (d>3).
+- Hollom–Portier–Souza explain that a positive answer would imply their critical reverse Littlewood–Offord radius (r_c^*(d)=\sqrt{d-1}). Their published paper gives only the bracket (\sqrt{d-1}\leq r_c^*(d)\leq\sqrt d\) in general and explicitly leaves the balancing question open for (d≥3).
 - Their Theorem 1.8 gives, for each (d), examples at radius \(\sqrt{d-1}\) with small-ball probability at most \(C_d n^{-(d+1)/2}\), improved in the discussion to an exponential upper bound via Sorkin’s construction. This concerns probability of a random signing landing in the ball; it does not contradict the existence of at least one signing.
 - The general Beck bound at radius \(\sqrt d\) is weaker by exactly one unit in squared radius and does not settle this question.
 
