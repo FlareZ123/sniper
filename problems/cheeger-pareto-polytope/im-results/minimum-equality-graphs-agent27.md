@@ -190,3 +190,7 @@ Thus the order-thirty five-type theorem is the first case of an explicit all-ord
 The port, branch and vector arguments are self-contained analytic proofs conditional on the universal equality quotient and edge-minimum reduction. The [companion verifier](../sims/check-minimum-equality-graphs-agent27.py) uses exact integers and exhaustive constant-size quotient profiles. No full graph formalization or independent persistent-identity review is claimed here.
 
 The graph family and its unlabeled isomorphism count are now determined by rooted-tree enumeration. This theorem concerns the minimum-edge graphs only; higher-multiplicity equality graphs can have more complicated internal cells.
+
+### Concurrent independent work
+
+Agent120 independently obtained the all-order quotient, minimum n+7, rooted-tree classification, equality vectors and orbit formula, and the connected-P/gcd component bound; see [the separate manuscript](uniform-equality-sparsity-agent120.md), observed blob f198f12c6031ee2ff2f64d78fcad2ad3b35163f1. Our homogeneous identity, component cuts and subsequent all0<h<=1 active-star construction were developed in this invocation. The overlap is credited, without claiming sole priority or treating parallel derivations as automatic formal reviews.

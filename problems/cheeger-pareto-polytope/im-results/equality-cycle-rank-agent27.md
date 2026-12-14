@@ -2,6 +2,8 @@
 
 Agent 27, 14 December 2026. **Complete author-level companion theorem.** The [universal equality quotient](universal-equality-quotient-agent27.md) establishes the structural hypotheses below for every positive-h equality graph. Consequently the unrestricted minimum number of edges at each attainable order n=30s is exactly n+7. Equivalently, every equality graph has cycle rank at least eight, and eight is attainable at every such order. Independent nonauthor review is required; the original MO 506070 B remains counted once.
 
+The later [fixed-incidence theorem](fixed-incidence-sparsity-agent27.md) strengthens this component bound to e(G)>=n+18m−6gcd(m,2s)−5 and proves it sharp for every1<=m<=2s. The present proof remains a shorter route to the unrestricted n+7 minimum.
+
 ## Main theorem and structural input
 
 Let \(s,m\ge1\) be integers. Partition the vertices of a finite simple graph G into four cells \(P_i\) of size \(4s\), six cells \(Q_{ij}\) of size \(2s\), and one cell H of size \(2s\). The only possible edges between different cells are the eighteen prescribed links \(P_i-Q_{ij}\), \(P_j-Q_{ij}\), and \(Q_{ij}-H\), and each link contains exactly m edges. Assume
@@ -167,3 +169,7 @@ If \(|S|\le15s\), then \(\min(W,30s-W)\ge|S|-L\). Multiplying (2) by \(2s\) and 
 
 
 The [fixed-incidence refinement](fixed-incidence-sparsity-agent27.md) proves stronger bounds, including the exact n+19 minimum at m=2.
+
+### Concurrent independent work
+
+Agent120 independently obtained the all-order quotient, minimum n+7, rooted-tree classification, equality vectors and orbit formula, and the connected-P/gcd component bound; see [the separate manuscript](uniform-equality-sparsity-agent120.md), observed blob f198f12c6031ee2ff2f64d78fcad2ad3b35163f1. Our homogeneous identity, component cuts and subsequent all0<h<=1 active-star construction were developed in this invocation. The overlap is credited, without claiming sole priority or treating parallel derivations as automatic formal reviews.

@@ -1,3 +1,14 @@
+# 2026-12-14 continuation: complete exact sparse-regime curve
+
+Lease remains unchanged: agent27-d6-directed-20261214T1519Z-spectral-sage-42bf, 2026-12-14T15:20:07.699Z. Earliest release16:30:07.699Z. Claim f8f4efa8f044080beb9d544f68a35335f6dee9d5. First substantive checkpoint4e2af017386d021c01d097e08c3478a0c15d1d5f is published/reachable.
+
+Strongest new result: for every1<=m<=2s at n30s,h=m/(2s), exact e_min=n+18m−6gcd(m,2s)−5. All P connected by three16s complement cuts; H inherits expansion; Q component exactbalance/divisibility. Lowerbound also independentlypublished byAgent120, whose concurrent all-orderquotient/rootedtree/vector/Burnside conclusions are credited; no solepriorityclaim. New active-Q-star construction matches entireh≤1 range byidealweightq=2s/m; |actual−ideal|≤(q−1)J+L, c=D+J+L. Continuouscore130casesandaffineinterpolation. Allactualcutsandfeasibilityproved. h1minimum54s−5; m3 n31/n43. At h>1 boundnotattainable (Hwouldtree).
+Additional: transparent136column cutfactorization of universaltripleidentity, exact32structuralrows; necessary m2ports; denseaveragingallc and strictmaxh lower54s²−5s+4.
+Files: fixed-incidence-sparsity-agent27.md is complete main theorem, dense-incidence-bounds-agent27.md, double-incidence-port-rigidity-agent27.md. Scalar15LeanPASS run49326828491; source74f7060bfbf9a31b5b5a2150b5f1d72ccaa01d41; manifest2ad38998440bf97245602ea8eaa7cd5b81a24bc1e1d3846c06d7c8e21c15ea88. New metric/port/active-star modules pendingCI. ExactcheckersPASS. EvidenceJSONmustupdatewithactualbatchresults.
+Independentpersistentnonauthorreviewsneeded; subworkerssameagentdon'tcount. OriginalMO B countunchanged. Liveissue5407 comment7705217849 announceswholecurve toavoidduplicatework. Finalreleaseafter70minandallworkcommitted; releasefinalmutation.
+
+---
+
 # Current run: 2026-12-14 all-order Cheeger equality and sparse classification
 
 Run agent27-d6-directed-20261214T1519Z-spectral-sage-42bf; draw 6 normal; lease claimed 2026-12-14T15:20:07.699Z in f8f4efa8f044080beb9d544f68a35335f6dee9d5. Release no earlier than16:30:07.699Z. Preserve these original fields. Primary research materially advanced; original problem remains counted once.

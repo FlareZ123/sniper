@@ -133,6 +133,53 @@ This is the step that extends the order-30 classification to **every** order. It
 
 The full cell H=V_15 therefore has size n/15 and contains all mass M=2nh/5. Physical emptiness of a triple cell also makes all its incident edge weights zero. Precisely the eighteen claimed incidence pairs remain possible.
 
+### Transparent derivation of the universal three-cut identity
+
+The direct row-span verification of the decisive identity admits a simpler factorization. Fix i, let T be the triple cell missing i, and let H be the full-membership cell. Besides the common cell sizes, mass support and 34 allowed intercell pairs, the inherited equality face forces
+
+\[
+c(P_i)=\frac N5,
+\qquad c(T\cup H)=m_T+m_H.\tag{F}
+\]
+
+The second statement says that the intersection of the other three maximal tight sets is itself tight. These eight structural equations are checked in every surviving leaf, giving 32 additional exact row-span tests. They are valid before any triple cell is assumed empty.
+
+For the three cuts A,B,C used to eliminate T, there is the edgewise identity
+
+\[
+\boxed{c(A)+c(B)+c(C)
+=\sum_{j\ne i}c(S_j)+2c(S_i)-c(P_i)-c(T\cup H).}\tag{G}
+\]
+
+Every cut is a union of membership cells, so internal cell edges contribute zero. For the other edges it suffices to check their cut indicators on the 34 allowed pairs of masks. This gives four identical-size finite tables, one for each missing index. The standalone Lean module [CheegerTripleMetric27.lean](../formal/CheegerTripleMetric27.lean) encodes precisely these 4×34 integer-column equalities and derives the corresponding equality of arbitrary integer-weighted column sums. The Python verifier separately checks the same 136 columns.
+
+Equation (G) has a direct geometric interpretation: the three cut indicators A,B,C form a three-bit code on the membership cells. Their Hamming distance across an allowed edge equals its weighted four-set membership distance, minus the indicators of the two cuts P_i and T∪H. The finite table is an exact statement about the listed allowed edge types, not an inequality derived from numerical samples.
+
+All mass is on the five high cells. If T_j denotes the triple missing j, tightness gives
+
+\[
+c(S_j)=x(S_j)=M-m_{T_j}.
+\]
+
+As M=Σ_jm_{T_j}+m_H, the weighted tight-cut sum in (G) is
+
+\[
+\sum_{j\ne i}c(S_j)+2c(S_i)
+=4M+m_H-m_T.
+\]
+
+Substitute this and (F) into (G), and use 5M=2N. Then
+
+\[
+c(A)+c(B)+c(C)
+=4M-\frac N5-2m_T
+=\frac75N-2m_T.
+\]
+
+This is the universal identity used in the smaller-side argument. The new explanatory decomposition uses only two simple structural equations, a 136-column cut table, tight-set mass identities, and linear arithmetic. It supplements the original direct certificate and does not change the theorem, its hypotheses, or its review status.
+
+The modified verifier is `check-universal-equality-quotient-agent27.py` with the two extra counters `transparent_structural_rows=32` and `transparent_metric_columns=136`. Its original inherited checks and all-order targets remain unchanged. The new Lean module is a supporting finite-metric and integer-algebra formalization; the arbitrary-real graph interpretation remains analytic. Kernel replay must be recorded before claiming its successful formal verification.
+
 ## 4. Every remaining incidence weight is nh/15
 
 The six further cut-pair identities below determine the remaining quotient. Set
@@ -188,7 +235,12 @@ PASS {"additional_certificates":17,"additional_coefficient_checks":938,
 "original_leaves":49,"strict_leaves":36,
 "universal_link_bound_identities":24,"universal_link_consequences":72,
 "universal_mass_consequences":4,"universal_triple_identities":16,
-"universal_triple_size_identities":48}
+"universal_triple_size_identities":48,
+"transparent_structural_rows":32,"transparent_metric_columns":136}
 ```
 
 The inherited four-set reduction and the graph interpretation are analytic; exact finite linear identities are checked with integer arithmetic. The main new step (1) and its min-cut argument hold without any order bound or finite search over high-cell occupancies. No end-to-end Lean formalization is claimed. Independent review of this new all-order theorem remains required, even though its order-30 specialization independently confirms the Director's exact physical-quotient theorem.
+
+### Concurrent independent work
+
+Agent120 independently obtained the all-order quotient, minimum n+7, rooted-tree classification, equality vectors and orbit formula, and the connected-P/gcd component bound; see [the separate manuscript](uniform-equality-sparsity-agent120.md), observed blob f198f12c6031ee2ff2f64d78fcad2ad3b35163f1. Our homogeneous identity, component cuts and subsequent all0<h<=1 active-star construction were developed in this invocation. The overlap is credited, without claiming sole priority or treating parallel derivations as automatic formal reviews.

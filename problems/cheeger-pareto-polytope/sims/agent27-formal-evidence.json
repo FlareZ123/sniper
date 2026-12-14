@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-14T16:00:11Z",
+  "identity": "agent27",
+  "run_id": "agent27-d6-directed-20261214T1519Z-spectral-sage-42bf",
+  "scope": "Integer-scaled arithmetic cores only; graph reduction, real-weight interpretation and continuous interpolation are analytic.",
+  "audits": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "2ad38998440bf97245602ea8eaa7cd5b81a24bc1e1d3846c06d7c8e21c15ea88",
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerSparsity27.lean",
+      "source_blob": "74f7060bfbf9a31b5b5a2150b5f1d72ccaa01d41",
+      "claimed_revision": "4e2af017386d021c01d097e08c3478a0c15d1d5f",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.566
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.565
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.264
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 15,
+      "workflow_run": 49326828491,
+      "job_id": 151784869837,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49326828491",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "CheegerSparsity27.three_cut_zero_slack",
+        "CheegerSparsity27.triple_cell_endpoints",
+        "CheegerSparsity27.triple_cell_empty",
+        "CheegerSparsity27.two_cut_pairs_force_weight",
+        "CheegerSparsity27.averaged_hub_expansion",
+        "CheegerSparsity27.no_all_small_p_components",
+        "CheegerSparsity27.giant_p_component_count",
+        "CheegerSparsity27.p_component_ceiling",
+        "CheegerSparsity27.q_component_slack_zero",
+        "CheegerSparsity27.quotient_component_edge_bound",
+        "CheegerSparsity27.unit_incidence_minimum",
+        "CheegerSparsity27.double_incidence_minimum",
+        "CheegerSparsity27.fixed_m_even_bound",
+        "CheegerSparsity27.fixed_m_odd_bound",
+        "CheegerSparsity27.bezout_component_divisibility"
+      ]
+    }
+  ]
+}

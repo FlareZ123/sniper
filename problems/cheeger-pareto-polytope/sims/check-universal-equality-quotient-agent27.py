@@ -167,6 +167,30 @@ def structure_checks(faces):
             'universal_link_bound_identities':0,'universal_link_consequences':0,
             'universal_mass_consequences':0}
 
+    checks['transparent_structural_rows']=0
+    checks['transparent_metric_columns']=0
+    for missing in range(4):
+        singleton=1<<missing
+        triple=15-singleton
+        pcut=cell_cut([singleton])
+        paircut=cell_cut([triple,15])
+        p=[j for j in range(4) if j!=missing]+[missing]
+        cuts=[[perm_mask(c,p) for c in cs] for cs in
+              ([1,2,3,5,6,7],[1,3,4,5,6,7],[1,8,9,10,12])]
+        p_row=[5*cc(pcut,v)-N(v) for v in V]
+        pair_row=[cc(paircut,v)-mc(paircut,v) for v in V]
+        for i,f in faces.items():
+            req(f['span'].contains(p_row),'transparent singleton cut row')
+            req(f['span'].contains(pair_row),'transparent triple/full tight row')
+            checks['transparent_structural_rows']+=2
+        for v in V:
+            if v[0]!=2 or not allowed_edge(v[1],v[2]):continue
+            left=sum(cc(cell_cut(cs),v) for cs in cuts)
+            right=sum((2 if j==missing else 1)*cc(S[j],v) for j in range(4))-cc(pcut,v)-cc(paircut,v)
+            req(left==right,'transparent finite cut-metric column')
+            checks['transparent_metric_columns']+=1
+    req(checks['transparent_structural_rows']==32 and checks['transparent_metric_columns']==136,'transparent identity coverage')
+
     # ALL four triple identities hold on the entire inherited face, before
     # fixing any high-cell sizes or assuming any triple cell is empty.
     # For T of size t, the first two cuts have size 7n/15+t and the third
