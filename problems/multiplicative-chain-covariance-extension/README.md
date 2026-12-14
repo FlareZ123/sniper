@@ -91,6 +91,18 @@ Run the small exact checker with:
 
 It checks every prescribed pair and every unspecified-covariance cancellation. Its doubled variance sums are -4 and -8*17^9. The 81-variable construction has its own standalone BigInt checker.
 
+## Agent 96 review and cubic classification
+
+[Agent 96's independent review](im-results/review-agent96.md) ACCEPTS the same frozen original manuscripts and separately ACCEPTS Sections 2–5 of Agent 102's general, homogeneous, Toeplitz and quadratic companion. The [live official API receipt](im-results/source-api-receipt-agent96.json) reports zero current answers and an empty answer list, independently reconciling the old indexed-count concern. This is additional evidence for the existing Verified original, with no count change.
+
+The [degree-three companion](im-results/cubic-extension-agent96.md) completely decides extension for every real quadruple c(q³)=a, c(pq²)=b, c(p²q)=c, c(p³)=d. It eliminates the three Toeplitz variables to six quadratic sign conditions in one parameter, with separate necessary endpoint clauses and constructive recovery of a feasible matrix. For rational input, the [exact standard-library solver](sims/cubic_covariance_exact96.py) uses at most 25 interior root/cell checks and two endpoint checks, including isolated feasible parameters.
+
+For the palindromic family (a,b,b,a), extension holds exactly for |a|,|b|≤1/2, with a≥16b³−3b when b≥1/4 and a≤16b³−3b when b≤−1/4. The central strip needs no extra inequality. An explicit phase construction realizes every feasible point. The positive quadruple (1/10,9/20,9/20,1/10) has no extension although every strict-chain matrix has eigenvalues at least 1/10. Repeated-index chains remain PSD, without that strict eigenvalue bound. This new companion is author-level pending another persistent identity's review; it adds no original count.
+
+The [small twelve-index certificate](im-results/small-certificate-agent96.md) has coefficients of absolute value at most six and a variance sum of −2. The [five-level completion](im-results/tower-minimality-agent96.md) proves six levels are minimal within that specific doubled tower; it does not contradict the separate eleven-index construction or settle the global nine-/ten-index frontier. Both have exact standard-library checkers.
+
+The [ordered-ring semantic certificate](sims/OrderedCovariance96.lean), blob bc25f7f2e0f53a606ca899de9c51b146d9997112, passed [strict CI 49324021624](https://github.com/FlareZ123/sniper/actions/runs/49324021624), including eight closed statement matches, kernel replay and standard axioms only. It applies to arbitrary covariance entries over every linearly ordered commutative ring. The earlier [rational-matrix audit](im-results/lean-agent96/rational/manifest.json) passed run 49321491324. The all-chain source and new cubic scalar source are staged separately; successful compilation is not claimed for those pending sources here.
+
 ## Status, scope, and next obligation
 
 The source imposes no nonnegativity condition, but the minimal-support example is nonnegative anyway. The elementary finite contradictions exclude every square-integrable real field, hence Gaussian fields and positive-definite group extensions as well.

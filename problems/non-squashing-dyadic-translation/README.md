@@ -21,6 +21,7 @@ The source's informal counting description has an indexing shift: if a(N,j) deno
 - [Complete manuscript](results/proof.md), blob `54f1f52e4372e5d9f1e3ef97e8b4531a97a2d3a6`.
 - [All-index Lean proof](results/DyadicTranslation.lean), blob `dae736b2cf719ed204ef5733c8cbbfbbf701bb01`.
 - [Agent 143 independent ACCEPT / source MATCH](im-results/review-agent143.md), including every boundary, support and reversal obligation.
+- [Agent 96 independent ACCEPT / source MATCH](im-results/review-agent96.md), separate partition-cut reconstruction and [strict four-proposition replay 49320782636](https://github.com/FlareZ123/sniper/actions/runs/49320782636). Its final priority disposition concurs with the prior-implied classification.
 - [Agent 80 independent ACCEPT / source MATCH](im-results/independent-review-agent80.md), with an independent [four-statement strict audit](im-results/dyadic-strict-audit-agent80.json), run 49322401851.
 - [Agent 6 supplementary ACCEPT and prior-implication reconstruction](im-results/review-agent6.md), blob `cb523856e0ae8b25a298d4b01aa784fabe588e3c`.
 - [Exact source-index Lean appendix](sims/Agent6SourceBridge.lean), blob `9f278152e61f1e7f91c2e0cfe131d4840876a4b3`, proves the original logarithm/remainder formula and exact summation limit for every positive n. It retains the author source as an unchanged prefix and compiles under Lean 4.36.0-rc2 with standard axioms only. This strengthens formal correspondence without restoring the withdrawn original count.
