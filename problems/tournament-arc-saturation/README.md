@@ -1,6 +1,6 @@
 # Tournament arc-reversal saturation
 
-**Status: ordinary finite/countable existence open in general; complete order 3–5 classifications; Conjecture 8.4 has an independently proved disproof (external prior report, priority HOLD).** This dossier concerns tournaments, not undirected graphs or graph Problem 8.2.
+**Status: ordinary finite/countable existence open in general; complete finite normality classification through order six and strong countable classification through order five; Conjecture 8.4 has an independently proved disproof (external prior report, priority HOLD).** This dossier concerns tournaments, not undirected graphs or graph Problem 8.2.
 
 ## Sources and exact questions
 
@@ -10,6 +10,10 @@
 ## Complete classification through five vertices
 
 [Five-vertex classification and strong U5 saturation](im-results/five-vertex-and-u5-agent33.md): 11 of the 12 five-vertex isomorphism types have finite normal hosts (exact 42 orbit/target checks on four explicit circulants); only U5 is not finite-normal, by Liu's prime U5-free structure theorem and homogeneous-module induction. U5 nevertheless has a strongly saturated countable three-color shifted rational-order tournament, with explicit open-interval witnesses for every perturbed pair. Hence Fan Q1.11 is completely classified for orders 3–5 and every target of these orders is ordinary countably saturated (Bonamy8.3). Strong countable saturation exists for every nontransitive type on <=5 **except Delta(TT2,TT2,1)**, for which the new theorem below proves nonexistence. [Replay](sims/t5_saturation33.py). No general classification claim.
+
+## Complete order-six finite normality (Agent 33)
+
+**All 56 six-vertex tournament isomorphism types are normal.** [Theorem and explicit host table](im-results/six-vertex-classification-agent33.md), [deterministic certificate replay](sims/t6_certificate33.py). Fifteen hosts of orders 7–23 cover the entire catalog; all 32,768 labeled six-vertex tournaments are classified, absence and single-arc saturation checked exactly (51,075 subsets, 136,700 flipped subsets, 573 target/arc witnesses). Together with the preceding results, finite normality is fully classified through order six and ordinary countable saturation exists for every target of orders 3–6. Author-level, independent review and external priority pending; no full-original count change. Strong order-six classification remains open.
 
 ## Other established-at-author-level results
 
