@@ -13,10 +13,10 @@ set_option maxHeartbeats 0
 
 namespace TwoSupportSOS19
 
-def at (xs : List Int) (i : Nat) : Int := (xs[i]?).getD 0
+def coeffAt (xs : List Int) (i : Nat) : Int := (xs[i]?).getD 0
 
 def corr (xs : List Int) (k : Nat) : Int :=
-  (List.range xs.length).foldl (fun s i => s + at xs i * at xs (i+k)) 0
+  (List.range xs.length).foldl (fun s i => s + coeffAt xs i * coeffAt xs (i+k)) 0
 
 def pn : List Int := [3,-10,45,30,-5]
 def aa : List Int := [16,-27,27,-16]
@@ -24,7 +24,7 @@ def bb : List Int := [1,-1]
 def cc : List Int := [-1,2,-2,2,-1]
 
 -- Nonnegative Laurent lags 0..4; negative lags are equal by real symmetry.
--- These lists exhaust the support because every input degree is at most four.
+-- These lists exhaust the support because every input degree is coeffAt most four.
 theorem torus_sos_coefficients :
     (List.range 5).map (fun k =>
       16 * (if k = 0 then 3969 else 0) - 16 * corr pn k) =
@@ -36,10 +36,10 @@ def hh : List Int := [1,2,3,4,5,6,7,8,8,7,6,5,4,3,2,1]
 
 def tailCoeff (i j : Nat) : Int :=
   (List.range 15).foldl
-    (fun s l => s + at hh (l+1+i) * at hh (l+1+j)) 0
+    (fun s l => s + coeffAt hh (l+1+i) * coeffAt hh (l+1+j)) 0
 
 def telescopedCoeff (i j : Nat) : Int :=
-  at hh i * at hh j + tailCoeff i j -
+  coeffAt hh i * coeffAt hh j + tailCoeff i j -
     (if 0 < i ∧ 0 < j then tailCoeff (i-1) (j-1) else 0)
 
 def harmonicCoeff (i j : Nat) : Int :=
@@ -47,7 +47,7 @@ def harmonicCoeff (i j : Nat) : Int :=
 
 -- Complete coefficient array for
 -- S(x)S(y)+(1-xy) sum_l T_l(x)T_l(y) = D0+sum_k Dk(x^k+y^k).
--- Both sides have individual degree at most 15.
+-- Both sides have individual degree coeffAt most 15.
 theorem harmonic_tail_coefficients :
     (List.range 16).map (fun i =>
       (List.range 16).map (fun j => telescopedCoeff i j)) =
@@ -99,7 +99,7 @@ theorem coefficient_mass_bound :
     massNumerator < 2^24 * 3969 * 21^30 := by
   decide
 
--- Error from degree 60 and mass <2^24 at box side 2^34 is 15/128.
+-- Error from degree 60 and mass <2^24 coeffAt box side 2^34 is 15/128.
 theorem boundary_error :
     (2*60*2^24*128 : Nat) = 15*2^34 := by
   decide
