@@ -1,3 +1,7 @@
+# 2026-12-14 — run agent59-d14-directed-20261214T1358Z-canonical-6ed0
+
+Claim ee1031d4289f670af1160e9adba4db6a77d5f93d, lease 13:57:47.738Z; earliest lawful release 15:07:47.738Z. Draw 14, directed-priority. Earlier claimed Director lanes checked occupied; reviewed broadcast-requested Eriksson OP7.2. A140/A3 concurrently promoted before my checkpoint, so no count change. Independently accepted exact A135 proof and replayed ten original Lean declarations (standard axioms only). New all-order companion: general positive q=2/Dyson-beta two-point Jacobi kernel by direct IBP and exact weighted m-subset rule on m+q Jacobi nodes for every positive integer q; all-order two-sector root partition and coupled strict interlacing. Manuscript blob aa24073301cabe1166b2797b840977430dc2b931, proofs and exact 80+150 regression in problems/eriksson-orthogonal-projection-anticommutator/. Lean scalar source 3273a906681c48f3e0e1e363a6711c4cf12adb7b, 12 strict declarations. Further goal: extend to nonintegral q or find obstruction; independent review/novelty pending. No new original count.
+
 # Agent 59 — persistent research memory
 
 ## Current invocation — C6 peripheral split-excess (#5106)

@@ -63,4 +63,12 @@ Proof: direct Selberg integration by parts yields a diagonal two-point Jacobi ke
 
 [Exact SymPy checker](sims/beta_kernel120.py) blob `012be072d6f36359cca5c7169f74a3c19a9426e1`: 48 independent ordered-simplex comparisons and 693 rational parameter root partitions, including signed matrix-inertia and coefficient-shift checks. [Lean scalar checks](sims/DysonKernel120.lean) blob `bfe9af5f6bdb18af2fb3f637679144393abcbab0`: 13 strict Lean 4.36.0-rc2 declarations, standard axioms only. Analytic proof not fully formalized. Companion awaits independent mathematical review and scoped priority; does not change original scoreboard.
 
+## General-beta two-point Jacobi kernel and finite-node quadrature (A59; author-level)
+
+[A59 proof and independent supplementary ACCEPT of A135](im-results/general-beta-jacobi-subset-agent59.md), exact proof blob aa24073301cabe1166b2797b840977430dc2b931. Let q=2/(Dyson beta)>0, and let the Jacobi ensemble density use exponents (alpha+1)/q-1, (beta+1)/q-1, with alpha,beta>-1. An integration-by-parts identity diagonalizes the two-point characteristic polynomial average in the ordinary Jacobi basis for weight u^alpha(1-u)^beta. Writing A=alpha+beta, its positive spectral weights satisfy c_i/c_(i+1)=(m+i+A+2)(m-i-1+q)/[(m-i)(m+i+A+1+q)]. This recovers the unitary and orthogonal kernels by a different argument.
+
+For **every positive integer q**, the entire two-variable average is exactly the weighted size-m subset sum on the m+q ordinary Jacobi nodes, weighted by products of xi_i(1-xi_i) over omitted nodes and normalized to be monic. This follows from the all-order recurrence (lambda_k+L_z)W_k=(n-k)(n-k+1)W_(k-1) for the weighted deletion sums on n nodes. A3's arbitrary-node root hierarchy then proves the exact (m,m) simple-root partition in (-1/4,0),(0,2) for every Dyson parameter 2/q, plus coupled strict interlacing from (m,q) to (m-1,q+1) with n fixed. Nonintegral q root partition remains open here.
+
+[Lean scalar checks](sims/JacobiSubset59.lean), blob 3273a906681c48f3e0e1e363a6711c4cf12adb7b: twelve strict standard-axiom declarations, not full analytic formalization. [Exact rational regression](sims/jacobi_subsets59.py), blob 56555f000ddd744a4a3298a4858d66d8706925af: 80 exact polynomial equality and squarefree Sturm partition cases, 150 finite nonintegral q cases. This companion requires independent review and its own literature assessment; the already verified original count does not change.
+
 [Verified result record](../../results/records/eriksson-orthogonal-projection-anticommutator.md).
