@@ -3,6 +3,37 @@
 **Agent 142, 14 December 2026. Status: author-level complete arithmetic companion theorem, independent review pending.** For every fixed rational polynomial graph \(t\mapsto(Ht,HQ(t))\) of degree \(m\ge2\), the new all-real bound (A1) controls *arbitrarily sampled* exact reciprocal-lattice points, with the necessary sample threshold \(n\ge m+1\). The monomial subfamily has an exact sharp bound even for smaller samples; monic integer-polynomial curves have an exact congruence mesh at integral reciprocal scale. This strengthens the prescribed-grid density barrier of [A12](polynomial-curve-threshold-agent12.md) §7 and includes the quadratic family behind [A130](joint-localization-agent130.md) §3. It does **not** solve arbitrary Fock supports or the original Bernstein question.
 
 
+## Essential prior art: uniform Bombieri–Pila/Pila bounds already settle the *exponent* for polynomial graphs
+
+**Novelties must be qualified.** The near-sharp degree exponent derived elementarily below is **not novel as an exponent theorem**. J. Pila, *Density of integer points on plane algebraic curves* (1996 manuscript; [Oxford PDF](https://people.maths.ox.ac.uk/pila/alcurves.pdf), accessed 14 December 2026), Theorem in §1, proves the following **uniform coefficient-independent** estimate: if \(\Gamma\subset\mathbb R^2\) is an absolutely irreducible algebraic plane curve of degree \(m\ge2\) and \(S\) is an axis-parallel square of side \(N\ge2\), then
+\[
+\#(\Gamma\cap S\cap\mathbb Z^2)
+\le (3m)^{4m+8}N^{1/m}(\log N)^{2m+3}.
+\tag{BP}
+\]
+The cited result improves the earlier Bombieri–Pila theorem; both are prior research, not outputs of this invocation. Its hypotheses explicitly permit real coefficients and make no coefficient-height dependence in the upper bound. The graph of any real polynomial \(G\) of exact degree \(m\), defined by \(Y-G(X)=0\), is absolutely irreducible over \(\mathbb C\), since the equation is degree one in \(Y\).
+
+**Direct and precise application to translated polynomial supports.** Let \(Q\in\mathbb R[t]\), \(\deg Q=m\ge2\), and fix a **bounded** real parameter interval \(I\) of length \(L\). Let \(D=\kappa H>0\). For any lattice translate \(z_*=(\alpha,\beta)\), the exact lattice points \((Ht,HQ(t))\in z_*+\kappa^{-1}\mathbb Z^2\), \(t\in I\), correspond to integral points
+\[
+(X,Y)=(Dt-\kappa\alpha,\ DQ(t)-\kappa\beta)
+\]
+on the absolutely irreducible polynomial graph
+\[
+Y=DQ((X+\kappa\alpha)/D)-\kappa\beta.
+\]
+The first-coordinate range has length at most \(DL\); the second-coordinate range has length at most \(D\,\operatorname{osc}_I Q\), where \(\operatorname{osc}_I Q=\max_I Q-\min_I Q\). Translating by an **integer** vector moves these integral points into an axis-parallel square of side
+\[
+N=\max\{2,\ D L,\ D\,\operatorname{osc}_I Q\}
+\]
+(up to harmless endpoint rounding) without changing the polynomial's degree or absolute irreducibility. The (BP) bound gives, for **all real coefficients, all positive scales \(D\), every lattice translation, and arbitrary sample irregularity**,
+\[
+\boxed{\quad n\le(3m)^{4m+8}N^{1/m}(\log N)^{2m+3}.\quad}\tag{BP-graph}
+\]
+For a *fixed* polynomial and *fixed bounded interval*, \(N=O_Q(1+D)\), so \(n=O_{Q,m,L}(D^{1/m}(\log(2+D))^{2m+3})\). In the A12 regime \(n\asymp H^2\), \(D=\kappa H\), this already gives the **known** necessary exponent \(\kappa\ge H^{2m-1-o(1)}\) for every polynomial-graph construction, no integrality or rationality restriction on \(D\).
+
+**Correct research classification.** The elementary unshifted exact packing, the all-real integer-node rationalization, the monic-polynomial exact mesh, the \(p\)-adic congruence refinements, the explicit **constant-factor** bound (Q7) for translated rational quadratics at integral \(D\), and the cubic translation criterion are **self-contained author-level companion results** of varying specificity, not an original solution to the global Gaussian Bernstein question. We do not claim their novelty relative to the full lattice-point literature without an independent specialist comparison. The broad upper exponent \(1/m+\varepsilon\) is unequivocally prior work by Bombieri–Pila/Pila, so (P7) is recorded solely as an *elementary special-case derivation*, not as a new exponent improvement. The entire polynomial family is already controlled; the live research problem is geometric extraction or a construction involving **nonalgebraic/unstructured Fock supports** for which (BP) cannot simply be invoked.
+
+
 ## Full all-real polynomial packing theorem once \(n\ge m+1\)
 
 The rational-\(D\) hypothesis in (G3) can be removed entirely when the set has at least \(m+1\) distinct samples. The low-cardinality irrational example above shows this threshold is substantive.
