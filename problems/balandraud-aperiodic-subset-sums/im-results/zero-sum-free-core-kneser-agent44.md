@@ -127,3 +127,36 @@ and its only nonempty zero-sum subset is the full triple. Hence
 The support is aperiodic: \(A\) is a proper nonempty subset of the prime cyclic group, hence has trivial stabilizer, and the stabilizer of the Cartesian product \(A^r\) is the product of the coordinate stabilizers. The set is asymmetric (no antipodal pair). Thus the minimum-counterexample core restriction permits genuine asymmetric low-core configurations, but in this model their subset-sum support grows exponentially and is far above the quadratic BGGH threshold.
 
 This example isolates the missing tradeoff: in the regime \(\alpha_0(S)\le 2m/3+O(1)\), one needs to exploit the dependence pattern of the minimal zero-sum subsets, or a product/quotient decomposition, to turn the many zero-sum relations into superquadratic subset-sum growth. The core size alone cannot do it.
+
+## Near-extremal defect budget forced by a hypothetical counterexample
+
+The same argument gives more than the core-size threshold. Let
+\[
+X=\Sigma(B),\quad Y=\Sigma(T),\quad Z=X+Y=\Sigma(S),
+\]
+and set
+\[
+L_X=\left\lfloor d^2/2\right\rfloor+2,\qquad
+L_Y=F(m-d).
+\]
+Define the nonnegative defects
+\[
+\varepsilon_X=|X|-L_X,\quad
+\varepsilon_Y=|Y|-L_Y,\quad
+\Delta=|Z|-|X|-|Y|+1.
+\]
+Here \(\Delta\ge0\) is the Kneser excess, since \(Z\) is aperiodic. If S is a counterexample, then \(|Z|\le F(m)-1\), and the identity
+\[
+|Z|=L_X+L_Y-1+\varepsilon_X+\varepsilon_Y+\Delta
+\]
+forces
+\[
+\boxed{\varepsilon_X+\varepsilon_Y+\Delta
+\le F(m)-L_X-L_Y.}
+\]
+The right side must be nonnegative; this is precisely the obstruction left below the core threshold. In particular, a hypothetical minimum counterexample with a large zero-sum-free core must simultaneously have:
+- B's subset-sum support within this small defect budget of the Han–Zhong minimum;
+- the complement T's subset-sum support within the same budget of its BGGH minimum;
+- the pair \(X,Y\) within the same budget of Kneser equality.
+
+For \(d\) just below \(2m/3\), the budget is only \(O(m)\), whereas \(L_X,L_Y\) are quadratic in \(m\). Thus the unresolved regime is a joint near-extremal problem for the Han–Zhong zero-sum-free bound and Kneser addition, with the extra constraint \(T\subseteq-\Sigma^*(B)\) from maximality of B. A stability theorem or a classification of these near-critical pairs would close this route; exact extremizer classification alone is not yet enough.
