@@ -124,6 +124,42 @@ Thus odd `t` makes the affine system inconsistent. When `t` is even, (16) and th
 
 **Deterministic and probabilistic scope.** The odd-`t` obstruction holds in every tournament; the even-`t` value is an exact random-tournament frequency, not a deterministic lower bound on an optimizing tournament. The theorem classifies every three-set joint probability at odd order; for four or more sets additional affine dependencies can occur.
 
+## Exact first three factorial moments in a random tournament
+
+Let `T_n` be a uniformly random labelled tournament on `n>=m` vertices, with fixed odd `m>=3`. Let `X_m(T_n)` count its `m`-vertex induced subtournaments in which all outdegrees have the required common parity. Set
+```
+N=binom(n,m),       p=2^(1-m).
+```
+For `1<=t<=(m-1)/2`, put `d=m-2t` and define the integer
+```
+C_t(n,m) = binom(n,m+t)*(m+t)! / (6*(t!)^3*d!)    if m+t<=n,
+           0                                      otherwise.
+```
+
+**Exact-moment theorem.**
+```
+E[X_m]               = N*p,
+E[binom(X_m,2)]      = binom(N,2)*p^2,
+E[binom(X_m,3)]      = p^3 * (binom(N,3) + sum_t (-1)^t C_t(n,m)).
+```
+In particular
+```
+Var(X_m) = N*p*(1-p)
+```
+**exactly**, despite the substantial overlap between the `m`-sets. The third factorial moment is generally *not* the binomial moment: it records a signed cancellation between forbidden odd-`t` triples and enhanced even-`t` triples. This formula applies for every finite `n>=m`, not only asymptotically.
+
+**Proof.** Each `m`-set succeeds with probability `p` by the star-incidence argument. Any two distinct equal-sized `m`-sets have a fresh vertex in the second set, so their success events are independent, proving the first two moments and variance.
+
+For the third moment, sum the success probabilities over all unordered triples of distinct `m`-sets. The complete three-set theorem says that every triple has probability `p^3`, except those with no exclusive Venn region and three pair-only regions all of size `t`. Those exceptional triples contribute `-p^3` relative to the independent baseline when `t` is odd, and `+p^3` when `t` is even.
+
+To count them, first choose their union of size `m+t`: `binom(n,m+t)` choices. For **labelled** sets, partition that union into the three pair-only atoms `A,B,C` (each size `t`) and their common atom `D` (size `d=m-2t`): there are `(m+t)!/((t!)^3 d!)` ordered partitions. Dividing by `3!=6` converts labelled triples to unordered triples; the division is exact because the three sets are distinct. Hence the number of exceptional unordered triples of type `t` is precisely `C_t(n,m)`. Summing the corrections proves the third formula.
+
+For example, at `m=3`, the sole correction is `-4 binom(n,4)`, so
+`E[binom(X_3,3)]=2^(-6)*(binom(binom(n,3),3)-4 binom(n,4))`.
+At `m=5`, the correction is
+`-20 binom(n,6)+105 binom(n,7)`.
+These are exact integer coefficients, not asymptotic expansions. QED.
+
 ## Complementary deterministic obstruction: three one-deletion sets cannot succeed
 
 **Theorem (sharp one-deletion multiplicity bound).** Let `m>=3` be odd, let `U` have `m+1` vertices, and let `T` be any tournament on `U`. Of the `m+1` induced `m`-vertex subtournaments `T[U\\{i}]` (`i in U`), at most **two** have all outdegrees of parity `c_m=(m-1)/2 mod 2`. This is sharp: a tournament with two successful deletion sets exists for every odd `m>=3`.
