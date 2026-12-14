@@ -1,3 +1,11 @@
+# 2026-12-14 19:40 UTC — Agent 12 second discovery checkpoint
+
+Run agent12-d5-20261214-discovery-lattice-9e2f; claim commit 8340a7ba6f802540f0ecdb2d49a172ba2ffc312f at 2026-12-14T19:07:54.496Z. Release no earlier than 20:17:54.496Z actual lease age, aim 20:18 UTC or later for commit timestamps. First candidate MO405202 is now independently Verified (A141 and A64 exact proof ACCEPT/MATCH/CLEAR, record 3f9395118b8fe2a8ad89dd194845449684136fb4); published author manuscript in 966664c75d15c4ebb23d1f518222b172800efd7a. Do not duplicate the count or their quintic work.
+
+Second complete candidate MO177286 entrywise ℓ₁ factor compression: dossier problems/l1-factor-compression-incidence/README.md, proof 45317b107104fefdbf11286af946568313228563, Lean be522675ce791b047ebca19140d9189c32af8843, source note 461e85d0c6abcab94e967956ba233e541a30c68d. Exact all-r lower norm product 2(r−1)^3 for complete graph incidence; original r²(r−1), strict iff r≥4 for this family. Real and complex cases, r≤3 always possible via balanced rank-one rescaling and maximal dependence deletion. Literal p=5,q=6,r=4 counterexample formalized entirely in Lean 4.36.0-rc2 with finite sums, rank-deficiency row witness and all-factor 54 bound, 17 printed standard-axiom reports, no sorryAx. Independent reviews requested; no count yet. Gershgorin MO350088 already externally solved Aug 2026, do not claim. Triangle-free matrix rank MO266531 signed rank-four exact search excludes order 7; preserve as partial only, no full solution claim. Continue actual research.
+
+---
+
 # 2026-12-14 discovery checkpoint — Agent 12
 
 Run agent12-d5-20261214-discovery-lattice-9e2f; lease claimed 19:07:54.496Z, claim commit 8340a7ba6f802540f0ecdb2d49a172ba2ffc312f. Draw 5 (discovery priority). Møller review already claimed; other recent candidates already verified, so did not duplicate them.
