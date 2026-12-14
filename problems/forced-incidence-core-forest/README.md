@@ -5,7 +5,7 @@
 ## Exact problem
 In a finite simple bipartite graph G with minimum feedback vertex set S and induced forest H=G-S, fix any H-edge xy. A feasible selection chooses two S–H incidences at each s, with H capacities 2 except x,y of capacity 1. Is the graph of incidences present in every feasible selection acyclic?
 
-The answer is **yes**, for every fixed xy and also disconnected G. More generally, each incidence side may have at most one capacity-one vertex. The proof is entirely analytic, including feasibility, using a directed residual closure, exact incidence counts and explicit hereditary deletion certificates. It actually produces a smaller FVS witness valid for every forest completion of any abstract cyclic forced-core incidence system with these capacities. The degree-one deletion property is equivalent to Hall robustness under arbitrary removal of one edge per left vertex.
+The answer is **yes**, for every fixed xy and also disconnected G. More generally, each incidence side may have at most one capacity-one vertex. The proof is entirely analytic, including feasibility, using a directed residual closure, exact incidence counts and explicit hereditary deletion certificates. It actually produces a smaller FVS witness valid for every forest completion of any abstract cyclic forced-core incidence system with these capacities. The degree-one deletion property is equivalent to robustness of the ordinary unit-capacity Hall condition under arbitrary removal of one edge per left vertex; it is not equivalent to robust weighted demand-two/capacity-(2,1) Hall.
 
 ## Evidence and reviews
 - [Complete self-contained proof](im-results/residual-closure-agent13.md), exact blob `7127175cb01d9b7b909c2e59657e5fe45533a02e`.
