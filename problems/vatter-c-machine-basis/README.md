@@ -98,6 +98,19 @@ This is a constructive characterization in terms of compatible finite witnesses.
 
 The finite computation is corroboration for this instance, not a proof of the general compatibility theorem. The Lean file formalizes the finite witness enumeration, not the general machine theorem.
 
+From the repository root, reproduce the checks with:
+
+```bash
+python3 problems/vatter-c-machine-basis/im-results/verify_cmachine.py
+python3 problems/vatter-c-machine-basis/im-results/verify_compatibility.py
+python3 problems/vatter-c-machine-basis/im-results/systematic_class_check.py
+python3 problems/vatter-c-machine-basis/im-results/analyze_local_basis.py
+lean problems/vatter-c-machine-basis/im-results/CMachineLocal.lean
+lean problems/vatter-c-machine-basis/im-results/CMachineOrderInvariant.lean
+```
+
+The Python programs use only the standard library. The Lean files import only `Std`; no Mathlib package is required.
+
 ## Remaining obligations and next work
 
 1. Obtain independent proof review of the compatibility theorem, especially the forward projection argument at each left-to-right maximum and the reverse construction.
