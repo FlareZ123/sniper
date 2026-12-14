@@ -68,18 +68,30 @@ def witness():
     E.extend([(8,9),(8,10),(9,10)])
     return tuple(sorted(E))
 
+def witness6():
+    E=[]
+    for u in range(4):
+        for v in range(u+1,4):
+            E.append((u,v))
+    E.extend([(4,5),(4,6),(4,7),(5,6),(5,7)])
+    E.extend([(8,9),(8,10),(9,10)])
+    return tuple(sorted(E))
+
 def main():
-    target=signature(witness(),11)
-    assert target==((3,3,(2,2,2)),(4,5,(2,2,3,3)),(4,5,(2,2,3,3)))
-    catalog={signature(E,11) for E in c.free_eleven(4)}
-    prototype={signature(E,11) for E in free_components_multiset(4,11)}
-    print("witness_signature:",target)
-    print("present_in_repaired_catalog:",target in catalog)
-    print("present_in_multicomponent_prototype:",target in prototype)
-    print("repaired_catalog_signatures:",len(catalog))
-    print("prototype_signatures:",len(prototype))
-    assert target in prototype
-    assert target in catalog, "The repaired catalog still omits the witness."
+    target4=signature(witness(),11)
+    target6=signature(witness6(),11)
+    assert target4==((3,3,(2,2,2)),(4,5,(2,2,3,3)),(4,5,(2,2,3,3)))
+    assert target6==((3,3,(2,2,2)),(4,5,(2,2,3,3)),(4,6,(3,3,3,3)))
+    catalog4={signature(E,11) for E in c.free_eleven(4)}
+    catalog6={signature(E,11) for E in c.free_eleven(6)}
+    prototype4={signature(E,11) for E in free_components_multiset(4,11)}
+    prototype6={signature(E,11) for E in free_components_multiset(6,11)}
+    print("K4_witness_in_catalog_and_prototype:",target4 in catalog4,target4 in prototype4)
+    print("K6_witness_in_catalog_and_prototype:",target6 in catalog6,target6 in prototype6)
+    print("catalog_signature_counts:",len(catalog4),len(catalog6))
+    print("prototype_signature_counts:",len(prototype4),len(prototype6))
+    assert target4 in prototype4 and target6 in prototype6
+    assert target4 in catalog4 and target6 in catalog6, "The repaired catalog still omits a witness."
 
 if __name__=="__main__":
     main()
