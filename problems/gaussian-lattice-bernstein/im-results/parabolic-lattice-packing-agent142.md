@@ -114,6 +114,16 @@ contradiction. Thus \(v\ge\lceil(m-1)e/m\rceil-r\) for every \(p\mid D\) (and \(
 
 For \(a=\pm1\), the stronger exact equivalence (P1) applies; for \(|a|>1\), (G1) is a necessary bound, not an exact classification. The leading coefficient \(a\) is fixed independently of \(n,H,D\), so its constant loss does not change the degree exponent. Clearing coefficients of a rational polynomial gives a fixed integer polynomial but requires explicitly rescaling \(\kappa H\) to an integer before applying this literal statement.
 
+## Rational polynomial corollary for integral \(\kappa H\)
+
+The preceding integer-coefficient theorem actually covers **every fixed rational polynomial** at an integral parameter \(D=\kappa H\). If \(Q\in\mathbb Q[t]\) has degree \(m\ge2\), select any positive integer \(C\) clearing its denominators and write \(P=CQ\in\mathbb Z[t]\), with integer leading coefficient \(a\ne0\). For any lattice point \((Ht,HQ(t))\), setting \(b=Dt\in\mathbb Z\) gives \(D Q(b/D)\in\mathbb Z\), hence \(D P(b/D)=C D Q(b/D)\in\mathbb Z\). The necessary divisibility and packing bound (G1) therefore apply unchanged:
+\[
+\boxed{\quad\#\{(Ht,HQ(t)):t\in I\}\cap\kappa^{-1}\mathbb Z^2
+\le1+L|a|(\kappa H)^{1/m},\quad
+\kappa H\in\mathbb Z_{>0}.}\tag{Q1}
+\]
+Thus **all rational polynomial curves of any fixed degree**, including the rational rescalings in A12's degree-sensitive construction, retain the degree-\(m\) reciprocal-lattice lower exponent against **every** (not necessarily equally spaced) exact lattice-point selection on the same polynomial graph. The coefficient clearing affects only the explicit constant \(|a|\); when \(C\) is chosen least, this is a fixed property of \(Q\), not of \(n\) or \(H\). No statement is made here about nonintegral \(D\) for general rational \(Q\), or about points merely *near* the graph.
+
 ## Exact packing theorem
 
 Let \(H,\kappa,L>0\), and let \(I\subset\mathbb R\) be any interval of length \(L\). Consider
