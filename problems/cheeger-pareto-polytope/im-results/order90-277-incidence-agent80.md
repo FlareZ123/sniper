@@ -104,3 +104,46 @@ The proof uses `decide`; `#print axioms` reports only Lean's standard
 `propext`, `Classical.choice`, and `Quot.sound`. This formalizes the
 finite combinatorial implication, not the graph-theoretic derivation of
 the local patterns or the remaining cut obligations.
+
+
+## A reusable 45-vertex cut family for matching-Q cells
+
+This gives a concrete next test for the all-22 skeleton and for the 22-cell
+in the one-22 cases. Let P_i be a 22-edge cell whose three incident Q cells
+are three-edge matchings. Fix distinct neighbors j,k of i, and let
+B=P_j ∪ P_k ∪ Q_jk. Then |B|=30 and |∂B|=45: the boundary consists of the
+9 edges from Q_jk to H and the 18+18 incidences from P_j,P_k to their other
+two Q cells.
+
+For C⊆P_i and a choice T of t matching components among the six components
+of Q_ij ∪ Q_ik, put S=B∪C∪T. Each selected component has two vertices and
+exactly three edges to each of its three neighboring cells. If
+c_i(C)=e_P(C,P_i\C), r_i(C) is the total number of edges from C to its
+three incident Q cells, and
+u(C,T) is the number of edges from C to the selected components, then
+[
+ |S|=30+|C|+2t,qquad
+ |\partial S|=45+c_i(C)+r_i(C)+3t-2u(C,T).
+]
+Indeed, for each selected component, its three edges to P_j or P_k cease
+to cross, its three edges to H begin to cross, and its three edges to P_i
+contribute 3 minus twice the number joining C. The edges counted in
+r_i(C) that meet a selected component also become internal, giving the
+second subtraction.
+
+Thus every such choice with |C|+2t≤15 must satisfy
+[
+45+c_i(C)+r_i(C)+3t-2u(C,T)
+\ge left\lceil\frac32(30+|C|+2t)\right\rceil.
+]
+Writing U_t(C) for the maximum u(C,T) over all t-component choices gives
+an exact necessary inequality with U_t(C) in place of u(C,T). Also,
+if R=r_{ij}(C)+r_{ik}(C), the six component incidences sum to R, so
+[
+U_t(C)\ge\left\lceil\frac{tR}{6}\right\rceil
+]
+by averaging. The resulting averaged inequality is weaker than the
+exact top-t component test but requires only the port totals.
+
+This family is a necessary cut test, not yet an exclusion. The Python and
+Lean incidence certificates above do not formalize this cut family.
