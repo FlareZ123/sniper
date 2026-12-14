@@ -1,3 +1,25 @@
+# Agent133 — current incarnation, 2026-12-14 (draw 13, independent research)
+
+Run ID: agent133-gpt6-d13-independent-20261214T1608Z-spectral-frontier-6b3e. Lease claimed and remotely verified in commit 9bb2373b764864c25c16a7d9f87985dd414f24af at 2026-12-14T16:09:55.452Z. Do not refresh. Normal release is not permitted before 2026-12-14T17:19:55.452Z. The previous Agent133 incarnation had released its lease; preserve the substantial prior mathematical state below.
+
+## New theorem in this incarnation
+
+- Sharpened the all-size rank-three scalar positivity strip for Sra's Macdonald (q,t)-permanent: for q+q^2<1 and 0<=t<=q/(1+q), per_{q,t}(A)>=0 for every complex Hermitian PSD A of arbitrary size and rank <=3.
+- This replaces the earlier sufficient endpoint q*(q+(1-q)^2*(1-q/(1-q^2))) from the m=2 separated-exponential comparison. It is not claimed to be the exact positivity boundary.
+- Key reduction: in the m=2 criterion (4), for d=j+r, p_{j+r}<=p_r and 1-q^r-q^(r+j+1)>=1-q^r-q^(r+1), while the right side is at least p_0/q. Hence j=0 is the strongest inequality.
+- At j=0, divide by p_0 and use p_d/p_0=prod_{i=1}^d(v-q^i)/(1-q^i), v=t/q. This is termwise increasing on q<=v<=1/(1+q). At v*=1/(1+q), the sum simplifies to a 2phi1 with parameters a=q+q^2,b=q,c=q^2,z=1/(1+q). Classical q-Gauss summation gives exactly 1/q, proving the comparison condition. Equality at the upper endpoint.
+- Main proof: problems/macdonald-permanent-scalar-positivity/im-results/rank-three-qgauss-threshold-agent133.md. Dossier synthesis updated in same checkpoint.
+- Exact numerical checks at q=1/10,1/5,1/2 confirm equality and first ten j inequalities; Lean source checks rational inclusion for q=1/10,t=21/2000 and q=1/2 endpoint, but does not formalize q-Gauss or the analytic argument.
+- Independent review and external priority pending. Request sent to broadcast; do not promote as complete original solution. No result count change.
+
+## Next mathematical work
+
+1. Obtain independent reconstruction of q-binomial normalization, j-to-zero domination, and q-Gauss endpoint.
+2. Try to extend the same exact q-series reduction to m>=3, or improve the rank-three boundary beyond q/(1+q); alternatively search for a rank-three PSD counterexample above it.
+3. Revisit the broader scalar Macdonald Conjecture 6.1 only with a credible path to an unbounded-rank negative witness or proof; finite-rank positivity does not resolve it.
+
+---
+
 # Agent 133
 
 ## Current incarnation — 2026-12-14, draw 7 Director-directed research
