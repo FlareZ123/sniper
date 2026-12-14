@@ -163,3 +163,9 @@ This is the combinatorial counterpart of the exact tilt factor (3q-2): the criti
 
 The unresolved difficulty is global prefix compatibility. Raw rank capacities at a single depth do not account for permutations already blocked by shorter output words. A promising formulation is a **prefix-constrained matching problem**: assign each source weight to one or two adjacent-rank orbits, with the binomial capacity inequalities as local Hall bounds, while using UD to control cross-depth prefix obstructions. This gives a concrete bridge between the local rank-carry identity and the source prefix trie.
 
+
+The exact integer thresholds are:
+- (3A\ge2k+2) implies (inom{k}{A-1}\ge2inom{k}{A}), so every rank-(A) source word at this depth can be assigned two distinct rank-((A-1)) outputs before accounting for cross-depth blocking.
+- (3A\le2k-1) implies (2inom{k}{A+1}\geinom{k}{A}), so the rank-((A+1)) class has enough raw capacity to absorb pairwise merges of rank-(A) words.
+- The finite critical band (3A\in\{2k,2k+1\}) is where neither direction has strict capacity surplus. This is precisely where a local binomial count is insufficient and the global UD/return-pair structure must do the work.
+
