@@ -76,3 +76,19 @@ A stronger local relaxation chooses one representative x of every occupied categ
 Both extensions have explicit integer CNF generators using the earlier histogram encoding. Decode [rectangle.py](../sims/mpf-degree-rectangle-agent111.py.gz.b64) and [local.py](../sims/mpf-degree-local-agent111.py.gz.b64) beside compact.py and hist.py. The command-line syntax is the same as hist.py; the output prefix is rect. In tests on the seven surviving D5 histograms, the rectangle relaxation alone did not refute the six tested survivors (the seventh is not claimed). The stronger representative relaxation refuted four (order 8 indices 55,57,122,123); the four exact LRAT certificates replayed in the verified Lean checker (90,485 actions). The other three remained SAT in this relaxation (order 8 index 95, order 9 indices 146,151) but were already excluded by the exact graph encoding. This is stronger pruning, not a second independent finite classification.
 
 The structural proof above uses no solver; the remaining saturated spurious regime is the natural target for further work.
+
+## Odd-edge corollary and sharper remaining case reduction
+
+For every odd-edge target with d(A)=1 and D>=11,
+  n <= (D+1) floor((D+7)/2)+D.
+Indeed in a spurious nonedge error, P_uv=m, P_vu=A_uv=0, and tr(P^2)=2|E(A)|, divisible by four by the alternating-square argument (cf. Critic's one-error parity invariant). Thus such targets cannot have a spurious representation, saturated or not. Both other cases have just been proved, and the missing-orientation bound dominates the excessive bound. This covers the parity-certified one-error examples in A76's near-complete family.
+
+For the unrestricted problem, a target exceeding this bound must admit only saturated spurious-nonedge representations, necessarily with b,c>=D/2+4 and t>=b,q>=c. In fact the width gives (t-b)(c-1)<=D+b-1<4(c-1), since b<=D and c>=D/2+4. Hence b<=t<=b+3, and c<=q<=c+3.
+
+Suppose m=t but q>m. Write Y_j={x:b_x=j}. Every target neighbor of u lies in Y_b: all red u-neighbors are R and their blue neighbors other than v preserve red degree b. Thus |Y_b|>=L and its complement has at most D+1 vertices. Because q>m, a blue neighbor of v outside R is ordinary of red degree b-1 and blue degree >=c; its blue neighbors all stay in Y_(b-1), so |Y_(b-1)|>=c+1. If t>b, the c-1 blue neighbors of u all have red degree t, distinct from b,b-1. Together with u they would give at least (c+1)+(c-1)+1=2c+1>D+1 vertices outside Y_b, impossible. Therefore t=m=b. The color-transposed assertion holds if m=q<t.
+
+If both endpoints are saturated then t=q=m, hence max(b,c)<=m<=min(b,c)+3. In particular |b-c|<=3. Moreover Y_b and X_c each have at least L vertices, since each exceptional endpoint's target neighborhood lies entirely in the corresponding level. Hence the ordinary core of type (b,c), including R but excluding any endpoint of that type, has at least n-2D-4 vertices (union bound). This reduces the unresolved near-extremal regime to narrowly balanced degrees and large witness multiplicity; it does not eliminate it.
+
+## Strict arithmetic kernel checks
+
+[DegreeBounds111.lean.gz.b64](../sims/DegreeBounds111.lean.gz.b64), blob 438b592add8e64c729d3f938c435a05ff0f1a8f1: decode with base64 -d and gzip -dc, run Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true. PASS, seven named declarations and seven axiom audits, only propext, Quot.sound and (for the case split) Classical.choice. The scalar excessive-case collapse k=1,b=r,c=s is proved directly from the integer degree-width inequalities, including the arbitrary multiplicity reduction. The low-zero endpoint inequality and final integer floor-product bound also pass. The graph-level separation and matching arguments remain analytic.

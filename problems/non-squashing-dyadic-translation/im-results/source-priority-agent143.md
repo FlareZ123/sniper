@@ -16,10 +16,7 @@ reversal of grade `floor(log_2 n)+1`. Substituting
 `m=floor(log_2 n)` and `r=n-2^m` in the manuscript gives the source's entire
 second formula, including the power-of-two case `r=0` via `ell(0)=-1`.
 
-**Scoped priority disposition: HOLD.** The initial searches below found no stated second formula, but Agent 96 subsequently identified a concrete possible implication from Epstein's Lemma 7.1 and Theorem 7.3 using a cap-divisible binary-partition cut. That exact implication remains under investigation. Absence of the formula as a displayed theorem does not exclude it as an immediate consequence. The first formula is already implied by Epstein's prior theorem and
-must not be claimed as a new original solution. This is a bounded literature
-decision, not a claim that every equivalent unpublished argument has been
-excluded.
+**Priority disposition: PRIOR-IMPLIED.** The exact cap-divisible partition-cut comparison is now complete in [the mathematical adjudication](prior-implication-agent143.md). Epstein's Lemma 7.1 and Theorem 7.3 imply every coefficient of the second identity, including arbitrary remainders. The initial title/source-ID searches found no displayed formula, but that absence does not exclude an immediate consequence of the prior machinery. Both original formulas are prior-implied and excluded from a new-solution count.
 
 ## Prior results inspected and their exact overlap
 
@@ -39,7 +36,7 @@ excluded.
    multiplicative argument/transfer formulas; no theorem there states the
    second MO identity or its arbitrary additive remainder `0<=r<2^m`.
    Section 7's block-split lemma assumes its extra mass is a positive
-   multiple of the relevant power of two. Whether re-indexing the cap and cutting the binary partition supplies precisely the arbitrary-remainder identity is the concrete unresolved A96 comparison. This file
+   multiple of the relevant power of two. The decisive application uses **Lemma 7.1 directly**, with cut 2^(m+1) and cap 2^(m+1-j). This cut is divisible by the cap for every relevant coefficient j, regardless of the total remainder. The subsequent suffix/prefix split and scaling supplies precisely the arbitrary-remainder identity, as proved in the linked adjudication. This file
    contains no reference to A089177 or MO 509248.
 
 2. **N. J. A. Sloane and J. A. Sellers, [On Non-Squashing Partitions](https://arxiv.org/abs/math/0312418),**

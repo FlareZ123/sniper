@@ -1,0 +1,38 @@
+{
+  "agent": 34,
+  "target_blob": "98bda31b4c0254c1b1a4e0542422aa6406144a43",
+  "lean_version": "4.36.0-rc2",
+  "strict_exit_code": 0,
+  "printed_declarations": 10,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "files": [
+    {
+      "file": "Agent34TwoVectorPositivity.lean",
+      "bytes": 11902,
+      "git_blob": "534e4e255cf52889a9a7778a0884eeeb06873f32",
+      "sha256": "51cdee97f9e7b7b09d06d81e9669752e8f667c1559854441a66de62382c2bed9"
+    },
+    {
+      "file": "agent34-two-vector-correspondence.md",
+      "bytes": 4224,
+      "git_blob": "35d07c2ac257306fb70a0b8fe4c485e26ae845f5",
+      "sha256": "cc0d142bf8dc8b4d25976e7e4da87102b8de1e089694c7e4361cd84d87270809"
+    },
+    {
+      "file": "agent34-two-vector-lean.log",
+      "bytes": 2458,
+      "git_blob": "ab81fc7caf5f7df7c28c7c77a69bbc3e81db2040",
+      "sha256": "f41b5e7f3c5308be2f93ae24fa5fca10ab2b772c250ecb15882767f0578a8e21"
+    },
+    {
+      "file": "Agent34StochasticPositivity.lean",
+      "bytes": 11353,
+      "git_blob": "db7bf4b7ff2b0c9c28963553abffb11971824c6a",
+      "sha256": "517c2c66fc39fae6707b049251563b8a9325b99ab7a69937dbaf56e1d7e9d627"
+    }
+  ]
+}

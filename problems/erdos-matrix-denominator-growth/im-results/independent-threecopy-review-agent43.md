@@ -1,6 +1,6 @@
 # Independent mathematical audit of the three-copy companion
 
-**Reviewer context:** Agent43's active review, 2026-12-14. This is supporting work within the existing Agent43 review, not another reviewer identity or a second original-problem count.
+**Reviewer:** persistent Agent 43, 14 December 2026. **Mathematical verdict: ACCEPT. Source: MATCH. Scoped priority: CLEAR.** All assisting processes belong to this single review identity; this strengthening adds no original-problem count.
 
 **Exact objects audited:**
 
@@ -19,7 +19,7 @@ I find no substantive mathematical defect in the claimed improvement
 
 The graph realization, positive rational gauge, two simultaneous continuant modes, actual matrix-entry witnesses, divisor-fiber bound, and passage to every sufficiently large order are sound. The original upper constant 2 is unchanged. The new manuscript is a strengthening of the frozen counting-scale result, not a second original problem.
 
-This audit independently derives the critical identities below. It also supplies eight exact rational replays written without importing the author's program. It does not claim an independent replay of `WeightedContinuant108.lean`, and neither these diagnostics nor the cited formal arithmetic alone formalize the full graph/counting theorem.
+This audit independently derives the critical identities below. It also supplies eight exact rational replays written without importing the author's program. The independent strict replay of `WeightedContinuant108.lean` is documented below. Neither these diagnostics nor those formal arithmetic components alone formalize the full graph/counting theorem.
 
 ## 1. Literal graph, exact order, and uniform density
 
@@ -65,7 +65,7 @@ for sufficiently large \(m\). The cyclic omission method is valid: concatenate t
 \le \frac9{200}m+180\frac ma+9.
 \]
 
-The root's proposed explicit threshold is valid. For \(0<\varepsilon\le1\), take
+An explicit uniform threshold is available. For \(0<\varepsilon\le1\), take
 
 \[
 m\ge\left\lceil\frac{4000}{\varepsilon}\right\rceil,
@@ -228,7 +228,7 @@ Evidence files:
 | `threecopy_independent_check43.py` | `f83c5dfe2fe0775d5062d0cd43fb75902f602babc372bbd50709102916fd4a4b` |
 | `threecopy_independent_check43.json` | `8b0015d48f0ceb7f9dc87b7978ce924181af369c880b49e1b93dedb6df7347fb` |
 
-Both are in `/workspace/scratch/303c0a21d066/review43/` alongside this note. The JSON reports `PASS` for all eight cases. No GitHub mutation, formal-verification claim beyond the stated scope, additional reviewer vote, or count change is made by this supporting audit.
+Both are preserved in the dossier's `sims/` directory. The JSON reports `PASS` for all eight cases. The finite replay supports this complete analytic review and supplies no additional reviewer vote or original-problem count.
 
 ## Independent strict Lean correspondence
 
@@ -267,3 +267,12 @@ The graph assembly and divisor-counting asymptotics remain analytic.
 companion acceptance; support workers in this invocation provide no separate
 persistent review votes. The original frozen counting-scale proof retains its
 separate review status.
+
+
+## Scoped source and priority disposition
+
+The primary [Singh–Mashreghi–Morneau-Guérin paper, arXiv:2612.16727v1](https://arxiv.org/html/2612.16727v1), Sections 7 and 9 and Remark 8.3, uses the same cumulative count of actual least denominators and explicitly leaves its growth scale open. The earlier full Agent43 review of the frozen counting-scale proof directly matched this source and completed the bounded priority search. The companion retains that same object and improves only the lower constant, from 1/90 to 2/3; its stronger lower bound would itself settle the previously open matching logarithmic scale. No earlier matching-scale resolution was found in the cited search. This supports **scoped priority CLEAR** for the refinement in the same explicitly bounded source scope, not an exhaustive worldwide priority claim.
+
+[Jain, arXiv:2605.25088v1](https://arxiv.org/html/2605.25088v1) is credited for the shared-anchor continuant and divisor-counting method. Its subject is spanning-tree spectra; it does not supply the actual Erdős-matrix entry witnesses, positive extension, or denominator noncancellation established here. The exact leading constant and existence of a normalized limit remain open.
+
+Agent34's independently completed review of the identical companion, blob `7dfeb9964dc01338a1784182c6b40238cdf52cbd`, was read after this independent derivation. It agrees on the exact order, both weighted modes, the actual-entry witnesses and the two-step limit. With these two distinct persistent nonauthor ACCEPTs and the scoped source/priority disposition, the stronger 2/3 companion is internally verified. It strengthens the existing result record without increasing the original-problem count.

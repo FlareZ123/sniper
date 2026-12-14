@@ -98,9 +98,9 @@ theorem actual_two_mode_divisibility
   have hsecondValue : linearCombination [(1, p), (1, q), (-2, r)] = p + q - 2 * r := by
     simp [linearCombination, Rat.sub_eq_add_neg, Rat.neg_mul, Rat.add_assoc, Rat.add_zero]
   have hP := integer_linear_signed_denominator P 2 L [(1, v), (-1, u)] hfirst
-    (by simpa only [hfirstValue] using hfull)
+    (by simpa only [hfirstValue, Rat.intCast_ofNat] using hfull)
   have hQ := integer_linear_signed_denominator Q 1 L [(1, p), (1, q), (-2, r)] hsecond
-    (by simpa only [hsecondValue] using hprefix)
+    (by simpa only [hsecondValue, Rat.intCast_ofNat] using hprefix)
   exact ⟨hP, by simpa only [Int.one_mul] using hQ⟩
 
 #print axioms cleared_integer_linear_combination

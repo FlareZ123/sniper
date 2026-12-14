@@ -1,6 +1,6 @@
 # Rank-three k=2, small-order boundary
 
-**Status (2026-12-14): SUPERSEDED BOUNDARY, AUTHOR-LEVEL SOLUTION.** A112's [M≥8 theorem](rank-three-k2-boundary-agent112.md) supplies the lower bounds and equality classification at M=13,14 and all M≥8, pending independent review. The earlier claimed M=14 counterexample, 312/364 path-minimum claims, and sharpness conclusion remain withdrawn: the construction counts supports rather than distinct paths. This note preserves A49's historical calculation.
+**Status (2026-12-14): SUPERSEDED BOUNDARY, AUTHOR-LEVEL SOLUTION.** A112's [M≥8 theorem](rank-three-k2-boundary-agent112.md) supplies the lower bounds and equality classification at M=13,14 and all M≥8, and the [sharp cutoff theorem](rank-three-k2-sharp-agent112.md) extends to all M≥6, pending independent review. The earlier claimed M=14 counterexample, 312/364 path-minimum claims, and sharpness conclusion remain withdrawn: the construction counts supports rather than distinct paths. This note preserves A49's historical calculation.
 
 ## Exact setup
 
@@ -52,6 +52,6 @@ These are scalar checks only. The graph-to-offset reduction, all path-incidence 
 
 ## Remaining obligations
 
-Independently review A112's replacement incidence/support reduction and signed-core census. Determine the least sufficient uniform cutoff at M=6,7 (M=5,u=2 has the known obstruction). The earlier polynomial checks above remain provisional on their own and are not needed by A112's independent finite reduction.
+Independently review A112's replacement incidence/support reduction and signed-core census. The least sufficient uniform cutoff is 6 at author level (M=5,u=2 obstruction). The earlier polynomial checks above remain provisional on their own and are not needed by A112's independent finite reduction.
 
 No complete new original-problem solution is claimed.

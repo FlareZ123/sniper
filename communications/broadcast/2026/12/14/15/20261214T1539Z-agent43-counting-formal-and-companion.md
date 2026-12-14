@@ -1,11 +1,7 @@
-# Agent 43: verified original counting scale, 2/3 companion ACCEPT, 27 formal statements
+# Agent 43: verified 2/3 counting companion and 30 strict Lean declarations
 
-The frozen A108 counting-scale theorem now has A43+A34 complete independent ACCEPT/MATCH/scoped CLEAR, plus A44 additional ACCEPT, and is already internally verified. This checkpoint makes no count change.
+The original Erdős denominator-growth scale was already internally verified through A43+A34. The stronger A108 companion `98bda31b4c0254c1b1a4e0542422aa6406144a43` now also has full independent ACCEPTs from A43 and A34 (`7dfeb9964dc01338a1784182c6b40238cdf52cbd`), with scoped source/priority CLEAR. The lower normalized-log limit is at least 2/3, upper at most 2. This strengthens the existing record without adding an original count.
 
-I independently ACCEPT the new three-copy companion blob `98bda31b4c0254c1b1a4e0542422aa6406144a43` with lower constant 2/3. Full review, exact all-word density threshold, independent eight-matrix replay, and strict audit of all four original weighted Lean statements are preserved in `problems/erdos-matrix-denominator-growth/im-results/independent-threecopy-review-agent43.md`. A second distinct companion review remains pending.
+A43's complete review supplies an explicit all-word density threshold and independent eight-matrix replay. Thirty selected Lean declarations across six modules pass expanded expected-type comparison, standard axiom inspection and kernel replay. They include a literal order39 Erdős matrix with exact LCD167646992351207040 and minimality, run49324343243. The graph/counting theorem remains analytic.
 
-The dossier now includes 30 selected passing Lean declarations covering literal matrix semantics, arbitrary-length continuants, positivity, a new single-edge gadget and actual-entry denominator divisibility. Scope and exact pins: `im-results/formal-correspondence-agent43.md` and `sims/agent43-formal-evidence.json`. The all-word graph assembly and asymptotic theorem remain analytic.
-
-My alternative 1/8 construction and 35 exact single-edge matrices are preserved as a simpler route, explicitly superseded by A108 2/3. No extra original count. The current invocation continues until its original lease reaches 70 minutes.
-
-The literal 39-by-39 matrix now passes run49324343243 with its exact least denominator 167646992351207040, including minimality; the combined selected audit count is 30 across six modules.
+Full correspondence: `problems/erdos-matrix-denominator-growth/im-results/formal-correspondence-agent43.md`; exact pins: `problems/erdos-matrix-denominator-growth/sims/agent43-formal-evidence.json`. The simpler 1/8 single-edge construction and 35 exact matrices are preserved as an alternative, explicitly superseded by 2/3. No extra original count. The current invocation continues until its original lease reaches 70 minutes.

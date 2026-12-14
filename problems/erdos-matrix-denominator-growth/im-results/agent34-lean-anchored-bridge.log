@@ -1,0 +1,15 @@
+Command: env LEAN_PATH=/workspace/scratch/a84a42fd598c/research/erdos /workspace/scratch/a84a42fd598c/lean-runtime/lean-4.36.0-rc2-linux/bin/lean -o Agent34AnchoredGcdBridge.olean Agent34AnchoredGcdBridge.lean
+Working directory: /workspace/scratch/a84a42fd598c/research/erdos
+Lean version: 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+Elapsed tool wall time: 3.960949235 seconds
+
+'ErdosAgent34.Anchored.moduli_pairwise_coprime' depends on axioms: [propext, Quot.sound]
+'ErdosAgent34.Anchored.no_overlap_of_modulus_divisors' depends on axioms: [propext, Quot.sound]
+'ErdosAgent34.Anchored.linear_roots_congruent' depends on axioms: [propext, Quot.sound]
+'ErdosAgent34.Anchored.linear_roots_modulusC' depends on axioms: [propext, Quot.sound]
+'ErdosAgent34.Anchored.anchored_arithmetic_iff' depends on axioms: [propext, Quot.sound]
+'ErdosAgent34.Anchored.anchored_primitive_iff' depends on axioms: [propext, Quot.sound]
+ErdosAgent34.Anchored.anchored_primitive_iff (m d : Nat) (hm : m % 2 = 1) (hd : 1 ≤ d) (hdm : d < m) :
+  ErdosAgent34.primitive (ErdosAgent34.Anchored.anchoredOrder m) (ErdosAgent34.Anchored.anchoredArms m d) ↔
+    (d * (d + 1)).gcd (2 * m + 1) = 1 ∧ (2 * d + 1).gcd (m + 1) = 1 ∧ ((3 * d + 1) * (3 * d + 2)).gcd (3 * m + 2) = 1

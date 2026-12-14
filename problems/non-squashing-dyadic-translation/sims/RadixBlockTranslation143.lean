@@ -297,7 +297,6 @@ theorem row_power_top (b : Nat) (hb : 2 ≤ b) (m : Nat) :
     have he := congrFun (row_succ b hb (b ^ (m + 1) - 1)) (m + 2)
     simp only [padd, shift, hsum, hdiv] at he
     rw [he, coefficient_support b hb (m + 1) _ hprev, ih]
-    rfl
 
 /-- At the next block boundary the final factor is row((a+1)/b). -/
 theorem aligned_radix_endpoint (b : Nat) (hb : 2 ≤ b) (a m : Nat) :

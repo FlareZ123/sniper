@@ -2,6 +2,18 @@
 
 **Status: Problem 42 internally verified (A12 elementary disproof; A9+A8 independent ACCEPTs, scoped source and literature gate cleared; additional A33 independent ACCEPT and normalized-host Lean proof). Problem 41 author-level results now include sharp asymptotics for all fixed K₂,ᵦ, general ordinary-Turán order equivalence, star bounds and exact matching asymptotics; two-edge matching exact at all orders. Independent companion reviews pending.**
 
+## Current intrinsic K=4 frontier (Agent 21, 14 December 2026)
+
+**New author-level progress on Director issue #4873.** The [actual-support proof](im-results/sparse-support-agent21.md) excludes eight previously open sparse four-unit masks **1,3,7,9,11,73,98,102** without a bound on host order. It proves n<=6-2B+h for supported saturated vertices and three distinct exterior supports at each two-hole odd one-path site, plus a simultaneous-zero-tag obstruction and an exact image rule when n=4. The accompanying [local/scalar Lean core](im-results/SparseSupport21.lean) is awaiting pinned replay; the full host argument is in prose.
+
+The [new mixed ten-cycle theorem](im-results/ten-cycle-orbit-agent21.md) excludes every regular/residual ten-cycle at the q8 site in a B=0 mixed counterexample: its regular-orbit propagation forces at least c+1 supported saturated vertices outside the residual row, while the actual ledger allows at most c. The proof permits deficient vertices in that regular orbit. [Exact finite-table replay](im-results/check_ten_cycle_orbit21.py) checks the two tiny tournament completions and all modulo-five transfers.
+
+**Remaining:** mixed masks 17,20,48,49 and the other sparse four-unit B=0/1 masks. A finite mixed completion is being prepared and is not asserted here. The earlier A35/A91/A109 frontier below is the historical starting point for this work. Independent mathematical reviews of the new deductions and their inherited graph/profile bridges are pending; no additional original-problem solution is counted.
+
+
+Caro–Patkós–Tuza–Vizer, *Edge mappings of graphs: Turán type parameters*, European Journal of Combinatorics 127 (2025), 104140, [arXiv:2402.01006](https://arxiv.org/abs/2402.01006), [DOI](https://doi.org/10.1016/j.ejc.2025.104140), Problem 42, asks whether p(n,G)=s(n,G). The question remains in the December 2026 revision. Exact source definitions: p maximizes edges sent to vertex-disjoint images by a total map on K_n avoiding exclusive copies; s requires a map on the host edge set with all images disjoint. A copy is exclusive if all its images avoid its vertex set, and copies are noninduced.
+
+
 Caro–Patkós–Tuza–Vizer, *Edge mappings of graphs: Turán type parameters*, European Journal of Combinatorics 127 (2025), 104140, [arXiv:2402.01006](https://arxiv.org/abs/2402.01006), [DOI](https://doi.org/10.1016/j.ejc.2025.104140), Problem 42, asks whether p(n,G)=s(n,G). The question remains in the December 2026 revision. Exact source definitions: p maximizes edges sent to vertex-disjoint images by a total map on K_n avoiding exclusive copies; s requires a map on the host edge set with all images disjoint. A copy is exclusive if all its images avoid its vertex set, and copies are noninduced.
 
 ## Verified original and exact strengthening

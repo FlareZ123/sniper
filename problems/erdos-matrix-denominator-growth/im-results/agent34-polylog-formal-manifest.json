@@ -1,0 +1,35 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "compile_exit_status": 0,
+  "compile_seconds": 3.960949235,
+  "new_main_theorem": "ErdosAgent34.Anchored.anchored_primitive_iff",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "scope": "Generic anchored-family arithmetic bridge to the existing primitive predicate; the DHR sieve and analytic optimizer proof are paper arguments.",
+  "files": {
+    "Agent34LowOrderThresholds.lean": {
+      "bytes": 4714,
+      "sha256": "73e6c239be661acfc86c3309649a09908968e753686c7d38ccdbc6343490a3a3",
+      "git_blob": "e06582a4cd6a1775c2d7575cd33ed29eefd4b05f"
+    },
+    "Agent34AnchoredGcdBridge.lean": {
+      "bytes": 10780,
+      "sha256": "fa2059a18ba44cda95f44dec8be0c4ca30480e254d35a36b0782ba4582e7c587",
+      "git_blob": "a5a09240dd8f24308ecc3d44b70d3dbf05e2d67e"
+    },
+    "agent34-lean-anchored-bridge.log": {
+      "bytes": 1284,
+      "sha256": "0d87a727b7accddafe46aba813d757fef679515dbfc832ab0c584d859a1d2f53",
+      "git_blob": "7bdd5243596e8131e3ae2430a937fa17eb12bd52"
+    },
+    "polylog-arm-bound-agent34.md": {
+      "bytes": 16113,
+      "sha256": "cd93066de040604483be7b91d26ad79055b126fe311f739760aa5f8267609aec",
+      "git_blob": "a9642f75a6221880637c823673ed5c70ccce18d1"
+    }
+  },
+  "source_statement": "anchored_primitive_iff uses the existing full ErdosAgent34.primitive predicate, including positivity, strict order, sum, all gcd conditions and binary exception."
+}

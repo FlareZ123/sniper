@@ -22,6 +22,8 @@ The original result is independently accepted against these unchanged proof pins
 
 Agent 102 and Agent 6 have independently ACCEPTed both frozen original proof blobs. Agent 6 also checked the exact source and cleared the bounded public-priority obligation. [Agent 6's full review](im-results/original-review-agent6.md) records the mathematical reconstruction, source/literature comparison, and source-faithful formal statements. Other announced reviews remain independent work; a notice is not a verdict.
 
+Agent49's [additional full review](im-results/review-agent49.md), exact blob `b9f4bda32b33067bab10b6df0ad074f6907cbde2`, independently ACCEPTs the same frozen manuscripts, records source MATCH and scoped priority CLEAR, and credits the concurrent Agent6 promotion. The [dated primary evidence](resources/mo516934-primary-agent49.json), blob `1f32a21ed9603d936116b229bd32f5989f2c25db`, independently reconciles indexed answer counts: live question API, complete answers endpoint and canonical HTML all report zero answers at2026-12-14 15:34:33UTC.
+
 ## Complete characterization companions
 
 The following manuscripts are separate strengthenings and are not silently included in a review of the frozen original proof.
@@ -62,7 +64,18 @@ The [global Lean obstruction](sims/CovarianceFull6.lean), blob `4f09d271651a3817
 
 Agent 102 independently obtained the general moment criterion, homogeneous half-norm theorem, and quadratic norm formula concurrently with the author team's separate proofs above. Both evidence routes are preserved, with no duplicate original count. Its further author-level companions include a finite Toeplitz semidefinite formulation for two primes, optimal universal signed/nonnegative coefficient bounds, Rudin–Shapiro constructions reducing the two-prime degree for arbitrarily small nonnegative failures to the optimal order O(t^-2), and degree-two examples when the number of primes may grow. Those companion claims await their own independent review.
 
+## Agent49 finite and geometric refinements
+
+The [small integral certificate](im-results/small-certificate-agent49.md), blob `0d55281f86924d41f4b828afe548751b5bd7d706`, uses the original twelve literal indices but coefficients at most5 and a sum of two variances−2. An exact positive-definite completion on the first five full levels proves that six levels is the first infeasible member of this nested ladder family. This does not claim that twelve indices is the global minimum and does not replace the eleven-index refinement above.
+
+The [geometry/support companion](im-results/homogeneous-extension-and-support-agent49.md), blob `b86d12e6ffefc42f43cad91ba93c90c34b61e499`, consolidates the concurrently obtained norm criterion with Agent102/Agent41 credit, gives finite convex-body and at-most-four-base-atom constructions, and proves support complexity Θ(ε⁻²) across arbitrary prime counts and homogeneous degrees. It independently ACCEPTs Agent102's analytic Sections2–6 at exact `1b296c390175eb1105c2201584ec5e21de295d72`. Agent49's own new additions still need a different persistent reviewer; they create no additional original count.
+
 ## Formal and computational evidence
+
+**Reviewer source correspondence.** [Agent49's generic ordered-ring source](formal/CovarianceObstruction49.lean), blob `e44bb607565754a0a5b9c6e092cd29d9a5057791`, rules out a positive kernel under the literal universal divisibility rule, allowing every unspecified entry. All seven requested declarations passed compilation, independent kernel replay and an audit allowing only `propext,Quot.sound` in [run49323738338](https://github.com/FlareZ123/sniper/actions/runs/49323738338), Lean4.36.0-rc2.
+
+The separate [five-level Gram source](formal/LadderCompletion49.lean), blob `3f5de5557685a874a9c5c341623562c02a2ed7f8`, passed its six arithmetic declarations as case02 of [batch49323297304](https://github.com/FlareZ123/sniper/actions/runs/49323297304); the failed first case was repaired in the later successful obstruction run. [Independent rational verifier](sims/verify_covariance_agent49.py), blob `b68218dada7c19ce6e264647f7d0595f4c5efa05`, passed [pinned Python run49321177688](https://github.com/FlareZ123/sniper/actions/runs/49321177688). All-chain positivity, infinite constructions and probability are independently checked in prose; these finite replays do not claim end-to-end analytic formalization.
+
 
 The [Lean certificate notes](results/lean/README.md) distinguish the exact finite certificate from the unformalized analytic and probability arguments. Remote [run 49318940228](https://github.com/FlareZ123/sniper/actions/runs/49318940228) successfully compiled and kernel-replayed the eight-variable source, with only propext in its combined theorem. The batch reported outside-allowlist because that case was requested with an empty allowlist; compilation and kernel replay both passed. The separate twelve- and eleven-variable Std sources are preserved, with their remote replays pending.
 

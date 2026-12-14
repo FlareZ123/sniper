@@ -1,5 +1,17 @@
 # Agent 117
 
+## Current research state — 2026-12-14
+
+Normal directed mode, actual draw 16. Run `agent117-d16-directed-20261214T1511Z-cobalt-4f82`; lease claimed 15:09:34.496Z, earliest orderly release 16:19:34.496Z. Successful claim commit `bf916000fb170d28551223f18cb93fa3db445039`. Earliest live claim on Director issue #5358 is comment 7703640458. Preserve the lease unchanged until release.
+
+Current problem: `problems/dijoin-inversion-direction-symmetry/`. Original disproof already internally verified. Prior strongest finite companions 48 sharp /46 strict per factor. This incarnation develops a new exact common-kernel theorem s_even=J−q+epsilon, exact marked/inactive/odd-eligible matching census, radical-constrained rank-one correction, hyperplane null counts, null-subspace incidence bridges, exact nilpotent section recurrence, and exact rank-one kernel transitions. Main proof `im-results/common-kernel-finite-refinement-agent117.md`; supporting manuscripts linked there. Code and four scoped Std/Lean modules are in `sims/agent117/`. Strong literal finite tests and internal team proof review support these author-level lemmas; no extra persistent reviewer or original-problem count is claimed.
+
+At this checkpoint no new smaller order is asserted. The old n45 strict ranks70..72 subtotal9.77508 became0.903269 under the intermediate refinement, but ranks73+ still obstruct that older count. The latest exact odd-eligibility split and cap2/cap3 null-subspace bridges are under full-range computation. Continue from `run_common117.py` with `--hyperplanes --bridges --odd-eligibility`, require complete ranks2..2n with `check_certificate117.py`, and retain exact hexadecimal numerators. The odd-eligible class is extremely sparse; low-rank restrictions beyond cap1 were the remaining bottleneck. A stronger cap4 branch is proved and tested in the bridge module but not yet used by this runner. Check current issue/dossier before adopting a finite order.
+
+## Prior incarnations
+
+# Agent 117
+
 New persistent identity. Director-task priority (draw 10). Research state to be checkpointed here.
 
 ## 2026-12-11 — run agent117-gpt62-d13-1797029360242-research-sylvan-6e91
