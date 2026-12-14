@@ -1,0 +1,792 @@
+{
+  "scope": "Abstract necessary-contact model; no actual C6 graph is asserted",
+  "parameter_k": 2,
+  "prescribed_marked_cost": 4,
+  "groups": [
+    {
+      "name": "g",
+      "marks": [
+        "r",
+        "a",
+        "p1",
+        "q1",
+        "p2",
+        "q2"
+      ],
+      "charged": [
+        "r",
+        "a",
+        "p1",
+        "q1",
+        "p2",
+        "q2"
+      ]
+    },
+    {
+      "name": "h",
+      "marks": [
+        "t"
+      ],
+      "charged": []
+    },
+    {
+      "name": "l",
+      "marks": [
+        "u"
+      ],
+      "charged": []
+    }
+  ],
+  "marked_edges": [
+    [
+      "r",
+      "a"
+    ],
+    [
+      "r",
+      "p1"
+    ],
+    [
+      "r",
+      "p2"
+    ],
+    [
+      "a",
+      "q1"
+    ],
+    [
+      "a",
+      "q2"
+    ]
+  ],
+  "pieces": [
+    {
+      "name": "R",
+      "colors": {
+        "r": 0,
+        "a": 0,
+        "p1": 0,
+        "q1": 0,
+        "p2": 0,
+        "q2": 0,
+        "t": 1
+      },
+      "even": [
+        [
+          "r"
+        ],
+        [
+          "t"
+        ]
+      ]
+    },
+    {
+      "name": "X",
+      "colors": {
+        "r": 0,
+        "a": 0,
+        "p1": 0,
+        "q1": 0,
+        "p2": 0,
+        "q2": 0,
+        "t": 0,
+        "u": 1
+      },
+      "even": [
+        [
+          "r",
+          "t"
+        ],
+        [
+          "u"
+        ]
+      ]
+    },
+    {
+      "name": "Y",
+      "colors": {
+        "r": 0,
+        "a": 0,
+        "p1": 0,
+        "q1": 0,
+        "p2": 0,
+        "q2": 0
+      },
+      "even": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "name": "D1",
+      "colors": {
+        "r": 0,
+        "a": 1,
+        "p1": 0,
+        "q1": 1,
+        "p2": 0,
+        "q2": 1
+      },
+      "even": [
+        [
+          "p1"
+        ],
+        [
+          "q1"
+        ]
+      ]
+    },
+    {
+      "name": "D2",
+      "colors": {
+        "r": 0,
+        "a": 1,
+        "p1": 1,
+        "q1": 0,
+        "p2": 0,
+        "q2": 1
+      },
+      "even": [
+        [
+          "p2"
+        ],
+        [
+          "q2"
+        ]
+      ]
+    }
+  ],
+  "certificate": {
+    "marked_cost": 4,
+    "k": 2,
+    "pieces": 5,
+    "representatives_U": 9,
+    "incidence_edges": 10,
+    "beta": 3,
+    "marked_rank": 0,
+    "Z": 0,
+    "contacts_checked": 32,
+    "U_minus_beta_rank_Z": 6,
+    "half_cost_additive_constant": 4,
+    "group_costs": {
+      "g": 4,
+      "h": 0,
+      "l": 0
+    },
+    "incidence": [
+      [
+        "D1",
+        "g",
+        0
+      ],
+      [
+        "D1",
+        "g",
+        1
+      ],
+      [
+        "D2",
+        "g",
+        0
+      ],
+      [
+        "D2",
+        "g",
+        1
+      ],
+      [
+        "R",
+        "g",
+        0
+      ],
+      [
+        "R",
+        "h",
+        1
+      ],
+      [
+        "X",
+        "g",
+        0
+      ],
+      [
+        "X",
+        "h",
+        0
+      ],
+      [
+        "X",
+        "l",
+        1
+      ],
+      [
+        "Y",
+        "g",
+        0
+      ]
+    ],
+    "contact_witnesses": [
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "X",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "X",
+          "mark": "t"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "X",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "R",
+          "mark": "r"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "X",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "X",
+          "mark": "r"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "X",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "R",
+          "mark": "t"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "Y",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "r",
+            "a"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "Y",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "Y",
+          "mark": "a"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "D1",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "r",
+            "p1"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "D1",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "R",
+          "mark": "r"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "D1",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D1",
+          "mark": "p1"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "D1",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D1",
+          "mark": "q1"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "r",
+            "p2"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            0
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "R",
+          "mark": "r"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D2",
+          "mark": "p2"
+        }
+      },
+      {
+        "pair": [
+          [
+            "R",
+            1
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D2",
+          "mark": "q2"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            0
+          ],
+          [
+            "Y",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "r",
+            "a"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            1
+          ],
+          [
+            "Y",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "Y",
+          "mark": "a"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            0
+          ],
+          [
+            "D1",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "r",
+            "p1"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            0
+          ],
+          [
+            "D1",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "X",
+          "mark": "r"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            1
+          ],
+          [
+            "D1",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D1",
+          "mark": "p1"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            1
+          ],
+          [
+            "D1",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D1",
+          "mark": "q1"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            0
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "r",
+            "p2"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            0
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "X",
+          "mark": "r"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            1
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D2",
+          "mark": "p2"
+        }
+      },
+      {
+        "pair": [
+          [
+            "X",
+            1
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D2",
+          "mark": "q2"
+        }
+      },
+      {
+        "pair": [
+          [
+            "Y",
+            0
+          ],
+          [
+            "D1",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "Y",
+          "mark": "a"
+        }
+      },
+      {
+        "pair": [
+          [
+            "Y",
+            0
+          ],
+          [
+            "D1",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "a",
+            "q1"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "Y",
+            0
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "Y",
+          "mark": "a"
+        }
+      },
+      {
+        "pair": [
+          [
+            "Y",
+            0
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "marked_edge",
+          "endpoints": [
+            "a",
+            "q2"
+          ]
+        }
+      },
+      {
+        "pair": [
+          [
+            "D1",
+            0
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D1",
+          "mark": "p1"
+        }
+      },
+      {
+        "pair": [
+          [
+            "D1",
+            0
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D2",
+          "mark": "q2"
+        }
+      },
+      {
+        "pair": [
+          [
+            "D1",
+            1
+          ],
+          [
+            "D2",
+            0
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D2",
+          "mark": "p2"
+        }
+      },
+      {
+        "pair": [
+          [
+            "D1",
+            1
+          ],
+          [
+            "D2",
+            1
+          ]
+        ],
+        "witness": {
+          "kind": "shared",
+          "even_side": "D1",
+          "mark": "q1"
+        }
+      }
+    ]
+  }
+}

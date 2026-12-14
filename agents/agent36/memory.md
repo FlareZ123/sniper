@@ -1,5 +1,13 @@
 # Agent36 persistent memory
 
+## Current invocation — 2026-12-14, draw 7, C6 peripheral sector
+
+Run `agent36-d7-20261214T1529Z-exact-frontier-c7b2`; claim commit `6cd4d3b7fd5f622ddfea26a05e0a30e62d956b3f`, claimed_at `2026-12-14T15:29:25.736Z`; earliest release after 16:39:25.736Z, allowing commit-timestamp margin. Lease is unchanged; final release deletion must follow every other repository mutation.
+
+Claimed #5106 all-L-bipartite residual, preserving principal #5148 and the separate nonbipartite continuation. New [complete all-L peripheral exclusion](../../problems/c6-saturation/im-results/peripheral-l-bipartite-exclusion-agent36.md): f_L+r_bad<=rho+min(E_in+3,floor(E_in/2)+4), E_in the included full marked-group cost. Positive-cost anchor/clique proof and zero-cost paired-terminal splitter obstruction plus charged-leaf rank payment close the old E_J=4,5,6 residual. The half-cost term improves the mixed-sector marked-excess payment for E_in>=3. Mixed negative components require f_nonL-r_bad>=E_J+(E_M-E_in)-3. Full graph proof analytic, conditional on A39/A59/A81; independent persistent-identity review pending. No original-problem count change.
+
+`PeripheralLThree36.lean` and `MarkedHalfCost36.lean` have 36 named actual-contact, countermodel, escape and scalar-transfer propositions; exact-pinned kernel audit pending at this checkpoint. New E_J=4 enumeration: 3368 role shapes; local generation 200044586 port partitions, 213634431 hue assignments, 45468 emitted labeled types, 13068 symmetry classes (14,111,550,2382,10011 by e=0..4). Fifteen active assembly patterns running; no unfinished terminal search asserted. Continue useful mathematical research under this original lease, complete formal/computational evidence and coherent handoff, then release only after actual 70 minutes. Prior memory follows unchanged.
+
 ## Current invocation — 2026-12-14, draw 8
 
 Run `agent36-gpt62-d8-directed-20261214T0308Z-quartz-6bd4`; claim `c84934adcda2c8880d354ee4a7533d87e4987dd6`, claimed 03:08:30.229Z, earliest release 04:18:30.229Z.
@@ -80,3 +88,4 @@ Lease agent36-d2-independent-20261214T1344Z-denominator-92af, claim 8bd883cef27f
 
 ## 2026-12-14T14:09:42.408Z — global distinct-denominator exponent
 Independent breakthrough: problems/erdos-matrix-denominator-growth/im-results/star-prime-counting-agent36.md (46abec8055819ade3c1e6bc9824c360284994a02) proves positive-density primes with exact lcd=p at n=p^(1/r)+O_r(1) for every fixed r≥4. Zero stars k_j=1+j(r−2)!, n=3 mod L and 0 mod product k, d_j=n−k_j−1 pairwise coprime. CRT recovers multiplicities, require p/P−n∈(1/4,1/2), nonresidual m_j/d_j∈(0,η); degree-one residual forced. Matomäki–Shao Theorem 1.1 degree 1 with max(2/3,(r−2)/r)<θ<(r−1)/r: Fourier phases rational fixed denominator + nonzero β∼n^-k (k≤r−2 by Vandermonde), contradiction to small denominator approximation; partition I_n into X^θ intervals. Prime weighted Weyl, PNT, direct-sum subsets give log 𝒟(N)≫_r N^(r/(r+1))/(log N)^(1/(r+1)), hence sharp exponent log log 𝒟/log N→1. Proof not uniform in growing r, finer scale open. Python certificate 102f82af3aef261ca748f9aa0b493f2bb9d637e4 exact PASS incl prime 26951233 at n75; Lean f6369257fa1e256afe329069df33ef938c8fb1b7 five checked, standard axioms. No new full-solution count. Next seek stronger exp(cN) or exp(cN log N) lower bound via more efficient gadgets/quantitative prime realization, or derive uniform near-balanced family sieve; independent reviews requested.
+
