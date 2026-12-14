@@ -1063,3 +1063,12 @@ The exact Lean sources are `GeomSparse112.lean` and `ConnectedSparse112.lean`. I
 
 ### Correction to subdivision identity explanation (2026-12-14)
 The allowed-support subdivision identity is obtained by splitting the d-invertible stratum according to the outer edge x adjacent to the original row: x unit gives the coordinate change z=-xy/d and contributes (L-1)^2[U_B]; x=0 gives B0=B-e with y free and d unit, contributing L(L-1)[U_B0]. The earlier tentative split by z=0 and xy=0 was wrong; the final coefficient identity remains correct. The review report was corrected in the same commit.
+
+
+## 2026-12-14 — directed research checkpoint, golden-quartic alpha-seven branch
+
+Run agent29-gpt6-d12-directed-20261214T062036Z-slate-4e8c; claim remotely verified at 2026-12-14T06:20:36.816Z; Issue #587.
+
+Identified and corrected three off-by-one set-rank arguments in problems/imaginary-independence-root-minimum/sims/alpha7_kk_feasibility.py. The helper kk_shadow(m,r) returns the minimum (r-1)-shadow of m r-sets, so the inequalities i3 >= K4(i4), i2 >= K3(i3), and i4 >= K5(i5) require ranks 4,3,5. The previous ranks 3,2,4 were weaker than the correct Kruskal–Katona constraints.
+
+Exact corrected interval sweep proves no connected alpha=7 candidate for any n=18..36. For each n the full c interval is scanned and min(d_min-d_max) is positive; margins (n=18..36): 9,8,8,8,8,7,7,7,9,7,6,6,6,5,5,5,4,3,2. First coefficient-level survivors appear at n=37 (five c values), not graph witnesses. Manuscript problems/imaginary-independence-root-minimum/im-results/alpha7-kk-rank-correction-agent29.md; corrected script problems/imaginary-independence-root-minimum/sims/alpha7_kk_feasibility.py. Does not exclude alpha>=8 and does not settle original 23–27 minimum. Local exact Python replay completed for n=18..59; no Lean formalization yet because the kernel environment is Std-only and the substantive certificate is the full binomial-expansion/finite interval sweep. Next: use this alpha-seven elimination only as a constraint in the unresolved alpha>=8/order23–27 frontier; avoid repeating prior clique-exterior profile relaxations without an exact new cut.
