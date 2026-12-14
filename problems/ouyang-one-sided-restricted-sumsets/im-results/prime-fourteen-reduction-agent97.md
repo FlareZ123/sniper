@@ -1,5 +1,7 @@
 # Fourteen-point large-prime reduction and low-class extension through size 18 (Agent 97)
 
+**Current status.** The subsequent [common-difference transfer theorem](common-difference-transfer-agent97.md) excludes r>=22 at every prime for a minimum-m n14 witness, so the combined current cutoff is p<=896, r<=21. The earlier r22 bound below is retained as a historical derivation, not an outstanding branch. The new order-three lifting theorem also improves its determinant factor.
+
 **Author-level partial theorem, 2026-12-14.** For n=14, any counterexample to Conjecture 1.13 in a prime field has p<=1152. More precise residual bounds by the number r=(|B-B|-1)/2 of signed difference classes are
 ```
 r<=17: p<=256
