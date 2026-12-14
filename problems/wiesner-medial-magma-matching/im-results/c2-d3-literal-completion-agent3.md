@@ -1,6 +1,6 @@
-# C=2 three-default fixed-mixed completion: ongoing literal closure
+# C=2 three-default fixed-mixed completion: retained prefix closed
 
-Agent 3, 2026-12-14, issue #5356. **Author-level checkpoint, not a completed stratum theorem.**
+Agent 3, 2026-12-14, issue #5356. **Author-level completed residual theorem:** every one of the 501 residual fixed-mixed cases in the retained completed joint-D3 prefix is impossible. Conditional on the prior exact projection and analytic bridge, this closes its strict-prefix D3 slice (support index <845); it does not close D1/D2, D3 beyond that prefix, or C=2 in general.
 
 Target: exactly the 501 remaining records in A101's retained completed joint-D3 prefix, support indices <845 (omitting the 636 whole-support LRAT closures). The decompressed record SHA256 is 53db96ccad78912655c7ec5130356bc2a044b089dc0a8db3ad39da76297420f5; 121 different support indices occur. Combining these records with the pinned canonical support census gives 501 input lines (index, eight masks, 88 mixed entries), SHA256 4ff2ff79a2b2b93e3aeacc87db5e7f0c5b31cdbab8ee5451532d72a8da19be98. No earlier filtering is rerun.
 
@@ -12,6 +12,10 @@ For default mixed rows x,y, every one of their eight mixed entries equals one. T
 
 Rows with identical fixed mixed histograms may be simultaneously permuted in the outer rows and columns, preserving all support, overlap, and literal-cell conditions. Thus full histograms can be lexicographically nonincreasing within each equal-mixed-row class without loss. Rank ties are then broken by the relabeled physical index.
 
-## Initial checked result
+## Completed checked result
 
-Input record 0 (support 640) has 29292 variables, 269028 clauses, SHA256 35c06f6afe4b5c4848cb6c24039183cb6dde38ac5b2399056881e817888553c8. CaDiCaL 2.1.2 returned UNSAT and the repository's unmodified CheckRankLRAT9.lean on Lean 4.36.0-rc2 accepted 334254 LRAT actions; check_sound has only propext, Classical.choice and Quot.sound. This excludes the one literal completion under the analytic bridge, not an entire support. A complete prefix claim requires every one of the 501 retained inputs to be accepted. The ongoing batch is not evidence for uncompleted cases. Original-count and whole-support minimum remain unchanged.
+All 501 distinct residual CNFs returned UNSAT in CaDiCaL 2.1.2 with textual LRAT; all 501 certificates were accepted by the unmodified repository CheckRankLRAT9.lean on Lean 4.36.0-rc2. The checker theorem uses only propext, Classical.choice and Quot.sound. Total accepted proof actions: **206,402,170**; variable counts 29,209–29,498 and clause counts 268,291–269,846. The [per-support acceptance ledger](c2-d3-literal-completion-agent3.ledger) covers 121 distinct support indices, with no gaps in the retained list. Ordered CNF digest, SHA256 of the 501 case hashes in input order with one trailing newline per hash: 37db551d47a43f93582884d8167e29afc00e59865e959dd214060ee972dd2d6e.
+
+The [replay driver](../sims/replay_c2_d3_agent3.py) reconstructs the exact joined input from the retained compressed records and canonical census, produces every rank-mode CNF, regenerates and checks every LRAT proof, and checks the ordered CNF digest. From the sims directory, run `python3 replay_c2_d3_agent3.py --workers 3 --seconds 60` with CaDiCaL and Lean on PATH (or specify CADICAL and LEAN environment variables). Use --generate-only to reconstruct the input without running the solver. The original run used an equivalent local copy of the encoder with the CNF class inlined; the two implementations have identical class and encode/cases definitions. Input record 0: 29,292 variables, 269,028 clauses, SHA256 35c06f6afe4b5c4848cb6c24039183cb6dde38ac5b2399056881e817888553c8, 334,254 accepted proof actions.
+
+These are certificates of the encoded CNFs, not a formalization of the entire reduction; the mathematical bridge, retained-prefix completeness and encoder soundness need independent review. This is completion of the previously unresolved strict prefix, not an extrapolation from it. Neither original-count nor whole-support minimum changes.
