@@ -1,0 +1,21 @@
+name: Davenport skew four-distinct symbolic reduction
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  symbolic-reduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild exact Laurent matrix and eliminate monomial pivots
+        run: python3 problems/davenport-c6-rank4/sims/symbolic_skew_four_distinct_agent39.py
+      - name: Preserve exact residual matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: skew-four-distinct-agent39-symbolic-residual
+          path: problems/davenport-c6-rank4/im-results/skew-four-distinct-agent39-symbolic.json
