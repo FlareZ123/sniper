@@ -95,6 +95,12 @@ def main():
     assert len(obstructed) == 21
     assert len(orbits) == 3
     assert sorted(len(v) for v in orbits.values()) == [7, 7, 7]
+    representatives = (
+        (0, 1, 2, 5, 6, 3, 4),
+        (0, 1, 2, 6, 4, 5, 3),
+        (0, 1, 3, 2, 4, 6, 5),
+    )
+    assert {dihedral_key(x) for x in representatives} == set(orbits)
 
     print("normalized cyclic orders:", 360)
     print("orders with no decomposable disjoint opposite-single pair:", len(obstructed))
