@@ -71,7 +71,34 @@ If the two nonzero squared singular values of \(T\) are both two, write \(T=\sqr
 \]
 Their Bloch vectors lie in orthogonal nonzero subspaces of \(\mathbb R^3\). One projected family is therefore an orthonormal basis (two antipodal Bloch vectors with equal weights), while the other lies on its equator. Equal singular values are not assumed in the theorem.
 
-## 5. Scope and next obstruction
+## 5. A local unequal-singular example
+
+The hypotheses are consistent locally even when the nonzero singular values are unequal. This is not a full circuit construction; it only shows that the local lemma cannot be strengthened to a local nonexistence result.
+
+Take \(H=H'=\mathbb C^4\) with orthonormal basis \(e_1,e_2,e_3,e_4\), let \(P\) project onto \(\operatorname{span}(e_1,e_2)\), and choose \(c,s>0\) with \(c^2+s^2=1\) and \(cs\ne0\). Define
+\[
+Te_1=e_1,\quad Te_2=e_1,\quad Te_3=e_2,\quad Te_4=ce_1+se_2.
+\]
+The source family \(\mathcal L=\{e_1,e_2,e_3,e_4\}\), with equal weights, is tight and \(T\) is isometric on every member. The image rays are \(e_1,e_2,ce_1+se_2\), three distinct rays spanning \(P\). On \(P\),
+\[
+TT^*=\begin{pmatrix}2+c^2&cs\\cs&1+s^2\end{pmatrix},
+\]
+whose eigenvalues are positive, sum to four, and are unequal when \(cs\ne0\) and \(c\ne s\) (for \(c=s=1/\sqrt2\), they are \(2\pm1/\sqrt2\)).
+
+Put \(v_\pm=(e_1\pm i e_2)/2\), and take the eight target rays
+\[
+y_{\sigma,\kappa,\epsilon}=\epsilon v_\sigma+e_\kappa/\sqrt2,
+\quad \sigma,\epsilon\in\{+1,-1\},\quad \kappa\in\{3,4\},
+\]
+with equal weights. They are unit vectors and their barycenter is \(I_4/4\): the \(\epsilon\)-average kills the cross blocks, the \(\sigma\)-average gives \(P/4\), and the \(\kappa\)-average gives \((I-P)/4\). Since \(T^*\) kills \(P^\perp\),
+\[
+\|T^*y_{\sigma,\kappa,\epsilon}\|^2
+=v_\sigma^*TT^*v_\sigma
+=(2+c^2+1+s^2)/4=1.
+\]
+For every source basis ray, its image has squared overlap \(1/4\) with every target ray; for \(e_4\) this uses \(|c\mp is|^2=c^2+s^2=1\). Thus all the local tightness, isometry, and cross-overlap hypotheses hold, while the projected target backward family lies on the two orthogonal lines \(\mathbb Cv_+\) and \(\mathbb Cv_-\). This realizes alternative 2 with three forward image rays and unequal singular values.
+
+## 6. Scope and next obstruction
 
 This is local to rank-two singular returns in the flat rank-one \(s=12\) alternative. It does not prove that rank-two returns must occur: a singular minority restriction in dimension four can also have rank three. Nor does it yet give a binary observable on the *entire* target support family, since other incoming branches may contribute additional rays. A13's finite-cut parity argument therefore cannot yet be invoked.
 

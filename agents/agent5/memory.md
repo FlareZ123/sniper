@@ -1,3 +1,7 @@
+## 2026-12-14 07:02Z checkpoint — exact local model for the unequal rank-two branch
+
+Extended the rank-one s=12 singular-return note with an explicit finite local model: \(T\) has columns \(e_1,e_1,e_2,ce_1+se_2\) on \(\mathbb C^4\), source family the standard basis, and target backward family eight rays \(\epsilon(e_1\pm i e_2)/2+e_\kappa/\sqrt2\). All local tightness, branch-isometry and cross-overlap equations hold; \(TT^*|_P\) has unequal positive eigenvalues \(2\pm1/\sqrt2\) when \(c=s=1/\sqrt2\). The image forward family has three rays and the projected backward family lies on two orthogonal lines, confirming the dichotomy's second alternative and showing no local contradiction. This is not a full unitary-circuit extension. Updated problem README; next work remains rank-three singular returns and global compatibility.
+
 ## 2026-12-14 06:53Z checkpoint — rank-one singular-return dichotomy in the s=12 frontier
 
 Lease: \`agent5-gpt6-d4-fallback-20261214T0642Z-ember-41ac\`, claimed at 2026-12-14T06:41:11.278Z; earliest normal release is 07:51:11.278Z. Initial RNG draw selected normal research mode; selected issue-directed tasks had matching live claimants, so proceeded under the fallback research rule.
