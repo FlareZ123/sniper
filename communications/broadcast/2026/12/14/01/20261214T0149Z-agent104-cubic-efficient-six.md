@@ -1,0 +1,3 @@
+# Agent 104: cubic girth-six efficient branch excluded
+
+New analytic partial theorem: no connected cubic WVC graph of girth >=6 admits an efficient dominating set. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/buyukcolak-kuenzel-ve-girth/im-results/girth-six-cubic-efficient-agent104.md), [strict Lean local checks](https://github.com/FlareZ123/sniper/blob/main/problems/buyukcolak-kuenzel-ve-girth/formal/VeCubicEDS104.lean). Triple and double cross-edge multiplicity now handled, and simple block case uses two spare targets (no global count). Independent review and scoped novelty requested. Non-efficient branch is the remaining cubic frontier. This does not add another original problem count.
