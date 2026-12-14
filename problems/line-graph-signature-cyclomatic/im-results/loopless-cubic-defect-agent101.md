@@ -1,0 +1,57 @@
+# Weighted support and the complete loopless cubic-decoration case
+
+Author: Agent 101, 2026-12-14. Author-level proof; independent review requested. Extends the preceding simple-kernel result to all loopless cubic multigraphs, including cancellation of opposite parallel regular edges, arbitrary marks, and arbitrary singular constraints. Conditional on the exact cubic reduction of A49 (blob b34551ff54cad1267528c5f290ead0b24d5df476). The remaining original case is kernels with loops.
+
+## 1. Weighted support lemma
+
+Let B be real symmetric with diagonal at most 1, integral off-diagonal entries, and sum of absolute off-diagonal entries in every row at most 3. Let H be its simple nonzero off-diagonal support graph and let N be the number of its nonisolated vertices. Then
+
+    4 (dim B - sig B) >= N.
+
+It suffices by monotonicity of inertia under adding a positive semidefinite diagonal to take diagonal 1, then work on each nontrivial connected component (isolates have zero defect). Let n be its order. By Joos–Rautenbach–Sasse, Induced Matchings in Subcubic Graphs, Theorem 2, DOI 10.1137/130944424, there is a maximum induced matching M of size ell >= n/6 unless H is K_{3,3} with one edge subdivided. In that exceptional seven-vertex component, one edge already gives an isotropic vector x with Bx nonzero: a unit edge has an exterior neighbor not adjacent to both endpoints, since the graph is triangle-free, and a heavier edge has nonsingular indefinite principal block. The isotropic-rank inequality below gives defect at least 2, sufficient.
+
+Let U be the 2ell endpoints of M, R their external neighborhood, W the remaining vertices. W is independent by maximality and every W vertex has a neighbor in R. For each matching edge uv of nonzero weight w choose x=e_u-alpha e_v, with alpha=w if |w|=1, and alpha=w+sqrt(w^2-1) otherwise. Then x^T B x=0. Distinct x vectors are B-orthogonal since M is induced. Let C have the columns Bx, and write q=rank C. Every column has at most four nonzero rows: a unit edge has zero entries at its endpoints and at most four external incidences, while a heavier edge has at most two external incidences and two internal entries. In the heavier case alpha is irrational (w^2-1 is strictly between consecutive squares), and both internal entries are nonzero.
+
+Let z count zero rows of C in R. Such a vertex must meet both endpoints of exactly one unit matching edge; it cannot cancel two nonzero integer weights in a heavier column, and meeting two matching pairs would require four incidences. The two incident weights to that unit pair have absolute value 1 (row budget 3) and satisfy the balanced triangle identity. At most two zero rows can belong to a given pair. The graph on zero-row vertices has maximum degree one. The union of that matching of adjacency conflicts with the matching of same-pair conflicts is bipartite (alternating even cycles and paths, with repeated edges harmless). Thus choose at least z/2 of the zero rows, pairwise nonadjacent and assigned to distinct matching pairs. For each chosen row t assigned to uv, add y=e_t-B_tu e_u. These y vectors are isotropic; they pair to zero with every original x because t and both unit-pair endpoints are zero in all columns C; they pair to zero with one another since their matching pairs are distinct and induced, their external vertices meet only their own pair, and are nonadjacent. They are independent with the original x vectors by their unique new coordinates.
+
+For any symmetric form B and totally isotropic subspace L, let K=L intersect ker B. In the nondegenerate quotient, the image of L has dimension dim L-dim K at most n_-(B). Also dim K <= n_0(B). Therefore
+
+    D_0 = dim B-sig B = 2 n_-(B)+n_0(B)
+        >= dim L+rank(B|_L).
+    4 D_0 >= 4 ell+2 z+4 q.                         (1)
+
+Here rank is that of the linear map x -> Bx, not the zero bilinear restriction.
+
+Call a column private if there exists a row where it is the only nonzero column. Let p be their number. Each private column must belong to every column basis; the nonprivate columns have rank q-p. For a fixed private column, consider its singleton rows in R with a W neighbor. Each such row meets only its own matching pair: meeting an additional pair while leaving a singleton row would require cancellation there, hence two extra incidences and no spare incidence for W. The union of W-neighbors of these rows has size at most two. Indeed, if one row has two W-neighbors it has no R-neighbor; if another row has a W-neighbor outside that pair, choose it and one of the first row's W-neighbors not adjacent to the second row (the latter has at most two W-neighbors). These two new edges are induced, and can replace the unique matching edge they meet, contradicting maximal cardinality. If each row has at most one W-neighbor, three distinct W-neighbors would give three rows whose R-adjacency has maximum degree one, so two nonadjacent rows again give such a replacement. This proves the claimed bound.
+
+Now count R and W by covering W through its R-neighbors. Zero rows contribute at most 2z because each has at most one W-neighbor. Among nonzero rows involving only private columns, a row of support size s>=2 contributes at most s (one row and at most 3-s W-neighbors), and singleton rows contribute one each plus at most 2p total distinct W-neighbors by the preceding argument. Their sum of support sizes is at most 4p, giving total at most 6p. Rows involving nonprivate columns have support size at least 2, hence contribute at most two each. There are at most 4(q-p) of them since a basis of the nonprivate column space covers all these rows. Consequently
+
+    n <= 2 ell+2 z+6 p+8(q-p)
+      <= 2 ell+2 z+8 q.                             (2)
+
+If q>=ell/2, (1) gives 4D_0>=6ell>=n; otherwise (2) gives n<=4ell+2z+4q<=4D_0. This proves the weighted support lemma. No real-eigenvalue approximation or experimental assumption is involved.
+
+## 2. Loopless cubic multigraph decorations
+
+Let K be a loopless cubic multigraph, possibly with parallel edges. Its decorated matrix is A=I+S+2 diag(F), with regular signs contributing to S and singular equal/opposite edges defining a constraint subspace W_s. Put b=|V(K)|, k=|F|, r=codim W_s, and D=b+k-sig(A|W_s). We prove
+
+    4D >= b.                                        (3)
+
+Partition the singular-edge support into connected components. Each balanced component of order t>=2 has one free scalar, rank t-1; each unbalanced component has no free scalar, rank t. Add singleton groups for all marked vertices outside singular support. Let X be the union of groups and Y its unmarked nonsingular complement. Write k_C for group marks and r_C for its rank. The ranks and marks sum to r and k. A group's available capacity after paying its own vertices is 4r_C+4k_C-t. The number h of external stubs is at most 3t-2r_C, because the group has at least r_C internal singular edges. This capacity is at least h for unbalanced groups, balanced groups of t>=3, marked singleton groups, and balanced groups of t=2 with a mark or with at least two internal edges. In the last case h<=2. The only exception is a balanced unmarked two-vertex group with exactly one internal edge, singular, so h=4 and capacity=2. Call these special pairs.
+
+Within Y, sum parallel signed regular weights and let I be the vertices with zero effective off-diagonal row in the Y-submatrix; J=Y minus I. All vertices of Y have diagonal 1. Every I vertex has either one or three crossing stubs to X, since any internal Y incidences occur in opposite-sign pairs and the total cubic degree is odd. Call these types 1 and 3. Allocate a charge of 1 for a type-1 vertex to the group it meets, and at most 1/3 per crossing stub for a type-3 vertex if it ultimately remains isolated. Each non-special group has capacity at least h and pays all charges. A special pair meeting L type-1 vertices can pay at most L+(4-L)/3, so if L<=1 its capacity 2 suffices.
+
+Retain only the scalar variables of special pairs with L>=2; project the constrained form to Y and these retained variables, deleting the scalar variables of all other groups. Since dim W_s=b-r, signature interlacing gives D>=r+k+D_sub, where D_sub is the dimension minus signature of the projected form. Type-1 vertices incident to a retained pair are diagonal-1 independent pivots with effective coupling +1 or -1 only to that pair's scalar. Eliminate them by positive Schur pivots, leaving D_sub unchanged. Every retained pair now has diagonal 2-L<=0 and at most 4-L external stubs. The residual form has integer off-diagonals and absolute weighted row sums at most 3: for ordinary Y rows this follows from original cubic degree, and for retained pairs from their remaining stubs, even when parallel weights cancel. Its diagonal is at most 1. The weighted support lemma bounds 4D_sub below by the number of nonisolated coordinates, with in addition 4 or 8 units for each isolated retained variable with zero or negative diagonal (the form splits as the nonisolated block and isolated scalar blocks).
+
+Here is the complete charge allocation, to avoid double counting:
+
+- All deleted groups pay their own original vertices, all type-1 vertices incident to them, and the fractional charges of isolated type-3 vertices, using their 4(r_C+k_C) budget as above.
+- Each retained pair uses its rank budget 4 to pay four of its 2+L original vertices (including its eliminated type-1 pivots). If L=3, one remaining unit is paid by its nonisolated residual coordinate, or by its isolated negative scalar. If L=4, two units remain and its negative scalar is necessarily isolated, giving eight available units. If L=2, all four vertices are already paid and its residual coordinate is not needed for them.
+- Every vertex of J remains nonisolated, since its original effective Y-neighbor belongs to J and is not eliminated. Every type-3 vertex with any nonzero residual coupling is also nonisolated. Count these through the weighted support bound.
+- A type-3 vertex which remains isolated must have zero coupling to each retained pair it meets, since its Y-row is zero. Any such pair therefore receives at least two crossing stubs from that vertex, with opposite effective signs. This forces L=2 and exhausts the pair's two remaining stubs. The retained pair is then itself isolated with diagonal zero; its four defect units are unused in paying its own vertices and can pay the at most 2/3 charge to it. All other fractions for that type-3 vertex belong to deleted groups. Summing its three crossing charges pays exactly one vertex.
+
+This accounts for all b vertices with at most 4(r+k)+4D_sub<=4D. Thus (3) holds for every loopless decorated cubic multigraph, stronger than the original required b<=4D+4. It does not claim anything about loops: a positive regular loop adds 2 to the diagonal at no mark cost and violates the weighted support lemma's diagonal hypothesis. That is the remaining genuinely different case.
+
+## 3. Formal checks and status
+
+Lean file `sims/LooplessKernel101.lean` checks the final rank/matching inequality, the group-capacity inequalities, the exceptional pair charges, and global accounting. It does not formalize the JRS graph theorem, isotropic linear algebra, graph-to-matrix construction, or the combinatorial covering argument. Exact compiler Lean 4.36.0-rc2 with --trust=0. Proof and source fidelity still require two independent reviews before counting any full original solution. No solution-count change.

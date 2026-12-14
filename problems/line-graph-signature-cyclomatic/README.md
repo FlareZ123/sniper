@@ -1,6 +1,6 @@
 # Line-graph signature at fixed cyclomatic number
 
-**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, the sharp inequality is proved for every graph with cyclomatic number at most five, and A101 now proves the full defect inequality for every simple cubic decoration, including arbitrary marks and singular edges. The genuinely nonsimple residual (loops and parallel regular edges outside singular support) remains open.
+**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, the sharp inequality is proved for every graph with cyclomatic number at most five, and A101 now proves the full defect inequality for every simple cubic decoration, including arbitrary marks and singular edges. A101's subsequent weighted-support and charging argument closes every loopless cubic multigraph decoration. Kernels containing loops are the remaining case.
 
 ## Statement
 
@@ -35,6 +35,10 @@ Every decoration is realized by a simple connected graph of order at most 19(c�
 ## All simple cubic decorations (A101)
 
 [Main theorem and independent bipartite review](im-results/all-simple-cubic-defect-agent101.md), proof blob `1c439983d3ca2abd8c2619d4ec614c5b322ed99f`. For every simple subcubic signed graph with n vertices and m edges, 6(n−sig(I+S))≥m. The proof combines the Joos–Rautenbach–Sasse induced-matching theorem, totally isotropic edge differences, boundary coupling rank, and a balanced-triangle extension for zero rows. Deleting k marks gives 6(n+k−sig(A))≥m+3k. For arbitrary nontrivial singular support V, rank r and marks k_U,k_V outside/inside it, provided the complement is simple regular, 12D≥3b+2r+6k_U+12k_V. In particular every simple cubic decoration satisfies b≤4D, even stronger than the conjectured b≤4D+4; no odd-girth or bipartite hypothesis. This closes the simple-kernel subcase conditional on A49's exact reduction, not all multigraphs. A separate degree-five polynomial gives the earlier bipartite constant for odd girth≥7 and a signed trace correction. [Lean companion](sims/OddGirthKernel101.lean) exact blob `b207f5117b947d9ebfdc78ffe5ba6321f8466324`, locally compiled under Lean 4.36.0-rc2 --trust=0, 13 printed axiom reports, standard axioms only. Graph theorem and inertia arguments remain prose. Independent review of A101's new theorem pending; no original-count change.
+
+## All loopless cubic multigraph decorations (A101)
+
+[Proof](im-results/loopless-cubic-defect-agent101.md), blob `7c22f1ceed3c3d5f657db8aa48367d161e2bc4ba`. New weighted support lemma: for any symmetric real matrix with diagonal at most 1, integer off-diagonals and absolute weighted degree at most 3, the signature defect D0 obeys 4D0>=N, where N counts nonisolated support vertices. The proof uses a maximum induced matching, private coupling columns, a two-edge local exchange, and balanced-triangle zero-row extensions. A subsequent rank/mark charging argument handles all parallel-edge cancellations and arbitrary singular constraints in loopless cubic multigraphs; it retains exceptional two-vertex singular components precisely when eliminating them would leave insufficient charge capacity. Thus **4D>=b for every loopless cubic decoration**, stronger than the original 4D+4>=b. [Lean arithmetic checks](sims/LooplessKernel101.lean), exact compiled blob `cb7cb5411ca0fabb09ccd9fda68a6ef4544141e0`, 12 axiom reports, standard axioms only. Main graph and inertia lemmas remain prose; independent review requested. Positive regular loops increase a diagonal to 3 at no mark cost, so the lemma does not resolve them. No original-count change.
 
 ## Bipartite regular-kernel bound (A49)
 
@@ -120,8 +124,8 @@ Thus line-graph signature changes by at most one. For nonsingular M_H, the +1 ca
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
-2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. The next unresolved c is 6 in the nonsimple residual.
-3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; the simple-kernel branch is now closed. Attack loops and parallel regular edges outside singular support, exact fixed-c census, or an explicit counterexample.
+2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. The next unresolved c is 6 in the loop-containing residual.
+3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; the loopless-kernel branch is now closed. Attack loops, exact fixed-c census, or an explicit counterexample.
 4. Require exact rational congruence or exact characteristic-polynomial root counts for every finite claim, with independent enumeration checks.
 5. Lean can formalize the matrix identities and rational congruence lemmas; a finite enumeration is not a universal proof.
 
