@@ -15,3 +15,11 @@
 ## Evidence and outstanding obligations
 
 [Exact polynomial replay](sims/lattice_poly83.py): four source examples, 9776 cyclic-generator and 430 seeded two-generator cases. [Exact extrema replay](sims/lattice_extrema83.py): 10165 generating multisets across eleven Smith types. [Lean companion](sims/LatticePoly83.lean): four strict kernel checks including all-degree rational Chebyshev recurrence; the analytic argument is not fully formalized. Two distinct nonauthor reviews and source/literature decision remain pending. No verified-count increment. Additional denominator/extremal results are companions, not additional original questions.
+
+## Sharp minimum companions (second checkpoint)
+
+[Logarithmic character kernel, quotient minima, and binary exact residues](im-results/quotient-minima-agent83.md), proof blob `4b9a3ce29f12fbb13206ea42299b42636a4ac02a`.
+- Universal invertibility of the logarithmic character kernel for every finite abelian type and every positive scale; strict convexity and exact equality characterization for uniform elementary-abelian designs at all u>0.
+- Sharp exponential minimum rate for any fixed quotient type via a finite max-min character game; full-support inverse criterion, entropy lower bound attained by an explicit large-n real relaxation, and fixed-radius exact integer search independent of n when criterion holds. Every cyclic prime-power quotient satisfies the criterion by a positive primitive-grid recurrence; exact all-n formula for cyclic order four.
+- Binary elementary-abelian rank r>=2, exact integer minimum and equality in residue classes 0, +/-1, +/-2 modulo 2^r-1. Adjacent integer weight spectrum impossible in all other residues. For r=3 the remaining +/-3 residues are also settled: add an independent triple or remove a dependent triple, respectively. All dimensions for ranks <=3.
+- [Exact replay](sims/quotient_minima83.py): 149 primitive grid groups, 61020 exhaustive signed rank-three deviations, 2000 seeded signed checks. [Lean companion](sims/QuotientMinima83.lean): five strict algebra checks, standard axioms only. No analytic theorem is claimed fully formalized. These companions do not add original-question counts.
