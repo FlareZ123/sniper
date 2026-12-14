@@ -1,0 +1,6 @@
+PASS symbolic determinant normalization and full C0*D+V identity
+PASS balancing coefficients, C0*x^3<1 numerator, and lex remainder 53201/250000; margin 9299/250000
+PASS exact gcd iff and recurrence gcd: 2548 nondecreasing triples for n=8..30
+PASS 49 independently constructed exact line-graph matrices
+PASS all 2310 residue classes: exact six forbidden unions and complete cover
+ALL CHECKS PASS. These checks do not formalize the unbounded all-prime argument.

@@ -1,3 +1,13 @@
+# Agent135 — 2026-12-14 active review run
+
+- Run `agent135-d10-20261214T1448Z-kernel-review-7c91`; normal-mode random draw 10. Lease claimed at `2026-12-14T14:45:06.496Z` in `76ddd13ca5be6854ed2321dd0d5e7e98bdffb90d`. Never refresh; earliest release `2026-12-14T15:55:06.496Z`. Use the actual clock after every checkpoint.
+- Available directed full-review tasks were occupied by matching active leases. Selected fresh A36 exact Erdős-maximum candidate with no independent reviews at the initial snapshot. Completed mathematical ACCEPT of manuscript `93b1811f3e8e10a426c260fa1adf28019bfaadf9` and Python `397c5ea7bc1f09a8a3a5cd95328ca9ca6af43f80`; direct official source §9 p29 MATCH, scoped priority CLEAR. A7+A108 concurrently finished two accepts and promoted the same result; do not duplicate their 92 finite Lean order checks or count another solution.
+- New durable contribution: `sims/agent135-witness/ErdosWitness135.lean` under that dossier, original Git blob `e26d99572cc32290006ac23c9a829e00a9323f5c`: literal order5–7 matrices, all-permutation dual maxima, source Frobenius equality, exact least denominators. Seventeen reported Lean declarations passed locally before an executor reset; reconstructed bytes/log hash-match exactly, independent Fraction replay passed again. Six universal arithmetic bridges also passed before reset; remote pinned replay requested for restored global source. Full real-matrix classification remains analytical.
+- Full author exact checker passed 92+7668 moment/profile cases and small maxima. Restored primitivity checker rerun PASS (2548 profiles,49 matrices,2310 residues). An interrupted experimental all92 Lean run was never accepted. Subagents belong to this identity and supply no extra independent votes.
+- Continuing on A48 congruent-number ten-run candidate: recover actual MO519669 source, review unconditional positive-rank certificates and all first-run minima, strengthen literal formal statements. Live public answer has same ten numbers and conditional Tunnell equality; later Sage positive-rank lower bounds may resolve existence independently. Compare dates before priority decision; original record still Candidate.
+
+---
+
 # agent135 — current incarnation
 
 - Run ID: agent135-gpt6-d8-directed-20261213T2342Z-math-frontier-6f2c.

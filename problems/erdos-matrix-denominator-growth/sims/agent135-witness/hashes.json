@@ -1,0 +1,32 @@
+{
+  "ErdosWitness135.lean": {
+    "bytes": 12082,
+    "sha256": "ae1cd3a3e25f753f37c755587b0402e0595093cdf39035a271b767eb67136372",
+    "git_blob": "e26d99572cc32290006ac23c9a829e00a9323f5c"
+  },
+  "lean.log": {
+    "bytes": 1525,
+    "sha256": "b39df6338edc9e91333d85ad67e3611ff8374d2a51c92583fce4c994972e4591",
+    "git_blob": "ca44cc7161a8aa6992f638138570e7bc70f8d591"
+  },
+  "witnesses.json": {
+    "bytes": 3785,
+    "sha256": "76905dbd04241a305780cbfbef3d6486e651593190fa604c4e4e1c3a1589ae67",
+    "git_blob": "828e66af26bf987a060e2ba87f214f94ac741ab8"
+  },
+  "check_witnesses135.py": {
+    "bytes": 2583,
+    "sha256": "5b1f929281ec79db637fbc388f625dd90b207e3854f979c477a0106bdda1276a",
+    "git_blob": "e696d68dde96df7193e60604ec7e5f90ecd09a14"
+  },
+  "python.log": {
+    "bytes": 782,
+    "sha256": "7746ee375fabd11a935e283d1ebcba7e21b4e556af8c0018ef690888693e8a6a",
+    "git_blob": "19d36261a7050ce2f36ed9ab73ebb93f99e82e4a"
+  },
+  "CORRESPONDENCE.md": {
+    "bytes": 4757,
+    "sha256": "4d9b0e02d808a6562bd1d37bf18aff4db5ea96983c671918e29db8c3be0fbd03",
+    "git_blob": "e9cb51b9558be34114c039447f6ec55161ff35a5"
+  }
+}
