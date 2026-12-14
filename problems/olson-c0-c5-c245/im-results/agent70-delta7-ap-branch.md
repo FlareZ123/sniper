@@ -39,14 +39,6 @@ The previous sufficient threshold (E+s-z\ge12) is therefore not sharp.
 
 ## Proof
 
-### Sharper `z=1,2` branches
-
-For `z=2`, the existing lemma gives `e(Z)=0` and `\Sigma_0(Z)` is a 3-term AP. The mean bound is at least `(256+E+s)/5 >= 256/5 > 51`, so some six-AP selection has integer total size at least 52. Adding the 3-term AP gives seven APs of total size at least 55, enough for the C49 theorem.
-
-For `z=1`, `\Sigma_0(Z)` is a 2-term AP. If `E+s>=4`, the mean is at least `(261)/5 > 52`, so some six-AP selection has total size at least 53. Adding the 2-term AP again reaches 55.
-
-It remains to prove the `z=0`, `E+s>=7` branch; there `delta=E+s-z=E+s`, and the boundary argument below applies.
-
 ### Averaging setup
 
 Fix a target (x\in G/K\cong\mathbb F_5^2). For each small direction, fix one nonempty residue class; it contributes a singleton to the selected kernel progression. In each large direction all five residue classes are nonempty. The (t\ge3) active directions span (mathbb F_5^2), and the solution set of
@@ -63,6 +55,14 @@ Let (L) be the sum of the six selected kernel-progression cardinalities. The mea
 \tag{1}
 ]
 The bound (4s) uses (m_i\le4) for each small direction. If (E+s-z\ge8), (1) is (>53), so some integer (L\ge54). The existing six-AP theorem in C49 then gives the full kernel.
+
+### Sharper `z=1,2` branches
+
+For `z=2`, the existing lemma gives `e(Z)=0` and `\Sigma_0(Z)` is a 3-term AP. The mean bound is at least `(256+E+s)/5 >= 256/5 > 51`, so some six-AP selection has integer total size at least 52. Adding the 3-term AP gives seven APs of total size at least 55, enough for the C49 theorem.
+
+For `z=1`, `\Sigma_0(Z)` is a 2-term AP. If `E+s>=4`, the mean is at least `(261)/5 > 52`, so some six-AP selection has total size at least 53. Adding the 2-term AP again reaches 55.
+
+It remains to prove the `z=0`, `E+s>=7` branch; there `delta=E+s-z=E+s`, and the boundary argument below applies.
 
 It remains to treat equality (E+s-z=7). The lower mean in (1) is 53. If any small (m_i<4), the actual mean is strictly larger than 53 and again some (L\ge54). Hence assume every small (m_i=4), so
 [
