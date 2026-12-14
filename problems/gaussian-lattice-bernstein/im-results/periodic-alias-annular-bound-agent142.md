@@ -143,6 +143,86 @@ Combining (1) and (8) gives the all-density interpolation
 \]
 This is a precise strong low-density improvement, but the universal \(O(n)\) factor alone cannot resolve the intermediate-scale \(n/R\) objective.
 
+## Finite-union longitudinal lattice theorem: uniform recurrence without phase separation
+
+The one-class condition of (11) extends to **any fixed finite union** of longitudinal reciprocal-lattice cosets, even when their phases are arbitrarily close. Near-collisions of phases cause at most **polynomial** growth of the imaginary-shift recurrence, and do not destroy Gaussian suppression in the relevant \(R\)-scale regime. There is still **no restriction whatsoever on transverse center coordinates**.
+
+**Theorem (uniform \(M\)-coset longitudinal alias).** Let \(M\ge1\) be an integer. Let \(A\subset\mathbb R^2\) be any set of \(n\) distinct centers whose first real coordinates lie in a union of at most \(M\) translates of \(\kappa_1^{-1}\mathbb Z\), with \(\kappa_1>0\). Let \(E_R\) be the precise A130 capped spatially weighted shell occupancy above. Set
+\[
+K=\left\lceil \frac R{\pi\kappa_1}\right\rceil+1,\qquad
+\mathcal B_M(K)=M2^M\binom{K+2M-2}{M-1}.
+\]
+Then, **uniformly over the coset locations and their mutual separations**,
+\[
+\boxed{\quad
+\int_{\mathbb R^2}E_R(x)\,dx
+\le \frac{96e\pi^2}{c^4}\,n\,
+M\,\mathcal B_M(K)^2\,
+\exp\!\left(-R^2+\pi^2(2M-1)^2\kappa_1^2\right).
+\quad}\tag{13}
+\]
+The same estimate holds without the cap. The polynomial factor is
+\(\mathcal B_M(K)=O_M((1+R/\kappa_1)^{M-1})\).
+In particular, for fixed \(M\), \(\kappa_1\) comparable to \(R\) but below \(R/(\pi\sqrt2(2M-1))\), it yields \(O_{M,c}(n e^{-R^2/2})\). More generally it retains exponential suppression when \(\kappa_1\le R/(\pi\sqrt2(2M-1))\) and \(\log(1+R/\kappa_1)=o(R^2)\).
+For \(M=1\), (11) is a stronger constant-level specialization, but (13) is valid.
+
+**Proof, step 1 (a uniform recurrence estimate).** Let \(\lambda_1,\dots,\lambda_M\) be arbitrary complex numbers of modulus one, with repetitions permitted. Any sequence
+\[
+F_k=\sum_{j=1}^M c_j\lambda_j^k,\qquad k\in\mathbb Z,
+\]
+satisfies
+\[
+\boxed{\quad
+|F_k|\le M2^M
+\binom{|k|+2M-2}{M-1}\max_{0\le\ell<M}|F_\ell|.
+\quad}\tag{14}
+\]
+To see this for \(k\ge0\), put \(P(t)=\prod_j(1-\lambda_j t)\). The generating function \(\sum_{k\ge0}F_k t^k=N(t)/P(t)\) has numerator of degree at most \(M-1\), because the sequence satisfies the constant-coefficient recurrence with characteristic roots \(\lambda_j\). Write \(P(t)=\sum_{r=0}^M(-1)^re_r t^r\), with \(|e_r|\le\binom Mr\). Thus every coefficient of \(N(t)\) is bounded by \(2^M \max_{0\le\ell<M}|F_\ell|\). Meanwhile the coefficient of \(t^q\) in \(1/P(t)=\prod_j\sum_{h\ge0}\lambda_j^h t^h\) is a sum of \(\binom{q+M-1}{M-1}\) unit-modulus terms. Convolution over at most \(M\) numerator coefficients gives
+\[
+|F_k|\le M2^M\binom{k+M-1}{M-1}\max_{\ell<M}|F_\ell|.
+\]
+For negative \(k\), apply the same bound to the reversed sequence \(G_j=F_{M-1-j}\), \(j\ge0\), which is a sum of unit-modulus exponentials with characteristic roots \(\lambda_j^{-1}\) and initial values \(F_{M-1},\dots,F_0\). Since \(j=M-1-k\), the common larger binomial coefficient in (14) bounds both directions. The proof uses no inverse Vandermonde matrix and therefore no reciprocal phase-separation constant. Repeated phases are harmless (the estimate remains valid by the same recurrence).
+
+**Proof, step 2 (apply the recurrence to Fock evaluations).** Let \(T=2\pi\kappa_1\). Write the first center coordinates as a union of \(M\) residue classes \(r_j+\kappa_1^{-1}\mathbb Z\). For any \(f\in V_A\), and any fixed complex evaluation point \(w=y+i(\eta_0,\xi)\), the shifted values
+\[
+F_k=f(w+i kT e_1)
+\]
+form an exponential sum with phases \(\lambda_j=e^{iTr_j}\), \(|\lambda_j|=1\), because every center in the same class gains the same phase under the imaginary translation. The uniform estimate (14) therefore holds for **every** \(f\) with the same constant.
+
+For a prescribed longitudinal \(\eta\), choose the unique integer \(k\) with \(\eta=\eta_0+kT\) and \(|\eta_0|\le\pi\kappa_1\) (boundary choices do not matter). Put \(\eta_\ell=\eta_0+\ell T\), \(0\le\ell<M\). Then \(|\eta_\ell|\le(2M-1)\pi\kappa_1\), and for \(R\le|\eta|\le2R\),
+\[
+|k|\le \frac{2R+\pi\kappa_1}{2\pi\kappa_1}
+\le \frac R{\pi\kappa_1}+\frac12\le K.
+\]
+Using (14) and the extremal evaluation identity, taking squared magnitudes and using \(\max_\ell |f(w_\ell)|^2\le\sum_\ell |f(w_\ell)|^2\), we obtain
+\[
+Q_A(y+i(\eta,\xi))
+\le \mathcal B_M(K)^2
+e^{-\eta^2+\pi^2(2M-1)^2\kappa_1^2}
+\sum_{\ell=0}^{M-1}Q_A(y+i(\eta_\ell,\xi)).
+\tag{15}
+\]
+No projection onto the individual coset subspaces is used: that would be unstable if the subspaces nearly coincide. The recurrence instead acts **inside each entire \(f\in V_A\)**, so its constants remain uniform.
+
+**Proof, step 3 (integrate transverse frequencies and longitudinal supremum).** Let
+\[
+S_\eta(y)=\int_{\mathbb R}Q_A(y+i(\eta,\xi))\,d\xi,\qquad
+F(y)=\sup_{\eta'\in\mathbb R}S_{\eta'}(y).
+\]
+Integrating (15) in \(\xi\), replacing the shell by the full \(\xi\)-line, and bounding each reference \(S_{\eta_\ell}(y)\le F(y)\), gives for all \(R\le|\eta|\le2R\),
+\[
+T_{R,\eta}(x)
+\le M\,\mathcal B_M(K)^2
+e^{-R^2+\pi^2(2M-1)^2\kappa_1^2}
+\int_{\mathbb R^2}e^{-c\sqrt{|x-y|}}F(y)\,dy.
+\]
+The right side is independent of \(\eta\), hence bounds \(E_R\) and the uncapped supremum. The exact universal submean calculation in the proof of (8) gives \(\int F(y)\,dy\le4e\pi n\), while the spatial weight has integral \(24\pi/c^4\). Multiplying these constants yields (13). \(\square\)
+
+**Dimension \(d\ge2\).** With one longitudinal projection contained in at most \(M\) reciprocal-lattice classes, all \(d-1\) transverse coordinates arbitrary, replace the baseline factor \(96e\pi^2/c^4\) in (13) by \(e\,d!\,v_d\,w_{c,d}\,2^{d-1}\), using the general universal submean estimate (10). The recurrence and \(\eta\)-dependent exponential factors are unchanged.
+
+**Boundary:** The factor \(\mathcal B_M(K)\) grows with \(R/\kappa_1\), so (13) does not assert uniform Gaussian gain for \(\kappa_1\) exponentially tiny compared with \(R\). It also does not address \(M\to\infty\), arbitrary longitudinal spectra not contained in finitely many reciprocal classes, or the \(\kappa_1\gg R\) density-sensitive regime. These remain separate open proof obligations; no original-question solution count changes.
+
+
 ## Stronger one-coordinate alias theorem (no transverse lattice)
 
 The full-lattice condition in (1) can be dramatically relaxed. Only the **longitudinal coordinate projection** needs to lie in a reciprocal lattice, and the loss in the exponent improves from \(2\pi^2\kappa^2\) to \(\pi^2\kappa_1^2\).
