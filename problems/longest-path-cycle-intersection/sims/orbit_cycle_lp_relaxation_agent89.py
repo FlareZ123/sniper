@@ -102,7 +102,12 @@ def exact_dual_lower_bound(result, a_ub, b_ub, a_eq, b_eq, objective, lower):
         value -= sum(lam[i] * int(bub[i]) for i in range(len(lam)))
         value -= sum(mu[i] * int(beq[i]) for i in range(len(mu)))
         if value > 8:
-            return value, sum(x != 0 for x in lam), sum(x != 0 for x in mu)
+            return {
+                "lower_bound": str(value),
+                "lambda": [str(x) for x in lam],
+                "mu": [str(x) for x in mu],
+                "slack": [str(x) for x in slack],
+            }
     return None
 
 
@@ -212,16 +217,19 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
         "beta": float(result.x[beta]),
         "w_F": weights[deleted],
         "cycle_constraints": len(cycles),
-        "exact_dual_certificate": str(certificate[0]) if certificate else None,
-        "dual_inequality_support": certificate[1] if certificate else None,
-        "dual_equality_support": certificate[2] if certificate else None,
+        "exact_dual_certificate": certificate,
         "weights": weights,
     }
 
 
 def main():
-    for f in RED:
-        print(solve(f))
+    rows = [solve(f) for f in RED]
+    for row in rows:
+        if "minimum_LP_Delta" in row:
+            certificate = row["exact_dual_certificate"]
+            assert certificate is not None, row
+            assert Fraction(certificate["lower_bound"]) > 8, row
+        print(row)
 
 
 if __name__ == "__main__":
