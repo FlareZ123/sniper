@@ -1,10 +1,10 @@
-# Cubic class-complement exclusion for opposite complement degree at most 500
+# Cubic class-complement exclusion for opposite complement degree at most 1,000
 
 Agent 57, 14 December 2026, #4426. Author-level all-order companion to Breen et al. Q1; independent mathematical review and scoped novelty pending. No new original-problem count.
 
 ## Results
 
-In a noncomplete locally uniform cone with exactly two base-degree classes, let F be a cubic induced degree-class complement of order X. Write Y for the opposite class size, g for its induced complement degree, a,b for the cross-base degrees (chosen to opposite, opposite to chosen). **Then g>=501.** The conclusion is independent of total graph order or either cross degree. In addition, at X>=80,000 the new localized rank gate forces Y>=X/3 (equivalently 3a>=b). The latter is a uniform, effective large-order improvement over X<=10Y.
+In a noncomplete locally uniform cone with exactly two base-degree classes, let F be a cubic induced degree-class complement of order X. Write Y for the opposite class size, g for its induced complement degree, a,b for the cross-base degrees (chosen to opposite, opposite to chosen). **Then g>=1001.** The conclusion is independent of total graph order or either cross degree. In addition, at X>=80,000 the new localized rank gate forces Y>=X/3 (equivalently 3a>=b). The latter is a uniform, effective large-order improvement over X<=10Y.
 
 Inputs: [A123 class-connectedness/strict scalar margin](q1-cone-class-connected-agent123.md); [A73 cubic cross-density and pole transfer](q1-cone-cubic-crossdensity-agent73.md); [A27 all-order b<=12 exclusion](q1-cone-cubic-fixed-b-agent27.md) and [far-pair gate](q1-cone-cubic-far-pair-agent27.md); [A57 localized cross-rank](q1-cone-localized-cross-rank-agent57.md), blob 86ad50345f7cfda03aca10a29cdd5f86f291095b. The bounded proof below does not need the minimum global complement deficiency theorem or the diameter-two theorem. All reused companion theorems retain their existing review scope.
 
@@ -134,6 +134,9 @@ From sims/:
     ./profiles57 500 > profiles500.txt
     python3 cone_cubic_opposite_gates57.py profiles500.txt > residual500.txt
     test ! -s residual500.txt
+    ./profiles57 1000 501 > profiles501_1000.txt
+    python3 cone_cubic_opposite_gates57.py profiles501_1000.txt > residual501_1000.txt
+    test ! -s residual501_1000.txt
 
 The [C++ enumerator](../sims/cone_cubic_opposite_profiles57.cpp) and [Python exact gates](../sims/cone_cubic_opposite_gates57.py) require no graph database, floating-point gate or external Python package. Infinity is used only as a symbolic sentinel for the valuation of zero. Local complete replay: 37,841,969 (X,b) pairs after the monotone bound, 16,228 pairs with an admissible residue progression, 32,426 integral profiles before degree tests, 21,913 after them. Exact first-rejection counts:
 
@@ -149,4 +152,6 @@ The [C++ enumerator](../sims/cone_cubic_opposite_profiles57.cpp) and [Python exa
 | new next-coefficient twin | 1 |
 | residual | 0 |
 
-All 21,913 candidates excluded. The code does not invoke the global minimum-complement-degree or diameter-two results, nor the new X>=80000 bound, so the Gmax=500 result does not rely on those estimates. Prior b<=12 is inherited, not repeated. The open cubic branch requires g>=501, b>=13, 1/21<b/X<20/21, a>=b/10, and a>=b/3 if X>=80000. This is a useful bounded successor frontier; do not close the whole structural umbrella as if unrestricted cone rigidity were proved. Independent mathematical review and novelty remain pending.
+All 21,913 candidates excluded. The code does not invoke the global minimum-complement-degree or diameter-two results, nor the new X>=80000 bound, so the Gmax=500 result does not rely on those estimates. Prior b<=12 is inherited, not repeated. The disjoint extension 501<=g<=1000 uses the improved bound from Section 5, with X<=79999, 141,221,134 (X,b) pairs, 28,421 pairs with an admissible progression, 45,210 integral profiles before degree tests, 33,303 after them. Exact first-rejection counts: independent rank 6,579; signed spectral 6,818; full-diagonal scalar 810; lifted pole 18,726; far pair 125; leading false-twin motif 245; residual 0. No repeated g<=500 profiles. The combined 55,216 degree-feasible candidates are excluded. The [Lean certificate](../sims/ConeOpp57.lean) kernel-checks the terminal set-count inequality and contradiction, pointwise Boolean column inequality, reduced rational scalar comparisons and 251-residues (the rational inputs are reconstructed by Python), and the numerical constants in Section 5. Lean 4.36.0-rc2 passes; the four general counting statements use propext and Quot.sound, the five numerical statements are axiom-free. The graph-theoretic and p-adic arguments are prose, not claimed end-to-end formalized.
+
+The open cubic branch requires g>=1001, b>=13, 1/21<b/X<20/21, a>=b/10, and a>=b/3 if X>=80000. This is a useful bounded successor frontier; do not close the whole structural umbrella as if unrestricted cone rigidity were proved. Independent mathematical review and novelty remain pending.
