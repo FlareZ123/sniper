@@ -1,33 +1,51 @@
-# Seven-site obstruction to the ordinary doubled-edge/singles exchange
+# Seven-site exchange audit: three extreme obstruction orbits
 
-**Classification:** exact finite combinatorial obstruction to one specific extension of Zhan's proof; not a graph counterexample and not a disproof of the conjecture.
+**Classification:** finite structural progress toward the k=8 case; not a complete proof of the conjecture for k=8 and not a graph counterexample.
 
-## Setup
+## Exhaustive cyclic-order classification
 
-Take the red Hamilton cycle `0-1-2-3-4-5-6-0` and the blue Hamilton cycle `0-1-2-5-6-3-4-0`.
+Fix the red Hamilton cycle `R = 0-1-2-3-4-5-6-0`. There are ((7-1)!/2 = 360) unoriented blue Hamilton cyclic orders after fixing its first site at 0. For each order, form the red and blue single tracks (edges occurring in exactly one cycle). For each pair consisting of a red single and a blue single with disjoint endpoints, test whether deleting that pair leaves an edge multiset that decomposes into two complementary Hamilton paths, with the two possible pairings of the four endpoints.
 
-Their common (doubled) edges are `01, 12, 34, 56`. The red singles are `06, 23, 45`, and the blue singles are `04, 25, 36`.
+The exact checker is `sims/classify_no_decomp_seven_site_agent55.py`; the underlying path checker is `sims/ordinary_partition_obstruction_agent55.py`. The classification identifies 21 normalized orders for which **no** disjoint opposite-single pair admits the two-path decomposition. Under the dihedral symmetries of the red 7-cycle, these 21 orders form three orbits of size 7, represented by:
 
-In the ordinary partition used in the small-site proof, each doubled edge is its own part and all singles form the remaining part. Opposite tracks are therefore one red single and one blue single. The disjoint opposite pairs are exactly `(06,25)`, `(23,04)`, and `(45,36)`.
+1. `B1 = 0-1-2-5-6-3-4-0`
+2. `B2 = 0-1-2-6-4-5-3-0`
+3. `B3 = 0-1-3-2-4-6-5-0`
 
-For the second (disjoint-track) exchange, after deleting an opposite pair `(e1,e2)`, the remaining multigraph would have to decompose into two Hamilton paths whose endpoints are the four endpoints of `(e1,e2)`, using every remaining edge-copy exactly once. There are exactly two possible endpoint pairings.
+This is deliberately a restricted classification: 112 further orders have at least one disjoint pair for which the two-path exchange works but also have at least one pair for which it does not. A shortest connector could land on a failing pair, so those cases are not resolved by this count.
 
-## Exhaustive certificate
+## Elimination of the three extreme orbits
 
-The Python checker `sims/ordinary_partition_obstruction_agent55.py` enumerates all 5! = 120 internal-vertex orders for each fixed ordered endpoint pair, filters paths against the exact remaining edge multiplicities, and checks both endpoint pairings. It verifies:
+### Orbit B1: cycle-weight contradiction
 
-| Deleted singles | Pairing 1: admissible Hamilton paths | Pairing 2: admissible Hamilton paths |
-|---|---:|---:|
-| `(06,25)` | 0 for `0->2`, 1 for `6->5` | 0 for `0->5`, 0 for `6->2` |
-| `(23,04)` | 0 for `2->0`, 1 for `3->4` | 0 for `2->4`, 0 for `3->0` |
-| `(45,36)` | 0 for `4->3`, 0 for `5->6` | 0 for `4->6`, 0 for `5->3` |
+The common edges of R and B1 are `01, 12, 34, 56`; the red singles are `06, 23, 45`, and the blue singles are `04, 25, 36`. The six singles form the alternating cycle `0-6-3-2-5-4-0`.
 
-The independent Lean 4 core certificate `formal/SevenSitePathsAgent55.lean` checks the six zero-path entries directly by exhaustive evaluation of all ordered 5-tuples of distinct internal sites, and proves `no_decomposition_A/B/C`. `#print axioms` reports only `propext`. The Python checker separately confirms the complete path counts shown above.
+Each red/blue Hamilton cycle has weight c and contains four common edges of weight 1. Hence the red singles have total weight `c-4`, as do the blue singles. The alternating six-cycle therefore has weight `2c-8`. Every cycle in the augmented multigraph has weight at most c, so `2c-8 <= c`, hence `c <= 8`.
 
-## Mathematical meaning and limits
+In a k-connected graph, a longest cycle has at least k+1 vertices: an endpoint of a longest path has at least k distinct neighbors on that path, and the farthest such neighbor closes a cycle of length at least k+1. Thus for k=8, `c >= 9`, contradiction. This orbit cannot occur in a counterexample with t=7<k.
 
-This is an explicit seven-site pattern where the *ordinary* partition (doubled pairs plus one singles part) does not supply the disjoint-track exchange. It explains why simply extending the small-site table by applying the same partition is insufficient. It does **not** show that Zhan's conjecture fails, nor that all possible exchange mechanisms fail.
+The six singles also form one alternating 6-cycle, so a subset switchable independently while preserving degree two at every site must be empty or full. This incidence-balance rigidity is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`.
 
-There is also a structural rigidity statement. The six singles form the alternating cycle `0 -R- 6 -B- 3 -R- 2 -B- 5 -R- 4 -B- 0`. A subset of these singles can be switched independently only if its red and blue incidences balance at every site. Since the alternating graph is one connected cycle, the six edge-selection bits must all be equal: the only balanced subsets are empty and full. This is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`; `#print axioms` reports only `propext` and `Quot.sound`. Thus the singles cannot be split into smaller independent switch-parts by any degree-preserving partition of this kind. Combined with the path-pair enumeration above, this rules out the ordinary independently-switchable partition scheme for this pattern.
+### Orbit B2: split the singles into two switchable 4-cycles
 
-The supplied Lean runtime has no Mathlib package/search path (`import Mathlib` fails), but the two finite certificates above use only Lean core. The Python checker remains a separate reproducibility check.
+The common edges are `01, 12, 45`. Partition the singles into two parts:
+
+- Part A: red `06, 23`; blue `03, 26`.
+- Part B: red `34, 56`; blue `35, 46`.
+
+Each part is an alternating 4-cycle. Choosing either side in each part, together with the common edges, gives a Hamilton cycle for all four choices. Within each part, every red single and blue single share an endpoint. Therefore every possible opposite occupied pair in a part is handled by the first (shared-site) exchange. The standard occupied-track argument guarantees that some part has occupied tracks on both sides; otherwise one could choose a tour containing all occupied tracks and obtain a path longer than the detour.
+
+### Orbit B3: split the singles into two switchable 4-cycles
+
+The common edges are `01, 23, 56`. Partition the singles into:
+
+- Part A: red `06, 45`; blue `05, 46`.
+- Part B: red `12, 34`; blue `13, 24`.
+
+Again, each part is an alternating 4-cycle, all four side choices give Hamilton cycles, and every opposite pair within a part shares an endpoint. The same occupied-track argument reduces to the first exchange.
+
+The finite path obstruction for B1 is independently kernel-checked in `formal/SevenSitePathsAgent55.lean`; the two switchable partitions above are explicit hand-checkable certificates.
+
+## Current conclusion and remaining gap
+
+The 21 cyclic orders for which the ordinary one-part singles exchange has no usable disjoint pair are all eliminated: one orbit by a cycle-weight bound, and two by refining the singles into two switchable parts. This is a genuine extension of the small-site exchange analysis, but it is **not** a proof of the k=8 case. The remaining 112 orders with a mixture of working and failing disjoint pairs require a partition or minimal-connector argument that ensures the selected shortest connector lands in a part/pair where an exchange is available. No complete solution or solution-count increment is claimed.
