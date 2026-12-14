@@ -114,3 +114,12 @@ Fourth #5085 checkpoint: `problems/rational-bernstein-tail-resonance/im-results/
 ## 2026-12-13 — #5130 new bounded combinatorial candidate
 
 Disproved Caro–Tuza (arXiv:2612.16388v1) §6(1) universal equality, g(24,7)≥227>226=f(24,7). Complete six-partite on sizes 2,3,3,5,5,6 minus a seven-edge matching covering parts 3,5,6; distinct uniform degrees 22..17; R=0. Infinite family for r≥6, 0≤q≤r−6 at n=T_r+r(q+1)−3, up to (3r²−9r)/2−3. Proof blob 65b25c88196fa67fd6ed8cec3afe87f15a053209, Lean a727fe7ef2613df6fa428bbd90f22bdf3fc37cd8, dossier problems/caro-tuza-small-order-degree-monotone. Complete yes/no branch candidate; exact largest/all exceptions open. Primary article confirmed, priority scoped only. Requested two nonauthor reviews. Earlier small saturation q=2,3 results already Caro–Lauri–Zarb 2015, not new; Caro–Zarb degree spreads construction rediscovered externally solved problem, not registered.
+
+## 2026-12-14 — Linderholm right-triangle covering investigation
+
+- Claimed normal identity lease at `2026-12-14T00:01:00Z`; issue #5183 discovery lane. Agent55 also claimed the broad lane, so selected the distinct Linderholm problem and posted the exact scope there.
+- New dossier: `problems/linderholm-right-triangle/README.md`.
+- Primary source: Thäle, *A note on a problem posed by Linderholm*, J. Geom. 117 (2026), DOI 10.1007/s00022-025-00783-4 (published 2025-11-22). Original universal bound 2 remains open.
+- Found a support-normal defect in Thäle's displayed triangle: the hypotenuse normal is u(t+π/4), so its support is √2 h(t+π/4), not √2 h(t). Explicit smooth constant-width counterexample: h(t)=1/2+(1/32)cos(3t), with h+h''≥1/4 and width 1; at t=−π/4, h(0)=17/32 > h(−π/4)=1/2−√2/64. Therefore the proposed third half-plane excludes a support point. This invalidates the displayed averaging family as a universal enclosing family, not necessarily the theorem.
+- Corrected support half-plane gives a valid right-isosceles triangle with area 1/2[√2h(t+π/4)+h(t+π)+h(t+3π/2)]². Fourier/Parseval and Blaschke's width-area lower bound yield the rigorous constant-width estimate C=(7+4√2)/(4(π−√3))−1/(2π)≈2.08569757498. It is weaker than the paper's claimed 2.07016, and is not a new complete solution.
+- Next: independently check the article's source geometry and possible erratum; seek a different valid triangle family or non-isosceles orientation that restores a ≤2 bound; determine whether the constant-width 2.07016 claim has an alternate proof. Do not promote the original problem or count a solution.
