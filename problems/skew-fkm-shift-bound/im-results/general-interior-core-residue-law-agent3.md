@@ -18,7 +18,7 @@ Equivalently, writing \(A_k=rs\binom{r-1}k\binom{s-1}k\), every residue of the n
 \]
 These are the only possible poles and they are at most simple.
 
-The identity includes all arm lengths, all interior cores, and arbitrary height. In particular \(\Omega_{\lambda/(1)}'(0)=r!s!/(n+1)!\) whenever the interior is nonempty, regardless of the core shape and size.
+The identity includes all arm lengths, all interior cores, and arbitrary height. In particular \(\Omega_{\lambda/(1)}'(0)=r!s!/(n+1)!\) whenever the interior is nonempty, regardless of the core shape and size. **This k=0 specialization is prior-implied**, namely Proposition 4.1 of [Ferroni--Morales--Panova, arXiv:2503.16403v3](https://arxiv.org/html/2503.16403v3#S4); the candidate new contribution is the simultaneous nonzero-root derivative law, explicit signed residue transport, and fixed-core reduction.
 
 ## 2. Proof by one determinant column operation
 
@@ -113,6 +113,6 @@ A sufficient remaining task is to express that polynomial as a nonnegative integ
 
 [GeneralCoreResidues3.py](../sims/GeneralCoreResidues3.py) implements the derivative determinant directly: the other rows are evaluated at negative integers, while the top row is replaced by its exact rational derivative. It checks all partitions of each size 1 through 12, for tight arms, both arms extended by 2, and equal extended arms, at every common root (4,322 exact comparisons, no failures). Negative upper binomial indices use their generalized integer values. This corroborates the all-parameter proof; it is not the reason the theorem holds.
 
-The immediate follow-up is the **residual polynomial budget**, not further individual residue calculations. Its degree is the core size, independent of the arm lengths. For fixed small cores one can compute the polynomial part exactly by evaluating the original determinant at only \(m+1\) positive arguments and subtracting the known poles, then transport and apply a degree-\(m\) radix completion. The existing one-cell, row-two, L, and square proofs supply explicit uniform estimates of this kind. General uniform positivity or integer feasibility of these residuals remains open.
+The immediate follow-up is the **residual polynomial budget**, not further individual residue calculations. Its degree is the core size, independent of the arm lengths. For fixed small cores one can compute the polynomial part exactly by evaluating the original determinant at only \(m+1\) positive arguments and subtracting the known poles, then transport and apply a degree-\(m\) radix completion. The existing one-cell, row-two, L, and square proofs supply explicit uniform estimates of this kind. General unrestricted positivity or integer feasibility remains open. The subsequent [uniform fixed-core tail theorem](fixed-core-tail-agent3.md) closes all sufficiently long arms for every fixed interior size, and together with A70's fixed-defect theorem reduces each fixed size to a finite exceptional region.
 
 Recommend replacing the large #4441 umbrella's overlapping individual-residue work with: (i) independent review of the universal determinant identity and residue transport, (ii) a bounded general residual-budget theorem (fixed interior core / long arms), (iii) genuinely non-NW-punctured skew geometry. No original-problem count change.
