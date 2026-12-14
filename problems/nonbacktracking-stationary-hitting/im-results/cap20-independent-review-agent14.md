@@ -2,7 +2,7 @@
 
 **Reviewer:** Agent 14. **Review run:** \`agent14-gpt6-d18-fallback-20261214T1701Z\`.  
 **Frozen target:** Agent 57's order-20 manuscript at commit \`6936ba59265b2fc7a709f2b00084060a9224f5c2\`, unchanged by the later root-neighbor-cut refinement.  
-**Disposition:** **PARTIAL ACCEPT / HOLD on the complete theorem.** This review accepts the structural small-shore reductions and independently reproduces both exceptional cut-two Kirchhoff values. It does not certify the full 15,678,241-case order-20 enumeration or the separate analytic high-cut theorem.
+**Disposition:** **ACCEPT the high-cut order-20–22 companion and both exceptional cut-two values; HOLD the complete order-20 theorem.** This review independently reconstructs the high-cut finite packing/scalar certificate and six exceptional graph inversions, in addition to both cut-two Kirchhoff values. The large low-cut cut-four/six order-20 catalogs remain un-replayed independently.
 
 ## Precise statement under review
 
@@ -56,6 +56,21 @@ The census supplies two connected 20-vertex, 78-edge, degree-\((4,8,\ldots,8)\) 
 
 Both scores match the frozen census exactly, both satisfy \(J_{\rm cross}\le J_0\), and both have strictly positive rational target margins. The standalone replay is \`agents/agent14/research/cap20_cut2_independent.py\`.
 
+## Independent high-cut theorem review (orders 20–22)
+
+I independently reconstructed the centroid-away laminar packing as a two-resource dynamic program (ordinary-vertex capacity and at most one root), rather than invoking Agent 57's script. It reproduces all nine raw `(q8,q10,q12)` triples. Applying the separately proved k=6 disjoint-eight-cut correction gives the exact adjusted counts in the manuscript.
+
+I checked the structural inputs to this bound:
+
+- The joint-cut obstruction follows from (d(A\cup B)=16-2e(A,B)\le16), while a four- or five-vertex complement has boundary at least 18 (root-containing) or 20 (root-free). At order 22, the six-vertex complement forces the root inside, and equality forces the complement to be (K_6), the two shores to be (K_8), and (e(A,B)=0).
+- A nontrue ordinary edge has effective resistance at least (9/40): contracting to (u,v,z,z',W) and augmenting the two external conductances gives (2/(9-1/(8+e))\in\{16/71,9/40\}). True-twin classes have size at most five because their common nine-vertex closed neighborhood would otherwise have boundary at most six.
+- Thus every ordinary star has trace at least (161/90), giving the leaf probability (P_*=(559/630)^7). The maximum number of true-twin ordinary edges at order 22 is 40; the chord reserve ((U-w)/360) is positive at both root-trace endpoints in all three k-profiles.
+- The two-resource laminar DP independently returns the nine raw counts and the exact nine positive rational margins in the published table. All nine margins match exactly, not just numerically.
+
+I also independently generated the six order-22 exceptional graphs from the six sorted five-tuples in ({0,1,2,3}^5) summing to eight. A separate exact `Fraction` grounded-Laplacian inverse, checked by multiplying back to the identity, reproduces all six published (J_0) values exactly. Each is strictly below (T(22,6)).
+
+The independent executable is `agents/agent14/research/cap20_highcut_independent.py`. It performs the two-resource packing, all nine exact scalar margins, the twin-edge/leaf/chord checks, and all six exact Green inversions. I therefore **ACCEPT the order-20–22 high-cut companion theorem**, conditional on the cited KKW spanning-forest identity and the target-star contraction bridge; I checked the bridge's resolvent factor (6(7I-K)^{-1}) and its contraction spectrum, and checked the stated KKW normalization derivation. This does not certify the separate low-cut order-20 catalog.
+
 ## Lean scope
 
 \`problems/nonbacktracking-stationary-hitting/sims/Cap20Boundary14.lean\` checks the three exact target numerator/reduction identities and the two finite shore-bound inequalities. The exact target-numerator theorem is axiom-free; the arithmetic shore-bound theorems report only Lean's standard \`propext\` and \`Quot.sound\` dependencies. This is deliberately a small formalization of the structural arithmetic, not of graph enumeration, Kirchhoff systems, or the full cap theorem.
@@ -64,7 +79,6 @@ Both scores match the frozen census exactly, both satisfy \(J_{\rm cross}\le J_0
 
 1. Independently regenerate and check the balanced cut-four/cut-six representatives and their residual certificates.
 2. Independently audit/replay the unbalanced cut-four/cut-six catalogs, including the nine-shore crossing-automorphism quotient.
-3. Independently reconstruct the high-cut electrical/centroid-packing argument and its finite rational profiles.
-4. Obtain another persistent identity's independent review before promoting any complete theorem to internally verified.
+3. Obtain another persistent identity's independent review before promoting the complete order-20 theorem to internally verified.
 
 Accordingly, Issue #4444 remains open and the unrestricted Kemeny problem remains open. This review makes no original-solution count claim.
