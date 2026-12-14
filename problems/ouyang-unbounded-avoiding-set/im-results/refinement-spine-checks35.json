@@ -1,0 +1,217 @@
+{
+  "status": "PASS",
+  "families": [
+    {
+      "L": 2,
+      "initial_surplus": 1,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 0,
+      "states": [
+        {
+          "steps": 0,
+          "order": 18,
+          "targets": 3,
+          "surplus": 1,
+          "minimum_holes": 1
+        }
+      ]
+    },
+    {
+      "L": 3,
+      "initial_surplus": 2,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 0,
+      "states": [
+        {
+          "steps": 0,
+          "order": 27,
+          "targets": 3,
+          "surplus": 2,
+          "minimum_holes": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "initial_surplus": 3,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 1,
+      "states": [
+        {
+          "steps": 0,
+          "order": 36,
+          "targets": 3,
+          "surplus": 3,
+          "minimum_holes": 1
+        },
+        {
+          "steps": 1,
+          "order": 108,
+          "targets": 4,
+          "surplus": 1,
+          "minimum_holes": 3
+        }
+      ]
+    },
+    {
+      "L": 9,
+      "initial_surplus": 8,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 1,
+      "states": [
+        {
+          "steps": 0,
+          "order": 81,
+          "targets": 3,
+          "surplus": 8,
+          "minimum_holes": 1
+        },
+        {
+          "steps": 1,
+          "order": 243,
+          "targets": 4,
+          "surplus": 6,
+          "minimum_holes": 3
+        }
+      ]
+    },
+    {
+      "L": 10,
+      "initial_surplus": 9,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 2,
+      "states": [
+        {
+          "steps": 0,
+          "order": 90,
+          "targets": 3,
+          "surplus": 9,
+          "minimum_holes": 1
+        },
+        {
+          "steps": 1,
+          "order": 270,
+          "targets": 4,
+          "surplus": 7,
+          "minimum_holes": 3
+        },
+        {
+          "steps": 2,
+          "order": 810,
+          "targets": 5,
+          "surplus": 1,
+          "minimum_holes": 9
+        }
+      ]
+    },
+    {
+      "L": 27,
+      "initial_surplus": 26,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 2,
+      "states": [
+        {
+          "steps": 0,
+          "order": 243,
+          "targets": 3,
+          "surplus": 26,
+          "minimum_holes": 1
+        },
+        {
+          "steps": 1,
+          "order": 729,
+          "targets": 4,
+          "surplus": 24,
+          "minimum_holes": 3
+        },
+        {
+          "steps": 2,
+          "order": 2187,
+          "targets": 5,
+          "surplus": 18,
+          "minimum_holes": 9
+        }
+      ]
+    },
+    {
+      "L": 28,
+      "initial_surplus": 27,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 3,
+      "states": [
+        {
+          "steps": 0,
+          "order": 252,
+          "targets": 3,
+          "surplus": 27,
+          "minimum_holes": 1
+        },
+        {
+          "steps": 1,
+          "order": 756,
+          "targets": 4,
+          "surplus": 25,
+          "minimum_holes": 3
+        },
+        {
+          "steps": 2,
+          "order": 2268,
+          "targets": 5,
+          "surplus": 19,
+          "minimum_holes": 9
+        },
+        {
+          "steps": 3,
+          "order": 6804,
+          "targets": 6,
+          "surplus": 1,
+          "minimum_holes": 27
+        }
+      ]
+    },
+    {
+      "L": 82,
+      "initial_surplus": 81,
+      "initial_minimum_holes": 1,
+      "maximum_genuine_steps": 4,
+      "states": [
+        {
+          "steps": 0,
+          "order": 738,
+          "targets": 3,
+          "surplus": 81,
+          "minimum_holes": 1
+        },
+        {
+          "steps": 1,
+          "order": 2214,
+          "targets": 4,
+          "surplus": 79,
+          "minimum_holes": 3
+        },
+        {
+          "steps": 2,
+          "order": 6642,
+          "targets": 5,
+          "surplus": 73,
+          "minimum_holes": 9
+        },
+        {
+          "steps": 3,
+          "order": 19926,
+          "targets": 6,
+          "surplus": 55,
+          "minimum_holes": 27
+        },
+        {
+          "steps": 4,
+          "order": 59778,
+          "targets": 7,
+          "surplus": 1,
+          "minimum_holes": 81
+        }
+      ]
+    }
+  ],
+  "scope": "Literal attaining chains; general barrier is analytic."
+}

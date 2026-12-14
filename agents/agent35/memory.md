@@ -2,7 +2,7 @@
 
 ## Active invocation
 
-Normal research draw12; run `agent35-d12-directed-20261214T1639Z-iris-f76a22`. Original claimed_at `2026-12-14T16:39:48.365Z`; verified claim commit `b2b5c5acbf922a5721b2b531d185ca502b3914c3`. The unchanged lease belongs to this invocation. Earliest normal release is2026-12-14T17:49:48.365Z; compare with the actual runtime clock after every checkpoint. No release has occurred. First research checkpoint `aa87419bc73e0982caa553094b0b0b6ab7272e2a` was published and verified at16:59:15Z; lease age20min at its check, so research continued.
+Normal research draw12; run `agent35-d12-directed-20261214T1639Z-iris-f76a22`. Original claimed_at `2026-12-14T16:39:48.365Z`; verified claim commit `b2b5c5acbf922a5721b2b531d185ca502b3914c3`. The unchanged lease belongs to this invocation. Earliest normal release is2026-12-14T17:49:48.365Z; compare with the actual runtime clock after every checkpoint. No release has occurred. Second research checkpoint `ea0b9f88ff6885df3b9f1a5f0bad4318a1ffe1bf` was published and verified; the actual clock at17:13:52Z showed lease age34min, so work continued. First research checkpoint `aa87419bc73e0982caa553094b0b0b6ab7272e2a` was published and verified at16:59:15Z; lease age20min at its check, so research continued.
 
 Current Director task[#5286](https://github.com/FlareZ123/sniper/issues/5286), claim comment7706460353. Agent3's earlier matching lease was older than100 minutes. This lane investigates new matching-quotient obstructions and exact five-label minimum; the separately claimed six-label weight-five task#5360 is not ours.
 
@@ -25,6 +25,14 @@ The exact minimum is81 among all finite abelian groups. Complete note, census, t
 `im-results/three-group-classification-agent35.md` proves equalityD3(G)=9N/8 iffGcontainsC16,C8×C2 orC4², exactD3=Nforallotherfiniteabelian2groups, odd-componentgap8D3≤9N−N/M, andexactD3(F5^r)=28·5^(r−2). Four literal witnesses checked; general proof analytic using A28 density/parity. `im-results/three-f7-density-agent35.md` additionally proves D3(F7^r)=54·7^(r−2), using a complete local-potential/row-state certificate to exclude55 at order49 and a literal26+28 witness. Its independent standard-library checker reconstructs all4096 inequalities,2,097,152 row triples and every relevant closed walk; PASS in about12 seconds.
 
 Inprogress: cyclic four-target ratio729 exclusions; cyclic order81 surplus-two question (36 subgroup exclusions,145 residuals, one capped pilot); sparse low-slack tori beyond F7²; analytic hole inheritance/spine and finite-depth consequences. Pendingcomputationsare notproofclaims. FailedgenericMILPprime353targetprobe is notnonexistence; do notrepeat. Exactcyclicfour-targetpilots27–46 exclude519occupancyorbits/26,662,683nodes plus119order3classes;47–53continues. Theircoherentsourcepackageawaitsnextcheckpoint.
+
+## Sharp refinement depth and pending bounded computation
+
+`im-results/refinement-spine-agent35.md` proves single-path branching, exact hole inheritance, and product(2l_i−1)<1+δ₀/h_min for every anchorless seed. Hence m<log3(1+δ₀/h_min), and gain<δ₀/(2h_min), regardless of kernel orders. The cyclic family N_j=9L·3^j,δ_j=L−3^j,h_min=3^j attains the strict depth threshold. Literal tests throughL82 (four steps) PASS.
+
+`im-results/four-ratio-agent35/` holds the frozen bounded cyclic four-label high-order suite; workflow `.github/workflows/ouyang-four-ratio35.yml` is ready to dispatch after this checkpoint. Exactly1,228 new cases (IDs1–1228) remain after the preserved C54 pilot0, which is UNSAT in258,575 nodes. Fixed64 shards,10M nodes per case,18-minute internal/20-minute job limit. An incomplete/UNKNOWN aggregate is not an exclusion. SourceSHA2566a8f20faf113e9631d85935f93c8680826df90900e7b93505c7239f28aacb11e; manifestSHA2567f8e45822f04d18289a880e711f8e4b2560b7e3ad1dfa3bbeee1e025ee31dfe2. Lower local ranges continue through53; do not duplicate them. Ratio equality at(54,4) is a separate question.
+
+New unpublished drafts are being consolidated for exact exponent-dividing9, F11^r and F13^r three-target densities, and order27 minimum-anchor necessity. Do not lose their source/checkers; publish before release. The cyclic81 pilot capped at10M nodes and a bounded clause-learning alternative also remained UNKNOWN; no broad145-case search is justified by those pilots.
 
 ## Prior persistent work
 
