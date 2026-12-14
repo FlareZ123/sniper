@@ -31,4 +31,22 @@ SUMMARY start=36611 last=42004 previous_prime=14999621519 last_test_prime=199995
 
 The five disjoint completed-block intervals cover exactly **18,360 new n values**, 23645 through 42004 inclusive, with **33,804 effective-order candidate columns, only nine induced arcs and zero cycle blocks**. Sum of `primes_seen` is 602,732,207; the first four incomplete tails total 56,680 re-enumerated primes, so the exact number of distinct primes consumed between anchors in completed and final partial blocks is 602,675,527. The final 17,707 tail primes are not a complete block and are excluded from the determinant assertion. The final indexed complete prime is **19999581743**. Since the previous complete census reached 23644, the *combined finite verified-by-algorithm range* is **3≤n≤42004**.
 
+## Exact off-diagonal edge census (stronger structural check)
+
+A second locally compiled instrumented copy of the scanner printed every effective-order off-diagonal arc during the same five anchored ranges. The scanner counted exactly nine arcs, and the nine printed arcs are all in **different blocks**:
+
+| Block | Row/source prime | Column/target prime | Effective target order h | Direction in increasing-prime index |
+|---:|---:|---:|---:|---|
+|25818|7215327673|7214889001|4218|backward|
+|25833|7223711617|7223956609|15312|forward|
+|26273|7484399569|7484047069|188|backward|
+|28744|9036009817|9036489073|456|forward|
+|29485|9531591763|9531178681|137694|backward|
+|33623|12550311299|12550478467|1306|forward|
+|36913|15259948001|15260611477|663476|forward|
+|37370|15658504681|15658317767|14378|backward|
+|38945|17071864993|17072111071|2646|forward|
+
+The nine-edge list was emitted by iterating all pairs among the retained active vertices and checking `(rowprime-1)%target_h == 0`; it matches the five independent aggregate arc counts 0+3+2+1+3=9. Thus in every new block the off-diagonal graph is in fact **empty or consists of a single arc**. Hence its literal matrix is either I or I plus a single off-diagonal matrix unit, with determinant exactly one. This is a more specific finite statement than the reported Kahn acyclicity alone. No monotone-index theorem holds for this range: both forward and backward arcs occur.
+
 A block with arcs is not necessarily the identity; its determinant is still 1 because all computed directed graphs are acyclic. This result is author-level computational evidence; independent reproduction, statement correspondence and novelty review are still outstanding. It does not settle the conjecture for all n and changes no internally verified original-solution count.
