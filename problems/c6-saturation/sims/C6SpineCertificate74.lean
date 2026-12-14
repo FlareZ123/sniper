@@ -47,6 +47,28 @@ theorem covers_sound (G : List (List Nat)) (label : List Nat) (C options : List 
     simp [hn] at hh
     exact ih v (v::seen) (addFeature label v fs) hh hp
 
+-- Meet-in-the-middle exact five-path checker: two steps from each endpoint,
+-- then one middle edge. This avoids traversing huge irrelevant hub branches.
+def Simple (G : List (List Nat)) : Prop :=
+  ∀ u, u < G.length → ∀ v, v ∈ neighbors G u →
+    v < G.length ∧ v ≠ u ∧ u ∈ neighbors G v
+
+def simpleCheck (G : List (List Nat)) : Bool :=
+  (List.range G.length).all fun u => (neighbors G u).all fun v =>
+    decide (v < G.length ∧ v ≠ u) && (neighbors G v).contains u
+
+theorem simpleCheck_iff (G : List (List Nat)) : simpleCheck G = true ↔ Simple G := by
+  simp [simpleCheck, Simple, List.all_eq_true, Bool.and_eq_true, and_assoc]
+
+def coverFive (G : List (List Nat)) (label : List Nat) (C options : List (List Nat))
+    (u v : Nat) : Bool :=
+  (neighbors G u).all fun a => (neighbors G a).all fun b =>
+  (neighbors G v).all fun d => (neighbors G d).all fun c =>
+    if c ∈ neighbors G b ∧ [u,a,b,c,d,v].Nodup then
+      let fs := [u,a,b,c,d,v].foldl (fun fs w => addFeature label w fs) []
+      conflicting C fs || hasOption options fs
+    else true
+
 structure PathCase where
   G : List (List Nat)
   label : List Nat
@@ -56,21 +78,41 @@ structure PathCase where
   options : List (List Nat)
 
 def checkCase (c : PathCase) : Bool :=
-  decide (c.u < c.G.length ∧ c.v < c.G.length ∧ c.u ≠ c.v) &&
+  simpleCheck c.G && decide (c.u < c.G.length ∧ c.v < c.G.length ∧ c.u ≠ c.v) &&
   !(neighbors c.G c.u).contains c.v &&
-  covers c.G c.label c.conflict c.options c.v 5 c.u [c.u] (addFeature c.label c.u [])
+  coverFive c.G c.label c.conflict c.options c.u c.v
 
-theorem checkCase_sound (c : PathCase) (h : checkCase c = true) (fs : List Nat)
-    (hp : PathFeatures c.G c.label c.v 5 c.u [c.u] (addFeature c.label c.u []) fs)
-    (hc : conflicting c.conflict fs = false) :
-    ∃ o ∈ c.options, ∀ f ∈ o, f ∈ fs := by
-  have hh : covers c.G c.label c.conflict c.options c.v 5 c.u [c.u]
-      (addFeature c.label c.u []) = true := by
-    simp only [checkCase, Bool.and_eq_true] at h
-    exact h.2
-  have hs := covers_sound c.G c.label c.conflict c.options c.v 5 c.u [c.u]
-    (addFeature c.label c.u []) fs hh hp hc
-  simpa [hasOption, List.any_eq_true, List.all_eq_true] using hs
+theorem checkCase_sound (g : PathCase) (h : checkCase g = true) (fs : List Nat)
+    (hp : PathFeatures g.G g.label g.v 5 g.u [g.u] (addFeature g.label g.u []) fs)
+    (hc : conflicting g.conflict fs = false) :
+    ∃ o ∈ g.options, ∀ f ∈ o, f ∈ fs := by
+  have hh : Simple g.G ∧ g.u < g.G.length ∧ g.v < g.G.length ∧ g.u ≠ g.v ∧
+      g.v ∉ neighbors g.G g.u ∧ coverFive g.G g.label g.conflict g.options g.u g.v = true := by
+    simpa [checkCase, simpleCheck_iff, Bool.and_eq_true, and_assoc] using h
+  obtain ⟨hs,hu,hv,_,_,hh⟩ := hh
+  obtain ⟨a,ha,han,hp⟩ := hp
+  obtain ⟨b,hb,hbn,hp⟩ := hp
+  obtain ⟨c,hc',hcn,hp⟩ := hp
+  obtain ⟨d,hd,hdn,hp⟩ := hp
+  obtain ⟨v,hv',hvn,hp⟩ := hp
+  obtain ⟨rfl,rfl⟩ := hp
+  have hla := (hs g.u hu a ha).1
+  have hlb := (hs a hla b hb).1
+  have hlc := (hs b hlb c hc').1
+  have hld := (hs c hlc d hd).1
+  have hrev1 := (hs d hld g.v hv').2.2
+  have hrev2 := (hs c hlc d hd).2.2
+  have hn : [g.u,a,b,c,d,g.v].Nodup := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at han hbn hcn hdn hvn
+    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
+      List.nodup_nil, and_true]
+    grind
+  simp only [coverFive, List.all_eq_true] at hh
+  have hopt := hh a ha b hb d hrev1 c hrev2
+  have hcond : c ∈ neighbors g.G b ∧ [g.u,a,b,c,d,g.v].Nodup := ⟨hc',hn⟩
+  simp only [hcond] at hopt
+  simp only [List.foldl_cons,List.foldl_nil,hc,Bool.false_or] at hopt
+  simpa [hasOption, List.any_eq_true, List.all_eq_true] using hopt
 
 theorem missing_of_checked_empty (c : PathCase) (h : checkCase c = true)
     (ho : c.options = []) : ¬ ∃ fs,
@@ -112,6 +154,7 @@ theorem upgrade_arithmetic (rank a b f leaves free double upgrades inc d : Int)
     (hBound : 0 ≤ 2*a-b-f-free-double) : 0 ≤ d := by omega
 
 #print axioms covers_sound
+#print axioms simpleCheck_iff
 #print axioms checkCase_sound
 #print axioms missing_of_checked_empty
 #print axioms checkBound_sound
