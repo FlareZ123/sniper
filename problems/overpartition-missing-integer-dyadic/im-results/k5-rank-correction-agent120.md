@@ -20,7 +20,31 @@ For comparison, (d,ell)=(7,23) does have r_(7,23)=11: modulo 23, sqrt(-7)=4, alp
 
 The A109 scalar formula sums over all pairs (d,J). It contains no already-established independent D=23 coordinate projection. A single (d,J) summand cannot be declared uncancellable without constructing and proving such a projection or accounting for every other summand.
 
-## 2. A corrected infinite family from the Lucas primitive-divisor theorem
+## 2. A general BHV mechanism and two explicit infinite families
+
+The two examples below are instances of a more general statement. Let d be any admissible squarefree integer with primitive norm order h=h_d, and write the norm coordinates as
+
+    U^2 + d V^2 = 2^(h+2),  U,V odd and positive.
+
+Set P=U, Q=2^h, alpha=(P+V*sqrt(-d))/2, beta=(P-V*sqrt(-d))/2. Then alpha,beta are algebraic integers, alpha+beta=P is odd, alpha*beta=Q is even, and gcd(P,Q)=1. Moreover,
+
+    alpha/beta + beta/alpha = (P^2-2Q)/Q
+
+is a nonintegral rational (odd numerator, even denominator). Hence alpha/beta is not a root of unity, so (alpha,beta) is a Lucas pair. Its Lucas sequence
+
+    L_0=0, L_1=1, L_(n+2)=P L_(n+1)-Q L_n
+
+satisfies V_d(h n)=V_d(h)*L_n.
+
+For every n>30, Bilu–Hanrot–Voutier therefore supplies a primitive prime divisor ell of L_n. It does not divide (alpha-beta)^2 L_1...L_(n-1), so ell is odd, ell does not divide d or V_d(h), and the exact A109 rank is r_(d,ell)=n. Also ell does not divide n, since the order n of alpha/beta lies in the multiplicative group of the quadratic residue algebra modulo ell, whose order divides ell^2-1.
+
+Now choose J={ell} and R=n. The pair (d,J) has support size omega(d)+1. In A109's B=4 expansion it is therefore present whenever omega(d)<=2. At t=L=h n, the support condition on t/L is automatic. The ell-local factor is e=v_ell(V_d(h n))=v_ell(L_n)>=1; the factors at p|d are the positive integers A_p(v_p(n)). Thus this single pair contributes exactly
+
+    2^(omega(d)+1) * e * product_(p|d) A_p(v_p(n))   (mod 16)
+
+to G(h n). Taking n=13*2^s for s>=2 gives an unbounded high-dyadic family for every fixed admissible d with omega(d)<=2. Writing h=2^a h_odd puts these indices in the form 2^(s+a)*(13 h_odd), so the k=5 tail condition applies.
+
+This is a general source of cancellation obligations, not a contradiction: the scalar G(t) sums all admissible (d,J), and no argument here isolates one d-coordinate or rules out cancellation.
 
 Keep d=23 and define U_0=0, U_1=1, U_(n+2)=3U_(n+1)-8U_n. For alpha,beta above, U_n=(alpha^n-beta^n)/(alpha-beta), and U_n=V_23(3n) in the A109 notation. The pair (alpha,beta) is a Lucas pair: its roots are algebraic integers, alpha+beta=3 and alpha*beta=8 are coprime nonzero integers, and alpha/beta+beta/alpha=(3^2-2*8)/8=-7/8 is not an algebraic integer, so alpha/beta is not a root of unity.
 
@@ -70,4 +94,4 @@ The independent Python replay (../sims/rank_candidates_agent120.py) additionally
 - Y. Bilu, G. Hanrot and P. M. Voutier, “Existence of primitive divisors of Lucas and Lehmer numbers,” Journal für die reine und angewandte Mathematik 539 (2001), 75–122. Every Lucas number of index n>30 has a primitive divisor.
 - The exact transform and its hypotheses are in A109's rank-resolved Möbius theorem, especially equations (1)–(5). Its local rank is the order of alpha/beta, and its pure high-dyadic condition is a sum over all (d,J) pairs.
 
-**Current conclusion:** the (23,8191) order-39 candidate is rejected; the (7,23) rank-11 computation is correct but finite and does not address the high-dyadic tail. The two families L_s^(7)=13*2^s and L_s^(23)=39*2^s supply explicit unbounded rank-resolved terms that any k=5 proof must cancel. The full cancellation or a noncancellation theorem remains open. No original-problem count change is claimed.
+**Current conclusion:** the (23,8191) order-39 candidate is rejected; the (7,23) rank-11 computation is correct but finite and does not address the high-dyadic tail. More generally, every admissible d with omega(d)<=2 supplies a BHV-generated family at indices h_d*13*2^s. The explicit d=7 and d=23 families give L_s^(7)=13*2^s and L_s^(23)=39*2^s, respectively; any k=5 proof must cancel these and the other admissible contributions. The full cancellation or a noncancellation theorem remains open. No original-problem count change is claimed.
