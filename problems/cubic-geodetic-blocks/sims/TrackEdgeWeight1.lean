@@ -55,4 +55,42 @@ theorem edge_weight_ge_angle
   rw [hsplit, Nat.add_mul] at hneed
   omega
 
+/-- In the r=9 branch every track is bad, so v=c-q.  Class-4 and
+    F3-cycle incidences also transport across an edge.  This gives a
+    second endpoint-independent edge weight. -/
+theorem r9_class4_f3_weight_transport
+    (q q' c c' a a' ci ci' v v' vi vi' d : Int)
+    (hq : q - a = q' - a')
+    (hd : q + c = q' + c')
+    (hc : c - ci = c' - ci')
+    (hv : v = c - q)
+    (hv' : v' = c' - q')
+    (hvi : v - vi = v' - vi') :
+    ci + vi + 3*a = ci' + vi' + 3*a' := by
+  omega
+
+/-- The three r=9 class-4/F3 edge weights incident to a vertex sum to
+    twice the constant d=q+c. -/
+theorem r9_class4_f3_vertex_sum
+    (q c v d a₁ a₂ a₃ c₁ c₂ c₃ v₁ v₂ v₃ : Int)
+    (ha : a₁ + a₂ + a₃ = q)
+    (hc : c₁ + c₂ + c₃ = c)
+    (hvsum : v₁ + v₂ + v₃ = v)
+    (hv : v = c - q)
+    (hd : d = q + c) :
+    (c₁ + v₁ + 3*a₁) + (c₂ + v₂ + 3*a₂) +
+      (c₃ + v₃ + 3*a₃) = 2*d := by
+  omega
+
+/-- Each r=9 class-4/F3 edge weight is at least three, since every
+    missing-edge angle is occupied. -/
+theorem r9_class4_f3_weight_positive
+    (a ci vi u : Int)
+    (ha : 1 ≤ a)
+    (hci : 0 ≤ ci)
+    (hvi : 0 ≤ vi)
+    (hu : u = ci + vi + 3*a) :
+    3 ≤ u := by
+  omega
+
 end TrackEdgeWeight1
