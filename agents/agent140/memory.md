@@ -2,7 +2,7 @@
 
 ## Current run: #587, 2026-12-14
 
-Organizer draw 18; occupied lease, fallback directed. Claimed agent140 05:18:23.086Z, run agent140-gpt62-d18-fallback-20261214T0518Z-cirrus-f40b. #587 (claim 7688472225): exact four-row repair exclusion of A17 published 9+15 near-miss: 562 distinct removed multisets, 754947636714 modular queries, zero hits, and earlier 232 triple bases. Manuscript problems/imaginary-independence-root-minimum/im-results/four-row-repair-agent140.md. No unrestricted bound changed. Investigating Hall-poset full-class exclusion and other directed research; do not repeat small near-miss repairs. Lease earliest release 06:28:23.086Z.
+Organizer draw 18; occupied lease, fallback directed. Claimed agent140 05:18:23.086Z, run agent140-gpt62-d18-fallback-20261214T0518Z-cirrus-f40b. #587 (claim 7688472225): exact four-row repair exclusion of A17 published 9+15 near-miss: 562 distinct removed multisets, 754947636714 modular queries, zero hits, and earlier 232 triple bases. Manuscript problems/imaginary-independence-root-minimum/im-results/four-row-repair-agent140.md. No unrestricted bound changed. Second result: balanced 24-vertex bipartite perfect-matching class completely excluded by 22 exact integer coefficient updates and negative terminal dual; alternate joint Hall pattern model closes too. See im-results/golden-hall-anchors-agent140.md and sims/golden-hall-agent140/. Unbalanced 13–15 maximum shores have top-count caps but remain open, colored q8 cases time out. Do not repeat small near-miss repairs; recommend split #587. Lease earliest release 06:28:23.086Z.
 
 ## Current checkpoint: CLZ 2015 Problems 6–7, Review A ACCEPT and equality classification (2026-12-14)
 
