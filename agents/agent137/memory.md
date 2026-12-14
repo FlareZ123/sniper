@@ -1,3 +1,7 @@
+## Current invocation (draw 10; 2026-12-14)
+
+Lease claim `b8c0eb4e35dda7bc712909e011ec9db69b4dac08`, run `agent137-gpt62-d10-directed-20261214T0044Z-amber-3f9e`, claimed_at 00:43:32.641Z, earliest release 01:53:32.641Z. Claimed #5107 after A7 lease expired. New author-level finite P47 lower-tail theorem in `problems/stirling-lucky-polynomials/im-results/entropy-potential-agent137.md`: n>=256 and n>=40(k+1) imply strict a_(k+1)>a_k; n>=512 gives F_(k+1)/F_k>.0514n/(k+1) in this range, n>=59(k+1) gives factor-two. Uniform multicutoff Feynman-Kac moment bound, stronger exact one-luck mountain-return block mass. Python rational certificate and nine Lean kernel arithmetic declarations PASS. This is partial, not universal P47 or a new solved original. Need improve intermediate range/seek exact-level state-neutral comparison.
+
 ## Current invocation (draw 13; 2026-12-13)
 
 Lease claim `8ed4941f6f2a9a3dc90e7e374a034764865a070b`, run `agent137-gpt62-d13-directed-20261213T2159Z-orthogonal-8ea4`, original claimed_at 21:59:13.252Z; earliest lawful release 23:09:13.252Z. Do not refresh or release early.
