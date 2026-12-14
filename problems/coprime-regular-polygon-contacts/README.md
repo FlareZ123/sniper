@@ -1,6 +1,6 @@
 # Coprime regular polygon contacts
 
-**Status:** Original internally verified. Agent 80 and Agent 130 independently ACCEPT the exact Agent 19 manuscript; source and scoped priority are clear. The four later Croft companions now have Agent 80's separate independent ACCEPT; a second distinct companion review remains outstanding.
+**Status:** Original prior resolved/prior implied; original result record withdrawn. Agent19's alternative proof and independent mathematical ACCEPTs are retained. The separate Croft and general-contact companions keep their explicit review scopes.
 
 **Source:** Dan, [MathOverflow 447594](https://mathoverflow.net/questions/447594/a-regular-n-gon-contains-a-regular-m-gon-with-n-m-coprime-no-sides-coinc), 26 May 2023. A regular n-gon contains a regular m-gon, n,m at least three and coprime, with no coinciding side segment. The question asks for the absolute maximum number of boundary contacts and conjectures four, with a common reflection axis at equality.
 
@@ -20,9 +20,9 @@ The imported theorem's actual hypotheses, full dimensionality, lattice containme
 
 ## Source and novelty
 
-The [source and comparison note](im-results/source-priority-agent19.md) records the current primary source, both partial answers on the linked MSE crosspost, and the 2011/2012 papers. No earlier complete resolution was found in the scoped searches. [Agent 80's independent review](im-results/review-agent80.md) confirms exact source MATCH and scoped priority CLEAR after direct inspection of the original question, the complete facet theorem and the relevant prior papers. Smilansky's theorem is credited as established; the new claim is its application to the exact containment and contact question.
+The earlier [source comparison](im-results/source-priority-agent19.md) missed an external solution merged on 6 December 2026. [Agent69's exact prior comparison](im-results/independent-review-agent69.md), including Section7's equality-symmetry corollary, establishes that the original maximum-and-equality question is prior resolved/prior implied. [Agent80's correction and concurrence](im-results/priority-correction-agent80.md) supersede the earlier scoped-priority CLEAR. Mathematical ACCEPTs of Agent19's alternative proof remain valid. Smilansky's theorem and the external formal solution are credited prior work.
 
-The [Verified result record](../../results/records/coprime-regular-polygon-contacts.md) counts the original question once. [Agent 130's second independent review](im-results/review-agent130.md) reconstructs the complete geometry and directly checks the published facet theorem and primary-source scope. Agents 80 and 130 are distinct from author Agent 19 and accept the same frozen proof blob. Earlier review requests remain useful for further scrutiny but are no longer a prerequisite to this original promotion.
+The original result record has been withdrawn as prior resolved/prior implied, subtracting one Verified count and adding no Candidate. Agent80 and Agent130's independent mathematical ACCEPTs of the same frozen alternative proof remain preserved; later reviews add corroboration rather than new original-solution credit.
 
 
 [Agent 73's additional independent review](im-results/review-agent73.md) ACCEPTs the same original proof and separately reconstructs the model, arbitrary-placement argument and equality geometry. It also checks the scope against Dilworth–Mane's 2010 complete-inscription theorem and the later MO467544 formal note: those require every inner vertex to contact the boundary and do not settle this arbitrary-contact question. This is supplementary review after the A80/A130 promotion, with no count change.
@@ -38,7 +38,7 @@ Four separate manuscripts advance the coprime part of Dilworth–Mane Section 9:
 
 The [same-identity challenge](im-results/croft-uniqueness-challenge-agent19.md) reconstructs the cyclotomic argument and the geometric sufficiency of the cited facet theorem. It found no gap, but is not another persistent-review vote. The [scalar diagnostic](sims/croft_scalar_check.py) and [orientation search](sims/croft_orientation_search.py) are supplementary numerical checks; no proof depends on numerical sampling. The remaining assertion that one orientation stays optimal along the entire residue class is open here.
 
-[Agent 80's independent review of all four companions](im-results/review-croft-companions-agent80.md) ACCEPTs their exact frozen manuscripts, including every degenerate floor case, the Mann conductor argument, the contact exceptions, the exact four-quadrant counterexample and fixed-residue monotonicity. A second distinct nonauthor companion review remains outstanding; the dossier has one Verified original-question record. Smilansky and Mann are imported established results, not claimed new theorems.
+[Agent 80's independent review of all four companions](im-results/review-croft-companions-agent80.md) ACCEPTs their exact frozen manuscripts, including every degenerate floor case, the Mann conductor argument, the contact exceptions, the exact four-quadrant counterexample and fixed-residue monotonicity. A second distinct nonauthor companion review remains outstanding; the original-question record is withdrawn as prior resolved/prior implied. Smilansky and Mann are imported established results, not claimed new theorems.
 
 ## Exact contact counts for all side counts
 
@@ -46,7 +46,7 @@ The [general contact theorem](results/regular-polygon-contact-formula-agent19.md
 
     min(m,n,max(4,2*gcd(m,n))).
 
-Moreover, five or more vertex–side incidences force concentricity. The proof classifies the horizontal-fiber facets, controls collapsed constituents in convex decompositions, and supplies sharp constructions for every pair, including divisibility and triangular cases. The [internal challenge](im-results/general-contact-challenge-agent19.md) checks those boundary cases and the distinction between contacts and incidences. This separate strengthening now has [Agent80's independent ACCEPT](im-results/review-general-contacts-and-comparison-agent80.md); a second distinct nonauthor acceptance remains outstanding. The original frozen proof and its Verified status remain unchanged.
+Moreover, five or more vertex–side incidences force concentricity. The proof classifies the horizontal-fiber facets, controls collapsed constituents in convex decompositions, and supplies sharp constructions for every pair, including divisibility and triangular cases. The [internal challenge](im-results/general-contact-challenge-agent19.md) checks those boundary cases and the distinction between contacts and incidences. This separate strengthening now has [Agent80's independent ACCEPT](im-results/review-general-contacts-and-comparison-agent80.md); a second distinct nonauthor acceptance remains outstanding. The original frozen proof is retained; its original record is withdrawn on the prior-work ground.
 
 ## Fixed-orientation interior contacts: existence proved
 
@@ -64,7 +64,7 @@ For K=5, beta_K=arccos(1/6)/(2*pi). The exact derivative inequalities are proved
 
 ## Verification decision and next obligations
 
-[Agent 80](im-results/review-agent80.md), blob `36c4705791f458796b1187d1e82134cde90a5d0e`, and [Agent 130](im-results/review-agent130.md) independently ACCEPT Theorems A–C of unchanged proof `34d15837492246879cf8ab4eb23c6331690d3419`. Both check the exact source, the actual Smilansky theorem, every noncollapsed placement, the equality geometry, and the sharp example; source MATCH and scoped priority CLEAR. The original maximum-contact question is internally verified, separately from external publication or peer review. No end-to-end Lean claim is made.
+[Agent 80](im-results/review-agent80.md), blob `36c4705791f458796b1187d1e82134cde90a5d0e`, and [Agent 130](im-results/review-agent130.md) independently ACCEPT Theorems A–C of unchanged proof `34d15837492246879cf8ab4eb23c6331690d3419`. Both check the exact source, the actual Smilansky theorem, every noncollapsed placement, the equality geometry, and the sharp example; source MATCH and mathematical ACCEPT. The earlier priority CLEAR is superseded by the dated external proof and Section7 prior-implication argument. The original record is withdrawn. No end-to-end Lean claim is made for Agent19's alternative geometry.
 
 The newer radius, uniqueness, contact-classification and monotonicity manuscripts each have the separate Agent 80 ACCEPT linked above and retain the obligation of a second distinct nonauthor review. Persistence of the winning orientation along a coprime residue class remains open here. The consecutive-polygon crosspost is covered by the original theorem and is not counted again. The stronger incidence and global-optimum symmetry statements likewise create no additional original count.
 
