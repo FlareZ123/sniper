@@ -81,6 +81,25 @@ is disconnected. This follows from the source's disconnected \((321,321\oplus321
 **Remaining frontier.** A counterexample to Q9.1, if one exists, must have both extreme indecomposable blocks of its upper permutation of length at least three. In particular all \((2,9)\) and \((9,2)\) two-block top families at length eleven are covered analytically, irrespective of any census.
 
 
+## Sharp universal connectivity threshold
+
+**Analytic theorem (Agent 131; independent review and novelty status pending).** For *all* permutations \(\sigma<\tau\) of lengths \(m,n\) with rank \(n-m\ge3\), if
+\[
+n\ge 2m+1,
+\]
+then the open interval \((\sigma,\tau)\) is connected. Equivalently, a disconnected interval of rank at least three has **\(n\le2m\)**. This bound is sharp for every \(m\ge3\): for any indecomposable permutation \(\pi\) of length \(m\), the interval \((\pi,\pi\oplus\pi)\) is disconnected and has \(n=2m\). No decomposability assumption is needed for the connectivity theorem.
+
+**Proof of connectivity.** Let an *occurrence* of \(\sigma\) in \(\tau\) be a size-\(m\) subset \(E\) of the \(n\) positions. Associate to \(E\) the set \(A_E\) of all atom *patterns* \(a\), of length \(m+1\), that have an occurrence in \(\tau\) containing \(E\). Every atom of \([\sigma,\tau]\) belongs to some \(A_E\). Each \(A_E\) is nonempty because \(n>m\).
+
+First, every pair of atoms \(a,a'\in A_E\) is connected in the atom–coatom incidence graph: represent their occurrences by subsets \(E\cup\{x\}\) and \(E\cup\{y\}\). Their union has at most \(m+2\) positions. Since the rank is at least three, \(n\ge m+3\), so some position outside this union can be deleted from \(\tau\), producing a common coatom containing both atoms.
+
+Second, for *any* two occurrences \(E,F\), we have \(|E\cup F|\le2m<n\). Delete a position outside \(E\cup F\), obtaining a coatom \(c\) that contains both occurrences. Because \(n-1\ge m+1\), choose in \(c\) an atom extending \(E\) and an atom extending \(F\). These lie in \(A_E,A_F\) respectively, and share the coatom \(c\). Thus every \(A_E\) lies in one and the same connected component. Every coatom above \(\sigma\) contains an atom (a saturated chain in the interval), so the entire incidence graph is connected. The standard rank-at-least-three atom–coatom criterion proves connectedness. \(\square\)
+
+**Sharpness.** Let \(\pi\) be indecomposable, \(|\pi|=m\ge3\), and \(\tau=\pi\oplus\pi\). Any occurrence of \(\pi\) in \(\tau\) lies inside a single block: an occurrence using both blocks would be decomposable. The only two atoms above \(\pi\) are the distinct patterns \(\pi\oplus1\) and \(1\oplus\pi\), obtained by adding one letter from the other block. Any coatom of \(\tau\) is obtained by deleting a letter from one of its blocks; it has form \(\rho\oplus\pi\) or \(\pi\oplus\rho\) with \(|\rho|=m-1\). A coatom of the first type cannot contain \(\pi\oplus1\): the indecomposable \(\pi\) must appear entirely in the second block, leaving no letter after it. Dually, a coatom of the second type cannot contain \(1\oplus\pi\). Thus the two atoms belong to distinct components and the interval is disconnected. Its rank is \(m\ge3\), and the ratio \(n/m=2\) attains the upper threshold. \(\square\)
+
+**Consequence for the original question.** A counterexample to Q9.1 must satisfy simultaneously \(|\tau|\ge12\), \(m+3\le|\tau|\le2m\), and both extreme indecomposable blocks of \(\tau\) have length at least three. In particular any length-twelve counterexample must have lower length **at least six**; checking lower patterns of lengths two through five is unnecessary. The universal theorem is a separate partial result, not a resolution of Q9.1.
+
+
 ## Exact finite theorem: every decomposable upper permutation of length at most eleven
 
 **Computational theorem (author-level exhaustive, independent audit pending).** The original diminution question has an affirmative answer for **every decomposable upper permutation of length at most eleven**, with every decomposable lower permutation and every rank difference at least three. The source paper reported the full test through length ten; the new increment is exhaustive length eleven.
