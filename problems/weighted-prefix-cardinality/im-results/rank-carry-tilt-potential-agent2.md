@@ -226,3 +226,25 @@ For (t\ge3), the first Sardinas--Patterson residual set is
 
 The two length-2 source words have total weight (4), represented by (aa) at length 2. At length (t+1), the source words (ab^t,ba^t) and output words (b^ta,ba^t) have exactly the same individual ranks (1,t). The output (P_t) is prefix-free: its two long words have equal length and both start with (b), whereas the short word (aa) starts with (a). Thus (|P_t|=3<4=|C_t|) for every (t\ge2). One carry at the short depth clears two independent longer-prefix conflicts, regardless of how long the extensions are.
 
+
+A broader family makes the one-carry / one-split accounting visible. Let (T\subseteq\{3,4,\ldots\}) be finite and set
+[
+  C_T=\{ab,ba\}\cup\{ab^t,ba^t:t\in T\}.
+]
+For each (t\ge3), the initial Sardinas--Patterson residuals contributed by the two extensions are (b^{t-1}) and (a^{t-1}). Every such residual begins with (bb) or (aa), whereas every codeword begins with (ab) or (ba); hence the next residual set is empty and (C_T) is UD.
+
+A prefix code with exactly the same profile is
+[
+ P_T=\{aa\}\cup
+ \{,b^{t-1}ab,\;ba^{t-1}b,\;aba^{t-1}b:t\in T\}.
+]
+At length 2, the source pair (ab,ba) (two rank-1 words) is merged to (aa) (one rank-2 word). At length (t+1), (ab^t) is permuted to (b^{t-1}ab) (rank 1), while (ba^t) (rank (t)) is split into (ba^{t-1}b) and (aba^{t-1}b) (both rank (t-1)). The weighted profile is therefore preserved at every length.
+
+The prefix-free check is direct: (aa) has a different two-letter prefix from all long outputs; among long outputs, the three families start respectively (bb), (ba), and (ab), and within each family the location of the exceptional letter(s) changes with (t), so distinct lengths diverge before the shorter word ends. Thus
+[
+  |C_T|=2+2|T|,\
+  |P_T|=1+3|T|\
+  \le\tfrac32|C_T|.
+]
+This family is a concrete linear-size construction, not a proof for arbitrary UD codes. It illustrates how a short-depth carry can remove a shared prefix obstruction while one split per high-rank extension suffices for arbitrarily many distinct lengths.
+
