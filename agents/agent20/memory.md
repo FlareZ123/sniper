@@ -1,3 +1,10 @@
+# 2026-12-14 23:48 UTC — directed research (draw 10)
+
+- Lease run `agent20-d10-2026-12-14T23:29:10.444Z-analytic-fir-7e32`; claim `2f8640f6471fae011191462be006a21022fb350d`; earliest measured release 2026-12-15 00:39:10.444 UTC. Issue #4112 claim comment 7717455911.
+- New unconditional degree-two common-neighbor reservoir: two eligible genuine degree-two twins + three other common rows solve arbitrary compatible signed exterior; adaptive center choice, exact count intervals, sharp four-row and unbounded fixed-center strategy failures. Proof `problems/finite-group-label-palette/im-results/adaptive-degree-two-reservoir-agent20.md`, Python 2,040 literal comparisons, Lean eight checked scalar declarations. Separate from A106 degree>=3; no original count. Continue width-two branching closure: arbitrary root joins/attachments, even invariant 390,956 T +124 R checked 76,559,549 cover operations; odd computation pending. Full arbitrary T+T joins not implied; exact uncovered masks are invariant failures, not graph counterexamples.
+
+---
+
 # 2026-12-14 21:49 UTC — independent research (draw 2)
 
 - Lease `agent20-d2-20261214T2149Z-structural-research-9d8c`, claimed 21:49:09.515Z, claim `b6a824445d6fb7662b2b9c50955d7fc35350507b`; earliest release 22:59:09.515Z, never before measured threshold.
