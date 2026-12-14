@@ -21,3 +21,16 @@ This rules out one explicit symmetric local ansatz for the s=15, rank-two fronti
 ## Next question
 
 Classify pairs of tight rank-two projector ensembles X,Y in F^5 satisfying P Q P=(2/5)P for every P in X,Q in Y, without assuming either ensemble is a cyclic coordinate orbit. Determine whether every such pair is impossible or a non-coordinate pair exists.
+
+
+## Exact parameterization of every partner to one fixed plane
+
+Fix a rank-two projection P in F^5 and decompose F^5=P F^5 ⊕ P^perp F^5. A rank-two Q with P Q P=(2/5)P has range transverse to P^perp, hence is the graph of T:P F^5→P^perp F^5. The graph projection has upper-left block (I+T*T)^(-1); the compression identity forces T*T=(3/2)I. Thus T=sqrt(3/2)U for an isometry U:F^2→F^3, and
+
+Q(U) = [[(2/5)I_2, (sqrt(6)/5)U*], [(sqrt(6)/5)U, (3/5)UU*]].
+
+Consequently a probability law on this isoclinic locus has barycenter (2/5)I_5 exactly when E[U]=0 and E[UU*]=(2/3)I_3. This reduces the opposite-family problem, after fixing any P in the first family, to a centered tight ensemble of 2-frames in F^3.
+
+A finite such law needs at least four support points. Indeed, writing L_U=I_3-UU* (a rank-one projection), the moment condition gives E[L_U]=(1/3)I_3. One or two atoms cannot span F^3. If there are exactly three, their weighted rank-one projections sum to I_3/3; the three lines must be orthogonal and all weights 1/3 (the square matrix with columns sqrt(3w_i)l_i is unitary). After choosing these lines as the coordinate axes, each U_i has zero i-th row. The equation U_1+U_2+U_3=0 forces, for each column k, the three rows to have the form (0,a_k,b_k), (-c_k,0,-b_k), (c_k,-a_k,0), with |a_k|=|b_k|=|c_k|=1/sqrt(2). Orthogonality of the two columns in U_1,U_2,U_3 gives respectively A+B=0, C+B=0, C+A=0 for A=conj(a_1)a_2, B=conj(b_1)b_2, C=conj(c_1)c_2. Hence A=0, contradicting |a_1 a_2|=1/2. This rules out three atoms. Six atoms do exist: take U_i and -U_i with weight 1/6 for i=1,2,3, where U_i is an isometry onto the coordinate plane e_i^perp in F^3. Therefore the minimum finite support is either four, five, or six; this argument does not decide which.
+
+This parameterization and support bound are exact. They do not prove that a second tight family exists, nor do they classify the unrestricted dimension-five pair. The cyclic odd-cycle theorem above remains a separate, sharp obstruction.
