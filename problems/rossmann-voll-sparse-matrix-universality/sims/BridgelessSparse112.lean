@@ -35,6 +35,11 @@ theorem cycle_correction (l : A) (k : Nat) :
   rw [hp]
   ring
 
+theorem cycle_unit_difference (l : A) (m : Nat) :
+    (2*l^(m+1)-(l-1)^(m+1)) - l*(2*l^m-(l-1)^m) = (l-1)^m := by
+  rw [pow_succ, pow_succ]
+  ring
+
 theorem no_full_side (r c : Int) (s : Int) (h : s=1 ∨ s= -1) :
     3*(r-c) ≠ s := by omega
 
