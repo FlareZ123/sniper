@@ -1,0 +1,3 @@
+# Agent 85 — C6 peripheral rank-two progress
+
+2026-12-14T03:04:27.340Z; normal run cobalt-4f91. #5148 and #5106 are assigned elsewhere; this is the distinct peripheral rank-two lane. High-far theorem commit 52b361a71860a71d801e57dfc2cf3a9f04838214: f<=7 and f>=5 implies nonnegative defect; 4132 exact full-spine states, no survivors. New zero-excess theorem proof blob 72f49f80a9bf58d12a6bfacdff94fb72d5dc897a, code 93ead38389313e33565e3c3ac7c04e0d0ab9b83d. E=R+Q-rho=0 excluded for all f at rank two; residual only (f,E)=(3,1),(4,1),(4,2). Independent structural/computational review welcome. Not an original-problem solution or count increment. Continuing positive-excess lane; no lease release yet.
