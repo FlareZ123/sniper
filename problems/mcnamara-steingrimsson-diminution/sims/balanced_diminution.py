@@ -60,13 +60,45 @@ def disconnected(bottom, top, layers=None):
                         todo.append(k)
     return len(visited_atoms) != len(atoms) or len(visited_coatoms) != len(coatoms)
 
+def occurrence_graph_disconnected(masks, full):
+    """Necessary filter: disconnected interval implies disconnected occurrence graph.
+
+    A pair of embeddings with union smaller than the top jointly lies in a
+    coatom. The converse is not assumed; the exact atom/coatom test follows.
+    """
+    if len(masks) < 2:
+        return False
+    seen, todo = {0}, [0]
+    while todo:
+        i = todo.pop()
+        for j, mask in enumerate(masks):
+            if j not in seen and (masks[i] | mask) != full:
+                seen.add(j)
+                todo.append(j)
+    return len(seen) != len(masks)
+
 def counterexample(top):
     n, top_blocks = len(top), blocks(top)
-    for m in range(2,n-2):  # rank gap >= 3, bottom decomposable
-        layers = {k:patterns(top,k) for k in (m,m+1,n-1)}
-        for bottom in layers[m]:
+    full = (1 << n) - 1
+    # The sharp decomposable-endpoint bound forbids disconnection if
+    # n >= 2*m, and the original question assumes rank >= 3.
+    for m in range(max(2, (n + 2) // 2), n - 2):
+        groups = {}
+        for indices in itertools.combinations(range(n), m):
+            bottom = standard(tuple(top[i] for i in indices))
+            mask = sum(1 << i for i in indices)
+            groups.setdefault(bottom, []).append(mask)
+        layers = None
+        for bottom, masks in groups.items():
             bottom_blocks = blocks(bottom)
-            if len(bottom_blocks) < 2 or not disconnected(bottom,top,layers):
+            if (len(bottom_blocks) < 2 or
+                    not occurrence_graph_disconnected(masks, full)):
+                continue
+            if layers is None:
+                layers = {k:patterns(top,k) for k in (m,m+1,n-1)}
+            # This full test is essential: the occurrence graph is only a
+            # one-sided connectivity certificate, not a proven equivalence.
+            if not disconnected(bottom, top, layers):
                 continue
             left = (bottom_blocks[0] == top_blocks[0] and
                     disconnected(direct(bottom_blocks[1:]),
