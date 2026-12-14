@@ -8,13 +8,11 @@ For every Mahonian statistic F, every prime p, and every n >= p, each residue cl
 
 It suffices to prove this for inversions. At n=p, fix a permutation sigma in S_(p-1) and insert the new maximum p in each of the p positions. The inversion count increases by each of 0,1,...,p-1, exactly once, so each residue occurs once for each sigma, hence (p-1)! = p!/p times. For each later size, inserting the new maximum adds one of 0,...,n; convolving a uniform residue distribution with any increment multiset preserves uniformity. Mahonianity transfers the residue counts to F.
 
-For p=7, every candidate must have the following exact residue counts:
-- S7: 720 in each of the seven classes;
-- S8: 5,760 in each class;
-- S9: 51,840 in each class;
-- S10: 518,400 in each class.
+The checker uses:
+- p=7 on S7,S8,S9,S10, requiring respectively 720, 5,760, 51,840, 518,400 occurrences in each residue;
+- p=11 on S11, requiring 3,628,800 occurrences in each residue.
 
-This is a root-of-unity-free combinatorial proof of the cyclotomic divisibility consequence. It is weaker than the complete Mahonian histogram at any of these orders, but is a cheap exact sieve independent of the existing parity/Walsh and variance gates.
+This is a root-of-unity-free combinatorial proof of the cyclotomic divisibility consequence. The residue histograms are weaker than complete Mahonian histograms at these orders, but form a cheap exact sieve independent of the existing parity/Walsh and variance gates.
 
 ## The full 34-dimensional narrow MAK lattice
 
@@ -24,21 +22,28 @@ Use A104's narrow 50-column feature vector: six types each for P,S,T,E,LA,LB,RA,
 
 A104 proves rank 34 and that the S4/S5 unimodular evaluation lattice forces every integer-valued narrow correction to have integer coordinates c_i in this basis. Since F and the MAK core M are integer-valued, a Mahonian candidate H=F-M has such integer coordinates.
 
-The checker evaluates F(pi)=M(pi)+sum_i c_i phi_i(pi) mod 7 on every permutation in S7,S8,S9,S10, where phi_i are the pivot feature columns. It reconstructs the pivots from the raw feature definitions and exact integer row elimination. Compile and run:
+The C++ checker evaluates F(pi)=M(pi)+sum_i c_i phi_i(pi) modulo p on every permutation in the required S_n, reconstructing the pivots from raw features and exact integer row elimination. The Python converter maps the 32-dimensional macro-shell coordinates x to the 34 pivot coordinates c=N*x using the exact matrix N from A7/A14. For a shell candidate printed as 32 integers, run:
 
 ```sh
-g++ -O3 -std=c++17 -Wall -Wextra -Werror sims/prime7_mak_filter32.cpp -o /tmp/prime7_mak_filter32
-/tmp/prime7_mak_filter32 --self-test
+python prime_residue_from_macro_x32.py < candidate_x.txt | ./prime_residue_mak_filter32
 ```
 
-The MAK core (c_i=0) passes all four orders. The valid integral correction c_i=1 for all 34 coordinates is rejected at all four orders. Its residue counts are:
-- S7: 774, 669, 711, 688, 710, 733, 755;
-- S8: 5,834, 5,674, 5,662, 5,791, 5,613, 5,877, 5,869;
-- S9: 51,982, 51,814, 51,342, 52,246, 51,796, 51,798, 51,902;
-- S10: 518,049, 519,372, 517,213, 516,871, 517,478, 520,119, 519,698.
+Build and self-test:
 
-Candidate acceptance requires all four tests and is not evidence of Mahonicity. The self-test takes about 2.15 seconds in the recorded local run.
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra -Werror sims/prime_residue_mak_filter32.cpp -o /tmp/prime_residue_mak_filter32
+/tmp/prime_residue_mak_filter32 --self-test
+```
+
+The MAK core (c=0) passes all five tests. The valid integral correction c_i=1 for all 34 coordinates fails all five. Its residue counts are:
+- S7 mod 7: 774, 669, 711, 688, 710, 733, 755;
+- S8 mod 7: 5,834, 5,674, 5,662, 5,791, 5,613, 5,877, 5,869;
+- S9 mod 7: 51,982, 51,814, 51,342, 52,246, 51,796, 51,798, 51,902;
+- S10 mod 7: 518,049, 519,372, 517,213, 516,871, 517,478, 520,119, 519,698;
+- S11 mod 11: 3,637,873, 3,649,574, 3,649,986, 3,638,165, 3,625,308, 3,617,848, 3,619,634, 3,619,415, 3,618,903, 3,617,221, 3,622,873.
+
+The p=7 tests plus p=11 on S11 take 31.33 seconds in the recorded local run. Passing these tests is necessary but not sufficient for Mahonicity.
 
 ## Scope and next step
 
-This is a new exact prime-7 necessary condition for the entire 34-dimensional class, not a one-sided or catalog-only restriction. It has not yet been integrated into A67's macro-shell recursion, shown to eliminate any previously surviving full-class candidate, or used to improve the current q <= 1728 bound. No complete solution, full-class cutoff, or original-solution count is claimed. Next, apply the sieve to exact residual candidates from the first not-yet-excluded shell and test whether the modular condition can be lifted to a useful lattice constraint before expensive branching.
+This is a new exact prime-residue necessary condition for the entire 34-dimensional class, not a one-sided or catalog-only restriction. It has not yet been integrated into A67's macro-shell recursion, shown to eliminate any previously surviving full-class candidate, or used to improve the current q <= 1728 bound. No complete solution, full-class cutoff, or original-solution count is claimed. Next, apply the converter and residue checker to exact residual candidates from the first not-yet-excluded shell, and determine whether the modular conditions can be lifted to a useful lattice constraint before expensive branching.
