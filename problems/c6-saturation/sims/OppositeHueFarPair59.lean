@@ -81,6 +81,29 @@ theorem no_negative_from_shared_neighbor_budget
     (hfar : f <= 6 + 2 * N) :
     f + 1 <= rho + 3 + EM := by omega
 
+/-- Local uncharged connector inequality. Here `rho` is the cycle-rank
+contribution `k-1+r` when all k ports attach to one already-connected
+marked component; `e` is the connector excess with p=0; and `f` is its
+far-vertex count. -/
+theorem connector_far_bound_paid_by_rank_and_excess
+    (b k r e f rho : Nat)
+    (hb : b <= k)
+    (hrho : rho + 1 = k + r)
+    (he : e + b + 2 = 2 * k + 2 * r)
+    (hfar : f + 2 <= 2 * b + 2 * r) :
+    f <= rho + e + 1 := by omega
+
+/-- In the restricted no-inactive-link case with a base marked triangle
+(rank at least one, marked cost at least three), N single-mark uncharged
+connectors, and total excess three, N<=3 prevents negative defect. -/
+theorem no_negative_single_mark_EJ3
+    (N rho rhoActive f EM : Nat)
+    (hN : N <= 3)
+    (hrho : rho >= 1 + rhoActive)
+    (hfar : f <= rhoActive + 3 + N)
+    (hEM : 3 <= EM) :
+    f + 1 <= rho + 3 + EM := by omega
+
 end OppositeHueFarPair59
 
 #print axioms OppositeHueFarPair59.neighbor_table_symmetric
