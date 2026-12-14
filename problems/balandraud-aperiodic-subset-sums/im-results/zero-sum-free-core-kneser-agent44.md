@@ -63,3 +63,38 @@ For (S={pm1,ldots,pm k}subseteqmathbf Z/pmathbf Z), with (p>k(k+1)+1), one has
 Sigma(S)=[-k(k+1)/2, k(k+1)/2]
 ]
 as a non-wrapping interval, so it is aperiodic and has size (k(k+1)+1=F(2k)), the sharp BGGH value. A zero-sum-free subset can contain at most one element from each antipodal pair, while ({1,ldots,k}) itself is zero-sum-free; hence (alpha_0(S)=k=m/2). Thus the criterion's (m/sqrt2+O(1)) threshold deliberately misses the sharp symmetric examples. It is a useful restriction on nonsymmetric/high-core counterexamples, not a route that can by itself settle the conjecture.
+
+## Minimal-counterexample strengthening
+
+For a lexicographic minimum BGGH counterexample, every proper subset \(T\subsetneq S\) already satisfies BGGH, because \(\Sigma(T)\) is aperiodic by inheritance and \(m\)-minimality applies. Thus the complement term can be bounded by \(F(m-d)\), rather than merely \(m-d+1\):
+\[
+|\Sigma(T)|\ge F(m-d)=\left\lfloor\frac{(m-d+1)^2}{4}\right\rfloor+1.
+\]
+Kneser now gives
+\[
+|\Sigma(S)|\ge
+\left\lfloor\frac{d^2}{2}\right\rfloor+
+\left\lfloor\frac{(m-d+1)^2}{4}\right\rfloor+2.
+\]
+Hence a minimum counterexample is impossible whenever
+\[
+\boxed{\left\lfloor\frac{d^2}{2}\right\rfloor+
+\left\lfloor\frac{(m-d+1)^2}{4}\right\rfloor+1
+\ge \left\lfloor\frac{(m+1)^2}{4}\right\rfloor.}
+\]
+A convenient explicit sufficient threshold is
+\[
+d\ge D(m):=\left\lceil\frac{2(m+1)}{3}\right\rceil+1
+\qquad (m\ge5).
+\]
+Indeed, put \(a=m+1\). The floor bounds \(\lfloor x/2\rfloor\ge x/2-1/2\), \(\lfloor y/4\rfloor\ge y/4-3/4\), and \(\lfloor z/4\rfloor\le z/4\) show that the difference between the left and right sides of the boxed condition is at least
+\[
+\frac{3d^2-2ad-1}{4}.
+\]
+For \(d\ge 2a/3+1\), the numerator is at least \(2a+2>0\) and is increasing in \(d\). Thus the boxed condition holds.
+
+Consequently, for all sufficiently large \(m\) (large enough that \(D(m)\) is beyond the Han–Zhong threshold), a lexicographic minimum counterexample must satisfy
+\[
+\alpha_0(S)\le \left\lceil\frac{2(m+1)}{3}\right\rceil.
+\]
+This improves the universal \(m/\sqrt2+O(1)\) restriction above to a \(2m/3+O(1)\) restriction by using the already-established BGGH bound on the complement. It is specific to the minimal-counterexample setting.
