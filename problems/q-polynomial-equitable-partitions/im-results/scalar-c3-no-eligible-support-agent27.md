@@ -103,7 +103,7 @@ This partial inverse-Fourier coefficient is an integer: it is an algebraic integ
 p^{\,e-k_s+1}\mid\Delta,\qquad
 v_p(\Delta)\ge e-k_s+1.
 \]
-The same \(\Delta\) serves both sheets, so both first-transition indices impose this divisibility. This is stronger than merely knowing \(p\mid\Delta\), and it ties the first change in each sheet's p-axis rank set to the p-adic valuation of the eigenvalue gap.
+The same \(\Delta\) serves both sheets, so both first-transition indices impose this divisibility. This is stronger than merely knowing \(p\mid\Delta\), and it ties the first change in each sheet's p-axis rank set to the p-adic valuation of the eigenvalue gap. In particular, if \(v=v_p(\Delta)\), then each sheet must satisfy \(k_s\ge e-v+1\): its binary p-axis value cannot make its first transition before the last \(v\) order ranks. If \(v_p(\Delta)=1\), then \(k_s=e\) on both sheets, so each diagonal entry is \(A\) at every nonunit p-coordinate and \(B\) only at the primitive endpoint.
 
 Together with the rank-sum lemma, a single matching-orbit pair with unequal p-ranks \(r,s\) gives \(S_s=\\{\\max(r,s)\\}\), so \(k_s=\\max(r,s)\) when that is the only contributing pair. Equal positive p-ranks \(r,r\) give \(S_s=\\{0,1,\\ldots,r\\}\), so \(k_s=r+1\). With multiple first orbits, the actual \(S_s\) is the union of their shell/initial-subgroup contributions and \(k_s\) is computed from its first transition. This is a rank/valuation constraint, not yet an exclusion.
 
