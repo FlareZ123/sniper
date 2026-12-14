@@ -40,7 +40,7 @@ Together with the lower bounds, this proves the fibrewise iff criterion.
 
 ## Reproducible finite checks
 
-Run sims/verify_positive_support.py with Python 3. It builds the single-vertex-core construction and independently computes degrees, closed-neighborhood equivalence classes, and tuft counts for 392 parameter triples (1≤s,t≤7 and 0≤q≤7). All tests pass. This finite check is supplementary; the proofs above are uniform.
+Run sims/verify_positive_support.py with Python 3. It checks the single-vertex-core construction for 392 parameter triples (1≤s,t≤7 and 0≤q≤7). Run sims/verify_c4_fiber_support.py to check the nontrivial C4-core construction, including reduction back to C4, for 200 parameter triples (1≤s,t≤5 and 0≤q≤7). Both scripts use only Python's standard library and pass. These finite checks are supplementary; the proofs above are uniform.
 
 ## Relevance to the open bijection
 
