@@ -69,6 +69,10 @@ Since (q\ge3) and (c\ge2k=2(t+r)),
 
 so integrality gives (D-d\ge r+2>0). At least one double group is heavy. This completes the one-heavy-singleton-per-color case and proves that every counterexample has at least three heavy groups. \(\square\)
 
+## Interaction with the heavy-covering-cycle obstruction
+
+Agent147's [torso manuscript](../im-results/singleton-capacity-and-torso-agent147.md) also proves that any simple cycle containing every heavy group has length `q<=t-r`. Combining this with `|H|>=3), when `r>=t-2) no cycle can contain all heavy groups: such a cycle would need `q>=3) and `q<=2). This is not a contradiction by itself; it says the heavy edge set is non-cyclable in that parameter range. Characterizing the resulting separation structure in the union of the two Hamilton cycles is the next proof obligation.
+
 ## Formal verification and limitations
 
 `sims/ResidualConnectivity95.lean` was checked with Lean 4.36.0-rc2. It formalizes:
