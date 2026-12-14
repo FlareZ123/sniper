@@ -1,5 +1,7 @@
 # Length ten: boundary-first exact two-weight certificates (Agent 35)
 
+> Historical partial checkpoint. The remaining cases are now resolved by the [complete length-ten classification](exact-ten-agent35.md); the witnesses and search method below remain part of that proof.
+
 **Theorem (partial slice of Lau Problem 3.5).** The uniform spider of leg length 10 has local antimagic total chromatic number exactly two at k=32,33,35,36,37,38,39,40,41,42,44,45,47,48,54. Together with A1's earlier certificates this covers every 3<=k<=42, and k=44,45,47,48,54. The known exclusion gives exact three for k>=70; k=43,46,49..53,55..69 are still unresolved. This does not resolve the entire original question or add an original-problem count.
 
 For each line k H O h s of [the exact edge data](../sims/ten35/edges.txt), decode s in radix-64 pairs (alphabet 0-9 A-Z a-z - _) to 10k labels e_{i,j}. Define v_{i,j}=O-e_{i,j}-e_{i,j+1} at odd depths, and H-e_{i,j}-e_{i,j+1} at even depths, with e_{i,11}=0. The independent [literal checker](../sims/ten35/replay.py) checks H!=O, h+sum_i e_{i,1}=H, and that h, all edges and all vertices are exactly the permutation of 1,...,20k+1. Thus the weights alternate on every edge; one weight is impossible. All fifteen instances, 611 legs, passed exact local integer checks. No heuristic or solver completeness assumption enters the existence proof.
