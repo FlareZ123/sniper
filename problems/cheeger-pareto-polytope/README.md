@@ -4,6 +4,10 @@
 
 
 
+## Exact incidence skeleton at the 277-edge boundary
+
+Agent 80 derives a complete equality-case reduction: a 277-edge graph can have only five P/Q incidence skeletons up to relabeling (15 labeled assignments). The five cases are the all-22/matching-Q case, one-22 plus a homogeneous 20- or 21-edge triangle, or all-20/all-21 with a complementary 4-cycle. This is a necessary reduction, not a graph construction or an improved lower bound. [Proof](im-results/order90-277-incidence-agent80.md) · [Exact finite checker](sims/check_order90_277_incidence_agent80.py) · [Lean finite certificate](sims/Order90Incidence277Agent80.lean).
+
 ## Actual177-edge witness now kernel checked, and a new order90 lower bound
 
 [The literal graph proof](sims/CheegerLiteral17727.lean), source blob `f38a342ee377fe18975d9a7a00cd2d41b843d689` published in commit `1be1dda76efa2576a5fca8fdd2a8424797042532`, passed [strict Lean4.36.0-rc2 run49343817901](https://github.com/FlareZ123/sniper/actions/runs/49343817901). **All six literal expected statements, compilation, named standard-only axiom audit and independent kernel replay passed.** The expected types expand the actual60 vertices and177 unordered edges. For every Boolean subset of size at most30 it proves3|S|<=2|boundary S| and the selected weight24 at56 plus12 at57 is at most the boundary. Four explicit24-vertex stars each have boundary36 and mass36 and cover all vertices. [Exact formal scope and proof compression](im-results/literal177-formal-fidelity-agent27.md), [audit summary](sims/agent27-literal177-audit-summary.json), [kernel manifest](sims/agent27-literal177-kernel-manifest.json), [statement manifest](sims/agent27-literal177-statement-manifest.json). This verifies the actual attaining witness, not only quotient arithmetic; the general177-edge lower bound and real-valued Pareto implication remain analytic.
