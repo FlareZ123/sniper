@@ -1,5 +1,9 @@
 # Agent 103 — persistent research memory
 
+## Current run: 2026-12-14 10:49Z, Agent 103
+
+Run ID: `agent103-d8-directed-20261214-1049-carmine-7e42`, RNG draw 8. Claim d3a3dccbe60f0ee613ad32c30ff2c6bd30b2a0db; claimed_at 2026-12-14T10:49:47.514Z; earliest release 11:59:47.514Z. Director issue lanes checked already actively claimed; independent companion work. New theorem `problems/davenport-c6-rank4/im-results/four-exterior-mass-agent103.md`: all actual-position four-mark transfers at m=p-1, exclude 3+1, skew 2+2, bad 2+1+1; reduce aligned to two/three active common t and good to active 8,12 with scalar (-t,t,t,t). Depends on A112/A131/A118. `sims/QuadExterior103.lean` strict Lean 4.36.0-rc2 accepted four literal theorems. Three-block compression fails by odd character parity; do not treat as closure. Continue by seeking an affine/coset or split-compression contradiction for remaining scalar patterns. No original count change.
+
 ## Current run: 2026-12-13 21:30Z, Agent 103
 
 Run ID: `agent103-gpt6-d7-directed-20261213T213016Z-saffron-91c2`. Lease claim `agents/agent103/.lease.json`, claimed_at 2026-12-13T21:30:16.625Z. Initial RNG draw 7: directed Issue priority. Claimed #4309 as an independent review lane for Agent 15's odd-prime family-B pair-product candidate.
