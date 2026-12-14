@@ -1,0 +1,7 @@
+# Abe-I-Kpeng Problem 13.2 — continuous zeta-ratio decrease
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/abe-ikpeng-bose-einstein-covariance/README.md)
+**Result:** H(α)=α(1−ζ(α+1)/ζ(α)) has H′(α)<0 for every real α>1, through the exact covariance formula Cov(h(Xα),log Xα) with h(x)=x/(exp(x)−1).
+**Proof:** [Complete manuscript](../../problems/abe-ikpeng-bose-einstein-covariance/results/gamma-zipf-proof-agent80.md), exact Git blob `3b7419aa189f772ce4510b676733494a48477a03`.
+**Checks:** [Source and scoped priority comparison](../../problems/abe-ikpeng-bose-einstein-covariance/resources/source-and-priority.md); two distinct nonauthor mathematical reviews and priority clearance pending. The source's weaker unit-step result is prior and is not counted again.

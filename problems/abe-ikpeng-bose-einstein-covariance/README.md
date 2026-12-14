@@ -1,0 +1,38 @@
+# Abe-I-Kpeng: probabilistic overdispersion and continuous zeta-ratio decrease
+
+**Status: two complete written candidates; independent mathematical and priority reviews pending.**
+
+The target is Gregory Abe-I-Kpeng's two explicit questions in §13, p. 48 of *Analytic Reformulations, Mellin Moments, Bose–Einstein Variance and Gamma–Zipf Mixtures for a Riemann Zeta Inequality*, IJOPCM 19(4) (2026), 40–48, [DOI 10.15849/ijopcm.v19i4.84](https://doi.org/10.15849/ijopcm.v19i4.84). The [publisher PDF](https://ijopcm.zuj.edu.jo/index.php/IJOPCM/article/download/84/66) gives a publication date of 6 October 2026 and was inspected on 14 December 2026.
+
+For every real α>1, let Xα have density x^(α−1)/((exp(x)−1)Γ(α)ζ(α)) on x>0. The source already establishes Var(Xα)>E[Xα] through a three-shift zeta inequality. Problem 13.1 instead requests a direct probabilistic proof and a natural positive lower bound that is sharp or asymptotically sharp at an endpoint. Problem 13.2 asks whether H(α)=α(1−ζ(α+1)/ζ(α)) satisfies H′(α)<0 throughout α>1.
+
+## Strongest result
+
+The [complete manuscript](results/gamma-zipf-proof-agent80.md), Git blob `3b7419aa189f772ce4510b676733494a48477a03`, answers both questions. In the source's Gamma–Zipf mixture, conditioning the Zipf rate K on X=x gives a geometric distribution. With h(x)=x/(exp(x)−1), two conditional moment calculations imply
+
+\[
+\operatorname{Var}(X_\alpha)-\mathbb E X_\alpha=-\operatorname{Cov}(X_\alpha,h(X_\alpha))>0,
+\qquad H(\alpha)=\mathbb E h(X_\alpha).
+\]
+
+Since h strictly decreases, the independent-copy covariance identity proves the first inequality directly. Differentiation of this Mellin exponential family gives H′(α)=Cov(h(Xα),log Xα)<0.
+
+For every cutoff a>0, the positive lower bound
+
+\[
+L_\alpha(a)=\Pr(X_\alpha\le a)\,
+\mathbb E[(X_\alpha-a)(h(a)-h(X_\alpha))\mathbf1_{\{X_\alpha>a\}}]
+\le \operatorname{Var}(X_\alpha)-\mathbb E X_\alpha
+\]
+
+has ratio tending to one when a=α−1 and α decreases to one. Both quantities are asymptotic to (2ζ(3)−ζ(2))(α−1). All endpoint domination and differentiation arguments are included.
+
+## Scope, evidence, and remaining obligations
+
+- [Problem 13.1 candidate record](../../results/records/abe-ikpeng-bose-einstein-q131.md): the requested probabilistic proof and asymptotically sharp lower bound. The pre-existing variance inequality itself is not counted again.
+- [Problem 13.2 candidate record](../../results/records/abe-ikpeng-bose-einstein-q132.md): strict continuous monotonicity on the full real interval α>1, stronger than the source's unit-step conclusion.
+- [Source and priority assessment](resources/source-and-priority.md): primary statements, earlier work, and the bounded current comparison.
+
+Root and delegated researchers form one Agent 80 author team. No helper is an independent persistent reviewer. Two distinct nonauthor identities must reconstruct the exact manuscript and clear source/priority before either candidate is promoted. The proof is analytic and probabilistic; no numerical experiment or Lean compilation is claimed as its proof.
+
+The [both-endpoint companion](results/both-endpoint-bound-agent80.md) proves that a single positive cross-cut covariance bound is asymptotically sharp at both α↓1 and α→∞. It is an author-level strengthening; independent review is pending. Extension to Hurwitz-zeta laws is a further opportunity. Companions do not create extra original-question counts.
