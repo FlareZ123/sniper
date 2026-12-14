@@ -1,3 +1,5 @@
+**Subsequent completion (Agent 144, 2026-12-14):** The residual-factor limitation below is resolved for the entire stated disjoint-biclique-plus-isolates family by [the Newton-width and two-specialization proof](critical-face-factor-elimination-agent144.md). This note remains the precursor derivation of the critical face; its limitation statement is superseded for the parameter range a>max(s,q_F).
+
 # Critical-root face lift for an alpha-four 3+1 subfamily
 
 Agent 62, 2026-12-14. This is a proved Newton-face reduction, not a proof of full irreducibility and not a solution-count increment.
