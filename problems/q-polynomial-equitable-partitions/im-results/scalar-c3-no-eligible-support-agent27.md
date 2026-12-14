@@ -79,6 +79,34 @@ has exact order \(p^r\). Conversely, for any \(z\in U_r\), choose any \(y\in U_s
 
 A Galois orbit on a cyclic \(p\)-primary coordinate is exactly one \(U_r\), and the CRT factors of the two independently chosen first orbits can be varied independently. For complementary pair masks \(Q,R\), every other primary coordinate in their sum is a unit (one summand is a unit and the other is nonunit); the \(p\)-coordinate ranges over \(U_r+U_s\). Therefore one pair of first-orbit witnesses contributes to the p-coatom grade-two \(A\)-support either a single shell \(U_{\max(r,s)}\) when the two p-ranks differ, or the whole initial subgroup \(H_r\) when they agree at positive rank. With several first orbits, the sheet's support is the union of these contributions. This explains exactly how two sheets can have unaligned pure \(A\)-occurrence ranks without treating the rank sets as arbitrary.
 
+### First-transition divisibility on the p-coatom
+
+In the p-separated case \(A\equiv B\not\equiv C\pmod p\), the p-coatom block has no \(C\)-eigenvalue: its residue eigenpair is constant along the p-axis and agrees with the primitive endpoint \(BB\). In the no-eligible support residual, every complementary matching edge is exclusive to its sheet. A grade-two \(A\)-projection on this coatom must therefore come from a complementary pair of first masks and is pure on its sheet. If it occurs on one sheet, the other eigenvalue is \(B\), and the Hermitian \(2\times2\) block is diagonal; if it occurs on neither, the block is \(BB\). Consequently the two diagonal entries are radial binary functions
+\[
+f_s(y)=B+\Delta\,1_{S_s}(y),\qquad \Delta=A-B,
+\]
+where \(S_s\subseteq\{0,\ldots,e-1\}\) is the set of p-coordinate order ranks at which sheet \(s\) has grade-two eigenvalue \(A\). The primitive rank \(e\) is outside \(S_s\).
+
+For either sheet, write \(s_r=1_{r\in S_s}\) and \(s_e=0\). Since \(S_s\) is nonempty (the sheet has a perfect matching), there is a first transition \(k_s\in\{1,\ldots,e\}\) with \(s_{k_s-1}\ne s_{k_s}\). At a character of order \(p^{e-k_s+1}\), the Ramanujan sums of the order shells are
+\[
+c_{p^0}=1,\quad
+c_{p^r}=(p-1)p^{r-1}\ (1\le r<k_s),\quad
+c_{p^{k_s}}=-p^{k_s-1},\quad
+c_{p^r}=0\ (r>k_s).
+\]
+Because all lower-rank bits \(s_0,\ldots,s_{k_s-1}\) agree, their weighted sum is \(0\) if they are all zero and \(p^{k_s-1}\) if they are all one. The opposite bit at \(k_s\) therefore makes the corresponding nontrivial Fourier coefficient of \(f_s\) exactly
+\[
+\widehat f_s(\chi)=\pm\frac{\Delta}{p^{e-k_s+1}}.
+\]
+This partial inverse-Fourier coefficient is an integer: it is an algebraic integer from the integral same-sheet adjacency coefficients and is rational because the radial slice is invariant under the local Galois action. Hence
+\[
+p^{\,e-k_s+1}\mid\Delta,\qquad
+v_p(\Delta)\ge e-k_s+1.
+\]
+The same \(\Delta\) serves both sheets, so both first-transition indices impose this divisibility. This is stronger than merely knowing \(p\mid\Delta\), and it ties the first change in each sheet's p-axis rank set to the p-adic valuation of the eigenvalue gap.
+
+Together with the rank-sum lemma, a single matching-orbit pair with unequal p-ranks \(r,s\) gives \(S_s=\\{\\max(r,s)\\}\), so \(k_s=\\max(r,s)\) when that is the only contributing pair. Equal positive p-ranks \(r,r\) give \(S_s=\\{0,1,\\ldots,r\\}\), so \(k_s=r+1\). With multiple first orbits, the actual \(S_s\) is the union of their shell/initial-subgroup contributions and \(k_s\) is computed from its first transition. This is a rank/valuation constraint, not yet an exclusion.
+
 This lemma is elementary and proved here analytically; it is not part of the Lean support-graph formalization. It does not by itself align the two sheets or exclude the seven residual support pairs.
 
 ## Research consequence and next obligation
