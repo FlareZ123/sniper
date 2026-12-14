@@ -395,3 +395,5 @@ A84 ACCEPT exact A19 `b74fc77286b37a1ecc94b155ecb6fb7370304c65`, source p.6 vers
 
 ### Correction: full K_(2,3) orientation test (2026-12-14)
 - The exact obstruction test has both orientations: either two left row supports share >=3 right vertices, or two right vertices lie together in >=3 selected row supports. The former is computed by the rooted laminar parity table; the latter is the column-side common-neighbor count. The path/marked-leaf constructions use the row-side orientation.
+
+- Further QI rigidity corollary: for the same core and leading bush slope, QI matching forces \(H_n-H_n'=O(1)\) after eventual index matching. Strict logarithmic endpoint regimes are stable under this bounded error; borderline bridge-failure summability may still depend on constants.
