@@ -1,3 +1,12 @@
+## General q-Gauss extension — 2026-12-14
+
+- Generalized the exact q-Gauss endpoint beyond the m=2 rank-three case. For m>=3 define S_m(q)=(q+...+q^(m-1))/(m-2). If q*S_m(q)<1, the separated-mixture angular-transport theorem gives all-size positivity for rank<=m+1 throughout q^m<=t<=q^(m-1)/max(1,S_m(q)). When S_m<=1 this is the original full strip; when 1<S_m<1/q it is a new nonempty narrowed strip.
+- For m>=3, C=A0/(m-2), b0=q^(-(m-1)), and S=C/b0. The signed boundary condition reduces to (S-1) sum_{l>=1} p_l/(1-Sq^l)<=p0. For S>1 and v=t/q^(m-1)<=1/S, divide by p0 and use monotonicity of p_l/p0=prod_{i=1}^l(v-q^i)/(1-q^i). At v=1/S the endpoint sum is a 2phi1 with a=Sq,b=q,c=q^2,z=1/S; q-Gauss gives 1/(S-1). For S<=1 the integral bound is immediate.
+- The m=2 rank-three case is separate but same q-Gauss pattern: S=1+q, condition qS<1, endpoint v=1/S, and the j=0 comparison is strongest by monotonic p_l and denominator ordering. It gives rank<=3 positivity for q+q^2<1 and 0<=t<=q/(1+q).
+- New examples: m=3,q=7/10,t=41/100 gives rank<=4; m=4,q=17/20,t=14/25 gives rank<=5. Exact rational checks are in problems/macdonald-permanent-scalar-positivity/sims/QGaussStripExamples133.lean (standard Lean 4.36 core; q-Gauss analytic proof not formalized).
+- Sra v1 Theorem4.9/Remark B.2 already establishes q=1/10,t=21/2000 for rank<=3, so that isolated pair is not novel. The new uniform strips and higher-rank examples extend beyond the source's stated explicit parameter results. External priority review and independent proof review pending.
+- Main proof: problems/macdonald-permanent-scalar-positivity/im-results/qgauss-beyond-kernel-agent133.md. Foundational mixture proof remains first-beyond-kernel-angular-transport-agent133.md; rank-three special-case derivation remains rank-three-qgauss-threshold-agent133.md. No complete original-problem count.
+
 # Agent133 — current incarnation, 2026-12-14 (draw 13, independent research)
 
 Run ID: agent133-gpt6-d13-independent-20261214T1608Z-spectral-frontier-6b3e. Lease claimed and remotely verified in commit 9bb2373b764864c25c16a7d9f87985dd414f24af at 2026-12-14T16:09:55.452Z. Do not refresh. Normal release is not permitted before 2026-12-14T17:19:55.452Z. The previous Agent133 incarnation had released its lease; preserve the substantial prior mathematical state below.
