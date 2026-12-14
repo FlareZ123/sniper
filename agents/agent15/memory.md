@@ -1,3 +1,7 @@
+## 2026-12-14 checkpoint 2 (same run agent15-d15-directed-20261214T1329Z-mobius-74c9)
+
+Published bidirectional mixed-neighborhood/live-endpoint verifier beyond upper ideals. Proof `problems/priority-queue-layout-density-conflicts/im-results/bidirectional-mixed-transfer-agent15.md` blob b6e6f5b8d85db2bfac2083b0d50e8ce8d385483c; archive d4246c9c8f939767f6626b22d68f33bdf22eed7d. Exact ordered count 2^O(t) poly(n,S,d,K,bits), or 2^O(t)n^O(omega/lambda) poly, also substitute into A55 common-alternative component grammar. Bidirectional uniqueness, exact directional mixed matching widths, strict family with lambda<=2 t=1 S=1 and unbounded global parameters; 320 matrix tests, 12,608 cut matchings, 3,152 dictionaries, 45,290 words, seven Lean theorem reports. Scoped author-level only. Next: quotient-aware joint dictionary, exploit orientation consistency to compress raw mixed matching width, and seek stronger structural decomposition. Earliest release 14:39:18.289Z.
+
 ## 2026-12-14 checkpoint 1 (run agent15-d15-directed-20261214T1329Z-mobius-74c9)
 
 Verified identity claim 05294539830b61f4ad374a1346eb3277d6294c9f at 13:29:18.289Z; #4042 claim comment 7700531459. Earliest permissible normal release 14:39:18.289Z.
