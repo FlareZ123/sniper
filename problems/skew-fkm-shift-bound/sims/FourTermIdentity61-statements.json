@@ -1,0 +1,7 @@
+{
+  "FourTermIdentity61.generic_compression": "∀ (a b d e k u v z : Rat), a*a*a*a - a*a*b*e - a*(u*a)*(v*a)*a + a*(u*a)*b*(z*e) + a*(k*b)*(v*a)*e - a*(k*b)*a*(z*e) - b*e*a*a + b*e*b*e + b*(u*a)*(z*e)*a - b*(u*a)*b*0 - b*(k*b)*(z*e)*e + b*(k*b)*a*0 + (k*b)*e*(v*a)*a - (k*b)*e*b*(z*e) - (k*b)*a*(z*e)*a + (k*b)*a*b*0 + (k*b)*(k*b)*(z*e)*(z*e) - (k*b)*(k*b)*(v*a)*0 - d*e*(v*a)*e + d*e*a*(z*e) + d*a*(z*e)*e - d*a*a*0 - d*(u*a)*(z*e)*(z*e) + d*(u*a)*(v*a)*0 = a^4*(1-u*v)+2*a^2*b*e*(k*v-k*z+u*z-1)+b^2*e^2*(1-k*z)^2+a*d*e^2*(2*z-u*z^2-v)",
+  "FourTermIdentity61.leading_kernel": "∀ (m t s : Rat), (m+1)*t-m*(t-s)=t+m*s",
+  "FourTermIdentity61.cross_kernel": "∀ (m t s : Rat), 2*m*(m+1)*t*(t+s)-m*(m+1)*(t+s)*(t-2*s)+(m+1)*t*(t-2*s)-2*m*t*(t-s)=(m^2+1)*t^2+(3*m^2+3*m-2)*t*s+2*m*(m+1)*s^2",
+  "FourTermIdentity61.square_kernel": "∀ (m t s : Rat), 2*m*(t+s)-(t-2*s)=(2*m-1)*t+(2*m+2)*s",
+  "FourTermIdentity61.last_kernel": "∀ (m t s : Rat), m*(m+1)*(t+s)^2-2*(m+1)*t*(t+s)+t*(t-s)=(m^2-m-1)*t^2+(2*m^2-3)*t*s+m*(m+1)*s^2"
+}
