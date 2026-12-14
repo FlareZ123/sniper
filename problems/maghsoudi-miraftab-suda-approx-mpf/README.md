@@ -27,7 +27,7 @@ N_{ee}equiv n+1,qquad N_{ee}equiv n+p-1,qquad N_{ee}equiv n+ppmod2.
 ]
 A positive even-even factor-degree vertex supplies a complete mixed-neighborhood rectangle; unless it is the minimal (2\times2) rectangle punctured at the unique spurious nonedge, the target contains a (C_4). This explains the exceptional witness set in A14's C4-free argument while retaining the parity correction for arbitrary graphs.
 
-For regular targets, the same rank-two commutator yields a critical-group obstruction. If (G) is (d)-regular, (b=B\mathbf1), (c=C\mathbf1), (r=\deg_B(v)), (S=N_B(v)), (s=\deg_C(u)), and (T=N_C(u)), then
+For connected regular targets, the same rank-two commutator yields a critical-group obstruction. If (G) is (d)-regular, (b=B\mathbf1), (c=C\mathbf1), (r=\deg_B(v)), (S=N_B(v)), (s=\deg_C(u)), and (T=N_C(u)), then
 [
 (dI-A)b=\alpha\left(r e_u-\mathbf1_S\right),\qquad
 (dI-A)c=\alpha\left(s e_v-\mathbf1_T\right).
