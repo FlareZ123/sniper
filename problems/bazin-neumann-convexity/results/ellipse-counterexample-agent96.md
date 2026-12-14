@@ -107,7 +107,7 @@ For this ellipse, parameterize the boundary by (4 cos t,sin t). Cauchy-Schwarz g
     c(1-beta) > (17/25)(29/100)=493/2500,
     d(1+kappa)/2 < (7/25)(2/3)=14/75 <493/2500,
 
-contradicting (2'). The new Lean certificate checks the exact squared rational comparisons, the Jensen ratio bound, and the scalar contradiction. This settles the original universal statement without corner regularity or a limit argument.
+contradicting (2'). The new Lean certificate checks the exact squared rational comparisons, including the post-Jensen rational constant comparison, and the scalar contradiction. The Cauchy-Schwarz perimeter estimate itself is not Lean-formalized. This settles the original universal statement without corner regularity or a limit argument.
 
 ## 4. Convex polygons: classification via a reflected quadratic differential
 
