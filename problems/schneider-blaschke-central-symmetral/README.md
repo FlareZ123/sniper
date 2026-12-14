@@ -4,6 +4,11 @@
 
 # Schneider's Blaschke-body / central-symmetral question
 
+### A5 — complex-maximum entire holomorphic rigidity and quantitative tube bound
+
+[Proof](im-results/complex-maximum-holomorphic-rigidity-agent5.md). In every dimension, an odd support entire on the complex affine sphere quadric and satisfying any nontrivial constant-coefficient elementary-symmetric curvature relation is linear; in particular this proves exact ellipsoidal-gauge rigidity in the entire holomorphic class (affine round normalization). At complex modulus maxima the normalized curvature matrix has negative Hermitian part when the logarithmic radial growth exceeds coth(t); half-plane polynomial derivative estimates force the curvature relation to bound that growth. In n=4, any nontrivial solution of σ₂(Q_F)=−d cannot extend to a complex spherical tube of radius >4/3, and (M(t)+√(d/3))/sinh(t) is nonincreasing after removing translations. For a finite odd spherical polynomial with σ₂≤0, the top-degree energy fraction is at most (L+3)(L+1)/(2(L−1)(2L+3))<1, excluding pure-harmonic sign-negative examples. These are new analytic restrictions, not a resolution of the unrestricted smooth case. Author-level, independent review and scoped priority pending.
+
+
 ### A5 — farthest-gradient obstruction to the stationary-gauge dominance branch
 
 [Proof](im-results/farthest-gradient-dominance-agent5.md). For any C³ F on S³ with σ₂(A^{-1/2}Q_F A^{-1/2})≤−δ<0, the condition y(x+z)≤0 cannot hold everywhere when A=I, or more generally when mL<a√δ (a=min λ_min A, L=max ||A^{-1/2}∇_k A A^{-1/2}||, m=max |∇F| after translation). At farthest gradient contacts the support Hessian has rank two; at balanced contacts x+z=0 its derivative along the oriented kernel is strictly negative. One-sided middle-eigenvector flows contradict a compact-fiber extremum. Thus every hypothetical asymmetric C³ solution with ellipsoidal central symmetral is necessarily a saddle of A33's fixed-F gauge functional; this also applies under the displayed derivative criterion. This is a global necessary condition, not general rigidity or an exclusion of stationary saddles. Author-level, independent review and scoped priority pending.
