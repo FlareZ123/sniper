@@ -50,6 +50,10 @@ Suppose a zero-residue subset of R of length divisible by p has nonzero lifted s
 
 Finally take any ordinary minimal zero-sum G in R with size m>p. Its size is <=2p-1 by Davenport. If m=2p-1, the list a^(p-1)G has size 3p-2, so eta gives a short zero-sum that cannot use a and is proper in G. Thus m<=2p-2. Suppose m=2p-2. The list consisting of one artificial zero residue, p-1 copies of a, and G has size 3p-2. The length-sensitive Chevalley-Warning bound gives a zero-sum of length p or 2p. The p case, after removing the artificial zero if used, is a nonempty short zero-sum in a^(p-1)G, impossible. A 2p-zero-sum must use t copies of a with 1<=t<=p-1. Removing the artificial zero if present gives a zero-sum of length L>=2p-1. If V is its chosen subset of G, the complementary G-V has residue sum t a. Together with p-t copies of a it is zero-residue with length m+p-L<=p-1 and uses a nonempty proper part of the a-type, impossible. Thus m<=2p-3, as claimed.
 
-## Remaining work
+## Subsequent complete protected-type closure
+
+The residual single-protected-type branch at length 6p-3 was subsequently eliminated by [short-zero-free interpolation](short-free-interpolation-agent137.md). The theorem and reductions above remain valid, but the stated single-type obstruction below is historical; only the no-protected-type branch remains at the required threshold.
+
+## Remaining work (before the interpolation theorem)
 
 The proof of part 1 removes the entire two-protected-type branch uniformly rather than by finite enumeration. Part 2 removes a further region of the single-protected-type branch. Part 3 makes the single-type remainder a homogeneous-bad list with no short translated zero-sum; to close that branch one still needs to exclude such remainders of length 5p-3, or derive a short witness from them using the protected type. The no-protected-type branch and therefore the general prime multiplier remain open. No new original-problem count.
