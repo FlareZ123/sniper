@@ -1,0 +1,62 @@
+{
+  "case_bytes": 1283168,
+  "case_sha256": "8ae8f31d1d9bd26e5012cec281af56dc373452637bfc5a5ac1a54a95420ec328",
+  "certificate_bytes": 824321,
+  "certificate_rows_histogram": {
+    "2": 31644,
+    "3": 94,
+    "4": 5071,
+    "5": 29,
+    "6": 132
+  },
+  "certificate_sha256": "1ce36f395d575d44d903d2a29a9e9c3fdc361882bd72a64ce8519e784001e42d",
+  "configurations": 36970,
+  "critical_excess": 7,
+  "distinguished_affine_orbit_counts": {
+    "1": 2,
+    "2": 4,
+    "3": 7,
+    "4": 7,
+    "5": 4
+  },
+  "parent_moduli": [
+    8,
+    8
+  ],
+  "partition_counts": {
+    "1,1,1,1,1,1,1": 2562,
+    "2,1,1,1,1,1": 2058,
+    "2,2,1,1,1": 9388,
+    "2,2,2,1": 9568,
+    "3,1,1,1,1": 1568,
+    "3,2,1,1": 5142,
+    "3,2,2": 2160,
+    "3,3,1": 2812,
+    "4,1,1,1": 476,
+    "4,2,1": 880,
+    "4,3": 208,
+    "5,1,1": 84,
+    "5,2": 64
+  },
+  "quotient_moduli": [
+    4,
+    4
+  ],
+  "relation_budget": 10,
+  "relations_checked": 84791,
+  "scope": "complete exact critical-case coverage and carry contradictions; analytic normalization/internal-star reduction is separate",
+  "signed_relation_length_histogram": {
+    "4": 1248,
+    "6": 19989,
+    "8": 42053,
+    "10": 21501
+  },
+  "status": "PASS",
+  "translation_catalog_counts": {
+    "1": 9,
+    "2": 35,
+    "3": 109,
+    "4": 216,
+    "5": 208
+  }
+}

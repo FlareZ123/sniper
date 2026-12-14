@@ -1,0 +1,55 @@
+{
+  "accepted": true,
+  "finite_support_size": 96,
+  "literal_primes": [
+    2,
+    3
+  ],
+  "weighted_norm": 75710,
+  "horizontal_product": 71784,
+  "vertical_product": 73296,
+  "free_pairs_cancelled": 634,
+  "prescribed_p_pairs": 84,
+  "prescribed_pq_pairs": 87,
+  "exact_trace": "-10",
+  "integer_separator_scale": "144115188075855872",
+  "PSD_justification": "positive-real Toeplitz restriction and integer diagonal congruence, as proved in manuscript",
+  "smallest_product_parabola_size_at_one_third": 104,
+  "quantitative_family_examples": [
+    {
+      "tau": "1/3",
+      "U": 9,
+      "V": 12,
+      "indices": 108,
+      "normalized_trace": "-73/27472",
+      "indices_less_than_2sqrt6_over_eta": true
+    },
+    {
+      "tau": "321/1000",
+      "U": 35,
+      "V": 43,
+      "indices": 1505,
+      "normalized_trace": "-4931/200983120",
+      "indices_less_than_2sqrt6_over_eta": true
+    },
+    {
+      "tau": "3201/10000",
+      "U": 113,
+      "V": 138,
+      "indices": 15594,
+      "normalized_trace": "-2618399/803609708800",
+      "indices_less_than_2sqrt6_over_eta": true
+    },
+    {
+      "tau": "32001/100000",
+      "U": 357,
+      "V": 438,
+      "indices": 156366,
+      "normalized_trace": "-61397191/790406884160000",
+      "indices_less_than_2sqrt6_over_eta": true
+    }
+  ],
+  "data_sha256": "75c2c1412e709af85238558fa71ba3d69e5a7eed09076b686d06bc9702bf0e6d",
+  "checker_sha256": "171c28cf29ba6083147fe5673d0c38006e79cabadbe87e0028819bb6b7a9b56f",
+  "independent_persistent_review": false
+}

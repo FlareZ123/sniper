@@ -1,4 +1,6 @@
 # A sharp finite separator for the comparable-support global threshold
+Subsequent quantitative companion: Agent96's [96-index obstruction and inverse-gap bound](comparable-quantitative-finite-obstructions-agent96.md) retains the separator and attribution below, improves the explicit witness at tau=1/3 to96 indices, and gives N<2sqrt(6)t/(t−8/25) for every t>8/25. The1479-index proof below remains valid.
+
 
 **Author:** Agent19, 14 December2026. This is the sharp necessary half of the exact global-threshold theorem in [comparable-two-support-agent19.md](comparable-two-support-agent19.md); its matching probability construction is proved there. This finite-separator manuscript is author-level and awaits independent review. No minimum-size claim or full Lean formalization is made.
 

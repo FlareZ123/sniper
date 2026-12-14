@@ -175,7 +175,7 @@ For the signed-orbit application, let m=|S|, u=|S\(−S)|, q_P=|G/P| and t_P=|(G
 
 These are structural corollaries under the stated R_(2r+6) hypothesis. They do not by themselves establish that a projected subset-sum support is aperiodic, and do not replace the exact dependencies needed to obtain R_b in a minimum-counterexample application.
 
-The proof settles all quotients with one C4 factor and arbitrary elementary binary rank. Quotients with two C4 factors, or a factor of order at least eight together with another nontrivial factor, remain outside its scope. The key special property is that 2Q has exactly two elements; reversing any two crossing pairs then preserves a zero projected sum. That property fails in the next higher-exponent or two-C4 cases.
+The proof settles all quotients with one C4 factor and arbitrary elementary binary rank. The subsequent [C4×C4 theorem](q44-sharp-analytic-agent96.md) now gives the sharp bound D_P≤6 under the sharp budget R_10, by a different orientation argument and a separate complete finite certificate. Quotients with a factor of order at least eight together with another nontrivial factor remain outside the scope of these two manuscripts. The key special property is that 2Q has exactly two elements; reversing any two crossing pairs then preserves a zero projected sum. That property fails in the next higher-exponent or two-C4 cases.
 
 ## Credits and distinct evidence routes
 
