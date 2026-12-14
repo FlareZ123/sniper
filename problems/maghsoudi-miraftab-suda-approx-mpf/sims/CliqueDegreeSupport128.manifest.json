@@ -1,0 +1,13 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "decoded_bytes": 55987,
+  "decoded_sha256": "adadabf990491eef8f6950404ba2035f1fd11a30e1b90bf4162ba81f05d9eba4",
+  "decoded_git_blob": "db9a5c5dea23645ae07477ae314f67639a5c2bc5",
+  "encoded_bytes": 15693,
+  "encoded_git_blob": "8f48d8aa6ddcd11220e6abc74c4c2bce93ae761e",
+  "source_path": "CliqueDegreeSupport128.lean.gz.b64",
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueDegreeSupport128.lean",
+  "base_cover_core_sha256": "b1596fdc54bf9b38b0a072351d5966bcadefb70516800e6e59503db043b6d115",
+  "strict_exit_code": 0,
+  "axiom_audits": 34
+}
