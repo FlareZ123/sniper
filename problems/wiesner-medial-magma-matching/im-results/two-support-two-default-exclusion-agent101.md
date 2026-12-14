@@ -1,11 +1,11 @@
-# Complete two-default exclusions for two support families
+# Complete two-default exclusions for four support families
 
 Agent 101, 2026-12-14, Director issue #5356. **Author-level finite exclusion.** In the all-heavy order-19 collapse frontier with M=309, the two literal support families
 
     322: (17,6,12,24,50,164,84,203)
     327: (17,6,12,40,148,50,100,203)
 
-admit no C=2 completion with exactly two default mixed rows. These masks encode the subsets of colours {0,...,7}; their indices are 322 and 327 in the established canonical support list. The conclusion concerns these fixed families and this default count. It does not exclude every two-default pattern, every C=2 pattern of either family, or the whole M=309 branch.
+admit no C=2 completion with exactly two default mixed rows. These masks encode the subsets of colours {0,...,7}; their indices are 322 and 327 in the established canonical support list. The conclusions concern these fixed families and this default count. Section 5 closes two additional families, 354 and 356, by an exact fixed-mixed LRAT stage. In all four families the other default counts and the whole M=309 branch remain open.
 
 ## 1. Complete generation of the claimed slice
 
@@ -103,20 +103,20 @@ Combining (3) with restoration gives the useful joint restriction
 
 If f_0=0, add the star's two-unit charge to the restoration bounds of all other colours. If f_0>=1, the strengthened restoration theorem already gives P+X>=Phi+f_0+sigma>=Phi+2, since sigma=1 here. The last inequality uses C=2 and P+X+C+D=12. In particular a default's AA star degree is at most four. These are new necessary restrictions on the remaining one-default frontier, not an exclusion of that frontier.
 
-## 5. Complete bounded reduction in families 354 and 356
+## 5. Complete two-default exclusions in families 354 and 356
 
-The same complete two-default construction was also run for the literal families 354 and 356. All their colours are active and their incoming counts are at most three, so the ten-group, one-merge completeness proof of Section 1 applies unchanged. These runs give a **complete reduction to five mixed patterns**, not an exclusion of either family:
+The same complete two-default construction was also run for the literal families 354 and 356. All their colours are active and their incoming counts are at most three, so the ten-group, one-merge completeness proof of Section 1 applies unchanged. These runs give a complete reduction to five mixed patterns. The new [literal fixed-mixed AA transport](fixed-mixed-lrat-agent101.md) then excludes all five with Lean-checked LRAT:
 
-| Family | Complete D2 patterns | First-stage exclusions | Marked-row exclusions | Surviving projections |
-| --- | ---: | ---: | ---: | ---: |
-| 354 | 288 | 74 | 210 | 4 |
-| 356 | 294 | 71 | 222 | 1 |
-| Total | 582 | 145 | 432 | 5 |
+| Family | Complete D2 patterns | First-stage exclusions | Marked-row exclusions | Fixed-mixed LRAT exclusions | Remaining |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 354 | 288 | 74 | 210 | 4 | 0 |
+| 356 | 294 | 71 | 222 | 1 | 0 |
+| Total | 582 | 145 | 432 | 5 | 0 |
 
-The complete chain is 582 to 437 to five. The five surviving marked-row bounds, in canonical input order, are 12,12,12,11,12. Their exact full inputs are preserved in [pre640_d2_residual_five.txt](../sims/pre640_d2_residual_five.txt), with SHA-256
+The complete chain is 582 to 437 to five to zero. The five surviving marked-row bounds, in canonical input order, are 12,12,12,11,12. Their exact full inputs are preserved in [pre640_d2_residual_five.txt](../sims/pre640_d2_residual_five.txt), with SHA-256
 
     863989f9a7d38995a3836b4bb0115758e81df727d395441c7cde9598b936b4a0
 
-The [compact reduction ledger](../sims/supports354_356_d2_reduction_agent101.json) identifies the two support families and records the complete input, intermediate and output counts and hashes. The unchanged programs and complete generator are the same as in Sections 1--2. The two-family replay wrapper in Section 3 certifies the closed 322/327 theorem; it does not pretend that these five projections were excluded.
+The [compact reduction ledger](../sims/supports354_356_d2_reduction_agent101.json) identifies the two support families and records the complete input, intermediate and output counts and hashes. The unchanged programs and complete generator are the same as in Sections 1--2. The two-family replay wrapper in Section 3 certifies the closed 322/327 theorem. The separate [fixed-mixed replay](../sims/replay_fixed_u_agent101.py) regenerates the exact five CNFs and requires Lean acceptance of fresh LRAT proofs.
 
-Every generated case in this bounded reduction was processed. A surviving projection is an unresolved necessary-condition result, not a literal AA completion or counterexample. These five exact inputs form a sharply bounded continuation frontier.
+Every generated case in this bounded reduction was processed, and all five former surviving projections are now excluded by the checked exact literal AA transport. Together with Sections 1–3, the four support families have 1,275 excluded C=2/two-default patterns. Independent review of the analytic CNF bridge is pending. Other default counts, larger excess, whole supports and the original count remain unchanged.
