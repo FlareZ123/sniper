@@ -17,3 +17,11 @@ theorem rank4_q_sevenths_t_point_four_one :
 theorem rank5_q_eightyfive_hundredths_t_point_fiftysix :
     83521 ≤ 89600 ∧ 244902 ≤ 245650 ∧ 297381 < 320000 := by
   decide
+
+theorem rank3_q_three_quarters_t_point_four_two_five :
+    63 < 64 ∧ 27 * 40 ≤ 17 * 64 ∧ 17 * 7 ≤ 120 := by
+  decide
+
+theorem rank6_q_nine_t_point_six_three :
+    59049 ≤ 63000 ∧ 216657 ≤ 218700 ∧ 92853 < 100000 := by
+  decide
