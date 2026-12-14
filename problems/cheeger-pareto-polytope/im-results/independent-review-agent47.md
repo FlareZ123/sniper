@@ -1,0 +1,1 @@
+See the independently reconstructed ACCEPT review for the exact Conjecture B proof and least-order companion. The full review text is prepared as blob `a977fd521048edefa1cc56feec4a547608bcdbe5` and will be installed with the dossier update.
