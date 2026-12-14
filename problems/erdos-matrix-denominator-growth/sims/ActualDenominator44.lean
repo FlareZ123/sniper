@@ -82,13 +82,13 @@ theorem actual_two_mode_divisibility
       (Q : Rat) * (p + q - 2 * r) = -1) : P ∣ 2 * L ∧ Q ∣ L := by
   have hfirst : ∀ t : Int × Rat, t ∈ [(1, v), (-1, u)] → Cleared L t.2 := by
     intro t ht
-    simp only [List.mem_cons, List.mem_singleton] at ht
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl
     · exact ⟨b, hv⟩
     · exact ⟨a, hu⟩
   have hsecond : ∀ t : Int × Rat, t ∈ [(1, p), (1, q), (-2, r)] → Cleared L t.2 := by
     intro t ht
-    simp only [List.mem_cons, List.mem_singleton] at ht
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl | rfl
     · exact ⟨c, hp⟩
     · exact ⟨d, hq⟩
