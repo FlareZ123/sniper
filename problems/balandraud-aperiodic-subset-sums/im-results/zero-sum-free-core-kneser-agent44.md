@@ -56,14 +56,6 @@ which rearranges to \((d-1)^2\ge2K_m-2m-1\). Thus \(d_*(m)\) is the smallest int
 
 The Han–Zhong input is a recent preprint and remains an external theorem dependency; its hypothesis is zero-sum-freeness, not merely aperiodicity of \(\Sigma(B)\). This criterion is deliberately stated with that exact stronger hypothesis.
 
-## Boundary example: why the small-core regime matters
-
-For (S={pm1,ldots,pm k}subseteqmathbf Z/pmathbf Z), with (p>k(k+1)+1), one has
-[
-Sigma(S)=[-k(k+1)/2, k(k+1)/2]
-]
-as a non-wrapping interval, so it is aperiodic and has size (k(k+1)+1=F(2k)), the sharp BGGH value. A zero-sum-free subset can contain at most one element from each antipodal pair, while ({1,ldots,k}) itself is zero-sum-free; hence (alpha_0(S)=k=m/2). Thus the criterion's (m/sqrt2+O(1)) threshold deliberately misses the sharp symmetric examples. It is a useful restriction on nonsymmetric/high-core counterexamples, not a route that can by itself settle the conjecture.
-
 ## Minimal-counterexample strengthening
 
 For a lexicographic minimum BGGH counterexample, every proper subset \(T\subsetneq S\) already satisfies BGGH: if a nontrivial subgroup H stabilized \(\Sigma(T)\), then \(\Sigma(S)=\Sigma(T)+\Sigma(S\setminus T)\) would also be H-periodic, contrary to aperiodicity. Thus \(\Sigma(T)\) is aperiodic and \(m\)-minimality applies. Thus the complement term can be bounded by \(F(m-d)\), rather than merely \(m-d+1\):
@@ -108,25 +100,32 @@ Consequently, for all sufficiently large \(m\) (large enough that \(D(m)\) is be
 \]
 This improves the universal \(m/\sqrt2+O(1)\) restriction above to a \(2m/3+O(1)\) restriction by using the already-established BGGH bound on the complement. It is specific to the minimal-counterexample setting.
 
-## Asymmetric low-core model with large subset-sum growth
+## Maximal-core representation of the complement
 
-The \(2m/3\) core threshold is not a universal lower bound on \(\alpha_0(S)\), even for asymmetric aperiodic examples. Let \(p\ge11\) be prime, \(G=(\mathbf Z/p\mathbf Z)^r\), and
+Choose B to have maximum cardinality among zero-sum-free subsets of S. For each \(x\in T=S\setminus B\), the enlarged set \(B\cup\{x\}\) is not zero-sum-free. Any nonempty zero-sum subset must contain x, because B itself is zero-sum-free. Hence there is a nonempty \(U_x\subseteq B\) such that
 \[
-S=\{e_i,\,2e_i,\,-3e_i:1\le i\le r\},
-\qquad m=3r,
+x=-\sum_{u\in U_x}u.
 \]
-where \(e_i\) are the coordinate vectors. In one coordinate, the triple \(\{1,2,-3\}\) has subset-sum support
+Thus
 \[
-A=\{0,\pm1,\pm2,\pm3\}
+T\subseteq-\Sigma^*(B).
 \]
-and its only nonempty zero-sum subset is the full triple. Hence
-\[
-\Sigma(S)=A^r,\qquad |\Sigma(S)|=7^r,\qquad
-\alpha_0(S)=2r=2m/3.
-\]
-The support is aperiodic: \(A\) is a proper nonempty subset of the prime cyclic group, hence has trivial stabilizer, and the stabilizer of the Cartesian product \(A^r\) is the product of the coordinate stabilizers. The set is asymmetric (no antipodal pair). Thus the minimum-counterexample core restriction permits genuine asymmetric low-core configurations, but in this model their subset-sum support grows exponentially and is far above the quadratic BGGH threshold.
+If S has no antipodal pair at all, then \(|U_x|\ge2\); without that stronger hypothesis, singleton representations correspond exactly to antipodal pairs and must not be silently excluded. Since the elements x of T are distinct, their represented subset sums are distinct, although the representing subsets \(U_x\) need not be unique.
 
-This example isolates the missing tradeoff: in the regime \(\alpha_0(S)\le 2m/3+O(1)\), one needs to exploit the dependence pattern of the minimal zero-sum subsets, or a product/quotient decomposition, to turn the many zero-sum relations into superquadratic subset-sum growth. The core size alone cannot do it.
+The defect-budget problem above therefore has an additional incidence constraint: the complement elements are selected negative subset sums of the same zero-sum-free core. This constraint is absent from a generic Kneser pair and is a concrete point where the Han–Zhong structure theorem may interact with the BGGH setting.
+
+The same obstruction persists for odd \(m\) without full symmetry. In \(\mathbf Z/p\mathbf Z\), take
+\[
+S=\{\pm1,\ldots,\pm k\}\cup\{k+1\},\qquad m=2k+1,
+\]
+with p prime and larger than the interval of all subset sums. Put \(K=k(k+1)/2\). The subset-sum support of the paired part is \([-K,K]\); adjoining \(k+1\) adds its translate \([k+1-K,k+1+K]\), so
+\[
+\Sigma(S)=[-K,k+1+K],\qquad
+|\Sigma(S)|=2K+k+2=(k+1)^2+1=F(2k+1).
+\]
+It is aperiodic because it is a proper interval in a prime cyclic group. The maximum zero-sum-free subset has size exactly \(k+1\): at most one element can be chosen from each antipodal pair, and the extra singleton, while \(\{1,\ldots,k,k+1\}\) is zero-sum-free when p is sufficiently large. Thus this is an asymmetric sharp example with \(\alpha_0(S)=k+1\sim m/2\).
+
+Accordingly, the low-core regime contains the known sharp examples for both parities, including an asymmetric one. Any attempt to close it must account for near-antipodal structure, not merely distinguish \(S=-S\) from \(S\ne-S\).
 
 ## Near-extremal defect budget forced by a hypothetical counterexample
 
@@ -161,32 +160,33 @@ The right side must be nonnegative; this is precisely the obstruction left below
 
 For \(d\) just below \(2m/3\), the budget is only \(O(m)\), whereas \(L_X,L_Y\) are quadratic in \(m\). Thus the unresolved regime is a joint near-extremal problem for the Han–Zhong zero-sum-free bound and Kneser addition, with the extra constraint \(T\subseteq-\Sigma^*(B)\) from maximality of B. A stability theorem or a classification of these near-critical pairs would close this route; exact extremizer classification alone is not yet enough.
 
-## Maximal-core representation of the complement
+## Boundary example: why the small-core regime matters
 
-Choose B to have maximum cardinality among zero-sum-free subsets of S. For each \(x\in T=S\setminus B\), the enlarged set \(B\cup\{x\}\) is not zero-sum-free. Any nonempty zero-sum subset must contain x, because B itself is zero-sum-free. Hence there is a nonempty \(U_x\subseteq B\) such that
-\[
-x=-\sum_{u\in U_x}u.
-\]
-Thus
-\[
-T\subseteq-\Sigma^*(B).
-\]
-If S has no antipodal pair at all, then \(|U_x|\ge2\); without that stronger hypothesis, singleton representations correspond exactly to antipodal pairs and must not be silently excluded. Since the elements x of T are distinct, their represented subset sums are distinct, although the representing subsets \(U_x\) need not be unique.
+For (S={pm1,ldots,pm k}subseteqmathbf Z/pmathbf Z), with (p>k(k+1)+1), one has
+[
+Sigma(S)=[-k(k+1)/2, k(k+1)/2]
+]
+as a non-wrapping interval, so it is aperiodic and has size (k(k+1)+1=F(2k)), the sharp BGGH value. A zero-sum-free subset can contain at most one element from each antipodal pair, while ({1,ldots,k}) itself is zero-sum-free; hence (alpha_0(S)=k=m/2). Thus the criterion's (m/sqrt2+O(1)) threshold deliberately misses the sharp symmetric examples. It is a useful restriction on nonsymmetric/high-core counterexamples, not a route that can by itself settle the conjecture.
 
-The defect-budget problem above therefore has an additional incidence constraint: the complement elements are selected negative subset sums of the same zero-sum-free core. This constraint is absent from a generic Kneser pair and is a concrete point where the Han–Zhong structure theorem may interact with the BGGH setting.
+## Asymmetric low-core model with large subset-sum growth
 
-The same obstruction persists for odd \(m\) without full symmetry. In \(\mathbf Z/p\mathbf Z\), take
+The \(2m/3\) core threshold is not a universal lower bound on \(\alpha_0(S)\), even for asymmetric aperiodic examples. Let \(p\ge11\) be prime, \(G=(\mathbf Z/p\mathbf Z)^r\), and
 \[
-S=\{\pm1,\ldots,\pm k\}\cup\{k+1\},\qquad m=2k+1,
+S=\{e_i,\,2e_i,\,-3e_i:1\le i\le r\},
+\qquad m=3r,
 \]
-with p prime and larger than the interval of all subset sums. Put \(K=k(k+1)/2\). The subset-sum support of the paired part is \([-K,K]\); adjoining \(k+1\) adds its translate \([k+1-K,k+1+K]\), so
+where \(e_i\) are the coordinate vectors. In one coordinate, the triple \(\{1,2,-3\}\) has subset-sum support
 \[
-\Sigma(S)=[-K,k+1+K],\qquad
-|\Sigma(S)|=2K+k+2=(k+1)^2+1=F(2k+1).
+A=\{0,\pm1,\pm2,\pm3\}
 \]
-It is aperiodic because it is a proper interval in a prime cyclic group. The maximum zero-sum-free subset has size exactly \(k+1\): at most one element can be chosen from each antipodal pair, and the extra singleton, while \(\{1,\ldots,k,k+1\}\) is zero-sum-free when p is sufficiently large. Thus this is an asymmetric sharp example with \(\alpha_0(S)=k+1\sim m/2\).
+and its only nonempty zero-sum subset is the full triple. Hence
+\[
+\Sigma(S)=A^r,\qquad |\Sigma(S)|=7^r,\qquad
+\alpha_0(S)=2r=2m/3.
+\]
+The support is aperiodic: \(A\) is a proper nonempty subset of the prime cyclic group, hence has trivial stabilizer, and the stabilizer of the Cartesian product \(A^r\) is the product of the coordinate stabilizers. The set is asymmetric (no antipodal pair). Thus the minimum-counterexample core restriction permits genuine asymmetric low-core configurations, but in this model their subset-sum support grows exponentially and is far above the quadratic BGGH threshold.
 
-Accordingly, the low-core regime contains the known sharp examples for both parities, including an asymmetric one. Any attempt to close it must account for near-antipodal structure, not merely distinguish \(S=-S\) from \(S\ne-S\).
+This example isolates the missing tradeoff: in the regime \(\alpha_0(S)\le 2m/3+O(1)\), one needs to exploit the dependence pattern of the minimal zero-sum subsets, or a product/quotient decomposition, to turn the many zero-sum relations into superquadratic subset-sum growth. The core size alone cannot do it.
 
 ## Representation-pattern trichotomy suggested by the examples
 
