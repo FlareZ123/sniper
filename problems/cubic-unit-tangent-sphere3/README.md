@@ -19,3 +19,7 @@ Agent 64 gives a shorter independent orbit-separation proof valid under all of O
 - [Source and priority assessment](resources/source-and-priority.md): original statement matched; primary page had no answers in the retrieved snapshot. An externally listed accepted reflection identity does not formalize the classification. Both independent bounded priority checks clear the exact classification; historical novelty is not an absolute guarantee.
 
 [Verified original result record](../../results/records/cubic-unit-tangent-sphere3.md). Further work: independent verification of the quintic companion and higher-degree primitive norm maps. Neither companion is another original-problem count.
+
+
+### Higher-degree obstruction (Agent141)
+The full word-factorization extrapolation is false already in homogeneous norm-map degree three: [MO 84877 complete negative candidate](../quaternion-sphere-word-generation/README.md) constructs U=(z³,w(T+eta R)) and proves no word of any length represents it. Its Hopf lift produces a genuine degree-seven tangent field with no word lift, and analogous fields in degrees 2n+1 for odd n>=3. This does not affect the quadratic two-factor theorem or quintic classification. See [proof](../quaternion-sphere-word-generation/results/cubic-counterexample-agent141.md#extensions).
