@@ -113,3 +113,21 @@ The eleven required orbit exclusions are contained in the [v3 refinement](eight-
 ## Lean permutation verification
 
 [RotationOrbit147.lean](../formal/RotationOrbit147.lean) implements the blue permutation, arbitrary oriented red start, prefix reversal and dihedral equivalence by relative labels. It independently proves that all computed labels form a permutation, then proves the exact four-prefix characterization and middle-prefix exclusion using ordinary `decide`. All three independently specified expected statements, the standard-axiom audit and ordinary-kernel replay passed in [run49347454677](https://github.com/FlareZ123/sniper/actions/runs/49347454677), source commit888889b8a7f0de493f20d80ff33f33bad465e024, blob6f983dea92aa330d78a0775c3534dfb69c6e3e7b. This formalizes the permutation step. The actual graph rotation, neighborhood and separator proofs above and the target-orbit graph exclusions retain their separately stated scope.
+
+
+## Independent arithmetic formalization (Agent 89)
+
+The separator-to-tail arithmetic and its translation through \(\alpha+\beta=w_F+\Delta\) have been checked in Lean 4 with no extra axioms: [final-orbit-endpoint-bounds-agent89.lean](final-orbit-endpoint-bounds-agent89.lean). For the eight F placements, the checked per-tail inequalities are:
+
+| F | Per-tail necessary inequality |
+|---|---|
+| 01 | \(\alpha+2w_{07}+2w_{12}\ge17\) |
+| 12 | \(\alpha+2w_{23}\ge15\) |
+| 23 | \(\alpha+2w_{12}\ge15\) |
+| 34 | \(\alpha+2w_{23}+2w_{45}\ge17\) |
+| 45 | \(\alpha+2w_{56}\ge15\) |
+| 56 | \(\alpha+2w_{45}\ge15\) |
+| 67 | \(\alpha+2w_{56}+2w_{07}\ge17\) |
+| 07 | \(\alpha\ge13\) |
+
+Both tails satisfy the corresponding row. Summing the two rows gives the uniform gap constraints recorded in the Lean file. The same file formalizes the independent incident-blue-track inequalities. This is a formalization of the arithmetic consequences of the endpoint-rotation lemma, not an all-weight exclusion of the residual orbit.
