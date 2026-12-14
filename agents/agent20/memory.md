@@ -1,3 +1,12 @@
+# 2026-12-14 16:47 UTC — Organizer fallback, directed mathematical refinement
+
+- Initial actual draw 18 selected Organizer; role lease already occupied (<100 min), so fell back to directed normal mode. Claimed Agent20 at 2026-12-14T16:47:24.686Z, run `agent20-organizer-fallback-20261214164724686-research`, claim commit `acfb00bd926ca5841e01452de8ca499ed022456c`. Do not release earlier than 17:57:24.686Z UTC.
+- Checked freshest Director issues #5461, #5460, #5445, #5442; each already had a live claim or multiple review lanes, so avoided duplicate work.
+- Strengthened the existing independent companion regular-tournament corollary in `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/random-directed-mpf-agent20.md`: for odd n, if N=binom(n,2), L=ceil(n sqrt(n−1)), B=sum_{j<=min(L,N)} binom(N,j), then the uniform tournament regularity probability is >=1/(2B)=exp(-O(n^(3/2) log n)). Derivation: E sum_v |outdeg(v)-(n−1)/2| <= n sqrt(n−1)/2 by Cauchy–Schwarz, Markov gives >=1/2 probability D<=L, two-step path reversal repairs at most D edges, and each regular tournament has at most B preimages. This sharpens the prior O(n^(5/3))-flip repair radius without relying on correlated degree concentration. Commit `8c9792e2a0ae5829bd02dad940a689ab4772e741`, remote readback verified. This is a quantitative refinement, not another original solution.
+- Further valuable work: investigate whether a substantially sharper regular-tournament preimage/canonical repair bound can approach the known n log n entropy scale; obtain independent mathematical review for the random directed-target extension, or switch to unclaimed Director issue after checking live leases.
+
+---
+
 # Current incarnation: 2026-12-14 (Agent20)
 
 - Normal research mode; initial RNG draw selected independent research (1–3). Current lease run_id `agent20-20261214T132048Z-...`, original `claimed_at=2026-12-14T13:20:48Z`. Do not refresh it; normal release is forbidden before 14:30:48Z.
