@@ -60,11 +60,58 @@ theorem seven_rows (p r a s lam : Nat)
   have hcases : s=10 ∨ s=22 ∨ s=34 := by omega
   rcases hcases with h10 | h22 | h34
   · subst s
-    omega
+    -- Split only the bounded lambda parameter, rather than asking omega
+    -- to distribute the seven large conjunctions in the public conclusion.
+    have hlam : lam=0 ∨ lam=2 := by omega
+    rcases hlam with h0 | h2
+    · subst lam
+      have hr45 : r=45 := by omega
+      subst r
+      subst a
+      subst p
+      decide
+    · subst lam
+      have hr35 : r=35 := by omega
+      subst r
+      subst a
+      subst p
+      decide
   · subst s
-    omega
+    have hlam : lam=0 ∨ lam=2 ∨ lam=4 ∨ lam=6 ∨ lam=8 := by omega
+    rcases hlam with h0 | h2 | h4 | h6 | h8
+    · subst lam
+      have hr231 : r=231 := by omega
+      subst r
+      subst a
+      subst p
+      decide
+    · subst lam
+      have hr209 : r=209 := by omega
+      subst r
+      subst a
+      subst p
+      decide
+    · subst lam
+      have hr187 : r=187 := by omega
+      subst r
+      subst a
+      subst p
+      decide
+    · subst lam
+      have hr165 : r=165 := by omega
+      subst r
+      subst a
+      subst p
+      decide
+    · subst lam
+      have hr143 : r=143 := by omega
+      subst r
+      subst a
+      subst p
+      decide
   · subst s
-    omega
+    have hfalse : False := by omega
+    exact False.elim hfalse
 
 private theorem square_gap (q n value : Nat)
     (hlo : n*n<value) (hhi : value<(n+1)*(n+1)) :
