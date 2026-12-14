@@ -252,7 +252,59 @@ Here \(D|q_m|\) is the absolute value of the nonzero integer leading coefficient
 
 This extension still does not address non-polynomial analytic curves or arbitrary finite supports. The Fraction checker remains an exact regression check for the monomial subfamily; the general rational-polynomial argument is analytic/algebraic prose, not formalized in Lean.
 
-## 7. Interpretation and remaining gap
+## 7. A degree-free barrier for bounded holomorphic curve samples
+
+The \(R^3\) exponent is not specific to polynomial degree. The following lemma applies to any bounded holomorphic one-parameter curve whose equally spaced real samples lie on a reciprocal lattice.
+
+**Analytic-curve lattice barrier.** Fix \(M,c>0\). Let \(f:\overline{\mathbb D}\to\mathbb C^2\) be holomorphic in a neighborhood of the closed unit disk and suppose
+\[
+\sup_{|t|\le1}\|f(t)\|\le MR.
+\]
+Let \(n\ge3\), \(t_j=j/(16n)\), and suppose the sample points \(a_j=f(t_j)\) are distinct elements of \(\kappa^{-1}\mathbb Z^2\). Assume that for a fixed rectangle \(D\subset\{|t|\le1/2\}\), the real-part image has area
+\[
+|\operatorname{Re}f(D)|\ge cR^2.
+\]
+Then, for all sufficiently large \(R\) (depending on \(M,c\)), if \(n\ge C_MR^2\), one necessarily has
+\[
+\boxed{\ \kappa\ge \frac{32n^2}{MR}\ge \frac{32C_M^2}{M}R^3.\ }
+\]
+In particular, no such bounded holomorphic curve with equally spaced lattice samples and an order-\(R^2\) real image can enter \(\kappa=o(R^3)\).
+
+**Proof.** Put \(h=1/(16n)\). Suppose, for contradiction, that every vector second difference vanishes:
+\[
+a_{j+2}-2a_{j+1}+a_j=0\qquad(0\le j\le n-3).
+\]
+Then \(a_j=a_0+jb\) for a fixed real vector \(b\), and the affine polynomial \(L(t)=a_0+16nb\,t\) interpolates all samples. Since \(a_0,a_{n-1}\) have norm at most \(MR\) and \(t_{n-1}=(n-1)/(16n)\ge1/32\), its slope has norm at most \(64MR\). Thus
+\[
+\sup_{|\zeta|=1}\|f(\zeta)-L(\zeta)\|\le66MR.
+\]
+The holomorphic vector function \(g=f-L\) vanishes at all \(t_j\). With \(\omega(t)=\prod_{j=0}^{n-1}(t-t_j)\), the Cauchy remainder formula gives, for \(|t|\le1/2\),
+\[
+\|g(t)\|\le
+66MR\frac1{2\pi}\int_{|\zeta|=1}
+\frac{|\omega(t)|}{|\zeta-t|\,|\omega(\zeta)|}|d\zeta|
+\le132MR(3/5)^n.
+\]
+Here the same elementary bounds \(|t-t_j|\le9/16\), \(|\zeta-t_j|\ge15/16\), and \(|\zeta-t|\ge1/2\) apply. Because \(a_0,b\) are real, \(\operatorname{Re}L(u+iv)=a_0+ub\) lies on a line segment of length at most \(64MR\). Hence \(\operatorname{Re}f(D)\) lies in its \(\varepsilon\)-neighborhood, where \(\varepsilon=132MR(3/5)^n\). The area of this neighborhood is at most
+\[
+128MR\,\varepsilon+\pi\varepsilon^2
+\le C M^2R^2(3/5)^n.
+\]
+For \(n\ge C_MR^2\) and sufficiently large \(R\), this is smaller than \(cR^2\), contradicting the area hypothesis. Therefore at least one coordinate of some second difference is nonzero. Since all sample coordinates lie in \(\kappa^{-1}\mathbb Z\), its absolute value is at least \(1/\kappa\).
+
+For every \(t\in[0,1/16]\), the circle of radius \(1/2\) about \(t\) lies in the unit disk. Cauchy's derivative estimate therefore gives \(|f_k''(t)|\le8MR\) for each coordinate. The integral second-difference identity yields
+\[
+|f_k(t_j+2h)-2f_k(t_j+h)+f_k(t_j)|
+\le h^2\sup_{[t_j,t_j+2h]}|f_k''|
+\le\frac{MR}{32n^2}.
+\]
+Combining this upper bound with the nonzero lattice lower bound \(1/\kappa\) gives \(\kappa\ge32n^2/(MR)\), as claimed. \(\square\)
+
+The scale \(n\gtrsim_M R^2\) is exactly the one required by the same Fock interpolation method: for \(F(t)=\exp(f_1(t)w_1+f_2(t)w_2)\), one has \(\|F(\zeta)\|\le e^{M^2R^2/2}\) on the unit circle, so the Lagrange remainder is at most \(2e^{M^2R^2/2}(3/5)^n\). Thus \(n\ge C_MR^2\) makes the sample span uniformly approximate the coherent kernels along the curve. If the curve's frequency image also stays in a fixed annular shell, the preceding occupancy argument applies. The barrier is independent of polynomial degree and rules out a better-than-\(R^3\) lattice threshold for this entire bounded holomorphic one-parameter construction class.
+
+This does **not** address arbitrary finite supports: an arbitrary \(A\subset\kappa^{-1}\mathbb Z^2\) need not admit a single holomorphic parameterization with equally spaced samples and an order-\(R^2\) real image. Establishing or refuting a comparable discrete-curvature principle for arbitrary supports is the remaining gap.
+
+## 8. Interpretation and remaining gap
 
 For each fixed degree \(m\), this gives a rational polynomial-curve obstruction at
 \[
