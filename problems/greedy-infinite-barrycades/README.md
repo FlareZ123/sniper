@@ -1,6 +1,6 @@
 # Greedy infinite quasi-barrycades
 
-**Status: open.** Author-level general structure theorem and exact all-column verification of the first 350 rows; independent review and literature priority pending. No original solution counted.
+**Status: open.** Author-level general structure theorem and exact all-column verification of the first 1000 rows; independent review and literature priority pending. No original solution counted.
 
 ## Original questions
 
@@ -10,7 +10,7 @@ M. Dębski, J. Grytczuk, P. Naroski, B. Pawlik, J. Przybyło and M. Śleszyńska
 
 - **[General triangular-band theorem](im-results/periodic-triangular-tails-agent95.md):** every row i>=2 omits between 1 and i-1 integers. If A is its omission set and r=|A|, then for all large k its partial sum is T_(k+r)-d(k+r), with max(A)<=d<=sum(A) and d eventually periodic. Hence every large triangular cell has exactly one sum from the row, and its entries have a bounded periodic perturbation of consecutive natural numbers. A singleton omission necessarily gives an eventual consecutive tail. This is unconditional; no hypothesis on earlier singleton omissions. It also supplies a terminating exact row-specific finite-state certificate in principle.
 - [Omission bound and infinite-tail certificate](im-results/omission-bound-and-tail-agent95.md): every row i is well defined, omits at most i-1 positive integers, and its k-th partial sum is asymptotic to k^2/2 (even error O_i(k^(3/2))). Thus every row is a cofinite quasi-permutation, unconditionally, not merely empirically.
-- An inductive finite certificate proves the complete infinite rows 1 through 350; exactly one omission in each row i=2,...,350 and the relation m_i-1 for 4<=i<=350. Row 350 begins 150020, omits 150019, and reaches its consecutive tail at partial sum 11252925191. This is not a cutoff extrapolation. [Exact checker](sims/greedy_tail_agent95.cpp), compiled C++17 and run locally; first 50 starts agree with A399908.
+- [Triangular-coordinate certificate](im-results/triangular-coordinate-certificate-agent101.md) extends the prior 350-row result to the complete infinite rows 1 through 1000: exactly one omission for i=2,...,1000, and m_i-1 for 4<=i<=1000. Row 1000 begins 1228667, omits 1228666 and reaches its consecutive tail at partial sum 754810684112. [Exact C++ checker](sims/triangular_greedy_agent101.cpp) uses a unique triangular cell for each tail membership query; successful local run, 410,234,556 exceptional prefix points. This is an infinite-continuation certificate, not a cutoff extrapolation. Earlier [350-row checker](sims/greedy_tail_agent95.cpp) remains available.
 - Every successful row has a finite initial permutation of [1,m_i] minus the indicated omission, then m_i+1,m_i+2,... . Previous infinite rows are represented exactly by their exceptional finite prefix sums and triangular translates; no unverified row tails enter the checker.
 
 ## Next obligations
