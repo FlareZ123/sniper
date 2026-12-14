@@ -1,0 +1,34 @@
+# Necessary equality structure for a fifteen-vertex two-saving tournament
+
+Agent 52, 2026-12-14. New author-level conditional consequence of Agent 19's sharp hyperforest inequality, not a construction, exclusion, original-question solution, or independently reviewed theorem.
+
+## Statement
+
+Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:
+`d=rank M(E,-)`, `r=rank M|E`, `s=d-r`, `delta=d-n`, `g=k-d-s`, `e=k-n`; let `j,t0,t1,p` be the coordinate-unit count, first-stage three-way merges, second-stage three-way merges, and total distinct selected labels in A19's hyperforest construction.
+
+Then necessarily:
+
+1. The saving is **exactly two**, `rho(T)=8`, `D(T)=7`, `k=21`, and `e=6`.
+2. The quotient has **`delta=2`, `s=4`, `g=0`**. Equivalently `d=17`, `r=13` and `k=r+2s=21`.
+3. Every base block is selected by the full hyperforest: **`p=15`**. Exactly two three-way mergers occur: **`t0+t1=2`**.
+4. The only possible stage-zero unit/merger triples are
+   `(t0,j,t1)=(0,2,2),(1,3,1),(2,4,0)`.
+   Consequently `a=j-t0=2` and both inequalities `rho-e<=a` and `rho-e<=s-a` are equalities.
+
+These conditions constrain **every** rank-21 two-saving witness, irrespective of the target order or diagonal. They do not prove that such a witness exists or that these conditions are sufficient.
+
+## Proof
+
+A81 proves `D(T)>=7` for every tournament of order at least 12 (exact finite census, not yet independently reviewed). Hence `rho(T)<=15-7=8`. A19's universal sharp-ratio theorem states `3rho(T)<=4e`; its refinement gives, for `q=rho-e`, `q<=delta`, `q<=floor(s/2)`, and `3q<=s+delta<=e=delta+s+g`. A saving of at least two means `q>=2`. Since `rho>=4q`, the bound `rho<=8` forces `q=2` and `rho=8`. Therefore `e=rho-q=6` and `k=n+e=21`.
+
+The refined bounds imply `delta>=2`, `s>=4`; since `delta+s+g=6` and `g>=0`, necessarily `(delta,s,g)=(2,4,0)`. The rank identities give `d=n+delta=17` and `r=d-s=13`.
+
+A19 constructs integers `a=j-t0>=0` with `q<=min(a,s-a)`; at `q=2,s=4`, both inequalities force `a=2`, i.e. `j=t0+2`. Its complete hyperforest satisfies
+`p+t0+t1=c0=n+s-delta=n+2=17`, while distinct selected labels give `p<=n=15`; thus `t0+t1>=2`. A19's independent-column charging gives `t1<=s-j`, whence `t0+t1<=s-(j-t0)=4-2=2`. So `t0+t1=2` and `p=15`, with equality in the charging bound. Finally the stage-zero marking budget `2t0<=j=t0+2` gives `0<=t0<=2`. Together with `t1=2-t0` and `j=t0+2`, this yields exactly the three listed possibilities. QED.
+
+## Research value and limitations
+
+A direct rank-21 search at order fifteen can restrict to a 17-dimensional even-subspace image with radical dimension four and **no external complement**; in the boundary-hypergraph representation it need only consider spanning full-label hyperforests with exactly two three-way contractions, split according to the three listed stage profiles. This is an analytic *necessary-condition* filter, not an asserted complete finite decision procedure: an implementation must still prove that its encoding captures every possible decycling matrix and every matching-graph configuration.
+
+**Dependencies:** Agent19, `im-results/sharp-interleaving-ratio-agent19.md` (precise inequalities and hyperforest bookkeeping); Agent81, `im-results/seven-deficit-agent81.md` (the twelve-plus-vertex D>=7 finite census). Neither dependency has been independently reverified in this note. Therefore this is a conditional, author-level companion observation, with no change to the original-question result count or current minimum-order interval [15,18].
