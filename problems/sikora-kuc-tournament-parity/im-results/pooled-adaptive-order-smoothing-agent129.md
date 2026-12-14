@@ -20,7 +20,7 @@ then b_m is uniformly bounded in terms of epsilon. The same holds if the expecta
 
     limsup E[(K-e_tw(T))/m | N=m,E_m] < 1/30,               (2)
 
-then b_m is uniformly bounded. Again conditioning on K even is allowed. A weaker sufficient hypothesis is that, after deleting k_pool vertices chosen solely from the unmarked tournament, the remainder is switched-transitive, and limsup E[k_pool/m | N=m,E_m]<1/60. These criteria apply to stochastic kernels as well, measuring the *realized* tournament rather than an expected adjacency.
+then b_m is uniformly bounded. Again conditioning on K even is allowed. Another sufficient hypothesis is that, after deleting k_pool vertices chosen solely from the unmarked tournament, the remainder is switched-transitive, and limsup E[k_pool/m | N=m,E_m]<1/60. These criteria apply to stochastic kernels as well, measuring the *realized* tournament rather than an expected adjacency.
 
 **Theorem C (rooted small-cut moment obstruction).** Condition on K even, write K=2M, choose an independent uniform perfect matching of the pooled tournament, and an independent uniform t-subset of its pair indices. Let r be the binary cut rank of the four-arc XOR matrix. Set for fixed q>=1, d=2^q,
 
@@ -114,3 +114,5 @@ The small uniform error times E K/m is o(1); replacement of K/m by 3 in the boun
 This connects finite pooled structural information directly to actual density smoothing, with adaptive order and no assumption of a global low-complexity kernel. It does NOT prove that divergence forces saturation of the moment or low rank; indeed it establishes that divergence would force a quantitative failure of saturation. The remaining major tasks are to control the non-saturating collision regime or show some independent constraint forces the success-conditioned moment above the threshold, and to resolve the rare signed full-order energy branch. No original-solution count change; independent review and external priority pending.
 
 [Exact diagnostic](check_pooled_order129.py), requiring the prior [rank checker](check_inverse_rank129.py), deterministic seed, stdlib Python. PASS window-patterns=8190 reveal-cells=37800 switch-assignments=46481. Checks the exact mixture pair probability and telescoping bound for all occupancy patterns through length 12, and the actual unary tournament parity predicate under every preserving toggle for the sampled finite reveal cells. The concentration proof is analytic and uses A116; diagnostics are not an end-to-end formal certificate.
+
+[Lean finite core](PooledWindow129.lean), blob `ef427f517f9964f08d72481bae80ec7711b7affc`, Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, exit 0; five named reports, mixture_mass axiom-free, all others propext and Quot.sound only. Checks exact mixture normalization, the arbitrary list telescoping lower envelope, and insertion parity arithmetic; the conditional Poisson and affine concentration bridges remain prose.
