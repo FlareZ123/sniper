@@ -67,6 +67,12 @@ The review also derives a general ternary hyperplane-incidence inequality exclud
 
 [New analytic proof](im-results/rank-nine-size47-split27-agent141.md) rules out (27,20) without span hypotheses. For any odd factor size a congruent to 3 modulo 4, normalize its XOR sum to zero. Then the pointwise Walsh inequality (u+1)^2 v^2 <= 2(u^2-1)v^2 implies q >= 3b+2c+(e+b)(e-3b)/N, where q is excess squared mass and c is the overlap of excess with B in this normalization. At (27,20), q>=57, hence q>=60 by collision parity. Exactly five excess profiles survive odd-support/peak constraints; each violates the collision-graph high-degree budget. [Lean companion](sims/BinaryCover27Agent141.lean), blob `13c5d9f3e0e3bc1734066a4ca3e153115d7666c5`, checks all five scalar declarations. Analytic group algebra, Parseval and collision geometry are proved in the manuscript. **Only (23,24) and (25,22) remain for total 47.** Independent review pending; no additional original count.
 
+## Near-periodic rounding and sharp affine-fiber caps (Director)
+
+[New companion proof](im-results/rank-nine-rounding-majorization-director.md), exact blob `ddccab64fd852d5c115cc36c5f19bd6277c01fed`, proves an arbitrary-width quotient rounding theorem: an even factor with zero or two singleton fibers along a nonzero direction t would yield a quotient cover of sizes at most (a,b/2). Thus, using A93's order-256 quotient exclusions, every possible even factor B at total 47 must satisfy |B symmetric_difference (B+t)|>=8 for every nonzero t. In the two remaining splits (23,24) and (25,22) this bounds the even-factor unordered pair counts d_B(t) by 10 and 9 respectively (the b=24 row uses A93's pending certificate). Four-singleton/injective-other-factor case forces all six singleton-pair hole witnesses.
+
+Independent of those quotient exclusions, the general excess and majorization inequalities for affine-fiber occupancy give the following bounds on A's intersection with every affine four- and five-flat, in the two remaining pairs and both orientations: (a,b)=(23,24): (11,14); (24,23): (12,13); (25,22): (12,13); (22,25): (11,13). The complete eight-orientation table is in the proof. [Lean semantic rounding and scalar checks](sims/RankNineRoundingDirector.lean) (blob `93672975d789f252445cd8824861b06f6def3978`) and [exhaustive sorted-profile certificate](sims/RankNineProfileDirector.lean) (blob `2eaee3e87f192fe82f6e9dc0c26c16e30653a604`) pass 14 printed strict declarations: the eight profile exclusions are axiom-free kernel decide and profile enumeration completeness is formalized. General group-to-fiber counting and monotonicity remain analytic. Author-level new companion; independent review pending. No new original count.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
@@ -76,7 +82,7 @@ The review also derives a general ternary hyperplane-incidence inequality exclud
 
 ## Remaining obligations
 
-1. Resolve the rank-nine size-47 decision for the two remaining pairs (23,24), (25,22) in the full-span, aperiodic class; independently review A141's exact (21,26) exclusion. A93 excludes all lower-affine-span and periodic candidates by exact quotient certificates; review the finite enumeration and structural bridges independently. Two independent author derivations exclude size 46.
+1. Resolve the rank-nine size-47 decision for the remaining pairs (23,24), (25,22), subject to full span, the new near-periodic autocorrelation caps and affine-flat occupancy caps. Independently review both A141 exclusions, the Director's new rounding and majorization theorems, and A93's quotient certificates. Two independent author derivations exclude size 46.
 2. Obtain independent checks of the rank-fifteen ternary obstruction and the exact ternary rank-three companion if desired.
 3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
