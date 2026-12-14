@@ -1135,3 +1135,8 @@ Extended the incidence-cone theorem to every prescribed root/second-gate pair. I
 ## 2026-12-14 — linearity wrapper and complete root-gate split
 
 The full incidence-cone root/second-gate theorem now uses a linear/nonlinear dichotomy. In the linear case, root+sink gate+all branches except one chosen in the gate hyperedge is a DRS. In the nonlinear case, two hyperedges share at least two vertices, yielding a 4-cycle and c>=n, so root+all branches+sink gate fits. New file ConeTreeDRS23_Linear.lean proves diffAway_of_linear_intersections constructively from distinct-edge incidence, endpoint existence, a second endpoint, and pairwise intersection<=1; it wraps cone_subdivision_sink_gate_linear. The original 2-uniform branch-gate result is Agent51's prior work; new scope is non-2uniform branch-gate and prescribed sink-gate cases. Strict Lean check --trust=0 -DwarningAsError intended; only propext.
+
+
+## 2026-12-14 — repeated-neighborhood extension
+
+Extended the incidence-cone budget proof to multihypergraphs with repeated sink parent neighborhoods. For q distinct types F_i of multiplicity t_i, let D=Σ(t_i−1), Δ=Σ(t_i−1)(|F_i|−1), and ρ be the cycle rank of the type-incidence graph. Then c=n−1+ρ+Δ and Δ≥D. For branch gate, root+all branches+all but one sink per type is a DRS with n−1+D extra marks. For sink gate: if its type has multiplicity≥2, leave an unmarked twin other than the gate; if multiplicity1 and ρ≥1, add the gate; if multiplicity1 and ρ=0, omit one branch in its hyperedge and use the linear tree proof. The resulting additional-mark counts are <=c in every case. This extension is proved in manuscript but not Lean-formalized; distinguish it from the formally checked distinct-type core.

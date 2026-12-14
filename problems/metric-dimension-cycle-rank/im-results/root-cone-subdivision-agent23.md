@@ -50,6 +50,21 @@ In the root BFS, every branch is at level 1 and every sink at level 2. Every sin
 
 For general hyperedges, the DRS theorem still holds and the parent-mark cost in (P) is the minimum additional branch set making every hyperedge have at most one unmarked element. This manuscript claims only the non-2-uniform extension and the prescribed-sink-gate tree/cycle split as new. It is not a universal pure-sink elimination in arbitrary strong blocks.
 
+
+## Repeated parent neighborhoods (multihypergraph extension)
+
+The distinct-hyperedge hypothesis can be relaxed. Suppose the sink vertices are partitioned into q parent-neighborhood types F_1,...,F_q, where each F_i is a distinct subset of B of size at least two and type F_i occurs with multiplicity t_i>=1. Assume the type-incidence graph on B and {F_i} is connected. Put D=Σ_i(t_i-1), Δ=Σ_i(t_i-1)(|F_i|-1), and let ρ=Σ_i|F_i|-(n+q)+1 be the cycle rank of the type-incidence graph. Then
+c(G)=n-1+ρ+Δ, and Δ>=D.
+
+For a prescribed branch gate, take root, all branches, and all but one sink from each parent-neighborhood class. This is a DRS: distinct types are separated by a branch in their symmetric difference, while any pair of sinks of the same type contains a marked sink. Its size is n+1+D, so it uses n-1+D<=c additional marks.
+
+For a prescribed sink gate in type F_0:
+- If t_0>=2, choose the unmarked representative of F_0 to be different from the gate. The same DRS contains the gate and has n+1+D vertices.
+- If t_0=1 and ρ>=1, add the gate sink to the preceding DRS. Its size is n+2+D, using n+D<=c additional marks.
+- If t_0=1 and ρ=0, the type-incidence graph is a tree. Choose x in F_0, omit branch x, include the gate sink, and mark all but one sink in each other type. The size is n+1+D, using n-1+D<=c additional marks. The tree-case branch/sink witnesses from the linear proof apply to the unmarked sink representatives; pairs involving a marked sink are separated by the root and that sink.
+
+The count inequalities follow from ρ>=0 and Δ>=D; when ρ=0 the type hypergraph is linear. This extension explains why repeated pure sinks have an unavoidable t_i-1 landmark cost, but the cycle-rank surplus pays for it. It is an ordinary mathematical proof, not yet formalized in Lean; the Lean files formalize the distinct-neighborhood core.
+
 ## Lean formalization and evidence
 
 Lean certificate: sims/ConeTreeDRS23.lean. The theorem cone_subdivision_drs formalizes the branch-gate DRS case split for arbitrary incidence systems. The theorem cone_subdivision_sink_gate_tree formalizes the sink-gate tree case under the direct incidence consequences: e0 contains x; distinct hyperedges intersect in at most one branch; common incidence implies the share predicate; and distinct hyperedges have a symmetric-difference witness outside x. These are exactly the elementary consequences of a connected acyclic incidence graph with distinct hyperedges of size at least two. The distance table is exact when share means nonempty intersection.
