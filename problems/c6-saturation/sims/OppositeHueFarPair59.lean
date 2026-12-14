@@ -68,9 +68,23 @@ theorem all_far_to_both_hubs :
   path5 11 9 3 2 4 0 = true ∧ path5 11 9 3 2 0 1 = true ∧
   path5 12 9 3 2 4 0 = true ∧ path5 12 9 3 2 0 1 = true := by decide
 
+/-- Conditional budget lemma for the E_J=3 shared-neighbor subcase.
+If N active connectors contribute at most 2e+2 far vertices each,
+their incidence pattern forces rho >= 2N, and the two marked groups
+cost E_M >= 4, then the defect cannot be negative. This theorem only
+checks the arithmetic consequence; the graph-theoretic hypotheses
+still have to be established for a given branch. -/
+theorem no_negative_from_shared_neighbor_budget
+    (N rho f EM : Nat)
+    (hrho : 2 * N <= rho)
+    (hEM : 4 <= EM)
+    (hfar : f <= 6 + 2 * N) :
+    f + 1 <= rho + 3 + EM := by omega
+
 end OppositeHueFarPair59
 
 #print axioms OppositeHueFarPair59.neighbor_table_symmetric
 #print axioms OppositeHueFarPair59.no_six_cycle
 #print axioms OppositeHueFarPair59.opposite_hue_far_pair_path
 #print axioms OppositeHueFarPair59.all_far_to_both_hubs
+#print axioms OppositeHueFarPair59.no_negative_from_shared_neighbor_budget
