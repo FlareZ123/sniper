@@ -34,7 +34,7 @@ The Lean development formalizes the finite cellwise inequality. The usual double
 
     sum_l min(h_i(l), h_j(l)) <= 3     for every i != j.
 
-Then every row-label multiplicity is at most q+1: at most 7 labels occurrences when q=6, and at most 8 when q=7.
+Then every row-label multiplicity is at most q+1: at most 7 for q=6 and at most 8 for q=7.
 
 **Proof.** Suppose some row r has M>=q+2 occurrences of label c. At most one is the loop, so at least M-1 distinct other rows are joined to r by a c-cell. Each such neighbor s has h_s(c)<=3, because its overlap with h_r is at most 3. For any two such neighbors, their overlap on the other q-1 labels is at most 2, since both contain c at least once.
 
@@ -44,7 +44,7 @@ For each nonheavy neighbor, the projection onto the other q-1 labels has total m
 
 For q=6, there are 5 remaining labels and exactly 35 mass-3 histograms; at least 2*26+5=57 would be required. For q=7, there are 6 remaining labels and exactly 56 mass-3 histograms; at least 2*26+6=58 would be required. Both are contradictions. Thus M<=q+1.
 
-The finite enumeration and both final counting contradictions are kernel-checked in ../sims/PureB0DegreeCap25.lean. The file compiles with Lean 4.36.0-rc2 using:
+The finite enumeration, universe cardinalities, and final counting contradictions are kernel-checked in ../sims/PureB0DegreeCap25.lean. It compiles with Lean 4.36.0-rc2 using:
 
     lean sims/PureB0DegreeCap25.lean
 
@@ -54,10 +54,12 @@ In the special branch where all six B0 rows are pure-owner, every A row receives
 
 The A×A table is symmetric on 12 elements and has output palette size 7, so the theorem above applies: in this branch, no A×A row may contain 9 or more copies of any one label. When k=0, all 12 A rows are type A0 and the A×A output palette is only the six unmarked labels; the q=6 case sharpens the cap to 7.
 
-This is a genuine new necessary restriction on the pure-B0 branch, but it does not yet rule out that branch or any of the six residual k profiles. The general non-pure B0 case remains open: there the six B0 outputs need not give a common one-of-each-label baseline, so the pairwise residual overlap cap 3 cannot be assumed.
+There is one further refinement for A0 rows when k=1. An A0 row has no marked A×A outputs, while an A1 row has exactly K=k+1=2 marked A×A outputs. If an A0 row had M>=8 copies of an unmarked label, at least 7 neighboring A rows would contain that label. Among those neighbors, the marked label cannot be heavy (its count is at most 2), so at most the five other unmarked labels can account for heavy neighbors. At least two neighbors are therefore nonheavy; the six-coordinate mass-3 packing requires 2*26+5=57 distinct vectors, exceeding the universe of 56. Thus in the pure-B0 branch every A0 row has maximum unmarked multiplicity at most 7 for k=0 or k=1, and at most 8 for k=2,...,5. All A1 rows have the general cap 8.
+
+These are genuine new necessary restrictions on the pure-B0 branch, but they do not yet rule out that branch or any of the six residual k profiles. The general non-pure B0 case remains open: there the six B0 outputs need not give a common one-of-each-label baseline, so the pairwise residual overlap cap 3 cannot be assumed.
 
 ## 4. Next research step
 
-Use the pure-B0 cap to remove A×A row shapes with a coordinate at least 9 (or at least 8 when k=0) from that branch's degree-realization master. For non-pure B0 anchors, retain the exact B0-to-A row pattern and compute the pair-specific residual overlap budget rather than subtracting a uniform baseline. Then generate integer support weights on the remaining free cells and verify each proposed gap by exact arithmetic.
+Use the pure-B0 caps to remove A×A row shapes with a coordinate at least 9 from that branch's degree-realization master, and the A0 cap 7 for k=0,1. For non-pure B0 anchors, retain the exact B0-to-A row pattern and compute the pair-specific residual overlap budget rather than subtracting a uniform baseline. Then generate integer support weights on the remaining free cells and verify each proposed gap by exact arithmetic.
 
 No LP output is trusted as a proof. A solver may propose weights, but the final check must recompute every endpoint score, every free-cell maximum over the literal palette, and the total gap. The original issue remains open; no solution-count or minimum claim changes.
