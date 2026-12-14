@@ -87,3 +87,7 @@ All three p=2 multipliers strictly improve the p=1 cut by one. They have been se
 ## Next decisive step
 
 Integrate the full p,q-indexed cuts into the exact order-24 profile model, beginning with the (r,m)=(14,10),(16,8),(17,7) slices. Compare certified integer bounds against the frozen baseline; report only actual branch closures, not a stronger relaxation as a graph exclusion.
+
+### Exhaustive parameter sweep for order 24
+
+The exact script also sweeps every nontrivial parameter tuple with n=24, r=10,...,23, m=24-r, 2<=s<=min(r,m), 1<=t<s, 1<=k<=r-s+1, and 2<=q<=r-t. It finds **246** tuples where some p>=2 gives a strictly larger L_{p,q} than p=1. Of these, 234 are improved by p=2 and 12 by p=3; the maximum multiplier gain over p=1 in this finite parameter sweep is one. Counts by r are: 10:1, 11:1, 12:6, 13:7, 14:14, 15:22, 16:28, 17:39, 18:48, 19:41, 20:29, 21:10; r=22,23 have none. This is exhaustive over the stated integer parameter domain, not over graphs and not a proof that any listed clique profile is realizable. It supplies a complete candidate-cut library for integrating into the order-24 profile investigation.
