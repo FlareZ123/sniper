@@ -53,6 +53,28 @@ This resolves a potentially dangerous edge case in the general transfer formula:
    \]
    Thus replacing \(1/e\) by \(\lceil2^{32}/e\rceil/2^{32}\) changes the quotient by less than \(1/e\), so the computed floor is exact. Row sums are bounded by \(28C=917,280\), within signed 32-bit range; the stored cap fits signed 16-bit range with the sentinel strictly above it.
 
+## Whole-row derivation for both predecessor types
+
+The remaining code paths can be reconstructed directly from the literal parking rule. Let the visible holes of a frozen survivor be \(y_1<\cdots<y_k\), put \(y_{k+1}=L\), and set \(d_j=y_{j+1}-y_j\). Write \(w_j\) for the value of the projected successor after inserting the new youngest car at \(y_j\), and \(v\) for insertion into a tail vacancy; set \(w_0=0\) for failure. If the hidden tail's initial occupied run has length \(r\), then:
+- exactly \(d_j\) preferences map to visible hole \(y_j\);
+- exactly \(r\) tail preferences before the first tail vacancy map to \(y_k\) (or fail if \(k=0\));
+- the other \(G-r\) tail preferences map to a tail vacancy.
+
+Thus the whole row is
+\[
+Gv+\sum_{j=1}^k d_jw_j+r(w_k-v).
+\]
+Minimizing over the feasible run lengths gives precisely the already formalized tail correction.
+
+For a full predecessor, first remove its oldest car to obtain the frozen survivor. If the oldest car is in the tail, the full predecessor has \(h+1\) tail cars and the same visible projection. Minimizing over all such literal tail placements therefore gives the same row with \(\phi(h+1,w_k-v)\), exactly the code's of branch. If the oldest car occupies visible hole \(y_j\), all \(d_j\) preferences that formerly parked there are redirected to \(y_{j-1}\), or fail for \(j=1\). If \(j=k\), the additional \(r\) tail preferences formerly directed to \(y_k\) are redirected too. With \(\Delta=w_{j-1}-w_j\), the exact row is
+\[
+Gv+\sum_i d_iw_i+d_j\Delta+
+\phi\!\left(h,w_k-v+\mathbf 1_{j=k}\Delta\right).
+\]
+This is the code's base-plus-gap-delta case for \(j<k\), and its recomputation of the tail minimum with slope-plus-delta for \(j=k\). It explains the multiplicity \(d_j+\mathbf 1_{j=k}r\) without minimizing separate destinations.
+
+Every full predecessor has a unique oldest site: it is either one of the survivor's visible holes or a tail vacancy. Conversely each such insertion is a literal feasible predecessor. The ol buffer takes the minimum over every visible-hole insertion mapping to a predecessor projection; the of buffer covers the tail-oldest class. The age-mask quotient/remainder lemma accounts for the ownership rotation after these two predecessor types have been populated. This reconstructs the whole-row formula and all predecessor cases; the remaining independent-review question is whether every low-level buffer/index mapping is a faithful implementation of these mathematical classes.
+
 ## Independent native replay
 
 I reconstructed the current C++ transfer source in the local runtime, compiled it with GNU C++17/OpenMP, and executed both exact n=28 parameter sets. Both processes exited 0 with all assertions intact. The replay produced the complete 37-row lower log and 52-row upper log. It reproduced the reported terminal all-state minima/maxima (245/28992 for meter 10; 1745/30340 for meter 11) and the minimum empty-state scores over lengths 23 through H−1 (10029 and 6769). The terminal empty scores were 23258 and 28455. The state totals were 837,716,891 and 1,417,855,148 respectively. This is a local semantic replay of the fetched source text, not a byte-identical checkout of the source blob.
