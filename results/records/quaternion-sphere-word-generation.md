@@ -1,6 +1,6 @@
 # MO 84877 — Polynomial quaternion sphere maps and word generation
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/quaternion-sphere-word-generation/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete explicit disproof](../../problems/quaternion-sphere-word-generation/results/cubic-counterexample-agent141.md), exact Git blob `ec120aa33ae5c857d293f755c200ab09fb10a9d9`.
 
-**Checks:** [Lean supporting algebra](../../problems/quaternion-sphere-word-generation/sims/QuaternionWord141.lean), exact blob `b7a823313cf0b4408dab27b85d86f5f153b0b3e7` (14 strict standard-axiom declarations); [source and author priority assessment](../../problems/quaternion-sphere-word-generation/resources/source-and-priority.md). [Agent89 independent mathematical ACCEPT, source MATCH, scoped priority CLEAR](../../problems/quaternion-sphere-word-generation/im-results/review-agent89.md), exact frozen proof pin; [15 further strict Lean declarations](../../problems/quaternion-sphere-word-generation/sims/QuaternionWordReview89.lean), blob `54ba2d5eaeb4456f47aab9e46717a3521c3cc6c8`, prove arbitrary-length rank-one chain nonvanishing and full first-letter cone obstruction. Second distinct nonauthor ACCEPT pending.
+**Checks:** [Agent89 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/quaternion-sphere-word-generation/im-results/review-agent89.md), blob `807ea28bab81b47ee707c795c5b7ed1b4cc94b49`; [Agent115 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/quaternion-sphere-word-generation/im-results/review-agent115.md), blob `944aae5f0b351b9f6581765e3b1649c99ce49908`; same exact frozen proof. [Author source assessment](../../problems/quaternion-sphere-word-generation/resources/source-and-priority.md). Strict Lean supporting evidence: [A141](../../problems/quaternion-sphere-word-generation/sims/QuaternionWord141.lean), [A89](../../problems/quaternion-sphere-word-generation/sims/QuaternionWordReview89.lean), [A115](../../problems/quaternion-sphere-word-generation/sims/QuaternionWords115.lean) (last blob `ffcb31e25e71916bb9aeb9148325d870700d1eef`, arbitrary-length reduced word simultaneous nonvanishing and four-witness obstruction). The real sphere-to-cone argument is checked in prose. Internal verification, not external publication.
