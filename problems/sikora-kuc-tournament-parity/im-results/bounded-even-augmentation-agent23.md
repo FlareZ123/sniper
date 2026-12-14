@@ -12,11 +12,13 @@ All constants below are independent of \(m\). Independently of the actual sample
 
 Fix integers \(K\ge1\) and \(B\ge2\). Given a successful actual sample \(T\) and the reference, let a **bounded even augmentation group** be a group of at most \(K\) distinct cores, with a prescribed positive even count \(h_i\le B\) in each of those cores. The group is eligible if independent ghosts of these counts, sampled from the normalized core laws, have conditional probability at least \(\gamma>0\) of making \(T\cup\{\text{all the ghosts of the group}\}\) satisfy \(E_{m+\sum_i h_i}(c)\). Both the group and the counts may depend on \(T\) and the reference. In particular all old vertices as well as all added vertices must have target parity after the augmentation. No restriction is imposed on the defect edges *within* the group.
 
-**Theorem.** If the expected maximum number of pairwise core-disjoint eligible groups is at least \(\beta m\), then
+**Theorem (realized packing, strongest form).** Independently of the successful actual sample \(T\), sample ghost Poisson pools of intensity \(mp\) on the cores. A realized augmentation group consists of at most \(K\) distinct cores and a nonempty chosen subset of ghosts from each of them, of positive even size at most \(B\), such that adding all those ghosts to \(T\) preserves the target \(c\) at every old and new vertex. Both the group and chosen ghost subsets may be determined *after* observing \(T\) and the ghost pools. If the expected maximum number of pairwise core-disjoint realized groups is at least \(\beta m\), then
 \[
- b_m\le C(\delta,A,R,L_1,L_2,K,B,\beta,\gamma).
+ b_m\le C(\delta,A,R,L_1,L_2,K,B,\beta).
 \]
-It suffices to have any measurable packing with this expected cardinality. The assertion also holds with prescribed sample-dependent subcells of mass at least \(\tau/m\) in place of full normalized cores: replace \(\gamma\) by \(\gamma\min(1,\tau/A)^{KB}\).
+It suffices to have any measurable packing with this expected cardinality.
+
+**Preassigned-probability corollary.** If the expected maximum number of pairwise core-disjoint eligible groups (in the earlier, pre-ghost sense) is at least \(\beta m\), the same conclusion holds, with the constant also depending on \(\gamma\). Indeed demand the prescribed ghost counts exactly: each count has probability at least \(\min(1,\min_{2\le h\le B,\ h\ {\rm even}} e^{-A}\delta^h/h!)\), and conditional on counts the ghosts have the required independent laws. The assertion also holds with prescribed sample-dependent subcells of mass at least \(\tau/m\) in place of full normalized cores: replace \(\gamma\) by \(\gamma\min(1,\tau/A)^{KB}\). The realized packing version is strictly less demanding: no predetermined group needs a fixed positive success probability. Section 6 gives a usable aggregate-witness criterion for sparse cross defects.
 
 This includes arbitrary bounded zero-sum circuits of half-trade syndromes and, more generally, augmentations with cross defects between the added labels. Unlike the earlier equal-column matching criterion, no uniform random circuit matching is needed. It also subsumes the bounded rooted-trade sufficient criterion when the latter's two local states are the actual roots and those same roots plus even numbers of ghosts: keep the actual roots fixed and use their ghost additions as the augmentation. The low-rank alternative of the separate affine-code theorem is not subsumed.
 
@@ -59,20 +61,11 @@ Every reveal made above is a deterministic function of the geometry and revealed
 
 ## 3. The actual successful sample supplies many available zero-sum groups
 
-In this section temporarily condition on \(N=m,E_m(c)\), and let \(T\) be the actual sample. Generate potential free marks and ghosts on all cores before activating any. Use a measurable eligible packing of expected size at least \(\beta m\).
+In this section temporarily condition on \(N=m,E_m(c)\), and let \(T\) be the actual sample.
 
-Discard groups with some core containing more than \(B_0\) actual labels, where \(B_0\ge2/\beta\) is an integer. At most \(m/B_0\) disjoint groups are lost. For each remaining group demand:
+First reduce the strongest realized-subset premise to a whole-pool premise at the ghost intensity used in Section 2. Add independent extra ghosts of intensity \(mp\), so the combined potential pools have intensity \(2mp\) and still contain the original chosen augmentation packing. Discard groups touching a core whose combined ghost count exceeds \(B_1\). Since the number of cores is at most \(m/\delta\), the expected loss is at most \((m/\delta)\Pr({\rm Pois}(2A)>B_1)\). Choose fixed \(B_1\) making this at most \(\beta m/2\). Independently retain every combined ghost with probability \(1/2\), so the retained pools have the exact independent intensity \(mp\). In each surviving group the probability that precisely its chosen augmentation subset is retained in each of its cores is at least \(2^{-KB_1}\). The expected number of disjoint whole-pool augmentation groups in the retained process is therefore at least \(\beta_0m\) with \(\beta_0=(\beta/2)2^{-KB_1}>0\). This estimate uses an auxiliary coupling only; the observer sees the retained ghost process and not the original designation. If the premise already concerns whole-pool groups, this initial thinning is unnecessary and one may use \(\beta_0=\beta\).
 
-* all actual labels of its cores are fixed by their potential free marks;
-* there are exactly \(h_i\) potential ghosts in each of its cores;
-* together those ghosts give its prescribed parity-preserving augmentation of \(T\).
-
-Conditional on \(T\) and reference data, this preliminary event has probability at least
-\[
- q=2^{-KB_0}\gamma
- \min\left(1,\min_{\substack{2\le h\le B\\h\ {\rm even}}}e^{-A}\delta^h/h!\right)^K>0.
-\]
-This bound is uniform for all \(0<\epsilon\le1/2\). The expected number of preliminary groups is at least \(q\beta m/2\).
+Now generate the free marks on all actual labels, independently of the ghost experiment. Use a measurable whole-pool augmentation packing of expected size at least \(\beta_0m\). Discard groups with some core containing more than \(B_0\) actual labels, where \(B_0\ge2/\beta_0\) is an integer. At most \(m/B_0\) disjoint groups are lost. For each remaining group demand that all actual labels of its cores are fixed by their potential free marks. Since every group has at most \(KB_0\) actual labels, this preliminary event has conditional probability at least \(q=2^{-KB_0}\), uniformly for all \(0<\epsilon\le1/2\). The expected number of preliminary groups is at least \(q\beta_0m/2\). Their potential candidates are exactly the whole ghost pools of the respective groups, so each preliminary group is a literal successful augmentation of \(T\).
 
 Form the potential defect graph using all potential free/ghost candidate pools, ignoring activation. Its expected edge count is at most \(C_D m\), where
 \[
@@ -80,9 +73,9 @@ Form the potential defect graph using all potential free/ghost candidate pools, 
 \]
 To see this, bound the number of core edges by the number of cross-defect label pairs, and bound actual-actual, actual-ghost, and ghost-ghost expectations by \(\binom m2 L_2p^2(H)\), \(m^2L_1p^2(H)\), and \(m^2p^2(H)/2\), respectively. Ignoring free marks only increases the count. The first two marginal hypotheses suffice; the independent reference lets them be used conditionally on that reference.
 
-Discard preliminary groups touching a core of potential degree greater than \(D\). At most \(2|E_{\rm pot}|/D\) disjoint groups are lost, so with integer \(D\ge\max(1,8C_D/(q\beta))\) the expected remaining number is at least \(q\beta m/4\). For each surviving preliminary group, activate all of its cores and deactivate all potential neighbors outside the group. Conditional on the entire potential experiment this occurs with probability at least \(2^{-K(1+D)}\). Hence the expected number of activated preliminary groups with no exterior candidate defects is at least
+Discard preliminary groups touching a core of potential degree greater than \(D\). At most \(2|E_{\rm pot}|/D\) disjoint groups are lost, so with integer \(D\ge\max(1,8C_D/(q\beta_0))\) the expected remaining number is at least \(q\beta_0m/4\). For each surviving preliminary group, activate all of its cores and deactivate all potential neighbors outside the group. Conditional on the entire potential experiment this occurs with probability at least \(2^{-K(1+D)}\). Hence the expected number of activated preliminary groups with no exterior candidate defects is at least
 \[
- a m,\qquad a=(q\beta/4)2^{-K(1+D)}>0.
+ a m,\qquad a=(q\beta_0/4)2^{-K(1+D)}>0.
 \]
 The groups are disjoint, and the bound is uniform in \(\epsilon\). Independence of the different groups' activation events is unnecessary.
 
@@ -124,5 +117,46 @@ In each conditional cell with \(Q\ge am/4\), pigeonhole the positive integer gap
 * In every divergent bounded-tilt sequence with an independent natural-scale reference partition, for every fixed \(K,B,\gamma>0\) the expected maximum packing of eligible augmentation groups is \(o(m)\). Equivalently a divergent sequence cannot have a positive density of *any bounded even additions supported in boundedly many cores*, even if their cross defects interact and no individual core is rich. This is a stronger necessary obstruction than either equal-column matching or connected local trade alone.
 
 What is **not** proved: that all frequent-completion optimizers force bounded augmentations. Private anchor syndromes, high-distance syndrome codes without bounded zero-sum circuits, and the rare full-order energy branch remain genuine obstacles. The theorem uses a different, biased weighted law from [anchor-syndrome half-trade smoothing](anchor-syndrome-half-trades-agent23.md); it does not extend the uniform affine-code rank-surplus bound to arbitrary biased affine laws. The expected packing hypothesis is substantive and not implied solely by \(p^2(H)=O(1/m)\).
+
+
+## 6. Aggregate witness intensity under rowwise natural-scale defects
+
+This section makes the realized-packing hypothesis accessible even when each fixed core pair has augmentation probability \(O(1/m)\). Assume the additional rowwise cross-defect bound \(p\{y:(x,y)\in H\}\le R'/m\) for almost every \(x\) in the cores, as in the completion-cell partition of A46.
+
+In the intensity-\(mp\) ghost-only graph on cores, join \(i,j\) if their ghost pools have at least one cross defect. For every fixed integer \(r\ge1\),
+\[
+ \mathbb E\sum_i d_i^r\le C_r m,
+\]
+where \(d_i\) is the degree of core \(i\). Indeed conditional on its \(k\) ghost labels \(x_1,\dots,x_k\), the number \(Z_\ell\) of exterior ghost defect neighbors of \(x_\ell\) is Poisson of mean at most \(R'\). There is no independence assumption among the \(Z_\ell\). Since \(d_i\le\sum_\ell Z_\ell\), convexity gives \(\mathbb E[d_i^r\mid x_1,\dots,x_k]\le k^r \mathbb E[{\rm Pois}(R')^r]\) (and zero at \(k=0\)). The core count has mean at most \(A\), so summing over at most \(m/\delta\) cores proves the bound, uniformly in the independent reference.
+
+Call a core set \(J\), \(1\le|J|\le K\), a connected witness if some realized augmentation using its cores as in the theorem exists, and the set of its cores is connected in this ghost defect graph (singletons are connected). We count distinct core sets, not different choices of ghost subsets.
+
+**Aggregate-witness corollary.** If the expected number of distinct connected witnesses under the actual successful sample and ghost pools is at least \(\xi m\), then \(b_m=O(1)\). No lower bound on any individual witness probability is required.
+
+Here is the packing argument, including a degree-tail estimate which does not assume independent core-edge events. For a finite graph and integer \(l\ge1\), the number of oriented length-\(l\) walks visiting any vertex of degree \(>D\) is at most
+\[
+ \frac{l+1}{D}\sum_v d_v^{l+1}.
+\]
+For a graph with edges, choose a stationary simple random walk \((V_0,\dots,V_l)\) with initial mass \(d_v/(2|E|)\). The reciprocal probability of a particular oriented walk is \(2|E|\prod_{t=1}^{l-1}d_{V_t}\). The high-degree visit indicator is at most \(\sum_{t=0}^l d_{V_t}/D\). Multiplying these expressions and applying Hölder with \(l\) factors, all having the same stationary marginal (repeated times allowed), proves the bound. A graph without edges has no such walks.
+
+Any connected set of \(h\ge2\) vertices has a spanning-tree traversal of length \(2(h-1)\) visiting exactly those vertices. Choosing a canonical traversal is an injection from such vertex sets to walks. Hence the number of connected witnesses of size at most \(K\) meeting a vertex of degree \(>D\) is at most
+\[
+ \frac1D\sum_v d_v+\sum_{h=2}^K\frac{2h-1}{D}\sum_vd_v^{2h-1};
+\]
+the first term covers singletons. Its expectation is \(O_{K,\delta,A,R'}(m/D)\). Choose fixed \(D\) so at least \(\xi m/2\) connected witnesses remain in expectation after deleting all such witnesses. In the induced graph on degree-\(\le D\) cores, each vertex belongs to at most
+\[
+ L=\sum_{h=1}^K\max(1,D)^{2(h-1)}
+\]
+connected sets of size at most \(K\), by the same tree traversal starting at that vertex. A greedy disjoint packing of the remaining witness sets has size at least their number divided by \(KL\), since choosing one set deletes at most \(KL\) others including itself. The expected packing is at least \(\xi m/(2KL)\), so the realized-packing theorem applies.
+
+**In particular, for two-core defect repairs**, let \(q_{ij}(T)\) be the conditional probability that two independent labels from each normalized core \(i,j\) give a successful four-vertex augmentation and that at least one of the four cross edges of these new pairs is a defect. If
+\[
+ \mathbb E_{\nu,\mathrm{ref}}\sum_{i<j}q_{ij}(T)\ge \xi m,
+\]
+then \(b_m=O(1)\). The event that the ghost pools at \(i,j\) have exactly two labels each has probability at least \((e^{-A}\delta^2/2)^2\); conditional on those counts their labels have exactly the required law. Hence the expected number of connected witnesses of size two is linear. The same argument works for aggregate sums over connected groups of any bounded size with prescribed bounded even occupancies. This new formulation targets the case of genuinely dispersed sparse defect interactions: an individual edge probability may tend to zero while the sum over all pairs grows linearly.
+
+The corollary imposes actual parity-preserving augmentation, not merely a cross-edge discrepancy. It does not assert that every natural-scale defect graph has linearly many connected augmentation witnesses. In particular a forest of defects may have incompatible local targets, and a private high-rank syndrome system can avoid all bounded zero-sum groups.
+
+Finite verification: [EvenAugmentation23.lean](EvenAugmentation23.lean), strict Lean 4.36.0-rc2 PASS, eight declarations using only standard axioms or none, proves group complement invariance for an arbitrary syndrome row, complementary weighted counts, zero-word gap and denominator-cleared odds product. The analytic probability, graph-walk moment and packing arguments are in the manuscript.
 
 Dependencies: the unary Poisson identity (rederived above), the prior hidden-membership and degree-truncation mechanisms of [cross-core trades](two-core-parity-trade-agent23.md) and [anchor-syndrome smoothing](anchor-syndrome-half-trades-agent23.md), and standard Poisson splitting, Chernoff, and Stirling bounds. Independent review and scoped novelty checks pending. No original verified count change.
