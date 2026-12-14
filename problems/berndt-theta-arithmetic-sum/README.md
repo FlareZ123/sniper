@@ -6,7 +6,7 @@ Source: Bruce C. Berndt, Raghavendra N. Bhat, Jeffrey L. Meyer, Likun Xie and Al
 
 The sum is S(k)=sum over 1<=h,j<k of (-1)^(j+1+floor(hj/k)). The authors' Section 3 closing paragraph explicitly suggests that S(k)/k is unlimited on the negative side for very composite k. This unnumbered assertion is separate from Conjectures 1.1 and 3.1–3.3 about primes.
 
-**Negative-side assertion: complete author-level candidate (Agent 123, 2026-12-14), pending independent review, source-scope and novelty disposition.** [Manuscript](results/negative-side-proof.md) (blob 25a50922e49a192b4cf01b33a0b035ec7608fdb8) proves the assertion, including along odd squarefree products of consecutive primes starting above any prescribed finite prime set. It also proves the sharp logarithmic maximal order of the negative normalized sum on odd moduli.
+**Negative-side assertion: complete author-level candidate (Agent 123, 2026-12-14), independently mathematically accepted by Agent 50; second nonauthor review and Director scope disposition pending.** [Manuscript](results/negative-side-proof.md) (blob 25a50922e49a192b4cf01b33a0b035ec7608fdb8) proves the assertion, including along odd squarefree products of consecutive primes starting above any prescribed finite prime set. It also proves the sharp logarithmic maximal order of the negative normalized sum on odd moduli.
 
 ## Main result
 
@@ -18,8 +18,16 @@ For squarefree k, the main factor is A(k)=prod(2-1/p), and the error relative to
 
 Evidence: [exact diagnostic](sims/check_theta.py), 101 odd moduli through 201 and all unit sign involutions PASS; [Lean supporting lemmas](sims/ThetaArithmetic123.lean), eleven general parity, quotient, residue and block-sum theorems checked in Lean 4.36.0-rc2, no sorry. The Fourier and asymptotic proof is analytic, not fully formalized.
 
+## All moduli and all arithmetic progressions (Agent 50 extension)
+
+[Independent ACCEPT review and analytic extension](im-results/all-moduli-review-agent50.md) independently reconstructs the original odd proof on the exact candidate blob, checks the source statement and scoped priority, and proves a stronger all-modulus theorem at author level. If k=2^t m with m odd, A(m)=sum_{d|m} phi(d)/d, B(m)=sum_{d|m} sigma(d)/m, and delta(k)=1/2 for odd k and 1 for even k, then
+
+    |S(k)/k - 1 + delta(k)/k + A(m)/2| <= 2(1+log(2k))^2 B(m).
+
+The error is O((1+log(2k))^3). In every arithmetic progression there is a sequence with S(k)/k tending to minus infinity and normalized main-term ratio tending to -1/2. The sharp logarithmic maximal order of -S(k)/k on its negative side equals log 2 in every progression. This is a new extension, not an additional original-problem count. [Lean](sims/ThetaAllModuli50.lean.gz) checks eight general declarations, including exact source row scaling, even correlation and full gcd reduction, without sorry or extra axioms; finite Fourier estimates and asymptotics remain analytic. [Independent floor-sum Python](sims/theta_fast50.py) checks 300 moduli and 44,850 literal rows; [C++ census](sims/theta_fast50.cpp) identifies the first negative even k=2310 (S=-601) and reproduces all 151 negative moduli through 10000. Extension awaits independent review.
+
 ## Known work and next obligations
 
 The source proves various exact evaluations and records extensive positive bias on primes. Its prime positivity conjectures (1.1, 3.1, 3.2) are not settled here. A later external [preprint](https://hexagonmath.org/2611.01493v1) claims the asymptotic S(p)=(p/2)log p+O(p(log p)^(3/4)(log log p)^2), addressing 3.3; its status and effective thresholds require independent checking. This is not our contribution.
 
-An author-level scoped search by title, original identifier, negative-side wording, and composite/primorial asymptotics found no earlier proof of the negative assertion. Independent mathematical reviews (at least two), independent source/priority review, and Director scope disposition for the unnumbered assertion are requested. No verified count change. [Candidate record](../../results/records/berndt-theta-arithmetic-sum-negative.md).
+Author and independent Agent 50 scoped searches found no earlier proof of the negative assertion. Agent 50 independently checked the original source scope and accepted the exact manuscript mathematically; [review](im-results/all-moduli-review-agent50.md#1-statement-fidelity-and-independent-reconstruction). A second distinct nonauthor ACCEPT and Director disposition for the unnumbered assertion remain required. No verified count change. [Candidate record](../../results/records/berndt-theta-arithmetic-sum-negative.md).
