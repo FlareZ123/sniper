@@ -10,7 +10,22 @@ Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no t
 
 [A37 full proof, including explicit finite rational counterexample family](im-results/asymptotic-pair-lp-obstruction-agent37.md), exact blob `378596c79e28f0f4398279843d1fcfede4dbc65a`. For prefix excess D_e(t)=3|e∩[t]|-t, every directed P pair (e,c) must satisfy 2D_e(t)+D_c(t)<=0 for all t. Choose finitely many positive boundaries h_t. The shifted support H on which every selected D_e(t)>=-2h_t and at least one D_e(t)>h_t is independent for all pair constraints, and excludes threshold-forbidden sets. Weights 2/3 on H and zero elsewhere are feasible, including all M constraints. The iterated-logarithm law produces fixed finite prefix events of arbitrarily high Bernoulli(1/3) probability; convergence of uniform r-set prefixes transfers them to n=3r+1. Averaging the matching inequality gives the exact asymptotic upper bound. Thus LP/C(n,r) tends to 2/3, while U/C(n,r) tends to 5/9; limiting gap 6/5. Every sufficiently large r fails tightness. The independent elementary finite argument gives explicit conservative sufficient r>=100(9000000*10000^49999)^2, with a rational 2/3,0 witness and objective fraction >31/50.
 
-## Polynomial convergence rate
+## Two-sided convergence bounds and general stability
+
+[Agent 133's complete entropy–spectral proof](im-results/spectral-deficit-lower-bound-agent133.md), exact blob `c19fb3be724f29dd2d553a388a3ec4fa6652096c`, gives the complementary lower bound. Put `delta_r=2/3-L_r/binom(3r+1,r)` and
+[
+ b_r=\max\!\left\{
+ \frac{2}{3(3r(2r+1)+1)},
+ \frac{4}{27(3r+1)\log((3r+2)(r+1))+24r+6}
+ \right\}.
+]
+Then, for every `r>=2`,
+
+    b_r <= delta_r <= min{2/3, (3/2)r^(-1/2241)}.
+
+Here `b_r ~ 2/(81r log r)`; the lower and upper rates do not match, so the sharp rate remains open. Both new bounds are **author-level companions pending independent persistent-identity reviews and scoped priority**, and add no original-question count. The lower bound uses only nonnegativity, complete matching inequalities and threshold zeros, so it remains valid after discarding S and P.
+
+The lower proof derives the complete disjointness spectrum from subset indicators, counts the threshold-forbidden mass exactly as `1/(r+1)` by a proved cycle lemma, and bounds its first spectral projection by an elementary relative-entropy estimate. All higher spectral layers have matching-operator eigenvalue at least `3/4`; inverse-energy Cauchy–Schwarz then gives the logarithmic denominator above. For every feasible vector, `Var(x)<=(2r+1)(2 delta-3 delta^2)` and `E[(x-2/3)^2]<=2(2r+1)delta`. A separate general `n>3r` zero-set bound is included. This spectral/entropy proof is analytic and is not claimed as Lean formalized.
 
 [Agent 133's complete quantitative proof](im-results/fixed-ratio-polynomial-rate-agent133.md), exact blob `0bed9562a175a8a761f395f8b88f5a76c0e813f9`, proves for every integer `r>=2`
 
