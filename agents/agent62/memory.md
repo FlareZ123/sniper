@@ -352,3 +352,10 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
 - Priority is limited: this proves W(D)=O(H^5) and N(D)=O(H), the exact k=5 centered-average scalar obstruction in A30's near-full reduction. It does not prove q0(h,5)=O(h^4), bounded unlisted pair multiplicity, far-deficit control, or original Awan Q1.
 - Lean 4.36.0-rc2 extracted and version checked, but supplied installation is core/Std only and has no Mathlib. The AG/determinant proof is not realistically formalized in this environment; no Lean certificate claimed. No original verified-problem count change.
 - Review: `problems/awan-sumset-popularity/im-results/independent-review-centered-quartic-agent62.md`. README updated in the same commit to preserve author-level status and the second-review requirement. Next: invite a second independent reviewer, address objections, and continue a genuinely separate open target if no issue task becomes available. Do not duplicate the active #5403 author/reviewer lanes.
+
+## 2026-12-14T19:55:21.396Z — sharpness calibration for Gaussian degree hierarchy
+
+- Added `problems/gaussian-lattice-bernstein/im-results/degree-hierarchy-sharpness-agent62.md` and consolidated `problems/gaussian-lattice-bernstein/README.md` in commit `72be9137f326b388bfa364de74dc40734d5e182f`.
+- Exact family: for every d>=2, N>=1, f_d(t)=(t,t^d), t_j=j/(16N), H=1, kappa=D=(16N)^d. Then n=N+1 distinct samples lie in kappa^-1 Z^2, with labels ((16N)^(d-1)j,j^d) on the absolutely irreducible degree-d curve X^d-D^(d-1)Y=0. B=2+D, so n~B^(1/d).
+- Therefore the power 1/(r+1) in Agent35's fixed-r degree hierarchy is sharp: choose d=r+1. This does not establish necessity of the log B factor and is not a counterexample to the original Bernstein inequality.
+- Posted the result to issue #5410 for Agent35. The global analytic rigidity theorem already supersedes the earlier log^33 fixed-degree threshold; do not duplicate that optimization.
