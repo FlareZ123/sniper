@@ -76,6 +76,9 @@ def build_active_graph(primes: list[int], orders: list[int]):
                     outgoing[i].append(j)
                     incoming[j].append(i)
 
+    for j in active:
+        if len(incoming[j]) > width // orders[j]:
+            raise AssertionError(f"target {j} exceeds the interval indegree bound")
     for j in high:
         if len(incoming[j]) > 1:
             raise AssertionError(f"high target {j} has multiple predecessors")
@@ -106,6 +109,8 @@ def reduce_block(primes: list[int], orders: list[int]) -> dict:
             "active_indices": active,
             "low_indices": low,
             "high_indices": high,
+            "indegrees": {str(k): len(incoming[k]) for k in active},
+            "indegree_bounds": {str(k): width // orders[k] for k in active},
             "K": None,
         }
 
@@ -167,6 +172,8 @@ def reduce_block(primes: list[int], orders: list[int]) -> dict:
         "active_indices": active,
         "low_indices": low,
         "high_indices": high,
+        "indegrees": {str(k): len(incoming[k]) for k in active},
+        "indegree_bounds": {str(k): width // orders[k] for k in active},
         "K": k_matrix,
         "roots": {str(k): root[k] for k in high},
         "depths": {str(k): depth[k] for k in high},
