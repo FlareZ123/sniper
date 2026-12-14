@@ -134,11 +134,5 @@ theorem uniform_gap_from_one_singleton (c delta x : Nat)
     (hx : 1 <= x) :
     c + 2*delta >= 52 := by omega
 
-/-- F=07 has no adjacent singleton contribution and gives the tradeoff
-    directly. -/
-theorem uniform_gap_F07 (c delta : Nat)
-    (h : c + 2*delta >= 52) :
-    c + 2*delta >= 52 := by omega
-
 
 end FinalOrbitTwoArcBound
