@@ -143,6 +143,57 @@ Combining (1) and (8) gives the all-density interpolation
 \]
 This is a precise strong low-density improvement, but the universal \(O(n)\) factor alone cannot resolve the intermediate-scale \(n/R\) objective.
 
+## Universal small-rank annular exclusion: no lattice hypothesis at all
+
+The finite-coset theorem (13) has a genuinely unrestricted consequence for **all finite real center sets**, with no lattice spacing, shape, projection, or separation condition. It quantitatively shows that a rank-\(n\) coherent-state span cannot support substantial integrated A130 annular occupancy at imaginary radius \(R\) unless \(n\) is at least a constant multiple of \(R^2\).
+
+**Theorem (unrestricted real supports).** Let \(A\subset\mathbb R^2\) be *any* set of \(n\ge1\) distinct real centers, and let \(E_R\) be the precise A130 capped spatially weighted shell functional. Then for **every** \(R>0\),
+\[
+\boxed{\quad
+\int_{\mathbb R^2}E_R(x)\,dx
+\le \frac{96e\pi^2}{c^4}\,n^4\,
+\exp\!\left(-\frac{15}{16}R^2+2n\log(14e)\right).
+\quad}\tag{16}
+\]
+The same bound holds without the cap. Consequently, whenever \(n\le R^2/16\),
+\[
+\boxed{\quad
+\int E_R\le \frac{96e\pi^2}{c^4}\,n^4e^{-7R^2/16}.
+\quad}\tag{17}
+\]
+In particular, along any sequence \(R\to\infty\) with \(1\le n\le R^2/16\), the integrated occupancy is exponentially small in \(R^2\), uniformly in the center geometry.
+
+**Proof.** Set \(M=n\) and choose an **auxiliary** reciprocal parameter
+\[
+\kappa_1=\frac{R}{4\pi n}.
+\]
+Every finite collection of \(n\) longitudinal real center coordinates is, tautologically, contained in the union of **at most \(M=n\) cosets** of \(\kappa_1^{-1}\mathbb Z\): use one class through each coordinate. This is a permitted hypothesis of the fully uniform (13), which has *no* assumption of phase separation between classes. The choice gives
+\[
+\pi M\kappa_1=R/4,\qquad
+K=\left\lceil R/(\pi\kappa_1)\right\rceil+M=5n.
+\]
+Thus (13) yields
+\[
+\int E_R\le\frac{96e\pi^2}{c^4}\,n\cdot n
+\left[n2^n\binom{7n-2}{n-1}\right]^2
+e^{-15R^2/16}.
+\]
+The standard elementary binomial bound
+\(\binom{7n-2}{n-1}\le\binom{7n}{n}\le(7e)^n\)
+gives (16).
+
+For \(n\le R^2/16\), the exponent in (16) is at most
+\[
+-\frac{15}{16}R^2+\frac{\log(14e)}8R^2
+\le-\frac7{16}R^2,
+\]
+because \(\log(14e)=1+\log14<4\). This is (17). \(\square\)
+
+**Dimension \(d\ge2\).** With the exact \(d\)-dimensional shell and weight definitions, any \(n\) real centers in \(\mathbb R^d\), and no lattice assumptions whatsoever, the same proof replaces the base constant \(96e\pi^2/c^4\) by the dimension-dependent universal factor \(e\,d!\,v_d\,w_{c,d}\,2^{d-1}\). The factor \(n^4\) and the exponential \(\exp(-15R^2/16+2n\log(14e))\) are unchanged, since the finite-rank recurrence acts only in the single longitudinal frequency.
+
+**Interpretation and nonclaims.** The A130 rational parabola uses \(n=16H^2\), \(R=H/4\), hence \(n=256R^2\), well outside the small-rank range \(n\le R^2/16\). Thus (16)–(17) do not contradict that established order-\(n\) lower bound. Conversely, they exclude any arbitrary center construction realizing substantial integrated shell occupancy with \(n=o(R^2)\); this conclusion is **independent of reciprocal-lattice density**. It does not imply the conjectural \(n/R\) occupancy improvement for \(n\gtrsim R^2\), and there is no claim of resolving the original Bernstein question. Novelty relative to known coherent-state rank/annular concentration results and independent mathematical review remain to be established.
+
+
 ## Finite-union longitudinal lattice theorem: uniform recurrence without phase separation
 
 The one-class condition of (11) extends to **any fixed finite union** of longitudinal reciprocal-lattice cosets, even when their phases are arbitrarily close. Near-collisions of phases cause at most **polynomial** growth of the imaginary-shift recurrence, and do not destroy Gaussian suppression in the relevant \(R\)-scale regime. There is still **no restriction whatsoever on transverse center coordinates**.
