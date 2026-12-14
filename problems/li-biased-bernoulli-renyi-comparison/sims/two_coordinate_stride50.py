@@ -6,8 +6,9 @@ for n in range(1,23):
     M=n+1
     p=[comb(n,k) for k in range(M)]
     for s in range(1,M+1):
-        q=max((p[k]+(p[k+s] if k+s<M else 0))**2+
-              max(p[k],p[k+s] if k+s<M else 0)**2 for k in range(M))
+        A=max(p[k]+(p[k+s] if k+s<M else 0) for k in range(M))
+        B=max(p)
+        q=A*A+B*B
         assert (M+s)*q<=4*4**n,(n,s,q)
 for M in range(24,1000):
     for s in range(1,M+1):
