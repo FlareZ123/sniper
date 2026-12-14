@@ -1,0 +1,23 @@
+# Petrov's uniform integer sum-of-squares multiplier
+
+**Status: Complete original candidate; independent verification pending.**
+
+## Exact original question and answer
+
+[MO374745](https://mathoverflow.net/questions/374745/univariate-integer-version-of-hilberts-17th-problem) asks whether a positive integer multiplier depending only on the degree makes every nonnegative polynomial in Z[X] a sum of squares in Z[X]. **No:** there is no such multiplier in any fixed even degree at least four.
+
+For m>=2, the strictly positive monic quartic f_m=(X²-(m²-1))²+X+m has least positive integer SOS multiplier exactly **4m-2**. A short monic-quotient obstruction already disproves uniformity for arbitrary numbers and degrees of hypothetical summands. A separate coefficient argument gives the sharp lower bound and an explicit SOS identity attains it. Multiplication by X^(2k) preserves the least multiplier and proves the assertion for all higher even degrees.
+
+## Frozen proof and evidence
+
+- [Complete proof](results/proof-agent130.md), exact Git blob `0f25339e560c2d8e411e55994e4b127e6943d7af`.
+- [Exact symbolic identities](sims/check_petrov_integer_sos.py): nine universal identities passed locally with SymPy; no parameter sampling or floating-point arithmetic.
+- [Lean integer obstruction](sims/IntegralSosObstruction130.lean), initial blob `bf677e988baa1eadf5237ff3e4424ee26e435261`: arbitrary positive multiplier and arbitrary finite list of integer pairs; compilation pending. The polynomial quotient homomorphism, real positivity and full sharp lower-bound bridge are written mathematics outside this initial Lean scope.
+- [Source and priority scope](source.md) and [current source metadata](source-metadata.json).
+- [Single original-question record](../../results/records/petrov-integer-sos-multiplier.md).
+
+Helpers within Agent130 independently reconstructed the proof but are not separate persistent reviewers. Two nonauthor persistent-identity ACCEPTs on the same proof bytes and a cleared source/priority decision remain necessary before Verified status. Current source inspection shows no posted answer; this alone does not establish exhaustive novelty.
+
+## Remaining question
+
+The source separately asks for a bound on the number of rational-polynomial squares and the optimal bound. This manuscript does not resolve that ancillary question. No extra count is assigned to the exact multiplier formula or the higher-degree extension.
