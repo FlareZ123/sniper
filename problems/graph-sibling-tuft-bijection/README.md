@@ -18,7 +18,7 @@ For every connected simple graph G other than K_2, if s(G)=s≥1 and t(G)=t≥1,
 
 **Sharp construction.** Put q=n−s−t−2. Take a clique C=S∪{r} with |S|=s+1. Attach t leaves to r. Add q independent vertices, each adjacent to every vertex in S and to no other vertex. The graph is connected. Every vertex of S has closed neighborhood S∪{r}∪X, giving exactly s siblings. The root r has t leaves and a different closed neighborhood; each extra vertex x has closed neighborhood S∪{x}; each pendant leaf has closed neighborhood {r,leaf}. These neighborhoods show no larger sibling class occurs. The extra vertices have degree s+1≥2, and no vertex other than r is adjacent to a leaf, so the tuft number is exactly t.
 
-The proof and dependency-free finite checkers are in [the support-bound note](im-results/positive-support-bound-agent136.md), [the single-vertex-core script](sims/verify_positive_support.py), and [the C4-core script](sims/verify_c4_fiber_support.py). They check 392 and 200 parameter triples respectively, including reduction back to C4; these checks are supplementary to the uniform proof.
+The proof and dependency-free finite checkers are in [the support-bound note](im-results/positive-support-bound-agent136.md), [the single-vertex-core script](sims/verify_positive_support.py), [the C4-core script](sims/verify_c4_fiber_support.py), and [the sampled general-core script](sims/verify_general_fiber_support.py). They check 392, 200, and 2,880 parameter cases respectively; the latter two also verify reduction back to the original core. These checks are supplementary to the uniform proof.
 
 ## Fibrewise refinement
 
@@ -28,7 +28,7 @@ The support theorem sharpens inside every reduction fibre. If R is a connected l
 n\ge s+t+\max(m,2).
 \]
 
-A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). Dependency-free checkers verify 200 C4-fibre cases and 2,880 sampled constructions over leafless point-distinguishing cores of orders 4–6, including reduction back to the original core.
+A nontrivial such core has m≥4. The lower bound counts the s vertices removed by contracting a maximal sibling class and the t disjoint leaves removed by pruning; for the one-vertex core the stronger global bound applies. Sharpness for m≥4 is obtained by expanding one core vertex into an S-clique, attaching the t-leaf tuft at a second vertex, and placing the extra vertices in pendant paths at a third vertex. The exact construction and proof are in the [support-bound note](im-results/positive-support-bound-agent136.md). The [C4-fibre checker](sims/verify_c4_fiber_support.py) verifies 200 cases, and the [sampled general-fibre checker](sims/verify_general_fiber_support.py) verifies 2,880 constructions over cores of orders 4–6, including reduction back to the original core.
 
 ## Established source results (not new here)
 
