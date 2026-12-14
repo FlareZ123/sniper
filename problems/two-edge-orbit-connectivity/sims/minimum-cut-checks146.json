@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "a": 3,
+      "checked_deletions": {
+        "5": 792,
+        "6": 924
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          2
+        ],
+        "within_layer": [
+          3
+        ]
+      },
+      "component_size_profiles": {
+        "1+5": 12,
+        "3+3": 2
+      },
+      "connectivity": 6,
+      "degree": 6,
+      "minimum_cut_count": 14,
+      "n": 4,
+      "neighborhood_cuts": 12,
+      "seconds": 0.012392,
+      "status": "PASS",
+      "two_layer_cuts": 2,
+      "verified_automorphism_generators": 4,
+      "vertices": 12
+    },
+    {
+      "a": 3,
+      "checked_deletions": {
+        "5": 3003,
+        "6": 5005
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          2
+        ],
+        "within_layer": [
+          3
+        ]
+      },
+      "component_size_profiles": {
+        "1+8": 15,
+        "3+6": 5
+      },
+      "connectivity": 6,
+      "degree": 6,
+      "minimum_cut_count": 20,
+      "n": 5,
+      "neighborhood_cuts": 15,
+      "seconds": 0.067778,
+      "status": "PASS",
+      "two_layer_cuts": 5,
+      "verified_automorphism_generators": 4,
+      "vertices": 15
+    },
+    {
+      "a": 3,
+      "checked_deletions": {
+        "5": 8568,
+        "6": 18564
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          2
+        ],
+        "within_layer": [
+          3
+        ]
+      },
+      "component_size_profiles": {
+        "1+11": 18,
+        "3+9": 6,
+        "6+6": 3
+      },
+      "connectivity": 6,
+      "degree": 6,
+      "minimum_cut_count": 27,
+      "n": 6,
+      "neighborhood_cuts": 18,
+      "seconds": 0.223337,
+      "status": "PASS",
+      "two_layer_cuts": 9,
+      "verified_automorphism_generators": 4,
+      "vertices": 18
+    },
+    {
+      "a": 3,
+      "checked_deletions": {
+        "5": 20349,
+        "6": 54264
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          2
+        ],
+        "within_layer": [
+          3
+        ]
+      },
+      "component_size_profiles": {
+        "1+14": 21,
+        "3+12": 7,
+        "6+9": 7
+      },
+      "connectivity": 6,
+      "degree": 6,
+      "minimum_cut_count": 35,
+      "n": 7,
+      "neighborhood_cuts": 21,
+      "seconds": 0.793543,
+      "status": "PASS",
+      "two_layer_cuts": 14,
+      "verified_automorphism_generators": 4,
+      "vertices": 21
+    },
+    {
+      "a": 4,
+      "checked_deletions": {
+        "7": 11440,
+        "8": 12870
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          4
+        ],
+        "within_layer": [
+          6
+        ]
+      },
+      "component_size_profiles": {
+        "4+4": 2
+      },
+      "connectivity": 8,
+      "degree": 9,
+      "minimum_cut_count": 2,
+      "n": 4,
+      "neighborhood_cuts": 0,
+      "seconds": 0.182272,
+      "status": "PASS",
+      "two_layer_cuts": 2,
+      "verified_automorphism_generators": 5,
+      "vertices": 16
+    },
+    {
+      "a": 4,
+      "checked_deletions": {
+        "7": 77520,
+        "8": 125970
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          4
+        ],
+        "within_layer": [
+          6
+        ]
+      },
+      "component_size_profiles": {
+        "4+8": 5
+      },
+      "connectivity": 8,
+      "degree": 9,
+      "minimum_cut_count": 5,
+      "n": 5,
+      "neighborhood_cuts": 0,
+      "seconds": 2.799929,
+      "status": "PASS",
+      "two_layer_cuts": 5,
+      "verified_automorphism_generators": 5,
+      "vertices": 20
+    },
+    {
+      "a": 5,
+      "checked_deletions": {
+        "9": 167960,
+        "10": 184756
+      },
+      "common_neighbor_counts": {
+        "consecutive_layers": [
+          6
+        ],
+        "within_layer": [
+          9
+        ]
+      },
+      "component_size_profiles": {
+        "5+5": 2
+      },
+      "connectivity": 10,
+      "degree": 12,
+      "minimum_cut_count": 2,
+      "n": 4,
+      "neighborhood_cuts": 0,
+      "seconds": 4.812922,
+      "status": "PASS",
+      "two_layer_cuts": 2,
+      "verified_automorphism_generators": 6,
+      "vertices": 20
+    }
+  ],
+  "checker": "independent_agent146_minimum_cuts",
+  "status": "PASS",
+  "total_deletions": 691985
+}
