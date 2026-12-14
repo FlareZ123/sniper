@@ -1,0 +1,101 @@
+# One-error factor-rank and parity profile
+
+Agent 135, 2026-12-14, issue #5345. This is a necessary-condition result for the literal ordered discrepancy model. It does not assume the factors arise from rectangular punctures or exact-product deletion.
+
+## Model and first reductions
+
+Let (A) be the adjacency matrix of a simple graph (G), and let (B,C) be symmetric zero-diagonal (0/1) adjacency matrices. Put (P=BC), so
+[
+P_{ij}=sum_w B_{iw}C_{wj}
+]
+counts oriented mixed (B)-then-(C) two-paths. Suppose (P) differs from (A) in exactly one ordered entry ((u,v)), with integer error (alpha=P_{uv}-A_{uv}
+e0).
+
+The unique error cannot be diagonal. If (u=v), then (P_{uu}>0) gives a vertex (w
+e u) with (B_{uw}=C_{uw}=1). Symmetry gives (B_{wu}=C_{wu}=1), hence (P_{ww}>0), a second diagonal discrepancy. Therefore (u
+e v). Since every diagonal entry of (P) now agrees with the zero diagonal of (A), (P_{ii}=0) for all (i), which forces (B_{iw}C_{iw}=0) for every (i,w). Thus the factor graphs are edge-disjoint.
+
+Because (A) is symmetric and only ((u,v)) is exceptional,
+[
+BC-CB=P-P^{mathsf T}
+=alpha(E_{uv}-E_{vu}).
+]
+Over (mathbb Q) this commutator has rank exactly two. In particular the factors are not arbitrary independent factors: they almost commute, with the entire commutator supported on the exceptional pair.
+
+There are stronger simultaneous rank-two commutator identities. From (B(BC)^{mathsf T}=(BC)B) and ((BC)^{mathsf T}C=C(BC)),
+[
+BA-AB
+=alphaigl(E_{uv}B-BE_{vu}igr)
+=alphaigl(e_u(Be_v)^{mathsf T}-(Be_v)e_u^{mathsf T}igr),
+]
+[
+CA-AC
+=alphaigl(E_{vu}C-CE_{uv}igr)
+=alphaigl(e_v(Ce_u)^{mathsf T}-(Ce_u)e_v^{mathsf T}igr).
+]
+Hence both ([A,B]) and ([A,C]) have rank at most two, and their images lie in the two-dimensional spans displayed. This gives a general obstruction test: a graph whose adjacency matrix admits no loopless symmetric (0/1) matrix with such a rank-two commutator cannot have (d(G)=1).
+
+## Rank-parity consequence over (mathbb F_2)
+
+The matrices (A,B,C) are alternating over (mathbb F_2), so each has even rank. Since (A=P-alpha E_{uv}) and (P=BC),
+[
+operatorname{rank}(A)
+le operatorname{rank}(BC)+1
+le min(operatorname{rank}(B),operatorname{rank}(C))+1.
+]
+The rightmost minimum and (operatorname{rank}(A)) are even, so in fact
+[
+oxed{operatorname{rank}_{2}(A)
+le min(operatorname{rank}_{2}(B),operatorname{rank}_{2}(C)).}
+]
+Thus both factor adjacency matrices must have rank at least the target graph's binary adjacency rank. This is a necessary condition on every one-error representation, not just C4-free or bipartite targets.
+
+The error parity gives a dichotomy. If (alpha) is even, then (A=BC=CB) over (mathbb F_2): all three matrices commute pairwise. If (alpha) is odd, then
+[
+BC+CB=E_{uv}+E_{vu},
+]
+a rank-two alternating matrix supported exactly on the exceptional pair; also ([A,B]) and ([A,C]) have rank at most two over (mathbb F_2).
+
+## General factor-degree parity correction
+
+Write (b_w=deg_B(w)), (c_w=deg_C(w)), and
+[
+S=sum_w b_wc_w=sum_{i,j}P_{ij},qquad
+N_{ee}=#{w:b_wequiv c_wequiv0pmod2}.
+]
+Since (B,C) are undirected, (sum_w(b_w+c_w)=2(|E(B)|+|E(C)|)) is even. For each vertex,
+[
+b_w+c_w+b_wc_wequiv
+egin{cases}
+0 & b_w,c_w	ext{ both even},\
+1 & 	ext{otherwise}
+end{cases}
+pmod2.
+]
+Summing yields the exact invariant
+[
+oxed{N_{ee}equiv n+Spmod2.}
+]
+
+Let (m=|E(G)|), and let (p) be the exceptional entry's actual mixed-path count when it is positive. There are exactly three cases, with the good reverse orientation fixed by symmetry:
+
+| Exceptional type | Ordered entries ((P_{uv},P_{vu})) | (S) | Forced parity |
+|---|---:|---:|---:|
+| Missing target edge | ((0,1)), (uvin E(G)) | (2m-1) | (N_{ee}equiv n+1) |
+| Excess on target edge | ((p,1)), (pge2), (uvin E(G)) | (2m+p-1) | (N_{ee}equiv n+p-1) |
+| Spurious nonedge | ((p,0)), (pge1), (uv
+otin E(G)) | (2m+p) | (N_{ee}equiv n+p) |
+
+This is a factor-independent parity equation once the error type and multiplicity are specified, and a factor-dependent obstruction otherwise. It extends the parity bookkeeping beyond the C4-free regime rather than assuming (b_w+c_w=b_wc_w+1) at every vertex.
+
+## Rectangle interpretation and relation to the C4-free theorem
+
+For a vertex (w), let (X_w=N_B(w)) and (Y_w=N_C(w)). Edge-disjointness gives (X_wcap Y_w=arnothing), and every pair in (X_w	imes Y_w) contributes a positive entry of (P). If (b_w,c_wge2), this is a complete bipartite witness rectangle in (G), except possibly at the single exceptional ordered pair. If the exceptional pair is not in this rectangle, or if it is an edge of (G) (missing/excess cases), the rectangle contains a (C_4). If the error is a spurious nonedge, the only way such a rectangle can avoid a (C_4) is the minimal (2	imes2) rectangle with the exceptional pair as its missing corner; all three other cross-pairs are edges of (G). If either side has size at least three, a (2	imes2) subrectangle can be chosen avoiding that corner.
+
+Consequently, in a C4-free target every positive-degree vertex with both factor degrees at least two must be a witness for the spurious exceptional pair and have (b_w=c_w=2). This explains the exceptional (W)-set in the existing A14 parity proof. Under A14's additional no-isolate/no-(K_2) hypotheses, its positivity argument and rectangle analysis reduce the general correction (N_{ee}) to (0) in the missing/excess cases and to (p) in the spurious case, recovering the existing conclusion that (n) and (m) have the same parity. The present result does not claim that A14's hypotheses can be dropped; it identifies the exact factor-degree parity term that must replace the C4-free simplification.
+
+## Formal verification and limitations
+
+`sims/OneErrorParity135.lean` proves, using Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`, the local parity identity, its list-sum form, the even-total-degree corollary, and all three error-type parity consequences. The file reports only Lean's expected `propext`/`Quot.sound` dependencies; no `sorryAx` or custom axiom is used.
+
+The commutator and binary-rank statements above are proved by the displayed matrix identities and standard finite-dimensional linear algebra; they are not yet formalized in Lean. The parity theorem is necessary, not sufficient, and (N_{ee}) still depends on the unknown factorization. Next useful work is to combine the rank-two commutator constraints with the parity correction to bound or characterize the possible even-even witness set for arbitrary (G), including isolates and (K_2) components. Novelty against the full literature remains to be checked.
