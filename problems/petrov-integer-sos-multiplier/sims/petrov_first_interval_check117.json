@@ -1,0 +1,16 @@
+{
+  "coefficient_checks": 1998,
+  "endpoint_length_histogram": {
+    "3": 34,
+    "4": 439,
+    "5": 526
+  },
+  "endpoint_optimal_constructions": 999,
+  "middle_five_square_constructions": 999,
+  "range": [
+    2,
+    1000
+  ],
+  "scope": "Finite witness checks; lower bounds and general existence are proved in the note.",
+  "symbolic_identities_over_Z_m_t_s_X": "PASS"
+}

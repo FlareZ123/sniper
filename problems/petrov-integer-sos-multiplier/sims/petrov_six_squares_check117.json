@@ -1,0 +1,12 @@
+{
+  "a_mod8_classes_with_norm_zero_mod8": 3072,
+  "five_coordinate_residue_obstruction": "PASS; no residue solution",
+  "m2_five_square_identity": "PASS",
+  "m3_six_square_identity": "PASS",
+  "norm_eight_vectors_in_Z5": 200,
+  "norm_four_vectors_in_Z5": 90,
+  "pairs_with_inner_product_four": 880,
+  "relevant_residue_tests": 225280,
+  "scope": "Exact finite residue certificate after the analytic norm reduction in the proof.",
+  "universal_identity_over_Z_m_X": "PASS"
+}
