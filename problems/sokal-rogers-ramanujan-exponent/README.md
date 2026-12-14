@@ -107,6 +107,35 @@ x_n=\sum_{\substack{2\le j\\j(j-1)/2\le n}}\frac{(-1)^j}{j!}[y^{n-j(j-1)/2}]X(y)
 \]
 then computes \(1-X(y)^{-1}\) by exact reciprocal-series division. The implementation is [rr_q1_endpoint_exact136.cpp](sims/rr_q1_endpoint_exact136.cpp). Command: \`g++ -O3 -std=c++17 rr_q1_endpoint_exact136.cpp -lgmpxx -lgmp -o /tmp/rr_q1_exact && /tmp/rr_q1_exact 500\`. It checks every coefficient through degree 500 using exact rationals and reports **zero negative coefficients**. The C++ output SHA-256 is \`1909cc660229f5c6fbfd3ef2bb3edb9541ec1c1303731f409065bdc65bead640\`. A separate Python/Fraction implementation agrees through degree 300. This is finite evidence only: it neither proves the all-degree diagonal bound nor changes the open status or solution count.
 
+**Moment/parking-function reformulation.** Let \(p_m(y)=\sum_{k\ge1}\xi_k(y)^{-m}\). The logarithmic derivative of the genus-zero product gives
+\[
+-\frac{G_y'(t)}{G_y(t)}=\sum_{m\ge1}p_m(y)t^{m-1}.
+\]
+Stanley's rooted-forest inversion identity (Theorem 3.1(b) in [*Hyperplane Arrangements, Parking Functions and Tree Inversions*](https://math.mit.edu/~rstan/pubs/pubfiles/107.pdf)) gives the same logarithmic derivative as
+\[
+-\frac{G_y'(t)}{G_y(t)}
+=\sum_{n\ge0} I_n(y)(1-y)^n\frac{t^n}{n!},
+\]
+where \(I_n(y)\) is the inversion enumerator of rooted forests on \([n]\) (equivalently, the corresponding parking-function enumerator). Therefore
+\[
+p_{n+1}(y)=\frac{(1-y)^n I_n(y)}{n!}.
+\]
+The established root-gap inequality implies \(\xi_k(y)\ge \xi_1(y)y^{1-k}\). Hence, for every integer \(m\ge1\),
+\[
+p_m(y)=\xi_1(y)^{-m}\left(1+\sum_{k\ge2}
+\left(\frac{\xi_1(y)}{\xi_k(y)}\right)^m\right)
+=\xi_1(y)^{-m}\left(1+O(y^m)\right)
+\quad(y\to0^+),
+\]
+since the parenthesized tail is bounded by \(y^m/(1-y^m)\). Taking the \(m\)-th root with constant term \(1\), and setting \(m=n+1\), shows that the coefficients through degree \(n\) agree with those of \(\xi_1(y)^{-1}\). Thus the endpoint coefficient has the finite combinatorial formula
+\[
+[y^n]\eta(y)=
+-[y^n]\left(\frac{(1-y)^n I_n(y)}{n!}\right)^{1/(n+1)}
+\qquad(n\ge1).
+\tag{M}
+\]
+This replaces the leading-zero expansion by a single explicit rooted-forest inversion polynomial for each degree. The coefficients of \(I_n\) are nonnegative integers, but that fact alone does not determine the sign of the indicated fractional-power coefficient. Establishing that it is nonpositive for every \(n\) would prove the \(q=1,\alpha=-1\) endpoint. The formulas for \(n=1,2,3\) give respectively \(1/2,1/4,1/12\) for \([y^n]\eta\). This is an exact reduction, not a completed proof.
+
 This exposes a concrete route to the endpoint: prove the weighted anti-diagonal bound (E') for all \(n\), rather than attempting to prove positivity of the leading-root series directly. The individual \(\widehat a_{k,m}\) are conjectured nonnegative in Kuznetsov's paper, but that conjecture alone does not imply (E'); the required statement is an upper bound on their weighted diagonal sum. Kuznetsov reports exact polynomial recurrences and finite verification through \(m\le300\), not an all-order proof. The present reduction is author-derived and has not received independent review or novelty clearance; it does not change the verified-solution count.
 
 ## Remaining work
