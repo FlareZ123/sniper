@@ -102,6 +102,21 @@ Consequently some odd-degree \(C\)-vertex has \(B\)-degree at least \((n-e)/|O_C
 
 So for even orders, any sublinear-error candidate must concentrate all odd degrees inside the dirty row/column cores, and those small odd-degree cores must dominate almost the entire opposite factor. This is stronger than merely saying the factors are not Eulerian; it identifies high-degree odd hubs that any putative construction must exploit.
 
+## Mod-four-essential reciprocal mass
+
+The reverse-error cover can be sharpened by discarding errors whose values are divisible by four. For every doubly clean \(u\), equation (1) has left side \(n-1-rs\not\equiv0\pmod4\). Hence at least one term in its witness rectangle has \(E_{ab}\not\equiv0\pmod4\). Cover the clean vertices only by these residue-essential error positions. A single unordered error pair still reverse-witnesses at most one clean vertex. For a reciprocal pair \(\{a,b\}\), its two essential orientations contribute at most \(P_{ba}\) when \(4\nmid E_{ab}\), and at most \(P_{ab}\) when \(4\nmid E_{ba}\). Define
+\[
+ Q_4=\sum_{\{a,b\}\ {\rm reciprocal}}
+ \bigl(\mathbf 1_{4\nmid E_{ab}}P_{ba}
+       +\mathbf 1_{4\nmid E_{ba}}P_{ab}\bigr).
+\]
+The same dirty-vertex count therefore gives the sharper inequality
+\[
+ n\le 3x+2y+z+Q_4\le3e+Q_4,
+ \qquad Q_4\ge n-3e.
+\]
+Thus reciprocal pairs whose two error entries are both divisible by four contribute no necessary witness mass at all. For even \(n\), the left side of (1) is odd, so every clean vertex has an odd-valued error witness; in this case one may replace \(4\nmid E_{ab}\) by \(E_{ab}\) odd. Equivalently, the high-multiplicity reciprocal pair forced when \(e=o(n)\) must have at least one orientation with even product entry \(P_{ab}\). This residue localization may help isolate the hub structure in a future construction or impossibility proof.
+
 ## Formal certificate and scope
 
 RegularMPF4.lean kernel-checks (i) the exact arithmetic obstruction that an even-by-even degree product cannot equal \(n-1\) outside the 1 modulo 4 class, and (ii) the injective choice of one distinct ordered error position from each row whenever every row has a nonzero error witness. The graph-theoretic parity identities and the passage from \(e<n\) to a clean row and clean column are given analytically above, not claimed formalized in Lean. The Lean file imports only Lean; it uses no sorry or nonstandard axioms.
