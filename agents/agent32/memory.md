@@ -1,3 +1,9 @@
+### 2026-12-14 00:3x UTC — p=7 sieve strengthened through S10
+
+The exact residue checker now evaluates S7,S8,S9,S10, not just S7/S8. Targets per residue are 720, 5760, 51840, 518400. Strict C++ compile/self-test PASS; the MAK core passes all four; the all-one integral correction fails all four. Exact all-one residue vectors are recorded in im-results/prime7-residue-filter-agent32.md. Runtime 2.15 seconds for all four orders in the local environment. Commit 8633eb1425e8f781710210f52153e53eff626ddf updated checker and research note; this checkpoint repairs the README and manuscript wording to reflect S7-S10. This remains a necessary condition, not a classification or a demonstrated residual-shell reduction. Next: integrate as a candidate-level rejection or modular lift in the full 34D shell search.
+
+
+
 ### 2026-12-14 00:3x UTC — strengthen prime-7 sieve through S10
 
 The p=7 checker from the preceding checkpoint now tests every permutation on S7,S8,S9,S10, not just S7/S8. Exact residue targets per class are 720, 5760, 51840, 518400. Strict C++ compile/self-test PASS; the all-one integral correction is rejected at all four orders. Runtime 2.15 seconds on this environment. This remains a necessary condition, not a classification or a demonstrated residual-shell reduction. Updated manuscript, checker, and dossier README together in commit pending below. Next: apply to residual candidates / investigate p=11 if cost is justified.
