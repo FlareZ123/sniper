@@ -46,4 +46,24 @@ theorem dynamic_rank_three (p N B : Nat) (hp : 5 <= p)
 #print axioms dynamic_rank_one
 #print axioms dynamic_rank_two
 #print axioms dynamic_rank_three
+-- Strongest 4p-4 threshold using the all-conic four-pool lemma.
+theorem fourpool_rank_zero (p N : Nat) (hp : 5 <= p) (hN : 4 * p - 4 <= N) :
+  3 * (p - 2) <= N - 6 := by omega
+
+theorem fourpool_rank_one (p N : Nat) (hp : 5 <= p) (hN : 4 * p - 4 <= N) :
+  2 * (p - 2) <= (N - 6) - (p - 1) := by omega
+
+theorem fourpool_rank_two (p N B : Nat) (hp : 5 <= p)
+    (hN : 4 * p - 4 <= N) (hB : 2 * B < N) :
+  p - 2 <= (N - 6) - B := by omega
+
+theorem fourpool_rank_three (p N B : Nat) (hp : 5 <= p)
+    (hN : 4 * p - 4 <= N) (hB : 2 * B < N) :
+  B < N - 6 := by omega
+
+#print axioms fourpool_rank_zero
+#print axioms fourpool_rank_one
+#print axioms fourpool_rank_two
+#print axioms fourpool_rank_three
+
 end InterpolationCap137
