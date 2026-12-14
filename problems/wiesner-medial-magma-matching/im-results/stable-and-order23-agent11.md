@@ -44,3 +44,25 @@ Each entry is b: allowed remaining k (inclusive ranges); all other profiles in t
 With [order 19, order 21 and degree realization](stable-and-degree-realization-agent11.md), the three censuses examine 914 profiles and exclude 689 (651 strict integer gaps, 37 empty domains, and one additional solver-free order-19 argument). The remaining 225 are not certified feasible. This count refers only to the explicitly stated parameter ranges and these certificates; some residuals may be excluded by other arguments. No independent review of the mathematical necessity proof is claimed. Heuristic symmetric-table repair did not produce a new stable-AND witness; a 23-element near table with six unit overlap violations is not a counterexample. The exact degree-realization separation theorem gives a principled next route: couple its cellwise support-function inequalities to a fixed-anchor master rather than search over histograms as if all were realizable.
 
 Issue #5167 remains open.
+
+
+## Equality boundary: mandatory heavy owners even when a=pδ
+
+A final structural refinement handles the equality case of the heavy-owner lemma. Suppose a=pδ, with p=m-b unmarked image labels and δ=R-m>0. If a B0 mixed row g has no entry greater than δ, its a entries in the histogram force g=(δ,...,δ). Every other B0 mixed row g' has mass a and overlap with g at most δ. If all coordinates of g' were less than δ, their clipped sum would be a>δ (here p>1). Thus a coordinate at least δ exists, and the overlap bound forces every other coordinate zero. These p-1 rows are pure, with distinct owners. Their combined mixed collision cost, including the uniform row, is
+
+    p*C(δ,2) + (p-1)*C(a,2).
+
+For each B1 row its unmarked mixed vector v has mass a-k and clipped sum Σ min(v_i,δ)<=δ+b by overlap with g. Its marked mixed mass k is on b labels. Writing L for the minimum Σ C(v_i,2) over those clipped unmarked vectors, each B1 row contributes at least L+bal(k,b), with bal the balanced-bin collision minimum. Hence the total mixed collision cost is at least
+
+    p*C(δ,2)+(p-1)*C(a,2)+b*(L+bal(k,b)).
+
+Compare with the symmetric-grid cap from the mixed-resource proof. The minimum L can be computed exactly over descending partitions of a-k into p entries. Strict positivity of lower bound minus cap excludes the uniform row. The [small independent integer checker](../sims/verify_uniform_boundary11.py) covers every equality profile in the three larger-image censuses:
+
+| (n,m,b) | Values of k for which the uniform row is impossible |
+|---|---|
+| (19,7,1) | 0–12 |
+| (23,7,3) | 0,1,2,16 |
+| (23,8,3) | 0,1,14,15 |
+| (23,9,2) | 0,1,11,12,13,14 |
+
+For n=19,m=7,b=1 the minimum gap is 7, so this rules out uniform B0 rows in every possible k, including the six surviving profiles. For n=23,m=9,b=2 it additionally covers the residual k=0,1 profiles. In each listed case the p B0 rows must therefore have distinct heavy owners: each has at least one coordinate greater than δ; no two can share such a coordinate by the pair-overlap bound, and there are exactly p rows and labels. Thus the usual unique-owner support and offowner bounds extend to these equality cases. A supplementary LP imposing the unique-owner conditions in the six residual order-19 profiles did not exclude a complete profile. This is a genuine structural reduction within residual profiles, not an increment to the 689 count.
