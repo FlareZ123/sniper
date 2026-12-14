@@ -48,6 +48,24 @@ Finally, modulo two (1_A*1_A= a\delta_0=0), and similarly (1_B*1_B=0), because a
 \]
 But (1_A*1_G=a1_G=0) mod two, hence (1_A*1_T=0) mod two; analogously (1_B*1_T=0). If (T=x+L), the value of (1_A*1_T) on a quotient coset equals the parity of the number of (A)-points in the corresponding (shifted) coset of (L). Thus all such cardinalities are even. Their nonempty images each require at least two representatives. Projection of the exact cover (A+B=G) is a cover of (G/L), establishing claim 4 and its numerical rank-eleven corollary.
 
+## Universal affine rank bound for even-difference supports
+
+The same parity condition yields a dimension bound **for every support size**, independent of the ambient dimension or the existence of an additive cover.
+
+**Theorem.** Let (T\subseteq\mathbb F_2^d\) consist of (2m\) distinct points ((m\ge2\)), and assume (P_T(w)\) is even for every nonzero XOR difference (w\). Then
+\[
+\boxed{\operatorname{affdim}(T)\le m=|T|/2.}\tag{R}
+\]
+This is a purely combinatorial theorem; it requires neither Fourier analysis nor any computation.
+
+**Proof.** Translate a point of T to zero, choose r linearly independent points of T as basis vectors (e_1,\ldots,e_r\), and call the other (k=2m-1-r\) points extras. Each of the (\binom r2\) distinct differences (e_i+e_j\) is represented by its basis pair exactly once, so even pair-difference multiplicity forces a second representing pair. An extra point x can provide such a second pair with zero or a basis point in at most three ways: when its Hamming weight in the chosen basis is two, it contributes the single pair ((0,x)\); when its weight is three, it contributes exactly three pairs ((e_i,x)\); every other weight contributes none. Each pair of distinct extras contributes to at most one target difference. Therefore
+\[
+\binom r2\le3k+\binom k2.\tag{R1}
+\]
+If (r\ge m+1\), then (k\le m-2\). The left side is at least (\binom{m+1}2\), while the right side is at most (3(m-2)+\binom{m-2}2=\binom{m+1}2-3\), contradiction. Hence r≤m.
+
+In particular, admissible t=4,8,12,16,20 supports have affine dimensions at most 2,4,6,8,10 respectively. For rank-eleven covers, every nonempty even-factor odd-excess support satisfies (4\mid t\), so these bounds apply directly. The detailed twelve-point classification in [the companion theorem](twelve-point-parity-classification-agent90.md) proves further rigidity well beyond (R), including an entire aperiodic orbit classification. The theorem does not impose a dimension bound for t≥24 within ambient rank11.
+
 ## Eight-point period alignment with the factor XOR sums
 
 There is a stronger **all-dimension** conclusion when the two factor XOR sums are linearly independent. Assume now (d\ge4), (t=8), and write
