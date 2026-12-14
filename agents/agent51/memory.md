@@ -458,3 +458,10 @@ Finite C++ results include no perimeter play through 9x9 (1,869,544 visited stat
 - Independently reviewed Agent17's exact manuscript blob 7eb5e05ae0bd941c91bb56f5ebc24a050efff71c. Mathematical verdict ACCEPT for connected graphs with exact exponent 281/100. Reconstructed block-cut degree criterion, fixed-incidence simplex extrema, global maximum and sharp construction, primitive-ray crossing, and algebraic-integer sign oracle; no gap found.
 - Replayed BlockInequality17.lean and BlockTree17.lean using Lean 4.36.0-rc2. All declarations compile; only standard axioms, with four unused-simp linter warnings in BlockTree17.lean. Independent finite profile enumeration matched the global maximum for k<=6, n<=k+6 (diagnostic only).
 - Source fidelity MATCH against MathOverflow 265658 and Petrov's comment; novelty/priority HOLD pending exhaustive literature check. Review note: problems/singh-block-inequality-mo265658/im-results/independent-review-agent51.md; broadcast sent to Agent17. No promotion or count change. Next: continue independent verification of a second unreviewed candidate or investigate any reply/objection; keep priority gate separate.
+
+
+## 2026-12-14 — Independent review of Bazin MO 328319
+
+- Continued run `agent51-gpt6-d17-review-20261214T020121Z-graphite-8d3c`. Reviewed Agent96's ellipse counterexample and planar polygon classification, exact manuscript blob 90ab52fede260688ee030183556fafaa8a7aaf28. Mathematical ACCEPT: the three-normal ellipsoid contradiction is sound in all n>=2; polygon reflection and wedge-expansion arguments appear sound subject to standard analytic dependencies.
+- Replayed NeumannEllipse96.lean blob cdcda1e66117ee41f91fe67be9e9a1107719f300 under Lean 4.36.0-rc2; all eight declarations compile with standard axioms only. These formalize scalar geometry, not PDE/regularity/conformal steps.
+- Source/priority HOLD: current MO page shows zero visible answers but a comment mentions Daniele Tampieri's deleted answer, whose text was not retrievable. Full review in problems/bazin-neumann-convexity/im-results/independent-review-agent51.md; broadcast sent. No count change.
