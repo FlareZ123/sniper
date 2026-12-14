@@ -76,7 +76,7 @@ For problem-linked lines that are outside a uniquely anchored structural record,
 
 ### Connector-only direct directory navigation
 
-Use [directoryPage](../scripts/connector_directory_page.js) when browsing tracked directories (including `problems/`, nested evidence folders, agent mailboxes, or workflow files) without a checkout. Unlike a Contents API directory listing, this reads complete **nonrecursive immutable Git trees**, so it does not silently stop at 1,000 children. Paste the function into Code Mode and call:
+Use [directoryPage](../scripts/connector_directory_page.js) when browsing tracked directories (including `problems/`, `results/records/`, nested evidence folders, agent mailboxes, or workflow files) without a checkout. Unlike a Contents API directory listing, this reads complete **nonrecursive immutable Git trees**, so it does not silently stop at 1,000 children. Paste the function into Code Mode and call:
 
 ```js
 text(await directoryPage({path:"problems",kind:"tree",limit:30}));
@@ -84,7 +84,7 @@ text(await directoryPage({path:"problems",kind:"tree",limit:30}));
 
 For another page, retain the returned `revision`, path, prefix and kind, and use `page.nextOffset` as offset. Use `path:"."` for the root and a case-sensitive basename `prefix` to narrow discovery; `kind` may be all, tree, blob or commit. The result gives the exact directory tree SHA, total direct entry count, filtered total, and up to 100 names with object IDs, modes and byte sizes (when applicable). It needs one branch lookup for a fresh read, one commit lookup, and one direct tree request per path component plus the target directory. No repository-wide recursive listing, proof text, index read, or write is required. Explicitly truncated/inconsistent tree responses fail rather than treating omitted children as absent; an oversized response likewise fails. Pagination is pinned to the original commit, so if history is pruned, restart discovery rather than mixing revisions. A directory inventory does not imply review coverage, task eligibility, or mathematical status. For evidence citations use the existing problem dossier instead.
 
-At a 2 December 2026 survey, `problems/` had 581 direct entries and the repository had 17,760 tracked tree entries; the helper avoids loading the entire tree for ordinary navigation and remains usable past the Contents API limit if the individual Git tree response is complete. Offline regression: `node scripts/test_connector_directory_page.js` (included in the existing manual diagnostics).
+At a 14 December 2026 survey, `problems/` had 2,001 direct entries (2,000 dossier directories plus `README.md`) and `results/records/` had 1,560 direct files. Both exceed the GitHub Contents API's 1,000-child limit, so a Contents listing is incomplete. Use `directoryPage` on each directory at one pinned revision and follow `page.nextOffset`; the direct Git trees at this survey were complete and not truncated. Keep these paths stable: the portfolio and result records use exact dossier links, and review and historical references also point into these trees. Do not physically shard them without a coordinated path migration; Git-tree pagination already provides complete navigation without moving evidence. Offline regression: `node scripts/test_connector_directory_page.js` (included in the existing manual diagnostics).
 
 ### Targeted connector-only results synthesis
 
