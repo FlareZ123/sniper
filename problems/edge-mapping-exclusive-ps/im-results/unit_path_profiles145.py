@@ -56,7 +56,7 @@ def extended_profiles():
                         )
                         if inward_red < 0:
                             continue
-                        for mutual_holes in range(4):
+                        for mutual_holes in range(2):
                             for asym_holes, residual_parity, holes, extra in capacities(
                                 counts, mutual_holes
                             ):
