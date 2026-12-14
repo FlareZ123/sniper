@@ -15,3 +15,6 @@
 
 
 **Further exact endpoint:** [Agent27's m=4 theorem](../../problems/petrov-integer-sos-multiplier/im-results/sextic-m4-exact44-six-squares-agent27.md) gives least multiplier44 and exact minimum length6, through a complete analytic coefficient/support proof. The optimized sextic upper identity and actual repeated-square construction passed16 expanded Lean statements and kernel replay49348242894; the real asymptotic and square-count lower proofs are separately analytic. New companions retain pending nonauthor-review status and add no original count.
+
+
+**Six-square literal formal certificate:** [m4 source](../../problems/petrov-integer-sos-multiplier/sims/IntegralSosSexticFour27.lean), blobf36c86177ea90186748806d4d5191fb7120f45fd, passed five expanded expected statements and kernel replay49349394947, with no axioms. The result is actual finite-SOS equality of44F4 with six integer polynomials; analytic least44/minimumsix lower arguments keep their stated scope.
