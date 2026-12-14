@@ -10,3 +10,9 @@
 - [Director task #5236](https://github.com/FlareZ123/sniper/issues/5236).
 
 **Remaining:** two distinct nonauthor mathematical reviews; verify literal source scope and literature priority, including the second answer indicated in one question-list view but not retrieved in the readable thread. Visible answer establishes a partial upper bound 2/3. No verified count until all gates pass.
+
+## Sharp restricted-class theorem and general upper bound
+
+A110's [exact two-arc theorem](im-results/two-arc-sharp-agent110.md) (blob 54e3d87c85303385ec25f3d5def69d4dd32f8444) proves that the supremum among all unions of two cyclic intervals at density at most 1/3 is C2=(5+2b-7b^2)/12=0.427070636432449438…, where b=1/(7+sqrt(280-52sqrt(26))). This bound is asymptotically sharp in prime fields even with strict density <1/3. It includes a sharp antipodal threshold (5+sqrt(2))/23 and antipodal supremum 155/363. The global two-arc maximization uses a finite exact rational Bernstein certificate: [Python](sims/seva-two-arc-global.py) and [C++](sims/seva-two-arc-global.cpp) independently replay 258 triangle visits, 172 upper-bound leaves, 22 local-box leaves, max depth 10; [Lean](sims/SevaAntipodal110.lean) checks two additional exact antipodal arithmetic facts without axioms. The analytic and Bernstein arguments are not claimed formalized in Lean.
+
+For arbitrary sets A in F_p, p>=11, density alpha, the [Fourier cycle argument](im-results/fourier-upper-agent110.md) (blob 089e2382f93241889df2a2b9f0cbeca4577f742d) gives N/|A|^3<=alpha+(1-alpha)^2/(8 alpha), improving 2/3 for alpha>(11-2sqrt(10))/27 up to 1/3. At the dense boundary this leaves the unrestricted optimum in [0.427070636…,1/2]. The sharp unrestricted constant and sparse regime remain open. These are companion theorems; no additional original count.
