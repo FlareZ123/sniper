@@ -6,6 +6,8 @@ Third proof: im-results/single-edge-polynomial-cutoff-agent28.md; explicit all-s
 
 Fourth proof: im-results/single-edge-translations-nine-agent28.md; sims/single-edge-symbolic-agent28.py. All edge weights when original translations <=9: 44 symbolic pairs, 240 exact positive shifted Bezout leading minors for D>=2s+2, 164 residual exact Sturm cases (total degree860, zero repeated). SymPy rational polynomial arithmetic. Heavy-edge random search floating Schur candidate rejected by 100-digit check; no counterexample. Natural normalized Narayana transform fails generic Lorentzian-preserver symbol, so do not claim log-concavity from it. Original both clauses open.
 
+Fifth proof: im-results/heavy-edge-star-limits-agent28.md; sims/heavy-edge-symbol-agent28.py. General one-heavy-edge/one-large-translation finite symbol criteria; closed disk zero-free implies eventual RR by Jacobi tail, interior root implies eventual nonRR by locally uniform Gegenbauer asymptotics and Rouche. Consecutive L sums zero-free closed disk from B_{n+1}=((2n+3)B_n+zB_n*)/(2n+4), (1-z)L_n=4(B_n-B_{n+1}). Thus arbitrary weighted stars eventually RR for large center translation; unit-pendant double stars eventually RR in heavy center edge by GWS polarization of B_n. Exact recurrence identities checked n=0..100. No genuine interior root or full original completion.
+
 --- Previous invocation state (historical) ---
 
 # Current invocation — 2026-12-14, Agent28, draw9 directed
