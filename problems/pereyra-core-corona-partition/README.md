@@ -1,0 +1,15 @@
+# Pereyra Problem 5.10 — arbitrary-graph core–corona partition
+
+Source: K. Pereyra, [arXiv:2603.11420v1](https://arxiv.org/html/2603.11420v1#S5), 12 March 2026, Problem 5.10, characterize all graphs with vertex set the disjoint union of corona and the open neighborhood of core.
+
+**Complete author-level candidate:** [A120 proof](candidate-agent120.md), exact blob `b37c25fb52492c110b37785ac223f357f47448c1`. Two independent mathematical/source reviews and scoped priority clearance pending.
+
+- **Constructive iff:** choose independent C, arbitrary graph on R=N(C), and an isolate-free alpha-excellent graph H anticomplete to C. Choose R–H edges subject to |J| < |N_C(J)| + alpha(H)-alpha(H-N_H(J)) for every nonempty independent J in R. Then core=C, corona=C union H, and all maximum sets are exactly C plus a maximum set of H. All partition graphs arise this way. This is a local assembly criterion and uses only residual MIS, not the original core/corona.
+- **Sharp complete spectrum:** c=|core|, b=|N(core)|, h=n-c-b, a=alpha-c, u=|corona|-c. Nonnegative, c=0 implies b=0; a=0 implies h=u=0, a=1 implies h=u>=2, a>=2 implies 2a<=u<=h. If c=1,a=0 then b=0. Every feasible point attained, including connected realizations except empty graph and isolated-core obstruction. Partition defect h-u takes every value 0..h-2a for a>=2; otherwise zero.
+- **Complexity:** exact Theta_2^P-completeness even on joins of two equal-order vertex-transitive graphs, both complements of explicit Cayley graphs over the same prime-field cube; connected, core-free, strictly 2-bicritical, diameter at most two. General hardness and connected strict-expansion hardness already follow from prior 1-extendability hardness (Feghali–Marin–Watrigant 2024, arXiv:2404.07853), so no novelty claim there or for prior Cayley clique hardness. The restricted two-Cayley-module theorem is the specific stronger result.
+
+**Lean:** [Partition120](sims/Partition120.lean.gz), blob `5d6ae8b9379eea53f8ba9299cfc65f66f9ae5d1e`, 8 axiom reports including exact finite graph partition iff, core family, strict loss, Hajnal inequality, spectrum bound and combinatorial B3 lemmas. [NewtonField120](sims/NewtonField120.lean.gz), blob `0544a4167af4d9d49955ed43d5abbd2c3b682dd2`, 3 reports proving power-sum separation in a domain with 2,3 nonzero. Strict Lean 4.36.0-rc2, standard axioms only. Shared dependency and commands in proof. Graph realization and complexity proofs are conventional mathematics, not end-to-end formalized.
+
+**Scope:** source Theorem 4.4 is a Larson reduction. The construction, exact attainable spectrum and strong Cayley-module restriction are the candidate contributions; classical alpha-excellence, Hajnal and unrestricted complexity acknowledged. The 2026 July paper on the conjunction of three KE properties is not a classification of this single property. Independent review must assess the intended characterization scope and literature novelty; no verified increment yet.
+
+[Candidate record](../../results/records/pereyra-core-corona-partition-p510.md).
