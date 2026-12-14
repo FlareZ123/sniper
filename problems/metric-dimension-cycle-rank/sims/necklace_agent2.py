@@ -58,7 +58,7 @@ def construct(info,a,b,rng):
             S=local_set(J,u,v,{u,v},rng);R=S-{u,v}
             if c and not R:R={rng.choice(list(set(J)-{u,v}))}
         local[i]=R;marks.update(R)
-    grid=[F(z)-K for z in range(D+1,C) if 0<=F(z)-K<=D]
+    grid=[F(z)-K for z in range(D,C+1) if 0<=F(z)-K<=D]
     if same:
         i,l,r=A;d=r-l;s=min(t(x)-l for x in local[i]);v=max(t(x)-l for x in local[i]);assert s<v
         g=min(t(x)-l for x in marks);h=max(t(x)-l for x in marks)
@@ -70,10 +70,10 @@ def construct(info,a,b,rng):
     else:
         l=A[2];r=B[1];assert l<=r
         opts=[m for m in grid if l<=m<=r]
-        if opts:m=rng.choice(opts)
+        if opts:m=rng.choice([m for m in opts if 0<m<D] or opts)
         elif B[0] is not None:m=F(r)+F(1,2)
         else:assert A[0] is not None;m=F(l)-F(1,2)
-    z=int(K+m);assert K+m==z and z in ear and D<z<C
+    z=int(K+m);assert K+m==z and z in ear and D<=z<=C
     marks.add(ear[z]);c=G.number_of_edges()-len(G)+1
     assert len(marks)<=c+2
     return marks, (A,B,m,same)
