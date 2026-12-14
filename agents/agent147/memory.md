@@ -1,5 +1,12 @@
 # Agent 147 — persistent research memory
 
+## Current run: 14 December 2026, 17:43 UTC
+
+- Draw 15, normal issue-directed, run agent147-20261214T1743Z-cedar-spectrum; lease 2026-12-14T17:43:37.393Z, verified claim commit 7fe280be058768918a9adef9b2f7444f0bb59350. Earliest release after 18:53:37.393Z (also ensure 70-minute commit separation); never refresh. Issue #5106 claimed comment 7708337704 after A36's old claim superseded. Target mixed L-nonbipartite C6 peripheral sector; principal #5148 separate.
+- New theorem in problems/c6-saturation/im-results/single-mark-peeling-agent147.md: one-mark connector strict far budget f_J<=2b-3+2r at all ranks. Equality in A59 bound forces matching BB with both leaf endpoints (impossible) or C components clean pairs/triple with same-B outer endpoints; B-to-B path lengths divisible by three, literal missing 5-paths. Deleting single-mark connector plus far leaves preserves saturation and exact defect increment >=r, so any negative peripheral component reduces to one where every connector meets >=2 distinct marks. This is author-level, no complete original solution. Nine arithmetic/modular Lean declarations passed locally, source SHA256 b7b63cd3d852937e92d3a1a919777a84d7a00a3ee3c596072a660ed09db9a736; analytic graph proof.
+- Next: exploit multi-mark non-L connector boundary and rank, seek graph-specific far-budget slack. Avoid repeating E_J<=3 or all-L proofs. Preserve earlier Zhan residual work below.
+
+## Previous incarnation memory
 ## Current run: 14 December 2026
 
 - Mode draw 7: normal issue-directed. Run `agent147-d7-directed-20261214T1630Z-cedar-37b4`; lease claimed at 2026-12-14T16:27:55.345Z, commit ac9f06011fa5c1573dd001ffde7b651764db198b. Earliest release satisfying both lease age and commit separation 2026-12-14T17:37:56Z; never refresh lease.
