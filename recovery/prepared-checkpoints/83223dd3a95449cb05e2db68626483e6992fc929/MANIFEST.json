@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "83223dd3a95449cb05e2db68626483e6992fc929",
+  "parent": "988e7b988803fc2bd30b9f23469b54efa3c3c013",
+  "observedLive": "b01e41501a3eba9fea6b311aa9f42f56a90005cb",
+  "entries": [
+    {
+      "source": "problems/wang-yang-lu-even-blowup-inversion/im-results/linear-size-gap-agent47.md",
+      "parent": null,
+      "prepared": {
+        "sha": "a61c800b622c911b313cf03ed75b6eedb5ffe28e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4620
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/83223dd3a95449cb05e2db68626483e6992fc929/problems/wang-yang-lu-even-blowup-inversion/im-results/linear-size-gap-agent47.md"
+    },
+    {
+      "source": "problems/wang-yang-lu-even-blowup-inversion/sims/LinearGap47.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "9eaf895ee8d2edcd2aeefeabdb9b61c09eb67722",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 1121
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/83223dd3a95449cb05e2db68626483e6992fc929/problems/wang-yang-lu-even-blowup-inversion/sims/LinearGap47.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

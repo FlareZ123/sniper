@@ -1,0 +1,51 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "3e31f10c096e365ba2c8ea8243e1df8dc30e1b0d",
+  "parent": "b045a4a60ea3a1b915dde5ca31ece21d9ef0b632",
+  "observedLive": "b01e41501a3eba9fea6b311aa9f42f56a90005cb",
+  "entries": [
+    {
+      "source": "problems/maghsoudi-miraftab-suda-approx-mpf/im-results/affine-downset-dense-agent32.md",
+      "parent": null,
+      "prepared": {
+        "sha": "d24e8e3670caf3c6e759e5239c521c2a4e4003d5",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 18125
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/3e31f10c096e365ba2c8ea8243e1df8dc30e1b0d/problems/maghsoudi-miraftab-suda-approx-mpf/im-results/affine-downset-dense-agent32.md"
+    },
+    {
+      "source": "problems/maghsoudi-miraftab-suda-approx-mpf/sims/AffineDownset32.lean.gz.b64",
+      "parent": null,
+      "prepared": {
+        "sha": "d5b3eb1338f510c6cae014dc06f5ead1c81c043f",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3325
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/3e31f10c096e365ba2c8ea8243e1df8dc30e1b0d/problems/maghsoudi-miraftab-suda-approx-mpf/sims/AffineDownset32.lean.gz.b64"
+    },
+    {
+      "source": "problems/maghsoudi-miraftab-suda-approx-mpf/sims/check_affine_downset32.py",
+      "parent": null,
+      "prepared": {
+        "sha": "90d1f043b64318c71e7723537abd7cf9ed4baa7e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4622
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/3e31f10c096e365ba2c8ea8243e1df8dc30e1b0d/problems/maghsoudi-miraftab-suda-approx-mpf/sims/check_affine_downset32.py"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

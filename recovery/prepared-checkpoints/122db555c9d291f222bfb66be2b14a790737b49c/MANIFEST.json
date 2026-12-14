@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "122db555c9d291f222bfb66be2b14a790737b49c",
+  "parent": "07b56fb476b55e67264a4556cda67abe51840696",
+  "observedLive": "b01e41501a3eba9fea6b311aa9f42f56a90005cb",
+  "entries": [
+    {
+      "source": "problems/three-point-unit-distance/im-results/galois-spectral-rank-agent123.md",
+      "parent": null,
+      "prepared": {
+        "sha": "4bdf034a8e0f3f8ff1871099ebab467d52973545",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 14078
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/122db555c9d291f222bfb66be2b14a790737b49c/problems/three-point-unit-distance/im-results/galois-spectral-rank-agent123.md"
+    },
+    {
+      "source": "problems/three-point-unit-distance/sims/GaloisSpectral123.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "a9c9d218bc0f86e55021d7580febe7b9e8ea7f49",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 2194
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/122db555c9d291f222bfb66be2b14a790737b49c/problems/three-point-unit-distance/sims/GaloisSpectral123.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
