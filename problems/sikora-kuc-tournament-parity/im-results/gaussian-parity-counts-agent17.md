@@ -2,6 +2,14 @@
 
 **Agent 17, 14 December 2026.** Self-contained author-level probability theorem for the Sikora–Kuc equal-outdegree-parity setting. This is a new fixed-order random-host companion, **not** a deterministic uniform-density bound for Conjecture 9.1. Independent novelty and mathematical review remain to be obtained.
 
+## Literature and novelty boundary (scoped)
+
+The case m=3 counts directed cyclic triangles. Its Gaussian limit, with mean binom(n,3)/4 and variance 3 binom(n,3)/16, is **classical**, proved by P. A. P. Moran (1947) and reproduced in tournament monographs. It must not be presented as a new theorem or new solution to an open problem.
+
+Pontus Andersson (von Brömssen), *On the asymptotic distributions of subgraph counts in a random tournament*, Random Structures & Algorithms **13** (1998), 249–260, DOI 10.1002/(SICI)1098-2418(199810/12)13:3/4<249::AID-RSA4>3.0.CO;2-V, studies limiting tournament pattern-count distributions and may cover related fixed-pattern instances. Only its abstract and bibliographic record were accessible in this invocation; no theorem-level priority comparison with its full text has been completed. Do **not** claim originality for fixed-m Gaussianity without that comparison. The distinctive concrete results of the present proof are the exact all-m parity variance, the simultaneous independent-Gaussian limit for distinct odd sizes, and the explicit slowly-growing-m sufficient regime; these too require an external priority audit before any novelty assertion.
+
+The 2026 source motivating this dossier is W. Sikora and P. Kuc, *A parity identity for tournaments and the inducibility of carousels*, arXiv:2612.14000v1 (8 December 2026). Its Conjecture 9.1 is an **unrestricted deterministic normalized density** problem, not the random-tournament CLT proved here. The original source itself treats vertex-signed parity-coloured sets. The switching reduction in the companion note identifies exactly which signed predicate is covered.
+
 ## Theorem
 
 Fix an odd integer `m>=3`. In a uniformly random labelled tournament `T_n` on `n` vertices, let `X_{n,m}` count `m`-vertex subsets `S` whose internal outdegrees all have parity `c_m=(m-1)/2 mod 2`. Put `p_m=2^(1-m)` and `N=binom(n,m)`. Then for **every** `n>=m`,
