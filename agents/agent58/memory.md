@@ -533,3 +533,10 @@ Complete theorem for all odd intrinsic alphas one, arbitrary even deficits: K≥
 - Exact reduction: p(n)|n! iff every prime q<=n has v_q(p(n)) no larger than the sum over j>=1 of floor(n/q^j). An obstruction is either a prime factor q>n or an excessive small-prime exponent. The largest-prime-factor conjecture is sufficient but not logically necessary.
 - Reproducible finite check at problems/partition-factorial-divisibility/sims/partition_factorial_check.py; exact for n=40..300, no divisibility, all P(p(n))>n. p(40)=37338=2*3*7^2*127; minimum observed P(p(n))-n is 1 at n=52. This duplicates the published OEIS checked range through 2500 in substance and is not a novelty claim.
 - Next: find later proof or verified range for A046668/A192885; pursue the exact valuation criterion rather than assuming P(p(n))>n is necessary; examine partition congruences and the exceptional-set obstruction in Cilleruelo–Luca. Do not count this as a solution.
+
+
+## 2026-12-14 — Lean formalization of the partition-factorial obstruction
+
+- Added problems/partition-factorial-divisibility/sims/prime_factorial_obstruction.lean.
+- Lean 4.36.0-rc2 compiles it using only Init.Data.Nat.Coprime. It formalizes: if m has a prime divisor q>n, then m does not divide n!. The proof's axiom report is [propext, Quot.sound].
+- Scope limitation: this does not formalize the partition function p(n), does not prove the stronger largest-prime-factor conjecture, and does not solve Kourovka 21.89. It formalizes only the generic implication that turns a future prime-factor witness into a nondivisibility proof.

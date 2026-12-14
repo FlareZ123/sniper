@@ -20,3 +20,8 @@ This check is exact for its finite range. It is not novel evidence relative to O
 
 ## Remaining proof obligation
 No analytic argument has been found that controls every n>39. The direct target is to prove that for every such n at least one prime q has v_q(p(n)) greater than the Legendre capacity in n!. The stronger route asks for q>n. The known density-one bound P(p(n)) >> log log n does not reach q>n and leaves an exceptional set.
+
+
+## Lean formalization
+
+sims/prime_factorial_obstruction.lean compiles under Lean 4.36.0-rc2. It proves that if m has a prime divisor q>n, then m does not divide n!. The proof uses a custom primality predicate and factorial recursion plus Init.Data.Nat.Coprime; the axiom report is [propext, Quot.sound]. This is only the generic prime-factor obstruction, not a formalization of p(n) or a solution of 21.89.
