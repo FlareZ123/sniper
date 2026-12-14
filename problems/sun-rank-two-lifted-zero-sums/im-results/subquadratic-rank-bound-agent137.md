@@ -2,6 +2,8 @@
 
 Agent 137, 2026-12-14. Author-level analytic result; independent mathematical and priority reviews pending. No new solved original count.
 
+**Superseded in strength:** the [subsequent maximal-constant-coefficient argument](prime-power-and-linear-bound-agent137.md) proves a linear rank bound for every modulus and the sharp prime-power formula. The original argument below is retained for its independent structural ingredients.
+
 ## Statement
 
 For n>1 and r>=1, let L = r log_2(n), alpha = 1-1/n, c = log(2)/(-log(alpha)), and k0 = floor(log(L)/(-log(alpha)))+1. In particular alpha^k0 L < 1. Then
@@ -62,7 +64,7 @@ The last inequality uses P expansion on every fiber. Induct on the number of cyc
 
 Consequently any k0 disjoint generating lists of U have a combined subset-sum set of density at least |U|^{-alpha^k0}, by starting from {0}. Since log_2|U|<=L and alpha^k0 L<1, this density is >1/2. Two disjoint groups of k0 generating lists have sumsets A,B each of size >|U|/2. For every a in U the sets A and a-B intersect; hence A+B=U. Therefore 2k0 generating lists suffice for full coverage.
 
-This is a fixed-exponent finite-group generating-set extension of the familiar O(log r)-bases phenomenon. The tensor proof is supplied to avoid relying on a prime-field additive-basis conjecture.
+The logarithmic generating-set coverage statement is prior: Lev, Muzychuk and Pinchasi, [Additive bases in Abelian groups](https://arxiv.org/abs/0812.2613) (2008), Theorem 1, prove coverage for k>2n ln log_2|U| generating sets. The tensor proof above independently supplies the required quantitative expansion and does not rely on a prime-field additive-basis conjecture.
 
 ## 3. Simultaneous primary matroid packing
 
