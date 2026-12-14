@@ -1,0 +1,1032 @@
+{
+  "schema": "agent43-formal-evidence-v1",
+  "overall_status": "all-selected-declarations-pass",
+  "semantic": {
+    "status": "statements-match-within-allowlist",
+    "run_id": 49319936627,
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49319936627",
+    "case": "02",
+    "source": "problems/erdos-matrix-denominator-growth/sims/ErdosSemantic43.lean",
+    "source_revision": "a65723c6cd0a4781f669461e6777b4d77709fd06",
+    "source_blob": "270b83476d3c456ba6612fa63a6d4f97aa1969aa",
+    "source_sha256": "85a280e3bdd62d5bbcd57e5b7b3abb500e19f54fdc72372cb8062cc3de62b6b0",
+    "artifact_id": 16769508670,
+    "artifact_sha256": "b0d4f3bda919fe409f9ba53e24b7478a92807ab96920673d69d7bd4306ed0686",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "declarations": [
+      {
+        "declaration": "ErdosSemantic43.additive_potential_isErdos",
+        "type_diagnostic": "@ErdosSemantic43.additive_potential_isErdos : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (u v : Fin n → Rat),\n  (∀ (i : Fin n), (ErdosSemantic43.sumFin fun j => E i j) = 1) →\n    (∀ (j : Fin n), (ErdosSemantic43.sumFin fun i => E i j) = 1) →\n      (∀ (i j : Fin n), 0 < u i + v j) →\n        (∀ (i j : Fin n), E i j = 0 ∨ E i j = u i + v j) →\n          ∀ (sigma : Fin n → Fin n),\n            ErdosSemantic43.Permutes sigma →\n              (∀ (i : Fin n), E i (sigma i) ≠ 0) →\n                ErdosSemantic43.IsErdos E ∧ ErdosSemantic43.FrobeniusSq E = ErdosSemantic43.Diagonal E sigma",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "kernel_replay": {
+      "status": "pass",
+      "log": "kernel.log",
+      "scope": "module-with-trusted-imports",
+      "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "arguments": [
+        "--verbose",
+        "SniperAuditSource"
+      ],
+      "exit_code": 0,
+      "seconds": 0.465,
+      "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+    },
+    "expected_statements_sha256": "e3b4515ed0dd18b160bbd11c269980d8ef549733a4ba1af32e82215f07fe9e01",
+    "statement_dependencies": {
+      "ErdosSemantic43.additive_potential_isErdos": {
+        "source": {
+          "direct": [
+            "ErdosSemantic43.Diagonal",
+            "ErdosSemantic43.FrobeniusSq",
+            "ErdosSemantic43.IsErdos",
+            "ErdosSemantic43.Permutes",
+            "ErdosSemantic43.sumFin"
+          ],
+          "frontier": [],
+          "nodes": {
+            "ErdosSemantic43.Diagonal": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.sumFin"
+              ]
+            },
+            "ErdosSemantic43.DoublyStochastic": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.sumFin"
+              ]
+            },
+            "ErdosSemantic43.FrobeniusSq": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.sumFin"
+              ]
+            },
+            "ErdosSemantic43.IsErdos": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.Diagonal",
+                "ErdosSemantic43.DoublyStochastic",
+                "ErdosSemantic43.FrobeniusSq",
+                "ErdosSemantic43.Permutes"
+              ]
+            },
+            "ErdosSemantic43.Permutes": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "ErdosSemantic43.sumFin": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.total"
+              ]
+            },
+            "ErdosSemantic43.total": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.total._f"
+              ]
+            },
+            "ErdosSemantic43.total._f": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.total.match_1"
+              ]
+            },
+            "ErdosSemantic43.total.match_1": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [
+            "ErdosSemantic43.sumFin"
+          ],
+          "frontier": [],
+          "nodes": {
+            "ErdosSemantic43.sumFin": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.total"
+              ]
+            },
+            "ErdosSemantic43.total": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.total._f"
+              ]
+            },
+            "ErdosSemantic43.total._f": {
+              "kind": "definition",
+              "local_edges": [
+                "ErdosSemantic43.total.match_1"
+              ]
+            },
+            "ErdosSemantic43.total.match_1": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "continuant": {
+    "status": "statements-match-within-allowlist",
+    "run_id": 49321740787,
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49321740787",
+    "case": null,
+    "source": "problems/erdos-matrix-denominator-growth/sims/Continuant43.lean",
+    "source_revision": "f0b71d9e26dd509c7920ebc6ed447025bb71a235",
+    "source_blob": "91e2e991e25fbcb13bdd6aeeeebd697a686cdee9",
+    "source_sha256": "0694df4f2208786a29934467836f66f277ce2da9367780f809739dcd51ef4532",
+    "artifact_id": 16773866186,
+    "artifact_sha256": "870798518cad2c23480010cccda2f84a4b737d32f31e839971b0d931fe38b024",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "declarations": [
+      {
+        "declaration": "Continuant43.sharedAnchorScaled",
+        "type_diagnostic": "Continuant43.sharedAnchorScaled : ∀ (K r S V C : Rat),\n  0 < r →\n    r < K →\n      C = max (2 / 3 - S).abs (1 - S).abs →\n        -r * C ≤ K * V → K * V ≤ r * C → (2 * K + r) * S + K * V = K → 0 < S ∧ 2 * S ≤ 1 ∧ K - r ≤ 2 * K * S",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Continuant43.sharedAnchorBounds",
+        "type_diagnostic": "Continuant43.sharedAnchorBounds : ∀ (K r S V C : Rat),\n  0 < r →\n    r < K →\n      C = max (2 / 3 - S).abs (1 - S).abs →\n        -r * C ≤ K * V → K * V ≤ r * C → (2 * K + r) * S + K * V = K → (K - r) / (2 * K) ≤ S ∧ S ≤ 1 / 2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Continuant43.outsideOrdinaryPositive",
+        "type_diagnostic": "Continuant43.outsideOrdinaryPositive : ∀ (K e S N y : Rat),\n  0 < K → 0 ≤ e → e < K → S ≤ 1 / 2 → N.abs ≤ e * (1 - S) / K → (K + e) * y = 1 - S - N → 0 < y",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Continuant43.outsideMarkedPositive",
+        "type_diagnostic": "Continuant43.outsideMarkedPositive : ∀ (K e S N y : Rat),\n  0 < K → 0 ≤ e → 3 * e < K → S ≤ 1 / 2 → N.abs ≤ e * (1 - S) / K → (K + e) * y = 2 / 3 - S - N → 0 < y",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Continuant43.gadgetPositiveSeven",
+        "type_diagnostic": "Continuant43.gadgetPositiveSeven : ∀ (u v : Rat),\n  0 < u →\n    0 < v →\n      u ≤ 1 / 7 →\n        v ≤ 1 / 7 →\n          have e := (u + v) / 3 + 1 / 9;\n          have f := 2 / 9 - (u + v) / 3;\n          0 < e ∧ 0 < f ∧ 0 < e - u ∧ 0 < e - v ∧ 3 * e + 3 * f = 1 ∧ 3 * e = u + v + 1 / 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Continuant43.tridiagonalTelescoping",
+        "type_diagnostic": "Continuant43.tridiagonalTelescoping : ∀ (w x : Nat → Rat) (m : Nat),\n  w 1 * x 1 + x 2 = 1 / 3 →\n    (∀ (i : Nat), 1 ≤ i → i < m → x i + w (i + 1) * x (i + 1) + x (i + 2) = 0) →\n      ∀ (n : Nat),\n        n < m → Continuant43.continuant w (n + 1) * x (n + 1) + Continuant43.continuant w n * x (n + 2) = (-1) ^ n / 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "Continuant43.tridiagonalTerminal",
+        "type_diagnostic": "Continuant43.tridiagonalTerminal : ∀ (w x : Nat → Rat) (m : Nat),\n  0 < m →\n    x 0 = 0 →\n      x (m + 1) = 0 →\n        (∀ (i : Nat), 1 ≤ i → i ≤ m → x (i - 1) + w i * x i + x (i + 1) = if i = 1 then 1 / 3 else 0) →\n          Continuant43.continuant w m * x m = (-1) ^ (m - 1) / 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "kernel_replay": {
+      "status": "pass",
+      "log": "kernel.log",
+      "scope": "module-with-trusted-imports",
+      "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "arguments": [
+        "--verbose",
+        "SniperAuditSource"
+      ],
+      "exit_code": 0,
+      "seconds": 0.616,
+      "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+    },
+    "expected_statements_sha256": "ef7111a3b488b8a825a8ae93826140c91ad2225aee6ef6be2aced537c47495ea",
+    "statement_dependencies": {
+      "Continuant43.sharedAnchorScaled": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "Continuant43.sharedAnchorBounds": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "Continuant43.outsideOrdinaryPositive": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "Continuant43.outsideMarkedPositive": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "Continuant43.gadgetPositiveSeven": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "Continuant43.tridiagonalTelescoping": {
+        "source": {
+          "direct": [
+            "Continuant43.continuant"
+          ],
+          "frontier": [],
+          "nodes": {
+            "Continuant43.continuant": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant._f"
+              ]
+            },
+            "Continuant43.continuant._f": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant.match_1"
+              ]
+            },
+            "Continuant43.continuant.match_1": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [
+            "Continuant43.continuant"
+          ],
+          "frontier": [],
+          "nodes": {
+            "Continuant43.continuant": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant._f"
+              ]
+            },
+            "Continuant43.continuant._f": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant.match_1"
+              ]
+            },
+            "Continuant43.continuant.match_1": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        }
+      },
+      "Continuant43.tridiagonalTerminal": {
+        "source": {
+          "direct": [
+            "Continuant43.continuant"
+          ],
+          "frontier": [],
+          "nodes": {
+            "Continuant43.continuant": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant._f"
+              ]
+            },
+            "Continuant43.continuant._f": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant.match_1"
+              ]
+            },
+            "Continuant43.continuant.match_1": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [
+            "Continuant43.continuant"
+          ],
+          "frontier": [],
+          "nodes": {
+            "Continuant43.continuant": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant._f"
+              ]
+            },
+            "Continuant43.continuant._f": {
+              "kind": "definition",
+              "local_edges": [
+                "Continuant43.continuant.match_1"
+              ]
+            },
+            "Continuant43.continuant.match_1": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Semantic theorem assumes literal matrix margins, positive additive extension, support equations, and a supported permutation; these must be supplied by the graph construction.",
+    "Continuant terminal theorem takes every tridiagonal equation and both boundary values as inputs; the actual graph-to-system derivation remains an analytic construction argument.",
+    "DenominatorWitness43 uses literal common-denominator integrality of every rational matrix entry and actual two-entry or three-entry combinations. It proves divisibility for every such common denominator; selection of a positive least common denominator is not formalized.",
+    "SingleEdgeGadget43 verifies all universal affine identities, margins, endpoint loads, potentials and edge positivity of the local replacement; assembly of the full finite graph remains outside this module.",
+    "WeightedContinuant108 is independently replayed at its exact original blob with expanded expected types. Its four lemmas certify ratio extraction, mode cancellation, arbitrary-length weighted elimination and the scalar positivity bound, not the complete asymptotic construction.",
+    "All kernel replays check each compiled source module with trusted Std imports. No result in this evidence asserts that the full asymptotic Erdős-matrix denominator theorem is formalized.",
+    "The semantic audit was passing case 02 of a batch whose initial arithmetic case failed. Arithmetic repairs were separately checkpointed and all seven selected declarations passed the final pinned run recorded here.",
+    "This evidence records Agent43 support work and is not an independent extra persistent-agent reviewer vote."
+  ],
+  "single_edge_gadget": {
+    "status": "statements-match-within-allowlist",
+    "run_id": 49322842334,
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49322842334",
+    "run_conclusion": "success",
+    "case": "01",
+    "source": "problems/erdos-matrix-denominator-growth/sims/SingleEdgeGadget43.lean",
+    "source_revision": "3e619bdd87e248dc8c7d0a302718ef635c0165d3",
+    "source_blob": "d294d994959426b73fbe4d82c415887cc59fa108",
+    "source_sha256": "7ff58fd21ce4c9b20146c768d87b1728979448c609ce535bdc450c043bab026f",
+    "artifact_id": 16773077119,
+    "artifact_sha256": "282f1a8a6213e3bf16cccad54f61652a229a837adae4489b1f635ce17bae1d47",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "declarations": [
+      {
+        "declaration": "SingleEdgeGadget43.margins",
+        "type_diagnostic": "SingleEdgeGadget43.margins : ∀ (u v : Rat),\n  4 * SingleEdgeGadget43.rowPotential u v + 2 * SingleEdgeGadget43.firstColumnPotential u v +\n          SingleEdgeGadget43.lastColumnPotential u v +\n        v =\n      1 ∧\n    4 * SingleEdgeGadget43.firstColumnPotential u v + 3 * SingleEdgeGadget43.rowPotential u v + u = 1 ∧\n      3 * SingleEdgeGadget43.lastColumnPotential u v + 3 * SingleEdgeGadget43.rowPotential u v = 1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "SingleEdgeGadget43.endpointLoads",
+        "type_diagnostic": "SingleEdgeGadget43.endpointLoads : ∀ (u v : Rat),\n  2 * (u + SingleEdgeGadget43.firstColumnPotential u v) = u + v + 1 / 3 ∧\n    3 * (SingleEdgeGadget43.rowPotential u v + v) = u + v + 1 / 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "SingleEdgeGadget43.edgeValues",
+        "type_diagnostic": "SingleEdgeGadget43.edgeValues : ∀ (u v : Rat),\n  SingleEdgeGadget43.rowPotential u v + SingleEdgeGadget43.firstColumnPotential u v = 5 / 18 - (u + v) / 6 ∧\n    SingleEdgeGadget43.rowPotential u v + SingleEdgeGadget43.lastColumnPotential u v = 1 / 3 ∧\n      u + SingleEdgeGadget43.firstColumnPotential u v = 1 / 6 + (u + v) / 2 ∧\n        SingleEdgeGadget43.rowPotential u v + v = 1 / 9 + (u + v) / 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "SingleEdgeGadget43.potentialsPositive",
+        "type_diagnostic": "SingleEdgeGadget43.potentialsPositive : ∀ (u v : Rat),\n  0 < u →\n    0 < v →\n      u ≤ 1 / 7 →\n        v ≤ 1 / 7 →\n          0 < SingleEdgeGadget43.rowPotential u v ∧\n            0 < SingleEdgeGadget43.firstColumnPotential u v ∧ 0 < SingleEdgeGadget43.lastColumnPotential u v",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "SingleEdgeGadget43.edgesPositive",
+        "type_diagnostic": "SingleEdgeGadget43.edgesPositive : ∀ (u v : Rat),\n  0 < u →\n    0 < v →\n      u ≤ 1 / 7 →\n        v ≤ 1 / 7 →\n          0 < SingleEdgeGadget43.rowPotential u v + SingleEdgeGadget43.firstColumnPotential u v ∧\n            0 < SingleEdgeGadget43.rowPotential u v + SingleEdgeGadget43.lastColumnPotential u v ∧\n              0 < u + SingleEdgeGadget43.firstColumnPotential u v ∧ 0 < SingleEdgeGadget43.rowPotential u v + v",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "SingleEdgeGadget43.certificate",
+        "type_diagnostic": "SingleEdgeGadget43.certificate : ∀ (u v : Rat),\n  0 < u →\n    0 < v →\n      u ≤ 1 / 7 →\n        v ≤ 1 / 7 →\n          (0 < SingleEdgeGadget43.rowPotential u v ∧\n              0 < SingleEdgeGadget43.firstColumnPotential u v ∧ 0 < SingleEdgeGadget43.lastColumnPotential u v) ∧\n            (0 < SingleEdgeGadget43.rowPotential u v + SingleEdgeGadget43.firstColumnPotential u v ∧\n                0 < SingleEdgeGadget43.rowPotential u v + SingleEdgeGadget43.lastColumnPotential u v ∧\n                  0 < u + SingleEdgeGadget43.firstColumnPotential u v ∧ 0 < SingleEdgeGadget43.rowPotential u v + v) ∧\n              (4 * SingleEdgeGadget43.rowPotential u v + 2 * SingleEdgeGadget43.firstColumnPotential u v +\n                        SingleEdgeGadget43.lastColumnPotential u v +\n                      v =\n                    1 ∧\n                  4 * SingleEdgeGadget43.firstColumnPotential u v + 3 * SingleEdgeGadget43.rowPotential u v + u = 1 ∧\n                    3 * SingleEdgeGadget43.lastColumnPotential u v + 3 * SingleEdgeGadget43.rowPotential u v = 1) ∧\n                2 * (u + SingleEdgeGadget43.firstColumnPotential u v) = u + v + 1 / 3 ∧\n                  3 * (SingleEdgeGadget43.rowPotential u v + v) = u + v + 1 / 3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "kernel_replay": {
+      "status": "pass",
+      "log": "kernel.log",
+      "scope": "module-with-trusted-imports",
+      "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "arguments": [
+        "--verbose",
+        "SniperAuditSource"
+      ],
+      "exit_code": 0,
+      "seconds": 0.566,
+      "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+    },
+    "expected_statements_sha256": "3581279f5b8672ff89b65dd887c18f56830f68ff3102975317be1ac79920ddb8",
+    "independent_expected_file": "SingleEdgeGadget43-expected.json",
+    "statement_dependencies": {
+      "SingleEdgeGadget43.margins": {
+        "source": {
+          "direct": [
+            "SingleEdgeGadget43.firstColumnPotential",
+            "SingleEdgeGadget43.lastColumnPotential",
+            "SingleEdgeGadget43.rowPotential"
+          ],
+          "frontier": [],
+          "nodes": {
+            "SingleEdgeGadget43.firstColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.lastColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.rowPotential": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "SingleEdgeGadget43.endpointLoads": {
+        "source": {
+          "direct": [
+            "SingleEdgeGadget43.firstColumnPotential",
+            "SingleEdgeGadget43.rowPotential"
+          ],
+          "frontier": [],
+          "nodes": {
+            "SingleEdgeGadget43.firstColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.rowPotential": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "SingleEdgeGadget43.edgeValues": {
+        "source": {
+          "direct": [
+            "SingleEdgeGadget43.firstColumnPotential",
+            "SingleEdgeGadget43.lastColumnPotential",
+            "SingleEdgeGadget43.rowPotential"
+          ],
+          "frontier": [],
+          "nodes": {
+            "SingleEdgeGadget43.firstColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.lastColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.rowPotential": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "SingleEdgeGadget43.potentialsPositive": {
+        "source": {
+          "direct": [
+            "SingleEdgeGadget43.firstColumnPotential",
+            "SingleEdgeGadget43.lastColumnPotential",
+            "SingleEdgeGadget43.rowPotential"
+          ],
+          "frontier": [],
+          "nodes": {
+            "SingleEdgeGadget43.firstColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.lastColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.rowPotential": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "SingleEdgeGadget43.edgesPositive": {
+        "source": {
+          "direct": [
+            "SingleEdgeGadget43.firstColumnPotential",
+            "SingleEdgeGadget43.lastColumnPotential",
+            "SingleEdgeGadget43.rowPotential"
+          ],
+          "frontier": [],
+          "nodes": {
+            "SingleEdgeGadget43.firstColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.lastColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.rowPotential": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "SingleEdgeGadget43.certificate": {
+        "source": {
+          "direct": [
+            "SingleEdgeGadget43.firstColumnPotential",
+            "SingleEdgeGadget43.lastColumnPotential",
+            "SingleEdgeGadget43.rowPotential"
+          ],
+          "frontier": [],
+          "nodes": {
+            "SingleEdgeGadget43.firstColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.lastColumnPotential": {
+              "kind": "definition",
+              "local_edges": []
+            },
+            "SingleEdgeGadget43.rowPotential": {
+              "kind": "definition",
+              "local_edges": []
+            }
+          }
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      }
+    }
+  },
+  "denominator_witness": {
+    "status": "statements-match-within-allowlist",
+    "run_id": 49322842334,
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49322842334",
+    "run_conclusion": "success",
+    "case": "02",
+    "source": "problems/erdos-matrix-denominator-growth/sims/DenominatorWitness43.lean",
+    "source_revision": "3e619bdd87e248dc8c7d0a302718ef635c0165d3",
+    "source_blob": "51dd431e8fa3c4109b9162d0ee007c317747a3ec",
+    "source_sha256": "2956d8874a002b6ab9a75f718cc7eb94b6ff606c89275db61b839bf871f19c50",
+    "artifact_id": 16773077119,
+    "artifact_sha256": "282f1a8a6213e3bf16cccad54f61652a229a837adae4489b1f635ce17bae1d47",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "declarations": [
+      {
+        "declaration": "DenominatorWitness43.entryDifferenceInt",
+        "type_diagnostic": "@DenominatorWitness43.entryDifferenceInt : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p : Nat) (k : Int) (i j a : Fin n),\n  (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a - E j a) = ↑k → ↑p ∣ k * ↑L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.threeEntryInt",
+        "type_diagnostic": "@DenominatorWitness43.threeEntryInt : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p : Nat) (k : Int) (i j h a : Fin n),\n  (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a + E j a - 2 * E h a) = ↑k → ↑p ∣ k * ↑L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.entryDifferenceNat",
+        "type_diagnostic": "@DenominatorWitness43.entryDifferenceNat : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (i j a : Fin n),\n  (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a - E j a) = ↑k → p ∣ k * L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.threeEntryNat",
+        "type_diagnostic": "@DenominatorWitness43.threeEntryNat : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (i j h a : Fin n),\n  (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a + E j a - 2 * E h a) = ↑k → p ∣ k * L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.entryDifferenceSignedNat",
+        "type_diagnostic": "@DenominatorWitness43.entryDifferenceSignedNat : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (s : Int)\n  (i j a : Fin n), s * s = 1 → (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a - E j a) = ↑s * ↑k → p ∣ k * L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.threeEntrySignedNat",
+        "type_diagnostic": "@DenominatorWitness43.threeEntrySignedNat : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (s : Int)\n  (i j h a : Fin n),\n  s * s = 1 → (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a + E j a - 2 * E h a) = ↑s * ↑k → p ∣ k * L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.unitDifferenceDivisor",
+        "type_diagnostic": "@DenominatorWitness43.unitDifferenceDivisor : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p : Nat) (s : Int)\n  (i j a : Fin n), s * s = 1 → (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → ↑p * (E i a - E j a) = ↑s → p ∣ L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.signUnit",
+        "type_diagnostic": "DenominatorWitness43.signUnit : ∀ (m : Nat), (-1) ^ m * (-1) ^ m = 1",
+        "axioms": [
+          "propext"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "DenominatorWitness43.tripleContinuantDivisor",
+        "type_diagnostic": "@DenominatorWitness43.tripleContinuantDivisor : ∀ {n : Nat} (E : Fin n → Fin n → Rat) (L K m : Nat) (i j a : Fin n),\n  (∀ (r c : Fin n), ∃ z, ↑L * E r c = ↑z) → 3 * ↑K * (E i a - E j a) = (-1) ^ m → 3 * K ∣ L",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "kernel_replay": {
+      "status": "pass",
+      "log": "kernel.log",
+      "scope": "module-with-trusted-imports",
+      "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "arguments": [
+        "--verbose",
+        "SniperAuditSource"
+      ],
+      "exit_code": 0,
+      "seconds": 0.465,
+      "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+    },
+    "expected_statements_sha256": "074c67044ff1c9c48f8488be8ca7898c4a0b018327993dbc68f99639cc26c1a8",
+    "independent_expected_file": "DenominatorWitness43-expected.json",
+    "statement_dependencies": {
+      "DenominatorWitness43.entryDifferenceInt": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.threeEntryInt": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.entryDifferenceNat": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.threeEntryNat": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.entryDifferenceSignedNat": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.threeEntrySignedNat": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.unitDifferenceDivisor": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.signUnit": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "DenominatorWitness43.tripleContinuantDivisor": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      }
+    }
+  },
+  "weighted_continuant108": {
+    "status": "statements-match-within-allowlist",
+    "run_id": 49322842334,
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49322842334",
+    "run_conclusion": "success",
+    "case": "03",
+    "source": "problems/erdos-matrix-denominator-growth/sims/WeightedContinuant108.lean",
+    "source_revision": "0e5453857718705d86fbba6385edc3e88d781782",
+    "source_blob": "fb1b1ad330bce8f17bc26db732aaeb664560e68a",
+    "source_sha256": "ebaaa04282e1bda09f8c4de0da95326358fda7bf0e57ccf95ddfbed76badf010",
+    "artifact_id": 16773077119,
+    "artifact_sha256": "282f1a8a6213e3bf16cccad54f61652a229a837adae4489b1f635ce17bae1d47",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "declarations": [
+      {
+        "declaration": "WeightedContinuant108.ratioStep",
+        "type_diagnostic": "WeightedContinuant108.ratioStep : ∀ (a h p q : Int),\n  10 ≤ a →\n    1 ≤ h ∧ h ≤ 4 →\n      0 < p → 0 ≤ q → 4 * q < p → 0 < a * p - h * q ∧ 4 * p < a * p - h * q ∧ (a * p - h * q - 1) / p = a - 1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "WeightedContinuant108.lastModes",
+        "type_diagnostic": "WeightedContinuant108.lastModes : ∀ (a b c u v : Rat),\n  2 * b - 2 * a = 2 * (b - a) ∧ 2 * u + 2 * v - 2 * (u + v) = 0 ∧ 2 * b + c - (2 * a + c) = 2 * (b - a)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "WeightedContinuant108.eliminate",
+        "type_diagnostic": "WeightedContinuant108.eliminate : ∀ (m : Nat) (w p s : Nat → Int) (x R : Nat → Rat) (c : Rat),\n  p 0 = 1 →\n    p 1 = w 1 →\n      (∀ (i : Nat), p (i + 2) = w (i + 2) * p (i + 1) - s (i + 1) * s (i + 2) * p i) →\n        ↑(w 1) * x 1 + ↑(s 2) * x 2 = c →\n          (∀ (i : Nat),\n              i + 2 ≤ m → ↑(s (i + 1)) * x (i + 1) + ↑(w (i + 2)) * x (i + 2) + ↑(s (i + 3)) * x (i + 3) = 0) →\n            R 0 = c →\n              (∀ (i : Nat), R (i + 1) = -↑(s (i + 1)) * R i) →\n                ∀ (n : Nat), n + 1 ≤ m → ↑(p (n + 1)) * x (n + 1) + ↑(s (n + 2)) * ↑(p n) * x (n + 2) = R n",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "WeightedContinuant108.positiveGauge",
+        "type_diagnostic": "WeightedContinuant108.positiveGauge : ∀ (a b d lo hi : Rat),\n  a ≤ 4 / 9 + b / 5 → b ≤ 4 / 9 + a / 5 → lo + hi ≥ 2 / 3 → hi - d ≤ b → lo + d ≥ 1 / 9",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "kernel_replay": {
+      "status": "pass",
+      "log": "kernel.log",
+      "scope": "module-with-trusted-imports",
+      "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "arguments": [
+        "--verbose",
+        "SniperAuditSource"
+      ],
+      "exit_code": 0,
+      "seconds": 0.515,
+      "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+    },
+    "expected_statements_sha256": "cd95daabbb49072f967bf31aac4495935053a1d029ec001035f0cc9e4ded0d55",
+    "independent_expected_file": "WeightedContinuant108-expected43.json",
+    "statement_dependencies": {
+      "WeightedContinuant108.ratioStep": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "WeightedContinuant108.lastModes": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "WeightedContinuant108.eliminate": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      },
+      "WeightedContinuant108.positiveGauge": {
+        "source": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        },
+        "reviewer": {
+          "direct": [],
+          "frontier": [],
+          "nodes": {}
+        }
+      }
+    }
+  },
+  "selected_declaration_count": 27,
+  "updated_at_utc": "2026-12-14T15:32:40Z"
+}

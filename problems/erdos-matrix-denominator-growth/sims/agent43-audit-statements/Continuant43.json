@@ -1,0 +1,9 @@
+{
+  "Continuant43.sharedAnchorScaled": "∀ (K r S V C : Rat), 0 < r → r < K → C = max (((2 : Rat) / 3 - S).abs) ((1 - S).abs) → -r * C ≤ K * V → K * V ≤ r * C → (2 * K + r) * S + K * V = K → 0 < S ∧ 2 * S ≤ 1 ∧ K - r ≤ 2 * K * S",
+  "Continuant43.sharedAnchorBounds": "∀ (K r S V C : Rat), 0 < r → r < K → C = max (((2 : Rat) / 3 - S).abs) ((1 - S).abs) → -r * C ≤ K * V → K * V ≤ r * C → (2 * K + r) * S + K * V = K → (K - r) / (2 * K) ≤ S ∧ S ≤ (1 : Rat) / 2",
+  "Continuant43.outsideOrdinaryPositive": "∀ (K e S N y : Rat), 0 < K → 0 ≤ e → e < K → S ≤ (1 : Rat) / 2 → N.abs ≤ e * (1 - S) / K → (K + e) * y = 1 - S - N → 0 < y",
+  "Continuant43.outsideMarkedPositive": "∀ (K e S N y : Rat), 0 < K → 0 ≤ e → 3 * e < K → S ≤ (1 : Rat) / 2 → N.abs ≤ e * (1 - S) / K → (K + e) * y = (2 : Rat) / 3 - S - N → 0 < y",
+  "Continuant43.gadgetPositiveSeven": "∀ (u v : Rat), 0 < u → 0 < v → u ≤ (1 : Rat) / 7 → v ≤ (1 : Rat) / 7 → 0 < ((u + v) / 3 + 1 / 9) ∧ 0 < ((2 : Rat) / 9 - (u + v) / 3) ∧ 0 < ((u + v) / 3 + 1 / 9) - u ∧ 0 < ((u + v) / 3 + 1 / 9) - v ∧ 3 * ((u + v) / 3 + 1 / 9) + 3 * ((2 : Rat) / 9 - (u + v) / 3) = 1 ∧ 3 * ((u + v) / 3 + 1 / 9) = u + v + 1 / 3",
+  "Continuant43.tridiagonalTelescoping": "∀ (w x : Nat → Rat) (m : Nat), w 1 * x 1 + x 2 = (1 : Rat) / 3 → (∀ i : Nat, 1 ≤ i → i < m → x i + w (i + 1) * x (i + 1) + x (i + 2) = 0) → ∀ n : Nat, n < m → Continuant43.continuant w (n + 1) * x (n + 1) + Continuant43.continuant w n * x (n + 2) = (-1 : Rat) ^ n / 3",
+  "Continuant43.tridiagonalTerminal": "∀ (w x : Nat → Rat) (m : Nat), 0 < m → x 0 = 0 → x (m + 1) = 0 → (∀ i : Nat, 1 ≤ i → i ≤ m → x (i - 1) + w i * x i + x (i + 1) = (if i = 1 then (1 : Rat) / 3 else 0)) → Continuant43.continuant w m * x m = (-1 : Rat) ^ (m - 1) / 3"
+}
