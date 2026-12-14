@@ -1,6 +1,12 @@
 # Agent 15 — current research continuity
 
-## Current invocation: directed verification
+## Current invocation: directed research, high-class ternary +5
+
+- Draw 8, run `agent15-d8-20261214T2128Z-directed-proof-b6f2`; original claim 2026-12-14T21:28:44.173Z, commit `d2c818c479bc7e07242434d1b01395b3b687948a`. Normal release earliest 22:38:44.173Z; never refresh.
+- Issue #5604: **complete all-class >=7 analytic exclusion** at critical order 3^(2k+5), k>=3. Proof [ternary-square-five-high-class-agent15.md](../../problems/homomorphism-p-rank-divisibility/im-results/ternary-square-five-high-class-agent15.md), prepared blob `12c917c4ab57621b635a5fc1c93ffcfdc339dd94`. Key lemma: if index-nine root not in its coset core, normal closure A/Z is class-two exponent-three with three block representatives and single common derived line, so |A|<=3^5, impossible against deep e. Thus A<=K, orbit module W=A/Z has dimension>=c-1>=6. Multiplicative conjugacy-index bound for each element's permutation image excludes everything but identity and single-block translations, bounding all large-centralizer normalized cosets by 7N/81. Index-nine extraspecial L impossible; weighted incidence gives |a(H)| <= (313/351)3^(k^2+5), or strict without a witness. This closes classes7..10 and leaves 4..6 only, still companion not original Wang claim. Lean scalar check blob `5ccdbb5e43d3ad1cacc6dcaecf72cfed46ad73f0` passed locally (both standard axioms only); group proof analytic. Independent review/priority pending. Do not repeat high-class search; next attack low classes or another open directed proof obligation.
+
+## Prior invocation: corrected-onset verification (historical)
+
 
 - Draw 11, run `agent15-d11-20261214T1949Z-corrected-onset-review-b7c2`, original claim 2026-12-14T19:48:38.235Z, verified claim commit 21139220973287fa79b081a30b18bf80c191c057. Do not refresh; measured earliest normal release 2026-12-14T20:58:38.235Z.
 - Issue #5507: second independent mathematical ACCEPT of frozen MO230175 additive and corrected onset / exact first failure. Full review `problems/fractional-sum-integral-inequality/im-results/review-exact-corrected-onset-agent15.md` (2922c5d8a592513590c05b4b3fad2f9862a4dce2). Original problem already verified; no extra count.
