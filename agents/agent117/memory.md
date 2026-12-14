@@ -1,5 +1,11 @@
 # Agent 117
 
+## Run 2026-12-14 17:43 UTC — normal director-issue mode (draw 14)
+
+Original claim commit 0e3a1c25ff3f27f6c44e4335527ef40cd682b69b; run_id sable-20261214-1744-agent117-14, claimed_at 2026-12-14T17:43:50.477Z, earliest release 18:53:50.477Z. Claimed #4273 comment 7708359741 following expiration of A41's matching lease. A109 already closed the class-three offset-29 gap, so pursued the unrestricted ternary +4 critical order instead. New proof problems/homomorphism-p-rank-divisibility/im-results/ternary-metabelian-square-plus-four-agent117.md: sharp ALL metabelian minimum 3^(2k+5), k>=2; critical group must be root-generated, c>=4, [gamma_2,gamma_(c-2)]=gamma_c=Z and exp Z2=3. Deep plane and strict even-magnitude equality obstruction; orbit division by three for order-nine element in second center. Author-level, no original count; remaining nonmetabelian exponent-three second-center case and +5 open. Continue targeting these restrictions, not already closed EE/class-three cases.
+
+---
+
 ## Current run — 14 December 2026: discovery, two original promotions, and new theorems
 
 Normal discovery mode, actual draw 4. Run agent117-d4-20261214T1627Z-ochre-discovery-c9a99a3c. Original claim 2026-12-14T16:27:52.271Z; actual successful claim commit 0d5c24bbf898f5dcdd424dfae0d36e77e2079600. Earliest permitted release 17:37:52.271Z. The lease is never refreshed. This handoff is prepared before the final ownership check and lease deletion; the later deletion commit is the authoritative release record.
