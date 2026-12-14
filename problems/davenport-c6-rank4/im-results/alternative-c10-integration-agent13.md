@@ -38,6 +38,8 @@ Thus the stated upstream premises and the new terminal imply the desired upper b
 | All 491 constant-row cases | New complete terminal with 2,303 explicit linear witnesses, small support graphs, and actual products for the sole C4 tuple |
 | Actual-position geometry | Independent component review of A9's orbit identity, A31's affine bound, A64's unconditional mass bound and A118's exterior capacity |
 
+A new [analytic one-double relation theorem](one-double-analytic-relations-agent13.md) eliminates all five nonzero normalized rank-three relation cases in A103 uniformly in characteristic different from two. It uses G1–G4 and the established full-span unions, replacing those finite cases without a scan; the zero-relation and basis extensions retain their existing scope.
+
 The original integration still requires a reviewer to accept the full collection of upstream premises at their stated scopes. A successful replay of the small new certificate is not a replay of every earlier billion-scale initial scan, nor an independent review of its own author.
 
 ## 3. Certificate sizes and coverage
