@@ -1,6 +1,6 @@
 # Trace products of symmetric nonnegative matrix partitions
 
-**Status: Open research. Sharp universal bound with full equality classification, sharp many-factor asymptotic, and exact three-factor maxima in orders three, four and five. The general finite maximum remains open.**
+**Status: Open research. Sharp universal bound with full equality classification, sharp many-factor asymptotic, exact three-factor maxima in orders three, four and five, and an exact balanced four-block recursion with complete top-level rigidity for all sufficiently large n when k=3. The general finite maximum remains open.**
 
 ## Exact source and scope
 
@@ -31,6 +31,10 @@ The [order-four proof](im-results/trace_product_n4_117.md) establishes **a_3(4)=
 The order-four proof is an exact computer-assisted mathematical proof, not a floating-point optimum or a Lean certificate.
 
 The [order-five theorem](im-results/trace_product_n5_117.md) proves **a_3(5)=137/18**, the numerical value reported by the source. It reduces all real feasible triples to two polynomial inequalities, verified by [exact integer Bernstein and rational quadratic certificates](sims/verify_n5_agent117.py) in 562 and 142 symmetry-reduced support cases. [Replay summary](sims/trace_product_n5_117_check.json). The attaining construction uses a properly colored K4 with one twin vertex, and one half-split twin edge. The [analytic equality classification](im-results/trace_product_n5_rigidity117.md) proves exactly **180** labeled ordered maximizers, all of the twin construction type.
+
+## Eventual exact three-factor recursion
+
+The [eventual recursion theorem](im-results/trace_product_eventual_recursion117.md) proves that, for all sufficiently large n=4q+r, a_3(n) equals (4-r)a_3(q)+r a_3(q+1) plus the four triple products of the balanced four class sizes. Every maximizer has pure cross entries of a properly colored K4, with independently optimal internal blocks. This extends the published rainbow-triangle result to the fractional matrix problem with diagonal terms. The proof uses the unique extremal colored graphon, a spectral row-extension bound, an [exact four-simplex Bernstein certificate](sims/verify_extension117.py) (3533 nodes, no failures), cloning, strict edge purification, and a discrete deficit estimate. The threshold is non-effective, and the unknown finite base cases remain open. No original-solution count is claimed.
 
 ## Prior-implied consequences and review state
 
