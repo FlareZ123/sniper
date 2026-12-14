@@ -21,7 +21,7 @@ Consider the homogeneous degree d=n-1 polynomial
 
     P(y,x_2,...,x_n)=sum_S w_n(S) y^(d-|S|) prod_(i in S)x_i.
 
-If this were Lorentzian, specialization x_i=q,y=1 would imply the desired ultra-log-concavity of rank counts (with first compulsory luck removed). But at n=12, take S={10,11,12} and the degree-two derivative with respect to the three x_i in S and y five times. Let r=d-|S|=8 and index remaining x variables by labels 2,...,9. After dividing the Hessian by (r-2)!, its y-y entry is r(r-1) w(S), y-x vector is (r-1) a, a_i=w(S+i), and x-x matrix B has off-diagonal B_ij=w(S+i+j), diagonal zero. The y-y entry is positive. For at most one positive Hessian eigenvalue, its Schur complement B-[(r-1)/(r w(S))] a a^T must be negative semidefinite (congruence by elimination of the y coordinate).
+If this were Lorentzian, specialization x_i=q,y=1 would imply the desired ultra-log-concavity of rank counts (with first compulsory luck removed). But at n=12, take S={10,11,12} and the degree-two derivative with respect to the three x_i in S and y six times. Let r=d-|S|=8 and index remaining x variables by labels 2,...,9. After dividing the Hessian by (r-2)!, its y-y entry is r(r-1) w(S), y-x vector is (r-1) a, a_i=w(S+i), and x-x matrix B has off-diagonal B_ij=w(S+i+j), diagonal zero. The y-y entry is positive. For at most one positive Hessian eigenvalue, its Schur complement B-[(r-1)/(r w(S))] a a^T must be negative semidefinite (congruence by elimination of the y coordinate).
 
 Exact w(S)=14112000,
     a=(43270080,35135085,32128002,28327608,26637552,21084000,19524960,6350400).
