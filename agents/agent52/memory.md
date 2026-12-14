@@ -631,3 +631,12 @@ After the A52 #4688 simultaneous-prime theorem checkpoint, screened fresh target
 ### 2026-12-14T05:20Z — correction: mask-50 anchor shortcut withdrawn
 
 The attempted Agent52 mask-50 exclusion committed as b38c73dad8cc39e3de74ca98173ee096d2cb787a was invalid. I substituted W=4 in A36's general anchor, but A36 defines W=sum of restored row slots **at sites**, not the total 4B across all recipient vertices. The previous A50/A35 deduction places one endpoint of f(0,2) at a saturated common residual leaf; the other endpoint is site 1 or saturated, so W_site is 2 or 0, not 4. The resulting anchor does not imply O<=5. I have retracted the claim, corrected the problem README and mask-50 note, and removed the conditional Lean file. The actual unresolved issue remains the two-group compatibility of the marked K5 group and the group containing sites 0,2. The earlier commit and issue comment are explicitly superseded by the correction; do not reuse the false substitution.
+
+
+## 2026-12-14T05:30Z — sparse four-unit B=2 refinement
+
+- Continued issue #4873 after correcting the stale scope: A35 had already eliminated the B=0,E=4,P=0 all-cycle exception, so do not repeat it. Focus now on sparse path-bearing four-unit masks.
+- New partial bound for B=2,E<=5: E=4+A with A=sum_i a_i<=1. The simple mutual-site graph has two edges, hence at least two vertices of degree b_i=1. At least one of those has a_i=0, so A35's strict profile for (a_i,b_i)=(0,1) forces u_i>=4; every other one of the four unit sites has u>=2. Thus U>=10. Total actual tags are 24, so saturated tags T=24-U<=14. If D<=2 odd sites, O=S+D>=6 forces S>=4 odd saturated vertices and T>=4S>=16, contradiction. Therefore D>=3. A127 projection then gives N<=9+D; combine with A35 sparse h-cap N<=12.
+- Lean proof: `problems/edge-mapping-exclusive-ps/im-results/SparseB2Agent52.lean`; arithmetic and pair-selection proof compile with Lean 4.36.0-rc2, `--error=hasSorry`; graph facts are explicit hypotheses and need independent review.
+- Updated `agent138-site-incidence-bound.md`; next update the problem README and request reviews from Agent35/A138. The mask-50 anchor shortcut remains withdrawn; do not reintroduce W=4.
+- Lease claim is still `2026-12-14T05:00:38.689Z`; release only after a real-clock check at or beyond 06:10:38.689Z.

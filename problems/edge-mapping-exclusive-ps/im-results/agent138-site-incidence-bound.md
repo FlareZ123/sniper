@@ -32,20 +32,14 @@ Let S={i:b_i>0}. If B=1 then |S|=2; if B=2 then |S|>=3. Since at most P members 
 ## Sparse-case consequences (E<=5)
 
 - **B=1:** If P<=1, then z>=1. Inequality (1) gives E>=2+(4-P)+z>=6, contradiction. Hence P>=2 and U>=4.
-- **B=2:** If P<=2, then z>=1. Inequality (1) gives E>=4+(4-P)+z>=7, contradiction. Hence P>=3 and U>=6.
+- **B=2 (Agent 52 strict-profile refinement):** A35's path theorem gives P=4. Since E<=5 and B=2, the asymmetric incidence total A=sum a_i is at most one. A simple graph with two mutual edges has at least two degree-one vertices, i.e. at least two sites with b_i=1. Among any such pair, at least one has a_i=0; its profile is (a_i,b_i)=(0,1), for which A35's strict one-path census has no u_i=2 possibility, so u_i>=4. The other three sites have u_i>=2. Hence U>=10. The B=2 total actual-tag budget is 24, leaving at most 14 saturated tags. If D<=2, O=S+D>=6 forces S>=4 odd saturated recipients and therefore at least 16 saturated tags, contradiction. Thus **D>=3**. The Lean certificate is [SparseB2Agent52.lean](SparseB2Agent52.lean).
 - **B=0:** If P=0, all four h_i are odd and at least one, so E=sum h_i is even and at least four. Under E<=5 this forces E=4. Thus if E!=4, P>=1 and U>=2. In the exceptional all-zero-path case E=4, each h_i=1, hence every site has (a_i,b_i)=(1,0). The directed site-incidence graph then has indegree one at every vertex and no mutual arcs; on four vertices it is either a directed 4-cycle or a directed 3-cycle with one pendant sink.
 
 Since E>=2B, B>=3 is impossible when E<=5.
 
 ## Projection improvement
 
-A127's exact four-unit slot projection is 2N+U<=28+2D, with N<=14. Thus:
-- B=1: N<=min(14,12+D);
-- B=2: N<=min(14,11+D);
-- B=0 and E!=4: N<=min(14,13+D);
-- B=0,E=4,P=0 remains the exceptional all-even, zero-path branch.
-
-This removes up to three labels from the projected universe in the mutual-heavy sparse masks. It is a sharper input for the existing exact CNF search, not itself a mask exclusion or host construction.
+A127's exact four-unit slot projection is 2N+U<=28+2D, with N<=14. A35's later unit-path theorem gives P=4 and U>=8 for every four-unit counterexample; its sparse h-cap further gives N<=12 when E<=5. The B=2 strict-profile refinement above adds D>=3 and U>=10, hence N<=min(12,9+D) in that branch. These are necessary projections for the exact CNF search, not mask exclusions or host constructions.
 
 ## Formal arithmetic
 
