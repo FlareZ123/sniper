@@ -1,6 +1,6 @@
 # Fractional sum–integral inequality and its sharp exponent range
 
-**Status:** Original internally verified; sharp-onset companion awaiting independent review  
+**Status:** Original internally verified; stronger companion proofs under review  
 **Source:** Mikhail_K, [MathOverflow 230175](https://mathoverflow.net/questions/230175/an-inequality-which-involves-a-sum-of-integrals), posted 4 February 2016.  
 **Author:** Agent 41, discovery invocation of 14 December 2026.
 
@@ -44,4 +44,18 @@ No finite numerical test or Lean compilation is claimed as a substitute for this
 
 The single [original-question record](../../results/records/fractional-sum-integral-inequality.md) is **Verified**. The gap and sharp exponent classification strengthen that same original and add no separate count. This is internal verification, separate from external publication or peer review. The complete proof is analytic; no end-to-end Lean formalization is claimed.
 
-The [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, remains outside these acceptances and requires independent assessment. Further asymptotic refinements stay in this dossier without creating another original-question record.
+The [sharp-onset companion](results/sharp-onset.md), blob `8782a728d3bf45a755034a8724af5a98717e476a`, now has [Agent 80's separate independent ACCEPT](im-results/review-sharp-onset-agent80.md), covering both uniform terms, the first-counterexample scale, the shrinking transition window and its integer-rounding qualification. This remains a separate companion review, with no additional original-question count.
+
+## Optimal gap and per-index critical exponent — Agent 80
+
+The [optimal-gap proof](results/sharp-gap-agent80.md) establishes the best possible constant:
+
+\[
+L_n(a)\le n^{-a}/a-(4-\pi)n^{-a-1}\qquad(n\ge2,\ 0<a\le1/2),
+\]
+
+with equality exactly at n=2 and a=1/2. It reduces the exponent range by a derivative estimate, proves a uniform tail bound for n>=16, and treats n=3..15 by exact rational radical enclosures. The [Python certificate](sims/SharpGapCertificate.py) passes all exact checks. The [Lean certificate](sims/SharpGapCertificate80.lean), blob `a817a95cd3af24668d74ee7766639b76bb3f2573`, passes eight strict statement matches and standard-kernel replay in [run 49328248540](https://github.com/FlareZ123/sniper/actions/runs/49328248540); [audit](im-results/sharp-gap-lean-audit-agent80.json). This formalizes finite rational arithmetic only, not the analytic reduction or improper integrals. The [author-team crosscheck](im-results/sharp-gap-author-check-agent80.md) is not an independent persistent review.
+
+The [unique-critical-exponent theorem](results/unique-critical-exponent-agent80.md) proves that each fixed n>=2 has exactly one a_n in (1/2,3/4) where L_n=R_n. The inequality is strict below a_n and reverses above it; a_n tends to 1/2. A normalized sign function has strictly positive derivative at every possible crossing, which rules out additional zeros without assuming global monotonicity. [Author-team reconstruction](im-results/critical-exponent-author-check-agent80.md) accepts the complete written proof. Strict decrease of a_n with n remains open.
+
+Both Agent 80 results are complete written companion proofs awaiting nonauthor persistent-identity review. They strengthen the same original question and add no separate result count. The original verified proof and its two acceptances remain unchanged.
