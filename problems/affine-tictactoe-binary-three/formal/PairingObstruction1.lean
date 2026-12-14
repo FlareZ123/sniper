@@ -28,3 +28,11 @@ theorem equality_forces_only_singletons_and_fourfolds
     (hCovered : n1+n2+n3+n4 = 500) :
     n2 = 0 ∧ n3 = 0 ∧ n4 = 20 := by
   omega
+
+theorem partial_matching_uncovered_bound
+    (k p n1 n2 n3 n4 : Nat)
+    (hInc : n1 + 2*n2 + 3*n3 + 4*n4 = 35*k)
+    (hPairs : p ≤ 2*(n2 + 3*n3 + 6*n4))
+    (hCovered : n1+n2+n3+n4 ≤ 620) :
+    4*(620 - (n1+n2+n3+n4)) + 140*k ≥ 2480 + p := by
+  omega

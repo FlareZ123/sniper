@@ -46,6 +46,20 @@ The verifier enumerates all 155 linear 3-subspaces, all 620 affine cosets, all 4
 
 [Lean arithmetic kernel](formal/PairingObstruction1.lean) checks the exact numerical totals, the 120-uncovered-flat inequality from multiplicity counts, and the equality characterization. It does not formalize the geometric incidence argument or the game strategy; those are proved above and independently reproduced by the exact enumerator.
 
+## Partial-matching strengthening
+
+For a partial matching with \(k\) edges, let \(U\) be the number of affine 3-flats containing no complete matched edge. The same count gives
+\[
+4U+140k\ge2480+k(k-1).
+\]
+Indeed, \(\sum_F r_F=35k\), every pair of matching edges occurs together in at least one flat, and \({r\choose2}\le2(r-1)\) for \(1\le r\le4\). For \(k=0,1,\ldots,16\), the resulting integer lower bounds on \(U\) are
+\[
+620,585,551,517,483,450,418,386,354,323,293,263,233,204,176,148,120.
+\]
+At \(k=16\) the bound is sharp.
+
+If a perfect matching attains \(U=120\), equality holds throughout the argument. Every flat then has multiplicity \(r_F\in\{0,1,4\}\), with exactly 120, 480, and 20 flats of those respective multiplicities. Every pair of matching edges occurs in exactly one of the 20 four-edge flats, so these blocks form a \(2\text{-}(16,4,1)\) design. The displayed sharp example additionally verifies five parallel classes, giving the affine-plane-of-order-four structure.
+
 ## What remains open
 
 - Determine whether the first player wins or the game is a draw in \((5,3)_2\); equivalently determine whether \(\tau(3,2)=T(3,2)=5\) or 6.
