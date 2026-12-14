@@ -43,3 +43,28 @@ For k>=2 this exceeds c(W_k)=k, so the unrestricted prescribed-pair inequality |
 For k>=2, add the path edges s_i s_(i+1), 0<=i<k-1, to W_k, obtaining W'_k. The graph is still simple, connected and minimum-degree-two, and it is now 2-connected: deleting r leaves the sink path with every a_i,b_i attached; deleting any sink leaves r and the two parents of that sink connected through r; deleting a parent leaves its partner attached to r through its sink. Its cycle rank is k+(k-1)=2k-1.
 
 The BFS levels remain 0,1,2. The sinks now form one horizontal component and none is pure. A certificate can take A={r,a_0}, all a_i for i>0 (one marked parent per sink), and all but one of the s_i (all but one vertex in the horizontal component). It satisfies (P),(H),(T) with 2k-2 additional marks, at most c(W'_k)=2k-1. Thus the same local family that defeats the c-budget when its petals meet only at an articulation is repaired by horizontal connectivity; the added k-1 edges raise cycle rank and replace the k sink marks by k-1 horizontal-component marks. This is an exact comparison example, not a proof that every 2-connected graph admits the required overlap.
+
+
+## A 2-connected strong-block obstruction to the certificate (but not to D)
+
+There is a sharper example that preserves 2-connectivity and isolates a limitation of the **certificate class**, not of the original DRS bound. For k>=3, let B_k have vertices r, p_i, s_i (indices modulo k) and edges
+
+- r-p_i for every i;
+- p_i-s_i and p_(i+1)-s_i for every i.
+
+Equivalently, the p_i,s_i form an alternating 2k-cycle, and r is adjacent to every p_i. It is simple, has |V|=2k+1 and |E|=3k, hence c(B_k)=k. It is 2-connected: deleting r leaves the alternating cycle; deleting a sink leaves every parent attached to r and every other sink attached to its two parents; deleting a parent leaves r joined to all other parents, and each incident sink still has its other parent. Its BFS layers from r are r at level 0, all p_i at level 1, and all s_i at level 2. There are no horizontal edges, and every s_i is a pure sink with exactly the two parents p_i,p_(i+1).
+
+Take A={r,p_0}. For any (P),(H),(T) certificate M, condition (T) forces all k sinks into M. Condition (P) forces at least one of p_i,p_(i+1) into M for each i. Thus the selected parent vertices form a vertex cover of the cycle C_k, whose minimum size is ceil(k/2). Since p_0 is already prescribed,
+
+|M\\A| >= k + ceil(k/2) - 1 > k = c(B_k).
+
+This is exact for the certificate class: take C={p_0,p_2,...,p_(k-1)} (even indices, including the last index when k is odd), and set M=A union {s_i : all i} union (C\\{p_0}). This is a minimum cycle vertex cover, so (P) holds; (H) is vacuous; (T) holds with equality. Hence the minimum (P),(H),(T) certificate cost is exactly k+ceil(k/2)-1, strictly larger than c.
+
+Crucially, this **does not** disprove D or Q4. The actual set M_D={r} union {p_i : all i} is a DRS and uses only k-1 additional marks beyond A, which is at most c. To verify it, use the landmarks r,p_0,...,p_(k-1):
+
+- r versus p_i: signed differences at r and p_i are -1 and +1; r versus s_i: -2 and 0.
+- p_i versus p_j (i!=j): the differences at r and p_i are 0 and -2.
+- p_i versus s_j: if p_i is one of s_j's two parents, use r (difference -1) and the other parent of s_j (difference +1); otherwise use r (difference -1) and p_i (difference -3).
+- s_i versus s_j: if their parent pairs are disjoint, use p_i (difference 1 versus 3); if they share one parent, use the other parent of s_i (difference 1 versus 3). For k>=3 distinct sinks never share both parents.
+
+The DRS upper bound is therefore explicit and uniform. This family proves that the rooted parent/horizontal/pure-sink recipe can be strictly suboptimal even on a 2-connected graph: the cycle-cover overlap between sink parent sets makes the exact DRS cheaper than the recipe. It is exactly the distinction requested by #5631—an obstruction to removing the pure-sink cost *within this certificate scheme*, not a counterexample to the original bound.
