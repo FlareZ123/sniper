@@ -89,6 +89,7 @@ theorem binomial_interior_lower (n k : Nat)
       cases k with
       | zero =>
         rw [binom_one]
+        omega
       | succ k =>
         have hleft := ih (k + 1) (by omega) (by omega)
         have hright := binom_positive n (k + 2) (by omega)
@@ -131,7 +132,7 @@ theorem boundary_binomial_strict (L ell : Nat)
 /-- Numerator after clearing the positive binomial denominator in the s=2 formula. -/
 def boundaryNumerator (L ell : Nat) : Int :=
   (binom (2 * L - 2) (ell + 1) : Int) +
-    if ell % 2 = 0 then (2 * L : Nat) else -((2 * L : Nat) : Int)
+    if ell % 2 = 0 then ((2 * L : Nat) : Int) else -((2 * L : Nat) : Int)
 
 def boundaryDenominator (L ell : Nat) : Nat :=
   (2 * L - 1) * (ell + 1) * binom (2 * L - 2) (ell + 1)
