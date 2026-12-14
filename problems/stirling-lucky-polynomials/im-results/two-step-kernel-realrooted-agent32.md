@@ -91,7 +91,7 @@ A_1(T)+4A_2(T)
 -rac{(A_1(T)+2A_2(T))^2}{A_0(T)+A_1(T)+A_2(T)}
 ight].
 ]
-This follows by the law of total variance within each endpoint fiber. It is an exact formula. The finite diagnostic reports the worst state values; no all-order lower bound on V(H) is claimed here.
+This follows by the law of total variance within each endpoint fiber. It is an exact formula. The finite diagnostic reports the worst state values; Section 3 derives an explicit all-order statewise lower bound, but not a uniform positive constant.
 
 For an even-time skeleton `Sigma=(S_0,S_2,...,S_(2N))`, write `mu_r` and `v_r` for the conditional mean and variance of the r-th two-step luck count given its two endpoint states. Block independence gives
 [
