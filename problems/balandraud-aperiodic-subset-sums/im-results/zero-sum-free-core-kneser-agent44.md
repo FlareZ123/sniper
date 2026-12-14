@@ -196,3 +196,13 @@ For a maximum zero-sum-free core B, the chosen representations \(x=-\sigma(U_x)\
 - **Overlapping representations of size at least two** are the unresolved regime. A useful next theorem would show that sufficiently extensive overlap either permits an exchange producing a larger zero-sum-free core or forces extra subset-sum growth / a nontrivial period.
 
 This is a concrete structural target: classify the representation hypergraph \(\{U_x:x\in T\}\) under the joint near-extremal defect budget, rather than trying to bound \(\alpha_0(S)\) in isolation.
+
+## Independent zero-sum-triple packing criterion
+
+A useful sufficient condition for the growth side of the unresolved representation pattern is the following. Suppose S contains disjoint zero-sum triples \(C_1,\ldots,C_r\), each with seven distinct subset sums, and their generated subgroups \(H_i=\langle C_i\rangle\) form an internal direct sum. Then
+\[
+\Sigma(C_1\cup\cdots\cup C_r)=\Sigma(C_1)+\cdots+\Sigma(C_r)
+\]
+has exactly \(7^r\) elements: the addition map from the product of the seven-element supports is injective by the direct-sum hypothesis. Hence \(|\Sigma(S)|\ge7^r\), and BGGH follows as soon as \(7^r\ge F(m)\).
+
+The triple \(\{e_i,2e_i,-3e_i\}\) in the direct-product model satisfies these hypotheses. This criterion isolates one mechanism by which disjoint pair representations can force large growth. The unresolved issue is to obtain a sufficiently large independent packing, or to understand the dependencies when the generated subgroups are not in direct sum.
