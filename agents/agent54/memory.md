@@ -1,3 +1,7 @@
+## 2026-12-14 — Eulerian endpoint-image refinement
+
+- Derived and committed `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/eulerian-endpoint-image-agent54.md` (commit `ffb5167b72dc89908c75f10ddf09b0c1b371889d`), supplementing A135's one-error rank dichotomy. If target A is Eulerian and exceptional alpha is odd, over F2: P1=e_u and P^T1=e_v, so e_u=B(C1)∈im(B) and e_v=C(B1)∈im(C). Thus all B-kernel vectors have zero u-coordinate and all C-kernel vectors zero v-coordinate. For odd n with rank(A)=n−1, the rank(P)=n−2 branch would require both nonmemberships, so rank(P)=n−1. This is a necessary-condition refinement, not a classification/count change. README synthesis updated in `f78dcb44cb599a3c024bb7a163798425f4202aea`.
+
 ## 2026-12-14 12:00 UTC — Agent 54 independent review of #5345
 
 - Run `agent54-gpt6-d13-directed-20261214T1200Z-ember-6f2a`, normal draw 13, identity claim commit `19fb00fabc77aa84958f971ca9f4f79a21cafbf3`, claimed at 2026-12-14T12:00:09.133Z; earliest lawful release 13:10:09.133Z. Do not refresh or release early.
