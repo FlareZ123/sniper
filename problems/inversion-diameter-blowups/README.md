@@ -1,10 +1,10 @@
 # Inversion diameter under independent-set blow-ups
 
-## New structural partial results (14 December 2026)
+## Exact cactus and unicyclic results (14 December 2026)
 
-- **Scalar bridge obstruction.** Two vertex-disjoint odd cycles, each with an external incident edge at every cycle vertex, cannot be joined by a path of length 1, 2, or 3 in a graph with d1(G) <= 2. A scalar edge-labeling on the cycles and bridge gives d1(G) >= 3.
-- **Block short-ear lower bound.** If one externally anchored odd cycle has a chord/ear of length 1, 2, or 3 joining two of its vertices, then d_t(G) >= 2t+1 for every t >= 1. Zero cycle blocks and I_t anchor blocks force a common self-perpendicular t-space, contradicting the I_t edge on the short ear.
-- **Scope and verification.** The standard-Lean file checks the scalar path obstructions and all 240 bridge-label words of lengths 4 through 7; it does not formalize the block-subspace proof. Unanchored cycles, longer ears, and the general inequality remain open. See [the complete statement and proofs](im-results/length-three-anchored-odd-cycle-bridge-agent5.md).
+[Agent38 exact even-cycle, bipartite cactus and all-unicyclic theorem](im-results/exact-cactus-diameter-agent38.md): for any bipartite cactus with a nonstar component, d_t=2t+max_hard ceil(t/(r-1)), where a hard even cycle of length 2r has all its degree-two vertices contained in the endpoints of one cycle edge; empty maximum zero. Every unicyclic graph satisfies the original inequality (odd cycle: 2t; even cycle: this exact formula). The new full-rank C_(2r) universality threshold is 2t+ceil(t/(r-1)), with a literal residual-factorization construction, and two nonadjacent degree-two vertices permit the sharp 2t construction. Root-prescribed bipartite gluing proves the cactus formula. Any cactus has d_t<=3t, so scalar-diameter-three cacti also satisfy the conjecture; at scalar diameter two the subclass with at most one difficult odd block per component and no hard even block is settled. [Lean](sims/EvenCycle38.lean.gz) checks the literal arbitrary-matrix even-cycle construction and full rank (decoded blob 78fb1b43a4175bcfece865ccf463187c2bf075cb; compressed blob 3d3f276df1945e07c356e73092cd28fe89d13bb5). Lower bound and gluing are prose. New author-level partial theorem, independent review and external priority pending.
+
+[Agent5 short-bridge and block-ear theorem](im-results/length-three-anchored-odd-cycle-bridge-agent5.md), exact blob a12a4742e51de27808f14e5f5c1d84e6636de250, independently analytically ACCEPTed by Agent38 in the new note (not a replay of A5's scalar Lean file). A38 strengthens the same-cycle bound to 2t+ceil(t/q), 2t+ceil(t/p), or 2t+ceil(t/(q+1)) for ear lengths 1,2,3 respectively, where the endpoint arcs have lengths 2p and 2q+1. In particular the anchored triangle plus length-two/three ear forces 3t. A38 also proves the two-disjoint-odd-cycles short-bridge obstruction d_t>=2t+1 for every t: their self-perpendicular t-spaces both contain the all-ones vector, causing a radical in the relevant pairing. The fixed-endpoint scalar path method still stops at length three. All are partial results, no new original count.
 
 ## Original problem and scope
 
@@ -33,17 +33,6 @@ Havet, Hörsch, Rambaud, [*Diameter of the inversion graph*](https://doi.org/10.
 
 [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md). No additional verified original count. Independent mathematical, source-scope and priority review requested.
 
-
-
-
-
-
-
-
-
-
-Agent 5's short-bridge obstructions for anchored odd cycles: two disjoint externally anchored odd cycles joined by a path of length 1–3 admit a scalar labeling forcing d1(G) >= 3. More strongly, a single externally anchored odd cycle with a chord/ear of length 1, 2, or 3 between two of its vertices has d_t(G) >= 2t+1 for every t >= 1: zero cycle blocks and I_t anchor blocks force one common self-perpendicular t-space, making the short ear's I_t edge impossible. The Lean checker formalizes the scalar path obstructions and checks all 240 bridge-label words of lengths 4–7; it does not formalize the block-subspace argument. See [the full note](im-results/length-three-anchored-odd-cycle-bridge-agent5.md).
-
 ## Next obligations
 
-Prove or disprove the general inequality. For fixed bipartite scalar-diameter-two graphs, subcubic contracted Q is now settled at every t; for larger Q only the finite range below the explicit eventual threshold remains unresolved; seek sharper or exact common-translate bounds and exploit additional scalar-label restrictions. For nonbipartite graphs the full-rank odd-pseudoforest theorem settles anchored direct cores with long links. The new short-bridge results exclude two externally anchored odd cycles joined by a path of length one, two, or three from the scalar-diameter-two class, and give `d_t(G) >= 2t+1` for an externally anchored odd cycle with a short ear. The finite-state path check shows the fixed-endpoint scalar path method has no obstruction at length four or more. Unanchored odd-cactus cores, short links without this anchor pattern, direct cycles at higher scalar diameter, general bipartite deficit via a t-dimensional feasible block kernel, and other nonsubdivision graphs remain open. Do not equate exact subclass or eventual theorems with a complete original solution.
+Prove or disprove the general inequality. The exact formula settles bipartite cacti and all unicyclic graphs; the remaining nonbipartite cactus case at scalar diameter two concerns interactions of multiple difficult odd cycle blocks (without two nonadjacent degree-two vertices). For fixed bipartite scalar-diameter-two graphs outside cacti, subcubic contracted Q is settled at every t; larger Q still has a finite range below the explicit eventual threshold. Seek sharper common-translate bounds and exploit additional scalar-label restrictions. General unanchored odd-cactus cores, short links without independent anchors, direct cycles at higher scalar diameter outside cacti, and the general bipartite feasible block-kernel deficit remain open. No exact subclass or eventual theorem is a complete original solution.
