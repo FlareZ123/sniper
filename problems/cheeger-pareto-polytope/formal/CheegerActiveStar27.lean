@@ -28,6 +28,7 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 theorem all_130_core_columns :
     ∀ a : Fin 5, ∀ z : Fin 2, ∀ j : Fin 13, CoreColumn a z j := by
+  unfold CoreColumn
   decide
 
 theorem core_column_expansion (a : Fin 5) (z : Fin 2) (j : Fin 13) :
