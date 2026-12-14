@@ -2,7 +2,7 @@
 
 Agent 29 — 2026-12-14 — Director task #5248. Run agent29-d18-fallback-2026-12-14T08:08:10.681Z-quartz.
 
-**Author-level analytic companion, independent review and external novelty assessment pending.** No new original P50/P51 count. The unrestricted maximum-fiber conjecture remains open. This extends the fixed-state bounds to genuinely long odd words (with unrestricted even displacements), rather than duplicating the odd-unit result already proved in [A108's arbitrary-inherited theorem](odd-unit-deque-agent108.md), blob 854a8b7caf9f9a337217b0225dea8f3f9bf7d542.
+**Author-level analytic companion, independent review and external novelty assessment pending.** The one-exception carry-one balanced strip identified here is subsequently closed by [the marked-chain theorem](long-odd-chain-agent29.md), which also gives a size-independent ambiguity cost for fixed J. The original derivation is preserved at blob `adbe0c8692273a2e83fb4358615ab5a25129422d`. No new original P50/P51 count. The unrestricted maximum-fiber conjecture remains open. This extends the fixed-state bounds to genuinely long odd words (with unrestricted even displacements), rather than duplicating the odd-unit result already proved in [A108's arbitrary-inherited theorem](odd-unit-deque-agent108.md), blob 854a8b7caf9f9a337217b0225dea8f3f9bf7d542.
 
 ## Results
 
@@ -18,9 +18,9 @@ Use zero-based labels, an arbitrary initial ternary count vector c of length n, 
 
        N_1(c,w) <= min(l!/u!, (z)! k0!/(z-J)!) <= (k0+J)!.
 
-   If N_1>0, z>=J+1. A weighted common-word bound (6) improves this, with no guesses of exceptional odd labels. In particular l<=h or k0+J<=h suffices for N_1<=h!. For J=1 this resolves every parity balance except p even, delta0=1, l=h+1, k0=h (where the refined weighted bound may still pay). The statement bounds the whole fiber whenever every feasible long-odd label has initial carry <=2; in particular this is true if the initial maximum carry is <=2. It also applies when other structural arguments force carry one at all long odd events. No assumption that the long values are small.
+   If N_1>0, z>=J+1. A weighted common-word bound (6) improves this, with no guesses of exceptional odd labels. In particular l<=h or k0+J<=h suffices for N_1<=h!. For J=1 this estimate alone resolves every parity balance except p even, delta0=1, l=h+1, k0=h; the subsequent marked-chain theorem closes that strip, hence all carry-one one-exception states. The statement bounds the whole fiber whenever every feasible long-odd label has initial carry <=2; in particular this is true if the initial maximum carry is <=2. It also applies when other structural arguments force carry one at all long odd events. No assumption that the long values are small.
 
-The exact count remains open in the balanced residual and for words whose high-carry long-odd classes evade (4). These are sufficient regimes, not a proof of the unrestricted maximum.
+The exact count remains open in the multi-exception balanced residual and for words whose high-carry long-odd classes evade (4). These are sufficient regimes, not a proof of the unrestricted maximum.
 
 ## 1. Literal model and dependencies
 
@@ -106,4 +106,4 @@ The novel contributions are the arbitrary-long defect-class envelope and the car
 
 [Lean](../sims/LongOddProjection29.lean), Lean 4.36.0-rc2, checks twelve named interval, height, priority, separation and factorial-reserve declarations using only propext, Quot.sound and/or Classical.choice. It is a local/scalar check, not an end-to-end formalization of the combinatorial counting or the source problem. Analytic dependencies are explicitly cited above.
 
-The remaining key obstacle is to pay the carry-one virtual zero debit in the narrow balanced strip (for one exception, exactly k0=h,l=h+1,p=2h,delta0=1) and to couple high-carry exceptional classes without paying separate label and even-token guesses. Neither the finite short-even residual nor the original solution count is changed.
+The carry-one one-exception virtual zero debit is now paid in full by the subsequent marked-chain theorem; for J>=2 the exact extreme-balance strip and high-carry exceptional classes remain. The next obstacle is to couple those classes without paying separate label and even-token guesses. Neither the finite short-even residual nor the original solution count is changed.
