@@ -61,13 +61,7 @@ e0.
 ]
 Thus every original solution determines a signed divisor (m) of (Ac) and a primitive solution of the irreducible Thue equation (F(u,v)=m). Conversely, for fixed ((u,v,m)), the equation (g^2=-cv/m) determines at most one positive (g).
 
-The quantitative Thue--Mahler bound (Evertse, *On equations in S-units and the Thue-Mahler equation*, Invent. Math. 75 (1984), 561--584) bounds the number of primitive solutions to (F(u,v)=m) by (C^{1+omega(m)}), where (C) is absolute for degree three and (omega(m)) is the number of distinct prime divisors. Summing over signed divisors of (Ac) gives
-[
-ll 	au(|Ac|),C^{1+omega(Ac)}
-=|Ac|^{o(1)}
-ll_arepsilon |Ac|^arepsilon.
-]
-This proves the claim. The argument is uniform in the coefficients of the irreducible binary cubic.
+All values m obtained above are S-units for S the set of primes dividing |Ac|. Evertse's quantitative Thue--Mahler theorem bounds the number of primitive pairs (u,v) for which F(u,v) is an S-unit by exp(O_d(|S|))=exp(O_d(omega(Ac)))=|Ac|^{o(1)}. Since omega(N)=O(log N/loglog N), this is O_epsilon(|Ac|^epsilon). This directly bounds every primitive pair arising above, uniformly in the irreducible binary cubic. This proves the claim. The argument is uniform in the coefficients of the irreducible binary cubic.
 
 If (L=0), irreducibility of (F) means (F(x,y)=0) has no nonzero rational projective root, so the only integer solution is ((0,0)).
 
