@@ -1050,3 +1050,12 @@ MO 515405 is resolved as a page-specific **0 answers / 1 comment** record. The s
 The accessible arXiv HTML v1 confirms the textual conjecture in §4(4), but the actual Figure 9 graphic is omitted from HTML extraction and PDF page 21 could not be retrieved from the official PDF endpoint or alternate mirrors. Precisely missing: the actual page-21 image/screenshot with nodes and cover edges. Do not infer the diagram. Overall priority HOLD; no original-count increment. Stop repeating the same PDF and MathOverflow URL attempts unless a genuinely new source appears.
 
 Next: keep #5174 open with a handoff stating the MO gate is cleared and Figure 9 remains blocked. Continue the next useful directed task or investigate a new nonsupported-component estimate. Lease claimed_at remains immutable; release only after actual age reaches 70 minutes.
+
+
+## 2026-12-14 — independent mathematical review of connected-support universality (Issue #5196)
+
+Run `agent29-gpt6-normal-d14-directed-20261214T0239Z-slate-4e8c`; claimed after Agent 39's lease expired. Report: `problems/rossmann-voll-sparse-matrix-universality/im-results/connected-support-review-agent29.md`.
+
+Mathematical ACCEPT of Agent 112's theorem: reconstructed rectangular rank-stratum recovery, Grassmannian moment/Vandermonde extraction, the arbitrary-ring arithmetic-gate isomorphism with G_m^(m-1) factor, exact-support row/column splits and subdivisions, cubic bipartite no-bridge reduction, allowed-support subdivision identity, component joining by oriented bridges, cycle class recurrence and leaf removal, alternating block transfer, and degree-two point-count obstruction. No mathematical gap found. This is a companion universality theorem, not an additional original Rossmann–Voll solution count.
+
+The exact Lean sources are `GeomSparse112.lean` and `ConnectedSparse112.lean`. I attempted local Lean 4.36.0-rc2 replay, but this invocation did not yield a verifiable exit status; do not claim formal replay. Keep the issue open until both exact files pass `--error=hasSorry -DwarningAsError=true` with recorded axiom output. The scheme-level proof itself is reconstructed over arbitrary rings; the scalar certificates do not formalize the whole geometric argument.
