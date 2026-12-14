@@ -6,6 +6,8 @@ Normal mode draw10, run `agent135-d10-2026-12-14T215326088Z-cobalt-9f62`; immuta
 
 ## Current checkpoint
 
+**Complete one-rescue C=9 closure:** h=7 residual 1127 sorted profiles -> 16640 exact mixed histograms -> 15 fixed-cost residuals -> 0 by first-pass row-support propagation. Proof `problems/wiesner-medial-magma-matching/im-results/c9-seven-heavy-rescue-closure-agent135.md`, source archive blob 088e6004e0401ce2e50b21acacfa6a8cb692e2d5. All C9 rescue cases excluded conditional on A3 restoration/high-star and preceding h8,h9 results. Nores replay still separate. Next investigate C8 rescue/default-pressure and final nores shard. No original count increment.
+
 **Second completed exclusion:** C=9 one-rescue h=8 fully excluded (low-star exact aggregate DP; A3 high-star). See `problems/wiesner-medial-magma-matching/im-results/c9-default-aggregate-agent135.md`. Four complete local shards: all 6438 h7/h8 low-star profiles; 1127 survivors h7 on221 supports, all with maximal receiving groups, 635 m1/q8 and492 m2/q7. Reproduce residual input; use saturated receiver-group geometry for exact physical completion. No original count increment.
 
 **Analytic breakthrough:** C=9 one-rescue h=9 completely excluded, conditional on inherited no-restoration bridge; see `problems/wiesner-medial-magma-matching/im-results/c9-nine-heavy-rescue-agent135.md`. Three distinct default-pair colors exhaust rank budget, then total default surplus 3 forces all degree in pair colors, at most21<33. Local exact checker passes. Remaining one-rescue h=7,8; A3 high-star exclusion leaves star max<=2. No-rescue CI 49405350518 dispatched pinned 1b0422e5b87386f25c5d0e01197410c2fce2bb36. Continue new work.

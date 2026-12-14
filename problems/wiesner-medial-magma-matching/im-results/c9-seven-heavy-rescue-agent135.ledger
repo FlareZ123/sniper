@@ -1,0 +1,22 @@
+# projection: start end patterns pass viable_variants costvectors globalfail linefail dpfail pairfail
+FINISHED 0 4160 4160 0 471902 0 0 0 0 0
+FINISHED 4160 8320 4160 0 444212 22 0 22 0 0
+FINISHED 8320 12480 4160 0 431516 531 0 396 135 0
+FINISHED 12480 16640 4160 15 744080 8402 0 6649 1734 4
+# closure: index support rescue profile pass nodes rounds hallfail rowfail pairfail globalfail branches
+15326 1457 0 0 0 1 1 0 1 0 0 0
+15332 1457 0 0 0 1 1 0 1 0 0 0
+15338 1457 0 0 0 1 1 0 1 0 0 0
+15344 1457 0 0 0 1 1 0 1 0 0 0
+15350 1457 0 0 0 1 1 0 1 0 0 0
+15356 1457 0 0 0 1 1 0 1 0 0 0
+15362 1457 0 0 0 1 1 0 1 0 0 0
+15368 1457 0 0 0 1 1 0 1 0 0 0
+15374 1457 0 0 0 1 1 0 1 0 0 0
+16232 1470 0 5 0 1 1 0 1 0 0 0
+16235 1470 0 5 0 1 1 0 1 0 0 0
+16241 1470 0 5 0 1 1 0 1 0 0 0
+16244 1470 0 5 0 1 1 0 1 0 0 0
+16250 1470 0 5 0 1 1 0 1 0 0 0
+16253 1470 0 5 0 1 1 0 1 0 0 0
+FINISHED 15 0 15 15
