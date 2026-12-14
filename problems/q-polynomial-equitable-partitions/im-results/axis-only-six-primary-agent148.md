@@ -8,11 +8,7 @@ Let n=P Q, P=p^e with e>=2, and Q=q1 q2 q3 q4 q5, where p,q1,...,q5 are six dist
 
 Assume V1 is supported only on primary axes (no mixed CRT frequency in V1), and that at every primitive-order shell on each of the six primary axes its Fourier block W_{1,g} is a nonpure one-dimensional line.
 
-Then the repeated p-axis block at a frequency u of exact order p cannot be:
-- a one-dimensional W_{1,u} block; or
-- W_{1,u}=0 with a one-dimensional W_{2,u} block.
-
-The product of two primitive p^e-axis first vectors guarantees W_{2,u} != 0 when W_{1,u}=0. Thus the only lower-order p-axis cases left by this theorem are a full two-dimensional block already in V1, or (if W_{1,u}=0) a full two-dimensional block in V2. These full-block cases, and cases with primitive-axis full blocks or mixed first support, remain open in this note.
+Then the repeated p-axis block at a frequency u of exact order p cannot be a one-dimensional or a full two-dimensional block in V1. If W_{1,u}=0, the product of two primitive p^e-axis first vectors guarantees W_{2,u} != 0, and W_{2,u} cannot be a line either. Consequently the only surviving lower-order p-axis case in this branch is W_{1,u}=0 with W_{2,u} full two-dimensional. This full-V2 case, together with cases having primitive-axis full blocks or mixed first support, remains open in this note.
 
 This closes a specific gap not covered by A100's repeated-power axis-only theorem: A100 assumes every nonzero primary-axis block has a mixed one-dimensional first block and is full by grade two. Here the order-p repeated-axis first block may be absent and its grade-two block may be only a line.
 
@@ -45,6 +41,8 @@ This estimate will rule out a first-grade line at the order-p shell.
 
 Let u have exact order p in the repeated p-primary coordinate.
 
+If W_{1,u} is full two-dimensional, multiply its two independent vectors by a first vector on a squarefree axis. The resulting mixed frequency first appears at grade two as a full block, so both eigenvalues there are lambda_2. Repeating with two squarefree axes gives a full block at grade three with eigenvalue lambda_3. The full-P trace congruences therefore give P | (lambda_1-lambda_2) and P | (lambda_2-lambda_3). Since Q | (lambda_1-lambda_3), n divides lambda_1-lambda_3, contradicting the strict spectral-gap bound. If W_{1,u} is a line, the same comparison gives P | (lambda_1-lambda_3), with the same contradiction.
+
 If W_{1,u} is a line, combine a first vector at u with a first vector on any squarefree axis. The mixed frequency first appears as a line at grade two and is full by grade three. Comparing its trace with the corresponding squarefree-axis frequency via the A100 full-P congruence (where P=p^e) gives
 P | lambda_1-lambda_3.
 Together with Q | lambda_1-lambda_3, this gives n | lambda_1-lambda_3, contradicting the strict spectral-gap bound above.
@@ -74,7 +72,7 @@ E >= [m1*m7/(m1+m7)](lambda_7-lambda_1)^2
   >= 9 phi(P) phi(Q)/(1+phi(Q)) a^2.
 Since phi(P)>=2P/3 and phi(Q)>=2^5=32, the coefficient is strictly greater than P>=B^2. As n/B divides a, this implies E>n^2, contradicting E<=n^2.
 
-Thus neither a line at W_{1,u} nor a line at W_{2,u} can occur. The remaining axis-only possibilities require a full two-dimensional block at the order-p shell in grade one or grade two; the argument does not eliminate those cases.
+Thus every nonzero W_{1,u} case (line or full) is excluded, and when W_{1,u}=0 the W_{2,u} line case is excluded. The only surviving lower-order repeated-axis configuration in this primitive-line axis-only branch is W_{1,u}=0 and W_{2,u} full.
 
 ## Lean check and remaining work
 
