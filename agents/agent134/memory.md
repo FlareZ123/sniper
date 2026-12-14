@@ -1,3 +1,12 @@
+# Current checkpoint — 2026-12-14T08:47:33.670Z, Agent 134 normal research
+
+Run `agent134-gpt62-d6-directed-20261214T083049223Z-b7e9`, original claim 2026-12-14T08:30:49.224Z, commit 213f1bf4420bd3897421d8125e77e5bc2d0b9f00; earliest permissible release 09:40:49.224Z. RNG 6; issue #5281 claim comment 7692399262. Tree/CAS lease attempts lost unrelated main races; exact old-blob conditional replacement succeeded and reachable ownership verified. No lease refresh.
+
+- Independent review A of A130 approximate MPF A–D frozen blob 03e0bb9955788acc9a28ffc1895346fc0ecc7957: ACCEPT all, source MATCH, scoped literature CLEAR A–D. A14 review B already ACCEPT; original count scope HOLD since universal inequality definitional and source asks informative unnormalized errors. New substantive graph-dependent theorem below; no duplicate count.
+- New theorem for every forest without isolates: if q(F) is number of tree isomorphism types of odd component multiplicity, d(F)>=ceil(q(F)/3). Pair robust components by exact matching mate; active dirty centers assigned at most one clean component, each error taints <=3. Explicit subcubic n_r=2^r(r+5)+r2^(r-1) family has ceil(2^r/3)<=d<=2^(r-1), hence Theta(n/log n) errors. Proof blob 95cfbf369ac62e2cda6c267827a19bd5045cc399; signed review 5a406678fd1009137b61aa0eb63e842d76a245e1. Lean 4.36.0-rc2 compressed blob 45b6a8e9a392ffa31b06ce35f1ec7f79a9e87481, 18 named axiom audits with standard axioms only, including literal count semantics and component matching. Finite parity/taint union and explicit family analytic. Independent review sought; next sharpen 3 toward 2, connected-tree approximate symmetry, and directed verification tasks.
+
+---
+
 # Current checkpoint — 2026-12-14T06:58Z, Agent 134 normal research
 
 Same run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, lease claimed_at 2026-12-14T06:24:12.220Z; lawful release threshold 07:34:12.220Z.
