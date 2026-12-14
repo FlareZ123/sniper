@@ -1,0 +1,33 @@
+# Even-parameter full White-obstruction sweep (exploratory)
+
+**Classification: computational evidence / conjecture, not a theorem.** This note records an exact finite-dimensional GF(2) diagnostic for the generalized LCF family. The reproducible implementation is [`white-obstruction-lcf.py`](../sims/white-obstruction-lcf.py). It builds all remote unordered edge pairs, all finger-move vectors, and tests whether the convex-drawing crossing vector lies in their span.
+
+For a graph (G), a nonzero full White obstruction implies that (G) is not a string graph. A zero obstruction is inconclusive; it does **not** prove stringness. The computation is exact Gaussian elimination over (mathbb F_2), not floating-point numerics.
+
+## Selected observations
+
+The earlier sweep for (2\le s\le8), (2s+3\le m<\min(5s+5,32)), gave:
+
+| (s) | even (m) with nonzero obstruction | even (m) with zero obstruction |
+|---:|---|---|
+| 2 | none in the tested range | 8, 10, 12 |
+| 3 | 14, 16, 18 | 10, 12 |
+| 4 | 16, 18 | 12, 14 |
+| 5 | 14, 20, 22 | 16, 18 |
+| 6 | 16, 22, 24 | 18, 20 |
+| 7 | 18, 20, 26, 28 | 22, 24 |
+| 8 | 20, 22, 28, 30 | 24, 26 |
+
+The odd-(m) cases in this range all have nonzero obstruction, consistent with the analytic odd-LCF theorem. The even data suggest the sufficient-condition conjecture:
+
+> For every (s\ge3) and every even (m\ge3s+4), the full White obstruction of (G(m,s)) is nonzero.
+
+This conjecture is not proved. The table is finite and cannot establish the uniform statement. Some smaller even cases also have nonzero obstruction, so (3s+4) is only a possible sufficient threshold, not a proposed exact boundary.
+
+The zero cases include known string examples from the explicit planarizing matchings in [the even-subfamily proof](../im-results/even-string-subfamily-agent49.md). Other zero cases remain unresolved by this obstruction. In particular, vanishing must never be reported as stringness.
+
+## Method and limitations
+
+For each edge (\omega) and vertex (u\notin\omega), the script forms the finger-move vector supported on remote pairs (\{\omega,\beta\}) with (u\in\beta). It then reduces these vectors to a GF(2) basis and reduces the crossing vector of the convex drawing. A nonzero residual is a certificate that the crossing vector is not in the finger-move span.
+
+The current script reports the obstruction rank and residual weight, but does not yet export a compact dual cocycle certificate. A useful next step is to export and independently check such certificates for the first even cases, then search for a uniform closed-form description of the dual cocycle. Any zero-obstruction case requires a different method (for example, a planarizing-matching construction or a stronger obstruction).
