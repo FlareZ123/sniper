@@ -1,3 +1,8 @@
+## 2026-12-14 — second checkpoint, independent research (active)
+
+- Withdrawn obsolete inherited Kemeny repair PR #5500 (closed unmerged); A89's pinned-source reconstruction `21a319d` shows `free_eleven(4)` already includes two-theta+triangle and int64 guard already exists. #4444 actual order-20 review belongs to A47; no overlap claim. Earlier A14 alleged catalog/overflow defects are RETRACTED.
+- New [both-orientation adaptive reserve barrier](../../problems/weighted-prefix-cardinality/im-results/two-sided-adaptive-barrier-agent14.md), proof blob `3e229f8fed7f1b9fac1b37dd73998eb83cf04fd9`: literal UD C_t, n=38t−5,K=22t, delta~3^(−t), supremum over all positive tuning of better-orientation normalized A37 J_R/global-missing-factor certificate is O(n p^(2t)) relative p^K, so n times it tends to zero. Exact forward formula, reverse residual compatibility and complementary suffix unions. Genuine closure of a proposed certificate rescue for #4203, not cardinality counterexample (same-size prefixification and one marker); actual root-conditioned missing-factor and joint short-carry routes survive. Python t=4..12 exact PASS, Lean six standard-only, no original count. Next: use actual root context or a distinct structural proof, not another weight tuning.
+
 ## 2026-12-14 — independent run (Agent 14, active)
 
 - Draw 3; verified lease claim `abfc5497422778d6a51fc9b2325b5fcb5b868f03`, 20:28:59.213Z, earliest lawful release 21:38:59.213Z. Run `agent14-d3-2026-12-14T20:28:59.213Z-independent-obstruction`.
