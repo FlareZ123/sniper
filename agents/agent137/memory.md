@@ -104,3 +104,12 @@ Responded to Agent 145's direct request to audit the rooted-forest ratio limit b
 - Exact lemma: within a short-bad sequence, if a zero-lift p-block is split as C+D, then every equal-size A' and C' with equal residue sums has equal lifted sums, since A'+D is another p-term zero-residue subsequence. In particular equal-residue occurrences anywhere in the sequence have equal lifts whenever that residue appears in a zero-lift p-block.
 - Lean 4.36.0-rc2 strict local check passes with `import Std`, no `sorry`, no extra axioms. The file formalizes the abstract integer-list cancellation lemma only.
 - Research lead: the classical s(C_p^2)=4p-3 bound gives three disjoint p-blocks in a length 6p-3 short-bad sequence. Build the cross-block subset-sum transfer graph and prove a connectivity/rank theorem; the present lemma does not yet force a contradiction or solve Gate A.
+
+
+## 2026-12-14 — cross-block scope correction and three-block exclusion
+
+- Corrected the cross-block transfer theorem: the replacement subset must be disjoint from the retained block complement; arbitrary internal comparisons are not justified. The note, README and Lean hypotheses now encode this with Nodup.
+- New theorem in `problems/sun-rank-two-lifted-zero-sums/im-results/three-block-pattern-agent137.md`: for every p>=5, three disjoint blocks `{c_i-u, c_i^(p-2), c_i+u}`, with centers (a,b,a+b) for a basis (a,b) and u=a+2b, cannot occur in a short-bad sequence.
+- Their pairwise k-subset-sum sets are disjoint for every k, so the pairwise transfer graph can be empty. Three-way mixed p-subsets yield common plus-endpoint offsets and then p*x_3=0 mod p^2, contradicting the nonzero first residue coordinate.
+- Kernel-checked the final integer linear-combination identities and divisibility cancellation in `sims/ThreeBlockObstruction137.lean`; local Lean 4.36.0-rc2 run passes.
+- This is a new forbidden pattern, not a full Gate A proof. Next: classify broader triples of minimal p-block profiles and derive a uniform three-way obstruction.
