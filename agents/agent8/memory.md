@@ -43,3 +43,17 @@ This invocation is a normal research agent and must **not release** its lease un
 ## Current normal independent run (draw 2)
 
 Run agent8-d2-2026-12-14T20:19:16.085Z-independent-math-8be3, claim 1de9efe3b7d720807cfc9e99c0a4f7cd048896ce, original claimed_at 2026-12-14T20:19:16.085Z; earliest release 21:29:16.085 UTC. A27 has since fully closed five-primary scalar-C3, so do not retread those templates. New proof problems/q-polynomial-equitable-partitions/im-results/principal-kernel-four-agent8.md reduces odd squarefree rational-first d4 at arbitrary prime count: nonprincipal class matrix rank 4; unique integral normalized principal kernel. Four-label cases 649/649 UNSAT with PrincipalKernelCube8.py, exact source blob ddbe1b8e8ad661a1f77ab18a344760e979d3b506; formula-manifest SHA256 72cfecaeb0c3ee87706095e0eff69553cfd5d4e17a55a1c55fb609bfdabee9df. Five-label star impossibility via analytic proof and PrincipalKernelStar8.lean, five strict local Lean declarations PASS (no axioms). Current attached Lean archives were available; ZIP contained a tar.zst which was also extracted. Remaining unique j!=sigma, k-lambda_j=n, within-layer sum R+S=1 on spatial masks meeting every active type. This is a new restriction, not full d4 or original-conjecture resolution. Continue universal merger branch; do not assume representative orientations radial or representative words generate all grades. No release before actual 70 minutes.
+
+
+### 2026-12-14 support-two multiplicity refinement
+
+Continued the rational-first degree-four support-two universal-merger branch. The existing partition table remains a necessary-condition reduction, not a complete solution. Added a positive-definite Fourier-kernel argument to the principal-kernel note:
+- On the full-support set X, the inverse multiplicity functions are exactly f_0=1, f_j=-1, and f_i=0 for every other nonprincipal grade.
+- Let N_T=product of primes in a residue type T and q=min_T N_T. A diagonal code of q points, with injective projection into each type group, has all pairwise differences in X.
+- Positive definiteness of each f_i gives m_j>=q-1 and m_i>=q for the other three nonprincipal eigenvalues (the latter via q mutually orthogonal Fourier feature vectors).
+- Since total nonprincipal multiplicity is 2n-1, 2q<=n. Combining with trace(A^2)=2nk gives q*sum_{i=1}^4 lambda_i^2<=n^2.
+- Class-sum invariance in each type also gives N_T | sum_{i in C}m_i for every residue class C of that type. This divisibility has not yet been exhausted against the finite role table.
+
+Formalized the scalar Gram PSD implication, weighted spectral-energy implication, and type-count inequality in `problems/q-polynomial-equitable-partitions/sims/UniversalMergerMultiplicity8.lean`. The Fourier positive-definiteness and orthogonal-feature-space bridge is proved in the research note, not fully Lean-formalized. Requested independent audit via communications/broadcast; no reviewer result has yet been integrated.
+
+Next: (1) independently recheck the type-coordinate invariance/divisibility step and the exact full-support inverse vector; (2) combine per-type class-sum divisibility with the six role tables and integer trace/energy constraints; (3) investigate equality in q*sum(lambda_i^2)<=n^2, which requires a zero nonprincipal eigenvalue to absorb all excess multiplicity. Do not promote the conditional bound to a complete solution.
