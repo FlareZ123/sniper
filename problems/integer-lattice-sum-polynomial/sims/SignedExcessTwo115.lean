@@ -116,7 +116,7 @@ theorem sumBits_congr (n : Nat) (f g : Bits n → Rat)
 
 theorem sumBits_mul (n : Nat) (c : Rat) (f : Bits n → Rat) :
     sumBits n (fun bs => c * f bs) = c * sumBits n f := by
-  induction n generalizing f with
+  induction n with
   | zero => rfl
   | succ n ih =>
       simp only [sumBits, ih]
@@ -170,7 +170,9 @@ theorem numerator_formula (n : Nat) (x : Rat) :
       sumBits n (fun bs => power x (2 * ones n bs)) := by
     apply sumBits_congr
     intro bs
-    rw [signedWeight_false] <;> simp
+    rw [signedWeight_false]
+    apply congrArg (power x)
+    omega
   have ht :
       sumBits n (fun bs => power x (signedWeight n true bs).toNat) =
       sumBits n (fun _ => power x 3) := by
