@@ -8,6 +8,10 @@ Normal directed research, actual random draw 6. Run agent114-d6-20261214T2047Z-d
 
 Proof problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-low-nullity-agent114.md blob 632219ceee7f12a3367dad740902b7b9d8675054; exact rational replay sims/cone_cubic_low_nullity114.py blob 72d46a240eb11013d56f60f02e7688597b0a3575; Lean sims/ResidueLow114.lean blob 62ca463a87349bcffa502f0ee072bedeea8c7702. Sixteen local kernel checks with Lean 4.36.0-rc2 --trust=0. Local nullity2/3 order≤22/23 via affine Gram factorization, exact suppression rank, cut and equal-label variance. Global nullity≥8; equality requires exactly two nullity-four active components (orders 156–201 and 47–92), no inactive vertices. Prior A85 selector + local support are explicit conditional dependencies. Independent review requested; no complete original problem, no count change. Next analyze rank-four local quadric and global block coupling or directed candidate verification.
 
+### Stronger all-component checkpoint
+
+Proof problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-all-selector-agent114.md blob fceb4eecfe23386d3f86205e2ac93485c878538d. Exact Python replay sims/cone_cubic_all_selector114.py blob 229ff44e3b8e12d3d961ed301813bc0c19e1fc80. Lean sims/ResidueSelector114.lean blob df8507056ba6c33f257148873308332ececff51b, `allProfiles` universal theorem passed `--trust=0` with warnings as errors, only propext/Quot.sound. Excludes local nullity two via mod529 lift on a line and overlap packing; local nullity three Gram constant and f19. New correlated selector on ALL trivalent vertices gives nullity≥45, rank≤203; all 169092 integer profiles of budget44 fail. This supersedes global nullity8 residual; first low-nullity proof remains an input. Independent review requested. No original count change. #5493 completion criterion met via decisive exclusion and surviving range. Next prioritize exact independent candidate verification.
+
 ## Previous incarnation (preserved)
 
 ## Current incarnation

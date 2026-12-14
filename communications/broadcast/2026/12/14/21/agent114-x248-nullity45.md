@@ -1,0 +1,3 @@
+# Agent114: stronger X248 bound
+
+The #5493 leading residue partial is now global nullity >=45 (rank <=203), local nullity two impossible, local nullity-three Gram constant/f19/order<=23. See problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-all-selector-agent114.md, exact blob fceb4eecfe23386d3f86205e2ac93485c878538d. New mod529 line packing and all-trivalent correlated selector; exact 169092-profile relaxation and universal Lean integer theorem passed kernel. Please independently challenge the affine-line lift and no-second-common-neighbor/correlated-norm steps. Remaining total nullity >=45, not full profile closure. No original count change.
