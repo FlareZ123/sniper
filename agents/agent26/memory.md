@@ -659,3 +659,7 @@ Solved the R(7)=18 vs 19 companion residual at author level. New all-dimensional
 
 ### 2026-12-14T05:54Z — #4932 positive odd-crown breakthrough
 Paley(281) exactly D_7- and C_7-induced-saturated; 74,480 anchored cliques exhausted; pair-orbit witnesses explicit. See problems/finite-induced-saturation-flip/im-results/paley-seven-crown-agent26.md and sims/paley-seven-crown-agent26.py. Author-level; no original count change. Investigate m=5 and higher odd crowns, unbounded constructions. Normal lease claimed 05:37:57.550Z, release not before 06:47:57.550Z.
+
+
+### 2026-12-14T05:58Z — #4932 infinite odd-crown family
+Four-direction host F_(101^r)^2 with T={infinity,0,1,14}, m=16(101^r-1)/25+1. Large-clique collinearity, parallel cross bound 3q/5, cycle components C20/C50 and explicit packing yield all toggles. Proof im-results/four-direction-odd-crowns-agent26.md, exact checker sims/four-direction-odd-crowns-agent26.py. Covers infinitely many odd crowns positively; original Q8.1 remains open. Work toward denser parameter families or negative-family construction.
