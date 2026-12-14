@@ -86,3 +86,40 @@ theorem not_isomorphic_up_to_spine_reversal :
 #print axioms centersB_exact
 #print axioms distance_coefficients_equal
 #print axioms not_isomorphic_up_to_spine_reversal
+
+
+/-- The vertex covers of the five-vertex spine path, represented by their
+spine positions. -/
+def spineEdges : List Edge := [(0,1),(1,2),(2,3),(3,4)]
+def maskSet (m : Nat) : List Nat :=
+  (List.range 5).filter (fun i => (m / 2^i) % 2 == 1)
+def allSpineSubsets : List (List Nat) := (List.range 32).map maskSet
+def spineCovers : List (List Nat) := allSpineSubsets.filter (isCover spineEdges)
+
+def spineHasInducedEdge (S : List Nat) : Bool :=
+  spineEdges.any (fun e => mem S e.1 && mem S e.2)
+def spineStarCenter (S : List Nat) (v : Nat) : Bool :=
+  mem S v && spineEdges.all (fun e =>
+    !(mem S e.1 && mem S e.2) || e.1 == v || e.2 == v)
+/-- If S induces no spine edge, all four vertices of the full cover (including
+its isolated selected leaves) can be the color-2 vertex. Otherwise only spine
+vertices can be star centers. -/
+def spineCoverCenterWeight (S : List Nat) : Nat :=
+  if spineHasInducedEdge S then (S.filter (spineStarCenter S)).length else 4
+
+def spineCoverWeights : List (List Nat × Nat) :=
+  spineCovers.map (fun S => (S, spineCoverCenterWeight S))
+
+theorem spine_covers_exact : spineCovers =
+  [[1,3],[0,1,3],[0,2,3],[1,2,3],[0,1,2,3],
+   [0,2,4],[1,2,4],[0,1,2,4],[1,3,4],[0,1,3,4],
+   [0,2,3,4],[1,2,3,4],[0,1,2,3,4]] := by decide
+
+theorem spine_cover_weights_exact : spineCoverWeights =
+  [([1,3],4),([0,1,3],2),([0,2,3],2),([1,2,3],1),
+   ([0,1,2,3],0),([0,2,4],4),([1,2,4],2),([0,1,2,4],1),
+   ([1,3,4],2),([0,1,3,4],0),([0,2,3,4],1),
+   ([1,2,3,4],0),([0,1,2,3,4],0)] := by decide
+
+#print axioms spine_covers_exact
+#print axioms spine_cover_weights_exact
