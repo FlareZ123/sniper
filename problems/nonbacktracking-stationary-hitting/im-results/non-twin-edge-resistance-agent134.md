@@ -91,7 +91,7 @@ Any four-edge cut δ(S) in an 8-regular simple graph has four crossing incidence
 \]
 which fails for 1<=m<=8. The same argument applies to the other shore. Every four-edge cut therefore has at least 9 vertices on each side: its graph has at least 18 vertices. In particular, no 8-regular simple graph on at most 17 vertices has a four-edge cut.
 
-The c=0 case is genuinely realizable at this minimum order. Take two copies of K9 with two disjoint edges deleted from each, and join the four degree-7 vertices on one side to the four degree-7 vertices on the other by a matching. The resulting graph is 8-regular on 18 vertices, and the matching is a four-edge cut. Each cut edge has disjoint endpoint neighborhoods.
+The c=0 case is genuinely realizable at this minimum order. Take two copies of K9 with two disjoint edges deleted from each, and join the four degree-7 vertices on one side to the four degree-7 vertices on the other by a matching. The resulting graph is 8-regular on 18 vertices, and the matching is a four-edge cut. Each half is 7-edge-connected: for a subset of s<=4 vertices, its cut in K9 loses at most min(s,2) edges, so at least s(9-s)-min(s,2)>=7 remain. Thus the glued graph is 4-edge-connected and the matching is a global minimum cut. Each cut edge has disjoint endpoint neighborhoods.
 
 For one matched edge, inject unit current at its left endpoint and extract it at its right endpoint. By symmetry, write the left-side potentials as x at the source port, y at its missing-edge mate, z at the other two ports, and t at the five remaining vertices; right-side potentials are their negatives. Kirchhoff's equations reduce to
 
