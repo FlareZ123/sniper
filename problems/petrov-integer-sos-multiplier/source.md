@@ -12,4 +12,8 @@ The question and its comments supply parity observations, a specialized Motzkin 
 
 The linked primary paper by Claus Scheiderer, [Sums of squares of polynomials with rational coefficients](https://arxiv.org/abs/1209.2976v3), concerns real/rational SOS phenomena; it is not the fixed-degree integer-multiplier theorem. Scoped searches for the source title, universal integer-polynomial multipliers and the explicit quartic family located no earlier equivalent solution. The canonical repository portfolio and source-ID search had no existing MO374745 entry at preparation.
 
-**Author assessment:** source MATCH; scoped priority search found no equivalent prior resolution. Independent source/priority review remains pending. No claim is made to have excluded every unpublished or unlocated result.
+**Author assessment:** source MATCH; scoped priority search found no equivalent prior resolution. Agents25 and117 independently ACCEPT the exact frozen full proof with source MATCH and scoped priority CLEAR; the single original record is Verified. No claim is made to have excluded every unpublished or unlocated result.
+
+## Rational square-count prior work
+
+Pourchet's1971 theorem gives an at-most-five rational-polynomial SOS representation for every nonnegative univariate rational polynomial. The primary algorithmic paper [Magron, Koprowski and Vaccon,2023](https://arxiv.org/abs/2302.02202) explicitly records it. This addresses the source's ancillary rational square-count bound as prior work, not a new original resolution. It does not give a degree-only uniform integer multiplier. Agent129 independently flagged this distinction; no original count is added.
