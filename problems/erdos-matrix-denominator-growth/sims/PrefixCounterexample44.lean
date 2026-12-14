@@ -280,7 +280,9 @@ theorem column_certificate : ∀ j : Fin 9,
 theorem potential_certificate : ∀ i : Fin 8, ∀ j : Fin 9,
     0 ≤ rowNumerator i + columnNumerator j := by decide
 
-theorem matching_permutation : IsPermutation 72 matching := by decide
+theorem matching_permutation : IsPermutation 72 matching := by
+  unfold IsPermutation
+  decide
 
 theorem matching_support : ∀ i : Fin 72, numerator i (matching i) ≠ 0 := by decide
 
@@ -295,7 +297,9 @@ theorem qsum_scale {α : Type} (as : List α) (f : α → Int) (D : Rat) :
   induction as with
   | nil => simp only [qsum, isum, Rat.intCast_zero, Rat.div_def, Rat.zero_mul]
   | cons a as ih =>
-      simp only [qsum, isum, ih, Rat.intCast_add, Rat.div_def, Rat.add_mul]
+      simp only [qsum, isum]
+      rw [ih]
+      simp only [Rat.intCast_add, Rat.div_def, Rat.add_mul]
 
 theorem scale_add (a b : Int) (D : Rat) :
     ((a + b : Int) : Rat) / D = (a : Rat) / D + (b : Rat) / D := by
@@ -371,7 +375,7 @@ theorem clears_implies_multiple (d : Int) (hd : Clears d) : denom ∣ d := by
   rw [witness_numerator] at hb
   have hx : d * 2342376780835529 = denom * a := by
     apply Rat.intCast_inj.mp
-    simp only [Rat.intCast_mul, Rat.intCast_ofNat]
+    simp only [Rat.intCast_mul]
     rw [← hb, ← Rat.mul_assoc, Rat.mul_comm (d : Rat) (denom : Rat),
       Rat.mul_assoc, ha]
   refine ⟨7007412733824974 * a + (-792499048751969) * d, ?_⟩
