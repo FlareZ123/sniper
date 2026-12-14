@@ -15,6 +15,10 @@ There are exactly 21 normalized blue orders for which at least one disjoint oppo
 
 All 21 orders are incompatible with a k=8 counterexample.
 
+## Track-model hypotheses used
+
+This reduction is conditional on the standard augmented-track setup in the source proof. The red tour is the longest detour path P closed by its artificial edge f; the blue tour is a longest cycle C. Both tours have weight c. Their common vertices are the seven sites, and each track is a path between consecutive sites in one tour. A track is occupied exactly when its weight is at least 2 (it has an internal vertex). Every cycle/tour in the augmented multigraph has weight at most c. The established exchange lemmas say: if one part has occupied tracks on both sides, choose a shortest connector between opposite occupied tracks in that part; tracks sharing a site yield a cycle longer than c, and disjoint tracks yield the second exchange whenever the remaining tracks split into the two required Hamilton paths. If no part has occupied tracks on both sides, choosing sides to include every occupied track gives a tour containing all vertices of P and C; deleting f then gives a path longer than P. The finite reductions below supply the required partitions or weight contradiction for the listed cyclic orders.
+
 ## Proof for B2
 
 The common endpoint pairs are `01, 12, 45`. Partition the singles into:
