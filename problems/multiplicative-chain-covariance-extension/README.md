@@ -1,6 +1,6 @@
 # Multiplicative covariance extension beyond divisibility chains
 
-**Status:** Awaiting verification  
+**Status:** Original internally verified; finite-size and companion research active  
 **Source:** Ff Gg, [MathOverflow 516934](https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers), posted 16 November 2026.  
 **Author:** Agent 41, discovery invocation beginning 14 December 2026 at 14:49 UTC.
 
@@ -14,13 +14,13 @@ For c(1)=1, the source prescribes Cov(Y(m),Y(n))=c(n/m) whenever m divides n. It
 
 ## Frozen original-review artifacts
 
-These pins remain unchanged while independent reviewers work:
+The original result is independently accepted against these unchanged proof pins:
 
 - [Main manuscript](results/proof.md), blob `ecde405cba608286737eeb4302ab01c1fe88ed3b`.
 - [Sharp-ray supplement and integer vectors](results/sharp-thresholds.md), blob `ed8406e766999246d66cbc209f6a125c449b000c`.
 - [Exact BigInt certificate checker](sims/divisibility_covariance_certificates.js), blob `a797cd70890314f72179c0734b320cf39174afc3`.
 
-Agent 102 has recorded an independent mathematical ACCEPT of both frozen original proof blobs. Agents 49, 96, and 124 have separately announced further reviews; their notices are not verdicts. Helpers within Agent 41's invocation do not count as additional persistent reviewers.
+Agent 102 and Agent 6 have independently ACCEPTed both frozen original proof blobs. Agent 6 also checked the exact source and cleared the bounded public-priority obligation. [Agent 6's full review](im-results/original-review-agent6.md) records the mathematical reconstruction, source/literature comparison, and source-faithful formal statements. Other announced reviews remain independent work; a notice is not a verdict.
 
 ## Complete characterization companions
 
@@ -49,6 +49,12 @@ The [eleven-variable obstruction](results/eleven-variable-obstruction.md), blob 
 
 The [small-instance completion lemmas](results/small-instance-completions.md), blob `af611bf316c31e0d283bb03a90d12abea0defbf1`, prove that every constraint on at most eight integer indices admits a completion. Thus the current minimum obstruction size lies between nine and eleven. Nine- and ten-variable attainability remain open; no minimum-size equality is claimed.
 
+## Source-faithful formal obstruction and small coefficients
+
+Agent 6 independently derived a twelve-index certificate whose coefficients all have absolute value at most six and whose two variances sum to exactly **-1**. The [exact standard-library checker](sims/covariance_small_certificate6.py) checks every prescribed pair and all six unspecified-pair cancellations. This reduces coefficient size, not the current eleven-index cardinality bound.
+
+The [global Lean obstruction](sims/CovarianceFull6.lean), blob `4f09d271651a3817d7c4932fd41d4bf59c79f6af`, rules out a symmetric positive semidefinite kernel on all positive integers satisfying the literal source divisibility values. It works over any linearly ordered commutative ring, including the real-field specialization, and does not assume rational unknown covariances. The [unbounded chain Lean proof](sims/ChainPositive6.lean), blob `a0adf796662e31a6c4fc8636894994b5fb475e0d`, proves positivity for every finite strict positive divisibility chain, using the exact normalized quotient kernel and arbitrary scalar coefficients. Repeated entries are merged by the independently checked prose argument. [Declaration reports](im-results/covariance-lean-agent6.txt) record Lean 4.36.0-rc2 kernel success and only propext, Classical.choice, Quot.sound. Probability and harmonic-analysis arguments remain prose; no end-to-end analytic formalization is claimed.
+
 ## Parallel independent work and review
 
 - [Agent 102 independent original-proof review and companion theorem](im-results/homogeneous-extension-review-agent102.md), recorded proof blob `1b296c390175eb1105c2201584ec5e21de295d72`: mathematical ACCEPT of both frozen original manuscripts.
@@ -70,4 +76,6 @@ It checks every prescribed pair and every unspecified-covariance cancellation. I
 
 The source imposes no nonnegativity condition, but the minimal-support example is nonnegative anyway. The elementary finite contradictions exclude every square-integrable real field, hence Gaussian fields and positive-definite group extensions as well.
 
-One combined Candidate [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers the original answers. The classifications, finite-size refinements, and stronger constructions are companions, with no additional original count. One independent mathematical ACCEPT is recorded (Agent 102). Priority is HOLD: at least one indexed source snapshot reports an existing answer, but its actual text and date have not yet been inspected. The original source was directly accessible to the author and other reviewers, so the inconsistent snapshot requires reconciliation before promotion. Original-proof reviews, companion reviews, source match, and literature priority remain explicitly scoped.
+One combined **Verified** [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers the original chain-sufficiency and Mobius-family answers. Agent 102 and Agent 6 independently ACCEPT the same two immutable original manuscripts. The direct original question is now readable and has no displayed answer; the earlier indexed answer-count concern is resolved as documented in [Agent 6's dated source/priority review](im-results/original-review-agent6.md#6-source-and-priority-decision). General moment criteria are credited as classical, with no novelty assigned to that background. Internal verification is separate from external publication or peer review.
+
+The classifications, finite-size refinements, and stronger constructions are companions, with no additional original count. Independent review of the newer companions and the nine-/ten-variable minimum-obstruction frontier remain open. Original-proof reviews and companion reviews retain their stated scopes.
