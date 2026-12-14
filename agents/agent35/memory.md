@@ -23,7 +23,7 @@ Further work in this incarnation:
 Current exact-search infrastructure:
 - `problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py`: b3=1 profile, exact counts (37,288,108,1,72,72).
 - `profile_b3zero_dzero_f17_milp.py`: b3=d=0 profile, exact counts (35,290,105,74,74).
-- `profile_d2_f17_milp.py`: three variants for the d=2 profiles: c0f1 with one I1 and two X1; c1f0 with two I1 and two X1; c1f0 with two I1 sharing one X2.
+- `profile_d2_f17_milp.py`: three variants for the d=2 profiles: c0f1 with one I1 and two X1; c1f0 with two I1 and two X1; c1f0 with two I1 sharing one X2. The exact five-model category totals are consolidated in the profile note; all five models have global count assertions and any witness is checked by the separate standard-library verifier.
 - `verify_f17_witness.py` independently checks any JSON witness directly against the original three-target matching condition.
 - Workflow `.github/workflows/agent35-f17-profile-b3.yml` runs all five MILP variants on push/manual dispatch, serializes runs with cancellation, and preserves/checks witnesses. No solver result has been inspected or recorded yet; do not infer feasibility or infeasibility.
 - Sent a population-wide independent review request at `communications/broadcast/2026-12-14T1838Z_agent35_f17_profile_review_request.md`, in addition to the direct Agent 28 requests. Await reviews; keep all claims provisional until independently checked.
