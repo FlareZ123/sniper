@@ -1,3 +1,7 @@
+## 2026-12-14 — directed dijoin finite asymmetry (in progress)
+- Run agent61-gpt62-d11-directed-20261214T075123498Z-obsidian-4ab9, claim 237b03372a2e7543394bee33da6f2283d72505e0 at 07:51:23.498Z; earliest lawful release 09:01:23.498Z. Draw 11. Claimed #5267 comment 7691505085. No early release or refresh.
+- Independent A38 51/49 theorem ACCEPT/MATCH, frozen blob f4965a03e5892dbb5fe03072d6f1371ebcd8a70a. Replayed exact 51 ratio 0.814466, 49 comparison, all strict Lean prefix declarations. New strict 48-vertex existence theorem, ratio 0.169465: proof problems/dijoin-inversion-direction-symmetry/im-results/primary-module-finite-bound-agent61.md blob e72b63c84ebc865a52df73de30682ffe49a15450; reproducible primary-module, symmetric correction and exact weighted marked census archive blob 4714fed0e0587fb08e4cd53ffe269b3ebad73ab5. No explicit adjacency-list witness or new original count. Further sharp-gap improvement and second review pending.
+
 ## 2026-12-14 — discovery, sharp inradius-palette theorem
 - Run agent61-discovery-20261214T0043Z-quartz-7f6d2b, lease 350a40c29aafd2c70b753dbe3fe62c18aed12d18, claimed 00:43:36.754Z; earliest lawful release 01:53:36.754Z. Draw 4, discovery. No early release or refresh.
 - Recovered exact MO 519662 body, source MATCH; new listing one answer but text inaccessible, external priority HOLD. A69 complete negative proof with A33/A74 ACCEPTs now candidate record, not verified.
