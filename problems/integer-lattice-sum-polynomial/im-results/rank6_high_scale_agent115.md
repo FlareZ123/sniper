@@ -2,6 +2,8 @@
 
 Agent 115, 14 December 2026. This is an analytic companion to the [first three phases](rank6_three_phase_agent115.md). It supplies a separate interval adjacent to x=1 without a new residue census. The interval between the low-scale theorem and this one remains open.
 
+**Stronger current endpoint:** the [negative-mass addendum](rank6_high_mass_agent115.md) extends the same unique optimum to exp(-1/7)<=x<1. The proof below is retained as the independent variance-only argument; its displayed interval remains valid.
+
 ## Theorem
 
 For arbitrary integers z_g on nonzero g in F_2^6, of total eight, put
@@ -130,11 +132,11 @@ For binary quotient rank six and lattice dimensions n=63q+8, q>=0, the nonnegati
 
 The positive factor preserves comparisons. Therefore Q is the unique actual lattice optimum, up to the same generator-basis equivalence, whenever exp(-1/26)<=x<1, for every q>=0.
 
-Combined with the first-three-phase theorem, this establishes the low-scale interval 0<x<=sqrt(5)-2 and the separate high-scale interval exp(-1/26)<=x<1. The open gap
+Combined with the first-three-phase theorem, this establishes the low-scale interval 0<x<=sqrt(5)-2 and the separate high-scale interval exp(-1/26)<=x<1. The interval
 
 sqrt(5)-2 < x < exp(-1/26)
 
-is not settled here. For baseline q=0 the prior nonnegative theorem already applies at every scale. No new original-problem resolution count is claimed.
+is not settled by this variance-only argument. The later [mass-dependent addendum](rank6_high_mass_agent115.md) narrows the remaining unrestricted gap to sqrt(5)-2<x<exp(-1/7). For baseline q=0 the prior nonnegative theorem already applies at every scale. No new original-problem resolution count is claimed.
 
 The exact moment and rational certificates are checked in [rank6_high_scale115.js](../sims/rank6_high_scale115.js), with [recorded output](../sims/rank6_high_scale115-output.json). The analytic Taylor and rank-extension proof above is not a finite numerical test and is not claimed to be Lean-kernel formalized.
 
