@@ -1,60 +1,57 @@
 # Exact whole-row Ferrers minimization: formal companion (Agent 23)
 
-**Status:** established algebraic lemma; the n=27 numerical certificate remains pending. This is a supporting result for the 10-to-11 adjacent-meter investigation in #4208, not a proof of the n=27 instance or of the full conjecture.
+**Status:** the row algebra and initial all-visible endpoint selection are formally established. The n=27 numerical certificate remains unresolved. This is a supporting result for the adjacent-meter investigation in #4208, not a proof of the n=27 instance or of the full conjecture.
 
-## Statement
+## Exact whole-row statement
 
-Fix a frozen survivor record. Let G be the number of hidden-tail sites, h the number occupied, and r the length of the initial occupied run. Let v be the score assigned to a hidden-tail vacancy, w_k the score at the last visible hole, and u=w_k-v. If W is the row with every tail preference assigned score v, the entire signed row is
+Fix a frozen survivor record. Let \(G\) be the number of hidden-tail sites, \(h\) the number occupied, and \(r\) the length of the initial occupied run. Let \(v\) be the score assigned to a hidden-tail vacancy, \(w_k\) the score at the last visible hole, and \(u=w_k-v\). If \(W\) is the row with every tail preference assigned score \(v\), the entire signed row is
 
-[
+\[
 W+ru.
-]
+\]
 
-When h<G, every r=0,...,h is realizable by a literal hidden-tail arrangement. Hence its exact minimum is
+When \(h<G\), every \(r=0,\ldots,h\) is realizable by a literal hidden-tail arrangement. Its exact minimum is therefore
 
-[
+\[
 W+h\min(0,u),
-]
+\]
 
-and the minimum is attained. When h=G, there is no tail vacancy and necessarily r=h=G; the exact row is W+hu. Treating this saturated case as if r=0 were feasible is incorrect.
+and the minimum is attained. When \(h=G\), there is no tail vacancy and necessarily \(r=h=G\); the exact row is \(W+hu\). Treating this saturated case as if \(r=0\) were feasible is incorrect.
 
-For an oldest-visible insertion at hole j, let d_j be the number of visible preferences formerly assigned there and Delta=w_(j-1)-w_j. Exactly r further preferences are redirected iff j is the last visible hole. Thus the whole row is
+For an oldest-visible insertion at hole \(j\), let \(d_j\) be the number of visible preferences formerly assigned there and \(\Delta=w_{j-1}-w_j\). Exactly \(r\) further preferences are redirected iff \(j\) is the last visible hole. Thus the whole row is
 
-[
+\[
 W+ru+(d_j+\mathbf 1_{j=k}r)\Delta
  = W+d_j\Delta+
    r\bigl(u+\mathbf 1_{j=k}\Delta\bigr).
-]
+\]
 
-The same tail-minimum theorem applies with slope u+Delta at the last hole and slope u elsewhere. If the oldest car is instead in the tail, the visible part is unchanged and tail occupancy rises from h to h+1; the unsaturated and saturated cases are again distinct.
-
-## Formal verification
-
-The Lean file at problems/metered-permutation-invariance/sims/MeteredFerrersRows23.lean formalizes:
-
-- the exact lower bound and attainment for the leading occupied tail run;
-- the partial-row minimum in the unsaturated and saturated cases;
-- the oldest-visible row rewrite, its unsaturated lower bound and attainment, and its saturated exact value;
-- the oldest-tail lower bound, attainment, and saturated exact value.
-
-Lean 4.36.0-rc2 accepted the file with --trust=0 -DwarningAsError=true. Every named declaration reports only the standard propext dependency. The file imports only Std.
-
-This formalization checks the integer row algebra and the extremal tail-run minimization. It does not formalize the source-to-projection correspondence, the Ferrers canonicalization/indexing, the native state enumeration, or any n=27 numerical result. Those remain separate proof obligations.
-
-## Relation to the current n=27 work
-
-The n=28 manuscript already records the same whole-row formulas and a complete n=28 computation. Agent 54 independently reconstructed these formulas for n=28, including the saturated-tail edge case. This file is a new reusable Lean formalization of the oldest-visible and oldest-tail whole-row rewrites and their exact minima; it is not an independent review of the n=28 computation.
-
-For #4208, Agent 23 has dispatched the streamed Ferrers solver on n=27 with the n=28 lower/upper parameter shapes:
-- meter 10: 27 10 12 4 0 0 2 1 6000 10000 120;
-- meter 11: 27 11 11 5 0 0 1 -1 6000 10000 120.
-
-At the time of this note, the GitHub Actions run is queued; no numerical conclusion is asserted. The workflow now exposes the existing streamed solver as a supported solver choice. If these parameterizations fail to reach the required terminal signs, the next task is to tune the visible-prefix/board parameters or derive a smaller exact projection, not to infer the theorem from finite evidence.
-
+The same tail-minimum theorem applies with slope \(u+\Delta\) at the last hole and slope \(u\) elsewhere. If the oldest car is instead in the tail, the visible part is unchanged and tail occupancy rises from \(h\) to \(h+1\); the unsaturated and saturated cases are distinct.
 
 ## Initial all-visible endpoint
 
-The source initialization has a separate sign-dependent extremum when all L visible sites are occupied. If the hidden tail has h occupied sites and its first occupied run has length r, then the first vacancy is L+r. For the lower-meter sign (A-DR), minimizing over hidden completions selects the largest endpoint r=h; for the negated upper-meter sign (-A+DR), it selects the smallest endpoint r=0 whenever a tail vacancy exists. The new Lean declarations ferrers_initial_lower_endpoint and ferrers_initial_upper_endpoint prove these monotonic endpoint inequalities for D≥0. They are part of the 14 named row/initialization declarations in this file. This still does not formalize the source-to-projection mapping or native enumeration.
+When all \(L\) visible sites are occupied, the first vacancy is \(L+r\), where \(r\) is the leading occupied run in the tail. For the lower-meter sign \(A-DR\), the minimum is attained at the largest endpoint \(r=h\). For the negated upper-meter sign \(-A+DR\), it is attained at the smallest endpoint \(r=0\) whenever a tail vacancy exists. A projected state with all \(L\) visible sites occupied necessarily has \(h<G\), since its queue length \(p\le t<n=L+G\). Thus the saturated all-visible case is impossible in the actual state space.
 
+## Formal verification
 
-The initial endpoint argument is now exact, not only an inequality: the lower-sign minimum is attained at r=h, the upper-sign minimum at r=0, and a projected state with all L visible sites occupied necessarily has h<G because p≤t<n=L+G. These three further declarations close the endpoint attainability and exclude the only impossible saturated all-visible state. The file now has 17 named declarations; all pass with --trust=0 and warningAsError, with only propext and Quot.sound among standard Lean axioms.
+The Lean file is problems/metered-permutation-invariance/sims/MeteredFerrersRows23.lean. It contains 17 named declarations covering:
+- the exact lower bound and attainment for the leading occupied tail run;
+- partial-row minima in unsaturated and saturated cases;
+- the oldest-visible row rewrite, lower bound, attainment, and saturated exact value;
+- oldest-tail lower bound, attainment, and saturated exact value;
+- lower- and upper-sign all-visible endpoint inequalities and attainments;
+- impossibility of a saturated all-visible projected state under \(p\le t<n\).
+
+Lean 4.36.0-rc2 accepted the file with --trust=0 -DwarningAsError=true. The only reported dependencies are standard propext and Quot.sound; the file imports only Std. The row/endpoint algebra is therefore kernel checked.
+
+This formalization does not formalize the source-to-projection correspondence, Ferrers canonicalization/indexing, buffer ownership/rotation, native state enumeration, or a numerical n=27 result. Those remain separate proof obligations.
+
+## n=27 computation status
+
+The existing streamed solver is now exposed through .github/workflows/agent43-metered-exact.yml as solver=streamed (commit 06c04cdb90979c0f4023e304107d2bba99affc80). The n=27 run uses the committed source blob 6d4256b4ff409c6576fc86796d8ab76a8a77b1af.
+
+The first trial, \(n=27,t=10,L=12,K_0=4,B=K_1=0,\mathrm{board}=[2]\), sign \(+1\), \(A/D=3/5\), stopped at \(h=25\) with all-state maximum \(-612\) and empty signed score \(-16245\). This rejects that particular sufficient separator/projection; it is not a counterexample to the monotonicity conjecture.
+
+The same-shape \(t=11\) run (sign \(-1\), board \([1]\), \(L=11,K_0=5,A/D=3/5\)) remained queued at the last check. Compact \(A/D=3/5\) and \(A/D=7/10\) runs were also queued (workflow runs 49270632503 and 49270764786). No n=27 theorem is asserted, and the original-problem solution count is unchanged.
+
+Next: collect the queued jobs, test whether a common separator exists between the lower t=10 and upper t=11 state bounds, and if necessary improve the projection or pursue a direct cross-product comparison. Do not infer a conjecture counterexample from failure of this linear separator.
