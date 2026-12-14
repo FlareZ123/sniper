@@ -39,7 +39,7 @@ Therefore the quotient is exactly one.
 
 For fixed target \(j\), there is at most one source prime in the whole block at distance \(h_j\). The only possible source values are \(p_j-h_j\) and \(p_j+h_j\); both cannot lie in \([a,b]\), since that would imply \(2h_j\le b-a=W\). Thus every vertex in \(H\) has **at most one incoming off-diagonal arc**, even when sources outside \(H\) are allowed.
 
-The arithmetic statement is kernel-checked in [HighOrder109.lean](../sims/HighOrder109.lean): a nonzero gap in an interval of width \(W\), divisible by \(h\) with \(2h>W\), must equal \(h\); two interval points at that fixed target distance coincide. Lean 4.36.0-rc2 reports only propext and Quot.sound for both exported theorems. The formal file proves this exact interval/divisibility core; the multiplicative-order-to-effective-order bridge above is given analytically.
+The arithmetic statement is kernel-checked in [HighOrder109.lean](../sims/HighOrder109.lean): a nonzero gap in an interval of width \(W\), divisible by \(h\) with \(2h>W\), must equal \(h\); two interval points at that fixed target distance coincide. Lean 4.36.0-rc2 reports only propext and Quot.sound for the exact-gap, unique-source, and generic unique-path-length theorems. The final theorem formalizes that in an acyclic directed graph with at most one predecessor per vertex, two directed paths with the same endpoints have the same length. The formal file proves the interval/divisibility and path-length cores; the multiplicative-order-to-effective-order bridge and the forest-to-Schur argument above are given analytically.
 
 ## Corollary: every SCC contained in H is an even directed cycle
 
