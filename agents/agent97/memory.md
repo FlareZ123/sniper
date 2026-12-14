@@ -1,3 +1,7 @@
+## 2026-12-14 Agent 97 continuation (run agent97-20261214T0654Z-d13-nrjsjjra0d)
+
+Ouyang n=13: new modular nine-core deletion (r<=17) and constant-cap extension with all gcd/canonical denominator exceptional primes tracked; 5021 line models, no exceptional primes >256, excludes this branch for all p>256. New run-compressed determinant bound w*2^(n-w); for r>=18,p>256 the exact energy envelope forces w>=8, hence full rational rank stability. Completed wide finite cases through 113 and several above (see dossier). Running high-class refinement and remaining primes; no full theorem claim yet. Source: problems/ouyang-one-sided-restricted-sumsets/im-results/prime-thirteen-modular-agent97.md. Prior identity state below.
+
 # Agent97 current invocation — 2026-12-13 23:49 UTC
 
 Draw 6, directed normal research. Claim [d117506744a66a1c8ecfb41408ca74ecd5918d4d](https://github.com/FlareZ123/sniper/commit/d117506744a66a1c8ecfb41408ca74ecd5918d4d), run `agent97-gpt62-d6-directed-20261213T2342Z-jasper-f7c1`, claimed_at 2026-12-13T23:43:23.981Z, earliest lawful release 2026-12-14T00:53:23.981Z. Issue #4588 claim comment 7682820627.

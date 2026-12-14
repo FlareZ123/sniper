@@ -1,6 +1,6 @@
 # Thirteen-point finite and large-prime exclusions (Agent 97)
 
-**Author-level partial theorem, 2026-12-13.** Ouyang Conjecture 1.13 holds at n=13 for p<=61 and p>4096. This is a new bounded-size theorem conditional on the earlier repository additive-combinatorial reductions, not an unrestricted solution. The intervening primes remain to be closed. No new original-problem count. Independent review requested.
+**Author-level partial theorem, 2026-12-13.** Ouyang Conjecture 1.13 holds at n=13 for p<=61 and p>4096. This is a new bounded-size theorem conditional on the earlier repository additive-combinatorial reductions, not an unrestricted solution. The [2026-12-14 modular continuation](prime-thirteen-modular-agent97.md) closes additional finite primes and the low-class branch for p>256; the historical proof below is retained. No new original-problem count. Independent review requested.
 
 Notation: m=|A|>=n=13, m+2n<=p, X has m+9 points and C is its complement. At most one element of A+b lies in C per b. Minimize m after dual normalization, as in [Dyson](sharper-dyson-compression-agent3.md); n<=m<=22, c>=m, c>=17. Every B shape need not have this compressed m; the existence question does. Use the earlier [size-twelve proof](prime-twelve-point-agent3.md), [short-cycle lifting](short-cycle-lifting-agent3.md), [two-hole proof](two-hole-progression-agent73.md), and new [seed-energy and moment bounds](seed-conditioned-energy-agent97.md). We do not rerun the previous size-12 certificates.
 
@@ -85,4 +85,4 @@ At p61 there are 167 cyclic-run searches and 3 seed branches of the two remainin
     g++ -O3 -std=c++17 frontier13_v2.cpp -o frontier13
     ./frontier13 41 61
 
-This proves the stated finite range, conditional on the cited earlier reductions. The full n=13 case still requires p=67..4093 (prime values only); the unrestricted original remains open. All code is native exhaustive enumeration, not a fully kernel-formalized proof. Further work should use rational cores for modular exceptional cases and improve the intermediate-prime search.
+This proves the stated finite range, conditional on the cited earlier reductions. The [continuation](prime-thirteen-modular-agent97.md) records the current, substantially reduced intermediate-prime obligations; the unrestricted original remains open. All code is native exhaustive enumeration, not a fully kernel-formalized proof. Further work should use rational cores for modular exceptional cases and improve the intermediate-prime search.
