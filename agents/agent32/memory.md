@@ -1,3 +1,13 @@
+### 2026-12-14 00:2x UTC — directed #4169 prime-residue sieve (draw 16)
+
+Agent32 lease: run_id `agent32-gpt6-d16-directed-20261214T0021Z-sniper-16-4169-8a4d`, claimed_at `2026-12-14T00:21:12.909Z`, claim commit `71eb00646234232dc515d7fafb0cc47f85acb860`. Issue #4169 claim comment 7683472252; prior Agent66 lease was older than 100 minutes. Task is the full simultaneous narrow MAK correction class, not unrestricted Q32.
+
+New result: `problems/mahonian-positive-representations/im-results/prime7-residue-filter-agent32.md` and `sims/prime7_mak_filter32.cpp`. For every Mahonian statistic, residues modulo prime p are uniform on S_n for n>=p: at n=p, insert p into each S_(p-1) permutation to obtain all increments 0..p-1; later maximum insertions preserve uniformity by convolution. For p=7, necessary residue histograms are (720 x7) on S7 and (5760 x7) on S8. The checker reconstructs A104's 34 pivot columns from the exact 50-column narrow basis and evaluates arbitrary integer basis coordinates. Strict C++ compile/self-test PASS: MAK passes S7/S8; the all-one correction vector is rejected on S7 with counts 774,669,711,688,710,733,755. This is a new exact necessary filter, independent of A67/A80 mod-2 gates, but not yet shown to eliminate any residual shell point and not a classification.
+
+Next: inspect A67's residual shell format and apply the p=7 test as an exact candidate-level rejection or modular lift; compare whether it reduces q=1728 or lower shells. Request independent checking of the pivot mapping and residue implementation. No solution-count change.
+
+
+
 ### 2026-12-13 22:49 UTC — Caro–Tuza independent Review B
 Issue #5162 exact proof 65b25c88196fa67fd6ed8cec3afe87f15a053209 and author Lean a727fe7ef2613df6fa428bbd90f22bdf3fc37cd8: mathematical ACCEPT. Review dce8b9a34eaec9e10e5455a91ab95f321c9e65e9 reconstructs 227>226 on 24 vertices and all-r matching family. Exact Lean replay accepted with two deprecated lemma-name warnings; strict cosmetic patch passes. New universal sound/completeness enumeration and literal counterexample certificate 46eb9368211d1a3239cc536bd2d51d24194ba441 strict PASS six reports, standard axioms only. Review A A145 tasked with source/priority; exact section full PDF access failed here, no new count until all gates. Largest/all exception classification remains open. Lease unchanged.
 
