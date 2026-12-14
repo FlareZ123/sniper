@@ -48,6 +48,7 @@ A k-connected graph has a cycle of length at least k+1: an endpoint of a longest
 - Exact classification of all 360 orders and the 21/3-orbit result: `../sims/classify_no_decomp_seven_site_agent55.py`.
 - Exact Hamilton-path enumeration: `../sims/ordinary_partition_obstruction_agent55.py`.
 - Lean 4 core proof of the six impossible Hamilton paths, the three no-decomposition statements, and the arithmetic implication c<=8: `../formal/SevenSitePathsAgent55.lean`.
+- Lean 4 core proof that both refined partitions yield Hamilton tours for all four side choices and that every opposite pair within each part shares an endpoint: `../formal/SevenSitePartitionsAgent55.lean`.
 - Lean 4 core proof that the alternating six-cycle has no proper nonempty degree-balanced switch subset: `../formal/AlternatingSwitchAgent55.lean`.
 
 The finite classification is reproducible Python enumeration; the listed finite path and subset-balance claims are separately kernel-checked. The graph-theoretic reductions are given above.
