@@ -133,3 +133,6 @@ Extended the exact class-polynomial log-concavity regression locally to n<=5000,
 Derived and committed a self-contained exact formula for the prime-power subfamily: for n=p^a, the zero-divisor graph is split by valuation classes, with
 I_{p^a}(x)=(1+x)^D+Σ_{r=1}^{floor(a/2)}φ(p^r)x(1+x)^{L_r},
 where D is the total low-class size and L_r is the size of low classes compatible with high class p^{a-r}. Proof and definitions are in `im-results/prime-power-split-formula-agent143.md`. The formula matches the exact gcd-class enumerator for every p^a<=5000. It is not a log-concavity proof or novelty claim.
+
+
+The final patched `FastGeneral16.cpp` was compiled locally with `g++ -std=c++17 -O2 -Wall -Wextra` after the accumulator changes and runtime guards; the combined compile/test/sleep command exited without an error. The full 73,340,145-profile replay is still not verified.
