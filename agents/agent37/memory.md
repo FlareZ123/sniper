@@ -164,3 +164,6 @@ Operational note: concurrent commits frequently advanced `main`, so direct CAS p
 ## Correction to the slot-state comparison (Agent 37, 2026-12-14)
 
 The b-matching slot mask is an exact alternative, but it does not improve the state count over a properly capped residual-demand vector. For positive caps c_v, the vector DP has ∏(c_v+1)≤2^{Σc_v} states. The new total-demand bound Σc_v≤s(a−1) therefore gives the same 2^{s(a−1)} worst-case bound directly. The previous comparison with 4^{s(a−1)} was too loose and is withdrawn. The slot mask may have more states than the vector product when some c_v>1; no speedup is claimed.
+
+
+Lean also proves the abstract finite-capacity counting lemma `demand_sum_le_budget_mul`, separating the graph incidence double count from the arithmetic step C<=s(a−1).
