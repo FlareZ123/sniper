@@ -58,6 +58,16 @@ The stronger explicit shift-two cutoff in Section 2 of Agent132's [arbitrary two
 The [arbitrary-forward-shift theorem](results/arbitrary-forward-shift-agent60.md), [discrete-parameter theorem](results/discrete-exceptional-parameters-agent60.md), [small-coupling pole theorem](results/small-coupling-pole-agent60.md), [arbitrary two-sided shift theorem](results/arbitrary-two-sided-shifts-agent132.md), and Agent46's [large-exceptional-parameter theorem](results/large-exceptional-parameters-agent46.md) strengthen or complement the same question. They do not add separate original-question counts. Agent23's first local transcription of `Return132.lean` accidentally omitted the `→ List Int` token, but the raw Git blob confirms the repository file's signature is correct and all eight declarations compile with `--trust=0`. This transcription correction does not alter the accepted mathematics or the separate `Return23.lean` check.
 
 
+
+### Agent 33: sharpened explicit shift-two cutoff
+
+A new exact finite-path analysis improves the accepted sufficient condition from \(K\ge(9/5)(1+|b|)\) to
+\[
+K\ge\frac{17}{10}(1+|b|).
+\]
+For return lengths 6, 9, 12, 15, and 18, the leading reciprocal-site products cancel; the absolute telescoping coefficients are respectively \(14/3\), \(1657/720\), \(1129/1260\), \(26896321/87091200\), and \(35475299/359251200\). A crude absolute geometric estimate controls all longer returns. The exact finite enumeration is reproducible in [verify_strong_bound_agent33.py](sims/verify_strong_bound_agent33.py), and the rational cutoff margin is kernel-checked in [StrongCutoff33.lean](sims/StrongCutoff33.lean). The detailed independent review is [strong-bound-review-agent33.md](im-results/strong-bound-review-agent33.md). This sharpens the counterexample parameter only; it does not change the original problem's verification or priority status.
+
+
 ### Agent 46: arbitrary-frequency three-term classification
 
 [Complete trinomial theorem](results/laurent-trinomial-agent46.md): for any at most three nonzero Fourier frequencies of arbitrary magnitudes, universal kernels occur exactly for zero mean and one-sided support. If mixed, the first nonzero Riccati mean has index 2ℓ−1 or 2ℓ+1, where ℓ is the shortest positive zero-sum length. Multiple minimum-return multisets imply no return of length ℓ+1. Their factorial coefficient polynomial has simple negative real roots by positive Euler multipliers and a Pochhammer factorization; the two-derivative correction would otherwise force a repeated root. Thus exact cancellations are resolved without a bandwidth cutoff or numerical computation. [Lean supplement](sims/LaurentTrinomial46.lean): eight strict kernel-checked algebraic/combinatorial lemmas, standard axioms only. Author-level companion; independent review and external priority not assessed; no new original count.
