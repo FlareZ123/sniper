@@ -1,0 +1,7 @@
+{
+  "MixedOuterPairs61.root_checks": "(decide (50*98*6^24*MixedOuterPairs61.den < MixedOuterPairs61.fine[0]!) &&\n (List.range 24).all (fun j => decide (100*98*MixedOuterPairs61.den*MixedOuterPairs61.coarse[j+1]! ≤ 29*MixedOuterPairs61.fine[j]!))) = true",
+  "MixedOuterPairs61.constant_margins": "(99/98 : Rat)*(40/158)+(101/98 : Rat)^3*(40/99)^4<29/100 ∧\n 1-(99/98 : Rat)*(4/9)>11/20 ∧ (58/41 : Rat)>7/5 ∧\n (77/100 : Rat)-(29/100)*(1/50)>3/4 ∧\n 3*((1/27 : Rat)+8/125)>40/158",
+  "MixedOuterPairs61.linear_margins": "let p : Rat := (40/41)*(1-(99/98)*(4/9));\n let c : Rat := (149/49)*(6400/6399);\n p=1080/2009 ∧ (3/2 : Rat)^3/(5/2)^4=216/2500 ∧\n 3*c*(216/2500)<2*p ∧\n p*(4/9)+1/4-c*(16/125)-(29/100 : Rat)^2>1/100",
+  "MixedOuterPairs61.quadratic_margins": "(40/202 : Rat)>1/6 ∧ (5/2 : Rat)*(1+(7/6)^3)>6 ∧\n (98 : Nat)>=18 ∧ (1/4 : Rat)*(4/9)/(41/40)>1/10",
+  "MixedOuterPairs61.mass_tail": "(1+1+1/2+1/6+1/24+1/100 : Rat)<11/4 ∧\n (16384*25 : Nat)^2>7*(5929*26)^2 ∧\n (26 : Nat)^2000>=3500*25^2000*2000^4*8001^3 ∧\n (2001/2000 : Rat)^7<26/25"
+}

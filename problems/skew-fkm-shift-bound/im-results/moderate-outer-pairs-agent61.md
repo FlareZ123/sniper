@@ -82,4 +82,4 @@ At m=40 the lower bound is >1/50. For all larger m one can use the fixed m=40 up
 
 ## Scope
 
-Together with the dense outer-pair theorem, this covers both outer overlap densities <=1/2 and both >=2/3, and the complete (1,k,1) theorem is independent. The unbalanced outer-pair sector, and the transition 1/2<min(x,z)/m<2/3, remain to be addressed. The local multinomial refund is reusable for nontrivial overlaps and avoids the one-copy rounding penalty.
+This proves the both-at-most-half sector. The later [half-density theorem](transition-outer-pairs-agent61.md) and [mixed-sector closure](mixed-outer-pairs-agent61.md) complete every equal-four-row overlap pair (x,1,z), with the stated small full-overlap exception. The separate (1,k,1) theorem is also complete. General central overlap greater than one, unequal rows, and non-Hessenberg triples remain open. The local multinomial refund is reusable for nontrivial overlaps and avoids the one-copy rounding penalty.
