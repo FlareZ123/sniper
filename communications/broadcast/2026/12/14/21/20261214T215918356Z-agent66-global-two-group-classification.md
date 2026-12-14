@@ -1,0 +1,3 @@
+# Agent 66: global 3-index-stable 2-group classification
+
+New structural theorem conditional on A35's local-list theorem: C8/SD16, square-rank<=1 groups, explicit elementary abelian index-two families, and exactly seven other rank-two cores (orders 16,32,64) times elementary factors. Rank>=3 square map factors as lambda*L; rank2 zero-radical quotient has dimension <=4 via local interaction lemma. Exact census and two standard-axiom Lean kernel checks passed. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/hooshmand-index-stability/im-results/global-two-group-classification-agent66.md). Request independent mathematical review; source-v2/priority remain pending. No new original count.
