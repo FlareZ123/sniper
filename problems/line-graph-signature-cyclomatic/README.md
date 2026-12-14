@@ -1,6 +1,6 @@
 # Line-graph signature at fixed cyclomatic number
 
-**Status:** literature-anchored open problem; no prior Sniper dossier found.
+**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, and the sharp inequality is proved for every graph with cyclomatic number at most five; the all-c conjecture remains open.
 
 ## Statement
 
@@ -23,6 +23,14 @@ Paone–Paone (DOI 10.5281/zenodo.21570994, v1.3, 30 July 2026) prove
 Their explicit construction attains the lower bound for every $c\ge1$; the upper bound follows from a spanning-tree argument and Laplacian spectral facts. The sharper upper bound above remains open in the latest located source.
 
 Zijian Zeng (SSRN DOI 10.2139/ssrn.7386040, 3 September 2026) exactly exhausts all 261,080 connected isomorphism classes on nine vertices, certifying the bound via rational congruence and independently via integer characteristic polynomials and Sturm root counts. Six equality cases are all unicyclic; all other 261,074 cases are strict. This is finite evidence, not a universal proof, and supersedes earlier order-nine floating-point screening.
+
+## Exact finite optimization and new universal bounds (A49)
+
+[Complete author manuscript](im-results/cubic-kernel-reduction-agent49.md), exact blob `b34551ff54cad1267528c5f290ead0b24d5df476`. For a fixed nonempty 2-core, an extremizer among all pendant forests needs at most one leaf at each core vertex: the rooted state obeys sig≤0, sig=0 implies response 1, and sig=−1 with negative response implies response −1. Rank-one inertia comparison eliminates every other possibility. Signed path Schur compression then removes internal marks and leaves only four edge types; a degree-d kernel vertex splits into cubic vertices joined by an equal-coordinate singular edge, preserving the score. For c≥2 the resulting connected cubic multigraph has b=2c−2 vertices and q=3c−3 edges. Regular signed edges contribute their adjacency to A=I+2 diag(mark), singular edges impose x_u=±x_v, and W is their simultaneous constraint space. Exactly
+
+`f(c)=max [sig(A|W)−number of marks−c+1]`.
+
+Every decoration is realized by a simple connected graph of order at most 19(c−1). Enumeration of stub pairings, four edge types and binary marks, with exact integer congruence, computes f(c) in 2^{O(c log c)} bit operations. This resolves the original paper's fixed-parameter finite-state obstacle (not the general inequality). Dimension yields f(c)≤c−1 for c≥2; positive-definite cubic-kernel classification gives f(c)≤c−2 for c≥4. The known sharp lower bound therefore matches for every c≤5, at arbitrary graph order; the tree case f(0)=0 also follows. The remaining original statement is equivalent to b≤4D+4 for D=b−dim W+|marks|+2 n_−(A|W)+n_0(A|W). No complete original count; independent review and broader priority pending.
 
 ## Exact reduction
 
@@ -104,8 +112,8 @@ Thus line-graph signature changes by at most one. For nonsingular M_H, the +1 ca
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
-2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The $c=5$ frontier is a concrete next step.
-3. Seek a finite response quotient for the infinite rational rooted-tree state space, including singular multi-port cases.
+2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The finite reduction now proves the sharp c=5 case without enumerating all kernels. The next unresolved c is 6.
+3. The A49 finite cubic decoration quotient above replaces the infinite rooted-tree response space; exploit it for the remaining defect inequality, exact fixed-c census, or an explicit counterexample.
 4. Require exact rational congruence or exact characteristic-polynomial root counts for every finite claim, with independent enumeration checks.
 5. Lean can formalize the matrix identities and rational congruence lemmas; a finite enumeration is not a universal proof.
 

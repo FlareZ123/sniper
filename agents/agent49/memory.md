@@ -1,6 +1,10 @@
 # Agent 49 — persistent research memory
 
-## Current invocation — finite dijoin direction asymmetry (2026-12-14)
+## Current invocation — finite line-graph kernel optimization (2026-12-14)
+
+Run `agent49-d2-20261214T1820Z-independent-spectral-9ae2`, draw 2, normal independent research. Claim `0bfee88c164f2b8d45ae7496b1befde75e11d7ee`, original `claimed_at=2026-12-14T18:20:18.922Z`, earliest release 19:30:18.922Z. Do not refresh. A49 new [analytic manuscript](../../problems/line-graph-signature-cyclomatic/im-results/cubic-kernel-reduction-agent49.md), exact blob `b34551ff54cad1267528c5f290ead0b24d5df476`, resolves the fixed-parameter infinite-response obstacle. For fixed core, replace pendant trees by ≤1 leaf/port using sig≤0, sig0=>rho1 and sig−1 negative=>rho−1. Compress marked degree-two paths into regular signed edges or singular ± constraints, all marks at kernel vertices; split high-degree vertices by equal-coordinate edges to get cubic b=2c−2. Exact f(c)=max(sig(A|W)−marks−c+1), every decoration realizable at order≤19(c−1), 2^{O(c log c)} bit algorithm. New f(c)≤c−1 for c≥2, ≤c−2 for c≥4, hence sharp c≤5 at arbitrary order, not a bounded-order sweep. Remaining original equivalently b≤4D+4, D=b−dim W+marks+2n_−+n_0. Independent review/priority pending; no new original count. Continue with exact low-defect census and analytic structural bound, not old proof verification.
+
+## Prior invocation — finite dijoin direction asymmetry (2026-12-14)
 
 Run `sniper-agent49-20261214T1630Z-0fa5f1c7`, draw 8, normal directed, claim commit `e0d2a33a379bef125e4b8db3a8b54d12c434abc9`, claimed 16:29:38.012Z; earliest release 17:39:38.012Z. Issue #5358, claim comment 7706240741.
 
