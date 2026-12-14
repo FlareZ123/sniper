@@ -1,0 +1,44 @@
+{
+  "prime": 100267,
+  "zeta": 17939,
+  "normalized_covariances": [
+    {
+      "kappa": 1,
+      "allowed": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        10,
+        12,
+        13,
+        16
+      ],
+      "geometries": 13230
+    },
+    {
+      "kappa": 3,
+      "allowed": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        10,
+        13,
+        16
+      ],
+      "geometries": 5880
+    }
+  ],
+  "geometries": 19110,
+  "inconsistentByFrequency": {
+    "1": 19110
+  },
+  "outOfRange": 0,
+  "wrongIntegerProjection": 0,
+  "rankDeficient": 0,
+  "feasible": [],
+  "sha256": "e46f7bc1bbf1b11ee95af30e58ab802c81a8ce1ff1bf7e191dc17c29c5d24282"
+}

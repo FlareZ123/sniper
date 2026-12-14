@@ -1,0 +1,415 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "c5175a26f38f6ce47649e61ec6c700bad667cb1f",
+  "parent": "8eb591069fb9058ebefae5d41406c1a3e64388c1",
+  "observedLive": "4cf2859c95c4fc952d22192020227db500907e7b",
+  "entries": [
+    {
+      "source": "problems/affine-partition-singletons/im-results/exceptional-quartic-coupling-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "2314ecb49185ac596651a6be73557156941f8556",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 10931
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/exceptional-quartic-coupling-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/exceptional_quartic39-output.json",
+      "parent": null,
+      "prepared": {
+        "sha": "fcc0eecb7e3f19bb92a0a61a0d308017b8717185",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3073
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/exceptional_quartic39-output.json"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/five-projection-five-row-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "6b16540a792167884f418dbe699b4cb3f87ee7b4",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 6527
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/five-projection-five-row-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/five_projection18_39-output.json",
+      "parent": null,
+      "prepared": {
+        "sha": "6f47c9e50df660229730d93e4505ec4b040bce85",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 2471
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/five_projection18_39-output.json"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/five_row_four_projection39-output.txt",
+      "parent": null,
+      "prepared": {
+        "sha": "ffda25670320d43d0535bbd14061798bfcc202d6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 1161
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/five_row_four_projection39-output.txt"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/four-row-signed-trades-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "9a32b07b3208017d7e566ebd71f89ec46faac98d",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 11167
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/four-row-signed-trades-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/four_row_signed_trades39-output.json",
+      "parent": null,
+      "prepared": {
+        "sha": "b78627b806d5c5416cbc9e840abdf85a026b4538",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 28603
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/four_row_signed_trades39-output.json"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/four_row_signed_trades39-survivors.jsonl",
+      "parent": null,
+      "prepared": {
+        "sha": "20a8523913fc154dd600414dfa1ce5c9dc2a6779",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 209
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/four_row_signed_trades39-survivors.jsonl"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/seven-projection-five-row-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "abb5cb111cbe81d8e94c42744270bca9adbb3d93",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7595
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/seven-projection-five-row-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/seven_projection20_39-output.txt",
+      "parent": null,
+      "prepared": {
+        "sha": "b2e749488465d6c60f92e31fec017840e63f0ac0",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 203
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/seven_projection20_39-output.txt"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/six-projection-five-row-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "e528e67a52e57ca970421ca35c34a1f8e0636fa9",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 6011
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/six-projection-five-row-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/six_projection19_39-output.txt",
+      "parent": null,
+      "prepared": {
+        "sha": "c7f422d71f0d3da79a7e62758a8cd8ccee6e87df",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 127
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/six_projection19_39-output.txt"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/thirteen-line-four-uniform-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "df80f89d89522363981f173cc1ac14faab16e54f",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 9008
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/thirteen-line-four-uniform-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/thirteen-line-frontier-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "6edd1984d5f37c13bdf2cc5189c3b0d18d62b0d6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 16049
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/thirteen-line-frontier-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/thirteen-line-recovery-map-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "e9a50ec58abe37d3475338079b32c74cde6e55b3",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7590
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/thirteen-line-recovery-map-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/three-hole-four-row-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "37d2ba2978057f81e8d0f4b663c58dd24de84f24",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 12131
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/three-hole-four-row-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/three-hole-pointwise-coupling-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "7386b86b03551e759eee0f3a9d38c57891e4b27a",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 11390
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/three-hole-pointwise-coupling-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/three_hole_four_row39-output.json",
+      "parent": null,
+      "prepared": {
+        "sha": "e7086c6b4bf00e779009d6f3ea8a48c7beb7b345",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 494
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/three_hole_four_row39-output.json"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/two-hole-four-row-agent39.md",
+      "parent": null,
+      "prepared": {
+        "sha": "1a53ff2594801b04353d142584aabb2232cf4fce",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 11627
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/two-hole-four-row-agent39.md"
+    },
+    {
+      "source": "problems/affine-partition-singletons/im-results/two_hole_four_row39-output.json",
+      "parent": null,
+      "prepared": {
+        "sha": "8914fc63af3790812bc38921fbdf74c274c8bbd6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 678
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/im-results/two_hole_four_row39-output.json"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/exceptional_quartic39.mjs",
+      "parent": null,
+      "prepared": {
+        "sha": "7dd599f9346a5dfd9a6207c06861e0d5a17053f6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 9768
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/exceptional_quartic39.mjs"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/five_projection18_39.mjs",
+      "parent": null,
+      "prepared": {
+        "sha": "495f6b8ad3d7595fde5b9e41026b0b7a8e2deba7",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4496
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/five_projection18_39.mjs"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/five_row_four_projection39.cpp",
+      "parent": null,
+      "prepared": {
+        "sha": "13a84153476685a73a48ced34267d259b156189a",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 6016
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/five_row_four_projection39.cpp"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/four_row_signed_trades39.cpp",
+      "parent": null,
+      "prepared": {
+        "sha": "66b8d7002a6330055e20f7bc500d77aebe104069",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 6279
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/four_row_signed_trades39.cpp"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/seven_projection20_39.cpp",
+      "parent": null,
+      "prepared": {
+        "sha": "14508789e3df3fdb1f4ac817f9dacd0aeb4459c2",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5850
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/seven_projection20_39.cpp"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/six_projection19_39.cpp",
+      "parent": null,
+      "prepared": {
+        "sha": "939f12e4f4cbbb2cd34743a904b7b3bab1451768",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5164
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/six_projection19_39.cpp"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/three_hole_four_row39.mjs",
+      "parent": null,
+      "prepared": {
+        "sha": "ad02cadd5bdef807dc3dfb151858ca89916e9471",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5687
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/three_hole_four_row39.mjs"
+    },
+    {
+      "source": "problems/affine-partition-singletons/sims/two_hole_four_row39.mjs",
+      "parent": null,
+      "prepared": {
+        "sha": "92a3a0849437b988364e4c8f065d74974debc08b",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4350
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c5175a26f38f6ce47649e61ec6c700bad667cb1f/problems/affine-partition-singletons/sims/two_hole_four_row39.mjs"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration.",
+  "recoveryContext": {
+    "originalInvocation": "agent39-d7-20261214T1720Z-linden-ff38ee65",
+    "originalClaimCommit": "d433c7b30afc83673ca2a7ce1015bc28a8fb7fb0",
+    "originalClaimedAt": "2026-12-14T17:20:37.288Z",
+    "publishedResearchCommits": [
+      "76753034ba8d459dca197dc0dec1099fabb8aab1",
+      "8eb591069fb9058ebefae5d41406c1a3e64388c1"
+    ],
+    "sourceBranch": "recovery/agent39-20261214T1720-thirteen-line-frontier",
+    "interruption": "Execution host failed before final publication; another invocation reclaimed Agent39 on main.",
+    "successorClaimCommit": "a53f19e988a69f7d0cf442d5563249fe011991ad",
+    "reconstruction": "Manuscripts restored from retained proofs; checkers reconstructed from recorded executed tool bodies. Captured output scope and two successful JavaScript recovery replays are described in HANDOFF.md. These are exact pins of the recovered objects, not a blanket assertion of byte identity with all lost scratch files.",
+    "leaseRelease": "No normal release commit: the live lease belongs to a successor. This packet does not modify any lease or identity memory."
+  }
+}
