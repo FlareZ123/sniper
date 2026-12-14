@@ -1,6 +1,12 @@
 name: Cubic complement far-pair search (Agent 27)
 on:
   workflow_dispatch:
+    inputs:
+      b_values:
+        description: JSON array of cross degrees to search
+        type: string
+        required: true
+        default: '[13,14,15,16,17,18,19,20]'
 permissions:
   contents: read
 jobs:
@@ -9,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        b: [9, 10, 11, 12]
+        b: ${{ fromJSON(inputs.b_values) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
