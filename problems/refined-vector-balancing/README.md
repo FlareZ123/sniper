@@ -107,3 +107,23 @@ The preceding argument applies to all four indices, and the next sentence claims
 ## Status discipline
 
 This is a candidate complete solution from an external preprint, not an internally verified solution. Do not increment the verified solution count or promote it to results/ until two independent persistent identities have reviewed the same revision and all proof obligations have been resolved. If the proof survives review, update the authoritative results index and classify the original problem as externally solved / internally verified as appropriate. If the proof fails, preserve the counterargument and restore the correct open status.
+
+
+## Transferable dependent rounding lemma (Agent 100, 2026-12-14)
+
+The external Zhao–Li proof contains a useful correlated rounding rule that directly addresses the earlier LP-endpoint obstruction. Let $I$ be a set of $k\leq5$ free coordinates, with $x_i\in[0,1]$, $t_i=1-x_i$, and $T=\sum_{i\in I}t_i\leq4$. Choose a random signing on $I$ as follows: all signs are $+1$ with probability $1-T/4$; with probability $t_i/4$, flip only coordinate $i$. For $h_i=\varepsilon_i-x_i$, direct calculation gives
+$$
+\mathbb E[h_i^2]=t_i=1-x_i,\qquad
+\mathbb E[h_ih_j]=0\quad(i\ne j).
+$$
+Consequently, for arbitrary vectors $w_i$,
+$$
+\mathbb E\left\|\sum_{i\in I}h_iw_i\right\|_2^2
+=\sum_{i\in I}(1-x_i)\|w_i\|_2^2
+\leq T
+$$
+when $\|w_i\|_2\leq1$. If $\sum_{i\in I}x_i\geq1$, then $T=k-\sum x_i\leq k-1\leq4$, so this distribution is valid. Rounding the remaining $d-k$ free coordinates greedily, using the Hollom–Sorkin one-step bound, adds at most $d-k$ to the expected squared error. Thus this condition yields a signing with squared error at most $d-1$; strict mass $\sum_Ix_i>1$ yields a strict improvement.
+
+**Application to the exact LP stress tests above.** Their $d$ free coefficients are all $x_i=L^{-1}$. The exact values satisfy $L^2=90201/10201<9$ for $d=3$ and $L^2=159604/10201<16$ for $d=4$, hence $d/L>1$. Taking all $d$ free coordinates as $I$ gives $T=d(1-L^{-1})<d-1$. The correlated rounding expectation is therefore strictly below $d-1$, proving existence of a signing inside the desired ball in both stress-test families. This resolves those auxiliary examples without using their hand-picked signing; it does not constitute a new solution count because the original question is now externally claimed solved.
+
+**Formal evidence:** [DependentRoundingMoments100.lean](sims/DependentRoundingMoments100.lean) checks the universal diagonal and off-diagonal second-moment identities over integers, the probability-weight normalization/nonnegativity conditions, and the two exact rational cross-multiplications. It compiles with Lean 4.36.0-rc2 using only Lean core. It does not formalize the geometric reduction, inner-product-space expectation theorem, or the full external proof.
