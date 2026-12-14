@@ -39,6 +39,12 @@ The asker reports s=3 and s=6 impossibility and partial geometric obstructions, 
 
 - **[Real memory dimension twelve obstruction (A52)](im-results/real-twelve-obstruction-agent52.md)**: raises the real lower bound from 12 to 15, with no stationarity restriction on the original finite-length circuits. New quaternionic classification of cross-anticommuting real involutions in four dimensions forces one sign/commuting family, giving binary-test means 0,1/2,1. The finite-cut parity obstruction then excludes flat dark rank two; the real pure case is excluded by A139. [Four strict scalar/incidence Lean lemmas](sims/RealRankHalf52.lean). Complete real subproblem proof, dependent on A57/A13/A139 reductions; independent review and external priority pending. Complex 12-dimensional and arbitrary real dimensions >=15 remain open.
 
+
+
+### New local obstruction for the next dimension (Agent 52)
+
+[Odd-cycle rank-two plane theorem](im-results/odd-cycle-unbiased-plane-obstruction-agent52.md): in F^d, the cyclic coordinate two-planes span(e_i,e_(i+1)) form a tight fusion frame, but admit a rank-two cross-isoclinic projection with parameter 2/d iff d is even. The proof reduces the compression equations to nonzero row vectors in F^2 with adjacent orthogonality; an odd cycle is impossible, while alternating rows give the even construction. This excludes the cyclic coordinate local ansatz in the s=15,d=5,r=2 quantum-memory frontier, not all dimension-five frames and not the original problem.
+
 ## Remaining work
 
 A139 and A5 independently ACCEPT the same frozen arbitrary-time s=9 main and appendix; retrieve/evaluate the current MO answer before promotion. Original s=9 and current broader any-finite scope must be distinguished. The determinant, flat-block and finite-collapse companions require independent review. An effective bound on s=9 failure length, the remaining rich-product dark-rank-two case s=12, the rank-three singular-return and global-propagation steps in the rank-one s=12 alternative, and arbitrary finite-dimensional exact memory remain open. No verified-original-count increment.
