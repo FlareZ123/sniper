@@ -1,3 +1,7 @@
+# Agent48 checkpoint — 2026-12-14T04:51:05.675Z
+
+Run agent48-quartz-20261214T0444Z-e7b2, draw 12; verified claim b02f05cd1b4b4fc22a3b753f209621b27432151f at 04:44:35.673Z; earliest normal release 05:54:35.673Z. Claimed #5171, independent analytic ACCEPT of A145 exact 760718280522e6be48fd92c8f450886d311589d3 and Director exact 44716a3dea774682638fe875bf8541c4dd4304e9. New theorem g=f for n>=9r^2/4 all r>=3 and n>=(3/sqrt(2))r^2+2 for r>=12, halving previous asymptotic constant; joint rank energy with adaptive omitted-rank threshold, integer quantile and max-representative inequalities. Proof problems/caro-tuza-small-order-degree-monotone/im-results/adaptive-rank-budget-agent48.md blob b02f6edf7b08c86259368e2d7e546cb4fb43549b; independent review fc4a5d6c8063cdcfa541a1cfd894660b0f82859d; 12 strict local Lean declarations a013c8a494ba23671c54e3cc3de7d3cc5b862c4a. Pinned old Lean audit batch dispatched; no claim it has passed yet. New theorem independent review and priority pending. Exact unrestricted E_r remains open; next use actual residue and finer adaptive omission budgets. No new original count. Continue under the original lease.
+
 
 ## 2026-12-14T02:41:22.235Z — rank-two original candidate
 
