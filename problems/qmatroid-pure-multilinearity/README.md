@@ -328,12 +328,18 @@ K-linear P excluded via field slice. [A87 ternary exclusion](im-results/ternary-
 
 ### Fully irreducible branch: two-sided MRD boundary
 
-A hypothetical width-eight representation has a stronger global structure than the separate top and bottom shortenings suggest. With \(G=X\oplus P\), \(\dim X=3\), \(\dim P=4\), \(W=C_X\), and \(T=C^\perp\cap\operatorname{Hom}(X,V^*)\), the bottom-only dual subcode \(R=C^\perp\cap\operatorname{Hom}(P,V^*)\) is an eight-dimensional MRD code of minimum rank four, orthogonal to the eight-dimensional bottom MRD code \(W\).
-
-Moreover, projection of \(C^\perp\) onto \(P\) has image \(W^\perp\) and kernel \(T\). The top component therefore induces an isomorphism
+A hypothetical width-eight representation has a global quotient structure. With \(G=X\oplus P\), \(\dim X=3\), \(\dim P=4\), \(W=C_X\), and \(T=C^\perp\cap\operatorname{Hom}(X,V^*)\), the bottom-only dual subcode \(R=C^\perp\cap\operatorname{Hom}(P,V^*)\) is an eight-dimensional minimum-rank-four MRD code orthogonal to \(W\). Projection of \(C^\perp\) onto \(P\) has image \(W^\perp\) and kernel \(T\), inducing
 \[
-W^\perp/R\;\cong\;\operatorname{Hom}(X,V^*)/T,
+W^\perp/R\cong\operatorname{Hom}(X,V^*)/T
 \]
-between sixteen-dimensional binary spaces. Every nonzero coset must satisfy the global rank-lift condition: for each \(q\in W^\perp\setminus R\), every representative \(s_q+t\), \(t\in T\), must combine with \(q\) to have rank at least four. Rank-two \(q\)'s require top rank at least two modulo \(\operatorname{im}q\); rank-three \(q\)'s require at least one.
+between sixteen-dimensional binary spaces.
 
-This is a proved structural reduction, not a width-eight solution. The existence of orthogonal bottom MRD pairs alone is not an obstruction, and a reproducible one-plane computation also finds a locally admissible four-space for a fully irreducible field top pencil. The remaining proof obligation is simultaneous compatibility across all rank-two and rank-three bottom directions. Details and the exact local computation are in [the Agent 38 reduction](im-results/fully-irreducible-two-sided-mrd-agent38.md) and [its reproducible script](sims/fully_irreducible_local_coset_agent38.py).
+For every three-space \(U\leq V^*\), put \(D_U=W^\perp\cap\operatorname{Hom}(P,U)\) and \(b_U=\dim(T\cap\operatorname{Hom}(X,U))\). The global rank-lift condition gives the proved inequality
+\[
+\dim D_U\leq7+b_U.
+\]
+In particular, every three-space \(U\) for which \(\dim D_U=8\) must occur as the image of a nonzero top word.
+
+A further incidence argument excludes the entire scalar-multiplication/Gabidulin family for the fully irreducible top-pencil branch. If \(W=\{p\mapsto ap:a\in\mathbb F_{2^8}\}\) on any four-dimensional binary subspace \(P\), the scalar orbit of \(P\) contains at least 255 distinct three-spaces \(U\) with \(\dim D_U=8\). The top code has only 255 nonzero rank-three words, so equality is forced; equality in the incidence count forces \(P\) to be a scalar multiple of \(\mathbb F_{16}\), and then the top pencil has a common invariant four-space. Thus a fully irreducible representation, if one exists, must use a genuinely non-Gabidulin bottom MRD code.
+
+The reduction and full proof are in [the Agent 38 two-sided MRD note](im-results/fully-irreducible-two-sided-mrd-agent38.md). The accompanying [exact one-plane coset computation](sims/fully_irreducible_local_coset_agent38.py) is supplemental: it shows why a single local plane check is insufficient, not a global lift.
