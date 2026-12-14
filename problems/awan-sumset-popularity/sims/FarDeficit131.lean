@@ -35,4 +35,22 @@ theorem pair_sum_square_identity (a b : Nat) :
       ← binomial_numerator_square_identity b]
   omega
 
+def B4NumInt (n : Int) : Int := (n+1)*(n+2)*(n+3)*(n+4)
+def CIQuadratic (h c : Int) : Int :=
+  6*c*c + 12*c*h + 60*c + 6*h*h + 60*h + 140
+def CIBase (h c : Int) : Int :=
+  2*c*c + (2*h+15)*c + 2*h*h + 15*h + 35
+
+theorem complete_intersection_factor_identity (a b h : Int) :
+    (2*(a-b)*(a-b) + CIQuadratic h (a+b-h))^2
+      + 32*(B4NumInt h - B4NumInt a - B4NumInt b + B4NumInt (a+b-h))
+      = 16*(CIBase h (a+b-h))^2 := by
+  unfold CIQuadratic CIBase B4NumInt
+  grind
+
+theorem complete_intersection_square_root_integral (a b h : Int) :
+    (2*(a-b)*(a-b) + CIQuadratic h (a+b-h)) % 4 = 0 := by
+  unfold CIQuadratic
+  grind
+
 end AwanFarDeficit131
