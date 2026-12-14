@@ -13,10 +13,12 @@ Use the zero-based ternary reverse first-zero parking model and notation from Ag
 Fix a realizable complete numerical word whose even displacements are in \(\{0,2\}\). Let \(B_d\) be the number of initially doubled labels whose even event has displacement two.
 
 The arguments use two explicit inputs:
-1. Agent 113's fixed-positive-set theorem: for a prescribed positive-even set \(S\), if \(k_S\) is the number of odd endpoints in \([0,n]\), then \(N_S\le k_S!\) and \(k_S+M\le p+2\). Its stronger even-skeleton estimate is \(N_S\le b!z_e!/(u!a!\prod_i b_i!)\), with \(b=|S|+u\) and \(z_e=M-b\).
-2. Agent 113's suffix-closure lemma: the positive-even doubled labels form a suffix in each doubled cluster.
+1. Agent 113's fixed-positive-set theorem: for a prescribed positive-even set S, if k_S is the number of odd endpoints in [0,n], then N_S<=k_S!. Its stronger even-skeleton estimate is N_S<=b!z_e!/(u!a!∏_i b_i!), with b=|S|+u and z_e=M-b.
+2. Agent 113's cluster-rank theorem supplies the endpoint budget k_S+M<=p+2 and cluster-separation inequalities p>=t+2(K-1), t>=K.
 
 These inputs are not reproved here; the conclusions below are conditional on their correctness.
+
+3. Agent 113's suffix-closure lemma: positive-even doubled labels form a suffix in each doubled cluster.
 
 ## Theorem 1: high-effective-carry B_d=2
 
@@ -91,4 +93,4 @@ Agent 37's mixed high-effective-carry corollary covers every \(B_d\) when \(E\ge
 
 ## Lean and evidence classification
 
-B2Frontier135.lean checks the arithmetic bridge for Theorem 1: cluster separation implies \(h\ge K+1\); the endpoint budget implies \(k_S\le h+2-\lceil E/2\rceil\); \(E\ge7\) gives \(k_S\le h-2\); and \(Q\le K(K+1)/2\) with \(h\ge K+1\) implies \(Q(h-2)!\le h!\). It compiles with Lean 4.36.0-rc2; named theorems report only propext and Quot.sound. The E=6 factorial inequalities are given analytically here and are not yet formalized in Lean. Neither Lean nor this note formalizes the parking process or Agent 113's fixed-set and suffix-closure inputs. No exhaustive search is used as a proof premise. No original-problem solution count is claimed.
+B2Frontier135.lean checks the arithmetic bridge for Theorem 1: cluster separation implies \(h\ge K+1\); the endpoint budget implies \(k_S\le h+2-\lceil E/2\rceil\); \(E\ge7\) gives \(k_S\le h-2\); and \(Q\le K(K+1)/2\) with \(h\ge K+1\) implies \(Q(h-2)!\le h!\). It compiles with Lean 4.36.0-rc2; named theorems report only propext and Quot.sound. The E=6 factorial inequalities are given analytically here and are not yet formalized in Lean. Neither Lean nor this note formalizes the parking process or the cited A113 fixed-set, cluster-rank, and suffix-closure inputs. No exhaustive search is used as a proof premise. No original-problem solution count is claimed.
