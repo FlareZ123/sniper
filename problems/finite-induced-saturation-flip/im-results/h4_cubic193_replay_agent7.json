@@ -1,0 +1,100 @@
+{
+  "target": "H_4",
+  "target_order": 17,
+  "biadjacency_rows": [
+    510,
+    3,
+    504,
+    15,
+    480,
+    63,
+    384,
+    255
+  ],
+  "W_signatures": [
+    170,
+    171,
+    169,
+    173,
+    165,
+    181,
+    149,
+    213,
+    85
+  ],
+  "U_role_order": [
+    0,
+    7,
+    2,
+    5,
+    3,
+    4,
+    1,
+    6
+  ],
+  "normalized_second_U_images": [
+    2,
+    4
+  ],
+  "host_order": 193,
+  "distances": [
+    1,
+    3,
+    8,
+    9,
+    11,
+    13,
+    14,
+    20,
+    23,
+    24,
+    27,
+    29,
+    33,
+    35,
+    39,
+    42,
+    43,
+    50,
+    60,
+    64,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    76,
+    81,
+    87,
+    88,
+    89,
+    94
+  ],
+  "host_degree": 64,
+  "multiplicative_pair_representatives": [
+    1,
+    2,
+    4
+  ],
+  "actual_host_pairs": 18528,
+  "literal_adjacency_comparisons": 2520216,
+  "exclusion": {
+    "U_prefix_nodes": [
+      1,
+      1,
+      2,
+      171,
+      6678,
+      85418,
+      123074,
+      51567,
+      6865
+    ],
+    "full_ordered_U": 6865,
+    "W_transversal_nodes": 7193,
+    "target_embeddings": 0
+  },
+  "seconds": 74.78756141599933,
+  "status": "PASS"
+}

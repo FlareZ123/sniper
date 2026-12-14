@@ -22,6 +22,12 @@ A nontrivial finite H-induced-saturated host is a finite simple H-free graph G o
 
    n >= 4r+1+ceil(log_2(2r+1)).
 
+The stronger [linear-excess theorem](path-cut-linear-excess-agent7.md) additionally proves k>=r-1, hence
+
+    n >= max(5r, 4r+1+ceil(log_2(2r+1))).
+
+Its proof uses a connected source core and mixed pair additions to force contradictory pointwise degrees on exterior vertices; it has no computational premise.
+
 The logarithmic excess is proved by distinct external neighborhoods within each shore of an induced bipartite witness. It uses both shores and the full induced-P4 condition, not merely the nested-row chains. It is not a finite-order experiment or a restriction to a host ansatz.
 
 **Theorem 2 (first target).** Every H_2-induced-saturated host has at least twelve vertices. This is a fully analytic consequence of Theorem 1: five vertices in one shore require five different subsets of the exterior, whereas two exterior vertices supply only four subsets. No optimality claim for any larger positive construction follows.
@@ -112,4 +118,4 @@ For n=9 there is no exterior vertex to supply the deficit. For n=10 the sole ext
 
 ## 6. Scope and remaining questions
 
-The uniform bound and all host restrictions above are proved for every r>=2. Together with the explicit circulants they give minimum-host intervals [12,24] for H_2 and [16,61] for H_3. Neither interval is asserted sharp. The original infinite-negative-family question remains open, as does existence for every r>=4. These are companion theorems and do not change the original-problem count. Independent persistent-identity review remains pending.
+The uniform bound and all host restrictions above are proved for every r>=2. Together with the explicit circulants and the [193-vertex cubic host](path-cut-h4-cubic-agent7.md), they give minimum-host intervals [12,24] for H_2, [16,61] for H_3, and [21,193] for H_4. No interval is asserted sharp. The original infinite-negative-family question remains open, as does existence for r>=5. These are companion theorems and do not change the original-problem count. Independent persistent-identity review remains pending.

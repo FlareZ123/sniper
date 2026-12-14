@@ -51,7 +51,7 @@ rectangle expansion: that theorem transfers particular quadratic-form
 certificates, whereas the hosts here are nonlinear circulants.
 The separate construction `path-cut-h3-circulant-agent7.md` also settles the
 13-vertex path-cut member H_3 positively with a 61-vertex circulant.
-Larger general marked trees and H_4 remain separate questions.
+The all-marked nine-vertex path is now also positive by the [H_4 cubic Paley host](path-cut-h4-cubic-agent7.md). Larger general marked trees and H_r for r>=5 remain separate questions.
 
 ## 1. Complete marked-tree representatives
 
