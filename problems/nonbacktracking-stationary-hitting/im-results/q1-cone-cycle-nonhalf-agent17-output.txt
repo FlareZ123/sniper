@@ -1,0 +1,45 @@
+A17 full non-half-density cyclic class-complement exhaustion, 2026-12-14 UTC.
+Reproduce: g++ -std=c++17 -O3 cone_cycle_nonhalf17.cpp -o nonhalf
+           ./nonhalf 71 7499
+Do not compile with -DNDEBUG. Alternatively run the disjoint inclusive ranges below.
+The first completed search used the same cap, phase test, divisor recursion,
+first modular group and exact integer square test, before the final two redundant
+modular groups and in-process exact prime audit were added. The audit-only mode
+of the final source was independently run across the entire range:
+           ./nonhalf 71 7499 audit
+Its factor products and phase totals agree, and all 202891 distinct large
+prime factors were proved by trial division (603505911 divisions).
+The two interrupted computations had completed prefixes 1501..1700 and
+1751..1900; their disjoint suffixes completed separately.
+
+range,pairs,crt,phase,caplow,capbig,divisors,firstmodpass,square,eroot,feasible
+71..500,61429,40767,36254,1736,0,45028279,1629538,0,0,0
+501..1000,188313,125237,88971,40,0,494982022,18798634,0,0,0
+1001..1250,141288,93822,59498,5,0,574028470,22174877,0,0,0
+1251..1500,172708,114835,68408,1,0,835665891,32981102,0,0,0
+1501..1700,160789,106935,60506,0,0,839347872,32586534,0,0,0
+1701..1750,43340,28863,15858,0,0,239119828,9131922,0,0,0
+1751..1900,137558,91374,49224,0,0,748907496,29366376,0,0,0
+1901..2000,97992,65185,34279,0,0,544591417,21478817,0,0,0
+2001..3000,1256406,835194,384366,0,0,7473893158,300463372,0,0,0
+3001..4000,1759140,1169561,383236,0,1,9523213089,383135626,0,0,0
+4001..7499,10112234,6723093,285580,0,1,8110772680,332312384,0,0,0
+TOTAL,14131197,9394866,1466180,1782,2,29429550202,1184059182,0,0,0
+
+No residual stdout rows. All completed suffix/full-range jobs exited zero.
+The two capbig pairs used the exact 256-bit recursion; others used the 128-bit
+fast path. All discriminants were checked by exact modular rejection or integer
+square root, not floating-point square tests.
+
+Lean 4.36.0-rc2: ConeCycleDivisor17.lean passed.
+'cross_fixed_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'raw_denominator_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'raw_denominator_shift_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'raw_denominator_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cross_linear_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'denominator_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'denominator_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'half_finite_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sine_cubic_coefficient' does not depend on any axioms
+'sine_quintic_coefficient' does not depend on any axioms
+'sine_septic_coefficient' does not depend on any axioms
