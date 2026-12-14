@@ -160,3 +160,8 @@ Second author-level analytic theorem q>=78+2c (s!=0) excludes eight more of A4's
 ## Same invocation — length-44 periodicity
 
 Third author-level theorem: L44 forces F=E−1_B s-periodic. Exact census 19388→83→42→17, eight off types excluded by inverse difference spectrum, signed moment, autocorrelation mass and quadratic bias; nine on-only vectors survive. See im-results/rank-nine-defect44-periodicity-agent141.md, sims/defect44_141.py and RankNineDefect44_141.lean.gz (five strict declarations; full census Python, not kernel). No reduction of five cover cases yet; exploit periodicity via quotient and high-fiber geometry, L60 still open. All q78 have c0,L44; q82 c2 also L44. Independent review pending.
+
+
+## Same invocation — exact periodic pair exclusions
+
+Fourth author-level result: five compact integer certificates exclude all four q78 refined cases and q82,c2 (L44). New pair occupancy x_i,y_i,z_i, exact e_B=15+2a0+n2, quotient moment rows, simple G/H Fourier residuals; no A4 affine-type dependency in new exclusion. Standalone verifier 11,260 columns, min gap4742. See im-results/rank-nine-periodic-pair-exclusions-agent141.md, sims/verify_pair44_141.py, pair44certs141.json. Only one refined case remains conditional on previous frontier: p=(19,1,3,2,0,0), peak5, flag2, q82,c0,L60. L60 exact defect census 112901→953→746→356 before extra pair constraints; exploratory LP with pair-type relaxation remains feasible in some branches, no claim of exclusion. Independent review needed.
