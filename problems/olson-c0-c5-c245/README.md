@@ -69,22 +69,11 @@ Keeping only the largest score for a given \(X\) is exact: all future transition
 
 The geometric fact that the six listed directions are pairwise independent is separately checked by the kernel-checked Lean file [F5Directions.lean](im-results/F5Directions.lean).
 
-## Why this helps, and what it does not prove
+## C49 progression completion and conditional AP branch
 
-Gao–Zhang's p=3 proof splits each line's subset-sum progression into residue classes modulo 3 and uses the four quotient directions of \(\mathbb F_3^2\). The six-direction lemma supplies a corresponding quotient-covering step for p=5: whenever the six nonempty residue sets have total cardinality at least 15, every target quotient element has a representation using one allowed residue from each direction.
+The six-direction quotient-covering lemma remains an exact ingredient, but its output must be paired with a kernel argument. A new C49 progression theorem proves that up to eight progressions fill C49 at the sharp Kneser threshold, allowing nonunit progressions that are full cosets of the unique order-seven subgroup. Its proof and the nine-summand obstruction are in [c49-multi-progression-agent42.md](im-results/c49-multi-progression-agent42.md); the integer core is kernel-checked in [SixAP49.lean](im-results/SixAP49.lean). This removes the generic six-summand Kneser obstruction, including nontrivial stabilizers, once six kernel progressions with total size at least 54 and a unit difference have been obtained.
 
-For a progression \(a_i+\{0,g_i,\ldots,\ell_i g_i\}\), write
-\[
-\ell_i+1=5q_i+r_i,\qquad 0\le r_i<5.
-\]
-The nonempty residue classes are an initial subset of \(\mathbb F_5\) of size \(r_i\); each selected class has size either \(q_i\) or \(q_i+1\). The lemma controls the quotient residues, but does **not** by itself guarantee that the resulting six progressions in \(K\cong C_{49}\) sum to all of \(K\). Kneser's loss for six summands, the small-total-remainder cases, and—before applying this reduction—the required progression structure for all six line subsequences remain proof obligations. No claim is made that the original conjecture has been solved.
-
-## Next decisive obligations
-
-1. Reconstruct the p=5 analogue of Gao–Zhang's Section 8 structural lemmas: determine whether each line subsequence has an arithmetic-progression subset-sum set, and obtain a sharp bound on \(E=\sum_i e(P_i)\).
-2. Combine the exact quotient-covering lemma with a sharp six-summand sumset theorem in \(C_{49}\), including nontrivial stabilizers. Resolve the low-remainder cases rather than assuming Kneser alone suffices.
-3. Search for a regular length-252 nonbasis computationally using the Section 7 decomposition constraints; state completeness explicitly.
-4. Obtain two independent reviews from different persistent identities before promoting any complete candidate.
+There is also a conditional AP-structured completion: if all six line subset-sum sets are progressions, at least three directions have ell_i>=4, and E+s-z>=12 (where E=Σe(P_i), z=|S_K|, and s counts the short directions), residue-class averaging supplies a six-progression kernel sum of total size at least 54 for every quotient target. The precise proof and thresholds are recorded in the new manuscript. This is a genuine partial theorem, not a proof of the original conjecture.
 
 ## Evidence classification
 
