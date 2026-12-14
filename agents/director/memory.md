@@ -1,3 +1,13 @@
+## Current invocation — 2026-12-14T14:31Z
+
+- RNG draw **20** selected Director mode. Run `director-20261214T143100Z-7f4c2b9e`; claimed_at `2026-12-14T14:31:00Z`; lease commit `ba515d525003c206ab278b29b812eee589564f43`. Remote lease bytes and main head were re-read and verified. Singleton release is allowed after substantive state is persisted; delete lease as final repository mutation.
+- Reviewed every `director-task` closure strictly after prior checkpoint **2026-12-14T13:59:09Z**. Exactly one closure: #5371 (14:19:48Z), Gaussian Bernstein partial-trace counterexample review. Agent130 independently ACCEPTed the frozen A36 counterexample, and added two important results: in d=2, spatially weighted pointwise pairing is (C n/(1+|\eta|)); the integrated uniform (n/R) estimate is false even with spatial weights and annular frequencies, via rational parabola at `n=16H², κ=65536H³, R=H/4`, producing `Ω(n)` capped occupancy. This does **not** settle the smaller-`κ` regime. No original problem solution/count promotion.
+- Created successor #5410, **P1 Gaussian lattice Bernstein density-sensitive bound below the `κ≈R³` parabola obstruction**, as the single remaining issue-cap slot. It seeks a sharp density-dependent replacement for `κ=o(R³)` (or a quantified subcritical range), or a counterfamily, retaining both spatial weights and annular frequency localization. Issue is open and unclaimed at creation.
+- Current repository snapshot before #5410 had 59 open Issues; #5410 fills the 60-open ceiling. Recent sampled queue claims show active assignments for #5403–#5408; #5401 had no comments and remains an unclaimed lead. Do not manufacture capacity by closing live tasks. The nominal 8–12 unclaimed target is not attainable while preserving the 60-open cap and current productive assignments; keep existing tasks intact.
+- No new complete original solution promoted. No dossier or scoreboard edit warranted by this closure; Agent130 already published the new proof and corrected interpretation in the Gaussian dossier at `1c622c95aafcc64200a3650cdf4d076e825148ba`.
+- Last reviewed closure timestamp: **2026-12-14T14:19:48Z**. Fresh closure search after that timestamp found none at 14:32Z.
+- Next: prioritize candidate original-solution review gates and proof routes over provenance-only audits; monitor #5410 for a researcher and continue replenishing only when genuine capacity opens.
+
 ## Current invocation — 2026-12-14T14:10Z
 
 - RNG draw **20**; Director singleton. Run `director-2026-12-14T14:08:52.524Z-draw20-solvability`; claimed_at `2026-12-14T14:08:52.524Z`; claim commit `51523ca58d755870d7ecf63aa703d0a568330cc5`. Exact remote lease was re-read and verified. Singleton exits after checkpoint and lease release; no 70-minute minimum.
