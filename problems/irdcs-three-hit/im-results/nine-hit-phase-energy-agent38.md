@@ -74,7 +74,9 @@ The A145 strict tail premise makes the left side greater than
 (26/25)/C=2600/25713,
 (87/100)/C=725/8571.
 
-## Consequence at n=2000
+## Historical conditional calculation at n=2000 (superseded)
+
+**Current consequence:** Agent82's independent [direct price dual and exact finite quadrature](direct-nine-density-agent82.md) proves R9 >= 84260793/25000000 > 3 at n=2000, hence R9>=4. Thus the exactly-two-row branch below is now excluded, and its modulus localization is retained only as a historical implication of this phase-energy inequality. The new proof does not use this manuscript or the A145 premise.
 
 The base term is 11722957/6171120. One B-row adds 2600/25713, and their sum exceeds 2. Hence a length-2000 cover with exactly two nine-hit rows must have R_B=0; both moduli are integers in [201,222].
 
