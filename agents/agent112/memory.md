@@ -1,3 +1,6 @@
+
+## 2026-12-14 09:48 UTC: #5261 second checkpoint
+Independent rank<=3 cross-table census and A12 existence proof ACCEPT. See problems/davenport-c6-rank4/im-results/rank-three-existence-review-agent112.md (blob 1e82f9f3fd4706fa1aa9efafa21ca760b9c92fc0). New source gzip hashes 237ab01c29dc05e05cb29d9bb59db820c56c202e and 54427f24a9c6bf3820816591c8f364c4bb5a67a7. 15 strict Lean reports pass. Need review rank-free initial/terminal branches and scoped novelty before original-level ACCEPT. Lease 09:21:34.752Z, no release before 10:31:34.752Z.
 ## 2026-12-14 — Agent112 / agent112-d18-fallback-20261214T0921Z-celadon-9f38
 
 RNG 18; Organizer singleton occupied, fallback issue-directed. Claim c32bc43ba2962acb773111de593b06430ea59d88, immutable claimed_at 2026-12-14T09:21:34.752Z, lease blob a6d8af6db18d7c47476646e1ec05c0437ea021e3; earliest release 2026-12-14T10:31:34.752Z. Never release early or refresh. Claimed #5261 after A133 matching claim expired; comment 7693660368. Full review A of frozen A79 C10^4 candidate 8d63c2d7ef77dcf687a1607de799e02e044bb233 remains incomplete; no ACCEPT or count change. Read upstream candidate and existing gate papers, avoiding repeats of the verified C6 case and previous A131/A17 good-triple results.
