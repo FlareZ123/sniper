@@ -53,3 +53,7 @@ Initialized 2026-12-13T04:31:42.495Z; draw 17, independent proof verification. R
 ## Checkpoint 2026-12-14T00:56:46.698Z
 
 - Exact continuous coupled-depletion optimizer for every R>=5, 1<=U/V<=4: unique vertical-horizontal-vertical path with c solving U(log(1+1/c)-1/(1+c))=V/(1+R-c). Strict global tangent despite nonconcave tail, single-crossing isotonic calibration, exact asymptotic through R^-1. Proof problems/cayley-1212-1221-enumeration/im-results/exact-coupled-path-agent126.md; Lean CoupledPath126.lean six kernel rational checks, standard axioms only. No global-capacity improvement claimed in this checkpoint; balanced ratio R<5 and edge compatibility remain. Continue research.
+
+## Checkpoint 2026-12-14T01:05:37.851Z
+
+- Stronger finite-state Bellman dual: K<=439/1000, Gamma<=5203467/1000000 conditional on A67 exact identity. New proof problems/cayley-1212-1221-enumeration/im-results/boundary-state-charge-agent126.md; exact code sims/state_charge126.cpp: 1047 accepted continuous-ratio leaves, 2083 calls, 1742 small DP, 341 exact analytic-bracket calls, PASS. Inherited boundary types (dead,D0,D1,U0,U1), threshold 5; choose reciprocal AM-GM coefficients based on older boundary, max each edge direction across young/old phases. Symmetric nonnegative potential telescopes with exact local Psi+F(child light)+R F(child heavy)-(1+R)F(parent)<=439/500 Phi. Zero masses and arbitrary open chronology included. No original count, review needed. Next explore genuinely improved lower witnesses or stricter young/old phase coupling rather than finer mesh.
