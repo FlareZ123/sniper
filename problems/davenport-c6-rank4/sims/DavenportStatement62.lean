@@ -561,6 +561,110 @@ theorem crt_selected_occurrences (xs ys zs : List V10) (h : OccSplit xs ys zs) :
     (total group10 ys = group10.zero ↔ total group25 (ys.map crt) = group25.zero) := by
   exact ⟨h.map crt, by simp only [List.length_map], crt_zero_sum_iff ys⟩
 
+/-- The selected list is a standard Lean subsequence, with repetitions retained. -/
+theorem OccSplit.sublist {A : Type u} {xs ys zs : List A}
+    (h : OccSplit xs ys zs) : List.Sublist ys xs := by
+  induction h with
+  | nil => exact .slnil
+  | keep x xs ys zs h ih => exact ih.cons_cons x
+  | skip x xs ys zs h ih => exact ih.cons x
+
+/-- Every standard subsequence has an occurrence-complement partition. -/
+theorem sublist_split {A : Type u} {xs ys : List A}
+    (h : List.Sublist ys xs) : ∃ zs, OccSplit xs ys zs := by
+  induction h with
+  | slnil => exact ⟨[], .nil⟩
+  | @cons ys xs x h ih =>
+      obtain ⟨zs, hs⟩ := ih
+      exact ⟨x :: zs, .skip x xs ys zs hs⟩
+  | @cons_cons ys xs x h ih =>
+      obtain ⟨zs, hs⟩ := ih
+      exact ⟨zs, .keep x xs ys zs hs⟩
+
+theorem split_exists_iff_sublist {A : Type u} (xs ys : List A) :
+    (∃ zs, OccSplit xs ys zs) ↔ List.Sublist ys xs := by
+  constructor
+  · intro h
+    obtain ⟨zs, hs⟩ := h
+    exact hs.sublist
+  · exact sublist_split
+
+theorem zeroFree_iff_sublist {A : Type u} (M : AddModel A) (xs : List A) :
+    ZeroFree M xs ↔
+      ∀ ys, List.Sublist ys xs → total M ys = M.zero → ys = [] := by
+  constructor
+  · intro hf ys hsub hz
+    obtain ⟨zs, hs⟩ := sublist_split hsub
+    exact hf ys zs hs hz
+  · intro hf ys zs hs hz
+    exact hf ys hs.sublist hz
+
+/-- Minimality is exactly minimality among standard repeated-occurrence sublists. -/
+theorem atom_iff_sublist {A : Type u} (M : AddModel A) (xs : List A) :
+    Atom M xs ↔
+      xs ≠ [] ∧ total M xs = M.zero ∧
+      ∀ ys, List.Sublist ys xs → total M ys = M.zero → ys = [] ∨ ys = xs := by
+  constructor
+  · intro ha
+    refine ⟨ha.1, ha.2.1, ?_⟩
+    intro ys hsub hz
+    obtain ⟨zs, hs⟩ := sublist_split hsub
+    rcases ha.2.2 ys zs hs hz with hy | hnil
+    · exact Or.inl hy
+    · apply Or.inr
+      apply hsub.eq_of_length
+      have hlen := hs.length
+      simp only [hnil, List.length_nil, Nat.add_zero] at hlen
+      exact hlen.symm
+  · intro ha
+    refine ⟨ha.1, ha.2.1, ?_⟩
+    intro ys zs hs hz
+    rcases ha.2.2 ys hs.sublist hz with hy | heq
+    · exact Or.inl hy
+    · apply Or.inr
+      have hlen := hs.length
+      have heqlen := congrArg (fun l : List A => l.length) heq
+      cases zs with
+      | nil => rfl
+      | cons z zs =>
+          simp only [List.length_cons] at hlen
+          omega
+
+theorem davenportUpper_iff_sublist {A : Type u} (M : AddModel A) (n : Nat) :
+    DavenportUpper M n ↔
+      ∀ xs : List A, xs.length = n →
+        ∃ ys, List.Sublist ys xs ∧ ys ≠ [] ∧ total M ys = M.zero := by
+  constructor
+  · intro hu xs hlen
+    obtain ⟨ys, zs, hs, hne, hz⟩ := hu xs hlen
+    exact ⟨ys, hs.sublist, hne, hz⟩
+  · intro hu xs hlen
+    obtain ⟨ys, hsub, hne, hz⟩ := hu xs hlen
+    obtain ⟨zs, hs⟩ := sublist_split hsub
+    exact ⟨ys, zs, hs, hne, hz⟩
+
+/-- The fully expanded original statement uses only the standard List.Sublist
+notion of a subsequence and literal four-coordinate arithmetic modulo ten. -/
+theorem length37_sublist_source_bridge :
+    (∀ xs : List V10,
+      (xs ≠ [] ∧ total group10 xs = group10.zero ∧
+        ∀ ys, List.Sublist ys xs → total group10 ys = group10.zero →
+          ys = [] ∨ ys = xs) → xs.length ≠ 38) ↔
+    (∀ xs : List V10, xs.length = 37 →
+      ∃ ys, List.Sublist ys xs ∧ ys ≠ [] ∧ total group10 ys = group10.zero) := by
+  have hleft :
+      (∀ xs : List V10,
+        (xs ≠ [] ∧ total group10 xs = group10.zero ∧
+          ∀ ys, List.Sublist ys xs → total group10 ys = group10.zero →
+            ys = [] ∨ ys = xs) → xs.length ≠ 38) ↔ NoAtomLength group10 38 := by
+    constructor
+    · intro hn xs ha
+      exact hn xs ((atom_iff_sublist group10 xs).1 ha)
+    · intro hn xs ha
+      exact hn xs ((atom_iff_sublist group10 xs).2 ha)
+  exact hleft.trans (length37_source_bridge.trans (davenportUpper_iff_sublist group10 37))
+
+#print axioms length37_sublist_source_bridge
 #print axioms zeroFree_complete_atom
 #print axioms davenportUpper_iff_noAtomNext
 #print axioms length37_zeroFree_completion
