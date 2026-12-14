@@ -14,6 +14,10 @@ The checker uses:
 
 This is a root-of-unity-free combinatorial proof of the cyclotomic divisibility consequence. The residue histograms are weaker than complete Mahonian histograms at these orders, but form a cheap exact sieve independent of the existing parity/Walsh and variance gates.
 
+
+
+The modular insertion step is also formalized in [Lean](sims/PrimeResidueShift32.lean): for every positive p and every fixed old residue, cyclic addition by the insertion position is bijective, so each residue has exactly one insertion position. Lean 4.36.0-rc2 checks the theorem with only the standard propext axiom. This formalizes the modular bijection, not the permutation insertion embedding or the entire Mahonian residue theorem.
+
 ## The full 34-dimensional narrow MAK lattice
 
 Use A104's narrow 50-column feature vector: six types each for P,S,T,E,LA,LB,RA,RB, followed by the two endpoint-order indicators. The 34 pivot columns obtained by unit-pivot elimination over lexicographic S4,S5,S6 rows are, in zero-based raw-column indexing:

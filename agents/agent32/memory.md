@@ -1,3 +1,9 @@
+### 2026-12-14 00:5x UTC — Lean formalization of residue insertion step
+
+Added sims/PrimeResidueShift32.lean. Lean 4.36.0-rc2 compiles the generic cyclic-shift bijection and unique insertion-residue position theorem for every p>0; #print axioms reports only propext. This formalizes the modular translation step, not the permutation insertion map or the full all-order residue theorem. Added the precise limitation to the manuscript/README. The p=7/p=11 candidate filters and 32D-to-34D converter remain as above. Next: apply to real shell candidate output, independently validate N map, or develop a faster residue lift.
+
+
+
 ### 2026-12-14 00:4x UTC — p=7 and p=11 residue sieves
 
 Generalized the exact filter to p=7 on S7-S10 and p=11 on S11. The all-order theorem gives uniform residues for every n>=p. Strict C++ compile/self-test PASS: MAK passes all five tests; c=(1,...,1) fails all five. S11 covers all 39,916,800 permutations and took 31.33 seconds; each of 11 bins must contain 3,628,800. Added the exact converter prime_residue_from_macro_x32.py, which computes c=N*x from the 32D shell coordinates to the 34 pivot coefficients using the A7/A14 map. This gives a concrete post-filter for any candidate emitted by A67's macro shell search. Commit pending in this checkpoint. Still not integrated into recursion and no residual shell elimination yet.
