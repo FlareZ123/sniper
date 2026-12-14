@@ -115,6 +115,24 @@ The scalar order formula gives (n=2926), hence
 
 Equivalently, the 1596 B-vertices subdivide the edges of a bipartite incidence graph between A and C, with A-degree 2 and C-degree 3; the B-vertices are paired by the 6-edge matching, and A-vertices are paired by the 4-edge matching. The original cubic graph is obtained from this subdivided incidence graph by adding those two perfect matchings. The girth-19 and diameter-11 constraints now act on this explicit structure. This is a substantial reduction of the (k=24) candidate, but it is not yet a contradiction.
 
+### Girth constraints on the incidence-plus-matchings model
+
+Let (J) be the bipartite incidence graph on A and C whose edges are the B-vertices. It is (2,3)-biregular with 1596 edges; each edge (e=AC) is subdivided by its corresponding B-vertex in (G). A cycle of length (ell) in (J) becomes a cycle of length (2ell) in (G), so
+[
+operatorname{girth}(J)ge10.
+]
+The 6-edge matching pairs the B-vertices, equivalently pairs the edges of (J). If two paired edges of (J) have line-graph distance (t), the subdivided-J path between their B-vertices has length (2t); adding the matching edge gives a cycle of length (2t+1). Hence every pair in the B-matching must have
+[
+d_{L(J)}(e,f)ge9.
+]
+Likewise, an edge of the 4-matching joins two A-vertices. If their distance in (J) is (t), the subdivided-J path has length (2t), so the matching pair must satisfy (2t+1ge19). Since A-A distances in bipartite (J) are even, they must be at least (10).
+
+There are two useful cubic macro-graphs:
+- On A, each A has one direct 4-matching edge and two length-3 A-B-B-A paths induced by the B-matching. This gives a cubic graph on 798 A-vertices with edge lengths 1 or 3, in which every cycle has total weighted length at least 19.
+- On C, each C has three length-3 C-B-B-C paths induced by the B-matching. This gives a cubic graph on 532 C-vertices with every edge length 3, hence ordinary girth at least 7.
+
+These are necessary constraints on the (k=24) candidate, not yet a contradiction. They turn the remaining problem into a concrete high-girth incidence graph with two distance-constrained matchings.
+
 ## Lean artifact
 
 `sims/TrackEdgeWeight1.lean` formalizes the transport algebra, both vertex weighted-degree identities, the conditional trie-to-edge lower bound, and the finite arithmetic for the r=9, k=24 sorted profiles and type multiplicities. The formal file isolates the exact algebraic hypotheses; the graph-theoretic transport identities, the trie-capacity estimate, and the derivation of the local profile bounds remain mathematical inputs from the cited R3 arguments.
