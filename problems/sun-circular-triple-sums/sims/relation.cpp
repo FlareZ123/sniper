@@ -14,7 +14,7 @@
 using namespace std;
 constexpr int MAXD=11;
 using I=int64_t; using V=array<I,MAXD>; using Mat=vector<V>;
-int N,D; bool odd_mode; uint64_t states=0,dead=0,cachehit=0,branches=0,covered=0,collapse=0;
+int N,D; int odd_mode; uint64_t states=0,dead=0,cachehit=0,branches=0,covered=0,collapse=0;
 vector<V> relations,diffs; vector<vector<int>> cycles; map<V,int> relid; unordered_set<string> done;
 int lead(const V& v){for(int i=0;i<D;i++)if(v[i])return i;return D;}
 I ck(__int128 x){if(x<numeric_limits<I>::min()||x>numeric_limits<I>::max()){cerr<<"INTEGER OVERFLOW\n";abort();}return I(x);}
@@ -38,8 +38,35 @@ void saturate2(Mat& M){
  }
 }
 string key(const Mat& M){string s;s.resize(M.size()*D*sizeof(I));size_t p=0;for(auto&r:M)for(int i=0;i<D;i++){I x=r[i];for(size_t k=0;k<sizeof(I);k++)s[p++]=char((uint64_t(x)>>(8*k))&255);}return s;}
-bool valid(const Mat& M){for(auto&v:diffs)if(member(M,v))return false;return true;}
-Mat child(const Mat& M,int r){Mat C=M;insert_hnf(C,relations[r]);if(odd_mode)saturate2(C);return C;}
+// Exact cyclic feasibility: project the saturated rational row span
+// injectively onto pivot coordinates, then test characters of its finite
+// containing quotient Z^r/P(L).  Every character on the torsion subgroup
+// extends to that quotient, so failure is a necessary contradiction.
+bool rational_member(const Mat& M,V v){
+ for(auto& row:M){int p=lead(row);I a=v[p],b=row[p];if(!a)continue;
+  I g=gcd(a,b);a/=g;b/=g;
+  for(int j=0;j<D;j++)v[j]=ck((__int128)b*v[j]-(__int128)a*row[j]);
+  I t=0;for(int j=0;j<D;j++)t=gcd(t,v[j]);if(t>1)for(int j=0;j<D;j++)v[j]/=t;
+ }return lead(v)==D;
+}
+I mod128(__int128 a,I m){I x=I(a%m);return x<0?x+m:x;}
+bool cyclic_feasible(const Mat& M){
+ int r=M.size();if(!r)return true;vector<int> p(r);I mod=1;
+ for(int j=0;j<r;j++){p[j]=lead(M[j]);mod=ck((__int128)mod*M[j][p[j]]);}
+ if(mod==1)return true;vector<V> torsion;
+ for(auto& d:diffs)if(rational_member(M,d))torsion.push_back(d);
+ if(torsion.empty())return true;
+ V x{};
+ auto dfs_char=[&](auto&& self,int j)->bool{
+  if(j<0){for(auto& d:torsion){__int128 sum=0;for(int t=0;t<r;t++)sum+=(__int128)d[p[t]]*x[t];if(!mod128(sum,mod))return false;}return true;}
+  __int128 sum=0;for(int t=j+1;t<r;t++)sum+=(__int128)M[j][p[t]]*x[t];
+  I rhs=mod128(-sum,mod),a=M[j][p[j]];assert(mod%a==0);if(rhs%a)return false;
+  I step=mod/a;for(I z=rhs/a;z<mod;z+=step){x[j]=z;if(self(self,j-1))return true;}return false;
+ };
+ return dfs_char(dfs_char,r-1);
+}
+bool valid(const Mat& M){for(auto&v:diffs)if(member(M,v))return false;return odd_mode!=2||cyclic_feasible(M);}
+Mat child(const Mat& M,int r){Mat C=M;insert_hnf(C,relations[r]);if(odd_mode==1)saturate2(C);return C;}
 void print(const Mat& M){cerr<<"ROWS "<<M.size()<<"\n";for(auto&r:M){for(int i=0;i<D;i++)cerr<<r[i]<<' ';cerr<<'\n';}}
 // Return true only if an actual quotient obstruction is found.
 bool dfs(const Mat& M){
@@ -78,6 +105,6 @@ int main(int argc,char**argv){N=atoi(argv[1]);D=N-1;odd_mode=atoi(argv[2]);asser
  // disjoint pair or disjoint triple relation. An empty collision cycle
  // immediately settles n=4.
  if(N==4){assert(cycles.size()==1&&cycles[0].empty());cout<<"PASS n=4\n";return 0;}
- for(int s=2;s<=3&&2*s<=N;s++){V v{};for(int i=1;i<s;i++)v[i-1]=1;for(int i=s;i<2*s;i++)v[i-1]=-1;if(v[lead(v)]<0)neg(v);auto it=relid.find(v);assert(it!=relid.end());Mat M=child({},it->second);if(dfs(M)){cout<<"FAIL n="<<N<<" odd="<<odd_mode<<"\n";return 0;}}
+ for(int s=2;s<=3&&2*s<=N;s++){V v{};for(int i=1;i<s;i++)v[i-1]=1;for(int i=s;i<2*s;i++)v[i-1]=-1;if(v[lead(v)]<0)neg(v);auto it=relid.find(v);assert(it!=relid.end());Mat M=child({},it->second);if(dfs(M)){cout<<"FAIL n="<<N<<" odd="<<odd_mode<<"\n";return 1;}}
  cout<<"PASS n="<<N<<" odd="<<odd_mode<<" states="<<states<<" dead="<<dead<<" cache="<<cachehit<<" branches="<<branches<<" collapse="<<collapse<<"\n";
 }

@@ -1,6 +1,6 @@
 ## 2026-12-14 — run cerulean-6e91, #5176
 
-New distinct problem: [Sun circular triple sums](../../problems/sun-circular-triple-sums/README.md), MO 301832 refined conjecture. Proved alternating signed common-fiber lift, hence all full finite abelian groups order >3; exact relation-lattice DFS proves no-involution groups for all subset sizes 4..8. Independent review/priority pending, full question open. Current run continuing toward even cyclic cases and stronger structural reductions. Lease claim 5a651e8ce6b852ce2e74d357dba0012030d594fa; earliest release 02:23:36.332 UTC.
+New distinct problem: [Sun circular triple sums](../../problems/sun-circular-triple-sums/README.md), MO 301832 refined conjecture. Proved alternating signed common-fiber lift, hence all full finite abelian groups order >3; exact relation-lattice DFS proves no-involution groups for all subset sizes 4..8. Independent review/priority pending, full question open. Further: exact cyclic-character search passes n=4..8 (all refined hypotheses), and analytic theorem all reflection-symmetric subsets in groups with at most one involution, all cardinalities. Continuing toward n=9 and general asymmetric subsets. Lease claim 5a651e8ce6b852ce2e74d357dba0012030d594fa; earliest release 02:23:36.332 UTC.
 
 # Agent 1 active checkpoint — 2026-12-13
 
