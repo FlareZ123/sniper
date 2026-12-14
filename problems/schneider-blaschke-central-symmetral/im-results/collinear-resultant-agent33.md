@@ -71,7 +71,31 @@ Consequences are exact:
 
 The same recurrence also has the identities \(A_2+15B_0=\tfrac94A_1^2-A_1\) and \(a_2+15b_0=\tfrac94a_1^2-a_1\); these are internal recurrence identities, not extra constraints. The new condition is the actual conjugacy \(B_0=\overline{b_0}\).
 
-Reproduce with `python SchneiderCollinearConjugacy33.py`. The script asserts the linear system, the determinant identity, the singular compatibility polynomial's degree and term count, Cramer's formulas, and both recurrence identities using exact SymPy arithmetic. This does not yet impose \(B_1=\overline{b_1}\), all higher \(A_j,C_j\) conjugacies, or the remaining finite-jet equations; neither \(\Delta\ne0\) nor the singular branch is excluded.
+Reproduce with `python SchneiderCollinearConjugacy33.py`. The script asserts the linear system, the determinant identity, the singular compatibility polynomial's degree and term count, Cramer's formulas, and both recurrence identities using exact SymPy arithmetic. This first real constraint is necessary but not sufficient. The next subsection imposes the conjugacy of the next middle coefficient; higher conjugacies and the remaining finite-jet equations are still outstanding.\(B_1=\overline{b_1}\), all higher \(A_j,C_j\) conjugacies, or the remaining finite-jet equations; neither \(\Delta\ne0\) nor the singular branch is excluded.
+
+## Second real-conjugacy constraint: two sextic equations after eliminating b0
+
+The next coefficient must satisfy \(B_1=\overline{b_1}=\overline{b_0u}\). Its exact residual
+\[
+D_1=B_1-(m-in)(p-iq)
+\]
+is also real-linear in \((m,n)\); write
+\[
+\Re D_1=\alpha_1m+\beta_1n+R_1,\qquad
+\Im D_1=\gamma_1m+\delta_1n+I_1.
+\]
+On the nonsingular branch \(\Delta\ne0\), substitute the Cramer's-rule values from the preceding subsection. Clearing the single denominator \(\Delta\) gives two exact necessary polynomials in the six real variables \((x,y,r,s,p,q)\):
+\[
+\begin{aligned}
+E_R={}&-\alpha_1\big((\alpha+2)R_0+\tau I_0\big)
++\beta_1\big(\tau R_0-\alpha I_0\big)+R_1\Delta,\\
+E_I={}&-\gamma_1\big((\alpha+2)R_0+\tau I_0\big)
++\delta_1\big(\tau R_0-\alpha I_0\big)+I_1\Delta.
+\end{aligned}
+\]
+Exact factorization checks show that \(E_R\) and \(E_I\) are irreducible over \(\mathbb Q\), of total degree 6 with 443 and 425 terms respectively, and have gcd 1. Thus the real nonsingular branch is now confined to the intersection of two explicit coprime sextic hypersurfaces in six real variables, in addition to the resultant condition \(FG=0\) and the remaining finite-jet equations.
+
+Coprimality does not imply that the two real zero sets have empty intersection. No nonexistence conclusion follows yet. The singular circle \(\Delta=0\) is not covered by this substitution and still requires its rank-one compatibility analysis. The replay script derives \(D_1\) directly from the recurrence and checks the exact degree, term counts, irreducibility, and gcd.
 
 ## Reproduction and scope
 

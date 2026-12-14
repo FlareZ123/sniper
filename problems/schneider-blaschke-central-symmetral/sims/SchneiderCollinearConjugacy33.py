@@ -41,3 +41,23 @@ print('I0 =', I0)
 print('Delta=0 compatibility =', singular_compatibility)
 print('For Delta != 0: m =', m_formula)
 print('For Delta != 0: n =', n_formula)
+
+
+# The next actual conjugacy is B1 = conjugate(b1) = conjugate(b0*u).
+D1 = sp.expand_complex(M.Bs[1].as_expr().subs(subs) - (m - sp.I*n)*(p - sp.I*q))
+Re1, Im1 = sp.Poly(sp.re(D1), m, n), sp.Poly(sp.im(D1), m, n)
+assert Re1.total_degree() <= 1 and Im1.total_degree() <= 1
+alpha1, beta1, R1 = (sp.factor(Re1.coeff_monomial(v)) for v in (m, n, 1))
+gamma1, delta1, I1 = (sp.factor(Im1.coeff_monomial(v)) for v in (m, n, 1))
+E_re = sp.factor(alpha1*(-delta*R0 - tau*I0) + beta1*(tau*R0-alpha*I0) + R1*Delta)
+E_im = sp.factor(gamma1*(-delta*R0 - tau*I0) + delta1*(tau*R0-alpha*I0) + I1*Delta)
+assert sp.total_degree(E_re) == 6 and len(sp.Poly(E_re,x,y,r,s,p,q).terms()) == 443
+assert sp.total_degree(E_im) == 6 and len(sp.Poly(E_im,x,y,r,s,p,q).terms()) == 425
+fac_re, fac_im = sp.factor_list(E_re)[1], sp.factor_list(E_im)[1]
+assert len(fac_re) == len(fac_im) == 1
+assert fac_re[0][1] == fac_im[0][1] == 1
+assert sp.gcd(E_re,E_im) == 1
+print('Exact B1-conjugacy reduction PASS (on Delta != 0)')
+print('E_re degree/terms', sp.total_degree(E_re), len(sp.Poly(E_re,x,y,r,s,p,q).terms()))
+print('E_im degree/terms', sp.total_degree(E_im), len(sp.Poly(E_im,x,y,r,s,p,q).terms()))
+print('gcd(E_re,E_im) = 1')
