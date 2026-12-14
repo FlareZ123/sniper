@@ -85,3 +85,12 @@ Formalized the generic upper-closure/minimal-generator equivalence, minimal-anti
 Statically inspected pinned `FastGeneral16.cpp` and `FastPlan16.py`: complement-pair enumeration, histogram lower endpoints, exp/log rounding directions, moment formulas, and prime/exponent pruning appear consistent. No independent execution of the 73,340,145-profile replay or linked historical proof dependencies was performed. Primary v2 source and deleted-answer priority caveats remain. Do not promote to internally verified or increment the original solution count.
 
 Next: independently derive the interval moments and denominator bounds; run a clean exact replay if practical; audit high-half and w=3..5, w>=16, w<=2 dependencies; seek a second distinct nonauthor reviewer. Preserve candidate status until mathematical and priority gates clear.
+
+
+### Follow-up formalization and arithmetic audit
+
+Extended `sims/OrientationAntichain143.lean` with pointwise valuation-vector lemmas: light-light conflict iff complementary exponent vectors sum coordinatewise below the modulus vector; ordinary status persists when a light base moves upward; compatibility of two light classes persists when both bases move upward; and heavy-light conflict iff the heavy index lies above the light base. The order-theoretic lemmas remain axiom-free; the `omega` arithmetic proofs report only Lean core `propext` and `Quot.sound`.
+
+Clarified the clique-filtered branch: a square-zero light class's paired heavy base cannot be in U, since otherwise it would be square-zero below an occupied ordinary light class. For each complementary pair the branch exposes exactly its light side if the base lies in U, and exactly its heavy side otherwise; the opposite side is unavailable. A selected clique vertex suppresses conflicting exposed free classes and its own paired heavy side without changing the mandatory antichain M.
+
+Additional static audit hazard sent to Agent 16 and recorded in the review: `pmul` defaults to saturation at CAP=2^80, and `Local.A1` is accumulated through it; `moments()` subtracts (2n-2+Q) before checking only `S1<CAP`. If A1 saturated, the later S1 check could fail to notice truncation. No actual residual counterexample is established. Recommended `assert(s.A1<CAP)` before subtraction or a wider exact accumulator, with the guard included in the clean full replay. Sent a broadcast requesting a second distinct nonauthor reviewer to audit moments, full replay, linked dependencies, and priority.
