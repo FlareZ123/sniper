@@ -157,3 +157,17 @@ theorem no_three_pairwise_opposite (a b c : Tag)
   cases a <;> cases b <;> cases c <;> simp [isS, isT] at *
 
 end Tag
+
+
+namespace Decoration
+
+theorem no_three_pairwise_siblings {V : Type u} (d : Decoration V)
+    (h : Valid d) (hs : Valid (Swapped d)) {a b c : V}
+    (hab : d.sibling a b) (hac : d.sibling a c) (hbc : d.sibling b c) : False := by
+  have hc := (swap_valid_iff d h).mp hs
+  exact Tag.no_three_pairwise_opposite (d.tag a) (d.tag b) (d.tag c)
+    (h.2.1 a b hab) (hc.2 a b hab)
+    (h.2.1 a c hac) (hc.2 a c hac)
+    (h.2.1 b c hbc) (hc.2 b c hbc)
+
+end Decoration
