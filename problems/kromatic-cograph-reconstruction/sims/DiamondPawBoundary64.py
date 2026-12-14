@@ -62,6 +62,8 @@ def main():
  for (name,a),verts in V.items():
   vs=[sp.Matrix(z) for z in verts];F=facets(vs)
   edges,tri=incidence(vs,F)
+  literal_support_corners=[coord(a,r,s,m,e) for r,s in ((0,0),(a,0),(0,B),(a,B)) for m,e in CORES[name]]
+  assert all(any(all(sp.cancel(p[k]-q[k])==0 for k in range(4)) for q in literal_support_corners) for p in vs)
   count=0
   for r,s in ((0,0),(a,0),(0,B),(a,B)):
    for m,e in CORES[name]:
