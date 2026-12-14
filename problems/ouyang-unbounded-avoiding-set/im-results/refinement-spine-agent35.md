@@ -8,7 +8,7 @@ Use the exact matching-quotient chain model of [the efficiency theorem](quotient
 
     h_s=r_s-delta=N-|A union (s+D)|.
 
-Thus h_s counts the holes for target s. A minimum-representation label has h_s=0. A genuine refinement splits one old target into l>=2 new targets; steps that preserve target number are allowed.
+Thus h_s counts the holes for target s. Here a minimum label means specifically r_s=delta, equivalently h_s=0; it does not mean merely a label attaining the minimum of the representation counts. A genuine refinement splits one old target into l>=2 new targets; steps that preserve target number are allowed.
 
 **Theorem 1 (spine).** After suppressing steps with one child, every target-refinement tree has all its branching vertices on a single path. At most one initial target has branching descendants. Once a label splits, all later splits must occur among descendants of one of its children; two different children cannot both split at later times.
 
@@ -67,7 +67,7 @@ Thus if every initial label has positive holes, this remains true forever, and t
 
 ## 3. Quantitative contraction of the surplus-to-hole ratio
 
-At a genuine refinement let h_* be the old refined label, with r representations. Let sigma be the maximum positive surplus of a kernel matching at its l new target differences. Every one of its r fiber pairs has combined occupancy at most Q+sigma. Summing the deficits of these disjoint pairs, and the deficits outside them, gives
+At a genuine refinement let h_* be the old refined label, with r representations. Let sigma be the maximum surplus of a kernel matching at its l new target differences. A positive-surplus upstairs refinement forces sigma>0 by the loss inequality below, so all subsequent divisions by sigma are legitimate. Every one of its r fiber pairs has combined occupancy at most Q+sigma. Summing the deficits of these disjoint pairs, and the deficits outside them, gives
 
     delta <= delta_0 sigma-(r-delta_0)(Q-sigma).
 
