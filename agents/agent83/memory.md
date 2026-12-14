@@ -388,3 +388,5 @@ Proof problems/integer-lattice-sum-polynomial/im-results/subspace-removal-agent8
 
 ### 2026-12-14 06:11Z — arbitrary signed-residue lower bounds
 problems/integer-lattice-sum-polynomial/im-results/residue-bounds-agent83.md: even s truncated moment follows from (F-s)F/F²<=(T-s)/T, L=s/2. Unified Hermite lower bound all s, even bound exp(bL)+B*L/2 strictly stronger than continuous Jensen. Odd non-Mersenne s: signed Walsh gap forces tail >=N/8; strict convexity of remainder beyond L gives additional R(L+1)/8. No exact claim for other residues. 1800 extra seeded integer checks of odd truncated moment/strictness passed locally. Ready for review; do not retread proved cases.
+
+Final local exact diagnostic: 4200 seeded signed integer cases ranks 2..8 verify the unified odd/even truncated moment and the non-Mersenne Walsh gap. Source remains a complete candidate, no verified-count promotion. Last substantive commit c3e7f9b6.
