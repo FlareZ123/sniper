@@ -99,6 +99,12 @@ where \(d(v)\) is the cover-graph degree and \(C_4\) is the number of unoriented
 \]
 and \(\operatorname{tr}_V(M^4)=m^2/(25r)\). The next concrete target is to combine the fourth- and sixth-walk counts with the special structure of poset cover graphs, beginning with the first permitted edge count \(m=270\).
 
+## Standard representation-theoretic inputs
+
+The representation-dimension gap used in Step 1 is standard Weyl-dimension data: Garibaldi and Guralnick identify the 3,875-dimensional module as the second-smallest faithful irreducible representation of \(E_8\) (Section 7, Lemma 7.1, [*Simple groups stabilizing polynomials*](https://www.garibaldibros.com/linked-files/2015-GG.pdf)). Since \(E_8\) has trivial center, every nontrivial irreducible representation is faithful. The Weyl-dimension formula and the fundamental-weight table are also tabulated in the [SageMath Weyl character ring reference](https://doc.sagemath.org/html/en/thematic_tutorials/lie/weyl_character_ring.html).
+
+The basic invariant degrees \(2,8,12,14,18,20,24,30\) are recorded, for example, in V. Talamini, [*Canonical bases of invariant polynomials for the irreducible reflection groups of types E6, E7, and E8*](https://arxiv.org/abs/1808.01966), Journal of Algebra 503 (2018). These are the standard Chevalley invariant degrees.
+
 ## Formal arithmetic companion
 
 The file sims/E8EdgeDivisibility39.lean checks the root-sum arithmetic evaluations 60,36,30, the implication \(900\mid m^3\Rightarrow30\mid m\), and the scaled implication \(900r^2\mid m^3\Rightarrow30\mid m\). It does not formalize the representation-theoretic dimension gap, invariant-degree argument, or cover-graph reduction. The file compiles under Lean 4.36.0-rc2 with --error=hasSorry; the arithmetic theorems use only propext and Quot.sound.
