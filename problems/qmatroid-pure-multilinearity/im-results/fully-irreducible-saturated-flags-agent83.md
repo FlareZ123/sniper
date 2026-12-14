@@ -16,7 +16,7 @@ a=\dim(W\cap\operatorname{Hom}(P,H)),\qquad \dim C_H=24+35-56+b=3+b.
 \]
 Indeed C^⊥ supported in U consists only of T_U by the dual rank condition. In particular a≤3+b and a≤4. Also the projection of W onto V/H has dimension 8−a, so D_U=W^⊥∩Hom(P*,U) has dimension 12−(8−a)=4+a. This recovers the dossier's valid two-sided inequality dim D_U≤7+b.
 
-**Saturated-fiber theorem.** A three-space has dim D_U=8 exactly when all its nonzero λ have the same K_λ. In the irreducible-bottom case the saturated three-spaces are precisely the dimension-three fibers F_K. They are pairwise disjoint off zero, there are at most floor(255/7)=36 of them, and each requires b≥1. Consequently a count of at least 255 such three-spaces is impossible in the irreducible-bottom case, regardless of scalarity or top irreducibility.
+**Saturated-fiber theorem.** A three-space has dim D_U=8 exactly when all its nonzero λ have the same K_λ. In the irreducible-bottom case the saturated three-spaces are precisely the dimension-three fibers F_K. They are pairwise disjoint off zero, there are at most floor(255/7)=36 locally (sharpened to 17 by [paired bottom kernels](saturated-pair-rankone-agent83.md)) of them, and each requires b≥1. Consequently a count of at least 255 such three-spaces is impossible in the irreducible-bottom case, regardless of scalarity or top irreducibility.
 
 ## 2. Complete scalar-product boundary
 
