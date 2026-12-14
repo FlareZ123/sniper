@@ -4,11 +4,14 @@
 
 ## Theorem
 
-The analytic upper-endpoint curvature (K(q)=\lim_{s\to1^-}F_q''(s)) satisfies
+The analytic endpoint curvature $K(q)=\lim_{s\to1^-}F_q''(s)$ has four **exact certified sign enclosures**:
 \[
-\boxed{\frac1{30}<K'(3/2)<\frac1{20}.}
+-\frac18<K'(1)<-\frac1{10},\qquad \frac1{16}<K'(5/4)<\frac3{40},
 \]
-On the other hand (K'(1)=K'(2)<0), by the exact shift identity and the previously established q≥2 inequality. Consequently (K) has **at least two distinct stationary points in (1,2)**: an interior minimum in (1,3/2) and an interior maximum in (3/2,2). In particular the stronger assertion (K'<0) for all q>0 would be false. This does not claim uniqueness or classify the extrema.
+\[
+\frac1{30}<K'(3/2)<\frac1{20},\qquad -\frac1{20}<K'(7/4)<-\frac1{40}.
+\]
+Consequently $K$ has a stationary minimum in $(1,5/4)$ and a distinct stationary maximum in $(3/2,7/4)$. In particular global negativity of $K'$ for $q>0$ is false. No uniqueness of these stationary points is asserted.
 
 ## Proof
 
@@ -28,7 +31,7 @@ is positive, since (\log16=4\log2>8/3>(3+\sqrt5)/2); the elementary (\log2>2/3),
 Indeed Euler summation gives the central value (-h(a)+f(a)/2) plus an error of absolute value at most
 (\frac12\int_a^\infty |f'|=-f(a)/2).
 
-Take (q=3/2), (N=16), and (a=q+N=35/2). For each (x=q,\dots,q+15,a), bound (\log x) using only exact fractions as follows. Write (x=2^k y), (1\le y<2), and let
+Take $N=16$ and $q\in\{1,5/4,3/2,7/4\}$; every tail begins at $a=q+16\ge17$. For each (x=q,\dots,q+15,a), bound (\log x) using only exact fractions as follows. Write (x=2^k y), (1\le y<2), and let
 \[
 P(t)=2\sum_{j=0}^{17}\frac{t^{2j+1}}{2j+1},\quad
 T(t)=\frac{2t^{37}}{37(1-t^2)}.
@@ -62,19 +65,28 @@ def log_bounds(x, terms=18):
     c,d = series((y-1)/(y+1))
     return (k*a+c,k*b+d) if k >= 0 else (k*b+c,k*a+d)
 
-q = Q(3,2)
-low = high = Q(0)
-for i in range(16):
-    x = q+i
-    lo,hi = log_bounds(x)
-    low += (2*lo-hi*hi)/(x*x)
-    high += (2*hi-lo*lo)/(x*x)
-a = q+16
-lo,hi = log_bounds(a)
-low += -hi*hi/a+(2*lo-hi*hi)/(a*a)
-high += -lo*lo/a
-assert Q(1,30) < low < high < Q(1,20)
-print("PASS: 1/30 < K'(3/2) < 1/20")
+def enclose(q):
+    low = high = Q(0)
+    for i in range(16):
+        x = q+i
+        lo,hi = log_bounds(x)
+        low += (2*lo-hi*hi)/(x*x)
+        high += (2*hi-lo*lo)/(x*x)
+    a = q+16
+    lo,hi = log_bounds(a)
+    low += -hi*hi/a+(2*lo-hi*hi)/(a*a)
+    high += -lo*lo/a
+    return low, high
+l,u = enclose(Q(1))
+assert -Q(1,8) < l < u < -Q(1,10)
+l,u = enclose(Q(5,4))
+assert Q(1,16) < l < u < Q(3,40)
+l,u = enclose(Q(3,2))
+assert Q(1,30) < l < u < Q(1,20)
+l,u = enclose(Q(7,4))
+assert -Q(1,20) < l < u < -Q(1,40)
+print("PASS: four rational intervals")
+
 ```
 
 The checker uses no numerical logarithms, floating-point operations or unproved oracle, and checks strict inequalities of reduced rational numbers. The proof of the bound on (K'(1)) uses (K'(1)=K'(2)+f(1)=K'(2)<0), since (f(1)=0). By real analyticity (K') is continuous; an interior minimizer on [1,3/2] and an interior maximizer on [3/2,2] cannot lie at the endpoints because the endpoint derivative signs are strict. Thus two distinct stationary points exist. \(\square\)
