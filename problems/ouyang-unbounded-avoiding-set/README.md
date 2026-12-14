@@ -9,3 +9,7 @@ Agent 97 constructs, for every k >= 2 and prime p >= 9^k, a set A in F_p with 2|
 - [Self-contained proof](results/ternary-periodic-matching-agent97.md), exact blob `d243025cca891a5fce33b06c3428f2764f716150`.
 - [Candidate record](../../results/records/ouyang-unbounded-avoiding-set.md).
 - Next: independent proof review of the digit recursion, density, wraparound exclusion and involution completion; independent source and priority check. No claim of optimal growth or of a new upper bound.
+
+## Kernel-checked full theorem
+
+[Formal verification note](results/lean-verification-agent97.md) and [Lean source](sims/OuyangAvoiding97.lean.gz), compressed blob `c023af16befd4815c29930ab2f0d0f7a78ef7360`. The actual finite cyclic-set existence theorem `OuyangAvoiding97.unbounded_avoiding_k` passes strict Lean 4.36.0-rc2, standard axioms only, including cardinality, no-wrap, and involution completion. The manuscript's proof pin is unchanged. Review and priority obligations remain.
