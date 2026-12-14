@@ -90,7 +90,7 @@ The earlier binary opposite-Arf construction cannot protect all required
 H_2 deletion witnesses, and H_2 has infinite Hamming dimension. Neither
 obstruction is a host-independent nonsaturation argument: this theorem
 exhibits an explicit finite host despite both. It rules out the claim that
-every H_r for r>=2 is a negative example. The next target H_3 is now also positive by a separate [61-vertex circulant](path-cut-h3-circulant-agent7.md). H_4 is positive by a [193-vertex cubic Paley graph](path-cut-h4-cubic-agent7.md). H_r for r>=5 remains unresolved, and finitely many positive exceptions cannot rule out an infinite negative subfamily.
+every H_r for r>=2 is a negative example. The next target H_3 is now also positive by a separate [61-vertex circulant](path-cut-h3-circulant-agent7.md). H_4 is positive by a [193-vertex cubic Paley graph](path-cut-h4-cubic-agent7.md). The [unbounded ternary construction](path-cut-infinite-ternary-agent7.md) now settles every H_(4+3t), t>=0. The remaining path-cut parameters r>=5 congruent to0 or2 modulo3 are unresolved; positive results for one infinite subfamily do not settle the original negative-infinitude question.
 
 ## Complete Lean certificate
 

@@ -149,4 +149,10 @@ The same exact checker and the same affine normalization prove the corresponding
 
 All three original hosts have zero complete target transversals, and all their pair toggles pass. Their explicit maps and replay counts are in [H_2 data](h2_cubic31_certificate_agent7.json), [H_3 data](h3_cubic79_certificate_agent7.json), and [H_4 data](h4_cubic193_certificate_agent7.json), with corresponding `_replay_` files. To replay all three, pass these three certificate paths in `problems/finite-induced-saturation-flip/im-results/` as positional arguments to the checker.
 
-The smaller general circulants on 24 and 61 vertices remain the best bounds proved here for H_2 and H_3. The [uniform analytic lower bound](path-cut-linear-excess-agent7.md) gives minimum-host intervals [12,24], [16,61], and [21,193] for H_2,H_3,H_4 respectively. None is claimed sharp. Existence for H_r with r>=5 remains open.
+The smaller general circulants on 24 and 61 vertices remain the best bounds proved here for H_2 and H_3. The [uniform analytic lower bound](path-cut-linear-excess-agent7.md) gives minimum-host intervals [12,24], [16,61], and [21,193] for H_2,H_3,H_4 respectively. None is claimed sharp. The [unbounded ternary construction](path-cut-infinite-ternary-agent7.md) settles every r=4+3t, t>=0. Existence for r>=5 congruent to0 or2 modulo3 remains open.
+
+## Separate geometric construction and the unbounded algebraic frontier
+
+The [ternary norm-one theorem](path-cut-h4-ternary-agent7.md) supplies a second H_4 host in standard F_3^12, of order88452. Its exclusion is analytic, using the uniform lower bound3r+1 on representation dimension, and two explicit vector tables protect the two pair orbits. It does not improve the193-vertex upper bound.
+
+The [period-three extension theorem](path-cut-ternary-period3-agent7.md) proves exact minimum diagonal-one Gram rank3r+1 for every r congruent to1 modulo3, with both determinant classes for r>=4. Its matrix-only saturation implication has an additional full-support-kernel hypothesis. The [full-ambient isotropic-connector extension](path-cut-infinite-ternary-agent7.md) removes that restriction and proves saturation for every H_(4+3t), t>=0.
