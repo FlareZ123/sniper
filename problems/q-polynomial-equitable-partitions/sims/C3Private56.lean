@@ -42,4 +42,29 @@ theorem three_odd_distinct_has_large_complement
         rcases hpr' with ⟨hpa, hprr⟩ | ⟨hpa, hprr⟩ <;> omega
 
 #print axioms odd_pair_product_le_16_eq_3_5
+
+theorem residual_private_sizes_classification
+    {a b c : Nat}
+    (ha : 1 <= a) (hb : 1 <= b) (hc : 1 <= c)
+    (hab : a <= b) (hbc : b <= c)
+    (hsum : a + b + c <= 5)
+    (hnot : ¬ (a = 1 ∧ b = 1 ∧ c = 1)) :
+    (a = 1 ∧ b = 1 ∧ c = 2) ∨
+    (a = 1 ∧ b = 1 ∧ c = 3) ∨
+    (a = 1 ∧ b = 2 ∧ c = 2) := by
+  have ha1 : a = 1 := by omega
+  subst a
+  by_cases hb1 : b = 1
+  · subst b
+    have hc23 : c = 2 ∨ c = 3 := by omega
+    rcases hc23 with hc2 | hc3
+    · exact Or.inl ⟨rfl, rfl, hc2⟩
+    · exact Or.inr (Or.inl ⟨rfl, rfl, hc3⟩)
+  · have hb2 : b = 2 := by omega
+    subst b
+    have hc2 : c = 2 := by omega
+    exact Or.inr (Or.inr ⟨rfl, rfl, hc2⟩)
+
+#print axioms odd_pair_product_le_16_eq_3_5
 #print axioms three_odd_distinct_has_large_complement
+#print axioms residual_private_sizes_classification
