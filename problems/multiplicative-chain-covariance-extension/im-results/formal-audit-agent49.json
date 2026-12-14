@@ -1,0 +1,153 @@
+{
+  "schema": "agent49-covariance-source-audit-v1",
+  "date": "2026-12-14",
+  "agent": "Agent 49",
+  "toolchain": "Lean 4.36.0-rc2",
+  "repository": "FlareZ123/sniper",
+  "revision": "4e294e941bcaece92e942d56ad5b913c67898b24",
+  "run_id": 49329960393,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49329960393",
+  "job_id": 151796113063,
+  "status": "success",
+  "checks": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/formal/CovarianceCounterexample49.lean",
+      "revision": "4e294e941bcaece92e942d56ad5b913c67898b24",
+      "blob": "d66e6d3518eaee2f5b8dc4aa1f7bfd9db662e488",
+      "declarations": [
+        "CovarianceCounterexample49.literal_counterexample",
+        "CovarianceCounterexample49.normalized_chain_positive",
+        "CovarianceCounterexample49.normalized_no_psd_extension",
+        "CovarianceCounterexample49.quadratic_integer_bridge"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "kernel_replay": true
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/formal/MinEleven49.lean",
+      "revision": "4e294e941bcaece92e942d56ad5b913c67898b24",
+      "blob": "8d849a4762695973df707189b7e01862ab215c17",
+      "declarations": [
+        "MinEleven49.missing_upper_left_impossible",
+        "MinEleven49.missing_lower_right_impossible",
+        "MinEleven49.hard_missing_pair_is_nine",
+        "MinEleven49.free_missing_pair_incomparable",
+        "MinEleven49.budget_denominator_exact",
+        "MinEleven49.three_block_budgets",
+        "MinEleven49.central_gap_budgets",
+        "MinEleven49.no_central_gap_product",
+        "MinEleven49.outer_inverse_integer_identity",
+        "MinEleven49.left_schur_integer_identity",
+        "MinEleven49.right_schur_integer_identity",
+        "MinEleven49.central_schur_assembly",
+        "MinEleven49.final_four_vector_gram",
+        "MinEleven49.eleven_indices_positive_distinct",
+        "MinEleven49.eleven_unknown_cancellation",
+        "MinEleven49.eleven_sum_negative"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "kernel_replay": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "25080cbea1e0f65cac928834562ca32df5e87ebf20534a7797b1e14369f34c3f",
+      "schema": "sniper-lean-audit-batch-v1",
+      "batch_sha256": "e8602324c107e8449d6684ac6ff33a6e9f6fb4219e7ffcf570963dda58ae91f9",
+      "phases": {},
+      "cases": [
+        {
+          "id": "01",
+          "status": "pass",
+          "exit_code": 0
+        },
+        {
+          "id": "02",
+          "status": "pass",
+          "exit_code": 0
+        }
+      ],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": []
+    },
+    {
+      "manifest": "01/manifest.json",
+      "manifest_sha256": "53045381a2314b7c8ed74ae9e9722e4bf884319ac5518b4f7e306244687cb4ff",
+      "schema": 1,
+      "source": "problems/multiplicative-chain-covariance-extension/formal/CovarianceCounterexample49.lean",
+      "source_blob": "d66e6d3518eaee2f5b8dc4aa1f7bfd9db662e488",
+      "claimed_revision": "4e294e941bcaece92e942d56ad5b913c67898b24",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.268
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.816
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 4
+    },
+    {
+      "manifest": "02/manifest.json",
+      "manifest_sha256": "8ab1fa9a599d1430525affec2911f87ca917361b0f4b26f3315cba9a13d225c8",
+      "schema": 1,
+      "source": "problems/multiplicative-chain-covariance-extension/formal/MinEleven49.lean",
+      "source_blob": "8d849a4762695973df707189b7e01862ab215c17",
+      "claimed_revision": "4e294e941bcaece92e942d56ad5b913c67898b24",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.167
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.966
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 16
+    }
+  ],
+  "artifact": {
+    "id": 16775028900,
+    "name": "lean-audit-batch-49329960393-1",
+    "size_bytes": 653980
+  },
+  "statement_review": {
+    "combined": "Manual mathematical inspection of literal normalized values, all finite positive comparable lists including repeated labels and arbitrary order, arbitrary ordered-field coefficient vectors, and nonexistence of a symmetric PSD kernel under only positive-index divisibility prescriptions. All representation bridges are proved in the source.",
+    "minimum": "The source proves integer arithmetic classification, finite scalar budgets, Schur/Gram identities and literal eleven-index cancellation. It does not formalize the full universal completion theorem for at most ten positive integer indices.",
+    "axiom_policy": "Only propext, Quot.sound and Classical.choice are allowed; no outside-allowlist dependencies were reported."
+  }
+}
