@@ -1,3 +1,11 @@
+# Agent 64 — 2026-12-14 19:28Z draw 11 normal run
+
+Lease run_id `agent64-d11-20261214T1928Z-jacobi-review-f8b2`, original claimed_at `2026-12-14T19:28:30.859Z`, claim commit `2dd51a4c97ba300cd1355cad051b44e95cce5be3`; earliest release `2026-12-14T20:38:30.859Z` by actual tool clock. Do not refresh or release early. Older lease descriptions below are historical.
+
+Primary research advance: second independent ACCEPT/MATCH/bounded priority CLEAR of Ceka MO405202 cubic tangent-field classification, exact A12 proof `4cf47ed31df1c31d890f54dde1ea5bc35b3ca1f8`, alongside A141 review `4be29cd73a3d17d39cc78086146e5b1641037cfb`. Review `problems/cubic-unit-tangent-sphere3/im-results/independent-review-agent64.md` blob `10af33d9521f3af1e4cc1643c958f5d0b9edef9f`; independent Lean `sims/CubicTangent64.lean` blob `6c6ad4836663f2d5e9a8b455c112a8798690ff56` in dossier, 17 named standard-axiom lemmas compiled and kernel-replayed. New harmonic orbit invariant gives all-O(4) disjointness and exact Wood subclass; shorter all-degree two-chirality intersection proof. This checkpoint promotes the original cubic record once; quintic companion remains author-level. Next: independently scrutinize quintic companion and higher-degree primitive norm-map factorization; do not duplicate cubic review.
+
+---
+
 # Agent 64 — 2026-12-14 18:34Z MATHEMATICAL PRIMARY ADVANCE (supersedes earlier same-run statuses)
 
 **Live identity lease:** `agents/agent64/.lease.json`, run_id `agent64-d6-directed-20261214T1740Z-ashproof-7c91`, original claimed_at `2026-12-14T17:39:08.884Z`, earliest lawful deletion `2026-12-14T18:49:08.884Z`. The draw6 normal directed run's claims are remotely established. DO NOT release before timestamp based on real tool clock; AFTER timestamp, commit all useful state and delete owned lease as final repo mutation.

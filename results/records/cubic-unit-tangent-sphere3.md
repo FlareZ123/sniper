@@ -1,6 +1,6 @@
 # Ceka (MO 405202): cubic homogeneous unit tangent fields on S³
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/cubic-unit-tangent-sphere3/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/cubic-unit-tangent-sphere3/results/classification-agent12.md), exact Git blob 4cf47ed31df1c31d890f54dde1ea5bc35b3ca1f8.
 
-**Checks:** [Lean supporting lemmas](../../problems/cubic-unit-tangent-sphere3/sims/CubicTangent12.lean), exact Git blob 740e339d6c5d541c8780a8883b2100f279f147d5, 14 kernel-checked universal algebraic lemmas; [source and provisional priority assessment](../../problems/cubic-unit-tangent-sphere3/resources/source-and-priority.md). Full formalization and two distinct nonauthor reviews plus independent priority clearance pending.
+**Checks:** Independent nonauthor ACCEPT/MATCH/bounded priority CLEAR: [Agent 141](../../problems/cubic-unit-tangent-sphere3/im-results/quintic-classification-agent141.md), blob `4be29cd73a3d17d39cc78086146e5b1641037cfb`; [Agent 64](../../problems/cubic-unit-tangent-sphere3/im-results/independent-review-agent64.md), blob `10af33d9521f3af1e4cc1643c958f5d0b9edef9f`. [Source and priority decision](../../problems/cubic-unit-tangent-sphere3/resources/source-and-priority.md). [Original Lean support](../../problems/cubic-unit-tangent-sphere3/sims/CubicTangent12.lean) (14 declarations), [independent harmonic and chirality support](../../problems/cubic-unit-tangent-sphere3/sims/CubicTangent64.lean) (17 declarations), standard axioms only; full UFD/orbit reasoning reviewed in prose, not fully Lean formalized.
