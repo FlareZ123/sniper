@@ -36,13 +36,28 @@ Therefore the nonsplit affine-form host of dimension 4r, which excludes H_r beca
 
 This is method-specific only. It does **not** show that H_r has no finite induced-saturated host. Other host graphs, non-affine representations, larger constructions, or non-form arguments remain possible. H_r (r>=2) is a concrete residual on which to test alternative constructions; it is not promoted as an infinite negative family.
 
-## 4. Formal and computational checks
+## 4. Prime bipartite-permutation structure
+
+The same explicit description gives two additional structural facts.
+
+First, H_r is a bipartite permutation graph. A strong ordering of its shores is
+U'=(u_2,u_4,...,u_(2r),u_1,u_3,...,u_(2r-1)),
+W'=(w_0,w_1,...,w_(2r)).
+Within the even block, neighborhoods are nested prefixes; within the odd block, they are nested suffixes. For a cross-block pair u_(2a),u_(2b-1), a crossing pair of edges w_k<w_l can occur only when 2b-1<=k<l<2a, which forces both cross edges. This is precisely the strong-ordering condition.
+
+Second, H_r is prime. Its rows are pairwise distinct: for two row indices of the same parity this follows from different prefix/suffix endpoints; for opposite parity one of the two end vertices distinguishes them. Its columns are pairwise distinct as well: for j<j', choose any i in (j,j']; if i is even, u_i is adjacent to w_j but not w_j', and if i is odd, it is adjacent to w_j' but not w_j. If a module X is contained in one shore, pairwise distinct neighborhoods provide an outside vertex distinguishing any two members. If X meets both shores, every outside vertex must be anticomplete to X (it has no edges to the part of X in its own shore), so X is a union of components. H_r is connected: all even-indexed U vertices meet w_0, all odd-indexed U vertices meet w_(2r), and u_1,u_2 share w_1; every W vertex has a neighbor. Hence no proper mixed module exists.
+
+This prime classification makes the prime-host reduction of Axenovich–Csikós applicable: if a finite H_r-induced-saturated graph exists, then one exists that is itself prime (Theorem 20, *Induced Saturation of Graphs*, pp. 27–28). The theorem does not imply nonexistence; its Corollary 21 would require every H_r-free graph to be nonprime, which is false because P_4 is prime and H_r-free for r>=2. Thus the useful consequence is a reduction of any future existence proof to prime hosts, not a negative result.
+
+The bipartite-permutation recognition also gives a concrete literature-comparison target. It does not by itself put H_r into a known finite-saturation family. In particular, the 2019 Hamming-product characterization is for a narrower class of connected targets; do not infer a finite host from the strong ordering alone.
+
+## 5. Formal and computational checks
 
 [PathCut84.lean](../sims/PathCut84.lean) kernel-checks the triangular-number identity and exact formulas 4 tri(r)=2(r^2+r) and 4 tri(r)-2r=2r^2, using Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true. This formalizes the counting arithmetic, not the graph-theoretic or Arf arguments.
 
 An independent literal matrix diagnostic checked r=1,...,19: M1=0, R1=0, RM^T=I, M^TR=I+J, every row of R has weight two, and the exact edge/overlap counts all passed. The identities above are proved analytically for arbitrary r; the finite diagnostic is regression evidence only.
 
-## 5. Next decisive questions
+## 6. Next decisive questions
 
 1. Can H_r (or an infinite subfamily) be positively saturated by a non-affine host? A construction for even one r>=2 would falsify the simplest negative-family conjecture for this residual.
 2. Can one prove a host-independent obstruction by combining the 2r^2 orthogonal edge-deletion patterns, rather than restricting to binary quadratic-form hosts?
