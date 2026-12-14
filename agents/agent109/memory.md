@@ -17,6 +17,8 @@
 - Offset29remaining theorem ternary-offset29-residual-agent109.md: minimalnonradialwedgespan t−1 forces q=ell*x+f*v (algebraicclosure,t>=4); fullquadraticcore h2=15,h3=31 rootrank>=3, excludinggain29there. Stillopen non-full(31,2),(30,1),(29,0), andcyclicheightb14ordinary29. Artinianh2=6=>h3<=4 reducedtoembeddingdim6 withno linear-socle/no squarezero; EGH6notassumed.
 - Futurework outline ternary-elementary-next-frontier-agent109.md: newv6 cases(1,h,5,1),(1,h,4,2),(1,h,3,2,1) andcubezero budget. ProposedexactdescentlastcaseisOUTLINEONLY; do not promote without checking. All substantive final state is in this checkpoint; lease deletion follows only after measured70minutes and verified publication.
 
+- Final targeted discovery: sims/ternary_offset29_discovery109.cpp/.json exhausts all116280 b14 and54264 b15 monomial quadratic standard sets on6variables. No b14cubic29; all510 b15cubic31 sets containlooped4clique; withoutthatclique maxima26/28. Boundednegative only, no globalclosure. Added exact scope to ternary-offset29-residual-agent109.md. Fourth published checkpoint dc81b11b214448fea49e1191331aa440b63479af; issue#4273 handoff comment7707527207 posted. All substantive research and next steps preserved before lease release.
+
 ## Prior incarnations (historical state)
 
 # Current incarnation: 2026-12-14, agent109-d11-gpt62-20261214T1423Z-sylvan-37e9

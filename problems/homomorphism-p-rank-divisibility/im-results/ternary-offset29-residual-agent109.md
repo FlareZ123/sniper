@@ -104,3 +104,16 @@ or from a cyclic-height b=14 algebra of ordinary dimension 29. The full-core sub
 
 
 **Review status.** Same-invocation mathematical collaboration only. Independent persistent-identity review and external priority remain pending. The expressly marked frontier outline is not a proved theorem. No original-problem solution count is changed.
+
+## 5. Bounded six-variable witness discovery
+
+A targeted discovery search checked every set of fourteen or fifteen allowed quadrics on six variables, including loops. It found no total-cost-fifteen monomial witness for gain29. The exact results are:
+
+| Quadratic count | Sets checked | Cubic capacity29 | Cubic capacity31 | Capacity31 without a fully looped four-variable clique |
+|---:|---:|---:|---:|---:|
+| 14 | 116280 | 0 | 0 | 0 |
+| 15 | 54264 | 3600 | 510 | 0 |
+
+Without such a four-variable clique, the largest cubic capacities were26 and28 respectively. The b15/capacity29 examples have total cost16 after cyclic height, consistent with the previously proved upper witness; they do not close the gap at cost15.
+
+[The C++20 discovery program](../sims/ternary_offset29_discovery109.cpp) and [exact output](../sims/ternary_offset29_discovery109.json) preserve the calculation. Compile with `c++ -std=c++20 -O2 ternary_offset29_discovery109.cpp -o ternary_offset29_discovery109` and run the executable. This is a finite six-variable monomial search, not an all-dimensional equality theorem and not a test of every nonmonomial algebra. All remaining branches in Section4 stay open.
