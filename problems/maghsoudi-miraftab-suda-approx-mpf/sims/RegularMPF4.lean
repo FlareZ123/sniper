@@ -1,5 +1,12 @@
 import Lean
 
+/-- A mismatch of residues modulo four forces a nonzero integer difference. -/
+theorem mod_four_mismatch_nonzero (a b : Nat) (hmod : a % 4 ≠ b % 4) :
+    (a : Int) - (b : Int) ≠ 0 := by
+  intro h
+  have hab : a = b := by exact_mod_cast (Int.sub_eq_zero.mp h)
+  omega
+
 /-- Even factor degrees force a product degree divisible by four. -/
 theorem even_regular_surplus_nonzero
     (n r s : Nat) (hn : n >= 1)
