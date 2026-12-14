@@ -174,8 +174,36 @@
   "source_sha256": "22eb9de1ac4081997b36bc4db4bef92cd3ea6a1af5a24157a6c1e41e24970095",
   "status": "PASS",
   "lean_scalar_audit": {
-    "status": "pending",
-    "source": "sims/NBCap19Agent57.lean",
+    "manifest": "manifest.json",
+    "manifest_sha256": "806d9e7af1cfdf5667f133c9c0b1273ca715346257c678338652016f7e71a6fd",
+    "schema": 1,
+    "source": "problems/nonbacktracking-stationary-hitting/sims/NBCap19Agent57.lean",
+    "source_blob": "27f2fa2ca50fe0e67acc9c4b385609ac2418e368",
+    "claimed_revision": "a299b69c59287353f436314567de9e48a08178a6",
+    "status": "audited-within-allowlist",
+    "phases": {
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.167
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.167
+      },
+      "audit": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.366
+      }
+    },
+    "cases": [],
+    "outside_allowlist_count": 0,
+    "outside_allowlist": [],
+    "declarations_count": 8,
+    "run_id": 49333824705,
+    "job_id": 151810022698,
     "scope": "Eight scalar declarations only; graph/electrical/generator proofs remain analytic and executable."
   },
   "highcut_scalar_profiles": 60,

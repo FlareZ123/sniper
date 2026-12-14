@@ -309,3 +309,7 @@ bounds handle sizes two through eight and the stated exclusion handles size nine
 
 This establishes a bounded atomic continuation beyond order nineteen, without
 asserting the electrical target on that new order.
+
+## Subsequent order-twenty closure
+
+The [complete order-twenty theorem](degree-eight-cap20-agent57.md) now establishes the electrical target using this balanced-cut reduction, complete unbalanced catalogs, and the analytic high-cut branch. The preceding section records the structural lemma used by that continuation.

@@ -58,7 +58,7 @@ python problems/nonbacktracking-stationary-hitting/sims/nb_cap19_structure_agent
 
 Only the census requires NumPy. Its floating inverse proposes a matrix; exact integral residual bounds and Fraction comparisons certify every accepted score. Run ordinary Python, without disabling assertions. The graph generation and all acceptance conditions are specified in Part II. [Census record](cap19-agent57-census.json) contains the final-source counts and strict rational margins.
 
-[Lean source](../sims/NBCap19Agent57.lean) contains eight scalar declarations: the sixty finite profiles, exact tail coefficients and three universal integer tails, the order-nineteen high-cut margins, the minimal-cap current arithmetic, and the sharp degree-four comparison. It does **not** formalize the graph enumeration, uniform-spanning-tree identities, or electrical reductions. Compilation and kernel-audit status must be read from the accompanying validation record; no successful run is assumed by this manuscript.
+[Lean source](../sims/NBCap19Agent57.lean) contains eight scalar declarations: the sixty finite profiles, exact tail coefficients and three universal integer tails, the order-nineteen high-cut margins, the minimal-cap current arithmetic, and the sharp degree-four comparison. It does **not** formalize the graph enumeration, uniform-spanning-tree identities, or electrical reductions. Compilation, kernel replay, and the named axiom audit passed for the exact source blob; see the [validation record](cap-agent57-validation.md) for the immutable revision and run. The later [order-twenty theorem](degree-eight-cap20-agent57.md) completes the next bounded order.
 
 ---
 
