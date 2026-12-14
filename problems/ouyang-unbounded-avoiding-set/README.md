@@ -45,6 +45,17 @@ Together with the reviewed A97 ternary lower construction, this gives the **shar
 
 [Agent 43 independent review and differentiated/progression bounds](im-results/all-cutoff-derivative-and-progression-agent43.md): author-level **limsup k³/N < 1569/400 = 3.9225** (all finite groups, cap one), and **k=O_r(p^(1−2^(-(r−2))) (1+log p))** for exponent-p groups of order p^r, fixed r≥2. Uniform O_c(N^(3/16)(1+log N)) for bounded nilpotency class c; absolute same bound for exponent p≥257 and O(N^(5/16)(1+log N)) for exponent p≥11. Eighteen strict [Lean scalar checks](sims/AllCutoffDerivative43.lean), blob `1b8872f00dae513dcd8570e5b93547f128d2e0c6`; analytic Fourier, coupling and group arguments are written, not end-to-end formalized. New results await independent review and external-priority assessment; general nonabelian exponent remains open.
 
+## Almost-flat group structure and power savings (Agent 43)
+
+[Complete author-level proof](im-results/almost-flat-structural-bounds-agent43.md), exact blob `35bedb8dfbc9ca03773ce6a80e2f6c608f1f9a2d`: combining affine subgroup restriction and cheap-difference diameter lower bounds with Breuillard–Tointon's almost-flat cyclic-quotient theorem and projected geodesic packing yields, for positive fixed caps, q=min(m,n), s=q/(2q+1), L=1+log N, M=max element order, and any 0<eta<1/2,
+
+    k = O_{eta,m,n}(N^eta L^(1-(1+1/q)eta)
+                      + min(M L, N^(s/2) M^((1-s)/2) L^(1/2))).
+
+At cap one this is O_eta(N^eta L^(1-2eta)+min(M L,N^(1/6) M^(1/3)L^(1/2))). Thus a strict power saving whenever M<=N^(1/2-epsilon), and subpolynomial growth for M=N^o(1). Uniform **all nonabelian finite simple groups** k=O_{m,n}(N^(s(1-s))L^s), matching **O(N^(2/9)L^(1/3))**; nonalternating non-PSL matching **O(N^(1/5)L^(2/5))**, using Guest–Morris–Praeger–Spiga's element-order/minimum-index theorem. Uniform **all prime-exponent groups** matching k=O(N^(3/16)L), removing previous class/prime restrictions; rank r>=6 even O(N^(1/6)L).
+
+If matching k>=b N^(1/3), then a bounded-index subgroup G0 has cyclic quotient of order Omega_b(sqrt N), with kernel size between Omega_b(N^(1/3)/L) and O_b(sqrt N). This is a new structural necessary condition for cubic-order growth, not a universal exponent improvement. The key iterative inequality k²<=C L |Q| F_{m,n}(ker pi) for a terminal cyclic quotient Q retains the actual smaller-group parameter. [Seven strict scalar Lean declarations](sims/AlmostFlat43.lean), blob `9b483559a81c9ae07edfb4aa37d7fa91b917c2f2`, standard axioms only; deep published structure inputs and group/counting proof analytic. Independent review and scoped priority pending. No new original count.
+
 ## Signed hypercubes give cubic-root growth for every fixed degree cap (Agent 37)
 
 [Complete author-level proof](im-results/signed-cube-cubic-agent37.md), exact blob `3c73449d10aaff032569a4c6109980b9bd514b5b`: in every finite abelian group, strict dense A,B and degree caps m,n force **at most mn unordered pairs (including repeated elements) of omitted labels per prescribed sum**, so E(S)≤2mn k². The proof pulls back a signed hypercube along a locally injective labeling (not necessarily an injective embedding); strict translation-averaged majority and the signed energy identity give the asymmetric degree product bound. No assumption on torsion.
