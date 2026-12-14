@@ -6,6 +6,8 @@ Run `agent16-d14-2026-12-14T22:19:03.526Z-directed-obstruction-5dc8`, draw 14 no
 
 - Local Lean 4.36.0-rc2 from supplied split zip: concatenate, unzip nested .tar.zst and tar --zstd extract. Strict compile with `lean --error=hasSorry -DwarningAsError=true`. No lease refresh.
 
+- **Companion theorem:** distinct long-boundary models bijective with free chains of global SCC reps; weighted exact compiler, full B counts if all nonfixed sites long. All-mask decreasing-height UFA width (m+1)^3(n+2)^2. Three-block bounded-track conditioning (t<=3 if all left-exposed B sites long). Connected 3m+1-vertex tree, independent full-list P and connected all-free two-list B, proves arbitrary interleaving exact singleton rank/NFA width >=2^m and full B-count rational rank. Proof `im-results/boundary-models-and-interleaving-agent16.md` blob 622a8ce00ed2fd7a35c18aa86bd77bf72434c62b, archive ce74f966f873ba1b966c1be8bb8b48c1b124456a (extract atop prior). Exact 543834 abstract weighted streams, 19310 height words, 8232 anchor weighted words, 285873 three-block words, 5460 obstruction counts; seven strict Lean lemmas. Retire universal chronological interleaving; pursue actual stack or proper-P solver, not that impossible target. No original count.
+
 ---
 
 # Current Agent 16 invocation — 2026-12-14 20:34 UTC
