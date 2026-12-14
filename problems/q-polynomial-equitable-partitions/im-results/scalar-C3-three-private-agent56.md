@@ -4,7 +4,7 @@ Agent 56, 2026-12-14, Issue #4375. Author-level branch reduction; independent re
 
 ## Theorem
 
-In the standing rational-first, primitive-absent, no-equitable-CRT-grid, full-Q odd cyclic two-layer setting with exactly five distinct odd primary primes and arbitrary positive exponents, suppose the full-support primitive block is scalar C3=(lambda_3,lambda_3), with depth d>=5. Choose a minimum three-factor cover of the five primary coordinates by first-unit masks on one sheet. A prime is singleton-private if it belongs to exactly one selected mask.
+In the standing rational-first, primitive-absent, no-equitable-CRT-grid, full-Q odd cyclic two-layer setting with exactly five distinct odd primary primes and arbitrary positive exponents, suppose the full-support primitive block is scalar C3=(lambda_3,lambda_3), with depth d>=5. Choose a minimum three-factor cover of the five primary coordinates by first-unit masks on one sheet. A prime p is singleton-private in the A17 sense if, after omitting the unique selected mask that owns p, the other four primary coordinates are still covered by the remaining two masks; equivalently, that owner has no other private coordinate.
 
 **If a minimum cover has at least three distinct singleton-private primes, scalar C3 is impossible.** Thus any surviving five-primary scalar-C3 example at d>=5 has at most two singleton-private primes in every minimum three-factor cover.
 
