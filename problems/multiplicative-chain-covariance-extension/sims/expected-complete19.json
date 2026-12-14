@@ -1,0 +1,8 @@
+{
+  "CovarianceCounterexample19.twoSupportCounterexample": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {F : Type u} [Lean.Grind.Field F] [LE F] [LT F]\n [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F],\n ∃ c : Nat → F,\n   (∀ q, c q = if q = 1 then 1 else if q = 4 ∨ q = 6 then 1/2 else 0) ∧\n   (∀ (n : Nat) (ns : Nat → Nat),\n      (∀ i, i < n → 0 < ns i) →\n      (∀ i, i+1 < n → ns i ∣ ns (i+1)) →\n      ∀ x : Nat → F,\n       0 ≤ CovarianceFull19.sumN n (fun i => CovarianceFull19.sumN n\n         (fun j => x i * c (max (ns i) (ns j) / min (ns i) (ns j)) * x j))) ∧\n   ¬ (∃ K : Nat → Nat → F,\n     (∀ a b, 0 < a → 0 < b → K a b = K b a) ∧\n     (∀ a b, 0 < a → 0 < b → a ∣ b → K a b = c (b/a)) ∧\n     (∀ (n : Nat) (ns : Nat → Nat) (x : Nat → F),\n       (∀ i, i < n → 0 < ns i) →\n       0 ≤ CovarianceFull19.sumN n (fun i => CovarianceFull19.sumN n\n         (fun j => x i * K (ns i) (ns j) * x j))))"
+  }
+}
