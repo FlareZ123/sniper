@@ -114,3 +114,21 @@ A possible construction is to perform the modular-return / marker operations on 
 
 The essential gap is unchanged and must not be hidden: subgroup rank and core-graph size do not imply preservation of the original per-length weighted profile. A basis change can alter both length and score. The research target is a profile-preserving path/carry transformation on the compressed core, with at most a constant number of net downward splits per special vertex or fundamental cycle. This is a concrete group-theoretic refinement of the prefix-trie charging conjecture, not a proof of the linear bound.
 
+
+## Canonical per-depth binary normal form
+
+There is a useful exact normalization before attempting to place any leaves in the common prefix tree. For each depth (k), let
+[
+  W_k=\sum_{w\in C,\,|w|=k}2^{A(w)}.
+]
+Repeatedly merge two equal powers (2^j+2^j\mapsto2^{j+1}). This is precisely the upward rank-carry formalized above. It terminates at the unique binary expansion of (W_k), with
+[
+  \operatorname{popcount}(W_k)
+  \le |\{w\in C:|w|=k\}|.
+]
+The number of carries used at depth (k) is exactly (n_k-\operatorname{popcount}(W_k)). Thus the canonical per-depth profile has at most (n_k) leaves, and across all depths at most (n).
+
+The remaining problem can now be isolated cleanly: **embed these canonical per-depth profiles into one prefix tree, and bound the number of inverse carries (downward splits) needed when the currently free stock lacks a required rank.** If the total number of such splits is (O(n)), the desired linear cardinality bound follows immediately. The exact tilt identity gives the bias drift of every such split/carry; the binomial obstruction explains why the drift alone is insufficient. The missing ingredient must constrain the split schedule using the actual tree stock and UD structure.
+
+This normalization is algorithmic and exact, but it does not yet prove that the split budget is linear. It is a sharper formulation of the outstanding proof obligation than attempting to transfer all-bias Kraft slack directly to a prefix replacement.
+
