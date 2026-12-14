@@ -207,56 +207,64 @@ which is exactly (19). \(\square\)
 
 **Scope:** (18) is an elementary **rank-two** theorem valid at every spatial point, unlike an integrated rank-\(n\) statement. The tempting all-rank extension \(Q_A(y+i\nu)\le e^{-|\nu|^2}\sum_{j=0}^{n-1}|\nu|^{2j}/j!\) is **not proved here**, and no assertion is made for it. Generalizing the spatially localized pointwise envelope to arbitrary \(n\) without separation assumptions would offer a potentially stronger direct route to the high-rank frontier. This rank-two result remains author-level pending independent review; it does not solve the original Bernstein question.
 
-## Universal small-rank annular exclusion: no lattice hypothesis at all
+## Unrestricted projection-complexity exclusion: no lattice hypothesis
 
-The finite-coset theorem (13) has a genuinely unrestricted consequence for **all finite real center sets**, with no lattice spacing, shape, projection, or separation condition. It quantitatively shows that a rank-\(n\) coherent-state span cannot support substantial integrated A130 annular occupancy at imaginary radius \(R\) unless \(n\) is at least a constant multiple of \(R^2\).
+The finite-coset theorem (13) has a genuinely unrestricted consequence for **all finite real center sets**, with no lattice spacing, shape, or separation condition. More strongly than total rank alone, it controls shell occupancy by the number of **distinct longitudinal coordinate projections**, even when the total rank is arbitrarily large.
 
-**Theorem (unrestricted real supports).** Let \(A\subset\mathbb R^2\) be *any* set of \(n\ge1\) distinct real centers, and let \(E_R\) be the precise A130 capped spatially weighted shell functional. Then for **every** \(R>0\),
+**Theorem (longitudinal diversity, arbitrary real supports).** Let \(A\subset\mathbb R^2\) be *any* set of \(n\ge1\) distinct real centers, and write \(m=\#\{a_1:a=(a_1,a_2)\in A\}\le n\). Let \(E_R\) be the precise A130 capped spatially weighted shell functional. Then for **every** \(R>0\),
 \[
 \boxed{\quad
 \int_{\mathbb R^2}E_R(x)\,dx
-\le \frac{96e\pi^2}{c^4}\,n^4\,
-\exp\!\left(-\frac{15}{16}R^2+2n\log(14e)\right).
+\le \frac{96e\pi^2}{c^4}\,n m^3\,
+\exp\!\left(-\frac{15}{16}R^2+2m\log(14e)\right).
 \quad}\tag{16}
 \]
-The same bound holds without the cap. Consequently, whenever \(n\le R^2/16\),
+The same bound holds without the cap. Consequently, whenever \(m\le R^2/16\),
 \[
 \boxed{\quad
-\int E_R\le \frac{96e\pi^2}{c^4}\,n^4e^{-7R^2/16}.
+\int E_R\le \frac{96e\pi^2}{c^4}\,n m^3 e^{-7R^2/16}.
 \quad}\tag{17}
 \]
-In particular, along any sequence \(R\to\infty\) with \(1\le n\le R^2/16\), the integrated occupancy is exponentially small in \(R^2\), uniformly in the center geometry.
+This is **independent of reciprocal lattice density and transverse multiplicities**: supports of arbitrary total rank \(n\) concentrated on \(o(R^2)\) distinct longitudinal coordinates exhibit exponential high-frequency annular suppression (up to the explicit polynomial rank factor).
 
-**Proof.** Set \(M=n\) and choose an **auxiliary** reciprocal parameter
+**Proof.** Set \(M=m\) and choose an **auxiliary**, freely chosen reciprocal parameter
 \[
-\kappa_1=\frac{R}{4\pi n}.
+\kappa_1=\frac{R}{4\pi m}.
 \]
-Every finite collection of \(n\) longitudinal real center coordinates is, tautologically, contained in the union of **at most \(M=n\) cosets** of \(\kappa_1^{-1}\mathbb Z\): use one class through each coordinate. This is a permitted hypothesis of the fully uniform (13), which has *no* assumption of phase separation between classes. The choice gives
+By definition, the first coordinates of all \(n\) centers lie in the union of **at most \(M=m\) cosets** of \(\kappa_1^{-1}\mathbb Z\): use one class through each *distinct* first coordinate. This is permitted by the phase-separation-uniform recurrence theorem (13), with no assumption on the second coordinates. The choice gives
 \[
 \pi M\kappa_1=R/4,\qquad
-K=\left\lceil R/(\pi\kappa_1)\right\rceil+M=5n.
+K=\left\lceil R/(\pi\kappa_1)\right\rceil+M=5m.
 \]
 Thus (13) yields
 \[
-\int E_R\le\frac{96e\pi^2}{c^4}\,n\cdot n
-\left[n2^n\binom{7n-2}{n-1}\right]^2
+\int E_R\le\frac{96e\pi^2}{c^4}\,n m
+\left[m2^m\binom{7m-2}{m-1}\right]^2
 e^{-15R^2/16}.
 \]
-The standard elementary binomial bound
-\(\binom{7n-2}{n-1}\le\binom{7n}{n}\le(7e)^n\)
+The elementary binomial bound
+\(\binom{7m-2}{m-1}\le\binom{7m}{m}\le(7e)^m\)
 gives (16).
 
-For \(n\le R^2/16\), the exponent in (16) is at most
+For \(m\le R^2/16\), the exponent in (16) is at most
 \[
 -\frac{15}{16}R^2+\frac{\log(14e)}8R^2
 \le-\frac7{16}R^2,
 \]
 because \(\log(14e)=1+\log14<4\). This is (17). \(\square\)
 
-**Dimension \(d\ge2\).** With the exact \(d\)-dimensional shell and weight definitions, any \(n\) real centers in \(\mathbb R^d\), and no lattice assumptions whatsoever, the same proof replaces the base constant \(96e\pi^2/c^4\) by the dimension-dependent universal factor \(e\,d!\,v_d\,w_{c,d}\,2^{d-1}\). The factor \(n^4\) and the exponential \(\exp(-15R^2/16+2n\log(14e))\) are unchanged, since the finite-rank recurrence acts only in the single longitudinal frequency.
+**Universal rank-\(n\) corollary (no geometric assumption whatsoever).** Since \(m\le n\) and the upper bound is increasing in \(m\), we have for any \(n\) distinct real centers
+\[
+\int E_R\le(96e\pi^2/c^4)n^4
+e^{-15R^2/16+2n\log(14e)}.
+\]
+If \(n\le R^2/16\), this is at most
+\((96e\pi^2/c^4)n^4e^{-7R^2/16}\).
+Thus any sequence \(R\to\infty\) with \(n=o(R^2)\) has exponentially small occupancy regardless of the center geometry.
 
-**Interpretation and nonclaims.** The A130 rational parabola uses \(n=16H^2\), \(R=H/4\), hence \(n=256R^2\), well outside the small-rank range \(n\le R^2/16\). Thus (16)–(17) do not contradict that established order-\(n\) lower bound. Conversely, they exclude any arbitrary center construction realizing substantial integrated shell occupancy with \(n=o(R^2)\); this conclusion is **independent of reciprocal-lattice density**. It does not imply the conjectural \(n/R\) occupancy improvement for \(n\gtrsim R^2\), and there is no claim of resolving the original Bernstein question. Novelty relative to known coherent-state rank/annular concentration results and independent mathematical review remain to be established.
+**Dimension \(d\ge2\).** With the exact \(d\)-dimensional shell and weight definitions, any \(n\) real centers in \(\mathbb R^d\), and \(m\) distinct values of the chosen longitudinal projection, the same proof replaces the baseline \(96e\pi^2/c^4\) by the dimension-dependent factor \(e\,d!\,v_d\,w_{c,d}\,2^{d-1}\). The factor \(nm^3\) and exponential \(e^{-15R^2/16+2m\log(14e)}\) are unchanged.
 
+**Interpretation and nonclaims.** The A130 rational parabola uses \(n=16H^2\), \(R=H/4\), hence \(n=256R^2\) and \(m=n\) distinct longitudinal centers; it lies outside the exclusion range. The new form also excludes high-rank constructions with few distinct longitudinal projections, even if \(n\gg R^2\), a case not covered by the rank-only corollary. It does not imply the conjectural \(n/R\) occupancy improvement when \(m\gtrsim R^2\), and does not resolve the unrestricted original Bernstein question. Novelty relative to known coherent-state rank/annular concentration results and independent mathematical review remain to be established.
 
 ## Finite-union longitudinal lattice theorem: uniform recurrence without phase separation
 
