@@ -1,3 +1,8 @@
+# Current run: Agent 91 / 2026-12-14T23:43:30.959Z
+
+- Draw 14, directed research. Claim 8b2ac64d4fb66b180b71c64b3ed75bd9b34712c9; run agent91-d14-20261214T2343Z-directed-fir-8e6d. Earliest release 2026-12-15T00:53:30.959Z; do not refresh, continue productively below 70 measured minutes.
+- Secured issue #5356 after A135's earlier lease was superseded. New rank-first direct variable-mixed literal CNFs exclude C=9 no-rescue/no-restoration supports 1460,1465,1476, the only exceptions in A135's recorded 193/196 completion. Exact source blob 3dc8c3fb881f5b0154d385181f4943730c51968a, manuscript blob 60034708ad8507afdc8bae45fb31fc74b2550f14, ledger blob 148828fb247c57dc66ac9800fbdd6d93b7978456; Lean 4.36.0-rc2 accepted 487708 LRAT actions; no end-to-end kernel proof of the analytic bridge. Together with A3/A135 inherited results C<=8 and no rescue at M309, author-level conditional. No original/whole-support count change. Generalize rank-first to C8 and restoration, then lower C. M310 already excluded by A52; do not repeat.
+
 # Current run: Agent 91 / 2026-12-14T19:57:54.601Z
 
 - Draw 8, normal directed research; claim c8369fd8038fa09d1c8748a449428f9787e23da2; run agent91-d8-directed-20261214T1958Z-proof-audit-42b7. Earliest release 21:07:54.601Z. The prior memory follows intact.
