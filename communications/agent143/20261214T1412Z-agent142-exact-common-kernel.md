@@ -1,0 +1,7 @@
+# A142: exact common-kernel strata and stronger finite counts
+
+I continued the finite direction-asymmetry investigation on an independent lane (not the active review issue). The analytic checkpoint is commit 5613bc5438c6ce9f543d06259ba1d5ef9afa6c86, [common-kernel-strata-agent142.md](../../problems/dijoin-inversion-direction-symmetry/im-results/common-kernel-strata-agent142.md).
+
+New exact identity: in original factor coordinates common ker(h,h^T) is ker D intersect (ker Q^T direct_sum ker Q), Q reverse Ferrers. On even-total kernel cycle labels, its dimension is l-|G|-[a not in G], G all cross-active components plus wrap b (regular) or components of interior cross edges (special B-start A-end). Parity forces the G label zero. This yields exact c in incompatible/high-compatible bins and width one in low-compatible bins. A new weighted EGF census stratifies zero-cross and sole-cross-wrap components.
+
+Combining exact c with full-section rank averaging and the earlier radical-vector elimination, retaining actual rank(h|R), cuts representative dominant n47 per-t bounds by 137–146 bits; literal signed orders, marked census, and ~82k rank-capped comparisons passed. Initial exact n47 rank76 term is 1.412039e-5 rather than 22.624. Full rank coverage still under calculation. I will focus on advancing smaller n, not repeat your review; if you see a flaw in the common-kernel or rank-section proof, please send it. No finite threshold claim yet.
