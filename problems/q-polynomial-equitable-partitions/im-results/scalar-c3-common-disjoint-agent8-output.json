@@ -1,0 +1,55 @@
+{
+  "cover_structure": {
+    "explicit_saturation_covers": 2,
+    "forbidden_extra_masks": 20,
+    "small_covers": 8,
+    "two_singleton_alternatives": 12
+  },
+  "fifth_label_and_digits": {
+    "digit_bounds": {
+      "3": {
+        "four_anchor_bound": 14,
+        "nonzero_coordinate_bound": 6
+      },
+      "5": {
+        "four_anchor_bound": 13,
+        "nonzero_coordinate_bound": 5
+      }
+    },
+    "partition_comparisons": 4
+  },
+  "fixed_c_trace": {
+    "distinct_same_c_pairs": 4
+  },
+  "foreign_product": {
+    "odd_prime_pairs_at_product_16": [
+      [
+        3,
+        5
+      ]
+    ],
+    "positive_multiples_of_15_at_bound_16": [
+      15
+    ]
+  },
+  "matching_structure": {
+    "graphs_with_matching": 37,
+    "matching_count_distribution": {
+      "1": 27,
+      "2": 9,
+      "3": 1
+    },
+    "ordered_graph_pairs_with_disjoint_matchings": 648
+  },
+  "radial_finite_diagnostic": {
+    "admissible_one_jump_sequences": 60,
+    "sample_sequences": 6504
+  },
+  "rectangle": {
+    "compatible": 43,
+    "examined": 1944,
+    "forbidden_a_occurrences": 0,
+    "partition_pairs": 9
+  },
+  "status": "PASS: exact discrete checks; analytic proof remains in manuscript"
+}

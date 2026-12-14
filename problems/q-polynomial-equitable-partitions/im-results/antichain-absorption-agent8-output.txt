@@ -1,0 +1,2 @@
+{"stage": "built", "types": 14, "antichains": 346, "cells": 345, "edge_count": 2128, "product_triples": 0, "global_trace_patterns": 8, "bytes": 14486735, "sha256": "498d3b397f8099737a192bc90eb48b4aff818265562095ffe49d81f604f1e745", "seconds": 1.419}
+{"stage": "solved", "result": "unsat", "seconds": 38.383, "total_seconds": 39.803}
