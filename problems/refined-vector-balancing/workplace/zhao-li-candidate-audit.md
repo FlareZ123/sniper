@@ -125,3 +125,25 @@ $$
 with eigenvalues $6\pm2\sqrt{1+16\rho_j^2}$. The smaller eigenvalue of $J_j$ is therefore $4-2\sqrt{1+16\rho_j^2}>-2$; the larger is at least $4$. On the orthogonal complement $J_j=2I$. Thus its four smallest eigenvalues are the smaller plane eigenvalue and three copies of $2$, giving $s_4(J_j)>4$.
 
 For $Q$, the eigenvalues are $q(1-\sqrt5)$ (three times), $q(1+\sqrt5)$ (three times), $8q-4$ once, and $4q$ on the remaining trailing coordinates. Positivity of $Q+6(1-q)I$ gives $q\leq6/(5+\sqrt5)<4/(7-\sqrt5)$; together with $q<1$, this places $8q-4$ among the four smallest eigenvalues. Hence $s_4(Q)=(11-3\sqrt5)q-4$. The correction to the final chain is exactly the positivity argument in the previous section.
+
+## Reconstruction of the key deficit inequality in Lemma 1.2
+
+At a vertex, let $F$ be the free set, $|F|\leq d$, $x=x_F$, $u=\|x\|^2$, and let $z$ be the sum of saturated columns. With $I=\varnothing$, the rounding estimate gives
+$$
+d-1<D(W)\leq |F|-\|x\|^2\leq d,
+$$
+so $|F|=d$ and $u<1$. Put $Z=(z,W_F)$, $G=Z^\mathsf TZ$, $y=(1,x)$, and $e_i=1-\|w_i\|^2\geq0$. Since $Zy=0$ and every signing of $Z$ lifts to one of the original columns, $\varepsilon^\mathsf TG\varepsilon>d-1$ for every sign vector. Thus
+$$
+M=\mathbb E[(\varepsilon^\mathsf TG\varepsilon-(d-1))\varepsilon\varepsilon^\mathsf T]
+$$
+is positive definite. The fourth-moment identity gives
+$$
+M=2(G-\operatorname{Diag}G)+(\operatorname{tr}G-(d-1))I.
+$$
+Evaluating on $y$ and using $Gy=0$ yields the exact scalar identity
+$$
+y^\mathsf TMy
+=(1-u)\left(1-\|z\|^2-\sum_i e_i\right)
+-2\sum_i e_i(u-x_i^2)>0.
+$$
+Since $u<1$ and $u-x_i^2\geq0$, this implies $\|z\|^2+\sum_i(1-\|w_i\|^2)<1$, the first inequality in Lemma 1.2. This reconstructs the step that is only implicit in the paper's short proof.
