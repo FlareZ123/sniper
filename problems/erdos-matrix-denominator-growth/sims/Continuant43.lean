@@ -41,14 +41,15 @@ theorem sharedAnchorScaled (K r S V C : Rat)
     0 < S ∧ 2 * S ≤ 1 ∧ K - r ≤ 2 * K * S := by
   have hK : 0 < K := by grind
   have hS : S ≤ (5 : Rat) / 6 := by
-    by_contra hn
-    have hSgt : (5 : Rat) / 6 < S := by grind
-    have hC' : C = S - (2 : Rat) / 3 := by
-      rw [hC]
-      exact radiusUpper S (Rat.le_of_lt hSgt)
-    have hmul : K * ((5 : Rat) / 6) < K * S :=
-      Rat.mul_lt_mul_of_pos_left hSgt hK
-    grind
+    by_cases hs : S ≤ (5 : Rat) / 6
+    · exact hs
+    · have hSgt : (5 : Rat) / 6 < S := by grind
+      have hC' : C = S - (2 : Rat) / 3 := by
+        rw [hC]
+        exact radiusUpper S (Rat.le_of_lt hSgt)
+      have hmul : K * ((5 : Rat) / 6) < K * S :=
+        Rat.mul_lt_mul_of_pos_left hSgt hK
+      grind
   have hC' : C = 1 - S := by
     rw [hC]
     exact radiusLower S hS
@@ -171,18 +172,22 @@ theorem tridiagonalTerminal (w x : Nat → Rat) (m : Nat) (hm : 0 < m)
     continuant w m * x m = (-1 : Rat) ^ (m - 1) / 3 := by
   have hfirst : w 1 * x 1 + x 2 = (1 : Rat) / 3 := by
     have h := heq 1 (by omega) (by omega)
-    simpa [hzero] using h
+    change x 0 + w 1 * x 1 + x 2 = (1 : Rat) / 3 at h
+    rw [hzero] at h
+    grind
   have hstep : ∀ i : Nat, 1 ≤ i → i < m →
       x i + w (i + 1) * x (i + 1) + x (i + 2) = 0 := by
     intro i hi him
     have h := heq (i + 1) (by omega) (by omega)
     have hone : i + 1 ≠ 1 := by omega
-    simpa [hone] using h
+    have hidx : i + 1 - 1 = i := by omega
+    rw [if_neg hone, hidx] at h
+    exact h
   have h := tridiagonalTelescoping w x m hfirst hstep (m - 1) (by omega)
   have hi : m - 1 + 1 = m := by omega
   have hj : m - 1 + 2 = m + 1 := by omega
   rw [hi, hj, hend] at h
-  simpa using h
+  grind
 
 #print axioms sharedAnchorScaled
 #print axioms sharedAnchorBounds
