@@ -191,3 +191,5 @@ Only (S\in\{0,1\}) is left without a strict adjacent-rank capacity surplus. Sinc
 
 Caution: these are **single-rank** capacity inequalities. Outputs from neighboring source ranks can compete for the same target rank (for example, a high-rank split and a low-rank merge may both land at rank (A)). Thus they do not by themselves yield a simultaneous allocation. The all-bias inequalities and the prefix-tree stock must control these cross-rank interactions as well.
 
+
+The ratio identities follow by double counting incidences of subsets: count pairs ((T,S)) with (|T|=A-1), (|S|=A), (T\subset S\subseteq[k]). Counting by (S) gives (A\binom{k}{A}); counting by (T) gives ((k-A+1)\binom{k}{A-1}). The second identity follows by counting inclusions from (A)-subsets to ((A+1))-subsets. Thus the exact capacity thresholds require no asymptotics.
