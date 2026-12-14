@@ -27,7 +27,7 @@ For M>=7, compare terms in the exact formula. All-minimal gain C(M,4). The singl
 n1 C(M-1,2)-C(M,3) + n2(M-2)-6 C(M-1,2) + n3-18(M-2)-40.
 The C(n1,2) term changes by at least C(n1,2)-n1(M-1); n1*n2 changes by at least -n2-6n1; the n12 term changes by at least n12-7(M-2). The remaining n13+n22+n23 lose at most 38+12+24. Collect n1 terms: coefficient C(M-1,2)-(M-1)-6>=0 for M>=7. Collect n2: coefficient M-3>=0; discard the other nonnegative terms. This proves
 N_(g+1)(A')-N_g(A)>=H5(M)=C(M,4)-C(M,3)-6 C(M-1,2)-25(M-2)-114.
-Its forward difference C(M,3)-C(M,2)-6(M-1)-25 is nonnegative for M>=9 (and increasing thereafter). For g>=99, M>=a-15>=35. The generic total surplus is at least
+Its forward difference C(M,3)-C(M,2)-6(M-1)-25 is nonnegative for M>=11 (and increasing thereafter). For g>=99, M>=a-15>=35. The generic total surplus is at least
 L5(g)=sum_{a=floor(g/2)+1}^{g-4} C(g-a,4) H5(a-15).
 
 ## 3. Exact classification of nongeneric low sets
