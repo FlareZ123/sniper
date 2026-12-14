@@ -108,6 +108,8 @@ theorem terminal_contradiction (t eps A : Rat)
     t * t * t + A * eps < 2 * t * t * t := by
   grind
 
+#print axioms D_lower_bound
+#print axioms D0_lower_bound
 #print axioms parityAux_nonneg
 #print axioms odd_r_ge7_DK_bound
 #print axioms odd_r5_DK_bound
