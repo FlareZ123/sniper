@@ -1,0 +1,4010 @@
+{
+  "orders": {
+    "68": {
+      "cases": 37,
+      "status": {
+        "UNSAT": 37
+      },
+      "nodes": 75583157
+    },
+    "69": {
+      "cases": 101,
+      "status": {
+        "UNSAT": 101
+      },
+      "nodes": 262535303
+    },
+    "70": {
+      "cases": 85,
+      "status": {
+        "UNSAT": 85
+      },
+      "nodes": 245440875
+    },
+    "71": {
+      "cases": 61,
+      "status": {
+        "UNSAT": 61
+      },
+      "nodes": 293414819
+    }
+  },
+  "results": [
+    {
+      "i": 250,
+      "case": [
+        "2,34",
+        "0",
+        "2",
+        "5",
+        "11",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 2681293,
+      "output": "2,34 0 2 5 11 51 result=UNSAT nodes=2681293 secs=7.67192\n"
+    },
+    {
+      "i": 251,
+      "case": [
+        "2,34",
+        "0",
+        "2",
+        "5",
+        "13",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 2259981,
+      "output": "2,34 0 2 5 13 55 result=UNSAT nodes=2259981 secs=9.38432\n"
+    },
+    {
+      "i": 252,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "22"
+      ],
+      "status": "UNSAT",
+      "nodes": 2889975,
+      "output": "68 0 1 3 8 22 result=UNSAT nodes=2889975 secs=12.6011\n"
+    },
+    {
+      "i": 253,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "23"
+      ],
+      "status": "UNSAT",
+      "nodes": 2164897,
+      "output": "68 0 1 3 8 23 result=UNSAT nodes=2164897 secs=9.6478\n"
+    },
+    {
+      "i": 254,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 1968555,
+      "output": "68 0 1 3 8 24 result=UNSAT nodes=1968555 secs=7.503\n"
+    },
+    {
+      "i": 255,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 2488047,
+      "output": "68 0 1 3 8 25 result=UNSAT nodes=2488047 secs=11.5131\n"
+    },
+    {
+      "i": 256,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 2179235,
+      "output": "68 0 1 3 8 26 result=UNSAT nodes=2179235 secs=7.37302\n"
+    },
+    {
+      "i": 257,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "46"
+      ],
+      "status": "UNSAT",
+      "nodes": 2063003,
+      "output": "68 0 1 3 8 46 result=UNSAT nodes=2063003 secs=8.44883\n"
+    },
+    {
+      "i": 258,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 2654589,
+      "output": "68 0 1 3 8 47 result=UNSAT nodes=2654589 secs=11.403\n"
+    },
+    {
+      "i": 259,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2252843,
+      "output": "68 0 1 3 8 48 result=UNSAT nodes=2252843 secs=5.90501\n"
+    },
+    {
+      "i": 260,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 2072515,
+      "output": "68 0 1 3 8 49 result=UNSAT nodes=2072515 secs=9.40761\n"
+    },
+    {
+      "i": 261,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 2955971,
+      "output": "68 0 1 3 8 50 result=UNSAT nodes=2955971 secs=13.5486\n"
+    },
+    {
+      "i": 262,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "8",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 3025793,
+      "output": "68 0 1 3 8 52 result=UNSAT nodes=3025793 secs=10.7524\n"
+    },
+    {
+      "i": 263,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "9",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 2030517,
+      "output": "68 0 1 3 9 25 result=UNSAT nodes=2030517 secs=9.22477\n"
+    },
+    {
+      "i": 264,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "9",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1986123,
+      "output": "68 0 1 3 9 47 result=UNSAT nodes=1986123 secs=7.1137\n"
+    },
+    {
+      "i": 265,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "9",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2801269,
+      "output": "68 0 1 3 9 48 result=UNSAT nodes=2801269 secs=11.5368\n"
+    },
+    {
+      "i": 266,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "9",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 2697391,
+      "output": "68 0 1 3 9 50 result=UNSAT nodes=2697391 secs=11.5856\n"
+    },
+    {
+      "i": 267,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "10",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2459231,
+      "output": "68 0 1 3 10 48 result=UNSAT nodes=2459231 secs=10.3284\n"
+    },
+    {
+      "i": 268,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "12",
+        "53"
+      ],
+      "status": "UNSAT",
+      "nodes": 2319119,
+      "output": "68 0 1 3 12 53 result=UNSAT nodes=2319119 secs=10.7468\n"
+    },
+    {
+      "i": 269,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "13",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 2072193,
+      "output": "68 0 1 3 13 52 result=UNSAT nodes=2072193 secs=7.66625\n"
+    },
+    {
+      "i": 270,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "16",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 1572303,
+      "output": "68 0 1 3 16 24 result=UNSAT nodes=1572303 secs=5.8276\n"
+    },
+    {
+      "i": 271,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "18",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 1575711,
+      "output": "68 0 1 3 18 25 result=UNSAT nodes=1575711 secs=7.14525\n"
+    },
+    {
+      "i": 272,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "18",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1200795,
+      "output": "68 0 1 3 18 47 result=UNSAT nodes=1200795 secs=4.42185\n"
+    },
+    {
+      "i": 273,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "18",
+        "59"
+      ],
+      "status": "UNSAT",
+      "nodes": 2157905,
+      "output": "68 0 1 3 18 59 result=UNSAT nodes=2157905 secs=9.00641\n"
+    },
+    {
+      "i": 274,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "21",
+        "62"
+      ],
+      "status": "UNSAT",
+      "nodes": 1891809,
+      "output": "68 0 1 3 21 62 result=UNSAT nodes=1891809 secs=7.01784\n"
+    },
+    {
+      "i": 275,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "22",
+        "62"
+      ],
+      "status": "UNSAT",
+      "nodes": 2265877,
+      "output": "68 0 1 3 22 62 result=UNSAT nodes=2265877 secs=10.4717\n"
+    },
+    {
+      "i": 276,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "24",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 984007,
+      "output": "68 0 1 3 24 31 result=UNSAT nodes=984007 secs=4.46841\n"
+    },
+    {
+      "i": 277,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "24",
+        "62"
+      ],
+      "status": "UNSAT",
+      "nodes": 1910061,
+      "output": "68 0 1 3 24 62 result=UNSAT nodes=1910061 secs=8.5024\n"
+    },
+    {
+      "i": 278,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "25",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 962001,
+      "output": "68 0 1 3 25 40 result=UNSAT nodes=962001 secs=4.55691\n"
+    },
+    {
+      "i": 279,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "39",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1411291,
+      "output": "68 0 1 3 39 47 result=UNSAT nodes=1411291 secs=5.20763\n"
+    },
+    {
+      "i": 280,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "39",
+        "58"
+      ],
+      "status": "UNSAT",
+      "nodes": 1489117,
+      "output": "68 0 1 3 39 58 result=UNSAT nodes=1489117 secs=5.39315\n"
+    },
+    {
+      "i": 281,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "40",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1604295,
+      "output": "68 0 1 3 40 47 result=UNSAT nodes=1604295 secs=7.18943\n"
+    },
+    {
+      "i": 282,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "40",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1121415,
+      "output": "68 0 1 3 40 48 result=UNSAT nodes=1121415 secs=4.03358\n"
+    },
+    {
+      "i": 283,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "42",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 1353653,
+      "output": "68 0 1 3 42 52 result=UNSAT nodes=1353653 secs=6.23866\n"
+    },
+    {
+      "i": 284,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "3",
+        "45",
+        "62"
+      ],
+      "status": "UNSAT",
+      "nodes": 3041193,
+      "output": "68 0 1 3 45 62 result=UNSAT nodes=3041193 secs=13.9533\n"
+    },
+    {
+      "i": 285,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "4",
+        "12",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 1961935,
+      "output": "68 0 1 4 12 55 result=UNSAT nodes=1961935 secs=5.36002\n"
+    },
+    {
+      "i": 286,
+      "case": [
+        "68",
+        "0",
+        "1",
+        "4",
+        "26",
+        "41"
+      ],
+      "status": "UNSAT",
+      "nodes": 1057249,
+      "output": "68 0 1 4 26 41 result=UNSAT nodes=1057249 secs=4.02639\n"
+    },
+    {
+      "i": 287,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "22"
+      ],
+      "status": "UNSAT",
+      "nodes": 4469821,
+      "output": "69 0 1 3 8 22 result=UNSAT nodes=4469821 secs=19.7416\n"
+    },
+    {
+      "i": 288,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "23"
+      ],
+      "status": "UNSAT",
+      "nodes": 3493019,
+      "output": "69 0 1 3 8 23 result=UNSAT nodes=3493019 secs=12.7735\n"
+    },
+    {
+      "i": 289,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 3268839,
+      "output": "69 0 1 3 8 24 result=UNSAT nodes=3268839 secs=14.3965\n"
+    },
+    {
+      "i": 290,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 3986833,
+      "output": "69 0 1 3 8 25 result=UNSAT nodes=3986833 secs=17.3919\n"
+    },
+    {
+      "i": 291,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 2806561,
+      "output": "69 0 1 3 8 26 result=UNSAT nodes=2806561 secs=9.74513\n"
+    },
+    {
+      "i": 292,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 2481047,
+      "output": "69 0 1 3 8 27 result=UNSAT nodes=2481047 secs=11.215\n"
+    },
+    {
+      "i": 293,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "28"
+      ],
+      "status": "UNSAT",
+      "nodes": 3101291,
+      "output": "69 0 1 3 8 28 result=UNSAT nodes=3101291 secs=13.0751\n"
+    },
+    {
+      "i": 294,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "46"
+      ],
+      "status": "UNSAT",
+      "nodes": 3107239,
+      "output": "69 0 1 3 8 46 result=UNSAT nodes=3107239 secs=8.26824\n"
+    },
+    {
+      "i": 295,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 3217763,
+      "output": "69 0 1 3 8 47 result=UNSAT nodes=3217763 secs=14.5826\n"
+    },
+    {
+      "i": 296,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 3971689,
+      "output": "69 0 1 3 8 48 result=UNSAT nodes=3971689 secs=10.8479\n"
+    },
+    {
+      "i": 297,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 3185215,
+      "output": "69 0 1 3 8 49 result=UNSAT nodes=3185215 secs=13.5018\n"
+    },
+    {
+      "i": 298,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 3440443,
+      "output": "69 0 1 3 8 50 result=UNSAT nodes=3440443 secs=12.6839\n"
+    },
+    {
+      "i": 299,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 4561151,
+      "output": "69 0 1 3 8 51 result=UNSAT nodes=4561151 secs=14.1747\n"
+    },
+    {
+      "i": 300,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "8",
+        "53"
+      ],
+      "status": "UNSAT",
+      "nodes": 4437319,
+      "output": "69 0 1 3 8 53 result=UNSAT nodes=4437319 secs=12.3462\n"
+    },
+    {
+      "i": 301,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 3030293,
+      "output": "69 0 1 3 9 24 result=UNSAT nodes=3030293 secs=10.9594\n"
+    },
+    {
+      "i": 302,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 2879427,
+      "output": "69 0 1 3 9 25 result=UNSAT nodes=2879427 secs=12.23\n"
+    },
+    {
+      "i": 303,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 2712513,
+      "output": "69 0 1 3 9 27 result=UNSAT nodes=2712513 secs=10.1004\n"
+    },
+    {
+      "i": 304,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 2275889,
+      "output": "69 0 1 3 9 30 result=UNSAT nodes=2275889 secs=6.62574\n"
+    },
+    {
+      "i": 305,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 2911101,
+      "output": "69 0 1 3 9 47 result=UNSAT nodes=2911101 secs=10.5039\n"
+    },
+    {
+      "i": 306,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 3036553,
+      "output": "69 0 1 3 9 48 result=UNSAT nodes=3036553 secs=11.0757\n"
+    },
+    {
+      "i": 307,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 3668913,
+      "output": "69 0 1 3 9 49 result=UNSAT nodes=3668913 secs=16.3773\n"
+    },
+    {
+      "i": 308,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "9",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 3856795,
+      "output": "69 0 1 3 9 51 result=UNSAT nodes=3856795 secs=14.2582\n"
+    },
+    {
+      "i": 309,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "10",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 2729801,
+      "output": "69 0 1 3 10 26 result=UNSAT nodes=2729801 secs=10.191\n"
+    },
+    {
+      "i": 310,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "10",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 3368291,
+      "output": "69 0 1 3 10 49 result=UNSAT nodes=3368291 secs=15.323\n"
+    },
+    {
+      "i": 311,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "11",
+        "28"
+      ],
+      "status": "UNSAT",
+      "nodes": 2303159,
+      "output": "69 0 1 3 11 28 result=UNSAT nodes=2303159 secs=8.48993\n"
+    },
+    {
+      "i": 312,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "11",
+        "29"
+      ],
+      "status": "UNSAT",
+      "nodes": 1894467,
+      "output": "69 0 1 3 11 29 result=UNSAT nodes=1894467 secs=7.05968\n"
+    },
+    {
+      "i": 313,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "12",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 1723823,
+      "output": "69 0 1 3 12 33 result=UNSAT nodes=1723823 secs=6.59111\n"
+    },
+    {
+      "i": 314,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "12",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 3042629,
+      "output": "69 0 1 3 12 54 result=UNSAT nodes=3042629 secs=8.83706\n"
+    },
+    {
+      "i": 315,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "13",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 1624113,
+      "output": "69 0 1 3 13 33 result=UNSAT nodes=1624113 secs=6.98327\n"
+    },
+    {
+      "i": 316,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "13",
+        "53"
+      ],
+      "status": "UNSAT",
+      "nodes": 3114305,
+      "output": "69 0 1 3 13 53 result=UNSAT nodes=3114305 secs=14.1487\n"
+    },
+    {
+      "i": 317,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "14",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 2313621,
+      "output": "69 0 1 3 14 52 result=UNSAT nodes=2313621 secs=10.772\n"
+    },
+    {
+      "i": 318,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "15",
+        "39"
+      ],
+      "status": "UNSAT",
+      "nodes": 1522567,
+      "output": "69 0 1 3 15 39 result=UNSAT nodes=1522567 secs=6.01569\n"
+    },
+    {
+      "i": 319,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "16",
+        "23"
+      ],
+      "status": "UNSAT",
+      "nodes": 3700239,
+      "output": "69 0 1 3 16 23 result=UNSAT nodes=3700239 secs=17.5927\n"
+    },
+    {
+      "i": 320,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "16",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 2516295,
+      "output": "69 0 1 3 16 24 result=UNSAT nodes=2516295 secs=8.67458\n"
+    },
+    {
+      "i": 321,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "16",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1436559,
+      "output": "69 0 1 3 16 47 result=UNSAT nodes=1436559 secs=6.72561\n"
+    },
+    {
+      "i": 322,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "17",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 2945105,
+      "output": "69 0 1 3 17 24 result=UNSAT nodes=2945105 secs=13.0168\n"
+    },
+    {
+      "i": 323,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "17",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 2581859,
+      "output": "69 0 1 3 17 25 result=UNSAT nodes=2581859 secs=6.95544\n"
+    },
+    {
+      "i": 324,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "17",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 2069677,
+      "output": "69 0 1 3 17 26 result=UNSAT nodes=2069677 secs=9.78989\n"
+    },
+    {
+      "i": 325,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "17",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1633071,
+      "output": "69 0 1 3 17 47 result=UNSAT nodes=1633071 secs=7.89389\n"
+    },
+    {
+      "i": 326,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "18",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1705337,
+      "output": "69 0 1 3 18 48 result=UNSAT nodes=1705337 secs=6.40248\n"
+    },
+    {
+      "i": 327,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "18",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 3337307,
+      "output": "69 0 1 3 18 60 result=UNSAT nodes=3337307 secs=15.4457\n"
+    },
+    {
+      "i": 328,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "21",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3449867,
+      "output": "69 0 1 3 21 63 result=UNSAT nodes=3449867 secs=12.6403\n"
+    },
+    {
+      "i": 329,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "22",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3432281,
+      "output": "69 0 1 3 22 63 result=UNSAT nodes=3432281 secs=14.9637\n"
+    },
+    {
+      "i": 330,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "23",
+        "62"
+      ],
+      "status": "UNSAT",
+      "nodes": 3413689,
+      "output": "69 0 1 3 23 62 result=UNSAT nodes=3413689 secs=15.0737\n"
+    },
+    {
+      "i": 331,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "23",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3007377,
+      "output": "69 0 1 3 23 63 result=UNSAT nodes=3007377 secs=13.0559\n"
+    },
+    {
+      "i": 332,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "32"
+      ],
+      "status": "UNSAT",
+      "nodes": 1387113,
+      "output": "69 0 1 3 24 32 result=UNSAT nodes=1387113 secs=6.67654\n"
+    },
+    {
+      "i": 333,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 1265275,
+      "output": "69 0 1 3 24 33 result=UNSAT nodes=1265275 secs=4.84257\n"
+    },
+    {
+      "i": 334,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "39"
+      ],
+      "status": "UNSAT",
+      "nodes": 1418415,
+      "output": "69 0 1 3 24 39 result=UNSAT nodes=1418415 secs=5.43331\n"
+    },
+    {
+      "i": 335,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 1572897,
+      "output": "69 0 1 3 24 40 result=UNSAT nodes=1572897 secs=7.11444\n"
+    },
+    {
+      "i": 336,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 1777471,
+      "output": "69 0 1 3 24 54 result=UNSAT nodes=1777471 secs=6.7027\n"
+    },
+    {
+      "i": 337,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 1797373,
+      "output": "69 0 1 3 24 55 result=UNSAT nodes=1797373 secs=8.21303\n"
+    },
+    {
+      "i": 338,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "24",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3134591,
+      "output": "69 0 1 3 24 63 result=UNSAT nodes=3134591 secs=11.6666\n"
+    },
+    {
+      "i": 339,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "25",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 1371413,
+      "output": "69 0 1 3 25 33 result=UNSAT nodes=1371413 secs=6.65287\n"
+    },
+    {
+      "i": 340,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "26",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 1744211,
+      "output": "69 0 1 3 26 33 result=UNSAT nodes=1744211 secs=8.08873\n"
+    },
+    {
+      "i": 341,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "26",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 1709171,
+      "output": "69 0 1 3 26 40 result=UNSAT nodes=1709171 secs=7.98312\n"
+    },
+    {
+      "i": 342,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "27",
+        "39"
+      ],
+      "status": "UNSAT",
+      "nodes": 1663283,
+      "output": "69 0 1 3 27 39 result=UNSAT nodes=1663283 secs=7.9744\n"
+    },
+    {
+      "i": 343,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "32",
+        "46"
+      ],
+      "status": "UNSAT",
+      "nodes": 1768517,
+      "output": "69 0 1 3 32 46 result=UNSAT nodes=1768517 secs=6.72392\n"
+    },
+    {
+      "i": 344,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "32",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1844695,
+      "output": "69 0 1 3 32 47 result=UNSAT nodes=1844695 secs=6.84473\n"
+    },
+    {
+      "i": 345,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "33",
+        "45"
+      ],
+      "status": "UNSAT",
+      "nodes": 1792401,
+      "output": "69 0 1 3 33 45 result=UNSAT nodes=1792401 secs=8.16203\n"
+    },
+    {
+      "i": 346,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "33",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1768827,
+      "output": "69 0 1 3 33 47 result=UNSAT nodes=1768827 secs=6.41499\n"
+    },
+    {
+      "i": 347,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "33",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1668811,
+      "output": "69 0 1 3 33 48 result=UNSAT nodes=1668811 secs=7.88677\n"
+    },
+    {
+      "i": 348,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "33",
+        "57"
+      ],
+      "status": "UNSAT",
+      "nodes": 1767957,
+      "output": "69 0 1 3 33 57 result=UNSAT nodes=1767957 secs=8.46517\n"
+    },
+    {
+      "i": 349,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "33",
+        "58"
+      ],
+      "status": "UNSAT",
+      "nodes": 1884837,
+      "output": "69 0 1 3 33 58 result=UNSAT nodes=1884837 secs=5.29321\n"
+    },
+    {
+      "i": 350,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "39",
+        "46"
+      ],
+      "status": "UNSAT",
+      "nodes": 2375871,
+      "output": "69 0 1 3 39 46 result=UNSAT nodes=2375871 secs=8.81871\n"
+    },
+    {
+      "i": 351,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "39",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1875561,
+      "output": "69 0 1 3 39 47 result=UNSAT nodes=1875561 secs=8.66395\n"
+    },
+    {
+      "i": 352,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "39",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1771409,
+      "output": "69 0 1 3 39 48 result=UNSAT nodes=1771409 secs=6.62691\n"
+    },
+    {
+      "i": 353,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "39",
+        "58"
+      ],
+      "status": "UNSAT",
+      "nodes": 2488375,
+      "output": "69 0 1 3 39 58 result=UNSAT nodes=2488375 secs=10.8511\n"
+    },
+    {
+      "i": 354,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "39",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 2192525,
+      "output": "69 0 1 3 39 60 result=UNSAT nodes=2192525 secs=9.94611\n"
+    },
+    {
+      "i": 355,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "40",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1886681,
+      "output": "69 0 1 3 40 48 result=UNSAT nodes=1886681 secs=6.61288\n"
+    },
+    {
+      "i": 356,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "42",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3009981,
+      "output": "69 0 1 3 42 63 result=UNSAT nodes=3009981 secs=13.0787\n"
+    },
+    {
+      "i": 357,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "43",
+        "62"
+      ],
+      "status": "UNSAT",
+      "nodes": 4281929,
+      "output": "69 0 1 3 43 62 result=UNSAT nodes=4281929 secs=17.8722\n"
+    },
+    {
+      "i": 358,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "45",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 2948701,
+      "output": "69 0 1 3 45 63 result=UNSAT nodes=2948701 secs=7.91781\n"
+    },
+    {
+      "i": 359,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "47",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 3705249,
+      "output": "69 0 1 3 47 54 result=UNSAT nodes=3705249 secs=15.3472\n"
+    },
+    {
+      "i": 360,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "47",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 2963471,
+      "output": "69 0 1 3 47 63 result=UNSAT nodes=2963471 secs=8.11906\n"
+    },
+    {
+      "i": 361,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "3",
+        "48",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3662579,
+      "output": "69 0 1 3 48 63 result=UNSAT nodes=3662579 secs=16.5551\n"
+    },
+    {
+      "i": 362,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "10",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 3261443,
+      "output": "69 0 1 4 10 25 result=UNSAT nodes=3261443 secs=12.0522\n"
+    },
+    {
+      "i": 363,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "10",
+        "28"
+      ],
+      "status": "UNSAT",
+      "nodes": 2696271,
+      "output": "69 0 1 4 10 28 result=UNSAT nodes=2696271 secs=8.55889\n"
+    },
+    {
+      "i": 364,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "10",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 2585159,
+      "output": "69 0 1 4 10 31 result=UNSAT nodes=2585159 secs=7.3595\n"
+    },
+    {
+      "i": 365,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "10",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 4281829,
+      "output": "69 0 1 4 10 52 result=UNSAT nodes=4281829 secs=15.3404\n"
+    },
+    {
+      "i": 366,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "11",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 2772769,
+      "output": "69 0 1 4 11 27 result=UNSAT nodes=2772769 secs=12.4853\n"
+    },
+    {
+      "i": 367,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "13",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 2845517,
+      "output": "69 0 1 4 13 55 result=UNSAT nodes=2845517 secs=10.543\n"
+    },
+    {
+      "i": 368,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "14",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 2624437,
+      "output": "69 0 1 4 14 54 result=UNSAT nodes=2624437 secs=7.67767\n"
+    },
+    {
+      "i": 369,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "19",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 1764067,
+      "output": "69 0 1 4 19 49 result=UNSAT nodes=1764067 secs=6.62042\n"
+    },
+    {
+      "i": 370,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "22",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 3377617,
+      "output": "69 0 1 4 22 64 result=UNSAT nodes=3377617 secs=12.5042\n"
+    },
+    {
+      "i": 371,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "23",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 3078119,
+      "output": "69 0 1 4 23 64 result=UNSAT nodes=3078119 secs=13.2826\n"
+    },
+    {
+      "i": 372,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "25",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 1541611,
+      "output": "69 0 1 4 25 40 result=UNSAT nodes=1541611 secs=5.84619\n"
+    },
+    {
+      "i": 373,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "25",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 2164677,
+      "output": "69 0 1 4 25 55 result=UNSAT nodes=2164677 secs=8.07158\n"
+    },
+    {
+      "i": 374,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "25",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 2814043,
+      "output": "69 0 1 4 25 64 result=UNSAT nodes=2814043 secs=12.8033\n"
+    },
+    {
+      "i": 375,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "28",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 1807649,
+      "output": "69 0 1 4 28 40 result=UNSAT nodes=1807649 secs=6.75803\n"
+    },
+    {
+      "i": 376,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "43",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 3148993,
+      "output": "69 0 1 4 43 64 result=UNSAT nodes=3148993 secs=11.4426\n"
+    },
+    {
+      "i": 377,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "4",
+        "46",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 3081285,
+      "output": "69 0 1 4 46 64 result=UNSAT nodes=3081285 secs=11.6178\n"
+    },
+    {
+      "i": 378,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "9",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 2890253,
+      "output": "69 0 1 6 9 27 result=UNSAT nodes=2890253 secs=8.28393\n"
+    },
+    {
+      "i": 379,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "9",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2969737,
+      "output": "69 0 1 6 9 48 result=UNSAT nodes=2969737 secs=13.4447\n"
+    },
+    {
+      "i": 380,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "9",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 3219173,
+      "output": "69 0 1 6 9 51 result=UNSAT nodes=3219173 secs=14.454\n"
+    },
+    {
+      "i": 381,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "24",
+        "39"
+      ],
+      "status": "UNSAT",
+      "nodes": 1187713,
+      "output": "69 0 1 6 24 39 result=UNSAT nodes=1187713 secs=5.52344\n"
+    },
+    {
+      "i": 382,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "39",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 1925205,
+      "output": "69 0 1 6 39 47 result=UNSAT nodes=1925205 secs=7.62282\n"
+    },
+    {
+      "i": 383,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "39",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1558855,
+      "output": "69 0 1 6 39 48 result=UNSAT nodes=1558855 secs=7.55204\n"
+    },
+    {
+      "i": 384,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "6",
+        "48",
+        "57"
+      ],
+      "status": "UNSAT",
+      "nodes": 2518943,
+      "output": "69 0 1 6 48 57 result=UNSAT nodes=2518943 secs=8.7294\n"
+    },
+    {
+      "i": 385,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "7",
+        "43",
+        "58"
+      ],
+      "status": "UNSAT",
+      "nodes": 2226673,
+      "output": "69 0 1 7 43 58 result=UNSAT nodes=2226673 secs=10.1175\n"
+    },
+    {
+      "i": 386,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "13",
+        "16",
+        "46"
+      ],
+      "status": "UNSAT",
+      "nodes": 1554561,
+      "output": "69 0 1 13 16 46 result=UNSAT nodes=1554561 secs=7.22787\n"
+    },
+    {
+      "i": 387,
+      "case": [
+        "69",
+        "0",
+        "1",
+        "13",
+        "19",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 1373961,
+      "output": "69 0 1 13 19 40 result=UNSAT nodes=1373961 secs=3.75526\n"
+    },
+    {
+      "i": 388,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "22"
+      ],
+      "status": "UNSAT",
+      "nodes": 5083937,
+      "output": "70 0 1 3 8 22 result=UNSAT nodes=5083937 secs=23.7833\n"
+    },
+    {
+      "i": 389,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "23"
+      ],
+      "status": "UNSAT",
+      "nodes": 4334605,
+      "output": "70 0 1 3 8 23 result=UNSAT nodes=4334605 secs=20.881\n"
+    },
+    {
+      "i": 390,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 4090693,
+      "output": "70 0 1 3 8 24 result=UNSAT nodes=4090693 secs=15.1243\n"
+    },
+    {
+      "i": 391,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 4129433,
+      "output": "70 0 1 3 8 25 result=UNSAT nodes=4129433 secs=19.4776\n"
+    },
+    {
+      "i": 392,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 3741587,
+      "output": "70 0 1 3 8 26 result=UNSAT nodes=3741587 secs=13.9481\n"
+    },
+    {
+      "i": 393,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 2980351,
+      "output": "70 0 1 3 8 27 result=UNSAT nodes=2980351 secs=13.3193\n"
+    },
+    {
+      "i": 394,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 3204017,
+      "output": "70 0 1 3 8 47 result=UNSAT nodes=3204017 secs=13.5842\n"
+    },
+    {
+      "i": 395,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 3535369,
+      "output": "70 0 1 3 8 48 result=UNSAT nodes=3535369 secs=15.7906\n"
+    },
+    {
+      "i": 396,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 4456959,
+      "output": "70 0 1 3 8 49 result=UNSAT nodes=4456959 secs=21.3328\n"
+    },
+    {
+      "i": 397,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 4909187,
+      "output": "70 0 1 3 8 50 result=UNSAT nodes=4909187 secs=18.4102\n"
+    },
+    {
+      "i": 398,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 5258385,
+      "output": "70 0 1 3 8 51 result=UNSAT nodes=5258385 secs=19.7175\n"
+    },
+    {
+      "i": 399,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 4417765,
+      "output": "70 0 1 3 8 52 result=UNSAT nodes=4417765 secs=19.3064\n"
+    },
+    {
+      "i": 400,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "8",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 5293941,
+      "output": "70 0 1 3 8 54 result=UNSAT nodes=5293941 secs=19.4291\n"
+    },
+    {
+      "i": 401,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "9",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 3459017,
+      "output": "70 0 1 3 9 25 result=UNSAT nodes=3459017 secs=15.3097\n"
+    },
+    {
+      "i": 402,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "9",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 3369049,
+      "output": "70 0 1 3 9 26 result=UNSAT nodes=3369049 secs=12.7904\n"
+    },
+    {
+      "i": 403,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "9",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2995747,
+      "output": "70 0 1 3 9 48 result=UNSAT nodes=2995747 secs=14.4075\n"
+    },
+    {
+      "i": 404,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "9",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 4309131,
+      "output": "70 0 1 3 9 49 result=UNSAT nodes=4309131 secs=19.7261\n"
+    },
+    {
+      "i": 405,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "9",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 3581485,
+      "output": "70 0 1 3 9 50 result=UNSAT nodes=3581485 secs=16.4933\n"
+    },
+    {
+      "i": 406,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "9",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 5184063,
+      "output": "70 0 1 3 9 52 result=UNSAT nodes=5184063 secs=24.3799\n"
+    },
+    {
+      "i": 407,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "10",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 2465271,
+      "output": "70 0 1 3 10 30 result=UNSAT nodes=2465271 secs=9.38522\n"
+    },
+    {
+      "i": 408,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "10",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 3121413,
+      "output": "70 0 1 3 10 50 result=UNSAT nodes=3121413 secs=11.5537\n"
+    },
+    {
+      "i": 409,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "13",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 3337673,
+      "output": "70 0 1 3 13 54 result=UNSAT nodes=3337673 secs=15.093\n"
+    },
+    {
+      "i": 410,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "14",
+        "53"
+      ],
+      "status": "UNSAT",
+      "nodes": 3493397,
+      "output": "70 0 1 3 14 53 result=UNSAT nodes=3493397 secs=12.4512\n"
+    },
+    {
+      "i": 411,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "16",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 3293551,
+      "output": "70 0 1 3 16 24 result=UNSAT nodes=3293551 secs=15.6686\n"
+    },
+    {
+      "i": 412,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "17",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 3765687,
+      "output": "70 0 1 3 17 24 result=UNSAT nodes=3765687 secs=18.2003\n"
+    },
+    {
+      "i": 413,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "17",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 2875343,
+      "output": "70 0 1 3 17 25 result=UNSAT nodes=2875343 secs=8.03831\n"
+    },
+    {
+      "i": 414,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "17",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1713157,
+      "output": "70 0 1 3 17 48 result=UNSAT nodes=1713157 secs=6.51284\n"
+    },
+    {
+      "i": 415,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "18",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 3119467,
+      "output": "70 0 1 3 18 25 result=UNSAT nodes=3119467 secs=14.1843\n"
+    },
+    {
+      "i": 416,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "18",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 2651627,
+      "output": "70 0 1 3 18 26 result=UNSAT nodes=2651627 secs=9.9217\n"
+    },
+    {
+      "i": 417,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "18",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 2044011,
+      "output": "70 0 1 3 18 49 result=UNSAT nodes=2044011 secs=9.67132\n"
+    },
+    {
+      "i": 418,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "18",
+        "61"
+      ],
+      "status": "UNSAT",
+      "nodes": 3772191,
+      "output": "70 0 1 3 18 61 result=UNSAT nodes=3772191 secs=16.9801\n"
+    },
+    {
+      "i": 419,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "19",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 1649463,
+      "output": "70 0 1 3 19 30 result=UNSAT nodes=1649463 secs=6.01457\n"
+    },
+    {
+      "i": 420,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "20",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 1434531,
+      "output": "70 0 1 3 20 30 result=UNSAT nodes=1434531 secs=6.81701\n"
+    },
+    {
+      "i": 421,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "20",
+        "59"
+      ],
+      "status": "UNSAT",
+      "nodes": 2804527,
+      "output": "70 0 1 3 20 59 result=UNSAT nodes=2804527 secs=12.9014\n"
+    },
+    {
+      "i": 422,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "20",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 2864943,
+      "output": "70 0 1 3 20 60 result=UNSAT nodes=2864943 secs=7.93993\n"
+    },
+    {
+      "i": 423,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "21",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 4415707,
+      "output": "70 0 1 3 21 64 result=UNSAT nodes=4415707 secs=18.9338\n"
+    },
+    {
+      "i": 424,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "23",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3340259,
+      "output": "70 0 1 3 23 63 result=UNSAT nodes=3340259 secs=9.46771\n"
+    },
+    {
+      "i": 425,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "23",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 4230105,
+      "output": "70 0 1 3 23 64 result=UNSAT nodes=4230105 secs=18.2178\n"
+    },
+    {
+      "i": 426,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "24",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 1781407,
+      "output": "70 0 1 3 24 31 result=UNSAT nodes=1781407 secs=6.83256\n"
+    },
+    {
+      "i": 427,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "24",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 1899235,
+      "output": "70 0 1 3 24 55 result=UNSAT nodes=1899235 secs=6.10368\n"
+    },
+    {
+      "i": 428,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "25",
+        "32"
+      ],
+      "status": "UNSAT",
+      "nodes": 1783053,
+      "output": "70 0 1 3 25 32 result=UNSAT nodes=1783053 secs=5.23241\n"
+    },
+    {
+      "i": 429,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "25",
+        "40"
+      ],
+      "status": "UNSAT",
+      "nodes": 1603487,
+      "output": "70 0 1 3 25 40 result=UNSAT nodes=1603487 secs=6.19979\n"
+    },
+    {
+      "i": 430,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "25",
+        "42"
+      ],
+      "status": "UNSAT",
+      "nodes": 1548783,
+      "output": "70 0 1 3 25 42 result=UNSAT nodes=1548783 secs=7.26983\n"
+    },
+    {
+      "i": 431,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "25",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 1914135,
+      "output": "70 0 1 3 25 56 result=UNSAT nodes=1914135 secs=7.35012\n"
+    },
+    {
+      "i": 432,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "26",
+        "41"
+      ],
+      "status": "UNSAT",
+      "nodes": 1625465,
+      "output": "70 0 1 3 26 41 result=UNSAT nodes=1625465 secs=4.92254\n"
+    },
+    {
+      "i": 433,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "32",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 1763103,
+      "output": "70 0 1 3 32 48 result=UNSAT nodes=1763103 secs=6.77848\n"
+    },
+    {
+      "i": 434,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "40",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 1879921,
+      "output": "70 0 1 3 40 49 result=UNSAT nodes=1879921 secs=7.25153\n"
+    },
+    {
+      "i": 435,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "40",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 1644433,
+      "output": "70 0 1 3 40 50 result=UNSAT nodes=1644433 secs=7.5784\n"
+    },
+    {
+      "i": 436,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "40",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 1990407,
+      "output": "70 0 1 3 40 60 result=UNSAT nodes=1990407 secs=7.59003\n"
+    },
+    {
+      "i": 437,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "41",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2404319,
+      "output": "70 0 1 3 41 48 result=UNSAT nodes=2404319 secs=9.14305\n"
+    },
+    {
+      "i": 438,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "42",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 2344837,
+      "output": "70 0 1 3 42 49 result=UNSAT nodes=2344837 secs=10.9689\n"
+    },
+    {
+      "i": 439,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "48",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 3760607,
+      "output": "70 0 1 3 48 55 result=UNSAT nodes=3760607 secs=14.0105\n"
+    },
+    {
+      "i": 440,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "48",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 3269869,
+      "output": "70 0 1 3 48 56 result=UNSAT nodes=3269869 secs=12.1247\n"
+    },
+    {
+      "i": 441,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "48",
+        "63"
+      ],
+      "status": "UNSAT",
+      "nodes": 3379775,
+      "output": "70 0 1 3 48 63 result=UNSAT nodes=3379775 secs=12.907\n"
+    },
+    {
+      "i": 442,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "3",
+        "49",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 4210653,
+      "output": "70 0 1 3 49 56 result=UNSAT nodes=4210653 secs=12.1685\n"
+    },
+    {
+      "i": 443,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "11",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 2261143,
+      "output": "70 0 1 4 11 31 result=UNSAT nodes=2261143 secs=10.5906\n"
+    },
+    {
+      "i": 444,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "11",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 3152349,
+      "output": "70 0 1 4 11 51 result=UNSAT nodes=3152349 secs=14.5038\n"
+    },
+    {
+      "i": 445,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "12",
+        "57"
+      ],
+      "status": "UNSAT",
+      "nodes": 3612803,
+      "output": "70 0 1 4 12 57 result=UNSAT nodes=3612803 secs=16.5708\n"
+    },
+    {
+      "i": 446,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "14",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 3179939,
+      "output": "70 0 1 4 14 55 result=UNSAT nodes=3179939 secs=12.5821\n"
+    },
+    {
+      "i": 447,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "21",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 2030847,
+      "output": "70 0 1 4 21 31 result=UNSAT nodes=2030847 secs=9.86976\n"
+    },
+    {
+      "i": 448,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "21",
+        "61"
+      ],
+      "status": "UNSAT",
+      "nodes": 3124131,
+      "output": "70 0 1 4 21 61 result=UNSAT nodes=3124131 secs=10.9331\n"
+    },
+    {
+      "i": 449,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "4",
+        "27",
+        "42"
+      ],
+      "status": "UNSAT",
+      "nodes": 1677773,
+      "output": "70 0 1 4 27 42 result=UNSAT nodes=1677773 secs=7.94542\n"
+    },
+    {
+      "i": 450,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "14",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 2076145,
+      "output": "70 0 1 5 14 30 result=UNSAT nodes=2076145 secs=9.73619\n"
+    },
+    {
+      "i": 451,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "14",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 2743755,
+      "output": "70 0 1 5 14 55 result=UNSAT nodes=2743755 secs=7.50702\n"
+    },
+    {
+      "i": 452,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "20",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 4234523,
+      "output": "70 0 1 5 20 64 result=UNSAT nodes=4234523 secs=20.2006\n"
+    },
+    {
+      "i": 453,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "27",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 1963991,
+      "output": "70 0 1 5 27 56 result=UNSAT nodes=1963991 secs=9.61435\n"
+    },
+    {
+      "i": 454,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "43",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 2308323,
+      "output": "70 0 1 5 43 50 result=UNSAT nodes=2308323 secs=8.76348\n"
+    },
+    {
+      "i": 455,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "44",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 2850753,
+      "output": "70 0 1 5 44 56 result=UNSAT nodes=2850753 secs=13.4671\n"
+    },
+    {
+      "i": 456,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "5",
+        "49",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 3857569,
+      "output": "70 0 1 5 49 56 result=UNSAT nodes=3857569 secs=14.3384\n"
+    },
+    {
+      "i": 457,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "6",
+        "15",
+        "32"
+      ],
+      "status": "UNSAT",
+      "nodes": 2283247,
+      "output": "70 0 1 6 15 32 result=UNSAT nodes=2283247 secs=10.4822\n"
+    },
+    {
+      "i": 458,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "6",
+        "16",
+        "29"
+      ],
+      "status": "UNSAT",
+      "nodes": 1984453,
+      "output": "70 0 1 6 16 29 result=UNSAT nodes=1984453 secs=9.39584\n"
+    },
+    {
+      "i": 459,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "6",
+        "17",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 1673925,
+      "output": "70 0 1 6 17 31 result=UNSAT nodes=1673925 secs=7.73653\n"
+    },
+    {
+      "i": 460,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "7",
+        "11",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 3268579,
+      "output": "70 0 1 7 11 51 result=UNSAT nodes=3268579 secs=15.9096\n"
+    },
+    {
+      "i": 461,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "7",
+        "19",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 2280433,
+      "output": "70 0 1 7 19 56 result=UNSAT nodes=2280433 secs=8.8317\n"
+    },
+    {
+      "i": 462,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "7",
+        "40",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 1273577,
+      "output": "70 0 1 7 40 50 result=UNSAT nodes=1273577 secs=4.99765\n"
+    },
+    {
+      "i": 463,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "7",
+        "40",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 1669685,
+      "output": "70 0 1 7 40 60 result=UNSAT nodes=1669685 secs=7.63578\n"
+    },
+    {
+      "i": 464,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "8",
+        "11",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 2624075,
+      "output": "70 0 1 8 11 51 result=UNSAT nodes=2624075 secs=9.9445\n"
+    },
+    {
+      "i": 465,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "9",
+        "13",
+        "28"
+      ],
+      "status": "UNSAT",
+      "nodes": 3041575,
+      "output": "70 0 1 9 13 28 result=UNSAT nodes=3041575 secs=13.1263\n"
+    },
+    {
+      "i": 466,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "10",
+        "14",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 1933027,
+      "output": "70 0 1 10 14 30 result=UNSAT nodes=1933027 secs=7.49906\n"
+    },
+    {
+      "i": 467,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "10",
+        "15",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 2563875,
+      "output": "70 0 1 10 15 27 result=UNSAT nodes=2563875 secs=12.6113\n"
+    },
+    {
+      "i": 468,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "10",
+        "27",
+        "30"
+      ],
+      "status": "UNSAT",
+      "nodes": 1160453,
+      "output": "70 0 1 10 27 30 result=UNSAT nodes=1160453 secs=5.45041\n"
+    },
+    {
+      "i": 469,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "10",
+        "30",
+        "43"
+      ],
+      "status": "UNSAT",
+      "nodes": 1547803,
+      "output": "70 0 1 10 30 43 result=UNSAT nodes=1547803 secs=6.86087\n"
+    },
+    {
+      "i": 470,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "10",
+        "43",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 1505637,
+      "output": "70 0 1 10 43 50 result=UNSAT nodes=1505637 secs=7.2828\n"
+    },
+    {
+      "i": 471,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "11",
+        "14",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 2700399,
+      "output": "70 0 1 11 14 51 result=UNSAT nodes=2700399 secs=10.242\n"
+    },
+    {
+      "i": 472,
+      "case": [
+        "70",
+        "0",
+        "1",
+        "12",
+        "18",
+        "43"
+      ],
+      "status": "UNSAT",
+      "nodes": 1325555,
+      "output": "70 0 1 12 18 43 result=UNSAT nodes=1325555 secs=5.18002\n"
+    },
+    {
+      "i": 473,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "22"
+      ],
+      "status": "UNSAT",
+      "nodes": 7581829,
+      "output": "71 0 1 3 8 22 result=UNSAT nodes=7581829 secs=34.0807\n"
+    },
+    {
+      "i": 474,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "23"
+      ],
+      "status": "UNSAT",
+      "nodes": 6364837,
+      "output": "71 0 1 3 8 23 result=UNSAT nodes=6364837 secs=22.9938\n"
+    },
+    {
+      "i": 475,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "24"
+      ],
+      "status": "UNSAT",
+      "nodes": 5960507,
+      "output": "71 0 1 3 8 24 result=UNSAT nodes=5960507 secs=27.8693\n"
+    },
+    {
+      "i": 476,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 5546545,
+      "output": "71 0 1 3 8 25 result=UNSAT nodes=5546545 secs=26.6689\n"
+    },
+    {
+      "i": 477,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 6493301,
+      "output": "71 0 1 3 8 26 result=UNSAT nodes=6493301 secs=17.9889\n"
+    },
+    {
+      "i": 478,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "27"
+      ],
+      "status": "UNSAT",
+      "nodes": 5220121,
+      "output": "71 0 1 3 8 27 result=UNSAT nodes=5220121 secs=19.4777\n"
+    },
+    {
+      "i": 479,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "28"
+      ],
+      "status": "UNSAT",
+      "nodes": 5852505,
+      "output": "71 0 1 3 8 28 result=UNSAT nodes=5852505 secs=26.4302\n"
+    },
+    {
+      "i": 480,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "29"
+      ],
+      "status": "UNSAT",
+      "nodes": 4774907,
+      "output": "71 0 1 3 8 29 result=UNSAT nodes=4774907 secs=17.9102\n"
+    },
+    {
+      "i": 481,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 5675965,
+      "output": "71 0 1 3 8 47 result=UNSAT nodes=5675965 secs=26.9998\n"
+    },
+    {
+      "i": 482,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 6232213,
+      "output": "71 0 1 3 8 48 result=UNSAT nodes=6232213 secs=29.0855\n"
+    },
+    {
+      "i": 483,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 6440469,
+      "output": "71 0 1 3 8 49 result=UNSAT nodes=6440469 secs=23.4159\n"
+    },
+    {
+      "i": 484,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 6053283,
+      "output": "71 0 1 3 8 50 result=UNSAT nodes=6053283 secs=28.0204\n"
+    },
+    {
+      "i": 485,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 6028337,
+      "output": "71 0 1 3 8 51 result=UNSAT nodes=6028337 secs=26.6123\n"
+    },
+    {
+      "i": 486,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "52"
+      ],
+      "status": "UNSAT",
+      "nodes": 7410675,
+      "output": "71 0 1 3 8 52 result=UNSAT nodes=7410675 secs=20.2464\n"
+    },
+    {
+      "i": 487,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "53"
+      ],
+      "status": "UNSAT",
+      "nodes": 7985139,
+      "output": "71 0 1 3 8 53 result=UNSAT nodes=7985139 secs=33.9527\n"
+    },
+    {
+      "i": 488,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "8",
+        "55"
+      ],
+      "status": "UNSAT",
+      "nodes": 7671147,
+      "output": "71 0 1 3 8 55 result=UNSAT nodes=7671147 secs=21.5203\n"
+    },
+    {
+      "i": 489,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 4901889,
+      "output": "71 0 1 3 9 25 result=UNSAT nodes=4901889 secs=22.6134\n"
+    },
+    {
+      "i": 490,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 4878765,
+      "output": "71 0 1 3 9 26 result=UNSAT nodes=4878765 secs=18.6452\n"
+    },
+    {
+      "i": 491,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "28"
+      ],
+      "status": "UNSAT",
+      "nodes": 4334781,
+      "output": "71 0 1 3 9 28 result=UNSAT nodes=4334781 secs=14.1369\n"
+    },
+    {
+      "i": 492,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 4116301,
+      "output": "71 0 1 3 9 31 result=UNSAT nodes=4116301 secs=11.9528\n"
+    },
+    {
+      "i": 493,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 5457553,
+      "output": "71 0 1 3 9 48 result=UNSAT nodes=5457553 secs=20.1147\n"
+    },
+    {
+      "i": 494,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 5774109,
+      "output": "71 0 1 3 9 49 result=UNSAT nodes=5774109 secs=24.7235\n"
+    },
+    {
+      "i": 495,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 7069725,
+      "output": "71 0 1 3 9 50 result=UNSAT nodes=7069725 secs=26.7223\n"
+    },
+    {
+      "i": 496,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "51"
+      ],
+      "status": "UNSAT",
+      "nodes": 6882061,
+      "output": "71 0 1 3 9 51 result=UNSAT nodes=6882061 secs=20.004\n"
+    },
+    {
+      "i": 497,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "9",
+        "53"
+      ],
+      "status": "UNSAT",
+      "nodes": 6992639,
+      "output": "71 0 1 3 9 53 result=UNSAT nodes=6992639 secs=26.0581\n"
+    },
+    {
+      "i": 498,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "10",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 4502029,
+      "output": "71 0 1 3 10 26 result=UNSAT nodes=4502029 secs=16.874\n"
+    },
+    {
+      "i": 499,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "10",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 5822367,
+      "output": "71 0 1 3 10 49 result=UNSAT nodes=5822367 secs=24.7706\n"
+    },
+    {
+      "i": 500,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "11",
+        "29"
+      ],
+      "status": "UNSAT",
+      "nodes": 4218829,
+      "output": "71 0 1 3 11 29 result=UNSAT nodes=4218829 secs=16.2125\n"
+    },
+    {
+      "i": 501,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "12",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 6112467,
+      "output": "71 0 1 3 12 56 result=UNSAT nodes=6112467 secs=23.2805\n"
+    },
+    {
+      "i": 502,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "13",
+        "34"
+      ],
+      "status": "UNSAT",
+      "nodes": 3336021,
+      "output": "71 0 1 3 13 34 result=UNSAT nodes=3336021 secs=15.7299\n"
+    },
+    {
+      "i": 503,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "14",
+        "54"
+      ],
+      "status": "UNSAT",
+      "nodes": 4699043,
+      "output": "71 0 1 3 14 54 result=UNSAT nodes=4699043 secs=17.9649\n"
+    },
+    {
+      "i": 504,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "15",
+        "22"
+      ],
+      "status": "UNSAT",
+      "nodes": 7294689,
+      "output": "71 0 1 3 15 22 result=UNSAT nodes=7294689 secs=27.0871\n"
+    },
+    {
+      "i": 505,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "16",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2750499,
+      "output": "71 0 1 3 16 48 result=UNSAT nodes=2750499 secs=10.8178\n"
+    },
+    {
+      "i": 506,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "17",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 3972087,
+      "output": "71 0 1 3 17 26 result=UNSAT nodes=3972087 secs=11.708\n"
+    },
+    {
+      "i": 507,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "17",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 2496909,
+      "output": "71 0 1 3 17 48 result=UNSAT nodes=2496909 secs=11.2329\n"
+    },
+    {
+      "i": 508,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "18",
+        "25"
+      ],
+      "status": "UNSAT",
+      "nodes": 4369013,
+      "output": "71 0 1 3 18 25 result=UNSAT nodes=4369013 secs=19.9278\n"
+    },
+    {
+      "i": 509,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "18",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 2742067,
+      "output": "71 0 1 3 18 50 result=UNSAT nodes=2742067 secs=13.0325\n"
+    },
+    {
+      "i": 510,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "19",
+        "26"
+      ],
+      "status": "UNSAT",
+      "nodes": 4043913,
+      "output": "71 0 1 3 19 26 result=UNSAT nodes=4043913 secs=16.009\n"
+    },
+    {
+      "i": 511,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "19",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 3009169,
+      "output": "71 0 1 3 19 49 result=UNSAT nodes=3009169 secs=14.8326\n"
+    },
+    {
+      "i": 512,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "20",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 5352409,
+      "output": "71 0 1 3 20 60 result=UNSAT nodes=5352409 secs=19.3934\n"
+    },
+    {
+      "i": 513,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "20",
+        "61"
+      ],
+      "status": "UNSAT",
+      "nodes": 5369099,
+      "output": "71 0 1 3 20 61 result=UNSAT nodes=5369099 secs=23.4362\n"
+    },
+    {
+      "i": 514,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "21",
+        "65"
+      ],
+      "status": "UNSAT",
+      "nodes": 6751777,
+      "output": "71 0 1 3 21 65 result=UNSAT nodes=6751777 secs=30.6659\n"
+    },
+    {
+      "i": 515,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "22",
+        "65"
+      ],
+      "status": "UNSAT",
+      "nodes": 5829855,
+      "output": "71 0 1 3 22 65 result=UNSAT nodes=5829855 secs=15.8353\n"
+    },
+    {
+      "i": 516,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "25",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 2239715,
+      "output": "71 0 1 3 25 33 result=UNSAT nodes=2239715 secs=10.8318\n"
+    },
+    {
+      "i": 517,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "25",
+        "34"
+      ],
+      "status": "UNSAT",
+      "nodes": 1936545,
+      "output": "71 0 1 3 25 34 result=UNSAT nodes=1936545 secs=9.56393\n"
+    },
+    {
+      "i": 518,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "25",
+        "41"
+      ],
+      "status": "UNSAT",
+      "nodes": 2692135,
+      "output": "71 0 1 3 25 41 result=UNSAT nodes=2692135 secs=10.3604\n"
+    },
+    {
+      "i": 519,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "25",
+        "56"
+      ],
+      "status": "UNSAT",
+      "nodes": 3070503,
+      "output": "71 0 1 3 25 56 result=UNSAT nodes=3070503 secs=14.5718\n"
+    },
+    {
+      "i": 520,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "25",
+        "57"
+      ],
+      "status": "UNSAT",
+      "nodes": 2739863,
+      "output": "71 0 1 3 25 57 result=UNSAT nodes=2739863 secs=10.7077\n"
+    },
+    {
+      "i": 521,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "25",
+        "65"
+      ],
+      "status": "UNSAT",
+      "nodes": 5085083,
+      "output": "71 0 1 3 25 65 result=UNSAT nodes=5085083 secs=23.7134\n"
+    },
+    {
+      "i": 522,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "26",
+        "33"
+      ],
+      "status": "UNSAT",
+      "nodes": 2952681,
+      "output": "71 0 1 3 26 33 result=UNSAT nodes=2952681 secs=14.0075\n"
+    },
+    {
+      "i": 523,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "26",
+        "34"
+      ],
+      "status": "UNSAT",
+      "nodes": 2389245,
+      "output": "71 0 1 3 26 34 result=UNSAT nodes=2389245 secs=11.45\n"
+    },
+    {
+      "i": 524,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "27",
+        "41"
+      ],
+      "status": "UNSAT",
+      "nodes": 2738737,
+      "output": "71 0 1 3 27 41 result=UNSAT nodes=2738737 secs=13.4737\n"
+    },
+    {
+      "i": 525,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "33",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 2906167,
+      "output": "71 0 1 3 33 47 result=UNSAT nodes=2906167 secs=11.4359\n"
+    },
+    {
+      "i": 526,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "33",
+        "48"
+      ],
+      "status": "UNSAT",
+      "nodes": 3265537,
+      "output": "71 0 1 3 33 48 result=UNSAT nodes=3265537 secs=12.7405\n"
+    },
+    {
+      "i": 527,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "33",
+        "49"
+      ],
+      "status": "UNSAT",
+      "nodes": 2808199,
+      "output": "71 0 1 3 33 49 result=UNSAT nodes=2808199 secs=13.468\n"
+    },
+    {
+      "i": 528,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "34",
+        "47"
+      ],
+      "status": "UNSAT",
+      "nodes": 3466403,
+      "output": "71 0 1 3 34 47 result=UNSAT nodes=3466403 secs=13.3856\n"
+    },
+    {
+      "i": 529,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "34",
+        "59"
+      ],
+      "status": "UNSAT",
+      "nodes": 3068867,
+      "output": "71 0 1 3 34 59 result=UNSAT nodes=3068867 secs=13.7858\n"
+    },
+    {
+      "i": 530,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "34",
+        "60"
+      ],
+      "status": "UNSAT",
+      "nodes": 3529839,
+      "output": "71 0 1 3 34 60 result=UNSAT nodes=3529839 secs=13.6392\n"
+    },
+    {
+      "i": 531,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "42",
+        "50"
+      ],
+      "status": "UNSAT",
+      "nodes": 3350857,
+      "output": "71 0 1 3 42 50 result=UNSAT nodes=3350857 secs=16.1415\n"
+    },
+    {
+      "i": 532,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "3",
+        "44",
+        "64"
+      ],
+      "status": "UNSAT",
+      "nodes": 6359163,
+      "output": "71 0 1 3 44 64 result=UNSAT nodes=6359163 secs=28.7817\n"
+    },
+    {
+      "i": 533,
+      "case": [
+        "71",
+        "0",
+        "1",
+        "6",
+        "14",
+        "31"
+      ],
+      "status": "UNSAT",
+      "nodes": 4443435,
+      "output": "71 0 1 6 14 31 result=UNSAT nodes=4443435 secs=20.3257\n"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "status": "PASS",
+  "equality_families": [
+    {
+      "targets": 1,
+      "order": 1,
+      "surplus": 1,
+      "representations": {
+        "0": 1
+      },
+      "ratio": 1
+    },
+    {
+      "targets": 2,
+      "order": 3,
+      "surplus": 1,
+      "representations": {
+        "0": 1,
+        "1": 1
+      },
+      "ratio": 9,
+      "one_increment": {
+        "order": 3,
+        "quotient_order": 1,
+        "kernel_order": 3,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      }
+    },
+    {
+      "targets": 3,
+      "order": 9,
+      "surplus": 1,
+      "representations": {
+        "0": 1,
+        "1": 3,
+        "3": 1
+      },
+      "ratio": 81,
+      "one_increment": {
+        "order": 9,
+        "quotient_order": 3,
+        "kernel_order": 3,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      },
+      "two_increment": {
+        "order": 9,
+        "quotient_order": 1,
+        "kernel_order": 9,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      }
+    },
+    {
+      "targets": 4,
+      "order": 27,
+      "surplus": 1,
+      "representations": {
+        "0": 1,
+        "1": 9,
+        "3": 3,
+        "9": 1
+      },
+      "ratio": 729,
+      "one_increment": {
+        "order": 27,
+        "quotient_order": 9,
+        "kernel_order": 3,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      },
+      "two_increment": {
+        "order": 27,
+        "quotient_order": 3,
+        "kernel_order": 9,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      }
+    },
+    {
+      "targets": 5,
+      "order": 81,
+      "surplus": 1,
+      "representations": {
+        "0": 1,
+        "1": 27,
+        "3": 9,
+        "9": 3,
+        "27": 1
+      },
+      "ratio": 6561,
+      "one_increment": {
+        "order": 81,
+        "quotient_order": 27,
+        "kernel_order": 3,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      },
+      "two_increment": {
+        "order": 81,
+        "quotient_order": 9,
+        "kernel_order": 9,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      }
+    },
+    {
+      "targets": 6,
+      "order": 243,
+      "surplus": 1,
+      "representations": {
+        "0": 1,
+        "1": 81,
+        "3": 27,
+        "9": 9,
+        "27": 3,
+        "81": 1
+      },
+      "ratio": 59049,
+      "one_increment": {
+        "order": 243,
+        "quotient_order": 81,
+        "kernel_order": 3,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      },
+      "two_increment": {
+        "order": 243,
+        "quotient_order": 27,
+        "kernel_order": 9,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      }
+    },
+    {
+      "targets": 7,
+      "order": 729,
+      "surplus": 1,
+      "representations": {
+        "0": 1,
+        "1": 243,
+        "3": 81,
+        "9": 27,
+        "27": 9,
+        "81": 3,
+        "243": 1
+      },
+      "ratio": 531441,
+      "one_increment": {
+        "order": 729,
+        "quotient_order": 243,
+        "kernel_order": 3,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      },
+      "two_increment": {
+        "order": 729,
+        "quotient_order": 81,
+        "kernel_order": 9,
+        "surplus": 1,
+        "quotient_surplus": 1,
+        "refined_edges": 1,
+        "kernel_surplus": 1,
+        "pair_defects": [
+          0
+        ],
+        "outside_loss": 0,
+        "identity_both_sides": 0
+      }
+    }
+  ],
+  "uniform_refinement": {
+    "order": 48,
+    "quotient_order": 16,
+    "kernel_order": 3,
+    "surplus": 2,
+    "quotient_surplus": 2,
+    "refined_edges": 2,
+    "kernel_surplus": 1,
+    "pair_defects": [
+      0,
+      0
+    ],
+    "outside_loss": 0,
+    "identity_both_sides": 0
+  },
+  "nonuniform_strict_loss": {
+    "order": 48,
+    "quotient_order": 16,
+    "kernel_order": 3,
+    "surplus": 1,
+    "quotient_surplus": 2,
+    "refined_edges": 2,
+    "kernel_surplus": 1,
+    "pair_defects": [
+      0,
+      0
+    ],
+    "outside_loss": 1,
+    "identity_both_sides": 1
+  }
+}

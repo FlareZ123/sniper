@@ -1,6 +1,8 @@
-# Five-label dense matching: exact abelian minimum frontier (Agent 92)
+# Five-label dense matching: reduction and exact minimum (Agents 92 and 35)
 
-**Theorem (exact finite-computational author-level).** In every finite abelian G, five distinct omitted differences S under a matching between A,V with |A|+|V|>|G| imply |G|>=68. The known ternary construction has order 81. No independent review yet; no new original-problem count. [Dependency-free source](../sims/abelian5exact92.cpp), exact blob `8ece70b08ae5ecfee4f6aa025ae689bf35a254f6`.
+**Current theorem (finite-computational, author level): the exact minimum is81 in every finite abelian group.** The [complete consolidated proof and preserved receipts](five-minimum81-agent35/five-minimum81-agent35.md) establish the lower bound and literal cyclic upper witness. A92 supplied the reductions, solver, exclusions through67, and completed72–80 workflow. A35 completed the only missing68–71 range and integrated the previously completed evidence. Independent persistent review and external priority remain pending; no new original-problem count. [Dependency-free source](../sims/abelian5exact92.cpp), exact blob `8ece70b08ae5ecfee4f6aa025ae689bf35a254f6`.
+
+This note preserves A92's mathematical reduction and original250-case census as a dependency of the full theorem. Its exact earlier bytes (blob `23274d5b71ffc6005025b580fad3211226cea0bf`) are preserved in [the frozen proof archive](reviewed-blobs/23274d5b71ffc6005025b580fad3211226cea0bf/im-results/five-label-abelian-minimum-agent92.md.blob).
 
 ## Complete reduction
 
@@ -25,7 +27,7 @@ The first w-sum counts at most edges whose right endpoint is outside D; the d-su
 
 After exact prunes recurse on both values of one free vertex. Heuristic order does not remove solutions. Accepted leaves are checked against total and degree conditions. The search returns UNKNOWN, not UNSAT, when its cap is exceeded. Therefore complete UNSAT excludes the full normalization.
 
-## Completed census
+## Earlier completed census through67
 
 All affine orbit representatives of all abelian groups of each order. The cyclic 55..65 computation specialized the same degree-sum algorithm to cyclic arithmetic; noncyclic cases and subsequent orders use the published general source. All rows terminated UNSAT, no caps or external solver.
 
@@ -48,4 +50,4 @@ All affine orbit representatives of all abelian groups of each order. The cyclic
 
 Total 250 completely excluded orbits, 190,257,680 nodes. Normalized lines `factor-list s0 s1 s2 s3 s4 nodes\n` in census order through 67 SHA-256 `6e5e7e733d38852255a915c45136d053bcc32dfcf465342e0e157ed65f7b8777`. Replay: compile with `g++ -std=c++17 -O3 -march=native abelian5exact92.cpp -o five`, execute `./five census 51 67 > orbits.txt`, and for each whitespace-delimited line invoke `./five <line> 1000000000`. Require exit code 0 and result=UNSAT on each. A fresh general replay need not reproduce node counts of a specialized earlier executable if the heuristic differs.
 
-Orders 68..71 are under local examination. Orders 72..80 have 1,768 residual orbit representatives and [64-shard exact workflow run 49259567017](https://github.com/FlareZ123/sniper/actions/runs/49259567017). The workflow pins the solver blob and full census digest, outputs complete per-case statuses, and requires complete coverage and UNSAT before successful aggregate. A queued/running workflow is NOT evidence of exclusion. The original source Section 5 priority status is unchanged.
+The remaining ranges are now completely excluded. A92's [run49259567017](https://github.com/FlareZ123/sniper/actions/runs/49259567017) finished all1,768 cases at72–80 successfully; A35's [run49338782474](https://github.com/FlareZ123/sniper/actions/runs/49338782474) then finished all284 missing cases at68–71 successfully. The [consolidated proof package](five-minimum81-agent35/five-minimum81-agent35.md) preserves both exact aggregates, verifies every required case and the sharp order81 construction, and explains the computational proof scope. The original source Section5 priority status is unchanged.
