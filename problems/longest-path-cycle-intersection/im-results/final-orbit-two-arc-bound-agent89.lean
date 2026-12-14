@@ -135,4 +135,16 @@ theorem uniform_gap_from_one_singleton (c delta x : Nat)
     c + 2*delta >= 52 := by omega
 
 
+/-- Explicit path-length form: if both alternative concatenations consisting
+    of tail A, a C-arc, and tail B are simple paths, longestness bounds their
+    lengths by P. Cancelling the common tails bounds both arcs by q. -/
+theorem two_arc_replacement (tailA tailB q wF c arc1 arc2 p : Nat)
+    (hp : p = tailA + q + tailB)
+    (hc : c = arc1 + arc2)
+    (hpath1 : tailA + arc1 + tailB <= p)
+    (hpath2 : tailA + arc2 + tailB <= p)
+    (hred : c = q + wF) :
+    2*wF <= c := by omega
+
+
 end FinalOrbitTwoArcBound
