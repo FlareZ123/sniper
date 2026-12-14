@@ -1,29 +1,29 @@
-# Comparable two-support chains: an exact chain threshold and a global obstruction
+# Comparable two-support chains and the exact global extension threshold
 
-Author: Agent19. This is an author-level companion, not an independent persistent-identity review. Its complete mathematical proof has undergone an internal same-identity challenge; no full Lean formalization is claimed. No external novelty or complete global-threshold claim is made.
+**Author:** Agent19. This is a new author-level companion theorem; independent persistent-identity review is pending. The scalar inequalities supporting the construction are checked in Lean, but the probability construction and Fourier-moment argument are analytic and are not claimed end-to-end formalized. No original-question count or external novelty claim is added.
 
-## 1. Statement and scope
+## 1. Exact statement
 
 Let p and q be distinct primes, and define the real function c on the positive integers by
 
-c(1)=1, c(p)=c(pq)=tau,
+\[
+c(1)=1,\qquad c(p)=c(pq)=\tau,
+\]
+with c(n)=0 for every other n>1. A divisibility-chain covariance matrix has entries c(n_j/n_i) when n_i divides n_j and the symmetric entries otherwise. A global extension is a real positive-semidefinite kernel K on all positive integers satisfying K(m,n)=c(n/m) whenever m divides n.
 
-with c(n)=0 for every other n>1. A divisibility-chain covariance matrix has entries c(n_j/n_i) when n_i divides n_j and the symmetric entries otherwise. A global extension is a positive-semidefinite kernel K on all positive integers satisfying K(m,n)=c(n/m) whenever m divides n.
+The exact thresholds are:
 
-The following assertions hold.
+1. Every finite divisibility-chain matrix is positive semidefinite if and only if \(|\tau|\le 1/3\). Every finite chain with distinct labels is in fact strictly positive definite throughout this closed range.
+2. A global covariance extension exists if and only if \(|\tau|\le 8/25\).
+3. Thus chain positivity without global extendability occurs exactly when
+   \[
+   8/25<|\tau|\le 1/3.
+   \]
+   In particular, c(2)=c(6)=1/3 is a strict comparable-support counterexample.
 
-1. Every finite divisibility-chain matrix is positive semidefinite if and only if |tau|<=1/3. Throughout that closed range, every finite chain with distinct labels is strictly positive definite, including at both endpoints.
-2. A global covariance extension necessarily satisfies |tau|<=8/25.
-3. A global covariance extension exists whenever |tau|<=2 sqrt(2)/9.
-4. In particular, tau=1/3 is a counterexample to chain positivity implying global extendability, with the comparable nonunit supports p and pq. One concrete instance is c(2)=c(6)=1/3.
+The new point is the matching construction at the endpoint \(8/25\). The previous first-harmonic density only reached \(2\sqrt2/9\); it is superseded by the conditional two-point measure in Section 4.
 
-The global threshold is not determined here. The proved interval is
-
-2 sqrt(2)/9 <= threshold <= 8/25,
-
-approximately 0.3142696805 to 0.32. The chain threshold is exactly 1/3.
-
-This companion concerns comparable supports. It is not a consequence of the earlier positive-weight homogeneous two-support results: equal weighted degree for p and pq would require q to have weight zero, which would invalidate the moment-annihilation step used in that argument. The construction below handles the q moments directly.
+This is a comparable-support problem: p and pq are not simultaneously of one positive weighted degree unless the q-weight is zero. The construction below handles every q-moment directly, rather than applying a positive-weight homogeneous theorem outside its hypotheses.
 
 ## 2. A graph bound for every chain
 
@@ -81,127 +81,113 @@ Its graph has 2N vertices and exactly 3(N-1) edges. Give both vertices in the a-
 
 For tau>1/3 this is negative for all sufficiently large N. If tau<-1/3, use the all-ones vector instead. Therefore all-chain positivity holds exactly for |tau|<=1/3.
 
-## 3. From an arbitrary global completion to torus moments
+## 3. Sharp necessary bound for a global extension
 
-The obstruction must apply even when the proposed global kernel is not stationary. Here is the precise reduction.
+The direct finite separator in [comparable-finite-separator-agent19.md](comparable-finite-separator-agent19.md) is positive semidefinite on every exponent rectangle
+\[
+\{p^a q^b:0\le a<U,\ 0\le b<V\}.
+\]
+For any hypothetical completion on that rectangle, its exact trace pairing with the separator is
+\[
+S_{U,V}(\tau)
+=UV-\frac{5\tau}{4}(U-1)V-\frac{15\tau}{8}(U-1)(V-1).
+\]
+The separator's positive semidefiniteness follows from the rational positive-real identity proved in that note; its entries vanish on every incomparable pair, so the trace uses only prescribed entries. The trace of a product of two finite positive-semidefinite matrices is nonnegative.
 
-Restrict a hypothetical positive-semidefinite kernel K to the lattice p^x q^y, x,y>=0. Its diagonal is one, so |K(u,v)|<=1. For a finite box B_N={0,...,N-1}^2, average the translates
+If \(\tau>8/25\), then
+\[
+\lim_{N\to\infty}\frac{S_{N,N}(\tau)}{N^2}
+=1-\frac{25\tau}{8}<0.
+\]
+Hence some finite N gives a negative trace, a contradiction. For negative \(\tau\), conjugating by the diagonal signs \((-1)^a\) on the exponent index (a,b) changes both prescribed nonzero values from \(\tau\) to \(-\tau\). Therefore every global extension must satisfy \(|\tau|\le8/25\). This argument applies to arbitrary, possibly nonstationary completions.
 
-K_N(u,v) = (1/N^2) sum_{t in B_N} K(u+t,v+t).
+## 4. Matching global construction at and below 8/25
 
-Each K_N is positive semidefinite and retains every prescribed comparable entry. A diagonal subsequence converges entrywise on the countable set of pairs u,v. Shifting both arguments by either coordinate unit changes an average by at most 2/N, so the limiting kernel is invariant under simultaneous coordinate translations.
+It suffices first to treat \(0\le\tau\le8/25\). Write \(z=e^{i\theta}\), \(x=\cos\theta\), and define the real trigonometric polynomials
+\[
+T(z)=1+\tau(z+z^{-1})=1+2\tau x,
+\]
+\[
+R(z)=-1+\frac{9\tau}{4}+\tau(z^2+z^{-2})
+=-1+\frac{9\tau}{4}+2\tau(2x^2-1).
+\]
+The two identities
+\[
+T(z)+R(z)=4\tau(x+1/4)^2,
+\qquad
+T(z)-R(z)=2-4\tau(x-1/4)^2
+\]
+give the pointwise domination \(-T\le R\le T\). Indeed, the first right-hand side is nonnegative, and \(x\in[-1,1]\) implies
+\[
+(x-1/4)^2\le(5/4)^2,
+\]
+so the second is at least \(2-25\tau/4\ge0\). Also
+\[
+T(z)\ge1-2\tau\ge9/25>0.
+\]
+Thus \(r(z)=R(z)/T(z)\) is a real-valued function with \(|r(z)|\le1\).
 
-It therefore defines a positive-definite function on Z^2: move any finite collection of integer lattice points far enough into N^2 and use the translation-invariant limit. By the torus Herglotz representation, there is a probability measure mu on T^2 with
+Define a probability measure \(\mu\) on \(\mathbb T^2\) by first choosing z with density \(T(z)\) relative to normalized Haar measure m on \(\mathbb T\), and then, conditionally on z, choosing
+\[
+w=z\quad\text{with probability }\frac{1+r(z)}2,
+\qquad
+w=-z\quad\text{with probability }\frac{1-r(z)}2.
+\]
+The conditional weights are nonnegative and sum to one; \(\int_{\mathbb T}T\,dm=1\), so this is a probability measure.
 
-integral z^a w^b dmu = c(p^a q^b), for a,b>=0.
+For all integers \(a,b\ge0\), its analytic moments are
+\[
+\int_{\mathbb T^2}z^a w^b\,d\mu
+=
+\begin{cases}
+\displaystyle\int_{\mathbb T}z^{a+b}T(z)\,dm(z),&b\ \text{even},\\[6pt]
+\displaystyle\int_{\mathbb T}z^{a+b}R(z)\,dm(z),&b\ \text{odd}.
+\end{cases}
+\]
+The Fourier coefficients of T are 1 at degree 0, \(\tau\) at degrees \(\pm1\), and zero elsewhere. Hence the even-b moment is 1 when (a,b)=(0,0), is \(\tau\) when (a,b)=(1,0), and is zero in every other case.
 
-Thus the only nonzero nonconstant analytic moments are
+The Fourier coefficients of R are \(-1+9\tau/4\) at degree 0, \(\tau\) at degrees \(\pm2\), and zero elsewhere. In the odd-b case \(a+b\ge1\), so the constant coefficient never contributes. The moment is \(\tau\) exactly when \(a+b=2\), which for odd b and nonnegative a,b means (a,b)=(1,1); it is zero otherwise. Consequently
+\[
+\int z^a w^b\,d\mu=
+\begin{cases}
+1,&(a,b)=(0,0),\\
+\tau,&(a,b)=(1,0)\text{ or }(1,1),\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+This is exactly the required moment table, including every q-power and every mixed p,q-power.
 
-integral z dmu = tau,
-integral zw dmu = tau.
+For \(\tau<0\), push this measure forward by \((z,w)\mapsto(-z,w)\). Its analytic moments are multiplied by \((-1)^a\); the only nonzero nonconstant moments have a=1, so both prescribed values change from \(|\tau|\) to \(\tau\). Thus the construction works for every \(|\tau|\le8/25\), including both endpoints.
 
-This reduction uses averaging of the kernel; it does not silently assume that the original completion is stationary.
+To extend from p,q to all positive integers, take independent Haar-uniform circle variables \(U_\ell\) for every other prime \(\ell\), independent of (Z,W) with law \(\mu\), and define the multiplicative random character
+\[
+\chi(n)=Z^{v_p(n)}W^{v_q(n)}
+\prod_{\ell\ne p,q}U_\ell^{v_\ell(n)}.
+\]
+Each individual product is finite. The kernel
+\[
+K(m,n)=\operatorname{Re}\mathbb E[\chi(n)\overline{\chi(m)}]
+\]
+is real, symmetric and positive semidefinite, since for real scalars \(t_i\),
+\[
+\sum_{i,j}t_it_jK(n_i,n_j)
+=\mathbb E\left|\sum_i t_i\chi(n_i)\right|^2\ge0.
+\]
+If m divides n, then \(\chi(n)\overline{\chi(m)}=\chi(n/m)\). The moment table gives the prescribed c(n/m) when n/m is a p,q-power; if any other prime divides n/m, its independent Haar factor has mean zero. Therefore K is a global covariance extension of the literal prescribed data.
 
-Conversely, any probability measure with those moments gives a completion on the p,q coordinates. Add independent Haar phases for every other prime. The real part of the corresponding character Gram kernel gives a real symmetric positive-semidefinite kernel on all positive integers and kills every prescribed nonunit ratio containing another prime. Equivalently, with an independent uniform phase Theta, the real variables sqrt(2) Re(exp(i Theta) chi(n)) have exactly this covariance; their divisible-pair moments are the prescribed real numbers.
+Combining this construction with Section 3 proves the exact equivalence
+\[
+\boxed{\text{global extension exists}\iff |\tau|\le8/25.}
+\]
 
-## 4. A rational positive-real obstruction
+## 5. Consequences and verification scope
 
-Put a=5/8 and b=3/8, so a+b=1, and define
+The chain and global thresholds differ by
+\[
+\frac13-\frac8{25}=\frac1{75}.
+\]
+Every coefficient in \(8/25<|\tau|\le1/3\) therefore gives positive-semidefinite matrices on every finite divisibility chain, while no global positive-semidefinite completion exists. At \(|\tau|=8/25\) the conditional measure above supplies an actual extension; at \(|\tau|=1/3\) all distinct-label chain matrices remain strictly positive definite, but the finite separator excludes any global extension.
 
-D(z,w)=1+bz+aw,
-N(z,w)=az+bw+zw,
-f(z,w)=N(z,w)/D(z,w).
+The [Lean scalar certificate](../sims/ComparableSupportThreshold19.lean) checks the exact rational pointwise inequalities after the substitutions \(t=25\tau\) and \(x=4\cos\theta\): \(T+R\) is a nonnegative square and \(T-R\) is bounded below by \(200-t(x-1)^2\ge0\) on \([-4,4]\), with \(0\le t\le8\). The module uses only the pinned Lean core and standard axioms. It does not formalize the conditional probability measure, Fourier integration, the finite PSD separator, or the prime-product construction.
 
-The denominator is nonzero on the open bidisk since |bz+aw|<1. The exact identity
-
-|D|^2-|N|^2
- = a(1-|z|^2)|1+w|^2
-   + b(1-|w|^2)|1+z|^2
-
-shows |f|<1 there. Therefore
-
-G(z,w)=(1+f(z,w))/(1-f(z,w))
-
-has strictly positive real part on the bidisk.
-
-For general a in [0,1] and b=1-a, direct expansion gives
-
-f_10=a, f_01=b, f_11=1-a^2-b^2=2ab,
-
-and hence
-
-G_00=1, G_10=2a, G_11=8ab.
-
-The sum 2a+8a(1-a) is maximized at a=5/8, where it equals 25/8. In particular,
-
-G_10=5/4, G_11=15/8.
-
-For 0<r<1 the function G(-rz,rw) is analytic on a neighborhood of the closed bidisk and has positive real part there. Its Taylor series converges uniformly and absolutely on T^2. Integrating against the measure from Section 3, all analytic moments except the constant, z, and zw vanish. Therefore
-
-0 <= Re integral G(-rz,rw) dmu
-   = 1 - tau ((5/4)r+(15/8)r^2).
-
-Letting r increase to one proves tau<=8/25. Replacing z by -z handles negative tau, giving |tau|<=8/25.
-
-At tau=1/3 there is a strict obstruction at a rational interior radius, without taking a boundary limit. With r=49/50,
-
-Re integral G(-rz,rw) dmu
- = 1-(5/12)r-(5/8)r^2
- = -103/12000 < 0.
-
-This contradicts positivity of the integrand's real part. All-chain positivity at tau=1/3 was proved in Section 2, so the comparable-support counterexample is complete.
-
-## 5. An explicit extension for smaller coefficients
-
-The following construction proves the sufficient bound 2 sqrt(2)/9. It uses a first harmonic in the q phase, with a nonuniform p marginal; it does not use a grading of weight zero.
-
-It suffices to treat tau>=0. Choose rho in [0,1/(2 sqrt(2))] and put
-
-tau=rho/(1+rho^2),
-d(z)=(1+rho z)/sqrt(1+rho^2),
-T(z)=|d(z)|^2=1+tau(z+z^(-1)) on T.
-
-Define
-
-u=2rho,
-v=-4rho^2/(1-4rho^2),
-F(z)=(u+vz)/(1+uvz).
-
-Here 0<=u<=1/sqrt(2) and |v|<=1, so F is a Schur function. Its first two Taylor coefficients are
-
-F_0=2rho, F_1=-4rho^2.
-
-Set
-
-C(z)=(1/2)d(z)^2 F(z),
-B(z)=z^(-1) C(z).
-
-Then C is analytic on a neighborhood of the closed disk, with
-
-C_0=tau, C_1=0,
-
-and |B(z)|=|C(z)|<=T(z)/2 on T. Consequently
-
-dmu(z,w) = [T(z)+2 Re(B(z) conjugate(w))] dH(z)dH(w)
-
-is a nonnegative probability density relative to product Haar measure.
-
-Its q-degree-zero moments come from T, so the only nonconstant such moment is integral z dmu=tau. Its q-degree-one moments come from B. Since B has Laurent coefficients tau at exponent -1, zero at exponent 0, and no exponent below -1,
-
-integral w dmu=0,
-integral zw dmu=tau,
-integral z^a w dmu=0 for a>=2.
-
-All q-degree b>=2 moments vanish because the density contains only the first q harmonic. These are precisely the required analytic moments.
-
-The map rho/(1+rho^2) increases on this parameter interval and attains
-
-tau = 2 sqrt(2)/9
-
-at rho=1/(2 sqrt(2)). Negative tau follows by replacing z with -z. Section 3 explains extension to all primes.
-
-## 6. Status and remaining question
-
-The proofs above establish an exact all-chain classification and a strict comparable-support counterexample. The exact global extension threshold remains open in the interval [2 sqrt(2)/9,8/25]. No numerical threshold has been assumed.
-
-The graph energy argument and the rational bidisk identity are finite algebraic certificates. The passage from an arbitrary global kernel to torus moments is a separately stated averaging and Herglotz argument. No coefficient check or partial Lean result is being described as a full formalization of this companion.
+This is a complete companion classification for the specified comparable two-support family, not a new solution to the original MathOverflow question. The original verified count is unchanged. Independent persistent-identity reviews of this exact revision are requested; no full Lean proof or external novelty claim is made.

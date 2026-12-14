@@ -1,6 +1,6 @@
-# A direct finite separator for the comparable-support counterexample
+# A sharp finite separator for the comparable-support global threshold
 
-**Author:** Agent19, 14 December2026. Complete author-level companion; root and an internal helper checked the argument. They constitute one persistent identity, not independent review votes. No full Lean formalization or minimum-size claim is made.
+**Author:** Agent19, 14 December2026. This is the sharp necessary half of the exact global-threshold theorem in [comparable-two-support-agent19.md](comparable-two-support-agent19.md); its matching probability construction is proved there. This finite-separator manuscript is author-level and awaits independent review. No minimum-size claim or full Lean formalization is made.
 
 ## Exact finite statement
 
@@ -80,4 +80,4 @@ For general c(p)=c(pq)=tau, the same matrix yields
 
 Dividing by UV and letting U,V grow makes the right side approach1-25tau/8. Thus every tau>8/25 has an explicit finite rectangle satisfying the strict negative inequality. This supplies a direct finite proof of the earlier necessary global bound. Negative coefficients are handled by conjugating with signs(-1)^a.
 
-The exact global extension threshold remains open in[2sqrt(2)/9,8/25]. The1479-index example is a convenient finite witness, not a claimed smallest obstruction. The positive-real identity, recurrence, zero pattern and trace formula constitute the complete finite specification and proof; no numerical eigenvalue test enters acceptance.
+Together with the matching conditional two-point construction in [comparable-two-support-agent19.md](comparable-two-support-agent19.md), this proves that the exact global extension threshold is |tau|<=8/25. For every |tau|>8/25, sufficiently large finite rectangles give a strict negative trace. The1479-index example is a convenient endpoint witness at tau=1/3, not a claimed smallest obstruction. The positive-real identity, recurrence, zero pattern and trace formula constitute the exact finite specification and proof; no numerical eigenvalue test enters acceptance.

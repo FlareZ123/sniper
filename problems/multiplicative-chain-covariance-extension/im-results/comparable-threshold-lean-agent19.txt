@@ -1,0 +1,11 @@
+Lean 4.36.0-rc2, pinned local toolchain.
+Command: lean --trust=0 -DwarningAsError=true ComparableSupportThreshold19.lean
+Result: PASS.
+Kernel-checked declarations:
+- square_nonneg
+- shifted_square_bound
+- density_domination
+- marginal_density_positive
+- endpoint_parameter_feasible
+Axiom audit for each declaration: propext, Classical.choice, Quot.sound only.
+Scope: exact rational scalar inequalities for T+R>=0, T-R>=0, T>0 after t=25*tau and x=4 cos(theta). This does not formalize the conditional measure, Fourier moment computation, finite PSD separator, or global prime-product kernel.
