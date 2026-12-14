@@ -1,4 +1,5 @@
 import Init
+import Init.Data.Rat
 
 /-- Minimal field-like laws needed for the successor-to-addition argument. -/
 class ScalarDivision (K : Type) where
@@ -17,7 +18,7 @@ namespace ScalarDivision
 
 variable {K : Type} [ScalarDivision K]
 
-/-- A multiplicative map preserving zero and successor on a field is additive. -/
+/-- A zero-preserving multiplicative map preserving successor is additive. -/
 theorem successor_mul_map_add
     (f : K → K)
     (hzero : f ScalarDivision.zero = ScalarDivision.zero)
@@ -62,3 +63,26 @@ theorem successor_mul_map_add
       _ = ScalarDivision.add (f a) (f b) := ScalarDivision.add_comm _ _
 
 end ScalarDivision
+
+instance : ScalarDivision Rat where
+  add := Rat.add
+  mul := Rat.mul
+  div := Rat.div
+  one := 1
+  zero := 0
+  add_zero := Rat.add_zero
+  add_comm := Rat.add_comm
+  mul_one := Rat.mul_one
+  mul_add := Rat.mul_add
+  div_cancel := by
+    intro a b ha
+    exact (Rat.mul_comm a (b / a)).trans (Rat.div_mul_cancel ha)
+
+theorem rat_successor_mul_map_add
+    (f : Rat → Rat)
+    (hzero : f 0 = 0)
+    (hmul : ∀ a b, f (a * b) = f a * f b)
+    (hsucc : ∀ a, f (a + 1) = f a + 1)
+    (a b : Rat) :
+    f (a + b) = f a + f b := by
+  exact ScalarDivision.successor_mul_map_add f hzero hmul hsucc a b

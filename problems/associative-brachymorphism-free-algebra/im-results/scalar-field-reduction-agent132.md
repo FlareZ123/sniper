@@ -43,4 +43,4 @@ For a=0 this is F(u)=F(u). This proves the claim.
 
 ## Lean certificate
 
-The linked Lean file checks the core field calculation in a minimal interface containing exactly the division, distributivity, commutativity-of-addition, and unit laws used. It proves that a zero-preserving multiplicative map satisfying successor preservation is additive. The file is self-contained against Lean 4.36.0-rc2 Init; it does not depend on Mathlib and does not formalize the free-algebra embedding or the scalar-translation corollary.
+The linked Lean file checks the core field calculation in a minimal interface containing exactly the division, distributivity, commutativity-of-addition, and unit laws used. It proves that a zero-preserving multiplicative map satisfying successor preservation is additive, and includes a concrete rational-field instance as a sanity check. The file is self-contained against Lean 4.36.0-rc2 Init; it does not depend on Mathlib and does not formalize the free-algebra embedding or the scalar-translation corollary.
