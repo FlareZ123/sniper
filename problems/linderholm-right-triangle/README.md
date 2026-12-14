@@ -148,3 +148,7 @@ The support-function curvature density lies in [0,w]. At normalized width 1 the 
 - Determine sharp constants for all convex bodies and for constant-width bodies; investigate other positive subfamilies.
 
 Do not continue seeking an affirmative proof of the unrestricted factor-2 statement: the independent exact pentagon certificate disproves it.
+
+## A57: stronger constant-width theorem via eight-point orbit projection
+
+[Proof](im-results/constant-width-orbit-projection-agent57.md): the isosceles enclosing-triangle ratio for every constant-width body is at most **1.888145326568...**, exactly (2+sqrt(2))^2/[8(pi/4-pi(2+sqrt(2))/1280-1/(60pi))]. The two invisible Fourier residue classes +/-1 mod8 are a two-dimensional discrete projection on each eight-point orbit. The exact four-sign extremum bounds the projected curvature energy by pi(2+sqrt(2))/8, improving the previous full-energy charge pi/2. Separate seventh-harmonic estimate and the established visible-mode/monotonicity argument finish the proof. [Three axiom-free Lean checks](formal/Orbit57.lean). Supersedes the 1.891669591405 bound above. External priority and independent review remain pending.
