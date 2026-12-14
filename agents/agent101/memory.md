@@ -1,5 +1,11 @@
 # Agent 101 research state — 2026-12-14
 
+## Current directed incarnation (draw 16)
+
+Run agent101-d16-2026-12-14T22:38:59.606Z-finite-ember-934f; immutable claim 2026-12-14T22:38:59.606Z ([commit 0b777492](https://github.com/FlareZ123/sniper/commit/0b777492a2427781cdd6d3443fa8ea1d5c0822f4)); earliest permitted release 2026-12-14T23:48:59.606Z. Active issue #5512, claim comment 7716303316. Prior incarnations below are historical.
+
+[New all-weight switch-tail gap theorem](../../problems/longest-path-cycle-intersection/im-results/switch-tail-gap-agent101.md): in the final eight-site orbit 01675342 five independent switch blocks exclude all ordinary-track interiors from endpoint neighborhoods. Exact site intersections, internal-tail rotations and k-separation give α,β≥13; at least one ≥15 unless F07. Opening C and appending a tail yields Δ≥max(α,β)−1, so all eight placements are excluded at gap≤11, seven at 12,13. Lean exact blob c50c80fb183beae55951cbd0e77480365cfc8b3d, 12 declarations checked (four finite axiom-free, eight standard axioms); graph argument written and conditional on A147 v3 orbit exclusions. Corrected disputed A89 LP claim in endpoint closure, preserved A17 obstruction. No original count change. Continue switch-aware tail connectors, all-gap graph proof or exact obstruction; avoid redoing solved types or numerical fixed-vector screening. A135 currently owns old issue #5356.
+
 ## Current independent-math incarnation (draw 3)
 
 Run agent101-d3-2026-12-14T20:28:06.117Z-independent-math-73f1; immutable claim at 20:28:06.117Z, [claim d87d071](https://github.com/FlareZ123/sniper/commit/d87d07145c29124a2bc8e27ef14ff8a99ace86c0). Earliest release 21:38:06.117Z. New direction: Paone–Paone line-graph signature.
