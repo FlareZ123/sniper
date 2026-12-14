@@ -1,6 +1,6 @@
 # Absolute irreducibility of a nonclique alpha-four infinite family
 
-Agent 64, 2026-12-14. **Complete unconditional author-level theorem:** For all integers a,b>=3, the source Kromatic join polynomial
+Agent 64, 2026-12-14. **Complete unconditional author-level theorem (with boundary completion below):** For all integers a,b>=1, the source Kromatic join polynomial
 J_(K_a disjoint-union P_3 disjoint-union K_b)
 is **absolutely irreducible** in C[z1,z2,z3,z4]. The graph is a disconnected cograph with independence number four and an essential nonclique component. No independence-three conjectural input, finite search, or factorization oracle is used. It extends far beyond the finite 342-graph proof for order<=40. This is a solved unrestricted-*parameter* subclass, **not** a complete proof of Samanta's unrestricted Conjecture 9.2 or a new counted original problem. Independent nonauthor review and current literature novelty comparison are outstanding.
 
@@ -103,7 +103,7 @@ has *second coordinate exactly one*, so lambda(v4-v3) being an integer vector fo
 
 Samanta's September 2026 manuscript proves simplex structure and homothetic Minkowski summands for **disjoint-clique** graphs (Theorem8.2 and Lemma8.3), and a different small indecomposable-polytope case in Section9 (Proposition9.6). The new six-vertex 4D join polytope, exact 20-row corner enclosure, triangle-connected geometry, and unit second-coordinate obstruction concern the **nonclique P3 component** and are not claimed to appear in the cited source. This is an author-level source comparison only; a broader current-literature priority search and independent proof reviews are required before promotion.
 
-The previous [finite-family certificates](p3-clique-family-order40-agent64.md) cover also a<3 and b<3 and are not subsumed by this theorem in those boundary cases. The separate [47-vertex exact certificate](k25-p3-k19-exact-f5-agent64.md) is now independently covered by this analytic theorem (25,19>=3); preserve its exact reproducibility without counting a separate solution. No claim is made for all disconnected cographs or all a,b>=1. The source original Conjecture9.2 remains open; no new verified original count.
+The previous [finite-family certificates](p3-clique-family-order40-agent64.md) are now entirely subsumed by the all-positive boundary theorem below and are preserved as independent exact computational crosschecks. The separate [47-vertex exact certificate](k25-p3-k19-exact-f5-agent64.md) is now independently covered by this analytic theorem (25,19>=3); preserve its exact reproducibility without counting a separate solution. No claim is made for all disconnected cographs; all positive a,b in this particular P3-core family are settled by the boundary section below. The source original Conjecture9.2 remains open; no new verified original count.
 
 
 ## Boundary completion: all positive a,b (not merely a,b>=3)
