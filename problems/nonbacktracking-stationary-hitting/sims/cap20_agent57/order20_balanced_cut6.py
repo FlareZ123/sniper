@@ -67,6 +67,8 @@ def certify(full, k, threshold):
     p[:, :19, :19] = proposed
     diag = np.diagonal(p, axis1=1, axis2=2)
     diffs = np.abs(diag[:, :, None]-np.swapaxes(p, 1, 2))
+    maxdiff=int(np.max(diffs))
+    assert maxdiff+2*err < 2**63, (maxdiff, err)
     currents = np.where(full < 0, diffs+2*err[:, None, None], 0)
     assert np.max(currents) <= 2*Q
     # At most400 summands, each <=(2Q)^2; asserted to fit int64 above.
