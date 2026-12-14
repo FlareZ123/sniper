@@ -65,3 +65,15 @@ Thus exponentially many rank-carry contributions can have a uniformly bounded al
 
 This points to a more specific structural route than another scalar Kraft estimate. In the source prefix trie, only terminal vertices and genuine branching vertices are combinatorially special; there are at most (2|C|-1) such vertices. A plausible route is to construct a global rank-carry/split schedule in which every *downward split* is charged to a distinct terminal-or-branching event of that trie. Establishing such a charging map (or finding a counterexample to it) is a concrete next proof obligation. It would control the unweighted count directly, bypassing the exponentially small central-rank tilt weights.
 
+
+## Alternative route: a finite-state residue graph
+
+The critical score is (S(w)=3A(w)-2|w|). The modular-return result handles the special case (S(w)=0\pmod M) for every source word. A possible extension is to retain the residues rather than require them all to vanish:
+
+- Form a directed multigraph on (mathbb Z/Mmathbb Z), with one edge for each source word (w), from (r) to (r+S(w)pmod M).
+- The graph has (M) states and (n=|C|) labelled edges. A spanning forest has at most (M-1) tree edges; the remaining cycle edges are at most (n).
+- The modular-return construction applies directly to loop edges. The new missing lemma would synchronize non-loop edges using state-dependent (a)-markers and rank carries, with total orbit/split cost (O(n+M)).
+- Taking (Mle n) would make this a linear bound if the synchronization lemma can be proved while preserving each length's weighted profile.
+
+This is only a proposed reduction. In particular, a graph spanning tree by itself does not preserve Parikh weights or produce a prefix code; the required state-dependent marker/carry construction is the substantive open step. Its attraction is that it generalizes the modular subgroup reserve to arbitrary score residues and uses unique decipherability through the labelled path structure.
+
