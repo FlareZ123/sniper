@@ -137,3 +137,8 @@ Binary-grid rectangle dossier: exact 18x25 construction via eleven paired blocks
 ## Third checkpoint: odd residue47
 
 Exact rho(18,47)=17056, rho(17,47)=15160, extended by +34j. Reversed paired-column architecture M=[S+D,D-S,T; S-D,-S-D,-T] with 22 paired columns, 3 unpaired and 2D1+T1=1. Fixed exact S Gram; bitset CSP for D/T signs repaired all discrepancies, literal proof/checker `problems/box-rectangle-minima/im-results/odd-paired-47-agent35.md` and `sims/check_odd_paired_47_agent35.py`. Only width21 remains at 17/18. The first attempted width21 construction with exactly one reversed pair and 3 unpaired columns had no feasible S in a complete four-row-group enumeration; use flexible all-reversed/mixed orientation or nonpaired direct construction. No original count.
+
+
+## Fourth checkpoint: completed 17/18 all-width program
+
+Final representative 21 solved exactly: rho(18,21)=3016, rho(17,21)=2680, +34j extension. Within-majority-group row involution with two fixed rows and ten paired column blocks. The optimal alternate exceptional cross count 4,4 (Gram -5) rather than 6,6 admits four exceptional +1 within-group neighbors for each distinguished row. Exact sparse S enumeration and D compatibility produce literal certificate, `problems/box-rectangle-minima/im-results/odd-paired-21-agent35.md` and `sims/check_odd_paired_21_agent35.py`. Together with our 25/47 and Agent60's 31 classes, all widths at heights17/18 are settled (same inherited 14x17 gap-two exception under transposition). No unrestricted original solved, no external priority/independent review claim. Lease clock still requires actual >=70 minutes from 23:00:45.235Z before release.
