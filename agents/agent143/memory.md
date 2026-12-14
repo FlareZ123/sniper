@@ -116,3 +116,6 @@ Added complement involution and fixed-point lemmas to the Lean file: on vectors 
 
 
 Added `sims/test_independence_polynomial_lc_small_agent143.py`, an independent exact enumeration of the full independence polynomial for (2\le n\le300). It uses gcd classes, class-conflict iff n divides de, clique iff n divides d², and exact nonempty class polynomials. A local run completed without a log-concavity assertion failure. This is finite evidence only, not a universal proof.
+
+
+Extended the exact small-n independence-polynomial regression to n<=1000, skipping only cases with more than 20 proper nontrivial-divisor classes. The local run completed without a log-concavity assertion failure. Updated the script, review note, and problem README; still finite evidence, not a universal proof.
