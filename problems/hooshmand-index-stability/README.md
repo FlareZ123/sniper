@@ -1,6 +1,6 @@
 # Hooshmand: finite k-index stability and cyclic subindex densities
 
-**Status (2026-12-14): open for research; complete author-level theorem for the abelian k=3 subcase, plus an exact correction to the accessible July 2026 cyclic-density proposal.** Neither is promoted to a verified original result. Independent review and source-revision/priority checks remain necessary.
+**Status (2026-12-14): open for research; complete author-level classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, group-wide abelian k=3 classification, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
 
 ## Source and precise targets
 
@@ -15,6 +15,16 @@ The minimum and maximum possible |B| are the lower and upper subindices. A group
 **Result A:** completely classify finite abelian 3-index-stable groups, including the vacuous groups of order <3. This is a special case of the original broader Problem II(b); general nonabelian groups and k>=4 remain open here.
 
 **Result B:** the July Remark 2.11 proposes a list of n for which the count of index-unstable 2-subsets is n phi(n). We prove its even part, disprove its unrestricted proposed list, and classify the odd solutions with at most four distinct prime factors. The unrestricted odd classification is not solved, and the proposed list may have been corrected in v2.
+
+## Stronger classification: every individual three-subset
+
+[Full proof, sharp finite-order cutoff, all 81 stable lattice forms, and density formula](im-results/triple-classification-agent35.md); [exact standard-library checker](im-results/triple-classification-certificate-agent35.py).
+
+A new local equal-neighborhood packing replacement, first in the triangular lattice and then in its 18 short-relation cylinders, proves that every stable triple generates (after translation) a group of order at most 34. An exhaustive integer enumeration of all 859 admissible Hermite normal forms through order 34 leaves exactly 81 stable forms and sharp maximum generated order 19. This classifies all individual stable triples, not only the groups in which every triple is stable. The common subindex follows from the listed lattice form and coset multiplier.
+
+For cyclic C_N the count is exactly N/6 times the sum over divisor orders m of the following weights:
+`3:2, 4:6, 5:12, 6:18, 7:30, 8:36, 9:36, 10:48, 11:90, 13:24, 14:36, 15:48, 19:36`.
+All other weights vanish. In particular stable triples exist iff 4 divides N or gcd(N,3*5*7*11*13*19)>1, and their density is uniformly at most 422/((N-1)(N-2)). This completes Project 2 for k=3 at author level, for all N. A general-k or nonabelian result is not claimed.
 
 ## A. Complete abelian 3-index-stability classification
 
@@ -149,5 +159,5 @@ For arbitrary odd n the number of primes cannot be bounded by this argument. In 
 
 1. Independent review of the abelian theorem and exact witnesses; consult v2 and literature for status before counting any original result.
 2. Nonabelian k=3: same coset-local reduction for right subfactors, but the 2-generated subgroup need not be abelian. Exclude candidates using explicit small subgroup witnesses; handle left and right by inversion for global k-index stability.
-3. Classify individual stable triples in cyclic groups, equivalently well-covered triangular-lattice Cayley quotients. The group-wide abelian theorem above is not this stronger classification.
+3. The individual stable-triple classification is now complete at author level; review its local replacement reduction and exact HNF certificate. Extend the method to k>=4, or develop a nonabelian analogue.
 4. The odd density equation beyond four primes is a number-theory problem of separate difficulty, including Lehmer-type constraints. Avoid an unsupported universal classification.
