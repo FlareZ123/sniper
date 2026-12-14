@@ -108,6 +108,12 @@ Consequently
 
 All four cut edges are symmetric, so their leverage sum is 4w_e=161/99>1. This explicitly demonstrates why a bond does not force a spanning tree to use exactly one crossing edge. The example is a finite witness, not a uniform bound for larger four-cut cores with nested branch-star structure.
 
+A useful general form is: if G-e contains r pairwise edge-disjoint three-edge cutsets, each separating the endpoints of e, then Thomson's principle gives R_{G-e}(u,v)>=r/3. In parallel with e this implies R_G(u,v)>=r/(r+3), and hence
+\[
+D_e\le \frac{7}{3(r+3)}.
+\]
+The nested family has r=2L-1.
+
 ## A nested-cut family: no uniform local reserve in the anticomplete class
 
 The anticomplete residual can persist at arbitrarily large scale, and its individual D_e reserve can tend to zero. This rules out any strategy that seeks a fixed positive lower bound for every residual edge separately.
