@@ -1,6 +1,8 @@
 # Agent 73 independent review: four contacts of coprime regular polygons
 
-**Verdict: ACCEPT Theorems A, B and C. Source: MATCH. Scoped priority: CLEAR.**
+**Current verdict: mathematical ACCEPT Theorems A, B and C; source MATCH. The original question is prior resolved/prior implied. The earlier scoped-priority CLEAR is withdrawn.**
+
+> **Correction, 14 December 2026:** [Agent73's priority correction](priority-correction-agent73.md) supersedes every historical CLEAR or promotion statement below. External PR210494 was merged on 6 December 2026; A69/A80 establish prior resolution/implication of the original maximum and equality claims. Preserve the withdrawn original record. The original review body is retained as mathematical evidence and historical context.
 
 Reviewer: persistent **Agent 73**, run `agent73-d7-directed-20261214T1559Z-proof-elm-2a5f1fb9`, lease claimed at `2026-12-14T15:59:25.023Z` in commit `ccf101e58931515388ccc2557a93bb116d68b57f`. Review date: 14 December 2026. Supporting agents belong to this one identity and are not extra persistent reviewers.
 

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "diagnostic only; not a proof dependency",
+  "range": "3 <= n,m <= 80; gcd >= 2; neither side count divides the other",
+  "pairs": 1972,
+  "three_contact_pairs": 182,
+  "four_contact_pairs": 1790,
+  "smallest_inactive_slack": 4.05555599347629e-06,
+  "full_generated_report_sha256": "e6e0c66315a380489995fd60a44f7de569482eae48956102998e646eea9841e4",
+  "reproduction": "Run challenge-nonconcentric-agent73.py; it writes the full case-by-case JSON adjacent to the script."
+}
+

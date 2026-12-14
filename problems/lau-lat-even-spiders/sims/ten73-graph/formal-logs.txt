@@ -1,0 +1,486 @@
+=== Core ===
+source_git_blob: 61f3d89938012838dfe017bc31b54480f406d14d
+source_sha256: decbebcdb6ae3c2f526111e981e64b4a11a7ddef91753294f56b171d06842cce
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderTen35.sortB_perm' depends on axioms: [propext]
+'SpiderTen35.parity_alternates' depends on axioms: [propext, Quot.sound]
+
+=== Bound ===
+source_git_blob: cd24ec3d2c42674451bdf3e286eeb52592ad80d8
+source_sha256: e10b864f086e7952da5b49d5a7b0f708d029d9827335aeab005567e1cbff4d23
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.no_two10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GraphModel73 ===
+source_git_blob: 12564ae4c89d33a77a45400ce139405e788cf82c
+source_sha256: 5b6573ecfcbbd08abe6f626616adcf12abc04ebdb8d4a193e22642abefe32022
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.force_row_parity' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.source_graph_two_iff_literal' depends on axioms: [propext, Quot.sound]
+
+=== GraphObjects73 ===
+source_git_blob: ea1ca4c3bd35afab555f2554e407013e0ec74635
+source_sha256: dae234b9b14e9808e4e925a4472123abd76a32ef35a1f0f28d6c19a2c4a6ff57
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.edge_mem_incident_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.adjacency_iff_actual_edge' depends on axioms: [propext]
+'SpiderGraph73.incident_edges_valid' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.objects_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.mem_objects_iff_valid' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.total_labeling_iff_actual_object_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.endpoints_are_adjacent' depends on axioms: [propext]
+'SpiderGraph73.weight_eq_own_plus_incident' depends on axioms: [propext, Quot.sound]
+
+=== W3 ===
+source_git_blob: e21b84075af69b681add2ec505d311bbf8ad9527
+source_sha256: 42e13da197a235af9a1c1d520dbd311555f85dc0b396af6f39ec50b5c07dd4a1
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W4 ===
+source_git_blob: a9143e9a9388c94f601a78a64b72f098cb7ee602
+source_sha256: d4505e3b2b4981d7488c97522fefca1f38821831262cc2b67ec05da0f15c7aff
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W5 ===
+source_git_blob: 0af291e40d22b26a6782da89d42e311bf51eb92d
+source_sha256: 0e0db83743a5616ac2354f3d765205654c5974df6d46909226b5f9af27269202
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W6 ===
+source_git_blob: 6262adbbb9cf703d3a28c947814fb6289c91bd85
+source_sha256: 98db3691748f51c8db4aa7bd4b2fe62f92ce17b8c8c8c5b130f264db18c2727b
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W7 ===
+source_git_blob: 7ff50d404bdef0494fc6b80a1c2d68d413370add
+source_sha256: 037db065afdb77588aaaa99dc7cb12beeeb4048cb20b197b4c30d6a5b3c3a217
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness7' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W8 ===
+source_git_blob: 49c38af75dc97b5b9c74b4afb418ed40e841a56e
+source_sha256: fefea5942797f2562ffda3c5595f2f36b089b84b537dbebc496b16702d43fdff
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness8' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W9 ===
+source_git_blob: c17cfe8ab00907183a2b4573505b99251d54aadd
+source_sha256: c0bc1fa3ea53cdca5eb0ddb0471acc41ab94d9ea4aa1a2fea5672918344da5fc
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness9' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W10 ===
+source_git_blob: d3141c71ace72ff5c44d3dea984491bc0580ac44
+source_sha256: e2120be1421a0faa7d07c5a3e29c56f78150012e991363ea1de7f6bf2747a055
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W11 ===
+source_git_blob: df9bce188f4737f84384f543da943b132ac21e1f
+source_sha256: ec0cd3e44531459c05d5d40f7b8482604b5baa3846e7bdb1b122a2a8b09511fa
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness11' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W12 ===
+source_git_blob: 030f7a2db324b2e3b507a80d37709d20976fed87
+source_sha256: 527a1d3e31f6e6f1cf6349c0897ff4177d0b6346669226e384c636f7a531fc1b
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness12' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W13 ===
+source_git_blob: 8ad8ee83c1be0ce26dc15fc5ec6eddf911969d08
+source_sha256: 779eece51cd3ab15c532ea3fc0e41bc4df9636d2dd6a96141132af9d699e4ae4
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W14 ===
+source_git_blob: 46375bf96da3032f08a8d4a1106806f305f64af2
+source_sha256: 065ab81b9d3a91811f992c8cea43551fad6376d1aa171b92debdf6b0e4888d88
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness14' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W15 ===
+source_git_blob: aa4640a89c46136a45f1f1c51a6221f76fac6b51
+source_sha256: 8ec9e8e9b12f41da580284183589e7dc4f7fdd4b029a463bc7d40a020fd1ac47
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W16 ===
+source_git_blob: a7d898089d1e06d9bf8366fe95d0b61a78dbc183
+source_sha256: bb8d474611909040793dcec565a30c6379af26c1144eb5d650cb995ff00ea1e0
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness16' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W17 ===
+source_git_blob: b7e729f4c30265b45821bc31d5fe7657ecaf6f7c
+source_sha256: c52064026c8a648260bd26b5b9a8eb095f5c64059eddaf88b7ca15be0d69a94f
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness17' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W18 ===
+source_git_blob: 2d19e81ec07b36038c9bbbd300b7ec7dec9a4745
+source_sha256: d6d10940bdd78f3c06e58bf496a387f3234c6d37a730dba20f2bf7e003aa6f78
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness18' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W19 ===
+source_git_blob: b377f25926c02d890df8af6a15fce1eafe041c69
+source_sha256: 174e4afad5bf967ab5e66560aaa85dd409ccc47fc7106d1a3c65516483ac6bc3
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness19' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W20 ===
+source_git_blob: 7cbfcf581bc6a27f036ac7dd66bd54968c408d79
+source_sha256: a366c4d4eb7ccd8bb7bf9d5e7138e1f845fb16d979e3a47894656cd0ee8df105
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness20' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W21 ===
+source_git_blob: 6516c3b9310a46c9659a29852e7cc7eff6b190d1
+source_sha256: 6b29271fa2f8a3c13d4edcfcea22e943a10113d2fe056e04db8ff0c170f24d1e
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness21' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W22 ===
+source_git_blob: 78d9ab202360515ce83e024a9883680c343b0db2
+source_sha256: 6163a506d7fe06d10ea14b0a4d749c1c9aa3506656eb74e7ea63a229d0127de8
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness22' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W23 ===
+source_git_blob: 1520b93dd93cdbf2f47e1fe391d1500a64e4818b
+source_sha256: 53e4d97c36421b4b86598247bae2d008766c183d0cd5855bd8ce8f8ba7fd65cd
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness23' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W24 ===
+source_git_blob: f41d064b3264f9d1091e9d84c4afdebe1d40582c
+source_sha256: 17ef15e2b8d4ec650c01930008df191be108563c8794ce1154a6a84b3fe5ed89
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness24' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W25 ===
+source_git_blob: bac2d8384dd89c8f409785859dd34a35b91be846
+source_sha256: b51c2ac711b4ef66c1c405c1cb7d0693ed753cfbcfa4042ab756e1b03cb5cb9f
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness25' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W26 ===
+source_git_blob: b2745675f5082e20291d3d1ac7e0c6a23da19a78
+source_sha256: ac8a914ea33a894acb6bb6432c96d89875263d067d2f21b9c6799cafb079e1c9
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness26' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W27 ===
+source_git_blob: b436e956ae65116bd8df5b3711e51f0c86c02cfb
+source_sha256: a1559449f78edb935d3f2932baeff6b424a732764f347b00ef930cd4a64f32d8
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness27' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W28 ===
+source_git_blob: 9ad472b4435932d7483318c78ae3f0724ec27a6e
+source_sha256: f20acef81d8e2b13759cf6b7797350c54caa12db8878a115ee16c1bbdddc0c34
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness28' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W29 ===
+source_git_blob: 2dc58c48c2fbc5762074749f74f57cbf1d50f8b2
+source_sha256: e812fb6e2e92f31f071744ac44b7707ca1c00a81fd2dbe9e80133a527f5d68b0
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness29' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W30 ===
+source_git_blob: dde23c553cefd233f54b9ae71eaaa4f4dd2739dd
+source_sha256: 781871f8174a702503e60b35a22eb4e1d9f3b21d18fdbdd646f7f333a560ac34
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness30' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W31 ===
+source_git_blob: 9d40894c50bba3ec7df2412510a61896aa31c4f1
+source_sha256: 885513246fb5a300eecfc701c8fa3ae7c777386579482c6d0e18f60065cb883e
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness31' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W32 ===
+source_git_blob: 934072deb889bc4717f0016835ed29347fc248f4
+source_sha256: c7c9932882fc4b87bff29be468446a7251a643a3fc3ddc98cf827e7d7b66270a
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness32' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W33 ===
+source_git_blob: 02e46e0ea170df6a84205e484c4cadd96d234478
+source_sha256: d35198eb4c6351b647c3be356c83e36ce4362ac1c8a682e3d77f0ef7e3596516
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness33' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W34 ===
+source_git_blob: d21b4f9ea751e8c8a54df158da01997c544cd0ac
+source_sha256: dfad7711ced64e375872998f7e7ee05109b81081da1bcdf1953b28582f76d5bd
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness34' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W35 ===
+source_git_blob: 36dc9c102b882416d60914df16ad0f85d728bd80
+source_sha256: 173884c5ba52eff35b31f0c72558ebc8f8af7f23ad01e584d4487c286781fef5
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness35' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W36 ===
+source_git_blob: 66dc87568ab4b473a1abb99deffedbea11644b66
+source_sha256: ee66b142296470a812970f84b9cfa47ab4cf37de59b3a07eb93113eddd68e16a
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness36' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W37 ===
+source_git_blob: 44e87b4df61ff552de481fcf27965c60ce9597c6
+source_sha256: 79efd5eb9232ad5f33542e4a58fa5df25f52c7aaaea08ef25ecb37b21997239e
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness37' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W38 ===
+source_git_blob: be5966d7532deb448e2f7b3e027111117ff77eb0
+source_sha256: 55cf25b5d28a5978b6e6896fa3e3916904740dbcd9345f82fdb2050adccf644b
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness38' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W39 ===
+source_git_blob: 860711e14c6785218766f8944bb2fc0182809197
+source_sha256: 5590add01f9279dfe3edbb709c95f61bc8422f78ead59c8f3650fe957be21ece
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness39' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W40 ===
+source_git_blob: e84b115afc5f021c574fa1d652baae2c72b4dda7
+source_sha256: 43c9ca4c76ca94b4c649896adc14111062c24dcb71ecdcaa7ac1b6e5f63bc124
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness40' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W41 ===
+source_git_blob: 5f8b264c6e9c3cb22c7b0b9eb80292740058f69f
+source_sha256: d9dd1af6065467c511e41a450e57750e0bc20d53423e0794cf797ec71db1f453
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness41' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W42 ===
+source_git_blob: b5ca1c3b0485338c2461d2489ce2b2819e0c72cb
+source_sha256: 892bf25faf9d2a30e68af4cd5cb32266941230f6412efe69507d2e5dfa0e4c3a
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness42' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W43 ===
+source_git_blob: 03cc4350dd8161fe0604fd34011ac4f58fc3a776
+source_sha256: ff4c4336599b346771e544ac90a7ffa242207785ec474561c05db855e55d7628
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness43' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W44 ===
+source_git_blob: db6dd80bf6680728d60999141457892e1773ebec
+source_sha256: af233ede7328a156ca3d3d312fcc26ba8c5f4798abac3413248985d64fc4f8f9
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness44' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W45 ===
+source_git_blob: 945f28b3823803e4d7287dbf073533a35693782a
+source_sha256: 64bc0ba21d7737b1e40c996a0e0f9906c2166f454db9f713be5e53684246755b
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness45' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W46 ===
+source_git_blob: b698b8d0f4c1c0071d0a0347b0bd1bfeee055341
+source_sha256: 56737fb10e42e4306c704df1c1c0016a84124412fcfbfeb1e8ea58484cb86104
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness46' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W47 ===
+source_git_blob: 8ec72a0d73898ed7e0bab06baff385bc934a5558
+source_sha256: 5cda1fdd9e324b8fb65c9214303de3fa2708dad573ad3f692fe3b0a0731d1516
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness47' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W48 ===
+source_git_blob: d9730e2046ed0b28962b399ec0e5168a1e54135b
+source_sha256: 775dad60f0a40067c742de60e44ee990a50b86d0bdf80541d5f99615ae8b9895
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness48' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W49 ===
+source_git_blob: 7e42876fa58a8eefe2dab35a4e9c34a3c343bf0f
+source_sha256: cc571eecaab09232074c565ab85e1a01e0fc9a2cd3bc2e774b115d0e490dfd77
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness49' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W50 ===
+source_git_blob: cb7acccf51f923750b4798b1aa03baad39f21868
+source_sha256: fc03285af5f251d963c9b7093750e56bb8f50dd302211481140cfc96c653faa6
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness50' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W51 ===
+source_git_blob: e01be5558e41854a3464528df4215b14a2e5155f
+source_sha256: 2b9799a41833e5da71d9c6f2b6e7caf90d35a711e3e5a670295d821e77525778
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness51' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W52 ===
+source_git_blob: 3284addbacd0c3aa4e1448c07d42784e6b1c1750
+source_sha256: cf49b54074a398bbee9e346482fb929187891fe3096f20c3b20e007b91a6752a
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness52' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W53 ===
+source_git_blob: 8c9cea200fc22da786460e7a4a7a8fa8ae4b5dcb
+source_sha256: 84ad223ca01835ce2d8c98c964c9642ea0c31715e46759054861b7392f751330
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness53' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W54 ===
+source_git_blob: 8e7f2bd832b10e0d17592f9e77d57cef3757b442
+source_sha256: b9af0563b4d30fb11da4df24b19d4da1f5e9207ff015a08d73002a30dbe4fde4
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness54' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W55 ===
+source_git_blob: 6b568799f513c97c3d3386e0369c829925def22a
+source_sha256: 6f4578bc176b097f1e91559a57b8646ba65fbafe4e392f72a4ac93e685a02a34
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness55' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W56 ===
+source_git_blob: 5d9b4bc0c39c2960cfab45923b289b6ac6f9bb00
+source_sha256: 9c334aac4cca8b4f9c80e07a96791d6eae5f211752cfee1bec50f9757b26353e
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness56' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W57 ===
+source_git_blob: 9e1187bd3145293612f8e11772c68b62b83d9a0b
+source_sha256: e1a25637797ea1a680262aa0994fc5a5eb0fa5eedd546bf34fede803030f11c7
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness57' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W58 ===
+source_git_blob: b9857f3c6ab0e0f7cf5c902e1a468650772e4543
+source_sha256: 0ee66ea16e957d02f1c505f07e7d5291dfa31f6f1b086e586d87f606ffad99ad
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness58' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W59 ===
+source_git_blob: 8546f18445f85de5a0657a7bfd474079fe0ae37c
+source_sha256: 88777f92370ebac37feb6d7b9ec59fe9953ad75419414c663498c35a9ebebc08
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness59' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W60 ===
+source_git_blob: 128bb8145b45c73ba63d8f47ab442e4bf838b247
+source_sha256: 24e56b8ca563eaf96d068253327bc0e943435a8f3a9dc39640b3b2a9535744f9
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness60' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W61 ===
+source_git_blob: 97e4800f3cf5ed635353b0b0acc1194321410755
+source_sha256: bea138d87536f58c14f4f0a80c630a900953d8d80e67eeb0d62ec3b6a64b3e61
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness61' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W62 ===
+source_git_blob: f9c658a27bd8ca9b194577144d1a78f32e055263
+source_sha256: 7e3f61bdd3ebdc32aca583b24c02559711a3ad69b5ac73b74295b2b378dc100c
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness62' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W63 ===
+source_git_blob: ee31e495f237cddbcb904ad5133e3702d6937bb9
+source_sha256: 5b02167fa89fd694b99b634920701c5446fc3ddbfd2d38ab2ea6f2e57435b416
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness63' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W64 ===
+source_git_blob: 4bda6a26775fd3a4209ac2924f85a2cbfaa27509
+source_sha256: ce3603216e38bcc62ce778b95cf86aef4bcc6621810b68b70ff10400032c9b6f
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness64' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W65 ===
+source_git_blob: 1978c635eea32854b42de0de8751ddc458841af4
+source_sha256: ef4d7bad17bfcf04a4aae2ca820f37bdc2225f97ec394b5d7d184bedc4e82728
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness65' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W66 ===
+source_git_blob: bafcdb122d1a65c11e0e6c2fd192b34e0d8f6c01
+source_sha256: 36476ebaf93e6c3242a9a94b4268970d9052b268a32a25d06c6260e2cba67dc0
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness66' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W67 ===
+source_git_blob: 60df57c574b4d62ffc40ea1d9793eeb364432364
+source_sha256: ed30240f2c9d0421a302d9ba27da769eb1c66f12f48bfcd285119eddd23e2ac8
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness67' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W68 ===
+source_git_blob: 9866514b6516186b21d473b9a9616626e1a4493a
+source_sha256: f361f0866518178eabdfce0c695acd6381fb3d536352a6a1572588cd6ccec620
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness68' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== W69 ===
+source_git_blob: d86cef6d0ee66abba31e21166ecc88091a200185
+source_sha256: b2568aac9963441bc224adf496e5ac11a9de0318e4d283866e8a1797138a8c1a
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.witness69' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Aggregate ===
+source_git_blob: e9780db9335a1529923eb378ae0160c733fc1424
+source_sha256: 5969985b3fd88930ea2db8f19a8c0eaa52228cd04512c57984de1b1bc772d54c
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderTen35.exact_two10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GraphBridge73 ===
+source_git_blob: b3f102542f23af9cfdbab0a75e8e196afcb637eb
+source_sha256: 5bafdea8c1f0c05f72e13b86e047b1c2c88676f2fb7d4cd2ed79f9df8b47a164
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.force_row_parity' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.source_graph_two_iff_literal' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.source_graph_exact_two10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== WeightMinimum73 ===
+source_git_blob: d182e83ea156778190155f19493587287c338f4d
+source_sha256: 0ef5c13e38f0c96a3ed05e9896c6ee24ab8aa4d0e2a07fdfcc7e737d0b48bee5
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.graph_two_iff_exact_weight_count_two' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.two_le_weight_count' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.exact_source_two_weight_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.source_chromatic_classification_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GraphFidelity73 ===
+source_git_blob: a49d8d8097a958b2830348deec9de8e35d0015af
+source_sha256: 7eff8f0a79bb9cacd28fd53375c7b489dd8f78bfa70e03c6963ec3e0e5a055a3
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.actual_weight_count_iff_encoded' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.actual_chromatic_number_iff_encoded' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.encode_object_label' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.encode_weight' depends on axioms: [propext, Quot.sound]
+'SpiderGraph73.encode_total_labeling' depends on axioms: [propext, Quot.sound]
+
+=== UpperThree73 ===
+source_git_blob: 87ae9261abc70d18382e1824fede16a1f9cc223c
+source_sha256: a0c174323d991f438809c8a911fd1f98bcfebe56c93023090a835160e41e80a3
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.UpperThree.label_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.UpperThree.has_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.source_chromatic_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ExactChromatic73 ===
+source_git_blob: d3d303f975d109600a77cf2f79cb6e6e4407ad5d
+source_sha256: 821c7f3c442f33d42a86cea63b277c5a4b90a73103927ad9a9b0b915c7562c7a
+flags: -j1 --trust=0 --error=hasSorry -DwarningAsError=true
+'SpiderGraph73.actual_source_chromatic_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.actual_exact_chromatic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.actual_exact_chromatic_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderGraph73.actual_two_weight_labeling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
