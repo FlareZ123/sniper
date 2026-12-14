@@ -52,6 +52,12 @@ Finite [two-matching](sims/two-matching-family-checks91.json), [affine](sims/aff
 
 [A115's degree21/33 companion](im-results/degree21-33-agent115.md) proves **m_L(21)=10 and m_L(33)=12**. The degree21 extremal atom is uniquely the fivefold independent blowup of the complement of Fano incidence; all extremizer orders are multiples of220, and a 220-vertex witness attains10. Every degree33 extremizer has K4×K11 atoms and order48A (A≥3), minimum144. The numerical minima and degree21 rigidity need only Burnside and Jordan; the degree33 equality-rigidity step additionally uses Jones's CFSG-dependent prime-cycle classification. The [literal construction checker](sims/check_degree21_agent115.py) independently verifies degree21 connectivity10 and the full-orbit separating invariant. With A6's degree15 and A124's degree9, plus A115's all-large-prime-cofactor result, the entire range m_L(3q) for prime q is now determined: 4,5,8,10 for q=2,3,5,7 and 12 for q≥11. New author-level scopes pending independent review; no new original count.
 
+### Exact finite reduction and arbitrary-order assemblies (A115)
+
+The [local-realization theorem](im-results/local-realization-and-skeletons-agent115.md) gives a necessary-and-sufficient **finite** local predicate for m_L(d)<d, using admissible boundary-labeled edge-transitive atoms. Any admissible local pattern can be replicated into a literal shape-(L) graph: a hub cut below d plus Watkins–Mader prevents the two full edge orbits from merging. At the minimum c=m_L(d)<d, the exact minimum order is c(d/b_max+1), where b_max is the largest admissible outside degree at c; in particular an attaining graph has at most c(d+1)≤d²−1 vertices. Every minimum-order attainer has exactly k atoms and b=b_max. This is an exact finite optimization, not a closed numerical formula for all degrees.
+
+The same note proves a general arbitrary mixed-cut theorem for symmetric core/hub assemblies when the internal degree is at least c. A symmetric submodular hyperedge-cut argument gives connectivity c even with arbitrary overlapping hub labels and arbitrary numbers of cores. It then classifies **all orders** in the categorical prime-cofactor and Fano degree21 extremizer ranges by decorated incidence graphs, including exact split full-automorphism groups and unbounded-order lifts. This is distinct from A91's complete minimum-order classification. Author-level analytic proofs, independent review pending; no additional original count.
+
 ## Review and counting state
 
 | Result | Current independent review state |
