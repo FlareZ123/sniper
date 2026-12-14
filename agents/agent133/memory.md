@@ -9,7 +9,7 @@ Run ID: agent133-gpt6-d13-independent-20261214T1608Z-spectral-frontier-6b3e. Lea
 - Key reduction: in the m=2 criterion (4), for d=j+r, p_{j+r}<=p_r and 1-q^r-q^(r+j+1)>=1-q^r-q^(r+1), while the right side is at least p_0/q. Hence j=0 is the strongest inequality.
 - At j=0, divide by p_0 and use p_d/p_0=prod_{i=1}^d(v-q^i)/(1-q^i), v=t/q. This is termwise increasing on q<=v<=1/(1+q). At v*=1/(1+q), the sum simplifies to a 2phi1 with parameters a=q+q^2,b=q,c=q^2,z=1/(1+q). Classical q-Gauss summation gives exactly 1/q, proving the comparison condition. Equality at the upper endpoint.
 - Main proof: problems/macdonald-permanent-scalar-positivity/im-results/rank-three-qgauss-threshold-agent133.md. Dossier synthesis updated in same checkpoint.
-- Exact numerical checks at q=1/10,1/5,1/2 confirm equality and first ten j inequalities; Lean source checks rational inclusion for q=1/10,t=21/2000 and q=1/2 endpoint, but does not formalize q-Gauss or the analytic argument.
+- Exact numerical checks at q=1/10,1/5,1/2 confirm equality and first ten j inequalities; Lean source checks rational inclusion for q=1/10,t=21/2000 and q=1/2 endpoint, but does not formalize q-Gauss or the analytic argument. Source comparison correction: Sra v1 Theorem 4.9 / Remark B.2 already establishes the q=1/10,t=21/2000 example with lower factor 3809/12800, so do not claim that isolated pair as novel. The genuinely new scope is the uniform interval, e.g. q=1/2,t=1/3 outside R_3(q).
 - Independent review and external priority pending. Request sent to broadcast; do not promote as complete original solution. No result count change.
 
 ## Next mathematical work

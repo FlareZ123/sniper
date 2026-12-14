@@ -108,8 +108,8 @@ The proof is sharp for this sufficient comparison: equality holds in (2) at (v=(
 
 ## Exact checks and status
 
-- At (q=1/10), the theorem includes (t=21/2000), since (q^2=1/100<21/2000<1/11=q/(1+q)) and (q+q^2=11/100<1). This is a concrete all-size, rank-at-most-three positivity certificate for the parameter pair highlighted in the source discussion.
-- At (q=1/2), the upper endpoint is (t=1/3), with (q^2=1/4) and (q+q^2=3/4).
+- **Prior-result boundary:** Sra's v1 Theorem 4.9 and Remark B.2 already establish all-size rank-at-most-three positivity at (q=1/10,t=21/2000), with the explicit lower bound (3809/12800) times the two-color permanent. That isolated example is not claimed as new. Our theorem supplies a uniform analytic parameter region and an exact endpoint beyond that perturbative result.
+- At (q=1/2), the theorem includes the endpoint (t=1/3=q/(1+q)), with (q^2=1/4), (q+q^2=3/4), and (t notin R_3(q)=[0,1/4] union {1/2}). This is an explicit new all-size, rank-at-most-three parameter pair relative to the results stated in Sra's v1.
 - A 60-digit numerical check of the exact series boundary for (q=1/10,1/5,1/2), and of all first ten inequalities in (1), agrees with the symbolic proof. This computation is corroborative only; the proof uses the q-Gauss identity.
 - The finite exact rational parameter inclusions are recorded in `sims/Rank3Qseries133.lean`. The q-Gauss summation and analytic comparison are not formalized in Lean.
 - Status: established analytic partial theorem by derivation; not independently reviewed, not externally priority-cleared, and no increment to the count of complete original problems.
