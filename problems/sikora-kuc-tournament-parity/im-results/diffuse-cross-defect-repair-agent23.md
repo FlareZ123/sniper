@@ -25,19 +25,17 @@ Since \(H\) is symmetric, \(d_{ij}=d_{ji}\); the column degree is \(r_{ji}\). Pu
  S_1&=\mathbb E\sum_{i<j}d_{ij},\\
  S_2&=\mathbb E\sum_{i<j}
  \left(\int r_{ij}^2\,dp_i+\int r_{ji}^2\,dp_j+d_{ij}^2\right),\\
- S_{22}&=\mathbb E\sum_{i<j}d_{ij}^2,\qquad
  S_e=\mathbb E\sum_i(2e_i^\circ+e_i).
 \end{aligned}
 \]
-Expectations are under the actual successful sample and independent reference; absent cells contribute zero. A sum may be over any chosen subset of pairs, provided the same subset is used for \(S_1,S_2,S_{22}\). The root errors may always be summed over all selected cells.
+Expectations are under the actual successful sample and independent reference; absent cells contribute zero. A sum may be over any chosen subset of pairs, provided the same subset is used for \(S_1,S_2\). The root errors may always be summed over all selected cells.
 
 Let \(q_{ij}(T)\) be the conditional probability that two independent labels from each normalized **whole** core \(M_i,M_j\) give a literal successful four-vertex augmentation of \(T\) and have at least one cross defect between the four added labels. (Set it to zero for unselected pairs.) Then for every \(0<\rho<1/2\),
 \[
 \boxed{\quad
  \mathbb E\sum_{i<j}q_{ij}(T)\ \ge\
  (\tau/A)^4\left[
- \rho^2\left(S_1-\frac{2\rho R'}{\tau^2}m-
- \sqrt{\frac{L_2R}{2}mS_{22}}\right)
+ \rho^2\left(S_1-\frac{2\rho R'}{\tau^2}m\right)
  -S_2-\frac{R'}{\tau}S_e
  \right].
  \quad}\tag{1}
@@ -53,7 +51,7 @@ for a fixed \(\alpha>0\), then \(b_m\) is uniformly bounded (for all sufficientl
 
 ## 2. A single-defect ordered repair
 
-First consider fixed \(T\), reference and two common cells \(B_i,B_j\) whose actual root-root arc agrees with the reference. For these cells the cross-defect indicator equals the discrepancy from the actual root-root orientation. The root row and root column of this cross matrix vanish against the other cell: each ghost has its root's arc to every other actual root by the common-profile property.
+First consider fixed \(T\), reference and two common cells \(B_i,B_j\). Write \(D(x,y)\) for the discrepancy from the actual root-root orientation. If the root-root arc agrees with the reference then \(D=1_H\) on this cross block; otherwise \(D=1-1_H\). The root row and root column of \(D\) vanish against the other cell: each ghost has its root's arc to every other actual root by the common-profile property. **No root-root reference agreement is needed.** The two valid rooted \(2\times2\) ghost repair matrices are complements, so either interpretation of the reference defects gives the same row and column parities.
 
 For \(x\in B_i\), let \(A_i(x)\) be the farther interval on the same side of its root in the reference order. Thus if \(t_i(x)<t_i(z_i)\), use labels of rank less than \(t_i(x)\); if \(t_i(x)>t_i(z_i)\), use labels of rank greater than \(t_i(x)\). Write \(\ell_i(x)=p_i(A_i(x))\), which is \(t_i(x)\) or \(1-t_i(x)\), respectively. Ties are null for the sampled label \(x\). In particular
 \[
@@ -68,7 +66,7 @@ Consider the following event for independent \(x,x'\sim p_i\) and \(y,y'\sim p_j
 * \(H(x,y)=1\) and \(H(x,y')=H(x',y)=H(x',y')=0\);
 * both triples with the actual roots agree with their transitive reference orders.
 
-This is a successful augmentation of the actual old sample. At every old vertex outside the two roots, each new pair contributes even parity because both its labels have the original root's orientation. At each old root, its own triple contributes even internal parity (endpoint rank zero or two), and the other new pair contributes even parity by the common-profile property. At a new label the old external contributions agree with its own root's, apart from the two-root block itself. Since each triple has odd size, a homogeneous cross arc contributes the same parity as the original singleton cross arc. Exactly the two middle ranks require an odd correction, supplied by the single flipped cross edge \(xy\). Hence every old and new vertex has target \(c\). This is the first of the two rooted cross-rectangle repairs in [A23](two-core-parity-trade-agent23.md), used here quantitatively with arbitrary reference orders and actual common cells.
+This is a successful augmentation of the actual old sample. At every old vertex outside the two roots, each new pair contributes even parity because both its labels have the original root's orientation. At each old root, its own triple contributes even internal parity (endpoint rank zero or two), and the other new pair contributes even parity by the common-profile property. At a new label the old external contributions agree with its own root's, apart from the two-root block itself. Since each triple has odd size, a homogeneous cross arc contributes the same parity as the original singleton cross arc. Exactly the two middle ranks require an odd correction. If the actual root-root arc is the reference arc, this is supplied by the single flipped cross edge \(xy\). Otherwise the relative ghost defect matrix is the complement of the stated single-H-edge pattern, i.e. the three-defect repair, with the same row and column parities because the ghost block has two rows and two columns. Hence every old and new vertex has target \(c\). This is one of the two complementary rooted cross-rectangle repairs in [A23](two-core-parity-trade-agent23.md), used here quantitatively with arbitrary reference orders and actual common cells.
 
 Conditional on \(x,y\) with \(H(x,y)=1\), the probability over the companions of the first two conditions is at least
 \[
@@ -94,7 +92,7 @@ The rowwise bound and the lower cell masses give, pointwise for almost every \(x
 \]
 Disjointness gives at most \(m/\tau\) selected cells. By (3) and (5), the sum of normalized defect mass over pairs touching a label with \(\ell<\rho\) is at most \(2\rho R'm/\tau^2\). This bound is valid for each actual sample, even though its cells, roots, orders and chosen pairs are sample-dependent.
 
-Consequently, on the root-root reference-agreeing pairs, the sum of the first term of (4) is at least \(\rho^2\) times their aggregate \(d_{ij}\) minus \(\rho^2(2\rho R'm/\tau^2)\).
+Consequently the sum of the first term of (4) is at least \(\rho^2\) times the aggregate \(d_{ij}\) minus \(\rho^2(2\rho R'm/\tau^2)\).
 
 We must also remove internal order errors in the triples. For fixed \(i\), let \(F_i(x,x')\) indicate that at least one of its three internal arcs disagrees with the reference order. Its \(p_i^{\otimes2}\)-probability is at most \(2e_i^\circ+e_i\). When discarding such an error, keep the event \(H(x,y)=1\) between the proposed middle labels, ignoring all other requirements. For the errors in \(i\) summed over other cores \(j\), the total loss is at most
 \[
@@ -103,19 +101,9 @@ We must also remove internal order errors in the triples. For fixed \(i\), let \
 \]
 The same bound for the other triple is included by summing over all incident cores \(i\). Thus the total order-error loss is at most \((R'/\tau)\sum_i(2e_i^\circ+e_i)\), not a sum of the same error over all \(O(m^2)\) pairs. This is where the rowwise natural-scale estimate is essential.
 
-Finally discard any pair of actual roots whose arc is a defect. The expected number of these pairs is at most
-\[
- \binom m2 L_2 p^2(H)\le (L_2R/2)m,
-\]
-because the reference is independent of \(T\), and our chosen roots are distinct actual labels. Cauchy–Schwarz, first in the sum of these pairs and then in expectation, bounds their discarded aggregate \(d_{ij}\) by
-\[
- \sqrt{(L_2R/2)mS_{22}}.
-\]
-There is no assumption of independence between the choice of cells and this bad-root event.
-
 Combining these estimates with (4) gives the bracket of (1) for the augmentation probabilities on the normalized \(B_i,B_j\). The probability of drawing two labels in each chosen common cell from its whole core is at least \((\tau/A)^4\). The successful event uses an actual cross-defect edge, so it is counted by \(q_{ij}\). This proves (1).
 
-Under (2), choose any fixed \(0<\rho<1/2\) with \(2\rho R'/\tau^2\le\alpha/4\). (If \(R'=0\), positive \(S_1\) is impossible.) Since \(S_{22}\le S_2=o(m)\), the bracket in (1) is at least \(\rho^2\alpha m/2\) for sufficiently large \(m\). The aggregate-witness corollary applies with \(K=2,B=2\), proving the consequence.
+Under (2), choose any fixed \(0<\rho<1/2\) with \(2\rho R'/\tau^2\le\alpha/4\). (If \(R'=0\), positive \(S_1\) is impossible.) Since \(S_2=o(m)\), the bracket in (1) is at least \(\rho^2\alpha m/2\) for sufficiently large \(m\). The aggregate-witness corollary applies with \(K=2,B=2\), proving the consequence.
 
 ## 4. More explicit interpretation of the concentrated obstruction
 
