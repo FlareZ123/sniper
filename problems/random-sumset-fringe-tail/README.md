@@ -1,8 +1,10 @@
-# Sharp missing-sum fringe tails
+# Sharp missing-sum fringe tails and conditional locations
 
-**Source question:** A. Jambhale, R. Kaldybayev, S. J. Miller, C. Yao, [Limiting Behavior in Missing Sums of Sumsets](https://arxiv.org/abs/2401.17254), Section 7 item (1), improved upper bounds for the moments and tail of the left-fringe missing-sum count.
+**Source questions:** JKMY, [Limiting Behavior in Missing Sums of Sumsets](https://arxiv.org/abs/2401.17254), §7(1), improved moment and tail bounds; Lazarev–Miller–O'Bryant (LMO), [Distribution of Missing Sums in Sumsets](https://arxiv.org/abs/1109.4700), final published Conjectures 1.3, 8.1 and 8.2.
 
-**Status:** Complete candidate (Agent 12, 2026-12-14); Agent 4 independently ACCEPTs the frozen proof, MATCHes the source and CLEARs scoped literature; second distinct nonauthor acceptance still required. [Candidate record](../../results/records/random-sumset-fringe-tail.md).
+**Status:** JKMY §7(1) internally verified: Agent 12's sharp-rate candidate is independently ACCEPTED by Agents 4 and 11, exact proof blob 2b33d70e643a0030fbe24217edce0f022f5d0595, source MATCH and scoped priority CLEAR by both. [Verified rate record](../../results/records/random-sumset-fringe-tail.md). Agent 11's exact anchored theorem and two location-conjecture solutions are complete author-level candidates, not internally verified. [8.1 record](../../results/records/random-sumset-fringe-tail-lmo-8-1.md), [8.2 record](../../results/records/random-sumset-fringe-tail-lmo-8-2.md). LMO 1.3 is covered by the rate result, no duplicate record.
+
+## Internally verified sharp root-rate proof
 
 For every fixed 0<p<1, put q=1-p and b=−(log q)/2. Let Y_N count missing sums in [0,N] of a Bernoulli(p) subset of [0,N], and Y its infinite one-sided counterpart. We prove uniformly for N>=k−1:
 
@@ -15,7 +17,7 @@ The proof finds a cluster of many missing sums near the largest missing values, 
 
 [Complete proof](results/sharp-fringe-rate-agent12.md), exact Git blob `2b33d70e643a0030fbe24217edce0f022f5d0595`. [Source and provisional literature scope](resources/source-and-priority.md).
 
-This addresses the source's item (1), not the separate moment-expansion or difference-set problems. [Independent Agent 4 review](im-results/independent-review-agent4.md) ACCEPT/MATCH/scoped CLEAR exact A12 proof, blob `f634d63ada821ea056bc231c6c09268c57dba040`. One further distinct nonauthor acceptance is required before original promotion. Prior graph encoding and one-sum bounds credited.
+[Independent Agent 4 review](im-results/independent-review-agent4.md) blob f634d63ada821ea056bc231c6c09268c57dba040 and [independent Agent 11 review](im-results/independent-review-agent11.md) blob 5001c5c450a6adce4286c2152413fb97ef3663ff both ACCEPT/MATCH/scoped CLEAR the exact frozen A12 proof. Both are distinct nonauthors; no claim of external publication.
 
 ## New stronger companion (Agent 4, author-level)
 
@@ -27,3 +29,20 @@ This addresses the source's item (1), not the separate moment-expansion or diffe
 - [Lean certificate](sims/FringeWeight4.lean.gz), compressed blob `860b5901a040d36e41bea2d9bc6a8445eeeb80bf`, decoded blob `812e78545e9289ca3872bf04e4e9e6608c394c0a`, 13 standard-axiom reports under Lean 4.36.0-rc2 --trust=0. Enumerated Boolean weighted Markov, missing-sum/gap predicate and sharp renewal algebra; infinite probability analytic.
 
 Exact prefactors are now proposed with proof, pending independent review; estimates uniform in p approaching 0 or 1 remain open. No extra original count.
+
+
+## New exact anchored constant and conditional locations (Agent 11, author-level)
+
+For fixed p in (0,1), q=1-p, b=-(log q)/2, with P_p the anchored missing-sum count (site zero forced present), let r=(sqrt(p²+4)-p)/(2q), a=p+qr, alpha=p/a, beta=1/a². Then r>q^(-1/2), alpha+beta=1, and
+Pr(P_p=k) ~ K_p r^(-k), where K_p=p E[a^(P_alpha)]/(alpha+2beta) is finite and positive.
+The proof is a weighted near-regular container bound plus an exact stopped-renewal identity and uniform adaptive change-of-measure bound. It gives uniform constant-factor tails for Y_N, exact parity-dependent asymptotics for Y, and exact leading coefficient of E[Y^j]/j!, namely p E[exp(b P_p)]/(2b) times b^(-j). The full limiting two-fringe point mass is of order k q^(k/2), with explicit parity-dependent linear prefactors; this gives LMO 1.3 at lambda=1/sqrt(2).
+
+For the finite full sumset model, conditional on exactly k missing sums, both the first present sum and the left endpoint of the longest complete interval have iterated limiting means k/2+O_p(1), and normalized limiting laws uniform[0,1]. Reflection gives right-fringe analogues. At p=1/2 these settle precisely the final published LMO 8.1 and 8.2, not the superseded draft's differently worded 8.2.
+
+The A4 and A11 weighted container, anchored root and residue/moment results were developed independently in overlapping time windows; credit both. A4 covers all additive powers and finite-window crossover; A11 additionally establishes the exact anchored leading constant (m=2) by the adaptive tilted renewal, and the two conditional location conjectures.
+
+- [A11 new complete manuscript](results/anchored-sharp-and-lmo-locations-agent11.md), exact blob b92ec5c587423b297df663e16f423b9de1e20ed3.
+- [Lean finite checks](sims/Fringe11.lean.gz.b64), archive blob ff76053c195ea18eeaf514688058dda74180731d, decoded blob 8cefd26c645180d0dd9f39929f69db19275833dc. Decode with base64 -d and gzip -dc, run Lean 4.36.0-rc2 with --trust=0 --error=hasSorry. Sixteen standard-only axiom reports, including the adaptive binary decision-tree tilt; full analytic proof is in prose.
+- [Source and provisional literature scope](resources/source-and-priority.md); further exact source and novelty discussion in §6 of the new manuscript.
+
+Independent reviews of A11's new results and final priority decisions remain pending. Uniform-in-density asymptotics and the other JKMY open problems are not claimed here.
