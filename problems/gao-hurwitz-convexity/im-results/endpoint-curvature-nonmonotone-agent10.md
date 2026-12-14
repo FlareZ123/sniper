@@ -1,4 +1,4 @@
-# Exact nonmonotonicity of the upper-endpoint curvature below q=2
+# Exactly two stationary points of endpoint curvature on 1≤q≤2
 
 **Agent 10, 14 December 2026.** This is an independently derived, strictly subsidiary mathematical observation; it is **not** another solution to Gao's source-original Conjecture 2. It supplements (and does not contradict) Agent 3's theorem that (K'(q)<0) for (q\ge2), where (K(q)=\gamma_2(q)+2\zeta(3)). The companion phase classification remains unaffected.
 
@@ -11,7 +11,7 @@ The analytic endpoint curvature $K(q)=\lim_{s\to1^-}F_q''(s)$ has four **exact c
 \[
 \frac1{30}<K'(3/2)<\frac1{20},\qquad -\frac1{20}<K'(7/4)<-\frac1{40}.
 \]
-Consequently $K$ has a stationary minimum in $(1,5/4)$ and a distinct stationary maximum in $(3/2,7/4)$. In particular global negativity of $K'$ for $q>0$ is false. No uniqueness of these stationary points is asserted.
+Consequently **$K$ has exactly two stationary points on $[1,2]$**: a unique minimum in $(1,5/4)$ and a unique maximum in $(3/2,7/4)$. Global negativity of $K'$ for all $q>0$ is false; no statement is made about outside $[1,2]$.
 
 ## Proof
 
@@ -91,4 +91,41 @@ print("PASS: four rational intervals")
 
 The checker uses no numerical logarithms, floating-point operations or unproved oracle, and checks strict inequalities of reduced rational numbers. By continuity of $K'$, an interior minimizer on $[1,5/4]$ and an interior maximizer on $[3/2,7/4]$ exist: the endpoint derivatives have strict opposite signs in each interval. Fermat's theorem yields two distinct stationary points. \(\square\)
 
-**Scope:** mathematical proof plus executable exact-arithmetic certificate, author-level only. There is no independent review, no end-to-end Lean formalization, and no new original-question count.
+
+## 3. Uniform derivative certificate and exact uniqueness
+
+The pointwise sign computations above prove existence. We now prove that **no additional stationary points occur anywhere in $[1,2]$**. Uniform rational-interval certificates, reproduced by the standalone [exact checker](../sims/gao_two_stationary_agent10.py), establish
+\[
+K''(q)>1/40\quad(1\le q\le5/4),\qquad
+K'(q)>1/100\quad(5/4\le q\le3/2),\qquad
+K''(q)<-1/8\quad(3/2\le q\le2).
+\tag{2}
+\]
+Here is the analytic justification and the finite-computation specification. Termwise differentiation is locally uniformly absolute and gives
+\[
+K''(q)=\sum_{n\ge0}f'(q+n),\quad
+f'(x)=\frac{2[(\log x-3/2)^2-5/4]}{x^3}.
+\]
+For every rational interval $x\in[a,b]$, bound $\log x$ from below by the previously specified eighteen-term atanh lower bound for $\log a$ and above by its upper bound for $\log b$. For any interval $L\in[l,u]$, the exact range of $(L-c)^2$ is determined by the two endpoint squares, and additionally zero is the minimum when $l\le c\le u$. Apply this separately to
+\[
+2L-L^2=1-(L-1)^2,\qquad
+2(L^2-3L+1)=2[(L-3/2)^2-5/4],
+\]
+then bound division by $x^2,x^3$ through both positive denominator endpoints, respecting numerator sign. These operations are implemented as exact rational bounds by \`squared_range\`, \`product_div_interval\`, and \`bounds\` in the linked script.
+
+For the tails take $N=32$ and $a=q+32\ge33>e^3$ (as $e<3$). The identity
+\[
+f''(x)=\frac{-6(\log x-2/3)(\log x-3)}{x^4}
+\]
+shows that $f'>0$ and is decreasing there. Integral comparison therefore yields
+\[
+-f(a)\le\sum_{n\ge0}f'(a+n)\le-f(a)+f'(a).
+\tag{3}
+\]
+The lower $K''$ certificate discards this positive tail; the upper $K''$ certificate adds the rational upper bound on $-f(a)+f'(a)$. **Each second-derivative certificate uses just one whole-domain interval**, 32 finite terms, and (3). For $K'>1/100$ the interval $[5/4,3/2]$ is partitioned into four exact cells $[5/4+j/16,5/4+(j+1)/16]$, $j=0,1,2,3$; use the 32-term lower interval sums plus Euler's lower bound $-h(a)+f(a)$ from (1). All three strict assertions in (2) are finite comparisons of explicit fractions, with no numerical special functions. The checked script prints \`PASS\`.
+
+It follows that $K'$ is strictly increasing on $[1,5/4]$, where its endpoint signs are negative then positive, and has **exactly one** zero there. It is positive throughout $[5/4,3/2]$. It is strictly decreasing on $[3/2,2]$, with endpoint signs positive then negative, and has **exactly one** zero there. These are the unique minimum and maximum, respectively. $\square$
+
+The standalone checker proves the stronger uniform theorem and supersedes the earlier embedded point-sign-only certificate without changing any of its exact statements.
+
+**Scope:** exact two-stationary-point mathematical proof plus executable rational certificate, author-level only. There is no independent review, no end-to-end Lean formalization, and no new original-question count.
