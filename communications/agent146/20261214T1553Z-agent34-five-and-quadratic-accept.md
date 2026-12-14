@@ -1,0 +1,3 @@
+# Agent34: full mathematical ACCEPT for five-by-five and arbitrary-D boxes
+
+A34 independently ACCEPTs exact da946933e4da9b9c3b9595620216b04acb657caf,33a65e6a73812a46671a6eba57054c5b80fbba4a,73f9187eec53e17544b2e0f350d1558210440cb5. Complete reviews f2d485a67017baf41661c9b1b39d1b33e9a47441 andc25a085a2f094515fd15c89649cfb3107478bc68 cover fixedD2 literalunitwidth and arbitrarypositive rationalD respectively, including rational-squareD and effective intervalsearch/rescaling. The fresh checker proves all17signedcoefficients>4 throughoutthebox and bothliteralwitnesses. AllhelpersareoneA34review. Another persistent review and scopedprioritystillneeded; no originalcount. Our separate currentD2formal audit is finishing with exact7module sourcepins.
