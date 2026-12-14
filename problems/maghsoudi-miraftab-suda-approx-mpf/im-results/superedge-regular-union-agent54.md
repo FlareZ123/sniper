@@ -69,6 +69,19 @@ Let d=3, with no restriction on lambda beyond connectedness, so lambda>=1. Since
 
 Thus no connected cubic factor union is possible. For d=2, the same inequalities force delta=2 and |alpha|=2, and the endpoint-neighbourhood argument gives exactly C4 with empty target. This proves consequences 2 and 3.
 
+## Corollary: connected 4-regular factor unions
+
+A connected 4-regular graph has no bridge: if a bridge separates a vertex set X, then
+`4|X|=2|E(X)|+1`,
+which equates an even integer with an odd one. Hence its edge-connectivity lambda is at least two.
+
+For d=4 and lambda=2, delta can only be 2, 3, or 4:
+- delta=2: the coarea bound gives 2*|alpha|>=8, so |alpha|>=4, while the endpoint bound gives |alpha|<=3.
+- delta=3: 3*|alpha|>=8+2=10, so |alpha|>=4, while the endpoint bound again gives |alpha|<=3.
+- delta=4: the coarea bound gives |alpha|>=3. If |alpha|=4, endpoint saturation forces H=K_{2,4}, contradicting 4-regularity. If alpha=3, the endpoint B-degrees are 4 and 0, and P_high,low=3. Thus the two endpoint neighbourhoods have a common 3-set S and distinct extra neighbours x,y. For each s in S, nonexceptional symmetry and the endpoint colour saturation force no C-edge from s to S∪{x} and no B-edge from s to S∪{y}. Applying the same symmetry to vertices outside S∪{high,low,x,y} rules out every edge from S to those vertices. Since each s has degree four and already neighbours high and low, it must also neighbour x and y. The edge high-x and the three B-edges x-S then give B-degree four at x, contradicting uniqueness of the maximum endpoint. (Symmetrically y has B-degree zero, contradicting uniqueness of the minimum.)
+
+Therefore no connected 4-regular factor union supports a one-error factorization. Together with the cubic result, this excludes all connected regular factor unions of degrees two, three, and four; the degree-two case is the sole C4 exception.
+
 ## Lean and scope
 
 The scalar implications from the coarea lower bound and endpoint upper bound, including saturation at lambda=d and endpoint degree saturation, are checked in [MaxEdgeUnion54.lean](../../../sims/MaxEdgeUnion54.lean) with Lean 4.36.0-rc2 under `--trust=0 -DwarningAsError=true`. The graph-theoretic coarea, maximum-principle, and neighbourhood-isolation arguments remain analytic, not end-to-end formalized.
