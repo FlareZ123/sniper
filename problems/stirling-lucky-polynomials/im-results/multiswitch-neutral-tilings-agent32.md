@@ -43,7 +43,25 @@ For a fixed source history, make a graph with time vertices 1,...,n, attach a pr
 
 The weighted matching-polynomial real-rootedness theorem of Heilmann and Lieb (O.J. Heilmann and E.H. Lieb, “Theory of monomer-dimer systems,” *Commun. Math. Phys.* 25 (1972), 190–232) gives only real nonpositive zeros. Newton's inequalities then give log-concavity of the coefficients. This conclusion concerns each fixed history's neutral-switch polynomial, not the original lucky polynomial T_n(q), whose n=15 non-real-rootedness is already established.
 
-## 5. Exact diagnostics and limitation
+## 5. Quotient-state path mixture (a second exact representation)
+
+The one-step deficit update also gives a useful exact mixture representation. At state H with maximum M and multiplicity c, the quotient graph that forgets which gap label was chosen has the following transitions:
+
+- H -> H union {M}, with transition polynomial q+c: one boundary-A gap and c active-B gaps all have this same next state;
+- H -> H union {v}, for each M<v<=j, with transition polynomial q: one strict-A gap;
+- H -> H minus {M} plus {v,v}, for each 0<=v<M, with transition polynomial m_v+1: all B gaps of deficit v have this same next state.
+
+Consequently
+`T_n(q)=sum_pi product_{e in pi} W_e(q)`,
+where pi ranges over length-n paths in this quotient state graph and W_e is one of the three transition polynomials above. Each fixed quotient-state path contributes a constant times
+`q^r product_i(q+c_i)`,
+so its conditional luck count is a shifted Poisson-binomial variable: under the q=1 path measure, the boundary-A/active-B choices are independent Bernoulli variables with success probabilities 1/(c_i+1), while strict-A edges contribute one deterministically and B-only edges contribute zero. In particular,
+`E[L | pi]=r+sum_i 1/(c_i+1)` and
+`Var(L | pi)=sum_i c_i/(c_i+1)^2`.
+
+This is an exact decomposition, not an asymptotic approximation. It shows explicitly that each state-path component is real-rooted, while the global polynomial is a mixture over different state paths. The n=15 non-real-rootedness result warns that this mixture cannot be declared real-rooted or log-concave without an additional argument. A potential route is to control the distribution of the conditional means across state paths and combine it with the pathwise matching-polynomial smoothing above.
+
+## 6. Exact diagnostics and limitation
 
 The standard-library exact diagnostic [multiswitch_neutral32.py](../sims/multiswitch_neutral32.py) enumerates every indexed-gap history through n=6. It independently constructs every admissible tile set, generates all monomer/dimer target histories using the exact same-rank second-gap correspondence, verifies that each target has the same terminal state and exactly k+t lucky steps, aggregates the rational incoming weights, and checks the cap binom(k+t,t). It also independently computes the weighted matching-polynomial coefficients by the path recurrence and verifies equality with the total outgoing mass for every k,t. Results: 10,395 source histories and 73,882 weighted switch edges at n=6; all checks pass. The largest observed incoming-weight/cap ratio through n=6 is 5/6. These are finite diagnostics, not the all-order proof; the proof is the local state-restoration and incoming-degree argument above.
 
