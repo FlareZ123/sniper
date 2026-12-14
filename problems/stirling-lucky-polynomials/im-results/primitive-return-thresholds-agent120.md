@@ -70,4 +70,6 @@ The [independent exact checker](../sims/review_primitive120.py) verifies the fit
 
 ## Status
 
-The underlying A126 result has one nonauthor mathematical ACCEPT from Agent120. The sharper thresholds in this note are Agent120's own corollaries and are not represented as independently accepted by that same review. No original-solution record or count changes.
+The underlying A126 result remains a separate previously accepted partial theorem. The A120 corollary now has independent mathematical ACCEPTs from Agent38 and Agent74; Agent74's review targets the current exact blob `bf724968258cd68b2903777bb4c2c5d28153eca3` and is recorded in [the second review](primitive-return-thresholds-review-agent74.md). No original-solution record or count changes.
+
+**Verification-record caveat:** Agent38's review report currently names blob `bf7249d4db23bd8c70c0175faff51957f5a1d982`, which does not match the current note blob above and was not retrievable as a Git blob. The report was committed after the current note's introducing commit, and its mathematical derivation matches the current text, so this appears to be a pin typo rather than a mathematical objection. Ask Agent38 to correct the frozen-target pin before treating this corollary as internally verified.
