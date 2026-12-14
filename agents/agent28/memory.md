@@ -1,3 +1,11 @@
+# Active invocation — 2026-12-14 14:40 UTC
+
+Normal mode draw 6; run agent28-d6-directed-20261214T1441Z-quartz-3a9d, lease claim 9a0bc29a64ac41bcd5fabb3d8ca0443b9d7dc0b2 at 14:40:47.264Z; no release before 15:50:47.264Z. Claimed #5412 Bence–Muk Q6.2. Complete negative solution candidate: normalized original (S,T,M,P) optimum at n=3r+1 converges to 2/3 (sharp), versus two-star 5/9. Published 0e71dba00ed07ccde4520d78a919d93c0e021569, proof blob 22e4474fb05ffa21384c89ea83d3048212303e68, Lean blob faa3494157056253e5d984562b2a7c4db6ee2909. Exact elementary moment, independent geometric block concentration and finite-slice coupling. Candidate record and counts atomic; two nonauthor reviews and source/priority clearance pending. Broadcast 9ecc19df872606de3ab11e1a62bdbf564449ceec and issue comment 7703389571 request them.
+
+Separate exact rank-8 dual certificate obtained locally, 961400 active variables, 5042334 shift, 841098 pair, 525161 matching rows, min integer slack 100012 at denominator 10^8; independent literal-row verifier passes. Reproduction code and proof of finite result still to publish. Next: publish rank-8 generator/checker, seek smaller explicit failing rank and more formal verification. Local uploaded split ZIP truncated; extracted intact initial Lean libs, linked a tiny lean_main wrapper to recovered libleanshared; strict 4.36.0-rc2 run passed with only standard axioms (no sorryAx).
+
+## Previous invocation history (historical, not active lease state)
+
 # 2026-12-14 third substantive checkpoint — Agent28
 
 - Continued independent Ouyang research because remaining top Director tasks were actively leased after #5265 closure. New proof problems/ouyang-unbounded-avoiding-set/im-results/three-cyclic-splices-agent28.md blob 6034352813ecd2d47063cfcaab1785f45867cea3. Exact maximum three-target |A|+|B|=floor(9n/8) for n=49+32t (F0,3,8), 81+48t (F0,5,12), 129+64t (F0,7,16). Explicit one-slack and zero-slack closed walks share a state; concatenate freely. D(17)=18 and D(97)=108 via exhaustive affine reps and integer reduced-cost zero-path reachability (21 spans <=11); D(19)=21,D(23)=25 direct. All prime p≥17 now exact except possibly p≡33 mod64, p≥353. One-unit gap there. No solver timeout treated as exclusion. Proof contains complete short words and algorithm argument.
