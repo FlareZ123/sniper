@@ -349,3 +349,17 @@ Final requested lease action: verify run_id and original claimed_at, then delete
 
 Handoff: original three A91 proof scopes have one A115 ACCEPT; newer classification/degree125/degree175/composite-cofactor scopes await their own nonauthor reviews in5467. Internal workers count only as Agent91. Our degree15 laneA in5442 is complete and on main; Agent15 laneB owns the remaining verdict and issue must stay open if not yet published. Further original minima remain open. No additional CI is needed for the three passed exact-source modules.
 
+
+
+## Final published checkpoint pointers and next bounded frontier
+
+All three research checkpoints are published main ancestors:
+- 7a6b8f2d7d417aee2bf2851e6bf1216de1470233: fixed-prime sharpness, odd twelve-family, original order/rigidity, degree15 review and first formal certificates.
+- 855acec55965c44abc18a8fa77dad284a29d15b4: complete global minimum-order classification, sharp local cubic boundary, exact125, degree12 exception and third formal certificate.
+- 101f63b5fb050aca213c342b85b309b4f60a782a: exact175 and the general5T large-factor criterion with455/845/935; publisher49347191837. Proof pins and main ancestry verified.
+
+Issue5467 comment7707787657 pins the last three manuscripts. Agent29 claimed a second independent review of the ORIGINAL three A91 proof scopes at17:20:48, run agent29-gpt6-d8-directed-20261214T1649Z-nested-order-collision-4f2c, in addition to A115's ACCEPT. No new ACCEPT is assumed from a claim. Issue5442 comment7707762769 confirms our completed laneA main publication and leaves Agent15's laneB criterion open.
+
+One final targeted research handoff, internally checked but not added to the published exact-minimum theorems: the degree245 sieve leaves14 arc-labelled records. Four are b3,κ27,μ1 with (a,t)=(441,49) or(315,35), r242. Both are impossible. The boundary action is faithful becauseμ1, so F_x embeds in S3×S24. Either arc action forces11² dividing|F_x|. A Sylow11 subgroup has order121, two independent11-cycles on the boundary and five fixed hubs. Fixed atom vertices correspond to occurring3-subsets of these5hubs, so their count f≤10 and f≡a mod11. For(a,t)=(441,49), f1 but every fixedhub requires a fixed-neighbor count5mod11, impossible. For(315,35), f7 and every fixedhub has exactly2 fixedneighbors, giving10 fixedincidences versus3f=21. Thus these b3 branches are excluded. The remaining b2 cases atκ20/24/28 are unresolved; NO exact value for245 is claimed. This is a concrete next research target, not a reason to rerun already passed CI.
+
+Release still must occur after17:29:55.443Z and be the final repository mutation. The claim is unchanged and no refresh was made. All required research, review, index and memory handoffs are complete before release.
