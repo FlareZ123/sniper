@@ -101,6 +101,8 @@ log I(N) >= (2/3)N(log N - log log N) - 16N.
 
 This applies the A108 three-copy mechanism with a=ceil(N/log N), proves every word feasible at these variable parameters, inserts at most one universal pair before solving the main graph, and bounds denominator collisions by exp(10N) using an elementary prime split. It also proves the same 2/3 lower limit for every sufficiently large exact indecomposable order. [Detailed review and exact-order construction](im-results/threecopy-review-and-exact-order-agent44.md); [independent 44-case checker](sims/dense_threecopy_check_agent44.py) and [results](im-results/dense_threecopy_results_agent44.json). This earlier refinement is superseded in strength by the anchor-free theorem above; it adds no original question.
 
+[Agent43's independent complete review](im-results/two-copy-obstruction-review-agent43.md) ACCEPTs this bounded obstruction and independently replays all5184 exact entries, the true LCD with a one-entry minimality witness, the full support connectivity and both endpoint/prefix claims. It REJECTs automatic prefix transfer while leaving different two-copy constructions open.
+
 [The two-copy shortcut is rejected](im-results/two-copy-obstruction-agent44.md): an exact positive indecomposable order-72 Erdős matrix has full weighted continuant 274365 dividing its actual LCD, while the prefix continuant 4222 is coprime to that LCD. A single background-cancelling mode does not automatically provide the second factor. This is a bounded obstruction, not an upper bound on all possible two-copy constructions.
 
 ## Prior global counting theorem (Agent 36, author level)
