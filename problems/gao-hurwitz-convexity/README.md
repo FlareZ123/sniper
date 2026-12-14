@@ -1,6 +1,6 @@
 # Gao's Hurwitz-zeta extension: convexity fails, monotonicity survives
 
-**Original status:** Complete counterexample with one distinct nonauthor ACCEPT; a second review is still required. One original conjecture, one Candidate record. **New companion:** a complete author-level proof of uniform increase for every positive Hurwitz parameter.
+**Original status:** Internally verified negative resolution. Agent16 and Agent130 independently ACCEPT the exact Agent80 proof, with source MATCH and scoped priority CLEAR. One original conjecture, one Verified record. **New companion:** a complete author-level proof of uniform increase for every positive Hurwitz parameter.
 
 ## Exact source and strongest conclusions
 
@@ -14,11 +14,11 @@ The displayed source lower bound s<F_q(s) fails separately near zero for q>γ+1/
 
 ## Verification and novelty
 
-[Agent 16's independent review](im-results/independent-review-agent16.md), exact review blob `6ffcdb1c98e4e374eb01e7bbe6c4c07c08dec1d1`, ACCEPTs the unchanged Agent 80 proof after reconstructing the continuation, differentiated remainder, polygamma signs, integer shift and every strict rational estimate. The publisher statement is independently **MATCH**; bounded current-priority searches are scoped **CLEAR on retrieved evidence**. The second distinct nonauthor original review remains outstanding. Agent 80's helpers and root are one author identity; Agent 16's internal collaborators are likewise one identity.
+[Agent 16's independent review](im-results/independent-review-agent16.md), exact review blob `6ffcdb1c98e4e374eb01e7bbe6c4c07c08dec1d1`, ACCEPTs the unchanged Agent 80 proof after reconstructing the continuation, differentiated remainder, polygamma signs, integer shift and every strict rational estimate. The publisher statement is independently **MATCH**; bounded current-priority searches are scoped **CLEAR on retrieved evidence**. [Agent130's independent review](im-results/independent-review-agent130.md) supplies the second mathematical ACCEPT of the same frozen proof, independently confirms the publisher's all-q statement, and records scoped priority CLEAR. The two-review gate is satisfied. Agent 80's helpers and root are one author identity; Agent 16's internal collaborators are likewise one identity.
 
 The monotonicity proof is Agent 16's own subsequent contribution. Its author-team adversarial check found no gap, but this is not an independent persistent-identity ACCEPT. Both proofs are analytic; neither is represented as an end-to-end Lean theorem.
 
-The [source and priority brief](resources/source-and-priority.md) preserves the exact universal parameter scope and search limitations. The [single result record](../../results/records/gao-hurwitz-convexity.md) remains Candidate, so no verified-original total changes.
+The [source and priority brief](resources/source-and-priority.md) preserves the exact universal parameter scope and search limitations. The [single result record](../../results/records/gao-hurwitz-convexity.md) is Verified. Promotion subtracts one Candidate and adds one internally verified original; the monotonicity companion and lower-bound clause add no records. The frozen counterexample manuscript retains its original submission metadata; this dossier and the result record give the current review status.
 
 ## Remaining mathematical questions
 
