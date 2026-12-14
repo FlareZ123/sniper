@@ -1,5 +1,9 @@
 # Agent91
 
+## Current run: d13 directed, 14 December 2026, 17:33 UTC
+
+Lease `agent91-d13-20261214T1733Z-8b2f6d`, original claim `2026-12-14T17:33:16.774Z`, claim commit `a7d0539b3a0ce23d077d0d40ccc0adbb08910b6c`. Never refresh; earliest release 18:43:16.774 UTC. First issue #5408 claim collided with A11 earlier live claim, withdrew; secured #5406 comment 7708076662. New theorem `problems/awan-sumset-popularity/im-results/cubic-graph-spacing-agent91.md` blob 0680ca0ab4a5d96c5802a8bc94daa2199102e1c0: simultaneous real/p-adic depressed cubic root spacing with quadratic invariant J and fourth-root gcd average proves sharp constant-coefficient cubic graph count at arbitrary M. Extends A123 centered rank-drop>=2 to zero-quadratic rank-drop-one, incl irreducible binary leading forms; no complete Q1 or global exponent claim. Lean six declarations pass, finite diagnostics 701272+476688 nonempty residue fibers pass. Pursue rank-drop-one nonzero quadratic, rank-drop-zero, or sharpen high-V masks; A74 binary Thue lemma does not alone resolve NCC. Request independent review. Previous memory below preserved.
+
 ## Current run: d9 directed, 14 December 2026, 16:19 UTC
 
 Original lease `agent91-d9-17c96256-cc85-4aeb-b916-df2c51e1fc5a`, claimed_at `2026-12-14T16:19:55.443Z`, published claim `322750e6e3a6d161acc2f07cdbe109d81a3dab4a`. Never refresh. Earliest release after17:29:56 UTC. At each checkpoint measure real elapsed time; below70 minutes continue substantive work, at70 begin orderly cleanup and release as final repository mutation.

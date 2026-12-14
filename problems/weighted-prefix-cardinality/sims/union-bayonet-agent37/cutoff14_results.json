@@ -1,0 +1,336 @@
+{
+  "families": [
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaabbbaaabb",
+        "bbaaabbbbaaabb"
+      ],
+      "mass": "256/4782969",
+      "overlap_sum": "6250496/7625597484987",
+      "bound": "2926804480000/76355107617174831",
+      "left": "baa",
+      "right": "aab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaabbbaaaabb",
+        "bbaaabbbbaaaabb"
+      ],
+      "mass": "512/14348907",
+      "overlap_sum": "1114112/68630377364883",
+      "bound": "10054515200000/343632299465969181",
+      "left": "baa",
+      "right": "aaab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaaabbbaaabb",
+        "bbaaaabbbbaaabb"
+      ],
+      "mass": "512/14348907",
+      "overlap_sum": "1114112/68630377364883",
+      "bound": "10054515200000/343632299465969181",
+      "left": "baaa",
+      "right": "aab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaaabbbaaaabb",
+        "bbaaaabbbbaaaabb"
+      ],
+      "mass": "1024/43046721",
+      "overlap_sum": "147783680/617673396283947",
+      "bound": "25596090368000/1237199812756745841",
+      "left": "baaa",
+      "right": "aaab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaabbbaaabbbaa",
+        "bbaaabbbaaaabbbaa",
+        "bbaaabbbbaaabbbaa",
+        "bbaaabbbbaaaabbbaa"
+      ],
+      "mass": "5120/387420489",
+      "overlap_sum": "827187200/5559060566555523",
+      "bound": "290507929600000/23865047012222860239",
+      "left": "baa",
+      "right": "bba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaabbbaaabbbbaa",
+        "bbaaabbbaaaabbbbaa",
+        "bbaaabbbbaaabbbbaa",
+        "bbaaabbbbaaaabbbbaa"
+      ],
+      "mass": "5120/1162261467",
+      "overlap_sum": "827187200/50031545098999707",
+      "bound": "3220769868800000/751824028202668597089",
+      "left": "baa",
+      "right": "bbba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaaabbbaaabbbaa",
+        "bbaaaabbbaaaabbbaa",
+        "bbaaaabbbbaaabbbaa",
+        "bbaaaabbbbaaaabbbaa"
+      ],
+      "mass": "10240/1162261467",
+      "overlap_sum": "3308748800/50031545098999707",
+      "bound": "6271103129600000/751824028202668597089",
+      "left": "baaa",
+      "right": "bba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "bbaaaabbbaaabbbbaa",
+        "bbaaaabbbaaaabbbbaa",
+        "bbaaaabbbbaaabbbbaa",
+        "bbaaaabbbbaaaabbbbaa"
+      ],
+      "mass": "10240/3486784401",
+      "overlap_sum": "3308748800/450283905890997363",
+      "bound": "38990111641600000/13534183359365707739691",
+      "left": "baaa",
+      "right": "bbba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbaaabbbaaabb",
+        "aabbbaaabbbbaaabb",
+        "aabbbaaaabbbaaabb",
+        "aabbbaaaabbbbaaabb"
+      ],
+      "mass": "5120/387420489",
+      "overlap_sum": "827187200/5559060566555523",
+      "bound": "290507929600000/23865047012222860239",
+      "left": "abb",
+      "right": "aab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbaaabbbaaaabb",
+        "aabbbaaabbbbaaaabb",
+        "aabbbaaaabbbaaaabb",
+        "aabbbaaaabbbbaaaabb"
+      ],
+      "mass": "10240/1162261467",
+      "overlap_sum": "3308748800/50031545098999707",
+      "bound": "6271103129600000/751824028202668597089",
+      "left": "abb",
+      "right": "aaab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbbaaabbbaaabb",
+        "aabbbbaaabbbbaaabb",
+        "aabbbbaaaabbbaaabb",
+        "aabbbbaaaabbbbaaabb"
+      ],
+      "mass": "5120/1162261467",
+      "overlap_sum": "827187200/50031545098999707",
+      "bound": "3220769868800000/751824028202668597089",
+      "left": "abbb",
+      "right": "aab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbbaaabbbaaaabb",
+        "aabbbbaaabbbbaaaabb",
+        "aabbbbaaaabbbaaaabb",
+        "aabbbbaaaabbbbaaaabb"
+      ],
+      "mass": "10240/3486784401",
+      "overlap_sum": "3308748800/450283905890997363",
+      "bound": "38990111641600000/13534183359365707739691",
+      "left": "abbb",
+      "right": "aaab"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbaaabbbaa",
+        "aabbbaaaabbbaa"
+      ],
+      "mass": "640/4782969",
+      "overlap_sum": "19256320/7625597484987",
+      "bound": "187360000000/4491476918657343",
+      "left": "abb",
+      "right": "bba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbaaabbbbaa",
+        "aabbbaaaabbbbaa"
+      ],
+      "mass": "640/14348907",
+      "overlap_sum": "593920/68630377364883",
+      "bound": "11889539200000/343632299465969181",
+      "left": "abb",
+      "right": "bbba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbbaaabbbaa",
+        "aabbbbaaaabbbaa"
+      ],
+      "mass": "640/14348907",
+      "overlap_sum": "593920/68630377364883",
+      "bound": "11889539200000/343632299465969181",
+      "left": "abbb",
+      "right": "bba"
+    },
+    {
+      "kind": "spines",
+      "words": [
+        "aabbbbaaabbbbaa",
+        "aabbbbaaaabbbbaa"
+      ],
+      "mass": "640/43046721",
+      "overlap_sum": "56581120/617673396283947",
+      "bound": "16888241920000/1237199812756745841",
+      "left": "abbb",
+      "right": "bbba"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "bbaaabbbaaabbaab",
+        "bbaaabbbaaaabbaab",
+        "bbaaabbbbaaabbaab",
+        "bbaaabbbbaaaabbaab"
+      ],
+      "mass": "5120/387420489",
+      "overlap_sum": "38010880/50031545098999707",
+      "bound": "6174733260800000/501165987256680065019",
+      "left": "baa",
+      "tag": "ba",
+      "extension": "baa"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "bbaaabbbaaabbaba",
+        "bbaaabbbaaaabbaba",
+        "bbaaabbbbaaabbaba",
+        "bbaaabbbbaaaabbaba"
+      ],
+      "mass": "5120/387420489",
+      "overlap_sum": "1310720/5559060566555523",
+      "bound": "2058331801600000/167055329085560021673",
+      "left": "baa",
+      "tag": "ba",
+      "extension": "bab"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "bbaaaabbbaaabbaab",
+        "bbaaaabbbaaaabbaab",
+        "bbaaaabbbbaaabbaab",
+        "bbaaaabbbbaaaabbaab"
+      ],
+      "mass": "10240/1162261467",
+      "overlap_sum": "152043520/450283905890997363",
+      "bound": "18961442867200000/2255472084608005791267",
+      "left": "baaa",
+      "tag": "ba",
+      "extension": "baa"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "bbaaaabbbaaabbaba",
+        "bbaaaabbbaaaabbaba",
+        "bbaaaabbbbaaabbaba",
+        "bbaaaabbbbaaaabbaba"
+      ],
+      "mass": "10240/1162261467",
+      "overlap_sum": "5242880/50031545098999707",
+      "bound": "6320655718400000/751824028202668597089",
+      "left": "baaa",
+      "tag": "ba",
+      "extension": "bab"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "aabbbaaabbbaabab",
+        "aabbbaaabbbbaabab",
+        "aabbbaaaabbbaabab",
+        "aabbbaaaabbbbaabab"
+      ],
+      "mass": "5120/387420489",
+      "overlap_sum": "1310720/5559060566555523",
+      "bound": "2058331801600000/167055329085560021673",
+      "left": "abb",
+      "tag": "ab",
+      "extension": "aba"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "aabbbaaabbbaabba",
+        "aabbbaaabbbbaabba",
+        "aabbbaaaabbbaabba",
+        "aabbbaaaabbbbaabba"
+      ],
+      "mass": "5120/387420489",
+      "overlap_sum": "24903680/50031545098999707",
+      "bound": "6174864332800000/501165987256680065019",
+      "left": "abb",
+      "tag": "ab",
+      "extension": "abb"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "aabbbbaaabbbaabab",
+        "aabbbbaaabbbbaabab",
+        "aabbbbaaaabbbaabab",
+        "aabbbbaaaabbbbaabab"
+      ],
+      "mass": "5120/1162261467",
+      "overlap_sum": "1310720/50031545098999707",
+      "bound": "3233158016000000/751824028202668597089",
+      "left": "abbb",
+      "tag": "ab",
+      "extension": "aba"
+    },
+    {
+      "kind": "tag",
+      "words": [
+        "aabbbbaaabbbaabba",
+        "aabbbbaaabbbbaabba",
+        "aabbbbaaaabbbaabba",
+        "aabbbbaaaabbbbaabba"
+      ],
+      "mass": "5120/1162261467",
+      "overlap_sum": "24903680/450283905890997363",
+      "bound": "9699408512000000/2255472084608005791267",
+      "left": "abbb",
+      "tag": "ab",
+      "extension": "abb"
+    }
+  ],
+  "minimum_gap": "38990111641600000/13534183359365707739691",
+  "scaled_at_15": "38990111641600000/943220508667713",
+  "scaled_at_14": "38990111641600000/2829661526003139",
+  "first_loss_upper_at_15": 31
+}

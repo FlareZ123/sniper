@@ -1,0 +1,472 @@
+{
+  "counts": {
+    "exhaustive_codes": 174436,
+    "exhaustive_ud": 77994,
+    "exhaustive_qualifying": 54526,
+    "exhaustive_nonprefix": 11158,
+    "exhaustive_strict_extension": 454,
+    "random_codes": 50000,
+    "random_qualifying": 36777,
+    "random_nonprefix": 5650,
+    "random_strict_extension": 355
+  },
+  "examples": [
+    {
+      "code": [
+        "a",
+        "aab"
+      ],
+      "residuals": [
+        "ab",
+        "b"
+      ],
+      "prefix": [
+        "a",
+        "baa"
+      ],
+      "atoms": [
+        "a",
+        "b"
+      ],
+      "source_atoms": [
+        "a"
+      ],
+      "residual_atoms": [
+        "b"
+      ],
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "aab",
+          "target": "baa",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "aaab"
+      ],
+      "residuals": [
+        "aab",
+        "ab",
+        "b"
+      ],
+      "prefix": [
+        "a",
+        "baaa"
+      ],
+      "atoms": [
+        "a",
+        "b"
+      ],
+      "source_atoms": [
+        "a"
+      ],
+      "residual_atoms": [
+        "b"
+      ],
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "aaab",
+          "target": "baaa",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "aaba"
+      ],
+      "residuals": [
+        "aba",
+        "ba"
+      ],
+      "prefix": [
+        "a",
+        "baaa"
+      ],
+      "atoms": [
+        "a",
+        "ba"
+      ],
+      "source_atoms": [
+        "a"
+      ],
+      "residual_atoms": [
+        "ba"
+      ],
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "aaba",
+          "target": "baaa",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "aabb"
+      ],
+      "residuals": [
+        "abb",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "bbaa"
+      ],
+      "atoms": [
+        "a",
+        "bb"
+      ],
+      "source_atoms": [
+        "a"
+      ],
+      "residual_atoms": [
+        "bb"
+      ],
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "aabb",
+          "target": "bbaa",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "b",
+        "bba"
+      ],
+      "residuals": [
+        "a",
+        "ba"
+      ],
+      "prefix": [
+        "b",
+        "abb"
+      ],
+      "atoms": [
+        "a",
+        "b"
+      ],
+      "source_atoms": [
+        "b"
+      ],
+      "residual_atoms": [
+        "a"
+      ],
+      "map": [
+        {
+          "source": "b",
+          "target": "b",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "bba",
+          "target": "abb",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "b",
+        "bbaa"
+      ],
+      "residuals": [
+        "aa",
+        "baa"
+      ],
+      "prefix": [
+        "b",
+        "aabb"
+      ],
+      "atoms": [
+        "aa",
+        "b"
+      ],
+      "source_atoms": [
+        "b"
+      ],
+      "residual_atoms": [
+        "aa"
+      ],
+      "map": [
+        {
+          "source": "b",
+          "target": "b",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "bbaa",
+          "target": "aabb",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "b",
+        "bbab"
+      ],
+      "residuals": [
+        "ab",
+        "bab"
+      ],
+      "prefix": [
+        "b",
+        "abbb"
+      ],
+      "atoms": [
+        "ab",
+        "b"
+      ],
+      "source_atoms": [
+        "b"
+      ],
+      "residual_atoms": [
+        "ab"
+      ],
+      "map": [
+        {
+          "source": "b",
+          "target": "b",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "bbab",
+          "target": "abbb",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "b",
+        "bbba"
+      ],
+      "residuals": [
+        "a",
+        "ba",
+        "bba"
+      ],
+      "prefix": [
+        "b",
+        "abbb"
+      ],
+      "atoms": [
+        "a",
+        "b"
+      ],
+      "source_atoms": [
+        "b"
+      ],
+      "residual_atoms": [
+        "a"
+      ],
+      "map": [
+        {
+          "source": "b",
+          "target": "b",
+          "kind": "blue",
+          "flip": false
+        },
+        {
+          "source": "bbba",
+          "target": "abbb",
+          "kind": "one",
+          "flip": false
+        }
+      ]
+    }
+  ],
+  "dependent_residual_example": {
+    "code": [
+      "aa",
+      "ab",
+      "abaab",
+      "baaabb"
+    ],
+    "residuals": [
+      "aaabb",
+      "aab",
+      "abb",
+      "b"
+    ],
+    "prefix": [
+      "aa",
+      "ab",
+      "baaab",
+      "babaab"
+    ],
+    "atoms": [
+      "aa",
+      "ab",
+      "b"
+    ],
+    "source_atoms": [
+      "aa",
+      "ab"
+    ],
+    "residual_atoms": [
+      "b"
+    ],
+    "map": [
+      {
+        "source": "aa",
+        "target": "aa",
+        "kind": "blue",
+        "flip": false
+      },
+      {
+        "source": "ab",
+        "target": "ab",
+        "kind": "blue",
+        "flip": false
+      },
+      {
+        "source": "abaab",
+        "target": "baaab",
+        "kind": "one",
+        "flip": false
+      },
+      {
+        "source": "baaabb",
+        "target": "babaab",
+        "kind": "two",
+        "flip": false
+      }
+    ]
+  },
+  "orientation_example": {
+    "code": [
+      "ab",
+      "abba",
+      "baabbba"
+    ],
+    "residuals": [
+      "abbba",
+      "ba",
+      "bba"
+    ],
+    "prefix": [
+      "ab",
+      "baab",
+      "bbaabba"
+    ],
+    "atoms": [
+      "ab",
+      "ba",
+      "bba"
+    ],
+    "source_atoms": [
+      "ab"
+    ],
+    "residual_atoms": [
+      "ba",
+      "bba"
+    ],
+    "map": [
+      {
+        "source": "ab",
+        "target": "ab",
+        "kind": "blue",
+        "flip": false
+      },
+      {
+        "source": "abba",
+        "target": "baab",
+        "kind": "one",
+        "flip": false
+      },
+      {
+        "source": "baabbba",
+        "target": "bbaabba",
+        "kind": "two",
+        "flip": true
+      }
+    ]
+  },
+  "unbounded_family_diagnostics": [
+    {
+      "m": 2,
+      "source_words": 6,
+      "residual_words": 3,
+      "max_length": 12
+    },
+    {
+      "m": 3,
+      "source_words": 10,
+      "residual_words": 7,
+      "max_length": 16
+    },
+    {
+      "m": 4,
+      "source_words": 18,
+      "residual_words": 15,
+      "max_length": 20
+    },
+    {
+      "m": 5,
+      "source_words": 34,
+      "residual_words": 31,
+      "max_length": 24
+    },
+    {
+      "m": 6,
+      "source_words": 66,
+      "residual_words": 63,
+      "max_length": 28
+    },
+    {
+      "m": 7,
+      "source_words": 130,
+      "residual_words": 127,
+      "max_length": 32
+    },
+    {
+      "m": 8,
+      "source_words": 258,
+      "residual_words": 255,
+      "max_length": 36
+    }
+  ]
+}

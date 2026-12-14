@@ -27,4 +27,23 @@ theorem two_lines_short (p : Nat) (hp : 5 <= p) :
 #print axioms rank_two
 #print axioms rank_three_residual
 #print axioms two_lines_short
+-- Dynamic strict-half-mass line condition for lists of length N.
+theorem dynamic_rank_zero (p N : Nat) (hp : 5 <= p) (hN : 5 * p - 5 <= N) :
+    3 * (p - 2) <= N - 6 := by omega
+
+theorem dynamic_rank_one (p N : Nat) (hp : 5 <= p) (hN : 5 * p - 5 <= N) :
+    2 * (p - 2) <= (N - 6) - (p - 1) := by omega
+
+theorem dynamic_rank_two (p N B : Nat) (hp : 5 <= p)
+    (hN : 5 * p - 5 <= N) (hB : 2 * B < N) :
+    p - 2 <= (N - 6) - B := by omega
+
+theorem dynamic_rank_three (p N B : Nat) (hp : 5 <= p)
+    (hN : 5 * p - 5 <= N) (hB : 2 * B < N) :
+    B < N - 6 := by omega
+
+#print axioms dynamic_rank_zero
+#print axioms dynamic_rank_one
+#print axioms dynamic_rank_two
+#print axioms dynamic_rank_three
 end InterpolationCap137

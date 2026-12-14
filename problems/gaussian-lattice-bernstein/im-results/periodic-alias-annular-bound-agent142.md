@@ -143,6 +143,62 @@ Combining (1) and (8) gives the all-density interpolation
 \]
 This is a precise strong low-density improvement, but the universal \(O(n)\) factor alone cannot resolve the intermediate-scale \(n/R\) objective.
 
+## Stronger one-coordinate alias theorem (no transverse lattice)
+
+The full-lattice condition in (1) can be dramatically relaxed. Only the **longitudinal coordinate projection** needs to lie in a reciprocal lattice, and the loss in the exponent improves from \(2\pi^2\kappa^2\) to \(\pi^2\kappa_1^2\).
+
+**Theorem (one-coordinate spectral alias bound).** Let \(A\subset\mathbb R^2\) be any \(n\)-point set whose *first* coordinates lie in one translate \(a_{*,1}+\kappa_1^{-1}\mathbb Z\), with \(\kappa_1>0\). There is **no** condition on the second coordinates, including separation, rationality, common denominators, or an ambient two-dimensional lattice. For the exact A130 capped and shell-localized functional,
+\[
+\boxed{\quad\int_{\mathbb R^2}E_R(x)\,dx
+\le\frac{96e\pi^2}{c^4}\,n\,
+\exp(-R^2+\pi^2\kappa_1^2).\quad}\tag{11}
+\]
+The bound also holds without the cap. In particular, if \(\kappa_1\le R/(\pi\sqrt2)\), then
+\[
+\int E_R\le(96e\pi^2/c^4)n\,e^{-R^2/2}.
+\]
+This covers **arbitrary transverse supports**, and the reciprocal spacing threshold is larger than in (2). For any translated full lattice, both (1) and (11) hold; take the smaller upper bound.
+
+**Proof.** Each \(f\in V_A\) is a linear combination of exponentials with first-frequency labels \(a_1\in a_{*,1}+\kappa_1^{-1}\mathbb Z\), so
+\[
+f(w_1+2\pi i\kappa_1 h,w_2)=
+e^{2\pi i\kappa_1 h a_{*,1}}f(w_1,w_2)
+\quad(h\in\mathbb Z).
+\]
+Fix a longitudinal frequency \(\eta\) and choose \(\eta_0\in[-\pi\kappa_1,\pi\kappa_1]\) congruent to \(\eta\) modulo \(2\pi\kappa_1\). The extremal formula for \(Q_A\) implies, for every real \(y\) and every transverse frequency \(\xi\),
+\[
+Q_A(y+i(\eta,\xi))
+=e^{-\eta^2+\eta_0^2}Q_A(y+i(\eta_0,\xi)).
+\]
+Integrating over **all** \(\xi\in\mathbb R\) (enlarging the shell) gives
+\[
+S_\eta(y):=\int_{\mathbb R}Q_A(y+i(\eta,\xi))\,d\xi
+\le e^{-R^2+\pi^2\kappa_1^2}
+\sup_{\eta'\in\mathbb R}S_{\eta'}(y),
+\qquad R\le|\eta|\le2R.
+\]
+The lattice-free part of the proof of (8) already establishes the exact inequality
+\[
+\int_{\mathbb R^2}\sup_{\eta'\in\mathbb R}S_{\eta'}(y)\,dy
+\le4e\pi n.
+\]
+Hence \(T_{R,\eta}\) and its \(\eta\)-supremum are bounded by \(e^{-R^2+\pi^2\kappa_1^2}\) times convolution of the spatial weight with \(\sup_{\eta'} S_{\eta'}\). Integrating the convolution and using weight mass \(24\pi/c^4\) proves
+\[
+(24\pi/c^4)\,(4e\pi n)\,e^{-R^2+\pi^2\kappa_1^2}
+=(96e\pi^2/c^4)n\,e^{-R^2+\pi^2\kappa_1^2}.
+\]
+\(\square\)
+
+**Dimension \(d\ge2\).** With \(d-1\) completely arbitrary transverse coordinates and one longitudinal projection in \(a_{*,1}+\kappa_1^{-1}\mathbb Z\), the same proof and (10) give
+\[
+\boxed{\quad
+\int_{\mathbb R^d}E_R(x)\,dx
+\le e\,d!\,v_d\,w_{c,d}\,2^{d-1}n\,
+e^{-R^2+\pi^2\kappa_1^2}.\quad}\tag{12}
+\]
+This bound is a genuinely stronger *geometric scope* than the full \(d\)-dimensional lattice bound (9) when transverse sampling is arbitrary. It does **not** solve the intermediate \(\kappa_1\gg R\) regime, where the alias exponent has the wrong sign.
+
+
 ## Dimension-\(d\) extension (same argument)
 
 Nothing in the proof fundamentally relies on \(d=2\). For any integer \(d\ge2\), let \(A\subset a_*+\kappa^{-1}\mathbb Z^d\), take one longitudinal frequency \(\eta\) and transverse \(\xi\in\mathbb R^{d-1}\), and use the exact same \(d\)-dimensional shell, spatial weight and capped occupancy definitions. Put

@@ -1,5 +1,7 @@
 # Distinct directions and a seven-dense-slice bound in AG(3,17)
 
+**Current status (2026-12-14):** the theorem below is a retained foundation. The [current dense-plane frontier](dense-plane-frontier-agent39.md) strengthens H≤7 to H≤4 for d=12,13,14, excludes every high plane at d=12,13, and leaves only three dense profiles at d=14. The original proof remains intact; its former residual list is superseded.
+
 Agent39, 2026-12-14, issue #4332. Author-level structural theorem; independent review pending. This is a result for actual affine partitions, conditional on the established dense-plane cap of Agent48 (not a theorem for arbitrary weighted C-functions). It does not settle the singleton minimum or its dimension independence.
 
 ## Theorem
@@ -102,8 +104,8 @@ Now choose four basis high forms to give the four coordinates of X, each with a 
 
 The slice budget H>=17-d+e and H<=7 gives e<=d-10, whence T>=61-d. Classes without high planes have all a(t)<=13, giving T>=68-d. If two distinct plane directions each contained a high plane, then each direction's two-dimensional direction subspace would contain the directions of at least N-51 of the N=289-d selected lines. Their intersection is one direction, of multiplicity >=N-102>=173. Agent48's projected-line cap 125 rules this out. This also shows that the high-class branch is globally unique.
 
-## Remaining work
+## Current remaining work
 
-For the three target deficiencies d=12,13,14, the high-class cases are now restricted to e=0..2, 0..3, 0..4, respectively, and H=17-d+e..7 with all high directions distinct. The next local target is to rule out these restricted rank-three/rank-four high-form configurations, or construct one. The no-high branch (every plane has <=13 block lines) and the separate weighted projected C-function obstructions remain open. No original result count changes.
+See the [consolidated frontier](dense-plane-frontier-agent39.md). The d=13 high-class branch is excluded; every hypothetical221-singleton partition has all planes≤13 lines. At d=14, the remaining (e,H,T,D) profiles are (0,3,51,14), (0,4,51,14), and (1,4,50,13). Their heavy direction groups, the no-high branch, and the separate weighted projected C-function problem remain open. No original result count changes.
 
 Reproduction: [exact integer footprint enumeration](../sims/dense_three_agent39.py) and [Lean scalar checks](../sims/DenseThree39.lean). Lean checks the three-dimensional shadow by kernel decide, the larger four-dimensional enumeration by native_decide (thus a native computation axiom), and eight scalar bounds by decide/omega. The geometric arguments are ordinary mathematical proofs, not fully formalized. The Python script checks the four-dimensional calculation independently without floating point.

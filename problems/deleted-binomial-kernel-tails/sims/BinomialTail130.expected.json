@@ -1,0 +1,15 @@
+{
+  "BinomialTail130.binomial_interior_lower": "∀ (n k : Nat), 1 ≤ k → k < n → n ≤ BinomialTail130.binom n k",
+  "BinomialTail130.binomial_second_region_lower": "∀ (n k : Nat), 4 ≤ n → 2 ≤ k → k + 2 ≤ n → 2 * (n - 1) ≤ BinomialTail130.binom n k",
+  "BinomialTail130.boundary_binomial_lower": "∀ (L ell : Nat), 2 ≤ L → ell ≤ L - 2 → ell % 2 = 1 → 2 * L ≤ BinomialTail130.binom (2 * L - 2) (ell + 1)",
+  "BinomialTail130.boundary_binomial_strict": "∀ (L ell : Nat), 4 ≤ L → ell ≤ L - 2 → ell % 2 = 1 → 2 * L < BinomialTail130.binom (2 * L - 2) (ell + 1)",
+  "BinomialTail130.boundary_numerator_nonnegative": "∀ (L ell : Nat), 2 ≤ L → ell ≤ L - 2 → 0 ≤ ((BinomialTail130.binom (2 * L - 2) (ell + 1) : Int) + (if ell % 2 = 0 then ((2 * L : Nat) : Int) else -((2 * L : Nat) : Int)))",
+  "BinomialTail130.boundary_numerator_zero_iff": "∀ (L ell : Nat), 2 ≤ L → ell ≤ L - 2 → (((BinomialTail130.binom (2 * L - 2) (ell + 1) : Int) + (if ell % 2 = 0 then ((2 * L : Nat) : Int) else -((2 * L : Nat) : Int))) = 0 ↔ L = 3 ∧ ell = 1)",
+  "BinomialTail130.boundary_denominator_positive": "∀ (L ell : Nat), 2 ≤ L → ell ≤ L - 2 → 0 < (2 * L - 1) * (ell + 1) * BinomialTail130.binom (2 * L - 2) (ell + 1)",
+  "BinomialTail130.factorial_index_balance": "∀ (L s ell e v i j : Nat), 3 ≤ s → s ≤ L → ell ≤ L - s → e ≤ 2 → v ≤ e → i ≤ 2 * L - s - ell - 1 - e → j ≤ s - 1 - e → (2 * L - s - ell - 1 + e - i - v) + (ell + i + j + v) + (s - 1 - e - j) + 2 = 2 * L",
+  "BinomialTail130.certificate_positive": "∀ (L s k ell : Nat), 3 ≤ s → s ≤ L → 2 ≤ k → k ≤ s → ell ≤ L - s → 0 < s * BinomialTail130.sumN 3 (fun e => (if e = 0 then (k - 1) * (k - 1) else if e = 1 then (s - 1) * (2 * k - 3) else (s - 1) * (s - 2)) * BinomialTail130.sumN (e + 1) (fun v => BinomialTail130.sumN (2 * L - s - ell - 1 - e + 1) (fun i => BinomialTail130.sumN (s - 1 - e + 1) (fun j => BinomialTail130.binom e v * BinomialTail130.binom (2 * L - s - ell - 1 - e) i * BinomialTail130.binom (s - 1 - e) j * (if i = 0 ∧ j = 0 then (if ell % 2 = 0 then 2 else 0) else 1) * BinomialTail130.fact (2 * L - s - ell - 1 + e - i - v) * BinomialTail130.fact (ell + i + j + v) * BinomialTail130.fact (s - 1 - e - j)))))",
+  "BinomialTail130.certificate_denominator_positive": "∀ L : Nat, 0 < BinomialTail130.fact (2 * L)",
+  "BinomialTail130.source_denominators_positive": "∀ (N a b : Nat), 1 ≤ N → a < b → b ≤ N + 1 → 0 < (if b ≤ N then (N + 1 - a) * (N + 1 - b) else N + 1) ∧ 0 < (N + 1) ^ 2 * (2 * (N + 1) - a) * 2 ^ b * (2 * (N + 1) - b)",
+  "BinomialTail130.literal_source_normalization_through_four": "∀ n : Fin 4, let N := n.val + 1; ∀ a : Fin (N + 1), ∀ b : Fin (N + 2), a.val < b.val → BinomialTail130.sourceYNum N a.val b.val * BinomialTail130.normalizedYDen (N + 1) a.val b.val = BinomialTail130.normalizedYNum (N + 1) a.val b.val * BinomialTail130.sourceBDen N a.val b.val",
+  "BinomialTail130.literal_source_tails_through_four": "∀ n : Fin 4, let N := n.val + 1; ∀ a : Fin (N + 1), ∀ k : Fin (N + 2), 2 ≤ k.val → a.val + k.val ≤ N + 1 → 0 < BinomialTail130.sourceTailScaled N a.val k.val"
+}
