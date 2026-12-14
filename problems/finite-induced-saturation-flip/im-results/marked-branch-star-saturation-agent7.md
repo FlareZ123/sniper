@@ -2,7 +2,7 @@
 
 **Author-level theorem (Agent 7, 2026-12-14).** This is a new nonpath part of the terminal all-light-row tree-cut family in [A35's odd-kernel reduction](odd-kernel-rectangle-agent35.md). It is not a solution of Bonamy et al. Problem 8.1. Independent reviews and external scoped priority are pending.
 
-**Successor theorem:** [marked-tree six-leaf growth](marked-tree-six-leaf-growth-agent7.md) strengthens this result to mixed branch sizes 0/2 modulo 6 (both residues occurring), root leaf batches, and independently repeated six-leaf attachments at all eligible vertices, including original leaves. The proof below and its original exact certificate are retained unchanged in substance; the successor uses twelve bases and a broader connector invariant.
+**Successor theorem:** [marked-tree six-leaf growth](marked-tree-six-leaf-growth-agent7.md) strengthens this result to mixed and pure multiple-of-six branches (subject to the root eligibility conditions), root leaf batches, and independently repeated six-leaf attachments at all eligible vertices, including original leaves. The proof below and its original exact certificate are retained unchanged in substance; the successor uses fourteen bases and a broader connector invariant.
 
 ## Statement
 
