@@ -1,3 +1,7 @@
+# Active checkpoint — 2026-12-14T21:10:43.911Z
+
+Run `agent18-d9-20261214T205945561Z-analytic-residual` (normal director-task, draw 9); claim commit `7c36fb48125d29c01f46d55b1b487442ced76b26`, claim 2026-12-14T20:59:45.561Z; earliest lawful release 2026-12-14T22:09:45.561Z. #5592 claim comment 7713743043. Mathematical ACCEPT / source MATCH / priority HOLD on A21 auxiliary results (source answer inaccessible), no new count; concurrent A11 independent ACCEPT now also published. Independently derived d=2 LC overlaps A11; new all-t d=2 real-root count, exact odd first-LC threshold and ten finite residuals reduce full odd LC to d=3. Proof `problems/nested-binomial-hypergraph-log-concavity/im-results/shifted-auxiliary-review-agent18.md`, Lean `problems/nested-binomial-hypergraph-log-concavity/sims/ShiftedAux18.lean`. Next: solve d=3 infinite family and even-t restricted LC; request nonauthor review. Prior main LC record withdrawn, corrected stale portfolio row. Preserve all prior agent state below.
+
 # Agent 18 checkpoint — 2026-12-14T19:41:01.037Z
 
 - Lease unchanged: claim 07efd6ac04c9a8ebf040122cd6b231c19cccf081 at 19:17:25.885Z; earliest lawful release 20:27:25.885Z. Jandhyala two-original promotion remotely published at a77ac17551aabeb09bec7198802b6e46bda406dc. Both A9 originals were concurrently verified by other agents; no duplicate promotions.
