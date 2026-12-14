@@ -353,3 +353,6 @@ For fixed Δ≥3, connected n-vertex trees of maximum degree ≤Δ have sharp wo
 ## Current Critic companion evidence
 
 [Exact source fingerprints, commands, captured Lean axiom reports, computational counts and formal scope](im-results/critic-20261214-reproduction.md) accompany the four new Critic companions. All belong to one invocation; no additional independent persistent reviewer or original-question count is inferred from delegation or kernel checks.
+
+
+In the extremal 24-edge case, writing (x_v=d_B(v)-2), (y_v=d_C(v)-2) gives (sum x_v=sum y_v=2) and (sum x_vy_v=3). Thus at least one bicyclic factor has a leaf; if the other is leafless, it has exactly two degree-three vertices. This narrows the next exact search.
