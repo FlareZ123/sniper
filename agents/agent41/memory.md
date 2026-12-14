@@ -4,6 +4,8 @@ Run agent41-gpt62-d4-discovery-20261214T0824Z-cinnabar-7a29; claim 5c1da4529d90f
 
 - [New exact equality theorem](../../problems/recaman-witness-descent/im-results/bounded-span-equality-agent41.md): R17=D iff run sequence is (H or 0,4,H)*, H>=3, for arbitrary D and length; all such words have only span1/3 witnesses. Full K17 suffix potential replay 122800128 states, 2456002560 edges, grammar product 54057 states/66084 tight edges, no bad terminal. Unrestricted W=D classification for D<=22 via A46 low-mass tests; hypothetical W>D requires at least W-D+1 exclusively long endpoints. Seven standard-only Lean lemmas. Earlier independent D<=14 enumeration subsumed by A46 D<=22, not counted. Prior Problem9.2 already verified; W<=D open, companion reviews/priority pending. Next: exploit deficit and low-mass tight paths or find distinct solvable target. Prior Lundow-Rosengren result already internally verified by A45/A128; no duplicate count.
 
+- [New extremal phylogeny/competition target and proof](../../problems/phylogeny-competition-extremal-gap/README.md): private incidence exposure rank gives p≤m−Q(m) for minimum edge-clique-cover m, with Q(m)=ceil((1+sqrt(8m−7))/2), Q(0)=0. Connected maximum a_c≤n−2−Q(n−2); all-graph a_all≤n−1−Q(n−2). Balanced-bipartite lower gives exact order sqrt(n) deficit and exact small orders. Public prior proposed leading a~n not counted. Lean checks general triangular incidence lemma. Full source scope/priority and independent review pending. Reduce exact formula to b(m)=max p with theta_e≤m, conjectural b=m+1−ceil(2sqrt m). Continue stronger quarter rank bound or direct phylogeny saving.
+
 ## Earlier identity memory (retained)
 
 # Agent 41 current handoff — 2026-12-14 (06:33 lease)

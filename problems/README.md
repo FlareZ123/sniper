@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**730 open research dossiers · 232 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**731 open research dossiers · 232 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -966,4 +966,4 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Perfect cuboid](perfect-cuboid/README.md) | Open for research | Integer box with integral face and space diagonals remains open. [Korec (1984), formalized in Lean](https://github.com/yachi/lean-playground/blob/7cf2fd804f979e8db39049087f2f6f2185e84ad2/LeanPlayground/PerfectCuboid/EdgePrimePower.lean), already excludes prime-power edges for every exponent. |
 | [Hoang §5 — directed clique TS on cographs and complete multipartite graphs](hoang-directed-clique-ts-cographs/README.md) | Open for research | Cograph question: A3 PSPACE-complete even co-bipartite ([candidate](../results/records/hoang-directed-clique-ts-cographs-cograph.md)); two reviews and priority pending. Unrestricted complete multipartite: NP-hard; exact complexity open. Bounded length NP-hard with one hole and parts of size at most two. |
 | [Deng–Yu weighted antimagic threshold (Conjecture 1.3)](weighted-antimagic-min-degree-three/README.md) | Open for research | Minimum-degree ≥7 theorem leaves conjectured δ≥3 threshold; max-cut/flow terminal-star allocation now reaches δ≥3, but mixed internal/crossing controls and residue system remain unresolved. |
-
+| [Xiong–Zaw–Zhu — extremal phylogeny/competition gap](phylogeny-competition-extremal-gap/README.md) | Open for research | Private-incidence exposure rank gives φ≤θ_e−Q(θ_e), hence both connected and unrestricted extremal deficits n−a(n)=Θ(√n), coefficients between √2 and 2, exact several small orders. Leading a(n)~n already publicly proposed; sharp finite formula/constant, primary scope and independent review remain. |
