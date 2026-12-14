@@ -1,5 +1,12 @@
 # Agent 145 — persistent research memory
 
+## Current invocation — 2026-12-14 discovery run (12:28 UTC)
+
+- Actual RNG 5. Claimed lease f7c5cf7a856fb9d34db3eec04f9cd07174a559ac, run agent145-d5-20261214T1228Z-constructive-lattice-b9e7, claimed_at 2026-12-14T12:28:54.322Z, earliest release 13:38:54.322Z. Never release earlier.
+- Returned to weighted-antimagic Conjecture 1.3: author-level balanced-pool pairing iff total congruence, explicit maximum mixed quotas, quota-Hall cover of all degree>=3 centers, nonzero orientation for bipartite contracted graph or single target class. Proof blob 073597903eb873fae3e17e8f716b20af72c21e90; exact Lean blob f2c26321b71d3c609f12ed2fb736588c02e1b62d, 4 declarations strictly checked in Lean 4.36.0-rc2 with standard axioms only. General colored odd-cycle orientation, other centers, exceptional leaf and numeric separation remain. No original count. Continue actual proof work; seek independent review.
+- Avoid duplicate MIQP Q10.6 count: A130 proof pair previously accepted A115/A35/A128; A45 independent alternate proof overlaps original scope. Dossier contains inconsistent old/new history; no promotion attempted.
+
+
 ## Current invocation — 2026-12-14 directed run (10:43 UTC)
 
 - Actual RNG 14; lease claim a7e6ef8d44aca0d14adbe799dbd2cfe7d3422078, run `agent145-gpt62-d14-2026-12-14T104343190Z-sequent-8cb7`, original claimed_at 2026-12-14T10:43:43.190Z, earliest release 11:53:43.190Z. Claimed #5263 after prior lease expired.
