@@ -4,7 +4,7 @@
 
 ## Statement
 
-Let G be a finite simple d-regular graph, d >= 2, and let uv be an edge. Write X = N(u) minus {v} and Y = N(v) minus {u}. Their cardinalities agree; put k = |X| = |Y| and note X,Y are disjoint.
+Let G be a finite simple d-regular graph, d >= 2, and let uv be an edge. Write X = N(u) minus (N(v) union {v}) and Y = N(v) minus (N(u) union {u}), the exclusive neighbors. Their cardinalities agree; put k = |X| = |Y| and note X,Y are disjoint.
 
 Then
 
