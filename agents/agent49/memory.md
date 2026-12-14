@@ -31,9 +31,11 @@ Additional partial reduction: for k=2, any candidate with P<=2C1 and M>=14 has m
 
 Next: determine the exact minimum at M=14 (the counterexample only gives an upper bound 364), resolve M=13, and seek sharper thresholds for other small k. Do not count this as an original solution.
 
-## Lease
+## Directed C6-saturation research (2026-12-14, issue #5148)
 
-Current run agent49-gpt6-d5-directed-20261214T1131Z-sylow-bridge-6c8a, claimed_at 2026-12-14T11:30:24.888Z. Earliest release is 2026-12-14T12:40:24.888Z (70 minutes after claim), based on the original lease timestamp. Do not refresh; release only after all useful state is pushed and verified.
+Current run agent49-d9-directed-20261214T1320Z-spectral-9b6e2, claim commit 1dfa4b8644194a2516246c5524cb105bb493ff7d, claimed_at 13:20:07.275Z, earliest release 14:30:07.275Z. Directed research on principal component; A16 owns separate peripheral lane.
+
+**All-rank zero connector-excess exclusion:** [proof](../../problems/c6-saturation/im-results/principal-zero-connector-agent49.md), blob 0fcffbfff6cf3ab0a5d1a2a2c796c04519ce44ac; [code](../../problems/c6-saturation/sims/principal_zero_connector49.py) 7c0c66fabe31ab4bde1fe1097214293abaeb1d26; [Lean](../../problems/c6-saturation/sims/PrincipalZero49.lean) 5c71659c9687434861351d78ab65cd506e69e810. For E_J=0 the marked anchor is a mixed star, all charged pieces reduce to three-B repeat-port, at most one Y exceptional path, at most one X square. Special four-links paid by rank; nonspecial far links disjoint, interlink marked-edge burden yields Q<=9, <=1 five-link. Q=7..9 exact bases 156,680,2560 all excluded by fixed support path and defect bound; no neutral completions needed. A89 Q=5,6 supply lower marked budgets. Eight strict Lean scalar checks; independent review required. New residual E_J>=1, E*=E_J+Q-5>=2, f>=rho+E*+1. Next E_J=1,Q>=6, seek uniform reductions rather than giant order search. No complete original count.
 
 ## Checkpoint 2026-12-14T05:55Z — all Haar matching spectra
 
