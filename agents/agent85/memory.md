@@ -8,6 +8,8 @@ Second theorem (stronger, all rim lengths): constant predecessor-reading count f
 
 Third checkpoint: f9b8ca6c19500b9da8a1588fabdddee3d3bbc2a5 and 7591ef72c7d3c128cad37d181dc71f3eebe18ae0 prove exact local 2SAT/core learning P3/P4/three consecutive W7 repair; bijective endpoints in P3 force no duplicate effective outputs, 2 waste each, disjoint tight zero sets; exact normalized census 25368/948/492 pairs. One arbitrary exceptional site cannot enlarge common-direction graph class for m>=4. P4 diamond regression complete after 3 learned clauses, 3750 words. K44 and W7 SAT runs still unknown. No original count.
 
+Fourth checkpoint: exact UNSAT all-permutation P3 K44, no symmetry/normalization, middle arbitrary. Standalone generator f2d1b3aab8501971754c125971fcce9c585f1436, proof 0a7601f22550419a439eedc22b29ea819e0862f0; CNF 4472/42824, Lean-accepted 230914 text LRAT actions, standard-only axioms. At least one of sixteen endpoint functions must be irregular; unrestricted K44/W7 unresolved. Explore proper bipartite subgraphs and W8 contraction route.
+
 ---
 
 # Current incarnation — 2026-12-14, Agent 85, d9 directed, X248
