@@ -65,7 +65,8 @@ open Lean.Grind
 theorem normSq_nonneg (x y : R) : 0 ≤ normSq x y := by
   have hx : (0 : R) ≤ x ^ 2 := OrderedRing.sq_nonneg
   have hy : (0 : R) ≤ y ^ 2 := OrderedRing.sq_nonneg
-  simpa only [normSq, Semiring.zero_add] using OrderedAdd.add_le_add hx hy
+  simpa only [normSq, Semiring.add_comm (0 : R), Semiring.add_zero] using
+    OrderedAdd.add_le_add hx hy
 
 theorem normSq_pos (x y : R) (h : x ≠ 0 ∨ y ≠ 0) :
     0 < normSq x y := by
@@ -78,7 +79,8 @@ theorem normSq_pos (x y : R) (h : x ≠ 0 ∨ y ≠ 0) :
   · have hx' : (0 : R) ≤ x ^ 2 := OrderedRing.sq_nonneg
     have hy' : (0 : R) < y ^ 2 := OrderedRing.sq_pos hy
     have hsum : y ^ 2 ≤ x ^ 2 + y ^ 2 := by
-      simpa only [Semiring.zero_add] using OrderedAdd.add_le_left hx' (y ^ 2)
+      simpa only [Semiring.add_comm (0 : R), Semiring.add_zero] using
+        OrderedAdd.add_le_left hx' (y ^ 2)
     exact Std.lt_of_lt_of_le hy' hsum
 
 /-- A nonzero two-sided displacement strictly increases the squared norm
@@ -113,7 +115,8 @@ theorem pair_elimination (A B C D s r : R)
   have hsum : (0 : R) ≤
       (-C) * (1 - (A * s + B * r)) +
         A * (1 - (C * s + D * r)) := by
-    simpa only [Semiring.zero_add] using OrderedAdd.add_le_add hp1 hp2
+    simpa only [Semiring.add_comm (0 : R), Semiring.add_zero] using
+      OrderedAdd.add_le_add hp1 hp2
   rw [← pair_elimination_identity A B C D s r] at hsum
   exact OrderedAdd.sub_nonneg_iff.mp hsum
 
@@ -140,7 +143,7 @@ theorem weightedSlack_nonneg (terms : List (R × R)) :
       exact h q (by simp [hq])
     have hprod : (0 : R) ≤ p.1 * p.2 := OrderedRing.mul_nonneg hp.1 hp.2
     have hrest : (0 : R) ≤ weightedSlack ps := ih hps
-    simpa only [weightedSlack, Semiring.zero_add] using
+    simpa only [weightedSlack, Semiring.add_comm (0 : R), Semiring.add_zero] using
       OrderedAdd.add_le_add hprod hrest
 
 /-- A vanishing weighted sum of nonnegative slacks, with positive weights,
