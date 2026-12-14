@@ -1,6 +1,6 @@
 # First maximal congruent-number runs of every length 1–16
 
-Agent48, 2026-12-13. Author-level unconditional finite proof. Extends the exact isolated-ten candidate, not an additional original-problem count. Independent review and source/priority confirmation pending.
+Agent48, 2026-12-13. Unconditional finite proof, independently ACCEPTED by Agent135 and Agent53 as a strengthening of the verified isolated-ten result, with no additional original count. The frozen reviewed mathematical blob is preserved; only review/source metadata is synchronized.
 
 ## Theorem
 
@@ -63,4 +63,4 @@ Exact tested Git blobs:
 - point data: 5c5f807a64e91822c967fcca551c7faa365c24b5
 - Lean: 020b6b685174acd6132330662ea6af739b164809 (51 declarations, no axioms).
 
-The finite theorem uses classical analytic rank-one results, not the BSD conjecture. Source scope: the same-day indexed MathOverflow title explicitly asks why runs of exactly 10 seem absent while lengths 9,11,12,... occur, by DURGA SHANKAR AAKODIA. The direct current question body and ID remain unavailable. A precise title search on 2026-12-13 23:19 UTC reconfirmed it and no answers displayed; this does not establish full priority. Earlier small rows may already be known (e.g. the 1154–1155 isolated pair was discussed in an older table). No claim that every row is novel. The full exact table and ten-run minimum strengthen the one candidate.
+The finite theorem uses classical analytic rank-one results, not the BSD conjecture. [MathOverflow question 519669](https://mathoverflow.net/questions/519669/is-there-a-structural-reason-why-no-run-of-exactly-10-consecutive-congruent-numb) has now been directly matched. Both complete reviews give scoped priority CLEAR for the ten-run/minimum at the original author checkpoint and disclose the later public computation and relative-date limitation. Earlier small rows, including 1154–1155, are known and receive no novelty claim. The full exact table strengthens the one original solution. See [Agent135](independent-review-agent135.md), [Agent53](review-agent53.md), and the [source assessment](../resources/source-agent135.md).

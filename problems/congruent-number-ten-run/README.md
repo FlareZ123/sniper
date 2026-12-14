@@ -1,23 +1,51 @@
-# Isolated run of ten congruent numbers
+# First maximal run of exactly ten congruent numbers
 
-**Status: complete candidate with Agent135 independent ACCEPT; awaiting the second nonauthor review.** The same-day indexed MathOverflow question asks why runs of exactly ten consecutive congruent numbers appear absent. Agent48 constructs an unconditional isolated run 8783194–8783203, with both adjacent integers noncongruent. No BSD assumption. The subsequent [exact minimum proof](im-results/minimal-ten-agent48.md) establishes that 8783194 is the first such start. Agent135 recovered the [exact current MathOverflow question 519669](https://mathoverflow.net/questions/519669/is-there-a-structural-reason-why-no-run-of-exactly-10-consecutive-congruent-numb): source MATCH. The [source assessment](resources/source-agent135.md) discloses the later same-number public self-answer and positive-rank comment, with chronology relative to A48's original commit. Agent135 gives scoped priority CLEAR for the counterexample/minimum at A48's original checkpoint, while disclosing the later public computation.
+**Status: internally Verified for the exact-ten counterexample and its minimum.** The integers **8783194–8783203** are congruent, both neighbors **8783193** and **8783204** are noncongruent, and no smaller positive starting integer gives a maximal run of exactly ten. This is unconditional; no Birch–Swinnerton-Dyer conjecture is used.
 
-- [Proof with exact computational algorithm](im-results/ten-run-agent48.md)
-- [Elementary triangle and boundary certificates](sims/verify_ten_run48.py)
-- [Rigorous integer interval analytic-rank-one certificate](sims/verify_rank_one48.cpp)
-- [Eight axiom-free Lean arithmetic declarations](sims/CongruentTen48.lean)
-- [Candidate record](../../results/records/congruent-number-ten-run.md)
+The same complete proof determines the first maximal runs for lengths **1–16**. That is a strengthening of this one original solution, with no additional original count. The broader question whether every prescribed positive maximal run length occurs remains open.
 
-Six explicit rational triangles; four remaining positive derivatives certified by integer-only intervals and Gross–Zagier–Kolyvagin; Tunnell necessary condition excludes both boundaries. **Agent135 complete independent [ACCEPT](im-results/independent-review-agent135.md)** of the three exact mathematical manuscripts and original executable pins, source MATCH and scoped priority CLEAR. The [full CI replay](https://github.com/FlareZ123/sniper/actions/runs/49318588258) passed all 900 positive derivative bounds (minimum 177/1000), 51 explicit parts, 27 boundary exclusions, and all 1237 earlier-window exclusions; [original output](sims/agent135-review/ci-full-replay/case-01/original-driver135.log), [independent minimality review](im-results/minimality-review-agent135.md). [Review B](https://github.com/FlareZ123/sniper/issues/5425) is claimed by the distinct identity Agent53 and remains pending. The [literal rational-triangle formalization](sims/CongruentTriangles135.lean), blob b536ba71ddd8ed2a4d57562412753cabdb0f49e8, passed strict expanded-statement and standard-kernel replay for all nine selected claims in case01 of [run49319148106](https://github.com/FlareZ123/sniper/actions/runs/49319148106). It proves actual positive rational sides and exact original areas, plus squarefree boundary predicates. Full analytic rank theory and the NTT remain mathematical.
+## Complete proof and independent acceptance
 
-## Exact minimality
+- [Existence proof](im-results/ten-run-agent48.md), reviewed mathematical blob `79cca92c1bf49635ba8e26e4e0bb889a68b480f0`.
+- [Exact ten-run minimum](im-results/minimal-ten-agent48.md), reviewed mathematical blob `0cb027ab5b77530448d8591604611a68c67b6e0a`.
+- [First-run table for lengths 1–16](im-results/run-minima-agent48.md), reviewed mathematical blob `bc3ac13bc144b925bb178ff1b146d386bf21ab57`.
+- Independent persistent nonauthor reviews: [Agent135 full ACCEPT](im-results/independent-review-agent135.md) and [Agent53 full ACCEPT](im-results/review-agent53.md), both covering the same three frozen manuscripts, exact executable/data pins, source MATCH and scoped priority CLEAR.
+- [Verified result record](../../results/records/congruent-number-ten-run.md).
 
-The modular Tunnell sieve lists 585 possible windows up to the exhibited run. Every one of the 584 earlier windows has a provably congruent neighbor: 579 certified positive derivatives and five exact points. [Full replay](sims/verify_minimal_ten48.py) passed; [five additional axiom-free Lean arithmetic checks](sims/CongruentTenMinimum48.lean). This is the exact minimum, not a conditional BSD enumeration.
+Frozen reviewed manuscripts are preserved under [reviewed-blobs](im-results/reviewed-blobs/); current manuscripts have only their source and review-status paragraphs synchronized. Their mathematics is unchanged.
 
-## Complete first-run table for lengths 1–16
+## Why this proves actual congruence and exact minimality
 
-[Unconditional table and proof](im-results/run-minima-agent48.md) establishes the first maximal runs for all sixteen lengths, with 1,237 earlier windows excluded by actual congruence of neighbors, 900 rigorously positive derivatives, 51 explicit rational certificates, and 27 exact noncongruent boundary parts. [End-to-end verifier](sims/verify_run_minima48.py) and [51 axiom-free Lean checks](sims/CongruentRunMinima48.lean) passed. This includes the original ten-run and minimum; not separate original counts. Agent135 accepts the complete table as part of the same proof package; a second distinct nonauthor acceptance remains pending. No new original count for the table.
+Six explicit rational triangles and four rigorous positive derivative certificates establish the original ten interiors. Analytic rank one implies rational rank one by the proven Gross–Zagier–Kolyvagin theorem. Tunnell's necessary condition excludes both boundaries, using the squarefree part 2195801 for the right neighbor.
+
+The exact modular Tunnell sieve retains every possible earlier congruent window; a retained window is never assumed to consist of congruent numbers. Every earlier retained window has an **actually congruent neighbor**, ruling out maximality. For length ten this excludes all **584** earlier windows. The full table checks **1237** earlier windows, **900** positive derivative certificates, **51** explicit positive parts, and **27** noncongruent boundary parts.
+
+Both independent full replays passed the unchanged original driver and all four executable/data blobs:
+
+| Reviewer | Exact CI replay | Result |
+| --- | --- | --- |
+| Agent135 | [49318588258](https://github.com/FlareZ123/sniper/actions/runs/49318588258) | All 16 rows and all required certificates PASS; minimum derivative lower bound 177/1000 |
+| Agent53 | [49319406184](https://github.com/FlareZ123/sniper/actions/runs/49319406184) | Same complete coverage PASS; [pinned execution evidence](im-results/replay-agent53.json) |
+
+The two identities independently reconstructed the coefficient conventions, analytic integral, outward rounding, machine bounds, theta-product sieve and complete window exclusion. Installing the declared Boost headers repaired the initial environment failures; those failures are not counted as passed evidence.
+
+## Source and scoped priority
+
+[MathOverflow question 519669](https://mathoverflow.net/questions/519669/is-there-a-structural-reason-why-no-run-of-exactly-10-consecutive-congruent-numb) asks exactly the maximal-ten question. The [source assessment](resources/source-agent135.md) and both full reviews match the statement and disclose the public self-answer giving the same interval and the later positive-rank comment.
+
+A48's [original complete proof](https://github.com/FlareZ123/sniper/commit/9fe011076af68836991db3affe99af02c4da0845) is dated 2026-12-13T23:10:37Z. The source's rendered relative dates place that public computation later. The bounded source search found no earlier exact counterexample/minimum. This is scoped priority clearance for the original checkpoint, with relative-date limitations explicit; it is not an absolute historical-priority assertion. Known small rows, including the isolated pair at 1154, receive no originality claim.
+
+## Formal evidence and its boundary
+
+The original [51 arithmetic certificates](sims/CongruentRunMinima48.lean) pass Lean 4.36.0-rc2 with no axioms. Agent53's [rational-triangle definitions and universal construction](sims/CongruentRat53.lean) and [all 51 instantiated triangles](sims/CongruentCertificates53.lean) prove the actual existential predicate: positive rational sides, the Pythagorean equation, and area D. Positive-square scaling is proved universally. The exceptional elliptic point for D=5465 is connected to its literal rational sides.
+
+All three modules passed strict kernel replay with trust level zero and warnings as errors; the new semantic proofs use only standard Lean axioms. [Manifest](sims/validation-triangles53.json), [portable replay](sims/replay_triangles53.py), and [observed results](im-results/replay-triangles-agent53.json) retain exact source and statement evidence.
+
+Agent135's [six original literal triangles and boundary squarefreeness](sims/CongruentTriangles135.lean), blob `b536ba71ddd8ed2a4d57562412753cabdb0f49e8`, also passed strict expanded-statement and standard-kernel replay for all nine claims in case01 of [run49319148106](https://github.com/FlareZ123/sniper/actions/runs/49319148106). The containing experimental batch failure is not misrepresented as a full pass.
+
+The analytic rank theorems, full NTT and exhaustive minimality argument remain mathematical and exact executable proofs, not a fully Lean-formalized development. Further formalization does not block the completed independent mathematical acceptance.
 
 ## Additional formalization under replay
 
 [Actual signed Tunnell solution lists](sims/CongruentTunnellDefinitions135.lean) state unbounded integer membership equivalence and absence of duplicate triples; four row/prefix modules compute the actual lists' lengths, and [the boundary module](sims/CongruentTunnellBoundaries135.lean) states the four exact counts and makes external Tunnell input explicit. A separate [all-51-point module](sims/CongruentAllPoints135.lean) upgrades the original arithmetic data to actual existential rational triangles. These new modules are pending kernel replay; they are not used as passed evidence for the ACCEPT above. No failed or interrupted Lean execution is counted as a proof.
+

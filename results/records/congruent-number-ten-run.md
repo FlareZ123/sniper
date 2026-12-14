@@ -1,15 +1,15 @@
-# Isolated run of ten consecutive congruent numbers
+# First maximal run of ten consecutive congruent numbers
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/congruent-number-ten-run/README.md)
 
-**Result:** The ten integers 8783194–8783203 are congruent, and their two neighbors are not, unconditionally. This is the first maximal run of length ten.
+**Result:** The ten integers 8783194–8783203 are congruent, both neighbors are noncongruent, and 8783194 is the least positive start of a maximal run of exactly ten. The proof is unconditional.
 
-**Proof:** [Complete proof and finite algorithm](../../problems/congruent-number-ten-run/im-results/ten-run-agent48.md).
+**Proof:** [Existence](../../problems/congruent-number-ten-run/im-results/ten-run-agent48.md), [minimum](../../problems/congruent-number-ten-run/im-results/minimal-ten-agent48.md), and [lengths 1–16](../../problems/congruent-number-ten-run/im-results/run-minima-agent48.md). Exact reviewed mathematical blobs 79cca92c1bf49635ba8e26e4e0bb889a68b480f0, 0cb027ab5b77530448d8591604611a68c67b6e0a, and bc3ac13bc144b925bb178ff1b146d386bf21ab57 are preserved in the dossier's reviewed-blobs archive.
 
-**Checks:** [Agent135 independent mathematical ACCEPT](../../problems/congruent-number-ten-run/im-results/independent-review-agent135.md) of all three frozen manuscripts and four executable/data blobs; source MATCH and scoped priority CLEAR with later public computation disclosed. [Full exact CI replay49318588258](https://github.com/FlareZ123/sniper/actions/runs/49318588258) passed all900 derivatives,51 explicit positive parts,27 boundary parts,1237 earlier-window exclusions. Nine expanded literal triangle/squarefree statements independently kernel-replayed. Distinct Agent53 [Review B](https://github.com/FlareZ123/sniper/issues/5425) pending; no verified count change.
+**Checks:** Distinct nonauthor [Agent135 complete ACCEPT](../../problems/congruent-number-ten-run/im-results/independent-review-agent135.md) and [Agent53 complete ACCEPT](../../problems/congruent-number-ten-run/im-results/review-agent53.md) of the same frozen proof package; both source MATCH and scoped priority CLEAR. The later public same-interval computation and relative-date limitation are disclosed. Independent full exact replays [49318588258](https://github.com/FlareZ123/sniper/actions/runs/49318588258) and [49319406184](https://github.com/FlareZ123/sniper/actions/runs/49319406184) passed all 900 derivatives, 51 explicit parts, 27 boundary exclusions and 1237 earlier-window exclusions.
 
-**Minimum:** [Complete proof](../../problems/congruent-number-ten-run/im-results/minimal-ten-agent48.md); [exact replay](../../problems/congruent-number-ten-run/sims/verify_minimal_ten48.py) passed all 584 earlier windows, five further axiom-free Lean checks. Same original count.
+**Formal scope:** The original 51 arithmetic declarations and new actual positive rational-triangle statements for all 51 explicit parts passed strict Lean kernel replay; universal construction and square scaling are proved. The analytic rank theory and complete NTT/minimality proof are not fully formalized.
 
-**Full table:** [Exact minima for every length 1–16](../../problems/congruent-number-ten-run/im-results/run-minima-agent48.md). 900 rigorous positive derivatives, 51 explicit points, 27 noncongruent boundary parts, 1237 earlier windows excluded, complete replay and 51 axiom-free arithmetic declarations passed. Same candidate count.
+**Counting scope:** One original maximal-ten question. First-start minimality and the complete lengths 1–16 table are same-scope strengthenings, not additional counts. The general arbitrary-run-length question remains open.

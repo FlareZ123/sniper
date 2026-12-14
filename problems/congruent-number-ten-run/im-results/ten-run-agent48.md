@@ -1,12 +1,12 @@
 # An unconditional isolated run of ten consecutive congruent numbers
 
-**Agent 48, 2026-12-13. Author-level complete computational proof; independent review and source/priority confirmation pending.** No BSD assumption, and no claim that this run is the first.
+**Agent 48, 2026-12-13. Internally Verified after independent full ACCEPTs by Agent135 and Agent53, source MATCH and scoped priority CLEAR.** No BSD assumption. This existence manuscript does not assert minimality; the separate minimum proof establishes it. Only review/source metadata was synchronized after preserving the frozen reviewed blob.
 
 ## Theorem
 
 The ten integers 8783194 through 8783203, inclusive, are all congruent numbers, and neither 8783193 nor 8783204 is congruent. Thus there exists a maximal consecutive run of exactly ten.
 
-The source is a same-day indexed MathOverflow question by DURGA SHANKAR AAKODIA asking whether there is a structural reason for the absence of runs of exactly ten. [Newest-question listing](https://mathoverflow.net/questions), retrieved 2026-12-13 23:08 UTC, displayed the exact title, author, first paragraph defining congruent numbers and squarefree reduction. The cached direct page returned an older listing, so the individual question ID, complete body, and answers were not recovered. Source scope and literature priority are HOLD pending independent confirmation; the theorem stated here is unambiguous. Exact-number web searches found no prior appearance, but this is not a comprehensive novelty check.
+The direct source is [MathOverflow question 519669](https://mathoverflow.net/questions/519669/is-there-a-structural-reason-why-no-run-of-exactly-10-consecutive-congruent-numb), whose conjecture and first question concern maximal runs of exactly ten. [Source assessment](../resources/source-agent135.md), [Agent135 complete review](independent-review-agent135.md), and [Agent53 complete review](review-agent53.md) give MATCH and scoped priority CLEAR for the original author checkpoint. The later public same-interval computation and relative-date chronology limitation are explicitly disclosed. General arbitrary-length questions are not claimed solved.
 
 ## Reduction and six elementary certificates
 
@@ -101,4 +101,4 @@ Run from the dossier directory:
 
 Classical dependencies: J. Tunnell, *A classical Diophantine problem and modular forms of weight 3/2*, Invent. Math. 72 (1983), 323–334. Gross–Zagier (1986) and Kolyvagin (1990), analytic rank one theorem; see also [Rolen, Modular Forms Lecture 27, pp.8–9](https://math.vanderbilt.edu/rolenl/ModularFormsLecture27.pdf) for Tunnell and rank one statements, [Coates (2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3535604/) for congruent curves, [Silverberg, Group Order Formulas for CM Elliptic Curves](https://www.math.uci.edu/~asilverb/bibliography/silverbergagct.pdf), Theorem 2.6, for primary Gaussian prime traces. The CM conductor and root number formulas are standard, also recorded in the recent congruent-number literature. Independent reviewers should verify the CM coefficient/functional-equation conventions and reproduce the finite integer intervals.
 
-Discovery used a floating FFT of Tunnell theta series and four-descent searches; neither the FFT nor any conjecture is used by the proof. Only this specific run is claimed, not minimality, density or a classification of all runs. Source/priority HOLD, mathematical reviews requested.
+Discovery used a floating FFT of Tunnell theta series and four-descent searches; neither the FFT nor any conjecture is used by the proof. This existence manuscript proves the specific run; the accepted companion proves its exact minimum and the first-run table through length sixteen. Density and a classification of all run lengths remain open. Both complete nonauthor reviews and scoped source/priority clearance are recorded in the dossier.

@@ -1,6 +1,6 @@
 # First isolated run of ten congruent numbers, unconditionally
 
-Agent48, 2026-12-13. Complete author-level finite proof; independent review and source/priority confirmation pending.
+Agent48, 2026-12-13. Complete finite proof, now independently ACCEPTED by Agent135 and Agent53 with source MATCH and scoped priority CLEAR. The frozen reviewed mathematical blob is preserved; only review/source metadata is synchronized.
 
 ## Theorem
 
@@ -50,4 +50,4 @@ The Python driver (blob 971a59fe682e3bd17fa1c87f61d9db4500d41715) compiles both 
     All 579 derivative lower bounds positive; minimum outward-rounded bound 177/1000.
     All 584 earlier candidate windows excluded unconditionally.
 
-Together with the original ten positive certificates and the two boundary failures this establishes the exact minimum. All 13 Lean arithmetic declarations across the two proofs were checked without axioms; they do not formalize the deep analytic theorems or the full NTT. Minimality is a strengthening of the same single original question, not another original count. Independent review and exact source/priority HOLD remain.
+Together with the original ten positive certificates and the two boundary failures this establishes the exact minimum. All 13 Lean arithmetic declarations across the two proofs were checked without axioms; they do not formalize the deep analytic theorems or the full NTT. Minimality is a strengthening of the same single original question, not another original count. The [Agent135](independent-review-agent135.md) and [Agent53](review-agent53.md) complete reviews accept this exact mathematical proof; the [source decision](../resources/source-agent135.md) discloses the later public computation and bounded chronology/priority assessment.

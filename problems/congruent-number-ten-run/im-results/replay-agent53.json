@@ -1,0 +1,64 @@
+{
+  "schema": "sniper-congruent-review53-v1",
+  "reviewer": "Agent53",
+  "decision": "PASS",
+  "run_id": 49319406184,
+  "job_id": 151758157978,
+  "workflow": ".github/workflows/congruent-run-review.yml",
+  "research_revision": "dcd7823c5363e06e888adff2ea8acdaf92577698",
+  "source_pins": {
+    "source": "problems/congruent-number-ten-run/sims/verify_run_minima48.py",
+    "blob": "996e362d2f3dbe287aba52306b85f6496e30b377",
+    "args": [
+      "2"
+    ],
+    "cwd": "source",
+    "timeout": 900,
+    "dependencies": {
+      "problems/congruent-number-ten-run/sims/verify_run_sieve48.cpp": "78e65b8d51469ee65a324f284111ec8602aca3e2",
+      "problems/congruent-number-ten-run/sims/verify_run_rank48.cpp": "95cb92456110893a7e84f951cece66a065b0fd48",
+      "problems/congruent-number-ten-run/sims/run_minima_points48.json": "5c5f807a64e91822c967fcca551c7faa365c24b5"
+    }
+  },
+  "completed_at": "2026-12-14T15:18:34Z",
+  "worker_count": 2,
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "python": "3.14.4",
+  "counts": {
+    "boundaries": 27,
+    "candidate_windows": 1253,
+    "earlier_windows": 1237,
+    "distinct_neighbor_parts": 887,
+    "positive_parts": 951,
+    "explicit_parts": 51,
+    "analytic_rank_one_parts": 900,
+    "minimum_lower_bound": "177/1000"
+  },
+  "first_starts": [
+    34,
+    1154,
+    5,
+    28,
+    20,
+    133,
+    884,
+    7995,
+    16146,
+    8783194,
+    957317,
+    7789,
+    20308,
+    129875,
+    113099,
+    5460
+  ],
+  "artifact": {
+    "id": 16769730247,
+    "zip_sha256": "5e0f9dcd12d42159885804a2d7d51d18dced0e7f8c481cad61511ca6c5007c95"
+  },
+  "prior_attempt": {
+    "run_id": 49318440883,
+    "conclusion": "failure before NTT because Boost multiprecision headers absent; not mathematical failure"
+  },
+  "job_log_tail": "2026-12-14T15:16:38.6819726Z \u001b[36;1m    actual=subprocess.check_output(['git','hash-object',prefix+name],text=True).strip()\u001b[0m\n2026-12-14T15:16:38.6820155Z \u001b[36;1m    assert actual==expected,(name,actual,expected)\u001b[0m\n2026-12-14T15:16:38.6820475Z \u001b[36;1m    print(name,actual,flush=True)\u001b[0m\n2026-12-14T15:16:38.6820720Z \u001b[36;1mPY\u001b[0m\n2026-12-14T15:16:38.6820968Z \u001b[36;1mg++ --version\u001b[0m\n2026-12-14T15:16:38.6821207Z \u001b[36;1mpython3 --version\u001b[0m\n2026-12-14T15:16:38.6821731Z \u001b[36;1mpython3 -I -u problems/congruent-number-ten-run/sims/verify_run_minima48.py \"$WORKERS\" 2>&1 | tee \"$RUNNER_TEMP/congruent-run-review.log\"\u001b[0m\n2026-12-14T15:16:38.6843795Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-14T15:16:38.6844129Z env:\n2026-12-14T15:16:38.6844401Z   WORKERS: 2\n2026-12-14T15:16:38.6844617Z ##[endgroup]\n2026-12-14T15:16:38.6887457Z dcd7823c5363e06e888adff2ea8acdaf92577698\n2026-12-14T15:16:38.7038152Z verify_run_minima48.py 996e362d2f3dbe287aba52306b85f6496e30b377\n2026-12-14T15:16:38.7048661Z verify_run_sieve48.cpp 78e65b8d51469ee65a324f284111ec8602aca3e2\n2026-12-14T15:16:38.7059318Z verify_run_rank48.cpp 95cb92456110893a7e84f951cece66a065b0fd48\n2026-12-14T15:16:38.7069084Z run_minima_points48.json 5c5f807a64e91822c967fcca551c7faa365c24b5\n2026-12-14T15:16:38.7562450Z g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\n2026-12-14T15:16:38.7562914Z Copyright (C) 2025 Free Software Foundation, Inc.\n2026-12-14T15:16:38.7563534Z This is free software; see the source for copying conditions.  There is NO\n2026-12-14T15:16:38.7564077Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n2026-12-14T15:16:38.7564327Z \n2026-12-14T15:16:38.7571319Z Python 3.14.4\n2026-12-14T15:16:38.9715329Z All 27 distinct squarefree boundary values are noncongruent by Tunnell.\n2026-12-14T15:16:47.6736668Z theta1\n2026-12-14T15:16:49.4350209Z theta8-2theta32\n2026-12-14T15:16:54.4467499Z odd done\n2026-12-14T15:16:58.9314074Z even done\n2026-12-14T15:16:58.9547845Z length 1 candidate windows 16\n2026-12-14T15:16:58.9555731Z length 2 candidate windows 474\n2026-12-14T15:16:58.9556097Z length 3 candidate windows 1\n2026-12-14T15:16:58.9556467Z length 4 candidate windows 3\n2026-12-14T15:16:58.9556744Z length 5 candidate windows 1\n2026-12-14T15:16:58.9556998Z length 6 candidate windows 1\n2026-12-14T15:16:58.9557287Z length 7 candidate windows 1\n2026-12-14T15:16:58.9557584Z length 8 candidate windows 15\n2026-12-14T15:16:58.9557893Z length 9 candidate windows 17\n2026-12-14T15:16:58.9769112Z length 10 candidate windows 585\n2026-12-14T15:16:58.9794140Z length 11 candidate windows 118\n2026-12-14T15:16:58.9795712Z length 12 candidate windows 6\n2026-12-14T15:16:58.9796077Z length 13 candidate windows 5\n2026-12-14T15:16:58.9800455Z length 14 candidate windows 6\n2026-12-14T15:16:58.9804387Z length 15 candidate windows 3\n2026-12-14T15:16:58.9804661Z length 16 candidate windows 1\n2026-12-14T15:16:59.0640124Z 1253 windows; 1237 earlier windows; 887 distinct neighbor parts; 951 total distinct positive parts, 51 explicit and 900 rank-one.\n2026-12-14T15:18:30.3885188Z All 900 derivative lower bounds positive; minimum outward-rounded bound 177/1000.\n2026-12-14T15:18:30.3885844Z 1 34 34 15\n2026-12-14T15:18:30.3886281Z 2 1154 1155 473\n2026-12-14T15:18:30.3886565Z 3 5 7 0\n2026-12-14T15:18:30.3887037Z 4 28 31 2\n2026-12-14T15:18:30.3887351Z 5 20 24 0\n2026-12-14T15:18:30.3887688Z 6 133 138 0\n2026-12-14T15:18:30.3888109Z 7 884 890 0\n2026-12-14T15:18:30.3888580Z 8 7995 8002 14\n2026-12-14T15:18:30.3889074Z 9 16146 16154 16\n2026-12-14T15:18:30.3889544Z 10 8783194 8783203 584\n2026-12-14T15:18:30.3890075Z 11 957317 957327 117\n2026-12-14T15:18:30.3890615Z 12 7789 7800 5\n2026-12-14T15:18:30.3891091Z 13 20308 20320 4\n2026-12-14T15:18:30.3891585Z 14 129875 129888 5\n2026-12-14T15:18:30.3892076Z 15 113099 113113 2\n2026-12-14T15:18:30.3892589Z 16 5460 5475 0\n2026-12-14T15:18:30.3893255Z Every listed run is maximal and minimal, unconditionally.\n2026-12-14T15:18:30.4028844Z ##[group]Run actions/upload-artifact@v4\n2026-12-14T15:18:30.4029125Z with:\n2026-12-14T15:18:30.4029398Z   name: congruent-run-review-49319406184-1\n2026-12-14T15:18:30.4029716Z   path: /home/runner/work/_temp/congruent-run-review.log\n2026-12-14T15:18:30.4030010Z   if-no-files-found: warn\n2026-12-14T15:18:30.4030257Z   retention-days: 30\n2026-12-14T15:18:30.4030497Z   compression-level: 6\n2026-12-14T15:18:30.4030725Z   overwrite: false\n2026-12-14T15:18:30.4030971Z   include-hidden-files: false\n2026-12-14T15:18:30.4031214Z ##[endgroup]\n2026-12-14T15:18:30.5298563Z (node:2747) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n2026-12-14T15:18:30.5299268Z (Use `node --trace-deprecation ...` to show where the warning was created)\n2026-12-14T15:18:30.5330628Z With the provided path, there will be 1 file uploaded\n2026-12-14T15:18:30.5349799Z Artifact name is valid!\n2026-12-14T15:18:30.5350389Z Root directory input is valid!\n2026-12-14T15:18:31.1654115Z Beginning upload of artifact content to blob storage\n2026-12-14T15:18:31.1789856Z (node:2747) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n2026-12-14T15:18:31.5058849Z Uploaded bytes 632\n2026-12-14T15:18:31.5958005Z Finished uploading artifact content to blob storage!\n2026-12-14T15:18:31.5958590Z SHA256 digest of uploaded artifact zip is 5e0f9dcd12d42159885804a2d7d51d18dced0e7f8c481cad61511ca6c5007c95\n2026-12-14T15:18:31.5959427Z Finalizing artifact upload\n2026-12-14T15:18:32.0083230Z Artifact congruent-run-review-49319406184-1.zip successfully finalized. Artifact ID 16769730247\n2026-12-14T15:18:32.0084583Z Artifact congruent-run-review-49319406184-1 has been successfully uploaded! Final size is 632 bytes. Artifact ID is 16769730247\n2026-12-14T15:18:32.0087957Z Artifact download URL: https://github.com/FlareZ123/sniper/actions/runs/49319406184/artifacts/16769730247\n2026-12-14T15:18:32.0257888Z Post job cleanup.\n2026-12-14T15:18:32.0886327Z [command]/usr/bin/git version\n2026-12-14T15:18:32.0911347Z git version 2.56.1\n2026-12-14T15:18:32.0936468Z Temporarily overriding HOME='/home/runner/work/_temp/bfc9e0bb-c142-4f40-9d62-788a7666d704' before making global git config changes\n2026-12-14T15:18:32.0937754Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-14T15:18:32.0939395Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sniper/sniper\n2026-12-14T15:18:32.0968096Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-14T15:18:32.0991284Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-14T15:18:32.1329019Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-14T15:18:32.1355014Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-14T15:18:32.1679356Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-14T15:18:32.1701796Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-14T15:18:32.2109359Z Cleaning up orphan processes\n2026-12-14T15:18:32.2369427Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+}
