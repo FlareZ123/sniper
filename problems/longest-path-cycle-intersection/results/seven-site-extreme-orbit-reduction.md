@@ -7,7 +7,7 @@
 In the standard augmented-track setup for the longest-path/longest-cycle intersection problem, fix the red Hamilton cycle on seven sites to be
 `R = 0-1-2-3-4-5-6-0`. Consider the 360 unoriented blue cyclic orders. For each order, form the red and blue single tracks. For every red/blue single pair with disjoint endpoints, ask whether deleting the pair leaves the remaining track multigraph decomposable into two complementary Hamilton paths under either pairing of the four endpoints.
 
-There are exactly 21 normalized blue orders for which at least one disjoint opposite-single pair exists but **none** admits that two-path decomposition. These orders form three orbits under the dihedral symmetries of the red 7-cycle, represented by:
+There are exactly 21 normalized blue orders, each with at least one disjoint opposite-single pair, for which **none** of those pairs admits that two-path decomposition. These orders form three orbits under the dihedral symmetries of the red 7-cycle, represented by:
 
 - B1: `0-1-2-5-6-3-4-0`
 - B2: `0-1-2-6-4-5-3-0`
