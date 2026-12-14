@@ -363,9 +363,7 @@ theorem split_endpoint_no_contact
           have hbad : true = false := ht.symm.trans cm
           cases hbad
         | true => exact em
-    have mn : m = n := em.trans en.symm
-    subst n
-    exact hloop m hmn
+    exact hloop (endpoint s) (by simpa only [em, en] using hmn)
 
 theorem contact_gives_incidence
     (group : M → G) (color : M → Bool) (port : M → Prop)
