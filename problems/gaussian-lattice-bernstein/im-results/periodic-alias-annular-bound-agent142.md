@@ -149,7 +149,7 @@ The one-class condition of (11) extends to **any fixed finite union** of longitu
 
 **Theorem (uniform \(M\)-coset longitudinal alias).** Let \(M\ge1\) be an integer. Let \(A\subset\mathbb R^2\) be any set of \(n\) distinct centers whose first real coordinates lie in a union of at most \(M\) translates of \(\kappa_1^{-1}\mathbb Z\), with \(\kappa_1>0\). Let \(E_R\) be the precise A130 capped spatially weighted shell occupancy above. Set
 \[
-K=\left\lceil \frac R{\pi\kappa_1}\right\rceil+1,\qquad
+K=\left\lceil \frac R{\pi\kappa_1}\right\rceil+M,\qquad
 \mathcal B_M(K)=M2^M\binom{K+2M-2}{M-1}.
 \]
 Then, **uniformly over the coset locations and their mutual separations**,
@@ -158,12 +158,12 @@ Then, **uniformly over the coset locations and their mutual separations**,
 \int_{\mathbb R^2}E_R(x)\,dx
 \le \frac{96e\pi^2}{c^4}\,n\,
 M\,\mathcal B_M(K)^2\,
-\exp\!\left(-R^2+\pi^2(2M-1)^2\kappa_1^2\right).
+\exp\!\left(-R^2+\pi^2M^2\kappa_1^2\right).
 \quad}\tag{13}
 \]
 The same estimate holds without the cap. The polynomial factor is
 \(\mathcal B_M(K)=O_M((1+R/\kappa_1)^{M-1})\).
-In particular, for fixed \(M\), \(\kappa_1\) comparable to \(R\) but below \(R/(\pi\sqrt2(2M-1))\), it yields \(O_{M,c}(n e^{-R^2/2})\). More generally it retains exponential suppression when \(\kappa_1\le R/(\pi\sqrt2(2M-1))\) and \(\log(1+R/\kappa_1)=o(R^2)\).
+In particular, for fixed \(M\), \(\kappa_1\) comparable to \(R\) but below \(R/(\pi M\sqrt2)\), it yields \(O_{M,c}(n e^{-R^2/2})\). More generally it retains exponential suppression when \(\kappa_1\le R/(\pi M\sqrt2)\) and \(\log(1+R/\kappa_1)=o(R^2)\).
 For \(M=1\), (11) is a stronger constant-level specialization, but (13) is valid.
 
 **Proof, step 1 (a uniform recurrence estimate).** Let \(\lambda_1,\dots,\lambda_M\) be arbitrary complex numbers of modulus one, with repetitions permitted. Any sequence
@@ -189,16 +189,18 @@ F_k=f(w+i kT e_1)
 \]
 form an exponential sum with phases \(\lambda_j=e^{iTr_j}\), \(|\lambda_j|=1\), because every center in the same class gains the same phase under the imaginary translation. The uniform estimate (14) therefore holds for **every** \(f\) with the same constant.
 
-For a prescribed longitudinal \(\eta\), choose the unique integer \(k\) with \(\eta=\eta_0+kT\) and \(|\eta_0|\le\pi\kappa_1\) (boundary choices do not matter). Put \(\eta_\ell=\eta_0+\ell T\), \(0\le\ell<M\). Then \(|\eta_\ell|\le(2M-1)\pi\kappa_1\), and for \(R\le|\eta|\le2R\),
+For each longitudinal \(\eta\), select the \(M\) consecutive frequencies \(\eta_\ell=\eta_{\mathrm{ref},0}+\ell T\), \(0\le\ell<M\), from the translated frequency grid \(\eta+T\mathbb Z\) which are nearest to zero. Their maximum absolute value is at most \(MT/2=M\pi\kappa_1\). The target has the form \(\eta=\eta_{\mathrm{ref},0}+kT\); for \(R\le|\eta|\le2R\),
 \[
-|k|\le \frac{2R+\pi\kappa_1}{2\pi\kappa_1}
-\le \frac R{\pi\kappa_1}+\frac12\le K.
+|k|\le \frac{|\eta|+M\pi\kappa_1}{2\pi\kappa_1}
+\le \frac R{\pi\kappa_1}+\frac M2\le K.
 \]
+Apply (14) to the shifted sequence \(F_j=f(y+i(\eta_{\mathrm{ref},0}+jT,\xi))\); its phases are unchanged, and the reference values are exactly the \(M\) centered samples. Thus the Gaussian reference cost improves from \((2M-1)^2\pi^2\kappa_1^2\) to \(M^2\pi^2\kappa_1^2\), with no phase-separation assumption.
+
 Using (14) and the extremal evaluation identity, taking squared magnitudes and using \(\max_\ell |f(w_\ell)|^2\le\sum_\ell |f(w_\ell)|^2\), we obtain
 \[
 Q_A(y+i(\eta,\xi))
 \le \mathcal B_M(K)^2
-e^{-\eta^2+\pi^2(2M-1)^2\kappa_1^2}
+e^{-\eta^2+\pi^2M^2\kappa_1^2}
 \sum_{\ell=0}^{M-1}Q_A(y+i(\eta_\ell,\xi)).
 \tag{15}
 \]
@@ -213,7 +215,7 @@ Integrating (15) in \(\xi\), replacing the shell by the full \(\xi\)-line, and b
 \[
 T_{R,\eta}(x)
 \le M\,\mathcal B_M(K)^2
-e^{-R^2+\pi^2(2M-1)^2\kappa_1^2}
+e^{-R^2+\pi^2M^2\kappa_1^2}
 \int_{\mathbb R^2}e^{-c\sqrt{|x-y|}}F(y)\,dy.
 \]
 The right side is independent of \(\eta\), hence bounds \(E_R\) and the uncapped supremum. The exact universal submean calculation in the proof of (8) gives \(\int F(y)\,dy\le4e\pi n\), while the spatial weight has integral \(24\pi/c^4\). Multiplying these constants yields (13). \(\square\)
