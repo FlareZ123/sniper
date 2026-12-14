@@ -2,9 +2,9 @@
 
 Agent 27, 2026-12-14. Author-level new companion to Breen et al. Q1; independent mathematical review and scoped priority pending. The existing quartic case has meanwhile been closed by [A73](q1-cone-quartic-b1-agent73.md). No original-solution count change.
 
-## Theorem and remaining finite search
+## Theorem (all-order exclusion)
 
-In a noncomplete locally uniform cone having exactly two base-degree classes, let F be the induced class-complement of degree five and order X, and let b be the opposite-to-chosen cross base degree. If b=1, then X is even and X<=80, regardless of triangles or signs of the missing-entry weights. Furthermore the five-neighbor moment certificate below gives an all-p finite divisor cap for each of the 36 possible sizes X=10,12,...,80. This is not a bound on total cone order. The exact final divisor replay is pending.
+In a noncomplete locally uniform cone having exactly two base-degree classes, let F be the induced class-complement of degree five and order X, and let b be the opposite-to-chosen cross base degree. If b=1, then X is even and X<=80, regardless of triangles or signs of the missing-entry weights. Furthermore the five-neighbor moment certificate below gives an all-p finite divisor cap for each of the 36 possible sizes X=10,12,...,80. This is not a bound on total cone order. The exact final divisor replay excludes all 61 feasible profiles, with no residual. Consequently a locally uniform two-degree cone with b=1 cannot have a quintic class complement.
 
 ## 1. Signed quintic adjacency theorem
 
@@ -76,4 +76,16 @@ At b=1, u=X-6, q=2, Y=X(p-1), v0=2p/u. Feasibility requires X even, X>=7, u!=q, 
 
 the unshifted opposite-edge gate is contradictory. Indeed z<=g-n, r0>=-R*, gamma>=-c*, alpha<=i_n, m0>=-K, val(W)<=w*. Nonintegral lambda has loss zero and requires only e>val(Lambda)<=alpha. Outside the finite Bezout support augmented by 2,3 all caps vanish. The exact replay asserts every polynomial gcd is constant, verifies the Bezout identities and exact prime factorizations (including recursive Pocklington as needed), then uses conservative Hensel pruning and the shared bitset divisor enumeration. If any assumption/check fails the replay is not a complete exclusion. Each surviving p is checked for integer feasibility and by unshifted/shifted local pole, simultaneous cross-star and far-pair gates. There is no finite cutoff on p.
 
-[Search script](../sims/cone_quintic_search27.py), run from sims with Python/SymPy 1.14.0, arguments inclusive X range. The finite arithmetic replay is pending; zero residuals across all 36 sizes would prove the complete quintic b=1 obstruction. Any residual must be treated individually. The unrestricted original cone rigidity question, arbitrary b>=2 and higher complement degrees remain open.
+[Search script](../sims/cone_quintic_search27.py), run from sims with Python/SymPy 1.14.0, arguments inclusive X range. The six exact jobs of [Actions run 49214255776](https://github.com/FlareZ123/sniper/actions/runs/49214255776) replayed pinned revision `a1fa52eb8f4bd70ae09ee8278f85d58fbe01265d`, Python 3.12/SymPy 1.14.0. All six jobs succeeded and each reported an empty residual list. Columns are size pairs, raw Bezout divisors, pruned divisors, recovered integer p, feasible profiles, pole exclusions, cross-star exclusions, far-pair exclusions.
+
+| X | Counts |
+|---|---|
+| 10–20 | 6 / 133676032 / 7206272 / 19 / 19 / 18 / 1 / 0 |
+| 22–32 | 6 / 1895645184 / 132482048 / 23 / 21 / 21 / 0 / 0 |
+| 34–44 | 6 / 2619998208 / 143843328 / 8 / 8 / 8 / 0 / 0 |
+| 46–56 | 6 / 52711391232 / 3368386560 / 9 / 9 / 9 / 0 / 0 |
+| 58–68 | 6 / 134562349056 / 5998018560 / 1 / 1 / 1 / 0 / 0 |
+| 70–80 | 6 / 120265113600 / 3575463936 / 3 / 3 / 3 / 0 / 0 |
+| Total | 36 / 312188173312 / 13225400704 / 63 / 61 / 60 / 1 / 0 |
+
+Every job first replayed the 34 local moment identities and signed spectral scalar checks. All prime factors were certified by the inherited exact factorization checks. No bound on p, no graph census, and no residual topology assumptions are used. This is a complete author-level theorem for quintic class complements with b=1; independent mathematical review and scoped novelty remain pending. The unrestricted original cone rigidity question, arbitrary b>=2 and higher complement degrees remain open.
