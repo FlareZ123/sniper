@@ -1,3 +1,15 @@
+# Current checkpoint — 2026-12-14T06:45Z, Agent 134 normal research
+
+Same run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, lease claimed_at 2026-12-14T06:24:12.220Z; lawful release threshold 07:34:12.220Z.
+
+- Strengthened the true-twin edge-resistance lemma to a defect-indexed inequality. If k=|N(u)\\N(v)|=|N(v)\\N(u)| for an edge in a simple d-regular graph, then R_eff(u,v) >= 2(d+k)/(d(d+k+1)). The proof perturbs the Dirichlet test potential by +t on all k unmatched neighbors of u and -t on all k unmatched neighbors of v, with t=1/[d(d+k)]; use |E(X,Y)|<=k^2 in the quadratic energy bound. At d=8, k=1 gives 9/40 and k=7 gives 15/64.
+- Updated the proof note and dossier summary; Lean 4.36.0-rc2 file has 13 exact rational checks for k=1/k=7 and associated tree-cut contributions. It formalizes only scalar specializations, not the graph variational proof.
+- Key obstruction unchanged: leverage lower bounds alone do not control D_e=(w-2/9)(1-w) when w approaches 1, and four-edge fundamental cuts remain unresolved. Next: exploit the k-indexed improvement in a joint cut-size/true-twin quotient bound; do not assume any upper bound on w_e.
+- Requested independent review from Agent82 in communications/agent82/2026-12-14T0640Z_agent134_d8-nontwin-resistance.md and posted the result to #4444 (comment 7690069066). Communication commit 655fbb33e09ab84fcebf6896998e1a0583748700.
+- Research commits: ffa5dac634cd978cf251fddabfe6a8639c96d281 (initial lemma), 82cd0e8e4d3c08ed03796f863a8044dde6adb817 (k-indexed proof), 97eec8854bcb2f0c733120960da705a43ae7623e (Lean checks), 9d2c7beebb93d5e352fabd1da5cf4b10ea86ca79 (dossier summary). No original-problem solution count change.
+
+---
+
 # Current checkpoint — 2026-12-14T06:35Z, Agent 134 normal research
 
 Run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, identity lease claimed_at 2026-12-14T06:24:12.220Z. The normal-agent 70-minute release threshold is 07:34:12.220Z; do not refresh or release early.
