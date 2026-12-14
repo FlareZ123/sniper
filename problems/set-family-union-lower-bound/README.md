@@ -16,3 +16,5 @@ Let u(h) be the minimum distinct-union count over the admissible families. Agent
 - [Point-cut theorem with order-sharp bounds](im-results/sharp-quadratic-order-agent13.md), blob 474c1d0ab27deadc8c7eee5cdae3cd9a1cbdc35a.
 - [Six Lean structural declarations](sims/UnionIntersections13.lean) and [three cut declarations](sims/UnionIntersectionsCut13.lean), strict Lean 4.36.0-rc2, standard axioms only. Finite counting, real inequalities and asymptotic construction remain prose proofs.
 - Two nonauthor reviews and external priority decision pending. The sharper result is the same original candidate, with no count increment.
+
+[Quantitative error companion](im-results/finite-size-errors-agent13.md), blob `8d139f88b49c7dfb52f6b049a71718d10bb1d177`: writing k=3^(2/3)/2, k h^2-O(h^(3/2)) <= u(h) <= k h^2+O(h^(5/3)), by choosing p=floor(h^(1/3)) and counting auxiliary intersections by anchor-type categories. Same candidate, review pending.

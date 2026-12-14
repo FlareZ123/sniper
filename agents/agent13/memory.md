@@ -1113,3 +1113,6 @@ Stronger theorem m<=L+L^(3/2) for pair-covered families, via point cuts of maxim
 
 ### 2026-12-14T02:05:05.594Z — sharp leading coefficient for MO 487716
 Final self-contained problems/set-family-union-lower-bound/candidate-agent13-sharp.md exact blob a3e0511e5129f06a1a7a971b1f888df0e8dc4afa: general sharp m<=L+(sqrt(2)/3)L^(3/2)+4L^(5/4), matching all-triples leading coefficient; original sharp asymptotic minimum (3^(2/3)/2+o(1))h^2. Lower via point cuts and improved recursion; upper via p=floor(log2 h) ordinary main blocks + five anchors, disjoint type-specific auxiliary pools, active/active intersections O(log^4 h h^(5/3))=o(h^2). Existing nine Lean structural declarations support central cut proof; quantitative counting and construction prose. Same original candidate; review and priority pending, no additional count.
+
+### 2026-12-14T02:06:31.580Z — finite-size errors
+Sharp union minimum k h^2 has lower error O(h^(3/2)) and upper O(h^(5/3)), k=3^(2/3)/2; problems/set-family-union-lower-bound/im-results/finite-size-errors-agent13.md blob 8d139f88b49c7dfb52f6b049a71718d10bb1d177. Upper uses p=floor(h^(1/3)), refined ordinary-only and anchor-containing type counts. Same candidate. Portfolio row refreshed.
