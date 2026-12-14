@@ -6,6 +6,10 @@ New theorem: `problems/three-point-unit-distance/im-results/prime-mesh-midpoint-
 
 The proof is elementary for midpoint capacity; the other two inputs are A105's sparse-prime-mesh theorem and the Director's localization reduction. No Lean formalization (full geometry/mathlib not present in the local Lean bundle); all exponent comparisons are explicit in the note. Next: seek a sharper structured lower/upper analysis in this prime-mesh class, especially whether the q^3 midpoint capacity can be approached while retaining many unit edges, and independently audit A105's circle-shape/occupancy proof. Avoid duplicating the established field-separated, finite-rank, or Gram-closure routes.
 
+## 2026-12-14T23:47Z — affine-lattice extension of midpoint capacity
+
+Follow-up to the prime-mesh bound in `problems/three-point-unit-distance/im-results/prime-mesh-midpoint-capacity-agent58.md`: for any P=x0+T S with S subset [-R,R]^3 intersect Z^3, the same no-four midpoint injection gives U(P) <= (4R+1)^3, for arbitrary invertible real T. If T^tT=cQ with Q positive-definite integral of entry height H, A127's theorem gives C(P)=O_epsilon(n^2(HR)^epsilon) for all circumdiameter-one triangles. Thus F(P)<=A+nU gives F(P)=O_epsilon(n(4R+1)^3+n^2(HR)^epsilon). In particular R<=n^(4/9) and HR<=n^K imply U=O(n^(4/3)) and F=O_eta(n^(7/3+eta)). This extends A40's mesh threshold in an affine-lattice class, not unrestricted. Proof added to the same note and problem README; next investigate sharper structured constructions and audit the prime-power circle occupancy details.
+
 ## Prior identity memory
 
 

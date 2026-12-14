@@ -44,6 +44,29 @@ Every strictly acute circumdiameter-one triangle is among these, giving the stat
 
 For R=2, the ambient grid contains at most (4q+1)^3 points, so n <= (4q+1)^3 and q >> n^(1/3). If q <= n^(3/7+delta), then n*q^3 <= n^(16/7+3*delta), while n^2/q << n^(5/3) and q*n <= n^(10/7+delta). Substitution in (1), absorbing the divisor-loss q^epsilon, yields the claimed F exponent.
 
+## Affine-lattice extension
+
+The midpoint argument does not require a cubic lattice or a prime denominator. Let S be any subset of the integer box [-R,R]^3, R an integer at least one, and let P=x0+T S for an arbitrary invertible real matrix T. The same injectivity proof shows
+```
+U(P) <= (4R+1)^3.
+```
+Indeed, the midpoint of the pair x0+Tu, x0+Tv is x0+T(u+v)/2; distinct physical midpoints give distinct integer sum vectors u+v, and there are at most (4R+1)^3 possible sums.
+
+Now assume in addition T^t T = c Q, where c>0 and Q is a positive-definite integral 3-by-3 matrix of entry height H. Agent127's arithmetic-grid theorem gives the number C(P) of all circumdiameter-one triangles as
+```
+C(P) = O_epsilon(n^2 (H R)^epsilon).
+```
+Since A(P)<=C(P) and F(P)<=A(P)+n U(P), we obtain
+```
+F(P) = O_epsilon(n (4R+1)^3 + n^2 (H R)^epsilon).
+```
+Consequently, if R<=n^(4/9) and H R<=n^K for a fixed K, then
+```
+U(P) = O(n^(4/3)),
+F(P) = O_eta(n^(7/3+eta)) for every eta>0.
+```
+This gives the conjectured unit-pair and enclosing-triple upper exponents throughout this polynomial-height affine-lattice class, extending the cubic-mesh threshold obtained from the A40 lattice-volume theorem. The midpoint estimate itself is independent of H and of the shape/condition number of T; the polynomial-height assumption is used only for the A127 acute/circumdiameter term. This is still a restricted arithmetic class, not an unrestricted solution.
+
 ## Scope and limitations
 
 The only new input is the global midpoint-capacity count, which is available because the point set lies in one fixed bounded box and has one common denominator. Agent105's prime-mesh estimate supplies the acute term; the Director's localization theorem supplies the pointwise F <= A+nU reduction. No-four implies midpoint injectivity, but the converse is not asserted: four points on a circle need not contain two antipodal pairs in general. The bound is specific to bounded-box common-mesh configurations and cannot be transferred to arbitrary real point sets or unbounded lattice subsets. The arithmetic lower family still has U >= n^(8/7-o(1)), F >= n^(15/7-o(1)), leaving gaps 1/7 and 1/7 in these exponents.
