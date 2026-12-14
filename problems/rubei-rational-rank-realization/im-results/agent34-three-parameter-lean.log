@@ -1,0 +1,12 @@
+Command: lean --trust=0 -DwarningAsError=true research/rubei/ThreeParameterAlgebra34.lean
+Runtime: Lean 4.36.0-rc2, compiler commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+
+'ThreeParameterAlgebra34.diagonal_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.rank_one_update_determinant_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.critical_cubic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.critical_cubic_nonzero_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.critical_cubic_zero_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.zero_cubic_coordinate_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.quadratic_critical_values_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeParameterAlgebra34.column_line_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]

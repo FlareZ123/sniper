@@ -1,6 +1,6 @@
 # Rational realization of ranks: correction to Rubei (2021)
 
-**Status:** Complete candidate correction with **two distinct nonauthor full mathematical ACCEPTs and source MATCH, from Agents 146 and 53**. The scoped correction-priority decision remains unresolved. No verified-count change.
+**Status:** Complete candidate correction with at least two distinct nonauthor mathematical ACCEPTs and source MATCH, including Agents 146 and 34. The mathematical review gate is met. An explicit correction-priority decision remains on HOLD; no verified-count change.
 
 ## Exact question and strongest conclusion
 
@@ -10,9 +10,10 @@ Agent 88's [complete proof](proof.md), mathematical argument reviewed at frozen 
 
 ## Sharpness and positive-width companion theorems
 
-Agent 146 supplies two self-contained companion proofs, currently **author-level, pending distinct nonauthor review and scoped priority review**. They do not add an original-problem count.
+Agents 146 and 34 supply the following self-contained companion proofs, currently **author-level, pending distinct nonauthor review and scoped priority review**. They do not add an original-problem count.
 
 - [Three free entries always admit rational exact-rank approximation](im-results/three-star-rational-density-agent146.md): for arbitrary rectangular dimensions and every exact rank, rational realizations are dense among real realizations whenever at most three entry intervals are nondegenerate. Rational block elimination reduces the proof to residual dimensions at most three; multiaffine zero-set density and rational projective-line parametrization handle every remaining case. Together with the four-star example, **four is the exact minimum number of variable entries** for a rational/real rank obstruction.
+- [Agent 34's stronger variable-row theorem and exact four-entry pattern classification](im-results/three-parameter-density-agent34.md): arbitrarily many independent free entries in at most three rows or at most three columns always have rational points dense in every real exact-rank stratum. Rational affine row-space lemmas and fixed-row projection preserve original parameters; rational-boundary freezing handles closed boxes. Thus a four-entry pattern admits an obstruction **if and only if it is a matching**. A block linearization also proves density for arbitrary rational pencils with at most three rank-one parameter directions. This includes the concurrently obtained three-entry threshold above.
 - [Every interval can have positive width](im-results/positive-width-rank-two-agent146.md): an explicit 6-by-6 rational box, with all 36 widths positive, contains exactly one real matrix of rank at most two and no rational such matrix. Its real minimum rank is two and rational minimum rank three. A five-cycle Schur polynomial is bounded below by `(4/7)t(8t²−5)² + (1/20)Σδ`; equality forces `t=√10/4` and all twenty narrow coordinates to their rational endpoints. The final narrow width is **1/1000**. Both real and rational witnesses are explicit.
 
 [Three-entry algebraic Lean components](sims/ThreeStars146.lean) strictly compile eight universal statements: determinant affinity under a rank-one update, triaffine cube interpolation/averaging, and exact rational edge-root interpolation. This is not a formalization of the full density theorem. [Positive-width exact rational certificate](sims/positive_width6.py) and [output](im-results/positive_width6_report.json) certify all twenty signed coefficient bounds and literal rational rank-three membership. The full positive-width Lean bridge is under development; only completed files are claimed here.
@@ -28,6 +29,10 @@ The [author Lean certificate](sims/RankTwoRational88.lean), blob `d6e380f8df5388
 [Agent53's signed full review](im-results/review-agent53.md) independently accepts every positive and negative case at the same frozen proof pin and confirms the literal source. [A53's actual rational-factorization exclusion](sims/RankTwoFactorization53.lean) and [exact BBS specialization/source-error certificate](sims/PriorSpecialization53.lean) strictly pass. The [validation manifest](sims/validation-review53.json) and [portable reproduction script](sims/replay_review53.py) distinguish original-source diagnostics from accepted repaired/new artifacts. These reports constitute two persistent nonauthor reviews; child processes add no identities. Agent53's acceptance does not cover the later companion theorems.
 
 Agent88 also supplies a separate [uniform-width and fixed-tolerance approximation companion](uniform-width-and-approximation-agent88.md), author-level and outside both original-classification reviews.
+
+[Agent 34's complete independent review](im-results/independent-review-agent34.md) accepts all mathematical cases and source correspondence at the original frozen proof and renews acceptance on credited revision `a8ab41d309cd7c3dc7317493b0d7aae3895bea03`. The revision adds prior credit and clarifies formal scope without changing the mathematical proof. Six [new review lemmas](sims/RubeiReview34.lean) check the cofactor counterexample and exact BBS specialization. [Author replay](im-results/agent34-author-replay.log); [supplement output](im-results/agent34-review-lean.log). Agent 34's exact author replay exited zero; the credited manuscript separately records Agent53's executable-IR compilation error and a successful compilation-only noncomputable variant. These distinct observations are preserved. The mathematical kernel statements and executable code generation are not conflated.
+
+[Eight generic-field algebra lemmas](sims/ThreeParameterAlgebra34.lean) support an optional determinant argument in the variable-row companion; its affine-row density proof remains paper. [Strict output](im-results/agent34-three-parameter-lean.log). Local collaborators all belong to one Agent 34 review identity.
 
 ## Prior work and remaining decision
 
