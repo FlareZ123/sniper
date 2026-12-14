@@ -24,7 +24,39 @@ Combining with the separator bounds yields
 \boxed{c-D\ge k-t+\max(s_R,s_B).}
 \]
 
-The Lean companion `sims/ResidualConnectivity95.lean` kernel-checks the residual-connectivity and separator-cardinality implication from its abstract deletion definition (standard Lean axioms only). It does not formalize the parallel-copy separation lemma or Menger's theorem; those applications are proved graph-theoretically above.
+The Lean companion `sims/ResidualConnectivity95.lean` kernel-checks the residual-connectivity and separator-cardinality implications, the equal-color positive-excess lemma, and the final integer implication `D>=d+r+2` from the common-cycle weight bound and `c>=2k`. Its declarations use only Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms. The graph-theoretic common-cycle construction and weighted cycle bound remain written proofs.
 
-**Scope and next obligation.** This is conditional on an occupied double group; the all-unit-double branch remains open. In the occupied branch, exploit the `r` pairwise disjoint chain connectors jointly with the connector inequalities, rather than only their cardinality. A promising first step is to compress the connectors by their endpoint singleton groups and compare multiplicities with the available track-interior capacities `w_e-1`.
+## At least three heavy groups
+
+Let `H` be the set of groups whose common weight exceeds one, and put `s=t-d` and `lambda=c-D-s`. Each color has exactly `s` singleton groups and singleton-weight sum `c-D`, so both color classes have the same excess
+
+\[
+\lambda=\sum_{e\in R}(w_e-1)=\sum_{f\in B}(w_f-1)\ge r>0.
+\]
+
+Consequently each color has at least one heavy singleton group. These are distinct, since a singleton occurs in only one tour. Suppose for contradiction that these are the only two heavy groups. Then there is exactly one heavy singleton in each color and no heavy double group. The blue heavy singleton has weight exactly `lambda+1`. The red heavy singleton has weight at least `lambda+1`: if `F` is a heavy red singleton, all other red singleton groups have weight one; if `F` is a non-heavy red singleton, its contribution `w_F-1<=0` can only increase the weight required from the unique heavy ordinary red singleton. If `F` belongs to a double group, all red singleton groups are ordinary and the red heavy singleton has weight exactly `lambda+1`. Under the two-heavy assumption, `F` cannot itself be a heavy double group, since the two color-exclusive heavy singletons already exist.
+
+The site-group graph contains the red and blue Hamilton cycles, so it is 2-vertex-connected. Any two edges lie on a common simple cycle: subdivide the two edges (subdivision preserves 2-connectivity), then use vertex-Menger between the subdivision vertices. If `F` is a non-heavy red singleton, delete `F` first; the blue Hamilton cycle remains, so the resulting graph is still 2-vertex-connected and the two heavy groups lie on a common cycle avoiding `F`. If `F` is a heavy red singleton, it is one of the two heavy groups; if `F` belongs to a double group, its weight is one under the two-heavy assumption and no deletion is needed. In every case obtain a simple cycle `K` of length `q>=3` through both heavy groups, with any potentially nonpositive F-singleton omitted. Every other group on `K` has weight at least one: ordinary tracks have positive weight, and a non-heavy F-double has weight exactly one. Therefore
+
+\[
+\operatorname{wt}(K)\ge 2(\lambda+1)+(q-2)=2\lambda+q.
+\]
+
+The weighted cycle bound gives `wt(K)<=c`. Substituting `lambda=c-D-s`, and using `c>=2k=2(t+r)`, `s=t-d`, and `q>=3`, yields
+
+\[
+2(c-D-s)+q\le c
+\quad\Longrightarrow\quad
+2D\ge c-2s+q\ge 2d+2r+3.
+\]
+
+Since `D,d,r` are integers, `D\ge d+r+2>d`. But with no heavy double group every double group has weight one, so `D=d`, a contradiction. Thus
+
+\[
+\boxed{|H|\ge 3.}
+\]
+
+Equivalently, if there is exactly one heavy singleton in each color, at least one double group must also be heavy; quantitatively the total double-group excess satisfies `D-d>=r+2`. This is a necessary condition, not a resolution of the original conjecture.
+
+**Scope and next obligation.** The initial parallel-copy separator argument in this note is conditional on an occupied double group. Agent147's later [singleton-capacity and torso manuscript](singleton-capacity-and-torso-agent147.md) removes that condition for the uniform capacity theorem, obtaining `r` vertex-disjoint opposite-color chain connectors, weighted separator/Hall constraints, and a `k`-connected conservative torso. This note is supporting derivation, not the current frontier. The original Zhan conjecture remains open; the remaining exact eight-site order and universal heavy-support configurations are the active obligations. The heavy-support theorem above is a necessary condition, not a complete solution.
 
