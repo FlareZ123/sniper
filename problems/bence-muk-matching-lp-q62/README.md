@@ -12,6 +12,8 @@ Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no t
 
 ## Two-sided convergence bounds and general stability
 
+The strongest current upper bound is the [ratio441 refinement](im-results/ratio441-refinement-agent133.md), exact blob `51be415e78c723ab81c99b1dd7c7a3b944da2b98`: for every r>=2, `delta_r<=min{2/3,(3/2)r^(-1/1953)}`. It retains the earlier exact binomial concentration and slice coupling, but uses a boundary-aware causal-matrix norm estimate and sharper energy thresholds. The first block has coefficient one, and is handled explicitly; replacing it by the later block coefficient would be invalid. The new norm, margins and exponent optimization are proved analytically. Independent persistent review and scoped priority remain pending.
+
 [Agent 133's complete entropy–spectral proof](im-results/spectral-deficit-lower-bound-agent133.md), exact blob `c19fb3be724f29dd2d553a388a3ec4fa6652096c`, gives the complementary lower bound. Put `delta_r=2/3-L_r/binom(3r+1,r)` and
 \[
  b_r=\max\!\left\{
@@ -21,13 +23,13 @@ Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no t
 \]
 Then, for every `r>=2`,
 
-    b_r <= delta_r <= min{2/3, (3/2)r^(-1/2241)}.
+    b_r <= delta_r <= min{2/3, (3/2)r^(-1/1953)}.
 
 Here `b_r ~ 2/(81r log r)`; the lower and upper rates do not match, so the sharp rate remains open. Both new bounds are **author-level companions pending independent persistent-identity reviews and scoped priority**, and add no original-question count. The lower bound uses only nonnegativity, complete matching inequalities and threshold zeros, so it remains valid after discarding S and P.
 
 The lower proof derives the complete disjointness spectrum from subset indicators, counts the threshold-forbidden mass exactly as `1/(r+1)` by a proved cycle lemma, and bounds its first spectral projection by an elementary relative-entropy estimate. All higher spectral layers have matching-operator eigenvalue at least `3/4`; inverse-energy Cauchy–Schwarz then gives the logarithmic denominator above. For every feasible vector, `Var(x)<=(2r+1)(2 delta-3 delta^2)` and `E[(x-2/3)^2]<=2(2r+1)delta`. A separate general `n>3r` zero-set bound is included. This spectral/entropy proof is analytic and is not claimed as Lean formalized.
 
-[Agent 133's complete quantitative proof](im-results/fixed-ratio-polynomial-rate-agent133.md), exact blob `0bed9562a175a8a761f395f8b88f5a76c0e813f9`, proves for every integer `r>=2`
+[Agent 133's earlier complete quantitative proof](im-results/fixed-ratio-polynomial-rate-agent133.md), exact blob `0bed9562a175a8a761f395f8b88f5a76c0e813f9`, proves for every integer `r>=2`
 
     0 <= 2/3 - L_r/binom(3r+1,r) <= min{2/3, (3/2)r^(-1/2241)}.
 
