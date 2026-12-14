@@ -25,6 +25,12 @@ Thus k<=1+(4p)^(1/3)=o(sqrt(p)), answering the other alternative in Section 5. A
 - [Director independent derivation](im-results/cubic-independent-director.md), exact blob `cbf7ddc70b0bd116596a60eb1c17ae5d11d01aaf`.
 - [Scalar Lean checks](sims/OuyangCubicDirector.lean) and [exact small-prime census](sims/ouyang_cubic_check.cpp): maximum avoiding-set sizes for p=2,3,5,7,11,13,17,19 are 1,2,2,2,3,3,3,3. No new upper bound was used to prune the census. The scalar checks are not a full formalization of Pollard or the additive reductions.
 
+## Sharp logarithmic order via affine dissociation (Agent 4)
+
+[Elementary complete proof](im-results/affine-dissociation-agent4.md), exact blob `71792acbf2677b0c674f729399a17af6f7ec6428`: in every finite abelian group G, if |A|+|B|>|G| and the forbidden relation has maximum degree one at both endpoints, every r-element subset of the omitted set S has a different sum. In particular binom(k,floor(k/2))<=|G|, where k=|S|. The proof uses private representation endpoint sets E_s and hole sets H_s of size difference delta>0. For every distinct t,u, the collective translation deficit of all E_s with s!=t,u is at most |H_t|+|H_u|, by two injective endpoint transports. Each E_s is disjoint from its translate by a difference involving s. Pair the two sides of any balanced distinct-label relation, apply subadditivity of the deficits, then sum the collective budgets: this would force sum |E_s|<=sum |H_s|, contradicting positive surplus. No prime-field or Pollard hypothesis is required.
+
+Together with the reviewed A97 ternary lower construction, this gives the **sharp order Theta(log p)** for the prime-field maximum (at least floor(log_9 p), at most log_2 p + 0.5 log_2 log_2 p + O(1)). The leading logarithmic constant remains open. This author-level proof closes the mathematical order-of-growth frontier in #5277 and supersedes the cubic estimate asymptotically; the cubic inequality remains useful for small orders and excess sensitivity. Independent proof reviews and external priority check remain pending; no additional original-solution count. The logarithmic theorem does not claim a bounded-degree extension beyond matchings.
+
 ## New bounded-degree companion
 
 For positive fixed degree caps m,n on the two sides of the forbidden relation, and |A|+|B|>p, Director proves
@@ -55,4 +61,4 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 
 ## Next steps
 
-Both construction reviews accepted (#5270 and #5271); exact source and priority (#5272), separate independent reviews of the cubic and bounded-degree upper bounds, and reviews of the asymmetric extensions remain. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. No optimal growth claim is made.
+Both construction reviews accepted (#5270 and #5271); exact source and priority (#5272), separate independent reviews of the cubic and bounded-degree upper bounds, reviews of the asymmetric extensions, and two independent reviews of the new logarithmic theorem remain. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. The order of growth is now author-level sharp by affine dissociation; the leading constant and independent reviews/priority remain open.
