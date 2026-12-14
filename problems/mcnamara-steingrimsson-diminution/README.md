@@ -100,21 +100,38 @@ Second, for *any* two occurrences \(E,F\), we have \(|E\cup F|\le2m<n\). Delete 
 **Consequence for the original question.** A counterexample to Q9.1 must satisfy simultaneously \(|\tau|\ge12\), \(m+3\le|\tau|\le2m\), and both extreme indecomposable blocks of \(\tau\) have length at least three. In particular any length-twelve counterexample must have lower length **at least six**; checking lower patterns of lengths two through five is unnecessary. The universal theorem is a separate partial result, not a resolution of Q9.1.
 
 
-## Sharp decomposable–decomposable connectivity threshold
+## Sharp block-sensitive connectivity threshold
 
-**Analytic theorem (Agent 131; independent mathematical review/novelty pending).** Suppose both \(\sigma\) and \(\tau\) are decomposable permutations, \(\sigma<\tau\), and \(|\tau|-|\sigma|\ge3\). Write \(m=|\sigma|\), \(n=|\tau|\). Then
+**Analytic theorem (Agent 131; independent review and external novelty assessment pending).** Let \(\sigma<\tau\) be **decomposable** permutations, \(m=|\sigma|\), \(n=|\tau|\), with rank \(n-m\ge3\). Write the finest direct-sum decomposition \(\sigma=\sigma_1\oplus\cdots\oplus\sigma_s\), \(s\ge2\), and set
 \[
-n\ge2m\quad\Longrightarrow\quad(\sigma,\tau)\text{ connected}.
+k=\min\{|\sigma_1|,\ |\sigma_s|\}.
 \]
-Thus every disconnected interval of the original Question 9.1 satisfies **\(n\le2m-1\)**. This sharpens the universal \(2m\) exclusion by a full unit specifically when both endpoints are decomposable. The threshold is *sharp* for every \(m\ge4\): choose any indecomposable \(\pi\) of length \(m-1\ge3\), set \(\sigma=1\oplus\pi\), \(\tau=1\oplus\pi\oplus\pi\). Both endpoints are decomposable, the interval is disconnected by the known disconnection of \((\pi,\pi\oplus\pi)\) and prefix augmentation (McNamara–Steingrímsson Theorem 5.6), and \(n=2m-1\).
+Then
+\[
+\boxed{n\ge2m-k+1\quad\Longrightarrow\quad(\sigma,\tau)\text{ connected}.}
+\]
+Equivalently, **disconnected intervals require \(n\le2m-k\)**. In particular any disconnected interval between decomposable endpoints obeys \(n\le2m-1\); if both extreme lower blocks have length at least two, the stronger \(n\le2m-2\) holds. The bound is **sharp for every \(k\ge1\)** and arbitrarily large rank: take indecomposable \(\rho,\pi\) of lengths \(k,p\), with \(p\ge\max(k,3)\), and let
+\[
+\sigma=\rho\oplus\pi,\qquad
+\tau=\rho\oplus\pi\oplus\pi.
+\]
+Then \(m=k+p\), \(n=k+2p=2m-k\), and the interval is disconnected: the underlying \((\pi,\pi\oplus\pi)\) is disconnected by the preceding sharpness proof, and its common-prefix augmentation is disconnected by McNamara–Steingrímsson's Theorem 5.6. Both endpoints are decomposable; the extreme lower blocks have sizes \(k,p\), so their minimum is exactly \(k\). This extremal family is **not** a counterexample to the original diminution statement, because deleting the common \(\rho\) recovers the disconnected base.
 
-The key new elementary lemma is a *mixed-copy lemma*: if \(\sigma\) is decomposable and two occurrences \(E,F\) of \(\sigma\) **partition all the positions** of a decomposable \(\tau\) (thus \(|\tau|=2|\sigma|\)), then there is a third occurrence \(G\) using at least one position from \(E\) and at least one from \(F\).
+**Mixed-copy lemma.** If \(\sigma\) is decomposable and two occurrences \(E,F\) of \(\sigma\) together cover all positions of a decomposable \(\tau\), then there is an occurrence \(G\) formed by an initial direct-sum prefix of \(E\) and a final direct-sum suffix of \(F\), each nonempty, such that
+\[
+|G\cap E|\ge k,\qquad |G\cap F|\ge k.
+\]
+Here the two occurrences \(E,F\) need not be disjoint.
 
-**Proof of mixed-copy lemma.** Fix a proper direct-sum cut \(\tau=L\oplus R\), separating both positions and values. Let \(a\), respectively \(b\), be the number of positions from \(E\), respectively \(F\), in the left block \(L\). The left portions of the two occurrences form initial direct-sum factors of \(\sigma\), so \(a,b\) lie among the prefix-sum lengths of the finest indecomposable decomposition of \(\sigma\), including \(0\) and \(m\). Interchange \(E,F\) so \(a\ge b\). Since the cut of \(\tau\) is proper and \(E,F\) partition \(\tau\), \(0<a+b<2m\). The decomposability of \(\sigma\) guarantees an *interior* block-boundary length \(s\) satisfying \(b\le s\le a\): take \(s=a\) if \(0<a<m\); otherwise \(a=m\), in which case take \(s=b\) if \(0<b<m\), and take any interior block boundary if \(b=0\). The case \(a=b=0\) is excluded by the proper cut. Take the first \(s\) positions of the pattern occurrence \(E\), all of them within \(L\), and the last \(m-s\) positions of the pattern occurrence \(F\), all of them within \(R\). Their union has pattern exactly \(\sigma\), because \(s\) is a direct-sum boundary, and it uses both colors \(E,F\). This is \(G\). \(\square\)
+*Proof.* Choose a proper direct-sum cut \(\tau=L\oplus R\), separating both positions and values. Let \(a\), respectively \(b\), be the number of positions from occurrence \(E\), respectively \(F\), in the left block \(L\). The left portions of the occurrences are initial direct-sum factors of \(\sigma\), so \(a,b\) are prefix-sum lengths in the finest decomposition of \(\sigma\), including \(0,m\). Relabel \(E,F\) so \(a\ge b\). Since \(E\cup F\) covers \(\tau\) and the cut is proper, \(0<a+b<2m\), so \(a=b=0\) and \(a=b=m\) are impossible. Choose a proper block boundary \(s\) of \(\sigma\) with \(b\le s\le a\): take \(s=a\) if \(0<a<m\); otherwise \(a=m\), in which case take \(s=b\) if \(0<b<m\), and any proper boundary if \(b=0\). As \(s\) is proper, \(k\le s\le m-k\). Take the first \(s\) letters of the occurrence \(E\) (all in \(L\)) and the last \(m-s\) letters of \(F\) (all in \(R\)). The resulting \(m\)-letter subsequence has pattern \(\sigma\), since \(s\) is a direct-sum boundary, and overlaps \(E\) in at least \(s\ge k\) positions and \(F\) in at least \(m-s\ge k\). \(\square\)
 
-**Proof of threshold theorem.** When \(n\ge2m+1\), apply the preceding universal connectivity theorem. It remains to prove the case \(n=2m\). Associate every occurrence \(E\) of \(\sigma\) in \(\tau\) with the nonempty set \(A_E\) of atoms admitting an occurrence that extends \(E\). As proved above, the atoms in each \(A_E\) are connected through common coatoms because the rank is at least three. Two occurrences \(E,F\) sharing at least one position also connect: \(|E\cup F|\le2m-1<n\), so some coatom contains both, and inside it choose an atom extending each. If instead \(E,F\) are disjoint, they partition all \(2m\) top positions, and the mixed-copy lemma supplies an occurrence \(G\) intersecting both. The previous overlap argument connects \(A_E\) to \(A_G\) to \(A_F\). Therefore all atoms are in one component. Every coatom above \(\sigma\) contains an atom; the entire atom–coatom graph is connected, proving the open interval connected. \(\square\)
+**Proof of threshold theorem.** When \(n\ge2m+1\), apply the preceding universal connectivity theorem. Otherwise let \(d=2m-n\), so \(0\le d\le k-1\). As before, for every occurrence \(E\) of \(\sigma\) in \(\tau\), let \(A_E\) be the nonempty set of atom patterns extending \(E\); each \(A_E\) is connected by a common-coatom argument using the rank condition \(n-m\ge3\). Consider any two occurrences \(E,F\). If \(|E\cap F|\ge d+1\), then
+\[
+|E\cup F|=2m-|E\cap F|\le2m-d-1=n-1.
+\]
+Delete any top position outside their union to obtain a coatom containing both occurrences; extensions of both occurrences to atoms of that coatom connect \(A_E\) and \(A_F\). If \(|E\cap F|=d\), their union covers all \(n\) positions. Apply the mixed-copy lemma to obtain \(G\) with \(|G\cap E|,|G\cap F|\ge k\ge d+1\), so \(A_E\) connects to \(A_G\) and then to \(A_F\). The case \(|E\cap F|<d\) is impossible by cardinality. Hence all atoms are in one connected component. Every coatom above \(\sigma\) contains an atom, and the rank-at-least-three atom–coatom criterion proves the interval connected. \(\square\)
 
-**Consequences.** A counterexample to the original Q9.1 must have \(|\tau|\ge12\), \(m+3\le n\le2m-1\), and both extreme indecomposable top blocks of length at least three. In particular at top length \(12\), the lower permutation must have length **at least seven**, eliminating all shorter bottoms analytically. Neither the sharp bound nor its extremal family resolves the original diminution statement; independent review and literature priority remain outstanding.
+**Consequence for Question 9.1.** A counterexample must satisfy \(|\tau|\ge12\), \(m+3\le n\le2m-k\), and both extreme indecomposable blocks of the *upper* permutation have length at least three. In particular at top length \(12\), \(m\ge7\), and the lower extreme-block minimum must satisfy \(k\le2m-12\) (so \(k\le2\) when \(m=7\)). These conditions reduce the remaining search to high-rank-density, non-short-extreme configurations; they do not prove the full diminution conjecture.
 
 
 ## Exact finite theorem: every decomposable upper permutation of length at most eleven
