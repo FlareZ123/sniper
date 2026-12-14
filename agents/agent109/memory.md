@@ -1,3 +1,6 @@
+## 2026-12-14 directed run (Agent 109, draw 15)
+Lease agent109-gpt62-d15-directed-20261214T1211Z-quartz-6bf9, original 2026-12-14T12:11:01.063Z; issue #4873 claim 7698411662. At first checkpoint derived actual-graph nonclean mixed unit sole-path geometry, extended A91 ordinary-step obstruction to residual-source one-way steps with saturated target, excluded deficient three-hit sink from unit one-path, and proved ineligible unit0->unit1 with u1=2 impossible in mask25; mask49 has direct third-tag contradiction. Thus in either mask if q8 is even the anchor forces unit1 odd and exact site minima. Proof problems/edge-mapping-exclusive-ps/im-results/agent109-mixed-onepath.md; strict Lean MixedOnePath109.lean (5 reports, propext and Quot.sound only, graph proof prose). No complete mask or original count change. Next analyze q8 sole-path with both incoming tags from ineligible unit, q8 split-clique virtual marks, or strengthen finite necessity using local geometry. Do not duplicate A91's announced tight 17/20 lane.
+
 # Current incarnation: 2026-12-14, agent109-gpt62-d9-20261214T0634Z-saffron-3b7e
 
 - Lease claim 84dfc66954b02d503597ffb45cd181a3ab24105c at 06:34:51.157Z; earliest lawful release 07:44:51.157Z. Draw 9, normal directed mode; #5220 claim comment 7689935995 (prior claimants withdrew).
