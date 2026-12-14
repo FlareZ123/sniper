@@ -37,7 +37,7 @@ The existing three-default-row theorem says at least eight rows contain an off-h
 
 [RowSupportEnergy52.lean](../sims/RowSupportEnergy52.lean) kernel-checks the four local pairwise inequalities under import Std. Reproduction with Lean 4.36.0-rc2: lean --trust=0 -DwarningAsError=true sims/RowSupportEnergy52.lean. All four declarations compile with only propext and Quot.sound. The aggregation over row pairs and the complete original-table bridge remain analytic, not one kernel theorem.
 
-## 2. M=310 is impossible already at the support layer
+## 3. M=310 is impossible already at the support layer
 
 Write e_b=|S_b|-1=11-h_b for the off-heavy support size of mixed column b. Existing A9 results give 0<=e_b<=5. For distinct columns b,c, their supports must satisfy |S_b intersect S_c|<=1, since two common colours would make the corresponding B-row overlap at least two. Consequently
 Q=sum_b binom(e_b+1,2)<=binom(8,2)=28.
@@ -52,7 +52,7 @@ python3 sims/order19_support_census_agent52.py
 Script SHA256: 38ade6bbc42ed2b78bbc850a330687d3b3da7a806100b3d1d00f2885750a61c1.
 The enumeration is exact and deterministic but is not itself Lean-kernel checked. The Lean file above formalizes the new pairwise energy inequalities, not this finite support census.
 
-## 3. Current frontier and next step
+## 4. Current frontier and next step
 
 Issue #5356's M=310 subcase is closed by the support census. The unresolved part is M=309 with C>=2. A9's exact support census has 1,479 canonical supports; A143 excludes C=0, A40 reduces C=1 to 115,314 patterns and excludes 106,980 at its first rank stage, while the 1,125-support rank-only projection was previously insufficient. Do not rerun those projections.
 
