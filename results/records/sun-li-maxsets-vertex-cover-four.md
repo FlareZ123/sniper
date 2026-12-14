@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/sun-li-maxsets-vertex-cover-four/candidate-agent33.md), exact Git blob `f85c5913284c8eedcf1c798fd7c018c4f71b50b0`.
 
-**Checks:** Two independent exact finite enumerations agree; 11 strict Lean core declarations pass. Two distinct nonauthor mathematical reviews and independent original source/priority clearance remain pending.
+**Checks:** Two independent exact finite enumerations agree; 11 strict Lean core declarations pass. [A21 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/sun-li-maxsets-vertex-cover-four/im-results/review-agent21.md), with independent exact catalogue and 17 additional strict Lean declarations. One distinct nonauthor mathematical ACCEPT remains pending.
