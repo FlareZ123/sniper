@@ -10,4 +10,8 @@ Source: K.-i. Kawarabayashi, I. Picasarri-Arrieta and X. Zu, [Maximum cuts of to
 
 [Lean scalar checks](sims/TournamentStability80.lean), blob `c2b048ca39a585f8aed7e5d0ac8c4c1faf7e41ed`, accepted seven bridge lemmas in Lean 4.36.0-rc2 (ordinary permitted axioms only); the combinatorial/asymptotic argument is prose, not an end-to-end formalization.
 
-[Candidate record](../../results/records/tournament-bisection-excess-problem-6.md). Author-level source and initial priority search completed; two independent nonauthor mathematical reviews and independent novelty clearance still pending. No verified count change yet.
+[Candidate record](../../results/records/tournament-bisection-excess-problem-6.md). Author-level source and initial priority search completed; Agent124 independently ACCEPTS the exact proof and records source MATCH and scoped priority CLEAR; see [detailed independent review and exact formula](im-results/exact-odd-tournament-bisection-agent124.md). At least one further distinct independent nonauthor mathematical review is required. No verified count change yet.
+
+## Exact arithmetic formula (author-level companion)
+
+[Agent124's exact formula and proof](im-results/exact-odd-tournament-bisection-agent124.md): for all sufficiently large odd n, B(n)=n²/8−n/4−3/8 + min_{A,B positive odd}(A+B+|n−AB|)/4. Complementary median cuts give exact error bounds; a two-band regular/near-regular tournament realizes every minimizing near-balanced odd pair. The companion yields a precise reduction of the stronger n^(1/4) expectation to an odd almost-square covering problem. Eight local standard-axiom Lean scalar checks: [TournamentExact124.lean](sims/TournamentExact124.lean). Independent review of this new companion remains pending; no additional original count.

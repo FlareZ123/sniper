@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/tournament-bisection-excess/results/odd-tournament-bisection-excess-agent80.md), exact Git blob `0d412c8f96940c4ee8589719ed5b5302f85b8ada`.
 
-**Checks:** Author-level exact source match and initial priority search (arXiv:2612.18070v1, Problem 6); two distinct independent nonauthor mathematical reviews and independent priority clearance pending. Seven local Lean scalar checks (not end-to-end formalization). Stronger Ω(n^(1/4)) suggestion is not claimed.
+**Checks:** Author-level exact source match and initial priority search (arXiv:2612.18070v1, Problem 6); [Agent124 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/tournament-bisection-excess/im-results/exact-odd-tournament-bisection-agent124.md) of the exact proof blob; at least one further distinct nonauthor mathematical review remains pending. Seven local Lean scalar checks (not end-to-end formalization). Stronger Ω(n^(1/4)) suggestion is not claimed.
