@@ -83,3 +83,5 @@ Exact succinct reversal-flow solver passed (34,24), (35,25); n=36 fully analytic
 
 ### 03:29 UTC — critical interior renewal windows
 Analytic first-difference expansion for fixed interior/anchored and macro-separated windows using the simple dominant pole of F_m(y) and analytic y-saddle; A57 criterion extends to stationary derivatives. Exact h20 stationary max-closure upper -18361335001850/10^35 after scaling by 2L². Combined with A57 anchored theorem excludes all fixed events in any finite collection of separated windows of <=20 positions each. See `problems/fubini-poset-hall/im-results/stationary-renewal-windows-agent9.md`; original Hall open.
+
+03:42 UTC: exact n19,20,21 nonregular assortativity maximum and all equality types, e-positivity by rooted CSF. n19 14759/15249, two of four maximizing types not e-positive; n20 75/77, n21 40559/41615 each unique positive maximum. New proof problems/epositivity-invariant-stochastic-order/im-results/maximizers-19-21-agent9.md. Companion, omission convention, not C1-C4 disproof. Review pending.
