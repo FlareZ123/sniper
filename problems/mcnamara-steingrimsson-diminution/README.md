@@ -71,6 +71,13 @@ Finally suppose \(\sigma=21\oplus\alpha\). Every occurrence must use either both
 \]
 where the left member belongs to \(U\) and the right to \(X\), since \(\alpha<\sigma<\beta\) (here \(|\beta|-|\alpha|\ge3\)). Consequently connectedness of \((\alpha,\beta)\) implies connectedness of \((\sigma,\tau)\). Contraposition gives the first diminution alternative. Reverse-complement symmetry, which fixes the pattern \(21\), gives the last alternative. \(\square\)
 
+**Sharp boundary of the short-block argument.** Common initial-block *reflection* is false for the decreasing indecomposable block \(321\). Set \(\alpha=1\), \(\beta=321\oplus1=3214\). The interval \((1,3214)\) is connected: its two atoms \(12,21\) are joined by the element \(213\). But
+\[
+(321\oplus1,\ 321\oplus321\oplus1)
+=(3214,\ 3216547)
+\]
+is disconnected. This follows from the source's disconnected \((321,321\oplus321)\) via its Theorem 5.6, adding a common trailing singleton. Thus the \(21\)-prefix reflection theorem cannot simply be extended to arbitrary indecomposable prefix blocks. **This is not a counterexample to Question 9.1**: the final block \(1\) matches, and its diminution returns the disconnected \((321,321\oplus321)\).
+
 **Remaining frontier.** A counterexample to Q9.1, if one exists, must have both extreme indecomposable blocks of its upper permutation of length at least three. In particular all \((2,9)\) and \((9,2)\) two-block top families at length eleven are covered analytically, irrespective of any census.
 
 
