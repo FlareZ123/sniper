@@ -1,110 +1,11 @@
-# Second Euler-jet obstruction at q = -1
+# Second Euler-jet obstruction and all-order boundary cyclotomic divisibility
 
-**Status:** rigorous necessary condition; exact computational witness; not a solution of Q32 or of the 34-dimensional classification.
+For every Mahonian F on S_n with n>=6, its generating polynomial is [n]_q!, divisible by (q+1)^3. Thus its second Euler jet at -1, sum_w (-1)^F(w) F(w)^2, vanishes.
 
-## The new necessary condition
+**New all-order theorem and independence example.** [Detailed proof](../im-results/boundary-cyclotomic-agent2.md) establishes that for any exact prefix/suffix of lengths <=2, the MAK fiber polynomial has Phi_m multiplicity at least the number of aligned complete m-rank blocks avoiding marked values. Hence any integer-valued boundary-only shift preserves at least max(0,floor(n/m)-number of marks). With H=raw22-raw25 in the narrow correction coordinates, M+tH (nonzero even t) passes parity and exact first Euler derivatives at every applicable order, but has second Euler derivative -8t^2 at S6. Taking t divisible by a sufficiently high power of two preserves any fixed finite collection of integer-polynomial power-of-two congruences vanishing at M. This is not an assertion of exact variance, score range or Mahonianity.
 
-For a statistic \(F:S_n\to\mathbb Z\), write
-\[
-P_{F,n}(q)=\sum_{\pi\in S_n}q^{F(\pi)}.
-\]
-If \(F\) is Mahonian, then \(P_{F,n}(q)=[n]_q!\), where
-\([j]_q=1+q+\cdots+q^{j-1}\). For every \(n\geq 6\), the product
-\([n]_q!\) contains the three factors \([2]_q,[4]_q,[6]_q\), each of
-which has a simple zero at \(q=-1\). Consequently \(P_{F,n}\) has a zero
-of order at least three there.
+**Finite lift gate.** In coefficient parity r, write x=r+2z. Signed second moments give integral quadratic constraints in z. Divide by the coefficient gcd and reduce modulo two, with z_i^2=z_i. In the zero parity class, 1,073,741,824 modulo-four lifts pass all primitive signed first-jet constraints through S10; only 234,881,024 of these pass second-jet constraints S6..10. These are counts of necessary congruence lifts, not surviving laws; the full raw-moment/affine sieve intersection remains pending. Exact quadratic character sums give the count without enumerating all 2^32 lifts.
 
-Let \(D=q\,d/dq\). The first three Euler jets therefore vanish:
-\[
-P_{F,n}(-1)=0,\qquad DP_{F,n}(-1)=0,\qquad D^2P_{F,n}(-1)=0.
-\]
-In particular, every Mahonian statistic satisfies the exact quadratic
-identity
-\[
-\boxed{\ \sum_{\pi\in S_n}(-1)^{F(\pi)}F(\pi)^2=0\ }\qquad(n\geq6).
-\]
-The first two equations are the parity and first signed-moment gates
-already used in the rank-block work. The boxed equation is the next
-independent proof obligation; it is not a heuristic or a numerical
-approximation.
+[Boundary transfer and divisibility checker](../sims/boundary_cyclotomic2.py) passed 5,069 literal fibers and 2,277 local root-block cases. [Lean](../sims/BoundaryCyclotomic2.lean) checks the general path-budget lemma, Boolean sum identities and literal signed moments (seven declarations); the rank-growth and polynomial bridge are analytic. [C++ coefficient enumeration](../sims/SignedSecondJet2.cpp) and [Python quadratic gate](../sims/second_jet_gate2.py) reproduce the exact counts.
 
-## Exact rank-pair factorization on S6
-
-Partition the values into the consecutive pairs
-\(\{1,2\},\{3,4\},\{5,6\}\). A permutation is specified by a word with
-each of three block labels appearing twice, together with the independent
-choice of orientation within each pair. There are
-\(6!/(2!)^3=90\) block words and \(2^3=8\) orientations per word.
-
-For a statistic that is a linear combination of the narrow length-at-most
-three pattern vocabulary, swapping the two values in one block changes
-only occurrences involving both values of that block. An occurrence of
-length at most three cannot contain two values from each of two distinct
-blocks; and the relative order of a third-block value with either member
-of a consecutive pair is fixed. Thus the score change for one block is
-independent of the orientations chosen in the other two blocks.
-
-For each block word \(w\), there are consequently integers \(F_0\) and
-\(\delta_1,\delta_2,\delta_3\) such that its eight scores are
-\[
-F_0+\sum_{i\in I}\delta_i,\qquad I\subseteq\{1,2,3\}.
-\]
-Its generating polynomial factors exactly as
-\[
-q^{F_0}(1+q^{\delta_1})(1+q^{\delta_2})(1+q^{\delta_3}).
-\]
-This reduces the S6 second Euler jet to 90 exact orbit calculations.
-
-For a jet \(J(f)=(f(-1),Df(-1),D^2f(-1))\), the product rule is
-\[
-(v,a,b)\star(v',a',b')
-=(vv',\,av'+va',\,bv'+2aa'+vb').
-\]
-The factors have jets
-\[
-J(q^m)=((-1)^m,m(-1)^m,m^2(-1)^m),
-\]
-\[
-J(1+q^\delta)
-=(1+(-1)^\delta,\delta(-1)^\delta,\delta^2(-1)^\delta).
-\]
-The supporting program evaluates the resulting exact integer expression
-over the 90 block words and independently checks it against the direct
-720-permutation sum.
-
-## Scope of the witness
-
-The deterministic computation constructs a point of the 32-dimensional
-mean-zero lattice in the repository's 34-pivot coordinate system. It
-satisfies
-\[
-P_{F,n}(-1)=DP_{F,n}(-1)=0
-\quad\text{for }n=4,5,6,7,8,
-\]
-but has
-\[
-D^2P_{F,6}(-1)=154840\ne0.
-\]
-This proves that the second-order condition is not implied by those
-lower-order tests. The script prints the full integer coefficient vector
-and verifies the residual using both direct enumeration and the 90-orbit
-factorization.
-
-This witness is **not** claimed to be Mahonian, nonnegative, or to survive
-the complete existing sieve at orders 9 and 10. It is an independence
-witness for the new equation, not a counterexample to the original
-mathematical question.
-
-## Immediate research consequence
-
-The 34-dimensional search should add \(D^2P_{F,6}(-1)=0\) as an exact
-quadratic gate, then extend the same jet calculation to \(n=8,10\).
-Within a fixed coefficient-parity class the sign \((-1)^{F(\pi)}\) is
-fixed, so the second-jet equation is a quadratic Diophantine constraint
-on the integer lift. This can be combined with the existing first-jet
-linear lift equations before expensive shell or all-order transfer work.
-
-The natural next extension is to compute higher Euler jets and
-cyclotomic jets at primitive roots other than \(-1\), while checking
-whether they eliminate candidates not already removed by the current
-parity and first-derivative gates.
+The previous [finite S4..8 witness and 90-orbit calculation](../im-results/second-euler-jet-agent2.md), [script](../sims/second_root_jet80.py), establish the earlier independent finite obstruction (second jet 154840); the new analytic witness proves independence of all-order first-jet tests. These are partial results for the narrow MAK correction classification, not a resolution of Q32/Q33. Independent review pending. No original-count change.
