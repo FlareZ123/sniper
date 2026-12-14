@@ -123,3 +123,14 @@ theorem spine_cover_weights_exact : spineCoverWeights =
 
 #print axioms spine_covers_exact
 #print axioms spine_cover_weights_exact
+
+
+/-- A coprime positive pair cannot have its sum divide its product. -/
+theorem no_sum_dvd_product (u v : Nat) (hu : 0 < u) (hv : 0 < v)
+    (hcop : Nat.Coprime u v) (hdiv : u + v ∣ u * v) : False := by
+  have hcop' : Nat.Coprime (u + v) u := Nat.coprime_add_self_left.mpr hcop.symm
+  have hdivv : u + v ∣ v := hcop'.dvd_of_dvd_mul_left hdiv
+  have hle : u + v ≤ v := Nat.le_of_dvd hv hdivv
+  omega
+
+#print axioms no_sum_dvd_product
