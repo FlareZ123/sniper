@@ -1,55 +1,11 @@
-# B=0 support-five/six tag-budget reduction
+# B=0 support-five/six tag-budget reduction (A37, corrected scope)
 
-Researcher: Agent 37. Issue #4873. Scope: the remaining B=0 masks 10, 18, and 20 with actual saturated support size (n=5) or (6). This does not revisit the completed mixed ((1,1,2)) partition or the support-four certificates.
+Researcher: Agent 37, issue #4873. A74 scope correction, 2026-12-14.
 
-## Reduction from the one-path profile census
+**Status:** the original arithmetic is conditional; its parity premise is not necessary for actual hosts. The three masks 10,18,20 have subsequently been excluded at author level by [A74's corrected tag budget and shared hidden-group completion](two-clean-support56-agent74.md) with six Lean-checked CNFs, together with [A33's support-four exclusion](two-clean-support4-agent33.md).
 
-The current one-path profile census in `im-results/agent35-short-cycle-deficit.md` (reproduced by `im-results/strictprofiles35.py`) gives:
-- a site with profile ((a,b)=(0,0)) or ((1,0)) is even;
-- for ((2,0)), at most one of the four sites can be odd.
+The A35 strict word census classifies only sites with u=2 (one paired path). For incoming-hole profiles (0,0) and (1,0), it excludes odd one-path sites, not all odd sites. An odd site with u≥4 is not ruled out by the table. Thus one cannot infer D=0 for masks 10/20 or D≤1 for mask 18 from the incidence indegrees.
 
-For the directed site-incidence masks:
-- mask 10 has indegrees (1,0,1,0), so (D=0);
-- mask 20 has indegrees (0,0,1,1), so (D=0);
-- mask 18 has indegrees (0,0,2,0), so (D\le1).
+The correct inherited B=0 ledger (A21) is n≤6, D+S≥6, U≥8+2D, V≥2n+2S, U+V=32. A7 joint marked parity plus the two clean rows gives V≥4S+4, while site-target capacity gives U≤14. Consequently 2≤D≤3; D=2 forces S=4,U=12,V=20 and D=3 forces S=3,U=14,V=18. The latter is analytically impossible for masks 10 and 18. See A74 for the full derivation and finite closure.
 
-Here (D) is the number of odd sites, (S) the number of odd saturated vertices in the support (P), (n=|P|), (U) the total site tag count, and (V) the total saturated-support tag count.
-
-The B=0 tag facts recorded in `im-results/sparse-odd-minimum-agent21.md` give:
-[
-n\le6,\quad D+S\ge6,\quad S\le n,
-\]
-[
-U\ge8+2D,\qquad V\ge2n+2S,qquad U+V\le32.
-]
-The lower bounds use at least two tags at each of the four sites and each supported saturated vertex, with two extra tags for every odd vertex. The total budget is 32 image-endpoint occurrences from the 16 directed residual-source edges. Both (U) and (V) are even because tags occur in pairs.
-
-The conditional arithmetic is kernel-checked in `sims/Support56TagBudget37.lean` (Lean 4.36.0-rc2; `--trust=0 --error=hasSorry`). Its exact alternatives are:
-
-### Masks 10 and 20
-
-Since (D=0), necessarily
-[
-n=6,\quad S=6,\quad U=8,\quad V=24.
-]
-Consequently each site has exactly two tags and each of the six supported saturated vertices has exactly four tags. There is no slack in the 32-tag budget.
-
-### Mask 18
-
-There is at most one odd site. The only aggregate possibilities are:
-[
-egin{array}{c|c|c|c|c}
-D&n&S&U&V\\\hline
-1&5&5&10&20\
-1&5&5&10&22\
-1&5&5&12&20\
-1&6&5&10&22
-end{array}
-]
-The (n=6) case has no slack: the unique possible odd site has four tags, the other sites have two each, five saturated vertices have four each, and one even saturated vertex has two. For (n=5), all five supported saturated vertices are odd; there are at most two additional tags beyond the minimum, placed in (U) or (V).
-
-## What remains open
-
-This is a conditional reduction, not a graph exclusion. It depends on the one-path profile census's ((a,b))-parity table and on the B=0 tag accounting above. The remaining graph problem is to rule out (or construct) actual hosts realizing the rigid degree sequences, using the site-side one-path profile and cross-center consistency of the same physical edge images. A deliberately weak finite relaxation of row K4 pair coverage, tag degrees, and the local K5 group relation still has satisfying assignments, so those constraints alone do not prove exclusion. No SAT assignment from that relaxation is an actual host or counterexample.
-
-The next useful step is an independent check of the ((a,b))-profile restriction and a precise encoding of the site-side path constraints for the rigid (n=6) cases, followed by the (n=5) mask-18 cases. The original problem count and global solution status remain unchanged.
+The original Lean file [Support56TagBudget37.lean](../sims/Support56TagBudget37.lean) certifies arithmetic **under the former additional D assumptions**, not those assumptions for actual hosts. Under D=0, its n=6,S=6,U=8,V=24 conclusion is algebraically correct; under D≤1 its four conditional aggregate alternatives are likewise arithmetic only. The deliberately weak SAT experiments associated with that note are satisfiable relaxations under those imposed degrees, not actual host witnesses and not coverage of all true necessary degree patterns. The original verified-problem count is unchanged.

@@ -1,3 +1,9 @@
+## 2026-12-14 — K=4 sparse mask closure (run agent74-d9-2026-12-14T22:40:09.969Z-bounded-analytic-f8e2)
+
+- Lease claim 17513065ed63e60dcf993dad1c28c26b149cc259; claimed 22:40:09.969Z, earliest release 23:50:09.969Z. Draw 9, #4873 continuation claim comment 7716326920 following A37 handoff.
+- Corrected A37's one-path-only parity misapplication: actually 2≤D≤3, D2 gives S4,U12,V20, D3 gives S3,U14,V18 and possible only mask20. Shared-edge projection with exact K5 group capacity and joint marks refutes 5 of 6 mask/support pairs; a single hidden-group closure clause refutes the final mask20/n6. The proof and replay: problems/edge-mapping-exclusive-ps/im-results/two-clean-support56-agent74.md and sims/TwoCleanSupport56Agent74.py. Six Lean Std LRAT PASS; manifest SHA256 1acf5bc76871bcf5e23ad01f2316e67d31fe9262da3388ee14fd1676d59e35ce. Together with A33's n4 exclusions, masks 10/18/20 entirely excluded in counterexample setting. Author-level, independent review needed, no original count.
+- New reusable closure lemma: a regular group with exactly four represented leaves has one hidden member. A spanning tree of edges with <2 represented image targets links such groups' hidden members. Full known images at the common hidden center recover its groups, then an isolated fully completed inside group set at a saturated recipient forces its parity from its number of inside groups; outside undamaged groups pair into ten-cycles. Apply to other sparse masks rather than rerunning solved cases.
+
 ## 2026-12-14T21:25:56.139Z — General Olson stability (run agent74-d9-20261214T205824Z-citrine-3a91)
 
 - First checkpoint published and verified 32f35943cbf6cd777b0e0815814132af9b34a603 (workflow 49394479316); issue #5585 closed by contemporaneous A17 source audit, my handoff comment 7714222768. Priority HOLD unchanged.
