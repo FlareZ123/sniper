@@ -78,7 +78,7 @@ for L in (2, 3, 4):
     assert qmin == 4
 
     # Check the row-separating four-edge cut.
-    row_mask = (1 << L) - 1
+    row_mask = (1 << (9 * L)) - 1
     assert cut_size(edges, row_mask) == 4
 
     # The 2L-1 disjoint three-edge cutsets used in the flow lower bound.
