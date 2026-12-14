@@ -20,6 +20,19 @@ Moreover when X=0,Y=6, the two 6-by-6 Boolean miss matrices have a complete stru
 
 If X+Y=6, nonnegativity forces x_b y_b=0 for every b and PQ=2J. Suppose both X,Y positive, and by reflection X<=Y, so X<=3. Each column c of Q selects some columns of P summing to the constant vector 2. Their total weights must sum to 12. Each selected column has weight between 3 and 5, so the number selected is either 3 or 4. Every 4-column selection uses only clean columns (x_b=0). Let n be the number of Q columns selecting 3 columns of P. The total weight of Q is 24-n, also 18+Y=24-X, so n=X. A positive-waste P column b must correspond to a Q row of weight exactly 3, since x_b y_b=0. It can appear only in the n columns of weight 3, requiring n>=3. Hence X=n=3. There are exactly three Q columns of weight 4. Their selected labels are all clean, so the positive-waste support T={b:x_b>0} has size at most 2. On the other hand, X=3 with each x_b<=2 forces |T|>=2. Thus |T|=2, and each weight-4 column selects exactly D minus T. Zero diagonal of Q forces the index of each such column to belong to T. There cannot be three such columns with only two available indices. Contradiction.
 
+### Mixed waste five
+
+There is a further sharp restriction immediately below saturation: if X,Y>0 and X+Y=5, then up to reflection X=2,Y=3, with x_b=2 at a single centre b and x=0 elsewhere; moreover y_b=0 there. Thus the endpoint with two wasted units has both its guesses ineffective at one centre, rather than one ineffective/duplicated guess at each of two centres.
+
+Proof: assume X<=Y, hence X=1 or 2. Write Delta=72-sum(PQ)=3-sum x_b y_b<=3. A Q column selecting four P columns must select only clean ones and has deficiency zero. A column selecting at most two has deficiency at least 12-(6+X)>=4, impossible. Each Q column therefore selects three or four. If n columns select three, the total Q weight is 24-n=18+Y=23-X, so n=1+X. Every three-column selection has deficiency at least 3-X, giving Delta>=n(3-X). For X=1 this is 4>3. Thus X=2, n=3, Delta=3, overlap zero, and every three-column selection contains all the positive x support. The three four-column selections must contain only clean columns. If there are two positive x labels, they must all select the same four clean labels, yet zero diagonal allows such selections at only two indices. Therefore there is just one positive label, with x_b=2 and y_b=0.
+
+This case is attainable. With row/column labels 0,...,5, encode each column by its six-bit mask (bit i gives row i). Take
+
+    P = (62,13,19,50,44,13)
+    Q = (30,60,11,37,37,30).
+
+Both have zero diagonal, P column weights (5,3,3,3,3,3), Q row weights (3,3,5,4,3,3), and every product entry is at most 2. The effective endpoint sets are their off-diagonal zeros; allocate distinct effective guesses to the two hubs and pad ineffective slots with the other hub's colour. The product criterion supplies a middle rule by assigning at most two distinct uncovered centres to the two worlds. The displayed example establishes sharpness for a single separated pair. A complete enumerator with the positive x label fixed at 0 found 130 admissible P matrices among 100,000 and 2,040 ordered pairs (P,Q); the numerical census is auxiliary, not needed for the theorem. The Lean file checks the mixed-five arithmetic, exact witness matrix, and the Boolean majority distribution used in the three-partner argument below.
+
 ## 2. Equality structure (one clean endpoint)
 
 Suppose X=0 and Y=6. P has column weights 3, and every Q column must have weight 4 because PQ=2J. Thus for each c in D the zeros in column c of Q are exactly c and f(c) for a unique f(c)!=c. Write p_a for the row weight of P. The product equality says
@@ -44,7 +57,7 @@ Fix c in D. Let U_c={b in D minus {c}: c not in B_b}. Summing the product bound 
 
 In particular |U_c|<=4, so at least one of the five eligible centres is right-covered. If exactly one is right-covered, say d, then |U_c|=4, every x_b=0 for b in U_c, and every entry of the product column equals 2. Thus all twelve middle guesses over the six legal outer observations are effective, distinct across the two hubs at each view, and avoid the right-covered centre d and the other hub's colour. Neither can duplicate any of the two left hits. These are sound constraints on arbitrary simultaneous separation graphs; reflect for left columns.
 
-[P3Saturation42.lean](../sims/P3Saturation42.lean) checks four arithmetic conclusions by omega in Lean 4.36.0-rc2 (only propext and Quot.sound). The combinatorial matrix argument above is analytic. These restrictions are independent of any literal strategy and complement A85's earlier middle elimination.
+[P3Saturation42.lean](../sims/P3Saturation42.lean) checks six arithmetic conclusions, the Boolean singleton distribution and the literal near-saturated matrix in Lean 4.36.0-rc2 (only standard axioms; the latter two checks are axiom-free). The combinatorial matrix argument above is analytic. These restrictions are independent of any literal strategy and complement A85's earlier middle elimination.
 
 ## 4. Three-partner singleton obstruction and necessary cross targets
 
