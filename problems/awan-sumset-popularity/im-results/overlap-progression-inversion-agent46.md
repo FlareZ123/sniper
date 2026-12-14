@@ -34,6 +34,12 @@ This is applicable without any sign assumption on `t=s-e`, any clipping conditio
 
 Thus for fixed `h,d,e,J,s` and a prescribed cardinality with positive overlap correction, there is at most one possible overlap location `z` **regardless of the number of flips**. This eliminates the free z summation from the residual multi-flip inverse-count problem. It does *not* by itself control the remaining parameters `theta, kappa, r`, and does not prove the conjectured sharp exponent for the full stratum.
 
+## Active-rank-two consequence: no zero-overlap exception
+
+For a path with **both outer axes inactive**, the published active-rank criterion lists only the cross direction `w=(d,e)` (active if `d+e<=h`) and the overlap directions `v_j` (active if `z+j(s-e)>=0`). Two distinct overlap directions are nonparallel, and each is nonparallel to `w`. If active rank is two, **at least one overlap direction is active**, regardless of whether `w` is active. Therefore `S(z)>0`.
+
+Consequently, in **every active-rank-two both-inactive one-run stratum**, including all `J>=2`, fixing `h,d,e,J,s` and the prescribed cardinality fixes `z` uniquely, with no exception. If `d+e>h`, active rank two further requires at least two distinct indices `j` satisfying `z+j(s-e)>=0`. These conditions supply exact inexpensive filters before counting the remaining normalized parameters. This consequence follows from the already established rank classification and the new positivity/inversion argument; it is not a full cardinality-exponent bound.
+
 ## Proof
 
 The finite-difference identity (1) is direct termwise inclusion-exclusion. Formula (2) follows by expanding `(u+1)(u+2)(u+3)=u^3+6u^2+11u+6` for `u=a+jt` over exactly the consecutive indices with nonnegative u.
