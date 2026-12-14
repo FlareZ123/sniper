@@ -26,6 +26,12 @@ Determine the exponential decay rate of $p_d(n)$ as $n\to\infty$ through the par
 - **Source correction:** Hollom–Portier–Souza Theorem 1.8 in arXiv:2503.24202 gives the polynomial estimate $C_dn^{-(d+1)/2}$. The stronger $O_d(2^{-n/2})$ estimate is stated in the paragraph immediately following that theorem as the higher-dimensional extension of Sorkin's construction; it is not Theorem 1.8 itself. The previous citation to “Hollom–Sorkin, arXiv:2510.05044v2, Theorem 1.8” conflated these sources and is withdrawn.
 - Zhao–Li §1.3 explicitly asks whether some choice of vectors can make the probability decay at a faster exponential rate. This is direct dated evidence that the higher-dimensional exponent question was open in the 30 November 2026 preprint. A scan of public literature through 14 December 2026 found no credible resolution for fixed $d\geq3$; this status should be revisited before claiming novelty.
 
+- **Rank-deficiency reduction (derived from Beck's theorem).** Let $V=(v_i)_{i=1}^n$ have span dimension $r<d$. In orthonormal coordinates on $\operatorname{span}(V)$, the vectors are unit vectors in $\mathbb R^r$. Beck's reverse Littlewood–Offord theorem (Hollom–Portier–Souza, arXiv:2503.24202, Theorem 1.2) gives a constant $b_r>0$ with
+  $
+  \mathbb P\left(\left\|\sum_i\varepsilon_i v_i\right\|_2\leq\sqrt r\right)\geq b_r n^{-r/2}.
+  $
+  Since $r\leq d-1$, this event is contained in the event defining $p_d(n)$. With $b_d:=\min_{1\leq r<d}b_r>0$, every rank-deficient configuration therefore has probability at least $b_dn^{-(d-1)/2}$. Consequently, for any fixed $c<1$, a sequence of configurations with probability at most $c^n$ must span all of $\mathbb R^d$ for all sufficiently large $n$. This is a genuine reduction of the search space, not a resolution of the full-dimensional case.
+
 Thus the current rigorous range is
 $$
 2^{1-n}\leq p_d(n)\leq2^{-(n-d+1)/2}
