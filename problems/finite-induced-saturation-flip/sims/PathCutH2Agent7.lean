@@ -228,13 +228,13 @@ theorem no_H2 : ¬Contains adj := by
     (adj_shift _ _ _).trans (he i j)
   have gzero : g 0 = 0 := zero_difference (f 0)
   have hu : independentU (g 1) (g 2) (g 3) = true := by
-    simp [independentU, ←gzero, hg, target]
+    simp [independentU, ←gzero, hg, target] <;> decide
   have hs : chosen (slots (g 1) (g 2) (g 3))
       [g 4,g 5,g 6,g 7,g 8] := by
-    simp [chosen, slots, Nat.testBit_and, rowcheck, negrowcheck, ←gzero, hg, target]
+    simp [chosen, slots, Nat.testBit_and, rowcheck, negrowcheck, ←gzero, hg, target] <;> decide
   have hp : ([g 4,g 5,g 6,g 7,g 8] : List V).Pairwise
       (fun a b => adj a b = false) := by
-    simp [List.pairwise_cons, hg, target]
+    simp [List.pairwise_cons, hg, target] <;> decide
   have hc := compatible_complete 5 (slots (g 1) (g 2) (g 3))
     [g 4,g 5,g 6,g 7,g 8] (by simp [slots]) hs hp
   have hsearch := search_complete (g 1) (g 2) (g 3) hu hc
