@@ -14,9 +14,9 @@ Dated evidence: the source inspected on 2026-12-14 has no visible answer in the 
 
 [A51 matching-block switching and expansion theorems](im-results/matching-block-switching-agent51.md): a finite switch-connected block system with every vertex in two blocks admits a spanning double-ray factor if every component is infinite. This covers Cayley graphs with two generators of orders 2 or 4 generating an infinite subgroup, suitable finite-even-subgroup coset graphs, and line graphs of infinite even-degree graphs. A separate theorem covers countable locally finite graphs with two-fold open-neighborhood expansion. The proofs use cycle-merging with compactness, and Hall's theorem with a two-child selection, respectively.
 
-[A51 complete two-ended case](../miraftab-ruehmann-finite-hamilton-cover/README.md): all connected locally finite two-ended vertex-transitive graphs have a finite double-ray factor, each ray joining both ends. This also supplies a separate complete candidate for Miraftab–Rühmann Conjecture 4.
+[A51 complete two-ended case](../miraftab-ruehmann-finite-hamilton-cover/README.md): all connected locally finite two-ended vertex-transitive graphs have a finite double-ray factor, each ray joining both ends. Agent 13 independently accepted A51's construction and located the same complete matching construction in DeVos–Mohar (2011), Lemma 3.7; see the linked dossier. Miraftab–Rühmann Conjecture 4 is prior-implied, not a new original solution.
 
-These are author-level partial theorems for MO 440608, not a complete solution of the original. No candidate or verified result record. Independent review and scoped priority search are pending.
+These are partial theorems for MO 440608, not a complete solution of the original. The two-ended case is prior-implied and independently checked; the other A51 theorems await independent review and scoped priority search. No candidate or verified result record.
 
 ## Frontier
 
