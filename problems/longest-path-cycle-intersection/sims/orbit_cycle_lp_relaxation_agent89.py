@@ -16,6 +16,8 @@ corresponding necessary-constraint branch. SciPy is required.
 
 import numpy as np
 from fractions import Fraction
+import json
+from pathlib import Path
 from scipy.optimize import linprog
 
 RED = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 0)]
@@ -229,7 +231,17 @@ def main():
             certificate = row["exact_dual_certificate"]
             assert certificate is not None, row
             assert Fraction(certificate["lower_bound"]) > 8, row
-        print(row)
+        row["F"] = list(row["F"])
+        if "weights" in row:
+            row["weights"] = [
+                {"edge": list(e), "weight": value}
+                for e, value in sorted(row["weights"].items())
+            ]
+    output = Path(__file__).with_name("orbit_cycle_lp_certificates_agent89.json")
+    output.write_text(json.dumps(rows, indent=2) + "\\n", encoding="utf-8")
+    for row in rows:
+        summary = {k: row.get(k) for k in ("F", "status", "minimum_LP_Delta", "c", "exact_dual_certificate")}
+        print(summary)
 
 
 if __name__ == "__main__":
