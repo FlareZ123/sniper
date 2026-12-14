@@ -108,6 +108,34 @@ Consequently
 
 All four cut edges are symmetric, so their leverage sum is 4w_e=161/99>1. This explicitly demonstrates why a bond does not force a spanning tree to use exactly one crossing edge. The example is a finite witness, not a uniform bound for larger four-cut cores with nested branch-star structure.
 
+## A nested-cut family: no uniform local reserve in the anticomplete class
+
+The anticomplete residual can persist at arbitrarily large scale, and its individual D_e reserve can tend to zero. This rules out any strategy that seeks a fixed positive lower bound for every residual edge separately.
+
+For L>=2, form a quotient multigraph Q_L with two paths S_1,...,S_L and T_1,...,T_L. Put three parallel edges between consecutive S_i, three parallel edges between consecutive T_i, one edge S_1T_1, and three parallel edges S_LT_L. The quotient has edge-connectivity 4: a cut with no path-interface crossing is either trivial or separates the two rows and cuts 1+3 cross-edges; if a path interface is crossed, it contributes 3, and avoiding all other crossings would force both paths to have the same endpoint memberships, a contradiction.
+
+Replace each first block S_1,T_1 by K9 minus a matching of size 2 (four degree-7 ports), and every other block by K9 minus a matching of size 3 (six degree-7 ports). Assign one distinct deficient vertex to each incident quotient edge and realize every quotient edge by a matching edge between its assigned ports. The resulting graph G_L is simple and 8-regular. Each block is 7-edge-connected; therefore any cut splitting a block has size at least 7, while a cut that is a union of blocks has size at least 4 by Q_L. Thus G_L is 4-edge-connected.
+
+Let e=S_1T_1 be the unique first-end cross-edge. The four-edge cut separating the two rows consists of e and the three far-end edges S_LT_L. For L>=2, the other seven neighbors of each endpoint of e lie in its own first block, so c=0 and E(X,Y)=empty.
+
+Delete e. Every unit u-v flow in G_L-e must cross each of the L-1 three-edge interfaces in the S row, each of the L-1 interfaces in the T row, and the three-edge far-end bundle. These 2L-1 cutsets are pairwise edge-disjoint. Cauchy-Schwarz gives energy at least 1/3 across each, hence
+\[
+R_{G_L-e}(u,v)\ge (2L-1)/3.
+\]
+The direct unit edge e is in parallel with G_L-e, so
+\[
+R_{G_L}(u,v)\ge \frac{2L-1}{2L+2},
+\qquad
+1-R_{G_L}(u,v)\le \frac{3}{2L+2}.
+\]
+Consequently
+\[
+0\le D_e\le \frac79(1-R_{G_L}(u,v))
+\le \frac{7}{6(L+1)}\longrightarrow0.
+\]
+
+This is a rigorous obstruction to a uniform local D_e bound in the anticomplete c=0 class. It identifies the required global mechanism: an edge with tiny local reserve sits behind a long sequence of nested three-edge interfaces, whose other edges and tree-cut terms must be charged collectively. It does not disprove the original global inequality.
+
 ## A 19-vertex witness for the anticomplete residual
 
 The residual E(X,Y)=empty is not merely a formal possibility. Let S be K9 with disjoint missing edges (u,a0) and (p,q). Let T have ten vertices v,b0,b1,r,w1,...,w6 and be K10 with the four-cycle v-b0-r-b1-v and a matching on the six w-vertices deleted. Join the shores by the four edges
