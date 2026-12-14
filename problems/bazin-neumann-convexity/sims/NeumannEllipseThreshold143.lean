@@ -47,6 +47,14 @@ theorem ellipse6_refined_three_normal_contradiction (c beta d cosine : Rat)
   have hgap := ellipse6_refined_numeric_gap c beta d cosine hc hb hd hcos hcos0
   grind
 
+/-- Uniform rational form of the angular estimate: kappa < 1/3 when x=4a^2 >= 144. -/
+theorem cosine_bound_all_x (x : Rat) (hx : (144:Rat) <= x) :
+    9*(x+1)^2 < 5*((x-1)^2+x^2) := by
+  have hx0 : (0:Rat) <= x := by grind
+  have hmul := Rat.mul_le_mul_of_nonneg_right hx hx0
+  have hpos : (0:Rat) < 116*x-4 := by grind
+  grind
+
 #print axioms ellipse6_beta_squared_bound
 #print axioms ellipse6_displacement_squared_bound
 #print axioms ellipse6_chord_cosine_squared_bound
