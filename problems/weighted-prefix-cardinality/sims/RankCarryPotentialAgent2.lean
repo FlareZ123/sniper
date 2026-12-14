@@ -86,3 +86,48 @@ example : (1:Int)^2 * (2-1)^0 - 2*1^1*(2-1)^1 = -1 := by decide
 
 /-- At q=3/4 the rank-carry drift is positive (common denominator 16). -/
 example : (3:Int)^2 * (4-3)^0 - 2*3^1*(4-3)^1 = 3 := by decide
+
+inductive ValidRanks (k : Nat) : List Nat → Prop where
+  | nil : ValidRanks k []
+  | cons {j : Nat} {js : List Nat} :
+      0 < j → j ≤ k → ValidRanks k js → ValidRanks k (j :: js)
+
+def carryFactor (m n : Int) (k j : Nat) : Int :=
+  m^(j-1) * (n-m)^(k-j)
+
+def carryPotential (m n : Int) (k : Nat) (js : List Nat) : Int :=
+  (js.map (carryFactor m n k)).sum
+
+theorem carryFactor_nonneg (m n : Int) (k j : Nat)
+    (hm : 0 ≤ m) (hmn : m ≤ n) :
+    0 ≤ carryFactor m n k j := by
+  apply Int.mul_nonneg
+  · exact Int.pow_nonneg hm
+  · exact Int.pow_nonneg (by omega)
+
+theorem carryPotential_nonneg (m n : Int) (k : Nat) (js : List Nat)
+    (hm : 0 ≤ m) (hmn : m ≤ n) (hjs : ValidRanks k js) :
+    0 ≤ carryPotential m n k js := by
+  induction hjs with
+  | nil => simp [carryPotential]
+  | @cons j js hj hjk htail ih =>
+      simp [carryPotential]
+      exact Int.add_nonneg (carryFactor_nonneg m n k j hm hmn) ih
+
+def totalCarryDrift (m n : Int) (k : Nat) (js : List Nat) : Int :=
+  carryPotential m n k js * (3*m-2*n)
+
+theorem totalCarryDrift_nonpos (m n : Int) (k : Nat) (js : List Nat)
+    (hm : 0 ≤ m) (hmn : m ≤ n) (hjs : ValidRanks k js)
+    (h : 3*m ≤ 2*n) :
+    totalCarryDrift m n k js ≤ 0 := by
+  unfold totalCarryDrift
+  exact Int.mul_nonpos_of_nonneg_of_nonpos
+    (carryPotential_nonneg m n k js hm hmn hjs) (by omega)
+
+theorem totalCarryDrift_nonneg (m n : Int) (k : Nat) (js : List Nat)
+    (hm : 0 ≤ m) (hmn : m ≤ n) (hjs : ValidRanks k js)
+    (h : 2*n ≤ 3*m) :
+    0 ≤ totalCarryDrift m n k js := by
+  unfold totalCarryDrift
+  exact Int.mul_nonneg (carryPotential_nonneg m n k js hm hmn hjs) (by omega)
