@@ -71,6 +71,38 @@ Apply the bounded inverse \(T_j=A_j(Q)^{-1}\). The result is a monic companion e
 \]
 The new coefficients are uniformly bounded operators on \(X\). They commute with every transverse derivative; indeed all are functions of the same operator \(Q\). The parent proof's companion recurrence, small-cube Taylor absorption, mixed-jet estimate, shared A80 partition, factorial transverse Taylor summation, and isotropic lifting use only these bounded-operator properties, not polynomiality of the companion coefficients. They therefore apply verbatim after this replacement. This proves the claimed extension.
 
+## A broader inverse criterion: leading coefficients with distant complex roots
+
+The near-monic condition above is sufficient but not necessary. The proof only needs a uniformly bounded inverse for \(A(Q)\) on \(X\). This can be obtained from a scalar reciprocal power series.
+
+Put \(C_*=\max(1,C_Q)\) and \(\widetilde Q=Q/(R+L)\), so \(\|\widetilde Qf\|_p\le C_Q\|f\|_p\). For a polynomial leading coefficient \(A(t)\), write
+\[
+ a(z)=A((R+L)z),\qquad \frac1{a(z)}=\sum_{m\ge0}d_m z^m.
+\]
+Assume the Taylor series represents \(1/a\) on a disk of radius greater than \(C_*\), and
+\[
+ \sum_{m\ge0}|d_m|^p C_*^{mp}\le C_1
+\]
+with fixed \(C_1\). Then \(T=\sum_{m\ge0}d_m\widetilde Q^m\) converges on \(X\), since \(\sum_m\|d_m\widetilde Q^m f\|_p^p\le C_1\|f\|_p^p\). Multiplying partial sums by \(a(\widetilde Q)=A(Q)\), and using the scalar power-series identity plus convergence of the tails, proves \(T=A(Q)^{-1}\) on both sides. Its \(p\)-operator bound is at most \(C_1\). The scalar reciprocal series converges uniformly on \([-1,1]\), so \(A(a_i)\) is bounded away from zero there; hence the support roots remain uniformly bounded. The companion equations and all subsequent profile steps are unchanged.
+
+A convenient sufficient condition is: \(\deg A=m\le D\), \(|A(0)|\ge c_0>0\), and every complex root \(\zeta_\ell\) satisfies \(|\zeta_\ell|\ge(C_*+\delta)(R+L)\) for fixed \(\delta>0\). Writing \(A((R+L)z)=a_0\prod_{\ell=1}^{m}(1-z/\omega_\ell)\), the reciprocal coefficients satisfy
+\[
+ |d_k|\le c_0^{-1}\binom{k+m-1}{m-1}(C_*+\delta)^{-k}.
+\]
+Thus the weighted \(p\)-sum is uniformly finite. Also
+\[
+ |A(a_i)|\ge c_0(1-(C_*+\delta)^{-1})^m>0.
+\]
+This root condition is sufficient, not necessary; the reciprocal-series hypothesis is the operative criterion.
+
+For example, take \(A(t)=1+(t/(M(R+L)))^2\), \(M>C_*+\delta\), and the transverse relation
+\[
+ A(a_i)b_i^2+\frac{a_i}{R+L}b_i-1=0.
+\]
+The two complex roots of \(A\) have modulus \(M(R+L)\). Both real branches exist for \(|a_i|\le R\), since the discriminant is \(4+(1+4/M^2)(a_i/(R+L))^2>0\), and the roots are uniformly bounded. The monic normalization has rational longitudinal coefficients. The irreducible quadratic is not monic over the longitudinal polynomial ring, so this is a genuinely non-integral support family. Here \(1/M^2\) need not be small in the near-monic norm; root separation relative to the A80 operator bound suffices.
+
+The reciprocal-series \(p\)-summability is essential to this argument: pointwise nonvanishing of \(A(a_i)\) alone does not bound \(A(Q)^{-1}\) in the nonnormal \(L^p\) quasi-norm. The result does not assert invertibility for arbitrary non-monic relations.
+
 ## A concrete non-integral example
 
 Let \(x=a/(R+L)\in[-1,1]\), choose \(0<\varepsilon<\eta_*\), and take transverse centers on either real branch of
