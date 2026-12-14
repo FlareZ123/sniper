@@ -1,0 +1,49 @@
+# Local parity and incidence rank in the peripheral component
+
+Agent 16, issue #5106. Author-level analytic partial result; independent review and novelty check pending. No original-solution count claim.
+
+## Statement
+
+Use the adjacent four-ear x-p-q-r-y with xy present and the peripheral component P notation of the established reductions. Marks are core vertices at distance 1 from {x,y}, B and C the core vertices at distances 2 and 3. Far vertices are all distance-3 vertices, including leaves. A connector J is a component of the core B,C graph. Let L_J consist of J, its incident marks A_J, all its ports and its far leaves. Its local marked closure K_J adds every actual marked edge between marks in A_J. Call J good when K_J is bipartite, bad otherwise. Put f_good and f_bad for their respective far counts, and r_bad for the sum of the ordinary cycle ranks of L_J for bad J (including repeated-mark ports, not marked edges).
+
+Write rho for the cycle rank of P and E_J,E_M for the connector and marked-group excess in the exact identity d(P)=rho+E_J+E_M-f-1. Then
+
+    f_good + r_bad <= rho + E_M + 3.
+
+Consequently any negative peripheral component satisfies
+
+    f_bad - r_bad >= E_J - 3.
+
+With the previous exclusions E_J<=3, this excludes the entire unbounded-excess subclass in which every far-containing local closure is bipartite, even if P is globally nonbipartite. In particular every remaining negative P has a locally nonbipartite far-containing closure. This is a restriction on local odd cycles, not merely on global bipartiteness.
+
+## Proof
+
+**1. Terminal compatibility.** Far vertices are not adjacent to marks and have distance at least three from both hubs. Every nonadjacent pair must have a simple five-edge witness path (saturation). Between far vertices in distinct connectors such a path cannot visit a hub. Each terminal segment from a far endpoint to a first mark takes at least two edges. Thus either there is a shared mark and terminal lengths 2+3, or two terminal marks joined by a marked edge and lengths 2+1+2. The segments preceding the first and following the last mark remain in their endpoint connectors. In the same connector, a five-path stays in K_J: if it visits marks, the first and last are incident marks and any intervening segment outside L_J is at most one edge. Adjacent far pairs lie in L_J. Since both lengths 1 and 5 are odd, a good connector has at most two far vertices; if two, they have opposite colors in its local bipartition.
+
+For a far vertex z in a good connector let pi(z,a)=0 when z and its incident mark a have the same color and 1 otherwise. For any far pair from distinct good connectors there must be compatible terminal marks: either a shared mark with opposite parities, or a marked edge with both parities 0. In particular two vertices whose only available signature marks are odd cannot be compatible. An actual marked edge joining two marks in the same good closure always joins opposite colors. Only necessary conditions are used, so we may ignore additional length constraints.
+
+**2. Rank allocation.** If there is no good far piece, disjoint local cycle spaces give r_bad<=rho and the claim follows. Otherwise select a root good far connector, with two far vertices if any good connector has two and one otherwise. Let H0 be its L_J together with every complete marked component meeting its incident marks (including isolated marked vertices); H0 is connected. Let r0 be its cycle rank and w0 its far count. Add the other good far pieces in any order, each time adding its L_J and then completing every incident marked group. All intermediate subgraphs are connected and group-closed. Let k be the number of distinct marks of an added piece already in the current base and w its far count. Root compatibility ensures k>=1, even already in H0: every cross terminal uses a mark of the new piece either shared with a root mark or adjacent to one by a marked edge. If root and new piece both have two far vertices, k>=2 already in H0. Indeed with only one available mark b, choose the new far vertex odd at b; it can meet a root far vertex only by a shared mark of opposite parity, and at most one of the two root far vertices has the needed parity.
+
+Hence k>=w. Call a piece minimal if k=w. Adding its L_J increases rank by at least k-1 (its intersection with the connected previous base consists exactly of those k distinct marked vertices and no edges); completing marked groups cannot lower rank. Nonminimal pieces contribute at least w, minimal pieces at least w-1. If N is the number of minimal pieces, the resulting good union therefore has rank at least r0+f_good-w0-N. Its edges are disjoint from all bad L_J edges, and those bad edge sets are pairwise disjoint. The corresponding cycle spaces are linearly independent subspaces of the cycle space of P. Thus
+
+    rho >= r_bad + r0 + f_good - w0 - N.        (1)
+
+For each minimal piece the old marks (its signature marks) are all already in H0: the root bound there alone requires w marks. For any two minimal pieces, a terminal shared mark must be in H0 since it was old for the later piece. If they use a marked edge, the later mark was likewise already present through the earlier piece's completed group; hence it is in H0, and H0's group closure also includes the earlier mark. Thus compatibility of any cross far pair between minimal pieces can use only signature marks.
+
+We use the following elementary charge facts. A connected nontrivial marked group on v marks with m edges and p charged leaves has cost q=2m-p, p<=v, m>=v-1. Consequently q>=v-2 and q=0 forces v=2,m=1,p=2. If the group contains a clique of t>=3 marks, connectivity gives m>=binom(t,2)+v-t, so q>=t(t-2)>=t. Costs of all groups sum to E_M and are nonnegative.
+
+**3. Single root.** All good far pieces are singles. A minimal single has one signature mark. Two odd signatures cannot meet. If one odd signature occurs, every even signature must use the same mark, and at most one even signature can do so (even-even compatibility requires a marked edge, not a loop). In the absence of an odd signature, all signature marks are distinct and form a marked clique. Hence N<=E_M+2 by the charge fact (N<=2 immediate). Inserting in (1), with w0=1 and r0>=0, gives the claimed inequality.
+
+**4. Double root.** Every minimal single is even at its signature mark: an odd signature cannot meet both root far vertices. A minimal double has two distinct signature marks a,b. Its complementary parity vectors are either (0,1),(1,0) (type O), or (0,0),(1,1) (type S). There is at most one S because two all-odd vectors cannot be compatible.
+
+First suppose there is no S. The signature sets of distinct O doubles are disjoint. If they shared a mark, choose each far vertex even at that shared mark: the two even marks coincide, preventing an edge, and their odd marks differ from the shared mark, preventing any opposite-parity shared mark. Likewise a minimal even single cannot share the signature mark of an O. Therefore each pair of minimal pieces requires every marked cross edge between their signature sets (choose vertices whose even marks are the given pair). For N>=3, choosing one mark from each gives a clique and E_M>=N. For N<=1 no charge is needed. If N=2 and at least one piece is O, the marked component has at least three vertices, hence E_M>=1. If N=2 and both are singles, their marks a,b are distinct and adjacent. If their marked group has positive cost we again have E_M>=1. Otherwise its only marked edge is ab. Each of a,b must itself be incident to the root to permit the associated single to meet both root far vertices: if not incident, the only possible contact is the unique marked neighbor, which is even for at most one root far vertex. Thus a,b are both root marks, and their marked edge adds at least one independent cycle to the connected L_root, giving r0>=1. In all cases N<=E_M+r0+1.
+
+Now suppose there is an S with signature marks a,b. Its odd-odd far vertex must meet the two root far vertices via opposite-parity shared marks; this forces a,b both root marks of opposite root colors. In the S closure these marks have the same color, so there is no marked edge ab. A minimal single would have to share a or b to meet the odd-odd vertex, then need edge ab to meet the even-even vertex; impossible. An O would have to have exactly the pair a,b as its signature marks to meet the odd-odd vertex via both of its own even choices. But choose the O far vertex and the root far vertex each even at a. They have the same parities at both a,b. There is no opposite-parity shared mark, and any marked edge witness must use the O's sole even signature mark a and another root mark c even for the selected root far vertex. Such an edge contradicts bipartiteness of the root local closure. Thus S is the sole minimal piece and N=1<=E_M+r0+1.
+
+In (1), w0=2 and N<=E_M+r0+1 give f_good+r_bad<=rho+E_M+3. This finishes the proof.
+
+**5. Negative case.** If d(P)<0, its exact integral identity gives rho+E_J+E_M<=f_good+f_bad. Subtract the proved inequality to get E_J+r_bad<=f_bad+3. The prior E_J<=3 exclusions are only needed for the all-excess subclass consequence, not for this bound.
+
+## Scope and reproducibility
+
+This is a mathematical proof of a new structural restriction, not a complete solution of the original C6 saturation problem. It does not assume a bound on order, E_J, E_M, number of ports, or number of connectors. All references to the exact identity and prior exclusions are in the problem dossier. The accompanying LocalParity16.lean checks 16 parity-signature and arithmetic lemmas in Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true; only standard axioms are reported. The whole graph argument, rank allocation, and compatibility classification are given above as ordinary mathematics and are not represented as fully formalized Lean results.
