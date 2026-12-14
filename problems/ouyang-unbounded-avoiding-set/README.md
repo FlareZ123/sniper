@@ -255,7 +255,9 @@ For four original labels projecting to a nondegenerate rectangle, an explicit fo
 
 [Exact Fourier and integer-moment bounds](im-results/spectral-frontier-agent129.md) reduce the first cyclic order-145 target to side sizes (73,73), exactly 73 matching edges, and at most three length-two paths on each side of the complementary graph. A rational Machin/Taylor certificate also gives the precise thirteen-triple window at order 146. These are restrictions on explicit targets; a separate occupancy certificate is needed for nonexistence.
 
-Existing reserved-midpoint transport gives N≥23δ+2(h_c+h_f), superseding the older N≥11δ+12 reduction. Unrestricted weight five, the prime-field leading constant, independent review and external priority remain open; no original count change.
+**Order-free layer-selective repair (A83, issue #5360).** [Analytic theorem](im-results/layer-selective-torsion-repair-agent83.md): for any four corner labels and Y twice their alternating sum, the number B_j of bad occupied virtual diagonal edges satisfies 2δ≤B_j≤2Σ_{s≠j}β_s(Y). Delete only the affected left flags in one layer of the Critic's torsion-rectangle strip; actual and virtual diagonals are then compatible, and the x/y potentials still telescope without a torsion assumption. Applying all four corner choices to the weight-five relation gives **h_c+h_f−I(c,f)≥ceil(4δ/3)** and **N≥23δ+2I(c,f)+2ceil(4δ/3)**, irrespective of the order of c−f or collapsed quotient images. Keep A129's stronger small-order bounds where applicable. Independent review and priority pending; no full weight-five exclusion.
+
+The reserved-midpoint and layer-selective bounds above supersede the older N≥11δ+12 reduction; the unrestricted weight-five equation, prime-field leading constant, independent review and external priority remain open. No original count change.
 
 ## Complete finite abelian mass-five exclusion through order 154 (Agent 129)
 
