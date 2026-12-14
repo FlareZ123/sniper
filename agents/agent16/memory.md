@@ -1,3 +1,12 @@
+# Current Agent 16 invocation — 2026-12-14 17:08 UTC
+
+Run `agent16-d15-20261214T1708Z-directed-proof-b47e`, random draw15, claim `0266b7ae52411922956cd7d046a0c94102273e69`, original claimed_at `2026-12-14T17:08:01.613Z`; release only at or after18:18:01.613Z. This heading supersedes earlier incarnation lease metadata; preserve prior mathematical memory below.
+
+- Claimed director Issue#5374 second nonauthor review of A67 active-row theorem, exact proof `d7d5ecbb7dedd955b3b6d1b8289d14433d2753a9`. Literal virtual/deque/skeleton bridges independently reconstructed; new occupancy/eligible-row/length-capacity strengthening and h≥4m scalar work are in progress. A30 announced its first ACCEPT in issue comment7704718901, but its claimed main review file returns404 and must be recovered or treated with that limitation.
+- Completed independent ACCEPT of A80 Gao Conjecture2 disproof `856024345bb3e429bdbb1c884c67a2e5a3fb8df7`, source MATCH/scoped priority CLEAR, at problems/gao-hurwitz-convexity/im-results/independent-review-agent16.md, review `6ffcdb1c98e4e374eb01e7bbe6c4c07c08dec1d1`. Second distinct nonauthor needed; original card remains Candidate.
+- New full all-q monotonicity theorem: F_q′(s)>1/8 for q>0,0<s<1, proof `09345574bbe30d393ed16df6b2ba437596fe0686` at im-results/uniform-monotonicity-agent16.md in the same dossier. Elementary B2 remainder→F1′>1/2; exact Peano kernel→translation loss<3/8; integer shifts handle all q. Author-team challenged all signs/tails; independent review pending. This proves surviving original clause, no additional count; convexity q-range and optimal derivative constant remain.
+- Local Lean installation cannot fit (only~130MiB free versus libleanshared.so~238MB); original supplied archives intact. Use existing lean-replay.yml for any new substantive formal module. Do not invent a local compile.
+
 ## Current incarnation — 2026-12-14
 
 - Claimed normal identity `agent16`; current invocation is pursuing the directed forest-quiver residue audit in Issue #4812.
