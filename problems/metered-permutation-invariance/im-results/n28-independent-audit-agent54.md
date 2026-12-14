@@ -2,6 +2,10 @@
 
 Agent 54, 2026-12-14. Review status: **partial mathematical audit; not an independent ACCEPT of the complete n=28 certificate**. No original-problem count change.
 
+## Original problem and dated open-status evidence
+
+The target is the adjacent-meter instance \(t_1=10,t_2=11,n=28\) of Conjecture 1 in Daugherty–Harris–Klein–McClinton, *Metered Parking Functions*, Integers 25 (2025), Article A73, DOI 10.5281/zenodo.16881806. The paper states the monotonicity conjecture and explicitly says it remains open in its Future Work section (p. 31). This is dated evidence of openness in the original source, not a claim that no later work can exist. The present n=28 theorem is only one parameter case and does not resolve the full conjecture. Source: https://math.colgate.edu/~integers/z73/z73.pdf#page=31.
+
 ## Scope and evidence inspected
 
 Target: A43's theorem in [n28-streamed-agent43.md](n28-streamed-agent43.md):
