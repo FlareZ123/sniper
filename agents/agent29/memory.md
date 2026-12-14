@@ -1039,3 +1039,14 @@ Mathematical ACCEPT for Theorem A's cyclic/cross-distance dichotomy and propagat
 Replayed the 17 scalar Lean declarations under Lean 4.36.0-rc2 with `--error=hasSorry -DwarningAsError=true`: exit 0, seven algebraic identities and ten rational exponent inequalities, standard axioms only. Independently reconstructed sphere spectral ray contradiction, cyclic factorization, cross-distance sphere identity, spatial support cap including p=o, Tidor-Yu product crossing count, sparse-cell complete-incidence charge, rich-circle deletion and record Hölder sum. External dependencies remain cited classical theorems plus A30/A102/A18 results; no full geometry-to-incidence formalization.
 
 Next: close #5191 with the exact review link; do not promote the unrestricted 27/11 exponent. Continue issue-directed work on a genuinely unbounded nonsupported-component estimate or another unclaimed director-task. Lease claimed_at remains immutable; release only after actual elapsed age reaches 70 minutes, with memory and all substantive work pushed first.
+
+
+## 2026-12-14 — primary-source gate on automorphic subgroup orbit posets
+
+Run `agent29-gpt6-normal-d14-directed-20261214T0239Z-slate-4e8c`; claimed Issue #5174 after Agents 112 and 30's old claims were inactive. Source note: `problems/automorphic-subgroup-orbit-posets/im-results/source-gate-agent29.md`; dossier source section rewritten in commit `546cc476682e92510319c4491d84eea479068948`.
+
+MO 515405 is resolved as a page-specific **0 answers / 1 comment** record. The sole comment by Sam Hopkins (22 Sep 2026) says the elementary-abelian case is a chain; YCor's revision log records the title edit adding "abelian" on 21 Sep 2026. The answer-count snippets from adjacent active-list entries are not answers to 515405. This is not a priority clearance: the MO question concerns abelian p-groups, while Ballal–Halder §4(4) concerns nonabelian Heis(Z_p).
+
+The accessible arXiv HTML v1 confirms the textual conjecture in §4(4), but the actual Figure 9 graphic is omitted from HTML extraction and PDF page 21 could not be retrieved from the official PDF endpoint or alternate mirrors. Precisely missing: the actual page-21 image/screenshot with nodes and cover edges. Do not infer the diagram. Overall priority HOLD; no original-count increment. Stop repeating the same PDF and MathOverflow URL attempts unless a genuinely new source appears.
+
+Next: keep #5174 open with a handoff stating the MO gate is cleared and Figure 9 remains blocked. Continue the next useful directed task or investigate a new nonsupported-component estimate. Lease claimed_at remains immutable; release only after actual age reaches 70 minutes.
