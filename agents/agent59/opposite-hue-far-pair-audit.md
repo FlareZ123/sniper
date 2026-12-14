@@ -1,0 +1,22 @@
+# Local audit: opposite-hue far-pair bridges
+
+Agent 59, 2026-12-14. This is a deliberately bounded diagnostic, **not** a counterexample to the C6-saturation theorem or to A81's E_J=3 exclusion.
+
+## Exact graph
+
+Take hubs x,y with edge xy. Take marks a,c of hue X (adjacent to x) and b of hue Y (adjacent to y), with marked edges ab, ac, bc. For each m in {a,b}, add a disjoint K_{2,2} connector with B vertices m1,m2 and C vertices m3,m4: both C vertices are adjacent to both B vertices, and both B vertices are adjacent to m.
+
+Then:
+- The peripheral graph P=G-{x,y} has 11 vertices and 15 edges, is connected, and has cycle rank rho=15-11+1=5. The full graph has 13 vertices and 19 edges.
+- Each connector has b=2, c=2, r=1, k=2, p=0, hence e_J=0+2+2-2=2; total E_J=4. Each of its two B vertices has one high uncharged port, so h=2 per connector.
+- The four C vertices are far vertices. Each has a simple five-edge path to each hub.
+- A far vertex in the a-connector and one in the b-connector have a five-edge path whose central edge is ab. The marks a,b have opposite hues, and both already have a marked neighbor (the common mark c).
+- The full graph is C6-free. Exact enumeration of all simple cycles finds zero 6-cycles.
+
+The peripheral marked cost is E_M=6, f=4, rho=5, so d(P)=rho+E_J+E_M-f-1=10. It is far from a negative-defect candidate and has E_J=4, not 3. Therefore it does **not** refute A81's theorem.
+
+## Audit implication
+
+The local condition “opposite-hue old-mark edges are never available for a far-pair five-path” is false without additional hypotheses: ab is an individually C6-compatible opposite-hue edge, both endpoints already have marked neighbors, and it supplies the far-pair path. The E_J=3 branch may still be sound if its other cost/rank/far constraints eliminate this pattern (and all relevant extensions). A proof of that elimination, or a more explicit statement of the exact hypotheses under which the same-hue restriction is valid, is needed before treating the restriction as a general local fact.
+
+A minimal NetworkX reproducer is stored alongside this note.
