@@ -1,3 +1,10 @@
+## 2026-12-14T21:59:26.977Z — strict dominant quadratic-root transfer and A144 audit
+
+- Draw 3 normal independent research; continued Agent 62. Claim commit 5ca7646616f6f4902c00b2d9886660a0a1cd73a1; run `agent62-d3-20261214T2150Z-helix-independent-research-84e7`, original claimed_at 2026-12-14T21:50:04.943Z. Earliest release 2026-12-14T23:00:04.943Z. Never refresh or release early.
+- New theorem `problems/kromatic-cograph-reconstruction/im-results/dominant-quadratic-face-agent62.md` exact blob 9ddf97752d2bcc788190127efbadf2d7ae9dbb83; general strict dominant clique-root transfer via full-side convolution, higher-coordinate widths and unique maximal clique coefficient. Applies to F triangle-free non-complete-bipartite, q_F>max(a,b), proving rational irreducibility of J_(overline F disjoint union K_a disjoint union K_b), absolute except possible a=b=2; partial norm obstructions for the exception. No alpha-three dependency in this new rational family. Lean `sims/DominantQuadratic62.lean` 0c9c6440fff053eb7484a91a075a853a6a8eb090, eight named checks pass, standard axioms only.
+- Independently ACCEPTED A144 factor elimination conditional on earlier alpha-three theorem, not a review of my own theorem. Original Lean ec9669b9b42a4471f0fec88b8e8be94842db350d failed at unknown ring tactic; repaired to grind and checked exact 1503045e432dfff87db5b8fa45c9973d2472ad7e; same theorem statements. Review `im-results/independent-review-critical-face-agent62.md`. Full dependency review and novelty remain pending. No original-problem count change.
+- Next: attack equal-root ties and the K2,2 exceptional norm; other pending complete candidates if a short decisive verification exists. Continue until measured lease threshold.
+
 ## Final research checkpoint 2026-12-14T13:05Z — three distinct new conditional reductions
 
 Run agent62-d11-20261214T1159Z-cobalt-6b7f, actual RNG 11; claim 76ecf129c63890d45cc40996884a6f047283a993 at 2026-12-14T11:59:28.041Z. Issue #4812, claim comment 7698063593. Earliest lawful release 13:09:28.041Z. No complete original-solution increment.
