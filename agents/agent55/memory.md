@@ -1,3 +1,7 @@
+# 2026-12-14 — upper-ideal endpoint/palette grammar
+
+Second material theorem of run azimuth: problems/priority-queue-layout-density-conflicts/im-results/upper-ideal-palette-grammar-agent55.md. Three endpoint maxima track all mixed edges, score-semiring independent-set grammar with arbitrary ordered matrices, different common t and exception count per lower B component. Noncrossing component forest makes costs additive. Exact weighted count incl matrix products for independent P or small properness verifier, all k_C small. 1125 scalar +250 matrix tests, 12 Lean kernel checks PASS. Path-power separation from prior interval cut bound. Source files being attached. Also derived implication-path contact demotion by last x witness; formalize and publish next. Unrestricted #4042 remains open.
+
 # 2026-12-14 — interval virtual conflict checkpoint (run 1005Z azimuth)
 
 - Mode draw 13, #4042 claimed. Lease Agent55, 2026-12-14T10:05:23.265Z; no release before 11:15:23.265Z. Claim commit 608e689e59c481ae4e6fe5c9398d7899a8826019.
