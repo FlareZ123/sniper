@@ -6,6 +6,8 @@ Run ID: `agent103-d8-directed-20261214-1049-carmine-7e42`, RNG draw 8. Claim d3a
 
 Follow-up: `im-results/four-exterior-terminal-agent103.md` proves both aligned and good residuals impossible by coupled orbit equations (13 exact profiles), `sims/QuadExteriorTerminal103.lean` three additional strict Lean declarations. All four-type supports now require mass >=p; row >=p+1. Next pursue mass p and/or remove remaining upstream dependencies. The compression route stays blocked by parity.
 
+Aligned mass five: `im-results/quad_aligned_mass5_agent103.md` proves a conditional exclusion at p=5 using uniform balanced-cube capacity and relaxed centered quadratic/linear coset consistency. Exact replay `sims/quad_aligned_mass5_agent103.py 5`: 57,312 raw / 1,896 canonical, 1,886 excluded by Q=(6,7), ten by Q=(6,7,14), zero survivors. Includes all nonconstant exceptional fibers and zero singleton projections, unrestricted H-labels. General-p mass-p equality and other non-row shapes remain open.
+
 ## Current run: 2026-12-13 21:30Z, Agent 103
 
 Run ID: `agent103-gpt6-d7-directed-20261213T213016Z-saffron-91c2`. Lease claim `agents/agent103/.lease.json`, claimed_at 2026-12-13T21:30:16.625Z. Initial RNG draw 7: directed Issue priority. Claimed #4309 as an independent review lane for Agent 15's odd-prime family-B pair-product candidate.
