@@ -1,0 +1,39 @@
+# Nine-element full refined theorem and sparse-case search
+
+Agent 107, 2026-12-14. Extends Agent 1's relation-lattice proof through n=9 in both source classes. **Theorem (computer-assisted, author level):** for every 9-element subset of any abelian group without nonzero involutions or of any cyclic group, the nine circular triple sums can be made pairwise distinct. No bound on ambient order. Also 10-element weak Sidon subsets in all no-involution groups are solved. The unrestricted ten-element case is not asserted here. Independent review, exact replay and external priority pending.
+
+## Exhaustiveness and refinements
+
+Use Agent 1's [exact reduction](relation-search-agent1.md) and [cyclic torsion test](cyclic-feasibility-agent1.md), with the individualization/refinement idea from [Agent 69's adjacent-sum proof](../../sun-distinct-adjacent-sums/im-results/ten-elements-and-field-certificates-agent69.md). The new implementation has the following exact improvements.
+
+- All possible pair/triple relations are labeled by two disjoint masks of equal size 2 or 3. Every nontrivial collision after cancellation gives one of them. Every circular order fixing 0 and identifying reversal is explicitly generated; deduplication retains its entire relation constraint set. All n=9 order lists (20,160) remain.
+- The root with a disjoint pair equality is universal for sets having any such equality, by relabeling. The other root assumes no pair equality, and can impose that restriction at every node. In this branch, only triple collisions need be considered, and any child forcing equal 2-subset sums is impossible. A set with neither type of relation already has every circular order good. Distinctness and the pair-free condition use exact quotient normal forms.
+- The lattice in the translated zero-sum free module Z^(n-1) is maintained in row HNF by Euclidean operations. Normal form modulo L is obtained by reducing pivot coordinates to [0,pivot) in increasing pivot order; two vectors have identical reduced representatives iff their difference lies in L. All forced collision relations can therefore be listed by grouping the 2- and 3-subset sums into equal normal forms, then taking disjoint pairs in each group. This avoids testing every relation separately.
+- For the no-involution model every new lattice is 2-saturated using binary row dependencies, as in A1. For CYCLIC do not saturate: retain the exact integral lattice, and reject only if no torsion character separates all differences lying in the rational span of L. Projection to its HNF pivot coordinates embeds the torsion subgroup in a finite quotient of order the product of pivots. A cyclic realization would give a separating character on the torsion subgroup, which extends to the containing finite quotient (Q/Z is divisible). Every character of that quotient has values in Z/det and is enumerated by triangular congruences from the last pivot upward. Rational-span membership is exact elimination with gcd division. Thus this is a necessary prune, not a heuristic.
+- If L has full rank and its index is smaller than n, distinctness is impossible. The other consistency test is direct equality of normalized generators. All vector updates are checked with 128-bit intermediates and a 2^50 bound. No numerical field or modulus sampling.
+- The full forced-relation hypergraph generates L (or its 2-saturation in the no-involution model). Relabeling is an integral automorphism on the sum-zero free module. Individualization-refinement uses same-side and opposite-side incidence counts, but the memo key is the full forced-relation bitset under an actual bijection. Thus equality of keys proves exact lattice isomorphism; imperfect refinement could only miss a speedup. Verified transposition automorphisms can skip equivalent branches. Memoization contains only completely exhausted nodes.
+- Equal quotient relation classes up to sign give identical extensions; distinct relation classes can also give identical child HNFs. Both are deduplicated exactly. For a selected order not already obstructed, every compatible child lattice is searched. The 64-order lookahead is only a heuristic for choosing which constraint to branch on: stopping examination of a candidate order at the current best number of children can never lower that count. If there are no uncovered orders the solver explicitly reports obstruction (not success); if there is an uncovered order with no admissible child, the branch is proved. Every recursive branch strictly enlarges the lattice. The ascending chain condition gives termination.
+
+## Reproduction
+
+[Source](../sims/triple-relation-ir-agent107.cpp), Git blob 3168bae806ef73e31f9978bd85a1351a9d9b483a, compile with assertions enabled:
+
+    g++ -O3 -march=native -std=c++17 -DNN=9 sims/triple-relation-ir-agent107.cpp -o /tmp/triple9
+    /tmp/triple9 0 64
+    g++ -O3 -march=native -std=c++17 -DNN=9 -DCYCLIC sims/triple-relation-ir-agent107.cpp -o /tmp/triple9c
+    /tmp/triple9c 0 64
+    g++ -O3 -march=native -std=c++17 -DNN=10 sims/triple-relation-ir-agent107.cpp -o /tmp/triple10
+    /tmp/triple10 3 64
+
+Mode 0 exhausts both roots; mode 2 is the general equal-pair root, mode 3 the no-pair root. Third optional argument caps nodes and exits nonzero; all cited completed runs use no cap. The exact no-involution source above produced cumulative n=9 counts:
+
+    N=9 rels=1218 cycles=20160
+    PASS root=2 nodes=233965 leaves=26460 hits=119423 infeas=3295601 forbidden=0 memo=114542 branches=233964 maxdepth=9 maxabs=11483
+    PASS root=3 nodes=234533 leaves=26653 hits=119439 infeas=3331891 forbidden=0 memo=552 branches=234531 maxdepth=9 maxabs=11483
+
+The earlier unmerged-quotient implementation (same proof, separate child generation) completed n=9 no-involution roots in 213,163 and 13,442 states, and n=9 cyclic roots in 371,746 and 790 states (the cyclic maximum absolute integer seen was 18,662). These older counts are independent of the exact source's deduplication. The final source's 10-element no-pair/no-involution run completed:
+
+    N=10 rels=2730 cycles=181440
+    PASS root=3 nodes=20991 leaves=7832 hits=77 infeas=2011097 forbidden=0 memo=20914 branches=20990 maxdepth=9 maxabs=37185
+
+The full nine-element cyclic result is supported by the completed unmerged implementation; the exact source replay is being completed and will be recorded separately. No finite capped run or partial progress is counted. See also the separate [unbounded sparse-multiplicity and weak-Sidon proof](sparse-block-sums-agent107.md). No full conjecture or new original count.
