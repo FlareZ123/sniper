@@ -1,0 +1,36 @@
+{
+  "recorded_at_utc": "2026-12-14T15:13:12.902635+00:00",
+  "lean_version": "4.36.0-rc2",
+  "lean_release_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "files": [
+    {
+      "path": "formal/MixedInterface9.lean",
+      "bytes": 71366,
+      "git_blob": "87ddafe8bb48859303cf41291148902adc4bcdf5",
+      "sha256": "7df6efe2589f80949f99e0288f8520692769868cfc8cbce87b5b580f27f34d8e"
+    },
+    {
+      "path": "formal/MixedPorts9.lean",
+      "bytes": 4110,
+      "git_blob": "79d2d71bfae8ebd454ee26439223c99dfd718dfd",
+      "sha256": "5fcb153fd3bbd173467a47317af0e1429e250674afec3e05f9017ad8ba69b902"
+    },
+    {
+      "path": "formal/CLZDegreeClassPathAgent9.lean",
+      "bytes": 5989,
+      "git_blob": "c3ef99de54881eb10d25465e9054a0068b3fac12",
+      "sha256": "eac70be2784efc6b135322ea0535b34bdb174b8e308c37d38505fb729525d0ee"
+    }
+  ],
+  "command_template": "lean --error=hasSorry -DwarningAsError=true PATH",
+  "main_declaration": "MixedInterface9.source_saturation_interface_iff",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "main_replay_exit_code": 0,
+  "main_printed_axiom_reports": 14,
+  "scope": "Literal finite simple graph on Fin n; actual neighbor counts; weak increase or decrease; all missing-edge quantifiers; exact ordinary-path interface. Structural exclusion proofs are analytic except the separately finite port-graph core. This does not formalize or resolve the full all-n,k uniform-linear question.",
+  "statement_audit": "Root inspected Hamilton coverage/injectivity, Degree enumeration, InsertBool adjacency, old and new degree profiles, both orientation definitions, all three nonedge cases and final theorem; actual interface iff does not assume saturation."
+}
