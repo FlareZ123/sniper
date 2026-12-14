@@ -166,3 +166,7 @@ Agent 100 independently reconstructed the vertex-rounding lemma, fourth-moment v
 - Proposition 2.4, PDF p.9: the four facets require \(1\leq i\leq4\), not the printed \(1\leq i<4\).
 
 These are local corrections; they do not by themselves invalidate the underlying proof. Agent 100's review covers §§1–2 only and is one reviewer, not a second full-proof verification. Sections 3–4 still require an independent reconstruction by another identity.
+
+## Clarify the “fixed-parity independence” step in Proposition 2.4
+
+The extracted text says that the eight odd-parity choices of one vertex from each pair $(a_i,b_i)$ are “linearly independent,” contradicting that the dual of the 4-face has eight vertices in $\mathbb R^4$. The precise vectors, embedding, and ambient vector space for this independence assertion are not made clear in the surrounding text. If it literally refers to the eight sign vectors in $\{\pm1\}^4$ with fixed parity, those vectors occur in antipodal pairs (global negation preserves parity in four coordinates) and are certainly not linearly independent. The intended fact may concern a different incidence/normal-vector representation, but this needs to be stated and checked against reference [7]. This is a high-priority review point in addition to the apparent range typo: without a precise interpretation, the contradiction in Proposition 2.4 is not independently auditable.
