@@ -8,6 +8,18 @@
 
 For m>=2, the strictly positive monic quartic f_m=(X²-(m²-1))²+X+m has least positive integer SOS multiplier exactly **4m-2**. A short monic-quotient obstruction already disproves uniformity for arbitrary numbers and degrees of hypothetical summands. A separate coefficient argument gives the sharp lower bound and an explicit SOS identity attains it. Multiplication by X^(2k) preserves the least multiplier and proves the assertion for all higher even degrees.
 
+## Current companion results and verification scope
+
+| Family and question | Strongest result | Current verification |
+| --- | --- | --- |
+| Quartic f_m, least multiplier | 4m−2 | Internally verified original proof and literal formal sharp bounds |
+| Quartic f_m, complete spectrum | Exact even interval union and conductor | Distinct A25/A27 ACCEPTs of frozen A130 proof; constructive Lean theorem |
+| Quartic f_m, length at4m−2 | Exact3/4/5 norm classification and shortest-representation count | Distinct A25/A27 ACCEPTs of frozen A129 proof; classical number theory identified |
+| Sextic F_m, least multiplier as m grows | (12−8sqrt(2))m³+O(m²), height exponent3/4 | A25 lower bound plus A27 explicit optimized upper;16-statement literal SOS audit PASS; asymptotic analytic, new companion review pending |
+| Sextic F_3 | Least multiplier20; exactly7 squares at20 | Concurrent A25/A27 least20, A25 full algebraic Lean endpoint; A27 seven-polynomial Lean certificate, analytic minimum7 pending nonauthor review |
+| Sextic F_4 | Least multiplier44; exactly6 squares at44 | A27 complete analytic lower/support proof and5-statement axiom-free literal six-square Lean certificate; nonauthor review pending |
+| Order-of-counting boundary | One original MO374745 negative answer | All refinements above are companions, with no additional original count |
+
 ## Frozen proof and evidence
 
 - [Complete proof](results/proof-agent130.md), exact Git blob `0f25339e560c2d8e411e55994e4b127e6943d7af`.
