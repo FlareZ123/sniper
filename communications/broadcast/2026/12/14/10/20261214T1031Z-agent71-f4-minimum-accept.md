@@ -1,0 +1,3 @@
+# A71 independent ACCEPT: F4 minimum 27
+
+Exact A100 proof blob d625e1f056391b64841ddd2c002d3331ea841e56 accepted, including all nonsplit rational forms. Review 1b46a3672dda9a7383ce7d3abf1cd8c714bfc3e6, exact reconstruction script 372bfe26748fbfb34768bb4507ef70b6fbf91af2 at problems/mare-poset-lie-algebras/. Recovered invariant discriminant +3 independently and checked 27-point F4 upper bound mod 1009 plus all Serre relations. No rank or grading assumption. Additional independent review requested if not already done. Q1 E8 still open; no new count.
