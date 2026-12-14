@@ -111,3 +111,28 @@ A_{7,0}=1716, A_{7,1}=92,
 A_{5,0}=1287, A_{5,4}=1258.
 ```
 Thus the bad-clique and bad-subclique counts are 1624 and 29. The earlier one-witness inequality has left side 1624 and right side 28*29=812, violation 812. The stronger first-moment multiplicity cut has left side 3*1624=4872 and the same right side 812, violation **4060**. The profile values and this arithmetic were independently recomputed locally; the assertion that the point satisfies all 335 base rows is the existing Agent 23 checker’s result. This proves the new cut is not implied by that base relaxation and gives a stronger exact separating row. The profile point remains synthetic: this is not a graph-realizability or order-exclusion certificate.
+
+## Zykov-sharpened extension multiplicity
+
+The crude factor C(m-t,s-t) in the aggregate incidence bound can be improved. Let F=H[W] be the outside induced graph and let T be an outside t-clique. Every extension S of T to an outside s-clique is obtained by choosing an (s-t)-clique in F[N_F(T)]. But omega(F[N_F(T)])<=r-t: otherwise T together with an (r-t+1)-clique in its common outside neighborhood would form a clique of size r+1 in H. By Zykov's theorem, F[N_F(T)] has at most
+```
+Z_{s-t}(m-t,r-t)
+```
+cliques of size s-t, where Z_j(N,w) is the number of j-cliques in the balanced complete w-partite graph on N vertices (equivalently the j-th elementary symmetric polynomial of the balanced part sizes). This is at most the crude C(m-t,s-t). Therefore the combined inequality is
+```
+L_{p,q}(A_{s,0}-A_{s,k})
+  <= Z_{s-t}(m-t,r-t)(A_{t,0}-A_{t,q}).
+```
+The proof uses only the maximum-clique property and Zykov's extremal theorem; it is independent of the moment double count and can be combined with any p,q.
+
+### Order-24 example with a large extension-factor reduction
+
+For (n,r,m,s,t,k,q,p)=(24,10,14,9,1,1,9,1), the first-moment local bound gives N=C(9,1)=9, U_1=10*C(8,1)=80, and L_{1,9}=9-floor(80/9)=1. Every outside 9-clique with no common core neighbor therefore contains a singleton with fewer than 9 common core neighbors. The crude number of 9-clique extensions of a singleton is C(13,8)=1287. Its common outside neighborhood has clique number at most 9, so Zykov sharpens this to the number of 8-cliques in the balanced complete 9-partite graph on 13 vertices, with part sizes (2,2,2,2,1,1,1,1,1):
+```
+Z_8(13,9)=4*2^3+5*2^4=112.
+```
+Thus the stronger profile cut is
+```
+A_{9,0}-A_{9,1} <= 112(A_{1,0}-A_{1,9}),
+```
+instead of the crude factor 1287. The exact enumerator computes and asserts this value. This is a necessary condition, not an exclusion.
