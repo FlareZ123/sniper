@@ -17,6 +17,14 @@ HEX = {
     "50": "283f8164d60e6352aea2281f608cdb0951f2714e309ad07c7831d490cf4614b2e26e0e3ac8a1f2983e9811b2cc057aa112e731d7016ac51bb123061f29a1d274c91b4630d9e81f9140c7a52c8d63959412c7c2613b2b34a347512d8653d2431237323a35270b303d871a52d3c6381c86b150be02bd9227e405f9131ea2"
 }
 
+HEX17 = {
+    "17": "1a3171462f08c5f118b60317d062da0c5b418b68117d102fa305b460b68c16d180fa311b4621e8c51d18b",
+    "22": "02f611f6c014e1609397026cf1c7a21156c17319110f30c9ca0e12f0c47519a2b178470bd521ac9905d8d0743a1835c0baa404af8129b4",
+    "26": "05f881d31618cb2146d90d05b1b4e10e7310cde4169431992901c5715a650ee0600f7a0ba9112d1d1742a0c1af022af033f2117870b54c161d41827c078bc1aaca",
+    "45": "146d1155430b3c90e55310ab30d2a613b161586d1b51601de20992b15c9c029f8154ea1e80b0849f0da5a1b0cc06c2f01f191cb810945d18b460f896122cf171710476e0327718e390e63a02ec3185a70539512c741670c1c9741a1b803da51b660113ba0fea008fcc069da0c0f50632d",
+    "49": "00f370f7800742f05b2c1d03309ad1085ce11ae21f91803ce90e2d218674029f60ad3a1225e1a0bb189cd0874b1cc8614c4f0909f0d31d0cea30ea65174531d168030ed1ab26078561b92306b8b11d1a09dd4146bc061b511abc0c879125950b64e13e0514dc1143ea017711b6a81235906e98055f2153871e564"
+}
+
 def bound(a,b):
     k=(a+1)//2; v=a*(a-1); t=comb(a//2,2)+comb(k,2)
     q,r=divmod(b*t,v)
@@ -67,5 +75,16 @@ def main():
         assert count(18,w+p)-bound(18,b+34)==gap
         print(b,gap,good)
 
+def check_direct17():
+    p=delete(period(),17)
+    for bs,s in sorted(HEX17.items(),key=lambda z:int(z[0])):
+        b=int(bs)
+        w=[int(s[i:i+5],16) for i in range(0,len(s),5)]
+        assert len(w)==b and all(0<=u<1<<17 and u.bit_count() in (8,9) for u in w)
+        assert count(17,w)==bound(17,b)
+        assert count(17,w+p)==bound(17,b+34)
+        print("direct17",b,0)
+
 if __name__=="__main__":
     main()
+    check_direct17()
