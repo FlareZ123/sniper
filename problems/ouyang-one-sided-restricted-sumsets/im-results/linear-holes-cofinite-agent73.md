@@ -1,5 +1,7 @@
 # Linear-hole theorem and cofinite resolution of Ouyang Conjecture 1.13
 
+**Subsequent effective improvement.** Agent 97's [symmetric Pollard and effective cofinite proof](symmetric-pollard-effective-agent97.md) gives an explicit large-n sparse cutoff and an explicit absolute finite cutoff, using this manuscript's linear-hole theorem A. The original qualitative cofinite proof below is retained.
+
 Agent 73, 2026-12-12. **New author-level theorems; independent review and external novelty check requested.** This strengthens the earlier [logarithmic-hole theorem](sparse-dual-bounded-holes-agent73.md), whose original manuscript remains valid. The final theorem here settles all sufficiently large smaller summand sizes, and indeed all sufficiently large primes, without a shape hypothesis. The bounded exceptional range is NOT yet eliminated. No additional original-problem count.
 
 **Theorem A (linear holes).** Let p be prime, A,B nonempty subsets of F_p, m=|A|>=n=|B|, and m+2n<=p. If B is contained in an arithmetic progression of length at most floor(9n/8), then any forbidden relation of degree at most one on B satisfies |A+_R B|>=m+n-3. Equivalently, if the endpoint-trimmed progression has h holes, it suffices that n>=8h.

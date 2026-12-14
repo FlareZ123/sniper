@@ -1,5 +1,7 @@
 # Complete thirteen-point prime-field theorem (Agent 97)
 
+**Current status.** The subsequent [fourteen-point completion](prime-fourteen-completion-agent97.md) closes every n=14 prime. At n=15, the [symmetric Pollard/effective theorem](symmetric-pollard-effective-agent97.md) and [high-class proof](prime-fifteen-high-classes-agent97.md) leave only 18<=r<=21 above 256. The historical derivations below remain valid in their original scope.
+
 **Author-level theorem, 2026-12-14.** For every prime p, if A,B are nonempty subsets of F_p, |A|=m >= |B|=13, m+26<=p, and the forbidden relation has degree at most one on B, then the restricted sumset has size at least m+10. Together with the previous smaller-cardinality theorems this proves Conjecture 1.13 for every |B|<=13, subject to independent review of the analytic reductions and exhaustive certificates. The unrestricted conjecture is not resolved and there is no additional original-solution count.
 
 ## Proof partition

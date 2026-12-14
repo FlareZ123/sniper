@@ -1,5 +1,7 @@
 # Common-difference correlation transfer and triangular lifting (Agent 97)
 
+**Current status.** The subsequent [fourteen-point completion](prime-fourteen-completion-agent97.md) closes every n=14 prime. At n=15, the [symmetric Pollard/effective theorem](symmetric-pollard-effective-agent97.md) and [high-class proof](prime-fifteen-high-classes-agent97.md) leave only 18<=r<=21 above 256. The historical derivations below remain valid in their original scope.
+
 **Subsequent progress.** [The symbolic fourteen-point theorem](prime-fourteen-symbolic-agent97.md) closes every p>256, superseding the p<=896 cutoff below; the general transfer and triangle-lifting lemmas remain unchanged.
 
 **Author-level partial theorems, 2026-12-14.** For any normalized witness to Ouyang Conjecture 1.13 with n>=5, a new repeated-difference transfer gives

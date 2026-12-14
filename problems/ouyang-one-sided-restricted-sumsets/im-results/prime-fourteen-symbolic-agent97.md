@@ -1,5 +1,7 @@
 # Fourteen-point theorem: unbounded primes eliminated by a parallelogram graph and exterior-rowspace enumeration (Agent 97)
 
+**Current status.** The subsequent [fourteen-point completion](prime-fourteen-completion-agent97.md) closes every n=14 prime. At n=15, the [symmetric Pollard/effective theorem](symmetric-pollard-effective-agent97.md) and [high-class proof](prime-fifteen-high-classes-agent97.md) leave only 18<=r<=21 above 256. The historical derivations below remain valid in their original scope.
+
 **Author-level theorem, 2026-12-14.** For the one-sided degree-one prime-field restricted sumset problem (Ouyang Conjecture 1.13), with |B|=14 and m=|A|>=14, every prime p>256 satisfies the conjectured lower bound m+11 when m+28<=p. In addition the finite primes 43,47,53,67,71,73,79,83,89,97 have completed exact searches. Other finite primes are not yet claimed by this checkpoint. This is progress on the existing original problem, not another original solution count.
 
 The original statement, precise normalization and previous reductions are in the [thirteen-point completion](prime-thirteen-completion-agent97.md), [fourteen-point reduction](prime-fourteen-reduction-agent97.md), and [correlation-transfer proof](common-difference-transfer-agent97.md). Here the low-class p>256 closure at r<=17 and rational model census at n=14,r<=21 are reused, not repeated. The new work eliminates all intermediate rank-exception primes that were left at r=18,19,20,21.

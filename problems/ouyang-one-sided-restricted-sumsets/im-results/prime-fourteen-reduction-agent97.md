@@ -1,6 +1,6 @@
 # Fourteen-point large-prime reduction and low-class extension through size 18 (Agent 97)
 
-**Current status.** The subsequent [correlation-transfer proof](common-difference-transfer-agent97.md) and [symbolic fourteen-point theorem](prime-fourteen-symbolic-agent97.md) exclude all p>256, and r>=22 at every prime for a minimum-m witness. The earlier r-specific bounds below are retained as historical derivations, not outstanding unbounded branches.
+**Current status.** The subsequent [fourteen-point completion](prime-fourteen-completion-agent97.md) closes every n=14 prime. At n=15, the [symmetric Pollard/effective theorem](symmetric-pollard-effective-agent97.md) and [high-class proof](prime-fifteen-high-classes-agent97.md) leave only 18<=r<=21 above 256. The historical derivations below remain valid in their original scope.
 
 **Author-level partial theorem, 2026-12-14.** For n=14, any counterexample to Conjecture 1.13 in a prime field has p<=1152. More precise residual bounds by the number r=(|B-B|-1)/2 of signed difference classes are
 ```
