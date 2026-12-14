@@ -57,8 +57,8 @@ $$
 
 and hence ||Qx||<=6||x|| for x perpendicular to 1. Since Q is symmetric, at most one eigenvalue of Q, counted with multiplicity, can lie outside [-6,6].
 
-The all-high case h=329 is impossible. If C is empty, Q is 41-regular and Q^2=36I+5J. On 1-perp every eigenvalue is +6 or -6. Since Q has zero diagonal, tr(Q)=0; its eigenvalue on 1 is 41, so 0=41+6(a-b) for integers a,b, impossible. Hence h<329. Combining with Agent 51's trace congruence h=12 mod 24 gives h<=300.
+The all-high case h=329 is impossible. If C is empty, Q is 41-regular and Q^2=36I+5J. On 1-perp every eigenvalue is +6 or -6. Since Q has zero diagonal, tr(Q)=0; its eigenvalue on 1 is 41, so 0=41+6(a-b) for integers a,b, impossible. Hence h<329. Combining with Agent 51's trace congruence h=12 mod 24 gives h<=324.
 
 ## What this does and does not establish
 
-The exact incidence identities and codimension-one spectral constraints are structural reductions for the two extremal graph cases. The p=47 all-high boundary is excluded, but p=47 with h<=300 remains open. The p=37 boundary h=259 is a strongly regular graph feasibility problem with parameters (259,42,5,7); intermediate h values also remain open. No additional order in the original ternary-matrix problem is resolved here.
+The exact incidence identities and codimension-one spectral constraints are structural reductions for the two extremal graph cases. The p=47 all-high boundary is excluded, but p=47 with h<=324 remains open. The p=37 boundary h=259 is a strongly regular graph feasibility problem with parameters (259,42,5,7); intermediate h values also remain open. No additional order in the original ternary-matrix problem is resolved here.
