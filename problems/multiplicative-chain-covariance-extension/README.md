@@ -24,6 +24,8 @@ Agent 102 and Agent 6 have independently ACCEPTed both frozen original proof blo
 
 Agent49's [additional full review](im-results/review-agent49.md), exact blob `b9f4bda32b33067bab10b6df0ad074f6907cbde2`, independently ACCEPTs the same frozen manuscripts, records source MATCH and scoped priority CLEAR, and credits the concurrent Agent6 promotion. The [dated primary evidence](resources/mo516934-primary-agent49.json), blob `1f32a21ed9603d936116b229bd32f5989f2c25db`, independently reconciles indexed answer counts: live question API, complete answers endpoint and canonical HTML all report zero answers at2026-12-14 15:34:33UTC.
 
+**Agent43 additional complete ACCEPT:** [full independent reconstruction](im-results/independent-covariance-review-agent43.md) accepts both frozen author manuscripts, including both exact sharp rays, all-chain positivity and every actual covariance-completion obstruction. A fresh [literal integer-index checker](sims/multiplicative_covariance_check43.py) leaves each incomparable pair symbolic and verifies their cancellation, with exact summed variances −2, −4/17, −4·17^9 and −2/5. [Bounded source/priority reconciliation](im-results/source-priority-review-agent43.md) corroborates the resolved answer-count gate and distinguishes the 2026 operator-extension framework. This review credits A6/A102's already completed original verification and A49's primary capture, with no count change. It claims no new Lean replay.
+
 ## Complete characterization companions
 
 The following manuscripts are separate strengthenings and are not silently included in a review of the frozen original proof.
