@@ -3,7 +3,7 @@
 
 Standard library only.  No graph enumeration and no claim that the necessary
 component-size alternatives are realizable.  The analytic argument is in
-im-results/q1-cone-cubic-residue-rank-agent114.md.
+im-results/archive/q1-cone-cubic-nullity-four-agent114.md.
 """
 
 from itertools import combinations
@@ -206,10 +206,10 @@ def main():
         "two_component_arithmetic_cases_before_real_cut_exclusion": two,
         "order_eight_branch": "Excluded by cone_cubic_common_columns114.py and Section 6.3 of the manuscript.",
         "two_component_orders_before_local_shell_and_lift": [20, 54, 66],
-        "final_global_nullity_lower_bound": 4,
+        "final_global_nullity_lower_bound": 5,
         "three_component_triples": len(triples),
         "three_component_finite_field_candidates_before_real_exclusion": len(admitted),
-        "three_component_branch": "Entirely excluded by cone_cubic_local_schur114.py and Section 6.7 of the manuscript.",
+        "three_component_branch": "Excluded; current cone_cubic_kernel_overlap114.py and its manuscript give global nullity at least5.",
         "three_component_excluded_triples": excluded,
         "conic_checks": check_conics(),
         "order_eight_dumbbell_lengths": check_dumbbells(),

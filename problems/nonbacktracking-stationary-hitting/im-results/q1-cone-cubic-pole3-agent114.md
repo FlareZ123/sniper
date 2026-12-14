@@ -46,15 +46,13 @@ order-three case.
 
 5. **The four-edge frontier is explicit.** At j=-3, if exactly four
    F-edge entries of P_i have valuation at least -1, they form a matching.
-   Their complementary union-support graph G_* is either connected and
-   spanning, or has exactly two components, the smaller being C4.
+   Their complementary union-support graph G_* is **connected and spanning**.
    Moreover, **all four of these edge entries
    are 23-integral**: their possible order-one negative digits vanish
    as well, and each satisfies (P_i)_e-U=1 modulo23. In the connected
    spanning case, every cross column induces **exactly one F-edge**.
-   In the C4 case, the number q of columns full on C4 belongs to
-   {9,32,...,515}; nonfull columns contain exactly one cut edge and
-   full columns exactly two cut edges. These two cases remain unresolved.
+   The possible C4 and theta sides are both excluded below. The
+   connected spanning case remains unresolved.
 
 The main diagonal proof actually assumes only j>=-3; the existing
 j<=-3 theorem identifies its remaining application with exact order
@@ -639,7 +637,7 @@ F-edge. Inclusion-exclusion now gives
 Since Y=20 modulo23, q=7 modulo23, contradicting q=0. The theta is
 excluded entirely.
 
-### Remaining C4 restrictions
+### Intermediate C4 restrictions
 
 If r_a is not1, a nonfull column selecting a must also select opposite
 vertex c: the cut-event subsets of {a,c} with residue sum1 cannot consist
@@ -669,6 +667,122 @@ nonfull columns contribute one event and full columns two. A full
 column induces precisely six F-edges: the four cycle edges and its two
 selected cut edges. A nonfull column induces precisely one.
 
+## 9. Excluding the C4 side at every leading nullity
+
+The preceding C4 restrictions are only intermediate necessary conditions.
+A local second-order precision calculation and a real Schur test exclude
+this side entirely. No bound on the leading residue's nullity is needed.
+
+### A local image calculation modulo529
+
+Let S=P_i^(-1) be the chosen Schur precision and gamma=c^2/go. The
+opposite expansion, with nu(co/go)=2, gives
+
+    S=Lambda I+ci A_F-ci J-gamma RR^t modulo p^2.       (9)
+
+All terms in (9) are p-integral and gamma is a unit. The omitted matrix
+has every entry divisible by p^2: expand B_o^(-1) as go^(-1) times
+(I-(co/go)A_o)^(-1), whose difference from I is p^2-integral.
+The exact scalar checker verifies
+
+    a-Lambda/gamma=411 modulo529.                     (10)
+
+We show that h=e_a-e_c satisfies h^t S h=0 modulo p^2; the same proof
+applies to e_b-e_d. On C4 a nonzero symmetric zero-row edge matrix is
+an alternating cycle and its image contains these two opposite-vertex
+differences. There are two cases.
+
+If T0 is nonzero on C4, choose a vector y supported on C4, with
+p-integral rational coordinates, such that res(p^3 P_i y)=h. This is
+possible because its alternating cycle coefficient is a nonzero field
+element: one can use the appropriate coordinate vector multiplied by
+a rational unit lifting its reciprocal. All entries of p^3 P_i are
+integral by j=-3.
+
+If T0 vanishes on C4, every P_i column indexed by C4 has valuation at
+least -2. Its diagonal and chosen base-edge entries are integral; its
+four cut-edge entries are integral by section7; and its internal cycle
+entries have valuation at least -2. Hence multiplying any vector
+supported on these four columns by p^2 P_i gives an integral vector
+on all248 coordinates. The residues of those four columns are supported
+only inside C4. They form a nonzero alternating cycle: their row sums
+vanish, and the union support G_* contains the whole cycle. Thus choose
+y with integral coordinates supported on C4 so that res(p^2 P_i y)=h,
+again using a unit reciprocal. This argument does not assume that the
+entire matrix p^2 P_i is integral.
+
+In either case put r=3 or2 as appropriate and u=p^r P_i y. Then u is
+integral, h=u+pz for an integral vector z, and the exact inverse identity
+gives Su=p^r y. Therefore
+
+    h^t S h=p^r y^t u+2p^(r+1)z^t y+p^2 z^t S z
+             =0 modulo p^2.                           (11)
+
+Every term is divisible by p^2 because r>=2 and all displayed vectors
+and S are integral. This calculation retains all carries.
+
+The vertices a,c are nonadjacent in F. Substitution of (9) into (11)
+therefore gives
+
+    |R_a intersect R_c|=a-Lambda/gamma=411 modulo529.
+
+Their contrast is at least266, so their overlap is at most953 and is
+either411 or940. The same holds for |R_b intersect R_d|. The exact
+coverage equation from section8 now says
+
+    q=1590-|R_a intersect R_c|-|R_b intersect R_d|.
+
+The choices 411,411 and940,940 give q=768 and q=-290, respectively;
+both contradict 0<=q<=530. Thus the sole arithmetic possibility is
+
+    q=239,  { |R_a intersect R_c|, |R_b intersect R_d| }={411,940}.
+
+### A strict real Schur contradiction
+
+Let B be the four distinct outside endpoints of the cut matching and
+take y=1_C4+(1/2)1_B. Write W=V/s0 for the normalized signed adjacency,
+so its row sums are1 and its edge entries lie between ell and q0.
+Let e be the number of F-edges inside B and E their total W-weight.
+The weighted energy of y is 1-E/2. Bounding E below by ell e gives
+the first of the following upper bounds. Bounding all edges crossing
+the two levels directly by q0 gives the second:
+
+    y^t(I-W)y <= min(1-ell e/2, 3q0-q0 e/2) <=2q0.   (12)
+
+The last inequality follows by splitting at e=2: the first expression
+increases with e, the second decreases, and both equal2q0 there because
+ell=1-2q0. No positivity of individual W-edges is assumed.
+
+Center y by its mean. Its sum is6 and its squared norm is5, so the
+centered squared norm is 5-36/248=301/62. On each of the239 full-C4
+columns, exactly two cut edges are selected. Since every vertex of C4
+is selected there, exactly two vertices of B are selected as well.
+Thus the centered cross coordinate on each such column is
+
+    5-(92/248)*6=86/31.
+
+The [localized Schur inequality](q1-cone-cubic-residue-rank-agent114.md)
+gives the lower energy
+
+    d*(301/62)+rho*239*(86/31)^2,
+    d=ds/s0,  rho=c^2/(L^2*s0*go).
+
+For completeness, its cross term follows by taking a trial vector
+supported on the239 full columns in the variational formula for
+r^t B_o^(-1)r. All selected coordinates equal the positive value86/31;
+the nonpositive off-diagonal entries of B_o make the trial energy at
+most go times its squared norm. Hence that term is at least
+239*(86/31)^2/go, with no restriction on the other cross coordinates.
+
+The exact lower bound exceeds (12) by
+
+    3587902322011745921529043883107437241556463477374
+    /2970488799839642540017902513773185757815631435745
+       >6/5.
+
+This strict rational contradiction excludes the C4 side. The only
+remaining exact-four possibility is connected spanning union support.
+
 ## Reproduction and remaining work
 
 Run `python3 sims/cone_cubic_pole3_114.py` from this problem directory.
@@ -681,9 +795,10 @@ The full profile remains unresolved. At j=-3, every column must meet an
 F-edge and the weighted F-edge sum has the specified unit residue; the
 union of the first two negative-digit supports is missing at least four
 F edges; equivalently those edge entries have valuation at least -1.
-With exactly four, they form a matching and the union graph is connected or has
-a smaller C4 component; all four exceptional entries are then
-23-integral and satisfy (P_i)_e-U=1 modulo23. The theta case is excluded.
+With exactly four, they form a matching and the union graph is connected
+and spanning; all four exceptional entries are then 23-integral and
+satisfy (P_i)_e-U=1 modulo23. Every cross column induces exactly one
+F-edge. Both the C4 and theta cases are excluded.
 Full-active residues must instead have
 pole order at least four. Any higher-order argument must retain its
 opposite-graph terms and the actual digit carries. Independent review of

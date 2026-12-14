@@ -132,6 +132,23 @@ assert (4 - Y) % p == 7
 assert (4 * a - 20 - 20 - Y) % p == 9
 assert (4 * a - Y) // 3 == 530
 assert [q for q in range(531) if q % p == 9] == list(range(9, 516, 23))
+
+# C4 closure uses a local image lift of pole order2 or3, not an assumption
+# that the whole p^2 Pi block is integral. Check its scalar residue and
+# the complete resulting opposite-overlap possibilities.
+gamma = c * c / go
+overlap_scalar = a - Lam / gamma
+assert overlap_scalar.denominator % p != 0
+assert overlap_scalar.numerator * pow(overlap_scalar.denominator, -1, p * p) % (p * p) == 411
+opposite_overlaps = [q for q in range(a - 266 + 1) if q % (p * p) == 411]
+assert opposite_overlaps == [411, 940]
+c4_candidates = [(r, s, 4 * a - Y - r - s) for r in opposite_overlaps for s in opposite_overlaps if 0 <= 4 * a - Y - r - s <= 530]
+assert c4_candidates == [(411, 940, 239), (940, 411, 239)]
+d = ds / s0
+rho = c * c / (L * L * s0 * go)
+c4_gap = d * F(301, 62) + rho * 239 * F(86, 31) ** 2 - 2 * q0
+assert c4_gap == F(3587902322011745921529043883107437241556463477374, 2970488799839642540017902513773185757815631435745)
+assert c4_gap > F(6, 5)
 for x, y in product(range(p), repeat=2):
     solutions = [mask for mask in (1, 2, 3) if ((x if mask & 1 else 0) + (y if mask & 2 else 0)) % p == 1]
     common = 3
@@ -204,11 +221,11 @@ print("Exact contrast lower bounds:", adjacent_contrast, nonadjacent_contrast)
 print("Integer contrasts: adjacent>=145, nonadjacent>=266")
 print("Order-three bound: at least4 F-edge entries have valuation>=-1")
 print("Two-digit union uses F23[iota], iota^2=-1; 3*1074=3222<3286")
-print("Four-edge frontier: matching; connected or C4 side; theta excluded")
+print("Four-edge frontier: matching and connected spanning; C4 and theta excluded")
 print("With exactly4 exceptional entries, all4 have valuation>=0")
 print("Connected four-edge case: residues Pi_e-U=1; exactly1 F-edge per column")
 print("Each exceptional edge overlap is between64 and1074; total3286")
-print("C4 case: q_full in {9,32,...,515}; total cut overlap3286+q_full")
+print("C4 arithmetic forces q_full239; localized real Schur gap>6/5 excludes it")
 print("Balanced boundary zero-sum assignments checked:", boundary_cases)
 print("Dumbbell residue contradiction: 20+20-19=21 != a=0 mod23")
 print("Odd-triangle zero-row cases checked:", triangle_cases)

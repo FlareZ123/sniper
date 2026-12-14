@@ -1,7 +1,7 @@
 """Exact modulus-23^2 certificate for the nullity-three residue exclusion.
 
 The Smith-invariant and Gram-lifting arguments are proved in Section 6.9
-of q1-cone-cubic-residue-rank-agent114.md.  This standard-library script
+of im-results/archive/q1-cone-cubic-nullity-four-agent114.md.  This standard-library script
 reconstructs the exact Green scalars and certifies the scalar obstruction.
 It retains the full RR^T term; it does not discard an integer-matrix carry.
 """
