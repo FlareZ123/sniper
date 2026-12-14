@@ -1,0 +1,41 @@
+{
+  "GapCertificate61.separated_roots_gap": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [Lean.Grind.Field A] [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A] [Lean.Grind.OrderedRing A],\n∀ (previous next lower upper delta : A), next < lower → upper < previous → delta ≤ upper - lower → delta < previous - next"
+  },
+  "GapCertificate61.shifted_signs_gap": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [Lean.Grind.Field A] [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A] [Lean.Grind.OrderedRing A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi lower upper delta : A) (n : Nat),\n2 ≤ n → lo < lower → lower < upper → upper < hi → (∀ j : Nat, 2 ≤ j → ∀ x : A, lo < x → x < hi → (left j x < right j x ↔ x < critical j)) → (∀ j : Nat, 2 ≤ j → ∀ x : A, lo < x → x < hi → (right j x < left j x ↔ critical j < x)) →\nleft n upper < right n upper → right (n + 1) lower < left (n + 1) lower → delta ≤ upper - lower → delta < critical n - critical (n + 1)"
+  },
+  "GapCertificate61.square_root_lower_bound": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [Lean.Grind.Field A] [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A] [Lean.Grind.OrderedRing A],\n∀ (k s n : A), 0 ≤ k → 0 ≤ s → s * s = n → k * k ≤ n → k ≤ s"
+  },
+  "GapCertificate61.reciprocal_monotonicity": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [Lean.Grind.Field A] [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A] [Lean.Grind.OrderedRing A],\n∀ (n k s : A), 0 < n → 0 < k → 0 < s → k ≤ s → (1 : A) / (121 * n * s) ≤ (1 : A) / (121 * n * k)"
+  },
+  "GapCertificate61.sqrt_gap_transfer": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [Lean.Grind.Field A] [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A] [Lean.Grind.OrderedRing A],\n∀ (previous next n k s : A), 0 < n → 0 < k → 0 ≤ s → s * s = n → k * k ≤ n → (1 : A) / (121 * n * k) < previous - next → (1 : A) / (121 * n * s) < previous - next"
+  },
+  "GapCertificate61.certificate_count": {
+    "proposition": "GapCertificate61.rows.length = 118"
+  },
+  "GapCertificate61.complete_finite_certificate": {
+    "proposition": "∀ i : Fin 118, let r := GapCertificate61.row i; r.n = i.val + 2 ∧ (2 ≤ r.n ∧ r.n < 120 ∧ 1 ≤ r.k ∧ r.k * r.k ≤ r.n ∧ r.n < (r.k + 1) * (r.k + 1) ∧\n  0 < r.lowerDen ∧ 0 < r.upperDen ∧\n  (1 : Rat) / 2 < (r.lowerNum : Rat) / r.lowerDen ∧\n  (r.lowerNum : Rat) / r.lowerDen < (r.upperNum : Rat) / r.upperDen ∧\n  (r.upperNum : Rat) / r.upperDen < (3 : Rat) / 4 ∧\n  (r.upperNum : Rat) / r.upperDen - (r.lowerNum : Rat) / r.lowerDen = (1 : Rat) / (121 * (r.n : Rat) * (r.k : Rat)) ∧\n  r.dNLo ≤ r.dNHi ∧ r.dNHi < 0 ∧ 0 < r.dNextLo ∧ r.dNextLo ≤ r.dNextHi)"
+  },
+  "GapCertificate61.certificate_at_index": {
+    "proposition": "∀ n : Nat, 2 ≤ n → n < 120 → ∃ r : GapCertificate61.Row, r.n = n ∧ (2 ≤ r.n ∧ r.n < 120 ∧ 1 ≤ r.k ∧ r.k * r.k ≤ r.n ∧ r.n < (r.k + 1) * (r.k + 1) ∧\n  0 < r.lowerDen ∧ 0 < r.upperDen ∧\n  (1 : Rat) / 2 < (r.lowerNum : Rat) / r.lowerDen ∧\n  (r.lowerNum : Rat) / r.lowerDen < (r.upperNum : Rat) / r.upperDen ∧\n  (r.upperNum : Rat) / r.upperDen < (3 : Rat) / 4 ∧\n  (r.upperNum : Rat) / r.upperDen - (r.lowerNum : Rat) / r.lowerDen = (1 : Rat) / (121 * (r.n : Rat) * (r.k : Rat)) ∧\n  r.dNLo ≤ r.dNHi ∧ r.dNHi < 0 ∧ 0 < r.dNextLo ∧ r.dNextLo ≤ r.dNextHi)"
+  }
+}
