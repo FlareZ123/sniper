@@ -1,0 +1,13 @@
+{
+  "compositions": 11440,
+  "canonical": 365419,
+  "spectra": 625,
+  "minTwoSpectra": 28,
+  "strictDominance": 623,
+  "equalitySpectra": 2,
+  "rankFiveCertificate": "PASS",
+  "literalConstructions": "PASS",
+  "factorizations": "PASS",
+  "rationalWitness": "PASS",
+  "status": "PASS"
+}

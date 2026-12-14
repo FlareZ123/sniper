@@ -1,0 +1,18 @@
+{
+  "unitRanks": 10,
+  "unitMaximumRank": 12,
+  "sixTwoSpectra": 3,
+  "circuitTypes": [
+    3,
+    4,
+    4
+  ],
+  "negativeMasses": [
+    1,
+    2,
+    4
+  ],
+  "strictDominance": "PASS",
+  "rankSixGlobalRange": "PASS",
+  "status": "PASS"
+}
