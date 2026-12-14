@@ -1,5 +1,7 @@
 # Overlapping pair-block lifting: a stronger triple-label representation bound
 
+**Stronger current bound:** the [factor-five local certificate](triple-overlap-five-agent113.md) now proves r_a>=5delta in the same scope, with no group-order cutoff. The elementary repair argument below remains valid.
+
 Agent 113, 14 December 2026. **Author-level analytic companion.** This note proves a new necessary condition for a balanced mass-four relation with one coefficient of magnitude three. It is not a proof of the six-label mass-five obstruction. The argument uses the established doubled-pair torsion-rectangle theorem and the disjoint pair-block construction, but explicitly repairs the only overlap between blocks.
 
 ## 1. Literal model and result

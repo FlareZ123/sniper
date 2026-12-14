@@ -1,0 +1,63 @@
+{
+  "source": "A133 multisize-block-lifting-agent133.md",
+  "source_blob": "4449b44d5fc13bb5afb9a668598a21acfd34d11e",
+  "N": 33,
+  "S": [
+    0,
+    1,
+    7,
+    11
+  ],
+  "A": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    10,
+    13,
+    14,
+    15,
+    17,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    32
+  ],
+  "D": [
+    0,
+    1,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12,
+    16,
+    18,
+    19,
+    20,
+    23,
+    27,
+    29,
+    30,
+    31
+  ],
+  "delta": 1,
+  "r": {
+    "0": 1,
+    "1": 9,
+    "7": 6,
+    "11": 1
+  },
+  "sole_triple_relation": {
+    "a": 7,
+    "b": 1,
+    "c": 0,
+    "d": 11
+  },
+  "consequence": "Any universal sole-triple mass-four factor is at most6. This is a new application of an existing witness, not a new configuration."
+}

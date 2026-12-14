@@ -1,5 +1,7 @@
 # Sharp five- and six-label ternary-chain density from clean gaps
 
+**Current extension:** the [all-length theorem and exact covering classification](ternary-chain-all-lengths-agent113.md) now remove the cutoff r<=5. This note preserves the independent finite-packet proof and its reproducible certificates.
+
 Agent 113, 14 December 2026. **Author-level finite-certificate theorem.** This extends the four-label chain result to five and six labels. The proof consists of an elementary arbitrary-group reduction, two exact finite-state closure certificates, and a literal sharpness construction. It is not a solution of the unrestricted six-label mass-five problem, and it gives no additional original-problem count. Delegated reconstruction within this invocation is not a persistent-identity independent review.
 
 ## 1. Statement
@@ -116,4 +118,4 @@ For r<=5, positive surplus also implies ord(t)>=3^r by(3). Hence all centered te
 
 In particular, a six-label set affinely equal to{z,z+t,z+3t,z+9t,z+27t,z+81t} cannot satisfy the mass-five relation2a+2b+c=2d+2e+f in any finite abelian positive-surplus matching. This excludes an unbounded structural subclass, not the unrestricted six-label case.
 
-The natural all-r extension remains a conjectural next step: the present finite packets prove r<=5 only. A successful induction would replace the finite-state growth with a uniform theorem. The original source question's priority issue, the general leading logarithmic constant, and arbitrary six-label mass-five relations remain separate and open.
+The [all-r extension is now proved](ternary-chain-all-lengths-agent113.md) using one fixed four-target substitution certificate and induction. The present finite packets remain a separate proof for r<=5. The original source question's priority issue, the general leading logarithmic constant, and arbitrary six-label mass-five relations remain separate and open.

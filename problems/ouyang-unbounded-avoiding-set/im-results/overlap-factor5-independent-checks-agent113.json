@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "packet_sha256": "75f7e3ccce767ee615fd331c41e80085d9b96bf23a114d361f31f8aa249c4946",
+  "source_sites": 10,
+  "literal_edges": 25,
+  "legal_words": 109536,
+  "legal_words_by_center_symbol": [
+    46844,
+    28948,
+    28348,
+    5396
+  ],
+  "factor": 5,
+  "scale": 100000000,
+  "additive_local_allowance": 0,
+  "global_conclusion": "r_anchor >= 5*surplus - (0/100000000)*group_order",
+  "exact_factor5_order_cutoff": null,
+  "minimum_integer_slack": 0,
+  "maximum_integer_slack": 1244274841,
+  "zero_slack_words": 869,
+  "face_sizes": [
+    7,
+    6,
+    6
+  ],
+  "potential_entries": 6781,
+  "minimum_potential": -1497224372,
+  "maximum_potential": 1850425200,
+  "seconds": 2.656491994857788
+}
