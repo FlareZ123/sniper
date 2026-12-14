@@ -84,17 +84,26 @@ Hence a minimum counterexample is impossible whenever
 \]
 A convenient explicit sufficient threshold is
 \[
-d\ge D(m):=\left\lceil\frac{2(m+1)}{3}\right\rceil+1
-\qquad (m\ge5).
+d\ge D(m):=\left\lceil\frac{2(m+1)}{3}\right\rceil
+\qquad (m\ge4).
 \]
-Indeed, put \(a=m+1\). The floor bounds \(\lfloor x/2\rfloor\ge x/2-1/2\), \(\lfloor y/4\rfloor\ge y/4-3/4\), and \(\lfloor z/4\rfloor\le z/4\) show that the difference between the left and right sides of the boxed condition is at least
+To verify it, put \(a=m+1\). If \(3\nmid a\), then \(3d\ge2a+1\), so \(3d^2-2ad-1=d(3d-2a)-1\ge d-1\ge0\). The floor bounds \(\lfloor x/2\rfloor\ge x/2-1/2\), \(\lfloor y/4\rfloor\ge y/4-3/4\), and \(\lfloor z/4\rfloor\le z/4\) show that the difference between the left and right sides of the boxed condition is at least
 \[
-\frac{3d^2-2ad-1}{4}.
+\frac{3d^2-2ad-1}{4}\ge0.
 \]
-For \(d\ge 2a/3+1\), the numerator is at least \(2a+2>0\) and is increasing in \(d\). Thus the boxed condition holds.
+If \(3\mid a\), write \(a=3q\). For \(d\ge2q+1\), the same floor-bound argument gives a positive difference. The only remaining boundary is \(d=2q\), where the condition is exact:
+\[
+\left\lfloor\frac{d^2}{2}\right\rfloor+
+\left\lfloor\frac{(a-d)^2}{4}\right\rfloor+1
+=2q^2+\left\lfloor\frac{q^2}{4}\right\rfloor+1
+>\left\lfloor\frac{9q^2}{4}\right\rfloor
+=\left\lfloor\frac{a^2}{4}\right\rfloor.
+\]
+Thus the boxed condition holds for every \(d\ge D(m)\).
 
 Consequently, for all sufficiently large \(m\) (large enough that \(D(m)\) is beyond the Han–Zhong threshold), a lexicographic minimum counterexample must satisfy
 \[
-\alpha_0(S)\le \left\lceil\frac{2(m+1)}{3}\right\rceil.
+\alpha_0(S)<D(m),\qquad
+\text{hence }\alpha_0(S)\le \left\lceil\frac{2(m+1)}{3}\right\rceil-1.
 \]
 This improves the universal \(m/\sqrt2+O(1)\) restriction above to a \(2m/3+O(1)\) restriction by using the already-established BGGH bound on the complement. It is specific to the minimal-counterexample setting.
