@@ -46,10 +46,10 @@ def pairHits : (n : Nat) → Bool → Bits n → Int
 
 /-- Literal signed dot-product weight of the family. -/
 def signedWeight (n : Nat) (a : Bool) (bs : Bits n) : Int :=
-  pairHits n a bs - ((Int.ofNat n) - 3) * bitI a
+  pairHits n a bs - ((n : Int) - 3) * bitI a
 
 theorem pairHits_false (n : Nat) :
-    ∀ bs : Bits n, pairHits n false bs = Int.ofNat (2 * ones n bs) := by
+    ∀ bs : Bits n, pairHits n false bs = ((2 * ones n bs : Nat) : Int) := by
   induction n with
   | zero =>
       intro bs
@@ -60,7 +60,7 @@ theorem pairHits_false (n : Nat) :
       cases b <;> simp only [pairHits, ones, bitI, bitN, xorB, ih] <;> omega
 
 theorem pairHits_true (n : Nat) :
-    ∀ bs : Bits n, pairHits n true bs = Int.ofNat n := by
+    ∀ bs : Bits n, pairHits n true bs = (n : Int) := by
   induction n with
   | zero =>
       intro bs
@@ -71,7 +71,7 @@ theorem pairHits_true (n : Nat) :
       cases b <;> simp only [pairHits, bitI, xorB, ih] <;> omega
 
 theorem signedWeight_false (n : Nat) (bs : Bits n) :
-    signedWeight n false bs = Int.ofNat (2 * ones n bs) := by
+    signedWeight n false bs = ((2 * ones n bs : Nat) : Int) := by
   unfold signedWeight
   rw [pairHits_false] <;> simp [bitI]
 
@@ -91,11 +91,11 @@ theorem signedWeight_nonnegative (n : Nat) (a : Bool) (bs : Bits n) :
     decide
 
 theorem total_signed_mass (n : Nat) :
-    2 * Int.ofNat n - (Int.ofNat n - 3) = Int.ofNat n + 3 := by
+    2 * (n : Int) - ((n : Int) - 3) = (n : Int) + 3 := by
   omega
 
 theorem negative_mass_positive (n : Nat) (hn : 4 ≤ n) :
-    0 < Int.ofNat n - 3 := by
+    0 < (n : Int) - 3 := by
   omega
 
 /-- Multiplication-recursive rational power. -/
@@ -170,13 +170,13 @@ theorem numerator_formula (n : Nat) (x : Rat) :
       sumBits n (fun bs => power x (2 * ones n bs)) := by
     apply sumBits_congr
     intro bs
-    rw [signedWeight_false] <;> rfl
+    rw [signedWeight_false] <;> simp
   have ht :
       sumBits n (fun bs => power x (signedWeight n true bs).toNat) =
       sumBits n (fun _ => power x 3) := by
     apply sumBits_congr
     intro bs
-    rw [signedWeight_true] <;> rfl
+    rw [signedWeight_true] <;> simp
   rw [hf, ht, even_weight_sum, sumBits_const]
 
 def normalized (n : Nat) (x : Rat) : Rat :=
@@ -218,18 +218,22 @@ theorem rank_five_difference_factor (x : Rat) :
 theorem rank_five_signed_value :
     normalized 4 (1 / 4) = 99905 / 2097152 := by
   unfold normalized
-  rw [numerator_formula] <;> decide
+  rw [numerator_formula]
+  simp only [power]
+  grind
 
 theorem rank_five_positive_value :
     positiveFiveNormalized (1 / 4) = 6275 / 131072 := by
   unfold positiveFiveNormalized
-  rw [positiveFive_formula] <;> decide
+  rw [positiveFive_formula]
+  simp only [power]
+  grind
 
 /-- A strict rational counterexample to signed extension of the positive optimum. -/
 theorem rank_five_counterexample :
     normalized 4 (1 / 4) < positiveFiveNormalized (1 / 4) := by
   rw [rank_five_signed_value, rank_five_positive_value]
-  decide
+  grind
 
 end SignedExcessTwo115
 
