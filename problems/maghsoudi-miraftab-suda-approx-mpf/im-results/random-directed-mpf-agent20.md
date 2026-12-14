@@ -133,4 +133,14 @@ All entries are zero or one, the diagonal vanishes, and C is symmetric. Since B 
 \]
 Thus P_{xy}+P_{yx}=1 for every two vertices in *different* matched pairs, while both P entries between mates, and every diagonal entry, equal zero. Form T by retaining every P entry between distinct matched pairs and directing each matched edge (a,0) to (a,1). Then T is a tournament and the only discrepancies are its m newly directed matching edges. Consequently d_und(T)<=n/2 for every even n.
 
+**Exponential family (exact count).** The fixed cross block above is one of four possible 2-by-2 blocks
+\[
+ M_{a,b}(x,y)=\begin{pmatrix}x&y\\1-y&1-x\end{pmatrix},\qquad x,y\in\{0,1\}.
+\]
+For any such block, let J be the 2-by-2 all-one matrix and S the coordinate-swap permutation matrix. A direct calculation gives S M + M S = J. Since B restricts to S on each pair, the two opposite product blocks are S M and S M^T, and therefore (S M)+(S M^T)^T=S M+M S=J. Hence the cross-pair entries of BC orient all four edges between those pairs exactly as a tournament, with no error. Choose (x,y) independently for each of the binom(m,2) pairs of matched pairs and independently orient each of the m matching edges of T. All such choices yield exactly m ordered discrepancies. They produce **distinct tournaments**: the oriented cross edges determine S M and hence M uniquely for every block, and each matching-edge orientation is visible. There are exactly
+\[
+ 4^{\binom m2}2^m=2^{m^2}=2^{n^2/4}
+\]
+explicit distinct tournaments with d_und(T)<=n/2. (This counts the constructed family, not all tournaments satisfying the error bound.)
+
 The construction also demonstrates why a deterministic quadratic-error conclusion is false even within tournaments. It does **not** show that n/2 is the minimum over *all* pairs B,C for these T. The checker [check_sparse_error_tournaments20.py](../sims/check_sparse_error_tournaments20.py) independently evaluates the actual integer product, both undirected-graph conditions, the tournament axioms and the exact discrepancy for each m=1,...,100. The general proof is the explicit 2-by-2 block calculation, not finite sampling.
