@@ -95,17 +95,17 @@ Largest computed dmax:
 4322355034758244893982065681088579997067500483410443912112677417527156687630646634093.
 This is a finite covering bound, not a candidate. The earlier ±1 result for all odd d supplies c=1. Hence c>256 is necessary for any remaining scalar at rank two, for every odd deletion order.
 
-## 3. New direct all-order scan through 60000
+## 3. New direct all-order scan through 100000
 
 The full grid also strengthens the earlier A26 exact normalized quadratic scan: replace only the weak modulus d/gcd(d,3j+1 or 3j+2) by d. [Patch](../sims/rank_two_full_grid26.patch) applies to the uncompressed [prior C++](../sims/rank_two_all_d26.cpp.gz). All other integer root bounds, quadratic normalization, modular square sieves and exact multiprecision tests are unchanged. Reproduce:
 ```
 gzip -dk rank_two_all_d26.cpp.gz
 patch -o rank_two_full_grid26.cpp rank_two_all_d26.cpp < rank_two_full_grid26.patch
 g++ -O3 -std=c++17 -fopenmp rank_two_full_grid26.cpp -o rank_two_full_grid26
-for lo in 35001 40001 45001 50001 55001; do
+for lo in $(seq 35001 5000 95001); do
   OMP_NUM_THREADS=3 ./rank_two_full_grid26 full "$lo" "$((lo+4999))"
 done
 ```
-Complete new odd d=35001..60000: 12500 orders, 579396294 shapes, 962515980 orientations/windows, 1019872 quotients, 935553 dominance rejections, 84127 modular rejections, 192 final exact discriminants, no squares or scalar survivors. Together with the previous complete d<=35000 scan and d=3, this excludes all odd d<=60000 for unbounded p.
+Complete new odd d=35001..100000: 32500 orders, 2140752274 shapes, 3556281016 orientations/windows, 2653910 quotients, 2435030 dominance rejections, 218380 modular rejections, 500 final exact discriminants, no squares or scalar survivors. Together with the previous complete d<=35000 scan and d=3, this excludes all odd d<=100000 for unbounded p.
 
 The composite transfer and the new range c<=256 materially narrow the rank-two frontier. They are not an unrestricted solution. The underlying A5 analytic separation and rectangle technique are credited; the new work is the universal composite grid, its transfer to these analytic bounds, and the composite-inclusive exact cover.
