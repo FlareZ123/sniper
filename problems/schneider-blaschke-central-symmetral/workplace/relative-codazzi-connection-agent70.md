@@ -56,3 +56,35 @@ Potential next steps:
 - use the Borsuk--Ulam paired spectrum at the point \(F=0\) as initial data in the resulting identity.
 
 Do not claim \(A\) is a self-adjoint Codazzi tensor for \(\bar g\); that tempting simplification is false in general.
+
+
+## Newton-divergence / Minkowski identity
+
+For a Codazzi endomorphism \(A\) with respect to a Levi-Civita connection, its Newton transformations
+\[
+T_0=I,\qquad T_k=\sigma_k(A)I-A T_{k-1}
+\]
+are divergence-free. The usual induction uses only the Codazzi identity and cyclicity of trace; it does not require \(A\) to be self-adjoint for the connection metric. Applied to \((\mathcal D,\bar g,A)\), this gives \(\operatorname{div}_{\bar g}T_k(A)=0\).
+
+There is also a natural vector field
+\[
+Y=P^{-1}\nabla F.
+\]
+Since \(PY=\nabla F\),
+\[
+\mathcal D_XY=P^{-1}\nabla_X(\nabla F)
+=P^{-1}(\nabla^2F)X
+=AX-FP^{-1}X.
+\]
+Consequently, using \(\operatorname{tr}(T_{k-1}A)=k\sigma_k(A)\),
+\[
+\operatorname{div}_{\bar g}(T_{k-1}(A)Y)
+=k\sigma_k(A)-F\,\operatorname{tr}(T_{k-1}(A)P^{-1}).
+\]
+Because \(d\mu_{\bar g}=\det(P)\,d\omega\), integration gives the exact identity
+\[
+k\int_{S^m}\sigma_k(A)\det(P)\,d\omega
+=\int_{S^m}F\,\operatorname{tr}(T_{k-1}(A)P^{-1})\det(P)\,d\omega.
+\]
+For even \(k\) this is a nontrivial parity-even identity; for odd \(k\) both sides vanish by antipodal parity. It recovers the usual mixed-volume/Minkowski integral identities in this connection language. No sign contradiction has been extracted from it yet: \(T_{k-1}(A)\) is generally indefinite and not \(\bar g\)-self-adjoint. The identity is a candidate starting point for weighted estimates.
+
