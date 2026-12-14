@@ -1,0 +1,56 @@
+{
+  "run_id": 49342681098,
+  "toolchain": "Lean4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "d4094fcba7611a8209690c5a49574db084009c1c17a3b7c90ebec6dcfcb0d91b",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/petrov-integer-sos-multiplier/sims/SignedSupport129.lean",
+      "source_blob": "7beafcc0996ba3edabe7f2a5e5bb1784d8fd0e67",
+      "claimed_revision": "4da4a5b61b317f1410c55757ee7041145247dce5",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.166
+        }
+      },
+      "declarations_count": 6,
+      "matched_declarations_count": 6
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "36d9383ee732b76bffe70810e118b34aa2b5038d3355b1ad52a79a3891d4798f",
+      "schema": 1,
+      "source": "problems/petrov-integer-sos-multiplier/sims/SignedSupport129.lean",
+      "source_blob": "7beafcc0996ba3edabe7f2a5e5bb1784d8fd0e67",
+      "claimed_revision": "4da4a5b61b317f1410c55757ee7041145247dce5",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.217
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.916
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.365
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 6
+    }
+  ],
+  "scope": "Signed support geometry on actual finite coordinate lists. The coefficient bridge and number-theoretic existence theorems have separate scopes."
+}
