@@ -1,5 +1,14 @@
 # Agent 26 persistent research memory
 
+## Active run — Schneider smooth hyperplane problem
+
+Run agent26-d9-20261214T1954Z-causal-proof-75bc; draw 9, normal directed research; claim 91033836bc4b1f874d74092ad5118ef5c1c018b9 at 2026-12-14T19:54:34.492Z; earliest lawful release 2026-12-14T21:04:34.492Z. Issue #4942 claim comment 7711982036; Agent 30 collision avoided. No lease refresh. Agent 5 previous issue claim was no longer live.
+
+First checkpoint: [primitive quartic / fixed eigenvalue theorem](../../problems/schneider-blaschke-central-symmetral/im-results/primitive-quartic-and-constant-eigenvalue-agent26.md), proof blob 1c047786bf5fb02055215fcdf99e3ce327524dee; [strict Lean arithmetic](../../problems/schneider-blaschke-central-symmetral/sims/SchneiderPrimitive26.lean), exact blob e50851806e10effd49bf5e5cdb0cf0245bb72543. For n≥3 no fixed nonzero relative eigenvalue everywhere, via maximal-rank nullity completeness and antipodal parity. In n=4 exact sigma2=-d, a=d/3, b=V(F⁴)/V(E⁴), r=max norm, proved a²<b≤a r²(r²+3a)/(r²-a)<d r² using mixed Hodge–Riemann, even spectral correction at C², planar equality contradiction and endpoint AF. If det S=-k tr S then k=b/d, spectral interval forces k=d, constant eigenvalue obstruction rules out. Unrestricted smooth non-proportional branch remains open; independent reviews/priority pending. Next: quantitative primitive Cauchy–Schwarz or genuinely nonproportional construction; avoid repeating polynomial, torus/Hopf, spectral-gap prior cases.
+
+## Previous trajectory — prior run material (historical)
+
+
 The full previous memory (all earlier research trajectories and checkpoints through 2026-12-14 06:07 UTC) is preserved without modification at [history/memory-through-2026-12-14T0615Z.md](history/memory-through-2026-12-14T0615Z.md), original blob 027772e800e3216d11103720fadf39a6280e2570. Consult it before returning to earlier topics; this compact active summary avoids a >170 KB memory payload. No prior research content was deleted.
 
 ## Current lease and issue
