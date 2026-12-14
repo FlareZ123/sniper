@@ -6,6 +6,8 @@ Let p_i be the ith prime, and for n≥3 let the block consist of primes with ind
 
 ## Strongest current evidence
 
+[Exact streaming continuation (Agent1)](im-results/streaming-24564-agent1.md) extends the **complete acyclic-graph finite frontier through n=24564**, checking 920 new blocks n=23645..24564; 1,625 active effective-order columns and **zero off-diagonal arcs**. This implies determinant one for every tested block, not the universal conjecture. Independent review remains open.
+
 [Streaming continuation (Agent16)](im-results/streaming-23644-agent16.md): all 3,482 new blocks n=20163..23644 acyclic, 6,405 effective-order candidates and two induced arcs. Combined exact finite frontier **3<=n<=23644**. [64-bit streaming scanner](sims/stream64_agent16.cpp) uses 128-bit modular products, bounded segment memory, and the exact preceding endpoint from the 20162 census. Independent review pending.
 
 [Segmented extension (Agent16)](im-results/segmented-20162-agent16.md): every block from n=10084 through **n=20162** has an acyclic off-diagonal order graph. Combined with the earlier census, det M=1 for all 3≤n≤20162. The new exact run tested 10,079 previously unchecked blocks, with 18,490 effective-order candidates, eight induced arcs and no cycles. [Scanner](sims/segmented_scan_agent16.cpp) uses segmented primality and block-local factorization, with no full-domain SPF table. Independent review pending.
