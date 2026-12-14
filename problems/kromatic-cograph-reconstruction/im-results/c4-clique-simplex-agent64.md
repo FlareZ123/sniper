@@ -61,3 +61,27 @@ gcd(b,a+b,a+b+2,a+b+4)=gcd(a,b,2)=1
 whenever at least one of a,b is odd, Bezout's identity forces lambda∈Z. This contradicts 0<lambda<1. Hence J_D is irreducible even over C. QED.
 
 **Limits and novelty.** When both a and b are even, these five vertex first coordinates share a factor2; indeed all their coordinates are even, so the simple lattice primitivity argument cannot exclude a half-size Minkowski factor. This is *not* a counterexample to irreducibility, and neither parity-even case nor a,b<4 is claimed settled here. The other analytic P3-core theorem establishes a separate all-positive-parameter family with a path component, not a C4 component. The earlier finite tests through twelve vertices in Samanta's paper cover some small members over Q, but do not establish this new unbounded absolute class. Strong novelty and status claims await independent nonauthor reconstruction and an external literature review. Unrestricted Conjecture9.2 remains open, no original verified count increment.
+
+
+## Stronger rational theorem: both-even clique sizes also settle
+
+**Full sharpened theorem (unconditional):** For **every** a,b>=4, J_(K_a disjoint-union C4 disjoint-union K_b) is irreducible over Q; it is absolutely irreducible when at least one of a,b is odd. This eliminates the previous both-even rational gap, though absolute irreducibility for both-even remains unproved here.
+
+**The origin-to-full-vertex edge has exactly two supported monomials.** The Newton polytope was proved above to be the simplex conv(v0,...,v4), so [v0,v4] is an exposed edge. Let a source exponent associated with selections r,s and core (m,e) lie on this edge at fraction λ∈[0,1]. Its fourth coordinate gives
+e*r*s=λ*(2ab).
+For e=0, λ=0, and the first coordinate r+s+m=0 forces the empty selection. If e=1, the core has m∈{2,3}, and λ=rs/(2ab). Put u=r/a,v=s/b∈[0,1]. Since r+s=au+bv >= (a+b)uv, the first exponent satisfies
+r+s+m >= (a+b)uv+2 > (a+b+4)uv/2 = λ(a+b+4),
+the strict inequality following from a+b>=8 and uv<=1. Thus e=1 cannot occur on the edge. For e=2, the core necessarily has m=4 and λ=rs/(ab)=uv. Then
+r+s+4-(a+b+4)uv
+= a*u*(1-v)+b*v*(1-u)+4*(1-uv),
+a sum of nonnegative terms. Equality requires uv=1, hence r=a,s=b and the complete core. Thus the literal face polynomial on [v0,v4] is **exactly 1+z^v4**, both endpoint coefficients 1, with no intermediate monomials.
+
+**Gcd of the full exponent.** Let g=gcd(v4,1,v4,2,v4,3,v4,4) for
+v4=(S+4,P+4S+2,4P+2S,2P), S=a+b,P=ab.
+If an odd prime p divided every coordinate, the fourth coordinate 2P would give p|P, the third 4P+2S would give p|S, and the first S+4 would give p|4, impossible. Therefore g is a power of two. If a and b are both even, the four coordinates are even and the second coordinate P+4S+2 is 2 modulo4, so g=2. Otherwise g=1: if S is odd the first coordinate is odd, and if a,b are both odd then P+4S+2 is odd. In both cases absence of odd prime divisors forces g=1.
+
+Consequently, letting T be the primitive Laurent monomial with exponent vector v4/g (unimodularly completable), the exposed edge polynomial is either 1+T when g=1 or 1+T² when g=2. Both are irreducible over Q in the Laurent polynomial ring: 1+T² is the fourth cyclotomic polynomial, irreducible by Eisenstein at2 after T->T+1. In a hypothetical nontrivial rational factorization, the simplex Minkowski lemma forces both factor polytopes to be homothetic to the full simplex with strictly positive scales, so both edge initial factors would have positive-length support. Their product would split the irreducible edge binomial over Q, a contradiction. This proves Q-irreducibility for **all** a,b>=4.
+
+The proof is valid at every even-even pair, not merely those with coprime sizes. The exact support-to-edge check uses the genuine independent-pair count e of C4 and is independent of the 120-facet symbolic certificate after the simplex theorem has been established. It does not assert absolute irreducibility in the even-even case because 1+T² factors over C.
+
+**Current result classification:** complete all-parameter (a,b>=4) rational irreducibility; stronger absolute when a or b odd; 1<=min(a,b)<=3 remains unproved in this manuscript. This supersedes any earlier claim in this file that even-even rational cases are outside reach. The full unrestricted Samanta Conjecture 9.2 remains open; independent reviews and external novelty checks pending.
