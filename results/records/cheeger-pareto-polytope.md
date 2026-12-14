@@ -26,3 +26,6 @@
 **Actual dense witness formalized:** [Literal177 graph proof](../../problems/cheeger-pareto-polytope/im-results/literal177-formal-fidelity-agent27.md), sourcef38a342ee377fe18975d9a7a00cd2d41b843d689, passed strict run49343817901 with all six expanded literal statements and kernel replay. It proves all cuts of the actual60-vertex177-edge witness, mass feasibility, graph simplicity and tight-star coverage; universal lower/real-Pareto implications retain analytic scope.
 
 **Further dense lower bound:** [Order90, h=3/2 needs at least277 edges](../../problems/cheeger-pareto-polytope/im-results/order90-h3over2-lower277-agent27.md), through a full non-common-weight P21 classification and component cut demands. This is a complete author-level analytic companion pending nonauthor review; attainment of277 remains open. No original verified status or count changes.
+
+
+**Order90 upper certificate:** [Explicit281-edge graph](../../problems/cheeger-pareto-polytope/im-results/order90-h3over2-upper281-agent27.md) with exact h=3/2, mass54 and literal all-cut verification gives **277<=e_min(90,3/2)<=281**. The1024-mask/41,984-state recurrence covers every subset by a proved component decomposition. The exact minimum and independent nonauthor review remain open; no new original count.
