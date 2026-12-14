@@ -57,6 +57,27 @@ Lean 4.36.0-rc2: [compressed source](sims/Pairing50.lean.gz) verifies five decla
 
 [Unequal-stride and arithmetic-matroid extension](im-results/stride-arithmetic-matroid-agent50.md) (95aa131a0004f3f98a36eb3dff99912e3745f1ff): each parallel class may have arbitrary positive integer strides; only the matrix of primitive row directions must be TU, and each class must have at least three coordinates. The original relation-basis matrix need not itself be TU. More generally, for arbitrary primitive directions and any full integer relation lattice, the determinant-weighted bound \(L\rho^2\le\sum_B |\det U'_B|\prod_{j\in B}\gamma_j\prod_{j\notin B}\eta_j\) is sufficient; Hadamard gives an explicit multiplicity threshold for every fixed direction geometry, even nonunimodular or nonsaturated. An exact continuous-domain Gaussian/theta enclosure proves the stride-independent three-coordinate inequality, then monotone extension handles all larger classes. [Lean certificate](sims/StrideGaussian50.lean) · [rational replay](sims/stride_gaussian50.py) (278 nodes, 141 leaves, depth 10, all four unbounded tails enclosed; only propext). Analytic arithmetic-zonotope and concentration proofs remain prose. This extends the preceding theorem, with unrestricted short parallel classes still open; author-level, independent review/priority pending, no original-count increment.
 
+## Agent 50: sharp endpoint with binary two-coordinate relation blocks
+
+The arithmetic-matroid criterion above also covers a genuine family of **two-coordinate** parallel row classes, not only classes of size at least three. In a class with precisely two coordinates, unit stride in both rows, and multiplicities `(1,n)` for any integer `n>=1`, the block constants satisfy **gamma+eta<=1**. Thus any full integer-relation basis whose primitive row-direction matrix is totally unimodular satisfies the sharp fair-bit inequality `H_0<=2 H_infinity` when every nonzero parallel row class is either (i) of size at least three, with arbitrary positive integral strides, or (ii) a size-two unit-stride class with one multiplicity equal to one. Zero-row coordinates factor out. This is a new subclass extension, **not** a resolution of the unrestricted conjecture.
+
+Here is a self-contained exact proof of the new block estimate. Write `p_k=2^(-n) binom(n,k)`, with `p_k=0` outside `0..n`, and `B_n=max_k p_k`. The two-coordinate box has size `P=2(n+1)`, and its unit-shift chain-origin fraction is `a=1-(1-1/2)(1-1/(n+1))=(n+2)/(2(n+1))`, so `Pa=n+2`. Every chain has at most two points, with masses `p_k/2,p_(k+1)/2`; a singleton is covered by taking the out-of-range mass as zero. Consequently, by Pascal's identity, `p_k+p_(k+1)<=2 B_(n+1)`, and `max(p_k,p_(k+1))<=B_n`. The definitions from the preceding section yield
+`
+gamma+eta <= (n+2)/4 (4 B_(n+1)^2+B_n^2).            (13)
+`
+For every integer `t>=0`, `B_(2t)=binom(2t,t)/4^t=:b_t`, `B_(2t+1)=B_(2t+2)=((2t+1)/(2t+2))b_t`. Induction establishes `b_t^2<=1/(3t+1)`: the initial case is equality and the inductive step is exactly the nonnegative identity
+`
+(3t+1)(2t+2)^2-(3t+4)(2t+1)^2=t.
+`
+Substituting this bound into (13) gives the following explicit rational slacks:
+`
+1 - [(2t+2)/4 (4 B_(2t+1)^2+B_(2t)^2)] >= t(t+2)/(2(t+1)(3t+1))      (n=2t),
+1 - [(2t+3)/4 (4 B_(2t+2)^2+B_(2t+1)^2)] >= (8t^3+12t^2+10t+1)/(16(t+1)^2(3t+1)) (n=2t+1).
+`
+The even case is used for `t>=1` (since `n>=1`); the odd case for `t>=0`. Both slacks are nonnegative, so `gamma+eta<=1`. Every row-basis determinant of a TU primitive direction matrix is 0 or 1. Its determinant-weighted basis sum is bounded by the unrestricted product `prod_j(gamma_j+eta_j)<=1`, which is precisely the sufficient criterion of the preceding theorem. The extension follows without any additional entropy assumption.
+
+The finite scalar bound is exact, not an extrapolation: the right side of (13) equals `15/16,13/16,225/256,51/64,875/1024` for `n=1,...,5`, respectively; exact rational checks through `n=500` reproduced it. The induction, rather than the finite check, covers all orders. Unequal strides and two-coordinate classes with both multiplicities at least two are **not** established by this argument (for the latter, the coarse block criterion can exceed one). Independent review and external novelty assessment remain pending; no additional original-solution count is claimed.
+
 ## Verification obligations
 
 §4(1): A50, A88 and A130 independently accept the exact A72 manuscript mathematically; indexed source MATCH. The complete exact v2 scope and external priority remain HOLD, so do not promote yet. A88's general-alphabet strengthening and A130's sharper theorem await independent review. §4(2): complete author-level candidate covering the actual source coupling and stronger dimension-/alphabet-size-free positive-order comparisons; A130 and A118 independently accept its pinned manuscript mathematically; clear full-version/priority. Indexed pages 10–11 and page 7 inspected 2026-12-14; direct full arXiv text unavailable. The sharp fair factor-two conjecture remains open. [Biased candidate record](../../results/records/li-biased-bernoulli-renyi-comparison.md) · [q-ary candidate record](../../results/records/li-biased-bernoulli-renyi-comparison-qary.md).
