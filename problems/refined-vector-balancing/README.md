@@ -42,3 +42,7 @@ The original question is posed for all (d\geq1); the authors state it is unresol
 ## Scope and status discipline
 
 This is a new target registration, not a complete solution or candidate proof. No original-problem solution count changes. Do not claim a counterexample from failure of the LP sufficient condition. Keep any computational search and failed approaches in `im-results/`; place only rigorously established partial theorems in `results/`.
+
+## Formalized arithmetic sublemma
+
+`sims/VectorBalancing66.lean` compiles with Lean 4.36.0-rc2 (core `Std`, no Mathlib imports). It proves that the number of odd entries in a length-(d) list has the same parity as the sum of its entries, and hence is at most (d-1) when the sum parity differs from (d). This is the exact parity-count step used in the orthogonal-type argument above. It does not formalize vector geometry or solve the unrestricted problem.
