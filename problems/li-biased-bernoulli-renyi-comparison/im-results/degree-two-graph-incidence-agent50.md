@@ -67,3 +67,17 @@ Thus any proof of (6) for the residual minimum-degree-at-least-three graph autom
 In the entropy problem's original notation, this theorem takes weights g_e=e_b−e_a in a free abelian vertex group, with multiplicity one for every edge. Its full integer relation lattice is the graph's cycle lattice. The corresponding primitive row-direction matroid is cographic, but **many 2-degenerate graphs have a primitive nonzero row class of size one**; for example, the diamond K4−e graph is a theta graph with a direct length-one path, and the previous cographic *size-at-least-two-class* theorem excludes that row pattern. The present theorem genuinely crosses the earlier singleton-class boundary.
 
 The result does not claim that every weighted sum with graphic or cographic primitive relation matroid has the same incidence representation: finite abelian torsion and arbitrary weight multiplicities require separate treatment. Nor does it settle general graphs with nonempty 3-core. Its proof is exact, self-contained algebra and induction, with optional regression; independent nonauthor review and external novelty assessment are outstanding. No complete-original-problem count is incremented.
+## 5. Sharpness: universal degree-three elimination is false
+
+The universal degree-two statement cannot simply be strengthened to a three-edge star for **arbitrary** input distributions Y. The following exact rational counterexample explains the obstruction and prevents an invalid claim about minimum-degree-three graphs.
+
+Take G=Z, the three new Bernoulli weights g_1=0,g_2=1,g_3=2, and an unnormalized positive input measure q with mass 1 at each of 0,1,2 and mass 1/100 at each of 100,200,...,700. Normalize q by its total mass to obtain Y. Thus Y has exactly R=10 support points and peak unnormalized mass sigma=1. Let
+  Z_3=(Y+g_1 U_1+g_2 U_2+g_3 U_3, U_1+U_2+U_3),
+with independent fair U_i. The t=0 and t=3 slices of Z_3 each have 10 support points; each of the t=1,2 slices has 26, because the three unit-mass atoms produce a five-point interval and each of the seven separated small atoms produces three disjoint points. Hence |supp Z_3|=72. Both middle slices have unnormalized maximum mass 3, at a common triple overlap of the three high atoms. The sharp ratio relative to Y is therefore
+  Phi(Z_3)/Phi(Y)
+   =72*3²/(4³*10*1²)
+   =648/640=81/80>1.
+All input normalization factors cancel; [the updated exact regression](../sims/degree_two_graph50.py) verifies the counterexample with Fraction rational arithmetic.
+
+This does **not** refute the main sharp entropy inequality for Z_3: Phi(Y) itself is only 10/(3+7/100)², so Phi(Z_3) may still be <1. It refutes the stronger monotonicity Phi(Z_3)<=Phi(Y) that made degree-two vertex removal automatic. Moreover this Y is an arbitrary artificially tailed distribution, not proven realizable as a graph-incidence remainder. Thus the counterexample identifies the limit of the **universal contraction mechanism**, while the 2-degenerate graph theorem and its 3-core reduction remain valid in full.
+
