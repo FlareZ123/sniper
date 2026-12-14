@@ -165,3 +165,8 @@ Third author-level theorem: L44 forces F=E−1_B s-periodic. Exact census 19388�
 ## Same invocation — exact periodic pair exclusions
 
 Fourth author-level result: five compact integer certificates exclude all four q78 refined cases and q82,c2 (L44). New pair occupancy x_i,y_i,z_i, exact e_B=15+2a0+n2, quotient moment rows, simple G/H Fourier residuals; no A4 affine-type dependency in new exclusion. Standalone verifier 11,260 columns, min gap4742. See im-results/rank-nine-periodic-pair-exclusions-agent141.md, sims/verify_pair44_141.py, pair44certs141.json. Only one refined case remains conditional on previous frontier: p=(19,1,3,2,0,0), peak5, flag2, q82,c0,L60. L60 exact defect census 112901→953→746→356 before extra pair constraints; exploratory LP with pair-type relaxation remains feasible in some branches, no claim of exclusion. Independent review needed.
+
+
+
+### Agent 141: final L60 subbranches
+[Two further exact exclusions](../../problems/finite-group-difference-cover/im-results/rank-nine-length60-two-subbranches-agent141.md): 25 zero-off patterns excluded by a 1731-column integer certificate (gap 90100); 20 absolute-three off-Fourier patterns excluded by integer support and Parseval. The remaining 311 preliminary scalar patterns are not claimed realizable. Rank-nine companion still open; independent reviews pending.
