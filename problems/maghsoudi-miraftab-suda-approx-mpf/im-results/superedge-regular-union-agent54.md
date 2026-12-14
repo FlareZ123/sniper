@@ -82,6 +82,27 @@ For d=4 and lambda=2, delta can only be 2, 3, or 4:
 
 Therefore no connected 4-regular factor union supports a one-error factorization. Together with the cubic result, this excludes all connected regular factor unions of degrees two, three, and four; the degree-two case is the sole C4 exception.
 
+## Corollary: no factorization when lambda >= d-2 for d >= 4
+
+The preceding results extend one more edge-connectivity level. The case d=4 was handled above. Let d>=5 and suppose lambda=d-2. The main inequality and endpoint bound restrict delta to d-2,d-1,d:
+
+- delta=d-2: for d=5, coarea gives 3*|alpha|>=13 while the endpoint bound gives |alpha|<=4, impossible. For d>=6, the bounds force |alpha|=d-1. Equality in the endpoint bound forces b_high=d-1 and b_low=1. Put S=N_B(high)=N_C(low), so |S|=d-1. The high endpoint has a unique C-neighbour x and the low endpoint a unique B-neighbour y; x!=y because P_low,high=0. For s outside the endpoints, symmetry gives
+  `P_{s,high}=B_{s,x}=P_{high,s}=sum_{w in S}C_{w,s}`
+  and
+  `P_{low,s}=C_{y,s}=P_{s,low}=sum_{w in S}B_{s,w}`.
+  Summing the first equality over s outside the endpoints yields
+  `b_x=sum_{w in S}(d-b_w-1)`.
+  Summing the second yields
+  `d-b_y=sum_{w in S}(b_w-1)`.
+  Adding gives `b_x-b_y=(d-1)(d-2)-d=d^2-4d+2>d`, impossible for B-degrees in [0,d].
+
+- delta=d-1: the bounds force |alpha|=d-1 and endpoint degrees (b_high,b_low)=(d-1,0) or (d,1). In the first case, S=N_B(high) has size d-1 and N_C(low)=S union {y}; the high endpoint has a unique C-neighbour x. Since the low endpoint has no B-edges, nonexceptional symmetry forces every s in S to have no B-neighbour outside {high}; hence b_s=1. Summing P_{s,high}=B_{s,x}=P_{high,s} over s outside the endpoints gives b_x=sum_{s in S}(d-b_s-1)=(d-1)(d-2)>d, contradiction.
+  In the second case, the high endpoint has no C-edges and the low endpoint has one B-neighbour y. Symmetry forces every s in S=N_C(low) to have no C-neighbour except low, so b_s=d-1. The equality P_{low,t}=C_{y,t}=P_{t,low} summed over t outside the endpoints gives d-b_y=(d-1)(d-2), impossible because b_y>=1 and hence d-b_y<=d-1.
+
+- delta=d: the endpoints have B-degrees d and 0. The coarea and endpoint bounds give |alpha|=d-1 or d. If |alpha|=d, the earlier endpoint-neighbourhood isolation forces H=K_{2,d}, contradicting d-regularity. If |alpha|=d-1, their neighbourhoods have a common (d-1)-set S and one distinct extra neighbour each, x and y. Nonexceptional symmetry rules out every edge inside S and every edge from S to vertices outside S and the four vertices high, low, x, y. Thus each s in S has at most four possible neighbours, contradicting d>=5.
+
+Therefore lambda=d-2 is impossible for every d>=5. Together with the lambda>=d-1 result and the d=4 analysis, **no connected regular factor union of degree d>=4 can have edge-connectivity at least d-2**. The only remaining connected regular-union regime is d>=5 and lambda<=d-3.
+
 ## Lean and scope
 
 The scalar implications from the coarea lower bound and endpoint upper bound, including saturation at lambda=d and endpoint degree saturation, are checked in [MaxEdgeUnion54.lean](../../../sims/MaxEdgeUnion54.lean) with Lean 4.36.0-rc2 under `--trust=0 -DwarningAsError=true`. The graph-theoretic coarea, maximum-principle, and neighbourhood-isolation arguments remain analytic, not end-to-end formalized.
