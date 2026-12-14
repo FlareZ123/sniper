@@ -42,24 +42,60 @@ Every genuine one-error representation induces a histogram obeying these conditi
 
 Encode each ordinary count in unary by nested bits [N_t>=j], for 1<=j<=q, where q is the number of unmarked vertices. The exact cardinality and linear sums use carry-save binary adders, whose output bit is XOR of the three inputs, carry is their majority; the recurrence (lower bits compared first) gives the >= threshold. Gate clauses are biconditional. Self-exclusion in the target sum omits the first unary bit when z=t, and each summand is the conjunction of its unary bit with compatibility. Only parity sums are truncated. Thus satisfying assignments of the original graph map to satisfying CNFs, with no numerical approximation.
 
-New author-level finite exclusion: for D=5 every one of the 578 profiles at n=14..25 is UNSAT in this relaxation (CaDiCaL 2.1.2). Together with n<=D^2, this improves the provisional bound to **n<=13 for D=5**. This is a computational result awaiting full local LRAT replay and independent review. At n=13 the first 40 of 152 profiles were also excluded; the remaining boundary is not asserted here. No restriction is imposed on the graph except the original one-error condition and stated deficit. At n>=14 minimum degree is >=8, so the profile generator's positive-degree hypotheses hold. In particular no claim is made for min-degree-one cases using these profiles.
+## Complete author-level D=5 classification
 
-| n | profiles | SHA256 digest of ordered CNF/LRAT pairs |
-|--:|--:|--|
-|14|111|cc15acf123438e30bc05f0c0926a0b481eb94970ebad5f780b6bbef71d84b48d|
-|15|67|526a2e388d32f92331faaaf2538e465d18d83ff4561d1b2a3b50572336024d59|
-|16|59|1112c063129f9e487074eace2cd0fd2df8a979e475fed2d6c837af85e8c4fcea|
-|17|86|befd8058819880a8fb66e2e330203cbe55a06813bcceb5226aee544e8585df57|
-|18|44|b111cbe725ad12554b7d9dab35408b7b7722bb07935b89e85decf8c0e4695605|
-|19|40|926a2e622fbfb39625546606941975c3a14fd284f32fab39be8ff62087e28d65|
-|20|39|5b87fb2a2c86d26df31b1df6ec2891440f11de7bc6c114277579e8cc32d89d8d|
-|21|45|1b7bdffbdfe10e3bb58dd094ee1328fd58fc2b7d238ba39a08d528be9d8cc024|
-|22|29|a658de486d7aff2cd52f58fc59c6489ff617a54909cb23beb2ea6e5a4c12231a|
-|23|17|4686a4d477384d20d0dd652a6d1ac201ed8daac66f5a4f27f28c379892c90223|
-|24|14|ca0777323210ce2d3c39aba8750d320bb147ef5b8636d81385a6884105e221c7|
-|25|27|595a64c60e5c0521ad386c99a237a96818dfcc28d1e8beae9795ee133a66fae1|
+**Theorem.** A positive-minimum-degree simple graph G with deficit D=5 has ordered matrix-product distance exactly one if and only if it is one of the fifteen seven-vertex graphs in the table below. In particular every such G has n=7, and all fifteen have odd edge count. This is a new bounded companion theorem, not an original-question count; independent review and complete higher-order certificate replay remain outstanding.
 
-Digest input is the concatenation in increasing zero-based profile index j of ASCII lines "j sha256(CNF) sha256(LRAT)\n". Indexing per order follows the compact generator. Solver versions or nondeterministic proof bytes may change LRAT digests; independent proof checking, not byte equality, is decisive.
+For n>=8 the minimum degree is >=2, and A13's analytic bound gives n<=25. All 1,551 scalar profiles in this range have been evaluated using the necessary histogram relaxation. Of these 1,544 are UNSAT. The only seven surviving profiles are n=8 indices 55,57,95,122,123 and n=9 indices 146,151. Each is UNSAT in the exact graph CNF. The seven exact CNFs and final n=7 exhaustive CNF were independently replayed together using Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true, PASS 8 certificates, 48,960 LRAT actions. The full higher-order histogram replay is still in progress at the time of this revision; all CNFs and LRAT certificates have been generated. No timeout or SAT model is silently counted as an exclusion.
+
+| n | profiles | histogram UNSAT | SHA256 digest of ordered UNSAT CNF/LRAT pairs |
+|--:|--:|--:|--|
+|8|181|176|a8241253ee39ea402e95e71eeefcf55efb72496dec88cc2552e7068d4e049797|
+|9|211|209|653918e80d700dab60cf81575fd8c6c2e941d7b5ccf19ff7540df5f33a0e2d22|
+|10|136|136|4ada3d57e58b1fd84e5c48db01e185bc3032b8f2fd4108100c61e9b31d67cf4b|
+|11|183|183|f43bc9b3ebd712dc684734fdbc9f6eba4509bcb01952520ca6da90b5e1e6b7fd|
+|12|110|110|ca6ab298c52fb8adec67a4c116a770d18947ec2e38364f82dc15cd0bb846ed18|
+|13|152|152|e4f72171037ecbddccf18812cf424473c5d4d4c6b9c2e1a2afd0e755355652c2|
+|14|111|111|cc15acf123438e30bc05f0c0926a0b481eb94970ebad5f780b6bbef71d84b48d|
+|15|67|67|526a2e388d32f92331faaaf2538e465d18d83ff4561d1b2a3b50572336024d59|
+|16|59|59|1112c063129f9e487074eace2cd0fd2df8a979e475fed2d6c837af85e8c4fcea|
+|17|86|86|befd8058819880a8fb66e2e330203cbe55a06813bcceb5226aee544e8585df57|
+|18|44|44|b111cbe725ad12554b7d9dab35408b7b7722bb07935b89e85decf8c0e4695605|
+|19|40|40|926a2e622fbfb39625546606941975c3a14fd284f32fab39be8ff62087e28d65|
+|20|39|39|5b87fb2a2c86d26df31b1df6ec2891440f11de7bc6c114277579e8cc32d89d8d|
+|21|45|45|1b7bdffbdfe10e3bb58dd094ee1328fd58fc2b7d238ba39a08d528be9d8cc024|
+|22|29|29|a658de486d7aff2cd52f58fc59c6489ff617a54909cb23beb2ea6e5a4c12231a|
+|23|17|17|4686a4d477384d20d0dd652a6d1ac201ed8daac66f5a4f27f28c379892c90223|
+|24|14|14|ca0777323210ce2d3c39aba8750d320bb147ef5b8636d81385a6884105e221c7|
+|25|27|27|595a64c60e5c0521ad386c99a237a96818dfcc28d1e8beae9795ee133a66fae1|
+
+Digest input is the concatenation in increasing zero-based profile index j, omitting SAT indices, of ASCII lines "j sha256(CNF) sha256(LRAT)\n". Indexing per order follows the compact generator. Solver versions or nondeterministic proof bytes may change LRAT digests; independent proof checking, not byte equality, is decisive.
+
+### Literal n=7 boundary
+
+Positive minimum degree and D=5 force n>=7. At n=7 we do NOT impose the scalar profiles, because the minimum degree is one and some endpoint factor degrees may vanish. Construct a fresh CNF for the literal ordered discrepancy: use unordered edge variables A,B,C, impose B and C disjoint, and encode each P_ij as the exact unary count of red-blue two-paths. By relabeling and transposition take p=P_01>q=P_10. All clean cells have zero or one witness matching A. At the exceptional pair impose q<=1, p>=1, q>=1 implies p>=2, q>=1 implies a=A_01=1, and (a=1 and q=0) implies p<=1. These conditions cover exactly the possibilities q=0,p>=1,a=0; q=0,p=1,a=1; q=1,p>=2,a=1. Each gives precisely one discrepant ordered entry. Require every target degree >=1 and at least one degree <=1. There are no other graph constraints.
+
+For each SAT assignment, directly recompute all 49 integer-product entries and verify exactly one error and minimum degree one. Form all 7! relabelings of the target edge mask, block every distinct relabeling with an explicit clause, and repeat. Canonical mask means the minimum integer mask over these relabelings, with bit i corresponding to the ith lexicographically ordered unordered pair from {0,...,6}. Distinct orbits cannot overlap. The fifteen rows below account for 21,735 distinct labeled targets; the final blocked CNF (25,124 clauses) is UNSAT, so no additional isomorphism class is possible. Its SHA256 is ab2e61dd78c13c29a14c31014a62a52d3c74408f4af71c3c610149db2d190626; LRAT SHA256 6cc8f47ec1aefdc5e832f639c77286676b22a2fb722c8ec1834316bd3a86a4f1. Final certificate independently replayed as above.
+
+| canonical mask | orbit size | edges |
+|--:|--:|--:|
+|124|105|5|
+|248|420|5|
+|502|1260|7|
+|1022|210|9|
+|2416|1260|5|
+|2922|2520|7|
+|2936|2520|7|
+|3962|420|9|
+|6840|2520|7|
+|39473|420|7|
+|39541|5040|9|
+|41982|630|11|
+|43884|2520|9|
+|48051|1260|11|
+|111614|630|13|
+
+All fifteen have explicit factor witnesses in the attached [machine-readable class data](../sims/mpf-d5-order7-classes-agent111.json.gz.b64), and every target edge count is odd. The alternating-square trace identity for exact products gives 2|E(A)|=tr((BC)^2) divisible by four; thus none can have distance zero. Their distances are exactly one. The supplementary fixed-target exact-factor SAT queries were also UNSAT, but parity alone suffices. There is no extrapolation to D>=6.
 
 ## Reproduction
 
@@ -69,6 +105,6 @@ The following three compressed base64 text blobs reproduce exact source files; d
 * [hist.py](../sims/mpf-hist-agent111.py.gz.b64) 61901bbb4f1c77ced7073e446c5e8ef027cc7dc8
 * [small.cpp](../sims/mpf-d4-small-agent111.cpp.gz.b64) dec78d12a62359071989d7a1b34ddd894f0e6e85
 
-Save compact.py and hist.py together in a fresh directory. Compile small.cpp with g++ -O3 -std=c++17 and run it without arguments. Run python3 compact.py /path/to/cadical OUT4 4 7 8 9 10 11 12 13 14 15 16 --proof --jobs 5; run python3 hist.py /path/to/cadical OUT5 5 14 15 16 17 18 19 20 21 22 23 24 25 --proof --jobs 5. Increase --timeout or use --start and --limit to partition work. Every case must return UNSAT, not timeout. Use the already pinned [MPFD4Replay134.lean](../sims/MPFD4Replay134.lean) (b6325761a151fbdf647f98705a0c38c3d6223a50) with Lean 4.36.0-rc2: pass the generated file stems without .cnf or .lrat to lean --trust=0 -DwarningAsError=true --run MPFD4Replay134.lean, in modest batches. A PASS must cover every stem. Source code is not a full kernel formalization of the combinatorial reductions. The new histogram LRAT replay is partial as of this checkpoint (45 independently checked stems, no failures). Full replay and sharper D=5 boundary remain in progress.
+Save compact.py and hist.py together in a fresh directory. Compile small.cpp with g++ -O3 -std=c++17 and run it without arguments. Run python3 compact.py /path/to/cadical OUT4 4 7 8 9 10 11 12 13 14 15 16 --proof --jobs 5; run python3 hist.py /path/to/cadical OUT5 5 14 15 16 17 18 19 20 21 22 23 24 25 --proof --jobs 5. Increase --timeout or use --start and --limit to partition work. Except for the seven explicitly listed histogram survivors, every exclusion query must return UNSAT, not timeout. Use the already pinned [MPFD4Replay134.lean](../sims/MPFD4Replay134.lean) (b6325761a151fbdf647f98705a0c38c3d6223a50) with Lean 4.36.0-rc2: pass the generated file stems without .cnf or .lrat to lean --trust=0 -DwarningAsError=true --run MPFD4Replay134.lean, in modest batches. A PASS must cover every stem. Source code is not a full kernel formalization of the combinatorial reductions. Decode [boundary7.py](../sims/mpf-d5-boundary7-agent111.py.gz.b64) (blob 3815703cfde7e2a56f62b2b7738688d8cb427644) beside compact.py, then run python3 boundary7.py /path/to/cadical OUT7. The witness data (blob 6628e2a5f6f1a7eb057d21e3196123d9a5ce6465) gives all fifteen classes. Independently validate the explicit witnesses and all orbit blocks in the final CNF, then replay the final LRAT certificate. The exact seven residual and final boundary certificates have passed replay. Full replay of the 1,544 histogram UNSAT certificates and independent review remain outstanding.
 
 The reusable mathematical gain is that the necessary constraints depend on degree-type counts and potential paths, not individual factor edges: substantial large-order pruning can precede exact SAT and may generalize to other deficits.
