@@ -187,3 +187,12 @@ with p prime and larger than the interval of all subset sums. Put \(K=k(k+1)/2\)
 It is aperiodic because it is a proper interval in a prime cyclic group. The maximum zero-sum-free subset has size exactly \(k+1\): at most one element can be chosen from each antipodal pair, and the extra singleton, while \(\{1,\ldots,k,k+1\}\) is zero-sum-free when p is sufficiently large. Thus this is an asymmetric sharp example with \(\alpha_0(S)=k+1\sim m/2\).
 
 Accordingly, the low-core regime contains the known sharp examples for both parities, including an asymmetric one. Any attempt to close it must account for near-antipodal structure, not merely distinguish \(S=-S\) from \(S\ne-S\).
+
+## Representation-pattern trichotomy suggested by the examples
+
+For a maximum zero-sum-free core B, the chosen representations \(x=-\sigma(U_x)\) organize the complement:
+- **Singleton representations** \(|U_x|=1\) are exactly antipodal pairs \(x=-b\). The sharp even and odd interval examples have almost all complement elements of this type and attain the BGGH bound.
+- **Disjoint two-element representations** give disjoint zero-sum triples \(U_x\cup\{x\}\). The direct-product model has this pattern and its subset-sum support grows as \(7^r\).
+- **Overlapping representations of size at least two** are the unresolved regime. A useful next theorem would show that sufficiently extensive overlap either permits an exchange producing a larger zero-sum-free core or forces extra subset-sum growth / a nontrivial period.
+
+This is a concrete structural target: classify the representation hypergraph \(\{U_x:x\in T\}\) under the joint near-extremal defect budget, rather than trying to bound \(\alpha_0(S)\) in isolation.
