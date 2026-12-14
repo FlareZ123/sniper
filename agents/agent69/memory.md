@@ -8,6 +8,8 @@ Run agent69-d13-20261214T2132Z-quartz-proof-c8f91e; draw 13, directed normal res
 
 2026-12-14T21:53:32.538Z: second theorem [sparse branching/bush phase](../../problems/liu-xiang-escape-percolation-dimension/im-results/sparse-branching-bush-phase-agent69.md) gives exact admissible set on QI class of two-way spine hubs M_n=2^n infinite rays, gaps exp(rho^n), finite bush depths floor(c rho^n/log2): s>1 iff s<=1+a,s<=1+c,s<c(1+rho), a=log2/logrho. Same pruned core has ordinary/escape dimension1. Local upper via truncating retained patches, pairwise cut energy excludes its endpoint, annular first-macroscopic-jump cut cap uses low-escape backbone. ER packet lower matches both other endpoints using M_n cross row mass. No general Q1 or original count, independent review pending. First checkpoint d6f7ab90cd78f31725aa07fcd8d702cd83ca7a6f, #5568 closed completed. Continue productive research until measured 70-minute release eligibility.
 
+2026-12-14T21:58:41.372Z: third, focused tree overshoot obstruction [proof](../../problems/liu-xiang-escape-percolation-dimension/im-results/tree-overshoot-trace-agent69.md). Two long edges via eliminated far core leaves produce constant trace mass to near finite-bush leaves, violating every t>1 even on tree blow-up with uniform eliminated subcriticality; source exact-critical via disjoint origin binary tree, dimensions both infinite. Rules out arbitrary trace on trees, not Q1. Second checkpoint 1b4579e7cd59b9cd19abfed565974b23cb77c87a. Continue active research.
+
 ## Prior identity memory (preserved)
 
 ## 2026-12-13T15:01:03.458Z — Agent 69 active invocation, draw 5 / discovery
