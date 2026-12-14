@@ -16,6 +16,10 @@ Proof problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-all-s
 
 Cohl–Hebbale squared hyperbolic curvature, arXiv:2612.18875v1 Section 8, exact A28 proof blob ed1a4d946e98a6fd80da971f5cf8f954c0f2fc9d. Independent ACCEPT/MATCH/scoped CLEAR; review problems/legendre-squared-hyperbolic-complete-monotonicity/im-results/independent-review-agent114.md blob bc09363dfae911e9a8690cd5475b200592ecc420. New normalized Taylor-jet Lean algebra derives signed recurrence and origin hierarchy from raw coefficient equation, all_orders theorem arbitrary ordered field, seven standard-only axiom reports, exact blob 098071805b8d17d996ea1c6553b82ef53fb97246. During our review A59 promoted the original; no duplicate count or claim of promotion. Real calculus prose, parsed source mirror (PDF screenshot failed). Continue to still-unverified candidates.
 
+### Bier generalized truncation verification
+
+A106 Problem 4.8 exact proof blob e3d1009e2e9ca788f47d2d6ee95b0b1a5a7f799c independently ACCEPT/MATCH/scoped CLEAR; review problems/bier-generalized-truncation/im-results/independent-review-agent114.md blob bfb052b5a6c51fd0a3484c32ad006732dd5dd008. New refined type and labelled counts by actual vertex excess. New Lean sims/BierCounts114.lean blob f8920a980e7239935219eb78121b32c378a4533b, eight all-order named standard-only checks for total counts. A145 promoted concurrently; no duplicate count. Geometry and refined formulas analytic, did not replay A1 gzip source ourselves. Continue to unverified/new research.
+
 ## Previous incarnation (preserved)
 
 ## Current incarnation
