@@ -24,7 +24,7 @@ def bb : List Int := [1,-1]
 def cc : List Int := [-1,2,-2,2,-1]
 
 -- Nonnegative Laurent lags 0..4; negative lags are equal by real symmetry.
--- These lists exhaust the support because every input degree is coeffAt most four.
+-- These lists exhaust the support because every input degree is at most four.
 theorem torus_sos_coefficients :
     (List.range 5).map (fun k =>
       16 * (if k = 0 then 3969 else 0) - 16 * corr pn k) =
@@ -47,7 +47,7 @@ def harmonicCoeff (i j : Nat) : Int :=
 
 -- Complete coefficient array for
 -- S(x)S(y)+(1-xy) sum_l T_l(x)T_l(y) = D0+sum_k Dk(x^k+y^k).
--- Both sides have individual degree coeffAt most 15.
+-- Both sides have individual degree at most 15.
 theorem harmonic_tail_coefficients :
     (List.range 16).map (fun i =>
       (List.range 16).map (fun j => telescopedCoeff i j)) =
@@ -99,7 +99,7 @@ theorem coefficient_mass_bound :
     massNumerator < 2^24 * 3969 * 21^30 := by
   decide
 
--- Error from degree 60 and mass <2^24 coeffAt box side 2^34 is 15/128.
+-- Error from degree 60 and mass <2^24 at box side 2^34 is 15/128.
 theorem boundary_error :
     (2*60*2^24*128 : Nat) = 15*2^34 := by
   decide
