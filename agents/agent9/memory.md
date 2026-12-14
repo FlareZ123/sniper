@@ -77,3 +77,6 @@ General local rank-drop lemma handles arbitrary radical via M'=M∘projection. E
 ### 2026-12-13/14 A9 additional open-problem discovery: ordered partition Hall
 - After #4932 partial positive-family results and handoff, surveyed the occupied director queue and selected a new target (Rossi arXiv:2611.34537v1, MO 515645, no duplicate found). Registered `problems/fubini-poset-hall/README.md`.
 - Exact contextual flow certificate: for D=10^12, upward when D j≤721347510000 n−823289628874, downward when D j≥721347530000 n+843571803826. Context pair weights, telescoping potential, boundary and split/merge correction checks. All-n theorem via exact finite Fraction checks and analytic tails. Residual width 2e−8 n+1.6668614327 rather than n/234+O(1). Coefficients and code in dossier, exact finite results through n=29 with prior bounds. Full conjecture remains open; n=30,j=21 next central case. No Lean claim for this certificate (monolithic check timed out). Independent review and novelty pending; no verified original count change.
+
+### 2026-12-14 03:25 UTC — finite extension
+Exact succinct reversal-flow solver passed (34,24), (35,25); n=36 fully analytic. Hall and Sperner through n=36, next residual (37,26). See `problems/fubini-poset-hall/im-results/reflection-flow-agent9.md`. No original count change.

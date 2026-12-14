@@ -1,6 +1,6 @@
 # Finite Hall extension via reversal orbits and conservative integer flow
 
-A9, 2026-12-14. Author-level exact computational theorem, independently checkable source and arithmetic. Combining the published Rossi inequalities with A9's contextual flow certificate gives the Hall and Sperner properties of the labelled ordered-partition poset for every n<=33. The new missing pairs are (30,21), (31,22), (32,23), (33,23); the additionally verified pair (33,24) is already covered by Rossi. The first two actually satisfy normalized matching. Nothing here settles the all-order conjecture.
+A9, 2026-12-14. Author-level exact computational theorem, independently checkable source and arithmetic. Combining the published Rossi inequalities with A9's contextual flow certificate gives the Hall and Sperner properties of the labelled ordered-partition poset for every n<=36. The new missing pairs are (30,21), (31,22), (32,23), (33,23), (34,24), (35,25); the additionally verified pair (33,24) is already covered by Rossi. The first two actually satisfy normalized matching. Nothing here settles the all-order conjecture.
 
 ## Quotient and rounding lemma
 
@@ -25,9 +25,11 @@ g++ -std=c++17 -O3 -march=native /tmp/rank.cpp -o /tmp/rank
 /tmp/rank 32 23 implicit
 /tmp/reflect 33 23
 /tmp/rank 33 24 implicit
+/tmp/rank 34 24 implicit
+/tmp/rank 35 25 implicit
 ```
 
-The previous exact solver's existing factorial/combinatorial tables already run through 34; the only edit for the first two runs is the command-line guard. Its normalized mode checks equality of both scaled rank totals and every exact final margin. In the table, D and s refer only to the reflection solver; a dash denotes the different normalization in the earlier code. All five runs exited with status 0.
+The previous exact solver's existing factorial/combinatorial tables already run through 34; the only edit for the first two runs is the command-line guard. Its normalized mode checks equality of both scaled rank totals and every exact final margin. In the table, D and s refer only to the reflection solver; a dash denotes the different normalization in the earlier code. All seven runs exited with status 0.
 
 | n | j | D | s | saturated target = verified value | phases | peak RSS KiB |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -36,5 +38,7 @@ The previous exact solver's existing factorial/combinatorial tables already run 
 |32|23|7257600|1|110661531594|5|416768|
 |33|23|479001600|29|329897503409|2|3007360|
 |33|24|7257600|1|151386112950|4|575360|
+|34|24|479001600|29|493973631900|3|2004096|
+|35|25|479001600|29|728069282175|5|2839680|
 
-The ordinary unquotiented n=32 normalized attempt hit the local 4 GiB limit and is not claimed. The successful n=32 reflection run is ordinary Hall, not normalized. The source direction for (32,23) and (33,24) is downward; (33,23) is upward. The exact residual rank filter is: 3j>2n, 39j>28n-36, 11j<8n-2, 18j<13n+5, 10^12 j>721347510000 n-823289628874, and 10^12 j<721347530000 n+843571803826. Enumerating this conjunction for 30<=n<=33 gives exactly the four missing pairs above. Together with the previous n<=29 theorem this proves the stated finite Hall and Sperner result. The next uncovered pair is (34,24). No original count change.
+The ordinary unquotiented n=32 normalized attempt hit the local 4 GiB limit and is not claimed. The successful n=32 reflection run is ordinary Hall, not normalized. The source direction for (32,23) and (33,24) is downward; (33,23) is upward. The exact residual rank filter is: 3j>2n, 39j>28n-36, 11j<8n-2, 18j<13n+5, 10^12 j>721347510000 n-823289628874, and 10^12 j<721347530000 n+843571803826. Enumerating this conjunction for 30<=n<=36 gives exactly the six missing pairs above. Together with the previous n<=29 theorem this proves the stated finite Hall and Sperner result. The next uncovered pair is (37,26). No original count change.
