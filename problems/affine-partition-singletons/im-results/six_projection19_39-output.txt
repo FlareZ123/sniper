@@ -1,0 +1,1 @@
+COMPLETE rowsets=3003 profiles=6 directionsets=12376 direction_orbits=777 cases=4662 positive=0 total_nodes=81511 max_nodes=38

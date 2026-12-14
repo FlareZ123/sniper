@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "field": 17,
+  "normalized_row_cases": 7280,
+  "row_weight_histogram": {
+    "17": 220,
+    "34": 3420,
+    "51": 3420,
+    "68": 220
+  },
+  "admissible_row_cases": 220,
+  "weighted_affine_row_orbits": 16,
+  "local_censuses": [
+    {
+      "q": 0,
+      "half_assignments": 78660,
+      "moment_matches": 1003,
+      "good_direction_histogram": {
+        "1": 590,
+        "2": 268,
+        "3": 68,
+        "4": 44,
+        "5": 25,
+        "6": 8
+      },
+      "local_survivors": 77,
+      "four_direction_choices": 224,
+      "quartic_pair_types": 47
+    },
+    {
+      "q": 4,
+      "half_assignments": 1717428,
+      "moment_matches": 50240,
+      "good_direction_histogram": {
+        "1": 30834,
+        "2": 15784,
+        "3": 2648,
+        "4": 716,
+        "5": 102,
+        "6": 88,
+        "8": 60,
+        "12": 8
+      },
+      "local_survivors": 974,
+      "four_direction_choices": 3332,
+      "quartic_pair_types": 393
+    },
+    {
+      "q": 13,
+      "half_assignments": 1717428,
+      "moment_matches": 51598,
+      "good_direction_histogram": {
+        "1": 31296,
+        "2": 16312,
+        "3": 2920,
+        "4": 884,
+        "5": 94,
+        "6": 32,
+        "7": 16,
+        "8": 44
+      },
+      "local_survivors": 1070,
+      "four_direction_choices": 2100,
+      "quartic_pair_types": 366
+    },
+    {
+      "q": 16,
+      "half_assignments": 1717428,
+      "moment_matches": 50962,
+      "good_direction_histogram": {
+        "1": 32392,
+        "2": 15436,
+        "3": 2190,
+        "4": 760,
+        "5": 32,
+        "6": 116,
+        "7": 20,
+        "8": 16
+      },
+      "local_survivors": 944,
+      "four_direction_choices": 1948,
+      "quartic_pair_types": 325
+    }
+  ],
+  "successive_intersection_sizes": [
+    9,
+    4,
+    2
+  ],
+  "surviving_types": [
+    {
+      "invariant": [
+        4,
+        1,
+        2,
+        10,
+        0,
+        0,
+        4,
+        1,
+        8,
+        0
+      ],
+      "by_q": {
+        "0": {
+          "variants": 4,
+          "rows": [
+            1
+          ]
+        },
+        "4": {
+          "variants": 4,
+          "rows": [
+            15
+          ]
+        },
+        "13": {
+          "variants": 8,
+          "rows": [
+            2,
+            14
+          ]
+        },
+        "16": {
+          "variants": 4,
+          "rows": [
+            15
+          ]
+        }
+      }
+    },
+    {
+      "invariant": [
+        4,
+        1,
+        2,
+        10,
+        0,
+        0,
+        8,
+        0,
+        11,
+        0
+      ],
+      "by_q": {
+        "0": {
+          "variants": 4,
+          "rows": [
+            1
+          ]
+        },
+        "4": {
+          "variants": 4,
+          "rows": [
+            16
+          ]
+        },
+        "13": {
+          "variants": 4,
+          "rows": [
+            2
+          ]
+        },
+        "16": {
+          "variants": 4,
+          "rows": [
+            15
+          ]
+        }
+      }
+    }
+  ],
+  "decision_sha256": "1e760faf7ea2ff48653e203c73ba910521d53f221ffc0071598be8582b5ebbb0"
+}

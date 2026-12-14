@@ -1,0 +1,3 @@
+TYPE eps=0 cases=21942 positive=0
+TYPE eps=1 cases=350064 positive=0
+COMPLETE rowsets=30030 profiles=18 directionsets=19448 direction_orbits=1219 cases=372006 positive=0 total_nodes=4256837 max_nodes=22
