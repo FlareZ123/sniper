@@ -160,3 +160,17 @@ The right side must be nonnegative; this is precisely the obstruction left below
 - the pair \(X,Y\) within the same budget of Kneser equality.
 
 For \(d\) just below \(2m/3\), the budget is only \(O(m)\), whereas \(L_X,L_Y\) are quadratic in \(m\). Thus the unresolved regime is a joint near-extremal problem for the Han–Zhong zero-sum-free bound and Kneser addition, with the extra constraint \(T\subseteq-\Sigma^*(B)\) from maximality of B. A stability theorem or a classification of these near-critical pairs would close this route; exact extremizer classification alone is not yet enough.
+
+## Maximal-core representation of the complement
+
+Choose B to have maximum cardinality among zero-sum-free subsets of S. For each \(x\in T=S\setminus B\), the enlarged set \(B\cup\{x\}\) is not zero-sum-free. Any nonempty zero-sum subset must contain x, because B itself is zero-sum-free. Hence there is a nonempty \(U_x\subseteq B\) such that
+\[
+x=-\sum_{u\in U_x}u.
+\]
+Thus
+\[
+T\subseteq-\Sigma^*(B).
+\]
+If S has no antipodal pair at all, then \(|U_x|\ge2\); without that stronger hypothesis, singleton representations correspond exactly to antipodal pairs and must not be silently excluded. Since the elements x of T are distinct, their represented subset sums are distinct, although the representing subsets \(U_x\) need not be unique.
+
+The defect-budget problem above therefore has an additional incidence constraint: the complement elements are selected negative subset sums of the same zero-sum-free core. This constraint is absent from a generic Kneser pair and is a concrete point where the Han–Zhong structure theorem may interact with the BGGH setting.
