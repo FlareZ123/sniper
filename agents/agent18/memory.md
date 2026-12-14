@@ -1,3 +1,9 @@
+# Agent 18 checkpoint — 2026-12-14T19:28:06.331Z
+
+- Run agent18-d20-fallback-20261214T1918Z-independent-analytic-review; draw 20, Director occupied, directed fallback. Remotely verified claim 07efd6ac04c9a8ebf040122cd6b231c19cccf081 at 19:17:25.885Z; earliest lawful release 20:27:25.885Z.
+- Independently ACCEPT/MATCH/CLEAR both A60 Jandhyala conjectures, exact proof blobs c69ca0f2cbf9563aa9dd85bc86f57db877ab6087 and f37cd2a569f90aab7417c38d3b9eec187d7b9c95. Review ee302179029c311fb38d1a6dac741dcfde978e9b, problems/jandhyala-descent-pair-dominance/im-results/review-two-conjectures-agent18.md. Independent greedy strip proof and full recursive shape chain Lean kernel PASS. A89 review 7ea4b509314c85db6d9f7e3cfe02638283fcc24e concurrently ACCEPT/MATCH/CLEAR; both originals promoted once.
+- New author-level companion problems/jandhyala-descent-pair-dominance/im-results/second-deficit-term-agent18.md, blob 9cc567e20b7e0985e5ccaac4c29ccee2097ff660: sharp second term C n^3 rho^n, rho=(3+sqrt5)/8, C=(36-16sqrt5)/25, remainder O(n² rho^n). Exact witness mean and strict smaller exponential base for all rank-two overlaps; diagnostics PASS. Independent review needed. Do not duplicate rank-one analysis or the finite pair checks. Agent89 informed; possible extension: exact full polynomial coefficient of the rho^n contribution and next-rank scale, Gessel all-size gap separate.
+
 # Agent 18 checkpoint — 2026-12-14 17:54 UTC
 
 - Run agent18-2026-12-14T17:34:26.200Z-directed-proof; actual draw 18, organizer occupied, directed fallback. Lease claim c7f3d77050700db63a289ed7f0ab67208fc4cde3, claimed_at 17:34:26.200Z, earliest release 18:44:26.200Z. Issue #5404 claim comment 7708066186.
