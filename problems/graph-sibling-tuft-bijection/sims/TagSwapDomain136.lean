@@ -1,0 +1,97 @@
+universe u
+
+inductive Tag where
+  | none
+  | s (k : Nat)
+  | t (k : Nat)
+  deriving DecidableEq, Repr
+
+namespace Tag
+
+def swap : Tag → Tag
+  | .none => .none
+  | .s k => .t k
+  | .t k => .s k
+
+theorem swap_involutive (a : Tag) : swap (swap a) = a := by
+  cases a <;> rfl
+
+def isS : Tag → Prop
+  | .s _ => True
+  | _ => False
+
+def isT : Tag → Prop
+  | .t _ => True
+  | _ => False
+
+theorem swap_none (a : Tag) : swap a = .none ↔ a = .none := by
+  cases a <;> simp [swap]
+
+theorem swap_isS (a : Tag) : isS (swap a) ↔ isT a := by
+  cases a <;> simp [swap, isS, isT]
+
+theorem swap_isT (a : Tag) : isT (swap a) ↔ isS a := by
+  cases a <;> simp [swap, isS, isT]
+
+theorem swap_one_exclusions (a : Tag) :
+    (swap a ≠ .s 1 ∧ swap a ≠ .t 1) ↔ (a ≠ .s 1 ∧ a ≠ .t 1) := by
+  cases a <;> simp [swap]
+
+end Tag
+
+structure Decoration (V : Type u) where
+  tag : V → Tag
+  sibling : V → V → Prop
+  leaf : V → Prop
+  parent : V → V
+  isolated : V → Prop
+
+namespace Decoration
+
+def Swapped {V : Type u} (d : Decoration V) : Decoration V :=
+  { d with tag := fun v => Tag.swap (d.tag v) }
+
+def Valid {V : Type u} (d : Decoration V) : Prop :=
+  (∀ v, d.isolated v → d.tag v ≠ .s 1 ∧ d.tag v ≠ .t 1) ∧
+  (∀ u v, d.sibling u v → Tag.isT (d.tag u) ∨ Tag.isT (d.tag v)) ∧
+  (∀ v, d.leaf v → d.tag v = .none → Tag.isS (d.tag (d.parent v)))
+
+/--
+For a decoration already satisfying Proposition 32, swapping all S/T tags
+preserves validity exactly when no leaf is untagged and every sibling pair
+contains an S-tagged vertex. The original validity supplies the T-tag side.
+-/
+theorem swap_valid_iff {V : Type u} (d : Decoration V) (h : Valid d) :
+    Valid (Swapped d) ↔
+      (∀ v, d.leaf v → d.tag v ≠ .none) ∧
+      (∀ u v, d.sibling u v → Tag.isS (d.tag u) ∨ Tag.isS (d.tag v)) := by
+  constructor
+  · intro hs
+    constructor
+    · intro v hv
+      intro hnone
+      have hnone' : (Swapped d).tag v = .none := by
+        simpa [Swapped, Tag.swap_none] using hnone
+      have hS : Tag.isS (d.tag (d.parent v)) := h.2.2 v hv hnone
+      have hT : Tag.isT (d.tag (d.parent v)) :=
+        (Tag.swap_isS _).mp (hs.2.2 v hv hnone')
+      cases htag : d.tag (d.parent v) <;> simp_all [Tag.isS, Tag.isT]
+    · intro u v huv
+      have hpair := hs.2.1 u v huv
+      rcases hpair with hu | hv
+      · exact Or.inl ((Tag.swap_isT _).mp hu)
+      · exact Or.inr ((Tag.swap_isT _).mp hv)
+  · intro hconditions
+    refine ⟨?_, ?_, ?_⟩
+    · intro v hv
+      exact (Tag.swap_one_exclusions (d.tag v)).mpr (h.1 v hv)
+    · intro u v huv
+      rcases hconditions.2 u v huv with hu | hv
+      · exact Or.inl ((Tag.swap_isT _).mpr hu)
+      · exact Or.inr ((Tag.swap_isT _).mpr hv)
+    · intro v hv hnone
+      have hnone' : d.tag v = .none := by
+        simpa [Swapped, Tag.swap_none] using hnone
+      exact False.elim (hconditions.1 v hv hnone')
+
+end Decoration
