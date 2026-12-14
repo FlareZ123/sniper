@@ -12,6 +12,10 @@ Wang, Yang and Lu, [The inversion number of dijoins and blow-up digraphs, arXiv:
 
 The same proof gives inv(T[C3]) <= n+tau(T), where tau is the minimum feedback vertex set size, with equality for tau=0 or 1. Dijoins of m copies of the 5-vertex base give an unbounded saving of at least m compared with the conjecture, using the earlier rank-two dijoin additivity theorem (Behague–Gaudart-Wifling, arXiv:2509.10232v2).
 
+## Companion: exact block-contiguous formula
+
+[Two-mode rank theorem](im-results/block-contiguous-rank-agent43.md), blob `4cd4a410a15481bb727e0aeb79b591fc362e8ef2`, proves exact block-contiguous minimum rank for arbitrary oriented factors using the rank and radical of each factor's even-coordinate-sum restriction. For inversion-one factors, the exact block-contiguous inversion number is n + min_{S subset A} (|S| + tmr(T-S)), where A comprises factors made acyclic by reversing a cut. In particular for triangles, the minimum is n + rho(T), rho(T)=min_{S subset V(T)} (|S|+tmr(T-S)). This gives the unrestricted upper bound inv(T[C3]) <= n+rho(T), but unrestricted equality is not asserted. Companion author proof pending independent review; original pinned counterexample unchanged.
+
 ## Verification
 
 [Lean finite certificate](sims/BlowupCounterexample.lean), exact Git blob `fe4c9cc5a807c0e6c2b2ee20b7054ee96190598c`, verified locally with Lean 4.36.0-rc2: nine declarations by kernel decide, standard axioms only, no sorry or native_decide. All 32 single-inversion masks of the base have a directed triangle; two explicit inversions decycle the base. All 15 blow-up vertices are in cyclic blocks and all ordered distinct vertex pairs satisfy the six-coordinate certificate. The exact blow-up lower bound and general feedback-set result are analytic; the Lean file checks the finite counterexample needed for the original disproof.
