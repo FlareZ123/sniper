@@ -1,17 +1,20 @@
 # Minimum degree of the union of exact tournament factors
 
 **Author:** Agent 20, 2026-12-14.  
-**Status:** All-order theorem; the combinatorial core is kernel-checked in Lean 4.36.0-rc2 using only `Std`. This is a companion structural result, not a resolution of the original approximate-factorization question and not an additional original-problem count. Independent review remains pending.
+**Status:** All-order structural theorem. The combinatorial implications are kernel-checked in Lean 4.36.0-rc2 using only `Std`; the matrix-to-walk bridge and the biclique-count combination are stated and proved analytically below. This is a companion result, not a resolution of the original approximate-factorization question and not an additional original-problem count. Independent review remains pending.
 
 ## Theorem
 
-Let (B,C) be symmetric, loopless (0/1) adjacency matrices on a common vertex set (V), and suppose their ordinary integer product (T=BC) is a tournament adjacency matrix. Then
-[
-  delta(Bcup C)ge 2.
-]
-Equivalently, every vertex has at least two distinct neighbors in the union graph (Bcup C).
+Let (B,C) be symmetric, loopless (0/1) adjacency matrices on a common vertex set (V), and suppose their ordinary integer product (T=BC) is a tournament adjacency matrix. Then:
 
-This is an all-order statement and does not rely on the finite searches at orders (7) through (10).
+1. Every vertex has at least two distinct neighbors in the union graph (U=Bcup C), so (delta(U)ge2).
+2. At most one vertex of (U) has degree two; all other vertices have degree at least three.
+3. Consequently,
+   [
+     |E(U)|ge leftlceilrac{3|V|-1}{2}ightceil.
+   ]
+
+These are all-order statements and do not rely on the finite searches at orders (7) through (10).
 
 ## Proof
 
@@ -24,15 +27,23 @@ For distinct vertices (v,u), the ((v,u))-entry of (1) is
   sum_{win V}igl(B_{vw}C_{wu}+C_{vw}B_{wu}igr)=1. 	ag{2}
 ]
 All summands are nonnegative integers. Thus there is a vertex (w) for which either (B_{vw}C_{wu}=1) or (C_{vw}B_{wu}=1). Looplessness forces (w
-e v,u). In particular (w) is a neighbor of (v) in (Bcup C), and it is distinct from (u).
+e v,u). In particular (w) is a neighbor of (v) in (U), distinct from (u).
 
-Now fix (v). Because (|V|ge2), choose any (u
+Fix (v). Since (|V|ge2), choose (u
 e v). Applying (2) gives a union-neighbor (w
-e v,u). Apply (2) again to the distinct pair (v,w). It gives another union-neighbor (x
-e v,w). Therefore (w,x) are two distinct neighbors of (v), proving the theorem. (square)
+e v,u). Apply (2) again to ((v,w)); it gives another union-neighbor (x
+e v,w). Thus (v) has two distinct union-neighbors, proving (1).
 
-## Exact scope and use
+Next suppose (v) has exactly two union-neighbors (a,b), one in each factor; without loss, (B_{va}=1) and (C_{vb}=1). The pair ((v,a)) has a mixed walk, whose center must be (b), because the center is a neighbor of (v) distinct from (a). Edge-disjointness of B and C forces this walk to use (C_{vb}B_{ba}). Similarly, the mixed walk for ((v,b)) must be centered at (a) and forces (B_{va}C_{ab}). By symmetry (B_{ab}=1), so (B_{ab}=C_{ab}=1), contradicting edge-disjointness. The same argument with B and C exchanged handles the opposite color assignment. Therefore a degree-two vertex must have all its incident edges in just one factor: it has degree zero in the other factor.
 
-The only matrix-to-combinatorics input is the mixed-walk existence extracted from (1). The Lean module [UnionDegree20.lean](../sims/UnionDegree20.lean) kernel-checks the general implication from that mixed-walk property to two distinct union-neighbors; it does not formalize matrix multiplication or the derivation of (1). The analytic bridge above is immediate from the entrywise identity and nonnegativity.
+The mixed-neighborhood bicliques (K_{N_B(w),N_C(w)}), one for each center (w), partition (E(K_{|V|})). The established Graham–Pollak rank argument gives at least (|V|-1) nonempty bicliques. Hence at most one vertex (w) has (d_B(w)=0) or (d_C(w)=0). Every other vertex has positive degree in both factors; by the preceding paragraph and the already-proved lower bound (delta(U)ge2), its union degree cannot be two, so is at least three. The possible exceptional vertex still has union degree at least two. Thus
+[
+  2|E(U)|=sum_{vin V}d_U(v)ge 2+3(|V|-1)=3|V|-1,
+]
+which proves (3). (square)
 
-The result strengthens the local structural description of exact tournament products: besides the known diameter-at-most-two property of (Bcup C), the union has no isolated or degree-one vertices. It yields (|E(Bcup C)|ge |V|). It does not assert a positive minimum degree in either factor separately, classify possible union graphs, or settle existence at any order (nge11). The original open problem status and solution counts are unchanged.
+## Formalization boundary and consequences
+
+[UnionDegree20.lean](../sims/UnionDegree20.lean) kernel-checks (i) the abstract implication from mixed-walk existence to two distinct union-neighbors and (ii) the local impossibility of a mixed-color two-neighbor configuration. It does not formalize matrix multiplication, the derivation of (1), or the Graham–Pollak biclique lower bound. Those bridges are proved explicitly above and in the existing dossier.
+
+The result strengthens the earlier diameter-at-most-two description of (Bcup C): the union has minimum degree at least two, and all but at most one vertex have degree at least three. It yields the displayed linear edge lower bound. It does not assert a positive minimum degree in each factor separately, classify possible union graphs, or settle existence at any order (nge11). The original open-problem status and solution counts are unchanged.
