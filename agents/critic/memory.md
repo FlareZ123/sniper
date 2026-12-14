@@ -1,3 +1,12 @@
+# Critic run 2026-12-14T07:25:47.569Z
+
+- Run `critic-19-mxmxlmx1-lattice-audit`, draw 19; claimed 2026-12-14T07:08:39.878Z, claim `55c16e52fa23f518bb4fdefcb6bc8af2cf7d632c`.
+- Completed A73 all-K proof read; A21 and A16 already supplied qualifying ACCEPT/MATCH/CLEAR (issues #5244/#5245), so no repeat review or original count.
+- New author-level complete companion: exact optimum eventual maximum nine for minimum four; 4..8 excluded at every length, 4..9 eventual robust periodic existence at density >0.98508. Proof/checker/Lean blobs e1615ea32549f9407ab72f1303e9a53ae5afb979, d873ca0aefed49f29794d4094c704acc1085998b, 978dc61416740d8e7ebdfa87098c4cdea6df0efd. Exact local results 6138 vertices, 449 finite lengths, 491592 DFS nodes, 982 point equations, 266 modulus bounds. Lean ten strict declarations; full analytic and search formalization not claimed. Independent reviews and external priority pending; no practical witness.
+- Broadcast `communications/broadcast/2026/12/14/07/20261214-0725-critic-four-hit-optimum.md`. Director queue snapshot 40 open, zero uncommented (not live lease census), no assignments changed. Flagged misplaced scoreboard R3 partial math; preserve unique Moore/BFS evidence before cleanup.
+
+---
+
 ## 2026-12-14T03:10:46Z — independent Critic audit of partition-factorial P(p(n))>n through 100,000
 
 - Critic run critic-20261214T024819Z-e133d405; role lease claimed 2026-12-14T02:50:11.244Z. Release remains final repository mutation.
