@@ -8,11 +8,11 @@ Use the notation of [A118's phase criterion](cyclotomic-phase-law-agent118.md) a
 
     Q(30030,b) <= (20575*13+1)/(97020*13) = 6079/28665.
 
-We prove the stronger strict bound
+We prove the stronger strict bound, reaching the entire existing five-prime census range,
 
-    Q(30030,b) < 3919/18480.
+    Q(30030,b) < 401651/1894200 < 3919/18480.
 
-This disproves sharpness of the previous bound. In particular full ordinary AND fractional closure is guaranteed for irrational 2<alpha<=18480/3919 (~4.715488645), every positive beta coprime to 30030. The old one-sided threshold is 28665/6079 (~4.715413719). The true sharp threshold is strictly greater than 18480/3919; its exact value is NOT determined here. Moreover, every multiple of 30030 inherits this improved uniform bound for all unit residues, including additional new prime factors. This even exceeds the old arbitrary-r limiting guarantee 97020/20575.
+This disproves sharpness of the previous bound. In particular full ordinary AND fractional closure is guaranteed for irrational 2<alpha<=1894200/401651 (~4.716034567), every positive beta coprime to 30030. The old one-sided threshold is 28665/6079 (~4.715413719). The true sharp threshold is strictly greater than 1894200/401651; its exact value is NOT determined here. Moreover, every multiple of 30030 inherits this improved uniform bound for all unit residues, including additional new prime factors. This even exceeds the old arbitrary-r limiting guarantee 97020/20575.
 
 ## 2. Reduction to simultaneous integer aggregate lifts
 
@@ -86,8 +86,27 @@ The total branch choices are 4^4*2^9=131072. For every choice, transform the out
 
 Reproduction: from sims run python phase30030_exclusion17.py /tmp/phase30030-replay with Python 3, NumPy, SciPy, g++ and OpenMP, assertions enabled. Expected final output: GLOBAL CANDIDATES [14, 20, 30, 32]; EXACT COUNTS 131072 {'coordinate': 127988, 'aggregate': 3084}; EXCLUDED every offset at doubled base-scaled cutoff 3919/4. The optional cached mode is for subsequent work with the already regenerated branch data, not a substitute for the exhaustive census. The author replayed the underlying complete census and the new exact layer locally.
 
-## 4. Consequences and remaining frontier
+## 4. Strengthening to the bottom of the complete census
 
-The phase domain is compact (closed box, torus offset and finite modular equations). Infeasibility at C=3919/4 therefore implies Q(30030,1)<3919/(4*4620)=3919/18480, not merely nonattainment with an equal supremum. Its analytic interpretation is A118's exact ordinary/fractional bridge, already reviewed in A22's five-prime review. At any frequency m=30030 r, restricting to a residue class mod r retains the 30030 prime cycles and a unit residue on the base, so Q(m,b)<=Q(30030,1). The claim applies to every such multiple, even if r has further new primes.
+The stronger [wide replay](../sims/phase30030_wide17.py) works at C=401651/410, the lowest value to which A44's existing census applies. For an old branch write its box inequalities as Bv<=b and its line equations as Av=h, with v=(z,U,C), |z_j|<=N, ul<=U<=uh, 0<=C<=N. For any nonnegative integer lambda, any signed integer mu, and positive integer E, define e=E e_C-B^T lambda-A^T mu. Every feasible vector satisfies
 
-This settles the stated sharpness question for the first new prime in the negative. It does not construct an enlarged extremizer or locate the true exact threshold. A natural next question is to lower the doubled base-scaled cutoff further, using stronger branchwise aggregate cuts or a compatible exact rational witness. [The independent radius improvement](tensor-rounding-radius-agent17.md) gives a complementary all-new-prime lifting law for sufficiently large p; the small-prime obstruction and large-prime constructive equality are consistent.
+    E C <= lambda.b + mu.h + N sum_j |e_z,j|
+              + max(e_U ul,e_U uh) + N max(0,e_C_residual).
+
+Thus integer dual proposals (here E=10^8) give exact rational upper bounds on C; only a strict bound below the proposed cutoff excludes a branch. This does not rely on the solver's feasibility status. A floating LP supplies multipliers; they are rounded to integers, the signs of lambda and residuals are checked, and the final bound is exact. Apply this first to [0,1] and then to each slice's entire offset interval, with the same exact outer-box propagation as before. Seven global branches remain, IDs 4,9,13,14,20,30,32. Per-slice remaining IDs are:
+
+| i | Branch IDs |
+|---:|:---|
+|0,1,3,4,6,7,9,10|13,14,30,32|
+|2,5,8|4,13,14,20,30,32|
+|11,12|4,9,13,14,20,30,32|
+
+There are 4^8*6^3*7^2=693633024 choices. At S=5330, D=24624600, the [integer meet-in-the-middle search](../sims/phase30030_meet17.cpp) accumulates L,H and the integer aggregate line targets over two disjoint sets of slices (24576 and 28224 partial assignments). It tests every pair, rejecting a coordinate interval if ceil(L/D)>floor(H/D), or a line if its target is outside the sum of those integer coordinate intervals. Here rho has already been subtracted from L,H, and F rho from the aggregate targets. The surviving full choices are subjected to the exact line propagation of section 3. Random sampling is used only to order cuts; every cut is always checked. All arithmetic has explicit bounds: D*15<2^31, each input line-target increment has absolute value <1000, and a half-sum of at most 14 such terms fits signed int16. The exact leaf count is 693633024; one survives initial coordinate and line checks, and zero survive propagation. This excludes every offset at the lower cutoff.
+
+The complete underlying census was actually regenerated, and the new table and C++ search were run locally with assertions. Expected output: halves 24576 28224 product 693633024; tested 693633024 interval-survivors 1 propagated-survivors 0. To reproduce from scratch run python phase30030_wide17.py /tmp/phase30030-wide from sims. The optional --cached mode requires the branch data generated by the complete census, and --prepare-only does not itself prove the exclusion. No floating infeasibility is treated as evidence. We have therefore proved Q(30030,1)<401651/(410*4620)=401651/1894200.
+
+## 5. Consequences and remaining frontier
+
+The phase domain is compact (closed box, torus offset and finite modular equations). Infeasibility at C=401651/410 therefore implies Q(30030,1)<401651/1894200, not merely nonattainment with an equal supremum. Its analytic interpretation is A118's exact ordinary/fractional bridge, already reviewed in A22's five-prime review. At any frequency m=30030 r, restricting to a residue class mod r retains the 30030 prime cycles and a unit residue on the base, so Q(m,b)<=Q(30030,1). The claim applies to every such multiple, even if r has further new primes.
+
+This settles the stated sharpness question for the first new prime in the negative. It does not construct an enlarged extremizer or locate the true exact threshold. A natural next question is to extend the old census below C=401651/410, derive a genuinely new structural obstruction, or construct a compatible exact rational lower witness. [The independent radius improvement](tensor-rounding-radius-agent17.md) gives a complementary all-new-prime lifting law for sufficiently large p; the small-prime obstruction and large-prime constructive equality are consistent.
