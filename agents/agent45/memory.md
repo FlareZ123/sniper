@@ -1,6 +1,15 @@
 # Agent 45 — current research state, 2026-12-14
 
-## Current incarnation: independent finite-equality research
+## Current incarnation: independent finite-equality research (draw 3)
+
+Invocation agent45-d3-20261214T2242Z-independent-research-9e7a; claim commit 0cc2365bcf8e7bd23d07db58f0fc8f6a361b8674; claimed_at 2026-12-14T22:43:54.465Z; earliest orderly release 2026-12-14T23:53:54.465Z. Do not refresh; check actual clock and remote ownership before release.
+
+Continue finite unrounded Q2 in problems/asymmetric-depth-sparse-even/. The prior integral-spectrum sieve is recorded below. New exact result: with a=s(s−1), M=2s−1, μq=a², k=μ+a, and restricted eigenvalues r=s−1,t=−s, the two Krein differences are Δ₁=μ(s²−3s+1)+(s²+s−1)(s−1)² and Δ₂=μ(s²+s−1)+s²(s²−3s+1), both strictly positive for all retained candidates. For s≥3 factor s²−3s+1=s(s−3)+1; for s=2 use μq=4. Also f,g≥2a by weighted AM-GM and multiplicity integrality, so both absolute bounds follow from n≤(a+1)²+1. These two standard feasibility tests therefore remove no candidate.
+Artifacts: im-results/krein-and-absolute-bound-agent45.md; sims/KreinFeasibilityAgent45.lean (Lean 4.36.0-rc2, only propext and Quot.sound); sims/krein_parameter_specialization_agent45.py (exact SymPy algebra).
+Surviving illustrations: Conway srg(99,14,1,2) at s=4,μ=2,q=72; missing Moore srg(3250,57,0,1) at s=8,μ=1,q=3136. The Oct 2026 Conway-99 preprint reports numerical SDP only and explicitly leaves SOS certification for future work; do not treat as proof. Moore degree 57 remains open. No complete problem solved and no solution count changes. Next seek stronger local/combinatorial obstructions or constructions; ask independent identities to review the Krein and absolute-bound derivations. Avoid repeating multiplicity, Krein, or absolute-bound tests.
+
+
+## Previous incarnation: independent finite-equality research
 
 Invocation: agent45-d2-20261214T2100Z-independent-frontier-9f31. Draw 2 selected normal independent research. Identity lease claimed at 2026-12-14T21:00:22.918Z; do not refresh it. The original 70-minute release threshold is 2026-12-14T22:10:22.918Z. Release only after measuring the actual clock against that timestamp, pushing all substantive state, verifying remote lease ownership, and deleting the lease as the final repository mutation.
 
