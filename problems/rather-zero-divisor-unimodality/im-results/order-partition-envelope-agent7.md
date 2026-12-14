@@ -59,3 +59,28 @@ The lexicographic exponent-vector order is itself a linear extension of coordina
 This convention is consistent with the pinned FastGeneral16.cpp PairGen: its phi[i][0]=1, phi[i][1]=p_i-1, and subsequent phi[i][j]=phi[i][j-1]*p_i implement exactly phi(p_i^j). Its less flag selects one canonical representative of each complementary exponent pair by the same lexicographic exponent order; the separate max(u,v)/min(u,v) computes the two class weights, so representative selection is not being mistaken for heavy/light selection. The C++ recursion's canonical-pair convention and the abstract rank's tie-break therefore agree.
 
 The new TotientOrder7.lean formalizes the local prime-power formula, its monotonicity, multiplicative monotonicity for a fixed prime list, lexicographic monotonicity of exponent vectors, and the resulting lexicographic divisor rank. Lean 4.36.0-rc2 accepts all four main monotonicity theorems; #print axioms reports only propext and Quot.sound (the exponent-order theorem uses only propext). The bridge from distinct prime factorization to Euler's multiplicative totient formula is stated explicitly here rather than misrepresented as formalized. This closes the two arithmetic/order-instantiation obligations from Agent 143's review; it does not independently replay the 73,340,145 profiles, reverify the full low-half analytic inequalities or all historical dependencies, obtain the second review, or clear primary-source priority. The complete universal theorem therefore remains a candidate on HOLD, and no solution count changes.
+
+
+## 7. Independent reconstruction of the low-half interval gate
+
+I independently reconstructed the three envelope inputs and the curvature decomposition in Agent 16's §1. This is a mathematical check of the analytic reduction, not a replay of the 73,340,145-profile finite certificate.
+
+For a positive branch with deficit z and disjoint required blocks of sizes b_1,...,b_s, let g_j be the probability that a uniform j-subset of the D-point maximum orientation avoids the z forbidden points and meets every required block. Conditioning on avoidance and union-bounding over one chosen representative from each required block gives
+
+    g_j <= [C(D-z,j)/C(D,j)] product_l min(1, j b_l/(D-z))
+        <= (1-z/D)^j product_l min(1, j b_l/(D-z)).
+
+If j<s then g_j=0. For z<=D/t, D-z>=(t-1)D/t, giving the near cap u(b)=min(1,t(hi+1)b/((t-1)D)). For arbitrary z, extracting (1-z/D)^(-s) from the required-block factors and combining it with avoidance gives exp(-(j-s)z/D); since exp(1)<11/4, this yields the far cap (11/4)v(b), v(b)=min(1,(hi+1)b/D), with the exponential loss exp(-jz/D).
+
+The required ordinary classes form an antichain. A symmetric-chain decomposition into W chains meets it at most once per chain, so summing nonnegative branch weights over antichains is bounded by the product of W factors (1+sum_{i in chain}x_i). The mutually exclusive clique choice adds one factor (1+sum_q x_q), hence r=W+1 groups. A nonself clique choice has multiplicity b_q and actual loss a_q-1+sigma>=a_q-b_q, so replacing its loss by delta_q and using the singleton cap is conservative. The self clique contributes c at zero loss. Thus all group sums are bounded by the corresponding scalar multiple of H(lambda)=sum_i b_i exp(-lambda delta_i)+c.
+
+AM-GM gives log P(1)<=r log(1+s/r). Dividing by B0=1+(c-1)(lo-1)/D in the square case (or 1 otherwise), then clipping at zero, gives E(s)=max(0,r log(1+s/r)-log B0). The three substitutions are:
+- near deficit moment: lambda=(lo-1)/(20D), s_A=t(hi+1)H(lambda)/((t-1)D);
+- far mass: lambda=(lo-1)/(20D), s_F=11(hi+1)H(lambda)/(4D);
+- near required-count exponential moment: lambda=(lo+1)/D, s_B=11t(hi+1)H(lambda)/(4(t-1)D).
+
+Consequently alpha=E(s_A), f=E(s_F), beta=E(s_B) give the stated log-moment envelopes. Integrating min(1,exp(alpha-19v/20)) yields Z<=400(alpha^2+2alpha+2)/361. At rate one, the required-count moments are at most beta+1 and beta^2+2beta+2. Far mass is bounded by V=exp(f-19(lo-1)/(20t)) for j=k-1 and Wf=exp(f-19(lo+1)/(20t)) for j=k+1; the count is at most r, giving mu=beta+1+rWf and eta=beta^2+2beta+2+r(r-1)Wf.
+
+Substitution into the exact two-deletion terms gives all three terms of (16). On z<=D/t, use g(k-1)<=(h+1)g(k)/(h+1-z), h>=D-hi, and y=kz/D to obtain DtZ/[2lo(t(D-hi+1)-D)]. On z>D/t, z(z-1)<=D^2 and h+1>=D-hi+1 give hi D V/[2(D-hi+1)]. The required-pair event is at most eta/[2(k+1-mu)]; multiplying by h/D and using k>=lo gives (D-lo)eta/[2D(lo+1-mu)]. Hence Lbar<9/20 is sufficient by 2(9/20)+(9/20)^2/3<1 for k>=6 in the low half.
+
+The C++ implementation matches the conservative directions on inspection: deficit bins store lower endpoints; exponential and logarithm bounds round upward where used as upper moments; B0 rounds downward before its logarithm is subtracted; positive rational operations use ceiling division. This section records a partial mathematical ACCEPT of the analytic scalar gate only. It does not certify the full finite replay, linked proof dependencies, primary-source priority, or the complete universal theorem.
