@@ -108,6 +108,30 @@ Consequently
 
 All four cut edges are symmetric, so their leverage sum is 4w_e=161/99>1. This explicitly demonstrates why a bond does not force a spanning tree to use exactly one crossing edge. The example is a finite witness, not a uniform bound for larger four-cut cores with nested branch-star structure.
 
+## A 19-vertex witness for the anticomplete residual
+
+The residual E(X,Y)=empty is not merely a formal possibility. Let S be K9 with disjoint missing edges (u,a0) and (p,q). Let T have ten vertices v,b0,b1,r,w1,...,w6 and be K10 with the four-cycle v-b0-r-b1-v and a matching on the six w-vertices deleted. Join the shores by the four edges
+
+    uv,  p b0,  q b1,  a0 r.
+
+Every vertex has degree 8. Each shore is at least 7-edge-connected (the deleted graph has maximum degree 2), so the displayed four-edge cut is global minimum. For e=uv, X consists of the seven S-neighbors of u and Y of the seven T-neighbors of v; the other three cross edges avoid X×Y, so E(X,Y)=empty.
+
+For unit current from u to v (ground v), symmetry gives potentials x at u, y at a0, z at p,q, t at the five S-centers, b at b0,b1, r at r, and s at the six T-vertices. The reduced KCL equations are
+
+    8x-2z-5t=1
+    8y-2z-5t-r=0
+    8z-x-y-5t-b=0
+    4t-x-y-2z=0
+    7b-6s-z=0
+    8r-6s-y=0
+    4s-2b-r=0.
+
+Their solution has x=1339/3266, hence R_eff(u,v)=1339/3266 and
+\[
+D_e=\frac{10635113}{96000804}.
+\]
+The exact Fraction verifier is problems/nonbacktracking-stationary-hitting/sims/verify_c0_anticomplete_example.py. This finite witness shows that the remaining anticomplete-neighborhood class persists at order 19; it does not establish a uniform lower bound for larger nested cores.
+
 **Rejected shortcut (important):** even when a four-edge cut is a bond (both induced shores are connected in G), it is false that every spanning tree uses exactly one cut edge. The restrictions of a spanning tree to the two shores can be disconnected, so a tree may use several crossing edges. Thus one cannot set the sum of the four cut-edge leverage probabilities equal to 1 without an additional argument. This does not resolve the c=0 case.
 
 ## Formal evidence
