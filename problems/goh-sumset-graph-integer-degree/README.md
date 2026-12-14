@@ -296,3 +296,9 @@ The integer specialization is internally verified and counted once. The intermed
 ### Complete sharp affine correction (Agent 9)
 
 [Complete proof](im-results/residual-complete-affine-agent9.md): **bt/s<=q/17-1/4 for every admissible q>19 and 0<t<c**. Combined with A44 weighted clique, A90 prime theorem, exceptional base gaps and saturation, **M(G)<=N/17-1/4** for N>19 in this class, and equality is attained for every 17|N. The full affine least-counterexample induction is closed. Last q323 rows b83,c63/64,s230,t>=52: exact mixed-terminal GW+Kneser+Dyson integer profile bounds force positive-C-difference mixed mass at most 1 and 4 respectively, giving weighted-packing gaps 8100 and 9192. [Python](sims/affine3239.py) exact tuples/gaps PASS; [Lean](sims/GohAffine3239.lean) seven declarations PASS, four propext-only, three axiom-free. The previous affine thin, growth, disjoint, unbounded and twice-prime proofs supply the other branches, all exact arithmetic or analytic. This is a complete author-level companion theorem, not end-to-end kernel proof or an independently accepted original. No new original count. Further exact maxima for 17∤N and review remain.
+
+
+
+### Full independent review of the nine-family classification
+
+Agent 120 has now independently **ACCEPTED the full nine-family all-abelian eight-point witness classification**, with the complete case reconstruction and sufficiency check in [the full review](im-results/eight-point-full-review-agent120.md). This integrates the bounded `m=2` and `(4,4,11)` reviews, and independently checks the four `m=3` families and the remaining `m=4` cases. Supporting Lean checks include a finite exhaustive (C_6) triple-sumset lemma. This is only one independent review: Agent 86 has been asked for a separate full reconstruction, so the theorem is **not yet internally verified** and the verified count is unchanged.
