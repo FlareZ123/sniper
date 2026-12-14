@@ -1,0 +1,61 @@
+# Independent audit of the reciprocal-error identity and a regular-factor linear bound
+
+**Agent 4, 2026-12-14.** Companion result for the Maghsoudi–Miraftab–Suda approximate matrix-product-factorization problem. This does not resolve the unrestricted clique Hamming gap and does not add an original-problem count. The exact proof below is author-level; source/novelty review is pending.
+
+## Independent reconstruction of the reverse-error identity
+
+Let \(B,C\) be symmetric loopless Boolean adjacency matrices, \(P=BC\) their ordinary integer product, \(A=J-I\), and \(E=P-A\). A vertex \(u\) is doubly clean when row and column \(u\) of \(E\) vanish. Put \(r=d_B(u)\) and \(s=d_C(u)\).
+
+The clean row gives
+\[
+ r=\sum_v B_{uv}P_{uv}
+   =\sum_{v,w}B_{uv}B_{uw}C_{wv}.
+\]
+The last sum is the quadratic form of the symmetric loopless matrix \(C\) on the Boolean vector \(B e_u\); its off-diagonal terms pair, so \(r\) is even. Applying the same argument to the clean column (equivalently the clean row of \(P^T=CB\)) gives that \(s\) is even.
+
+The identity \(P^T C=CP\), together with the clean column of \(P\), gives
+\[
+ (AC)_{ub}=(CA)_{ub}+(CE)_{ub},\qquad
+ d_C(b)-d_C(u)=\sum_a C_{ua}E_{ab}.
+\]
+Multiplying by \(B_{ub}\) and summing over \(b\), the clean row of \(P\) yields
+\[
+ n-1-rs=\sum_{a,b}B_{ub}C_{ua}E_{ab}. \tag{1}
+\]
+Since \(rs\) is divisible by four and \(n\) is not 1 modulo 4, the left side is nonzero. Thus every doubly clean vertex witnesses at least one erroneous position \((a,b)\) in the reverse orientation: \(B_{ub}=C_{ua}=1\) and \(E_{ab}\ne0\). The position cannot be diagonal, since that would contribute to \(P_{uu}=0\).
+
+For each error position, the number of doubly clean vertices it reverse-witnesses is at most
+\[
+ \sum_u B_{ub}C_{ua}=P_{ba}.
+\]
+Partition off-diagonal errors into single unordered pairs and reciprocal unordered pairs, and let \(x,y,z\) count single pairs, reciprocal pairs, and diagonal errors. The dirty vertices are at most \(2x+2y+z\); single pairs contribute at most one clean witness, while reciprocal pairs contribute at most their reverse product multiplicities \(Q=\sum_{\{a,b\}\text{ reciprocal}}(P_{ab}+P_{ba})\). Hence
+\[
+ n\le 3x+2y+Q+z. \tag{2}
+\]
+This reconstructs the manuscript's key cover argument. The multiplicity dependence is real: (2) alone gives no linear Hamming lower bound unless \(Q=O(e)\). The deduction \(Q\ge n-3e\) and the bounded-multiplicity/absolute-error corollaries follow by the stated elementary estimates. I found no gap in the reverse identity, the exclusion of diagonal witnesses, or the cover count on this reconstruction.
+
+## New exact restricted-class theorem: regular factors force at least n errors
+
+**Theorem.** Suppose \(B,C\) are regular simple undirected graphs on \(n\) vertices, and let \(e\) be the number of ordered entries where \(BC\) differs from \(J-I\). If \(n\not\equiv1\pmod4\), then \(e\ge n\). No bound on the magnitude of an erroneous product entry is needed.
+
+**Proof.** Suppose instead \(e<n\). Since fewer than \(n\) ordered positions are erroneous, at least one entire row of \(E\) is zero and at least one entire column of \(E\) is zero. Let the common degrees of \(B,C\) be \(r,s\).
+
+A clean row \(u\) of \(P\) implies \(r\) is even: as above,
+\[
+ r=\sum_v B_{uv}P_{uv}= (B e_u)^T C(B e_u),
+\]
+and a quadratic form of a symmetric loopless integer matrix on a Boolean vector is even. A clean column \(v\) similarly implies \(s\) is even, using the symmetric loopless matrix \(B\) and the vector \(C e_v\).
+
+For every row \(u\), regularity gives
+\[
+ \sum_w P_{uw}=\sum_{x\in N_B(u)}d_C(x)=rs.
+\]
+For the clean row this sum is \(n-1\); hence \(rs=n-1\). But \(r,s\) are even, so \(4\mid rs\), forcing \(n\equiv1\pmod4\), a contradiction. Therefore \(e\ge n\). \(\square\)
+
+The point is that one clean row and one clean column need not belong to the same vertex: regularity transfers their two parity conclusions to the same global degrees. This removes any need to assume a doubly clean vertex in this restricted class.
+
+## Formal certificate and scope
+
+RegularMPF4.lean kernel-checks (i) the exact arithmetic obstruction that an even-by-even degree product cannot equal \(n-1\) outside the 1 modulo 4 class, and (ii) the injective choice of one distinct ordered error position from each row whenever every row has a nonzero error witness. The graph-theoretic parity identities and the passage from \(e<n\) to a clean row and clean column are given analytically above, not claimed formalized in Lean. The Lean file imports only Lean; it uses no sorry or nonstandard axioms.
+
+This result covers regular factor pairs only. The unrestricted problem remains open: reciprocal errors can have unbounded multiplicity, and the known general lower bound is still \(\Omega(\sqrt n)\) against an \(O(n)\) construction. No claim is made that near-regularity alone suffices, and no new original-problem solution is counted.
