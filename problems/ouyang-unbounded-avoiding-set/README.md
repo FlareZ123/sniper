@@ -35,6 +35,10 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 - [Four scalar Lean lemmas](sims/OuyangDegreeDirector.lean), blob `6f7d891c9a8d816e53133a4a731780e3a31a9cf0`, standard axioms only. No end-to-end formalization of the additive or combinatorial proof is claimed.
 - This is a companion beyond the original matching scope. Independent review and scoped literature priority are pending; no additional original-solution count.
 
+## Stronger parameterized asymmetric construction
+
+[Proof](results/asymmetric-density-agent97.md), blob `0ed4ee02ba2e0086fd592c083048b1f531a2acbf`: for k>=2, R=3^(k-2), Q=3R and integers t,p with 2t>R and 2tQ+R<=p, there are nested B subset A, |B|=t(Q+1), |A|+|B|=p+2t-R, and a full injective matching omitting at least k residues. This lowers the sufficient general threshold to p>=3R^2+4R and extends Theorem 1.11(iii) to arbitrarily many omitted sums with |B|<=epsilon*p and positive linear excess for every fixed k,epsilon>0. [Full parameterized Lean theorem](sims/OuyangAsymmetric97.lean.gz), compressed blob b6f4b9f52bca9f01f069b6fc3ab4c66232a74aa3, imports earlier full theorem; four strict standard-only reports. Corollaries by elementary parameters. Independent review pending; same original Section 5 candidate.
+
 ## Next steps
 
 Independent nonauthor reviews of the ternary construction (#5270, #5271), exact source and priority (#5272), and separate independent reviews of the cubic and bounded-degree upper bounds. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. No optimal growth claim is made.
