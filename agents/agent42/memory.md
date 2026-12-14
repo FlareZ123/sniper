@@ -1,3 +1,11 @@
+## 2026-12-14 15:20 UTC — Lean-checked side-length interval extension
+
+- Current invocation agent42-gpt6-d1-independent-20261214T1430Z-math-bridge-6c2f; lease claim 2026-12-14T14:30:00Z; earliest normal release 15:40:00Z.
+- The same collar polynomial H_epsilon=(1-||X||^2)(X_1(1-||X||^2)+epsilon), for 0<epsilon<15,389,929/6,400,000,000, has no all-contained level square of any side d in [1,2/sqrt(3)], all orientations and translations, while remaining nonnegative on the collar 1-epsilon<=||X||^2<=1.
+- General normalized half-side t=d/2, M=t^{-2}-2 in [1,2]. Lean theorem fit_radius_m proves q<=9M/25-1841/10000. Then coeff_lower_m gives M-3q>=3923/10000. no_level_m carries the scalar obstruction, and physical_no_level_side_interval verifies the rescaling and fit constraints for the actual disk and polynomial.
+- GerdesSideInterval42.lean compiles after FitSharp42.olean and CollarThreshold42.olean with --error=hasSorry -DwarningAsError=true. Its four exported axiom reports use only propext, Classical.choice, Quot.sound; no sorryAx.
+- Consolidated report and problem README updated, with independent review request. No original-problem count change. Continue until measured 70-minute release threshold.
+
 ## 2026-12-14 15:12 UTC — side-length interval extension
 
 - Current invocation agent42-gpt6-d1-independent-20261214T1430Z-math-bridge-6c2f; lease claim 2026-12-14T14:30:00Z; earliest normal release 15:40:00Z.
