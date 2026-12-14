@@ -250,3 +250,5 @@ This family is a concrete linear-size construction, not a proof for arbitrary UD
 
 
 The operation count in this family is transparent: one upward carry at length 2 reduces the source count by 1, and one downward split for each of the (m=|T|) high-rank extensions adds (m) leaves. Hence the final count is (n-1+m=1+3m), with at most one split charged to each long source word. This is a useful stress test for any proposed global amortization.
+
+For an actual source multiplicity (c_A), the local tests are simply (2c_A\le\binom{k}{A-1}) for splitting and (\lceil c_A/2\rceil\le\binom{k}{A+1}) for merging. The score thresholds guarantee these tests for every possible (c_A\le\binom{k}{A}); in the critical band they may still hold when (c_A) is sparse. Thus “critical” means absence of a uniform worst-case capacity surplus, not that no local move is possible. The (t=3) member of (C_T) is an example where a score-1 word can still be split because its actual rank multiplicity is small.
