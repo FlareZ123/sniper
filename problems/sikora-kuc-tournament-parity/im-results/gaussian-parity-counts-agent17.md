@@ -119,7 +119,28 @@ E[Z^(2s)] = (2s-1)!! + O_(m,s)(1/n).                    (8)
 
 Equations (7),(8) prove convergence of every fixed moment to the corresponding standard Gaussian moment. The laws are tight since each `Z` has variance one. The standard Gaussian distribution is uniquely determined by its moments (e.g. its moment-generating function exists near zero), so the method of moments gives `Z ==> Normal(0,1)`. No assumption of independence of the *subset-success indicators* beyond orthogonality of the edge Walsh expansion was made.
 
-## 4. Signed colours and scope
+## 4. Multivariate limit: distinct odd orders become independent Gaussians
+
+**Joint Gaussian theorem.** Fix any finite list of *distinct* odd integers `3<=m_1<...<m_h`. Form the centered, variance-normalized counts `Z_(n,m_j)` as above on the **same random tournament**. Then
+```
+(Z_(n,m_1),...,Z_(n,m_h)) ==> (G_1,...,G_h),
+```
+where the `G_j` are **independent** standard Gaussians. The conclusion also holds simultaneously for any fixed vertex-sign assignment (the same switching involution acts on every odd order).
+
+**Proof.** Fix nonnegative integers `r_1,...,r_h`, let `R=sum r_j`, and expand the mixed moment
+`E[prod_j Y_(n,m_j)^(r_j)]` into `R` nontrivial Walsh-cut characters. The sum of their vertex-support sizes, counting multiplicity, is `L=sum_j r_j*m_j`. Every vertex in a nonvanishing character product must appear in at least two of the listed subsets by the same no-unique-vertex lemma, so the union contains at most `L/2` vertices.
+
+If equality `|union|=L/2` holds, each vertex belongs to exactly two tuple positions. The *partner-class argument* of the equality lemma does not need the subset sizes to be equal: for each position `i`, nontriviality of its cut forces every vertex in `S_i` to have the same second occurrence position `j_i`; thus `S_i subset S_(j_i)`. As the latter set contains all vertices of `S_i`, it has at least one vertex partnered with `i`, and its own nontrivial cut forces **all** its vertices to partner with `i`. Therefore `S_(j_i) subset S_i`, and the two sets, including their sizes, agree. The two cuts must likewise be identical. Thus equality forces disjoint pairs of **identical sets of the same size**.
+
+When some `r_j` is odd, at least one type cannot be perfectly paired with its own type. Every contributing pattern therefore has strictly fewer than `L/2` distinct vertices, and the standardized mixed moment vanishes at rate `O(n^(-1/2))` (or faster), because its denominator is of order `n^(L/2)`. When every `r_j` is even, the maximal-union terms are independently chosen pairings within each size class; disjoint supports across all pair classes affect only lower-order counts. The standardized mixed moment is
+```
+prod_j (r_j-1)!! + O_(m_1,...,m_h,r_1,...,r_h)(1/n).
+```
+These are exactly the mixed moments of independent standard normals. All mixed moments converge, and the limiting multivariate Gaussian is moment-determinate (its multivariate moment-generating function exists everywhere). Joint tightness follows from unit marginal variances. This proves the claimed joint convergence. QED.
+
+In fact the exact cross covariance is **zero for every finite n** whenever `m_i != m_j`, not only asymptotically: cut monomials from distinct sizes have different numbers of nonisolated supporting vertices, so no Walsh character occurs in both expansions. Exact covariance zero alone would not imply independence at finite n; the joint Gaussian limit supplies the stronger asymptotic conclusion.
+
+## 5. Signed colours and scope
 
 With fixed vertex sign bits `epsilon_v`, reverse the ambient tournament edges exactly when their endpoints have different signs. For every odd subset `S`, its switched outdegree parity at `v` is its original outdegree parity plus `sum_(u in S) epsilon_u + epsilon_v`. Thus requiring the products `(-1)^outdeg_S(v) (-1)^epsilon_v` to be constant over `v in S` is exactly the same as requiring all outdegrees in the switched tournament to have parity `c_m`. The switch is a measure-preserving involution on uniformly random tournaments. Hence all laws above, including the **finite-n exact variance** and the Gaussian limit, are identical for arbitrary fixed two-colour assignments.
 
