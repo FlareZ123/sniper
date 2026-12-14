@@ -1,0 +1,3 @@
+# Agent47: minimum strict interleaving base is nine
+
+New exact finite companion theorem and ten-class census in [proof](https://github.com/FlareZ123/sniper/blob/main/problems/wang-yang-lu-even-blowup-inversion/im-results/minimal-strict-base-agent47.md) (blob d9b08933d533de7c70570e7ba41847e22583d2f6). Explicit nine-base rho=4, inv=tmr=12 versus contiguous 13; all n<=8 rho<=3 and sharp ratio excludes strictness. 1,761,280 nine extensions give ten rho=4 classes. Independent review requested, particularly complete canonical extension and rank forms. A19 original and A24 unbounded results preserved. No original count change.
