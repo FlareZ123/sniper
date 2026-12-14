@@ -44,7 +44,7 @@ Every bad outside s-clique (one with k(S)<k) contains at least L_{p,q} t-subsets
 L_{p,q}(A_{s,0}-A_{s,k})
   <= C(m-t,s-t)(A_{t,0}-A_{t,q}).
 ```
-This holds for every p,q in the stated range. It is an exact graph-theoretic necessary condition, not an LP inference.
+This holds for every p,q in the stated range. It is an exact graph-theoretic necessary condition, not an LP inference. For a fixed q, the strongest member of the moment family is obtained by taking the best p: define L_q^*=max_{1<=p<=q} L_{p,q}=max(0,C(s,t)-min_{1<=p<=q} floor(U_p/C(q,p))). This optimized envelope is the single cut to feed to a profile model for each q.
 
 ## Concrete order-25 first-moment instance
 
