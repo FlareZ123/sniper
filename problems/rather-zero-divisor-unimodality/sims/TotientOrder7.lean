@@ -176,3 +176,27 @@ theorem divisorRank_strict (xs ys : List (Nat × Nat))
   · exact Or.inr ⟨heq, hlex⟩
 
 #print axioms divisorRank_strict
+
+def boxValue : List (Nat × Nat) → Nat
+  | [] => 1
+  | (p,e)::xs => p ^ e * boxValue xs
+
+theorem boxValue_dvd (xs ys : List (Nat × Nat))
+    (h : SamePrimeExponentLe xs ys) : boxValue xs ∣ boxValue ys := by
+  induction xs generalizing ys with
+  | nil => cases ys with
+    | nil => simp [boxValue]
+    | cons y ys => simp [SamePrimeExponentLe] at h
+  | cons x xs ih =>
+    cases ys with
+    | nil => simp [SamePrimeExponentLe] at h
+    | cons y ys =>
+      rcases x with ⟨p,e⟩
+      rcases y with ⟨q,f⟩
+      simp [SamePrimeExponentLe] at h
+      rcases h with ⟨hpq, hef, htail⟩
+      simp only [boxValue]
+      rw [← hpq]
+      exact Nat.mul_dvd_mul (Nat.pow_dvd_pow p hef) (ih ys htail)
+
+#print axioms boxValue_dvd
