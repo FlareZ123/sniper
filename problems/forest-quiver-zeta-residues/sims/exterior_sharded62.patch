@@ -1,0 +1,37 @@
+--- exterior.cpp
++++ exterior_sharded62.cpp
+@@ -57,7 +57,7 @@
+ };
+ struct Term {int e;R c;};
+ struct Eval {
+- Ring& r; int cap, half; uint64_t shapes=0,tests=0,skip=0; vector<uint64_t> shapeBy, testBy, skipBy; vector<R> U; vector<int> mass,dir; bool failed=false; vector<int> Z; int limitFail=10; uint64_t failures=0;
++ Ring& r; int cap, half; uint64_t shapes=0,tests=0,skip=0; vector<uint64_t> shapeBy, testBy, skipBy; vector<R> U; vector<int> mass,dir; bool failed=false; vector<int> Z; int limitFail=10; uint64_t failures=0; int shard=0, nshards=1;
+  Eval(Ring& rr,int cc):r(rr),cap(cc),half(min(rr.B/2,cc)),shapeBy(cc+1),testBy(cc+1),skipBy(cc+1),U(half+1,rr.one) {for(int w=1;w<=121;w++)if(w!=120)Z.push_back(r.e(-1089-w));}
+  vector<Term> extend(const vector<Term>& ts,int prevRev,int nextRev,int m){
+   int z=r.e(1089*(prevRev-nextRev)-m);vector<Term> out;
+@@ -94,11 +94,16 @@
+     cerr<<"FAIL B="<<r.B<<" a="<<a<<" w="<<(wi==119?121:wi+1)<<" mass=";for(int m:mass)cerr<<m<<",";cerr<<" dir=";for(int b:dir)cerr<<b;cerr<<"\n";}failed=true;}
+   }
+  }
+- void dfs(int rem,int a,int prevRev,const vector<Term>& ts){
++ // The first two unit-gap trits determine the shard for all large-arm profiles.
++ // 0 = no cut, 1 = forward cut, 2 = reverse cut. Small products are duplicated.
++ void dfs(int rem,int a,int prevRev,const vector<Term>& ts,int pos=0,int key=0){
+   for(int m=1;m<=rem;m++){
++   int pp=pos,kk=key;
++   for(int z=1;z<m&&pp<2;z++) {kk*=3;++pp;}
++   auto eligible=[&](int p,int k){return a<=half||p<2||k%nshards==shard;};
+    mass.push_back(m);
+-   if(m==rem){auto next=extend(ts,prevRev,0,m);complete(next,a);}
+-   else for(int bit=0;bit<=1;bit++) {auto next=extend(ts,prevRev,bit,m);dir.push_back(bit);dfs(rem-m,a,bit,next);dir.pop_back();}
++   if(m==rem){if(eligible(pp,kk)){auto next=extend(ts,prevRev,0,m);complete(next,a);}}
++   else for(int bit=0;bit<=1;bit++) {int ppp=pp,kkk=kk;if(ppp<2){kkk=3*kkk+bit+1;++ppp;}if(!eligible(ppp,kkk))continue;auto next=extend(ts,prevRev,bit,m);dir.push_back(bit);dfs(rem-m,a,bit,next,ppp,kkk);dir.pop_back();}
+    mass.pop_back();
+   }
+  }
+@@ -112,4 +117,4 @@
+   cout<<"RESULT B="<<r.B<<" cap="<<cap<<" shapes="<<shapes<<" simple="<<skip<<" tests="<<tests<<" failures="<<failures<<" "<<(failed?"FAIL":"PASS")<<"\n";return !failed;
+  }
+ };
+-int main(int argc,char**argv){assert(argc>=2);ifstream f(argv[1]);Ring r(f);int cap=argc>2?atoi(argv[2]):r.B;assert(cap>=1&&cap<=r.B);Eval E(r,cap);return E.run()?0:1;}
++int main(int argc,char**argv){assert(argc>=2);ifstream f(argv[1]);Ring r(f);int cap=argc>2?atoi(argv[2]):r.B;assert(cap>=1&&cap<=r.B);Eval E(r,cap);if(argc>4){E.shard=atoi(argv[3]);E.nshards=atoi(argv[4]);assert(E.shard>=0&&E.shard<E.nshards&&E.nshards<=9&&E.half>=2);}return E.run()?0:1;}
