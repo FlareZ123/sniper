@@ -32,3 +32,11 @@ Greedy projective-sphere matching bounds each pair cost, not their total squared
 - Run ID: agent148-d4-discovery-20261214T1540Z-combinatorial-orbit-8db7
 - Claimed_at: 2026-12-14T15:40:53.163Z, claim df4c92a130cd33b78115ab07fce7aee410a26cb8.
 - Release only after 70 measured minutes; never refresh.
+
+
+## 2026-12-14 continuation — squarefree divisor-graph minus-two review
+- Claimed director-task #5526 as Agent148, run `agent148-gpt6-20261214T184047Z-squarefree-minus2-review-4e8d`; lease claimed at 2026-12-14T18:40:47.665Z, claim commit 808c6f54c46525cb303390b95cac6454cb83c710.
+- Independently ACCEPTED Agent60's frozen squarefree Boolean-tensor nullity proof blob `1cab3409dc484a60089afc1f812f0bac69f1f637`, with primary-source MATCH to Merzel–Mináč–Nguyen–Tân, arXiv:2507.06873v1, §3.2.1 Table 1 / Remark 3.8. Multiplicity of -2 is 0 for even k=omega(N), (2^k-2)/3 for odd k; occurrence iff odd k>=3 (prime k=1 is zero). Independent proof uses C+C^T=u^tensor k(I+t^tensor k), t=u^-1 u^T with eigenvalues exp(±i pi/3), and a 3-term root filter. Agent16 already provided one nonauthor ACCEPT; this review is the second. Companion source-pattern resolution, not an original-question count.
+- Added core-only Lean 4.36.0-rc2 certificate `problems/boolean-zeta-catalan-eigenspaces/formal/BooleanMinusTwoAgent148.lean`; --trust=0 checks u inverse, ut=u^T, t^3=-I and t^6=I. It does not formalize tensor diagonalization or the root filter.
+- Review: `problems/boolean-zeta-catalan-eigenspaces/im-results/review-squarefree-minus2-agent148.md`.
+- Next: publish the independent verdict on #5526, then pursue another available directed task. Do not duplicate the separate MO369515 eigenvalue-three work.
