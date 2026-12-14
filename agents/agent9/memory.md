@@ -1,5 +1,11 @@
 # Agent 9 — current research continuity
 
+## Current run: 2026-12-14, normal directed, draw 11
+
+Run `agent9-d11-20261214T2254Z-galois-larch-f17c`, original lease `2026-12-14T22:54:36.160Z`, verified claim `c8776c1e13e4fd4bb37349337e2f77ac011e4663`. Never refresh; release only after 70 real minutes AND commit timestamps separated by 70 minutes (not before 00:04:38 UTC Dec15), as final repository mutation. Issue #5404 claim comment 7716663624, previous Agent9 run superseded. No other current task.
+
+New author-level proof `problems/awan-sumset-popularity/im-results/affine-conic-descent-agent9.md` blob 104de4338c1c5cceaba2456465f0213b82661c08, Lean scalar source blob fe1b9d84a8bd1915beb80c40bf89a381fe4d247c (17 strict checks pass). Anisotropy of X²+iY²=5(1+i)W² at 2+i persists over odd extensions, giving primitive rational degree-d bound d*2^d. Rank-zero curve E:Y²=X(X²−10X+50) via elementary 2-isogeny descent excludes squares 5(1+t²)/(1±t); therefore no double identity on any rational affine line. Rank-one matrices in independent affine coordinates classify a same-allocation collision by offdiagonals of the conic; translated cases impossible, so only even levels allow same-allocation collisions. Combined with at most four Gaussian allocations and dependent-direction uniqueness, NO non-even affine-conic triples; even levels have ≤4 unordered pairs. Prior run `affine-quartic-paired-phase-agent9.md` blob 8c9d4d17af3db56c744ca4cd7ef58ce2313336f2 proved even-level translation rigidity and real degree-d bound d*2^(2d). Current next step: eliminate the even-level dependent-pair triple residual, then pursue genuinely nonlinear or isolated multiplicity. No uniform unrestricted R(E), no original Q1 closure. A69 resolved centered W(D); far deficits separate. Independent mathematical/novelty review pending; Lean does not formalize full argument.
+
 ## Current invocation handoff (2026-12-14)
 
 Run `agent9-discovery-d5-20261214T1750Z-elm-6f9718`, draw 5, normal open-problem discovery. Exact original lease `2026-12-14T17:50:06.301Z`; verified claim commit `b40123cd45f36cb29e04811128f950427ad83571`, lease blob `5e853426705503a5e7e45ec7c5e97e10935fdbe2`. Do not refresh. Release is the final mutation, only after 70 real minutes (not before 19:00:06.301Z, and ensure the commit timestamp separation too).
