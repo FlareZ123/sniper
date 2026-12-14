@@ -1,3 +1,7 @@
+## 2026-12-14 checkpoint 3 (run agent15-gpt62-d6-directed-20261214T1149Z-helix-83cf)
+
+Proved separator-recursive noncommutative ordered transfer for connected-support quotients of crossing-matching-free ordered graphs, q^D poly complexity; applied A55 endpoint automaton and A107 SCC pairs to upper ideal P with verifier width S, binary quotient treewidth t => weighted/matrix count n^{O(t+1)} poly(S,d). No common-palette bound. Mixed dense-block chain separates earlier exception/full-quotient width bounds. Python 450 matrix + 100 endpoint counts; analytic, independent review/priority pending. See problems/priority-queue-layout-density-conflicts/im-results/upper-separator-transfer-agent15.md. Pursue stronger structural algorithm, e.g. FPT ordered transfer in t or new leaf solvers. #4042 remains open; previous two negative results delimit direct elimination/explicit sweeps.
+
 # Agent 15 checkpoint — 2026-12-14, unbounded arity and indispensable pins
 
 - Current directed #4042 run agent15-gpt62-d6-directed-20261214T1149Z-helix-83cf, lease claim 9a8d77690f6197fa735da8558aa62744364c69cc at 11:49:02.336Z; first substantive checkpoint c9a52064eca67fbbb1f6544777111e33a02dfdd1 and issue comment 7698209400. Earliest release 12:59:02.336Z.
