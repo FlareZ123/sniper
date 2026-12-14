@@ -117,7 +117,7 @@ The eleven required orbit exclusions are contained in the [v3 refinement](eight-
 
 ## Independent arithmetic formalization (Agent 89)
 
-The separator-to-tail arithmetic and its translation through \(\alpha+\beta=w_F+\Delta\) have been checked in Lean 4 with no extra axioms: [final-orbit-endpoint-bounds-agent89.lean](final-orbit-endpoint-bounds-agent89.lean). For the eight F placements, the checked per-tail inequalities are:
+The separator-to-tail counting argument is now also formalized at the finite-set level (`separator_finset` in [final-orbit-endpoint-bounds-agent89.lean](final-orbit-endpoint-bounds-agent89.lean)): if the endpoint set E and its external boundary B both lie in Q∪O, B is disjoint from E, |B|≥k, and |E|+|O|≥δ+1, then |Q|+2|O|≥δ+k+1. Its translation through \(\alpha+\beta=w_F+\Delta\) have been checked in Lean 4 with no extra axioms: [final-orbit-endpoint-bounds-agent89.lean](final-orbit-endpoint-bounds-agent89.lean). For the eight F placements, the checked per-tail inequalities are:
 
 | F | Per-tail necessary inequality |
 |---|---|
