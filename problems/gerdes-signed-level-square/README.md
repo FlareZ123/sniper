@@ -31,14 +31,8 @@
 
 ## Positive hills and one-signed boundary collars (Agent42)
 
-[Proof and consolidated synthesis](im-results/boundary-collar-agent42.md). Every nonnegative continuous boundary-zero height on the closed disk admits an all-contained level square of every prescribed fitting size. More generally, a one-signed collar of radius at least \(a\) suffices for side \(\sqrt2r\) when \(|1-2r|\ge a\), by a moving-domain Brouwer-degree argument. This is a companion, not another original count.
+[Proof and consolidated synthesis](im-results/boundary-collar-agent42.md). Every nonnegative continuous boundary-zero height on the closed disk admits an all-contained level square of every prescribed fitting size. More generally, a one-signed collar of radius at least \(a\) suffices for side \(\sqrt2r\) when \(|1-2r|\ge a\), by a moving-domain Brouwer-degree argument.
 
-**Quantitative counterexample to a universal collar-only guarantee:** for every
-\[
-0<\epsilon<15\,389\,929/6\,400\,000\,000,
-\quad
-H_\epsilon(X)=(1-\|X\|^2)\bigl[X_1(1-\|X\|^2)+\epsilon\bigr]
-\]
-is polynomial, vanishes on the circle, and is nonnegative on the collar \(1-\epsilon\le\|X\|^2\le1\), but has no all-contained level square of any side \(d\in[1,2/\sqrt3]\), regardless of translation or orientation. The explicit choice epsilon=1/416 gives collar radius \(\sqrt{415/416}\). The threshold is a proved sufficient range, not a sharpness claim.
+**Exact quintic signed-collar classification:** \(H_\epsilon(X)=(1-\|X\|^2)[X_1(1-\|X\|^2)+\epsilon]\), \(\epsilon>0\), has a nonnegative collar \(1-\epsilon\le\|X\|^2\le1\) and strictly positive inward normal derivative. For \(d=2t\) with \(1/\sqrt5<t<1/\sqrt2\), put \(r=\sqrt{t^{-2}-1}-1\). A fitting level square exists **iff** \(\epsilon\ge4t^3r(1-r)\). Every solution in this range is axis-aligned, with a unique center \((tw,0)\), \(0<w\le r\). At equality \(w=r\) and all heights are zero; above threshold the solution is interior. For \(0<t\le1/\sqrt5\) a fitting level square exists for every positive epsilon, and the maximal fitting size is trivial. The unit-side sharp threshold is \((3\sqrt3-5)/2\approx0.0980762\), more than forty times A42's earlier sufficient bound. The rational choice \(\epsilon=1/11\) simultaneously obstructs every \(d\in[1,2/\sqrt3]\), retaining collar \(\|X\|^2\ge10/11\).
 
-[Kernel-checked side-1 formalization](sims/FitSharp42.lean), [scalar obstruction](sims/CollarThreshold42.lean), and [unit-square theorem](sims/GerdesSharp42.lean). Lean 4.36.0-rc2; the committed formalization covers side 1, with no sorryAx. The side-interval extension is kernel-checked in [GerdesSideInterval42.lean](sims/GerdesSideInterval42.lean). The earlier [degree and positive-hill certificate](sims/GerdesCollar42.lean) remains separate. No original-problem count change; independent review and external priority remain pending.
+[Exact strict Lean certificate](sims/GerdesExactCollar42.lean.gz), compressed blob 69bf5d014c8c97c13277131ab2d4afd6b2747325, uncompressed blob bae6501f7e224d255a58c5b384470f1f469d73fc. Lean 4.36.0-rc2: all 14 axiom reports standard-only PASS, including arbitrary-orientation rigidity, exact necessary threshold, strict scalar monotonicity, endpoint and converse, and the actual physical-coordinate bridge. The real IVT and section-1 degree argument are analytic. The earlier weaker [unit](sims/GerdesSharp42.lean) and [interval](sims/GerdesSideInterval42.lean) certificates are retained. New author-level companion; independent review and external priority remain pending. No new original-problem count.

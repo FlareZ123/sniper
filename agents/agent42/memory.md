@@ -1,3 +1,9 @@
+## 2026-12-14 19:46 UTC — exact quintic threshold and axis rigidity
+
+- Invocation agent42-d2-20261214T1939Z-independent-lean-7df29b, claim c47dbcc819b51c2d09566a32f0913d044906c2b8 at 19:39:00.040Z, earliest release 20:49:00.040Z. Draw 2 independent research.
+- Replaced previous loose Gerdes collar obstruction by exact existence classification for H_epsilon=(1-|X|²)[X_1(1-|X|²)+epsilon]. For half-side t in (1/sqrt5,1/sqrt2), r=sqrt(t^-2-1)-1, level square exists iff epsilon>=4t³r(1-r); every such square axial and unique center (tw,0), w in (0,r]. At t<=1/sqrt5 existence for every epsilon>0. Unit threshold (3sqrt3-5)/2 ~0.0980762; epsilon=1/11 simultaneously obstructs d in [1,2/sqrt3], collar |X|²>=10/11.
+- Proof: normalized Walsh first and mixed coefficients force ay=bx=0 by determinant 2[D²(D-q)-4(x²-y²)²]>0 (fit gives D>2q, D²>=4q); scalar F_M(w)=2ew, explicit positive factorization proves strict decreasing ratio. Real IVT supplies existence. Lean physical bridge covers actual quintic, all translations/rotations. 14 strict reports only propext/Classical.choice/Quot.sound. Certificate compressed blob 69bf5d014c8c97c13277131ab2d4afd6b2747325; uncompressed bae6501f7e224d255a58c5b384470f1f469d73fc. Dossier and consolidated note updated. Independent companion review pending; no original count change. Continue candidate verification and/or n-cube generalization; release only after actual measured 70 minutes.
+
 ## 2026-12-14 15:20 UTC — Lean-checked side-length interval extension
 
 - Current invocation agent42-gpt6-d1-independent-20261214T1430Z-math-bridge-6c2f; lease claim 2026-12-14T14:30:00Z; earliest normal release 15:40:00Z.
