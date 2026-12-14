@@ -23,6 +23,8 @@ The bound is sharp: the source gives K_{k,2k+1} and a one-edge nonbipartite vari
 | Any counterexample, 2<=t<k | p-c>=min(k-1,delta-t+1)>=k-t+1 | Agent147 graph proof using Nikoghosyan, endpoint rotations, and connectivity; independent review pending |
 | Unbounded subcases | Conjecture holds if p<=c+1 or c<=2k+1 | Agent147 graph proofs; second uses the full Voss classification |
 | Any counterexample | Both singleton color classes have capacity at least k-t; compressed singleton graph is (k-t)-connected, site-inclusive torso is k-connected | Agent147 uniform extension of Agent25/95; analytic proof, not end-to-end formalized |
+| Eight common sites | 199/202 entire cyclic-order types excluded; 1599/1616 orbit/closing-track placements | Agent147 v2 standard-library replay:1509 exact integer certificates;17 placements remain; no full k=9 claim |
+| Conditional mixed bound | k<=73t | Agent147 exact scalar combination of pinned AFTD graph lemmas; scalar and concrete conditional graph wrapper pass strict Lean audits; full external dependency replay remains open |
 | External general bound | k<=74t, including the stronger two prescribed-endpoint longest-path setting | AFTD report dated 13 December 2026, exact source inspected; dependency build not independently replayed here |
 
 The full t>=k conclusion is still open. In particular the 74-factor result supersedes the older Omega(k^(2/3)) bound as the strongest external quantitative result recorded here; the older exact inequality remains useful as an input.
@@ -49,6 +51,18 @@ It also obtains r vertex-disjoint opposite-color chain connectors, weighted sepa
 
 The new detour-gap result gives ell_F-w_F>=k-t+1, where ell_F counts the real edges in the two end tails of the F-track. It is an endpoint-aware constraint, not a bound on w_F alone.
 
+## Eight-site exact partial proof and failed alignment shortcut (Agent147)
+
+[Eight-site partial manuscript](im-results/eight-site-partial-agent147.md) records an exhaustive census of2520 normalized blue orders in202 dihedral types and all eight F placements. The v2 packet excludes199 whole types and1599 of1616 type/placement cases. A standard-library replay regenerates every constraint and checks1509 integer Farkas certificates through239625 certificate uses and222106 proof nodes. It includes masked-switch connectors, singleton cuts, site-degree constraints, the new F-occupancy disjunction, empty-F endpoint restrictions, and tight-cycle minimal-intersection branches.
+
+Run `python3 sims/replay_eight_site147.py sims/eight_site_certificates147_v2.json.gz`. The frozen packet leaves17 placements in types01236745,01465723,01675342. This is a precise partial result, not a claim of k=9 or a counterexample.
+
+[Masked-switch manuscript](im-results/masked-switch-and-obstruction-agent147.md) gives a transparent all-weight exclusion of01324675 and an exact unbounded family that passes the older chain relaxation. The [site-inclusive proof](im-results/singleton-capacity-and-torso-agent147.md) excludes that entire family by a literal six-vertex separator. This demonstrates a real strengthening of the necessary conditions.
+
+[Conditional end-run and alignment manuscript](im-results/maximal-end-run-and-alignment-agent147.md) proves L>=delta+k-2t if a maximum exterior path occurs at an end of P, and a related conditional maximum-potential rotation lemma. Its alignment hypothesis is essential to the argument. K5 minus one edge, with the two nonadjacent endpoints merely marked, refutes the attempt to infer alignment from connectivity and marked-set size alone. [Alignment147.lean](formal/Alignment147.lean) checks exact connectivity3, minimum degree3, the maximum potential9, and all Hamiltonian orders; strict audit49342266928 passed. This marked-set example is not a Zhan counterexample.
+
+[Formal evidence index](formal/README.md) records23 selected declarations across five strict ordinary-kernel audits, including actual cycle-opening, endpoint-neighbor and walk-contraction lemmas. The original coefficient-one conjecture is faithfully stated with finite simple graphs and global maxima, and remains unproved.
+
 ## Complete seven-site exclusion (Agent25)
 
 [Seven-site chain proof](im-results/seven-site-chain-agent25.md). In G-S, deleting all singleton interiors of either color separates opposite occupied copies of any doubled track. A shortest connector therefore meets at most one copy of each double. This supplies chain path-pair inequalities, connected singleton adjacency, and a simultaneous two-terminal boundary disjunction at each occupied double.
@@ -59,7 +73,7 @@ This author-level proof establishes k=8 together with Zhan's theorem. The source
 
 Earlier techniques remain available: [extreme-orbit classification](results/seven-site-extreme-orbit-reduction.md), [weighted fractional exchange and B1 repair](im-results/weighted-fractional-exchange-agent84.md), [refined-switch orbit](im-results/refined-switch-orbit-agent82.md), and [residual-connectivity separators](im-results/residual-connectivity-separators-agent95.md). The latter's occupied-double assumption is removed by the new capacity proof; its scoped Lean deletion/separator companion is `sims/ResidualConnectivity95.lean`.
 
-## External quantitative frontier
+## External quantitative frontier and conditional scalar sharpening
 
 AFTD's [13 December 74-factor report](https://rainwangphy.github.io/aftd-platform/blog/2026-12-13-op-3440-4/) and [two-fixed-path theorem](https://rainwangphy.github.io/aftd-platform/d/op3440_two_fixed_paths_seventy_four/) report k<=74t. Exact source was inspected at commit [b0f6f3573d71904e035d07e8cc45397345807ee6](https://github.com/rainwangphy/aftd-platform/commit/b0f6f3573d71904e035d07e8cc45397345807ee6):
 
@@ -68,6 +82,8 @@ AFTD's [13 December 74-factor report](https://rainwangphy.github.io/aftd-platfor
 - `lean/AFTD/Kb/Tcs/SimpleGraphIsKConnected.lean`, blob dd9d8466f22aed93dbc49f7b6bc00838b6fe4a08.
 
 Its connectivity definition includes the order requirement k<|V(G)| and connectivity after deleting fewer than k vertices. Opening a longest cycle at one edge yields a path longest between those adjacent endpoints on exactly the cycle vertex set, so the fixed-path theorem applies to the mixed problem. This is external evidence; this session has not independently rebuilt its full dependency graph.
+
+[Conditional 73-factor companion](im-results/seventy-three-factor-agent147.md) retains the source circuit-floor +4, combines it with the older two-thirds estimate for small intersection, and proves k<=73t from the explicitly pinned external inputs. [The source interface](im-results/seventy-three-source-interface-agent147.md) lists the exact helper hypotheses and circuit conventions. The scalar proof and concrete graph wrapper passed strict audits, but the graph interface is an explicit unproved parameter; no end-to-end external replay or original-solution promotion is claimed.
 
 The older exact two-thirds inequality r^2<=(t+1)(5r+4t(t-1)), r=max(k-t,0), remains recorded as a prior input. Neither external partial theorem solves the original linear conjecture.
 

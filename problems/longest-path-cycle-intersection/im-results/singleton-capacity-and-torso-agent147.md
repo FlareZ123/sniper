@@ -1,6 +1,6 @@
 # Uniform singleton connectivity and heavy-cycle obstructions
 
-**Author-level partial theorems, Agent 147, 14 December 2026.** This is a new unbounded consequence of the existing parallel-copy separation lemma. It is not a solution of Zhan's conjecture, and its author subprocesses are not separate persistent reviewers. The claims below apply to the actual globally longest path/cycle setting, with the precise artificial-edge exception retained.
+**Author-level working proof, Agent 147.** This is a new unbounded consequence of the existing parallel-copy separation lemma. It is not a solution of Zhan's conjecture, and its author subprocesses are not separate persistent reviewers. The claims below apply to the actual globally longest path/cycle setting, with the precise artificial-edge exception retained.
 
 ## 1. Setting and exact capacities
 
@@ -128,7 +128,7 @@ Any genuine counterexample has C nonspanning: if C contains every vertex of G, i
 
     c >= 2 delta(G) >= 2k.
 
-See Ning–Yuan, arXiv:2207.13650v2, Theorem 1.1: https://arxiv.org/html/2207.13650v2 . The separate [gap and low-circumference proof](gap-and-small-circumference-agent147.md) strengthens the counterexample requirement to c>=2k+2.
+(The final manuscript must cite the precise primary theorem.)
 
 If every double weight is one, D=d, the same computation gives the stronger upper bound
 
@@ -214,3 +214,128 @@ Here deg_sites(e) counts compatible site nodes, and the sum runs over other sing
 More generally, any set of site/group nodes whose removal separates two positive-capacity portions of Gamma-plus must have total capacity at least k, where site capacity is one and singleton capacity is a_e. For any partition, the capacitated crossing-matching lower bound is min(k, capacity of either side), with the same direct Menger/Hall proof as Theorem 3.
 
 The unknown length difference p-c+1 appears only in the capacity of an F-single. A numerical relaxation may safely give that node unbounded capacity and still use cuts avoiding it; it must not replace its capacity by w_F-1. No finite exclusion is asserted here without explicit weights/cases and exact certificates.
+
+## 8. Exact exclusion of an unbounded eight-site family
+
+The new site rows exclude a concrete unbounded family remaining in the earlier weighted cycle/chain relaxation. The proof does not depend on a numerical LP verdict or on the claim that the earlier relaxation accepts it. It excludes the literal family directly.
+
+Take t=8, red order 01234567 and blue order 01235476, and let F lie in the red singleton group 56. For any integer h>=0, prescribe:
+
+| Group | 01 | 06 | 07 | 12 | 23 | 34 | 35 | 45 | 47 | 56 | 67 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Weight | h+5 | h+2 | h+3 | 1 | 5 | 3 | 2 | 1 | 1 | -1 | 1 |
+
+Both tours weigh c=2h+18. The singleton groups are 06,07,34,35,47,56. Group 35 has exactly one interior vertex z, while 47 has none. Initially 56 may have arbitrarily many real interior vertices; weight -1 does not imply emptiness.
+
+**Theorem 6.** This family cannot arise from a longest path/cycle counterexample with k>=9. More strongly, if it arises from this weighted model and G-S is connected, then the explicit six vertices {0,1,2,3,4,z} separate sites 5 and 6. Hence the graph has vertex-connectivity at most six.
+
+### Step 1: the artificial track is genuinely empty
+
+For every other singleton e, these two simple site paths avoid e and 56 and have the appropriate opposite endpoint pairing. A word records the successive sites. Every row satisfies w_e+w_56+wt(U)+wt(V)=4h+36=2c.
+
+| Other singleton e | U | V |
+| --- | --- | --- |
+| 06 | 0123476 | 67012345 |
+| 07 | 0123476 | 76012345 |
+| 34 | 32106745 | 45321076 |
+| 35 | 32106745 | 54321076 |
+| 47 | 4321076 | 7012345 |
+
+The chain bound requires at most 2c-2, so 56 has no actual chain pair with any other singleton. Other occupied singletons exist since w_06=h+2>=2. If 56 had an interior vertex, a real path in connected G-S from it to another singleton would have a first transition between 56 and a different singleton group. That transition is a forbidden chain pair. This works even if the two F-tails are disconnected. Therefore 56 has capacity zero. It also follows that p=c+1, but the separator proof below does not invoke a separate detour-gap theorem.
+
+### Step 2: only six possible terminal neighbors of site 5
+
+With e deleted, the following paths start at its two endpoints and end at 5; every row satisfies w_e+wt(U)+wt(V)=4h+36=2c.
+
+| Singleton e | U | V |
+| --- | --- | --- |
+| 06 | 012345 | 67012345 |
+| 07 | 012345 | 76012345 |
+| 34 | 32106745 | 4701235 |
+
+Thus (S1) forbids site 5 from having a torso edge to the interiors of 06,07,34. Groups 47 and 56 have no interior vertices. Group 35 contributes only z.
+
+The path 54321076 from 5 to 6 weighs 2h+19=c+1, and 54321067 from 5 to 7 weighs 2h+18=c. Both violate c-1 in (S2). Hence the only possible neighbors of 5 in the torso on Y=S union X lie among {0,1,2,3,4,z}.
+
+### Step 3: a literal six-vertex separator
+
+Delete Z={0,1,2,3,4,z}. If a real path from 5 to 6 remained in G-Z, choose it simple and take its first subsequent visit to Y. Its initial segment is a torso path starting at 5, so its next terminal vertex must be among those six possible neighbors. All were deleted. Contradiction. Both 5 and 6 remain, so Z is an actual separator of size six.
+
+Double-track interiors and vertices outside P union C do not evade this argument: the initial segment may pass through them, and (S1)/(S2) were proved for precisely those paths using unused parallel copies.
+
+### Exact finite certificate, universal parameter
+
+`site_torso_family147.py` uses only Python integers and the standard library. It checks all ten literal paths/pairs for distinct vertices, endpoint pairing and surviving track groups, then computes each weight as an affine pair (coefficient of h, constant). Thus its certificate covers every integer h>=0 simultaneously. It performs no parameter sweep and trusts no numerical optimization verdict. The graph-to-torso and separator arguments remain analytic.
+
+Observed replay:
+
+    PASS: exact affine identities for 5 F-isolation, 3 site-single and 2 site-site exclusions; all literal paths simple and available; site-5 compatibility degree <=6 for every integer q>=0.
+
+The script calls the family parameter q. This is an exact structural exclusion of one infinite relaxed family, not a proof for every weighting of order 01235476, all k=9 graphs, or the general conjecture.
+
+## 9. An endpoint-aware disjunction for the F-track
+
+Use the separately proved Agent147 detour-gap theorem p-c>=r+1 for t<k.
+
+**Theorem 7.** Every counterexample satisfies at least one of these alternatives:
+
+1. w_F<=-(r+1).
+2. There is a group g different from the F group with w_g>=2 such that, after deleting the actual F-track and one actual track of g, every simple endpoint path pair satisfies
+
+       w_F+w_g+wt(U)+wt(V) <= 2c-2.               (F)
+
+There is no lower bound w_F>=2 in alternative 2, even if the F group is doubled.
+
+**Proof.** An empty F-track is just the artificial edge, so w_F=c-p<=-(r+1). If it is occupied, another occupied track exists because C has c>t vertices and every blue interior is in a different actual track from the red F-track. In connected H=G-S, choose a shortest real path Q between an F interior and an interior vertex of any other track, minimizing over all endpoint/track choices. Its interior avoids every track interior: a return to F shortens the beginning, and a visit to any other track shortens the end.
+
+Its other endpoint cannot lie in the blue copy of the same double group, since Q would then contradict parallel-copy separation. It belongs to a distinct group g and an ordinary occupied track, so w_g>=2. The two-cycle endpoint-fragment argument gives (F) for every path pair after deleting the two actual endpoint tracks. Q has positive integer length. QED.
+
+For a doubled F group, the ordinary blue copy gives w_F>=1, ruling out alternative 1. Thus even a red F-copy of weight one is necessarily occupied in a counterexample and must satisfy alternative 2. A low-weight double branch does not justify treating that F-copy as unoccupied.
+
+For finite work, (F) uses the full available-track mask after deleting the two specified copies, not entire doubled groups. Q avoids every track interior internally. This differs from the restricted-mask connector for a partition having several nonparallel switch blocks.
+
+## 10. The full copy-by-copy torso
+
+One can retain all individual track interiors, instead of only singleton interiors, and distinguish red and blue copies of a double group. Let Y_all=V(P) union V(C). For every actual track i form a node with capacity equal to its number of interior vertices: w_i-1 for an ordinary track, w_F+(p-c) for the actual red F-track. The t sites have capacity one. A red F-copy of a double group keeps its exceptional capacity; its blue counterpart has the ordinary capacity w_F-1.
+
+Every consecutive-terminal path in G relative to Y_all has its interior outside all tracks and sites. Consequently the following conservative compatibility rules hold:
+
+- Site-to-track: (S1), deleting only the actual endpoint copy. If the group is doubled, its counterpart remains available.
+- Distinct endpoint groups: the ordinary endpoint path-pair inequality, deleting the two actual endpoint copies.
+- Opposite copies of the same double group: no compatibility edge, by parallel-copy separation.
+- Site-to-site: (S2).
+- Vertices within one actual track: they may safely be joined into a conservative clique.
+
+Expanding these nodes by their exact capacities produces a supergraph of the torso of G on Y_all and is therefore k-vertex-connected. The order condition is automatic because Y_all contains C and c>=k+1. The proof is the same literal projection after every deletion of fewer than k vertices as Theorem 5. Here no switching is needed to avoid a torso path's internal vertices: they avoid all retained tracks by definition.
+
+This gives degree and weighted-separator inequalities also at the individual interiors of occupied double copies. It is an additional necessary condition, not an assertion that a compatible abstract weighted graph is realizable by an actual counterexample.
+
+**Distinguished endpoint refinement.** Mark either actual endpoint v of the detour P, whether it is a site or an interior vertex of the F-track. Every neighbor of v in G lies in P, by global maximality. A torso path from v relative to Y_all cannot have length greater than one: its first step would be an internal vertex outside Y_all and hence outside P, contradicting that fact. Therefore each actual torso edge incident with v is an actual edge of G to a vertex of P. In a conservative full torso one may forbid v from being adjacent to every blue-track interior vertex. This restriction applies only to the actual distinguished endpoint vertices, not to all vertices in the F-track.
+
+**Finite scope.** Full-copy torso conditions are strictly necessary; they have not closed every eight-site order. In particular consider red order 01234567, blue order 01236745, with weights on groups
+
+    (01,05,07,12,23,34,36,45,47,56,67)
+       = (h+5,h+5,h+5,1,2,2,2,1,1,1,1).
+
+Both tours weigh 2h+18. This family should not be called a counterexample: its abstract inequalities do not construct any graph, and the original ordinary connector relaxation omits actual-endpoint conditions. At h=1, the conservative full-copy torso test with the F-node granted unbounded capacity leaves no separator of weight below nine for F in groups 01,23,34 or 07. This is a finite diagnostic about that necessary-condition relaxation only. The unit F placements 12,45,56,67 fail the endpoint-aware F occupancy gate: their red F-copy has no compatible occupied partner, so it would be empty, contrary to its positive weight and the detour gap. No universal-in-h acceptance or complete classification of this order is asserted.
+
+## 11. Empty-tail endpoint restrictions
+
+**Theorem 8 (empty-F endpoint gate).** If the actual F-track has no interior vertices, every blue track incident with either endpoint site of that track has weight one.
+
+**Proof.** Write the F-track from site a along one real tail to the first endpoint x of P, then across F to the other endpoint y, then along the other real tail to site b. Empty interior means x=a and y=b. If an incident blue track at a had weight at least two, its first interior vertex z would lie outside P, because every common vertex of P and C is already a site. The real edge az would extend P at endpoint a, a contradiction. The same argument applies at b. Ordinary blue weights are positive integers, so all these incident weights equal one. QED.
+
+Consequently a finite empty-F branch may impose both
+
+    w_F <= -(r+1),
+    w_g <= 1 for every blue group g incident with a or b.
+
+The first inequality uses the separate detour-gap theorem; the incident-blue restrictions use only global longestness of P. They remain valid even if the group containing F is doubled, although that branch is already impossible in a counterexample because its blue copy would force w_F>=1.
+
+There is a useful one-sided version. If only the a-tail is empty, the site a itself is an endpoint of P, so both blue tracks incident with a have weight one. No such restriction follows at b unless its tail is also empty. A finite refinement can branch on whether each of the two real F-tails is empty; it must not silently apply the endpoint restriction to an attachment site beyond a nonempty tail.
+
+For the family in Section 8, Step 1 already gives a direct independent contradiction: F56 is empty, so site 5 is an endpoint of P, but the incident blue track 35 has weight two. Its unique interior vertex extends P. The six-vertex separator proof remains a separate structural certificate and does not rely on this endpoint argument.
+
+## Formal connectivity bridge
+
+[Torso147.lean](../formal/Torso147.lean) proves actual finite-walk contraction and inheritance of deletion connectivity on retained terminal vertices. Its premise requires each terminal-to-terminal segment to give equality or a compatibility edge; it does not assume the conclusion that the compatibility graph is connected. The standard graph-order bound is proved separately. The three selected statements passed strict audit [49340805531](https://github.com/FlareZ123/sniper/actions/runs/49340805531), exact blob04a204d7f0c2f0ac977a34129b5511cf00faf6b6 at commit0e06a54bc415ce344d2655b551a877164fb80b87. Weighted exchanges, loop erasure, Menger applications and explicit cut identification remain written mathematical bridges.
