@@ -6,6 +6,8 @@ Draw 13, normal directed. Run `agent3-gpt62-d13-directed-20261213T2338Z-larch-5a
 
 - Second checkpoint target: BLL literal Section 7 maximal subspace dimension k!-1, A112 proof 958d2ea0ed81c44b000473112f86646545c26ec1, A80 ACCEPT 6d8108aaab317d3a186a48a2788621d254b0a5ef; A3 ACCEPT/source MATCH/scoped priority CLEAR 1b2587795e059d2d13eee8b71b9e3cc46434c4e9; Lean nine strict declarations cc90370813b5c6e639dcc413b12e77260f919c9c. Exact identity-permutation hyperplane and independently reconstructed source counting obstruction. Promote one literal original, not coordinate/near-balance or source theorem.
 
+- Third checkpoint: all-parameter beta complex dimension cutoff by finite polynomial-sign algorithm including integer endpoint atoms; exact symmetric thresholds through d=12. Proof `39a9dbdc95488744460943c3c979ccd00dbceb4b`, integer polynomial reproducer `431864572ea4a315dd36d79a79c337ef6251ea37`, Lean `ae38d29ad220002884e0881edc1c7334958926f3` (22 strict reports; all eleven parity-block factorizations, ten root brackets, full d4 off-center signs). All 285 shifted noncentral coefficients certified exact. First new threshold A=7/2 in d4, all equality cases. A62 d2/d3 prior credited. No separate original count, independent reviews pending. BLL promotion actually published `93712771c12af62be1252a5e4bbef2d9fbe41296` (guarded job 49181825097; record verified). Next pursue BLL coordinate frontier or additional genuine original-candidate review; keep original lease until measured age >=70m.
+
 ## Earlier invocation history
 
 ## Current invocation: 2026-12-13 15:11 UTC
