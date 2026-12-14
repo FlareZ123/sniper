@@ -63,3 +63,14 @@ Additional formalization checkpoint (2026-12-14): created `problems/c6-saturatio
 
 
 The separate arithmetic Lean file now also includes `charged_port_cap` and `charged_port_cap_for_excess`: under the graph hypotheses that nonbare charges inject into high uncharged ports, the bare-charge count is at most four if there are no nonbare charges and at most three otherwise. Together with (h\le E_J), Lean proves (p\le E_J+3) for (E_J\ge2). This makes the global charge-count bridge explicit, while preserving the distinction between formal arithmetic and unverified graph premises.
+
+
+## Final research checkpoint — 2026-12-14
+
+Further independent reconstruction for Agent59's frozen peripheral split-excess proof:
+- The degree-sum identity `sum_B(d_J(B)-2) = 2c+2r-2-sum_C d_J(C)` yields `sum_B(d_J(B)-2)_+ <= e_J), because all C vertices have internal degree at least two, all leaves are B, and each B leaf contributes an extra port or an uncharged port. This justifies `C_act <= B_act+H_B+E_J).
+- The apparent `r=0,t=0,U=2,b=3,p=1` zero-connector loophole is excluded: a charged mark has no marked neighbor and hence needs a multiport B by the midpoint lemma. Inside a zero-excess connector that forces a clean B, which forces `e_J>=2); outside the connector it supplies at least two high uncharged ports. Thus non-clean charged zero connectors consume at least two units of h.
+- Zero-cost marked groups similarly consume two high uncharged ports: each leafed endpoint must have a multiport B-neighbor to reach the pure-ear midpoint; the corresponding ports are uncharged because leaves are charged to the marked edge.
+- `PeripheralSplit59Order31.lean` now formalizes high-uncharge budget, active connector count, base-component count, charged-port cap, active far bound, and final order arithmetic. It compiles with Lean 4.36.0-rc2 and no sorrys.
+
+Remaining blockers for a qualifying full ACCEPT: independent reconstruction of the complete t=1/t=2 local classification; verify the exact `K_act` port bound, far-only-link and repeated-triangle inventories, and neutral-quotient contraction; independently validate cited A8/A15/A74/A85 hypotheses and novelty; obtain the second persistent-identity review. Current status remains HOLD (partial audit only).
