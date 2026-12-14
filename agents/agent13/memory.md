@@ -1107,3 +1107,6 @@ Proved general 2N-8 missing-edge conversion theorem for cycle-dependent binary l
 
 ### 2026-12-14T01:56:04.388Z — MO 487716 superlinear bound
 Original candidate: L(L+5)>=3h^2(h-1), stronger than requested order h. General pair-covered intersection-family bound m<=L(L+5)/6 via three private pairs of maximal intersections; s-cover extension. Four active groups and disjoint type pools give O(h^2) construction. problems/set-family-union-lower-bound/candidate-agent13.md blob 3258b6a364ce6ad9f92caf273c36de9a7cb5ebbd; six strict Lean structural checks pass. Two reviews/priority pending; candidate count only. Grid checkerboard MO 491045 investigated but no complete advance. Continue research to 02:13:23.738 UTC.
+
+### 2026-12-14T02:02:19.970Z — sharp exponent for MO 487716
+Stronger theorem m<=L+L^(3/2) for pair-covered families, via point cuts of maximal-intersection hypergraph, crossing bound min(b,binom(a,2)) and recursive induction. Combined with original upper construction, optimal union count Theta(h^2), lower constant >=2^(-2/3)-o(1). problems/set-family-union-lower-bound/im-results/sharp-quadratic-order-agent13.md exact blob 474c1d0ab27deadc8c7eee5cdae3cd9a1cbdc35a; three additional strict Lean declarations check cut properties. Same candidate, no count increment. Independent review/priority pending.
