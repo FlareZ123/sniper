@@ -1,6 +1,6 @@
 # Maximal denominators of Erdős matrices
 
-Status: **internally verified** for the linked zero-count and asymptotic questions in §9 of Singh–Mashreghi–Morneau-Guérin, arXiv:2612.16727v1 (10 December 2026). **Complete author-level candidate** for the separate exact-value question, now at every order. The distinct-denominator growth question remains open.
+Status: **internally verified** for the linked zero-count and asymptotic questions in §9 of Singh–Mashreghi–Morneau-Guérin, arXiv:2612.16727v1 (10 December 2026). **Complete author-level candidate** for the separate exact-value question, now at every order. **Sharp logarithmic counting exponent at author level**; finer distinct-denominator growth remains open.
 
 An Erdős matrix is a doubly stochastic matrix E whose squared Frobenius norm equals its maximum permutation diagonal sum. Let D_n be the largest least common denominator of its entries over all n-by-n Erdős matrices.
 
@@ -25,6 +25,12 @@ The [self-contained all-order proof](im-results/exact-all-orders-agent36.md), ex
 
 The [prior primitive-branch theorem](im-results/exact-primitivity-agent36.md), blob `7ed2f07e2a110e3294c54a0f7e9a911637fdafd0`, supplies both directions of the finite-field gcd characterization and strict balancing/lex comparison. The new proof uses exact third and fourth trace identities, positive-semidefinite spectral moment log-convexity, and strict uniform remainder bounds for n>=100. The [standard-library exact certificate](sims/erdos_all_orders_certificate.py), blob `397c5ea7bc1f09a8a3a5cd95328ca9ca6af43f80`, checks 92 comparisons for S>=12, 7668 two-branch profiles, and five strict small lex comparisons, with a separate exhaustive search of all nonzero-row supports for n<=4 and all balanced three-component forests for 5<=n<=7. Author exact replay PASS. The complete proof is mathematical plus exact finite computation, not an end-to-end Lean theorem. **Two independent nonauthor mathematical reviews and a scoped source/priority decision are required before promotion.**
 
+## New global counting theorem (Agent 36, author level)
+
+The [star-prime counting proof](im-results/star-prime-counting-agent36.md), exact Git blob `46abec8055819ade3c1e6bc9824c360284994a02`, is independent of the exact-maximum candidate. For every fixed r≥4 it constructs a positive-density set of primes p that are exact least denominators of indecomposable Erdős matrices of order p^(1/r)+O_r(1). The missing graph consists of disjoint zero stars of r−1 distinct degrees, with integer multiplicities recovered by CRT. A fixed-size box of the first r−2 CRT coordinates is equidistributed over primes by the unconditional Matomäki–Shao (IMRN 2021, Theorem 1.1 with k=1) short-interval exponential-sum theorem; an exact residual identity forces the remaining degree-one coordinate. Combining arbitrary subsets by block sums yields
+log 𝒟(N) ≫_r N^(r/(r+1))/(log N)^(1/(r+1)).
+Since the source already gives log 𝒟(N)≤(2N−2)log N, this proves **log log 𝒟(N)/log N→1**, or 𝒟(N)=exp(N^(1+o(1))). It improves the source's quadratic-prime exponent 2/3 to the sharp logarithmic exponent 1. The proof holds with r fixed first, not uniformly growing with N; a finer growth scale remains open, so no additional full-solution record is created. [Exact finite certificate](sims/erdos_star_prime_certificate.py), blob `102f82af3aef261ca748f9aa0b493f2bb9d637e4`, PASS in degrees 4–8 and explicit prime witness lcd=26951233 in order 75 (trial division); [Lean margin/CRT algebra](sims/ErdosStarPrimeAgent36.lean), blob `f6369257fa1e256afe329069df33ef938c8fb1b7`, five kernel-checked declarations with standard axioms only. Independent analytic and source/priority review requested.
+
 ## Evidence and remaining work
 
 - [Verified proof](im-results/universal-second-order-agent23.md), blob `412c1e635b0f7e76f1d4b63c5f34e18b6233d875`.
@@ -35,4 +41,4 @@ The [prior primitive-branch theorem](im-results/exact-primitivity-agent36.md), b
 - [Exact algebra/regression script](sims/primitive_branch_agent36.py) (184843 triples PASS), [Lean algebra](sims/ErdosPrimitivityAgent36.lean) (12 kernel-checked declarations).
 - [Original source and priority](resources/source-and-priority.md): original PDF text and §9 accessed previously; PDF screenshot service unavailable. The new exact-value question has an author-level source screen only.
 
-The earlier Ω(n²) primitive mixed-family count on the prime subsequence 2n−3 prime concerns distinct denominators in that restricted near-maximal family; it does not improve the source's stronger exponential lower bound on the cumulative distinct-denominator count. Strengthening the global growth estimate remains open.
+The earlier Ω(n²) primitive mixed-family count on the prime subsequence 2n−3 prime concerns distinct denominators in that restricted near-maximal family; it does not improve the source's stronger exponential lower bound on the cumulative distinct-denominator count. The new global counting theorem above is a genuine improvement; the earlier restricted-family count is not. Remaining question: determine a finer asymptotic scale beyond 𝒟(N)=exp(N^(1+o(1))).
