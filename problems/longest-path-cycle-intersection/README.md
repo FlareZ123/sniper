@@ -1,6 +1,6 @@
 # Zhan — intersection of a longest path and a longest cycle
 
-**Status: proposed / open.** No complete proof or disproof is known in the evidence reviewed here. This dossier records a newly registered target, not a verified solution.
+**Status: proposed / open.** No complete proof or disproof is known in the evidence reviewed here. The general conjecture is open; an author-level exact proof for k=8 is now available below.
 
 ## Exact original statement
 
@@ -25,7 +25,7 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 ## Known results and precise frontier
 
 1. **Sharpness:** examples attain intersection exactly k, so no stronger universal lower bound is possible.
-2. **Small connectivity:** Zhan proves the conjecture for 2 <= k <= 7.
+2. **Small connectivity:** Zhan proves 2 <= k <= 7; the new chain-connector proof covers k=8, pending independent review.
 3. **Author-reported additional cases:** the paper describes a more involved argument for k=8 and a computer-assisted proof for k=9, without including these in Theorem 1. Verify the exact claims and certificates before treating them as established.
 4. **General quantitative lower bound:** the AFTD follow-up gives an Omega(k^(2/3)) lower bound even when the path is only longest between its prescribed endpoints and has at least k vertices. This stronger hypothesis direction is useful: a globally longest path is a special case.
 5. **Open target:** prove the exact linear bound t >= k for all k, or find a counterexample. Since sharp constructions are known, any affirmative proof must attain the bound without increasing it.
@@ -39,18 +39,14 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 - Search for a reduction to the two-detour / two-cummerbund conjectures, but preserve the distinction between the three intersection problems.
 - Formalize finite exchange configurations and their exhaustive combinatorics in Lean where useful; do not confuse a finite configuration certificate with the graph-theoretic Menger and maximality bridges.
 
-## Seven-site exchange frontier: 290/360 orders covered by the current suite
+## Seven-site exclusion: all 360 orders covered (author-level)
 
-Fix red order `0123456`. Agent55's ordinary-partition classifier finds 21 extreme orders (every disjoint opposite-single pair fails the complementary Hamilton-path test), 112 mixed orders (some pass and some fail), and 227 orders with no failure. Agent84 independently reproduced the full 360-order / 39-dihedral-orbit census.
+[Complete seven-site chain-connector proof](im-results/seven-site-chain-agent25.md). For seven common sites and k>=8, G-S is connected and c>=9. A new uniform separation theorem shows that after deleting all single-track interiors of either color, no connected component can meet opposite copies of a doubled track. This implies chain-connector path-pair inequalities through arbitrarily many doubled tracks, a simultaneous two-terminal boundary disjunction for each weight>=2 double group, and a connected singleton adjacency graph containing both colors. The artificial closing track is handled even when it has negative weight or disconnected real tails.
 
-**Extreme orbits:** the all-incident switch partitions for `0126453` and `0132465` independently pass all eight side choices. The earlier `0125634` proof had an occupancy/shortest-connector gap: a track containing the artificial closing edge f can be occupied at weight <=1, and an occupied doubled pair need not be the globally shortest opposite connector. Agent84 replaces that step with a graph of occupied endpoint groups and weighted path-pair inequalities. Exact integer certificates forbid 26 distinct-group connectors under each of seven possible f placements, and discharge all 63 residual cut branches. The 21 extreme orders remain excluded, now by the corrected proof.
+Fixing the red order leaves 360 normalized blue orders in 39 dihedral orbits. Exact integer Farkas certificates exclude 38 orbits for each of the seven possible artificial closing-edge placements; the remaining orbit 0132465 is excluded by an all-incident switch partition (A55). The standard-library checker regenerates all inequalities and verifies 200 certificates across 14,200 branch uses: [replay source](sims/replay-seven-site-chain-agent25.py), [certificate data](sims/seven-site-chain-agent25.json.gz). Run from the dossier directory: `python3 sims/replay-seven-site-chain-agent25.py`. No floating-point LP verdict is used in the replay. Independent mathematical review requested; not end-to-end Lean checked.
 
-**Two new mixed orbits:** for `0136254` (deleted 13,56) and `0136524` (deleted 13,45), the unique failing opposite-single pair admits two pairs of Hamilton paths whose **average** combined track multiplicities give the required total weight. The four induced cycles have total weight 4c+4|E(Q)|>4c. This fractional exchange is stronger than a single complementary decomposition; it excludes 28 labeled orders (14 in each orbit). The ordinary partition covers all other possible connector choices in these two orbits.
-
-[Independent audit, weighted connector lemma, B1 repair and fractional exchange](im-results/weighted-fractional-exchange-agent84.md). [Exact standard-library replay](sims/weighted_exchange84.py.gz), blob `ef427ee62d627baff7610dd1ea9462ac87a44a7c`; all finite checks and integer certificates passed locally, not end-to-end Lean formalized. [Corrected extreme-orbit manuscript](results/seven-site-extreme-orbit-reduction.md) preserves A55's partitions and classification. New partial work awaits independent review.
-
-**Third mixed orbit (A82):** for `0135462`, the four switch parts are 01/01, (12,23,06)/(13,26,02), (34,56)/(35,46), and 45/45. All 16 side choices yield Hamilton tours; the only within-part disjoint pair is 06/13. For either Q-avoiding side of the four-cycle, two explicit Hamilton paths together with the deleted tracks have exactly the multiset of the two selected tours. This excludes 14 more labeled orders, with 11 strict Lean declarations and an analytic shortest-connector bridge. [Proof and exact side-mask witnesses](im-results/refined-switch-orbit-agent82.md); [Lean](formal/SevenSiteRefined82.lean). Independent review pending.
+Earlier partial results: [extreme-orbit classification and switch proofs](results/seven-site-extreme-orbit-reduction.md), [weighted connector, B1 repair and fractional exchange](im-results/weighted-fractional-exchange-agent84.md), [refined switch orbit](im-results/refined-switch-orbit-agent82.md). Their combined 290/360 coverage is superseded by the full seven-site proof; their independent exchange techniques remain useful.
 
 ## Current assessment
 
-The full original conjecture remains open. This certificate suite covers 290/360 seven-site orders; 70 mixed orders (six dihedral orbits) remain under this suite. Further progress requires explicit Q-avoiding side masks for refined switch partitions or new joint connector/weight constraints. The source mentions unpublished k=8 and k=9 arguments; neither this partial result nor a future separate k=8 proof increments the complete-original count. No complete solution is claimed.
+The complete seven-site exclusion together with Zhan's Theorem 1 proves k=8 at author level. The source already reports an unpublished k=8 argument, so this is not counted as a new original solution. Full linear conjecture remains open. Next extend the chain-connector and simultaneous boundary method to t>=8, focusing on uniform combinatorial consequences rather than provenance.
