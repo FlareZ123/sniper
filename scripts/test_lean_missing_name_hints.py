@@ -23,6 +23,14 @@ class HintsTests(unittest.TestCase):
         self.assertEqual(unresolved_names(raw+b"broken", names), [])
         self.assertEqual(unresolved_names(raw, ["foo\n#eval 0"]), [])
 
+    def test_late_missing_name_in_expanded_scope(self):
+        names = [f"n{i}" for i in range(32)]
+        raw = diagnostic(65, "Unknown constant `n31`")
+        self.assertEqual(unresolved_names(raw, names), ["n31"])
+        self.assertEqual(unresolved_names(raw, names + ["overflow"]), [])
+        with self.assertRaises(ValueError):
+            hint_program(names + ["overflow"])
+
     def test_bounded_hint_rows(self):
         row = dict(requested="good", count=5, matches=["A.good", "B.good", "C.good", "D.good"])
         raw = diagnostic(7, "SNIPER_NAME_HINT " + json.dumps(row), "information")

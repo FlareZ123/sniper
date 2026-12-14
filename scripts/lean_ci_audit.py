@@ -8,7 +8,8 @@ import zlib
 from pathlib import Path
 import subprocess
 
-from audit_lean_axioms import NAME, SHA, audit, blob_sha, checkpoint, sha256
+from audit_lean_axioms import (NAME, SHA, MAX_NAMED_DECLARATIONS, audit,
+                              blob_sha, checkpoint, sha256)
 from audit_lean_statements import MAX_JSON_BYTES, parse_statements, strict_audit, statement_audit_scope
 from replay_lean import SOURCE_PATH
 from inventory_lean_declarations import inventory, page_spec
@@ -64,8 +65,9 @@ def verify_prepared_gzip(prepared, request):
 
 def names(csv, *, required=False):
     values = [value.strip() for value in csv.split(",")] if csv else []
-    if (required and not values) or len(values) > 16 or len(set(values)) != len(values) or not all(NAME.fullmatch(v) for v in values):
-        raise ValueError("use comma-separated distinct simple qualified names (1-16 declarations, 0-16 allowed axioms)")
+    limit = MAX_NAMED_DECLARATIONS if required else 16
+    if (required and not values) or len(values) > limit or len(set(values)) != len(values) or not all(NAME.fullmatch(v) for v in values):
+        raise ValueError("use comma-separated distinct simple qualified names (1-32 named declarations, 0-16 allowed axioms; strict statement audits remain at 16)")
     return values
 
 

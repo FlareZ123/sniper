@@ -10,7 +10,8 @@ import shutil
 import subprocess
 import time
 
-from lean_missing_name_hints import MAX_AUDIT_LOG, hint_program, parse_hints, unresolved_names
+from lean_missing_name_hints import (MAX_AUDIT_LOG, MAX_NAMED_DECLARATIONS,
+                                     hint_program, parse_hints, unresolved_names)
 
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.(?:[A-Za-z_][A-Za-z0-9_']*|[0-9]+))*")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -177,8 +178,8 @@ def add_name_hints(lean, out, timeout, record, unchanged):
 def audit(source, names, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=120,
           expected_blob=None, revision=None, source_label=None, allow=(), kernel_replay=False):
     names, allow = list(names), list(allow)
-    if not 1 <= len(names) <= 16 or len(set(names)) != len(names) or not all(NAME.fullmatch(n) for n in names):
-        raise ValueError("select 1-16 distinct simple qualified declaration names")
+    if not 1 <= len(names) <= MAX_NAMED_DECLARATIONS or len(set(names)) != len(names) or not all(NAME.fullmatch(n) for n in names):
+        raise ValueError("select 1-32 distinct simple qualified declaration names")
     if not all(NAME.fullmatch(n) for n in allow):
         raise ValueError("allowlist requires exact simple qualified axiom names")
     if timeout <= 0 or source.suffix != ".lean":

@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from lean_missing_name_hints import validate_rows
+from lean_missing_name_hints import MAX_NAMED_DECLARATIONS, validate_rows
 
 MAX_MANIFEST = 2 * 1024 * 1024
 LOG_BYTES = 1024
@@ -143,7 +143,7 @@ def preview_unresolved_names(record, directory, root, label):
             not isinstance(record.get("audit"), dict) or record["audit"].get("status") != "fail"):
         return
     names = record.get("declarations")
-    if (not isinstance(names, list) or not 1 <= len(names) <= 16 or
+    if (not isinstance(names, list) or not 1 <= len(names) <= MAX_NAMED_DECLARATIONS or
             not all(isinstance(n, str) and 0 < len(n) <= MAX_NAME for n in names)):
         return
     path = directory / "audit.log"
@@ -220,7 +220,7 @@ def describe(directory, root):
     if isinstance(results, list):
         info["cases"] = [fields(row, ("id", "status", "exit_code", "error")) for row in results[:4]
                          if isinstance(row, dict) and "id" in row]
-        outside = [row for row in results[:16] if isinstance(row, dict)
+        outside = [row for row in results[:MAX_NAMED_DECLARATIONS] if isinstance(row, dict)
                    and isinstance(row.get("outside_allowlist"), list) and row["outside_allowlist"]]
         info["outside_allowlist_count"] = len(outside)
         info["outside_allowlist"] = [dict(declaration=compact(row.get("declaration"), 120),

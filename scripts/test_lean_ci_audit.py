@@ -54,6 +54,24 @@ class PinTests(unittest.TestCase):
                                           expected_blob=self.blob, revision=self.rev,
                                           source_label=self.source, allow=["propext", "Quot.sound"])
 
+    def test_expanded_named_scope_keeps_other_limits(self):
+        names = [f"n{i}" for i in range(32)]
+        for overrides in (dict(declarations=",".join(names + ["overflow"])),
+                          dict(declarations=",".join(names[:17]),
+                               statements_json=json.dumps({n: "True" for n in names[:17]})),
+                          dict(declarations=",".join(names[:17]),
+                               statements_json='{"n0":"True"}', statement_subset=True),
+                          dict(allowed=",".join(names[:17]))):
+            with self.subTest(overrides=overrides), self.assertRaises(ValueError):
+                self.invoke(**overrides)
+            self.assertFalse(self.out.exists())
+        request = self.invoke(declarations=",".join(names))
+        self.assertEqual(request["declarations"], names)
+        with patch("lean_ci_audit.audit", return_value=0) as mock:
+            self.assertEqual(run(self.out, self.root / "audit", kernel_replay=True), 0)
+            self.assertEqual(mock.call_args.args[1], names)
+            self.assertTrue(mock.call_args.kwargs["kernel_replay"])
+
     def test_inventory_selector_uses_exact_historical_bytes(self):
         request = self.invoke(declarations="@inventory:4:2", allowed="")
         self.assertEqual(request["inventory"], {"offset": 4, "limit": 2})

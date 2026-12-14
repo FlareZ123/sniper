@@ -15,7 +15,7 @@ on:
         default: ''
 
       audit_declarations:
-        description: "Named audit (1-16 names) or @inventory / @inventory-noninternal[:OFFSET:LIMIT]; inventory limit 1-32, no allowlist"
+        description: "Named audit (1-32 names; strict 1-16) or @inventory / @inventory-noninternal[:OFFSET:LIMIT]; inventory limit 1-32, no allowlist"
         required: false
         type: string
         default: ''
@@ -99,7 +99,9 @@ jobs:
           elif [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW$LEAN_AUDIT_STATEMENTS" || "$LEAN_AUDIT_KERNEL_REPLAY" == true || "$LEAN_AUDIT_STATEMENT_SUBSET" == true ]]; then
             test -n "$LEAN_AUDIT_DECLARATIONS"
             test -z "$LEAN_PROBLEM"
-            if [[ "$LEAN_SOURCE" == *.lean.gz ]]; then
+            comma_only="${LEAN_AUDIT_DECLARATIONS//[^,]/}"
+            if [[ "$LEAN_SOURCE" == *.lean.gz || ${#comma_only} -ge 16 ]]; then
+              python3 scripts/test_audit_lean_axioms.py
               python3 scripts/test_lean_ci_audit.py
               python3 scripts/test_lean_audit_diagnostics.py
             fi

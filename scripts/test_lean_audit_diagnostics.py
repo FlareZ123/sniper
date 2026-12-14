@@ -169,6 +169,21 @@ class DiagnosticsTests(unittest.TestCase):
         logpath.write_bytes(b"x" * (MAX_AUDIT_LOG + 1))
         self.assertEqual(len(capture(self.root)), 2)
 
+    def test_expanded_scope_late_axiom_and_missing_name(self):
+        names = [f"n{i}" for i in range(32)]
+        results = [dict(declaration=n, outside_allowlist=[]) for n in names]
+        results[-1]["outside_allowlist"] = ["Unexpected.ax"]
+        write_manifest(self.root, {"schema": 1, "status": "audited-outside-allowlist",
+                                  "declarations": names, "results": results})
+        manifest = capture(self.root)[0]
+        self.assertEqual(manifest["outside_allowlist_count"], 1)
+        self.assertEqual(manifest["outside_allowlist"][0]["declaration"], "n31")
+        write_manifest(self.root, {"schema": 1, "status": "audit-failed-or-input-changed",
+                                  "audit": {"status": "fail"}, "declarations": names})
+        (self.root / "audit.log").write_text(json.dumps(
+            {"severity": "error", "pos": {"line": 65}, "data": "Unknown constant `n31`"}))
+        self.assertEqual(capture(self.root)[1]["unresolved_requested_names"], ["n31"])
+
     def test_namespace_hint_preview_keeps_failed_audit(self):
         record = {"schema": 1, "status": "audit-failed-or-input-changed",
                   "audit": {"status": "fail"}, "declarations": ["good"],

@@ -8,6 +8,8 @@ import re
 
 MAX_AUDIT_LOG = 256 * 1024
 MAX_NAME = 1024
+# Shared single-source named-audit bound; strict propositions and batches retain their own limits.
+MAX_NAMED_DECLARATIONS = 32
 MAX_MATCHES = 4
 MARKER = "SNIPER_NAME_HINT "
 SIMPLE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.(?:[A-Za-z_][A-Za-z0-9_']*|[0-9]+))*")
@@ -35,7 +37,7 @@ run_cmd do
 
 
 def valid_names(names):
-    return (isinstance(names, list) and 1 <= len(names) <= 16
+    return (isinstance(names, list) and 1 <= len(names) <= MAX_NAMED_DECLARATIONS
             and all(isinstance(n, str) and 0 < len(n) <= MAX_NAME
                     and SIMPLE_NAME.fullmatch(n) for n in names)
             and len(set(names)) == len(names))

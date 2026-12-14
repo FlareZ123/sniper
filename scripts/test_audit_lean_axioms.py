@@ -72,6 +72,35 @@ class RunnerTests(unittest.TestCase):
                          expected_blob=blob_sha(self.data), allow=allow)
         return code, json.loads((self.out / "manifest.json").read_text())
 
+    def test_expanded_named_audit_one_compile_all_diagnostics(self):
+        names = [f"n{i}" for i in range(32)]
+        with self.assertRaises(ValueError):
+            audit(self.source, names + ["overflow"], self.out)
+        self.assertFalse(self.out.exists())
+        def fake(lean, args, out, log_name, timeout):
+            if log_name == "compile.log":
+                (out / "SniperAuditSource.olean").write_bytes(b"mock compiled artifact")
+                raw = b""
+            else:
+                self.assertEqual(log_name, "audit.log")
+                self.assertEqual((out / "SniperAxiomAudit.lean").read_text(),
+                                 "import SniperAuditSource\n" + "".join(
+                                     f"#check @{n}\n#print axioms {n}\n" for n in names))
+                raw = b"".join(diagnostic(2+2*i, f"{n} : True") +
+                               diagnostic(3+2*i, f"'{n}' does not depend on any axioms")
+                               for i, n in enumerate(names))
+                raw = raw.replace(b"'n31' does not depend on any axioms",
+                                  b"'n31' depends on axioms: [Unexpected.ax]")
+            (out / log_name).write_bytes(raw)
+            return {"status": "pass", "exit_code": 0}
+        with patch("audit_lean_axioms.subprocess.check_output", return_value="Lean (version 4.36.0-rc2, fake)"), \
+             patch("audit_lean_axioms.execute", side_effect=fake) as execute:
+            self.assertEqual(audit(self.source, names, self.out), 2)
+        self.assertEqual(execute.call_count, 2)
+        record = json.loads((self.out / "manifest.json").read_text())
+        self.assertEqual([r["declaration"] for r in record["results"]], names)
+        self.assertEqual(record["results"][-1]["outside_allowlist"], ["Unexpected.ax"])
+
     def test_success_and_outside_allowlist(self):
         code, manifest = self.invoke(["propext"])
         self.assertEqual(code, 2)
