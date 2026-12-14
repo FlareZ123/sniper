@@ -35,8 +35,20 @@ Large d makes fixed head subgroup infinite-index. Seven checked supporting
 Lean declarations PairExtractor32.lean (propext, Quot.sound only).
 Do not conflate finite expansion with all finite-index sources.
 
-Next: attack dense critical bands or saturated odd profiles; finite-index
-small-orbit positive parsing remains open. Do not duplicate A76's marker lane.
+Second checkpoint published `6e96c9fa8c4ea08ab30fc3f4162549ecde8d2f5b`.
+Third result: [positive-sum exact-type mixing](../../problems/weighted-prefix-cardinality/im-results/positive-sum-type-mixing-agent32.md)
+gives T_(k,A)(x,y)<=C exp(-c k)+C/d for all central types of any
+uniform-gap action, eliminating log d stationary loss. Key: nonnegative
+sum of all time/type cells, telescoping resolvent norm; conditional split
+over O(sqrt(r)) typical types, sum r^(-1/2) -> fixed central block
+contraction, iterate good blocks and split both halves. Finite expanding
+O(n) packing now requires d>=M log(n+2), same odd budget conditions.
+Rational replay: 32 actions, 4320 exact splits, 448 mixture/moment checks.
+Analytic author-level; not complete original solution.
+
+Next: seek saturation-aware low-rank budget or density estimates beyond
+uniform expansion. Small-index positive parsing remains open. Do not
+duplicate A76's marker lane.
 
 ## Previous invocation state (16:49 UTC)
 
