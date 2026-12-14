@@ -83,6 +83,16 @@ The selected internal-edge subgraph is a pseudoforest: each low vertex has one o
 
 This proves that the δ≥3 terminal forest can always be augmented with two *chosen* control incidences per leaf while retaining a highly restricted overlap pattern. Important caveat: the union of these edges need not have degree exactly two at every leaf. An internal edge chosen by one low vertex is still incident with its other endpoint in Y, which may itself have chosen a different internal control; that creates an additional, unpaired contribution at the other endpoint. A shared internal edge couples two paths. Thus the original identity (D(y)=d_C(y)-2d_T(y)=0) from the source no longer holds automatically. Moreover, a shared internal edge is one physical edge but serves as a control incidence in two leaf paths, so the source's two independent control-label permutations (each of size |Y|) cannot be used verbatim. The Hall-difference step must be replaced by a labeling argument for this constrained incidence system. It does **not** yet prove that the controls can be labeled with the required opposite residues. The all-vertex auxiliary multigraph (J^*\) and the joint residue-realization problem described above remain the next step.
 
+### One-pivot variant (smallest reserved control set)
+
+An even smaller control skeleton is available. Since (d_F(y)\ge2) for every (y\in Y), choose **one** nonterminal crossing edge (p_y\) at each leaf. These pivot edges are pairwise distinct because each has a unique (Y)-endpoint, and are disjoint from the terminal edges. Thus
+\[
+|T\cup P|=2t\le |E(F)|\le m.
+\]
+All internal (Y)-edges and all other crossing edges remain in (H=E(G)\setminus(T\cup P)). This avoids every shared-control issue and does not distinguish low- and high-cut-degree leaves.
+
+For any fixed assignment of residues to (T\cup H), the residue required on (p_y\) to make the leaf sum zero is uniquely determined. Since each pivot belongs to exactly one leaf, these (t) leaf equations are independent at the pivot-variable level. The unresolved issue is entirely global: do the required pivot residues have the same multiset as the residues of the (t) labels left for (P), while the induced center sums can all be kept nonzero? The total residue identity couples these equations to the centers and to the fixed residue counts of ([m]); a designated exceptional leaf may be needed when the global sum condition fails. The one-pivot construction is the most economical structural reduction found so far, but no permutation theorem establishing its residue multiset condition has been proved.
+
 ### Residue-balancing control count at δ≥3
 
 The previous internal-control construction can be simplified at the level of residue equations: **do not reserve any internal (Y)-edge as a control.** Leave all such edges in (H).
