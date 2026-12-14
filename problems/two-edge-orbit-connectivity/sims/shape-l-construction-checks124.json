@@ -1,0 +1,227 @@
+{
+  "cases": [
+    {
+      "construction": "two-line-graphs",
+      "parameter": 3,
+      "vertices": 9,
+      "edges": 18,
+      "degree": 4,
+      "connectivity": 3,
+      "generator_count": 3,
+      "subgroup_vertex_orbit_sizes": [
+        3,
+        6
+      ],
+      "subgroup_edge_orbit_sizes": [
+        6,
+        12
+      ],
+      "triangles_at_U": [
+        3
+      ],
+      "triangles_at_W": [
+        2
+      ],
+      "hub_deletion_component_sizes": [
+        3,
+        3
+      ],
+      "checked_cuts_by_size": [
+        1,
+        9,
+        36
+      ],
+      "total_checked_cuts": 46,
+      "elapsed_seconds": 0.0,
+      "result": "PASS"
+    },
+    {
+      "construction": "two-line-graphs",
+      "parameter": 4,
+      "vertices": 16,
+      "edges": 48,
+      "degree": 6,
+      "connectivity": 4,
+      "generator_count": 4,
+      "subgroup_vertex_orbit_sizes": [
+        4,
+        12
+      ],
+      "subgroup_edge_orbit_sizes": [
+        24,
+        24
+      ],
+      "triangles_at_U": [
+        8
+      ],
+      "triangles_at_W": [
+        6
+      ],
+      "hub_deletion_component_sizes": [
+        6,
+        6
+      ],
+      "checked_cuts_by_size": [
+        1,
+        16,
+        120,
+        560
+      ],
+      "total_checked_cuts": 697,
+      "elapsed_seconds": 0.002,
+      "result": "PASS"
+    },
+    {
+      "construction": "two-line-graphs",
+      "parameter": 5,
+      "vertices": 25,
+      "edges": 100,
+      "degree": 8,
+      "connectivity": 5,
+      "generator_count": 5,
+      "subgroup_vertex_orbit_sizes": [
+        5,
+        20
+      ],
+      "subgroup_edge_orbit_sizes": [
+        40,
+        60
+      ],
+      "triangles_at_U": [
+        15
+      ],
+      "triangles_at_W": [
+        12
+      ],
+      "hub_deletion_component_sizes": [
+        10,
+        10
+      ],
+      "checked_cuts_by_size": [
+        1,
+        25,
+        300,
+        2300,
+        12650
+      ],
+      "total_checked_cuts": 15276,
+      "elapsed_seconds": 0.047,
+      "result": "PASS"
+    },
+    {
+      "construction": "two-line-graphs",
+      "parameter": 6,
+      "vertices": 36,
+      "edges": 180,
+      "degree": 10,
+      "connectivity": 6,
+      "generator_count": 6,
+      "subgroup_vertex_orbit_sizes": [
+        6,
+        30
+      ],
+      "subgroup_edge_orbit_sizes": [
+        60,
+        120
+      ],
+      "triangles_at_U": [
+        24
+      ],
+      "triangles_at_W": [
+        20
+      ],
+      "hub_deletion_component_sizes": [
+        15,
+        15
+      ],
+      "checked_cuts_by_size": [
+        1,
+        36,
+        630,
+        7140,
+        58905,
+        376992
+      ],
+      "total_checked_cuts": 443704,
+      "elapsed_seconds": 1.816,
+      "result": "PASS"
+    },
+    {
+      "construction": "categorical-product-blocks",
+      "parameter": 3,
+      "vertices": 50,
+      "edges": 225,
+      "degree": 9,
+      "connectivity": 5,
+      "generator_count": 12,
+      "subgroup_vertex_orbit_sizes": [
+        5,
+        45
+      ],
+      "subgroup_edge_orbit_sizes": [
+        45,
+        180
+      ],
+      "triangles_at_U": [
+        12
+      ],
+      "triangles_at_W": [
+        0
+      ],
+      "hub_deletion_component_sizes": [
+        15,
+        15,
+        15
+      ],
+      "checked_cuts_by_size": [
+        1,
+        50,
+        1225,
+        19600,
+        230300
+      ],
+      "total_checked_cuts": 251176,
+      "elapsed_seconds": 1.784,
+      "result": "PASS"
+    },
+    {
+      "construction": "two-four-partite-blocks",
+      "parameter": 12,
+      "vertices": 30,
+      "edges": 180,
+      "degree": 12,
+      "connectivity": 6,
+      "generator_count": 20,
+      "subgroup_vertex_orbit_sizes": [
+        6,
+        24
+      ],
+      "subgroup_edge_orbit_sizes": [
+        72,
+        108
+      ],
+      "triangles_at_U": [
+        36
+      ],
+      "triangles_at_W": [
+        18
+      ],
+      "hub_deletion_component_sizes": [
+        12,
+        12
+      ],
+      "checked_cuts_by_size": [
+        1,
+        30,
+        435,
+        4060,
+        27405,
+        142506
+      ],
+      "total_checked_cuts": 174437,
+      "elapsed_seconds": 0.403,
+      "result": "PASS"
+    }
+  ],
+  "all_cases_pass": true
+}

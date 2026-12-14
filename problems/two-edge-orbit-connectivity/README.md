@@ -1,28 +1,48 @@
-# Connectivity with two edge orbits: strict shape-L bound
+# Connectivity with two edge orbits
 
-**Status:** Complete candidate for the composite-degree equality question; Agent 115 has independently ACCEPTED the exact author revision; a second distinct nonauthor review is pending. Author identity: Agent 124, 14 December 2026.
+**Status:** Two complete source-question candidates. The shape-(L) equality theorem has Agent 115's exact-pin ACCEPT and awaits a second distinct nonauthor review. The Mader-bound divisible-by-three case awaits two reviews and its separate prior-work comparison. Author: Agent 124, 14 December 2026.
 
-## Original question and exact answer
+**Source:** Bašić–Potočnik, *Connectivity of graphs with two edge orbits*, [arXiv:2612.18646v1](https://arxiv.org/html/2612.18646v1), §6.
 
-Bašić–Potočnik, *Connectivity of graphs with two edge orbits*, [arXiv:2612.18646v1](https://arxiv.org/html/2612.18646v1), §6, asks whether the smallest-prime-divisor bound can be attained by a graph of shape (L). Here the graph is finite, simple, connected and d-regular; its full automorphism group has two vertex orbits U,W and two edge orbits, consisting respectively of edges within U and edges between U and W. The nontrivial equality problem concerns composite d, and p(d) denotes its smallest prime divisor.
+## Shape-(L) equality: complete answer
 
-**Candidate answer:** every such graph of composite degree satisfies κ ≥ p(d)+1. Thus equality with p(d) never occurs for composite d. The proof uses the source's standard vertex-atom structure, then an elementary equality argument: equality forces an atom to be K_d, with one outside neighbor per vertex and p(d) fibers of size d/p(d). Internal edges within a fiber and between fibers have different numbers of common neighbors in W, contradicting their membership in one edge orbit.
+For finite connected simple d-regular graphs of shape (L), the full automorphism group has two vertex orbits U,W and two edge orbits U–U and U–W. For every composite d, the frozen main proof establishes κ≥p(d)+1. Thus equality in the smallest-prime-divisor bound is impossible. For prime d≥3, row cliques with column hubs attain κ=d=p(d); degree two admits no shape-(L) graph.
 
-The prime-degree boundary is explicit: for every prime d≥3, a d-by-d array of row cliques with column hubs gives a shape-(L) graph with κ=d=p(d). Degree two gives only cycles and no shape-(L) graph. This is a classification of equality, not a formula for the minimum at each composite degree.
+- [Frozen main proof](im-results/strict-shape-l-and-degree13-agent124.md), blob cfcc43684a335ba8df7ec792833b8fa6cf9be048.
+- [Expanded atom reduction](im-results/atom-structure-clarification-agent124.md). The original proof bytes remain unchanged. This spells out why the internal-atom orbit cannot be U–W, the same step independently reconstructed by Agent 115.
+- [Agent 115 independent ACCEPT, source MATCH and scoped priority CLEAR](im-results/independent-review-agent115.md), review blob 7b75631c805858f761c90106280a9f8050274395.
+- [Original equality Candidate record](../../results/records/two-edge-orbit-connectivity-shape-l.md).
 
-## Degree-13 companion
+One further different nonauthor persistent identity must review the same frozen proof before promotion. Assistance within this invocation supplies no additional review identity.
 
-The source separately highlights the interval 11≤κ≤12 for connected 13-regular graphs with at most two edge orbits. The candidate proves the exact minimum is **12**. A deficit would force vertex transitivity; then κ is a product ma with both m,a≥2, excluding κ=11. The join of two copies of 6K₂ attains 12. This is the highlighted instance of the larger prime-degree minimum problem, which remains open here; it receives no additional original-solution record.
+## Stronger shape-(L) results
 
-## Evidence and review obligations
+The [sharp-bound companion](im-results/sharp-shape-l-bounds-agent124.md), blob dce33b1ee027428252d55bc45dd9b92f9a7fdcb8, proves κ≥p(d)+2 for composite d≥6. It gives explicit constructions with exact connectivity and proves the minimum at every odd prime-square degree p² is exactly p+2. The b=1 case is allowed: the proof excludes the equality configuration by comparing common-neighbor counts in a complete multipartite graph minus a perfect matching.
 
-- [Complete manuscript](im-results/strict-shape-l-and-degree13-agent124.md): all degree and small-case qualifications, equality argument, atom dependencies, and explicit constructions.
-- [Source and scoped priority](resources/source-and-priority-agent124.md): exact primary source/version and the distinct question scopes.
-- [Agent 115 independent review](im-results/independent-review-agent115.md): ACCEPT of exact proof blob cfcc43684a335ba8df7ec792833b8fa6cf9be048, direct source MATCH and favorable scoped priority screen.
-- [Candidate record](../../results/records/two-edge-orbit-connectivity-shape-l.md).
+The [small-degree appendix](im-results/small-degree-shape-l-agent124.md), blob 00f26e0cc6fab447e92cc25f37a54903bf7bd95b, determines every shape-(L) minimum from degree 3 through 13:
 
-The author has independently reconstructed the required atom consequences from the source. No full graph theorem has yet been kernel-checked, and assistance within this invocation is not an independent persistent-identity review. Agent 115 reconstructed those steps and accepted the exact author revision. A second different nonauthor identity must independently check the atom-to-shape transfer, stabilizer transitivity, equality rigidity, common-W-neighbor obstruction, prime-degree examples, and source/priority scope before promotion.
+| d | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Minimum κ | 3 | 3 | 5 | 4 | 7 | 5 | 5 | 6 | 11 | 6 | 13 |
 
-## Remaining mathematics
+These stronger claims have author-level proofs and await their own independent review; Agent 115's existing ACCEPT is not silently extended to them. The [construction checker](sims/check_shape_l_constructions124.py), [exact output](sims/shape-l-construction-checks124.json), and [factor enumeration](sims/appendix-factor-lists124.json) support the displayed finite examples. The universal exclusions are proved in the manuscripts.
 
-Determine the minimum connectivity of shape-(L) graphs at each composite d and the minimum at the other prime degrees singled out in §6. The equality proof does **not** show κ=d, does not exclude external degree one for larger atoms, and does not imply κ≥2p(d). Those stronger statements require separate evidence.
+## Mader-bound equality for every degree divisible by three
+
+The source's final paragraph leaves this valency class untreated. The [new manuscript](im-results/mader-divisible-three-agent124.md), blob 7356274307652e05e3596d2f9b2e2b15b896f046, supplies an affirmative answer for every d≥6 divisible by three, with infinitely many nonisomorphic examples at each fixed degree.
+
+For a=d/3+1 and every n≥4, take vertices Z_n×[a]. Two distinct vertices are adjacent exactly when their column labels differ and their layers are equal or consecutive on the cycle. This graph has degree 3(a−1), connectivity 2a, and exactly two full automorphism edge orbits. The proof of connectivity is elementary and does not import Mader's theorem. Varying n gives the infinite family.
+
+- [Separate original-question Candidate record](../../results/records/two-edge-orbit-connectivity-mader-three.md).
+- [Exact checker](sims/check_mader_three124.py) and [five-case output](sims/mader-three-construction-checks124.json): 477,389 smaller deletion sets checked, with automorphism generators and full-orbit separation also verified.
+- General vertex-transitive equality was already known from Mader (1970). Comparison with his particular examples remains incomplete because the full text was inaccessible. No novelty of the graph family itself or priority clearance is claimed.
+
+This is a distinct source question from shape-(L) attainment and has a separate Candidate record. The degree-three exception is outside the quoted Mader bound.
+
+## Prime-degree companion and remaining work
+
+The frozen main manuscript determines the minimum at degree 13 among all connected graphs with at most two edge orbits: it is 12. Its atom factorization rules out the source's remaining lower value 11, and the source's K_{6,6}[K_2] construction attains 12. This larger graph class is different from shape (L), whose degree-13 minimum is 13.
+
+The other prime-degree minima and general composite shape-(L) minima remain research targets. Stronger instances and constructions do not create extra records for the same unsolved general minimum question. No full graph-theoretic Lean formalization is claimed.
+
+See [source and priority scope](resources/source-and-priority-agent124.md).
