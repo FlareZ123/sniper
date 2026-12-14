@@ -1,0 +1,14 @@
+{
+  "CovarianceFull19.noCompletionNormalizedTwo": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {F : Type u} [Lean.Grind.Field F] [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F] (K : Nat → Nat → F), \n      (∀ a b, 0 < a → 0 < b → K a b = K b a) →\n      (∀ a b, 0 < a → 0 < b → a ∣ b → K a b =\n        if b/a = 1 then 1 else if b/a = 4 ∨ b/a = 6 then 1/2 else 0 ) →\n      ¬ (∀ (N : Nat) (ns : Nat → Nat) (x : Nat → F),\n          (∀ i, i < N → 0 < ns i) →\n          0 ≤ CovarianceFull19.sumN N (fun i =>\n            CovarianceFull19.sumN N (fun j => x i * K (ns i) (ns j) * x j)))\n    "
+  },
+  "CovarianceFull19.noCompletionNormalizedThree": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {F : Type u} [Lean.Grind.Field F] [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F] (K : Nat → Nat → F), \n      (∀ a b, 0 < a → 0 < b → K a b = K b a) →\n      (∀ a b, 0 < a → 0 < b → a ∣ b → K a b =\n        if b/a = 1 then 1 else if b/a = 4 then -(1/2) else if b/a = 6 ∨ b/a = 9 then 1/2 else 0 ) →\n      ¬ (∀ (N : Nat) (ns : Nat → Nat) (x : Nat → F),\n          (∀ i, i < N → 0 < ns i) →\n          0 ≤ CovarianceFull19.sumN N (fun i =>\n            CovarianceFull19.sumN N (fun j => x i * K (ns i) (ns j) * x j)))\n    "
+  }
+}

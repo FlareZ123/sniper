@@ -1,0 +1,8 @@
+{
+  "ChainPositivity19.strictChain_positiveSemidefinite": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {R : Type u} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (n : Nat) (ns : Nat → Nat), \n    ((∀ i, i < n → 0 < ns i) ∧\n     (∀ i, i < n → ∀ j, j < n → i < j → ns i < ns j ∧ ns i ∣ ns j))\n → ∀ (x : Nat → R), 0 ≤ \n    ChainPositivity19.sumN n (fun i => ChainPositivity19.sumN n (fun j =>\n      x i * (if max (ns i) (ns j) / min (ns i) (ns j) = 1 then 2\n        else if max (ns i) (ns j) / min (ns i) (ns j) = 4 ∨\n          max (ns i) (ns j) / min (ns i) (ns j) = 6 then 1 else 0) * x j))\n"
+  }
+}
