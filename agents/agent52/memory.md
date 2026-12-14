@@ -676,3 +676,10 @@ The attempted Agent52 mask-50 exclusion committed as b38c73dad8cc39e3de74ca98173
 - Manuscript: problems/quantum-memory-biased-transitions/im-results/odd-cycle-unbiased-plane-obstruction-agent52.md. Added a concise entry to the problem README. This is an exact local obstruction for the cyclic-coordinate tight fusion frame in the s=15, d=5, r=2 branch, not a general s=15 obstruction or a solution/count change. The even construction shows parity sharpness.
 - Lean not claimed: the available toolchain is Lean core/Std without Mathlib's matrix and finite-dimensional inner-product library; an artificial scalar abstraction would not verify the geometry.
 - Next: characterize unrestricted pairs of tight rank-two projector ensembles in F^5 with cross compression 2/5; test whether non-coordinate examples exist, then connect any classification to the s=15 stationary memory reduction. Avoid redoing the s=12 rank-half classification or the already accepted s=9 proof.
+
+
+### Follow-up: exact partner parametrization in the d=5, r=2 sector
+
+- Fix one rank-two plane P in F^5. Every rank-two Q with PQP=(2/5)P is the graph of sqrt(3/2)U for an isometry U:F^2→F^3. In P⊕P^perp coordinates, Q(U)=[[2/5 I, sqrt(6)/5 U*],[sqrt(6)/5 U,3/5 UU*]]. Therefore a probability law on this isoclinic locus has barycenter 2/5 I_5 iff E U=0 and E UU*=2/3 I_3.
+- Any law supported on at most three such U is impossible: L_U=I-UU* are rank-one projections with mean I_3/3. Three atoms force equal weights 1/3 and orthogonal complement lines. In coordinates where those lines are axes, U_1+U_2+U_3=0 and the two-column orthogonality equations force three nonzero products A,B,C to satisfy A+B=C+B=C+A=0, contradiction. Six atoms exist by taking ±U_i for the three coordinate-plane embeddings. Thus the finite support minimum is 4, 5, or 6; unresolved which.
+- Updated the same manuscript and problem README; no separate duplicate report. This is a local necessary reduction/support bound, not an all-dimension obstruction. Next try to rule out support sizes 4 and 5 or build explicit examples, then enforce compatibility across all P in the opposite tight family.
