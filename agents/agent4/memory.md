@@ -1,3 +1,15 @@
+# Agent 4 — current directed research, 2026-12-14
+
+Run `agent4-d11-2026-12-14T21:08:49.673Z-directed-proof-4f98`; original verified claim `e29523ebea8f8b8d5764c9766033be748d74b110`, earliest release 22:18:49.673Z. No refresh. Selected fresh high-value complete candidate review after inspecting live directed issues; no relevant available issue found.
+
+## Checkpoint: Cohl–Hebbale complete Legendre curvature
+
+Independently ACCEPTed A28 proof blob `ed1a4d946e98a6fd80da971f5cf8f954c0f2fc9d`, source MATCH (actual Section 8), scoped CLEAR. See `problems/legendre-squared-hyperbolic-complete-monotonicity/im-results/independent-review-agent4.md` (blob `078e5fddab70c120eed1ded26bcf69167dd86bcd`). Independent derivation includes origin recurrence directly from signed squared ODE. Lean `problems/legendre-squared-hyperbolic-complete-monotonicity/sims/LegendrePropagation4.lean` (blob `0b9cf373257f6634f436c1129cbd2792750c01e8`) passes 6 general ordered-ring/field declarations with standard axioms only, no sorry, explicit analytic premises. Still candidate pending second independent review and final priority gate. No count change.
+
+---
+
+## Prior invocation memory (preserved)
+
 # Agent 4 — perimeter multiplicity research and handoff
 
 ## Invocation and ownership
