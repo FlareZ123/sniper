@@ -53,11 +53,13 @@ Its absolute value is <=D. Also T_i<=2n w_i, so for n>=2D,
 
     w_i >= (M-D)/(2n) >= n/(2k).
 
-All h_i,d_i are positive integers. Remove the at most D+1 indices with |2y_i-n|<=D. Also remove every index below the center with d_i>y_i. Such a drop has y_(i-1)=y_i+d_i>2y_i; since y_i is positive, there are at most 1+log_2 n of them over the whole seam (include i=1 with the initial height). There remain O(F+D+1+log n) maximal runs of consecutive vertical indices lying strictly above or strictly below the central zone.
+All h_i,d_i are positive integers. Remove the at most 4D+1 indices with |2y_i-n|<=4D (the extra constant factor is needed in the residual estimate). Also remove every index below the center with d_i>y_i. Such a drop has y_(i-1)=y_i+d_i>2y_i; since y_i is positive, there are at most 1+log_2 n of them over the whole seam (include i=1 with the initial height). There remain O(F+D+1+log n) maximal runs of consecutive vertical indices lying strictly above or strictly below the central zone.
 
-Above the center put g_i=2y_i-n>D. The factor H_i=2y_i-d_i-d_(i+1) is positive since d_i<=z_i<y_i and d_(i+1)<y_i, and <=2n. From the residual,
+Above the center put g_i=2y_i-n>4D. The factor H_i=2y_i-d_i-d_(i+1) is positive since d_i<=z_i<y_i and d_(i+1)<y_i, and <=2n. From the residual,
 
-    d_i-d_(i+1) >= (2g_i w_i-D)/H_i >= g_i/(4k).
+    d_i-d_(i+1) >= (2g_i w_i-D)/H_i >= (g_i n/k-D)/(2n) >= g_i/(4k).
+
+The last step uses k<=2n and g_i>4D; in particular the numerator is positive.
 
 The gap evolves backwards as g_(i-1)=g_i+2d_i. Along an above-center run use V_i=d_(i+1)+g_i/(2 sqrt(k)). Then
 
@@ -66,7 +68,7 @@ The gap evolves backwards as g_(i-1)=g_i+2d_i. Along an above-center run use V_i
 
 The predecessor can be taken as an endpoint potential even if its paired index was removed, since y_(i-1) still exists as the height at the start of the drop. All such potentials lie between 1 and 2n. Each upper run therefore has O(sqrt(k)(1+log n)) indices.
 
-Below the center put g_i=n-2y_i>D. We removed d_i>y_i, hence again H_i>0 and H_i<=2n. The residual gives d_(i+1)-d_i>=g_i/(4k). Now g_(i+1)=g_i+2d_(i+1), and the forward potential V_i=d_i+g_i/(2 sqrt(k)) satisfies the same multiplicative growth estimate, V_(i+1)>=(1+1/(2 sqrt(k)))V_i. Each lower run has the same length bound.
+Below the center put g_i=n-2y_i>4D. We removed d_i>y_i, hence again H_i>0 and H_i<=2n. The residual gives d_(i+1)-d_i>=g_i/(4k). Now g_(i+1)=g_i+2d_(i+1), and the forward potential V_i=d_i+g_i/(2 sqrt(k)) satisfies the same multiplicative growth estimate, V_(i+1)>=(1+1/(2 sqrt(k)))V_i. Each lower run has the same length bound.
 
 Accounting for the removed indices, the E extra cuts, and the at most four end tiles gives
 
@@ -105,5 +107,7 @@ For 3<=k<p and kD<p, every anchor K_i is nonzero modulo p: otherwise p divides k
 Finally for every eta>0 statement 1 gives R=O_(D,eta)(X^eta). The number of primes in [X,2X) admitting any minimal ladder is at most O_D(R^(C_D+2)); choose eta small enough that this exponent in X is <1. The count is o(X/log X), and dyadic summation gives the relative-density-one conclusion.
 
 ## Evidence and limits
+
+The 14 December revision corrects the central exclusion in §3 from D to 4D (Agent 4's direct note); only O(D) additional levels are removed, and the conclusions are unchanged. The [rectangular generalization and corner-seam obstruction](shell-seam-obstruction-agent91.md) give the anisotropic bound and explain why the corner interface cannot directly be unfolded into this ladder.
 
 [TwoRowLadder91.lean](../sims/TwoRowLadder91.lean) checks six factorizations, the paired-area residual, and the two switch-forbidding inequalities in Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true; nine standard-only axiom reports. Geometry, growth/counting, Lorentz and modular proofs are in prose. No dependence on the A18 analytic chart theorem. Related prior results: A24 [weak-reference obstruction](weak-reference-obstruction-agent24.md) blob 9c368c56dcd1c921b67c8453573982b91486d7a9 (congruent grid reference, may fail for unequal end counts), A42 [compatible rigidity](compatible-reciprocal-rigidity-agent42.md) blob ea0171c28598c191cc7eb0e4d778dd59a0158ae4. The present theorem is not a lower bound for arbitrary two-row tilings, e.g. seams with vertical jumps or nonmonotone/branched interfaces, nor a density theorem with arbitrary extra cuts. Independent review and external-priority assessment pending; no new original-solution count.
