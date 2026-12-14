@@ -91,6 +91,16 @@ The preceding argument applies to all four indices, and the next sentence claims
 
 The standard-library script sims/audit_zhao_li_five_cycle.py passes exact checks of $\Sigma^2=5I$, $(I+\Sigma)(\Sigma-I)=4I$, the ten support sign patterns, the sixteen odd-parity sign vectors up to global negation, and all degree-2/degree-4 monomial moments. It also verifies the Rademacher matrix identity (4) by exhaustive enumeration in dimensions 1–6. See [the audit report](im-results/zhao-li-five-cycle-exact-check.md). This does not verify the geometric support classification or the complete eigenvalue argument.
 
+### Overstated final spectral inequality
+
+The last displayed chain in Lemma 4.2 claims $s_4(D)>4$. This does not follow from the preceding formula: $s_4(Q)=(11-3\sqrt5)q-4$ can be negative (e.g. $q=1/2$), and $q s_4(Q)+4(1-q)$ is then about $1.073$, not greater than $4$. The needed contradiction is only $s_4(D)>0$, because $D=Y^\mathsf TY$ has at least four zero eigenvalues. The previous estimate $s_4(Q)+4(1-q)=(7-3\sqrt5)q\geq0$ and $0\leq q<1$ imply
+$
+q s_4(Q)+4(1-q)
+=q\bigl(s_4(Q)+4(1-q)\bigr)+4(1-q)^2
+\geq4(1-q)^2>0.
+$
+Together with $s_4(J_j)>4$ and $\delta_j>0$, this repairs the final contradiction. The printed $>4$ is a genuine algebraic error in the displayed chain, apparently locally repairable; see the detailed audit report.
+
 ### Remaining independent verification obligations
 
 - Reconstruct Lemma 1.2, especially the dependent rounding on $I$, the moment identity (4), and the strict deficit inequality.
