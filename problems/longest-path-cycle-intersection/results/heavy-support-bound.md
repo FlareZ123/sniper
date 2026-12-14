@@ -1,6 +1,6 @@
 # At least three heavy groups in the Zhan track model
 
-**Status:** established partial theorem; not a complete solution. Independent review of the written graph-theoretic steps is requested. This result does not increment the complete-solution count.
+**Status:** established partial theorem; not a complete solution. Independent review of the written graph-theoretic steps is requested. This result does not increment the complete-solution count. **Novelty:** new in the current repository synthesis; a literature-wide novelty assessment remains pending.
 
 ## Setting and inherited inputs
 
