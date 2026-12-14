@@ -182,6 +182,75 @@ The resulting unconditional asymptotic conclusion is
 \]
 This bound exceeds \(73/720\), so the alternative small-\(m\) case is covered. More detailed quantile and simultaneous extreme-band results remain in the [degree-18 note](nine-hit-small-modulus-density-agent104.md) and [complementary-bands note](complementary-modulus-bands-agent104.md).
 
+## 4.1. Stability between the minimum modulus and localized cost
+
+The explicit A-price also controls how a small localized nine-hit point fraction forces a modulus close to \(n/10\). Set
+\[
+ \lambda=\frac3{10^6},\qquad b=\frac{73}{720},\qquad
+ s=\frac{214911}{12500}.
+\]
+On the entire A interval the exact interpolation is
+\[
+ F_A(t)=\lambda+s(b-t)_+,\qquad x_+=\max(x,0).               \tag{11}
+\]
+Indeed \(s/720=(23882-3)/10^6\), and all later A-price values equal \(\lambda\).
+
+For an actual cover with minimum modulus \(m\), define
+\[
+ a=\max(m,\lfloor n/10\rfloor+1),\qquad
+ q=\max(0,\lceil bn\rceil-a),
+\]
+and
+\[
+ R(n,m)=s\left[qb-\frac{qa+q(q-1)/2}{n}\right].             \tag{12}
+\]
+This is exactly the sum of all positive excess A-prices \(s(b-d/n)\) at available integer moduli \(d\ge a\). Those moduli are \(a,\ldots,\lceil bn\rceil-1\); they lie below \(n/9\). Distinctness therefore bounds the chosen excess-price sum by \(R(n,m)\). Summing the certified row inequalities before inserting unused A prices gives the exact finite tradeoff
+\[
+ \boxed{(1+\lambda)A(n)\ge K(n)-R(n,m),}                   \tag{13}
+\]
+with \(K(n)\) defined in (9). This uses only the saved certificate and an arithmetic-progression sum.
+
+Here is a precise limiting formulation. Consider any sequence of existing covers with lengths tending to infinity, and write
+\[
+ \alpha_n=m/n,\qquad c_n=9A(n)/n.
+\]
+Every joint subsequential limit \((\alpha,c)\) satisfies
+\[
+ \boxed{c\ge
+ \frac9{1+\lambda}\left[
+ \frac{1128241}{720000000}
+ -\frac{s}{2}(b-\alpha)_+^2\right].}                       \tag{14}
+\]
+To justify the limit, every chosen modulus is greater than \(n/10\), so \(a=m\). Thus \(q/n=(b-\alpha_n)_++O(1/n)\), uniformly, and (12) gives
+\(R(n,m)/n=\tfrac{s}{2}(b-\alpha_n)_+^2+O(1/n)\).
+Also \(K(n)/n=1128241/720000000+O(1/n)\) by the already established quadrature formula.
+
+In particular, every limit pair with \(\alpha\ge b\) has
+\[
+ c\ge\frac{1128241}{80000240}
+   =0.014102970191089\ldots.                               \tag{15}
+\]
+Equivalently, if \(\liminf\alpha_n\ge b\), the localized nine-hit point fraction has limit inferior at least \(1.4102970191\ldots\%\).
+
+A concrete converse is
+\[
+ \boxed{\limsup c_n\le\frac7{500}=1.4\%
+ \quad\Longrightarrow\quad
+ \limsup\alpha_n\le
+ \frac{73}{720}-\sqrt{\frac{68647}{51578640000}}
+ =0.100235234193721\ldots<0.10025.}                        \tag{16}
+\]
+The square-root constant is exactly
+\[
+ \frac2s\left[
+ \frac{1128241}{720000000}
+ -(1+\lambda)\frac{7/500}{9}\right]
+ =\frac{68647}{51578640000}.
+\]
+To check the strict decimal comparison rationally, this constant exceeds
+\((73/720-401/4000)^2\) by \(1047601/30947184000000>0\).
+For the quantifiers in (16), take a subsequence realizing the limit superior of \(\alpha_n\), then a further subsequence on which the bounded \(c_n\) converges. Apply (14) and the assumed upper bound on its limit. No convergence of the original sequence is assumed.
+
 ## 5. Replay
 
 From the repository root:

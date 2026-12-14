@@ -112,4 +112,4 @@ Indeed if c=|R_i intersect sites|, then R_i contains 4-c supported saturated lea
 
 ## Remaining work
 
-Sparse B=0/1 configurations beyond these eight masks remain, as do the remaining mixed (1,1,2) configurations. The endpoint-support lemma strengthens their actual-support budgets and can be added to a finite necessary projection. Independent reconstruction of the new deductions and the cited graph/profile dependencies is still needed. No original solution-count increment follows.
+Sparse B=0/1 configurations beyond the exclusions remain. The [mixed partition is now closed at author level](mixed-completion-agent21.md), while the [odd-minimum continuation](sparse-odd-minimum-agent21.md) strengthens this note to h=0 and adds masks90/585, and the [mutual-support cover](mutual-support-cover-agent21.md) adds mask106. The endpoint-support lemma strengthens their actual-support budgets and can be added to a finite necessary projection. Independent reconstruction of the new deductions and the cited graph/profile dependencies is still needed. No original solution-count increment follows.

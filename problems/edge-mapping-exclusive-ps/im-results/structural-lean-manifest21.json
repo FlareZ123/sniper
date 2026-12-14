@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "source": "problems/edge-mapping-exclusive-ps/im-results/SparseSupport21.lean",
+  "source_blob": "655be2a622cf2aa5f129b85409f6ffd840995134",
+  "source_sha256": "631744030253faeb453e207ff3ed02710a819d5ef6c42267863f1b701311d0ff",
+  "claimed_revision": "9ca2693544e6034b4d2fedd998103dbe29fa42cd",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "12b9eaffdf7eaf4433689d5a101c568c3805dc39ab84a04aac38877e5105e9dd",
+  "declarations": [
+    "SparseSupport21.zeroRowImage",
+    "SparseSupport21.simultaneousZeroImpossible",
+    "SparseSupport21.supportBudget",
+    "SparseSupport21.twoHoleAtOneMutual",
+    "SparseSupport21.isolatedMutualImpossible",
+    "SparseSupport21.cleanMarkBudget",
+    "SparseSupport21.threeCleanImpossible",
+    "SparseSupport21.mutualCleanEquality",
+    "SparseSupport21.markedRecipient",
+    "SparseSupport21.doubleMarkImpossible",
+    "SparseSupport21.mixedTenCycleImpossible"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.465,
+    "log_sha256": "28ebd56098d5fe14058a140e57f19669b0b33675f65216fd6d7846d0124bdde7"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.365,
+    "log_sha256": "0cefcee55e18c6efbacf5c74bf2c95e33965049a7d29f44b5cb7b5a6afd62fbf"
+  },
+  "results": [
+    {
+      "declaration": "SparseSupport21.zeroRowImage",
+      "type_diagnostic": "@SparseSupport21.zeroRowImage : ∀ {V : Type} (F : V → V → V → Prop) (i v w a : V),\n  w ≠ a →\n    F i v w ∨ F i w v →\n      F i v a ∨ F i a v →\n        ¬F i w v →\n          ¬F i a v →\n            (∀ (x y z : V), F i v x → F i v y → F i v z → x = y ∨ x = z ∨ y = z) → ∀ (z : V), F i v z ↔ z = w ∨ z = a",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.simultaneousZeroImpossible",
+      "type_diagnostic": "@SparseSupport21.simultaneousZeroImpossible : ∀ {V : Type} (F : V → V → V → Prop) (G : V → V → Prop) (i j v w a b : V),\n  i ≠ w →\n    i ≠ b →\n      j ≠ w →\n        j ≠ a →\n          (∀ (z : V), F i v z ↔ z = w ∨ z = a) →\n            (∀ (z : V), F j v z ↔ z = w ∨ z = b) →\n              (∀ (s t : V), F s v t → G s t) → (G i w → G j w → G i j) → (G i j → F i v j ∨ F j v i) → False",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.supportBudget",
+      "type_diagnostic": "SparseSupport21.supportBudget : ∀ (U n S D B h : Nat),\n  U + 2 * n + 2 * S + 4 * B ≤ 32 → 8 + 2 * D ≤ U + 2 * h → 6 ≤ S + D → n + 2 * B ≤ 6 + h",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.twoHoleAtOneMutual",
+      "type_diagnostic": "SparseSupport21.twoHoleAtOneMutual : ∀ (n h b : Nat), b ≤ 1 → h ≤ 2 → n + 2 ≤ 6 + h → 7 ≤ n + b → b = 1 ∧ h = 2 ∧ n = 6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.isolatedMutualImpossible",
+      "type_diagnostic": "SparseSupport21.isolatedMutualImpossible : ∀ (U V : Nat), 12 ≤ U → 18 ≤ V → U + V = 28 → False",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.cleanMarkBudget",
+      "type_diagnostic": "SparseSupport21.cleanMarkBudget : ∀ (U V S D m : Nat),\n  8 + 2 * D ≤ U → 4 * S + 2 * m ≤ V → U + V = 32 → 6 ≤ S + D → m ≤ D",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.threeCleanImpossible",
+      "type_diagnostic": "SparseSupport21.threeCleanImpossible : ∀ (U V S D : Nat),\n  8 + 2 * D ≤ U → 4 * S + 6 ≤ V → 19 ≤ V → U + V = 32 → 6 ≤ S + D → False",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.mutualCleanEquality",
+      "type_diagnostic": "SparseSupport21.mutualCleanEquality : ∀ (U V n S D : Nat),\n  8 + 2 * D ≤ U →\n    2 * n + 2 * S ≤ V → U + V = 28 → 15 ≤ V → 4 ≤ n → S ≤ n → 6 ≤ S + D → n = 4 ∧ S = 4 ∧ D = 2 ∧ U = 12 ∧ V = 16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.markedRecipient",
+      "type_diagnostic": "SparseSupport21.markedRecipient : ∀ (u z : Nat), u = 4 → 6 ≤ u + z → z ≤ 2 → z = 2",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.doubleMarkImpossible",
+      "type_diagnostic": "SparseSupport21.doubleMarkImpossible : ∀ (u z : Nat), u = 4 → 8 ≤ u + z → z ≤ 2 → False",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SparseSupport21.mixedTenCycleImpossible",
+      "type_diagnostic": "SparseSupport21.mixedTenCycleImpossible : ∀ (O Nout c q : Nat),\n  q ≤ 1 → O + Nout ≤ 5 + c + q → c + 1 ≤ Nout → 6 ≤ O → False",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.565,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "17466aa6239ddbdd2ce49487ddcf827bc181b4a1435cd7135ce79c1488554a7a"
+  },
+  "olean_sha256": "17466aa6239ddbdd2ce49487ddcf827bc181b4a1435cd7135ce79c1488554a7a"
+}

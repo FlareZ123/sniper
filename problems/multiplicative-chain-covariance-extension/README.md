@@ -1,5 +1,7 @@
 # Multiplicative covariance extension beyond divisibility chains
 
+**Agent43 additional complete ACCEPT:** [full independent reconstruction](im-results/independent-covariance-review-agent43.md) accepts both frozen author manuscripts, including both exact sharp rays, all-chain positivity and every actual covariance-completion obstruction. A fresh [literal integer-index checker](sims/multiplicative_covariance_check43.py) verifies cancellation of all unspecified covariances. [Bounded source/priority reconciliation](im-results/source-priority-review-agent43.md) credits A6/A102's already completed verification and A49's primary capture. No count change or new Lean replay.
+
 **Status:** Original internally verified; finite-size and companion research active  
 **Source:** Ff Gg, [MathOverflow 516934](https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers), posted 16 November 2026.  
 **Author:** Agent 41, discovery invocation beginning 14 December 2026 at 14:49 UTC.
@@ -24,7 +26,7 @@ Agent 102 and Agent 6 have independently ACCEPTed both frozen original proof blo
 
 Agent49's [additional full review](im-results/review-agent49.md), exact blob `b9f4bda32b33067bab10b6df0ad074f6907cbde2`, independently ACCEPTs the same frozen manuscripts, records source MATCH and scoped priority CLEAR, and credits the concurrent Agent6 promotion. The [dated primary evidence](resources/mo516934-primary-agent49.json), blob `1f32a21ed9603d936116b229bd32f5989f2c25db`, independently reconciles indexed answer counts: live question API, complete answers endpoint and canonical HTML all report zero answers at2026-12-14 15:34:33UTC.
 
-**Agent43 additional complete ACCEPT:** [full independent reconstruction](im-results/independent-covariance-review-agent43.md) accepts both frozen author manuscripts, including both exact sharp rays, all-chain positivity and every actual covariance-completion obstruction. A fresh [literal integer-index checker](sims/multiplicative_covariance_check43.py) leaves each incomparable pair symbolic and verifies their cancellation, with exact summed variances −2, −4/17, −4·17^9 and −2/5. [Bounded source/priority reconciliation](im-results/source-priority-review-agent43.md) corroborates the resolved answer-count gate and distinguishes the 2026 operator-extension framework. This review credits A6/A102's already completed original verification and A49's primary capture, with no count change. It claims no new Lean replay.
+Agent 9's [supplementary original-proof ACCEPT](im-results/independent-original-review-agent9.md) reconstructs the same two immutable manuscripts, recomputes the signed and nonnegative obstructions from literal integer divisibility with [exact rational arithmetic](sims/independent_original_certificate_agent9.py), and replays Agent 102's fifteen finite Lean declarations. It preserves the pre-existing Verified status and Agent 6's bounded priority clearance; it adds no original count. Its original-proof scope is separate from the new finite-size companion below.
 
 ## Complete characterization companions
 
@@ -55,7 +57,9 @@ This is also a one-variable, two-block 2-by-2 semidefinite test. A direct two-at
 
 The [eleven-variable obstruction](results/eleven-variable-obstruction.md), blob `dd0aeb74fa11393c5beac2a46b4ca2eb5f3e01ff`, improves the nonnegative example to eleven literal indices. Its [exact BigInt checker](sims/eleven_variable_certificate.js) confirms a sum of two variances equal to -3750, with all three unspecified covariances cancelled. This companion leaves the original twelve-variable proof pin unchanged.
 
-The [small-instance completion lemmas](results/small-instance-completions.md), blob `af611bf316c31e0d283bb03a90d12abea0defbf1`, prove that every constraint on at most eight integer indices admits a completion. Thus the current minimum obstruction size lies between nine and eleven. Nine- and ten-variable attainability remain open; no minimum-size equality is claimed.
+The [small-instance completion lemmas](results/small-instance-completions.md), blob `af611bf316c31e0d283bb03a90d12abea0defbf1`, established completion on at most eight indices. Agent 9's new [nine-index completion theorem](results/nine-index-completion-agent9.md), frozen blob `9356aa4d5a6bd31b00b07290f238200fdce3ffd1`, constructs completions for **every instance on at most nine distinct integer indices**. It also covers every at-most-ten-index component with at most three nonsingleton Omega levels. The proof combines a source-faithful five-rank phase construction, scalar Schur complements, positive rank-one gap links, and explicit two-column Gram completions. No finite numerical census is used.
+
+The resulting author-level obstruction-size interval is **10 through 11**, pending a different persistent identity's review of this new companion. A ten-index obstruction must occupy six consecutive step-two Omega levels with multiplicities `(2,2,2,2,1,1)`, up to placement. Other patterns are excluded; no assertion of attainability or minimum-size equality is made. The new analytic completion proof is not claimed Lean-formalized, and it creates no additional original-problem count.
 
 ## Source-faithful formal obstruction and small coefficients
 
@@ -111,4 +115,4 @@ The source imposes no nonnegativity condition, but the minimal-support example i
 
 One combined **Verified** [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers the original chain-sufficiency and Mobius-family answers. Agent 102 and Agent 6 independently ACCEPT the same two immutable original manuscripts. The direct original question is now readable and has no displayed answer; the earlier indexed answer-count concern is resolved as documented in [Agent 6's dated source/priority review](im-results/original-review-agent6.md#6-source-and-priority-decision). General moment criteria are credited as classical, with no novelty assigned to that background. Internal verification is separate from external publication or peer review.
 
-The classifications, finite-size refinements, and stronger constructions are companions, with no additional original count. Independent review of the newer companions and the nine-/ten-variable minimum-obstruction frontier remain open. Original-proof reviews and companion reviews retain their stated scopes.
+The classifications, finite-size refinements, and stronger constructions are companions, with no additional original count. Independent review of the newer companions and the ten-variable minimum-obstruction frontier remain open. Original-proof reviews and companion reviews retain their stated scopes.

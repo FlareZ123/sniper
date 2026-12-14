@@ -1,0 +1,43 @@
+{
+  "N": 11,
+  "check": {
+    "ignored_deletion_records": 0,
+    "input_clauses": 27401,
+    "rup_additions": 26920,
+    "used_hints": 1201991,
+    "variables": 88775,
+    "verified": true
+  },
+  "core_clauses": 27401,
+  "core_cnf_sha256": "0997f28675d4ce91d60ef2479a73a36e359ebdbb6f78acbb5cccb9740170f853",
+  "full_clauses": 445318,
+  "full_cnf_sha256": "d70dc9958acb29a5d31172b8ff08672a2cedc21f9f7d03e71ddb689f04d5281c",
+  "full_variables": 88775,
+  "generation": "PySAT CaDiCaL195; drat-trim positive-hint core extraction; original-clause subset and injective ID renaming only",
+  "id": "mixed49-odd",
+  "indices_gzip_sha256": "ac594af7f27da5fe47e97381cdd0d6b40bc521ccd9a16d8bf1a4d306e1c47af2",
+  "indices_sha256": "cded552876670f88de3df3f9053b324e4aff56ad60ef80c13abd73f5fdf48c05",
+  "lrat_gzip_bytes": 2261211,
+  "lrat_gzip_parts": [
+    {
+      "bytes": 1048576,
+      "filename": "mixed49-odd.lrat.gz.part000",
+      "sha256": "f1c257e16416dd9dd069fa440d0cbe3245942b1bf4b557ba2ae9ddb1129e9210"
+    },
+    {
+      "bytes": 1048576,
+      "filename": "mixed49-odd.lrat.gz.part001",
+      "sha256": "9c1bbf4c9d4602daf9d15a36b24597db4bb296687e99c7beee912c1e04d1345c"
+    },
+    {
+      "bytes": 164059,
+      "filename": "mixed49-odd.lrat.gz.part002",
+      "sha256": "49274e0318d6903f24b078813d4924ec1e02988c25aa0e82b67bc207474f0240"
+    }
+  ],
+  "lrat_gzip_sha256": "21c46a7fd5f6e0805801b1d853281c7b766d2c9acc39b93406fb8faaf1369f8a",
+  "lrat_sha256": "1b11414b40d1ebd478a6cbc3106739531d1d4d493ea664a9599818bb9a89a3fa",
+  "mask": 49,
+  "ordinary": false,
+  "q": 1
+}

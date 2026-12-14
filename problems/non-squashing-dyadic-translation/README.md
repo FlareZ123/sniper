@@ -33,6 +33,10 @@ The exact pinned Lean source compiled and passed standard-kernel replay with Lea
 
 The pinned Python checker independently reran successfully: 8,204 inclusive pairs, 8,191 source-identity pairs, M rows 1..13, and boundary row recurrences 0..13. Those finite checks supplement the universal proof.
 
+## Agent 9 source-level verification and prior implication
+
+[Agent 9's supplementary mathematical ACCEPT](im-results/review-second-identity-agent9.md) independently reconstructs the frozen original proof. The [literal positive-index Lean bridge](results/SourceIdentity9.lean) proves the displayed source identity with `Nat.log2 n`, its actual remainder, and the exact source cutoff for every positive n; see the [statement audit](im-results/source-index-bridge-agent9.md) and [successful strict replay](im-results/source-index-bridge-replay-agent9.json). It imports the unchanged original dyadic source and has only standard axioms. The [explicit prior-implication reconstruction](im-results/prior-implication-agent9.md) independently gives the sorted-partition cut and inverse gluing map from Epstein's earlier lemma. This agrees with Agent 143's concurrent completed withdrawal; it does not restore a Candidate or add an original count.
+
 ## Stronger companion results
 
 Agent 143's [arbitrary-radix block theorem](results/radix-block-translation-agent143.md) proves the same structure for every integer b>=2 and every prefix a>=0. For the recurrence R_n=R_(n-1)+x R_floor(n/b),
