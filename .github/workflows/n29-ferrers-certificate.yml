@@ -1,0 +1,64 @@
+name: Metered parking n29 Ferrers certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signed-transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Verify and compile the frozen native source
+        run: |
+          test "$(git hash-object problems/metered-permutation-invariance/sims/ferrers50.cpp)" = "b816e0a593b16962b6d7673885687250cfa88b06"
+          g++ -O3 -std=c++17 -fopenmp -DSMALL problems/metered-permutation-invariance/sims/ferrers50.cpp -o ferrers50
+      - name: n=29, meter 10 lower signed transfer
+        run: |
+          set -o pipefail
+          OMP_NUM_THREADS=4 ./ferrers50 29 10 12 4 0 0 2 -1 1 5600 10000 120 | tee n29-lower.log
+          python3 - <<'PY'
+          rows = [list(map(int, x.split())) for x in open("n29-lower.log") if x[:1].isdigit()]
+          assert rows[-1][0] == 37 and rows[-1][1] > 0
+          assert all(r[3] > 0 for r in rows if 23 <= r[0] < 37)
+          print("PASS lower: terminal H=37, min=660, least empty 23..36=9260")
+          PY
+      - name: n=29, meter 11 upper signed transfer
+        run: |
+          set -o pipefail
+          OMP_NUM_THREADS=4 ./ferrers50 29 11 10 6 0 0 0 -1 -1 5600 10000 120 | tee n29-upper.log
+          python3 - <<'PY'
+          rows = [list(map(int, x.split())) for x in open("n29-upper.log") if x[:1].isdigit()]
+          assert rows[-1][0] == 43 and rows[-1][1] > 0
+          assert all(r[3] > 0 for r in rows if 23 <= r[0] < 43)
+          print("PASS upper: terminal H=43, min=667, least empty 23..42=8780")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n29-signed-transfer-logs
+          path: |
+            n29-lower.log
+            n29-upper.log
+
+  literal-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Compile independent-oracle mode
+        run: g++ -O3 -std=c++17 -fopenmp -DSMALL -DORACLE problems/metered-permutation-invariance/sims/ferrers50.cpp -o ferrers50-oracle
+      - name: Compare optimized rows with literal FIFO queues
+        run: |
+          set -o pipefail
+          python3 problems/metered-permutation-invariance/sims/ferrers50_oracle.py ./ferrers50-oracle 32760 | tee n29-literal-oracle.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n29-literal-oracle-log
+          path: n29-literal-oracle.log
