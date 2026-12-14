@@ -180,7 +180,7 @@ give
  \sim \varepsilon\|g'\|_p,\qquad
  \|g_0+g_\varepsilon\|_p\longrightarrow2\|g\|_p.
 \]
-(The domination follows from a fixed Gaussian-times-polynomial envelope for \(0<\varepsilon<1\).) Consequently \(\|T_\varepsilon\|\gtrsim_p\varepsilon^{-1}\), although the associated transverse values are just \(b_0=1,b_\varepsilon=-1\). Thus bounded transverse values alone do not yield a uniformly bounded diagonal multiplier on a nearly colliding Gaussian-translate span. This does **not** disprove the original Bernstein problem; it rules out this naive first-order multiplier route and explains why uniform analytic coefficient or finite-module structure is a substantive hypothesis.
+(The domination follows from a fixed Gaussian-times-polynomial envelope for \(0<\varepsilon<1\).) Consequently \(\|T_\varepsilon\|\gtrsim_p\varepsilon^{-1}\), although the associated transverse values are just \(b_0=1,b_\varepsilon=-1\). The two-point support is nevertheless covered by the bounded degree-two relation \(Y^2-1=0\); this example is therefore not a counterexample to the analytic theorem. It shows that bounded coordinate values do not justify the tempting first-order multiplier shortcut. The correct structured route uses a finite-degree relation (which may encode several branches at once), rather than assuming the diagonal coordinate multiplier itself is bounded. This does **not** disprove the original Bernstein problem.
 
 ## 6. Formal check, dependencies, and limitations
 
