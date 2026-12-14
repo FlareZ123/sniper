@@ -182,26 +182,39 @@ def nondecreasing_lengths(m,budget,minimum,allow_one_zero):
         for tail in nondecreasing_lengths(m-1,budget-x,nextmin,allow_one_zero):yield (x,)+tail
 
 @lru_cache(None)
-def free_components(excess):
-    out=set()
-    for branch,groups in kernels(excess):
-        def rec(i,left,assigned):
-            if i==len(groups):
-                E=[];off=branch
-                for (u,v,_),lengths in zip(groups,assigned):
-                    for t in lengths:
-                        path=[u]+list(range(off,off+t))+[v];off+=t
-                        E.extend(tuple(sorted((a,b))) for a,b in zip(path,path[1:]))
-                assert len(E)==len(set(E)) and all(a!=b for a,b in E)
-                assert min(q.deg(off,E))>=2 and 2*len(E)-2*off==excess
-                out.add((off,canonical(off,E)[1]));return
-            u,v,m=groups[i]
-            for lengths in nondecreasing_lengths(m,left,2 if u==v else 0,u!=v):
-                rec(i+1,left-sum(lengths),assigned+[lengths])
-        rec(0,11-branch,[])
-    return tuple(sorted(out))
+def free_components(K,n):
+    """Enumerate all min-degree-two missing graphs with total excess K.
 
-@lru_cache(None)
+    A disconnected graph may have several positive-excess components.  Compose
+    an arbitrary multiset of connected kernels (and cycle components), rather
+    than assuming one positive-excess kernel plus cycles.
+    """
+    assert K >= 0 and K % 2 == 0
+    pieces=set()
+    for v in range(3,n+1):
+        E=tuple(sorted((min(i,(i+1)%v),max(i,(i+1)%v)) for i in range(v)))
+        pieces.add((0,v,E))
+    for h in range(2,K+1,2):
+        for kernel in kernels(h):
+            for E,off in subdivisions(kernel):
+                if off<=n:
+                    pieces.add((h,off,tuple(sorted(E))))
+    pieces=sorted(pieces)
+    out=set()
+    def rec(start,hleft,nleft,offset,edges):
+        if hleft==0 and nleft==0:
+            graph=tuple(sorted(edges))
+            assert 2*len(graph)-2*n==K
+            out.add(graph)
+            return
+        for i in range(start,len(pieces)):
+            h,v,E=pieces[i]
+            if h>hleft or v>nleft:
+                continue
+            shifted=[(u+offset,w+offset) for u,w in E]
+            rec(i,hleft-h,nleft-v,offset+v,edges+shifted)
+    rec(0,K,n,0,[])
+    return sorted(out)
 def free_eleven(K):
     ss=[]
     for n in range(3,12):
