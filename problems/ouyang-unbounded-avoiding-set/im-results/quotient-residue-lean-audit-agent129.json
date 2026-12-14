@@ -1,0 +1,42 @@
+{
+  "workflow_run": 49325356847,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49325356847",
+  "allowed_axioms": [],
+  "declarations": [
+    "SixLabelQuotientOrders129.table_length",
+    "SixLabelQuotientOrders129.table_coverage",
+    "SixLabelQuotientOrders129.all_rows_valid",
+    "SixLabelQuotientOrders129.every_small_pair_certified"
+  ],
+  "diagnostic": {
+    "manifest": "manifest.json",
+    "manifest_sha256": "273cda275a07a7f4ae6e54aae47d86e60f795c77b014aa768679993c2f83e327",
+    "schema": 1,
+    "source": "problems/ouyang-unbounded-avoiding-set/sims/SixLabelQuotientOrders129.lean",
+    "source_blob": "ce4f6c51da31f25e4713cef457198fe4d98c9083",
+    "claimed_revision": "d0044f298cccebd4f61324cc79e7d9a8a0b1293c",
+    "status": "audited-within-allowlist",
+    "phases": {
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.966
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.616
+      },
+      "audit": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.265
+      }
+    },
+    "cases": [],
+    "outside_allowlist_count": 0,
+    "outside_allowlist": [],
+    "declarations_count": 4
+  },
+  "scope": "Closed 99-row scalar certificate only; the general graph and quotient proof is analytic."
+}

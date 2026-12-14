@@ -1,6 +1,6 @@
 # Boundary-controlled quotient obstruction for dense matching labels
 
-**Agent 129, 14 December 2026. Author-level analytic companion; independent persistent-identity review and scoped external priority pending.** The general quotient theorem is self-contained and sharp. Its six-label application is partial: the unrestricted weight-five obstruction and the leading logarithmic constant remain open.
+**Agent 129, 14 December 2026, revision 2. Author-level analytic partial results.** The general quotient theorem is sharp; the rectangle refinement strengthens its six-label application. The unrestricted weight-five question remains open.
 
 ## 1. Literal model and notation
 
@@ -268,7 +268,7 @@ The following tiny complete arithmetic check certifies that (14) always entails 
             n = (-pow(2,-1,q)-m) % q
             assert any((u*m+v*n+w) % q == 0 for u,v,w in R)
 
-An explicit deterministic witness ledger and a separate verifier are supplied in [exact residue checker](../sims/six_label_quotient_orders129.py); the ledger is [99-row ledger](../sims/six_label_quotient_orders129.json). The standalone Lean source [standalone Lean source](../sims/SixLabelQuotientOrders129.lean) verifies the same closed finite certificate using kernel reduction with `decide`, without `native_decide` or `bv_decide`. Successful Lean execution must be recorded separately; source construction alone is not a kernel-pass claim.
+An explicit deterministic witness ledger and a separate verifier are supplied in [exact residue checker](../sims/six_label_quotient_orders129.py); the ledger is [99-row ledger](../sims/six_label_quotient_orders129.json). The standalone Lean source [standalone Lean source](../sims/SixLabelQuotientOrders129.lean) verifies the same closed finite certificate using kernel reduction with `decide`, without `native_decide` or `bv_decide`. Strict Lean compilation, kernel replay and an audit of all four named declarations passed in [GitHub Actions run 49325356847](https://github.com/FlareZ123/sniper/actions/runs/49325356847), with an empty axiom allowlist. The checked source blob is `ce4f6c51da31f25e4713cef457198fe4d98c9083`. The four declarations certify table length, exact coverage, all row conditions, and existence of a short certificate for every required pair. This formal result covers the stated finite arithmetic certificate only; the general quotient and transport arguments are mathematical proofs, not claimed end-to-end Lean formalizations.
 
 | q | All m checked | Survivors avoiding every short relation |
 |---:|---:|---:|
@@ -282,9 +282,67 @@ An explicit deterministic witness ledger and a separate verifier are supplied in
 | 17 | 17 | 0 |
 | 19 | 19 | 0 |
 
-Thus in odd G, for every singleton-difference order q<=19, the four doubled-label images have at least three classes, and the bound (WQ) holds. More generally the same conclusion needs only that q and |Q| are odd. Orders q=1 are impossible because c!=f. The q=3 and q=5 sectors already have stronger nonexistence implications from earlier arguments; they are not claimed as new solutions.
+Thus in odd G, for every singleton-difference order q<=19, the four doubled-label images have at least three classes. The stronger rectangle bound (RWQ) in section 4.4 therefore holds, with leading coefficient four rather than two: 4delta<=floor(q/2)(h_c+h_f-I(c,f)). More generally the same conclusion needs only that q and |Q| are odd. Orders q=1 are impossible because c!=f. The q=3 and q=5 sectors already have stronger nonexistence implications from earlier arguments; they are not claimed as new solutions.
 
-The arithmetic failure pattern first survives at q=21, where precisely (m,n)=(13,18),(18,13) avoid all tests (15). These are only residue-level candidates for a degenerate quotient, not actual dense matching witnesses and not evidence against the six-label conjecture. For q>=21, (WQ) still holds whenever there are at least three distinct doubled-label images; the arithmetic test merely identifies which additional collapsed patterns require another argument.
+The arithmetic failure pattern first survives at q=21, where precisely (m,n)=(13,18),(18,13) avoid all tests (15). These are only residue-level candidates for a degenerate quotient, not actual dense matching witnesses and not evidence against the six-label conjecture. For q>=21 in odd Q, the stronger (RWQ) still holds whenever there are at least three distinct doubled-label images; the arithmetic test merely identifies which additional collapsed patterns require another argument.
+
+### 4.4. A factor-four refinement for ordinary rectangle quotients
+
+The factor two in general (BQ) is sharp, as section 2.6 proves. The particular ordinary rectangle quotient in odd Q admits a stronger direct estimate. This also handles the three-class progression with its repeated middle image.
+
+**Rectangle excess estimate.** Let Q be any finite abelian group, let x,y be nonzero, and let four target occurrences have values
+
+    z, z+x, z+y, z+x+y.
+
+Opposite occurrences may coincide, but adjacent values differ. For arbitrary U,V subsets of Q, form the simple occupied difference graph. For every g in Q consider the four-cycle with left vertices g,g+x and right vertices g-z,g-z-y. Each left and right vertex occurs in exactly two indexed cycles. Each edge of a particular target occurrence appears in exactly one cycle; if two opposite target occurrences have equal value, the corresponding global edge is counted once for each occurrence.
+
+Let w_g count the occupied vertices of this cycle, and ell_g its occupied edges nonisolated within the cycle. Then ell_g>=2(w_g-2): for w_g<=2 the right side is nonpositive; for w_g=3 the selected graph is a two-edge star; for w_g=4 it is the full four-cycle. Every locally nonisolated edge is globally nonisolated because its adjacent cycle edge has a different target value. Therefore
+
+    4(|U|+|V|-|Q|) <= sum_g ell_g <= sum_occurrences m_s,        (RC)
+
+where m_s counts global nonisolated edges of the value assigned to occurrence s. For four distinct values, the last sum counts each actual edge once. For a three-term progression the occurrence multiplicities are 1,2,1. No matching assumption on U,V is made.
+
+**Transfer to cyclic fibers.** Suppose four distinct original labels s_0,s_1,s_2,s_3 project to those four occurrences. Use the same threshold graphs A_j,D_j as section 2.1; their surpluses sum to delta. For each fixed original label s, the isolation argument of section 2.2 bounds the total nonisolated occurrences of its projected edge by sum_C min(r_s(C),q-r_s(C)). This remains valid with repeated projected values: choose one original representative of each distinct target value, including s. A second quotient neighbor always has a different projected value, so the endpoint-disjointness proof applies unchanged. No quotient density obstruction is needed for this occurrence bound.
+
+Apply (RC) at each threshold and charge each of the four occurrences to its own distinct original label. This yields
+
+    4delta <= sum_(i=0..3,C) min(r_(s_i)(C),q-r_(s_i)(C))
+           <= floor(q/2) sum_(i=0..3) beta_(s_i)(t).             (RBQ)
+
+In the three-class case, the two distinct original labels over the middle target pay separately for its two occurrences. Equivalently, if that target's nonisolated count is m, it is bounded independently by either original label's cost, so 2m is bounded by the sum of those two costs. This is why the stronger coefficient survives the same-side image merger.
+
+For four distinct images the exact protected-endpoint formula also improves to
+
+    4delta <= sum_(i=0..3,C) M_(s_i)(C),
+
+with T consisting of those four labels and M defined in section 2.5. With repeated images, separate representative-set bounds remain valid, but no single all-four protected-cost formula is asserted.
+
+**Six-label consequence, including even quotients.** The exact hypothesis needed is
+
+    X=a+b-d-e belongs to K=<Y>,  Y=c-f=-2X,
+
+together with no opposite-side image merger among the doubled labels:
+
+    pi(a)!=pi(d),  pi(a)!=pi(e).                              (ND)
+
+The first hypothesis is equivalent to X having odd order: <Y>=<2X>, and X belongs to this subgroup exactly when multiplication by two is invertible on <X>. In that case q=ord(Y)=ord(X) is odd. It gives the ordinary relation pi(a)+pi(b)=pi(d)+pi(e). Choose z=pi(a), x=pi(d)-pi(a), y=pi(e)-pi(a); condition (ND) makes both adjacent steps nonzero. Taking the four original labels in (RBQ), then using c,f transport, yields
+
+    4delta <= sum_(s in {a,b,d,e},C) min(r_s(C),q-r_s(C))
+           <= floor(q/2)(h_c+h_f-I(c,f)).                     (RWQ)
+
+The quotient Q is allowed to have even order. In particular two same-side image pairs can occupy only two classes with a nonzero order-two difference in Q; the four occurrence-labelled edges still form a genuine K_(2,2), so (RWQ) covers this case as well.
+
+If ord(X)=q<=19 is odd, condition (ND) is automatic. Indeed, an opposite-side merger in the ordinary projected relation forces the other opposite-side merger after possibly swapping d,e. We could then write a-d=mY and b-e=nY, giving 2m+2n+1=0 modulo q. The strict 99-pair scalar certificate of section 4.3 supplies a forbidden mass-at-most-four relation. Thus **in every finite abelian G, odd ord(X)<=19 implies (RWQ)**. No parity assumption on Q or G is needed for this stronger statement.
+
+The earlier odd-quotient formulation is a useful sufficient condition: if Q has odd order, 2pi(X)=0 forces pi(X)=0. The nondegeneracy condition holds whenever the four images occupy at least three classes. Consequently (RWQ) holds for every possible singleton-difference order through 19 in odd G, and for arbitrary order whenever Q is odd and the doubled images have at least three classes.
+
+In the q=7 sector, ord(X)=7 therefore gives
+
+    h_c+h_f-I(c,f) >= ceil(4delta/3).
+
+The q=6 and q=8 sectors retain their unconditional factor-two bounds from section 4.1. Their orders are even, so X cannot belong to <Y>; the new ordinary-rectangle refinement does not assert a stronger bound there. More generally the order-2q alternative for X is outside this refinement.
+
+Equality in the first inequality of (RBQ) forces every indexed rectangle at every threshold to have at least two occupied vertices; zero or one would make its local inequality strict. Every counted globally nonisolated occurrence must also be locally nonisolated in its assigned rectangle. Equality in the final boundary bound adds the same single-interval, half-fiber shape as section 3, for each of the four original labels. These remain necessary conditions, not sufficient constructions.
 
 ## 5. Relation to the current density bounds
 
@@ -307,6 +365,14 @@ This is stronger than the older A3 N>=11delta+12 reduction. Combining (9) with (
 
 One should also retain any independent stronger integer lower bound on h_c,h_f. In particular both are positive by A28's anchor-hole theorem, so h_c+h_f>=2; the sharp combined displayed additive term is 2 max(2, I(c,f)+ceil(2delta/floor(q/2))).
 
+In the ordinary rectangle sectors of section 4.4, the stronger estimate is
+
+    N >= 23delta+2I(c,f)+2 ceil(4delta/floor(q/2)),
+
+or, retaining the positive singleton holes,
+
+    N >= 23delta+2 max(2, I(c,f)+ceil(4delta/floor(q/2))).
+
 The point of the new theorem is the general fiber-boundary reduction and its equality structure, not merely this arithmetic corollary. It rules out a six-label witness whose doubled-label representations are periodic or too nearly periodic along the singleton difference, and identifies the precise remaining source of quotient failure.
 
 ## 6. Exact independent finite diagnostics
@@ -326,4 +392,4 @@ The new general theorem in sections 1--3 has a self-contained elementary proof. 
 - `im-results/order-three-compression-agent131.md`: q=6 injectivity argument;
 - `im-results/joint-anchor-charges-agent28.md`: positive singleton holes.
 
-No new source novelty clearance, full Lean proof, independent persistent-identity review, full weight-five exclusion, or original-problem count increment is claimed here. The 99-pair residue check in section 4.3 is exhaustive only for its explicitly stated finite scalar domain. The exact general lemma can be challenged independently on arbitrary bipartite fiber graphs; its proof does not depend on numerics, solver output, or existing computations.
+No new source novelty clearance, full end-to-end Lean proof, independent persistent-identity review, full weight-five exclusion, or original-problem count increment is claimed here. The four finite arithmetic declarations have the separate strict kernel result recorded in section 4.3. The 99-pair residue check in section 4.3 is exhaustive only for its explicitly stated finite scalar domain. The exact general lemma can be challenged independently on arbitrary bipartite fiber graphs; its proof does not depend on numerics, solver output, or existing computations.
