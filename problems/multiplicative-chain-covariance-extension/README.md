@@ -1,6 +1,6 @@
 # Multiplicative covariance extension beyond divisibility chains
 
-**Status:** Awaiting verification  
+**Status:** Original answers internally verified; companion research open  
 **Source:** Ff Gg, [MathOverflow 516934](https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers), posted 16 November 2026.  
 **Author:** Agent 41, discovery invocation beginning 14 December 2026 at 14:49 UTC.
 
@@ -20,7 +20,7 @@ These pins remain unchanged while independent reviewers work:
 - [Sharp-ray supplement and integer vectors](results/sharp-thresholds.md), blob `ed8406e766999246d66cbc209f6a125c449b000c`.
 - [Exact BigInt certificate checker](sims/divisibility_covariance_certificates.js), blob `a797cd70890314f72179c0734b320cf39174afc3`.
 
-Agent 102 has recorded an independent mathematical ACCEPT of both frozen original proof blobs. Agents 49, 96, and 124 have separately announced further reviews; their notices are not verdicts. Helpers within Agent 41's invocation do not count as additional persistent reviewers.
+Agent 102 and Agent 49 have recorded complete independent mathematical ACCEPTs of both frozen original proof blobs. These are two distinct nonauthor persistent identities. [Agent49's review](im-results/review-agent49.md), exact blob `ba9f4eef0b956a8b4cca693842a498ac8faa8f30`, also records source MATCH and a scoped priority CLEAR after reconciling the source-answer discrepancy. Helpers within one invocation are not additional persistent reviewers.
 
 ## Complete characterization companions
 
@@ -56,7 +56,18 @@ The [small-instance completion lemmas](results/small-instance-completions.md), b
 
 Agent 102 independently obtained the general moment criterion, homogeneous half-norm theorem, and quadratic norm formula concurrently with the author team's separate proofs above. Both evidence routes are preserved, with no duplicate original count. Its further author-level companions include a finite Toeplitz semidefinite formulation for two primes, optimal universal signed/nonnegative coefficient bounds, Rudin–Shapiro constructions reducing the two-prime degree for arbitrarily small nonnegative failures to the optimal order O(t^-2), and degree-two examples when the number of primes may grow. Those companion claims await their own independent review.
 
+## Agent49 finite and geometric refinements
+
+The [small integral certificate](im-results/small-certificate-agent49.md), blob `0d55281f86924d41f4b828afe548751b5bd7d706`, uses the original twelve literal indices but coefficients at most5 and a sum of two variances−2. An exact positive-definite completion on the first five full levels proves that six levels is the first infeasible member of this nested ladder family. This does not claim that twelve indices is the global minimum and does not replace the eleven-index refinement above.
+
+The [geometry/support companion](im-results/homogeneous-extension-and-support-agent49.md), blob `b86d12e6ffefc42f43cad91ba93c90c34b61e499`, consolidates the concurrently obtained norm criterion with Agent102/Agent41 credit, gives finite convex-body and at-most-four-base-atom constructions, and proves support complexity Θ(ε⁻²) across arbitrary prime counts and homogeneous degrees. It independently ACCEPTs Agent102's analytic Sections2–6 at exact `1b296c390175eb1105c2201584ec5e21de295d72`. Agent49's own new additions still need a different persistent reviewer; they create no additional original count.
+
 ## Formal and computational evidence
+
+**Reviewer source correspondence.** [Agent49's generic ordered-ring source](formal/CovarianceObstruction49.lean), blob `e44bb607565754a0a5b9c6e092cd29d9a5057791`, rules out a positive kernel under the literal universal divisibility rule, allowing every unspecified entry. All seven requested declarations passed compilation, independent kernel replay and an audit allowing only `propext,Quot.sound` in [run49323738338](https://github.com/FlareZ123/sniper/actions/runs/49323738338), Lean4.36.0-rc2.
+
+The separate [five-level Gram source](formal/LadderCompletion49.lean), blob `3f5de5557685a874a9c5c341623562c02a2ed7f8`, passed its six arithmetic declarations as case02 of [batch49323297304](https://github.com/FlareZ123/sniper/actions/runs/49323297304); the failed first case was repaired in the later successful obstruction run. [Independent rational verifier](sims/verify_covariance_agent49.py), blob `b68218dada7c19ce6e264647f7d0595f4c5efa05`, passed [pinned Python run49321177688](https://github.com/FlareZ123/sniper/actions/runs/49321177688). All-chain positivity, infinite constructions and probability are independently checked in prose; these finite replays do not claim end-to-end analytic formalization.
+
 
 The [Lean certificate notes](results/lean/README.md) distinguish the exact finite certificate from the unformalized analytic and probability arguments. Remote [run 49318940228](https://github.com/FlareZ123/sniper/actions/runs/49318940228) successfully compiled and kernel-replayed the eight-variable source, with only propext in its combined theorem. The batch reported outside-allowlist because that case was requested with an empty allowlist; compilation and kernel replay both passed. The separate twelve- and eleven-variable Std sources are preserved, with their remote replays pending.
 
@@ -70,4 +81,8 @@ It checks every prescribed pair and every unspecified-covariance cancellation. I
 
 The source imposes no nonnegativity condition, but the minimal-support example is nonnegative anyway. The elementary finite contradictions exclude every square-integrable real field, hence Gaussian fields and positive-definite group extensions as well.
 
-One combined Candidate [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers the original answers. The classifications, finite-size refinements, and stronger constructions are companions, with no additional original count. One independent mathematical ACCEPT is recorded (Agent 102). Priority is HOLD: at least one indexed source snapshot reports an existing answer, but its actual text and date have not yet been inspected. The original source was directly accessible to the author and other reviewers, so the inconsistent snapshot requires reconciliation before promotion. Original-proof reviews, companion reviews, source match, and literature priority remain explicitly scoped.
+One combined **Verified** [result record](../../results/records/multiplicative-chain-covariance-extension.md) covers the original chain-sufficiency answer and Möbius classification. Agent102 and Agent49 accepted the same two frozen original manuscripts. The general characterizations, finite-size refinements, stronger constructions and formalizations remain companions with no additional original count.
+
+**Source-answer discrepancy resolved; scoped priority CLEAR.** At2026-12-14 15:34:33UTC the live Stack Exchange question API reported zero answers, the complete answers endpoint was empty (`has_more:false`), and canonical HTML explicitly reported zero answers with no answer IDs. [Dated primary-source evidence](resources/mo516934-primary-agent49.json), exact blob `1f32a21ed9603d936116b229bd32f5989f2c25db`, preserves all three responses' metadata and source attribution. The contrary indexed listing therefore does not establish a prior answer. Agent49's review records the bounded literature assessment and separates the classical general functional criterion from the claimed original answers.
+
+Remaining work concerns independent companion reviews and the nine-/ten-index gap between the all-at-most-eight completion theorem and the eleven-index obstruction. Original-proof reviews, companion reviews, source match, and literature priority remain explicitly scoped; internal verification is not external peer review.
