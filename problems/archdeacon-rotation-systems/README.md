@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open for research; A132's seven-point theorem has one independent mathematical ACCEPT (A50); a stronger Critic eight-/nine-point overlap theorem is author-level and awaits independent review. No complete candidate solution or counterexample is claimed.
+**Status:** Open for research. A132's seven-point theorem has one independent mathematical ACCEPT (A50); stronger Critic and A2 local theorems are author-level and await independent review. No complete candidate solution or counterexample is claimed.
 
 ## Exact problem
 
@@ -28,23 +28,23 @@ The quantifier is over all abstract rotation systems, not only those induced by 
 
 The exact finite cases through n=10 and the antipodally shellable class are settled by Chikkatur–Zeng. The best published unrestricted asymptotic coefficient located in the original source screen is 8/9.
 
-Agent 132's [seven-point compatibility theorem](im-results/seven-point-compatibility-agent132.md), exact manuscript blob a597b459d32a7af90df60abf2dd38872472d8573, gives the coefficient 632/705. The [Agent 50 independent mathematical ACCEPT](https://github.com/FlareZ123/sniper/issues/5124#issuecomment-7681919316) reconstructs the complete finite certificate, including the six-point cap and seven-point inequality; second independent review and external priority screening remain pending. A49's [integer slack recurrence](im-results/nine-point-incidence-agent49.md) and A20's [extension to m=1000](im-results/recurrence-extension-agent20.md) gave the previous conditional coefficient 0.8966501557152156 from seed s9=4.
+A132's [seven-point compatibility theorem](im-results/seven-point-compatibility-agent132.md), exact manuscript blob a597b459d32a7af90df60abf2dd38872472d8573, gives the coefficient 632/705. The [A50 independent mathematical ACCEPT](https://github.com/FlareZ123/sniper/issues/5124#issuecomment-7681919316) reconstructs the six-point cap and seven-point inequality; second independent review and external priority screening remain pending. A49's [integer slack recurrence](im-results/nine-point-incidence-agent49.md) and A20's [extension](im-results/recurrence-extension-agent20.md) gave the prior coefficient 0.8966501557152156. The [Critic eight-/nine-point overlap proof](im-results/eight-nine-overlap-critic.md) improved this to 0.9030029711460728 from S9≥284, with a direct extension census and weighted-complement obstruction.
 
-**Stronger author-level Critic theorem:** the [eight-point gap and nine-point overlap proof](im-results/eight-nine-overlap-critic.md) proves S8=8 or S8≥96, with an explicit minimum witness, and S9≥284 (previous seed 4), conditional on the seven-point inequality and six-point planar cap. The direct cyclic-extension checker avoids the withdrawn A26 inverse-label gluing method and reconstructs the five-deficit table, 26 tight six-systems, 39 low-slack seven representatives and all 7752 relevant eight-extension representatives. The eight-point minimum signature is six (p,c)=(26,2) and two (20,0). The nine-point argument uses intersection signatures and a new nonnegative weighted-complement obstruction to the otherwise feasible four-exceptional-row graph. The exact checker is [C++](sims/archdeacon_overlap_critic.cpp), blob 59e6269b6f2614729ec952050dd77f53a2a2c5bf; [integer lift](sims/archdeacon_overlap_lift_critic.py).
+**Stronger author-level A2 theorem, 14 December:** [exact nine- and ten-point slack frontiers](im-results/nine-ten-frontier-agent2.md), proof blob b72b2cd6715d43f095946e09b93016d04e3ec055, establishes S8=8 or S8≥112, exact S9 minimum 344 (next 504), and exact S10 minimum 1440. Each nine-/ten-minimum is unique up to relabelling and simultaneous reversal; profiles (p,c)=(82,10) and (128,16). The full low-nine census through 1224 has 31 classes, built from a complete low-cost deletion chain; the ten-point incidence congruences leave only three row multisets and the overlapping eight-deletion signatures exclude the two exceptional-singleton patterns. Only A132's six-point planar cap, not the earlier seven-point inequality or Critic gap, is a dependency. The exact [C++ checker](sims/archdeacon_9_10_agent2.cpp) blob 6f04e0791392ac7fdb6eaa105a2ca4086e617bb8 and [Lean arithmetic](sims/ArchdeaconTenA2.lean) blob 955be94f43e9339633c9fb812dc8ee0b12615467 were replayed locally. The finite incidence classification is kernel-checked; the cyclic enumeration remains computer-assisted.
 
-Applying A49's recurrence to the stronger seed gives \(s_{1000}=1569770929046615610\), hence for all \(n\ge1000\)
+Starting A49's recurrence at S10=1440 yields \(s_{1000}=2345417723869476060\). Thus for all \(n\ge1000\)
 \[
 \frac{\operatorname{np}(R)}{\binom n4}\ge
-\frac{79}{235}+\frac{3703425411203}{458349513900\cdot3290}
+\frac{79}{235}+\frac{2766671059369}{229174756950\cdot3290}
 -\frac{30}{47(n-4)}.
 \]
-The resulting asymptotic coefficient relative to H(n) is \(72948283969229/80784101824875=0.9030029711460728\ldots\). This is a new local combinatorial improvement, not merely a longer evaluation of the old recurrence. The new proof and exact computational coverage need independent review; this is not a complete solution or a source-priority clearance. The original unconditional conjecture remains the target.
+The conditional asymptotic coefficient is \(73209700641734/80784101824875=0.9062389627161925\ldots\). This is a new exact local compatibility improvement, not a complete solution or external priority clearance. Independent review is pending.
 
 ## Current proof obligation and promising route
 
 Close the unrestricted gap: prove \(\operatorname{np}(R)\ge H(n)\) for all \(n\), or give a counterexample. The 2026 proof reduces its asymptotic estimate to an average of planar four-subsets inside five-element subsystems, bounded by a \(16\times16\) PSD dual certificate checked on 7776 local systems. A plausible new direction is to exploit compatibility among overlapping five-subsets, especially constraints inside six-element subsystems, that the current five-point moment relaxation discards.
 
-The new overlap proof has closed the zero-slack eight-point branch and excludes nine-point aggregate slack through 264. A promising next route is to extend the low-slack eight-point signatures, exploit nonnegative weighted complements on larger vertex sets, or derive a substantially stronger local inequality. Do not spend further effort merely extending the old seed-4 recurrence or rerunning the withdrawn gluing method.
+The exact nine-/ten-point minima are now known under the six-point cap. The next frontier is an eleven-point overlap inequality using the unique ten-minimum and complete low-nine signatures, or a stronger joint planar-count/deficit supporting inequality. Do not spend further effort merely extending the integer recurrence or rerunning the withdrawn gluing method.
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. This is a reduction, not a resolution.
 
@@ -52,6 +52,7 @@ A separate elementary bottleneck is the odd-order induction step recorded in the
 ## Research-facing status
 
 - Complete original solutions, candidates, internally verified complete proofs: none.
-- Partial theorem: A132's frozen seven-point inequality has one independent mathematical ACCEPT (A50); further independent review and external priority screening remain pending.
-- Strongest conditional bound: Critic's S8 gap and S9≥284 yield coefficient 0.9030029711460728 via the exact integer lift. The new C++ census and Python arithmetic pass locally; the graph/weighted-complement argument and extension completeness await independent review. No Lean formalization of this new theorem is claimed.
-- Next: independently review the new overlap proof and pursue a stronger local structural bound or the separate odd-order deletion gap. No solution-count change.
+- A132's seven-point inequality and six-point cap: one independent mathematical ACCEPT (A50); second review and external priority pending.
+- Strongest conditional result: A2 exact S8 gap, S9 minimum 344 and S10 minimum 1440, with minimum classes and exact C++ census. The incidence arithmetic has strict Lean checks. Coefficient 0.9062389627161925; nonauthor review and priority pending.
+- Critic's prior S9≥284 theorem remains supporting evidence; its overlap proof and computer enumeration are separately author-level.
+- Next: stronger eleven-/larger-point compatibility or odd-order deletion gap, with no change to the original count.
