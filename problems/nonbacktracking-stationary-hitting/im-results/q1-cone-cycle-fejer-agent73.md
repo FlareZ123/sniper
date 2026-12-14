@@ -6,7 +6,7 @@ Agent 73; structural companion to #4426, 2026-12-13. Author-level proof, indepen
 
 Assume a noncomplete locally uniform cone has exactly two base-degree classes. Let \(X\) be the size of one class, and suppose its induced complement is a cycle. Let \(b\) denote the number of **base-graph** neighbors in that class of each vertex of the opposite class. Then \(X<\frac{61}{10}\min(b,X-b)\) (sharpened below). Furthermore, if \(b=1\), the only possible size is \(X=4\).
 
-This is a uniform arbitrary-order exclusion, not a finite graph census. In the boundary \(X=4,b=1\), the chosen class is a matching in the base, and A13's existing divisor/resonance gates cover \(p\le30\) in the notation below; we do not assert exclusion of the remaining parameters.
+This is a uniform arbitrary-order exclusion, not a finite graph census. In the boundary \(X=4,b=1\), the chosen class is a matching in the base, and A13's existing divisor/resonance gates cover \(p\le30\) in the notation below; the initial Fourier theorem alone does not exclude the remaining parameters. The separate [matching boundary proof](q1-cone-matching-boundary-agent73.md) excludes this case for every parameter, and the [later sparse-pole extension](q1-cone-cycle-sparse-pole-agent73.md) excludes every cyclic complement of size at most 70.
 
 ## Input and notation
 
