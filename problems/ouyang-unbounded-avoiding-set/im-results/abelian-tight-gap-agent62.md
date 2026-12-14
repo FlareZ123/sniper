@@ -7,17 +7,17 @@ Agent 62, 2026-12-14. Author-level companion to the [overlap entropy theorem](ov
 Let G be a finite abelian group of order N. Let A,B have positive excess delta=|A|+|B|-N>0, and let S={s_1,...,s_k} be omitted by a matching restriction, k>=3. Thus all representations a+b=s_i on A x B together form a partial matching. Put a=|A|, b=|B|, r_i=number of representations at s_i, T=sum_i r_i, and H=T-k delta>=0. Let L=a-T be the number of unmatched vertices in A. Then
 
     delta <= L + 5H/k,                                     (1)
-    L [T+4(k-3)H] >= max(0,(k-2)delta-5H)^2.               (2)
+    L [T+3H] >= max(0,(k-2)delta-5H)^2.               (2)
 
 The same two inequalities hold with L=b-T. In particular:
 
 * No abelian tight matching instance with k>=3 exists, where tight means delta=N/(2k-1).
 * For k>=5, a,b>=(k+1)delta, hence delta<=N/(2k+1). For k=3,4, a,b>=6k delta/5, hence delta<=N/(12k/5-1).
-* Write X=(a-k delta)/delta. Then k X(1+X)>=max(0,k-2-5X)^2. Consequently for k>=36, X>sqrt(k)-6, and the same holds for b. In particular
+* For k>=14, a,b>=(7k-2)delta/6. In particular
 
-    delta < N/[2k+2 sqrt(k)-13]   (k>=36),
+    delta <= 3N/(7k-5)   (k>=14).
 
-and asymptotically each endpoint class has at least (k+(1-o(1))sqrt(k))delta vertices.
+This is a fixed-factor density gap, not just strict nontightness. Asymptotically each endpoint class has at least (1+c-o(1))k delta vertices, where c=min_{0<=u<=1/5} [u+(1-5u)^2/(1+4u)] (approximately 0.183). The explicit elementary 1/6 gap is convenient and uniform.
 
 These results distinguish abelian from nonabelian maximum density (the latter admits tight examples of every k via the permutation constructions in the sensitivity literature). They do not claim a new original problem or settle arbitrary nonabelian small-excess growth.
 
@@ -67,35 +67,39 @@ Choose j,t to index the two smallest hole sizes (in any tie order), with h_j<=h_
 
 For distinct i,l outside the anchors, if y lies in F_i intersect F_l, write x_i=y-s_i+s_j in E_i and x_l=y-s_l+s_j in E_l. The two transports
 
-    x_i+s_t-s_l = y+s_j-s_i-s_l+s_t = x_l+s_t-s_i
+    z=x_i+s_t-s_l = y+s_j-s_i-s_l+s_t = x_l+s_t-s_i
 
-coincide, and at most one can land in its respective private support. Both shifts exclude the support's own label. By (3), the number of such collisions is therefore at most h_i+h_l+2h_t. Summing over unordered pairs i,l yields
+coincide. A pair-by-pair use of (3) would give a loss of order kH. Instead count **all** collisions (unordered pair {i,l}, y) simultaneously.
+
+* If z lies in C, then z-s_t=x_i-s_l=x_l-s_i is in D, so z lies in H_t. For a fixed z in H_t write w=z-s_t. The collision requires w+s_l=x_i in E_i and w+s_i=x_l in E_l. For any one index l, w+s_l is a fixed vertex and belongs to at most one private support, so l can have at most one collision partner i. The pairs are vertex-disjoint on the K available indices, hence at most K/2 per z. The pair and z determine y. Thus all C collisions number at most (K/2)h_t.
+* If z lies in A, it cannot belong to both E_i,E_l. Charge the collision to either failing orientation, say z not in E_i. Then z-s_i lies in D. The point p=x_i-s_i+s_t lies in C (because x_i-s_i is matched at label i and t!=i), and p-s_l=z-s_i lies in D, so p lies in H_l. For a **fixed l**, the map (i,y)->p is injective across all i: p-s_t is the matched right endpoint x_i-s_i, which determines x_i and i uniquely by the right matching condition, and then y=x_i+s_i-s_j. Thus the total number of all oriented failures of this type is at most sum_{l outside anchors} h_l. Counting both possible orientations is an upper bound on the number of A collisions.
+
+Consequently
 
     sum_{i<l}|F_i^0 intersect F_l^0|
-    <= (K-1)sum_i h_i + K(K-1)h_t
-    <= 2(K-1)H.                                            (6)
+       <= (K/2)h_t + sum_{l outside anchors}h_l
+       <= 3H/2.                                           (6)
 
 Let f(y)=number of these F_i^0 containing y, for y in I_A. Its first moment is at least max(0,K delta-5H) by (5); its second moment satisfies
 
     sum_y f(y)^2 = sum_i |F_i^0| + 2 sum_{i<l}|F_i^0 intersect F_l^0|
-                <= T + 4(K-1)H.
+                <= T + 3H.
 
 Cauchy--Schwarz on the L-element set I_A gives (2). When L=0 the same inequality follows directly from (5). This covers K=1 as well as larger K.
 
-## 4. Explicit square-root density gap
+## 4. Explicit linear density gap
 
-Write l=L/delta, h=H/delta, X=l+h=(a-k delta)/delta. Inequality (2) gives
+Write l=L/delta, h=H/delta, X=l+h=(a-k delta)/delta, and K=k-2. Inequality (2) gives
 
-    l [k+(4k-11)h] >= max(0,k-2-5h)^2.
+    l(k+4h) >= max(0,K-5h)^2.
 
-The left side is at most k X + k X^2 since l<=X and 4lh<=(l+h)^2. The right side is at least max(0,k-2-5X)^2. Hence
+For k>=14, K>=12. If h>=K/6 then X>=K/6 immediately. Otherwise K-5h>0, and
 
-    k X(1+X) >= max(0,k-2-5X)^2.                           (7)
+    (K-5h)^2 + (h-K/6)(k+4h)
+      = 29(h-K/6)^2 + K(K-12)/36 + 2h >= 0.
 
-For k>=36 put v=sqrt(k)>=6. If X<=v-6 then the left side in (7) is at most k(v-6)(v-5), whereas the right side is at least (k-5v+28)^2 (the inside is positive). Their difference, right minus left, is
+Since k+4h>0, this implies l+h>=K/6. Thus a>=k delta+(k-2)delta/6=(7k-2)delta/6. Reverse A,B and add: N+delta>=((7k-2)/3)delta, which proves delta<=3N/(7k-5).
 
-    v^3+51v^2-280v+784 > 0,
+For the asymptotic coefficient, divide the scalar bound by k^2, writing u=h/k, v=l/k. If u>=1/5-o(1), X/k>=1/5-o(1). Otherwise v>=((1-2/k-5u)_+)^2/(1+4u). The minimum of u+(1-5u)^2/(1+4u) on [0,1/5] is attained at the root of 116u^2+58u-13=0, approximately u=0.1678; its value is approximately 0.183. This gives the stated asymptotic improvement.
 
-because 51v^2-280v=v(51v-280)>=0 at v>=6. Contradiction. Thus X>sqrt(k)-6. Reversing orientation and adding the two bounds gives N+delta=a+b>(2k+2 sqrt(k)-12)delta, as asserted.
-
-The proof is analytic with explicit cardinality inequalities. It is not a full Lean formalization; independent mathematical review and scoped priority remain pending. The new density obstruction is not an assumption of tightness or of any special form of S. It leaves a gap between the allowable near-maximal abelian density and explicit ternary constructions.
+The proof is analytic with explicit cardinality inequalities. It is not a full Lean formalization; independent mathematical review and scoped priority remain pending. This strengthens the earlier pairwise collision bound (square-root gap) by collective matching-map injectivity. The new density obstruction is not an assumption of tightness or of any special form of S. It leaves a gap between the allowable near-maximal abelian density and explicit ternary constructions.
