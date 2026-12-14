@@ -56,6 +56,24 @@ BC+CB=E_{uv}+E_{vu},
 ]
 a rank-two alternating matrix supported exactly on the exceptional pair; also ([A,B]) and ([A,C]) have rank at most two over (mathbb F_2).
 
+## Regular-target critical-group obstruction
+
+The rank-two commutator identity also gives a useful graph-only reduction when (G) is (d)-regular. Let (mathbf1) be the all-ones vector, (b=Bmathbf1), (c=Cmathbf1), (r=deg_B(v)), (s=deg_C(u)), (S=N_B(v)), and (T=N_C(u)). Multiplying the two target/factor commutator identities by (mathbf1) gives
+[
+(dI-A)b=alphaleft(r e_u-mathbf1_Sight),qquad
+(dI-A)c=alphaleft(s e_v-mathbf1_Tight).
+]
+Thus in the critical group (K(G)=operatorname{Div}^0(G)/operatorname{im}_{mathbb Z}(dI-A)), both divisor classes
+[
+alphaleft[r e_u-sum_{xin S}e_xight]
+=alphaleft[s e_v-sum_{yin T}e_yight]=0.
+]
+Moreover (1le|alpha|le n-2), because the exceptional mixed two-path count has at most (n-2) possible middle vertices and the reverse entry is (0) or (1). Hence these critical-group classes must have order dividing an integer at most (n-2). In particular, if (gcd(alpha,exp K(G))=1), both divisors must be principal. This is a new regular-graph obstruction that can be tested using the critical group and small-subset divisor classes.
+
+As a check, for (G=K_q) with prime (qge5), (K(K_q)cong(mathbb Z/qmathbb Z)^{q-2}), so (alpha) is invertible on the critical group. A principal divisor of the form (r e_u-mathbf1_S), with (Ssubseteq V\setminus{v}), (|S|=r), and (u
+e v), must have (r=0), or (r=1) and (S={u}): for (K_q), a degree-zero divisor is principal exactly when all its coordinates are congruent modulo (q), and the (v)-coordinate is zero. But (P_{vu}=A_{vu}=1) rules out both possibilities: if (r=0), row (v) of (B) is zero; if (r=1,S={u}), the only possible middle vertex in (P_{vu}) is (u), where (C_{uu}=0). Thus (d(K_q)
+e1). This is not a new clique lower bound (stronger bounds are already in the dossier); it illustrates the critical-group mechanism on a clean regular family.
+
 ## General factor-degree parity correction
 
 Write (b_w=deg_B(w)), (c_w=deg_C(w)), and
