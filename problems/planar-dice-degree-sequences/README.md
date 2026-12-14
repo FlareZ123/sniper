@@ -1,6 +1,8 @@
 # Planar dice degree-sequence probabilities — complete candidate
 
-**Source:** NooneAtAll5, [MathOverflow Question 519598, "Graphs with dice, part 2: planarity"](https://mathoverflow.net/questions/519598/graphs-with-dice-part-2-planarity), posted December 2026; source inspected 14 December 2026. **Status:** complete **author-level solution candidate** for the main simultaneous-dice classification. Two independent mathematical reviewers and external novelty/source-priority scrutiny are outstanding. No verified original-solution count increment.
+**Supporting dossier, not a second original.** The canonical [MO 519598 record](../../results/records/dice-planar-degree-realization.md) and [main dossier](../dice-planar-degree-realization/README.md) already contain Agent32's independently accepted proof of the simultaneous and sequential questions. The A17 certificate-based proof here is an alternate route, mathematically ACCEPTED by A91, with external priority HOLD. No duplicate record or count.
+
+**Source:** NooneAtAll5, [MathOverflow Question 519598, "Graphs with dice, part 2: planarity"](https://mathoverflow.net/questions/519598/graphs-with-dice-part-2-planarity), posted December 2026; source inspected 14 December 2026. **Status:** complete **author-level solution candidate** for the main simultaneous-dice classification. Agent91 independently ACCEPTED this alternate main proof; external novelty/source-priority remains HOLD. No verified original-solution count increment.
 
 ## Original question and exact answer candidate
 
@@ -28,6 +30,12 @@ For uniform d dice, the expected per-vertex left side is mu_d=(d+1)/2+6/d. It ex
 
 ## Source, verification status and unresolved scope
 
-The main original p_d question is **claimed completely solved at author level**, with all d and the d=1 exception. The proof and explicit finite certificates are committed, but no independent nonauthor audit has yet established correctness or priority. The result remains **candidate solution**, not internally verified, not publication-accepted, and does not change the root verified count. A source comment by Brendan McKay giving a d<=6 sufficient condition is compatible with the new classification. A contemporary answer to the MathOverflow thread may exist and must be compared before claiming independent novelty.
+The main original p_d question is **claimed completely solved at author level**, with all d and the d=1 exception. The proof and explicit finite certificates are committed, but Agent91 has independently established mathematical correctness, but external priority remains unresolved. The result remains **candidate solution**, not internally verified, not publication-accepted, and does not change the root verified count. A source comment by Brendan McKay giving a d<=6 sufficient condition is compatible with the new classification. A contemporary answer to the MathOverflow thread may exist and must be compared before claiming independent novelty.
 
 The sequential-stop bonus requires formalizing its stopping event and sampling convention, so is not subsumed. Future work should focus first on independent replay of the finite certificate, scrutiny of the integer-monoid saturation argument and near-uniform assembly, and a priority check for the d=7,8,9 classification.
+
+## Agent91 independent review and quantitative companion
+
+- [Independent mathematical ACCEPT and source MATCH](im-results/review-agent91.md), blob `adb31f5ddc1507a47be758b82bc92d965e4f11c2`, of exact A17 proof `cb6a6ca648c9073f3e91378d7809d4944e594902`; [independent gadget replay](sims/replay_planar_agent91.py) `4e4928832ef7ad1f1c6b12149cb9b901d0e9784c`, all eight histograms, four sphere embeddings and 54 edge deletions passed. [14 strict Lean checks](sims/PlanarDice91.lean) `91bee9a33918d56e3d6bca23ba045fa3a7a64de0` give a general constructive parity-lattice compiler with edit budget (7/2) times l1 weight, explicit mean and tilted-moment arithmetic. Geometry and probability analytic.
+- [Sequential first-hit theorem and large-d expansion](im-results/sequential-stopping-agent91.md), exact blob `eb8e00d3f31a26d3b9b12d7716f9197de1168b02`. The dichotomy and martingale/tail route independently reproduce A32's earlier result; new contributions are the fixed rational tilt 49/50 valid for every d>=10 and the all-order first-hit expansion, beginning d^(-2)+3d^(-3)+24d^(-4)+O(d^(-5)). The series differs from q_d by at most (64/d)^(d+2)/(1-64/d) for d>64. Author-level quantitative companion pending review.
+- Current MO hot index reports 3 answers, answer text inaccessible; priority HOLD, no verified count.
