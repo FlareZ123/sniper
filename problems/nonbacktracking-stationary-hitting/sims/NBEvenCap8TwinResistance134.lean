@@ -55,6 +55,23 @@ theorem c1_uniform_floor : fourCutUniformReserve <= d8Reserve c1Lower := by deci
 theorem c2_uniform_floor : fourCutUniformReserve <= d8Reserve c2Lower := by decide +kernel
 theorem c3_uniform_floor : fourCutUniformReserve <= d8Reserve c3Lower := by decide +kernel
 
+
+def c0ExampleResistance : Rat := 161 / 396
+def c0ExampleReserve : Rat := 17155 / 156816
+def c0ExampleCutLeverageSum : Rat := 161 / 99
+
+theorem c0_example_resistance_value : c0ExampleResistance = 161 / 396 := by decide +kernel
+theorem c0_example_reserve_value :
+    d8Reserve c0ExampleResistance = c0ExampleReserve := by decide +kernel
+theorem c0_example_cut_leverage_sum :
+    4 * c0ExampleResistance = c0ExampleCutLeverageSum := by decide +kernel
+theorem c0_example_bond_sum_exceeds_one :
+    1 < c0ExampleCutLeverageSum := by decide +kernel
+
+#print axioms c0_example_resistance_value
+#print axioms c0_example_reserve_value
+#print axioms c0_example_cut_leverage_sum
+#print axioms c0_example_bond_sum_exceeds_one
 #print axioms d8_base_energy
 #print axioms d8_perturbed_energy
 #print axioms d8_rayleigh_quotient_k1
