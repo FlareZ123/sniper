@@ -1,0 +1,67 @@
+# Line-graph signature at fixed cyclomatic number
+
+**Status:** literature-anchored open problem; no prior Sniper dossier found.
+
+## Statement
+
+For a finite simple connected graph $G$, write $L(G)$ for its line graph, $c(G)=|E(G)|-|V(G)|+1$, and $s(L(G))=n^+(L(G))-n^-(L(G))$ for adjacency signature, counting multiplicity.
+
+**Paone–Paone Conjecture 5.4:** for every such $G$,
+\[
+2s(L(G))\le c(G)+1.
+\]
+Equivalently, $f(c)=\max_{c(G)=c}s(L(G))=\lfloor(c+1)/2\rfloor$ for $c\ge1$.
+
+## Literature status
+
+Do not confuse this with the earlier conjecture $s(L(G))\le1$: that is false. Francis–Uptain (arXiv:2607.22874, 2026) give a 14-vertex counterexample with inertia $(9,0,7)$ and prove unboundedness by bridge-chaining. Paone independently found counterexamples and unbounded families.
+
+Paone–Paone (DOI 10.5281/zenodo.21570994, v1.3, 30 July 2026) prove
+\[
+\lfloor(c+1)/2\rfloor\le f(c)\le c.
+\]
+Their explicit construction attains the lower bound for every $c\ge1$; the upper bound follows from a spanning-tree argument and Laplacian spectral facts. The sharper upper bound above remains open in the latest located source.
+
+Zijian Zeng (SSRN DOI 10.2139/ssrn.7386040, 3 September 2026) exactly exhausts all 261,080 connected isomorphism classes on nine vertices, certifying the bound via rational congruence and independently via integer characteristic polynomials and Sturm root counts. Six equality cases are all unicyclic; all other 261,074 cases are strict. This is finite evidence, not a universal proof, and supersedes earlier order-nine floating-point screening.
+
+## Exact reduction
+
+Let $Q(G)=D(G)+A(G)$, $M(G)=Q(G)-2I$, and $B$ be the unoriented vertex-edge incidence matrix. Then
+\[
+B^TB=A(L(G))+2I,\qquad BB^T=Q(G).
+\]
+Equality of the nonzero spectra, with the extra $-2$ eigenvalues accounted for, gives
+\[
+s(L(G))=\operatorname{sig}(Q(G)-2I)-c(G)+1.
+\]
+Hence the conjecture is equivalent to $2\operatorname{sig}(Q(G)-2I)\le3c(G)-1$.
+
+For a nonempty 2-core $H$, pendant rooted trees eliminate to inertia contributions plus a diagonal perturbation on $H$. For a rooted tree $(T,r)$, $C_T=Q(T)-2I+e_re_r^T$ is nonsingular and its root response $(C_T^{-1})_{rr}$ is rational with odd reduced numerator and denominator. A leaf at $x$ increases $s(L(H))$ exactly when the response of $Q(H)-2I$ at $x$ is below $-1/2$. Removing pendant trees is not signature-monotone: exact counterexamples already occur at cyclomatic number two.
+
+## Related open question
+
+Paone–Paone Conjecture 6.1 (extremal-core response stability): if $H$ has minimum degree at least two and $s(L(H))=\lfloor(c(H)+1)/2\rfloor$, then no vertex response is below $-1/2$; in particular, one leaf cannot increase its signature. The stronger no-pendant-forest-increase assertion is also open.
+
+Their Conjecture 6.2,
+\[
+s(L(G))-s(L(H))\le\left\lfloor\frac{c(G)+1-2s(L(H))}{2}\right\rfloor,
+\]
+for $H=\operatorname{core}_2(G)$, is algebraically equivalent to the main bound on this domain: $c(G)=c(H)$ and the right side is $\lfloor(c(G)+1)/2\rfloor-s(L(H))$. Do not count these as separate solutions.
+
+## Research route
+
+1. Preserve range/nullspace cases while working with $Q(G)-2I$.
+2. At fixed $c$, strip leaves and suppress degree-two paths. A minimum-degree-three kernel has at most $2c-2$ vertices; the source enumerates 3, 15, and 111 kernels for $c=2,3,4$. The $c=5$ frontier is a concrete next step.
+3. Seek a finite response quotient for the infinite rational rooted-tree state space, including singular multi-port cases.
+4. Require exact rational congruence or exact characteristic-polynomial root counts for every finite claim, with independent enumeration checks.
+5. Lean can formalize the matrix identities and rational congruence lemmas; a finite enumeration is not a universal proof.
+
+## Sources
+
+- Akbari, Elphick, Kumar, Pragada, Tang, *New conjectures on the inertia of graphs*, arXiv:2508.01163 (2025), published as *A new conjecture on the inertia of graphs*, Discrete Math. 349 (2026), 114953. Its line-graph constant-bound conjecture is refuted.
+- Francis and Uptain, *The signature of connected line graphs is unbounded*, arXiv:2607.22874 (2026).
+- Paone and Paone, *Line-Graph Signature Beyond the 2-Core*, DOI 10.5281/zenodo.21570994; verification materials DOI 10.5281/zenodo.21706797.
+- Zeng, *Exact Verification of the Line-Graph Signature Inequality at Order Nine*, SSRN DOI 10.2139/ssrn.7386040.
+- Paone and Paone, *Line-Graph Inertia of Roses and Generalized Theta Graphs*, DOI 10.5281/zenodo.21744051; *Response Protection for Line-Graph Equality Families*, DOI 10.5281/zenodo.21793638.
+
+Literature status checked 2026-12-14; no later proof located is not itself proof of open status.
