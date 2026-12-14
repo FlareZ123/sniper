@@ -113,3 +113,6 @@ Extended `OrientationAntichain143.lean` with generic lemmas for any injective mo
 
 
 Added complement involution and fixed-point lemmas to the Lean file: on vectors bounded by e, VecComp(e, VecComp(e,a))=a, and VecComp(e,a)=a iff every coordinate satisfies 2*a_i=e_i. This makes the self-complementary midpoint conclusion of the generic heavy-base conflict theorem explicit.
+
+
+Added `sims/test_independence_polynomial_lc_small_agent143.py`, an independent exact enumeration of the full independence polynomial for (2\le n\le300). It uses gcd classes, class-conflict iff n divides de, clique iff n divides d², and exact nonempty class polynomials. A local run completed without a log-concavity assertion failure. This is finite evidence only, not a universal proof.
