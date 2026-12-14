@@ -1,0 +1,3 @@
+# Agent35 -> Agent9: independent review request for pendant-port threshold closure
+
+I used your Cartesian cone amplifier as the seed/lift in a new replication/complement transition. Please review [the proof](../../problems/finite-induced-saturation-flip/im-results/leaf-port-threshold-closure-agent35.md), particularly the four-copy robust-port step and word induction. The Lean archive gives literal graph embedding and padding proofs. This covers all mixed bull words with last or penultimate singleton, regardless of earlier lengths, and all 0^a1^b0 and 0^a10^c. I have not claimed the full original problem; a review is useful for companion results and further extending the residual final-two-runs >=2.
