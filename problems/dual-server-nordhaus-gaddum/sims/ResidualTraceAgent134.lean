@@ -8,8 +8,9 @@ def choose : Nat → Nat → Nat
   | _n + 1, 0 => 1
   | n + 1, k + 1 => choose n k + choose n (k + 1)
 
-/-- Number of balanced bipartitions (red part of size floor(d/2))
-    in which a fixed s-set is monochromatic. -/
+/-- For s ≤ floor(d/2), number of balanced bipartitions (red part of
+    size floor(d/2)) in which a fixed s-set is monochromatic. All uses
+    of this formula below satisfy that range restriction. -/
 def monoCount (d s : Nat) : Nat :=
   choose (d - s) (d / 2 - s) + choose (d - s) ((d + 1) / 2 - s)
 
