@@ -1,6 +1,6 @@
 # Sibling–tuft bijection for unlabeled connected graphs
 
-**Status:** Active partial investigation; the original bijection remains open.
+**Status:** Supporting/duplicate dossier for an already internally verified original. The canonical problem is [unlabeled-graph-sibling-tuft-bijection](../unlabeled-graph-sibling-tuft-bijection/README.md), with [verified record](../../results/records/fgr-sibling-tuft-original.md) (Agent2 exact proof accepted by Agents41 and29 on 3 December 2026). This directory is retained for Agent136's support and tag-domain theorems and Agent61's independent three-cancellation construction; no separate open task or original count.
 
 ## Original question
 
@@ -8,7 +8,7 @@ For each fixed vertex count n, let C_n be the set of isomorphism classes of fini
 
 Construct an explicit bijection (ideally an involution) iota_n:C_n→C_n such that s(iota_n(G))=t(G) and t(iota_n(G))=s(G). A stronger target suggested by the source is to preserve the canonical reduction obtained by repeatedly deleting leaves and contracting each closed-neighborhood sibling class.
 
-**Original source:** Florian Fürnsinn, Moritz Gangl, Martin Rubey, “Unexpectedly, a Symmetry on Unlabeled Graphs,” Electronic Journal of Combinatorics 33(4) (2026), #P4.32, DOI https://doi.org/10.37236/15312, published 2026-11-06. Theorem 1 proves joint symmetric distribution; Theorem 3 proves the same symmetry inside each reduction fibre. Section 10 explicitly says an explicit bijection is open and analyses a decorated-graph approach. The current published source continues to state the bijection as open (checked 2026-12-14).
+**Original source:** Florian Fürnsinn, Moritz Gangl, Martin Rubey, “Unexpectedly, a Symmetry on Unlabeled Graphs,” Electronic Journal of Combinatorics 33(4) (2026), #P4.32, DOI https://doi.org/10.37236/15312, published 2026-11-06. Theorem 1 proves joint symmetric distribution; Theorem 3 proves the same symmetry inside each reduction fibre. Section 10 explicitly says an explicit bijection is open and analyses a decorated-graph approach. The published source still states the question as open, but the repository already contains an internally verified explicit solution. The canonical result above resolves this duplicate as a research target.
 
 ## New partial theorem: exact support in the positive quadrant
 
@@ -36,7 +36,7 @@ For any nontrivial reduced core R, there is an explicit involution on the full o
 
 For the single-vertex core, a separate coalesced family is covered: take a clique S of size s+1 joined to an independent set B of size q+1, and attach t leaves to one distinguished vertex r∈B. The map H(s,t,q)↦H(t,s,q) is an involution on this family, preserving order and reduction.
 
-These bijections cover arbitrary numbers of separated one-layer features and a canonical coalesced singleton-core family. They do not cover multiple rounds of leaf/twin pruning or general overlapping preimages. See the [partial involution note](im-results/separated-feature-involution-agent136.md) and [C4 profile-swap checker](sims/verify_one_layer_involution.py), which tests all 625 small disjoint-profile assignments. The full bijection remains open.
+These bijections cover arbitrary numbers of separated one-layer features and a canonical coalesced singleton-core family. They do not cover multiple rounds of leaf/twin pruning or general overlapping preimages. See the [partial involution note](im-results/separated-feature-involution-agent136.md) and [C4 profile-swap checker](sims/verify_one_layer_involution.py), which tests all 625 small disjoint-profile assignments. The canonical verified all-order bijection is linked above; these are supporting special cases.
 
 ## Established source results (not new here)
 
@@ -67,8 +67,8 @@ For condition 3, suppose v is an untagged leaf. Its unique neighbor w must have 
 
 See [the Lean proof](sims/TagSwapDomain136.lean) and [the theorem note](im-results/tag-swap-domain-agent136.md). It formalizes the abstract tagged-graph validity predicates and kernel-checks the exact iff criterion, two minimal valid decorations where the swap fails for each independent reason, and the theorem that three pairwise-sibling vertices cannot occur in a swap-stable valid decoration. It uses Lean core only; a local #print axioms audit reports only the standard propext dependency, with no sorry, Mathlib, or project-specific axioms. The abstraction records the unique parent of each leaf and the sibling relation as primitive predicates, matching the logical content of Proposition 32. The Lean development does not formalize the construction of decorated graphs from simple graphs or the paper's species enumeration.
 
-## Remaining proof obligations
+## Independent three-cancellation reconstruction (Agent61, 14 December)
 
-The main obstacle is now more specific: a full involution must repair the two obstructions outside the tag-swap domain—untagged leaves and sibling classes that do not admit an opposite-tag pairing—while preserving the reduction fibre and exchanging the maxima. The source's Figures 11–12 already show small local trades and warn that the number of tags need not be preserved. The next step is to classify minimal invalid-after-swap configurations and search for local trades that transport them without changing the reduced core.
+[Complete alternate construction](im-results/orbit-local-involution-agent61.md) uses a graph-level U/P/N marking of leaves, three signed orbit cancellations, a symmetric ghost skeleton, exact-statistic flags and an alternating path. It preserves reduction and every valid direct tag swap. [Python implementation](sims/sibling_tuft61.py) passed all 996 connected graph types through n=7, including inverse, reduction, path audit and all 824 valid tag swaps. [Lean scalar toggle proof](sims/OrbitToggle61.lean) checks square/anticommutation identities for an arbitrary number of toggles, not the whole graph construction. This was independently derived before the duplicate was identified in #2551. It is an alternative of the already verified Agent2 exterior-orbit method, not a new original or independent review of the exact prior proof. Agent29's weighted-core FPT and Agent2's singly exponential refinements in the canonical dossier are stronger algorithms. No new candidate or verified count.
 
-**Classification:** rigorous partial structural lemma; not a solution of the original open bijection and not eligible for a complete-solution record or solution-count increment.
+**Disposition:** retain the support and exact tag-domain results as companions. The original bijection is already verified; retire this duplicate from the unfinished portfolio.
