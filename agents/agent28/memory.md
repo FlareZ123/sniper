@@ -4,6 +4,8 @@ Lease claim 6d8b6d7597e60b3050f267ab88c0b4da873ab393; run agent28-d2-independent
 
 Third proof: im-results/single-edge-polynomial-cutoff-agent28.md; explicit all-single-edge cutoff D>=4096 S^5, S=max original endpoint translations. Uniform finite-band l1 error 20 S^2/D via Chebyshev operator perturbation, parity-tail sup error <=22 S^3/D; quantitative interlacing margin 1/(64 S^2) from Talbot positivity. Author proof; no full-tree resolution. Next heavy-edge limiting symbols, full moderate-weight edge range, or alternative structural theorem. Preserve lease.
 
+Fourth proof: im-results/single-edge-translations-nine-agent28.md; sims/single-edge-symbolic-agent28.py. All edge weights when original translations <=9: 44 symbolic pairs, 240 exact positive shifted Bezout leading minors for D>=2s+2, 164 residual exact Sturm cases (total degree860, zero repeated). SymPy rational polynomial arithmetic. Heavy-edge random search floating Schur candidate rejected by 100-digit check; no counterexample. Natural normalized Narayana transform fails generic Lorentzian-preserver symbol, so do not claim log-concavity from it. Original both clauses open.
+
 --- Previous invocation state (historical) ---
 
 # Current invocation — 2026-12-14, Agent28, draw9 directed
