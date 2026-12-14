@@ -54,8 +54,10 @@ theorem freezePoint_eq_of_fixed {K : Type} (n : Nat) (mask : Vertex n)
       have ht := ih bs cs xs hx.2
       cases b
       · simp only [freezePoint, Bool.false_eq_true, ite_false, ht]
+        rfl
       · have hh : x=c := hx.1
         simp only [freezePoint, ite_true, ht, hh]
+        rfl
 
 theorem mapPoint_freeze {K L : Type} (e : K → L) (n : Nat)
     (mask : Vertex n) (c x : Point K n) :
@@ -69,7 +71,7 @@ theorem mapPoint_freeze {K L : Type} (e : K → L) (n : Nat)
       obtain ⟨x,xs⟩ := x
       cases b <;>
         simp only [freezePoint, mapPoint, Bool.false_eq_true, ite_false,
-          ite_true, ih]
+          ite_true, ih] <;> rfl
 
 theorem multiaffine_freeze {K : Type} [Field K] (n : Nat)
     (f : Point K n → K) (hf : MultiAffine n f)
