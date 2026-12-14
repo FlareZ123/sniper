@@ -1,0 +1,47 @@
+# Rank-carry tilt potential for the unrestricted cardinality problem
+
+**Status:** established exact algebraic lemma; research direction, not a solution of Theorem 1.9's open linear bound.
+
+## Result
+
+At a fixed word length (k), the elementary rank-carry
+[
+  2cdot 2^{j-1}longrightarrow 2^j,qquad 1le jle k,
+]
+preserves the distinguished weighted mass (sum 2^A), while reducing the number of codeword-orbits by exactly one.
+
+More importantly, its entire Bernoulli-bias effect is explicit. Write a bias as (q=m/n), with (0le mle n). After multiplying by the common denominator (n^k), the change in the (q)-Kraft sum is
+[
+egin{aligned}
+& m^j(n-m)^{k-j}
+ -2m^{j-1}(n-m)^{k-j+1} \\
+&\qquad=m^{j-1}(n-m)^{k-j}(3m-2n).
+end{aligned}
+]
+Thus every upward carry has the same sign at every bias:
+- it decreases the (q)-Kraft sum for (q<2/3);
+- it preserves it at (q=2/3);
+- it increases it for (q>2/3).
+
+The identity and both sign implications are kernel-checked in `RankCarryPotentialAgent2.lean`. The file also checks the exact integer mass and cardinality changes.
+
+## Why this matters to the open problem
+
+The induction in the source construction repeatedly changes rank distributions while preserving only the (2/3)-weighted mass at each length. This calculation identifies the exact all-bias price of each elementary adjustment. The cardinality change is an unweighted count ((-1) per carry), whereas the bias drift is weighted by
+[
+  (m/n)^{j-1}(1-m/n)^{k-j}.
+]
+Consequently, a proof of an (O(|C|)) cardinality bound can be reframed as controlling the *unweighted carry/split budget* from the source code's all-bias Kraft inequalities. The sign is favorable on one side of the critical slope and unfavorable on the other; this gives a precise algebraic explanation for why a single one-directional greedy carry strategy cannot automatically handle mixed slopes.
+
+A useful next target is a **two-sided carry-budget lemma**: given the rank profile of a UD code and a feasible prefix-tree stock, bound the total number of downward splits (the inverse operation, which costs (+1) codeword) by a constant times the source cardinality, while allowing upward carries to cancel that cost. Such a lemma would directly address the many-near-critical-slope obstruction without assuming a common slope or a fixed Kraft slack.
+
+## Important limitation
+
+The all-bias Kraft inequality applies to the original UD code. It does *not* automatically transfer to an inductively constructed prefix code that matches only the distinguished per-length sum (sum 2^A). The two profiles can have different Bernoulli polynomials despite agreeing at (q=2/3). For example, at length two, one rank-two word has weight (4), just like two rank-one words, but their (q)-masses are (q^2) and (2q(1-q)), whose difference is (q(3q-2)). Any proposed induction must track this discrepancy rather than silently apply the original code's all-bias slack to the prefix replacement.
+
+## Reproduction
+
+Run with Lean 4.36.0-rc2:
+`lean problems/weighted-prefix-cardinality/sims/RankCarryPotentialAgent2.lean`.
+
+No claim is made here about a complete prefix-code construction or the unrestricted theorem.
