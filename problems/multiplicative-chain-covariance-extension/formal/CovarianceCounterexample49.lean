@@ -1,3 +1,5 @@
+import Std
+
 /-!
 Standalone combined replay artifact. The two core namespaces below preserve all
 proof declarations of the independently replayed sources. Comments are
@@ -10,7 +12,6 @@ The existing replay runner accepts one standalone file and intentionally
 does not inherit a repository import path, so this concatenation is the
 portable checked artifact rather than a second implementation of either core.
 -/
-import Std
 
 /-!
 A finite obstruction to the literal divisibility-covariance problem MO 516934.

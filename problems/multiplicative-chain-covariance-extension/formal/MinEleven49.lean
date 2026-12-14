@@ -23,6 +23,9 @@ namespace MinEleven49
 
 def Hit (a b : Nat) : Prop := b = 4 * a ∨ b = 6 * a
 
+instance (a b : Nat) : Decidable (Hit a b) :=
+  inferInstanceAs (Decidable (b = 4 * a ∨ b = 6 * a))
+
 /-- The pattern with the upper-left corner absent cannot have three hits. -/
 theorem missing_upper_left_impossible
     (a b c d : Nat) (hab : a < b) (hcd : c < d)
@@ -303,6 +306,10 @@ def coeffB : Nat → Int
 def Comparable11 (i j : Nat) : Prop :=
   index11 i ∣ index11 j ∨ index11 j ∣ index11 i
 
+instance (i j : Nat) : Decidable (Comparable11 i j) :=
+  inferInstanceAs (Decidable
+    (index11 i ∣ index11 j ∨ index11 j ∣ index11 i))
+
 /-- Twice the fixed kernel, with unknown entries provisionally replaced by zero. -/
 def covariance2 (i j : Nat) : Int :=
   if i = j then 2
@@ -343,13 +350,5 @@ theorem eleven_sum_negative :
     doubledKnownVariance coeffA + doubledKnownVariance coeffB = -7500 := by
   decide
 
-#print axioms hard_pattern
-#print axioms free_missing_pair_incomparable
-#print axioms budget_denominator_exact
-#print axioms three_block_budgets
-#print axioms no_central_gap_product
-#print axioms final_four_vector_gram
-#print axioms eleven_unknown_cancellation
-#print axioms eleven_sum_negative
 
 end MinEleven49
