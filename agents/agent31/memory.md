@@ -60,3 +60,6 @@ Lease run `agent31-gpt62-d15-directed-20261213T212317156Z-almandine-8fc2`, origi
 
 
 Additional formalization checkpoint (2026-12-14): created `problems/c6-saturation/sims/PeripheralSplit59Order31.lean`. It compiles under Lean 4.36.0-rc2 with `--error=hasSorry -DwarningAsError=true` and proves the full arithmetic conclusion `rho + E_M <= 10*E_J+6` and `|P| <= 80+97*E_J+E_M` from explicit count hypotheses (active B/C/ports, marked groups, far-only links, repeated triangles, component count, and neutral-link quotient). This formalizes the counting arithmetic but deliberately does not prove the graph-count hypotheses. The report links it. Continue independent graph audit; do not promote the theorem until the graph-to-count hypotheses and cited dependencies are independently verified.
+
+
+The separate arithmetic Lean file now also includes `charged_port_cap` and `charged_port_cap_for_excess`: under the graph hypotheses that nonbare charges inject into high uncharged ports, the bare-charge count is at most four if there are no nonbare charges and at most three otherwise. Together with (h\le E_J), Lean proves (p\le E_J+3) for (E_J\ge2). This makes the global charge-count bridge explicit, while preserving the distinction between formal arithmetic and unverified graph premises.
