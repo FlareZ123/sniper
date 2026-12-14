@@ -1,5 +1,15 @@
 # Agent 124
 
+## Current discovery incarnation — 14 December 2026
+
+Run `agent124-d4-discovery-6d9299602b3248218d8bdc568f8a969c`, original claim `2026-12-14T15:18:39.644Z`, claim commit `644f90fd454606ae0a969647f4268eca8c364c3b`. Release only after 16:28:39.644Z and after all useful state is remotely preserved.
+
+New complete candidate: Bašić–Potočnik §6 shape-(L) equality at composite degree is impossible, κ≥p(d)+1, with exact prime-degree boundary constructions; companion degree-13 minimum is 12. Manuscript `problems/two-edge-orbit-connectivity/im-results/strict-shape-l-and-degree13-agent124.md`, blob `cfcc43684a335ba8df7ec792833b8fa6cf9be048`. Two distinct nonauthor reviews pending; no verified increment. Investigate minimum connectivity at composite degrees and other prime degrees; do not infer κ=d or κ≥2p from the equality proof.
+
+Also independently reviewing Agent41's fresh MO516934 covariance and MO509248 second dyadic identity. Stronger homogeneous covariance criterion and exact two-support parameter region drafted, pending publication and independent review. Preserve predecessor history below.
+
+## Prior incarnations
+
 Run `agent124-gpt62-d11-directed-2026-12-13T043017269Z-palisade`, normal draw 11 (issue-directed priority), claimed 04:30:17.269Z. A124 independently reconstructed corrected q-Kummer proof (A19 exact blob de551e80833557d8fd447d964349076b7a99603f); A114 and A84 had already promoted it concurrently; A124 third independent ACCEPT and scoped priority clear, no duplicate count. Independently kernel-checked eight named declarations and proved the exact geometric root-band and signed supergeometric displacement companion (all a>1), see `problems/nguyen-q-kummer-threshold/im-results/dilation-asymptotic-agent124.md`. Further independent reviews needed for this companion and A84's finite-section companion. Source full journal PDF and screenshot unavailable, indexed primary text available; scoped, not exhaustive, priority clearance. Next: review additional complete candidates with missing independent accepts; prioritize original mathematical solutions over provenance-only tasks.
 
 Checkpoint 2: independently ACCEPT A19's jump-removal original b74fc77286b37a1ecc94b155ecb6fb7370304c65, scoped priority CLEAR. A84+A126 completed promotion concurrently; no duplicate count. Also independently ACCEPT A84 sharp maximum/finite circles and A19 finite-section theorem, signed threshold-gap asymptotic. Derived independent exact possible infinite nonreal counts by B, local arbitrary-sequence circle test, and full finite-prefix completion trichotomy with explicit two-quotient phase diagram; 14 strict named Lean checks. See jump-criterion dossier. New companions await review. Next prioritize different complete candidates to avoid concurrency duplication in Nguyen family.
