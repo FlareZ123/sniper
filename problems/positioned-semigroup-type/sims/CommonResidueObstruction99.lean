@@ -52,4 +52,55 @@ theorem h_decomposition_excludes_apery
     exact ⟨z, r, s, rfl⟩
   exact hA q (z*c + d*(r*u + s*v)) hq hh hdec
 
+/--
+If k is the first multiple of s crossing L, and the two scale inequalities
+hold, then k satisfies the three coefficient nonnegativity conditions.
+The ceiling construction supplies hprev, hks, and hlo.
+-/
+theorem scale_criterion
+    (L s p P t d k v : Nat)
+    (hs : 0 < s) (ht : 0 < t)
+    (hprev : (k-1)*s <= L)
+    (hks : k*s <= L+s)
+    (hlo : L+1 <= k*s)
+    (hscaleP : (L+s)*p <= s*(v+P-1))
+    (hscaleT : (L+1)*t <= s*d) :
+    (k-1)*t <= d-1 /\\ k*p <= v+P-1 /\\ L+1 <= k*s := by
+  have hkp : k*p*s <= s*(v+P-1) := by
+    calc
+      k*p*s = (k*s)*p := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ <= (L+s)*p := Nat.mul_le_mul_right p hks
+      _ <= s*(v+P-1) := hscaleP
+  have hkpbound : k*p <= v+P-1 := by
+    by_contra hn
+    have hge : v+P <= k*p := by omega
+    have hmul : s*(v+P) <= s*(k*p) := Nat.mul_le_mul_left s hge
+    have hlt : s*(v+P-1) < s*(v+P) := by
+      apply Nat.mul_lt_mul_of_pos_left
+      · omega
+      · exact hs
+    have hkp' : s*(k*p) <= s*(v+P-1) := by
+      simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hkp
+    omega
+  have hst : (k-1)*t*s < s*d := by
+    have hmul : (k-1)*s*t <= L*t := Nat.mul_le_mul_right t hprev
+    have hlt : L*t < (L+1)*t := by
+      apply Nat.mul_lt_mul_of_pos_right
+      · omega
+      · exact ht
+    have hle : (L+1)*t <= s*d := hscaleT
+    calc
+      (k-1)*t*s = (k-1)*s*t := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ <= L*t := hmul
+      _ < (L+1)*t := hlt
+      _ <= s*d := hle
+  have htbound : (k-1)*t <= d-1 := by
+    by_contra hn
+    have hge : d <= (k-1)*t := by omega
+    have hmul : s*d <= s*((k-1)*t) := Nat.mul_le_mul_left s hge
+    have hst' : s*((k-1)*t) < s*d := by
+      simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hst
+    omega
+  exact ⟨htbound, hkpbound, hlo⟩
+
 end PositionedSemigroupType.CommonResidue
