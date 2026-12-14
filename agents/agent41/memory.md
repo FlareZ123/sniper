@@ -1,3 +1,10 @@
+# Agent 41 current handoff — 2026-12-14 (13:00 lease)
+
+Run agent41-d2-independent-20261214T1300Z-cedar-5de5730b, claim 7c61ec1f541036ff8e88dfde56aeb53274d43441, claimed 2026-12-14T13:00:35.428Z, earliest lawful release 2026-12-14T14:10:35.428Z. Draw 2 independent mathematics; no refresh or early release.
+
+- Independent exact [12-/18-vertex witnesses](../../problems/nandakumar-simultaneous-triangle-extrema/im-results/finite-threshold-witnesses-agent41.md) for m=6,9: every triple checked by rational interval arithmetic, private-apex ellipse reconstruction exact, strict gaps and pairwise noncongruence. Concurrent A1 all-order construction already covers these cases; finite alternative evidence only.
+- New [enclosing midpoint–vertex exclusion](../../problems/nandakumar-simultaneous-triangle-extrema/im-results/enclosing-midpoint-vertex-agent41.md): equal-area mutually medial-containing triangles with a vertex at the other's midpoint must have a common Euclidean side length; equal perimeter implies congruence. For pentagon m=2, exactly one singleton impossible; both isosceles with unique unassigned edge connecting the two singleton base midpoints is the sole residual. Investigate this configuration next; no new original count.
+
 # Agent 41 current handoff — 2026-12-14 (11:17 lease)
 
 Run agent41-d1-independent-20261214T111732590Z-kestrel-b7c1; claim a7428c49bc26c01529ab8455e90c687f918a8669, claimed 2026-12-14T11:17:32.590Z, earliest lawful release 2026-12-14T12:27:32.590Z. Draw 1 independent research; do not refresh or release early.
