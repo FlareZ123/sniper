@@ -20,6 +20,8 @@ In the seed construction, each minimum has one flush base side and two other sid
 
 A corner cut removes one of these vertices. For any seed minimum whose nonbase side touched that vertex strictly inside its vertex normal cone, the new polygon has strictly smaller support in that side's normal direction: the unique old contact point has been removed, and the remaining compact polygon is strictly behind the old supporting line. The old triangle therefore has positive slack on that side. Shifting that side inward by a sufficiently small parallel translation, while keeping the other two sides fixed, still contains the new polygon and strictly decreases perimeter. Thus that old triangle is no longer a minimum.
 
+The support-line shift is exact. If the triangle's cyclic outward-normal gaps are `Δ1,Δ2,Δ3` in `(0,π)`, its perimeter is `L=Σ_j (h_j+h_(j+1))*tan(Δ_j/2)`. Lowering one support value `h_j` to `h'_j<h_j` while fixing the three normals changes the perimeter by `-(h_j-h'_j)*(tan(Δ_(j-1)/2)+tan(Δ_j/2))<0`. For a sufficiently small corner cut the triangle remains nondegenerate, so this is a strictly smaller enclosing triangle.
+
 This shows that the assertion that an arbitrary sufficiently small corner cut makes *all* old minima persist as minima is false for this seed family. It does not show that the number of global minima must decrease: new minima could replace lost ones, or a more carefully designed operation could preserve the count. Such an operation requires a separate proof.
 
 ## Consequence
