@@ -16,7 +16,7 @@ u_1) is the largest up-Hodge eigenvalue. Hodge decomposition gives (lambda_{\max
 
 ## Setup
 
-Use the oriented chain spaces of the full simplex (Delta^{n-1}), with standard orthonormal face bases. Let (Z_j=\ker\partial_j). A face is *missing* if it is not in (X). Let (P_k) be the coordinate projection onto missing (k)-faces and
+Use the oriented chain spaces of the full simplex (Delta^{n-1}), with standard orthonormal face bases. Use the augmented chain convention C_{-1}=R and partial_0=1^T, so Z_0=1-perp; this is essential at k=1 because it makes a_1 the algebraic connectivity of the complement. Let (Z_j=\ker\partial_j). A face is *missing* if it is not in (X). Let (P_k) be the coordinate projection onto missing (k)-faces and
 [
 S(x)=\|P_kx\|^2=\sum_{\tau\notin X_k}x_\tau^2.
 ]
