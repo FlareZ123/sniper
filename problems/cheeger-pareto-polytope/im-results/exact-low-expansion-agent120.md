@@ -331,7 +331,7 @@ floor-increment sequence and arbitrary Boolean-subset path discrepancy.
 [LowExpansionQuotient120.lean](../formal/LowExpansionQuotient120.lean)
 formalizes the four envelopes, every Boolean root pattern with unrestricted
 integer-scaled Q sizes, exact complement formulas, and rounding arithmetic.
-These are initially uncompiled drafts pending exact-pinned CI. The graph
+The actual-path module passed all five independently supplied statement checks and independent kernel replay in [run 49337765047](https://github.com/FlareZ123/sniper/actions/runs/49337765047), item 01. The quotient module also compiled, matched all four independently supplied statements and passed kernel replay in item 02; its first audit correctly rejected an incomplete allowlist because the expansion declaration uses standard `Classical.choice` in addition to `propext` and `Quot.sound`. The corrected audit configuration fully passed in [run 49338804921](https://github.com/FlareZ123/sniper/actions/runs/49338804921), item 01; see the [final evidence record](lean-replay-agent120.md). The graph
 assembly and inherited quotient theorem remain analytic; no end-to-end
 formalization is asserted. The previously checked actual edge-list deletion
 identity and connected-P arithmetic are recorded in the separate Lean report.

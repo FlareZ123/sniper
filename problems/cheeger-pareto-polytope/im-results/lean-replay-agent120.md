@@ -1,6 +1,13 @@
 # Agent 120: pinned Lean evidence and exact formal scope
 
-All three modules below passed compilation, named axiom audit and independent
+**Current outcome: all seven source modules below pass compilation, named
+axiom audit within their declared standard axioms, and independent module
+kernel replay.** Six modules additionally pass independently supplied exact
+statement checks; the all-order quotient certificate has its 31 named
+certificate checks. Superseded failures are retained only as historical
+evidence. No formal check remains pending in this report.
+
+The three earlier modules below passed compilation, named axiom audit and independent
 module replay with Lean 4.36.0-rc2, compiler commit
 `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`.
 The audit source revision was prepared commit
@@ -73,6 +80,79 @@ formalization of the entire arbitrary-real weighted graph theorem, nor
 an independent persistent mathematical review. No new axioms or sorry
 proofs were introduced.
 
-The separate balanced-path and fractional-quotient modules accompanying
-the later low-expansion construction require their own pinned runs and
-are not covered by the three results above.
+## Current status of the later strict audits
+
+The three earlier PASS records above are preserved. Later results come from
+[49337765047](https://github.com/FlareZ123/sniper/actions/runs/49337765047),
+repair batch
+[49338804921](https://github.com/FlareZ123/sniper/actions/runs/49338804921),
+and final Stirling replay
+[49339216986](https://github.com/FlareZ123/sniper/actions/runs/49339216986).
+The first later batch had two successful entries, an axiom-allowlist
+mismatch, and a compilation failure. Those observations remain archived
+in the machine-readable audit; current status follows the latest result
+for each exact source blob.
+
+| Source | Current exact Git blob | Latest observed result |
+|---|---|---|
+| [LowExpansion120.lean](../formal/LowExpansion120.lean) | `d81f1e729fb5898c4a6c31558dc18de9f33b63c1` | PASS in run 49337765047: compilation, five strict expected statements, requested axiom audit, and kernel replay |
+| [LowExpansionQuotient120.lean](../formal/LowExpansionQuotient120.lean) | `8405e754bb1776ab68fc6e23deb5ab52f20192b2` | PASS in run 49338804921: compilation, all four strict statements, declared standard-axiom audit, and kernel replay |
+| [PrimitiveReturnThresholds120.lean](../../stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean) | `932af31300f3ba01030259a00180b0e2c226ec3f` | PASS in run 49339216986: compilation, all eight strict statements, declared standard-axiom audit, and kernel replay |
+| [DenseOrder60Budget120.lean](../formal/DenseOrder60Budget120.lean) | `8dfb1aee932bc3b272b3f14fb61221e5a7b16a6b` | PASS in run 49337765047: compilation, three fully expanded strict statements, requested axiom audit, and kernel replay |
+
+Repair artifact `16783960149` has ZIP SHA-256
+`13584d7b0fe828410562bfacf09990252377f34feecc101850906688c94dc760`.
+Final Stirling artifact `16783435270` has ZIP SHA-256
+`693fb9b93add8bc3e5e822e14912d1dbabe3672c06c958394b47aa5dfb3a3f62`;
+its job is `151829469732`. Both retained ZIP hashes were verified.
+The repaired Stirling source was published in commit
+`a3d721db0133cc9c96345f454e59aee8fa8ac33a`; the other sources are included
+in research checkpoint `83d0bdc8b064377bba4db7d8e8dd223af1542c14`.
+
+**Balanced paths.** The five checked statements concern actual floor-increment
+marks and Boolean selections on a path: mark indicators, exact total mark
+count, selected mark bound, local modular charge identity, and both
+discrepancy inequalities bounded by the actual path boundary. The audited
+dependencies are `propext` and `Quot.sound`. Constructing the complete graph
+and reducing its cuts to these path inequalities remain analytic.
+
+**Fractional quotient.** The four checked statements use five Boolean root
+choices and six integer selected-cell weights in `[0,K]`, with the explicit
+six-pair cut envelope, expansion and hub-mass bounds, and complement
+identities. The unchanged source now passes with the standard axiom
+`Classical.choice` expressly declared alongside `propext` and `Quot.sound`.
+Only the expansion declaration uses choice. The earlier mismatch was the
+request's omitted axiom, not a failed kernel proof. The graph-to-envelope
+bridge and arbitrary-real interpretation remain analytic obligations.
+
+**Primitive-return scalar thresholds.** The repaired source replaces the
+failed rational proof reductions from blob
+`06233dd346ccd4830e7fee51bd1be75e3e9581a0`. It compiles, matches all eight
+independently supplied strict statements, and passes kernel replay. Its
+four rational drift/margin declarations use standard `Classical.choice`
+in addition to `propext` and `Quot.sound`; the other four declarations
+stay within the latter two. The final unchanged-source rerun expressly
+allows choice and passes every requested phase. The preceding repair
+batch's omitted-allowlist result and the original source's compilation
+failure remain archived; neither describes the current accepted source.
+No `sorryAx` occurs in the successful named proof dependencies. The checked scope is exact
+construction-fitting, drift/margin arithmetic and conditional coefficient
+growth. Excursion enumeration, parking/token correspondence, logarithmic
+and entropy estimates, and the complete original theorem remain analytic.
+
+**Order-60 support budget.** The three checked statements expand all six
+Boolean edges of a four-vertex support graph, all four endpoint degrees,
+and the count `u` of vertices of degree at most one. They prove the
+handshake identity and `4 <= support_edges + u`, then transport
+`support_edges <= T` and `222 + T + u <= E` to `226 <= E`. The first two
+declarations are axiom-free; the final arithmetic transport uses only
+`propext` and `Quot.sound`. This is the finite arithmetic core of the exact
+226-edge theorem. The no-isolated-Q theorem, port rigidity, graph-to-budget
+correspondence, and attaining graph are not formalized by this module.
+
+The machine-readable audit retains the named reports, expected statements,
+source hashes, phase hashes, artifact identity, and all superseded failures.
+All kernel PASS labels here mean module replay with trusted imports.
+These checks provide no additional persistent reviewer identity and do not
+turn the entire analytic Cheeger or Stirling proof into an end-to-end Lean
+formalization.
