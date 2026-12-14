@@ -96,6 +96,8 @@ if res.x is None:
 cats = np.argmax(res.x.reshape(V, C), axis=1)
 actual_counts = np.bincount(cats, minlength=C)
 print("category_counts=" + ",".join(map(str, actual_counts)), flush=True)
+if not np.array_equal(actual_counts, np.array(counts)):
+    raise RuntimeError(("global category counts", actual_counts, counts))
 print("B3_vertices=" + repr([v for v in range(V) if cats[v] == B3]), flush=True)
 for v in range(V):
     observed = np.bincount([cats[w] for w in nb[v]], minlength=C)
