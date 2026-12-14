@@ -133,14 +133,31 @@ All entries are zero or one, the diagonal vanishes, and C is symmetric. Since B 
 \]
 Thus P_{xy}+P_{yx}=1 for every two vertices in *different* matched pairs, while both P entries between mates, and every diagonal entry, equal zero. Form T by retaining every P entry between distinct matched pairs and directing each matched edge (a,0) to (a,1). Then T is a tournament and the only discrepancies are its m newly directed matching edges. Consequently d_und(T)<=n/2 for every even n.
 
-**Exponential family (exact count).** The fixed cross block above is one of four possible 2-by-2 blocks
+**Exact fixed-matching optimization and tournament spectrum.** Fix any labelled perfect matching B on n=2m vertices, and let f be its mate involution. For a tournament T, define
 \[
- M_{a,b}(x,y)=\begin{pmatrix}x&y\\1-y&1-x\end{pmatrix},\qquad x,y\in\{0,1\}.
+ Q_B(T)=\sum_{\substack{\{u,v\}\subseteq V\\u,v\text{ in different matched pairs}}}
+ \mathbf1[T_{f(u),v}\ne T_{f(v),u}],
 \]
-For any such block, let J be the 2-by-2 all-one matrix and S the coordinate-swap permutation matrix. A direct calculation gives S M + M S = J. Since B restricts to S on each pair, the two opposite product blocks are S M and S M^T, and therefore (S M)+(S M^T)^T=S M+M S=J. Hence the cross-pair entries of BC orient all four edges between those pairs exactly as a tournament, with no error. Choose (x,y) independently for each of the binom(m,2) pairs of matched pairs and independently orient each of the m matching edges of T. All such choices yield exactly m ordered discrepancies. They produce **distinct tournaments**: the oriented cross edges determine S M and hence M uniquely for every block, and each matching-edge orientation is visible. There are exactly
+summing over *unordered* cross-pair vertex pairs. Then the **exact optimum over all undirected C** is
 \[
- 4^{\binom m2}2^m=2^{m^2}=2^{n^2/4}
+ \min_{C=C^\mathsf T,\ C_{ii}=0,\ C_{ij}\in\{0,1\}}
+ \#\{(i,j):(BC)_{ij}\ne T_{ij}\}=m+Q_B(T).
 \]
-explicit distinct tournaments with d_und(T)<=n/2. (This counts the constructed family, not all tournaments satisfying the error bound.)
+Every matching edge contributes one unavoidable error, since both off-diagonal entries of BC between mates vanish. A C-edge joining two mates adds two diagonal errors, so set it to zero. Each cross-pair unordered C-edge {u,v} contributes at precisely the two ordered product coordinates (f(u),v) and (f(v),u), because B is a matching. Optimizing that single C-bit incurs zero errors if these target bits agree, and exactly one error otherwise. All decisions are independent, establishing both the lower bound and attainment.
+
+The four comparisons for each pair of matched pairs occur as two duplicate violation pairs by tournament antisymmetry. They test **two independent complementary-direction relations** among the four freely oriented cross edges. Consequently Q_B(T)=2X_B(T) where 0<=X_B(T)<=m(m−1). For a uniformly random tournament these tests are independent unbiased Bernoulli variables across all blocks, and hence
+\[
+ X_B(T)\sim\operatorname{Bin}(m(m-1),1/2).
+\]
+Equivalently, **the exact number of labelled tournaments** with fixed-matching optimum m+2r is
+\[
+ 2^{m^2}\binom{m(m-1)}r,\qquad 0\le r\le m(m-1).
+\]
+In particular, exactly \(2^{m^2}=2^{n^2/4}\) tournaments attain the fixed-B minimum m. One explicit parametrization chooses independently for every pair a<b a C cross block
+\[
+ M_{a,b}(x,y)=\begin{pmatrix}x&y\\1-y&1-x\end{pmatrix},
+ \qquad x,y\in\{0,1\}.
+\]
+Writing S for the coordinate-swap permutation and J for the all-one matrix, S M+M S=J; hence the two opposite product blocks give complementary directions. Four choices per matched-pair block and two directions on each matching edge give \(4^{\binom m2}2^m=2^{m^2}\) distinct tournaments. The unrestricted minimum d_und(T), with B also optimized, may be lower; the exact binomial law is **only for fixed perfect-matching B**, not for unrestricted products.
 
 The construction also demonstrates why a deterministic quadratic-error conclusion is false even within tournaments. It does **not** show that n/2 is the minimum over *all* pairs B,C for these T. The checker [check_sparse_error_tournaments20.py](../sims/check_sparse_error_tournaments20.py) independently evaluates the actual integer product, both undirected-graph conditions, the tournament axioms and the exact discrepancy for each m=1,...,100. The general proof is the explicit 2-by-2 block calculation, not finite sampling.
