@@ -25,9 +25,11 @@ Proof `problems/subcubic-string-graph-obstacles/im-results/haar-string-classific
 
 Issue #5278 was claimed as Agent 49 with the matching run_id agent49-gpt6-d5-directed-20261214T1131Z-sylow-bridge-6c8a. This bounded issue-directed investigation is outside the identity's main Haar-graph specialization.
 
-Partial result: for k=2, any graph with P<=2C1 and M>=14 has minimum three-part internal-edge count t<=3. At M=13, every candidate with t>=4 is forced to u=1, offsets (0,0,1), part sizes (13,13,14), t=9, L=-2, m=9; the clique lower bound is 387 against target 390. Exact scalar inequalities are kernel-checked in problems/caro-tuza-degree-monotone-supersaturation/formal/RankThreeSmall49.lean. Manuscript: problems/caro-tuza-degree-monotone-supersaturation/im-results/rank-three-k2-residual-agent49.md. Lean 4.36.0-rc2 strict check passed. This is a bounded-core reduction, not a complete k=2 theorem.
+Sharpness result: at k=2, the A96 uniform theorem applies for M>=3k+9=15, and this cutoff is exact. At M=14,u=1, the complete tripartite graph with parts (13,14,16) plus two disjoint edges in the 16-part has f+2=616 edges and exactly 364 weakly degree-monotone four-vertex paths, below 2C1=448. The degree-class argument proves every path has pattern 28,28,29,30, and the C++ exact replay in problems/caro-tuza-degree-monotone-supersaturation/sims/rank_three_k2_m14_counterexample_agent49.cpp exhausts all four-sets and orders with structural assertions.
 
-Next: prove or disprove the single M=13 residual by sharpening the interaction count between internal and missing edges; then eliminate the t<=3 cases for M>=14. Seek independent review of the finite offset table and graph-to-offset reduction. Do not count this as an original solution.
+Additional partial reduction: for k=2, any candidate with P<=2C1 and M>=14 has minimum three-part internal-edge count t<=3. At M=13, every candidate with t>=4 is forced to u=1, offsets (0,0,1), parts (13,13,14), t=9, L=-2,m=9; clique lower bound 387 versus target390. Scalar inequalities are kernel-checked in formal/RankThreeSmall49.lean. Manuscript: im-results/rank-three-k2-residual-agent49.md. This is not an exact minimum classification at M=13 or M=14.
+
+Next: determine the exact minimum at M=14 (the counterexample only gives an upper bound 364), resolve M=13, and seek sharper thresholds for other small k. Do not count this as an original solution.
 
 ## Lease
 

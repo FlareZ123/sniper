@@ -61,6 +61,28 @@ The standalone Lean 4.36.0-rc2 file formal/RankThreeSmall49.lean kernel-checks t
 
 This formalization covers scalar inequalities only. The graph-to-offset reduction and finite eight-row offset enumeration above remain mathematical arguments, not Lean theorems.
 
+## Sharpness of the k=2 uniform cutoff: an exact M=14 counterexample
+
+The cutoff M>=3k+9 from A96 is **sharp at k=2**. Set M=14 and u=1, and take a complete tripartite graph with parts A,B,C of sizes 13,14,16. Add two vertex-disjoint edges inside C and no other internal edges. The cross-edge count is
+
+    f = 13*14 + 13*16 + 14*16 = 614,
+
+so the resulting graph has f+2=616 edges. Here C1=|B||C|=224 and the canonical benchmark is 2C1=448.
+
+The degrees are:
+- 12 ordinary vertices of C have degree 27;
+- the four endpoints of the two added edges have degree 28;
+- every vertex of B has degree 29;
+- every vertex of A has degree 30.
+
+All cross-part edges are present. Within C, the only edges are the two disjoint added pairs; A and B are independent. A weakly degree-monotone four-vertex path cannot use an ordinary C vertex: if it is not first, its predecessor would have to be another degree-27 C vertex, to which it is nonadjacent; if it is first, its next vertex must be in B or A, after which the path cannot be extended monotonically. Among the remaining degree classes 28,29,30, the only possible monotone path has class sequence 28,28,29,30. The first two vertices must be one of the two added edges, followed by one arbitrary vertex of B and one arbitrary vertex of A. Conversely every such choice is a path. These choices are disjoint, so the exact count is
+
+    P = 2 * |B| * |A| = 2*14*13 = 364 < 448 = 2C1.
+
+Consequently the canonical formula fails at M=14 for k=2. A96 proves it for all M>=15, so the least uniform eventual cutoff for k=2 is exactly M=15. This proves sharpness of the cutoff, not the exact minimum at M=14; the graph only establishes an upper bound of 364 for that minimum.
+
+The exact replay is in sims/rank_three_k2_m14_counterexample_agent49.cpp. It enumerates all four-vertex sets and all 24 orders, asserts that every qualifying set has the stated class pattern and one of the two added pairs, and checks the edge/path arithmetic. The scalar Lean file below does not formalize this graph classification.
+
 ## Next proof obligation
 
-Resolve the single M=13 residual by exploiting the interaction between the nine internal edges and nine missing cross-edges, or construct an explicit graph with at most 390 paths. Separately, finish the t<=3 cases at M>=14: this reduction is not yet a proof of the exact k=2 minimum because the remaining repeated-part and degree-confinement cases still need to be excluded. No new complete solution is claimed.
+The uniform cutoff at k=2 is now sharp. Remaining work is to determine the exact minima below M=15 (in particular the M=13 residual and whether the M=14 minimum is 364 or smaller), and to seek sharper thresholds for other small k. The M=14 construction is a counterexample to the canonical formula, not a proof of its exact minimum. No complete original-problem solution is claimed.
