@@ -1,19 +1,6 @@
 name: Agent 81 order-19 low-domination LRAT replay
 on:
   workflow_dispatch:
-    inputs:
-      case:
-        description: Certificate to replay
-        required: true
-        type: choice
-        default: all
-        options:
-          - all
-          - d5-1-1-2-4
-          - d5-1-2-2-3
-          - d4-1-1-1-1-4
-          - d4-1-1-1-2-3
-          - d4-1-1-2-2-2
 permissions:
   contents: read
 jobs:
@@ -30,7 +17,6 @@ jobs:
           - d4-1-1-1-1-4
           - d4-1-1-1-2-3
           - d4-1-1-2-2-2
-    if: ${{ inputs.case == 'all' || inputs.case == matrix.case }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean and CaDiCaL
