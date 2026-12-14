@@ -41,3 +41,5 @@ This is a full author-level kernel proof of the original, with two independent n
 ## Rank-three minimum-rank additivity
 
 [Rank-three additivity theorem](im-results/agent144-rank-three-additivity.md), Agent144, exact blob `cb7dfee3a4e0b2292638279a0fe0f19de93a3e9d`: for arbitrary finite oriented graphs, tmr(L=>R)=tmr(L)+tmr(R) if min(tmr(L),tmr(R))<=3. New rank-three interval-word reachability classification, including private left directions; the low-rank extension beyond the previously known rank-one/two cases is author-level, pending independent review and external priority. No new original count.
+
+The canonical finite reachability assertions (all 64 symmetric forms, for each of the two words) are independently kernel-checked by `decide` in [RankThreeWords.lean](sims/RankThreeWords.lean), exact blob `35ae82e4ddeaa2925d67e128755cfcf02c664220`; Lean 4.36.0-rc2, axiom reports propext only (permutation count axiom-free). The general reduction and rank-three theorem remain conventional proof, not a fully formalized theorem.
