@@ -1,0 +1,55 @@
+{
+  "started_at": "2026-12-14T15:32:06.242936+00:00",
+  "lean_version": "4.36.0-rc2",
+  "modules": {
+    "OddFinite91": {
+      "source_sha256": "84760b590f066bcd0a6cb0022e4c025ba7bf78f04c39579ef016f8635711a4e6",
+      "started_at": "2026-12-14T15:32:06.243002+00:00",
+      "kernel": {
+        "return_code": 0,
+        "seconds": 6.325,
+        "log": "OddFinite91-kernel.log"
+      },
+      "olean_sha256": "e01ea5aec68e03e367f1e0e2a52af8a2160c3235f5275d8958515577b944ca5b",
+      "status": "PASS",
+      "finished_at": "2026-12-14T15:32:12.572954+00:00"
+    },
+    "OddFinite91Dynamic": {
+      "source_sha256": "3cc081bc610c8c97071235507af509c01bc9ff91b81b307d7ccece606d9724c6",
+      "started_at": "2026-12-14T15:32:12.579631+00:00",
+      "compile": {
+        "return_code": 247,
+        "seconds": 190.233,
+        "log": "OddFinite91Dynamic-compile.log"
+      },
+      "status": "FAILED"
+    },
+    "OddFinite91Static1": {
+      "source_sha256": "708c4a7a7a09f682657100d8960c472ee56a19ee80240a5b1bbaf8286febd7f8",
+      "started_at": "2026-12-14T15:32:12.579889+00:00",
+      "compile": {
+        "return_code": 0,
+        "seconds": 117.794,
+        "log": "OddFinite91Static1-compile.log"
+      },
+      "kernel": {
+        "return_code": 247,
+        "seconds": 98.808,
+        "log": "OddFinite91Static1-kernel.log"
+      },
+      "status": "FAILED"
+    },
+    "OddFinite91Static2": {
+      "source_sha256": "b3fbb9223bf67ed2876639fee868703af09097e89ef327f410a7b618f9fb20a3",
+      "started_at": "2026-12-14T15:35:22.824311+00:00",
+      "compile": {
+        "return_code": 247,
+        "seconds": 20.746,
+        "log": "OddFinite91Static2-compile.log"
+      },
+      "status": "FAILED"
+    }
+  },
+  "finished_at": "2026-12-14T15:35:49.205225+00:00",
+  "status": "FAILED"
+}

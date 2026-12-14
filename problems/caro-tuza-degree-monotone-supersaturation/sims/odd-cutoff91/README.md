@@ -39,6 +39,7 @@ The base verifier also checks every rational bootstrap row, transition and condi
 Pinned toolchain: Lean 4.36.0-rc2, compiler commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`. These sources import only Init. From this directory:
 
 ```sh
+export LEAN_PATH=".${LEAN_PATH:+:$LEAN_PATH}"
 lean --trust=0 --error=hasSorry -DwarningAsError=true -o ConvexConcentration91.olean ConvexConcentration91.lean
 leanchecker --verbose ConvexConcentration91
 lean --trust=0 --error=hasSorry -DwarningAsError=true -o JointCharge91.olean JointCharge91.lean
@@ -63,7 +64,13 @@ All five modules strictly compile and separately kernel-replay, exit 0. Their 59
 
 The graph model uses ambient degrees, weak monotonicity, distinct vertices and endpoint ordering to count paths up to reversal, with no inducedness test. Its fixtures give K3:(P,R)=(3,3), the three-vertex star:(0,0), and P4:(2,1). `SharpOddCutoff K` correctly states the full quantified lower bound, attainment and equality classification; its candidate instances remain explicitly unproved targets. The least-threshold statement remains analytic.
 
-At this mathematics checkpoint the separate complete finite Lean certificate for 200..599 is still running. All modules through 529 have passed strict compilation and separate kernel replay; the last block and assembly are not yet claimed. The completed Python certificate already covers all 200..599. The harmonic finite loops below 200 are not kernel-certified.
+The [complete finite Lean certificate](FINITE_REPLAY.md) for 200..599 has now passed strict compilation and separate kernel replay in all eight modules. Its 1,266 explicit theorem declarations include 1,251 axiom-free numerical `decide +kernel` proofs. The final theorem `OddFinite91.fullFiniteCoverage` covers every natural k with 200<=k<600, assembling all 912,249 scalar profile obligations. The dynamic threshold is chosen before all ordered high profiles. The final run, including a fresh core compile and replay, finished at 2026-12-14 16:13:56 UTC. Reproduce sequentially with:
+
+```sh
+sh replay_finite.sh
+```
+
+`finite-replay/manifest.json` records PASS for every compiler and kernel phase; the directory also preserves exact source hashes, successful logs, and the recovered memory/disk failure history. Separate `leanchecker` replay uses Lean's own kernel; it is not another kernel implementation. The full graph-to-scalar bridge remains analytic. The harmonic finite loops below 200 are not kernel-certified.
 
 ## Review status and immutable evidence
 

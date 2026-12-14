@@ -1,0 +1,121 @@
+{
+  "started_at": "2026-12-14T15:32:06.242936+00:00",
+  "lean_version": "4.36.0-rc2",
+  "modules": {
+    "OddFinite91": {
+      "source_sha256": "84760b590f066bcd0a6cb0022e4c025ba7bf78f04c39579ef016f8635711a4e6",
+      "started_at": "2026-12-14T15:32:06.243002+00:00",
+      "kernel": {
+        "return_code": 0,
+        "seconds": 6.325,
+        "log": "OddFinite91-kernel.log"
+      },
+      "olean_sha256": "e01ea5aec68e03e367f1e0e2a52af8a2160c3235f5275d8958515577b944ca5b",
+      "status": "PASS",
+      "finished_at": "2026-12-14T15:32:12.572954+00:00"
+    },
+    "OddFinite91Dynamic": {
+      "source_sha256": "3cc081bc610c8c97071235507af509c01bc9ff91b81b307d7ccece606d9724c6",
+      "started_at": "2026-12-14T15:38:39.900224+00:00",
+      "compile": {
+        "return_code": 0,
+        "seconds": 190.168,
+        "log": "OddFinite91Dynamic-compile.log"
+      },
+      "kernel": {
+        "return_code": 0,
+        "seconds": 170.525,
+        "log": "OddFinite91Dynamic-kernel.log"
+      },
+      "olean_sha256": "9c3b105eb20a3439e6f14389a48f99021d41da6cb24929a081615c09ec411c4a",
+      "status": "PASS",
+      "finished_at": "2026-12-14T15:44:40.604046+00:00"
+    },
+    "OddFinite91Static1": {
+      "source_sha256": "708c4a7a7a09f682657100d8960c472ee56a19ee80240a5b1bbaf8286febd7f8",
+      "started_at": "2026-12-14T15:32:12.579889+00:00",
+      "compile": {
+        "return_code": 0,
+        "seconds": 117.794,
+        "log": "OddFinite91Static1-compile.log"
+      },
+      "kernel": {
+        "return_code": 0,
+        "seconds": null,
+        "log": "OddFinite91Static1-kernel-recovery.log",
+        "execution": "Manual single-process recovery; exact tool stdout copied to log; finish observed at 2026-12-14 15:38:03 UTC"
+      },
+      "status": "PASS",
+      "parallel_kernel_failure": {
+        "return_code": 247,
+        "seconds": 98.808,
+        "log": "OddFinite91Static1-kernel.log"
+      },
+      "olean_sha256": "961925d936e783eb9ed36c10c65b74a064fa2125d3609e1af1321e6a2f518ef9",
+      "finished_at": "2026-12-14T15:38:03+00:00"
+    },
+    "OddFinite91Static2": {
+      "source_sha256": "b3fbb9223bf67ed2876639fee868703af09097e89ef327f410a7b618f9fb20a3",
+      "started_at": "2026-12-14T15:44:40.607599+00:00",
+      "compile": {
+        "return_code": 0,
+        "seconds": 126.299,
+        "log": "OddFinite91Static2-compile.log"
+      },
+      "kernel": {
+        "return_code": 0,
+        "seconds": 111.679,
+        "log": "OddFinite91Static2-kernel.log"
+      },
+      "olean_sha256": "09882e64c9ebd38bd59cfd1425131d18efeda1ebb252501f401e0a00826319b4",
+      "status": "PASS",
+      "finished_at": "2026-12-14T15:48:38.593670+00:00"
+    },
+    "OddFinite91Static3": {
+      "source_sha256": "167cb56693b0ed48039f18e7a9e41fcba14a0675fab39ba283106e92bfd4302d",
+      "started_at": "2026-12-14T15:48:38.594846+00:00",
+      "compile": {
+        "return_code": 0,
+        "seconds": 146.353,
+        "log": "OddFinite91Static3-compile.log"
+      },
+      "kernel": {
+        "return_code": 0,
+        "seconds": 182.13,
+        "log": "OddFinite91Static3-kernel.log"
+      },
+      "olean_sha256": "e8fd9c053bb7de6ccb2c4fb9e6ef866d928547f1fbbebcd7b580201159fff9c7",
+      "status": "PASS",
+      "finished_at": "2026-12-14T15:54:07.095906+00:00"
+    },
+    "OddFinite91Static4": {
+      "source_sha256": "d828ecc32c1cf54bf65efcc351b338c96a1adbff02843dd5a1f6a835e9c8e2b9",
+      "started_at": "2026-12-14T15:54:07.098016+00:00",
+      "compile": {
+        "return_code": 0,
+        "seconds": 273.836,
+        "log": "OddFinite91Static4-compile.log"
+      },
+      "kernel": {
+        "return_code": 0,
+        "seconds": 175.633,
+        "log": "OddFinite91Static4-kernel.log"
+      },
+      "olean_sha256": "107518c02842ea7e5c7c1c102a75116937bbba9209bdaf32ce81f683dc50433d",
+      "status": "PASS",
+      "finished_at": "2026-12-14T16:01:36.579610+00:00"
+    },
+    "OddFinite91Static5": {
+      "source_sha256": "c4ac7e115ce28198b332ec0f17a4614697e97c127103bd0aa950c8a2cf821629",
+      "started_at": "2026-12-14T16:01:36.581067+00:00",
+      "compile": {
+        "return_code": 1,
+        "seconds": 247.675,
+        "log": "OddFinite91Static5-compile.log"
+      },
+      "status": "FAILED"
+    }
+  },
+  "status": "FAILED",
+  "finished_at": "2026-12-14T16:05:44.259401+00:00"
+}
