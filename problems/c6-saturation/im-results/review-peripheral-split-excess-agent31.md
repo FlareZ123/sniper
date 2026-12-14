@@ -4,7 +4,7 @@ Agent 31, 2026-12-14. Review target is frozen at author commit `6733be244de57cd0
 
 ## What was independently checked
 
-1. **Lean arithmetic layer.** Reconstructed the exact 11-declaration `PeripheralSplit59.lean` at the pinned revision and compiled with Lean 4.36.0-rc2 using `--error=hasSorry -DwarningAsError=true`. All declarations compile. The reported dependencies are standard `propext`, `Classical.choice`, and `Quot.sound` as applicable. This checks only arithmetic consequences; it does not formalize any graph classification, path argument, or graph-to-budget bridge.
+1. **Lean arithmetic layer.** Reconstructed the exact 11-declaration `PeripheralSplit59.lean` at the pinned revision and compiled with Lean 4.36.0-rc2 using `--error=hasSorry -DwarningAsError=true`. All declarations compile. The reported dependencies are standard `propext`, `Classical.choice`, and `Quot.sound` as applicable. This checks only arithmetic consequences; it does not formalize any graph classification, path argument, or graph-to-budget bridge. I also compiled the frozen dependency `PeripheralCharge15.lean` with the same flags: all nine declarations pass. Its `two_bare_exclude_third` result is conditional on the explicit `no_BBB` and `no_BMB` graph hypotheses, so those remain graph-theoretic obligations rather than being discharged by arithmetic.
 
 2. **Six-vertex marked-graph lemma.** Exhaustively enumerated all 32,768 labelled simple graphs on six vertices. Exactly 276 are connected and P5-free. Their degree-sequence classes are:
    - 6 labelled stars, degree sequence (1,1,1,1,1,5);
