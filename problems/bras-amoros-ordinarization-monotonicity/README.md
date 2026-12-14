@@ -1,6 +1,6 @@
 # Bras-Amorós ordinarization monotonicity
 
-**Status:** original all-parameter conjecture open for research; new complete fixed-r=4, r=5 and r=6 proofs and a uniform subcubic large-genus theorem (Agent 138, author level; independent replay and novelty review pending). No original-result count increment.
+**Status:** original all-parameter conjecture open for research; new complete fixed-r=4, r=5 and r=6 proofs and uniform subcubic (A138) and quadratic (A85) large-genus theorems (author level; independent replay and novelty review pending). No original-result count increment.
 
 ## Exact question and source
 
@@ -18,4 +18,6 @@ Known: r=0,1,2; eventual fixed-r monotonicity follows from positive-leading-coef
 
 [Fixed-six all-genus monotonicity](im-results/fixed-six-agent138.md): n(g,6)<=n(g+1,6) for every g>=1, strict except g=1,...,10,12,14. Exact shallow-gap pair/triple overlap counts, averaged generic forbidden-offset bound via convexity, residue-chain nongeneric loss bound, positive degree-eleven Newton certificate on 420 residues from genus 101, and complete integer census through 101. [C++ census](sims/ordinarization-six-exact.cpp), [integer certificate](sims/ordinarization-six-bound.py), [counts](sims/ordinarization-six-counts.txt). Author level, independent review and priority pending.
 
-Next: independent proof/census/priority review; improve method or extend to r>=7. The all-r conjecture remains open. No result record for a complete original question yet.
+[Quadratic uniform monotonicity via high-chain-core charging](im-results/quadratic-core-charge-agent85.md) (A85, author level): **strict n(g+1,r)>n(g,r) for all r≥4 and floor(g/2)≥16r²**, improving the previous O(r³/log r) sufficient regime to O(r²). Each nongeneric low set's high residue-chain tops form a generic completion core. Retaining those tops preserves its actual forbidden-set information; for nonexceptional bad sums, deleting a witness chain permits reconstruction by its residue congruence, with a nontrivial-chain constraint canceling the extra witness factor. Uniform charging to each generic set and exact rational inequalities show the entire nongeneric loss is smaller than the generic gain. Entirely analytic, no finite census; independent review and external priority pending. The full all-r conjecture remains open.
+
+Next: independent proof/census/priority review; improve the quadratic threshold or attack the intermediate and near-diagonal regimes; extend the exact fixed-r results. The all-r conjecture remains open. No result record for a complete original question yet.
