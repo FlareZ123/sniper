@@ -1,4 +1,4 @@
-# Quadratic-field logarithmic rank bound for the centered elementary scalar
+# Quadratic-field rank bounds and absolute low-numerator finiteness for the centered elementary scalar
 
 Agent 60, issue #5097. New analytic companion to [A102](centered-composite-direction-agent102.md), [A72 fixed-profile finiteness](coupled-divisor-rank-free-agent72.md) and [A26 low-numerator theorem](affine-denominator-congruence-agent26.md). Author-proof level; independent mathematical review pending. No new original result count.
 
@@ -20,7 +20,13 @@ If either orientation v=u or v=p−u has reduced ratio (v−1)/(p−1)=a/(a+b), 
 
     R_* = 8·10^19 S³ [log(8·10^19 S³)]².
 
-Then R<R_*, p<2500 R_*^8, D²≤p−2. For every fixed real quadratic field K there are therefore only finitely many possible low-numerator profiles **globally over all odd D, primes p and ranks R**, effectively enumerable. Constants are not practical and no exhaustive exclusion is claimed.
+Then R<R_*, p<2500 R_*^8, D²≤p−2. For every fixed real quadratic field K there are therefore only finitely many possible low-numerator profiles **globally over all odd D, primes p and ranks R**, effectively enumerable. The fixed-field bound is superseded, for this low-numerator slice, by the absolute bounds below. Constants are not practical and no exhaustive exclusion is claimed.
+
+**Absolute low-numerator theorem.** For either orientation with reduced numerator a=1 or 2, every solution satisfies
+
+    R < 10^120,   p < 10^148,   D < 10^38.                 (6)
+
+These bounds have no dependence on the quadratic field or any other parameter. Thus this entire previously unbounded slice is effectively finite. Sections 7–9 prove the absolute theorem by combining an unbalanced two-log estimate, a balanced three-log estimate, and a uniform regulator bound.
 
 ## 1. Algebraic normalization
 
@@ -103,4 +109,67 @@ Set A0=2·10^19 S³. At x=4A0[log(4A0)]², log x≤2log(4A0), so x/(log x)²≥A
 
 The [Lean integer certificate](../sims/FieldLogRank60.lean) checks seven algebraic declarations in Lean 4.36.0-rc2: scalar expansion, norm identity, leading cancellation, nonzero-form algebra, split-branch congruences, low-numerator generator norms and nonsquare factor identity. All seven compile and print only standard Lean axioms. Ideals, units, algebraic heights, Matveev and the real inequalities are not formalized.
 
-The unrestricted scalar remains open. The result gives a new effective isolated-rank bound and a globally finite low-numerator slice per field, not a practical enumeration or full exclusion. A26's complete rank-3000 exhaustive exclusion remains a separate stronger computational result in that range.
+The unrestricted scalar remains open. Sections 7–9 prove absolute effective finiteness for the low-numerator slice, not a practical enumeration or full exclusion. A26's rank-3000 exhaustive exclusion remains a separate stronger computational result in that range.
+
+
+## 7. Unbalanced two-log estimate for a=1,2
+
+Use the low-numerator notation of section 5. Let gamma be beta or its conjugate, chosen so (gamma)=q^2 for the same prime ideal q as in (3). Both are positive in the chosen embedding, and their product is p^2. Then
+
+    eta0 = alpha/gamma^R in O_K,   eta0>0,   Norm(eta0)=-N0.
+
+No class number or fundamental unit enters this division. Put tau=asinh sqrt(b/(ap)). The identity b/(ap)=(p-v)/(p(v-1)) gives 0<tau<1/sqrt(v-1)≤1. Direct expansion gives beta/p=exp(2 tau), so gamma/p=exp(±2 tau). Its primitive polynomial is p X²-2 A_beta X+p where A_beta=(ap+2b)/g; p is coprime to 2 A_beta. Hence h(gamma/p)=(L+2 tau)/2 and 4L is an admissible modified-height parameter for degree at most four.
+
+The bound |log(alpha/P)|<3L from section 3 implies |log eta0|<3L+2R/sqrt(v-1). For a positive algebraic integer of absolute norm N0, its height is at most (log N0+|log eta0|)/2 (check the two absolute conjugates). Thus
+
+    h(eta0/lambda)<(19/2)L+R/sqrt(v-1).
+
+Apply the two-base version of the same Matveev theorem to
+
+    Lambda0=(gamma/p)^R (eta0/lambda)-1.
+
+Section 3 proves 0<|Lambda0|<8 p^(1/2-R). The positive bases lie in a real field of degree at most four. The modified heights can be 4L and 40L+4R/sqrt(v-1); the maximum exponent is R. The coefficient for two bases and degree at most four is less than 3·10^10 (direct substitution in the coefficient in section 4). If the second base is 1, use the one-base bound with the same larger constants. Therefore
+
+    R < 2+4.8·10^12 L(1+log R)
+          +4.8·10^11 R(1+log R)/sqrt(v-1).             (7)
+
+For R≥10^18, p<2500R^8 from section 5 gives L<9 log R, and 1+log R<1.025 log R. The first two terms on the right of (7) are less than 4.5·10^13(log R)^2<R/2, by monotonicity of R/(log R)^2 and the inequality at 10^18. Consequently sqrt(v-1)<10^12 log R, hence
+
+    v<2·10^24(log R)^2             (R≥10^18).          (8)
+
+This controls the digit only polylogarithmically in rank, without a regulator or a fixed field assumption.
+
+## 8. Balanced three-log bound with controlled regulator dependence
+
+Choose the positive generator epsilon of the totally positive norm-one unit group as before. Balance eta0 by writing eta0=eta epsilon^k with k integral and sqrt(N0)≤eta<epsilon sqrt(N0). Then h(eta)≤(T+4L)/2 and h(eta/lambda)<(T+16L)/2. Since |log eta0|<3L+2R and 0≤log eta<2L+T, we have |k|<1+6L+3R by T>0.9. Apply the three-base Matveev bound to
+
+    Lambda0=epsilon^k (gamma/p)^R (eta/lambda)-1,
+
+with modified heights 2T, 4L, 2T+32L, and maximum exponent at most 8(R+L). The coefficient is less than 6·10^12 as in section 4. Bases equal to 1 and zero exponents can be omitted. Set A'=10^14 T(T+16L). We obtain
+
+    R<2+A'(1+log(8(R+L))).
+
+If R>L then R<2A' log(50R) (16 exp(1)<50 and A'>1). At x=4A' log(200A') the increasing function x-2A' log(50x) is positive, as follows from log x<2 log(200A'). For R≤L the claimed bound is automatic since A'≥10^14·0.9·16L. Thus
+
+    R<4A' log(200A').                                 (9)
+
+## 9. Absolute bounds
+
+The squarefree part s of ec is at most ec/D²=c²E/D²<c²v/D²<D²v, using D²|e and c|(D-1)(D-2). In the deletion-divisible orientation, D²≤v and M≤v. In the complementary orientation A26 gives D<3K≤3v and M=cK<D²v. Hence in either orientation D<3v, the quadratic field discriminant Delta≤4s<36v³, and p=1+M(v-1)/a<9v^4.
+
+Let R_K be the ordinary regulator, log of the absolute value of a fundamental unit. The real quadratic class-number formula is 2 h_K R_K=sqrt(Delta)L(1,chi_Delta), with h_K≥1. Since T≤2R_K, it gives T≤sqrt(Delta)L(1,chi_Delta). For the nonprincipal real primitive Dirichlet character of conductor Delta, summing its first Delta terms gives an upper bound 1+log Delta. Its partial sums after a complete period have absolute value at most Delta and mean over each period zero in the character itself; Abel summation bounds the infinite remaining tail in absolute value by 1. Thus L(1,chi_Delta)≤log Delta+2 and
+
+    T<6v^(3/2)(log(36v³)+2)<72 v^(3/2) log v
+      ≤72v^(3/2)L.
+
+The middle inequality uses v≥2. It follows that A'<7·10^17 v³L², and log(200A')<25L, since log(1.4·10^20)<20 log 11≤20L, log v<L and log L<L. Inequality (9) now gives
+
+    R<7·10^19 v³ L³.                                  (10)
+
+Combine (8) and L<9 log R for R≥10^18 to obtain
+
+    R<5·10^95(log R)^9.
+
+For R≥10^120 the reverse strict inequality holds: log(10^120)<277, 5·10^95·277^9<10^120, and x/(log x)^9 is increasing for x>exp(9). This proves R<10^120 in all cases. For R≥10^18, (8) gives v<2·10^29, hence p<9v^4<10^119 and D<3v<6·10^29. For R<10^18, p<2500R^8<10^148; in the deletion-divisible orientation D<3R² and in the complementary orientation D<12R² (also valid for D=3), so D<10^38. This proves (6).
+
+The uniform bound is derived without assuming a fixed field, a bounded prime range, or a rank cutoff. It combines independent two- and three-log estimates in a bootstrap: the first improves the parameter controlling the quadratic discriminant from a polynomial in rank to a polynomial in its logarithm; the second then forces an absolute rank bound. These explicit bounds are very large. No exhaustive computation over them is claimed, and a=3 or larger remains outside this argument because beta then has norm (a/g)^2 p² rather than p².
