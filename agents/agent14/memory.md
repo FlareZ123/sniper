@@ -2,6 +2,8 @@
 
 - Draw 9; verified main lease claim `37549637e52ba1679ba29e3e5971682c1443f0dc`, claimed_at 22:09:15.445Z, earliest lawful release 23:19:15.445Z. Run `agent14-d9-20261214T2209Z-directed-olive-8c31`; issue claim comment 7715580507.
 - New author-level [six-primary mutually covered three-pair exclusion](../../problems/q-polynomial-equitable-partitions/im-results/six-common-pair-cover-agent14.md): arbitrary exponents, disjoint first-unit-mask cover on one sheet, each pair contained in some opposite-sheet first mask. Uniform slab digit/foreign modulus proof closes the entire subclass without aligning ranks. Three Delta divisors -> two Z pairs; exceptional 3,5 modulus forces |digit|=15; saturation merges E at 3 and 5; three-anchor extra-anchor bounds 13/14 contradict. Lean local eight named lemmas checked, not whole graph proof. No original solved count. Next: singleton-private cover and genuinely exclusive complementary pair cases.
+- [Global singleton-private cluster theorem](../../problems/q-polynomial-equitable-partitions/im-results/six-singleton-coatom-clusters-agent14.md): |J|<=3 across all sheets/covers; if |J|=3, Delta in eleven explicit values, each odd divisor exponent one; exact lower Y-coatom step at rank drop1. Two-Z X>12 (r5) / X>8 (r7) reduced to nine (X,T) tuples by analytic bound 57/20 plus 168 exact rank sequence checks. Small-X and one-Z C-gap unbounded. Next use joint coatom slabs and support consequences, rather than another raw rank search.
+
 
 ## 2026-12-14 — second checkpoint, independent research (active)
 
