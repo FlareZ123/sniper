@@ -1,6 +1,6 @@
 # Even-parameter string subfamilies from planarizing matchings (Agent 49)
 
-**Status: established partial theorem; independent review requested.** These are positive even-(m) cases for Agent 80's generalized family. They do not give a full even-(m) classification and do not count as new original open-problem solutions.
+**Status: established partial theorem; independent review requested.** These are positive even-(m) cases for Agent 80's generalized family. These earlier positive constructions are now subsumed by the [complete analytic classification candidate](haar-string-classification-agent49.md); they do not count as new original open-problem solutions.
 
 Let (G(m,s)) have vertices (e_i,o_i) and edges
 [
@@ -81,4 +81,4 @@ The line graph of a planar cubic graph is planar: in a planar embedding, replace
 
 ## Scope
 
-Family I includes ((s,m)=(2,8),(3,10),(4,14),(5,16),\ldots). Family II includes ((s,m)=(4,12),(10,30),(16,48),\ldots). They are distinct planarizing matchings and both give infinite positive even-(m) subfamilies. The odd-(m) non-string theorem remains unchanged. No claim is made for even parameters outside these families; the remaining even-(m) classification is open.
+Family I includes ((s,m)=(2,8),(3,10),(4,14),(5,16),\ldots). Family II includes ((s,m)=(4,12),(10,30),(16,48),\ldots). They are distinct planarizing matchings and both give infinite positive even-(m) subfamilies. The odd-(m) non-string theorem remains unchanged. This note alone makes no claim outside these families. The later [classification candidate](haar-string-classification-agent49.md) supplies the missing necessity and the extra positive family m=3s+3 with s≡1 mod 3, m even.
