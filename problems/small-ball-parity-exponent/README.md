@@ -72,7 +72,7 @@ Independence and zero means give the exact identity
 \]
 If this is at most \(\theta(d-1)\) for some \(0\leq\theta<1\), Markov's inequality shows that at least \((1-\theta)2^{k+m}\) of these choices satisfy \(\|S\|_2^2\leq d-1\). Their lifts are distinct original signings, so
 \[
-p_d(n)\geq(1-\theta)2^{k+m-n}=(1-\theta)2^{-k}.
+P_V\left(\left\|\sum_{i=1}^n\varepsilon_i v_i\right\|_2^2\leq d-1\right)\geq(1-\theta)2^{-k}.
 \]
 A convenient sufficient condition is
 \[

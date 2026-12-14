@@ -10,7 +10,7 @@ If a fixed singleton signing has sum \(U\) and
 \[
 \|U\|_2+\sum_j\|w_j\|_2\leq\sqrt{d-1},
 \]
-then all \(2^k\) lifted pair signings are good by the triangle inequality.
+then all \(2^k\) lifted pair signings are good by the triangle inequality. Thus the fixed configuration has signing probability at least \(2^{-k-m}\).
 
 ## Mean-square multiplicity theorem
 
@@ -22,12 +22,13 @@ All mixed terms have zero expectation, hence
 \[
 \mathbb E\|S\|_2^2=m+\sum_{j=1}^k\|w_j\|_2^2.
 \]
-If this is at most \(\theta(d-1)\) for \(0\leq\theta<1\), Markov's inequality gives failure probability at most \(\theta\). Therefore at least \((1-\theta)2^{k+m}\) of the \(2^{k+m}\) choices are good. The lift to original signings is injective, so the probability over all \(2^n\) original signings is at least
+If this is at most \(\theta(d-1)\) for \(0\leq\theta<1\), Markov's inequality gives failure probability at most \(\theta\). Therefore at least \((1-\theta)2^{k+m}\) of the \(2^{k+m}\) choices are good. The lift to original signings is injective, so for this particular vector configuration \(V\),
 \[
-(1-\theta)2^{k+m-n}=(1-\theta)2^{-k}.
+\mathbb P_{\varepsilon}\left(\left\|\sum_{i=1}^n\varepsilon_i v_i\right\|_2^2\leq d-1\right)
+\geq(1-\theta)2^{k+m-n}=(1-\theta)2^{-k}.
 \]
 
-A convenient sufficient condition is \(m+\sum_j\|w_j\|_2^2<d-1\). If \(m\leq d-2\), exact antipodal pairs give the expected exponent \(1/2\) up to a dimension-dependent multiplicative constant. Retaining all singleton choices improves the earlier fixed-singleton count by \(2^m\). The squared-cost condition allows cancellation among pair branches and is more flexible than the deterministic norm-sum condition.
+A convenient sufficient condition is \(m+\sum_j\|w_j\|_2^2<d-1\). If \(m\leq d-2\), exact antipodal pairs give the expected exponent \(1/2\) up to a dimension-dependent multiplicative constant, for configurations admitting such a pairing. This is not a universal lower bound for \(p_d(n)\); arbitrary full-dimensional configurations need not satisfy the matching condition.
 
 ## Lean check
 
