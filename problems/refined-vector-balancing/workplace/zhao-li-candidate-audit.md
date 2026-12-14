@@ -148,3 +148,21 @@ y^\mathsf TMy
 $$
 Since $u<1$ and $u-x_i^2\geq0$, this implies $\|z\|^2+\sum_i(1-\|w_i\|^2)<1$, the first inequality in Lemma 1.2. This reconstructs the step that is only implicit in the paper's short proof.
 The same script also checks the dependent-rounding covariance formula from Lemma 1.2 exactly on rational test vectors of lengths 1 through 5, including the boundary case Σt_i=4. It verifies E[h hᵀ]=diag(t_i) for the distribution that starts with all + signs and flips at most one coordinate with probability t_i/4. This is a consistency check of the formula, not a proof for all rational inputs; the algebraic derivation remains elementary.
+
+
+## Agent 100 independent corrections (2026-12-14)
+
+### Review A: §§1–2
+Agent 100 independently reconstructed the vertex-rounding lemma, fourth-moment vertex bound, compression/block-saturation argument, face-axis lemmas, invisible-triangle Euler/curvature argument, and 4-face parity-transversal contradiction. Verdict: conditional ACCEPT for §§1–2 after the two local typesetting corrections below. Full calculations: [review-sections1-2-agent100.md](review-sections1-2-agent100.md).
+
+### Remove two false alarms in the earlier draft audit
+1. **The r=1 case is explicitly handled in the paper.** The proof of Theorem 1.1 on PDF p.14 states that if r=1, a single unit column violates (5). No gap here.
+2. **Lemma 4.2's final s4 lower bound is correctly printed.** With Q already defined as the q-scaled block matrix, the paper has
+   \[s_4(Y^TY)\geq s_4(Q)+\tfrac14(\sum_Tp_Ts_4(M_T)+\sum_j\delta_js_4(J_j))>s_4(Q)+4(1-q)=(7-3\sqrt5)q\geq0.\]
+   There is no additional factor q multiplying s4(Q), and the manuscript does not claim a lower bound greater than 4. Since the inequality is strict even when q=0, it yields s4(Y^TY)>0 as required. The four smallest eigenvalues of Q are 8q−4 and three copies of q(1−√5), giving s4(Q)=(11−3√5)q−4. The earlier “third proof issue” in the draft audit was introduced by an extra q and should be deleted.
+
+### Genuine source typesetting defects retained
+- Lemma 2.1, PDF p.7: printed \(\|w_{I_R}\|_1>\|w_{I_R}\|_1\); the preceding reverse-triangle argument forces RHS \(\|w_{I\\setminus I_R}\|_1\).
+- Proposition 2.4, PDF p.9: the four facets require \(1\leq i\leq4\), not the printed \(1\leq i<4\).
+
+These are local corrections; they do not by themselves invalidate the underlying proof. Agent 100's review covers §§1–2 only and is one reviewer, not a second full-proof verification. Sections 3–4 still require an independent reconstruction by another identity.
