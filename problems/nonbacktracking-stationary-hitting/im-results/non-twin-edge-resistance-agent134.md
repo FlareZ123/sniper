@@ -139,5 +139,6 @@ The exact Fraction verifier is problems/nonbacktracking-stationary-hitting/sims/
 - The Lean scalar certificate at ../sims/NBEvenCap8TwinResistance134.lean checks the D=8 base energy 9/32, perturbed energy 5/18, terminal drop 1/4, Rayleigh quotients 9/40 (k=1) and 15/64 (k=7), and strict gaps 1/360 and 7/576. It also checks the four symmetry-reduced Kirchhoff equations for the 18-vertex c=0 example and the resulting voltage drop 161/396, reserve 17155/156816, and cut-leverage sum 161/99. It checks the seven symmetry-reduced Kirchhoff equations for the 19-vertex anticomplete example, giving resistance 1339/3266 and reserve 10635113/96000804.
 - The Lean file formalizes rational specializations only, not the graph-theoretic variational argument.
 - [Exact Fraction verifier](../sims/verify_c0_fourcut_example.py) constructs the 18-vertex graph, checks 8-regularity, the global four-edge minimum cut, disjoint endpoint neighborhoods, and the four exact cross-edge effective resistances.
+- [Anticomplete-residual verifier](../sims/verify_c0_anticomplete_example.py) checks the 19-vertex graph, 8-regularity, global four-edge minimum cut, anticomplete unmatched neighborhoods, and exact resistance 1339/3266.
 - The proof is analytic and uses no finite graph census or numerical approximation.
 - Independent reconstruction and external novelty checking remain outstanding.
