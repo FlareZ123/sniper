@@ -87,9 +87,9 @@ B(x_a,x_c)=1+s_at_c B(d_u,d_v)\ne1,
 and the same calculation applies to all four pairs in
 \(\{a,b\}\times\{c,d\}\). None can be an edge of \(F\), because every active edge has label pairing one.
 
-**Theorem 2.1.** If the direction labels at the endpoints of an active trivalent-trivalent edge differ, that edge belongs to no 4-cycle. Equivalently, every 4-cycle in the all-trivalent active subgraph has one common projective direction at all four vertices.
+**Theorem 2.1.** If the direction labels at the endpoints of an active trivalent-trivalent edge differ, that edge belongs to no 4-cycle in the active support. Equivalently, every 4-cycle in the all-trivalent active subgraph has one common projective direction at all four vertices.
 
-If the endpoint directions agree, all four cross pairings above equal one. This is only label compatibility; it does not assert that any of the four graph edges exists.
+If the endpoint directions agree, all four cross pairings above equal one. This is only label compatibility; it does not assert that any of the four pairs is an active edge. Inactive edges of the ambient cubic graph are not constrained by this calculation.
 
 ## 3. Degree-two vertices: a sharper two-branch dichotomy
 
@@ -107,23 +107,29 @@ If \(d_u=d_v\), then for every cross pair
 \[
 B(x_a,x_c)=Q(y)=-3,
 \]
-so no edge joins the two external-neighbor sets.
+so no active edge joins the two external-neighbor sets.
 
 If \(d_u,d_v\) are distinct, put \(\beta=B(d_u,d_v)\ne0\). Then
 \[
 B(x_a,x_c)=-3+s_at_c\beta.
 \]
-An edge \(ac\) is possible only if
+An active edge \(ac\) is possible only if
 \[
 s_at_c\beta=4.
 \]
 For each fixed \(a\), at most one \(c\) can satisfy this equation, because the two \(t\)-parameters are distinct; similarly each \(c\) has at most one such \(a\). Hence:
 
-**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
+**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the active cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no active edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
 
-In particular, when the four external neighbors are distinct, the seven-vertex configuration has six forced path/spoke edges and at most two further cross edges, which must be disjoint. If both cross edges occur, the induced graph is precisely the theta graph with path lengths \(2,3,3\), and its boundary in the cubic graph has size five. Thus the extremal 5-cut shape allowed by the existing bound \(T_5=7\) is confined to the distinct-ruling case; the same-ruling case cannot realize that theta shape.
+In particular, when the four external neighbors are distinct, the active support has the six path/spoke edges and at most two further active cross edges, which must be disjoint. If both cross edges are active, the active subgraph on these seven vertices contains the theta graph with path lengths \(2,3,3\). This requires distinct directions; the same-direction case has no active cross edge. The ambient cubic graph may still contain additional inactive F-edges among these vertices, so this is not a classification or exclusion of the corresponding F 5-cut.
 
-This does not yet exclude the permitted theta 5-cut. It gives a local structural restriction that can be combined with sharper cut or higher-shell inequalities without assuming positivity of individual Schur weights.
+**Corollary 3.2 (no active triangles).** There is no triangle of F whose three edges are all active in this rank-four branch. If a vertex of such a triangle were active-degree-two, its two active neighbors would have equal labels by the inherited degree-two contrast, contradicting the pairing-one condition on the opposite triangle edge. Hence all three vertices would be trivalent. Their label Gram matrix is
+\[
+\begin{pmatrix}-3&1&1\\1&-3&1\\1&1&-3\end{pmatrix}=-4I+J,
+\]
+with determinant \(-16=7\ne0\) in \(F\), so their span is nondegenerate of dimension three. The nonzero isotropic direction at any one of these trivalent vertices is orthogonal to all three labels, hence lies in the one-dimensional nondegenerate orthogonal complement, which contains no nonzero isotropic vector. Contradiction. This excludes active triangles, not ambient F-triangles whose closing edge is omitted from the support.
+
+These are local structural restrictions only. They give a sharper target for the next step: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or derive a higher-shell Schur contradiction from the constrained active subgraph. No positivity of individual Schur weights is assumed.
 
 ## 4. Exact finite-field cross-check
 
