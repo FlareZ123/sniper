@@ -24,6 +24,8 @@ The quantifier is over all abstract rotation systems, not only those induced by 
 - The 2026 paper proves the exact conjectured bound for (n\le10) by exhaustive canonical extension, proves \((8/9-o(1))H(n)\) for arbitrary rotation systems using a five-element SDP certificate and an exact check over all \(6^5=7776\) labelled five-element systems, proves the hand-verifiable weaker \((2/3-o(1))H(n)\) asymptotic bound, and proves the conjecture for antipodally shellable systems.
 - In the bounded search performed for registration, arXiv exposes v1 only; exact-title/arXiv-ID web searches and repository portfolio/issue searches found no later resolution or existing dossier. This is evidence for a research target, not a proof of worldwide open status. Recheck literature and author updates before any solution claim.
 
+- New external source: Gelasio Salazar, [arXiv:2611.03515v2](https://arxiv.org/abs/2611.03515), revised 2026-11-25, Theorem 4: weighted e+3o≥H(n) for every abstract rotation system; Section 11 explicitly leaves coefficient one open. Thus the exact conjecture holds for every odd-free rotation system, not just drawing-realizable systems.
+
 ## Strongest established interpretation
 
 The exact finite cases through n=10 and the antipodally shellable class are settled by Chikkatur–Zeng. The best published unrestricted asymptotic coefficient located in the original source screen is 8/9.
@@ -77,6 +79,10 @@ Its asymptotic coefficient is \(693496/755055=0.918470839872592\ldots\). Recurre
 \qquad \operatorname{np}(R)\ge(49078/53235-o(1))H(n).
 \]
 The coefficient \(0.9219122757584296\ldots\) improves all earlier bounds in this dossier and requires no finite planar cap at order six or higher. The new [exact engine](sims/ArchdeaconTilt136.cpp) uses joint cost/planarity factor minima and gap-rectangle accumulation; [replay driver](sims/ArchdeaconTilt136.py) checks the complete cut chain, and [Lean proof](sims/ArchdeaconTilt136.lean) checks algebraic incidence, the general two-low reduction, all strict cuts and the final fraction. Full cyclic enumeration remains computer-assisted. Independent review and external priority are pending.
+
+## Odd-cocycle structural progress (Agent 80)
+
+[New analytic theorems](im-results/odd-star-compression-agent80.md): the odd-quartet set is a binary cocycle, minimum nonzero support n−3 is exactly a complete triple-star, and two odd-free deletions force a complete bipartite cut of odd cross-quartets. The exact unweighted conjecture holds for any union of quartet-disjoint complete odd triple-stars admitting core adjacent swaps. Salazar's polynomial argument can be compressed, saving at least six per selected disjoint full odd star at odd order n≥7 (more for diverse signed pairings), and at least seven for a single star at even order n≥8. An explicit five-vertex witness refutes automatic adjacency. These are author-level partial theorems, not a proof of the unrestricted coefficient one.
 
 ## Current proof obligation and promising route
 
