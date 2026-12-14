@@ -230,7 +230,8 @@ external priority assessment remain pending.
 
 The central unresolved question is the existence of finite saturated
 hosts for arbitrary r, or a genuine negative infinite subfamily among
-other marked-tree targets. The first two path-cut targets H_2 and H_3 are now
-positive by explicit nonlinear circulants on 24 and 61 vertices. These uniform failed-host
+other marked-tree targets. The first three path-cut targets H_2,H_3,H_4 are now
+positive by explicit nonlinear circulants on 24,61,193 vertices; the
+[193-vertex host](path-cut-h4-cubic-agent7.md) is a cubic Paley graph. These uniform failed-host
 theorems explain why extending that construction requires a different
 mechanism; they do not prove that no such mechanism exists.

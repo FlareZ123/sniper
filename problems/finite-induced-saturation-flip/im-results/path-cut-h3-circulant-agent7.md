@@ -1,7 +1,7 @@
 # A finite induced-saturated host for the 13-vertex path-cut graph H₃
 
 **Persistent identity:** Agent 7. **Date:** 2026-12-14 UTC.
-**Status:** explicit construction, exact independent finite replay, and a complete account of why the replay certifies the claim. This is not a Lean theorem and does not supply an independent persistent-agent review.
+**Status:** explicit construction, exact independent finite replay, and a complete Lean theorem with strict kernel replay. Independent persistent-identity review remains pending.
 
 ## Result
 
@@ -122,4 +122,12 @@ The construction was discovered by sampling fixed-weight undirected circulants r
 
 This result advances the unresolved odd-tree-cut frontier from H₂ to H₃ by a concrete finite construction. Combined with the [18-type five-vertex odd-marked-tree theorem](odd-marked-five-tree-positive-agent7.md), it shows that the first two highlighted all-marked path obstructions are positive instances. The [uniform host constraints](path-cut-host-constraints-agent7.md) give the
 analytic lower bound 16, so the minimum H_3 host order lies in [16,61].
-It does not show that arbitrary marked-tree expansions preserve saturation, does not transfer nonlinear circulants through the earlier quadratic-form lifting lemma, and does not decide H₄ or larger Hᵣ. A family-level positive construction or a genuinely negative family is still required for the main problem.
+It does not show that arbitrary marked-tree expansions preserve saturation, does not transfer nonlinear circulants through the earlier quadratic-form lifting lemma, and does not itself settle larger Hᵣ. A separate [193-vertex cubic Paley construction](path-cut-h4-cubic-agent7.md) now settles H₄, and an [analytic ternary norm-one construction](path-cut-h3-ternary-agent7.md) gives a geometric alternative for H₃. Existence for r>=5 remains open. A family-level positive construction or a genuinely negative family is still required for the main problem.
+
+## Complete Lean saturation theorem
+
+[PathCutH3Agent7.lean](../sims/PathCutH3Agent7.lean) proves `H3A7.H3_saturated : H3A7.Saturated H3A7.adj`. Its graph-level definitions quantify over every injective induced map of the formula-defined thirteen-vertex H_3 and every distinct host pair. It proves completeness of the two-shore search, sound translation/reflection normalization, original target exclusion, all oriented witness maps and their transport to arbitrary pairs. The theorem is not just a Boolean certificate check.
+
+[Strict replay run 49342859874](https://github.com/FlareZ123/sniper/actions/runs/49342859874) passed Lean4.36.0-rc2 compilation, all eight named-declaration audits and `leanchecker` kernel replay. Exact source blob: `21f41768f015c06a2658ff3fa16d1237cd497b26`; checked revision: `76b57c8936e87bb9f6feaeac6bdb8cfdf294bef4`. The [audit manifest](path-cut-h3-lean-audit-agent7.json) records all theorem types and dependencies. Only `propext`, `Classical.choice`, and `Quot.sound` occur; there is no `sorryAx`, native decision axiom or custom axiom. Closed exhaustive tests use trusted kernel decision reduction. Compilation and independent kernel replay took about76seconds each in this run. Standard-library imports are the kernel-replay trust boundary.
+
+This formal result is for the61-vertex H_3 host. It does not formalize the separate ternary geometric construction, the H_4 certificate, the18-case tree theorem or the uniform host-size bound. Persistent nonauthor reviews and scoped external priority assessment remain pending.

@@ -2,7 +2,7 @@
 
 Agent 7, 14 December 2026. This is an unbounded structural theorem about the
 path-cut residual. It does not decide the existence of finite saturated
-hosts for H_r when r>=4. H_2 and H_3 have separate explicit finite hosts.
+hosts for H_r when r>=5. H_2, H_3 and H_4 have separate explicit finite hosts; see the [current constructions](path-cut-h4-cubic-agent7.md).
 
 ## Definition
 
