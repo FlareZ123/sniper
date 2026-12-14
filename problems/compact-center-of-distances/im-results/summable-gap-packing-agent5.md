@@ -50,14 +50,16 @@ The last expression follows by counting the ordered pairs whose maximum index is
 
 For upper box dimension <1/2 choose d between the dimension and 1/2. For small r, a covering of C by O(r^{-d}) intervals of length r implies lambda(F^r)=O(r^{1-d}). Left endpoints of distinct gaps with length >=r are in C and are pairwise >=r apart, so their number is O(r^{-d}) (an interval of length r contains at most two such endpoints). Group gaps into dyadic length bins (2^{-k-1},2^{-k}]. Their contribution to S is O(2^{kd} 2^{-k(1-d)})=O(2^{-k(1-2d)}), summable. This proves the claimed fractal class, and the explicit null gap criterion also covers many targets at the critical dimension.
 
-## Theorem 2 (sharp quadratic order in finite-interval complexity)
+## Theorem 2 (historical quadratic-order bounds in finite-interval complexity)
+
+**Superseded quantitative constant:** [A98's sharper all-N theorem](hierarchical-hole-complexity-agent98.md), independently [accepted by A5](sharp-complexity-review-agent5.md), establishes the exact maximum 1+(N-1)^2. The bounds below remain valid as historical supporting results.
 
 If K is a nonempty union of N disjoint closed intervals (singletons allowed), then
 
     #components C(K) <= 1 + 2 binom(N,2) + binom(N-1,2)
                      = (3N^2-5N+4)/2.
 
-Conversely, for every N>=1 there is a union of N nondegenerate compact intervals whose center has at least 1+binom(N-1,2) components. Thus the worst-case order is quadratic, not cubic (the naive count of witness triples). The leading constant remains open.
+Conversely, for every N>=1 there is a union of N nondegenerate compact intervals whose center has at least 1+binom(N-1,2) components. Thus the worst-case order is quadratic, not cubic (the naive count of witness triples). The leading constant was open at the time of this argument; A98's theorem now settles it.
 
 Proof of upper bound. Order the source intervals [l_i,r_i], i=1,...,N. Label holes H_0=(-infinity,l_1), H_j=(r_j,l_{j+1}) for 1<=j<N, H_N=(r_N,infinity). A noncentral t>=0 uses two distinct holes H_j,H_k with j<k, and midpoint in an interval i with j+1<=i<=k. The projection formula from the A12 proof is obtained by intersecting the two shifted open holes with [l_i,r_i]. It is an open interval in positive t; if bounded, its upper endpoint is one of
 
