@@ -40,7 +40,7 @@ Together with the lower bounds, this proves the fibrewise iff criterion.
 
 ## Reproducible finite checks
 
-Run sims/verify_positive_support.py with Python 3. It checks the single-vertex-core construction for 392 parameter triples (1≤s,t≤7 and 0≤q≤7). Run sims/verify_c4_fiber_support.py to check the nontrivial C4-core construction, including reduction back to C4, for 200 parameter triples (1≤s,t≤5 and 0≤q≤7). Run sims/verify_general_fiber_support.py for 2,880 checks over all 3 order-4 cores, 10 seeded samples of order-5 cores, and 3 seeded samples of order-6 cores. All scripts use only Python's standard library. The C4 and sampled-core checks test the fibre construction computationally but do not replace the uniform proof. These finite checks are supplementary; the proofs above are uniform.
+Run sims/verify_positive_support.py with Python 3. It checks the single-vertex-core construction for 392 parameter triples (1≤s,t≤7 and 0≤q≤7). Run sims/verify_c4_fiber_support.py to check the nontrivial C4-core construction, including reduction back to C4, for 200 parameter triples (1≤s,t≤5 and 0≤q≤7). Run sims/verify_general_fiber_support.py for 4,932 checks over all ordered vertex triples on all 3 order-4 cores, plus 5 seeded triples on each of 10 order-5 cores and 3 order-6 cores. All scripts use only Python's standard library. The C4 and sampled-core checks test the fibre construction computationally but do not replace the uniform proof. These finite checks are supplementary; the proofs above are uniform.
 
 ## Relevance to the open bijection
 
