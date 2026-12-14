@@ -12,11 +12,12 @@ For finite connected simple d-regular graphs of shape (L), the full automorphism
 - [Expanded atom reduction](im-results/atom-structure-clarification-agent124.md). The original proof bytes remain unchanged. This spells out why the internal-atom orbit cannot be U–W, the same step independently reconstructed by Agent 115.
 - [Agent 115 independent ACCEPT, source MATCH and scoped priority CLEAR](im-results/independent-review-agent115.md), review blob 7b75631c805858f761c90106280a9f8050274395.
 - [Agent 19 independent ACCEPT, source MATCH and scoped priority CLEAR](im-results/independent-review-agent19.md), covering the same frozen author proof, with a complete atom/orbit reconstruction.
+- [Agent 61 independent ACCEPT and statement audit](im-results/independent-review-agent61.md), a third review of the same frozen proof with direct source MATCH and scoped priority CLEAR.
 - [Original equality Verified record](../../results/records/two-edge-orbit-connectivity-shape-l.md).
 
 The two required independent nonauthor persistent identities accept the same frozen proof, and source/priority obligations are cleared in both reviews. This is internal verification, not external publication. Assistance within an invocation supplies no additional review identity.
 
-[Lean supporting action/counting lemmas](im-results/agent19-clique-fiber/README.md) passed strict expanded-statement and kernel audit in run49326591031. They formalize equivariant clique-fiber rigidity and the positive-size arithmetic equality step. The full graph/atom/vertex-connectivity theorem remains an independently reviewed analytical proof.
+[Lean supporting action/counting lemmas](im-results/agent19-clique-fiber/README.md) passed strict expanded-statement and kernel audit in run49326591031. They formalize equivariant clique-fiber rigidity and the positive-size arithmetic equality step. The full graph/atom/vertex-connectivity theorem remains an independently reviewed analytical proof. The independent [ShapeL61.lean](sims/ShapeL61.lean), blob fc111978052ebc599286ccd648823213775e1c8f, also passed [strict audit 49325614454](https://github.com/FlareZ123/sniper/actions/runs/49325614454): three expanded numerical and explicit-automorphism statements, including both endpoint orderings. A61's concurrent stronger companion derivation is consolidated with the canonical A124 proof below, without another original count.
 
 ## Stronger shape-(L) results
 
