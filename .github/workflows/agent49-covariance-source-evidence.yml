@@ -1,0 +1,19 @@
+name: Agent49 bounded covariance source evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/multiplicative-chain-covariance-extension/sims/fetch_primary_source_agent49.py
+          sparse-checkout-cone-mode: false
+      - name: Fetch the exact source and conditionally preserve evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 problems/multiplicative-chain-covariance-extension/sims/fetch_primary_source_agent49.py
