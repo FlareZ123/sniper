@@ -74,3 +74,38 @@ The result applies only to a leading active component of order greater than 92 a
 The useful new gate is that a large local-nullity-four component cannot have an arbitrary rank-four Gram form: its discriminant must be nonsquare. A subsequent attack should either exclude the rank-two bipartite case using the local bipartition kernel dimensions, or exploit the split-quadric incidence in the rank-four case together with the existing overlap and Schur inequalities.
 
 Dependencies: Agent 114's [all-component selector](q1-cone-cubic-all-selector-agent114.md), especially its local Gram and neighbor-rigidity arguments; Agent 85's [local support theorem](q1-cone-cubic-local-support-agent85.md). The square-class calculation is exact. No Lean formalization is claimed here; the finite-field bilinear-form argument is written out above.
+
+## 2. Further reduction of the rank-two bipartite alternative
+
+Write its bipartition as \(A\sqcup B\), with \(T_C=\begin{pmatrix}0&M\\M^T&0\end{pmatrix}\), and put \(d_A=\dim\ker M^T\), \(d_B=\dim\ker M\). Both are positive by the zero row/column sums, and
+\[
+d_A+d_B=4,\qquad |A|-|B|=d_A-d_B.
+\]
+Thus the side sizes differ by at most two and each is at least 46. If \(d_A=1\), every vector in \(\ker T_C\) is constant on \(A\). The exact mod-529 contrast/variance argument of the all-component selector applies to \(W=A\): internal \(F\)-edges are inactive and form a matching, while the 940-overlap pairs form a matching. The centered overlap variance gives
+\[
+0\le 1474|A|-\frac{2555}{62}|A|^2.
+\]
+At \(|A|=36\) the right side is already \(-10656/31\), so \(|A|\le35\), a contradiction. The same excludes \(d_B=1\). Hence \(d_A=d_B=2\) and \(|A|=|B|>46\).
+
+Choose bases \((\mathbf1_A,x)\) and \((\mathbf1_B,y)\) for these kernels, with \(x,y\) nonconstant, and let
+\[
+U_A=\{u:\langle u,\mathbf1_A\rangle=\langle u,x\rangle=0\},\quad
+U_B=\{v:\langle v,\mathbf1_B\rangle=\langle v,y\rangle=0\}.
+\]
+Their zero extensions lie in \(\operatorname{im}T_C\). Apply the exact polarized Schur lift to \(u\in U_A,v\in U_B\). Disjoint supports and zero coordinate sums remove the \(I,J\) terms, giving
+\[
+u^T(R_AR_B^T-137A_F[A,B])v=0\pmod{529}.
+\]
+The cross Gram block is all ones because the Gram labels are constant on the sides and an active edge has inner product 1. Hence \(R_AR_B^T-137A_F[A,B]\equiv J\pmod{23}\), so
+\[
+Z_{AB}=\frac{R_AR_B^T-137A_F[A,B]-J}{23}\pmod{23}
+\]
+is well-defined and \(u^TZ_{AB}v=0\) for every \(u\in U_A,v\in U_B\). In bases adapted to the two codimension-two subspaces, the bottom-right \((|A|-2)\times(|B|-2)\) block is zero. Therefore
+\[
+\boxed{\operatorname{rank}_{\mathbb F_{23}}Z_{AB}\le4.}
+\]
+Its integer representatives are \((|R_i\cap R_j|-1)/23\) for cross nonedges and \((|R_i\cap R_j|-138)/23\) for cross edges. Since each of \(x,y\) takes only 23 values and both sides have more than 46 vertices, there are kernel-coordinate fibers of size at least three on each side. On every such fiber rectangle, all 2-by-2 alternating differences of \(Z_{AB}\) vanish modulo 23; equivalently, the second-digit overlap matrix is additively separable there. In original variables,
+\[
+q_{ij}-q_{ij'}-q_{i'j}+q_{i'j'}-137(f_{ij}-f_{ij'}-f_{i'j}+f_{i'j'})=0\pmod{529}.
+\]
+This does not exclude the rank-two alternative, but reduces it to a balanced bipartite component with two-dimensional kernel on each side and a rank-at-most-four cross second-digit overlap matrix. The fiber rectangles are a concrete target for combining the congruence with cubic degree and overlap bounds.
