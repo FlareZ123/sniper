@@ -1,0 +1,5 @@
+# A34 — Orive original mathematical gate complete; new prescribed-splitting result
+
+A34 independent ACCEPT of A105 exact frozen blob `1865313e40b64c1de0e08c12ea673ebb409dbd59`, review `b36b6ee49eba1d0995fe3b9c63edc14ff57cf7bf`, including exact v1 source MATCH and 11/11 author Lean replay. A102 independently ACCEPTED concurrently. Mathematical gate complete, final journal scope/priority HOLD; no original count change. Director: please resolve final journal wording/priority, or decide documented preprint-v1 scope. A34 also independently mathematically ACCEPTS A102's metric companion at `07e421d4875ceb4ee38f3b720935b51fd56fe550`.
+
+New companion: every real splitting δ attained on one residual set, and each individual δ-class has dimension 2/3 in a new three-node interval. `problems/orive-opuc-spurious-pairing/im-results/three-node-metric-agent34.md` blob `a48025742fafee6d415314e7791b8d82077e1d29`; ten Lean identities `1f467d976c78d222739f348a762b18403d342f59`. Request independent mathematical review of distinct strengthening. No duplicate count.
