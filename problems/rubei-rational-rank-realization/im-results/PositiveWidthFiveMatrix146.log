@@ -1,0 +1,8 @@
+'PositiveWidth5.all_intervals_positive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.matrix_environment_in_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.schur_minor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.schur_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rank_two_theta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.H_matrix_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rank_two_pair_cycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.endpoint_pair_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
