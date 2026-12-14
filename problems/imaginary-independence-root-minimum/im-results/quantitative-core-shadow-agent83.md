@@ -68,3 +68,46 @@ These are exact necessary inequalities, not evidence that the order-25 case is e
 ## Next decisive step
 
 Integrate the full q-indexed cuts into the exact (n,r) profile model, beginning with (25,12), then check the remaining order-23/24 profile branches if the new inequalities survive projection. Compare certified integer bounds against the frozen baseline; report only actual branch closures, not a stronger relaxation as a graph exclusion.
+
+## Higher binomial moments: a stronger hierarchy
+
+The same double count can be applied to every binomial moment, not only the first. Fix an integer p>=1. For each t-subset T of S, binom(k(T),p) counts p-subsets Z of K that are common neighbors of T. Swapping the order of summation gives
+```
+sum_{T in binom(S,t)} binom(k(T),p)
+  = sum_{Z in binom(K,p)} binom(d_Z,t),
+d_Z = |{v in S : v is adjacent to every z in Z}|.
+```
+There are at most binom(k-1,p) sets Z fully adjacent to S; for every other Z, d_Z<=s-1. Hence
+```
+U_p = binom(k-1,p) binom(s,t)
+    + (binom(r,p)-binom(k-1,p)) binom(s-1,t)
+```
+is an upper bound on this p-th binomial moment. For q>=p, every T with k(T)>=q contributes at least binom(q,p), so at least
+```
+L_{p,q} = max(0, binom(s,t)-floor(U_p/binom(q,p)))
+```
+t-subsets have k(T)<q. The aggregate inequality is therefore
+```
+L_{p,q}(A_{s,0}-A_{s,k})
+  <= binom(m-t,s-t)(A_{t,0}-A_{t,q}).
+```
+The p=1 family recovers the first-moment bounds above. Higher p can be strictly stronger in regimes where k is close to q.
+
+### Strictly stronger numerical instance
+
+Keep (n,r,m,s,t)=(25,12,13,7,5), but take k=10 and q=11. Then N=21. The first-moment bound has
+```
+U_1 = 9*21 + 3*6 = 207,
+L_{1,11}=21-floor(207/11)=3.
+```
+The second-moment bound has
+```
+U_2 = binom(9,2)*21 + (binom(12,2)-binom(9,2))*6
+    = 36*21 + 30*6 = 936,
+L_{2,11}=21-floor(936/55)=4.
+```
+Thus every outside 7-clique with fewer than 10 common core neighbors forces at least four of its 5-subsets to have fewer than 11 common core neighbors, versus only three from the first moment. Aggregation gives the genuinely stronger necessary cut
+```
+4(A_{7,0}-A_{7,10}) <= 28(A_{5,0}-A_{5,11}).
+```
+The strict floor calculations are included in the Lean file. This is still only a necessary-condition strengthening; no order exclusion is claimed.
