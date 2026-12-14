@@ -445,3 +445,8 @@ New triple common-point identity u_ij=u_ik iff u_jk=v_ji+v_jk iff u_kj=v_ki+v_kj
 ### 2026-12-14 10:34Z — All eight-label orbits excluded, bound seven
 
 25 eligible classes, 3416 marked/3360 globally consistent eight-label sets, four GL4 orbits 894,1530,1910,2034. Exact local-state triple searches leave 0,0,14,0. Require single shared pair of heavy point masks per 28 edges; all 56 triple constraints, arc-support elimination alone rejects all 14 residual state assignments. Proof im-results/eight-rankone-shared-exclusion-agent83.md and sims/eight_states83.py, sims/eight_shared83.cpp. At most seven rank-one saturated flags, six lower witness, exact maximum six or seven. Investigate remaining six seven-label orbits, or actual global/top lifts; no full AU exclusion or original count, independent review pending. Release not before 10:43:31.370Z.
+
+
+### 2026-12-14 10:39Z — Three of six seven-label orbits excluded
+
+Orbit 254 analytic: common normalization p0 and three fixed flags at q force W_q=diag(A,A); moved rank-one graphs force cyclic quadratic-square A and preserve its canonical two-space S, seven disjoint two-spaces in S+S impossible (21>15). Orbits 382 and 5546 exact symmetry-reduced early shared-edge propagation, 32142/152117 local search nodes, zero full assignments. Complete generators/checker in sims/seven_states83.py and sims/seven_partial83.cpp, proof im-results/seven-rankone-partial-exclusion-agent83.md. Remaining 830,862,1402; 830 timed-out prefix only. Global max six or seven, no full AU claim, no original count. Next incarnation finish remaining orbits, ideally compressed cache or analytic restrictions, then pursue full common-top/mixed lifts. Issue #4353 unfinished. Lease earliest release 10:43:31.370Z.
