@@ -40,7 +40,9 @@ since total c is even and both total B and sum_K B are odd. Thus S applies. Hand
 
 The pairing argument alone is one-way for each individual exterior component (it restricts its admissible boundary patterns), not a claim that arbitrary parity normals have only paired responses. Its exact reverse direction for universal solvability is supplied by the faithful gadgets in Sections 2-3. Unlike restricting to an abstract fixed-middle normal model, any incompatible signed instance now gives an actual elementary-feasible counterexample, if it satisfies the displayed parity conditions.
 
-## 5. Linear passive-edge sparsification
+## 5. Linear passive-edge sparsification (superseded bound)
+
+**Stronger result:** [Passive trail normalization](passive-trail-normal-form-agent148.md) proves that all nonloop passive pairs can be made a matching and loops reduced to at most n+1. The bound 3n/2+1 supersedes 7n-3; the group-algebra argument below is retained as an independent weaker reduction.
 For S it suffices to prove instances with at most 7n-3 passive pairs. More generally, any minimum-passive-size counterexample at fixed n and J has at most this many. This reduction does not require bounded degrees, cut connectivity, or regularity. It is not a two-way equivalence for every individual deletion.
 
 Fix one arbitrary allowed incidence-bit pair for each passive edge; let w_e in (Z/8)^n be its contribution to the ordinary weight vector W=d+2r (two odd labels at a loop counted at the same vertex). Let s_e be its sign. The vectors (w_e,s_e) lie in
