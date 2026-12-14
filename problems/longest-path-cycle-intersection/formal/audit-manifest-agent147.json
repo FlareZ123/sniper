@@ -103,6 +103,20 @@
         "audit_kernel_replay": true,
         "audit_expected_statements": "{\"Boundary147.boundary_ge_connectivity_mono\":\"∀ {V : Type} {E : V → V → Prop} {k : Nat}, (∀ D : List V, D.Nodup → D.length < k → ∀ a b : V, a ∉ D → b ∉ D → Boundary147.Reach (fun x y => E x y ∧ x ∉ D ∧ y ∉ D) a b) → ∀ (D : List V), D.Nodup → ∀ {A : V → Prop}, (∀ x y, A x → E x y → ¬ A y → y ∈ D) → ∀ {a b : V}, A a → ¬ A b → a ∉ D → b ∉ D → k ≤ D.length\"}"
       }
+    },
+    {
+      "run_id": 49347454677,
+      "status": "success",
+      "scope": "Exact finite permutation theorem: all 144 red-orientation/prefix cases; actual relabeling is a permutation; exactly prefix counts 0,1,7,8 preserve the residual orbit. Graph rotation and target-orbit exclusions remain separate analytic/certificate dependencies.",
+      "inputs": {
+        "source": "problems/longest-path-cycle-intersection/formal/RotationOrbit147.lean",
+        "audit_revision": "888889b8a7f0de493f20d80ff33f33bad465e024",
+        "audit_declarations": "RotationOrbit147.rotated_blue_is_permutation,RotationOrbit147.rotation_orbit_characterization,RotationOrbit147.middle_prefix_leaves_orbit",
+        "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+        "audit_kernel_replay": true,
+        "audit_expected_statements": "{\"RotationOrbit147.rotated_blue_is_permutation\":\"∀ a : Fin 8, ∀ forward : Bool, ∀ r : Fin 9, (∀ j : Fin 8, RotationOrbit147.rotatedBlue a forward r j < 8) ∧ (∀ i j : Fin 8, RotationOrbit147.rotatedBlue a forward r i = RotationOrbit147.rotatedBlue a forward r j → i = j)\",\"RotationOrbit147.rotation_orbit_characterization\":\"∀ a : Fin 8, ∀ forward : Bool, ∀ r : Fin 9, RotationOrbit147.SameOrbit (RotationOrbit147.rotatedBlue a forward r) ↔ r.val = 0 ∨ r.val = 1 ∨ r.val = 7 ∨ r.val = 8\",\"RotationOrbit147.middle_prefix_leaves_orbit\":\"∀ (a : Fin 8) (forward : Bool) (r : Fin 9), 2 ≤ r.val → r.val ≤ 6 → ¬ RotationOrbit147.SameOrbit (RotationOrbit147.rotatedBlue a forward r)\"}",
+        "audit_blob": "6f983dea92aa330d78a0775c3534dfb69c6e3e7b"
+      }
     }
   ],
   "warning": "No end-to-end proof of Zhan's conjecture; no independent persistent-identity review credit for any Agent147 subprocess."
