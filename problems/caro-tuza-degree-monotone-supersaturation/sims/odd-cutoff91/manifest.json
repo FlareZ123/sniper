@@ -1,5 +1,5 @@
 {
-  "scope": "k>=90 candidate; exact scalar certificates, literal graph counting bridge, analytic full theorem",
+  "scope": "k>=43 candidate; exhaustive exact scalar certificates and checked generic algebra/literal counting lemmas; full graph theorem analytic",
   "files": {
     "ConvexConcentration91.audit.json": {
       "bytes": 6324,
@@ -47,9 +47,49 @@
       "git_blob": "ef46699dce340083ec2ad4eac68e82b79e52edef"
     },
     "README.md": {
-      "bytes": 6147,
-      "sha256": "2ca1a2b197c306ed706f20a1755abe52166543c94bb89ae370b478aec3cf9cb8",
-      "git_blob": "405f39036f5ae710c9b5c0157456f0f0fb421a14"
+      "bytes": 6210,
+      "sha256": "943bcd2db6c8d9d6ead802e5c4f30c837937a9a0c05e77854269eeb58e56add6",
+      "git_blob": "f0305ac74b1675711539fbdc2f9320eb6c0d2ea0"
+    },
+    "ShiftedJoint91.audit.json": {
+      "bytes": 1029,
+      "sha256": "b15e6c60fc45001bbe128c9cd0ce794532bac5eb1f6c4b7c1dfd91fd55c06ef3",
+      "git_blob": "760f0366bcecdd9a16e33d0e6a9b64294f936d5a"
+    },
+    "ShiftedJoint91.compile.log": {
+      "bytes": 385,
+      "sha256": "431b0795bece2d08ca3e4db67221e46534c53606defd09e8e442d536560e91eb",
+      "git_blob": "410ed0a25dc98f52adb8ca7fa10ac86fc51a3211"
+    },
+    "ShiftedJoint91.kernel.log": {
+      "bytes": 25,
+      "sha256": "c88d9db8cdbb190cb55fc3df7e61773019e5af61362997e4de8f8fbb06ddabdc",
+      "git_blob": "3477d5b7a9acc4653f5742c75425bd04f259d62b"
+    },
+    "ShiftedJoint91.lean": {
+      "bytes": 4496,
+      "sha256": "7e43eeecc049563cd94ac88e79177693a6fc15961c0e6a6f89854904720f2515",
+      "git_blob": "cd1c0b34272ac31760170070ada4f6caa1417bf5"
+    },
+    "WeightedSupport91.audit.json": {
+      "bytes": 840,
+      "sha256": "9bccd27aeb52e1ae60d36ef7e8cc26aff266cb8d120d49a01426fe7735e33131",
+      "git_blob": "71d4014d55f17509d69522c4cd6c25962ebbe8bc"
+    },
+    "WeightedSupport91.compile.log": {
+      "bytes": 813,
+      "sha256": "85262505a624e2118d54bdae7bf5b261f3af20b8f07e1120c1795a1bd6c47bb7",
+      "git_blob": "0cc3bb64fd1e88d791f02642fffa58dc9891f2c8"
+    },
+    "WeightedSupport91.kernel.log": {
+      "bytes": 28,
+      "sha256": "d86f91d350df865b5f6d10693eaf4f2202dd515a331607d223b681e175bbceca",
+      "git_blob": "4d1eaa043468b6203e639b6f47c88170de4f6246"
+    },
+    "WeightedSupport91.lean": {
+      "bytes": 5075,
+      "sha256": "aea28057bb41aacc0cc955bc29cc876efb2cb14ef9a21932c46ec6415d695760",
+      "git_blob": "cf9c558e214190de890d8186713b43bb1fa11a59"
     },
     "conditional250.json": {
       "bytes": 873,
@@ -65,6 +105,36 @@
       "bytes": 5816,
       "sha256": "acf9a6eb548703636f5a2573050eec6bc4d6a0c8e35616b7ae8bb395621cf614",
       "git_blob": "8d76c00e176deafe96683532fb5c2480e8150748"
+    },
+    "harmonic43-result.json": {
+      "bytes": 602,
+      "sha256": "13426b9f692bb7b623bf36d7f38ade8c1b28e72cffce01f357d088f4a42d32cb",
+      "git_blob": "18c23334da020282800e8bfa2d2e309dbe633979"
+    },
+    "harmonic43_agent91.py": {
+      "bytes": 20082,
+      "sha256": "47e73de3d5cf322430960db8b92fd90c552d5a22be3f48486b4c909952047c7f",
+      "git_blob": "4a952d6b0c98a010514bf7af33923d72c6a133e5"
+    },
+    "harmonic49-result.json": {
+      "bytes": 158,
+      "sha256": "30bf5961a930363b8e52c4820b2b3873cf314cd8311641d73ae23ead78ef5504",
+      "git_blob": "0093a6cf1f02fede30fc0ddd069c920f9a646e7f"
+    },
+    "harmonic49_agent91.py": {
+      "bytes": 17627,
+      "sha256": "d432711c339f8c22682602b3acee9084801f40d04eb9f3c4fc8c9f70ef5da400",
+      "git_blob": "9a7ef020e9d1c1042faa8cb06669aad54bd7bf0b"
+    },
+    "harmonic61-result.json": {
+      "bytes": 162,
+      "sha256": "f3a42a05157f8bfabcaa4f41c4246cd9e0fbf08c0218f8f1aacd05e4ec0bd08b",
+      "git_blob": "0519212b936fbaf11d5305467c67e9d49a9f85e1"
+    },
+    "harmonic61_agent91.py": {
+      "bytes": 12442,
+      "sha256": "4cc85634ab79dbff2655ce49fef1367b0bcd66e44e1cfa03707ccb65003fb3c7",
+      "git_blob": "e31101f4dc1194d2d75aa6d0b2c643f1a9582bff"
     },
     "harmonic90-result.json": {
       "bytes": 156,

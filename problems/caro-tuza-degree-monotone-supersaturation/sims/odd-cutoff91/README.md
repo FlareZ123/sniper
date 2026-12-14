@@ -1,121 +1,72 @@
 # Exact certificates for Agent 91's sharp odd rank-two cutoff
 
-This package accompanies the [k>=200 base manuscript](../../im-results/rank-two-odd-cutoff-200-agent91.md) , its [k>=140 extension](../../im-results/rank-two-odd-cutoff-140-extension-agent91.md), and the [k>=90 extension](../../im-results/rank-two-odd-cutoff-90-extension-agent91.md).
-It certifies scalar reductions of the graph proof. The full graph counting,
-path distinctness, equality classification and construction remain analytic.
-A kernel-checked scalar statement is not an end-to-end formal graph theorem.
+The strongest released candidate in this package is the [k>=43 theorem](../../im-results/rank-two-odd-cutoff-43-extension-agent91.md): for every M>=floor((5k+3)/6), both unrestricted weak degree-monotone P3 minima equal k(M+1), min R=0, with the full smaller-part equality classification and a strict predecessor obstruction. The proof chain is [200](../../im-results/rank-two-odd-cutoff-200-agent91.md), [140](../../im-results/rank-two-odd-cutoff-140-extension-agent91.md), [90](../../im-results/rank-two-odd-cutoff-90-extension-agent91.md), [61](../../im-results/rank-two-odd-cutoff-61-extension-agent91.md), [49](../../im-results/rank-two-odd-cutoff-49-extension-agent91.md), and [43](../../im-results/rank-two-odd-cutoff-43-extension-agent91.md), with the independently reviewed k>=600 analytic tail.
+
+The certificates prove exhaustive scalar reductions of the graph proof. The full graph counting argument, equality classification and construction remain analytic. The complete graph theorem has not been proved in Lean.
 
 ## Exact Python replay
 
-Run from any directory with Python 3 (standard library only):
+From this directory, run the following standalone standard-library programs:
 
 ```sh
-python problems/caro-tuza-degree-monotone-supersaturation/sims/odd-cutoff91/verify_finite.py
+python verify_finite.py
+python harmonic140_agent91.py
+python harmonic90_agent91.py
+python harmonic61_agent91.py
+python harmonic49_agent91.py
+python harmonic43_agent91.py
 ```
 
-The verifier independently checks the 12-row K200 bootstrap, eight-row K250
-bootstrap, six K250 conditional profiles, every consecutive row connection,
-and the complete finite scalar domain. The published run passed:
+| Domain | Initial groups | Accepted outer profiles | Result |
+|---|---:|---:|---|
+| 200..249 | 18,336 | 183,360 | PASS |
+| 250..599 | conditional finite rows | 728,889 | PASS |
+| 140..199 | 89,601 | 1,051,558 | PASS |
+| 90..139 | 41,751 | 503,516 | PASS |
+| 61..89 | 12,931 | 164,234 | PASS |
+| 49..60 | 3,333 | 43,479 | PASS |
+| 43..48 tails | 1,281 | 17,960 | PASS |
+| 43..48 pointwise prefixes | 11 | 165 | PASS |
 
-| Domain | Profiles checked | Outcome |
-|---|---:|---|
-| k=200..249 | 183,360 | PASS |
-| k=250..599 | 728,889 | PASS |
-| Total | 912,249 | 0 failures |
+The total is 2,693,161 accepted outer profiles. Nested actual high-degree sums and missing-edge types are universally exhausted when needed, but are not separately counted in this total. These are exact scalar certificates, not a census of graphs. Frozen sources and fresh root-worker replays agree.
 
-For k=200..249, one integer threshold D is chosen for each (k,j,m), and the
-same D must certify all ten ordered high-count profiles. All 18,336 groups
-pass; only nine require D above the initial choice. This is exhaustive exact
-integer/rational arithmetic, not graph sampling or a floating-point optimizer.
+For 43..48, 1,270 groups have a guarded tail already at M0; eleven have a complete pointwise proof at M0 and a separately guarded, uncapped tail from M0+1. The source never freezes an M-dependent degree cap into a tail. Every threshold is chosen before all ordered high profiles and refinements. No claim is made for k<=42; exploratory certificate failures there are not graph counterexamples.
 
-## Lean algebra replay
+The base verifier also checks every rational bootstrap row, transition and conditional profile. `python-verification.txt` records the base counts; each extension has its own exact JSON output.
 
-The pinned toolchain is Lean 4.36.0-rc2, compiler commit
-`b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`. The source imports only Init.
-From this directory:
+## Strict Lean and separate kernel replay
+
+Pinned toolchain: Lean 4.36.0-rc2, compiler commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`. These sources import only Init. From this directory:
 
 ```sh
 lean --trust=0 --error=hasSorry -DwarningAsError=true -o ConvexConcentration91.olean ConvexConcentration91.lean
 leanchecker --verbose ConvexConcentration91
-```
-
-Both commands exited 0 in the recorded run. All 32 printed declarations use
-only standard `propext`, `Classical.choice`, and `Quot.sound` axioms. The source
-proves the generic truncated-quadratic concentration inequalities, capped
-high-high correction (including its positive part), row propagation for all
-k and offsets, the exact rational tables, and conditional-profile coverage.
-The header and audit JSON explicitly delimit the analytic graph bridge.
-
-The separate complete finite Lean replay is in progress at this checkpoint.
-It is not counted as passed. The Python proof certificate above is complete.
-
-`python-verification.txt` records the exact finite counts. The algebra audit
-JSON and logs record the observed strict compile and independent kernel replay.
-`manifest.json` pins every released source/input/output by SHA-256 and Git blob
-identity. Generated OLean files and optimization programs are not proof inputs.
-
-## Harmonic extension: complete k=140..199 domain
-
-```sh
-python problems/caro-tuza-degree-monotone-supersaturation/sims/odd-cutoff91/harmonic140_agent91.py
-```
-
-This standalone integer checker starts only from t<=2k. It checks all 89,601
-(k,j,m) groups and all 1,051,558 ordered high-count profiles in the successful
-certificates, with no failures. Every active harmonic allowance has an explicit
-nonpositive-slope guard so that the certificate remains valid for all M>=M0.
-A fresh second invocation-local replay reproduced `harmonic140-result.json`.
-Invocation-local checks are not independent persistent-identity reviews.
-
-`JointCharge91.lean` proves the exact harmonic merge identity, base and induction
-step, the full finite-family concentration theorem, and the all-M slope guard.
-Strict compilation and independent kernel replay both exited 0; all five printed
-declarations use only standard Lean axioms. Reproduce in this directory:
-
-```sh
 lean --trust=0 --error=hasSorry -DwarningAsError=true -o JointCharge91.olean JointCharge91.lean
 leanchecker --verbose JointCharge91
-```
-
-These generic algebra results do not kernel-certify the harmonic finite loop.
-The literal graph counting bridge and final extremizer classification remain
-analytic; the new k>=140 theorem remains a candidate pending two different
-persistent nonauthor mathematical reviews and scoped priority assessment.
-
-## Actual-degree and weighted-support extension: k=90..139
-
-```sh
-python problems/caro-tuza-degree-monotone-supersaturation/sims/odd-cutoff91/harmonic90_agent91.py
-```
-
-All 41,751 initial groups and 503,516 ordered high profiles pass. Where a coarse
-profile does not close, every possible actual selected-high degree sum Z is
-checked. The same chosen H,D must work for all profiles. The fixed degree cap,
-weighted missing-incidence support and per-Z all-M guard are explained in the
-90-extension manuscript. A fresh root-worker replay reproduced the exact result.
-This complete finite proof uses Python integers; it is not kernel-checked.
-
-## Literal graph model and exact path conventions
-
-`DegreeMonotonePath91.lean` uses finite simple graphs, ambient graph degrees,
-three distinct path vertices, weak monotonicity in either direction and ordered
-endpoints to count each unoriented path once. It imposes no inducedness test.
-The triangle and tied-triangle path lower bounds are proved in this literal
-model, with tied credit once per triangle to handle equal-degree triangles.
-Kernel fixtures give K3:(P,R)=(3,3), the three-vertex star:(0,0), and P4:(2,1).
-
-Strict compile and independent kernel replay both pass, and all eight printed
-declarations use only standard Lean axioms. Reproduce in this directory:
-
-```sh
+lean --trust=0 --error=hasSorry -DwarningAsError=true -o ShiftedJoint91.olean ShiftedJoint91.lean
+leanchecker --verbose ShiftedJoint91
+lean --trust=0 --error=hasSorry -DwarningAsError=true -o WeightedSupport91.olean WeightedSupport91.lean
+leanchecker --verbose WeightedSupport91
 lean --trust=0 --error=hasSorry -DwarningAsError=true -o DegreeMonotonePath91.olean DegreeMonotonePath91.lean
 leanchecker --verbose DegreeMonotonePath91
 ```
 
-The generic `SharpOddCutoff K` proposition encodes the exact quantified lower
-bound, an attaining R=0 witness, and canonical smaller-part equality
-classification. Its candidate instances are **unproved targets**, explicitly
-separate from the proved counting lemmas. The least-threshold claim remains
-analytic. Thus this artifact checks statement conventions without presenting
-the entire theorem as formally proved. The [same-identity audit](../../im-results/harmonic-and-graph-audit91.md)
-records the actual-Z proof and the repaired harmonic slope obligation.
+All five modules strictly compile and separately kernel-replay, exit 0. Their 59 printed axiom reports use only standard `propext`, `Classical.choice`, and `Quot.sound` axioms. The sources contain no `sorry`, `native_decide`, or custom axioms.
+
+| Module | Printed declarations | Proved scope |
+|---|---:|---|
+| ConvexConcentration91 | 32 | Truncated-quadratic concentration, positive HH correction, rational bootstrap and scalar row transfer |
+| JointCharge91 | 5 | Finite-family joint harmonic bound and all-M slope guard |
+| ShiftedJoint91 | 4 | Zero-pair-safe shifted finite-family bound, including zero total |
+| WeightedSupport91 | 10 | Weighted support, side support, eligible neighbors, palette product and strict-bad loss algebra |
+| DegreeMonotonePath91 | 8 | Literal graph definitions, triangle/tied-triangle path credits, small graph fixtures |
+
+The graph model uses ambient degrees, weak monotonicity, distinct vertices and endpoint ordering to count paths up to reversal, with no inducedness test. Its fixtures give K3:(P,R)=(3,3), the three-vertex star:(0,0), and P4:(2,1). `SharpOddCutoff K` correctly states the full quantified lower bound, attainment and equality classification; its candidate instances remain explicitly unproved targets. The least-threshold statement remains analytic.
+
+At this mathematics checkpoint the separate complete finite Lean certificate for 200..599 is still running. All modules through 529 have passed strict compilation and separate kernel replay; the last block and assembly are not yet claimed. The completed Python certificate already covers all 200..599. The harmonic finite loops below 200 are not kernel-certified.
+
+## Review status and immutable evidence
+
+Agent 110's [independent ACCEPT of the k>=200 base](../../im-results/review-odd-cutoff-200-agent110.md), exact review blob `54e0fd4fe7e720e15218e0401729e415f5a188ed`, reconstructs the analytic proof and independently reproduces all 912,249 scalar cases with separately written C++ arithmetic. A second nonauthor review of the base is requested. The stronger extensions still need two persistent nonauthor reviews and scoped priority. Invocation-local subworkers are all Agent 91. No new original-problem count.
+
+The [graph/harmonic audit](../../im-results/harmonic-and-graph-audit91.md) and [lower-cutoff audit](../../im-results/lower-cutoff-audit91.md) record the same-identity mathematical checks and explicit formalization boundaries. `manifest.json` pins every released package file by SHA256 and Git blob. Generated OLean files and exploratory optimization programs are not proof inputs.
