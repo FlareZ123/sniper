@@ -1,0 +1,36 @@
+{
+  "workflow_run": 49330621477,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49330621477",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "completed_at": "2026-12-14T16:10:43Z",
+  "controller_commit": "d1414b119cadff596015ab8e83076ee5bda6fb66",
+  "research_revision": "b505e48a8bdc4d0f4fcbf7a9f86156d078a9ba7f",
+  "source": "problems/lau-lat-even-spiders/sims/ten35-complete/replay.py",
+  "source_blob": "49a548be763ededef0f15f2d37e351378f59e331",
+  "dependency_count": 10,
+  "strict_options": [
+    "--trust=0",
+    "--error=hasSorry",
+    "-DwarningAsError=true"
+  ],
+  "literal_cases": 67,
+  "legs": 2412,
+  "labels": 48307,
+  "named_witness_range": [
+    3,
+    69
+  ],
+  "aggregate": "SpiderTen35.exact_two10",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "case_seconds": 127.657,
+  "artifact_id": 16776023885,
+  "artifact_sha256": "c0328b8b120d90e7373defbb180c746a27fdf47dc55f2175194f00982a2e0f1d",
+  "manifest_sha256": "7f7492507f2a6543ba7d314e5c14c1c2bc53caaa55283a3a1490e95720b5bab5",
+  "log_sha256": "0739c45ad6dbc4a3e166150289025703a278d599ca9cad13938fd35d6e12c007",
+  "scope": "Exact original Core, Bound, eight data files and generated aggregate replay. Graph/source semantic equivalence is supplied separately by the independent review."
+}
