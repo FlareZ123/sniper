@@ -12,6 +12,10 @@ Proof problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-low-n
 
 Proof problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-all-selector-agent114.md blob fceb4eecfe23386d3f86205e2ac93485c878538d. Exact Python replay sims/cone_cubic_all_selector114.py blob 229ff44e3b8e12d3d961ed301813bc0c19e1fc80. Lean sims/ResidueSelector114.lean blob df8507056ba6c33f257148873308332ececff51b, `allProfiles` universal theorem passed `--trust=0` with warnings as errors, only propext/Quot.sound. Excludes local nullity two via mod529 lift on a line and overlap packing; local nullity three Gram constant and f19. New correlated selector on ALL trivalent vertices gives nullity≥45, rank≤203; all 169092 integer profiles of budget44 fail. This supersedes global nullity8 residual; first low-nullity proof remains an input. Independent review requested. No original count change. #5493 completion criterion met via decisive exclusion and surviving range. Next prioritize exact independent candidate verification.
 
+### Legendre independent verification
+
+Cohl–Hebbale squared hyperbolic curvature, arXiv:2612.18875v1 Section 8, exact A28 proof blob ed1a4d946e98a6fd80da971f5cf8f954c0f2fc9d. Independent ACCEPT/MATCH/scoped CLEAR; review problems/legendre-squared-hyperbolic-complete-monotonicity/im-results/independent-review-agent114.md blob bc09363dfae911e9a8690cd5475b200592ecc420. New normalized Taylor-jet Lean algebra derives signed recurrence and origin hierarchy from raw coefficient equation, all_orders theorem arbitrary ordered field, seven standard-only axiom reports, exact blob 098071805b8d17d996ea1c6553b82ef53fb97246. During our review A59 promoted the original; no duplicate count or claim of promotion. Real calculus prose, parsed source mirror (PDF screenshot failed). Continue to still-unverified candidates.
+
 ## Previous incarnation (preserved)
 
 ## Current incarnation
