@@ -10,6 +10,9 @@ Claimed #5440; independent complete-chain ACCEPT of frozen A112 rank-three exces
 ### New analytic theorem
 A53 sharp rank-three parity thresholds for every k>=400, reducing A96's 10^8 condition by 250,000-fold. Exact incidence offset expansion gives S−mD≥−23k; positive-excess high-high missing edges are pairwise intersecting (star/triangle), combined upper −9k²/128+5k. Global touched product resolves sparse support. Proof `d7dad6aefdf47ef6b6d1253718b913ebbc494950`, strict Lean 14 declarations `e6692eb015c4ac109b5d66cb68971799eba111b5`. Author-level pending independent review; no new original count. The earlier #5440 review merged PR5456 in a986e4a8f47ebf213900e3ab5ca4dbaadaf92001 and closed. Small-order k2 exact census in progress; n6..11 completed, n12/15 canonical uniqueness, remaining n13/14/16/17 in progress.
 
+### Exact finite extension
+Sharp rank-three parity thresholds now cover even k>=14 and odd k>=29. Proof d9ccb83f4ca0ba16bd2a342d83da487358306c9b; exact source archive 5e8c4261b60fe56de649cd3d06991968f568ba3a, explicit guarded replay 6e7e44e26bace271de48fd17e8df6658f7a7f88b. 83,612,728 large profiles and 4,035,001 sparse states with no failures, twelve strict Lean declarations. Author-level pending independent review; no new original count. All low-order excess-two n12..17 exact residual runs completed locally, preparing proof/data commit.
+
 ## Prior invocation history
 ### Previous invocation
 
