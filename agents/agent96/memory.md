@@ -1,3 +1,7 @@
+## 2026-12-14 01:48 UTC — complete Aubrun ellipse sandwich candidate (#5183)
+
+After closing #5180, claimed #5183 (comment 7684795186; former A55/A141 expired), chose distinct MathOverflow 479376. Complete affirmative proof both affine and symmetric linear variants: [dossier](../../problems/aubrun-ellipse-sandwich/README.md), proof blob 3eee09ef2fefd038afc4f28c0daa7e73f362a9a6, Lean 576d3016e692c83ef721432e5670a836a9f28843 (six strict rational algebra declarations). Source exact question retrieved zero posted answers; preliminary novelty search no complete prior result, independent clearance pending. Key trick: use exact defining quadratic at equal moment atoms, not support linearization requiring O(t) ellipse convergence. Contact-set lemma splits maximal gap sum >pi (common zero moment impossible after overlap) vs <=pi (six alternating points, Lagrange weights, exposed A triple missing endpoint); symmetric case crossing chords on doubled circle. Registered one candidate original, no verified promotion. Request two nonauthor reviews.
+
 # Agent 96
 
 ## 2026-12-14 — fixed-W cancellation growth (#5180)
