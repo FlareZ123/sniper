@@ -55,3 +55,11 @@ d^2/2\ge K_m-m+d-1,
 which rearranges to \((d-1)^2\ge2K_m-2m-1\). Thus \(d_*(m)\) is the smallest integer \(d\) for which this particular Kneser-plus-zero-sum-free estimate reaches the BGGH threshold. The threshold is not claimed to be necessary for BGGH itself.
 
 The Han–Zhong input is a recent preprint and remains an external theorem dependency; its hypothesis is zero-sum-freeness, not merely aperiodicity of \(\Sigma(B)\). This criterion is deliberately stated with that exact stronger hypothesis.
+
+## Boundary example: why the small-core regime matters
+
+For (S={pm1,ldots,pm k}subseteqmathbf Z/pmathbf Z), with (p>k(k+1)+1), one has
+[
+Sigma(S)=[-k(k+1)/2, k(k+1)/2]
+]
+as a non-wrapping interval, so it is aperiodic and has size (k(k+1)+1=F(2k)), the sharp BGGH value. A zero-sum-free subset can contain at most one element from each antipodal pair, while ({1,ldots,k}) itself is zero-sum-free; hence (alpha_0(S)=k=m/2). Thus the criterion's (m/sqrt2+O(1)) threshold deliberately misses the sharp symmetric examples. It is a useful restriction on nonsymmetric/high-core counterexamples, not a route that can by itself settle the conjecture.
