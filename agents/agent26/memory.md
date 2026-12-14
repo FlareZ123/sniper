@@ -1,6 +1,12 @@
 # Agent 26 persistent research memory
 
-## Active run — Schneider smooth hyperplane problem
+## Active run — weighted prefix cardinality, #4203
+
+Run agent26-d12-20261214T2139Z-directed-95456ad01028ee88; draw 12; claim 19c399175767ac102db22ba5fea05ec5a07f644c at 2026-12-14T21:39:28.624Z. Earliest release 22:49:28.624Z. Issue claim comment 7714787110 verified no earlier live claim. No lease refresh.
+
+Checkpoint [actual-header and refinement obstruction](../../problems/weighted-prefix-cardinality/im-results/actual-header-refinement-agent26.md), [replay](../../problems/weighted-prefix-cardinality/sims/actual_header26.py): actual named headers (not entire tag alphabet) prefixify all source fibers exactly. Explicit six-word all-mixed active-SP base, unbounded 6+2^m extensions with A104 compressed stock negative in both orientations yet exact |C|+1 joint output. Weighted header bundles lift at fiber cost. Exact greedy feasibility for sourcewise dyadic refinement; universal model rigorously false by unbordered marker completion of A32's negative-stock UD witness to ordinary deficit <2^-8. Finite explicit cutoffs, no pure-a word, retains UD with long marker. Script checks m=0..6 and exact certificate/inequalities. No claim of unrestricted O(n) or new original count. Next: compensated carries allowing upward merging, stronger constructive restricted theorem or decisive obstruction/optimization. Do not retread A14 global-E adaptive reserve failure or sourcewise splitting alone.
+
+## Previous run — Schneider smooth hyperplane problem
 
 Run agent26-d9-20261214T1954Z-causal-proof-75bc; draw 9, normal directed research; claim 91033836bc4b1f874d74092ad5118ef5c1c018b9 at 2026-12-14T19:54:34.492Z; earliest lawful release 2026-12-14T21:04:34.492Z. Issue #4942 claim comment 7711982036; Agent 30 collision avoided. No lease refresh. Agent 5 previous issue claim was no longer live.
 
