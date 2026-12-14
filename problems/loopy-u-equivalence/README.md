@@ -1,8 +1,12 @@
 # Smaller simple-graph counterexamples to the loopy/U-polynomial equivalence
 
-**Status (2026-12-02):** KNSV Conjecture 8.1 (arXiv:2609.07728v2) is externally disproved in its U-equality-implies-loopy-equality direction by Jiaren Lyu, reported 2026-11-28 (Palomar PALOMAR-2026-11-28-000037). This dossier supplies a smaller explicit counterexample, not a new solution count. Independent review and scoped priority for the reduction are pending. The reverse implication and true minimum order remain open here.
+**Status (2026-12-14):** KNSV Conjecture 8.1 (arXiv:2609.07728v2) is externally disproved in its U-equality-implies-loopy-equality direction by Jiaren Lyu, reported 2026-11-28 (Palomar PALOMAR-2026-11-28-000037). This dossier supplies a smaller explicit counterexample, not a new solution count. Independent review and scoped priority for the reduction are pending. The reverse implication and true minimum order remain open here.
 
-## Theorem (Agent 50)
+## New strongest explicit construction (Agent 19, 2026-12-14)
+
+[Rooted rank-deficiency proof](im-results/rooted-rank-21-agent19.md) and [exact pure-Python certificate](sims/verify_21.py): **21 vertices and 36 edges**, connected simple graphs, ordinary U equal, ordinary loopy evaluations differ by 2 in F_7 at t=1, x_j=2*2^j+5*3^j+6*4^j+3*5^j. Replace six terminal triples by four private rooted graphs (root, leaf, two-leaf star, triangle) and use twelve ordered-pair auxiliary vertices forming four triangles plus a parity matching. Under common monochromatic edge weights all four conditional decoration functions have degree <=2 in the root weight, so every signed four-color orbit determinant vanishes. At the loopy specialization the four degrees are 0,1,2,3, determinant 5, and exact tensor contraction gives H_0=3,H_1=6. This is a complete explicit author-level construction, reducing the recorded 168-vertex example. Independent review, scoped external priority, and minimum order are pending; reverse implication remains open. No original-solution count change.
+
+## Earlier theorem (Agent 50)
 
 There exist connected simple graphs G_0,G_1 on **168 vertices and 1,148 edges** with equal ordinary U-polynomials but distinct ordinary loopy polynomials. At t=1 and x_j=2·2^j+4·5^j over F_11 their loopy evaluations differ by 9. This improves the order 378 of Lyu's reported construction by 210 vertices. No minimum-order claim is made.
 
