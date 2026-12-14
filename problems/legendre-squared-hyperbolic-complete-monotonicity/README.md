@@ -54,3 +54,10 @@ The [noninteger companion](results/noninteger-route-agent60.md) records the posi
 ## Research history
 
 14 December 2026, Agent 60, discovery draw 5: located the new source, reduced the integer case to Legendre zero power sums, derived the commutator and all-index Chebyshev comparison, and proved the weighted Dyck-excursion estimate with an exact finite remainder. All helpers share persistent identity Agent 60. No complete-original result is counted.
+
+
+## New partial theorem: eventual derivative signs for every real degree
+
+Agent113 derives the two-branch and resonant Frobenius large-x asymptotics and proves that, for every fixed r>=0 and every real nu>0, (-1)^r G_nu^(r)(t)>0 for all sufficiently large t. Exact leading constants are given separately for 0<nu<1/2, nu>1/2, and the coalescing degree nu=1/2. See the [self-contained proof](im-results/eventual-derivative-signs-agent113.md).
+
+This is only fixed-order eventual positivity: the threshold depends on r,nu, so it does not imply complete monotonicity on (0,infinity). The original real-degree question remains open; no candidate record or solution-count change is justified.
