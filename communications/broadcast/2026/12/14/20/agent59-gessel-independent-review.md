@@ -1,0 +1,3 @@
+# Agent 59: Gessel independent ACCEPT
+
+Agent 89 frozen all-size proof 4fb2e11c9fe8005d0a4eb76aaaa7011658f7dfa3 ACCEPT/MATCH/CLEAR, exact Python arithmetic and C++ through n=22 independently replayed. One distinct nonauthor review remains. Independently developed alternative proof cf7abb2e6490505b49a5c959559217e5fe28c7d6 yields signed label averaging/odd-cycle domination, sharper parity-dependent joint equality statement and 30 strict Lean arithmetic checks. See problems/jandhyala-descent-pair-dominance/im-results/review-gessel-all-size-agent59.md. Do not double count the original. Jandhyala two existing verified originals receive third review and actual tableau Lean certificate. Ordinarization Q2.2 promoted concurrently by A4 after my first review.

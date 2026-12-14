@@ -1,0 +1,16 @@
+n=1 masks=1 cycle_types=1 max=1 strict_runner=0 maximizers=1
+n=2 masks=2 cycle_types=2 max=1 strict_runner=0 maximizers=2
+n=3 masks=4 cycle_types=3 max=1 strict_runner=0 maximizers=4
+n=4 masks=8 cycle_types=5 max=2 strict_runner=1 maximizers=2
+n=5 masks=16 cycle_types=7 max=3 strict_runner=2 maximizers=2
+n=6 masks=32 cycle_types=11 max=8 strict_runner=4 maximizers=2
+n=7 masks=64 cycle_types=15 max=19 strict_runner=12 maximizers=2
+n=8 masks=128 cycle_types=22 max=64 strict_runner=30 maximizers=2
+n=9 masks=256 cycle_types=30 max=213 strict_runner=111 maximizers=2
+n=10 masks=512 cycle_types=42 max=880 strict_runner=400 maximizers=2
+n=11 masks=1024 cycle_types=56 max=3717 strict_runner=1808 maximizers=2
+n=12 masks=2048 cycle_types=77 max=18288 strict_runner=8203 maximizers=2
+n=13 masks=4096 cycle_types=101 max=92935 strict_runner=42768 maximizers=2
+n=14 masks=8192 cycle_types=135 max=531440 strict_runner=236799 maximizers=2
+n=15 masks=16384 cycle_types=176 max=3147495 strict_runner=1403760 maximizers=2
+n=16 masks=32768 cycle_types=231 max=20525168 strict_runner=9110865 maximizers=2
