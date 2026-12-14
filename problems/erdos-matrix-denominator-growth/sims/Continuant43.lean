@@ -47,20 +47,65 @@ theorem sharedAnchorScaled (K r S V C : Rat)
       have hC' : C = S - (2 : Rat) / 3 := by
         rw [hC]
         exact radiusUpper S (Rat.le_of_lt hSgt)
-      have hmul : K * ((5 : Rat) / 6) < K * S :=
-        Rat.mul_lt_mul_of_pos_left hSgt hK
+      have hsum : 2 * K * S + 2 * r / 3 ≤ K := by
+        calc
+          2 * K * S + 2 * r / 3 = (2 * K + r) * S + (-r * C) := by
+            rw [hC']
+            grind
+          _ ≤ (2 * K + r) * S + K * V := Rat.add_le_add_left.mpr hVlo
+          _ = K := hrow
+      have hnonnegative : (0 : Rat) ≤ 2 * r / 3 := by grind
+      have hbase : 2 * K * S ≤ 2 * K * S + 2 * r / 3 := by
+        have h := (Rat.add_le_add_left (c := 2 * K * S)).mpr hnonnegative
+        rw [Rat.add_zero] at h
+        exact h
+      have hbound : 2 * K * S ≤ K := Rat.le_trans hbase hsum
+      have hscaled : K * (2 * S) ≤ K * 1 := by
+        calc
+          K * (2 * S) = 2 * K * S := by grind
+          _ ≤ K := hbound
+          _ = K * 1 := by grind
+      have hhalf : 2 * S ≤ 1 := Rat.le_of_mul_le_mul_left hscaled hK
       grind
   have hC' : C = 1 - S := by
     rw [hC]
     exact radiusLower S hS
-  have hlow : K - r ≤ 2 * K * S := by grind
-  have huppmul : (K + r) * S ≤ (K + r) * ((1 : Rat) / 2) := by grind
+  have hlowAdd : K ≤ 2 * K * S + r := by
+    calc
+      K = (2 * K + r) * S + K * V := hrow.symm
+      _ ≤ (2 * K + r) * S + r * C := Rat.add_le_add_left.mpr hVhi
+      _ = 2 * K * S + r := by
+        rw [hC']
+        grind
+  have hlow : K - r ≤ 2 * K * S := Rat.le_add_iff_sub_le.mp hlowAdd
+  have huppSub : 2 * (K + r) * S - r ≤ K := by
+    calc
+      2 * (K + r) * S - r = (2 * K + r) * S + (-r * C) := by
+        rw [hC']
+        grind
+      _ ≤ (2 * K + r) * S + K * V := Rat.add_le_add_left.mpr hVlo
+      _ = K := hrow
+  have hupp : 2 * (K + r) * S ≤ K + r := Rat.sub_right_le_iff_le_add.mp huppSub
+  have huppmul : (K + r) * (2 * S) ≤ (K + r) * 1 := by
+    calc
+      (K + r) * (2 * S) = 2 * (K + r) * S := by grind
+      _ ≤ K + r := hupp
+      _ = (K + r) * 1 := by grind
   have hfactor : 0 < K + r := by grind
-  have hupp : S ≤ (1 : Rat) / 2 :=
+  have hhalf : 2 * S ≤ 1 :=
     Rat.le_of_mul_le_mul_left huppmul hfactor
-  have hKS : 0 < K * S := by grind
-  have hpos : 0 < S := (Rat.mul_pos_iff_of_pos_left hK).mp hKS
-  exact ⟨hpos, by grind, hlow⟩
+  have hKSnonnegative : 0 ≤ 2 * K * S :=
+    Rat.le_trans (show 0 ≤ K - r by grind) hlow
+  have hKSne : (0 : Rat) ≠ 2 * K * S := by
+    intro hz
+    have hbad : K - r ≤ 0 := by
+      calc
+        K - r ≤ 2 * K * S := hlow
+        _ = 0 := hz.symm
+    grind
+  have hKS : 0 < 2 * K * S := Rat.lt_of_le_of_ne hKSnonnegative hKSne
+  have hpos : 0 < S := (Rat.mul_pos_iff_of_pos_left (show 0 < 2 * K by grind)).mp hKS
+  exact ⟨hpos, hhalf, hlow⟩
 
 theorem sharedAnchorBounds (K r S V C : Rat)
     (hr : 0 < r) (hKr : r < K)
@@ -72,7 +117,11 @@ theorem sharedAnchorBounds (K r S V C : Rat)
   have hden : 0 < 2 * K := by grind
   have hcancel : ((K - r) / (2 * K)) * (2 * K) = K - r :=
     Rat.div_mul_cancel (Rat.ne_of_gt hden)
-  have hmul : ((K - r) / (2 * K)) * (2 * K) ≤ S * (2 * K) := by grind
+  have hmul : ((K - r) / (2 * K)) * (2 * K) ≤ S * (2 * K) := by
+    calc
+      ((K - r) / (2 * K)) * (2 * K) = K - r := hcancel
+      _ ≤ 2 * K * S := hs.2.2
+      _ = S * (2 * K) := by grind
   have hlo : (K - r) / (2 * K) ≤ S :=
     Rat.le_of_mul_le_mul_right hmul hden
   exact ⟨hlo, by grind⟩
@@ -181,7 +230,7 @@ theorem tridiagonalTerminal (w x : Nat → Rat) (m : Nat) (hm : 0 < m)
     have h := heq (i + 1) (by omega) (by omega)
     have hone : i + 1 ≠ 1 := by omega
     have hidx : i + 1 - 1 = i := by omega
-    rw [if_neg hone, hidx] at h
+    rw [ite_eq_right hone, hidx] at h
     exact h
   have h := tridiagonalTelescoping w x m hfirst hstep (m - 1) (by omega)
   have hi : m - 1 + 1 = m := by omega
