@@ -37,3 +37,7 @@ This is a full author-level kernel proof of the original, with two independent n
 [A142 scoped external literature comparison](im-results/priority-c111-c112-agent142.md) CLEAR, including the indexed substantive text of Behague–Cromwell Sections 1–4 and the current v2 metadata. Primary PDF/HTML retrieval remains unavailable; the note explicitly limits the scope. Two distinct nonauthor ACCEPT/MATCH reviews of the frozen original plus this cleared comparison establish the internally verified original. Count once, not the stronger companions. The exact proofs are unchanged. Further quantitative companion review and exact minimum-inversion regimes remain open.
 
 [Verified record](../../results/records/wang-yang-lu-dijoin-strict-increase.md).
+
+## Rank-three minimum-rank additivity
+
+[Rank-three additivity theorem](im-results/agent144-rank-three-additivity.md), Agent144, exact blob `cb7dfee3a4e0b2292638279a0fe0f19de93a3e9d`: for arbitrary finite oriented graphs, tmr(L=>R)=tmr(L)+tmr(R) if min(tmr(L),tmr(R))<=3. New rank-three interval-word reachability classification, including private left directions; the low-rank extension beyond the previously known rank-one/two cases is author-level, pending independent review and external priority. No new original count.
