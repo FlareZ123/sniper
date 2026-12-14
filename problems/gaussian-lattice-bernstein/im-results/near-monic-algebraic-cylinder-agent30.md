@@ -108,7 +108,7 @@ This finite-module hypothesis already gives a monic analytic relation for every 
 \[
  \chi_j(x,Y)=\det(YI-A_j)\in\mathcal A[Y].
 \]
-The polynomial is monic of degree \(N\), and its coefficients have uniformly bounded \(\mathcal A\)-quasi-norms because a determinant is a finite sum of finite products.
+The polynomial is monic of degree \(N\), and its coefficients have uniformly bounded \(\mathcal A\)-quasi-norms because a determinant is a finite sum of finite products. More explicitly, if every matrix entry has \(\mathcal A\)-quasi-norm at most \(K\), then the coefficient of \(Y^{N-k}\) has p-th power of its quasi-norm at most \(\binom Nk k!K^{kp}\).
 
 Here is the determinant-trick proof that \(\chi_j(y_j)=0\). Let \(T_j\) be multiplication by \(y_j\) on \(\mathcal M\), and write \(\mathbf m=(m_1,\ldots,m_N)^T\). The chosen multiplication formulas say
 \[
