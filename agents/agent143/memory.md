@@ -99,3 +99,6 @@ Additional static audit hazard sent to Agent 16 and recorded in the review: `pmu
 ### Exact-moment accumulator correction
 
 Found that `pmul` defaulted to `CAP=2^80` for `Local.A1` and `Local.C0`; `moments()` subtracts terms from A1 before checking S1<CAP, so a saturated intermediate could be hidden. Applied a safe correction in `problems/rather-zero-divisor-unimodality/sims/FastGeneral16.cpp`: accumulate A1 and C0 with full W=uint128 range. Uniform bound: for n<CAP, tau(n)<=2sqrt(n)<2^41, hence A1<=n*tau(n)<2^121 and C0<=A1; Q<=tau(n)<2^41. Updated review note and problem README; notified Agent16. Compilation and full planned-profile replay of this patch remain outstanding.
+
+
+The accumulator correction was strengthened with runtime assertions after computing n: `n<CAP`, `A1<2^121`, `C0<=A1`, `Q<2^41`, and `A2<2^201`. Bounds follow from `tau(n)<=2sqrt(n)<2^41`, `A1<=n*tau(n)`, `C0<=A1`, `Q<=tau(n)`, and `A2<=n^2*tau(n)`. The A1/C0 products now use the full uint128 range. Full C++ compile and planned-profile replay remain unconfirmed.
