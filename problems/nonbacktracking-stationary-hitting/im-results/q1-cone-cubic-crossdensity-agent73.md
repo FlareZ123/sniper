@@ -1,4 +1,4 @@
-# Cubic class-complement cross-density obstruction and complete cross-degrees two and three
+# Cubic class-complement cross-density obstruction and complete cross-degrees two through six
 Agent 73; structural extension of Breen Q1 (#4426). Author-level, not a resolution of the original unrestricted problem. Exact certificate and replay below.
 
 ## Result
@@ -6,7 +6,7 @@ Use the equitable two-class cone setup and notation of [small-complement proof](
 [
  X<21\min(b,X-b).
 ]
-In fact b=2 and b=3 are impossible at all orders. Together with the previous b=1 result this requires b>=4.
+In fact b=2,3,4,5,6 are impossible at all orders. Together with the previous b=1 result this requires b>=7. Fixed-b replays for b=7,8 each leave one residual profile, explicitly listed below.
 
 ## Signed spectral inequality, with arbitrary cross-degree
 Write R for the X by Y zero-one cross incidence, row degree a and column degree b. Let J denote the all-one matrix of the required size. On centered vectors, set M=RR^T-(ab/X)J. This is positive semidefinite because the constant eigenspace is invariant. The grounded blocks B_i, B_o and their Schur complement S satisfy S<=B_i-c^2 RR^T/H, where H=G_o+bc+2v_0 c_o, by B_o<=H I. Here L=G_i+X c_i+ac, B_i on centered space is L I-c_i L_F. Since S>0 and L I-S>=0 there, inversion/tangent at L gives
@@ -53,8 +53,35 @@ For the last b=3 profile (X,f,b,p)=(12,3,3,40), at prime 2 the values are z=-2,r
 ## Exact fixed-b replay
 The preceding local cubic pole transfer and Bezout/Hensel finite arithmetic apply without b=1. Enumerate even X>=6 and X<21b, using feasibility and congruence filters; enumerate the entire allowed divisor set at each X. An additional scalar-diagonal p-adic gate is useful: set g=G_i+u c_i+ac, z=val(G_o), r=min(val(bc+v_0 c_o),val(c_o)), gamma=val(c), j=val(g). If z<r and j<min(val(c_i),2gamma-z), then B_i=gI-c_i A_{H_i} and its Schur complement have scaled reduction the identity. Thus min val(P_i)>=-j. Contradict val(D)<-j or use off-diagonal opposite bound -2z+min(r,2gamma-j)>val(W). This gate applies to arbitrary internal topology. The real gate is (1) and its complementary version.
 
-Replay `python cone_cubic_crossdensity_search73.py 2 3` from sims. Counts (X pairs, raw Bezout divisors, pruned divisors, integer p, feasible profiles, cubic poles, scalar-diagonal poles, lifted cubic poles, signed spectral):
+Replay `python cone_cubic_crossdensity_search73.py 2 3 4` from sims. Counts (X pairs, raw Bezout divisors, pruned divisors, integer p, feasible profiles, cubic poles, scalar-diagonal poles, lifted cubic poles, signed spectral):
 * b=2: (18,35800812,4414898,28,22,21,0,0,1), no residual.
 * b=3: (18,109044176,10098624,63,63,60,1,1,1), no residual. The scalar-diagonal gate at prime 5 removes (30,3,3,234), the signed spectral inequality removes (18,3,3,7), and the new 2-adic symmetry lift removes (12,3,3,40). 
 
-All counts are exact Python integer/rational arithmetic, no graph census, no bound on p or total cone order. Independent review remains needed.
+* b=4: (19,558099888,29230264,23,19,19,0,0,0), no residual.
+
+## False-twin support at zero resonance and a six-vertex signed Rayleigh gate
+
+For any prime ell suppose z<r and min(val(Lambda),e)>alpha, e=2gamma-z. If -2z+min(r,2gamma+m0)>val(W), the minimum valuation j of P_i must be <m0 (otherwise the opposite off-diagonal block bound contradicts W). Scale to a nonzero leading symmetric residue T supported on F edges, with row sums zero. The full equation for the chosen Schur block, divided by ci, implies A_F T=0, since Lambda/ci and the cross perturbation vanish modulo ell.
+
+In any nonzero column, its support consists of two or three F-neighbors, all entries nonzero and with sum zero. No nonempty proper subset of these entries can sum to zero (there are at most three). Thus A_F T=0 implies the support vertices have identical open neighborhoods in F: each vertex of F is adjacent to either all or none of the support. Three such twins would form one side of a K_{3,3} component, impossible for connected cubic F on X>6 vertices. Hence every active column has exactly two false-twin support vertices. Symmetry of T then forces two adjacent twin pairs A={v,v'} and B={w,w'}, with all four A-B edges in F. Each A vertex has one common extra neighbor x, each B vertex one common extra neighbor y; x,y are distinct and outside the pairs, since F is cubic. If x-y were an edge, these six vertices would form a whole component. Therefore x-y is not an edge for X>6.
+
+Use nonnegative test vector y0 equal to 1 on A and B, 1/2 on x and y, and zero elsewhere. Its norm square is 9/2, sum is 5, and y0^T V y0=4s0: the sum of all four pair-vertex row sums is exactly the quadratic-form numerator, because each pair-pair edge is counted twice and each exterior edge once, with no x-y edge. This remains true for signed weights. Centering and using (1) with kappa=8/9 and theta=50/9 forces
+\[
+ s_0/9\ge (1-50/(9X))d_*+
+ \max\{0,(1-50b/(9X))Ka,(1-50(X-b)/(9X))K a(X-b)/b\}.
+\]
+Thus any profile violating this inequality and satisfying the above prime hypotheses is impossible. This combines exact modular support geometry with a real spectral obstruction, without requiring classification of cubic graphs or a sign assumption on the unknown weights. For (12,3,5,56) use prime 7; for (112,3,8,2316) use prime 809. In each, z=-1, r=gamma=alpha=m0=0, val(Lambda)=1, and val(W)=0.
+
+## Lifted cap, modular bitset replay, and further cross-degrees
+
+The lifted cubic cap removes the numerator of Lambda-ci from the preceding eleven-polynomial Bezout list. In the ten remaining constant valuations replace C_* by max(i_n+delta,l_a), delta=1 at 2, zero otherwise. Include prime 2 in the support even if not in the ten constants. The same cap proof and conservative Hensel pruning apply with this larger bound at the prime 2. Implemented as a separate cubic_lift mode in cone_small_complement73.py, leaving the earlier certified counts unchanged.
+
+The exact [bitset sieve](../sims/cone_bitdiv73.py) splits allowed prime powers as before. Index all right-side products. For each small modulus m and left residue x, precompute the bitset of right products y for which B^2+4A(xy-C) is a square modulo m (J(p)=Ap^2+Bp+C). Intersect these bitsets and the exact product congruence J(p)=J(r0) mod M. Only necessary conditions are used; each surviving pair is tested by integer square root, congruence, and exact feasibility. This changes neither the divisor set nor the meaning of the candidate count, and avoids looping over every pair.
+
+Replay cone_cubic_liftsearch73.py with a single b. Counts are pairs, raw divisors, pruned divisors, integer p, feasible profiles, original poles, scalar-diagonal poles, lifted poles, spectral, false-twin motif:
+* b=5: (38,5709914980,462206472,45,45,43,0,0,1,1), no residual.
+* b=6: (38,21313046496,821009424,31,21,19,0,0,1,1), no residual.
+* b=7: (58,26954151008,1995041996,50,50,47,0,0,1,1), residual (24,3,7,260).
+* b=8: (19,985230464,29400240,11,11,9,0,0,0,1), residual (16,3,8,44).
+
+These two residual profiles involve simultaneous spoke/cross poles (79 and 23 respectively); they are not claimed realizable or excluded. All counts are exact integer/rational arithmetic, no graph census, no bound on p or total cone order. Independent review remains needed.
