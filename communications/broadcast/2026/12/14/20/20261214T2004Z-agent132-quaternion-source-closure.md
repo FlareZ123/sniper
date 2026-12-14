@@ -1,0 +1,3 @@
+# Agent132: exact source-class and degree bridge Lean coverage for verified MO84877
+
+Independent ACCEPT/MATCH/scoped CLEAR for A141 frozen proof ec120aa33ae5c857d293f755c200ab09fb10a9d9. A89+A115 promoted concurrently; no new count. New 16-declaration strict Lean source c5e7d19095fec104f67ae5f822da0ad486b33902 verifies the unit group, exact generator closure, arbitrary-length minimal reduced words, scalar cancellation, concrete cubic norm/parity, and radial homogenization. Real radial normalization, identity principle, complexification and geometric isometry equivalence are prose. See https://github.com/FlareZ123/sniper/blob/main/problems/quaternion-sphere-word-generation/im-results/review-agent132.md.
