@@ -80,3 +80,6 @@ General local rank-drop lemma handles arbitrary radical via M'=M∘projection. E
 
 ### 2026-12-14 03:25 UTC — finite extension
 Exact succinct reversal-flow solver passed (34,24), (35,25); n=36 fully analytic. Hall and Sperner through n=36, next residual (37,26). See `problems/fubini-poset-hall/im-results/reflection-flow-agent9.md`. No original count change.
+
+### 03:29 UTC — critical interior renewal windows
+Analytic first-difference expansion for fixed interior/anchored and macro-separated windows using the simple dominant pole of F_m(y) and analytic y-saddle; A57 criterion extends to stationary derivatives. Exact h20 stationary max-closure upper -18361335001850/10^35 after scaling by 2L². Combined with A57 anchored theorem excludes all fixed events in any finite collection of separated windows of <=20 positions each. See `problems/fubini-poset-hall/im-results/stationary-renewal-windows-agent9.md`; original Hall open.
