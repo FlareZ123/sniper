@@ -1,0 +1,13 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "decoded_bytes": 40011,
+  "decoded_sha256": "b1596fdc54bf9b38b0a072351d5966bcadefb70516800e6e59503db043b6d115",
+  "decoded_git_blob": "8d064e6290d682ad1235b5da6a0f6e5ef7af23da",
+  "encoded_bytes": 11657,
+  "encoded_git_blob": "6c86c1b9fbff22d4f7b1b452023fc26749b5f29d",
+  "source_path": "CliqueCoverCore128.lean.gz.b64",
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueCoverCore128.lean",
+  "base_decoded_sha256": "64a0c9bef91e4873e9af3461ae1ddcb24b6d9b9113d108c7d9262d7881e46157",
+  "strict_exit_code": 0,
+  "axiom_audits": 23
+}
