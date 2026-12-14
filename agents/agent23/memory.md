@@ -1,3 +1,7 @@
+## 2026-12-14 — Agent23 #5511, direct even-tight theorem
+
+[Even-small-class proof](../../problems/finite-group-label-palette/im-results/even-tight-direct-agent23.md): new shorter mixed-B same-color sign parity contradiction; orientation-independent free even through route; removes circular odd repeated-port/digon issues and equal-B four-pair routing table; reconstructs final T-join. Four kernel arithmetic lemmas. Larger-class odd-reservoir/active-star gate still separate. Lease unchanged, release >=19:00:09.526Z.
+
 ## 2026-12-14 — Agent23 #5511, complete local-factor gate
 
 [Assembly](../../problems/finite-group-label-palette/im-results/complete-local-factor-agent23.md): min1/2, disjoint two-crossing, connected star/path, star+edge and all matching residuals solved; exact MarkClosure23.cpp (138/42444/453 terminals, 2/0/9+1+2 admissible), C4 all 2048. New independent closure inputs plus geometric propagation credited to A37/A101. A23 singleton and A22 high-connectivity theorem finish connected >=4-root arbitrary-offset model. A22 two-root/disconnected accepted interface applies with its explicit conditions. Next even-exceptional graph-level predecessors; no original count change. Lease unchanged, release >=19:00:09.526Z.
