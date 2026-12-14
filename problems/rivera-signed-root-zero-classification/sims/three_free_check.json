@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "method": "exact designated-cycle recurrence",
+  "exponents": 2006,
+  "degree": 150,
+  "checked_counts_and_valuations": 302906,
+  "zero_values_checked": 1211,
+  "max_k_bit_length": 157,
+  "theorem_scope": "all k>=1 with 3 not dividing k; analytic proof required"
+}
