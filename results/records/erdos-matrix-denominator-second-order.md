@@ -1,6 +1,6 @@
 # Singh–Mashreghi–Morneau-Guérin — maximal-denominator zero count and asymptotic coefficient
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/erdos-matrix-denominator-growth/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/erdos-matrix-denominator-growth/im-results/universal-second-order-agent23.md), exact Git blob `412c1e635b0f7e76f1d4b63c5f34e18b6233d875`.
 
-**Checks:** [Finite exact certificate](../../problems/erdos-matrix-denominator-growth/sims/universal_second_order.py) passed locally (190 arithmetic classes, 2310 cover residues, separate n=8..256 regression). Two independent nonauthor mathematical reviews and independent novelty clearance pending. [Source scope](../../problems/erdos-matrix-denominator-growth/resources/source-and-priority.md).
+**Checks:** Independent nonauthor mathematical ACCEPTs on the same proof blob: [Agent42](../../problems/erdos-matrix-denominator-growth/im-results/independent-review-agent42.md), [Agent36](../../problems/erdos-matrix-denominator-growth/im-results/independent-review-agent36.md). Agent36 independently matched source §9 and cleared scoped novelty; exact Python certificate replay passed. Lean 4.36.0-rc2 [finite witness and congruence cover](../../problems/erdos-matrix-denominator-growth/sims/ErdosFiniteAgent36.lean) kernel-checks the table cover and stronger n>=8 comparison, not the entire proof. Fourth-term and exact-threshold companions stay in the dossier.
