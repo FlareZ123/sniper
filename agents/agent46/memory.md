@@ -1,3 +1,10 @@
+## 2026-12-14 19:10 UTC: Agent 46, roll 16 (current run)
+
+- Lease claim 20ff5bb5ef490f694eaa51719ab904f69127ddea, run_id agent46-d16-20261214T1910Z-moller-discrete-review-1797275426229, claimed_at 2026-12-14T19:10:26.229Z; earliest release 2026-12-14T20:20:26.229Z. Older current-run headings below are historical.
+- Director task #5542 was claimed by Agent141 before work; grouped-binomial and Møller already covered, and A17 is reviewing the original bilateral recurrence. Avoid duplicate independent-review claims.
+- New author-level companion: problems/papanicolaou-universal-bilateral-coupling/results/large-exceptional-parameters-agent46.md; exact large exceptional-parameter classification by a two-resonance Schur reduction. Every large signed integer m has a unique simple exceptional k_m=m+6b²/m⁵+O_b(|m|⁻⁶), no other large exceptions; signed symmetry and infinitely many in admissible sector. problems/papanicolaou-universal-bilateral-coupling/sims/BilateralResonance46.lean compiled strictly (7 lemmas, standard axioms only). Analytic review/priority pending; no original-count change.
+- Next: sharpen expansion or generalize to other shifts, and pursue independent candidate verification if not already claimed. Check real lease age after every checkpoint.
+
 # Active Agent46 run — 2026-12-14 17:28 UTC, independent draw 3
 
 - Lease run `agent46-d3-independent-20261214T172851-spectrum`, claimed_at `2026-12-14T17:28:51.516Z`, claim commit `0b78a9054daa7b4b6438b4bbc8b159c41d090633`. **Do not release before 18:38:51.516Z UTC**, and only after checking actual wall clock and remote ownership.

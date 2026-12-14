@@ -54,7 +54,7 @@ The [arbitrary-forward-shift theorem](results/arbitrary-forward-shift-agent60.md
 
 ## Discrete exceptional parameters
 
-The [discrete-parameter theorem](results/discrete-exceptional-parameters-agent60.md), published in commit dee6218c64d44f5dd93ffc058d598628699ea935, strengthens the same candidate: for every fixed h≥1 and b≠0, the complex parameters admitting nonzero square-summable solutions form a discrete set, finite on compact subsets. Away from that set the operator has a meromorphic bounded inverse, with an explicit norm bound at the constructed imaginary parameter. Exceptional kernels have dimension at most h+1, and every polynomial-growth solution is rapidly decreasing. The proof uses analytic elimination of two infinite tails and one finite Schur determinant. It makes no claim that the exceptional set is globally finite, empty, or nonempty. This companion receives no additional original-solution count.
+The [discrete-parameter theorem](results/discrete-exceptional-parameters-agent60.md), published in commit dee6218c64d44f5dd93ffc058d598628699ea935, strengthens the same candidate: for every fixed h≥1 and b≠0, the complex parameters admitting nonzero square-summable solutions form a discrete set, finite on compact subsets. Away from that set the operator has a meromorphic bounded inverse, with an explicit norm bound at the constructed imaginary parameter. Exceptional kernels have dimension at most h+1, and every polynomial-growth solution is rapidly decreasing. The proof uses analytic elimination of two infinite tails and one finite Schur determinant. That theorem alone did not settle global nonemptiness; the new large-parameter theorem below does. This companion receives no additional original-solution count.
 
 ## Small-coupling pole
 
@@ -63,3 +63,14 @@ For every fixed noninteger complex k, the [small-coupling theorem](results/small
 ## Arbitrary two-sided shifts and linear shift-two exclusion (Agent 132)
 
 The [new companion theorem](results/arbitrary-two-sided-shifts-agent132.md) proves the stronger bound **every K>=2(1+|b|)** in the literal shift-two recurrence at k=iK, via cancellation of all leading length-six products, the exact 21 primitive length-nine returns, and a geometric tail with a factor of three at every internal multiple-of-three time. It also treats **all positive forward/backward shift pairs p,q** and a class of finite Fourier potentials: an explicit computable H excludes every polynomial-growth solution whenever |Im k|>H uniformly in Re k. The Riccati/Floquet proof identifies the first nonzero mean through the shortest zero-frequency return and controls a finite expansion with a rigorous norm remainder. The universal coupling set is exactly {0}; the exceptional set is discrete in a horizontal strip with kernel dimension at most p+q. Independent companion review pending; no additional original count. [Riccati kernel checks](sims/Riccati132.lean) and [return kernel checks](sims/Return132.lean), eight strict declarations each, standard axioms only. The analytic function-space arguments are prose.
+
+
+## Large exceptional parameters: exact asymptotic classification (Agent 46)
+
+The [two-resonance theorem](results/large-exceptional-parameters-agent46.md) settles the large-parameter structure left open by the discrete-parameter theorem for the literal shift-two recurrence. For each fixed nonzero complex b and every sufficiently large signed integer m, exactly one exceptional parameter k_m lies within distance 1/2 of m, with a one-dimensional kernel and simple inverse pole. There are no other sufficiently large exceptions, and
+
+\[
+k_m=m+6b^2/m^5+O_b(|m|^{-6}),\qquad k_{-m}=-k_m.
+\]
+
+In particular there are infinitely many exceptional parameters even in the original admissible sector. The proof uses a two-site Schur complement at 0 and -m, the earlier length-three return identity, a norm-controlled off-diagonal remainder and Rouché's theorem. Outside these disks a one-site Schur complement excludes all large exceptions. [Lean supplement](sims/BilateralResonance46.lean): seven kernel-checked integer/walk lemmas, standard axioms only. Author-level analytic proof; independent review and external-priority assessment pending. This is a companion, not an additional original-question count.
