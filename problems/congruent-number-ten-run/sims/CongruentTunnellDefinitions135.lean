@@ -22,8 +22,49 @@ def signTriples (x y z : Nat) : List Triple :=
     (signChoices y).flatMap fun b =>
       (signChoices z).map fun d => (a,b,d)
 
+/-- Structural fuel avoids reducing well-founded recursion proofs in the kernel.
+The interval shrinks strictly on every recursive branch. -/
+def fastSqrtAux (n : Nat) : Nat → Nat → Nat → Nat
+  | 0, lo, _ => lo
+  | fuel+1, lo, hi =>
+    if hi ≤ lo+1 then lo else
+      let mid := (lo+hi)/2
+      if mid*mid ≤ n then fastSqrtAux n fuel mid hi
+      else fastSqrtAux n fuel lo mid
+
+def fastSqrt (n : Nat) : Nat := fastSqrtAux n (n+1) 0 (n+1)
+
+/-- Necessary quadratic-residue tests. Each mask is formally checked below;
+passing these tests is never treated as sufficient for being a square. -/
+def possibleSquare (m : Nat) : Bool :=
+  (19 : Nat).testBit (m%8) &&
+  (3 : Nat).testBit (m%3) &&
+  (19 : Nat).testBit (m%5) &&
+  (23 : Nat).testBit (m%7) &&
+  (571 : Nat).testBit (m%11) &&
+  (5659 : Nat).testBit (m%13)
+
+theorem residue_test_of_check (p mask : Nat) (positive : 0 < p)
+    (checked : (List.range p).all (fun r => mask.testBit ((r*r)%p))=true)
+    (y : Nat) : mask.testBit ((y*y)%p)=true := by
+  have h := (List.all_eq_true.mp checked) (y%p)
+    (List.mem_range.mpr (Nat.mod_lt y positive))
+  simpa only [Nat.mul_mod, Nat.mod_mod] using h
+
+theorem possibleSquare_square (y : Nat) : possibleSquare (y*y)=true := by
+  have h8 := residue_test_of_check 8 19 (by decide) (by decide +kernel) y
+  have h3 := residue_test_of_check 3 3 (by decide) (by decide +kernel) y
+  have h5 := residue_test_of_check 5 19 (by decide) (by decide +kernel) y
+  have h7 := residue_test_of_check 7 23 (by decide) (by decide +kernel) y
+  have h11 := residue_test_of_check 11 571 (by decide) (by decide +kernel) y
+  have h13 := residue_test_of_check 13 5659 (by decide) (by decide +kernel) y
+  unfold possibleSquare
+  rw [h8,h3,h5,h7,h11,h13]
+  rfl
+
 def rootY (n c z x : Nat) : Nat :=
-  Nat.sqrt (n-(2*x*x+c*z*z))
+  let remainder := n-(2*x*x+c*z*z)
+  if possibleSquare remainder then Nat.sqrt remainder else 0
 
 /-- The full equation guard prevents truncated Nat subtraction from admitting
 any spurious tuple when the removed terms exceed n. -/
@@ -41,6 +82,23 @@ def solutionPrefix (n c : Nat) : Nat → List Triple
 
 def solutionList (n c : Nat) : List Triple :=
   solutionPrefix n c (Nat.sqrt (n/c)+1)
+
+/-- Accumulate already proved row lengths without reducing either list. -/
+theorem prefix_length_next (n c k a b : Nat)
+    (hp : (solutionPrefix n c k).length=a)
+    (hr : (rowSolutions n c k).length=b) :
+    (solutionPrefix n c (k+1)).length=a+b := by
+  change (solutionPrefix n c k ++ rowSolutions n c k).length=a+b
+  rw [List.length_append, hp, hr]
+
+/-- Transport a closed certified range bound without normalizing the list. -/
+theorem solutionList_length_of_prefix (n c k total : Nat)
+    (hbound : Nat.sqrt (n/c)+1=k)
+    (hprefix : (solutionPrefix n c k).length=total) :
+    (solutionList n c).length=total := by
+  unfold solutionList
+  rw [hbound]
+  exact hprefix
 
 theorem mem_signChoices (i : Int) (a : Nat) :
     i ∈ signChoices a ↔ i.natAbs=a := by
@@ -72,11 +130,21 @@ theorem mem_atomSolutions (n c z x : Nat) (t : Triple) :
       NatEquation n c x (rootY n c z x) z ∧
       t.1.natAbs=x ∧ t.2.1.natAbs=rootY n c z x ∧ t.2.2.natAbs=z := by
   unfold atomSolutions
-  split <;> simp_all [mem_signTriples]
+  dsimp only
+  by_cases h : NatEquation n c x (rootY n c z x) z
+  · rw [ite_eq_left h, mem_signTriples]
+    exact ⟨fun habs => ⟨h, habs⟩, fun hs => hs.2⟩
+  · rw [ite_eq_right h]
+    constructor
+    · intro hm
+      cases hm
+    · intro hs
+      exact (h hs.1).elim
 
 theorem atomSolutions_nodup (n c z x : Nat) :
     (atomSolutions n c z x).Nodup := by
   unfold atomSolutions
+  dsimp only
   split <;> simp_all [signTriples_nodup]
 
 theorem mem_rowSolutions (n c z : Nat) (t : Triple) :
@@ -153,6 +221,59 @@ theorem sqrt_of_square (x n : Nat) (heq : x*x=n) :
       omega
   · exact le_sqrt_of_square_le x n (Nat.le_of_eq heq)
 
+theorem fastSqrtAux_bounds (n fuel lo hi : Nat)
+    (hlo : lo*lo ≤ n) (hhi : n < hi*hi) (hlt : lo < hi)
+    (hwidth : hi-lo ≤ fuel+1) :
+    let r := fastSqrtAux n fuel lo hi
+    r*r ≤ n ∧ n < (r+1)*(r+1) := by
+  dsimp only
+  induction fuel generalizing lo hi with
+  | zero =>
+    have heq : hi=lo+1 := by omega
+    change lo*lo ≤ n ∧ n < (lo+1)*(lo+1)
+    exact ⟨hlo, by simpa only [heq] using hhi⟩
+  | succ fuel ih =>
+    by_cases hstop : hi ≤ lo+1
+    · have heq : hi=lo+1 := by omega
+      have hvalue : fastSqrtAux n (fuel+1) lo hi=lo := by
+        rw [fastSqrtAux, ite_eq_left hstop]
+      rw [hvalue]
+      exact ⟨hlo, by simpa only [heq] using hhi⟩
+    · let mid := (lo+hi)/2
+      have hmidlo : lo < mid := by dsimp only [mid]; omega
+      have hmidhi : mid < hi := by dsimp only [mid]; omega
+      by_cases hmid : mid*mid ≤ n
+      · have hvalue : fastSqrtAux n (fuel+1) lo hi=fastSqrtAux n fuel mid hi := by
+          rw [fastSqrtAux, ite_eq_right hstop]
+          dsimp only
+          rw [ite_eq_left hmid]
+        rw [hvalue]
+        exact ih mid hi hmid hhi hmidhi (by omega)
+      · have hvalue : fastSqrtAux n (fuel+1) lo hi=fastSqrtAux n fuel lo mid := by
+          rw [fastSqrtAux, ite_eq_right hstop]
+          dsimp only
+          rw [ite_eq_right hmid]
+        rw [hvalue]
+        exact ih lo mid hlo (by omega) hmidlo (by omega)
+
+/-- The fast implementation is equal to the standard floor square root for
+every natural number, including zero; no bound or computational assumption. -/
+theorem fastSqrt_eq_sqrt (n : Nat) : fastSqrt n=Nat.sqrt n := by
+  have hhi : n < (n+1)*(n+1) := by
+    have hmul := Nat.mul_le_mul_left (n+1) (show 1 ≤ n+1 by omega)
+    simp only [Nat.mul_one] at hmul
+    omega
+  have h := fastSqrtAux_bounds n (n+1) 0 (n+1) (by omega) hhi (by omega) (by omega)
+  change fastSqrt n*fastSqrt n ≤ n ∧ n < (fastSqrt n+1)*(fastSqrt n+1) at h
+  apply Nat.le_antisymm
+  · exact le_sqrt_of_square_le (fastSqrt n) n h.1
+  · by_cases hle : Nat.sqrt n ≤ fastSqrt n
+    · exact hle
+    · have hge : fastSqrt n+1 ≤ Nat.sqrt n := by omega
+      have hmul := Nat.mul_le_mul hge hge
+      have hsqrt := Nat.sqrt_le n
+      omega
+
 theorem natural_solution_bounds (n c x y z : Nat) (positive : 0 < c)
     (heq : NatEquation n c x y z) :
     x < Nat.sqrt (n/2)+1 ∧ z < Nat.sqrt (n/c)+1 ∧ rootY n c z x=y := by
@@ -167,7 +288,14 @@ theorem natural_solution_bounds (n c x y z : Nat) (positive : 0 < c)
   have hx := le_sqrt_of_square_le x (n/2) hxdiv
   have hz := le_sqrt_of_square_le z (n/c) hzdiv
   have hy : y*y=n-(2*x*x+c*z*z) := by omega
-  exact ⟨by omega, by omega, sqrt_of_square y _ hy⟩
+  refine ⟨by omega, by omega, ?_⟩
+  have hres : possibleSquare (n-(2*x*x+c*z*z))=true := by
+    rw [← hy]
+    exact possibleSquare_square y
+  change (if possibleSquare (n-(2*x*x+c*z*z)) then
+    Nat.sqrt (n-(2*x*x+c*z*z)) else 0)=y
+  rw [hres]
+  exact sqrt_of_square y _ hy
 
 theorem integer_equation_iff (n c : Nat) (t : Triple) :
     IntEquation n c t ↔ NatEquation n c t.1.natAbs t.2.1.natAbs t.2.2.natAbs := by
@@ -178,6 +306,7 @@ theorem integer_equation_iff (n c : Nat) (t : Triple) :
       ((2*x.natAbs*x.natAbs+y.natAbs*y.natAbs+c*z.natAbs*z.natAbs : Nat) : Int) =
       2*x*x+y*y+(c : Int)*z*z := by
     simp only [Int.natCast_add, Int.natCast_mul, Int.mul_assoc, Int.natAbs_mul_self']
+    rfl
   rw [← hcast]
   exact Int.ofNat_inj
 
@@ -204,9 +333,12 @@ theorem mem_solutionList_iff (n c : Nat) (positive : 0 < c) (t : Triple) :
 integer solution is counted once and every other triple is counted zero times. -/
 theorem solutionList_multiplicity (n c : Nat) (positive : 0 < c) (t : Triple) :
     (solutionList n c).count t = if IntEquation n c t then 1 else 0 := by
-  rw [(solutionList_nodup n c).count, mem_solutionList_iff n c positive t]
+  rw [(solutionList_nodup n c).count]
+  simp only [mem_solutionList_iff n c positive t]
 
 #print axioms solutionList_nodup
+#print axioms fastSqrt_eq_sqrt
+#print axioms possibleSquare_square
 #print axioms mem_solutionList_iff
 #print axioms solutionList_multiplicity
 

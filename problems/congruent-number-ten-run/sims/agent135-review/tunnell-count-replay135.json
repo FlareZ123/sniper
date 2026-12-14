@@ -1,0 +1,214 @@
+{
+  "schema": "sniper-agent135-complete-signed-count-v1",
+  "status": "PASS",
+  "reviewer": "Agent135",
+  "run_id": 49328358889,
+  "job_id": 151790338885,
+  "revision": "07042adbc318a7d59930828c3e9f4d7ecf6e4eaf",
+  "scope": "Exactly 4204 signed integer triples solve 2*x*x+y*y+32*z*z=2195801. Universal unbounded membership, no duplicates, and multiplicity prove the source correspondence. The other three numerical boundary counts and the combined boundary module have not completed kernel replay.",
+  "lean_version": "4.36.0-rc2",
+  "request": {
+    "revision": "07042adbc318a7d59930828c3e9f4d7ecf6e4eaf",
+    "modules": [
+      {
+        "source": "problems/congruent-number-ten-run/sims/CongruentTunnellDefinitions135.lean",
+        "blob": "027b9097439cba5803006f880e3e17a64ce3803c"
+      },
+      {
+        "source": "problems/congruent-number-ten-run/sims/CongruentTunnell2195801B135.lean",
+        "blob": "40ee849f8e68e4e2e2941d162278aa946b782d7d"
+      }
+    ],
+    "declarations": [
+      "CongruentTunnell135.solutionList_nodup",
+      "CongruentTunnell135.mem_solutionList_iff",
+      "CongruentTunnell135.solutionList_multiplicity",
+      "CongruentTunnell135.possibleSquare_square",
+      "CongruentTunnell135.fastSqrt_eq_sqrt",
+      "CongruentTunnell135.count2195801_32"
+    ],
+    "declaration_modules": {
+      "CongruentTunnell135.solutionList_nodup": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.mem_solutionList_iff": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.solutionList_multiplicity": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.possibleSquare_square": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.fastSqrt_eq_sqrt": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.count2195801_32": "CongruentTunnell2195801B135"
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_statements": {
+      "CongruentTunnell135.solutionList_nodup": "∀ (n c : Nat), (CongruentTunnell135.solutionList n c).Nodup",
+      "CongruentTunnell135.mem_solutionList_iff": "∀ (n c : Nat) (positive : 0 < c) (t : Int × Int × Int), t ∈ CongruentTunnell135.solutionList n c ↔ 2*t.1*t.1+t.2.1*t.2.1+(c : Int)*t.2.2*t.2.2=(n : Int)",
+      "CongruentTunnell135.solutionList_multiplicity": "∀ (n c : Nat) (positive : 0 < c) (t : Int × Int × Int), (CongruentTunnell135.solutionList n c).count t = if 2*t.1*t.1+t.2.1*t.2.1+(c : Int)*t.2.2*t.2.2=(n : Int) then 1 else 0",
+      "CongruentTunnell135.possibleSquare_square": "∀ y : Nat, CongruentTunnell135.possibleSquare (y*y) = true",
+      "CongruentTunnell135.fastSqrt_eq_sqrt": "∀ n : Nat, CongruentTunnell135.fastSqrt n = Nat.sqrt n",
+      "CongruentTunnell135.count2195801_32": "(CongruentTunnell135.solutionList 2195801 32).length=4204"
+    }
+  },
+  "manifest": {
+    "status": "statements-match-within-allowlist",
+    "modules": [
+      {
+        "module": "CongruentTunnellDefinitions135",
+        "compile": {
+          "log": "CongruentTunnellDefinitions135.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.868,
+          "log_sha256": "06deed1185e45a2d653962d552c3d95607d378bd36564ed5ae20f762e44aee1f"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "CongruentTunnellDefinitions135.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "CongruentTunnellDefinitions135"
+          ],
+          "exit_code": 0,
+          "seconds": 0.666,
+          "log_sha256": "dc1613e0a07dbc1b5ecbe05047caa870ea4cc3daa1af0bf02687d5b92d09bb7c"
+        }
+      },
+      {
+        "module": "CongruentTunnell2195801B135",
+        "compile": {
+          "log": "CongruentTunnell2195801B135.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 83.069,
+          "log_sha256": "c1a6ac55e9067dab0c4ea54e132e699db540e6f991febc72fbaabec8f9ce9480"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "CongruentTunnell2195801B135.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "CongruentTunnell2195801B135"
+          ],
+          "exit_code": 0,
+          "seconds": 78.112,
+          "log_sha256": "2db8ac579ce3ef977ba3f62166d9c680ae6984779b26e20cb2f638d443ff4db2"
+        }
+      }
+    ],
+    "results": [
+      {
+        "declaration": "CongruentTunnell135.solutionList_nodup",
+        "type_diagnostic": "CongruentTunnell135.solutionList_nodup : ∀ (n c : Nat), (CongruentTunnell135.solutionList n c).Nodup",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.mem_solutionList_iff",
+        "type_diagnostic": "CongruentTunnell135.mem_solutionList_iff : ∀ (n c : Nat),\n  0 < c →\n    ∀ (t : CongruentTunnell135.Triple), t ∈ CongruentTunnell135.solutionList n c ↔ CongruentTunnell135.IntEquation n c t",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.solutionList_multiplicity",
+        "type_diagnostic": "CongruentTunnell135.solutionList_multiplicity : ∀ (n c : Nat),\n  0 < c →\n    ∀ (t : CongruentTunnell135.Triple),\n      List.count t (CongruentTunnell135.solutionList n c) = if CongruentTunnell135.IntEquation n c t then 1 else 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.possibleSquare_square",
+        "type_diagnostic": "CongruentTunnell135.possibleSquare_square : ∀ (y : Nat), CongruentTunnell135.possibleSquare (y * y) = true",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.fastSqrt_eq_sqrt",
+        "type_diagnostic": "CongruentTunnell135.fastSqrt_eq_sqrt : ∀ (n : Nat), CongruentTunnell135.fastSqrt n = n.sqrt",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.count2195801_32",
+        "type_diagnostic": "CongruentTunnell135.count2195801_32 : (CongruentTunnell135.solutionList 2195801 32).length = 4204",
+        "axioms": [
+          "propext"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "declaration_modules": {
+      "CongruentTunnell135.solutionList_nodup": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.mem_solutionList_iff": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.solutionList_multiplicity": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.possibleSquare_square": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.fastSqrt_eq_sqrt": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.count2195801_32": "CongruentTunnell2195801B135"
+    },
+    "statement_scope": "all",
+    "statement_declarations": [
+      "CongruentTunnell135.solutionList_nodup",
+      "CongruentTunnell135.mem_solutionList_iff",
+      "CongruentTunnell135.solutionList_multiplicity",
+      "CongruentTunnell135.possibleSquare_square",
+      "CongruentTunnell135.fastSqrt_eq_sqrt",
+      "CongruentTunnell135.count2195801_32"
+    ],
+    "named_only_declarations": [],
+    "matched_declarations": [
+      "CongruentTunnell135.solutionList_nodup",
+      "CongruentTunnell135.mem_solutionList_iff",
+      "CongruentTunnell135.solutionList_multiplicity",
+      "CongruentTunnell135.possibleSquare_square",
+      "CongruentTunnell135.fastSqrt_eq_sqrt",
+      "CongruentTunnell135.count2195801_32"
+    ],
+    "audit": {
+      "log": "audit.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "log_sha256": "fd5ccba0eb0062cf3ed8d01a5bbba0cc6ec461d7032fad306cabdd5309075928"
+    },
+    "statement_check": {
+      "log": "statement-check.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.966,
+      "log_sha256": "21511b3b84beb60aef352ff48e2f462dadeccfe4a8982011b1e6cde4af316705"
+    },
+    "error": null
+  },
+  "artifact": {
+    "id": 16776396765,
+    "sha256_reported_by_actions": "c44c6183ce2c418ded11af3431ee1e4d164edeb58eefa660158ccfba18ea8d0d"
+  },
+  "prior_full_attempt": {
+    "run_id": 49327211590,
+    "status": "failed",
+    "reason": "The smallest case's 262 rows compiled, but the final change tactic did not unfold its bound. Replaced with an explicit kernel-checked bound and generic transport; failed batch is not counted as a complete-count pass."
+  }
+}

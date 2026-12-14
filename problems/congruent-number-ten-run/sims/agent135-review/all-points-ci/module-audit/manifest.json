@@ -1,0 +1,203 @@
+{
+  "schema": "sniper-lean-module-audit-v1",
+  "revision": "1b5c402011a77bdc70bcc362ca7fd11295349cf3",
+  "request_sha256": "05119833a9e93a1f3f9443e92179dd6a261c605580e9310ad0e6b469fcc732b2",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "target_module": "CongruentAllPoints135",
+  "declarations": [
+    "CongruentAllPoints135.explicitParts_length",
+    "CongruentAllPoints135.explicitParts_nodup",
+    "CongruentAllPoints135.explicitParts_congruent"
+  ],
+  "declaration_modules": {
+    "CongruentAllPoints135.explicitParts_length": "CongruentAllPoints135",
+    "CongruentAllPoints135.explicitParts_nodup": "CongruentAllPoints135",
+    "CongruentAllPoints135.explicitParts_congruent": "CongruentAllPoints135"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "source": "problems/congruent-number-ten-run/sims/CongruentTriangles135.lean",
+      "blob": "b536ba71ddd8ed2a4d57562412753cabdb0f49e8",
+      "module": "CongruentTriangles135",
+      "source_sha256": "29bffb16bbef0d359184226d28b4057f45c47808d18db41e8d7c0b0ee7ab07be",
+      "compile": {
+        "log": "CongruentTriangles135.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.816,
+        "log_sha256": "f16283f547b41d9d0a9e08edc789c6d59a9717d0c9e85880fcdd7ec6eca29e0d"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "CongruentTriangles135.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "CongruentTriangles135"
+        ],
+        "exit_code": 0,
+        "seconds": 0.866,
+        "log_sha256": "34536567aa1464a012042a3db250ad8ae5b1a2b3307bb653717d8e263f411031"
+      },
+      "olean_parts_sha256": {
+        "CongruentTriangles135.olean": "19bcc6e04fd74fd86603392fc46dc821de173ff63edc1db10bd2867e918c8fb6"
+      }
+    },
+    {
+      "source": "problems/congruent-number-ten-run/sims/CongruentAllPoints135.lean",
+      "blob": "862754fd8402d04d97c59c4a93b050ba4b6ea222",
+      "module": "CongruentAllPoints135",
+      "source_sha256": "d72ec9cdc22a207d1c1e03d6b022be3976a4fbdbe02c4cccfc7492e8d88d1813",
+      "compile": {
+        "log": "CongruentAllPoints135.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.866,
+        "log_sha256": "9f5974f94deff33236255e858831401b5ea40a1e0a0118f14ba0410367d6e5b0"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "CongruentAllPoints135.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "CongruentAllPoints135"
+        ],
+        "exit_code": 0,
+        "seconds": 0.766,
+        "log_sha256": "6ea0b85c839a753b432e90120edeb1ccfd38b0979cba83e1390e1b98a02641b0"
+      },
+      "olean_parts_sha256": {
+        "CongruentAllPoints135.olean": "272b7d177d3c734bf9bb5faa703ae9e1511054489ef33ac44f9710ff32465a49"
+      }
+    }
+  ],
+  "generated_sources": {
+    "SniperBundleAudit.lean": "4258ff18bc9393be3189352980d4f066919ac19ef21c6bfa7ae73a9c50645efb",
+    "SniperStatementCheck.lean": "2c53b359874ba50ec4a54f5d493973ecac61bd9e357b22738ea5b527fcacc91b"
+  },
+  "status": "statements-match-within-allowlist",
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.816,
+    "log_sha256": "6b3913b20a4af4b2e246d7c52013bba17b00b16c40bd34f3538b1041d6b2f97e"
+  },
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.066,
+    "log_sha256": "514af43d1fbdbf8ea8a9479eae7bd68caf8ec2cd54a1131b8d7d08250d550a85"
+  },
+  "results": [
+    {
+      "declaration": "CongruentAllPoints135.explicitParts_length",
+      "type_diagnostic": "CongruentAllPoints135.explicitParts_length : CongruentAllPoints135.explicitParts.length = 51",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CongruentAllPoints135.explicitParts_nodup",
+      "type_diagnostic": "CongruentAllPoints135.explicitParts_nodup : CongruentAllPoints135.explicitParts.Nodup",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CongruentAllPoints135.explicitParts_congruent",
+      "type_diagnostic": "CongruentAllPoints135.explicitParts_congruent : ∀ (D : Nat),\n  D ∈ CongruentAllPoints135.explicitParts → CongruentRun135.Congruent D",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "statement_scope": "all",
+  "statement_declarations": [
+    "CongruentAllPoints135.explicitParts_length",
+    "CongruentAllPoints135.explicitParts_nodup",
+    "CongruentAllPoints135.explicitParts_congruent"
+  ],
+  "named_only_declarations": [],
+  "statement_dependencies": {
+    "CongruentAllPoints135.explicitParts_length": {
+      "source": {
+        "direct": [
+          "CongruentAllPoints135.explicitParts"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CongruentAllPoints135.explicitParts": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CongruentAllPoints135.explicitParts_nodup": {
+      "source": {
+        "direct": [
+          "CongruentAllPoints135.explicitParts"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CongruentAllPoints135.explicitParts": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CongruentAllPoints135.explicitParts_congruent": {
+      "source": {
+        "direct": [
+          "CongruentAllPoints135.explicitParts",
+          "CongruentRun135.Congruent"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CongruentAllPoints135.explicitParts": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "CongruentRun135.Congruent": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    }
+  },
+  "matched_declarations": [
+    "CongruentAllPoints135.explicitParts_length",
+    "CongruentAllPoints135.explicitParts_nodup",
+    "CongruentAllPoints135.explicitParts_congruent"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "sniper-agent135-signed-solution-correspondence-v1",
+  "status": "PASS",
+  "run_id": 49324575623,
+  "job_id": 151776826005,
+  "revision": "b3cf1e801d6e4ac184078d4ad7bdc32e8098bf63",
+  "scope": "Universal unbounded signed-triple completeness, no duplicates, multiplicity 1/0; actual first eight rows of n=2195801,c=32. Does not assert any complete boundary count.",
+  "request": {
+    "revision": "b3cf1e801d6e4ac184078d4ad7bdc32e8098bf63",
+    "modules": [
+      {
+        "source": "problems/congruent-number-ten-run/sims/CongruentTunnellDefinitions135.lean",
+        "blob": "1dfef71ec2db22defcf6c0ae2477fc170eabc039"
+      },
+      {
+        "source": "problems/congruent-number-ten-run/sims/CongruentTunnellProbe135.lean",
+        "blob": "e050f54fd72ea37c00036553a52088c28859c43f"
+      }
+    ],
+    "declarations": [
+      "CongruentTunnell135.solutionList_nodup",
+      "CongruentTunnell135.mem_solutionList_iff",
+      "CongruentTunnell135.solutionList_multiplicity",
+      "TunnellProbe135.row0",
+      "TunnellProbe135.prefix8"
+    ],
+    "declaration_modules": {
+      "CongruentTunnell135.solutionList_nodup": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.mem_solutionList_iff": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.solutionList_multiplicity": "CongruentTunnellDefinitions135",
+      "TunnellProbe135.row0": "CongruentTunnellProbe135",
+      "TunnellProbe135.prefix8": "CongruentTunnellProbe135"
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_statements": {
+      "CongruentTunnell135.solutionList_nodup": "∀ (n c : Nat), (CongruentTunnell135.solutionList n c).Nodup",
+      "CongruentTunnell135.mem_solutionList_iff": "∀ (n c : Nat) (positive : 0 < c) (t : Int × Int × Int), t ∈ CongruentTunnell135.solutionList n c ↔ 2*t.1*t.1+t.2.1*t.2.1+(c : Int)*t.2.2*t.2.2=(n : Int)",
+      "CongruentTunnell135.solutionList_multiplicity": "∀ (n c : Nat) (positive : 0 < c) (t : Int × Int × Int), (CongruentTunnell135.solutionList n c).count t = if 2*t.1*t.1+t.2.1*t.2.1+(c : Int)*t.2.2*t.2.2=(n : Int) then 1 else 0",
+      "TunnellProbe135.row0": "(CongruentTunnell135.rowSolutions 2195801 32 0).length=4",
+      "TunnellProbe135.prefix8": "(CongruentTunnell135.solutionPrefix 2195801 32 8).length=124"
+    }
+  },
+  "manifest": {
+    "status": "statements-match-within-allowlist",
+    "modules": [
+      {
+        "module": "CongruentTunnellDefinitions135",
+        "compile": {
+          "log": "CongruentTunnellDefinitions135.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.715,
+          "log_sha256": "36ad1ff6b757927b7dcd5244c036bcac40bfc28a738feeee2e611a7e25afab23"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "CongruentTunnellDefinitions135.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "CongruentTunnellDefinitions135"
+          ],
+          "exit_code": 0,
+          "seconds": 0.565,
+          "log_sha256": "dc1613e0a07dbc1b5ecbe05047caa870ea4cc3daa1af0bf02687d5b92d09bb7c"
+        }
+      },
+      {
+        "module": "CongruentTunnellProbe135",
+        "compile": {
+          "log": "CongruentTunnellProbe135.compile.log",
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 4.575,
+          "log_sha256": "d65144394daf1d121e96e8dad7d69bc4eae9019206b06f1b41af605634c4edea"
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "log": "CongruentTunnellProbe135.kernel.log",
+          "scope": "module-with-trusted-imports",
+          "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+          "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "arguments": [
+            "--verbose",
+            "CongruentTunnellProbe135"
+          ],
+          "exit_code": 0,
+          "seconds": 4.675,
+          "log_sha256": "85d332d9c71194c39aa0b176fe4dffd998acfdbddee2de6c04cb6b5d7f664f7e"
+        }
+      }
+    ],
+    "results": [
+      {
+        "declaration": "CongruentTunnell135.solutionList_nodup",
+        "type_diagnostic": "CongruentTunnell135.solutionList_nodup : ∀ (n c : Nat), (CongruentTunnell135.solutionList n c).Nodup",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.mem_solutionList_iff",
+        "type_diagnostic": "CongruentTunnell135.mem_solutionList_iff : ∀ (n c : Nat),\n  0 < c →\n    ∀ (t : CongruentTunnell135.Triple), t ∈ CongruentTunnell135.solutionList n c ↔ CongruentTunnell135.IntEquation n c t",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "CongruentTunnell135.solutionList_multiplicity",
+        "type_diagnostic": "CongruentTunnell135.solutionList_multiplicity : ∀ (n c : Nat),\n  0 < c →\n    ∀ (t : CongruentTunnell135.Triple),\n      List.count t (CongruentTunnell135.solutionList n c) = if CongruentTunnell135.IntEquation n c t then 1 else 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "TunnellProbe135.row0",
+        "type_diagnostic": "TunnellProbe135.row0 : (CongruentTunnell135.rowSolutions 2195801 32 0).length = 4",
+        "axioms": [],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "TunnellProbe135.prefix8",
+        "type_diagnostic": "TunnellProbe135.prefix8 : (CongruentTunnell135.solutionPrefix 2195801 32 8).length = 124",
+        "axioms": [
+          "propext"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "declaration_modules": {
+      "CongruentTunnell135.solutionList_nodup": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.mem_solutionList_iff": "CongruentTunnellDefinitions135",
+      "CongruentTunnell135.solutionList_multiplicity": "CongruentTunnellDefinitions135",
+      "TunnellProbe135.row0": "CongruentTunnellProbe135",
+      "TunnellProbe135.prefix8": "CongruentTunnellProbe135"
+    },
+    "statement_scope": "all",
+    "statement_declarations": [
+      "CongruentTunnell135.solutionList_nodup",
+      "CongruentTunnell135.mem_solutionList_iff",
+      "CongruentTunnell135.solutionList_multiplicity",
+      "TunnellProbe135.row0",
+      "TunnellProbe135.prefix8"
+    ],
+    "named_only_declarations": [],
+    "matched_declarations": [
+      "CongruentTunnell135.solutionList_nodup",
+      "CongruentTunnell135.mem_solutionList_iff",
+      "CongruentTunnell135.solutionList_multiplicity",
+      "TunnellProbe135.row0",
+      "TunnellProbe135.prefix8"
+    ],
+    "audit": {
+      "log": "audit.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "log_sha256": "c6ee36c906bd753608ecb4be2c08e0f52fcb8c557f306c5a1038dc2adec07b8d"
+    },
+    "statement_check": {
+      "log": "statement-check.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.866,
+      "log_sha256": "32fe50b320aafac45117fa4552dd2119ee83370da5264e9145090b2835f77935"
+    },
+    "error": null
+  }
+}

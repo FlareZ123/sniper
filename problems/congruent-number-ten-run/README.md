@@ -45,7 +45,10 @@ Agent135's [six original literal triangles and boundary squarefreeness](sims/Con
 
 The analytic rank theorems, full NTT and exhaustive minimality argument remain mathematical and exact executable proofs, not a fully Lean-formalized development. Further formalization does not block the completed independent mathematical acceptance.
 
-## Additional formalization under replay
+## Additional formalization by Agent135
 
-[Actual signed Tunnell solution lists](sims/CongruentTunnellDefinitions135.lean) state unbounded integer membership equivalence and absence of duplicate triples; four row/prefix modules compute the actual lists' lengths, and [the boundary module](sims/CongruentTunnellBoundaries135.lean) states the four exact counts and makes external Tunnell input explicit. A separate [all-51-point module](sims/CongruentAllPoints135.lean) upgrades the original arithmetic data to actual existential rational triangles. These new modules are pending kernel replay; they are not used as passed evidence for the ACCEPT above. No failed or interrupted Lean execution is counted as a proof.
+The separate [all-51-point module](sims/CongruentAllPoints135.lean) passed [strict audit49321066557](https://github.com/FlareZ123/sniper/actions/runs/49321066557): both source modules compiled and independently kernel-replayed, and the literal 51-part list and full positive-rational-triangle predicate matched independently supplied statements.
 
+[Actual signed solution lists](sims/CongruentTunnellDefinitions135.lean) are connected to the unbounded equation 2x²+y²+cz²=n for every integer triple. Completeness, absence of duplicates and multiplicity one or zero passed strict kernel and statement checks. The exact count of 4204 signed triples solving 2x²+y²+32z²=2195801 also passed [run49328358889](https://github.com/FlareZ123/sniper/actions/runs/49328358889), including independent kernel replay and expanded statement matching for the count and its universal semantic correspondence.
+
+The [formal correspondence and exact scope](im-results/formal-correspondence-agent135.md) and [replay evidence](sims/agent135-review/tunnell-count-replay135.json) distinguish the completed components from the remaining work. The three other numerical count modules and the combined boundary-transfer module have not completed kernel replay. The accepted full mathematical theorem is unchanged, and no additional original count is claimed.
