@@ -54,3 +54,19 @@ This is not yet a promoted theorem. An independent reviewer must check:
 4. The \(2+R\) bound for bare special charges is applied in the same large-Y case and the rank-paid incidences are not already included in A36's existing \(r+(s_J-1)_+\) term.
 
 If any of these fails, do not use Q<=28 or seed<=1898. The earlier unconditional arithmetic consequence \(P+Z+L\le E\) remains separate and conditional only on the two-port criterion and A49's connectorwise high-port bound.
+
+## Refinement by the number of special-bearing positive connectors
+
+Let \(p_s=|\{J:s_J\ge1\}|\). For \(p_s\ge1\), the same argument gives the sharper
+\[
+S_{\rm eff}\le2+R+(P-p_s)\le8-p_s,
+\]
+and hence
+\[
+Q\le29-p_s,\qquad n_{\rm seed}\le1944-46p_s.
+\]
+If \(p_s=0\), then \(S_{\rm exp}=0\) (all zero pieces are clean and there are no special charges on positive pieces), so the bounds improve to
+\[
+Q\le21,\qquad n_{\rm seed}\le1464.
+\]
+The case \(p_s=1\) is the worst of these refined cases and gives the headline \(Q\le28,n_{\rm seed}\le1898\). The extra arithmetic cases are kernel-checked in E3UnitChargeBound31.lean.
