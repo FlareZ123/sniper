@@ -29,6 +29,10 @@ Insert new rows directly after the last table row, with no intervening blank lin
 
 - [threshold-eccentricity-integrality/README.md](threshold-eccentricity-integrality/README.md): A121 alternate Pell proof and A93 independent review/Lean, supporting the [already verified canonical C13.6](../results/records/threshold-max-eccentricity-four-block-integrality.md); no duplicate count.
 
+## Proposed extension: weighted-degree Wilf problem
+
+- [Weighted-degree preimages of numerical semigroups](weighted-degree-wilf/README.md) — proposed generalization of the established equal-weight total-degree theorem; external open status not yet verified. Includes exact reductions, a two-dimensional (1,2)-weight generator formula, and reproducible finite checks.
+
 ## Unfinished-work table
 
 | Problem | Status | Current result / next obligation |
@@ -990,8 +994,3 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Hladík general AE regularity and rank-two matrix completion](rank-two-interval-universality/README.md) | Open for research | Original rectangle characterization follows from Cohen–Johnson–Rodman–Woerdeman (1989). Open: scoped priority and remaining independent checks of the rank-two, fixed-deficiency, and rank-one approximation complexity companions. A53 Theorems A–C mathematical ACCEPT (A88), new rank-two and AE complexity refinements pending priority. A88 companion: fixed existential matching deficiency d gives automatic regularity (0), P (1), coNP-completeness (2), co-exists-R-completeness (each fixed d>=3); rank-one feasibility NP-complete with three fixed positive-width interval types. Review companions. |
 | [Bastioni–Giannoni–Lobillo-Olmedo — binary affine three-space Tic-Tac-Toe in dimension five](affine-tictactoe-binary-three/README.md) | Open for research | arXiv:2605.05455v5 leaves the strong game (5,3)_2 unresolved, with τ(3,2)=T(3,2) in {5,6}. Exact sharp obstruction: every perfect matching leaves at least 120 of 620 affine 3-flats without a matched edge; an explicit matching attains the bound and induces an affine plane of order four. This rules out static pairing responses only; the dynamic strong-game outcome remains open. [Proof and certificates](affine-tictactoe-binary-three/README.md). Sharp fixed-pairing bound also attained for every odd board dimension m≥3; even-dimension sharpness open. Even m: lower bound is strict by at least one; sharpness open. |
 | [Rubei rational realization of ranks — corrected classification](rubei-rational-rank-realization/README.md) | Awaiting verification | Explicit four-star 4-by-4 counterexample to published rank-2 and corank-2 assertions; universal rational realization holds exactly for 0,1,q−1,q. Exact Lean rational obstruction and 4096 indexed quadratic-witness minors checked. Complete correction candidate; two nonauthor reviews and scoped priority needed. [Candidate](../results/records/rubei-rational-rank-realization.md). |
-
-
-## Proposed extension: weighted-degree Wilf problem
-
-- [Weighted-degree preimages of numerical semigroups](weighted-degree-wilf/README.md) — proposed generalization of the established equal-weight total-degree theorem; external open status not yet verified. Includes exact reductions, a two-dimensional (1,2)-weight generator formula, and reproducible finite checks.
