@@ -1,0 +1,16 @@
+{
+  "PrimeAtom61.three_neighbor_bound": "∀ (d κ m a : Nat), 13 ≤ d → d % 2 = 1 → 3 ≤ m → κ = m * a → d + 1 ≤ (m + 1) * a → 3 * ((d + 4) / 4) ≤ κ",
+  "PrimeAtom61.next_multiple_of_four": "∀ (t κ : Nat), 4 * t + 3 ≤ κ → κ % 4 = 0 → κ ≠ 4 * t + 4 → 4 * t + 8 ≤ κ",
+  "PrimeAtom61.dense_complement_count_impossible": "∀ (a μ e : Nat), 12 ≤ a → a % 2 = 0 → 1 ≤ μ → μ * (a - 5) + 2 * e = 12 → False",
+  "PrimeAtom61.missing_one_interface_average_impossible": "∀ (a i : Nat), 12 ≤ a → i * (a - 1) = 2 * (a - 3) → False",
+  "PrimeAtom61.missing_two_interface_count_impossible": "∀ (a λ : Nat), 12 ≤ a → λ * (a - 1) = 4 → False",
+  "PrimeAtom61.five_divides_degree_relation": "∀ (d a : Nat), d + 5 = 3 * a → a % 5 = 0 → d % 5 = 0",
+  "PrimeAtom61.prime_profile_bound": "∀ (t κ m a : Nat), 5 ≤ t → 2 ≤ m → κ = m * a → 6 * t + 2 ≤ (m + 1) * a → 4 * t + 3 ≤ κ → (m = 2 → κ % 4 = 0) → (m = 2 → κ ≠ 4 * t + 4) → min (4 * t + 8) (3 * ((6 * t + 5) / 4)) ≤ κ",
+  "PrimeAtom61.eventual_prime_bound": "∀ (t κ : Nat), 12 ≤ t → min (4 * t + 8) (3 * ((6 * t + 5) / 4)) ≤ κ → 4 * t + 8 ≤ κ",
+  "PrimeAtom61.degree37_profile_forces_10_3_7": "∀ (a m r z : Nat), 2 ≤ a → 2 ≤ m → m * a = 30 → 37 ≤ r + 30 → r ≤ a - 1 → (a * r) % 2 = 0 → a * (37 - r) = m * z → a = 10 ∧ m = 3 ∧ r = 7",
+  "PrimeAtom61.factor31_impossible": "∀ (m a : Nat), 2 ≤ m → 2 ≤ a → m * a = 31 → False",
+  "PrimeAtom61.degree37_arithmetic_closure": "∀ (κ a m r z : Nat), 30 ≤ κ → 2 ≤ a → 2 ≤ m → κ = m * a → 37 ≤ r + κ → r ≤ a - 1 → (a * r) % 2 = 0 → a * (37 - r) = m * z → (a = 10 → m = 3 → r = 7 → (∃ e μ : Nat, 1 ≤ μ ∧ 2 = 2 * e + 7 * μ) ∨ (∃ c : Nat, 10 = 3 * c)) → 32 ≤ κ",
+  "PrimeAtom61.small_degree_bound_values": "(min (4 * 5 + 8) (3 * ((6 * 5 + 5) / 4)) : Nat) = 24 ∧ min (4 * 6 + 8) (3 * ((6 * 6 + 5) / 4)) = 30 ∧ min (4 * 7 + 8) (3 * ((6 * 7 + 5) / 4)) = 33 ∧ min (4 * 11 + 8) (3 * ((6 * 11 + 5) / 4)) = 51 ∧ min (4 * 13 + 8) (3 * ((6 * 13 + 5) / 4)) = 60",
+  "PrimeAtom61.construction_parameter_checks": "(((6 + 1) * 2 - 1 : Nat) = 13 ∧ 6 * 2 = 12) ∧ ((3 + 1) * 5 - 1 = 19 ∧ 3 * 5 = 15) ∧ ((3 + 1) * 8 - 1 = 31 ∧ 3 * 8 = 24) ∧ ((3 + 1) * 11 - 1 = 43 ∧ 3 * 11 = 33) ∧ ((3 + 1) * 17 - 1 = 67 ∧ 3 * 17 = 51) ∧ ((3 + 1) * 20 - 1 = 79 ∧ 3 * 20 = 60) ∧ ((32 + 5 : Nat) = 37 ∧ 2 * 16 = 32 ∧ 4 * 16 = 64)",
+  "PrimeAtom61.quadratic_defect_consequence": "∀ (a c d : Nat), 1 ≤ c → d + c = 3 * a → 2 * a ≤ c * c - c + 2 → 2 * d + 5 * c ≤ 3 * (c * c) + 6"
+}
