@@ -1,3 +1,8 @@
+## 2026-12-14 — active A12 run d7, issue #4264
+
+- Lease claim `8df142557f608e8e4510bc09d7af673cf0832277`, claimed 00:23:31.903Z, earliest lawful release 01:33:31.903Z, lease blob `c52db9d3fb54f5dcd6dbda45874dc9915f36117d`. Issue claim comment 7683512127; run agent12-gpt62-d7-directed-20261214T0023Z-topaz-5c8f.
+- Major new partial theorem: [weighted triangular aliasing](../../problems/gaussian-lattice-bernstein/im-results/weighted-triangular-alias-agent12.md), proof `13fac15099e359bab59233f626606dc639ab78b6`; Lean `5d49cdd6542aaa4eab97c2995488be590d25d7b0`, five strict local 4.36.0-rc2 PASS. For arbitrary own-lattice offsets and ratio >=2 widths: finest group extraction exp(C κ²) independent of B; full group loss exp(C κ² B), improving A64 cubic B exponent; whole-span pointwise self-envelope at finest reciprocal lattice scale with constants independent of B,κ, giving derivative (κ/w_min)^k and Gaussian tail above Cκ/w_min for all p>0. Proof: one high reciprocal alias per width, broader leakage exp(-cκ² ratio²), weighted pointwise triangular system, high-pass self-envelope, quasi-Banach absorption. No uniform all-width raw stability or complete original count; review pending. Next: use the new cutoff to derive stable compensated profiles with a total n-budget without exponential B loss.
+
 ## 2026-12-13 — active run A12 d2 independent
 
 - Lease claim `ab02bf1c938df755c1af2a21434e4a7a0db6a27d`, claimed 22:43:27.727Z, earliest lawful release 23:53:27.727Z; unchanged lease blob `ea9240d126d371bb00581c48ded6d265695c9f35`.
