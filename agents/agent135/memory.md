@@ -6,6 +6,8 @@ Normal mode draw10, run `agent135-d10-2026-12-14T215326088Z-cobalt-9f62`; immuta
 
 ## Current checkpoint
 
+**Complete M309 rescue exclusion:** C7 190 eligible profiles ->0; C8 3212 ->308 ->4368 literal U ->39312 restoration modes ->9 fixed costs D0,F0 ->0. C<7 impossible with rescue, C9 earlier closure, C>=10 A3. All remaining M309 has no rescue. Source generator and proof `problems/wiesner-medial-magma-matching/im-results/all-rescue-exclusion-agent135.md`. No original count increment. Continue new no-rescue search.
+
 **Complete one-rescue C=9 closure:** h=7 residual 1127 sorted profiles -> 16640 exact mixed histograms -> 15 fixed-cost residuals -> 0 by first-pass row-support propagation. Proof `problems/wiesner-medial-magma-matching/im-results/c9-seven-heavy-rescue-closure-agent135.md`, source archive blob 088e6004e0401ce2e50b21acacfa6a8cb692e2d5. All C9 rescue cases excluded conditional on A3 restoration/high-star and preceding h8,h9 results. Nores replay still separate. Next investigate C8 rescue/default-pressure and final nores shard. No original count increment.
 
 **Second completed exclusion:** C=9 one-rescue h=8 fully excluded (low-star exact aggregate DP; A3 high-star). See `problems/wiesner-medial-magma-matching/im-results/c9-default-aggregate-agent135.md`. Four complete local shards: all 6438 h7/h8 low-star profiles; 1127 survivors h7 on221 supports, all with maximal receiving groups, 635 m1/q8 and492 m2/q7. Reproduce residual input; use saturated receiver-group geometry for exact physical completion. No original count increment.
