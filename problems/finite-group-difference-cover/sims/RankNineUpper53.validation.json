@@ -1,0 +1,92 @@
+{
+  "author": "Agent53",
+  "source": "RankNineUpper53.lean",
+  "git_blob": "e755151cff78932896b9809b27e1b833cdc7a55d",
+  "sha256": "3e570c7b266381827c39e0580ad9435a5f7d94f125e66686595618c6716c11bd",
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "RankNineUpper53.lean"
+  ],
+  "exit_code": 0,
+  "pass": true,
+  "declarations": {
+    "RankNineUpper53.decode_encode": [],
+    "RankNineUpper53.encode_decode": [],
+    "RankNineUpper53.encode_xor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.coordinate_xor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.xor_comm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.xor_self": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.distinct_sizes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.low_mem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.high_mem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.separated_xor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.low_xor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.high_xor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.subspaces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.decomposition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.witness_cover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.original_model_upper_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RankNineUpper53.literal_nat_xor_upper_witness": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "log_sha256": "20b215bc31803dd9967edcea1902313b87627413660614eb8e81379db1d15240",
+  "model": "Fin 512, group operation the actual Nat.xor of bounded natural representatives, canonical inverse encodings with BitVec 9, coordinatewise Boolean XOR proved.",
+  "witness": "A=(List.finRange 16).map (fun i => i); B=(List.finRange 32).map (fun j =>16*j), embedded in Fin512.",
+  "proved": [
+    "A and B are duplicate-free lists of lengths16 and32.",
+    "Both contain zero, are closed under XOR, and have intersection {zero}.",
+    "Every x has the explicit decomposition low(x%16) XOR high(x/16)=x.",
+    "Actual existential membership mixed-difference cover b XOR a=x.",
+    "Fully expanded final theorem: exists distinct C,D:List(Fin512) with forallx existsa inC,b inD,Nat.xor b.val a.val=x.val and lengthsum48."
+  ],
+  "scope_limit": "A true upper bound of48 and literal original-model witness. Does not formalize the rank-nine lower bound or assert an end-to-end formal exact minimum."
+}

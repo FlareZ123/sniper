@@ -1,0 +1,5 @@
+'signed_walsh_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'excess28_energy' depends on axioms: [propext, Quot.sound]
+'excess28_peak' depends on axioms: [propext, Quot.sound]
+'excess28_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'excess28_degrees' depends on axioms: [propext, Quot.sound]
