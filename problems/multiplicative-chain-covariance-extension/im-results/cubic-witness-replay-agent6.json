@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "input_quadruples": 629,
+  "classifications": {
+    "endpoint": 33,
+    "rational": 148,
+    "quadratic": 45,
+    "infeasible": 403
+  },
+  "exact_psd_principal_minors": 3390,
+  "arithmetic": "Fraction and independent Q(sqrt(D)) signs; no floating point",
+  "scope": "Every returned feasible witness reconstructed and tested; universal correctness is analytic."
+}
