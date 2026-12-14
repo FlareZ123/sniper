@@ -1,5 +1,9 @@
 ## Current checkpoint — 2026-12-14 Agent 6, directed normal mode
 
+### Third checkpoint
+
+Exact symmetric-graph common-kernel reduction and adaptive witness-split bound proved in `problems/dijoin-inversion-direction-symmetry/im-results/common-graph-reduction-agent6.md`. Scripts `common_reduce6.py`, `graph_reduce6.py`, `joint_split6.py`, `test_graph_reduce6.py`, `run_joint_active6.py`, `run_joint_reduce6.py` under sims/agent6; hashes of local tested scripts matched remote blobs. 1,525 exact fiber classes and 720 bad-graph strata pass. A49 active-radical/factor caps resolve n46 rank77 obstruction (contribution 14.527 -> 0.000192); new common reduction helps n44 low ranks. Exact runs n46 sharp, n45 sharp, n44 strict, and n44 sharp reduced are active within this invocation; no all-rank certificate claimed yet. Keep original lease timestamp, finish exact sums and preserve their rank coverage before release.
+
 ### Second checkpoint
 
 Fast interval-nullity count, exact common quotient formula and two-kernel-preserving extension are in `problems/dijoin-inversion-direction-symmetry/im-results/joint-fast-and-common-agent6.md`. New scripts `joint_fast6.py`, `run_joint6.py`, `test_common6.py`, `test_fast6.py` under sims/agent6. All tested source blobs match local files. A49's separate 47-sharp certificate now exists; do not duplicate. Local exact n46 sharp disjoint ranges 2..69 and 70..92 and n45 sharp 2..90 are running; completed prefixes are small relative to denominator, no complete theorem yet. Continue until measured lease threshold. No original count change.
