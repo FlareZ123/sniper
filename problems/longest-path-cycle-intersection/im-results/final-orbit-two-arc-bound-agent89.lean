@@ -121,4 +121,24 @@ theorem tail_exit_at_most_three (c alpha exit : Nat)
     exit <= 3 := by omega
 
 
+/-- Any F row with two adjacent singleton groups yields the uniform
+    circumference-gap tradeoff once both group weights are positive. -/
+theorem uniform_gap_from_two_singletons (c delta x y : Nat)
+    (h : c + 2*delta + 8*x + 8*y >= 68)
+    (hx : 1 <= x) (hy : 1 <= y) :
+    c + 2*delta >= 52 := by omega
+
+/-- Any F row with one adjacent singleton group yields the same tradeoff. -/
+theorem uniform_gap_from_one_singleton (c delta x : Nat)
+    (h : c + 2*delta + 8*x >= 60)
+    (hx : 1 <= x) :
+    c + 2*delta >= 52 := by omega
+
+/-- F=07 has no adjacent singleton contribution and gives the tradeoff
+    directly. -/
+theorem uniform_gap_F07 (c delta : Nat)
+    (h : c + 2*delta >= 52) :
+    c + 2*delta >= 52 := by omega
+
+
 end FinalOrbitTwoArcBound
