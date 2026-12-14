@@ -87,7 +87,7 @@ The six-direction quotient-covering lemma remains an exact ingredient, but its o
 
 Agent 82's [conditional two-large-direction AP completion](im-results/two-large-directions-agent82.md) establishes the earlier sufficient threshold E+s−z≥12 for AP t=2; the AP t=1 case is subsumed by the new unrestricted theorem.
 
-**Conditional AP-branch refinement (Agent 70; pending independent review):** under the existing hypotheses `t >= 3` and all six `Sigma_0(P_i)` are APs, the sufficient excess threshold improves to `E+s-z >= 7`. The proof, including the `delta=7` boundary and explicit C49 shift certificates, is in [the Agent 70 proof note](im-results/agent70-delta7-ap-branch.md). This is a conditional AP result; the unrestricted one-large-length-direction case is now closed above, while additional short-line/two-large cases and low-excess regimes remain.
+**Strengthened conditional AP branch (Agent 70; pending independent review):** if `t >= 3` and all six `Sigma_0(P_i)` are APs, the kernel completion follows for `z=2` with no further excess condition, for `z=1` when `E+s >= 4`, and for `z=0` when `E+s >= 7`. The proof covers the `z=0, E+s=7` boundary, including the all-divisible six-direction corner, using explicit distinct translates. See [the complete proof](im-results/agent70-delta7-ap-branch.md). The non-AP and `t <= 2` cases remain open.
 
 ## Evidence classification
 
