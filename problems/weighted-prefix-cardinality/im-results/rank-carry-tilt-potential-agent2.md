@@ -128,3 +128,18 @@ The remaining problem can now be isolated cleanly: **embed these canonical per-d
 
 This normalization is algorithmic and exact, but it does not yet prove that the split budget is linear. It is a sharper formulation of the outstanding proof obligation than attempting to transfer all-bias Kraft slack directly to a prefix replacement.
 
+
+## A sharper split-budget formulation
+
+For each depth define (m_k=\operatorname{popcount}(W_k)) and (m=\sum_k m_k). Binary addition of the source ranks uses exactly
+[
+  r=|C|-m
+]
+upward carries in total, since every carry reduces the number of summands by one and the final number of summands at depth (k) is (m_k). Thus (m\le |C|), and (r) is the exact amount of source-profile redundancy removed by canonicalization.
+
+The remaining output-size question can be stated as an amortized budget problem. Starting from the (m) canonical leaves, how many additional leaves must be introduced to fit them into one prefix tree? A particularly attractive (but unproved) target is
+[
+  |P|\le 2m+r=|C|+m\le2|C|.
+]
+It would suffice to charge each extra leaf either to one canonical leaf or to one of the (r) source carries. More generally, any bound ( |P|\le m+O(m+r)) proves the desired linear theorem. This formulation does not assume the stronger and generally unjustified claim that the source's all-bias slack transfers to the canonical profile; it isolates the exact combinatorial quantity a construction must control.
+
