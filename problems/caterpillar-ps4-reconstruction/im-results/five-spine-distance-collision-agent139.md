@@ -112,7 +112,7 @@ It compiles with Lean 4.36.0-rc2. Its #print axioms output reports no axioms for
 
 ## Research consequence and next step
 
-The four-spine all-order theorem remains intact. This pair only blocks the naive extension that attempts to reconstruct five-spine caterpillars from the distance polynomial alone. It also gives a small, explicit example where a genuinely t-refined coefficient supplies information that all second-moment distance data miss.
+The separate all-order theorem for five-spine vectors (a,b,0,d,e) with a,b,d,e positive is now recorded in [the central-zero reconstruction result](../results/five-spine-central-zero-distance-reconstruction.md). The four-spine all-order theorem remains intact. This pair only blocks the naive extension that attempts to reconstruct five-spine caterpillars from the distance polynomial alone. It also gives a small, explicit example where a genuinely t-refined coefficient supplies information that all second-moment distance data miss.
 
 A promising next route is to analyze the t^3 coefficient for a fixed five-vertex spine through its 3x3 transfer matrix. The leaf factors for spine colors 0,1,2 are respectively
 
