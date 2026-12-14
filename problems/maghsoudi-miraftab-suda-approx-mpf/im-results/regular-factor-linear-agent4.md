@@ -79,6 +79,29 @@ Two useful consequences do not require regularity.
 
 Thus a hypothetical sublinear-error construction in the odd nonfactorizable class \(n\equiv3\pmod4\), if both factors are Eulerian, must have both degree-residue classes in each factor nearly dominate the opposite graph. If the opposite factor has maximum degree \(\Delta\), each class \(C_i\) also satisfies \(e\ge n-\Delta|C_i|\) (and similarly for \(B_i\)). These are structural necessities, not an unrestricted lower bound.
 
+## Even orders: odd-degree core hubs are forced
+
+There is a stronger structural statement for even \(n\), without assuming either factor Eulerian. Let
+\[
+ R=\{u:\text{row }u\text{ of }E\text{ is nonzero}\},\quad
+ S=\{v:\text{column }v\text{ of }E\text{ is nonzero}\},
+\]
+and let \(O_B,O_C\) be the odd-degree vertex sets of \(B,C\). Every clean row \(u\notin R\) has even \(B\)-degree by the quadratic-form parity identity; every clean column \(v\notin S\) has even \(C\)-degree. Hence \(O_B\subseteq R\) and \(O_C\subseteq S\).
+
+For even \(n\), the clean-row sum is odd:
+\[
+ n-1=\sum_{w\in N_B(u)}d_C(w)\equiv
+ |N_B(u)\cap O_C|\pmod2.
+\]
+Thus every clean row has a neighbor in \(O_C\), so \(N_B(O_C)\supseteq V\setminus R\). The transpose gives \(N_C(O_B)\supseteq V\setminus S\). In particular, if \(e<n\), both odd-degree sets are nonempty; by the handshaking lemma they each have at least two vertices. Moreover,
+\[
+ \sum_{w\in O_C}d_B(w)\ge n-|R|\ge n-e,\qquad
+ \sum_{w\in O_B}d_C(w)\ge n-|S|\ge n-e.
+\]
+Consequently some odd-degree \(C\)-vertex has \(B\)-degree at least \((n-e)/|O_C|\ge(n-e)/e\), and some odd-degree \(B\)-vertex has \(C\)-degree at least \((n-e)/|O_B|\ge(n-e)/e\).
+
+So for even orders, any sublinear-error candidate must concentrate all odd degrees inside the dirty row/column cores, and those small odd-degree cores must dominate almost the entire opposite factor. This is stronger than merely saying the factors are not Eulerian; it identifies high-degree odd hubs that any putative construction must exploit.
+
 ## Formal certificate and scope
 
 RegularMPF4.lean kernel-checks (i) the exact arithmetic obstruction that an even-by-even degree product cannot equal \(n-1\) outside the 1 modulo 4 class, and (ii) the injective choice of one distinct ordered error position from each row whenever every row has a nonzero error witness. The graph-theoretic parity identities and the passage from \(e<n\) to a clean row and clean column are given analytically above, not claimed formalized in Lean. The Lean file imports only Lean; it uses no sorry or nonstandard axioms.
