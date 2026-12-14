@@ -54,7 +54,7 @@ The original Question 1.9 asks for $\|\sum_i\eta_i v_i\|_2\leq\sqrt{d-1}$ under 
 
 ### Apparent typographical error in Lemma 2.1
 
-In the displayed conclusion following equation (2.1)'s endpoint-error estimate (PDF page 7; extracted lines 208–216), the paper prints
+In the displayed conclusion following equation (2.1)'s endpoint-error estimate (PDF page 7; extracted lines 208–216), the PDF text extraction displays
 $$
 \|w_{I_R}\|_1>\|w_{I_R}\|_1,
 $$
@@ -85,7 +85,7 @@ On PDF page 9, after proving the fourth vertex across $T_i=A'\setminus\{a_i\}$ m
 $
 (A'\setminus\{a_i\})\cup\{b_i\}\qquad (1\leq i<4).
 $
-The preceding argument applies to all four indices, and the next sentence claims all eight odd-parity transversals of the four pairs $(a_i,b_i)$. That count requires $1\leq i\leq4$. The printed range appears to omit the fourth three-$a$ facet; this is likely a second typographical error, but the $i=4$ case must be explicitly confirmed because the subsequent pairwise-independence argument uses the full eight-element class.
+The preceding argument applies to all four indices, and the next sentence claims all eight odd-parity transversals of the four pairs $(a_i,b_i)$. That count requires $1\leq i\leq4$. The extracted range appears to omit the fourth three-$a$ facet; this is likely a second typographical error, but the $i=4$ case must be explicitly confirmed because the subsequent pairwise-independence argument uses the full eight-element class.
 
 ### Exact §4 algebra checks
 
@@ -99,7 +99,7 @@ q s_4(Q)+4(1-q)
 =q\bigl(s_4(Q)+4(1-q)\bigr)+4(1-q)^2
 \geq4(1-q)^2>0.
 $
-Together with $s_4(J_j)>4$ and $\delta_j>0$, this repairs the final contradiction. The printed $>4$ is a genuine algebraic error in the displayed chain, apparently locally repairable; see the detailed audit report.
+Together with $s_4(J_j)>4$ and $\delta_j>0$, this repairs the final contradiction. The extracted $>4$ is a genuine algebraic error in the displayed chain, apparently locally repairable; see the detailed audit report.
 
 ### Remaining independent verification obligations
 
