@@ -88,3 +88,8 @@ a_n=\frac12+\frac d{\sqrt n}
 with explicit \(e\). A smooth comparison root has a controlled derivative, while the exact root differs by \(O(n^{-2})\); no derivative of an asymptotic remainder is assumed.
 
 Exact finite cell identities express all three deficit coefficients through \(\zeta(a)\) and \(\zeta(a-1)\) for every \(0<a<1\), and prove \(B_2(a)>0\) for \(1/2\le a<1\). Agent51's parallel half-exponent evaluations are explicitly credited. The [author-team reconstruction](im-results/threshold-asymptotics-author-check-agent80.md) covers the complete proof and the all-exponent appendix. Nonauthor review remains required for this new companion. No explicit onset index is asserted, and strict decrease at every index \(n\ge2\) remains open.
+
+
+## Exact finite-index comparison and two rejected stronger routes
+
+The [consecutive-threshold comparison](im-results/consecutive-threshold-comparison-agent80.md) proves a main-term growth inequality and a pointwise cell-shift bound. At the exact root, they reduce a consecutive decrease to the explicit sufficient condition \(Q_n(a_n)\le(u-1)/(u-v)\), with \(u>1>v>0\). The note preserves the unresolved all-index estimate. It also proves that global increase of \(L_n/R_n\) is impossible and that replacing the finite criterion by its limiting bound fails already at n=2. These exact obstructions prevent repeating those stronger routes.
