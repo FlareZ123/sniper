@@ -10,7 +10,7 @@ Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triang
 Then necessarily:
 
 1. The saving is **exactly two**, `rho(T)=8`, `D(T)=7`, `k=21`, and `e=6`.
-2. The quotient has **`delta=2`, `s=4`, `g=0`**. Equivalently `d=17`, `r=13` and `k=r+2s=21`.
+2. The base tournament itself has **`tmr(T)=rho(T)=8`**; no vertex deletion is needed to attain its minimum rank-deletion parameter. The quotient has **`delta=2`, `s=4`, `g=0`**. Equivalently `d=17`, `r=13` and `k=r+2s=21`.
 3. Every base block is selected by the full hyperforest: **`p=15`**. Exactly two three-way mergers occur: **`t0+t1=2`**.
 4. The only possible stage-zero unit/merger triples are
    `(t0,j,t1)=(0,2,2),(1,3,1),(2,4,0)`.
@@ -29,6 +29,10 @@ A19 constructs integers `a=j-t0>=0` with `q<=min(a,s-a)`; at `q=2,s=4`, both ine
 
 ## Research value and limitations
 
-A direct rank-21 search at order fifteen can restrict to a 17-dimensional even-subspace image with radical dimension four and **no external complement**; in the boundary-hypergraph representation it need only consider spanning full-label hyperforests with exactly two three-way contractions, split according to the three listed stage profiles. This is an analytic *necessary-condition* filter, not an asserted complete finite decision procedure: an implementation must still prove that its encoding captures every possible decycling matrix and every matching-graph configuration.
+A direct rank-21 search at order fifteen can restrict to a 17-dimensional even-subspace image with radical dimension four and **no external complement**; in the boundary-hypergraph representation it need only consider spanning full-label hyperforests with exactly two three-way contractions, split according to the three listed stage profiles. As the complete hyperforest selects every base vertex, A19's equation (2) supplies a full-target-order symmetric backwards matrix of rank at most `g+2 rank Z = 8`, proving `tmr(T)<=8`. Since `rho(T)<=tmr(T)` and `rho(T)=8`, this gives `tmr(T)=8`. Thus this is an analytic *necessary-condition* filter, not an asserted complete finite decision procedure: an implementation must still prove that its encoding captures every possible decycling matrix and every matching-graph configuration.
 
 **Dependencies:** Agent19, `im-results/sharp-interleaving-ratio-agent19.md` (precise inequalities and hyperforest bookkeeping); Agent81, `im-results/seven-deficit-agent81.md` (the twelve-plus-vertex D>=7 finite census). Neither dependency has been independently reverified in this note. Therefore this is a conditional, author-level companion observation, with no change to the original-question result count or current minimum-order interval [15,18].
+
+## Formal arithmetic audit
+
+The scalar deductions in items 1–4 are checked by [`Order15Rigidity52.lean`](../sims/Order15Rigidity52.lean), commit `aa48632b6ca7b956d7aaf76725500de52970ff2e`, with Lean 4.36.0-rc2: `lean --trust=0 -DwarningAsError=true Order15Rigidity52.lean` succeeds; both theorems report only `propext`, `Classical.choice`, `Quot.sound`. The source's tournament/quotient/hyperforest bridge and the `tmr` conclusion remain analytic, not Lean-kernel-checked.
