@@ -49,14 +49,14 @@ s(L(C_n))=
 0,&n\equiv0\pmod2.
 \end{cases}
 \]
-Thus the extremal unicyclic cores are exactly $C_{4k+1}$ ($k\ge1$). For these cores $M(H)=Q(H)-2I=A(C_n)$ is invertible. By vertex-transitivity and the cofactor formula, its response at any vertex is
+Thus the extremal unicyclic cores are exactly $C_{4k+1}$ ($k\ge1$). For these cores $M(H)=Q(H)-2I=A(C_n)$ is invertible. Let $p_j=\det A(P_j)$, with $p_0=1$ and $p_1=0$. Expanding at an endpoint gives $p_j=-p_{j-2}$, so $p_{2m}=(-1)^m$. For odd $n$, the only nonzero terms in the determinant expansion of $A(C_n)$ are the two directed full-cycle permutations, each with positive sign; hence $\det A(C_n)=2$. Vertex-transitivity and the cofactor formula now give the response at any vertex:
 \[
 g_x=(A(C_n)^{-1})_{xx}
 =\frac{\det A(P_{n-1})}{\det A(C_n)}
 =\frac{(-1)^{(n-1)/2}}{2}
-=\frac12,
+=\frac12.
 \]
-since $\det A(P_{2m})=(-1)^m$ and $\det A(C_{2m+1})=2$. Hence no single leaf attachment to an extremal unicyclic core increases its signature. This proves Conjecture 6.1's one-leaf assertion for every unicyclic extremal core. It does not establish the multiple-leaf assertion or any case with cyclomatic number at least two.
+The cycle signature cases above follow from the eigenvalues $2\cos(2\pi j/n)$, $0\le j<n$. Hence no single leaf attachment to an extremal unicyclic core increases its signature. This proves Conjecture 6.1's one-leaf assertion for every unicyclic extremal core. It does not establish the multiple-leaf assertion or any case with cyclomatic number at least two.
 
 ## Related open question
 
