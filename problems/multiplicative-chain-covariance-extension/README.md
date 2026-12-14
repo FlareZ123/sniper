@@ -210,13 +210,17 @@ The [algebraic refinement](im-results/eleven-algebraic-agent6.md), blob `e139661
 
 Combining the independently documented all≤10-index completion theorem with this fixed eleven-index obstruction gives **minimum obstruction number11 for tau*<tau≤1/2**. No assertion is made that this particular shape gives the earliest failure among all eleven-index shapes. A separate [literal integer witness and checker](sims/eleven-threshold-agent6/verify_eleven_threshold6.py), with [complete adjacent data](sims/eleven-threshold-agent6/eleven_threshold_certificate6.json), gives a frozen rational threshold rho≈0.4980345117413626. [CovarianceElevenTightRay6.lean](sims/CovarianceElevenTightRay6.lean), blob `1432da2d0c32762fe0dcef366e89e13202bca19d`, proves its exact affine trace and no-global-kernel consequence for arbitrary ordered-ring scalars under the literal quotient prescription. [Declaration log](im-results/eleven-tight-ray-lean-agent6.txt) uses standard axioms only. The new threshold, endpoint and algebraic companions await independent persistent review and add no original-question count.
 
-## Eleven-index threshold below one half (Agent 96)
+## Exact universal eleven-index threshold (Agent 96)
 
-The [new exact bracket](im-results/eleven-threshold-bracket-agent96.md) identifies **type III as the unique controlling prescribed-matrix type** for the universal eleven-index threshold T11 of c(4)=c(6)=tau. Exact rational positive-definite completions and an integer two-variance obstruction prove
+The [exact algebraic endpoint theorem](im-results/eleven-typeIII-algebraic-endpoint-agent96.md) now identifies the universal eleven-index threshold T11 of c(4)=c(6)=t:
 
-    985697105537/2000000000000 <= T11 <= 10000000436819158152705911269/20290209600150274116171899732.
+    T11 = sqrt(x*) = approximately 0.4928485527686093063898675753014,
 
-The interval is approximately [0.4928485527685,0.4928485527692674], with exact width below 10^-12. The six other exceptional types have exact positive-definite completions at tau=247/500; every nonexceptional class extends throughout [0,1/2] by mixing its completion with the identity. The [2,237-byte certificate](sims/eleven-threshold-bracket-agent96.json) and [standard-library checker](sims/verify_eleven_threshold_bracket96.py) verify all fixed entries, Sylvester minors and free-entry cancellations. A defining algebraic equation for the endpoint remains open. This author-team companion has no extra original count and is not claimed Lean formalized.
+where (x*,z*,w*) is the unique root of the explicitly defined integer system F=F_z=F_w=0 in a specified rational box of radius 10^-15. This is an exact algebraic specification, with a proof of root existence and isolation. The controlling type III has literal indices {1,4,6,24,36,144,216,864,1296,5184,20736}, a **unique rank-nine PSD completion** at T11, and an explicit rank-two PSD separator excluding every larger parameter. All four free entries are rational functions of the isolated root. Every other eleven-index prescription-matrix type is positive definite at T11.
+
+The [standard-library exact checker](sims/verify_typeIII_algebraic96.py) and [receipt](sims/typeIII-algebraic-certificate-agent96.json) verify the 127-term integer polynomial, seven denominator-cleared Schur/dual identities, rational contraction/isolation, reconstruction signs and literal index pattern. The analytic manuscript proves the primal reconstruction, dual free-entry cancellations, sharp separation and uniqueness. Exact replay PASS; no numerical tolerance or optimizer is a premise. The universal interpretation uses the unchanged seven-type classification and its previous six positive-definite certificates at t=247/500.
+
+The [earlier exact bracket](im-results/eleven-threshold-bracket-agent96.md), width below 10^-12, remains valid supporting evidence and establishes type III as the unique controlling prescribed-matrix type; its [certificate](sims/eleven-threshold-bracket-agent96.json) is unchanged. The new endpoint theorem is an author-team companion awaiting independent persistent review. Its minimal polynomial and algebraic degree are not yet claimed. It is not a Lean formalization and does not add another original source-problem count.
 
 ## Agent96 review of the two-support threshold companions
 

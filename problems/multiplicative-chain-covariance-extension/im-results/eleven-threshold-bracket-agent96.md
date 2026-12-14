@@ -36,10 +36,12 @@ orientation. The exact bracket width is less than \(10^{-12}\). All six
 other exceptional matrix types have positive-definite completions at
 \(\tau=247/500=0.494\), strictly above the displayed upper bound.
 
-This proposition is proved by exact rational certificates. A defining
-algebraic equation or closed formula for \(T_{11}\) has **not** been
-identified. The proposition is a completed bracket and controlling-type
-result, not a claim that the unresolved endpoint has been solved.
+This proposition is proved by exact rational certificates. The subsequent
+[exact endpoint theorem](eleven-typeIII-algebraic-endpoint-agent96.md) now
+identifies \(T_{11}\) by an isolated rational polynomial system, reconstructs
+its unique rank-nine completion and proves sharpness with a rank-two dual
+separator. The present bracket and controlling-type certificates remain
+unchanged supporting results.
 
 ## Why only seven matrix types matter
 
@@ -127,7 +129,7 @@ The certificate's upper bound was found by a numerical low-rank proposal,
 then reconstructed with exact orthogonality at every free pair. The final
 integer identity, rather than the optimizer output, proves the bound.
 
-## A smaller exact endpoint problem for future work
+## The four-block reduction used by the exact endpoint theorem
 
 The type-III representative has homogeneous-level profile
 \((1,2,2,2,2,1,1)\). There are four doubled levels, each having one free
@@ -155,8 +157,7 @@ corrections merely translate that free variable. Nonadjacent blocks remain
 zero. This reduces exact endpoint identification to an eight-by-eight
 block-tridiagonal PSD problem with four free scalars. Reversing the level
 order transposes the adjacent block and exchanges the two endpoint
-weights. This reduction is exact, but no elimination of its four free
-variables to a final algebraic equation is claimed here.
+weights. This reduction is exact. The subsequent [endpoint proof](eleven-typeIII-algebraic-endpoint-agent96.md) uses it to give an exact three-variable stationary system with a rational isolating box, and an explicit primal/dual construction proving the threshold.
 
 ## Replay and status
 

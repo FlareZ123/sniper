@@ -1,0 +1,171 @@
+{
+  "rows": [
+    {
+      "all_nonzero_relation_lengths": [
+        8
+      ],
+      "deletion_excess": 5,
+      "holds_R": 7,
+      "minimum_actual_labels": 8,
+      "nonzero_involution_relations": 18,
+      "nu": 4,
+      "parent_moduli": [
+        8,
+        4
+      ],
+      "quotient_moduli": [
+        4,
+        2
+      ],
+      "rank": 1,
+      "signed_difference_selections": 243,
+      "witness_difference_signs": [
+        1,
+        1,
+        0,
+        -1,
+        1
+      ]
+    },
+    {
+      "all_nonzero_relation_lengths": [
+        10
+      ],
+      "deletion_excess": 6,
+      "holds_R": 9,
+      "minimum_actual_labels": 10,
+      "nonzero_involution_relations": 42,
+      "nu": 5,
+      "parent_moduli": [
+        8,
+        4,
+        4
+      ],
+      "quotient_moduli": [
+        4,
+        2,
+        2
+      ],
+      "rank": 2,
+      "signed_difference_selections": 729,
+      "witness_difference_signs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "all_nonzero_relation_lengths": [
+        12
+      ],
+      "deletion_excess": 7,
+      "holds_R": 11,
+      "minimum_actual_labels": 12,
+      "nonzero_involution_relations": 90,
+      "nu": 6,
+      "parent_moduli": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "quotient_moduli": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "rank": 3,
+      "signed_difference_selections": 2187,
+      "witness_difference_signs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "all_nonzero_relation_lengths": [
+        14
+      ],
+      "deletion_excess": 8,
+      "holds_R": 13,
+      "minimum_actual_labels": 14,
+      "nonzero_involution_relations": 186,
+      "nu": 7,
+      "parent_moduli": [
+        8,
+        4,
+        4,
+        4,
+        4
+      ],
+      "quotient_moduli": [
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "rank": 4,
+      "signed_difference_selections": 6561,
+      "witness_difference_signs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "all_nonzero_relation_lengths": [
+        16
+      ],
+      "deletion_excess": 9,
+      "holds_R": 15,
+      "minimum_actual_labels": 16,
+      "nonzero_involution_relations": 378,
+      "nu": 8,
+      "parent_moduli": [
+        8,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "quotient_moduli": [
+        4,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "rank": 5,
+      "signed_difference_selections": 19683,
+      "witness_difference_signs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ]
+    }
+  ],
+  "scope": "complete literal finite checks r=1..5; all-r theorem analytic",
+  "status": "PASS"
+}
