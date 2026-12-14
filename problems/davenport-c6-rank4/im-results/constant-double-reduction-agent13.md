@@ -106,6 +106,8 @@ The same actual-position argument gives a useful conditional bound at any odd pr
 \]
 This is conditional on the signed relation; no assertion is made that every higher-prime rank-three configuration has one.
 
+The subsequent [exact signed-pool theorem](signed-four-pool-agent13.md) strengthens this uniform estimate to third-row mass at least **p+2**. It proves the exact four-pool criterion in terms of the two sign-class minima, and a five-pool configuration with a duplicated common sum gives a further p+3 bound for the other two fibers.
+
 The elementary numerical implications are separately formalized in [Structural13.lean](../sims/Structural13.lean). They do not formalize the actual-position construction or the truncated-algebra hypotheses.
 
 ## 8. Terminal progress and exact dependency boundary
