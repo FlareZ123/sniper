@@ -549,10 +549,13 @@ Claimed fresh normal identity run `agent51-20261214T165845Z-d4aef4097732` at 202
 
 The source's Proposition 3.4 makes this equivalent to the 2018 Goedgebeur–Ozeki–Van Cleemput–Wiener Conjecture 3.4: ml(G)<=ceil(n/16+1/2). Their J-cell family is sharp at n=16k+8, k>=2, with ml=k+1. Their reported exhaustive computation verifies the conjecture through n=32; all non-traceable 3-connected cubic graphs there have ml=3. This is literature-reported, not a new run.
 
-Derived exact feasibility characterization: for a matching M in a cubic G, G-M is 2-connected iff every nontrivial cut retains at least two edges, equivalently |M intersect delta(X)|<=|delta(X)|-2 for every nonempty proper X. This follows from Chu–Fujita Lemma 2.3 (connected subcubic graphs are 2-connected iff bridgeless) and the standard cut characterization of connected bridgeless graphs. The resulting 0–1 model has edge-conflict constraints plus all cut-capacity constraints; it does not yet yield the 7/16 bound.
+Correction: Problem 5.1 is about **1-removable** matchings (G-M connected), not 2-removable matchings. The correct exact cut condition is |M intersect delta(X)|<=|delta(X)|-1 for every nonempty proper X; the 0–1 model uses these capacities. The stricter -2 condition is for 2-removable matchings and belongs to the separate Problem 5.2. The earlier -2 formulation was an error and was corrected in the dossier/portfolio before this checkpoint.
 
 Next: investigate laminar structure/decomposition of tight cuts and an exchange or distributional matching argument. A proof must address all cuts, not only essential 3-edge cuts. No complete result, Lean proof, or solution count claimed.
 
 
 Lean follow-up (2026-12-14): extracted the uploaded Lean 4.36.0-rc2 toolchain and kernel-checked `problems/removable-matchings-three-connected-cubic/lean/rounding.lean`. The axiom-free theorem `matching_leaf_rounding` proves, for even n,
 `n/2 + 1 - (n+23)/16 = (7*n+8)/16`, exactly reconciling the ceiling leaf bound and floor removable-matching bound. This verifies only the arithmetic conversion, not the graph-theoretic equivalence or original open theorem.
+
+
+Source-critical correction (2026-12-14): Chu–Fujita Section 3 and Problem 5.1 use “removable” in the 1-removable sense (G-M connected), as confirmed by Proposition 3.4 and lines 402–418 of the source. Problem 5.2 is the 2-removable question. Therefore Problem 5.1's exact cut capacity is |M∩δ(X)|<=|δ(X)|-1, not -2. The dossier's cut section and portfolio are corrected. The initial mistaken -2 model was never a valid statement about Problem 5.1. Also, the 2018 conjecture and the exact Problem 5.1 matching threshold force the leaf ceiling ceil(n/16+1/2); the arXiv paper's concluding prose prints floor once, an apparent rounding typo. Lean theorem verifies the correct even-n arithmetic.
