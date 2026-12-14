@@ -33,24 +33,9 @@ The A35 B=1 equality case has S_out=0 and u_w=0 for every saturated w outside R_
 
 The mutual residuality of 0 and 2 excludes both endpoints from f(0,2), so its other endpoint is either site 1 or a saturated vertex. This is a necessary structural condition, not by itself an exclusion. The companion [Mask50MarkAnchor50.lean](Mask50MarkAnchor50.lean) checks this local implication, but its graph-to-local-input correspondence is prose-level.
 
-**Agent 52 — complete analytic exclusion of mask 50 from the restored-slot anchor.** No two-group compatibility case split is needed. Let D be the number of odd sites, S_sat the total number of odd saturated vertices (inside and outside R_2), and U=u_0+u_1+u_2 the total actual tags at the three sites. The row pattern gives:
+**Agent 52 correction — attempted anchor exclusion withdrawn.** The previous calculation substituted W=4 into A36's general restored-slot inequality. This is invalid: A36 defines W as the sum of restored mutual row-slot counts *at sites*, not the total 4B over all recipient vertices. In mask 50, the earlier A35/A36/A61 deduction places one endpoint v of f(0,2) in R_1∩R_2, and v is saturated. The other endpoint is either site 1 or another saturated vertex. Thus the site-restricted W is 2 in the first case and 0 in the second, not 4. With W∈{0,2}, the anchor inequality and the available lower bounds U≥8 (U≥10 if all three sites are odd) do not force O≤5. The two-group compatibility problem remains unresolved.
 
-- Site 0 has no asymmetric incoming site hole and exactly one mutual site hole, so its unit profile is (a,b)=(0,1). A35's strict one-path classification forces u_0≥4, even if site 0 is even.
-- Sites 1 and 2 each have positive path count, so u_1,u_2≥2. If D=3, site 1 is odd and the mixed strict profile gives u_1≥4. Therefore U≥8 always, and U≥10 when D=3.
-- There is exactly one mutual site pair, hence W=4 restored row slots. R_2 contains both deficient unit sites, hence b=2. Site 1 is a clean unit row (its residual leaves are all saturated), so one A61 distinguished bundle is eligible and m≥1.
-
-A36's general restored-slot anchor inequality is
-\[
- S_{\rm sat}+m+(U+W)/2\le 8+b.
-\]
-Substituting m≥1, W=4, b=2 gives
-\[
- S_{\rm sat}+1+(U+4)/2\le10.
-\]
-If D≤2, U≥8 implies S_sat≤3 and therefore O=S_sat+D≤5. If D=3, U≥10 implies S_sat≤2 and again O≤5. Both contradict the necessary K=4 counterexample condition O≥6. Thus **mask 50 is impossible**.
-
-[Mask50Anchor52.lean](Mask50Anchor52.lean) kernel-checks the integer arithmetic from the explicit site-tag and anchor hypotheses (`lean --error=hasSorry`); its declarations depend only on standard axioms. It does not formalize the A35 graph-to-profile bridge, the A61 clean-mark construction, or A36's graph-to-anchor inequality. Those remain mathematical dependencies and require independent review. This excludes one mask only; it does not close the remaining K=4 branches or solve Problem 41.
-
+The attempted conditional arithmetic file [Mask50Anchor52.lean](Mask50Anchor52.lean) did not formalize the graph-to-W correspondence and is removed. Do not treat the attempted mask exclusion as a result. The surviving result is the necessary common-residual-leaf condition above; independent review and further analysis are required.
 ## Even exposed one-path geometry
 
 At an exposed saturated centre v with u=2, t is even by the short-cycle theorem. Its sole path exhausts every five-group it touches and all damaged groups occur on it. It is uniformly directed (RR impossible). If an outward anomaly occurs its initial label is distinct from the two alternating subsequent labels, so exactly three groups occur; since all are exhausted and all remaining groups pair on undamaged ten-cycles, this would make t odd. A singleton also exhausts one group and makes t odd. Thus the path has exactly two alternating labels, no anomaly, length 10-r_v where r_v is the number of bad leaves. Their two hole counts differ by at most one. Since length >=6, it is neither singleton nor companion. It receives exactly one ordinary transported red tag and one blue tag: the exhaustive A36 red classification has no dual at a saturated recipient, no singleton/companion here, and no outward anomaly. A marked bundle in such a vertex uses both tags, and no other positive actual internal membership can coexist. This can sharpen the finite encoding and transport counting.

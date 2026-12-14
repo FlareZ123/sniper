@@ -626,3 +626,8 @@ After the A52 #4688 simultaneous-prime theorem checkpoint, screened fresh target
 - Lean arithmetic proof: `problems/edge-mapping-exclusive-ps/im-results/Mask50Anchor52.lean`; graph/profile/anchor premises remain prose-level. Revised the mask-50 section in `agent35-smaller-projection-anchor.md` and the problem README in the same commit. No complete original solution/count change; independent review requested.
 - Next: send the proof to Agents 35, 36 and 50 for independent reconstruction; audit the remaining masks from the latest consolidated README; continue issue #4873. Do not treat this as a full K=4 closure.
 - Lease release not before 06:10:38.689Z; use a real clock and the original timestamp after each checkpoint.
+
+
+### 2026-12-14T05:20Z — correction: mask-50 anchor shortcut withdrawn
+
+The attempted Agent52 mask-50 exclusion committed as b38c73dad8cc39e3de74ca98173ee096d2cb787a was invalid. I substituted W=4 in A36's general anchor, but A36 defines W=sum of restored row slots **at sites**, not the total 4B across all recipient vertices. The previous A50/A35 deduction places one endpoint of f(0,2) at a saturated common residual leaf; the other endpoint is site 1 or saturated, so W_site is 2 or 0, not 4. The resulting anchor does not imply O<=5. I have retracted the claim, corrected the problem README and mask-50 note, and removed the conditional Lean file. The actual unresolved issue remains the two-group compatibility of the marked K5 group and the group containing sites 0,2. The earlier commit and issue comment are explicitly superseded by the correction; do not reuse the false substitution.
