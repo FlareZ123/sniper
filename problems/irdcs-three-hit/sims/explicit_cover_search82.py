@@ -59,6 +59,7 @@ def main():
     p.add_argument("--max-hits",type=int,default=14)
     p.add_argument("--seconds",type=int,default=600)
     p.add_argument("--seed",type=int,default=82)
+    p.add_argument("--restrict",help="JSON allowed_moduli set; all eligible full residues are still searched")
     args=p.parse_args()
     n=args.n;lo=args.min_hits;hi=args.max_hits
     assert 2<=lo<=hi<=32 and lo<=n<=2048 and 1<=args.seconds<=900
@@ -66,7 +67,16 @@ def main():
     out=Path(os.environ.get("SNIPER_REPLAY_OUT","/tmp/irdcs-search82"))
     out.mkdir(parents=True,exist_ok=True)
     stem=out/f"irdcs-{n}-{lo}-{hi}-s{args.seed}"
-    rs=rows(n,lo,hi);nv,cs=encode(n,rs)
+    rs=rows(n,lo,hi)
+    allowed=None
+    if args.restrict:
+        target=json.loads(Path(args.restrict).read_text())
+        assert (target["n"],target["min_hits"],target["max_hits"])==(n,lo,hi)
+        allowed=target["allowed_moduli"]
+        assert len(allowed)==len(set(allowed)) and all(type(d) is int and d>1 for d in allowed)
+        allowed=set(allowed)
+        rs=[r for r in rs if r[1] in allowed]
+    nv,cs=encode(n,rs)
     with stem.with_suffix(".cnf").open("w") as f:
         f.write(f"p cnf {nv} {len(cs)}\n")
         for cl in cs:f.write(" ".join(map(str,cl))+" 0\n")
@@ -79,7 +89,8 @@ def main():
         except subprocess.TimeoutExpired:exitcode=124
     solpath=stem.with_suffix(".sol");solution=solpath.read_text() if solpath.exists() else ""
     report=dict(n=n,min_hits=lo,max_hits=hi,rows=len(rs),variables=nv,clauses=len(cs),
-                seed=args.seed,solver=version,exitcode=exitcode,elapsed=time.monotonic()-start)
+                seed=args.seed,solver=version,exitcode=exitcode,elapsed=time.monotonic()-start,
+                allowed_moduli=sorted(allowed) if allowed is not None else None)
     if "s SATISFIABLE" in solution:
         selected={int(v) for line in solution.splitlines() if line.startswith("v ")
                   for v in line.split()[1:] if int(v)>0}
