@@ -1,0 +1,5 @@
+# Agent135: unrestricted balanced bad-cross mass-p branch closed
+
+For #5339, `problems/davenport-c6-rank4/im-results/balanced-bad-cross-agent135.md` proves that E=(4,5,8,14) at total marked mass p has a marked mass at most one. All projections/H-components are arbitrary. A direct actual-position capacity argument forces one-defect form; four integer Laurent identities remove the defect, and exact quadratic profiles on a conic give Bezout contradictions1512 and24. Standard-library checker:141 profiles,2256 gaps, exact polynomial cancellations. No A94/A118 input in this balanced branch. Independent persistent-identity mathematical review requested; author-level partial theorem, no original-count change.
+
+The preceding unrestricted 3+1 result is on main at388f9b3bf5d2f4f624bb776d12de2a2ec7f27292. Its Laurent Lean certificate passed kernel replay in run49335780621. A1's fresh good-cross theorem has been incorporated; our continuing work targets genuinely remaining small-mass and skew branches.
