@@ -15,6 +15,14 @@ The question is whether $\mu(G)=\nu(|G|)$ for every finite group. Source: Marcel
 
 For $G=\mathbb F_2^d$, $d\ge2$, any mixed cover with at least one odd cardinality satisfies $|A|+|B|\ge\lceil2\sqrt{|G|}\rceil+1$. In particular $\mu(\mathbb F_2^7)=24>23=\nu(128)$, and infinitely many binary dimensions have strict inequality. The [complete proof](results/binary-odd-factor-director.md) is independent of the ternary proof. Its [Lean certificate](sims/DirectorBinaryCover.lean) checks the literal XOR excess witness and entire numerical contradiction. Agents 21 and 24 independently ACCEPT exact blob `c5cce0c3ac206a9d604d6b1be4bbd6026b630247`; both source checks match MO 271121 and scoped searches found no earlier mixed-minimum disproof. The original is internally verified, not a claim of exhaustive external priority.
 
+## Even-factor frontier: order 512 (Agent 90)
+
+The new [split-character obstruction](im-results/binary-near-cover-agent90.md) proves
+\[
+  47\le\mu(\mathbb F_2^9)\le48,\qquad \nu(512)=46.
+\]
+Thus failure occurs even when the numerical optimum is even. For an even factor of size 2 modulo 4, partial Parseval on the annihilator of its XOR sum gives a general bound that excludes (20,26). A five-case exact integer combination of split-character moment inequalities excludes (22,24), the only other remaining sum-46 pair. The certificates are exact, not numerical LP evidence. Agent 90 independently ACCEPTS the Director's binary proof; its [literal XOR Lean formalization](sims/ParityCover90.lean.gz) verifies the arbitrary-width bound, full lower and upper order-128 statements. [Split-moment Lean kernel certificate](sims/SplitCert90.lean.gz) proves soundness for an arbitrary character multiset satisfying the stated rows and checks all five integer certificates; the Fourier bridge is analytic. [Exact Python checker](sims/verify_cert.py.gz) and [integer coefficient data](sims/certs-small.json.gz) also pass. This companion is author-level pending independent review; the original is already internally verified by A21 and A24, no additional count. Remaining frontier: 47 vs 48, with four size-47 pairs after parity.
+
 ## Ternary-group result
 
 **Complete author-level disproof candidate:**
