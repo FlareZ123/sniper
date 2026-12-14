@@ -90,7 +90,7 @@ At equality in the second condition, a homogeneous proof for the particular init
 If $A,B,C$ have equal initial degree $q\in\{1,2,3\}$ and their initial forms are a homogeneous system of parameters, the desired local containment holds for **every** $D\in\mathfrak m$ of finite order:
 - $q=1$: the high-order condition applies for all $d\ge1$.
 - $q=2$: the low-order condition covers $d=1$ and the high-order condition covers $d\ge2$.
-- $q=3$: the low-order condition covers $d\le2$; at $d=3$, the homogeneous degree-three theorem in the companion A102 manuscript supplies the equality-boundary input; the high-order condition covers $d\ge4$.
+- $q=3$: the low-order condition covers $d\le2$; at $d=3$, the self-contained cubic equality argument below supplies the equality-boundary input; the high-order condition covers $d\ge4$.
 
 Thus the homogeneous common-degree 1/2/3 result persists under arbitrary higher-order perturbations of all four inputs, with the fourth factor no longer required to have the same degree. In particular, three perturbed cubic parameters and any fourth factor with quadratic initial form satisfy the four-cube containment.
 
@@ -100,6 +100,38 @@ The regularity condition on the initial forms means they generate an ideal prima
 
 The high- and low-order bounds leave a middle range in which neither applies, as well as parameter sequences whose initial forms have a common projective zero. The equality transfer handles additional boundary cases when the homogeneous initial target can be checked. These results are local; polynomial membership follows if the required local condition holds at every common zero (or if the relevant common zero is unique), by faithful flatness of completion and local-global ideal membership. No finite computation or Lean formalization is used; the proof relies on standard complete-intersection Gorenstein duality and completeness.
 
+
+
+
+## Self-contained proof of the cubic equality case
+
+Assume $A,B,C,D$ are homogeneous cubics and $A,B,C$ have no common projective zero. We prove
+\[
+A^2B^2C^2D^2\in(A^3,B^3,C^3,D^3).
+\]
+
+First, any relation
+\[
+\alpha F^3+\beta G^3+\gamma H^3=0
+\]
+among three homogeneous forms of the same degree, with all three coefficients nonzero, forces $F,G,H$ to be proportional. After removing their common gcd, the rational map $\mathbf P^2\dashrightarrow E$ to the smooth diagonal plane cubic $E:\alpha X^3+\beta Y^3+\gamma Z^3=0$ has finite base locus. A general line avoids that base locus and restricts the map to a morphism $\mathbf P^1\to E$, which is constant by Riemann--Hurwitz. General lines connect general points, so the rational map is constant and the three forms are proportional.
+
+The forms $A,B,C$ are pairwise nonproportional: if, for example, $A$ and $B$ were proportional, the positive-degree curves $A=0$ and $C=0$ would intersect in $\mathbf P^2$, giving a common zero of $A,B,C$. If $D$ is proportional to one of $A,B,C$, the target is divisible by the corresponding cube and we are done. Otherwise, a linear dependence among $A^3,B^3,C^3,D^3$ cannot have exactly two or three nonzero terms: two terms force proportionality, and three terms force the corresponding three forms to be proportional by the preceding lemma.
+
+A dependence with all four coefficients nonzero would give a morphism
+\[
+\phi:\mathbf P^2\to Y\subset\mathbf P^3,\qquad
+[x:y:z]\mapsto[A:B:C:D],
+\]
+where $Y$ is a smooth diagonal cubic surface. The map is finite: $\phi^*\mathcal O_Y(1)=\mathcal O_{\mathbf P^2}(3)$ is ample, so no fiber contains a curve. Its image is therefore all of $Y$. The surface $\alpha X^3+\beta Y^3+\gamma Z^3+\delta W^3=0$ contains the line $Y=\lambda X$, $W=\nu Z$, where $\lambda^3=-\alpha/\beta$ and $\nu^3=-\gamma/\delta$. By adjunction on the smooth cubic surface, this line $L$ has $L^2=-1$. For a finite map of degree $k>0$, the projection formula gives $(\phi^*L)^2=kL^2=-k<0$. But every effective divisor on $\mathbf P^2$ has nonnegative self-intersection. Contradiction.
+
+Thus, unless $D$ is proportional to one of $A,B,C$, the four cubes are linearly independent. In the Artinian complete intersection
+\[
+G=\mathbb C[x,y,z]/(A^3,B^3,C^3)
+\]
+the socle degree is $24$, and the class of $D^3$ is nonzero in $G_9$ by that linear independence. The perfect pairing $G_9\times G_{15}\to G_{24}$ implies that multiplication by $D^3$ maps $G_{15}$ nontrivially onto the one-dimensional space $G_{24}$, hence surjectively. The target $A^2B^2C^2D^2$ has degree $24$, so its class belongs to $D^3G_{15}$. This proves the required containment.
+
+This equality-case proof uses only the first-three basepoint-free hypothesis.
 
 ## Global homogeneous-triple corollary
 
