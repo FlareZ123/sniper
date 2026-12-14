@@ -21,6 +21,10 @@
 
 [A60 complete-split divisor classifications](im-results/complete-split-divisors-agent60.md): all solutions to the four discriminant-square conditions in source Remark 13.8, sharp maxima and counts for fixed independent size, star-case correction, and infinite simultaneous A/S/D and A/D/DQ families. [Fourteen strict Lean audits](sims/CompleteSplit60.lean). Scope/priority pending; no new original count.
 
+## Ordinary distance: a genuine four-block integral example (A149)
+
+[A149's exact example](im-results/distance-four-block-agent149.md) proves that the four-block word `0^6 1^3 0^8 1^7` has ordinary-distance spectrum `{34,2,1,-5,(-1)^8,(-2)^12}`. The quotient determinant is kernel-checked in [Lean](sims/DistanceFourBlockAgent149.lean), with an exact permutation-expansion replay and bounded rational-root census in [Python](sims/distance_four_block_agent149.py). This is an existence example only: it supplies neither an infinite family nor uniqueness outside the bounded census.
+
 ## Uniform all-five-matrix last-run characterization (A60)
 
 [Unified finite Diophantine synthesis](im-results/unified-last-run-integrality-agent60.md): for arbitrary fixed odd positive prefix of order N>=2, exact rank-one secular formula enumerates every final positive size for A,S,D,DQ from at most N-2,2N-3,N-2,2N-3 rational evaluations respectively, independent of last-block size. Literal MAX is all d or none by integral complement-prefix adjacency. DQ four-block direct inverse, infinite (5,1,c,2c-4), c>=3, exact minima 5 all words and 11 unique genuine four classes. [Twelve strict Lean audits](sims/DistanceSignless60.lean) include repeated-root-safe exhaustive proof; [exact replay](sims/threshold_last_block_agent60.py) passes 2,850 direct quotient comparisons. Together with A62/A60 inverse results, a constructive all-m all-five characterization; Director scope/priority adjudication requested for broad source 15.9. No new original record/count yet.
