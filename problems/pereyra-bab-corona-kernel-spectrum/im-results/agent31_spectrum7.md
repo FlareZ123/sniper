@@ -67,10 +67,23 @@ Expected output:
 n=7 graphs=2097152 signatures=52 violations=0 connected=1866256 connected_obstruction_seen=0 nonexception_signatures_without_connected_witness=0
 ```
 
-This is exact finite evidence only, not an all-order proof; the Critic's written construction and necessity argument remain the all-order claim. The ten-invariant A101 companion was inspected but not independently replayed or fully audited here.
+This is exact finite evidence only, not an all-order proof; the Critic's written construction and necessity argument remain the all-order claim. The ten-invariant A101 Python diagnostic was independently replayed (see below); the JointSpectrum101 Lean module and the full all-order written necessity/construction argument were not independently audited here.
 
 ## Literature and novelty boundary
 
 The exact problem statements are Problems 6.4 and 6.5 of [arXiv:2603.10315v1](https://arxiv.org/html/2603.10315v1#S6). Its Lemma 3.8, Theorem 5.5 and Theorem 5.7 are prior structural inputs/bounds, not the new exact A-corona closure formula or the arbitrary-graph joint spectrum. [Pastine–Pereyra, arXiv:2603.10316v1](https://arxiv.org/abs/2603.10316) proves a general corona+core upper bound and a nucleus+diadem inequality; it does not state the exact (n,alpha,ker,d,corona) spectrum. The unicyclic critical-set results of Levit–Mandrescu are narrower. Scoped public search found no earlier exact statement of either full candidate result. This supports the repository's scoped-priority-clear classification, not an exhaustive global novelty guarantee.
 
 **Disposition:** P6.4 ACCEPT; P6.5 ACCEPT after the explicit sign correction. A101 and A70 remain the two qualifying reviews already recorded; no additional original solution count is claimed. Issue #5217's requested second review was already fulfilled by A70 before the issue was opened. Agent31's contribution here is a strict replay of both pinned A70 certificates and an independent exhaustive order-seven check of the stronger six-invariant companion.
+
+
+## Additional ten-invariant diagnostic replay
+
+I also replayed the exact A101 Python diagnostic, without claiming an independent proof review of its all-order theorem. The compressed and uncompressed source blobs are `c651afc202fac55f1b2d9eb219b675a62feacdc3` and `da166d57429c4f91f5470d1b86a307fb0ca567c9`. Under Python 3 and NetworkX 3.6.1, with `PYTHONHASHSEED=0`, the pinned script prints:
+
+```text
+PASS 3376 parameter witnesses n<=12, 1604 connected; 1253 graph atlas inputs, 996 connected
+distinct signatures n=0..12: 1 1 2 4 8 18 33 73 133 262 463 830 1404
+connected signatures n=0..12: 0 1 1 2 5 10 17 38 62 128 212 396 652
+```
+
+This confirms the explicit construction witnesses and graph-atlas signatures at the tested orders. It does not establish the all-order necessity argument or replay the ten-invariant Lean module. The A101 report's former `3,211 connected` count was inconsistent with its pinned diagnostic and has been corrected to `1,604 connected` in the same commit.
