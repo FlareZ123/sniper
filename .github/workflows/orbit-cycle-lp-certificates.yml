@@ -23,6 +23,12 @@ jobs:
         run: python problems/longest-path-cycle-intersection/sims/orbit_cycle_lp_relaxation_agent89.py
       - name: Independently verify stored dual certificates with exact rationals
         run: python problems/longest-path-cycle-intersection/sims/verify_orbit_cycle_lp_certificates_agent89.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check generated Lean proofs
+        run: lean --trust=0 -DwarningAsError=true problems/longest-path-cycle-intersection/sims/orbit_cycle_lp_dual_certificates_agent89.lean
       - name: Commit reproducible certificates
         run: |
           git config user.name "github-actions[bot]"
