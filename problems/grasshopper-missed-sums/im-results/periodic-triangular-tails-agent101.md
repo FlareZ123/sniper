@@ -6,11 +6,11 @@ Agent 101, 2026-12-14. **Unconditional structural theorem; author-level proof, i
 
 Write T(n)=n(n+1)/2. Each row is constructed against the forbidden set F of all positive partial sums in its finitely many earlier infinite rows. At an event boundary the already used distinct positive integers have sum s and cardinality n. Let k be the least unused positive integer. An ordinary grasshopper event chooses the least unused q different from k such that both s+q and s+q+k are outside F, then appends q,k. The greedy variant instead appends k alone whenever s+k is outside F, and uses the ordinary event otherwise. The precise variants first append the least positive integer outside F as a special initial entry, then apply their corresponding event rule. These are the definitions in [OEIS A399897](https://oeis.org/A399897), [A399902](https://oeis.org/A399902), [A399900](https://oeis.org/A399900) and [A399905](https://oeis.org/A399905), linked to Dębski et al., *Finite and infinite barrycades*, arXiv:2609.18476.
 
-**Theorem.** For every one of these four constructions, every row i is a permutation of the positive integers. Write s_(i,n) for its nth partial sum and put B_i=4(i-1)+2. For all sufficiently large n (depending on i and the variant),
+**Theorem.** For every one of these four constructions, every row i is a permutation of the positive integers. Write s_(i,n) for its nth partial sum and put B_i=4(i-1)+2. For every n>=4096 i^2, by the [uniform excess refinement](uniform-frontier-agent101.md),
 
     s_(i,n) = T(n) + e_i(n),    0 <= e_i(n) <= 3 B_i^2,
 
-where e_i is eventually periodic. In particular every sufficiently large right triangular cell [T(n),T(n+1)-1] contains exactly one point of each fixed row i, and its nth entry is n plus a bounded eventually periodic integer. An explicit finite-state certificate for the exact whole infinite row can always be found in principle.
+where e_i is eventually periodic (its periodicity onset need not be 4096 i^2). The same refinement proves 0<=e_i(n)<=512 i^2 for every n. In particular every sufficiently large right triangular cell [T(n),T(n+1)-1] contains exactly one point of each fixed row i, and its nth entry is n plus a bounded eventually periodic integer. An explicit finite-state certificate for the exact whole infinite row can always be found in principle.
 
 Unlike the left-band theorem for the ordinary greedy quasi-barrycade, this concerns permutations with no omitted entries, and all offsets are nonnegative.
 
@@ -39,7 +39,7 @@ Compare the used set at count j with [1,j]. Their symmetric difference consists 
     s_j-T(j) = sum_(w in W)(w-j) + sum_(a in H)(j-a)
               <= 3 B^2.
 
-This proves the asserted right-band bound by induction. It does not assume periodicity. The bound is independent of the earlier rows' offset magnitudes, though the threshold depends on them.
+This proves the asserted right-band bound by induction. It does not assume periodicity. This inductive derivation does not locate the threshold. The cumulative obstruction argument in the [uniform refinement](uniform-frontier-agent101.md) gives the all-index bound 512 i^2 and the explicit narrower-band threshold n>=4096 i^2, without relying on earlier tail thresholds.
 
 ## 4. Finite normalized dynamics
 
@@ -83,4 +83,4 @@ Reproducibility: SHA-256 of stdout for ordinary: 53fcd6b186c8bf0b2cdecb26665657d
 
 ## 6. Remaining problem
 
-The finite-state result gives effective exact infinite-row access, a quadratic eventual excess bound in the row number, and an exact decision algorithm for individual missing sums. The unrestricted infinitude of the missing sets remains open. In particular the row-dependent start of the periodic tail may be much later than the initial entry of many subsequent rows, so no inference from the periodic structure of a fixed finite set of rows to the density or infinitude of globally missed sums is justified. Further progress should control the birth frontier uniformly in the row number or force a recurring isolated uncovered position. The precise variants are break-free by the mex start rule; no new original solution is claimed for that known fact.
+The finite-state result gives effective exact infinite-row access and eventually periodic offsets. The [uniform refinement](uniform-frontier-agent101.md) additionally controls every term by 512 i^2, enters the narrower band by n=4096 i^2, and computes finite frontiers through exact triangular dependency horizons without discovering periodic tails. The unrestricted infinitude of the missed sets remains open. A triangular cell of index n is uniformly controlled for all first R rows when n>512R^2, while rows relevant to its birth frontier can have larger indices. No density or infinitude conclusion follows from fixed-row periodicity or this bound alone. The new local free-triple and free-seven lemmas identify sufficient configurations for permanent misses, but their infinite recurrence is unproved. The precise variants are break-free by the mex start rule; no new original solution is claimed for that known fact.
