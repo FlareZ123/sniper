@@ -52,3 +52,24 @@ This proves the theorem, with remaining labels exactly N-3(n-1)k-2k-(k+1)=nk.
 For two weights, all even-depth vertices including the hub have weight H'. The disjoint nonhub even supports use (3n-1)k labels, so 2nH'<=(3n-1)((5n+1)k+3), and 2H'>=(k+1)(k+2). The known A68 argument excludes k>=15n-5. The construction above shows that existence of equal-sum disjoint supports alone cannot strengthen that bound for n>=3; any stricter obstruction must exploit the incidence/path assignment or additional constraints. The new partition supplies a uniform starting point for exact colored matching searches at arbitrary lengths. It differs from A1's n=5 partition in the reserved pair locations and endpoint adjustment. The separate [length-ten certificates](length10-boundary-agent35.md) establish actual labelings only for their listed cases.
 
 [Exact literal replay](../sims/even-support-agent35.py) verifies the formula and hub construction on 7,645 instances including both upper-frontier cases for n=3..80. The proof is universal and independent of finite diagnostics. No claim is made of kernel verification of this new theorem or of completing Problem 3.5.
+
+
+## 4. Exponentially many distinct support partitions
+
+For n>=5 and 14<=k<=15n-6, the same H and same hub set admit at least 2^floor((k-2)/2) distinct partitions. This is a constructive family, not a random-existence bound.
+
+Keep the initial triples of Section 1. Now m>=2k. On the high tail Y0=[C+1,C+2k], use the reflection rho(y)=H+m-y=2C+2k+1-y. It pairs the k consecutive two-element blocks B_r={C+2r+1,C+2r+2}, r=0,...,k-1, with B_(k-1-r).
+
+If k is even, independently choose one entire block from every reflected pair. If k is odd, do the same except that the central block contributes just y0=C+k+1 when H is even, or y0=C+k when H is odd. In the latter case force the immediately adjacent block pair to select the right-hand block; this excludes y0-2. Let Y be the k selected high labels. Then rho(Y)=Y0 minus Y.
+
+Reserve pairs {H-y,y} for y in Y. Their low labels c=H-y lie in [C+1-m,C+2k-m], which is within the initial c-coordinate interval because m>=2k. For each such c shift its triple's c-coordinate up and a-coordinate down by a common amount:
+* if H is even, shift by m;
+* if H is odd, shift odd c by m+1 and even c by m-1, except that the singleton c0=H-y0 (when k odd) is even and is shifted by m.
+
+For H even each chosen two-element low block starts even and ends odd, and the shifted c-labels are just its translate by m. For H odd each low block starts odd and ends even; the two shifts exchange the translated endpoints. The singleton also translates by m. Thus the moved c-labels exhaust rho(Y), avoiding all reserved pair labels. Every shifted second-family a becomes A+1+x in the H-even case, using the just-vacated first-family a of c-1; it becomes A+x in the H-odd case, using that of c+1. All such placements are distinct and >=A.
+
+Moved first-family a-labels are below A: since c>=C+1-m, their x<=floor((m-1)/2), and their displacement is at least m-1. They are at least A-m-1, hence avoid the fixed hub interval [1,A-m-2]. Among ordinary first-family moves the shift is constant, so their a-labels are distinct. The only possible collision is the H-odd singleton moved by m rather than m-1: this could collide with the ordinary first-family x0-1, i.e. c0+2. Our forced adjacent choice excludes y0-2, so c0+2 is not moved. This proves pairwise disjointness and preservation of H. The fixed hub of Section 2 remains valid.
+
+There are 2^(k/2) choices for even k, 2^((k-1)/2) for odd k and even H, and 2^((k-3)/2) for odd k and odd H. Different Y give distinct unordered pair collections because the high member of each reserved pair lies in Y0 and the low member is below Y0. This implies the stated uniform bound.
+
+The [family diagnostic](../sims/even-support-family-agent35.py) checks 13,340 seeded partitions for n=5..30 and all k in 14..min(120,15n-6). This family also supplied new length-ten search initializations leading to actual k=45 and k=47 certificates; subsequent same-sum trades and permutation repair need not preserve the initial support pattern. The incidence condition is still not implied by the support theorem.
