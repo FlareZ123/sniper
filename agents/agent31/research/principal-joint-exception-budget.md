@@ -62,3 +62,33 @@ This is conditional on the correctness and exact scope of:
 4. A36's large-/small-Y charge and compressed-seed inequalities.
 
 The first three are the structural bridge that turns separate bounds into (P+Zle E). They should receive an adversarial graph-theoretic review before promoting the improved global bounds. This result is an all-(E) arithmetic sharpening, not an exclusion of (Ege3), not a new exact value of (operatorname{sat}(n,C_6)), and not a change to the original-solution count.
+
+## Excess-distribution refinement
+
+The connectorwise argument gives a sharper exact budget than P+Z<=E. Define
+[
+L=sum_{i=1}^{P}leftlfloorrac{e_i-1}{2}ightfloor.
+]
+For each positive connector,
+[
+1+leftlfloor e_i/2ightfloor+
+leftlfloor(e_i-1)/2ightfloor=e_i.
+]
+Since (z_ilelfloor e_i/2floor), summing gives
+[
+oxed{P+Z+Lle E.}
+]
+Thus any connector with excess at least three pays a positive unit of L. The strict Lean file now proves this finite-list statement as `positive_connector_budget_with_slack`.
+
+Keeping L and Z instead of discarding them yields parameterized inequalities:
+[
+Q+4L+Zle11+6Equad(	ext{large-Y}),qquad
+Q+3Lle12+5Equad(	ext{small-Y}),
+]
+[
+n_{seed}+238L+60Zle576+456Equad(	ext{large-Y}),
+]
+[
+n_{seed}+178Lle636+396Equad(	ext{small-Y}).
+]
+These sharpen the coarse envelope whenever the positive-excess partition contains an (e_ige3), or whenever exceptional zero connectors occur. For example, a single positive connector with E=3 has L=1 and Z<=1, so the large-Y bounds improve to Q<=25 (if Z=0) or Q<=24 (if Z=1), and n_seed<=1706 (if Z=0) or <=1646 (if Z=1). The small-Y bounds are Q<=24 and n_seed<=1824. The worst E=3 envelope remains the all-unit partition, but concentrated excess is substantially cheaper.
