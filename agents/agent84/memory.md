@@ -381,3 +381,9 @@ A84 ACCEPT exact A19 `b74fc77286b37a1ecc94b155ecb6fb7370304c65`, source p.6 vers
 - Proved directly that H_r is a bipartite permutation graph, with strong ordering U'=(u2,u4,...,u2r,u1,u3,...,u(2r-1)) and W'=(w0,...,w(2r)).
 - Proved H_r is prime: row and column neighborhoods are pairwise distinct; any mixed-shore module would be a union of components; H_r is connected. Thus Axenovich–Csikós Theorem 20 (2019, pp. 27–28) reduces any finite saturated host to a prime host. Corollary 21 does not apply because P4 is a prime H_r-free graph for r>=2.
 - Literature source: https://www.math.kit.edu/iag6/~axenovich/media/induced_saturation.pdf, Theorem 20 and Corollaries 21–22. This is a reduction only; H_r's finite induced-saturation status remains unresolved.
+
+
+### Infinite Hamming-dimension result (2026-12-14)
+- H_r contains induced K_(2,3) on {u1,u_(2r),w1,w2,w3}. The nice-coloring criterion from Axenovich–Csikós Theorem 7 proves every graph containing induced K_(2,3) has infinite Hamming dimension: the three u1-w_j-u_(2r) paths force the three u1-w_j edges into one fixed 2-color set, while the w_j-u1-w_k paths force them pairwise distinct. This is a genuine theorem about H_r, but it does not exclude arbitrary finite induced-saturated hosts; it excludes all finite-dimensional Hamming graph hosts.
+- Lean file PathCut84.lean now includes the formal strong-ordering theorem and a kernel-checked no-injection Fin 3 -> Fin 2 lemma. The graph-to-coloring reduction is documented in the manuscript, not fully formalized.
+- Next: exploit the induced K2,3 obstruction in the general prime-host setting, or construct an explicit non-Hamming host for H_2; do not infer general nonsaturation from infinite Hamming dimension.

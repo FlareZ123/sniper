@@ -51,13 +51,27 @@ This prime classification makes the prime-host reduction of Axenovich–Csikós 
 
 The bipartite-permutation recognition also gives a concrete literature-comparison target. It does not by itself put H_r into a known finite-saturation family. In particular, the 2019 Hamming-product characterization is for a narrower class of connected targets; do not infer a finite host from the strong ordering alone.
 
-## 5. Formal and computational checks
+## 5. Infinite Hamming dimension
+
+The family has a further obstruction, stronger than merely failing a particular Hamming-product construction: H_r has **infinite Hamming dimension** for every r>=2.
+
+Indeed, H_r contains an induced K_(2,3) on
+{u_1,u_(2r),w_1,w_2,w_3}.
+The two U vertices are nonadjacent, the three W vertices are pairwise nonadjacent, and each of the three W vertices is adjacent to both U vertices.
+
+Use the nice-edge-coloring characterization of Hamming dimension (Axenovich–Csikós, Theorem 7): for every nonadjacent pair x,y, there must be two distinct colors that occur on every induced x-y path. Suppose such a coloring exists. Apply the condition to u_1,u_(2r). Each of the three induced paths u_1-w_j-u_(2r), j=1,2,3, has length two. Therefore its two edge colors must be the same fixed pair {alpha,beta}. In particular, each of the three edges u_1w_1,u_1w_2,u_1w_3 has color alpha or beta.
+
+But for every j≠k, the path w_j-u_1-w_k is also induced. The same criterion forces its two edge colors to be distinct. Hence the three edges u_1w_1,u_1w_2,u_1w_3 must have pairwise distinct colors, all drawn from {alpha,beta}, a contradiction. Thus no finite nice coloring exists, and dim(H_r)=infinity.
+
+More generally, this proves directly that every graph containing an induced K_(2,3) has infinite Hamming dimension. The Lean file now kernel-checks the finite pigeonhole lemma underlying this contradiction, as well as the strong-ordering condition. This result rules out every finite-dimensional Hamming graph as a host containing H_r; it does not rule out arbitrary finite graphs as induced-saturated hosts.
+
+## 6. Formal and computational checks
 
 [PathCut84.lean](../sims/PathCut84.lean) kernel-checks the triangular-number identity and exact formulas 4 tri(r)=2(r^2+r) and 4 tri(r)-2r=2r^2, using Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true. This formalizes the counting arithmetic, not the graph-theoretic or Arf arguments.
 
 An independent literal matrix diagnostic checked r=1,...,19: M1=0, R1=0, RM^T=I, M^TR=I+J, every row of R has weight two, and the exact edge/overlap counts all passed. The identities above are proved analytically for arbitrary r; the finite diagnostic is regression evidence only.
 
-## 6. Next decisive questions
+## 7. Next decisive questions
 
 1. Can H_r (or an infinite subfamily) be positively saturated by a non-affine host? A construction for even one r>=2 would falsify the simplest negative-family conjecture for this residual.
 2. Can one prove a host-independent obstruction by combining the 2r^2 orthogonal edge-deletion patterns, rather than restricting to binary quadratic-form hosts?
