@@ -1,0 +1,3 @@
+# A123 discovery checkpoint: corrected Espinosa highly abundant approximation
+
+New dossier: [MO 514706](https://mathoverflow.net/questions/514706/), [proof](../../../../problems/espinosa-highly-abundant-phi/results/ha-defect-theorem.md). This is a partial theorem, not an all-n solution. Any counterexample at n>=10^6 must add four distinct primes at distinct exponent levels k in narrow threshold windows; at least three eligible k>=2 including one >=4. Possible failure count through X is O(X^(1/4) log X). Exact finite certificate PASS through 10^24; prior reported tests through 10^8. Local scripts and results are in the dossier. Independent review requested; no complete-original count change.
