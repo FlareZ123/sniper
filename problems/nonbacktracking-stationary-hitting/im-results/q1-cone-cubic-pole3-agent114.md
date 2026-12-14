@@ -794,33 +794,53 @@ For each e=uv, center the indicator of its two endpoints:
 
     y_e=1_{u,v}-(2/X)1.
 
-Its energy is 2-2W_e, its squared norm is123/62, and its cross coordinate
-on each of the q_e columns containing u,v is39/31. The same localized
-variational test as in section9, with d=ds/s0 and
-rho=c^2/(L^2*s0*go), gives
+Its energy is 2-2W_e and its squared norm is123/62. Its centered cross
+coordinates are39/31 on the q_e columns containing both endpoints,
+8/31 on the 2438-2q_e columns containing exactly one, and -23/31 on
+the remaining columns. In the variational test for B_o^(-1), take the
+positive part of this cross vector divided by go. All nonzero trial
+coordinates have the same sign, so the nonpositive off-diagonal entries
+of B_o give a lower bound equal to the sum of their squares divided by
+go. With d=ds/s0 and rho=c^2/(L^2*s0*go), this proves
 
-    2-2W_e >= d*(123/62)+rho*q_e*(39/31)^2.
+    2-2W_e >= d*(123/62)
+               +rho*[q_e*(39/31)^2+(2438-2q_e)*(8/31)^2].
 
 Sum over the four exceptional edges. No condition on the other cross
 coordinates or on opposite-graph edges between event classes is used.
 The result is the exact necessary inequality
 
     sum_{e in I} W_e <=
-      [8-4d*(123/62)-rho*3286*(39/31)^2]/2
-      =88866490253667847427296518049215113924
-       /149943999200207481240270970600477338005
-      <0.592665.                                     (13)
+      [8-4d*(123/62)-rho*(3286*(39/31)^2+3180*(8/31)^2)]/2
+      =2184431159792928664294129921973742228924
+       /4648263975206431918448400088614797478155
+      <0.469946.                                     (13)
 
 Equivalently, since Z_e=ci/L^2+s0 W_e on F edges,
 
     sum_{e in I} Z_e <=4ci/L^2+s0*(the bound in (13))
-                     <0.000002274160.
+                     <0.000002186369.
 
-This does not exclude the remaining case. The inherited lower bound
-is only sum_e W_e>=4ell, approximately -1.621997, which is compatible
-with (13). A contradiction from this route would require a stronger
-lower bound on these four signed weights or further control of the
-opposite graph's interaction with their four column classes.
+There is a complementary improvement to the lower bound. An edge of
+G_* has zero endpoint overlap. Its centered cross vector has848 entries
+equal to -23/31. Use only these negative coordinates as the trial vector;
+their products again have one sign. Thus every G_* edge satisfies
+
+    W_e<=qG=1-[d*(123/62)+rho*848*(23/31)^2]/2,
+    qG=8800562711137238747875727631844200089009
+       /13944791925619295755345200265844392434465.
+
+Each exceptional endpoint has two G_* neighbors. Its W-row sum is1,
+so each exceptional weight is at least1-2qG. Consequently
+
+    sum_{e in I} W_e >=4(1-2qG)
+      =-14625333986620726961625019991376030974212
+        /13944791925619295755345200265844392434465
+      >-1.048803.                                    (14)
+
+The exact bounds (13)--(14) remain compatible; they do not exclude the
+connected case. A contradiction from this route needs additional weight
+control or information about the opposite graph between column classes.
 
 ## Reproduction and remaining work
 
