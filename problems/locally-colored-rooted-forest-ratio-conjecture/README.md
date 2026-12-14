@@ -24,7 +24,7 @@ This is a single two-sided enumeration problem. The original signed ((m=2)) rati
 - Theorem 1.2(1): (f_n^{(m)}<2t_n^{(m)}) for (n\geq3,m\geq2), by an explicit injection from disconnected forests to trees.
 - Theorem 1.2(2): (t_n^{(2)}<2f_{n-1}^{(2)}), by a separate injection. This does not extend to (m\geq3): for (m=3), (t_{12}^{(3)}>2f_{11}^{(3)}).
 - Theorem 1.3: for each fixed (m\geq2), both coefficient sequences (t_n^{(m)}) and (f_n^{(m)}) are eventually log-convex.
-- Theorem 4.1: for each fixed (m), both sequences have square-root singularity asymptotics with common exponential rate (ho_m^{-1}), and
+- Theorem 4.1: for each fixed (m), both sequences have square-root singularity asymptotics with common exponential rate (\rho_m^{-1}), and
 \[
 \lim_{n\to\infty}\frac{t_n^{(m)}}{f_{n-1}^{(m)}}
 =\frac{1}{\rho_mG_m^F(\rho_m)}.
