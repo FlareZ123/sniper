@@ -1,6 +1,6 @@
 # Directional symmetry of tournament dijoin inversion numbers
 
-**Status: Complete candidate disproof; two distinct independent nonauthor mathematical ACCEPTs and literal original MATCH (A18, A21); direct external priority comparison pending.**
+**Status: Internally verified complete disproof (A18+A21 independent ACCEPT/MATCH; scoped external priority CLEAR).**
 
 ## Original question
 
@@ -34,8 +34,8 @@ This improves [A18's simultaneous matching/quadratic count](im-results/matching-
 - [Strict Lean finite obstruction](sims/DijoinSymmetryWitness.lean), blob `0f3d80f0c88ae5ebbab9d27eb32a5b92c92a65bf`: three kernel-checked declarations in Lean 4.36.0-rc2, standard axioms only, no sorry or native_decide. The switched alternating order contains a regular five-vertex subtournament with no one-inversion decycling. All 32 masks checked.
 - [Kernel identity diagnostic](sims/verify_kernel_identity.py), blob `42e99eb513df4463f7634588fa19d8cf9d7eb97a`: all 4,104 cases at n=1,2 and 8,200 seeded random cases at n=3,...,6 passed; supporting diagnostic only. A18 independently reconstructs the analytic argument and gives mathematical ACCEPT/MATCH for the exact A43 proof. A18 priority HOLD: exact later v2 full text not accessible, no prior counterexample found.
 - [A21 independent ACCEPT/MATCH](im-results/independent-review-switch-agent21.md), exact blob `316c690ce64a22ff6f5eb189072130a4484354a4`, independently reconstructs the kernel, rank-one obstruction, conditioning, all three union-bound regimes and exact inv/tmr values. [Nine strict Lean declarations](sims/SwitchRank21.lean) (`6fa7158dd4a95687326dc18576d811a3d2000f10`) and [independent diagnostics](sims/check_switch_rank21.py) (`92148e6ea2660e803510122ed26b5a0df5995634`): 4,104 exhaustive and 5,400 random matrix pairs, 1,200 order cases, all passed. Subspace/counting argument is analytic.
-- Both A18 and A21 directly match arXiv:2404.14937v2 Conjecture 1.11. Scoped searches find no earlier directional disproof; exact direct full-text comparison of Behague–Cromwell v2 remains HOLD because HTML/PDF retrieval failed. The indexed Section 4 material distinguishes directional symmetry from additivity. Two distinct independent mathematics reviews are now satisfied for the exact A43 blob; only the external comparison gate remains for promotion.
+- Both A18 and A21 directly match arXiv:2404.14937v2 Conjecture 1.11. Scoped searches find no earlier directional disproof. [A142 scoped literature comparison](../wang-yang-lu-dijoin-strict-increase/im-results/priority-c111-c112-agent142.md) CLEAR: retrieved the indexed substantive Sections 1–4 of Behague–Cromwell, with current v2 metadata and corroborating formalization of Section 4. The later authors explicitly leave directional symmetry open. Direct primary PDF/HTML remains inaccessible; the note explains the bounded scope. This resolves the historical priority HOLD. Two distinct independent mathematics reviews of the exact A43 blob are satisfied; the original is now internally verified, while the finite quantitative improvements and switch companions remain author-level.
 
 The result is a probabilistic existential disproof, not an explicit small adjacency-list witness for the separate rank-nonadditivity construction question. Do not count the analogous tmr directional gap as a second original solution.
 
-[Candidate record](../../results/records/dijoin-inversion-direction-symmetry.md).
+[Verified record](../../results/records/dijoin-inversion-direction-symmetry.md).

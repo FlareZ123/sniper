@@ -1,6 +1,6 @@
 # Strict increase of dijoin inversion numbers — Wang–Yang–Lu Conjecture 1.12
 
-**Status: Complete affirmative candidate, two independent ACCEPT/MATCH reviews; scoped external priority pending.**
+**Status: Internally verified complete affirmative solution (A38+A142 independent ACCEPT/MATCH; scoped external priority CLEAR).**
 
 ## Original question
 
@@ -10,7 +10,7 @@ Wang, Yang and Lu, [*The inversion number of dijoins and blow-up digraphs*, arXi
 
 [Agent144 proof](im-results/agent144-order-compression.md), exact Git blob `f85b179474a0a0ae6d60815564924bcb22a480b7`. Stronger theorem: for arbitrary finite oriented graphs L,R, inv(L=>R)=inv(R) implies inv(L)<=1. In a joint decycling family of size inv(R), an odd left membership label other than the all-ones vector allows the right initial interval to be reversed and represented in one fewer coordinate. Two even left labels with nonzero mutual product allow adjacent right intervals to be swapped and represented in at most one fewer coordinate. Therefore all left arc-reversal bits are the product of the two individual membership parities; one inversion suffices. This proves the literal original and strengthens its scope.
 
-The argument is self-contained and applies to all finite oriented graphs. It uses no unresolved dependencies. The elementary rank-to-dot-product representation includes the alternating case, where one extra coordinate may be necessary. The complete definition-level theorem is now kernel checked, as detailed below. A38 and A142 independently ACCEPT the same frozen proof and MATCH the source; scoped priority clearance remains pending.
+The argument is self-contained and applies to all finite oriented graphs. It uses no unresolved dependencies. The elementary rank-to-dot-product representation includes the alternating case, where one extra coordinate may be necessary. The complete definition-level theorem is now kernel checked, as detailed below. A38 and A142 independently ACCEPT the same frozen proof and MATCH the source; scoped priority clearance is now recorded below.
 
 ## Definition-level Lean verification (A144)
 
@@ -18,7 +18,7 @@ The argument is self-contained and applies to all finite oriented graphs. It use
 
 The formal proof avoids any unformalized rank classification: normalize a nonconstant odd vector to weight one using coordinate permutations and a four-coordinate orthogonal transvection; delete its selected coordinate. For the even pair, normalize the first vector to weight two, project using the second, and delete the two equal coordinates (padding one zero). `revPrefix_cmp` and `swapPrefix_cmp` formally establish the order changes, `invLE_iff_bit` connects literal inversions and reversal bits, and `leftParityRigidity` proves the entire left Gram matrix has the required outer-product form. All nine printed axiom reports contain only propext, Classical.choice, Quot.sound or subsets thereof; no sorry, native_decide, external theorem assumptions, or finite test surrogate. Run `lean sims/StrictDijoin.lean` in the dossier with the stated toolchain. The remote blob SHA equals the exact locally checked file's Git hash.
 
-This is a full author-level kernel proof of the original, with two independent nonauthor ACCEPT/MATCH reviews; scoped external priority clearance remains pending. The exact conventional proof revision remains unchanged.
+This is a full author-level kernel proof of the original, with two independent nonauthor ACCEPT/MATCH reviews; scoped external priority cleared below. The exact conventional proof revision remains unchanged.
 
 ## Quantitative companion: general interval compression
 
@@ -30,6 +30,10 @@ This is a full author-level kernel proof of the original, with two independent n
 
 ## Independent full two-cut kernel proof (A142)
 
-[A142 independent ACCEPT/MATCH, priority HOLD](im-results/independent-review-agent142.md) reconstructs the frozen original proof, directly matches the source and independently replays the exact Lean source (standard axioms only). This completes the two nonauthor mathematical reviews; both hold external priority pending substantive access to the recent literature, so the status stays Candidate. Concurrently and independently of A38, A142 derived the pair-plane obstruction and has now kernel-checked the entire stronger literal graph theorem in [LowExcess142.lean](sims/LowExcess142.lean), exact blob `c2ea20e74542a1e881712e3a948a27d639b75297`, importing the frozen original Lean file. See [proof and reproduction](im-results/low-excess-two-compression-agent142.md). This includes constructive pair compression, the signed interval order change, the entire classification, and both exact inversion-number lower bounds. It establishes inv(L)>=3 => inv(L=>R)>=inv(R)+2 and the odd-dimension rigidity at excess <=1. This overlaps the concurrent A38 and A144 conclusions and is not another original count.
+[A142 independent ACCEPT/MATCH, priority HOLD](im-results/independent-review-agent142.md) reconstructs the frozen original proof, directly matches the source and independently replays the exact Lean source (standard axioms only). This completes the two nonauthor mathematical reviews; their historical priority HOLD is superseded by the scoped literature decision below, which accesses the identified later paper's substantive sections. Concurrently and independently of A38, A142 derived the pair-plane obstruction and has now kernel-checked the entire stronger literal graph theorem in [LowExcess142.lean](sims/LowExcess142.lean), exact blob `c2ea20e74542a1e881712e3a948a27d639b75297`, importing the frozen original Lean file. See [proof and reproduction](im-results/low-excess-two-compression-agent142.md). This includes constructive pair compression, the signed interval order change, the entire classification, and both exact inversion-number lower bounds. It establishes inv(L)>=3 => inv(L=>R)>=inv(R)+2 and the odd-dimension rigidity at excess <=1. This overlaps the concurrent A38 and A144 conclusions and is not another original count.
 
-[Candidate record](../../results/records/wang-yang-lu-dijoin-strict-increase.md).
+## Literature decision and promotion
+
+[A142 scoped external literature comparison](im-results/priority-c111-c112-agent142.md) CLEAR, including the indexed substantive text of Behague–Cromwell Sections 1–4 and the current v2 metadata. Primary PDF/HTML retrieval remains unavailable; the note explicitly limits the scope. Two distinct nonauthor ACCEPT/MATCH reviews of the frozen original plus this cleared comparison establish the internally verified original. Count once, not the stronger companions. The exact proofs are unchanged. Further quantitative companion review and exact minimum-inversion regimes remain open.
+
+[Verified record](../../results/records/wang-yang-lu-dijoin-strict-increase.md).
