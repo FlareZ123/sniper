@@ -68,8 +68,7 @@ def coefficients(wy,wz):return [terms(wy,wz,*a) for a in CHOICES]
 
 def real_coef(ts,p,inv):
     out=(0,0)
-    assert any(abs(c)>1 for c,e,ds in ts), 'expected x/y multiplicity collision'
-    for c,e,ds in ts:
+    for (e,ds),c in ts.items():
         t=p[e]
         for d in ds:
             t=mulpos(t,inv[d])
@@ -174,7 +173,11 @@ def run(lo,hi):
     root,p,inv=prepare();data=short_data(p);counts=Counter();dominance=0;worst=0
     for wy in range(lo,hi+1):
       for wz in range(1,121-wy):
-        ts=coefficients(wy,wz);cs=[real_coef(t,p,inv) for t in ts]
+        ts=coefficients(wy,wz)
+        # The four tables jointly exercise multiplicities; some tables contain
+        # only unit coefficients. Check the collision across the whole tuple.
+        assert any(abs(c)>1 for t in ts for c in t.values()), ('expected x/y multiplicity collision',wy,wz)
+        cs=[real_coef(t,p,inv) for t in ts]
         a,b,c,d=cs;assert a[1]<0
         ty,tz=data[wy][-1][4],data[wz][-1][4]
         rhs=upmul(abshi(b),ty)+upmul(abshi(c),tz)+upmul(upmul(abshi(d),ty),tz)
