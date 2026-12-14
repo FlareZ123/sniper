@@ -83,6 +83,14 @@ The function D(w)=(w-2/9)(1-w) is concave, so its minimum on each interval is at
 
 The case c=0 is the remaining obstruction for this local argument: then k=7 and the lower bound is 15/64, but the parallel-path upper bound is only w_e<=1, which permits D_e=0. Thus a four-cut edge with disjoint endpoint neighborhoods is the specific residual type that still needs a multi-aggregate argument. The result does not assume or establish a global upper bound on effective resistance.
 
+## Small-core size consequence
+
+The two seven-element sets N_u and N_v lie in V(G) minus {u,v}, which has n-2 vertices. Inclusion-exclusion gives
+
+    c=|N_u∩N_v| >= 14-(n-2)=16-n.
+
+Together with c<=3 for a four-edge cut, this proves that an 8-regular four-edge-cut core must have at least 13 vertices. For n<=12 there are no four-edge cuts at all. For n<=15, every four-cut edge has c>=1 and therefore D_e>=10/1521. The exceptional c=0, disjoint-neighborhood case can occur only when n>=16.
+
 **Rejected shortcut (important):** even when a four-edge cut is a bond (both induced shores are connected in G), it is false that every spanning tree uses exactly one cut edge. The restrictions of a spanning tree to the two shores can be disconnected, so a tree may use several crossing edges. Thus one cannot set the sum of the four cut-edge leverage probabilities equal to 1 without an additional argument. This does not resolve the c=0 case.
 
 ## Formal evidence
