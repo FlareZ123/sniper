@@ -111,7 +111,9 @@
       "compile": {
         "return_code": 1,
         "seconds": 247.675,
-        "log": "OddFinite91Static5-compile.log"
+        "original_log_path": "OddFinite91Static5-compile.log",
+        "observed_log_bytes": 0,
+        "note": "The failed attempt emitted no diagnostic bytes and produced no .olean. Free space was observed at389120 bytes immediately afterward. The original log path was reused by the successful rerun."
       },
       "status": "FAILED"
     }

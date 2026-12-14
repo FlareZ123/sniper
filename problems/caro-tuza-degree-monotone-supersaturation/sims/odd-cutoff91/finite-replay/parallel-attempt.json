@@ -20,7 +20,9 @@
       "compile": {
         "return_code": 247,
         "seconds": 190.233,
-        "log": "OddFinite91Dynamic-compile.log"
+        "original_log_path": "OddFinite91Dynamic-compile.log",
+        "observed_log_bytes": 0,
+        "note": "This failed attempt emitted an empty log. The original path was later reused by the successful rerun; it must not be interpreted as that failure log."
       },
       "status": "FAILED"
     },
@@ -45,7 +47,9 @@
       "compile": {
         "return_code": 247,
         "seconds": 20.746,
-        "log": "OddFinite91Static2-compile.log"
+        "original_log_path": "OddFinite91Static2-compile.log",
+        "observed_log_bytes": 0,
+        "note": "This failed attempt emitted an empty log. The original path was later reused by the successful rerun; it must not be interpreted as that failure log."
       },
       "status": "FAILED"
     }
