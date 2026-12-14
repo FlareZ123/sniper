@@ -224,3 +224,5 @@ Order-21 coupled resources: 223/292 profiles excluded (73/90 m7,67/98 m8,83/104 
 - Constructive route: near table six unit pair violations, exact histogram degree-polytope separation, Benders/local repair and anchor-conditioned LP did not yield a genuine witness or complete residual exclusion. Next research should use actual cell realization and fixed-anchor degree cuts; do not treat histogram survivors as realizable. Independent mathematical review still outstanding; issue #5167 stays open.
 
 - Equality-boundary refinement: at a=pδ, uniform B0 row forces all other B0 rows pure; collision cap plus clipped B1 mass excludes uniform rows for all n19,m7,b1,k and n23,m9,b2,k0,1. Thus unique heavy owners even on this equality boundary. Exact checker PASS; six residual order-19 LPs still survive. Counts unchanged.
+
+- Stronger final n19,m7,b1,k0..5: every owner count >=4 and B1 unmarked mixed coordinates <=3. Owner count 3 forces pattern (3,2,2,2,2,1), four pure owners and one almost-pure; mixed collision gaps 62,48,32,17,5,3 if B1 pure, and otherwise its mass cannot reach seven. Proof appended to order-23 note; no count change.
