@@ -2742,7 +2742,7 @@ instance (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 : Fin 4) : Decidable (Claim s0 s1 s2 s3 
 
 theorem forall_fin4 {P : Fin 4 → Prop}
     (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) : ∀ x, P x := by
-  exact Fin.cases h0 (Fin.cases h1 (Fin.cases h2 (Fin.cases h3 Fin.elim0)))
+  exact Fin.cases h0 (Fin.cases h1 (Fin.cases h2 (Fin.cases h3 (fun i => Fin.elim0 i))))
 
 def left27 : List Nat := [2, 3, 5, 6, 8, 11, 12, 14, 15, 17, 20, 21, 23, 26]
 def right27 : List Nat := [0, 1, 4, 7, 9, 10, 13, 15, 16, 18, 19, 22, 24, 25]
