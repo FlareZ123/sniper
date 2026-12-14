@@ -29,12 +29,7 @@ theorem star_root_accounting (f q m u : Nat)
     f + (u - 1) ≤
       (f - q) + (if m = 0 then 4 else 0) +
         (q + m - 1) + (u - max m 1) := by
-  by_cases h : m = 0
-  · simp only [h, if_pos rfl]
-    omega
-  · have hmpos : 1 ≤ m := by omega
-    simp only [if_neg h, Nat.max_eq_left hmpos]
-    omega
+  split <;> omega
 
 theorem root_negative_omission (selected q m omitted : Nat)
     (hslots : selected + omitted = 5)

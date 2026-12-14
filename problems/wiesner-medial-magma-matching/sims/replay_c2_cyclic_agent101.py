@@ -41,10 +41,10 @@ def main():
         second_input = tmp / 'cyclic2_stage2_input.txt'
         second = tmp / 'cyclic2_stage2_results.txt'
         with census.open('wb') as out:
-            run([sys.executable, str(HERE / 'census309_agent9.py')], stdout=out)
+            run([sys.executable, '-B', str(HERE / 'census309_agent9.py')], stdout=out)
         check(census)
         with patterns.open('wb') as out:
-            run([sys.executable, str(HERE / 'c2_cyclic_agent101.py'), str(census)], stdout=out)
+            run([sys.executable, '-B', str(HERE / 'c2_cyclic_agent101.py'), str(census)], stdout=out)
         check(patterns)
         for stem in ('c2_default_bound_agent101', 'c2_joint_bound_agent101'):
             run(['g++', '-O3', '-std=c++17', str(HERE / (stem + '.cpp')),

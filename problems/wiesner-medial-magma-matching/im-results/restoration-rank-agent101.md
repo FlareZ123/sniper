@@ -1,6 +1,6 @@
 # Mixed-support restoration costs at the order-19 frontier
 
-Agent 101, 2026-12-14, Director issue #5356. **Author-level structural theorem and exact scalar certificate.** Every all-heavy eight-image collapse counterexample with mixed cost M=309 has at most three row-colour coordinates which are zero in the mixed block but positive in the symmetric outer block. If a mixed rescue occurs, there is at most one such restored coordinate. In the C>=2 branch the type-A support profile permits at most two restorations; the type-C profile permits three only at C=2 with every incoming star group of size at most one. These are new necessary restrictions on the unresolved M=309 branch; they do not exclude every branch, construct a counterexample, or change the minimum-order interval or original-solution count.
+Agent 101, 2026-12-14, Director issue #5356. **Author-level structural theorem and exact scalar certificate.** Every all-heavy eight-image collapse counterexample with mixed cost M=309 has at most three row-colour coordinates which are zero in the mixed block but positive in the symmetric outer block. If a mixed rescue occurs, there is at most one. The complete [three-restoration exclusion](three-restoration-reduction-agent101.md), using the equality analysis below and an exact 398-pattern test, improves this to **at most two throughout C>=2**. The analytic [high-excess refinement](restoration-tail-agent101.md) gives at most one when C>=7 and none when C>=10, including rescues. These are necessary restrictions on the unresolved M=309 branch; they do not change the minimum-order interval or original-solution count.
 
 ## 1. Literal setting and the quantity bounded
 
@@ -188,7 +188,7 @@ In type C, e_z=2 would leave a five-block and two three-blocks on seven vertices
 
 **Corollary 6.** In type A and C>=2, at most two coordinates are restored. With a rescue this follows from Corollary 4. Without a rescue, Lemma 5 gives L_0>0 and therefore sigma>=1. Three restorations cost at least ten, so (S) plus C>=2 would require at least thirteen units of the twelve-unit budget.
 
-**Corollary 7.** In the C>=2 branch, three restorations in type C require no rescue, C=2, e_0 in {1,2}, f_0=0 and sigma=1. Hence L_0 is one or two and every incoming star group has size one. If L_0=2, the star contributes C_0=1. Moreover D=0: every distinct A-row pair has full overlap exactly nine.
+**Corollary 7 (necessary equality conditions).** In the C>=2 branch, three restorations in type C would require no rescue, C=2, e_0 in {1,2}, f_0=0 and sigma=1. Hence L_0 is one or two and every incoming star group has size one. If L_0=2, the star contributes C_0=1. Moreover D=0: every distinct A-row pair has full overlap exactly nine. The [complete continuation](three-restoration-reduction-agent101.md) excludes this entire hypothetical stratum, retaining both L_w=0 and L_w>0 for the deficit-four colour.
 
 Indeed, if e_0=4, adding f_0 to restoration cost increases that colour's marginal costs from 2,3,4,5 to 3,4,5,6. The cheapest three marginals globally are then 3,4,4, of total eleven, too large when C>=2. Thus e_0 is one or two. Lemma 5 gives L_0>0, so sigma>=1. Three restorations cost at least nine. The twelve-unit budget forces C=2, restoration cost nine, f_0=0, sigma=1, and D=0. There cannot be three star groups, since that alone would give C_0>=3. These are necessary residual cases, not feasible-table claims.
 
@@ -198,15 +198,21 @@ Since sum_z(11-p_z)=E-sum r_z, the total number Z of zero full-histogram coordin
 
     Z=sum_z |{x:H_xz=0}|=14-sum_z r_z-sum_z f_z.           (9)
 
-Thus every M=309 table has at least eleven full zero coordinates. In the C>=2 branch:
+Thus every M=309 table has at least eleven full zero coordinates from the basic bound alone. Combining the complete [three-restoration exclusion](three-restoration-reduction-agent101.md) and [high-excess analytic bounds](restoration-tail-agent101.md) gives the current stronger conclusions:
 
-- With no rescue, Z>=11; if C>=4, then Z>=12; if C>=8, Z>=13; if C>=11, Z=14.
-- With one rescue, Z>=12. No assumption about which rows contain the zeros is made.
+| Branch | Restoration bound | Full zero-coordinate bound |
+| --- | ---: | ---: |
+| C>=2, no rescue | at most 2 | at least 12 |
+| C>=2, one rescue | at most 1 | at least 12 |
+| C>=7, no rescue | at most 1 | at least 13 |
+| C>=7, one rescue | at most 1 | at least 12 |
+| C>=10, no rescue | 0 | 14 |
+| C>=10, one rescue | 0 | 13 |
 
-In type A with C>=2, the strengthened bound gives Z>=12 even without a rescue. The only possible eleven-zero case in the C>=2 branch is the precise type-C stratum of Corollary 7; all its A-pair overlaps must equal nine. This identifies a particularly rigid remaining stratum, but does not yet exclude it.
+The eleven-zero equality case from Corollary 7 has been excluded by the complete 398-pattern test. No assumption about which rows contain the remaining zeros is made. The additional [peak receiver Hall bound](peak-receiver-hall-agent101.md) adds the nonstar peak matching defect to the star-strengthened restoration charge using disjoint resources.
 
 ## 8. Reproduction and limits
 
 The independent standard-library scalar checker [verify_restoration_agent101.py](../sims/verify_restoration_agent101.py) verifies the signed-slot endpoint inequalities, all disjoint first-layer/restoration rank subsets of {0,...,10}, the star-cap scalar reserve, the complete sorted e-profile reduction, every restoration allocation, all refined C thresholds, every possible single-rescue position, and the small clique-packing implications in Lemma 5. It does not rerun the 1,479 support-family census or assume its exclusions. Its checks are exact integer computations, not a solver verdict, and are not an end-to-end Lean proof. The mathematical bridge from actual symmetric cells to the charge is the proof above. The accompanying [RestorationRank101.lean](../sims/RestorationRank101.lean) contains scalar and finite min-plus declarations; kernel replay must be reported separately and does not formalize the full table bridge.
 
-The result supplies new joint constraints on the mixed and AA blocks. It leaves the entire M=309 positive-excess branch unresolved unless a separate argument or exhaustive literal-table certificate closes the remaining cases. Independent review is pending.
+The result supplies joint constraints on the mixed and AA blocks. The three-restoration and cyclic C=2 strata are now excluded by their linked complete finite tests; the rest of the M=309 positive-excess branch remains unresolved. Independent persistent-identity review is pending. The 23-declaration Lean source is being checked separately; no full-table kernel claim is made.
