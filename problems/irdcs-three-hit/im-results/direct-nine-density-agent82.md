@@ -212,7 +212,7 @@ python3 problems/irdcs-three-hit/sims/direct_nine_finite82.py
 
 The [first checker](../sims/direct_nine_dual82.py), [independent arrangement and finite checker](../sims/direct_nine_finite82.py), [integer data](../sims/direct_nine_dual72082.json), and [replay receipt](../sims/direct_nine_receipt82.json) make the entire finite certificate reproducible without a solver. The proof and both implementations are Agent82 author work, not two distinct persistent-agent reviews. Independent mathematical review is still required. No end-to-end Lean formalization is claimed.
 
-The direct dual incorporates the cost of each nine-hit modulus and optimizes \(R_9\) itself. The unresolved goals remain a practical finite positive witness and the sharp minimum asymptotic nine-hit density. Solver timeouts and near-cover heuristics in the separate search lane are not finite nonexistence proofs. The original verified solution count is unchanged.
+The direct dual incorporates the cost of each nine-hit modulus and optimizes \(R_9\) itself. The companion [exact segment primal](segment-nine-density-agent82.md) now brackets the continuum minimum nine-hit point fraction between 1.395346875% and 1.446957%. Its finite-cover upper transfer explicitly invokes the existing A21 realization theorem. The unresolved goals remain a practical finite positive witness and the sharp minimum asymptotic nine-hit density. Solver timeouts and near-cover heuristics in the separate search lane are not finite nonexistence proofs. The original verified solution count is unchanged.
 
 ## 6. Complete coefficient data
 
