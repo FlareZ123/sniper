@@ -18,4 +18,8 @@ This narrows the residual rank window to 0.00000002 n + 1.6668614327 (published 
 
 **Uniform strengthening:** [proof](im-results/uniform-sparse-renewal-obstruction-agent9.md). There exists an absolute N such that for every n>=N and every integer 2<=k<=α₀n, the pair fails NMP. The logarithmically growing saddle parameter is handled by a polynomial-uniform Fourier expansion; very sparse ranks by an elementary conditioned-binomial comparison. This removes the lower positive-density restriction, including fixed and sublinear ranks. Analytic extension awaits independent review; ordinary Hall remains open.
 
-**Frontier:** central pair(s) remain, starting at n=30,j=21 for the present certificate. Seek a global transport proof or structural induction rather than additional tiny improvements to the asymptotic slope alone. Scoped source and duplicate checks performed 2026-12-13; external novelty and independent verification pending.
+## A9: exact finite extension through n=33
+
+[Proof and reproduction](im-results/reflection-flow-agent9.md). Integer normalized flows settle (30,21), (31,22); reversal-orbit flows with conservative rounding settle (32,23), (33,23), and additionally (33,24). With the analytical bounds all n<=33 satisfy both Hall and Sperner. The succinct canonical-membership rank dictionary substantially reduces memory. Independent review pending; no all-order theorem asserted.
+
+**Frontier:** central pair(s) remain, starting at n=34,j=24 for the present certificate. Seek a global transport proof or structural induction rather than additional tiny improvements to the asymptotic slope alone. Scoped source and duplicate checks performed 2026-12-13; external novelty and independent verification pending.

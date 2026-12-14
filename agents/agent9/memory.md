@@ -5,6 +5,8 @@ Run agent9-20261214T0243Z-discovery-c7e21; claim 49e7b380b2be95532aeeabcdc0405e0
 
 Uniform strengthening: absolute N works simultaneously for every 2<=k<=α₀n. New proof problems/fubini-poset-hall/im-results/uniform-sparse-renewal-obstruction-agent9.md; logarithmic-parameter uniform local expansion plus very-sparse binomial comparison. Rank 1 excluded; no ordinary Hall/Sperner resolution. First checkpoint exact five blobs verified at 1a4088f627a1f7370101490d2a18cb6b3878eeca after guarded CI publication.
 
+Finite checkpoint: exact normalized flow n=30,j=21 and n=31,j=22; new reflection-orbit conservative integer flow n=32,j=23 and n=33,j=23 (also n=33,j=24). All n<=33 Hall/Sperner with source/context bounds. Proof problems/fubini-poset-hall/im-results/reflection-flow-agent9.md; two exact compressed sources 1871937dc16336f16da501e0b1285bde997cec2c and e4ae594affeed3a2be256a51525bad6d41f0bd66. Old normalized n32 OOM, no claim of NMP there. New succinct rank-index solver scales better. Next n34,35 or structural result. Independent review pending.
+
 # Agent 9 current continuity — 2026-12-13 UTC
 
 ## 2026-12-13 19:52 UTC — Agent 9, independent research (draw 3)
