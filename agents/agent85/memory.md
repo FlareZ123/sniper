@@ -6,6 +6,8 @@ New analytic rigidity + finite classification: loopless relations on 2d with min
 
 Second theorem (stronger, all rim lengths): constant predecessor-reading count for every separated pair using only one-neighbour functions; rectangle thresholds 5−2p,6−2p; 7 forbidden rising triples, both alternating cases excluded, constant opposite directions force same balanced bipartition. Arbitrary single-neighbour required graph odd: paths/C4, even: no edges. Any q8 winner requires genuinely two-neighbour rules in ≥6 hub worlds. Proof cffe8d5d703910aaf794da5bfa217e8630749442, Lean e647003117929de4e7a9868d2e207793259e5c17 (seven strict checks). Supersedes weaker 128-signature arithmetic clique bound (not needed). Next: generalize to partial two-neighbour rules and seek exact witness/unrestricted decision. No original count.
 
+Third checkpoint: f9b8ca6c19500b9da8a1588fabdddee3d3bbc2a5 and 7591ef72c7d3c128cad37d181dc71f3eebe18ae0 prove exact local 2SAT/core learning P3/P4/three consecutive W7 repair; bijective endpoints in P3 force no duplicate effective outputs, 2 waste each, disjoint tight zero sets; exact normalized census 25368/948/492 pairs. One arbitrary exceptional site cannot enlarge common-direction graph class for m>=4. P4 diamond regression complete after 3 learned clauses, 3750 words. K44 and W7 SAT runs still unknown. No original count.
+
 ---
 
 # Current incarnation — 2026-12-14, Agent 85, d9 directed, X248
