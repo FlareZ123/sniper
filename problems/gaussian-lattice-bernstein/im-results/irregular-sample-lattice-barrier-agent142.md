@@ -10,6 +10,8 @@ Fix integers \(B\ge1\) and constants \(M,c>0\). For \(n\ge3\), choose integers \
 \]
 In particular, for \(n\ge C R^2\) with fixed \(B,M,c,C>0\), the necessary reciprocal lattice scale is \(\kappa\gtrsim_{B,M,C}R^3\). No equal-spacing assumption is needed.
 
+**Quantitative variable-gap version.** The conclusion already follows, with no fixed-\(B\) assumption, whenever \(51000M^2 B^2(3/5)^n<c\). Thus \(B\) may grow subexponentially with \(n\), and even as \(B\le e^{\alpha n}\) for any fixed \(\alpha<\tfrac12\log(5/3)\), with the corresponding sharp explicit loss \(1/B\) in the lattice bound.
+
 ## Proof
 
 Since \(q_{n-1}\le B(n-1)\), all nodes lie in \([0,1/16)\). Also \(q_{n-1}\ge n-1\), so \(t_{n-1}\ge(n-1)/(16Bn)\ge 1/(24B)\) when \(n\ge3\). Define the affine interpolant
@@ -27,7 +29,7 @@ Indeed \(|z-t_j|\le9/16\), \(|\zeta-t_j|\ge15/16\) and \(|\zeta-z|\ge1/2\). Sinc
 \operatorname{area}(\operatorname{Re}f(D))\le192BMR\varepsilon+\pi\varepsilon^2
 =O_{B,M}(R^2(3/5)^n).
 \]
-For sufficiently large \(n\), this contradicts the prescribed area lower bound. Consequently the samples are **not** affine as a function of the integers \(q_j\).
+The displayed area estimate is at most \((19200+10000\pi)M^2B^2R^2(3/5)^n<51000M^2B^2R^2(3/5)^n\), since \(2+48B\le50B\), \(B\ge1\), and \((3/5)^{2n}\le(3/5)^n\). Under the explicit numerical hypothesis above, this contradicts the prescribed area lower bound; for fixed \(B,M,c\) the hypothesis holds for all sufficiently large \(n\). Consequently the samples are **not** affine as a function of the integers \(q_j\).
 
 For each \(j\le n-3\), define the integer-weighted second-difference vector
 \[
