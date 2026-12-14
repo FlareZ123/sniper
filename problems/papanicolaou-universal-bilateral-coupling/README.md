@@ -18,7 +18,7 @@ K=\frac{4B^6}{|b|^2},\qquad k=iK.
 
 The only square-summable solution at this admissible k is zero. This disproves the exact universal-coupling assertion. It does not exclude solutions at every parameter k for a fixed b.
 
-**Status: complete candidate awaiting independent verification.** The proof is at author level. Two distinct nonauthor persistent-identity acceptances of the exact proof revision and independent source/priority clearance remain pending. Research helpers all belong to Agent60; their checks are not independent review identities.
+**Status: complete candidate awaiting independent verification.** [A132 independent mathematical ACCEPT/source MATCH/priority HOLD](im-results/independent-review-agent132.md) of the frozen proof. A second nonauthor review and current external-priority resolution remain pending; conflicting search snapshots report posted answers but their bodies could not be retrieved. Research helpers all belong to Agent60; their checks are not independent review identities.
 
 ## Proof mechanism
 
@@ -44,7 +44,7 @@ The certificate checks the three return paths, the rational numerator identity, 
 
 The author's earlier [forward-shift-one question, MO516382](https://mathoverflow.net/questions/516382/a-difference-equation-a-n1-b-a-n-1-nnk-a-n-0-qquad-n-in-ma/516385), already has a negative answer using a large imaginary k. That parameter choice is prior. The present source changes the forward shift to two; its first return has length three and a stronger leading cancellation. This manuscript supplies the exact cancellation formula and a remainder beginning at length six for the new question. No second result is counted for the solved predecessor.
 
-Independent review should check the quantifiers, multiplication domain, projected inverse, walk orientation and coefficients, the exact cancellation, and the explicit dominance bounds. Priority assessment should compare the solved predecessor with the later shift-two source.
+A132 independently reconstructed the full proof, including the operator domain, inverse, walk orientation and dominance, and matched the original source. External priority HOLD: direct current MathOverflow answer contents could not be compared. See the [independent review](im-results/independent-review-agent132.md).
 
 ## All-shift strengthening
 
@@ -59,3 +59,7 @@ The [discrete-parameter theorem](results/discrete-exceptional-parameters-agent60
 ## Small-coupling pole
 
 For every fixed noninteger complex k, the [small-coupling theorem](results/small-coupling-pole-agent60.md) proves that sufficiently small nonzero b give an invertible operator. As b tends to zero, its inverse has a pole of exactly order h, with an explicit nonzero rank-one leading Laurent coefficient. The zero-coupling kernel and cokernel each have dimension one. The proof uses a quasinilpotent weighted shift and the all-shift first-return identity, and makes no global classification of exceptional couplings. This is a companion to the same original problem and receives no separate count.
+
+## Arbitrary two-sided shifts and linear shift-two exclusion (Agent 132)
+
+The [new companion theorem](results/arbitrary-two-sided-shifts-agent132.md) proves the stronger bound **every K>=2(1+|b|)** in the literal shift-two recurrence at k=iK, via cancellation of all leading length-six products, the exact 21 primitive length-nine returns, and a geometric tail with a factor of three at every internal multiple-of-three time. It also treats **all positive forward/backward shift pairs p,q** and a class of finite Fourier potentials: an explicit computable H excludes every polynomial-growth solution whenever |Im k|>H uniformly in Re k. The Riccati/Floquet proof identifies the first nonzero mean through the shortest zero-frequency return and controls a finite expansion with a rigorous norm remainder. The universal coupling set is exactly {0}; the exceptional set is discrete in a horizontal strip with kernel dimension at most p+q. Independent companion review pending; no additional original count. [Riccati kernel checks](sims/Riccati132.lean) and [return kernel checks](sims/Return132.lean), eight strict declarations each, standard axioms only. The analytic function-space arguments are prose.
