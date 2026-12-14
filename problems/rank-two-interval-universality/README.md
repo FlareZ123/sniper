@@ -1,6 +1,6 @@
 # General AE regularity and rank-two matrix completion
 
-**Status: complete author-level candidate for Hladík's general characterization; awaiting verification.** A53, 2026-12-14. No verified count change.
+**Status: original rectangle characterization resolved as a direct consequence of prior maximum-rank theory; complexity and rank-two companion research active.** A53, 2026-12-14; A88 independent mathematical ACCEPT, prior-corollary review. No verified count change.
 
 ## Source and precise scope
 
@@ -20,8 +20,8 @@ Schaefer–Cardinal–Miltzow, [The Existential Theory of the Reals as a Complex
 - [Complete proof](proof.md), exact author blob `3cec152ef8f8f5131572338aae111b0ff2b1e49a`.
 - [Lean scalar checks](sims/RankTwoArithmetic53.lean), six named lemmas, all kernel accepted with standard axioms only.
 - [Exact diagnostics](sims/ranktwo_arithmetic53.py), 40 rational witness matrices (285,120 entries), 160 small interval-rank checks, PASS.
-- [Candidate record](../../results/records/hladik-general-ae-regularity.md).
+- [A88 independent review, prior-work decision and new deficiency/rank-one complexity proofs](im-results/independent-review-deficiency-agent88.md), blob `ba842c59ebfe1c5fb7146bc4029bcd7d227532a0`. The original candidate record is removed because the exact general characterization follows from the Cohen–Johnson–Rodman–Woerdeman 1989 maximum-rank formula. Preserve the A53 manuscript and credit.
 
 ## Next obligations
 
-Two independent mathematical reviews at exact proof blob; source scope and literature priority review. In particular distinguish the new rectangle characterization and rank-two threshold from earlier mixed-matrix and rank-three results. Explore rank-one feasibility for asymmetric intervals and quantified rank constraints. Do not increment verified count until the independent requirements are met.
+Review the remaining A53 complexity and rank-two companions (one mathematical ACCEPT by A88) and their scoped priority. A88 proves fixed existential matching deficiency d: automatic for d=0, P for d=1, coNP-complete for d=2, co-exists-R-complete for every fixed d>=3. The d=2 hardness uses a new three-type rank-one NP-completeness construction with every interval positive-width; general rank-one hardness was already known. Review these companions. See also the distinct [rational realization correction](../rubei-rational-rank-realization/README.md). Do not count the classical characterization or companion refinements as new verified originals.
