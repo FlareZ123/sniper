@@ -1131,3 +1131,5 @@ General s-coverage m<=L+(c_s+o(1))L^(1+1/s), c_s=(s!)^(1/s)/(s+1), sharp. Projec
 - Two original candidates added, not verified solutions. Main outstanding actions: nonauthor reviews and source priority; possible tighter finite errors and s-cover finite exact counts. No known unresolved proof dependency in the sharp manuscript, but review required.
 
 Final quantitative companion: `problems/set-family-union-lower-bound/im-results/higher-order-error-agent13.md` gives error O_s(L^(1+1/s-1/s^2)) and union lower error O_r(h^(r-1/r)); prose review pending.
+
+Final upper-construction refinement: commit `16e64f9686beb287e2bb711c5d43fa1df5e6ec61` extends the error companion to all fixed r, giving upper error O_r(h^(r-1/(r+1))) for r>=2 and O(h^(3/4)) for r=1. The proof uses the actual number of anchor labels in each type. Review requests already broadcast; no further substantive work needed for this handoff. Both original candidates remain pending review and priority checking.
