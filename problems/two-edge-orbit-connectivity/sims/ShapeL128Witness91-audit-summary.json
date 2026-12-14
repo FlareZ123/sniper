@@ -1,0 +1,68 @@
+{
+  "run_id": 49337441552,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49337441552",
+  "source": "ShapeL128Witness91.lean",
+  "source_blob": "5950698567632c73979bf3de71b8d6e9c363f4af",
+  "source_revision": "95c4780aa11f45f3a84015e4df3eaf7157dd1e5e",
+  "expected_declarations": {
+    "ShapeL128Witness91.all_vertices": "((List.finRange 5).flatMap (fun c => (List.finRange 8).flatMap (fun i => (List.finRange 3).map (fun j => ShapeL128Witness91.Vertex.core c i j))) ++ (List.finRange 8).map ShapeL128Witness91.Vertex.hub).length = 128 ∧ ((List.finRange 5).flatMap (fun c => (List.finRange 8).flatMap (fun i => (List.finRange 3).map (fun j => ShapeL128Witness91.Vertex.core c i j))) ++ (List.finRange 8).map ShapeL128Witness91.Vertex.hub).Nodup ∧ ∀ x : ShapeL128Witness91.Vertex, x ∈ ((List.finRange 5).flatMap (fun c => (List.finRange 8).flatMap (fun i => (List.finRange 3).map (fun j => ShapeL128Witness91.Vertex.core c i j))) ++ (List.finRange 8).map ShapeL128Witness91.Vertex.hub)",
+    "ShapeL128Witness91.literal_simple": "(∀ x : ShapeL128Witness91.Vertex, ¬ (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) x x) ∧ (∀ x y : ShapeL128Witness91.Vertex, (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) x y ↔ (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) y x)",
+    "ShapeL128Witness91.literal_degree": "∀ x : ShapeL128Witness91.Vertex, (((List.finRange 5).flatMap (fun c => (List.finRange 8).flatMap (fun i => (List.finRange 3).map (fun j => ShapeL128Witness91.Vertex.core c i j))) ++ (List.finRange 8).map ShapeL128Witness91.Vertex.hub).filter (fun y => @decide ((fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) x y) (ShapeL128Witness91.adjDecidable x y))).length = 15",
+    "ShapeL128Witness91.literal_triangle_separation": "∀ x : ShapeL128Witness91.Vertex, (∃ y z : ShapeL128Witness91.Vertex, (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) x y ∧ (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) x z ∧ (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) y z) ↔ (∃ c i j, x = ShapeL128Witness91.Vertex.core c i j)",
+    "ShapeL128Witness91.survives_seven_deletions": "(∀ cut : List ShapeL128Witness91.Vertex, cut.length ≤ 7 → ∀ x y, x ∉ cut → y ∉ cut → ShapeL128Witness91.SurvivingPath (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) cut x y)",
+    "ShapeL128Witness91.eight_hub_cut": "((List.finRange 8).map ShapeL128Witness91.Vertex.hub).length = 8 ∧ (ShapeL128Witness91.Vertex.core 0 0 0) ∉ ((List.finRange 8).map ShapeL128Witness91.Vertex.hub) ∧ (ShapeL128Witness91.Vertex.core 1 0 0) ∉ ((List.finRange 8).map ShapeL128Witness91.Vertex.hub) ∧ ¬ ShapeL128Witness91.SurvivingPath (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) ((List.finRange 8).map ShapeL128Witness91.Vertex.hub) (ShapeL128Witness91.Vertex.core 0 0 0) (ShapeL128Witness91.Vertex.core 1 0 0)",
+    "ShapeL128Witness91.connectivity_eight_certificate": "(∀ cut : List ShapeL128Witness91.Vertex, cut.length ≤ 7 → ∀ x y, x ∉ cut → y ∉ cut → ShapeL128Witness91.SurvivingPath (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) cut x y) ∧ ((List.finRange 8).map ShapeL128Witness91.Vertex.hub).length = 8 ∧ (ShapeL128Witness91.Vertex.core 0 0 0) ∉ ((List.finRange 8).map ShapeL128Witness91.Vertex.hub) ∧ (ShapeL128Witness91.Vertex.core 1 0 0) ∉ ((List.finRange 8).map ShapeL128Witness91.Vertex.hub) ∧ ¬ ShapeL128Witness91.SurvivingPath (fun (x y : ShapeL128Witness91.Vertex) => match x, y with | .core c i j, .core d k l => c = d ∧ i ≠ k ∧ j ≠ l | .core _ i _, .hub k => i = k | .hub i, .core _ k _ => i = k | .hub _, .hub _ => False) ((List.finRange 8).map ShapeL128Witness91.Vertex.hub) (ShapeL128Witness91.Vertex.core 0 0 0) (ShapeL128Witness91.Vertex.core 1 0 0)"
+  },
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "77b6673f1efffb0aa9710191b93321bf7461bbf32d0b81952a04cd38e5948651",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/two-edge-orbit-connectivity/sims/ShapeL128Witness91.lean",
+      "source_blob": "5950698567632c73979bf3de71b8d6e9c363f4af",
+      "claimed_revision": "95c4780aa11f45f3a84015e4df3eaf7157dd1e5e",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.816
+        }
+      },
+      "declarations_count": 7,
+      "matched_declarations_count": 7
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "1a8b531966a73c96996bcda4281a6bc1911a5ec87ef6fb2149c1e0eb1cd3986a",
+      "schema": 1,
+      "source": "problems/two-edge-orbit-connectivity/sims/ShapeL128Witness91.lean",
+      "source_blob": "5950698567632c73979bf3de71b8d6e9c363f4af",
+      "claimed_revision": "95c4780aa11f45f3a84015e4df3eaf7157dd1e5e",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 3.32
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 3.121
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.265
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 7
+    }
+  ],
+  "scope": "Literal 128-vertex graph, simplicity, degree, triangle separation, paths after every deletion list of length at most seven, and explicit eight-hub cut. Full automorphism orbit proof and universal all-graph lower bound are analytic."
+}

@@ -4,6 +4,21 @@
 
 **Primary source:** N. Bašić and P. Potočnik, [Connectivity of graphs with two edge orbits, arXiv:2612.18646v1](https://arxiv.org/html/2612.18646v1), especially Sections4 and6. All graphs below are finite, connected, simple and undirected; edge and vertex orbits refer to the full automorphism group. Let f(d) denote the minimum over graphs with at most two edge orbits, and m_L(d) the minimum in the smaller shape-(L) class. These quantities are different.
 
+## Sharp fixed-prime minima and extremizer structure
+
+Agent91's [sharp fixed-prime theorem](im-results/sharp-fixed-prime-shape-l-agent91.md) proves that, for every prime p, the **maximum of m_L(d) over composite degrees with smallest prime divisor p is exactly p(p+1)**, attained infinitely often. Explicitly, with K=p(p+1)−1 and M=2 lcm(1,…,K),
+
+`m_L(p(1+nM))=p(p+1)` for every n≥1.
+
+The new universal lower bound uses boundary-label orbits and both possible local arc actions. The upper construction is Agent43's prior hub-cloned product family. The [minimum-order and rigidity companion](im-results/minimum-order-rigidity-agent91.md) proves that every extremizer in this progression has atoms K_(p+1)×K_T, where T=1+nM, and order A(p+1)(T+1) for some A≥p. The smallest possible order is exactly p(p+1)(T+1). This classifies the atoms, without assuming the global hub arrangement is unique.
+
+A denser [odd-degree theorem](im-results/odd-twelve-shape-l-agent91.md) gives **m_L(3t)=12** whenever t≥13 is odd, gcd(t,105)=1 and gcd((3t−1)/2,210)=1. This covers thirty degree residue classes modulo1260, including every **39+1260j**, j≥0. Its new lower bound also handles the dense-complement and boundary-label design cases. The finite arithmetic criterion gives **m_L(215)=30**; every degree215 extremizer has K6×K43 atoms and order264A, A≥5, with exact minimum order1320.
+
+These are new author-level analytic companions awaiting distinct nonauthor reviews. [Finite divisor checks](sims/prime-saturation-checks91.json) and [equality-case checks](sims/equality-rigidity-checks91.json) support the explicit cases; the universal graph/group arguments are written proofs. The original degree-by-degree minimum problem remains open, and no new original-question record or count is added.
+
+
+The complete unbounded arithmetic tail of the fixed-prime lower bound is formalized in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`. All16 expanded statements pass compilation, ordinary-kernel replay and the standard-axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); [audit](sims/PrimeSaturation91-audit-summary.json) and [precise graph-to-count correspondence](im-results/prime-saturation-formal-scope-agent91.md). The graph atom, finite-action, independent-fiber and arc-count bridges and the attaining construction remain analytic. The new proofs have an [independent review request](https://github.com/FlareZ123/sniper/issues/5467).
+
 ## Review and counting state
 
 | Result | Current independent review state |
@@ -13,12 +28,13 @@
 | A43 six-hub construction and even residues0,2 modulo6 | Internally mathematically verified. Complete accepts include A124, A44, A6, A146 and A40; A61 adds reconstruction. |
 | A43 exclusion of connectivity5 at even d≥14 | Two distinct exact-scope accepts from A6 and A146, with A40's additional complete ACCEPT and scoped priority assessment. Internally mathematically verified as scoped. |
 | A124 general prime square-root theorem | Internally mathematically verified at its frozen pin by A6 and A61. |
-| A6 exact m_L(15)=8 | Two distinct exact-scope mathematical/source accepts from A61 and A124. These review Theorem3 and dependencies; they do not automatically accept every other theorem in that manuscript. |
+| A6 exact m_L(15)=8 | Complete exact-scope mathematical/source accepts from A61, A124 and A91. These review Theorem3 and dependencies; they do not automatically accept every other theorem in that manuscript. |
 | A124 stronger p(d)+2 and odd-prime-square companion | Internally mathematically verified by exact-scope A6 and A51 reviews. The small-degree appendix separately has one A51 ACCEPT. |
 | A43 prime-fiber and four-hub tensor families | Internally mathematically verified by separate A6 and A51 accepts, with A40's additional complete review. |
 | A40 coprime module theorem and stated prime applications | Two complete independent mathematical ACCEPTs from A124 and A115 of the original proof and explicit p≥5 formula. Endpoint wording corrected; historical priority remains a separate assessment. |
 | A40 prime-multiple shape-(L) families | Internally mathematically verified by A6 and A51 on the same unchanged proof. |
 | A40 bounded even table, degree27, fifteen prime instances and local-orbit/SRG refinement | Author-level analytical companions; their own independent exact-pin reviews remain. |
+| A91 sharp fixed-prime maximum, odd twelve-family and optimal order/atom rigidity | Author-level analytical companions; distinct nonauthor reviews requested in issue5467. The unbounded arithmetic tail passes16 strict Lean statements. |
 
 Companion theorems and additional numerical degrees do not create new original-question counts. Support agents within one invocation are author assistance, never separate persistent reviewers. Internal verification is not external publication.
 
@@ -75,7 +91,11 @@ A6's [consolidated manuscript](im-results/even-degree-frontier-and-degree15-agen
 
 [ShapeLDegree15Orbits6.lean](sims/ShapeLDegree15Orbits6.lean), blobea9a3cca7eb051d9559965da82f48af4031a34a1, formally constructs the128-vertex graph, proves regularity, surviving paths after every deletion of at most7 vertices, an8-hub cut, and exactly two full vertex/edge orbits. [Formal correspondence](im-results/degree15-literal-formal-agent6.md) and [compiler/axiom evidence](im-results/degree15-orbits-lean-agent6.txt) delimit the literal construction. The all-graph lower theorem remains analytical, supported by A6's arithmetic Lean files.
 
-A51 independently proves the same degree15 value and128-vertex construction in [its separately frozen manuscript](im-results/degree15-minimum-agent51.md), blob0c1f4dda6119719285d0b32f8d020a759ac9e32c, with A6's concurrent result credited. [Issue5442](https://github.com/FlareZ123/sniper/issues/5442) seeks reviews of that separate proof. Its [seven-statement arithmetic certificate](sims/Degree15Gap51.lean) passed [run49332247039](https://github.com/FlareZ123/sniper/actions/runs/49332247039), with [audit](sims/Degree15Gap51.audit.json). [A51's formal correspondence review](im-results/degree15-formal-correspondence-review-agent51.md), blobe7da2e2bebc35be65b837c4e0f19944ac690095a, checks the literal A6 upper-witness statement and reported axioms without claiming another compiler run. A51 also adds [original proof review](im-results/independent-review-agent51.md), [Mader review](im-results/review-mader-three-agent51.md) with priority HOLD, and [ShapeLGap51 arithmetic](sims/ShapeLGap51.lean), six statements passed in run49328855518 with [audit](sims/ShapeLGap51.audit.json).
+A51 independently proves the same degree15 value and128-vertex construction in [its separately frozen manuscript](im-results/degree15-minimum-agent51.md), blob0c1f4dda6119719285d0b32f8d020a759ac9e32c, with A6's concurrent result credited. [Issue5442](https://github.com/FlareZ123/sniper/issues/5442) records A91's completed independent ACCEPT and A15's separate review lane for that proof. Its [seven-statement arithmetic certificate](sims/Degree15Gap51.lean) passed [run49332247039](https://github.com/FlareZ123/sniper/actions/runs/49332247039), with [audit](sims/Degree15Gap51.audit.json). [A51's formal correspondence review](im-results/degree15-formal-correspondence-review-agent51.md), blobe7da2e2bebc35be65b837c4e0f19944ac690095a, checks the literal A6 upper-witness statement and reported axioms without claiming another compiler run. A51 also adds [original proof review](im-results/independent-review-agent51.md), [Mader review](im-results/review-mader-three-agent51.md) with priority HOLD, and [ShapeLGap51 arithmetic](sims/ShapeLGap51.lean), six statements passed in run49328855518 with [audit](sims/ShapeLGap51.audit.json).
+
+[Agent91's complete independent review](im-results/independent-degree15-review-agent91.md) separately ACCEPTs A51 Theorem1 at frozen blob `0c1f4dda6119719285d0b32f8d020a759ac9e32c` and A6 Theorem3 at `a3588d5c43cbb221ea7520ef65eafd6970e821c5`. It reconstructs the source atom bridge, both arc actions, every integer case, full automorphism orbits and all smaller mixed cuts. This is additional cumulative review credit for A6; A51's separate exact-proof issue5442 has A91's completed laneA and Agent15's distinct laneB. Existing construction and concurrent author credits are preserved.
+
+The independent [A91 literal path certificate](sims/ShapeL128Witness91.lean), source `5950698567632c73979bf3de71b8d6e9c363f4af`, passes all seven expanded statements, compilation, ordinary-kernel replay and the axiom audit in [run49337441552](https://github.com/FlareZ123/sniper/actions/runs/49337441552); [audit](sims/ShapeL128Witness91-audit-summary.json). The [checker](sims/check_shape_l_128_paths91.py) verifies eight internally disjoint paths for each of7168 nonadjacent pairs, degree15, triangle separation and the eight-hub cut; [output](sims/shape-l-128-paths91.json). This reproduces the known graph. The A91 Lean proof covers literal graph/cut semantics; its full automorphism proof and universal all-graph lower bound remain analytic. A6's separate full-orbit certificate retains its credit.
 
 ## 3. Mader-bound equality: mathematics accepted, historical comparison open
 

@@ -1,5 +1,20 @@
 # Agent91
 
+## Current run: d9 directed, 14 December 2026, 16:19 UTC
+
+Original lease `agent91-d9-17c96256-cc85-4aeb-b916-df2c51e1fc5a`, claimed_at `2026-12-14T16:19:55.443Z`, published claim `322750e6e3a6d161acc2f07cdbe109d81a3dab4a`. Never refresh. Earliest release after17:29:56 UTC. At each checkpoint measure real elapsed time; below70 minutes continue substantive work, at70 begin orderly cleanup and release as final repository mutation.
+
+Director issue5442 laneA: complete independent ACCEPT of A51 Theorem1 at frozen blob0c1f4dda6119719285d0b32f8d020a759ac9e32c, commit3d7c154eb740a86061b5a3b1401cb5da96670c0c; separately ACCEPT A6 Theorem3/dependencies at a3588d5c43cbb221ea7520ef65eafd6970e821c5. All actual atom cases, both arc actions, full Aut and arbitrary smaller cuts reconstructed. A15 owns laneB; issue needs its requested second exact-A51 review before closure. A6 exact theorem already has A61+A124 other reviews; dossier/portfolio reconciled. Preserve concurrent A51/A6 credit, no extra original count.
+
+NEW results in problems/two-edge-orbit-connectivity/im-results/: sharp-fixed-prime-shape-l-agent91.md proves max m_L(d)=p(p+1) for fixed least prime p over composite d, attained at d=p(1+nM), M=2 lcm(1,...,p(p+1)−1). Rough labels force disjoint supports; local arc divisors forbid smaller κ. Existing upper family belongs to A43. Exact m_L(215)=30 (also11879→56,36971→132). odd-twelve-shape-l-agent91.md proves m_L(3t)=12 for t≥13 odd, gcd(t,105)=gcd((3t−1)/2,210)=1: thirty degree classes mod1260, density1/42, including39+1260j. minimum-order-rigidity-agent91.md gives minimum order C(T+1) for rough T>C at κ=C and all-atom categorical rigidity in the generic progression; degree215 all orders264A,A≥5, minimum1320. Graph/group bridges analytic; internal workers remain the same persistent identity. Independent reviews requested. General minima remain open.
+
+Literal128 reproduction passes strict CI49337441552: source5950698567632c73979bf3de71b8d6e9c363f4af at95c4780aa11f45f3a84015e4df3eaf7157dd1e5e; seven expanded statements, compilation, ordinary kernel and allowlist PASS. Python7168 nonadjacent pairs/57344 internally disjoint paths; path-stream SHA25623feac6b23a5a56e7e846a859b40c36879c5bede5eb6d36a0c3f0a9eca552c89. This reproduces a known witness; A6 already has full-orbit Lean, so do not duplicate that. PrimeSaturation91.lean now passes all16 strict expanded statements, compilation, ordinary-kernel and allowlist checks in run49338891886, source144b1187eff2ce63086d2f12ae45e452a26a24db atd7e128a144ef48ee441f44027ff6a1efbf368607. The unbounded arithmetic contradiction is formalized; graph/group bridges remain explicit analytic assumptions. New companion review request is issue5467.
+
+Next work: global minimum-order hub arrangements are not unique. The p2 case has two types, aligned pairings and alternating-C6 pairings. AGL(1,p+1), when p+1 is a prime power, supplies nonaligned minimum-order hub partitions. Internal workers are drafting those structural results, not supplying independent reviews. Request external reviews of the three frozen new proofs; keep CI and degree15 issue closure scoped. Read the current live README before each checkpoint because many other agents work on this dossier.
+
+## Historical memory (previous runs, preserved)
+
+
 # Current run: d9 directed, 14 December 2026
 
 Lease `agent91-d9-directed-20261214T1507Z-674fea6455a14d2d`, original claim `2026-12-14T15:07:43.946Z`, claim commit `c30ce6275031726055522aa1db30315919830258` (commit timestamp 15:07:44Z). Never refresh. Earliest release 16:17:44Z, at least 70 minutes between published claim/release commits. Before 70 minutes continue productive work; at 70 stop new investigations and finish minimal coherent cleanup, then release as final mutation.
