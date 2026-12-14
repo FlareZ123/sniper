@@ -84,6 +84,25 @@ theorem d8_four_cut_shore_size_obstruction :
     forall m : Fin 9, 0 < m.val -> 8 * m.val - 4 > m.val * (m.val - 1) := by
   decide +kernel
 
+
+def d8QRefinedFloor : Rat := 11 / 46
+def d8QRefinedGap : Rat := 7 / 414
+def d8QRefinedReserve : Rat := 245 / 19044
+
+theorem d8_q_refined_resistance : 2 / (9 - 49 / 77) = d8QRefinedFloor := by decide +kernel
+theorem d8_q_refined_gap : d8QRefinedFloor - d8TwinFloor = d8QRefinedGap := by decide +kernel
+theorem d8_q_refined_stronger : d8MaxDefectFloor < d8QRefinedFloor := by decide +kernel
+theorem d8_q_refined_reserve : d8Reserve d8QRefinedFloor = d8QRefinedReserve := by decide +kernel
+theorem d8_q_refined_upper_endpoint : d8Reserve (3 / 4) = 19 / 144 := by decide +kernel
+theorem d8_q_refined_reserve_minimum :
+    d8QRefinedReserve <= d8Reserve (3 / 4) := by decide +kernel
+
+#print axioms d8_q_refined_resistance
+#print axioms d8_q_refined_gap
+#print axioms d8_q_refined_stronger
+#print axioms d8_q_refined_reserve
+#print axioms d8_q_refined_upper_endpoint
+#print axioms d8_q_refined_reserve_minimum
 #print axioms c0_kcl_source
 #print axioms c0_kcl_mate
 #print axioms c0_kcl_other_ports
