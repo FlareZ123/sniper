@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Fraction arithmetic",
+  "selected_zero_words_checked": 400,
+  "coefficient_profiles_checked": 40,
+  "even_equality_witnesses": [
+    {
+      "n": 1,
+      "k": 2,
+      "r": 2,
+      "trace": "1/4"
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "r": 2,
+      "trace": "1/64"
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "r": 1,
+      "trace": "1"
+    },
+    {
+      "n": 4,
+      "k": 20,
+      "r": 2,
+      "trace": "1/1048576"
+    },
+    {
+      "n": 5,
+      "k": 30,
+      "r": 2,
+      "trace": "1/1073741824"
+    }
+  ],
+  "scope": "Targeted finite diagnostics only; the all-order proof is analytic and combinatorial."
+}

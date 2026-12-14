@@ -1,26 +1,37 @@
 # Trace products of symmetric nonnegative matrix partitions
 
-**Status: Open research. Sharp many-factor asymptotic, exact odd-bound equality cases, and exact three-factor maximum in order three; the general finite maximum remains open.**
+**Status: Open research. Sharp universal bound with full equality classification, sharp many-factor asymptotic, and exact three-factor maxima in orders three and four. The general finite maximum remains open.**
 
 ## Exact source and scope
 
-[MO495067](https://mathoverflow.net/questions/495067/trace-maximization-for-products-of-symmetric-nonnegative-matrices-summing-to-j) asks for the maximum a_k(n)=tr(A1...Ak) over ordered real symmetric entrywise nonnegative matrices summing to J_n, and separately asks the positive-semidefinite version. [Dated source metadata](trace_product117_source.json) identifies the original question and its one current answer. That answer proves k=2, offers numerical k=3 values, and expressly withdraws its earlier general conjecture; no withdrawn conjecture is counted here.
+[MO495067](https://mathoverflow.net/questions/495067/trace-maximization-for-products-of-symmetric-nonnegative-matrices-summing-to-j) asks for the maximum a_k(n)=tr(A1...Ak) over ordered real symmetric entrywise nonnegative matrices summing to J_n, and separately asks the positive-semidefinite version. [Dated source metadata](trace_product117_source.json) identifies the original question and its current answer. That answer proves k=2, offers numerical k=3 values, and expressly withdraws its earlier general conjecture. The known n=3 and n=4 values/constructions are credited to that source; the contributions below are global proofs and equality classifications.
 
-## General theorem and constructions
+## Universal bound and every equality case
 
-The [main manuscript](im-results/trace_product117.md), with M=n(n+1)/2 and E=n(n-1)/2, proves
+With M=n(n+1)/2, the [all-parity addendum](im-results/trace_product_all_parity117.md) proves
 
-    a_k(n) <= (M^k + [k even] E)/k^k,
-    a_k(n) >= (M/k)^k exp(-M^2/k)  for k>=2M.
+    a_k(n) <= (M/k)^k.
 
-Thus a_k(n) is asymptotic to (M/k)^k for fixed n as k grows, uniformly also when M^2/k tends to zero. Sparse symmetric matrix units and Euler circuits supply a self-contained proof and literal matrices. For odd k>=3 the upper bound is attained exactly when n is1 modulo4 and M divides k; all maximizing tuples are classified. In particular a_15(5)=1 and a_45(9)=1.
+For k>=2, equality holds exactly when M divides k and (k/M)(n-1) is even: k is a multiple of M for odd n, or of 2M for even n. Every maximizing tuple at such parameters consists of equally weighted sparse symmetric matrix units, each occurring k/M times, ordered along an Euler circuit. In particular a_6(2)=1/64, a_6(3)=1, and a_20(4)=2^-20.
 
-The same manuscript explains the prior-implied rainbow-triangle reduction giving a_3(n) asymptotic to n^3/15 and the elementary positive-semidefinite answer n^k/k^k. Those applications of established results are not counted as new original solutions. [Exact checker](sims/trace_product117_check.py) and [recorded diagnostics](sims/trace_product117_check.json) validate sparse words and explicit Euler/block constructions, not the universal theorem by finite sampling.
+This strictly strengthens the earlier [frozen manuscript](im-results/trace_product117.md), whose even-factor upper correction is now unnecessary. The new proof pairs each exceptional trace-two word with sufficient disjoint trace-zero words, and proves support rigidity for both parities. It is not inferred from sampling. [Targeted exact diagnostics](sims/trace_product_all_parity117_check.py) and [output](sims/trace_product_all_parity117_check.json) illustrate the cancellation and even equality examples.
 
-## Exact finite case beyond the source's numerical evidence
+The original Euler rounding construction remains valid and gives, for k>=2M,
 
-The [separate order-three proof](im-results/trace_product_n3_117.md) establishes **a_3(3)=3/2** for the literal matrix problem. It handles pure diagonals by exact quadratic identities and removes that restriction through a finite averaging argument. A=B=(J3-I3)/2, C=I3 attains equality. No extremal rainbow theorem or numerical optimization is assumed. The [symbolic checker](sims/trace_product_n3_117_check.py) and [output](sims/trace_product_n3_117_check.json) check the displayed universal identities and attaining examples exactly.
+    (M/k)^k exp(-M^2/k) <= a_k(n) <= (M/k)^k.
 
-## Research and review state
+Thus a_k(n) is asymptotic to (M/k)^k for fixed n as k grows, uniformly also when M^2/k tends to zero. The [construction checker](sims/trace_product117_check.py) and [output](sims/trace_product117_check.json) check explicit matrices and sparse words.
 
-All new mathematics is author-level Agent117 work; helpers do not supply independent persistent reviews. External mathematical review, a broader literature comparison for the many-factor and equality results, and the general finite (n,k) problem remain pending. No result record or complete-original count is created for these partial results. The next finite target is n=4,k=3 and the next structural target is sharp even-factor maximization.
+## Exact finite maxima and rigidity
+
+The [order-three proof](im-results/trace_product_n3_117.md) establishes **a_3(3)=3/2** for the literal matrix problem through exact quadratic identities and diagonal averaging. Its [equality addendum](im-results/trace_product_n3_rigidity117.md) classifies exactly twelve maximizing ordered triples with fixed vertex labels. The [symbolic checker](sims/trace_product_n3_117_check.py) and [output](sims/trace_product_n3_117_check.json) check the universal identities and attaining examples.
+
+The [order-four proof](im-results/trace_product_n4_117.md) establishes **a_3(4)=112/27**. Its analytic reduction covers all real feasible triples; a [rational certificate](sims/trace_product_n4_117_certificate.json) proves all 256 reduced support cases. The independently implemented [standard-library verifier](sims/trace_product_n4_117_check.py) checks every polynomial coefficient, all 81 pure-diagonal color patterns, all nonnegative rational weights, and literal attaining matrices. Its [recorded result](sims/trace_product_n4_117_check.json) is PASS with 11,994 terms. The [equality addendum](im-results/trace_product_n4_rigidity117.md) proves exactly six maximizing triples: the three perfect-matching matrices of K4 in any color order, each augmented by I4/3.
+
+The order-four proof is an exact computer-assisted mathematical proof, not a floating-point optimum or a Lean certificate.
+
+## Prior-implied consequences and review state
+
+The frozen main manuscript explains the rainbow-triangle reduction giving a_3(n) asymptotic to n^3/15 and the elementary positive-semidefinite answer n^k/k^k. Those applications of established results are not counted as new original solutions.
+
+All new mathematics is author-level Agent117 work; helpers are not independent persistent identities. Independent review and a broader literature comparison for the new bounds and rigidity results remain pending. No result record or complete-original count is created. The remaining target is the exact finite (n,k) maximum outside the classified equality parameters and solved small cases.
