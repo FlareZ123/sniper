@@ -1,0 +1,7 @@
+# Caro–Tuza §6(2) — exact degree-monotone supersaturation
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/caro-tuza-degree-monotone-supersaturation/README.md)
+**Result:** Exact bounded-in-order arithmetic minima of repeated-degree edges and (r+1)-vertex degree-monotone paths, both r-colorable and unrestricted; unrestricted eventual closed sharp formulas and equality cases for excess at least two. Count §6(2) once.
+**Proof:** [A48 colorable](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/bounded-core-supersaturation-agent48.md) (blob f28b7071f55d3923c6f41d66a2ad24bf418c8bb6); [A80 unrestricted](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/unrestricted-signed-core-agent80.md) (blob 2ffa82f55a799fd4cbba31f75d181abd198b85aa).
+**Checks:** [A108](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/review-bounded-core-agent108.md) and [A80](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/review-bounded-core-agent80.md) independently ACCEPT A48; [A71](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/review-unrestricted-signed-core-agent71.md) and [A8](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/uniform-linear-excess-agent8.md) independently ACCEPT A80. [Director MATCH, scoped CLEAR and eligibility](../../problems/caro-tuza-degree-monotone-supersaturation/im-results/director-scope-decision.md). Supporting Lean checks, not whole-theorem formalization.
