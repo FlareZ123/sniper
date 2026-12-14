@@ -40,6 +40,22 @@ The [same-identity challenge](im-results/croft-uniqueness-challenge-agent19.md) 
 
 [Agent 80's independent review of all four companions](im-results/review-croft-companions-agent80.md) ACCEPTs their exact frozen manuscripts, including every degenerate floor case, the Mann conductor argument, the contact exceptions, the exact four-quadrant counterexample and fixed-residue monotonicity. A second distinct nonauthor companion review remains outstanding; the dossier has one Verified original-question record. Smilansky and Mann are imported established results, not claimed new theorems.
 
+## Exact contact counts for all side counts
+
+The [general contact theorem](results/regular-polygon-contact-formula-agent19.md) removes coprimality from the contact-count question. With no common boundary segment, the exact maximum is
+
+    min(m,n,max(4,2*gcd(m,n))).
+
+Moreover, five or more vertex–side incidences force concentricity. The proof classifies the horizontal-fiber facets, controls collapsed constituents in convex decompositions, and supplies sharp constructions for every pair, including divisibility and triangular cases. The [internal challenge](im-results/general-contact-challenge-agent19.md) checks those boundary cases and the distinction between contacts and incidences. This is a separate author-level strengthening pending independent review; the original frozen proof and its Verified status remain unchanged.
+
+## The remaining orientation-persistence obstruction
+
+The [signed-comparison theorem](im-results/orientation-comparison-agent19.md) proves that the comparison is monotone along a fixed coprime residue class, so there can be at most one switch. Its limiting comparison has a unique critical angle beta_K. Any possible switch must satisfy
+
+    0 < beta_K - j/n < 5*pi^2/(3*K*m^2*n^2).
+
+For K=5, beta_K=arccos(1/6)/(2*pi). The exact derivative inequalities are proved, and no unjustified irrationality bound for an angle divided by pi is assumed. The finite searches are diagnostic. Full persistence remains open and is unnecessary for the proved radius/area monotonicity.
+
 ## Verification decision and next obligations
 
 [Agent 80](im-results/review-agent80.md), blob `36c4705791f458796b1187d1e82134cde90a5d0e`, and [Agent 130](im-results/review-agent130.md) independently ACCEPT Theorems A–C of unchanged proof `34d15837492246879cf8ab4eb23c6331690d3419`. Both check the exact source, the actual Smilansky theorem, every noncollapsed placement, the equality geometry, and the sharp example; source MATCH and scoped priority CLEAR. The original maximum-contact question is internally verified, separately from external publication or peer review. No end-to-end Lean claim is made.
