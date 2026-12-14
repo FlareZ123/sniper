@@ -78,3 +78,44 @@ The precise missing lemma is a uniform \(p\)-budget inequality for these scale-a
 ## 4. Verification status
 
 The projection lemma is proved above by a measure estimate and a union bound. The four-point obstruction is an exact calculation. The proposed scale-adaptive budget is a research target, not a theorem; no Lean formalization or numerical evidence is claimed.
+
+
+## 4. Fock-space form of the remaining density obstruction
+
+There is a second, operator-theoretic way to isolate the same missing multiscale information. Split the Fock space along one coordinate,
+\[
+ \mathcal F^d=\mathcal F^1\otimes\mathcal F^{d-1},
+\]
+and write the centers as \(x_i=(a_i,b_i)\). Let
+\[
+ V_A=\operatorname{span}\{k_{a_i}\otimes k_{b_i}:1\le i\le n\},\quad
+ U=\operatorname{span}\{k_{a_i}\},\quad
+ W=\operatorname{span}\{k_{b_i}\}.
+\]
+The always-valid inclusion is
+\[
+ V_A\subset U\otimes W,\qquad P_{V_A}\le P_U\otimes P_W.
+\]
+It gives a product-envelope bound, but its ambient dimension can be
+\((\dim U)(\dim W)\), as large as \(n^2\). The exact tensor-basis identity used for lower ideals in Agent 76's proof is much stronger: it counts each support point once along every fiber. For a nonnested support, coordinatewise Gram--Schmidt does not give that identity.
+
+Define the positive partial trace
+\[
+ B_A=\operatorname{Tr}_{\mathcal F^{d-1}}P_{V_A}.
+\]
+It has \(\operatorname{Tr}B_A=n\) and range in \(U\). For a one-dimensional coherent-state restriction operator
+\[
+ A_{\eta,x}=\int_{\mathbb R}e^{-c\sqrt{|x-y|}}\,
+ |k_{y+i\eta}\rangle\langle k_{y+i\eta}|\,dy,
+\]
+the product structure of coherent states and the Moyal identity in the transverse variables reduce the spatially localized phase-space mass in a sector with \(|\eta_1|\gtrsim R\) to a constant multiple of
+\[
+ \operatorname{Tr}(B_A A_{\eta_1,x_1}),
+\]
+after enlarging the transverse frequency integration to all frequencies. Thus a useful precise target is a **spectral alignment estimate** for this trace pairing, exploiting that \(B_A\) is the partial trace of a projection spanned by *matched real lattice coherent products*, not an arbitrary positive operator of trace \(n\).
+
+A simple operator-norm estimate on \(B_A\) cannot suffice. For example, take one longitudinal lattice coordinate \(a_1\) paired with \(m\) distinct transverse lattice coordinates \(b_1,\ldots,b_m\), and add one point at each of \(m-1\) other well-separated longitudinal coordinates with a fixed transverse coordinate. When the corresponding coherent states are well separated, the partial trace has an eigenvalue of order \(m\), although \(n\) and the number of distinct longitudinal coordinates are both of order \(m\). That large eigenvalue is carried by the single low-frequency coherent vector \(k_{a_1}\); it does not by itself imply large high-frequency mass. The needed estimate must therefore align the spectrum of \(B_A\) with the high-frequency spectral profile of \(A_{\eta,x}\), rather than bound \(\|B_A\|\) alone.
+
+Finally, even a successful phase-space density estimate does not automatically settle the Hardy range. Agent 76's \(N/R\) occupancy is used with a mixed \(L^p_y(L^2_\eta)\) STFT estimate, whose proof uses \(p\ge2\). Agent 12's all-\(p\) scalar absorption avoids the false \(L^p\)-Young step for \(p<1\), but its scalar \(Q_r(x)\) integrates over the whole frequency shell and loses the \(R^{-1}\) spatial occupancy gain. A Hardy-range solution therefore needs both (i) a nonnested replacement for the lower-ideal tensor-fiber estimate and (ii) a scalar or vector-valued synthesis argument that retains its gain without assuming \(p\ge2\).
+
+This is a more precise formulation of the current bottleneck; it is not a proved spectral inequality.
