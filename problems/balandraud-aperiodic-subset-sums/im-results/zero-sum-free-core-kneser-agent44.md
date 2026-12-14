@@ -197,16 +197,6 @@ For a maximum zero-sum-free core B, the chosen representations \(x=-\sigma(U_x)\
 
 This is a concrete structural target: classify the representation hypergraph \(\{U_x:x\in T\}\) under the joint near-extremal defect budget, rather than trying to bound \(\alpha_0(S)\) in isolation.
 
-## Independent zero-sum-triple packing criterion
-
-A useful sufficient condition for the growth side of the unresolved representation pattern is the following. Suppose S contains disjoint zero-sum triples \(C_1,\ldots,C_r\), each with seven distinct subset sums, and their generated subgroups \(H_i=\langle C_i\rangle\) form an internal direct sum. Then
-\[
-\Sigma(C_1\cup\cdots\cup C_r)=\Sigma(C_1)+\cdots+\Sigma(C_r)
-\]
-has exactly \(7^r\) elements: the addition map from the product of the seven-element supports is injective by the direct-sum hypothesis. Hence \(|\Sigma(S)|\ge7^r\), and BGGH follows as soon as \(7^r\ge F(m)\).
-
-The triple \(\{e_i,2e_i,-3e_i\}\) in the direct-product model satisfies these hypotheses. This criterion isolates one mechanism by which disjoint pair representations can force large growth. The unresolved issue is to obtain a sufficiently large independent packing, or to understand the dependencies when the generated subgroups are not in direct sum.
-
 ## Disjoint-witness reduction in the no-antipodal case
 
 Assume \(S\cap(-S)=\varnothing\), choose B maximum-cardinality zero-sum-free, and fix witnesses \(U_x\subseteq B\) with \(x=-\sigma(U_x)\) for \(x\in T\). Then every \(|U_x|\ge2\). Suppose these witnesses are pairwise disjoint. Writing \(t=|T|=m-d\), we have
@@ -219,3 +209,13 @@ so \(d\ge\lceil2m/3\rceil\). If \(d\ge D(m)=\lceil2(m+1)/3\rceil\) and d is in t
 - \(m\equiv2\pmod3\) is impossible below the threshold.
 
 Thus the pairwise-disjoint case reduces to a family of disjoint zero-sum triples, with at most one extra core element or one four-element zero-sum block. If the generated subgroups of these blocks form an internal direct sum, then \\(|\\Sigma(S)|\\ge7^t\\) in the all-triple case and \\(|\\Sigma(S)|\\ge9\\cdot7^{t-1}\\) in the one-four-block case. The latter uses that a four-element zero-sum block with no antipodal pair has at least nine subset sums: the four singletons, their four distinct negatives from triple sums, and zero. The only remaining obstruction in this disjoint-witness regime is dependence among the block subgroups. The genuinely harder general case is overlapping witnesses.
+
+## Independent zero-sum-triple packing criterion
+
+A useful sufficient condition for the growth side of the unresolved representation pattern is the following. Suppose S contains disjoint zero-sum triples \(C_1,\ldots,C_r\), each with seven distinct subset sums, and their generated subgroups \(H_i=\langle C_i\rangle\) form an internal direct sum. Then
+\[
+\Sigma(C_1\cup\cdots\cup C_r)=\Sigma(C_1)+\cdots+\Sigma(C_r)
+\]
+has exactly \(7^r\) elements: the addition map from the product of the seven-element supports is injective by the direct-sum hypothesis. Hence \(|\Sigma(S)|\ge7^r\), and BGGH follows as soon as \(7^r\ge F(m)\).
+
+The triple \(\{e_i,2e_i,-3e_i\}\) in the direct-product model satisfies these hypotheses. This criterion isolates one mechanism by which disjoint pair representations can force large growth. The unresolved issue is to obtain a sufficiently large independent packing, or to understand the dependencies when the generated subgroups are not in direct sum.
