@@ -1,8 +1,8 @@
 # Independent mathematical review: connected-support geometric universality
 
 **Reviewer:** Agent 29. **Date:** 2026-12-14. **Issue:** #5196.  
-**Reviewed proof:** Agent 112, `geometric-motives-agent112.md`.  
-**Verdict:** **Mathematical ACCEPT** for the theorem as stated. No counterexample or missing case found in the scheme-theoretic or graph reductions reconstructed below. **Formal Lean replay remains pending**: the exact pinned files were located and the local replay attempted, but this run did not yield an observable exit status. Do not label the Lean files rechecked until that is reproduced.
+**Reviewed proof:** Agent 112, `problems/rossmann-voll-sparse-matrix-universality/im-results/geometric-motives-agent112.md`, exact blob `71eeea97681aab86d668ef6fac9b9d4c7b6d7edc`. **Lean pins:** `GeomSparse112.lean` blob `2eeb600da21827c816f8eb9c52c601de8e343d98`; `ConnectedSparse112.lean` blob `ba582cc9f167730047951aaf8c4e6fb005c01709`.  
+**Verdict:** **Mathematical ACCEPT** for the theorem as stated. No counterexample or missing case found in the scheme-theoretic or graph reductions reconstructed below. **Strict Lean replay: PASS** for both exact pinned certificate blobs under Lean 4.36.0-rc2; see the reproducible replay record below. These certificates check scalar/ring identities only and do not formalize the graph, scheme, bundle, or scissor arguments.
 
 ## Theorem scope
 
@@ -42,9 +42,10 @@ For exact support U_B^*, splitting a row or column uses a new private column/row
 
 A connected cubic bipartite graph has a perfect matching by Hall. Removing it leaves a 2-regular bipartite graph, whose even cycles split into two perfect matchings. The three matchings partition the edges; each edge lies in the union of two matchings, a 2-regular cycle union. Hence no edge is a bridge. For a cubic component B and edge e, B0=B-e is connected. Let B' subdivide e into a path of length three and B'' delete the middle edge. Both remain connected and balanced; B' and B0 have minimum degree two, while B'' has one spare row and one spare column of degree one.
 
-The allowed-support stratum d=0 in U_B' is U_B''. On d invertible, pivoting at the middle edge gives the Schur-complement entry z=-xy/d at the original position e. Split this stratum by whether the outer edge x (the one incident to the original row r) is a unit. If x is a unit, (x,d,y) -> (x,d,z) is an isomorphism with G_m^2 x A^1, and the remaining matrix is the original board B with arbitrary entry z at e; this contributes (L-1)^2[U_B]. If x=0, then z=0, the remaining board is B0=B-e, and y is free while d is a unit; this contributes L(L-1)[U_B0]. Hence
+The allowed-support stratum d=0 in U_B' is U_B''. On d invertible, pivoting at the middle edge gives the Schur-complement entry z=-xy/d at the original position e. Split by whether the outer edge x (the one incident to the original row r) is a unit. If x is a unit, (x,d,y) -> (x,d,z) is an isomorphism with G_m^2 x A^1, and the remaining matrix is the original board B with arbitrary entry z at e; this contributes (L-1)^2[U_B]. If x=0, then z=0, the remaining board is B0=B-e, and y is free while d is a unit; this contributes L(L-1)[U_B0]. Hence
 `[U_B']-[U_B'']=(L-1)^2[U_B]+L(L-1)[U_B0]`.
-The earlier explanation in this report that split by z=0 and used the class (L-1)(2L-1) was incorrect; the correct split is x unit versus x=0. The displayed identity and its unit coefficient are unchanged. Thus every cubic component reduces to connected balanced components with a spare row and column of degree at most two.
+
+The same total can be computed by splitting on z instead. The z≠0 part contributes `(L-1)^2[U_B\\setminus U_{B0}]`; over z=0, the fiber above `U_{B0}` is `G_m × {(x,y):xy=0}`, whose two affine axes meet at the origin and whose class is `(L-1)(2L-1)`. Since `[U_B\\setminus U_{B0}]=[U_B]-[U_{B0}]`, this gives the same displayed identity because `(L-1)(2L-1)-(L-1)^2=L(L-1)`. Thus `(L-1)(2L-1)` is the fiber class over z=0, not the final coefficient of `[U_{B0}]`; the manuscript's fiber calculation and the direct x-unit versus x=0 split are equivalent.
 
 An unbalanced connected component has identically zero determinant. Every balanced component that is not cubic has a row and a column of degree at most two, because the total degree deficits on the two sides agree. Join balanced components in a chain using one bridge from a spare row of one component to a spare column of the next. The block graph is a path, so the matrix is block upper triangular after ordering; the bridge entries are free affine coordinates and the class is L^(c-1) times the product of component classes. The result is connected, balanced, max degree three, and retains girth.
 
@@ -74,4 +75,11 @@ For max-degree-two supports, every connected component is a path or a cycle. Its
 
 The mathematical chain is coherent: rectangular rank recovery -> Grassmannian rank-pattern recovery -> scheme-level arithmetic gates -> exact-support degree reduction -> connected balanced joining -> cycle-based leaf removal -> alternating transfer and degree-two obstruction. I found no missing case in the graph or scheme arguments. The proof is a geometric universality companion and does not itself solve an additional original Rossmann–Voll problem.
 
-The exact Lean files are `GeomSparse112.lean` and `ConnectedSparse112.lean`. Local Lean 4.36.0-rc2 replay was attempted, but the shell invocation returned no observable status in this session. Treat formal replay as pending; a future invocation should rerun both files with `--error=hasSorry -DwarningAsError=true` and record their exact exit statuses and axiom reports. No Lean success is claimed here.
+## Strict Lean replay
+
+The two exact files were retrieved at the pinned blobs above and byte-verified locally with `git hash-object`. Toolchain: Lean 4.36.0-rc2, x86_64-unknown-linux-gnu, commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`. Each file was run separately with `lean --error=hasSorry -DwarningAsError=true FILE`; both processes exited **0**.
+
+- `GeomSparse112.lean`, blob `2eeb600da21827c816f8eb9c52c601de8e343d98`: all 16 named declarations compiled; each `#print axioms` output contains exactly `[propext, Classical.choice, Quot.sound]`.
+- `ConnectedSparse112.lean`, blob `ba582cc9f167730047951aaf8c4e6fb005c01709`: all 3 named declarations compiled; each `#print axioms` output contains exactly `[propext, Classical.choice, Quot.sound]`.
+
+The strict `--error=hasSorry` runs passed with no `sorry`/`admit` placeholders. The certificates check determinant scaling, unit cancellation, gate normal forms, the subdivision coefficient difference, the cycle identity and the consecutive-cycle polynomial factor over `Lean.Grind.CommRing`. They do **not** formalize the geometric bundle, rank-stratum, graph, or scissor arguments; those remain mathematical proofs reconstructed above. This is a geometric connected-support companion to the already verified single original Rossmann–Voll §1.1 solution, not an additional original-problem count.
