@@ -14,8 +14,22 @@ def absent (w : Word) (h : Q) : Prop := ∀ i, w i ≠ h
 def hit (g : Rule) (w : Word) (h : Q) (i : V) : Prop :=
   g i h (w (prev i)) (w (next i)) = w i
 def Wins (g : Rule) : Prop :=
-  ∃ hub : Word → Q, ∀ w h, proper w → absent w h →
-    hub w = h ∨ ∃ i, hit g w h i
+  ∃ hub : Word → Q, ∀ w, proper w →
+    absent w (hub w) ∧ ∀ h, absent w h →
+      hub w = h ∨ ∃ i, hit g w h i
+
+theorem exists_absent (w : Word) : ∃ h : Q, absent w h := by
+  classical
+  by_contra hn
+  have hsurj : Function.Surjective w := by
+    intro h
+    by_contra hnot
+    apply hn
+    exact ⟨h, by
+      intro i hi
+      exact hnot ⟨i, hi⟩⟩
+  have hcard : Fintype.card Q ≤ Fintype.card V := Fintype.card_le_of_surjective w hsurj
+  norm_num [Q, V] at hcard
 
 theorem pairCriterion (g : Rule) : Wins g ↔
     ∀ w h k, proper w → absent w h → absent w k → h ≠ k →
@@ -25,8 +39,8 @@ theorem pairCriterion (g : Rule) : Wins g ↔
   · rintro ⟨hub, hw⟩ w h k hp hh hk hne
     apply Classical.byContradiction
     intro hn
-    have H := hw w h hp hh
-    have K := hw w k hp hk
+    have H := (hw w hp).2 h hh
+    have K := (hw w hp).2 k hk
     rcases H with H | ⟨i,H⟩
     · rcases K with K | ⟨i,K⟩
       · exact hne (H.symm.trans K)
@@ -34,20 +48,30 @@ theorem pairCriterion (g : Rule) : Wins g ↔
     · exact hn ⟨i,Or.inl H⟩
   · intro H
     let Bad := fun w h => absent w h ∧ ∀ i, ¬hit g w h i
-    let hub := fun w => if ex : ∃ h, Bad w h then Classical.choose ex else (0 : Q)
+    let hub := fun w => if ex : ∃ h, Bad w h then Classical.choose ex else Classical.choose (exists_absent w)
     refine ⟨hub,?_⟩
-    intro w h hp ha
-    by_cases ex : ∃ i, hit g w h i
-    · exact Or.inr ex
-    · left
-      have hb : Bad w h := ⟨ha,fun i hi => ex ⟨i,hi⟩⟩
-      have hex : ∃ h, Bad w h := ⟨h,hb⟩
-      simp only [hub,dite_eq_left hex]
-      apply Classical.byContradiction
-      intro hn
-      have hk := Classical.choose_spec hex
-      obtain ⟨i,hi⟩ := H w (Classical.choose hex) h hp hk.1 ha hn
-      exact hi.elim (hk.2 i) (hb.2 i)
+    intro w hp
+    by_cases ex : ∃ h, Bad w h
+    · have hb : Bad w (Classical.choose ex) := Classical.choose_spec ex
+      refine ⟨?_,?_⟩
+      · simpa [hub,ex] using hb.1
+      · intro h hh
+        by_cases heq : h = Classical.choose ex
+        · left
+          simpa [hub,ex] using heq.symm
+        · right
+          have hne : Classical.choose ex ≠ h := Ne.symm heq
+          obtain ⟨i,hi⟩ := H w (Classical.choose ex) h hp hb.1 hh hne
+          rcases hi with hi | hi
+          · exact False.elim (hb.2 i hi)
+          · exact ⟨i,hi⟩
+    · have habs : absent w (Classical.choose (exists_absent w)) := Classical.choose_spec (exists_absent w)
+      refine ⟨?_,?_⟩
+      · simpa [hub,ex] using habs
+      · intro h hh
+        by_cases hhit : ∃ i, hit g w h i
+        · exact Or.inr hhit
+        · exact False.elim (ex ⟨h,hh,fun i hi => hhit ⟨i,hi⟩⟩)
 
 def legal (g : Rule) : Prop :=
   ∀ i h a b, a ≠ h → b ≠ h →

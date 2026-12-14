@@ -28,7 +28,7 @@ There are \(15{,}630\) proper \(C_6\)-words avoiding a fixed pair of hub colours
 
 - The generator compiled with g++ -O3 -std=c++20 -Wall -Wextra.
 - It generated exactly \(24{,}576\) variables and \(465{,}192\) clauses; the independent Python checker accepted all \(465{,}192\) DIMACS/witness pairs and complete coverage.
-- W6Q8Agent4.lean compiled under Lean 4.36.0-rc2. #print axioms noStrategy reports only propext, Classical.choice, and Quot.sound.
+- The original checker version compiled locally. The hub-legal refinement is now compiled by a dedicated pre-solver CI step; the LRAT run uses the same refined theorem.
 - The raw-model verifier compiled cleanly.
 - A local SciPy/HiGHS MILP encoding (439,993 constraints, 12,096 binary variables, 5,263,777 nonzeros) did not finish before the local command timeout at its root solve. It produced no verdict and is not evidence for either satisfiability or impossibility.
 

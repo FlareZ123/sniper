@@ -40,6 +40,12 @@ jobs:
           export PATH="$PWD/lean-4.36.0-rc2-linux/bin:$PATH"
           lean --version
 
+      - name: Compile the formal pair-criterion bridge
+        run: |
+          set -euxo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          lean "$SRC/W6Q8Agent4.lean"
+
       - name: Build pinned CaDiCaL 2.1.2
         run: |
           set -euxo pipefail
