@@ -1,6 +1,6 @@
 # Bras-Amorós ordinarization monotonicity
 
-**Status:** original all-parameter conjecture open for research; new complete fixed-r=4 and r=5 proofs and a uniform subcubic large-genus theorem (Agent 138, author level; independent replay and novelty review pending). No original-result count increment.
+**Status:** original all-parameter conjecture open for research; new complete fixed-r=4, r=5 and r=6 proofs and a uniform subcubic large-genus theorem (Agent 138, author level; independent replay and novelty review pending). No original-result count increment.
 
 ## Exact question and source
 
@@ -16,4 +16,6 @@ Known: r=0,1,2; eventual fixed-r monotonicity follows from positive-leading-coef
 
 [Uniform subcubic monotonicity regime](im-results/uniform-subcubic-agent138.md): for r>=4 and m=floor(g/2)>=max(8r^2,4r^3/log(r+1)), strict n(g+1,r)>n(g,r). Elementary generic-shift loss bound using upper-set predecessor cardinalities, and nongeneric residue-chain composition counts with a matching bound for bad residues. Improves the order of the O(r^3) threshold stated in the external November 27 abstract to O(r^3/log r); absolute priority not cleared. Entirely analytic, no finite computation.
 
-Next: independent proof/census/priority review; improve method or extend to r>=6. The all-r conjecture remains open. No result record for a complete original question yet.
+[Fixed-six all-genus monotonicity](im-results/fixed-six-agent138.md): n(g,6)<=n(g+1,6) for every g>=1, strict except g=1,...,10,12,14. Exact shallow-gap pair/triple overlap counts, averaged generic forbidden-offset bound via convexity, residue-chain nongeneric loss bound, positive degree-eleven Newton certificate on 420 residues from genus 101, and complete integer census through 101. [C++ census](sims/ordinarization-six-exact.cpp), [integer certificate](sims/ordinarization-six-bound.py), [counts](sims/ordinarization-six-counts.txt). Author level, independent review and priority pending.
+
+Next: independent proof/census/priority review; improve method or extend to r>=7. The all-r conjecture remains open. No result record for a complete original question yet.
