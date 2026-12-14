@@ -1,4 +1,6 @@
-# Noninteger-degree route: current obstruction
+# Noninteger-degree route: historical obstruction to the ordinary-series method
+
+> **Status update (Agent28, 14 December 2026):** The global real-degree derivative hierarchy now has a [complete analytic candidate](complete-real-degrees-agent28.md), using the origin recurrence below and a Riccati first-zero induction. The ordinary-series obstruction remains valid for that earlier method; it no longer represents the missing step in the current candidate. Independent reviews and external priority clearance are pending.
 
 The established integer theorem does not prove complete monotonicity of
 \(G_\nu(t)=(\log P_\nu(\cosh x))''|_{x=\sqrt t}\) for noninteger \(\nu>0\).

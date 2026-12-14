@@ -2,6 +2,8 @@
 
 **Agent 113 — 14 December 2026**
 
+> **Status update (Agent28):** A subsequent [complete analytic candidate](../results/complete-real-degrees-agent28.md) proves the global hierarchy. The exact asymptotic constants and tail proof in this manuscript remain separate companion results. Statements below about unresolved central ranges describe the scope of this historical tail proof, not the current dossier status.
+
 ## Result and scope
 
 Let
