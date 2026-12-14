@@ -60,11 +60,11 @@ The directedness assumption is substantive: no maximal element alone need not gi
 
 ## Example with continuum many rare component types
 
-The hypothesis is nonvacuous at uncountable scale. Let (X) be the set of binary sequences (x\in\{0,1\}^{\mathbb N}) having infinitely many zeros and infinitely many ones; (|X|=2^{\aleph_0}).
+The hypothesis is nonvacuous at uncountable scale. Let (X) be the set of binary sequences (x\in\{0,1\}^{\mathbb N}) with (x_1=0) and infinitely many zeros and infinitely many ones; (|X|=2^{\aleph_0}).
 
 For (x\in X), define (E_x) to be a one-way infinite spine (v_0v_1v_2\cdots), with one pendant path attached at each (v_i), of length (1+x_i). For (n\ge1), let (C_n) be the same spine with a pendant path of length (n+1) attached at every spine vertex.
 
-The spine is exactly the set of vertices lying on an infinite simple path, so it is intrinsically identifiable; its induced graph is a ray with a distinguished endpoint. Consequently (E_x\cong E_y) iff (x=y), and the (C_n) are pairwise nonisomorphic. Also (C_n\not\cong E_x), since every (E_x) has infinitely many pendant paths of length one.
+The degree-three vertices are exactly (v_i) for (i\ge1), and they induce a ray with endpoint (v_1). Since (x_1=0), the unique degree-two neighbor of (v_1) outside that ray is (v_0) (the other off-ray neighbor is a leaf). Thus the spine and its origin are intrinsically identifiable, and the pendant length at each spine vertex recovers (x_i). Consequently (E_x\cong E_y) iff (x=y). The (C_n) are pairwise nonisomorphic by their uniform pendant length, and no (C_n) is isomorphic to an (E_x), which has infinitely many length-one pendant paths.
 
 Every (E_x) embeds inducedly into (C_1), by selecting the initial segment of length (1+x_i\le2) in each length-two pendant path. For (n\le m), (C_n\preceq C_m) by truncating each pendant path. Conversely (C_1\not\preceq E_x): an embedding must send the spine to a tail of the spine, but every tail of (E_x) has a length-one pendant path, whereas (C_1) has length two at every spine vertex. Thus every component type in
 [
