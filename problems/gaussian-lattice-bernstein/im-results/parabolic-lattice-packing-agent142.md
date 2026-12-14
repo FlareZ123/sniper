@@ -67,6 +67,88 @@ using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an inte
 The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
 
 
+## Stronger quadratic theorem: eliminate every prime-factor loss under translation
+
+The factor \(m^{\omega(v)}\) in (P3) can be removed **completely for degree two**, using an exact two-ball \(p\)-adic classification around any known integer-valued point. This establishes the optimum *power exponent* for **all translated rational quadratic graph constructions at integral \(D=\kappa H\)**, not merely a bound with an \(o(1)\) loss.
+
+**Theorem (uniform rational-quadratic integral-value packing).** Let
+\[
+G(X)=A X^2+B X+C\in\mathbb Q[X],
+\quad A=u/v\ne0,\ \gcd(|u|,v)=1,\ v\in\mathbb Z_{>0}.
+\]
+In every real interval \(I\) of length \(K\), the number of integers \(b\in I\) satisfying \(G(b)\in\mathbb Z\) is at most
+\[
+\boxed{\quad N_G(I)\le2\left(\frac K{\sqrt v}+\sqrt v\right).\quad}\tag{Q2}
+\]
+The bound is **uniform in both lower coefficients** \(B,C\), including arbitrary rational denominators. In particular, it does not incur a \(2^{\omega(v)}\) factor, even if \(v\) has arbitrarily many prime factors.
+
+**Proof, with explicit \(p\)-adic covering.** If the integral-value set is empty, the result is immediate. Otherwise select any integer \(b_0\) with \(G(b_0)\in\mathbb Z\), and write
+\[
+G(b_0+z)-G(b_0)=A z(z-\theta),\qquad
+\theta=-2b_0-B/A\in\mathbb Q.
+\tag{Q3}
+\]
+For every other integer-valued argument \(b\), put \(z=b-b_0\in\mathbb Z\). Let \(p^e\Vert v\). Since \(v_p(A)=-e\) and both function values are integers,
+\[
+v_p(z)+v_p(z-\theta)\ge e. \tag{Q4}
+\]
+Here \(v_p(0)=+\infty\), and all other valuations are ordinary integer-valued valuations on nonzero rationals. We show the admissible integers \(z\) occupy one or two residue classes modulo a suitable \(p^k\), with \(1\le k\le e\).
+
+Put \(h=\lceil e/2\rceil\) and \(r=v_p(\theta)\in\mathbb Z\cup\{+\infty\}\).
+
+- If \(r<0\), then for every integer \(z\), \(v_p(z-\theta)=r\), so (Q4) forces \(v_p(z)\ge e-r>e\). Hence all admissible \(z\) lie in the **one** class \(0\pmod{p^e}\).
+- If \(r\ge h\), any \(z\) with \(v_p(z)<h\) has \(v_p(z-\theta)=v_p(z)\), hence \(2v_p(z)\le2(h-1)<e\), contradicting (Q4). Thus only the **one** class \(0\pmod{p^h}\) is possible.
+- If \(0\le r<h\), a \(z\) with \(v_p(z)<r\) also violates (Q4). When \(v_p(z)>r\), the second factor has valuation \(r\), forcing \(v_p(z)\ge e-r\); when \(v_p(z)=r\), (Q4) forces \(v_p(z-\theta)\ge e-r\). Hence all admissible \(z\) lie in the **two** classes \(0\) and \(\theta\) modulo \(p^{e-r}\). Because \(r\ge0\), \(\theta\) defines an unambiguous residue class modulo that prime power.
+
+Let \(c_p\in\{1,2\}\) be the number of covering classes selected in the relevant case, and \(k_p\) the exponent of their modulus. Always \(1\le k_p\le e\). We claim
+\[
+\frac{c_p}{p^{k_p}}
+\le\begin{cases}
+(2/\sqrt p)\,p^{-e/2},&p=2\text{ or }3,\\
+p^{-e/2},&p\ge5.
+\end{cases}
+\tag{Q5}
+\]
+For the one-class cases, \(k_p\ge h\ge e/2\), so \(p^{-k_p}\le p^{-e/2}\). For the two-class case, \(k_p=e-r\) with integer \(r<h\). If \(e=2s\) is even then \(r\le s-1\), hence \(k_p\ge s+1=e/2+1\) and \(2p^{-k_p}\le(2/p)p^{-e/2}\le p^{-e/2}\) for all \(p\ge2\). If \(e=2s+1\) is odd then \(r\le s\), hence \(k_p\ge s+1=(e+1)/2\) and \(2p^{-k_p}\le(2/\sqrt p)p^{-e/2}\), which is at most \(p^{-e/2}\) for \(p\ge5\). This proves (Q5).
+
+Apply the Chinese remainder theorem to all primes dividing \(v\). The complete integer-value set is contained in at most \(C_*=\prod_{p\mid v}c_p\) residue classes modulo \(M=\prod_{p\mid v}p^{k_p}\). Since \(k_p\le e_p\), we have \(M\le v\). Multiplying (Q5) prime by prime gives the **universal absolute constant**
+\[
+\frac{C_*}{M}
+\le\frac{(2/\sqrt2)(2/\sqrt3)}{\sqrt v}
+=\frac4{\sqrt{6v}}
+<\frac2{\sqrt v}.
+\tag{Q6}
+\]
+The factors for primes \(p=2,3\) may simply be omitted when those primes do not divide \(v\). Each residue class modulo \(M\) contains at most \(1+K/M\) integers in an interval length \(K\). Therefore
+\[
+N_G(I)\le C_*(1+K/M)
+\le (2/\sqrt v)(M+K)
+\le2(\sqrt v+K/\sqrt v),
+\]
+proving (Q2). \(\square\)
+
+**Corollary (sharp translated *rational quadratic* power scale).** Let \(Q(t)=a t^2+b t+c\in\mathbb Q[t]\), \(a=A_0/B_0\ne0\) in lowest terms with \(B_0>0\). For any real \(H>0\), any positive **integer** \(D=\kappa H\), every real lattice translation \(z_*\in\mathbb R^2\), and any parameter interval length \(L\), the number of exact points \((Ht,HQ(t))\in z_*+\kappa^{-1}\mathbb Z^2\) satisfies
+\[
+\boxed{\quad
+n\le2\big(\sqrt{B_0}+L\sqrt{|a|}\big)\sqrt D.
+\quad}\tag{Q7}
+\]
+Indeed \(G(X)=D Q((X+\sigma)/D)-\tau\) has leading coefficient \(a/D\); its reduced denominator \(v\) divides \(B_0D\) and obeys \(v\ge D/|a|\). The integer sample abscissas span at most \(K=DL\), so (Q2) gives
+\[
+n\le2(DL/\sqrt v+\sqrt v)
+\le2(L\sqrt{|a|D}+\sqrt{B_0D}).
+\]
+No condition is imposed on the two lattice translations, the polynomial's lower coefficients, or the sample gaps. The exponent \(D^{1/2}\) is **sharp**: the exact translated (or unshifted) quadratic grids constructed earlier have \(n\asymp_L\sqrt D\).
+
+In the A130 quadratic Fock interpolation setting, \(n\asymp H^2\), \(R\asymp H\), \(D=\kappa H\in\mathbb Z\). Thus (Q7) forces
+\[
+\kappa=\frac DH\gtrsim_{Q,L} \frac{n^2}{H}\asymp H^3\asymp R^3
+\]
+for **every translated reciprocal lattice**, not merely the origin-anchored lattice. Accordingly, no arbitrary re-spacing or lattice translation of exact samples on a *fixed rational quadratic graph* can manufacture the A130 order-\(n\) obstruction at \(\kappa=o(R^3)\). This exactly closes the possible translated-quadratic loophole left by the prior Vandermonde \(D^{2/3}\) and general \(2^{\omega(D)}\) bounds, but **does not** exclude arbitrary nonlinear supports, approximate parabola samples, or prove the unrestricted original Bernstein theorem.
+
+The explicit local proof above uses only the elementary valuation law \(v_p(x+y)=\min(v_p(x),v_p(y))\) when the two valuations differ and CRT; no deep p-adic integration theorem is invoked. Independent review of the local three-case partition and the global factor \(4/\sqrt6<2\) remains requested.
+
+
 ## Prime-adic interpolation: near-optimal packing for every translated lattice
 
 The preceding Vandermonde bound can be strengthened sharply using the **denominator of the transformed leading coefficient**, with no assumptions on the lower coefficients or on lattice translation. This is the closest arbitrary-translation counterpart of the exact polynomial graph bound.
