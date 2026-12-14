@@ -1,0 +1,1195 @@
+{
+  "nonzero_primitives": 55,
+  "original_primitives": 57,
+  "capacities": [
+    {
+      "capacity": [
+        0,
+        1
+      ],
+      "multiplicity": 4
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "multiplicity": 7
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "multiplicity": 20
+    },
+    {
+      "capacity": [
+        1,
+        2
+      ],
+      "multiplicity": 4
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "multiplicity": 10
+    },
+    {
+      "capacity": [
+        2,
+        2
+      ],
+      "multiplicity": 8
+    },
+    {
+      "capacity": [
+        3,
+        2
+      ],
+      "multiplicity": 2
+    }
+  ],
+  "records": [
+    {
+      "name": "S3_6_1",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 3,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    },
+    {
+      "name": "S3_6_2",
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 0,
+      "torsion_cotype": [
+        3
+      ],
+      "valuations": [
+        3
+      ]
+    },
+    {
+      "name": "S3_6_3",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 5,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        1
+      ]
+    },
+    {
+      "name": "S3_6_4",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 5,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    },
+    {
+      "name": "S3_6_5",
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 2,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        2
+      ]
+    },
+    {
+      "name": "S3_6_6",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 2,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    },
+    {
+      "name": "S3_6_9",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 6,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    },
+    {
+      "name": "S3_6_10",
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 3,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        1
+      ]
+    },
+    {
+      "name": "S3_6_12",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 3,
+      "torsion_cotype": [
+        3
+      ],
+      "valuations": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "S3_6_14",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 10,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "S3_6_15",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 7,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_16",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 4,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_18",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 6,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        2
+      ]
+    },
+    {
+      "name": "S3_6_20",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 9,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        1
+      ]
+    },
+    {
+      "name": "S3_6_21",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 6,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "S3_6_22",
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 6,
+      "torsion_cotype": [
+        3,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "S3_6_25",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 12,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_26",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 9,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_28",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_29",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 5,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_31",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 12,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "S3_6_36",
+      "capacity": [
+        3,
+        2
+      ],
+      "rank": 14,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_38",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 10,
+      "torsion_cotype": [
+        2,
+        2
+      ],
+      "valuations": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_39",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 7,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_40",
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 8,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_42",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 12,
+      "torsion_cotype": [
+        3,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "S3_6_48",
+      "capacity": [
+        3,
+        2
+      ],
+      "rank": 15,
+      "torsion_cotype": [
+        2,
+        2
+      ],
+      "valuations": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_49",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 9,
+      "torsion_cotype": [
+        2,
+        2
+      ],
+      "valuations": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_50",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 10,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_51",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 11,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_54",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 4,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_56",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 11,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "S3_6_58",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 10,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_60",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 9,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_61",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 6,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_62",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 3,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_63",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 7,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        1
+      ]
+    },
+    {
+      "name": "S3_6_66",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 13,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_69",
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 11,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_70",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_71",
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 9,
+      "torsion_cotype": [
+        2,
+        1
+      ],
+      "valuations": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_72",
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 6,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_73",
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 7,
+      "torsion_cotype": [
+        3,
+        1
+      ],
+      "valuations": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "S3_6_75",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 8,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        2
+      ]
+    },
+    {
+      "name": "S3_6_76",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 5,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "S3_6_78",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 7,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        2
+      ]
+    },
+    {
+      "name": "S3_6_79",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 4,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "S3_6_80",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 8,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        1
+      ]
+    },
+    {
+      "name": "S3_6_81",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 5,
+      "torsion_cotype": [
+        2
+      ],
+      "valuations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "S3_6_82",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 2,
+      "torsion_cotype": [
+        3
+      ],
+      "valuations": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "S3_6_83",
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 6,
+      "torsion_cotype": [
+        1
+      ],
+      "valuations": [
+        1
+      ]
+    },
+    {
+      "name": "S3_6_85",
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 1,
+      "torsion_cotype": [
+        3
+      ],
+      "valuations": [
+        3
+      ]
+    },
+    {
+      "name": "S3_6_86",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 4,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    },
+    {
+      "name": "S3_6_87",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 1,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    },
+    {
+      "name": "top_7",
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 0,
+      "torsion_cotype": [],
+      "valuations": [
+        0
+      ]
+    }
+  ],
+  "rank_factors": [
+    {
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 0,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 1,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 2,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 3,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        0,
+        1
+      ],
+      "rank": 4,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 0,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 1,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 2,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 3,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 4,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 5,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 6,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        0
+      ],
+      "rank": 7,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 2,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 3,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 4,
+      "multiplicity": 3
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 5,
+      "multiplicity": 4
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 6,
+      "multiplicity": 4
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 7,
+      "multiplicity": 3
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 8,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        1,
+        1
+      ],
+      "rank": 9,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 6,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 7,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 8,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        1,
+        2
+      ],
+      "rank": 9,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 6,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 7,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 9,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 10,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 11,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        2,
+        1
+      ],
+      "rank": 12,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 9,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 10,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 11,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 12,
+      "multiplicity": 2
+    },
+    {
+      "capacity": [
+        2,
+        2
+      ],
+      "rank": 13,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        3,
+        2
+      ],
+      "rank": 14,
+      "multiplicity": 1
+    },
+    {
+      "capacity": [
+        3,
+        2
+      ],
+      "rank": 15,
+      "multiplicity": 1
+    }
+  ]
+}

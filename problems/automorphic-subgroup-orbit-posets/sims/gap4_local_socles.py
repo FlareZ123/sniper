@@ -36,15 +36,19 @@ def rational_rank(rows):
     return k
 
 
-def local_data(obj):
+def local_data(obj, transpose_top=False):
     n = len(obj['exps'])
     q = Series.variable(7)
     rows, nvars, length = hom_system(obj, obj, q)
     answer = kernel_certificate(rows, nvars, length, list(range(n*n)))
     algebra = []
     for v in answer['residue_basis']:
-        a = [[v[i*n+j] if obj['exps'][i] >= obj['exps'][j] else 0
-              for j in range(n)] for i in range(n)]
+        if transpose_top:
+            a = [[v[j*n+i] if obj['exps'][j] <= obj['exps'][i] else 0
+                  for j in range(n)] for i in range(n)]
+        else:
+            a = [[v[i*n+j] if obj['exps'][i] >= obj['exps'][j] else 0
+                  for j in range(n)] for i in range(n)]
         if any(any(row) for row in a):
             algebra.append(a)
     upper = all(not a[i][j] for a in algebra for i in range(n) for j in range(i))
@@ -61,9 +65,13 @@ def local_data(obj):
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--transpose-top', action='store_true')
+    args = parser.parse_args()
     ps = load_pairs(Series.variable(7))
-    data = [local_data(obj) for obj in ps]
-    target = BASE / 'gap4_local_socles.json'
+    data = [local_data(obj, args.transpose_top) for obj in ps]
+    target = BASE / ('gap3_dual_local_actions.json' if args.transpose_top else 'gap4_local_socles.json')
     target.write_text(json.dumps(data, indent=2)+'\n')
     print('primitives',len(data),'flag passes',sum(x['uniserial_flag_certified'] for x in data))
     for x in data:

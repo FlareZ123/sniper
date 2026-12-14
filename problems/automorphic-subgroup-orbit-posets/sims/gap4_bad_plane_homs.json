@@ -1,0 +1,2261 @@
+{
+  "dominance": [
+    "S3_6_49",
+    "S3_6_42",
+    "S3_6_48",
+    "S3_6_51",
+    "S3_6_36"
+  ],
+  "local": [
+    {
+      "name": "S3_6_36",
+      "exps": [
+        6,
+        5,
+        3,
+        1
+      ],
+      "plane": [
+        0,
+        1
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        2,
+        3,
+        6,
+        7,
+        11
+      ],
+      "exact_image": "scalar I plus every upper matrix unit except the indicated adjacent one",
+      "hom_pivot_valuations": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "name": "S3_6_42",
+      "exps": [
+        5,
+        3,
+        2
+      ],
+      "plane": [
+        1,
+        2
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2
+      ],
+      "exact_image": "scalar I plus every upper matrix unit except the indicated adjacent one",
+      "hom_pivot_valuations": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "S3_6_48",
+      "exps": [
+        6,
+        4,
+        3,
+        1
+      ],
+      "plane": [
+        1,
+        2
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        11
+      ],
+      "exact_image": "scalar I plus every upper matrix unit except the indicated adjacent one",
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "name": "S3_6_49",
+      "exps": [
+        6,
+        4,
+        2,
+        1
+      ],
+      "plane": [
+        2,
+        3
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "exact_image": "scalar I plus every upper matrix unit except the indicated adjacent one",
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "name": "S3_6_51",
+      "exps": [
+        5,
+        4,
+        2
+      ],
+      "plane": [
+        0,
+        1
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        2,
+        5
+      ],
+      "exact_image": "scalar I plus every upper matrix unit except the indicated adjacent one",
+      "hom_pivot_valuations": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        4
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "source": "S3_6_36",
+      "target": "S3_6_36",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_36",
+      "target": "S3_6_42",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [],
+      "pivots": [],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_36",
+      "target": "S3_6_48",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_36",
+      "target": "S3_6_49",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        2,
+        3
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_36",
+      "target": "S3_6_51",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [],
+      "pivots": [],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_42",
+      "target": "S3_6_36",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_42",
+      "target": "S3_6_42",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2
+      ],
+      "hom_pivot_valuations": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "source": "S3_6_42",
+      "target": "S3_6_48",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_42",
+      "target": "S3_6_49",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        2,
+        3
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_42",
+      "target": "S3_6_51",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hom_pivot_valuations": [
+        2,
+        2,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "source": "S3_6_48",
+      "target": "S3_6_36",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_48",
+      "target": "S3_6_42",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_48",
+      "target": "S3_6_48",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_48",
+      "target": "S3_6_49",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        2,
+        3
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_48",
+      "target": "S3_6_51",
+      "source_plane": [
+        1,
+        2
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_49",
+      "target": "S3_6_36",
+      "source_plane": [
+        2,
+        3
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_49",
+      "target": "S3_6_42",
+      "source_plane": [
+        2,
+        3
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_49",
+      "target": "S3_6_48",
+      "source_plane": [
+        2,
+        3
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_49",
+      "target": "S3_6_49",
+      "source_plane": [
+        2,
+        3
+      ],
+      "target_plane": [
+        2,
+        3
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_49",
+      "target": "S3_6_51",
+      "source_plane": [
+        2,
+        3
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hom_pivot_valuations": [
+        3,
+        4,
+        4,
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_51",
+      "target": "S3_6_36",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": true,
+      "coordinate_units": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_51",
+      "target": "S3_6_42",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1
+      ],
+      "hom_pivot_valuations": [
+        2,
+        3,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "source": "S3_6_51",
+      "target": "S3_6_48",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        1,
+        2
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_51",
+      "target": "S3_6_49",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        2,
+        3
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0,
+        1
+      ],
+      "hom_pivot_valuations": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        5
+      ]
+    },
+    {
+      "source": "S3_6_51",
+      "target": "S3_6_51",
+      "source_plane": [
+        0,
+        1
+      ],
+      "target_plane": [
+        0,
+        1
+      ],
+      "full_plane_matrix_units": false,
+      "coordinate_units": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pivots": [
+        0
+      ],
+      "hom_pivot_valuations": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        4
+      ]
+    }
+  ],
+  "universal_kernel_systems": 30,
+  "result": "all integer unit-pivot identities passed"
+}
