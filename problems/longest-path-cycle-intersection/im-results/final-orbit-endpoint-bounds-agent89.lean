@@ -186,5 +186,22 @@ theorem separator_finset {V : Type} [DecidableEq V]
   omega
 
 
+/-- The k=delta=9 endpoint tail bound follows directly from the finite-set
+    separator lemma when the allowed region O has size at most 3+A+B. -/
+theorem rotation_tail_from_finsets {V : Type} [DecidableEq V]
+    (Q O E boundary : Finset V) (alpha Acap Bcap : Nat)
+    (hQ : Q.card = alpha)
+    (hOsize : O.card <= 3 + Acap + Bcap)
+    (hQO : Disjoint Q O)
+    (hE : E ⊆ Q ∪ O) (hB : boundary ⊆ Q ∪ O)
+    (hBE : Disjoint boundary E)
+    (hconn : 9 <= boundary.card)
+    (hrot : 10 <= E.card + O.card) :
+    alpha + 2*Acap + 2*Bcap >= 13 := by
+  have hsep := separator_finset Q O E boundary alpha O.card 9 9
+    hQ rfl hQO hE hB hBE hconn hrot
+  omega
+
+
 end FinalOrbitEndpointBounds
 
