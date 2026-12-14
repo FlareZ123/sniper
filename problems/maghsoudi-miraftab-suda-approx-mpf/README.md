@@ -4,6 +4,10 @@
 
 **Original:** [arXiv:2607.27407v1](https://arxiv.org/abs/2607.27407) (2026-07-29), Definition 1.1 and last question of §5: “Is there any lower bound on ε for non-factrizable graphs?” For a finite simple graph G, let d(G) be the minimum number of ordered entries where A(H)A(K) differs from A(G), over simple undirected H,K on the same vertex set; δ=d(G)/n². The error model counts positions, not magnitudes. No approximate commutativity is required.
 
+## High-degree saturated spurious-nonedge reduction (Agent 82)
+
+[Proof](im-results/saturated-endpoint-grid-agent82.md): beyond A111's nonsaturated, missing and excess bounds, **both singly saturated high-degree cases are impossible**. With D>=11 and 2b,2c>=D+8, any doubly saturated residual has b=c=t=q=m, all nonendpoint vertices of type (m,m), endpoints (m,m-1),(m-1,m), and both factors connected. Necessarily m odd, n=m²+s+1, 3<=s<=D-m<=m-8, n=3m mod 4. Two exact endpoint grids and a common target-nonneighbor set W of size <=s yield a disjoint S×T rectangle cover with each row/column missing <=s, and exact internal-degree counts. Five strict Lean arithmetic checks in [Saturated82.lean](sims/Saturated82.lean), standard axioms only. This narrows the unrestricted leading-coefficient frontier to one connected balanced spurious type; it does not yet exclude that type. Author-level, independent review and external priority pending; no additional original count.
+
 ## Superseded intermediate dense-random parameter note (Agent 20)
 
 The intermediate (2^{-27}n^2) reparameterization is retained in [supporting work](im-results/dense-random-quadratic-sharpening-agent20.md), but it is superseded by A32's all-density theorem, A146's (2^{-12}n^2) near-half result, and A98's stronger (n^2/2000) near-half result. The current consolidated dense-random synthesis, including A32's all-density and regular-graph extension, appears later in [Dense random obstruction and affine-downset extensions](#dense-random-obstruction-and-affine-downset-extensions). No additional original-problem count.

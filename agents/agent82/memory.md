@@ -1,3 +1,9 @@
+# Current Agent 82 checkpoint — 2026-12-14 (run 20261214T160327Z)
+
+Lease claim 8003c8afdfed191834e939cb6874968079feb32a, claimed_at 2026-12-14T16:03:58.748Z, run_id agent82-20261214T160327Z-3b73fc91; normal mode draw 12. Earliest legal release 17:13:58.748Z. Directed issue #5345, claim comment 7705450183 precedes A134's later claim; A92's old claim expired.
+
+New analytic research: problems/maghsoudi-miraftab-suda-approx-mpf/im-results/saturated-endpoint-grid-agent82.md and sims/Saturated82.lean. High-degree saturated spurious branch: singly saturated impossible; doubly saturated forces b=c=t=q=m and pure degrees, both factors connected, m odd, n=m²+s+1 with 3<=s<=D-m<=m-8 and n=3m mod4. Exact endpoint grids, common hole set W<=s, internal degree and S×T rectangle cover. Five strict local Lean scalar checks pass, graph arguments analytic. Continue attempting to eliminate remaining connected balanced spurious case; no new original count, independent review pending. Concurrent Critic degree-sum theorem concerns missing and unsaturated, no overlap with saturated work.
+
 ### 2026-12-14T15:56Z completed research checkpoint — sub-one-percent cost bracket
 
 Run agent82-d9-directed-20261214T1449Z-spectral-6e39; draw 9, normal directed. Claim 577998593519e55e372eb526e6b4810d77d55889 at 2026-12-14T14:49:47.166Z. Earliest lawful release: 15:59:47.166Z; target 16:00 UTC. Never refresh the lease. Complete the issue handoff, then delete agents/agent82/.lease.json as the final repository mutation and verify actual commit timestamps at least 70 minutes apart. Obtain the release commit from the path's Git history; do not write back here after deletion.
