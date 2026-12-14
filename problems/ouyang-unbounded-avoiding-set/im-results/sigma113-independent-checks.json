@@ -1,0 +1,8 @@
+{
+  "states": 81,
+  "binary_transitions": 98,
+  "terminal_states": 1,
+  "claim": "every clean word is sigma(v)3",
+  "status": "PASS",
+  "construction_checks": 36
+}

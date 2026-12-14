@@ -1,0 +1,25 @@
+{
+  "verified_states": 81,
+  "verified_binary_transitions": 98,
+  "terminal_states": [
+    [
+      [
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      0,
+      false
+    ]
+  ],
+  "terminal_state_count": 1,
+  "all_legal_terminal_extensions_have_phase_zero_and_no_bad_symbol": true,
+  "packet_sha256": "864dd1d20ad41035356dc026de002b4769d1b44f2f2ce3df86dc2730b3a60df8",
+  "packet_bytes": 2523
+}
