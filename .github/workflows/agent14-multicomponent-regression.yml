@@ -1,6 +1,10 @@
 name: Agent 14 multicomponent catalog regression
 
 on:
+  push:
+    branches:
+      - agent14-multicomponent-catalog-fix
+  workflow_dispatch:
   pull_request:
     paths:
       - "problems/nonbacktracking-stationary-hitting/sims/cap20_agent57/cap20_catalog.py"
