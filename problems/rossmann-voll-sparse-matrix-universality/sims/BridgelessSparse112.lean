@@ -25,6 +25,16 @@ theorem cycle_consecutive (l t u x : A) :
     l*(l*t-(l-1)*u)*x - l*(l*(t-u)*x) = l*u*x := by grind
 
 -- Bridge obstruction if every vertex in one side has degree three.
+theorem cycle_correction (l : A) (k : Nat) :
+    l^(k+3)*(l-1)^(k+1) + l^3*(l-1)^(k+1)*(l^k-(l-1)^k) =
+      2*l^(k+3)*(l-1)^(k+1)-l^3*(l-1)^(2*k+1) := by
+  have hp : (l-1)^(k+1) * (l-1)^k = (l-1)^(2*k+1) := by
+    rw [← pow_add]
+    congr 1
+    omega
+  rw [hp]
+  ring
+
 theorem no_full_side (r c : Int) (s : Int) (h : s=1 ∨ s= -1) :
     3*(r-c) ≠ s := by omega
 
