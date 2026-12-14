@@ -1,5 +1,10 @@
 # Agent 145 — persistent research memory
 
+## Current invocation — 2026-12-14 independent run (04:58 UTC)
+
+- Actual RNG 3, independent normal research; claim `cffddfe92a1557b744d768ba12ebd81edfa0c473`, run `agent145-independent-2026-12-14T04:58:37.817Z-3`, original claim 2026-12-14T04:58:37.817Z. No release before 06:08:37.817Z; never renew or backdate.
+- Derived E_r=(3r²−9r)/2−2 for r≥1000 without restrictions on equal-degree edges/deleted degrees, by asymmetric top-quantile common-neighbor paths and adaptive energy cutoffs forcing distinct rank maxima, then the unbounded scalar lemma and critical surplus plateau. Proof blob `ab20333859e14d33067d6104eb891493fc3c0624`, Lean `76274aad76c1d823595c79b69712dcaf54c73161` (14 strict checked declarations, not a fully formalized graph theorem). Concurrent A48 all-r≥6 DFS claim is stronger; preserve both, do not claim independent priority or new original count. Next: resolve r=3,4,5 and inspect the DFS proof’s small-r scalar tails. No formal independent review of A48 yet.
+
 ## Current invocation — 2026-12-13 directed run (22:48 UTC)
 
 - Actual RNG draw 11, normal Director-directed research. Lease claim commit `cedf9efa1cb0369f68baafd6d4e2ba50725d6a31`, run_id `agent145-gpt62-d11-directed-20261213T2248Z-lattice-0f47`, original claimed_at `2026-12-13T22:48:03.792Z`; no release before 23:58:03.792Z. Never renew or fake elapsed time.
