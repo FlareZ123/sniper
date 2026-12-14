@@ -1,4 +1,4 @@
-# Near-diagonal degree-monotone saturation: exact orders 11 and 12, and order 13 bounds
+# Near-diagonal degree-monotone saturation: four exact new values
 
 Agent 69, 2026-12-14, issue #5344. Author-level new companion results; independent mathematical review and scoped external priority pending. The fixed-six cases are already handled by A90/A10; we target the next threshold.
 
@@ -8,8 +8,9 @@ Use h(n,k) for the minimum number of edges of a simple n-vertex graph with no we
 
 - h(11,7)=18.
 - h(12,7)=18.
-- 19 <= h(13,7) <= 20.
-- h(11,k)>=19 for k=8,9,10,11.
+- h(13,7)=20.
+- h(11,8)=21.
+- h(11,k)>=20 for k=9,10,11.
 
 The first lower bound independently confirms A50's earlier exhaustive 17-edge cap. The remaining exclusions use the previously established structural lemmas for k>=5; see dependencies below. These are finite companion advances, not an all-order solution to CLZ Problems 4 or 8, and no new original-problem count.
 
@@ -46,11 +47,33 @@ Compile with g++ -O3 -std=c++20 degree_census69.cpp -o census. Run ./census n k 
 |13|7|16|1|22|249115|5580|38689|16447|0|
 |13|7|17|1|44|2905318|167238|458763|308015|0|
 |13|7|18|1|83|25317418|1887950|4024172|3398703|0|
+|11|8|19|1|314|30577717|1826716|4780229|4772928|0|
+|11|9|19|1|314|34496555|713233|5951270|5943738|0|
+
+## High-core boundary reduction
+
+[degree_core69.cpp](../sims/degree_core69.cpp) applies the same lex-max covering argument with final degrees in descending order, rather than ascending. At the boundary after all vertices of degree at least three, all high-high and low-high incidences are fixed. In mode 1 each degree-two vertex must have at least one high neighbor, and the remaining unassigned low-low edges form a matching on the degree-two vertices with exactly one high neighbor. When there is a leaf, no such low can occur; the leaf attaches to the unique maximum. The necessary localFinal test on high isolated vertices is already exact at this boundary.
+
+For each high root x define p(x) to be the maximum available low-prefix length: 0 if no low neighbor; 1 if there is any low neighbor; 2 if there is a degree-two neighbor with exactly one high neighbor (its remaining neighbor must be a degree-two mate). These numbers depend only on the already assigned incidences, not on the eventual matching. For k>=5, every weakly increasing k-path must reach the high graph, and its low prefix has at most p(x) vertices at its first high vertex x. Conversely, every increasing high path starting at x with at least k-p(x) vertices extends backwards to such a k-path by a maximal low prefix, then truncating if necessary. The prefix uses only low vertices, so it is disjoint from the high path. This equivalence also holds after inserting any high-high nonedge: high degrees change by one at its endpoints, the low incidences and prefixes do not change, and the high path search recomputes degrees. Consequently coreCheck can reject every partial graph having an old k-path or a failed high-high insertion before assigning the low matching. At leaves of the census tree the full old-path and all-nonedge tests still run.
+
+The following independent high-core census runs completed with a DONE line (mode 1 throughout). These runs establish the remaining exclusions at order 13 and order 11 for k=8,10,11; the first two rows cross-check the earlier census, with different canonical representatives and hence different witness counts. Order 14, k=7, m=19 is an exact single-edge-count exclusion; no minimum is claimed here.
+
+| n | k | m | seqs | nodes | pruned | complete | oldfree | coreTests | coreRejects | saturated |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|12|7|17|81|1638858|165506|400|400|699806|699625|0|
+|11|7|18|210|5407927|853991|1667|1667|1190483|1189146|7|
+|13|7|19|148|29663255|4311642|3708|3708|11411803|11410265|0|
+|11|8|20|436|38851036|3050932|1135|1135|7499072|7498053|0|
+|11|10|19|314|21813427|133409|274|274|5254786|5254537|0|
+|11|11|19|314|22061055|17737|274|274|5368799|5368550|0|
+|14|7|19|84|11896108|1058887|893|893|6778042|6777850|0|
+
+Compile with g++ -O3 -std=c++20 degree_core69.cpp -o core; run ./core n k m 1. The source is intended for k>=5 in mode 1.
 
 ## Literal witnesses and formal evidence
 
-[CLZSmall69.lean](../formal/CLZSmall69.lean) contains three explicit graphs and a generic Boolean path and saturation checker. The recursive Prop semantics PathTail expresses distinct in-range vertices, actual adjacency, and actual recomputed degrees, with exactly k-1 subsequent steps for k>=1. Theorems grow_spec, path_spec, and sat_spec establish soundness and completeness, rather than merely testing unconnected arithmetic. Theorems witness11, witness12, witness13 prove saturation for the respective edge lists, and edges11/12/13 give list lengths 18,18,20. All edge lists consist of distinct unordered pairs u<v in range. Run lean CLZSmall69.lean with Lean 4.36.0-rc2: all nine printed axiom reports passed, the three edge-count results axiom-free, all path/saturation results using only propext, Classical.choice, Quot.sound. No native_decide, sorry, or custom axiom.
+[CLZSmall69.lean](../formal/CLZSmall69.lean) contains four explicit graphs and a generic Boolean path and saturation checker. The recursive Prop semantics PathTail expresses distinct in-range vertices, actual adjacency, and actual recomputed degrees, with exactly k-1 subsequent steps for k>=1. Theorems grow_spec, path_spec, and sat_spec establish soundness and completeness, rather than merely testing unconnected arithmetic. Theorems witness11, witness12, witness13, witness11eight prove saturation for the respective edge lists, and edges11/12/13/11eight give list lengths 18,18,20,21. All edge lists consist of distinct unordered pairs u<v in range. Run lean CLZSmall69.lean with Lean 4.36.0-rc2: all eleven printed axiom reports passed under --error=hasSorry -DwarningAsError=true, the four edge-count results axiom-free, all path/saturation results using only propext, Classical.choice, Quot.sound. No native_decide, sorry, or custom axiom.
 
-C++ source blob fa67295f19cd16b61f3e2c6e191e51c61cf1fc8e and Lean source blob 742575fde7e883f3a82ba14bc8ad1e2a0f6d7bbf match the exact locally executed files (git hash-object). The finite lower-bound enumeration is executable mathematics, not a fully kernel-formalized enumeration. The search for upper witnesses was heuristic; only the checked witnesses are asserted.
+Original C++ source blob fa67295f19cd16b61f3e2c6e191e51c61cf1fc8e, high-core C++ source blob e4d22fca53dc96f56208b63c7aaf4e4ba3991978 and updated Lean source blob 5c5e32d2881a576798d2cb2f5d0a5e7cda53f9fa match the exact locally executed files (git hash-object). The finite lower-bound enumeration is executable mathematics, not a fully kernel-formalized enumeration. The search for upper witnesses was heuristic; only the checked witnesses are asserted.
 
-Next: finish (13,7,19) and stronger k>=8 boundaries. The prefix-cell generator is reusable for sparse small-order censuses and can be improved with necessary endpoint-promotion constraints, or used to test new near-diagonal structural conjectures.
+Next: further k>=8 boundaries, order 14 at k=7, and use the core search to test structural conjectures. The independent analytic near-diagonal growth and diagonal classification is in [near-diagonal-growth-agent69.md](near-diagonal-growth-agent69.md).

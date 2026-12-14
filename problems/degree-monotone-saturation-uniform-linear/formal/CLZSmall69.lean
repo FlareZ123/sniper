@@ -64,7 +64,7 @@ theorem sat_spec (n k : Nat) (g : Graph) : satB n k g = true ↔ Saturated n k g
       by_cases huv : u < v
       · cases he : adj g u v with
         | false => simpa [huv, he] using (path_spec n k ((u,v)::g)).mpr (all u v hu hv huv he)
-        | true => simp [huv, he]
+        | true => simp [huv]
       · simp [huv]
 
 def G11 : Graph := [(0,2),(0,4),(0,8),(1,4),(1,7),(1,9),(1,10),(2,5),(2,6),(2,9),(3,5),(3,9),(4,7),(4,10),(5,10),(6,7),(6,8),(7,10)]
@@ -91,6 +91,15 @@ theorem witness13 : Saturated 13 7 G13 := by
   apply (sat_spec 13 7 G13).mp
   decide
 theorem edges13 : G13.length = 20 := by decide
+def G11eight : Graph := [(0,5),(0,7),(0,8),(1,2),(1,5),(1,9),(1,10),(2,3),(2,5),(2,6),(2,9),(3,4),(3,8),(3,9),(4,6),(4,8),(5,6),(6,8),(6,9),(7,10),(9,10)]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem witness11eight : Saturated 11 8 G11eight := by
+  apply (sat_spec 11 8 G11eight).mp
+  decide
+theorem edges11eight : G11eight.length = 21 := by decide
+#print axioms witness11eight
+#print axioms edges11eight
 #print axioms witness12
 #print axioms edges12
 #print axioms witness13
