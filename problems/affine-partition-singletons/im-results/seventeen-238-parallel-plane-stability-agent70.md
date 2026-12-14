@@ -76,10 +76,10 @@ At most \(\delta\) of the 17 values \(x_t\) are positive. Thus at least \(17-\de
 
 ## Lean verification
 
-The arithmetic implication is formalized in [PlaneSliceStability70.lean](../sims/PlaneSliceStability70.lean). The principal theorem is affine_slice_extremal_reduction; its inputs are exactly the slice-count cap, total-line count, nonnegative slice-hole counts, and existence of a 14-line plane. The proof uses Lean's kernel-checked arithmetic tactics and has no sorry.
+The arithmetic implications are formalized in [PlaneSliceStability70.lean](../sims/PlaneSliceStability70.lean). The principal theorems are affine_slice_extremal_reduction and no_14_plane_implies_transverse_ge_54. Their inputs are the slice-count cap, total-line count, nonnegative slice-hole counts, and either the existence or absence of a 14-line plane. The proofs use Lean's kernel-checked arithmetic tactics and have no sorry.
 
 ## Research significance and remaining gap
 
 This is a stability refinement of the established bound of 14 contained lines per plane. It shows that a plane attaining that bound cannot be treated as an isolated exceptional slice: its entire parallel class has a tightly constrained profile, with at most 14 units of total deficit from 14 lines per plane.
 
-The theorem does not address the branch in which every plane contains at most 13 line blocks, and it does not yet rule out any of the permitted profiles. A next proof step is to combine the small singleton sections in the at least \(54-T\) maximum planes with the line-free structure of the remaining sections and the existing projected-line and moment constraints. Independent review is pending.
+The no-14-plane branch is now quantitatively separated by \(T\geq54\), but neither branch is excluded. A next proof step is to combine the small singleton sections in the at least \(54-T\) maximum planes with the line-free structure of the remaining sections and the existing projected-line and moment constraints. Independent review is pending.
