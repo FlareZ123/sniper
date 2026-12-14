@@ -1,3 +1,7 @@
+## 2026-12-14T02:53:35.648Z — active run quartz-86, issue #5167
+
+New universal weighted subhistogram packing theorem: no n mass-n rows of pair overlap <=floor(n/2) on at most five labels for odd n=17,19,21,23,25. Exact integer capacities/charges 830/50,350/20,360/20,360/20,370/20, row caps 16,17,18,18,18. Independent Python replay and Lean native_decide finite checks PASS. Proof problems/wiesner-medial-magma-matching/im-results/weighted-subhist-packing-agent86.md; exact Python 2ad07b1e794e891ce13c308cdc7796d39f763626, Lean 775a7b479365706f9f60a83d830c9bcafaaba744. Thus all image sizes <=5 excluded independently of mediality; next focus m>=6. Author-level, no new count.
+
 ## 2026-12-14T02:36:49.980Z — active run quartz-86, issue #5167
 
 Second proof checkpoint: strict rank-one collapsing two-output n17 excluded in both AND and OR normal forms. Scalar 28/11 final profiles; analytic cross-cohort cap, complete 589 mixed AND arrays with typed owner quota and 107 OR support orbits ×20 distinguished colors; all NO. Source blobs 8f22e3a09ee1401a76c096e329b37b89c65d3f82 and 9a0d5af05ab4dc28ba0282b138a4b29caac526ca, local exact replay. See problems/wiesner-medial-magma-matching/im-results/strict-rankone17-agent86.md. Stable n17 already excluded; only higher-rank collapsing two-output n17 and larger inner images remain. No independent review yet, no original-count change. Next: general collapsing twin-class signatures at n17, stronger rank-independent filters and n19 stable AND.
