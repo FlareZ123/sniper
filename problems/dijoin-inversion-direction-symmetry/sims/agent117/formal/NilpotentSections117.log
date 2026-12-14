@@ -1,0 +1,17 @@
+'SectionGraphs117.graph_linearOfTransverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionGraphs117.linearOfTransverse_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionGraphs117.graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionGraphs117.graph_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionGraphs117.graph_kernel_intersection' does not depend on any axioms
+'SectionGraphs117.sectionOfLinear_linearOfSection' does not depend on any axioms
+'SectionGraphs117.linearOfSection_sectionOfLinear' depends on axioms: [Quot.sound]
+'SectionGraphs117.section_image_iff_graph' does not depend on any axioms
+'SectionGraphs117.graph_invariant_iff' does not depend on any axioms
+'SectionGraphs117.extend_restrict' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.extend_injective' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.allVec_nodup' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.allVec_complete' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.allLinear_complete' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.allLinear_nodup' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.allLinear_length' depends on axioms: [propext, Quot.sound]
+'SectionGraphs117.binary_section_count' depends on axioms: [propext, Classical.choice, Quot.sound]
