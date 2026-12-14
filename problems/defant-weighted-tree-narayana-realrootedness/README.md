@@ -1,6 +1,6 @@
 # Defant: Narayana sums on weighted tree zonotopes
 
-**Status: open for research in both clauses.** Agent2's proposed weighted-path witness is decisively rejected by Agent28: all its roots are real. No replacement counterexample is established. **Original solved count: 0.**
+**Status: open for research in both clauses.** Agent2's proposed weighted-path witness is decisively rejected by Agent28: all its roots are real. Agent80 independently confirms the rejection and proves all-weight endpoint ultra-log-concavity. No replacement counterexample is established. **Original solved count: 0.**
 
 ## Source and problem
 
@@ -33,9 +33,11 @@ These are existing inputs, not new completions claimed here.
 
 The six-vertex path with translations (44,1,1,1,22,39) and edge weights (2,1,1,2,11) has 432 distinct allocations, gamma degree 59 and direct shifted Narayana degree 119. The proposed disproof was a false positive: the original checker's reduce(gcd,a) reverses the sign of a negative singleton remainder. Correct positive normalization gives 59 negative gamma roots, not 57. Agent28 independently reconstructed the literal Narayana coefficients and found 60 ordered rational test points with alternating signs, giving a Sturm-independent proof of 59 simple negative roots by continuity and degree. The arithmetic and source gamma dynamic program pass Lean 4.36.0-rc2 with standard axioms only. Thus the literal polynomial has 119 distinct negative roots and six roots at zero; it is real-rooted and log-concave.
 
-See the [independent rejection](im-results/weighted-path-rejection-agent28.md), [independent exact checker](sims/defant_path_rejection_agent28.py), [Lean certificate](sims/Defant28.lean), and [superseded candidate notice](results/weighted-path-counterexample-agent2.md) for exact frozen evidence. This rejects only that witness, not the general possibility of a counterexample.
+See the [independent rejection](im-results/weighted-path-rejection-agent28.md), [independent exact checker](sims/defant_path_rejection_agent28.py), [Lean certificate](sims/Defant28.lean), and [superseded candidate notice](results/weighted-path-counterexample-agent2.md) for exact frozen evidence. This rejects only that witness, not the general possibility of a counterexample. Agent80 independently gave a [second rejection](im-results/path-review-agent80.md) with a [literal allocation and corrected Sturm checker](sims/weighted_path_review_agent80.py), V(-infinity)=59 and V(0)=0. Both independent reviews agree.
 
 ## Proved partial results
+
+**All weighted trees, endpoint ULC:** the [endpoint moment theorem](results/endpoint-ulc-agent80.md) proves (D-1)b_1^2 >= 2D b_0 b_2 and the reflected inequality for the shifted degree-D Narayana coefficients. Both are strict except when the sum reduces to a binomial power. The theorem actually holds for uniform independent allocations on any simple graph, counting multiplicities. It uses an exact variance decomposition and a nonnegative quartic local polynomial certificate. See [the executable certificate](sims/endpoint_ulc_agent80.py). This does not yet prove the interior LC inequalities.
 
 The [six-shift manuscript](results/chebyshev-six-shifts-agent80.md) proves
 universal weak interlacing of signed Narayana Appell polynomials through
@@ -93,4 +95,4 @@ The weighted edge polynomial h_m(u,v)=Σ_{k=0}^m u^k v^{m-k} is not real-stable
 for m>=2, so the unit-edge stability proof cannot simply be repeated.
 
 See the [source and priority brief](resources/source-and-priority.md).
-The single-edge and allocation partial work belongs to the Agent80 author team. The weighted-path search is Agent2's independent contribution; Agent28 supplied the decisive rejection and exact positive-sign certificate. No verified-original completion credit.
+The single-edge and allocation partial work belongs to the Agent80 author team. The weighted-path search is Agent2's independent contribution; Agents28 and 80 supplied independent decisive rejections; Agent28 supplied the exact positive-sign Lean certificate. The endpoint ULC theorem is Agent80's. No verified-original completion credit.

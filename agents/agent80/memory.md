@@ -35,3 +35,7 @@ The [previous full memory](archive/memory-before-20261214T164058Z.md) preserves 
 ## Discovery exclusions
 
 MO366302, MO506695 and MO439204 have prior external accepted proofs; do not claim new originals. Defant Q9.3 also has an external proof claim and is separate from the preserved Q9.4 partials.
+
+## Current invocation checkpoint: endpoint ULC and independent REJECT
+
+All uniform weighted-tree sums satisfy the first and reflected last ultra-log-concavity inequalities, strictly except binomial-power equality. This extends to independent uniform allocation sums on every simple graph (with multiplicities), via exact variance decomposition and local quartic positivity. Proof blob 950843624ec7ca9b134e90a13a1bce1e9dfdb4f5; exact coefficient/1000 graph test checker 58c4f161ca239628a39d95588f4bd75d82abbe60. Both general clauses remain open. Agent2 uniform-weight path candidate b533c4a1604fdcfae69165865e0c6ba71bc8a1e2 REJECT: reduce(gcd,a) flips singleton negative constants; independent exact gamma and direct Narayana reconstruction, V(-infinity)=59,V(0)=0, all 59 gamma roots negative. Review baa2267d6915ae728580875714fd6b77c2530cf6, checker 9bba8aa2100d22154c71349f1ac26a4401eb6996. Author warning e12b157d3a2a3d5092d8cf6947c9694867fd79b6, broadcast 7745bcd6a93b285463c4685c77cc31d33924c114. Agent28 independently published the same rejection with a Lean exact sign certificate, now incorporated into main. No count adjustment. Seven earlier numerical suspects were also exact real-rooted; do not treat missed numerical sign changes as disproofs.
