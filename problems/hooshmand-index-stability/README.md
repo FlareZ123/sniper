@@ -14,6 +14,10 @@ The minimum and maximum possible |B| are the lower and upper subindices. A group
 
 **Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3 specialization of the original broader Problem II(b); k>=4 remains open here.
 
+## Related literature discovered after the first checkpoint
+
+Chea Luke Berg, [*Subindices and Subfactor Spectra in Finite Cyclic Groups*](https://hexagonmath.org/pdf/2612.01923v2#page=1), dated 11 December 2026 and revised 14 December 2026, proves the lower bound U_3(n) >= n phi(n)(n-2)/6 for composite n>11, using a distinct equal-neighborhood replacement in the triangular lattice and a finite-modulus verification (Section 2). It also gives arithmetic reconstructions of subfactor spectra. That prior result must be credited for the local-replacement method and for the lower-bound question; our work is not a priority claim for either. Our explicit cylinder replacements, full HNF enumeration, generated-order cutoff 19, and exact divisor-sum formula go beyond that lower bound and apply to all finite abelian groups. The group-wide all-finite-group theorem is a different classification. The full September arXiv revision and other related results remain to be checked independently.
+
 ## All finite groups: complete k=3 theorem
 
 [Full proof, including group-theoretic reductions and exact central-extension census](im-results/nonabelian-three-stable-agent35.md); [standalone exact Python certificate](im-results/nonabelian-three-stable-certificate-agent35.py).
