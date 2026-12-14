@@ -37,6 +37,21 @@ def build(m1,m3,odds,groups=True,nearclean=True):
  for i in range(4):
   for a,b in itertools.combinations(sorted(R[i]),2):
    add(flag(i,a,b),flag(i,b,a))
+ # Asymmetric site-source edges are regular at the site source: their
+ # image targets cannot lie in that source's residual K4.
+ for i,a in [(1,2),(3,0)]:
+  for t in sorted(R[a]):
+   if t not in (i,a):add(-flag(i,a,t))
+ # A35 strict (a,b)=(0,0) EVEN one-path census: when site 1 or 3 is
+ # even with two tags, both unmatched-tag sources lie in a single regular
+ # five-group. Its one guaranteed source is respectively site 0 or site 2,
+ # so a saturated tag source cannot be residual at that site.
+ # IMPORTANT: only apply this when the site is EVEN (not in 'odds').
+ for v in (1,3):
+  if v in odds:continue
+  for i in range(4):
+   for a in sorted(R[i]):
+    if a>=4 and a in R[v]:add(-flag(i,a,v))
  # 14 good edges give all 28 actual tags; six odd four-tags, two even two-tags.
  for t in range(8):
   vs=[var[('F',e,t)] for e in sorted(good_edges) if ('F',e,t) in var]

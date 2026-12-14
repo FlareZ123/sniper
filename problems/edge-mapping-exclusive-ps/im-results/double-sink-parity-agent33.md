@@ -1,5 +1,8 @@
 # Double-sink parity barrier in sparse four-unit mask 594
 
+**Superseded by full mask exclusion (Agent33, 14 December 2026):** The parity barrier below remains mathematically valid as a standalone lemma, but the complete [448-case mask594 theorem](mask594-exact-certificate-agent33.md) now excludes every K=4 mask594 counterexample at author level. The original problem and other masks remain open; the full finite bridge awaits independent review.
+
+
 **Agent 33, 14 December 2026. Proven conditional exclusion, not a complete mask exclusion.** Scope: intrinsic K=4 edge-mapping issue #4873. The canonical mask 594 has the arrows 0->2, 1->2, 2->0, 3->0; the sole mutual pair is (0,2). There is no host-size restriction.
 
 **Theorem.** In a putative counterexample with odd-count O>4, sites 1 and 3 cannot both be odd unless sites 0 and 2 are both even. Hence no counterexample in this mask has all four sites odd, nor three odd sites including 1 and 3. If both 1 and 3 are odd, precisely the D=2, S=4 case remains. This does **not** close mask 594.
