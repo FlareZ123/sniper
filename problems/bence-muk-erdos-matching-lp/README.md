@@ -82,3 +82,23 @@ This is a derived consequence of (P), not an additional LP assumption. It expose
 **Reproducibility:** `sims/check_beta_fibres.py` enumerates all c and checks every fibre against the product formula for 1<=r<=5. It passes for 4,368 target sets at r=5. This is finite corroboration; the general identity is proved by the gap-choice bijection above.
 
 **Next mathematical step:** combine the gap-weighted pair inequality with (S) and (M), or exploit the gap product as a potential for a dual construction. In particular, determine whether matching partitions can cover the low-gap-weight part without wasting mass on the large-gap fibres.
+
+## Related advance and a route through fractional shifted functions (2026-12-14)
+
+A second preprint by the same author, *The Erdos Matching Conjecture for families with no three pairwise disjoint sets: all n for sufficiently large r*, arXiv:2612.18564v1 (11 Dec 2026), proves the integer k=3 Erdős Matching Conjecture for every sufficiently large r and every n>=3r+1, and also for every r when n>=3r+10 sqrt(r). Its proof uses a potential method for shifted increasing functions and a Slice End Lemma for functions on fixed-size slices. It does not discuss the LP (S)-(P) or its exactness; §11 says the remaining integer window for small/medium r reduces to n=3r+1. Thus the original integer EMC is now settled for all sufficiently large r, but this does not imply that the specified LP has no fractional integrality gap. The LP question remains explicitly posed in arXiv:2612.17085v1, §6, Question 6.2. The newer preprint narrows the motivation: LP exactness is an independent structural optimization problem, and could still give an alternative certificate route in the unresolved finite-uniformity window.
+
+### Fractional shifted extension lemma
+
+Let x=(x_e) satisfy (S), (M), and 0<=x_e<=1 on the r-sets of [n]. Define F_x:2^[n]->[0,1] by F_x(S)=0 if |S|<r, and otherwise
+F_x(S)=max{x_E:E subset S, |E|=r}.
+Then F_x is increasing and shifted increasing. Inclusion enlarges the collection over which the maximum is taken. Under a left shift of S, each r-subset either remains a subset or can be left-shifted to an r-subset of the shifted S, whose x-value is no smaller by (S).
+
+Moreover, for every three pairwise disjoint subsets S_1,S_2,S_3 of [n],
+F_x(S_1)+F_x(S_2)+F_x(S_3)<=2.
+If any |S_i|<r, its value is zero and the other two values are at most one. Otherwise choose maximizing r-subsets E_i subset S_i; these are pairwise disjoint, so (M) gives the inequality.
+
+This embeds every feasible LP point into a shifted increasing function with linear 2-dependence. The potential/Slice End machinery in arXiv:2612.18564 is formulated for the stronger nonlinear dependence condition
+h_tilde(F(S_1))+h_tilde(F(S_2))+h_tilde(F(S_3))<=0,
+not merely the linear sum bound. The unresolved technical bridge is whether the pair inequalities (P), possibly after a carefully chosen transformation or a different extension of x, imply a suitable nonlinear dependence condition while retaining the r-slice mean. If so, the later paper's fractional-function machinery could yield an upper bound for sufficiently large r; finite remaining cases would still need exact certificates or a separate argument.
+
+**Do not claim this bridge:** no implication from (P)+(M) to the nonlinear dependence condition has yet been proved. The lemma above is the established partial result; the proposed transfer is a research route only.
