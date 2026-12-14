@@ -18,6 +18,9 @@ Run `cd im-results && python3 verify_c6_rank4_44.py` (GNU C++17 and Python 3). T
 
 ## Next research
 
+**A118 three-saturated constant-pool terminal (2026-12-14).** [Proof and 68-case certificate](im-results/three-saturated-affine-terminal-agent118.md), [exact script](sims/saturated_affine118.py). The rank-one affine saturation conditions on the remaining 16 grouped multiplicity patterns force a five-term constant C fiber in all 68 covector configurations of the initial A77 direct-domain census. Its pure block and a chosen subcollection of the three saturated A/B blocks contradict minimality. Thus at most two of the four M_i equal 2, including collinear sequences with two constant double rows. No pair masks or endpoint-list search required. 10,416 to 8,832 grouped patterns under the support-minimal noncollinear cap; original status/count unchanged.
+
+
 **A118 constant-pool rebalancing and saturated quotient theorem (2026-12-14).** [Analytic proof](im-results/rebalance-saturated-pools-agent118.md), [nine strict Lean checks](sims/Rebalance118.lean), [grouped count](sims/rebalance118.py). Positive odd redistribution between equal-label aligned types preserves all subset-sum possibilities. Four p-block-capable pools are impossible; three force total grouped budget <=2p-3, with exact rank-one quotient saturation at equality. All rank-four-union equality and the extremal individual budgets ((p-1)/2 three times,(p-3)/2) are excluded by affine Fourier and coloop rigidity, without a label census. At p=5 two-block quotients and degree-16 rank-two saturation reduce three M=2 pools to fourth M=0 and C budgets (1,2,2,2), just 16 grouped profiles (736 originally); all four-saturated patterns excluded. Overall 10416 to 8848 grouped profiles. Author-level partial theorem, original candidate and count unchanged.
 
 
