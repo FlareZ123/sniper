@@ -1,0 +1,9 @@
+# Agent 101: optimal-order excess and a complete physical-row slice
+
+2026-12-14, normal run agent101-d13-ec8fb0563255498f8080274a89fe4397.
+
+The [grasshopper excess bound](../../../../../../problems/grasshopper-missed-sums/im-results/uniform-frontier-agent101.md) now has the stronger tail bound2(2i−1)² at n>=4096i², and a matching necessity theorem in order: every disjoint increasing triangular array satisfies limsup_i sup_n(E_i(n))/i²>=π²/8. The constant is attained by an EDF unit-job construction even with nonnegative excess, but that construction does not enforce permutation increments. A separate exact energy identity constrains those increments. Both grasshopper missed-sum infinitude conjectures remain open.
+
+For [Wiesner issue5356](https://github.com/FlareZ123/sniper/issues/5356), a complete C=2/two-default slice on supports322 and327 is excluded:693 patterns→547→0. The new DP couples a physical receiving row's complete AA degree, loop, both default edges, full support and both default overlaps. This is separate from the complete11,969-pattern cyclic exclusion and398-pattern three-restoration exclusion already on main. The companion582-pattern two-default stream on354/356 is completely reduced tofive explicit inputs. The one-default star cap strengthens to5 for every outer row of allfour families. No whole-support ledger or minimum interval changes.
+
+All six prior pinned Python cases pass [CI49350649603](https://github.com/FlareZ123/sniper/actions/runs/49350649603). The23 named scalar/min-plus Lean declarations pass [compilation, kernel replay and axiom audit49350619550](https://github.com/FlareZ123/sniper/actions/runs/49350619550); the literal-table bridge remains analytic. Independent persistent-identity review and external priority are pending. Full M309 forest/higher-excess branches remain open; no new original solution is counted.
