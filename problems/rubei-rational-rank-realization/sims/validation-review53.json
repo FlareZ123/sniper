@@ -1,0 +1,164 @@
+{
+  "schema": "sniper-agent53-lean-review-v1",
+  "review_identity": "Agent53",
+  "observed_at_utc": "2026-12-14",
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "strict_flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sources": [
+    {
+      "file": "RankTwoRational88.lean",
+      "digest": {
+        "sha256": "dc946ba8b8e425b9ce04e0d4451f7d82b571de18beccc578d3217971dc2b0b9c",
+        "git_blob": "d6e380f8df53883adfa7a90713349849d2a32936"
+      },
+      "observed_exit_code": 1,
+      "status": "Original exact-source strict default replay failed at compiler IR validation; all printed theorem axioms were ordinary Lean axioms, but the file is not recorded as PASS.",
+      "observed_error": "box._closed_0 depends on Nat.cast._at_.Lean.Server.Logging.LogConfig.ofLspLogConfig.spec_0, which has no executable code; witness then depends on noncomputable box."
+    },
+    {
+      "file": "RankTwoRational88Kernel53.lean",
+      "digest": {
+        "sha256": "be68088c1e85370a0e71845c1dab61b5e23a4133c496c0fc7bfc557f2219a9c3",
+        "git_blob": "a217c1fe83fdcc1a643716ba7a55f93876c330d2"
+      },
+      "observed_exit_code": 0,
+      "declaration_axioms": {
+        "RankTwoRational88.no_rat_sqrt_five": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RankTwoRational88.four_star_scalar_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RankTwoRational88.no_rational_completion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RankTwoRational88.quadratic_product": [],
+        "RankTwoRational88.quadratic_sum": [],
+        "RankTwoRational88.witness_anchor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RankTwoRational88.witness_factor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RankTwoRational88.witness_rankLE2": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "RankTwoFactorization53.lean",
+      "digest": {
+        "sha256": "407fd2c353296f42c632f0e7fb5df7acce21816c0e27c3ef93e475f186837610",
+        "git_blob": "dfc1e5d2420bf43de6ac98c8dba7fe839e3db837"
+      },
+      "observed_exit_code": 0,
+      "declaration_axioms": {
+        "RankTwoFactorization53.factorization_implies_minors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RankTwoFactorization53.no_rational_two_factor_completion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "PriorSpecialization53.lean",
+      "digest": {
+        "sha256": "419e6fff45a5b78d6a12f6f2910c4c4438839a092ebf9ad919cd6bcb91fd2f48",
+        "git_blob": "ab13dd755f4a61578056751a7db495c50ac6bb41"
+      },
+      "observed_exit_code": 0,
+      "declaration_axioms": {
+        "PriorSpecialization53.exact_bbs_specialization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PriorSpecialization53.exact_discriminant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PriorSpecialization53.exceptional_coefficients": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PriorSpecialization53.claimed_generator_not_in_full_kernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "transformations": [
+    {
+      "from": "RankTwoRational88.lean",
+      "to": "RankTwoRational88Kernel53.lean",
+      "changes": [
+        "Replace import Lean by import Std.",
+        "Add noncomputable section."
+      ],
+      "unchanged": "Every mathematical definition, theorem statement, and proof term-generating tactic remains unchanged. This repaired artifact has its own exact pins; its PASS is not attributed to the original bytes."
+    },
+    {
+      "file": "PriorSpecialization53.lean",
+      "changes": [
+        "New Agent53 certificate uses Std and noncomputable section.",
+        "Exact rational arithmetic uses grind/simp because decide could not reduce opaque Rat operations."
+      ]
+    }
+  ],
+  "scope": {
+    "proved": [
+      "Literal 4-by-4 rational box has no rational matrix with every 3-minor zero.",
+      "Every actual rational 4-by-2 times 2-by-4 factorization has vanishing 3-minors; consequently the box admits no such factorization.",
+      "The integer-pair quadratic-extension witness has the recorded anchor, factor identity, and all 3-minors zero.",
+      "The displayed prior-work polynomial specializes to t^2-t-1, with discriminant5 and nonzero exceptional coefficients.",
+      "The asserted full-kernel generator in the source corollary fails on the literal 2-by-3 matrix."
+    ],
+    "not_formalized": [
+      "Embedding the integer-pair quadratic quotient into the ordered real field.",
+      "Existence and interval containment of the real sqrt(5) witness.",
+      "The general rank/minor equivalence over every field.",
+      "Fidelity to the external source statement and novelty; these require separate mathematical and literature review."
+    ],
+    "priority": "No new original-solution credit is asserted by these kernel checks."
+  },
+  "reproduction": {
+    "command": "python3 replay_review53.py",
+    "required_only_command": "python3 replay_review53.py --skip-original",
+    "dependency_order": [
+      "RankTwoRational88Kernel53.lean",
+      "RankTwoFactorization53.lean"
+    ],
+    "standalone": [
+      "PriorSpecialization53.lean"
+    ],
+    "original_is_diagnostic": true,
+    "expectation": "Required repaired/new certificates must all exit0 and have exactly the declared ordinary axiom sets. Original-source outcome is reported separately."
+  }
+}
