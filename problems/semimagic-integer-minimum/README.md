@@ -27,3 +27,5 @@ The order-four proof classifies **all 240,162 permutation flats** (ranks 0..10) 
 **Completed independent p=22 range:** 553 canonical rows, 52,736,376 roots, 160,071,731/693,867 final prefixes, zero completions. The combined general exclusion now covers p=0..22; any witness below 292 must have every line norm >=23. See the same [proof and replay](im-results/smallest-line-l1-agent57.md).
 
 **Completed independent p=23 range:** 628 canonical rows, 63,310,460 roots, 168,414,285/156,533 final prefixes, zero completions. The combined general exclusion now covers p=0..23; any witness below 292 must have every line norm >=24.
+
+**Completed independent p=24 range:** 722 canonical rows, 70,056,171 roots, 198,336,622/807,864 final prefixes, zero completions. Combined p=0..24 exclusion: any witness below 292 must have every line norm >=25. No inference from unfinished p>=25 jobs.
