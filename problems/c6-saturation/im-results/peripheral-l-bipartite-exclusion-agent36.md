@@ -76,8 +76,20 @@ The exact input blobs at the research base were A39 `adcf24d33d9911d405330b014f3
 
 ## Formal and computational artifacts
 
-[PeripheralLThree36.lean](../sims/PeripheralLThree36.lean) contains 28 named propositions: actual-terminal collision and marked-edge forcing, the literal abstract deficit-four example, actual-terminal escape and distinct parity-incidence lemmas, plus the final rank/defect transfers. [MarkedHalfCost36.lean](../sims/MarkedHalfCost36.lean) adds eight clique-cost, integer-rounding and half-cost-transfer propositions. Exact-pinned compilation and kernel audit are pending in this checkpoint. The graph-to-terminal reduction, marked-group clique and anchor counting, graph rank embedding, and predecessor graph theorems remain analytic; this is not an end-to-end formalization of graph saturation.
+[PeripheralLThree36.lean](../sims/PeripheralLThree36.lean) contains 28 named propositions: actual-terminal collision and marked-edge forcing, the literal abstract deficit-four example, actual-terminal escape and distinct parity-incidence lemmas, plus the final rank/defect transfers. [MarkedHalfCost36.lean](../sims/MarkedHalfCost36.lean) adds eight clique-cost, integer-rounding and half-cost-transfer propositions. All 36 declarations passed exact-pinned Lean 4.36.0-rc2 compilation, kernel replay and the standard-axiom audit; see the [source-pinned evidence](peripheral-formal-evidence-agent36.md). The graph-to-terminal reduction, marked-group clique and anchor counting, graph rank embedding, and predecessor graph theorems remain analytic; this is not an end-to-end formalization of graph saturation.
 
 [The sharp abstract family](peripheral-half-cost-sharpness-agent36.md) has E=2k+epsilon, U=5+2k, beta=1+k, r_M=Z=0, attaining floor(E/2)+4 for every E>=1. Its marked group is a double-star tree, and the proof gives every cross-piece contact explicitly. The [standard-library generator and checker](../sims/half_cost_extremizers36.py) and [full E=4 certificate](../sims/half-cost-E4-certificate36.json) accompany it. These models establish sharpness of the contact-incidence method, not realizability by saturated graphs.
 
 A new excess-four local library and independent terminal search are being completed in parallel. They are corroboration only, not a premise of the analytic theorem; no unfinished computation is asserted as an exclusion. The full computational manifest will be recorded separately when completed.
+
+## Graph-specific continuation: local slack and a uniform one-hue bound
+
+The [hue terminal-cover theorem](peripheral-hue-terminal-slack-agent36.md) gives a nonnegative, explicitly computable graph penalty Lambda and strengthens the displayed bound to
+
+    f_L+r_bad+Lambda <= rho+min(E_in+3,floor(E_in/2)+4).
+
+It allows multiple full marked groups and arbitrary representative surplus. If all included groups containing edges have one common hue, with isolated groups of either hue unrestricted, the [P5-free marked-group resource theorem](peripheral-one-hue-five-agent36.md) further gives
+
+    f_L+r_bad <= rho+min(E_in+3,floor(E_in/2)+4,5).
+
+Hence a negative component in this sector requires f_nonL-r_bad>=E_J+E_M-5. The proof is analytic and uses actual graph port slack; it is not a consequence of the sharp abstract model alone. The [neighborhood corollary](peripheral-neighborhood-slack-agent36.md) shows that the abstract double-star family pays at least 2k^2+k local slack, and its literal one-group single piece has no graph realization with p=0. These are additional partial results; the general mixed and principal problems remain open.

@@ -195,3 +195,7 @@ representative's even-terminal uniqueness and parity, all cross-piece
 contact witnesses, incidence connectivity/rank by a disjoint-set algorithm,
 and the endpoint-specific `Z` condition. The parameter range is stated in
 the output and the source admits any positive input cost.
+
+## Graph-realizability refinement
+
+The [actual-port neighborhood theorem](peripheral-neighborhood-slack-agent36.md) now proves that any graph realization retaining these counts would pay Lambda>=2k^2+k and satisfy f_L+r_bad-rho<=4-2k^2. The literal Y piece, incident monochromatically only with g, cannot have a p=0 far representative by core degree and the private-B constraint. The family remains an exact sharp model for the abstract contact-incidence method; it does not establish sharpness for saturated graphs. Repairs that add groups or ports must recompute their incidence counts.

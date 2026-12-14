@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-14",
+  "lean_version": "4.36.0-rc2",
+  "formal_scope": "Actual-terminal logic, explicit finite contact model, clique-cost and scalar transfer lemmas; graph proof remains analytic.",
+  "sources": [
+    {
+      "path": "problems/c6-saturation/sims/PeripheralLThree36.lean",
+      "revision": "d1414b119cadff596015ab8e83076ee5bda6fb66",
+      "blob": "a1bb8487b89efa7beed62b88dec0191b370c2ea1",
+      "run_id": 49331472487,
+      "declarations": 28,
+      "status": "pass",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": true
+    },
+    {
+      "path": "problems/c6-saturation/sims/MarkedHalfCost36.lean",
+      "revision": "8e8cb67ae171be6d43675141f322b5f13f29adf4",
+      "blob": "19607129e6f4e0893ad6b439ea3d968db7c40042",
+      "run_id": 49329415515,
+      "batch_entry": "03",
+      "declarations": 8,
+      "status": "pass",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": true
+    }
+  ],
+  "diagnostic_lines": [
+    "2026-12-14T16:12:09.9480490Z 01 PASS problems/c6-saturation/sims/PeripheralLThree36.lean",
+    "2026-12-14T16:12:11.3825059Z 02 PASS problems/c6-saturation/sims/PeripheralLThree36.lean",
+    "2026-12-14T16:12:11.4434587Z LEAN-AUDIT-DIAGNOSTIC {\"manifest\":\"manifest.json\",\"manifest_sha256\":\"d707618e691af87b4f12419f9616b0d5358cacfdc124124d2ead86661aefc472\",\"schema\":\"sniper-lean-audit-batch-v1\",\"batch_sha256\":\"f3d8be117718d661c852bc4cbca63fb1231a14cbf97005a2d1f8bb7c80b072b5\",\"phases\":{},\"cases\":[{\"id\":\"01\",\"status\":\"pass\",\"exit_code\":0},{\"id\":\"02\",\"status\":\"pass\",\"exit_code\":0}],\"outside_allowlist_count\":0,\"outside_allowlist\":[]}",
+    "2026-12-14T16:12:11.4439524Z LEAN-AUDIT-DIAGNOSTIC {\"manifest\":\"01/manifest.json\",\"manifest_sha256\":\"12f4072a712ea7908355a74e9da45e713b39c39062aa702d1318e68949fe7ccb\",\"schema\":1,\"source\":\"problems/c6-saturation/sims/PeripheralLThree36.lean\",\"source_blob\":\"a1bb8487b89efa7beed62b88dec0191b370c2ea1\",\"claimed_revision\":\"d1414b119cadff596015ab8e83076ee5bda6fb66\",\"status\":\"audited-within-allowlist\",\"phases\":{\"compile\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.616},\"kernel_replay\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.468},\"audit\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.264}},\"cases\":[],\"outside_allowlist_count\":0,\"outside_allowlist\":[],\"declarations_count\":16}",
+    "2026-12-14T16:12:11.4445447Z LEAN-AUDIT-DIAGNOSTIC {\"manifest\":\"02/manifest.json\",\"manifest_sha256\":\"82cb0dbe96e4d0e2f19e4e0d33e0d3b23760d2dc98bb859e8f704a7bd9ab8a82\",\"schema\":1,\"source\":\"problems/c6-saturation/sims/PeripheralLThree36.lean\",\"source_blob\":\"a1bb8487b89efa7beed62b88dec0191b370c2ea1\",\"claimed_revision\":\"d1414b119cadff596015ab8e83076ee5bda6fb66\",\"status\":\"audited-within-allowlist\",\"phases\":{\"compile\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.615},\"kernel_replay\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.465},\"audit\":{\"status\":\"pass\",\"exit_code\":0,\"seconds\":0.264}},\"cases\":[],\"outside_allowlist_count\":0,\"outside_allowlist\":[],\"declarations_count\":12}",
+    "2026-12-14T16:12:13.7309802Z Artifact lean-audit-batch-49331472487-1.zip successfully finalized. Artifact ID 16779525132",
+    "2026-12-14T16:12:13.7310595Z Artifact lean-audit-batch-49331472487-1 has been successfully uploaded! Final size is 619942 bytes. Artifact ID is 16779525132"
+  ]
+}
