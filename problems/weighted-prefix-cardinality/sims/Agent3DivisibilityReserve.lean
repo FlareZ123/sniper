@@ -62,9 +62,55 @@ theorem top_refund_remainder_multiple (base topMass target : Nat)
     rw [hk, hj]
     rw [← Nat.mul_sub_left_distrib base k j]
 
+/-- Mass of a finite descending-rank list. -/
+def rankMass (w : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | r :: rs => w r + rankMass w rs
+
+/-- Exact extraction: from a descending list of ranks at most s, a stock
+    of mass at least a multiple of w_s has a prefix of exactly that mass. -/
+theorem extract_prefix_multiple (w : Nat → Nat)
+    (hstep : ∀ r, w r ∣ w (r + 1)) :
+    ∀ s rs, List.Pairwise (fun x y => y ≤ x) rs →
+      (∀ r ∈ rs, r ≤ s) →
+      ∀ target, w s ∣ target → target ≤ rankMass w rs →
+      ∃ picked rest, rs = picked ++ rest ∧ rankMass w picked = target := by
+  intro s rs
+  induction rs generalizing s with
+  | nil =>
+      intro hp hb target hdvd hmass
+      have ht : target = 0 := by simp [rankMass] at hmass; omega
+      refine ⟨[], [], by simp, ?_⟩
+      simp [rankMass, ht]
+  | cons r rs ih =>
+      intro hp hb target hdvd hmass
+      rcases List.pairwise_cons.mp hp with ⟨hphead, hptail⟩
+      have hrs : r ≤ s := hb r (by simp)
+      have htail : ∀ x ∈ rs, x ≤ r := hphead
+      by_cases hzero : target = 0
+      · refine ⟨[], r :: rs, by simp, ?_⟩
+        simp [rankMass, hzero]
+      · have hdivRS : w r ∣ w s := scale_divides hstep r s hrs
+        have hdivTarget : w r ∣ target := Nat.dvd_trans hdivRS hdvd
+        have htargetPos : 0 < target := by omega
+        have hwrle : w r ≤ target := Nat.le_of_dvd htargetPos hdivTarget
+        have hremDvd : w r ∣ target - w r :=
+          top_refund_remainder_multiple (base := w r) (topMass := w r)
+            (target := target) hdivTarget (Nat.dvd_refl _) (by omega)
+        have hmassTail : target - w r ≤ rankMass w rs := by
+          simp [rankMass] at hmass
+          omega
+        obtain ⟨picked, rest, hsplit, hpicked⟩ :=
+          ih r hptail htail (target - w r) hremDvd hmassTail
+        refine ⟨r :: picked, rest, ?_, ?_⟩
+        · simp [hsplit]
+        · simp [rankMass, hpicked]
+          omega
+
 #print axioms scale_divides
 #print axioms scale_monotone
 #print axioms top_d_covers_cap_violation
 #print axioms top_refund_remainder_multiple
+#print axioms extract_prefix_multiple
 
 end Agent3DivisibilityReserve
