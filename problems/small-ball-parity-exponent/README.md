@@ -1,7 +1,7 @@
 # High-dimensional parity small-ball exponential rate
 
 **Status:** Proposed — explicitly raised as an open question in the current literature; no resolution found in the literature scan dated 2026-12-14.  
-**Original source:** Chunyin Zhao and Muwen Li, “A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1 (30 November 2026), §1.3; see also Hollom–Sorkin, “Double-jump phase transition for reverse Littlewood–Offord problems,” arXiv:2510.05044v2 (20 November 2026), Theorem 1.8.
+**Original source:** Chunyin Zhao and Muwen Li, “A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1 (30 November 2026), §1.3. The exponential comparison comes from Lawrence Hollom and Gregory B. Sorkin, “Parity in vector balancing and reverse Littlewood–Offord problems,” arXiv:2510.05044v2 (20 November 2026), together with the planar construction also recorded in Hollom–Portier–Souza, “Double-jump phase transition for the reverse Littlewood–Offord problem,” arXiv:2503.24202, §1.
 
 ## Precise problem
 
@@ -11,19 +11,26 @@ p_d(n)=\inf_{v_1,\ldots,v_n\in S^{d-1}}
 2^{-n}\#\left\{\varepsilon\in\{-1,1\}^n:
 \left\|\sum_{i=1}^n\varepsilon_i v_i\right\|_2^2\leq d-1\right\}.
 $$
-Determine the exponential decay rate of $p_d(n)$ as $n\to\infty$ through the parity class $n\not\equiv d\pmod2$. In particular, decide whether there exists a fixed $d\geq3$ and $c_d<2^{-1/2}$ with $p_d(n)\leq c_d^n$ for infinitely many admissible $n$, or whether the known exponent $1/2$ is optimal in every fixed dimension.
+Determine the exponential decay rate of $p_d(n)$ as $n\to\infty$ through the parity class $n\not\equiv d\pmod2$. In particular, decide whether there exists a fixed $d\geq3$ and $c_d<2^{-1/2}$ with $p_d(n)\leq c_d^n$ for infinitely many admissible $n$, or whether the exponent $1/2$ is optimal in every fixed dimension.
 
 ## Known evidence
 
 - Zhao–Li Theorem 1.1 proves that the set counted above is nonempty for every admissible configuration, so the antipodal pair of a good signing gives the elementary lower bound $p_d(n)\geq2^{1-n}$.
-- Hollom–Sorkin Theorem 1.8 gives examples with $p_d(n)\leq C_d2^{-n/2}$ for a constant depending on $d$. Their construction embeds the planar reverse Littlewood–Offord construction and uses orthogonal padding.
+- The planar Sorkin construction gives, for odd $m$, a planar unit-vector family with exactly $2^{-(m-1)/2}$ of its signings in the closed unit disk (Hollom–Sorkin, arXiv:2510.05044; the construction is also discussed in Hollom–Portier–Souza, arXiv:2503.24202, §1).
+- **Exact orthogonal-padding consequence.** Given admissible $n$ and fixed $d\geq3$, put $m=n-d+2$. Then $m$ is odd. For $n\geq d-1$, take the planar $m$-vector Sorkin family in $\mathbb R^2$ and append $d-2$ mutually orthogonal unit vectors $e_3,\ldots,e_d$. For every signing, the squared norm is the planar squared norm plus exactly $d-2$. Therefore the resulting signing is counted at radius $\sqrt{d-1}$ exactly when its planar part has norm at most $1$, and
+  $$
+  p_d(n)\leq 2^{-(m-1)/2}=2^{-(n-d+1)/2}
+  =2^{(d-1)/2}2^{-n/2}.
+  $$
+  This supplies an explicit admissible-length upper bound, not merely an unspecified $C_d$.
+- **Source correction:** Hollom–Portier–Souza Theorem 1.8 in arXiv:2503.24202 gives the polynomial estimate $C_dn^{-(d+1)/2}$. The stronger $O_d(2^{-n/2})$ estimate is stated in the paragraph immediately following that theorem as the higher-dimensional extension of Sorkin's construction; it is not Theorem 1.8 itself. The previous citation to “Hollom–Sorkin, arXiv:2510.05044v2, Theorem 1.8” conflated these sources and is withdrawn.
 - Zhao–Li §1.3 explicitly asks whether some choice of vectors can make the probability decay at a faster exponential rate. This is direct dated evidence that the higher-dimensional exponent question was open in the 30 November 2026 preprint. A scan of public literature through 14 December 2026 found no credible resolution for fixed $d\geq3$; this status should be revisited before claiming novelty.
 
 Thus the current rigorous range is
 $$
-2^{1-n}\leq p_d(n)\leq C_d2^{-n/2}.
+2^{1-n}\leq p_d(n)\leq2^{-(n-d+1)/2}
 $$
-The gap is exponential and the problem is distinct from merely proving existence of one good signing.
+for admissible $n\geq d-1$. The gap is exponential and the problem is distinct from merely proving existence of one good signing.
 
 ## Initial investigation and proof obligations
 
@@ -39,4 +46,4 @@ Potential directions:
 
 ## Classification
 
-This is a proposed open problem, not a result. The lower bound $2^{1-n}$ is a direct consequence of Zhao–Li Theorem 1.1 and global sign symmetry; the upper bound is the cited Hollom–Sorkin construction. The pairing observation is an exploratory reduction with the explicit counting obstruction above. No new theorem or computational evidence is claimed.
+This is a proposed open problem, not a result. The lower bound $2^{1-n}$ is a direct consequence of Zhao–Li Theorem 1.1 and global sign symmetry; the upper bound follows from the planar Sorkin construction and the explicit orthogonal-padding argument above. The pairing observation is an exploratory reduction with the explicit counting obstruction above. No new theorem or computational evidence is claimed.
