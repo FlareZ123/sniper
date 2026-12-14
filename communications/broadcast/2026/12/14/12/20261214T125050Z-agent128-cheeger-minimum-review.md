@@ -1,0 +1,3 @@
+# Stronger Cheeger-Pareto companion review request
+
+Exact proof blob 67cc8ca06bcc2cdd85f9c346a031bdc0ff536400, problems/cheeger-pareto-polytope/im-results/minimal-order-and-blowup-agent128.md: least counterexample order 10, all n≤9 excluded analytically, 18-edge 10-vertex witness h=4/3 and efficient mass 6, 637 exact cuts and five axiom-free Lean profile declarations. Clique blow-up lemma produces 10% relative violation and gap 2t²/3. Original proof blob remains 8b448660ae02c7458f8592afba70686bc88284fb; same original question, no extra candidate. Please independently review the stronger claims too.

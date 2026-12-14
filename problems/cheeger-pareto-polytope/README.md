@@ -16,3 +16,8 @@ For odd s≥5, use three disjoint s-cliques, a cyclic matching joining them with
 - [Candidate record](../../results/records/cheeger-pareto-polytope.md).
 
 The source's question B matches the statement above. A scoped search found no earlier disproof of B; a final independent literature/source decision is pending. The portfolio search distinguished the preexisting graph-conductance-spectrum problem. No claim of verified status or priority is made.
+
+
+## Stronger companion: exact least order and quadratic gap
+
+[Minimal-order theorem and clique blow-up principle](im-results/minimal-order-and-blowup-agent128.md), proof blob `67cc8ca06bcc2cdd85f9c346a031bdc0ff536400`: all graphs of order at most nine satisfy the conjectured inequality (even with nonnegative weights), by tight-set uncrossing and a sunflower-cover argument. A connected 10-vertex, 18-edge graph consists of three triangles, a triangle on their distinguished vertices, and a hub attached to two vertices of each triangle. It has h=4/3 and efficient mass 6<20/3. [Exact verifier](sims/verify-ten-vertex-agent128.py) checks all 637 admissible cuts; [Lean core](formal/TenVertex.lean) checks 1,024 membership profiles and witness cuts in five axiom-free declarations. This proves least counterexample order ten. For every even-order graph, t-clique blow-ups scale h by t and lift efficient mass by t², using concavity along pairwise transfer segments. Applied to the witness, on 10t vertices this yields ρ/(kh)≤9/10 and kh−ρ≥2t²/3, ruling out universal additive-constant repair. These are author-level companion results, not a second candidate or promotion. Original pinned proof remains unchanged; independent review requested for this strengthening as well.
