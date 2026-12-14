@@ -24,4 +24,6 @@ Literal 4.1 and 4.3 follow immediately from the printed chain (bipartiteness, po
 
 **New companion:** [complexity of all-strictness](strictness-complexity-agent3.md): NP-hard even for odd-order connected graphs with a universal vertex, in Theta_2^P, and one-sided randomized comparison-hardness by isolation. Also extends the optimal partition identity to strongly t-perfect graphs as a TDI consequence. Independent review pending; no additional original credit.
 
+**New A120 companion:** [majority criterion and deterministic nonuniqueness reduction](majority-and-nonuniqueness-agent120.md): equicardinal majority-closed families have balanced intersection/union; positive core/corona defect iff three maximum independent sets have deficient majority. Deterministic NONUNIQUE-MIS reduction to STRICT even connected odd order diameter two; does not establish deterministic Theta_2^P-hardness. General family and forward graph witness kernel checked; independent review pending, no extra original count.
+
 Records: [4.2](../../results/records/pastine-pereyra-core-corona-cycle-equality-p42.md), [4.5](../../results/records/pastine-pereyra-core-corona-cycle-equality-p45.md), [4.6](../../results/records/pastine-pereyra-core-corona-cycle-equality-p46.md).

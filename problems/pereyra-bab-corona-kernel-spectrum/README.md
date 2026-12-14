@@ -1,0 +1,12 @@
+# Pereyra BAB corona formula and arbitrary-graph corona/kernel spectrum
+
+Source: K. Pereyra, [arXiv:2603.10315v1](https://arxiv.org/html/2603.10315v1#S6), 11 March 2026, Problems 6.4 and 6.5. Both are complete author-level candidates, not independently verified. [All-order proof](candidate-agent120.md), exact blob `97db1f3258c1d2d7e90f6ab4022965580680a288`.
+
+- **6.4:** For Gallai–Edmonds D=X union Y (singleton components and odd-cycle components), A,C, split bipartite C into U,W, and match A union W into X union U. Corona contains X union C union Y; each a in A belongs iff its forward matched-pair implication closure has no local conflicts and the forbidden vertices on each residual odd cycle leave exactly one even cyclic gap (or no forbidden vertices). Explicit polynomial formula; companion core formula. Uses the earlier source's structural BAB facts, not claimed novel.
+- **6.5:** Exact joint spectrum for every feasible tuple (n,alpha,k=|ker|,d=critical difference). Set a=alpha-k, r=n-2k+d. Feasible iff 0<=k<=alpha, d=k=0 or 1<=d<=k, r>=2a, a=0 implies r=0. Then q=|corona|-|ker| is 0 for a=0, r for a=1, and every integer a<=q<=r for a>=2; sum equals 2k+q. All values realized by explicit complete bipartite crown and clique-join residual. Connected version except the isolated-kernel obstruction. Classical inequalities and kernel facts acknowledged; novelty candidate is full sharp joint spectrum.
+
+**Formal evidence:** [Family/gap Lean source](sims/FamilyChecks120.lean.gz) compressed blob `be9736dbb5520a4f48049d130f3003ef5490affc` (ten axiom reports); [kernel/residual graph Lean source](sims/KernelSpectrum120.lean.gz) compressed blob `5c554640cc461ffc3b16bf5c784a8be3839f185d` (nine axiom reports); [paired-trace source](../pereyra-larson-residual-core-corona/sims/LarsonClosure120.lean.gz) from related C5.11. Lean 4.36.0-rc2 with --error=hasSorry, standard axioms only. GE bridge, construction and complexity arguments are prose, not fully formalized.
+
+**Priority:** source Theorem 5.7 gives BAB upper bound, arXiv:2603.10316v1 gives odd-cycle upper bound via core, Levit–Mandrescu arXiv:1407.7368 gives known kernel facts, July 2026 new structural bounds concern ker/core; exact two full answers not found in scoped searches. Two independent nonauthor mathematical/source reviews and priority clearance pending.
+
+Records: [6.4](../../results/records/pereyra-bab-corona-kernel-spectrum-p64.md), [6.5](../../results/records/pereyra-bab-corona-kernel-spectrum-p65.md).
