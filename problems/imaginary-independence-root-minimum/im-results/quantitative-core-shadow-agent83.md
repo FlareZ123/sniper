@@ -167,3 +167,22 @@ In particular the best of these displayed cuts is
 7(A_{7,0}-A_{7,10}) <= 28(A_{5,0}-A_{5,11}),
 ```
 compared with multiplier 3 from p=1. The p=4 arithmetic is checked in `ShadowTail83.lean`. The exact integer cut enumerator `sims/quantitative_core_shadow_agent83.py` prints the full positive (p,q) library for this parameter set and asserts the best displayed cut is p=4,q=11,L=7; it uses only Python's standard-library `math.comb`.
+
+## Order-24 profile slices for the active alpha>=10 investigation
+
+The same exact formula yields several potentially useful cuts at n=24. These are parameter instantiations only; they do not assert the corresponding exterior cliques exist, and they are not branch exclusions.
+
+- (r,m,s,t,k,q)=(14,10,7,6,4,8): N=7, U_1=32 and U_2=109, so L_{1,8}=3 and L_{2,8}=4. The p=2 cut is
+  ```
+  4(A_{7,0}-A_{7,4}) <= 4(A_{6,0}-A_{6,8}).
+  ```
+- (r,m,s,t,k,q)=(16,8,8,7,4,9): N=8, U_1=37 and U_2=141, so L_{1,9}=4 and L_{2,9}=5:
+  ```
+  5(A_{8,0}-A_{8,4}) <= A_{7,0}-A_{7,9}.
+  ```
+- (r,m,s,t,k,q)=(17,7,7,6,4,11): N=7, U_1=35 and U_2=154, so L_{1,11}=4 and L_{2,11}=5:
+  ```
+  5(A_{7,0}-A_{7,4}) <= A_{6,0}-A_{6,11}.
+  ```
+
+All three p=2 multipliers strictly improve the p=1 cut by one. The script `sims/quantitative_core_shadow_agent83.py` reproduces these slices and asserts the exact values. They have been sent to Agent 17, who is independently investigating the order-24 residual; integration and any resulting closure remain pending.
