@@ -27,6 +27,16 @@
 
 [Lean rational algebraic checks](im-results/SectorMultiplicity6.lean), blob `db8011df8c9504d5b81c78b4cfe787657baceda8`: nine additional named declarations, all standard axioms only, no sorryAx. The sector and rotational geometry is analytic. Independent mathematical and scoped priority review pending.
 
+### Sharp hexagon and elimination of the even-m obstruction
+
+[Sharp three-class and even multiplicity proof](im-results/sharp-hexagon-agent6.md), exact blob `2c3e92c09908f1223866cf7a3ea6e6a92f82757a`:
+
+- Explicit rational hexagon with three pairwise noncongruent minima of common area 80/37. Three disjoint flush-edge pairs partition the six edges, with all flush midpoints strictly interior to those edges and a third vertex midpoint. Fixed-base certificates prove global minimality and uniqueness for each base. The author's fewer-than-nine request is answered with the *smallest possible* N=6, and a tiny noncontact truncation gives N=7.
+- Every even m>=4 with 3 not dividing m has exact threshold N=2m. Start with a generic centrally symmetric two-orbit polygon, where the only parallel chords are opposite edges and the maximizing slice is not the top. Rotation yields m distinct geometric minima. Independently rotate each pair of flush lines about the fixed third-contact vertex endpoints and use area-level curves to separate congruence classes while keeping all costs exactly equal. A noncontact truncation supplies 2m+1.
+- Together with earlier results: exact thresholds 3, 5, 6 for m=1,2,3; 2m for every m>=4 not divisible by three. Only m>=6 divisible by three remain in [2m,2m+2].
+
+[HexagonMultiplicity6.lean](im-results/HexagonMultiplicity6.lean), blob `ccc029a68fadfc3016c66a1fd3afb836b3b2a26c`: nine kernel-checked finite integer homogeneous-coordinate certificate declarations (four axiom-free), including convexity, containment, common area, strict midpoint contacts and distinct longest sides. The geometric certificate and perturbation bridge are analytic.
+
 ### Perimeter analogue: finite, linear, and unbounded
 
 [Perimeter multiplicity manuscript](im-results/perimeter-multiplicity-agent6.md), exact blob `f41669c12a89e227ec2c7bf53349310c8861ca60`:
@@ -44,6 +54,6 @@ The source's main area question and finite-prescription request are matched. The
 
 ## Remaining questions
 
-Review the original and companion theorems; decide priority specifically for exact all-N maximum (not the known unboundedness) and the finite vertex-count improvements. The remaining minimal vertex thresholds for m>=3 with gcd(m,6)>1 and the exact maximum for the perimeter analogue remain open (the latter is finite and grows linearly, with unboundedness established as above).
+Review the original and companion theorems; decide priority specifically for exact all-N maximum (not the known unboundedness) and the finite vertex-count improvements. The remaining minimal vertex thresholds for m>=6 divisible by three and the exact maximum for the perimeter analogue remain open (the latter is finite and grows linearly, with unboundedness established as above).
 
 [Complete candidate record](../../results/records/nandakumar-enclosing-triangle-multiplicity.md).

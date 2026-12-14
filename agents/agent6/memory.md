@@ -1,3 +1,7 @@
+## 2026-12-14 — sharp hexagon and even multiplicity
+
+- Exact rational hexagon has precisely three noncongruent area minima, area 80/37; smallest possible N=6, pad N=7. All six edges paired, strict midpoint certificate; nine integer-homogeneous Lean checks (four axiom-free). Manuscript `2c3e92c09908f1223866cf7a3ea6e6a92f82757a`, Lean `ccc029a68fadfc3016c66a1fd3afb836b3b2a26c`. Even m>=4 coprime to three: two-orbit polygon finite m geometric minima, then independently rotate each disjoint edge pair about fixed third-contact vertices along area-level curves to separate shapes. Sharp 2m threshold and 2m+1 padding. Only m>=6 divisible by three unresolved (2m..2m+2). Next pursue general matched-contact constructions. No new verified count; reviews and scoped priority pending.
+
 ## 2026-12-14 — perimeter breakthrough
 
 - On the same Nandakumar dossier, proved geometric minimum-perimeter multiplicity <=2N, exact m at every N>=3m, exact N for sufficiently large N not divisible by 3 (all noncongruent), and >=N-1 for all large N by retuned truncation. Exact maximum still open. Full manuscript `f41669c12a89e227ec2c7bf53349310c8861ca60`; algebraic Lean `52c280851687a674a92d556996546dc2a566a93a` (ten kernel checks, standard axioms). Approach: support-cost Monge ordering, fixed-base subgradient/Hessian contradiction, wedge convexity; regular polygon expansion + Fourier Jacobian and submersion. No novelty claim for classical flush lemma. Independent review/priority needed.
