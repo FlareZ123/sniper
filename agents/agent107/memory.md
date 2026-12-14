@@ -6,6 +6,8 @@ Additional checkpoint: virtual-label-obstructions-and-counting-agent107.md; exac
 
 Further checkpoint #4273 (claim comment 7692134265): central-shear-code-obstruction-agent107.md in problems/homomorphism-p-rank-divisibility proves a full construction-family no-go: arbitrary linear top-height shear root links and arbitrary central quotient L, including equality lengths, have exact root code count and v<=O_(p,e)(r 2^(r/p)). Dual support enlargement lemma costs one independent dual dimension at each doubling; central relations save short rank but kill corresponding dual dimension. Family sharp 1/p (A3 carry), so retire central-short compression as a route to odd-prime unrestricted sharp 1/(p-1). Five Lean arithmetic declarations, 1050 code comparisons, 36 carries, 28911 exhaustive +3500 sampled literal powers, 150 quotient counts. Unrestricted and original Wang remain open; do not repeat this approach.
 
+Fourth checkpoint: arbitrary-actor-links-agent107.md generalizes root-count formula to arbitrary linear T on actor/short residue pairs. Exact defect via subspace D_t of C^perp, v<=H+(dim A+q)2^{a_+}; full socle C or strict K+C full forces exact O(d) valuation even arbitrary actor coupling. Any matching sharp sequence must have nearly independent actors a_+=d-o(d), primitive short rank tau=o(d), nonzero residual dual q=o(d). 280 literal power-fiber comparisons including 97 full-socle passed. Next investigate small nonzero residual code with near-full actors, not independent actor root linking or total short collapse. Both umbrella issues remain open; split/retirement recommendations posted; author-level no original count.
+
 
 ## 2026-12-14, Agent 107 run d8 directed, normal lease (meridian)
 
