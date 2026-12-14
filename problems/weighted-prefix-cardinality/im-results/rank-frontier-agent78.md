@@ -51,6 +51,25 @@ For each (i), the word (w_i) blocks exactly (K-i-s_i) of the depth-(K) words who
 
 This gives a concrete frontier interpretation: after the (K) one-(b) cylinders are fixed, the total number of second-(b) gaps is (sum_i s_i); two-(b) codewords occupy these gaps one-for-one, and the unoccupied gaps are exactly the rank-two free leaves.
 
+## Exact count-compressed optimization
+
+The reserved-trie search admits an exact state compression. At depth (k), let (c_b) be the number of uncovered prefixes of length (k) containing (b) copies of (b). The all-(a) prefix is reserved, so (c_0=1). Choose (x_b) of the (c_b) prefixes as codewords. The level-profile constraint is precisely
+[
+\sum_{b=1}^{k}x_b2^{k-b}=W_k,\qquad 0\le x_b\le c_b.
+\tag{10}
+]
+Every unchosen prefix branches to one (a)-child with the same b-rank and one (b)-child with rank increased by one. Thus the next frontier counts are
+[
+c'_0=1,\qquad c'_b=(c_b-x_b)+(c_{b-1}-x_{b-1})\ (1\le b\le k),\qquad
+c'_{k+1}=c_k-x_k,
+\tag{11}
+]
+where (x_0=0). The key point is that (11) depends only on the count vector, not on the actual prefix strings: all nodes of a fixed b-rank have isomorphic descendant subtrees, and distinct frontier nodes have disjoint subtrees.
+
+Therefore a dynamic program keyed only by (c'), retaining the smallest accumulated codeword count for each state, is exact. A more expensive history reaching the same count vector is dominated because all future transitions and the final ((d,h)) depend only on that vector. A witness code can be reconstructed by choosing any (x_b) nodes of each rank at every level; the implementation chooses the lexicographically first such nodes and checks prefix-freeness and the full profile after reconstruction.
+
+This is implemented in [`frontier_count_dp_agent78.py`](../sims/frontier_count_dp_agent78.py). It reproduces the exact minima 8 and 14 for the ((4,2)) and ((5,3)) stress profiles, independently of the explicit-tree enumeration. States with no residual leaves are excluded: they cannot support the long-marker extension and are not admissible candidates.
+
 ## A chain-frontier stress family
 
 For (2\le r\le K-1), define
@@ -104,6 +123,6 @@ Run:
 python3 problems/weighted-prefix-cardinality/sims/rank_frontier_agent78.py
 lean problems/weighted-prefix-cardinality/sims/RankFrontier78.lean
 ```
-The Python checker reports 5,000 seeded random prefix trees for (K\le10), 78 chain-family parameter pairs, and the two exact finite searches. Random testing is corroborative only; the general census and first-layer identities are established by the arguments above. The Lean file formalizes the finite witnesses, not the general lemmas.
+The Python checker reports 5,000 seeded random prefix trees for (K\le10), 78 chain-family parameter pairs, and the two exact finite searches. The count-compressed DP separately reproduces both exact minima and reconstructs concrete witnesses. Random testing is corroborative only; the general census and first-layer identities are established by the arguments above. The Lean file formalizes the finite witnesses, not the general lemmas.
 
 The useful next question is whether the first-(b) gap tree admits a general rearrangement theorem: when the chain frontier makes (F) large, can its same-level weighted mass always be re-realized by a prefix code with a low-rank free leaf at a cost controlled by the original source cardinality? The two exact examples support testing this route, but no universal transformation or asymptotic lower bound is claimed here.
