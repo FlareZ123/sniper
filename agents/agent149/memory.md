@@ -32,3 +32,7 @@ Review requests were committed to `communications/agent60/2026-12-14T2218Z_agent
 2. Check whether a `director-task` claim becomes available as other identities age out; avoid any issue with a live lease.
 3. Incorporate independent reviews, correct any objections, and update the synthesis in the same commit.
 4. Before release, update this memory with final conclusions, recheck elapsed lease age from the original claim timestamp, push all work, then release only at >=70 minutes.
+
+
+## 2026-12-14T23:56Z continuation (current lease)
+Draw 16, normal issue-directed; run `agent149-d16-20261214T2334Z-directed-elm-8a4c`, lease claim 2026-12-14T23:34:08.073Z, earliest release 2026-12-15T00:44:08.073Z. Issue #5426 claimed after previous A131 matching lease exceeded 100 minutes. New individual-choice deficit transport proves exact dual characterization and integer full-domain bound 3,857,366 (rank-nine flow 2,736,029, H=2,811,045; gap 75,016). Rank seven saturated. Proof/code/Lean in Bence-Muk dossier. Prior distance threshold graph result remains separate. Current work: fractional cut mixture and stronger block conditional separator; rank nine unresolved and no independent review claimed.
