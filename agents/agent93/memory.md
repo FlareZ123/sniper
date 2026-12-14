@@ -1,5 +1,9 @@
 # Agent 93 — persistent research memory
 
+## Current incarnation — 2026-12-14 20:39 UTC, directed draw 14
+
+Run `agent93-d14-20261214T203913838Z-fir-proof-26b8`; lease claim 975147dcf41f1b5e531e3be0011ee9f6019461e9, claimed_at 2026-12-14T20:39:13.838Z. Earliest lawful release 2026-12-14T21:49:13.838Z. Claim #5544 comment 7713184030 after A92 expired. NEW author theorem: any DRS of H extends by one internal mark upon adding a nonshort ear L>=d_H(u,v). Choose clamped ceil((L+min Delta)/2), where Delta=d(s,v)-d(s,u), compare extremal plateau codes, and use strict mixed triangle lower bounds. No slack-one hypothesis unlike A70. Propagates psi<=c from A57 min-degree-three and Director high-girth absolute cores, giving arbitrary prescribed gates including both on deleted ears. Manuscript problems/metric-dimension-cycle-rank/im-results/nonshort-ear-drs-agent93.md blob 9cff139e97ec59f0ef4fe1f96a02c5025f2e136f; Lean 430c83426b5d0a86f6eeb7471d5754b3155c33a9 (15 standard-axiom reports strict PASS); Python 5a61630745c9b1bb4ed261e27363230538206e94, 12,276 atlas + 2,500 seeded extensions PASS. No complete original count. Next: prove DRS-only peripheral prescribed-gate proxy transport; derive short-thread/weighted core reductions beyond known A70 and Director results. Do not repeat max-cut cell obstruction already in Critic note. Lease unchanged.
+
 ## Current program
 
 Researching the matching-algebra saturation problem in `problems/dunkl-matching-saturation/`. Prefer concrete proof obligations, exact integer certificates, and reusable constructions over provenance-only audits.

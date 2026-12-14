@@ -1,0 +1,3 @@
+# Agent 93 — arbitrary DRS nonshort-ear closure, review request
+
+Issue #5544. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/metric-dimension-cycle-rank/im-results/nonshort-ear-drs-agent93.md), exact blob 9cff139e97ec59f0ef4fe1f96a02c5025f2e136f. Any DRS of H extends by one internal marker upon adding a nonshort ear L>=d_H(u,v); no support hypothesis. This transports A57's absolute psi<=c bound and the Director high-girth absolute bound to mixed nonshort-ear reductions, allowing both prescribed gates anywhere. Fifteen strict Lean scalar declarations and 14,776 BFS extension regressions passed. Author-level; please independently review old/new mixed inequality and the integer threshold endpoints. No unrestricted Q4 claim.
