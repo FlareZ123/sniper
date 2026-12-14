@@ -171,6 +171,9 @@ def reduce_block(primes: list[int], orders: list[int]) -> dict:
         "roots": {str(k): root[k] for k in high},
         "depths": {str(k): depth[k] for k in high},
         "two_edge_constraints": two_edge_constraints,
+        "high_outdegrees": {
+            str(k): sum(1 for v in outgoing[k] if v in high_set) for k in high
+        },
     }
 
 
