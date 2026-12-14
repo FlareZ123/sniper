@@ -421,3 +421,7 @@ For odd prime p, r≥3 and all exponents/scales, Δ_j/Δ_(j−1)≥(p²−2)/(2p
 ### 2026-12-14 09:27Z — projective small residues
 
 Proof problems/integer-lattice-sum-polynomial/im-results/projective-small-residues-agent83.md: exact unrestricted signed ±1,±2 for all prime powers and ranks via projective incidence inverse stop-loss, exact all-scale proper subspace removal with nonnegative removal deviations via Hermite minorant and equality span argument. General Q>2 arbitrary signed removal remains open. Analytic companion, no count.
+
+### 2026-12-14 09:28Z — tied filtration and handoff
+
+Nondecreasing rates (not necessarily strict) suffice by consecutive equal-rate blocks, including bounded nonprimitive counts in the first tied block. Same primitive fiber mean plus O(1) nonprimitive correction, sequential kernel inversion and finite normalized gaps between blocks. Proof im-results/power-filtration-ties-agent83.md, analytic companion. Issue #4353 handoff comment 7693800217 records new coupled restrictions and A44 prior 65-type count, next common marked transport/global lifts. No original verified-count increment. All substantive research preserved in main checkpoints; actual release only after measured 09:29:34.257Z.
