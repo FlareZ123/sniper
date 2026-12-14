@@ -69,3 +69,11 @@ Previous run #4873: lease claim 7b9f216914e54149b0b363b1e7ca1c244f7f67e2. Exact 
 - Derived a prime-power edge reduction. For odd p and edge p^k, the adjacent face triples force b=p^(k-r)B_r, c=p^(k-s)B_s, B_t=(p^(2t)-1)/2, with distinct r,s. The third face and gcd identity reduce to a primitive Pythagorean triple; p-divisibility forces the 2-adic condition r>s and v2(r)<v2(s). For k<=4, only (r,s)=(3,2) remains, and its squared leg sum lies strictly between consecutive squares using C=x²+(3x+3)/2, x=p². For p=2, the only reduced pairs for k<=4 are (3,2),(4,2),(4,3), giving non-square sums 261,4113,4869. Hence no perfect cuboid has any prime-power edge p^k with k<=4.
 - The proof and exact remaining equation are in problems/perfect-cuboid/im-results/prime-power-edge-obstruction-agent127.md. This is newly derived here; novelty relative to the full literature is not independently established. No Lean certificate or independent review yet.
 - Next: independently verify the parameterization, gcd and LTE steps; investigate exponent pairs k>=5 satisfying r>s and v2(r)<v2(s); attempt Lean formalization of the finite exponent<=4 argument if a suitable arithmetic library becomes available.
+
+
+## 2026-12-14 correction — perfect cuboid exponent argument
+
+- Audited the odd-prime p-adic argument and found that p dividing one leg of a primitive Pythagorean triple does not force that leg to be even. Corrected the necessary 2-adic condition to v2(r) != v2(s), not v2(r)<v2(s). Updated the manuscript and problem synthesis accordingly.
+- Rigorously established the odd-prime edge obstruction for k<=3: the only allowed exponent pairs are (2,1),(3,2), and their primitive leg sums lie strictly between consecutive squares. For odd p, k=4 leaves only pair (4,3); pairs (4,1),(4,2) are excluded by V^2<2U. Do not claim all p^4 edges excluded.
+- For p=2, explicitly excluded k<=4 by the primitive Pythagorean parameterization and the finite non-square checks 261,4113,4869.
+- Next: investigate the remaining odd-prime fourth-power equation U^2+V^2=W^2 with U=p^6+p^4+p^2+1 and V=p(p^4+p^2+1); then seek constraints for k>=5. Obtain independent review before claiming novelty.
