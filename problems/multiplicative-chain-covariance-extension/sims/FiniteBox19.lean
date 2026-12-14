@@ -9,12 +9,16 @@ this file does not itself formalize torus polynomials or covariance probability.
 
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
 
 namespace FiniteBox19
 open Lean.Grind Std
 
 variable {R : Type} [CommRing R] [LE R] [LT R]
   [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
+
+attribute [local instance] Semiring.natCast Ring.intCast
 
 def sum (n : Nat) (f : Nat → R) : R :=
   match n with
@@ -143,6 +147,94 @@ theorem box_shift_bound (n a b : Nat) (f : Nat → Nat → R)
   unfold box
   grind
 
+
+-- This elementary ordered-ring lemma bounds a signed coefficient times an error.
+theorem product_upper (q e w E : R)
+    (hq1 : -w ≤ q) (hq2 : q ≤ w) (he1 : -E ≤ e) (he2 : e ≤ E) :
+    q*e ≤ w*E := by
+  have h1 := OrderedRing.mul_nonneg
+    (show 0 ≤ w+q by grind) (show 0 ≤ E-e by grind)
+  have h2 := OrderedRing.mul_nonneg
+    (show 0 ≤ w-q by grind) (show 0 ≤ E+e by grind)
+  grind
+
+theorem box_sum (n m : Nat) (f : Nat → Nat → Nat → R) :
+    box n (fun u v => sum m (fun i => f i u v)) =
+      sum m (fun i => box n (f i)) := by
+  induction m with
+  | zero => simp [sum, box_const, Semiring.mul_zero]
+  | succ m ih =>
+    change box n (fun u v => sum m (fun i => f i u v) + f m u v) =
+      sum m (fun i => box n (f i)) + box n (f m)
+    rw [box_add, ih]
+
+/-!
+Canonical covariance pairs are indexed by i. Their two-coordinate shift is
+(a_i,b_i). The signed Laurent coefficient is q_i, with absolute-value majorant
+w_i. Cancellation gives the constant canonical sum M at every base point;
+positive semidefiniteness gives the nonnegative shifted sum at every base point.
+No stationarity is assumed of f_i. The conclusion has its denominator cleared.
+-/
+theorem finite_box_transfer (m n D : Nat)
+    (q w : Nat → R) (a b : Nat → Nat) (f : Nat → Nat → Nat → R) (M : R)
+    (hcoeff : ∀ i, i < m → -w i ≤ q i ∧ q i ≤ w i)
+    (hdegree : ∀ i, i < m → a i + b i ≤ D)
+    (hbound : ∀ i, i < m → ∀ u v, -1 ≤ f i u v ∧ f i u v ≤ 1)
+    (hcancel : ∀ u v, sum m (fun i => q i * f i u v) = M)
+    (hpositive : ∀ u v, 0 ≤ sum m (fun i => q i * f i (u+a i) (v+b i))) :
+    0 ≤ (n:R)*(n:R)*M + 2*(n:R)*(D:R)*sum m w := by
+  have hn : (0:R) ≤ (n:R) := OrderedRing.natCast_nonneg
+  have htwo : (0:R) ≤ 2*(n:R) := by grind
+  have hterm (i : Nat) (hi : i < m) :
+      q i * box n (fun u v => f i (u+a i) (v+b i)) ≤
+        q i * box n (f i) + (2*(n:R)*(D:R))*w i := by
+    have hb := box_shift_bound n (a i) (b i) (f i) (hbound i hi)
+    have hd := OrderedRing.natCast_le_natCast_of_le (R := R) (a i+b i) D (hdegree i hi)
+    rw [Semiring.natCast_add] at hd
+    have he := OrderedRing.mul_le_mul_of_nonneg_left hd htwo
+    have hu : box n (fun u v => f i (u+a i) (v+b i)) - box n (f i) ≤
+        2*(n:R)*(D:R) := by grind
+    have hl : -(2*(n:R)*(D:R)) ≤
+        box n (fun u v => f i (u+a i) (v+b i)) - box n (f i) := by grind
+    have hp := product_upper (q i)
+      (box n (fun u v => f i (u+a i) (v+b i)) - box n (f i))
+      (w i) (2*(n:R)*(D:R)) (hcoeff i hi).1 (hcoeff i hi).2 hl hu
+    grind
+  have hs := sum_le m
+    (fun i => q i * box n (fun u v => f i (u+a i) (v+b i)))
+    (fun i => q i * box n (f i) + (2*(n:R)*(D:R))*w i) hterm
+  simp only [sum_add, sum_mul] at hs
+  have hp := box_nonneg n
+    (fun u v => sum m (fun i => q i * f i (u+a i) (v+b i)))
+    (by intro u v hu hv; exact hpositive u v)
+  rw [box_sum] at hp
+  simp only [box_mul] at hp
+  have hc : box n (fun u v => sum m (fun i => q i * f i u v)) =
+      (n:R)*(n:R)*M := by
+    have he : (fun u v => sum m (fun i => q i * f i u v)) = (fun _ _ => M) := by
+      funext u v; exact hcancel u v
+    rw [he, box_const]
+  rw [box_sum] at hc
+  simp only [box_mul] at hc
+  grind
+
+-- The exact numerical certificate from the degree-four example. The concrete
+-- coefficient construction must supply these abstract inputs; they are not
+-- asserted here as unproved facts about covariance kernels.
+theorem degree_four_certificate_impossible (m : Nat)
+    (q w : Nat → R) (a b : Nat → Nat) (f : Nat → Nat → Nat → R) (M : R)
+    (hcoeff : ∀ i, i < m → -w i ≤ q i ∧ q i ≤ w i)
+    (hdegree : ∀ i, i < m → a i + b i ≤ 60)
+    (hbound : ∀ i, i < m → ∀ u v, -1 ≤ f i u v ∧ f i u v ≤ 1)
+    (hcancel : ∀ u v, sum m (fun i => q i * f i u v) = M)
+    (hpositive : ∀ u v, 0 ≤ sum m (fun i => q i * f i (u+a i) (v+b i)))
+    (hmoment : 49*M = -8) (hmass : sum m w ≤ 16777216) : False := by
+  have h := finite_box_transfer m 17179869184 60 q w a b f M
+    hcoeff hdegree hbound hcancel hpositive
+  grind
+
 #print axioms sum_shift_bound
 #print axioms box_shift_bound
+#print axioms finite_box_transfer
+#print axioms degree_four_certificate_impossible
 end FiniteBox19
