@@ -831,7 +831,8 @@ theorem unit_count_of_edges (A D : Nat → Bool) (W : Nat → Prop)
   have he := hedges u hu
   apply List.mem_filter.mpr
   refine ⟨List.mem_range.mpr he.1, ?_⟩
-  simp only [he.2.1, he.2.2.1]
+  rw [he.2.1, he.2.2.1]
+  rfl
 
 #print axioms unit_transition_exists
 #print axioms unit_count_of_edges
