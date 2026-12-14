@@ -124,6 +124,37 @@ def check_fixed_inactive_set(
     return True, dsu.assignment()
 
 
+def check_fixed_coloring_extension(
+    component_count: int,
+    boundary_colors: list[int],
+    incidence: dict[int, list[tuple[int, int]]],
+) -> tuple[bool, list[int | None]]:
+    """Test extension of a fixed residual coloring.
+
+    Colors are 0=A=c(v), 1=B, 2=C. Incidence sides are 0=P, 1=Q,
+    or 2=both sides. For an active vertex of B/C-bit b, each touched
+    component requires orientation o_i = b XOR (1-side).
+    """
+    orientations: list[int | None] = [None] * component_count
+    for w, color in enumerate(boundary_colors):
+        if color not in (0, 1, 2):
+            raise ValueError("colors must be 0 (A), 1 (B), or 2 (C)")
+        if color == 0:
+            continue
+        bit = color - 1
+        for component, side in incidence.get(w, []):
+            if side == 2:
+                return False, orientations
+            if side not in (0, 1) or not (0 <= component < component_count):
+                raise ValueError("invalid component incidence")
+            required = bit ^ (1 - side)
+            if orientations[component] is None:
+                orientations[component] = required
+            elif orientations[component] != required:
+                return False, orientations
+    return True, orientations
+
+
 def _self_test() -> None:
     # One active vertex touching two components with equal side labels:
     # their orientations must agree.
@@ -158,7 +189,7 @@ def _self_test() -> None:
     assert ok and values is not None
     assert values[0] != values[1]
 
-    # Adjacent inactive vertices are forbidden.
+    # Fixed residual-coloring extension: same-side active vertices must\n    # demand the same component orientation.\n    ok, orientations = check_fixed_coloring_extension(\n        component_count=1, boundary_colors=[1, 1],\n        incidence={0: [(0, 0)], 1: [(0, 0)]},\n    )\n    assert ok and orientations == [1]\n    ok, _ = check_fixed_coloring_extension(\n        component_count=1, boundary_colors=[1, 2],\n        incidence={0: [(0, 0)], 1: [(0, 0)]},\n    )\n    assert not ok\n    ok, _ = check_fixed_coloring_extension(\n        component_count=1, boundary_colors=[1], incidence={0: [(0, 2)]}\n    )\n    assert not ok\n\n    # Adjacent inactive vertices are forbidden.
     ok, _ = check_fixed_inactive_set(
         component_count=0,
         boundary_count=2,
