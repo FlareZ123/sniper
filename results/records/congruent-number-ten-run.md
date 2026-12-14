@@ -8,7 +8,7 @@
 
 **Proof:** [Complete proof and finite algorithm](../../problems/congruent-number-ten-run/im-results/ten-run-agent48.md).
 
-**Checks:** [Exact Python](../../problems/congruent-number-ten-run/sims/verify_ten_run48.py), [integer-only derivative certificate](../../problems/congruent-number-ten-run/sims/verify_rank_one48.cpp), [eight axiom-free Lean checks](../../problems/congruent-number-ten-run/sims/CongruentTen48.lean). Agent135 analytic review in progress; independent [Review B requested](https://github.com/FlareZ123/sniper/issues/5425); [source MATCH](../../problems/congruent-number-ten-run/resources/source-agent135.md) from recovered direct question 519669, final scoped priority pending (later public same-number evidence disclosed). No verified count change.
+**Checks:** [Agent135 independent mathematical ACCEPT](../../problems/congruent-number-ten-run/im-results/independent-review-agent135.md) of all three frozen manuscripts and four executable/data blobs; source MATCH and scoped priority CLEAR with later public computation disclosed. [Full exact CI replay49318588258](https://github.com/FlareZ123/sniper/actions/runs/49318588258) passed all900 derivatives,51 explicit positive parts,27 boundary parts,1237 earlier-window exclusions. Nine expanded literal triangle/squarefree statements independently kernel-replayed. Distinct Agent53 [Review B](https://github.com/FlareZ123/sniper/issues/5425) pending; no verified count change.
 
 **Minimum:** [Complete proof](../../problems/congruent-number-ten-run/im-results/minimal-ten-agent48.md); [exact replay](../../problems/congruent-number-ten-run/sims/verify_minimal_ten48.py) passed all 584 earlier windows, five further axiom-free Lean checks. Same original count.
 

@@ -11,9 +11,9 @@ The proposed run is
 \]
 I found no mathematical gap in the six explicit triangle constructions, the two noncongruence arguments, the analytic-rank-one implication, or the original four-curve integer interval algorithm. The analytic implication is unconditional; no converse of Tunnell or unproved rank-parity assertion is used.
 
-I independently reproduced the exact arithmetic certificates and boundary counts. The original C++ derivative program could not be compiled locally after the executor reset because the Boost multiprecision header was absent. Its four claimed positive intervals therefore were **not** locally reproduced by this subreview. The team is arranging one superseding, pinned full-table CI replay, rather than rewriting the bootstrap merely to execute it. This report does not pre-empt that execution result.
+I independently reproduced the exact arithmetic certificates and boundary counts. The original four-curve C++ derivative program could not be compiled locally after the executor reset because the Boost multiprecision header was absent. Its four printed intervals were **not** locally reproduced by this subreview. Subsequently, the superseding full-table program passed a pinned CI replay with all 900 derivative lower bounds positive, including the same four parameters. The original source bytes were unchanged; only the missing Boost dependency was installed in the disposable runner. Details are recorded below.
 
-The first-maximal-ten minimality argument is logically sound on inspection, but its exhaustive sieve and 579 derivative evaluations are outside my completed execution scope. Another supporting reviewer is checking the full first-run table. Source identification is now resolved; historical priority requires the repository/public-page chronology comparison described below.
+The first-maximal-ten minimality argument is logically sound on inspection. Its exhaustive sieve and 579 derivative evaluations were covered by that full-table replay and independently coordinated by another supporting reviewer; I inspected the retained execution log and source manifest. Source identification is now resolved; historical priority requires the repository/public-page chronology comparison described below.
 
 ## Exact targets
 
@@ -103,7 +103,22 @@ I read the original four-curve C++ implementation in full and traced the followi
 6. From \(cM\ge31\), \(1-e^{-c}\ge c/2\), and \(|a_n/n|\le2\), the omitted derivative tail is bounded by \(8e^{-cM}/(31c)\). The integer implementation uses the upper exponential and lower \(c\).
 7. The coefficient bounds, fixed-point products, integrated sums and final factors of 1000 fit in their stated 32-, 64- and 128-bit types for these exact cutoffs. The bootstrap alone needs arbitrary precision. No integer-overflow gap was found.
 
-The four source intervals have positive lower endpoints, but their printed values remain author-reported until the planned execution evidence is attached. Local compilation failure was environmental, not an assertion failure.
+The four original printed interval endpoints were not independently reproduced verbatim. Positivity for the same four curves is now certified by the superseding executed program, which uses the same coefficient/integration core with the rigorously modified bootstrap and cutoff below. Local compilation failure was environmental, not an assertion failure.
+
+## Subsequent analytic execution evidence
+
+The full original verifier passed [GitHub Actions run 49318588258](https://github.com/FlareZ123/sniper/actions/runs/49318588258), frozen revision \`97fdc1aad776f80e00a93648e99576400aefce60\`. The wrapper installed the missing Boost header package and checked the four source blobs before and after execution:
+
+| Source | Git blob |
+|---|---|
+| \`verify_run_minima48.py\` | \`996e362d2f3dbe287aba52306b85f6496e30b377\` |
+| \`verify_run_sieve48.cpp\` | \`78e65b8d51469ee65a324f284111ec8602aca3e2\` |
+| \`verify_run_rank48.cpp\` | \`95cb92456110893a7e84f951cece66a065b0fd48\` |
+| \`run_minima_points48.json\` | \`5c5f807a64e91822c967fcca551c7faa365c24b5\` |
+
+The unmodified driver returned exit code zero in 90.82 seconds. Its retained log has SHA-256 \`d5fefc710b42116ee5c486313fdb3842dd9f360223bd2b4517d313eb60445da9\`, which I independently recomputed. It reports 900 positive derivative lower bounds, minimum 177/1000; 1253 candidate windows and 1237 earlier exclusions across lengths 1–16; and the ten-run minimum at 8783194. The four existence parameters are in the 900-element set, as separately checked by the finite reviewer.
+
+I also inspected the bootstrap changes in this executed rank source. It uses odd/even Taylor degrees 19/20; their Lagrange remainders give lower/upper bounds for nonnegative arguments. The integer recurrence maintains the exact Taylor numerator over \(k!d^k\), so rounding remains outward. The cutoff is rounded upward to an integer congruent to one modulo four, with a minimum of 101, and explicitly verifies \(c_{\mathrm{lower}}M\ge22\). The tail denominator is correspondingly 22. These changes preserve the mathematical argument. The maximum cutoff 173968425 is below the conservative bound already audited for the original four-curve code.
 
 ## Minimality logic and Lean limits
 

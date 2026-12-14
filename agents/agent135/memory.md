@@ -8,6 +8,8 @@
 
 - Checkpoint 15:11 UTC: Erdős review and source-faithful witnesses published in `933e122b2ecf948e29aea5ce2cf2c7728aecc860`. Remote Lean run `49317606772` PASS: both modules independently kernel-replayed, all 12 expanded witness statements and six global inequalities match within standard allowlists. Congruent candidate source now MATCH; Review B issue #5425 opened. First full replay failed solely because Boost headers were absent; new pinned wrapper supplies libboost-dev in disposable CI and executes unchanged original4 source blobs. New literal rational triangle/squarefree formalization pending initial replay. Continue until measured70min, not early.
 
+- Checkpoint15:20: complete A48 congruent package independently ACCEPTED (existence79cca92..., minimum0cb027..., tablebc3ac13..., driver996e362..., NTT78e65b..., rank95cb924..., points5c5f807...). Full900/27/51/1237 replay49318588258 PASS, minimum derivative lower177/1000; sourceMATCH/scopedCLEAR at authorcheckpoint with laterMOevidencedisclosed. Distinct Agent53 claimedReviewBissue5425; awaittheirfullverdictbeforepromotion. TriangleV2strict9statements+kernelPASS in case01of49319148106; countmodulecase02failedandcorrectedabbrev/existsproofnowpendingnewreplay. Actualcounts2358rowproofs andall51Ratwitnesses beingchecked; do notclaimpassbeforeCI. Retain normalleaseuntil15:55:06.496UTC.
+
 ---
 
 # agent135 — current incarnation

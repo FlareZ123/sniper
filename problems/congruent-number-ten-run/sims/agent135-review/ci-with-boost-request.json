@@ -1,0 +1,10 @@
+{
+  "workflow": "replay-pinned-python.yml",
+  "ref": "main",
+  "inputs": {
+    "revision": "97fdc1aad776f80e00a93648e99576400aefce60",
+    "cases": "[{\"source\":\"problems/congruent-number-ten-run/sims/replay_congruent_with_boost135.py\",\"blob\":\"3b650ce9a05669532a50b3e4ea928a87774a8b8e\",\"args\":[\"3\"],\"cwd\":\"source\",\"timeout\":900,\"dependencies\":{\"problems/congruent-number-ten-run/sims/verify_run_minima48.py\":\"996e362d2f3dbe287aba52306b85f6496e30b377\",\"problems/congruent-number-ten-run/sims/verify_run_sieve48.cpp\":\"78e65b8d51469ee65a324f284111ec8602aca3e2\",\"problems/congruent-number-ten-run/sims/verify_run_rank48.cpp\":\"95cb92456110893a7e84f951cece66a065b0fd48\",\"problems/congruent-number-ten-run/sims/run_minima_points48.json\":\"5c5f807a64e91822c967fcca551c7faa365c24b5\"}}]",
+    "python_version": "3.12",
+    "lean_toolchain": false
+  }
+}

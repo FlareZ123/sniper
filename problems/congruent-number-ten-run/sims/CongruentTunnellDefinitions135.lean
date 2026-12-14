@@ -8,10 +8,10 @@ namespace CongruentTunnell135
 
 abbrev Triple := Int × Int × Int
 
-def NatEquation (n c x y z : Nat) : Prop :=
+abbrev NatEquation (n c x y z : Nat) : Prop :=
   2*x*x+y*y+c*z*z=n
 
-def IntEquation (n c : Nat) (t : Triple) : Prop :=
+abbrev IntEquation (n c : Nat) (t : Triple) : Prop :=
   2*t.1*t.1+t.2.1*t.2.1+(c : Int)*t.2.2*t.2.2=(n : Int)
 
 def signChoices (a : Nat) : List Int :=
@@ -53,7 +53,15 @@ theorem mem_signTriples (t : Triple) (x y z : Nat) :
     t ∈ signTriples x y z ↔
       t.1.natAbs=x ∧ t.2.1.natAbs=y ∧ t.2.2.natAbs=z := by
   rcases t with ⟨a,b,d⟩
-  simp [signTriples, mem_signChoices]
+  simp only [signTriples, List.mem_flatMap, List.mem_map, mem_signChoices, Prod.mk.injEq]
+  constructor
+  · rintro ⟨a1,ha1,a2,ha2,a3,ha3,h1,h2,h3⟩
+    subst a1
+    subst a2
+    subst a3
+    exact ⟨ha1,ha2,ha3⟩
+  · rintro ⟨ha,hb,hd⟩
+    exact ⟨a,ha,b,hb,d,hd,rfl,rfl,rfl⟩
 
 theorem signTriples_nodup (x y z : Nat) : (signTriples x y z).Nodup := by
   by_cases hx : x=0 <;> by_cases hy : y=0 <;> by_cases hz : z=0 <;>

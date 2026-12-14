@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source_blobs": {
+    "verify_run_minima48.py": "996e362d2f3dbe287aba52306b85f6496e30b377",
+    "verify_run_sieve48.cpp": "78e65b8d51469ee65a324f284111ec8602aca3e2",
+    "verify_run_rank48.cpp": "95cb92456110893a7e84f951cece66a065b0fd48",
+    "run_minima_points48.json": "5c5f807a64e91822c967fcca551c7faa365c24b5"
+  },
+  "workers": 3,
+  "installed_libboost_dev": true,
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "boost_header_package": "libboost1.90-dev:amd64: /usr/include/boost/multiprecision/cpp_int.hpp",
+  "boost_metapackage": "libboost-dev:amd64\t1.90.0.1ubuntu3",
+  "command": [
+    "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+    "-E",
+    "-s",
+    "-B",
+    "-u",
+    "/home/runner/work/sniper/sniper/research/problems/congruent-number-ten-run/sims/verify_run_minima48.py",
+    "3"
+  ],
+  "exit_code": 0,
+  "seconds": 90.82,
+  "output_sha256": "d5fefc710b42116ee5c486313fdb3842dd9f360223bd2b4517d313eb60445da9",
+  "source_blobs_after": {
+    "verify_run_minima48.py": "996e362d2f3dbe287aba52306b85f6496e30b377",
+    "verify_run_sieve48.cpp": "78e65b8d51469ee65a324f284111ec8602aca3e2",
+    "verify_run_rank48.cpp": "95cb92456110893a7e84f951cece66a065b0fd48",
+    "run_minima_points48.json": "5c5f807a64e91822c967fcca551c7faa365c24b5"
+  }
+}
