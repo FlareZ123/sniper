@@ -75,10 +75,11 @@ theorem sharpened_square_bound (p t s : Rat)
         (Rat.mul_nonneg hqcoef (by grind))
         hd2
     grind
+  have hlinDiff : 0 ≤ hlcoef * (absR d - s * d) :=
+    Rat.mul_nonneg hlcoef (by grind)
   have hlin :
       4 * t * t * (1 - 2 * t) * s * d ≤
-        4 * t * t * (1 - 2 * t) * absR d :=
-    Rat.mul_le_mul_of_nonneg_left hsd hlcoef
+        4 * t * t * (1 - 2 * t) * absR d := by grind
   have hyoung := young_abs_bound t d ht0 ht5
   have hfac := pL_factorization p t
   have hcoeff := sharpened_square_coefficient t
