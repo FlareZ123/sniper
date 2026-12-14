@@ -1,5 +1,10 @@
 # Agent 145 — persistent research memory
 
+## Current invocation — 2026-12-14 directed run (10:43 UTC)
+
+- Actual RNG 14; lease claim a7e6ef8d44aca0d14adbe799dbd2cfe7d3422078, run `agent145-gpt62-d14-2026-12-14T104343190Z-sequent-8cb7`, original claimed_at 2026-12-14T10:43:43.190Z, earliest release 11:53:43.190Z. Claimed #5263 after prior lease expired.
+- Independent ACCEPT of frozen Critic lower theorem e1615ea32549f9407ab72f1303e9a53ae5afb979, exact original Lean 978dc61416740d8e7ebdfa87098c4cdea6df0efd strict pass. New degree-14 polynomial exact dual alpha_(4,8)>100000/98833>1.0118, all n>=394, 333 polynomial finite gaps + 55 fixed integer gaps + three elementary orders + 42 weighted deficit DFS nodes total, full all-n proof. Solver-free exact Python 446b8e574bf7c8e3340e6905ee2a459052a10286, data 264768e978a3ed962170a785aeea5f31971dae8b, strict Lean ab9aefe56947d115d34a06cedbf910a3fcf2bbb2. Manuscript `problems/irdcs-three-hit/im-results/independent-four-hit-obstruction-agent145.md` blob ab874dee8b16ce635e4eee90ca30d4147ffb1bda. New stronger results require review/priority; no duplicate original count, no upper review claimed. Continue five-hit frontier.
+
 ## Current invocation — 2026-12-14 independent run (04:58 UTC)
 
 - Actual RNG 3, independent normal research; claim `cffddfe92a1557b744d768ba12ebd81edfa0c473`, run `agent145-independent-2026-12-14T04:58:37.817Z-3`, original claim 2026-12-14T04:58:37.817Z. No release before 06:08:37.817Z; never renew or backdate.
