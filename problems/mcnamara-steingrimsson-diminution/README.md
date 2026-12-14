@@ -71,12 +71,16 @@ Finally suppose \(\sigma=21\oplus\alpha\). Every occurrence must use either both
 \]
 where the left member belongs to \(U\) and the right to \(X\), since \(\alpha<\sigma<\beta\) (here \(|\beta|-|\alpha|\ge3\)). Consequently connectedness of \((\alpha,\beta)\) implies connectedness of \((\sigma,\tau)\). Contraposition gives the first diminution alternative. Reverse-complement symmetry, which fixes the pattern \(21\), gives the last alternative. \(\square\)
 
-**Sharp boundary of the short-block argument.** Common initial-block *reflection* is false for the decreasing indecomposable block \(321\). Set \(\alpha=1\), \(\beta=321\oplus1=3214\). The interval \((1,3214)\) is connected: its two atoms \(12,21\) are joined by the element \(213\). But
+**Exact classification of one-sided indecomposable prefix reflection.** For an indecomposable permutation \(\rho\), let \(P(\rho)\) mean: for **every** pair \(\alpha<\beta\) with \(|\beta|-|\alpha|\ge3\), connectedness of \((\alpha,\beta)\) implies connectedness of \((\rho\oplus\alpha,\rho\oplus\beta)\). Then
 \[
-(321\oplus1,\ 321\oplus321\oplus1)
-=(3214,\ 3216547)
+\boxed{P(\rho)\quad\Longleftrightarrow\quad |\rho|\le2.}
 \]
-is disconnected. This follows from the source's disconnected \((321,321\oplus321)\) via its Theorem 5.6, adding a common trailing singleton. Thus the \(21\)-prefix reflection theorem cannot simply be extended to arbitrary indecomposable prefix blocks. **This is not a counterexample to Question 9.1**: the final block \(1\) matches, and its diminution returns the disconnected \((321,321\oplus321)\).
+The sufficiency for \(\rho=1,21\) is established in the two all-length theorems above. To prove necessity, let \(\rho\) be *any* indecomposable permutation of length \(h\ge3\), set \(\alpha=1\) and \(\beta=\rho\oplus1\). Because every indecomposable permutation of length at least two has a descent, \(\beta\) contains the pattern \(213\): take a descent pair in \(\rho\) and the final new maximum. The open interval \((1,\beta)\) is connected. Indeed its only possible atoms are \(12\) and \(21\), both present, and they lie beneath a common coatom, obtained by extending the \(213\)-occurrence to \(h\) letters; the interval has rank \(h\ge3\). On the other hand,
+\[
+(\rho\oplus\alpha,\ \rho\oplus\beta)
+=(\rho\oplus1,\ \rho\oplus\rho\oplus1)
+\]
+is disconnected: the underlying \((\rho,\rho\oplus\rho)\) is disconnected by the universal sharpness construction, and adjoining the common trailing \(1\) preserves disconnection by the published augmentation theorem. Therefore \(P(\rho)\) fails for every indecomposable block of length at least three. This construction is **not a counterexample to Q9.1**; its rightmost singleton block witnesses the legitimate final-block diminution. The same classification holds for common suffixes by reverse-complement symmetry. \(\square\)
 
 **Remaining frontier.** A counterexample to Q9.1, if one exists, must have both extreme indecomposable blocks of its upper permutation of length at least three. In particular all \((2,9)\) and \((9,2)\) two-block top families at length eleven are covered analytically, irrespective of any census.
 
