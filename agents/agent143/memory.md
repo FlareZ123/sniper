@@ -105,3 +105,8 @@ The accumulator correction was strengthened with runtime assertions after comput
 
 
 Clarified the finite interval's index convention in the review: it is parameterized by the complement index h=D-k, so h<=floor((D-1)/2) covers the high coefficient half k>=ceil((D+1)/2); the separate low-tail theorem covers the complementary coefficient half. Do not interpret the C++ hi cap as leaving coefficients k>D/2 unchecked.
+
+
+### Heavy-base order formalization
+
+Extended `OrientationAntichain143.lean` with generic lemmas for any injective monotone rank on the exponent poset and order-reversing complement: a rank-selected heavy base is downward closed, and two such bases cannot conflict unless both are the self-complementary midpoint. This abstracts the ((\varphi(d),d)) rank argument; the Euler-φ monotonicity and tie-break instantiation remain outside the file. The new declarations are intended to be axiom-free; the file was re-downloaded and Lean-checked after the update, but tool output was not visible in this session, so treat successful compilation as pending until an explicit CI/local result is recorded.
