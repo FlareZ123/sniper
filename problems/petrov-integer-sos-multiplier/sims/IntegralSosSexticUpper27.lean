@@ -246,17 +246,18 @@ theorem parametric_multiplier_formula (m c : Int) :
 theorem parametric_range (m c : Int) (hm : 2 ≤ m) (hc : 0 ≤ c)
     (hq : (m + c) * (m + c) ≤ 2 * m * m - 2) :
     2 * c ≤ m := by
-  by_contra hn
-  have hmc : m + 1 ≤ 2 * c := by omega
-  have hp := Int.mul_le_mul_of_nonneg_left hmc (show 0 ≤ m by omega)
-  have hcc : 0 ≤ c * c := Int.mul_nonneg hc hc
-  have heq : (m + c) * (m + c) = m * m + 2 * m * c + c * c := by grind
-  have heq2 : m * (m + 1) = m * m + m := by grind
-  have heq3 : m * (2 * c) = 2 * m * c := by grind
-  rw [heq] at hq
-  rw [heq2, heq3] at hp
-  simp only [Int.mul_assoc] at hq hp
-  omega
+  by_cases hn : 2 * c ≤ m
+  · exact hn
+  · have hmc : m + 1 ≤ 2 * c := by omega
+    have hp := Int.mul_le_mul_of_nonneg_left hmc (show 0 ≤ m by omega)
+    have hcc : 0 ≤ c * c := Int.mul_nonneg hc hc
+    have heq : (m + c) * (m + c) = m * m + 2 * m * c + c * c := by grind
+    have heq2 : m * (m + 1) = m * m + m := by grind
+    have heq3 : m * (2 * c) = 2 * m * c := by grind
+    rw [heq] at hq
+    rw [heq2, heq3] at hp
+    simp only [Int.mul_assoc] at hq hp
+    omega
 
 theorem parametric_weights (m c : Int) (hm : 2 ≤ m) (hc : 0 ≤ c)
     (hq : (m + c) * (m + c) ≤ 2 * m * m - 2) :
