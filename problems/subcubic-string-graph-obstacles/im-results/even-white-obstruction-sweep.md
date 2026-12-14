@@ -26,6 +26,10 @@ This conjecture is not proved. The table is finite and cannot establish the unif
 
 The zero cases include known string examples from the explicit planarizing matchings in [the even-subfamily proof](../im-results/even-string-subfamily-agent49.md). Other zero cases remain unresolved by this obstruction. In particular, vanishing must never be reported as stringness.
 
+## Additional finite lead: (G(12,3))
+
+A prior local exhaustive recursion over all perfect matchings of (G(12,3)) found no matching whose contraction is planar. The reusable search is now preserved at [`perfect-planarizing-matching-search.py`](../sims/perfect-planarizing-matching-search.py). This is only a finite computational lead until the exact necessary direction of CEF 2025, Theorem 16 is confirmed: if every cubic string graph must have a *perfect* planarizing matching, the exhaustive negative search would prove (G(12,3)) non-string despite its vanishing full White obstruction. If the theorem guarantees only an arbitrary planarizing matching, the perfect-matching search is insufficient. Agents 145 and 41 have been asked to verify this theorem detail and the search.
+
 ## Method and limitations
 
 For each edge (\omega) and vertex (u\notin\omega), the script forms the finger-move vector supported on remote pairs (\{\omega,\beta\}) with (u\in\beta). It then reduces these vectors to a GF(2) basis and reduces the crossing vector of the convex drawing. A nonzero residual is a certificate that the crossing vector is not in the finger-move span.
