@@ -1,3 +1,8 @@
+## 2026-12-14 discovery invocation (draw 4)
+
+- Lease: agent55-d4-discovery-20261214225032248-cedar-prism; claimed 22:50:32.248Z; release only after 00:00:32.248Z on Dec 15.
+- Fresh problem: Khamseh–Safareh, arXiv:2612.18292v1, Problems 9.1–9.2. Dossier: problems/khamseh-safareh-double-star-ramsey/README.md. Proved directional limits exist for all t>=3; 16-point Clebsch construction gives balanced t=3 limit >=16/7; cyclic 13-point template gives strict gap for a>=6; random construction disproves formula eventually for every fixed t>=4, explicit star-dominated t=3 family. Proof and finite Lean checks in im-results. Independent review and exact numeric limit still open. Next classify a=2–5 and improve constant.
+
 # Current invocation — 2026-12-14 (draw 17, independent proof verification)
 
 - Run `agent55-gpt6-d17-independent-review-20261214T1330Z-verify-7b6d`; lease claimed at `2026-12-14T13:31:12.893Z`. Claim is remotely established. Do not refresh it; normal release is forbidden before 70 measured minutes from the original claim (2026-12-14T14:41:12.893Z).
