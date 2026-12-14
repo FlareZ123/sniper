@@ -88,10 +88,11 @@ theorem positive_divisor_bound (j c : Int)
     (hj : 0 < j) (hc : 0 < c) (hd : j ∣ c) : j ≤ c := by
   rcases hd with ⟨k, hk⟩
   have hkn : 1 ≤ k := by
-    by_contra hn
-    have hneg : 0 ≤ -k := by omega
-    have hm := Int.mul_nonneg (show 0 ≤ j by omega) hneg
-    grind
+    by_cases hn : 1 ≤ k
+    · exact hn
+    · have hneg : 0 ≤ -k := by omega
+      have hm := Int.mul_nonneg (show 0 ≤ j by omega) hneg
+      grind
   have hm := Int.mul_nonneg (show 0 ≤ j by omega)
     (show 0 ≤ k-1 by omega)
   grind
@@ -137,6 +138,33 @@ theorem effective_cover_cross_multiplication (X N S E : Int)
     (h : 81*S*S < X*(81*N-280*E)) :
     280*E*X < 81*(N*X-S*S) := by grind
 
+def unitDenominator (b ell : Int) : Int :=
+  2*b*(b+1)*ell*ell-(5*b+3)*ell+2
+
+theorem unit_ray_three_identity (t : Int) :
+    unitDenominator 3 (t+2)-16*(t+3) =
+      bipoly [[14,62,24]] 0 t := by
+  simp only [unitDenominator, bipoly, poly]
+  grind
+
+theorem unit_ray_three_positive (t : Int) (ht : 0 ≤ t) :
+    16*(t+3) < unitDenominator 3 (t+2) := by
+  have h := bipoly_constant_lower 14 [62,24] [] 0 t (by omega) ht
+  have he := unit_ray_three_identity t
+  omega
+
+theorem unit_ray_large_identity (t v : Int) :
+    unitDenominator (v+4) (t+2)-32*(t+3) =
+      bipoly [[20,62,8], [105,67,8], [40,18,2]] t v := by
+  simp only [unitDenominator, bipoly, poly]
+  grind
+
+theorem unit_ray_large_positive (t v : Int) (ht : 0 ≤ t) (hv : 0 ≤ v) :
+    32*(t+3) < unitDenominator (v+4) (t+2) := by
+  have h := bipoly_constant_lower 20 [62,8] [[105,67,8],[40,18,2]] t v ht hv
+  have he := unit_ray_large_identity t v
+  omega
+
 #print axioms poly_nonnegative
 #print axioms bipoly_nonnegative
 #print axioms bipoly_constant_lower
@@ -153,5 +181,9 @@ theorem effective_cover_cross_multiplication (X N S E : Int)
 #print axioms inherited_prefix
 #print axioms exceptional_profile_missed
 #print axioms effective_cover_cross_multiplication
+#print axioms unit_ray_three_identity
+#print axioms unit_ray_three_positive
+#print axioms unit_ray_large_identity
+#print axioms unit_ray_large_positive
 
 end ConeStructuralRefinements63
