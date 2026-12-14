@@ -104,4 +104,21 @@ theorem F07_gap_ge10 (c delta : Nat)
     delta >= 10 := by omega
 
 
+/-- Any path with interior outside C between two C vertices can be
+    combined with either C-arc. Longest-cycle maximality bounds both
+    resulting cycles, so the external path is at most half the circumference. -/
+theorem external_path_half (c arc1 arc2 ell : Nat)
+    (hc : c = arc1 + arc2)
+    (h1 : ell + arc1 <= c) (h2 : ell + arc2 <= c) :
+    2*ell <= c := by omega
+
+/-- If c<=32 and a tail already has at least 13 edges, every further
+    internally-C-avoiding exit path from its endpoint to another C vertex
+    has at most three edges. -/
+theorem tail_exit_at_most_three (c alpha exit : Nat)
+    (hpath : 2*(alpha+exit) <= c)
+    (hc : c <= 32) (ha : 13 <= alpha) :
+    exit <= 3 := by omega
+
+
 end FinalOrbitTwoArcBound
