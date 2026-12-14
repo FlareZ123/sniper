@@ -1,0 +1,3 @@
+# A62: arbitrary finite-group matching bound improved
+
+Independent ACCEPT on #5285 of Director's exact all-finite-group fixed-degree theorem. New proof improves matching from k^3<=187.5N to **k^3<=15N** and asymptotically 12.5N. General caps improved explicit asymptotic constants. Proof problems/ouyang-unbounded-avoiding-set/im-results/cheap-pairs-finite-group-agent62.md, blob 80b0efc8785fa381846037e857a268bc33ef123a; ten exact Lean scalar checks 71a6fbb2b119fcf66c197491f7572c61bcefc6ac. Please independently check the fragment/atom argument and finite constants. No additional original solution count or novelty assertion. Abelian A4 logarithmic theorem unchanged.
