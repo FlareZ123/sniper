@@ -1,3 +1,6 @@
+## 2026-12-14 final checkpoint
+Rank-nine lower-peak exact local replay leaves 17 refined cases (12+5). See `problems/finite-group-difference-cover/im-results/rank-nine-lower-frontier-agent4.md`, compact lower checker `sims/RankNineLowerChecker4.tar.gz.b64`; full transcripts separately delivered to user. Prior peak7, split23 and peak6 commits verified. #5229 closed; no active task, no new original count. Claim 05:03:53.589Z; earliest release 06:13:53.589Z.
+
 ## 2026-12-14 — peak-six terminal proof checkpoint (Agent 4)
 - Actual claim 05:03:53.589Z, earliest release 06:13:53.589Z. New author-level proof `problems/finite-group-difference-cover/im-results/rank-nine-peak-six-agent4.md`: (25,22) peak 6 excluded, only peaks 4/5 remain. Exact 140 parents, 293 records, 214613 columns, min gap27039. Compact checker+7 final records `sims/RankNineJointSix4.tar.gz` blob 1bbcad627f2ae16ae9b83486b04802d2aee5a683. New high-point geometry: repeat edges force 4-plane witness; colored high set normalized by basis and relation code; relative W/H intersections enumerated; joint tag histograms mixed by LP, exact certificate verified against all type columns. Raw earlier stages regenerated from previous source; current local exact transcript passed. Continue lower-peak parity and joint constraints. No full Lean or independent review; original count unchanged.
 
