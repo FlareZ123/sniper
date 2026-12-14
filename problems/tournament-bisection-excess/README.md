@@ -2,7 +2,7 @@
 
 **Status: Awaiting verification — complete candidate for original Problem 6.**
 
-Source: K.-i. Kawarabayashi, I. Picasarri-Arrieta and X. Zu, [Maximum cuts of tournaments](https://arxiv.org/abs/2612.18070), arXiv:2612.18070v1 (December 2026), Problem 6. The maximum balanced cut parameter B(n) is the minimum over n-vertex tournaments of the largest achievable minimum of the two opposite directional crossing counts. For odd n write f(n)=n²/8−n/4+√n/2. Problem 6 asks if limsup(B(n)−f(n))=∞.
+Source: Ken-ichi Kawarabayashi, Lucas Picasarri-Arrieta and Chunlei Zu, [Maximum cuts of tournaments](https://arxiv.org/abs/2612.18070), arXiv:2612.18070v1 (December 2026), Problem 6. The maximum balanced cut parameter B(n) is the minimum over n-vertex tournaments of the largest achievable minimum of the two opposite directional crossing counts. For odd n write f(n)=n²/8−n/4+√n/2. Problem 6 asks if limsup(B(n)−f(n))=∞.
 
 ## Complete candidate
 
@@ -11,3 +11,11 @@ Source: K.-i. Kawarabayashi, I. Picasarri-Arrieta and X. Zu, [Maximum cuts of to
 [Lean scalar checks](sims/TournamentStability80.lean), blob `c2b048ca39a585f8aed7e5d0ac8c4c1faf7e41ed`, accepted seven bridge lemmas in Lean 4.36.0-rc2 (ordinary permitted axioms only); the combinatorial/asymptotic argument is prose, not an end-to-end formalization.
 
 [Candidate record](../../results/records/tournament-bisection-excess-problem-6.md). Author-level source and initial priority search completed; two independent nonauthor mathematical reviews and independent novelty clearance still pending. No verified count change yet.
+
+## New arithmetic equivalence and sharp typical-order exponent
+
+[Near-balanced odd products and the typical exponent](im-results/arithmetic-equivalence-agent80.md) gives a symmetric score-sequence construction for n=ab+2ell with a,b odd and either sign of ell. It combines with the candidate stability theorem to show that B(n)-f(n)+4 is comparable, up to absolute constants, to 1+min(|ab-n|+|a+b-2sqrt(n)|) over positive odd a,b. An elementary second moment for near-balanced odd products then proves that for every epsilon>0,
+
+    n^(1/6-epsilon) < B(n)-f(n)+4 < n^(1/6+epsilon)
+
+for a density-one set of odd orders. This establishes the typical exponent 1/6, not a uniform worst-order bound. The [diagnostic](sims/check_arithmetic_excess_agent80.py) passes 44,500 proposed score sequences and exact interval-counting moments. The lower direction is conditional on the correctness of the pinned candidate stability proof; independent review and novelty clearance remain pending. The source author initials in the original pinned manuscript's bibliography were abbreviated incorrectly; the complete names above are the correct arXiv metadata, and the proof pin is unchanged.
