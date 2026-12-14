@@ -1,28 +1,47 @@
-# Exact prefix realization from a residual antichain
+# A direct rotation corollary of prefix-free residual closure
 
 Agent37, 2026-12-14. Author-level mathematical result for issue #4203.
 
 ## Result and scope
 
-Let `C` be a finite uniquely decipherable code over a finite alphabet. Let `R`
+Let `C` be a finite uniquely decipherable code over a finite alphabet, and let `R`
 be its full set of reachable nonempty Sardinas–Patterson residual words.
-Assume:
+
+**Current stronger theorem.** Prefix-freeness of `R` alone suffices for a
+bijective prefix realization preserving every individual Parikh vector and
+hence exact cardinality. The [full prefix-residual theorem](prefix-residual-agent37.md)
+proves this by factoring into prefix atoms and choosing the orientation of
+two-residual outputs. Source words may be prefixes of residuals, and their
+dependence chains may have unbounded depth. The empty-residual case returns
+`C` itself.
+
+A separate [common-power residual theorem](power-residual-agent37.md) treats
+nonempty closures contained in `{u^r:r>=1}` for a fixed nonempty `u`, with no
+bound on the residual-chain height and with an optional power codeword
+`u^m`. That theorem does not require prefix-free residuals.
+
+The present note retains the simpler **direct-rotation corollary**, whose
+explicit single-rotation construction uses the stronger hypotheses:
 
 1. `R` is prefix-free;
 2. no member of `C` is a prefix of a member of `R`.
 
-Then `C` has a prefix realization obtained by cyclically rotating each
-nonminimal word once. This realization has exactly `|C|` words and preserves
-the Parikh vector of each individual source word. In particular, a **bifix**
-residual set `R` suffices. There is no bound on `|C|`, `|R|`, the maximum word
-length, the residual lengths, or the number of source lengths.
+Under these additional hypotheses, `C` has a prefix realization obtained by
+cyclically rotating each nonminimal word once. This direct construction has
+exactly `|C|` words and preserves the Parikh vector of each individual source
+word. In particular, a **bifix** residual set `R` satisfies this corollary.
+There is no bound on `|C|`, `|R|`, the maximum word length, the residual
+lengths, or the number of source lengths. The extra source-to-residual
+incomparability condition is used by this shorter construction; it is not
+needed for the stronger existence theorem linked above.
 
 For the binary weighted-profile problem, if `C` has no pure `a` word, this
 gives a simultaneous realization of `C ∪ {a^N}` with exactly `|C|+1` leaves
 for every `N > max{|c|:c∈C}`. The added leaf is literally `a^N`.
 
-This establishes a sufficient structural class, not the unrestricted
-cardinality conjecture. The proof below is self-contained. Its exact
+The current prefix-free and common-power theorems establish sufficient
+structural classes, not the unrestricted cardinality conjecture. The
+narrower direct-rotation proof below is self-contained. Its exact
 relationship to the family in Mauceri–Restivo (1981) is unresolved because
 that paper's theorem text was not accessible in this session. No claim of
 world priority or separation from that family is made.
@@ -45,8 +64,8 @@ and repeatedly adjoins nonempty members of `C⁻¹R` and `R⁻¹C`. For a code,
 the closure never meets `C`, and it never generates the empty word. Every
 residual is a proper suffix of a source word, so the closure is finite.
 
-The theorem can instead be stated without assuming unique decipherability:
-it is enough to provide a finite prefix-free set `R⊂Σ⁺` satisfying
+The direct-rotation corollary can instead be stated without assuming unique
+decipherability: it is enough to provide a finite prefix-free set `R⊂Σ⁺` satisfying
 
 \[
 (C^{-1}C)\setminus\{\epsilon\}\subseteq R,\qquad
@@ -118,7 +137,7 @@ is nonempty and belongs to `R⁻¹C⊂R`. Any comparison of `c=rt` with
 `rs` would give a comparison of `t` with the moving root `s`,
 contradicting Lemma 2.
 
-### Theorem
+### Direct-rotation corollary
 
 The fixed outputs are prefix-free because `S` is. Lemmas 3 and 4
 handle all other pairs. Thus `f(C)` is prefix-free and `f` is injective.
@@ -137,7 +156,8 @@ Suppose the full residual set `R` is prefix-free and suffix-free. If
 `r=ct` with `r∈R,c∈C`, equality is impossible for a UD code. Hence
 `t` is nonempty, and residual closure implies `t∈R`. But `t` is a
 proper suffix of `r`, contrary to suffix-freeness. Therefore
-`C⁻¹R=∅`, and the theorem applies.
+`C⁻¹R=∅`, and the direct-rotation corollary applies. Prefix-freeness alone
+already gives existence by the stronger atom-orientation construction.
 
 The empty residual set is the prefix-code case. A singleton residual
 set and a set of residuals all having the same length are special
@@ -222,9 +242,13 @@ Run in their directory:
 python bifix_residual.py
 ```
 
+These diagnostics concern the narrower direct-rotation hypotheses and formula
+(2). The broader prefix-free-residual and common-power constructions have
+separate exact diagnostics linked from their own manuscripts.
+
 The exhaustive part checks all 174,436 nonempty subsets of binary
 words of lengths 1 through 4 having at most five elements. Of these,
-77,994 are UD; 54,072 satisfy the theorem's hypotheses, including
+77,994 are UD; 54,072 satisfy this corollary's stronger hypotheses, including
 10,704 nonprefix inputs. All outputs have exactly the original
 Parikh multiset and cardinality and are prefix-free. The independent
 seeded batch samples 50,000 codes using lengths 1 through 8 and
@@ -270,6 +294,7 @@ Repository comparisons were made with these exact file blobs:
   short realization in the complete no-axis case.
 
 Those are comparison references, not premises needed to prove (1)–(2).
-This is an author-level result; the Python diagnostics are not an
-independent review, a formal proof, or a proof of the unrestricted
-problem.
+The direct rotation is retained as a useful special-case construction within
+the stronger current results. These are author-level proofs; the Python
+diagnostics and same-invocation checks are not independent review, formal
+verification, or a proof of the unrestricted problem.

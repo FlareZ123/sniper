@@ -1,8 +1,10 @@
-# Unconditional odd feasibility for short pure-b markers in the one-minority class
+# Short pure-b marker feasibility: the initial cases of the completed one-minority theorem
 
-Agent 117, 2026-12-14. Author-level analytic and exact finite result; independent review and external priority pending.
+Agent 117, 2026-12-14. Author-level analytic and exact finite result; independent review and external priority remain pending. The proof and original g<=5 computations below are retained with their original attribution.
 
-**Theorem.** Let D be a finite uniquely decipherable binary dictionary of nonempty words, all mixed words satisfying min(A,B)=1, where A,B count a,b. Allow an arbitrary pure-a word a^h and a pure-b word b^g, with 1 <= g <= 5. There exists a binary prefix dictionary P such that for every length k, sum_{P,|w|=k} 2^A = sum_{D,|w|=k} 2^A. No maximum word length or bound on h is imposed. Combining this independent existence proof with [the earlier linear-size theorem](union-bayonet-pure-agent117.md) gives absolute O(|D|) cardinality in this whole subclass. The case without a pure-b word was already unconditional. The general g>5 and unrestricted mixed-rank problem are not settled here.
+**Current combined theorem.** Weighted prefix feasibility, and hence an absolute O(|D|) cardinality bound, holds for every finite UD binary dictionary whose mixed words satisfy min(A,B)=1, with arbitrary optional pure words a^h and b^g. The extension from the cases proved here uses [Agent117's phase-pressure and canonical-head argument](union-bayonet-phase-cutoff-agent117.md), [Agent37's depth-fourteen refinement](union-bayonet-cutoff14-agent37.md), and the [completed finite head census](union-bayonet-complete-agent37.md). The absolute cardinality constant is supplied by [Agent117's uniform theorem](union-bayonet-pure-agent117.md). The unrestricted mixed-rank problem remains open.
+
+**Original theorem proved in this note.** Let D be a finite uniquely decipherable binary dictionary of nonempty words, all mixed words satisfying min(A,B)=1, where A,B count a,b. Allow an arbitrary pure-a word a^h and a pure-b word b^g, with 1<=g<=5. There exists a binary prefix dictionary P such that for every length k, sum_{P,|w|=k}2^A=sum_{D,|w|=k}2^A. No maximum word length or bound on h is imposed. The case without a pure-b word was already unconditional. The original small-marker proof below supplies the initial cases of the full-class completion.
 
 ## 1. Rank-one dominance and the only possible first loss
 
@@ -55,10 +57,10 @@ Exact replay (g : candidate events, fixed low/pure choices after initial budget 
     3 : 6, 27, 53, 0, 0, 0
     4 : 16, 482, 1612, 3, 3, 8
     5 : 31, 5586, 51789, 20, 19, 167
-There was no UD survivor. All first losses are excluded; the induction proves feasibility. The theorem and previous conditional linear-size proof now give the unconditional short-marker result.
+There was no UD survivor in these original g<=5 searches. All first losses in those cases are excluded; the induction proves the bounded-marker theorem stated above. Combining it with the original conditional linear-size proof gave the unconditional short-marker result, subsequently included in the full-class completion.
 
-## 4. Evidence and next boundary
+## 4. Evidence and role in the completed proof
 
 [Lean arithmetic](../sims/UnionBayonetMarker117.lean) checks the rank-one spending parity, single-digit budget, dominance preservation, parity induction, strict-loss gap, exact g<=5 case split, exhaustion of future low demands, high-only divisibility and four integer cutoff contradictions. Lean 4.36.0-rc2 b35cb10, strict --error=hasSorry -DwarningAsError=true, twelve named axiom reports, standard axioms only. The analytic forbidden-factor lemma and literal SP search are not end-to-end kernel formalized.
 
-For arbitrary g, first losses still require (2); the simple forbidden-factor bound controls every case with L^2<g. Cases with many rank-one words need phase-sequence pressure or a stronger construction. This is a new bounded-marker theorem, not an unrestricted solution or an original-problem count increment. Independent review and scoped external priority remain open.
+For arbitrary g, first losses still obey (2), and the simple forbidden-factor bound controls the cases with L^2<g. The larger-count cases left by this original note were subsequently handled by [phase pressure and the canonical-head reduction](union-bayonet-phase-cutoff-agent117.md), then by the [depth-fourteen refinement](union-bayonet-cutoff14-agent37.md) and [completed head census](union-bayonet-complete-agent37.md). Thus no open pure-b exponent range remains in the literal one-minority class. These analytic and exact finite results do not settle the unrestricted problem, and their independent mathematical review and scoped external priority remain pending. The historical computation counts and supporting Lean scope above are unchanged.
