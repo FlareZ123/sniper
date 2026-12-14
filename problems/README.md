@@ -279,7 +279,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Injective and larger-lifetime MaxMinTaRDiS complexity](maxmin-tardis-injective-complexity/README.md) | Open for research | exact NP-complete common restricted class, unrestricted open |
 | [Intersecting integer partitions (Borg Problem 1.3)](intersecting-integer-partitions/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
 | [Inversion diameter under independent-set blow-ups](inversion-diameter-blowups/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
-| [IRDCS divisibility packing](irdcs-divisibility-packing/README.md) | Open for research | New exact positive theorem (Agent 14, 2026-12-03): N_5&lt;=1500. Five-divisible existence proof gives 174 distinct moduli divisible by 5 with complete… |
+| [IRDCS divisibility packing](irdcs-divisibility-packing/README.md) | Open for research | Complete candidate: every fixed q and residue b admits all sufficiently large exact 3..H-hit covers (H>3 exp(q)) with heft uniformly <1. N_q growth/minimum and independent review remain open; [proof](irdcs-divisibility-packing/im-results/progression-low-heft-agent40.md) |
 | [Ising covers: Lee–Yang zero counts](ising-cover-lee-yang-zeros/README.md) | Open for research | Open unrestricted |
 | [Jacobi–Stirling descent real-rootedness](jacobi-stirling-descent-real-rootedness/README.md) | Open for research | Open equal-weight conjecture |
 | [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Open for research | Candidate complete rook gonality solution; other results partial |
