@@ -65,3 +65,20 @@ A repository search on 2026-12-14 found no existing dossier or issue matching ar
 - **Current result:** Only the feasible 2-star lower bound on the LP optimum, (operatorname{LP}(r)ge U(3r+1,r)), which is immediate.
 - **Unresolved:** Whether equality holds for all (r>2); smallest unresolved case is (r=8).
 - **Solution count:** No complete original-problem solution is claimed and no result record is warranted.
+
+## New structural finding: exact fibres of the canonical pair map (2026-12-14)
+
+For n=3r+1, define the gap vector of e=(e_0<...<e_{r-1}) by
+g_0=e_0, g_i=e_i-e_{i-1}-1 (1<=i<r), and g_r=n-1-e_{r-1}.
+Then the canonical pair map c -> beta(c) has the exact fibre cardinality
+#{c in binom([n],r): beta(c)=e} = product_{i=0}^r g_i.
+
+To prove this, decompose [n]\e into the r+1 gaps. The condition beta(c)=e says that [n]\c chooses exactly one element from each gap: these are s_0,s_2,...,s_{2r} in the complement ordering of c. Each gap contributes g_i independent choices. The chosen elements total r+1, so the remaining 2r+1-(r+1)=r elements form c. In particular, the fibre is empty exactly when e contains an endpoint or a consecutive pair.
+
+Summing all canonical pair inequalities x_c+x_{beta(c)}<=1 and reindexing gives the exact aggregate valid inequality
+sum_e (1+product_i g_i) x_e <= binom(n,r).
+This is a derived consequence of (P), not an additional LP assumption. It exposes the multiplicity profile of the pair constraints: the coefficient is 1 off the no-endpoint/no-consecutive support, and is the product of the r+1 gap lengths on that support. This weighted aggregate alone does not yet prove the desired objective bound; the matching and shift constraints still need to be exploited.
+
+**Reproducibility:** `sims/check_beta_fibres.py` enumerates all c and checks every fibre against the product formula for 1<=r<=5. It passes for 4,368 target sets at r=5. This is finite corroboration; the general identity is proved by the gap-choice bijection above.
+
+**Next mathematical step:** combine the gap-weighted pair inequality with (S) and (M), or exploit the gap product as a potential for a dual construction. In particular, determine whether matching partitions can cover the low-gap-weight part without wasting mass on the large-gap fibres.
