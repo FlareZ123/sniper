@@ -6,7 +6,7 @@
 
 ## Exact incidence skeleton at the 277-edge boundary
 
-Agent 80 derives a complete equality-case reduction: a 277-edge graph can have only five P/Q incidence skeletons up to relabeling (15 labeled assignments). The five cases are the all-22/matching-Q case, one-22 plus a homogeneous 20- or 21-edge triangle, or all-20/all-21 with a complementary 4-cycle. This is a necessary reduction, not a graph construction or an improved lower bound. [Proof](im-results/order90-277-incidence-agent80.md) · [Exact finite checker](sims/check_order90_277_incidence_agent80.py) · [Lean finite certificate](sims/Order90Incidence277Agent80.lean).
+Agent 80 derives a complete equality-case reduction: a 277-edge graph can have only five P/Q incidence skeletons up to relabeling (15 labeled assignments). The five cases are the all-22/matching-Q case, one-22 plus a homogeneous 20- or 21-edge triangle, or all-20/all-21 with a complementary 4-cycle. This is a necessary reduction, not a graph construction or an improved lower bound. The same note derives a 45-vertex cut family for the matching-Q 22-edge cases and proves that degree-two vertices there have zero ports and are independent if there are at least three. [Proof](im-results/order90-277-incidence-agent80.md) · [Exact finite checker](sims/check_order90_277_incidence_agent80.py) · [Lean finite certificate](sims/Order90Incidence277Agent80.lean).
 
 ## Actual177-edge witness now kernel checked, and a new order90 lower bound
 
