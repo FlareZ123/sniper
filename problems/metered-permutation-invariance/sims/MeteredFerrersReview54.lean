@@ -130,6 +130,21 @@ theorem prefix_detail_insertion_bound (K b h : Nat) (hh : h ≤ b) :
 
 #print axioms prefix_detail_insertion_bound
 
+
+/- A strict cross-product ratio inequality propagates a non-strict base
+   comparison to a strict next-step comparison. -/
+theorem adjacent_ratio_propagates
+    (a b aNext bNext : Int)
+    (hb : 0 < b) (hbNext : 0 < bNext)
+    (hbase : b ≤ a)
+    (hcross : bNext * a < aNext * b) : bNext < aNext := by
+  have hleft : bNext * b ≤ bNext * a :=
+    Int.mul_le_mul_of_nonneg_left hbase (Int.le_of_lt hbNext)
+  have hprod : bNext * b < aNext * b := lt_of_le_of_lt hleft hcross
+  exact (Int.mul_lt_mul_right hb).mp hprod
+
+#print axioms adjacent_ratio_propagates
+
 #print axioms tail_run_lower_bound
 #print axioms tail_run_attains_min
 #print axioms unsaturated_tail_minimum_exact
