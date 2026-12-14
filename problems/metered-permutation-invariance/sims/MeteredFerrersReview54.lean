@@ -145,6 +145,18 @@ theorem adjacent_ratio_propagates
 
 #print axioms adjacent_ratio_propagates
 
+
+/- If there are no visible holes, a saturated hidden tail would force
+   the queue to occupy all n sites, impossible while p≤t<n. -/
+theorem saturated_tail_no_visible_holes_impossible
+    (n t L G p b h : Nat)
+    (hn : n = L + G) (hp : p = b + h)
+    (hb : b = L) (hh : h = G)
+    (hpt : p ≤ t) (htn : t < n) : False := by
+  omega
+
+#print axioms saturated_tail_no_visible_holes_impossible
+
 #print axioms tail_run_lower_bound
 #print axioms tail_run_attains_min
 #print axioms unsaturated_tail_minimum_exact
