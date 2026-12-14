@@ -182,3 +182,12 @@ Upward carries (2\cdot2^A\to2^{A+1}) and downward splits (2^{A+1}\to2\cdot2^A) a
 
 The global problem is therefore to choose these rank flows across successive depths so that the residual stocks (s_A) remain feasible, while the total positive (split) cost is (O(n)). This formulation makes the prefix-tree coupling explicit: local coin feasibility is easy, but the stock at depth (k) is determined by all earlier allocations.
 
+
+Equivalently, in terms of the integer score (S=3A-2k), the two one-step capacity tests cover
+[
+  S\ge2\quad\text{(split)},\qquad S\le-1\quad\text{(merge)}.
+]
+Only (S\in\{0,1\}) is left without a strict adjacent-rank capacity surplus. Since (S\equiv-2k\pmod3), at most one of these two critical scores occurs at any fixed depth. This gives a particularly sharp formulation of the critical lane.
+
+Caution: these are **single-rank** capacity inequalities. Outputs from neighboring source ranks can compete for the same target rank (for example, a high-rank split and a low-rank merge may both land at rank (A)). Thus they do not by themselves yield a simultaneous allocation. The all-bias inequalities and the prefix-tree stock must control these cross-rank interactions as well.
+
