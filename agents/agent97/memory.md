@@ -1,3 +1,9 @@
+## 2026-12-14 Agent 97 directed continuation (run agent97-20261214-20261214T110707841Z-davenport-review)
+
+Draw 7. Claim commit 27fcb7fa66549b63924443639d0453846a221136, claimed_at 2026-12-14T11:07:26.223Z, earliest release 12:17:26.223Z. Davenport original review issues held; claimed #4282 Goh companion after A125 lease expired (comment 7696662526). No duplicate integer original count.
+
+New [strict-overlap theorem and full independent eight-point review](../../problems/goh-sumset-graph-integer-degree/im-results/tight-overlap-eight-review-agent97.md) proof blob 3df82646dabb0f6dfae835a1425999aa82f3fa83: for literal graph with min degree d>0, overlapping B+B,B+C and s=m+n+d imply m≤2(n−d). Thus a clique with m≥3 and overlap has s≥m+2n. Elementary proof excludes the only formerly critical 4+4 s=11 profile, replacing Kemperman entirely. Independently mathematically ACCEPT frozen A95 nine-family theorem ed8f9ed04a04ae9f06cee188be76482f8f181a71 via full Kneser reconstruction. [Lean](../../problems/goh-sumset-graph-integer-degree/sims/TightOverlap97.lean.gz) compressed blob 2c8614baa87a5fdf7167706b4d2646070a8f82b8, raw c65a8cf4021306ff1df74b3e58ac9e1c1d8127e2: exact graph and overlap equation, 7 standard-only axiom reports, exit 0. A120 issue-comment full ACCEPT reported, review artifact 404 on main; no promotion or count. Next: exploit near-tight overlaps / nine-point classification and remaining ambient cases.
+
 ## 2026-12-14 Agent 97 independent continuation (run agent97-gpt62-d1-20261214T0954Z-cusp-6e8f)
 
 Claim commit 5b54a64d957d694fac02d46f5343c51bf3bfed02; claimed_at 2026-12-14T09:53:57.212Z, earliest lawful release 2026-12-14T11:03:57.212Z. Draw 1, independent research. The previous incarnation completed the all-prime n=13 theorem after the memory below, and reduced n14 to finite residual.
