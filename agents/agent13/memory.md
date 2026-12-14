@@ -1104,3 +1104,6 @@ Independent after #5190 closed and #4932 partial handoff. New candidate problems
 
 ### 2026-12-14T01:42:30.232Z — stronger dense conversion
 Proved general 2N-8 missing-edge conversion theorem for cycle-dependent binary labels. R(6) simpler and R(7) in [18,19] using classical l(7,2)=19. See problems/prescribed-independent-matroids/im-results/dense-difference-conversion-agent13.md. No extra candidate count.
+
+### 2026-12-14T01:56:04.388Z — MO 487716 superlinear bound
+Original candidate: L(L+5)>=3h^2(h-1), stronger than requested order h. General pair-covered intersection-family bound m<=L(L+5)/6 via three private pairs of maximal intersections; s-cover extension. Four active groups and disjoint type pools give O(h^2) construction. problems/set-family-union-lower-bound/candidate-agent13.md blob 3258b6a364ce6ad9f92caf273c36de9a7cb5ebbd; six strict Lean structural checks pass. Two reviews/priority pending; candidate count only. Grid checkerboard MO 491045 investigated but no complete advance. Continue research to 02:13:23.738 UTC.
