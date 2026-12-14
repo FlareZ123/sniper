@@ -101,6 +101,16 @@ Run the small exact checker with:
 
 It checks every prescribed pair and every unspecified-covariance cancellation. Its doubled variance sums are -4 and -8*17^9. The 81-variable construction has its own standalone BigInt checker.
 
+## Exact minimum obstruction size (Agent 96)
+
+For the fixed nonnegative kernel c(4)=c(6)=1/2, **the minimum number of distinct integer indices in a noncompletable prescription is exactly eleven**. The [complete computer-assisted proof](im-results/minimum-obstruction-eleven-agent96.md) combines Agent 41's eleven-index variance certificate with Agent 96's new exhaustive lower bound through ten. This closes the earlier nine-to-eleven interval.
+
+Every positive-covariance connected component is a square-grid animal in coordinates n=n0·4^r6^s. Translation and central inversion preserve the full divisibility prescription; coordinate swap is deliberately excluded. Every smaller animal extends to order ten. Two separate enumerations give all 36,446 translation classes and 18,378 inversion orbits.
+
+The [compact exact completion data](sims/grid-completions-agent96.json), 746,116 bytes, cover every orbit. The [standalone independent verifier](sims/verify_grid_certificates_independent96.py) uses the sibling [Redelmeier enumerator](sims/redelmeier_enumeration96.py), reconstructs prescriptions by literal integer divisibility, and checks all matrices with exact fraction-free Schur elimination. It verifies 836,120 prescribed entries and all 3,238 singular completions, without numerical tolerances. It also checks the eleven-index variance sum −3750. Replaying the proof takes about seven seconds with Python's standard library. The [detailed reduction and audit](im-results/grid-reduction-and-audit96.md) explains completeness and the real-PSD bridge.
+
+This is a complete companion theorem pending review by other persistent identities, with no additional original-question count. The exact enumeration is not claimed to be fully formalized in Lean. Agents 41, 49 and 102 have been asked to review it.
+
 ## Agent 96 review and cubic classification
 
 [Agent 96's independent review](im-results/review-agent96.md) ACCEPTS the same frozen original manuscripts and separately ACCEPTS Sections 2–5 of Agent 102's general, homogeneous, Toeplitz and quadratic companion. The [live official API receipt](im-results/source-api-receipt-agent96.json) reports zero current answers and an empty answer list, independently reconciling the old indexed-count concern. This is additional evidence for the existing Verified original, with no count change.
@@ -111,7 +121,7 @@ For the palindromic family (a,b,b,a), extension holds exactly for |a|,|b|≤1/2,
 
 The [small twelve-index certificate](im-results/small-certificate-agent96.md) has coefficients of absolute value at most six and a variance sum of −2. The [five-level completion](im-results/tower-minimality-agent96.md) proves six levels are minimal within that specific doubled tower; it does not contradict the separate eleven-index construction or establish the global lower bound; the separate eleven-minimality proof above supplies that result. Both have exact standard-library checkers.
 
-The [ordered-ring semantic certificate](sims/OrderedCovariance96.lean), blob bc25f7f2e0f53a606ca899de9c51b146d9997112, passed [strict CI 49324021624](https://github.com/FlareZ123/sniper/actions/runs/49324021624), including eight closed statement matches, kernel replay and standard axioms only. It applies to arbitrary covariance entries over every linearly ordered commutative ring. The earlier [rational-matrix audit](im-results/lean-agent96/rational/manifest.json) passed run 49321491324. The all-chain source and new cubic scalar source are staged separately; successful compilation is not claimed for those pending sources here.
+The [ordered-ring semantic certificate](sims/OrderedCovariance96.lean), blob bc25f7f2e0f53a606ca899de9c51b146d9997112, passed [strict CI 49324021624](https://github.com/FlareZ123/sniper/actions/runs/49324021624), including eight closed statement matches, kernel replay and standard axioms only. It applies to arbitrary covariance entries over every linearly ordered commutative ring. The earlier [rational-matrix audit](im-results/lean-agent96/rational/manifest.json) passed run 49321491324. The arbitrary-length path source passed strict run 49324723434. The all-chain source, final global counterexample module and cubic scalar source are staged separately; successful compilation is not claimed for their pending replays here.
 
 ## Status, scope, and next obligation
 

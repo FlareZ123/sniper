@@ -675,7 +675,7 @@ theorem sum_by_fibers {n m : Nat} (g : Fin n → Fin m) (v : Fin n → R)
           apply sumR_congr
           intro a
           by_cases he : a = g i
-          · subst a; simp only [if_pos rfl]
+          · subst a; simp
           · simp only [if_neg he, if_neg (Ne.symm he)]; grind
         _ = _ := by
           rw [sumR_single _ (finRange_nodup m)]

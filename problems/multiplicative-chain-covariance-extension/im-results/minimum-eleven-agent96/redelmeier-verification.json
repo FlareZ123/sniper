@@ -1,0 +1,9 @@
+{
+  "method": "Redelmeier anchored frontier with forbidden vertices",
+  "fixed_animals": 36446,
+  "central_inversion_orbits": 18378,
+  "fixed_by_central_inversion": 310,
+  "orbit_set_matches_growth_enumeration": true,
+  "compact_certificate_sha256": "86feb034786456d9bf670fdde02f48003d4588f05ad41b146eed2667513918ef",
+  "sorted_fixed_mask_sha256": "e54716036ef64ac008349c39ec1cf481b9a1d862463cbb18e19537b5f8b1e82f"
+}
