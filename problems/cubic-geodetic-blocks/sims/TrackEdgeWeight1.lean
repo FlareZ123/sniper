@@ -119,4 +119,15 @@ theorem r9k24_sorted_profile_types
     (a = 8 ∧ b = 8 ∧ c = 8) := by
   omega
 
+/-- The typed endpoint counts force exactly four B-C central edges,
+    with the remaining central-edge counts in a one-parameter family. -/
+theorem r9k24_central_edge_counts
+    (x4 x10 x6 x8 : Nat)
+    (hA : 2*x4 + x10 = 62)
+    (hB : x10 + 2*x6 + x8 = 78)
+    (hC : x8 = 4)
+    (hTotal : x4 + x10 + x6 + x8 = 72) :
+    x8 = 4 ∧ x6 = x4 + 6 ∧ x4 ≤ 31 := by
+  omega
+
 end TrackEdgeWeight1
