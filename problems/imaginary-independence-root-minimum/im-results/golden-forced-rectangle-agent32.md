@@ -50,10 +50,12 @@ The following table supersedes the first narrow theorem. All rows retain the sam
 |7|2|4|984720|16|
 |7|2|5|2024394|8|
 |7|3|1--3|1541824|5|
+|7|3|4|1330696|87|
 |8|2|1--3|663409|28|
+|8|2|4|3438667|54|
 |8|3|1--3|3614074|13|
 
-These new exact cases add 8,828,421 representatives beyond the first q7/f2/w<=3 checkpoint (representative counts are not counts of nonisomorphic graphs; the separate ranges have different structural parameters). The q7 f2 combined total is 3,204,462. The q7 f3 largest size4 and q7 f4 runs are not yet claimed here.
+These exact cases add 13,597,784 representatives beyond the first q7/f2/w<=3 checkpoint (representative counts are not counts of nonisomorphic graphs; the separate ranges have different structural parameters). The q7 f2 combined total is 3,204,462; q7 f3 is also fully closed (2,872,520), since the free total is four. The q8 f2/w<=4 total is 4,102,076. Larger q8 free sizes and q7 f>=4 are not claimed here.
 
 ### Coarsened-column upper theorem
 
@@ -76,6 +78,8 @@ Use [extended C++ source](../sims/forced_hall32_extended.cpp), tested Git blob 5
     ./forced_hall32_extended 7 2 5 5
     ./forced_hall32_extended 7 3 3 1
     ./forced_hall32_extended 8 3 3 1
+    ./forced_hall32_extended 7 3 4 4
+    ./forced_hall32_extended 8 2 4 4
 
 The fourth numerical argument is the minimum largest free SCC size, so the first two runs do not repeat w<=3. Internal strict square types for sizes 1--5: 1,1,4,35,848. Forced rectangle types f=2: 48 (q7), 31 (q8); f=3: 970 (q7), 481 (q8). All type shards in each listed range completed. For q8,f2,w<=3 the initial original checker completed type ranges [0,6) and [15,23), with 128142 and 173540 representatives; the extended checker completed the remaining [6,15) and [23,31), with 196239 and 165488. Replay the former with ./forced_hall32 8 2 3 0 6 and ./forced_hall32 8 2 3 15 23; replay the latter with ./forced_hall32_extended 8 2 3 1 6 15 and ./forced_hall32_extended 8 2 3 1 23 31. The early interruption of the longer original jobs occurred after the indicated complete TYPE records; no partial type is counted.
 
@@ -87,5 +91,9 @@ Exact DONE counter rows (index 0 = OPEN; indexes 1--4 = coarsened partition, 5--
     q8 f3 w<=3: 0 3408552 203742 1780 0 0 0 0 0
     q8 f2 ext [6,15): 0 159238 36021 980 0 0 0 0 0
     q8 f2 ext [23,31): 0 133618 31822 46 2 0 0 0 0
+    q7 f3 w4: 0 892041 375497 48970 6560 7628 0 0 0
+    q8 f2 w4: 0 2039158 1353319 46181 9 0 0 0 0
+
+The two new complete log digests are ca91d6fa79aa325cf8ce5eb173a95e3b4e8a65ca52f30dea25a8a93371e41e1f and 60b313592b86ff85d5ffb16d65d3abdcea67d19033f27cd197b73b6e84d2e433 respectively.
 
 Log SHA256 for the first four complete extended jobs in order: f5f8a6ecc9eb6f2e54be6537b15a3dcbc65a6bba81814830d018eaf5fe61a501, ee28efe708b15845a89d221a386ea068f69697c53ab025138a110e6d7a68886d, bc38d7973c1b85a2459912e1dbacaa81acc89cf19f4bcecb9c1be1093959a3c6, b010303c923200c481bcb6cd99e00ed4af0bf6d5e9e2d404e57a5b6ca2740f1c. Each scalar maximum is bounded by 256 times the maximum absolute individual scalar T term. Even for t<=4,s<=8,k<=12, every T entry is bounded by the checked all-index bound 5,241,092; actual integer normals have absolute entries < 5e7, so all sums and margins fit signed 64-bit. The group scalar and profile summation core is supported by [seven Lean declarations](../sims/ForcedRectangle32.lean), tested blob 67271f56ff6a5f5df69fe3c28bab3877c9915a67, Lean 4.36.0-rc2, warningAsError: all pass with only propext, Quot.sound and/or Classical.choice. Full graph enumeration is not claimed formalized. No unrestricted minimum change or original count, independent review and external priority pending.

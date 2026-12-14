@@ -1,6 +1,6 @@
 # Arc compatibility characterization and new nonindependent-mark exclusions (A32)
 
-**Author-level conditional partial result, issue #5366.** Under the order-23 maximum clique size r=12 and minimum maximum-clique exterior size q in {7,8}, choose the corresponding K,Q. Let h=11-q, D the missing Q--K bipartite graph, and Z the h marks. Suppose Z is triangle-free and nonindependent, and for some Q-saturating matching all rows are free and every free SCC is a singleton. Then for q=8 both possible nonzero edge counts of Z (1,2) are excluded. For q=7 all edge counts 1,2,3 are excluded; the 4-edge C4 profile has 749 unresolved base representatives at this checkpoint. No universal-vertex assumption or upper exterior bound is used. This is a restricted geometric theorem, not an unrestricted order-23 exclusion.
+**Author-level conditional partial result, issue #5366.** Under the order-23 maximum clique size r=12 and minimum maximum-clique exterior size q in {7,8}, choose the corresponding K,Q. Let h=11-q, D the missing Q--K bipartite graph, and Z the h marks. Suppose Z is triangle-free and nonindependent, and for some Q-saturating matching all rows are free and every free SCC is a singleton. Then for q=8 both possible nonzero edge counts of Z (1,2) are excluded. For q=7 all edge counts 1,2,3 are excluded by separate-link supports, and the 4-edge C4 profile is excluded by the coupled adjacent-mark theorem below. Thus every triangle-free mark graph in this singleton/no-forced regime is excluded (the independent case also follows from the earlier A71 theorem). No universal-vertex assumption or upper exterior bound is used. This is a restricted geometric theorem, not an unrestricted order-23 exclusion.
 
 ## Exact general Hall-cut compatibility theorem
 
@@ -25,7 +25,7 @@ For any integer direction L, let M_t be an upper bound on the scalar residue con
 |7|0--2044|16345|0|0|0|749|
 |8|0--16998|114323|0|0|not applicable|not applicable|
 
-Triangle-free graphs on four vertices with four edges are exactly C4 (Mantel equality, or direct degree argument); no assertion is made for those 749 open rows. Graphs with a mark triangle, non-singleton free SCCs, and nonzero forced size are not covered by this finite theorem. The analytic compatibility characterization continues to apply to those cases with their correct cap.
+Triangle-free graphs on four vertices with four edges are exactly C4 (Mantel equality, or direct degree argument); the 749 rows left by separate-link supports are all closed by the next section. Graphs with a mark triangle, non-singleton free SCCs, and nonzero forced size are not covered by this finite theorem. The analytic compatibility characterization continues to apply to those cases with their correct cap.
 
 ## Reproduction
 
@@ -43,4 +43,34 @@ Exact terminal lines:
     DONE 100:2045 count=16201 open 0 0 0 0 749 min=152
     DONE 0:16999 count=114323 open 0 0 0 0 0 min=193
 
-The minimum margins are over successful profile tests only, not over the unresolved C4 rows. Local log SHA256 in the same order: 98ab7cff6b6f40125bf7d72ecb526edc1206c03711dfe984a64540ebca633413, 7041d5a3ba5bca75cecd0da361a1d88352f0af941caa02a7a73aa894dcc21604, 1eb3ef3695d6a0de9225485a306b55468cdc71afd0d97d7b43beef4d44dd0652. The program regenerates every open D row mask, and the later pair-coupling investigation starts only from these rows. No independent review or external priority assessment yet; no unrestricted minimum or original count change.
+The minimum margins are over successful profile tests only, not over the unresolved C4 rows. Local log SHA256 in the same order: 98ab7cff6b6f40125bf7d72ecb526edc1206c03711dfe984a64540ebca633413, 7041d5a3ba5bca75cecd0da361a1d88352f0af941caa02a7a73aa894dcc21604, 1eb3ef3695d6a0de9225485a306b55468cdc71afd0d97d7b43beef4d44dd0652. The program regenerates every open D row mask, and the pair-coupling investigation below starts only from these rows. No independent review or external priority assessment yet; no unrestricted minimum or original count change.
+
+## Complete C4 closure by exact adjacent-mark coupling
+
+For the four-cycle Z every marked vertex belongs to two edges and no clique of three marks exists. Write W1(a) for a single-mark residue and W2(ab) for the edge residue, using the literal common link. Twice the root equation is
+
+    2 b = sum over edges ab [ W1(a) + W1(b) + 2 W2(ab) ].
+
+Thus any integer direction L must satisfy 2 L dot b <= 4 Mpair, where Mpair is the maximum of L dot the bracket over two cap-admissible marks with a cap-admissible common link. This is stronger than separately maximizing the individual and edge links. Relative overlap within each K-column twin class of size n, with individual counts a,b, takes exactly every integer in [max(0,a+b-n), min(a,b)]. The Q-neighborhood intersection is literal. The checker enumerates both links by twin-count representatives and all relative overlap counts; a table computes the exact common-link scalar for each representative and Q subset, with both caps. Allowing different pairs' overlaps independently relaxes the actual C4 and is safe.
+
+Optional weighted service: under matching cap two, each nonstar tight cover has matching number exactly two and must be served by a mark edge. Remove compulsory nonneighbors in that cover and require a remaining vertex cover of size at most two minus their number. Service is invariant under twin-column permutations preserving the cover. With nonnegative weight mu per serviced nonstar cut, the left side gains mu times their number. If there are no universal vertices, isolated D-columns must also have at least one mark defect; adding lambda times each pair's two isolated-column defect counts increases the left side by 2 lambda times their number. Neither enhancement was needed, so the completed exclusion has no no-universal premise.
+
+### Threshold certificate and reproduction
+
+[Original exact paired checker](../sims/hall_pair32.cpp), tested blob a361ab47aba9d7695617cf9cb7b8eefd06429eb7, SHA256 873646f8fa0fa9ed81f5920ee62ba0047e9ee9fc284bbb68d3d4624d18a2b2b7. Sort individual scores decreasing; global and exact-Q-intersection maxima of the edge term bound every pair. The first 180 residuals were excluded by exact maxima, minimum strict margin 36,544,722, all first direction. For the remaining 569 initialize best to floor((goal-1)/4) rather than negative infinity. This is a proposed upper certificate, not a feasible maximizer. Every skipped pair has score <= best; any examined pair above best causes failure. Reaching the end therefore proves strict separation. Generate the threshold source by this exact replacement:
+
+```python
+from pathlib import Path
+s=Path("hall_pair32.cpp").read_text()
+s=s.replace("ll goal=2*dot(L,target)+2*lambda*pc(isolated)+mu*(ll)width2.size(),best=BAD;", "ll goal=2*dot(L,target)+2*lambda*pc(isolated)+mu*(ll)width2.size();\n  // Only test violation of a strict certificate; skipping a pair whose upper bound\n  // is below the target is valid even without a known feasible maximizer.\n  ll best=(goal-1)/4;if((goal-1)%4<0)--best;")
+Path("hall_pair32_threshold.cpp").write_text(s)
+```
+
+Threshold blob 1db35c7e5b41dce6291a2613b5162f99e225db30, SHA256 2604540735048e2941316833458af94e26d93441b2e2dce621f69132aa53baa4. Compile both with g++ -O3 -std=c++17. Obtain poset7-full.log from ./hall_poset32 7 2 100 2045 (the earlier range [0,100) has no OPEN row). Then:
+
+    grep '^OPEN ' poset7-full.log | head -180 > pair7-head.txt
+    grep '^OPEN ' poset7-full.log | tail -n +181 > pair7-tail.txt
+    ./hall_pair32 pair7-head.txt
+    ./hall_pair32_threshold pair7-tail.txt
+
+The original full-input run was interrupted after its complete PROGRESS 180 record, 0 180 0 0 0 0, min=36544722 (log digest ef01a24cce747f9432a0280fff6b394d4b3b0b3d52c45ff8dc7a8ce70d5954cf). The disjoint tail produced DONE counts 0 569 0 0 0 0 min=2 (timed log digest e80961c523e1aa1f947a7979cae803f91fe54668a349a463ef7f6a289d36194d). Every residual was excluded in the first unweighted integer direction. The threshold gap of 2 is certificate slack, not an exact maximization distance. This completes C4 and hence the triangle-free singleton/no-forced geometric branch for q7 and q8. Other forced sizes, SCC sizes and mark triangles remain distinct questions. No unrestricted minimum change or original count, independent mathematical review and scoped priority pending.
