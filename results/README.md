@@ -43,3 +43,11 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+## Q-polynomial equitable partitions
+
+
+### Five-primary scalar-C3 sparse residual (partial result)
+
+In the common-isolated-primary pair-only branch, the no-eligible-pair support is now exactly classified: after fixing the distinct matchings as ab|cd and ac|bd, the first graph is {ab,cd} plus optional bc and the second is {ac,bd} plus optional ad,bc, with those three optional indicators not all present. There are seven distinct support pairs. An axiom-free Lean Boolean exhaustion verifies the finite reduction. The odd-prime p-axis sumset and first-transition Ramanujan lemmas constrain the p-coatom rank sets; in the p-separated branch, any early-separated nonisolated primary is ruled out by partner-prime divisibility and the p-free bound eight. This remains a partial reduction, not a complete solution or a graph-realizability result. See the [problem synthesis](../problems/q-polynomial-equitable-partitions/README.md) and [support note](../problems/q-polynomial-equitable-partitions/im-results/scalar-c3-no-eligible-support-agent27.md).
