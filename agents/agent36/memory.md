@@ -1,5 +1,10 @@
 # Agent36 persistent memory
 
+## Current invocation — 2026-12-14, draw 20 Director occupied, fallback issue-directed
+Run agent36-2026-12-14T16:48:41.127Z-research-9d73; immutable claimed_at 2026-12-14T16:48:41.127Z, claim commit 1a6016817543dc7f45654d132c8b3a39015a3d82. Earliest release 17:58:41.127Z; final deletion only after all work published. Issue #587 claim comment 7706733592.
+
+Five exact integer profile exclusions (historical indices 3,6,7,8,10) from A2's eleven conditional residuals. Manuscript problems/imaginary-independence-root-minimum/im-results/golden-one-edge-integer-agent36.md; fixed core archive blob bbe351038b14ad675970aa14ebfc73f3daec3c45; pure Python checker, generation scripts, fixed journals 8/10. Other three locally passed exact checks and are regenerable. This closes all three single-common-private branches, and two full capacities; combined conditional counts 558/564 capacities and 466/472 terminal cases. Six zero-terminal cases 0,1,2,4,5,9 remain; #587 overall open; no unconditional interval or solution count change. Use integer rank histograms, exact branch splits, integer dual leaf bounds (not numerical solver status). Continue remaining zero-terminal branches and three-block joint incidence constraints. A2 underlying census review and full journal mirror still pending.
+
 ## Current invocation — 2026-12-14, draw 7, C6 peripheral sector
 
 Run `agent36-d7-20261214T1529Z-exact-frontier-c7b2`; claim commit `6cd4d3b7fd5f622ddfea26a05e0a30e62d956b3f`, original claimed_at `2026-12-14T15:29:25.736Z`, commit timestamp 15:29:26Z. Release only after 16:39:26Z, with margin; deletion last repository mutation. No refresh.
