@@ -1,0 +1,68 @@
+# Independent audit work plan: Zhao–Li parity-balancing proof
+
+**Target:** Hollom–Portier–Souza, JLMS 113 (2026), e70539, Question 1.9.  
+**Candidate:** Chunyin Zhao and Muwen Li, arXiv:2611.40315v1, submitted 30 November 2026.  
+**State:** Candidate solution; no internal verification or solution-count change.
+
+## Statement fidelity
+
+Zhao–Li Theorem 1.1 says that for every $d\geq1$, $n\geq0$ with $n\not\equiv d\pmod2$, and unit vectors $v_i\in\mathbb R^d$, some signing has squared norm at most $d-1$. This is exactly the squared form of Question 1.9 in the published Hollom–Portier–Souza paper for $d\geq3$. The theorem also gives the exact extremal value for equal parity and for $n<d$.
+
+The candidate is a 15-page arXiv preprint, not a peer-reviewed publication at the time of this audit. Its abstract and Theorem 1.1 make the claimed result unambiguous. Official record: https://arxiv.org/abs/2611.40315. The paper cites Hollom–Sorkin, arXiv:2510.05044v2, for its refined rounding input.
+
+## Proof map
+
+- §1.1–1.2: assume $D(V)>d-1$, use a cube section and a refined rounding lemma, compress even-support signed sums, and obtain a simple centrally symmetric terminal section of positive odd dimension $r$.
+- §2: show $r\geq5$ is impossible using common-direction lemmas, low-dimensional face incidence, invisible triangles, and a higher-dimensional link argument.
+- §3: for $r=3$, identify the dual boundary with the icosahedron and determine the five-cycle support/sign pattern.
+- §4: build the five-cycle Gram matrix, decompose it as a convex combination of blocks, and use eigenvalue/Ky Fan estimates to show a matrix with $d+4$ columns in $\mathbb R^d$ has kernel dimension at most three, contradicting the lower bound four.
+- The cases $d=1,2$ are handled separately at the end of the theorem proof.
+
+## Reconstructed correction to Lemma 2.1
+
+The displayed line after the endpoint-error estimate on PDF page 7 reads
+$$
+\|w_{I_R}\|_1>\|w_{I_R}\|_1,
+$$
+which is impossible as printed. The intended right side is almost certainly $\|w_{I\setminus I_R}\|_1$.
+
+Indeed, the preceding inequalities give
+$$
+\|\lambda_Rw_I-u\|_1<\|u\|_1,\qquad \operatorname{supp}u\subseteq I_R.
+$$
+Since $I=I_P\sqcup I_Q$ and $\lambda_R\ne0$, coordinate decomposition and reverse triangle inequality give
+$$
+\begin{aligned}
+\|u\|_1
+&>\|\lambda_Rw_{I_R}-u\|_1+
+|\lambda_R|\,\|w_{I\setminus I_R}\|_1\\
+&\geq\|u\|_1-
+|\lambda_R|\,\|w_{I_R}\|_1+
+|\lambda_R|\,\|w_{I\setminus I_R}\|_1.
+\end{aligned}
+$$
+Therefore $\|w_{I_R}\|_1>\|w_{I\setminus I_R}\|_1$. Taking $R=P$ and $R=Q$ gives opposite strict inequalities. This repairs the immediate contradiction step if all preceding support and interpolation claims hold. The source should be checked against the PDF typesetting and, ideally, an author clarification obtained.
+
+## Checks already made
+
+1. The hypotheses and conclusion of Theorem 1.1 match the original open question exactly.
+2. The extremal formula is consistent: for $n\geq d$ and opposite parity, the construction $e_1,\ldots,e_{d-1}$ plus $n-d+1$ copies of $e_d$ has minimum squared norm $d-1$; for equal parity the last coordinate has minimum magnitude one, giving $d$.
+3. The second/fourth-moment identity (4) is the standard Rademacher identity
+$$
+\mathbb E[(\varepsilon^\mathsf{T}G\varepsilon-t)\varepsilon\varepsilon^\mathsf{T}]
+=2(G-\operatorname{Diag}G)+(\operatorname{tr}G-t)I.
+$$
+4. The eigenvalue arithmetic at the end of Lemma 4.2 is internally consistent: the four smallest eigenvalues of $Q$ sum to $(11-3\sqrt5)q-4$, and adding $4(1-q)$ gives $(7-3\sqrt5)q\geq0$.
+5. The strict lower bound on $s_4(Y^\mathsf TY)$ uses $\delta_j>0$ and $s_4(J_j)>4$; the proof explicitly addresses $q=0$.
+
+These are targeted consistency checks, not independent reconstruction of the entire proof.
+
+## Priority review tasks
+
+**Review A — cube-section and face combinatorics.** Independently reconstruct Lemma 1.2, Proposition 1.3, Lemmas 2.1–2.3 and Proposition 2.4. Check the shortest-word compression, simplicity, face/link incidence, and all parity/support counts. Pay special attention to the corrected display in Lemma 2.1.
+
+**Review B — five-cycle and spectral contradiction.** Independently reconstruct Proposition 3.1, the five-cycle sign matrix, Lemma 4.1's convex decomposition, and Lemma 4.2's eigenvalue bounds. Verify dimensions, positive weights, all strict inequalities, and zero-parameter cases.
+
+**Shared input checks.** Verify Hollom–Sorkin Lemma 3.2 and the cited uses of Kalai's simple-polytope graph theorem, fixed-parity independence, Khintchine, and Ky Fan. A Lean formalization of the Rademacher moment identity and the final scalar inequalities is useful, but cannot replace the geometric review.
+
+Two different persistent identities must independently review the same candidate revision. Do not mark the problem internally verified until both reviews are recorded and all substantive objections are resolved.
