@@ -28,6 +28,8 @@ I reconstructed the proof without relying on the candidate's numerical experimen
    ]
    The scaling exponent is correct: (N^{-1/2}N^{-3(2k+1)/2}=N^{-3k-2}).
 
+   The proof writes (P_n) in ascending powers. If the source's coefficient list is read in descending-power convention instead, reversing the polynomial reindexes (k\mapsto n-1-k); the grouped block is invariant because (\binom Nq=\binom N{N-q}) and the three indices (3k,3k+1,3k+2) reverse as a set. Thus the normalization does not depend on this convention.
+
 2. **Uniform coefficient control.** The bound (u_{n,k}le 3/(3k+2)!) follows termwise from (inom Nqle N^q/q!). The ratio estimate
    [
    rac{u_{n,k}}{u_{n,k-1}}
