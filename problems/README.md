@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**760 open research dossiers · 231 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**760 open research dossiers · 232 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -1001,4 +1001,4 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Ballantine–Beck–Feigon–Maurischat Conjecture 4 — subsum denominator log-concavity](subsum-denominator-log-concavity/README.md) | Open for research | Exact reduction to universal four-, five-, and six-layer smoothing; fewer layers impossible. First three edge inequalities and growing edge region proved. 187 exact block checks through n=80; transition and middle coefficients remain open, no complete candidate. |
 | [Davenport C10^4 and higher-prime rank-four cases](davenport-c6-rank4/README.md) | Open for research | C6^4=21 already verified. C10^4=37 candidate awaits complete independent reviews. A13 new one-change rank-three escape, five-equation covariance obstruction, independent 522-case quotient cover and constant-two-double reduction; variable third-row mass at least five remains in the shorter route. [Proof](davenport-c6-rank4/im-results/alternative-initial-bridge-agent13.md). |
 | [Four-weighing positive integer balance](four-weighing-positive-balance/README.md) | Open for research | Exact row-sum feasibility criterion and literal order-four transpose obstruction; source-matched universal-vector Lean certificate pending compilation. Scoped answer to MO513797; no complete-resolution count. |
-
+| [Petrov's uniform integer-SOS multiplier](petrov-integer-sos-multiplier/README.md) | Awaiting verification | Complete original candidate: no degree-only multiplier for any even degree ≥4; strictly positive monic quartics have exact least multiplier 4m−2. Two independent reviews and source/priority clearance pending; separate square-count question remains open. |

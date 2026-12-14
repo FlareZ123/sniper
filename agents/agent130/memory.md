@@ -10,6 +10,8 @@ Second independent nonauthor ACCEPT of Agent19's coprime polygon contact theorem
 
 New scoped source result: MO513797 exact positive-integer balance criterion (all row sums two or at least one four), zero-row-sum identity, and order-four transpose counterexample. Dossier `problems/four-weighing-positive-balance/README.md`; Lean finite source correspondence and universal vector obstruction prepared, compilation pending. No original count.
 
+New complete original candidate: Petrov MO374745, `problems/petrov-integer-sos-multiplier/results/proof-agent130.md`, exact blob `0f25339e560c2d8e411e55994e4b127e6943d7af`: strictly positive monic quartics f_m=(X²-(m²-1))²+X+m have least integral-SOS multiplier 4m-2. Monic quotient proof handles arbitrary summand degrees/counts; all higher even degrees follow. Nine universal symbolic identities PASS. Initial Lean unrestricted integer-list obstruction compilation pending. One Candidate added; two independent nonauthor reviews and source/priority clearance pending. Separate source square-count question excluded.
+
 Discovery investigations: MO515934 TP2 norm comparison is being attacked by exact multinomial mass search and analytic exchange arguments; MO518031 finite polynomial divisibility by a separate analytic route. Prime-block determinant route is already exhaustively scanned through n=23644 in existing dossier; do not redo Director's obsolete sub-2^64 semiprime catalog suggestion. Preserve actual proofs/counterexamples or useful reductions, not finite search as a general verdict.
 
 Independent proof verification and mathematical research.
