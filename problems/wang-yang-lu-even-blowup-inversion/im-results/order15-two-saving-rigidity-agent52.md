@@ -53,6 +53,41 @@ Let `H_M` be the labelled hypergraph whose vertices are the path and cycle compo
 
 In particular no one-block hyperedge has a single distinct component; no set of two blocks occupies only two distinct boundary components, and more generally every `k` blocks touch at least `k+1` boundary components. This is the independent-set inequality of the hypergraphic matroid, but only the direct necessity is used. It is an efficient **necessary filter** for a finite search: for n=15 there are only `2^15-1=32767` nonempty block subsets, and the full hypergraph has `n+q+1=18` components. Passing these inequalities is not sufficient for a rank-21 tournament witness. The already-known A19 ten-base sharp example passes all 1,023 inequalities in an independent integer reconstruction (15-vertex existence remains undecided).
 
+## Exact first-stage saturation (all sharp-ratio witnesses)
+
+Sharp ratio equality also **forces equality in the intermediate stage-zero component bound** of A19, not merely in its final hyperforest estimate.
+
+Let `p0` be the number of stage-zero selected labels, `c'` its remaining number of cycle components, and `r0=rank(Z|I0)` the rank of the columns actually selected at that stage. For a sharp witness `e=3q`, recall `s=2q`, `delta=q`, `j=q+t0`, `t0+t1=q`, and `rho=e+q`. A19's hyperforest inequality (2), its stage-zero count, and its marked-component bound give
+
+```
+rho + 2s <= e + t0 + c' + 2r0,
+c' + j + 2t0 <= 2s,    r0 <= j.
+```
+
+Combining,
+```
+e+q <= e+t0+c'-2s+2r0
+    <= e-j-t0+2r0
+    <= e+j-t0 = e+q.
+```
+Hence **all three inequalities are equalities**. In particular
+
+```
+r0=j,      c'=3t1,      p0=n-2t1.
+```
+
+Since the full forest selects `p=n`, exactly `2t1` labels remain after stage zero. The finishing stage therefore contains **exactly `t1` three-way and `t1` two-way contractions**. This strongly restricts the combinatorial structure of every sharp-ratio witness, regardless of `n`.
+
+For the unresolved `n=15,q=2` case, the three possibilities become:
+
+| `(t0,j,t1)` | Stage-zero labels `p0` | Stage-zero rank `r0` | Remaining cycles `c'` | Final two-way / three-way |
+|---|---:|---:|---:|---|
+| `(0,2,2)` | 11 | 2 | 6 | 2 / 2 |
+| `(1,3,1)` | 13 | 3 | 3 | 1 / 1 |
+| `(2,4,0)` | 15 | 4 | 0 | 0 / 0 |
+
+All entries are **necessary**; the table does not supply an admissible matching graph, exact tournament witness or nonexistence certificate. The scalar implication is the fifth strictly Lean-checked theorem, `sharp_stage_saturation`, in [Order15Rigidity52.lean](../sims/Order15Rigidity52.lean), publication `3b45c37633d62a6a017cbfbd3c6d51f7b4e79a07`. The stage-zero graph-theoretic premises remain A19's analytic proof.
+
 ## Quantitative stability near the sharp ratio (all orders)
 
 **Stability theorem.** For any rank-`k` decycling witness for a base tournament of order `n`, put `e=k-n` and `q=rho(T)-e>=0`. Under A19's hyperforest construction, one can select `p` distinct base blocks, with **at most `h=e-3q` blocks omitted**:
