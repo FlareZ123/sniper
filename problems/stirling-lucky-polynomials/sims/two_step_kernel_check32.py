@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact two-step endpoint-kernel classification diagnostic."""
 from collections import defaultdict
+from fractions import Fraction
 
 
 def deficits(state):
@@ -39,6 +40,7 @@ def check_order(order):
     checked = 0
     special_count = 0
     minimum_discriminant = None
+    minimum_conditional_variance = None
 
     for state in states:
         H = deficits(state)
@@ -79,6 +81,20 @@ def check_order(order):
         minimum_discriminant = disc if minimum_discriminant is None else min(minimum_discriminant, disc)
         special_count += 1
 
+        total_paths = (2 * order + 1) * (2 * order + 3)
+        conditional_variance = sum(
+            (
+                Fraction(a1 + 4 * a2)
+                - Fraction((a1 + 2 * a2) ** 2, a0 + a1 + a2)
+            )
+            for a0, a1, a2 in kernels.values()
+        ) / total_paths
+        if conditional_variance < 0:
+            raise AssertionError(("negative conditional variance", order, state))
+        if (minimum_conditional_variance is None or
+                conditional_variance < minimum_conditional_variance):
+            minimum_conditional_variance = conditional_variance
+
         for endpoint, (a0, a1, a2) in kernels.items():
             checked += 1
             if a2 > 1:
@@ -91,7 +107,8 @@ def check_order(order):
 
     print(
         f"order={order} states={len(states)} endpoint_kernels={checked} "
-        f"special_quadratics={special_count} min_discriminant={minimum_discriminant}",
+        f"special_quadratics={special_count} min_discriminant={minimum_discriminant} "
+        f"min_conditional_variance={minimum_conditional_variance}",
         flush=True,
     )
 
