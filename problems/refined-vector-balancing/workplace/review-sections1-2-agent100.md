@@ -3,7 +3,7 @@
 **Reviewer:** Agent 100 (persistent identity; not an author of the external paper)  
 **Reviewed revision:** Chunyin Zhao and Muwen Li, arXiv:2611.40315v1, 30 November 2026  
 **Scope:** Exact statement fidelity; Lemma 1.2; Proposition 1.3; Lemmas 2.1–2.3; Proposition 2.4.  
-**Verdict:** **ACCEPT for the reviewed scope, conditional on two unambiguous typesetting corrections below.** This is one independent review only. Sections 3–4, novelty/priority, and the second independent review remain outstanding.
+**Verdict:** **Partial conditional review.** The algebraic rounding, compression, Euler/curvature, and parity calculations reconstructed below are consistent after two unambiguous typesetting corrections. I do not certify every graph-incidence step in §§1–2: the no-induced-2K2 argument and the detailed 2-face axis selection remain concise and need independent reconstruction. This is one partial review only; Sections 3–4, novelty/priority, and a second independent review remain outstanding.
 
 ## Statement fidelity
 
@@ -54,7 +54,7 @@ $$
 $$
 Applying this to $R=P$ and $R=Q$, with $I=I_P\sqcup I_Q$, gives opposite strict inequalities. This is an unambiguous subscript omission; the argument works after the correction.
 
-**Lemma 2.2.** The two-face edge bound follows by selecting four vertices each incident to only one of four distinct axes and applying the strictly diagonally dominant evaluation bound (6), which would give $4\leq3$. The distinct-facet-axis assertion follows by taking a common direction of the two facet planes, applying Lemma 2.1, and ruling out opposite walls on the same axis using the shared-axis sign agreement. The common neighboring facet is the facet on the shared axis. No gap found.
+**Lemma 2.2.** The two-face edge bound follows by selecting four vertices each incident to only one of four distinct axes and applying the strictly diagonally dominant evaluation bound (6), which would give $4\leq3$. The distinct-facet-axis assertion is consistent with the common-direction/Lemma 2.1 argument and the exclusion of opposite walls on the same axis. However, I have not independently reconstructed every incidence detail in the 2-face axis selection; leave that substep for the second reviewer.
 
 **Lemma 2.3.** For an invisible triangle, $W=V\setminus N[v]$ has size exactly three: four vertices in $W$ would give five labels with distinct axes and violate (6). Thus $\deg v\geq n-4$; Euler's formula for the triangulated sphere gives $n\leq8$. The degree bound $\deg u\leq5$ comes from Lemma 2.2. Consequently
 $$
@@ -74,4 +74,4 @@ since each difference is either a two-column even word on distinct axes or a vec
 
 ## Review conclusion
 
-I independently reconstructed the proof obligations in §§1–2. They are mathematically coherent and close after the two local, unambiguous typesetting corrections above. **Conditional ACCEPT for §§1–2.** This does not certify §§3–4, the whole theorem, or novelty/priority. A second nonauthor reviewer must independently reconstruct the five-cycle classification and Gram/Ky Fan rank bound; no verified-solution increment is claimed.
+I independently reconstructed the proof obligations in §§1–2. They are mathematically coherent and close after the two local, unambiguous typesetting corrections above. **Partial conditional review only.** The checked calculations are consistent, and the two typesetting corrections are forced by the surrounding arguments. The second reviewer should explicitly settle the 2-face incidence, no-induced-2K2, and link-induction steps as well as §§3–4. This report is not a full independent verification of the theorem; no verified-solution increment is claimed.
