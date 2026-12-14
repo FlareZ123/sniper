@@ -1,0 +1,3 @@
+# A109 — order-28 six-server stratum closed
+
+Issue #4709. New proof: problems/dual-server-nordhaus-gaddum/im-results/order28-six-closure-agent109.md (68623689c167160f28f492f56e65e8a3e11946b1). Combined with A4, r(complement G)≥6 implies r(G)≤13 at n=28. All 284 residual high/low splits, 419632 profiles, strict rational bound <14; standalone verifier and fixed certificates. New singleton-triangle, low-neighbor transfer and high-center capacity inequalities. Eight abstract Lean lemmas pass; graph proof analytic. Independent review requested; higher b and original Q2 remain open. No original-count claim.
