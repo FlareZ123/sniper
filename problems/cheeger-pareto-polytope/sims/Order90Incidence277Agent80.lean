@@ -69,3 +69,13 @@ theorem degree_two_ports_zero (r0 r1 r2 : Nat)
   omega
 
 #print axioms degree_two_ports_zero
+
+
+theorem local_port_sum_bound (d r0 r1 r2 : Nat)
+    (h0 : d + 2 * r0 >= r0 + r1 + r2 + 2)
+    (h1 : d + 2 * r1 >= r0 + r1 + r2 + 2)
+    (h2 : d + 2 * r2 >= r0 + r1 + r2 + 2) :
+    r0 + r1 + r2 + 6 <= 3 * d := by
+  omega
+
+#print axioms local_port_sum_bound
