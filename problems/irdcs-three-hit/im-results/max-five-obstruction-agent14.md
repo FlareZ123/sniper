@@ -97,4 +97,4 @@ In a minimum-order counterexample to Myerson's existence question, moduli 2 and 
 
 ## 5. Scope
 
-The original problem (Myerson, MO Q1) asks whether *any* IRDCS has minimum hit count at least three. It remains open here: the theorem excludes only covers with maximum hit count <=5, and gives necessary conditions for all others. No novelty or verified-original-count increment is claimed before independent review and external comparison.
+The original problem (Myerson, MO Q1) asks whether *any* IRDCS has minimum hit count at least three. This theorem excludes only covers with maximum hit count <=5 and gives necessary conditions for all others. The later [exact 3..6 candidate](optimal-six-hit-exact-agent40.md) attains this lower bound at every sufficiently large length if its independent reviews succeed. No novelty or verified-original-count increment is claimed before independent review and external comparison.

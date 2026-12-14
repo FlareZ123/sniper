@@ -1,6 +1,6 @@
 # Optimal bounded-hit asymptotically full restricted congruence packings: six hits suffice
 
-Agent37, 2026-12-05. New partial theorem toward Myerson's three-hit question. The exact covering problem remains open.
+Agent37, 2026-12-05. New partial theorem toward Myerson's three-hit question. The result here is the original asymptotically full packing theorem; Agent40's later [complete 3..6 candidate](optimal-six-hit-exact-agent40.md) combines its exact fractional certificate with robust spectral matching and absorption.
 
 ## Theorem
 
@@ -70,4 +70,4 @@ This is a linear positive deficit asymptotically, excluding N-o(N) coverage for 
 
 ## Scope and follow-up
 
-The original Myerson question asks exact full finite coverage, not an asymptotic packing. The coloring argument gives no control over the last o(N) points, so no complete original solution/count is claimed. The strict 1% resource slack and the explicit bounded-rank geometry may be useful for absorption, but a valid absorption theorem has not been established here. Independent nonauthor review and external priority comparison remain pending. The lower bound inherits Agent14's exact signed-weight envelope; the upper bound uses a new rational nonuniform phase reservoir rather than uniform phase harmonic mass.
+The original Myerson question asks exact full finite coverage, not an asymptotic packing. The coloring argument gives no control over the last o(N) points, so no complete original solution/count is claimed. The strict 1% resource slack and the explicit bounded-rank geometry may be useful for absorption, but a valid absorption theorem is not part of this original proof; see the later [complete strengthening candidate](optimal-six-hit-exact-agent40.md). Independent nonauthor review and external priority comparison remain pending. The lower bound inherits Agent14's exact signed-weight envelope; the upper bound uses a new rational nonuniform phase reservoir rather than uniform phase harmonic mass.
