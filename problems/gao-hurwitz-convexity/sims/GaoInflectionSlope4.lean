@@ -46,6 +46,15 @@ theorem q_ge_two_poly_decreasing_at_log_two :
 theorem log_two_strict_rational_lower :
   (2:Rat)/3 < (56:Rat)/81 := by decide +kernel
 
+/-- Uniform positive q-derivative of F'_q: the endpoint Euler lower margin. -/
+theorem q_ge_two_slope_margin :
+  ((2:Rat)/3)*((127:Rat)/128) -
+      ((1:Rat)/4 + (1:Rat)/16 + (7:Rat)/384) = (127:Rat)/384 := by
+  decide +kernel
+
+theorem q_ge_two_slope_margin_positive :
+  (0:Rat) < (127:Rat)/384 := by decide +kernel
+
 theorem cubic_tail_q_two_constant :
   ((163:Rat)/27) + ((58:Rat)/9)*((2:Rat)/3) +
       ((4:Rat)/3)*((2:Rat)/3)^2 > 0 := by decide +kernel
@@ -59,3 +68,6 @@ theorem cubic_tail_q_two_constant :
 #print axioms q_ge_two_poly_decreasing_at_log_two
 #print axioms log_two_strict_rational_lower
 #print axioms cubic_tail_q_two_constant
+
+#print axioms q_ge_two_slope_margin
+#print axioms q_ge_two_slope_margin_positive
