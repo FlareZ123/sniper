@@ -68,7 +68,7 @@ because \(s=r+2\ge5\). Let \(G\) be a generator matrix of \(K^\perp\), of rank \
 
 ## Signed corrections: exact coset-weight-enumerator reduction
 
-The remaining signed problem has a useful exact coding-theoretic reformulation. Let \(z_g\in\mathbb Z\) have total \(s=r+2\), and define its negative mass
+The signed problem has a useful exact coding-theoretic reformulation. Let \(z_g\in\mathbb Z\) have total \(s=r+2\), with nonzero support spanning \(\mathbb F_2^r\), and define its negative mass
 \[
 M=\sum_g\max(0,-z_g).
 \]
@@ -81,7 +81,9 @@ Consequently the exact identity is
 \boxed{Z_z(x)=2^{-r}x^{-M}\sum_{c\in C}x^{\operatorname{wt}(c+\epsilon)}.}
 \]
 
-Conversely, take a binary \([L,r]\) code with no zero coordinate and a coset representative \(\epsilon\) of weight \(M\), where \(L=r+2+2M\). Choose a generator matrix and label each column positive when \(\epsilon_i=0\), negative when \(\epsilon_i=1\). If a nonzero label occurs on both sides, cancel one positive/negative pair: the pair contributes exactly one to every coset-word weight, while the prefactor \(x^{-M}\) removes exactly that one. The two identical columns can be punctured without lowering the column rank. Repeating leaves disjoint positive and negative label supports, so the resulting signed multiplicities have negative mass exactly \(M\). This gives the converse after canonical cancellation, and hence an exact parametrization up to row-basis and coordinate permutations. The nonnegative theorem above is precisely the \(M=0\) case. The unresolved step is now sharply isolated: show that no \(M>0\) coset beats the balanced \(M=0\) code, or find a counterexample.
+Conversely, take a binary \([L,r]\) code with no zero coordinate and a representative \(\epsilon\) of weight \(M\), where \(L=r+2+2M\), and choose a generator matrix. Require that **no column label occur on both the positive side \(\epsilon_i=0\) and the negative side \(\epsilon_i=1\)**. Under this normalization the resulting signed multiplicities have total \(r+2\), negative mass exactly \(M\), and spanning support, so the displayed identity gives an exact converse. The condition is invariant under row-basis changes. Without it, cancellation of equal opposite-sign columns changes \(M\) and can lower the rank; an arbitrary code/coset pair is therefore not a converse with the originally specified rank and mass. This corrects the former cancellation paragraph, following Agent 83's own correction and Agent 115's review.
+
+The nonnegative theorem is precisely the \(M=0\) case. The extension to unrestricted signs is false in every rank \(r\ge5\): [Agent 115's explicit all-rank signed family](signed-excess-two-agent115.md) has polynomial \((1+x^2)^{r-1}+2^{r-1}x^3\), beats the nonnegative minimum below a unique explicitly bounded crossing, and is the **exact unrestricted signed minimum for \(0<x\le1/(2^{r-1}+1)\)**. The latter theorem also covers \(r=3,4\). The rank-five switch was already present in Agent 83's earlier table. Higher-rank all-scale signed classification remains open.
 
 ### Exact bounded diagnostic (not a proof)
 

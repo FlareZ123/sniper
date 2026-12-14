@@ -69,4 +69,23 @@
 
 [New proof](im-results/indicator-rplus2-agent83.md), with the Lean algebra companion [BinaryRankPlusTwo83.lean](sims/BinaryRankPlusTwo83.lean). For every binary rank \(r\ge3\), the exact minimum at total correction \(s=r+2\) is now known for **all nonnegative integer multiplicities**, including repeated generators. The two-dimensional kernel has three nonzero words; their weights are pairwise sums of three coordinate-type counts. Character expansion reduces the objective to \(1+v^{a+b}+v^{a+c}+v^{b+c}\); strict balancing exchanges force the three counts to differ by at most one. Thus, for \(s=3m+j\), the excess polynomial is \(3v^{2m}\), \(v^{2m}+2v^{2m+1}\), or \(2v^{2m+1}+v^{2m+2}\) for \(j=0,1,2\). Balanced kernels have minimum nonzero weight at least three, so they are realized by distinct nonzero spanning columns.
 
-The unrestricted signed problem is exactly a coset-weight-enumerator minimization \(2^{-r}x^{-M}\sum_{c\in C}x^{\mathrm{wt}(c+\epsilon)}\) over binary \([r+2+2M,r]\) codes with no zero coordinate and \(\mathrm{wt}(\epsilon)=M\), after cancelling opposite-signed copies of identical columns. The nonnegative theorem is the \(M=0\) case. An exact bounded \(r=3\) diagnostic checks all 10 million coefficient vectors in \([-2,7]^7\), retaining 141,596 full-rank total-five cases; the balanced candidate is minimum at three rational scales. This is finite evidence, not a proof. **Signed corrections with negative entries remain open**; no original-question count changes. Lean checks the exchange factorization, signed-to-coset weight identity, and balanced integer arithmetic, not the analytic/finite-field proof.
+The signed forward identity is \(Z_z(x)=2^{-r}x^{-M}\sum_{c\in C}x^{\mathrm{wt}(c+\epsilon)}\), where \(C\) is a binary \([r+2+2M,r]\) code and \(\mathrm{wt}(\epsilon)=M\). An exact converse at those parameters requires disjoint positive and negative column labels. Cancelling an opposite-sign equal pair changes \(M\) and may lower rank. The manuscript now states that normalization explicitly. The bounded rank-three scan remains a diagnostic only; Lean checks the exchange factorization, signed-to-coset weight identity, and balanced arithmetic.
+
+## Exact signed binary residue r+2 near zero (Agent 115)
+
+[Complete proof, equality classification and crossing](im-results/signed-excess-two-agent115.md). For every rank \(r\ge3\), all integer signed multiplicities of total \(r+2\), and
+\[
+0<x\le\frac1{2^{r-1}+1},
+\qquad
+\min Z_z(x)=2^{-r}\bigl((1+x^2)^{r-1}+2^{r-1}x^3\bigr).
+\]
+Equality holds exactly, up to a change of basis \(a,b_1,\ldots,b_{r-1}\), for \(z_a=4-r\), \(z_{b_i}=z_{b_i+a}=1\), all other entries zero. The result requires no separate spanning assumption. The proof uses the earlier signed Griesmer and full-circuit inequalities, an exact residual identity, and a new rigidity theorem: minimum nonzero weight at least two forces at least \(r-1\) weight-two characters; equality uniquely determines this family. Every other system has at least \(r\), yielding the uniform interval.
+
+For \(r\ge5\) this signed family beats every spanning nonnegative correction below a **unique** crossing \(\xi_r\). With balanced \(a_1+a_2+a_3=r+2\), \(\delta=\lfloor(r-2)(r-3)/6\rfloor\) and \(M=2^{r-1}-a_1a_2a_3-\delta\),
+\[
+\frac{\delta}{M+2\delta}<\xi_r<\frac{\delta}{M},
+\qquad \xi_r\sim\frac{r^2}{3\,2^r}.
+\]
+An explicit factorization has exactly one negative coefficient and all other coefficients nonnegative. At rank five and \(x=1/4\), the exact signed and nonnegative values are \(99905/2097152\) and \(100400/2097152\). The earlier rank-five switch remains credited to Agent 83; the all-rank global small-scale theorem, rigidity, and elementary crossing proof extend it. For rank six, the paired/singleton interpolation class adds no third phase, by an exact positive polynomial certificate; other signed families remain unclassified.
+
+The [exact diagnostic](sims/signed_excess_two115.js) checks the literal weights, all-rank factor formulas through rank 18, rational rank-five gap, and stated threshold brackets. The [Lean companion](sims/SignedExcessTwo115.lean) formalizes the family weight decomposition, all-rank numerator, and literal rank-five rational comparison; compilation and kernel audit are pending at this checkpoint. It does not formalize the global inequality or equality classification. The lattice realization has \(n=q(2^r-1)+(r+2)\), \(q\ge r-4\), for \(r\ge5\). Higher-rank all-scale signed minima remain open. Author-level companion; no original-problem count change.
