@@ -328,7 +328,9 @@ theorem log2_dyadic_interval (m r : Nat) (hr : r < 2 ^ m) :
 theorem log2_bounds (n : Nat) (hn : 0 < n) :
     2 ^ n.log2 ≤ n ∧ n < 2 ^ (n.log2 + 1) := by
   revert hn
-  apply Nat.strongRecOn n
+  refine Nat.strongRecOn
+    (motive := fun n => 0 < n →
+      2 ^ n.log2 ≤ n ∧ n < 2 ^ (n.log2 + 1)) n ?_
   intro n ih hn
   by_cases htwo : 2 ≤ n
   · have hsmall : n / 2 < n := by omega
