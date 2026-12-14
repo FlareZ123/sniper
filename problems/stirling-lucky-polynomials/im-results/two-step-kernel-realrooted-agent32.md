@@ -58,7 +58,7 @@ K_{H,H\cup\{v,v\}}(q)
 ]
 Indeed, BB reaches this endpoint either by an active B at M followed by a B at v (c(m_v+1) choices), or by a B at v followed by an active B at M ((c-1)(m_v+1) choices; zero when c=1). AB contributes h(m_v+1) choices, and BA contributes m_v+1 choices; AA is impossible because its inserted deficits are at least M. This accounts for all four sign patterns.
 
-Write Q=2m+1, D=Q-h-c (the number of inactive B gap choices), B=h(c+1)+c, and C=c(c+1). The displayed linear kernels have conditional Bernoulli parameter (h+1)/(h+2c). Combining their conditional variances with the special quadratic endpoint gives the explicit lower bound
+Write Q=2m+1, D=Q-h-c (the number of inactive B gap choices), B=h(c+1)+c, and C=c(c+1). The bivariate form of these kernels is `(m_v+1)((2c-1)+h x+y)`; its Rayleigh difference is `h(m_v+1)^2>=0`. The displayed diagonal linear kernels have conditional Bernoulli parameter (h+1)/(h+2c). Combining their conditional variances with the special quadratic endpoint gives the explicit lower bound
 [
 V(H)\ge
 \frac{1}{Q(Q+2)}
@@ -84,7 +84,7 @@ The mixture over different even-time skeletons need not be real-rooted. The know
 
 ## 5. Exact conditional block variance
 
-For a fixed parent state H, let Q=(2m+1)(2m+3), and let (A_0(T),A_1(T),A_2(T)) be the kernel coefficients for endpoint T. Under uniformly chosen two-gap histories, the conditional variance remaining after observing the endpoint is
+For a fixed parent state H, let Q=(2m+1)(2m+3), and let (A_0(T),A_1(T),A_2(T)) be the diagonal kernel coefficients: A_0=A_00, A_1=A_10+A_01, A_2=A_11. Under uniformly chosen two-gap histories, the conditional variance remaining after observing the endpoint is
 [
 V(H)=rac1Qsum_Tleft[
 A_1(T)+4A_2(T)
