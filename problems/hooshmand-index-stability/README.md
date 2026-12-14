@@ -1,6 +1,6 @@
 # Hooshmand: finite k-index stability and cyclic subindex densities
 
-**Status (2026-12-14): open for research; complete author-level characterization of all finite k=3 index-stable groups (including nonabelian groups), classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
+**Status (2026-12-14): open for research; complete author-level characterization of all finite k=3 and k=4 index-stable groups (including nonabelian groups), classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
 
 ## Source and precise targets
 
@@ -12,11 +12,19 @@ In an additive finite group, for A nonempty define a subfactor B by disjointness
 
 The minimum and maximum possible |B| are the lower and upper subindices. A group is k-index stable if every k-subset has equal subindices (left and right agree in the abelian case).
 
-**Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3 specialization of the original broader Problem II(b); k>=4 remains open here.
+**Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3 and k=4 specializations of the original broader Problem II(b); unrestricted k remains open here.
 
 ## Related literature discovered after the first checkpoint
 
 Chea Luke Berg, [*Subindices and Subfactor Spectra in Finite Cyclic Groups*](https://hexagonmath.org/pdf/2612.01923v2#page=1), dated 11 December 2026 and revised 14 December 2026, proves the lower bound U_3(n) >= n phi(n)(n-2)/6 for composite n>11, using a distinct equal-neighborhood replacement in the triangular lattice and a finite-modulus verification (Section 2). It also gives arithmetic reconstructions of subfactor spectra. That prior result must be credited for the local-replacement method and for the lower-bound question; our work is not a priority claim for either. Our explicit cylinder replacements, full HNF enumeration, generated-order cutoff 19, and exact divisor-sum formula go beyond that lower bound and apply to all finite abelian groups. The group-wide all-finite-group theorem is a different classification. The full September arXiv revision and other related results remain to be checked independently.
+
+## All finite groups: complete k=4 theorem
+
+[Full proof](im-results/four-stable-agent35.md); [exact finite certificates](im-results/four-stable-certificate-agent35.py).
+
+A finite group is right 4-index-stable if and only if it is of order at most 11 or is elementary abelian of exponent two. Every group in these families also has equality of all four left/right extremal indices. This is an explicit isomorphism-family classification, not just a local criterion.
+
+The proof excludes every non-elementary abelian order-16 2-group by exhaustive central C2-extensions of the five order-eight groups; excludes order-27 3-groups and higher odd Sylow ranks by exact witnesses; removes mixed primes 7 and 11 by elementary transfer; and invokes the classical Burnside two-prime solvability and Brauer simple-group theorems to handle the remaining 2,3,5 cases. The finite certificates use exact integer group arithmetic and deterministic complete greedy orderings. The substantive external group-theory dependencies are stated precisely in the manuscript.
 
 ## All finite groups: complete k=3 theorem
 
@@ -177,6 +185,6 @@ For arbitrary odd n the number of primes cannot be bounded by this argument. In 
 ## Next steps
 
 1. Independent review of the abelian theorem and exact witnesses; consult v2 and literature for status before counting any original result.
-2. Independently review the complete all-finite-group k=3 characterization, including quotient lifting, the finite central-extension census, and the mixed-prime obstructions. Seek a global presentation-theoretic alternative to the exact local 2-group criterion.
-3. The individual stable-triple classification is now complete at author level; review its local replacement reduction and exact HNF certificate. Extend the method to k>=4, or develop a nonabelian analogue.
+2. Independently review the complete all-finite-group k=3 characterization, including quotient lifting, the finite central-extension census, and the mixed-prime obstructions. Seek a global presentation-theoretic alternative to the exact local 2-group criterion. Review the k=4 theorem and its explicit group-theory dependencies.
+3. The individual stable-triple classification is now complete at author level; review its local replacement reduction and exact HNF certificate. Extend the method to individual k>=4 subsets, or develop a nonabelian analogue.
 4. The odd density equation beyond four primes is a number-theory problem of separate difficulty, including Lehmer-type constraints. Avoid an unsupported universal classification.
