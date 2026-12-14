@@ -68,3 +68,12 @@ theorem residual_private_sizes_classification
 #print axioms odd_pair_product_le_16_eq_3_5
 #print axioms three_odd_distinct_has_large_complement
 #print axioms residual_private_sizes_classification
+
+
+theorem odd_prime_le_16_cases {p : Nat}
+    (hp : Nat.Prime p) (hodd : p % 2 = 1)
+    (hp3 : 3 <= p) (hp16 : p <= 16) :
+    p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 := by
+  interval_cases p <;> norm_num [Nat.Prime] at *
+
+#print axioms odd_prime_le_16_cases
