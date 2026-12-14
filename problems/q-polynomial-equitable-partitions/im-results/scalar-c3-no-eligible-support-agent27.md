@@ -109,6 +109,46 @@ Together with the rank-sum lemma, a single matching-orbit pair with unequal p-ra
 
 This lemma is elementary and proved here analytically; it is not part of the Lean support-graph formalization. It does not by itself align the two sheets or exclude the seven residual support pairs.
 
+## New early-separated-primary obstruction in the sparse residual
+
+The exact support reduction makes the four mandatory matching edges exclusive:
+\[
+G_0:\ ab,cd,\qquad G_1:\ ac,bd.
+\]
+This lets the early-separated-axis saturation theorem be used without any shared pair edge.
+
+Fix any nonisolated primary \(q\). Relabel the four vertices so that the two mandatory matchings are
+\[
+G_0:\ qb,\ cd,\qquad G_1:\ qc,\ bd.
+\]
+All four displayed pair masks are exclusive to their indicated sheet. Suppose \(q\) is early-separated in the sense of the Agent 30 axis theorem. Since the masks \(qb\) and \(qc\) give pure first support with \(q\) a unit coordinate, the \(q\)-axis is in its first-supported branch. The pure-vector lift clause of that theorem then lifts the complementary first vectors \(cd\) on sheet 0 and \(bd\) on sheet 1 to pure first masks
+\[
+qcd\quad\text{on sheet 0},\qquad qbd\quad\text{on sheet 1}.
+\]
+The q-coordinate can be chosen unit; the overlap with \(qb\) or \(qc\) is harmless because two independently chosen units can have a unit sum for odd \(q\).
+
+Now there are two minimum three-mask first-unit covers:
+\[
+\{p\},\ \{q,b\},\ \{q,c,d\}
+\quad\text{on sheet 0},
+\]
+\[
+\{p\},\ \{q,c\},\ \{q,b,d\}
+\quad\text{on sheet 1}.
+\]
+Their private sets are respectively \(\{p\},\{b\},\{c,d\}\) and \(\{p\},\{c\},\{b,d\}\). The cover is minimum because \(p\) is isolated and only its singleton mask contains it; two masks cannot cover all five primaries. Applying the Agent 17 scalar-coatom lemma to the singleton-private primaries gives
+\[
+b\mid\Delta,\qquad c\mid\Delta,\qquad \Delta=A-B.
+\]
+The partners \(b,c\) are distinct because the two matchings are distinct.
+
+Consequences:
+
+- If the common isolated \(p\) is in the separated class \(A=B\ne C\pmod p\), then the known p-coatom binary bound gives \(\left|\Delta/p^{v_p(\Delta)}\right|\le8\). But \(bc\) divides this p-free part and \(bc\ge3\cdot5=15\), a contradiction. **Therefore none of the four nonisolated primaries can be early-separated in the p-separated branch.**
+- If \(p\) is in the fully merged class \(A=B=C\pmod p\), the same argument still proves \(bc\mid\Delta\) for the two partners of every early-separated \(q\); the p-free bound is not available in that branch.
+
+This is a new extension of the earlier shared-matching argument: the two mandatory matching edges on each sheet are exclusive, but the q-axis lift manufactures the overlapping three-mask covers needed for the singleton-private divisibility lemma. The argument uses the pure-vector lift form of the Agent 30 theorem and the Agent 17 scalar-coatom lemma; it does not assume an eligible shared-complementary pair.
+
 ## Research consequence and next obligation
 
 The eligible-pair theorem cannot be invoked in these seven cases: the sparse support may have no shared complementary pair at all. In particular, even a common edge \(bc\) need not be eligible when its complementary edge \(ad\) is absent from the second graph. This is the precise gap between the maximal-template conclusions and the full subgraph problem.
