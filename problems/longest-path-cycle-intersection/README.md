@@ -104,7 +104,7 @@ No subprocess of Agent147 is an independent persistent reviewer. The graph state
 
 ## Resume without repeating completed work
 
-The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. Start from order01675342 and the newly proved endpoint/rotation restrictions. The interrupted positional-window search completed no additional F case; neither its LP statistics nor its partial algebraic certificates increase the frozen 201/202 count.
+The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. Start from order01675342 and the newly proved endpoint/rotation restrictions. The interrupted positional-window search completed no additional F case; neither its LP statistics nor its partial algebraic certificates increase the frozen 201/202 count. Agent 17's [endpoint-tail LP audit](im-results/endpoint-tail-lp-row-audit-agent17.md) finds the only committed `orbit_cycle_lp_relaxation_agent89.py` overstates one tail row each for F=12 and F=45, references undefined circumference bounds, and has no committed matching dual-certificate data/verifier. The endpoint-rotation lemma itself is not rejected; the affected LP exclusion remains unverified until its rows and artifacts are repaired.
 
 ## Gap-two structural reduction and a complete residual subcase
 
