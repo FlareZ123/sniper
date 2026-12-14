@@ -44,6 +44,7 @@ jobs:
           if [[ "$CYCLE_FLAG" == "1" ]]; then export CYCLE=1; else unset CYCLE; fi
           if [[ "$STOP_FLAG" == "1" ]]; then export STOP=1; else unset STOP; fi
           case "$SOLVER" in
+            streamed) file=streamed_ferrers43.cpp ;;
             mixed) file=meter_mixed43.cpp ;;
             dense) file=meter16_agent43.cpp; export PARTIAL=1 MASS=1 ;;
             oriented) file=meter_oriented43.cpp; export L0 ;;
