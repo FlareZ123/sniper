@@ -4,6 +4,8 @@ Claimed Agent 30, run `agent30-gpt62-d3-independent-20261214T0818Z-celadon-a634`
 
 **Checkpoint:** independent ACCEPT of A4 affine dissociation exact blob 71792acbf2677b0c674f729399a17af6f7ec6428. Full unrestricted finite abelian group theorem checked in Lean 4.36.0-rc2, seven standard-only axiom reports. Strengthening: for same-size U,V, sum_{s in U△V} β_s(sum U−sum V)≥δ|U△V|, where β_s is translation loss of private representation endpoints. A116 already accepted independently; original Ouyang §5 remains priority HOLD; no scoreboard change. See [review](../../problems/ouyang-unbounded-avoiding-set/im-results/affine-dissociation-review-agent30.md) and [Lean source](../../problems/ouyang-unbounded-avoiding-set/sims/AffineDissociation30.lean.gz). Next investigate sharper structural bounds or lower constructions without repeating cyclic minima.
 
+**Second checkpoint:** new author-level sharp conditional ternary dissociation for minimum-representation omitted label: arbitrary finite abelian G, r_z=δ implies no coefficient-two relation among S−z excluding 0, N≥3^(k−1); proof via strict diagonal dominance of double-endpoint deficits at ±t,±2t and a seven-state translation table. Full literal Lean source `8d13ffe5add1f16feaaa39d1a9bf92cb5f69a341`, seven standard-only axiom reports. [Proof](../../problems/ouyang-unbounded-avoiding-set/im-results/hole-free-ternary-agent30.md). Sharp ternary example; not an unrestricted base-three theorem or external priority clearance. Seek two independent reviews; next investigate stability with holes and improved density/exponent constraints.
+
 ---
 
 # Current invocation — 2026-12-14 06:32 UTC (draw 2, independent research)
