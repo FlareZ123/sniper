@@ -373,7 +373,7 @@ theorem quarticAt_coefficients (D m : Int) :
     coeff (quarticAt D m) 2 = -(2 * D) ∧
     coeff (quarticAt D m) 3 = 0 ∧
     coeff (quarticAt D m) 4 = 1 := by
-  repeat constructor <;> rfl
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem quarticAt_monic_degree_four (D m : Int) :
     coeff (quarticAt D m) 4 = 1 ∧
@@ -457,4 +457,54 @@ end IntegralSosPolynomial25
 #print axioms IntegralSosPolynomial25.qEval_quarticAt
 #print axioms IntegralSosPolynomial25.no_integer_polynomial_sos
 #print axioms IntegralSosPolynomial25.monic_quartic_obstruction
+
+namespace IntegralSosPolynomial25
+
+/-- The actual coefficient list of q=X^2-(m^2-1). -/
+def qPolynomial (m : Int) : Poly := [-(m * m - 1), 0, 1]
+
+/-- The four displayed terms of the sharp SOS identity, with the last coefficient. -/
+def upperWeighted (m : Int) : Poly :=
+  add (mul [m - 1, 1] [m - 1, 1])
+    (add (mul [m, 1] [m, 1])
+      (add (mul [-(m * m), 0, 1] [-(m * m), 0, 1])
+        (scale (4 * m - 3) (mul (qPolynomial m) (qPolynomial m)))))
+
+/-- The complete algebraic upper identity as literal coefficient-list equality. -/
+theorem sharp_weighted_identity (m : Int) :
+    scale (4 * m - 2) (quarticAt (m * m - 1) m) = upperWeighted m := by
+  simp [upperWeighted, quarticAt, qPolynomial, mul, add, scale, shift] <;> grind
+
+/-- Repetition of a polynomial square is exactly integer coefficient scaling. -/
+theorem coeff_sumSquares_replicate (p : Poly) (k n : Nat) :
+    coeff (sumSquares (List.replicate k p)) n =
+      (k : Int) * coeff (mul p p) n := by
+  induction k with
+  | zero => simp [List.replicate, sumSquares, coeff]
+  | succ k ih =>
+    have hk : ((k + 1 : Nat) : Int) = (k : Int) + 1 := by omega
+    simp [List.replicate, sumSquares, coeff_add, ih, hk,
+      Int.add_mul, Int.add_comm]
+
+/-- The actual finite integer-polynomial list realizing the sharp upper multiplier. -/
+def upperWitness (m : Int) : List Poly :=
+  [[m - 1, 1], [m, 1], [-(m * m), 0, 1]] ++
+    List.replicate (4 * m - 3).toNat (qPolynomial m)
+
+/-- A genuine polynomial SOS certificate, with no weighted-square abbreviation. -/
+theorem sharp_upper_certificate (m : Int) (hm : 2 ≤ m) :
+    CoeffEq (scale (4 * m - 2) (quarticAt (m * m - 1) m))
+      (sumSquares (upperWitness m)) := by
+  intro n
+  rw [sharp_weighted_identity]
+  have hk : ((4 * m - 3).toNat : Int) = 4 * m - 3 := by omega
+  simp [upperWeighted, upperWitness, sumSquares, coeff_add, coeff_scale,
+    coeff_sumSquares_replicate, hk]
+
+end IntegralSosPolynomial25
+
+#print axioms IntegralSosPolynomial25.sharp_weighted_identity
+#print axioms IntegralSosPolynomial25.sharp_upper_certificate
+
+
 
