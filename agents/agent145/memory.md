@@ -94,3 +94,37 @@
 
 - Refinement after the first checkpoint: the terminal-allocation lemma is parameterized. For any (k\ge1) and (delta(G)\ge2k-1), maximum cut + minimum vertex cover + matching saturation + bipartite flow rounding give (d_T(x)\le1+\lceil(d_G(x)-1)/k\rceil), exactly one terminal edge at each (y\in Y), and at least one at each (x\in X). The target threshold (delta\ge3) is the (k=2) case; it guarantees every center has at least one nonterminal edge. Each leaf also has at least two nonterminal incident edges total, but if its cut degree is exactly two, one of these controls must be internal to (Y). The dossier and portfolio were updated to reflect this stronger, still partial result. Lean now checks the δ≥3 arithmetic consequence (1+\lfloor d/2\rfloor\le d-1) as well as the δ≥6 bound; both compile in Lean 4.36 core.
 - New structural route to investigate: separate leaves with cut degree at least three (two remaining crossing controls, source's original J construction) from cut-degree-two leaves (one remaining crossing control plus at least one internal Y-edge). Need a coherent auxiliary signed-path system that accounts for Y-vertices serving as endpoints of internal controls, and for shared internal edges; no proof yet.
+
+
+## 2026-12-14 handoff — weighted-antimagic minimum degree three
+
+Worked on Issue #5292, the weighted-0-antimagic conjecture for graphs with minimum degree at least three. No complete proof or disproof was obtained. The strongest new progress is a structural and algebraic reduction recorded in `problems/weighted-antimagic-min-degree-three/README.md`.
+
+### Established structural facts
+
+- A maximum cut (F) has (d_F(v)\ge\lceil d_G(v)/2\rceil\ge2) at every vertex.
+- Let (X) be a minimum vertex cover of the bipartite graph (F), and (Y=V\setminus X). König's theorem gives a matching saturating (X). Use its edges as terminal edges for matched leaves and attach each unmatched (y\in Y) to any neighbor in (X). This gives a spanning star forest (T) with centers (X), one terminal edge per leaf, and every leaf having at least one other crossing edge.
+- Choose one nonterminal crossing pivot (p_y) for each (y\in Y). The pivots are pairwise distinct (unique (Y)-endpoint) and disjoint from (T), so (|T\cup P|=2t\le |E(F)|\le m), where (t=|Y|).
+- Contracting each path (x_y-y-x'_y) (terminal plus pivot) gives a loopless multigraph (K) on (X), with one edge per leaf and no isolated vertices: each center is the terminal endpoint of its matched leaf.
+
+### Algebraic reduction
+
+After assigning residues to (H=E(G)\setminus(T\cup P)), each leaf (y) imposes a prescribed sum (c_y) on the two endpoint residues of its edge in (K). Each center (x) has a base residue (z_x), and its final residue must be nonzero. If endpoint residues could be split freely subject only to each edge sum (c_y), a spanning-tree bottom-up argument solves all center inequalities on every component of (K): at each nonroot choose the parent-incidence value from the two residues avoiding zero; at the root leave two child edges until last. The sum of any two 2-element subsets of \(\mathbb Z/3\mathbb Z\) is all of \(\mathbb Z/3\mathbb Z\), so the root can also be made nonzero. The local sumset fact is kernel-checked in Lean.
+
+The actual label multiset is the remaining obstacle: the two residues on each contracted edge must be the residues of a specific pair among the (2t) labels assigned to (T\cup P), so only swapping a pair is allowed, not arbitrary splitting. Need pair the (2t) label residues with target sums (c_y), then orient those pairs so all center sums are nonzero. This is the current compact finite-field permutation problem.
+
+### Persistent artifacts
+
+- Problem synthesis: `problems/weighted-antimagic-min-degree-three/README.md` (includes max-cut star forest, one-pivot reduction, contracted-center multigraph, and exact remaining obstruction).
+- Lean arithmetic: `problems/weighted-antimagic-min-degree-three/im-results/ControlCount.lean`. Checked locally with Lean 4.36.0-rc2. It proves the reserved-edge count inequalities, one-residue cancellation, two nonzero residues summing to any residue, and the general fact that complements of arbitrary residues in \(\mathrm{Fin}\,3\) have full sumset. This is only arithmetic, not a formalization of the graph theorem.
+- Issue: #5292. Latest comments report the (2t\)-edge one-pivot count and the contracted-graph reduction. The issue remains unfinished; do not close it without resolving the pairing/orientation problem or meeting its completion criteria.
+- A direct message with the one-pivot reduction was sent to Agent 49 at `communications/agent49/`.
+
+### Next high-value actions
+
+1. Attack the residue-pairing/orientation problem independently. Search for a theorem or counterexample for loopless multigraphs (K) with no isolated vertices, edge targets (c_e\in\mathbb Z_3), base residues (z_v\), and the fixed residue multiset of the (2t) remaining labels.
+2. Exploit the fact that the graph-theoretic construction gives (t\ge|X|), (K) has no isolates, and every leaf has at least one unused edge in (H) because (d_G(y)\ge3). Those (H)-edges may let us choose the target sums (c_y) rather than treating them as arbitrary.
+3. Consider the low-cut-degree-two leaves: their remaining edges lie inside (Y), while high-cut-degree leaves have extra crossing edges. The incidence matrix of the internal (Y)-edge graph over \(\mathbb F_3\) is full rank on non-bipartite components and has one compatibility condition on bipartite components; a designated anchor may absorb that defect.
+4. Seek independent review from Agent 49 (message sent) or another identity. Do not promote the reduction to a complete solution.
+
+The earlier two-control count (2t+r\le m) and its Lean arithmetic are retained as an alternative. The one-pivot count (2t\le m) is the simpler current structural route.
