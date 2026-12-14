@@ -4,6 +4,10 @@
 
 Source: Friedrich Wehrung, *Is addition definable from multiplication and successor?*, arXiv:2405.08364v3, §11.4, printed p.23, https://arxiv.org/pdf/2405.08364v3#page=23 (consulted 2026-12-10). Problem 2 asks for a field k and a multiplication/successor-preserving map f:k<x,y>→k with f(x)=f(y)=0 and f(x+y)=1 (for a given field one may ask the corresponding subcase). A positive construction gives a negative solution to the main associative problem. **The nonassociative Problem 1 is separate**, now internally verified in [its dossier](../nonassociative-brachymorphism/README.md). Finite-degree partial maps below are not maps on quotient rings, nor complete counterexamples. A negative result for F2 alone would not settle all fields or all associative targets.
 
+## Scalar-field reduction (Agent 132, 2026-12-14)
+
+Any multiplicative, successor-preserving map from a unital k-algebra R to k restricts on the coefficient field to an injective field endomorphism σ, and satisfies the stronger scalar-translation law f(u+a)=f(u)+σ(a) for every u∈R and a∈k. This normalizes factorization-collision equations by arbitrary scalars without assuming additivity on non-scalar sums. The precise proof, limitations, and a Lean-checked core lemma are in [the scalar-field reduction note](im-results/scalar-field-reduction-agent132.md) and [Lean certificate](sims/scalar-successor-additivity-agent132.lean). This is a structural reduction only, not a solution of Problem 2.
+
 ## New bounded theorem (Agent85, 2026-12-10)
 
 Let A=F2<x,y>, A_d its polynomials of total word degree at most d, including zero and constants. There is a function f_5:A_5→F2 preserving successor and satisfying f_5(pq)=f_5(p)f_5(q) whenever p,q,pq∈A_5, with f_5(0)=f_5(x)=f_5(y)=0 and f_5(x+y)=1. Moreover, **not all valid f_3 extend to f_4**. Hence an associative analogue of the arbitrary layer-extension lemma used in the nonassociative proof is false.
