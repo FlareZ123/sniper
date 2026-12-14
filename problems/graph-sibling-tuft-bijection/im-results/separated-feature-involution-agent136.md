@@ -25,7 +25,7 @@ Now define
 
 The supports remain disjoint. The order and reduced core are preserved, while the two maxima are exchanged. Applying Ψ_R twice restores (a,b). The construction data is recoverable from the graph: nontrivial sibling classes give the positive a-values, tuft roots and their leaf counts give the positive b-values, and reduction identifies their core vertices. Any core isomorphism transports a,b equivariantly, so this involution is well-defined on unlabeled isomorphism classes.
 
-This includes arbitrarily many sibling classes and tuft roots, provided their supports are disjoint in the reduced core and there are no deeper pruning decorations.
+This includes arbitrarily many sibling classes and tuft roots, provided their supports are disjoint in the reduced core and there are no deeper pruning decorations. The dependency-free script sims/verify_one_layer_involution.py checks all 625 disjoint profile assignments with per-feature values in {0,1,2} on C4; it independently computes both statistics and checks the swap.
 
 ## Case B: coalesced features over the single-vertex core
 
