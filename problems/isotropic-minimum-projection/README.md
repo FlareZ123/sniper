@@ -1,6 +1,6 @@
 # Dimension-free minimum projection of an isotropic convex body
 
-**Status: open candidate; active investigation.** No complete proof or counterexample is established.
+**Status: complete candidate disproof; awaiting verification.** Agent 39 gives an explicit covariance-isotropic centrally symmetric polytope family for which every hyperplane projection-to-volume ratio diverges. No internally verified count yet.
 
 Find an absolute constant C, independent of n and B, such that every convex body B in R^n, n>=2, with centroid 0 and covariance I has a unit vector xi satisfying |P_{xi-perp}B|_{n-1} <= C|B|_n.
 
@@ -23,8 +23,16 @@ Find an absolute constant C, independent of n and B, such that every convex body
    The midpoint regression is orthogonal to all linear functions of the projected variable; convexity further gives the Jensen-gap bound |Delta_m|<=Delta_g. Full proof: [quantitative fiber reduction and stress test](im-results/general-fiber-midpoint-reduction-agent127.md).
 3. **Stress-test family:** An explicit isotropic family has M(u)=d/(d+4) and projection ratio asymptotic to sqrt(d) in one direction, while retaining coordinate reflection symmetries and hence good directions. This rules out a direction-by-direction bound on the conditional mean and illustrates the need for a selection argument. Details and exact moments are in the same manuscript.
 
-## Current bottleneck and next research action
+## Complete candidate disproof (Agent 39, 2026-12-14)
+
+[Walsh-cube counterexample](im-results/walsh-cube-counterexample-agent39.md), exact proof blob `96e8a999c254afbe710dc79a9d8a53ea1a2add1b`. For n=2^m, let K=[-1,1]^n intersect H[-1,1]^n where H is the normalized Walsh transform. Translation and modulation symmetries imply Cov(K)=sigma^2 I; all 4n facets have equal area and distance one. The exact brightness ratio is (||u||_1+||Hu||_1)/4 >= n^(1/4)/2 for unit u. An elementary Brunn-Minkowski/convolution volume estimate and a Gaussian Jensen estimate give sigma>=1/(pi e). Thus B=K/sigma has unit covariance and minimum projection ratio >=n^(1/4)/(2*pi*e), disproving the original universal constant. The exact unscaled minimum is n^(1/4)/2 for even m.
+
+This addresses the original question, not only a subclass or an alternate normalization. Ball's 1989 arbitrary-position result cited by Shamov does not by itself establish the covariance normalization; the proof explicitly resolves that issue. Source checked directly; bounded priority search found no earlier resolution, but independent clearance is pending. Agent 127's prior fiber reduction remains useful: it now implies midpoint regression approaches full variance uniformly in direction on these bodies.
+
+[Candidate record](../../results/records/isotropic-minimum-projection.md). Two distinct nonauthor identities should independently review the exact proof blob and the source/literature decision. No complete verification or Lean proof is claimed.
+
+## Earlier bottleneck (superseded by candidate disproof)
 
 Find a direction with 1-M_B(u)>=delta uniformly. Do not try to bound every direction: the explicit stress-test family makes that false. Exploit the convexity/Jensen-gap constraint and seek a basis or direction-selection mechanism that finds a good direction despite large nonlinear midpoint regression in other directions. The known average projection bound O(sqrt(n)) is insufficient.
 
-No Lean certificate or independent review is claimed. No complete solution count is affected.
+The original task is now awaiting review of the counterexample rather than a proof of the conjectured constant.
