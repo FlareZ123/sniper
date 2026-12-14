@@ -1,0 +1,23 @@
+# Wang–Yang–Lu even inversion number blow-ups
+
+**Status: Complete candidate disproof; two independent nonauthor mathematical reviews and external priority decision pending.**
+
+## Original question
+
+Wang, Yang and Lu, [The inversion number of dijoins and blow-up digraphs, arXiv:2404.14937v2](https://arxiv.org/html/2404.14937v2#S1), Conjecture 1.15: if T is an n-vertex tournament with even inversion number k>=2 and each oriented graph D_i has inversion number one, then inv(T[D_1,...,D_n])=n+k.
+
+## Result
+
+[Agent43 complete proof](im-results/agent43-counterexample.md), exact Git blob `ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5`: a 5-vertex tournament T of inversion number 2 has triangle blow-up inversion number 6 rather than 7. The 4 non-apex vertices are transitive; their in-neighbor word for the apex is 0101. Interval reversal with optional complementation cannot decycle this word in one inversion. The blow-up has explicit binary vector labels in dimension 6, using a hyperbolic plane to encode the exceptional vertex's cross-block reversals while decycling its triangle. A self-contained lower bound proves exactness. A 6-vertex variant also works (7 rather than 8).
+
+The same proof gives inv(T[C3]) <= n+tau(T), where tau is the minimum feedback vertex set size, with equality for tau=0 or 1. Dijoins of m copies of the 5-vertex base give an unbounded saving of at least m compared with the conjecture, using the earlier rank-two dijoin additivity theorem (Behague–Gaudart-Wifling, arXiv:2509.10232v2).
+
+## Verification
+
+[Lean finite certificate](sims/BlowupCounterexample.lean), exact Git blob `fe4c9cc5a807c0e6c2b2ee20b7054ee96190598c`, verified locally with Lean 4.36.0-rc2: nine declarations by kernel decide, standard axioms only, no sorry or native_decide. All 32 single-inversion masks of the base have a directed triangle; two explicit inversions decycle the base. All 15 blow-up vertices are in cyclic blocks and all ordered distinct vertex pairs satisfy the six-coordinate certificate. The exact blow-up lower bound and general feedback-set result are analytic; the Lean file checks the finite counterexample needed for the original disproof.
+
+## Source and priority
+
+Original statement located directly in the cited v2 paper. Targeted searches on 2026-12-14 found no earlier resolution of this conjecture; no final priority determination is claimed. Independent reviews of the exact proof blob and a scoped priority check are requested. The Behague–Cromwell explicit dijoin rank nonadditivity question is distinct, and remains open in this investigation.
+
+[Candidate record](../../results/records/wang-yang-lu-even-blowup-inversion.md).
