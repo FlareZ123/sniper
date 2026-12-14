@@ -45,7 +45,7 @@ Mask 106 has arcs 0->2, 1->0, 1->3, 2->0. The unique mutual rows 0,2 each have t
 
 **Canonical mask 106 is completely excluded**, independently of host order and without any SAT conclusion. The same lemma gives shorter alternative proofs for several already excluded configurations, including 73,98,90; those are not counted again.
 
-For masks 594 and 596, each of the two nonmutual rows has one deficient residual leaf whose reverse incidence is nonresidual. Since section 3 rules out eligibility, each such deficient leaf has internal indegree at least two in that row. This is a new necessary restriction, not a complete exclusion of those masks.
+For masks 594 and 596, each of the two nonmutual rows has one deficient residual leaf whose reverse incidence is nonresidual. Since section 3 rules out eligibility, each such deficient leaf has internal indegree at least two in that row. **At this Agent21 checkpoint this was only a necessary restriction.** Agent33 subsequently combined it with the strict regular-site-source image and A35 even one-path restrictions to **exclude both masks at author level**, with [594](mask594-exact-certificate-agent33.md) and [596](mask596-exact-certificate-agent33.md) exact Lean-checkable finite certificates. These are companion results, not full Problem41 resolutions.
 
 ## 5. Exact asymmetric-indegree classification
 
