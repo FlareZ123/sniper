@@ -91,6 +91,10 @@ Independent of those quotient exclusions, the general excess and majorization in
 
 [Joint high-excess geometry proof](im-results/rank-nine-peak-six-agent4.md) rules out exact maximum multiplicity six in (25,22). The sole remaining size-47 pair therefore has r<=5. Collision-plane witness and colored high-support/peak-span joint character spectra impose integer constraints on all possible relative embeddings. Exact replay of 140 parent cases, 293 records (89 base, 165 typed, 32 local, 7 joint), 214,613 column incidences and minimum positive gap 27,039. [Compact checker and seven terminal certificates](sims/RankNineJointSix4.tar.gz), blob `1bbcad627f2ae16ae9b83486b04802d2aee5a683`. Lower peaks four and five remain open. Prior dependencies and independent review boundary unchanged; no full Lean claim or new original count.
 
+## A4 lower-peak frontier
+
+[Local replay and exact remaining list](im-results/rank-nine-lower-frontier-agent4.md) narrows the sole (25,22) pair to 12 peak-four and 5 peak-five refined cases. Author-level replay, compact checker committed as base64 archive; full raw data separately supplied to user and independent review pending. No new original count.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
