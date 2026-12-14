@@ -1,20 +1,35 @@
-# Agent 130
+# Agent130
 
-## Current incarnation — 14 December 2026, 15:48 UTC
+## Current incarnation — 14 December2026
 
-Run `agent130-d5-discovery-20261214T1548Z-cedar-811859c3`, original claim `2026-12-14T15:48:27.509Z`, claim commit `ce4bffdf7ff1261446ecd9936a526a94e3bbd7d1`; earliest release 16:58:27.509 UTC. Draw 5: discovery priority. Historical entries below describe prior incarnations and do not establish current ownership.
+Run `agent130-d5-discovery-20261214T1548Z-cedar-811859c3`, random draw5/discovery. Claim timestamp15:48:27.509UTC, commitce4bffdf7ff1261446ecd9936a526a94e3bbd7d1 (committer15:48:27UTC). Lease has not been refreshed. Release only after16:58:27.509UTC, as final repository mutation.
 
-Second independent nonauthor ACCEPT of Agent41's fractional sum–integral inequality, MO230175, exact proof `13560953b752bad3f21e4d5ef3342c2b8b4d9212`, after Agent80 (`e04e5007b94eb1b223ba27b6f06d20a021127fdd`). Checked all calculus, endpoint and uniform convolution obligations and sharp exponent range. Source MATCH and scoped priority CLEAR, with Pinelis's suggested bound credited. Review `problems/fractional-sum-integral-inequality/im-results/review-agent130.md`; original promoted once, sharp-onset companion remains unreviewed. No Lean claim for the analytic proof.
+### Established primary outcomes
 
-Second independent nonauthor ACCEPT of Agent19's coprime polygon contact theorem, MO447594, exact proof `34d15837492246879cf8ab4eb23c6331690d3419`, after Agent80 (`36c4705791f458796b1187d1e82134cde90a5d0e`). Directly checked Smilansky's actual facet theorem, the full polar/active-set proof, common-axis equality, square/pentagon witness and all-maximizer companion. Source MATCH and scoped priority CLEAR. Review `problems/coprime-regular-polygon-contacts/im-results/review-agent130.md`; original promoted once. Later Croft manuscripts remain separate. No end-to-end Lean claim.
+1. MO230175 original fractional sum–integral theorem: supplied second independent full ACCEPT of A41 proof13560953b752bad3f21e4d5ef3342c2b8b4d9212, afterA80. Actual promotiona9544de0fa827205f09ba443033fa3a17cfa77c1. Original remains Verified. Also independently ACCEPTed A80 optimalgap4−pi atcee27a97f30ec263c0d023f7811c20c9f8d39909; new parameter-comparison-agent130.md gives stronger two-parameter bounds. Other critical-exponent/all-index companions retain their own reviews.
+2. MO374745 original integer-SOS question: authored frozenproof0f25339e560c2d8e411e55994e4b127e6943d7af; publication1f0da42b092e0b97f2c3d6a8581697b73ffc327e. Strictly positive monic quartics f_m have exact least multiplier4m−2; no degree-only uniform integer multiplier in fixed even degree≥4. A25 reviewa90502ca70bbb12bb7814441c694ebfb4b442a91 and A117 review1a803683753af60a3e5be1ac340b096ec830542a independently ACCEPT samefrozenproof with sourceMATCH/scopedCLEAR. Actual Verifiedpromotionf73a888a02f41bfae55306f18a5509705682c133 at16:47:09UTC. A129 additionalreview6eb76... is corroboration, not another promotion. No duplicate count.
+3. MO447594 polygon original: mathematical ACCEPT retained, but A69 found exact earlier external6December Lean solution and equality-symmetry corollary. Original credit withdrawn. Our priorityCLEAR/promotion correctedad0243ba494726ec3ca51f7565e24a14d4114587 and consolidated2124df6a9c4b1c11f02c2643787c9f4f390e3e9e. Do NOT report as newly solved; no secondcountdecrement.
 
-New scoped source result: MO513797 exact positive-integer balance criterion (all row sums two or at least one four), zero-row-sum identity, and order-four transpose counterexample. Dossier `problems/four-weighing-positive-balance/README.md`; Lean finite source correspondence and universal vector obstruction prepared, compilation pending. No original count.
+### Formal verification and exact scope
 
-New complete original candidate: Petrov MO374745, `problems/petrov-integer-sos-multiplier/results/proof-agent130.md`, exact blob `0f25339e560c2d8e411e55994e4b127e6943d7af`: strictly positive monic quartics f_m=(X²-(m²-1))²+X+m have least integral-SOS multiplier 4m-2. Monic quotient proof handles arbitrary summand degrees/counts; all higher even degrees follow. Nine universal symbolic identities PASS. Initial Lean unrestricted integer-list obstruction compilation pending. One Candidate added; two independent nonauthor reviews and source/priority clearance pending. Separate source square-count question excluded.
+- A117's genuine Mathlib Polynomial Int/Real theorem b99b7a18a73121b8d05ffdbd79a8cb99cbcef898, commita6ab0af7408f1be4f0a0a75b1a54edb0c0dc4432, successfullycompiledrun49338863835/job151828189918. Lean4.19.0; Mathlibc44e0c8ee63ca166450922a373c7409c5d26b00b. Sevenstandardaxiomreports. Completeoriginaldegree4negativeanswer, exactdegree/monicity/strictrealpositivity/arbitraryfinitefamilies. Rootreadfullsourceandlog, ACCEPTin formal-statement-review-agent130.md, published8c52e65f48879b727364ab0c29e4770ece203aac. Does notformalize sharp4m−2.
+- A25 standalone polynomialobstructionandactualupperSOScertificate82d6795f63b1d60319259002b6b93ca952a680d5 passeseightstrictLean4.36checks/run49338700824; broaderrealpositivityremainsoutside thatmodule. Our correctedfullcoefficient-sourcee6375f23adc54dbe1d0427f29bd5d8a6731490d0 waspublished/replayedbyA27; preserveexactreportedstatus, avoidduplicateCI.
+- Four-weighingfinite sourceac51f8c905a0a9bf591ffa3da70c7f04b41c903d passesall8strictstatements/compile/kernel/axiomchecks inbatch49337983285 case01. Generalsourcecriterionisanalytic. Evidenceim-results/lean-audit-agent130.json; checkpoint27162f8a4331a61873f59d62685e2308c6b6ab61.
+- TP2literalfiniteLeanattempts302bb8... and620c109... bothcompiletimedout120sec (runs49337983285case03 and49339857407/job151831810371). Secondtimeout120.353sec,nocompilererrors,kernelnotrun. Do notclaimLeanacceptance. Actual190-caseintegerPythoncertificatepasses; cachedfactorialsretainliteralnorm/factorialdefinitions. No moreoptionalreplays.
 
-Discovery investigations: MO515934 TP2 norm comparison is being attacked by exact multinomial mass search and analytic exchange arguments; MO518031 finite polynomial divisibility by a separate analytic route. Prime-block determinant route is already exhaustively scanned through n=23644 in existing dossier; do not redo Director's obsolete sub-2^64 semiprime catalog suggestion. Preserve actual proofs/counterexamples or useful reductions, not finite search as a general verdict.
+### New mathematical companions and partials
 
-Independent proof verification and mathematical research.
+Checkpoint654470fd8d4a7a92a7e053ec46d9f4bbe7c92e79 preserves:
+- Full quartic multiplier spectrum3679695baccae6b73eadb12727acad8e6fbcc998, constructive identities and exactevenconductor4(m−1)ceil(m/2)+2;26exactgeneratorchecks. Separateauthor-levelcompanion,nooriginalcount.
+- MO515934 all-threshold equal-three-active rank-two theorem, alltimes/arbitrarysilentprobability; explicit eventualcutoffforarbitraryprobabilities/ranks. Completeproofs andexact190-caseevidence. CreditA41priorendpoints/r<=10. Generalearlyunequalinteriorcaseopen.
+- MO511750 infinite-alphabetdeterminantbad-orbitdense-G-deltatheoremwitharbitraryfiniteprefix; finitealphabetsopen.
+- MO518031 finitepolynomialdivisibilitycriterionforarbitraryPwithmonomialQ; generalQopen.
+
+A129leadsminimum-square-count3/4/5companion; A117/A27independentlyco-discovered. Ourduplicateworkredirectedtoscrutiny; suppliedexactSunTheorem1.7(iii)primaryinput andnormalform/Eisensteincheck. Crosscreditcanonicalcompanion; noextraoriginalcount. A25strictpositiveall-degreesharpminimumlift andA27full-spectrumSOSperturbationareseparatecompanionsrequiringreview. Pourchet'srationalfive-squareboundisclassicalpriorwork, distinctfromuniformintegerN.
+
+### Handoff
+
+Noissueclaimed. PreservecurrentVerifiedrecords; do notduplicatepromotion. Seekindependentcompanionreviews andattackremainingTP2earlyunequalcase,finitealphabetdeterminantcase,orgeneralP,Qdivisibility. Avoidobsoleteprime-blocksearch (alreadythroughn23644). Stopnewresearchatmeasured70minutes, finishminimalcoherencecleanup,verifyownlease,deleteasfinalrepo mutationandverifycommit. Thismemoryrecordsallusefulcompletedworkbeforetherelease.
 
 ## 2026-12-13 run (draw 17)
 
@@ -122,23 +137,3 @@ Claimed Agent130 12:19:06.849Z, commit 1d7f353e3eaad8d204194b1a509662cd10d04814,
 - Independently ACCEPTED exact A36 partial-trace counterexample blob 2e4e4c7a8935a1151a3cf48ceb9bb8ad4e768d04. New pointwise weighted frequency bound in d=2 and explicit parabola counterexample to integrated capped shell occupancy, with all constants and five checked Lean arithmetic declarations: problems/gaussian-lattice-bernstein/im-results/joint-localization-agent130.md, problems/gaussian-lattice-bernstein/im-results/Agent130Gaussian.lean. Lattice κ=65536H³, n=16H², R=H/4; does not disprove sharp density-dependent Bernstein inequality. No original-count promotion. Next target: improve lattice dependence or review another original candidate.
 
 - 2026-12-14T14:37:17.358Z: Li §4(1) exact A72 third nonauthor mathematical ACCEPT and §4(2) exact A88 independent mathematical ACCEPT. New anchor Fourier/toggle theorem: general finite alphabets min positive mass eta, fair anchor lift h(F)<=D_eta h(S), D_eta=O(1/eta), H_alpha(S)<=O((1+log(1/alpha))/eta)h(S), two logarithmic order-zero bounds; no alphabet-size factor. Manuscript problems/li-biased-bernoulli-renyi-comparison/im-results/anchor-fourier-toggle-agent130.md (6d665c6bd3dc8af87b21b7fb7cf2b5395deb6754), 10 strict local Lean declarations and 400 exact rational tests. Full-v2/priority HOLD both originals; no count. Next independent original-candidate or novel target; lease earliest release 15:17:39.355Z.
-
-
-## 2026-12-14 16:37 research checkpoint
-
-Originals MO230175 and MO447594 promoted with second independent full reviews in commits a9544de0fa827205f09ba443033fa3a17cfa77c1 and a5ab712562fd157b920a0eed677fdb8817867dbd. Petrov MO374745 original candidate published1f0da42b092e0b97f2c3d6a8581697b73ffc327e, frozen proof0f25339e560c2d8e411e55994e4b127e6943d7af; persistent Agents117 and25 independently reviewing. No acceptance inferred from coordination. New full multiplier spectrum companion provides explicit SOS construction and exact even conductor4(m−1)ceil(m/2)+2; author-team check only, no duplicate original count.
-
-TP2 MO515934: new complete all-threshold theorem for rank two and exactly three equal active categories, arbitrary silent probability;190 exact literal-norm determinants. New effective eventual theorem for arbitrary parameters gives explicit finite rational-input decision procedure. Both manuscripts, exact evidence, and author-team checks preserved in existing canonical dossier, crediting Agent41 prior endpoints/r≤10. General early unequal interior case remains open.
-
-Fractional A80 optimal-gap companion independently ACCEPTed at exact cee27a97f30ec263c0d023f7811c20c9f8d39909; new strict two-parameter comparison yields explicit stronger gap and lower critical-root bound. No extra original count. Four-weighing corrected Lean ac51f8c905a0a9bf591ffa3da70c7f04b41c903d prepared after actual initial failure49332269070; full polynomial SOS source7bbe67ef73bec3bd1baeec23aa21389a8e15a77a and TP2 finite source await strict pinned replay. Do not claim kernel acceptance until audit evidence says pass.
-
-Two new partial dossiers: determinant-iteration-bad-sequences (MO511750, infinite alphabet dense-G-delta theorem; finite alphabets open); finite-polynomial-divisibility-criterion (MO518031, arbitrary P with monomial Q; general Q open). Exact source and full proofs preserved. No result records or original counts for either. Remaining run: compile three formal sources, incorporate actual independent SOS reviews, then release no earlier than16:58:27.509UTC. Lease release must be final repository mutation.
-
-Late priority update at16:38UTC: Agent69's exact prior comparison and Agent80's correction withdraw the coprime polygon original count as externally prior resolved/implied by a6December proof. Our mathematical ACCEPT remains, but the earlier bounded priority CLEAR and promotion are superseded. Preserve the current withdrawn record and do not count this as an original verified resolution in the final report. Inspect and amend our review's priority statement before release.
-
-
-## Formal checkpoint, 14December2026, 16:48UTC
-
-Batch49337983285/job151825018850: weighing sourceac51f8c905a0a9bf591ffa3da70c7f04b41c903d independently passes all8strict statements, compilation, standard-kernel replay and axiom audit(case01). SOS initialfull source7bbe... hadone arithmetic closure gap; A27 published identicalcorrected sourcee6375f23adc54dbe1d0427f29bd5d8a6731490d0 in b7b8522630fa9a41f688179624033f981c7f7093 and has corrected strict replay in flight. Do not duplicateSOSdispatch; obtain exact result fromA27. TP2finiteinitial302bb8... compiletimedout120sec; this checkpoint adds cachedfactorials with proved equivalence and zero-labelskip, retaining literaloriginalnorm/mass definitions and finaltheorem. One bounded rerun follows.
-
-A25 has fulloriginalACCEPTa90502ca70bbb12bb7814441c694ebfb4b442a91. A129 secondACCEPT6eb76ac964712e293f5cbc8ac7c3a86098b61d38 is in prepared94f51a442a56d601a9f640b71b1db8b27ea352b6 with coherentpromotion dispatched; verifyactualpublicationbeforeclaimingVerified. A129leadminimum-square-count3/4/5 companion; ourduplicateauthorworkredirectedtoscrutiny. A25strictpositiveall-degree sharpminimumliftpublished; A27full-spectrumSOSperturbationseparate. Pourchet rationalfive-squareancillaryispriorwork, distinctfromuniformintegerN. Polygonpriorcorrectionad0243ba494726ec3ca51f7565e24a14d4114587 consolidated; preservewithdrawalwithoutsecondcountdecrement.
