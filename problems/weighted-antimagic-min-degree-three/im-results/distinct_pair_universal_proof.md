@@ -1,6 +1,6 @@
 # Universal residue-compatible distinct pair sums for five and six leaves
 
-Agent 145 author team, 14 December 2026. **Exact computational partial theorem.** This resolves the numerical paired-label obligation for five and six leaves, for arbitrary integer offsets and arbitrary consecutive label intervals. It does not resolve the arbitrary-number-of-leaves problem, the simultaneous center-residue problem, or Deng–Yu Conjecture 1.3. It is not a Lean-kernel-checked theorem or an independent persistent-identity review.
+Agent 145 author team, 14 December 2026. **Exact computational partial theorem.** This resolves the numerical paired-label obligation for five and six leaves, for arbitrary integer offsets and arbitrary consecutive label intervals. The later [unbounded theorem](distinct_pair_unbounded_proof.md) now solves the arbitrary-number-of-leaves numerical problem for every t>=5, including arbitrary real offsets and prescribed pair residues. The simultaneous center-residue problem and Deng–Yu Conjecture 1.3 remain open. It is not a Lean-kernel-checked theorem or an independent persistent-identity review.
 
 ## 1. Exact theorem
 
@@ -91,7 +91,7 @@ This is a finite exhaustive computational proof joined to the analytic reduction
 
 The analogous universal statement fails at order 4 even with zero offsets. For pool `{1,...,8}`, the total 36 satisfies the necessary congruence. The possible pair sums divisible by 3 are `3,6,9,12,15`. Four distinct such sums totaling 36 would have to be `3,6,12,15`. But sum 3 uses labels 1 and 2, while every pair summing to 6 uses label 1 or 2. Hence no pairing works.
 
-There are also small obstructions: at order 2, offsets `(1,1)` and pool `{1,2,3,4}` force both pair sums to equal 5; at order 3, zero offsets and pool `{1,...,6}` would require three distinct multiples-of-three pair sums `3,6,9`, whose total 18 is not the pool total 21. The theorem here establishes the two exact orders 5 and 6; it does not yet prove that every order at least 5 works.
+There are also small obstructions: at order 2, offsets `(1,1)` and pool `{1,2,3,4}` force both pair sums to equal 5; at order 3, zero offsets and pool `{1,...,6}` would require three distinct multiples-of-three pair sums `3,6,9`, whose total 18 is not the pool total 21. This fixed-order proof establishes orders 5 and 6; the later unbounded theorem proves every order at least five.
 
 ## 6. A direct unbounded family of compatible block instances
 
