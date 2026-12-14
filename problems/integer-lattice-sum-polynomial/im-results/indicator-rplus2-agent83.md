@@ -1,15 +1,15 @@
-# Exact binary rank-`r`, excess-two minimum in the nonnegative sector
+# Exact binary rank-\(r\), excess-two minimum in the nonnegative sector
 
-**Status:** New author-level companion theorem. It completely solves the residue (s=r+2) when the correction multiplicities are nonnegative. It does **not** solve the unrestricted signed-multiplicity problem, and it does not change the status or solution count of MO 484639.
+**Status:** New author-level companion theorem. It completely solves the residue \(s=r+2\) when the correction multiplicities are nonnegative. It does **not** solve the unrestricted signed-multiplicity problem, and it does not change the status or solution count of MO 484639.
 
 ## Theorem
 
-Let (r\ge 3), (s=r+2), and let (g_1,\ldots,g_s\in\mathbb F_2^r\setminus\{0\}) be a spanning multiset (repetitions are allowed). For (t\in\mathbb F_2^r), put
+Let \(r\ge 3\), \(s=r+2\), and let \(g_1,\ldots,g_s\in\mathbb F_2^r\setminus\{0\}\) be a spanning multiset (repetitions are allowed). For \(t\in\mathbb F_2^r\), put
 \[
 W_t=\#\{i:t\cdot g_i=1\},\qquad
 Z(x)=2^{-r}\sum_{t\in\mathbb F_2^r}x^{W_t},\quad 0<x<1.
 \]
-Write (s=3m+j), (j\in\{0,1,2\}), and set (v=(1-x)/(1+x)), (A=(1+x)/2). Then
+Write \(s=3m+j\), \(j\in\{0,1,2\}\), and set \(v=(1-x)/(1+x)\), \(A=(1+x)/2\). Then
 \[
 \boxed{\min Z(x)=A^s\bigl(1+F_s(v)\bigr),}
 \]
@@ -22,53 +22,57 @@ v^{2m}+2v^{2m+1},&j=1,\\
 2v^{2m+1}+v^{2m+2},&j=2.
 \end{cases}
 \]
-The minimum is attained, and equality holds exactly when the three nonzero words of the two-dimensional kernel described below have the balanced weight multiset displayed in (F_s). In particular, every minimizer is in fact a set of (s) distinct nonzero generators: the optimal kernel has minimum nonzero weight at least three, so neither a zero column nor a repeated column is possible.
+The minimum is attained, and equality holds exactly when the three nonzero words of the two-dimensional kernel described below have the balanced weight multiset displayed in \(F_s\). In particular, every minimizer is in fact a set of \(s\) distinct nonzero generators: the optimal kernel has minimum nonzero weight at least three, so neither a zero column nor a repeated column is possible.
 
-This is an exact result for **all nonnegative integer correction multiplicities** of total (r+2), not merely for (0/1) corrections.
+This is an exact result for **all nonnegative integer correction multiplicities** of total \(r+2\), not merely for \(0/1\) corrections.
 
 ## Proof
 
-Treat the multiset as the columns of a rank-(r) matrix (G:\mathbb F_2^s\to\mathbb F_2^r). Its kernel (K) has dimension two. Choose a basis (u,v_0\) of (K) (the symbol (v_0) is distinct from the real parameter (v)). Partition the (s) coordinate positions by the column ((u_i,(v_0)_i)\in\mathbb F_2^2), and let
-- (a) count type ((1,0));
-- (b) count type ((0,1));
-- (c) count type ((1,1));
-- (d) count type ((0,0)).
+Treat the multiset as the columns of a rank-\(r\) matrix \(G:\mathbb F_2^s\to\mathbb F_2^r\). Its kernel \(K\) has dimension two. Choose a basis \(u,v_0\) of \(K\) (the symbol \(v_0\) is distinct from the real parameter \(v\)). Partition the \(s\) coordinate positions by the column \((u_i,(v_0)_i)\in\mathbb F_2^2\), and let
+- \(a\) count type \((1,0)\);
+- \(b\) count type \((0,1)\);
+- \(c\) count type \((1,1)\);
+- \(d\) count type \((0,0)\).
 
 The three nonzero kernel words have weights
 \[
 a+c,\qquad b+c,\qquad a+b.
 \]
-All three are positive, so at most one of (a,b,c) is zero.
+All three are positive, so at most one of \(a,b,c\) is zero.
 
 Character expansion gives the exact identity
 \[
 Z(x)=A^s\sum_{U\in K}v^{|U|}
 =A^s\left(1+v^{a+c}+v^{b+c}+v^{a+b}\right).
 \]
-Indeed, (x^{W_t}=A^s\prod_i(1+v(-1)^{t\cdot g_i})); after expansion, averaging over (t) retains precisely those subsets of positions whose column-sum is zero, namely the words of (K).
+Indeed,
+\[
+x^{W_t}=A^s\prod_i\left(1+v(-1)^{t\cdot g_i}\right);
+\]
+after expansion, averaging over \(t\) retains precisely those subsets of positions whose column-sum is zero, namely the words of \(K\).
 
-If (d>0), changing one ((0,0)) coordinate to any one of the three nonzero coordinate types increases two of the three nonzero kernel weights by one and leaves the third fixed. Since (0<v<1), this strictly decreases the displayed sum. Repeating shows that a minimizer has (d=0).
+If \(d>0\), changing one \((0,0)\) coordinate to any one of the three nonzero coordinate types increases two of the three nonzero kernel weights by one and leaves the third fixed. Since \(0<v<1\), this strictly decreases the displayed sum. Repeating shows that a minimizer has \(d=0\).
 
-Now (a+b+c=s). If two of (a,b,c) differ by at least two, say (a\ge b+2), replace ((a,b,c)) by ((a-1,b+1,c)). The third kernel weight is unchanged; the other two change from (a+c,b+c) to (a+c-1,b+c+1). With (p=b+c), (q=a+c), the exact exchange identity is
+Now \(a+b+c=s\). If two of \(a,b,c\) differ by at least two, say \(a\ge b+2\), replace \((a,b,c)\) by \((a-1,b+1,c)\). The third kernel weight is unchanged; the other two change from \(a+c,b+c\) to \(a+c-1,b+c+1\). With \(p=b+c\), \(q=a+c\), the exact exchange identity is
 \[
 v^p+v^q-v^{p+1}-v^{q-1}
 =(1-v)(v^p-v^{q-1})>0.
 \]
-Thus every such transfer strictly decreases the objective. Repeated transfers terminate at, and only at, triples whose entries differ by at most one. These are the balanced triples: ((m,m,m)), ((m+1,m,m)), or ((m+1,m+1,m)) according as (s\equiv0,1,2\pmod3). Their pairwise sums give exactly (F_s(v)).
+Thus every such transfer strictly decreases the objective. Repeated transfers terminate because \(a^2+b^2+c^2\) decreases by \(2(a-b-1)>0\) at each transfer; the terminal triples, and only those, have entries differing by at most one. These are the balanced triples: \((m,m,m)\), \((m+1,m,m)\), or \((m+1,m+1,m)\) according as \(s\equiv0,1,2\pmod3\). Their pairwise sums give exactly \(F_s(v)\).
 
-It remains to show that the balanced kernel is realizable by nonzero spanning columns. Take a (2\times s) matrix (H) whose columns have the three types ((1,0),(0,1),(1,1)) with balanced multiplicities. Its row space (K) has dimension two. Its three nonzero words have minimum weight
+It remains to show that the balanced kernel is realizable by nonzero spanning columns. Take a \(2\times s\) matrix \(H\) whose columns have the three types \((1,0),(0,1),(1,1)\) with balanced multiplicities. Its row space \(K\) has dimension two. Its three nonzero words have minimum weight
 \[
 s-\lceil s/3\rceil=\lfloor 2s/3\rfloor\ge3
 \]
-because (s=r+2\ge5). Let (G) be a generator matrix of (K^\perp), of rank (s-2=r). A zero column of (G) would put a weight-one vector in (K); two equal columns would put a weight-two vector in (K). Neither exists. Hence the columns of (G) are distinct and nonzero, and they span (\mathbb F_2^r). This realizes the bound and proves the theorem.
+because \(s=r+2\ge5\). Let \(G\) be a generator matrix of \(K^\perp\), of rank \(s-2=r\). A zero column of \(G\) would put a weight-one vector in \(K\); two equal columns would put a weight-two vector in \(K\). Neither exists. Hence the columns of \(G\) are distinct and nonzero, and they span \(\mathbb F_2^r\). This realizes the bound and proves the theorem.
 
 ## Signed corrections: exact coset-weight-enumerator reduction
 
-The remaining signed problem has a useful exact coding-theoretic reformulation. Let (z_g\in\mathbb Z) have total (s=r+2), and define its negative mass
+The remaining signed problem has a useful exact coding-theoretic reformulation. Let \(z_g\in\mathbb Z\) have total \(s=r+2\), and define its negative mass
 \[
 M=\sum_g\max(0,-z_g).
 \]
-Make a list of (L=s+2M) nonzero columns: (z_g) positive copies of (g) when (z_g>0), and (-z_g) negative copies when (z_g<0). Let (C\subseteq\mathbb F_2^L) be the binary linear code generated by the row vectors of this column matrix, so (dim C=r) and (C) has no zero coordinate. Let (\epsilon\in\mathbb F_2^L) be the indicator of the negative copies, with (\operatorname{wt}(\epsilon)=M). For the codeword (c_t=(t\cdot g_i)_i\in C),
+Make a list of \(L=s+2M\) nonzero columns: \(z_g\) positive copies of \(g\) when \(z_g>0\), and \(-z_g\) negative copies when \(z_g<0\). Let \(C\subseteq\mathbb F_2^L\) be the binary linear code generated by the row vectors of this column matrix, so \(\dim C=r\) and \(C\) has no zero coordinate. Let \(\epsilon\in\mathbb F_2^L\) be the indicator of the negative copies, with \(\operatorname{wt}(\epsilon)=M\). For the codeword \(c_t=(t\cdot g_i)_i\in C\),
 \[
 \operatorname{wt}(c_t+\epsilon)=W_t(z)+M.
 \]
@@ -76,12 +80,13 @@ Consequently the exact identity is
 \[
 \boxed{Z_z(x)=2^{-r}x^{-M}\sum_{c\in C}x^{\operatorname{wt}(c+\epsilon)}.}
 \]
-Conversely, any binary ([L,r]) code with no zero coordinate and any coset representative (\epsilon) of weight (M), where (L=r+2+2M), produce such a signed correction by taking the signed multiplicity of each nonzero column label. Thus the unrestricted signed (r+2) problem is exactly the minimization of (x^{-M}) times a coset weight enumerator over these codes and cosets. The nonnegative theorem above is precisely the (M=0) case. The unresolved step is now sharply isolated: show that no (M>0) coset beats the balanced (M=0) code, or find a counterexample.
+
+Conversely, take a binary \([L,r]\) code with no zero coordinate and a coset representative \(\epsilon\) of weight \(M\), where \(L=r+2+2M\). Choose a generator matrix and label each column positive when \(\epsilon_i=0\), negative when \(\epsilon_i=1\). If a nonzero label occurs on both sides, cancel one positive/negative pair: the pair contributes exactly one to every coset-word weight, while the prefactor \(x^{-M}\) removes exactly that one. The two identical columns can be punctured without lowering the column rank. Repeating leaves disjoint positive and negative label supports, so the resulting signed multiplicities have negative mass exactly \(M\). This gives the converse after canonical cancellation, and hence an exact parametrization up to row-basis and coordinate permutations. The nonnegative theorem above is precisely the \(M=0\) case. The unresolved step is now sharply isolated: show that no \(M>0\) coset beats the balanced \(M=0\) code, or find a counterexample.
 
 ### Exact bounded diagnostic (not a proof)
 
-`sims/signed_rplus2_scan83.py` exhausts all (10^7) coefficient vectors in ([-2,7]^7) for (r=3,s=5), retaining the (141{,}596) vectors with total five and full rank. Exact `Fraction` arithmetic at (x=1/10,1/2,9/10) finds the balanced (0/1) set as the minimum at all three tested scales, with no signed counterexample in this bounded box. This finite evidence does not settle coefficients below (-2), other ranks, or all scales.
+The script sims/signed_rplus2_scan83.py exhausts all \(10^7\) coefficient vectors in \([-2,7]^7\) for \(r=3,s=5\), retaining the \(141{,}596\) vectors with total five and full rank. Exact Fraction arithmetic at \(x=1/10,1/2,9/10\) finds the balanced \(0/1\) set as the minimum at all three tested scales, with no signed counterexample in this bounded box. This finite evidence does not settle coefficients below \(-2\), other ranks, or all scales.
 
 ## Lean and reproducibility
 
-`sims/BinaryRankPlusTwo83.lean` checks the universal exchange factorization, the associated ordered-integer power monotonicity instance, the signed-to-coset weight identity, and the three balanced pair-weight totals with Lean 4.36.0-rc2 (`import Std`). It does **not** formalize the finite-field kernel argument or the strict real-interval positivity proof. The bounded diagnostic is separate from the theorem.
+The file sims/BinaryRankPlusTwo83.lean checks the universal exchange factorization, the associated ordered-integer power monotonicity instance, the signed-to-coset weight identity, and the three balanced pair-weight totals with Lean 4.36.0-rc2 (import Std). It does **not** formalize the finite-field kernel argument or the strict real-interval positivity proof. The bounded diagnostic is separate from the theorem.
