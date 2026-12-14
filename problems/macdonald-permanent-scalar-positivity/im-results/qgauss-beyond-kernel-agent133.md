@@ -98,16 +98,6 @@ with a=Sq, b=q, c=q^2, and c/(ab)=1/S<1, evaluates the series as S(1-q)/(S-1). I
 ]
 Consequently T(1/S)=1/(S-1), and (5) holds, with equality at the upper endpoint. The finite-mixture comparison theorem now gives positivity in rank at most m+1.
 
-## Rank-three corollary
-
-Combining the m=2 and m=3 cases gives the following stronger fixed-rank consequence:
-[
-q^2+q^3<1,qquad 0\leq t\leq\frac{q}{1+q}
-\quad\Longrightarrow\quad
-\operatorname{per}_{q,t}(A)\geq0
-]
-for every PSD matrix A of arbitrary order and rank at most three. If q+q^2<1, use the m=2 theorem above q^2 and the kernel region below q^2. If q+q^2>=1, then S_3=q+q^2>1 and qS_3=q^2+q^3<1; the m=3 theorem gives rank-at-most-four positivity from q^3 through q^2/S_3=q/(1+q), and rank three follows by zero padding. The boundary q^2+q^3=1 is where this nonlattice interval collapses.
-
 ## Case m=2: rank three
 
 Here the separate rank-three angular comparison from the preceding note requires, for every j>=0,
@@ -135,6 +125,33 @@ sum_{rgeq1}
 Set S=1+q. Formula (4) shows that the left side of (7) is nondecreasing in v in [q,1/S]. At v=1/S, the same q-Gauss calculation as above gives exactly 1/(S-1)=1/q. Condition qS=q+q^2<1 ensures convergence and a nonempty interval. This proves (6) and rank-three positivity up to t=q/(1+q).
 
 The endpoints t=q^m and, when applicable, t=q^(m-1) are already positive by the source's kernel theorem; they are included by continuity or the known lattice case. For ranks below m+1, pad Gram vectors with zero coordinates.
+
+## Rank-three corollary
+
+Combining the m=2 and m=3 cases gives the following stronger fixed-rank consequence:
+[
+q^2+q^3<1,qquad 0\leq t\leq\frac{q}{1+q}
+\quad\Longrightarrow\quad
+\operatorname{per}_{q,t}(A)\geq0
+]
+for every PSD matrix A of arbitrary order and rank at most three. If q+q^2<1, use the m=2 theorem above q^2 and the kernel region below q^2. If q+q^2>=1, then S_3=q+q^2>1 and qS_3=q^2+q^3<1; the m=3 theorem gives rank-at-most-four positivity from q^3 through q^2/S_3=q/(1+q), and rank three follows by zero padding. The boundary q^2+q^3=1 is where this nonlattice interval collapses.
+
+## Rank-ladder corollary
+
+For any r>=4, define S_r(q)=(q+...+q^(r-1))/(r-2). If
+\[
+qS_{r-1}(q)<1,\qquad S_r(q)\leq1,
+\]
+then all-size positivity holds for every PSD matrix of rank at most r throughout
+\[
+0\leq t\leq\frac{q^{r-2}}{\max\{1,S_{r-1}(q)\}}.
+\]
+Indeed, the m=r theorem (where S_r<=1) covers q^r<=t<=q^(r-1) at rank at most r+1; the kernel theorem covers 0<=t<=q^r at rank r; and the m=r-1 theorem covers q^(r-1)<=t<=q^(r-2)/max(1,S_(r-1)) at rank at most r. These intervals join.
+
+The concrete instances are:
+- r=4, q=7/10: S_3=119/100, qS_3=833/1000<1, S_4=1533/2000<1; hence rank<=4 positivity for all 0<=t<=7/17.
+- r=5, q=17/20: qS_4=297381/320000<1 and S_5=433381/480000<1; hence rank<=5 positivity for all 0<=t<=9826/17493.
+- r=6, q=9/10: qS_5=92853/100000<1 and S_6=368559/400000<1; hence rank<=6 positivity for all 0<=t<=2187/3439.
 
 ## Concrete parameter instances
 
