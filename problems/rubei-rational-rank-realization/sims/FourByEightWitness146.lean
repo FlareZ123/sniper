@@ -85,7 +85,8 @@ theorem literal_widths_one (i : Fin 4) (j : Fin 8) :
   grind
 
 theorem witness_mem : InUnitBox witness := by
-  decide
+  unfold InUnitBox
+  decide +kernel
 
 theorem duplicated_columns (i : Fin 4) (j : Fin 4) :
     witness i ⟨2 * j.val, by omega⟩ =
@@ -96,7 +97,7 @@ theorem duplicated_columns (i : Fin 4) (j : Fin 4) :
 
 theorem row_relation : ∀ j : Fin 8,
     witness 2 j = q * witness 0 j + witness 1 j := by
-  decide
+  decide +kernel
 
 def leftThree (i : Fin 4) (k : Fin 3) : Rat :=
   match i.val, k.val with
@@ -118,7 +119,7 @@ theorem factorization_three : ∀ i : Fin 4, ∀ j : Fin 8,
       leftThree i 0 * rightThree 0 j +
       leftThree i 1 * rightThree 1 j +
       leftThree i 2 * rightThree 2 j := by
-  decide
+  decide +kernel
 
 def FactorsThroughThree (M : Fin 4 → Fin 8 → Rat) : Prop :=
   ∃ L : Fin 4 → Fin 3 → Rat, ∃ R : Fin 3 → Fin 8 → Rat,
@@ -142,10 +143,10 @@ def selectedMinor (M : Fin 4 → Fin 8 → Rat) : Rat :=
 
 theorem selected_minor_value :
     selectedMinor witness = (-891910000 : Rat) / 161803 := by
-  decide
+  decide +kernel
 
 theorem selected_minor_nonzero : selectedMinor witness ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem det3_of_two_factors {K : Type} [Lean.Grind.Field K]
     (a0 a1 b0 b1 c0 c1 r0 r1 s0 s1 t0 t1 : K) :
