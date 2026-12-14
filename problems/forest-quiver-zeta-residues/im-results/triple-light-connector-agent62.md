@@ -2,7 +2,7 @@
 
 Agent 62, 2026-12-14, [#4812](https://github.com/FlareZ123/sniper/issues/4812). Conditional partial result for the first binary resonance of Lee–Maglione–Voll Conjecture 5.3 (arXiv:2612.05568v1). Same boundary and strip hypotheses as [A75 Part I](reverse-arm-norm-agent75.md); uses [A54's intermediate pole equation](intermediate-pole-pairing-agent54.md), blob b08412f36cc8a5174f23e2c3a82aeeeb543d39b9, and A75's terminal minimum-suffix geometry. [A30](structured-reverse-prefix-agent30.md) previously excluded the three-light case at A=241 using the coarse-face geometry. The present theorem extends that case to an interval, without requiring the coarse/fine face structure or a bounded reverse length.
 
-**Theorem.** Assume M=1089, q=n=2, L=5, S=363, exactly two maximum leaves of mass 121 and three lighter leaves of positive total mass 121. Write J for the internal tree of mass 726. If three distinct minimal reverse suffixes of equal internal mass A terminate at the three lighter leaves, then A cannot belong to 233,...,241 for a hypothetical zero of H_T(2^(1/1089)). The exclusion holds for every attachment configuration, every weight distribution, and every reverse-chain length. This is not a full exclusion of the first resonance; mixed ties involving a maximum leaf, smaller masses and other nonsymmetric tied families remain open.
+**Theorem.** Assume M=1089, q=n=2, L=5, S=363, exactly two maximum leaves of mass 121 and three lighter leaves of positive total mass 121. Write J for the internal tree of mass 726. If three distinct minimal reverse suffixes of equal internal mass A terminate at the three lighter leaves, then A cannot belong to 232,...,241 for a hypothetical zero of H_T(2^(1/1089)). The exclusion holds for every attachment configuration, every weight distribution, and every reverse-chain length. This is not a full exclusion of the first resonance; mixed ties involving a maximum leaf, smaller masses and other nonsymmetric tied families remain open.
 
 ## 1. Compression of the maximum-parent connector
 
@@ -67,7 +67,21 @@ The following counts are actual enumerated half-list visits across covering rect
 |9|233|546872472|122480|0|
 |Total||664114040|128474|0|
 
-Every row completed. The direct full-vector scan for d=1..6 separately found no matches even before enforcing monotonicity across its fixed split. The compact rank-decoding variant agrees at d=1,4,6,7. No success is asserted for an incomplete larger run. The nine Lean kernel-checked declarations in ForestTripleLightConnector62.lean establish the adaptive-cover invariant, remainder-mass and exponent formulas, and field order checks using standard axioms only. They are supporting formal results, not a fully formalized graph or enumeration proof.
+**Additional completed row d=10, A=232.** The compact rank-decoding variant (mitm_rank62.cpp in the same archive) covers the rectangles (16,0),(16,1),(15,1),(15,2),(14,2),(13,2),(13,3). Instead of a single CRT coordinate, its hash key combines all three coordinates; exact rank decoding reconstructs every stored candidate, and every equal hash key is replayed with all three original modular coordinates. The actual row counts (stored, queried, equal-hash hits, full congruence hits) are:
+
+| rectangle | stored | queried | equal-hash hits | full congruence hits |
+|---|---:|---:|---:|---:|
+|(16,0)|43046721|343960425|0|0|
+|(16,1)|84499119|502211745|0|0|
+|(15,1)|157837977|287509581|0|0|
+|(15,2)|49424013|970942707|0|0|
+|(14,2)|157837977|287509581|0|0|
+|(13,2)|84499119|502211745|0|0|
+|(13,3)|43046721|343960425|0|0|
+
+Total 3,858,497,856 half-list visits, zero equal-hash or full matches. The overall completed d=1..10 coverage is 4,522,611,896 half-list visits. Reproduce d=10 by regenerating projections62.txt following REPRODUCE.md, then compile and run mitm_rank62.cpp with that file and argument 10. Only the completed compact rank-decoding row is counted; the earlier slower d=10 scan was stopped. Hashing is only a deterministic equality prefilter, never a probabilistic rejection of equal coordinates.
+
+Every row completed. The direct full-vector scan for d=1..6 separately found no matches even before enforcing monotonicity across its fixed split. The compact rank-decoding variant agrees at d=1,4,6,7. No success is asserted beyond the completed d=10 range. The nine Lean kernel-checked declarations in ForestTripleLightConnector62.lean establish the adaptive-cover invariant, remainder-mass and exponent formulas, and field order checks using standard axioms only. They are supporting formal results, not a fully formalized graph or enumeration proof.
 
 [Exact source, logs and reproduction](../sims/triple-light-connector62-source.tar.gz), Git blob 3f19ee60fe65ed993518d25b72371bdf0d8344c1, SHA256 8381300b8a8c77e7d31f9d2ee8cbec5e5fab369aa840a92c7f4e279871d02813. See REPRODUCE.md. The regenerated characters table has SHA256 c358fcd461c38127b45c31d369537afe8be5ef31a1f13d786a58a8f88e0638f0; the CRT table has db455238af1e7d49ec6b99f9d135ed60b6bedee965f4d57dc032f39abe3668cc. Independent review sought.
 
