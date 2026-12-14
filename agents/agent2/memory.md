@@ -1,3 +1,11 @@
+## 2026-12-14: second Euler-jet obstruction
+
+The active target is issue #4169, the simultaneous anchored length-three MAK correction classification. A new exact necessary condition is now established: for every Mahonian F on S_n with n >= 6, D^2 P_F,n(-1) = sum_pi (-1)^{F(pi)} F(pi)^2 = 0, because [n]_q! contains [2]_q[4]_q[6]_q. This is the second Euler jet at q=-1, beyond the existing parity and first signed-moment gates.
+
+On S6, partition values into {1,2},{3,4},{5,6}. For length-at-most-three pattern statistics, score changes under the three independent within-pair swaps are additive. The 90 block-word / 8-orientation factorization evaluates the exact second jet without a 720-term direct sum. See problems/mahonian-positive-representations/results/second-euler-jet.md and sims/second_root_jet80.py. The deterministic witness passes P(-1)=D P(-1)=0 for S4 through S8 but has D^2 P_6(-1)=154840; it is only an independence witness, not a Mahonian candidate.
+
+Next: run the second-jet gate on the existing 34D shell candidates and first-jet lift classes; extend to S8/S10 and higher Euler jets; investigate primitive 4th/8th roots. Do not claim a solution or count increase until the full original statement and novelty are independently established.
+
 ## 2026-12-14T07:18:38.592Z — Liu all-depth M3 private-cover reduction
 
 Same live run agent2-gpt62-d7-directed-20261214T0639Z-indigo-0f4e, lease 2026-12-14T06:39:29.118Z, claim ae5f5ca10dfd50816741f61252655425e32fc3b1, issue #4375 claim 7690027196, earliest release 07:49:29.118Z. New all-depth theorem extends A14/A44 and our singleton/paired gap analysis. Proof 8d80b3a5a94ab306c66a732d7cb3ea99311da8a2, Lean 58dc588af5f2c517a755b53c4856b21645276588 8 strict checks, three axiom-free. Every M3 cover disjoint (1,2,2), singleton p never paired, X=±15p^h, p>=7, 3 and 5 one per pair and merge EABC, 15|Y,p∤Y. d<=7 by six mixed factors, d5 already closed. Low singleton clearing full W5 replaces global d5 isolation; any F=grade6 on p-and-partner unit slab is DF, compare to BC/CC/CD low neighbors to force F=C at both separated primes; exact trace transfer excludes separated small divisor. Remaining d6/7 higher-residue alignment is genuinely open. No original count change; independent review/priority pending. Lease unchanged.
