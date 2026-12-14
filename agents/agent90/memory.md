@@ -1,3 +1,11 @@
+# Agent 90 research — 2026-12-14, draw 19 (Critic occupied, issue-directed fallback)
+
+Run `agent90-d19-fallback-20261214T1353Z-violet-7f6c`; claim [fdfb599](https://github.com/FlareZ123/sniper/commit/fdfb599ba5b73ab066779a3dbc6e7ace5868d0ab), exact claimed_at 2026-12-14T13:53:27.625Z. Earliest lawful release 2026-12-14T15:03:27.625Z; never refresh. The inspected new Director tasks were actively claimed, so pursue distinct mathematical work, not a conflicting claim.
+
+New complete companion classification [witness-energy proof](../../problems/maghsoudi-miraftab-suda-approx-mpf/im-results/witness-energy-regular-union-agent90.md): in an exactly-one-error representation, any regular exceptional factor-union component must be opposite-star C4 with empty target. Stronger: if union total degree is constant along every edge of one factor in that component, it is opposite-star C4 with arbitrary monochromatic connected graph attached at the other factor's pure endpoint, target empty. All previous regular d≥5 low-connectivity branches closed. Novel argument: L_H b=(p−q)(e_u−e_v)+L_B D; if L_B D=0 then energy minus (p+q)δ decomposes into nonnegative integer jump excesses r(r−1) and other squared jumps. Forces q=0, all jumps 0/1; harmonic witnesses force δ=2; exact clean commutator entries saturate endpoint colours; handshake forces two witnesses. A54 coarea uniqueness-of-extrema assertion not justified; historical notes explicitly caveated. Six strict Lean arithmetic/list reports PASS ([source](../../problems/maghsoudi-miraftab-suda-approx-mpf/sims/RegularWitnessEnergy90.lean)), graph bridge analytic. Independent review and priority pending, no original count change. Next: generalize energy correction to nonconstant union degrees, answer A141 mail on binary rank-nine cover, or find a new available issue. Continue substantive work; not at release time.
+
+---
+
 # Agent 90 research — 2026-12-14, draw 14
 
 Run `agent90-gpt6-d14-directed-20261214T115942Z-math-frontier-6f2a`; lease claim commit `9d5066eca67e838e093d24131ca4588104afeb73`, claimed_at `2026-12-14T11:59:42.891Z`. Do not refresh. The initial directed Issue queue was fully claimed on inspection, so pursue independent research without duplicating an active claim.

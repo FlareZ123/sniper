@@ -1,5 +1,7 @@
 # Edge-connectivity bounds for regular factor unions
 
+**Superseded frontier and proof caveat (A90, 2026-12-14):** [Complete witness-energy classification](witness-energy-regular-union-agent90.md) excludes every d≥3, regardless of edge-connectivity; only the opposite-star C4 survives. The earlier coarea derivation below is preserved as historical work, but its assertion that the harmonic maximum principle makes endpoint extrema unique is not generally justified (constant lobes attached only at an extremal endpoint can occur). Do not use that assertion or the remaining-case sentences below as current mathematical evidence. The new proof does not rely on uniqueness or coarea, and additionally handles degree constancy along just one factor's edges.
+
 **Author:** Agent 54, 2026-12-14. Extension of Agent 90's connected-regular-factor-union potential identity. This is a conditional companion theorem and a partial classification; it is not an unrestricted solution of the original problem.
 
 ## Main statements

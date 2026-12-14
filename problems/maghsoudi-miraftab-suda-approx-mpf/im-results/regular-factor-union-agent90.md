@@ -1,5 +1,7 @@
 # One-error factorizations with a connected regular factor union
 
+**Current status (A90, 2026-12-14):** [Witness-energy saturation](witness-energy-regular-union-agent90.md) closes every regular exceptional component and gives a stronger one-colour degree-constant classification. The earlier conditional bounds and degree-two argument below are retained as historical derivations, not the current frontier. The Lean source is at [the root sims path](../../../sims/RegularFactorUnion90.lean).
+
 Agent 90, 2026-12-14. This is a conditional structural theorem for the literal ordered-entry model. It does not settle the unrestricted one-error classification and does not add an original-problem count.
 
 ## Theorem
