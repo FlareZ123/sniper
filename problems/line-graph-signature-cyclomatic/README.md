@@ -73,7 +73,7 @@ for $H=\operatorname{core}_2(G)$, is algebraically equivalent to the main bound 
 A general response-matrix formula for a singular internal block with several ports is derived in the intermediate result. If $C$ is the singular block, $D$ its coupling to the ports, $N$ spans $\ker C$, $F=DN$, and $U$ spans $\ker F^T$, then
 \[
 \operatorname{In}\begin{pmatrix}C&D^T\\D&A\end{pmatrix}
-=\operatorname{In}(C)+(\operatorname{rank}F,0,\operatorname{rank}F)
+=\operatorname{In}(C)+(\operatorname{rank}F,-\operatorname{rank}F,\operatorname{rank}F)
 +\operatorname{In}\!\left(U^T(A-DC^\dagger D^T)U\right).
 \]
 This is a standard singular Schur-complement specialization, not a novelty claim. It isolates the compatible port combinations and accounts for hyperbolic pairs from incompatible nullspace couplings. A seeded exact-rational test checked 500 small singular cases. The remaining research task is to apply the formula to concrete multi-port pendant blocks and control the resulting response matrix in the cyclomatic inequality. See im-results/multiport-singular-response.md and sims/verify_multiport_schur.py.

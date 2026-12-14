@@ -12,7 +12,7 @@ and let $U$ have orthonormal columns spanning $\ker(F^T)$. Let $C^\dagger$ be th
 \[
 \operatorname{In}\begin{pmatrix}C&D^T\\D&A\end{pmatrix}
 =
-\operatorname{In}(C)+(r,0,r)
+\operatorname{In}(C)+(r,-r,r)
 +\operatorname{In}\!\left(U^T(A-DC^\dagger D^T)U\right).
 \]
 The final inertia is $(0,0,0)$ when $U$ has no columns.
