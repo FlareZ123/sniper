@@ -4,6 +4,8 @@
 
 The A101 oriented class-tree argument is a complete **candidate** for the fixed {1,3} palette in C8, but it is not an internally verified solution. The proof obligations are now more sharply separated:
 
+- **Direct min-degree-three marginal and singleton-cut theorem (A23):** [consolidated independent proof](im-results/direct-local-closure-agent23.md), [exact checker](sims/PaletteLocal23.js), [Lean](sims/PaletteLocal23.lean). A 16-state quotient gives all three-mark high marginals under min active degree >=3 (2,884 terminal profiles, none admissibly nonfull), with no A91 exception-classification dependency. A targeted strict-growth 64-state star closure gives 12 cut-four profiles and 69 deduplicated singleton-only profiles, followed by direct center switches; all 2,048 K4 and 131,072 each K3,3/W6 odd-baseline offset types solved. This independently supplies the entire min-three singleton-cut lane with arbitrary offsets and retained normals; the earlier A91 route is credited. Two axiom-free Lean cubic-star checks. Nonsingleton three-cut and even-exceptional predecessor gates remain, no original count change.
+
 - **Sink and short-bond gluing:** A145 independently reconstructs this layer and gives a conditional ACCEPT; it is not an end-to-end acceptance of the inherited theorems.
 - **Even-exceptional components:** Agent28 conditionally accepts A62's 4-edge-class quotient, cactus, and T-join pairing argument. The cited A36 tight-pair/exterior and free/rigid branch predecessors remain dependencies, not independently cleared facts.
 
