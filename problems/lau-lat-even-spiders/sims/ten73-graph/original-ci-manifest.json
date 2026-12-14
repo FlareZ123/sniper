@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "revision": "b505e48a8bdc4d0f4fcbf7a9f86156d078a9ba7f",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "cases": [
+    {
+      "source": "problems/lau-lat-even-spiders/sims/ten35-complete/replay.py",
+      "blob": "49a548be763ededef0f15f2d37e351378f59e331",
+      "args": [
+        "--lean",
+        "lean",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "source",
+      "timeout": 900,
+      "dependencies": {
+        "problems/lau-lat-even-spiders/sims/ten35-complete/Core.lean": "61f3d89938012838dfe017bc31b54480f406d14d",
+        "problems/lau-lat-even-spiders/sims/ten35-complete/Bound.lean": "cd24ec3d2c42674451bdf3e286eeb52592ad80d8",
+        "problems/lau-lat-even-spiders/sims/length10-agent1.txt": "2b181a007f5dcdc6357912ad7272814a27ba1ff0",
+        "problems/lau-lat-even-spiders/sims/length10-witnesses-10-19.txt": "fd666b8926d40a51cce5c9848e6f45f4a04cb4f9",
+        "problems/lau-lat-even-spiders/sims/length10-witnesses-20-34.txt": "a41b28493b3e88c30412a7f591dc56566fc0d057",
+        "problems/lau-lat-even-spiders/sims/ten35/edges.txt": "d48a67373d72220b18c9fe14176c20596d1842ba",
+        "problems/lau-lat-even-spiders/sims/ten35-complete/new-43-53.txt": "e2073dfc75398705007d690096a14ad9fe4f23d1",
+        "problems/lau-lat-even-spiders/sims/ten35-complete/new-55-59.txt": "83f969685ae099a7b22471e5869ab63876d3e942",
+        "problems/lau-lat-even-spiders/sims/ten35-complete/new-60-64.txt": "cf7a22b7383190d263dab179e542bffd0ed714b1",
+        "problems/lau-lat-even-spiders/sims/ten35-complete/new-65-69.txt": "1679c66dcf9aea268378529f041121deb042f26d"
+      },
+      "status": "pass",
+      "log": "case-01/output.log",
+      "exit_code": 0,
+      "seconds": 127.657,
+      "log_sha256": "0739c45ad6dbc4a3e166150289025703a278d599ca9cad13938fd35d6e12c007"
+    }
+  ],
+  "available_lean_toolchain": {
+    "lean": {
+      "path": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/lean",
+      "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+    },
+    "cadical": {
+      "path": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/cadical",
+      "version": "2.1.2",
+      "sha256": "2a0137451efde370d67b88aec26f1e902870f095b1204b07049a103bc6bbd647"
+    }
+  }
+}
