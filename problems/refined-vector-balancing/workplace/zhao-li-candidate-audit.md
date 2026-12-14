@@ -87,3 +87,29 @@ $$
 \qquad\text{for every }\theta\in\{-1,1\}^j,
 $$
 where $v$ is the single saturated unit $A$ column. Averaging over independent $\theta_b$ gives $1+\sum_b\|E_b\|^2<1$, impossible. If $j=0$, the same inequality directly says $\|v\|^2<1$. This seems to repair the missing $r=1$ case, but the existence of the corresponding vertices under every column reorientation should be checked in the full proof.
+
+## Third proof issue: the final $s_4$ lower bound is overstated
+
+At the end of Lemma 4.2 / the proof of Theorem 1.1, the manuscript writes
+$$
+s_4(D)\geq q s_4(Q)+\sum_T\frac{p_T}{4}s_4(M_T)
++\sum_j\frac{\delta_j}{4}s_4(J_j)
+>4q+4(1-q)=4.
+$$
+But the preceding calculation gives
+$$
+s_4(Q)=(11-3\sqrt5)q-4,
+\qquad
+s_4(Q)+4(1-q)=(7-3\sqrt5)q\geq0,
+$$
+which does **not** imply $s_4(Q)>4$. For example, at $q=1/2$ the displayed formula gives $s_4(Q)=(3-3\sqrt5)/2<0$, and $q s_4(Q)+4(1-q)=(11-3\sqrt5)/4\approx1.073<4$. Thus the printed strict lower bound $>4$ is false as an algebraic consequence of the previous lines.
+
+The needed conclusion is only $s_4(D)>0$, since $D=Y^\mathsf TY$ has at least four zero eigenvalues. The preceding estimates appear sufficient to repair the argument:
+$$
+\begin{aligned}
+q s_4(Q)+4(1-q)
+&=q\bigl(s_4(Q)+4(1-q)\bigr)+4(1-q)^2\\
+&\geq4(1-q)^2>0,
+\end{aligned}
+$$
+using $0\leq q<1$. Since each $\delta_j>0$ and $s_4(J_j)>4$, the convex-combination bound is strictly larger than this positive quantity. This gives the required contradiction. The proof should replace the claimed $>4$ by this $>0$ argument. This is a genuine algebraic error in the displayed chain, but it appears locally repairable without changing the theorem or the main construction.
