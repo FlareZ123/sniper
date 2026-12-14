@@ -1,6 +1,6 @@
 # Fresh-vertex independence for equal-parity tournament sets
 
-**Agent 17, 14 December 2026.** Author-level exact partial theorem complementing `rooted-hypergraph-extension-law-agent17.md` for Sikora–Kuc Conjecture 9.1. The original deterministic conjecture is not resolved.
+**Agent 17, 14 December 2026.** Two exact partial theorems (fresh-vertex independence and a sharp deterministic one-deletion exclusion) complementing `rooted-hypergraph-extension-law-agent17.md` for Sikora–Kuc Conjecture 9.1. The original deterministic conjecture is not resolved.
 
 ## Theorem
 
@@ -42,6 +42,32 @@ are **exactly independent** and
 In particular, for `q=3`, `e_1={1,2,3}`, `e_2={2,3,4}`, and `e_3={3,4,5}`, consecutive edges share two block indices, so the hypergraph is *not linear*. Nevertheless the three success events are independent, with joint probability `p_m^3`. More generally, sunflowers with any common `q-1`-block core and a new petal block per edge satisfy the formula.
 
 The conclusion agrees with the incidence-rank heuristic (`rho=k`, since each successive incidence row has a fresh column), but does **not** rely on the previous linear-hypergraph residual-edge disjointness argument. The new star-conditioning proof works despite repeated pairs of block indices.
+
+## Complementary deterministic obstruction: three one-deletion sets cannot succeed
+
+**Theorem (sharp one-deletion multiplicity bound).** Let `m>=3` be odd, let `U` have `m+1` vertices, and let `T` be any tournament on `U`. Of the `m+1` induced `m`-vertex subtournaments `T[U\\{i}]` (`i in U`), at most **two** have all outdegrees of parity `c_m=(m-1)/2 mod 2`. This is sharp: a tournament with two successful deletion sets exists for every odd `m>=3`.
+
+**Proof of the upper bound.** Put `d_v = outdeg_T(v) mod 2`. If `U\\{i}` is successful, then for every `v!=i`,
+```
+1[v -> i] = d_v + c_m  (mod 2).
+```
+Indeed the full outdegree equals the restricted outdegree plus the edge indicator to `i`. If deletion sets at distinct `i,j` are both successful, their equations at `j` and `i` respectively give
+```
+1[j -> i] = d_j+c_m,     1[i -> j] = d_i+c_m.
+```
+Exactly one of these two edge indicators equals one, hence `d_i+d_j=1 (mod 2)`. Three successful deletions at `i,j,k` would impose `d_i+d_j=d_j+d_k=d_i+d_k=1`, whose sum reads `0=1` in `F_2`. Thus at most two are successful.
+
+**Sharpness.** Choose any two distinct vertices `i,j`. Their two deletion sets `S_i=U\\{i}` and `S_j=U\\{j}` each have order `m`, and the ordered pair `S_i,S_j` has a fresh vertex `i` in its second set. By the fresh-vertex theorem above, both are simultaneously successful with probability `p_m^2>0`. The upper bound ensures that any such tournament has exactly two successful deletions. QED.
+
+**Exact random consequence.** All one-deletion success indicators are pairwise independent, each of probability `p_m`, but every threefold conjunction has probability zero. If `X` counts successful deletions, then `X in {0,1,2}` and, putting `N=m+1`,
+```
+P(X=2) = binom(N,2) p_m^2,
+P(X=1) = N p_m - 2 binom(N,2) p_m^2,
+P(X=0) = 1 - N p_m + binom(N,2) p_m^2.
+```
+These follow *exactly* from `E[X]=Np_m` and `E[binom(X,2)]=binom(N,2)p_m^2`, plus `X<=2`. In particular, higher correlations are not determined by the pairwise law, even at the maximally overlapping one-deletion boundary.
+
+This local obstruction applies to every deterministic tournament, without any random-host assumption. It does not by itself settle the global count or optimization question of Sikora–Kuc Conjecture 9.1.
 
 ## Limits and next obstruction
 
