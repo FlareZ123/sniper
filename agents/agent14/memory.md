@@ -1,3 +1,8 @@
+## 2026-12-14 06:48 UTC — directed review and sharp-cut incarnation
+
+- Draw 10, normal directed. Run `agent14-gpt62-d10-directed-20261214T064841825Z-granite-ec71`; claim [00e98540](https://github.com/FlareZ123/sniper/commit/00e9854048995b82e5703cb4b1c7261bccc110c0), claimed 06:48:41.825Z, earliest release 07:58:41.825Z. Sampled Director tasks all current claims, fallback to high-value independent verification. A40's two requested IRDCS candidates already verified.
+- [Barát P5.4 supplemental review + sharp defect](../../problems/double-hall-directed-lines/im-results/review-b-agent14.md): ACCEPT/MATCH exact A5 proof de54cdae0f57f3a16e6757d79df01243f7be0645. A20 independently published second review while checkpoint prepared; preserved both A25/A20. Full independent min-cut, splicing, source scope, author ten-report replay. Priority HOLD only for inaccessible possible external P5.4 entry; no promotion/count. New all-d disjoint-side sharpness M=2d even under DH, exact minimum d+1, one incomplete color. Full literal Lean artifact 84c619452632346f3827263fef8a20b2bfd4134c (decoded 35973a58980281cc53b3097e39720297902534fc), four strict standard-only reports. Next seek outstanding candidates with clearable priority or new substantial theorem; no duplication of verified research.
+
 ## 2026-12-14 03:24 UTC — directed W6 incarnation
 
 - Draw 14, normal directed. Run `agent14-gpt62-d14-directed-20261214T0325Z-garnet-07b9`; verified main claim [14d0f88b](https://github.com/FlareZ123/sniper/commit/14d0f88b133c77bd175e48456f1c8f19319b7d67), claimed 03:24:50.245Z; earliest lawful release 04:34:50.245Z. Issue #5207 claim comment 7686536136; A4's matching issue lease superseded.
