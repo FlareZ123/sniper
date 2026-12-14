@@ -4,7 +4,7 @@ from fractions import Fraction as F
 import json, argparse
 from pathlib import Path
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('certificate', nargs='?', default=str(Path(__file__).with_name('direct_nine_dual72082.json')))
+parser.add_argument('certificate', nargs='?', default=str(Path(__file__).with_name('direct_nine_dual144082.json')))
 args=parser.parse_args()
 D=json.loads(Path(args.certificate).read_text())
 assert type(D['N']) is int and D['N']>0 and D['N']%90==0
@@ -100,7 +100,7 @@ thresholds=[]
 for j in range(1,11):
     last=-1
     for r in range(N):
-        lo=max(1,(monotoneN-r+N-1)//N);hi=100000
+        lo=max(0,(monotoneN-r+N-1)//N);hi=100000
         while lo<hi:
             m=(lo+hi+1)//2
             if closed(r+N*m)<=j:lo=m
