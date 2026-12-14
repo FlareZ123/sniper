@@ -150,3 +150,47 @@ This is a reproducible finite check of the field arithmetic, not a substitute fo
 ## Lean status
 
 The scalar field calculation is kernel-checked by `sims/RankFourDiscriminant43.lean`: Lean 4.36.0-rc2 proves \(8\cdot3=1\), \(-3=20\), and that 20 is not a square in `Fin 23`. The attempted exhaustive Lean proof of the full binary-form criterion was too expensive in the available local setup and was not retained. The geometric determinant criterion and the component-level reductions remain ordinary mathematical proofs, not Lean-verified theorems.
+
+## 4. General second-digit rank bound for local nullity \(r\)
+
+The rank-eight phenomenon is not restricted to the rank-two branch. For any active component \(C\) with \(r=\dim\ker T_C\), the same exact Schur lift yields an **existential symmetric second-digit lift of rank at most \(2r\)**.
+
+Indeed, put \(Q_C=(RR^T-L_F)[C,C]\) over \(\mathbb F_{23}\) and
+\[
+G_C=R_CR_C^T-137A_F[C,C]-808I.
+\]
+The exact scalar residues \(c_i/\beta=137\) and \(\Lambda/\beta=808\pmod{529}\) give, for any \(u,v\in\operatorname{im}T_C\) and suitable 23-adic lifts,
+\[
+u^TG_Cv=0\pmod{529}.
+\]
+Also \(G_C\equiv Q_C\pmod{23}\), since
+\[
+G_C-Q_C=-138A_F[C,C]-805I
+\]
+is entrywise divisible by 23. Symmetry and \(Q_CT_C=0\) imply
+\[
+\operatorname{im}Q_C\subseteq\ker T_C=(\operatorname{im}T_C)^\perp.
+\]
+
+Let \(s=\operatorname{rank}Q_C\), choose a full-column-rank matrix \(X\) whose columns form a basis of \(\operatorname{im}Q_C\), and factor the symmetric rank-\(s\) matrix as \(Q_C=XBX^T\) with \(B\) symmetric. Lift \(X,B\) to integer matrices \(\widetilde X,\widetilde B\), and set
+\[
+Q_C^*=\widetilde X\widetilde B\widetilde X^T.
+\]
+Then \(Q_C^*\equiv Q_C\pmod{23}\), so
+\[
+Z_C=(G_C-Q_C^*)/23
+\]
+is an integer matrix modulo 23. For every residue \(u\in\operatorname{im}T_C\), we have \(X^Tu=0\). Choose a 23-adic lift \(\widetilde u\) with \(\widetilde X^T\widetilde u=0\) exactly: select an \(s\)-row minor of \(\widetilde X\) whose determinant is a 23-adic unit, and correct those \(s\) coordinates by multiples of 23. Do the same for \(v\). Then
+\[
+\widetilde u^TQ_C^*\widetilde v=0,\qquad
+\widetilde u^TG_C\widetilde v=0\pmod{529},
+\]
+so \(u^TZ_Cv=0\pmod{23}\) for all \(u,v\in\operatorname{im}T_C\).
+
+The subspace \(\operatorname{im}T_C\) has codimension \(r\). In a basis adapted to it, the lower-right \((|C|-r)\)-square block of \(Z_C\) is zero, hence
+\[
+\boxed{\operatorname{rank}_{\mathbb F_{23}} Z_C\le 2r.}
+\]
+For \(r=4\), this gives rank at most eight in **both** branches of the discriminant dichotomy. In the rank-two bipartite branch, the block-constant lift \(Q_C^*\) of Section 3 is a canonical explicit choice, giving the displayed overlap-count entries. In the rank-four branch, the factorization construction is existential and depends on a chosen basis/lift; it is not yet a canonical overlap matrix.
+
+This is a reusable reduction for other local-nullity values as well. It is not a contradiction by itself: the next step is to exploit the small rank together with the actual overlap bounds and the cubic support, or to construct the lift deterministically for a candidate component.
