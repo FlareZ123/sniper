@@ -37,7 +37,7 @@ Thus \(a>q_T\), \(a>m_T/2\), and \(a>s\ge r\), so (1) is strictly positive. The 
 \operatorname{in}_w(J_{K_a\sqcup\overline{H'}})
 =z_1^a Q(z_1z_2^a,z_2z_3^a,z_3z_4^a). \tag{2}
 \]
-The exponent substitution is unimodular, so (2) is irreducible up to a Laurent monomial.
+The exponent map sends (m,e,t) to (m,am+e,ae+t,at). Its 4-by-3 integer matrix has a 3-by-3 minor equal to 1 (the first three rows are triangular with diagonal 1), so its image is a primitive sublattice of Z^4 and extends to a unimodular basis. After a Laurent monomial change of coordinates, the transformed Q is therefore Q in three Laurent variables with one extra Laurent variable adjoined; it remains irreducible up to a Laurent monomial.
 
 ### 2. Newton widths force the residual factor to be univariate
 
