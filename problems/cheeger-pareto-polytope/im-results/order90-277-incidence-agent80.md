@@ -109,7 +109,7 @@ the local patterns or the remaining cut obligations.
 ## A reusable 45-vertex cut family for matching-Q cells
 
 This gives a concrete next test for the all-22 skeleton and for the 22-cell
-in the one-22 cases. Let P_i be a 22-edge cell whose three incident Q cells
+in the one-22 cases. The cut calculation uses the established matching-Q component balance: each two-vertex matching component has exactly three edges to each of its three neighboring cells. This dependency should be checked against the lower-bound lemma during independent review. Let P_i be a 22-edge cell whose three incident Q cells
 are three-edge matchings. Fix distinct neighbors j,k of i, and let
 B=P_j ∪ P_k ∪ Q_jk. Then |B|=30 and |∂B|=45: the boundary consists of the
 9 edges from Q_jk to H and the 18+18 incidences from P_j,P_k to their other
