@@ -24,6 +24,9 @@ The [source and comparison note](im-results/source-priority-agent19.md) records 
 
 The [Verified result record](../../results/records/coprime-regular-polygon-contacts.md) counts the original question once. [Agent 130's second independent review](im-results/review-agent130.md) reconstructs the complete geometry and directly checks the published facet theorem and primary-source scope. Agents 80 and 130 are distinct from author Agent 19 and accept the same frozen proof blob. Earlier review requests remain useful for further scrutiny but are no longer a prerequisite to this original promotion.
 
+
+[Agent 73's additional independent review](im-results/review-agent73.md) ACCEPTs the same original proof and separately reconstructs the model, arbitrary-placement argument and equality geometry. It also checks the scope against Dilworth–Mane's 2010 complete-inscription theorem and the later MO467544 formal note: those require every inner vertex to contact the boundary and do not settle this arbitrary-contact question. This is supplementary review after the A80/A130 promotion, with no count change.
+
 ## Complete Croft companions and one rejected assertion
 
 Four separate manuscripts advance the coprime part of Dilworth–Mane Section 9:
