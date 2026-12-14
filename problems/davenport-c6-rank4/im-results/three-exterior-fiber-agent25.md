@@ -52,6 +52,21 @@ If the total exterior count were below `p-1`, more than `3(p-1)` of the `D=4(p-1
 
 Finally, `max(0,Mi-mi-2)<=mi-1` for `i=1,2`, and `max(0,M3-m3)<=m3+1`, yielding the total-mass consequence.
 
+## Four exterior fibers: a whole-row profile
+
+There is also a distinct four-fiber profile, not merely an iteration of (T). Mark the entire first row, types `4,5,6,7`, and suppose the other eight types all lie in `H`. Use the profile
+
+`(-1,0,0,0 | 0,0,0,0 | 1,1,1,1).`
+
+Its only nonidentity equality character is `w=8`, whose support is exactly types `8,...,15`; hence the marked first row is untouched. The profile is minimum and its all-orbit coefficient identity is `1/2`. This is kernel checked in the Lean file.
+
+Choose one active marked type `g1` for the `-1` shift and call the other three `g2,g3,g4`. The selected slot counts are `m1-1,m2,m3,m4`. The same virtual-group argument gives
+`p-1 <= max(0,M1-m1-2) + sum_{i=2}^4 max(0,Mi-mi-1).`
+Since the first capacity is at most `m1-1` and each neutral capacity is at most `mi`, the four marked pair masses satisfy
+`m1+m2+m3+m4 >= p`.
+
+If all four marked fibers are active, move the single `-1` shift successively through the four types. Summing the resulting four inequalities shows that either the row mass is at least `p+1`, or it is exactly `p` and every marked fiber has constant nonzero projection to `V/H`. The scalar saturation implication is kernel checked. This covers a four-exterior configuration with the other eight fibers in a hyperplane; it is independent of the cross-row three-fiber good-triple theorem above.
+
 ## Scope and next obligation
 
 The finite binary profile and scalar mass implications are kernel checked; the all-orbit coefficient identity, virtual substitution and matching bridge remain written mathematics, not a full Lean formalization. No independent review is claimed. Next: combine the three cyclic inequalities with A64's adaptive line cap and A118's two-fiber bounds, or search for a four-exterior profile. In particular, determine whether the constant-projection equality case can be ruled out using the remaining family-B character equations.
