@@ -40,7 +40,7 @@ def comparable {n : Nat} (xs : Fin n → Nat) (i j : Fin n) : Prop :=
 
 instance {n : Nat} (xs : Fin n → Nat) (i j : Fin n) :
     Decidable (comparable xs i j) :=
-  inferInstanceAs (Decidable (_ ∣ _))
+  inferInstanceAs (Decidable (min (xs i) (xs j) ∣ max (xs i) (xs j)))
 
 def prescribed {n : Nat} (xs : Fin n → Nat) (c : Nat → Int)
     (i j : Fin n) : Int :=
@@ -78,14 +78,20 @@ private theorem sumList_map_add {A : Type v} (xs : List A) (f g : A → R) :
   | nil => simp [sumList, Semiring.add_zero]
   | cons a xs ih =>
     simp only [List.map_cons, sumList, ih]
-    grind
+    rw [Semiring.add_assoc (f a) (g a)
+          (sumList (xs.map f) + sumList (xs.map g)),
+        ← Semiring.add_assoc (g a) (sumList (xs.map f)) (sumList (xs.map g)),
+        Semiring.add_comm (g a) (sumList (xs.map f)),
+        Semiring.add_assoc (sumList (xs.map f)) (g a) (sumList (xs.map g)),
+        ← Semiring.add_assoc (f a) (sumList (xs.map f))
+          (g a + sumList (xs.map g))]
 
 theorem total_add {n : Nat} (f g : Fin n → R) :
     total (fun i => f i + g i) = total f + total g :=
   sumList_map_add _ _ _
 
 private theorem sumList_cast (xs : List Int) :
-    sumList (xs.map (fun z => (z : R))) = (sumList xs : R) := by
+    sumList (xs.map (fun z : Int => (z : R))) = ((sumList xs : Int) : R) := by
   induction xs with
   | nil => simp [sumList, Ring.intCast_zero]
   | cons a xs ih =>
@@ -151,7 +157,14 @@ theorem quadratic_scale {n : Nat} (D : Fin n → Fin n → R)
   have cell : ∀ i j, ((v i * v j : Int) : R) * (r * D i j) =
       r * (((v i * v j : Int) : R) * D i j) := by
     intro i j
-    grind
+    calc
+      ((v i * v j : Int) : R) * (r * D i j) =
+          (((v i * v j : Int) : R) * r) * D i j :=
+        (Semiring.mul_assoc _ _ _).symm
+      _ = (r * ((v i * v j : Int) : R)) * D i j :=
+        congrArg (fun z : R => z * D i j) (CommSemiring.mul_comm _ _)
+      _ = r * (((v i * v j : Int) : R) * D i j) :=
+        Semiring.mul_assoc _ _ _
   calc
     total (fun i => total (fun j => ((v i * v j : Int) : R) * (r * D i j))) =
         total (fun i => total (fun j => r * (((v i * v j : Int) : R) * D i j))) := by
