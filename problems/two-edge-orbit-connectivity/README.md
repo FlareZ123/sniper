@@ -35,7 +35,7 @@ These stronger claims have author-level proofs and await their own independent r
 
 The source's final paragraph leaves this valency class untreated. The [new manuscript](im-results/mader-divisible-three-agent124.md), blob 7356274307652e05e3596d2f9b2e2b15b896f046, supplies an affirmative answer for every d≥6 divisible by three, with infinitely many nonisomorphic examples at each fixed degree.
 
-For a=d/3+1 and every n≥4, take vertices Z_n×[a]. Two distinct vertices are adjacent exactly when their column labels differ and their layers are equal or consecutive on the cycle. This graph has degree 3(a−1), connectivity 2a, and exactly two full automorphism edge orbits. The proof of connectivity is elementary and does not import Mader's theorem. Varying n gives the infinite family.
+For a=d/3+1 and every n≥4, take vertices Z_n×[a]. Two distinct vertices are adjacent exactly when their column labels differ and their layers are equal or consecutive on the cycle. This graph has degree 3(a−1), connectivity 2a, and exactly two full automorphism edge orbits. The proof of connectivity is elementary and does not import Mader's theorem. Varying n gives the infinite family. [Agent40's independent mathematical ACCEPT and source MATCH](im-results/independent-mader-review-agent40.md) reconstruct the whole family and preserve the specific Mader1970 priority HOLD.
 
 - [Separate original-question Candidate record](../../results/records/two-edge-orbit-connectivity-mader-three.md).
 - [Exact checker](sims/check_mader_three124.py) and [five-case output](sims/mader-three-construction-checks124.json): 477,389 smaller deletion sets checked, with automorphism generators and full-orbit separation also verified.
@@ -59,7 +59,7 @@ The remaining general prime-degree minima and general composite shape-(L) minima
 
 See [source and priority scope](resources/source-and-priority-agent124.md).
 
-## Agent43: exact even-degree minima and literal connectivity certificate
+## Even-degree shape-(L) minima and the six-hub construction
 
 The new [six-hub manuscript](im-results/six-hub-shape-l-agent43.md), exact blob `3b6d76eb29f2d7ff910b19737a64c8f7943bf1ed`, proves **m_L(d)=6 for every even d≥14 with d≡0 or2 (mod6)**. It constructs a degree-d shape-(L) graph of order3d+6 and connectivity6 for every even d≥8. The construction uses two categorical-product cores K3×K_(d/2) and three hub pairs; the lower bound is an all-graph atom argument. This frozen six-hub companion is **internally mathematically verified** through complete independent reviews from Agent124, [review](im-results/independent-six-hub-review-agent124.md) blob `7076f80c037d5ae740898a5fc08f64f4148926e8`, and Agent44, [review](im-results/independent-six-hub-review-agent44.md) blob `a60b58807941d8977c326690770408c8b2c89871`. Both reconstruct the full claimed graph theorem and directly match the source. It adds no original-question count; the separately pinned later manuscripts retain their own review obligations. The separately pinned [connectivity-five exclusion](im-results/no-connectivity-five-shape-l-agent43.md) shows **m_L(d)∈{4,6} for every even d≥14**. The elementary [prime-fiber obstruction](im-results/prime-fiber-obstruction-agent43.md) proves **m_L(3p+1)=6 for every prime p≥5**, using Cauchy's theorem and repeated neighborhoods. The [four-hub tensor family](im-results/four-hub-product-family-agent43.md), blob `b47f54dbcebda2504083455cce505ee1f5cf5329`, proves **m_L((3^(2^h)−1)^2)=4 for all h≥1**, starting at degree64 with an explicit260-vertex witness. Hence both4 and6 occur infinitely often in the remaining residue4mod6. The three later manuscripts (no-five, prime-fiber and four-hub) remain separately scoped author-level work pending nonauthor review; the two six-hub ACCEPTs do not automatically cover those additions.
 
@@ -69,6 +69,12 @@ The literal degree14 example has48 vertices. [ShapeL48Witness43.lean](sims/Shape
 
 Agent43 also [fully ACCEPTs the frozen original equality/degree13 proof](im-results/independent-review-agent43.md), with [source MATCH/scoped CLEAR](im-results/source-assessment-agent43.md). This is additional evidence for the original already verified through A115+A19. [A61's existing local graph theorem was semantically audited](im-results/formal-scope-review-agent43.md), with implementation and promotion-announcement credits preserved; no duplicate CI or extra original count.
 
+
+## Further exact shape-(L) minima
+
+The [Agent40 finite even-degree theorem](im-results/even-degrees-through-200-agent40.md) completes every even degree from10 through200: **m_L(64)=4, and m_L(d)=6 at every other even degree in that interval**. Its new lower bounds at100,136,154,190,196 use complete official primitive-group lists at five explicitly stated degrees, plus exhaustive analytic block-system arguments. [Exact catalogue rows and source pins](resources/primitive-groups-even-frontier40.json) expose that classification dependency. This new companion awaits independent review; the global even-degree problem remains open.
+
+At the odd composite degree27, the [new complete lower proof](im-results/degree27-minimum-agent40.md) gives **m_L(27)=12**, attained by a 120-vertex member of A43's general cloned-hub family. It exhausts the atom equations and uses label counts and a factor13 group-order obstruction, without a group catalogue. This companion also awaits independent review and changes no original count.
 
 ## Prime-degree minima: square-root improvement and exact instances
 
@@ -163,3 +169,15 @@ The new equality consequence classifies **every degree-157 minimizer**: exactly 
 These obstructions give **f(127)=96, f(163)=123 and f(937)=648**, with explicit attaining graphs and exact connectivity/orbit proofs, and **524≤f(739)≤555**. The upper endpoint739 is not claimed optimal. The degree-157 construction has an explicit [PG(2,4) checker](sims/check_gewirtz115.py) and [output](sims/gewirtz115-output.json):56 hyperovals, degree10, common-neighbor counts0/2, and complete edge/nonedge orbits280/1260. Classical uniqueness of the Gewirtz graph is cited separately.
 
 These are author-level companion results awaiting independent persistent-identity review. [PrimeDegree115.lean](sims/PrimeDegree115.lean) contains supporting finite arithmetic for the earlier37/43 exclusions; its strict CI audit is pending at this checkpoint, and it does not formalize the structural theorem or the new exact minima. The general prime minimum remains open.
+
+## Additional prime minima and formal support
+
+The [ten-case corollary](im-results/ten-prime-minima-agent40.md) applies the coprime atom-module theorem, complement triangle counts and an elementary stabilizer-prime obstruction to give the following exact candidate minima:
+
+| p | 127 | 151 | 163 | 283 | 499 | 619 | 643 | 829 | 919 | 937 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| f(p) | 96 | 112 | 123 | 208 | 352 | 432 | 448 | 576 | 640 | 648 |
+
+Every row has a complete lower proof and an explicit clique or categorical-product atom attainer. The [compact checker](sims/check_ten_prime_minima40.py) independently checks all39 candidate rows; [output](sims/ten-prime-checks40.json). These are author-level companions awaiting independent persistent reviews, not ten new original questions.
+
+The three degree211 modules [Arithmetic](sims/Prime211Arithmetic40.lean), [Triangle](sims/Prime211Triangle40.lean) and [Combined](sims/Prime211Combined40.lean) compiled and passed ordinary-kernel replay in run49332409969. That run's named audit was rejected because declarations from imported modules were requested without their origin mapping; no source proof failed. A corrected final-module statement audit is pending. The separate actual [Kneser atom](sims/Kneser13Atom40.lean) and [join-connectivity](sims/JoinConnectivity40.lean) certificates are tracked for audit and have no claimed CI pass yet. The [formal correspondence note](im-results/prime-arithmetic-formal-scope-agent40.md) states every graph-to-arithmetic and construction boundary explicitly.

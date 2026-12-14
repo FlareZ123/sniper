@@ -6,7 +6,7 @@ persistent-identity review or an internally verified status.
 
 Let G be a finite, simple, undirected, connected, p-regular graph with at most
 two edge orbits under its full automorphism group, where p is one of
-37, 43, 97, 409. All four are odd primes congruent to 1 modulo 6. Write c
+37, 43, 97, 211, 409. All five are odd primes congruent to 1 modulo 6. Write c
 for vertex connectivity. To prove the proposed lower bound L, it suffices
 to consider c<L. Each L is below p, so this assumption implies c<p.
 
@@ -148,6 +148,41 @@ violate the strengthened complement inequality:
 This table explains the finite result; the certificate still verifies the
 entire interval, rather than assuming this shorter survivor list complete.
 
+## The additional degree-211 triangle count
+
+For p=211 the source lower bound is 143. The same UNCHANGED admission
+predicate, tested on every 143<=c<156 and 0<=a<=c, leaves exactly
+
+    (c,a,r,s) = (152,76,59,16).
+
+`Prime211Arithmetic40.lower211_or_exception` certifies precisely that
+alternative; `exceptional_tuple_eligible` also proves that the exceptional
+tuple satisfies the predicate. Thus its exclusion is not hidden in the
+arithmetic admission test.
+
+There is a further elementary graph-derived condition. Vertex transitivity
+of F makes T, the number of edges in an F-neighborhood, independent of the
+chosen vertex. Counting each triangle at its three vertices gives
+
+    aT = 3 * (number of triangles of F),
+
+so 3 divides aT. At the exceptional tuple, the two count identities become
+
+    59 mu + 2T = 240,       3 divides 76T.
+
+Because 76=1 modulo 3, T is divisible by 3. Reducing the first identity
+modulo 3 then makes mu divisible by 3. Reducing it modulo 2 makes mu even.
+Since the nonclique connected-complement argument gives mu>0, one obtains
+mu>=6. But then 59 mu>=354>240, a contradiction.
+
+More generally, `Prime211Triangle40.triangle_six_bound` proves
+6r<=s(s-1) from exactly the count identity, 3 dividing aT, mu>0, and the
+residues r=5 modulo 6, s=4 modulo 6, a=1 modulo 3. These residues hold at
+the exceptional tuple. The module `Prime211Combined40` imports the exact
+exception certificate and the triangle-count proof, and derives c>=156
+from the source lower bound and the explicit existence of these counts in
+the exceptional case. It assumes no graph impossibility or group theorem.
+
 ## Separate upper-bound obligations
 
 The proposed attaining atom graphs are:
@@ -157,6 +192,7 @@ The proposed attaining atom graphs are:
 | 37 | 32 | 16 | 5 | 2 | Even subsets of a 5-set, edges of symmetric difference 4. |
 | 43 | 33 | 11 | 10 | 3 | Complete graph K11. |
 | 97 | 72 | 36 | 25 | 2 | Complement of the 6-by-6 rook graph. |
+| 211 | 156 | 78 | 55 | 2 | Kneser graph KG(13,2). |
 | 409 | 288 | 144 | 121 | 2 | Complement of the 12-by-12 rook graph. |
 
 For connected vertex- and edge-transitive Delta, take G=K_(m,m)[Delta]. It
@@ -171,6 +207,6 @@ these counts differ. The constructed graph has exactly two edge orbits.
 
 The Lean attainer theorem verifies only the numerical rows. Graph existence,
 connectedness and symmetry must be supplied separately, as in the manuscript.
-These four explicit instances do not determine the minimum for all primes
+These five explicit instances do not determine the minimum for all primes
 in the source's infinite family and must not be presented as that stronger
 result.
