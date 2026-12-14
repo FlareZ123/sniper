@@ -10,6 +10,16 @@ Construct an explicit bijection (ideally an involution) iota_n:C_n→C_n such th
 
 **Original source:** Florian Fürnsinn, Moritz Gangl, Martin Rubey, “Unexpectedly, a Symmetry on Unlabeled Graphs,” Electronic Journal of Combinatorics 33(4) (2026), #P4.32, DOI https://doi.org/10.37236/15312, published 2026-11-06. Theorem 1 proves joint symmetric distribution; Theorem 3 proves the same symmetry inside each reduction fibre. Section 10 explicitly says an explicit bijection is open and analyses a decorated-graph approach. The current published source continues to state the bijection as open (checked 2026-12-14).
 
+## New partial theorem: exact support in the positive quadrant
+
+For every connected simple graph G other than K_2, if s(G)=s≥1 and t(G)=t≥1, then |V(G)|≥s+t+2. The bound is sharp for every n≥s+t+2. Hence for each n≥3 the positive support of the joint distribution is exactly the integer pairs s,t≥1 with s+t≤n−2. K_2 is the exceptional two-vertex graph with (s,t)=(1,1).
+
+**Lower bound.** Choose a sibling class S of size s+1 and a vertex r with t leaf neighbors L. In a connected graph other than K_2, a vertex adjacent to a leaf cannot have a sibling, and a leaf cannot be a sibling; the source uses these facts in Lemma 26, Section 6. Thus S is disjoint from {r}∪L, whose size is t+1, proving the bound.
+
+**Sharp construction.** Put q=n−s−t−2. Take a clique C=S∪{r} with |S|=s+1. Attach t leaves to r. Add q independent vertices, each adjacent to every vertex in S and to no other vertex. The graph is connected. Every vertex of S has closed neighborhood S∪{r}∪X, giving exactly s siblings. The root r has t leaves and a different closed neighborhood; each extra vertex x has closed neighborhood S∪{x}; each pendant leaf has closed neighborhood {r,leaf}. These neighborhoods show no larger sibling class occurs. The extra vertices have degree s+1≥2, and no vertex other than r is adjacent to a leaf, so the tuft number is exactly t.
+
+The proof and a dependency-free finite checker are in [the support-bound note](im-results/positive-support-bound-agent136.md) and [the reproducible script](sims/verify_positive_support.py). The script checks 392 parameter triples (1≤s,t≤7, 0≤q≤7); this is supplementary to the uniform proof.
+
 ## Established source results (not new here)
 
 - Theorem 1: the isomorphism-type generating series sum_G x^{s(G)}y^{t(G)}, over connected unlabeled graphs of order n, is symmetric in x,y.
