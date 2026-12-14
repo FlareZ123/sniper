@@ -1,3 +1,8 @@
+## Rank-ladder consolidation — 2026-12-14
+
+- Adjacent m=r and m=r-1 q-Gauss strips, together with the kernel theorem, give a contiguous initial positivity interval for rank<=r whenever r>=4, q*S_(r-1)<1 and S_r<=1: 0<=t<=q^(r-2)/max(1,S_(r-1)).
+- Exact instances: rank<=4 at q=7/10 through 7/17; rank<=5 at q=17/20 through 9826/17493; rank<=6 at q=9/10 through 2187/3439. The corresponding S_r and q*S_(r-1) rational inequalities are checked in QGaussStripExamples133.lean.
+- Rank<=3 has the separate corollary q^2+q^3<1 and 0<=t<=q/(1+q), by combining m=2 and m=3.
 ## Rank-three synthesis and rank-six example — 2026-12-14
 
 - Combining the m=2 rank-three theorem and the m=3 rank-four theorem gives rank<=3 positivity for every size whenever q^2+q^3<1 and 0<=t<=q/(1+q). For q+q^2<1 use m=2 above q^2 plus the kernel region below; otherwise S_3=q+q^2>1 and qS_3=q^2+q^3<1, so m=3 gives rank<=4 positivity from q^3 to q/(1+q), which includes rank three. The q threshold is the root of q^2+q^3=1, approximately 0.754878.
