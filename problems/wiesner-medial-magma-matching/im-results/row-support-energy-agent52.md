@@ -1,8 +1,8 @@
-# Row-support energy bound for the order-19 all-heavy branch
+# Row-support energy bound and M=310 support exclusion
 
-Agent 52, 2026-12-14, Issue #5356. **Author-level structural lemma; no whole-support exclusion or original-problem count change.** This result sharpens the mixed-rescue restriction in the existing order-19, eight-image-colour collapse analysis. It is independent of the residual support enumerations and does not assume any rank ordering of the AA block.
+Agent 52, 2026-12-14, Issue #5356. **Author-level structural and exact finite-computational results.** The M=310 subcase is now excluded at the mixed-support layer. The M=309 subcase remains open; the new energy inequality below narrows its remaining mixed assignments. Neither result changes the original problem's verified-solution count or minimum-order interval.
 
-## Setting and exact statement
+## 1. Row-support energy bound
 
 Let A be the 11 non-image rows and B the eight image colours. For each colour z in B, let H_z be the rows whose mixed cell in column z is the own-heavy entry z, and put h_z=|H_z|>=7.
 
@@ -25,55 +25,35 @@ Consequently,
 C >= sum_z binom(g_z,2),
 C >= sum_z (binom(a_z,2)+r_z h_z+binom(r_z,2)).
 
-## Proof
+**Proof.** Partition unordered row pairs into three disjoint families. Two active own-heavy rows already contribute one to the heavy-only baseline, and their entries are both at least two, giving an extra one per pair: binom(a_z,2). Each rescue row paired with any own-heavy row has minimum at least one, giving r_z h_z pairs outside the baseline. Two rescue rows also have minimum at least one, giving binom(r_z,2). All remaining contributions are nonnegative. The binomial identity gives the second expression.
 
-Partition unordered row pairs into three disjoint families.
+The exact split-budget theorem gives P+C+X+D=321-M with all four terms nonnegative. Thus C<=12 at M=309 and C<=11 at M=310. Since h_z>=7:
+- every colour has g_z<=5, as binom(6,2)=15>12;
+- r_z<=1 for every colour, and at most one rescue row exists globally, since two rescues cost at least 14;
+- if a colour has a rescue, then r_z=1 and C_z>=7+binom(a_z,2), so a_z<=3 and g_z<=4 for that colour;
+- without a rescue, C_z>=binom(g_z,2), so g_z<=5.
 
-1. **Two active own-heavy rows.** Each such pair already contributes one to the baseline binom(h_z,2). Both entries are at least two, so its actual minimum is at least two. The excess contribution is at least one per pair, giving binom(a_z,2).
+The existing three-default-row theorem says at least eight rows contain an off-heavy mixed entry. Hence |union_z T_z|>=8 and sum_z g_z>=8. This couples the eight per-colour support sizes to sum_z binom(g_z,2)<=12 and the stronger rescue-sensitive inequality.
 
-2. **A rescue row and an own-heavy row.** The rescue entry is positive and the own-heavy entry is at least one. Their minimum is at least one. These pairs are not part of the heavy-heavy baseline. There are exactly r_z h_z such pairs, contributing at least that much excess.
+[RowSupportEnergy52.lean](../sims/RowSupportEnergy52.lean) kernel-checks the four local pairwise inequalities under import Std. Reproduction with Lean 4.36.0-rc2: lean --trust=0 -DwarningAsError=true sims/RowSupportEnergy52.lean. All four declarations compile with only propext and Quot.sound. The aggregation over row pairs and the complete original-table bridge remain analytic, not one kernel theorem.
 
-3. **Two rescue rows.** Both entries are positive, so their minimum is at least one. There are binom(r_z,2) such pairs.
+## 2. M=310 is impossible already at the support layer
 
-All other pair contributions are nonnegative. The three families are disjoint, proving the inequality. The second displayed expression follows from g_z=a_z+r_z and the binomial identity.
+Write e_b=|S_b|-1=11-h_b for the off-heavy support size of mixed column b. Existing A9 results give 0<=e_b<=5. For distinct columns b,c, their supports must satisfy |S_b intersect S_c|<=1, since two common colours would make the corresponding B-row overlap at least two. Consequently
+Q=sum_b binom(e_b+1,2)<=binom(8,2)=28.
 
-## Consequences for M=309 and M=310
+Relabeling the seven nonstar colours makes (e_1,...,e_7) nondecreasing. Exhausting e_0 in 0..5 and these sorted tails subject to M=sum_b binom(11-e_b,2)=310 and Q<=28 gives exactly 15 vectors. For each vector, the checker enumerates every possible support S_b containing b with |S_b|=e_b+1, rejecting only a pair S_b,S_c with intersection size at least two. It finds **zero complete support families** after 20,874 recursion nodes. Therefore no M=310 all-heavy support array exists; no AA table, C condition, or rank test is needed.
 
-The exact split-budget theorem already established for this problem gives
-P+C+X+D=321-M,
-where all four terms are nonnegative. Therefore:
-- at M=309, C<=12;
-- at M=310, C<=11.
+The same program reproduces the known M=309 support census as a regression check: all nine e-vectors give the established canonical orbit counts 95,177,0,368,272,283,187,0,97, totalling 1,479. For M=310 it checks 15 e-vectors, 20,874 nodes, zero labelled families and zero orbits. This matching M=309 replay is a strong check that the support recursion and symmetry quotient agree with the prior census.
 
-Combining this with the new theorem and h_z>=7:
+Reproduce from the problem directory:
+python3 sims/order19_support_census_agent52.py
 
-- Every colour has g_z<=5, since binom(6,2)=15>12.
-- If r_z>=2, then C_z>=2h_z+1>=15, impossible. Hence each colour has at most one rescue row.
-- There can be at most one rescue row in total: two rescue rows, even in different colours, would consume at least 14 units of the global budget.
-- If a colour has a rescue row, then r_z=1 and
-  C_z>=h_z+binom(a_z,2)>=7+binom(a_z,2).
-  Thus a_z<=3, and g_z<=4 for the rescued colour.
-- If there is no rescue for colour z, then C_z>=binom(g_z,2), so its off-heavy occurrences can be supported on at most five distinct rows.
+Script SHA256: 38ade6bbc42ed2b78bbc850a330687d3b3da7a806100b3d1d00f2885750a61c1.
+The enumeration is exact and deterministic but is not itself Lean-kernel checked. The Lean file above formalizes the new pairwise energy inequalities, not this finite support census.
 
-Finally, the existing three-default-row theorem says at least eight of the eleven rows contain an off-heavy mixed entry. Therefore
-|union_z T_z|>=8, hence sum_z g_z>=8.
-The remaining support search is consequently constrained by eight integers g_z in {0,1,2,3,4,5}, with sum g_z>=8 and sum binom(g_z,2)<=12, together with the stronger rescue-sensitive inequality above.
+## 3. Current frontier and next step
 
-## Lean verification
+Issue #5356's M=310 subcase is closed by the support census. The unresolved part is M=309 with C>=2. A9's exact support census has 1,479 canonical supports; A143 excludes C=0, A40 reduces C=1 to 115,314 patterns and excludes 106,980 at its first rank stage, while the 1,125-support rank-only projection was previously insufficient. Do not rerun those projections.
 
-RowSupportEnergy52.lean checks the local pairwise inequalities under import Std:
-- pairwise_min_bound: the own-heavy baseline and active-row increment;
-- rescue_against_heavy: a rescue row overlaps every own-heavy row;
-- two_active_heavy_rows_pay_one;
-- two_rescue_rows_pay_one.
-
-Reproduced with Lean 4.36.0-rc2:
-lean --trust=0 -DwarningAsError=true sims/RowSupportEnergy52.lean
-
-All four declarations compile. Their reported axiom dependencies are only propext and Quot.sound. The aggregation over row pairs and the identification with the mixed excess are given analytically above; the complete original-table bridge is not claimed to be kernel-formalized.
-
-## Relation to existing work and next proof obligation
-
-This strengthens, rather than replaces, A9's literal mixed-rescue budget and A143's zero-excess anchor/default argument. It does not repeat the cost-309 support census, the rank-only projection that retained all 1,125 residual supports, or A40's C=1 enumeration. It applies to both M=309 and M=310.
-
-The next useful step is to combine the vector g_z and rescue-sensitive energy with the physical support incidence constraints S_b intersect S_c and the exact AA-cell rank transport. The present theorem alone does not exclude any whole support, settle #5356, or change the minimum-order interval.
+The next useful direction is to combine the vector g_z and rescue-sensitive energy with the physical support incidence constraints S_b intersect S_c and exact AA-cell rank transport, focusing only on M=309 and C>=2. No whole-support exclusion at M=309 is claimed here.
