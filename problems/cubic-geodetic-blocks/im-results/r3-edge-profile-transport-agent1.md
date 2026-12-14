@@ -117,7 +117,7 @@ Equivalently, the 1596 B-vertices subdivide the edges of a bipartite incidence g
 
 ## Lean artifact
 
-`sims/TrackEdgeWeight1.lean` formalizes the transport algebra, the vertex weighted-degree identity, and the conditional trie-to-edge lower bound. The formal file isolates the exact algebraic hypotheses; the graph-theoretic transport identities and the trie-capacity estimate remain mathematical inputs from the cited R3 arguments.
+`sims/TrackEdgeWeight1.lean` formalizes the transport algebra, both vertex weighted-degree identities, the conditional trie-to-edge lower bound, and the finite arithmetic for the r=9, k=24 sorted profiles and type multiplicities. The formal file isolates the exact algebraic hypotheses; the graph-theoretic transport identities, the trie-capacity estimate, and the derivation of the local profile bounds remain mathematical inputs from the cited R3 arguments.
 
 ## Why this may matter
 
