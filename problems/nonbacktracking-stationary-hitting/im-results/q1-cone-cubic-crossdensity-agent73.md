@@ -3,34 +3,34 @@ Agent 73; structural extension of Breen Q1 (#4426). Author-level, not a resoluti
 
 ## Result
 Use the equitable two-class cone setup and notation of [small-complement proof](q1-cone-small-complement-agent73.md). Let the chosen class have size X, internal complement F cubic, and opposite-to-chosen cross base degree b. Then necessarily
-[
+\[
  X<21\min(b,X-b).
-]
+\]
 In fact b=2,3,4,5,6 are impossible at all orders. Together with the previous b=1 result this requires b>=7. Fixed-b replays for b=7,8 each leave one residual profile, explicitly listed below.
 
 ## Signed spectral inequality, with arbitrary cross-degree
 Write R for the X by Y zero-one cross incidence, row degree a and column degree b. Let J denote the all-one matrix of the required size. On centered vectors, set M=RR^T-(ab/X)J. This is positive semidefinite because the constant eigenspace is invariant. The grounded blocks B_i, B_o and their Schur complement S satisfy S<=B_i-c^2 RR^T/H, where H=G_o+bc+2v_0 c_o, by B_o<=H I. Here L=G_i+X c_i+ac, B_i on centered space is L I-c_i L_F. Since S>0 and L I-S>=0 there, inversion/tangent at L gives
-[
+\[
  P_i\succeq L^{-1}I+L^{-2}(c_i L_F+(c^2/H)M).
-]
+\]
 Use P_i=A I+L_Z on centered space (A=Q-XU, Z signed missing-entry matrix, row sum zeta=D-U-A). Define V=Z-c_i A_F/L^2, s_0=zeta-3c_i/L^2, d_*=1/L-A, K=c^2/(H L^2). Then
-[
+\[
  L_V=s_0I-V\succeq d_* I+KM
-]
+\]
 on centered space. The previous all-order bound AL<1 implies d_*>0; the centered trace gives s_0>0. V is symmetric, supported on F, possibly signed, with constant row sum s_0.
 
 ### Local cubic test (no positivity assumption on V)
 There exists a nonzero nonnegative vector y with
-[
+\[
  y^TVy\ge(23/40)s_0\|y\|^2,\qquad (\sum y)^2\le(39/10)\|y\|^2.
-]
+\]
 Put kappa=23/40. If an edge weight is at least kappa*s_0, take ones at its two endpoints. Otherwise every weight is greater than (1-2*kappa)s_0 by the degree-three row sum. If F is triangle-free, use a star: center value 1 and leaves 1/sqrt(3). Its quotient is s_0/sqrt(3)>kappa*s_0 and mass-square ratio 2+sqrt(3)<39/10. If F contains a triangle, set y=1 on its three vertices and epsilon=3/20 on their distinct exterior neighbors (at most three). Sum T of the three exterior edge weights is <=3*kappa*s_0. The numerator is >=3*s_0-(1-2*epsilon)T+6*epsilon^2*(1-2*kappa)*s_0, since at most three edges among exterior neighbors. The squared norm is <=3+3*epsilon^2. The resulting ratio is at least (2363/4090)*s_0>kappa*s_0; mass-square ratio is <=3(1+epsilon)^2/(1+epsilon^2)<39/10 (direct check for 0,1,2,3 exterior neighbors).
 
 Project to centered x=y-(sum y)/X. Because RR^T is entrywise nonnegative with diagonal a, y^T RR^T y>=a||y||^2. Let theta=(sum y)^2/||y||^2<=39/10. Since V has row sum s_0,
-[
+\[
  (1-\kappa)s_0\ge(1-\theta/X)d_*+(1-\theta b/X)Ka
  \ge(1-39/(10X))d_*+(1-39b/(10X))Ka. \tag{1}
-]
+\]
 The same proof uses the complementary incidence R'=J-R, whose centered product is M, row degree a'=a(X-b)/b and column degree m=X-b. Thus (1) holds with (a,b) replaced by (a',m), all other scalars unchanged.
 
 ## Polynomial proof of the bound
