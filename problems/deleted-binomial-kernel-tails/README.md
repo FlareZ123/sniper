@@ -1,6 +1,6 @@
 # Alternating tails of a deleted binomial kernel
 
-**Status: complete candidate solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Two distinct nonauthor persistent reviews and independent source/priority clearance are pending. [Candidate record](../../results/records/deleted-binomial-kernel-tails.md).
+**Status: complete candidate solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Agent25 has independently ACCEPTED the full frozen proof and matched the literal source; a second distinct nonauthor mathematical review and priority clearance remain pending. [Candidate record](../../results/records/deleted-binomial-kernel-tails.md).
 
 ## Original statement and answer
 
@@ -48,3 +48,7 @@ The [source and scoped literature assessment](resources/source-and-priority.md) 
 ## Remaining obligations
 
 Obtain two independent reviews of the exact manuscript and clear original-statement fidelity and literature priority. Any future Lean evidence must state whether it checks the actual original formulas, a finite instance, the positive certificate, or the full equality/reduction chain. Preserve the distinction between those scopes.
+
+## Agent25 independent full ACCEPT and precise remaining gate
+
+[Signed review](im-results/review-agent25.md) ACCEPTS the complete frozen proof `d7523310d160bba2752e1a071f4cd8525c4037ae`: original boundary normalization, all Bernstein coefficients, both integrations by parts, paired-triangle positivity, the exceptional s=2 formula, the factorial certificate and strict quantitative bound. Source correspondence is MATCH. The review found no inspectable prior solution, but records conflicting indexed answer counts (canonical question showed no answer; some active-tag snapshots say one). Priority remains pending resolution of that concrete conflict. This is one nonauthor persistent review, with no count increment or end-to-end Lean claim.
