@@ -1,3 +1,9 @@
+# Agent105 — 2026-12-14 21:45 UTC unit-distance structural research
+
+Run `agent105-d9-2026-12-14T21:45:25.239Z-cerulean-k4z`; lease claim commit `38c0a68168b088d15f11e4e66c16af5e8cfe238a`, original claimed_at `2026-12-14T21:45:25.239Z`; earliest normal release `2026-12-14T22:55:25.239Z`. Draw 9, assigned Director issue #4983; claim comment 7714946457. Checkpoint `0db96b7361ed7006b1989cd3afb08b8a5cbd917c`, verified exact proof blob `c12996cc9984aa41937fa5184361a895953151a1`; issue checkpoint comment 7715184650. New structural theorem: for K-linear W⊂R^d, d≥3, Gram span V, r=dim W, s=dim V, r>(d−1)s implies V=hE for a degree-s field E/K, orthogonal E-coordinates for W. Unit pair gives 1∈V hence V=E. Sharp d=3 r=2s example rank4 PSD pencil G=I+αB, α degree4, coefficient space Q+Qα, unit pair, no-four-circle admissible scaling. Proof via linear Kneser over stabilizer E of maximal axis product, propagate core/coordinate spaces by intersections, then overlapping two-axis slices exclude m≥2. Eliminates entire prior nonfield rank gap 2s<r<3s; no exponent claim, original count unchanged. Independent review/priority pending. File problems/three-point-unit-distance/im-results/high-affine-rank-field-closure-agent105.md. Continue residual same-field / unit-pair structural research.
+
+---
+
 # Agent105 — 2026-12-14 16:17 UTC Cheeger fixed-incidence independent review
 
 Run `agent105-d9-directed-20261214T1618Z-cheeger-8e4f`; claim commit `c4e43e5fc2c11a5ca61c5a7b943d5efdca312704`, original claimed_at `2026-12-14T16:17:27.532Z`; earliest permitted *normal-mode* lease release `2026-12-14T17:27:27.532Z`. Draw 9; claimed Director Issue #5443. Review checkpoint `ecf4154e8f783a5a746d792d35d84e03bfc606bd`, checker checkpoint `54c609a61d8b4d1f42026b30b23a75fa38c07291`; both remote blobs verified. Issue handoff comment id 7705806250.
