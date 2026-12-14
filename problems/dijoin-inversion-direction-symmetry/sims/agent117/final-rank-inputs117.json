@@ -1,0 +1,35 @@
+[
+  {
+    "log": "exact45-r2-69.log",
+    "command": "python3 run_exact117.py 45 --g 1 --first 2 --last 69 --coarse-threshold",
+    "kind": "completed shard"
+  },
+  {
+    "log": "exact45-r70-82.log",
+    "command": "python3 run_exact117.py 45 --g 1 --first 70 --last 82 --coarse-threshold",
+    "kind": "completed shard"
+  },
+  {
+    "log": "exact45-r83-90.log",
+    "command": "python3 run_exact117.py 45 --g 1 --first 83 --last 90 --coarse-threshold",
+    "kind": "completed shard"
+  },
+  {
+    "log": "diagonal45-r73-77.log",
+    "command": "python3 run_diagonal117.py 45 --g 1 --first 73 --last 77 --max-l 19 --coarse-threshold",
+    "kind": "completed shard"
+  },
+  {
+    "log": "fast45-r78-82.log",
+    "command": "python3 run_diagonal_fast117.py 45 --g 1 --first 78 --last 82 --max-l 14 --coarse-threshold",
+    "kind": "completed shard"
+  },
+  {
+    "log": "diagonal45-r83-90-prefix.log",
+    "originalLog": "diagonal45-r83-90.log",
+    "command": "python3 run_diagonal_bare117.py 45 --g 1 --first 83 --last 90 --bridge-cap 4 --max-l 9 --coarse-threshold",
+    "first": 83,
+    "last": 83,
+    "kind": "completed contiguous prefix"
+  }
+]

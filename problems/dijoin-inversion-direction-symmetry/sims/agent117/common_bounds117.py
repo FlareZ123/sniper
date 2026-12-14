@@ -30,7 +30,7 @@ def small_common(n,d,r,t,cap,lo,hi,slo,shi):
     return best
 
 @cache(None)
-def lift_common(n,d,r,g,lo,hi,slo,shi):
+def lift_common(n,d,r,g,lo,hi,slo,shi,bridge_cap=0):
     m=(d-r)//2
     if not any(max(slo,0,a-m)<=min(shi,r,a)
                for a in range(max(0,lo),min(hi,m+r)+1)):
@@ -40,8 +40,13 @@ def lift_common(n,d,r,g,lo,hi,slo,shi):
         c=2*t-d+g-1
         v=min(rad.avg_graph_at(n,d,r,t,c,lo,hi),
               rad.tight_graph_at(n,d,r,t,c,hi))
-        if (c<=1 or USE_BRIDGES and c<=3) and v:
+        if c<=1 and v:
             v=min(v,small_common(n,d,r,t,c,lo,hi,slo,shi))
+        elif 2<=c<=bridge_cap and v:
+            if c<=3:v=min(v,small_common(n,d,r,t,c,lo,hi,slo,shi))
+            else:
+                from null_hyperplane_bridge117 import lowrank_at
+                v=min(v,lowrank_at(n,d,r,t,c,lo,hi,slo,shi))
         result+=v
     return result
 

@@ -155,12 +155,14 @@ prefix bijection. Therefore
 For incompatible categories and the compatible rank N-l+1 orientation,
 the entire kernel of D has even total, so (5) is the full common-kernel
 dimension s0. For the compatible rank N-l orientation the even-total
-kernel has codimension one. Intersecting with C(D) proves the necessary
+kernel has codimension one. Intersecting with C(D) first gives the necessary
 two-point interval
 
     J-q+epsilon <= s0 <= J-q+epsilon+1.                 (6)
 
-No unsupported assertion that this last extension always exists is used.
+The endpoint eligibility theorem below determines exactly when the last
+extension exists. Without that additional census, (6) remains a valid
+coarser interval.
 
 There is a useful orientation refinement. Put a0=n-C/2. If the wrap is
 noncross, the right nullity of h is a0. If the wrap is cross, reversing the
@@ -205,8 +207,8 @@ over which that cap is proved. The pointwise cap therefore applies to
 each refined class. Multiplying its exact count by the rational cap and
 taking a floor is valid separately for every class.
 
-The possible odd-total extension in (6) admits a much smaller exact
-necessary matching class. If such a vector exists, shifted endpoint labels
+The possible odd-total extension in (6) is characterized by a smaller exact
+matching class. If such a vector exists, shifted endpoint labels
 are opposite on every unmarked A0 edge, both one on the marked A0 edge,
 equal on every unmarked B0 edge, and opposite on the marked B0 edge.
 Every unmarked cross-color B0 edge has both labels zero. Thus in an
@@ -215,13 +217,40 @@ the alternating cycle. The complete same-mark and distinct-odd-mark
 kernels, including their intersection with the single-cross exceptional
 class, are derived in `odd-total-common-bound-agent117.md`.
 
-This gives an exact four-way split into eligible/special, eligible/ordinary,
-ineligible/special and ineligible/ordinary classes. Only the eligible
-classes may use the extra dimension in (6). In particular C<=n is
+Conversely the permitted endpoint labels reconstruct the original and
+target prefixes in the compatible low-rank orientation, and hence an
+odd-total common vector. This gives an exact four-way split into
+eligible/special, eligible/ordinary, ineligible/special and
+ineligible/ordinary classes. Exactly the eligible classes gain the extra
+dimension in (6). In particular C<=n is
 necessary, and C<=n-1 when the marked B0 edge is noncross. There is no
 independence assumption between the two exceptional events. The
 lower-nullity cross-mark orientation begins A and ends B, so both color
 totals vanish and neither extension is possible there.
+
+The remaining compatible radical and right-nullity ambiguities also admit
+exact counts. For any ordinary odd-total prefix labeling w, use even-total
+component coordinates z whose only independent constraint is z_b=0. The
+new pairing identity is
+
+    Omega0(y,x)=sum_(even-colored endpoints u) z_u*w_u.
+
+Thus in the compatible low-rank class the radical is r=l exactly when
+every component other than the B-mark component has zero sum of its even
+endpoint w values; otherwise r=l-2. The corresponding unmarked component
+series is the average of the ordinary even series Ce and the signed
+series Ce^- = -(1/2)log(1-(1-u^2)z^2). The marked kernels also retain
+the favored low right-nullity a0+1, the single-cross exceptional subset,
+and eligibility. Their exact intersections are proved in
+`exact-polar-radical-census-agent117.md` and the prefix supplement.
+
+For example, write T for a compatible cross-bin total, A for its favored
+orientation count, R for its full-radical count and AR for their
+intersection. The four counts are AR, R-AR, A-AR and T-A-R+AR. The special
+subset obeys R intersect S subset A, and the eligible subset obeys
+E subset R intersect A. Splitting these inclusions gives the nine disjoint
+cells in `exact_metadata117.py`. Each cell has exact d,r,a,s0 before the
+Hamiltonian cap. No product of marginal probabilities is used.
 
 Compatible classes contribute one orientation to each of ranks N-l and
 N-l+1. Incompatible noncross classes contribute two orientations with
@@ -238,10 +267,12 @@ For desired gap g in {1,2}, a bad completion requires
 
     t>=ceil((d-g+1)/2), rank(h|U)<=2t-d+g-1.
 
-For every refined matching class we maximize graph counts over every
-permitted actual polar radical r, right nullity a and common nullity s0
-from (5)-(6). The compatible low-rank polar range remains the inherited
-two-point range; no unproved exact radical dimension is inserted.
+The exact-metadata runner applies graph counts to the specific d,r,a,s0 of
+each cell. All other unrecorded form data still use valid uniform upper
+bounds. The earlier runner retains the coarser parameter ranges, and the
+exact runner likewise falls back to inherited bounds outside its selected
+component range or when an optional threshold skips refinement. No class
+is dropped by those computational shortcuts.
 
 At restriction rank zero the A143 radical-section count is maximized only
 over permitted s0. At rank at most one the new radical-constrained square
@@ -324,3 +355,90 @@ The Lean files check explicitly identified algebraic and finite-count
 lemmas using Lean 4.36.0-rc2 and Std. They do not formalize the complete
 matching census, geometric upper count, or final union-bound theorem.
 Independent review of the new quantitative companion remains pending.
+
+## 8. Exact radical rank from component parities
+
+The remaining worst-case radical rank is also a matching statistic. The
+companion `radical-component-diagonal-agent117.md` proves, for every
+incompatible category, that the actual restriction of h to its polar
+radical is congruent to a diagonal form. Its diagonal entries are local
+cross-position parity bits. Therefore it is alternating if and only if
+it is zero; every positive radical rank has nonalternating type.
+
+For the dominant oo classes with o>=4 the formula is especially simple:
+
+    c_R = P_a + sum_(even components e) P_e + beta_b,
+
+where the sum is in the ordinary integers and every summand is a bit.
+Reversal changes only beta_b. In radical coordinates the form before
+diagonalization is
+
+    P_a (alpha'+theta')(alpha+theta)
+      + sum_e P_e (z'_e+theta')(z_e+theta) + beta_b theta'theta.
+
+The shear adding theta to alpha and every z_e is an involution. Its
+derivation uses both the local prefix equations and their global starting
+normalization. Inactive even components have P_e=0. Thus the same inactive
+marker J and exceptional wrap marker can be retained in the exact
+radical-rank census, without a new independence assumption.
+
+The coefficient construction is in `radical-rank-census-agent117.md` and
+`rank_refinement/radical_rank117.py`. It marks each nonzero diagonal bit by
+eta. For the unmarked components its exponential factor is
+
+    exp(x[(Ce+Ce^-)/2 + eta*(Ce-Ce^-)/2] + x*y*Co),
+
+with the existing inactive-component substitution and the corresponding
+eta-marked A and B kernels. Fixed cross orientations are counted once;
+the noncross kernel counts both orientations. Exact inactive moments are
+inverted separately at every eta degree. This gives joint integer
+capacities for J, a, s and c_R, rather than a product of marginals.
+
+The implementation `radical_metadata117.py` splits each incompatible oo
+cell into c_R=0, c_R=1 and c_R>=2. For the first two cells it uses the
+exact coefficients. The last is the nonnegative remainder of the
+original exact oriented cell. The single-cross exceptional subset is
+subtracted before assigning its extra common-nullity dimension. Each
+split is made before the pointwise Hamiltonian completion cap. The
+component parity statistics are preserved by the same color-preserving
+relabellings used in that cap, so its proof applies separately to these
+cells.
+
+`analytic/diagonal_radical_bounds117.py` then maximizes the proven graph
+restriction bounds only over the permitted radical ranks and types.
+The general bounds are retained as additional minima, and all other
+matching categories retain the earlier exact metadata bounds.
+`run_diagonal117.py` is the resulting complete runner. It can be sharded
+by perturbation rank. Taking the minimum of two independently valid
+upper bounds at a given rank is valid; `check_certificate117.py --minimum`
+requires completed input shards, exact hex sums and full rank coverage,
+and records which source supplies every retained rank.
+
+The all-incompatible diagonal formula was checked against literal
+matrices for all 21,082 incompatible signed orders at N=6 and selected
+larger orders (22,747 total). The eta census was checked coefficientwise
+through c_R=3 against all 67,567 marked matchings through N=6, including
+absent bins. `formal/RadicalDiagonal117.lean` proves the shear, form
+transport, coordinate kernel and alternating criterion in the displayed
+coordinate model. Prefix reduction, generating functions and the final
+integer inequality remain analytic and executable components of the
+proof, not a fully formalized tournament theorem.
+
+## 9. Compatible component layers: a structural continuation
+
+The companion `compatible-radical-layer-agent117.md` treats the compatible
+se/oo classes using the same formal component-bit count lambda. It proves
+the following exact interpretation of that count. An odd lambda belongs
+to the high perturbation-rank orientation and has alternating radical
+restriction of rank lambda-1. A positive even lambda belongs to the low
+orientation with polar radical l-2 and has alternating radical restriction
+of rank lambda-2. The zero layer is the low/full-radical class, where the
+radical restriction has rank at most two; odd-total-eligible cells in this
+layer have zero restriction. The global inhomogeneous-prefix equation is
+essential to this classification.
+
+This compatible-layer theorem has an internal mathematical review and is
+preserved as a continuation of the present structural analysis. It is not
+used by `run_diagonal117.py` or by any numerical certificate reported here.
+Its eta marker must be interpreted through this table before it is used
+as an actual-radical-rank counter.

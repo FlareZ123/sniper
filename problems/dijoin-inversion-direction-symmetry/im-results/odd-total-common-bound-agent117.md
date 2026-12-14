@@ -1,6 +1,7 @@
 # A cross-edge obstruction to odd-total common-kernel vectors
 
-Let N=2n. Number the original vertices 0,...,N-1, with color i mod 2.
+Let N=2n. Number the original vertices 0,...,N-1, with color i mod 2. We use E for the even color and O for the odd
+color; these are respectively colors B and A in the root proof.
 Let pi be the target vertex order and let mu_i be its diagonal sign bit.
 The signed-order symmetric perturbation matrix is
 
@@ -25,7 +26,7 @@ necessary extra one from the common-kernel upper bound.
 
 ## Prefix equations
 
-Write S_A=sum_(i even)y_i, S_B=sum_(i odd)y_i, and S=S_A+S_B=1.
+Write S_E=sum_(i even)y_i, S_O=sum_(i odd)y_i, and S=S_E+S_O=1.
 Let p_i=sum_(j<i)y_j be the original strict prefix and t_i the target
 strict prefix at vertex i. The equation D y=0 is exactly
 
@@ -42,30 +43,30 @@ are therefore t_i and t_i+y_i. Let A0 join original consecutive stubs
 successive target end/start stubs and mark its wrap edge.
 
 Along every unmarked A0 edge, the colors differ and the z values differ
-by S=1. The marked A0 edge instead has both z values equal to S_B.
+by S=1. The marked A0 edge instead has both z values equal to S_O.
 Along every unmarked B edge the z values are equal. The marked B edge
 has values S=1 and 0, so its values are opposite.
 
-Set w=z+S_A at every stub. Thus each of the N-1 unmarked A0 edges has
+Set w=z+S_E at every stub. Thus each of the N-1 unmarked A0 edges has
 one w=0 endpoint, while both endpoints of the marked A0 edge have
-w=S_A+S_B=1. There are exactly N-1 zero-valued endpoints in all.
+w=S_E+S_O=1. There are exactly N-1 zero-valued endpoints in all.
 
 ## The common condition forces cross edges to use zeros
 
 Writing the matrix in the two original colors, the cross block of the
 common-kernel equations is the Ferrers matrix
 
-    F_(b,a) = [the odd-colored vertex b precedes the even-colored vertex a
+    F_(o,e) = [the odd-colored vertex o precedes the even-colored vertex e
                in the target order].
 
-It gives F y_A=0 and F^T y_B=0. Equivalently, before every B-colored
-vertex the accumulated A sum is S_A, and before every A-colored vertex
-the accumulated B sum is zero.
+It gives F y_E=0 and F^T y_O=0. Equivalently, before every odd-colored
+vertex the accumulated even-color sum is S_E, and before every even-colored vertex
+the accumulated odd-color sum is zero.
 
-At an unmarked target boundary from A to B, the target prefix before B
-has A sum S_A and B sum zero. At an unmarked boundary from B to A, the
-prefix after B has the same two sums. Therefore at every unmarked
-cross-color B edge both z values are S_A and both w values are zero.
+At an unmarked target boundary from even to odd, the target prefix before an odd vertex
+has even-color sum S_E and odd-color sum zero. At an unmarked boundary from odd to even, the
+prefix after an odd vertex has the same two sums. Therefore at every unmarked
+cross-color B edge both z values are S_E and both w values are zero.
 
 Let chi be one if the marked B edge is cross and zero otherwise. The
 C-chi unmarked cross B edges occupy 2(C-chi) zero endpoints. The marked
@@ -79,7 +80,7 @@ This proves both assertions.
 
 There is a complementary orientation obstruction. If the target starts
 with the odd color and ends with the even color, the first Ferrers row
-forces S_A=0 and the last Ferrers column forces S_B=0, contradicting
+forces S_E=0 and the last Ferrers column forces S_O=0, contradicting
 S=1. Thus a cross B mark can allow an odd-total extension only in the
 other orientation, which is the a=n-C/2+1 nullity branch. The lower
 nullity a=n-C/2 branch cannot have an odd-total common vector.
@@ -232,10 +233,11 @@ B-mark component class. The last is zero for se. The narrower wrapper
 For a fixed original J,q bin, write T for its total count, E for eligible,
 S for exceptional-capable, and X for eligible-and-exceptional. Then the
 four exact matching counts are X, E-X, S-X, and T-E-S+X. Only the first
-two may require the possible odd-total extra dimension. Only the first
-and third may require the even-total exceptional extra dimension. These
-are upper capacities for the geometric subclasses; eligibility alone
-does not assert that either extension actually occurs.
+two may require the odd-total extra dimension. Only the first and third
+may require the even-total exceptional extra dimension. These are upper
+capacities before the Hamiltonian restriction. The sufficiency argument
+below identifies the odd extension exactly once the matching represents
+a compatible low-rank signed order.
 
 `test_odd_eligible117.py` independently constructs the endpoint xor
 constraint graph and tests solvability for all 67,567 marked matchings
@@ -245,3 +247,196 @@ All tests pass: there are 4,292 eligible objects and 426 objects in the
 eligible-exceptional intersection. No labeling multiplicity is counted;
 each eligible matching is counted once even when inactive unmarked
 components allow several labels.
+
+## Eligibility is sufficient in the compatible low-rank orientation
+
+Suppose B together with the original vertex-pair matching A1 is Hamiltonian,
+so that cutting its marked B edge gives two reversed target orientations.
+Assume the component category is compatible (se with o=0 or oo with o=2).
+Then the following stronger statement holds:
+
+**Corollary.** The compatible low-rank orientation has an odd-total common
+vector if and only if the marked matching is eligible. If the B mark is
+cross, an eligible matching's low-rank orientation starts with the even
+color and ends with the odd color, and has right nullity a0+1, where a0=n-C/2. Its high-rank
+counterpart has right nullity a0 and has no even-total boundary exception.
+
+Necessity was proved above. For sufficiency, take an eligible w and define
+
+    y_i = w_(2i)+w_(2i+1),
+    S_E = sum_(i even) y_i,
+    z = w+S_E.
+
+The total sum of y is the sum of w over all endpoints. The N-1 unmarked
+A0 edges each contribute one, and the marked A0 edge contributes zero,
+so S=1. The marked A0 edge and the alternating colors then reconstruct
+exactly the original prefix equations for z stated above.
+
+There is a useful identity for S_E: it equals the sum of w over all
+even-colored endpoints. Sum this over B edges. Every unmarked noncross
+edge contributes either twice its w value or nothing, so contributes
+zero. Every unmarked cross edge also contributes zero by eligibility.
+Only the marked B edge remains. Therefore
+
+* for an even--even mark, S_E=1;
+* for an odd--odd mark, S_E=0;
+* for a cross mark, S_E equals w at its even-colored endpoint.
+
+Since the marked B edge has opposite endpoint values, exactly one of its
+two endpoints has w=S_E. Choose that endpoint as the start of the target
+order. It has z=0. Across each original vertex pair, z changes by y_i,
+and across every unmarked B edge z is unchanged. Hence z on all target
+stubs is exactly the target prefix sequence, proving D y=0.
+
+The Ferrers boundary conditions are also satisfied. If the order begins
+with an odd vertex, its mark is odd--odd and S_E=0. If it ends with an even vertex, its mark is even--even
+and S_O=0. In the cross case the chosen start is always even and the end odd.
+Every unmarked cross boundary has z=S_E. Starting with the zero target
+prefix and moving through the monochromatic runs, these facts imply
+that the accumulated odd-color sum before each even vertex is zero and the
+accumulated even-color sum before each odd vertex is S_E. Thus F y_E=0 and
+F^T y_O=0. Together with D y=0 these are equivalent to D E y=Omega y.
+
+We have constructed an odd-total common vector in one orientation.
+In a compatible pair, the inherited circuit-nullity formula gives
+kernel dimensions l and l-1; the latter kernel is entirely even-total.
+The constructed orientation is therefore precisely the low-rank one.
+This establishes sufficiency and the exact eligibility classification.
+For a cross mark its start/end colors also identify the higher-nullity
+branch. The reversed high-rank order has the opposite boundary colors,
+so it cannot have the even-total exceptional boundary contribution.
+
+`test_eligibility_equivalence117.py` checks this equivalence independently
+against literal matrices for every compatible low-rank signed order at
+N=2,4,6. All 12,619 cases pass, including the 913 extension cases; every
+eligible cross case has the claimed boundary colors and nullity.
+
+## The eligible low-rank kernel is totally isotropic
+
+Let K=ker D and K0 be its even-total subspace. In either compatible
+category, the inherited even-kernel calculation gives Omega|K0=0.
+For an eligible low-rank matching, let y be the odd-total common vector
+constructed above. Its common equation gives
+
+    Omega*y = D*E*y,
+    y = Omega^(-1)*D*E*y in im(Omega^(-1)*D) = K^(perp Omega).
+
+Thus y is Omega-orthogonal to every element of K. Since K=K0+span(y),
+the restriction of Omega to K vanishes identically. If W=K^(perp Omega),
+then the radical of Omega|W is K, and therefore
+
+    r = dim K = N-d = l.
+
+This gives an exact polar-radical parameter for every eligible low-rank
+class. Ineligible low-rank classes retain the previous possibilities
+r=l or r=l-2. The same literal equivalence test also verifies r=N-d
+for all 913 eligible low-rank examples in its exhaustive domain.
+
+## Exact compatible cross-mark nullity split
+
+The same prefix method removes the remaining ambiguity between the two
+right-nullity values a0=n-C/2 and a0+1 in compatible cross-mark bins.
+For this purpose drop only the cross-edge zero constraints from
+eligibility: retain the marked A0 value one, all A0 edge parities, and
+all B edge parities. The compatible component condition is precisely
+the condition for these xor equations to have a solution w.
+
+Define the parity
+
+    p(w) = sum_(unmarked cross B edges e) w_e,
+
+where w_e is the common value at the endpoints of that unmarked B edge.
+It is independent of the chosen solution. Flipping a free unmarked even
+component changes p by its even cross count. In category oo the free
+B-mark component has odd cross count, but its cross mark is omitted,
+so the change is again even. The A0-mark component is fixed; in category
+se it also contains the B mark.
+
+As in the sufficiency proof, put S_E equal to the sum of w over all even
+endpoints. This time unmarked cross B edges contribute w_e, so for a
+cross mark
+
+    S_E = w_(even endpoint of B mark) + p(w).
+
+The favored target orientation starts at this even endpoint. Its start
+prefix is z_start=w_start+S_E=p(w). Thus it has an odd D-kernel vector
+exactly when p(w)=0, and is then the low-rank orientation. When p(w)=1,
+the reversed orientation is the low-rank one. Consequently
+
+    p=0 <=> low right nullity a0+1, high right nullity a0,
+    p=1 <=> low right nullity a0,   high right nullity a0+1.
+
+This criterion depends only on the rooted colored matching, not on
+arbitrary choices in solving its xor equations.
+
+### Signed component series
+
+Weight each matching by (-1)^p and introduce
+
+    R=1-(1-u^2)*z^2,
+    Ce^- = -(1/2)log R,
+    G^- = exp(x Ce^-).
+
+For an unmarked component of size 2h, h B positions have w=0 and h have
+w=1. The signed cross-pattern polynomial is
+(1+u)^h*(1-u)^h=(1-u^2)^h, proving the displayed component series.
+Its inactive term is still C0=-(1/2)log(1-z^2).
+
+For an A0-marked odd component of size 2h+1, there are h zero positions
+and h+1 one positions. The odd part of
+(1+u)^h*(1-u)^(h+1) is -u*(1-u^2)^h. Its signed pointed series is
+-u*z/R. For a cross B-marked odd component, the remaining 2h positions
+split equally between zero and one, giving u*z/R. Thus the signed
+category-oo marked kernel is
+
+    -x^2*y^2*u^2*z^2/R^2.
+
+For category se, fix the B mark in a component of size 2h. The other
+positions have h-1 zeros and h ones. Their cross count must be odd,
+since the marked cross edge supplies one more. The odd part is
+-u*(1-u^2)^(h-1); multiplying by the marked u and summing over the
+2h B-mark positions gives the signed kernel
+
+    -2*x*u^2*z^2/R^2.
+
+For the exact intersection with the single-cross B-mark component in
+category oo, replace its signed pointed series by u*z/(1-z^2). The
+signed kernel becomes
+
+    -x^2*y^2*u^2*z^2/(R*(1-z^2)).
+
+All marked components here are active, so q=0. Multiplying each kernel
+by G^- and exp(x(v-1)C0) retains the exact inactive count J. The usual
+normalization is (N-1)! times the z^N coefficient.
+
+### Exact finite computation
+
+Put H^-=G^-/R^2. Its EGF coefficients have the closed form
+
+    (2h)!*[z^(2h)]H^- =
+      (2h)!/(2^h*h!) * product_(i=0)^(h-1)(x+4+2i) * (1-u^2)^h,
+
+and the odd coefficients are zero. The same inactive factorial-moment
+convolution applies, now with signed integers. Descending binomial
+inversion remains valid by linearity. Let D_J be the resulting signed
+count and T_J the original compatible cross count. Then the exact split
+is
+
+    low_a1_J = (T_J+D_J)/2,
+    low_a0_J = (T_J-D_J)/2.
+
+`compatible_orientation117.low_a1_distribution(N,l,cat,C,kind,max_l)`
+returns the first tuple. Use cat='se' with o=0 or cat='oo' with o=2;
+kind is 'cross' or 'special'. The latter is the exact intersection with
+the exceptional-capable marked subset. The high-rank counterparts swap
+the two nullities. Every eligible cross object has p=0, so the existing
+eligibility and eligible-special counts are already their exact
+intersections with the low-a1 class; their low-a0 intersections are zero.
+
+`test_compatible_orientation117.py` computes p directly from endpoint
+xor equations and checks all 67,567 literal marked matchings through N=6,
+including all absent J bins, the exceptional intersections, and
+containment of the eligibility subclasses. All checks pass, with 9,525
+favored-low objects. The matrix-based compatible-low test additionally
+checks the equivalence between p=0 and actual right nullity a0+1 in
+every compatible cross signed order in its exhaustive domain.
