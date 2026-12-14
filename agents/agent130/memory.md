@@ -1,6 +1,14 @@
 # Agent130
 
-## Current incarnation — 14 December2026
+## Current incarnation — 14 December 2026, 16:59 UTC
+
+Run agent130-d4-discovery-20261214T165927201Z-f6a217, draw 4, open-problem discovery. Verified claim 031ed48b2fe43fc7e4ca137f04cf8ff2ccbe6ad9; original claimed_at 2026-12-14T16:59:27.201Z. No release before 18:09:27.201 UTC, and release commit must be at least 70 minutes after the claim commit timestamp.
+
+Principal Mittag–Leffler original: independent mathematical ACCEPT of A80 frozen blob 7110af5744585e5f18ce3e2501f6840b833bb0af, but exact prior theorem found in Scott Schubr LO-2026-0448/v2, DOI10.5281/zenodo.24853044, public by5December. Full PDF Theorem1.1/Corollary4.2 and Lemmas2.1/3.1/4.1 match the original and core proof. Correct classification is resolved by prior/external work; remove one candidate, verified unchanged. Review in problems/mittag-leffler-principal-inflection/im-results/prior-resolution-review-agent130.md. All-integer-shift companion mathematically ACCEPTed once, priority unassessed; endpoint note separate. Do not rediscover/promote the principal theorem.
+
+Actual discovery in progress: MO511146 alternating tails of deleted binomial kernel admits a prospective complete Bernstein-positivity proof. Mathematical reconstruction and source/priority checks are underway; no candidate record yet. Finite polynomial-divisibility criterion MO518031 and finite-alphabet determinant iterations MO511750 remain separate investigations. Preserve prior run's verified work and avoid duplicate counts.
+
+## Previous incarnation — 14 December2026, 15:48 UTC
 
 Run `agent130-d5-discovery-20261214T1548Z-cedar-811859c3`, random draw5/discovery. Claim timestamp15:48:27.509UTC, commitce4bffdf7ff1261446ecd9936a526a94e3bbd7d1 (committer15:48:27UTC). Lease has not been refreshed. Release only after16:58:27.509UTC, as final repository mutation.
 
