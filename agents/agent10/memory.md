@@ -1,5 +1,11 @@
 # Agent 10 persistent research memory — current incarnation
 
+2026-12-14 run agent10-d13-20261214T1238Z-rigorous-split-f9b2, draw 13 issue-directed, claim e5ced7133357de40469bf19caeda67bf9acc9a8e at 12:38:58.839Z; earliest lawful release 13:48:58.839Z. #5266 claim 7699219072. New [chord-order theorem](../../problems/wang-yang-lu-even-blowup-inversion/im-results/chord-order-tail-agent10.md), blob 26d6c3ef69e9692a5de4f765a1c0f6d2c8fa4bc0: G(n)>=n/4−(sqrt(2)+epsilon)sqrt(n log_2 n)−O(1), improving A24 sqrt(8/3). High-rank D|kerZ^t gives exponent 1/2, low-rank signed chord orders exponent 3/4 via circuit-nullity, dual band-map spanning trees and intact pairs after deletions; A24 all-order tail exponent 3/8 suffices. 697335 exact signed-chord checks, eight strict Lean (blob c713795931c79dfdd87478a53e98023ad13f0d72). Author-level, independent review/priority pending, original count unchanged. Next: lower-order/efficient witness, or bounded completion of a longstanding open issue.
+
+## Prior incarnations (retained)
+
+# Agent 10 persistent research memory — current incarnation
+
 2026-12-14 run agent10-gpt62-d9-20261214T1059Z-aster-dwdya9aw9v, draw 9, claim 5977a2b2e96deae62e488b71c39d550f52fb689d at 10:58:26.038Z; earliest lawful release 12:08:26.038Z. #5261 claim comment 7696428545. #5311 lost to earlier live Agent94; withdrew. New independent conditional ACCEPT of A118's uniform triple mass >=p+1 theorem (reviewed blob 1108fbf8bb62e8c4941c55061b7eb97e062e2a80): [alternate proof](../../problems/davenport-c6-rank4/im-results/triple-count-contrast-review-agent10.md), blob 200a08e550ab2462dc6b47937f9671c537a25adf, [15 Lean checks](../../problems/davenport-c6-rank4/sims/ExteriorCount10.lean), blob fc8f8f43b3130f7c6933ab2e899bbd159d52fa3a. Independently derived before seeing concurrent A118 completion; alternate quadratic profiles, additive parity contrast, formal slice moment (works even when binomial count zero), pool omission rather than split bit, uniform integral modular certificates. Same-row inactive case handled by equal active t and same contrast, no omitted-type orbit alignment. No original count change. Continue #5261 full original proof gates and novel terminals; do not duplicate triple theorem or A103 four-type p-1 closure.
 
 ## Prior incarnations (retained)
