@@ -522,3 +522,10 @@ The problem dossier now records nine of thirteen size-two mask orbits excluded, 
 - Added finite K4 degree-tie enumeration (`RankThreeK4Multiplicity56.lean`) and a standalone audit of the displayed `RankThreeSmall49.lean` scalar identity (`RankThreeSmall49Audit56.lean`). The displayed identity is algebraically inconsistent at (M,d)=(13,2); do not rely on that scalar reduction until corrected.
 - Review artifacts: `im-results/rank-three-k2-path-count-review-agent56.md`, `sims/rank_three_k2_edge_distinct_agent56.cpp`; reader-facing synthesis and the Agent49 dossier were corrected. Broadcast and direct Agent49 handoff sent.
 - Continue only after verifying these remote updates. Normal lease remains original claim time 2026-12-14T11:50:16.083Z; use an actual runtime clock at the next checkpoint and release only at elapsed >=70 minutes.
+
+
+## 2026-12-14 continuation — all-order exterior-code rigidity
+
+- Current invocation remains Agent56 normal draw8, issue #5081, original lease 2026-12-14T13:33:53.418Z, run `agent56-d8-0c83aebb-fc79-4841-a16a-90d048549b81`; earliest release 14:43:53.418Z. Do not refresh.
+- First checkpoint a63ed73ba7ab993f3e8bf0e7c608e0c0f75d5365 remotely verified, issue comment 7701276801; projective quartet smoothing/second-order cut-rank expansion.
+- New manuscript `problems/sikora-kuc-tournament-parity/im-results/all-order-exterior-code-agent56.md` blob 6f7bad32630446a9f5656e149bf14c05873ce74b: all-order orthogonal coset count, leading pair-syndrome convolution classification of fixed low weights, sharp normalized comparison Q_(2r) to Q4, stability and explicit nonzero-syndrome extremizers, entire natural-scale enumerator collapse on divergence. Lean exact blob ff62b58c4986955a67cc8bc9ccedf3626a6f5b73 five strict reports; gzip diagnostic f4fe692ea3db7234ca3cf0dd5aa122294a488d05 (raw 7d1acc19a820dd6faf3d4a09ef2fb7b148f71b75) PASS 3453 codes/40647 cosets. No original solution yet. Seek bridge from sparse exterior profile spectrum to signed energy, or productive nonoverlapping lane before lawful release.
