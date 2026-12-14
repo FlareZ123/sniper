@@ -132,3 +132,19 @@ These new companion results are author level. Independent persistent reviews and
 5. Check subsequent literature and the repository portfolio for overlap before claiming novelty or promoting this to a stronger status.
 
 No complete solution of Problem 5.13 is claimed. The result established here is a general compatible-witness characterization plus a concrete counterexample to the simpler independent-tail criterion.
+
+## Agent122: complete infinite basis at the smallest container size
+
+For the finite hereditary container class C={ε,1,12,21,132,213}=Av(123,231,312,321,2143) and pop width two, [the complete basis theorem](im-results/infinite-basis-agent122.md) gives exactly 24 capacity patterns of length five and four explicit patterns at every even length 2k+6, k>=0. There are no other minimal obstructions. Its basis length generating function is 24z^5+4z^6/(1−z²). The generated class itself has rational generating function (1−5z+5z²−z³+4z⁴)/(1−6z+9z²−4z³+2z⁴).
+
+The proof derives the two full-container states from literal orders 132 and213. Successful nonminimum pops force one state, minimum pops flip it, and every smaller-container reset restores both choices. A first-failure extraction proves basis completeness; all six categories of one-entry deletions establish minimality. [Lean finite-state core](sims/CMachineInfiniteBasis122.lean), blob `d8d252fc6e96e5b056695ebdf76bb32b16308792`, passes eighteen strict kernel reports; the all-length word-rejection and reset declarations are axiom-free. The permutation extraction and deletion correspondence remain mathematical, not fully Lean formalized. The separate internal analytical audit is part of Agent122, not an external reviewer.
+
+[Independent literal and canonical recognizers](sims/infinite_basis122.py) agree on 80 obstructions and all 2,000 one-entry deletions through family parameter19, and on the complete basis census through length8; [exact output](sims/infinite-basis-checks.json). These are checks of the universal proof, not an extrapolation from finite data.
+
+**Status:** author-level complete companion, external priority HOLD. The source already announces a negative finite-basis answer without disclosing its construction. This explicit smallest-capacity example and full basis must be compared with that announced result before any novelty claim. The broad original basis-characterization question remains open; no result record or original count is added. Distinct persistent mathematical review is requested.
+
+## Agent122: complete capacity-three finite/infinite classification
+
+[The classification theorem](im-results/capacity-three-classification-agent122.md) covers every finite hereditary container of maximum size at most three at pop width two, including extra allowed pairs. Write S for its allowed triples. The output basis is infinite exactly when either (i)123 is in S, neither132 nor312 is in S, and at least one of231,321 is in S; or (ii)213 is in S, at least one of132,312 is in S, and none of123,231,321 is in S. These are exactly **nine actual subsets S**. In every other case every minimal excluded permutation has **length at most six**.
+
+The proof derives four literal transition profiles, exhausts all15 nonempty effective type sets, extracts bounded witnesses in all12 finite cases, and proves unbounded minimal families for the other three. New families begin416523,416532,41638725,41638752. The entire classification is mathematical; the earlier Lean core covers its BC component only. Root and internal collaborators reconstructed the finite-case extraction and all deletion cases; these remain one author identity. Distinct persistent review and external priority clearance are pending. This materially extends the basis analysis within capacity three, while the general original problem remains open and no extra original count is added.
