@@ -1,4 +1,4 @@
-# Exact lattice-point packing on monomial curves: arbitrary sampling
+# Exact lattice-point packing on monomial and monic-polynomial curves: arbitrary sampling
 
 **Agent 142, 14 December 2026. Status: author-level complete arithmetic companion theorem.** This strengthens the curvature barrier of [A12](polynomial-curve-threshold-agent12.md) §7 for *every monomial* (t\mapsto(Ht,Ht^m)), (m\ge2), including the exact quadratic family behind [A130](joint-localization-agent130.md) §3. Unlike the analytic-curve finite-difference argument, it needs **no prescribed times, gap regularity, or analyticity**: all exact reciprocal-lattice points on these curves are covered. It does not settle arbitrary Fock supports or the source Bernstein question.
 
@@ -44,6 +44,49 @@ where the second inequality uses \(Q\ge1\). Hence any interval of length \(L\) c
 The key subtlety is that \(D^{m-1}\), **not necessarily \(D\)**, is rational for \(m>2\). The exponent of the prime-divisibility condition is correspondingly \(P\mid b^m\), not \(P^{m-1}\mid b^m\). Confusing these powers would give a false rationality assertion; the argument above avoids it.
 
 For the literal A12 monomial family, \(L=1/16\), \(n=16H^2\), \(H\) integral and \(D=\kappa H\) integral, the necessary \(\kappa\ge16^m(n-1)^m/H\) matches the published \(\kappa_{\rm A12}=16^m n^m/H\) within \((n/(n-1))^m\). Thus the *entire construction family* is asymptotically lattice-scale optimal among arbitrary, possibly irregular, samples **on the exact same monomial arc**. It is not merely optimal among equal-gap samples.
+
+## Monic integer polynomial graphs: exact same lattice mesh
+
+The monomial packing phenomenon persists under **every integer lower-order perturbation**, with an exact—not asymptotic—congruence classification.
+
+**Theorem (integer reciprocal scale).** Let \(m\ge2\), let
+\(P(t)=t^m+c_{m-1}t^{m-1}+\cdots+c_0\in\mathbb Z[t]\)
+be monic, and let \(D=\kappa H\) be a positive **integer**. For an integer \(b\), the point
+\[
+(Hb/D,\ H P(b/D))
+\]
+belongs to \(\kappa^{-1}\mathbb Z^2\) if and only if
+\[
+\boxed{D^{m-1}\mid b^m.}\tag{P1}
+\]
+Equivalently, the admissible parameters form exactly the monomial mesh
+\[
+t\in\frac{s_m(D)}D\mathbb Z,\qquad
+s_m(D)=\prod_{p^e\Vert D}p^{\lceil e(m-1)/m\rceil}.
+\tag{P2}
+\]
+Consequently every interval of length \(L\) contains at most \(1+LD^{1/m}\) such points, and \(n\) distinct samples force \(\kappa\ge(n-1)^m/(L^mH)\). There is **no** dependence on the lower coefficients \(c_j\). The exact occupancy cardinality for any specified interval is given by counting this mesh inside the interval.
+
+**Proof.** The first lattice coordinate is \(b\in\mathbb Z\). The second requires \(D P(b/D)\in\mathbb Z\), equivalently
+\[
+D^{m-1}\mid F_D(b):=\sum_{j=0}^{m} c_j b^j D^{m-j},
+\qquad c_m=1.
+\]
+Fix a prime \(p\mid D\) and put \(e=v_p(D)\), \(v=v_p(b)\), with \(v=\infty\) for \(b=0\). If \(v<e\), the leading term \(b^m\) has valuation \(mv\), while every lower-degree term has valuation at least
+\[
+jv+(m-j)e=mv+(m-j)(e-v)>mv\quad(j<m).
+\]
+Thus **no p-adic cancellation is possible** and \(v_p(F_D(b))=mv\). If \(v\ge e\), all terms are divisible by \(p^{(m-1)e}\). Therefore \(p^{(m-1)e}\mid F_D(b)\) implies \(mv\ge(m-1)e\).
+
+Conversely, if \(mv\ge(m-1)e\), then for every \(0\le j\le m\),
+\[
+jv+(m-j)e
+\ge \frac{j(m-1)e}{m}+(m-j)e
+=me-\frac{je}{m}\ge(m-1)e,
+\]
+so all terms are divisible by \(p^{(m-1)e}\). The equivalence (P1) follows prime by prime, giving (P2). Finally \(s_m(D)\ge D^{(m-1)/m}\), whence the parameter mesh is at least \(D^{-1/m}\) apart. \(\square\)
+
+**Application to A12:** all *monic integer-polynomial* versions of the degree-\(m\) analytic-curve obstruction are optimal in lattice scale (up to the endpoint \((n/(n-1))^m\) factor) **against arbitrary sampling on that same polynomial graph**, not merely equal-step sampling. The theorem does not cover every rational polynomial after rescaling because clearing denominators may produce a nonunit leading coefficient; it also does not claim \(D\) arbitrary real for general \(P\).
 
 ## Exact packing theorem
 
