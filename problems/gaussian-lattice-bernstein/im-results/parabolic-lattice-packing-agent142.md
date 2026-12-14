@@ -67,6 +67,42 @@ using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an inte
 The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
 
 
+## Real-coefficient rationalization rigidity and generic scarcity
+
+The integer-node interpolation mechanism yields a separate **arbitrary-density rigidity theorem**, even when the polynomial coefficients are real rather than rational.
+
+**Theorem (exact rationalization necessity).** Fix \(m\ge2\) and an arbitrary real polynomial \(Q(t)=\sum_{j=0}^m c_jt^j\), with \(c_m\ne0\). If its graph \((Ht,HQ(t))\), \(H>0\), contains \(m+1\) distinct points of any reciprocal lattice \(\kappa^{-1}\mathbb Z^2\), then for \(D=\kappa H>0\),
+\[
+\boxed{D\,Q(X/D)=\sum_{j=0}^m c_jD^{1-j}X^j\in\mathbb Q[X].}\tag{R1}
+\]
+Conversely, if **no** \(D>0\) rationalizes the coefficients in (R1), then the graph contains **at most \(m\) reciprocal-lattice points globally, for every \(H,\kappa>0\)**. This bound is independent of the parameter interval and of the density.
+
+**Proof.** As in the preceding all-real packing theorem, any sample gives an integer abscissa \(b_i=Dt_i\) and integer ordinate \(k_i=DQ(t_i)\). The real polynomial \(D Q(X/D)\) takes the integer values \(k_i\) at \(m+1\) distinct integer \(b_i\)'s; the rational Lagrange interpolation polynomial through these data has degree at most \(m\), so it coincides identically. Thus every coefficient \(c_jD^{1-j}\) is rational. The contrapositive is immediate. \(\square\)
+
+**Explicit coefficient invariants.** If the coefficient \(c_1\) is irrational, then \(m+1\) points are impossible because its rescaling exponent is zero: \(c_1D^0=c_1\in\mathbb Q\) would be necessary. If \(c_0c_m\ne0\), then
+\[
+c_mc_0^{m-1}=(c_mD^{1-m})(c_0D)^{m-1}\in\mathbb Q
+\tag{R2}
+\]
+is necessary. If \(2\le j<m\) and \(c_jc_m\ne0\), then
+\[
+\frac{c_j^{m-1}}{c_m^{j-1}}
+=\frac{(c_jD^{1-j})^{m-1}}{(c_mD^{1-m})^{j-1}}
+\in\mathbb Q
+\tag{R3}
+\]
+is necessary. Failure of **any one** of these explicit rational invariants certifies a uniform global bound of \(m\) lattice points. For example, \(Q(t)=t^2+\sqrt2\,t\) contains at most two such points in **every** reciprocal lattice; so does \(Q(t)=\sqrt2+t^2\), since \(c_2c_0=\sqrt2\notin\mathbb Q\).
+
+**Genericity theorem.** In coefficient space \(\mathbb R^{m+1}\) (restricted to \(c_m\ne0\)), the set of polynomials which admit \(m+1\) exact reciprocal-lattice points *at any positive \(H,\kappa\)* is contained in the countable union
+\[
+\bigcup_{\substack{q_0,\dots,q_m\in\mathbb Q\\q_m\ne0}}
+\left\{(q_0D^{-1},q_1,q_2D,\ldots,q_mD^{m-1}):D>0\right\}.
+\tag{R4}
+\]
+Each inner set is a \(C^1\) one-dimensional curve in \(\mathbb R^{m+1}\), hence has \((m+1)\)-dimensional Lebesgue measure zero and Hausdorff dimension at most one. Countable union preserves both properties (dimension at most one). Thus, for Lebesgue-almost every fixed real polynomial of degree \(m\ge2\), **every** reciprocal lattice intersects its graph in at most \(m\) points, simultaneously over all scales and shifts \(H,\kappa>0\).
+
+These statements concern *exact* lattice points on a fixed real polynomial graph; nearby points, arbitrary nonlinear analytic curves, and general Fock supports are outside their scope. No original-question count or independent-verification promotion follows.
+
 ## Main theorem: all monomial degrees, all sampling patterns
 
 Fix an integer \(m\ge2\), real \(H,\kappa,L>0\), and any real interval \(I\) of length \(L\). The monomial curve
