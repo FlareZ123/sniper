@@ -66,7 +66,7 @@ as a non-wrapping interval, so it is aperiodic and has size (k(k+1)+1=F(2k)), th
 
 ## Minimal-counterexample strengthening
 
-For a lexicographic minimum BGGH counterexample, every proper subset \(T\subsetneq S\) already satisfies BGGH, because \(\Sigma(T)\) is aperiodic by inheritance and \(m\)-minimality applies. Thus the complement term can be bounded by \(F(m-d)\), rather than merely \(m-d+1\):
+For a lexicographic minimum BGGH counterexample, every proper subset \(T\subsetneq S\) already satisfies BGGH: if a nontrivial subgroup H stabilized \(\Sigma(T)\), then \(\Sigma(S)=\Sigma(T)+\Sigma(S\setminus T)\) would also be H-periodic, contrary to aperiodicity. Thus \(\Sigma(T)\) is aperiodic and \(m\)-minimality applies. Thus the complement term can be bounded by \(F(m-d)\), rather than merely \(m-d+1\):
 \[
 |\Sigma(T)|\ge F(m-d)=\left\lfloor\frac{(m-d+1)^2}{4}\right\rfloor+1.
 \]
