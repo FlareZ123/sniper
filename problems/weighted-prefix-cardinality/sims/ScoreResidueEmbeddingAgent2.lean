@@ -65,3 +65,22 @@ theorem liftScoreWord_preserves_score (xs : List Bool) :
   | nil => rfl
   | cons x xs ih =>
       cases x <;> simp [liftScoreWord, tokenScore, tokenWeight, binaryScore, ih]
+
+def countA : List Bool → Nat
+  | [] => 0
+  | false :: xs => countA xs + 1
+  | true :: xs => countA xs
+
+def wordLength : List Bool → Nat
+  | [] => 0
+  | _ :: xs => wordLength xs + 1
+
+theorem binaryScore_formula (xs : List Bool) :
+    binaryScore xs =
+      (3 : Int) * Int.ofNat (countA xs) -
+        2 * Int.ofNat (wordLength xs) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+      cases x <;>
+        simp [binaryScore, countA, wordLength, ih, Int.ofNat_add]
