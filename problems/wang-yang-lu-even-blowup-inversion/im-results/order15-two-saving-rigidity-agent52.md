@@ -33,6 +33,14 @@ Choosing a basis of `K/rad B` and a dual complementary basis puts the symmetric 
 
 where `C` is some symmetric binary `2q x 2q` matrix. No alternating-form assumption is needed. This is a **necessary metabolic splitting** of some backward matrix of any sharp-ratio tournament, but it does not assert that every such block matrix corresponds to a tournament or to a valid blow-up order. In the fifteen-vertex case, the radical dimension is exactly seven and both displayed nondegenerate blocks are of size four.
 
+A useful equivalent **search-oriented factorization** follows directly from `B|_{K x K}=0`. Because `Z` has full row rank `m=2q`, choose a basis change in which `Z=[0,I_m]`. The zero restriction on `K=ker Z` forces the symmetric matrix to have block shape `[[0,D^t],[D,C]]`. Transforming back shows that some binary `m x n` matrix `U` and symmetric `m x m` matrix `C` satisfy
+
+```
+B = Z^t U + U^t Z + Z^t C Z.
+```
+
+Conversely any such expression vanishes on `K x K`. Since the cross term has zero diagonal over `F_2`, the diagonal vector `diag(B)` must lie in the rowspace of `Z` (it equals `diag(Z^t C Z)` and the latter is the linear combination of rows of `Z` weighted by `diag(C)`). In a candidate equality matching-graph configuration with known `Z`, there are at most `2^(2q)` admissible diagonals rather than `2^n`; for `n=15,q=2` this is **16 instead of 32,768**. Exact rank `2m=4q` additionally requires `D` of full row rank `m` in the displayed block basis. This is a necessary filter for the *hyperforest-produced base order*, not for every possible order of the same tournament.
+
 ## A new hypergraphic Hall-sparsity obstruction
 
 Let `H_M` be the labelled hypergraph whose vertices are the path and cycle components of A19's boundary matching multigraph, and whose hyperedge `H_i` is the set of one to three distinct components met by the three matched edges of base block `i`. For **any** sharp-ratio equality witness, the full-label contraction order established above implies the uniform inequality
