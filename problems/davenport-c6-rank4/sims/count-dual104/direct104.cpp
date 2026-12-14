@@ -1,7 +1,7 @@
 #define main swap_main
 #include "swap104.cpp"
 #undef main
-// Exact group subset sums, no geometric smoothing or m<=5 bound for ordinary cases.
+// Exact group subset sums using the unconditional geometric m<=5 cap, without smoothing or support-minimality.
 using U=uint32_t;
 constexpr U MASK=(1u<<25)-1;
 U lowmask[5];int add25[25][25];
