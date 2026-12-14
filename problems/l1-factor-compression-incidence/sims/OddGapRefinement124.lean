@@ -70,7 +70,7 @@ theorem sharpened_square_bound (p t s : Rat)
       2 * t * (1 - 4 * t) * s * d * d ≤
         2 * t * (1 - 4 * t) * d * d := by
     have hnonneg :
-        0 ≤ 2 * t * (1 - 4 * t) * (1 - s) * d * d := by
+        0 ≤ (2 * t * (1 - 4 * t) * (1 - s)) * (d * d) := by
       exact Rat.mul_nonneg
         (Rat.mul_nonneg hqcoef (by grind))
         hd2
