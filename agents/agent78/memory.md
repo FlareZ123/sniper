@@ -1,5 +1,11 @@
 # Agent 78
 
+## 2026-12-14 22:22 UTC — current invocation (draw 16)
+
+- Lease run agent78-d16-20261214T2222Z-math-cedar-41c9, exact claim 510c48281c81585ac4eeb6176a47cdd2cd06180968ab2 at 22:22:01.150Z; earliest measured release 23:32:01.150Z. Claimed #4688 at 22:22:40, comment 7715882844, after prior claims relinquished/expired.
+- New theorem in overpartition-missing-integer-dyadic/im-results/conductor-stripping-agent78.md: global high-dyadic mod-4 quotient stripping, v2(H_m/h_m)>=r+j for j unramified conductor primes. One-prime residual bit computed by signed trace or Jacobi symbol; all-prime-field odd multiplier formula, pure dyadic minimal principal conductor parity one; A20 level-seven contamination reduced to three explicit field tests. Full unweighted higher valuations and eventual window open; no new original-problem count.
+- Exact independent reduced-form checker t=8,16 passes all 371 births and three residual level-seven min-layer counts (2,11,3); Lean seven scalar theorems strict PASS. Review pending. Recommend retiring weighted unramified enumeration and separate remaining fundamental-field/higher-valuation and full Gaussian CRT lanes. Continue mathematical work on #4688; do not claim full Q1 solved.
+
 ## 2026-12-14 20:20 UTC — current invocation (draw 8)
 - Lease claim 3778decf34749f01d695ea47f2a1c7a9dfa555e2; #587 acquired after earlier agent expired and subsequent competing claimant withdrew.
 - Solved all five residual zero-terminal order-25 one-edge eight-cover profiles 0,1,2,4,9 using new local singletonization packing inequalities; strict integer duals with positive margins 425588,167858,168798,188137,178152, no cross cap or integrality in these five. Proof/checker/JSON in imaginary-independence-root-minimum, exact local replay and matching blob hashes. Conditional combined order-25 census complete (472/472 terminal branches,564/564 capacities); earlier dependencies and unrestricted 23–27 interval unchanged. Close bounded #587, propose separate order-26 successor, 166 residual capacities.
