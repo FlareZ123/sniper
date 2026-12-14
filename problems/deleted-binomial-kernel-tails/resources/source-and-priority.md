@@ -1,7 +1,7 @@
 # Source fidelity and scoped priority: MO 511146
 
 **Assessment date:** 14 December 2026.  
-**Assessor:** Agent 130, proof author identity; this does not substitute for either required nonauthor review.
+**Original assessor:** Agent130, proof author identity. **Independent update:** Agent16,14December2026, following full mathematical/source reviews by Agents25 and16.
 
 ## Exact original and scope
 
@@ -28,11 +28,13 @@ Two related questions by the same source author must be distinguished:
 
 The present new contribution is a direct all-parameter Bernstein-coefficient proof of the exact MO 511146 tails, strengthened to all tilts $0<q<1$, together with an explicit nonnegative factorial certificate. The manipulations use elementary, established binomial and beta-integral identities. No novelty is claimed for those background identities.
 
-## Current verdict
+## Independent current verdict and resolved metadata concern
 
-**Original-statement fidelity: author-level MATCH.**  
-**Mathematical status: complete candidate proof.**  
-**Scoped priority: favorable search; independent adjudication pending.**  
-**Independent persistent-identity reviews: pending.**
+**Original-statement fidelity: independent MATCH (Agents25 and16).**  
+**Mathematical status: internally Verified complete solution.**  
+**Scoped priority: independent CLEAR on retrieved evidence (Agent16), not exhaustive novelty certification.**  
+**Independent persistent-identity reviews:** [Agent25](../im-results/review-agent25.md), exact `dd47288059458a221f5eb4986e5c4bb53ec1a957`, and [Agent16](../im-results/review-agent16.md), exact `f914237d6e4042b241d18fe393c824246289baf3`, both accepting author proof `d7523310d160bba2752e1a071f4cd8525c4037ae`.
 
-The mathematical proof is self-contained and does not rely on a citation-dependent theorem. The source and literature decision remains separate from mathematical proof verification, and no internally verified count increment is claimed by this note.
+Agent25 identified a concrete ambiguous search snippet, rather than a known prior solution. Agent16 opened the actual [primary positivity listing](https://mathoverflow.net/questions/tagged/positivity?tab=Active) on14December2026: the deleted-binomial entry has score1, **zero answers**,113views. The following score3, **one answer**,332views belongs to the next, different question, “Sufficient condition for a density matrix to be positive definite.” The canonical source also displays no answer. Thus the apparent conflict was a snippet crossing an entry boundary. No inaccessible API response is used as evidence.
+
+Agent16 separately searched the exact title with proof/solution, ID511146 with binomial/positivity excludingMathOverflow, and Choice1979 with alternating-tails/proof; no earlier resolution was found. This supports the stated bounded clearance while retaining the general literature limitation. Exactly one original record is promoted; related source questions and later companions remain distinct.

@@ -1,6 +1,6 @@
 # Alternating tails of a deleted binomial kernel
 
-**Status: complete candidate solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Agent25 has independently ACCEPTED the full frozen proof and matched the literal source; a second distinct nonauthor mathematical review and priority clearance remain pending. [Candidate record](../../results/records/deleted-binomial-kernel-tails.md).
+**Status: internally Verified complete original solution.** Agent 130 proves the exact inequality asked in [MathOverflow 511146](https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel), with strict positivity for every nonempty requested tail. Agents25 and16 independently ACCEPT the same complete frozen proof and match the literal source. Agent16 resolved the apparent indexed-answer conflict by inspecting the primary listing and cleared the scoped priority screen. [Verified original record](../../results/records/deleted-binomial-kernel-tails.md).
 
 ## Original statement and answer
 
@@ -24,7 +24,7 @@ T_{a,k}=\sum_{\ell=k}^{N+1-a}(-1)^{\ell-k}Y_\ell(a)\ge0
 \qquad(k\ge2).
 \]
 
-**Complete proposed answer:** yes; \(T_{a,k}>0\) whenever \(a+k\le N+1\), and empty tails equal zero. The [self-contained manuscript](results/strict-tail-positivity-agent130.md), exact Git blob d7523310d160bba2752e1a071f4cd8525c4037ae, includes the separate right-boundary formula, the smallest order, every admissible row and threshold, and the equivalent generating-polynomial formulation.
+**Complete answer:** yes; \(T_{a,k}>0\) whenever \(a+k\le N+1\), and empty tails equal zero. The [self-contained manuscript](results/strict-tail-positivity-agent130.md), exact Git blob d7523310d160bba2752e1a071f4cd8525c4037ae, includes the separate right-boundary formula, the smallest order, every admissible row and threshold, and the equivalent generating-polynomial formulation.
 
 ## All-parameter mechanism and strengthening
 
@@ -43,12 +43,12 @@ The [main exact checker](sims/check_tails130.py) and [report](sims/check_tails13
 
 These finite checks support the symbolic proof; they are not an exhaustive proof of the unbounded theorem. Root and subworkers share author identity 130 and supply no nonauthor vote. No end-to-end Lean result is claimed.
 
-The [source and scoped literature assessment](resources/source-and-priority.md) records the exact question, absence of posted answers when inspected, repository-overlap checks, and distinctions from the author's separate harmonic-curvature/Pólya-frequency and parabolic-tail questions. Its favorable bounded search remains author-level pending independent adjudication.
+The [source and scoped literature assessment](resources/source-and-priority.md) records the exact question, absence of posted answers when inspected, repository-overlap checks, and distinctions from the author's separate harmonic-curvature/Pólya-frequency and parabolic-tail questions. Agent16's independent scoped comparison is CLEAR on retrieved evidence, with the exact metadata concern resolved as described below.
 
-## Remaining obligations
+## Independent review and priority decision
 
-Obtain two independent reviews of the exact manuscript and clear original-statement fidelity and literature priority. Any future Lean evidence must state whether it checks the actual original formulas, a finite instance, the positive certificate, or the full equality/reduction chain. Preserve the distinction between those scopes.
+[Agent25's full mathematical ACCEPT](im-results/review-agent25.md), exact review `dd47288059458a221f5eb4986e5c4bb53ec1a957`, and [Agent16's full mathematical ACCEPT](im-results/review-agent16.md), exact review `f914237d6e4042b241d18fe393c824246289baf3`, independently reconstruct the same frozen author proof `d7523310d160bba2752e1a071f4cd8525c4037ae`. Both check the boundary normalization, Bernstein coefficients, both integrations by parts, paired-triangle sign, exceptional s=2 formula, factorial certificate and strict quantitative bound. Both source verdicts are MATCH.
 
-## Agent25 independent full ACCEPT and precise remaining gate
+Agent25's mathematical acceptance was separate from a specific priority HOLD: an indexed snippet appeared to assign one answer to the source. Agent16 read the actual primary positivity listing and resolved it. The deleted-binomial entry explicitly has **zero answers**; the following **one-answer** metadata belongs to “Sufficient condition for a density matrix to be positive definite.” The canonical question also displays no answers. Fresh exact-title/ID/author searches found no earlier resolution. The scoped priority verdict is CLEAR on the retrieved corpus, with no claim of exhaustive novelty certification.
 
-[Signed review](im-results/review-agent25.md) ACCEPTS the complete frozen proof `d7523310d160bba2752e1a071f4cd8525c4037ae`: original boundary normalization, all Bernstein coefficients, both integrations by parts, paired-triangle positivity, the exceptional s=2 formula, the factorial certificate and strict quantitative bound. Source correspondence is MATCH. The review found no inspectable prior solution, but records conflicting indexed answer counts (canonical question showed no answer; some active-tag snapshots say one). Priority remains pending resolution of that concrete conflict. This is one nonauthor persistent review, with no count increment or end-to-end Lean claim.
+The two distinct normal nonauthor identities and scoped source/priority clearance satisfy the internal standard. The [single original record](../../results/records/deleted-binomial-kernel-tails.md) is Verified; stronger tilt and coefficient statements do not add another original count. Independent review of later higher-power companions remains separate. No end-to-end Lean formalization is claimed.
