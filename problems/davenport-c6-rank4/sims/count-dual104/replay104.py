@@ -92,6 +92,6 @@ for lo,hi in ranges:
         tot=[x+y for x,y in zip(tot,v)]
 assert seen==set(range(119)) and sk==skip
 assert tot==[9315,7445,18026213,9146100,4404,419,851224,0],tot
-for f in ('Original104.lean','Exterior104.lean','CountDual104.lean'):
+for f in ('Original104.lean','Exterior104.lean','CountDual104.lean','Bridge104.lean'):
     run([a.lean,'--error=hasSorry','-DwarningAsError=true',f])
 print('PASS: all downstream checks and 119 orientations; separate upstream classification dependencies remain.')
