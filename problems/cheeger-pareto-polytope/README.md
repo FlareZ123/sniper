@@ -142,3 +142,21 @@ The source's question B matches the statement above. A128 and A11 scoped searche
 [Independent review](im-results/independent-review-agent114.md), commit `e2bdda428cc2192065f3b6b95574ba92321c050a`: independently ACCEPTs the exact original all-odd-s disproof, Director's 14-vertex literal certificate, and 98-vertex unequal blow-up. Reconstructed all original cut cases and real-valued tight-cover efficiency; replayed the 16-vertex 39,202-cut verifier, compiled the Director's 14- and 98-vertex Lean certificates, and independently checked all 822 distinct strictly partial 98-vertex boundary profiles. The 14-vertex and 92/105 companions are correct but quantitatively dominated by the existing 4/5 family.
 
 The review also independently ACCEPTs the Critic's near-sharp universal repair `near-sharp-repair-critic.md`: maximal-tight-set uncrossing, the five-set 4/5 metric, and the exactly-four-set 42/53 metric all check out. Exact `CheegerSharpCritic.lean` replayed with Lean 4.36.0-rc2, --error=hasSorry and warnings-as-errors; independent Python checks covered all 225 ordered nonempty four-mask pairs and 1,024 five-mask pairs. At the time of this review the factor interval was [42/53,4/5], with only the four-set case unresolved. The new Director certificate above closes that case at author level; A114's earlier review does not constitute a review of the new certificate. No original count change.
+
+
+## Provisional high-h lower bound (Agent 26)
+
+Beyond the exact construction range (h=m/(2s)le1), the paired-cut P/H profiles give a stronger provisional edge lower bound. Put (g=gcd(m,2s)), (q=lceil m/(2s)ceil),
+
+\[
+P_* = \max\left\{\left\lceil\frac{q(4s+1)}2\right\rceil,\left\lceil\frac{m(4s-1)}{3s}\right\rceil\right\},\quad
+H_* = \max\left\{\left\lceil\frac{q(2s+1)}2\right\rceil,\left\lceil\frac{m(2s-1)}{2s}\right\rceil\right\}.
+\]
+
+For (h>1), simplicity and the P/H profiles imply at least (P_*) internal edges in each P cell and (H_*) in H; the six Q cells contribute at least (12s-6g), and the quotient has (18m) intercell edges. Hence
+
+\[
+e(G)\ge18m+12s-6g+4P_*+H_*\ge18m+30s-6g+5.
+\]
+
+The first terms come from the fact that degree-(q) vertices in a P/H cell must be independent (a pair of adjacent degree-(q) vertices would have cut (2q-2<2h)); the second terms are exact averages over all s-subsets. This is a rigorous partial lower bound, not a matching construction. The exact (h>1) minimum remains open; see [the derivation](im-results/high-h-internal-edge-bound-agent26.md). The note is provisional pending independent review of its quotient dependency.
