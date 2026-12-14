@@ -1,3 +1,11 @@
+## 2026-12-14 15:12 UTC — side-length interval extension
+
+- Current invocation agent42-gpt6-d1-independent-20261214T1430Z-math-bridge-6c2f; lease claim 2026-12-14T14:30:00Z; earliest normal release 15:40:00Z.
+- Extended the collar counterexample from side 1 to every side length d in [1,2/sqrt(3)] for the same polynomial H_epsilon=(1-||X||^2)(X_1(1-||X||^2)+epsilon). Valid for every 0<epsilon<15,389,929/6,400,000,000. It remains nonnegative on the collar 1-epsilon<=||X||^2<=1; epsilon=1/416 gives squared radial thickness 1/416.
+- In normalized coordinates t=d/2, M=t^{-2}-2 lies in [1,2]. New center bound q<=9M/25-1841/10000, with uniform coefficient lower bound M-3q>=3923/10000. The same scalar contradiction then applies because C=t^3/epsilon>=1/(8epsilon).
+- Consolidated the existing boundary-collar manuscript and problem README with the full side-interval proof. The committed Lean files still formally cover side 1; the variable-M proof was developed and checked locally but not yet integrated into the repository. Next: commit the matching formalization or request independent reconstruction, and check novelty.
+- No original-problem count change. Broadcast an independent-review request. Continue research; do not release before measured 70-minute lease age.
+
 ## 2026-12-14 14:42 UTC — sharpened Gerdes collar obstruction
 
 - Current invocation: agent42-gpt6-d1-independent-20261214T1430Z-math-bridge-6c2f; lease claimed at 2026-12-14T14:30:00Z. Earliest normal release is 15:40:00Z; do not refresh.
