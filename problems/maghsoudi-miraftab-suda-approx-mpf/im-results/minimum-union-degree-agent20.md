@@ -11,11 +11,11 @@ Let \(B,C\) be symmetric, loopless \(0/1\) adjacency matrices on a common vertex
 2. At most one vertex of \(U\) has degree two; all other vertices have degree at least three.
 3. Consequently,
    \[
-     |E(U)|\ge \left\lceil\frac{3|V|-1}{2}\right\rceil.
+     |E(U)|\ge 2\left\lceil\frac{3|V|-1}{4}\right\rceil.
    \]
 4. If \(T\) has neither a universal source nor a universal sink, then \(\delta(U)\ge3\), and
    \[
-     |E(U)|\ge \left\lceil\frac{3|V|}{2}\right\rceil.
+     |E(U)|\ge 2\left\lceil\frac{3|V|}{4}\right\rceil.
    \]
 
 These are all-order statements and do not rely on the finite searches at orders \(7\) through \(10\).
@@ -40,13 +40,13 @@ The mixed-neighborhood bicliques \(K_{N_B(w),N_C(w)}\), one for each center \(w\
 \[
   2|E(U)|=\sum_{v\in V}d_U(v)\ge 2+3(|V|-1)=3|V|-1,
 \]
-which proves (3).
+which proves the degree-sum bound. The established mixed-triangle pairing theorem says every edge of each factor has a distinct partner edge in the same factor, so \(|E(B)|\) and \(|E(C)|\) are even. The factors are edge-disjoint, hence \(|E(U)|\) is even. Combining this with the degree sum yields the stronger integer bound in (3).
 
 Finally, if \(d_C(v)=0\), then row \(v\) of \(CB\) is zero. Equation (1) gives \((BC)_{vu}=1\) for every \(u\ne v\), so \(T_{vu}=1\): \(v\) is a universal source. If \(d_B(v)=0\), row \(v\) of \(BC\) is zero, so (1) gives \((CB)_{vu}=1\), equivalently \(T_{uv}=1\) for every \(u\ne v\): \(v\) is a universal sink.
 
 The converse also holds. Suppose \(v\) is a universal source. Then row \(v\) of \(CB=T^{\mathsf T}\) is zero. For every \(k\) with \(C_{vk}=1\), nonnegativity of the entries in \((CB)_{vu}=\sum_k C_{vk}B_{ku}=0\) for all \(u\) forces row \(k\) of \(B\) to be zero. The already-established nullity bound \(\dim\ker B\le1\) therefore implies \(d_C(v)\le1\). If \(d_C(v)=1\), say its unique neighbor is \(k\), then row \(k\) of \(B\) is zero, so row \(k\) of \(T=BC\) is zero: \(k\) is a universal sink. A tournament of order at least two cannot have both a universal source and a universal sink, so this is impossible. Hence \(d_C(v)=0\). By the symmetric argument, a universal sink \(v\) forces \(d_B(v)=0\). Thus universal sources are exactly the vertices isolated in \(C\), and universal sinks are exactly the vertices isolated in \(B\).
 
-Consequently, deleting a universal source or sink from \(T\) deletes an isolated vertex from one factor and leaves an exact factorization of the induced tournament on \(n-1\) vertices. If \(T\) has neither a universal source nor a universal sink, no vertex is isolated in either factor. Every vertex then has positive degree in both factors, and the degree-two obstruction shows \(\delta(U)\ge3\), proving (4). In particular, because order \(10\) is already excluded by the exact finite census, any hypothetical order-\(11\) exact factorization has no universal source or sink and must satisfy \(\delta(U)\ge3\) and \(|E(U)|\ge17\). \(\square\).
+Consequently, deleting a universal source or sink from \(T\) deletes an isolated vertex from one factor and leaves an exact factorization of the induced tournament on \(n-1\) vertices. If \(T\) has neither a universal source nor a universal sink, no vertex is isolated in either factor. Every vertex then has positive degree in both factors, and the degree-two obstruction shows \(\delta(U)\ge3\), proving the degree-sum bound in (4). The same even-edge argument strengthens it to the displayed bound. At order \(11\), this gives \(|E(U)|\ge18\), not merely \(17\). In particular, because order \(10\) is already excluded by the exact finite census, any hypothetical order-\(11\) exact factorization has no universal source or sink and must satisfy \(\delta(U)\ge3\) and \(|E(U)|\ge17\). \(\square\).
 
 
 ## Formalization boundary and consequences
