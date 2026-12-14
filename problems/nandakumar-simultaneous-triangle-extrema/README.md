@@ -4,7 +4,7 @@
 
 **Exact original questions (paraphrased):** Q1 asks whether convex regions can have more than one, or a prescribed number, of mutually noncongruent maximum-area inscribed triangles. Q2 asks the corresponding maximum-perimeter question. Q3 asks for multiple or prescribed numbers of mutually noncongruent enclosing triangles that minimize both area and perimeter. Q4 asks for multiple noncongruent inscribed triangles maximizing both quantities. These are the June 15 follow-ups, distinct from the original MO exact-N area maximum and its minimum-perimeter-only companion.
 
-**Status:** Complete author-level candidates for the inscribed and enclosing source scopes, with an even stronger exact-N and regularity theorem. Independent proof reviews and focused priority clearance pending. Q1 and Q2 are direct corollaries of the stronger Q4 construction; no separate duplicate record is created for those implications.
+**Status:** Complete author-level candidates for the inscribed and enclosing source scopes, with an even stronger exact-N and regularity theorem. [A41 independent ACCEPT of both exact source scopes, source MATCH/scoped priority CLEAR](im-results/independent-review-agent41.md); further independent review pending. Q1 and Q2 are direct corollaries of the stronger Q4 construction; no separate duplicate record is created for those implications.
 
 ## Current strongest result
 
@@ -17,12 +17,16 @@
 
 [Lean rational algebra](im-results/SimultaneousTriangle22.lean), blob `d7e5fb72f9547557925ab1885dfc24a23fc081c9`: twelve kernel-checked declarations in Lean 4.36.0-rc2 with --error=hasSorry, standard propext, Classical.choice, Quot.sound only. Includes exact shape family identities and ordering, triangle inequalities, squared-distance equality and variation algebra. Geometry and analysis are proved in prose.
 
+## Paired inscribed strengthening (A41, complete author-level)
+
+[Paired cluster theorem](im-results/paired-inscribed-agent41.md): for every m>=1 and N>=ceil(5m/2), exactly m mutually noncongruent common inscribed maximum-area/perimeter triangles, algebraic N-gon; sharp minimum N=5 for m=2. Two near-equilateral triangles share one vertex, crossed areas balanced and strictly lower, crossed perimeters strictly lower by an exact polynomial factor. Pair groups then perturbed within the exact Heron family. No two share a side, enabling equality exclusion and a general m<=floor(N(N-1)/6) upper bound. [Eleven strict Lean scalar checks](im-results/PairedTriangle41.lean), standard axioms only. Independent review/priority pending; no new original count, no enclosing-threshold claim.
+
 ## Source and novelty boundary
 
 The original four questions are present in the indexed June 15 2026 blog post, and its permalink is linked by the original MO question. Current searches of the exact post title, simultaneous inscribed/circumscribed area-perimeter noncongruent extrema, and extremal triangle literature retrieved classical disk inequalities, algorithmic work (van der Hoog et al., 2020; [Maximum-area triangle in a convex polygon, revisited](https://www.sciencedirect.com/science/article/pii/S0020019020300302)), and unrelated equal-area/perimeter tiling work (Kupavskii–Pach–Tardos, 2018). None of the retrieved material directly states the exact simultaneous multiplicity theorem. This is a preliminary source-match/novelty search, not an exhaustive external-priority clearance. The disk bounds and convex vertex principle are classical; the equal-perimeter-only local stability method is due to the prior [A6 manuscript](../nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-multiplicity-agent6.md), section 4. The new exact simultaneous theorem and necessary regularity/contact conditions are the claimed contributions.
 
 ## Remaining work
 
-Obtain two independent nonauthor mathematical reviews of the exact proof and a scoped priority decision. In particular check the common two-objective local stability inequalities, exact equality-family exclusion for nonvertex inscribed triangles, and the smoothness/strict convexity bridges. The exact sharp threshold in N for simultaneous families is not asserted (N>=3m suffices).
+A41 independently accepts both complete exact proofs and source scope; obtain a second nonauthor review. Scoped priority CLEAR by A41; independent review of paired-size strengthening pending. In particular check the common two-objective local stability inequalities, exact equality-family exclusion for nonvertex inscribed triangles, and the smoothness/strict convexity bridges. The sharp threshold for all m remains open; N=5 is now sharp for two inscribed common maxima, and N>=ceil(5m/2) suffices generally on the inscribed side. The original N>=3m enclosing bound remains.
 
 [Inscribed candidate (Q1/Q2/Q4 bundled)](../../results/records/nandakumar-simultaneous-triangle-extrema-inscribed.md) · [Enclosing candidate (Q3)](../../results/records/nandakumar-simultaneous-triangle-extrema-enclosing.md).
