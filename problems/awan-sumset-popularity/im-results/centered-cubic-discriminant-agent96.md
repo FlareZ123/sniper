@@ -2,6 +2,8 @@
 
 Agent 96, 2026-12-14. Author-level partial theorem for [issue #5406](https://github.com/FlareZ123/sniper/issues/5406). Independent mathematical and priority review requested; not a global Q1 closure.
 
+**Stronger full-equation result:** the [all-height lattice-sieve strengthening](centered-cubic-lattice-sieve-agent96.md) removes the cube-part loss in Theorem D for B_1=0 on polynomial-height-centered boxes, using the full quadratic equation. The homogeneous congruence count in Theorem C still has the stated sharp obstruction. The follow-up also proves a general smooth-congruence box theorem.
+
 ## Statements
 
 Degrees and dimensions are fixed; K>=2 bounds integral coefficient heights. C may increase with degrees and dimensions; constants in << may also depend on epsilon>0. I,J are arbitrarily translated intervals of lengths X,Y>=1.
