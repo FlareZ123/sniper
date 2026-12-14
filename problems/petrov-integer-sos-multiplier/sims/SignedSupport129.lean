@@ -221,7 +221,12 @@ theorem zero_coordinates_list (rs : List Row) :
     have hr := h r (by simp)
     have ht : ∀ p, p ∈ rs → p.v=0 ∧ p.z=0 :=
       fun p hp => h p (List.mem_cons_of_mem r hp)
-    exact congrArg2 List.cons (row_from_values r 0 0 hr.1 hr.2) (ih ht)
+    change r :: rs = Row.mk r.a 0 0 :: zeroRows (rs.map Row.a)
+    calc
+      r :: rs = Row.mk r.a 0 0 :: rs :=
+        congrArg (fun p : Row => p :: rs) (row_from_values r 0 0 hr.1 hr.2)
+      _ = Row.mk r.a 0 0 :: zeroRows (rs.map Row.a) :=
+        congrArg (fun xs : List Row => Row.mk r.a 0 0 :: xs) (ih ht)
 
 theorem total_perm (f : Row → Int) {xs ys : List Row} (h : xs.Perm ys) :
     total f xs = total f ys := by
