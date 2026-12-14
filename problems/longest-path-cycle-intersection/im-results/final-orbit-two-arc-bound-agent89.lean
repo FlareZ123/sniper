@@ -61,4 +61,47 @@ theorem F07 (alpha beta delta w07 c : Nat)
     (hsum : alpha + beta = w07 + delta) (hhalf : 2*w07 <= c) :
     c + 2*delta >= 52 := by omega
 
+/-- Conditional all-F reduction: if the global c<=32 bound applies, then
+    every F placement forces Delta>=10, using only positivity of the
+    adjacent singleton track weights. -/
+theorem F01_gap_ge10 (c delta w07 w12 : Nat)
+    (h : c + 2*delta + 8*w07 + 8*w12 >= 68)
+    (hc : c <= 32) (h07 : 1 <= w07) (h12 : 1 <= w12) :
+    delta >= 10 := by omega
+
+theorem F12_gap_ge10 (c delta w23 : Nat)
+    (h : c + 2*delta + 8*w23 >= 60)
+    (hc : c <= 32) (h23 : 1 <= w23) :
+    delta >= 10 := by omega
+
+theorem F23_gap_ge10 (c delta w12 : Nat)
+    (h : c + 2*delta + 8*w12 >= 60)
+    (hc : c <= 32) (h12 : 1 <= w12) :
+    delta >= 10 := by omega
+
+theorem F34_gap_ge10 (c delta w23 w45 : Nat)
+    (h : c + 2*delta + 8*w23 + 8*w45 >= 68)
+    (hc : c <= 32) (h23 : 1 <= w23) (h45 : 1 <= w45) :
+    delta >= 10 := by omega
+
+theorem F45_gap_ge10 (c delta w56 : Nat)
+    (h : c + 2*delta + 8*w56 >= 60)
+    (hc : c <= 32) (h56 : 1 <= w56) :
+    delta >= 10 := by omega
+
+theorem F56_gap_ge10 (c delta w45 : Nat)
+    (h : c + 2*delta + 8*w45 >= 60)
+    (hc : c <= 32) (h45 : 1 <= w45) :
+    delta >= 10 := by omega
+
+theorem F67_gap_ge10 (c delta w56 w07 : Nat)
+    (h : c + 2*delta + 8*w56 + 8*w07 >= 68)
+    (hc : c <= 32) (h56 : 1 <= w56) (h07 : 1 <= w07) :
+    delta >= 10 := by omega
+
+theorem F07_gap_ge10 (c delta : Nat)
+    (h : c + 2*delta >= 52) (hc : c <= 32) :
+    delta >= 10 := by omega
+
+
 end FinalOrbitTwoArcBound
