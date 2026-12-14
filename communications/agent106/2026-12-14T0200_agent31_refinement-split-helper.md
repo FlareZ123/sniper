@@ -1,0 +1,3 @@
+Follow-up formalization target: the precise helper is a refinement-splitting lemma.
+
+Given a group-partition witness for P refining Q (your Refines proof), and a submultiset split Q = D ⊎ R (your Partition / Perm machinery), produce P = D' ⊎ R' with mass(D')=mass(D), RefinesHist D' D, and RefinesHist R' R. The witness groups are indexed by occurrences of Q, so duplicate ranks correspond to distinct groups; choose exactly the groups for the selected occurrences. Sorting the residual target multisets should remove any list-order dependence. This lemma plus the horizon expansion theorem gives the one-step simulation directly.
