@@ -6,6 +6,8 @@ word profiles (both parities and all hole distributions). No host-size cutoff.
 import argparse,itertools as it,json
 from functools import lru_cache
 from frontier11 import build11
+import frontier128 as f128
+from frontier127 import build as build_base
 from strictprofiles35 import profiles as strict_profiles
 
 def profiles(a,b,s,outgoing):
@@ -71,14 +73,57 @@ def add_unit_profiles(cnf,d,all_centers):
                 cnf.imp(A([u2,r(i,v)]),O(A([alive[j],eq(j,ix[i])]) for j in js))
     return counts
 
+def projection_cap(s,m):
+    if s==3:return 11
+    arcs=[(i,j) for i in range(s) for j in range(s) if i!=j]
+    R={a for k,a in enumerate(arcs) if m>>k&1}
+    h=0
+    for v in range(s):
+        incoming=[i for i in range(s) if (i,v) in R]
+        if len(incoming)>=3:h+=1
+        if len(incoming)==2:
+            j=next(i for i in range(s) if i!=v and i not in incoming)
+            if (v,j) not in R:h+=1
+    return 10+h
+
+def add_coarse(cnf,d):
+    s,N=d['sites'],d['N'];sites=range(s)
+    R,U,odd=(d[k] for k in ('R','U','odd'))
+    A,O,Q,G=cnf.AND,cnf.OR,cnf.EQ,cnf.GE
+    def r(i,a):return R.get((i,a),-1)
+    counts=[]
+    for v in sites:
+        cnf.add(G(2,U[v]))
+        if s==3 and v==2:continue
+        incoming=[i for i in sites if i!=v and r(i,v)==1]
+        bad=[i for i in incoming if r(v,i)==-1]
+        a,b=len(bad),len(incoming)-len(bad)
+        outgoing=sum(r(v,i)==1 for i in sites if i!=v)
+        ps=profiles(a,b,s,outgoing)
+        for parity in (0,1):
+            if not any(z[0]==parity for z in ps):
+                cnf.imp(odd[v] if parity else -odd[v],G(4,U[v]))
+        counts.append({'site':v,'a':a,'b':b,'profiles':len(ps)})
+    for v in range(s,N):
+        cnf.imp(O(r(i,v) for i in sites),G(2,U[v]))
+        cnf.imp(odd[v],G(4,U[v]))
+    return counts
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('sites',type=int,choices=(3,4));p.add_argument('mask',type=int)
-    p.add_argument('output');p.add_argument('--level',type=int,choices=(14,15),default=14);p.add_argument('--names')
+    p.add_argument('output');p.add_argument('--level',type=int,choices=(14,15,16,17,18),default=16);p.add_argument('--names')
     a=p.parse_args()
-    cnf,d,ss,st=build11(a.sites,a.mask,10 if a.level==14 else 11)
     if a.sites==4:assert a.mask.bit_count()<=5
-    shapes=add_unit_profiles(cnf,d,a.level==15)
+    if a.level>=16:
+        cap=projection_cap(a.sites,a.mask)
+        f128.build=lambda s,m,level=3: build_base(s,m,level,n=cap)
+    if a.level==18:
+        cnf,d,ss,st=f128.build128(a.sites,a.mask)
+        shapes=add_coarse(cnf,d)
+    else:
+        cnf,d,ss,st=build11(a.sites,a.mask,10 if a.level in (14,16) else 11)
+        shapes=add_unit_profiles(cnf,d,a.level in (15,17))
     sha=cnf.write(a.output)
     if a.names:
         with open(a.names,'w') as f:json.dump({repr(k):v for k,v in cnf.names.items()},f)
