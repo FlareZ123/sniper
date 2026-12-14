@@ -69,7 +69,7 @@ Thus the relative-curvature spectrum cannot be simple everywhere. This is a genu
 
 ## Why the topological lemma alone cannot close the problem
 
-The pointwise oddness, constant-σ₂ equation, and spectral bound do not force the positive-cofactor branch. Indeed, let (V\subset\operatorname{Sym}^2_0(\mathbb R^3)) be any four-dimensional subspace and choose a Frobenius-orthonormal linear isometric embedding (L:\mathbb R^4\to V). For (u\in S^3), set (M(u)=\sqrt{2\delta}\,L(u)). Then (M(-u)=-M(u)), (operatorname{tr}M=0), and (|M|^2=2\delta), hence
+The pointwise oddness, constant-\(\sigma_2\) equation, and spectral bound do not force the positive-cofactor branch. To realize the example as a field on \(TS^3\), identify \(S^3\) with unit quaternions and use the orthonormal tangent frame \(e_1(u)=ui,e_2(u)=uj,e_3(u)=uk\), which satisfies \(e_j(-u)=-e_j(u)\). Indeed, let \(V\subset\operatorname{Sym}^2_0(\mathbb R^3)) be any four-dimensional subspace and choose a Frobenius-orthonormal linear isometric embedding (L:\mathbb R^4\to V). For (u\in S^3), set (M(u)=\sqrt{2\delta}\,L(u)). Express the endomorphism in this frame by the matrix \(M(u)=\sqrt{2\delta}L(u)\). Then \(M(-u)=-M(u)\) under the natural tangent-space identification, (operatorname{tr}M=0), and (|M|^2=2\delta), hence
 \[
 \sigma_2(M)=\tfrac12((\operatorname{tr}M)^2-|M|^2)=-\delta.
 \]
