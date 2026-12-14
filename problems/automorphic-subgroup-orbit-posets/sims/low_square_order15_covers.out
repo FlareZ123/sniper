@@ -1,0 +1,38 @@
+{
+  "ambient_cover_comparisons": [
+    {
+      "p": 2,
+      "a": 5,
+      "r": 2,
+      "s": 1,
+      "labels": 100,
+      "literal_covers": 240,
+      "integer_formula_covers": 240,
+      "verified_literal_cover_sha256": "886248802016c7ae397c9ab5b6b59d698027ca1c2c2150cfb08b6b6d63162701",
+      "canonical_label_edge_equality": "PASS"
+    },
+    {
+      "p": 3,
+      "a": 5,
+      "r": 2,
+      "s": 1,
+      "labels": 100,
+      "literal_covers": 240,
+      "integer_formula_covers": 240,
+      "verified_literal_cover_sha256": "886248802016c7ae397c9ab5b6b59d698027ca1c2c2150cfb08b6b6d63162701",
+      "canonical_label_edge_equality": "PASS"
+    },
+    {
+      "p": 2,
+      "a": 5,
+      "r": 2,
+      "s": 2,
+      "labels": 258,
+      "literal_covers": 784,
+      "integer_formula_covers": 784,
+      "verified_literal_cover_sha256": "15d920c89f35979c8abb12bfbfb82904090bd4ac45d10e59d2cc25358bbcc4bd",
+      "canonical_label_edge_equality": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

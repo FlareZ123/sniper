@@ -1,0 +1,54 @@
+{
+  "literal_quotient_checks": 400,
+  "primes": [
+    2,
+    3
+  ],
+  "normal_forms_checked": 313,
+  "cover_graphs": [
+    {
+      "a": 3,
+      "r": 2,
+      "s": 2,
+      "orbits": 60,
+      "covers": 132
+    },
+    {
+      "a": 4,
+      "r": 2,
+      "s": 2,
+      "orbits": 141,
+      "covers": 384
+    },
+    {
+      "a": 5,
+      "r": 2,
+      "s": 1,
+      "orbits": 100,
+      "covers": 240
+    },
+    {
+      "a": 5,
+      "r": 2,
+      "s": 2,
+      "orbits": 258,
+      "covers": 784
+    },
+    {
+      "a": 6,
+      "r": 3,
+      "s": 2,
+      "orbits": 1665,
+      "covers": 6894
+    },
+    {
+      "a": 8,
+      "r": 3,
+      "s": 3,
+      "orbits": 10610,
+      "covers": 56508
+    }
+  ],
+  "result": "PASS",
+  "seconds": 23.044
+}
