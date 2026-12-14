@@ -110,7 +110,14 @@ def main():
         if bad:
             raise AssertionError((sample, bad))
         tested += 1
+    # Divisibility is essential even when each adjacent weight doubles:
+    # with weights 1,3,8, greedy takes 8 and strands 1; three 3s make 9.
+    boundary = check((1, 3, 8), (0, 3, 1), 9, ((0, 0),))
+    assert boundary is not None and boundary[0] == "feasibility"
+    assert boundary[-1] is None
+    assert len(boundary[-2]) == 1 and boundary[-2][0] == [2]
     print(f"PASS: {exhaustive_count} exhaustive and 12000 seeded random cases")
+    print("PASS: nondivisibility boundary counterexample (weights 1,3,8; stock 3,3,3,8; budget 9)")
     print("Scales:", "; ".join(map(str, SCALES)))
     print("Random seed: 314159265")
 
