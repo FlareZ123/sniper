@@ -71,6 +71,14 @@ For an outside vertex (w), let (S_i(w)\subseteq\{P_i,Q_i\}) record which sides c
 
 The component-neighbor sets are intervals, so these parity equations have interval scopes. Vertices with no neighbor in (N(v)) retain all three colors and form the smaller grounded-L subproblem; vertices with a neighbor in (N(v)) are the boundary variables above. This is an exact characterization of the extension constraints, not yet a tractability result. The remaining challenge is to combine the interval-scoped orientation equations with the outside-vertex edge constraints and the recursive three-color subproblem.
 
+## Linear-time extension test for a fixed residual coloring
+
+Let (H=G-N[v]), and suppose a proper 3-coloring (phi) of (H) is already fixed. Choose (A) as the proposed color of (v), and call the other colors (B,C). For each boundary vertex (w\in Bnd:=N_G(N(v))\setminus N(v)), its status and bit are now fixed by (phi): it is inactive if (phi(w)=A), otherwise active with its known (B/C) bit. An active vertex that sees both sides of some (C_i) immediately rejects. Every other active vertex imposes a definite orientation value on each component it touches. The coloring (phi) extends to all of (G) if and only if these orientation demands agree component-by-component.
+
+Necessity follows because an active (w) must differ from every side it touches. Sufficiency follows by assigning each component its demanded orientation (choose either orientation if it has no active boundary neighbor), coloring (v) with (A), and retaining (phi) on (H). There are no edges from (v) or (N(v)) to the residual vertices outside the boundary, and all boundary-to-(N(v)) edges are respected by construction. Thus extension of a **fixed** residual coloring is decidable in linear time in the interface size, using parity union-find (or simply checking the demanded bit for each component). This does not solve the full problem: finding a residual coloring compatible with the demands remains the hard step.
+
+The helper `sims/signed_parity_dsu_agent7.py` checks the more general fixed-inactive-set parity system; with inactive statuses and active (B/C) bits taken from (phi), it serves as an extension oracle.
+
 ## Signed vertex-cover/parity formulation
 
 After fixing a coloring of the residual vertices with no neighbor in (N(v)), each boundary vertex (w) has one of three statuses: **inactive** (color (A)), **active** (color (B) or (C)), or forced inactive if it sees both sides of some (C_i). Let (b_w=0) for (B), (1) for (C), and let (o_i) be the component orientation above.
