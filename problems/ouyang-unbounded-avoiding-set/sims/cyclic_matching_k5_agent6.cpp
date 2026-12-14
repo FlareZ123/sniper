@@ -93,12 +93,12 @@ static int exact_score(Mask X, const std::vector<int>& S) {
 
 int main(int argc, char** argv) {
   if (argc != 2) {
-    std::cerr << "usage: cyclic_matching_k5_agent6 Q (21 <= Q <= 28)\\n";
+    std::cerr << "usage: cyclic_matching_k5_agent6 Q (21 <= Q <= 28)\n";
     return 2;
   }
   q = std::atoi(argv[1]);
   if (q < 21 || q > 28) {
-    std::cerr << "Q must be in [21,28]\\n";
+    std::cerr << "Q must be in [21,28]\n";
     return 2;
   }
   full = (Mask{1} << q) - 1;
@@ -123,6 +123,6 @@ int main(int argc, char** argv) {
   }
 
   std::cout << "k=5 Q=" << q << " affine_orbits=" << orbits.size()
-            << " X_masks=" << masks << " maximum_score=" << maximum << '\\n';
+            << " X_masks=" << masks << " maximum_score=" << maximum << '\n';
   return 0;
 }
