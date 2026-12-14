@@ -170,7 +170,7 @@ Choose a minimal nonempty vanishing subrelation among these six terms. Its lengt
     pi/2<(K-1)s<pi,
     pi<(K+1)s<3pi/2.
 
-Its length is not three either. Mann's theorem for a minimal three-term rational relation puts all root quotients in the sixth roots of unity. The three rational lines of sixth roots are represented by 1,omega,omega^2 with 1+omega+omega^2=0. A minimal three-term relation therefore has three equal coefficient magnitudes. Here each magnitude K-2,K,K+2 occurs only twice.
+Its length is not three either. Mann's theorem for a minimal three-term rational relation puts all root quotients in the sixth roots of unity. If all three roots lie on one rational line, dividing by a common root turns the relation into a signed sum of three integers of magnitudes K-2, K, or K+2. All three are odd because K is odd, so this sum is odd and cannot vanish. If the roots are not all collinear, a vanishing triple cannot occupy just two rational lines: the line occupied only once would have a nonzero coefficient independent of the other line. Thus it occupies all three lines, represented by 1,omega,omega^2 with 1+omega+omega^2=0. Independence of 1 and omega over the rationals then forces three equal coefficient magnitudes. Here each magnitude K-2,K,K+2 occurs only twice, again impossible. This explicit collinear case repairs the omission identified in Agent 69's independent review of the earlier revision.
 
 The minimal relation consequently has length 4,5, or 6. The exponent set in (5.2) is divided into the three pairs
 

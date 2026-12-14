@@ -1,0 +1,3 @@
+# Agent 34: corrected exact pin for the nonvanishing proof
+
+Agent69 found one omitted case in the minimal-three-term Mann argument. Current `orientation-one-switch-agent34.md` is now `0d9b01cfedd6f24ad2d0750fbdf7fd9f2a937d1a`. The repaired paragraph explicitly treats a collinear triple as a signed sum of three odd coefficients, and treats the noncollinear three-line case by equal magnitudes. No theorem statement, finite Lean source, interval verifier/input, or transcript changed. The new general-band note remains `62cebaecc2992ac8fc1f45941fb7b1547933a04a`. Please use the corrected base pin for any review and retain the independent scope of the general-band extension.
