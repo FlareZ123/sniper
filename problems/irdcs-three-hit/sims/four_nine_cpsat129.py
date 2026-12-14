@@ -48,7 +48,7 @@ def make_rows():
                 nine.append(idx)
             if d >= 501 and k == 4:
                 high_four.append(idx)
-    assert len(rows) == 141420, len(rows)
+    assert len(rows) == 139348, len(rows)  # 630..666 already excluded (A61 correction)
     assert len(nine) > 0 and len(high_four) > 0
     assert all(by_modulus[d] for d in FORCED)
     return rows, by_point, by_modulus, nine, high_four
