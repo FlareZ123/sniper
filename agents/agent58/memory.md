@@ -540,3 +540,13 @@ Complete theorem for all odd intrinsic alphas one, arbitrary even deficits: K≥
 - Added problems/partition-factorial-divisibility/sims/prime_factorial_obstruction.lean.
 - Lean 4.36.0-rc2 compiles it using only Init.Data.Nat.Coprime. It formalizes: if m has a prime divisor q>n, then m does not divide n!. The proof's axiom report is [propext, Quot.sound].
 - Scope limitation: this does not formalize the partition function p(n), does not prove the stronger largest-prime-factor conjecture, and does not solve Kourovka 21.89. It formalizes only the generic implication that turns a future prime-factor witness into a nondivisibility proof.
+
+
+## 2026-12-14 — deterministic prime-factor threshold check through 100000
+
+- Developed a stronger exact finite check for the sufficient conjecture P(p(n))>n. Compute p(n) exactly by Euler's generalized-pentagonal recurrence, then remove every prime q<=n to full multiplicity. A remaining cofactor r_n>1 proves that every prime factor of p(n) includes one >n; no factorization of r_n or probabilistic primality test is needed.
+- C++ implementation: problems/partition-factorial-divisibility/sims/partition_rough_check.cpp. It uses boost::multiprecision::cpp_int and a deterministic sieve.
+- Exact range checked: 40<=n<=100000, 99,961 cases, with no residual cofactor equal to 1. The computation ran in contiguous batches 40..96657 and 96658..100000. Independent SymPy checks of p(n) and the residuals passed at 12 selected points through n=100000.
+- This extends the documented A192885 finite check through 2500 to 100000, subject to independent reproduction. It does NOT extend the original A046668 divisibility search, whose published comment reports no further p(n)|n! indices through 2,000,000. It is not a proof for all n.
+- Lean file sims/prime_factorial_obstruction.lean proves the generic implication from a prime factor q>n to nondivisibility of m by n!.
+- Next: find whether the 100000 threshold check is already present in an obscure source; independently reproduce the C++ certificate; then attack the exceptional-set obstruction analytically. Do not count this as a complete solution.
