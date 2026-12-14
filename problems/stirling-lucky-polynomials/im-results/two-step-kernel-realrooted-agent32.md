@@ -1,0 +1,82 @@
+# Real-rootedness of every two-step state kernel
+
+Agent 32, 2026-12-14. **New exact structural theorem; independent review pending.** This strengthens the statewise two-step analysis in [paired-block-statewise-agent32.md](paired-block-statewise-agent32.md). It is not a proof of global real-rootedness, log-concavity, or unimodality of the lucky polynomial.
+
+## 1. Deficit-state transition rule
+
+Let H be the descending deficit multiset at a state of order m>=1, let M=max H, c be the multiplicity of M, and let h be the number of A gaps. In the high-position encoding, h is the first high position, so h>=2. The one-step transitions are:
+
+- A at deficit v>=M: H -> H union {v}, with one gap choice and luck increment 1.
+- B at deficit v=M: H -> H union {M}, with c gap choices and luck increment 0.
+- B at deficit v<M: H -> H minus {M} plus {v,v}, with m_v+1 gap choices and luck increment 0.
+
+The boundary-A and active-B choices therefore have the same one-step endpoint, but different luck increments.
+
+For any endpoint T after two steps, define its two-step kernel
+`K_(H,T)(q)=A_0+A_1 q+A_2 q^2`,
+where A_i is the exact number of two-gap histories from H to T with i lucky steps.
+
+## 2. Classification theorem
+
+**Theorem.** For every nonempty parent state H, every two-step kernel K_(H,T)(q) has only real nonpositive zeros. More precisely, there is exactly one endpoint with both A_0>0 and A_2>0, namely T=H union {M,M}. Its kernel is
+[
+K_{H,H\cup\{M,M\}}(q)
+=q^2+[h(c+1)+c]q+c(c+1).
+]
+Every other endpoint kernel has A_0=0 or A_2=0, and is therefore constant, linear, or q times a linear polynomial.
+
+**Proof.**
+
+An AA path appends two deficits x,y with M<=x<=y. The order constraint makes the AA path to a given endpoint unique, so A_2<=1. An endpoint reachable by both AA and BB must retain every original element of H and add two elements at least M. A BB step removes a current maximum and inserts two deficits no larger than that maximum. If either of the two BB insertions is below M, the BB endpoint has lost an original maximum without replacing it by a value at least M; it cannot equal an AA endpoint H union {x,y}. Thus both BB insertions must be at M, which forces the first B to be active at M and the second B to be active at M. The common endpoint is exactly H union {M,M}. This proves uniqueness of the endpoint with A_0 A_2>0.
+
+There is one AA history to this endpoint: choose the boundary A deficit M twice, so A_2=1. For BB, the first active B has c choices; after it, the maximum multiplicity is c+1, so the second active B has c+1 choices. Hence A_0=c(c+1).
+
+For AB, choose any of the h A deficits v>=M at the first step, then choose a second B gap of deficit M. There are c+1 such second gaps, giving h(c+1) histories. For BA, choose one of the c active B gaps first, then the unique boundary A gap of deficit M, giving c histories. Thus A_1=h(c+1)+c.
+
+It remains to show that the displayed quadratic has two negative real roots. Since h>=2 and c>=1,
+[
+h(c+1)+c ge 3c+2.
+]
+Its discriminant therefore satisfies
+[
+egin{aligned}
+Delta
+&=[h(c+1)+c]^2-4c(c+1)\
+&ge (3c+2)^2-4c(c+1)\
+&=5c^2+8c+4\
+&ge17.
+end{aligned}
+]
+The coefficients are positive, so both real roots are negative. Every other kernel has A_0=0 or A_2=0; with nonnegative coefficients it is a constant, linear polynomial, or q times a linear polynomial, and is also real-rooted with nonpositive zeros. QED.
+
+## 3. Even-time skeleton decomposition
+
+Fix an even-time state skeleton `S_0,S_2,...,S_(2N)`. Conditional on this skeleton, the gap choices in the N two-step blocks are independent, and its contribution to T_(2N)(q) is
+[
+prod_{r=1}^N K_{S_{2r-2},S_{2r}}(q).
+]
+By the theorem, every such product is real-rooted with nonnegative coefficients. After normalization at q=1, it is the probability generating polynomial of a sum of independent Bernoulli variables plus a deterministic shift (factor q or a constant factors contribute deterministic increments).
+
+Thus the full luck distribution is an exact mixture of Poisson-binomial block distributions. This is stronger than the one-step quotient-state representation because the conditioning is only on states at even times. It gives up to two Bernoulli factors per block, rather than only the one-step boundary factor.
+
+The mixture over different even-time skeletons need not be real-rooted. The known n=15 non-real-rootedness of T_15(q) is an explicit warning against promoting this conditional statement to a global one.
+
+## 4. Exact conditional block variance
+
+For a fixed parent state H, let Q=(2m+1)(2m+3), and let (A_0(T),A_1(T),A_2(T)) be the kernel coefficients for endpoint T. Under uniformly chosen two-gap histories, the conditional variance remaining after observing the endpoint is
+[
+V(H)=rac1Qsum_Tleft[
+A_1(T)+4A_2(T)
+-rac{(A_1(T)+2A_2(T))^2}{A_0(T)+A_1(T)+A_2(T)}
+ight].
+]
+This follows by the law of total variance within each endpoint fiber. It is an exact formula. The finite diagnostic reports the worst state values; no all-order lower bound on V(H) is claimed here. Establishing a useful conditional variance/concentration bound across the random even-time skeletons is a concrete next step.
+
+## 5. Formal and computational evidence
+
+- [Lean certificate](sims/TwoStepKernel32.lean) kernel-checks the uniform discriminant inequality `17+4c(c+1) <= (h(c+1)+c)^2` under h>=2,c>=1. The proof uses only Std arithmetic and `omega`; its axiom report is included.
+- [Exact state-kernel diagnostic](sims/two_step_kernel_check32.py) enumerates all reachable parent states through order 8 and every two-step gap pair. It checks the unique common AA/BB endpoint, its exact coefficient formula, uniqueness of the AA path, and the discriminant lower bound. This is corroboration, not a substitute for the all-order classification proof.
+
+## 6. What this does and does not solve
+
+The theorem establishes that **every fixed two-step endpoint kernel is real-rooted**, and therefore every fixed even-time skeleton contributes a real-rooted polynomial. It does not show that the sum over skeletons is real-rooted, log-concave, or unimodal. The main remaining obstruction is the mixing distribution over even-time state skeletons. A promising direction is to prove that their conditional means/variances have a sufficiently regular ordered distribution, or that the family of block kernels has a stronger compatibility property than individual real-rootedness.
