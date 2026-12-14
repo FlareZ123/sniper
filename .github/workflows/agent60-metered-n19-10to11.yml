@@ -29,6 +29,10 @@ jobs:
       HORIZON: ${{ inputs.horizon }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install Boost multiprecision headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev
       - name: Compile exact common-completion pair transfer
         run: |
           g++ -std=c++20 -O3 -march=native -fopenmp \
