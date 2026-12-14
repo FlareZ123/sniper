@@ -40,9 +40,9 @@ For a path with **both outer axes inactive**, the published active-rank criterio
 
 Consequently, in **every active-rank-two both-inactive one-run stratum**, including all `J>=2`, fixing `h,d,e,J,s` and the prescribed cardinality fixes `z` uniquely, with no exception. If `d+e>h`, active rank two further requires at least two distinct indices `j` satisfying `z+j(s-e)>=0`. These conditions supply exact inexpensive filters before counting the remaining normalized parameters. This consequence follows from the already established rank classification and the new positivity/inversion argument; it is not a full cardinality-exponent bound.
 
-## A uniform cubic bound for the previously uncovered both-inactive family
+## A cubic bound for the initial-overlap-active both-inactive family
 
-**Theorem (author-level partial result).** For every integer `h>=2` and every prescribed cardinality `m`, the number of four-point subsets of `[q]` with `|hA|=m` whose strict interior Apéry path is one run of `J>=1` quotient-two flips, whose **both** outer axes are inactive, and whose active relation rank is two, is `O(q² h³)` with an absolute implied constant. This includes arbitrary clipping and overlap and all `J>=2`; the already known `J=1` case has a sharper `O_epsilon(q²h^(2+epsilon))` estimate. The new cubic bound is one power above the desired full exponent-two estimate; it does not resolve the unrestricted original question.
+**Theorem (author-level partial result).** For every integer `h>=2` and every prescribed cardinality `m`, the number of four-point subsets of `[q]` with `|hA|=m` whose strict interior Apéry path is one run of `J>=1` quotient-two flips, whose **both** outer axes are inactive, and whose active relation rank is two, **and whose first paired-residue overlap is active (`z>=0`)**, is `O(q² h³)` with an absolute implied constant. This includes all `J>=2` with `z>=0` and arbitrary subsequent overlap/clipping; it does **not** cover paths where the earliest overlap starts at a later flip (`z<0` but some `z+j(s-e)>=0`). The already known `J=1` case has a sharper `O_epsilon(q²h^(2+epsilon))` estimate. The new cubic bound is one power above the desired full exponent-two estimate; it does not resolve the unrestricted original question.
 
 **Proof.** Fix `h,d,e,J,s` in the exact one-run parameterization of the prior A46 manuscript. We have `1<=d,e<=h`, `1<=s<d+e`, and `J*d<=p<h` (the latter because `z=h-p-theta>=0` for any active overlap and `theta>=1`). Thus there are at most `h/d` possible positive integers `J`. The rank-two hypothesis implies positive overlap correction, so the exact cardinality equation
 
@@ -66,7 +66,7 @@ Summing over the overinclusive parameter ranges gives
 
 `=q² * sum_{d,e<=h} (d+e-1)*(d+e)/(2*max(d,e)) <= 2*q²*h³.`
 
-All estimates hold with no epsilon loss. Multiple diagram descriptions, if present, only increase the upper bound. This proves the claimed cubic estimate. **The missing power** is now isolated in the arithmetic enumeration of `d,e,s` or further cancellation/size restrictions on the surviving `(theta,r)` fibers; the free overlap-position parameter has been removed rigorously.
+All estimates hold with no epsilon loss. Multiple diagram descriptions, if present, only increase the upper bound. This proves the claimed cubic estimate. **Within the `z>=0` subfamily, the missing power** is now isolated in the arithmetic enumeration of `d,e,s` or further cancellation/size restrictions on the surviving `(theta,r)` fibers; the free overlap-position parameter has been removed rigorously.
 
 ## Proof
 
