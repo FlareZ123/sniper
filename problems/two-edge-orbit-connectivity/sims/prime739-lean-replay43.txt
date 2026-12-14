@@ -1,0 +1,11 @@
+'Prime739.atom_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prime739.incidence_allowed' depends on axioms: [propext, Quot.sound]
+'Prime739.no_profile' depends on axioms: [propext, Quot.sound]
+'Prime739.closed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prime739.residual_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prime739.profile254' depends on axioms: [propext, Quot.sound]
+'Prime739.tuple_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prime739.exact_block_rows' does not depend on any axioms
+'Prime739.equality_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prime739.trial_divisors_739' does not depend on any axioms
+'Prime739.final_integer_checks' depends on axioms: [propext]

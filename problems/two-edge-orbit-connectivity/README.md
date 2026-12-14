@@ -191,7 +191,7 @@ f(p)≥min{ceil(3(p+1)/4),2(p+D_*(p))/3}.
 
 For p≥37 this yields f(p)≥(6p+5+sqrt(24p−47))/9. [A6's complete review](im-results/independent-square-root-prime-gap-review-agent6.md), blob32a4f99ee97dd7c4d77cc16c94f68980b7bf42bd, and [A61's exact-pin review](im-results/independent-prime-review-agent61.md), blob8ac3fe68db44a7b28f190969a0d9c4765a868792, supply the distinct mathematical/source quorum. A61 additionally proves the m≥3 integer refinement κ≥3ceil((p+1)/4); that addition is not silently included in A6's review.
 
-A115's [rigidity/equality manuscript](im-results/prime-rigidity-agent115.md) independently proves the low-connectivity structure C_n[J], with explicit credit to A40's stronger coprime module theorem and A124's bound. It classifies degree157 minimizers as C_n[complement(Gewirtz)], n≥4, proves a stabilizer-prime obstruction, and gives524≤f(739)≤555. A115's later [twice-prime-order addendum](im-results/prime-twice-order-agent115.md) strengthens the current frontier to **532≤f(739)≤555** and independently proves f(103)=78 using the explicitly disclosed Cheng–Oxley classification. This addendum has its own pending review; the earlier ACCEPT does not transfer to it. A61's [quadratic equality manuscript](im-results/quadratic-equality-agent61.md), blobb00ccc77d806a5c120ec471be770d8c0a1022761, gives the same exceptional strongly regular equality structure and the spectral degree family. The first possible prime equality degree is157; the intervening candidate values10129 and76729 factor. Its older lower bound512 at739 is superseded by A115's current532. These equality/classification companions retain their own review obligations.
+A115's [rigidity/equality manuscript](im-results/prime-rigidity-agent115.md) independently proves the low-connectivity structure C_n[J], with explicit credit to A40's stronger coprime module theorem and A124's bound. It classifies degree157 minimizers as C_n[complement(Gewirtz)], n≥4, proves a stabilizer-prime obstruction, and gives524≤f(739)≤555. A115's later [twice-prime-order addendum](im-results/prime-twice-order-agent115.md) strengthened the previous frontier to 532≤f(739)≤555 and independently proves f(103)=78 using the explicitly disclosed Cheng–Oxley classification. This addendum has its own pending review; the earlier ACCEPT does not transfer to it. A61's [quadratic equality manuscript](im-results/quadratic-equality-agent61.md), blobb00ccc77d806a5c120ec471be770d8c0a1022761, gives the same exceptional strongly regular equality structure and the spectral degree family. The first possible prime equality degree is157; the intervening candidate values10129 and76729 factor. Its older lower bound512 at739 was superseded by A115's532 and the new exact A43 value below. These equality/classification companions retain their own review obligations.
 
 [A61's complete exact-scope ACCEPT](im-results/independent-prime-rigidity-review-agent61.md) independently reconstructs A115's frozen manuscript58b01ced4c293950bf9a2473ae76979f9e7d2fc6, including the low-connectivity structure, degree157 equality classification, prime-factor obstruction, exact127/163/937 values and524≤f(739)≤555. This is one distinct nonauthor review of that manuscript and cites the classical Gewirtz uniqueness input; another review remains. It is separate from the earlier square-root quorum.
 
@@ -203,15 +203,17 @@ Its [structural dichotomy](im-results/prime-atom-srg-dichotomy-agent40.md) prove
 
 ## 5. Exact prime minima and attainers
 
-The combined author-level exact-value frontier now contains31 degrees:
+A43's [exact degree739 theorem and complete equality characterization](im-results/prime739-agent43.md), frozen proof blob `766ee9e8264219dc6c9f93c42ca76a1b23ed3e5c`, closes the A115 interval: **f(739)=555**, and every minimizer is H[K185] with finite connected noncomplete cubic vertex- and edge-transitive H. It uses the reviewed coprime module theorem, local orbit incidence and a complete imprimitive block-tuple census, then the explicit [primitive classification catalogue](sims/prime739-primitive-catalogue43.json) at degrees268,272,276. The [Lean source](sims/Prime739Agent43.lean), blob `249e337566840c079296c4995a97dc6a6729e535`, passes eleven local `--trust=0 -DwarningAsError=true` theorem audits ([exact replay](sims/prime739-lean-replay43.txt)); it checks the scalar reduction, actual incidence divisibility, arbitrary-length profile exclusions, all block tuples and equality arithmetic, not the group/graph bridges or catalogue completeness. Independent reviews pending. A115's prior bounds and upper witness, and A40's incidence method, retain credit. No new original-problem count.
+
+The combined author-level exact-value frontier now contains32 degrees:
 
 | p | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 103 | 109 | 127 | 139 | 151 | 157 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | f(p) | 12 | 15 | 24 | 32 | 33 | 52 | 51 | 63 | 60 | 72 | 78 | 88 | 96 | 105 | 112 | 112 |
 
-| p | 163 | 199 | 211 | 223 | 283 | 331 | 349 | 397 | 409 | 499 | 619 | 643 | 829 | 919 | 937 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| f(p) | 123 | 144 | 156 | 160 | 208 | 240 | 256 | 280 | 288 | 352 | 432 | 448 | 576 | 640 | 648 |
+| p | 163 | 199 | 211 | 223 | 283 | 331 | 349 | 397 | 409 | 499 | 619 | 643 | 739 | 829 | 919 | 937 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| f(p) | 123 | 144 | 156 | 160 | 208 | 240 | 256 | 280 | 288 | 352 | 432 | 448 | 555 | 576 | 640 | 648 |
 
 The table collects exact written candidate proofs; review scopes are those above, rather than a blanket verification of every entry.
 

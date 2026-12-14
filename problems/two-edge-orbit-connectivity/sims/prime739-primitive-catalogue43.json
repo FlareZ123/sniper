@@ -1,0 +1,134 @@
+{
+  "source": "gap-packages/primgrp",
+  "commit": "dc8f825fd4768497f8a326548d8d401ffeac58a2",
+  "path": "data/gps2.g",
+  "blob": "2705d62b5080bdd209df93aef8ea9a2f440c1828",
+  "interpretation": {
+    "path": "lib/constructions.gi",
+    "blob": "d7bc3d4a0450efde8b4d0a8145cd3ff8848178c0",
+    "lines": [
+      186,
+      229,
+      449,
+      482
+    ]
+  },
+  "scope": "Complete catalogue entries in these three primitive degrees; generator tails of the two sporadic entries omitted, all groups and relevant metadata retained. Completeness is an external classification dependency.",
+  "entries": [
+    {
+      "degree": 268,
+      "lines": [
+        1191,
+        1194
+      ],
+      "entries": [
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ]
+    },
+    {
+      "degree": 272,
+      "lines": [
+        1231,
+        1236
+      ],
+      "entries": [
+        [
+          "PSL",
+          2,
+          271
+        ],
+        [
+          "PGL",
+          2,
+          271
+        ],
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ]
+    },
+    {
+      "degree": 276,
+      "lines": [
+        1257,
+        1266
+      ],
+      "entries": [
+        [
+          "sets",
+          [
+            "PSL",
+            2,
+            23
+          ],
+          2
+        ],
+        [
+          "sets",
+          [
+            "PGL",
+            2,
+            23
+          ],
+          2
+        ],
+        {
+          "id": 3,
+          "name": "Co_3",
+          "order": 495766656000,
+          "suborbits": [
+            [
+              275,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 4,
+          "name": "M(24)",
+          "order": 244823040,
+          "suborbits": [
+            [
+              44,
+              1
+            ],
+            [
+              231,
+              1
+            ]
+          ]
+        },
+        [
+          "sets",
+          [
+            "Alt",
+            24
+          ],
+          2
+        ],
+        [
+          "sets",
+          [
+            "Sym",
+            24
+          ],
+          2
+        ],
+        [
+          "Alt"
+        ],
+        [
+          "Sym"
+        ]
+      ]
+    }
+  ]
+}
