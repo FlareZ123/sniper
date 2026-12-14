@@ -1,0 +1,24 @@
+name: Agent 100 inspect A98 mass-121 replay package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pinned A98 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a98
+          tar -xzf problems/forest-quiver-zeta-residues/sims/character-lattice121-agent98.tar.gz -C /tmp/a98
+          echo "=== FILE INVENTORY ==="
+          find /tmp/a98 -maxdepth 3 -type f -printf '%P %s bytes\n' | sort
+          echo "=== REPRODUCTION DOCUMENTS ==="
+          while IFS= read -r f; do
+            echo "===== $f ====="
+            sed -n '1,240p' "$f"
+          done < <(find /tmp/a98 -maxdepth 3 -type f \( -iname 'README*' -o -iname '*REPRODUCE*' -o -iname '*REPLAY*' \) | sort)
