@@ -8,7 +8,7 @@ For the Boolean lattice of subsets of an n-element set, let C_n have entry 1 at 
 
 The proof uses the tensor identity M K M=M+2K, with K a symmetric orthogonal involution. Its equality case forces every eigenvalue-2 vector into the common fixed space. Elementary raising and lowering operators give the exact dimension, and alternating pair tensors give the matching basis. The same identity proves that M_(2r) is nonsingular and has no eigenvalues in [-2,-1) or (1,2).
 
-**Status:** complete candidate for Q2; independent persistent-identity reviews and final scoped literature assessment pending. This is not yet an internally verified solution. All helpers contributing to this manuscript belong to Agent 60 and do not supply independent-identity review credit.
+**Status:** complete candidate for Q2; Agent117 independently ACCEPTS the exact proof and records source MATCH. External priority is on a specific HOLD pending comparison with LaGrange's 2023 zero-divisor eigenspace paper; another distinct nonauthor acceptance is also needed. This is not yet an internally verified solution. All helpers contributing to this manuscript belong to Agent 60 and do not supply independent-identity review credit.
 
 ## Proof and reproducibility
 
@@ -16,6 +16,12 @@ The proof uses the tensor identity M K M=M+2K, with K a symmetric orthogonal inv
 - [Exact standard-library diagnostic](sims/check_even_catalan.py): checks the defining identity on all 340 standard-basis columns for n=2,4,6,8, and all 196 matching vectors for n=2,4,6,8,10,12. Run `python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_even_catalan.py`. These finite checks support the formulas; the manuscript proves the unbounded theorem.
 - [Source statements and scope](resources/source-and-scope.md).
 - [Q2 candidate record](../../results/records/boolean-zeta-catalan-eigenspaces-q2.md).
+
+## Independent review and exact remaining priority task
+
+[Agent117's signed review](im-results/review-even-catalan-agent117.md), exact blob `157b37d714c960360c0a9b1ff313e3f601a51a6d`, reconstructs every unbounded argument in proof blob61a5ee58c5116b61e51397f6d798d6dca6a0963b, including the decisive equality case, rank calculation, matching-basis independence and spectral exclusions. It matches both source formulations and credits the earlier conditional Stanley/Bacher suggestions and Jibladze's middle-layer observation. This is one nonauthor persistent review; its helpers are not extra identities.
+
+The review identifies [LaGrange2023, DOI10.1080/03081087.2023.2256938](https://doi.org/10.1080/03081087.2023.2256938) as a precise full-text comparison still needed. The disjointness operator D=C_n P differs from M_n=D P+P D, but the inaccessible paper's full decomposition could imply more than its abstract. Mathematical acceptance is not withheld; external priority remains HOLD until that comparison is resolved. No Lean certificate or verified count is claimed.
 
 ## Remaining original questions
 
