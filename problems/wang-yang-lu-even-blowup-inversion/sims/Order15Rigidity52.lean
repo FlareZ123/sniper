@@ -41,3 +41,15 @@ theorem saturated_ratio_profile
   omega
 
 #print axioms saturated_ratio_profile
+
+theorem near_saturation_hyperforest
+    (n p t0 t1 delta s g e q a j : Nat)
+    (hp : p <= n)
+    (hspan : p+t0+t1+delta = n+s)
+    (hj : j = t0+a) (hcharge : j+t1 <= s)
+    (ha : q <= a) (hs : a+q <= s)
+    (hbudget : e = delta+s+g) :
+    n-p <= delta-a ∧ n-p <= e-3*q := by
+  omega
+
+#print axioms near_saturation_hyperforest
