@@ -19,6 +19,18 @@ theorem gao_uniform_positive_margin_strict :
   (0:Rat) < ((1:Rat)/4) - ((31:Rat)/432) := by
   decide +kernel
 
+theorem gao_two_row_margin :
+  ((35:Rat)/108) - ((31:Rat)/432) = (109:Rat)/432 := by
+  decide +kernel
+
+theorem gao_translate_uniform_margin :
+  ((109:Rat)/432) - ((1:Rat)/4) = (1:Rat)/432 := by
+  decide +kernel
+
+theorem gao_translate_uniform_margin_strict :
+  (0:Rat) < ((109:Rat)/432) - ((1:Rat)/4) := by
+  decide +kernel
+
 theorem gao_boundary_q3_margin :
   (103:Rat)/216 - ((56:Rat)/81)^2 = -(59:Rat)/52488 := by
   decide +kernel
@@ -26,4 +38,7 @@ theorem gao_boundary_q3_margin :
 #print axioms gao_uniform_B3_integral_majorant
 #print axioms gao_uniform_positive_margin
 #print axioms gao_uniform_positive_margin_strict
+#print axioms gao_two_row_margin
+#print axioms gao_translate_uniform_margin
+#print axioms gao_translate_uniform_margin_strict
 #print axioms gao_boundary_q3_margin
