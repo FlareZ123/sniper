@@ -80,6 +80,16 @@ Now take any B-edge \(e=\{u,v\}\). Its unique alternating walk \(u-w-v\) has exa
 The edge-pairing theorem also gives a direct graph-theoretic interpretation of the matrix trace identities
 \(\operatorname{tr}(B^2C)=|E(B)|\) and \(\operatorname{tr}(BC^2)=|E(C)|\): each mixed-majority triangle contributes exactly two to the corresponding trace. These statements are proved for arbitrary n, not inferred from finite searches.
 
+## No regular bipartite factor (all-order theorem)
+
+**Theorem.** For every n>=2, if B is the adjacency matrix of a nonempty d-regular bipartite graph with d>=1, then there exists **no** simple undirected graph C on the same vertices for which the ordinary product BC is a tournament adjacency matrix. The same holds with B and C interchanged. In particular, **no cycle graph, nonempty matching, even cycle union, complete balanced bipartite graph or positive regular bipartite graph** can occur as either factor in an exact tournament product, at any order.
+
+**Proof.** From exactness, \(BC+CB=J-I\), and every real \(v\in\ker B\) obeys \((\mathbf1^{\mathsf T}v)^2=v^{\mathsf T}v\). Since B is d-regular, \(B\mathbf1=d\mathbf1\). If B were singular, a nonzero kernel vector v would satisfy \(d\mathbf1^{\mathsf T}v=(B\mathbf1)^{\mathsf T}v=\mathbf1^{\mathsf T}Bv=0\). As d>0, \(\mathbf1^{\mathsf T}v=0\), contradicting the kernel identity. Thus B must be nonsingular.
+
+Bipartiteness supplies a diagonal signature \(S\) with entries ±1 such that \(SBS=-B\), so \(S B^{-1} S=-B^{-1}\). Cyclicity of trace gives \(\operatorname{tr}(B^{-1})=0\). On the other hand regularity gives \(B^{-1}\mathbf1=\mathbf1/d\), hence \(\mathbf1^{\mathsf T}B^{-1}\mathbf1=n/d>0\). This contradicts the preceding necessary inverse-trace identity \(\mathbf1^{\mathsf T}B^{-1}\mathbf1=\operatorname{tr}(B^{-1})\). \(\square\)
+
+This excludes an **infinite two-parameter family of factor candidates** with no finite search. The proof does not claim that every possible factor is bipartite or regular; the seven-vertex exact witness uses nonregular bipartite trees. It also excludes every cycle \(C_n\) directly (n even cycles are 2-regular bipartite; odd cycles are nonbipartite but have an odd number of edges in a connected factor component, contradicting the mixed-triangle involution).
+
 ## Complete exclusion of orders 2 through 6
 
 Suppose BC=T is a tournament. Its diagonal satisfies
