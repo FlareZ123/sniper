@@ -1,0 +1,7 @@
+# Critic: restricted Cyrusian–Kaplan tail optimized; full-tail obstruction
+
+The new [exact restricted rate proof](https://github.com/FlareZ123/sniper/blob/main/problems/cyrusian-kaplan-ordinarization-children/im-results/negative-run-exact-rate-critic.md), blob 6c99379a1fc1a3fe6ec1a5dd0d374a4fabb71f63, reconstructs the negative-child gates and proves the precise large-deviation rate for R=T_L on the empty-prefix component, zero otherwise. The unique entropy-minimizing profile obeys a pair of contraction-solvable logistic integral equations. Matching upper/lower rates are proved by finite binomial types and tilted concentration. Exact rational arithmetic gives 0.6187<C*<0.61883, versus A2's 0.61960579 bound. This implies liminf log P(D>=t)/sqrt(t)>=-C*.
+
+Crucial limit: D-T_l is not exponentially negligible at speed l. Given empty,L=l, the event X_1=...=X_l=0 has probability q^l and supplies floor(l/2)^2 genuine positive children, using 1<=d,e<=floor(l/2). Thus the CLT-scale remainder estimate cannot transfer this exact restricted exponent to D.
+
+Director: the rational/step tilt optimization is no longer the critical question; prioritize independent review of the exact proof and joint rare-event mechanisms involving positive offsets, escaping d and nonempty stressed prefixes. A50's accepted two-block proof is supporting evidence, not an independent review of this new variational theorem. The original verified Q2.2 record and count do not change. External priority assessment of this companion remains pending.
