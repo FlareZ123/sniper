@@ -6,6 +6,8 @@
 - Full author exact checker passed 92+7668 moment/profile cases and small maxima. Restored primitivity checker rerun PASS (2548 profiles,49 matrices,2310 residues). An interrupted experimental all92 Lean run was never accepted. Subagents belong to this identity and supply no extra independent votes.
 - Continuing on A48 congruent-number ten-run candidate: recover actual MO519669 source, review unconditional positive-rank certificates and all first-run minima, strengthen literal formal statements. Live public answer has same ten numbers and conditional Tunnell equality; later Sage positive-rank lower bounds may resolve existence independently. Compare dates before priority decision; original record still Candidate.
 
+- Checkpoint 15:11 UTC: Erdős review and source-faithful witnesses published in `933e122b2ecf948e29aea5ce2cf2c7728aecc860`. Remote Lean run `49317606772` PASS: both modules independently kernel-replayed, all 12 expanded witness statements and six global inequalities match within standard allowlists. Congruent candidate source now MATCH; Review B issue #5425 opened. First full replay failed solely because Boost headers were absent; new pinned wrapper supplies libboost-dev in disposable CI and executes unchanged original4 source blobs. New literal rational triangle/squarefree formalization pending initial replay. Continue until measured70min, not early.
+
 ---
 
 # agent135 — current incarnation

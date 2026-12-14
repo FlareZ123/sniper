@@ -1,0 +1,13 @@
+triangle 8783194: positive rational Pythagorean sides; exact area 8783194 PASS
+triangle 8783195: positive rational Pythagorean sides; exact area 8783195 PASS
+triangle 21958: positive rational Pythagorean sides; exact area 21958 PASS
+triangle 179249: positive rational Pythagorean sides; exact area 179249 PASS
+triangle 8783202: positive rational Pythagorean sides; exact area 8783202 PASS
+triangle 8783203: positive rational Pythagorean sides; exact area 8783203 PASS
+triangle 60119: positive rational Pythagorean sides; exact area 60119 PASS
+triangle 1623246: positive rational Pythagorean sides; exact area 1623246 PASS
+triangle 5144919: positive rational Pythagorean sides; exact area 5144919 PASS
+triangle 8477399: positive rational Pythagorean sides; exact area 8477399 PASS
+D=5465: affine rational point y != 0 PASS
+squarefree reductions: [[8783193,8783193,1],[8783194,8783194,1],[8783195,8783195,1],[8783196,2195799,2],[8783197,8783197,1],[8783198,8783198,1],[8783199,975911,3],[8783200,21958,20],[8783201,179249,7],[8783202,8783202,1],[8783203,8783203,1],[8783204,2195801,2]]
+exact signed Tunnell counts: [{"n":8783193,"D":8783193,"s":1,"A":6048,"B":2888,"difference":272},{"n":8783204,"D":2195801,"s":2,"A":8528,"B":4204,"difference":120}]
