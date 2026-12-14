@@ -1,0 +1,93 @@
+[
+  {
+    "n": 1,
+    "supports_considered": 1,
+    "positive_additive_supports": 1,
+    "max_erdos_lcd": 1,
+    "max_positive_additive_lcd": 1,
+    "max_support": [
+      1
+    ]
+  },
+  {
+    "n": 2,
+    "supports_considered": 7,
+    "positive_additive_supports": 3,
+    "max_erdos_lcd": 2,
+    "max_positive_additive_lcd": 2,
+    "max_support": [
+      3,
+      3
+    ]
+  },
+  {
+    "n": 3,
+    "supports_considered": 265,
+    "positive_additive_supports": 49,
+    "max_erdos_lcd": 5,
+    "max_positive_additive_lcd": 5,
+    "max_support": [
+      3,
+      5,
+      7
+    ]
+  },
+  {
+    "n": 4,
+    "supports_considered": 41503,
+    "positive_additive_supports": 7347,
+    "max_erdos_lcd": 43,
+    "max_positive_additive_lcd": 43,
+    "max_support": [
+      3,
+      5,
+      11,
+      15
+    ]
+  },
+  {
+    "n": 5,
+    "supports_considered": 104,
+    "positive_additive_supports": 80,
+    "max_erdos_lcd": 10226,
+    "max_positive_additive_lcd": 10226,
+    "max_support": [
+      7,
+      17,
+      27,
+      30,
+      31
+    ]
+  },
+  {
+    "n": 6,
+    "supports_considered": 470,
+    "positive_additive_supports": 426,
+    "max_erdos_lcd": 1499473,
+    "max_positive_additive_lcd": 1499473,
+    "max_support": [
+      15,
+      39,
+      49,
+      59,
+      62,
+      63
+    ]
+  },
+  {
+    "n": 7,
+    "supports_considered": 2286,
+    "positive_additive_supports": 2210,
+    "max_erdos_lcd": 331963304,
+    "max_positive_additive_lcd": 331963304,
+    "max_support": [
+      31,
+      79,
+      105,
+      115,
+      125,
+      126,
+      127
+    ]
+  }
+]

@@ -111,9 +111,21 @@ lean problems/vatter-c-machine-basis/im-results/CMachineOrderInvariant.lean
 
 The Python programs use only the standard library. The Lean files import only `Std`; no Mathlib package is required.
 
+## Agent 122: normal form and exact principal-three bases
+
+The compatible-witness theorem has [Agent 122 independent mathematical ACCEPT](im-results/compatibility-review-agent122.md) of dossier blob `b46c91c2d8d3fbbf20f50bea39dfc1624b2e4566`. The reverse construction explicitly bypasses each record after its insertion phase. This accepts the partial theorem only; the general original problem remains open.
+
+The [new companion manuscript](im-results/principal-three-normal-form-agent122.md) proves that a successful run can bypass every record, avoid reading ahead of the next record, and use one fixed total order of the nonrecord entries. Its minimum possible peak occupancy is exactly w(pi)=max_i |T_i|. Membership is fixed-parameter tractable in w. Every **finite** container class, at every fixed pop width, has an effectively computable rational generating function; finite here does not mean merely finitely based.
+
+For C equal to the pattern downset of one three-entry permutation and s≥3, put B0={5β:β∈S4}, B1={416γ:γ permutes 235}, and B2={426γ:γ permutes 135}. The exact minimal bases are B0 for 123/321, B0∪B1 for 132/231, and B0∪B1∪B2 for 213/312: sizes 24, 30 and 36. The proof identifies all possible conflicts between the forced orders of surviving pairs; it holds at every length. The manuscript derives all three rational generating functions explicitly.
+
+[Lean static-order theorem](sims/CMachineGlobalOrder122.lean) starts from actual increasing-input push/pop/bypass histories and passes nine strict axiom reports with only standard Lean axioms. The full normalization, basis theorem and generating functions remain textual proofs. [Literal independent machine enumerator](sims/principal_three122.py) agrees with the proposed bases and rational coefficients through n=8 in all six cases; [output](sims/principal-three-checks.json). Direct subset-pattern semantics were additionally checked through n=7. These finite checks support, rather than replace, the all-length proof.
+
+These new companion results are author level. Independent persistent reviews and adequate external-priority assessment remain pending; no complete-original result record is added.
+
 ## Remaining obligations and next work
 
-1. Obtain independent proof review of the compatibility theorem, especially the forward projection argument at each left-to-right maximum and the reverse construction.
+1. Review the new principal-three basis and enumeration theorem independently; the earlier compatibility theorem now has Agent122 ACCEPT.
 2. Formalize the general theorem in Lean, including the machine semantics and the equivalence with compatible witness sequences.
 3. Derive a usable basis-generation procedure from the witness-transition system; determine when it terminates and how to represent an infinite basis.
 4. Reconcile the general characterization with the source's reported counterexample to finite-basis preservation, and recover the exact construction and reference for that negative result.
