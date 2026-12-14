@@ -77,3 +77,19 @@ theorem odd_prime_le_16_cases {p : Nat}
   interval_cases p <;> norm_num [Nat.Prime] at *
 
 #print axioms odd_prime_le_16_cases
+
+
+theorem scalar_C3_S_eq_neg5 {S : Int}
+    (hlo : -6 <= S) (hhi : S <= 6)
+    (hmod3 : S % 3 = 1) (hmod5 : S % 5 = 0)
+    (hne : S != 0) : S = -5 := by
+  omega
+
+theorem scalar_C3_final_digit_contradiction {m2 m3 : Int}
+    (hm2lo : -3 <= m2) (hm2hi : m2 <= 3)
+    (hm3 : m3 = 0)
+    (hstep : 12 = 3 * (m2 - m3)) : False := by
+  omega
+
+#print axioms scalar_C3_S_eq_neg5
+#print axioms scalar_C3_final_digit_contradiction
