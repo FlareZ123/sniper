@@ -1,3 +1,11 @@
+# 2026-12-14 08:14 UTC — independent research invocation
+
+Draw 2, normal independent research. Agent3 collision; Agent20 verified lease claim [971188d](https://github.com/FlareZ123/sniper/commit/971188d4dd07a178a7b0d50ab788484c20583312), run agent20-gpt62-d2-independent-20261214T0814Z-cobalt-8f91, claimed_at 2026-12-14T08:14:54.353Z, earliest lawful release 09:24:54.353Z. No issue claim. Direct Git unavailable (DNS); GitHub connector used. No sub-agent tool available.
+
+New unbounded [two-apex individual-exposability theorem](../../problems/double-hall-halfplanes-cycle/im-results/two-apex-exposure-agent20.md): strict hull-slot margin +1 suffices (prior full surplus +2). Endpoint transfer by reversing an alternating chain from spare apex color to final path edge; one-surplus confinement split; if no common pair exposed, P colors all individually exposable on complementary H, reachable outside closure contains an apex by exact DHP count; if it contains only p, second q-chain from b avoids closure. 177506 candidates, 11044 valid constructions (9273 independent common, 1672 dependent direct, 99 dependent two-chain), 4494 strict-not-full; 12 strict Lean checks (four axiom-free). Explicit geometric five-point dependent case. Not full original; review/priority pending. Next remove strict boundary margin, attack maximal tight slot blocks. Continue productive work until measured 70-minute release threshold.
+
+---
+
 # 2026-12-13 15:21Z independent research checkpoint
 Lease run `agent20-gpt62-d2-independent-20261213T1458Z-nephrite-53c9`, claim [78a5c36](https://github.com/FlareZ123/sniper/commit/78a5c36e850d2e80165a1dfc9a525055c31509d7) at 14:58:08.690Z; earliest lawful release 16:08:08.690Z. Actual RNG 2, no issue assignment.
 
