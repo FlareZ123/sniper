@@ -1,0 +1,31 @@
+# Smaller projection and mixed-mask anchor exclusions (A35)
+
+Author-level consequences of [short-cycle deficit demand](agent35-short-cycle-deficit.md), [strictprofiles35.py](strictprofiles35.py), A127's exact slot projection, and A36's marked anchor. No original Problem 41 count change.
+
+## Projection
+
+For K=4 counterexamples, S+D>=6. A127 proves 2(N-s)+(U-2D)<=20, retaining every site, residual leaf and residual-source image endpoint; N is *not* host order.
+
+For four unit sites put h=#odd sites with u=2. All sites have u>=2, and odd sites not in h have u>=4. Thus U>=8+2(D-h), giving **N<=10+h**. The strict profile census requires at least two incoming site holes at every odd one-path site. In a sparse mask E<=5 this gives h<=floor(E/2)<=2. More precisely let hcap count sites whose fixed incoming-hole and outgoing-incidence data admit any strict odd one-path profile. If the total incoming hole count is two, the unique good other site must be nonresidual at the centre: every corresponding odd profile has one anomaly, whose target is the nonresidual vertex at position 2 or n-3. Thus hcap is at most the number of sites with three incoming holes, or with exactly two and no outgoing incidence to the unique remaining good site. We may pad the projection to N=10+hcap. In particular E<=1 gives N<=10.
+
+For the mixed partition let d=#odd unit sites and q=1 if the q8 site is odd, 0 otherwise. All three sites have paths, and odd units need u>=4. Thus U>=6+2d, D=d+q, giving **N<=10+q<=11**. This saves two labels even before stronger incidence constraints.
+
+## Mixed actual-tag anchor
+
+Let y be the q8 site, c=#other sites in R_y (0,1,2), and S_out=#odd saturated vertices outside R_y. Every one of its 8-c saturated residual leaves is exposed and has u>=2; all odd saturated vertices have u>=4. Hence
+    sum_sat u >= 2(8-c)+2S+2S_out.
+Adding U>=6+2d and using S+d+q>=6 and total u=32-4B yields
+    c+q >= 1+2B+S_out.                 (A)
+In particular B>=2 impossible. If B=1 then c=2,q=1,S_out=0, with equality in all bounds: all six saturated q8 leaves carry exactly two tags if even or four if odd, every saturated vertex outside R_y has u=0, U=6+2d, and O=6. This excludes every canonical previously open one-mutual mask except 50; specifically new exclusions are 5,18,19,21,22,26 (lexicographic ordered site-pair bits, q8 at site 2).
+
+For B=0 each saturated q8 residual leaf has at least one actual internal tag from y, by positive internal indegree. Let m be the number of clean or eligible near-clean unit rows with A61 distinguished marked bundles. Their marks consume disjoint slots, at least two per bundle. At an even saturated recipient within R_y they cost 2m_v in addition to the y-origin tag, so evenness gives u>=2+2m_v. At an odd saturated vertex c_v=u_v (no zero-tag memberships in the absence of mutual edges), so A7's joint marked bound gives u>=4+2m_v. At an even saturated vertex outside R_y use u>=2m_v. Summing improves (A) to
+    c+q >= 1+m+S_out.                  (B)
+For example c=0 and any clean unit are impossible, and c=1 with two clean units is impossible. The following previously open masks are excluded: 1,2,3 (c=0, at least one clean unit), 16 (c=1, both units clean). Clean mask0 was already excluded by A36. With the earlier verified manifests the remaining mixed canonical masks are now **17,20,24,25,48,49,50**. In the first three c=1,m>=1, so q=1,m=1,S_out=0 and equality in every bound. For mask48 c=2,m=2, the same equality follows. These are exceptionally constrained one-path q8 cases, a better next target than unrestricted large CNF replay.
+
+## Even exposed one-path geometry
+
+At an exposed saturated centre v with u=2, t is even by the short-cycle theorem. Its sole path exhausts every five-group it touches and all damaged groups occur on it. It is uniformly directed (RR impossible). If an outward anomaly occurs its initial label is distinct from the two alternating subsequent labels, so exactly three groups occur; since all are exhausted and all remaining groups pair on undamaged ten-cycles, this would make t odd. A singleton also exhausts one group and makes t odd. Thus the path has exactly two alternating labels, no anomaly, length 10-r_v where r_v is the number of bad leaves. Their two hole counts differ by at most one. Since length >=6, it is neither singleton nor companion. It receives exactly one ordinary transported red tag and one blue tag: the exhaustive A36 red classification has no dual at a saturated recipient, no singleton/companion here, and no outward anomaly. A marked bundle in such a vertex uses both tags, and no other positive actual internal membership can coexist. This can sharpen the finite encoding and transport counting.
+
+## Reproduction and limitations
+
+All new mask exclusions are deductions from (A)/(B), not unverified SAT claims. The graph bridges use the A35 short-cycle theorem and finite strict unit profiles; independent review pending. The scalar consequences and exact mask arithmetic are checked by the companion Lean file Projection35.lean. Reduced-universe frontier levels 16/17 use the same pinned A11/A36 necessity clauses on N=10+hcap or 11 labels, adding short-cycle constraints. No inference from SAT or timeout to existence.
