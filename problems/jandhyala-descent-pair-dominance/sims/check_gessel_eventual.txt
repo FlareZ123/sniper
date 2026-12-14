@@ -1,0 +1,13 @@
+1 1 exact character Gram entries verified
+2 4 exact character Gram entries verified
+3 16 exact character Gram entries verified
+4 64 exact character Gram entries verified
+5 256 exact character Gram entries verified
+6 1024 exact character Gram entries verified
+7 4096 exact character Gram entries verified
+8 16384 exact character Gram entries verified
+10 one-defect maximum [2, 7] ratio 0.66281348350191
+20 one-defect maximum [2, 17] ratio 0.6629042217971304
+40 one-defect maximum [2, 37] ratio 0.6629042233412732
+80 one-defect maximum [2, 77] ratio 0.6629042233412732
+160 one-defect maximum [2, 157] ratio 0.6629042233412732
