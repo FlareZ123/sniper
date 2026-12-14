@@ -60,3 +60,49 @@ The related general-complex experiment is recorded in [the boundary-monotonicity
 ## Scope discipline
 
 This is one original problem. The higher-dimensional boundary-map conjecture is a distinct, stronger target and must not be counted as a second formulation or as solved by a result on this graph problem. A complete resolution here must cover every finite simple graph and match the original statement, not merely the complement reformulation or a restricted class.
+
+## New failed-lemma certificate (2026-12-14)
+
+A tempting attempt to repair the uniform missing-edge overcount is to set
+[
+T=sum_{S
+otin X(G)}(mu(S)-1),v_Sv_S^{mathsf T},
+qquad
+P_{ar E}=operatorname{diag}(1_{ein E(ar G)}),
+]
+where (mu(S)) is the number of missing edges in the triple (S), and hope for
+[
+T|_{Z_1}preceq a(ar G)I+nP_{ar E}|_{Z_1}.
+	ag{F}
+]
+Combined with the existing estimate (Q|_{Z_1}succeq 2a(ar G)I+nP_{ar E}|_{Z_1}), this would have implied the desired (ar L|_{Z_1}succeq a(ar G)I). It is false.
+
+Exact counterexample to (F): take (n=4) and (G) with the single edge (12). In edge order (12,13,14,23,24,34), an incidence matrix and cycle basis are
+[
+B=\begin{pmatrix}
+-1&-1&-1&0&0&0\\
+1&0&0&-1&-1&0\\
+0&1&0&1&0&-1\\
+0&0&1&0&1&1
+\end{pmatrix},quad
+Z=\begin{pmatrix}
+1&1&0\\-1&0&1\\0&-1&-1\\1&0&0\\0&1&0\\0&0&1
+\end{pmatrix},quad BZ=0.
+]
+Here (ar G=K_4-12) has algebraic connectivity (a(ar G)=2), and (P_{ar E}=operatorname{diag}(0,1,1,1,1,1)). Direct exact summation over the four triples gives
+[
+Z^{\mathsf T}(T-4P_{ar E})Z=
+\begin{pmatrix}6&2&-2\\2&6&2\\-2&2&10\end{pmatrix},
+quad
+Z^{\mathsf T}Z=
+\begin{pmatrix}3&1&-1\\1&3&1\\-1&1&3\end{pmatrix}.
+]
+The generalized characteristic polynomial is
+[
+\det\big(Z^{\mathsf T}(T-4P_{ar E})Z-tZ^{\mathsf T}Z\big)
+=-16(t-4)(t-2)^2.
+]
+Thus the largest generalized eigenvalue is (4>a(ar G)=2), disproving (F). This does **not** give a counterexample to Problem 5.5: the original graph has no triangles, so (L_1^{\rm up}=0) and (lambda_1(G)=mu_1(G)=2).
+
+The exact computation is preserved in [the failed-lemma note](im-results/failed-overcount-correction-agent140.md). The lesson is to avoid treating the overcount correction as controlled solely by the complement-edge projection (P_{ar E}); any successful refinement needs more structure.
+
