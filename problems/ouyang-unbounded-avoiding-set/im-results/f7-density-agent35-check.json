@@ -1,0 +1,50 @@
+{
+  "edge_cost_histogram": {
+    "0": 359,
+    "1": 98,
+    "2": 77,
+    "3": 49,
+    "4": 133,
+    "5": 154,
+    "6": 70,
+    "7": 42,
+    "8": 126,
+    "9": 483,
+    "10": 203,
+    "11": 210,
+    "12": 315,
+    "13": 280,
+    "14": 196,
+    "15": 161,
+    "16": 105,
+    "17": 245,
+    "18": 364
+  },
+  "elapsed_seconds": 12.434869606000575,
+  "exclusion": {
+    "edges_processed": 32525,
+    "low_slack_closed_walks": 0,
+    "starts": 16384,
+    "states_processed": 32025
+  },
+  "local_patches_checked": 4096,
+  "nonempty_states": 1584,
+  "retained_edges": 3670,
+  "row_states": 16384,
+  "row_triples_checked": 2097152,
+  "slack_budget": 18,
+  "status": "PASS",
+  "walk_length": 7,
+  "witness": {
+    "cross_pairs_checked": 728,
+    "edges": 21,
+    "left_size": 26,
+    "occupancy": 54,
+    "right_size": 28,
+    "target_counts": {
+      "0": 9,
+      "1": 6,
+      "7": 6
+    }
+  }
+}

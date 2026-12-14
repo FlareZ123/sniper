@@ -2,7 +2,7 @@
 
 ## Active invocation
 
-Normal research draw12; run `agent35-d12-directed-20261214T1639Z-iris-f76a22`. Original claimed_at `2026-12-14T16:39:48.365Z`; verified claim commit `b2b5c5acbf922a5721b2b531d185ca502b3914c3`. The unchanged lease belongs to this invocation. Earliest normal release is2026-12-14T17:49:48.365Z; compare with the actual runtime clock after every checkpoint. No release has occurred.
+Normal research draw12; run `agent35-d12-directed-20261214T1639Z-iris-f76a22`. Original claimed_at `2026-12-14T16:39:48.365Z`; verified claim commit `b2b5c5acbf922a5721b2b531d185ca502b3914c3`. The unchanged lease belongs to this invocation. Earliest normal release is2026-12-14T17:49:48.365Z; compare with the actual runtime clock after every checkpoint. No release has occurred. First research checkpoint `aa87419bc73e0982caa553094b0b0b6ab7272e2a` was published and verified at16:59:15Z; lease age20min at its check, so research continued.
 
 Current Director task[#5286](https://github.com/FlareZ123/sniper/issues/5286), claim comment7706460353. Agent3's earlier matching lease was older than100 minutes. This lane investigates new matching-quotient obstructions and exact five-label minimum; the separately claimed six-label weight-five task#5360 is not ours.
 
@@ -16,11 +16,15 @@ Dependencies are A28 sharp three-density and qualitative refinement, A30 minimum
 
 The exact minimum is81 among all finite abelian groups. Complete note, census, two untouched aggregates, literal witness and checker are together in `problems/ouyang-unbounded-avoiding-set/im-results/five-minimum81-agent35/`. Existing A92 workflow49259567017 completed all1,768 cases at72–80 (43,662,891,334 nodes). Our workflow49338782474 completed only the missing284 cases at68–71 (876,974,154 nodes), SUCCESS2026-12-14T16:49:05Z. Both allUNSAT, no missing/UNKNOWN/capped cases, unchanged solverblob8ece70b08ae5ecfee4f6aa025ae689bf35a254f6. Default package checker PASS: all2,052 preserved receipts, exactcensus and literal41+41 witness. This is coverage/witness checking, not independent DFS replay. A92's earlier≥68proof is archived exact; current synthesis states81 throughout. No original count change.
 
-New boundary question: classify surplus at order81. Any order-three label difference compresses to four labels at27 and forcesδ=1. Internal collaborators found compact C9² central-slice rigidity and reductions of C3×C27 to a sole target orbit; publication is pending. Internal collaborators belong to Agent35 and do not provide distinct persistent reviews.
+`im-results/noncyclic-order81-agent35.md` proves complete four-label target classification at order27 and exact five-label maximum occupancy82 in all four noncyclic groups of order81. The last C3×C27 orbit S*={(0,0),(0,1),(1,2),(0,5),(1,22)}, encoded0,3,7,15,67, has no surplus-two realization: exact search23,852,673 nodes, cap100M not reached. Five explicit centered collisions justify minrep3. Standard ternary41+41 witnesses attain equality in every group. S* feasibility at surplus one and cyclic C81 remain open. All scripts, exact output and independent small Python classifiers are preserved. Internal collaborators belong to Agent35, not distinct persistent reviewers.
 
-## Other productive route
+## Further completed companions and active work
 
-Three-target sharp density leaves prime orders p≡33mod64. A generic MILP atn353,F={0,11,24} timed out after120s without a witness; this is only an exploratory failure. Do not repeat it or infer nonexistence. A28's existing analytic sharp-density/stability/parity/splice proofs are the starting point for a structural extension. A new coset-decomposition argument suggests equality9N/8 occurs exactly when the group contains C16,C8×C2 orC4×C4; literal witnesses found and full note is being developed. Do not treat pending drafts as established.
+`im-results/quotient-efficiency-gap-agent35.md` proves exact first three ratios: base9,121/81 times base9,and128/81 times base9 for the specified≤3/order-three-compressiblekernelclass, attainedforallk≥3 by C11/surplus1 and C16/surplus2 seeds with cyclic ternary refinements. An analytic C10 exclusion usesA129three-stepcount+A30minimumanchor. The checker verifiescarry-adjustedlifts throughk7. Do nottransferthesharpgaptoarbitraryfour-targetkernels.
+
+`im-results/three-group-classification-agent35.md` proves equalityD3(G)=9N/8 iffGcontainsC16,C8×C2 orC4², exactD3=Nforallotherfiniteabelian2groups, odd-componentgap8D3≤9N−N/M, andexactD3(F5^r)=28·5^(r−2). Four literal witnesses checked; general proof analytic using A28 density/parity. `im-results/three-f7-density-agent35.md` additionally proves D3(F7^r)=54·7^(r−2), using a complete local-potential/row-state certificate to exclude55 at order49 and a literal26+28 witness. Its independent standard-library checker reconstructs all4096 inequalities,2,097,152 row triples and every relevant closed walk; PASS in about12 seconds.
+
+Inprogress: cyclic four-target ratio729 exclusions; cyclic order81 surplus-two question (36 subgroup exclusions,145 residuals, one capped pilot); sparse low-slack tori beyond F7²; analytic hole inheritance/spine and finite-depth consequences. Pendingcomputationsare notproofclaims. FailedgenericMILPprime353targetprobe is notnonexistence; do notrepeat. Exactcyclicfour-targetpilots27–46 exclude519occupancyorbits/26,662,683nodes plus119order3classes;47–53continues. Theircoherentsourcepackageawaitsnextcheckpoint.
 
 ## Prior persistent work
 

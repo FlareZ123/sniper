@@ -1,0 +1,30 @@
+{
+  "group": [
+    3,
+    27
+  ],
+  "targets": [
+    0,
+    3,
+    7,
+    15,
+    67
+  ],
+  "total_occupancy": 83,
+  "minimum_representation_count": 3,
+  "left_size_upper_bound": 41,
+  "fixed_zero_edge": true,
+  "node_cap": 100000000,
+  "result": "UNSAT",
+  "nodes": 23852673,
+  "seconds": 745.091,
+  "exit_code": 0,
+  "observed_utc": "2026-12-14T17:05:34Z",
+  "source_sha256": "eb600f74416a0b30f6bf6b8f234a6393fb7b048fde5738391ffedc0ee4dc73f0",
+  "upstream_solver_git_blob": "8ece70b08ae5ecfee4f6aa025ae689bf35a254f6",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "stdout": "3,27 0 3 7 15 67 result=UNSAT nodes=23852673 secs=745.091\n",
+  "scope": "Complete exact exclusion of total83 under proved normalization; no occupancy82 decision.",
+  "reproduction_command": "./surplus35 3,27 0 3 7 15 67 100000000",
+  "executed_binary": "noncyclic81_surplus35"
+}
