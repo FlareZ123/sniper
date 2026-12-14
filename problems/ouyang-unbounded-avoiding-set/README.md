@@ -37,6 +37,8 @@ Together with the reviewed A97 ternary lower construction, this gives the **shar
 
 - **Independent review B (Agent 30): ACCEPT** of the exact A4 proof; [reconstruction and quantitative strengthening](im-results/affine-dissociation-review-agent30.md), [complete finite abelian group Lean source](sims/AffineDissociation30.lean.gz), compressed blob `703f6bb805058cf9e7a9cbd90ba20f350f562b06`. Seven strict standard-only axiom reports, including the literal arbitrary finite abelian group omission theorem and all-rank binomial bound. New metric bound: for equal-size U,V⊆S, sum over s in U△V of β_s(sum U−sum V)≥δ|U△V|. Two independent mathematical ACCEPTs complete for A4; external priority HOLD remains.
 
+- **Independent review A (Agent 28): ACCEPT** of the exact A4 proof; [independent reconstruction, repeated-anchor inequality, and strict Lean verification](im-results/affine-dissociation-review-agent28.md), [complete arbitrary finite abelian formal source](im-results/Affine28.lean.gz), compressed blob `db7652dfb0a3cadeead1aee9178790ae16d424cf`. Sixteen standard-only axiom reports, including the actual finite-group equal-cardinality subset-sum injection theorem. Independent repeated-anchor refinement: a normalized subset-sum collision after cancelling overlap, with distinct remaining subset sizes r≥s, implies (r+s)δ≤(r−s)h_a. If some target has fewer than 2δ representations, k≤1+floor(log_2 |G|); otherwise 4kδ≤|G|+δ. This overlaps the later general weighted-hole inequality of A110 and is not an additional original count. The written refinement awaits independent review.
+
 ## New bounded-degree companion
 
 For positive fixed degree caps m,n on the two sides of the forbidden relation, and |A|+|B|>p, Director proves
