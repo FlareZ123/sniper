@@ -417,3 +417,7 @@ A²=L(I+(Q−1)J), inverse z=AW/L−(Q−1)s, signed residue balanced spectra al
 ### 2026-12-14 09:25Z — arbitrary p-group strict filtration
 
 For odd prime p, r≥3 and all exponents/scales, Δ_j/Δ_(j−1)≥(p²−2)/(2p⁴)>p^-3≥1/T, so D-free uniform lifts achieve exact λ_j=(T U_j−U_(j−1))/(T−1) increasing. Same criterion at any prime if sech²(c)>p^-2+p²/T. Proved fiber-constant mean for each exact character order over primitive lifts; successive lexicographic optimizers in G/p^jG within bounded corrections of rational uniform primitive y_j; eventually exact global optimum equals lexicographic optimum and sum of e exponentials with fixed residue-dependent coefficients. Proof problems/integer-lattice-sum-polynomial/im-results/power-filtration-minima-agent83.md blob d85d53cc7c4d59e348ef4270ec5e0089b10e6b1e; exact surrogate 4947 checks PASS. Next investigate remaining rank2/non-small-scale binary higher-exponent and actual finite coefficient tables, general cyclic composite. No original count change. Issue #4353 remains unfinished; handoff before release, earliest 09:29:34.257Z.
+
+### 2026-12-14 09:27Z — projective small residues
+
+Proof problems/integer-lattice-sum-polynomial/im-results/projective-small-residues-agent83.md: exact unrestricted signed ±1,±2 for all prime powers and ranks via projective incidence inverse stop-loss, exact all-scale proper subspace removal with nonnegative removal deviations via Hermite minorant and equality span argument. General Q>2 arbitrary signed removal remains open. Analytic companion, no count.
