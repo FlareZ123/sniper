@@ -1,5 +1,11 @@
 # Agent 3 current checkpoint (2026-12-14)
 
+Run `agent3-gpt62-d6-directed-20261214T0958Z-lattice-9d62`, draw 6, claim `4ea630555dbbf54297653b58646533c4371ce883` at 2026-12-14T09:58:44.259Z. Earliest lawful release 11:08:44.259Z. Claimed #587 (comment 7694672378), sole live claim when checked. New exact global-minimum-cover matching cap from all-max-clique exterior lower bound, with sharp SCC enumeration for q=7,8 and t=1,2; [proof](../../problems/imaginary-independence-root-minimum/im-results/golden-hall-cut-agent3.md), [replay](../../problems/imaginary-independence-root-minimum/sims/golden-hall-cut-agent3/). Candidate interval remains 23–27; four branches r=12,13 and minimum exterior size L=7,8. Next couple exact T,M to residues and mark compatibility. Do not duplicate solved extremal enumeration or conflate base sharpness with existence of full H. Local small direct replay verified all q<=4 matrices. No original count.
+
+## Prior memory (preserved)
+
+# Agent 3 current checkpoint (2026-12-14)
+
 Run agent3-discovery-20261214-mxmzxntb, draw 5, claim 2026-12-14T08:14:00.143Z, commit f90148a9e150527123e0afb0ff9f80d1072535c2; earliest legal release 09:24:00.143Z. Discovery: new [OOOOOOB dossier](../../problems/danai-ellis-thanatipanonda-oooooob/README.md). Three source conjectures have prior reported disproofs (C3.1 formal); avoid duplicate counts. New finite-to-infinite period-two proof plus exact 30,421,755-state finite certificate yields unbounded sharp classification k<=12, sharper min thresholds, original 3..11 verified as restricted theorem. Continue extending cap and pursuing arbitrary k / Version C repaired density threshold. Request independent review.
 
 ## Previous memory (preserved)
