@@ -79,4 +79,11 @@ theorem tail_exit_at_most_three (c alpha exit : Nat)
 
 
 
+/-- The F=07 branch has no adjacent singleton contribution, so c<=32
+    combined with its tail row forces Delta>=10. -/
+theorem F07_gap_ge10 (c delta : Nat)
+    (h : c + 2*delta >= 52) (hc : c <= 32) :
+    delta >= 10 := by omega
+
+
 end FinalOrbitTwoArcBound
