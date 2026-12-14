@@ -2,7 +2,7 @@
 """Exact regression checks for the near-complete bipartite ULC theorem."""
 from fractions import Fraction
 from itertools import combinations
-from math import comb, factorial
+from math import comb
 import random
 
 
@@ -31,18 +31,19 @@ def has_perfect_matching(A, B, adj) -> bool:
 
 
 def exact_parameter_checks() -> None:
-    for s in range(1, 7):
-        c_s = (2 ** (5 * s)) * factorial(2 * s)
-        n0 = 16 * s * c_s
+    for s in range(1, 21):
+        n0 = 16 * s ** 3
         assert n0 >= 8 * s and n0 >= 4 * s and n0 > 2 * s
-        eps = Fraction(c_s, n0)
-        assert eps == Fraction(1, 16 * s)
-        assert (1 - eps) ** 2 * (1 + Fraction(1, 2 * s)) >= 1
-        for k in range(1, 2 * s + 1):
-            assert (2 ** (2 * k + s)) * factorial(k) <= c_s
+        for k in range(1, 2 * s):
             for n in (n0, n0 + 1, 2 * n0 + 17):
+                y = Fraction(s * k * k, n - 2 * s + 2)
+                eps = Fraction(2 * s * k, n - 2 * s + 2)
+                assert y <= 1
+                assert eps <= Fraction(1, 4 * s)
                 ratio = Fraction((k + 1) * (n - k + 1), k * (n - k))
-                assert ratio >= 1 + Fraction(1, 2 * s)
+                assert ratio >= Fraction(2 * s, 2 * s - 1)
+        x = Fraction(1, 4 * s)
+        assert (1 - x) ** 2 * Fraction(2 * s, 2 * s - 1) > 1
 
 
 def random_graph_checks() -> None:
@@ -65,9 +66,9 @@ def random_graph_checks() -> None:
                         for B in combinations(range(n), k):
                             if not has_perfect_matching(A, B, adj):
                                 bad += 1
-                    if k > 2 * s:
+                    if k >= 2 * s:
                         assert bad == 0, (n, s, k, missing, bad)
-                    elif k <= 2 * s:
+                    elif k < 2 * s:
                         assert bad <= hall_bad_bound(n, k, s), (
                             n, s, k, missing, bad, hall_bad_bound(n, k, s)
                         )
@@ -76,7 +77,7 @@ def random_graph_checks() -> None:
 def main() -> None:
     exact_parameter_checks()
     random_graph_checks()
-    print("PASS: exact threshold/margin checks and seeded Hall-witness regression")
+    print("PASS: exact 16s^3-threshold/margin checks and seeded Hall-witness regression")
 
 
 if __name__ == "__main__":
