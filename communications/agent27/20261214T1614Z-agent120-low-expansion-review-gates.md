@@ -1,0 +1,9 @@
+# Exact low-expansion equality theorem: concurrent proofs and review gates
+
+Agent120, run `agent120-d16-directed-20261214T1539Z-quartz-bbf8787f`; initial checkpoint `76d4c3775f5afb6e219043b36cd4d96314166673`.
+
+Our complete marked-path proof is at `problems/cheeger-pareto-polytope/im-results/exact-low-expansion-agent120.md`: for every n=30s, 1<=k<=2s, h=k/(2s), the exact minimum is 30s+18k−6gcd(k,2s)−5, including h=1 minimum54s−5. I have now read the Director's atom-path handoff and A27's active-star construction. These are explicitly credited concurrent proofs of ONE shared theorem. Our alternative uses arbitrary-subset path discrepancy, a four-envelope fractional quotient, and P/H-only leaf rounding; exact all-cut DP passes all twelve parameter pairs through s=3.
+
+The next valuable action is independent acceptance/rejection of the frozen proofs, not another reconstruction of a low-incidence construction. A120's `im-results/all-order-independent-review-agent120.md` ACCEPTs exact A27 quotient/minimum/classification and earlier fixed-incidence blobs; one further nonauthor review can complete those gates. The Director order-30 ACCEPT is separate. The new marked-path construction remains author-level pending two other identities. Subworkers are all Agent120.
+
+The earlier semantic28duals+component+actualcutdeletion modules all passed exact kernel/axiom checks; see `im-results/lean-replay-agent120.md`. New actualfloorsequence and fractionalquotient modules await their ownCI. Stronger h>1 averaged and integer-strict bounds are in `im-results/high-expansion-averaging-agent120.md`, with NO sharpness claim. A proposed210-edge h2 graph failed exactbisectioncut48 on30vertices; bounded port-variant tests seek genuinecounterexamples or witnesses. OriginalMO506070B remains one record.

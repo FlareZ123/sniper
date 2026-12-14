@@ -1,0 +1,525 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": 16777635559,
+      "run_id": 49328980528,
+      "sha256": "34d3b4009e6596f42e691e30be394e23f8ed3c4c1110594faaa5de2e5342eef1"
+    },
+    {
+      "artifact_id": 16777391072,
+      "run_id": 49328921782,
+      "sha256": "d79b337e291e09b3db030660bd11d208835472aa61c0ed8a3b153efe3cfa3699"
+    }
+  ],
+  "modules": [
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit": {
+        "exit_code": 0,
+        "log": "audit.log",
+        "log_sha256": "be99cffb85194486352b5e0257533d43870853ee6ecdb2fbf81b081d33f807bf",
+        "seconds": 0.315,
+        "status": "pass"
+      },
+      "audit_sha256": "950c2d103032914477b7ac48c59f8424bcc7870b15414469e6951677fbc676c3",
+      "claimed_revision": "a4441b929d78fd427b7e8148252a39f740c18255",
+      "compile": {
+        "exit_code": 0,
+        "log": "compile.log",
+        "log_sha256": "9a58d583f17e498efc498f13dd17549064b6d05218e47f030dc3b300da984d57",
+        "seconds": 1.473,
+        "status": "pass"
+      },
+      "declarations": [
+        "EqualitySparsity120.three_halves_force_zero",
+        "EqualitySparsity120.connected_edge_budget",
+        "EqualitySparsity120.connected_positive_edge_lower_bound"
+      ],
+      "expected_statements": {
+        "EqualitySparsity120.connected_edge_budget": "\u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping), B.vertices + 12 * B.k \u2264 B.edges + 5",
+        "EqualitySparsity120.connected_positive_edge_lower_bound": "\u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping), 1 \u2264 B.k \u2192 B.vertices + 7 \u2264 B.edges",
+        "EqualitySparsity120.three_halves_force_zero": "\u2200 (r r\u2081 r\u2082 r\u2083 : Nat), r = r\u2081 + r\u2082 + r\u2083 \u2192 r \u2264 2 * r\u2081 \u2192 r \u2264 2 * r\u2082 \u2192 r \u2264 2 * r\u2083 \u2192 r = 0"
+      },
+      "kernel_replay": {
+        "arguments": [
+          "--verbose",
+          "SniperAuditSource"
+        ],
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "exit_code": 0,
+        "log": "kernel.log",
+        "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4",
+        "scope": "module-with-trusted-imports",
+        "seconds": 1.167,
+        "status": "pass"
+      },
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "module": "SniperAuditSource",
+      "olean_parts_sha256": {
+        "SniperAuditSource.olean": "ab3156aadaa8054485f5d5e8e4eba1eea47483ae68c6f66aaa97c160d1344fc0"
+      },
+      "olean_sha256": "ab3156aadaa8054485f5d5e8e4eba1eea47483ae68c6f66aaa97c160d1344fc0",
+      "results": [
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "declaration": "EqualitySparsity120.three_halves_force_zero",
+          "outside_allowlist": [],
+          "type_diagnostic": "EqualitySparsity120.three_halves_force_zero : \u2200 (r r\u2081 r\u2082 r\u2083 : Nat),\n  r = r\u2081 + r\u2082 + r\u2083 \u2192 r \u2264 2 * r\u2081 \u2192 r \u2264 2 * r\u2082 \u2192 r \u2264 2 * r\u2083 \u2192 r = 0"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "declaration": "EqualitySparsity120.connected_edge_budget",
+          "outside_allowlist": [],
+          "type_diagnostic": "EqualitySparsity120.connected_edge_budget : \u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping),\n  B.vertices + 12 * B.k \u2264 B.edges + 5"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "declaration": "EqualitySparsity120.connected_positive_edge_lower_bound",
+          "outside_allowlist": [],
+          "type_diagnostic": "EqualitySparsity120.connected_positive_edge_lower_bound : \u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping),\n  1 \u2264 B.k \u2192 B.vertices + 7 \u2264 B.edges"
+        }
+      ],
+      "run_id": 49328980528,
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/EqualitySparsity120.lean",
+      "source_blob": "ea9b74b23aa934be5a24de03d89a89599271d9a5",
+      "source_sha256": "f0f704c2ce1dfaf459812b481639836e424967ad3e076913c2980c3fd4a7142b",
+      "statement_check": {
+        "exit_code": 0,
+        "log": "statement-check.log",
+        "log_sha256": "82ab16f95aaa4e7769405e3df5ecd4bc4de3def613c09400541e1f38305dffa4",
+        "seconds": 0.916,
+        "status": "pass"
+      },
+      "statement_status": "statements-match-within-allowlist",
+      "status": "audited-within-allowlist",
+      "timeout_seconds_per_phase": 120
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit": {
+        "exit_code": 0,
+        "log": "audit.log",
+        "log_sha256": "51a07ead696c5417deeaac7b93a7dfa88f207d43df408c2d8ce8dc81d0102c5a",
+        "seconds": 0.315,
+        "status": "pass"
+      },
+      "audit_sha256": "dad6d2ae312b385443df0792da13a95b231c1263c63da99af336eed2ed653b1e",
+      "claimed_revision": "a4441b929d78fd427b7e8148252a39f740c18255",
+      "compile": {
+        "exit_code": 0,
+        "log": "compile.log",
+        "log_sha256": "844f4d667c9c8749b0d1626f06f9ef0ff5cd99697b19c1f6be5fcd4556e28777",
+        "seconds": 0.415,
+        "status": "pass"
+      },
+      "declarations": [
+        "CutDeletion120.cut_deletion_identity"
+      ],
+      "expected_statements": {
+        "CutDeletion120.cut_deletion_identity": {
+          "proposition": "\u2200 {V : Type u} (edges : List (CutDeletion120.Edge V)) (A B U : CutDeletion120.VertexSet V), CutDeletion120.SetSubset A B \u2192 CutDeletion120.SetSubset B U \u2192 CutDeletion120.cut edges (CutDeletion120.difference U A) + CutDeletion120.between edges A (CutDeletion120.complement B) = CutDeletion120.cut edges U + CutDeletion120.between edges A (CutDeletion120.difference B A) + 2 * CutDeletion120.between edges A (CutDeletion120.difference U B)",
+          "universes": [
+            "u"
+          ]
+        }
+      },
+      "kernel_replay": {
+        "arguments": [
+          "--verbose",
+          "SniperAuditSource"
+        ],
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "exit_code": 0,
+        "log": "kernel.log",
+        "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4",
+        "scope": "module-with-trusted-imports",
+        "seconds": 0.515,
+        "status": "pass"
+      },
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "module": "SniperAuditSource",
+      "olean_parts_sha256": {
+        "SniperAuditSource.olean": "bdade18ff1b5b92fbb910c9831db8408a70c2360012e1673c197006b3cdebbd4"
+      },
+      "olean_sha256": "bdade18ff1b5b92fbb910c9831db8408a70c2360012e1673c197006b3cdebbd4",
+      "results": [
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "declaration": "CutDeletion120.cut_deletion_identity",
+          "outside_allowlist": [],
+          "type_diagnostic": "@CutDeletion120.cut_deletion_identity : \u2200 {V : Type u_1} (edges : List (CutDeletion120.Edge V))\n  (A B U : CutDeletion120.VertexSet V),\n  CutDeletion120.SetSubset A B \u2192\n    CutDeletion120.SetSubset B U \u2192\n      CutDeletion120.cut edges (CutDeletion120.difference U A) +\n          CutDeletion120.between edges A (CutDeletion120.complement B) =\n        CutDeletion120.cut edges U + CutDeletion120.between edges A (CutDeletion120.difference B A) +\n          2 * CutDeletion120.between edges A (CutDeletion120.difference U B)"
+        }
+      ],
+      "run_id": 49328980528,
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CutDeletion120.lean",
+      "source_blob": "f866e48cbb19cbe8ddc8aefd804816e96f3dcf64",
+      "source_sha256": "e646caecfab50214c8cd156cdee2120f4dac9009716aba89436dffcab988ff6d",
+      "statement_check": {
+        "exit_code": 0,
+        "log": "statement-check.log",
+        "log_sha256": "24f2c171fae6a8fcbf6492105016d0accad701c1f784072e620994cd047ce2f5",
+        "seconds": 0.866,
+        "status": "pass"
+      },
+      "statement_status": "statements-match-within-allowlist",
+      "status": "audited-within-allowlist",
+      "timeout_seconds_per_phase": 120
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit": {
+        "exit_code": 0,
+        "log": "audit.log",
+        "log_sha256": "ed39d921e40fa8f2044845627893697531649d985b26578bc6de5915d7f5d3cd",
+        "seconds": 0.315,
+        "status": "pass"
+      },
+      "audit_sha256": "d29c3fe4232b24e60c49c727d9c8ae62a2210edb6dc834a52cade4d89f17baf2",
+      "claimed_revision": "a4441b929d78fd427b7e8148252a39f740c18255",
+      "compile": {
+        "exit_code": 0,
+        "log": "compile.log",
+        "log_sha256": "e0722d03910596274edf4d3f15da7cf5234a4aa5b9dbde12b0481670b4d899fd",
+        "seconds": 76.413,
+        "status": "pass"
+      },
+      "declarations": [
+        "CheegerAllOrder120.checked_41_balanced_certificate",
+        "CheegerAllOrder120.checked_41_heavy7_zero_h",
+        "CheegerAllOrder120.checked_41_heavy7_physical_exclusion",
+        "CheegerAllOrder120.checked_41_heavy11_certificate",
+        "CheegerAllOrder120.checked_41_heavy13_certificate",
+        "CheegerAllOrder120.checked_41_heavy14_certificate",
+        "CheegerAllOrder120.checked_41_heavy15_certificate",
+        "CheegerAllOrder120.checked_44_balanced_certificate",
+        "CheegerAllOrder120.checked_44_heavy7_certificate",
+        "CheegerAllOrder120.checked_44_heavy11_certificate",
+        "CheegerAllOrder120.checked_44_heavy13_certificate",
+        "CheegerAllOrder120.checked_44_heavy14_certificate",
+        "CheegerAllOrder120.checked_44_heavy15_certificate",
+        "CheegerAllOrder120.checked_46_balanced_certificate",
+        "CheegerAllOrder120.checked_46_heavy7_certificate",
+        "CheegerAllOrder120.checked_46_heavy11_certificate",
+        "CheegerAllOrder120.checked_46_heavy13_certificate",
+        "CheegerAllOrder120.checked_46_heavy14_certificate",
+        "CheegerAllOrder120.checked_46_heavy15_certificate",
+        "CheegerAllOrder120.checked_48_balanced_certificate",
+        "CheegerAllOrder120.checked_48_heavy7_certificate",
+        "CheegerAllOrder120.checked_48_heavy11_zero_h",
+        "CheegerAllOrder120.checked_48_heavy11_physical_exclusion",
+        "CheegerAllOrder120.checked_48_heavy13_zero_h",
+        "CheegerAllOrder120.checked_48_heavy13_physical_exclusion",
+        "CheegerAllOrder120.checked_48_heavy14_zero_h",
+        "CheegerAllOrder120.checked_48_heavy14_physical_exclusion",
+        "CheegerAllOrder120.checked_48_heavy15_zero_triples",
+        "CheegerAllOrder120.exact_chamber_coverage",
+        "CheegerAllOrder120.exact_variable_count",
+        "CheegerAllOrder120.exact_normalized_equation_count"
+      ],
+      "kernel_replay": {
+        "arguments": [
+          "--verbose",
+          "SniperAuditSource"
+        ],
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "exit_code": 0,
+        "log": "kernel.log",
+        "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4",
+        "scope": "module-with-trusted-imports",
+        "seconds": 44.876,
+        "status": "pass"
+      },
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "module": "SniperAuditSource",
+      "olean_parts_sha256": {
+        "SniperAuditSource.olean": "c0f7963149e63dcef8433b539408598a796477da3a55fdf2abd14bc0ac9f2ceb"
+      },
+      "olean_sha256": "c0f7963149e63dcef8433b539408598a796477da3a55fdf2abd14bc0ac9f2ceb",
+      "results": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_balanced_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_balanced_certificate : CheegerAllOrder120.infeasibleOK 41\n    CheegerAllOrder120.Chamber.balanced false CheegerAllOrder120.cert_41_balanced_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_heavy7_zero_h",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_heavy7_zero_h : CheegerAllOrder120.zeroBoundOK 41 (CheegerAllOrder120.Chamber.heavy 7)\n    CheegerAllOrder120.cert_41_heavy7_zero_h (CheegerAllOrder120.Form.coord (CheegerAllOrder120.Var.size 15)) (-1) =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_heavy7_physical_exclusion",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_heavy7_physical_exclusion : CheegerAllOrder120.infeasibleOK 41\n    (CheegerAllOrder120.Chamber.heavy 7) true CheegerAllOrder120.cert_41_heavy7_physical_exclusion =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_heavy11_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_heavy11_certificate : CheegerAllOrder120.infeasibleOK 41\n    (CheegerAllOrder120.Chamber.heavy 11) false CheegerAllOrder120.cert_41_heavy11_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_heavy13_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_heavy13_certificate : CheegerAllOrder120.infeasibleOK 41\n    (CheegerAllOrder120.Chamber.heavy 13) false CheegerAllOrder120.cert_41_heavy13_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_heavy14_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_heavy14_certificate : CheegerAllOrder120.infeasibleOK 41\n    (CheegerAllOrder120.Chamber.heavy 14) false CheegerAllOrder120.cert_41_heavy14_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_41_heavy15_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_41_heavy15_certificate : CheegerAllOrder120.infeasibleOK 41\n    (CheegerAllOrder120.Chamber.heavy 15) false CheegerAllOrder120.cert_41_heavy15_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_44_balanced_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_44_balanced_certificate : CheegerAllOrder120.infeasibleOK 44\n    CheegerAllOrder120.Chamber.balanced false CheegerAllOrder120.cert_44_balanced_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_44_heavy7_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_44_heavy7_certificate : CheegerAllOrder120.infeasibleOK 44\n    (CheegerAllOrder120.Chamber.heavy 7) false CheegerAllOrder120.cert_44_heavy7_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_44_heavy11_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_44_heavy11_certificate : CheegerAllOrder120.infeasibleOK 44\n    (CheegerAllOrder120.Chamber.heavy 11) false CheegerAllOrder120.cert_44_heavy11_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_44_heavy13_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_44_heavy13_certificate : CheegerAllOrder120.infeasibleOK 44\n    (CheegerAllOrder120.Chamber.heavy 13) false CheegerAllOrder120.cert_44_heavy13_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_44_heavy14_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_44_heavy14_certificate : CheegerAllOrder120.infeasibleOK 44\n    (CheegerAllOrder120.Chamber.heavy 14) false CheegerAllOrder120.cert_44_heavy14_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_44_heavy15_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_44_heavy15_certificate : CheegerAllOrder120.infeasibleOK 44\n    (CheegerAllOrder120.Chamber.heavy 15) false CheegerAllOrder120.cert_44_heavy15_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_46_balanced_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_46_balanced_certificate : CheegerAllOrder120.infeasibleOK 46\n    CheegerAllOrder120.Chamber.balanced false CheegerAllOrder120.cert_46_balanced_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_46_heavy7_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_46_heavy7_certificate : CheegerAllOrder120.infeasibleOK 46\n    (CheegerAllOrder120.Chamber.heavy 7) false CheegerAllOrder120.cert_46_heavy7_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_46_heavy11_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_46_heavy11_certificate : CheegerAllOrder120.infeasibleOK 46\n    (CheegerAllOrder120.Chamber.heavy 11) false CheegerAllOrder120.cert_46_heavy11_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_46_heavy13_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_46_heavy13_certificate : CheegerAllOrder120.infeasibleOK 46\n    (CheegerAllOrder120.Chamber.heavy 13) false CheegerAllOrder120.cert_46_heavy13_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_46_heavy14_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_46_heavy14_certificate : CheegerAllOrder120.infeasibleOK 46\n    (CheegerAllOrder120.Chamber.heavy 14) false CheegerAllOrder120.cert_46_heavy14_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_46_heavy15_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_46_heavy15_certificate : CheegerAllOrder120.infeasibleOK 46\n    (CheegerAllOrder120.Chamber.heavy 15) false CheegerAllOrder120.cert_46_heavy15_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_balanced_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_balanced_certificate : CheegerAllOrder120.infeasibleOK 48\n    CheegerAllOrder120.Chamber.balanced false CheegerAllOrder120.cert_48_balanced_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy7_certificate",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy7_certificate : CheegerAllOrder120.infeasibleOK 48\n    (CheegerAllOrder120.Chamber.heavy 7) false CheegerAllOrder120.cert_48_heavy7_certificate =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy11_zero_h",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy11_zero_h : CheegerAllOrder120.zeroBoundOK 48 (CheegerAllOrder120.Chamber.heavy 11)\n    CheegerAllOrder120.cert_48_heavy11_zero_h (CheegerAllOrder120.Form.coord (CheegerAllOrder120.Var.size 15)) (-1) =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy11_physical_exclusion",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy11_physical_exclusion : CheegerAllOrder120.infeasibleOK 48\n    (CheegerAllOrder120.Chamber.heavy 11) true CheegerAllOrder120.cert_48_heavy11_physical_exclusion =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy13_zero_h",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy13_zero_h : CheegerAllOrder120.zeroBoundOK 48 (CheegerAllOrder120.Chamber.heavy 13)\n    CheegerAllOrder120.cert_48_heavy13_zero_h (CheegerAllOrder120.Form.coord (CheegerAllOrder120.Var.size 15)) (-1) =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy13_physical_exclusion",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy13_physical_exclusion : CheegerAllOrder120.infeasibleOK 48\n    (CheegerAllOrder120.Chamber.heavy 13) true CheegerAllOrder120.cert_48_heavy13_physical_exclusion =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy14_zero_h",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy14_zero_h : CheegerAllOrder120.zeroBoundOK 48 (CheegerAllOrder120.Chamber.heavy 14)\n    CheegerAllOrder120.cert_48_heavy14_zero_h (CheegerAllOrder120.Form.coord (CheegerAllOrder120.Var.size 15)) (-1) =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy14_physical_exclusion",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy14_physical_exclusion : CheegerAllOrder120.infeasibleOK 48\n    (CheegerAllOrder120.Chamber.heavy 14) true CheegerAllOrder120.cert_48_heavy14_physical_exclusion =\n  true"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.checked_48_heavy15_zero_triples",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.checked_48_heavy15_zero_triples : CheegerAllOrder120.zeroBoundOK 48\n    (CheegerAllOrder120.Chamber.heavy 15) CheegerAllOrder120.cert_48_heavy15_zero_triples\n    CheegerAllOrder120.Form.tripleSize (-1) =\n  true"
+        },
+        {
+          "axioms": [],
+          "declaration": "CheegerAllOrder120.exact_chamber_coverage",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.exact_chamber_coverage : CheegerAllOrder120.chamberCases =\n  List.flatMap (fun leaf => List.map (fun ch => (leaf, ch)) CheegerAllOrder120.allChambers) [41, 44, 46, 48]"
+        },
+        {
+          "axioms": [],
+          "declaration": "CheegerAllOrder120.exact_variable_count",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.exact_variable_count : CheegerAllOrder120.vars.length = 135"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "declaration": "CheegerAllOrder120.exact_normalized_equation_count",
+          "outside_allowlist": [],
+          "type_diagnostic": "CheegerAllOrder120.exact_normalized_equation_count : CheegerAllOrder120.normalizedEquations.length = 11"
+        }
+      ],
+      "run_id": 49328921782,
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerAllOrder120.lean",
+      "source_blob": "ca408dff43f76e9cd19b3171bba8ac1d36e49017",
+      "source_sha256": "5f862d95188b4d7e1798bc1417a1e64b9d10330f45f33c7c5686c4147ab7d6b5",
+      "status": "audited-within-allowlist",
+      "timeout_seconds_per_phase": 120
+    }
+  ],
+  "published_checkpoint": "76d4c3775f5afb6e219043b36cd4d96314166673",
+  "source_revision": "a4441b929d78fd427b7e8148252a39f740c18255",
+  "status": "PASS"
+}
