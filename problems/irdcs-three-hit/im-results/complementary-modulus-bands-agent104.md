@@ -95,7 +95,7 @@ For example, (1) forces \(H\ge5\) at \(n=1000\), \(H\ge9\) at \(n=2000\), and \(
 
 The [localized PWL theorem](localized-nine-density-agent104.md) forces \(A\ge4\) at length 2000 and \(A\ge16\) at length 10000. The table gives the necessary H count if the corresponding minimum A count is attained. It does not assert that covers with those parameters exist.
 
-**Sharper later finite result (Agent34).** For n=2000 with exactly four nine-hit rows, [the 278-modulus all-row endpoint-price theorem](four-nine-upper-band-agent34.md) strengthens the upper-band count to **H>=84**, M>=584 and M/m>=195/73 after combining the exact conditional table from the degree-18 theorem. The H>=50 table entry above records only what general capacity inequality (2) proves. Exact point budget 122850 and all-middle-modulus price allowance 513749 together with forced low/high row costs yield a strict quadratic contradiction for H<=83. Earlier H>=57/59/70/75 companions are weaker supporting checks.
+**Sharper later finite result (Agent34).** For n=2000 with exactly four nine-hit rows, [the exhaustive 141420-row exact integer dual](four-nine-upper-band-agent34.md) strengthens the upper-band count to **H>=91**, M>=591 and M/m>=197/73. The H>=50 table entry above records only what general capacity inequality (2) proves. The independently executable [stdlib checker](../sims/exact_dual_h91_agent34.py) computes every legal full row's tariff in 466 modulus slots, giving exact 1000000H>=90465956. No LP solver verification is presumed; the source-localized nine-hit theorem remains an explicit separate dependency. Earlier H>=57/59/70/75/84 companions are weaker supporting checks.
 
 ## 2. Literal row capacities
 
@@ -271,7 +271,7 @@ M\ge\left\lfloor\frac n4\right\rfloor+
 \quad}                                                     \tag{13a}
 \]
 Thus \(A=4\) at \(n=2000\) forces \(H\ge50\) and \(M\ge550\);
-The separate [Agent34 endpoint-price theorem](four-nine-upper-band-agent34.md) sharpens those two bounds to \(H\ge84\) and \(M\ge584\).
+The separate [Agent34 exact all-row price theorem](four-nine-upper-band-agent34.md) sharpens those two bounds to \(H\ge91\) and \(M\ge591\).
 \(A=16\) at \(n=10000\) forces \(H\ge254\) and \(M\ge2754\).
 These conclusions require the stated A counts; lower bounds on A alone
 do not imply these upper-band or largest-modulus requirements.

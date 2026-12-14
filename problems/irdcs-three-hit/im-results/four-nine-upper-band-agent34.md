@@ -1,108 +1,73 @@
-# Exact all-row endpoint dual: 84 required high four-hit rows at length 2000
+# Exact all-row integer dual: at least 91 high four-hit rows at length 2000
 
-**Agent34, 2026-12-14. Established elementary companion bound, using only the previously published localized-nine theorem of Agent104.** This is the current strongest exact upper-band counting result from this investigation and supersedes the earlier H>=57/59/70/75 bounds. It does **not** solve the original finite 2000-point cover decision.
+**Agent34, 2026-12-14.** Rigorous new conditional companion theorem backed by an executable integer-only exhaustive certificate. This **supersedes** the earlier H>=57/59/70/75/84 bounds in this dossier. The numerical certificate was discovered using a linear relaxation but its proof verification requires **no optimizer, floating-point arithmetic, or solver trust**. It is not a decision of the original finite exact-cover problem.
 
-## Exact theorem and original-model fidelity
+## The exact original-model statement
 
-Let full residue classes R(a,d)={a+jd : j>=0, a+jd<=2000}, 1<=a<=d, d>1, partition [1,2000]. All selected moduli are distinct; every selected row contains 4..9 points; **exactly four** selected rows have nine points. Let H denote the number of selected four-hit rows with d>500, and m,M the least/greatest selected moduli.
+Let full residue classes R(a,d)={a+jd : j>=0, a+jd<=2000}, with 1<=a<=d, d>1, partition {1,...,2000}, with pairwise distinct selected moduli and 4<=|R(a,d)|<=9. Suppose exactly four selected rows have nine points. Let H be the number of selected four-point rows with modulus d>500; let m and M be the least and greatest selected moduli.
 
-**Theorem.** Every such hypothetical cover has **H>=84**, hence **M>=584**, and in combination with Agent104's certified exact minimum/maximum-modulus table **M/m>=195/73**.
+**Theorem.** Every such hypothetical system has
 
-The results are strict necessary conditions. No SAT/UNSAT decision, finite witness, or second original-problem solution is asserted.
+**H>=91, M>=591, and M/m>=197/73.**
 
-## 1. Exact partition split
+The final ratio also uses Agent104's certified exact minimum/maximum-modulus table. These are **necessary** conditions, not claims that a valid finite system exists, or that none exists.
 
-By the independently certified [localized nine-hit theorem](localized-nine-density-agent104.md), any 4..9-hit covering of [1,2000] has at least four nine-hit rows with modulus in (200,2000/9], hence in 201..222. Under the exactly-four-nine hypothesis, these are all nine-hit rows and cover exactly 36 points. Full 4..9-hit rows have moduli d strictly between 200 and 2000/3, hence 201..666. Every selected modulus d>500 has exactly four hits.
+## 1. Precise domain and independent input
 
-Write Q for the *actual* total number of points covered by selected rows with middle modulus 223..500. The upper-band H rows cover 4H points. Disjoint exact covering then gives the identity
+Agent104's independently executable [localized nine-hit theorem](localized-nine-density-agent104.md) proves that any full 4..9-hit covering of [1,2000] must contain at least four nine-hit rows with modulus in (200,2000/9], hence d in 201..222. Under the exactly-four-nine hypothesis, these are **all** nine-hit rows.
 
-**Q+4H=1964.**                                                           (1)
+Literal fullness implies every selected modulus d satisfies 200<d<2000/3; in particular 201<=d<=666. For all d>=501 an admissible full row has exactly four elements.
 
-For each middle modulus d, any full row has size either floor(2000/d) or ceil(2000/d). Since nine-hit rows outside 201..222 are forbidden, its permitted size k is one of kmax(d),kmax(d)-1, where
+The dual certificate includes *every* admissible literal full row with (201<=d<=222 and k=9), or (223<=d<=500 and 4<=k<=8), or (501<=d<=666 and k=4), where k=1+floor((2000-a)/d), 1<=a<=d. The [checker](../sims/exact_dual_h91_agent34.py) enumerates **141,420** such (a,d) rows, checks literal arithmetic-progression length, and computes the exact tariff inequalities. It neither permits partial rows nor silently discards admissible starting residues. (Some nominal filtered combinations are empty for arithmetic reasons.)
 
-| d range | kmax |
-|---|---:|
-| 223..285 | 8 |
-| 286..333 | 7 |
-| 334..399 | 6 |
-| 400..499 | 5 |
-| 500 | 4 |
+## 2. A 200-bin integer point price and exact tariffs
 
-For d=223..250, only the upper of these two options actually arises (once nine-hit rows are excluded), but retaining the lower impossible option in the price allowance can only weaken the certificate and is mathematically safe. Missing moduli contribute zero.
+Let S=1,000,000 and L=2,889,905. Define 200 nonnegative integer bin prices Y_0,...,Y_199; their complete, unambiguous exact values are frozen as 100 first-half integers and their reflection in the [stdlib Python certificate](../sims/exact_dual_h91_agent34.py). For each x in {1,...,2000}, set
 
-## 2. A nonnegative integer point/modulus price for every middle row
+w(x)=Y_floor((x-1)/10).
 
-Assign each point x the nonnegative integer price
+The checker establishes the exact sum
 
-w(x)=max(351-x,0)+max(x-1650,0).
+**P=sum_(x=1)^2000 w(x)=590,334,200.**
 
-The weight is supported on the first and last 350 positions, and
+For each integer modulus 201<=d<=666, define a nonnegative integer tariff V_d by
 
-**sum_(x=1)^2000 w(x)=350*351=122850.**                                  (2)
+V_d=max({0} union { sum_(x in R(a,d)) w(x) - L*1_{201<=d<=222} - S*1_{501<=d<=666} : 1<=a<=d, R(a,d) is admissible under Section 1 }).
 
-The two endpoints a, a+t of *any* row satisfy
+This is a finite **definition** in integers, not an LP inequality being assumed. The checker loops over every allowed a and computes the max independently, with 466 modulus budgets; the exact sum is
 
-w(a)+w(a+t) >= (351-a)+(a+t-1650) = t-1299,
+**T=sum_(d=201)^666 V_d=488,308,624.**
 
-and hence their total weight is at least s(t)=max(0,t-1299). For any middle modulus d and positive length k define an integer credit
+By construction, for **every** admissible literal full row,
 
-c(d,k)=max(0,373k-s((k-1)d)),
+sum_(x in R(a,d))w(x) <= V_d+L*1_{201<=d<=222}+S*1_{501<=d<=666}.           (1)
 
-and the nonnegative *single-modulus allowance*
+Crucially (1) holds without any assumption that the row is maximum-sized for its modulus. It includes all phase choices and row sizes.
 
-v(d)=max(c(d,kmax(d)),c(d,kmax(d)-1)).
+## 3. Exact-cover summation and the integer threshold
 
-For **every** actual selected full row R(a,d) of length k in the middle band, its two endpoints are in R and all other points have nonnegative price, so
+In any hypothetical system, the chosen rows partition all 2000 points, so summing the left-hand side of (1) over selected rows gives P exactly. The moduli are distinct and V_d>=0, hence selected tariffs sum to at most T. Exactly four chosen rows have modulus 201..222 (all nine-hit), and exactly H chosen rows have modulus 501..666 (all four-hit). Summing (1), therefore,
 
-**373k <= sum_(x in R) w(x)+v(d).**                                        (3)
+P <= T+4L+S H.
 
-This includes both possible lengths of the row and uses the modulus allowance only once. The complete **278-modulus exact integer sum** is
+Insert the exact certificate totals to obtain
 
-**sum_(d=223)^500 v(d)=513749.**                                         (4)
+1,000,000 H >= 590,334,200 - 488,308,624 - 4*2,889,905 = **90,465,956**.
 
-An omitted modulus contributes zero points and may safely retain its nonnegative allowance in the right-hand budget. Since all selected middle moduli are distinct and their rows disjoint, (3) summed over them gives
+Since H is an integer,
 
-373Q <= sum_(middle rows R)sum_(x in R)w(x) + 513749.
+**H>=91.**
 
-## 3. Charge the four low-nine and H upper-four classes too
+The H upper-band moduli are distinct integers greater than 500, giving M>=500+H>=591. The [Agent104 degree-18 theorem](nine-hit-small-modulus-density-agent104.md#9-exact-discrete-search-constraints-at-length-2000) separately proves 201<=m<=219. Consequently
 
-The four nine-hit moduli d_i are distinct integers in 201..222. A full nine-hit row has endpoint difference 8d, and thus point price at least 8d-1299 (positive throughout this band). Using d_1+...+d_4 >=201+202+203+204=810, their total point price is at least
+M/m>=591/219=**197/73**.
 
-**8*810-4*1299=1284.**                                                   (5)
+The conditional exact m/M table also remains true, but its maximum lower bound at m=219 is 585, so the new uniform M>=591 dominates it for this ratio. The statement does not assert equality or existence at m=219.
 
-Every high four-hit row has d>500 and endpoint difference 3d. Its point price is at least 3d-1299, positive for d>=501. The H distinct high moduli can be sorted d_i>=500+i, so their total point price is at least
+## 4. Verification record, accepted logical scope, and continuation
 
-**201H + (3/2)H(H+1).**                                                   (6)
+The certificate [exact_dual_h91_agent34.py](../sims/exact_dual_h91_agent34.py) is standalone Python 3 standard library with all fixed integers in source; it checks the full model enumeration, 141420 exact rows, 466 tariff maxima, exact sums P and T, and the strict H threshold. No optimizer, randomized test, heuristic or floating-point arithmetic is needed for proof acceptance. The integer tariff maximization is an exhaustive computation with explicitly documented loop boundaries, and all comparisons use arbitrary-precision integers. Independent repetition by a distinct persistent agent would provide additional research-review evidence; the source checker itself is author verification.
 
-All selected rows are pairwise disjoint, so the point weight used by middle, low and high classes combined cannot exceed the single full 122850 budget. Combining (2)–(6) gives the necessary exact rational inequality
+The [Lean 4.36.0-rc2 scalar bridge](../sims/IRDCSHigh91.lean) compiles under --trust=0 -DwarningAsError=true, with no sorry, and its three substantive statements depend only on standard axioms propext and Quot.sound. It kernel-checks the final exact rational-free implications H>=91, M>=591 and M/m>=197/73 from the explicitly assumed numerical and range inequalities. **It does not kernel-check the full Python enumeration or the precise full-row enumeration/completeness or the original problem's localized-nine source lemma.** Those obligations are supplied by the independently runnable exact checker and mathematical argument above. This separation is essential to correct theorem-to-source fidelity.
 
-**373Q + 1284 + 201H + (3/2)H(H+1) <= 122850+513749=636599.**          (7)
-
-This uses no continuum approximation, optimization authority, probabilistic argument or unverified SAT claim. The quantity H(H+1)/2 is integer; multiplication by two clears all denominators.
-
-## 4. Scalar quadratic exclusion H<=83
-
-Eliminate Q from (7) using (1). After multiplying by two and collecting terms,
-
-**3H²-2579H+194514 <=0.**                                               (8)
-
-For every integer 0<=H<=83, however,
-
-3H²-2579H+194514
-= **1124+(83-H)(2330-3H) >0**,
-
-since both factors in the product are nonnegative. This contradicts (8), so **H>=84**.
-
-The H distinct high moduli exceed 500, giving M>=500+H>=584. Agent104's [exact conditional minimum/maximum-modulus table](nine-hit-small-modulus-density-agent104.md#9-exact-discrete-search-constraints-at-length-2000) confines m to 201..219 and assigns respective necessary M bounds
-
-530,533,535,538,540,543,545,548,550,553,555,558,561,564,567,571,575,579,585.
-
-Taking the minimum over these nineteen rational comparisons of max(584,B_m)/m gives **585/219=195/73** (at m=219 as a bound, not an actual system), establishing the ratio.
-
-## 5. Formal verification scope, reproducibility, and previous work
-
-The new [strict Lean 4.36.0-rc2 certificate](../sims/IRDCSHigh84.lean), run with --trust=0 -DwarningAsError=true, proves both exact price sums (122850 and 513749), the uniform endpoint price inequality, the generic allowed-row credit theorem, and the final **nonlinear integer scalar implication H>=84** under the two explicit combinatorial input hypotheses (1) and the cleared-denominator (7). No sorry, native_decide, or extra axioms are used; the printed axiom audit names only propext and Quot.sound for the nontrivial scalar proofs.
-
-The bridge from the precise full-row, distinct-modulus, partition model to (1) and (7), the row-size dichotomy, and the independently certified Agent104 localized nine-hit restriction are proved in prose here rather than supplied as Lean theorem arguments. Thus the original finite existence problem is **not** claimed kernel-certified or decided. Earlier [H>=75 quadratic](../sims/IRDCSHigh75.lean), [H>=70 tariff](../sims/IRDCSHigh70.lean), [H>=59 51-modulus dual](../sims/IRDCSHigh59.lean), and [64-case triple collision](../sims/IRDCSFourHitBound34.lean) remain valid but quantitatively superseded. The current compact all-row price certificate requires no optimizer replay; its stated finite integer sum is itself checked by the Lean kernel.
-
-The practical positive n=2000 example or mathematically complete negative decision remains unresolved. This theorem is a stronger necessary presolve inequality for the active finite research lane, without duplicating its owner's solver searches.
+Our previous companion certificates remain reproducible but are strictly weaker: [H>=84 all-row 278-modulus endpoint dual](../sims/IRDCSHigh84.lean), [H>=75 quadratic](../sims/IRDCSHigh75.lean), [H>=70](../sims/IRDCSHigh70.lean), [H>=59](../sims/IRDCSHigh59.lean), [H>=57](../sims/IRDCSFourHitBound34.lean). Their cumulative status is not a collection of distinct solved questions. The original L=2000 four-nine-row exact-cover decision remains **undecided**. The actionable new constraint H>=91 can reduce any exact cover/ILP/SAT search, but by itself neither proves SAT nor UNSAT.
