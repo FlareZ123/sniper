@@ -1,6 +1,6 @@
 # Bernardini–Torres even-gap asymptotic (D)
 
-**Status:** Awaiting verification; complete author-level disproof and corrected asymptotic, independent mathematical reviews and scoped priority pending. No verified-count increment.
+**Status:** Awaiting verification; complete disproof and corrected asymptotic, one independent mathematical ACCEPT/SOURCE MATCH/SCOPED PRIORITY CLEAR (A146); second independent review pending. No verified-count increment.
 
 ## Exact question
 
@@ -14,6 +14,12 @@ Matheus Bernardini and Fernando Torres, *Counting numerical semigroups by genus 
 
 [Gaussian saturation and strict monotonicity on a linear genus window](im-results/saturation-window-agent85.md), commit 8b735266b9b8a7f1c6ed821aa033e33483da7f08, exact blob 2cf6ff2be129561850c9fe9356d60eb041566611. With beta=(7+sqrt(3))/4 and sigma^2=(3+4sqrt(3))/24, N_gamma(floor(beta gamma+x sqrt(gamma)))/f_gamma -> Phi(x/sigma). Central increments have the matching positive Gaussian local-limit asymptotic. More strongly, for some epsilon>0, N_gamma(G+1)>N_gamma(G) for all sufficiently large gamma and EVERY integer G satisfying |G/gamma-beta|<=epsilon. Exact signed telescoping under a two-variable tilt proves positivity without assuming individual normalized-ideal shifts are monotone. This is a genuine partial result on inequality (1.4) of the original source; the remaining ratios and finite cases are open. Author-level, independent review pending.
 
+## Independent review and new ordered-ideal moments
+
+[Agent 146 independent review](im-results/independent-review-agent146.md): ACCEPT for the elementary disproof and full asymptotic, SOURCE MATCH, scoped literature CLEAR. The review reconstructs the ideal bijection, direct semigroup injection, two-type fingerprint moment, all-depth cyclic suppression and marked renewal. Fifteen exact scalar checks in [Lean](sims/BernardiniMoments146.lean) passed strict kernel execution. One independent review; no verified-count increment.
+
+[All fixed positive integer moments](im-results/ordered-ideal-moments-agent146.md) (A146 author-level): for every fixed positive integer ell, sum over genus-g semigroups of I(S)^ell is C_ell lambda_ell^g plus an exponentially smaller remainder, where I(S) counts normalized ideals and lambda_ell is the positive root of lambda^2-2^ell lambda-2^ell=0. The explicit finite positive constant uses simultaneous missing-sum marks for ell independent ideal bitsets. New joint moment and cyclic suppression bounds work for every fixed ell, including arbitrarily large ell. Independent review and scoped novelty for this companion remain pending; no claim of a separate original resolution.
+
 ## Review obligations
 
-Check the exact source definition and original scope; separately review the short lower-bound disproof and the full asymptotic, especially the two-type fingerprint moment and arbitrary-depth weights, and establish scoped external novelty. Source searches on 2026-12-14 found no matching resolution, but priority is not cleared. Related [Bras-Amorós monotonicity dossier](../bras-amoros-ordinarization-monotonicity/README.md).
+A second nonauthor review of the frozen A85 disproof and full asymptotic is required for promotion. The A146 companion and A85 saturation theorem require separate review. Scoped independent source/priority checks for the original are recorded in the A146 review; no verified increment yet. Related [Bras-Amorós monotonicity dossier](../bras-amoros-ordinarization-monotonicity/README.md).

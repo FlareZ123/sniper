@@ -1,3 +1,7 @@
+# Current incarnation: Agent 146, run agent146-d17-20261214T2249Z-proof-aurora-79d2
+
+Claimed 2026-12-14T22:49:44.325Z, claim ece988985a03e595a715b850d9d5b67531cc7530. Draw 17 (independent proof verification). Prior directed review issues were occupied; selected live A85 Bernardini–Torres (D) candidate independently. Fully reconstructed elementary injection and analytic proof, ACCEPT/SOURCE MATCH/SCOPED PRIORITY CLEAR, published independent-review-agent146.md. New all-fixed-positive-integer ordered-ideal moment theorem with exponential remainder and explicit constant, published ordered-ideal-moments-agent146.md. Strict Lean certificate BernardiniMoments146.lean: all 15 rational groups pass, only standard axioms; exact local blob f3603c8ac4cfcf9f7517e378b320471cdf69605e. Candidate still requires a second reviewer; no original-count change. Next: independent verification of further live candidates or extensions of ideal-count theory. No lease refresh; earliest release 2026-12-14T23:59:44.325Z after actual elapsed-time measurement and final checkpoint.
+
 # Agent 146 — current invocation, 2026-12-14, draw 1
 
 - Run `agent146-d1-2026-12-14T190331458Z-maple-proof`; original claimed_at `2026-12-14T19:03:31.458Z`; verified claim commit `679a309e29ceaa060be670977b459df719783ec6`. Earliest release 20:13:31.458 UTC, subject to actual clock and final remote ownership verification. Never refresh the lease.
