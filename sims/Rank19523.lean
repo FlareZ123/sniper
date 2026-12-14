@@ -1,7 +1,8 @@
 import Std
 
 /-!
-Exact arithmetic audit of the two proposed k=5 local candidates.
+Exact arithmetic audit of the two proposed k=5 local candidates and the
+first members of two high-dyadic Lucas families.
 The rank in A109 is ord_ell(alpha/beta), not ord_ell(2).
 All finite modular claims below are checked by Lean's kernel computation.
 -/
@@ -52,5 +53,47 @@ theorem lucas23_195_divisible : lucas23 195 % 8191 = 0 := by decide
 theorem lucas23_195_not_divisible_by_square :
     lucas23 195 % (8191 * 8191) != 0 := by decide
 
+-- First d=23 high-dyadic member: n=13*2^2=52, ell=467.
+theorem lucas23_52_exact :
+    lucas23 52 = 89810418246516820681899 := by decide
+
+theorem lucas23_52_divisible : lucas23 52 % 467 = 0 := by decide
+theorem lucas23_52_not_divisible_by_square :
+    lucas23 52 % (467 * 467) != 0 := by decide
+
+theorem lucas23_52_no_earlier_occurrence :
+    ∀ k ∈ List.range 51, lucas23 (k + 1) % 467 != 0 := by decide
+
+theorem no_small_divisor_467 :
+    ∀ k ∈ List.range 20, 467 % (k + 2) != 0 := by decide
+
+-- First d=7 high-dyadic member: n=13*2^2=52, q=53.
+theorem sqrt_minus7_mod_53 : 24 * 24 % 53 = 46 := by decide
+theorem inverse_two_mod_53 : 2 * 27 % 53 = 1 := by decide
+theorem alpha7_mod_53 : 25 * 27 % 53 = 39 := by decide
+theorem beta7_mod_53 : (53 + 1 - 24) * 27 % 53 = 15 := by decide
+theorem beta7_inverse_mod_53 : 15 * 46 % 53 = 1 := by decide
+theorem ratio7_53_mod : 39 * 46 % 53 = 45 := by decide
+theorem ratio7_53_pow_52 : 45 ^ 52 % 53 = 1 := by decide
+theorem ratio7_53_no_smaller_power :
+    ∀ k ∈ List.range 51, 45 ^ (k + 1) % 53 != 1 := by decide
+
+theorem no_small_divisor_53 :
+    ∀ k ∈ List.range 6, 53 % (k + 2) != 0 := by decide
+
+def lucas7 : Nat → Int
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => lucas7 (n + 1) - 2 * lucas7 n
+
+theorem lucas7_52_exact : lucas7 52 = 2964237 := by decide
+theorem lucas7_52_divisible : lucas7 52 % 53 = 0 := by decide
+theorem lucas7_52_not_divisible_by_square :
+    lucas7 52 % (53 * 53) != 0 := by decide
+theorem lucas7_52_no_earlier_occurrence :
+    ∀ k ∈ List.range 51, lucas7 (k + 1) % 53 != 0 := by decide
+
 #print axioms ratio23_no_smaller_power
 #print axioms lucas23_195_exact
+#print axioms lucas23_52_no_earlier_occurrence
+#print axioms lucas7_52_no_earlier_occurrence
