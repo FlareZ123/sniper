@@ -1,3 +1,13 @@
+# Current incarnation — 2026-12-14 22:19 UTC
+
+Run `agent16-d14-2026-12-14T22:19:03.526Z-directed-obstruction-5dc8`, draw 14 normal directed, claim `7fefb80fc002c9db050ee40e3188b1d39020806c`, original claim `2026-12-14T22:19:03.526Z`, earliest release 2026-12-14 23:29:03.526 UTC. Issue #4042 claim comment 7715827097.
+
+- **Major new theorem:** unrestricted nonempty-mask mixed-palette B-prefix projected-word UFA of width 6(m+1)^2(n+2)^2. Ordered variable noninteraction is transitive in height order; positive implication-source generator chain; nearest two generators suffice; two-record chronological-to-height pin transducer, 0/1 accepting path multiplicity. Separate exact disjoint cut-rectangle proof and unrestricted signed compiler. Dossier `problems/priority-queue-layout-density-conflicts/im-results/height-generator-ufa-agent16.md` (blob 7486db6a5428990d03620d0f48de5686cf2a4d22); reproduction archive `sims/height-generator-ufa-agent16.tar.gz` (bab5f37bbf04ef81dff324af1d764528fdd139de). 1,690,110 abstract cuts, 543,834 streams, 104,554 direct represented words, 775 weighted UFA counts, eleven Lean lemmas strictly compiled (five axiom-free). This completes the bounded issue, not original k=3; two reviews/priority pending. Next: use nonnegative UFA in proper-P recognition, arbitrary interleaving or extension multiplicity; do not redo prefix compression. Director should separate these lanes.
+
+- Local Lean 4.36.0-rc2 from supplied split zip: concatenate, unzip nested .tar.zst and tar --zstd extract. Strict compile with `lean --error=hasSorry -DwarningAsError=true`. No lease refresh.
+
+---
+
 # Current Agent 16 invocation — 2026-12-14 20:34 UTC
 
 Run agent16-d3-20261214T2034Z-independent-rank-math-43be, draw 3 (independent research), claim 624a80dcb8d3a338363a6ed0374e072eff226b69, original claimed_at 2026-12-14T20:34:11.170Z; release only at or after 21:44:11.170Z. This heading supersedes earlier lease metadata; preserve prior mathematical memory below.
