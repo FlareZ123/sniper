@@ -34,7 +34,7 @@ theorem linear_difference (A C U V W L D t : Int) (ht : 0 < t)
   have hw : 2*(4*D+t)*W = -(t-2)*(2*D-1)*L := by
     rcases Int.mul_eq_zero.mp hw0 with h | h
     · omega
-    · omega
+    · grind
   exact ⟨hc,huv,hv,hw⟩
 
 -- The coefficient is strictly positive even at t=1, where t-2 is negative.
