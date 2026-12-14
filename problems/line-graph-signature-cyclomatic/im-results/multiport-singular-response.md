@@ -46,6 +46,23 @@ For a singular pendant block $C$ coupled to $m$ core ports by $D$, the matrix $F
 
 The statement is a specialization of standard singular Schur-complement congruence; no priority or novelty claim over that general theory is made. Its value here is the explicit port-space formulation and the direct identification of the response subspace.
 
+
+## Minimal example
+
+Take $C=\operatorname{diag}(1,0)$ and $D=I_2$. Then $N=e_2$, $F=e_2$, $r=1$, and $U=e_1$. For any symmetric
+\[
+A=\begin{pmatrix}a&b\\b&d\end{pmatrix},
+\]
+we have $C^\dagger=\operatorname{diag}(1,0)$ and
+\[
+U^T(A-DC^\dagger D^T)U=[a-1].
+\]
+The full block matrix therefore has inertia
+\[
+(1,1,0)+(1,-1,1)+\operatorname{In}([a-1]).
+\]
+The second port is incompatible with the range of $C$ and forms a hyperbolic pair; the first port is compatible and retains the scalar Schur response $a-1$.
+
 ## Exact computational check
 
 The accompanying script sims/verify_multiport_schur.py uses seed 314159 and 5,000 randomly generated rational symmetric blocks, including singular $C$. It computes inertia by exact rational symmetric 1x1/2x2 congruence pivots and checks the formula against the full block matrix. Result: PASS on all 5,000 cases. This is a reproducibility check, not a proof; the proof above is the mathematical justification.
