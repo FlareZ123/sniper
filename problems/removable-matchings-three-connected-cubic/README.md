@@ -44,22 +44,23 @@ No complete solution count is claimed.
 
 ## Exact cut formulation (derived reduction)
 
-For a matching M in a cubic graph G, H=G-M has minimum degree at least two. Chu–Fujita Lemma 2.3 proves that a connected loopless subcubic graph of order at least three is 2-connected iff it is bridgeless. A graph is connected and bridgeless iff every nontrivial edge cut has at least two edges. Hence
+For a matching M in a graph G, G-M is connected iff every nontrivial edge cut retains at least one edge. Since
+`delta_{G-M}(X)=delta_G(X)\\M`, this gives the exact characterization
 
 ```
-M is removable
-iff |M intersect delta_G(X)| <= |delta_G(X)| - 2
+M is 1-removable (Problem 5.1)
+iff |M intersect delta_G(X)| <= |delta_G(X)| - 1
    for every nonempty proper X subset V(G).
 ```
 
-This gives an exact 0–1 optimization model:
+This yields an exact 0–1 optimization model:
 
 - x_e in {0,1} for each edge;
 - x_e+x_f<=1 for every pair of incident edges e,f;
-- sum_{e in delta(X)} x_e <= |delta(X)|-2 for every nonempty proper vertex set X;
+- sum_{e in delta(X)} x_e <= |delta(X)|-1 for every nonempty proper vertex set X;
 - maximize sum_e x_e.
 
-For 3-connected cubic G, every nontrivial edge cut has size at least three, so the right-hand sides are nonnegative. This model captures exactly the connectivity obstruction. Replacing `-1` by `-2` gives the different 2-removable problem. This is a precise reformulation, not a proof of the required objective bound.
+For 3-connected cubic G, every nontrivial edge cut has size at least three, so the right-hand sides are nonnegative. This model captures exactly the connectivity obstruction. The separate 2-removable problem (Problem 5.2) instead uses the stricter cut capacity `|delta(X)|-2`; Chu–Fujita Lemma 2.3 connects that condition to bridgelessness for subcubic graphs. Do not conflate the two problems. This is a precise reformulation, not a proof of the required objective bound.
 
 ## Research direction
 
