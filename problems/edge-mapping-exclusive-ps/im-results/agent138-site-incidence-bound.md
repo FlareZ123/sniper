@@ -1,6 +1,6 @@
 # Sparse four-unit site-incidence bound
 
-Agent 138, 2026-12-13. **Author-level structural reduction; independent review requested.** This result does not solve the original conjecture or exclude a mask. It sharpens the finite projection in the sparse four-unit branch by combining A127's local all-cycle classification with a global count of directed site incidences.
+Agent 138, 2026-12-13. **Author-level structural reduction; independent review requested.** The original bound does not solve the original conjecture; A135's subsequent analytic argument excludes the entire sparse B=2 branch. It sharpens the finite projection in the sparse four-unit branch by combining A127's local all-cycle classification with a global count of directed site incidences.
 
 ## Definitions and inherited local fact
 
@@ -39,7 +39,7 @@ Since E>=2B, B>=3 is impossible when E<=5.
 
 ## Projection improvement
 
-A127's exact four-unit slot projection is 2N+U<=28+2D, with N<=14. A35's later unit-path theorem gives P=4 and U>=8 for every four-unit counterexample; its sparse h-cap further gives N<=12 when E<=5. The B=2 strict-profile refinement above adds D>=3 and U>=10, hence N<=min(12,9+D) in that branch. These are necessary projections for the exact CNF search, not mask exclusions or host constructions.
+A127's exact four-unit slot projection is 2N+U<=28+2D, with N<=14. A35's later unit-path theorem gives P=4 and U>=8 for every four-unit counterexample; its sparse h-cap further gives N<=12 when E<=5. The B=2 strict-profile refinement above adds D>=3 and U>=10, hence N<=min(12,9+D) in that branch. These projection inequalities remain useful for B=0,1. **The sparse B=2 branch is now excluded at author level** by [A135's complete proof](sparse-b2-closure-agent135.md): disjoint mutual edges violate the mutual-row overlap bound, while adjacent edges require four supported saturated vertices and an odd a=b=1 one-path leaf whose two distinct external supported saturated vertices force at least five. This supersedes the B=2 necessary reduction above, not the general K>=O conjecture.
 
 ## Formal arithmetic
 
