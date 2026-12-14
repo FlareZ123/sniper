@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from lean_missing_name_hints import MAX_NAMED_DECLARATIONS, validate_rows
 from lean_log_preview import LOG_BYTES, ordinary, emit, preview_log
@@ -209,7 +210,112 @@ def describe(directory, root):
         preview_log(directory / PHASES[phase], root, phase)
 
 
-def report(root, batch=False):
+
+MODULE_SCHEMA = "sniper-lean-module-audit-v1"
+MAX_MODULES = 8
+MODULE_PHASES = {"audit": "audit.log", "inventory": "inventory.log",
+                 "statement_check": "statement-check.log"}
+
+
+def describe_module(root):
+    """Report pinned module phases and only the relevant failing log.
+
+    This is navigation, not a second audit. Never infer acceptance from the
+    presence of a log, and never follow a filename supplied by a manifest.
+    """
+    path = root / "manifest.json"
+    if not ordinary(path, root):
+        emit(dict(manifest="manifest.json", preview_status="missing-or-nonordinary"))
+        return
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_MANIFEST + 1)
+        if len(raw) > MAX_MANIFEST:
+            raise ValueError("manifest exceeds preview cap")
+        record = json.loads(raw)
+        if not isinstance(record, dict) or record.get("schema") != MODULE_SCHEMA:
+            raise ValueError("unexpected module manifest schema")
+        modules = record.get("modules")
+        if not isinstance(modules, list) or not 2 <= len(modules) <= MAX_MODULES:
+            raise ValueError("invalid module count")
+        names = set()
+        for item in modules:
+            if not isinstance(item, dict):
+                raise ValueError("invalid module row")
+            name, source, blob = (item.get(k) for k in ("module", "source", "blob"))
+            if (not isinstance(name, str) or not 1 <= len(name) <= MAX_NAME
+                    or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)
+                    or name in names or not isinstance(source, str)
+                    or not 1 <= len(source) <= MAX_NAME
+                    or not isinstance(blob, str) or not re.fullmatch(r"[0-9a-f]{40}", blob)):
+                raise ValueError("invalid module name, source or blob")
+            names.add(name)
+    except (OSError, ValueError, UnicodeError, RecursionError) as exc:
+        emit(dict(manifest="manifest.json", preview_status="unavailable", error=compact(str(exc))))
+        return
+
+    def phase(value):
+        return (fields(value, ("status", "exit_code", "seconds", "error"))
+                if isinstance(value, dict) else {"status": "not-run"})
+
+    info = dict(manifest="manifest.json", manifest_sha256=hashlib.sha256(raw).hexdigest(),
+                **fields(record, ("schema", "revision", "request_sha256", "target_module",
+                                  "status", "error", "statement_scope")))
+    info["module_count"] = len(modules)
+    info["phases"] = {name: phase(record.get(name)) for name in MODULE_PHASES}
+    for key in ("declarations", "matched_declarations", "named_only_declarations"):
+        if isinstance(record.get(key), list):
+            info[key + "_count"] = len(record[key])
+    results = record.get("results")
+    if isinstance(results, list):
+        outside = [row for row in results[:MAX_NAMED_DECLARATIONS]
+                   if isinstance(row, dict) and isinstance(row.get("outside_allowlist"), list)
+                   and row["outside_allowlist"]]
+        info["outside_allowlist_count"] = len(outside)
+        info["outside_allowlist"] = [
+            dict(declaration=compact(row.get("declaration"), 120),
+                 axioms=[compact(a, 100) for a in row["outside_allowlist"][:4]])
+            for row in outside[:4]]
+    if isinstance(record.get("inventory_request"), dict):
+        info["inventory_request"] = fields(record["inventory_request"], ("module", "offset", "limit"))
+    if isinstance(record.get("inventory_page"), dict):
+        info["inventory_page"] = fields(record["inventory_page"], ("total", "offset", "limit", "next_offset"))
+    emit(info)
+
+    # Compilation of all modules precedes kernel replay of all modules.
+    # Preserve this phase order, rather than the order of filenames on disk.
+    steps = []
+    for item in modules:
+        name = item["module"]
+        emit(dict(manifest="manifest.json", module=name, source=item["source"], blob=item["blob"],
+                  compile=phase(item.get("compile")), kernel_replay=phase(item.get("kernel_replay"))))
+        steps.append(("compile", name + ".compile.log", phase(item.get("compile"))))
+    for item in modules:
+        steps.append(("kernel_replay", item["module"] + ".kernel.log", phase(item.get("kernel_replay"))))
+    steps.extend((name, filename, info["phases"][name]) for name, filename in MODULE_PHASES.items())
+
+    bad = [step for step in steps if step[2].get("status") not in ("pass", "not-run")]
+    status = record.get("status", "")
+    finished = isinstance(status, str) and (
+        status.endswith(("-within-allowlist", "-outside-allowlist"))
+        or status == "inventoried-not-statement-checked")
+    if not bad and not finished:
+        # A phase can pass while parsing its output or checking input
+        # stability fails. Show the last executed phase in that case.
+        executed = [step for step in steps if step[2].get("status") != "not-run"]
+        bad = executed[-1:]
+    if bad:
+        name, filename, _ = bad[-1]
+        if not preview_log(root / filename, root, name, plain_tail_bytes=4096):
+            emit(dict(log=filename, phase=name, preview_status="missing-or-nonordinary"))
+        if len(bad) > 1:
+            emit(dict(manifest="manifest.json", other_failed_phase_previews_omitted=len(bad) - 1))
+
+
+def report(root, batch=False, module=False):
+    if module:
+        describe_module(root)
+        return
     describe(root, root)
     directories = [root / f"{i:02d}" for i in range(1, 5)] if batch else [root]
     for directory in directories:
@@ -223,9 +329,11 @@ def report(root, batch=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--batch", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--batch", action="store_true")
+    mode.add_argument("--module", action="store_true")
     args = parser.parse_args()
-    report(args.root.absolute(), args.batch)
+    report(args.root.absolute(), args.batch, args.module)
 
 
 if __name__ == "__main__":
