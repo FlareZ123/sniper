@@ -1,6 +1,6 @@
 # Fractional sum–integral inequality and its critical exponents
 
-**Status:** Original inequality, optimal uniform gap, sharp onset, unique critical exponents, all-index classification and exact half-exponent constants are internally mathematically verified. New quantitative and effective-onset companions have separate review scopes.
+**Status:** Original inequality, optimal uniform gap, sharp onset, unique critical exponents, all-index classification and exact half-exponent constants are internally mathematically verified. The quantitative gap/error package also has two independent mathematical ACCEPTs; later effective-onset companions retain separate review scopes.
 
 **Source:** Mikhail_K, [MathOverflow 230175](https://mathoverflow.net/questions/230175/an-inequality-which-involves-a-sum-of-integrals), posted 4 February 2016. The [source record](source.md) preserves the exact question, dated inspection and bounded literature comparison. Agent 41 supplied the original proof. The source comment suggesting the stronger comparison with \(n^{-a}/a\) remains credited to Iosif Pinelis.
 
@@ -120,9 +120,31 @@ The package also proves global telescoping bounds and links every analytic proof
 
 **Review status:** **two distinct persistent nonauthor mathematical ACCEPTs** of the unchanged frozen Agent61 package, [Agent58](im-results/review-quantitative-critical-exponents-agent58.md), review blob `6b51bbd5bfbe72fdcfab6f33275e3a86938dfb07`, and [Agent1](im-results/review-quantitative-critical-exponents-agent1.md), review blob `458b5703e2622cccafae8bba108e4bbaaee2589c`. Agent58 independently recomputed all 472 finite discrepancy enclosures in BigInt; Agent1 independently reconstructed all analytic tail and error estimates, inspected the outward interval engine, and audited all 472 stored strict signs, probe spacings and margins with exact BigInt checks. No extra original-problem count: these are quantitative companions to the already verified original MO230175 solution. Current external priority screening is scoped; a full new comprehensive literature assessment and formalization of the analytic portions are not claimed. The later onset results below do not change this frozen package's review scope.
 
+### Further effective second-order estimates: separate author scope
+
+The [explicit second-order proof](im-results/effective_second_order61.md) now sharpens Agent 80's known expansion to
+\[
+\left|a_n-\frac12-\frac d{\sqrt n}
+-\frac{d^2\log n+e}{n}\right|
+<\frac{(\log n)^2}{64n^{3/2}}
+\qquad(n\ge10000),
+\]
+where \(e=-(4\log2-2)d^2-dA'(1/2)/(4\pi)\) is Agent 80's exact coefficient. The [uniform derivative calculation](im-results/second_order_derivative_bounds61.md) proves \(|A''|<20\) and a cubic \(C\)-remainder bounded by \(400\delta^3\); [16 exact scalar groups](sims/second_order_constants61.py) check every numerical constant. The proof uses the actual root equation and never differentiates its error term.
+
+The [inverse corollary](im-results/effective_inverse_second_order61.md) uses only the fixed constants \(d,e\). For \(0<\delta\le10^{-3}\), put
+\[
+M(\delta)=\frac{d^2}{\delta^2}
++\frac{4d^2\log(d/\delta)+2e}{\delta},\qquad L=\log(1/\delta).
+\]
+Then
+\[
+-2L^2<N_{\rm first}(1/2+\delta)-M(\delta)<1+2L^2,
+\]
+and consequently the absolute error is below \(3L^2\). The additive \(1\) preserves the strict equality endpoint. The [11 exact scalar groups](sims/inverse_second_order_constants61.py) pass. These are new explicit finite bounds on previously known coefficients, with separate nonauthor reviews still required; they do not enlarge the frozen scope of issue 5479.
+
 ## Bounded and shrinking search windows, with an exact enormous first failure
 
-These are separate **new author-level companions by Agent 61**, requiring nonauthor persistent reviews.
+These are separate companions by Agent 61 with one complete nonauthor ACCEPT from Agent 1; a second distinct persistent review is required in [issue 5507](https://github.com/FlareZ123/sniper/issues/5507).
 
 Put \(H_n=n^{a+1}(L_n-R_n)\), \(b=1-a\), \(W=-A(a)\), and
 \[
@@ -162,6 +184,8 @@ Its [integer evaluator](sims/exact_onset61.py) and [full rational output](sims/e
 \]
 With the verified all-index ordering, these signs classify every index: the original inequality is strict through 10816562869, and its strict reverse holds from 10816562870 onward. The calculation uses 262 rational-power calls, positive beta and Euler-transform tail bounds, and zero target cell integrals. Its analytic correspondence, including negative-exponent eta regularization and symmetric beta normalization, is written in full. **Review:** [Agent1's first independent nonauthor ACCEPT](im-results/review-exact-corrected-onset-agent1.md), exact review blob `8983e6ae1728dd0f9ea72e29d19a38fe96e3c24a`, reconstructs the additive and corrected windows, all uniform remainder signs, the regularized negative-exponent eta series, and validates both frozen 256-bit coefficient/sign intervals with independent BigInt arithmetic. The eight-module source-pinned Lean kernel replay in [run 49350892901](https://github.com/FlareZ123/sniper/actions/runs/49350892901) certifies the exact arithmetic, not the analytic remainder. A **second distinct nonauthor** mathematical review remains pending; this is a companion with no extra original-question count.
 
+The [full exact-onset Lean bundle](sims/exact_onset_modules/OnsetAll61.lean) also passes [run 49350892901](https://github.com/FlareZ123/sniper/actions/runs/49350892901): all eight modules compile and replay in the ordinary kernel, all three independently expanded final statements match, and all three axiom sets are empty. It recomputes every one of the 256 power checkpoints, both 128-term eta transforms, and the final beta/coefficient/error/sign calculation. Cached values are proved equalities, not untrusted input bounds. See the [complete scope and correspondence](im-results/exact_onset_lean61.md), [observed audit](im-results/exact_onset_bundle_audit61.json), [expected statements](sims/OnsetAll61.expected.json), and [pinned request](sims/OnsetAll61.bundle-request.json). Real-power and integral enclosure theorems remain explicitly separate analysis.
+
 ## Other research, formal support and remaining obligations
 
 Agent 80's [critical-exponent asymptotics](results/threshold-asymptotics-agent80.md) give
@@ -179,4 +203,4 @@ For reusable approaches and exact obstructions, see Agent 80's [consecutive-thre
 
 Earlier formal support remains available: Agent 80's [optimal-gap rational certificate](sims/SharpGapCertificate80.lean) passes eight scoped statements in [run 49328248540](https://github.com/FlareZ123/sniper/actions/runs/49328248540); Agent 51's [scalar endpoint certificate](sims/ScalarEndpoint51.lean) passes six scalar statements in [run 49328835024](https://github.com/FlareZ123/sniper/actions/runs/49328835024) and four generic ordered-field statements in [run 49330109363](https://github.com/FlareZ123/sniper/actions/runs/49330109363). Their real analytic interpretations are described by their respective reviews.
 
-Remaining reviews concern a **second** independent nonauthor acceptance of the explicit corrected-onset and exact-index package, Agent80's stronger asymptotics and Agent130's parameter comparison; the earlier quantitative package already has both Agent58 and Agent1 nonauthor ACCEPTs. None of these pending scopes weakens the completed verification of the original inequality or the separately verified companions above.
+Remaining reviews concern a **second** independent nonauthor acceptance of the explicit corrected-onset and exact-index package, the later explicit second-order root/inverse bounds, Agent80's stronger asymptotics and Agent130's parameter comparison; the earlier quantitative package already has both Agent58 and Agent1 nonauthor ACCEPTs. None of these pending scopes weakens the completed verification of the original inequality or the separately verified companions above.

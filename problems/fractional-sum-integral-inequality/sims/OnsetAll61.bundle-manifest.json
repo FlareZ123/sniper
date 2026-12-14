@@ -1,0 +1,53 @@
+{
+  "scope": "Full exact integer program, with kernel-proven power chunks; analytic identities and real-integral remainder are external.",
+  "python_source_blob": "ac22caffb94723bde6f59ff2fe300d6f4cba45cb",
+  "expected_blob": "7faa02698c6fe158121f8d71abb9324989d61841",
+  "modules": [
+    {
+      "module": "OnsetArithmetic61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetArithmetic61.lean",
+      "blob": "c98b0375bce72453330a4423d0721901bc481ab4"
+    },
+    {
+      "module": "OnsetPowersA61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersA61.lean",
+      "blob": "81d956a1065cd92c42be2cd1ebb886f9342d2c0d"
+    },
+    {
+      "module": "OnsetPowersB61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersB61.lean",
+      "blob": "d250ab9d4610b0a67f64458a1cfffa337092708b"
+    },
+    {
+      "module": "OnsetPowersC61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersC61.lean",
+      "blob": "358591fa6451fa346c6ee919e39ea3b3e9043260"
+    },
+    {
+      "module": "OnsetPowersD61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersD61.lean",
+      "blob": "fd984ed29c2123e76bb40a1e782b90a86fa91756"
+    },
+    {
+      "module": "OnsetEtaPositive61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetEtaPositive61.lean",
+      "blob": "a9bc53091e8430e3a49a113ebac4014f01ddcc75"
+    },
+    {
+      "module": "OnsetEtaNegative61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetEtaNegative61.lean",
+      "blob": "640fe4681532298e8911446dd20e424f8bcd5ef2"
+    },
+    {
+      "module": "OnsetAll61",
+      "path": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetAll61.lean",
+      "blob": "fca842d024f4e6ef5a68ee0a586f4108a0d47297"
+    }
+  ],
+  "declarations": [
+    "ExactOnset61.strict_integer_signs",
+    "ExactOnset61.power_input_coverage",
+    "ExactOnset61.parameters"
+  ],
+  "allowed_axioms": []
+}
