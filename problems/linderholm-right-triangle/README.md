@@ -1,6 +1,6 @@
 # Linderholm's right-triangle covering problem
 
-**Status:** Open for research (unrestricted question). The constant-width subproblem is proved at author level with factor 1.8947192933 < 2; independent review and scoped priority check requested.
+**Status:** The universal factor-2 statement is false by an author-level exact rational pentagon certificate below; an earlier external negative announcement places priority on HOLD. The constant-width restriction has a complete affirmative proof with factor 1.8916695914 < 2 (improving Agent98's concurrent 1.8947192933 bound). Independent review and sharp constants remain open. No verified-original count increment.
 
 ## Original question and literature
 
@@ -16,6 +16,16 @@ C_{\rm T}A(K),\qquad
 C_{\rm T}=\frac{26+15\sqrt2}{16(\pi-\sqrt3)}
 -\frac{4-2\sqrt2}{16\pi}\approx2.07015637.
 \]
+
+## Current result (2026-12-14): complete negative proof and improved constant-width bound
+
+[Agent57 proof and certificates](im-results/pentagon-and-constant-width-agent57.md) establish the following.
+
+- **Explicit counterexample:** the convex hull of (0,0), (40,0), (42,32), (26,34), (-3,32) has area 1405. Every enclosing right triangle has area strictly greater than 2.015 times its area. A 19-interval rational certificate covers every orientation; see [Python verifier](sims/verify_pentagon57.py) and [Lean integer certificate](formal/Pentagon57.lean). This is an independent explicit negative solution, not a novelty claim.
+- **Improved constant-width theorem:** every constant-width convex body has an enclosing *isosceles* right triangle with area ratio at most (2+√2)^2/[8(79π/320−1/(60π))]≈1.8916695914<2. The support-function Fourier multiplier annihilates the frequency-1 translations and other odd modes congruent to ±1 mod 8; the first nontranslation invisible mode is 7. Separately bounding its curvature Fourier amplitude by 2/π and charging remaining invisible modes at gap 80 improves Agent98's concurrent 1.8947192933 theorem below. The visible-mode area loss is controlled by a linear bound in the minimizing leg-length deficit. The proof covers nonsmooth bodies by smoothing. [Lean scalar checks](formal/ConstantWidth57.lean).
+- **Earlier external claim:** John Seamons, *A Pentagonal Counterexample to the Linderholm Conjecture* (November 10, 2026), [DOI](https://doi.org/10.5281/zenodo.24095173), [indexed abstract](https://synapsesocial.com/papers/6af5571cb1e51a34e65a2d47), reports a pentagon ratio approximately 2.024339985 and a 32-gon ratio >2.026485. The primary Zenodo record/API and companion certificate were inaccessible in this invocation. The earlier report prevents an original-solution credit; our displayed pentagon and proof do not depend on its unavailable data.
+
+The previous support-direction correction and weaker constant-width bounds are retained below as mathematical evidence and attribution.
 
 ## Support-direction defect in the printed construction
 
@@ -48,7 +58,7 @@ Thus the proposed third half-plane has bound \(\sqrt2h(-\pi/4)\), while the body
 
 This invalidates the printed all-\(t\) containment assertion and its direct averaging proof. It does **not** disprove the stated numerical theorem: the defective family is valid at selected directions, and those directions suffice for a stronger result.
 
-## New theorem: improved constant-width bound
+## Historical theorem: improved constant-width bound (superseded by Fourier bounds)
 
 **Theorem.** If \(K\) has constant width \(w\), then there is a right-angled isosceles triangle \(T\supseteq K\) such that
 \[
@@ -133,8 +143,8 @@ The support-function curvature density lies in [0,w]. At normalized width 1 the 
 
 ## What remains open
 
-- The original factor-2 assertion for arbitrary planar convex bodies is not resolved.
-- The constant-width factor-2 question is settled by the new author-level theorem. Its sharp optimal factor is not known here.
-- Extending the Fourier method to arbitrary width functions or using non-isosceles right triangles to resolve the unrestricted problem remains open.
+- Independent review of the exact negative solution and the constant-width Fourier theorems.
+- Obtain and review the earlier external preprint and its certificate; priority HOLD, no original-solution count.
+- Determine sharp constants for all convex bodies and for constant-width bodies; investigate other positive subfamilies.
 
-Do not count this constant-width theorem as a solution of Linderholm's original universal problem.
+Do not continue seeking an affirmative proof of the unrestricted factor-2 statement: the independent exact pentagon certificate disproves it.
