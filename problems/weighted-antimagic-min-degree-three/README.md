@@ -83,6 +83,24 @@ The selected internal-edge subgraph is a pseudoforest: each low vertex has one o
 
 This proves that the δ≥3 terminal forest can always be augmented with two *chosen* control incidences per leaf while retaining a highly restricted overlap pattern. Important caveat: the union of these edges need not have degree exactly two at every leaf. An internal edge chosen by one low vertex is still incident with its other endpoint in Y, which may itself have chosen a different internal control; that creates an additional, unpaired contribution at the other endpoint. A shared internal edge couples two paths. Thus the original identity (D(y)=d_C(y)-2d_T(y)=0) from the source no longer holds automatically. Moreover, a shared internal edge is one physical edge but serves as a control incidence in two leaf paths, so the source's two independent control-label permutations (each of size |Y|) cannot be used verbatim. The Hall-difference step must be replaced by a labeling argument for this constrained incidence system. It does **not** yet prove that the controls can be labeled with the required opposite residues. The all-vertex auxiliary multigraph (J^*\) and the joint residue-realization problem described above remain the next step.
 
+### Residue-balancing control count at δ≥3
+
+The previous internal-control construction can be simplified at the level of residue equations: **do not reserve any internal (Y)-edge as a control.** Leave all such edges in (H).
+
+For each (y\in S) (cut degree two), its terminal edge uses one crossing edge, so exactly one other crossing edge remains; reserve that as its single balancing control. For each (y\in R) (cut degree at least three), reserve any two nonterminal crossing edges as controls. These controls are all distinct, since every crossing edge has exactly one endpoint in (Y). Their number is
+\[
+|C|=|S|+2|R|=|Y|+|R|=t+r.
+\]
+Together with the (t) terminal edges, the number of reserved edges is (2t+r). But
+\[
+|E(F)|=\sum_{y\in Y}d_F(y)\ge2|S|+3|R|=2t+r,
+\]
+so the graph has at least as many distinct edges as reserved label positions. This is a tight count that was absent from the source's δ≥7 argument.
+
+At the level of \\(\mathbb Z/3\\mathbb Z\\), once the labels on terminal edges and (H)-edges are fixed, each low leaf has one control label whose residue can cancel its entire current residue. Each high leaf has two control labels; sums of two nonzero residues realize all three residues (1+2=0, 1+1=2, 2+2=1), so its two controls can cancel its current residue while remaining nonzero individually. Thus the mixed internal edges do not create a residue-cancellation obstruction: they are simply part of the current (H)-contribution at the leaf.
+
+What remains difficult is the **global permutation constraint**: the available labels have fixed counts in the three residue classes, so the per-leaf balancing residues cannot be chosen independently without proving that the multiset of required residues matches the labels left for (C). In addition, the high-leaf control pairs no longer necessarily have opposite residues, so the source's ordinary signed-multigraph lemma on (J) must be replaced or supplemented by a residue-realization argument that keeps all center sums nonzero. The count (2t+r\le m) is necessary capacity evidence, not a complete labeling theorem.
+
 ### Auxiliary-graph reformulation for the mixed controls
 
 For any leaf (y\in Y), choose two distinct nonterminal edges (ya,yb). Their endpoints (a,b) are distinct because (G) is simple. Replace the two-edge path (a-y-b) by an edge (ab) in an auxiliary loopless multigraph (J^*\) on **all of (V(G))** (not just (X)). Assign residues (+1) and (-1) to the two control edges. Their contributions cancel at the middle vertex (y), while the two endpoint contributions are exactly a signing of the edge (ab) in (J^*). Thus the signed-incidence bookkeeping of the source survives formally even when one control edge is internal to (Y).
