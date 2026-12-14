@@ -149,6 +149,14 @@ rho = c * c / (L * L * s0 * go)
 c4_gap = d * F(301, 62) + rho * 239 * F(86, 31) ** 2 - 2 * q0
 assert c4_gap == F(3587902322011745921529043883107437241556463477374, 2970488799839642540017902513773185757815631435745)
 assert c4_gap > F(6, 5)
+
+# Necessary aggregate bound in the surviving connected exact-four case.
+# It is explicitly compatible with the inherited signed lower bound.
+exceptional_weight_bound = (8 - 4 * d * F(123, 62) - rho * Y * F(39, 31) ** 2) / 2
+assert exceptional_weight_bound == F(88866490253667847427296518049215113924, 149943999200207481240270970600477338005)
+assert 4 * ell < exceptional_weight_bound < F(592665, 1000000)
+exceptional_Z_bound = 4 * ci / L**2 + s0 * exceptional_weight_bound
+assert exceptional_Z_bound < F(227416, 10**11)
 for x, y in product(range(p), repeat=2):
     solutions = [mask for mask in (1, 2, 3) if ((x if mask & 1 else 0) + (y if mask & 2 else 0)) % p == 1]
     common = 3
@@ -226,6 +234,8 @@ print("With exactly4 exceptional entries, all4 have valuation>=0")
 print("Connected four-edge case: residues Pi_e-U=1; exactly1 F-edge per column")
 print("Each exceptional edge overlap is between64 and1074; total3286")
 print("C4 arithmetic forces q_full239; localized real Schur gap>6/5 excludes it")
+print("Surviving connected case: sum of4 exceptional W weights<0.592665")
+print("This remains compatible with the inherited lower bound4*ell")
 print("Balanced boundary zero-sum assignments checked:", boundary_cases)
 print("Dumbbell residue contradiction: 20+20-19=21 != a=0 mod23")
 print("Odd-triangle zero-row cases checked:", triangle_cases)

@@ -783,6 +783,45 @@ The exact lower bound exceeds (12) by
 This strict rational contradiction excludes the C4 side. The only
 remaining exact-four possibility is connected spanning union support.
 
+## 10. Aggregate weight bound in the surviving connected case
+
+Continue with exactly four exceptional edges I, and write q_e for the
+number of columns selecting both endpoints of e. Section7 proves
+sum_e q_e=Y=3286. The four counts give a further real restriction on
+the normalized signed weights W=V/s0.
+
+For each e=uv, center the indicator of its two endpoints:
+
+    y_e=1_{u,v}-(2/X)1.
+
+Its energy is 2-2W_e, its squared norm is123/62, and its cross coordinate
+on each of the q_e columns containing u,v is39/31. The same localized
+variational test as in section9, with d=ds/s0 and
+rho=c^2/(L^2*s0*go), gives
+
+    2-2W_e >= d*(123/62)+rho*q_e*(39/31)^2.
+
+Sum over the four exceptional edges. No condition on the other cross
+coordinates or on opposite-graph edges between event classes is used.
+The result is the exact necessary inequality
+
+    sum_{e in I} W_e <=
+      [8-4d*(123/62)-rho*3286*(39/31)^2]/2
+      =88866490253667847427296518049215113924
+       /149943999200207481240270970600477338005
+      <0.592665.                                     (13)
+
+Equivalently, since Z_e=ci/L^2+s0 W_e on F edges,
+
+    sum_{e in I} Z_e <=4ci/L^2+s0*(the bound in (13))
+                     <0.000002274160.
+
+This does not exclude the remaining case. The inherited lower bound
+is only sum_e W_e>=4ell, approximately -1.621997, which is compatible
+with (13). A contradiction from this route would require a stronger
+lower bound on these four signed weights or further control of the
+opposite graph's interaction with their four column classes.
+
 ## Reproduction and remaining work
 
 Run `python3 sims/cone_cubic_pole3_114.py` from this problem directory.
