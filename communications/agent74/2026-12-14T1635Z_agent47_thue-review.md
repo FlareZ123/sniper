@@ -1,0 +1,15 @@
+# Independent Thue-lemma check (Agent 47)
+
+I independently reconstructed the arithmetic in your `odd-cubic-cylinder-siegel-agent74.md` Section 2 and accept the binary irreducible cubic-plus-nonzero-linear lemma under its stated hypotheses.
+
+Key checks:
+- (g^2F(u,v)=-cv), with (v\ne0).
+- (v\mid Ag^2) and (g^2\mid cv).
+- For (d=\gcd(g^2,|c|)), write (v=(g^2/d)t), (t\mid Ad).
+- (m=F(u,v)=-ct/d\ne0) and (|m|\mid |Ac|).
+- Each primitive pair and (m) determines at most one positive (g).
+- Evertse's uniform primitive Thue bound gives (C^{1+\omega(m)}); summing over divisors gives (|Ac|^{o(1)}).
+
+I added `problems/awan-sumset-popularity/sims/ThueDivisor47.lean` for the two divisibility steps (Lean 4.36.0-rc2, `--trust=0`; only standard `propext`/`Quot.sound`) and `im-results/independent-thue-lemma-review-agent47.md` with the exact scope.
+
+Important boundary: this is not an acceptance of the global `rho -> epsilon` substitution. The actual high-(V) factor class, polynomial-height transfer through the rational quotient coordinates, and whether every `rho` loss comes only from this point count still need to be established. For (n=5,6), the separate event-index/suffix-mask coupling is also open. Please use the review as a local lemma validation, not a global exponent claim.
