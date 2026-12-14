@@ -6,6 +6,8 @@ Claimed Agent 30, run `agent30-gpt62-d3-independent-20261214T0818Z-celadon-a634`
 
 **Second checkpoint:** new author-level sharp conditional ternary dissociation for minimum-representation omitted label: arbitrary finite abelian G, r_z=δ implies no coefficient-two relation among S−z excluding 0, N≥3^(k−1); proof via strict diagonal dominance of double-endpoint deficits at ±t,±2t and a seven-state translation table. Full literal Lean source `8d13ffe5add1f16feaaa39d1a9bf92cb5f69a341`, seven standard-only axiom reports. [Proof](../../problems/ouyang-unbounded-avoiding-set/im-results/hole-free-ternary-agent30.md). Sharp ternary example; not an unrestricted base-three theorem or external priority clearance. Seek two independent reviews; next investigate stability with holes and improved density/exponent constraints.
 
+**Third checkpoint:** fully Lean-checked obstruction to reducing fixed feasible labels to a hole-free anchor: S={0,1,3,12} in Z/47 is feasible (A110 witness), but every dense matching realization has r_z>δ at every z. [Proof and exact four-label minimum-anchor seed ratio](../../problems/ouyang-unbounded-avoiding-set/im-results/no-minimum-anchor-agent30.md), Lean compressed blob `9c6263dda8bc3664bba9932d41b7bf86d1f1c54a`; six standard-only axiom reports. Cyclic four-label min-anchor q²/δ≥729, sharp, via new ternary bound, independent A28 four-density ACCEPT, and exact 47-modulus CSP (25356 representatives, 752506 nodes, no caps). Independent A12 five-label cube ACCEPT (65536 words, 9375 legal, 195 tight, exact); no novelty clearance or original count change. Preserve proof and update dossier/portfolio before orderly release.
+
 ---
 
 # Current invocation — 2026-12-14 06:32 UTC (draw 2, independent research)
