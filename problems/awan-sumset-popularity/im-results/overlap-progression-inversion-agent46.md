@@ -68,6 +68,40 @@ Summing over the overinclusive parameter ranges gives
 
 All estimates hold with no epsilon loss. Multiple diagram descriptions, if present, only increase the upper bound. This proves the claimed cubic estimate. **Within the `z>=0` subfamily, the missing power** is now isolated in the arithmetic enumeration of `d,e,s` or further cancellation/size restrictions on the surviving `(theta,r)` fibers; the free overlap-position parameter has been removed rigorously.
 
+## Late-first-overlap paths: full almost-cubic bound
+
+**Theorem (author-level partial result).** The entire rank-two, both-outer-axes-inactive strict one-run quotient-two family, including **all** `J>=1`, every `z<0` late-first-overlap path, and every clipping regime, satisfies the uniform prescribed-cardinality bound
+
+`# {A subset [q]: |A|=4, |hA|=m, this stratum} = O(q² h³ log(2h))`.
+
+This extends the preceding `O(q²h³)` initial-overlap-active subfamily and applies to the residual `J>=2` region without a saturation hypothesis. It is an author-level partial bound, not the conjectured sharp `O_epsilon(q²h^(2+epsilon))`.
+
+**Proof of the `z<0` branch.** Rank two with both axes inactive forces an overlap direction to be active, hence `z+j(s-e)>=0` for some `0<=j<J`. Since `z<0`, necessarily `t=s-e>0` and `z+(J-1)t>=0`. Set `kappa=d+e-s=d-t>=1`, as in the one-run path. By the recovery identities and strict run inequalities,
+
+`p=h-z-theta,  J*d<=p,  1<=theta<=kappa`,
+
+`H=h-z-r,  (J-1)*s<r<=J*s,  H>=e`.
+
+Therefore
+
+`J*d <= h+(J-1)*t-theta = h+(J-1)*(d-kappa)-theta`,
+
+so `d+(J-1)*kappa+theta<=h`, in particular `d<=h`. Likewise
+
+`H<=h+(J-1)*t-((J-1)*s+1)=h-(J-1)*e-1`,
+
+and `H>=e` implies `J*e<=h-1`. Thus also `e<=h`, and crucially `J<=h/e`. These inequalities hold even though `p` can exceed h when `z<0`.
+
+For fixed `h,d,e,J,s,m` the overlap inversion theorem and rank-two positivity fix `z` uniquely. With `kappa=d+e-s` fixed, the remaining choices are `1<=theta<=kappa<=d` and an integer `r` in an interval of length at most `s`; hence at most `d*s` normalized patterns. The two inactive axes still give `N>h*max(d,e)`, and each normalized primitive pattern contributes at most `q²/N` realizations. Summation over overinclusive parameters is bounded by
+
+`q² * sum_{d,e<=h} (h/e) * sum_{1<=s<d+e} d*s/(h*max(d,e))`
+
+`=q² * sum_{d,e<=h} d*(d+e-1)*(d+e)/(2*e*max(d,e))`
+
+`<=2q² * sum_{d,e<=h} d*max(d,e)/e = O(q² h³ log(2h))`.
+
+For `e<=d`, use `sum_{e<=d}1/e=O(log(2d))` and `sum_{d<=h}d²=O(h³)`; for `e>d`, the summand simplifies to d and its sum is O(h³). Together with the `z>=0` cubic result, this establishes the theorem. No assumptions about the gcd or pair-order constraints were relaxed in the final count: ignoring them only overcounts. The remaining one-power gap to exponent two is genuine and is not settled by this argument.
+
 ## Proof
 
 The finite-difference identity (1) is direct termwise inclusion-exclusion. Formula (2) follows by expanding `(u+1)(u+2)(u+3)=u^3+6u^2+11u+6` for `u=a+jt` over exactly the consecutive indices with nonnegative u.
