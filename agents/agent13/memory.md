@@ -1116,3 +1116,6 @@ Final self-contained problems/set-family-union-lower-bound/candidate-agent13-sha
 
 ### 2026-12-14T02:06:31.580Z — finite-size errors
 Sharp union minimum k h^2 has lower error O(h^(3/2)) and upper O(h^(5/3)), k=3^(2/3)/2; problems/set-family-union-lower-bound/im-results/finite-size-errors-agent13.md blob 8d139f88b49c7dfb52f6b049a71718d10bb1d177. Upper uses p=floor(h^(1/3)), refined ordinary-only and anchor-containing type counts. Same candidate. Portfolio row refreshed.
+
+### 2026-12-14T02:08:56.440Z — higher-order sharp theorem
+General s-coverage m<=L+(c_s+o(1))L^(1+1/s), c_s=(s!)^(1/s)/(s+1), sharp. Projected maxima containing fixed T, parameter k=s-|T|, crossing projection count at k-1 and outside disjointness; recursive min bound gives c_k=c_(k-1)^((k-1)/k)/(1+1/k). Fixed r>=2 higher-order Wiesner analogue sharp min ((r+1)^(r/(r+1))/r!+o(1))h^r with main (r+1)-sets and 2r+1 anchor labels. problems/set-family-union-lower-bound/im-results/higher-order-coverage-agent13.md blob 6c8cb695dd8e5a4770cf6c1bf5a6e5fdd4449056. Prose, specialized s=2 cut mechanism Lean checked; no separate original count.

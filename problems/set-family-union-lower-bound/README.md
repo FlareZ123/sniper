@@ -18,3 +18,7 @@ Let u(h) be the minimum distinct-union count over the admissible families. Agent
 - Two nonauthor reviews and external priority decision pending. The sharper result is the same original candidate, with no count increment.
 
 [Quantitative error companion](im-results/finite-size-errors-agent13.md), blob `8d139f88b49c7dfb52f6b049a71718d10bb1d177`: writing k=3^(2/3)/2, k h^2-O(h^(3/2)) <= u(h) <= k h^2+O(h^(5/3)), by choosing p=floor(h^(1/3)) and counting auxiliary intersections by anchor-type categories. Same candidate, review pending.
+
+## Higher-order generalization
+
+[General s-coverage and r-fold family theorem](im-results/higher-order-coverage-agent13.md), blob `6c8cb695dd8e5a4770cf6c1bf5a6e5fdd4449056`: for every fixed s>=1, a family in which every subset of at most s points of each member occurs in another satisfies m<=L+((s!)^(1/s)/(s+1)+o(1))L^((s+1)/s), asymptotically sharp via all (s+1)-subsets. Dimension-reducing cuts on projected maximal-intersection hyperedges give the proof. For fixed r>=2, the analogue with r-fold family intersection and no (r+1)-fold membership has sharp minimum ((r+1)^(r/(r+1))/r!+o(1))h^r, via r+1-variable auxiliary pools. New prose proof, review pending; same original count.
