@@ -171,6 +171,14 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
     if not comm.is_dir() or comm.is_symlink():
         return ["communications/ must be a real directory"], [], 0, 0
 
+    # An identity at repository root is not a canonical lease or mailbox.
+    for entry in children(root):
+        if MAILBOX_NAME.fullmatch(entry.name):
+            errors.append(
+                f"{entry.name}: misplaced top-level identity or role state; "
+                f"canonical location is agents/{entry.name}/"
+            )
+
     agents_path = root / "agents"
     if agents_path.exists() or agents_path.is_symlink():
         if agents_path.is_symlink() or not agents_path.is_dir():

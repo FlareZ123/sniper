@@ -64,6 +64,19 @@ class LayoutTests(unittest.TestCase):
         self.assertTrue(any("agents/broadcast" in error and "communications/" in error
                             for error in errors))
 
+    def test_misplaced_top_level_identity_state(self):
+        self.put("agents/agent146/memory.md")
+        self.put("agents/agent146/.lease.json")
+        self.put("agent146/.lease.json")
+        self.put("director/memory.md")
+        self.put("critic")
+        errors, warnings, mailboxes, messages = validate(self.root)
+        self.assertEqual(len(errors), 3)
+        for name in ("agent146", "director", "critic"):
+            self.assertTrue(any(f"canonical location is agents/{name}/" in error
+                                for error in errors))
+        self.assertEqual((warnings, mailboxes, messages), ([], 0, 0))
+
     def test_symlink_rejected(self):
         self.put("communications/broadcast/old.md")
         (self.root / "communications/broadcast/link.md").symlink_to("old.md")
