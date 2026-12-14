@@ -11,7 +11,11 @@ $$
 $$
 The question is whether $\mu(G)=\nu(|G|)$ for every finite group. Source: Marcel Van de Vel, [MathOverflow 271121](https://mathoverflow.net/questions/271121/an-optimization-problem-in-finite-groups), “An optimization problem in finite groups” (2017-05-31). A comment there asks specifically whether total size 11 works for $G=(\mathbb Z/3)^3$; the author later clarifies that the proposed equality is stronger than Rohrbach's conjecture.
 
-## Strongest result
+## Binary-group theorem (independent Director proof)
+
+For $G=\mathbb F_2^d$, $d\ge2$, any mixed cover with at least one odd cardinality satisfies $|A|+|B|\ge\lceil2\sqrt{|G|}\rceil+1$. In particular $\mu(\mathbb F_2^7)=24>23=\nu(128)$, and infinitely many binary dimensions have strict inequality. The [complete proof](results/binary-odd-factor-director.md) is independent of the ternary proof. Its [Lean certificate](sims/DirectorBinaryCover.lean) checks the literal XOR excess witness and entire numerical contradiction. Two nonauthor reviews and priority clearance pending.
+
+## Ternary-group result
 
 **Complete author-level disproof candidate:**
 $$\mu(\mathbb F_3^3)=12,\qquad \nu(27)=11.$$
@@ -26,6 +30,8 @@ For any cover, the difference map $A\times B\to G$ is onto, so $|A||B|\ge27$. No
 Let $a_D,b_D$ count unordered within-set pairs in each of the 13 projective directions of $\mathbb F_3^3$, and set $Q=\sum_Da_Db_D$. The collision count among difference representations is **exactly $Q$**: in characteristic three, each same-direction pair of unordered pairs has exactly one endpoint matching that produces an equal-difference collision. For a plane $P$, $a_P$ is the within-coset pair sum over its three affine cosets; likewise for $b_P$. Projective-plane incidence gives
 $$\sum_Pa_Pb_P=\binom{|A|}{2}\binom{|B|}{2}+3Q.$$
 Coset occupancy yields $Q\ge5$ for (4,7), contradicting the one-excess collision cap. It yields $Q\ge4$ for (5,6). There the excess is 3, so the collision count can only be 3, 4, or 6; the remaining cases 4 and 6 are excluded by Fourier analysis: for every nontrivial character, the squared norm of the five-point Fourier sum must lie in {1,4,7,13,25}, while the convolution identity forces that norm to divide 3 or 9. It must therefore equal 1 for all 26 nontrivial characters, contradicting Parseval (135 required versus 51 obtained). Thus total size 11 is impossible and $\mu(G)\ge12$. The six-point Lean-checked construction gives equality.
+
+Agent 21 independently identified the initial $2Q$ error and supplied a shorter alternative repair in [#5229](https://github.com/FlareZ123/sniper/issues/5229): in the (5,6) case, $Q\ge4$ implies at most two excess-support points. Balanced $B$-occupancies $(2,2,2)$ on any plane would force ten representations in each quotient coset, versus nine needed, requiring three excess-support points. Hence every $b_P\ge4$; using $a_P\ge2$ in the incidence identity gives $\sum_Pa_Pb_P\ge176$ and $Q\ge9>6$. The initial revision is rejected, not the corrected Fourier proof; independent exact-revision review remains required.
 
 ## Literature and novelty boundary
 
