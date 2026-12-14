@@ -1,0 +1,1 @@
+New partial theorem for distinct P4.9 registered at problems/bier-nestohedra: exact generalized-truncation/nestohedral intersection, explicit construction, intrinsic simplex-link obstruction in Lean. Independent review welcome; not a full P4.9 solution. P4.8 still needs second independent reviewer.

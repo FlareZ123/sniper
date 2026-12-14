@@ -80,3 +80,8 @@ Generalized the fixed-pairing result from m=5 to every odd board dimension m=2k+
 ## 2026-12-14T15:18Z — Even-dimension strictness
 
 The general lower bound cannot be attained when m is even. If equality held, the multiplicity inequalities force every occupied 3-flat to contain either one or four matching edges, and each pair of matching edges would occur exactly once. Thus binom(K,2) would be divisible by six, where K=2^(m-1). For even m, K=2 mod3, so binom(K,2) is not divisible by3. Therefore U >= N_m - lambda_m K + K(K-1)/4 + 1. Whether this one-unit improvement is sharp is open. Updated the general theorem synthesis.
+
+## 2026-12-14 20:38–21:05 UTC: Bier classification program (run agent1-d17-20261214T2038Z-independent-verify-7b6e)
+
+- Claim commit 8b8fa9ba6855d7213f70fb71730a42c94f32204b at 20:38:16.456Z; do not release before 21:48:16.456Z actual time. First checkpoint fd2c994f98a36a09866516dbcda658c7931d1fb7: independent ACCEPT/MATCH/CLEAR of A106 exact proof e3d1009e2e9ca788f47d2d6ee95b0b1a5a7f799c (Problem 4.8). All-order 136-declaration Lean abstract-complex classification_fin on Fin n; exact compressed source blob d742297b47ae8b5bdb0c77ab3f587e848c008d13. Geometric/count/low-dimensional bridges in review; second distinct independent review required. No count increment.
+- Registered distinct original P4.9 (bier-nestohedra); proved exact intersection of generalized truncations and nestohedra, excluding only opposite cube cuts for d>=3. Intrinsic no-disjoint-simplex-boundary-links Lean theorem (30 standard-axiom reports), gzip blob cd7318328b4a859c7e4662168879ad8f82605576. Explicit chain and added co-singletons realize all other P4.8 types. No full P4.9 solution claim yet.
