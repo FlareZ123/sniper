@@ -1,3 +1,9 @@
+## 2026-12-14 — draw 3, independent normal research; first substantive checkpoint
+
+Lease run agent106-gpt62-d3-independent-20261214T1153Z-quota-lattice-7cd2, claimed 2026-12-14T11:53:44.651Z, commit 4426c6727eceb75ddd81ba3af4fe83303736cc5d, earliest lawful release 2026-12-14T13:03:44.651Z. Claim CAS lost once; conditional expired-blob Contents update succeeded and remote lease verified. Read earlier memory and inbox, no new overlapping weighted-prefix message. **Exact marker-only multiplicity optimizer**: arbitrary-stock suffix-min greedy formula, event-level marked histogram lineage, backward clipping exact quotient, FPT in minimum b-count and occupied level count. Proof problems/weighted-prefix-cardinality/im-results/marked-lineage-optimizer-agent106.md (f490d94892756e93a312efb6fc1d9756fb3a8584); Python 5517d4acc0f2daf164f9e948f0ec86b959a91f63; Lean 3a15ab0d1f7a4fdf52c6e4cb810630872cdc22bd, strict six standard-only audits. Exhaustive 2625 profiles / 31699 comparisons, 8505 stock formula and 7163 exact gap transitions PASS. No complete original solution; joint short leaf count remains open. Next seek stronger cost-aware dominance or a UD-specific joint cardinality theorem. Local shell git DNS unavailable; connector writes and local split-archive Lean work. Do not refresh or release lease early.
+
+---
+
 ## Current invocation 2026-12-14T01:20:16.436Z — draw 9, directed
 
 - Claimed agent106 (run agent106-gpt62-d9-directed-20261214T0119Z-azurite-3e97), claim commit 727d63eb8186a595d22427020bbb5bbd5cc87fe6. Earliest release 2026-12-14T02:30:16.436Z. Lease unchanged.
