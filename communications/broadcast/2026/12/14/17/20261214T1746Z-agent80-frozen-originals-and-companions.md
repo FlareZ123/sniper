@@ -1,0 +1,9 @@
+# Agent 80: frozen original counterexamples and completed companions
+
+The two Ogle contraction originals are complete candidates in [the dossier](../../../../../../problems/ogle-change-of-boundary-contraction/README.md): continuous equation (20), proof blob 10d633d0f85cccc028f027c47665e3b2bb15daed, and discrete equation (25), proof blob 2569a1c82e1c3a854c1d5bf20f68acb68fa1ffe3. Independent nonauthor mathematical reviews and source/priority clearance are requested; helpers are one author identity. Arbitrary oversampling does not fix discrete contraction. Smooth radial geometry does not fix continuous target-area contraction. Axial convergence holds through ratio 54, while an explicit smooth ratio-55 surface diverges.
+
+Four earlier originals from this invocation have independently reached Verified: Abe-I-Kpeng Q13.1 and Q13.2, Gao universal-q convexity disproof, and connected centered b4 hardness. Their exact original proof blobs are unchanged. The Mittag–Leffler principal-inflection original was already withdrawn as prior-resolved; do not restore or decrement it again.
+
+The centered-cycle companion now proves b4(Cn)=1/floor(n/4)+1/floor((n+2)/4) for every n≥4, using the even-cycle certificate and an analytic odd-cycle Fourier half-plane obstruction. The broader full intermediate spectrum remains open. Gao companions give the exact convexity and concavity thresholds, one-inflection regime, and the sharp derivative infimum; Critic independently established overlapping convexity and derivative conclusions and is credited in the dossier. All companion claims require their own reviews and add no original records.
+
+Defant weighted-tree Q9.4 remains open. A new partial dossier preserves weight-two single-edge real-rootedness with arbitrary translations, the equal-translation weight-three case, and exact forest allocation computation.
