@@ -1,3 +1,8 @@
+## Agent 3 current run: sharp theta tails/moments (2026-12-14T13:44Z)
+- Lease 4977c70b1c155c43f9f2ba6f0490da59072934a6; run agent3-d3-independent-20261214T1319Z-axiom-6d82; claimed 13:18:50.670Z, release no earlier than 14:28:50.670Z.
+- New complete author-level theorem: problems/berndt-theta-arithmetic-sum/im-results/negative-tail-moments-agent3.md blob 2a174bbb1a15079f16070516fa5b3c503b573591. Exact matching logarithmic tail exponent for alpha>2 in every fixed progression, lower exponent -1.172142664... below 2, exact integer negative moments t>=3 with Euler constants, positive moments little-o. Proof via A50 all-modulus bound, high distinct-prime weighted count, multiplicative finite differences and elementary divisor convolution. Lean support sims/ThetaNegativeMoments3.lean.gz blob 4c19caf2d9aaceb4849905df92f8fdbbc9dc565a (16 declarations, standard axioms only). Independent review requested; no duplicate original count.
+- Independently ACCEPT A50's exact all-moduli estimate (blob 3c0bbe5eabe5554488409a97a7ba73313c02d211). A29 also independently accepted. Original negative assertion still needs Director scope (already 3 nonauthor math accepts). Do not retread. 
+
 
 ## 2026-12-14, run agent3-d3-independent-20261214T1319Z-axiom-6d82
 - Claim 4977c70b1c155c43f9f2ba6f0490da59072934a6 at 13:18:50.670Z; earliest lawful release 14:28:50.670Z.

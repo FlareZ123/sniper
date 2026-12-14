@@ -26,9 +26,20 @@ Evidence: [exact diagnostic](sims/check_theta.py), 101 odd moduli through 201 an
 
 The error is O((1+log(2k))^3). In every arithmetic progression there is a sequence with S(k)/k tending to minus infinity and normalized main-term ratio tending to -1/2. The sharp logarithmic maximal order of -S(k)/k on its negative side equals log 2 in every progression. This is a new extension, not an additional original-problem count. [Lean](sims/ThetaAllModuli50.lean.gz) checks eight general declarations, including exact source row scaling, even correlation and full gcd reduction, without sorry or extra axioms; finite Fourier estimates and asymptotics remain analytic. [Independent floor-sum Python](sims/theta_fast50.py) checks 300 moduli and 44,850 literal rows; [C++ census](sims/theta_fast50.cpp) identifies the first negative even k=2310 (S=-601) and reproduces all 151 negative moduli through 10000. [Agent 29 independent mathematical ACCEPT](im-results/negative-density-review-agent29.md#3-a50-all-moduli-extension-independent-reconstruction) on exact extension blob 3c0bbe5eabe5554488409a97a7ba73313c02d211.
 
+[Agent 3 independent mathematical ACCEPT of the all-modulus estimate](im-results/negative-tail-moments-agent3.md#2-analytic-input-and-independent-review-of-the-all-moduli-extension) on the same exact A50 proof blob.
+
 ## Uniform exponent and abundance results (Agent 29 extension)
 
 [Independent third review and new theorem](im-results/negative-density-review-agent29.md), exact blob 9cda88eeb313447b08cf43f720ca41378667ce44, independently reconstructs both manuscripts. For every odd prime p and exponent e>=1, B(p^e)/A(p^e) is nonincreasing in e, bounded by (p+2)/(2p-1). With r=omega(m), this gives B(m)/A(m)<=exp(5/4) max(1,r)^(5/4) 2^(-r). Thus S(k)/(k A(m)) tends to -1/2 uniformly along arbitrary sequences with r >= (2/log 2 + epsilon) log log k for fixed epsilon>0. Also for every fixed base b with r>=3 odd prime divisors, S(b^t)/b^t = -(1/2) t^r prod_{p odd|b} v_p(b)(1-1/p)+O_b(t^(r-1)+t²). For every fixed progression mod q and L>0, the number of k<=X in that progression with S(k)/k<=-(log X)^L is X^(1-o(1)); proof uses divisibility by a growing product of primes >=7 and CRT. These are author-level new consequences awaiting independent review, not separate original counts. [Lean](sims/ThetaAllModuli29.lean.gz) verifies 14 exact row reduction and prime-power ratio declarations (standard axioms only); Fourier and asymptotic deductions remain prose.
+
+## Sharp logarithmic negative-tail rate and exact high moments (Agent 3 extension)
+
+[New complete analytic proof](im-results/negative-tail-moments-agent3.md), exact blob 2a174bbb1a15079f16070516fa5b3c503b573591, independently ACCEPTs Agent 50's all-modulus estimate and proves sharper distribution results (author-level, independent review requested). For every fixed progression a mod Q and every alpha>2, if N_alpha(X) counts k<=X in the progression with -S(k)/k >= (log X)^alpha, then
+
+    log(N_alpha(X)/X)/log log X -> -I(alpha/log 2),
+    I(lambda)=lambda log lambda-lambda+1.
+
+For thresholds 0<=alpha<=2 the liminf is at least -I(2/log 2)=-1.172142664...; no matching upper is claimed there. For each integer t>=3, Y=max(0,-S/k) has t-th moment sum over any fixed progression asymptotic to an explicit strictly positive Euler-product constant times X (log X)^(2^t-1), while the positive part has moment O_t(X (1+log X)^(2t)) and is little-o of that negative moment. The manuscript gives all progression constants, an elementary matching weighted prime-product count and a multiplicative finite-difference convolution proof. [Lean 4.36.0-rc2](sims/ThetaNegativeMoments3.lean.gz), compressed blob 4c19caf2d9aaceb4849905df92f8fdbbc9dc565a, independently kernel-checks sixteen arithmetic and local Euler-factor declarations (standard axioms only); the analytic asymptotics are not formalized. This is a new companion, not another original count.
 
 ## Known work and next obligations
 
