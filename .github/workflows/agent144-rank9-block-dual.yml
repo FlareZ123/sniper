@@ -1,0 +1,62 @@
+name: Agent 144 rank-nine block dual search
+
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: Number of exact separation rounds
+        required: false
+        default: "3"
+        type: string
+      limit:
+        description: Solver time limit in seconds per dual search
+        required: false
+        default: "900"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rank-nine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy highspy
+      - name: Compile exact row separators
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        run: |
+          g++ -O3 -std=c++17 conditional_block_agent43.cpp -o conditional
+          g++ -O3 -std=c++17 block_triple_agent43.cpp -o ordinary
+      - name: Run rank-nine conditional-block dual search
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        continue-on-error: true
+        run: |
+          python conditional_block_agent43.py 9 \
+            --separator ./conditional \
+            --ordinary ./ordinary \
+            --rounds "${{ inputs.rounds }}" \
+            --limit "${{ inputs.limit }}" \
+            --direct-dual \
+            --cert rank9_dual_candidate.npz
+      - name: Preserve solver outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent144-rank9-dual-${{ github.run_id }}
+          if-no-files-found: warn
+          path: |
+            problems/bence-muk-matching-lp-q62/sims/rank9_dual_candidate.npz
+            problems/bence-muk-matching-lp-q62/sims/*.json
+            problems/bence-muk-matching-lp-q62/sims/*.log
