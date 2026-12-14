@@ -83,6 +83,13 @@ Different (sigma)-tuples give different original signings because the (a_j)-coor
 
 This isolates a sufficient matching criterion: a configuration with a bounded number (m) of leftovers and total chosen pair-sum length at most (sqrt{d-1}-sqrt m) already has probability (geq 2^{-n/2-m/2}). In particular, exact antipodal pairs with (mleq d-1) give the expected exponent (1/2). The unresolved difficulty is to obtain a comparable multiplicity bound when no such low-total-cost matching exists; the projective-sphere greedy matching in the initial attempt only bounds each (delta_j), not their sum.
 
+**Mean-square strengthening (new, rigorous).** Fix a signing of the (m) unpaired vectors with sum (U), and write (w_j=v_{a_j}+\tau_jv_{b_j}). If (|U|_2^2+sum_j|w_j|_2^2leq\theta(d-1)) for some (0\leq\theta<1), then at least ((1-\theta)2^k) of the pair-sign choices are good. For independent fair signs (sigma_j), cross terms vanish:
+[
+\mathbb E\left\|U+\sum_j\sigma_jw_j\right\|_2^2
+=\|U\|_2^2+\sum_j\|w_j\|_2^2.
+]
+Markov's inequality gives failure probability at most (	heta); injectivity of the pair lift yields original signing probability at least ((1-\theta)2^{-k-m}). In particular, if (m\leq d-2), the singleton second-moment argument gives (|U|_2^2\leq m\leq d-2), and exact antipodal pairs yield a positive dimension-dependent fraction of (2^{-n/2-O_d(1)}). More generally, squared pair costs can be tolerated up to the remaining quadratic slack, even when the sum of pair norms is large.
+
 ## Initial investigation and proof obligations
 
 A natural first attempt is to pair vectors with $|\langle v_i,v_j\rangle|\geq1/2$. For each pair, one of the two relative-sign branches has shorter sum $w=v_i\pm v_j$ with $\|w\|\leq1$. For fixed $d$, projective-sphere packing gives a constant $M_d$ such that a greedy pairing can leave at most $M_d$ unpaired vectors. However, applying a one-signing existence theorem to the compressed short vectors does **not** give a $2^{n/2}$ count: a fixed signing of the compressed list corresponds to only one original short-branch signing, not all $2^{n/2}$ assignments. A counting theorem for the compressed vectors or a way to exploit the long branches is still needed. This route is currently blocked, not a proof.
