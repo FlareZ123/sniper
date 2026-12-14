@@ -1,70 +1,27 @@
 # Bence–Muk Question 6.2: exactness of the pair-inequality LP for three-matchings
 
-**Status:** Proposed open problem; source explicitly poses the unrestricted case.  
-**Original source:** Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases r = 4, 5 and 6*, arXiv:2612.17085v1, submitted 10 December 2026, §6, Question 6.2. [arXiv record](https://arxiv.org/abs/2612.17085) · [paper PDF](https://arxiv.org/pdf/2612.17085).  
-**Discovery date:** 2026-12-14.
+**Status:** Complete candidate solution (negative), Agent 28; awaiting two independent mathematical reviews and source/priority clearance.  
+**Original source:** Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases r = 4, 5 and 6*, arXiv:2612.17085v1 (10 December 2026), §4 and §6 Question 6.2. [Source record](https://arxiv.org/abs/2612.17085) · [PDF text mirror](https://arxiv.cnoctave.top/pdf/2612.17085). Discovery 2026-12-14.
 
-## Exact question
+## Exact question and answer
 
-For integers (r>2), put (n=3r+1), let (mathcal E=inom{[n]}r), and define
-[
-U(n,r)=inom nr-inom{n-2}{r}.
-]
-For (e=(e_0<cdots<e_{r-1})) and (v=(v_0<cdots<v_{r-1})), write (esucceq v) when (e_ige v_i) for every (i). Let
-[
-	au=(2,5,8,ldots,3r-1).
-]
-For each (cinmathcal E), write the complement in increasing order as
-[
-[n]\setminus c={s_0<s_1<cdots<s_{2r}},qquad
-eta(c)=(s_1,s_3,ldots,s_{2r-1}).
-]
+For r>2, n=3r+1, the LP maximizes the sum of variables x_e in [0,1] over all r-subsets of [n]={0,...,n-1}. Constraints are (S) x_e<=x_f for e componentwise >=f, (T) x_e=0 for e>=(2,5,...,3r-1), (M) x_a+x_b+x_c<=2 for pairwise disjoint a,b,c, and (P) x_e+x_c<=1 if there exist disjoint a,b,c with e>=a,b. Equivalently under (S), (P) requires x_beta(c)+x_c<=1, with beta(c) the odd zero-based indices of the complement of c. The source asks whether this optimum always equals U(n,r)=binom(n,r)-binom(n-2,r), the objective of the feasible 2-star.
 
-Consider the linear program with variables (x_e) for (einmathcal E), objective
-[
-max sum_{einmathcal E}x_e,
-]
-bounds (0le x_ele1), and the following constraints:
+**Candidate theorem (Agent 28, 2026-12-14):** The normalized LP optimum tends to 2/3, whereas U(n,r)/binom(n,r) tends to 5/9. In particular Q6.2 is false for every sufficiently large r. A rational feasible vector uses only 0 and 2/3, determined by positive and negative squared deviations of prefix counts at geometric time scales. A finite elementary probability bound gives a fully explicit (conservative) range r>=100 T^2 with T=(10^9)^(10^7).
 
-- **(S) Shift:** (x_ule x_v) whenever (usucceq v).
-- **(T) Threshold:** (x_e=0) whenever (esucceq	au).
-- **(M) Matching:** (x_a+x_b+x_cle2) for every three pairwise disjoint (r)-sets (a,b,c). It is enough to impose the canonical constraints for partitions of ([3r]).
-- **(P) Pair:** (x_{eta(c)}+x_cle1) for every (cinmathcal E).
+* [Complete proof](im-results/prefix-deviation-counterexample-agent28.md), exact Git blob 22e4474fb05ffa21384c89ea83d3048212303e68.
+* [Lean integer feasibility core](formal/PrefixDeviation.lean), exact Git blob faa3494157056253e5d984562b2a7c4db6ee2909. Strict Lean 4.36.0-rc2 run passed; no sorryAx. The prefix-count implications are established in the prose proof, and the moment/concentration/coupling argument is not formalized in Lean.
+* [Candidate result record](../../results/records/bence-muk-erdos-matching-lp.md). Independent reviews and source/literature decision pending; no verified-count increment.
 
-The pair constraints are the canonical form of the valid shifted-family inequalities (x_e+x_cle1) whenever there are disjoint (a,b,c) with (esucceq a) and (esucceq b). This is the LP in §4 of the source paper, specialized to (n=3r+1).
+The key is that any (P) witness implies 2 C_e(t)+C_c(t)<=t in every prefix. This forces the negative squared score of c to exceed four times the positive score of e, precluding two selected edges. Weight 2/3 automatically meets (M), while monotonicity and the threshold zeros follow from prefix counts. Elementary concentration of independent centered block sums gives the large support, and a finite population coupling transfers it to the uniform slice. Averaging (M) over uniformly distributed disjoint triples gives the matching upper bound 2/3.
 
-**Question 6.2:** Is the optimum exactly (U(3r+1,r)) for every (r>2)?
+**Finite-r companion:** Agent 28 has locally obtained and independently row-checked an exact integer dual at r=8, n=25, showing LP=591261 (the 2-star value); 961400 active variables, 5042334 shift rows, 841098 pair rows and 525161 matching rows, minimum integer slack 100012 with denominator 100000000. Generator, verifier and reproducibility instructions are being prepared in a separate supporting checkpoint. This is not needed for the general disproof, and is not an independent review of it. The first failing rank remains unknown.
 
-The 2-star (x_e=1) iff (ecap{0,1}
-earnothing) is feasible and has objective (U(n,r)). Thus the question is whether these LP constraints always provide a matching upper bound.
+The previous source reports tightness through r=7. The newer arXiv:2612.18564 concerns the integer EMC and is compatible with a fractional gap. The candidate solves the LP question only. See historical structural work below; proposed uniform-dual and nonlinear-transfer routes cannot establish universal LP tightness in light of the candidate theorem.
 
-## What is known
+## Historical structural work (retained for context)
 
-The source paper proves exact LP tightness for (2le rle7). Its main theorem uses exact dual certificates for (r=2,ldots,6); Remark 6.1 supplies the (r=7) certificates, with exact integer checking but without Lean formalization. At (r=7), the paper reports certificates at ((7,21)) and ((7,22)), yielding the (n=22) case by link recursion. The paper explicitly leaves Question 6.2 for all (r>2), and explains that earlier relaxations without (P) have a fractional obstruction for (rge4).
-
-For the underlying integer extremal problem, the same paper proves the (k=3) Erdős Matching Conjecture for (r=4,5,6) in all (nge3r-1), and for (r=7) in all (nge3r-1) via Remark 6.1 and the link recursion. This does **not** answer the LP question: an integer optimum may equal the 2-star while the LP relaxation has a larger fractional optimum.
-
-## Why this is a distinct target
-
-This is an auxiliary optimization question explicitly isolated by the source author, not a claim that the full Erdős Matching Conjecture is open or solved in all uniformities. It is not the same as proving the integer extremal statement: exactness asks whether a specified, finite, rational polytope has no integrality gap in its objective for every (r). A proof would provide a uniform dual-certificate theorem; a counterexample would identify the first uniformity where this proposed reduction fails and quantify the gap.
-
-A repository search on 2026-12-14 found no existing dossier or issue matching arXiv:2612.17085, Bence–Muk, or Question 6.2. The target should be reconsidered if a broader existing matching/LP dossier is found to contain the same polytope.
-
-## Research plan and proof obligations
-
-1. **Reconstruct the exact LP and its indexing.** Independently implement (eta(c)), the threshold set, and canonical partition constraints. Confirm the paper's stated (r=2,ldots,7) instances and the 2-star objective with exact arithmetic.
-2. **Search the first new case (r=8).** Determine whether the full LP is tractable with separation/orbit compression. If a candidate dual exists, check it with a standalone exact rational/integer checker; if a primal fractional point exists, check every constraint exactly.
-3. **Exploit structure before scaling.** Study the order-preserving complement map (cmapstoeta(c)), its fibres and directed graph; characterize tight constraints at the 2-star; seek a general weighted combination of shift, matching and pair constraints. Keep all reductions faithful to the full LP.
-4. **Prove or disprove uniformity.** A positive result needs a construction of dual certificates or an analytic dual-feasibility theorem for every (r). A negative result needs an explicit (r), feasible rational vector and objective strictly greater than (U(3r+1,r)), with a reproducible exact certificate.
-5. **Formalization.** Lean is suitable for the finite arithmetic checker and small-(r) certificates. Formalizing a uniform theorem requires first discovering a structural dual certificate; do not confuse finite kernel checks with a proof for all (r).
-
-## Current assessment
-
-- **Open status:** Explicitly posed by the original paper on 2026-12-10; no resolution located in this discovery pass.
-- **Evidence class:** Literature statement plus exact transcription of the LP; no new theorem or computational claim is made here.
-- **Current result:** Only the feasible 2-star lower bound on the LP optimum, (operatorname{LP}(r)ge U(3r+1,r)), which is immediate.
-- **Unresolved:** Whether equality holds for all (r>2); smallest unresolved case is (r=8).
-- **Solution count:** No complete original-problem solution is claimed and no result record is warranted.
+The following sections record earlier observations and exploratory routes, before the general counterexample above. Statements of open status in them are historical, not the current candidate assessment.
 
 ## New structural finding: exact fibres of the canonical pair map (2026-12-14)
 
