@@ -68,6 +68,22 @@ hence \((k_0-1)t\le d-1\). Thus proving (**) from the full common-minimum/orbit 
 
 The inequalities (**) are a sharper, explicit target for independent work. They are **not proved here** and must not be treated as consequences of the existing bounds alone.
 
+
+## Necessary dichotomy for any surviving candidate
+
+For \(k_0=\lceil(L+1)/s\rceil\), the condition \(k_0s\ge L+1\) is automatic. Therefore, if \(W\) really is an Apéry element, the conditional lemma forces
+\[
+k_0p\ge v+P\quad\text{or}\quad (k_0-1)t\ge d.
+\tag{***}
+\]
+Indeed, if both inequalities failed, all three conditions (*) would hold and \(W-k_0jm\in H\).
+
+This is a useful case split even before the scale inequalities are proved. Since \(t\le d-2\), when \(k_0=2\) the second alternative is impossible; hence any surviving candidate with \(k_0=2\) must satisfy \(2p\ge v+P\). Combining this with \(p<P+A\) gives
+\[
+v-P\le 2A-2.
+\]
+Thus small \(A\) forces \(P\) unusually close to its upper bound \(v-A-1\). More generally, whenever \((k_0-1)t\le d-1\), a surviving candidate must have \(k_0p\ge v+P\), or equivalently \(v+P<k_0(P+A)\). This dichotomy may be easier to combine with the local reflection conditions than proving the full scale criterion directly.
+
 ## What remains
 
 The original conductor-extrema argument already supplies the common index and the bounds on \(p,s,t,P,L\). The unresolved step is to prove that a suitable \(k\) exists from the full arithmetic hypotheses, including the four local conditions \(C-w_i\in H\), the orbit relation, and the symmetric-\(H\) parameter restrictions. A natural first choice is \(k=\lceil(L+1)/s\rceil\); the last inequality in (*) is automatic, while the other two still require proof. Do not promote the conditional lemma to a universal exclusion until this feasibility step is established.
