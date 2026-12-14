@@ -36,6 +36,43 @@ Writing \\(H=p_{31}\\bmod F\\), the script checks that \\(H\\) is a nonzero cubi
 
 This is stronger than retaining the original five-parameter system: it removes \\(b_0\\) from the principal necessary equation and isolates the exceptional factor as a separate codimension-two condition. It does **not** yet exploit all conjugation constraints \\(A=\\overline a\\), \\(C=\\overline c\\), or the remaining equations \\(P_4,P_5,P_6,Q_0,\\ldots,Q_3\\); neither algebraic branch is excluded here.
 
+## First real-conjugacy constraint: eliminate the leading middle coefficient off a circle
+
+The previous resultant split used a complexified recurrence and had not yet imposed the basic reality condition on the conjugate middle coefficient. Impose it now at the first available coefficient: write
+\[
+a=x+iy,\quad c=r+is,\quad u=p+iq,\quad b_0=m+in,
+\]
+and require the recurrence-generated conjugate coefficient \(B_0\) to equal \(\overline{b_0}=m-in\). Exact expansion of \(B_0-\overline{b_0}\) is linear in \(m,n\). Its real and imaginary parts give
+\[
+\begin{pmatrix}\alpha&-\tau\\ \tau&\alpha+2\end{pmatrix}
+\binom mn=-\binom{R_0}{I_0},
+\]
+where
+\[
+\alpha=\frac{378p-495r+3645x-812}{64},\qquad
+\tau=\frac{378q-495s+3645y}{64}.
+\]
+Here \(R_0+iI_0\) is the constant term of \(B_0-\overline{b_0}\) after setting \(m=n=0\); both parts are explicit rational cubics generated and checked by the script. The determinant has the compact geometric form
+\[
+\boxed{\Delta=\alpha(\alpha+2)+\tau^2
+=\frac9{4096}\left|1215a-165c+126u-\frac{748}{3}\right|^2-1.}
+\]
+
+Consequences are exact:
+
+- If \(\Delta\ne0\), then \(m,n\), hence \(b_0\), are uniquely determined rationally by the other six real parameters:
+  \[
+  m=-\frac{(\alpha+2)R_0+\tau I_0}{\Delta},\qquad
+  n=\frac{\tau R_0-\alpha I_0}{\Delta}.
+  \]
+  Thus the real branch loses two free real parameters.
+- If \(\Delta=0\), the matrix has rank one and consistency requires the additional exact quartic equation
+  \(\tau R_0-\alpha I_0=0\) (79 terms).
+
+The same recurrence also has the identities \(A_2+15B_0=\tfrac94A_1^2-A_1\) and \(a_2+15b_0=\tfrac94a_1^2-a_1\); these are internal recurrence identities, not extra constraints. The new condition is the actual conjugacy \(B_0=\overline{b_0}\).
+
+Reproduce with `python SchneiderCollinearConjugacy33.py`. The script asserts the linear system, the determinant identity, the singular compatibility polynomial's degree and term count, Cramer's formulas, and both recurrence identities using exact SymPy arithmetic. This does not yet impose \(B_1=\overline{b_1}\), all higher \(A_j,C_j\) conjugacies, or the remaining finite-jet equations; neither \(\Delta\ne0\) nor the singular branch is excluded.
+
 ## Reproduction and scope
 
 From this directory run:
