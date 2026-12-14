@@ -90,7 +90,7 @@ jobs:
           import sys
 
           log = pathlib.Path("shell.log").read_text()
-          candidates = re.findall(r"^SURVIVING exact x at q=.*?:\\s*(.*)$", log, re.M)
+          candidates = re.findall(r"^SURVIVING exact x at q=.*?:\s*(.*)$", log, re.M)
           lines = []
           if not candidates:
               lines.append("No exact S4/S5/S6 shell survivor was emitted; no candidate-level residue check was needed.")
