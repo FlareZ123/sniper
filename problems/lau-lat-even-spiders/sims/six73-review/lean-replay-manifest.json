@@ -1,0 +1,81 @@
+{
+  "frozen_commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "original_build": {
+    "command": [
+      "/workspace/scratch/2a5f1fb959a1/lean-setup/lean-4.36.0-rc2-linux/bin/lean",
+      "--trust=0",
+      "--error=hasSorry",
+      "-DwarningAsError=true",
+      "-j1",
+      "-o",
+      "SpiderSix6.olean",
+      "SpiderSix6.lean"
+    ],
+    "exit_code": 0,
+    "observed_exec_session": 89619,
+    "log": "lean/SpiderSix6-build.log"
+  },
+  "audit_build": {
+    "command": [
+      "/workspace/scratch/2a5f1fb959a1/lean-setup/lean-4.36.0-rc2-linux/bin/lean",
+      "--trust=0",
+      "--error=hasSorry",
+      "-DwarningAsError=true",
+      "-j1",
+      "-o",
+      "AuditSix73.olean",
+      "AuditSix73.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 0.3396841490002771,
+    "log": "lean/AuditSix73-build.log"
+  },
+  "files": {
+    "SpiderSix6Core.lean.gz": {
+      "bytes": 2835,
+      "git_blob": "2c593a8ae400d8786b9e8da8c0c5d986d78cec31",
+      "sha256": "905076841a81dc60c319741dd0c03469d395ad090234557cf26d220782ad84ce"
+    },
+    "SpiderSix6Core.lean": {
+      "bytes": 9370,
+      "git_blob": "bf2e5b83545f8692cb2f3a4c09965ee2b589bd6b",
+      "sha256": "ef4bbd8a04a144e15b9c373ad181ccc8ccc7dcf4c29ff897e89da5b8922d3909"
+    },
+    "SpiderSix6Edges.txt": {
+      "bytes": 9371,
+      "git_blob": "9a0c25cfacaec8fb66bd1e53d3286612445bf611",
+      "sha256": "4ec1381f3d28b21c7449c4743bfcce5c04c81bfbdf4ff6180240bc3712b9b0da"
+    },
+    "build_spider_six6.py": {
+      "bytes": 1953,
+      "git_blob": "61d0ddcddb8a066cb6ea1cb03ef4116a97b81cab",
+      "sha256": "446894537bb7d78bbfe7b662b16fd718bd07e8a308ae87cce997478160a0e619"
+    },
+    "exact-six-agent6.md": {
+      "bytes": 5318,
+      "git_blob": "202b68b60c77f1af38e6d60bfc3a5a3e39161d36",
+      "sha256": "4fb49488ced7206ba55d86b3f18f8d33ce4ea10ea3770bd92b600e7740f261f8"
+    },
+    "SpiderSix6.lean": {
+      "bytes": 64188,
+      "git_blob": "161477c554b2f7959e0eea312c98e00dcb665697",
+      "sha256": "f9d13dc7b35ae228c50c2cd5b01e9bb314ac6ae6c14b9cb4a40b06c384353444"
+    },
+    "AuditSix73.lean": {
+      "bytes": 743,
+      "git_blob": "6ee7ce184aa609e956baf6c3a3ddf491b3f5db3a",
+      "sha256": "8643b8b5c5c25777993b5d1baa711315fd4b7004d511ffafbc4540b9ee99b500"
+    },
+    "SpiderSix6-build.log": {
+      "bytes": 245,
+      "git_blob": "2a481c4539a717d3cc587eeaa0718cbc84168585",
+      "sha256": "41d30b2555fa94165a8c2cd53db48aee6fd26928af7c216afca31d695b0dd837"
+    },
+    "AuditSix73-build.log": {
+      "bytes": 1241,
+      "git_blob": "88a8b44f881ae77558fb11f3729676e7217952a3",
+      "sha256": "7616875cfa5f994e4b2a6d08a13d546a0ec4e1be8cd3e163ea6aae13d9e6dce2"
+    }
+  }
+}

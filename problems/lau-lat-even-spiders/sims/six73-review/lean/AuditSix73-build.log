@@ -1,0 +1,17 @@
+SpiderSix6.exact_two : ∀ (k : Nat), 3 ≤ k → ((∃ h H O ls, SpiderSix6.Two k h H O ls) ↔ k ≤ 38)
+SpiderSix6.no_two : ∀ (k h H O : Nat) (ls : List SpiderSix6.Leg), 39 ≤ k → ¬SpiderSix6.Two k h H O ls
+def SpiderSix6.Two : Nat → Nat → Nat → Nat → List SpiderSix6.Leg → Prop :=
+fun k h H O ls =>
+  ls.length = k ∧
+    H ≠ O ∧
+      (SpiderSix6.labels h ls).Perm (List.range' 1 (12 * k + 1)) ∧
+        h + (List.map SpiderSix6.Leg.e1 ls).sum = H ∧ ∀ (l : SpiderSix6.Leg), l ∈ ls → SpiderSix6.RowOK H O l
+def SpiderSix6.RowOK : Nat → Nat → SpiderSix6.Leg → Prop :=
+fun H O l =>
+  l.e1 + l.e2 + l.v1 = O ∧
+    l.e2 + l.e3 + l.v2 = H ∧ l.e3 + l.e4 + l.v3 = O ∧ l.e4 + l.e5 + l.v4 = H ∧ l.e5 + l.e6 + l.v5 = O ∧ l.e6 + l.v6 = H
+'SpiderSix6.cutoff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderSix6.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderSix6.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixReview73.original_exact_two_closed_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixReview73.original_universal_exclusion_closed_type' depends on axioms: [propext, Classical.choice, Quot.sound]

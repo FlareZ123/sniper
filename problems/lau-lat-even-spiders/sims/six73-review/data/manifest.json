@@ -1,0 +1,23 @@
+[
+  {
+    "path": "problems/lau-lat-even-spiders/sims/SpiderSix6Edges.txt",
+    "local": "data/SpiderSix6Edges.txt",
+    "role": "witness_data",
+    "commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+    "blob": "9a0c25cfacaec8fb66bd1e53d3286612445bf611"
+  },
+  {
+    "path": "problems/lau-lat-even-spiders/im-results/exact-six-agent6.md",
+    "local": "data/exact-six-agent6.md",
+    "role": "manuscript",
+    "commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+    "blob": "202b68b60c77f1af38e6d60bfc3a5a3e39161d36"
+  },
+  {
+    "path": "problems/lau-lat-even-spiders/sims/build_spider_six6.py",
+    "local": "data/build_spider_six6.py",
+    "role": "author_expander_read_only",
+    "commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+    "blob": "61d0ddcddb8a066cb6ea1cb03ef4116a97b81cab"
+  }
+]

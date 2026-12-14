@@ -1,0 +1,2745 @@
+{
+  "verdict": "PASS",
+  "review_identity": "Agent73",
+  "source_commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+  "method": "Independent explicit graph objects and edge-endpoint incidence; no author code imported or executed",
+  "scope": "All 36 literal finite witnesses and their graph/prefix identities; no universal Lean theorem or literature-priority verdict is claimed by this script",
+  "cases": 36,
+  "legs": 738,
+  "vertices": 4464,
+  "edges": 4428,
+  "objects": 8892,
+  "all_label_bijections": true,
+  "all_graphs_connected_and_simple": true,
+  "all_edges_proper": true,
+  "exact_weight_count_each": 2,
+  "all_signed_incidence_and_prefix_identities": true,
+  "input_pins": [
+    {
+      "path": "problems/lau-lat-even-spiders/sims/SpiderSix6Edges.txt",
+      "role": "witness_data",
+      "commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+      "git_blob": "9a0c25cfacaec8fb66bd1e53d3286612445bf611",
+      "sha256": "4ec1381f3d28b21c7449c4743bfcce5c04c81bfbdf4ff6180240bc3712b9b0da",
+      "bytes": 9371
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/im-results/exact-six-agent6.md",
+      "role": "manuscript",
+      "commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+      "git_blob": "202b68b60c77f1af38e6d60bfc3a5a3e39161d36",
+      "sha256": "4fb49488ced7206ba55d86b3f18f8d33ce4ea10ea3770bd92b600e7740f261f8",
+      "bytes": 5318
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/build_spider_six6.py",
+      "role": "author_expander_read_only",
+      "commit": "82c088ad54487a16dc301eb0394ffd4897a600a5",
+      "git_blob": "61d0ddcddb8a066cb6ea1cb03ef4116a97b81cab",
+      "sha256": "446894537bb7d78bbfe7b662b16fd718bd07e8a308ae87cce997478160a0e619",
+      "bytes": 1953
+    }
+  ],
+  "records": [
+    {
+      "k": 3,
+      "H": 53,
+      "O": 56,
+      "hub_label": 12,
+      "vertices": 19,
+      "edges": 18,
+      "objects": 37,
+      "actual_hub_weight": 53,
+      "attained_weights": [
+        {
+          "weight": 53,
+          "vertices": 10
+        },
+        {
+          "weight": 56,
+          "vertices": 9
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 3
+        },
+        {
+          "degree": 2,
+          "vertices": 15
+        },
+        {
+          "degree": 3,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "3e916cfa3ec4f727d65e23d8c994495fc7202567e022a289e27c413c5938ba5e",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 12,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 4,
+          "sum": 53,
+          "minimum_sum": 10
+        },
+        {
+          "objects": 7,
+          "sum": 102,
+          "minimum_sum": 28
+        },
+        {
+          "objects": 10,
+          "sum": 145,
+          "minimum_sum": 55
+        },
+        {
+          "objects": 22,
+          "sum": 386,
+          "minimum_sum": 253
+        },
+        {
+          "objects": 34,
+          "sum": 616,
+          "minimum_sum": 595
+        }
+      ],
+      "doubled_prefix_slack": 2034,
+      "hub_minimum_sum_slack": 43
+    },
+    {
+      "k": 4,
+      "H": 71,
+      "O": 73,
+      "hub_label": 1,
+      "vertices": 25,
+      "edges": 24,
+      "objects": 49,
+      "actual_hub_weight": 71,
+      "attained_weights": [
+        {
+          "weight": 71,
+          "vertices": 13
+        },
+        {
+          "weight": 73,
+          "vertices": 12
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 4
+        },
+        {
+          "degree": 2,
+          "vertices": 20
+        },
+        {
+          "degree": 4,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "9d82bf29da91ec8c2700bb61743a9cb6fafffa1a8810aad41931d06d99f904dd",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 1,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 5,
+          "sum": 71,
+          "minimum_sum": 15
+        },
+        {
+          "objects": 9,
+          "sum": 154,
+          "minimum_sum": 45
+        },
+        {
+          "objects": 13,
+          "sum": 273,
+          "minimum_sum": 91
+        },
+        {
+          "objects": 29,
+          "sum": 625,
+          "minimum_sum": 435
+        },
+        {
+          "objects": 45,
+          "sum": 1060,
+          "minimum_sum": 1035
+        }
+      ],
+      "doubled_prefix_slack": 3476,
+      "hub_minimum_sum_slack": 56
+    },
+    {
+      "k": 5,
+      "H": 89,
+      "O": 90,
+      "hub_label": 25,
+      "vertices": 31,
+      "edges": 30,
+      "objects": 61,
+      "actual_hub_weight": 89,
+      "attained_weights": [
+        {
+          "weight": 89,
+          "vertices": 16
+        },
+        {
+          "weight": 90,
+          "vertices": 15
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 5
+        },
+        {
+          "degree": 2,
+          "vertices": 25
+        },
+        {
+          "degree": 5,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "fbcc57a0299b6e73c8f4e321d46d3d6cf1fe481ba0fce02cb1f32b1e932be654",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 25,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 6,
+          "sum": 89,
+          "minimum_sum": 21
+        },
+        {
+          "objects": 11,
+          "sum": 168,
+          "minimum_sum": 66
+        },
+        {
+          "objects": 16,
+          "sum": 360,
+          "minimum_sum": 136
+        },
+        {
+          "objects": 36,
+          "sum": 941,
+          "minimum_sum": 666
+        },
+        {
+          "objects": 56,
+          "sum": 1687,
+          "minimum_sum": 1596
+        }
+      ],
+      "doubled_prefix_slack": 5240,
+      "hub_minimum_sum_slack": 68
+    },
+    {
+      "k": 6,
+      "H": 107,
+      "O": 108,
+      "hub_label": 29,
+      "vertices": 37,
+      "edges": 36,
+      "objects": 73,
+      "actual_hub_weight": 107,
+      "attained_weights": [
+        {
+          "weight": 107,
+          "vertices": 19
+        },
+        {
+          "weight": 108,
+          "vertices": 18
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 6
+        },
+        {
+          "degree": 2,
+          "vertices": 30
+        },
+        {
+          "degree": 6,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "f9e54c2e000a146feef51ff70492f963294faf76202e1d96c9fdafa07f760e23",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 29,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 7,
+          "sum": 107,
+          "minimum_sum": 28
+        },
+        {
+          "objects": 13,
+          "sum": 221,
+          "minimum_sum": 91
+        },
+        {
+          "objects": 19,
+          "sum": 448,
+          "minimum_sum": 190
+        },
+        {
+          "objects": 43,
+          "sum": 1451,
+          "minimum_sum": 946
+        },
+        {
+          "objects": 67,
+          "sum": 2316,
+          "minimum_sum": 2278
+        }
+      ],
+      "doubled_prefix_slack": 7290,
+      "hub_minimum_sum_slack": 79
+    },
+    {
+      "k": 7,
+      "H": 124,
+      "O": 125,
+      "hub_label": 15,
+      "vertices": 43,
+      "edges": 42,
+      "objects": 85,
+      "actual_hub_weight": 124,
+      "attained_weights": [
+        {
+          "weight": 124,
+          "vertices": 22
+        },
+        {
+          "weight": 125,
+          "vertices": 21
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 7
+        },
+        {
+          "degree": 2,
+          "vertices": 35
+        },
+        {
+          "degree": 7,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "0d328588cf56a8370e4631dccdd6aa2076a8b2550971b0be1c0d9eb4eb4f5219",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 15,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 8,
+          "sum": 124,
+          "minimum_sum": 36
+        },
+        {
+          "objects": 15,
+          "sum": 352,
+          "minimum_sum": 120
+        },
+        {
+          "objects": 22,
+          "sum": 734,
+          "minimum_sum": 253
+        },
+        {
+          "objects": 50,
+          "sum": 1694,
+          "minimum_sum": 1275
+        },
+        {
+          "objects": 78,
+          "sum": 3210,
+          "minimum_sum": 3081
+        }
+      ],
+      "doubled_prefix_slack": 9590,
+      "hub_minimum_sum_slack": 88
+    },
+    {
+      "k": 8,
+      "H": 141,
+      "O": 142,
+      "hub_label": 6,
+      "vertices": 49,
+      "edges": 48,
+      "objects": 97,
+      "actual_hub_weight": 141,
+      "attained_weights": [
+        {
+          "weight": 141,
+          "vertices": 25
+        },
+        {
+          "weight": 142,
+          "vertices": 24
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 8
+        },
+        {
+          "degree": 2,
+          "vertices": 40
+        },
+        {
+          "degree": 8,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "c51dc5dbbff5853564817f07cc50dbfbf7e84485c7aa1ff45631534db922f5ec",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 6,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 9,
+          "sum": 141,
+          "minimum_sum": 45
+        },
+        {
+          "objects": 17,
+          "sum": 575,
+          "minimum_sum": 153
+        },
+        {
+          "objects": 25,
+          "sum": 978,
+          "minimum_sum": 325
+        },
+        {
+          "objects": 57,
+          "sum": 2064,
+          "minimum_sum": 1653
+        },
+        {
+          "objects": 89,
+          "sum": 4150,
+          "minimum_sum": 4005
+        }
+      ],
+      "doubled_prefix_slack": 12104,
+      "hub_minimum_sum_slack": 96
+    },
+    {
+      "k": 9,
+      "H": 159,
+      "O": 160,
+      "hub_label": 1,
+      "vertices": 55,
+      "edges": 54,
+      "objects": 109,
+      "actual_hub_weight": 159,
+      "attained_weights": [
+        {
+          "weight": 159,
+          "vertices": 28
+        },
+        {
+          "weight": 160,
+          "vertices": 27
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 9
+        },
+        {
+          "degree": 2,
+          "vertices": 45
+        },
+        {
+          "degree": 9,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "c8b3d4a110f04215cbd6f31ef07385ec103bf0581c06731e0d684a0bc5b5047b",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 1,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 10,
+          "sum": 159,
+          "minimum_sum": 55
+        },
+        {
+          "objects": 19,
+          "sum": 395,
+          "minimum_sum": 190
+        },
+        {
+          "objects": 28,
+          "sum": 1166,
+          "minimum_sum": 406
+        },
+        {
+          "objects": 64,
+          "sum": 2813,
+          "minimum_sum": 2080
+        },
+        {
+          "objects": 100,
+          "sum": 5342,
+          "minimum_sum": 5050
+        }
+      ],
+      "doubled_prefix_slack": 14796,
+      "hub_minimum_sum_slack": 104
+    },
+    {
+      "k": 10,
+      "H": 176,
+      "O": 177,
+      "hub_label": 1,
+      "vertices": 61,
+      "edges": 60,
+      "objects": 121,
+      "actual_hub_weight": 176,
+      "attained_weights": [
+        {
+          "weight": 176,
+          "vertices": 31
+        },
+        {
+          "weight": 177,
+          "vertices": 30
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 10
+        },
+        {
+          "degree": 2,
+          "vertices": 50
+        },
+        {
+          "degree": 10,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "ca8a028ee169ff76cd380896f1360c26315851f61fad1fec80998c84b67e5b96",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 1,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 11,
+          "sum": 176,
+          "minimum_sum": 66
+        },
+        {
+          "objects": 21,
+          "sum": 469,
+          "minimum_sum": 231
+        },
+        {
+          "objects": 31,
+          "sum": 1394,
+          "minimum_sum": 496
+        },
+        {
+          "objects": 71,
+          "sum": 3670,
+          "minimum_sum": 2556
+        },
+        {
+          "objects": 111,
+          "sum": 6401,
+          "minimum_sum": 6216
+        }
+      ],
+      "doubled_prefix_slack": 17630,
+      "hub_minimum_sum_slack": 110
+    },
+    {
+      "k": 11,
+      "H": 193,
+      "O": 194,
+      "hub_label": 14,
+      "vertices": 67,
+      "edges": 66,
+      "objects": 133,
+      "actual_hub_weight": 193,
+      "attained_weights": [
+        {
+          "weight": 193,
+          "vertices": 34
+        },
+        {
+          "weight": 194,
+          "vertices": 33
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 11
+        },
+        {
+          "degree": 2,
+          "vertices": 55
+        },
+        {
+          "degree": 11,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "e6d046d11c189011b916445e5cc068620117ead784279fe9d13c125a56554cf1",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 14,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 12,
+          "sum": 193,
+          "minimum_sum": 78
+        },
+        {
+          "objects": 23,
+          "sum": 991,
+          "minimum_sum": 276
+        },
+        {
+          "objects": 34,
+          "sum": 1725,
+          "minimum_sum": 595
+        },
+        {
+          "objects": 78,
+          "sum": 3843,
+          "minimum_sum": 3081
+        },
+        {
+          "objects": 122,
+          "sum": 7808,
+          "minimum_sum": 7503
+        }
+      ],
+      "doubled_prefix_slack": 20570,
+      "hub_minimum_sum_slack": 115
+    },
+    {
+      "k": 12,
+      "H": 211,
+      "O": 210,
+      "hub_label": 4,
+      "vertices": 73,
+      "edges": 72,
+      "objects": 145,
+      "actual_hub_weight": 211,
+      "attained_weights": [
+        {
+          "weight": 210,
+          "vertices": 36
+        },
+        {
+          "weight": 211,
+          "vertices": 37
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 12
+        },
+        {
+          "degree": 2,
+          "vertices": 60
+        },
+        {
+          "degree": 12,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "c38fc2bd2827dc1fdfb87e086473d1c842642e6d946cd6df88defdac4e61f9dc",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 4,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 13,
+          "sum": 211,
+          "minimum_sum": 91
+        },
+        {
+          "objects": 25,
+          "sum": 715,
+          "minimum_sum": 325
+        },
+        {
+          "objects": 37,
+          "sum": 1948,
+          "minimum_sum": 703
+        },
+        {
+          "objects": 85,
+          "sum": 4874,
+          "minimum_sum": 3655
+        },
+        {
+          "objects": 133,
+          "sum": 9444,
+          "minimum_sum": 8911
+        }
+      ],
+      "doubled_prefix_slack": 23580,
+      "hub_minimum_sum_slack": 120
+    },
+    {
+      "k": 13,
+      "H": 228,
+      "O": 227,
+      "hub_label": 4,
+      "vertices": 79,
+      "edges": 78,
+      "objects": 157,
+      "actual_hub_weight": 228,
+      "attained_weights": [
+        {
+          "weight": 227,
+          "vertices": 39
+        },
+        {
+          "weight": 228,
+          "vertices": 40
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 13
+        },
+        {
+          "degree": 2,
+          "vertices": 65
+        },
+        {
+          "degree": 13,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "2e7c4a5d146280a5327c39a6e92354c3483877d2d8ca4175bcc1090f7cc4e456",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 4,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 14,
+          "sum": 228,
+          "minimum_sum": 105
+        },
+        {
+          "objects": 27,
+          "sum": 1070,
+          "minimum_sum": 378
+        },
+        {
+          "objects": 40,
+          "sum": 2334,
+          "minimum_sum": 820
+        },
+        {
+          "objects": 92,
+          "sum": 5387,
+          "minimum_sum": 4278
+        },
+        {
+          "objects": 144,
+          "sum": 11086,
+          "minimum_sum": 10440
+        }
+      ],
+      "doubled_prefix_slack": 26624,
+      "hub_minimum_sum_slack": 123
+    },
+    {
+      "k": 14,
+      "H": 245,
+      "O": 244,
+      "hub_label": 19,
+      "vertices": 85,
+      "edges": 84,
+      "objects": 169,
+      "actual_hub_weight": 245,
+      "attained_weights": [
+        {
+          "weight": 244,
+          "vertices": 42
+        },
+        {
+          "weight": 245,
+          "vertices": 43
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 14
+        },
+        {
+          "degree": 2,
+          "vertices": 70
+        },
+        {
+          "degree": 14,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "9eca5757a15aca7c02c18d42532001d5f8650f67fff53c925a3e61020163d46a",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 19,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 15,
+          "sum": 245,
+          "minimum_sum": 120
+        },
+        {
+          "objects": 29,
+          "sum": 860,
+          "minimum_sum": 435
+        },
+        {
+          "objects": 43,
+          "sum": 2110,
+          "minimum_sum": 946
+        },
+        {
+          "objects": 99,
+          "sum": 7415,
+          "minimum_sum": 4950
+        },
+        {
+          "objects": 155,
+          "sum": 12601,
+          "minimum_sum": 12090
+        }
+      ],
+      "doubled_prefix_slack": 29666,
+      "hub_minimum_sum_slack": 125
+    },
+    {
+      "k": 15,
+      "H": 262,
+      "O": 261,
+      "hub_label": 2,
+      "vertices": 91,
+      "edges": 90,
+      "objects": 181,
+      "actual_hub_weight": 262,
+      "attained_weights": [
+        {
+          "weight": 261,
+          "vertices": 45
+        },
+        {
+          "weight": 262,
+          "vertices": 46
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 15
+        },
+        {
+          "degree": 2,
+          "vertices": 75
+        },
+        {
+          "degree": 15,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "dfd3d1c6a839a1ac1be935fb93a3339b419182019ebc6a109fa80cc1f0b14799",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 2,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 16,
+          "sum": 262,
+          "minimum_sum": 136
+        },
+        {
+          "objects": 31,
+          "sum": 1205,
+          "minimum_sum": 496
+        },
+        {
+          "objects": 46,
+          "sum": 3071,
+          "minimum_sum": 1081
+        },
+        {
+          "objects": 106,
+          "sum": 7791,
+          "minimum_sum": 5671
+        },
+        {
+          "objects": 166,
+          "sum": 14288,
+          "minimum_sum": 13861
+        }
+      ],
+      "doubled_prefix_slack": 32670,
+      "hub_minimum_sum_slack": 126
+    },
+    {
+      "k": 16,
+      "H": 279,
+      "O": 278,
+      "hub_label": 14,
+      "vertices": 97,
+      "edges": 96,
+      "objects": 193,
+      "actual_hub_weight": 279,
+      "attained_weights": [
+        {
+          "weight": 278,
+          "vertices": 48
+        },
+        {
+          "weight": 279,
+          "vertices": 49
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 16
+        },
+        {
+          "degree": 2,
+          "vertices": 80
+        },
+        {
+          "degree": 16,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "eecf6cc4737961704cb8ff440fb46483c1dc3f7e251f97964d9a09732077f360",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 14,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 17,
+          "sum": 279,
+          "minimum_sum": 153
+        },
+        {
+          "objects": 33,
+          "sum": 1229,
+          "minimum_sum": 561
+        },
+        {
+          "objects": 49,
+          "sum": 2868,
+          "minimum_sum": 1225
+        },
+        {
+          "objects": 113,
+          "sum": 9152,
+          "minimum_sum": 6441
+        },
+        {
+          "objects": 177,
+          "sum": 16674,
+          "minimum_sum": 15753
+        }
+      ],
+      "doubled_prefix_slack": 35600,
+      "hub_minimum_sum_slack": 126
+    },
+    {
+      "k": 17,
+      "H": 296,
+      "O": 295,
+      "hub_label": 12,
+      "vertices": 103,
+      "edges": 102,
+      "objects": 205,
+      "actual_hub_weight": 296,
+      "attained_weights": [
+        {
+          "weight": 295,
+          "vertices": 51
+        },
+        {
+          "weight": 296,
+          "vertices": 52
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 17
+        },
+        {
+          "degree": 2,
+          "vertices": 85
+        },
+        {
+          "degree": 17,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "793bdb9b1fc4a1b1d3efc5eb26839673c065be477adaa40f5dd3161aa559759d",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 12,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 18,
+          "sum": 296,
+          "minimum_sum": 171
+        },
+        {
+          "objects": 35,
+          "sum": 960,
+          "minimum_sum": 630
+        },
+        {
+          "objects": 52,
+          "sum": 3658,
+          "minimum_sum": 1378
+        },
+        {
+          "objects": 120,
+          "sum": 10884,
+          "minimum_sum": 7260
+        },
+        {
+          "objects": 188,
+          "sum": 18231,
+          "minimum_sum": 17766
+        }
+      ],
+      "doubled_prefix_slack": 38420,
+      "hub_minimum_sum_slack": 125
+    },
+    {
+      "k": 18,
+      "H": 313,
+      "O": 312,
+      "hub_label": 12,
+      "vertices": 109,
+      "edges": 108,
+      "objects": 217,
+      "actual_hub_weight": 313,
+      "attained_weights": [
+        {
+          "weight": 312,
+          "vertices": 54
+        },
+        {
+          "weight": 313,
+          "vertices": 55
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 18
+        },
+        {
+          "degree": 2,
+          "vertices": 90
+        },
+        {
+          "degree": 18,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "ae13901ed29e68160c0585dfd340e07d00b533b97becb067f5d5863dc7ae0db3",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 12,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 19,
+          "sum": 313,
+          "minimum_sum": 190
+        },
+        {
+          "objects": 37,
+          "sum": 1116,
+          "minimum_sum": 703
+        },
+        {
+          "objects": 55,
+          "sum": 3360,
+          "minimum_sum": 1540
+        },
+        {
+          "objects": 127,
+          "sum": 12881,
+          "minimum_sum": 8128
+        },
+        {
+          "objects": 199,
+          "sum": 20412,
+          "minimum_sum": 19900
+        }
+      ],
+      "doubled_prefix_slack": 41094,
+      "hub_minimum_sum_slack": 123
+    },
+    {
+      "k": 19,
+      "H": 331,
+      "O": 329,
+      "hub_label": 28,
+      "vertices": 115,
+      "edges": 114,
+      "objects": 229,
+      "actual_hub_weight": 331,
+      "attained_weights": [
+        {
+          "weight": 329,
+          "vertices": 57
+        },
+        {
+          "weight": 331,
+          "vertices": 58
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 19
+        },
+        {
+          "degree": 2,
+          "vertices": 95
+        },
+        {
+          "degree": 19,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "15306c4a98c4231650605702db63e0609347bfe1b79aabf499b59bdfd332f762",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 28,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 20,
+          "sum": 331,
+          "minimum_sum": 210
+        },
+        {
+          "objects": 39,
+          "sum": 3136,
+          "minimum_sum": 780
+        },
+        {
+          "objects": 58,
+          "sum": 5026,
+          "minimum_sum": 1711
+        },
+        {
+          "objects": 134,
+          "sum": 11123,
+          "minimum_sum": 9045
+        },
+        {
+          "objects": 210,
+          "sum": 22620,
+          "minimum_sum": 22155
+        }
+      ],
+      "doubled_prefix_slack": 43586,
+      "hub_minimum_sum_slack": 121
+    },
+    {
+      "k": 20,
+      "H": 348,
+      "O": 346,
+      "hub_label": 17,
+      "vertices": 121,
+      "edges": 120,
+      "objects": 241,
+      "actual_hub_weight": 348,
+      "attained_weights": [
+        {
+          "weight": 346,
+          "vertices": 60
+        },
+        {
+          "weight": 348,
+          "vertices": 61
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 20
+        },
+        {
+          "degree": 2,
+          "vertices": 100
+        },
+        {
+          "degree": 20,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "ea5b2a95b25a7862cac2b48dc88896c60cd967548fb7229ed34e85e1370b569f",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 17,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 21,
+          "sum": 348,
+          "minimum_sum": 231
+        },
+        {
+          "objects": 41,
+          "sum": 2383,
+          "minimum_sum": 861
+        },
+        {
+          "objects": 61,
+          "sum": 5822,
+          "minimum_sum": 1891
+        },
+        {
+          "objects": 141,
+          "sum": 12274,
+          "minimum_sum": 10011
+        },
+        {
+          "objects": 221,
+          "sum": 25923,
+          "minimum_sum": 24531
+        }
+      ],
+      "doubled_prefix_slack": 45860,
+      "hub_minimum_sum_slack": 117
+    },
+    {
+      "k": 21,
+      "H": 365,
+      "O": 363,
+      "hub_label": 10,
+      "vertices": 127,
+      "edges": 126,
+      "objects": 253,
+      "actual_hub_weight": 365,
+      "attained_weights": [
+        {
+          "weight": 363,
+          "vertices": 63
+        },
+        {
+          "weight": 365,
+          "vertices": 64
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 21
+        },
+        {
+          "degree": 2,
+          "vertices": 105
+        },
+        {
+          "degree": 21,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "06e700b41700462f6711b7d1c1cde74e99c06981a495b26d82947c2dbeb578f0",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 10,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 22,
+          "sum": 365,
+          "minimum_sum": 253
+        },
+        {
+          "objects": 43,
+          "sum": 2161,
+          "minimum_sum": 946
+        },
+        {
+          "objects": 64,
+          "sum": 5160,
+          "minimum_sum": 2080
+        },
+        {
+          "objects": 148,
+          "sum": 16269,
+          "minimum_sum": 11026
+        },
+        {
+          "objects": 232,
+          "sum": 27533,
+          "minimum_sum": 27028
+        }
+      ],
+      "doubled_prefix_slack": 47880,
+      "hub_minimum_sum_slack": 112
+    },
+    {
+      "k": 22,
+      "H": 382,
+      "O": 380,
+      "hub_label": 23,
+      "vertices": 133,
+      "edges": 132,
+      "objects": 265,
+      "actual_hub_weight": 382,
+      "attained_weights": [
+        {
+          "weight": 380,
+          "vertices": 66
+        },
+        {
+          "weight": 382,
+          "vertices": 67
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 22
+        },
+        {
+          "degree": 2,
+          "vertices": 110
+        },
+        {
+          "degree": 22,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "73a41e60c887209408d8a7573b0ead92320a68034cd19e78a208b298a07a82ba",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 23,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 23,
+          "sum": 382,
+          "minimum_sum": 276
+        },
+        {
+          "objects": 45,
+          "sum": 2535,
+          "minimum_sum": 1035
+        },
+        {
+          "objects": 67,
+          "sum": 5251,
+          "minimum_sum": 2278
+        },
+        {
+          "objects": 155,
+          "sum": 16812,
+          "minimum_sum": 12090
+        },
+        {
+          "objects": 243,
+          "sum": 31454,
+          "minimum_sum": 29646
+        }
+      ],
+      "doubled_prefix_slack": 49610,
+      "hub_minimum_sum_slack": 106
+    },
+    {
+      "k": 23,
+      "H": 399,
+      "O": 397,
+      "hub_label": 3,
+      "vertices": 139,
+      "edges": 138,
+      "objects": 277,
+      "actual_hub_weight": 399,
+      "attained_weights": [
+        {
+          "weight": 397,
+          "vertices": 69
+        },
+        {
+          "weight": 399,
+          "vertices": 70
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 23
+        },
+        {
+          "degree": 2,
+          "vertices": 115
+        },
+        {
+          "degree": 23,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "9d87c06981b61b0b50b4f919404c0592ea0e57d2dfed8a7b7c09f0db8b4a42a4",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 3,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 24,
+          "sum": 399,
+          "minimum_sum": 300
+        },
+        {
+          "objects": 47,
+          "sum": 1797,
+          "minimum_sum": 1128
+        },
+        {
+          "objects": 70,
+          "sum": 5310,
+          "minimum_sum": 2485
+        },
+        {
+          "objects": 162,
+          "sum": 20718,
+          "minimum_sum": 13203
+        },
+        {
+          "objects": 254,
+          "sum": 33417,
+          "minimum_sum": 32385
+        }
+      ],
+      "doubled_prefix_slack": 51014,
+      "hub_minimum_sum_slack": 99
+    },
+    {
+      "k": 24,
+      "H": 495,
+      "O": 383,
+      "hub_label": 1,
+      "vertices": 145,
+      "edges": 144,
+      "objects": 289,
+      "actual_hub_weight": 495,
+      "attained_weights": [
+        {
+          "weight": 383,
+          "vertices": 72
+        },
+        {
+          "weight": 495,
+          "vertices": 73
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 24
+        },
+        {
+          "degree": 2,
+          "vertices": 120
+        },
+        {
+          "degree": 24,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "0aa1902f133a86fd49f96bcf08d73d6d5ee04b621673267f65eb037303b49f9b",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 1,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 25,
+          "sum": 495,
+          "minimum_sum": 325
+        },
+        {
+          "objects": 49,
+          "sum": 1352,
+          "minimum_sum": 1225
+        },
+        {
+          "objects": 73,
+          "sum": 3073,
+          "minimum_sum": 2701
+        },
+        {
+          "objects": 169,
+          "sum": 15028,
+          "minimum_sum": 14365
+        },
+        {
+          "objects": 265,
+          "sum": 35971,
+          "minimum_sum": 35245
+        }
+      ],
+      "doubled_prefix_slack": 52056,
+      "hub_minimum_sum_slack": 170
+    },
+    {
+      "k": 25,
+      "H": 440,
+      "O": 430,
+      "hub_label": 19,
+      "vertices": 151,
+      "edges": 150,
+      "objects": 301,
+      "actual_hub_weight": 440,
+      "attained_weights": [
+        {
+          "weight": 430,
+          "vertices": 75
+        },
+        {
+          "weight": 440,
+          "vertices": 76
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 25
+        },
+        {
+          "degree": 2,
+          "vertices": 125
+        },
+        {
+          "degree": 25,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "200888bba6fa0f0d0e31974507e52e23beeaabd472dd3723e52c353e517db28a",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 19,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 26,
+          "sum": 440,
+          "minimum_sum": 351
+        },
+        {
+          "objects": 51,
+          "sum": 5258,
+          "minimum_sum": 1326
+        },
+        {
+          "objects": 76,
+          "sum": 8542,
+          "minimum_sum": 2926
+        },
+        {
+          "objects": 176,
+          "sum": 18347,
+          "minimum_sum": 15576
+        },
+        {
+          "objects": 276,
+          "sum": 39067,
+          "minimum_sum": 38226
+        }
+      ],
+      "doubled_prefix_slack": 52700,
+      "hub_minimum_sum_slack": 89
+    },
+    {
+      "k": 26,
+      "H": 464,
+      "O": 445,
+      "hub_label": 6,
+      "vertices": 157,
+      "edges": 156,
+      "objects": 313,
+      "actual_hub_weight": 464,
+      "attained_weights": [
+        {
+          "weight": 445,
+          "vertices": 78
+        },
+        {
+          "weight": 464,
+          "vertices": 79
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 26
+        },
+        {
+          "degree": 2,
+          "vertices": 130
+        },
+        {
+          "degree": 26,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "a056c62821ffde73ec20dc19119b050e22fc48bbd90b49344a10cd259f9db0bf",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 6,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 27,
+          "sum": 464,
+          "minimum_sum": 378
+        },
+        {
+          "objects": 53,
+          "sum": 2561,
+          "minimum_sum": 1431
+        },
+        {
+          "objects": 79,
+          "sum": 7159,
+          "minimum_sum": 3160
+        },
+        {
+          "objects": 183,
+          "sum": 23131,
+          "minimum_sum": 16836
+        },
+        {
+          "objects": 287,
+          "sum": 43110,
+          "minimum_sum": 41328
+        }
+      ],
+      "doubled_prefix_slack": 52910,
+      "hub_minimum_sum_slack": 86
+    },
+    {
+      "k": 27,
+      "H": 488,
+      "O": 461,
+      "hub_label": 12,
+      "vertices": 163,
+      "edges": 162,
+      "objects": 325,
+      "actual_hub_weight": 488,
+      "attained_weights": [
+        {
+          "weight": 461,
+          "vertices": 81
+        },
+        {
+          "weight": 488,
+          "vertices": 82
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 27
+        },
+        {
+          "degree": 2,
+          "vertices": 135
+        },
+        {
+          "degree": 27,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "e15119db1994f33afb237d6b1904e39a33fa4ca35c1e681a5d658137ddba03ed",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 12,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 28,
+          "sum": 488,
+          "minimum_sum": 406
+        },
+        {
+          "objects": 55,
+          "sum": 3035,
+          "minimum_sum": 1540
+        },
+        {
+          "objects": 82,
+          "sum": 8757,
+          "minimum_sum": 3403
+        },
+        {
+          "objects": 190,
+          "sum": 22335,
+          "minimum_sum": 18145
+        },
+        {
+          "objects": 298,
+          "sum": 46706,
+          "minimum_sum": 44551
+        }
+      ],
+      "doubled_prefix_slack": 52650,
+      "hub_minimum_sum_slack": 82
+    },
+    {
+      "k": 28,
+      "H": 513,
+      "O": 476,
+      "hub_label": 32,
+      "vertices": 169,
+      "edges": 168,
+      "objects": 337,
+      "actual_hub_weight": 513,
+      "attained_weights": [
+        {
+          "weight": 476,
+          "vertices": 84
+        },
+        {
+          "weight": 513,
+          "vertices": 85
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 28
+        },
+        {
+          "degree": 2,
+          "vertices": 140
+        },
+        {
+          "degree": 28,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "9a4afc828a2541bb5751761d8b06d54f9c608e4c56c372619537231f43d30e30",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 32,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 29,
+          "sum": 513,
+          "minimum_sum": 435
+        },
+        {
+          "objects": 57,
+          "sum": 3132,
+          "minimum_sum": 1653
+        },
+        {
+          "objects": 85,
+          "sum": 8437,
+          "minimum_sum": 3655
+        },
+        {
+          "objects": 197,
+          "sum": 23857,
+          "minimum_sum": 19503
+        },
+        {
+          "objects": 309,
+          "sum": 50243,
+          "minimum_sum": 47895
+        }
+      ],
+      "doubled_prefix_slack": 51884,
+      "hub_minimum_sum_slack": 78
+    },
+    {
+      "k": 29,
+      "H": 539,
+      "O": 491,
+      "hub_label": 11,
+      "vertices": 175,
+      "edges": 174,
+      "objects": 349,
+      "actual_hub_weight": 539,
+      "attained_weights": [
+        {
+          "weight": 491,
+          "vertices": 87
+        },
+        {
+          "weight": 539,
+          "vertices": 88
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 29
+        },
+        {
+          "degree": 2,
+          "vertices": 145
+        },
+        {
+          "degree": 29,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "4d1ce84686db805de25e42fcd51017a39475908c45483a3aaf52915a79ff2975",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 11,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 30,
+          "sum": 539,
+          "minimum_sum": 465
+        },
+        {
+          "objects": 59,
+          "sum": 4713,
+          "minimum_sum": 1770
+        },
+        {
+          "objects": 88,
+          "sum": 8151,
+          "minimum_sum": 3916
+        },
+        {
+          "objects": 204,
+          "sum": 25024,
+          "minimum_sum": 20910
+        },
+        {
+          "objects": 320,
+          "sum": 52618,
+          "minimum_sum": 51360
+        }
+      ],
+      "doubled_prefix_slack": 50576,
+      "hub_minimum_sum_slack": 74
+    },
+    {
+      "k": 30,
+      "H": 564,
+      "O": 504,
+      "hub_label": 22,
+      "vertices": 181,
+      "edges": 180,
+      "objects": 361,
+      "actual_hub_weight": 564,
+      "attained_weights": [
+        {
+          "weight": 504,
+          "vertices": 90
+        },
+        {
+          "weight": 564,
+          "vertices": 91
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 30
+        },
+        {
+          "degree": 2,
+          "vertices": 150
+        },
+        {
+          "degree": 30,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "9147427d876f94fac663846a3f3f37768fe0af1df52c2727b3ecfbe82c0e3909",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 22,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 31,
+          "sum": 564,
+          "minimum_sum": 496
+        },
+        {
+          "objects": 61,
+          "sum": 4254,
+          "minimum_sum": 1891
+        },
+        {
+          "objects": 91,
+          "sum": 9565,
+          "minimum_sum": 4186
+        },
+        {
+          "objects": 211,
+          "sum": 24451,
+          "minimum_sum": 22366
+        },
+        {
+          "objects": 331,
+          "sum": 57339,
+          "minimum_sum": 54946
+        }
+      ],
+      "doubled_prefix_slack": 48690,
+      "hub_minimum_sum_slack": 68
+    },
+    {
+      "k": 31,
+      "H": 528,
+      "O": 512,
+      "hub_label": 17,
+      "vertices": 187,
+      "edges": 186,
+      "objects": 373,
+      "actual_hub_weight": 528,
+      "attained_weights": [
+        {
+          "weight": 512,
+          "vertices": 93
+        },
+        {
+          "weight": 528,
+          "vertices": 94
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 31
+        },
+        {
+          "degree": 2,
+          "vertices": 155
+        },
+        {
+          "degree": 31,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "416a6d2518fdfba26370582a9ce133c28780619c0cf5b9b51ff255c8300c7a48",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 17,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 32,
+          "sum": 528,
+          "minimum_sum": 528
+        },
+        {
+          "objects": 63,
+          "sum": 4956,
+          "minimum_sum": 2016
+        },
+        {
+          "objects": 94,
+          "sum": 13246,
+          "minimum_sum": 4465
+        },
+        {
+          "objects": 218,
+          "sum": 32325,
+          "minimum_sum": 23871
+        },
+        {
+          "objects": 342,
+          "sum": 61557,
+          "minimum_sum": 58653
+        }
+      ],
+      "doubled_prefix_slack": 46190,
+      "hub_minimum_sum_slack": 0
+    },
+    {
+      "k": 32,
+      "H": 618,
+      "O": 529,
+      "hub_label": 10,
+      "vertices": 193,
+      "edges": 192,
+      "objects": 385,
+      "actual_hub_weight": 618,
+      "attained_weights": [
+        {
+          "weight": 529,
+          "vertices": 96
+        },
+        {
+          "weight": 618,
+          "vertices": 97
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 32
+        },
+        {
+          "degree": 2,
+          "vertices": 160
+        },
+        {
+          "degree": 32,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "36beb07d616ed6224afe4c42839add6f367cbb03e21d14ba0f800413a8a71e2b",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 10,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 33,
+          "sum": 618,
+          "minimum_sum": 561
+        },
+        {
+          "objects": 65,
+          "sum": 2831,
+          "minimum_sum": 2145
+        },
+        {
+          "objects": 97,
+          "sum": 6103,
+          "minimum_sum": 4753
+        },
+        {
+          "objects": 225,
+          "sum": 31468,
+          "minimum_sum": 25425
+        },
+        {
+          "objects": 353,
+          "sum": 65083,
+          "minimum_sum": 62481
+        }
+      ],
+      "doubled_prefix_slack": 43040,
+      "hub_minimum_sum_slack": 57
+    },
+    {
+      "k": 33,
+      "H": 645,
+      "O": 542,
+      "hub_label": 17,
+      "vertices": 199,
+      "edges": 198,
+      "objects": 397,
+      "actual_hub_weight": 645,
+      "attained_weights": [
+        {
+          "weight": 542,
+          "vertices": 99
+        },
+        {
+          "weight": 645,
+          "vertices": 100
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 33
+        },
+        {
+          "degree": 2,
+          "vertices": 165
+        },
+        {
+          "degree": 33,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "2292b2d67b9766f4a99bc6b8a3d19e92aff31c0a7c187f0ac7cd109e095e1b11",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 17,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 34,
+          "sum": 645,
+          "minimum_sum": 595
+        },
+        {
+          "objects": 67,
+          "sum": 3278,
+          "minimum_sum": 2278
+        },
+        {
+          "objects": 100,
+          "sum": 7764,
+          "minimum_sum": 5050
+        },
+        {
+          "objects": 232,
+          "sum": 31059,
+          "minimum_sum": 27028
+        },
+        {
+          "objects": 364,
+          "sum": 68471,
+          "minimum_sum": 66430
+        }
+      ],
+      "doubled_prefix_slack": 39204,
+      "hub_minimum_sum_slack": 50
+    },
+    {
+      "k": 34,
+      "H": 673,
+      "O": 554,
+      "hub_label": 9,
+      "vertices": 205,
+      "edges": 204,
+      "objects": 409,
+      "actual_hub_weight": 673,
+      "attained_weights": [
+        {
+          "weight": 554,
+          "vertices": 102
+        },
+        {
+          "weight": 673,
+          "vertices": 103
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 34
+        },
+        {
+          "degree": 2,
+          "vertices": 170
+        },
+        {
+          "degree": 34,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "9fd3fb4e272fc9755a8c5fad44ef0674707fdced84962d54bc819fd5eb075103",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 9,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 35,
+          "sum": 673,
+          "minimum_sum": 630
+        },
+        {
+          "objects": 69,
+          "sum": 3828,
+          "minimum_sum": 2415
+        },
+        {
+          "objects": 103,
+          "sum": 9492,
+          "minimum_sum": 5356
+        },
+        {
+          "objects": 239,
+          "sum": 29697,
+          "minimum_sum": 28680
+        },
+        {
+          "objects": 375,
+          "sum": 72563,
+          "minimum_sum": 70500
+        }
+      ],
+      "doubled_prefix_slack": 34646,
+      "hub_minimum_sum_slack": 43
+    },
+    {
+      "k": 35,
+      "H": 701,
+      "O": 564,
+      "hub_label": 18,
+      "vertices": 211,
+      "edges": 210,
+      "objects": 421,
+      "actual_hub_weight": 701,
+      "attained_weights": [
+        {
+          "weight": 564,
+          "vertices": 105
+        },
+        {
+          "weight": 701,
+          "vertices": 106
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 35
+        },
+        {
+          "degree": 2,
+          "vertices": 175
+        },
+        {
+          "degree": 35,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "001e971901f7b1e93267a9868085a07d90ed65c583a3fba3667d32acf68e65c1",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 18,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 36,
+          "sum": 701,
+          "minimum_sum": 666
+        },
+        {
+          "objects": 71,
+          "sum": 4014,
+          "minimum_sum": 2556
+        },
+        {
+          "objects": 106,
+          "sum": 8252,
+          "minimum_sum": 5671
+        },
+        {
+          "objects": 246,
+          "sum": 32945,
+          "minimum_sum": 30381
+        },
+        {
+          "objects": 386,
+          "sum": 75456,
+          "minimum_sum": 74691
+        }
+      ],
+      "doubled_prefix_slack": 29330,
+      "hub_minimum_sum_slack": 35
+    },
+    {
+      "k": 36,
+      "H": 730,
+      "O": 572,
+      "hub_label": 32,
+      "vertices": 217,
+      "edges": 216,
+      "objects": 433,
+      "actual_hub_weight": 730,
+      "attained_weights": [
+        {
+          "weight": 572,
+          "vertices": 108
+        },
+        {
+          "weight": 730,
+          "vertices": 109
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 36
+        },
+        {
+          "degree": 2,
+          "vertices": 180
+        },
+        {
+          "degree": 36,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "750963998dc48b0ad15ddfe91b33c80702480f5b4e96721650494b8c5f04f84d",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 32,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 37,
+          "sum": 730,
+          "minimum_sum": 703
+        },
+        {
+          "objects": 73,
+          "sum": 3138,
+          "minimum_sum": 2701
+        },
+        {
+          "objects": 109,
+          "sum": 7052,
+          "minimum_sum": 5995
+        },
+        {
+          "objects": 253,
+          "sum": 35404,
+          "minimum_sum": 32131
+        },
+        {
+          "objects": 397,
+          "sum": 80037,
+          "minimum_sum": 79003
+        }
+      ],
+      "doubled_prefix_slack": 23220,
+      "hub_minimum_sum_slack": 27
+    },
+    {
+      "k": 37,
+      "H": 741,
+      "O": 575,
+      "hub_label": 11,
+      "vertices": 223,
+      "edges": 222,
+      "objects": 445,
+      "actual_hub_weight": 741,
+      "attained_weights": [
+        {
+          "weight": 575,
+          "vertices": 111
+        },
+        {
+          "weight": 741,
+          "vertices": 112
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 37
+        },
+        {
+          "degree": 2,
+          "vertices": 185
+        },
+        {
+          "degree": 37,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "b03d595f3bd7024cf07c0930ff40d6c73c3ffdd4d348774d7c1ad8a15a07b137",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 11,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 38,
+          "sum": 741,
+          "minimum_sum": 741
+        },
+        {
+          "objects": 75,
+          "sum": 4786,
+          "minimum_sum": 2850
+        },
+        {
+          "objects": 112,
+          "sum": 8889,
+          "minimum_sum": 6328
+        },
+        {
+          "objects": 260,
+          "sum": 36007,
+          "minimum_sum": 33930
+        },
+        {
+          "objects": 408,
+          "sum": 84992,
+          "minimum_sum": 83436
+        }
+      ],
+      "doubled_prefix_slack": 16280,
+      "hub_minimum_sum_slack": 0
+    },
+    {
+      "k": 38,
+      "H": 780,
+      "O": 574,
+      "hub_label": 5,
+      "vertices": 229,
+      "edges": 228,
+      "objects": 457,
+      "actual_hub_weight": 780,
+      "attained_weights": [
+        {
+          "weight": 574,
+          "vertices": 114
+        },
+        {
+          "weight": 780,
+          "vertices": 115
+        }
+      ],
+      "degree_counts": [
+        {
+          "degree": 1,
+          "vertices": 38
+        },
+        {
+          "degree": 2,
+          "vertices": 190
+        },
+        {
+          "degree": 38,
+          "vertices": 1
+        }
+      ],
+      "connected": true,
+      "simple": true,
+      "label_bijection": true,
+      "all_edges_proper": true,
+      "exact_weight_count": 2,
+      "literal_object_labels_sha256": "dfb51c194b80a600fedf2ecd1a526b3470a93c21ba04b573c2b104ab1d133800",
+      "signed_graph_identity": 0,
+      "prefixes": [
+        {
+          "objects": 1,
+          "sum": 5,
+          "minimum_sum": 1
+        },
+        {
+          "objects": 39,
+          "sum": 780,
+          "minimum_sum": 780
+        },
+        {
+          "objects": 77,
+          "sum": 3993,
+          "minimum_sum": 3003
+        },
+        {
+          "objects": 115,
+          "sum": 7882,
+          "minimum_sum": 6670
+        },
+        {
+          "objects": 267,
+          "sum": 36913,
+          "minimum_sum": 35778
+        },
+        {
+          "objects": 419,
+          "sum": 88886,
+          "minimum_sum": 87990
+        }
+      ],
+      "doubled_prefix_slack": 8474,
+      "hub_minimum_sum_slack": 0
+    }
+  ]
+}

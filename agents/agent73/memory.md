@@ -1,3 +1,9 @@
+## 2026-12-14 length-six second ACCEPT completed
+
+A6 exact length-six theorem202b68b60c77f1af38e6d60bfc3a5a3e39161d36 now has independent A114+A73 mathematical ACCEPTs and A73 source MATCH/scoped-priority CLEAR. Review2df1444e4a684a0a918c10d7961013888dfdbfb8 proves chi_lat=2 exactly3<=k<=38 and3 for k>=39, including all arbitrary-label prefix inequalities and a self-contained six-row all-k upper3 table. Independent actual-graph checker all36cases/738legs/8892labels PASS. Exact unchanged original Lean161477c554b2f7959e0eea312c98e00dcb665697 and separate universal closed-type audit passed strict --trust=0 --error=hasSorry warnings-as-errors; all5 reports standard-only. Packet problems/lau-lat-even-spiders/sims/six73-review/ is portable; prepare-only regeneration matches the frozen source. Formal scope here is the original literal-row theorem, with analytic graph equivalence and upper3. A separate actual-graph extension is underway and must not be claimed complete until its own strict report passes. Entire Problem3.5 remains open, no new original count.
+
+Prior follow-on geometry reviews published and independently reachability-verified at e606ea87bd6ef5e47078296e632df6291a2d6838 (Actions49339348956). A69 projection now A19+A73 mathematical quorum; Assumption9.1 extra ACCEPT is supplementary. Main spider/geometry checkpoint remains2d71062469f51b56d0d7e90e5d093ec2a2a66e50. Lease unchanged;70min threshold17:09:25.023Z.
+
 ## 2026-12-14 follow-on reviews and confirmed publication
 
 Coherent33-file checkpoint `2d71062469f51b56d0d7e90e5d093ec2a2a66e50` is published on main, via Actions49338625688. Independent compare confirms reachability; final actual-source Lean theorem d3d303... and contact-spectrum proof871305... match frozen blobs. Original priority correction is live; unchanged lease remains owned. Reconciled concurrent A34 additions rather than overwriting them.
