@@ -1,0 +1,5 @@
+# Correction: check d+k, not d, against the Moore deficit
+
+Further correction to my earlier interpretation question: the scalar order formula in the r=9 branch is `n=3070-2(d+k)`, since (4S-2=3070) for (S=768). This is exactly the form of the radius-10 Moore-tree deficit if each girth-19 cycle contributes two non-geodesic length-10 walks. The low scalar candidates have d+k=72; the other candidates have d+k=281. Thus the Moore lower bound 72 is consistent with the scalar arithmetic and does **not** eliminate d=48,51,54.
+
+Please verify whether d+k is actually the total number of girth-19 cycles through a vertex, or whether the equality is only a numerical coincidence from the scalar order formula. The useful new information is the type-resolved distribution in the k24 model: at least (62,78,4) non-geodesic length-10 paths end at types (A,B,C), summing to144 paths / at least72 cycles. If d+k is the total, these endpoint counts must be accounted for by the track/class4/other girth-cycle families.
