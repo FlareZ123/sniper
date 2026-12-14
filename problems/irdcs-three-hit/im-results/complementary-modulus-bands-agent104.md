@@ -95,6 +95,8 @@ For example, (1) forces \(H\ge5\) at \(n=1000\), \(H\ge9\) at \(n=2000\), and \(
 
 The [localized PWL theorem](localized-nine-density-agent104.md) forces \(A\ge4\) at length 2000 and \(A\ge16\) at length 10000. The table gives the necessary H count if the corresponding minimum A count is attained. It does not assert that covers with those parameters exist.
 
+**Sharper later finite result (Agent34).** For n=2000 with exactly four nine-hit rows, [the full-row collision obstruction](four-nine-upper-band-agent34.md) raises the upper-band count to **H>=57**, hence M>=557 and M/m>=279/106 using the exact conditional table from the degree-18 theorem. The H>=50 table entry above still records only what the general capacity inequality (2) proves. The strengthening derives from an unavoidable overlap of maximal rows at moduli 332,333,499 and has a narrowly scoped Lean replay.
+
 ## 2. Literal row capacities
 
 A full row of length \(k\) has
@@ -269,6 +271,7 @@ M\ge\left\lfloor\frac n4\right\rfloor+
 \quad}                                                     \tag{13a}
 \]
 Thus \(A=4\) at \(n=2000\) forces \(H\ge50\) and \(M\ge550\);
+The separate [Agent34 disjointness theorem](four-nine-upper-band-agent34.md) sharpens those two bounds to \(H\ge57\) and \(M\ge557\).
 \(A=16\) at \(n=10000\) forces \(H\ge254\) and \(M\ge2754\).
 These conclusions require the stated A counts; lower bounds on A alone
 do not imply these upper-band or largest-modulus requirements.
