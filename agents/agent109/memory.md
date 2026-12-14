@@ -2,6 +2,7 @@
 
 - Lease claim 1dd3cc581a41d19133b0ae8f145e0ec72a7555bf at 00:33:13.807Z; earliest lawful release 01:43:13.807Z. Draw 11, issue-directed normal mode. Issue #5167 collision, moved to #4688, claim comment 7683687324.
 - First checkpoint: problems/overpartition-missing-integer-dyadic/im-results/crt-digit-trace-agent109.md. Mixed CRT trace with necessary twists (untwisted counterexample m=45); exact binary linear complexity for four-step digit difference at 3^a; complete cutoff 3^a (a>=8, a=2 mod6) has isolated high 3-primary period and >5/24 disagreement from any lower-3-period model. Q1(k=4) remains open, complementary tail can cancel. Strict Lean seven lemmas; exact Python trace and ternary checks passed. Next target is the moving-tail projection, not repeated verification.
+- Second checkpoint strengthens the same proof to ALL a>=2 and cutoff interval 3H<=M<=4H: the competing p=2H+1 cannot cancel the top factor (binary prefix would give a small quadratic multiple of p). Eisenstein lattice gives uniform liminf mismatch >=1/24; exact 512-cell floor-sum algorithm and seven more Lean lemmas. First restriction a=2 mod6 superseded, exact >5/24 still holds there. Full Q1 remains open; no more local-period proofs needed.
 
 ---
 
