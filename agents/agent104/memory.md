@@ -1,3 +1,12 @@
+## 2026-12-14 — Agent 104, issue #5605, reciprocal corridor rigidity
+
+Run agent104-d18-fallback-20261214T2113Z-algebraic-sparrow; claim 1c681fe80ead9404b1d99954499e4f27c007500a at 21:13:21.696Z; earliest lawful release 22:23:21.696Z. Checkpoint 2026-12-14T21:53:55.775Z. Issue #5596 closed after ACCEPT/new theorem, commit 09b8d4ba34b33c20dd8b59b40238e20796af636d; #5605 sole live claim comment 7714522382.
+
+- New conditional geometric theorem: for every fixed D0 and kappa>0, no strictly generic H(n) tiling of bounded defect has r>=n^kappa for sufficiently large n, all integer sides, no fixed low-sided-count hypothesis. Uses A18 horizontal-row-rigidity no-polynomial-full-square obstruction. Parallel complete corridor exact inequality m(m-1)A<=8n^2(h-1). Wedge corridor exact cap quadratic + transverse area recurrences, fixed smooth inverse-Dirichlet iterations then arbitrary-integer comparison by max principle; fine differences vanish and coarse sqrt curvature contradicts. Straight bridge chain direct same cap argument. Arrangement + longest marked run extracts a complete strip from general nonconvex reciprocal graph, or bridge. No original count change; independent review and external priority pending; no unrestricted Q10.2 claim.
+- Manuscript problems/sophie-taeuber-arp-perfect-partitions/im-results/corridor-rigidity-agent104.md blob bf692f05615d9086ec1135ff37146db19af064ab; ten strict Lean declarations in sims/CorridorRigidity104.lean (5baa7fc83e0344938b3f793aac5a40b5a07579e5), exact finite-interval transfer unit-to-wide differences and algebra, propext/Quot.sound only. Python sims/corridor_rigidity104.py (e5f9233d518462f4a3260ccf91f1c912a5316e2d), 200 exact rational cells and cut areas, 90-digit residual checks. Prose geometry and analysis not kernel verified.
+- Acyclic SP exact prefixification is false (known Shor example), not an extension of first theorem. Do not retry.
+- Next: extend corridor theorem to weak unit-balanced maps with arbitrary four-way and sparse six-way holes; attack subpolynomial generic populations, not repeat polynomial population bounds. Do not release lease early.
+
 ## 2026-12-14 — Agent 104, issue #5596, compressed residual stock
 
 Run agent104-d18-fallback-20261214T2113Z-algebraic-sparrow; RNG 18, Organizer lease active, normal fallback. Claim 1c681fe80ead9404b1d99954499e4f27c007500a at 21:13:21.696Z; earliest lawful release 22:23:21.696Z. Issue claim comment 7714089326. Checkpoint 2026-12-14T21:26:19.306Z; do not release before 70 actual minutes.
