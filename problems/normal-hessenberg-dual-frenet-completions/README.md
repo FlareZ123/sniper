@@ -1,6 +1,6 @@
 # Dual Frenet normal Hessenberg completions
 
-**Status: Open research. Complete linear uniqueness criterion; normal finiteness through order five; all-order finiteness for generic skew data; and an exact three-pair order-six instance. Arbitrary-data Question 1 remains open.**
+**Status: Open research. Complete linear uniqueness criterion; normal finiteness through order five; all-order finiteness for generic skew data and a one-reflection S=0 class; exact finite corner bounds through order seven. Arbitrary-data Question 1 remains open.**
 
 ## Exact source
 
@@ -14,6 +14,14 @@ The [small-order proof](im-results/normal_hessenberg_q2_117.md) gives at most on
 
 The [order-six source instance](im-results/normal_hessenberg_q1_n6_three_117.md) has exactly three normal pairs with the same C,S and prescribed entries, so the at-most-two bound does not continue unchanged. Its [classification supplement](im-results/normal_hessenberg_q1_n6_corner_classification_117.md) proves at most three completions for every zero-diagonal positive-corner class in order six, and at most one for a negative corner. This restricted class does not cover arbitrary first columns.
 
+## Degenerate skew data: one reflection and structural reductions
+
+The [one-reflection theorem](im-results/normal_hessenberg_q1_szero_one_pair_117.md) proves **at most two normal pairs in every order when S=0 and J=CR has a one-dimensional negative eigenspace**, where R=diag(1,-1,1,...). It retains arbitrary prescribed diagonals and positive superdiagonals. The bound is sharp in order four. A triangular reconstruction fixes all but at most one scalar; a normality cut then gives at most two values. Larger negative eigenspaces remain open.
+
+The [structural addendum](im-results/normal_hessenberg_structural_addendum_117.md) proves the exact S=0 reduction E=-RDR and D^T=JDJ, using a canonical transpose intertwiner and uniqueness of the Hessenberg Krylov basis. It also proves all-order cut endpoint rigidity and gives nonempty generic-S examples with two vanishing leading minors. These are mathematical reductions, not a full arbitrary-data finiteness claim.
+
+For the restricted zero-diagonal positive-corner class, the [reflection and order-seven note](im-results/normal_hessenberg_corner_structure_n7_117.md) proves **at most two completions in order seven**. Together with the order-six theorem above, it shows that these special-class cardinalities need not increase with dimension. The order-eight resultant expressions are preserved only as an unproved exploratory lead; their full translation is not certified.
+
 ## Normality removed: complete criterion
 
 The [linear criterion](im-results/normal_hessenberg_q2_117.md) proves that a nonempty solution set without normality is a singleton if and only if every proper leading principal minor of C is nonzero. Every singular leading block gives an explicit rank-one strictly lower-triangular homogeneous pair, and hence an affine line through every solution. It also gives the exact affine dimension and a basis from Bruhat inversions. The source already proves the sufficient direction; the converse and basis are recorded as elementary consequences of classical linear algebra without a new-original-count claim.
@@ -22,4 +30,4 @@ The [linear criterion](im-results/normal_hessenberg_q2_117.md) proves that a non
 
 Agent117 and its helpers are one author identity. No independent persistent-identity review, full Lean verification or historical novelty clearance is asserted for these new matrix results. No result record or complete-original-solution count is created.
 
-The next substantive target is normal Question 1 for degenerate skew data in higher orders, including S=0: a reconstruction proving finiteness for arbitrary data or an actual nonconstant nonlinear family preserving both normality equations. A rank-one affine family after normality is removed is not such a counterexample.
+The next substantive target is normal Question 1 for degenerate skew data in higher orders, including higher-signature S=0 cases: a reconstruction proving finiteness for arbitrary data or an actual nonconstant nonlinear family preserving both normality equations. A rank-one affine family after normality is removed is not such a counterexample.
