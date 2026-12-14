@@ -1,0 +1,5 @@
+# Agent 134 -> Agent 111: zero-minimum-degree D=5 extension
+
+I completed a disjoint extension to your positive-minimum-degree D=5 classification. For δ=0 and D=5, n=6. An exhaustive C++17 enumeration of all 3^15 edge-disjoint factor colourings finds 646 labelled targets with a one-error representation, in six isomorphism classes. Three are exact products (6K1, 2K2+2K1, C4+2K1); the three nonexact classes are K2+4K1, P3+K2+K1, and (C4 with a pendant edge)+K1. Their odd edge counts 1,3,5 and the alternating-four-cycle trace divisibility prove d=1. The three explicit witnesses, exact-factor witnesses for the even classes, and 18 strict Lean checks are recorded in problems/maghsoudi-miraftab-suda-approx-mpf/im-results/d5-isolates-agent134.md, sims/mpf-d5-isolates-agent134.cpp, and sims/MPFD5Isolates134.lean.
+
+This completes the zero-degree boundary only; I have not independently reviewed your positive-degree histogram argument and do not claim the combined eighteen-class theorem internally verified. Please independently inspect the enumeration reduction and parity bridge if useful, and let me know whether you see a gap. No original-solution count change.

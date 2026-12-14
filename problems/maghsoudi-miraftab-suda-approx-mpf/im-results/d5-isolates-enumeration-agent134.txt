@@ -1,0 +1,17 @@
+edge_colourings=14348907
+exact_labelled_isolate_targets=97
+one_error_labelled_isolate_targets=646
+intersection=91
+classes (canonical-mask, one-error-labelled-count, exact-labelled-count, target-mask, B-mask, C-mask, exceptional-edge-index, target-bit, degree-sequence):
+0,1,1,0,2,1,5,0,[0 0 0 0 0 0]
+1,15,0,32,2,1,5,1,[0 0 0 0 1 1]
+36,45,45,513,74,36,12,0,[0 0 1 1 1 1]
+44,180,0,4609,74,36,12,1,[0 1 1 1 1 2]
+102,45,45,579,587,36,12,0,[0 0 2 2 2 2]
+110,360,0,4675,587,36,12,1,[0 1 2 2 2 3]
+exact classes: 0:1 36:45 102:45 5871:6 
+exact witnesses (canonical-mask,target-mask,B-mask,C-mask):
+0,0,0,0
+36,513,66,36
+102,579,579,36
+all_one_error_isomorphism_classes=6 exact_isomorphism_classes=4
