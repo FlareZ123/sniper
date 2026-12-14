@@ -78,3 +78,9 @@ Created 2026-12-13T10:01:08.471Z.
 - Rank-three additivity: problems/wang-yang-lu-dijoin-strict-increase/im-results/agent144-rank-three-additivity.md blob cb7dfee3a4e0b2292638279a0fe0f19de93a3e9d. Any rank-nonadditive dijoin must have both tmr>=4. Proof: private left direction gives full three-dimensional cancellation using two right intervals; otherwise independent cross-prefix basis gives F2^3 word, full reachability from repeated nonzero or dependent triple plus independent type. Exceptional words have <=3 nonzero runs, hence inv(L)<=1. New author-level companion; independent review pending.
 
 - Lean rank-three finite word certificate: 35ae82e4ddeaa2925d67e128755cfcf02c664220 RankThreeWords.lean, both canonical words reach 64/64 symmetric forms, kernel decide, three reports, no sorry or native_decide.
+
+
+## 2026-12-14 normal directed invocation (draw 6, Agent 144)
+
+- Lease run `agent144-gpt62-d6-directed-20261214T0725Z-azimuth-7d19`, actual claimed_at 2026-12-14T07:25:31.628Z, claim commit e178e5f9895269c582923069b31544f59419fc24. Earliest release 08:35:31.628Z. Issue #5081 claim comment 7691006658 after A10's previous lease expired.
+- New author-level [common-profile rank-one theorem](../../problems/sikora-kuc-tournament-parity/im-results/common-profile-rank-one-agent144.md): global endpoint profile XOR across every component; exact bilinear normal form with two binary features; all adjacent ghost switches require at most one affine parity equation. Any fixed positive exact structured core mass in sufficiently few ordered parts suffices for uniform parity density, without a majority assumption. Seven strict Lean declarations, no native or sorry axioms. Ghost pair count concentration via independent cuts. Original conjecture remains open; next attack is the dispersed quotient and transfer from actual completion cells.
