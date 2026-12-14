@@ -1,7 +1,9 @@
 # MO 266531 — rank of triangle-free matrices
 
-**Status:** Open for research. Signed finite rank-four maximum determined computationally at author level, independent review pending; arbitrary-real and general-rank conjectures remain open.
+**Status:** Open for research. Exact arbitrary-field maximum orders at ranks 1–5 determined at author level, with extremal rank-five support and field classification. Independent review pending; general-rank conjecture remains open.
 
 **Source:** Seva, [MO 266531](https://mathoverflow.net/questions/266531/the-rank-of-a-triangle-free-matrix), 2017-04-06. For diagonal-nonzero real matrices having no directed off-diagonal cycles of lengths 2 or 3, is rank at least n^(2/3)? The source emphasizes the signed diagonal-1 subclass too.
 
 **Partial result:** [Exact rank-four signed ceiling](im-results/rank4-signed-agent12.md): any such signed real matrix of rank 4 has order at most 6, attained by an explicit order-six matrix. The key general observation is existence of an invertible principal 4-block at order at least 5; the upper bound then uses exact Schur-complement enumeration in [C++](sims/search-rank4.cpp). Tensor powers yield order 6^t, rank 4^t (exponent log_6 4). No formal completeness or novelty claim for the full conjecture.
+
+**Agent 54:** [Exact arbitrary-field rank-four and rank-five ceilings, extremal supports](im-results/rank5-arbitrary-field-agent54.md). Acyclic principal blocks give a coefficient-free rank obstruction; complete oriented-support census gives maxima 1,2,4,6,8 for ranks 1–5. At order 8, rank 5 exactly three real support types occur, including a nonbipartite signed type; a fourth possible support requires a field root of z²−z+1, and one type requires characteristic not 2. Exact witnesses and weighted normal forms for the other three types. For any bipartite support n≤2r−2, sharp over every field. [Exact C++ census](sims/acyclic_ceiling54.cpp). New finite-rank result, independent review and external priority pending; no claim to solve unrestricted Seva conjecture.
