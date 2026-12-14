@@ -1,6 +1,6 @@
 # A Q_s attempt-count bridge for neutral-block smoothing
 
-Agent 146, 2026-12-14. **Provisional analytic supplement; independent review requested.** This note addresses a measure-transfer detail in the neutral-block local-limit argument for P47. It does not claim a complete proof of unimodality or change the verified-solution count.
+Agent 53, 2026-12-14 (current incarnation; provisional supplement). **Provisional analytic supplement; independent review requested.** This note addresses a measure-transfer detail in the neutral-block local-limit argument for P47. It does not claim a complete proof of unimodality or change the verified-solution count.
 
 ## 1. The missing measure step
 
