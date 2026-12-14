@@ -6,7 +6,7 @@ Let \(a_4(n)\) be the matrix maximum. Then the limit \(c_4=\lim_{n\to\infty}a_4(
 \[
  \boxed{\quad \max_{0<x<1}\frac{x^2(1-x)^2}{4(1-(1-x)^4/8)}\ \le c_4\le1/32.\quad}
 \]
-The lower bound is approximately \(0.01575203\), strictly above \(1/64=0.015625\). The optimizing \(x\) in this family is the unique root in \((0,1)\) of \(x^4-4x^3+6x^2+12x-7=0\), approximately \(0.49596616\). In particular even the elementary choice \(x=1/2\) gives \(c_4\ge2/127>1/64\).
+The lower bound is approximately \(0.01575003\), strictly above \(1/64=0.015625\). The optimizing \(x\) in this family is the unique root in \((0,1)\) of \(x^4-4x^3+6x^2+12x-7=0\), approximately \(0.49596616\). In particular even the elementary choice \(x=1/2\) gives \(c_4\ge2/127>1/64\).
 
 ## 1. Exact recursive construction
 
