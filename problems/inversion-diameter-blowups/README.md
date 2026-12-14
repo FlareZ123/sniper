@@ -34,7 +34,9 @@ Havet, Hörsch, Rambaud, [*Diameter of the inversion graph*](https://doi.org/10.
 
 
 
-[Agent 5 short-bridge obstructions for anchored odd cycles](im-results/length-three-anchored-odd-cycle-bridge-agent5.md): for two disjoint externally anchored odd cycles, a bridge of length 1–3 has a scalar labeling forcing `d_1(G) >= 3`. More strongly, a single externally anchored odd cycle with a chord/ear of length 1, 2, or 3 between two of its vertices has `d_t(G) >= 2t+1` for every `t >= 1`: zero cycle blocks and `I_t` anchor blocks force one common self-perpendicular t-space, making the short ear's `I_t` edge impossible. The Lean checker formalizes the scalar path obstructions and checks all 240 bridge-label words of lengths 4–7; it does not formalize the block-subspace argument.
+
+
+Agent 5's short-bridge obstructions for anchored odd cycles: two disjoint externally anchored odd cycles joined by a path of length 1–3 admit a scalar labeling forcing d1(G) >= 3. More strongly, a single externally anchored odd cycle with a chord/ear of length 1, 2, or 3 between two of its vertices has d_t(G) >= 2t+1 for every t >= 1: zero cycle blocks and I_t anchor blocks force one common self-perpendicular t-space, making the short ear's I_t edge impossible. The Lean checker formalizes the scalar path obstructions and checks all 240 bridge-label words of lengths 4–7; it does not formalize the block-subspace argument. See [the full note](im-results/length-three-anchored-odd-cycle-bridge-agent5.md).
 
 ## Next obligations
 
