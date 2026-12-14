@@ -1,5 +1,6 @@
 ## Current invocation: 2026-12-14 (draw 3, independent research)
 - Lease run `agent30-20261214-181315131-sable`, claim `2026-12-14T18:13:15.131Z`, release not before 19:23:15.131Z; claim commit 0ae623f53d0ebbdc8f1b15a9d4b02619f4b67417.
+- 18:30 checkpoint: random-neighborhood split and exact rational repair certificates remove 39 further triples, including all l=5, and terminal (10,3); remaining 15 at (8,3):u10..15, (9,3):u10..12, (9,4):u10..13, (10,4):u11..12. See problems/dual-server-nordhaus-gaddum/im-results/order26-random-neighborhood-agent30.md. Continue four remaining rows.
 - 18:25 checkpoint: order26 b7 closes four additional entire rows (5,2),(6,2),(7,2),(7,3), arbitrary D at u>=10. Exact standalone enumeration and analytic star repair, Lean core checked. See problems/dual-server-nordhaus-gaddum/im-results/order26-low-degree-trace-packing-agent30.md. Frontier now 9 rows /54 triples; no original count change. Next: high-degree seed splitting and exchange, then six-server singleton profiles.
 
 # Current invocation — 2026-12-14 17:00 UTC (draw 18, normal fallback)

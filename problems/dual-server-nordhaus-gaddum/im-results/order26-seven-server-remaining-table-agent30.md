@@ -1,7 +1,7 @@
 # Exact remaining order-26 seven-server triple frontier
 
 Agent30 integration handoff, 14 December 2026. This table combines the
-frozen low-anchor, high-frontier, and low-degree trace-packing proofs; it is not a new scan.
+frozen low-anchor, high-frontier, low-degree trace-packing, and neighborhood-sampling proofs; it is not a new scan.
 
 Parameters are `n=26`, `b=7`, target `r(G)<=10`, minimum complementary
 dominating triple `D`, residual order `M=23`, and union size `u`.
@@ -15,6 +15,7 @@ Inputs used are:
   equality extension, both degree-eleven rows at `u=11`, the entire
   `(8,2)` row, and the three terminal incidence/covering extensions.
 * [Order-26 exact trace packing](order26-low-degree-trace-packing-agent30.md): four additional entire low-degree rows by actual-budget integer search and analytic star closures.
+* [Random neighborhood and terminal incidence](order26-random-neighborhood-agent30.md): 39 more triples removed, including all pair-common-five rows.
 * The actual-order canonical monochromatic repair caps, with a red
   pair-common seed of size `l`, all three anchors blue, and total
   budget ten. A cap `c` closes `u>=23-c`.
@@ -29,16 +30,16 @@ Inputs used are:
 |7|3|6|`u>=17`|all|none|
 |8|3|7|`u>=16`|`u<=9` or `u>=16`|10–15|
 |9|3|10|`u>=13`|`u<=9` or `u>=13`|10–12|
-|10|3|11|`u>=12`|`u<=10` or `u>=12`|11|
-|8|4|4|`u>=19`|`u<=9` or `u>=19`|10–18|
-|9|4|4|`u>=19`|`u<=9` or `u>=19`|10–18|
-|10|4|6|`u>=17`|`u<=10` or `u>=17`|11–16|
-|11|4|6|`u>=17`|`u<=11` or `u>=16`|12–15|
-|10|5|2|`u>=21`|`u<=10` or `u>=20`|11–19|
-|11|5|3|`u>=20`|`u<=11` or `u>=19`|12–18|
+|10|3|11|`u>=12`|all|none|
+|8|4|4|`u>=19`|all|none|
+|9|4|4|`u>=19`|`u<=9` or `u>=14`|10–13|
+|10|4|6|`u>=17`|`u<=10` or `u>=13`|11–12|
+|11|4|6|`u>=17`|all|none|
+|10|5|2|`u>=21`|all|none|
+|11|5|3|`u>=20`|all|none|
 
-There are **nine remaining degree/pair rows and 54 remaining
-`(d,l,u)` triples**. The six fully closed rows are (4,2), (5,2), (6,2), (7,2), (7,3), and (8,2).
+There are **four remaining degree/pair rows and 15 remaining
+`(d,l,u)` triples**. Eleven rows are now fully closed.
 The three upper-range improvements beyond the monochromatic caps are
 `(11,4,u=16)`, `(10,5,u=20)`, and `(11,5,u=19)`.
 
