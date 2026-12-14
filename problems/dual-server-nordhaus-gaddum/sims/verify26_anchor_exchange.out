@@ -1,0 +1,8 @@
+PASS degree 10, pair 4, u=11,12 incidence
+PASS 8 3 10 {'score': 234, 'one-bin': 1220, 'two-bin': 200} worst 13/15
+PASS 9 3 10 {'score': 116, 'one-bin': 1199, 'two-bin': 168, 'empty-bin': 171} worst 13/14
+PASS 9 3 11 {'score': 408, 'one-bin': 1634, 'two-bin': 326, 'empty-bin': 228} worst 9/10
+PASS 9 3 12 {'score': 1052, 'one-bin': 2108, 'two-bin': 478, 'empty-bin': 292} worst 55/56
+PASS 9 4 10 {'score': 116, 'one-bin': 1199, 'two-bin': 168, 'empty-bin': 171} worst 13/14
+PASS 9 4 11 {'score': 382, 'one-bin': 1856, 'two-bin': 150, 'empty-bin': 208} worst 9/10
+PASS all eight additional union triples

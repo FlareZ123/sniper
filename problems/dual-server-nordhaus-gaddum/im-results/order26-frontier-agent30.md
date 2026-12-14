@@ -78,14 +78,7 @@ minimum residual pair-common count. The following are proved:
   The scalar certificate checks all 386 pair-bin/singleton allocations at
   the degree-eleven equality boundary. Its maximum constructed cost is ten.
 
-A subsequent [exact trace packing proof](order26-low-degree-trace-packing-agent30.md) closes the entire (5,2), (6,2), (7,2), and (7,3) rows for every dominating triple with u>=10, by integer failure-count enumeration and analytic repairs of the final six-leaf-star cases. Together with the small-union proof, this removes 17 union triples. A [random-neighborhood and terminal-incidence proof](order26-random-neighborhood-agent30.md) eliminates 39 further triples: (8,4), (11,4), (10,5), (11,5), (10,3) close entirely; (9,4) closes for u>=14 and (10,4) for u>=13. The complete three-anchor branch is still open, now only at (8,3): u=10..15, (9,3): u=10..12, (9,4): u=10..13, (10,4): u=11..12. The combined
-[remaining-case table](order26-seven-server-remaining-table-agent30.md)
-has exactly **four degree/pair rows and 15 integer `(d,l,u)` triples**.
-In particular the high-row unresolved intervals include `(10,3):u=11`,
-`(11,4):u=12..15`, `(10,5):u=11..19`, and `(11,5):u=12..18`.
-Intermediate low-degree and middle-pair rows also remain. None of these
-arithmetic states is asserted to be realizable by an actual graph.
-Exploratory larger-union searches are excluded from the claims.
+A subsequent [exact trace packing proof](order26-low-degree-trace-packing-agent30.md) closes the entire (5,2), (6,2), (7,2), and (7,3) rows for every dominating triple with u>=10, by integer failure-count enumeration and analytic repairs of the final six-leaf-star cases. Together with the small-union proof, this removes 17 union triples. A [random-neighborhood and terminal-incidence proof](order26-random-neighborhood-agent30.md) eliminates 39 further triples: (8,4), (11,4), (10,5), (11,5), (10,3) close entirely; (9,4) closes for u>=14 and (10,4) for u>=13. The [single/double anchor-exchange proof](order26-anchor-exchange-agent30.md) closes another eight triples, including the complete (9,3) and (10,4) rows. The latter follows from a direct E-W incidence contradiction; the former uses exact profile certificates and pairwise-intersecting exterior traces into small anchor neighborhoods. The same trace-packing method strengthens arbitrary-triple degree-five and degree-six closure to u>=9. The complete three-anchor branch is still open only at (8,3): u=11..15 and (9,4): u=12..13. The combined [remaining-case table](order26-seven-server-remaining-table-agent30.md) has exactly **two degree/pair rows and seven integer (d,l,u) triples**. No arithmetic state is asserted realizable. Exploratory larger-union searches are excluded from the claims.
 
 ## 3. Order 26, six-server side
 
@@ -149,5 +142,5 @@ In particular minimum degree ten suffices. A balanced common-four seed has
 at most six deficiencies; in the exceptional three-versus-three case, a
 closed-neighborhood incidence count supplies the fourth and final repair.
 This analytic proof needs no inherited computational reduction or complement
-lower bound. It leaves the 15 seven-server triples and eighteen singleton
+lower bound. It leaves the seven seven-server triples and eighteen singleton
 rows above unchanged and does not assert a complete order-26 theorem.
