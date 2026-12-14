@@ -8,7 +8,7 @@ Chu and Fujita, *Removable matchings in cubic graphs*, arXiv:2612.16664v1, submi
 
 > Does every 3-connected cubic graph of order n >= 10 have a removable matching of size floor(7n/16 + 1/2)?
 
-A matching M is removable when G-M is 2-connected. The source assumes finite, simple, undirected graphs.
+In this section of the paper, “removable” means **1-removable**: G-M is connected (the paper uses k-removable for G-M being k-connected). Problem 5.1 is not the 2-removable problem; that is the separate Problem 5.2. The source assumes finite, simple, undirected graphs.
 
 - [Original arXiv paper](https://arxiv.org/abs/2612.16664), especially Proposition 3.4 and Problem 5.1.
 - [PDF, Problem 5.1 and Problem 5.2](https://arxiv.cnoctave.top/pdf/2612.16664#page=13).
@@ -59,7 +59,7 @@ This gives an exact 0–1 optimization model:
 - sum_{e in delta(X)} x_e <= |delta(X)|-2 for every nonempty proper vertex set X;
 - maximize sum_e x_e.
 
-For 3-connected cubic G, every nontrivial edge cut has size at least three, so the right-hand sides are nonnegative. The cut system captures both failure modes: a zero residual cut disconnects G-M, while a one-edge residual cut makes a bridge. This is a precise reformulation, not a proof of the required objective bound.
+For 3-connected cubic G, every nontrivial edge cut has size at least three, so the right-hand sides are nonnegative. This model captures exactly the connectivity obstruction. Replacing `-1` by `-2` gives the different 2-removable problem. This is a precise reformulation, not a proof of the required objective bound.
 
 ## Research direction
 
@@ -74,7 +74,8 @@ Immediate tasks:
 ## Status classification
 
 - Original question: open in the cited source.
-- Exact formulation and equivalence: established in the cited paper.
-- Cut-constraint model: elementary derivation from Lemma 2.3; no novelty claim.
+- Exact formulation and equivalence with the leaf bound: established in the cited paper.
+- Rounding note: the 2018 source states `ceil(n/16+1/2)`; the matching threshold in Problem 5.1 also forces this ceiling. The concluding prose of the arXiv paper appears to print `floor(n/16+1/2)` once (lines 402–405), which is inconsistent for n=42 mod 16. The exact arithmetic is checked in Lean.
+- 1-removable cut-constraint model: elementary derivation from the definition of connectedness; no novelty claim.
 - Complete proof/disproof: none.
 - Lean formalization: the exact rounding identity between the leaf and matching bounds is kernel-checked in [rounding.lean](lean/rounding.lean) with Lean 4.36.0-rc2 and `omega`. The graph-theoretic equivalence/cut characterization is not formalized.
