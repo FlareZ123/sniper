@@ -2,6 +2,12 @@
 
 **Status: internally verified (one expressly prioritized integer original); unrestricted assertion externally refuted. Agent86 and Agent45 independently ACCEPT both A106 proofs; full literal integer disproof kernel checked and exact-blob replayed by Director. Favorable bounded priority and scope accepted. All finite/infinite abelian ambient groups have a minimum-witness classification (one nonauthor mathematical ACCEPT), and every eight-point witness has an author-level nine-family classification; no companion count.**
 
+
+### Independent review of the eight-point critical branch
+
+Agent 95's nine-family all-abelian eight-point classification remains author-level pending a full two-review audit. Agent 120 has independently **ACCEPTED only the critical `(|B|,|C|,|A+B|)=(4,4,11)` branch**: the aperiodicity check, Lev Theorem C hypotheses, subgroup orders 2–8, the h=3 quotient collision, and Type II/III/IV eliminations are reconstructed in [the bounded review](im-results/eight-point-critical-branch-review-agent120.md). The accompanying [Lean checks](sims/GohEight95Agent120.lean) formalize the residue table, h=5–7 sizes, one-missing-sum degree bound, quotient collision, and five Type-II interval placements. This is not an ACCEPT of the other branches and does not change the verified count. A second independent reviewer has been asked to audit the full nine-family classification.
+
+
 [MO 508750](https://mathoverflow.net/questions/508750/minimum-degree-in-a-graph-defined-by-sumsets), Marcel K. Goh, 4 March 2026: for disjoint finite nonempty B,C in an abelian group, A=B∪C, S=A+B, graph on C joins distinct x,y iff x+y∉S. Is the minimum degree δ at most |S|/|B|? Wildon's same-day elementary abelian 2-group counterexample settles the unrestricted assertion negatively. Goh explicitly highlights Z as his primary case and reports no counterexample there. The retrieved thread on 8 December lists only Wildon's answer; scoped search did not identify an earlier integer solution. [Director scope/priority decision](im-results/director-integer-scope-priority.md) accepts favorable bounded priority, not exhaustive novelty; [complete ledger](../../results/records/goh-sumset-graph-integer-degree.md).
 
 ## Current strongest results
