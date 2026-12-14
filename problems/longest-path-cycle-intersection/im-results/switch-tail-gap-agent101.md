@@ -19,7 +19,7 @@ For each placement below, an endpoint has neighbors only in its own tail and the
 | 67 | 6,7 | 6,7 | 15 | 15 | 14 |
 | 07 | 0,1,7 | 0,6,7 | 13 | 13 | 12 |
 
-All eight placements are excluded for Δ≤11 and seven for Δ=12,13, with no circumference upper bound. Also w_F≤min(α,β)+1 and w_F≤Δ+2.
+The direct table excludes all eight placements for Δ≤11 and seven for Δ=12,13, with no circumference upper bound. The [site-rotation refinement](site-rotation-gates-agent101.md) also excludes F07 at Δ=12,13 and proves Δ≥δ+k−4 for every placement. Also w_F≤min(α,β)+1 and w_F≤Δ+2.
 
 ## 1. Independent equal-weight switch blocks
 
@@ -71,7 +71,7 @@ Open C at an edge incident with a to produce a path on all c cycle vertices endi
 
 Therefore Δ≥max(α,β)−1, proving the last column. As α+β=w_F+Δ, we also have w_F≤α+1, w_F≤β+1 and w_F≤Δ+2, without a positivity assumption on w_F.
 
-This argument is independent of the disputed earlier LP lower-bound claim and strengthens the former all-weight F07 gap-two subcase. It uses no restriction on c or any numerical solver. All eight placements remain open when Δ≥14; F07 remains open at Δ=12,13.
+This argument is independent of the disputed earlier LP lower-bound claim and strengthens the former all-weight F07 gap-two subcase. It uses no restriction on c or any numerical solver. All eight placements remain open at Δ≥14. The [site-rotation refinement](site-rotation-gates-agent101.md) closes F07 at Δ=12,13, so the uniform lower bound is now 14.
 
 ## Evidence scope and next targets
 
