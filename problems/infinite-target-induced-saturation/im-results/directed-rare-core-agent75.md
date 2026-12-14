@@ -29,7 +29,7 @@ Split the affected copies into three classes.
 
 **Affected rare copies that embed into an abundant type.** For each such affected source copy (C), choose one abundant type (D(C)) with (C\preceq D(C)). For each (D), reserve distinct unedited copies of (D) for the finitely many affected rare sources assigned to it. Map all source (D)-copies bijectively onto the remaining (D)-copies, excluding both the affected copies and the reserved targets. Removing finitely many copies from an infinite multiplicity leaves the same cardinality, so these bijections exist. This handles all affected copies outside (R_0) and all abundant source copies without collisions.
 
-It remains to handle the (r\le2) affected source copies whose types lie in (R_0). If (r=0), nothing remains. Otherwise directedness gives a type (B_0\in R_0) into which all their types embed. Since the quotient poset has no maximal element, recursively choose representatives
+It remains to handle the (r\le2|Delta|) affected source copies whose types lie in (R_0). If (r=0), nothing remains. Otherwise directedness gives a type (B_0\in R_0) into which all their types embed. Since the quotient poset has no maximal element, recursively choose representatives
 [
 B_0\prec B_1\prec B_2\prec\cdots
 ]
