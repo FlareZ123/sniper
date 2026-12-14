@@ -63,13 +63,13 @@ theorem contraction_invariant {V : Type u} {E J : V → V → Prop}
     (T b → Reach J a b) ∧
       (¬ T b → ∃ x, T x ∧ Reach J a x ∧ Segment E T x b) := by
   induction p with
-  | refl a =>
+  | refl =>
       constructor
       · intro _
         exact Reach.refl a
       · intro hn
         exact False.elim (hn ha)
-  | @tail a b c _ e ih =>
+  | @tail b c _ e ih =>
       rcases Classical.em (T b) with hb | hb
       · have rab := ih.1 hb
         constructor
