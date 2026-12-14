@@ -38,6 +38,7 @@ For a=0 this is F(u)=F(u). This proves the claim.
 
 - In characteristic two, the scalar endomorphism is the identity on the prime field F₂; hence F(u+1)=F(u)+1 is the special case a=1 of full scalar-translation equivariance.
 - In a larger coefficient field, do not silently identify σ with the identity: non-surjective field endomorphisms are possible in general.
+- If k is finite, σ is automatically surjective because it is an injective self-map of a finite set. Composing F with σ⁻¹ preserves multiplicativity and successor and normalizes the scalar restriction to the identity. Thus finite-field searches may assume F fixes every coefficient; this normalization is not justified for arbitrary infinite fields.
 - The result does **not** imply F(u+v)=F(u)+F(v) for arbitrary non-scalar u,v. In particular, it does not contradict the required F(x)=F(y)=0, F(x+y)=1 configuration.
 - The practical reduction for factorization-collision arguments is that every scalar shift u+a has a forced value. This can be used to normalize collision equations over all coefficients without making an invalid additivity assumption.
 
