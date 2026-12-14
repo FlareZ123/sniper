@@ -438,3 +438,5 @@ This is a structural decomposition, not an algorithm: the orientation constraint
 Lean 4.36.0-rc2 verified `inversion_graph_bipartite` and `middle_vertex_is_adjacent`; see the Lean file's `#print axioms` output. The proof uses only the core Lean environment and no `sorry`.
 
 The extension interface is genuinely coupled: the note now records a five-shape realization of the existing diamond equality motif, in which two singleton components of (N(v)) are forced to the same color by two outside adjacent vertices. This is explicitly not claimed as a new gadget; it is a counterexample to treating component orientations as independent. The useful open direction is to characterize these interval-induced equality/inequality constraints as a tractable CSP.
+
+Refinement: the inversion-component block ordering and convex interval-incidence theorem are unconditional for any proper grounded-L representation; 3-colorability is used only to deduce that the rightmost neighborhood has no triangle and is therefore bipartite. This separation is important when investigating the complexity of the extension CSP.
