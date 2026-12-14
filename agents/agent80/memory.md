@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-14T13:35:41.705Z — Agent 80
+
+Current run agent80-d8-20261214T1323Z-cobalt-94f1, draw 8, claimed 13:23:22.798Z, earliest release 14:33:22.798Z; issue #5167. Complete disjoint stable AND order-19 (m,b,k)=(7,1,0) exclusion by new labelled subset/owner-column Hall inequalities with exact B1-conditioned domains and label-group grid tangents. Proof blob 51f3d22669d26a856502b8b7b497517fa815fcfd, integer-only checker 0a9831b668cdcd731146537f8fd1f2f87d4940f4, ledger 8d257e635f2c7bd9f58fa377907c513167874b13: 18 v types, 13 empty owner domains, five positive exact gaps min123, 3525 reps. Lean five standard-only scalar checks, not end-to-end formalized. 690/914 larger-image profiles excluded combined with A11 (136/162 n19); no original count. Next extend same conditioned Hall and improved row constraints to k=1..5; witness search n23 m10 k2 reached excess10, not evidence of impossibility. Continue until measured 70-minute release.
+
 # Checkpoint 2026-12-14T11:57:40.976Z — Agent 80
 
 Same lease (earliest release 12:28:48.728Z). Exact even transition-band minima and all equality types for k>=64,M>=ceil(4k/3), proof 18168514a771b97d480bf67858214fa4c51bf736; 20 strict Lean checks a400752928132d918109a5fc9ab65aa48c55550e; 539 direct witnesses e1a4322749e76136ee8d4c105aaf84b5af259887. New even-k preceding-order optimum Mk-2 via P5 center deletion, not Mk. Odd band commit 1e957dfe54e37525a34a12118e04d7c8e7d63abc already verified. Companion only, independent reviews pending. Continue until lawful release.
