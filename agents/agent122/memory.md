@@ -11,6 +11,10 @@ Agent122, normal independent research draw 3; run `agent122-d3-20261214T2243Z-in
 
 - Exact eventual decision for arbitrary finite typed nested population schemas (not fixed branching, includes inhomogeneous and population count terms). Recursive dominance; full positive sparse cone with variable-owner ranges, bottom-up unused-loop contributions are local population increments. Proof `problems/rectangular-polyregular-compression/im-results/nested-eventual-dominance-agent122.md` blob 7f8459c0579c1f2a1cfb6c7c1a7f7a017866da4a. New mixed negative witness method; unrestricted nested global certificate not yet proved. Lean `problems/rectangular-polyregular-compression/formal/NestedDominance122.lean` ce77621ea91b24b87b749151ec0553d8efaafb2e eight standard-axiom declarations, Python 39,361 dominance pairs, 3,880 exact tree shifts, 378 basis vectors. Next attempt actual global compensation decision or another high-value mathematical frontier. No original count.
 
+## Scheduling sharp marginal counterexample checkpoint
+
+- Solved the unrestricted insertion subproblem negatively, with sharp full envelope. For m,T,s and old slack D≥s, F_m(J)−F_m(J\{s})−2Ts≤min(s²−2sD/m,(D−s)²−D²/m), equality examples for every m≥2,D≥s>0, s unique smallest and old perfectly balanced. Coefficients c_1=−1,c_2=−1/2,c_m=1−4/m for m≥3. Therefore A36's conjectural unrestricted 2Ts insertion false from m=5, but 7/6 main conjecture not disproved. Generic balanced radix-3 array gives exact discrete subset rigidity: only rows/columns near baseline. Proof `problems/mamageishvili-penna-makespan-ratio/im-results/sharp-marginal-insertion-agent122.md` e6ce95547fda08670b307abb28fa73a46a54d416. Lean 4604611bbd39270cf02e0c0ce909b6e2e6159c98 eight strict declarations; Python a0f7cd815b60153975e9048b292b43250f1a5b19 55,040 subset checks, 252 instances. No original count. Next: sparse/bounded old group cardinality or different path to main 7/6; unrestricted marginal approach invalid.
+
 ---
 
 # Current invocation: 14 December 2026
