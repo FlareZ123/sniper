@@ -60,9 +60,29 @@ Let `r=E mod D`, `b=floor(E/S)`, `u=E mod S`, with `S,D>=1`. Then
 r*(D-r) <= Z_required
           <= (S-u)*b*(D-b)+u*(b+1)*(D-b-1).             (B)
 ```
-Also reject unless `0<=F<=SD` and `0<=E<=SD`.
+Also reject unless `0<=F<=SD` and `0<=E<=SD`. A stronger canonical-word test is available below.
 
 Proof of the lower bound: `g(b)=b(D-b)` is subadditive under merging masses while their sum is at most `D`; repeatedly move unit mass from the smaller positive coordinate to the larger until all but at most one coordinates are 0 or D. The remaining coordinate is `r`, giving the bound. Proof of the upper bound: `g` is discretely concave; balancing unequal `b_i` increases `sum g(b_i)`. Its maximum is at `S-u` copies of `b` and `u` copies of `b+1`. These are **necessary** tests; the canonical word and run ordering impose additional restrictions, so passing (B) does not certify realizability.
+
+### Exact canonical-word moment test
+
+The canonical core word begins in zero and ends in one. Thus one of the `S` zero positions has `b_i=0`, and every zero has `b_i<=D-1`. Conversely, any multiset of `S-1` integers `0<=b_i<=D-1`, together with the distinguished initial zero, can be sorted and placed between successive ones to form a canonical word with exactly these moment counts. In particular `E<=(S-1)(D-1)` is necessary.
+
+Define a finite polynomial (truncated to `u`-degree `S-1`)
+```
+T_{S,D}(u,v,w) = prod_{b=0}^{D-1} (1-u*v^b*w^{b*(D-b)})^{-1}.
+```
+Then **there exists a canonical word with the prescribed `S,D,E,Z` if and only if**
+```
+[u^(S-1) v^E w^Z] T_{S,D} > 0.                            (C)
+```
+Indeed the exponent of each factor selects the number of zeros with precisely `b` preceding ones; sorting these choices gives a unique canonical word. The coefficient is actually 0 or 1 for each fixed multiplicity vector, summed over such vectors. Condition (C) can be decided by an exact sparse integer dynamic program before rational-matrix reconstruction; it is a complete feasibility test for these four *statistics*, not a test of the full spectrum.
+
+A sharper interval follows from (C). For `D>=2`, put `N=S-1`, `k=floor(E/(D-1))`, `r=E mod (D-1)`, `b=floor(E/N)`, `u=E mod N` when `N>0`. Then
+```
+k*(D-1)+r*(D-r) <= Z <= (N-u)*b*(D-b)+u*(b+1)*(D-b-1). (D)
+```
+For `D=1` or `N=0`, necessarily `E=Z=0`. The minimum in (D) concentrates mass at `D-1` (discrete concavity) and the maximum balances all `N` entries. The bounds are **attained by canonical words** for every feasible `E`, though intermediate integer `Z` values may be missing; (C) detects those holes exactly. In particular the earlier weaker (B) is valid but (C) and (D) should be preferred for pruning.
 
 This is a nontrivial extra filter beyond (5) and (5a): the third coefficient must encode a valid nonnegative integer count of one–zero–one triples and meet exact finite-moment bounds. In particular it may eliminate reflected-factor allocations without building or decoding `M(-1)`. No bound on how many allocations survive is asserted.
 
@@ -70,4 +90,4 @@ This is a nontrivial extra filter beyond (5) and (5a): the third coefficient mus
 
 The identity was independently checked with exact SymPy polynomial recurrence on 120 deterministically generated canonical words (1–4 one runs, 1–4 initial zeros, subsequent zero runs of lengths 1–3, one-run lengths 1–4, `1<=t<=8`). The direct alternate-column recurrence starts with `A=x^{s_0}`, `B=-x^{s_0}+2(s_0-1)x^{s_0-1}`, then appends zero via `(A,B)->(xA,xB+2A)`, one via `(A,B)->((x+2)A-2B,(x+2)B)`; set `C=(z-t/2)A-(t/2)B` at `x=z-1`. Every resulting coefficient agreed with (A). This is a regression, not the proof; the displayed shear expansion and integer concavity prove the universal statement.
 
-The new filter has **not** been run over the complete finite factor-allocation corpus, and no spectral collision or universal uniqueness proof is claimed. Immediate next test: add (A),(B) to the existing reflected-factor enumerator, compare survivors against (5a), and analyze the remaining ambiguity with sharper order constraints on the `b_i`.
+The exact feasibility characterization (C) was independently cross-checked against direct canonical zero-position multisets for every `1<=S,D<=6`; all tests passed. The new filter has **not** been run over the complete finite factor-allocation corpus, and no spectral collision or universal uniqueness proof is claimed. Immediate next test: add (A),(C) to the existing reflected-factor enumerator, compare survivors against (5a), and analyze the remaining higher-moment ambiguity.
