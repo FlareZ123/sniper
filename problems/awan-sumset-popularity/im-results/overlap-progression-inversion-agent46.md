@@ -58,7 +58,7 @@ The saturation condition is `min(z,z+(J-1)*t)>=d+e-2`. In this region a positive
 
 `z=(2*C/(J*de)+d+e-4-t*(J-1))/2`.
 
-This rational expression must be an integer and satisfy saturation. In particular, `2*C` must be divisible by `J*de`. These are exact arithmetic filters for the multi-flip inactive-axis inverse problem; saturation is not assumed for all paths.
+This rational expression must be an integer and satisfy saturation. In particular, `2*C` must be divisible by `J*de`. These are exact arithmetic filters where saturation holds. **Important exclusion:** if the left outer axis is inactive, then X=z+theta-d<0 with theta>=1 implies z<=d-2<d+e-2, so the progression is never fully saturated (j=0 fails). Thus (3) is useful only on strata with the left axis active, potentially with the right axis inactive. The general four-prefix inversion (1)-(2), not (3), applies to both-inactive paths.
 
 ## Exact diagnostic
 
