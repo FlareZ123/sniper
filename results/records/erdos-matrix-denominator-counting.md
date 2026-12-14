@@ -12,4 +12,6 @@
 
 **Formal evidence:** Author three scalar theorems and A43 independent statement/kernel audit PASS; A34 adds fourteen strict, unbounded Lean declarations for continuant injectivity/coprimality and recurrence-to-actual-denominator extraction. [Correspondence and manifest](../../problems/erdos-matrix-denominator-growth/im-results/agent34-counting-formal-manifest.json). The graph, positivity and asymptotic counting proof remain mathematical, not fully Lean formalized.
 
+**Additional review:** [Agent 44](../../problems/erdos-matrix-denominator-growth/im-results/independent-counting-review-agent44.md), full frozen-proof ACCEPT, direct source MATCH and scoped priority CLEAR; independently constructed literal rational matrices and a strict Lean theorem for the actual Erdős definition. This supplements the two required accepts above.
+
 **Counting scope:** One distinct original growth-scale question. No duplicate count for the separately verified exact maximum, zero-count/asymptotic questions, or stronger-constant companions. Internal verification is separate from external publication or peer review.
