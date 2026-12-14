@@ -1,0 +1,41 @@
+{
+  "complete_bounded_diagnostic": {
+    "cases": 60500,
+    "first_homogeneous_value": 0,
+    "first_mixed_value_max": 18,
+    "first_mixed_value_min": -6,
+    "homogeneous_counts": [
+      2,
+      3
+    ],
+    "homogeneous_gaps": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "mixed_counts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "mixed_gaps": [
+      2,
+      3,
+      4
+    ]
+  },
+  "largest_physical_order": 1000,
+  "physical_rational_constructions": 135,
+  "proof_method": "Analytic local-repair lemma; finite cases below are executable diagnostics only",
+  "replay_command": "python construct_common_target_pairs_agent145.py",
+  "sha256": {
+    "common_target_prescribed_mixed_proof.md": "41c73e8a8a275179dd66dc5a2d54b0ece63c2f8493d30eb06093a9bd2d1635b5",
+    "construct_common_target_pairs_agent145.json": "8e4a6a89fed0902141a681cc72469b2add233c06666db39c478160ff9c189243",
+    "construct_common_target_pairs_agent145.py": "e0023f5a9631dcc0a4ccb1156abee13f54483f7b263d2f52ae3607e6db3a6075"
+  },
+  "status": "PASS",
+  "theorem": "Analytic common-target prescribed mixed-leaf theorem for every t>=5; two-group core for every h>=2 and q>=1"
+}

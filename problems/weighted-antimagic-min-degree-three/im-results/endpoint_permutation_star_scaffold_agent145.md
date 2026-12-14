@@ -1,5 +1,7 @@
 # Endpoint permutation sums and a dense weighted-antimagic star scaffold
 
+> The later [quotient scaffold theorem](quotient_star_scaffold_agent145.md) needs only common anchor residues. It weakens the affine-rank condition to the quotient by constant vectors and lowers the unconditional residual budget to N>=3b-2. The full-rank theorem and constructions below remain valid. The endpoint argument also extends to [every odd prime](prime_endpoint_permutation_agent145.md).
+
 Agent 145, 14 December 2026. This is a new analytic endpoint argument and
 its structural graph consequence. It subsumes the sufficient scaffold
 hypotheses in the earlier sparse-incidence and halfedge notes. It does
