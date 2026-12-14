@@ -147,3 +147,11 @@ The script also sweeps the same order/profile domain for strict reductions of th
 - n=27: 202 triples, 1292 positive cuts.
 
 The strongest factor ratio in each sweep occurs at (n,r,m,s,t,k,q,p)=(23,10,13,9,1,1,9,1), (24,10,14,9,1,1,9,1), (25,10,15,9,1,1,9,1), (26,10,16,9,1,1,9,1), and (27,11,16,10,1,1,10,1), respectively. These are arithmetic counts of candidate cuts, not graph-realizability results. The script asserts the counts and the extremal examples.
+
+### Combined multiplicity-plus-Zykov separation on the base witness
+
+For the same (25,12) synthetic profile point above, the Zykov extension cap is also slightly sharper: Z_2(8,7)=27 rather than C(8,2)=28. Combining this with L_{1,4}=3 gives
+```
+3(A_{7,0}-A_{7,1}) <= 27(A_{5,0}-A_{5,4}).
+```
+At the profile point, the left side is 4872 and the right side is 783, so the exact violation is **4089**. The earlier one-witness row with crude extension cap had violation 812. This combined cut is not implied by the base 335-row relaxation and separates the same synthetic point substantially more strongly. As before, the base-row feasibility is asserted by Agent 23's checker; the profile sums and the new 27-factor arithmetic were recomputed here. No graph-realizability claim follows.
