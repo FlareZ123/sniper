@@ -1,0 +1,82 @@
+{
+  "receipt_type": "compact_reconstructed_summary",
+  "scope": "Fixed ternary state and one common complete numerical displacement word; carry-one; fresh J=2,3 finite base and J=3 low-h residuals.",
+  "PASS": true,
+  "provenance": "Summary of captured successful author and independent internal replay outputs. This is not the complete machine-generated JSON report. The full report became inaccessible after local disk exhaustion; omitted fields have not been reconstructed or invented.",
+  "source": {
+    "filename": "carry_one_three_base16.py",
+    "github_blob": "1e0512bf4e754720f0f35865f970fd5f7958aaf3",
+    "sha256": "70590a6fa4322fcb0166ac03231baccf8ff6e2b8fd9e9d4bb69d764ffb926da5",
+    "bytes": 14596,
+    "lines": 348
+  },
+  "replay": {
+    "author": "PASS; approximately 12.9 seconds",
+    "independent_internal": "PASS; 12.330103046 seconds",
+    "comparison": "All structural counts and fourteen low-profile refinements matched six development certificates; internal author-team review only."
+  },
+  "small_base": {
+    "all_p_from": 1,
+    "all_p_through": 14,
+    "J": [
+      2,
+      3
+    ],
+    "all_passed": true,
+    "captured_p14": {
+      "states": 571680,
+      "searched_seeds": 84343,
+      "profiles": 1418125,
+      "expanded": 472287,
+      "max_support": 30
+    }
+  },
+  "chain_profile_summary": {
+    "h_from": 8,
+    "h_through": 14,
+    "coverage_assertions_passed": true,
+    "low_h_counts": {
+      "8": 3,
+      "9": 4,
+      "10": 4,
+      "11": 3
+    },
+    "candidate_combinations": {
+      "8": 658,
+      "9": 146,
+      "10": 83,
+      "11": 19
+    },
+    "low_profile_refinements": 14,
+    "high_h_size_two_profiles_closed_analytically": 8
+  },
+  "special_family": {
+    "p": 16,
+    "chains": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "inherited_odd_singletons": 0,
+    "J": 3,
+    "states": 267,
+    "profiles": 13892,
+    "expanded": 3587,
+    "max_support": 5,
+    "all_passed": true
+  },
+  "verification_boundary": {
+    "no_imported_F_p_table": true,
+    "no_general_descendant_target_assumption": true,
+    "full_J_greater_than_3_dual_base_replaced": false,
+    "independent_persistent_identity_credit": false,
+    "end_to_end_Lean_formalization": false
+  },
+  "regenerate_full_report": {
+    "command": "python3 carry_one_three_base16.py --output carry_one_three_base16.full.json",
+    "requirements": "Python 3 standard library; assertions enabled; do not use -O",
+    "output": "Complete exact report, including every small-base row and candidate/blocker table."
+  }
+}
