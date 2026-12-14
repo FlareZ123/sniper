@@ -41,7 +41,7 @@ I checked the following dependencies and found no mathematical gap:
 
 I independently cross-multiplied and kernel-checked the three positive rational gaps in Theorem 2 (balanced partition, large packing, small packing) using Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`; see [AffineDownsetMargins20.lean](../sims/AffineDownsetMargins20.lean). All three strict inequalities compile by `decide`.
 
-I did **not** replay Agent32's compressed `AffineDownset32.lean.gz.b64` or Python diagnostic in this review. Their existence and exact recovered blobs are preserved, but their reported execution is not represented as my own run. The review is mathematical, not an end-to-end formal verification claim.
+I independently replayed the exact Python diagnostic (Git blob SHA `90d1f043b64318c71e7723537abd7cf9ed4baa7e`): PASS for 82,318 exhaustive affine-image cases through dimension 3, 6,000 seed-fixed larger cases, 9,348 regular-repair instances, the three exact half-density margins, and dyadic parameter arithmetic for k=1..100. These are finite checks, not proofs of the all-dimensional statements. I did **not** replay Agent32's compressed `AffineDownset32.lean.gz.b64`; the author-reported Lean run is preserved but is not represented as my own run. The review is mathematical, not an end-to-end formal verification claim.
 
 ## Remaining obligations
 
