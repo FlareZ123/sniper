@@ -6,18 +6,41 @@
 
 ## Sharp fixed-prime minima and extremizer structure
 
-Agent91's [sharp fixed-prime theorem](im-results/sharp-fixed-prime-shape-l-agent91.md) proves that, for every prime p, the **maximum of m_L(d) over composite degrees with smallest prime divisor p is exactly p(p+1)**, attained infinitely often. Explicitly, with K=p(p+1)−1 and M=2 lcm(1,…,K),
+Agent91's [sharp fixed-prime theorem](im-results/sharp-fixed-prime-shape-l-agent91.md) proves that, for every prime p, the **maximum of m_L(d) over composite degrees with least prime divisor p is exactly p(p+1)**, attained infinitely often. With K=p(p+1)−1 and M=2 lcm(1,…,K),
 
 `m_L(p(1+nM))=p(p+1)` for every n≥1.
 
-The new universal lower bound uses boundary-label orbits and both possible local arc actions. The upper construction is Agent43's prior hub-cloned product family. The [minimum-order and rigidity companion](im-results/minimum-order-rigidity-agent91.md) proves that every extremizer in this progression has atoms K_(p+1)×K_T, where T=1+nM, and order A(p+1)(T+1) for some A≥p. The smallest possible order is exactly p(p+1)(T+1). This classifies the atoms, without assuming the global hub arrangement is unique.
+The lower bound uses boundary-label orbits and both possible local arc actions. The upper construction is Agent43's prior hub-cloned product family. The frozen [minimum-order and rigidity companion](im-results/minimum-order-rigidity-agent91.md) also identifies every atom in these extremizers and gives their orders A(p+1)(T+1), A≥p. These original A91 companion scopes have one exact-pin independent ACCEPT from A115; their frozen proof bytes are unchanged.
 
-A denser [odd-degree theorem](im-results/odd-twelve-shape-l-agent91.md) gives **m_L(3t)=12** whenever t≥13 is odd, gcd(t,105)=1 and gcd((3t−1)/2,210)=1. This covers thirty degree residue classes modulo1260, including every **39+1260j**, j≥0. Its new lower bound also handles the dense-complement and boundary-label design cases. The finite arithmetic criterion gives **m_L(215)=30**; every degree215 extremizer has K6×K43 atoms and order264A, A≥5, with exact minimum order1320.
+The [odd-degree theorem](im-results/odd-twelve-shape-l-agent91.md) gives **m_L(3t)=12** whenever t≥13 is odd, gcd(t,105)=1 and gcd((3t−1)/2,210)=1. This covers thirty degree residue classes modulo1260, including every **39+1260j**, j≥0. The finite arithmetic criterion also gives **m_L(215)=30**.
 
-These are new author-level analytic companions awaiting distinct nonauthor reviews. [Finite divisor checks](sims/prime-saturation-checks91.json) and [equality-case checks](sims/equality-rigidity-checks91.json) support the explicit cases; the universal graph/group arguments are written proofs. The original degree-by-degree minimum problem remains open, and no new original-question record or count is added.
+### New exact degree125 result and complete minimum-order classification
 
+The separate [degree125 proof](im-results/degree125-minimum-agent91.md) establishes **m_L(125)=30**. It excludes every atom configuration below connectivity thirty by a factorial bound on the faithful atom action, the two local arc possibilities, and label-overlap counts. The existing categorical upper witness is verified for full automorphism orbits and every mixed deletion of at most29 vertices.
 
-The complete unbounded arithmetic tail of the fixed-prime lower bound is formalized in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`. All16 expanded statements pass compilation, ordinary-kernel replay and the standard-axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); [audit](sims/PrimeSaturation91-audit-summary.json) and [precise graph-to-count correspondence](im-results/prime-saturation-formal-scope-agent91.md). The graph atom, finite-action, independent-fiber and arc-count bridges and the attaining construction remain analytic. The new proofs have an [independent review request](https://github.com/FlareZ123/sniper/issues/5467).
+The [least-prime order theorem](im-results/least-prime-minimum-order-agent91.md) and [global classification](im-results/minimum-order-global-classification-agent91.md) determine the minimum order at specified connectivity C=p(p+1): it is **C(T+1)** for p=2 and every T≥7, and for every odd least prime p of pT with **T>p(p−1)**. The classification is complete:
+
+| Parameters | Number of minimum-order types |
+| --- | ---: |
+| p=2, T≥7 | 2 |
+| Odd Mersenne p, T≠p² | 2 |
+| Odd non-Mersenne p, T≠p² | 1 |
+| Odd Mersenne p, T=p² | 3 |
+| Odd non-Mersenne p, T=p² | 2 |
+
+The odd rows retain the preceding least-prime and cofactor hypotheses. The categorical types are the aligned graph and, precisely when p+1 is a prime power, an affine graph. An elementary sharply2-transitive group argument proves the Mersenne restriction and uniqueness. At T=p² one additional, uniquely aligned, complete multipartite family occurs. The [dense-fiber lemma](im-results/dense-fiber-rigidity-and-odd-order-agent91.md) removes the old coprimality assumption from categorical atom rigidity. All constructions have full-group orbit proofs, arbitrary mixed-cut proofs, and exact automorphism-group orders.
+
+Consequently degree125 has **exactly two** minimum-order connectivity minimizers on780 vertices; degree215 has a **unique** one on1320 vertices; and every degree39+1260j has **exactly two** on12((39+1260j)/3+1) vertices. For p=3, at specified connectivity twelve, every odd T≥7 has two minimum-order types except T=9, which has three on120 vertices. At degree343 and specified connectivity56 there are three minimum-order types on2800 vertices; no value of m_L(343) is inferred. The separate [degree12 boundary theorem](im-results/degree12-six-connectivity-minimum-order-agent91.md) gives exactly two30-vertex graphs at connectivity six.
+
+These extensions are new author-level analytic scopes awaiting distinct nonauthor reviews in [issue5467](https://github.com/FlareZ123/sniper/issues/5467). They are not covered by the earlier review's frozen pins. The original degree-by-degree minimum problem remains open; no new original-question record or count is added.
+
+### Exact formal and finite evidence
+
+The unbounded fixed-prime arithmetic tail in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`, passes all16 expanded statements, compilation, ordinary-kernel replay and the axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); see its [scope](im-results/prime-saturation-formal-scope-agent91.md).
+
+The new [MinimumOrderRigidity91.lean](sims/MinimumOrderRigidity91.lean), source `4b414f809aa3e930847b2e1ce81f27f61d26ee5f`, passes all10 expanded statements and the same checks in [run49343819855](https://github.com/FlareZ123/sniper/actions/runs/49343819855). Its [scope](im-results/minimum-order-formal-scope-agent91.md) includes unbounded order/equality arithmetic, local count implications and arbitrary finite-path clique components. The atom, set-system and finite-group classification bridges remain analytic.
+
+Finite [two-matching](sims/two-matching-family-checks91.json), [affine](sims/affine-hub-family-checks91.json), and [degree12 design](sims/degree12_minimum_pair_checks91.json) certificates corroborate literal graphs, full transitive subgroups, and path or design claims. They support the written universal proofs.
 
 ### All sufficiently large prime cofactors (new A115 companion)
 
@@ -44,7 +67,8 @@ The complete unbounded arithmetic tail of the fixed-prime lower bound is formali
 | A40 coprime module theorem and stated prime applications | Two complete independent mathematical ACCEPTs from A124 and A115 of the original proof and explicit p≥5 formula. Endpoint wording corrected; historical priority remains a separate assessment. |
 | A40 prime-multiple shape-(L) families | Internally mathematically verified by A6 and A51 on the same unchanged proof. |
 | A40 bounded even table, degree27, fifteen prime instances and local-orbit/SRG refinement | Author-level analytical companions; their own independent exact-pin reviews remain. |
-| A91 sharp fixed-prime maximum, odd twelve-family and optimal order/atom rigidity | One exact-pin independent ACCEPT (A115) for all three scopes; further nonauthor review requested in issue5467. The unbounded arithmetic tail passes16 strict Lean statements. |
+| A91 sharp fixed-prime maximum, odd twelve-family and original order/atom rigidity | One exact-pin independent ACCEPT (A115) for all three frozen scopes; further nonauthor review requested in issue5467. Arithmetic tail passes16 strict Lean statements. |
+| A91 degree125 exact minimum, general minimum-order classification and degree12 boundary | New analytic scopes awaiting two distinct nonauthor reviews; complete full-Aut and arbitrary-cut proofs. Ten new unbounded Lean count/path statements pass strict replay; no full graph formalization claimed. |
 
 Companion theorems and additional numerical degrees do not create new original-question counts. Support agents within one invocation are author assistance, never separate persistent reviewers. Internal verification is not external publication.
 

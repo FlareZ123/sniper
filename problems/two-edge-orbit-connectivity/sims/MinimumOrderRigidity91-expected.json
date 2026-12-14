@@ -1,0 +1,12 @@
+{
+  "MinimumOrderRigidity91.order_lower_bound": "∀ p A f t : Nat, p ≤ A → p + 1 ≤ f → p * (p + 1) * (t + 1) ≤ A * (f * t + p + 1)",
+  "MinimumOrderRigidity91.order_equality_iff": "∀ p A f t : Nat, 1 ≤ p → 1 ≤ t → p ≤ A → p + 1 ≤ f → (A * (f * t + p + 1) = p * (p + 1) * (t + 1) ↔ A = p ∧ f = p + 1)",
+  "MinimumOrderRigidity91.kernel_orbit_collapse": "∀ c t F : Nat, c ∣ t → c ∣ F → Nat.gcd t F = 1 → c = 1",
+  "MinimumOrderRigidity91.cross_defect_one": "∀ p z : Nat, 1 ≤ p → p * z = p → z = 1",
+  "MinimumOrderRigidity91.common_neighbor_zero": "∀ p t lam : Nat, 1 ≤ p → p < t → p * (t - 1) * lam ≤ p * (p - 1) → lam = 0",
+  "MinimumOrderRigidity91.twelve_linear_triples_exclusion": "∀ T : Nat, 6 ≤ T → 12 * T ≤ 66 → False",
+  "MinimumOrderRigidity91.twelve_overlap_exclusion": "∀ T mu : Nat, 13 ≤ T → 2 * mu ≤ T → T ≤ mu + 6 → False",
+  "MinimumOrderRigidity91.equality_or_edge_transitive": "∀ (V : Type) (R : V → V → Prop), (∀ x y, R x y → R y x) → (∀ x y z, x ≠ y → R x z → R y z → R x y) → ∀ x y z, (x = y ∨ R x y) → (y = z ∨ R y z) → x = z ∨ R x z",
+  "MinimumOrderRigidity91.paths_are_cliques": "∀ (V : Type) (R : V → V → Prop), (∀ x y, R x y → R y x) → (∀ x y z, x ≠ y → R x z → R y z → R x y) → ∀ x y, MinimumOrderRigidity91.Path R x y → x = y ∨ R x y",
+  "MinimumOrderRigidity91.adjacency_iff_same_component": "∀ (V : Type) (R : V → V → Prop), (∀ x y, R x y → R y x) → (∀ x, ¬ R x x) → (∀ x y z, x ≠ y → R x z → R y z → R x y) → ∀ x y, R x y ↔ MinimumOrderRigidity91.Path R x y ∧ x ≠ y"
+}

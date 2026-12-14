@@ -1,0 +1,74 @@
+{
+  "schema": "agent91-minimum-order-rigidity-audit-summary-v1",
+  "source": "problems/two-edge-orbit-connectivity/sims/MinimumOrderRigidity91.lean",
+  "source_blob": "4b414f809aa3e930847b2e1ce81f27f61d26ee5f",
+  "source_revision": "8b26bd8052c6a6c6910b346c6983fc1430d5e178",
+  "run_id": 49343819855,
+  "job_id": 151846073708,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49343819855",
+  "lean_version": "4.36.0-rc2",
+  "status": "pass",
+  "scope": "Ten exact expanded statements: unbounded order/equality arithmetic, local count implications and arbitrary finite-path clique components. Analytic graph and group bridges remain outside this module.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "21b7fe62e594ac44bd46fbeeab0323ca263d91ec48c5ee3e4c29c28499aa52c5",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/two-edge-orbit-connectivity/sims/MinimumOrderRigidity91.lean",
+      "source_blob": "4b414f809aa3e930847b2e1ce81f27f61d26ee5f",
+      "claimed_revision": "8b26bd8052c6a6c6910b346c6983fc1430d5e178",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.767
+        }
+      },
+      "declarations_count": 10,
+      "matched_declarations_count": 10
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "71fc31123f92721587df666236cc4f167874c12063a9235cdc7373098bd015b8",
+      "schema": 1,
+      "source": "problems/two-edge-orbit-connectivity/sims/MinimumOrderRigidity91.lean",
+      "source_blob": "4b414f809aa3e930847b2e1ce81f27f61d26ee5f",
+      "claimed_revision": "8b26bd8052c6a6c6910b346c6983fc1430d5e178",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.417
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.415
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.267
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 10
+    }
+  ],
+  "previous_attempt": {
+    "run_id": 49341071468,
+    "source_blob": "9f9ef52e195bfc92dc490087a01ab9911acc142e",
+    "status": "compile-failed",
+    "reason": "One redundant tactic after a goal was already closed; removed without changing any expected statement."
+  }
+}

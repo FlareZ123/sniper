@@ -1,0 +1,125 @@
+{
+  "result": {
+    "T": 13,
+    "connectivity": 12,
+    "degree": 39,
+    "edge_orbit_sizes": [
+      468,
+      2808
+    ],
+    "edges": 3276,
+    "hub_cut_components": [
+      52,
+      52,
+      52
+    ],
+    "hub_twin_pairs": [],
+    "nonadjacent_pair_orbit_certificates": [
+      {
+        "maximum_path_length_edges": 2,
+        "orbit_size": 936,
+        "representative": [
+          0,
+          1
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 2,
+        "orbit_size": 234,
+        "representative": [
+          0,
+          13
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 4,
+        "orbit_size": 2028,
+        "representative": [
+          0,
+          52
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 4,
+        "orbit_size": 6084,
+        "representative": [
+          0,
+          65
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 2,
+        "orbit_size": 468,
+        "representative": [
+          0,
+          156
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 2,
+        "orbit_size": 468,
+        "representative": [
+          0,
+          158
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 2,
+        "orbit_size": 468,
+        "representative": [
+          0,
+          159
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 3,
+        "orbit_size": 18,
+        "representative": [
+          156,
+          157
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 3,
+        "orbit_size": 12,
+        "representative": [
+          156,
+          160
+        ],
+        "validated_paths": 12
+      },
+      {
+        "maximum_path_length_edges": 2,
+        "orbit_size": 36,
+        "representative": [
+          156,
+          161
+        ],
+        "validated_paths": 12
+      }
+    ],
+    "nonadjacent_pairs_covered": 10752,
+    "p": 3,
+    "path_certificate_stream_sha256": "b41a5e735d1d211e62d597b9eb78466231b7ec86b668f8e00e07d52254f981f8",
+    "q": 4,
+    "triangle_counts": {
+      "core": 396,
+      "hub": 0
+    },
+    "verified_generators": 6,
+    "vertex_orbit_sizes": [
+      12,
+      156
+    ],
+    "vertices": 168
+  },
+  "scope": "Literal finite witness; all-pair connectivity via verified group orbits"
+}
