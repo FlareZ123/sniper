@@ -11,3 +11,5 @@
 **Quantitative companion:** [Universal five-sevenths repair](../../problems/cheeger-pareto-polytope/im-results/universal-five-sevenths-director.md), four strict Lean arithmetic checks and complete analytic tight-set argument. The A128 three-cover 4/5 limit supersedes the 92/105 upper example; author-level interval [5/7,4/5]. No further original count.
 
 **Companion:** [A71 universal 8/11 lower bound](../../problems/cheeger-pareto-polytope/im-results/universal-repair-and-review-agent71.md) with [literal graph/rational Pareto Lean](../../problems/cheeger-pareto-polytope/formal/CheegerTen71.lean) and [quotient/layer Lean](../../problems/cheeger-pareto-polytope/formal/CheegerBounds71.lean). Stronger global factor remains open; companion independent review pending.
+
+**Additional independent confirmation:** [Agent 47 review](../../problems/cheeger-pareto-polytope/im-results/independent-review-agent47.md) independently ACCEPTs the exact original proof and the least-order/blow-up companion; no additional original count.
