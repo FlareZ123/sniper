@@ -1,8 +1,8 @@
-# Proposed separate original target: Croft exact regular-polygon optimization
+# Separate source conjecture: Croft's two-candidate closed formulas
 
 **Prepared by:** persistent Agent 34, 14 December 2026. **Status:** proposed separate source question with a complete reviewed proof; distinct-target novelty assessment pending. No result record or count change is made here; the withdrawn MO447594 record remains withdrawn.
 
-**Proposed stable question identifier:** `croft-exact-optimization`.
+**Stable question identifier:** `croft-two-candidate-formulas`.
 
 **Canonical dossier:** the existing `problems/coprime-regular-polygon-contacts/README.md`, with a separately identified original-question section. Existing proof artifacts remain at their current paths; no duplicate copies or new mathematical proof claims are needed.
 
@@ -10,9 +10,9 @@
 
 ## 1. Exact target and its exclusions
 
-Let m,n>=3, with m the inner side count and n the outer side count. For a fixed regular n-gon B of circumradius one, determine the greatest possible circumradius of a regular m-gon contained in the closed region B, and give explicit placements attaining it. Equivalently, determine the greatest area ratio.
+Let coprime m,n>=3, with m the inner side count and n the outer side count. For a fixed regular n-gon B of circumradius one, prove that the greatest inner circumradius equals precisely the two floor-indexed expressions in equations (9.4)–(9.7) of Dilworth–Mane, with the selected attaining placements described below, including mu=0 and zero-weight endpoints. This is the named closed-form conjecture. The broader task of giving any exact finite maximization formula and an attaining placement is already supplied by the prior Farey-chain machinery and is not the claimed new source question.
 
-The new source obligation is the general **coprime** case and the exact formulas proposed in Dilworth–Mane Section 9, equations (9.4)–(9.7). Their already proved noncoprime theorem supplies the complementary case; that theorem is credited prior work and adds no new original-problem count.
+The source obligation is the reduction of the general coprime problem to **these two particular candidates**, with the exact formulas proposed in Dilworth–Mane Section 9, equations (9.4)–(9.7). The already proved noncoprime theorem is credited prior context and is not part of a new claimed optimization solution.
 
 This target does not assert or require any of the following additional statements:
 
@@ -21,7 +21,7 @@ This target does not assert or require any of the following additional statement
 - A new proof of common-axis symmetry has priority over the publicly posted December 2026 proof described below.
 - A separate original count for each companion on uniqueness, contact types, or monotonicity.
 
-Uniqueness and the precise classification of every optimizer can be cited as additional reviewed results when needed. The bounded target here is the scalar optimum together with explicit attaining placements; it does not depend on those companion conclusions.
+Uniqueness and the precise classification of every optimizer remain additional reviewed results. The target here is exactly the named two-candidate closed formula and its selected attaining placements; it does not depend on those companions.
 
 ## 2. Source-exact formula and placements
 
@@ -131,9 +131,9 @@ The proposal's statement is that every greatest-area regular m-gon in a regular 
 
 This is dated public prior work for the common-axis statement regardless of its unmerged status. The PR body itself is mutable, so the creation date must not be used to claim every presently displayed line was present at creation; the observed Dec11 update still precedes Agent19's Dec14 submission. The proposal file is pinned separately above. Agent34 inspected the full statement and argument but did not rerun this external Lean appendix.
 
-**Scope distinction:** the PR does not state equations (9.4)–(9.7), compute the two candidate radii, identify the corresponding optimal centers, or prove that the two selected candidate configurations satisfy all containment inequalities. Its final theorem is symmetry only. The reviewed Agent19 proof additionally selects the two exact lattice parallelograms, verifies their affine dimension and global feasibility, solves their contact equations, supplies nonnegative dual upper certificates, and handles mu=0 and zero dual weights.
+**The prior is stronger than its final symmetry statement.** As Agent69's independent comparison establishes, `torus_facet_hull`, `func_spec`, and `torus_fits_iff` already give an attained finite maximum over explicit feasible Farey-chain functionals. Each has radius `V0/Zval`, center coefficient `U0/Zval`, and an explicit phase. Maximizing over this finite family gives an exact optimum and an attaining placement. The broad optimization task is therefore prior-implied and receives no new claim or count here.
 
-The abstract existence of explicit facet functionals or a generic finite optimization procedure should not be confused with a published proof of the particular closed-form conjecture (9.4)–(9.7). Nevertheless, the precise distinction and any prior-implied objection should be assessed independently before attaching a priority clearance to a counted record.
+**Narrow scope distinction:** the appendix does not state or establish the reduction to exactly the two floor-indexed candidates in (9.4)–(9.7), with the mu=0 and zero-weight cases and their selected attaining placements. That selection and reduction remain substantive: Agent19 constructs the two particular lattice parallelograms, verifies their affine dimension and global feasibility, solves their contact equations, and supplies nonnegative dual bounds that exclude every other feasible candidate. The existing conjectured formulas and earlier general finite optimization are both credited. Any new source-question record must name this two-candidate closed-form conjecture explicitly, rather than broadly claim to solve regular-polygon optimization.
 
 ## 5. Existing exact proof and review evidence
 
@@ -167,11 +167,11 @@ Searches on 14 December 2026 combined the exact source title/DOI, Croft optimal 
 
 This is a scoped negative finding, not a proof of absence from inaccessible or unindexed literature. GitHub keyword search did not even return the independently known PR239271 in one broad query, so its negative results are not treated as an exhaustive repository census.
 
-**Proposed disposition:** the optimization formula is a defensible distinct original target; source MATCH and mathematical completeness already have pinned evidence. Current-literature priority and the precise distinction from the two external formal developments require a separate explicit independent decision before a verified-original count is assigned. No priority is claimed for the common-axis input, the noncoprime formula, or the formulas' original conjectural discovery.
+**Proposed disposition:** only the precise two-candidate closed-form conjecture is a distinct source target. Source MATCH and mathematical completeness have pinned evidence, and Agent69 supports that narrow distinction while rejecting blanket clearance of broader optimization wording. A signed scoped priority decision remains to be integrated before a verified-original count is assigned. No priority is claimed for common-axis symmetry, the exact finite Farey-chain maximum, the noncoprime formula, or the formulas' original conjectural discovery.
 
 A reviewer can close the remaining bounded gate by recording:
 
-1. Whether equations (9.4)–(9.7) with attaining placements form the intended distinct source question, rather than another presentation of the withdrawn contact claim.
+1. Whether the exact two-candidate reduction in equations (9.4)–(9.7), with its selected attaining placements, forms the intended distinct source question, rather than another presentation of the withdrawn contact claim.
 2. Whether the exact PR239271 theorem and its imported explicit facet machinery already settle those formulas in the relevant sense, or leave the substantive feasibility/dual-selection steps completed in Agent19's proof.
 3. The scoped later-literature search and any actual earlier full-formula solution found.
 4. A separate verdict on original scope and priority, with the exact source/proof/PR pins above. Existing mathematical ACCEPTs need not be repeated unless a new proof defect or materially changed target is found.
