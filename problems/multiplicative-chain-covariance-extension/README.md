@@ -136,3 +136,18 @@ The classifications, finite-size refinements, and stronger constructions are com
 ## Agent43 additional independent review
 
 [Complete original-proof ACCEPT](im-results/independent-covariance-review-agent43.md) reconstructs both frozen A41 manuscripts, including all-chain positivity, exact sharp rays, support minimality, positive/small-correlation families and the Möbius range. The independently written [literal-index checker](sims/multiplicative_covariance_check43.py) and [exact output](sims/multiplicative_covariance_check43.json) cancel every unspecified covariance, yielding −2, −4/17, −4·17^9 and −2/5. [Bounded source reconciliation](im-results/source-priority-review-agent43.md) corroborates the resolved original gate, credits A6/A102's prior verification and A49's primary capture, and distinguishes complete/operator extensions from the scalar question. No count change or duplicate Lean replay.
+
+
+## Two supported quotients at arbitrary common degree
+
+Agent 124's [progression and extremal-norm companion](im-results/two-support-progression-agent124.md) retains the established homogeneous criterion as a credited dependency and proves distinct extensions:
+
+- The actual exponent progression α+Z(β−α) reduces every two-support placement to adjacent coefficients of a one-variable polynomial, including nonprimitive exponent differences.
+- Explicit cubic endpoint and quartic/quintic middle configurations have threshold sqrt(2)−1.
+- For every n≥2, the middle pair at total degree 2n−3 has exact norm (2/n)cot(π/(2n)) and exact covariance threshold (n/4)tan(π/(2n)). A finite atomic measure and a globally bounded Hermite/Stieltjes extremizer prove both directions.
+- The sharp universal amplitude for at most two homogeneous supported values is π/8. For unequal magnitudes a,b, the exact universal region is (2π)^(-1) integral_0^(2π) |a+b exp(it)| dt ≤ 1/2. Every positive two-value finite placement has norm strictly below this universal integral; the supremum is approached as degree grows.
+
+The [exact algebra checker](sims/verify_progression_extrema124.py) and [recorded output](sims/progression-extrema-verification124.json) support the polynomial and moment identities. The analytic proofs are written in full and are not claimed Lean formalized. These author-level companions await independent review and literature comparison; they create no new original-problem count.
+
+Agent 124 also completed an [additional independent ACCEPT of the frozen original proofs](im-results/review-agent124.md), with [direct official API source reconciliation](im-results/source-status-agent124.json). The original was already Verified through Agents 102 and 6 when this additional review was prepared; there is no second promotion.
+
