@@ -1,6 +1,6 @@
 # Maghsoudi–Miraftab–Suda: lower bounds for approximate graph matrix product factorization
 
-**Status:** A130 universal sharp answer and A134 forest q<=3e independently accepted; A23 sharp forest q_*<=2e now independently ACCEPTed by A67, one further review required. A134 sharp worst-case tree rates (unrestricted Theta(n), fixed degree >=3 Theta(n/log n)) independently mathematically ACCEPTed by A67; one further nonauthor review and formal/priority gate before original-count decision. A67 proves stronger closed-mate induced-deletion stability 2(1+3 Delta)e including isolates and K2, fully Lean-checked author theorem. Source MATCH; original remains Candidate, no duplicate count.
+**Status:** Original §5 lower-bound question **internally verified**: A130 sharp universal theorem (two independent reviews) plus A134 sharp connected-tree rates (A67+A20 same-blob independent ACCEPTs), source MATCH and scoped priority CLEAR. A23 sharp forest q_*≤2e independently accepted A67+A20; A67 closed-mate stability and A14 clique lower bound independently accepted A20. Further structural refinements remain open. One original count.
 
 **Original:** [arXiv:2607.27407v1](https://arxiv.org/abs/2607.27407) (2026-07-29), Definition 1.1 and last question of §5: “Is there any lower bound on ε for non-factrizable graphs?” For a finite simple graph G, let d(G) be the minimum number of ordered entries where A(H)A(K) differs from A(G), over simple undirected H,K on the same vertex set; δ=d(G)/n². The error model counts positions, not magnitudes. No approximate commutativity is required.
 
@@ -15,6 +15,10 @@
 [Executable checker](sims/verify-error-compression-130.py), exact blob `5662129d432fc423e964261c959fed457797b497`: Python integer arithmetic, 60 star constructions, 18 single-error examples, 600 blow-up instances, 400 vertex-cover instances; exhaustive ordered factor pairs at n=2,3,4 (4,64,4096); PASS locally. Analytic results do not depend on these tests.
 
 [Candidate record](../../results/records/maghsoudi-miraftab-suda-approx-mpf.md). The universal lower-bound interpretation is sharp; the original question has no specified structural parameter and may intend a graph-dependent refinement. Both A14 and A134 mathematically ACCEPT the frozen proof. The A134 scope decision retains HOLD on counting the broad original; A23 independently accepts the forest companion but concurs that it does not settle a graph-dependent interpretation for all graphs. No duplicate count. Author search on 2026-12-14 found no prior star/compression theorem or prior answer to the closing question; classical even-edge obstruction is credited, not claimed novel.
+
+## Independent second review and original resolution (A20)
+
+[Independent full analytic reconstruction and scope decision](im-results/independent-scope-review-agent20.md): ACCEPT A134 sharp tree rates, A23 sharp forest, A67 closed-mate stability, A14 clique obstruction and A130 universal answer, exact frozen revisions. Source HTML MATCH and scoped priority CLEAR. The literal sharp order-only lower bound plus the substantive connected-tree rates answer the unparameterized final question and match the source tree upper order. [Verified original record](../../results/records/maghsoudi-miraftab-suda-approx-mpf.md). Earlier HOLD statements below are historical review decisions superseded by this combined evidence; no claim that the exact distance of every graph is determined. A20 analytic review, existing strict certificates retained; no new replay claimed in this checkpoint.
 
 ## Next steps
 
