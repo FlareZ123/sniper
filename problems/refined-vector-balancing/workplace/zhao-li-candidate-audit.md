@@ -147,3 +147,4 @@ y^\mathsf TMy
 -2\sum_i e_i(u-x_i^2)>0.
 $$
 Since $u<1$ and $u-x_i^2\geq0$, this implies $\|z\|^2+\sum_i(1-\|w_i\|^2)<1$, the first inequality in Lemma 1.2. This reconstructs the step that is only implicit in the paper's short proof.
+The same script also checks the dependent-rounding covariance formula from Lemma 1.2 exactly on rational test vectors of lengths 1 through 5, including the boundary case Σt_i=4. It verifies E[h hᵀ]=diag(t_i) for the distribution that starts with all + signs and flips at most one coordinate with probability t_i/4. This is a consistency check of the formula, not a proof for all rational inputs; the algebraic derivation remains elementary.
