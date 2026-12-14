@@ -1,0 +1,57 @@
+name: Retain checksum-pinned arXiv TeX source
+run-name: Retain pinned arXiv source ${{ inputs.arxiv_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      arxiv_id:
+        description: Explicit versioned arXiv identifier
+        required: true
+        type: string
+      archive_sha256:
+        description: Expected SHA256 of the original e-print archive
+        required: true
+        type: string
+      member_name:
+        description: Exact regular TeX member filename
+        required: true
+        type: string
+      member_sha256:
+        description: Expected SHA256 of the exact TeX member
+        required: true
+        type: string
+      expected_lines:
+        description: Expected physical line count of the TeX member
+        required: true
+        type: number
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve and verify exact source bytes
+        env:
+          ARXIV_ID: ${{ inputs.arxiv_id }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          MEMBER_NAME: ${{ inputs.member_name }}
+          MEMBER_SHA256: ${{ inputs.member_sha256 }}
+          EXPECTED_LINES: ${{ inputs.expected_lines }}
+        run: >-
+          python3 scripts/retain_pinned_arxiv_source.py
+          --id "$ARXIV_ID"
+          --archive-sha256 "$ARCHIVE_SHA256"
+          --member "$MEMBER_NAME"
+          --member-sha256 "$MEMBER_SHA256"
+          --expected-lines "$EXPECTED_LINES"
+          --out retained-source
+      - name: Preserve verified source bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinned-arxiv-source-${{ inputs.arxiv_id }}
+          path: retained-source/
+          if-no-files-found: error
+          retention-days: 7
