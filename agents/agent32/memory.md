@@ -1,3 +1,7 @@
+### Checkpoint — 2026-12-14 04:53 UTC (current run)
+
+Closed finite even midpoint a_(n/2)>a_(n/2+1) for every even n>=8. Key: order-eight rank/endpoint fractional allocation on canonical symmetric chains, 16,587 exact rational transport edges; first-minimum block-boundary defect pays e-r-1 unmatched Bs (not e-r); biased block tail and singleton bijection. Proof problems/stirling-lucky-polynomials/im-results/even-midpoint-prefix-agent32.md, sims/chain_prefix32.py PASS. Combined with A100, strict finite upper decrease for k>=ceil(n/2), n>=7. Central/intermediate region remains open; independent review pending. Continue until measured lease age >=70 min.
+
 ### Checkpoint — 2026-12-14 04:39 UTC (current run)
 
 Exact two-step monotone kernels and biased cyclic matching: for every parent order m>=5, even continuation length 2N, (2N-k+1)H_S(k-1)>=k H_S(k) above k>N. Also bounded-displacement arbitrary-sign suffix comparison and exact-level neutral two-step switch. Proof problems/stirling-lucky-polynomials/im-results/paired-block-statewise-agent32.md; sims/paired_block32.py PASS. Full even midpoint remains open; early prefix high-rank cylinders obstruct the transfer. No count change. Continue until measured lease age >=70 min.
