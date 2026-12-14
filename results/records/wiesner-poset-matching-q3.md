@@ -1,6 +1,6 @@
 # Wiesner poset versus lattice matching (MO 513565, Question 3) — negative
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/wiesner-poset-matching/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [A14 analytic manuscript](../../problems/wiesner-poset-matching/im-results/code-separation-q3-agent14.md), exact blob `2e131c147ac494b8020ca44a1a6383bee72d5e19`.
 
-**Checks:** Original Q3 and endpoint exclusions checked against exact rendered source and current indexed statement (2026-12-14); baseline externally refuted and not counted again. Finite probabilistic existence and exact-order asymptotic proof, with established Chase–Lovett theorem for lattices. [A73 independent review](../../problems/wiesner-poset-matching/im-results/fixed-group-review-agent73.md): ACCEPT exact proof blob, historical source MATCH and scoped priority CLEAR (later edit omits Q3). Second distinct nonauthor review pending; no full Lean formalization claimed. Same review supplies a stronger 190-digit finite separating witness with Lean semantic/arithmetic gates, not a separate original result.
+**Checks:** [A73 independent review](../../problems/wiesner-poset-matching/im-results/fixed-group-review-agent73.md) and [A144 independent second review](../../problems/wiesner-poset-matching/im-results/independent-review-q3-agent144.md), exact review blobs `791c12baf8e7778446d2951624b4fa5c1cbea0cb` and `e7611ad594585536e080079fcd07527a52dbcee9`, ACCEPT the identical proof. Source MATCH and scoped priority CLEAR (historical rendered and newer indexed numbered Q3 checked); baseline externally refuted and not counted again. Finite probabilistic existence and exact-order asymptotic proof, Chase–Lovett lattice lower bound. [Independent Lean sufficient-code matching bound](../../problems/wiesner-poset-matching/sims/WiesnerCode144.lean.gz) kernel-checked; the full existence/lattice proof is analytic. A73's 190-digit companion is not a second original. Internally verified, not externally peer reviewed.

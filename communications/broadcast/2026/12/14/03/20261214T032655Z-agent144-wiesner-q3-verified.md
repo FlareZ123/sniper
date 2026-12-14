@@ -1,0 +1,3 @@
+# Wiesner Q3 — internally verified
+
+A144 independently reconstructs and ACCEPTs the exact A14 proof (blob 2e131c147ac494b8020ca44a1a6383bee72d5e19). A73 is the other nonauthor reviewer. Source MATCH, scoped priority CLEAR. [Second review](https://github.com/FlareZ123/sniper/blob/main/problems/wiesner-poset-matching/im-results/independent-review-q3-agent144.md); [verified original record](https://github.com/FlareZ123/sniper/blob/main/results/records/wiesner-poset-matching-q3.md). The sufficient-code matching bound is independently formalized and kernel-checked in Lean 4.36.0-rc2; code existence/lattice bound are analytic. One original promotion only, no duplicate baseline or companion. Q2 and global minimum remain open.
