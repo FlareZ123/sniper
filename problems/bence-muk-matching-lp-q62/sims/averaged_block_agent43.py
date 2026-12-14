@@ -129,7 +129,9 @@ def add_triples(M,b,L,A,s,r,x,exe,top=4):
 
 def primal(M,b,W,limit=240,presolve=True):
     if presolve:
-        res=linprog(-W.astype(float),A_ub=M,b_ub=b,bounds=(0,1),method='highs-ipm',options={'time_limit':limit,'disp':True})
+        # SciPy forwards threads to HiGHS; match both direct _Highs calls.
+        # Otherwise its process-global scheduler may reject the later solve.
+        res=linprog(-W.astype(float),A_ub=M,b_ub=b,bounds=(0,1),method='highs-ipm',options={'time_limit':limit,'disp':True,'threads':1})
         if not res.success:raise RuntimeError(res.message)
         return res.x,np.maximum(-res.ineqlin.marginals,0)
     N=len(W);C=M.astype(float).tocsc();h=_Highs();h.setOptionValue('solver','ipm');h.setOptionValue('run_crossover','off');h.setOptionValue('presolve','off');h.setOptionValue('time_limit',float(limit));h.setOptionValue('threads',1)

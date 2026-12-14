@@ -9,6 +9,11 @@ on:
         description: Base-case uniformity (7 or 8)
         required: true
         default: '8'
+      certificate_blob:
+        description: Exact tracked certificate Git blob SHA; nonempty selects read-only exact replay, no discovery
+        required: false
+        type: string
+        default: ''
       publish:
         description: Publish verified certificate under the still-owned Agent 43 lease
         type: boolean
@@ -23,7 +28,7 @@ permissions:
   contents: write
 jobs:
   certificate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.certificate_blob == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -107,3 +112,80 @@ jobs:
             fi
           done
           exit 1
+  verify-existing:
+    if: github.ref == 'refs/heads/main' && inputs.certificate_blob != ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONOPTIMIZE: '0'
+      P: problems/bence-muk-matching-lp-q62
+      REV: ${{ inputs.revision }}
+      RANK: ${{ inputs.rank }}
+      CERT_BLOB: ${{ inputs.certificate_blob }}
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - name: Validate exact replay inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CERT_BLOB" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RANK" = 7 || "$RANK" = 8 ]]
+          if [[ "$PUBLISH" != false ]]; then
+            echo "certificate_blob selects read-only verification; publish must be false" >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bence-muk-matching-lp-q62/sims
+            problems/bence-muk-matching-lp-q62/im-results
+      - name: Verify revision, certificate and source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/exact-certificate"
+          test "$(git rev-parse HEAD)" = "$REV"
+          CERT="$P/im-results/rank${RANK}-conditional-certificate-agent43.npz"
+          test "$(git rev-parse "$REV:$CERT")" = "$CERT_BLOB"
+          {
+            printf 'revision %s\n' "$REV"
+            for f in "$CERT" "$P/sims/averaged_block_agent43.py" "$P/sims/conditional_block_agent43.py" "$P/sims/conditional_block_agent43.cpp" "$P/sims/block_triple_agent43.cpp"; do
+              blob="$(git rev-parse "$REV:$f")"
+              test "$(git hash-object "$f")" = "$blob"
+              printf '%s %s\n' "$blob" "$f"
+            done
+          } | tee "$RUNNER_TEMP/exact-certificate/pins.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned replay libraries
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Rebuild exact certificate rows and verify integer bound (no discovery)
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python --version
+            g++ --version
+            python -c 'import numpy, scipy; print("numpy", numpy.__version__, "scipy", scipy.__version__); assert __debug__'
+          } | tee "$RUNNER_TEMP/exact-certificate/toolchain.txt"
+          cd "$P/sims"
+          g++ -std=c++17 -O3 conditional_block_agent43.cpp -o "$RUNNER_TEMP/conditional"
+          g++ -std=c++17 -O3 block_triple_agent43.cpp -o "$RUNNER_TEMP/ordinary"
+          python -B -u conditional_block_agent43.py "$RANK" --separator "$RUNNER_TEMP/conditional" --ordinary "$RUNNER_TEMP/ordinary" --verify --cert "../im-results/rank${RANK}-conditional-certificate-agent43.npz" | tee "$RUNNER_TEMP/exact-certificate/verification.log"
+      - name: Retain immutable input pins and exact replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matching-rank-${{ inputs.rank }}-exact-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/exact-certificate/
+          if-no-files-found: warn
+          retention-days: 30
