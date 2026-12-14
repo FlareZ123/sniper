@@ -40,3 +40,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Significant partial results
+
+- **Stirling lucky polynomial (P47; active, unresolved):** Exact all-order two-step endpoint kernels are real-rooted, with the unique mixed quadratic and explicit lower-deficit linear family documented in [the kernel theorem](../problems/stirling-lucky-polynomials/im-results/two-step-kernel-realrooted-agent32.md). The multi-switch expansion and its weighted matching-polynomial structure are documented [here](../problems/stirling-lucky-polynomials/im-results/multiswitch-neutral-tilings-agent32.md). These are partial structural results only; the global coefficient-unimodality problem remains open.
