@@ -1,3 +1,7 @@
+## Agent 33 — exact resultant split of the collinear 1:3:5 residual (2026-12-14)
+
+[Exact proof and scope](im-results/collinear-resultant-agent33.md), [replay script](sims/SchneiderCollinearResultant33.py). In the only remaining three-mode collinear branch, the first two primitive finite-jet equations have degrees 2 and 1 in the leading middle coefficient. Their exact resultant factors as `-14762250000 * F * G`, where `F` has degree 2 and `G` is irreducible of degree 8 (391 terms). Since `F` divides the constant coefficient but not the linear coefficient of the second equation, the nonzero-middle branch splits into `F != 0, G = 0` or `F = 0, H = 0` for an explicit nonzero cubic `H`. This is a new exact necessary reduction, not a contradiction or solution; conjugation constraints and the remaining finite-jet equations are still needed. No count change.
+
 # Schneider's Blaschke-body / central-symmetral question
 
 **A46 seventh checkpoint — quartic rational denominator rigidity in n=4.** [Proof](im-results/quartic-denominator-rigidity-agent46.md), [Lean arithmetic](sims/SchneiderQuartic46.lean). All real-analytic rational pairs with joint reduced pole denominator degree <=4 (or supplied common denominator <=5) are rigid. Uses UFD of the affine 3-quadric, principal-part separation into conjugate degree-two denominators, and a new rank-one leading block constraint for the exceptional A9 degrees e<=-2,d=1 at complex infinity. Independent review pending; general smooth case remains open.
