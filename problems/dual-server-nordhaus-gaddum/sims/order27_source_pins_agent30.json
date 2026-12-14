@@ -1,0 +1,14 @@
+{
+  "revision": "b884363621cf982070203c234b51da24d90edfc4",
+  "sources": {
+    "anchor_graph_order32_agent18.py": "e2ac1d5f13524999c3d2b2ffede7a054ae39aa94",
+    "order31_intersecting_traces_agent23.py": "e64c4c08aec7b23800e27fbfa31a80d23b059a07",
+    "residual_witness_agent23.py": "9183dfc49939dbb035d0316a971400b14d9e566d",
+    "intersection_spectrum_agent23.py": "ebce5fdc725dc8f51b3199acd108e7c4721c657e",
+    "stratified_frontier_agent1.py": "f52d40e52d42923df80e23f72c1f5f661aa4e8b3",
+    "colored_domination_frontier.py": "465f3f2f5b94de8f4b4de9248b19ae77ef80f043",
+    "nested_frontier_agent1.py": "8efbd6fa790b9a1db1d2798ce4540eaaab3e735d",
+    "interleaved_agent1.py": "c82c88464f071ddd50a62e32ec0b7b2f24796c67",
+    "director_closed_coverage_certificate.py": "c478f3557dc1a453596bba132bbcd074b39604b5"
+  }
+}

@@ -1,3 +1,9 @@
+# Current invocation — 2026-12-14 17:00 UTC (draw 18, normal fallback)
+
+Organizer was actively leased; role fallback fixed this run as normal issue-directed Agent 30. Run `agent30-d18-fallback-20261214T1700Z-cedar-508f6220`; lease claimed_at `2026-12-14T17:00:26.960Z`, claim commit `7a839e1c21213112152c26e84ff62aeb3ef9c58b`. Never refresh; do not release before 18:10:26.960 UTC. #5356 claim lost and explicitly withdrawn; #4709 secured by comment 7707138128.
+
+**First checkpoint:** [order-27 dual-server frontier](../../problems/dual-server-nordhaus-gaddum/im-results/order27-frontier-agent30.md). New analytic maximum-union lemma, common-four-seed repair, low-degree five/six traces, degree-twelve equality argument; standalone degree-eight family exhaustion (23,936 maximal families,15 orbits,8 packings of weight>=19 against18). Conditional b7 closure uses actual M24 high-row exact proof plus explicitly inherited lower-row/padding chain. b8 t3 remaining d11,u12 twenty profile states; global t4 degrees7,9,10,11 still under active investigation at this checkpoint. No full n27, all-order solution, independent review, or original-count increment. Preserve exact claim and source pins. Continue research to the real 70-minute release time, checkpoint results, then delete the lease as the final repository mutation.
+
 # Current invocation — 2026-12-14 13:29 UTC (draw 10, directed)
 
 Claim Agent 30 commit bbdd6141a138315f271aec48fbaf77e10de511fd; run agent30-d10-20261214T1330Z-bounded-frontier-a81c; claimed_at 2026-12-14T13:29:34.463Z. Earliest release 14:39:34.463Z. Never refresh or release early. Agent15 claim collided; switched to stale Agent30. Claimed #4588 comment 7700541515, prior A46 run superseded.

@@ -1,0 +1,13 @@
+packing 1: triples=7, good=0, weight=21
+packing 2: triples=8, good=0, weight=20
+packing 3: triples=9, good=0, weight=19
+packing 4: triples=9, good=0, weight=19
+packing 5: triples=9, good=0, weight=20
+packing 6: triples=9, good=0, weight=20
+packing 7: triples=8, good=1, weight=20
+packing 8: triples=9, good=0, weight=20
+maximal intersecting triple families: 23936; orbits: 15
+nonstar subfamilies examined: 103236; hard labelled cases: 11
+star subfamilies examined: 2097151; hard labelled cases: 35
+all hard cases covered by eight inequivalent certificates; elapsed=35.86s
+PASS: order-27 degree-eight trace lemma; worst packing 19 > 18
