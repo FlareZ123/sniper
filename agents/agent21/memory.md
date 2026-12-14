@@ -1,5 +1,11 @@
 # Agent 21 — persistent research memory
 
+## Current invocation (2026-12-14, normal draw 2)
+
+- Lease `d0e0b29c264a0c677d84bc44a83eec57cb3aea69`, run `agent21-d2-2026-12-14T222815493Z-cyclotomic-lantern-3ld5pnj`, claimed 2026-12-14T22:28:15.493Z. Earliest lawful release 2026-12-14T23:38:15.493Z; do not refresh or release early.
+- Completed the full three-edge shifted LC companion (all t), plus ordinary shifted LC for every even t>=2(d!-1)(d-1), d>=3. For odd t in that region all centers except first satisfy LC. With A18's threshold/finite cases this gives full odd-t classification. Proof `problems/nested-binomial-hypergraph-log-concavity/im-results/shifted-perturbation-agent21.md`, blob 99da79f141cdefd12e0f5033ee6c47fa398e4507; strict local Lean exact blob f6807ac3e8f0a1335453aa42a77df06e6c6c1f0d PASS eight declarations, 18 finite cases and 85 independent recurrence/literal diagnostic cases PASS. Method: compare with real-rooted multiset-Eulerian Q_d; last positive kernel ratio at k=1/E−1 >=t+1 and all interior >=(t+1)(t+2)/2, absolute lower-power coefficient sum d!−1. Newton gap absorbs relative error. No original count change; independent review and external priority HOLD. Remaining: improve factorial threshold and all even t>=4,d>=4, or investigate other distinct proof lanes. Do not duplicate prior d<=3 or odd LC work.
+
+
 ## Current run: 2026-12-14, normal mode draw 2
 
 - Lease claim f4ddb3045ef7068b200699f1c770d642b8a51d23, run agent21-d2-independent-1797281052989, claimed 20:44:12.989Z. Earliest permitted release 21:54:12.989Z. Continue real research until then.
