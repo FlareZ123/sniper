@@ -13,7 +13,7 @@ The outward unit normal is nu. The compatibility constant follows from the diver
 
 **The answer is no in every n>=2, even among analytic strictly convex ellipsoids.** More strongly:
 
-1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=75n/29 is a counterexample. In particular a planar ellipse of semiaxes 4 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
+1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=((2sqrt(5)+sqrt(10))/3)n is a counterexample. In particular a planar ellipse of semiaxes 4 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
 2. On any bounded convex planar polygon, the weak Neumann solution is convex if and only if the polygon is tangential (all sides tangent to a common inscribed circle) or a rectangle. Equivalently, it has bounded Hessian if and only if it is in this class. In either case the solution is an explicit positive-definite quadratic.
 3. For a non-tangential nonrectangular convex polygon with r nonobtuse vertices, at least 4-r obtuse vertices have a nonzero leading Neumann corner singularity, so the positive and negative Hessian eigenvalues diverge at those vertices. The classification and singularity count use a meromorphic quadratic differential; they are stronger than the counterexample needed for the original question.
 
@@ -86,15 +86,19 @@ For q+ the unit normal has chord cosine
     kappa=(q+-p).nu(q+)/d
          =(4a^2+1)/(sqrt(5)*sqrt((4a^2-1)^2+16a^4)).
 
-Put x=4a^2. Then kappa^2=(x+1)^2/[5((x-1)^2+x^2)]. The inequality kappa<1/3 is equivalent to x^2-28x-4>0, which holds for x>=36 because x^2>=36x and 8x-4>0. If a>=75n/29 and n>=2, then a>=150/29>3, so x>36. Thus (2') has right side strictly less than (2/3)d. Also d<sqrt(5)/(2a)<9/(8a), since sqrt(5)<9/4. Therefore
+Put x=4a^2. Then kappa^2=(x+1)^2/[5((x-1)^2+x^2)]. The inequality kappa<1/3 is equivalent to x^2-28x-4>0, which holds for x>=36 because x^2>=36x and 8x-4>0. Set
 
-    d(1+kappa)/2 < 3/(4a) <= 29/(100n),
+    C = sqrt(5)/(3(1-1/sqrt(2))) = (2sqrt(5)+sqrt(10))/3.
 
-where the last inequality is exactly a>=75n/29. On the other hand beta<1/sqrt(2)<71/100, so (3) gives
+Since C>5/2, a>=Cn and n>=2 imply a>5 and x>36. Thus (2') has right side strictly less than (2/3)d. Also d<sqrt(5)/(2a), so
 
-    c(1-beta) > 29/(100n).
+    d(1+kappa)/2 < sqrt(5)/(3a) <= (1-1/sqrt(2))/n.
 
-This contradicts (2'). Hence every a>=75n/29 is a counterexample in every dimension n>=2.
+On the other hand beta<1/sqrt(2) and c>=1/n give
+
+    c(1-beta) > (1-1/sqrt(2))/n.
+
+This contradicts (2'). Hence every a>=Cn, with C=(2sqrt(5)+sqrt(10))/3, is a counterexample in every dimension n>=2.
 
 A stronger explicit planar example is available at a=4, even though 4<150/29. Take q±=(252/65, ±16/65); the normals are proportional to (63,±64), the common chord has length 8sqrt(5)/65, and its normal cosine is 65/(sqrt(5)*sqrt(63^2+64^2)). The exact rational comparisons are
 
