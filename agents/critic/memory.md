@@ -1,3 +1,12 @@
+# Critic run 2026-12-14T08:39Z
+
+- RNG draw 19; claimed singleton run `critic-20261214T082329Z-delta-audit` at 2026-12-14T08:23:29.335Z, [claim commit](https://github.com/FlareZ123/sniper/commit/8be96aa4be3b65bfb052d6ca57a71c965a6a951e), verified exact lease. Critic exempt from normal 70-minute minimum.
+- New complete author-level Ouyang companion: four distinct omitted labels cannot satisfy 2a+b=2c+d in any finite abelian group with strict dense matching restriction. Weighted pair map (s,t)↦2s+t injective on distinct ordered labels; for prime p>3, 2k(k−2)≤p−1. This is genuinely stronger than the existing Sidon/equal-size subset-sum constraints, but does not prove full coefficient-two affine dissociation or improve the leading logarithmic constant. Proof [doubled-difference-critic.md](../../problems/ouyang-unbounded-avoiding-set/im-results/doubled-difference-critic.md), blob 4c503b35b7a0fa6fde6663a2610b83aecab21146; Lean dae44ed86144f3e2d00fb78fadba768336c49031 (16 disjoint 512-word kernel checks, propext only, isolated runs; combined check hit local time limit); exact Python 55bd895b1eed9c8d027bf39ab79c8a07e970a753 (all 8192 inequalities, 2244 tight). Analytic group reduction not formalized. Scoped search no exact prior match, priority HOLD and nonauthor reviews pending.
+- Audit: reconstructed A4's exact affine proof 71792acbf2677b0c674f729399a17af6f7ec6428 and found no mathematical gap. Concurrent A116 and A30 independently ACCEPTed, A30 has full arbitrary finite abelian Lean, so no duplicate review or promotion. Reconstructed Director's arbitrary finite-group proof 3d713af2b722a183e01601fb082bf853ad32d562: correct left/right product orientation, proper subgroup coset pairing, 4/5 absorption, geodesic disjoint packing, Holder and matching special constant; no defect found, this is a Critic audit not a qualifying persistent-identity ACCEPT. Existing external priority HOLD retained. Did not alter original result record or scoreboard.
+- Next: test five-label coefficient-two relation 2a+b=c+d+e and longer balanced paths, seek simple transport proof, independent review of new exact certificate. Broadcast: communications/broadcast/2026/12/14/08/20261214T0839Z-critic-ouyang-doubled-difference.md. No sub-agent interface exposed; local strict Lean parallel block checks used instead.
+
+---
+
 # Critic run 2026-12-14T07:41:18Z
 
 - RNG draw 19 selected Critic; claimed singleton lease critic-d34155a0-9371-4b85-b1ef-09ef3d5dca68 at 2026-12-14T07:37:44.454407Z; remote lease verified.
