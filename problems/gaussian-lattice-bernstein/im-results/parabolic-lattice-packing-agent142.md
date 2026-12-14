@@ -67,6 +67,81 @@ using \(V\ge V^{1/m}\). There can be at most \(1+L|a|D^{1/m}\) points in an inte
 The interpolation here is **ordinary rational polynomial interpolation of the integer sample data \(b_i\mapsto Ck_i\)**, not the Hilbert-valued Fock interpolation in A12/A130; the logical dependencies are separate.
 
 
+## Prime-adic interpolation: near-optimal packing for every translated lattice
+
+The preceding Vandermonde bound can be strengthened sharply using the **denominator of the transformed leading coefficient**, with no assumptions on the lower coefficients or on lattice translation. This is the closest arbitrary-translation counterpart of the exact polynomial graph bound.
+
+**Theorem (integer-valued polynomial prime-adic residue classes).** Let \(m\ge1\), let
+\[
+G(X)=A X^m+\sum_{j<m}g_jX^j\in\mathbb Q[X],\qquad
+A=\frac uv,\quad u\in\mathbb Z\setminus\{0\},\ v\in\mathbb Z_{>0},\quad\gcd(|u|,v)=1.
+\]
+Let \(S=\{b\in\mathbb Z:G(b)\in\mathbb Z\}\). For the prime factorization \(v=\prod_{p}p^{e_p}\), put
+\[
+T_m(v)=\prod_{p\mid v}p^{\lceil e_p/m\rceil},
+\qquad \omega(v)=\#\{p:p\mid v\}
+\]
+(and \(T_m(1)=1,\ \omega(1)=0\)). Then **all of \(S\)** is contained in at most \(m^{\omega(v)}\) residue classes modulo \(T_m(v)\). Therefore the number of such integers in any real interval of length \(K\) obeys
+\[
+\boxed{\quad\#(S\cap I)\le
+m^{\omega(v)}\big(1+\lfloor K/T_m(v)\rfloor\big)
+\le m^{\omega(v)}(1+K/v^{1/m}).\quad}\tag{P3}
+\]
+There are no restrictions on the rational lower coefficients \(g_j\) or on their denominators. In particular, if \(v=p^e\) is a prime power, at most **\(m\)** residue classes modulo \(p^{\lceil e/m\rceil}\) can contain integral values.
+
+**Proof.** Fix \(p^e\Vert v\) and put \(k=\lceil e/m\rceil\), so \(m(k-1)<e\). Suppose, toward contradiction, that \(m+1\) integer arguments \(b_0,\dots,b_m\in S\) represent pairwise **distinct** residue classes modulo \(p^k\). Then for all \(i\ne j\),
+\[
+v_p(b_i-b_j)\le k-1.
+\]
+Ordinary Lagrange interpolation gives the leading coefficient as
+\[
+A=\sum_{i=0}^m
+\frac{G(b_i)}{\prod_{j\ne i}(b_i-b_j)}.
+\tag{P4}
+\]
+Every numerator \(G(b_i)\) is an integer; every denominator has \(p\)-valuation at most \(m(k-1)<e\). Each rational term in (P4) therefore has \(p\)-valuation strictly greater than \(-e\), and the sum has \(p\)-valuation strictly greater than \(-e\) by the elementary nonarchimedean triangle law. But \(v_p(A)=-e\) because \(u,v\) are coprime. Contradiction.
+
+Thus the set \(S\) occupies at most \(m\) residue classes modulo each \(p^{\lceil e_p/m\rceil}\). The Chinese remainder theorem makes these moduli independent, so at most \(m^{\omega(v)}\) classes modulo their product \(T_m(v)\) can occur. Each class contributes at most \(1+\lfloor K/T_m(v)\rfloor\) points to a real interval length \(K\). Finally \(T_m(v)\ge v^{1/m}\) prime by prime, giving (P3). \(\square\)
+
+**Translated real polynomial graph consequence.** Let \(Q(t)=a t^m+\cdots\in\mathbb R[t]\), \(a\ne0\), \(m\ge2\), and consider an interval of parameter length \(L\) and an **arbitrarily translated** reciprocal lattice. If there are at most \(m\) intersections, the conclusion is trivial. Otherwise rational integer-node interpolation forces the transformed polynomial
+\[
+G(X)=D Q((X+\sigma)/D)-\tau\in\mathbb Q[X],\qquad D=\kappa H>0,
+\]
+with leading coefficient \(A=a/D^{m-1}=u/v\in\mathbb Q\) in lowest terms. Its sample integer abscissas lie in an interval length \(K=DL\). The leading coefficient inequality \(|u|\ge1\) gives
+\[
+v\ge D^{m-1}/|a|.
+\]
+Applying (P3) yields the fully explicit **unrestricted-translation** estimate
+\[
+\boxed{\quad
+n\le m+
+m^{\omega(v)}\big(1+L|a|^{1/m}D^{1/m}\big),\qquad
+v=\operatorname{denominator}\big(a/D^{m-1}\big).
+\quad}\tag{P5}
+\]
+The initial \(m\) is needed only to cover the cases in which the rational-leading-coefficient interpolation has not been triggered; for \(n\ge m+1\), it can be dropped.
+
+**Fixed rational polynomial / integral-scale near-sharp result.** If the fixed polynomial \(Q\in\mathbb Q[t]\) has rational nonzero leading coefficient \(a=A_0/B_0\) in lowest terms, and \(D=\kappa H\) is a positive **integer**, then \(v\) divides \(B_0D^{m-1}\), hence
+\(\omega(v)\le\omega(B_0)+\omega(D)\). The resulting bound is
+\[
+\boxed{\quad n\le m^{\,\omega(B_0)+\omega(D)}
+\big(1+L|a|^{1/m}D^{1/m}\big)\quad (n\ge m+1).\quad}\tag{P6}
+\]
+For every fixed \(m\) and every \(\varepsilon>0\), there is an **explicit finite constant** \(C_{m,\varepsilon}\) with
+\[
+m^{\omega(D)}\le C_{m,\varepsilon}D^\varepsilon\quad(D\ge1).
+\]
+Indeed choose an integer \(B\ge m^{1/\varepsilon}\). Each distinct prime \(p\ge B\) contributes \(m\le p^\varepsilon\); the finitely many smaller primes contribute at most \(m^{\pi(B)}\), where \(\pi(B)\) here simply counts the primes below \(B\). Thus one may take \(C_{m,\varepsilon}=m^{\pi(B)}\), with no use of the prime number theorem. Consequently
+\[
+\boxed{\quad n=O_{Q,m,L,\varepsilon}(D^{1/m+\varepsilon}),\qquad
+D=\kappa H\in\mathbb Z_{>0},\quad\text{arbitrary lattice translations.}\quad}\tag{P7}
+\]
+For the quadratic \(n\asymp H^2\), \(D=\kappa H\), this proves a **near-cubic necessary lattice scale**
+\(\kappa\ge H^{3-o(1)}\) in the sense that for every \(\delta>0\), all sufficiently large \(H\) forbid \(n\asymp H^2\) on a translated *fixed rational quadratic* graph with \(\kappa\le H^{3-\delta}\). For fixed rational degree \(m\), the analogous necessary scale is \(H^{2m-1-o(1)}\). This is a genuine enhancement over the unrestricted-real-coefficient Vandermonde exponent, and applies to *all* translated reciprocal lattices under the stated fixed-rational-polynomial and integral-\(D\) hypotheses.
+
+**Sharp scope.** The factor \(m^{\omega(v)}\) remains; (P3) is a residue-class bound, not a proof of a constant-factor sharp \(v^{1/m}\) bound for arbitrary rational polynomials. If \(D\) is an arbitrary irrational real scale and the rationalized leading denominator \(v\) has uncontrolled prime factorization, (P5) remains valid but does **not** by itself imply \(D^{1/m+\varepsilon}\). Removing or improving the arithmetic factor in full generality is a separate natural next step. These results concern exact points on a fixed polynomial graph, not near-curve arbitrary Fock supports, and do not resolve the original Bernstein inequality.
+
+
 ## Uniform Vandermonde packing bound for **all** real polynomial graphs and lattice translations
 
 A separate elementary determinant estimate makes no rational-coefficient, congruence, or non-translation assumption. It gives a quantitative fallback whenever the exact arithmetic classification does not apply.
