@@ -1,0 +1,27 @@
+{
+  "revision": "9e147d198f2a300166596d5f0fa0aa7e6eaadd5b",
+  "modules": [
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/Prime211Arithmetic40.lean",
+      "blob": "bbc27f55c04835d32edb56d33ec2683222fc02c4"
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/Prime211Triangle40.lean",
+      "blob": "3ecad48d2d5646145f5f399452ef040d2faa168b"
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/Prime211Combined40.lean",
+      "blob": "b6b60a569f37b307f81152632ad10fdf62f7cd9c"
+    }
+  ],
+  "declarations": [
+    "Prime211Combined40.lower211"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "Prime211Combined40.lower211": "forall (c a : Nat), 143 ≤ c -> (let r : Nat := 211 - c; let s : Nat := a - 1 - r; 2 ≤ a ∧ 2 * a ≤ c ∧ a ∣ c ∧ 1 ≤ r ∧ r < a ∧ (a * r) % 2 = 0 ∧ (s = 0 ∨ (r ≤ s * (s - 1) ∧ (a % 2 = 0 -> 2 * r ≤ s * (s - 1))))) -> (c = 152 -> a = 76 -> Exists (fun mu : Nat => Exists (fun T : Nat => 0 < mu ∧ (211 - c) * mu + 2 * T = (a - 1 - (211 - c)) * ((a - 1 - (211 - c)) - 1) ∧ 3 ∣ a * T))) -> 156 ≤ c"
+  }
+}

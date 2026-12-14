@@ -1,0 +1,6 @@
+{
+  "Prime211Arithmetic40.lower211_or_exception": "forall (c a : Nat), 143 ≤ c -> (let r : Nat := 211 - c; let s : Nat := a - 1 - r; 2 ≤ a ∧ 2 * a ≤ c ∧ a ∣ c ∧ 1 ≤ r ∧ r < a ∧ (a * r) % 2 = 0 ∧ (s = 0 ∨ (r ≤ s * (s - 1) ∧ (a % 2 = 0 -> 2 * r ≤ s * (s - 1))))) -> 156 ≤ c ∨ (c = 152 ∧ a = 76)",
+  "Prime211Arithmetic40.exceptional_tuple_eligible": "(let r : Nat := 211 - 152; let s : Nat := 76 - 1 - r; 2 ≤ 76 ∧ 2 * 76 ≤ 152 ∧ 76 ∣ 152 ∧ 1 ≤ r ∧ r < 76 ∧ (76 * r) % 2 = 0 ∧ (s = 0 ∨ (r ≤ s * (s - 1) ∧ (76 % 2 = 0 -> 2 * r ≤ s * (s - 1)))))",
+  "Prime211Arithmetic40.attaining_tuple_eligible": "(let r : Nat := 211 - 156; let s : Nat := 78 - 1 - r; 2 ≤ 78 ∧ 2 * 78 ≤ 156 ∧ 78 ∣ 156 ∧ 1 ≤ r ∧ r < 78 ∧ (78 * r) % 2 = 0 ∧ (s = 0 ∨ (r ≤ s * (s - 1) ∧ (78 % 2 = 0 -> 2 * r ≤ s * (s - 1)))))",
+  "Prime211Arithmetic40.remaining_parameters": "211 - 152 = 59 ∧ 76 - 1 - (211 - 152) = 16 ∧ 211 - 156 = 55 ∧ 78 - 1 - (211 - 156) = 22"
+}
