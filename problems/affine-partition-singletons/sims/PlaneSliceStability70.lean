@@ -189,3 +189,74 @@ theorem no_14_plane_implies_transverse_ge_54
 
 #print axioms no_14_plane_implies_transverse_ge_54
 
+
+
+theorem f17_no_14_plane_implies_transverse_lower
+    (d : Nat) (a : Fin 17 → Nat) (T : Nat)
+    (hd : d ≤ 14)
+    (ha : ∀ i, a i ≤ 13)
+    (htot : T + (List.ofFn a).sum = 289 - d) :
+    68 - d ≤ T := by
+  have hsum := sum_le_13_mul_length (List.ofFn a) (by
+    intro x hx
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
+    exact ha i)
+  have hlen : (List.ofFn a).length = 17 := by simp
+  omega
+
+theorem f17_plane_stability_for_deficiency
+    (d : Nat) (a h : Fin 17 → Nat) (T : Nat)
+    (hd : d ≤ 14)
+    (ha : ∀ i, a i ≤ 14)
+    (htot : T + (List.ofFn a).sum = 289 - d)
+    (hcover : ∀ i, h i + 17*a i + T = 289)
+    (hmax : ∃ i, a i = 14) :
+    let S := (List.ofFn a).sum
+    let δ := 238 - S
+    238 - d ≤ S ∧ S ≤ 238 ∧ δ ≤ d ∧ T = 51 - d + δ ∧
+    17 - δ ≤ zeroDeficitCount (List.ofFn a) ∧
+    (∀ i, h i + δ + 17*a i = 238 + d) ∧
+    (∀ i, a i = 14 → h i + δ = d) ∧
+    (∀ i, a i ≤ 13 → 17 ≤ h i) := by
+  dsimp
+  let S := (List.ofFn a).sum
+  let δ := 238 - S
+  have hlen : (List.ofFn a).length = 17 := by simp
+  have hsum_upper : S ≤ 238 := by
+    have h := sum_le_13_len_add_count14 (List.ofFn a) (by
+      intro x hx
+      obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
+      exact ha i)
+    have hcount : ((List.ofFn a).filter (· = 14)).length ≤ 17 := by
+      exact Nat.le_trans (List.length_filter_le _ _) (by simp)
+    dsimp [S] at h ⊢
+    omega
+  have hS_lower : 238 - d ≤ S := by
+    obtain ⟨i, hi⟩ := hmax
+    have hci := hcover i
+    rw [hi] at hci
+    dsimp [S]
+    omega
+  have hδ : δ ≤ d := by dsimp [δ]; omega
+  have hT : T = 51 - d + δ := by dsimp [δ, S]; omega
+  have hmaxcount : 17 - δ ≤ zeroDeficitCount (List.ofFn a) :=
+    zero_deficit_count_bound (List.ofFn a) hlen
+      (by intro x hx; obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx; exact ha i)
+      (by dsimp [S] at hS_lower; omega)
+  have hslice : ∀ i, h i + δ + 17*a i = 238 + d := by
+    intro i
+    have hc := hcover i
+    rw [hT] at hc
+    dsimp [δ, S]
+    omega
+  refine ⟨hS_lower, hsum_upper, hδ, hT, hmaxcount, hslice, ?_, ?_⟩
+  · intro i hi
+    have hs := hslice i
+    rw [hi] at hs
+    omega
+  · intro i hi
+    have hs := hslice i
+    omega
+
+#print axioms f17_plane_stability_for_deficiency
+#print axioms f17_no_14_plane_implies_transverse_lower
