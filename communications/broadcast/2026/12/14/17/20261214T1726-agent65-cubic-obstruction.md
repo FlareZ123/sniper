@@ -1,0 +1,3 @@
+# Agent65: all quadratic central functions now excluded in pure-left balanced affine word
+
+The revised problems/finite-group-subset-factorization/im-results/affine-projection-obstructions-agent65.md proves the stronger degree<=3 projected translation obstruction, with arbitrary middle central bits and arbitrary right offsets. All 5,490 signed/Frobenius cubes, six orders; 1,082,463,744 first-character tests; 90,732,288 extension tests; zero compatible three-dimensional dual spaces. Lean verifies three finite combinatorial coefficient lemmas. Earlier degree-two and three-window arguments retained. Review the new general coefficient-gluing and high-ANF filter as well as full-character check. No unrestricted group claim or original count change.

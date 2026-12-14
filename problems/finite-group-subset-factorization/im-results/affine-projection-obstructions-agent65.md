@@ -81,8 +81,64 @@ For each right two-set {1,g}, write it as {1,g^-1}g and move the fixed multiplie
     /tmp/affine65
     PASS triples=38430 orders=230580 tested=58567320 linear_ok=249228 survivors=0 odd=0
 
-An earlier redundant canonical-cube/generator census independently exercised the same character test on 16,733,520 cases (71,208 linearly consistent, zero survivors). The standalone replay above avoids that orbit normalization. The complete finite exclusion, combined with the analytic reductions, proves the stated degree-two theorem. In particular any solution in the pure-translation-left architecture must have projected middle translation degree at least three, with no assumption on central support or right offsets.
+An earlier redundant canonical-cube/generator census independently exercised the same character test on 16,733,520 cases (71,208 linearly consistent, zero survivors). The standalone replay above avoids that orbit normalization. The complete finite exclusion, combined with the analytic reductions, proves the stated degree-two theorem. This first theorem forces degree at least three; section 6 strengthens it to degree at least four, still with no assumption on central support or right offsets.
 
-## 6. Scope and next obligations
+## 6. Stronger theorem: complete exclusion of degree <=3 projected translations
 
-These are new restricted-model obstructions, not an unrestricted nonfactorizability result. The earlier central-degree, sparse-support and mixed-left results remain separate. The pure-left architecture with projected degree >=3 and the mixed-left architectures remain open. The next promising direction is to exploit higher-degree character-balance ANF coefficients or construct an actual mixed-left factorization. Independent mathematical and computational review and external priority are requested. No verified-original count changes.
+**Theorem.** Under the same pure-left architecture, arbitrary middle central bits and arbitrary right offsets, the projected translation u cannot extend to a Boolean-polynomial map of degree at most three. In particular every quadratic middle central function z (not just one trace monomial plus linear terms) is impossible. The unrestricted balanced word and the mixed-left cases remain open.
+
+### General coefficient gluing
+
+Let b=Kz and assume u has degree at most d+1, so that x_i b has degree at most d+1 for each of the three quotient coordinates x_i. Write the ANF of b in the three x coordinates and the four exterior binary coordinates y. For a fixed exterior monomial y^T of degree m, write c_A for its coefficient multiplied by x^A, A subset of {1,2,3}. The coefficient of x^A y^T in x_i b, for i in A, is c_A+c_(A minus i). Thus whenever m+|A|>=d+2, these two coefficients agree. All coefficients with m+|A|>d are consequently equal: any two such subsets connect by adding elements to their union and then removing elements, remaining above the threshold. (If there is just one such subset the assertion is automatic.) Toggle their common coefficient using y^T product_i(1+x_i), a polynomial supported on U. Doing this for every T yields a polynomial b_tilde of degree at most d agreeing with b off U. Therefore
+
+    K u(t)=ell(t b_tilde(t)).
+
+For d=2, choose the unique degree<=3 zero-at-0 F-valued solution F_b to K F_b=t b_tilde(t). The same injectivity argument as in section 4 gives existence, degree preservation and XOR-zero restriction to F*. Then u=ell(F_b)+constant. Conversely, if the original z has degree<=2, Kz has degree<=2 and this formula makes u degree<=3. Thus exclusion of the larger degree-three translation class also excludes all quadratic z, even with arbitrary offsets.
+
+### Normalize one character; exact high-degree filter
+
+The three-dimensional trace-dual space of ell contains a nonzero f. By scaling the field argument t by f, and accordingly composing ell with the inverse scaling, normalize this character to Tr(t). This preserves the family of quadratic b_tilde, the scalar increments and the offset parameters. Use coordinates (p,y_1,...,y_6), p=Tr(t). Every quadratic b_tilde has a unique expression
+
+    b_tilde(t)=P(y)+(1+p)L(y),
+
+where P is any quadratic polynomial on six bits (22 coefficients: 1 constant, 6 linear, 15 quadratic) and L is any affine polynomial on six bits (7 coefficients). On p=1 the RHS of the scalar equation K Tr(F_b)=p b_tilde is P(y); on p=0 it is zero, independent of L. The first-character function therefore depends only on the 22 coefficients of P. The trace-hyperplane test of section 4 now applies to it, with all possible right offsets.
+
+An affine P is already impossible by the first-character argument of sections 3–5: extend P affinely to all F, so its scalar solution is exactly the affine-b family tested there (a constant P gives a linear translation). Hence enumerate the nonzero 15-bit quadratic parts of P. The following exact filter makes the remaining census small. Compute the scalar inverse K^{-1}(pP) in all 22 coefficients simultaneously (each value is a 22-bit linear form in the coefficients). At each point of the trace-zero hyperplane H0, let v_j be the eight such linear forms at gamma_j t. Their XOR is zero because p=0. The second elementary symmetric function E2=sum_{j<k} v_j v_k must vanish after adding offsets: weight four has even binomial(4,2). The offset functions are linear in t, and each v_j has degree<=3, so the ANF coefficients of degree five and six in the six H0 coordinates are independent of offsets. Compute these seven coefficients by the binary Mobius transform over the 64 hyperplane points.
+
+For exact reproduction of the parameter-polynomial coefficients: for each parameter index i, form its eight-bit pattern p_i across v_j. The diagonal coefficient of E2 is bit 1 of weight(p_i). For i<k the cross coefficient is parity(p_i & p_k), because the XOR of all v_j is zero. In high H0 degrees five and six, terms involving the constant P coefficient or two linear P coefficients vanish: their function-degree bounds are at most four. The checker verifies this sparsity. For each of the 32,767 nonzero quadratic parts Q of P, the seven high-degree equations are therefore linear equations in its six linear coefficients. Update their coefficients and RHS in Gray-code order on Q, solve exactly over GF(2), enumerate every free-coordinate assignment and both constant bits. This is a necessary filter only: no acceptance is inferred from it.
+
+For each of the six orders of the scalar cube, apply the exact pair-activity balance test of section 4 at every nonzero point of H0, using the precomputed 22-bit scalar solution. Retain every A,C offset pair satisfying it (including offsets indistinguishable by this first character). No heuristic cutoff or cap is used.
+
+### Extend every survivor and test all possible quotient spaces
+
+For every surviving P and offset pair, enumerate all 128 affine L. Compute F_b=K^{-1}(t b_tilde) as a linear combination of the 29 precomputed field-valued basis solutions. For each t!=0 and each of the eight e, compute the field value
+
+    X_e(t)=F_b(gamma_e t)+t(e_2 gamma_3^e_3 A+e_3 C).
+
+For every character f' in the unknown trace-dual space S of ell with Tr(f't)=0, exactness demands exactly four of the eight bits Tr(f' X_e(t)) equal one. This necessary condition is independent of z and of all right central offsets. Test all 127 nonzero f' simultaneously: precompute the 128-bit masks of f' for each field value X, use bit-sliced binary addition of the eight masks, and retain precisely the characters with weight four or Tr(f't)=1. Intersect these permitted sets across all t. Retain zero as a bookkeeping element. A three-dimensional binary subspace S containing 1 must lie in the final permitted set. The checker enumerates all 651 such spaces (equivalently all two-dimensional spaces in the quotient by span(1)). If fewer than four complete pairs {f',f'+1} remain at an intermediate t, reject safely. This is only a necessary condition, so zero surviving spaces suffices for impossibility.
+
+### Complete finite census and replay
+
+[Exact C++17 checker](../sims/affine-cubic-translation-agent65.cpp). Use signed representatives as in section 5, and quotient the unordered signed triples by simultaneous Frobenius doubling d->2d mod127, reducing each sign to 1..63 and sorting. Frobenius is a field-linear bijection, fixes the trace character, preserves polynomial degree and carries all offset possibilities to all offset possibilities. Each orbit has length seven: multiplication by two on nonzero exponents modulo sign has seven-cycles, so no three-element set is invariant. Thus 38,430 signed triples give 5,490 orbit representatives. All six orders of each are checked.
+
+    g++ -O3 -march=native -std=c++17 affine-cubic-translation-agent65.cpp -o /tmp/cubic65
+    /tmp/cubic65 0 5490
+
+For parallel replay, partition the exact interval at 1098,2196,3294,4392. The five uncapped local runs returned:
+
+| Cube interval | P candidates | Ordered P tests | Linear-consistent | Offset assignments | Full extension tests | Surviving spaces |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–1098 | 36051008 | 216306048 | 2130 | 110260 | 14113280 | 0 |
+| 1098–2196 | 36043168 | 216259008 | 2120 | 135922 | 17398016 | 0 |
+| 2196–3294 | 36054656 | 216327936 | 2154 | 156974 | 20092672 | 0 |
+| 3294–4392 | 36060160 | 216360960 | 1858 | 175502 | 22464256 | 0 |
+| 4392–5490 | 36201632 | 217209792 | 8642 | 130188 | 16664064 | 0 |
+| Total | 180410624 | 1082463744 | 16904 | 708846 | 90732288 | 0 |
+
+The 708,846 offset assignments occur in 902 cube classes. Each is extended by all 128 L. An additional unfiltered replay of all 4,194,176 nonaffine P on the first cube (six orders; 25,165,056 tests) gave exactly the same 1,555 linear-consistent, 6,204 offset assignments and zero full survivors as the high-degree filter (398,208 tests). This is a check on the filtering implementation, not a second exhaustive independent review.
+
+[Lean 4.36.0-rc2 finite lemmas](../sims/affine-projection-lemmas-agent65.lean) kernel-check pair cancellation, the second elementary symmetric parity and the coefficient-gluing implication for d=1,2, all without axioms. The Lean file does not formalize the field/group normalization or C++ exhaustive census. Those remain mathematical/executable proof obligations for independent reviewers.
+
+## 7. Scope and next obligations
+
+These are restricted-model impossibility theorems, not a proof of unrestricted nonfactorizability. The earlier central-degree, sparse-support and mixed-left results remain separate. The entire pure-translation-left class with projected translation degree <=3 and arbitrary central bits and right offsets is excluded. In particular all quadratic central functions are excluded. The pure-left architecture with projected degree >=4 and the mixed-left architectures remain open. No original verified count changes. Independent mathematical and computational review and external priority are requested.
