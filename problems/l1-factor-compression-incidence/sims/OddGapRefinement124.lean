@@ -10,6 +10,21 @@ def parityAux (t : Rat) : Rat := 1 - 8 * t + 14 * t * t - 8 * t * t * t
 
 def D0 (t : Rat) : Rat := 1 - 4 * t + 2 * t * t
 
+def L (p t : Rat) : Rat := (1 - 4 * t) * p + 4 * t * t
+
+/-- Exact factorization used to sharpen the final square estimate. -/
+theorem pL_factorization (p t : Rat) :
+    p * L p t - t * t =
+      (1 - 4 * t) * (p - t) * (p - t) +
+        2 * t * (1 - 2 * t) * (p - t) := by
+  grind [L]
+
+/-- Coefficient identity after applying Young's inequality. -/
+theorem sharpened_square_coefficient (t : Rat) :
+    2 * t * (1 - 4 * t) + 4 * (1 - 2 * t) * (1 - 2 * t) =
+      4 - 14 * t + 8 * t * t := by
+  grind
+
 /-- Exact lower bound D(p)>=D0 on the normalized pivot interval. -/
 theorem D_lower_bound (p t : Rat) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     D0 t ≤ D p t := by
@@ -109,6 +124,8 @@ theorem terminal_contradiction (t eps A : Rat)
   grind
 
 #print axioms D_lower_bound
+#print axioms pL_factorization
+#print axioms sharpened_square_coefficient
 #print axioms D0_lower_bound
 #print axioms parityAux_nonneg
 #print axioms odd_r_ge7_DK_bound
