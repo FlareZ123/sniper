@@ -406,4 +406,292 @@ example : ¬ Emb 26 10 11 24 ⟨0,0⟩ ⟨0,0⟩ := by
 #print axioms highMany
 #print axioms prefix01
 
+
+-- A tighter relaxation: the initial occupied tail prefix plus the two
+-- retained low occupants cannot exceed the meter. This suffices on every
+-- street with at least two vacancies at the larger meter.
+def occ (q : Low) : Nat := (if q.a = 0 then 0 else 1) + (if q.b = 0 then 0 else 1)
+
+def CapEmb (n t s : Nat) : Nat → Low → Low → Prop
+  | 0, _, _ => True
+  | h+1, q, Q => ∃ (r R : Nat) (f : Nat → Nat), r + occ q ≤ t ∧ R + occ Q ≤ s ∧
+      (∀ i j, i < n → j < n → (park Q R i).isSome = true →
+        (park Q R j).isSome = true → f i = f j → i = j) ∧
+      (∀ i v, i < n → park Q R i = some v →
+        ∃ u, f i < n ∧ park q r (f i) = some u ∧
+          CapEmb n t s h (advance t q u) (advance s Q v))
+
+theorem capForget {n t s h : Nat} {q Q : Low} (e : CapEmb n t s h q Q) : Emb n t s h q Q := by
+  induction h generalizing q Q with
+  | zero => trivial
+  | succ h ih =>
+    unfold CapEmb at e
+    rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+    refine ⟨r,R,f,by omega,by omega,inj,?_⟩
+    intro i v hi hv
+    obtain ⟨u,hfn,hu,he⟩ := mate i v hi hv
+    exact ⟨u,hfn,hu,ih he⟩
+
+theorem capShorten {n t s h k : Nat} {q Q : Low} (e : CapEmb n t s (h+k) q Q) : CapEmb n t s h q Q := by
+  induction h generalizing q Q with
+  | zero => trivial
+  | succ h ih =>
+    have he : CapEmb n t s ((h+k)+1) q Q := by simpa [Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using e
+    unfold CapEmb at he ⊢
+    rcases he with ⟨r,R,f,hr,hR,inj,mate⟩
+    refine ⟨r,R,f,hr,hR,inj,?_⟩
+    intro i v hi hv
+    obtain ⟨u,hfn,hu,he⟩ := mate i v hi hv
+    exact ⟨u,hfn,hu,ih he⟩
+
+-- These two cardinality lemmas do not depend on the continuation predicate.
+private theorem coverG {n : Nat} {q Q : Low} {r R : Nat} {f : Nat → Nat} {P : Outcome → Outcome → Prop}
+    (ha : Q.a = 0) (inj : ∀ i j, i < n → j < n → (park Q R i).isSome = true →
+        (park Q R j).isSome = true → f i = f j → i = j)
+    (mate : ∀ i v, i < n → park Q R i = some v → ∃ u, f i < n ∧ park q r (f i) = some u ∧ P u v)
+    (z : Nat) (hz : z < n) : ∃ i v u, i < n ∧ f i = z ∧ park Q R i = some v ∧ park q r z = some u ∧ P u v := by
+  have mate0 : ∀ i v, i < n → park Q R i = some v → ∃ u, f i < n ∧ park q r (f i) = some u ∧ Emb n 0 0 0 (advance 0 q u) (advance 0 Q v) := by
+    intro i v hi hv
+    obtain ⟨u,hfn,hu,hp⟩ := mate i v hi hv
+    exact ⟨u,hfn,hu,True.intro⟩
+  obtain ⟨i,v,u,hi,hf,hv,hu,_⟩ := cover ha inj mate0 z hz
+  obtain ⟨u',_,hu',hp⟩ := mate i v hi hv
+  rw [hf,hu] at hu'
+  cases hu'
+  exact ⟨i,v,u,hi,hf,hv,hu,hp⟩
+
+private theorem hitG {n : Nat} {q Q : Low} {r R : Nat} {f : Nat → Nat} {P : Outcome → Outcome → Prop}
+    (hb : Q.b = 0) (inj : ∀ i j, i < n → j < n → (park Q R i).isSome = true →
+        (park Q R j).isSome = true → f i = f j → i = j)
+    (mate : ∀ i v, i < n → park Q R i = some v → ∃ u, f i < n ∧ park q r (f i) = some u ∧ P u v)
+    (hn : 2 ≤ n) : ∃ i v u, i < n ∧ f i ≤ 1 ∧ park Q R i = some v ∧ park q r (f i) = some u ∧ P u v := by
+  have mate0 : ∀ i v, i < n → park Q R i = some v → ∃ u, f i < n ∧ park q r (f i) = some u ∧ Emb n 0 0 0 (advance 0 q u) (advance 0 Q v) := by
+    intro i v hi hv
+    obtain ⟨u,hfn,hu,hp⟩ := mate i v hi hv
+    exact ⟨u,hfn,hu,True.intro⟩
+  obtain ⟨i,v,u,hi,hf,hv,hu,_⟩ := hit01 hb inj mate0 hn
+  obtain ⟨u',_,hu',hp⟩ := mate i v hi hv
+  rw [hu] at hu'
+  cases hu'
+  exact ⟨i,v,u,hi,hf,hv,hu,hp⟩
+
+private theorem capFirstOne {n t s h : Nat} (hn : 2 ≤ n) (ht : 2 ≤ t)
+    (e : CapEmb n t s (h+3) ⟨0,0⟩ ⟨0,0⟩) : CapEmb n t s (h+2) ⟨0,t⟩ ⟨0,s⟩ := by
+  unfold CapEmb at e
+  rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+  obtain ⟨i,v,u,hi,heq,hv,hu,he⟩ := coverG (q := ⟨0,0⟩) (Q := ⟨0,0⟩) rfl inj mate 1 (by omega)
+  rw [oneAt1 rfl] at hu
+  cases hu
+  cases v with
+  | one => simpa [advance] using he
+  | high => exact (orphanOne hn ht (by simpa [advance] using capForget he)).elim
+  | zero =>
+    have hi0 := zeroOnly0 (q := ⟨0,0⟩) rfl hv
+    obtain ⟨j,w,u0,hj,hf,hv0,hu0,he0⟩ := coverG (q := ⟨0,0⟩) (Q := ⟨0,0⟩) rfl inj mate 0 (by omega)
+    rw [zeroAt0 rfl] at hu0
+    cases hu0
+    have hp := prefix0 hn (capForget he0) (by simp [advance]; omega)
+    have hw : w = .zero := by cases w <;> simp [advance] at hp ⊢
+    subst w
+    have hj0 := zeroOnly0 (q := ⟨0,0⟩) rfl hv0
+    rw [hi0] at heq
+    rw [hj0] at hf
+    omega
+
+private theorem capExpiringOne {n t s h : Nat} (hn : 2 ≤ n) (ht : 2 ≤ t)
+    (e : CapEmb n t s (h+3) ⟨0,0⟩ ⟨0,1⟩) : CapEmb n t s (h+2) ⟨0,t⟩ ⟨s,0⟩ := by
+  unfold CapEmb at e
+  rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+  obtain ⟨i,v,u,hi,heq,hv,hu,he⟩ := coverG (q := ⟨0,0⟩) (Q := ⟨0,1⟩) rfl inj mate 1 (by omega)
+  rw [oneAt1 rfl] at hu
+  cases hu
+  cases v with
+  | zero => simpa [advance] using he
+  | one => have := oneLegal hv; contradiction
+  | high => exact (orphanOne hn ht (by simpa [advance] using capForget he)).elim
+
+-- At n >= s+2, a capacity-respecting tail always permits some big move.
+-- If at least one of the two low sites is occupied, a high move is available.
+private theorem highAvailable {n s R : Nat} {Q : Low} (hn : s+2 ≤ n) (hc : R+occ Q ≤ s)
+    (hocc : occ Q > 0) : ∃ i, i < n ∧ park Q R i = some .high := by
+  exact ⟨2+R,by omega,by simp [park]⟩
+
+private theorem someAvailable {n s R : Nat} {Q : Low} (hn : s+2 ≤ n) (hc : R+occ Q ≤ s) : ∃ i v, i < n ∧ park Q R i = some v := by
+  by_cases ha : Q.a = 0
+  · exact ⟨0,.zero,by omega,zeroAt0 ha⟩
+  · have ho : occ Q > 0 := by simp [occ,ha]; split <;> omega
+    obtain ⟨i,hi,hv⟩ := highAvailable hn hc ho
+    exact ⟨i,.high,hi,hv⟩
+
+-- A currently occupied site cannot be refilled on the step of its departure.
+private theorem age0Impossible {n t s b : Nat} {q Q : Low} (hn : s+2 ≤ n)
+    (hB : Q.a = b) (ha : q.a > b) (e : CapEmb n t s (b+1) q Q) : False := by
+  induction b generalizing q Q with
+  | zero => exact (Nat.not_lt_zero 0) (by simpa [hB] using prefix0 (by omega) (capForget e) ha)
+  | succ b ih =>
+    unfold CapEmb at e
+    rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+    obtain ⟨i,v,hi,hv⟩ := someAvailable hn hR
+    obtain ⟨u,hfn,hu,he⟩ := mate i v hi hv
+    have hu0 : u ≠ .zero := by intro hh; subst u; have := zeroLegal hu; omega
+    have hv0 : v ≠ .zero := by intro hh; subst v; have := zeroLegal hv; omega
+    apply ih (q:=advance t q u) (Q:=advance s Q v) _ _ he
+    · cases v <;> simp_all [advance]
+    · cases u <;> simp_all [advance] <;> omega
+
+private theorem age1Impossible {n t s b : Nat} {q Q : Low} (hn : s+2 ≤ n)
+    (hB : Q.b = b) (ha : q.a > b) (hb : q.b > b) (e : CapEmb n t s (b+1) q Q) : False := by
+  induction b generalizing q Q with
+  | zero => exact (Nat.not_lt_zero 0) (by simpa [hB] using (prefix01 (by omega) (capForget e) ha hb).2)
+  | succ b ih =>
+    unfold CapEmb at e
+    rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+    obtain ⟨i,v,hi,hv⟩ := someAvailable hn hR
+    obtain ⟨u,hfn,hu,he⟩ := mate i v hi hv
+    have hu0 : u ≠ .zero := by intro hh; subst u; have := zeroLegal hu; omega
+    have hu1 : u ≠ .one := by intro hh; subst u; have := oneLegal hu; omega
+    have hv1 : v ≠ .one := by intro hh; subst v; have := oneLegal hv; omega
+    apply ih (q:=advance t q u) (Q:=advance s Q v) _ _ _ he
+    · cases v <;> simp_all [advance]
+    · cases u <;> simp_all [advance] <;> omega
+    · cases u <;> simp_all [advance] <;> omega
+
+-- Fresh small site 1 cannot be protected by a shorter-lived big site 1
+-- when both site-0 positions are vacant.
+private theorem shortOneImpossible {n t s b : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t) (hb : b < t)
+    (e : CapEmb n t s (t+1) ⟨0,t⟩ ⟨0,b⟩) : False := by
+  unfold CapEmb at e
+  rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+  obtain ⟨i,v,u,hi,hf,hv,hu,he⟩ := coverG (q := ⟨0,t⟩) (Q := ⟨0,b⟩) rfl inj mate 0 (by omega)
+  rw [zeroAt0 rfl] at hu
+  cases hu
+  have hev : Emb n t s ((t-1)+1) (advance t ⟨0,t⟩ .zero) (advance s ⟨0,b⟩ v) := by
+    have hh : (t-1)+1=t := by omega
+    rw [hh]
+    exact capForget he
+  have hv0 : v = .zero := by
+    have hp := prefix0 (by omega) hev (by simp [advance]; omega)
+    cases v <;> simp [advance] at hp ⊢
+  subst v
+  have e' : CapEmb n t s ((b-1+1)+(t-(b-1+1))) ⟨t,t-1⟩ ⟨s,b-1⟩ := by
+    have hh : (b-1+1)+(t-(b-1+1))=t := by omega
+    simpa [advance,hh] using he
+  exact age1Impossible (q:=⟨t,t-1⟩) (Q:=⟨s,b-1⟩) hn rfl (by simp; omega) (by simp; omega) (capShorten e')
+
+-- While big site 1 is occupied, a high big branch cannot match small site 0.
+-- If small site 1 is already occupied it cannot receive a park; if it is
+-- vacant and big site 1 has <= t remaining, a new park violates age dominance.
+private theorem phaseOneStep {n t s h a b : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t)
+    (hb : b>0) (hh : a>0 ∨ b≤t) (depth : t+1≤h)
+    (e : CapEmb n t s (h+1) ⟨0,a⟩ ⟨0,b⟩) : CapEmb n t s h ⟨0,a-1⟩ ⟨0,b-1⟩ := by
+  unfold CapEmb at e
+  rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+  obtain ⟨i,hi,hv⟩ := highAvailable hn hR (by simp [occ,Nat.ne_of_gt hb])
+  obtain ⟨u,hfn,hu,he⟩ := mate i .high hi hv
+  cases u with
+  | high => simpa [advance] using he
+  | zero =>
+    have he' : CapEmb n t s (1+(h-1)) (advance t ⟨0,a⟩ .zero) (advance s ⟨0,b⟩ .high) := by
+      have hx : 1+(h-1)=h := by omega
+      rwa [hx]
+    have ep := capForget (capShorten he')
+    have hp := prefix0 (h:=0) (by omega) ep (by simp [advance]; omega)
+    simp [advance] at hp
+  | one =>
+    have ha := oneLegal hu
+    simp at ha
+    have hbt : b≤t := by omega
+    have e' : CapEmb n t s ((t+1)+(h-(t+1))) ⟨0,t⟩ ⟨0,b-1⟩ := by
+      have hx : (t+1)+(h-(t+1))=h := by omega
+      simpa [advance,hx] using he
+    exact (shortOneImpossible hn ht (by omega) (capShorten e')).elim
+
+private theorem phaseOneMany {n t s k j : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t) (hs : t<s) (near : s<2*t)
+    (hj : k+j≤s-1)
+    (e : CapEmb n t s ((s+2)+j) ⟨0,t-k⟩ ⟨0,s-k⟩) : CapEmb n t s (s+2) ⟨0,t-(k+j)⟩ ⟨0,s-(k+j)⟩ := by
+  induction j generalizing k with
+  | zero => simpa using e
+  | succ j ih =>
+    have e' := phaseOneStep (h:=(s+2)+j) hn ht (by omega : s-k>0) (by omega : t-k>0 ∨ s-k≤t) (by omega) e
+    have hx : t-k-1=t-(k+1) := by omega
+    have hy : s-k-1=s-(k+1) := by omega
+    rw [hx,hy] at e'
+    have er := ih (k:=k+1) (by omega) e'
+    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using er
+
+private theorem phaseTwoStep {n t s h a b : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t)
+    (ha : a≥2) (hb : b>0) (depth : 1≤h)
+    (e : CapEmb n t s (h+1) ⟨0,a⟩ ⟨b,0⟩) : CapEmb n t s h ⟨0,a-1⟩ ⟨b-1,0⟩ := by
+  unfold CapEmb at e
+  rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+  obtain ⟨i,hi,hv⟩ := highAvailable hn hR (by simp [occ,Nat.ne_of_gt hb])
+  obtain ⟨u,hfn,hu,he⟩ := mate i .high hi hv
+  cases u with
+  | high => simpa [advance] using he
+  | one => have := oneLegal hu; simp at this; omega
+  | zero =>
+    have he' : CapEmb n t s (1+(h-1)) (advance t ⟨0,a⟩ .zero) (advance s ⟨b,0⟩ .high) := by
+      have hx : 1+(h-1)=h := by omega
+      rwa [hx]
+    have hp := prefix01 (h:=0) (by omega) (capForget (capShorten he')) (by simp [advance]; omega) (by simp [advance]; omega)
+    simp [advance] at hp
+
+private theorem phaseTwoMany {n t s k j : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t) (hs : t<s) (near : s<2*t)
+    (hj : k+j≤s-t)
+    (e : CapEmb n t s ((t+1)+j) ⟨0,t-k⟩ ⟨s-k,0⟩) : CapEmb n t s (t+1) ⟨0,t-(k+j)⟩ ⟨s-(k+j),0⟩ := by
+  induction j generalizing k with
+  | zero => simpa using e
+  | succ j ih =>
+    have e' := phaseTwoStep (h:=(t+1)+j) hn ht (by omega : t-k≥2) (by omega : s-k>0) (by omega) e
+    have hx : t-k-1=t-(k+1) := by omega
+    have hy : s-k-1=s-(k+1) := by omega
+    rw [hx,hy] at e'
+    have er := ih (k:=k+1) (by omega) e'
+    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using er
+
+private theorem capLate {n t s b : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t) (hb : 0 < b)
+    (e : CapEmb n t s (t+1) ⟨0,b⟩ ⟨t,0⟩) : False := by
+  unfold CapEmb at e
+  rcases e with ⟨r,R,f,hr,hR,inj,mate⟩
+  obtain ⟨i,v,u,hi,hf,hv,hu,he⟩ := hitG (q := ⟨0,b⟩) (Q := ⟨t,0⟩) rfl inj mate (by omega)
+  have hu0 : u = .zero := by
+    have hd : f i = 0 ∨ f i = 1 := by omega
+    rcases hd with hd|hd
+    · rw [hd, zeroAt0 rfl] at hu; cases hu; rfl
+    · rw [hd, zeroAt1 rfl hb] at hu; cases hu; rfl
+  subst u
+  have hv0 : v ≠ .zero := by intro hh; subst v; have := zeroLegal hv; simp at this; omega
+  have hA : (advance s ⟨t,0⟩ v).a = t-1 := by cases v <;> simp_all [advance]
+  have he' : CapEmb n t s ((t-1)+1) (advance t ⟨0,b⟩ .zero) (advance s ⟨t,0⟩ v) := by
+    have hh : (t-1)+1=t := by omega
+    rwa [hh]
+  exact age0Impossible hn hA (by simp [advance]; omega) he'
+
+-- No width beyond two vacancies is needed for near-adjacent meters.
+theorem noOnlineTwoVacancies {n t s : Nat} (hn : s+2 ≤ n) (ht : 2 ≤ t)
+    (hs : t<s) (near : s<2*t) : ¬ CapEmb n t s (2*s+2) ⟨0,0⟩ ⟨0,0⟩ := by
+  intro e
+  have he : CapEmb n t s ((2*s-1)+3) ⟨0,0⟩ ⟨0,0⟩ := by
+    have hh : (2*s-1)+3=2*s+2 := by omega
+    rwa [hh]
+  have e1 := capFirstOne (by omega) ht he
+  have e2 : CapEmb n t s ((s+2)+(s-1)) ⟨0,t-0⟩ ⟨0,s-0⟩ := by
+    have hh : (s+2)+(s-1)=(2*s-1)+2 := by omega
+    simpa [hh] using e1
+  have e3 := phaseOneMany (k:=0) (j:=s-1) hn ht hs near (by omega) e2
+  have e4 : CapEmb n t s ((s-1)+3) ⟨0,0⟩ ⟨0,1⟩ := by
+    have h1 : t-(s-1)=0 := by omega
+    have h2 : s-(s-1)=1 := by omega
+    have h3 : (s-1)+3=s+2 := by omega
+    simpa [h1,h2,h3] using e3
+  have e5 := capExpiringOne (by omega) ht e4
+  have e6 : CapEmb n t s ((t+1)+(s-t)) ⟨0,t-0⟩ ⟨s-0,0⟩ := by
+    have hh : (t+1)+(s-t)=(s-1)+2 := by omega
+    simpa [hh] using e5
+  have e7 := phaseTwoMany (k:=0) (j:=s-t) hn ht hs near (by omega) e6
+  have hA : s-(s-t)=t := by omega
+  exact capLate hn ht (by omega : 0<t-(s-t)) (by simpa [hA] using e7)
+
+#print axioms noOnlineTwoVacancies
+
 end TwoSiteOnline104
