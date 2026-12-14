@@ -215,3 +215,14 @@ Indeed (aa) and (abb) are prefix-incomparable, and their weights are (4) at leng
 
 This is only a small illustrative instance, but it supports the canonical-normal-form viewpoint: same-depth carries can create the rank capacity needed to resolve cross-depth prefix conflicts.
 
+
+The same phenomenon has an infinite family. For every integer (t\ge2), let
+[
+  C_t=\{ab,\ ba,\ ab^t,\ ba^t\},\qquad
+  P_t=\{aa,\ b^t a,\ ba^t\}.
+]
+For (t\ge3), the first Sardinas--Patterson residual set is
+(R_1=\{b^{t-1},a^{t-1}\}), and (R_2=\varnothing), since neither residual begins with either two-letter prefix (ab) or (ba) of a codeword. For (t=2), the residual sets cycle as ({a,b}\), ({a,b,aa,bb\}), with no empty word. Hence every (C_t) is UD.
+
+The two length-2 source words have total weight (4), represented by (aa) at length 2. At length (t+1), the source words (ab^t,ba^t) and output words (b^ta,ba^t) have exactly the same individual ranks (1,t). The output (P_t) is prefix-free: its two long words have equal length and both start with (b), whereas the short word (aa) starts with (a). Thus (|P_t|=3<4=|C_t|) for every (t\ge2). One carry at the short depth clears two independent longer-prefix conflicts, regardless of how long the extensions are.
+
