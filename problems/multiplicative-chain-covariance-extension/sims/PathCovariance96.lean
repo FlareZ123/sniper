@@ -7,7 +7,7 @@ the preceding vertex.  Thus Q is exactly sum x_i^2 + sum s_i*x_i*x_(i+1).
 
 The SOS identity is an arbitrary-ring polynomial identity, including the
 defect term (1-s_i^2)*x_(i+1)^2.  For s_i^2 <= 1, Q is nonnegative and
-vanishes exactly when all vertex values vanish.  This handles signs +/-1,
+vanishes exactly when all vertex values vanish.  This handles positive or negative unit weights,
 zero edges and all smaller edge magnitudes without division.
 
 The conversion of a literal divisibility chain with quotient support
