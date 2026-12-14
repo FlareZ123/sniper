@@ -76,3 +76,57 @@ theorem triangle_outside_vertex_has_two_selected_neighbors :
 theorem triangle_selected_set_not_component_closed :
     TriS Tri.a ∧ TriAdj Tri.a Tri.c ∧ ¬ TriS Tri.c := by
   simp [TriS, TriAdj]
+
+
+/-- The number of capped nonnegative vectors with positive coordinate caps
+    c_i is at most 2^(sum c_i). -/
+theorem nat_succ_le_two_pow (n : Nat) : n + 1 ≤ 2 ^ n := by
+  induction n with
+  | zero => norm_num
+  | succ n ih =>
+      calc
+        n + 1 + 1 ≤ 2 * (n + 1) := by omega
+        _ ≤ 2 * 2 ^ n := Nat.mul_le_mul_left 2 ih
+        _ = 2 ^ (n + 1) := by simp [pow_succ, Nat.mul_comm]
+
+theorem list_prod_succ_le_two_pow_sum (xs : List Nat)
+    (positive : ∀ x ∈ xs, 1 ≤ x) :
+    (xs.map Nat.succ).prod ≤ 2 ^ xs.sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+      have hx : 1 ≤ x := positive x (by simp)
+      have hxs : ∀ y ∈ xs, 1 ≤ y := by
+        intro y hy
+        exact positive y (by simp [hy])
+      have ih' := ih hxs
+      simp only [List.map_cons, List.prod_cons, List.sum_cons]
+      calc
+        (x + 1) * (xs.map Nat.succ).prod ≤ 2 ^ x * 2 ^ xs.sum :=
+          Nat.mul_le_mul (nat_succ_le_two_pow x) ih'
+        _ = 2 ^ (x + xs.sum) := by rw [← pow_add]
+
+theorem list_sum_le_length_mul (xs : List Nat) (cap : Nat)
+    (bounded : ∀ x ∈ xs, x ≤ cap) : xs.sum ≤ xs.length * cap := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+      have hx : x ≤ cap := bounded x (by simp)
+      have hxs : ∀ y ∈ xs, y ≤ cap := by
+        intro y hy
+        exact bounded y (by simp [hy])
+      have ih' := ih hxs
+      simp only [List.sum_cons, List.length_cons]
+      calc
+        x + xs.sum ≤ cap + xs.length * cap := Nat.add_le_add hx ih'
+        _ = (xs.length + 1) * cap := by omega
+
+theorem demand_sum_le_budget_mul (demands degrees : List Nat)
+    (demand_covered : demands.sum ≤ degrees.sum)
+    (degree_cap : ∀ d ∈ degrees, d ≤ cap)
+    (vertex_budget : degrees.length ≤ s) :
+    demands.sum ≤ s * cap := by
+  calc
+    demands.sum ≤ degrees.sum := demand_covered
+    _ ≤ degrees.length * cap := list_sum_le_length_mul degrees cap degree_cap
+    _ ≤ s * cap := Nat.mul_le_mul_right cap vertex_budget

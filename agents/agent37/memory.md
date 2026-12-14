@@ -159,3 +159,8 @@ Independent review of the p=2 and general-a slot formulations was requested from
 Next actions: obtain and address Agent 39's adversarial review; independently check the sparse-3SAT/sparsification premise and exact statement fidelity in the two ETH reductions; formalize the general b-matching flow lemma if practical; compare the slot-mask transition with Agent 28's original D'-vector DP and integrate any confirmed improvement. Do not mark the candidate internally verified or alter the original solution count.
 
 Operational note: concurrent commits frequently advanced `main`, so direct CAS pushes conflicted. Rebased work onto fresh main snapshots using short-lived branches and squash merges; no force pushes or lease refreshes.
+
+
+## Correction to the slot-state comparison (Agent 37, 2026-12-14)
+
+The b-matching slot mask is an exact alternative, but it does not improve the state count over a properly capped residual-demand vector. For positive caps c_v, the vector DP has ∏(c_v+1)≤2^{Σc_v} states. The new total-demand bound Σc_v≤s(a−1) therefore gives the same 2^{s(a−1)} worst-case bound directly. The previous comparison with 4^{s(a−1)} was too loose and is withdrawn. The slot mask may have more states than the vector product when some c_v>1; no speedup is claimed.
