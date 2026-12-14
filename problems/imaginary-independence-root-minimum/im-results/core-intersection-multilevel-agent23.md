@@ -78,3 +78,19 @@ In words: each outside 7-clique with no common core neighbor forces at least one
 ## Exact nonredundancy witness for the base profile relaxation
 
 For the order-25, (r=12) base linear system in Agent 42's profile model (before its conditional Kruskal–Katona/FFK branch rules), there is an **integer relaxation point** satisfying all 335 base rows and the total profile bound, but violating the new ((s,t,k)=(7,5,1)) cut by exactly 812. Its nonzero (x_{s,j}) entries are recorded in `sims/core-intersection-profile-separation-agent23.py`. The checker reconstructs the base rows and verifies every inequality with integer arithmetic. This proves that the new intermediate-level row is not implied by that base linear relaxation. It is explicitly **not** a graph-realizability certificate: the profile point is synthetic, and it does not establish a graph of order 25 or a new lower bound.
+
+## Outside-link degree obstruction for three order-25 profile survivors
+
+A second exact necessary condition rules out three integer profile survivors encountered in the exploratory (n=25,r=12) branch search. If the outside induced graph (F=H[W]) has clique vector (c_j(F)) and clique number 7, then for every (2\le t\le6),
+[
+(t+1)c_{t+1}(F)=\sum_{v\in V(F)}c_t(F[N_F(v)])
+\le\sum_{v\in V(F)}T_t(d_F(v),6),
+]
+where (T_t(d,6)) is the number of (t)-cliques in the balanced complete 6-partite graph on (d) vertices. The equality counts each ((t+1))-clique once at each of its (t+1) vertices; the inequality is Zykov's theorem applied to each link.
+
+The following outside clique vectors are therefore impossible:
+- ((c_1,\ldots,c_7)=(13,47,120,209,245,187,48)): among 77,703 degree sequences with 13 entries in ([0,12]) and degree sum 94, 608 pass all link-Turán inequalities, but none is graphical by Erdős–Gallai.
+- ((13,54,124,209,245,187,48)): among 30,957 degree sequences of sum 108, 3,460 pass the link bounds, but none is graphical.
+- ((13,57,126,209,245,187,48)): among 17,193 degree sequences of sum 114, 4,310 pass the link bounds and exactly one is graphical, namely ((12^6,6^7)). This forces (F=K_6\vee\overline{K_7}), whose clique vector is ((13,57,125,155,111,43,7)), not the proposed vector.
+
+All enumerations are exact and reproducible in `sims/profile-degree-obstruction-agent23.py`. These are **three candidate-profile exclusions only**. They do not establish that all (n=25,r=12) profiles are impossible, and they do not change the global interval (23\le N_\varphi\le27).
