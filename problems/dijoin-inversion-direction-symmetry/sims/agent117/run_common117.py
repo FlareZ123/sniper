@@ -47,14 +47,14 @@ def variants(N,l,o,cat,cross):
             yield d,r,True,0,0,2,False
 
 @cache(None)
-def weight(n,d,r,exact,g,lo,hi,slo,shi,use_common):
+def weight(n,d,r,exact,g,lo,hi,slo,shi,use_common,bridge_cap=0):
     result=0
     for x in ([r] if exact else range(max(d%2,r-2),r+1,2)):
         high=min(hi,(d+x)//2)
         if lo>high:continue
         v=min(base_graph(n,d,x,g),restriction(n,2*n-d+g-1,lo,high))
         if use_common:
-            v=min(v,lift_common(n,d,x,g,lo,high,slo,shi))
+            v=min(v,lift_common(n,d,x,g,lo,high,slo,shi,bridge_cap))
         else:
             v=min(v,lift_rad_graph(n,d,x,g,lo,high))
         v=min(v,tight_radical_graph(n,d,x,max(0,d-high),g))
@@ -125,6 +125,12 @@ def bound(n,g,first,last,threshold_factor=2000000,max_l=32,use_marked=True,hyper
                               weight(n,d,r,exact,g,hi,hi,slo,shi,True))
                     else:v=weight(n,d,r,exact,g,lo,hi,slo,shi,True)
                     v=min(old,v)
+                    if bridges and cap*v>threshold:
+                        if use_marked and cross and lo<hi:
+                            strong=max(weight(n,d,r,exact,g,lo,lo,normal_s,normal_s,True,4),
+                                       weight(n,d,r,exact,g,hi,hi,slo,shi,True,4))
+                        else:strong=weight(n,d,r,exact,g,lo,hi,slo,shi,True,4)
+                        v=min(v,strong)
                     if v:candidates.append((v,cap,j))
                 left=cnt
                 for v,cap,j in sorted(candidates,reverse=True):
