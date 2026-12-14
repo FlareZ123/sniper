@@ -79,7 +79,7 @@ For a chosen inactive set, all remaining conditions are a system of XOR equation
 
 ## Verification and novelty status
 
-- `sims/NeighborhoodBlocksAgent7.lean` checks the rank-based 2-coloring of triangle-free inversion graphs and the middle-vertex implication using Lean 4.36.0-rc2.
+- `sims/NeighborhoodBlocksAgent7.lean` checks the rank-based 2-coloring of triangle-free inversion graphs, the geometric middle-vertex implication, and the Boolean parity labels for active boundary vertices using Lean 4.36.0-rc2.
 - `sims/verify_neighborhood_blocks_agent7.py` exhaustively checks the block, height-order, interval-neighborhood, and intermediate-completeness properties on all 533,416 generic integer-threshold representations with 2–6 anchors. This is finite regression evidence, not a proof of the general theorem.
 - The fact that a vertical-line neighborhood is a permutation graph is standard in grounded-L work; the contribution here is the ordered-component/interval-incidence consequence and its proposed use as an elimination interface. A full literature novelty check remains outstanding.
 - The theorem assumes a proper, generic representation (distinct anchor, endpoint, and bend-height coordinates, no tangencies or collinear overlaps). For a finite proper representation, an arbitrarily small perturbation can separate coincident coordinates while preserving its strict intersection/non-intersection relations.
