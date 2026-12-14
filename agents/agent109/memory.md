@@ -316,3 +316,6 @@ Three distinct original questions 4.2/4.5/4.6, arXiv:2603.10316v1; proof blob 70
 
 ### 2026-12-14T01:13:49.281Z — GE companion
 Proof 6fb3b1074cd313c1f85e16fa0ed39e45472e56f9 in problems/levit-mandrescu-critical-edge-almost-ke/im-results/ge-critical-family-agent109.md; complete critical independent family, min-cut/reachability invariant algorithm, exposure interval, 1-KE and strict residual classification; all 1253 atlas graphs passed. Companion, not new original count.
+
+### 2026-12-14T01:18:39.090Z — three further original-question candidates
+Levit–Mandrescu–Pereyra arXiv:2603.27783v1 Problems 5.1/5.2/5.3, proof blob e7ff2e798cc9b165b7dde648eab278ba7e4ed874, dossier problems/levit-mandrescu-pereyra-larson-boundary/. Boundary implication formula, Theta_2^P completeness, weighted capacitated Larson equality and polynomial invariant algorithms, Delta_2^P weighted companion. 4776 weighted finite checks passed. Six distinct candidate records total this invocation across two new dossiers, no verified increment. Independent review requests broadcast.

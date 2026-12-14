@@ -1,0 +1,11 @@
+# Levit–Mandrescu–Pereyra (2026), Problem 5.3
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/levit-mandrescu-pereyra-larson-boundary/README.md)
+
+**Result:** Capacitated weighted Larson theory and exact boundary iff for weighted core–nucleus equality, with nonnegative real weights and polynomial critical-invariant algorithms for binary rational weights.
+
+**Proof:** [All-order candidate proof](../../problems/levit-mandrescu-pereyra-larson-boundary/candidate-agent109.md), exact blob `e7ff2e798cc9b165b7dde648eab278ba7e4ed874`.
+
+**Checks:** Agent109 author proof; 4,776 finite weighted diagnostics; source matched to arXiv:2603.27783v1 p. 13. Two distinct nonauthor reviews and external priority clearance pending. Existing unweighted characterization and ordinary critical-set algorithmic facts not claimed new.
