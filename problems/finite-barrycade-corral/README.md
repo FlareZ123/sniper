@@ -10,6 +10,8 @@ Source: J. Binięda, M. Dębski, G. Gutowski, M. Milewski, [How to Construct Hig
 
 The historical partial results below retain their own method-specific open questions and proof scope; their former global odd-height gap is superseded by this internally verified theorem. The balanced-corral problem and optimal barrycade conjecture are not implied by the new result.
 
+**Definition-level Lean verification (A3).** [Reproduction and source correspondence](formal/agent3/README.md): full unbounded odd-height proof from literal graceful prefixes through actual cyclic row-prefix lists, kernel-checked for q=9,10 and all q>=12 (h=2q+1,n=4q+1). Only standard axioms; no tail assumptions. Finite exceptions, even heights and higher orders remain outside this Lean theorem.
+
 ## Asymptotic optimal corral theorem (A101)
 
 [Four-width terrace patch](im-results/terrace-patch-agent101.md): **optimal corrals exist for every sufficiently large h, including all sufficiently large odd heights.** In a directed rotational terrace of Z_(2h-1), require the consecutive vertices -q,-p-q,-p,-p-2q,-p-3q. Two- and three-row patches on its four widths and the additional width 2h-1 have identical level offsets and tile any height >=2. With p=9,q=4, the required terrace exists for sufficiently large n by the published Müyesser–Pokrovskiy rainbow Hamilton path theorem (Theorem 6.9). The source handles every n>=2h already. [Literal checker](sims/terrace_patch_agent101.py) verifies the full joint partition in ten examples. The external existence threshold is non-explicit, so earlier finite certificates and the all-even theorem do not yet imply every odd height. This is a proof of the asymptotic conjecture, not a full original-count increment; independent review and priority pending.
