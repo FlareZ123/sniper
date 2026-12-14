@@ -1,0 +1,60 @@
+[
+  {
+    "objective": "expansion",
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "solver_status": 0,
+    "solver_dual_bound": -12.0,
+    "size": 30,
+    "cut": 48,
+    "mass": 24,
+    "exact_slack": -12,
+    "selected": [
+      "P0:1",
+      "P0:2",
+      "P0:4",
+      "P0:5",
+      "P1:1",
+      "P1:2",
+      "P1:4",
+      "P1:5",
+      "P2:1",
+      "P2:2",
+      "P2:4",
+      "P2:5",
+      "P3:1",
+      "P3:2",
+      "P3:4",
+      "P3:5",
+      "Q01:1",
+      "Q01:2",
+      "Q02:1",
+      "Q02:2",
+      "Q03:1",
+      "Q03:2",
+      "Q12:1",
+      "Q12:2",
+      "Q13:1",
+      "Q13:2",
+      "Q23:1",
+      "Q23:2",
+      "H:2",
+      "H:3"
+    ]
+  },
+  {
+    "objective": "mass",
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "solver_status": 0,
+    "solver_dual_bound": 0.0,
+    "size": 4,
+    "cut": 48,
+    "mass": 48,
+    "exact_slack": 0,
+    "selected": [
+      "H:0",
+      "H:1",
+      "H:2",
+      "H:3"
+    ]
+  }
+]

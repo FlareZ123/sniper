@@ -1,0 +1,60 @@
+{
+  "excursions": {
+    "rows": 13,
+    "independent_time_layer_dp": "PASS",
+    "exact_author_csv_match": true
+  },
+  "physical_bridge": {
+    "maximum_order": 7,
+    "actual_parking_updates": 146599,
+    "row7": [
+      720,
+      8975,
+      34675,
+      52353,
+      31231,
+      6752,
+      429
+    ]
+  },
+  "profile": {
+    "cells": 88064,
+    "maximum_upper": 0.40260642628842125,
+    "worst_cell": 78848,
+    "upper_bound": "1007/2500",
+    "method": "outward left-rectangle bounds; 512 subdivisions per knot interval"
+  },
+  "masses": [
+    {
+      "M": 512,
+      "L0": "111/8",
+      "alpha": "219/50",
+      "L": "14",
+      "N": 65536,
+      "checks": 65,
+      "minimum_loss_margin_ratio": 1.1783056762295359,
+      "delta": "1/1750",
+      "threshold_margin": "21379/875",
+      "direct_fit_margin": "2825/28",
+      "sharper_N": 54236,
+      "sharper_fit_margin": "0",
+      "sharper_threshold_margin": "2247/125"
+    },
+    {
+      "M": 2048,
+      "L0": "55/4",
+      "alpha": "881/200",
+      "L": "139/10",
+      "N": 262144,
+      "checks": 65,
+      "minimum_loss_margin_ratio": 1.193395841664499,
+      "delta": "57/69500",
+      "threshold_margin": "3496472/17375",
+      "direct_fit_margin": "224733/278",
+      "sharper_N": 187233,
+      "sharper_fit_margin": "0",
+      "sharper_threshold_margin": "69899/500"
+    }
+  ],
+  "status": "PASS"
+}
