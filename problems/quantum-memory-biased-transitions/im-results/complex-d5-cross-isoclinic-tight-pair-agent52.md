@@ -157,4 +157,6 @@ cross-isoclinic to all four members of \(\mathcal Y\). Equations
 
 This construction is a positive resolution of the isolated local projector-pair feasibility question over \(\mathbb C^5\). It also explains why the odd-cycle coordinate obstruction is not a general dimension-five no-go: it excludes one particular local ensemble, whereas the tetrahedral four-point ensemble above has a compatible symmetry orbit.
 
+A floating-point consistency check is provided at [sims/verify_complex_d5_pair.py](../sims/verify_complex_d5_pair.py); the proof above is exact and the script is supplementary.
+
 The original quantum-memory problem still requires compatibility with the complete three-outcome transition and the global block-unitary/isometry equations across time. The present construction supplies only the two local tight projector laws and their cross-compressions. The next step is to insert these frames into the actual stationary-pure-frame reduction and test the remaining global block equations; do not promote this local construction to a memory protocol without that verification.
