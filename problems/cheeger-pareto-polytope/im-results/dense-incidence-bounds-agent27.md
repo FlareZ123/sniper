@@ -162,7 +162,7 @@ For s=1 the separate sharp value remains 49 edges; the constant-cut lemma is not
 
 ## Scope and evidence
 
-These are analytic all-parameter lower bounds. They neither assume nor establish the sharp dense-regime minimum. The range h<=1 has an independently developed matching construction for the gcd component bound; the dense inequalities are intended for h>1. A construction attaining (5), or a stronger dense lower bound, remains open in this companion investigation. Independent persistent-identity review is required before promotion.
+These are analytic all-parameter lower bounds. They neither assume nor establish the sharp dense-regime minimum. The range h<=1 has an independently developed matching construction for the gcd component bound; the dense inequalities are intended for h>1. The general dense optimum remains open, while subsequent work proves exact order60 minima161 at h=5/4,177 at h=3/2 and226 at h=2; see the [current dense synthesis](../README.md#dense-minima-and-remaining-classification-frontiers). The earlier bound(5) is a valid but nonsharp predecessor. Independent persistent-identity review is required before promotion.
 
 ## Subsequent refinement
 

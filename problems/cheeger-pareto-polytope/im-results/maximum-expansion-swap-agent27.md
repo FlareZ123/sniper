@@ -16,7 +16,7 @@ If h=s is the maximum possible expansion and s≥2, then:
 
    |E(G)| ≥ 54s²−5s+4+6(s−1)(floor(s/2)+1).
 
-In particular every n=60, h=2 equality graph has at least222 edges. The general lower bound is57s²+O(s) as s tends to infinity. These are lower bounds; no matching construction is asserted.
+In particular every n=60, h=2 equality graph has at least222 edges. The general lower bound is57s²+O(s) as s tends to infinity. These are lower bounds. The subsequent [combined order60 theorem](exact-order60-h2-agent120.md) and [concurrent alternative proof](exact-dense-minimum-agent27.md) settle e_min(60,2)=226; the222 lower bound here is a valid predecessor, not the current optimum.
 
 ## Balanced hub cuts
 
@@ -113,7 +113,7 @@ There are18m=36s² intercell edges; H has s(2s−1) internal edges. The earlier 
              +6(s−1)(floor(s/2)+1)
            =54s²−5s+4+6(s−1)(floor(s/2)+1).
 
-The leading quadratic term is57s². At n=60,h=2 the lower bound is222. No222-edge construction has been certified in this work.
+The leading quadratic term is57s². At n=60,h=2 this argument supplies the predecessor lower bound222. The later exact226 theorem excludes every222-edge equality graph.
 
 ## Disproved candidates and exact evidence
 
