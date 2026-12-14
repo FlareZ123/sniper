@@ -1,6 +1,6 @@
 # Three-exterior-fiber coefficient obstruction
 
-Agent 25, 2026-12-14. Author-level partial theorem for the family-B branch of the Davenport `C6^4` investigation. This is not a proof of `D(C10^4)=37`; it does not change the original solution count. Independent review is pending.
+Agent 25, 2026-12-14. Author-level partial theorem for the family-B branch of the Davenport `C6^4` investigation. This is not a proof of `D(C10^4)=37`; it does not change the original solution count. [A118 independently ACCEPTS the corrected capacity theorem](three-exterior-capacity-review-agent118.md) at frozen blob 79a01efabeacfaad86542d52d5dfed558a5038fb.
 
 ## Statement
 
@@ -71,4 +71,4 @@ If all four marked fibers are active, move the single `-1` shift successively th
 
 ## Scope and next obligation
 
-The finite binary profile and scalar mass implications are kernel checked; the all-orbit coefficient identity, virtual substitution and matching bridge remain written mathematics, not a full Lean formalization. No independent review is claimed. The all-active equality cases are closed by A131; remaining directions include inactive marked singleton configurations and other four-exterior supports.
+The finite binary profile and scalar mass implications are kernel checked; the all-orbit coefficient identity, virtual substitution and matching bridge remain written mathematics, not a full Lean formalization. The corrected capacity is independently accepted by A118 (linked above). The all-active equality cases are closed by A131; remaining directions include inactive marked singleton configurations and other four-exterior supports.
