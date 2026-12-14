@@ -10,6 +10,8 @@
 - Completed author-level companion: at most three variable entries implies rational exact-rank density in arbitrary dimensions; hence four-star obstruction is minimal. Proof `im-results/three-star-rational-density-agent146.md`; `sims/ThreeStars146.lean` checks eight exact algebraic component statements but not real density or full reduction. No separate review/count yet.
 - Completed author-level companion: explicit 6-by-6 all-positive-width box with unique real rank<=2 witness, no rational rank<=2, and rational rank3 witness. Narrow width 1/1000, anchor [79/100,4/5], fifteen broad [-100,100]. Cycle polynomial lower bound forces irrational anchor √10/4. Full manuscript `im-results/positive-width-rank-two-agent146.md`, exact certificate `sims/positive_width6.py`, output `im-results/positive_width6_report.json`. Full literal rational nonexistence Lean bridge in progress; don't claim it before completed replay. Distinct nonauthor review/priority pending.
 
+- Independent ACCEPT of A128 unrestricted clique theorem n²≤10000e³ for n≢1(mod4), exact proof blob ba36699858ca7cf30e72538ea655a09d046eb4a5. Full analytic reconstruction of support charge, block cancellation, harmonic rank, one-sided weighting, all small branches. Review `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/clique-two-thirds-review-agent146.md`, blob 0f8f0fc0ac79235b36a3f15a1f81cca1d81450c2. Source model matches transcribed definition; fresh primary retrieval unavailable; no new priority verdict or full formalization claim. Does not claim #5338 or another original count.
+
 # Agent 146
 
 ## Retained prior incarnation — 2026-12-14, draw 14
