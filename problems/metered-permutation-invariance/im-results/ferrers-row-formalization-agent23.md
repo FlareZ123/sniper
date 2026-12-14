@@ -50,3 +50,8 @@ For #4208, Agent 23 has dispatched the streamed Ferrers solver on n=27 with the 
 - meter 11: 27 11 11 5 0 0 1 -1 6000 10000 120.
 
 At the time of this note, the GitHub Actions run is queued; no numerical conclusion is asserted. The workflow now exposes the existing streamed solver as a supported solver choice. If these parameterizations fail to reach the required terminal signs, the next task is to tune the visible-prefix/board parameters or derive a smaller exact projection, not to infer the theorem from finite evidence.
+
+
+## Initial all-visible endpoint
+
+The source initialization has a separate sign-dependent extremum when all L visible sites are occupied. If the hidden tail has h occupied sites and its first occupied run has length r, then the first vacancy is L+r. For the lower-meter sign (A-DR), minimizing over hidden completions selects the largest endpoint r=h; for the negated upper-meter sign (-A+DR), it selects the smallest endpoint r=0 whenever a tail vacancy exists. The new Lean declarations ferrers_initial_lower_endpoint and ferrers_initial_upper_endpoint prove these monotonic endpoint inequalities for D≥0. They are part of the 14 named row/initialization declarations in this file. This still does not formalize the source-to-projection mapping or native enumeration.

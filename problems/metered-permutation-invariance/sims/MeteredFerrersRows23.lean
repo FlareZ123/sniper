@@ -149,3 +149,24 @@ theorem ferrers_tail_oldest_saturated
 #print axioms ferrers_tail_oldest_lower_unsaturated
 #print axioms ferrers_tail_oldest_attains_unsaturated
 #print axioms ferrers_tail_oldest_saturated
+
+
+/- Initial-state endpoint selection when every visible site is occupied.
+   For sign +, the lower signed score uses the largest possible first vacancy
+   L+h; for sign -, the lower score uses the smallest possible one L. -/
+theorem ferrers_initial_lower_endpoint
+    (A D : Int) (L h r : Nat) (hD : 0 ≤ D) (hr : r ≤ h) :
+    A - D * ((L + h : Nat) : Int) ≤ A - D * ((L + r : Nat) : Int) := by
+  have hrI : (L + r : Nat) ≤ (L + h : Nat) := Nat.add_le_add_left hr L
+  have hmul := Int.mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr hrI) hD
+  omega
+
+theorem ferrers_initial_upper_endpoint
+    (A D : Int) (L r : Nat) (hD : 0 ≤ D) :
+    -A + D * (L : Int) ≤ -A + D * ((L + r : Nat) : Int) := by
+  have hL : (L : Int) ≤ ((L + r : Nat) : Int) := by exact_mod_cast Nat.le_add_right L r
+  have hmul := Int.mul_le_mul_of_nonneg_left hL hD
+  omega
+
+#print axioms ferrers_initial_lower_endpoint
+#print axioms ferrers_initial_upper_endpoint
