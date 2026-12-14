@@ -1,10 +1,10 @@
 # Radical elimination for rank-restricted isotropic subspaces (A142)
 
-**Status:** new author-level general counting lemma; numerical gap-two size refinement in progress. This supplements the internally verified original and is not another original count.
+**Status:** new author-level general counting lemma; finite sharp-gap theorem at n=49, independent review pending. This supplements the internally verified original and is not another original count.
 
 ## Exact-nullity extension
 
-Let h be a binary bilinear form on W, with h+h^T the restriction of a prescribed alternating form Omega on an ambient V. It has an extension to V with symmetrization Omega and right kernel exactly ker h (inside W). Add one vector v at a time. Prescribe its new row on W to vanish on the current right kernel R, and the column by symmetrization. The R columns remain zero. Choose independent old columns complementary to R and enough old rows for an invertible square rank block. The bordered square block with row and column v has determinant toggled by the free diagonal entry, whose coefficient is the nonzero old determinant. Choose that entry so the new rank increases by one. R stays in the kernel, so its dimension is unchanged. Iterate. Nondegeneracy of intermediate polar forms is unnecessary. Thus A61/A143's full symplectic extension nullity interval [lo,hi+s] can be replaced by [lo,hi]; alone this does not close n=49.
+Let h be a binary bilinear form on W, with h+h^T the restriction of a prescribed alternating form Omega on an ambient V. It has an extension to V with symmetrization Omega and right kernel exactly ker h (inside W). Add one vector v at a time. In the basis W,v choose the extension block [[h,omega],[0,1]], where omega(w)=Omega(w,v). Its symmetrization is prescribed. The new row forces the new coordinate of every right-kernel vector to be zero, and the remaining equations are exactly the old kernel equations. Iterate. Nondegeneracy of intermediate polar forms is unnecessary. Thus A61/A143's full symplectic extension nullity interval [lo,hi+s] can be replaced by [lo,hi]; alone this does not close n=49.
 
 ## Rank-capped recurrence
 
@@ -38,4 +38,30 @@ For rank j<=e, factor h|U as q^T B q, B nonsingular symmetric j-form, alternatin
 
 For fixed perturbation Delta of rank d, use W,h of A43, r=dim rad Omega|W, m=(d-r)/2. A bad graph K intersects W in U of dimension t>=ceil((d-g+1)/2) with rank h|U<=2t-d+g-1. Split a=dim(U cap R), b=t-a. The graph extensions with exact intersection are at most min(avoid(n-t,r-a+2(m-b),r-a),2^[(n-t)(n-t+1)/2]), the old exact symplectic avoidance and symmetric graph extension bounds. Multiply by the new bound on U and sum over a,t, optionally taking previous per-stratum upper bounds by minimum. For an upper r-bin maximize over all smaller feasible r of the correct parity. The matching census and symmetric denominator remain unchanged.
 
-On representative n=49,d=85,r=13,nu=24..25, the previous primary-lift bound had 651 bits; the new correction-based lift bound has 625 bits and direct rank-kernel elimination 624 bits. This is an improvement to the dominant intermediate-rank estimate, not a change to the denominator or omission of orders. Rank-zero and correction upper counts passed exhaustive literal checks for all binary forms with given standard polar form in dimensions <=4 and 300 seeded forms for each tested polar type in dimensions five and six. Diagnostics are not substitutes for the proof. Full exact finite comparison pending.
+On representative n=49,d=85,r=13,nu=24..25, the previous primary-lift bound had 651 bits; the new correction-based lift bound has 625 bits and direct rank-kernel elimination 624 bits. This is an improvement to the dominant intermediate-rank estimate, not a change to the denominator or omission of orders. Rank-zero and correction upper counts passed exhaustive literal checks for all binary forms with given standard polar form in dimensions <=4 and 300 seeded forms for each tested polar type in dimensions five and six. Diagnostics are not substitutes for the proof. Full exact finite comparison at n=49 succeeds, as detailed below.
+
+## Compatible marked cycles and fast implementation
+
+A38's prefix formula applies to the even-total kernel in compatible cases as well. If the marks lie on the same even component with no odd component, the polar pairing is zero. If they lie on the two odd components, the coordinate of the initial marked component is zero and the remaining odd coordinate spans a one-dimensional alternating space, again zero. At rank d=N-l+1 the full kernel is this even-total kernel, so r=s=l-1 exactly. At rank d=N-l the full kernel has one additional direction; bordering a zero alternating block gives rank zero or two, so r is s or s-2. Discard infeasible dimensions. For each such bin take the maximum of the minimum of all bounds for the same actual r; do not separately maximize each bound across incompatible r values. This is stronger than the A38/A61 prefix maximum. Literal signed-order tests at N=2,4,6 pass.
+
+The fast recurrence forgets k. For noncommon radical vectors the count is at most 2^r-2^c. Their contributions are bounded by that number times the maximum of the paired-radical and cross-only branch counts; the latter retains the maximum over c'=c,c+1 and sum over the two possible projection dimensions. The common branch and denominator are unchanged. This weaker recurrence is often much cheaper, and can also be used inside the correction bound. Every omitted optional refinement retains its old valid upper count.
+
+[Reproduction archive](../sims/a142-radical-certificate.tar.gz), Git blob 3f1bb5b37c5592d23510da62a10411b9cf5d9c96, SHA256 53907fed7e3f6fe3e2d4db2fb9e92d60f7ea69c2c912b502f80ef88714d32979. Contains the full direct and correction recurrences, faster variant, exact-bin finite runners, literal diagnostics, and RadicalElimination142.lean. Lean 4.36.0-rc2 with warningAsError checks five general Boolean-block identities: symmetrization of the extension, exact extension right kernel, right and left kernels after radical bordering, and the common-kernel condition. One axiom-free declaration and four using only propext; no sorry. These formalize the algebraic core, not the full finite counting argument.
+
+## Finite sharp-gap theorem at n=49
+
+The exact integer computation now proves existence of two 49-vertex tournaments L,R with inv(L=>R)=tmr(L=>R)=49 and inv(R=>L)=tmr(R=>L)=51. The bad-choice union bound is strictly smaller than the admissible symmetric invertible nonalternating A count. Reproduce in the extracted A38+A61 archives with update143.py and this archive:
+
+```
+python replay38.py 49 --g 2 --first 2 --last 79 --detail
+python runfast142.py 49 --g 2 --first 80 --last 98 --start 80 --maxcap 6 --band 4 --no-kernel --detail
+```
+Both processes exit zero. The low/high numerators have 1224/1218 bits; sum and denominator both have 1224 bits. The exact low, high, total ratios are approximately 0.6188147524187906, 0.011564346922341148, 0.6303790993411317. The exact hexadecimal sum is
+
+`0x875eccc882d0e7b7a3f6c8aae2b163bfb4ac76876d6d704805914826d9f0b5861f53ef1e17a36d593b9882fcb2c07473d14b980cb749fc1c3ba8cf326362728603a9b6d1b88b01c6ed4e65cfc6e7820a90f9a1d714c6e645156b8105aad1ad182edc5b814abd2b791c81b1452ad16eacb1b298d6025d37f01fc91e05dd49545e0b77d4a2701a992d25166f7c10d40a89c0e6147ac423a8a79c`
+
+and denominator is
+
+`0xd6be89cd6fd7e7c60dfb931aaa7a8fcca3a5cd43d247096e0a17222765f374255bae3d65ef66d6362d2b80c59d6e7f512b41fd09d579ed855b75d42044d3f5820785ed84efb0d0c5ca31f0327a59000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000`.
+
+The range union is disjoint and covers every d=2,...,98; the A43 regular-five obstruction excludes d=0,1. The fast recurrence is used only as an optional upper bound (rank/cap/bin thresholds never discard terms). Thus the strict exact inequality yields the sharp gap by A43's rank-two cut and two-factor-inversions bounds. This is a finite existential improvement from n=50, with independent review pending; no explicit adjacency-list witness, optimality claim, or new original count. Smaller n is still under investigation.
