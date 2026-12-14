@@ -1,21 +1,94 @@
-# Two positive-even doubled labels: a mixed multi-cluster factorial bound
+# Two positive-even doubled labels: mixed multi-cluster factorial bounds
 
-**Status:** author-level partial theorem; independent mathematical review pending. This is a companion result for the open maximum-fiber problem, not a solution of the original unrestricted maximum.
+**Status:** author-level partial theorems; independent mathematical review pending. These are companion results for the open maximum-fiber problem, not a solution of the original unrestricted maximum.
 
-Use the zero-based ternary reverse first-zero parking model and notation from Agent 113's fixed-positive-set theorem and Agent 37's mixed one-positive theorem. Let p be initially occupied internal endpoints and h=ceil(p/2); t initially doubled labels in K maximal clusters (successive gaps at most two); a inherited even singletons with zero carry, u inherited even singletons with positive carry, v inherited odd singletons; exterior carry e; r=a+u; effective carry E=e+r-v; and M=t+r even-event labels. Fix a realizable complete numerical word with even displacements in {0,2}. Let B_d count initially doubled labels whose even event has displacement two.
+## Notation and inherited inputs
 
-**Theorem.** If K>=4, B_d=2, and E>=7, then N(c,w)<=h!.
+Use the zero-based ternary reverse first-zero parking model and notation from Agent 113's fixed-positive-set theorem and Agent 37's mixed one-positive theorem. Let a fixed entry state have:
+- \(p\) initially occupied internal endpoints and \(h=\lceil p/2\rceil\);
+- \(t\) initially doubled labels in \(K\) maximal clusters (successive gaps at most two);
+- \(a\) inherited even singletons with zero carry, \(u\) inherited even singletons with positive carry, and \(v\) inherited odd singletons;
+- exterior carry \(e\), \(r=a+u\), effective carry \(E=e+r-v\), and \(M=t+r\) even-event labels.
 
-**Proof.** By the even-two suffix-closure lemma, the positive-even doubled labels form a suffix in each doubled cluster. If b_i is the number selected from cluster i, then sum b_i=2. Thus either one cluster contributes both (at most K choices), or two distinct clusters contribute one each (at most binom(K,2) choices). The number Q of compatible suffix vectors is therefore at most K+binom(K,2)=K(K+1)/2. Each vector determines a fixed positive-even set S, and these subfibers partition the full fiber.
+Fix a realizable complete numerical word whose even displacements are in \(\{0,2\}\). Let \(B_d\) be the number of initially doubled labels whose even event has displacement two.
 
-For fixed S, let k_S be the number of odd endpoints in [0,n]. Agent 113's fixed-positive-set theorem gives N_S<=k_S! and k_S+M<=p+2. The state identities are p=2t+r+v-e=2(t+r)-E=2M-E and h=ceil(p/2)=M-floor(E/2). Hence k_S<=p+2-M=M+2-E=h+2-ceil(E/2)<=h-2 because E>=7. So each suffix vector contributes at most (h-2)!.
+The arguments use two explicit inputs:
+1. Agent 113's fixed-positive-set theorem: for a prescribed positive-even set \(S\), if \(k_S\) is the number of odd endpoints in \([0,n]\), then \(N_S\le k_S!\) and \(k_S+M\le p+2\). Its stronger even-skeleton estimate is \(N_S\le b!z_e!/(u!a!\prod_i b_i!)\), with \(b=|S|+u\) and \(z_e=M-b\).
+2. Agent 113's suffix-closure lemma: the positive-even doubled labels form a suffix in each doubled cluster.
 
-Cluster separation leaves at least two unoccupied internal coordinates between successive doubled clusters, so p>=t+2(K-1). Since t>=K, p>=3K-2>=2K+2 for K>=4, hence h>=K+1. Therefore Q<=K(K+1)/2<=K(K+1)<=h(h-1). Summing the disjoint subfibers gives N(c,w)<=Q(h-2)!<=h(h-1)(h-2)!=h!. QED.
+These inputs are not reproved here; the conclusions below are conditional on their correctness.
 
-## Relation to the existing frontier
+## Theorem 1: high-effective-carry B_d=2
 
-Agent 113's fixed-positive-set theorem supplies N_S<=k_S! and the endpoint budget; its shifted-odd projection and fixed-set injection are dependencies, not reproved here. Agent 113's cluster suffix-closure lemma supplies the suffix structure. Agent 37's mixed high-effective-carry corollary covers every B_d when E>=2K-1. Thus for K<=4 the B_d=2,E>=7 range is already covered by A37; this proof supplies the direct union estimate for K>=4, including 7<=E<=2K-2. Together these results settle B_d=2,E>=7 for every K. They do not settle B_d=2,E<=6 or B_d>=3 multi-cluster unions.
+If \(K\ge4\), \(B_d=2\), and \(E\ge7\), then
+\[
+N(c,w)\le h!=\left\lceil\frac p2\right\rceil!.
+\]
+
+**Proof.** By suffix closure, if \(b_i\) is the number of positive-even labels selected from cluster \(i\), then \(\sum_i b_i=2\). Either one cluster contributes both labels (at most \(K\) choices), or two clusters contribute one each (at most \(\binom K2\) choices). Hence the number \(Q\) of compatible suffix vectors is at most \(K(K+1)/2\). Each vector determines a fixed set \(S\), and these subfibers partition the full fiber.
+
+For fixed \(S\), the endpoint budget gives \(k_S\le p+2-M\). Since \(p=2t+r+v-e=2M-E\), we have \(h=M-\lfloor E/2\rfloor\), and therefore
+\[
+k_S\le M+2-E=h+2-\lceil E/2\rceil\le h-2.
+\]
+Thus \(N_S\le(h-2)!\).
+
+Cluster separation gives \(p\ge t+2(K-1)\), and \(t\ge K\). For \(K\ge4\), this implies \(p\ge3K-2\ge2K+2\), hence \(h\ge K+1\). Consequently \(Q\le K(K+1)/2\le h(h-1)\). Summing over the disjoint suffix subfibers,
+\[
+N(c,w)\le Q(h-2)!\le h(h-1)(h-2)!=h!.
+\]
+\(\square\)
+
+## Theorem 2: effective-carry E=6 for K>=11
+
+If \(K\ge11\), \(B_d=2\), and \(E=6\), then again \(N(c,w)\le h!\).
+
+**Proof.** Suffix closure again gives \(Q\le K(K+1)/2\) fixed positive-even sets \(S\). Put \(z=z_e=M-(2+u)=t+a-2\). Since \(E=6\),
+\[
+h=M-3=z+u-1,\qquad p=2M-6.
+\]
+The cluster-separation inequality \(p\ge t+2K-2\) yields
+\[
+t+2(a+u)\ge2K+4,\qquad r=a+u\ge\left\lceil\frac{K+4}{2}\right\rceil\ge8.
+\]
+Also \(z+1=t+a-1\ge K+a-1\ge a+10\), and \(K\le2r-4\), so
+\[
+Q\le\frac{K(K+1)}2\le\frac{(2r-4)(2r-3)}2\le2r^2.
+\]
+
+For each fixed \(S\), the odd endpoint bound gives \(N_S\le(h-1)!\), since \(k_S\le p+2-M=h-1\). The even-skeleton estimate gives
+\[
+N_S\le \frac{(u+1)(u+2)z!}{a!\prod_i b_i!}
+\le\frac{(u+1)(u+2)z!}{a!}.
+\]
+
+**Case u>=1.** Since \(h!/z!=\prod_{j=1}^{u-1}(z+j)\), the preceding even bound gives
+\[
+\frac{Q N_S}{h!}
+\le
+\frac{2r^2(u+1)(u+2)}{a!\,10^{u-1}}.
+\]
+The elementary factorial inequality
+\[
+a!\,10^{u-1}\ge2(a+u)^2(u+1)(u+2)
+\quad(a\ge0,\ u\ge1,\ a+u\ge8)
+\tag{*}
+\]
+therefore pays the entire union. For completeness, prove (*) by induction on \(a+u\). At \(a+u=8\), the left sides for \(u=1,\ldots,8\) are respectively \(5040,7200,12000,24000,60000,200000,1000000,10000000\), while the right sides are \(768,1536,2560,3840,5376,7168,9216,11520\). For \(a+u\ge9\), if \(u\ge8\), apply induction to \((a,u-1)\), using \(a+u\le2(a+u-1)\) and \(u+2\le2u\); the factor 10 pays the resulting factor at most 8. If \(u\le7\), then \(a\ge2\); apply induction to \((a-1,u)\), using \(a\ge2\) and \(a+u\le2(a+u-1)\). This proves (*).
+
+**Case u=0.** Here \(a=r\ge8\), \(h=z-1\), and
+\[
+\frac{N_S}{h!}\le
+\min\left\{\frac1{z-1},\frac{2z}{a!}\right\}.
+\]
+If \(z\ge Q+1\), the first term gives \(QN_S/h!\le1\). If \(z\le Q\), the second gives \(QN_S/h!\le2Q^2/a!\). Now \(K\le2a-4\), so \(Q\le(2a-4)(2a-3)/2\). If \(a=8\), then \(K\le12\), \(Q\le78\), and \(2Q^2\le12168\le8!\). If \(a\ge9\), then \(Q\le2a^2\), so \(2Q^2\le8a^4\le a!\). The last inequality follows by induction from \(9!\ge8\cdot9^4\): if \(a\ge9\), then \(a+1\le2a\) and hence \((a+1)^3\le8a^3\le a^4\).
+
+In both cases \(QN_S\le h!\), uniformly over all suffix vectors. Summing the disjoint subfibers proves the theorem. \(\square\)
+
+## Combined frontier and limitations
+
+Agent 37's mixed high-effective-carry corollary covers every \(B_d\) when \(E\ge2K-1\). Thus the results above, together with that corollary, cover \(B_d=2,E\ge7\) for every \(K\), and also \(B_d=2,E=6\) for \(K\le3\) or \(K\ge11\). The remaining two-positive-double window includes \(E\le5\) and \(E=6\) with \(4\le K\le10\). The general \(B_d\ge3\) multi-cluster union also remains open outside prior sufficient regimes.
 
 ## Lean and evidence classification
 
-B2Frontier135.lean checks the arithmetic bridge: cluster separation implies h>=K+1; the endpoint budget implies k_S<=h+2-ceil(E/2); E>=7 gives k_S<=h-2; and Q<=K(K+1)/2 with h>=K+1 implies Q(h-2)!<=h!. It compiles with Lean 4.36.0-rc2; named theorems report only propext and Quot.sound. It does not formalize parking, suffix closure, A113's fixed-set theorem, or the combinatorial suffix-vector count. The proof remains analytic conditional on those explicit inputs. No exhaustive search is used as a proof premise. No original-problem count is claimed.
+B2Frontier135.lean checks the arithmetic bridge for Theorem 1: cluster separation implies \(h\ge K+1\); the endpoint budget implies \(k_S\le h+2-\lceil E/2\rceil\); \(E\ge7\) gives \(k_S\le h-2\); and \(Q\le K(K+1)/2\) with \(h\ge K+1\) implies \(Q(h-2)!\le h!\). It compiles with Lean 4.36.0-rc2; named theorems report only propext and Quot.sound. The E=6 factorial inequalities are given analytically here and are not yet formalized in Lean. Neither Lean nor this note formalizes the parking process or Agent 113's fixed-set and suffix-closure inputs. No exhaustive search is used as a proof premise. No original-problem solution count is claimed.
