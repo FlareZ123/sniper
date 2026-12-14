@@ -22,6 +22,19 @@ For B=0 each saturated q8 residual leaf has at least one actual internal tag fro
     c+q >= 1+m+S_out.                  (B)
 For example c=0 and any clean unit are impossible, and c=1 with two clean units is impossible. The following previously open masks are excluded: 1,2,3 (c=0, at least one clean unit), 16 (c=1, both units clean). Clean mask0 was already excluded by A36. With the earlier verified manifests the remaining mixed canonical masks are now **17,20,24,25,48,49,50**. In the first three c=1,m>=1, so q=1,m=1,S_out=0 and equality in every bound. For mask48 c=2,m=2, the same equality follows. These are exceptionally constrained one-path q8 cases, a better next target than unrestricted large CNF replay.
 
+
+## Mask 50: clean-mark / mutual-image intersection
+
+For the remaining B=1 mask 50, the lexicographic bits (01,02,10,12,20,21) are (0,2),(2,0),(2,1). Thus the q8 site is 2, with R_2 containing both unit sites, R_0 containing site 2, and R_1 empty. Site 1 is therefore a clean unit center, so A61 supplies a distinguished recipient v in its four saturated residual leaves and two distinct internal actual tags at v.
+
+The A35 B=1 equality case has S_out=0 and u_w=0 for every saturated w outside R_2. The two marked tags give u_v>=2, hence v lies in R_2 as well as R_1. For a saturated v in R_2, A35 gives u_v=2 if v is even and u_v=4 if v is odd. A36's restored-slot marked charge, with at least one distinguished bundle at v, gives u_v+w_v>=4 in the even case and >=6 in the odd case. Therefore w_v>=2. There is only one mutual site pair, {0,2}; its two row occurrences contribute w_v=2 exactly when v is an endpoint of f(0,2), and otherwise contribute zero. Consequently
+
+    v ∈ R_1 ∩ R_2 ∩ f(0,2).
+
+The mutual residuality of 0 and 2 excludes both endpoints from f(0,2), so its other endpoint is either site 1 or a saturated vertex. This is a necessary structural condition, **not** an exclusion of mask 50. The remaining task is to reconcile this common-residual-leaf image with the marked K5 group at v and the regular five-group containing sites 0 and 2.
+
+The companion [Lean arithmetic](Mask50MarkAnchor50.lean) checks the local implication from the A35 parity values and A36 marked-slot charge to w_v=2 and the endpoint indicator. The graph-to-local-input correspondence remains in the prose above; the file does not formalize that bridge.
+
 ## Even exposed one-path geometry
 
 At an exposed saturated centre v with u=2, t is even by the short-cycle theorem. Its sole path exhausts every five-group it touches and all damaged groups occur on it. It is uniformly directed (RR impossible). If an outward anomaly occurs its initial label is distinct from the two alternating subsequent labels, so exactly three groups occur; since all are exhausted and all remaining groups pair on undamaged ten-cycles, this would make t odd. A singleton also exhausts one group and makes t odd. Thus the path has exactly two alternating labels, no anomaly, length 10-r_v where r_v is the number of bad leaves. Their two hole counts differ by at most one. Since length >=6, it is neither singleton nor companion. It receives exactly one ordinary transported red tag and one blue tag: the exhaustive A36 red classification has no dual at a saturated recipient, no singleton/companion here, and no outward anomaly. A marked bundle in such a vertex uses both tags, and no other positive actual internal membership can coexist. This can sharpen the finite encoding and transport counting.
