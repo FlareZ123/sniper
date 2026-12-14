@@ -23,6 +23,11 @@ No summand-degree restriction or quotient identity is assumed.
 
 namespace IntegralSosJet27
 
+theorem twice_left (z : Int) : 2 * z = z + z := by omega
+theorem twice_right (z : Int) : z * 2 = z + z := by omega
+theorem four_left (z : Int) : 4 * z = z + z + z + z := by omega
+theorem four_right (z : Int) : z * 4 = z + z + z + z := by omega
+
 abbrev Coeffs := List Int
 
 def coefficient : Coeffs → Nat → Int
@@ -132,7 +137,8 @@ theorem jet_scale (D a : Int) (p : Coeffs) :
     apply Prod.ext <;> apply Prod.ext <;>
       simp [polyScale, jet, ih, jetScale, U, V, A, B,
         Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm,
-        Int.mul_left_comm, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right, Int.add_assoc, Int.add_comm, Int.add_left_comm]
 
 theorem jet_mul_horner (D a : Int) (p q : Jet) :
     jetMul D ((a + D * V p, U p), (V p + D * B p, A p)) q =
@@ -140,7 +146,8 @@ theorem jet_mul_horner (D a : Int) (p q : Jet) :
   apply Prod.ext <;> apply Prod.ext <;>
     simp [jetMul, jetAdd, jetScale, jetShift, U, V, A, B,
       Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm,
-      Int.mul_left_comm, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+      Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right, Int.add_assoc, Int.add_comm, Int.add_left_comm]
 
 /-- The four-coordinate remainder respects literal Cauchy multiplication. -/
 theorem jet_mul (D : Int) (p q : Coeffs) :
@@ -182,7 +189,8 @@ theorem jet_sos (D : Int) (ps : List Coeffs) :
       simp only [polySos, jet_add, jet_mul, ih, List.map,
         jetAdd, jetMul, normU, normV, dotUV, dotUA, dotVB, dotUB, dotVA,
         sumJet, U, V, A, B, Int.mul_add, Int.add_mul,
-        Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] <;> omega
+        Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right] <;> omega
 
 def quadratic (D : Int) : Coeffs := [-D, 0, 1]
 
@@ -295,7 +303,8 @@ theorem shiftedNorm_formula (c : Int) (ps : List Jet) :
         c * c * (V p * V p + normV ps)
     rw [ih]
     simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-      Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+      Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
     omega
 
 theorem shiftedNorm_zero_dots (c : Int) (ps : List Jet) :
@@ -327,7 +336,8 @@ theorem lower_shiftedNorm (m N : Int) (ps : List Jet)
   have hu : normU ps = N * m - (m * m - 1) * normV ps := by omega
   rw [shiftedNorm_formula, hu, ← hx]
   simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
   omega
 
 theorem upper_shiftedNorm (m N : Int) (ps : List Jet)
@@ -337,7 +347,8 @@ theorem upper_shiftedNorm (m N : Int) (ps : List Jet)
   have hu : normU ps = N * m - (m * m - 1) * normV ps := by omega
   rw [shiftedNorm_formula, hu, ← hx]
   simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
   omega
 
 theorem lower_endpoint_relation (m : Int) (ps : List Jet)
@@ -349,7 +360,8 @@ theorem lower_endpoint_relation (m : Int) (ps : List Jet)
   have hva : dotVA ps = -((m - 1) * dotVB ps) := by omega
   rw [ha, hva] at hc
   simp only [Int.mul_neg, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
-    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] at hc ⊢
+    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right] at hc ⊢
   omega
 
 theorem upper_endpoint_relation (m : Int) (ps : List Jet)
@@ -361,7 +373,8 @@ theorem upper_endpoint_relation (m : Int) (ps : List Jet)
   have hva : dotVA ps = -((m + 1) * dotVB ps) := by omega
   rw [ha, hva] at hc
   simp only [Int.mul_neg, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
-    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] at hc ⊢
+    Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right] at hc ⊢
   omega
 
 /-- Full necessary interval spectrum for arbitrary first-order jets. Both
@@ -404,16 +417,19 @@ theorem jet_constraints_spectrum (m N : Int) (hm : 2 ≤ m) (hN : 0 < N)
     have hne : n = 2 * (m - 1) * s := by
       rw [hn, hs] at hlf
       simp only [Int.sub_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm,
-        Int.mul_left_comm, Int.one_mul] at hlf ⊢
+        Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right, Int.one_mul] at hlf ⊢
       omega
     refine ⟨n, s - 1, hn, by omega, ?_, ?_⟩
     · rw [hne]
       simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-        Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+        Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
       omega
     · rw [hne]
       simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-        Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+        Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
       omega
   · by_cases hzero2 : shiftedNorm (m + 1) ps = 0
     · have hrel := upper_endpoint_relation m ps hc hl hzero2
@@ -430,25 +446,30 @@ theorem jet_constraints_spectrum (m N : Int) (hm : 2 ≤ m) (hN : 0 < N)
       have hne : n = 2 * (m + 1) * s := by
         rw [hn, hs] at huf
         simp only [Int.add_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm,
-          Int.mul_left_comm, Int.one_mul] at huf ⊢
+          Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right, Int.one_mul] at huf ⊢
         omega
       refine ⟨n, s + 1, hn, by omega, ?_, ?_⟩
       · rw [hne]
         simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-          Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+          Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
         omega
       · rw [hne]
         simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul,
-          Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+          Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right]
         omega
     · refine ⟨n, s, hn, hs1, ?_, ?_⟩
       · rw [hn, hs] at hlf
         simp only [Int.sub_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm,
-          Int.mul_left_comm, Int.one_mul] at hlf ⊢
+          Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right, Int.one_mul] at hlf ⊢
         omega
       · rw [hn, hs] at huf
         simp only [Int.add_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm,
-          Int.mul_left_comm, Int.one_mul] at huf ⊢
+          Int.mul_left_comm, Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
+        twice_left, twice_right, four_left, four_right, Int.one_mul] at huf ⊢
         omega
 
 /-- End-to-end NECESSARY spectrum, from literal equality of all polynomial
