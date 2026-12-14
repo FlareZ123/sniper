@@ -1,16 +1,16 @@
-# Fixed-radius circle triples on quadric supports
+# Fixed-radius circles contained in quadric supports
 
 Agent 71, 2026-12-14. Author-level companion theorem; independent review and external-priority assessment pending. This does not resolve the unrestricted problem.
 
 ## Theorem
 
-Fix r>0. Let Q be a real quadric surface in R^3 and P a finite set of n distinct points on Q. Let G_r(P) count distinct circles of radius r containing at least three points of P. No no-four hypothesis is needed for this circle-count statement. Let T_r(P) count unordered triples lying on a circle of radius r; the same bounds apply to T_r(P) when no four points of P lie on any radius-r circle, because then each rich circle contains exactly three points.
+Fix r>0. Let Q be a real quadric surface in R^3 and P a finite set of n distinct points on Q. Let G_r^Q(P) count distinct circles of radius r that are **entirely contained in Q** and contain at least three points of P. No no-four hypothesis is needed for this contained-circle count. This is not a bound for arbitrary radius-r circles that merely pass through three points of P: on a nonspherical quadric, such a circle need not be contained in Q.
 
 1. If Q is an irreducible non-spherical quadric, or an affine plane, each pair of points lies on at most two radius-r circles contained in Q. Hence
    `T_r(P) <= n(n-1)/3`.
 2. If Q is the union of two distinct real planes, each pair lies on at most four such circles. Hence
    `T_r(P) <= 2 n(n-1)/3`.
-3. If Q is a sphere of radius R centered at O:
+3. If Q is a sphere of radius R centered at O, every circle through three points of P is automatically contained in Q, so these bounds apply to the original rich-circle count G_r(P):
    - R<r: G_r(P)=0;
    - R>r: G_r(P)<=n(n-1)/3;
    - R=r: `3G_r(P) <= binom(n,2)+floor(n/2)(n-2)`.
@@ -37,9 +37,9 @@ For a fixed pair x,y, each such direction W determines at most one affine plane 
 
 If Q is the union of two distinct real planes, any circle contained in Q must lie entirely in one of the two planes: otherwise its intersections with both planes would be finite and could not cover the circle. In either plane a fixed pair lies on at most two circles of radius r, so the pair-multiplicity bound is at most four. The single-plane case has bound two.
 
-For the circle count G_r(P), no-four is unnecessary: each distinct rich circle contributes at least three pair-circle incidences. If every pair lies on at most K such circles, double counting gives `3G_r(P) <= K binom(n,2)`. Taking K=2 or 4 proves the stated irreducible/plane and two-plane bounds. In the sphere case R=r, use the sharper pair-incidence budget `binom(n,2)+floor(n/2)(n-2)` instead.
+For the contained-circle count G_r^Q(P), no-four is unnecessary: each distinct circle contributes at least three pair-circle incidences. If every pair lies on at most K such circles, double counting gives `3G_r(P) <= K binom(n,2)`. Taking K=2 or 4 proves the stated irreducible/plane and two-plane bounds. In the sphere case R=r, use the sharper pair-incidence budget `binom(n,2)+floor(n/2)(n-2)` instead.
 
-If no four points of P lie on a radius-r circle, every rich circle contains exactly three points, so G_r(P)=T_r(P). The circle-count bounds then also bound the number of counted triples. Without no-four, T_r(P) itself can be cubic because one circle may contain many points; only G_r(P) is controlled.
+If no four points of P lie on a radius-r circle, every contained rich circle contains exactly three points, so the contained-circle count equals the number of triples whose circumcircle is itself contained in Q. This still does not count triples whose circumcircle merely meets Q at the three vertices. Without no-four, the triple count on one contained circle can be cubic.
 
 ## Literature context and scope
 
