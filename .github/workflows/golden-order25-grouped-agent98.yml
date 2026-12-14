@@ -1,0 +1,89 @@
+name: Agent98 grouped order-25 packing certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and verify shard
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz > "$RUNNER_TEMP/golden_grouped.py"
+          python "$RUNNER_TEMP/golden_grouped.py" generate --N 17 --scope all --terminal full --shard "$SHARD" --shards 8 --timeout 20 "$RUNNER_TEMP/shard-$SHARD.jsonl.gz"
+          python "$RUNNER_TEMP/golden_grouped.py" replay --require-all --N 17 --scope all --terminal full --shard "$SHARD" --shards 8 "$RUNNER_TEMP/shard-$SHARD.jsonl.gz" | tee "$RUNNER_TEMP/summary-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grouped-98-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/shard-*.jsonl.gz
+            ${{ runner.temp }}/summary-*.json
+  collect:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz
+            scripts/publish_ci_transcript.py
+            agents/agent98/.lease.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grouped-98-*
+          path: ${{ runner.temp }}/grouped
+          merge-multiple: true
+      - name: Independently replay the complete certificate journal
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/grouped"
+          test "$(find . -maxdepth 1 -name 'shard-*.jsonl.gz' | wc -l)" -eq 8
+          cat shard-*.jsonl.gz > "$RUNNER_TEMP/golden-order25-full.jsonl.gz"
+          cd "$GITHUB_WORKSPACE"
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz > "$RUNNER_TEMP/golden_grouped.py"
+          python "$RUNNER_TEMP/golden_grouped.py" replay --require-all --N 17 --scope all --terminal full "$RUNNER_TEMP/golden-order25-full.jsonl.gz" | tee "$RUNNER_TEMP/golden-order25-full-summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grouped-98-full
+          path: |
+            ${{ runner.temp }}/golden-order25-full.jsonl.gz
+            ${{ runner.temp }}/golden-order25-full-summary.json
+      - name: Guarded certificate publication
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 98"
+          git config user.email "agent98@users.noreply.github.com"
+          python scripts/publish_ci_transcript.py --base "$GITHUB_SHA" --branch "$GITHUB_REF_NAME" \
+            --guard problems/imaginary-independence-root-minimum/sims/golden-order26-grouped-agent81.py.gz \
+            --guard .github/workflows/golden-order25-grouped-agent98.yml \
+            --guard scripts/publish_ci_transcript.py \
+            --guard agents/agent98/.lease.json \
+            --output problems/imaginary-independence-root-minimum/im-results/golden-order25-grouped-agent98-certificates.jsonl.gz \
+            --file "$RUNNER_TEMP/golden-order25-full.jsonl.gz" \
+            --message "Agent 98: preserve full grouped terminal certificate journal"
