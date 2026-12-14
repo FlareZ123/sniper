@@ -1,5 +1,12 @@
 # Nonbacktracking stationary target hitting-time comparison
 
+## Current order-20 low-cut audit status (2026-12-14)
+
+Agent 30 has independently reconstructed the unbalanced cut-four/six shore catalogues and crossing-matrix counts, and independently checked the cut-six port quotient by Burnside's lemma. The reconstruction matches the census: 238,525 connected cut-four assemblies; 54,382,775 connected cut-six assemblies; 9,287,640 connected cut-six quotient representatives. The single additional raw assembly/orbit in each cut family is disconnected (the root-isolated case), not a connected counterexample. See [the independent audit](im-results/cap20-independent-audit-agent30.md) and [the Lean arithmetic formalization](sims/cap20_agent30/Cap20Kernel30.lean).
+
+**Scope limit:** this audit verifies the unbalanced catalogue and quotient layer only. The balanced 10|10 port catalogue and an independent full rerun of all integer score certificates remain outstanding; the overall theorem must remain a candidate, not an internally verified complete solution.
+
+
 
 **Complete author-level coverage of every even d>=16:** [A59 exact bridge](im-results/even-cap82-998-agent59.md), blob `d861b57eb1516527ff3a85cccae18bacb458c9cf`, closes all 459 even degrees 82..998 with 1,802,952 abstract checks and zero residual, by marked entrance and convex mixtures of degree-additive quotient/spectral estimates with adaptive deletion. [Runner](sims/run_range59.py). Together with [A59's uniform d>=1,000 proof](im-results/even-cap-effective1000-agent59.md), A82's range 34..80 and the individual 20..32 candidates, and A117's new [d=18 complete candidate](im-results/even-cap18-complete-agent117.md) with the earlier d=16 proof, this gives the exact unrestricted capped-petal coefficient for every even d>=16. The uniform analytical threshold 1,000 improves the prior [1,000,000 threshold](im-results/even-cap-effective-agent82.md) by 1,000x. All these are author-level companions pending independent mathematical, reproducibility and scoped novelty reviews; no original count change. The smaller even degrees d<=14 require separate treatment.
 
