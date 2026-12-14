@@ -1,5 +1,9 @@
 # Sniper results
 
+## Important partial results
+
+**Wiesner medial-magma matching (Issue #5167) — pure-B0 branch excluded.** A new symmetric-block theorem proves that no symmetric 12×12 seven-label table can have all pairwise row-histogram overlaps at most 3. Consequently, the branch where all six B0 rows are pure-owner is impossible. The proof and Lean-checked finite subhistogram counts are in [the problem synthesis](../problems/wiesner-medial-magma-matching/im-results/anchored-degree-polytope-agent25.md) and [Lean certificate](../problems/wiesner-medial-magma-matching/sims/PureB0DegreeCap25.lean). Non-pure B0 branches and the original minimum remain open.
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
