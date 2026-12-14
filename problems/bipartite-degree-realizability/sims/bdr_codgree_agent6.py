@@ -1,35 +1,60 @@
 #!/usr/bin/env python3
-"""Independent count-based implementation of the BDR co-degree FPT algorithm.
+"""Independent count-based BDR co-degree FPT implementation.
 
-For an input degree multiset D of length n, put r = n - 1 - max(D).
-The algorithm enumerates only the at-most-r low-degree entries that may join
-the distinguished maximum-degree vertex and the forced high-degree entries.
-The large side is represented by multiplicities, never materialized per
-candidate histogram.
+Uses bounded histograms for the small side and checks Gale--Ryser only at
+its piecewise-linear breakpoints (cumulative left counts and degree values).
 """
+from collections import Counter
 from itertools import combinations_with_replacement
 
 
 def bounded_histograms(capacities, total_cap):
-    """Yield every x with 0 <= x[d] <= capacities[d] and sum(x) <= total_cap."""
+    """Yield every x with 0 <= x[i] <= capacities[i], sum(x) <= total_cap."""
     x = [0] * len(capacities)
 
-    def visit(d, remaining):
-        if d == len(capacities):
+    def visit(i, remaining):
+        if i == len(capacities):
             yield tuple(x)
             return
-        for count in range(min(capacities[d], remaining) + 1):
-            x[d] = count
-            yield from visit(d + 1, remaining - count)
-        x[d] = 0
+        for count in range(min(capacities[i], remaining) + 1):
+            x[i] = count
+            yield from visit(i + 1, remaining - count)
+        x[i] = 0
 
     yield from visit(0, total_cap)
 
 
-def bdr_codgree(degrees):
-    """Decide if degrees are the vertex-degree multiset of a simple bipartite graph.
+def _breakpoint_bigraphic(degrees, a_counts, b_counts):
+    """Gale--Ryser using cumulative-count and degree breakpoints."""
+    a_size = sum(a_counts)
+    b_size = sum(b_counts)
+    if degrees[0] > b_size:
+        return False
 
-    No ordinary-graphicality promise is assumed. The input is an explicit list.
+    cumulative = []
+    running = 0
+    for count in a_counts:
+        running += count
+        cumulative.append(running)
+
+    points = {0, a_size, *cumulative, *degrees}
+    for t in points:
+        left = 0
+        previous = 0
+        for degree, current in zip(degrees, cumulative):
+            left += degree * (min(t, current) - min(t, previous))
+            previous = current
+        right = sum(count * min(t, degree)
+                    for degree, count in zip(degrees, b_counts))
+        if left > right:
+            return False
+    return True
+
+
+def bdr_codgree(degrees):
+    """Decide bipartite realizability of an explicit degree multiset.
+
+    No ordinary-graphicality promise is assumed.
     """
     n = len(degrees)
     if n == 0:
@@ -37,65 +62,52 @@ def bdr_codgree(degrees):
     if any(d < 0 or d >= n for d in degrees):
         return False
 
-    freq = [0] * n
-    total = 0
-    delta = 0
-    for d in degrees:
-        freq[d] += 1
-        total += d
-        delta = max(delta, d)
-
+    multiplicity = Counter(degrees)
+    values = sorted(multiplicity, reverse=True)
+    delta = values[0]
+    total = sum(degrees)
     r = n - 1 - delta
-    # Reserve one occurrence of delta for the maximum-degree vertex.
-    freq[delta] -= 1
 
-    high_count = sum(freq[d] for d in range(r + 2, n))
+    # Put one maximum-degree occurrence on A. Every remaining occurrence
+    # with degree > r+1 is forced to A as well.
+    remaining = multiplicity.copy()
+    remaining[delta] -= 1
+    high = [d for d in values if d > r + 1]
+    high_count = sum(remaining[d] for d in high)
     if high_count > r:
         return False
-    high = [d for d in range(r + 2, n) for _ in range(freq[d])]
-    high_sum = sum(high)
 
-    # Degrees above n-1 cannot occur; pad impossible low categories by zero
-    # when r+1 >= n-1.
-    low_cap = [freq[d] if d < n else 0 for d in range(r + 2)]
+    low = [d for d in values if d <= r + 1]
+    capacities = [remaining[d] for d in low]
+    high_sum = sum(d * remaining[d] for d in high)
 
-    for x in bounded_histograms(low_cap, r - high_count):
-        a_size = 1 + high_count + sum(x)
+    for x in bounded_histograms(capacities, r - high_count):
+        a_counts = []
+        b_counts = []
+        for d in values:
+            a = 1 if d == delta else 0
+            if d > r + 1:
+                a += remaining[d]
+                b = 0
+            else:
+                q = low.index(d)
+                a += x[q]
+                b = remaining[d] - x[q]
+            a_counts.append(a)
+            b_counts.append(b)
+
+        a_size = sum(a_counts)
         b_size = n - a_size
-        a_sum = delta + high_sum + sum(d * count for d, count in enumerate(x))
-        if 2 * a_sum != total:
+        a_sum = delta + high_sum + sum(d * c for d, c in zip(low, x))
+        if 2 * a_sum != total or delta > b_size:
             continue
-
-        # Since a_size <= r+1, b_size >= delta, so all A-degrees fit in B.
-        if delta > b_size:
-            continue
-
-        # B contains only degrees 0,...,r+1. Gale-Ryser's final inequality
-        # would also reject a B-degree > a_size; check it explicitly.
-        b_counts = [low_cap[d] - x[d] for d in range(r + 2)]
-        if any(count and d > a_size for d, count in enumerate(b_counts)):
-            continue
-
-        left = [delta] + high
-        for d, count in enumerate(x):
-            left.extend([d] * count)
-        left.sort(reverse=True)
-
-        # Gale-Ryser inequalities, with the right side evaluated from counts.
-        prefix = 0
-        for k, degree in enumerate(left, 1):
-            prefix += degree
-            rhs = sum(count * min(k, d) for d, count in enumerate(b_counts))
-            if prefix > rhs:
-                break
-        else:
+        if _breakpoint_bigraphic(values, a_counts, b_counts):
             return True
-
     return False
 
 
 def _bigraphic(left, right):
-    """Reference Gale-Ryser checker for explicitly supplied side sequences."""
+    """Reference Gale--Ryser checker for explicitly supplied side sequences."""
     if sum(left) != sum(right):
         return False
     left = sorted(left, reverse=True)
