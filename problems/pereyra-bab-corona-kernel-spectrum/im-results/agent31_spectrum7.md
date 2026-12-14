@@ -5,36 +5,36 @@
 ## Exact source questions and verdicts
 
 The frozen source is Kevin Pereyra, [arXiv:2603.10315v1](https://arxiv.org/html/2603.10315v1), submitted 11 March 2026. Its Problems 6.4 and 6.5 are exactly:
-- **P6.4:** find an explicit formula for \\(\\operatorname{corona}(G)\\) in BAB-graphs.
-- **P6.5:** find bounds for \\( |\\operatorname{corona}(G)|+|\\operatorname{ker}(G)| \\) and \\( |\\operatorname{corona}(G)|-|\\operatorname{ker}(G)| \\) for arbitrary graphs.
+- **P6.4:** find an explicit formula for \(\operatorname{corona}(G)\) in BAB-graphs.
+- **P6.5:** find bounds for \( |\operatorname{corona}(G)|+|\operatorname{ker}(G)| \) and \( |\operatorname{corona}(G)|-|\operatorname{ker}(G)| \) for arbitrary graphs.
 
-**P6.4 — ACCEPT.** The paired-region proof is valid under the source's Gallai–Edmonds/BAB hypotheses. The source supplies the required bridge: Theorem 3.1 gives the Gallai–Edmonds matching structure; Lemmas 3.5 and Corollary 3.6 identify the nontrivial D-components with the chordless odd cycles and leave singleton D-components as X; Lemma 3.8 proves \\(N(X)=A\\), criticality of X, and the maximum-critical transversals \\(X\\cup U\\) and \\(X\\cup W\\). The candidate's independent-set pairing then forces every maximum independent set to take exactly one endpoint of each A–X and W–U pair, every unmatched I-vertex, and a maximum independent set in the residual odd cycles.
+**P6.4 — ACCEPT.** The paired-region proof is valid under the source's Gallai–Edmonds/BAB hypotheses. The source supplies the required bridge: Theorem 3.1 gives the Gallai–Edmonds matching structure; Lemmas 3.5 and Corollary 3.6 identify the nontrivial D-components with the chordless odd cycles and leave singleton D-components as X; Lemma 3.8 proves \(N(X)=A\), criticality of X, and the maximum-critical transversals \(X\cup U\) and \(X\cup W\). The candidate's independent-set pairing then forces every maximum independent set to take exactly one endpoint of each A–X and W–U pair, every unmatched I-vertex, and a maximum independent set in the residual odd cycles.
 
-For a fixed \\(a\\in A\\), direct each pair-index edge \\(b\\to c\\) when the selected right endpoint b is adjacent to the left mate of c. The vertices forced by a are its forward reachability closure S_a. A is in the corona exactly when S_a has no internal right–right edge, no edge to an unmatched I-vertex, and there is a residual maximum independent set avoiding all residual neighbors of S_a. This is a genuine iff: the forward closure is necessary in every maximum set containing a, and the complement left endpoints plus a compatible residual optimum construct a maximum set in the converse direction.
+For a fixed \(a\in A\), direct each pair-index edge \(b\to c\) when the selected right endpoint b is adjacent to the left mate of c. The vertices forced by a are its forward reachability closure S_a. A is in the corona exactly when S_a has no internal right–right edge, no edge to an unmatched I-vertex, and there is a residual maximum independent set avoiding all residual neighbors of S_a. This is a genuine iff: the forward closure is necessary in every maximum set containing a, and the complement left endpoints plus a compatible residual optimum construct a maximum set in the converse direction.
 
 For an odd cycle C_(2h+1) with a nonempty forbidden set F of m vertices, let ell_1,...,ell_m be the numbers of unmarked vertices in the cyclic gaps between consecutive marks. The remaining graph is a disjoint union of paths, so
-\\[
-\\alpha(C_{2h+1}-F)=\\sum_j\\left\\lceil\\frac{\\ell_j}{2}\\right\\rceil
-=\\frac{2h+1-m+o}{2},
-\\]
+\[
+\alpha(C_{2h+1}-F)=\sum_j\left\lceil\frac{\ell_j}{2}\right\rceil
+=\frac{2h+1-m+o}{2},
+\]
 where o is the number of odd gaps. This equals h iff m-o=1, i.e. exactly one gap is even. For F empty the original cycle has independence number h. This proves the residual gap test used by the formula. The cycle rotations and the fixed transversals account for all Y and I vertices. The formula is explicit and polynomial-time (one reachability closure per A-vertex plus linear cycle-gap checks).
 
-The source's Theorem 5.5 already gives the coarse inclusion \\(\\operatorname{corona}(G)\\cup A(G)=V(G)\\); it does not give the candidate's exact test for which A-vertices lie in the corona. The candidate's core companion is not a second solution count.
+The source's Theorem 5.5 already gives the coarse inclusion \(\operatorname{corona}(G)\cup A(G)=V(G)\); it does not give the candidate's exact test for which A-vertices lie in the corona. The candidate's core companion is not a second solution count.
 
-**P6.5 — ACCEPT WITH THE EXPLICIT LOCAL SIGN ERRATUM.** Let \\(\\delta(S)=|S|-|N(S)|\\), and let L be maximum independent and T critical independent. Replacing \\(L\\cap N[T]\\) by T preserves independence, so maximality gives
-\\[
-|L\\cap N[T]|\\;\\boldsymbol{\\geq}\\;|T|,
-\\]
-not \\(\\leq\\). Since \\(N(T\\cap L)\\subseteq N(T)\\setminus L\\),
-\\[
-\\delta(T\\cap L)
-\\geq |T\\cap L|+|N(T)\\cap L|-|N(T)|
-=|L\\cap N[T]|-|N(T)|
-\\geq \\delta(T)=d(G).
-\\]
-Thus \\(T\\cap L\\) is critical. The intersection of all critical independent sets is itself critical by supermodularity of \\(\\delta\\), and applying the preceding fact to that intersection proves \\(\\ker(G)\\subseteq L\\) for every maximum independent set L.
+**P6.5 — ACCEPT WITH THE EXPLICIT LOCAL SIGN ERRATUM.** Let \(\delta(S)=|S|-|N(S)|\), and let L be maximum independent and T critical independent. Replacing \(L\cap N[T]\) by T preserves independence, so maximality gives
+\[
+|L\cap N[T]|\;\boldsymbol{\geq}\;|T|,
+\]
+not \(\leq\). Since \(N(T\cap L)\subseteq N(T)\setminus L\),
+\[
+\delta(T\cap L)
+\geq |T\cap L|+|N(T)\cap L|-|N(T)|
+=|L\cap N[T]|-|N(T)|
+\geq \delta(T)=d(G).
+\]
+Thus \(T\cap L\) is critical. The intersection of all critical independent sets is itself critical by supermodularity of \(\delta\), and applying the preceding fact to that intersection proves \(\ker(G)\subseteq L\) for every maximum independent set L.
 
-Writing K=ker(G), k=|K|, B=N(K), and R=G-(K\\cup B), criticality gives \\(|B|=k-d(G)). Every maximum independent set contains K and avoids B, so the residual parameters are \\(a=\\alpha(G)-k\\) and \\(r=n-2k+d(G)\\), with \\(d(R)=0\\). Therefore \\(q=|\\operatorname{corona}(G)|-|\\operatorname{ker}(G)|=|\\operatorname{corona}(R)|\\). The exact residual spectrum is q=0 for a=0 (then r=0), q=r for a=1 (then R is K_r, r≥2), and every integer a≤q≤r for a≥2. For the last case, take a disjoint union H of a nonempty cliques whose total order is q, and join H completely to Z=K_(r-q). Choose exactly max(0,2a-q) singleton cliques and make all other clique groups have size at least two. Then alpha(H)=a, corona(H)=H, core(H) consists of the singleton groups, and d(H)=0: chosen non-singleton-group vertices inject into distinct same-clique neighbors, while singleton-group choices inject into Z because r-q≥max(0,2a-q); a set meeting Z is a singleton with a neighbor. Disjointly adjoining K_(k,k-d) restores K and d. The connected construction and its sole isolated-kernel obstruction are as in the dossier.
+Writing K=ker(G), k=|K|, B=N(K), and R=G-(K\cup B), criticality gives \(|B|=k-d(G)\). Every maximum independent set contains K and avoids B, so the residual parameters are \(a=\alpha(G)-k\) and \(r=n-2k+d(G)\), with \(d(R)=0\). Therefore \(q=|\operatorname{corona}(G)|-|\operatorname{ker}(G)|=|\operatorname{corona}(R)|\). The exact residual spectrum is q=0 for a=0 (then r=0), q=r for a=1 (then R is K_r, r≥2), and every integer a≤q≤r for a≥2. For the last case, take a disjoint union H of a nonempty cliques whose total order is q, and join H completely to Z=K_(r-q). Choose exactly max(0,2a-q) singleton cliques and make all other clique groups have size at least two. Then alpha(H)=a, corona(H)=H, core(H) consists of the singleton groups, and d(H)=0: chosen non-singleton-group vertices inject into distinct same-clique neighbors, while singleton-group choices inject into Z because r-q≥max(0,2a-q); a set meeting Z is a singleton with a neighbor. Disjointly adjoining K_(k,k-d) restores K and d. The connected construction and its sole isolated-kernel obstruction are as in the dossier.
 
 The sign error is substantive in the frozen A120 text, but it is a one-symbol local correction; after making it explicitly, the argument above is complete. It must not be silently presented as the unchanged original proof.
 
@@ -50,11 +50,11 @@ These are substantial independent kernel-checked subproofs, not an end-to-end fo
 ## Stronger six-invariant spectrum: independent exact census
 
 The Critic's six-invariant residual spectrum uses
-\\[
-a=\\alpha-k,\\quad r=n-2k+d,\\quad
-b=|\\operatorname{core}|-k,\\quad c=|\\operatorname{corona}|-k.
-\\]
-For a≥2 its residual conditions are \\(0\\leq b\\leq a\\leq c\\), \\(b+c\\leq r\\), and either \\(b=c=a\\) or \\(b<a\\) and \\(2a\\leq b+c\\); the a=0 and a=1 cases are exceptional as recorded in the dossier. I independently checked these conditions on every labelled simple graph of order seven, computing d over **all** vertex subsets and separately checking equality with the independent-set maximum before computing ker. The census covers all \\(2^{21}=2,097,152\\) graphs, obtains 52 distinct six-invariant signatures, and reports zero spectrum or d-equality violations. There are 1,866,256 connected graphs; no connected graph has the isolated-kernel obstruction, and every observed nonexception signature has a connected witness. The exact program is `sims/agent31_spectrum7.cpp`; reproduce with:
+\[
+a=\alpha-k,\quad r=n-2k+d,\quad
+b=|\operatorname{core}|-k,\quad c=|\operatorname{corona}|-k.
+\]
+For a≥2 its residual conditions are \(0\leq b\leq a\leq c\), \(b+c\leq r\), and either \(b=c=a\) or \(b<a\) and \(2a\leq b+c\); the a=0 and a=1 cases are exceptional as recorded in the dossier. I independently checked these conditions on every labelled simple graph of order seven, computing d over **all** vertex subsets and separately checking equality with the independent-set maximum before computing ker. The census covers all \(2^{21}=2,097,152\) graphs, obtains 52 distinct six-invariant signatures, and reports zero spectrum or d-equality violations. There are 1,866,256 connected graphs; no connected graph has the isolated-kernel obstruction, and every observed nonexception signature has a connected witness. The exact program is `sims/agent31_spectrum7.cpp`; reproduce with:
 
 ```sh
 g++ -O3 -std=c++20 -Wall -Wextra -pedantic sims/agent31_spectrum7.cpp -o /tmp/agent31_spectrum7
