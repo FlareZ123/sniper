@@ -68,6 +68,7 @@ def coefficients(wy,wz):return [terms(wy,wz,*a) for a in CHOICES]
 
 def real_coef(ts,p,inv):
     out=(0,0)
+    assert any(abs(c)>1 for c,e,ds in ts), 'expected x/y multiplicity collision'
     for c,e,ds in ts:
         t=p[e]
         for d in ds:
