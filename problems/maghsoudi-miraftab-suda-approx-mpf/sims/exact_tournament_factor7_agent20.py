@@ -9,7 +9,7 @@ inconsistent system cannot have an integer solution.
 
 Uses only Python integers and itertools, with no external packages.
 """
-from itertools import combinations
+from itertools import combinations, permutations
 
 
 def edge_list(n):
@@ -82,7 +82,25 @@ def test_witness():
         print("".join(map(str, row)))
 
 
+
+def test_witness_orbit():
+    n = 7
+    edges = edge_list(n)
+    B = frozenset(e for k,e in enumerate(edges) if (6820 >> k) & 1)
+    C = frozenset(e for k,e in enumerate(edges) if (238600 >> k) & 1)
+    orbit = set()
+    automorphisms = 0
+    for p in permutations(range(n)):
+        b = frozenset(tuple(sorted((p[i],p[j]))) for i,j in B)
+        c = frozenset(tuple(sorted((p[i],p[j]))) for i,j in C)
+        orbit.add((b,c))
+        if b == B and c == C:
+            automorphisms += 1
+    assert len(orbit) == 1680 and automorphisms == 3
+    print("PASS n=7 witness orbit=1680; pair automorphisms=3")
+
 if __name__ == "__main__":
     for n in range(2, 7):
         test_small(n)
     test_witness()
+    test_witness_orbit()
