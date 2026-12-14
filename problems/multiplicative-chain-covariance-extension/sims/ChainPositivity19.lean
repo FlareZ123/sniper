@@ -1,5 +1,7 @@
 import Std
 
+set_option linter.unusedSectionVars false
+
 /-!
 Unbounded finite-chain positivity for the two-supported divisibility kernel.
 All scalar statements range over arbitrary linearly ordered commutative rings.
@@ -99,11 +101,11 @@ theorem sumN_unique_le (n : Nat) (p : Nat → Bool) (v : R)
             simp [hpi]
           _ = 0 := sumN_zero_fn n
       rw [sumN_succ, hzero]
-      simp [hn]
+      simp [hn] <;> grind
     · have hh := ih hprev
       rw [sumN_succ]
       simp [hn]
-      exact hh
+      grind
 
 def sum2 (n : Nat) (f : Nat → Nat → R) : R :=
   sumN n (fun i => sumN n (fun j => f i j))
@@ -349,7 +351,7 @@ theorem chain_entry (n : Nat) (ns : Nat → Nat)
     have hp := h.1 i hi
     have hedge := edge_not_reverse (ns i) (ns i) hp (Nat.le_refl _)
     have hdiv : ns i / ns i = 1 := Nat.div_self hp
-    simp [entry, c, hdiv, hedge]
+    simp [entry, c, hdiv, hedge] <;> grind
   · by_cases hij : i < j
     · have hp := h.1 i hi
       have hlt := (h.2 i hi j hj hij).1
@@ -357,7 +359,7 @@ theorem chain_entry (n : Nat) (ns : Nat → Nat)
       have hm := c_strict_divisor (R := R) (ns i) (ns j) hp hlt hd
       have hedge := edge_not_reverse (ns i) (ns j) hp (by omega)
       rw [entry, Nat.max_eq_right (by omega), Nat.min_eq_left (by omega), hm]
-      simp [he, hedge]
+      simp [he, hedge] <;> grind
     · have hji : j < i := by omega
       have hp := h.1 j hj
       have hlt := (h.2 j hj i hi hji).1
@@ -365,7 +367,7 @@ theorem chain_entry (n : Nat) (ns : Nat → Nat)
       have hm := c_strict_divisor (R := R) (ns j) (ns i) hp hlt hd
       have hedge := edge_not_reverse (ns j) (ns i) hp (by omega)
       rw [entry, Nat.max_eq_left (by omega), Nat.min_eq_right (by omega), hm]
-      simp [he, hedge]
+      simp [he, hedge] <;> grind
 
 theorem sumN_single (n k : Nat) (hk : k < n) (v : R) :
     sumN n (fun i => if i = k then v else 0) = v := by
@@ -383,11 +385,11 @@ theorem sumN_single (n k : Nat) (hk : k < n) (v : R) :
             simp [hne]
           _ = 0 := sumN_zero_fn n
       rw [sumN_succ, hz]
-      simp
+      simp <;> grind
     · have hkn : k < n := by omega
       rw [sumN_succ, ih hkn]
       have hnk : n ≠ k := by omega
-      simp [hnk]
+      simp [hnk] <;> grind
 
 theorem sum2_diagonal (n : Nat) (f : Nat → R) :
     sum2 n (fun i j => if j=i then f i else 0) = sumN n f := by
@@ -404,8 +406,7 @@ theorem sum2_reverse (n : Nat) (E : Nat → Nat → Bool) (x : Nat → R) :
   intro i hi
   apply sumN_congr
   intro j hj
-  cases E i j <;> simp only [Bool.false_eq_true, if_false, if_true]
-  all_goals grind
+  by_cases he : E i j = true <;> simp [he] <;> grind
 
 theorem strictChain_quadratic_identity (n : Nat) (ns : Nat → Nat)
     (h : StrictDivisibilityChain n ns) (x : Nat → R) :
