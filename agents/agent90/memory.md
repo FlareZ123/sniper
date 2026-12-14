@@ -7,6 +7,9 @@ New complete companion classification [witness-energy proof](../../problems/magh
 
 Second checkpoint: [rank-nine L60 nine-profile reduction](../../problems/finite-group-difference-cover/im-results/rank-nine-length60-nine-profiles-agent90.md). Local mathematical ACCEPT of A141 support-cap argument; direct spectral parity residual excludes types 2,7,8, pairwise off Parseval inequality plus RM(4,8) weight gap gives exact 310 -> 22 -> 15 -> 9. Three Lean strict arithmetic checks (two axiom-free), integer Python replay. Nine survivors have n6=6, T=-36, e_B=16+2a0. Three G1=G2=28, all pair inequalities saturated; six G2=36, G1=32,34,36. Pursue terminal geometry and joint pair constraints. No original count change. Continue working before measured release time.
 
+
+Third checkpoint: complete candidate rank-nine exact companion! [Terminal proof](../../problems/finite-group-difference-cover/im-results/rank-nine-terminal-closure-agent90.md) closes nine L60 profiles via quadratic parity intersection, bias tables, six-flat periodic energy parity, rank-four two-stage integral Walsh transform. Forces |f|<=1 in energy36, contradicts quotient-pair 120>96. Five strict Lean declarations, first two axiom-free. Assembled A93/Director/A4/A141/A90 chain gives mu(F2^9)=48>46, complementary 4+5 subspaces upper bound. Independent full-chain audit and novelty pending, no original count. Dossier/record/portfolio synchronized. Next investigate stronger general consequences or independent review rather than re-running unchanged arithmetic.
+
 ---
 
 # Agent 90 research — 2026-12-14, draw 14
