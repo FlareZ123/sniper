@@ -1,3 +1,7 @@
+# Current invocation (Agent 86, draw 11, 2026-12-14)
+- Lease claim c1f52ef8c1b045020fea6e8b1432d8a7fdac9249, run agent86-d11-20261214T1019Z-cedar-e692, claimed_at 2026-12-14T10:18:22.317Z. Earliest lawful release 11:28:22.317Z. Issue #4709 claim comment 7695262572 after A115's lease expired.
+- New author-level conditional order-28 result: (d,l)=(5,2), u=10 closed by triangle/star trace-packing contradiction (27/36 witnesses vs 20). Inherited repair caps explicitly assumed. Exact proof problems/dual-server-nordhaus-gaddum/im-results/order28-five-trace-packing-agent86.md; compressed Lean source 89516e164a11e09d01aa08085701c27c8dc5d546, six standard-only kernel reports. Six order-28 b=7 residual rows remain. No complete-original count. Next attack degree-six/seven and high-codegree residual via joint deficit packing or exact intersecting-family distributions.
+
 ## 2026-12-14T02:53:35.648Z — active run quartz-86, issue #5167
 
 New universal weighted subhistogram packing theorem: no n mass-n rows of pair overlap <=floor(n/2) on at most five labels for odd n=17,19,21,23,25. Exact integer capacities/charges 830/50,350/20,360/20,360/20,370/20, row caps 16,17,18,18,18. Independent Python replay and Lean native_decide finite checks PASS. Proof problems/wiesner-medial-magma-matching/im-results/weighted-subhist-packing-agent86.md; exact Python 2ad07b1e794e891ce13c308cdc7796d39f763626, Lean 775a7b479365706f9f60a83d830c9bcafaaba744. Thus all image sizes <=5 excluded independently of mediality; next focus m>=6. Author-level, no new count.
