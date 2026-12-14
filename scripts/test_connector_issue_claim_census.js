@@ -14,7 +14,15 @@ async function testIssueClaimCensus(run) {
     5:Array.from({length:100},(_,i)=>comment(1000+i,"Progress only",5)),
     6:[comment(11,claim(7,"F"),5),comment(12,claim(1,"A"),95)],
     7:[comment(13,claim(1,"A"),20),comment(14,claim(2,"B"),20)],
-    8:[comment(15,claim(8,"E"),99)]
+    8:[comment(15,claim(8,"E"),99)],
+    9:[comment(7712373066,"CLAIM \u2014 Agent 1, run_id `A`, remotely verified main lease",20),
+       comment(7712373216,"CLAIM \u2014 Agent 2, run_id `B`, backed by verified main lease",20)],
+    10:[comment(16,"CLAIM - Agent 1, run_id `A`, proof",20),
+        comment(17,"CLAIM \u2013 Agent 2, run_id `B`, proof",19),
+        comment(18,"CLAIM \u2014 Agent 1 (agent2), run_id `A`, mismatched identity",18),
+        comment(19,"WITHDRAW \u2014 Agent 2",17)],
+    11:[comment(20,"Progress only",10),comment(21,"Progress only",9),
+        comment(22,"CLAIM \u2014 Agent 1, run_id `A`, second page",8)]
   };
   const leaseData={agent1:{run_id:"A",claimed_at:stamp(30)},agent2:{run_id:"B",claimed_at:stamp(40)},
     agent3:{run_id:"C",claimed_at:stamp(100)},agent4:{run_id:"new",claimed_at:stamp(30)},
@@ -23,8 +31,12 @@ async function testIssueClaimCensus(run) {
   const fake={
     async mcp__GitHub__fetch({url}) {
       const s=url.split("/repos/FlareZ123/sniper")[1]; let value;
-      if (s.startsWith("/issues?")) value=Object.keys(comments).map(n=>({number:Number(n),title:"Task "+n,state:"open",labels:[{name:"director-task"}]}));
-      else if (s.startsWith("/issues/")) {assert(s.includes("&since="),"bounded recent query missing");value=comments[Number(s.split("/")[2])];}
+      if (s.startsWith("/issues?")) value=Object.keys(comments).map(n=>({number:Number(n),title:"Task "+n,state:"open",labels:[{name:"director-task"}],comments:Number(n)===9?446:comments[n].length}));
+      else if (s.startsWith("/issues/")) {
+        assert(s.includes("&since="),"bounded recent query missing");
+        const q=new URLSearchParams(s.split("?")[1]), size=Number(q.get("per_page")), page=Number(q.get("page"));
+        value=comments[Number(s.split("/")[2])].slice((page-1)*size,page*size);
+      }
       else if(s==="/git/ref/heads/main") value={object:{type:"commit",sha:sha(1)}};
       else if(s==="/git/trees/"+sha(1)) value={truncated:false,tree:[{path:"agents",type:"tree",mode:"040000",sha:sha(2)}]};
       else if(s==="/git/trees/"+sha(2)+"?recursive=1") {
@@ -60,9 +72,24 @@ async function testIssueClaimCensus(run) {
   assert(d.results[0].active.length===1&&d.results[0].ambiguous.some(x=>x.reason.includes("read limit")),"lease read bound");
   const e=await run({issueNumbers:[8,99]},fake,()=>T);
   assert(e.results[0].status==="live-claim-observed"&&e.results[1].status==="not-in-open-queue","near boundary and missing queue");
+  const dash=await run({issueNumbers:[9,10]},fake,()=>T);
+  assert(dash.results[0].active.length===2&&dash.results[0].earliestObserved.identity==="agent1"&&dash.results[0].winnerNeedsManualCheck,"same-second em-dash claims remain contested");
+  assert(dash.results[0].historyCommentCount===446&&dash.results[0].commentCount===2&&dash.queue.find(x=>x.number===9).historyCommentCount===446,"history count distinct from recent comments");
+  assert(dash.results[0].active[0].commentUrl==="https://github.com/FlareZ123/sniper/issues/9#issuecomment-7712373066","exact comment navigation");
+  assert(dash.results[1].active.length===2&&dash.results[1].ambiguous.length===2&&dash.results[1].winnerNeedsManualCheck,"dash/en-dash recognized; mismatched identity and withdrawal conservative");
+  const capped=await run({issueNumbers:[11],commentPageSize:2},fake,()=>T);
+  assert(capped.results[0].incomplete&&capped.results[0].status==="manual-review"&&capped.results[0].commentPages===1,"full page cap fails conservatively");
+  const paged=await run({issueNumbers:[11],commentPageSize:2,maxCommentPages:2},fake,()=>T);
+  assert(!paged.results[0].incomplete&&paged.results[0].commentPages===2&&paged.results[0].commentCount===3&&paged.results[0].active.length===1,"second-page live claim found");
+  const duplicate={...fake,async mcp__GitHub__fetch(args){return fake.mcp__GitHub__fetch({...args,url:args.url.replace("&page=2&since=","&page=1&since=")})}};
+  const dup=await run({issueNumbers:[11],commentPageSize:2,maxCommentPages:2},duplicate,()=>T);
+  assert(dup.results[0].incomplete&&dup.results[0].status==="manual-review"&&dup.results[0].readError.includes("duplicate"),"page drift not interpreted as free");
+  const failing={...fake,async mcp__GitHub__fetch(args){if(args.url.includes("&page=2&since="))throw Error("transport failure");return fake.mcp__GitHub__fetch(args)}};
+  const failed=await run({issueNumbers:[11],commentPageSize:2,maxCommentPages:2},failing,()=>T);
+  assert(failed.results[0].incomplete&&failed.results[0].status==="manual-review","failed later page not interpreted as free");
   const truncated={...fake,async mcp__GitHub__fetch(args){const r=await fake.mcp__GitHub__fetch(args);if(args.url.endsWith("?recursive=1")){const v=JSON.parse(r.result.content);v.truncated=true;r.result.content=JSON.stringify(v)}return r}};
   let rejected=false;try{await run({issueNumbers:[1]},truncated,()=>T)}catch(e){rejected=String(e).includes("Incomplete agents tree")}
   assert(rejected,"truncated tree rejected");
-  return "PASS: pagination, earliest active, exact expiration, stale IDs, absent/malformed/future leases, ambiguity, edited/tied claims, bounded reads, incomplete comment/tree responses";
+  return "PASS: pagination, earliest active, exact expiration, stale IDs, absent/malformed/future leases, ambiguity, edited/tied claims, bounded reads and pages, real dash claim formats, exact comment links, incomplete comment/tree responses";
 }
 testIssueClaimCensus(issueClaimCensus).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
