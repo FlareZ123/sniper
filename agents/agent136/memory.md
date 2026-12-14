@@ -177,3 +177,6 @@ Remaining uncertainty / next actions:
 - The A90 eight-row seed has one outsider of each type 2,4,5,6,7; outsider cloning realizes every (sge1), so this is a genuine infinite realizable family at orders (n=29s+3). It is not a full Archdeacon solution.
 - Added `problems/archdeacon-rotation-systems/im-results/targeted-triple-packing-agent136.md` and Lean arithmetic certificate `sims/ArchdeaconTargetedTriple136.lean`. Lean 4.36.0-rc2 checks the aggregation and floor/clone arithmetic; the type-247 local deficit remains dependent on the A90 exhaustive census and needs independent review.
 - Next: seek analogous targeted packings for other type triples/profiles; prioritize profiles not covered by the existing D3/D4 uniform averages. Avoid repeating the six-/seven-point census.
+
+
+- Follow-up refinement: the type-247 packing generalizes. For any deficient type triple (ijk) with counts (a,b,c), local deficit 2, and (q=\max(a,b,c)), summing all (abc) inequalities and filling the pair coefficients to (q) with five-point bounds yields a guaranteed deficit (2\min(ab,ac,bc)). The deficient triples 035 and 247 have disjoint pair-type classes, so the two deficits add. This gives a profile-wide bound stronger than uniform D3 averaging in suitable regions. Added this general lemma to the targeted-packing note and synthesis.

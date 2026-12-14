@@ -12,6 +12,25 @@ P(x,y)+P(x,z)+P(y,z)le M_{24}+M_{27}+M_{47}-2=4.
 ]
 The usual five-point bounds (P(x,y)le M_{i(x),i(y)}) remain available for all other pairs.
 
+## General targeted-triple bound
+
+The same argument works for either deficient type triple, not only the equal-count specialization above. Suppose a type triple \(ijk\) has local deficit 2 and its three pair-type classes are distinct. Write \(a=c_i,b=c_j,c=c_k\), and let \(q=\max(a,b,c)\). Sum the \(abc\) local inequalities over all triples with one outsider of each type. A fixed pair of types \(ij,ik,jk\) occurs respectively \(c,b,a\) times. Complete each of these coefficients up to \(q\) using the five-point bounds for the leftover copies. This gives
+\[
+q(P_{ij}+P_{ik}+P_{jk})
+\le q(M_{ij}ab+M_{ik}ac+M_{jk}bc)-2abc.
+\]
+For positive counts, \(abc/q=\min(ab,ac,bc)\); if any count is zero the deficit is zero. Therefore the triple contributes a guaranteed deficit
+\[
+2\min(ab,ac,bc).
+\]
+The two deficient triples \(035\) and \(247\) use disjoint pair-type classes, so their deficits add. For every single-star type profile,
+\[
+P_{01}+P_{02}+P_{12}
+\le B(c)-2\min(c_0c_3,c_0c_5,c_3c_5)
+              -2\min(c_2c_4,c_2c_7,c_4c_7).
+\]
+This is a targeted packing bound, not the uniform \(D_3/(m-2)\) average. It is the general reusable statement; the family below is one application.
+
 ## A weighted packing
 
 Take the realizable profile ray
