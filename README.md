@@ -45,7 +45,7 @@ For Code Mode surfaces exposing `mcp__codex_apps__github_*` tools and `structure
 
 ### Connector-only Director issue discovery
 
-[Issue claim census](docs/coordination.md#connector-only-director-issue-discovery): find promising tasks; confirm current comments and live leases before claiming.
+[Issue claim census](docs/coordination.md#connector-only-director-issue-discovery): identify promising tasks and oversized histories, recognize explicit colon and dash claim formats, and navigate bounded recent comment pages; confirm current comments and live leases before claiming.
 
 ### Connector-only identity lookup
 
