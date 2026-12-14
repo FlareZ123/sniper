@@ -1,10 +1,12 @@
 """Necessary-constraint LP relaxation for the residual 8-site orbit.
 
 This is deliberately only a relaxation, not a graph-realizability test.
-It assumes the track interiors are pairwise disjoint, and imposes all simple-
-cycle inequalities in the 8-site red/blue track multigraph, red/blue
-circumference equality, the endpoint-rotation tail rows, the two-arc core
-bound, and the individual blue-track replacement inequalities. It uses no
+It imposes all unambiguous simple-cycle inequalities in the 8-site red/blue
+track multigraph, red/blue circumference equality, the endpoint-rotation tail
+rows, the two-arc core bound, and the individual blue-track replacement
+inequalities. The ambiguous 2-cycles formed by duplicate copies of a common
+pair are omitted: that pair may be a single shared edge, and these inequalities
+are not needed for the dual bound. It uses no
 circumference upper/lower bound and no lower bound on Delta.
 
 Variables are continuous, so this is an LP relaxation of the integer weight
