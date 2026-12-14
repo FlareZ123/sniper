@@ -31,6 +31,10 @@ A related published assertion occurs in Ahmia and Ramírez, "Some Positivities i
 
 [Positive association proof](im-results/run-association-agent125.md) establishes the **actual all-orders LC inequality** for arbitrary nonnegative LC \(y\) and geometric or Stieltjes moment \(x\), for every run-composition array \([z^{n-k}]G(z)F(z)^k\) with positive normalized LC \(g\) and either \(f=g\) or \(f_r=g_{r+1}/g_1\). Includes Aigner and Shapiro; for constant Motzkin with nonnegative parameters the condition \(s^2\ge t\) is necessary and sufficient in this one-sided class. Also covers simultaneous monotonicity of both end costs for certain genuinely nongeometric LC \(x,y\), via an explicit ratio-increment bound. The proof uses the log-supermodular measure on zero subsets and pointwise two-end comparisons; the remaining unrestricted obstacle is covariance of the two end costs when their one-count and zero-run components have opposite monotonicity. [Exact rational diagnostic](sims/run_association125.py): 12,240 pointwise inequalities and 12,276 lattice squares passed. General proof analytic; independent review and external novelty pending. Full DPLCX remains open.
 
+### A8: exact finite cone reduction and universal third-index theorem
+
+[Proof](im-results/extreme-cone-third-index-agent8.md) and [Lean certificate](sims/CompositionLC8.lean). Positive extreme rays of the finite LC cone have isolated strict curvature indices away from the endpoints. Every double LC inequality reduces exactly to pairs of such rays and endpoint coordinate rays. At index 3 each input has only one possible hinge. An explicit two-variable quadratic certificate proves the inequality at n=3 for **every** LC symmetric composition series, including constant Motzkin s²>=t and Shapiro. This extends A45's n=1,2 result, but not the full original or shifted Aigner. Seven strict Lean algebra/positivity declarations pass; real cone argument analytic. Independent review and scoped priority pending.
+
 ### Remaining obligations
 
 1. Prove or disprove DPLCX for the specified recursive Motzkin/Aigner/Shapiro families. Their single-preservation results alone cannot prove this.
