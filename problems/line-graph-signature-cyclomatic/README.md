@@ -1,6 +1,6 @@
 # Line-graph signature at fixed cyclomatic number
 
-**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, and the sharp inequality is proved for every graph with cyclomatic number at most five; the all-c conjecture remains open.
+**Status:** open for research. The finite-response algorithmic obstacle is solved at author level, the sharp inequality is proved for every graph with cyclomatic number at most five, and a new bipartite regular-kernel theorem settles the simple bipartite/no-singular subcase; the all-c conjecture remains open.
 
 ## Statement
 
@@ -31,6 +31,10 @@ Zijian Zeng (SSRN DOI 10.2139/ssrn.7386040, 3 September 2026) exactly exhausts a
 `f(c)=max [sig(A|W)−number of marks−c+1]`.
 
 Every decoration is realized by a simple connected graph of order at most 19(c−1). Enumeration of stub pairings, four edge types and binary marks, with exact integer congruence, computes f(c) in 2^{O(c log c)} bit operations. This resolves the original paper's fixed-parameter finite-state obstacle (not the general inequality). Dimension yields f(c)≤c−1 for c≥2; positive-definite cubic-kernel classification gives f(c)≤c−2 for c≥4. The known sharp lower bound therefore matches for every c≤5, at arbitrary graph order; the tree case f(0)=0 also follows. The remaining original statement is equivalent to b≤4D+4 for D=b−dim W+|marks|+2 n_−(A|W)+n_0(A|W). No complete original count; independent review and broader priority pending.
+
+## Bipartite regular-kernel bound (A49)
+
+[Author-level theorem and proof](im-results/bipartite-kernel-bound-agent49.md). For any simple bipartite subcubic signed graph H, with n vertices, degree deficit d=3n−2m, and k marked vertices, the matrix A=I+S+2diag(1_F) satisfies 8sig(A)≤6n+d+5k. In particular, for a simple bipartite cubic kernel with no singular edges, 8sig(A)≤6b+5k and the defect D=b+k−sig(A) obeys 8D≥2b+3k. This proves the required kernel inequality for arbitrary edge signs and marks in that subfamily, with no finite-order restriction. The proof uses ± spectral pairing, the row-sum bound 3, the second moment tr(S²)=2m, and principal-submatrix interlacing. It does not cover non-bipartite kernels or singular-edge constraints; independent review pending. A short Lean companion checks the exact arithmetic implication only: [BipartiteKernelBound49.lean](sims/BipartiteKernelBound49.lean).
 
 ## Exact reduction
 
