@@ -1,6 +1,6 @@
 # Classification of twelve-point even-difference XOR supports
 
-**Agent 90, 14 December 2026. Author-level computer-assisted exact theorem**, independent review and external priority not yet complete. This is a new companion to the [even-cover parity theorem](even-excess-parity-geometry-agent90.md), not a new original MathOverflow solution, and no existing rank-eleven cardinality pair is excluded solely by this result.
+**Agent 90, 14 December 2026. Analytic rank/period theorem with computer-assisted unique-orbit classification**, independent review and external priority not yet complete. This is a new companion to the [even-cover parity theorem](even-excess-parity-geometry-agent90.md), not a new original MathOverflow solution, and no existing rank-eleven cardinality pair is excluded solely by this result.
 
 ## Theorem (all dimensions, exhaustive finite reduction)
 
@@ -19,7 +19,91 @@ Let (T\subseteq\mathbb F_2^d), (|T|=12), and suppose that for each nonzero displ
    identifying 5-bit integers with binary vectors. The affine stabilizer of (T_0) has order (384), and the class contains exactly (833,280) literal subsets of (\mathbb F_2^5).
 4. Each admissible (T) is a disjoint union of three affine two-flats (a stronger finite-certified observation). This property by itself does **not** imply T is globally periodic: (T_0) is aperiodic.
 
-The first two claims are **all-dimensional** because the exhaustive enumeration normalizes every possible affine basis without assuming any given ambient dimension. The computational certificate for parts 1–2 and 4 is independent of the full order-32 census for part 3; both are provided.
+Claims 1–2 now have independent **all-dimensional analytic proofs** below. The exact enumeration independently validates those arguments and proves the outstanding finite unique-orbit assertion (claim 3) and the three-plane partition (claim 4).
+
+## Independent analytic classification of ranks and quadratic modes
+
+**The affine rank bound, the polar-rank bound, and the periodicity criterion are also proved analytically, without the 15-million-case enumeration.** Only the uniqueness of the aperiodic affine orbit and the universal three-plane partition still use the finite certificates below. The argument illustrates how exact computer exploration led to an intrinsic proof.
+
+### A counting proof that affine rank is at most six
+
+Translate T so that zero belongs to T. Select r independent elements (e_1,\ldots,e_r\) of (T\setminus\{0\}), and apply an invertible linear change so that they are standard basis vectors. There are exactly (k=11-r) remaining points, none zero or a basis vector. The (\binom r2) differences (e_i+e_j) each occur once among the basis pairs, and therefore must occur a second time because every difference multiplicity is even.
+
+A remaining point of Hamming weight two can duplicate exactly one of these target differences by pairing with zero; a remaining point of weight three can duplicate exactly three of them by pairing with basis vectors; points of other weights can duplicate none this way. Thus each additional point contributes **at most three** such duplicates involving the zero-or-basis set. Each pair of additional points contributes at most one. Necessarily
+\[
+\binom r2\le3k+\binom k2,\qquad k=11-r.\tag{A1}
+\]
+For (r\ge7), the left side is at least21 while the right side is at most (3(4)+\binom42=18). Contradiction. Thus (4\le r\le6), without any computation.
+
+### The spectral equation in every affine rank
+
+Work in the affine span, of order (N=2^r). Even multiplicities of all pair differences imply (\bigoplus T=0): the XOR of all (\binom{12}{2}) pair differences equals (11\bigoplus T=\bigoplus T), and each direction occurs an even number of times. Therefore (w_T(h)=|\{x\in T:h\cdot x=1\}|) is even and (q_T(h)=w_T(h)/2\bmod2) is a quadratic Boolean function. Its polar form is
+\[
+B(h,k)=\sum_{x\in T}(h\cdot x)(k\cdot x)\pmod2.\tag{A2}
+\]
+Write (n_0=|\{h:q_T(h)=0\}|) and let m count nonprincipal characters with q=1 and (|\widehat{1_T}(h)|=8).
+
+Because T affinely spans its ambient group, no nonprincipal character can have Fourier coefficient (\pm12). Every q=0 nonprincipal character has Fourier coefficient (\pm4), and every q=1 character has coefficient (0) or (\pm8), by the exact congruence (\widehat{1_T}=12-2w_T\equiv12-4q\pmod8). Parseval therefore gives the **exact equation**
+\[
+12N=12^2+16(n_0-1)+64m,\qquad
+m=\frac{12N-128-16n_0}{64}.\tag{A3}
+\]
+In particular m is a nonnegative integer. A quadratic function of polar rank (2j) in r variables has either (n_0=N/2) (nonzero linear part along the polar radical), or (n_0=N/2\pm2^{r-j-1}); this follows by standard binary Gaussian elimination to hyperbolic pairs and one-variable character orthogonality. We analyze all cases r=4,5,6 below; no unstated restrictions on q are imposed.
+
+For every nonzero difference vector w, Fourier inversion of (1_T*1_T) yields
+\[
+2P_T(w)=\frac1N\left[128+
+16\sum_{h:q(h)=0}(-1)^{h\cdot w}+
+64\sum_{h\in H}(-1)^{h\cdot w}\right],\tag{A4}
+\]
+where H is the m-element set of q=1 characters with nonzero Fourier coefficient. The q=0 character sum, for nonzero w, is half the Walsh transform of the sign (h\mapsto(-1)^{q(h)}). If the polar rank is (2j), that sign has Walsh transform supported on an affine (2j)-flat (a linear flat when q has no radical-linear term), where it takes values (\pm N/2^j). This is an elementary product calculation over the hyperbolic pairs.
+
+**Period lemma.** If T has a translation period v≠0, then for every h with (h\cdot v=1), exactly one endpoint of each of six v-pairs lies on the negative side. Hence (w_T(h)=6) and (q(h)=1) throughout that affine hyperplane. A quadratic function constant on a codimension-one affine hyperplane has polar rank at most two, by applying its second difference to two tangent vectors. Moreover a balanced, nonlinear quadratic rank-two function cannot be identically one on any affine hyperplane: its one-set has size N/2, so such a hyperplane would equal that entire one-set and force q to be linear.
+
+**Two–ten lemma.** If a character splits T into sets X,Y of sizes ten and two, let Y={u,v}. The 20 crossing pairs each have a difference in the opposite character coset; each difference occurs at most twice (once from each Y point). Even difference multiplicity forces the translates X+u and X+v to agree. Thus X is invariant under u+v, and Y is too; T has period u+v. Consequently (|\widehat{1_T}(h)|=8) at any character forces periodicity.
+
+### Rank four and rank five
+
+At r=4, equation (A3) and the quadratic zero-count list allow only (n_0=4,m=0), polar rank two with q's zero-set a codimension-two linear subspace. All nonzero Fourier coefficients of T lie in this character subspace, so T has its annihilator's four-element translation-period group. More concretely, its four-point complement is an affine two-flat by the earlier four-point argument.
+
+At r=5, possible polar ranks are zero, two, four. Equation (A3) eliminates the zero quadratic (n0=32), the rank-two (n_0=24) case, and the rank-four (n_0=20) case. The remaining cases are:
+- Polar rank zero, (n_0=16,m=0): q is nonzero linear, its Fourier support is its zero hyperplane, and T is periodic.
+- Polar rank two, (n_0=8,m=2): q is the non-balanced mode with residual in the polar span; one of the two (|W|=8) characters invokes the two–ten lemma, so T is periodic.
+- Polar rank two, (n_0=16,m=0): the residual is outside the polar span. The period lemma shows that T is **aperiodic**, and Fourier saturation proves the exact pair-difference spectrum (8) below.
+- Polar rank four, (n_0=12,m=1): the two–ten lemma forces a period, contradicting polar rank four.
+- Polar rank four, (n_0=16,m=0): q has a nonzero radical-linear term and is balanced. Its sign Walsh transform is supported on an affine 4-flat of 16 nonzero directions, taking values ±8. At any such direction (A4) gives (2P_T(w)=4\pm2), so P is odd, contradiction.
+
+This proves the full polar and period dichotomy at affine rank five without finite enumeration.
+
+### Rank six: exclusion of all but the periodic polar-rank-two case
+
+Now N=64 and (A3) reads (m=10-n_0/4). For any w≠0 write (S(w)=\sum_{q(h)=0}(-1)^{h\cdot w}), (R(w)=\sum_{h\in H}(-1)^{h\cdot w}); then (A4) says
+\[
+2P_T(w)=2+S(w)/4+R(w),\quad
+2+S(w)/4+R(w)\equiv0\pmod4.\tag{A5}
+\]
+The congruence is necessary because (P_T(w)) is even.
+
+**Polar rank six.** The quadratic q is nondegenerate, with (n_0=36,m=1) or (n_0=28,m=3). Its sign Walsh transform is (8\sigma(w)) for a bent sign function σ taking values ±1 at all w; hence (S(w)=4\sigma(w)) for w≠0. If m=1, congruence (A5) forces σ(w)=χ_h(w) for all nonzero w, where H={h}; at w=0 they also agree since q has 36 zeros. If m=3, (A5) forces σ(w)=−χ_{h_1+h_2+h_3}(w) for all nonzero w, and they agree at zero since q has28 zeros. Both would make a nondegenerate quadratic Walsh-sign function a linear character, contradicting its nondegenerate bent property (all its own Walsh coefficients have magnitude8, not64).
+
+**Polar rank four.** The possibilities ((n_0,m)=(40,0),(24,4),(32,2)) are all impossible. The q sign Walsh transform is supported on an affine four-flat of 16 directions, linear (through zero) in the first two cases and not through zero in the balanced third. Outside that flat S(w)=0. For (40,0), there is an outside nonzero direction with (2P=2), contradiction. For (24,4), on all 48 outside nonzero directions (A5) forces R(w)=±2; the product of those four character signs is −1 at all 48 points, impossible for a linear character (negative on at most 32 of 64 points). For (32,2), the same constraint forces the two distinct character signs to agree at all 47 outside nonzero points and also at zero, impossible because a nontrivial character agrees with +1 on exactly32 points.
+
+**Polar rank two, balanced.** Here ((n_0,m)=(32,2)); the sign Walsh transform is supported on an affine two-flat of four directions not containing zero. Outside that flat S=0; the two distinct H characters would be equal on at least 60 points, again impossible. The other non-balanced rank-two case (n_0=48) gives m<0.
+
+**Polar rank zero.** The zero quadratic gives m<0. For a nonzero linear q, ((n_0,m)=(32,2)) and the q=0 characters form a subgroup of index2. Project T along the annihilator's two-point direction; let (n_c\in\{0,1,2\}) be the number of T points in each of the 32 quotient cosets. Its Fourier coefficients are principal12 and ±4 at the other31 characters. Parseval gives (\sum n_c=12,\sum n_c^2=20), so precisely four cosets have occupancy2 and four have occupancy1. But every nonzero quotient difference w has autocorrelation ((n*n)(w)=(144-16)/32=4), while any pair of distinct double-occupied cosets already contributes (2\cdot2\cdot2=8), contradiction.
+
+**The remaining rank-two case.** Necessarily ((n_0,m)=(16,6)), and q's zero-set is a codimension-two **character subspace** M. Let (S=M^\perp\subseteq G), a two-plane, and let (n_c\in\{0,1,2,3,4\}) be the occupancy of each of the 16 cosets of S. Fourier inversion on the quotient yields
+\[
+\sum_c n_c=12,\quad \sum_c n_c^2=24,\quad
+(n*n)(w)=8\quad(w\ne0).\tag{A6}
+\]
+From \(\sum n_c(n_c-1)=12\), the only possible nonzero occupancy patterns are: six 2's; one 4 and eight 1's; one 3, three 2's and three 1's; or two 3's and six 1's. The latter two are impossible because a 3–2 pair already contributes 12 and a 3–3 pair 18 to an offzero autocorrelation, exceeding8.
+
+In the 4+eight-singletons case, choose the full four-point coset p+S and any singleton coset q. Their pair contributes exactly (2\cdot4\cdot1=8) to (n*n(p+q)), so no other occupied quotient pair has that difference. But the four literal differences between the full S-coset and the singleton are then distinct and each appears once, violating even-difference multiplicity. Therefore **six quotient cosets have occupancy two**, all others zero.
+
+For every nonzero quotient difference w, (A6) says there is exactly **one** unordered pair of occupied cosets at difference w. In any occupied coset c, its two points have some nonzero internal difference (v_c\in S). If two occupied cosets have different internal differences, the four cross differences between their respective two-point fibers are pairwise distinct and cannot be duplicated by any other quotient pair, again contradicting even-difference multiplicity. Hence all six internal directions coincide: (v_c=v\ne0) for all c. This v is a **nonzero translation period of T**.
+
+We have now analytically proved that **every** even-difference twelve-set has affine rank ≤6 and polar rank zero or two, is periodic if the rank-two residual lies in the polar span, and is aperiodic if that residual lies outside. The later exact search independently cross-checks these claims and supplies the harder **unique-orbit** and three-plane-partition conclusions.
 
 ## Exact covering reduction and complete search
 
