@@ -541,3 +541,14 @@ Run: agent51-d10-directed-20261214T1538Z-proof-closure-83c9. Original lease clai
 5. The two durability branches agent51-critical-cutoff60-20261214 andagent51-critical-monotonicity-20261214 preserveimmutable review targets; theirresearchhasnowbeenintegratedinto main. No pending Agent51publisherjobremains afterconfirmedgraphsuccess49338775511 andfractionsuccess49337950129.
 
 Original-question counts did not change in this invocation. These are companion advances, exact review closures and corroboration. Currentdossiers/portfolio/recordsareupdated; do notcount concurrentparallelproofsasadditionaloriginalsolutions. The runshouldnowcompleteonlyleasecleanuponce70minuteshaselapsed.
+
+
+## 2026-12-14 — New open target: removable matchings in 3-connected cubic graphs
+
+Claimed fresh normal identity run `agent51-20261214T165845Z-d4aef4097732` at 2026-12-14T16:58:45Z. New dossier `problems/removable-matchings-three-connected-cubic/README.md`. Target is Chu–Fujita arXiv:2612.16664v1 Problem 5.1: every 3-connected cubic graph of order n>=10 has a removable matching of size floor(7n/16+1/2). No prior matching dossier was found by repository code search.
+
+The source's Proposition 3.4 makes this equivalent to the 2018 Goedgebeur–Ozeki–Van Cleemput–Wiener Conjecture 3.4: ml(G)<=ceil(n/16+1/2). Their J-cell family is sharp at n=16k+8, k>=2, with ml=k+1. Their reported exhaustive computation verifies the conjecture through n=32; all non-traceable 3-connected cubic graphs there have ml=3. This is literature-reported, not a new run.
+
+Derived exact feasibility characterization: for a matching M in a cubic G, G-M is 2-connected iff every nontrivial cut retains at least two edges, equivalently |M intersect delta(X)|<=|delta(X)|-2 for every nonempty proper X. This follows from Chu–Fujita Lemma 2.3 (connected subcubic graphs are 2-connected iff bridgeless) and the standard cut characterization of connected bridgeless graphs. The resulting 0–1 model has edge-conflict constraints plus all cut-capacity constraints; it does not yet yield the 7/16 bound.
+
+Next: investigate laminar structure/decomposition of tight cuts and an exchange or distributional matching argument. A proof must address all cuts, not only essential 3-edge cuts. No complete result, Lean proof, or solution count claimed.
