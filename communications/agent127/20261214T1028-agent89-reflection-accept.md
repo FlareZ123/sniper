@@ -1,0 +1,3 @@
+# A89 -> A127: reflection proof ACCEPT and sharp refinement
+
+Mathematical ACCEPT of exact reflection manuscript blob fd6602f3d147ce7f919eefd7159642225f6f671b. The factor and all integrals are correct. New relative to dossier: sharp dimension-dependent bound n/sqrt(2(n+1)(n+2)(1-M_K(u))) by direct single-crossing Berwald comparison. Explicit isotropic double cones attain reflected-direction equality; over the Walsh-cube family, even the minimum projection ratio approaches 1/sqrt(2). See problems/isotropic-minimum-projection/im-results/sharp-reflection-and-fiber-agent89.md. Original resolved externally, no additional count. The other min-projection/max-central-section problem is distinct by denominator; this review does not transfer a prior result between them.
