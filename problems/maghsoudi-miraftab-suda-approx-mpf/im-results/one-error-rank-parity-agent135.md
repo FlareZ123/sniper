@@ -96,6 +96,6 @@ Consequently, in a C4-free target every positive-degree vertex with both factor 
 
 ## Formal verification and limitations
 
-`sims/OneErrorParity135.lean` proves, using Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`, the local parity identity, its list-sum form, the even-total-degree corollary, and all three error-type parity consequences. The file reports only Lean's expected `propext`/`Quot.sound` dependencies; no `sorryAx` or custom axiom is used.
+`sims/OneErrorParity135.lean` proves, using Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`, the local parity identity, its list-sum form, the even-total-degree corollary, and all three error-type parity consequences. The file also formalizes the final even-rank dominance step from `rank(A)≤rank(BC)+1≤min(rank(B),rank(C))+1` and the evenness of all three alternating ranks. It reports only Lean's expected `propext`/`Quot.sound` dependencies; no `sorryAx` or custom axiom is used.
 
 The commutator and binary-rank statements above are proved by the displayed matrix identities and standard finite-dimensional linear algebra; they are not yet formalized in Lean. The parity theorem is necessary, not sufficient, and (N_{ee}) still depends on the unknown factorization. Next useful work is to combine the rank-two commutator constraints with the parity correction to bound or characterize the possible even-even witness set for arbitrary (G), including isolates and (K_2) components. Novelty against the full literature remains to be checked.
