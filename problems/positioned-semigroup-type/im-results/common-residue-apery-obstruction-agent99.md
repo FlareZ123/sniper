@@ -72,4 +72,4 @@ The inequalities (**) are a sharper, explicit target for independent work. They 
 
 The original conductor-extrema argument already supplies the common index and the bounds on \(p,s,t,P,L\). The unresolved step is to prove that a suitable \(k\) exists from the full arithmetic hypotheses, including the four local conditions \(C-w_i\in H\), the orbit relation, and the symmetric-\(H\) parameter restrictions. A natural first choice is \(k=\lceil(L+1)/s\rceil\); the last inequality in (*) is automatic, while the other two still require proof. Do not promote the conditional lemma to a universal exclusion until this feasibility step is established.
 
-No finite search is used in the proof above. The statement is suitable for direct Lean formalization once the feasibility lemma is isolated.
+No finite search is used in the proof above. The Lean file `../sims/CommonResidueObstruction99.lean` kernel-formalizes the final implication from an explicit nonnegative H-decomposition to failure of the Apéry property. The algebraic construction of that decomposition and the scale-feasibility lemma remain in the mathematical note and are not yet formalized.
