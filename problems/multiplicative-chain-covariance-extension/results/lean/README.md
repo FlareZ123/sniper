@@ -12,11 +12,11 @@ The source proves exact node quotients, cancellation of every incomparable covar
 
 [MultiplicativeTwoSupportCertificate.lean](MultiplicativeTwoSupportCertificate.lean), blob `1519d1d351e8fc9f6ea1f09aa78232a5ffc20433`, checks the two-support example c4=c6=1/2 on twelve literal integer nodes. It records exact integer coefficient vectors, all incomparable-pair cancellations, and doubled Gram pairing -8*17^9.
 
-This newly preserved source has not yet been remotely compiled. Its arithmetic agrees with the independently executed BigInt checker; that is not a Lean compilation claim.
+The exact_certificate declaration passed compilation, independent kernel replay, and named axiom audit in [run 49324708281](https://github.com/FlareZ123/sniper/actions/runs/49324708281), source revision `fd725446fcff0cd27c047e353bb8da667150775e`, allowing only propext. All three phases exited0. Case01 manifest SHA256: `9fa2ec368e5288a4d2ce59b738b2ce4209812308c95ba05aa5e62a88f51ebb89`.
 
 ## Eleven-variable nonnegative certificate
 
-[MultiplicativeElevenVariableCertificate.lean](MultiplicativeElevenVariableCertificate.lean), blob `bda11144837c74b77a4e0c990eb0b33989adee4d`, verifies the smaller obstruction. It checks all actual node quotients, the exact three incomparable pairs, their cancelled coefficients, and doubled variance sum -7500. Compilation is pending for this newly preserved source.
+[MultiplicativeElevenVariableCertificate.lean](MultiplicativeElevenVariableCertificate.lean), blob `bda11144837c74b77a4e0c990eb0b33989adee4d`, verifies the smaller obstruction. It checks all actual node quotients, the exact three incomparable pairs, their cancelled coefficients, and doubled variance sum -7500. The exact_certificate and supported_quotients_exact declarations both passed compilation, independent kernel replay, and named axiom audit in [run 49324708281](https://github.com/FlareZ123/sniper/actions/runs/49324708281), at the same pinned revision and allowing only propext. All three phases exited0. Case02 manifest SHA256: `374cf34929906b8e21a0e5935ba17d2d266ed8f07511ae107c58e8dfd175ba39`.
 
 ## Formal scope
 

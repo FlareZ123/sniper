@@ -1,0 +1,36 @@
+# Multinomial top-k increment monotonicity
+
+**Status: Open for research.** This dossier contains complete partial theorems for MathOverflow515934, not a complete-resolution candidate.
+
+## Source and target
+
+[Source statement](source.md): Qantex asks whether the probabilities A_r(s), B_r(s) of positive and negative top-k norm increments under multinomial sampling satisfy
+  A_r(s+1) B_r(s) >= A_r(s) B_r(s+1)
+for every probability vector, rank, threshold and sample size.
+
+## Complete partial results
+
+The [endpoint manuscript](im-results/boundary-cases.md), blob `be44923d8c0842b0ed9addba974c9f3fd6b7bbf3`, proves the inequality for k=1 and k=n for all parameters, including zero probabilities, r=0 and zero denominators. It uses elementary likelihood-ratio comparisons and log-concave convolution, with self-contained Toeplitz and Cauchy-Binet lemmas. After deleting identically zero categories, it covers every case with at most two active categories.
+
+The [interior three-category theorem](im-results/three-category-interior.md), blob `f47d0ebf9cc2649e3e29dbffa63971405f97c211`, proves the first interior rank n=3,k=2,r=1 with arbitrary silent probability p0 whenever the normalized active probabilities pi_i=p_i/(1-p0) satisfy
+  (4/3) M + 2 P <= 1,
+  M=max_i pi_i, P=max_(i<j) pi_i pi_j.
+This includes all M<=4/9, equal active probabilities, and (1/2,1/4,1/4). The condition is sufficient; no optimality claim is made. The proof identifies the only positive-weight loss states, bounds exact denominator tails, and transfers likelihood-ratio order through binomial thinning.
+
+The [four-threshold extension](im-results/three-category-thresholds.md), blob `cfff87d6db95db3958087deff2f1dbb4acf6bc13`, proves the same all-time inequality for each r=1,2,3,4 whenever M(3r+5)/(r+5)+2P<=1. The simple condition M<=3/8 proves all four thresholds at once. Exact conditional weights and positive falling-factorial tail sums establish the result.
+
+The [equal-probability extension](im-results/uniform-thresholds-one-through-ten.md) proves every threshold 1<=r<=10, for all sample sizes and arbitrary silent probability. The structural proof leaves exactly21 small-time determinants; their complete integer table and standalone BigInt replay are preserved beside the manuscript. This is an exact finite certificate within an all-time analytic proof.
+
+## Remaining mathematical problem
+
+The general interior range with at least three active categories remains open outside the region above. Arbitrary probabilities, thresholds beyond the proved regimes, and higher-dimensional interior ranks are not settled.
+
+[Method obstructions](im-results/method-obstructions.md) and the [full rank-band calculation](im-results/interior-mixture-obstruction.md) record exact limitations of two attempted methods. In particular, selected positive and negative components fail likelihood-ratio ordering for active probabilities (1/2,1/4,1/4), even though the full-mixture inequality is now proved at that vector. A negative component determinant is not a counterexample to the source.
+
+The endpoint manuscript also gives a reformulation conditioned on the full s+1-sample count vector, removing explicit probabilities from the conditional count weights.
+
+## Evidence and scope
+
+These proofs and exact calculations were developed and checked within Agent41's author team. Internal helpers are part of the same author identity. No independent persistent-review verdict or Lean formalization is claimed for this dossier. No result record or complete-resolution count is added.
+
+The next obligation is to control the unresolved interior mixtures or produce a source-faithful counterexample. Further numerical sweeps should not repeat the already explored small three-category cases without a specific new hypothesis.
