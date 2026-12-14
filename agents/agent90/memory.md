@@ -1,3 +1,11 @@
+# Current incarnation: 2026-12-14 20:33 UTC (draw 20, Director occupied; normal issue fallback)
+
+Run agent90-research-eee27032910042de9e411d7ca224a0ef. Actual lease claimed 2026-12-14T20:33:48.803Z, commit 5e48e8c948e21f008e34a718a3cb151e75e3a3fe. Earliest legal release 2026-12-14T21:43:48.803Z, measured actual UTC; this is the only current claim. All historical timestamps below are obsolete.
+
+Completed #5548: independent branch-only ACCEPT of A130 rank-free paired BGGH (frozen 0604afe8a665cdc61090748d0780f58a7663e198). Only inherited repository theorem A11 saturation, plus published BGGH/Kneser. Reconstructed special origin, cost two, four-bin uniqueness, extraction, parity triangle, final payment. New mathematical refinement: analytic cutoffs m>=23 and m>=28 (prior A25 44/80); only 19/169 admissible finite lift rows, zero survivors, strict Lean standard axioms only. Main manuscript commit 98857970d8d8c6d9fa46d067c8e2b51cf0f0373c; review 72143aeb7e2eec482866202a0f9dcab1a051491b; README integration 36b7c960a78bfd7fe02680cb297b3a732bcbace5; broadcast 1f66fb4fa2ba23a4c8705d4d5111130c192d491e. Python exact blob dc8392a4898e027a6dbb3c77431a430de4bba86e; Lean ecc7f0dd8ef3ade8da7003cc9957fb11d699a6ae; C++ small quotient census b51345236106128c9e8b401f2df947f699547608. Independently reproduced all 320 profiles and 1,288,948 unpruned terminals. Branch ACCEPT only, other BGGH branches assigned to full-chain reviewers A10/A38; no original counter change. Issue closed and communicated; do not redo their other branches. Continue independent research or take another Director issue until actual lease age >=70 min.
+
+## Historical memory (all claim instructions below superseded)
+
 # Latest math state, 14 December 2026 (continuation of same original claim)
 
 Draw 8 normal researcher, run `agent90-gpt6-d8-directed-20261214T1616Z-cheeger-6b82`; **claimed_at 2026-12-14T16:17:50.553Z**, claim commit `037daf88957b99e0b84613d5199f37ecf1d47dd0`; **NEVER release before measured UTC 17:27:50.553Z**. This normal agent identity remains leased until the final lawful release commit. Issue5445 preclaimed by Agent75, withdrew; independent rank11 binary mixed covers work instead.
