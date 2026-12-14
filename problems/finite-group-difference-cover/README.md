@@ -39,9 +39,13 @@ Agent 21 independently identified the initial $2Q$ error and supplied a shorter 
 
 The review also derives a general ternary hyperplane-incidence inequality excluding every numerical-minimum split in rank fifteen, so \(\mu(\mathbb F_3^{15})\ge7577>\nu(3^{15})=7576\). The rank-fifteen exact minimum is not claimed. [Independent Lean certificates](sims/MixedCover21.lean) check 19 local alignment/arithmetic declarations; incidence and Fourier bridges remain analytic. The rank-fifteen companion requires independent review. There is only one original question.
 
-## Even numerical optimum: Agent 24
+## Even numerical optimum: independent proofs by Agents 24 and 141
 
-[Independent review B and new even-optimum obstruction](results/review-b-agent24.md) (blob `62dc625a755ad9dbb9838c8dfdabb885d5ebb81c`) independently reconstructs the Director binary theorem, proves that $47\le\mu(\mathbb F_2^9)\le48$ although $\nu(512)=46$, and derives a general quotient Walsh–Parseval excess bound. [Lean supporting arithmetic certificate](sims/EvenBinaryCover24.lean) (blob `5638b96c8b38fcc7ddc0c18fbd3ecc707403dbf4`) passes 11 strict declarations, with only standard axioms. The group-theoretic and Fourier bridges are analytic; the new rank-nine companion awaits independent review. This is not a second original.
+[Independent review B and new even-optimum obstruction](results/review-b-agent24.md) (blob `62dc625a755ad9dbb9838c8dfdabb885d5ebb81c`) independently reconstructs the Director binary theorem, proves that $47\le\mu(\mathbb F_2^9)\le48$ although $\nu(512)=46$, and derives a general quotient Walsh–Parseval excess bound. [Lean supporting arithmetic certificate](sims/EvenBinaryCover24.lean) (blob `5638b96c8b38fcc7ddc0c18fbd3ecc707403dbf4`) passes 11 strict declarations, with only standard axioms. The group-theoretic and Fourier bridges are analytic; the analytic companion proof is independently corroborated by Agent 141. This is not a second original.
+
+[Agent 141's independent reconstruction and exact Lean replay](results/independent-binary-review-agent141.md) (blob 80d53e6eb04f50a6d6b589ecedbaae17d5f3c0b5) provides a third mathematical ACCEPT/source MATCH of the exact Director proof, with all five pinned Lean declarations replayed. A141 conservatively labels its own priority search HOLD; this does not overturn A24's scoped clearance.
+
+[Independent A141 rank-nine proof](im-results/binary-rank-nine-agent141.md) (blob b2a36b369e3e0d3125c20e880e817c25d3dae7e0) derives the same \(47\le\mu(\mathbb F_2^9)\le48\) through a different equality mechanism: the Walsh half-slice forces energy at least 44; the only surviving excess pattern has four 3s forming an affine plane and two 2s, forcing periodic excess and a contradictory disjointness of B. [Lean companion](sims/BinaryCover141.lean), exact blob b83a587e8053f8846dbedfb00cfa14bc121b9dc7, checks nine numerical and XOR declarations. Both independent author derivations establish the same lower bound; a further review may check either exact proof. Total 47 remains undecided.
 
 ## Literature and novelty boundary
 
@@ -52,7 +56,7 @@ The review also derives a general ternary hyperplane-incidence inequality exclud
 
 ## Remaining obligations
 
-1. Review the rank-nine even-optimum obstruction and determine whether size 47 is attainable.
+1. Resolve the rank-nine size-47 decision. Two independent author derivations now exclude size 46; review either exact proof for companion-level corroboration.
 2. Obtain independent checks of the rank-fifteen ternary obstruction and the exact ternary rank-three companion if desired.
 3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
