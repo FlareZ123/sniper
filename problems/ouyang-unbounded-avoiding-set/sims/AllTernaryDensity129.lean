@@ -556,7 +556,7 @@ theorem isum_ones {α : Type u} (xs : List α) :
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    simp only [List.map_cons, isum, ih, List.length_cons]
+    simp only [List.map_cons, isum, ih, List.length_cons, Int.ofNat_eq_natCast]
     omega
 
 theorem isum_map_mono {α : Type u} : ∀ (xs : List α) (f g : α → Int),
@@ -622,7 +622,7 @@ theorem prefix_average {α : Type u} (xs : List α) (T : α → α)
     Int.ofNat n * isum (xs.map (fun x => ChainWindow129.weight (A x) (D x))) := by
   induction n with
   | zero =>
-    simp only [ChainWindow129.prefixSurplus, Int.zero_mul]
+    simp only [ChainWindow129.prefixSurplus, Int.ofNat_eq_natCast, Int.ofNat_zero, Int.zero_mul]
     exact isum_zeros xs
   | succ n ih =>
     change isum (xs.map (fun x =>
@@ -631,7 +631,9 @@ theorem prefix_average {α : Type u} (xs : List α) (T : α → α)
       ChainWindow129.weight (A (step T n x)) (D (step T n x)))) = _
     rw [isum_map_add, ih]
     rw [sum_iter hshift (fun x => ChainWindow129.weight (A x) (D x)) n]
-    have hn : Int.ofNat (n+1) = Int.ofNat n + 1 := by omega
+    have hn : Int.ofNat (n+1) = Int.ofNat n + 1 := by
+      simp only [Int.ofNat_eq_natCast]
+      omega
     rw [hn, Int.add_mul, Int.one_mul]
 
 /-- Actual degree-at-most-one conditions in every complete ternary window. -/
@@ -671,21 +673,23 @@ namespace ChainAction129
 
 open ChainCleanGap129 ChainWindow129 ChainAverage129
 
+universe u
+
 /-- The diagonal and the explicitly listed positive integer offsets. -/
 def AllowedLabel (r w : Nat) : Prop := w = 0 ∨ TernaryWeights r w
 
 /-- A literal physical edge between vertices of the finite action. -/
-def ActionEdge {α : Type} (T : α → α) (A D : α → Bool) (r : Nat)
+def ActionEdge {α : Type u} (T : α → α) (A D : α → Bool) (r : Nat)
     (a d : α) : Prop :=
   A a = true ∧ D d = true ∧ ∃ w, AllowedLabel r w ∧ a = step T w d
 
 /-- Both degree-at-most-one conditions refer to actual physical vertices. -/
-def ActionMatching {α : Type} (T : α → α) (A D : α → Bool) (r : Nat) : Prop :=
+def ActionMatching {α : Type u} (T : α → α) (A D : α → Bool) (r : Nat) : Prop :=
   (∀ a d₁ d₂, ActionEdge T A D r a d₁ → ActionEdge T A D r a d₂ → d₁ = d₂) ∧
   (∀ d a₁ a₂, ActionEdge T A D r a₁ d → ActionEdge T A D r a₂ d → a₁ = a₂)
 
 /-- In a group action by translation, this follows from distinct chain labels. -/
-def DistinctLabels {α : Type} (T : α → α) (r : Nat) : Prop :=
+def DistinctLabels {α : Type u} (T : α → α) (r : Nat) : Prop :=
   ∀ x u v, AllowedLabel r u → AllowedLabel r v →
     step T u x = step T v x → u = v
 
@@ -697,14 +701,14 @@ theorem edge_offset (A D : Nat → Prop) (r a d : Nat)
   · exact ⟨0, Or.inl rfl, by omega⟩
   · exact ⟨w, Or.inr hw, he⟩
 
-theorem offset_trajectory {α : Type} (T : α → α) (x : α) (a d w : Nat)
+theorem offset_trajectory {α : Type u} (T : α → α) (x : α) (a d w : Nat)
     (he : a = d + w) : step T a x = step T w (step T d x) := by
   calc
     step T a x = step T (w + d) x := congrArg (fun n => step T n x) (by omega)
     _ = step T w (step T d x) := step_add T w d x
 
 /-- No injectivity of the whole orbit window is needed to map its edges. -/
-theorem physical_window_edge {α : Type} (T : α → α) (A D : α → Bool)
+theorem physical_window_edge {α : Type u} (T : α → α) (A D : α → Bool)
     (r : Nat) (x : α) (a d : Nat)
     (he : Edge (fun i => A (step T i x) = true)
       (fun i => D (step T i x) = true) (TernaryWeights r) a d) :
@@ -714,7 +718,7 @@ theorem physical_window_edge {α : Type} (T : α → α) (A D : α → Bool)
 
 /-- Physical matching and distinct labels force literal matching on every finite
 orbit window, even a window longer than its period. -/
-theorem action_window_matching {α : Type} (T : α → α) (A D : α → Bool)
+theorem action_window_matching {α : Type u} (T : α → α) (A D : α → Bool)
     (r : Nat) (hm : ActionMatching T A D r) (hl : DistinctLabels T r)
     (x : α) (M : Nat) :
     MatchingOn (fun i => A (step T i x) = true)
@@ -753,7 +757,7 @@ theorem action_window_matching {α : Type} (T : α → α) (A D : α → Bool)
 
 /-- The sharp all-chain density bound follows from the actual physical graph,
 not from a postulated window inequality or recurrence certificate. -/
-theorem density_from_actual_matching {α : Type} (xs : List α) (T : α → α)
+theorem density_from_actual_matching {α : Type u} (xs : List α) (T : α → α)
     (A D : α → Bool) (r : Nat) (hshift : (xs.map T).Perm xs)
     (hm : ActionMatching T A D r) (hl : DistinctLabels T r) :
     Int.ofNat (3 ^ r) * isum (xs.map (fun x => weight (A x) (D x))) ≤ Int.ofNat xs.length := by
@@ -764,7 +768,7 @@ theorem density_from_actual_matching {α : Type} (xs : List α) (T : α → α)
   simpa using h
 
 /-- The summed Boolean score is exactly the two actual filtered occupancy counts. -/
-theorem surplus_eq_occupancy {α : Type} (xs : List α) (A D : α → Bool) :
+theorem surplus_eq_occupancy {α : Type u} (xs : List α) (A D : α → Bool) :
     isum (xs.map (fun x => weight (A x) (D x))) =
       Int.ofNat ((xs.filter A).length) + Int.ofNat ((xs.filter D).length) -
       Int.ofNat xs.length := by
@@ -777,7 +781,7 @@ theorem surplus_eq_occupancy {α : Type} (xs : List α) (A D : α → Bool) :
       simp [weight, hA, hD] <;> omega
 
 /-- The final density statement in literal finite-list occupancy cardinalities. -/
-theorem density_occupancy {α : Type} (xs : List α) (T : α → α)
+theorem density_occupancy {α : Type u} (xs : List α) (T : α → α)
     (A D : α → Bool) (r : Nat) (hshift : (xs.map T).Perm xs)
     (hm : ActionMatching T A D r) (hl : DistinctLabels T r) :
     Int.ofNat (3 ^ r) *
