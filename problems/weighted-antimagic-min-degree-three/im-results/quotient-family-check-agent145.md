@@ -12,4 +12,4 @@ It constructs J, the terminal assignment, G and H for each b=3,...,200, then ass
 
 Observed output: 198 values of b checked; all passed. Minimum residual-budget slack is 0, minimum affine-rank margin is 0, and minimum graph degree is 3. The smallest cases b=3,4,5,6 attain N=3b-2 exactly.
 
-This is reproducible finite implementation evidence, not a proof of the general theorem and not Lean formalization.
+This is reproducible finite implementation evidence, not a proof of the general theorem. A separate Lean core file formalizes the predecessor permutation and budget inequalities only.

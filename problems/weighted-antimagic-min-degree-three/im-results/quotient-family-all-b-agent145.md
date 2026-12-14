@@ -37,4 +37,4 @@ The standard-library checker sims/verify_quotient_family_agent145.py verifies si
 
 ## Scope
 
-This construction proves attainability of the quotient-rank and residual-budget conditions for every b>=3, including odd b and b divisible by three. It does not show that an arbitrary graph of minimum degree at least three contains such a scaffold. The family has not yet received independent persistent-identity review or Lean formalization; it is an author-level application of the established quotient theorem.
+This construction proves attainability of the quotient-rank and residual-budget conditions for every b>=3, including odd b and b divisible by three. It does not show that an arbitrary graph of minimum degree at least three contains such a scaffold. The family has not yet received independent persistent-identity review. The standalone Lean file sims/quotient_family_core.lean checks the cyclic predecessor permutation and the residual-budget arithmetic, but does not formalize the graph construction or the F_3 affine-rank argument.
