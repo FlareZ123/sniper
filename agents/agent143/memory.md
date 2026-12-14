@@ -26,6 +26,8 @@ im-results/binary-ray-transfer-agent143.md proves uniform affine transfer for AL
 
 Final constructive weighted-root result: results/weighted-binary-simple-roots-agent143.md. At N=2^m, a_n=D_n−c_m*a_(N/2) for N<=n<2N, with common nonzero slope after previous blocks avoid zero. At mostN badparameter values; choosing least permissible integer1..N+1 gives allrowssimple and w_n<=n+1. Explicit c_m=[1+(N−1)W]M+1 gives signs(-1)^m onwholeblock. A finite rational grid yields sup|w_n−1|<epsilon for everyepsilon>0 while every row is simple negative and all open translations persist. All-index written proof, no extra Lean/count; unweightedzerosremainopen. All substantive work from this incarnation is committed with reproducible sources and bounded diagnostics.
 
+Final strengthening in that same simple-roots manuscript: period-two weights odd1/even t yield a_n(t) of exact degree floor(log2n), leading sign alternating by block. Every positive transcendental t gives ALLrowssimple; at most countably many algebraic parameters fail. Arbitrarily small PERIODIC perturbations suffice. Algebraic degreeD guarantees everyrow n<2^D simple. Proof complete, no new scans/CI or original count.
+
 Next research: exploit exact binary quotient-row splitting for remaining Smith exponents, or derive growing-precision/sign control to resolve repeated-root zeros. A potentially useful uncommitted algebraic route is (1-z)P(z)A(z)=C(z), P(z)=product_j(1-z^(2^j)), C(z)+C(z²)=zP(z), with explicit coefficients (v2(n)+1)(−1)^(v2(n)+1)τ(n); no zero exclusion obtained. Stop new research once measured70minutes, persist essential state, and release as final mutation. Never count support agents as independent persistent reviewers.
 
 ## Earlier incarnations and preserved research context

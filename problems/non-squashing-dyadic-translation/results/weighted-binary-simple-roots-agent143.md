@@ -200,6 +200,63 @@ exceptional set is a finite union of proper algebraic hypersurfaces. This
 generic statement and the integer constructions use the same exact
 obstruction (1).
 
+## Theorem 3: one bounded periodic parameter suffices
+
+There is a stronger one-parameter specialization. Set
+
+\[
+ w_n=\begin{cases}1,&n\text{ odd},\\ t,&n\text{ even},\end{cases}
+ \qquad t>0.
+\]
+
+These are prefix-invariant weights with \(c_0=1\) and \(c_m=t\) for
+every \(m\ge1\). They are periodic with period two and uniformly bounded.
+Regard \(a_n(t)=S_n(-1)\) as an integer polynomial in \(t\). For every
+\(m\ge0\),
+
+\[
+ \boxed{\deg a_n(t)=m,\qquad
+ \operatorname{sgn}(\text{leading coefficient of }a_n)=(-1)^m,
+ \quad 2^m\le n<2^{m+1}.}
+ \tag{7}
+\]
+
+For \(m=0\), this is \(a_1=1\). Suppose it holds for all preceding
+blocks, and put \(N=2^m\), \(m\ge1\). At the first index,
+
+\[
+ a_N(t)=a_{N-1}(t)-t a_{N/2}(t).
+\]
+
+The first term has degree \(m-1\); the second creates degree \(m\) with
+leading sign \((-1)^m\). At every later index in the block, the parent
+\(\lfloor n/2\rfloor\) lies in \([N/2,N-1]\), so its polynomial has
+degree \(m-1\) and leading sign \((-1)^{m-1}\). An even-index update
+subtracts \(t a_{n/2}\), adding a degree-\(m\) leading coefficient with
+the same sign as the existing one. An odd-index update subtracts a
+degree-\(m-1\) polynomial and leaves the leading coefficient unchanged.
+Cancellation is therefore impossible, proving (7).
+
+Every \(a_n(t)\) is consequently a nonzero polynomial. It follows that:
+
+- Every positive transcendental \(t\) makes every row polynomial have only
+  simple negative roots.
+- The exceptional positive parameters form at most a countable set of
+  algebraic numbers, since each nonzero \(a_n\) has only finitely many
+  roots. In particular, almost every \(t>0\) works simultaneously for
+  all rows.
+- Given any \(\varepsilon>0\), choose a transcendental
+  \(t\in(1,1+\varepsilon)\). Then
+  \(\sup_n|w_n-1|=t-1<\varepsilon\), and all rows are simple. Thus
+  arbitrarily small uniform perturbations can themselves have period two.
+- If \(t>0\) is algebraic of degree \(D\) over \(\mathbb Q\), then
+  \(a_n(t)\ne0\) for every \(1\le n<2^D\): by (7), the nonzero
+  polynomial \(a_n\) has degree less than \(D\), so cannot vanish at
+  \(t\). All rows in that range therefore have simple roots.
+
+The algebraic-degree conclusion is a sufficient finite-window guarantee;
+it makes no assertion that a later row must have a repeated root.
+
 ## Companion dependencies
 
 The weighted translation criterion and digit parametrization are proved in
