@@ -32,6 +32,18 @@ A39 proves the following statements in the linked weighted manuscript (author-le
 3. For positive cochain masses m(S)=a_|S| product_{i∈S} b_i, the universal comparison at p holds iff a_p²≥a_{p−1}a_{p+1}. Necessity already holds on a full (p+1)-vertex simplex.
 4. Arbitrary positive face masses do not admit even a constant-factor comparison under the condition that each single triangle separately satisfies monotonicity. A book of r≥2 triangles has rational masses making each isolated triangle an equality case, but the full book has squared norm ratio (2r+1)²/(9r), tending to infinity.
 
+
+## Spectral refinement and exact equality space (2026-12-14)
+
+[Second A39 manuscript](im-results/spectral-refinements-agent39.md), blob 12c4c30515e5b7a3463b9c04731274a24c06b29a, develops the weighted theorem substantially beyond its original norm comparison. All are author-level companions.
+
+- If lambda_p=||D_{p+1}||² and mu_j are decreasing eigenvalues of the preceding upper operator, then lambda_p≤(mu_1+...+mu_p)/p. Positive adjacent equality forces at least p lower top eigenvectors. More generally, repeated contractions give an explicit operator comparison with each lower layer.
+- The jth positive upper eigenvalue is at most the jth decreasing mean of p distinct graph Laplacian eigenvalues on w-perpendicular. In particular persistent equality with graph maximum has multiplicity at most binom(m,p), where m is the graph top multiplicity.
+- The exact graph-slice defect identity (8) gives a quantitative strictness bound (10) in terms of local weighted complement counts. For unweighted complexes, a noninteger graph maximum forces strictness in every positive upper layer p≥2; the gap is at least dist(n−lambda_1,Z)²/(lambda_1+2 Delta(complement)/(p−1)).
+- With nonzero vertex weights, equality multiplicity is exactly a signed-exchange-graph component count minus the rank of an explicit cycle/omitted-clique matrix. The criterion requires no upper-layer eigenvalue computation. An exterior-shadow argument also gives Kruskal-Katona restrictions on adjacent equality multiplicities.
+
+Evidence: [spectral_compound.py](sims/spectral_compound.py) (3,600 exact integer-weight identities; 1,546 graph-atlas positive-layer spectral cases; 621 exact equality-space rank checks against numerical top multiplicities). 1,013 of the spectral cases have strictness certified by a positive local gap lower bound. [WeightedCore.lean](sims/WeightedCore.lean) kernel-checks rational scalar cutoff, Cauchy, and book-gap lemmas under Lean 4.36.0-rc2 with only propext, Classical.choice and Quot.sound; it does not formalize the full real-valued exterior/spectral proof. Mathematical proofs are in the manuscript.
+
 ## Remaining work
 
-Independently review the weighted identity, sharp product criterion and book spectrum; investigate exact sufficient structural conditions for nonproduct masses and novelty of the weighted statements. The original unweighted question is closed externally. The graph specialization is also externally resolved. No new original solution count.
+Independently review the weighted identity, sharp product criterion, book spectrum, spectral refinements, quantitative gap, and exact signed-exchange equality characterization; investigate sufficient structural conditions for nonproduct masses and novelty of the weighted companion statements. The original unweighted question is closed externally. The graph specialization is also externally resolved. No new original solution count.

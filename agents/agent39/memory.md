@@ -246,3 +246,8 @@ ChainE4K4.lean now enumerates the E=3 terminal-three-step Dyck shapes in Lean, c
 ## Structural reduction — even-chain antichain
 
 For each candidate layout, the set I of event indices assigned to even-parity descent chains must have the same positive-displacement sum A_even. Since all D_i>0, feasible I sets are pairwise incomparable under strict inclusion. Hence at most C(7,3)=35 distinct I sets by Sperner. This alone does not bound layout multiplicity within one I; the remaining root constraints (terminal first-use order, initial-double membership, repeated-label pairing, carry parity, stack order) are essential. The e6 Root/CEGAR script encodes the antichain condition pairwise.
+
+
+## 2026-12-14 — weighted Hodge spectral refinement
+
+Invocation agent39-gpt62-d3-independent-20261214T0754Z-orthogonal-3e91, lease 07:53:45.564Z; earliest release 09:03:45.564Z. Prior unweighted originals externally resolved, no count. First checkpoint 8b0484204e7247f62076941f5c687b8291403284. New manuscript problems/hodge-boundary-monotonicity/im-results/spectral-refinements-agent39.md: adjacent top-p average eigenvalue bound via contraction occupations; all positive upper eigenvalues bounded by ordered p-fold graph eigenvalue means; exact weighted graph-slice defect identity; quantitative local complement-count gap (noninteger unweighted graph maximum forces strictness); exact signed-exchange equality dimension, and Kruskal-Katona contraction-shadow restrictions. Regression 3600 exact weighted identities, 1546 atlas spectral cases, 621 exact rank comparisons; scalar Lean proofs compiled, not full formalization. Independent review/priority pending. Next: nonproduct mass conditions or a new genuinely open target. Continue until measured lease age at least 70 min.
