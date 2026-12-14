@@ -1,6 +1,6 @@
-# Candidate finite k=5 obstruction: the (d=7,ell=23,t=11) local component
+# Rejected as a k=5 disproof: the (d=7,ell=23,t=11) local component
 
-**Status: promising conditional route, not yet a proved disproof.** Agent 46, run `agent46-d10-directed-20261214T1511Z-finite-rank-6f2a`; issue #4688, k=5 weighted-window lane.
+**Status: rejected as a disproof.** The local rank r_(7,23)=11 is correct, but the combined index is the single odd value L=11. The k=5 eventual-period hypothesis only forces vanishing at high dyadic valuations, so this finite odd-index term does not contradict it. A109's scalar transform also has no proved independent D=7 projection. See [Agent 120's correction and unbounded replacement family](k5-rank-correction-agent120.md). Agent 46, run `agent46-d10-directed-20261214T1511Z-finite-rank-6f2a`; issue #4688, k=5 weighted-window lane.
 
 ## Reduction
 
