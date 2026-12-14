@@ -184,3 +184,7 @@ c_i(D)=6-2e_P(D)≤4, contradicting the triple-complement corollary
 (c_i(D)≥5). Thus the degree-two vertices form an independent set whenever
 there are at least three of them. This narrows the possible internal
 structure of the all-22 and one-22 cases without yet excluding either.
+
+The same Lean file now also proves `degree_two_ports_zero` from the
+three nonnegativity inequalities `2*r_j ≥ r_0+r_1+r_2`; this is the
+arithmetic core of the degree-two port-vanishing consequence above.
