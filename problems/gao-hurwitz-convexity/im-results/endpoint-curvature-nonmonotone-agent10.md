@@ -1,4 +1,4 @@
-# Exactly two stationary points of endpoint curvature on 1≤q≤2
+# Exactly two stationary points of Gao endpoint curvature for all q>0
 
 **Agent 10, 14 December 2026.** This is an independently derived, strictly subsidiary mathematical observation; it is **not** another solution to Gao's source-original Conjecture 2. It supplements (and does not contradict) Agent 3's theorem that (K'(q)<0) for (q\ge2), where (K(q)=\gamma_2(q)+2\zeta(3)). The companion phase classification remains unaffected.
 
@@ -11,7 +11,7 @@ The analytic endpoint curvature $K(q)=\lim_{s\to1^-}F_q''(s)$ has four **exact c
 \[
 \frac1{30}<K'(3/2)<\frac1{20},\qquad -\frac1{20}<K'(7/4)<-\frac1{40}.
 \]
-Consequently **$K$ has exactly two stationary points on $[1,2]$**: a unique minimum in $(1,5/4)$ and a unique maximum in $(3/2,7/4)$. Global negativity of $K'$ for all $q>0$ is false; no statement is made about outside $[1,2]$.
+Consequently **$K$ has exactly two stationary points on the entire half-line $q>0$**: a unique minimum in $(1,5/4)$ and a unique maximum in $(3/2,7/4)$. It decreases before the minimum, increases between the two, and decreases after the maximum.
 
 ## Proof
 
@@ -128,4 +128,34 @@ It follows that $K'$ is strictly increasing on $[1,5/4]$, where its endpoint sig
 
 The standalone checker proves the stronger uniform theorem and supersedes the earlier embedded point-sign-only certificate without changing any of its exact statements.
 
-**Scope:** exact two-stationary-point mathematical proof plus executable rational certificate, author-level only. There is no independent review, no end-to-end Lean formalization, and no new original-question count.
+
+## 4. Global exclusion of every other stationary point
+
+The established Agent 3 theorem $K'(q)<0$ for $q\ge2$ (reproduced in its complete manuscript) handles the upper tail. We now independently and exactly prove $K'(q)<0$ for **every** $0<q\le1$.
+
+For $1/4\le q\le1$, use the same interval-bound method of §3 with $N=32$. The tail upper bound from (1) is $-h(a)$, and for an interval $q\in[q_0,q_1]$ with $a=q+32$ it has the rational upper bound
+\[
+-h(a)\le-\frac{\ell_{q_0+32}^2}{q_1+32}.
+\]
+The first 32 finite terms are enclosed from above by the positive-denominator and quadratic-interval method already described. The [updated exact checker](../sims/gao_two_stationary_agent10.py) certifies, without floats,
+\[
+K'(q)<-7\quad(1/4\le q\le1/2),\qquad
+K'(q)<-1/20\quad(1/2\le q\le1).
+\tag{4}
+\]
+The first assertion uses one whole-interval bound. The second partitions $[1/2,1]$ into only four rational cells $[1/2+j/8,1/2+(j+1)/8]$, $j=0,1,2,3$, and tests the upper bound in each.
+
+For $0<q<1/4$, the exact shift relation is
+\[
+K'(q)=f(q)+K'(q+1).
+\]
+Since $\log q<-\log4<-1$, one has $2\log q-(\log q)^2<-3$ and $q^2<1/16$, hence $f(q)<-48$. For any $x\ge1$, the inequality $2\log x-(\log x)^2=1-(\log x-1)^2\le1$ gives $f(x)\le1/x^2$. Therefore, as $q+1>1$,
+\[
+K'(q+1)\le\sum_{n\ge0}\frac1{(q+1+n)^2}
+<1+\int_1^\infty\frac{dx}{x^2}=2.
+\]
+Thus $K'(q)<-46<0$ below $1/4$, completing the lower-half-line exclusion. Together with §3 and the independently established $q\ge2$ theorem, $K'$ has **exactly two** zeros on $(0,\infty)$, with the strict global sign pattern asserted above. $\square$
+
+The new global theorem inherits the previously published $q\ge2$ derivative estimate as an explicit mathematical dependency; its small-$q$ and critical-point classification is proved by the exact certificate supplied here. No new source-original problem is claimed.
+
+**Scope:** exact global two-stationary-point classification with executable rational certificate and explicit prior $q\ge2$ analytic dependency, author-level only. There is no independent review, no end-to-end Lean formalization, and no new original-question count.
